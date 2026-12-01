@@ -1,0 +1,793 @@
+From 8cbace7bc488b05a2a713664728f1054a4036e2d Mon Sep 17 00:00:00 2001
+From: VS endive patch <vs-endive-patch@invalid>
+Date: Mon, 30 Nov 2026 12:00:00 -0500
+Subject: [PATCH 1/7] compiler: per-function compile cache (FunctionCache)
+
+Builder.withFunctionCache(FunctionCache) makes the compiler assemble each
+FuncGroup class from per-function units keyed by a SHA-256 over the
+function's body, its signature, the module context it depends on and the
+patch version; cached units are copied, the others compiled and stored.
+A FuncGroup class is also stored under a key over its units' keys, and the
+classes without function bodies are stored as one layout bundle keyed by
+the module context and every function's signature.
+-Dendive.functionCache.verify=true rebuilds everything and fails on any byte
+difference.
+---
+ .../run/endive/compiler/FunctionCache.java    |  17 +
+ .../compiler/MachineFactoryCompiler.java      |  10 +
+ .../endive/compiler/internal/Compiler.java    | 630 +++++++++++++++++-
+ 3 files changed, 644 insertions(+), 13 deletions(-)
+ create mode 100644 compiler/src/main/java/run/endive/compiler/FunctionCache.java
+
+diff --git a/compiler/src/main/java/run/endive/compiler/FunctionCache.java b/compiler/src/main/java/run/endive/compiler/FunctionCache.java
+new file mode 100644
+index 0000000..c66e473
+--- /dev/null
++++ b/compiler/src/main/java/run/endive/compiler/FunctionCache.java
+@@ -0,0 +1,17 @@
++package run.endive.compiler;
++
++/**
++ * A per-function compile cache (a VS patch over endive 1.2.0): stores each compiled function's
++ * JVM bytecode, keyed by {@code run.endive.compiler.internal.Compiler}'s function key (the
++ * function's body, signature, the module context it depends on and the patch version), so a
++ * changed module recompiles only the functions whose key changed. Values are opaque bytes: a class
++ * file holding one function's methods, a FuncGroup class built from them, or a bundle of the
++ * module's layout classes; keys are hex strings (a leading g or l marks group and layout entries).
++ */
++public interface FunctionCache {
++    /** The bytes stored under {@code key}, or null. */
++    byte[] get(String key);
++
++    /** Stores {@code unit} under {@code key}. */
++    void put(String key, byte[] unit);
++}
+diff --git a/compiler/src/main/java/run/endive/compiler/MachineFactoryCompiler.java b/compiler/src/main/java/run/endive/compiler/MachineFactoryCompiler.java
+index 6ba3c4c..898693d 100644
+--- a/compiler/src/main/java/run/endive/compiler/MachineFactoryCompiler.java
++++ b/compiler/src/main/java/run/endive/compiler/MachineFactoryCompiler.java
+@@ -135,6 +135,16 @@ public final class MachineFactoryCompiler {
+             return this;
+         }
+ 
++        /**
++         * Sets a per-function compile cache: on a miss of the whole-module {@link Cache}, functions
++         * whose key is in it are reused and only the others are compiled; every compiled function is
++         * stored in it.
++         */
++        public Builder withFunctionCache(FunctionCache functionCache) {
++            compilerBuilder.withFunctionCache(functionCache);
++            return this;
++        }
++
+         public Function<Instance, Machine> compile() {
+             return compileFactory(false);
+         }
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+index 76efdd9..89d364d 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+@@ -61,24 +61,39 @@ import static run.endive.compiler.internal.ShadedRefs.THROW_UNKNOWN_FUNCTION;
+ import static run.endive.compiler.internal.Shader.createShadedClass;
+ import static run.endive.compiler.internal.Shader.shadedClassRemapper;
+ 
++import java.io.BufferedOutputStream;
++import java.io.ByteArrayInputStream;
++import java.io.ByteArrayOutputStream;
++import java.io.DataInputStream;
++import java.io.DataOutputStream;
++import java.io.IOException;
++import java.io.OutputStream;
++import java.io.UncheckedIOException;
+ import java.lang.invoke.MethodType;
+ import java.util.ArrayList;
+ import java.util.HashMap;
+ import java.util.HashSet;
++import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
++import java.security.DigestOutputStream;
++import java.security.MessageDigest;
++import java.security.NoSuchAlgorithmException;
+ import java.util.Set;
+ import java.util.function.Consumer;
+ import java.util.function.IntFunction;
+ import java.util.function.Supplier;
++import org.objectweb.asm.ClassReader;
+ import org.objectweb.asm.ClassTooLargeException;
+ import org.objectweb.asm.ClassVisitor;
+ import org.objectweb.asm.ClassWriter;
+ import org.objectweb.asm.Label;
++import org.objectweb.asm.MethodVisitor;
+ import org.objectweb.asm.MethodTooLargeException;
+ import org.objectweb.asm.Opcodes;
+ import org.objectweb.asm.Type;
+ import org.objectweb.asm.commons.InstructionAdapter;
++import run.endive.compiler.FunctionCache;
+ import run.endive.compiler.InterpreterFallback;
+ import run.endive.compiler.MethodPrefixer;
+ import run.endive.runtime.CallResult;
+@@ -89,7 +104,19 @@ import run.endive.runtime.WasmException;
+ import run.endive.runtime.internal.CompilerInterpreterMachine;
+ import run.endive.wasm.WasmEngineException;
+ import run.endive.wasm.WasmModule;
++import run.endive.wasm.types.AnnotatedInstruction;
++import run.endive.wasm.types.CatchOpCode;
++import run.endive.wasm.types.CompType;
+ import run.endive.wasm.types.ExternalType;
++import run.endive.wasm.types.FieldType;
++import run.endive.wasm.types.FunctionImport;
++import run.endive.wasm.types.GlobalImport;
++import run.endive.wasm.types.Import;
++import run.endive.wasm.types.MemoryImport;
++import run.endive.wasm.types.SubType;
++import run.endive.wasm.types.TableImport;
++import run.endive.wasm.types.TagImport;
++import run.endive.wasm.types.TagType;
+ import run.endive.wasm.types.FunctionBody;
+ import run.endive.wasm.types.FunctionType;
+ import run.endive.wasm.types.OpCode;
+@@ -166,6 +193,11 @@ public final class Compiler {
+     private final String[] methodNames;
+     private boolean useBridgeClasses;
+     private IntFunction<String> callIndirectClassResolver;
++    // VS patch (per-function compile cache): see compileFuncGroupFromUnits
++    public static final String FUNCTION_CACHE_VERSION = "endive-1.2.0+vs-fncache.1";
++    private FunctionCache functionCache;
++    private int bridgeChunkSize;
++    private byte[] moduleContextDigest;
+ 
+     private Compiler(
+             WasmModule module,
+@@ -258,6 +290,7 @@ public final class Compiler {
+         private Set<Integer> interpretedFunctions;
+         private Supplier<ClassCollector> classCollectorFactory;
+         private MethodPrefixer methodPrefixer;
++        private FunctionCache functionCache;
+ 
+         private Builder(WasmModule module) {
+             this.module = module;
+@@ -293,6 +326,11 @@ public final class Compiler {
+             return this;
+         }
+ 
++        public Builder withFunctionCache(FunctionCache functionCache) {
++            this.functionCache = functionCache;
++            return this;
++        }
++
+         public Compiler build() {
+             var className = this.className;
+             if (className == null) {
+@@ -308,18 +346,29 @@ public final class Compiler {
+                 this.classCollectorFactory = ClassLoadingCollector::new;
+             }
+ 
+-            return new Compiler(
+-                    module,
+-                    className,
+-                    maxFunctionsPerClass,
+-                    interpreterFallback,
+-                    interpretedFunctions,
+-                    classCollectorFactory,
+-                    methodPrefixer);
++            var compiler =
++                    new Compiler(
++                            module,
++                            className,
++                            maxFunctionsPerClass,
++                            interpreterFallback,
++                            interpretedFunctions,
++                            classCollectorFactory,
++                            methodPrefixer);
++            compiler.functionCache = functionCache;
++            return compiler;
+         }
+     }
+ 
+     public CompilerResult compile() {
++        int initialMaxFunctionsPerClass = maxFunctionsPerClass;
++        Set<Integer> initialInterpreted = Set.copyOf(interpretedFunctions);
++        if (functionCache != null && !VERIFY_FUNCTION_CACHE) {
++            var cached = compileFromLayout(initialMaxFunctionsPerClass, initialInterpreted);
++            if (cached != null) {
++                return cached;
++            }
++        }
+         while (true) {
+             try {
+                 compileExtraClasses();
+@@ -335,6 +384,9 @@ public final class Compiler {
+                 collector = classCollectorFactory.get();
+             }
+         }
++        if (functionCache != null) {
++            storeLayout(initialMaxFunctionsPerClass, initialInterpreted);
++        }
+         return new CompilerResult(collector, Set.copyOf(interpretedFunctions));
+     }
+ 
+@@ -377,11 +429,17 @@ public final class Compiler {
+                                 (collector, start, end, chunkSize) -> {
+                                     maxFunctionsPerClass = chunkSize;
+                                     String className = classNameForFuncGroup(this.className, start);
+-                                    compileExtraClass(
+-                                            collector,
+-                                            className,
+-                                            emitFunctionGroup(
+-                                                    start, end, internalClassName(this.className)));
++                                    if (functionCache != null) {
++                                        compileFuncGroupFromUnits(collector, className, start, end);
++                                    } else {
++                                        compileExtraClass(
++                                                collector,
++                                                className,
++                                                emitFunctionGroup(
++                                                        start,
++                                                        end,
++                                                        internalClassName(this.className)));
++                                    }
+                                 });
+                 break;
+             } catch (MethodTooLargeException e) {
+@@ -461,6 +519,7 @@ public final class Compiler {
+                                     });
+                         });
+ 
++        bridgeChunkSize = chunkSize;
+         var bridgePrefix = internalClassName(className) + "CallIndirectBridge_";
+         callIndirectClassResolver =
+                 typeId -> {
+@@ -2259,4 +2318,549 @@ public final class Compiler {
+             }
+         }
+     }
++    // ---- VS patch: per-function compile cache ----
++    //
++    // With a FunctionCache, each FuncGroup class is assembled from per-function units: a unit is a
++    // class file (named as its group) holding one function's methods with their frames computed.
++    // A unit whose key is in the cache is copied as it is; any other is compiled and stored. The
++    // group writer copies methods without recomputing anything (COMPUTE_NOTHING), so a cached
++    // function costs a copy instead of an analysis, an emit and a frame computation.
++    //
++    // The key (functionKey) is a SHA-256 over: FUNCTION_CACHE_VERSION and the module context every
++    // function may depend on (moduleContextDigest: the class name, the type section, the imports,
++    // the table and tag types, the tail-call and object-ref facts and the call_ref types), the
++    // layout the unit is emitted for (functions per class, the call_indirect bridge layout), the
++    // function (index, type, method name, tail-call flag), its body (locals and every instruction:
++    // opcode, operands, address relative to the body, depth, labels, catches, scope) and, for each
++    // function or global the body names, that function's index, type, method name and tail-call
++    // flag or that global's type.
++    //
++    // Two coarser entries sit on top: a FuncGroup class is stored under a key over its units' keys
++    // (a group whose functions are all unchanged is one read), and the classes that do not hold
++    // function bodies (the main class, MachineCall, dispatch, bridges, Shaded) are stored as one
++    // layout bundle under a key over the module context and every function's index, type, method
++    // name and tail-call flag (layoutKey), so an edit that keeps every signature skips them too.
++    //
++    // -Dendive.functionCache.verify=true compiles everything again and fails on any byte
++    // difference from a cached unit, group or layout bundle.
++
++    private static final boolean VERIFY_FUNCTION_CACHE =
++            Boolean.getBoolean("endive.functionCache.verify");
++
++    private void compileFuncGroupFromUnits(
++            ClassCollector collector, String name, int start, int end) {
++        String internalName = internalClassName(name);
++        String[] keys = new String[end - start];
++        String groupKey;
++        try {
++            // keys are pure functions of the module: hash the bodies in parallel
++            moduleContextDigest();
++            functionTypeIndex(0);
++            java.util.stream.IntStream.range(max(start, functionImports), end)
++                    .parallel()
++                    .forEach(f -> keys[f - start] = functionKey(f));
++            var md = MessageDigest.getInstance("SHA-256");
++            var out = digestStream(md);
++            out.writeUTF("group");
++            out.writeUTF(internalName);
++            boolean cacheable = true;
++            for (int funcId = start; funcId < end; funcId++) {
++                if (funcId < functionImports) {
++                    // an import's host stub: the module context, the layout and its signature
++                    out.write(moduleContextDigest());
++                    out.writeInt(maxFunctionsPerClass);
++                    out.writeBoolean(useBridgeClasses);
++                    out.writeInt(useBridgeClasses ? bridgeChunkSize : 0);
++                    writeFunctionRef(out, funcId);
++                    continue;
++                }
++                String key = keys[funcId - start];
++                if (key == null) {
++                    cacheable = false;
++                } else {
++                    out.writeUTF(key);
++                }
++            }
++            out.flush();
++            groupKey = cacheable ? "g" + hex(md.digest()) : null;
++        } catch (IOException e) {
++            throw new UncheckedIOException(e);
++        } catch (NoSuchAlgorithmException e) {
++            throw new WasmEngineException(e);
++        }
++        byte[] cachedGroup = groupKey == null ? null : functionCache.get(groupKey);
++        if (cachedGroup != null && !VERIFY_FUNCTION_CACHE) {
++            collector.put(name, cachedGroup);
++            return;
++        }
++        ClassWriter groupWriter = new ClassWriter(0);
++        groupWriter.visit(
++                Opcodes.V11,
++                Opcodes.ACC_FINAL | Opcodes.ACC_SUPER,
++                internalName,
++                null,
++                getInternalName(Object.class),
++                null);
++        ClassVisitor copier =
++                new ClassVisitor(Opcodes.ASM9) {
++                    @Override
++                    public MethodVisitor visitMethod(
++                            int access,
++                            String methodName,
++                            String descriptor,
++                            String signature,
++                            String[] exceptions) {
++                        return groupWriter.visitMethod(
++                                access, methodName, descriptor, signature, exceptions);
++                    }
++                };
++        for (int funcId = start; funcId < end; funcId++) {
++            new ClassReader(functionUnit(internalName, funcId, keys[funcId - start]))
++                    .accept(copier, 0);
++        }
++        byte[] bytes = groupWriter.toByteArray();
++        if (cachedGroup != null && !java.util.Arrays.equals(cachedGroup, bytes)) {
++            throw new WasmEngineException(
++                    "function cache: the cached class " + name + " differs from a fresh build");
++        }
++        collector.put(name, bytes);
++        if (groupKey != null && cachedGroup == null) {
++            functionCache.put(groupKey, bytes);
++        }
++    }
++
++    private static DataOutputStream digestStream(MessageDigest md) {
++        return new DataOutputStream(
++                new BufferedOutputStream(
++                        new DigestOutputStream(OutputStream.nullOutputStream(), md), 1 << 14));
++    }
++
++    private int[] functionTypeIndices;
++
++    private int functionTypeIndex(int funcId) {
++        if (functionTypeIndices == null) {
++            var indices = new int[functionTypes.size()];
++            for (int i = 0; i < indices.length; i++) {
++                indices[i] = analyzer.functionTypeIndex(i);
++            }
++            functionTypeIndices = indices;
++        }
++        return functionTypeIndices[funcId];
++    }
++
++    // The classes besides the FuncGroups (the main class, MachineCall, the dispatch and bridge
++    // classes, Shaded) depend on the module's layout, not on function bodies: every function's
++    // index, type, method name and tail-call flag, the module context and the interpreted set.
++    // A compile stores them under the layout key; a compile whose layout key is stored (an edit
++    // that keeps every signature) reuses them and builds only the FuncGroups.
++    private static final int LAYOUT_FORMAT = 1;
++
++    private String layoutKey(int initialMaxFunctionsPerClass, Set<Integer> initialInterpreted)
++            throws IOException, NoSuchAlgorithmException {
++        var md = MessageDigest.getInstance("SHA-256");
++        var out = digestStream(md);
++        out.writeUTF("layout");
++        out.writeInt(LAYOUT_FORMAT);
++        out.write(moduleContextDigest());
++        out.writeInt(initialMaxFunctionsPerClass);
++        var interpreted = new ArrayList<>(initialInterpreted);
++        java.util.Collections.sort(interpreted);
++        out.writeInt(interpreted.size());
++        for (int f : interpreted) {
++            out.writeInt(f);
++        }
++        out.writeInt(functionImports);
++        out.writeInt(functionTypes.size());
++        for (int funcId = 0; funcId < functionTypes.size(); funcId++) {
++            writeFunctionRef(out, funcId);
++        }
++        out.flush();
++        return "l" + hex(md.digest());
++    }
++
++    private void storeLayout(int initialMaxFunctionsPerClass, Set<Integer> initialInterpreted) {
++        try {
++            var bout = new ByteArrayOutputStream();
++            var out = new DataOutputStream(bout);
++            out.writeInt(LAYOUT_FORMAT);
++            out.writeBoolean(useBridgeClasses);
++            out.writeInt(bridgeChunkSize);
++            out.writeInt(maxFunctionsPerClass);
++            var interpreted = new ArrayList<>(interpretedFunctions);
++            java.util.Collections.sort(interpreted);
++            out.writeInt(interpreted.size());
++            for (int f : interpreted) {
++                out.writeInt(f);
++            }
++            String groupPrefix = className + "FuncGroup_";
++            var classes = new ArrayList<Map.Entry<String, byte[]>>();
++            for (var e : collector.classBytes().entrySet()) {
++                if (!e.getKey().startsWith(groupPrefix)) {
++                    classes.add(e);
++                }
++            }
++            out.writeUTF(collector.mainClassName());
++            out.writeInt(classes.size());
++            for (var e : classes) {
++                out.writeUTF(e.getKey());
++                out.writeInt(e.getValue().length);
++                out.write(e.getValue());
++            }
++            out.flush();
++            String key = layoutKey(initialMaxFunctionsPerClass, initialInterpreted);
++            byte[] bundle = bout.toByteArray();
++            if (VERIFY_FUNCTION_CACHE) {
++                byte[] cached = functionCache.get(key);
++                if (cached != null) {
++                    if (!java.util.Arrays.equals(cached, bundle)) {
++                        throw new WasmEngineException(
++                                "function cache: the cached layout classes differ from a fresh"
++                                        + " build (key "
++                                        + key
++                                        + ")");
++                    }
++                    return;
++                }
++            }
++            functionCache.put(key, bundle);
++        } catch (IOException e) {
++            throw new UncheckedIOException(e);
++        } catch (NoSuchAlgorithmException e) {
++            throw new WasmEngineException(e);
++        }
++    }
++
++    // null: no stored layout, or the stored one does not fit this module (a different interpreted
++    // set, or a FuncGroup that no longer fits its class): the caller compiles everything.
++    private CompilerResult compileFromLayout(
++            int initialMaxFunctionsPerClass, Set<Integer> initialInterpreted) {
++        try {
++            byte[] bundle =
++                    functionCache.get(layoutKey(initialMaxFunctionsPerClass, initialInterpreted));
++            if (bundle == null) {
++                return null;
++            }
++            var in = new DataInputStream(new ByteArrayInputStream(bundle));
++            if (in.readInt() != LAYOUT_FORMAT) {
++                return null;
++            }
++            boolean bridges = in.readBoolean();
++            int bridgeChunk = in.readInt();
++            int chunk = in.readInt();
++            var interpreted = new HashSet<Integer>();
++            for (int i = in.readInt(); i > 0; i--) {
++                interpreted.add(in.readInt());
++            }
++            if (!interpreted.equals(initialInterpreted)) {
++                return null;
++            }
++            String mainName = in.readUTF();
++            var classes = new LinkedHashMap<String, byte[]>();
++            for (int i = in.readInt(); i > 0; i--) {
++                String name = in.readUTF();
++                byte[] bytes = new byte[in.readInt()];
++                in.readFully(bytes);
++                classes.put(name, bytes);
++            }
++            useBridgeClasses = bridges;
++            bridgeChunkSize = bridgeChunk;
++            if (bridges) {
++                var bridgePrefix = internalClassName(className) + "CallIndirectBridge_";
++                callIndirectClassResolver =
++                        typeId -> bridgePrefix + ((typeId / bridgeChunk) * bridgeChunk);
++            }
++            maxFunctionsPerClass = chunk;
++            int totalFunctions = functionImports + module.functionSection().functionCount();
++            for (int start = 0; start < totalFunctions; start += chunk) {
++                compileFuncGroupFromUnits(
++                        collector,
++                        classNameForFuncGroup(className, start),
++                        start,
++                        min(start + chunk, totalFunctions));
++            }
++            for (var e : classes.entrySet()) {
++                if (!e.getKey().equals(mainName)) {
++                    collector.put(e.getKey(), e.getValue());
++                }
++            }
++            collector.putMainClass(mainName, classes.get(mainName));
++            return new CompilerResult(collector, Set.copyOf(interpretedFunctions));
++        } catch (ClassTooLargeException | MethodTooLargeException e) {
++            collector = classCollectorFactory.get();
++            useBridgeClasses = false;
++            bridgeChunkSize = 0;
++            callIndirectClassResolver = null;
++            maxFunctionsPerClass = initialMaxFunctionsPerClass;
++            interpretedFunctions.clear();
++            interpretedFunctions.addAll(initialInterpreted);
++            return null;
++        } catch (IOException e) {
++            throw new UncheckedIOException(e);
++        } catch (NoSuchAlgorithmException e) {
++            throw new WasmEngineException(e);
++        }
++    }
++
++    private byte[] functionUnit(String groupInternalName, int funcId, String key) {
++        if (key != null) {
++            byte[] cached = functionCache.get(key);
++            if (cached != null) {
++                if (VERIFY_FUNCTION_CACHE) {
++                    byte[] fresh = compileFunctionUnit(groupInternalName, funcId);
++                    if (!java.util.Arrays.equals(cached, fresh)) {
++                        throw new WasmEngineException(
++                                "function cache: the cached unit of function "
++                                        + funcId
++                                        + " differs from a fresh compile (key "
++                                        + key
++                                        + ")");
++                    }
++                }
++                return cached;
++            }
++        }
++        byte[] unit = compileFunctionUnit(groupInternalName, funcId);
++        if (key != null) {
++            functionCache.put(key, unit);
++        }
++        return unit;
++    }
++
++    private byte[] compileFunctionUnit(String groupInternalName, int funcId) {
++        ClassWriter binaryWriter = newClassWriter();
++        ClassVisitor classWriter = shadedClassRemapper(binaryWriter, className);
++        classWriter.visit(
++                Opcodes.V11,
++                Opcodes.ACC_FINAL | Opcodes.ACC_SUPER,
++                groupInternalName,
++                null,
++                getInternalName(Object.class),
++                null);
++        emitFunctionGroup(funcId, funcId + 1, internalClassName(className)).accept(classWriter);
++        return binaryWriter.toByteArray();
++    }
++
++    // null: not cached (an import's host stub, or a function the interpreter runs)
++    private String functionKey(int funcId) {
++        if (funcId < functionImports || interpretedFunctions.contains(funcId)) {
++            return null;
++        }
++        try {
++            var md = MessageDigest.getInstance("SHA-256");
++            var out = digestStream(md);
++            out.write(moduleContextDigest());
++            out.writeInt(maxFunctionsPerClass);
++            out.writeBoolean(useBridgeClasses);
++            out.writeInt(useBridgeClasses ? bridgeChunkSize : 0);
++            writeFunctionRef(out, funcId);
++            var body = module.codeSection().getFunctionBody(funcId - functionImports);
++            out.writeInt(body.localTypes().size());
++            for (var t : body.localTypes()) {
++                out.writeLong(t.id());
++            }
++            var instructions = body.instructions();
++            out.writeInt(instructions.size());
++            int base = instructions.isEmpty() ? 0 : instructions.get(0).address();
++            for (AnnotatedInstruction ins : instructions) {
++                out.writeInt(ins.opcode().ordinal());
++                out.writeInt(ins.address() - base);
++                long[] ops = ins.operands();
++                out.writeInt(ops.length);
++                for (long op : ops) {
++                    out.writeLong(op);
++                }
++                out.writeInt(ins.depth());
++                out.writeInt(ins.labelTrue());
++                out.writeInt(ins.labelFalse());
++                var table = ins.labelTable();
++                out.writeInt(table == null ? -1 : table.size());
++                if (table != null) {
++                    for (int label : table) {
++                        out.writeInt(label);
++                    }
++                }
++                var catches = ins.catches();
++                out.writeInt(catches == null ? -1 : catches.size());
++                if (catches != null) {
++                    for (CatchOpCode.Catch c : catches) {
++                        out.writeUTF(String.valueOf(c.opcode()));
++                        out.writeInt(c.tag());
++                        out.writeInt(c.label());
++                    }
++                }
++                var scope = ins.scope();
++                out.writeInt(scope == null ? Integer.MIN_VALUE : scope.address() - base);
++                switch (ins.opcode()) {
++                    case CALL:
++                    case RETURN_CALL:
++                    case REF_FUNC:
++                        writeFunctionRef(out, (int) ops[0]);
++                        break;
++                    case GLOBAL_GET:
++                    case GLOBAL_SET:
++                        out.writeLong(analyzer.globalTypes().get((int) ops[0]).id());
++                        break;
++                    default:
++                        break;
++                }
++            }
++            out.flush();
++            return hex(md.digest());
++        } catch (IOException e) {
++            throw new UncheckedIOException(e);
++        } catch (NoSuchAlgorithmException e) {
++            throw new WasmEngineException(e);
++        }
++    }
++
++    private void writeFunctionRef(DataOutputStream out, int funcId) throws IOException {
++        out.writeInt(funcId);
++        out.writeInt(functionTypeIndex(funcId));
++        writeFunctionType(out, functionTypes.get(funcId));
++        out.writeBoolean(tailCallFunctions[funcId]);
++        out.writeUTF(methodName(funcId));
++    }
++
++    private byte[] moduleContextDigest() throws IOException, NoSuchAlgorithmException {
++        if (moduleContextDigest != null) {
++            return moduleContextDigest;
++        }
++        var buf = new ByteArrayOutputStream();
++        var out = new DataOutputStream(buf);
++        out.writeUTF(FUNCTION_CACHE_VERSION);
++        out.writeUTF(className);
++        out.writeBoolean(moduleHasTailCalls);
++        out.writeBoolean(moduleHasObjectRefs);
++        out.writeInt(tailCallTypes.length);
++        for (boolean b : tailCallTypes) {
++            out.writeBoolean(b);
++        }
++        var refTypes = new ArrayList<>(callRefTypeIds);
++        java.util.Collections.sort(refTypes);
++        out.writeInt(refTypes.size());
++        for (int t : refTypes) {
++            out.writeInt(t);
++        }
++        var ts = module.typeSection();
++        out.writeInt(ts.typeCount());
++        for (int i = 0; i < ts.typeCount(); i++) {
++            out.writeInt(ts.getRecType(i).subTypes().length);
++        }
++        out.writeInt(ts.subTypeCount());
++        for (int i = 0; i < ts.subTypeCount(); i++) {
++            writeSubType(out, ts.getSubType(i));
++        }
++        var imports = module.importSection();
++        out.writeInt(imports.importCount());
++        for (int i = 0; i < imports.importCount(); i++) {
++            writeImport(out, imports.getImport(i));
++        }
++        var tables = WasmAnalyzer.getTableTypes(module);
++        out.writeInt(tables.size());
++        for (var t : tables) {
++            out.writeLong(t.id());
++        }
++        var tags = module.tagSection();
++        if (tags.isPresent()) {
++            TagType[] tagTypes = tags.get().types();
++            out.writeInt(tagTypes.length);
++            for (TagType t : tagTypes) {
++                out.writeByte(t.attribute());
++                out.writeInt(t.typeIdx());
++            }
++        } else {
++            out.writeInt(-1);
++        }
++        out.flush();
++        moduleContextDigest = MessageDigest.getInstance("SHA-256").digest(buf.toByteArray());
++        return moduleContextDigest;
++    }
++
++    private static void writeFunctionType(DataOutputStream out, FunctionType type)
++            throws IOException {
++        out.writeInt(type.params().size());
++        for (var t : type.params()) {
++            out.writeLong(t.id());
++        }
++        out.writeInt(type.returns().size());
++        for (var t : type.returns()) {
++            out.writeLong(t.id());
++        }
++    }
++
++    private static void writeSubType(DataOutputStream out, SubType st) throws IOException {
++        int[] supers = st.typeIdx();
++        out.writeInt(supers == null ? -1 : supers.length);
++        if (supers != null) {
++            for (int s : supers) {
++                out.writeInt(s);
++            }
++        }
++        out.writeBoolean(st.isFinal());
++        CompType ct = st.compType();
++        if (ct.funcType() != null) {
++            out.writeByte(0);
++            writeFunctionType(out, ct.funcType());
++        } else if (ct.structType() != null) {
++            out.writeByte(1);
++            FieldType[] fields = ct.structType().fieldTypes();
++            out.writeInt(fields.length);
++            for (FieldType f : fields) {
++                writeFieldType(out, f);
++            }
++        } else if (ct.arrayType() != null) {
++            out.writeByte(2);
++            writeFieldType(out, ct.arrayType().fieldType());
++        } else {
++            out.writeByte(3);
++        }
++    }
++
++    private static void writeFieldType(DataOutputStream out, FieldType f) throws IOException {
++        var s = f.storageType();
++        if (s.valType() != null) {
++            out.writeByte(0);
++            out.writeLong(s.valType().id());
++        } else {
++            out.writeByte(1);
++            out.writeInt(s.packedType().ID());
++        }
++        out.writeInt(f.mut() == null ? -1 : f.mut().id());
++    }
++
++    private static void writeImport(DataOutputStream out, Import imp) throws IOException {
++        out.writeUTF(imp.getClass().getName());
++        out.writeUTF(imp.module());
++        out.writeUTF(imp.name());
++        if (imp instanceof FunctionImport) {
++            out.writeInt(((FunctionImport) imp).typeIndex());
++        } else if (imp instanceof GlobalImport) {
++            var g = (GlobalImport) imp;
++            out.writeLong(g.type().id());
++            out.writeInt(g.mutabilityType().id());
++        } else if (imp instanceof TableImport) {
++            var t = (TableImport) imp;
++            out.writeLong(t.entryType().id());
++            out.writeLong(t.limits().min());
++            out.writeLong(t.limits().max());
++            out.writeBoolean(t.limits().shared());
++        } else if (imp instanceof MemoryImport) {
++            var m = ((MemoryImport) imp).limits();
++            out.writeInt(m.initialPages());
++            out.writeInt(m.maximumPages());
++            out.writeBoolean(m.shared());
++        } else if (imp instanceof TagImport) {
++            var t = ((TagImport) imp).tagType();
++            out.writeByte(t.attribute());
++            out.writeInt(t.typeIdx());
++        }
++    }
++
++    private static String hex(byte[] bytes) {
++        var sb = new StringBuilder(bytes.length * 2);
++        for (byte b : bytes) {
++            sb.append(Character.forDigit((b >> 4) & 0xf, 16)).append(Character.forDigit(b & 0xf, 16));
++        }
++        return sb.toString();
++    }
+ }
+-- 
+2.47.3
+

@@ -1,0 +1,79 @@
+# kernel-next: the proof on pair fa6ad04c38609363 (session helper kn2/proof.sh; tests as written), 2026-11-30
+tree e95b6c0131bc · kernel pair fa6ad04c38609363 · 07:57 PM ET load 0.29 0.09 0.03
+== one-thread tests, two lanes (07:57 PM ET)
+-- lane a
+VS-TEST: files=8 pass=8 fail=0 walled=0
+-- lane b
+VS-TEST: files=9 pass=8 fail=0 walled=1
+== four threads (08:03 PM ET)
+-- vs run --max-threads 4 test/vs/par_ordered_steps_test.vs
+27 passed, 0 failed
+-- vs run --max-threads 4 test/vs/par_light_steps_test.vs
+18 passed, 0 failed
+-- vs run --max-threads 4 test/vs/auto_par_scan_test.vs
+FAIL: (split-as-cores? 0)
+47 passed, 1 failed
+== rows, three processes, one thread (08:05 PM ET) load 2.40 2.28 1.33
+-- kn_rows run 1 load 2.40 2.28 1.33
+ROW served2 ns/op 1.22 allocs/op 0.0 = 40000
+ROW esc2 ns/op 8075.71 allocs/op 14.0 = 2
+ROW esc8 ns/op 30282.63 allocs/op 32.0 = 8
+ROW rec ns/op 12130.75 allocs/op 20.0 = 40000
+ROW map-assoc ns/op 2493.95 allocs/op 3.81 = 1000
+ROW vec-assoc ns/op 31716.6 allocs/op 8.49 = 1000
+-- kn_rows run 2 load 2.31 2.26 1.35
+ROW served2 ns/op 0.95 allocs/op 0.0 = 40000
+ROW esc2 ns/op 8886.84 allocs/op 14.0 = 2
+ROW esc8 ns/op 28935.52 allocs/op 32.0 = 8
+ROW rec ns/op 11614.51 allocs/op 20.0 = 40000
+ROW map-assoc ns/op 2226.21 allocs/op 3.81 = 1000
+ROW vec-assoc ns/op 27814.95 allocs/op 8.49 = 1000
+-- kn_rows run 3 load 2.24 2.25 1.36
+ROW served2 ns/op 3.22 allocs/op 0.0 = 40000
+ROW esc2 ns/op 8783.86 allocs/op 14.0 = 2
+ROW esc8 ns/op 28307.58 allocs/op 32.0 = 8
+ROW rec ns/op 11372.4 allocs/op 20.0 = 40000
+ROW map-assoc ns/op 3617.44 allocs/op 3.81 = 1000
+ROW vec-assoc ns/op 26427.79 allocs/op 8.49 = 1000
+-- prim_rows run 1 load 2.54 2.32 1.40
+ROW closure-call 5000650000 med 1.58046 min 1.5342
+ROW hof-call 5000250000 med 1.67195 min 1.50402
+ROW kw-lookup 200000 med 0.96704 min 0.91971
+ROW map-assoc 1000 med 2613.07093 min 2278.16755
+ROW vec-assoc 1000 med 32610.34643 min 32036.76234
+ROW record-field 500000 med 960.60817 min 952.88452
+ROW record-new 200000 med 13494.22415 min 13053.00451
+ROW alloc-vec2 200000 med 0.97301 min 0.91995
+ROW alloc-map2 200000 med 0.99336 min 0.96838
+ROW kw-eq 100000 med 28.2249 min 26.68705
+-- prim_rows run 2 load 2.39 2.32 1.54
+ROW closure-call 5000650000 med 1.49596 min 1.43297
+ROW hof-call 5000250000 med 1.42386 min 1.38438
+ROW kw-lookup 200000 med 0.90843 min 0.89042
+ROW map-assoc 1000 med 2500.744 min 2178.95279
+ROW vec-assoc 1000 med 29269.66181 min 28242.36236
+ROW record-field 500000 med 955.48574 min 951.39409
+ROW record-new 200000 med 12932.04603 min 12117.03516
+ROW alloc-vec2 200000 med 0.96692 min 0.91766
+ROW alloc-map2 200000 med 0.91831 min 0.91696
+ROW kw-eq 100000 med 25.86848 min 25.39249
+-- prim_rows run 3 load 4.03 2.86 1.84
+ROW closure-call 5000650000 med 1.41231 min 1.36628
+ROW hof-call 5000250000 med 1.39035 min 1.36348
+ROW kw-lookup 200000 med 0.94487 min 0.9172
+ROW map-assoc 1000 med 2439.70811 min 2190.60085
+ROW vec-assoc 1000 med 29303.78563 min 28879.95258
+ROW record-field 500000 med 1041.7006 min 1005.65283
+ROW record-new 200000 med 12489.42467 min 12199.43319
+ROW alloc-vec2 200000 med 0.86676 min 0.86549
+ROW alloc-map2 200000 med 0.86762 min 0.86623
+ROW kw-eq 100000 med 25.93532 min 24.60218
+DONE 08:13 PM ET
+
+# lane b's walled file
+  WALLED(run: form 11 vs.interop/register-class!) vs/p1_generic_paths_interop_test.vs
+VS-TEST: files=9 pass=8 fail=0 walled=1
+# the same file on the tree's shipped pair
+tree e95b6c0131bc · the tree's shipped pair 9294ea75bffbbb6e · 08:09 PM ET
+VS-TEST: files=1 pass=1 fail=0 walled=0
+DONE 08:09 PM ET

@@ -11,15 +11,17 @@
  * compiled, holds an import slot bound to the promoted function.
  *
  *   cc -o <aot>/out/test-run <aot>/test/run.c && <aot>/out/test-run [case...]
- *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy multi link pwrite (default: all)
+ *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy multi link pwrite killed (default: all)
  *   env: WASMTIME (default wasmtime), WASM_TOOLS (default wasm-tools), JAVA (default java), LIMIT (seconds per run,
  *        default 60; a run past it fails with 124, timeout's code), VS_AOT_CACHE (vs-aot's own), VS_TEST_NAMED (1: every
  *        module built named — a names file beside it: ModC --names and vs-aot's object cache)
  * The executable finds the tools beside itself (aot/out, made by aot/build.c) and the cases in ../test.
  */
 #define _GNU_SOURCE
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <ftw.h>
 #include <limits.h>
 #include <signal.h>
 #include <spawn.h>
@@ -238,6 +240,64 @@ static void tiers(const char *m, const char *l, char *const args[], int nargs) {
 #undef ARGS
 }
 
+static void verdict(const char *label, int ok, const char *why) {
+  if (ok) { PASS++; printf("  pass  %s\n", label); return; }
+  FAIL++;
+  if (strlen(FAILED) + strlen(label) + 2 < sizeof FAILED) { strcat(FAILED, " "); strcat(FAILED, label); }
+  printf("  FAIL  %s: %s\n", label, why);
+}
+static int rm_one(const char *p, const struct stat *sb, int f, struct FTW *w) { (void) sb; (void) f; (void) w; return remove(p); }
+static void rm_tree(const char *p) { nftw(p, rm_one, 16, FTW_DEPTH | FTW_PHYS); }
+static int entry_ending(const char *dir, const char *suffix) { /* does dir hold an entry whose name ends in suffix */
+  DIR *d = opendir(dir);
+  struct dirent *e;
+  int hit = 0;
+  size_t k = strlen(suffix);
+  if (!d) return 0;
+  while (!hit && (e = readdir(d)) != 0) { size_t L = strlen(e->d_name); hit = L > k && !strcmp(e->d_name + L - k, suffix); }
+  closedir(d);
+  return hit;
+}
+
+/* killed: vs-aot's emit step ended by a signal (JAVA is this executable under the name fake-java-killed, which
+ * SIGKILLs itself, as the kernel's OOM killer does to a JVM on a memory-starved machine) names the signal, keeps its
+ * log at <key>.killed, NOT at <key>.failed, so the next launch (the real java) builds the module without VS_AOT_RETRY */
+static void killed_case(void) {
+  /* the smallest module the build takes: one memory, an empty _start (written here: no wasm-tools needed) */
+  static const unsigned char mod[] = {0, 'a', 's', 'm', 1, 0, 0, 0, 1, 4, 1, 0x60, 0, 0, 3, 2, 1, 0, 5, 3, 1, 0, 1,
+                                      7, 0x13, 2, 6, '_', 's', 't', 'a', 'r', 't', 0, 0, 6, 'm', 'e', 'm', 'o', 'r', 'y',
+                                      2, 0, 0x0a, 4, 1, 2, 0, 0x0b};
+  char fake[PATH_MAX + 32], cache[PATH_MAX + 32], self[PATH_MAX + 32];
+  { FILE *f = fopen("killed.wasm", "wb"); if (!f || fwrite(mod, 1, sizeof mod, f) != sizeof mod) die("cannot write ", "killed.wasm"); fclose(f); }
+  snprintf(self, sizeof self, "%s/test-run", OUT);
+  snprintf(fake, sizeof fake, "%s/fake-java-killed", WORK);
+  remove(fake);
+  if (symlink(self, fake) != 0) die("cannot link ", fake);
+  snprintf(cache, sizeof cache, "%s/killed-cache", WORK);
+  rm_tree(cache);
+  mkdir(cache, 0755);
+  setenv("VS_AOT_CACHE", cache, 1);
+  setenv("VS_AOT_ENDIVE_JAR", JAR, 1);
+  setenv("JAVA", fake, 1);
+  int rc;
+  { char *a[] = {tool("vs-aot"), "--build", "killed.wasm", 0}; rc = run(a, "killed.path", "killed.err", 0); }
+  size_t n;
+  char *e = slurp("killed.err", &n);
+  verdict("killed: exit 72", rc == 72, e ? e : "");
+  verdict("killed: names the signal", e && strstr(e, "killed by signal 9"), e ? e : "");
+  verdict("killed: kept as .killed, not .failed", !entry_ending(cache, ".failed") && entry_ending(cache, ".killed"), cache);
+  free(e);
+  setenv("JAVA", JAVA, 1);
+  { char *a[] = {tool("vs-aot"), "--build", "killed.wasm", 0}; rc = run(a, "killed.path", "killed.err", 0); }
+  e = slurp("killed.err", &n);
+  verdict("killed: next launch builds", rc == 0, e ? e : "");
+  free(e);
+  unsetenv("VS_AOT_CACHE");
+  unsetenv("VS_AOT_ENDIVE_JAR");
+  rm_tree(cache);
+  remove(fake);
+}
+
 static void grep_print(const char *path, const char *a, const char *b) { /* the swap/promotion lines, indented */
   size_t n;
   char *s = slurp(path, &n), *line, *save = 0;
@@ -249,6 +309,7 @@ static void grep_print(const char *path, const char *a, const char *b) { /* the 
 
 int main(int argc, char **argv) {
   char self[PATH_MAX];
+  { const char *b = strrchr(argv[0], '/'); if (!strcmp(b ? b + 1 : argv[0], "fake-java-killed")) raise(SIGKILL); }
   ssize_t r = readlink("/proc/self/exe", self, sizeof self - 1);
   if (r <= 0) die("cannot find this executable", "");
   self[r] = 0;
@@ -273,7 +334,7 @@ int main(int argc, char **argv) {
   }
   mkdir(WORK, 0755);
   if (chdir(WORK) != 0) die("cannot enter ", WORK);
-  const char *all[] = {"ops", "ctl", "exn", "atomics", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite"};
+  const char *all[] = {"ops", "ctl", "exn", "atomics", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link", "pwrite", "killed"};
   int nc = argc > 1 ? argc - 1 : (int) (sizeof all / sizeof *all);
   for (int c = 0; c < nc; c++) {
     const char *cs = argc > 1 ? argv[c + 1] : all[c];
@@ -304,6 +365,8 @@ int main(int argc, char **argv) {
       { char *a[] = {tool("vs-interp"), "--dir", "pw-interp::/", "pwrite.vsi", "pwrite.wasm", 0}; check("pwrite interp", "pwrite", a); }
       if (REFUSED[0]) printf("  skip  %-28s no compiled tier: %s\n", "pwrite native", REFUSED);
       else { char *a[] = {tool("vs-load"), "--dir", "pw-native::/", "./pwrite.so", "pwrite.wasm", 0}; check("pwrite native", "pwrite", a); }
+    } else if (!strcmp(cs, "killed")) {
+      killed_case();
     } else if (!strcmp(cs, "args-exit")) {
       prep("args-exit");
       char *x[] = {"a", "b"};

@@ -38,6 +38,11 @@
 #include <sys/mman.h>
 #if defined(__linux__) || defined(__APPLE__)
 #include <sys/random.h>
+#if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
+  #define st_mtim st_mtimespec
+  #define st_atim st_atimespec
+  #define st_ctim st_ctimespec
+#endif
 #endif
 
 #define WASI "wasi_snapshot_preview1"
@@ -812,11 +817,22 @@ static uint32_t strhash(const char *s) {
   return h;
 }
 
+#ifdef VS_LOAD_LINKED
+/* THE LINKED LOADER (docs/release/DISTRIBUTION.md, R4): this file compiled with -DVS_LOAD_LINKED and linked with one
+ * module's objects (vs-aot --objects) is that program as one executable — no dlopen, the module's vsmod_describe
+ * resolved at link time; `cc -static` makes it the static shape, a plain link the dynamic one */
+const vsmod_desc *vsmod_describe(void);
+#endif
 static module *module_open(const char *path) {
+#ifdef VS_LOAD_LINKED
+  void *so = 0;
+  vsmod_describe_fn describe = vsmod_describe;
+#else
   void *so = dlopen(path, RTLD_NOW | RTLD_LOCAL);
   if (!so) { refused("dlopen: %s", dlerror()); return 0; }
   vsmod_describe_fn describe = (vsmod_describe_fn) dlsym(so, "vsmod_describe");
   if (!describe) { refused("%s exports no vsmod_describe", path); return 0; }
+#endif
   const vsmod_desc *d = describe();
   if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
   module *m = calloc(1, sizeof *m);
@@ -863,6 +879,7 @@ static void *wasi_fn(const vsmod_import *im) {
   return 0;
 }
 
+static void *vsmodule_fn(const vsmod_import *im);   /* vs-module.h: the vs.module imports (load, call, free) */
 static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx) {
   const provider *p = provider_of(im->module);
   const vsmod_export *ex = p ? export_find(p->m, im->name) : 0;
@@ -877,6 +894,7 @@ static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint
         return 1;
       }
       void *fn = wasi_fn(im);
+      if (!fn) fn = vsmodule_fn(im);
       if (!fn) return 0;
       I->fimp[kidx] = (vs_ref) {code, fn, I};
       return 1;
@@ -984,6 +1002,7 @@ static vs_thread MAIN_THR;
 static thost MAIN_TH;
 
 #include "vs-term.h"
+#include "vs-module.h"
 
 static double now_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
 static double T0, T_DL, T_INIT, T_END;
@@ -1044,8 +1063,27 @@ static void on_host_signal(int s) {
  * memories, tables, exceptions, wait/notify, WASI, instantiation — and brings its own main */
 #ifndef VSRT_NO_MAIN
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
+#endif
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   int a = 1;
+#ifdef VS_LOAD_LINKED
+  /* the linked program's command line is the guest's: the loader's options are fixed — this process's environment,
+   * `/` preopened as `/` (as `vs run` grants a program), the vs.host bridge — then the module, argv0 and the args */
+  {
+    static char root[] = "/::/";   /* writable: the --dir parse splits it in place */
+    static char *pre[] = {"--inherit-env", "--dir", root, "--host", "(linked)"};
+    int np = (int) (sizeof pre / sizeof pre[0]);
+    char **nv = calloc((size_t) (argc + np + 2), sizeof *nv);
+    if (!nv) { fprintf(stderr, "vs-load: out of memory\n"); return 71; }
+    nv[0] = argv[0];
+    for (int k = 0; k < np; k++) nv[1 + k] = pre[k];
+    for (int k = 0; k < argc; k++) nv[1 + np + k] = argv[k];
+    argv = nv;   /* argv0, the fixed options, the module, then argv0 and its args again */
+    argc += np + 1;
+  }
+#endif
   /* --or-exec <argv...> --: a refusal before the guest's first instruction execs that argv in this process's place
    * (a launcher passes the wasmtime call it was given), so a module the native tier cannot load still runs — one
    * process, its exit code and signals the caller's, nothing of the guest run twice */
@@ -1061,8 +1099,13 @@ int main(int argc, char **argv) {
   for (;;) {
     /* --env K=V (wasmtime's flag), --inherit-env (this process's whole environment), --host (the vs.host bridge:
      * vs-bridge.h; announces VS_HOST=native VS_HOST_OPS=proc) */
+#ifdef _WIN32   /* the guest's form of a drive path: /C:/… (win32/vs_platform.h, THE WASI PATH BOUNDARY) */
+    if (a + 1 < argc && !strcmp(argv[a], "--env")) { genv_set(vs_guest_env(argv[a + 1])); a += 2; continue; }
+    if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(vs_guest_env(*e)); a++; continue; }
+#else
     if (a + 1 < argc && !strcmp(argv[a], "--env")) { genv_set(argv[a + 1]); a += 2; continue; }
     if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(*e); a++; continue; }
+#endif
     if (a < argc && !strcmp(argv[a], "--host")) {
       BRIDGE = 1;
       signal(SIGPIPE, SIG_IGN);   /* a write to a closed pipe or socket answers EPIPE, as under wasmtime */

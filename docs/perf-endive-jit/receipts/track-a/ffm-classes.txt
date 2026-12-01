@@ -1,0 +1,24 @@
+FFM bindings: fib -O cache hit via java @.work/host/endive-wasm-run.args; B = 1f80babd3b (a downcall handle per C signature), A = one shared downcall handle (fn address + 10 longs -> long); n=9 alternating B A; 2026-11-30 13:50 EST
+classes loaded outside the AOT cache on this run (one -Xlog:class+load run each): B 311 (241 LambdaForm adapters incl. archived-name ones; 189 generated, 12 downcall stubs), A 168 (57 generated LambdaForms, 1 downcall stub)
+load before: 18.08 14.59 20.77
+B run1 329 ms out=196418 load=18.08 :ms {:key 21, :index true, :engine-wait 17, :deserialize 9, :prepare 48, :run 72}
+A run1 495 ms out=196418 load=17.99 :ms {:key 31, :index true, :engine-wait 5, :deserialize 8, :prepare 47, :run 75}
+B run2 524 ms out=196418 load=17.99 :ms {:key 28, :index true, :engine-wait 33, :deserialize 13, :prepare 76, :run 82}
+A run2 331 ms out=196418 load=17.99 :ms {:key 18, :index true, :engine-wait 4, :deserialize 5, :prepare 28, :run 47}
+B run3 428 ms out=196418 load=17.99 :ms {:key 34, :index true, :engine-wait 26, :deserialize 12, :prepare 77, :run 100}
+A run3 417 ms out=196418 load=17.99 :ms {:key 41, :index true, :engine-wait 0, :deserialize 9, :prepare 51, :run 56}
+B run4 757 ms out=196418 load=17.99 :ms {:key 111, :index true, :engine-wait 29, :deserialize 8, :prepare 151, :run 140}
+A run4 692 ms out=196418 load=17.99 :ms {:key 43, :index true, :engine-wait 17, :deserialize 11, :prepare 72, :run 52}
+B run5 621 ms out=196418 load=17.99 :ms {:key 37, :index true, :engine-wait 41, :deserialize 10, :prepare 93, :run 127}
+A run5 500 ms out=196418 load=17.99 :ms {:key 47, :index true, :engine-wait 0, :deserialize 7, :prepare 56, :run 62}
+B run6 508 ms out=196418 load=17.99 :ms {:key 30, :index true, :engine-wait 23, :deserialize 8, :prepare 62, :run 87}
+A run6 279 ms out=196418 load=17.59 :ms {:key 21, :index true, :engine-wait 0, :deserialize 5, :prepare 29, :run 47}
+B run7 333 ms out=196418 load=17.59 :ms {:key 20, :index true, :engine-wait 13, :deserialize 6, :prepare 41, :run 74}
+A run7 316 ms out=196418 load=17.59 :ms {:key 17, :index true, :engine-wait 5, :deserialize 9, :prepare 33, :run 50}
+B run8 394 ms out=196418 load=17.59 :ms {:key 24, :index true, :engine-wait 24, :deserialize 6, :prepare 56, :run 73}
+A run8 308 ms out=196418 load=17.59 :ms {:key 24, :index true, :engine-wait 6, :deserialize 5, :prepare 36, :run 49}
+B run9 355 ms out=196418 load=17.59 :ms {:key 16, :index true, :engine-wait 21, :deserialize 8, :prepare 47, :run 76}
+A run9 306 ms out=196418 load=17.59 :ms {:key 22, :index true, :engine-wait 8, :deserialize 4, :prepare 35, :run 47}
+load after: 17.59 14.60 20.71
+medians (ms): wall B 428 A 331 | prepare B 62 A 36 | engine-wait B 24 A 5 | run B 82 A 50; all 18 runs printed 196418
+cause (-Xlog:class+load+cause, B): ~100 generated classes under AbstractLinker.downcallHandle (one binding recipe per signature) and ~120 under invokeWithArguments (an asType adapter per signature); A leaves the first call's handle + adapter (~23) and unrelated JDK ones

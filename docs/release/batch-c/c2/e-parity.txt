@@ -1,0 +1,55 @@
+=== parity: tree 25868c2d3e, cache /var/tmp/batch-c/seed1, 2026-11-30 17:03:05 ET, load 16.35 29.10 31.63, 8 cpus
+[nocache] 94240 ms rc=0 form=(println "a") out=a err=
+[miss] 190 ms rc=0 form=(println "a") out=a err=
+[hit] 23 ms rc=0 form=(println "a") out=a err=
+  PARITY same rc+stdout+stderr off/miss/hit
+[nocache] 83331 ms rc=0 form=nil out='' err=
+[miss] 256 ms rc=0 form=nil out='' err=
+[hit] 57 ms rc=0 form=nil out='' err=
+  PARITY same rc+stdout+stderr off/miss/hit
+[nocache] 115292 ms rc=0 form=(def x 41) out=41 err=
+[miss] 303 ms rc=0 form=(def x 41) out=41 err=
+[hit] 51 ms rc=0 form=(def x 41) out=41 err=
+  PARITY same rc+stdout+stderr off/miss/hit
+[nocache] 69184 ms rc=0 form=(do (println "hi") (+ 1 1)) out=$'hi\n2' err=
+[miss] 285 ms rc=0 form=(do (println "hi") (+ 1 1)) out=$'hi\n2' err=
+[hit] 37 ms rc=0 form=(do (println "hi") (+ 1 1)) out=$'hi\n2' err=
+  PARITY same rc+stdout+stderr off/miss/hit
+[nocache] 87308 ms rc=0 form=(str "x\n\n") out=x err=
+[miss] 272 ms rc=0 form=(str "x\n\n") out=x err=
+[hit] 52 ms rc=0 form=(str "x\n\n") out=x err=
+  PARITY same rc+stdout+stderr off/miss/hit
+[nocache] 74313 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}|
+[miss] 315 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}|
+[hit] 37 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}|
+  PARITY same rc+stdout+stderr off/miss/hit
+[nocache] 459008 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err=
+[miss] 242 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err=
+[hit] 44 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err=
+  PARITY same rc+stdout+stderr off/miss/hit
+=== invalidation and thread model
+1040 ms rc=0 out=6 err= :: bin/vs -e (+ 1 2 3)
+57 ms rc=0 out=6 err= :: bin/vs -e (+ 1 2 3)
+touched eval-render.vs
+753 ms rc=0 out=6 err= :: bin/vs -e (+ 1 2 3)
+52 ms rc=0 out=6 err= :: bin/vs -e (+ 1 2 3)
+15526 ms rc=0 out=6 err= :: env VS_SOURCEMAP=0 bin/vs -e (+ 1 2 3)
+45 ms rc=0 out=6 err= :: env VS_SOURCEMAP=0 bin/vs -e (+ 1 2 3)
+727 ms rc=0 out=6 err= :: bin/vs -e (+ 1 2 3)
+6479 ms rc=0 out=6 err= :: env VS_MAX_THREADS=1 bin/vs -e (+ 1 2 3)
+199 ms rc=0 out=6 err= :: env VS_MAX_THREADS=2 bin/vs -e (+ 1 2 3)
+373 ms rc=2 out='' err=vs: VS_WORKERS (1) is gone: a run takes a thread a core; cap the threads with VS_MAX_THREADS=N (or --max-threads N)| :: env VS_WORKERS=1 bin/vs -e (+ 1 2 3)
+=== warm timing: bin/vs -e '(+ 1 2 3)' after one miss, 17:19:56 ET, load 30.70 51.91 40.72
+run 1: 923 ms out=6
+run 2: 57 ms out=6
+run 3: 26 ms out=6
+run 4: 51 ms out=6
+run 5: 44 ms out=6
+run 6: 54 ms out=6
+run 7: 48 ms out=6
+run 8: 31 ms out=6
+run 9: 28 ms out=6
+run 10: 20 ms out=6
+run 11: 39 ms out=6
+run 12: 39 ms out=6
+=== end 17:19:57 ET, load 30.70 51.91 40.72

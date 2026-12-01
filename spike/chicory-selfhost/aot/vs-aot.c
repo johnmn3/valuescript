@@ -9,6 +9,8 @@
  *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host, --term, --plain,
  *                                       --names <file>) go to vs-load
  *   vs-aot --build <module.wasm>        build (or find) the module's native object; print its path
+ *   vs-aot --objects <module.wasm>      build (or find) the module's native object; print its objects, one a line in link
+ *                                       order (named builds), for a linked program (vs-load.c -DVS_LOAD_LINKED)
  *   vs-aot --built <module.wasm>        the module's native object when it is built already: its path, exit 0; else
  *                                       exit 1, nothing built (the run engine's warm test, vs.main.build/program-argv)
  *   vs-aot --ir <module.wasm>           translate (or find) the module for the interpreter (ModI's IR, cached by
@@ -17,6 +19,8 @@
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
  *                                       directory's name, one a line (a host building into the same cache reads it)
  *   vs-aot --toolchain-id               print the toolchain id
+ *   <I>/bin/<app> [args...]             THE INSTALLED APP (Release R5): this executable under another name runs
+ *                                       <I>/app/<app>.wasm, sources <I>/toolchain/aot, cache <I>/cache (main)
  *
  * The cache law (PROVIDER-SPEC P2): a module's artifacts live under <cache>/<key>,
  * key = sha256("toolchain:<id>\nmodule:<sha256 of the module>\n"); the toolchain id hashes every input of the C a
@@ -36,7 +40,12 @@
  *                                          compiler; its classes compiled once per source into the toolchain dir, the
  *                                          jar fetched once and checked against its pin), into <key>.tmp.<pid>, under
  *                                          the lock <key>.lock, published by one rename; a failure is kept at
- *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1
+ *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1 — but a
+ *                                          step the kernel KILLED is run again once (R4, 677ca941e1 / fdc0270c51); killed
+ *                                          twice, the signal is named, its log kept at <key>.killed (not .failed;
+ *                                          dbec3aeba7), and the next launch builds again. Batch C merge, 2026-11-30:
+ *                                          the two kill paths combined, both tests kept (test/run.c killed,
+ *                                          test/aot-retry.c)
  * Paths: the spike's aot directory is compiled in (-DVS_AOT_DIR, aot/build sets it; VS_AOT_DIR overrides), the
  * emitter's source beside it. cache: $VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else $HOME/.cache/vs/aot.
  * Env: CC (default cc), VS_AOT_JOBS, VS_AOT_ENDIVE_JAR (a local copy of the pinned jar), JAVA, JAVAC (default java,
@@ -50,17 +59,25 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <signal.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <fcntl.h>
 #include <time.h>
 #include <unistd.h>
+#if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
+  #define st_mtim st_mtimespec
+  #define st_atim st_atimespec
+  #define st_ctim st_ctimespec
+#endif
 #if defined(__APPLE__)
   #include <mach-o/dyld.h>
   #define VS_OS "darwin"
 #elif defined(__linux__)
   #define VS_OS "linux"
+#elif defined(_WIN32)
+  #define VS_OS "windows"   /* win32/vs_platform.h; docs/release/WINDOWS-INVENTORY.md */
 #else
   #define VS_OS "unix"
 #endif
@@ -73,11 +90,26 @@
 #endif
 #define HOST VS_OS "-" VS_ARCH
 #ifndef VS_AOT_DIR
-  #define VS_AOT_DIR "."
+  #define VS_AOT_DIR ""   /* none compiled in (a Bazel-built engine, //engine:vs-aot): the sources are this executable's
+                               * directory's parent, <aot>/out/vs-aot -> <aot> (aot_dir) */
 #endif
 #define SPLIT "8"
 #define JAR_NAME "wasm-1.2.0.jar"
 #define JAR_PATH "run/endive/wasm/1.2.0/wasm-1.2.0.jar"
+#ifndef VS_CP_SEP
+  #define VS_CP_SEP ":"      /* a Java classpath's separator (win32/vs_platform.h: ";") */
+#endif
+#ifndef VS_PATH_LIST_SEP
+  #define VS_PATH_LIST_SEP ':'   /* PATH's separator (win32/vs_platform.h: ';') */
+#endif
+#ifdef _WIN32
+  #define EXE_SUFFIX ".exe"         /* the native translators are <name>.exe there (no-java-newprog) */
+#else
+  #define EXE_SUFFIX ""
+#endif
+#ifndef VS_DEFAULT_CC
+  #define VS_DEFAULT_CC "cc" /* the host's C compiler when CC is unset (win32/vs_platform.h: mingw-w64's "gcc") */
+#endif
 
 extern char **environ;
 
@@ -140,7 +172,7 @@ static void self_dir(char *out, size_t n, const char *argv0) {
   char q[4096];
   uint32_t sz = sizeof q;
   ok = _NSGetExecutablePath(q, &sz) == 0 && realpath(q, p) != 0;
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(_WIN32)   /* Windows: GetModuleFileName, by win32/vs_platform.h */
   ssize_t r = readlink("/proc/self/exe", p, sizeof p - 1);
   if (r > 0) { p[r] = 0; ok = 1; }
 #endif
@@ -159,9 +191,15 @@ static void cache_dir(char *out, size_t n) {
   if (v && *v) { snprintf(out, n, "%s/.cache/vs/aot", v); return; }
   die(71, "cache", "no VS_AOT_CACHE, XDG_CACHE_HOME or HOME");
 }
+/* the sources: $VS_AOT_DIR, else the directory compiled in (aot/build.c), else — no directory compiled in, so the
+ * outputs carry no checkout path and are cached by content (the Bazel engine targets, bazel/rules_vs/engine) — this
+ * executable's directory's parent (SELF_AOT, set by main), else "." (a test that includes this file) */
+static char SELF_AOT[4096];
 static const char *aot_dir(void) {
   const char *v = getenv("VS_AOT_DIR");
-  return v && *v ? v : VS_AOT_DIR;
+  if (v && *v) return v;
+  if (*VS_AOT_DIR) return VS_AOT_DIR;
+  return *SELF_AOT ? SELF_AOT : ".";
 }
 
 /* ---- THE DIGEST KEPT: a file's sha256 kept across launches by its stat signature ----
@@ -178,6 +216,9 @@ static int sha_kept(const char *path, char out[65]) {
   if (stat(path, &st) != 0) return sha_file(path, out);
   for (i = 0; path[i] && j + 1 < sizeof esc; i++) esc[j++] = path[i] == '/' ? '%' : path[i];
   esc[j] = 0;
+#ifdef _WIN32
+  for (i = 0; esc[i]; i++) if (esc[i] == ':') esc[i] = '!';   /* a drive's colon names an NTFS stream */
+#endif
   cache_dir(cache, sizeof cache);
   snprintf(kf, sizeof kf, "%s/.sha/%s", cache, esc);
   snprintf(sig, sizeof sig, "%llu:%llu:%llu:%lld%09ld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,
@@ -234,11 +275,16 @@ static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
   if (env != environ) free(env);
   return rc == 0 ? pid : -1;
 }
+/* the signal that ended the last child wait_ok reaped (0: it exited) — a step killed by a signal (the kernel's OOM
+ * killer's SIGKILL on a memory-starved machine, a SIGTERM) is not the module's fault and not deterministic */
+static int last_signal;
 static int wait_ok(pid_t pid) {
   int st;
+  last_signal = 0;
   if (pid < 0) return 0;
   while (waitpid(pid, &st, 0) < 0)
     if (errno != EINTR) return 0;
+  if (WIFSIGNALED(st)) last_signal = WTERMSIG(st);
   return WIFEXITED(st) && WEXITSTATUS(st) == 0;
 }
 static int run(char *const argv[], const char *log, int without_java_opts) {
@@ -249,6 +295,67 @@ static void logf_(const char *log, const char *fmt, const char *a, double ms) {
   if (!f) return;
   fprintf(f, fmt, a, ms);
   fclose(f);
+}
+/* run, without the java options, once more when the kernel killed it (the OOM killer's SIGKILL under memory pressure);
+ * *killed is set when the last try died by a signal: no fault of the module, so its build is not kept as failed */
+static int run_kill_retry(char *const argv[], const char *log, int *killed) {
+  for (int t = 0;; t++) {
+    int st;
+    pid_t pid = spawn(argv, log, 1);
+    if (pid < 0) return 0;
+    while (waitpid(pid, &st, 0) < 0)
+      if (errno != EINTR) return 0;
+    if (!WIFSIGNALED(st)) return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+    if (t == 1) { *killed = last_signal = WTERMSIG(st); return 0; } /* the signal, for the .killed message (Batch C merge) */
+    logf_(log, "vs-aot: %s was killed by a signal; running it again%.0f\n", argv[0], 0);
+  }
+}
+
+/* ---- the C emitter's heap: an explicit -Xmx (spawn strips JAVA_TOOL_OPTIONS, so it cannot come from there) ----
+ * ModC under the JVM's default heap (a quarter of the RAM) reached 2.6-3.0 GB RSS on the kernel module and was taken
+ * by the OOM killer twice (walk 7, Batch C, 2026-11-30 17:33 and 18:02 ET). Its -Xmx is VS_AOT_EMIT_HEAP_MB when set;
+ * else half of MemAvailable, at least EMIT_HEAP_FLOOR_MB and at most EMIT_HEAP_CEIL_MB. The floor is what the largest
+ * module emitted here needs, with margin (the Batch C kernel, 19,442,328 B, measured 18:10 ET: -Xmx1024m ran out of heap, 1280m passed at 1,499 MB peak RSS, 2048m at 2,011 MB; the JVM's default, G1 with a quarter of the RAM, peaked at 2,867 MB): below it the emit cannot finish, so a smaller heap would only
+ * trade the OOM killer for an OutOfMemoryError. The serial collector keeps the RSS close to the heap. A heap that runs
+ * out ends the JVM at once (ExitOnOutOfMemoryError: no hang), vs-aot says so and how to raise it, and the build is
+ * not kept as <key>.failed (the heap, not the module, was short). Test: test/emit-heap.c. */
+#define EMIT_HEAP_FLOOR_MB 2048
+#define EMIT_HEAP_CEIL_MB 4096
+#define EMIT_JVM_FLAGS "-XX:+UseSerialGC", "-XX:+ExitOnOutOfMemoryError"
+static const char *meminfo_path = "/proc/meminfo";
+static long mem_available_mb(void) { /* MemAvailable in MB, or -1 */
+  char line[256];
+  long kb = -1;
+  FILE *f = fopen(meminfo_path, "r");
+  if (!f) return -1;
+  while (fgets(line, sizeof line, f))
+    if (!strncmp(line, "MemAvailable:", 13)) { kb = strtol(line + 13, 0, 10); break; }
+  fclose(f);
+  return kb < 0 ? -1 : kb / 1024;
+}
+static long emit_heap_used; /* the last -Xmx given, in MB */
+static long emit_heap_mb(void) {
+  const char *v = getenv("VS_AOT_EMIT_HEAP_MB");
+  long n = v && *v ? strtol(v, 0, 10) : 0, a;
+  if (n <= 0) {
+    a = mem_available_mb();
+    n = a > 0 ? a / 2 : EMIT_HEAP_FLOOR_MB;
+    if (n < EMIT_HEAP_FLOOR_MB) n = EMIT_HEAP_FLOOR_MB;
+    if (n > EMIT_HEAP_CEIL_MB) n = EMIT_HEAP_CEIL_MB;
+  }
+  return emit_heap_used = n;
+}
+static int log_has(const char *log, const char *pat) { /* the file at log holds pat */
+  FILE *f = fopen(log, "rb");
+  size_t m = 0, n = strlen(pat);
+  int c, hit = 0;
+  if (!f) return 0;
+  while (!hit && (c = getc(f)) != EOF) {
+    if (c == pat[m]) { if (++m == n) hit = 1; }
+    else m = c == pat[0];
+  }
+  fclose(f);
+  return hit;
 }
 
 /* ---- the toolchain id: every input of a module's C except the module ---- */
@@ -375,12 +482,90 @@ static void c_text_store(const char *cache, const char *cdir) {
   closedir(d);
 }
 
+/* ---- the module compiler without a JVM (no-java-newprog, docs/bazel-lanes/no-java-newprog/DESIGN.md) ----
+ * The same ModC, translated ahead of time by TeaVM's C target (Track B's driver ejt.Build + its teavm-patches,
+ * spike/no-java-modc/build-modc-native.vs) into one native executable, `modc`, whose module.c is byte-identical to the
+ * JVM ModC's. It is keyed by the toolchain id it translates for (ModC.java, vsmod.h, the Endive patch, the jar pin,
+ * the split: toolchain_id), so a ModC change is a new key and an old translator is never used for it. Used only when
+ * no JVM is reachable (JAVA unset and no `java` on PATH) — with a JVM the emit is unchanged — or when VS_AOT_MODC
+ * names one explicitly. Looked up at <cache>/.toolchain/modc-native-<tid16>/HOST/modc, else fetched from the store
+ * (VS_AOT_STORE, <aot>/prebuilt) at <store>/modc-native/<tid>/HOST/modc. */
+static int fetch_from_store_rel(const char *rel, const char *dir, const char *dst);
+/* macOS ships /usr/bin/java as a stub launcher whether or not a JDK is installed (it runs the JDK java_home finds, or
+ * prints "Unable to locate a Java Runtime" and fails): it counts only when JAVA_HOME is set or
+ * /Library/Java/JavaVirtualMachines holds a JDK (Actions run 46584046335, macos-latest) */
+static int darwin_stub_without_jdk(const char *c) {
+#if defined(__APPLE__)
+  if (strcmp(c, "/usr/bin/java") != 0) return 0;
+  const char *h = getenv("JAVA_HOME");
+  if (h && *h) return 0;
+  DIR *d = opendir("/Library/Java/JavaVirtualMachines");
+  if (!d) return 1;
+  struct dirent *e;
+  int any = 0;
+  while ((e = readdir(d))) if (e->d_name[0] != '.') { any = 1; break; }
+  closedir(d);
+  return !any;
+#else
+  (void) c;
+  return 0;
+#endif
+}
+static int jvm_reachable(void) {
+  const char *j = getenv("JAVA");
+  if (j && *j) return 1;
+  const char *path = getenv("PATH");
+  if (!path) return 0;
+  for (const char *p = path; *p;) {
+    const char *q = strchr(p, VS_PATH_LIST_SEP); /* win32: ';'; access is vs_access and finds java.exe */
+    size_t L = q ? (size_t) (q - p) : strlen(p);
+    char c[4200];
+    if (L && L < 4096) {
+      snprintf(c, sizeof c, "%.*s/java", (int) L, p);
+      if (access(c, X_OK) == 0 && !darwin_stub_without_jdk(c)) return 1;
+    }
+    if (!q) break;
+    p = q + 1;
+  }
+  return 0;
+}
+/* the native translators' path arguments: TeaVM's Windows file system (file.c teavm_file_*) takes backslashed paths —
+ * modc.exe given D:/…/module.c could not create it (Actions run 46584046335: CVirtualFile.createFile, "Could not create
+ * file"), so on win32 every '/' becomes '\\'; elsewhere the path is returned as it is. */
+static const char *native_path(const char *p, char *buf, size_t n) {
+#ifdef _WIN32
+  if (!p) return p;
+  snprintf(buf, n, "%s", p);
+  for (char *c = buf; *c; c++) if (*c == '/') *c = '\\';
+  return buf;
+#else
+  (void) buf; (void) n;
+  return p;
+#endif
+}
+static int native_translator(const char *cache, const char *tid, char *out, size_t n) {
+  const char *given = getenv("VS_AOT_MODC");
+  if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+  if (jvm_reachable()) return 0;
+  char dir[4300], rel[200];
+  snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
+  snprintf(out, n, "%s/modc" EXE_SUFFIX, dir);
+  if (access(out, X_OK) == 0) return 1;
+  snprintf(rel, sizeof rel, "modc-native/%s/" HOST "/modc" EXE_SUFFIX, tid);
+  if (fetch_from_store_rel(rel, dir, out)) {
+    fprintf(stderr, "vs-aot: fetched the native module compiler (toolchain %.12s) from store\n", tid);
+    return 1;
+  }
+  return 0;
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
        clstmp[4500], lock[4300], tmp[4300], cdir[4400], log[4400], modc[4500], hdr[4400], hdrcp[4500], build[4500],
        failed[4300], failedlog[4400], wasmhex[65];
   double t0 = now_ms(), t;
+  int killed = 0;   /* a step ended by a signal: the failure is not kept as <key>.failed */
   snprintf(tc, sizeof tc, "%s/.toolchain", cache);
   snprintf(lib, sizeof lib, "%s/lib", tc);
   mkdirs(lib);
@@ -396,7 +581,9 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   mkdirs(cdir);
   snprintf(log, sizeof log, "%s/build.log", cdir);
   int ok = 1;
-  if (!ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
+  char nat[4400];
+  int native = native_translator(cache, tid, nat, sizeof nat);   /* no JVM: ModC as a native executable */
+  if (!native && !ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
   snprintf(modc, sizeof modc, "%s/ModC.java", src);
@@ -407,7 +594,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     if (!sha_file(modc, a) || !sha_file(enc, e)) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
     else { snprintf(both, sizeof both, "%s\n%s\n", a, e); sha_str(both, srchex); }
   }
-  if (ok) {
+  if (ok && !native) {
     snprintf(cls, sizeof cls, "%s/emit-c-%.16s", tc, srchex);
     snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
     if (!exists(clsclass)) {
@@ -418,7 +605,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       mkdirs(clstmp);
       char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
                       "-d", clstmp, modc, enc, 0};
-      if (!run(argv, log, 1)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
+      if (!run_kill_retry(argv, log, &killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
       else {
         if (!exists(cls)) rename(clstmp, cls);
         rm_rf(clstmp);
@@ -429,14 +616,39 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   /* emit */
   if (ok) {
     const char *java = getenv("JAVA");
-    char cp[9000], out[4500];
-    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    char cp[9000], out[4500], xmx[32];
+    long heap = emit_heap_mb();
+    snprintf(xmx, sizeof xmx, "-Xmx%ldm", heap);
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     snprintf(out, sizeof out, "%s/module.c", cdir);
     t = now_ms();
-    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
+    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
-    if (!run(argv, log, 1) || !exists(out)) { ok = 0; logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0); }
-    else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+    char nw[4400], no[4400], nn[4400];
+    char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(out, no, sizeof no), "--split", SPLIT,
+                     names ? "--names" : 0, (char *) native_path(names, nn, sizeof nn), 0};
+    if (native) fprintf(stderr, "vs-aot: no JVM: emitting with the native module compiler %s\n", nat);
+    if (!run_kill_retry(native ? nargv : argv, log, &killed) || !exists(out)) {
+      ok = 0;
+      if (killed) {
+        char why[200];
+        snprintf(why, sizeof why, "%d (%s%s)", killed, strsignal(killed),
+                 killed == SIGKILL ? ": out of memory? the kernel's OOM killer sends it" : "");
+        logf_(log, "vs-aot: emit-c was killed by signal %s%.0f\n", why, 0);
+      } else logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0);
+    }
+    else logf_(log, native ? "vs-aot: emit-c with the native module compiler (%s), %.0f ms\n"
+                           : "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+  }
+  if (!ok && log_has(log, "OutOfMemoryError")) { /* the emitter's heap, not the module: said, and no .failed */
+    char oomlog[4500];
+    snprintf(oomlog, sizeof oomlog, "%s.oom.log", keydir);
+    copy_file(log, oomlog);
+    rm_rf(tmp);
+    unlock(lock);
+    fprintf(stderr, "vs-aot: the C emitter ran out of its heap (java.lang.OutOfMemoryError) on %s; it had %ld MB (-Xmx), "
+                    "VS_AOT_EMIT_HEAP_MB=<MB> gives it more; log %s (not kept as failed)\n", wasm, emit_heap_used, oomlog);
+    exit(72);
   }
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
   snprintf(hdrcp, sizeof hdrcp, "%s/vsmod.h", cdir);
@@ -464,6 +676,19 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     unlock(lock);
     if (ok) { fprintf(stderr, "vs-aot: emitted the universal C in %.0f ms\n", now_ms() - t0); return; }
     die(72, "build: publish", keydir);
+  }
+  if (killed) {
+    /* killed, not refused: the log is kept at <key>.killed (the next launch builds again, no VS_AOT_RETRY needed) */
+    snprintf(failed, sizeof failed, "%s.killed", keydir);
+    rm_rf(failed);
+    mkdirs(failed);
+    snprintf(failedlog, sizeof failedlog, "%s/build.log", failed);
+    copy_file(log, failedlog);
+    rm_rf(tmp);
+    unlock(lock);
+    fprintf(stderr, "vs-aot: build killed by signal %d (%s) after %.0f ms, not kept as failed; log %s\n", killed,
+            strsignal(killed), now_ms() - t0, failedlog);
+    exit(72);
   }
   rm_rf(failed);
   mkdirs(failed);
@@ -521,6 +746,24 @@ static void translator_id(char out[65], char ***srcs, int *nsrc) {
   sha_update(&s, line, strlen(line));
   sha_hex(&s, out);
 }
+/* no-java-newprog: ModI translated ahead of time like ModC (native_translator), keyed by the translator id; looked up at
+ * <cache>/.toolchain/modi-native-<trid16>/HOST/modi, else fetched from the store at <store>/modi-native/<trid>/HOST/modi;
+ * used only when no JVM is reachable, or when VS_AOT_MODI names one. */
+static int native_modi(const char *cache, const char *trid, char *out, size_t n) {
+  const char *given = getenv("VS_AOT_MODI");
+  if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+  if (jvm_reachable()) return 0;
+  char dir[4300], rel[200];
+  snprintf(dir, sizeof dir, "%s/.toolchain/modi-native-%.16s/" HOST, cache, trid);
+  snprintf(out, n, "%s/modi" EXE_SUFFIX, dir);
+  if (access(out, X_OK) == 0) return 1;
+  snprintf(rel, sizeof rel, "modi-native/%s/" HOST "/modi" EXE_SUFFIX, trid);
+  if (fetch_from_store_rel(rel, dir, out)) {
+    fprintf(stderr, "vs-aot: fetched the native interpreter translator (translator %.12s) from store\n", trid);
+    return 1;
+  }
+  return 0;
+}
 static void ir_object(const char *wasm, char *out, size_t outn) {
   char cache[4096], dir[4200], tid[65], mhex[65], key[65], line[256], lock[4400], log[4400], tmp[4400], jar[4400],
        cls[4400], clsclass[4500], clstmp[4500];
@@ -540,11 +783,13 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   if (!take_lock(lock, out)) return;
   snprintf(log, sizeof log, "%s.log", out);
   remove(log);
-  if (!ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
+  char nat[4400];
+  int native = native_modi(cache, tid, nat, sizeof nat);   /* no JVM: ModI as a native executable */
+  if (!native && !ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
   /* every source of the module compiler's directory, with the Endive patch, compiled once per translator id */
   snprintf(cls, sizeof cls, "%s/.toolchain/modi-%.16s", cache, tid);
   snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModI.class", cls);
-  if (!exists(clsclass)) {
+  if (!native && !exists(clsclass)) {
     const char *javac = getenv("JAVAC");
     char enc[4400];
     encoding_patch(enc, sizeof enc);
@@ -574,10 +819,13 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   {
     const char *java = getenv("JAVA");
     char cp[9000];
-    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModI", (char *) wasm,
                     tmp, 0};
-    if (!run(argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
+    char nw[4400], nt[4400];
+    char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(tmp, nt, sizeof nt), 0};
+    if (native) fprintf(stderr, "vs-aot: no JVM: translating with the native ModI %s\n", nat);
+    if (!run(native ? nargv : argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
   }
   if (rename(tmp, out) != 0) { remove(tmp); unlock(lock); die(72, "translator: publish", out); }
   remove(log);
@@ -593,10 +841,24 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
 #else
   #define GUARD "-UVS_GUARD"
 #endif
-static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : "cc"; }
+static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : VS_DEFAULT_CC; }
 #define COMP_FLAGS "-O2", "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
+#elif defined(_WIN32)
+/* a PE DLL cannot leave vs_* undefined: the shim forwards them to the loader executable's exports (win32/vsmod_win32_shim.c) */
+static char *win32_shim(void) {
+  static char p[4200];
+  snprintf(p, sizeof p, "%s/win32/vsmod_win32_shim.c", aot_dir());
+  return p;
+}
+/* its exports: vsmod_describe and the shim's binder alone (win32/vsmod.def), as a .so's on Linux */
+static char *win32_def(void) {
+  static char p[4200];
+  snprintf(p, sizeof p, "%s/win32/vsmod.def", aot_dir());
+  return p;
+}
+  #define LINK_FLAGS "-shared", "-Wl,--exclude-all-symbols", win32_shim(), win32_def()
 #else
   #define LINK_FLAGS "-shared"
 #endif
@@ -605,6 +867,8 @@ static void recipe_hash(char out[65]) {
   snprintf(line, sizeof line, "cc %s\ncompile -O2 -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), GUARD,
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
+#elif defined(_WIN32)
+           "-shared -Wl,--exclude-all-symbols win32/vsmod_win32_shim.c win32/vsmod.def"
 #else
            "-shared"
 #endif
@@ -652,6 +916,22 @@ static int obj_key(const char *src, const char *hhex, const char *rhex, char out
   return 1;
 }
 
+/* how many compiles the kernel killed so far, by the log: cc's driver reports a killed cc1 (the OOM killer's
+ * SIGKILL) as "Killed signal terminated program" and exits 1, so the exit status alone cannot tell it from an error */
+static int log_kills(const char *log) {
+  static const char pat[] = "Killed signal terminated program";
+  FILE *f = fopen(log, "rb");
+  int n = 0, c;
+  size_t m = 0;
+  if (!f) return 0;
+  while ((c = getc(f)) != EOF) {
+    if (c == pat[m]) { if (++m == sizeof pat - 1) { n++; m = 0; } }
+    else m = c == pat[0];
+  }
+  fclose(f);
+  return n;
+}
+
 /* objcache: each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8>. A named build's
  * files are self-contained, so a file's object is keyed by vsmod.h, the recipe and its text. An unnamed build's files
  * all include the module's own module.h, so its hash joins the key (`shared`): MEASURED before (2026-11-28, CP33e's
@@ -660,9 +940,10 @@ static int obj_key(const char *src, const char *hhex, const char *rhex, char out
 static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
   char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
   char **srcs, **objs, **fin;
-  int n, jobs, bad = -1, next = 0, running = 0, hits = 0;
+  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0;
   double t0 = now_ms(), t1;
   pid_t *pid;
+  char *retried; /* 1: killed, to compile again alone; 2: compiled again */
   srcs = list_c(cdir, &n);
   if (n == 0) die(73, "compile: no C files in", cdir);
   mkdirs(hostdir);
@@ -673,7 +954,8 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   objs = calloc(n, sizeof *objs);
   fin = calloc(n, sizeof *fin);
   pid = calloc(n, sizeof *pid);
-  if (!objs || !fin || !pid) die(71, "memory", "out of memory");
+  retried = calloc(n, 1);
+  if (!objs || !fin || !pid || !retried) die(71, "memory", "out of memory");
   if (objcache) {
     char h[4500];
     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
@@ -708,7 +990,21 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
   for (;;) {
-    while (bad < 0 && next < n && running < jobs) {
+    if (again > 0 && running == 0 && bad < 0) { /* a compile the kernel killed: alone, once */
+      char src[4600], inc[4500];
+      int k = 0;
+      while (retried[k] != 1) k++;
+      retried[k] = 2;
+      again--;
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[k]);
+      snprintf(inc, sizeof inc, "-I%s", cdir);
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], 0};
+      fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
+      pid[k] = spawn(argv, log, 0);
+      if (pid[k] < 0) { bad = k; break; }
+      running++;
+    }
+    while (bad < 0 && again == 0 && next < n && running < jobs) {
       char src[4600], inc[4500];
       size_t len = strlen(srcs[next]) - 2;
       size_t m = (fin[next] ? strlen(fin[next]) : strlen(tmpdir) + len) + 32;
@@ -733,7 +1029,10 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (pid[k] == p) {
         pid[k] = 0;
         running--;
-        if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
+        int killed = WIFSIGNALED(st);
+        if (!killed && !(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { killed = log_kills(log) > kills; kills += killed; } /* each kill line credits one failure */
+        if (killed && !retried[k] && bad < 0) { retried[k] = 1; again++; jobs = jobs > 2 ? jobs / 2 : 1; }
+        else if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
         else if (fin[k]) { /* publish into the object cache, then link from it */
           if (rename(objs[k], fin[k]) != 0 && !exists(fin[k]) && bad < 0) bad = k;
           free(objs[k]);
@@ -751,7 +1050,23 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
     { char *lf[] = {LINK_FLAGS}; for (size_t k = 0; k < sizeof lf / sizeof *lf; k++) argv[a++] = lf[k]; }
     argv[a++] = "-o";
     argv[a++] = tmpobj;
+#ifdef _WIN32
+    /* CreateProcess caps a command line at 32767 chars; 1319 object paths are ~160 KB: gcc reads them from a response file */
+    char rsp[4700], rspa[4710];
+    snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir);
+    FILE *rf = fopen(rsp, "wb");
+    if (!rf) die(73, "link: the response file", rsp);
+    for (int i = 0; i < n; i++) {
+      fputc('"', rf);
+      for (const char *c = objs[i]; *c; c++) { if (*c == '\\' || *c == '"') fputc('\\', rf); fputc(*c, rf); }
+      fputs("\"\n", rf);
+    }
+    if (fclose(rf) != 0) die(73, "link: the response file", rsp);
+    snprintf(rspa, sizeof rspa, "@%s", rsp);
+    argv[a++] = rspa;
+#else
     for (int i = 0; i < n; i++) argv[a++] = objs[i];
+#endif
     argv[a++] = "-lm";
     argv[a] = 0;
     if (!run(argv, log, 0)) bad = n;
@@ -766,8 +1081,11 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
   for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
+#ifdef _WIN32
+  { char rsp[4700]; snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir); remove(rsp); }
+#endif
   rmdir(tmpdir);
-  free(srcs); free(objs); free(fin); free(pid);
+  free(srcs); free(objs); free(fin); free(pid); free(retried);
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);
 }
 
@@ -775,13 +1093,12 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
  * the answer is whether tier 1 stands (1) or not (0) — `--built`, the run engine's question (vs.main.build) ---- */
 /* ---- content-keyed prebuilt object store (VS_AOT_STORE: comma/semicolon-separated dirs or http(s):// URLs, plus
  * <aot>/prebuilt if present): fetches <store>/<key>/<HOST>.<recipe8>/module.so into `obj` before building ---- */
-static int fetch_one_store(const char *store, const char *key, const char *rhex, const char *hostdir, const char *obj) {
-  char base[4096], rel[160], part[4600];
+static int fetch_one_store(const char *store, const char *rel, const char *hostdir, const char *obj) {
+  char base[4096], part[4600];
   size_t len = strlen(store);
   if (!len || len >= sizeof base) return 0;
   memcpy(base, store, len + 1);
   while (len > 1 && base[len - 1] == '/') base[--len] = 0;
-  snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
   snprintf(part, sizeof part, "%s.part.%ld", obj, (long) getpid());
   if (!strncmp(base, "http://", 7) || !strncmp(base, "https://", 8)) {
     char url[4600], log[4600];
@@ -809,6 +1126,12 @@ static int fetch_one_store(const char *store, const char *key, const char *rhex,
   }
 }
 static int fetch_from_store(const char *key, const char *rhex, const char *hostdir, const char *obj) {
+  char rel[200];
+  snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
+  return fetch_from_store_rel(rel, hostdir, obj);
+}
+/* <store>/<rel> into dst (its directory dir), from each VS_AOT_STORE item, then <aot>/prebuilt */
+static int fetch_from_store_rel(const char *rel, const char *hostdir, const char *obj) {
   const char *env = getenv("VS_AOT_STORE");
   char prebuilt[4300];
   if (env && *env) {
@@ -825,13 +1148,13 @@ static int fetch_from_store(const char *key, const char *rhex, const char *hostd
         char item[4096];
         memcpy(item, p, (size_t) (q - p));
         item[q - p] = 0;
-        if (fetch_one_store(item, key, rhex, hostdir, obj)) return 1;
+        if (fetch_one_store(item, rel, hostdir, obj)) return 1;
       }
       p = (*q == ':' || *q == ',' || *q == ';' || *q == ' ' || *q == '\t') ? q + 1 : q;
     }
   }
   snprintf(prebuilt, sizeof prebuilt, "%s/prebuilt", aot_dir());
-  if (exists(prebuilt) && fetch_one_store(prebuilt, key, rhex, hostdir, obj)) return 1;
+  if (exists(prebuilt) && fetch_one_store(prebuilt, rel, hostdir, obj)) return 1;
   return 0;
 }
 static int native_object(const char *wasm, char *obj, size_t objn, int build) {
@@ -882,13 +1205,56 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
 }
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
+#endif
   char selfdir[4096], loader[4200], obj[4600], tid[65];
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
+  { char *sl; snprintf(SELF_AOT, sizeof SELF_AOT, "%s", selfdir); if ((sl = strrchr(SELF_AOT, '/')) != 0) *sl = 0; else SELF_AOT[0] = 0; }
+  /* THE INSTALLED APP (Release R5, docs/release/INSTALLERS.md). Provenance: John, 2026-11-30 12:48 PM ET — "That small
+   * native launcher already exists. It's the 'universal C launcher' that has been built for this purpose." This
+   * executable, copied into an installer as <I>/bin/<app> (any name but vs-aot), runs <I>/app/<app>.wasm with the
+   * arguments given; its sources (the toolchain id's inputs) are <I>/toolchain/aot and its cache <I>/cache unless
+   * VS_AOT_DIR / VS_AOT_CACHE name others. The installer ships the module's universal C (<I>/cache/<key>/c, tier 2),
+   * so the first run compiles it with this host's cc and every later run execs the cached object (tier 1); vs-load
+   * is found beside this executable, as always. A name with no <I>/app/<name>.wasm is vs-aot as before. */
+  {
+    const char *b = strrchr(argv[0], '/');
+    char root[4096], app[4400], dir[4400];
+    char *sl;
+    b = b ? b + 1 : argv[0];
+    snprintf(root, sizeof root, "%s", selfdir);
+    if (strcmp(b, "vs-aot") && (sl = strrchr(root, '/')) != 0) {
+      *sl = 0;
+      snprintf(app, sizeof app, "%s/app/%s.wasm", root, b);
+      if (exists(app)) {
+        char **nargv = malloc((size_t) (argc + 2) * sizeof *nargv);
+        if (!nargv) die(71, "memory", "out of memory");
+        snprintf(dir, sizeof dir, "%s/toolchain/aot", root);
+        if (!getenv("VS_AOT_DIR")) setenv("VS_AOT_DIR", dir, 1);
+        snprintf(dir, sizeof dir, "%s/cache", root);
+        if (!getenv("VS_AOT_CACHE")) setenv("VS_AOT_CACHE", dir, 1);
+        nargv[0] = argv[0];
+        nargv[1] = strdup(app);
+        for (int i = 1; i < argc; i++) nargv[i + 1] = argv[i];
+        nargv[argc + 1] = 0;
+        argc++;
+        argv = nargv;
+      }
+    }
+  }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
+  }
+  if (!strcmp(argv[1], "--translator-id")) { /* the interpreter translator's id (ModI's key, no-java-newprog) */
+    char trid[65], **srcs = 0;
+    int nsrc = 0;
+    translator_id(trid, &srcs, &nsrc);
+    printf("%s\n", trid);
+    return 0;
   }
   if (!strcmp(argv[1], "--toolchain-id")) {
     toolchain_id(tid);
@@ -924,6 +1290,34 @@ int main(int argc, char **argv) {
     if (argc != 3) die(64, "usage", "vs-aot --build <module.wasm>");
     native_object(argv[2], obj, sizeof obj, 1);
     printf("%s\n", obj);
+    return 0;
+  }
+  if (!strcmp(argv[1], "--objects")) { /* the module's native objects, one path a line in link order (named builds:
+                                         the object cache keeps each file's object) — what a linked program links,
+                                         vs-load.c -DVS_LOAD_LINKED (docs/release/DISTRIBUTION.md) */
+    char keydir[4600], cdir[4700], cache[4096], objcache[4300], hhex[65], rhex[65], h[4800], *sl;
+    char **srcs;
+    int n;
+    if (argc != 3) die(64, "usage", "vs-aot --objects <module.wasm>");
+    native_object(argv[2], obj, sizeof obj, 1);
+    snprintf(keydir, sizeof keydir, "%s", obj);
+    if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key>/<host>.<recipe8> */
+    if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key> */
+    snprintf(cdir, sizeof cdir, "%s/c", keydir);
+    snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+    if (!sha_file(h, hhex)) die(73, "objects: the module's C is absent (fetched from a store, or emitted unnamed)", cdir);
+    recipe_hash(rhex);
+    cache_dir(cache, sizeof cache);
+    snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    srcs = list_c(cdir, &n);
+    for (int i = 0; i < n; i++) {
+      char src[4800], key[65], o[4400];
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+      if (!obj_key(src, hhex, rhex, key)) die(73, "objects: read", src);
+      snprintf(o, sizeof o, "%s/%s.o", objcache, key);
+      if (!exists(o)) die(73, "objects: not in the object cache (an unnamed build keeps none)", o);
+      printf("%s\n", o);
+    }
     return 0;
   }
   if (!strcmp(argv[1], "--built")) { /* the native object when it is built already (exit 0, its path printed), else

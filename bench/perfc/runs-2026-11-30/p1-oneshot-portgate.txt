@@ -1,0 +1,14 @@
+# dsl-port-gate program-runtime on perfc/p1-oneshot @ 2636040da3 (rk_kvmapown one-shot + pg_hm_build over origin/perfc/kernel-u2-u3 1b098545aac), default work dir, queued 2026-11-30T22:45:08Z UTC, load: 4.19 2.75 3.59
+# (a first run with DSL_PORT_WORK under the session scratchpad failed at the driver's cache write — the work dir, not the port)
+dsl-port-gate: driver compiled in 2 s (3867501 B)
+dsl-emit: KERNEL_KEYSTREAM=1 (K1: driver runs with --keystream)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs plan 34s (total 34s) (05:45:45 PM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs windows (93 emitted, 3133 of 3133 defns, 0 resumed) 393s (total 427s) (05:52:18 PM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs preamble 5s (total 432s) (05:52:23 PM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs exports 4s (total 436s) (05:52:27 PM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs stitch 4s (total 440s) (05:52:31 PM ET)
+DSL-PORT program-runtime EMITTED 1318017 B sha256=99f1f5a2f58953cf060d5e0164e57a21e4c27057fc8b027a0d1d8642d8501100 exports=1315 declared=858 port=6749887B windows=93 defns=3133/3133 ops=0 generated=CURRENT secs=441
+DSL-PORT: 1/1 emitted
+real	7m23.151s
+user	10m49.291s
+sys	0m11.332s

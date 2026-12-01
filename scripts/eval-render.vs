@@ -17,6 +17,28 @@
 ;; A float whose value is integral and in i32 range is an integer on the compiled path (`(float? 2.0)` is false; a
 ;; map's integer key is stored as a float, and prints as the integer), so it prints as one: `2`, where the
 ;; interpreter, which kept the reader's FLOAT64, printed `2.0`. -0.0 stays a float: `0.0`, as $wf64 prints it.
+;; THE FLOAT ARM'S TWO LOOPS are their own fns, bound around the printer (still one expression, no top-level form):
+;; inline in the printer's cond, the compiler's emit stage spent ~3 s of a new expression's ~3.4 s compile on them —
+;; MEASURED 2026-12-01 3:10 AM ET (box, load ~8; the builder alone, `compile pair` of a spliced `(+ 1 2 9)`): 3.40 s
+;; user with the printer inline, 0.31 s for the bare form; this shape 2.0 s, the same output arm for arm.
+(let [vs-eval-frac
+      ;; the fraction rounded to six digits (+0.5, truncated), trailing zeros trimmed down to one
+      (fn [v ip]
+        (loop [s (subs (str (+ 1000000 (mod (long (+ (* (- v ip) 1000000) 0.5)) 1000000))) 1)]
+          (if (and (> (count s) 1) (= (subs s (dec (count s))) "0"))
+            (recur (subs s 0 (dec (count s))))
+            s)))
+      vs-eval-int
+      ;; the integral part's exact decimal, as $wdec writes it from the i64: halve to below 2^53 (exact on an
+      ;; integral float), then multiply back in base-10^8 limbs (the value's `str` rounds past 2^53)
+      (fn [ip]
+        (loop [m ip f 1]
+          (if (>= m 9007199254740992)
+            (recur (/ m 2) (* f 2))
+            (let [lo (* (rem m 100000000) f)
+                  hi (+ (* (quot m 100000000) f) (quot lo 100000000))
+                  lo (rem lo 100000000)]
+              (if (zero? hi) (str lo) (str hi (subs (str (+ 100000000 lo)) 1)))))))]
 (fn vs-eval-render [v]
   (cond
     (nil? v) "nil"
@@ -38,23 +60,7 @@
       (and (<= -2147483648 v) (<= v 2147483647) (= v (long v)) (not (and (zero? v) (neg? (/ 1.0 v))))) (str (long v))
       (neg? v) (str "-" (vs-eval-render (- v)))
       (>= v 9.2e18) (str v)
-      :else
-      (let [ip (long v)
-            sc (mod (long (+ (* (- v ip) 1000000) 0.5)) 1000000)
-            fr (loop [s (subs (str (+ 1000000 sc)) 1)]
-                 (if (and (> (count s) 1) (= (subs s (dec (count s))) "0"))
-                   (recur (subs s 0 (dec (count s))))
-                   s))
-            ;; the integral part's exact decimal, as $wdec writes it from the i64: halve to below 2^53 (exact on an
-            ;; integral float), then multiply back in base-10^8 limbs (the value's `str` rounds past 2^53)
-            ds (loop [m ip f 1]
-                 (if (>= m 9007199254740992)
-                   (recur (/ m 2) (* f 2))
-                   (let [lo (* (rem m 100000000) f)
-                         hi (+ (* (quot m 100000000) f) (quot lo 100000000))
-                         lo (rem lo 100000000)]
-                     (if (zero? hi) (str lo) (str hi (subs (str (+ 100000000 lo)) 1))))))]
-        (str ds "." fr)))
+      :else (let [ip (long v)] (str (vs-eval-int ip) "." (vs-eval-frac v ip))))
     ;; THE TYPED MAPS — values vs.core marks with a class in :vs-type. Each class below is spelled in two pieces, its
     ;; package and `.Name`, never as one token: this printer is spliced into the program's own text, and THE JAVA
     ;; PRELUDE's scan (vs-wasm-leg java_scan, rule Q) reads a whole class token in a string as a class file to load
@@ -83,4 +89,4 @@
     (vector? v) (str "[" (apply str (interpose " " (map vs-eval-render v))) "]")
     (set? v) (str "#{" (apply str (interpose " " (map vs-eval-render v))) "}")
     (seq? v) (str "(" (apply str (interpose " " (map vs-eval-render v))) ")")
-    :else (str v)))
+    :else (str v))))

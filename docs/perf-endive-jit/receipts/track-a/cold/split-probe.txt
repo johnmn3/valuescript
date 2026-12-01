@@ -1,0 +1,30 @@
+Split probe and per-function compile estimate (vs.host.endive-wasm-split): fib.wasm and mini-core-compiled.wasm, -O,
+one JVM per input, this JVM's wasmtime 45 engine with the runner's default settings; warm-up compile of each variant,
+then rounds rotating the variant order; 2026-11-30 ~2:20 PM EST.
+Variants: :whole = the emitted module; :reached-only = unreached bodies -> `unreachable` stubs; :one-body = only the
+largest body kept (a one-function edit with the rest served from a per-function cache at stub price); :changed-only =
+only the bodies that differ (same index) from the OTHER program's emitted module; :all-stubs = every body a stub.
+
+java --enable-native-access=ALL-UNNAMED -Xss64m -cp <:endive-wasm-bench> clojure.main -m vs.host.endive-wasm-split <in> -O --n 5
+load 6.34  fib:  {:compile-ms {:all-stubs 86.7 [87 81 104 105 82], :one-body 187.7 [185 188 195 202 183], :reached-only 458.4 [419 429 504 610 458], :whole 509.0 [446 509 530 604 509]}, :defined 9994, :indirect-reached true, :code-bytes 1531361, :reached-bytes 1507678, :largest-body {:index 9993, :bytes 26946}, :element-functions 360, :reached 4083}
+load 7.94  mini: {:compile-ms {:all-stubs 67.1 [72 67 65 66 80], :one-body 192.0 [192 180 174 192 200], :reached-only 439.0 [389 375 439 451 478], :whole 447.7 [482 366 448 477 406]}, :defined 9996, :indirect-reached true, :code-bytes 1533176, :reached-bytes 1509541, :largest-body {:index 9995, :bytes 27427}, :element-functions 360, :reached 4097}
+
+... <in> -O --n 9 --changed-vs <other>   (load 23.03 before, 25.75 after)
+load 30.28 fib vs mini: {:compile-ms {:all-stubs 132.8 [142 155 133 159 148 101 128 106 101], :changed-only 261.5 [414 261 274 258 264 219 237 261 332], :one-body 231.2 [227 245 228 242 257 197 203 312 231], :reached-only 676.5 [680 677 922 709 10968 630 569 498 538], :whole 669.9 [714 670 651 621 722 860 628 580 726]}, :changed {:bodies 23, :bytes 38088}}
+load 25.75 mini vs fib: {:compile-ms {:all-stubs 114.5 [109 153 91 120 100 115 91 143 117], :changed-only 236.4 [206 251 285 196 204 206 242 244 236], :one-body 215.9 [247 216 185 209 212 240 210 236 291], :reached-only 565.6 [451 435 573 564 638 587 501 566 701], :whole 592.5 [454 602 551 593 642 576 581 644 639]}, :changed {:bodies 25, :bytes 39903}}
+
+Emitted bodies, fib vs mini-core (-O): 9994 vs 9996 bodies, 9971 byte-identical at the same index. Sections 1,2,4,5,9,13
+identical. Differing bodies [index fib-bytes mini-bytes]: mostly a 4-byte `unreachable` stub in one program and a real
+body in the other (the toolchain keeps a fixed function index space and stubs what a program does not use), plus the
+program's own functions at the end:
+[2255 4 12] [3287 4 20] [3375 4 12] [3651 403 459] [3652 8765 8833] [3653 705 753] [3654 477 527] [6192 4 28] [6309 4 29]
+[6524 4 149] [6525 4 144] [7110 4 156] [7111 4 153] [7236 4 441] [7237 4 447] [7238 4 26] [9807 4 62] [9986 349 10]
+[9987 355 144] [9988 28 5] [9989 4 35] [9990 4 23] [9993 26946 4]
+
+Reading:
+- Static reach: 4083 of 9994 functions are reachable (exports + start + direct calls + ref.func; call_indirect is
+  reached, so all 360 element functions count), but they hold 98.5% of the code bytes; the unreached 5900 are the
+  toolchain's 4-byte stubs. :reached-only compiles in 90-100% of :whole. A static hot/cold split saves nothing.
+- A per-function compile cache would pay: a different program sharing the runtime recompiles 23-25 bodies (2.5% of the
+  bytes): 236-261 ms vs 593-670 ms whole (load 26-30), i.e. ~2.5x; a one-function edit (largest body) ~2.7-2.9x. The
+  :all-stubs floor (67-133 ms) is wasmtime's per-module cost for ~10k functions, before any per-function cache lookups.

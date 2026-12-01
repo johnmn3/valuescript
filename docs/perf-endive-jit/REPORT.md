@@ -215,3 +215,472 @@ What regressed on this branch, with evidence:
 The box got busier between rounds (concurrent cc1 builds), so compare within a column; after is 3.2-3.9x faster than before and ~0.6-1.5 s above the bare JVM+Clojure floor.
 
 Receipts: receipts/track-a/startup-precache.txt. The remaining ~1.1 s is JVM + Clojure runtime start (`clojure -M -e nil` 0.55 s) plus the 0.2 s run; AppCDS needs the host classes in a jar (it refuses non-empty classpath directories) — the next startup target.
+
+## Host jar + JDK 25 AOT cache (2026-11-30 ~11:55 AM ET)
+
+vs.host.boot now fills three caches, each on the first run that finds it missing or stale: classes (.work/classes),
+the host jar (.work/host/host.jar, first on the classpath) and a JDK AOT cache per alias (.work/host/<alias>.aot,
+trained by a child JVM with -XX:AOTCacheOutput over the classpath's leading run of jars, stamped with the JVM
+version, classpath, jar size/time and options). The JVM refuses a non-empty directory inside the archived classpath,
+so src/ became the local dep vs/host-src (src/deps.edn), which tools.deps places after the Maven jars; spec.alpha,
+core.specs.alpha and run.endive/log are named so they land inside the archived run.
+
+| wall median, n=9 alternating, load 9-34 | before (a80e7d2254, class dir) | after (25830c70fe, jar + AOT) |
+|---|---|---|
+| fib -O via endive-wasm-run (module cache hit) | 813 ms | 591 ms |
+| mini.core via endive-jit (JIT cache hit) | 702 ms | 405 ms |
+| floor: `clojure -M -e` (no AOT) | 508 ms | 508 ms |
+
+A cached run is now at or below the bare JVM + Clojure floor (the AOT cache also covers clojure.core's own loading).
+Cost: first-run training 1.8-2.2 s; 25-27 MB per alias cache. Repacking host.jar (any alias compiling a namespace)
+makes the other aliases retrain once on their next run. Receipts: receipts/track-a/startup-aot.txt.
+
+## Endive parse (2026-11-30 ~12:55 PM ET)
+
+Endive's public API (run.endive.wasm.Parser/builder) gives two knobs: withValidation and includeSectionId.
+Validation is ~70% of a warm parse. Section filtering only works with validation off (with it on, a parse of
+sections 1,2,3,10 fails "unknown global 58"), and even unvalidated endive checks the function and code counts
+agree. There is no lazy body decoding in the API, so "parse only the code section" is done by framing: parse-chunked
+reads the function section itself and decodes the code section in k byte-balanced pieces, each wrapped as a tiny
+module and parsed in parallel with validation off. Every variant's -O1 bytes equal the default parse's (checked
+per run by the harness).
+
+| fib.wasm (1.84 MB), in-process harness, 10 runs rotated | default | novalidate | fast (1,2,3,10, novalidate) | chunked (k=8) |
+|---|---|---|---|---|
+| warm median of run medians | 817 ms | 254 ms | 228 ms | 123 ms |
+| cold, first in the process | 1604-2023 ms | 862-1083 ms | 956-1314 ms | 896-1016 ms |
+
+Cold, the first parse is mostly class loading and interpretation of endive's decoder, so the win there is ~2x, not
+6x. A parsed module is reused across levels by emit-parsed (the harness emits O0/O1/O2 from one parse). The cached
+path never parses: a hit maps the .cwasm (key = sha256 of the input, now found via a size+mtime index).
+
+endive-wasm-run's miss path now uses emit-fast (parse-chunked over the processors, falling back to the whole
+validated parse; wasmtime validates the emitted module at compile). Bytes are identical at O0/O1/O2 on fib and
+mini-core. n=9 alternating, load 17-19: parse 1140 -> 672 ms, but emit 515 -> 624 and compile 797 -> 946 (the
+JIT and allocator pay later what the single-threaded parse warmed), so wall median 3328 -> 3296 ms (mean 3832 -> 3398).
+Receipts: receipts/track-a/cold/parse-variants.txt, receipts/track-a/cold/miss-path.txt.
+
+## Cached-run gap (2026-11-30 ~12:45 PM ET)
+
+Trace of a hit (VS_BOOT_TRACE=1): ~0.6-0.8 s is process start (clojure script + JVM) before boot's main; then boot's
+cache checks, the input's sha256 (54 ms cold), libwasmtime load + engine (~90-125 ms cold), read + deserialize and
+the run. Changes: boot takes a fast path when the jar, classes and AOT stamp are fresh (cheap stamp, no
+ManagementFactory; the AOT path comes from -Dvs.host.aot); the input's sha is found by a size+mtime index; the
+.cwasm is mapped by wasmtime_module_deserialize_file; the engine is made on a future while the key is found.
+
+| fib -O module-cache hit, wall, n=9 alternating B A N, load 16-20 | median |
+|---|---|
+| B before (083dd75d04) | 1431 ms |
+| A after (59fd86af66 + 2ddac23252) | 1240 ms |
+| N floor: `clojure -M -e` (no AOT, nothing of ours) | 1244 ms |
+
+A cached run is now at the bare `clojure -M -e` floor under the same load. What remains is the JVM + clojure CLI
+start itself; the next lever is launching java directly from a cached classpath file instead of the clojure script.
+Receipts: receipts/track-a/startup-gap.txt.
+
+## Launch file, workload-trained AOT cache, C1 only (2026-11-30 ~1:35 PM ET)
+
+Three changes on the cached path. (1) Each alias gets a launch file, .work/host/<alias>.args: the JVM's own command
+(options, classpath, `clojure.main -m vs.host.boot <target>`) written by any run through the clojure script that
+finds it missing or stale, stamped with deps.edn's and src/deps.edn's size and time. `java @.work/host/<alias>.args
+[args]` (from hosts/jvm) starts the alias without the script. A run launched from a stale file goes back through the
+clojure script, which writes a new one. (2) AOT training runs the target's `aot-train` workload when it has one;
+endive-wasm-run's does a miss and then a hit over a minimal module in a temporary directory. Classes loaded outside
+the cache on a fib hit drop from 740 to ~300, ~200 of them FFM's generated downcall classes. (3) :endive-wasm-run runs
+C1 only (-XX:TieredStopAtLevel=1): the program runs in wasmtime, and the JVM's part is one short burst.
+
+| fib -O cache hit, wall, n=9 alternating, load 15-16 | median |
+|---|---|
+| B: db23085538 via `clojure -M:endive-wasm-run` | 1164 ms |
+| J: `java @.work/host/endive-wasm-run.args` | 787 ms |
+| C: new tree via `clojure -M:endive-wasm-run` | 816 ms |
+| N: floor, `clojure -M -e` | 1239 ms |
+
+The launch file itself is worth ~30 ms (J vs C); most of the gain is the workload-trained cache and C1. Receipts:
+receipts/track-a/startup-launch.txt.
+
+## Why emit and compile slowed after the parallel parse
+
+Diagnosed with n=7 alternating runs of whole vs chunked parse under four JVM settings (receipts/track-a/cold/jit-diag.txt).
+GC is not the cause: both modes make 4 young pauses totaling ~140 ms. A bigger young gen does not help, and fewer
+compiler threads hurt. C1 only fixes it (chunked parse 515 -> 241 ms median, emit 532 -> 374), which points at
+tiered compilation: likely the tier-3 profiling counters the 8 parse threads share, and the C2 queue they fill
+while emit and compile run. Not isolated further.
+
+| fib -O cache miss, n=9 alternating, load 15-28, medians | parse | emit | compile | wall |
+|---|---|---|---|---|
+| B: db23085538 (emit-fast, tiered) | 865 | 1048 | 1481 | 4908 ms |
+| J: launch file, C1 only | 464 | 844 | 1228 | 3920 ms |
+| C: clojure script, C1 only | 447 | 787 | 1276 | 3810 ms |
+
+The cache-miss wall drops by about 1 s (20%). Receipts: receipts/track-a/cold/miss-path-c1.txt.
+
+## FFM classes per start, wasmtime compile settings (2026-11-30 ~2:10 PM ET)
+
+Each C signature had its own FFM downcall handle, and invokeWithArguments built an adapter for each. Together they
+made the JVM generate ~200 classes per start (189 LambdaForms and 12 downcall stubs) that the AOT cache does not
+hold, even after training on a real run. Every binding now goes through one handle, (fn address, long x 10) -> long.
+That is sound on the SysV x86-64 ABI (and AAPCS64): the callee reads only the registers and stack slots it declares,
+and the caller pops the stack. Generated classes drop to 57 LambdaForms and 1 stub.
+
+| fib -O cache hit via the launch file, n=9 alternating, load ~18, medians | B 1f80babd3b | A 19d787eab4 |
+|---|---|---|
+| wall | 428 ms | 331 ms |
+| prepare (key, engine, deserialize) | 62 | 36 |
+| run (instantiate + fib) | 82 | 50 |
+
+Receipts: receipts/track-a/ffm-classes.txt.
+
+wasmtime compile on a miss (fib -O, --no-cache, n=9 alternating over five settings, load 15-26). The settings come
+from -Dvs.wasmtime.compile and join the cache key when set:
+
+| setting | compile | run | wall |
+|---|---|---|---|
+| default (Cranelift, opt speed, parallel) | 820 | 63 | 2645 |
+| opt=none | 700 | 97 | 2656 |
+| regalloc=single-pass | 660 | 160 | 3099 |
+| opt=none + single-pass | 586 | 181 | 2934 |
+| parallel=n | 965 | 133 | 3349 |
+
+Winch can't run these legs: wasmtime refuses it with exceptions on, and the emitted modules use exception handling.
+The pooling allocator refuses their shared memory. The defaults stay. The cheaper Cranelift settings save 120-230 ms
+of compile, but the code runs 1.5-3x slower, and a cached run runs that code every time. Receipts:
+receipts/track-a/cold/wasmtime-settings.txt.
+
+## Emit and parse on a miss; FFM guard; JDK paths in training (2026-11-30 ~2:35 PM ET)
+
+Emit. A JFR profile of a cold miss put most of the emitter's time in the -O rules: a Clojure set lookup per
+instruction (hasheq of the OpCode enum), closures allocated on every rewrite call, and boxing. emit-parsed also
+took two SHA-256 digests of the 1.8 MB module per miss (~35 of 434 samples). Fixes:
+- an op-class bit table by ordinal, with an early exit when no rule can end on the op
+- macros instead of the closures
+- no digests in emit-parsed (the endive-wasm CLI receipt keeps them)
+- function bodies emitted in parallel runs balanced by instruction count, each with its own scratch streams, then
+  concatenated (vs.endive.emit.threads, default the processor count; fewer than 256 functions stay on one thread)
+
+Bytes are identical at O0/O1/O2 on fib and mini-core with 1 and 8 threads.
+
+Parse. The type/import parse now runs alongside the code pieces. Piece counts from 4 to 32 measure the same under C1.
+What remains is endive's decoder running cold, which JDK 25's AOT cache does not precompile.
+
+| fib -O cache miss via the launch file, n=9 alternating, load 16-17, medians | parse | emit | compile | wall |
+|---|---|---|---|---|
+| B 55433d5422 | 167 | 320 | 512 | 1391 ms |
+| A | 163 | 101 | 448 | 1153 ms |
+
+FFM guard. The shared downcall handle refuses at first use any platform other than SysV x86-64 or AAPCS64
+(Linux/macOS on x86-64 or aarch64). defc refuses at compile time:
+- float, double or struct parameters and results
+- narrow parameters that would be passed on the stack (Apple arm64 packs them)
+
+bool and byte parameters are passed zero-extended. Checked with -Dos.arch=riscv64, -Dos.name=Windows and four defc
+forms (receipts/track-a/ffm-guard.txt).
+
+JDK paths in training. Two things every run does were missing from the AOT training: Clojure's load reads a
+source's time through a file: URL connection (MIME table and date formats, ~50 classes), and System/exit logs
+through System.Logger (~20). Training now takes both paths. Classes loaded outside the cache on a hit drop from 168
+to 97; the 57 FFM LambdaForms left are hidden classes JDK 25 cannot archive. fib hit via the launch file, n=9
+alternating, load ~24: 910 -> 792 ms median (receipts/track-a/hit-jdk-paths.txt). Receipts:
+receipts/track-a/cold/miss-emit-parallel.txt.
+
+## wasmtime compile on a miss: incremental cache, wasmtime's module cache, splitting (2026-11-30 ~2:25 PM ET)
+
+- **Cranelift incremental cache (per function):** in wasmtime 45 it is `Config::enable_incremental_compilation(CacheStore)`,
+  Rust only. The C API has only `wasmtime_config_cache_config_load` (whole-module), and the CLI has no switch for it.
+  Using it needs our own libwasmtime build with a small Rust shim exporting a file-backed CacheStore. That is a QUESTION, not done.
+  The payoff, measured with `vs.host.endive-wasm-split` (receipts/track-a/cold/split-probe.txt):
+  - fib and mini-core emit 9994/9996 bodies, and 9971 are byte-identical at the same index. The toolchain keeps a fixed
+    function index space and stubs unused functions.
+  - A per-function cache would recompile 23-25 bodies (2.5% of the bytes): 236-261 ms vs 593-670 ms whole, at load 26-30.
+    That is about 2.5x on a different program and about 2.7-2.9x on a one-function edit.
+  - Floor: 67-133 ms of per-module cost.
+- **wasmtime's module cache vs ours** (new opt-in `-Dvs.wasmtime.compile=cache=<toml>`; receipts/track-a/cold/wasmtime-cache.txt):
+  - Its key is the emitted bytes, so its hit still reads, parses and emits the leg: 1348 ms median vs our hit 638 ms.
+  - On a miss it only writes a second, 3.3 MB zstd copy (2638 vs 2240 ms, within noise at load 9-21).
+  - It stays off. Ours covers it, with no double work.
+- **Splitting cold bulk out:** static reach (exports, start, direct calls, ref.func, element functions once call_indirect is
+  reached) covers 4083 of 9994 functions but 98.5% of the code bytes. The unreached functions are 4-byte stubs.
+  `:reached-only` compiles in 90-100% of the whole module's time, so a static hot/cold split buys nothing.
+  A dynamic (profiled) split would need:
+  - a prior run's profile;
+  - a cross-module call scheme (cold functions behind patched table slots, plus shared memory, globals, tags and tables
+    imported);
+  - a backend-version bump.
+
+  Its only win is the same case the per-function cache covers better (a changed module with a known hot set), so it was
+  not prototyped.
+
+## Runner-neutral only: wasmtime-only tuning removed (2026-11-30 ~2:50 PM ET)
+
+John (2:31 and 2:32 PM): wasmtime is one of many runners we target, including our own, so speed work stays runner-neutral.
+This commit removes:
+- the `-Dvs.wasmtime.compile` switch: `compile-settings`, `engine-key`, the strategy, opt, regalloc, parallel and pooling
+  settings, the `cache=<toml>` option and the Winch guard;
+- the wasmtime C bindings that only it used.
+
+The module cache key is the one an unset switch always gave (engine-flags), so existing cache entries stay valid.
+The wasmtime runner path, the shared FFM handle and its guard, and our module cache stay.
+`vs.host.endive-wasm-split` keeps only its runner-neutral analysis (static reach, and bodies shared with another module
+via `--changed-vs`); its wasmtime compile timings are gone. The receipts cold/wasmtime-settings.txt, cold/wasmtime-cache.txt
+and cold/split-probe.txt record what those switches measured, as history.
+The custom libwasmtime build (Cranelift incremental cache) was declined and never started.
+
+## Per-function compile cache on endive's JIT: QUESTION (2026-11-30 ~2:45 PM ET)
+
+`vs.host.endive-jit-reuse` (receipts/track-a/cold/endive-jit-reuse.txt) checks what endive 1.2.0's public API allows.
+- **Reuse is there.** fib and mini-core share 9971 of 9996 leg bodies. With one function per class, 10058 of 10109
+  generated class files are byte-identical.
+- **endive can't compile part of a module.** Its Cache is whole-module, keyed by the module digest, and stores a
+  private jar. The only partial-compile knob, withInterpretedFunctions, saves little: 1000 or 3000 functions
+  interpreted still take 1.6-1.7 s against a 1.1-2.4 s full compile. With the 9971 shared functions marked it fails,
+  because CompiledMachine.<init> grows past the JVM's 64 KB method limit.
+- **Today:** n=9 medians at load 15-17 are fib cold 1898 ms vs hit 288 ms, and mini-core cold 2066 ms vs hit 257 ms.
+  A different program or an edited one is a full cold compile.
+- **What a per-function cache needs:** either splicing cached class files into endive's private blob, relying on its
+  internal generated-class layout, or a change in endive. Both are outside the public API, so this is a QUESTION and
+  nothing was built. The real one-function VS edit measurement waits on the answer: with no per-function cache an
+  edit is a full miss (the cold numbers above).
+
+## Our endive build: a per-function compile cache in endive's JIT (2026-11-30 ~3:25 PM ET)
+
+This answers the QUESTION above. John (2:52 PM): "Patch endive in our own build".
+
+**The build.** `hosts/jvm/endive-patch/` holds a one-patch series over endive's `compiler` module at tag 1.2.0
+(9e7aee0e). It also holds the built `compiler-1.2.0-vs-fncache.1.jar` and a README on how to rebuild it.
+
+- `clojure -M:endive-patch prepare|build|check <dir>` (`vs.host.endive-patch`) does the build. It uses git, plus javac
+  in process against the Maven Central runtime, wasm and asm jars. No Maven and no new toolchain.
+- The jar is reproducible: `check` on a fresh `prepare` is byte-identical.
+- runtime, wasm, wasi and log stay 1.2.0 from Maven Central.
+- The §3.7 runtime identity (`{:id "endive" :version "1.2.0"}`) is unchanged.
+- It is endive's own JIT and runner-neutral.
+
+**The patch.** It adds `FunctionCache` and `Builder.withFunctionCache`. With a function cache, each FuncGroup class is
+assembled from per-function units (one function's methods as a class file). Cached units are copied as they are;
+the other functions are compiled and stored.
+
+- A unit's key is a SHA-256 over:
+  - the patch version;
+  - the module context (types, imports, tables, tags, tail-call and object-ref facts);
+  - the class layout;
+  - the function's index, signature and method name;
+  - its body;
+  - the signatures of the functions it calls or references, and the types of the globals it touches.
+- On top of the units:
+  - A FuncGroup class is cached under its units' keys.
+  - The body-free classes (main, MachineCall, dispatch, bridges, Shaded) are one layout bundle keyed by every
+    function's signature. An edit that keeps every signature reuses it.
+- `-Dendive.functionCache.verify=true` rebuilds everything and fails on any byte difference. It passed on fib, on
+  fib's one-function edit and on mini-core after fib.
+
+**Wiring.** `hosts/jvm/deps.edn` uses the patched jar for every endive alias. `vs.host.endive-jit/compile-factory`
+keeps endive's whole-module Cache in front and puts the function cache (`vs.host.endive-fncache`) under it. That
+cache is `~/.cache/vs-hosts/endive-fn` by default, `-Dvs.endive.fncache=<dir>|off` to change it, and writes on a
+background thread. `:endive-jit`, `:endive-point` and `:run-endive` all use `compile-factory`.
+
+Tests:
+- invs-endive-test: 8/8.
+- endive-jit-test: 15/15.
+- build_jit_test.vs: pass.
+- fib prints 196418.
+
+**Numbers.** Compile ms, n=9 per cell, fresh JVM each run, stock and patched alternating. Load 6.6–12.3. Receipt:
+[endive-fncache.txt](receipts/track-a/cold/endive-fncache.txt).
+
+| cell | stock 1.2.0 | patched | delta |
+|---|---|---|---|
+| cold fib (nothing cached) | 1840 | 2518 | +36% |
+| mini-core after fib (9971/9996 bodies shared) | 1776 | 2014 | +13% |
+| fib after a one-function VS edit | 1930 | 1432 | −25% |
+| fib again, whole-module cache missing, function cache full | 1769 | 938 | −46% |
+| whole-module hit | 206 | 201 | same |
+
+**What this says.**
+- Emitting function bodies is not most of endive's compile time. The rest is:
+  - building the body-free classes, about 350–800 ms for the main class;
+  - defining and verifying about 10k methods' classes.
+- So the function cache wins when the layout bundle is reused: an edit that keeps signatures (−25%), or a module seen
+  before whose blob is gone (−46%).
+- It loses on a new function set: cold (+36%) and mini after fib (+13%). Those runs pay the unit-per-function path
+  (per-function class writers, keys, reads and copies) and still rebuild the layout classes.
+- Disk: one fib fills 9996 files, 18.5 MB of bytes and 52 MB on disk.
+
+**Next.**
+- Pack a group's units into one file. That cuts the file count and the disk size about 3×.
+- Build units for a fully missed group in one pass instead of one class writer per function.
+- Profile the mini-after-fib path.
+
+**Default off (2026-11-30 3:30 PM ET).** The function cache is now opt-in: `-Dvs.endive.fncache=on` (for
+`~/.cache/vs-hosts/endive-fn`) or `=<dir>`. It stays off until it is at most stock on cold and on a new program, and
+better on an edit and on a module seen before. The patched compiler jar stays wired; with no function cache it runs
+endive's stock compile path.
+
+## Function cache v3: packed records, one-pass misses, lineage edits, manifests (2026-11-30 ~5:05 PM ET)
+
+The endive build is now 1.2.0-vs-fncache.3, patches 0001–0003. See endive-patch/README.md.
+
+- **0002** defines each FuncGroup class once. Stock defines it in a temporary loader and then again. It also memoizes
+  the call_indirect type matches. Neither changes a generated byte: fib's and mini's blobs are identical to stock's,
+  except the Shaded class, which is copied from the compiler jar's own classes.
+- **0003** stores one deflated record per FuncGroup class instead of one file per function.
+  - A missed group compiles in one pass, as stock does.
+  - A group whose lineage record shares at least half its function keys is that class with only the changed
+    functions recompiled. ASM's constant-pool copy keeps the unchanged methods as bytes.
+  - The body-less classes are a layout bundle, keyed by signatures.
+  - A module seen before reads a manifest (by module digest) and computes no keys.
+  - Storing runs after the compile, on the host's writer thread.
+- **Host.** The cache is LRU-pruned to 64 MB and still off by default.
+
+**Disk.** One fib compile stores 4 files, 2.1 MB. fib, fib_edit and mini together store 9 files, 5.3 MB. Before
+this, one fib took 9996 files and 52 MB.
+
+**Numbers** (compile ms, n=9 alternating, load 4.5–95 because other agents' builds were running). Receipt:
+[endive-fncache-v3.txt](receipts/track-a/cold/endive-fncache-v3.txt).
+
+| cell | stock 1.2.0 | patched (cache on) | delta |
+|---|---|---|---|
+| cold fib | 4779 | 4078 | −14% |
+| mini-core after fib (new program) | 5784 | 2975 | −48% |
+| fib after a one-function edit | 4318 | 1987 | −53% |
+| fib seen before, whole-module cache missing | 5491 | 1036 | −81% |
+| whole-module hit | 619 | 592 | −4% |
+
+In the two quiet rounds (load 4.5–7.7), stock → patched:
+
+| cell | stock | patched |
+|---|---|---|
+| cold | 1866, 2177 | 2124, 1845 |
+| mini | 1973, 2359 | 1317, 1796 |
+| edit | 2156, 1917 | 944, 1130 |
+| seen | 1944, 2200 | 502, 507 |
+
+Cold is the one cell that is not clearly settled: a quiet re-measure follows before the default flips.
+
+## Function cache v4: parallel emission, body-less classes off the critical path; default ON (2026-11-30 ~6:25 PM ET)
+
+The endive build is now 1.2.0-vs-fncache.4, patches 0001–0004 (endive-patch/README.md).
+
+**Profile** (cold fib, `-Dendive.compile.trace=true`, JDK 21, load 15–25): FuncGroup emission 1.7–2.6 s; the main
+class 0.6–1.1 s, nearly all call_indirect dispatch; the whole-module blob jar 0.27–0.49 s (deflate); defining and
+verifying the classes 0.34–0.45 s; analyzer and Shaded ~0.1 s each.
+
+**0004** (real work removed or overlapped, no change to what runs):
+- FuncGroup classes are emitted on up to availableProcessors threads into their own collectors and then put in
+  chunk order. With this on, the default is 2048 functions per class (fib: 5 FuncGroups instead of 1). An explicit
+  `withMaxFunctionsPerClass` is kept. At the same functions per class, the classes are byte-identical to one-thread
+  emission (checked on fib). vs stock 1.2.0, only Shaded differs, as before.
+- MachineCall and the main class (with their dispatch chunks) are emitted on a second thread during the FuncGroups.
+  The result is used only if the layout (functions per class, interpreted set, bridges) did not change; otherwise
+  it is emitted again, serially.
+- call_indirect targets are computed once per type, testing each function type index once.
+- The blob is deflated at BEST_SPEED: about 4x faster, 1.86 MB either way.
+- Switches: `-Dendive.compiler.parallel=false` turns all of this off; `-Dendive.compile.trace=true` prints the phases.
+
+**Numbers** (compile ms, n=9 alternating, fresh JVM, JDK 25.0.5.1, load 18–104 from other lanes). Receipt:
+[endive-fncache-v4.txt](receipts/track-a/cold/endive-fncache-v4.txt).
+
+| cell | stock 1.2.0 | patched | delta | CPU ms stock / patched |
+|---|---|---|---|---|
+| cold fib (cache on, empty) | 2855 | 1803 | −37% | 6290 / 5330 |
+| cold fib, function cache off | 3141 | 1656 | −47% | 6140 / 4690 |
+| mini-core after fib (new program) | 3042 | 1364 | −55% | 5820 / 3660 |
+| fib after a one-function edit | 3343 | 1167 | −65% | 6020 / 2310 |
+| fib seen before, whole-module cache missing | 3238 | 518 | −84% | 5790 / 680 |
+| whole-module hit | 427 | 334 | −22% | 460 / 420 |
+
+Patched is ahead in every round of every cell except the blob hit (5 of 9). Disk: one fib compile stores 12 files,
+2.1 MB. run-ms is about the same (the cold run with the cache on and the mini run are ~70–115 ms slower: the
+deferred store's key hashing runs on the writer thread during the run).
+
+**Gate held → default ON.** `vs.host.endive-fncache/default-on?` is true: `~/.cache/vs-hosts/endive-fn`, pruned
+to 64 MB; `-Dvs.endive.fncache=off` turns it off. Checks at fncache.4:
+- endive-jit-test 15/15: cache off, on, and default.
+- invs-endive-test 8/8: off, on (empty and warm dir), and default. One cache-on run at load 88–150 had 5
+  failures that did not reproduce at load 16.
+- build_jit_test.vs pass: off, on, and default.
+- Verify mode passed on fib cold, fib cached, fib_edit after fib and mini after fib.
+- `endive-patch check` PASS on a fresh prepare.
+
+**Gaps.**
+- Class define/verify (~0.4 s) is still serial on the compile thread.
+- Cold with the cache on is ~150 ms behind cold with it off: lookups plus the store thread.
+- The deferred store competes with the run.
+- Parallel emission gives nothing on a 1-CPU host; there it is serial, at the same cost as before.
+
+## Round 2: fncache.5 (Nov 30, 2026)
+
+What changed:
+- **libwasmtime without VS_WASMTIME_LIB** (2c66fec407). The jvm host looks in VS_WASMTIME_LIB, then `$WASMTIME_C_API/lib`,
+  then `~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api`, then the old `.work/jvm-host` copy. If none has it, the
+  host downloads the pinned C API once (sha256 checked) into the cache. invs-endive-test passes again with no env setting.
+- **invs-endive-test failures at high load: no race found.** See `receipts/track-a/cold/invs-load-investigation.txt`.
+  These all passed: a CPU burner, six concurrent writers to one cache dir, and stores that land late and out of order with
+  verify mode on. The test has no timeouts of its own. The one early stop we captured was the kernel OOM killer
+  (box 16 GB, no swap, other lanes' cc1 builds). The 5:41 PM failure itself predates the kernel log, so its cause is unproven.
+- **Class verification off the compile path** (patch 0005, lazy linking). Generated classes are defined at compile time
+  but verified on first use. `-Dendive.compiler.lazyLink=false` restores eager verification.
+  - Tried and dropped: defining FuncGroup classes in parallel with a parallel-capable loader. Total verify CPU went up
+    and the critical path did not shrink.
+- **Cache store off the critical path.** The store already ran on the host writer thread after the compile. In 0005 its
+  key hashing runs on that thread alone instead of a parallel stream, so it takes at most one core from the program.
+  - We did not lower the thread's priority, because Java thread priorities are ignored on Linux.
+
+n=9 vs stock, alternating, fresh JVMs, load 13-78
+(`receipts/track-a/cold/endive-fncache-v5.txt`):
+
+| case | compile-ms stock | compile-ms patched | change | compile+run stock | compile+run patched | change | won (compile / total) |
+|---|---|---|---|---|---|---|---|
+| cold | 2817 | 1765 | -37% | 3588 | 2710 | -24% | 9/9, 9/9 |
+| cold, cache off | 2774 | 1587 | -43% | 3647 | 2484 | -32% | 9/9, 9/9 |
+| mini after fib | 2706 | 1249 | -54% | 3291 | 1894 | -42% | 9/9, 9/9 |
+| one-function edit | 3303 | 1032 | -69% | 3986 | 1865 | -53% | 9/9, 8/9 |
+| seen, blob gone | 2956 | 471 | -84% | 3734 | 1432 | -62% | 9/9, 9/9 |
+| blob hit | 401 | 194 | -52% | 1245 | 961 | -23% | 9/9, 9/9 |
+
+Blob hit went from 5/9 wins in v4 to 9/9 in v5, because lazy linking skips verifying classes the run never touches.
+
+Tests, with defaults (cache on, lazy on):
+- endive-jit-test: 15/15
+- invs-endive-test: 8/8
+- build_jit_test.vs: pass
+- verify mode: fib cold, fib cached, fib_edit and mini all pass
+
+Gaps:
+- Cold with the cache on is still slower than with it off (1765 vs 1587 ms), because of the store and key hashing.
+- Part of the compile win moves into run-ms, which is why the compile+run column is shown.
+- Parallel emission gives nothing on a 1-CPU machine.
+
+**Default OFF again (Nov 30, 2026, ~8:05 PM ET).** The coordinator ruled that the cache stays off by default until a cold
+compile with it on is within 5% of one with it off at n=9. With fncache.5 the gap is 1765 vs 1587 ms (+11%).
+`-Dvs.endive.fncache=on` (or a directory) still turns it on.
+
+## Round 3: cold with the cache on vs off; fncache.6 and fncache.7 (Nov 30, 2026)
+
+- **fncache.6** (patch 0006):
+  - Function keys hash the same fields as varints, with operands read in place and one SHA-256 reused per thread. On
+    fib the store's key hashing went from about 350 ms to about 210 ms.
+  - The host holds the cache's work (store, pruning, LRU touches) until the compile returns (`compiled!`), so none of
+    it runs beside the compile. `-Dvs.endive.fncache.store=exit|now` are the other modes.
+  - Holding the store until exit (`=exit`) was measured: compile+run+flush was about 0.5 s worse than storing beside
+    the program, so it is not the default.
+- **The gap was mostly noise.** The trace shows the cache's own compile-time work on cold fib is 5-20 ms. Across three
+  n=9 runs, fncache.6's cache-on vs cache-off cold went +25% (fixed cell order), -12% and +6.6%. The rounds driver
+  now runs the cells in reverse order on even rounds, so cold no longer always runs before cold-off.
+- **fncache.7** (patch 0007): 1024 functions per FuncGroup class instead of 2048, so fib makes 10 classes on 8 cores
+  instead of 5. Cold compile is 9% faster and compile+run 8% faster (`receipts/track-a/cold/group-size.txt`).
+- **Gate held for fncache.7** at n=9 (`receipts/track-a/cold/endive-fncache-v7.txt`, load 19-99): cache-on cold
+  1971 ms vs cache-off 2355 ms. **Default ON again** under the coordinator's 5% rule.
+
+| case | compile-ms stock | compile-ms fncache.7 | change | compile+run stock | compile+run fncache.7 | change |
+|---|---|---|---|---|---|---|
+| cold | 4950 | 1971 | -60% | 5979 | 3172 | -47% |
+| cold, cache off | 5043 | 2355 | -53% | 6371 | 3798 | -40% |
+| mini after fib | 5431 | 2200 | -59% | 6455 | 3354 | -48% |
+| one-function edit | 5483 | 1331 | -76% | 6722 | 2919 | -57% |
+| seen, blob gone | 5741 | 799 | -86% | 7002 | 2450 | -65% |
+| blob hit | 592 | 440 | -26% | 2342 | 2154 | -8% |
+
+The box was busier than in round 2 (stock cold 4950 ms vs 2817 ms then), so compare the columns within this table.
+
+Named tests: endive-fncache-test (new, 23 assertions) and endive-jit-test 15/15, both with the cache on and off.
+invs-endive-test 8/8 and build_jit_test.vs pass.

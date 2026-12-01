@@ -188,13 +188,24 @@
         (if (and (some? (-fstat p)) (some? (reload! w p))) (conj! done p) nil))
       (vec done))))
 
+(defn next-wait-ms
+  "how long to wait before the next tick, at `now` (ms): :interval-ms while nothing is pending; while a change is
+   pending, only until the earliest pending file's debounce runs out (at least 1 ms, at most :interval-ms), so a
+   change is reloaded debounce-ms after it was seen, not a whole interval later"
+  [w now]
+  (let [pend @(:pending w)]
+    (if (empty? pend)
+      (:interval-ms w)
+      (let [left (reduce (fn [m [_ [_ t]]] (min m (- (+ t (:debounce-ms w)) now))) (:interval-ms w) pend)]
+        (max 1 (min (:interval-ms w) left))))))
+
 (defn run!
-  "polls every :interval-ms until close! (or, given, `ticks` ticks); answers the number of reloads"
+  "polls until close! (or, given, `ticks` ticks), waiting next-wait-ms between ticks; answers the number of reloads"
   ([w] (run! w -1))
   ([w ticks]
    (loop [n 0 reloads 0]
      (if (or (not @(:open w)) (= n ticks))
        reloads
        (let [r (count (poll! w))]
-         (Thread/sleep (:interval-ms w))
+         (Thread/sleep (next-wait-ms w (System/currentTimeMillis)))
          (recur (inc n) (+ reloads r)))))))

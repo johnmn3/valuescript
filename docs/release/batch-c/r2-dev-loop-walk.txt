@@ -1,0 +1,25 @@
+# R2 walk (DEV-LOOP.md §0–3) on the Batch C merged tree @ 2c577f6d13, clean clone /var/tmp/batch-c/repo, empty HOME /var/tmp/batch-c/h2, env -i, 2026-11-30 14:24:05 ET
+## step 0: the native launcher
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h2 TERM=dumb VS_CHECKOUT=/var/tmp/batch-c/repo mkdir -p spike/chicory-selfhost/aot/out   → rc=0 (8 ms, 14:24:05 ET, load 28.17)
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h2 TERM=dumb VS_CHECKOUT=/var/tmp/batch-c/repo sh -c cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build   → rc=0 (16562 ms, 14:24:05 ET, load 28.17)
+  out| build: /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out: vs-load 104288 B, vs-aot 44632 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /var/tmp/batch-c/h2/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+## step 2: run from source (first, second, edit), then the wasmtime leg
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h2 TERM=dumb VS_CHECKOUT=/var/tmp/batch-c/repo /var/tmp/batch-c/repo/bin/vs run src/hello/main.vs dev   → rc=0 (581309 ms, 14:24:22 ET, load 24.73)
+  out| hello, dev
+  err| vs: the front's sources changed; rebuilding it with /var/tmp/batch-c/repo/src/vs/main/front.wasm
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h2 TERM=dumb VS_CHECKOUT=/var/tmp/batch-c/repo /var/tmp/batch-c/repo/bin/vs run src/hello/main.vs dev   → rc=0 (422 ms, 14:34:03 ET, load 18.06)
+  out| hello, dev
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h2 TERM=dumb VS_CHECKOUT=/var/tmp/batch-c/repo /var/tmp/batch-c/repo/bin/vs run src/hello/main.vs dev   → rc=0 (74738 ms, 14:34:04 ET, load 18.06)
+  out| hi, dev
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h2 TERM=dumb VS_CHECKOUT=/var/tmp/batch-c/repo VS_ENGINE=wasmtime VS_LIB_ROOTS=src /var/tmp/batch-c/repo/bin/vs run src/hello/main.vs leg   → rc=0 (83462 ms, 14:35:18 ET, load 16.16)
+  out| hello, leg
+## step 3: the REPL in a pipe
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h2 TERM=dumb VS_CHECKOUT=/var/tmp/batch-c/repo sh -c printf "(require 'hello.app)\n(hello.app/-main \"repl\")\n" | /var/tmp/batch-c/repo/repl/vs-repl   → rc=0 (166462 ms, 14:36:42 ET, load 9.88)
+  out| nil
+  out| hello, repl
+  out| nil
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h2 TERM=dumb VS_CHECKOUT=/var/tmp/batch-c/repo sh -c printf "(require 'hello.app)\n(hello.app/-main \"repl\")\n" | /var/tmp/batch-c/repo/repl/vs-repl   → rc=0 (489 ms, 14:39:28 ET, load 12.29)
+  out| nil
+  out| hello, repl
+  out| nil
+# end 14:39:29 ET

@@ -27,135 +27,10 @@
 
 (defn- die [msg code] (b/die msg code))
 
-;; ── last_form, eval_source (THE EVAL CONTRACT) ───────────────────────────────────────────────────────────────────────
+;; ── last_form, eval_source (THE EVAL CONTRACT): vs.main.read's (moved 2026-11-30; see there), named here as before
 
-(defn- ws-end
-  "last_form's ws: past blanks (space \\t \\n \\r \\f ,) and `;` comments."
-  [s i n]
-  (loop [i i]
-    (if (>= i n)
-      i
-      (let [c (.charCodeAt s i)]
-        (cond (contains? #{32 9 10 13 12 44} c) (recur (inc i))
-              (= c 59) (recur (loop [j i] (if (and (< j n) (not= 10 (.charCodeAt s j))) (recur (inc j)) j)))
-              :else i)))))
-
-(defn- tok-end [s i n]
-  (loop [i i] (if (and (< i n) (not (contains? #{32 9 10 13 12 44 40 41 91 93 123 125 34 59} (.charCodeAt s i)))) (recur (inc i)) i)))
-
-(declare lf-form)
-
-(defn- lf-str
-  "last_form's str: past a string whose text starts at `i` (a `\\` skips the byte after it); bad when unterminated."
-  [s i n st]
-  (loop [i i] (cond (>= i n) (do (swap! st assoc :bad true) n)
-                    (= 92 (.charCodeAt s i)) (recur (+ i 2))
-                    (= 34 (.charCodeAt s i)) (inc i)
-                    :else (recur (inc i)))))
-
-(defn- lf-coll
-  "last_form's coll: past a collection whose forms start at `i` and that `close` closes."
-  [s i n st close]
-  (loop [i i]
-    (if (:bad @st)
-      n
-      (let [i (ws-end s i n)]
-        (if (>= i n)
-          (do (swap! st assoc :bad true) n)
-          (let [c (.charCodeAt s i)]
-            (cond (= c close) (inc i)
-                  (contains? #{41 93 125} c) (do (swap! st assoc :bad true) n)
-                  (and (= c 35) (< (inc i) n) (= 95 (.charCodeAt s (inc i)))) (recur (lf-form s (ws-end s (+ i 2) n) n st))
-                  :else (recur (lf-form s i n st)))))))))
-
-(defn- lf-form
-  "last_form's form: the end (exclusive) of the form at `i`; st (an atom) records :bad and :tagged."
-  [s i n st]
-  (if (>= i n)
-    (do (swap! st assoc :bad true) n)
-    (let [c (.charCodeAt s i)
-          d (if (< (inc i) n) (.charCodeAt s (inc i)) -1)]
-      (cond
-        (= c 40) (lf-coll s (inc i) n st 41)
-        (= c 91) (lf-coll s (inc i) n st 93)
-        (= c 123) (lf-coll s (inc i) n st 125)
-        (contains? #{41 93 125} c) (do (swap! st assoc :bad true) n)
-        (= c 34) (lf-str s (inc i) n st)
-        (= c 92) (tok-end s (+ i 2) n)
-        (contains? #{39 96 64} c) (lf-form s (ws-end s (inc i) n) n st)
-        (= c 126) (lf-form s (ws-end s (if (= d 64) (+ i 2) (inc i)) n) n st)
-        (= c 94) (lf-form s (ws-end s (lf-form s (ws-end s (inc i) n) n st) n) n st)
-        (= c 35) (cond (= d 123) (lf-coll s (+ i 2) n st 125)
-                       (= d 40) (lf-coll s (+ i 2) n st 41)
-                       (= d 34) (lf-str s (+ i 2) n st)
-                       (= d 39) (lf-form s (ws-end s (+ i 2) n) n st)
-                       (= d 95) (lf-form s (ws-end s (lf-form s (ws-end s (+ i 2) n) n st) n) n st)
-                       (= d 63) (lf-form s (ws-end s (if (and (< (+ i 2) n) (= 64 (.charCodeAt s (+ i 2)))) (+ i 3) (+ i 2)) n) n st)
-                       (= d 35) (tok-end s (+ i 2) n)
-                       :else (do (swap! st assoc :tagged true) (lf-form s (ws-end s (tok-end s (inc i) n) n) n st)))
-        :else (tok-end s i n)))))
-
-(defn last-form
-  "last_form: the reader's top-level forms closely enough to wrap the last one — {:count :start :end :kind :name
-   :body} (0-based byte span, end exclusive; kind :wrap an expression, :value a def / defn / defn- / defonce of
-   :name, :do a (do …) whose children start at :body, :nil anything else or no form), or :malformed (an unterminated
-   string or collection, a stray or mismatched close) or :tagged (the last form holds a tagged literal)."
-  [text]
-  (let [s (if (or (= text "") (str/ends-with? text "\n")) text (str text "\n"))
-        n (.-length s)
-        st (atom {:bad false :tagged false})]
-    (loop [i 0 cnt 0 ls 0 le 0 lt false]
-      (let [i (ws-end s i n)]
-        (cond
-          (:bad @st) :malformed
-          (>= i n)
-          (cond
-            lt :tagged
-            (= cnt 0) {:count 0 :start 0 :end 0 :kind :nil :name "-" :body 0}
-            :else
-            (let [head-i (ws-end s (inc ls) n)
-                  head-j (tok-end s head-i n)
-                  head (.slice s head-i head-j)]
-              (cond
-                (not= 40 (.charCodeAt s ls)) {:count cnt :start ls :end le :kind :wrap :name "-" :body 0}
-                (= head "do") {:count cnt :start ls :end le :kind :do :name "-" :body head-j}
-                (contains? #{"def" "defn" "defn-" "defonce"} head)
-                (let [i (loop [i (ws-end s head-j n)]
-                          (if (= 94 (.charCodeAt s i)) (recur (ws-end s (lf-form s (ws-end s (inc i) n) n st) n)) i))
-                      nm (.slice s i (tok-end s i n))]
-                  (if (or (= nm "") (re-find #"^[0-9:\"\\#(\[{]" nm))
-                    {:count cnt :start ls :end le :kind :nil :name "-" :body 0}
-                    {:count cnt :start ls :end le :kind :value :name nm :body 0}))
-                (or (str/starts-with? head "def")
-                    (contains? #{"ns" "in-ns" "require" "use" "import" "refer" "refer-clojure" "alias" "declare" "load"
-                                 "load-file" "extend" "extend-type" "extend-protocol"} head))
-                {:count cnt :start ls :end le :kind :nil :name "-" :body 0}
-                :else {:count cnt :start ls :end le :kind :wrap :name "-" :body 0})))
-          (and (= 35 (.charCodeAt s i)) (< (inc i) n) (= 95 (.charCodeAt s (inc i))))
-          (recur (lf-form s (ws-end s (+ i 2) n) n st) cnt ls le lt)
-          :else
-          (do (swap! st assoc :tagged false)
-              (let [e (lf-form s i n st)]
-                (if (:bad @st) :malformed (recur e (inc cnt) i e (:tagged @st))))))))))
-
-(defn eval-source
-  "eval_source: the program `eval` and `-e` compile — `text` with its last value printed by scripts/eval-render.vs
-   (`rend`): an expression wrapped where it stands, `(let [vs--eval-v <it>\\n] (println (\\n<rend>\\n vs--eval-v)))`; a
-   last (do …)'s children unrolled, its last child taking that place; a def's value, or nil, printed by a form added
-   at the end; a malformed or tagged source left as it is."
-  [text rend]
-  (let [r (last-form text)
-        n (.-length text)
-        sl (fn [a z] (.slice text (min a n) (min z n)))]
-    (cond
-      (keyword? r) text
-      (= :do (:kind r))
-      (str (sl 0 (:start r)) (eval-source (sl (:body r) (dec (:end r))) rend) (sl (:end r) n))
-      (= :wrap (:kind r))
-      (str (sl 0 (:start r)) "(let [vs--eval-v " (sl (:start r) (:end r)) "\n] (println (\n" rend "\n vs--eval-v)))" (sl (:end r) n))
-      :else
-      (str text "\n(println (\n" rend "\n " (if (= :value (:kind r)) (:name r) "nil") "))\n"))))
-
+(def last-form rd/last-form)
+(def eval-source rd/eval-source)
 ;; ── run_program ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
 ;; ── run cache (vs/run-fast, vs/run, vs/run-mesh) ───────────────────────────────────────────────────────────────────
@@ -372,18 +247,23 @@
                     (run-cache-emit-unres! ctx n)
                     (run-module-exec ctx file module args capture))))))
           (finally (fs/rm-rf tmp))))))))
-(defn run-eval-file-bb
-  "run_eval_file_bb: `-e`'s run of an already-written file — run_program's eval with its output read as the bash's
-   $(…) reads it (trailing newlines dropped) and a final `nil` line dropped (bb-style); the run's exit code."
-  [ctx file args]
-  (let [r (run-program ctx file :eval args true)
-        out (loop [o (:out r)] (if (str/ends-with? o "\n") (recur (.slice o 0 (dec (.-length o)))) o))]
+(defn- eval-bb-out!
+  "`-e`'s printing of a captured run `r` ({:exit :out}) as the bash's $(…) reads it (trailing newlines dropped) and a
+   final `nil` line dropped (bb-style); the run's exit code. aot/vs.c's THE -e ENTRY prints a hit's run the same way."
+  [ctx r]
+  (let [out (loop [o (:out r)] (if (str/ends-with? o "\n") (recur (.slice o 0 (dec (.-length o)))) o))]
     (if (= 0 (:exit r))
       (cond (or (= out "nil") (= out "")) nil
             (str/ends-with? out "\nnil") (b/out! ctx (str (.slice out 0 (- (.-length out) 4)) "\n"))
             :else (b/out! ctx (str out "\n")))
       (when (not= out "") (b/out! ctx (str out "\n"))))
     (:exit r)))
+
+(defn run-eval-file-bb
+  "run_eval_file_bb: `-e`'s run of an already-written file — run_program's eval with its output read as the bash's
+   $(…) reads it (trailing newlines dropped) and a final `nil` line dropped (bb-style); the run's exit code."
+  [ctx file args]
+  (eval-bb-out! ctx (run-program ctx file :eval args true)))
 
 (defn- with-scratch
   "Runs (f dir) with a new scratch directory under TMPDIR (`prefix`), removed after."
@@ -708,6 +588,73 @@
         (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
         (trim-cache-dir! root)))))
 
+;; THE -e ENTRY (John 1:58 PM ET, 2026-11-30: "We're doing something wrong there. That should be ms. We're not caching our
+;; compilation correctly"): `vs -e '<form>'` is cached by what it compiles — the form, the tree, the working directory —
+;; in <cache>/vs/run-e/<key>, key the SHA-256 of `vs-e-v1\n<vsroot>\n<pwd>\n<form>`. The entry holds the threads module
+;; (prog.threads.wasm, its .tcb.json, its .names), `paths` and `stats` (the builder, the core and its index, the loader,
+;; this front, the form's library chain, scripts/eval-render.vs: each file's stat signature, the run cache's rule),
+;; `env` (every switch the compile reads, NAME=VALUE a line) and `embedder` (the native embedder it runs on). It stands
+;; while all of those do; aot/vs.c reads the same entry and runs a hit before this front boots. MEASURED before
+;; (2026-11-30 2:08 PM ET, 6aff6fd6b5, load 50-61 on 8 cores): every warm `vs -e '(+ 1 2 3)'` took 615-743 ms, its run
+;; cache never hit — run-mesh's key was the scratch copy's path (/tmp/vs-eval.<unique>/e.vs) and its switches named the
+;; scratch VS_SOURCE_DIR — so each run composed and keyed the compile (the compile cache hit), copied the 3 MB threads
+;; module out of it and wrote another run-mesh entry that no run would read.
+(def ^:private run-e-env-keys
+  (vec (distinct (concat b/guest-switches run-cache-env-keys
+                         ["VS_CLJ_ROOTS" "VS_GIT_ROOTS" "VS_CLJS_ROOTS" "VS_EVE_ROOT" "VS_EVE_STREAM_SESSION"
+                          "VS_CLI_COMPILE" "VS_CLI_HOST" "VS_AOT" "VS_LINK_MESH" "VS_COMPILE_VALIDATE"]))))
+
+(defn- run-e-env-text
+  "THE -e ENTRY's `env`: NAME=VALUE a line for every switch its compile reads (an unset one empty); nil when a value
+   holds a newline (that entry is not kept)."
+  [ctx]
+  (let [vs (map (fn [n] [n (or (env ctx n) "")]) run-e-env-keys)]
+    (when-not (some (fn [[_ v]] (str/includes? v "\n")) vs)
+      (str/join (map (fn [[n v]] (str n "=" v "\n")) vs)))))
+
+(defn- run-e-slot
+  "THE -e ENTRY's place for `form` under ctx: {:dir :env}, or nil when the run cache is off or the switches cannot be kept."
+  [ctx form]
+  (when (run-mesh-cache-on? ctx)
+    (when-let [et (run-e-env-text ctx)]
+      {:dir (str (b/cache-home ctx) "/vs/run-e/"
+                 (b/sha256-hex (str "vs-e-v1\n" (:vsroot ctx) "\n" (:pwd ctx) "\n" form)))
+       :env et})))
+
+(defn- run-e-hit [ctx slot]
+  (let [d (:dir slot) tw (str d "/prog.threads.wasm")]
+    (when (and (fs/file? tw)
+               (fs/file? (str tw ".tcb.json"))
+               (= (fs/read-text (str d "/embedder")) (native-embedder ctx))
+               (= (fs/read-text (str d "/env")) (:env slot))
+               (run-stats-hit? d))
+      {:tw tw :tn (str d "/prog.threads.names")})))
+
+(defn- run-e-put!
+  "THE -e ENTRY kept: the threads module `tw` (`tn` its names) of the scratch program `abs` — its paths the run cache's
+   for it with `abs` itself left out (the key names the form) and scripts/eval-render.vs put in (it wraps the form).
+   Not kept for a program THE SESSION compiles (its image is no file a stat can follow)."
+  [ctx slot abs tw tn]
+  (when (and slot (fs/file? tw) (fs/file? (str tw ".tcb.json")) (not (b/session-route? ctx abs)))
+    (let [root (str (b/cache-home ctx) "/vs/run-e")
+          dst (:dir slot)
+          tmp (str dst ".tmp." (fs/unique))
+          [ps ss] (run-paths-stats ctx abs)
+          er (str (:vsroot ctx) "/scripts/eval-render.vs")
+          kept (concat (remove (fn [[p _]] (= p abs)) (map vector ps ss)) [[er (or (fs/stat-sig er) "-")]])]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/copy-file tw (str tmp "/prog.threads.wasm"))
+                 (fs/copy-file (str tw ".tcb.json") (str tmp "/prog.threads.wasm.tcb.json"))
+                 (or (not (fs/file? tn)) (fs/copy-file tn (str tmp "/prog.threads.names")))
+                 (fs/write-file (str tmp "/paths") (str (str/join "\n" (map first kept)) "\n"))
+                 (fs/write-file (str tmp "/stats") (str (str/join "\n" (map second kept)) "\n"))
+                 (fs/write-file (str tmp "/embedder") (native-embedder ctx))
+                 (fs/write-file (str tmp "/env") (:env slot)))
+        (fs/rm-rf dst)
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
 (defn- mesh-exec
   "The threads module `tw` run by the native embedder on `workers` workers over one shared memory, the working directory
    preopened at / (the run contract every `vs` run keeps). With `capture` its stdout is read ({:exit :out}, `-e`'s
@@ -727,15 +674,21 @@
           (finally (fs/unlink ef)))))))
 
 (defn run-workers
-  "The run's worker count: VS_WORKERS (`--workers N` sets it), else the online CPUs (`getconf _NPROCESSORS_ONLN`), else 1.
-   A count of 1 is a one-core run (`--workers 1`, or a one-CPU machine) — never a fallback."
+  "The run's thread count: a thread a core — the online CPUs (`getconf _NPROCESSORS_ONLN`), else 1 — capped by
+   VS_MAX_THREADS (`--max-threads N` sets it). A count of 1 is a one-core run (a cap of 1, or a one-CPU machine) — never
+   a fallback. There is no worker count to give (operator 2026-11-30: \"In Clojure/Java we don't specify thread count;
+   it's implied\"): VS_WORKERS is refused, naming the cap."
   [ctx]
-  (let [w (or (env ctx "VS_WORKERS")
-              (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
+  (when-let [w (env ctx "VS_WORKERS")]
+    (die (str "VS_WORKERS (" w ") is gone: a run takes a thread a core; cap the threads with VS_MAX_THREADS=N (or --max-threads N)") 2))
+  (let [c (or (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
                 (when (= 0 (:exit r)) (str/trim (or (:out r) ""))))
-              "1")]
-    (when-not (and (re-matches #"[0-9]+" w) (pos? (parse-long w))) (die (str "run: --workers is a count >= 1, not '" w "'") 2))
-    (parse-long w)))
+              "1")
+        c (if (and (re-matches #"[0-9]+" c) (pos? (parse-long c))) (parse-long c) 1)
+        m (env ctx "VS_MAX_THREADS")]
+    (when (and m (not (and (re-matches #"[0-9]+" m) (pos? (parse-long m)))))
+      (die (str "VS_MAX_THREADS is a count >= 1, not '" m "'") 2))
+    (if m (min c (parse-long m)) c)))
 
 ;; EVERY RUN IS MULTI-THREADED (operator, 2026-11-22: "Nobody wants a single threaded thing that for multi threaded
 ;; requires `clj mesh`"; 2026-11-27: "There's just no such thing as a \"mesh\" verb in clojure world. Nor a \"make it
@@ -755,7 +708,8 @@
     (let [abs (fs/abs-file (:pwd ctx) file)
           base (fs/basename file)
           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
-      (if-let [hit (run-mesh-hit ctx abs "1" "embed")]
+      ;; THE -e ENTRY (:run-e, eval-form-run): a scratch program has no standing run-mesh entry (its path is new each run)
+      (if-let [hit (when-not (:run-e ctx) (run-mesh-hit ctx abs "1" "embed"))]
         (mesh-exec ctx (:tw hit) (:tn hit) workers args capture)
         (with-scratch ctx "vs-run"
           (fn [t]
@@ -769,7 +723,7 @@
                 (do (b/err! ctx (:log c))
                     (no-mt "the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode"))
                 :else
-                (do (run-mesh-put! ctx abs "1" "embed" tw tn)
+                (do (if (:run-e ctx) (run-e-put! ctx (:run-e ctx) abs tw tn) (run-mesh-put! ctx abs "1" "embed" tw tn))
                     (mesh-exec ctx tw tn workers args capture))))))))))
 
 ;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
@@ -1022,10 +976,37 @@
                            {:in :inherit :out :inherit :err :inherit
                             :env {"VS_HOST_CMD" (str (b/aot ctx) " --host --inherit-env --dir /::/")}}))))))
 
-(defn- with-workers
-  "ctx with VS_WORKERS the parsed `--workers N` when one was given"
-  [ctx w]
-  (if w (assoc-in ctx [:env "VS_WORKERS"] w) ctx))
+(defn dist-run
+  "`vs dist static|dynamic|jvm <app> -o <out>` — THE DISTRIBUTION SHAPES (docs/release/DISTRIBUTION.md, R4):
+   toolchain/dist.vs compiled once (vs-tool), then run on the native launcher with the bridge on and `/` preopened —
+   it spawns the compile, vs-aot and cc through vs.host's proc family, which `vs run` does not serve. Its first word
+   the tree, then the words as written. The tool's exit code."
+  [ctx args]
+  (b/check-env* ctx)
+  (let [tool (or (b/vs-tool ctx "dist") (die "dist: the tool toolchain/dist.vs did not compile" 1))]
+    (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" tool (:vsroot ctx)] args)
+                       {:in :inherit :out :inherit :err :inherit}))))
+
+(defn- with-max-threads
+  "ctx with VS_MAX_THREADS the parsed `--max-threads N` when one was given"
+  [ctx m]
+  (if m (assoc-in ctx [:env "VS_MAX_THREADS"] m) ctx))
+
+(defn- eval-form-run
+  "cli_eval_form's run: `vs -e '<form>'` — THE -e ENTRY's threads module run when it stands (no compose, no compile
+   key, no copy), else the form written to a scratch e.vs and run as run_eval_file_bb runs it, the entry kept after its
+   compile (mesh-run). On a one-core run (`VS_MAX_THREADS=1`, or one CPU) the form runs as before, unkept here. The run's exit code."
+  [ctx p]
+  (let [tctx (b/table-ctx ctx)
+        _ (b/check-env* tctx)
+        workers (run-workers tctx)
+        slot (when (> workers 1) (run-e-slot tctx (:form p)))
+        hit (when slot (run-e-hit tctx slot))]
+    (if hit
+      (eval-bb-out! ctx (mesh-exec tctx (:tw hit) (:tn hit) workers (:args p) true))
+      (with-scratch ctx "vs-e"
+        (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
+          (run-eval-file-bb (cond-> ctx slot (assoc :run-e slot)) (str t "/e.vs") (:args p)))))))
 
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
@@ -1035,15 +1016,14 @@
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
       :compile (:exit (b/compile-file ctx (:file p) (assoc (:options p) :out (:out (:options p)))))
-      :run (:exit (run-program (with-workers ctx (:workers p)) (:file p) :run (:args p) false))
+      :run (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :run (:args p) false))
       :repl (repl-run ctx)
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :build (build-run ctx (:args p))
-      :eval (:exit (run-program (with-workers ctx (:workers p)) (:file p) :eval (:args p) false))
-      :eval-form (with-scratch ctx "vs-e"
-                   (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
-                     (run-eval-file-bb ctx (str t "/e.vs") (:args p))))
+      :dist (dist-run ctx (:args p))
+      :eval (:exit (run-program (with-max-threads ctx (:max-threads p)) (:file p) :eval (:args p) false))
+      :eval-form (eval-form-run ctx p)
       :count (count-forms ctx (:file p))
       :clj (clj-run ctx p)
       :detranspile (detranspile ctx p)

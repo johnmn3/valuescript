@@ -1,5 +1,5 @@
 ;; P3 / U1 item 3: Clojure operations whose RESULT TYPE depends on the operands' VALUES, not their types. Portable (no Java
-;; interop): VS   VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/p3_valdep.clj
+;; interop): VS   VS_ENGINE=wasmtime VS_MAX_THREADS=1 bin/vs run bench/perfc/p3_valdep.clj
 ;;           JVM  clojure -M bench/perfc/p3_valdep.clj
 ;; The operands are opaque to the compiler (read from a vector by index), so no case is folded at compile time.
 (ns perfc.p3-valdep)

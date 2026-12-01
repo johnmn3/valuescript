@@ -1,0 +1,15 @@
+usage: vs test [-v | --verbose] [-j N | --jobs N] [--rebank] [--list] [pattern…]
+  the .vs suite under test/ (VS_TEST_DIR overrides), one artifact run per file; patterns are ERE over the path
+  -v, --verbose   print every file's verdict line (default: every one but PASS)
+  -j N, --jobs N  run N files at a time (default VS_TEST_JOBS, else 1); the verdict lines print in discovery order and
+                  every file's verdict is the serial run's
+  --list          print the files the suite would run, one a line, and exit 0
+  --rebank        run the WHOLE suite (no pattern) and, only when it ends fail=0 walled=0 with both legs PASS, rewrite
+                  the receipt (vs/.vs-test-receipt.json, VS_TEST_RECEIPT overrides) from that run; a red run exits 1
+                  and leaves the receipt as it was
+  a run with no pattern over the tree's own suite (VS_TEST_DIR unset; VS_TEST_LEGS=0 skips, =1 forces over VS_TEST_DIR) ends
+  with two LEGS after the files, named in the summary:
+    up1-smoke     test/up1-conformance/run --smoke, its verdicts checked against the pinned receipt
+    eval-parity   vs/test/eval-parity/run, `vs -e` / `vs eval` against the banked answers (diff = 0)
+  summary: VS-TEST: files=N pass=P fail=F walled=W [up1-smoke=PASS|FAIL eval-parity=PASS|FAIL]; exit 0 only when
+  F = W = 0, N > 0 and every leg that ran is PASS

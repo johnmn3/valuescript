@@ -1,0 +1,123 @@
+# R1 fix pass receipts, native front (spike/chicory-selfhost/aot/out/vs built), 2026-11-30 12:15:07 PM EST, tree c786bd78658, env -i PATH HOME VS_AOT_CACHE TMPDIR, cwd .work/fx; nproc=8
+$ ../../bin/vs mesh hello.vs   → rc=2 (1050 ms)
+  err| vs: there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)
+$ ../../bin/vs mesh   → rc=2 (947 ms)
+  err| vs: there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>` (see `vs --help`)
+$ ../../bin/vs run hello.vs a   → rc=0 (252024 ms)
+  out| hello (a)
+$ ../../bin/vs run --workers 4 hello.vs   → rc=2 (654 ms)
+  err| vs: run: --workers is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ ../../bin/vs eval --workers=2 hello.vs   → rc=2 (368 ms)
+  err| vs: eval: --workers is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ env VS_WORKERS=2 ../../bin/vs run hello.vs   → rc=2 (705 ms)
+  err| vs: VS_WORKERS is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ ../../bin/vs run --max-threads 0 hello.vs   → rc=2 (499 ms)
+  err| vs: run: --max-threads is a count >= 1, not '0'
+$ env VS_MAX_THREADS=x ../../bin/vs run hello.vs   → rc=2 (546 ms)
+  err| vs: VS_MAX_THREADS is a count >= 1, not 'x'
+$ ../../bin/vs run cores.vs   → rc=0 (955746 ms)
+  out| 8
+$ ../../bin/vs run --max-threads 2 cores.vs   → rc=0 (1310 ms)
+  out| 2
+$ env VS_MAX_THREADS=1 ../../bin/vs run cores.vs   → rc=0 (17175 ms)
+  out| 1
+$ ../../bin/vs build --help   → rc=0 (437 ms)
+  out|   vs build [--plan] [--jobs N] [--link <work>] [--land <work> <commit>] [--kernel] [--tests <names>]
+  out|                                         THE BUILD (toolchain/vs-build.vs, on the native launcher): the records'
+  out|                                         stale set re-minted (kernel ports, the corpus harvest), the check, the
+  out|                                         link and the land; `vs build mint|eve-mint …` its other verbs
+  out| usage: vs-build plan <check-out> [<tree>]
+  out|        vs-build mint <tree> <cwd> <work-dir> <out-root> [--builder <wasm>] [--jobs N] [--serial] [--fresh] [--into-existing] [--partition] core|universe|<path>=<logical> ...
+  out|        vs-build probes <work>
+  out|        vs-build plan2 <work> <jobs> <plan2.json>
+  out|        vs-build tasks <work> <plan2.json> <jobs>
+  out|        vs-build eve-mint <tree> <list> <out-root> [<work>]
+  out|        vs-build eve-mint-par <tool-tree> <cwd> <list> <out-root> <work> [--groups K] [--jobs N] [--weights <dir>] [--root <tree>] [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--write-only]
+  out|        vs-build build <tree> [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel] [--tests <names>]
+$ ../../bin/vs src --help   → rc=0 (668 ms)
+  out| vs src / vs src! — structural reads and edits of Clojure-family source (.vs .clj .cljc .cljs .edn).
+  out| 
+  out|   vs src  <file>                                  list all defs
+  out|   vs src  <file> <name> [path...]                 print a def, or the node at a path inside it
+  out|   vs src  <file> [<name> [path...]] --json        the same as JSON: [{name, kind}...] / {name, source}
+  out|   vs src  find <pattern> [paths...]               symbols and keywords whose text holds <pattern>
+  out|   vs src  refs <ns/name> [paths...]               references (aliases, :refer, same-namespace names)
+  out|   vs src  callers <ns/name> [paths...]            call sites
+  out|   vs src  overview [paths...]                     each namespace's defs: type, arity, line, docstring
+  out|   vs src  history <ns|file> [name]                the version history of a file (or of one def)
+  out| 
+  out|   vs src! <file> <name> [path...] -- <src>        replace a def or the node at a path
+$ ../../bin/vs -Sdescribe   → rc=0 (337 ms)
+  out| {:version "0.0.1"
+  out|  :config-files ["/workspace/r1-cli/deps.edn" "/home/box/.config/clojure/deps.edn" "/workspace/r1-cli/.work/fx/deps.edn"]
+  out|  :config-user "/home/box/.config/clojure/deps.edn"
+  out|  :config-project "/workspace/r1-cli/.work/fx/deps.edn"
+  out|  :install-dir "/workspace/r1-cli"
+  out|  :cache-dir "/home/box/.cache/vs/compile"
+  out|  :artifact "/workspace/r1-cli/src/vs/kernel/wasm/valuescript.wasm"
+  out|  :artifact-present true
+  out|  :core "/workspace/r1-cli/src/vs/kernel/wasm/valuescript-core.wasm"
+  out|  :wasmtime "/home/box/.local/bin/wasmtime"
+  out|  :sister :unloaded
+  out|  :repl "/workspace/r1-cli/repl/vs-repl"}
+$ ../../bin/vs --help   → rc=0 (348 ms)
+  out| usage:
+  out|   vs run [--max-threads N] <file.vs> [args…]
+  out|                                         compile and link the program through valuescript.wasm, then run it
+  out|                                         multi-threaded over one shared memory, a thread a core (--max-threads N
+  out|                                         or VS_MAX_THREADS caps the threads; 1 runs it on one core); the working
+  out|                                         directory preopened at /; the args are the program's own, bound to
+  out|                                         *command-line-args*
+  out|   vs <file.vs>                          the same
+  out|   vs eval [--max-threads N] <file.vs>   run the program (as vs run), then print its last value
+  out|   vs -e | --eval '<form>' [-q]          eval an inline form (as vs run: multi-threaded)
+  out|   vs count <file.vs>                    print the number of top-level forms
+  out|   vs compile <file.vs> [-o | --out <out.wasm>] [--aot] [--sourcemap] [--debug] [--validate]
+$ ../../bin/vs compile g17.vs   → rc=0 (25605 ms)
+  out| 1
+  out| 1
+  out| 1
+  out| 353
+  err| V 0 353 1585
+  err| S 0 0 0 0
+  err| E 729 14934 0 0
+  err| Z 6209 2471215 3781 9990
+  err| I 955 1567 1680 13418
+  err| B 974 1513 65 35269
+  err| L 1830538 11 5 2
+  err| LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:println)
+$ ../../bin/vs compile g17.vs   → rc=0 (1564 ms)
+  out| 1
+  out| 1
+  out| 1
+  out| 353
+  err| V 0 353 1585
+  err| S 0 0 0 0
+  err| E 729 14934 0 0
+  err| Z 6209 2471215 3781 9990
+  err| I 955 1567 1680 13418
+  err| B 974 1513 65 35269
+  err| L 1830538 11 5 2
+  err| LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:println)
+$ ../../bin/vs run unres.vs   → rc=75 (2127 ms)
+  err| X 2 0 1569 Unable to resolve symbol: undefined-thing in this context
+$ env VS_MAX_THREADS=8 ../../bin/vs run unres.vs   → rc=75 (2190 ms)
+  err| X 2 0 1569 Unable to resolve symbol: undefined-thing in this context
+$ ../../bin/vs compile unres.vs   → rc=75 (2812 ms)
+  out| 2
+  err| X 2 0 1569 Unable to resolve symbol: undefined-thing in this context
+$ env VS_MAX_THREADS=8 ../../bin/vs run hello.vs   → rc=0 (1959 ms)
+  out| hello nil
+-rwxr-xr-x 1 box box 32225360 Nov 30 10:29 ../../term/hosts/c/vs-embed
+-rw-r--r-- 1 box box    98702 Nov 30 10:24 ../../term/hosts/c/vs-embed.c
+# the leg route (scripts/vs-wasm-leg --cli, a fresh clone's default), after John's 1:15 PM ET authorization, 01:18:18 PM EST, nproc 8
+$ vs-wasm-leg --cli run --workers 4 cores.vs   → rc=2
+  err| vs: run: --workers is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ vs-wasm-leg --cli run --workers=4 cores.vs   → rc=2 (the same line)
+$ VS_WORKERS=2 vs-wasm-leg --cli run cores.vs   → rc=2
+  err| vs: VS_WORKERS is gone: a run takes a thread a core; cap the threads with --max-threads N (or VS_MAX_THREADS=N)
+$ vs-wasm-leg --cli run --max-threads 0 cores.vs   → rc=2   err| vs: run: --max-threads is a count >= 1, not '0'
+$ vs-wasm-leg --cli run --max-threads   → rc=2   err| vs: run: --max-threads needs a count
+$ vs-wasm-leg --cli run cores.vs   → rc=0 (52 s cold)   out| 8
+$ vs-wasm-leg --cli run --max-threads 2 cores.vs   → rc=0 (1 s)   out| 2
+$ VS_MAX_THREADS=1 vs-wasm-leg --cli run cores.vs   → rc=0   out| 1

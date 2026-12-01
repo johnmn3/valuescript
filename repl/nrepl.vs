@@ -19,7 +19,8 @@
    `:`-separated) and VS_SRC_CACHE the source registry's cache. The engine then binds src / src-defs / src-raw / src!
    and the buffer's src-save! / src-revert! / src-dirty / src-eval (vs.src-eval) over a registry — VS_SRC_EVAL_ON_SAVE:
    a src-save! evaluates the saved file into the instance — and while no request is waiting it ticks a vs.watcher
-   every 250 ms: a watched file
+   every VS_NREPL_WATCH_MS (default 50 ms; while a change is pending, only until its debounce runs out —
+   vs.watcher/next-wait-ms): a watched file
    that changed is re-parsed into the registry (a new version — vs src history shows it) and, a .vs/.clj/.cljc/.cljs
    one, evaluated into the instance as a loaded file (journaled, so a rebuild replays it); the others the watcher
    watches (.edn, JavaScript, TypeScript) are announced only, as watcher.js's were. Marks to the host:
@@ -79,7 +80,7 @@
     (if (nil? wt)
       (io/read-chunk 65536)
       (loop []
-        (if (io/ready? (:interval-ms wt))
+        (if (io/ready? (w/next-wait-ms wt (System/currentTimeMillis)))
           (io/read-chunk 65536)
           (do (w/poll! wt) (recur)))))))
 
@@ -98,6 +99,18 @@
   [abs]
   (let [e (api/extname abs)] (some (fn [x] (= x e)) [".vs" ".clj" ".cljc" ".cljs"])))
 
+(def default-watch-ms
+  "the watch's tick when VS_NREPL_WATCH_MS is unset: 50 ms (was 250). Each tick stats every watched path (~0.5 KB of
+   slab a path, vs.watcher's MEMORY note); a slab that runs out is the host's rebuild, which replays the journal"
+  50)
+
+(defn watch-interval-ms
+  "VS_NREPL_WATCH_MS (a positive integer, ms; `vs-nrepl --env VS_NREPL_WATCH_MS=<n>`), else default-watch-ms"
+  []
+  (let [v (io/getenv "VS_NREPL_WATCH_MS")
+        n (when (and v (re-matches #"[0-9]+" v)) (parse-long v))]
+    (if (and n (pos? n)) n default-watch-ms)))
+
 (defn- start-watch!
   "VS_NREPL_WATCH's roots watched, the src API bound over the registry the watch keeps live"
   []
@@ -113,7 +126,7 @@
                                     (if (and v (not= "" v) (not= "0" v) (not= "false" v))
                                       (fn [abs src] (watch-reload! abs src))
                                       nil)))
-        (reset! watcher (w/start-watcher roots {:registry reg :interval-ms 250
+        (reset! watcher (w/start-watcher roots {:registry reg :interval-ms (watch-interval-ms)
                                                 :on-change (fn [abs r]
                                                              (if (evaluable? abs)
                                                                (watch-reload! abs (:source r))

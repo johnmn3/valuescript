@@ -1,0 +1,20 @@
+diff --git a/hosts/jvm/deps.edn b/hosts/jvm/deps.edn
+index 64c69bef57c..528a7e4937e 100644
+--- a/hosts/jvm/deps.edn
++++ b/hosts/jvm/deps.edn
+@@ -89,7 +89,14 @@
+                                      run.endive/wasi {:mvn/version "1.2.0"}}
+                         :main-opts ["-m" "vs.host.endive-fncache-test"]}
+   ;; R4 shape (c): the runnable app jar (java -jar app.jar): clojure -M:endive-uber <in.jar> <out.jar>
+-  :endive-uber {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
++  ;; the same endive build as :endive-jit: the runner the uber jar AOT-compiles requires vs.host.endive-fncache, which
++  ;; imports run.endive.compiler.FunctionCache (endive-patch/ only). With Maven's stock compiler 1.2.0, `vs dist jvm`
++  ;; failed: "endive-uber: FAIL Syntax error macroexpanding at (endive_fncache.clj:1:1)" (ex/app-jvm, 2026-12-01 03:34 ET,
++  ;; release tip 39b3267895).
++  :endive-uber {:extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.7.jar"}
++                             org.ow2.asm/asm {:mvn/version "9.11.1"}
++                             org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
++                             org.ow2.asm/asm-util {:mvn/version "9.11.1"}
+                              run.endive/runtime {:mvn/version "1.2.0"}
+                              run.endive/wasm {:mvn/version "1.2.0"}
+                              run.endive/wasi {:mvn/version "1.2.0"}}

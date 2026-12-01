@@ -1,0 +1,5 @@
+$ cp src/acme/greet.vs /tmp/r3-src.bak; echo ";; edited" >> src/acme/greet.vs; $VS/bin/vs run $VS/toolchain/vs-lib.vs check; echo "check rc $?"; cp /tmp/r3-src.bak src/acme/greet.vs
+# 2026-11-30 10:46:16 ET · cwd <walk>/greet
+vs-lib: CHECK FAIL src/acme/greet.vs changed since the build (sha256 343b597dba447e184917c1f4101b16b40764a9dd173a25f61bc69a4b0ce900fa, built from 4b55e36cf3e55a9eb7ab4f739ac629370a9e1050aee17b8a1f366c88d78165cf) — recompile and run vs-lib build
+check rc 1
+# exit 0 · 0 s

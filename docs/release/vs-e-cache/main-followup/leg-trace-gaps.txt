@@ -1,0 +1,2 @@
+12.250 s from: ++ 1796084568.066295 run_program compile_here /tmp/vs-run.XWMKij/e.vs
+0.161 s from: +++ 1796084580.351745 run_program tee /tmp/vs-run.XWMKij/run.err

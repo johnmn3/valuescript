@@ -1,6 +1,7 @@
 (ns vs.host.endive-jit
   "The JVM runner (Bazel build-out IMPL-PLAN §3.7 'Runners', §5 W7-B): runs one leg of a vs_wasm_jar on endive
-   (run.endive, the Chicory successor; consumed from Maven Central at 1.2.0, never patched) through endive's JIT
+   (run.endive, the Chicory successor; runtime, wasm and wasi 1.2.0 from Maven Central, run.endive/compiler our build of
+   1.2.0 in endive-patch/, its version in the key: see runtime) through endive's JIT
    (run.endive.compiler.MachineFactoryCompiler), with the JIT's output cached in the build-cas tier-2 layout.
 
      clojure -M:endive-jit <jar> --cache <dir> [--leg <sister>] [--policy cap,cap,…] [--platform <p>] [--input <s>]
@@ -26,13 +27,15 @@
    :module-digest :grant :cache :artifact-digest :artifact-size :output :output-digest :machine}.
    Exit 0 · 2 usage · 3 refused (outside grant) · 1 any other failure."
   (:require [clojure.edn :as edn]
-            [clojure.string :as str])
+            [clojure.string :as str]
+            [clojure.java.io :as io]
+            [vs.host.endive-fncache :as fnc])
   (:import [java.io ByteArrayOutputStream File]
            [java.nio.charset StandardCharsets]
            [java.nio.file Files Path StandardCopyOption]
            [java.security MessageDigest]
            [java.util.zip ZipFile]
-           [run.endive.compiler Cache MachineFactoryCompiler]
+           [run.endive.compiler Cache FunctionCache MachineFactoryCompiler]
            [run.endive.runtime ByteArrayMemory HostFunction ImportFunction ImportValues Instance WasmFunctionHandle]
            [run.endive.wasm.types MemoryLimits]
            [run.endive.wasi WasiExitException WasiOptions WasiPreview1]
@@ -40,7 +43,35 @@
 
 (set! *warn-on-reflection* true)
 
-(def runtime {:id "endive" :version "1.2.0"})
+(defn compiler-version
+  "the version of the run.endive/compiler this JVM loaded: our build's manifest Implementation-Version (stamped
+   from endive-patch/VERSION by vs.host.endive-patch), else Maven's pom.properties version (a stock jar), else the
+   resource vs.host.endive-uber embeds at META-INF/vs/endive-compiler-version when the compiler's classes live in an
+   app jar that dropped the compiler manifest. Always the same string the key already names — never a different
+   fallback such as stock 1.2.0."
+  ^String []
+  (let [src (.getCodeSource (.getProtectionDomain MachineFactoryCompiler))
+        f (some-> src .getLocation .toURI File.)
+        from-jar (when (and f (.isFile f))
+                   (with-open [z (ZipFile. f)]
+                     (let [entry (fn [nm] (when-let [e (.getEntry z nm)] (with-open [in (.getInputStream z e)] (String. (.readAllBytes in) StandardCharsets/UTF_8))))
+                           attr (fn [text k] (some (fn [l] (when (str/starts-with? l (str k ": ")) (str/trim (subs l (+ 2 (count k))))))
+                                                   (some-> text str/split-lines)))]
+                       (or (attr (entry "META-INF/MANIFEST.MF") "Implementation-Version")
+                           (some (fn [l] (when (str/starts-with? l "version=") (str/trim (subs l 8))))
+                                 (some-> (entry "META-INF/maven/run.endive/compiler/pom.properties") str/split-lines))))))
+        from-res (when-let [url (io/resource "META-INF/vs/endive-compiler-version")]
+                   (let [s (str/trim (slurp url))] (when (seq s) s)))]
+    (or from-jar
+        from-res
+        (throw (ex-info (str (if (and f (.isFile f)) f "run.endive/compiler")
+                            " names no version (no Implementation-Version, no pom.properties, no META-INF/vs/endive-compiler-version)")
+                        {:jar (some-> f str) :location (some-> src .getLocation str)})))))
+
+(def runtime
+  "the runtime the §3.7 key names: endive at the loaded compiler's version (our build: 1.2.0-vs-fncache.N; its
+   function cache and parallel emission change the class layout, so its bytes must not share stock 1.2.0's key)"
+  {:id "endive" :version (compiler-version)})
 
 ;; ── canonical EDN + sha256: vs.toolchain.build-keys/canonical-edn, ported for the subset the keys use ──────────
 
@@ -125,6 +156,17 @@
   (publish! root (path root dir nm) b)
   (publish! root (path root dir (str nm ".ok")) (marker (sha256-bytes b) (alength b))))
 
+(defn compile-factory
+  "endive's JIT over module: the whole-module cache in front (a hit loads its classes), and on a miss our endive
+   build's per-function cache (vs.host.endive-fncache, -Dvs.endive.fncache) under it: functions whose key it holds are
+   reused, the others compiled and stored"
+  [module ^Cache cache]
+  (let [f (fnc/dir-cache (fnc/root))
+        b (.withCache (MachineFactoryCompiler/builder ^run.endive.wasm.WasmModule module) cache)]
+    (let [factory (.compile (if f (.withFunctionCache b ^FunctionCache (:cache f)) b))]
+      (when f (fnc/compiled! f)) ; the cache's store runs from here on, beside the program
+      factory)))
+
 (defn lookup
   "the cached artifact for key k (its action a), or nil on a miss. The manifest must be under k, carry k as its :key
    and carry a exactly (canonical EDN) — the re-key rule build-cas applies; the artifact blob is digest-verified."
@@ -156,10 +198,13 @@
 ;; endive packs the compiled machine as a jar (JarOutputStream) whose class bytes are stable, but two compiles of
 ;; the same module differ in (1) the `#<date>` comment java.util.Properties.store writes into
 ;; wasm-module.properties and (2) every entry's DOS mtime. normalize-artifact drops the comment lines (comments are
-;; ignored by Properties.load) and rewrites the container with entries in endive's order, STORED (no compressor
+;; ignored by Properties.load) and rewrites the container in a canonical entry order — wasm-module.properties first
+;; (where endive writes it), then the classes sorted by name: (3) our build emits classes in parallel and a function
+;; cache hit hands them back in another order than a fresh compile (same class bytes, e.g. FuncGroup_0 before
+;; Shaded), so endive's order is not a function of the module — STORED (no compressor
 ;; version in the bytes), mtime fixed at 1980-02-01T00:00 DOS (a month inside the DOS range, so no zone puts it before 1980 and the JDK
 ;; writes no UT extra field — 1980-01-01 did, zone-dependently), no extra fields, no zip
-;; comment. endive is not patched: it reads the normalized bytes back through Cache.get on a hit.
+;; comment. endive reads the normalized bytes back through Cache.get on a hit.
 
 (def ^:private fixed-mtime (java.time.LocalDateTime/of 1980 2 1 0 0 0))
 
@@ -176,7 +221,7 @@
                     (if-let [e (.getNextEntry in)]
                       (let [nm (.getName e) body (.readAllBytes in)]
                         (recur (conj acc [nm (if (= nm "wasm-module.properties") (strip-properties-comments body) body)])))
-                      acc)))
+                      (sort-by (fn [[nm _]] [(if (= nm "wasm-module.properties") 0 1) nm]) acc))))
         bo (java.io.ByteArrayOutputStream.)]
     (with-open [zo (java.util.zip.ZipOutputStream. bo)]
       (doseq [[^String nm ^bytes body] entries]
@@ -325,7 +370,7 @@
                     (let [nb (normalize-artifact b)]
                       (swap! state assoc :endive-key ekey :artifact nb)
                       (record! root action nb))))
-          factory (-> (MachineFactoryCompiler/builder module) (.withCache cache) (.compile))
+          factory (compile-factory module cache)
           calls (atom [])
           stdout (ByteArrayOutputStream.)
           stderr (ByteArrayOutputStream.)

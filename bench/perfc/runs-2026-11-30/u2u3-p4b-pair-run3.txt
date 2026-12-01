@@ -1,0 +1,40 @@
+# pair run 3 · Mon Nov 30 17:50:21 EST 2026 · loadavg 6.38 5.29 4.48 · VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=/tmp/claude-0/-home-user/247a7f97-8247-50b2-ae9d-560ceaf9eb14/scratchpad/kw2/link/byform.wasm VALUESCRIPT_CORE_PATH=/home/user/valuescript/.claude/worktrees/agent-aaf5a53314857fcd4/src/vs/kernel/wasm/valuescript-core.wasm
+## probe: bin/vs run bench/perfc/p4b_vec_return.clj 100000 (VS_TALLY_STATS=1)
+ROW v0-today ns/op 2.36 claims 0.0 holds 0.0 drops 0.0 freed 0.0 lostfree 0.0 made 0.0 = 1024
+ROW v4-escapes ns/op 3468.04 claims 0.0 holds 0.0 drops 0.0 freed 2.0 lostfree 0.0 made 0.0 = [1024 [671 672]]
+ROW w0-today-2arg ns/op 2.94 claims 0.0 holds 0.0 drops 0.0 freed 0.0 lostfree 0.0 made 0.0 = 3424
+ROW u0-today-unknown-callee ns/op 4542.99 claims 0.0 holds 0.0 drops 0.0 freed 2.0 lostfree 0.0 made 0.0 = 1024
+## loadavg 6.62 5.42 4.54; prim: bin/vs run bench/perfc/prim_rows.clj 100000
+ROW long-add 4999950000 med 1.74099 min 1.39479
+ROW double-add 150000.0 med 1.0498 min 1.0489
+ROW double-mul-add 499.9999999999712 med 2.47533 min 2.42842
+ROW double-cmp 99998 med 2.49657 min 2.4923
+ROW defn-call-long 5000250000 med 1.56973 min 1.56773
+ROW defn-call-double 499.9999999999712 med 2.4811 min 2.42916
+ROW closure-call 5000650000 med 1.69485 min 1.69053
+ROW hof-call 5000250000 med 1.74316 min 1.73942
+ROW protocol-mono 5000250000 med 2243.30949 min 2189.4455
+ROW protocol-bi 4999950000 med 2326.49618 min 2151.76128
+ROW multimethod-call 150000 med 22448.24502 min 21380.52689
+ROW kw-lookup 200000 med 1.23486 min 1.21883
+ROW map-get-int 49950000 med 3474.68503 min 3452.53392
+ROW map-assoc 1000 med 3532.8712 min 2695.26267
+ROW vec-nth 49950000 med 1290.18589 min 995.2405
+ROW vec-conj 100000 med 1647.82013 min 1460.4663
+ROW vec-assoc 1000 med 37153.50656 min 35356.36809
+ROW record-field 500000 med 1221.62277 min 1200.46347
+ROW record-new 200000 med 25142.64288 min 24933.2534
+ROW str-concat 588890 med 1742.74949 min 1738.79002
+ROW char-scan 14300 med 1636.67074 min 1627.79875
+ROW aget-long 0 med 14.18402 min 13.78981
+ROW aset-long 99999 med 13.46106 min 13.21385
+ROW list-walk 49950000 med 7679.75393 min 7259.50133
+ROW vec-seq-walk 49950000 med 5205.04722 min 5156.5802
+ROW vec-reduce 49950000 med 1781.13053 min 1721.24735
+ROW lazy-map-reduce 5000250000 med 14.43832 min 13.73005
+ROW atom-swap 4999950000 med 7005.59073 min 6760.70469
+ROW alloc-vec2 200000 med 1.24055 min 1.21763
+ROW alloc-map2 200000 med 15143.27771 min 15052.5971
+ROW kw-eq 100000 med 31.01768 min 29.99549
+DONE
+# end loadavg 4.17 5.36 4.74 · Mon Nov 30 17:54:05 EST 2026

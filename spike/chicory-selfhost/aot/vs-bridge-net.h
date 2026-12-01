@@ -270,7 +270,12 @@ static void *connect_work(void *arg) {
     post(j->rid, 0, strdup(why), -1);
   } else {
     for (p = ai; p && fd < 0; p = p->ai_next) {
+#if defined(SOCK_CLOEXEC)
       int s = socket(p->ai_family, p->ai_socktype | SOCK_CLOEXEC, p->ai_protocol);
+#else   /* R8 darwin: no SOCK_CLOEXEC; the flag set right after */
+      int s = socket(p->ai_family, p->ai_socktype, p->ai_protocol);
+      if (s >= 0) fcntl(s, F_SETFD, FD_CLOEXEC);
+#endif
       if (s < 0) { err = errno; continue; }
       fcntl(s, F_SETFL, fcntl(s, F_GETFL) | O_NONBLOCK);
       if (connect(s, p->ai_addr, p->ai_addrlen) == 0) { fd = s; break; }

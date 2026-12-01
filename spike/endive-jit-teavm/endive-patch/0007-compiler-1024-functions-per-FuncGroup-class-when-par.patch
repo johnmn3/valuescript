@@ -1,0 +1,62 @@
+From 235811d20499553b0f21cfcdf5e9de59593b080e Mon Sep 17 00:00:00 2001
+From: "John Newman (grok AB seat)" <johnmn3@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 21:37:05 -0500
+Subject: [PATCH 7/7] compiler: 1024 functions per FuncGroup class when
+ parallel (more groups than cores on a large module); trace of the cache's own
+ compile-time work (cacheProbe, lineage, storeSync)
+
+---
+ .../java/run/endive/compiler/internal/Compiler.java    | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+index 906034c..b826dd1 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+@@ -365,10 +365,12 @@ public final class Compiler {
+         int initialMaxFunctionsPerClass = maxFunctionsPerClass;
+         Set<Integer> initialInterpreted = Set.copyOf(interpretedFunctions);
+         if (functionCache != null && !VERIFY_FUNCTION_CACHE) {
++            long tPr = Trace.t();
+             var cached = compileFromManifest(initialMaxFunctionsPerClass, initialInterpreted);
+             if (cached == null) {
+                 cached = compileFromLayout(initialMaxFunctionsPerClass, initialInterpreted);
+             }
++            Trace.add("cacheProbe", tPr);
+             if (cached != null) {
+                 return cached;
+             }
+@@ -396,7 +398,9 @@ public final class Compiler {
+             }
+         }
+         if (functionCache != null) {
++            long tSs = Trace.t();
+             storeAfterCompile(initialMaxFunctionsPerClass, initialInterpreted, null);
++            Trace.add("storeSync", tSs);
+         }
+         return new CompilerResult(collector, Set.copyOf(interpretedFunctions));
+     }
+@@ -559,7 +563,9 @@ public final class Compiler {
+     // cache keeps smaller records). -Dendive.compiler.parallel=false turns it off.
+     private static final boolean PARALLEL_GROUPS =
+             !"false".equals(System.getProperty("endive.compiler.parallel"));
+-    private static final int PARALLEL_FUNCTIONS_PER_CLASS = 2048;
++    // VS patch (0007): 1024, not 2048: fib's 10,016 functions make 10 groups instead of 5, which keeps 8 cores busy;
++    // cold compile -9% and compile+run -8% at n=9 (1024 vs 768, 1280 and 2048; receipts/track-a/cold/group-size.txt)
++    private static final int PARALLEL_FUNCTIONS_PER_CLASS = 1024;
+ 
+     private static final class ChunkRun {
+         PendingClasses[] out;
+@@ -3178,7 +3184,9 @@ public final class Compiler {
+             ClassCollector collector, String name, int start, int end, int chunk) {
+         String internalName = internalClassName(name);
+         byte[] counts = new byte[end - start];
++        long tL = Trace.t();
+         GroupRecord old = lineage(name, start);
++        Trace.add("lineage", tL);
+         byte[] bytes = null;
+         String storedKey = null;
+         if (old != null) {
+-- 
+2.47.3
+

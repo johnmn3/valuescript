@@ -1,0 +1,43 @@
+vs-aot: building module 97ac23a0940a (key c51c561a4308) ahead of time
+vs-aot: emitted the universal C in 3776 ms
+vs-aot: 683 C files for linux-x86_64: 559 from the object cache, 124 to compile, 8 at a time
+vs-aot: compiled in 14631 ms, linked in 251 ms
+vs-install: mkdir 0.003 s
+Downloading: org/clojure/clojure/1.12.6/clojure-1.12.6.pom from central
+Downloading: org/clojure/clojure/1.12.6/clojure-1.12.6.jar from central
+vs-install: clojure -Spath 1.591 s
+2
+2
+2
+1021
+V 0 409 1585
+V 1 612 1617
+S 0 0 0 0
+E 708 14543 0 0
+Z 5927 2327809 4085 10012
+I 988 1575 1696 12949
+B 974 1513 65 35269
+L 1991135 19 5 18
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-c9-site-e)
+vs-install: vs compile 3.598 s
+vs-aot: building module 0b2827e3d7b9 (key 6b6682c48b8a) ahead of time
+vs-aot: emitted the universal C in 2270 ms
+vs-aot: 527 C files for linux-x86_64: 523 from the object cache, 4 to compile, 8 at a time
+vs-aot: compiled in 4064 ms, linked in 152 ms
+vs-install: vs-aot --build 6.497 s
+vs-install: toolchain id 0.003 s
+vs-install: mkdir 0.002 s
+vs-install: copy universal C 0.030 s
+vs-install: copy launcher 0.003 s
+vs-install: copy loader 0.002 s
+vs-install: mkdir 0.002 s
+vs-install: copy aot/vsmod.h 0.002 s
+vs-install: mkdir 0.002 s
+vs-install: copy emit-c/spike/modc/ModC.java 0.002 s
+vs-install: mkdir 0.002 s
+vs-install: copy endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java 0.002 s
+vs-install: mkdir 0.001 s
+vs-install: copy pins.sha256 0.002 s
+vs-install: toolchain id 0.003 s
+vs-install: tar 0.537 s
+vs-install: BUILT /home/box/dsl/r6/ex/installer/hello-app · app/hello-app.wasm 1991526 B sha256 0b2827e3d7b9798f507b922c086d4a59ef1ea3bd3b7613330bd4c0e02fc795de · key 6b6682c48b8a · caps 12 · libs 0 · /home/box/dsl/r6/ex/installer/hello-app.tar.gz · 12.354 s

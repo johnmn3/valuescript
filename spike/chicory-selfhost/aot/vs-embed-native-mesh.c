@@ -144,7 +144,13 @@ static void mmodule_key(const char *path) {
   }
 }
 static void mmodule_object(const char *path, char *so, size_t cap) {
+#ifdef _WIN32   /* no /tmp: TMPDIR (win32 vs_default_tmpdir) — MEASURED 2026-12-01 00:27 AM ET, Actions run 46579415346:
+                 * "vs-mesh: crash: cannot make the build's log: No such file or directory" */
+  char log[4300];
+  { const char *td = getenv("TMPDIR"); snprintf(log, sizeof log, "%s/vs-embed-native-mesh.XXXXXX", td && *td ? td : "."); }
+#else
   char log[] = "/tmp/vs-embed-native-mesh.XXXXXX";
+#endif
   int lfd = mkstemp(log);
   if (lfd < 0) mdie(1, "cannot make the build's log", strerror(errno));
   unlink(log);
@@ -366,6 +372,9 @@ static void msnap_write(const char *path) {
   snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int) getpid());
   int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0600);
   if (fd < 0) { fprintf(stderr, "vs-embed mesh: snapshot write failed: errno %d\n", errno); return; }
+#ifdef _WIN32
+  vs_set_sparse(fd);   /* the zero pages skipped below are holes, not written zeros, so the map reads less */
+#endif
   static const uint8_t zero[4096];
   for (size_t off = 0; off < n; off += 4096) {
     if (!memcmp(base + off, zero, 4096)) continue;
@@ -432,6 +441,30 @@ static vs_inst *minst_new(thr_t *th, const char *who) {
   return I;
 }
 static thr_t *m_thr[MESH_MAXW + 1];
+#ifdef _WIN32
+static int m_obj_memo;   /* the object's path from the memo (1) or from vs-aot --build (0): the stats line's "memo" */
+static long long m_t_mod, m_t_prespawn, m_t_threads;   /* the module loaded; the memory and WASI set; every thread spawned */
+/* THE MESH'S THREADS ON WINDOWS: the 1 GB guest stack (guest_stack) RESERVED, not committed — winpthreads passes a
+ * stack size to _beginthreadex as a commit, 1 GB a thread charged up front and released at exit (4 threads: workers,
+ * main, the doorbell). STACK_SIZE_PARAM_IS_A_RESERVATION gives the thread the same 1 GB to grow into, as Linux's
+ * mmap'd stack does. The mesh never joins a worker; main's handle is waited on. */
+typedef struct { void *(*fn)(void *); void *arg; } mspawn_t;
+static DWORD WINAPI mspawn_run(LPVOID p) {
+  mspawn_t t = *(mspawn_t *) p;
+  free(p);
+  t.fn(t.arg);
+  return 0;
+}
+static HANDLE mspawn_win(void *(*fn)(void *), void *arg) {
+  mspawn_t *t = malloc(sizeof *t);
+  if (!t) mdie(1, "out of memory", NULL);
+  t->fn = fn;
+  t->arg = arg;
+  HANDLE h = CreateThread(NULL, guest_stack(), mspawn_run, t, STACK_SIZE_PARAM_IS_A_RESERVATION, NULL);
+  if (!h) mdie(1, "CreateThread", NULL);
+  return h;
+}
+#endif
 static void *mworker(void *arg) {
   int w = (int) (intptr_t) arg, wid = w + 1;
   thr_t *th = m_thr[wid];
@@ -484,7 +517,11 @@ static void *mrun_main(void *arg) {
     if (m_sha[0] && m_dir[0] && mkdirs_m(m_dir)) {
       char ek[17];
       mboot_env_key(ek);
+#ifdef _WIN32   /* a sparse snapshot (vs_set_sparse), not one an older engine wrote dense */
+      snprintf(snapp, sizeof snapp, "%s/%s-snap2s-%s.snap", m_dir, m_sha, ek);
+#else
       snprintf(snapp, sizeof snapp, "%s/%s-snap2-%s.snap", m_dir, m_sha, ek);
+#endif
       snap = snapp;
     }
   }
@@ -508,10 +545,55 @@ static void *mrun_main(void *arg) {
   else { fprintf(stderr, "vs-mesh: crash: main failed: %s\n", why ? why : "error"); m_main_rc = 1; }
   free(why);
   m_t_main_end = now_ns();
+#ifdef _WIN32   /* no grace (below): the answer is out, so the process ends here — not after the guest's shutdown and this
+                 * thread's teardown (a 1 GB stack: 12.8 ms between main_end and exit in Actions run 46609241988) */
+  if (!(getenv("VS_MESH_GRACE") && !strcmp(getenv("VS_MESH_GRACE"), "1"))) {
+    if (getenv("VS_MESH_STATS"))
+      fprintf(stderr, "vs-embed-native mesh: stats module %.1f setup %.1f threads %.1f inst+ready %.1f thread_init %.1f main_end %.1f ms workers=%d snap-map %.2f ms memo %d (exit now)\n",
+              (m_t_mod - m_t_start) / 1e6, (m_t_prespawn - m_t_start) / 1e6, (m_t_threads - m_t_start) / 1e6, (m_t_inst - m_t_start) / 1e6,
+              (m_t_init - m_t_start) / 1e6, (m_t_main_end - m_t_start) / 1e6, m_nworkers, m_t_snap_ms, m_obj_memo);
+    fflush(stdout);
+    fflush(stderr);
+    _exit(m_main_rc);
+  }
+#endif
   if (!mexported("vs_mesh_shutdown") || mcall(th, I, "vs_mesh_shutdown", NULL, 0, NULL, &why, &code))
     __atomic_store_n((uint32_t *) (mbase() + m_tcb_base + 4), 1u, __ATOMIC_SEQ_CST);
   return NULL;
 }
+#ifdef _WIN32
+/* THE OBJECT'S MEMO (Windows): mmodule_object asks vs-aot --build for the module's object every launch — a second
+ * process and a hash of the module (3 MB: the 9.3 ms "module" phase of Actions run 46605406111, Windows' CreateProcess
+ * its most). The answer is memoised by the module's and the engine's signatures (size and mtime-ns each: Windows' stat
+ * has no inode), and used while that object is there; any change asks vs-aot again. */
+static void mobject_memo(const char *path, char *so, size_t cap) {
+  struct stat sm, se;
+  const char *home = getenv("HOME"), *cd = getenv("VS_MESH_CWASM_DIR");
+  char dir[4200], memo[4600], eng[4200];
+  snprintf(eng, sizeof eng, "%s.exe", engine_path);
+  if (stat(path, &sm) || (stat(eng, &se) && stat(engine_path, &se))) { mmodule_object(path, so, cap); return; }
+  if (cd && *cd) snprintf(dir, sizeof dir, "%s/memo", cd);
+  else snprintf(dir, sizeof dir, "%s/.cache/vs-hosts/vs-embed-native-mesh/memo", home ? home : ".");
+  snprintf(memo, sizeof memo, "%s/obj-%lld-%lld.%09ld-%lld-%lld.%09ld", dir, (long long) sm.st_size,
+           (long long) sm.st_mtim.tv_sec, sm.st_mtim.tv_nsec, (long long) se.st_size, (long long) se.st_mtim.tv_sec,
+           se.st_mtim.tv_nsec);
+  FILE *m = fopen(memo, "rb");
+  if (m) {
+    size_t k = fread(so, 1, cap - 1, m);
+    fclose(m);
+    so[k] = 0;
+    so[strcspn(so, "\r\n")] = 0;
+    if (*so && access(so, R_OK) == 0) { m_obj_memo = 1; return; }
+  }
+  mmodule_object(path, so, cap);
+  if (mkdirs_m(dir)) {
+    char tmp[4700];
+    snprintf(tmp, sizeof tmp, "%s.%d.tmp", memo, (int) getpid());
+    FILE *f = fopen(tmp, "wb");
+    if (f) { fprintf(f, "%s\n", so); if (fclose(f) || rename(tmp, memo)) unlink(tmp); }
+  }
+}
+#endif
 static void musage(void) {
   fprintf(stderr, "usage: vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]\n");
   exit(2);
@@ -548,12 +630,19 @@ static int mesh_main(int argc, char **argv) {
   }
   mload_sidecar(path);
   char so[4600];
+#ifdef _WIN32
+  mobject_memo(path, so, sizeof so);
+#else
   mmodule_object(path, so, sizeof so);
+#endif
   mmodule_key(path);
   if (getenv("VS_MESH_PRECOMPILE_ONLY")) return 0;
   mmod = module_open(so);
   if (!mmod) mdie(1, "cannot load the module's native object", so);
   long long t_mod = now_ns();
+#ifdef _WIN32
+  m_t_mod = t_mod;
+#endif
   if (!(mshm = memory_new((uint32_t) m_mem_initial, (uint32_t) m_mem_maximum, 1))) mdie(1, "shared memory", NULL);
   img_mem = mshm;   /* an uncaught exception's word is read in this memory (exn_text) */
   if (!mgrow_to((uint64_t) (m_tcb_base + m_tcb_size))) mdie(1, "grow", NULL);
@@ -595,13 +684,30 @@ static int mesh_main(int argc, char **argv) {
     if (!(m_thr[t] = calloc(1, sizeof(thr_t)))) mdie(1, "out of memory", NULL);
     m_thr[t]->tid = t;
   }
+#ifdef _WIN32
+  m_t_prespawn = now_ns();
+  if (mdb_on) mspawn_win(mdb_thread, NULL);
+  pthread_barrier_init(&m_ready, NULL, (unsigned) m_nworkers + 1);
+  pthread_barrier_init(&m_go, NULL, (unsigned) m_nworkers + 1);
+  for (int w = 0; w < m_nworkers; w++) mspawn_win(mworker, (void *) (intptr_t) w);
+  HANDLE mt = mspawn_win(mrun_main, NULL);
+  m_t_threads = now_ns();
+  WaitForSingleObject(mt, INFINITE);
+#else
   if (mdb_on) spawn_big(mdb_thread, NULL);
   pthread_barrier_init(&m_ready, NULL, (unsigned) m_nworkers + 1);
   pthread_barrier_init(&m_go, NULL, (unsigned) m_nworkers + 1);
   for (int w = 0; w < m_nworkers; w++) spawn_big(mworker, (void *) (intptr_t) w);
   pthread_t mt = spawn_big(mrun_main, NULL);
   pthread_join(mt, NULL);
+#endif
+#ifdef _WIN32   /* no grace on Windows: main's answer is out and flushed, and the process ends as wasmtime's does when main
+                 * returns (the workers' own exit — shutdown's wake, page release, thread teardown — was 32 ms of a 55.6 ms
+                 * warm mesh: Actions run 46608320609, main_end 23.6, exit 55.6). VS_MESH_GRACE=1 waits as POSIX does. */
+  long long deadline = now_ns() + (getenv("VS_MESH_GRACE") && !strcmp(getenv("VS_MESH_GRACE"), "1") ? MESH_GRACE_NS : 0);
+#else
   long long deadline = now_ns() + MESH_GRACE_NS;
+#endif
   pthread_mutex_lock(&m_done_mu);
   while (m_done < m_nworkers) {
     long long r = deadline - now_ns();

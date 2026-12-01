@@ -1,0 +1,4 @@
+=== check-build-gen-fresh on the clean base 6aff6fd6b5 (/workspace/vs-e-base) 15:17:10 ET
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0

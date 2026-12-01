@@ -92,7 +92,7 @@
       (throw (ex-info "usage: scoreboard --root <tree, absolute> [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--pair <builder.wasm>] [--out <rows.tsv>]" {:exit 2})))
     (let [prog "bench/perfc/prim_rows.clj"
           builder (if pair pair (str root "/src/vs/kernel/wasm/valuescript.wasm"))
-          vs-env (let [e {"VS_ENGINE" "wasmtime" "VS_WORKERS" "1" "VS_MESH_RUN_CACHE_SKIP" "1"}]
+          vs-env (let [e {"VS_ENGINE" "wasmtime" "VS_MAX_THREADS" "1" "VS_MESH_RUN_CACHE_SKIP" "1"}]
                    (if pair (assoc e "VALUESCRIPT_PATH" pair) e))
           vs-argv [(str root "/bin/vs") "run" prog nvs]
           jvm-argv (fn [n] ["clojure" "-M" "-i" prog "-e" (str "(perfc.prim-rows/-main \"" n "\")")])

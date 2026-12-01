@@ -1,0 +1,16 @@
+EXAMPLE ex/caps — 13 step(s) from ex/caps/README.md
+  PASS  README:30  $ export PATH=$PWD/bin:$PATH
+  PASS  README:31  $ cd ex/caps  (cwd /home/box/dsl/r6/ex/caps)
+  PASS  README:32  $ vs compile src/caps/main.vs -o caps.wasm  (3 s, exit 0)
+  PASS  README:33  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 caps.wasm   # exit 3  (3 s, exit 3)
+  PASS  README:45  $ vs compile ../../toolchain/build-proof.vs -o build-proof.wasm  (4 s, exit 0)
+  PASS  README:46  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-proof.wasm --package .  (0 s, exit 0)
+  PASS  README:49  $ vs compile ../../toolchain/build-lock.vs -o build-lock.wasm  (2 s, exit 0)
+  PASS  README:50  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-lock.wasm caps .  (0 s, exit 0)
+  PASS  README:51  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-lock.wasm verify .  (0 s, exit 0)
+  PASS  README:52  $ git diff --exit-code bazel.lock.edn  (0 s, exit 0)
+  PASS  README:53  $ vs compile ../../toolchain/build-jar.vs -o build-jar.wasm  (5 s, exit 0)
+  PASS  README:54  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-jar.wasm --lock bazel.lock.edn --label //src/caps:caps.main --ns caps.main -o caps.jar --leg vs caps.wasm  (8 s, exit 0)
+  PASS  README:55  $ unzip -p caps.jar META-INF/vs/caps.edn  (0 s, exit 0)
+EXAMPLE ex/caps: 13/13 -> PASS
+CHECK-EXAMPLES: 1/1 -> PASS
