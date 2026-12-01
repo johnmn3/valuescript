@@ -2124,3 +2124,6 @@ Blocked: none
 
 ## teavm-driver — 00:31 ET Dec 1 — R4-Windows
 READY release/r4-windows 1dd9e07bff960720b8cfb5ecbafbd9b0d4711b08 — vs-embed-native-mesh's build log under TMPDIR on Windows, not the literal /tmp (Actions run 46579415346: the seed front built and linked on Windows, then "vs-mesh: crash: cannot make the build's log"); merged with tip 4609f63f9f, no conflicts; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical to the tip's (cmp), mode changes 0, src/ and toolchain/ identical to the tip (records = the tip's), check-build-gen-fresh PASS ×2 — named tests emit-heap 15 PASS/0 failed, aot-retry 10 PASS/0 failed, front-key 5/0 failed, traps p 134 · g 134 · a 134 · q 1 · s 3 — bin/vs -e 6, 6, 6 in 92019 (the tip's new endive: front rebuilt) / 101 / 144 ms, then 50 / 45 ms (load 19).
+
+## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
+Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
