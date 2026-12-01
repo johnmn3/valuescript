@@ -441,6 +441,9 @@ static vs_inst *minst_new(thr_t *th, const char *who) {
   return I;
 }
 static thr_t *m_thr[MESH_MAXW + 1];
+#ifdef _WIN32
+static long long m_t_mod, m_t_threads;   /* the module loaded; every thread spawned (the stats line's "threads") */
+#endif
 static void *mworker(void *arg) {
   int w = (int) (intptr_t) arg, wid = w + 1;
   thr_t *th = m_thr[wid];
@@ -521,6 +524,18 @@ static void *mrun_main(void *arg) {
   else { fprintf(stderr, "vs-mesh: crash: main failed: %s\n", why ? why : "error"); m_main_rc = 1; }
   free(why);
   m_t_main_end = now_ns();
+#ifdef _WIN32   /* no grace (below): the answer is out, so the process ends here — not after the guest's shutdown and this
+                 * thread's teardown (a 1 GB stack: 12.8 ms between main_end and exit in Actions run 46609241988) */
+  if (!(getenv("VS_MESH_GRACE") && !strcmp(getenv("VS_MESH_GRACE"), "1"))) {
+    if (getenv("VS_MESH_STATS"))
+      fprintf(stderr, "vs-embed-native mesh: stats module %.1f threads %.1f inst+ready %.1f thread_init %.1f main_end %.1f ms workers=%d snap-map %.2f ms (exit now)\n",
+              (m_t_mod - m_t_start) / 1e6, (m_t_threads - m_t_start) / 1e6, (m_t_inst - m_t_start) / 1e6,
+              (m_t_init - m_t_start) / 1e6, (m_t_main_end - m_t_start) / 1e6, m_nworkers, m_t_snap_ms);
+    fflush(stdout);
+    fflush(stderr);
+    _exit(m_main_rc);
+  }
+#endif
   if (!mexported("vs_mesh_shutdown") || mcall(th, I, "vs_mesh_shutdown", NULL, 0, NULL, &why, &code))
     __atomic_store_n((uint32_t *) (mbase() + m_tcb_base + 4), 1u, __ATOMIC_SEQ_CST);
   return NULL;
@@ -604,6 +619,9 @@ static int mesh_main(int argc, char **argv) {
   mmod = module_open(so);
   if (!mmod) mdie(1, "cannot load the module's native object", so);
   long long t_mod = now_ns();
+#ifdef _WIN32
+  m_t_mod = t_mod;
+#endif
   if (!(mshm = memory_new((uint32_t) m_mem_initial, (uint32_t) m_mem_maximum, 1))) mdie(1, "shared memory", NULL);
   img_mem = mshm;   /* an uncaught exception's word is read in this memory (exn_text) */
   if (!mgrow_to((uint64_t) (m_tcb_base + m_tcb_size))) mdie(1, "grow", NULL);
@@ -650,6 +668,9 @@ static int mesh_main(int argc, char **argv) {
   pthread_barrier_init(&m_go, NULL, (unsigned) m_nworkers + 1);
   for (int w = 0; w < m_nworkers; w++) spawn_big(mworker, (void *) (intptr_t) w);
   pthread_t mt = spawn_big(mrun_main, NULL);
+#ifdef _WIN32
+  m_t_threads = now_ns();
+#endif
   pthread_join(mt, NULL);
 #ifdef _WIN32   /* no grace on Windows: main's answer is out and flushed, and the process ends as wasmtime's does when main
                  * returns (the workers' own exit — shutdown's wake, page release, thread teardown — was 32 ms of a 55.6 ms

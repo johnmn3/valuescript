@@ -86,3 +86,15 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             inst+ready 9.9, thread_init 22.8 (snapshot map 12.4), main_end 23.6, exit 55.6 ms — 32 ms after main's
             answer waiting for the workers to exit. traps p 134 · g 134 · a 134 · q 1 · s 3.
             Fix (Windows only): no exit grace (VS_MESH_GRACE=1 keeps POSIX's 2 s); three more VS_MESH_STATS runs logged.
+46609241988 bbce4f7c14  https://github.com/johnmn3/valuescript/actions/runs/46609241988 — GATE FAIL on time: first run (cache
+            restored) 6 in 5936 ms; warm 287 80, then 75 78 240 214 176 ms; spawned 175 879 110; empty spawn 9 ms.
+            vs.exe reaches the mesh at 8.4 ms (VS_TIME). Mesh (three runs): module 1.3-1.4, inst+ready 10.6-14.6,
+            thread_init 22.0-28.5 (snapshot map 10.7-13.2: 63.8 MB), main_end 22.7-29.3, exit 35.5-49.0 ms — with no
+            grace, still 12.8 ms from main_end to exit: the guest's shutdown and the main thread's teardown (1 GB
+            stacks). traps p 134 · g 134 · a 134 · q 1 · s 3.
+            WHAT THE WARM RUN REUSES: compiled code, not an answer — the run-e entry (keyed by tree, cwd and the form's
+            text) holds the compiled threads module (prog.threads.wasm, 3.0 MB) whose native object vs-aot built; the
+            snapshot restored is the module's memory after vs_boot (before vs_run); each warm run executes vs_run, the
+            program's main (the 6 is computed: main_end - thread_init 0.5-0.8 ms).
+            Fix (Windows only): with no grace the process ends at main_end, from the main thread (stats name a
+            "threads" phase too).
