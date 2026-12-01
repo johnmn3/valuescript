@@ -114,15 +114,17 @@ jobs:
           F=src/vs/main/front
           jvm() { java -Xss64m -Xmx2g -XX:+UseSerialGC -cp "$(m $W/cls/$1)$S$JAR" "$2" "${@:3}"; }
           now() { if [ -n "${EPOCHREALTIME:-}" ]; then t=${EPOCHREALTIME/[.,]/}; echo $(( t / 1000 )); else echo $(( $(date +%s) * 1000 )); fi; }
-          ms() { s=$(now); "$@" >&2; e=$(now); echo $(( e - s )); }
+          ms() { s=$(now); "$@" >&2 || return $?; e=$(now); echo $(( e - s )); }
+          # the native translators' paths: backslashed on Windows (TeaVM's Windows file system; vs-aot.c native_path)
+          if [ "$RUNNER_OS" = Windows ]; then n() { cygpath -w "$1"; }; else n() { echo "$1"; }; fi
           for case in "prog $G/prog.wasm" "front $F.wasm --names $F.names"; do
             set -- $case; nm=$1; wasm=$2; shift 2
             rm -rf $G/cj $G/cn $G/ij $G/in; mkdir -p $G/cj $G/cn $G/ij $G/in
             a=$(ms jvm modc spike.modc.ModC "$(m $wasm)" "$(m $G/cj/module.c)" --split 8 "$@")
-            b=$(ms $W/modc$X "$(m $wasm)" "$(m $G/cn/module.c)" --split 8 "$@")
+            b=$(ms $W/modc$X "$(n $wasm)" "$(n $G/cn/module.c)" --split 8 ${1:+--names "$(n $F.names)"})
             diff -r $G/cj $G/cn; echo "gate modc $nm: $(ls $G/cj | wc -l) files byte-identical; JVM $a ms, native $b ms" | tee -a $R
             a=$(ms jvm modall spike.modc.ModI "$(m $wasm)" "$(m $G/ij/module.vsi)")
-            b=$(ms $W/modi$X "$(m $wasm)" "$(m $G/in/module.vsi)")
+            b=$(ms $W/modi$X "$(n $wasm)" "$(n $G/in/module.vsi)")
             cmp $G/ij/module.vsi $G/in/module.vsi; echo "gate modi $nm: module.vsi byte-identical ($(openssl dgst -sha256 -r $G/ij/module.vsi | cut -d' ' -f1)); JVM $a ms, native $b ms" | tee -a $R
             if [ $nm = prog ]; then cp $G/ij/module.vsi $W/module.vsi; mkdir -p $W/ref && rm -rf $W/ref/cj && cp -r $G/cj $W/ref/cj; fi
           done
@@ -133,10 +135,13 @@ jobs:
           W=$PWD/nj; . $W/env; A=spike/chicory-selfhost/aot; R=$W/receipts.txt
           TID=$(sed -n 1p $W/law); HOST=$(sed -n 3p $W/law); HOST=${HOST%.*}; TRID=$(cat $W/trid)
           # java off PATH: every PATH entry holding java/java.exe dropped; JAVA and JAVA_HOME unset
-          NP=""; IFS=':'; for d in $PATH; do [ -e "$d/java" ] || [ -e "$d/java.exe" ] || NP="$NP${NP:+:}$d"; done; unset IFS
+          # (macOS: /usr/bin/java is a stub that stays; the JDKs it would find are moved away, so it fails — vs-aot.c
+          # darwin_stub_without_jdk does not count it)
+          NP=""; IFS=':'; for d in $PATH; do if [ "$d" != /usr/bin ] && { [ -e "$d/java" ] || [ -e "$d/java.exe" ]; }; then :; else NP="$NP${NP:+:}$d"; fi; done; unset IFS
+          if [ "$RUNNER_OS" = macOS ] && [ -d /Library/Java/JavaVirtualMachines ]; then sudo mv /Library/Java/JavaVirtualMachines /Library/Java/JavaVirtualMachines.off; fi
           export PATH="$NP"; unset JAVA JAVA_HOME JDK_HOME
           for v in $(env | sed -n 's/^\(JAVA_HOME[A-Za-z0-9_]*\)=.*/\1/p'); do unset $v; done
-          if command -v java; then echo "java still reachable"; exit 1; fi
+          if java -version > /dev/null 2>&1; then echo "java still runs: $(command -v java)"; exit 1; fi
           echo "no JDK: java is not on PATH" | tee -a $R
           if [ "$RUNNER_OS" = Windows ]; then m() { cygpath -m "$1"; }; else m() { echo "$1"; }; fi
           FC=$W/fresh-cache; rm -rf $FC; export VS_AOT_CACHE=$(m $FC)
