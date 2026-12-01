@@ -37,9 +37,11 @@ import org.teavm.model.ValueType;
  *     reach {@code OpcodeImpl.I32_GE_U}/{@code I32_LT_U}: through {@code MemCopyWorkaround}'s lambdas, which after
  *     its warm-up loop are exactly those two methods (a HotSpot profile-pollution workaround), so the value is the same.
  * </ul>
- * Not lowered (refused, the method stays in endive's tier): {@code memory.copy/fill/grow/init} (endive computes
- * bounds in int arithmetic, so at the edges it differs from wasm's bulk ops), wasm exceptions ({@code WasmException},
- * try/catch), host imports ({@code Instance.imports}), tables and indirect calls.
+ * Lowered: {@code Memory.copy} and {@code Memory.fill} become wasm {@code memory.copy}/{@code memory.fill} on the import
+ * (endive checks both ranges with int bounds before writing; under 2 GiB that is wasm's trap rule, see SliceLowering).
+ * Not lowered (refused, the method stays in endive's tier): {@code memory.grow/init} (memory.init needs the program's
+ * own passive segments, so it would be a host import; not yet exercised by a unit that compiles), wasm exceptions
+ * ({@code WasmException}, try/catch), host imports ({@code Instance.imports}), tables and indirect calls.
  */
 final class EndiveModel {
     static final String MEMORY = "run.endive.runtime.Memory";

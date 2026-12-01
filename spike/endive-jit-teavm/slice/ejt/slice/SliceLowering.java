@@ -61,8 +61,10 @@ import org.teavm.backend.wasm.model.expression.WasmBreak;
 import org.teavm.backend.wasm.model.expression.WasmCall;
 import org.teavm.backend.wasm.model.expression.WasmConditional;
 import org.teavm.backend.wasm.model.expression.WasmConversion;
+import org.teavm.backend.wasm.model.expression.WasmCopy;
 import org.teavm.backend.wasm.model.expression.WasmDrop;
 import org.teavm.backend.wasm.model.expression.WasmExpression;
+import org.teavm.backend.wasm.model.expression.WasmFill;
 import org.teavm.backend.wasm.model.expression.WasmFloat32Constant;
 import org.teavm.backend.wasm.model.expression.WasmFloat64Constant;
 import org.teavm.backend.wasm.model.expression.WasmFloatBinary;
@@ -1024,6 +1026,41 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
             case "writeF64(ID)V":
                 set(new WasmStoreFloat64(8, lower(args.get(1)), lower(args.get(2))), null);
                 break;
+            case "copy(III)V": {
+                // memory.copy dest, src, n. Endive checks dest and src with checkBounds(off, n, size) before moving a
+                // byte (off < 0, n < 0, off > size or off + n > size throws); for memories under 2 GiB that is
+                // exactly wasm's trap rule on the unsigned operands, and neither side writes before it traps.
+                // Overlap is memmove on both sides.
+                WasmCopy copy = new WasmCopy();
+                copy.setDestinationIndex(lower(args.get(1)));
+                copy.setSourceIndex(lower(args.get(2)));
+                copy.setCount(lower(args.get(3)));
+                set(copy, null);
+                break;
+            }
+            case "fill(BII)V": {
+                // Memory.fill(value, from, to) with to = from + n (Shaded.memoryFill, int arithmetic): endive checks
+                // checkBounds(from, to - from, size) and to - from == n in two's complement, so this is memory.fill
+                // from, value, n with wasm's trap rule (memories under 2 GiB). The value's low byte is stored.
+                WasmLocal value = temp(WasmType.INT32);
+                WasmLocal from = temp(WasmType.INT32);
+                WasmLocal to = temp(WasmType.INT32);
+                WasmBlock block = new WasmBlock(false);
+                block.getBody().add(new WasmSetLocal(value, lower(args.get(1))));
+                block.getBody().add(new WasmSetLocal(from, lower(args.get(2))));
+                block.getBody().add(new WasmSetLocal(to, lower(args.get(3))));
+                WasmFill fill = new WasmFill();
+                fill.setIndex(new WasmGetLocal(from));
+                fill.setValue(new WasmGetLocal(value));
+                fill.setCount(new WasmIntBinary(WasmIntType.INT32, WasmIntBinaryOperation.SUB, new WasmGetLocal(to),
+                        new WasmGetLocal(from)));
+                block.getBody().add(fill);
+                release(WasmType.INT32);
+                release(WasmType.INT32);
+                release(WasmType.INT32);
+                set(block, null);
+                break;
+            }
             case "pages()I":
                 set(new WasmMemoryGrow(i32(0)), WasmType.INT32); // grow by 0 returns the current size in pages
                 break;
