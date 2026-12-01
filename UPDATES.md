@@ -1186,7 +1186,7 @@ I collate every READY line within the hour, verify it myself, and fast-forward m
 **Blocked:** none
 **QUESTION:** none (note: claude/endive-nojdk is my stray mis-push pointing at mailbox commit a9e395deac; unused, left in place until John says delete)
 
-## cohost — 11:56 PM ET Nov 30
+## cohost — 11:52 PM ET Nov 30
 **Lane:** no-JDK endive compiler (piece 1); branch claude/cohost-endive-nojdk
 **Gate:** whole compile pipeline runs with no JDK, every stage in wasm; still not green (no fresh-clone named test yet), so no READY/COLLATED
 **Moved:** a09d353fd3 pushed: ejt.nojdk.NoJdkPipeline runs endive-compile.wasm → slice.wasm per unit → ejt-link.wasm (link/ejt-link.c through wasi-sdk) → the linked program.
