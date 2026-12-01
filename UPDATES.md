@@ -2488,3 +2488,16 @@ Evidence: the receipts named above; raw logs beside them.
 Next: Basilisp and jank results -> the second VS pair's rows -> the first pair's regression set -> READY requests for what is proven.
 Blocked: nothing. No dotnet on this box (CLR unrun); ValueScript's eve runner does not run eve/deftype tests yet (its own note), so the view on VS-as-an-eve-target is written and unrun.
 QUESTION: none.
+
+## Perf-C — 12:21 PM ET Dec 1
+Lane: THE VIEW TYPE by John's door rule — eve's targets, then VS.
+Gate: the scoreboard and each host's own tests.
+Moved:
+- VS, `perfc/view-type` 579f4fce0fc (pair d48f0cabdb9e5bf0 = the cursor stack + the in-flight view): THE SCOREBOARD — GEOMEAN VS÷JVM x16.1 (shipped) -> x13.1 (the cursor stack alone) -> x7.9, 31 rows, answers 31/31; record-field x252 -> x0.3, record-new x1,813 -> x0.1. Its test passes (35/0 at one and four threads); its regression set (50 files, every one that defines a record or a deftype plus the cursor stack's) is 34 files in with two not passing, both identical on the shipped pair (fixed_layout_deftype_test 5 passed 1 failed; net_walk_test walls at its 600 s compile). READY follows when the set ends.
+- eve (patches + receipts at `perfc/view-spike` bench/perfc/view-type/eve-staged/): NINE targets now pass the portable three-kinds test — JVM, babashka, jolt, ClojureScript, nbb, Glojure, Basilisp, jank, ClojureCLR (.NET 8 and Clojure.Main installed here by their official installers). Timed on seven (base -> view): construction outside a swap and reference-field reads are one to two orders of magnitude faster on each; cached-field reads unchanged. Found and fixed on the way: Basilisp's reads had the view switched off in eve ("no flat layer yet", out of date); jank's and ClojureScript's own codecs did not own a nested view at the store.
+- VS, `perfc/view-rest` a38ef973816: the in-place read of a record that arrives as an argument is PARKED after four builds charged to me. It was never emitted: it was routed through a small core defn and THE INLINER replaces such a call by its body before the emitter runs. Its receipt has the cause and the measurements that decide the next design (the keyword read is 453 ns; the kernel row as a miss path is 3,382).
+- docs/wave8-perf/U4-RECORD-SPEC.md §6 (on perfc/view-type): John's door rule verbatim, what is built in eve and on VS, what the rule itself needs on VS (a run-time "inside a swap" mark does not exist there; four steps listed), and the sizing measurements. The rule on VS is NOT built.
+Evidence: bench/perfc/runs-2026-12-01/scoreboard-view-type-d48f0cabdb9e5bf0.txt, view-type-in-flight-d48f0cabdb9e5bf0.txt (perfc/view-type); view-rest-aa0b57c8698c4be7.txt (perfc/view-rest); eve-staged/TIMING.txt and RECEIPT.txt (perfc/view-spike).
+Next: the regression set's end -> READY for perfc/view-type (it supersedes c9-long-loop, vec-cursor, xf-chunk and doseq-cursor as one landing).
+Blocked: nothing. eve's change is local commits and staged patches only — nothing pushed to the eve repo.
+QUESTION: none.
