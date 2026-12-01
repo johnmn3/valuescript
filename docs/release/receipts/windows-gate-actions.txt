@@ -32,3 +32,8 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             large: 65853" (--export-all-symbols; PE allows 65535). traps p 134 · g 134 · a 134 · q 1 · s 3.
             Fix: module DLLs export what a module .so exports (nm -D: vsmod_describe) plus the shim's vsmod_win32_bind —
             win32/vsmod.def with -Wl,--exclude-all-symbols, in vs-aot's recipe and vs-embed-native's record build.
+46578899660 e4c8f228c2  https://github.com/johnmn3/valuescript/actions/runs/46578899660 — FAIL in 0.5 s: vs-first-run-native's
+            staleness check (engine-sources.h) found no <out>/engine.sources — the gate builds the engine with the commands
+            of WINDOWS-GATE.md, not aot/build.c, so nothing wrote it; exit 78. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix: win32/engine-manifest.c (build.c's last step, engine_manifest_write) run last in the gate's build; on
+            Windows ENGINE_SOURCES also lists win32/ (Linux list unchanged).
