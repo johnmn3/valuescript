@@ -1975,6 +1975,9 @@ static void serve(void) {
 #include "vs-embed-native-mesh.c"
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process and its children (win32/vs_platform.h) */
+#endif
   if (argc > 1 && !strcmp(argv[1], "mesh")) return mesh_main(argc - 1, argv + 1);   /* its own argument shape */
   QUIET_TRAPS = 1; /* traps and refusals are this host's rows, never the loader's stderr lines */
   if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);
