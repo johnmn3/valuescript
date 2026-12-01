@@ -1,7 +1,7 @@
 ;; p1_gate_rows — Perf-C wave 8, unit P1 (M5, the generic paths): THE HAND GATE (RUNBOOK §The loop step 1). Each
 ;; "hand-" row is the shape the change should make the compiler emit, written as an ordinary program and timed on the
 ;; shipped pair, beside the generic row it would replace (prim_rows.clj's). Same harness as prim_rows.clj.
-;;   VS:   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_gate_rows.clj 100000
+;;   VS:   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_gate_rows.clj 100000
 (ns perfc.p1-gate-rows)
 
 (defprotocol P (pm [this x]))

@@ -2,7 +2,7 @@
 ;; built PERSISTENT (as the program writes it) against the same loop over a FLAT typed array (elements inline, i64), and
 ;; U5(a)'s reads: a persistent vector read where the consumer wants a long (vec-nth, vec-reduce). Every flat row takes its
 ;; arrays as parameters, so on a pair with THE ARRAY EDGE each read / write is one load / store. ns an element.
-;;   VS:  VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_flat_rows.clj 100000
+;;   VS:  VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_flat_rows.clj 100000
 ;;   JVM: clojure -M -i bench/perfc/p2_flat_rows.clj -e '(perfc.p2-flat-rows/-main "1000000")'
 (ns perfc.p2-flat-rows)
 

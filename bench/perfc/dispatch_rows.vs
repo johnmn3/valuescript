@@ -1,8 +1,8 @@
 ;; dispatch_rows — Perf-C, wave 8: what ONE automatic split costs, and from which source size it pays.
 ;; Four reduce sites over a vector of n elements, each run in a loop of `reps` calls (~200,000 elements a timed run,
 ;; at most 1,000 calls); 2 warm-ups, 5 timed runs, median and minimum. Run it twice and compare a row at the same n:
-;;   VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --workers 4 bench/perfc/dispatch_rows.vs
-;;   VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --workers 1 bench/perfc/dispatch_rows.vs
+;;   VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 4 bench/perfc/dispatch_rows.vs
+;;   VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 1 bench/perfc/dispatch_rows.vs
 ;; Sizes: the arguments, else 2 … 65,536. VS_PAR=0 (a compile-time switch) leaves each site to C9 or F1.
 ;; spawned/call (the kernel's dispatch counter) says whether the site split. The cost of a split is
 ;; ns/call at W workers minus ns/call at 1 worker, at an n where the site splits.
