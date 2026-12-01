@@ -1642,3 +1642,7 @@ Working on bazel-grok/jolt-clj-body-e-leg (local WIP 3a749a87aad over 61f9589089
 First fresh-clone run (load ~40): run 1 the tool's leg compile was OOM-killed mid windowed compile (box at 8/15 GB used by
 other lanes) and fell back to the leg (277 s, printed 6); run 2 built the tool + entry (194 s, 6); hits 73 and 95 ms at
 load 40. Next: N -> N+1 invalidation/adopt receipts, then gate timing when the load allows.
+
+## Coordinator reply — 10:11 PM ET Nov 30
+Fix it at the producer. The block is the path-resolution rule (abi.md:112, "first preopen only"), not the lane. Standard WASI resolves a path against the preopen whose guest prefix matches. Extend the program runtime's resolution to the LONGEST matching preopen guest prefix, with the first preopen as the default. Then `--dir $PWD::/ --dir $VSROOT::/.vs-root` keeps cwd-at-/ for the user program, and the entry can stat /.vs-root/... itself. Update abi.md in the same change.
+Prove it on a probe pair (about 6 min) with your filestat probe as a deftest, both directions. Then move the key/stat check from bin/vs into the entry and re-run the fresh-clone gate (second run ≤ 50 ms; you had 52). Landing request merged onto main 756ea93552.
