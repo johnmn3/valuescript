@@ -25,6 +25,54 @@ static const char *wasmtime_bin(void) {
 
 static char MODULE[PATH_MAX], MODDIR[PATH_MAX], RESDIR[PATH_MAX + 16], BINDIR[PATH_MAX + 16], CWD[PATH_MAX];
 
+/* THE PRECOMPILED MODULE. `wasmtime run -C cache=y <module>` re-hashes the ~86 MB module and deserializes its code on
+ * every run: MEASURED 2026-12-01 (box, wasmtime 45.0.1) 0.96-1.13 s before clang starts, ~4x the -O2 compile of a
+ * typical front file — so the 1,336-file first build was mostly wasmtime startup. `wasmtime compile` once into
+ * <module>.<wasmtime's identity>.cwasm and `run --allow-precompiled` mmaps it: 32-50 ms. 14 front files at -O2, one
+ * at a time: 15,999 ms cached vs 3,493 ms precompiled. Keyed by the wasmtime binary (inode, size, mtime), so an
+ * upgraded wasmtime compiles a new one; built once under an flock; any failure keeps the cached path.
+ * VS_CC_WASM_PRECOMPILED=0 opts out. */
+static char CWASM[PATH_MAX + 96];
+static const char *which(const char *b, char *out, size_t cap) {
+  if (strchr(b, '/')) { snprintf(out, cap, "%s", b); return access(out, X_OK) == 0 ? out : 0; }
+  const char *path = getenv("PATH");
+  for (const char *p = path; p && *p;) {
+    const char *c = strchr(p, ':');
+    size_t L = c ? (size_t) (c - p) : strlen(p);
+    snprintf(out, cap, "%.*s/%s", (int) L, p, b);
+    if (L && access(out, X_OK) == 0) return out;
+    p = c ? c + 1 : 0;
+  }
+  return 0;
+}
+static void cwasm_init(void) {
+  const char *off = getenv("VS_CC_WASM_PRECOMPILED");
+  char w[PATH_MAX], tmp[PATH_MAX + 128], lk[PATH_MAX + 128];
+  struct stat st;
+  CWASM[0] = 0;
+  if ((off && !strcmp(off, "0")) || !which(wasmtime_bin(), w, sizeof w) || stat(w, &st) != 0) return;
+  {
+    char base[PATH_MAX];
+    snprintf(base, sizeof base, "%s", MODULE);
+    size_t L = strlen(base);
+    if (L > 5 && !strcmp(base + L - 5, ".wasm")) base[L - 5] = 0;
+    snprintf(CWASM, sizeof CWASM, "%s.%llx-%llx-%llx.cwasm", base, (unsigned long long) st.st_ino,
+             (unsigned long long) st.st_size, (unsigned long long) st.st_mtime);
+  }
+  if (access(CWASM, R_OK) == 0) return;
+  snprintf(lk, sizeof lk, "%s.lock", CWASM);
+  int fd = open(lk, O_CREAT | O_RDWR, 0644);
+  if (fd >= 0) flock(fd, LOCK_EX);
+  if (access(CWASM, R_OK) != 0) {
+    snprintf(tmp, sizeof tmp, "%s.part%ld", CWASM, (long) getpid());
+    char *a[] = {(char *) wasmtime_bin(), "compile", "-W", "max-wasm-stack=8388608", MODULE, "-o", tmp, 0};
+    fprintf(stderr, "cc-wasm-boot: precompiling the module for this wasmtime (once)\n");
+    if (!spawn_quiet(a) || rename(tmp, CWASM) != 0) { unlink(tmp); fprintf(stderr, "cc-wasm-boot: precompile failed; using wasmtime's cache\n"); }
+  }
+  if (fd >= 0) { flock(fd, LOCK_UN); close(fd); }
+  if (access(CWASM, R_OK) != 0) CWASM[0] = 0;
+}
+
 static int module_init(void) {
   const char *m = getenv("VS_CC_WASM"), *x = getenv("XDG_CACHE_HOME"), *hm = getenv("HOME");
   if (m && *m) snprintf(MODULE, sizeof MODULE, "%s", m);
@@ -46,6 +94,7 @@ static int module_init(void) {
   if (!*RESDIR) snprintf(RESDIR, sizeof RESDIR, "%s/resource", MODDIR);
   snprintf(BINDIR, sizeof BINDIR, "%s/bin/", MODDIR);
   if (!getcwd(CWD, sizeof CWD)) snprintf(CWD, sizeof CWD, "/");
+  cwasm_init();
   return 1;
 }
 
@@ -56,9 +105,10 @@ static int engine(char **a, const char *tool) {
   int n = 0;
   snprintf(pwd, sizeof pwd, "PWD=%s", CWD);
   snprintf(tmp, sizeof tmp, "TMPDIR=%s", t && *t ? t : "/tmp");
-  a[n++] = (char *) wasmtime_bin(); a[n++] = "run"; a[n++] = "-C"; a[n++] = "cache=y"; a[n++] = "-W";
-  a[n++] = "max-wasm-stack=8388608"; a[n++] = "--dir"; a[n++] = "/::/"; a[n++] = "--env"; a[n++] = pwd;
-  a[n++] = "--env"; a[n++] = tmp; a[n++] = "--argv0"; a[n++] = (char *) tool; a[n++] = MODULE;
+  a[n++] = (char *) wasmtime_bin(); a[n++] = "run";
+  if (CWASM[0]) a[n++] = "--allow-precompiled"; else { a[n++] = "-C"; a[n++] = "cache=y"; }
+  a[n++] = "-W"; a[n++] = "max-wasm-stack=8388608"; a[n++] = "--dir"; a[n++] = "/::/"; a[n++] = "--env"; a[n++] = pwd;
+  a[n++] = "--env"; a[n++] = tmp; a[n++] = "--argv0"; a[n++] = (char *) tool; a[n++] = CWASM[0] ? CWASM : MODULE;
   return n;
 }
 

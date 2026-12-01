@@ -58,6 +58,9 @@
 #include <spawn.h>
 #include <stdint.h>
 #include <stdio.h>
+#if defined(__APPLE__)
+#include <sys/sysctl.h>
+#endif
 #include <stdlib.h>
 #include <signal.h>
 #include <string.h>
@@ -861,11 +864,20 @@ static const char *cc_name(void) {
 #endif
   if (o && *o && strcmp(o, "0")) return VS_DEFAULT_CC;
 #ifndef _WIN32
+  /* clang.wasm straight (cc-wasm-boot: the pinned module, precompiled once for this wasmtime) before the launcher, whose
+   * every compile also starts the driver's host: the first run's 1,336 front files are 1,336 compiler starts */
+  if (CC_WASM_BOOT[0] && access(CC_WASM_BOOT, X_OK) == 0) return CC_WASM_BOOT;
   if (CC_WASM_LAUNCHER[0] && access(CC_WASM_LAUNCHER, X_OK) == 0) return CC_WASM_LAUNCHER;
 #endif
   return VS_DEFAULT_CC;
 }
-#define COMP_FLAGS "-O2", "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
+/* the module C's optimization: VS_AOT_OPT (-O0, -O1, -O2, -Os…), default -O2; in the recipe, so each level keeps its own
+ * objects and module.so */
+static const char *aot_opt(void) {
+  const char *o = getenv("VS_AOT_OPT");
+  return o && o[0] == '-' && o[1] == 'O' && strlen(o) <= 4 ? o : "-O2";
+}
+#define COMP_FLAGS (char *) aot_opt(), "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
 #elif defined(_WIN32)
@@ -887,7 +899,7 @@ static char *win32_def(void) {
 #endif
 static void recipe_hash(char out[65]) {
   char line[1024];
-  snprintf(line, sizeof line, "cc %s\ncompile -O2 -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), GUARD,
+  snprintf(line, sizeof line, "cc %s\ncompile %s -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), aot_opt(), GUARD,
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
 #elif defined(_WIN32)
@@ -904,20 +916,23 @@ static int jobs_default(void) {
   if (n > 0) return (int) n;
   n = sysconf(_SC_NPROCESSORS_ONLN);
   if (n < 1) n = 1;
-  /* clang.wasm on wasmtime takes ~0.5 GB a compile (MEASURED 2026-12-01: 8 at once with a busy box drew the OOM killer
-   * at 06:11 and 06:14 ET): with the wasm compiler, at most 4 at once and one per GB available (Linux) */
+  /* the wasm compiler's memory: JIT-cached it took ~0.5 GB a compile (MEASURED 2026-12-01: 8 at once on a busy 16 GB box
+   * drew the OOM killer at 06:11 and 06:14 ET); precompiled (cc-wasm-boot's .cwasm, mapped and shared) 81 MB for a
+   * typical front file, 170 MB for the largest. So: every core, but no more than one per 384 MB available (Linux:
+   * MemAvailable; macOS: half of hw.memsize) — the first run's 1,336-file front took 611 s at a fixed 4 */
   {
     const char *c = cc_name(), *b = strrchr(c, '/');
     b = b ? b + 1 : c;
     if (!strcmp(b, "cc-wasm") || !strcmp(b, "cc-wasm-boot")) {
-      if (n > 4) n = 4;
-#ifdef _SC_AVPHYS_PAGES
-      long pg = sysconf(_SC_AVPHYS_PAGES), ps = sysconf(_SC_PAGESIZE);
+      long mb = 0;
+#if defined(__APPLE__)
+      { int64_t m = 0; size_t L = sizeof m; if (sysctlbyname("hw.memsize", &m, &L, 0, 0) == 0) mb = (long) (m >> 21); }
+#else
       FILE *mi = fopen("/proc/meminfo", "r");
-      long avail = pg > 0 && ps > 0 ? (long) ((double) pg * ps / (1 << 30)) : 0;
-      if (mi) { char l[256]; long kb; while (fgets(l, sizeof l, mi)) if (sscanf(l, "MemAvailable: %ld kB", &kb) == 1) { avail = kb >> 20; break; } fclose(mi); }
-      if (avail >= 1 && n > avail) n = avail;
+      if (mi) { char l[256]; long kb; while (fgets(l, sizeof l, mi)) if (sscanf(l, "MemAvailable: %ld kB", &kb) == 1) { mb = kb >> 10; break; } fclose(mi); }
 #endif
+      if (mb > 0) { long m = mb / 384; if (m < 1) m = 1; if (n > m) n = m; }
+      else if (n > 4) n = 4;
     }
   }
   return (int) n;
