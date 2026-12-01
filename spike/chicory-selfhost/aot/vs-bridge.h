@@ -335,6 +335,9 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
       return 0;
     }
     av[i] = argv->a[i].s;
+#ifdef _WIN32
+    vs_host_paths(av[i]);   /* the guest's /C:/… as the host's C:/… (win32/vs_platform.h) */
+#endif
   }
   /* the child's environment: this process's, with opts' "env" over it */
   int ne = 0;
@@ -358,6 +361,10 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
     for (size_t i = 0; i < env->n; i++) {
       offs[i] = (size_t) -1;
       if (env->a[i].t != J_STR) continue; /* null: unset */
+#ifdef _WIN32
+      vs_host_paths(env->a[i].s);
+      env->a[i].len = strlen(env->a[i].s);
+#endif
       offs[i] = envtext.n;
       sb_s(&envtext, env->k[i]);
       sb_c(&envtext, '=');

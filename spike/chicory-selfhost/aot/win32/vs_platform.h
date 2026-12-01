@@ -417,4 +417,11 @@ int backtrace(void **bt, int n);
 #define gmtime_r(t, tm) (gmtime_s((tm), (t)) == 0 ? (tm) : 0)
 int vs_asprintf(char **out, const char *fmt, ...);
 #define asprintf vs_asprintf
+/* THE WASI PATH BOUNDARY: a guest (POSIX paths, "/" preopened as "/") names the drive path C:/x as /C:/x. Env values
+ * the loader hands a guest are given that form (vs_guest_env: a value that is one drive path); a guest's argv and env
+ * for a host process are given back the host's (vs_host_paths: /C:/ at the start, after '=', or after a two-char
+ * option such as -I). MEASURED 2026-11-30 9:17 PM ET, windows-latest (Actions run 46558703874): a guest handed
+ * D:/a/… took it as relative ("no such program file: D:/a/valuescript/valuescript/src/vs/main/front.vs"). */
+const char *vs_guest_env(const char *kv);
+void vs_host_paths(char *s);
 #endif

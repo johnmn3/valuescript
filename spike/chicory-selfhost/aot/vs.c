@@ -423,6 +423,12 @@ static int env_holds(const char *text) {   /* every NAME=VALUE line is this proc
     name[nl] = 0;
     const char *v = getenv(name);
     if (!v) v = "";
+#ifdef _WIN32   /* the guest saw a drive path as /C:/… (vs-load: vs_guest_env) */
+    char kv[PATH_MAX + 260];
+    snprintf(kv, sizeof kv, "%s=%s", name, v);
+    const char *g = vs_guest_env(kv);
+    if (g != kv) v = strchr(g, '=') + 1;
+#endif
     if (strlen(v) != vl || memcmp(v, eq + 1, vl)) return 0;
     l = e + 1;
   }
@@ -479,9 +485,15 @@ static int eval_fast(const char *front, int argc, char **argv) {
   sha256 s;
   sha_init(&s);
   sha_update(&s, "vs-e-v1\n", 8);
+#ifdef _WIN32   /* keyed as the front keys it: by the guest's VSROOT and PWD (/C:/…) */
+  { char g[PATH_MAX + 2];
+    guest_path(g, sizeof g, ROOT); sha_update(&s, g, strlen(g)); sha_update(&s, "\n", 1);
+    guest_path(g, sizeof g, CWD); sha_update(&s, g, strlen(g)); }
+#else
   sha_update(&s, ROOT, strlen(ROOT));
   sha_update(&s, "\n", 1);
   sha_update(&s, CWD, strlen(CWD));
+#endif
   sha_update(&s, "\n", 1);
   sha_update(&s, argv[2], strlen(argv[2]));
   sha_hex(&s, hex);
@@ -502,7 +514,13 @@ static int eval_fast(const char *front, int argc, char **argv) {
   char tw[PATH_MAX + 192], tcb[PATH_MAX + 224];
   snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
   snprintf(tcb, sizeof tcb, "%s.tcb.json", tw);
-  int ok = paths && stats && emb && *emb == '/' && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
+#ifdef _WIN32
+  if (emb) host_path(emb);   /* the front wrote the guest's /C:/… */
+  int abs_emb = emb && *emb && emb[1] == ':';
+#else
+  int abs_emb = emb && *emb == '/';
+#endif
+  int ok = paths && stats && abs_emb && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
            exists(tcb) && access(emb, X_OK) == 0;
   free(envt);
   free(paths);

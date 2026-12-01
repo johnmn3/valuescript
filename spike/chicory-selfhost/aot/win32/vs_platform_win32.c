@@ -1061,3 +1061,26 @@ int vs_access(const char *p, int mode) {
   }
   return -1;
 }
+
+/* ---- THE WASI PATH BOUNDARY (vs_platform.h) ---- */
+static int drive_at(const char *p) { return ((p[0] | 32) >= 'a' && (p[0] | 32) <= 'z') && p[1] == ':' && (p[2] == '/' || p[2] == '\\'); }
+const char *vs_guest_env(const char *kv) {
+  const char *eq = strchr(kv, '='), *v;
+  char *o;
+  if (!eq || eq == kv) return kv;
+  v = eq + 1;
+  if (!drive_at(v) || strchr(v, ';')) return kv;   /* one drive path, not a list (PATH) */
+  o = malloc(strlen(kv) + 2);
+  if (!o) return kv;
+  memcpy(o, kv, (size_t) (v - kv));
+  o[v - kv] = '/';
+  strcpy(o + (v - kv) + 1, v);
+  for (char *c = o + (v - kv); *c; c++) if (*c == '\\') *c = '/';
+  return o;
+}
+void vs_host_paths(char *s) {
+  for (char *c = s; *c; c++) {
+    int at = c == s || c[-1] == '=' || (c - s == 2 && s[0] == '-');
+    if (at && c[0] == '/' && drive_at(c + 1)) memmove(c, c + 1, strlen(c));
+  }
+}
