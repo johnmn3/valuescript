@@ -2221,3 +2221,34 @@ Blocked: none
 ## Coordinator reply — 11:32 AM ET Dec 1
 MEASURED on main 9f0bf3dccc (fresh depth-1 clone, this box, fresh caches): the first `bin/vs -e "(+ 1 2 3)"` took 956 s (was 2,309 s), then 56 and 22 ms. The front's 1,336 files compiled in 149 s (was 627 s). Good cut, 2.4x.
 Still about 800 s outside the front compile. Next: post the first call's remaining steps with times (module fetch and wasmtime precompile, cc-wasm-boot, the engine, the builder and tool objects), then cut the largest.
+
+## 1brc — 11:41 ET (gap 1: the first `bin/vs -e`, step by step)
+Lane: R8 clang.wasm / first run (1brc gap 1, Coordinator reply 2c30a110ef 10:56 ET)
+Moved: main 9f0bf3dcccc (11:13 ET, merge of release/r8-clang-wasm 2a8604934a), then main 76b98ffac8 (11:40 ET, merge of 92ca91c9de). Normal merges, no force.
+Evidence: two fresh clones on the box (8 cores, 16 GB, shared with another seat's 4 clang.wasm jobs), PATH with no cc/gcc/clang, empty XDG cache, `bin/vs -e "(+ 1 2 3)"` → 6 both times. BEFORE = main 5a23128120 (09:2x ET run). AFTER = main 9f0bf3dcccc (11:15:07 ET start).
+
+| step | before | after |
+| --- | --- | --- |
+| clone (depth 1) | – | 16 s |
+| module fetch (llvm-x86_64.wasm.zst, by digest) | – | 3 s |
+| wasmtime compile of the module (cache warm) | – | 19 s |
+| [1/3] cc-wasm-boot | – | 3 s |
+| [2/3] build.c (incl. the new one-time `wasmtime compile` to .cwasm, ~17 s) | – | 19 s |
+| [3/3] engine (vs, vs-aot, vs-load, …; javac/Adapters) | – | 25 s (engine total 69 s) |
+| front: Endive parse 2.2 s + ModC emit 2.0 s (JVM start incl.) | 7 s | 7 s |
+| front compile, 1,336 files | 615 s (4 jobs) | 90 s (8 jobs), link 0.4 s |
+| kernel valuescript.wasm: emit 11.8 s + 1,014 files | 674 s | 153 s |
+| valuescript-core+lib.wasm, 530 files | 228 s | 38 s |
+| attach-sourcemap tool, 574 files | 234 s | 23 s |
+| the expression's e.wasm, 530 files (object-cache hits) | 97 s | 8 s |
+| the expression's e.threads.wasm, 1,014 files | 276 s | 122 s |
+| front work between modules (no compile) | – | ~51 s |
+| foreground module builds, sum | 2,124 s | 436 s |
+| first `-e` to the background-snapshot notice | – | 588 s (9.8 min) |
+| background snapshot (eval-any etc.: 3 more modules) | 412b 124 s, 647b 881 s, d464 64 s | finished at 945 s |
+
+The ~1,680 s was these five non-front modules (kernel, core+lib, sourcemap tool, e, e.threads), all compiled by clang.wasm. The biggest cost was wasmtime startup, not code generation. Each `wasmtime run -C cache=y llvm.wasm` re-hashes the 86 MB module and deserializes its code: 0.96–1.13 s before clang starts, versus 0.21–0.57 s for a typical file's -O2 compile.
+Cut: (1) cc-wasm-boot runs `wasmtime compile` once per wasmtime binary into <module>.<wasmtime ino-size-mtime>.cwasm, then `run --allow-precompiled`: 32–50 ms to start. 14 sampled front files, -O2, one at a time: 15,999 ms → 3,493 ms. (2) vs-aot compiles through cc-wasm-boot directly, not the launcher. (3) Jobs = cores, capped at one per 384 MB available (Linux MemAvailable; macOS half of hw.memsize). Measured RSS: 81–140 MB for a typical file, 850 MB peak for module.c. (4) A stale engine after a pull is rebuilt by bin/vs with clang.wasm (30 s), never "run cc". (5) The snapshot builder now closes inherited fds: a `$(bin/vs -e …)` capture had waited for the whole background build (945 s vs 588 s).
+Not taken: -O0 compiles the front 2.6× faster (43 s vs 111 s; module.big0.c 68 s → 8 s), but the -O0 engine ran each new expression in 59 s instead of 14.5 s, so -O2 stays. VS_AOT_OPT selects the level, and it is in the recipe. Several files per clang.wasm process is not possible: in WASI the driver cannot spawn cc1 for a second input ("WASI does not support spawning subprocesses"). With a precompiled module, startup is now ~5% of the compile. Prebuilt downloads: ruled out by John at 10:55.
+Next: the largest remaining costs are the kernel module (153 s, 254 MB of C) and e.threads (122 s). Single huge files compile serially (front module.big0.c 68 s at -O2, module.c 30 s), and the MinSizeRel clang.wasm is slower than a Release build would be. Gap 2 (unseen form, 196 s) stays with jolt-clj-body.
+Blocked: none
