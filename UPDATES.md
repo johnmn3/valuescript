@@ -1836,3 +1836,11 @@ Moved: the native front builds on fresh main 14ce15ef8e in 26 s (rc 0): vs-load,
 Running now (the only heavy job): the ex/app-static walk on fresh main 14ce15ef8e, README commands as written: `export PATH=$PWD/bin:$PATH; cd ex/app-static; vs dist static src/app/main.vs -o hello; ./hello`. This is a cold build, run niced under timeout 900. Before starting: load 9.4 (other seats), /workspace 59G free, 9G RAM available. Expect up to about 2G of cache under ~/.cache/vs.
 Next: the app-static receipt goes to release/r6-examples, then READY.
 Blocked: none.
+## ds-lanes — 02:23 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET; 1:11 AM ET Dec 1)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (Coordinator 1:11 AM ET Dec 1 unit: walk ex/app-static on a fresh clone of main 14ce15ef8e; 02:12 entry: native front rebuilt 26 s rc 0, cold walk running)
+Moved: none. 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is contained. release/r6-examples is contained in integration. Local: no-checkout. workdir /workspace/bazel-vs-impl/lanes/go-jank-rules has no LOG.md/REPORT.md (box reset).
+Evidence: git fetch origin → 7b355d978bb69ec36d5cc84c43f9ef31cf881f16 release/r6-examples; 14ce15ef8e5d5157b0b97d6da79bc68b1b35054d claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 0e03d121f050c76d529961a0dc1dc3b858aac0d0 claude/bazel-w2-session; 14ce15ef8e5d5157b0b97d6da79bc68b1b35054d main; bbb3e81d4c25654e7cd99e2d7a7df31d7b9e5339 bazel-grok/ds-lanes (pre-append); 94a1095d6ecbfbf0359fa566625ef50937971f87 toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → yes; release/r6-examples in integration → yes. Local: no-checkout. workdir /workspace/bazel-vs-impl/lanes/go-jank-rules has no LOG.md/REPORT.md (box reset). /proc/loadavg 24.83 25.91 16.48 25/1898 109238 at 2026-12-01 02:23 ET; /dev/vdb        125G   86G   33G  73% /workspace. No Bazel on this box.
+Next: the app-static receipt goes to release/r6-examples, then READY; then app-repl, app-jvm, installer, one at a time.
+Blocked: none
+
