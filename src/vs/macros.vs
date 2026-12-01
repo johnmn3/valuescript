@@ -3746,37 +3746,64 @@
 ;; (shift 30 down to 5), not an inner loop.
 (defn- -mm [op a] (-list2 (vs.reader-host/sym op "mmap") a))
 (defn- -f1-plus [a b] (-list3 (-sym "+") a b))
-;; (and a b) of two forms — fixed arity: a rest parameter builds a run-time seq at compile (vs.core/cons-cell), which the compiler
-;; image does not serve (MEASURED, probe pair 4f0090ca: every F1 site walled `X 2 0 1617 vs.core/cons-cell`)
-(defn- -f1-and2 [a b] (-list3 (-sym "and") a b))
+;; THE DOOR'S FORMS ARE FLAT (perf-C 2026-11-30). The first door wrote every conjunction with `and` and every slot read as three
+;; nested lets, the leaf walk seven such steps deep in a binding's init. `and` is a let a level, and the rung's purity walk
+;; (jit_wasm.vs w5-sc-elide? / w5-sc-pure?) and its type walk (w5-rung-let-mt) each re-walk a let's whole subtree at every
+;; nested let. MEASURED (pair feb5d396ab26796d, `vs compile bench/perfc/p2b_bar_rows.vs`, a 30-line program): 356 s against 31 s
+;; on a pair with no door, 84% of the compile's samples under w5-sc-elide?; (defn sum [v] (reduce + 0 v)) 20,233 B of code
+;; against 1,069. So: a conjunction is a nest of `if`s answering a long (-f1-if0), a slot read is three bindings of ONE let
+;; (-f1-vd-push), and the walk's seven steps are bindings of that same let (-f1-vd-step) — the same reads and the same checks
+;; in the same order, no let below a binding's init but the leaf's own.
 (defn- -f1-eqf [a b] (-list3 (-sym "=") a b))
-;; the block the slot at the form sl names when the local case holds, else 0 (q, qi, qb: the site's own names)
-(defn- -f1-vd-slot [k sl mb]
-  (let [q (-f1-t "vq" k) qi (-f1-t "vqi" k) qb (-f1-t "vqb" k)]
-    (-list3 (-sym "let") (-vec2 q sl)
-            (-list3 (-sym "let") (-vec2 qi (-mm "i32" (-f1-plus q 16)))
-                    (-list3 (-sym "let") (-vec2 qb (-f1-plus 65536 (-list3 (-sym "bit-and") (-list3 (-sym "-") qi 65536) -1048576)))
-                            (-list4 (-sym "if")
-                                    (-f1-and2 (-list3 (-sym ">=") qi 65536) (-f1-and2 (-list3 (-sym "<=") qi (-list3 (-sym "-") mb 32)) (-f1-and2 (-list3 (-sym "<=") (-mm "load-i32" 176) 1) (-f1-and2 (-f1-eqf (-mm "i32" qb) 1346455365) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus qb 4)) (-mm "i64" q)) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus qb 12)) (-mm "i64" (-f1-plus q 8))) (-list2 (-sym "not") (-f1-and2 (-f1-eqf 0 (-mm "i64" q)) (-f1-eqf 0 (-mm "i64" (-f1-plus q 8)))))))))))
-                                    qi 0))))))
-;; the checked leaf holding index i of the vector root r (t0 its tail start, mb the memory bound), 0 when a slot is refused: the tail's
-;; slot, or the trie slot then one guarded step per level (STEP 30 .. 5, taken where STEP <= the root's shift)
-;; one level of the walk: nd := the child slot of nd for index i at shift st, when nd is a node and st <= sh (a top-level fn: a local
-;; closure of five or more captures is packed into a run-time vector the compiler image does not serve — P3's c6b24660 receipt)
-(defn- -f1-vd-step [k nd sh i mb st body]
-  (-list3 (-sym "let")
-          (-vec2 nd (-list4 (-sym "if") (-f1-and2 (-list3 (-sym ">") nd 0) (-list3 (-sym ">=") sh st))
-                            (-f1-vd-slot k (-f1-plus nd (-f1-plus 265 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") (-list3 (-sym "bit-shift-right") i st) 31)))) mb)
-                            nd))
-          body))
+;; (if t a 0): one link of a conjunction kept as a long
+(defn- -f1-if0 [t a] (-list4 (-sym "if") t a 0))
+;; a s v: the binding s := v pushed on the accumulator a
+(defn- -f1-b [a s v] (-acc-push (-acc-push a s) v))
+;; the region base of the block at the form qi
+(defn- -f1-vd-base [qi] (-f1-plus 65536 (-list3 (-sym "bit-and") (-list3 (-sym "-") qi 65536) -1048576)))
+;; eve_slot_resolve's LOCAL case of the slot at q (qi its INNER_OFFSET, qb its region base): the form `yes` when it holds, else 0
+(defn- -f1-vd-ok [q qi qb mb yes]
+  (-f1-if0 (-list3 (-sym ">=") qi 65536)
+    (-f1-if0 (-list3 (-sym "<=") qi (-list3 (-sym "-") mb 32))
+      (-f1-if0 (-list3 (-sym "<=") (-mm "load-i32" 176) 1)
+        (-f1-if0 (-f1-eqf (-mm "i32" qb) 1346455365)
+          (-f1-if0 (-f1-eqf (-mm "i64" (-f1-plus qb 4)) (-mm "i64" q))
+            (-f1-if0 (-f1-eqf (-mm "i64" (-f1-plus qb 12)) (-mm "i64" (-f1-plus q 8)))
+              (-list4 (-sym "if") (-f1-eqf 0 (-mm "i64" q))
+                      (-list4 (-sym "if") (-f1-eqf 0 (-mm "i64" (-f1-plus q 8))) 0 yes)
+                      yes))))))))
+;; the three bindings of an unguarded slot read pushed on a: q the slot's address (the form sl), qi its INNER_OFFSET, qb its region base
+(defn- -f1-vd-push [a q qi qb sl]
+  (-f1-b (-f1-b (-f1-b a q sl) qi (-mm "i32" (-f1-plus q 16))) qb (-f1-vd-base qi)))
+;; one level of the walk as four bindings pushed on a: the child slot of the node ndp for index i at shift st, read and checked
+;; only where ndp is a node and st <= sh; the level's node (-f1-t (str "vnd" st) k) is that child's block, 0 when its slot is
+;; refused, ndp itself where the level is not taken (a top-level fn: a local closure of five or more captures is packed into a
+;; run-time vector the compiler image does not serve — P3's c6b24660 receipt)
+(defn- -f1-vd-step [a k ndp sh i mb st]
+  (let [q (-f1-t (str "vq" st) k) qi (-f1-t (str "vqi" st) k) qb (-f1-t (str "vqb" st) k) ndn (-f1-t (str "vnd" st) k)
+        live (-list3 (-sym ">") ndp 0) deep (-list3 (-sym ">=") sh st)]
+    (-f1-b (-f1-b (-f1-b (-f1-b a
+                                q (-f1-plus ndp (-f1-plus 265 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") (-list3 (-sym "bit-shift-right") i st) 31)))))
+                         qi (-list4 (-sym "if") live (-list4 (-sym "if") deep (-mm "i32" (-f1-plus q 16)) 0) 0))
+                  qb (-f1-vd-base qi))
+           ndn (-list4 (-sym "if") live (-list4 (-sym "if") deep (-f1-vd-ok q qi qb mb qi) ndp) ndp))))
+;; the checked leaf holding index i of the vector root r (t0 its tail start, mb the memory bound), 0 when a slot is refused: the
+;; tail's slot, or the trie slot then one guarded step per level (STEP 30 .. 5, taken where STEP <= the root's shift)
 (defn- -f1-vd-leaf [k r i t0 mb]
-  (let [nd (-f1-t "vnd" k) sh (-f1-t "vsh" k)]
+  (let [sh (-f1-t "vsh" k)
+        tq (-f1-t "vqt" k) tqi (-f1-t "vqit" k) tqb (-f1-t "vqbt" k)
+        rq (-f1-t "vqr" k) rqi (-f1-t "vqir" k) rqb (-f1-t "vqbr" k) nd0 (-f1-t "vndr" k)
+        a0 (-f1-b (-acc0) sh (-mm "i32" (-f1-plus r 261)))
+        a1 (-f1-b (-f1-vd-push a0 rq rqi rqb (-f1-plus r 337)) nd0 (-f1-vd-ok rq rqi rqb mb rqi))
+        a2 (-f1-vd-step a1 k nd0 sh i mb 30)
+        a3 (-f1-vd-step a2 k (-f1-t "vnd30" k) sh i mb 25)
+        a4 (-f1-vd-step a3 k (-f1-t "vnd25" k) sh i mb 20)
+        a5 (-f1-vd-step a4 k (-f1-t "vnd20" k) sh i mb 15)
+        a6 (-f1-vd-step a5 k (-f1-t "vnd15" k) sh i mb 10)
+        a7 (-f1-vd-step a6 k (-f1-t "vnd10" k) sh i mb 5)]
     (-list4 (-sym "if") (-list3 (-sym ">=") i t0)
-            (-f1-vd-slot k (-f1-plus r 273) mb)
-            (-list3 (-sym "let") (-vec2 sh (-mm "i32" (-f1-plus r 261)))
-                    (-list3 (-sym "let") (-vec2 nd (-f1-vd-slot k (-f1-plus r 337) mb))
-                            (-f1-vd-step k nd sh i mb 30 (-f1-vd-step k nd sh i mb 25 (-f1-vd-step k nd sh i mb 20
-                              (-f1-vd-step k nd sh i mb 15 (-f1-vd-step k nd sh i mb 10 (-f1-vd-step k nd sh i mb 5 nd)))))))))))
+            (-list3 (-sym "let") (-make-vector (-f1-vd-push (-acc0) tq tqi tqb (-f1-plus r 273))) (-f1-vd-ok tq tqi tqb mb tqi))
+            (-list3 (-sym "let") (-make-vector a7) (-f1-t "vnd5" k)))))
 ;; v with the three leaf symbols appended
 (defn- -f1-vd-app [v lf ls le]
   (let [n (vs.form-runtime/formCount v)]
@@ -3829,8 +3856,9 @@
         r (-f1-t "vr" k) t0 (-f1-t "vt0" k) mb (-f1-t "vmb" k) lf (-f1-t "vlf" k) ls (-f1-t "vls" k) le (-f1-t "vle" k)
         sl (-f1-t "vsl" k) e (-f1-t "ve" k) b (-f1-t "vb" k) ra (-f1-t "vra" k)
         cx (if door? (-f1-vd-cx cx0 lf ls le) cx0)
-        fresh (-list3 (-sym "or") (-list3 (-sym "<") i le) (-f1-eqf r 0))
-        elem-ok (-f1-and2 (-list3 (-sym ">") lf 0) (-f1-and2 (-list3 (-sym ">=") e 65536) (-f1-and2 (-list3 (-sym "<=") e (-list3 (-sym "-") mb 32)) (-f1-and2 (-list3 (-sym "<=") (-mm "load-i32" 176) 1) (-f1-and2 (-f1-eqf (-mm "i32" b) 1346455365) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus b 4)) (-mm "i64" sl)) (-f1-and2 (-f1-eqf (-mm "i64" (-f1-plus b 12)) (-mm "i64" (-f1-plus sl 8))) (-f1-and2 (-list2 (-sym "not") (-f1-and2 (-f1-eqf 0 (-mm "i64" sl)) (-f1-eqf 0 (-mm "i64" (-f1-plus sl 8))))) (-f1-eqf (-mm "i32" e) -791621423)))))))))
+        fr (-f1-t "vfr" k) ok (-f1-t "vok" k)
+        ;; the leaf in hand still holds index i, or there is no kernel vector: a long, read by three bindings
+        fresh (-f1-eqf fr 1)
         body-long (if deopt?
                     ;; C9's step: the sum kept inside ±2^62 (an INT32 element cannot carry an i64 add past it), else the deopt
                     (let [a (-f1-t "a" k)]
@@ -3849,18 +3877,28 @@
                                  (-list3 (-sym "let") (-vec2 x (-list2 (-sym "long") x0))
                                          (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
                                  (-f1-arm2-loop cx s n i acc x (-f1-lb-self cx i acc)))))
-        door (-list3 (-sym "let") (-vec2 lf (-list4 (-sym "if") fresh lf (-f1-vd-leaf k r i t0 mb)))
-                     (-list3 (-sym "let") (-vec2 ls (-list4 (-sym "if") fresh ls (-list4 (-sym "if") (-list3 (-sym ">=") i t0) t0 (-list3 (-sym "bit-and") i -32))))
-                             (-list3 (-sym "let") (-vec2 le (-list4 (-sym "if") fresh le (-list4 (-sym "if") (-list3 (-sym ">=") i t0) n
-                                                                                              (-list3 (-sym "min") (-f1-plus (-list3 (-sym "bit-and") i -32) 32) t0))))
-                                     (-list3 (-sym "let") (-vec2 sl (-f1-plus lf (-f1-plus 265 (-list3 (-sym "*") 64 (-list3 (-sym "-") i ls)))))
-                                             (-list3 (-sym "let") (-vec2 e (-list4 (-sym "if") (-list3 (-sym ">") lf 0) (-mm "i32" (-f1-plus sl 16)) 0))
-                                                     (-list3 (-sym "let") (-vec2 b (-f1-plus 65536 (-list3 (-sym "bit-and") (-list3 (-sym "-") e 65536) -1048576)))
-                                                             (-list4 (-sym "if") elem-ok body-long body-nth)))))))
+        door (-list3 (-sym "let")
+                     (-make-vector
+                       (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-acc0)
+                         fr (-list4 (-sym "if") (-list3 (-sym "<") i le) 1 (-list4 (-sym "if") (-f1-eqf r 0) 1 0)))
+                         lf (-list4 (-sym "if") fresh lf (-f1-vd-leaf k r i t0 mb)))
+                         ls (-list4 (-sym "if") fresh ls (-list4 (-sym "if") (-list3 (-sym ">=") i t0) t0 (-list3 (-sym "bit-and") i -32))))
+                         le (-list4 (-sym "if") fresh le (-list4 (-sym "if") (-list3 (-sym ">=") i t0) n
+                                                                  (-list3 (-sym "min") (-f1-plus (-list3 (-sym "bit-and") i -32) 32) t0))))
+                         sl (-f1-plus lf (-f1-plus 265 (-list3 (-sym "*") 64 (-list3 (-sym "-") i ls)))))
+                         e (-list4 (-sym "if") (-list3 (-sym ">") lf 0) (-mm "i32" (-f1-plus sl 16)) 0))
+                         b (-f1-vd-base e))
+                         ;; the element's slot in the local case and its block an INT32 box: 1, else 0
+                         ok (-list4 (-sym "if") (-list3 (-sym ">") lf 0)
+                                    (-f1-vd-ok sl e b mb (-list4 (-sym "if") (-f1-eqf (-mm "i32" e) -791621423) 1 0))
+                                    0)))
+                     (-list4 (-sym "if") (-f1-eqf ok 1) body-long body-nth))
         ;; the root, once a loop: the vector's own block when it is a kernel T_VEC, else 0; its tail start; the memory bound
         root (-list3 (-sym "let") (-vec2 ra (-list2 (-sym "long") (-list2 (vs.reader-host/sym "rt-addr" "vs.core") s)))
-                     (-list4 (-sym "if") (-f1-and2 (-list3 (-sym ">") ra 65535) (-f1-and2 (-f1-eqf (-mm "i32" ra) 1431655765) (-f1-and2 (-f1-eqf (-mm "i32" (-f1-plus ra 4)) 1431655765) (-f1-eqf (-mm "u8" (-f1-plus ra 256)) 18))))
-                             ra 0))]
+                     (-f1-if0 (-list3 (-sym ">") ra 65535)
+                              (-f1-if0 (-f1-eqf (-mm "i32" ra) 1431655765)
+                                       (-f1-if0 (-f1-eqf (-mm "i32" (-f1-plus ra 4)) 1431655765)
+                                                (-f1-if0 (-f1-eqf (-mm "u8" (-f1-plus ra 256)) 18) ra)))))]
     (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") s))
             (if door?
               (-list3 (-sym "let") (-vec2 r root)

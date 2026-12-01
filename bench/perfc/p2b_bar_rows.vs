@@ -1,7 +1,7 @@
 ;; p2b_bar_rows — wave-8 P2b / U5(a), THE VECTOR DOOR's two bars: `(reduce + 0 v)` and `(reduce + 0 (map inc v))`, v a
 ;; parameter holding a persistent vector of 1,000 longs, and the same two with v built by a let in the defn. ns an element
 ;; (100 calls a timed run, 5 runs, median and min) and allocations an element (one call, the allocation tracker).
-;;   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2b_bar_rows.vs
+;;   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2b_bar_rows.vs
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 (defn allocs [g]
   (vs.core/start-alloc-tracking)
