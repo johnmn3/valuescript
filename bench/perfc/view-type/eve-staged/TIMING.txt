@@ -1,0 +1,48 @@
+eve-deftype's VIEW — first timing on the JVM — perf-C, 2026-12-01 10:33 AM ET
+box: 4 cores · base eve 6f52953 against local perfc/view-type 069077f · one thread · three processes a side, interleaved · median of 7 timings a row, 200,000 units
+command (in each tree): clojure -Sdeps '{:aliases {:sm {:jvm-opts ["--add-opens" "java.base/java.lang=ALL-UNNAMED" "--enable-native-access=ALL-UNNAMED" "-Xmx4g"]}}}' -M:sm -i view_bench.clj
+
+READ OF IT:
+  construct outside a swap: 16,399-16,980 ns and about 30,300 bytes each (the flat kind packs a chunk) -> 487-540 ns and 1,008 bytes (the view). About 33x. It is NOT allocation-free on the JVM: 1,008 bytes of host objects a construction (an array-map of the fields, the source, the instance).
+  field read of a value constructed outside a swap: 1.4-1.7 -> 1.3-1.7 ns. The same.
+  field read of a value read out of an atom: 1.4-1.9 ns on the base in all three processes; with the view 1.3 ns in one process and 12.9 / 13.4 in the other two (the two-field method 5.4-5.8 -> 6.8 / 32.7 / 35.8). NO WIN SHOWN AND A POSSIBLE SLOWDOWN; cause not determined (both kinds read a field cached at construction, so the classes should cost the same — not checked). Three processes do not settle a two-way split.
+  not measured: a field the kind reads LIVE through its source (the one-field-in-place change) — the bench's fields are all cached ones.
+
+eve, JVM, one thread · 10:29 AM ET · load 0.92 1.47 2.20
+-- base 6f52953 · process 1
+   CLASSES deref Widget__Flat constructed Widget__Flat
+   ROW field read of a value read out of an atom (nn w) ns 1.9 bytes 0.0
+   ROW two-field method of the same (total w) ns 5.6 bytes 24.0
+   ROW field read of a value constructed outside a swap (nn c) ns 1.6 bytes 0.0
+   ROW construct outside a swap (->Gadget i "g") ns 16617.4 bytes 30368.7
+-- with the view 069077f · process 1
+   CLASSES deref Widget__View constructed Widget__View
+   ROW field read of a value read out of an atom (nn w) ns 12.9 bytes 0.0
+   ROW two-field method of the same (total w) ns 32.7 bytes 24.0
+   ROW field read of a value constructed outside a swap (nn c) ns 1.3 bytes 0.0
+   ROW construct outside a swap (->Gadget i "g") ns 540.3 bytes 1008.0
+-- base 6f52953 · process 2
+   CLASSES deref Widget__Flat constructed Widget__Flat
+   ROW field read of a value read out of an atom (nn w) ns 1.6 bytes 0.0
+   ROW two-field method of the same (total w) ns 5.4 bytes 24.0
+   ROW field read of a value constructed outside a swap (nn c) ns 1.7 bytes 0.0
+   ROW construct outside a swap (->Gadget i "g") ns 16399.4 bytes 30224.7
+-- with the view 069077f · process 2
+   CLASSES deref Widget__View constructed Widget__View
+   ROW field read of a value read out of an atom (nn w) ns 1.3 bytes 0.0
+   ROW two-field method of the same (total w) ns 6.8 bytes 24.0
+   ROW field read of a value constructed outside a swap (nn c) ns 1.7 bytes 0.0
+   ROW construct outside a swap (->Gadget i "g") ns 493.8 bytes 1008.0
+-- base 6f52953 · process 3
+   CLASSES deref Widget__Flat constructed Widget__Flat
+   ROW field read of a value read out of an atom (nn w) ns 1.4 bytes 0.0
+   ROW two-field method of the same (total w) ns 5.8 bytes 24.0
+   ROW field read of a value constructed outside a swap (nn c) ns 1.4 bytes 0.0
+   ROW construct outside a swap (->Gadget i "g") ns 16980.3 bytes 30272.7
+-- with the view 069077f · process 3
+   CLASSES deref Widget__View constructed Widget__View
+   ROW field read of a value read out of an atom (nn w) ns 13.4 bytes 0.0
+   ROW two-field method of the same (total w) ns 35.8 bytes 24.0
+   ROW field read of a value constructed outside a swap (nn c) ns 1.3 bytes 0.0
+   ROW construct outside a swap (->Gadget i "g") ns 486.8 bytes 1008.0
+load at end 1.49 1.48 2.09
