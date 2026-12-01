@@ -4,6 +4,7 @@
  * hosts that cannot compile or instantiate wasm at run time (the Cloudflare model) and VS's own vs-aot.
  *
  *   ejt-link <program.wasm> <out.wasm> [--no-inline] [--no-intrinsics] <N>=<func_N.wasm>[@<E>]...   (@E: a negative control, func_E's unit as func_N)
+ *   ejt-link --imports <module.wasm>     (the import set, a line each)
  *
  * Each slice unit (MethodSlice's output for endive's generated func_N) is a module that imports env.memory (the
  * program's memory), env.global_get/global_set (the raw-long global cells endive reads), env.interrupt,
@@ -598,7 +599,13 @@ static int inline_pass(void) {
 static void section_out(buf *o, uint8_t id, buf *payload) { put1(o, id); putu(o, payload->n); put(o, payload->p, payload->n); }
 
 int main(int argc, char **argv) {
-  if (argc < 3) { fprintf(stderr, "usage: ejt-link <program.wasm> <out.wasm> <N>=<func_N.wasm>...\n"); return 2; }
+  if (argc == 3 && !strcmp(argv[1], "--imports")) { /* the import set, a line each: module.name kind (a test asserts the link keeps it) */
+    size_t n; uint8_t *m = slurp(argv[2], &n); module x;
+    if (!m || parse(&x, m, n, 0)) { fprintf(stderr, "ejt-link: cannot read %s\n", argv[2]); return 66; }
+    for (uint32_t i = 0; i < x.nimps; i++) printf("%s.%s %u\n", x.imps[i].mod, x.imps[i].name, x.imps[i].kind);
+    return 0;
+  }
+  if (argc < 3) { fprintf(stderr, "usage: ejt-link <program.wasm> <out.wasm> <N>=<func_N.wasm>... | ejt-link --imports <module.wasm>\n"); return 2; }
   size_t n; uint8_t *prog = slurp(argv[1], &n); if (!prog) { fprintf(stderr, "ejt-link: cannot read %s\n", argv[1]); return 66; }
   if (parse(&P, prog, n, 0)) { fprintf(stderr, "ejt-link: %s: %s\n", argv[1], fail_why); return 65; }
   if (P.nbodies != P.nfuncs) { fprintf(stderr, "ejt-link: function/code count mismatch\n"); return 65; }

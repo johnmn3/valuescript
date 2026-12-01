@@ -19,8 +19,10 @@
      heap-cap-clean-oom    units that need more than 8 MiB exit 134 with TeaVM's own out-of-memory message, never an
                            out-of-bounds trap.
      link-fib, link-mini   ejt-link (built here from link/ejt-link.c) links the in-wasm units into the program; the
-                           runner loads it (validation) and it prints 196418 / :mini.core/ok, under a 128 MiB cap;
-                           the same with --no-inline --no-intrinsics.
+                           import set is the program's (ejt-link --imports); wasmtime loads it (validation) and it
+                           prints 196418 / :mini.core/ok under a 128 MiB cap, and so does vs-aot (its first run of a
+                           module builds the native object, about 150 s); the same link with --no-inline
+                           --no-intrinsics, on wasmtime.
      cache-key-memo        ejt-slice through a fresh cache: a miss, then a hit at the same entry, its bytes the JVM's;
                            a byte copy of the slice at another path hits; a copy with a custom section appended misses
                            with a new key and the same output; the stat memo holds the slice's sha.
@@ -144,18 +146,27 @@
                      (map (fn [u] (str (:n u) "=" (wdir "w-" prog "-" (:n u) ".wasm"))) us))]
     (run argv)))
 
+(defn- imports-of [m] (let [r (run [(wdir "ejt-link") "--imports" m])] (when (= 0 (:exit r)) (:out r))))
+
 (defn- link-check [prog want]
-  (let [cc (if (s/exists? (wdir "ejt-link")) {:exit 0}
-               (run [(:cc in) "-O2" "-o" (wdir "ejt-link") (str (:ejt in) "/link/ejt-link.c")]))
-        rows (mapv (fn [[tag flags]]
+  (let [cc (run [(:cc in) "-O2" "-o" (wdir "ejt-link") (str (:ejt in) "/link/ejt-link.c")])
+        orig-imports (imports-of (get (:program in) prog))
+        rows (mapv (fn [[tag flags on-aot]]
                      (let [out (wdir prog "." tag ".wasm") l (link! prog out flags)
                            summary (last (filter #(s/starts? % "ejt-link: ") (s/text-lines (or (:out l) ""))))
+                           same-imports (and orig-imports (= orig-imports (imports-of out)))
                            t0 (now-ms) r (run (concat [(:wasmtime in) "run"] wasm-prog [out])) t1 (now-ms)
                            got (str/trim (or (:out r) ""))
-                           ok (and (= 0 (:exit l)) (str/includes? (or summary "") " 0 refused") (= 0 (:exit r)) (= got want))]
-                       {:ok (boolean ok) :line (str "  " tag ": link rc " (:exit l) " · " summary " · run rc " (:exit r)
-                                                    " · printed " (pr-str got) " · " (- t1 t0) " ms")}))
-                   [["linked" []] ["plain" ["--no-inline" "--no-intrinsics"]]])]
+                           ;; vs-aot: its first run of a module builds the native object (about 150 s), later runs load it
+                           ra (when on-aot (run [(:aot in) "--dir" "/::/" out]))
+                           got-aot (when ra (last (remove str/blank? (s/text-lines (or (:out ra) "")))))
+                           ok (and (= 0 (:exit l)) (str/includes? (or summary "") " 0 refused") same-imports
+                                   (= 0 (:exit r)) (= got want) (or (not on-aot) (and (= 0 (:exit ra)) (= got-aot want))))]
+                       {:ok (boolean ok)
+                        :line (str "  " tag ": link rc " (:exit l) " · " summary " · imports " (if same-imports "unchanged" "CHANGED")
+                                   " · wasmtime rc " (:exit r) " printed " (pr-str got) " " (- t1 t0) " ms"
+                                   (when ra (str " · vs-aot rc " (:exit ra) " printed " (pr-str got-aot))))}))
+                   [["linked" [] true] ["plain" ["--no-inline" "--no-intrinsics"] false]])]
     {:ok (and (= 0 (:exit cc)) (every? :ok rows))
      :lines (concat (when-not (= 0 (:exit cc)) [(str "  cc failed: " (:err cc))]) (map :line rows))}))
 
