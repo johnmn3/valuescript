@@ -515,12 +515,12 @@ static int eval_fast(const char *front, int argc, char **argv) {
   snprintf(tcb, sizeof tcb, "%s.tcb.json", tw);
 #ifdef _WIN32
   if (emb) host_path(emb);   /* the front wrote the guest's /C:/… */
-  int ok = paths && stats && emb && *emb && emb[1] == ':' && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
-           exists(tcb) && access(emb, X_OK) == 0;
+  int abs_emb = emb && *emb && emb[1] == ':';
 #else
-  int ok = paths && stats && emb && *emb == '/' && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
-           exists(tcb) && access(emb, X_OK) == 0;
+  int abs_emb = emb && *emb == '/';
 #endif
+  int ok = paths && stats && abs_emb && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
+           exists(tcb) && access(emb, X_OK) == 0;
   free(envt);
   free(paths);
   free(stats);
@@ -579,6 +579,9 @@ static int eval_fast(const char *front, int argc, char **argv) {
 }
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
+#endif
   const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
   char cache[PATH_MAX], dir[PATH_MAX * 2 + 32], cur[PATH_MAX * 2 + 64], man[PATH_MAX * 2 + 64], lock[PATH_MAX * 2 + 64],
        entry[PATH_MAX + 32], seed[PATH_MAX + 32];

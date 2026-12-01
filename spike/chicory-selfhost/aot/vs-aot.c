@@ -1072,6 +1072,9 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
 }
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
+#endif
   char selfdir[4096], loader[4200], obj[4600], tid[65];
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);

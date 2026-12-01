@@ -22,3 +22,8 @@ PROGRESS LOG (one line a run: run, commit, the failing step, the fix pushed afte
             RELEASE 3 collation). Warm runs not reached, so no <= 50 ms timing yet.
             Found while collating (fixed da54b0e5e1): vs.c manifest_write's refusal block sat after an #endif on one line, so
             on Windows the manifest was written only on failure — this run carried that bug too.
+            Root cause of run 46570275533's temp file (found 11:45 PM): TMPDIR is unset on a Windows runner, and every tool here
+            falls back to "/tmp" (vs-bridge.h tmpfd "/tmp/vs-load.XXXXXX", the front's b/tmpdir), which on Windows is
+            \tmp on the current drive — absent. Fix: vs, vs-aot and vs-load set TMPDIR to GetTempPath when it is unset
+            (win32 vs_default_tmpdir); the guest sees it as /C:/… (vs_guest_env).
+next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)

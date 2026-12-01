@@ -1090,3 +1090,14 @@ void vs_host_paths(char *s) {
     if (at && c[0] == '/' && drive_at(c + 1)) memmove(c, c + 1, strlen(c));
   }
 }
+void vs_default_tmpdir(void) {
+  char t[MAX_PATH + 1];
+  DWORD n;
+  const char *v = getenv("TMPDIR");
+  if (v && *v) return;
+  n = GetTempPathA(sizeof t, t);
+  if (n == 0 || n >= sizeof t) return;
+  while (n > 3 && (t[n - 1] == '\\' || t[n - 1] == '/')) t[--n] = 0;
+  slashes(t);
+  vs_setenv("TMPDIR", t, 1);
+}
