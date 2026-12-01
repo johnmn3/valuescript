@@ -174,3 +174,11 @@ jolt
 == 11:46 AM ET — Basilisp's and jank's tests
   Basilisp, bb test:lpy eve.view-kind-test eve.domain-open-test eve.thread-test: unmodified eve 14 tests, 154 passes, 2 errors (the three-kinds file cannot load there — it names the view's protocol — and eve.domain-open-test does not load on this box: os/environ.get, on both trees). With the view (reads included): 19 tests, 180 passes, 0 failures, 1 error — the same domain-open-test load error. The three-kinds test's 26 assertions all pass on Basilisp; eve.thread-test is unchanged.
   jank, bb test:jank eve.view-kind-test: 26 assertions, 23 pass, 3 fail — (1) a view nested in a stored map read as the view inside a swap: jank has its own codec, which did not own a nested view (fixed in eve 341e56f; re-run in flight); (2, 3) jank's own = does not reach an eve type (as on Glojure): the test no longer asks it of jank.
+  jank, re-run with its codec's store door: 5 tests, 24 assertions, 0 failures, 0 errors (11:50 AM ET).
+
+== WHERE THE VIEW STANDS BY TARGET (11:50 AM ET), eve 341e56f over 6f52953
+  proven by the portable three-kinds test (constructor outside a swap answers the view; a stored view is the persistent kind inside a swap, root and nested; a read outside a swap answers the view; the packer writes it flat): JVM · babashka · jolt · ClojureScript under Node · nbb · Glojure · Basilisp · jank.
+  timed, base -> view: JVM, babashka, jolt, ClojureScript (three processes a side); Glojure (two); Basilisp, jank (one). Not timed: nbb.
+  written and NOT run: CLR (no dotnet here), ValueScript's adapter (eve's own VS runner does not run eve/deftype tests yet).
+  no view there: hosts with no flat sister today (let-go, squint, Dart, BEAM) — unchanged.
+  NOT DONE in eve: collections read out of an atom (map / vector views) still pack a subtree to flat for consuming operations; the store itself (store-and-read is the slowest row on every host; about two seconds a store on jank on both sides); the whole-suite gate on this box (JVM heap; Basilisp's 56-minute battery not run).
