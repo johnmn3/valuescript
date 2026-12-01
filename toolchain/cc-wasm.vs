@@ -6,8 +6,9 @@
    linker alone). The module runs on VS's runtime: the native object of the module when vs-aot has built it
    (`vs-aot --built`), else wasmtime (the fallback), with the host's / and the working directory preopened.
 
-   A compile (-c, -S, -E, -M…) is one clang run (cc1 runs inside it). A link — clang cannot spawn a linker inside
-   WASI — is two: `clang -### -fuse-ld=lld …` prints the linker's command line, then this driver runs that linker
+   A compile (-c, -S, -E, -M…) is one clang run (cc1 runs inside it). A link — clang can neither spawn a linker nor
+   make a temporary inside WASI — compiles each source it was given to an object beside the output, then
+   `clang -### -fuse-ld=lld …` on the objects prints the linker's command line, and this driver runs that linker
    (the multicall module's ld.lld / lld-link / ld64.lld) on it.
 
    Defaults (each only when the caller did not say): --target=x86_64-unknown-linux-gnu; -resource-dir <the module's
@@ -41,7 +42,8 @@
         aot (env "VS_AOT" "vs-aot")
         native? (and (not= eng "wasmtime")
                      (or (= eng "native")
-                         (= 0 (:exit (h/proc-run [aot "--built" module] {:out :null :err :null})))))]
+                         (try (= 0 (:exit (h/proc-run [aot "--built" module] {:out :null :err :null})))
+                              (catch Exception _ false))))]
     (if native?
       (vec (concat [aot "--dir" "/::/" "--dir" ".::." "--inherit-env" module tool] args))
       (vec (concat [(env "WASMTIME" "wasmtime") "run" "-C" "cache=y" "-W" "max-wasm-stack=8388608"
@@ -101,22 +103,64 @@
           (str/includes? b "wasm-ld") "wasm-ld"
           :else "ld.lld")))
 
-(defn- link
-  "a link through lld: clang -### for the command lines, every one run here (a cc1 line too, for a .c given to a link)"
+(def ^:private source-exts [".c" ".cc" ".cpp" ".cxx" ".s" ".S" ".m"])
+
+(defn- source? [a] (and (not (str/starts-with? a "-")) (some #(str/ends-with? a %) source-exts)))
+
+(defn- split-sources
+  "[sources other-args output]: the args' source files, the rest with -o and its operand taken out, the -o path"
+  [args]
+  (loop [as args srcs [] flags [] out nil]
+    (if (empty? as)
+      [srcs flags out]
+      (let [a (first as)]
+        (cond (= a "-o") (recur (drop 2 as) srcs flags (second as))
+              (and (str/starts-with? a "-o") (> (count a) 2)) (recur (next as) srcs flags (subs a 2))
+              (source? a) (recur (next as) (conj srcs a) flags out)
+              :else (recur (next as) srcs (conj flags a) out))))))
+
+(defn- link-lines
+  "clang -### for a link of objects only (no source, so the driver makes no temporary): its command lines"
   [tool args]
-  (let [r (run-tool tool (vec (concat ["-###" "-fuse-ld=lld"] args)) {:err :capture :out :capture})
-        lines (->> (str/split-lines (str (:err r)))
-                   (filter #(str/starts-with? (str/trim %) "\""))
-                   (map #(unquote-line (str/trim %))))]
+  (let [r (run-tool tool (vec (concat ["-###" "-fuse-ld=lld"] args)) {:err :capture :out :capture})]
     (if (not= 0 (:exit r))
       (do (binding [*out* *err*] (print (:err r))) (:exit r))
-      (loop [ls lines]
-        (if (empty? ls)
-          0
-          (let [[exe & as] (first ls)
-                t (if (some #{"-cc1" "-cc1as"} as) "clang" (linker-tool exe))
-                e (:exit (run-tool t (vec as) {}))]
-            (if (= 0 e) (recur (rest ls)) e)))))))
+      (->> (str/split-lines (str (:err r)))
+           (filter #(str/starts-with? (str/trim %) "\""))
+           (map #(unquote-line (str/trim %)))
+           vec))))
+
+(defn- link
+  "a link through lld. Clang cannot spawn inside WASI and cannot make a temporary there, so: each source given to the
+   link is compiled here to <output>.cc-wasm.<i>.o (removed after), clang -### prints the link's command line for the
+   objects, and this driver runs that linker (the multicall module's ld.lld / lld-link / ld64.lld) itself"
+  [tool args]
+  (let [[srcs flags out] (split-sources args)
+        out (or out "a.out")
+        base (if (str/starts-with? out "/") out (str (env "PWD" ".") "/" out))
+        objs (vec (map-indexed (fn [i _] (str base ".cc-wasm." i ".o")) srcs))
+        cleanup (fn [] (doseq [o objs] (wasi/path-unlink-file o)))
+        ce (loop [i 0]
+             (if (>= i (count srcs))
+               0
+               (let [e (:exit (run-tool tool (vec (concat flags ["-Wno-unused-command-line-argument" "-c" (nth srcs i)
+                                                                 "-o" (nth objs i)]))
+                                        {}))]
+                 (if (= 0 e) (recur (inc i)) e))))]
+    (if (not= 0 ce)
+      (do (cleanup) ce)
+      (let [lines (link-lines tool (vec (concat flags objs ["-o" out])))
+            e (if (number? lines)
+                lines
+                (loop [ls lines]
+                  (if (empty? ls)
+                    0
+                    (let [[exe & as] (first ls)
+                          t (if (some #{"-cc1" "-cc1as"} as) "clang" (linker-tool exe))
+                          e (:exit (run-tool t (vec as) {}))]
+                      (if (= 0 e) (recur (rest ls)) e)))))]
+        (cleanup)
+        e))))
 
 (defn run
   "cc-wasm <tool> [args...] -> exit code"
