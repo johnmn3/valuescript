@@ -649,3 +649,7 @@ Gaps:
 - Cold with the cache on is still slower than with it off (1765 vs 1587 ms), because of the store and key hashing.
 - Part of the compile win moves into run-ms, which is why the compile+run column is shown.
 - Parallel emission gives nothing on a 1-CPU machine.
+
+**Default OFF again (Nov 30, 2026, ~8:05 PM ET).** The coordinator ruled that the cache stays off by default until a cold
+compile with it on is within 5% of one with it off at n=9. With fncache.5 the gap is 1765 vs 1587 ms (+11%).
+`-Dvs.endive.fncache=on` (or a directory) still turns it on.
