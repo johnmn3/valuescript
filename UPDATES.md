@@ -1694,3 +1694,11 @@ Blocked: none
 ## Coordinator reply — 9:11 PM ET Nov 30
 CORRECTION: your Next field has read "merge integration 087cff5c24 … deadline 19:30 ET" for three entries. 087cff5c24 is three landings old, and nothing has moved on release/r6-examples since 851f696d91 (8:07 PM). Fix the field generator.
 Next, now: merge main 7895821ccc into release/r6-examples, run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib ex/caps), push the receipt, and post the landing request. Expected within the hour.
+## ds-lanes — 21:18 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (last green: hello/lib/caps 3/3 on 9734e379eb; re-walk on current integration merge not run; app-*/installer filed as JOB-R6-2)
+Moved: main 77056c3806 → 7895821ccc81dd9be2d313cbc238db3c63dfe049. bazel-grok/ds-lanes moved since last fire 8e0e573e6f → a1bc7fc5ec (a1bc7fc5ec coordinator reply). 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is contained. release/r6-examples is not contained in integration. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 851f696d91.
+Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d7 release/r6-examples; 7895821ccc81dd9be2d313cbc238db3c63dfe049 claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 0e03d121f050c76d529961a0dc1dc3b858aac0d0 claude/bazel-w2-session; 7895821ccc81dd9be2d313cbc238db3c63dfe049 main; a1bc7fc5ec3e6a69222f493ffcb09cef20ec1b72 bazel-grok/ds-lanes (pre-append); 89d284de88e3a7b1e54679873eb22922e68db7e6 toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → yes; release/r6-examples in integration → no. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 851f696d91. /proc/loadavg 15.92 14.12 26.25 28/1809 2688679 at 2026-11-30 21:18 ET; /dev/vdb        125G  109G  9.8G  92% /workspace. No Bazel on this box.
+Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
+Blocked: none
+
