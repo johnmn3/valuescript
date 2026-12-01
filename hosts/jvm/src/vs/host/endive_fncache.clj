@@ -6,9 +6,12 @@
    pointer per group position to the last record compiled there, a layout bundle (the classes without function bodies)
    and a manifest per module digest, so one directory serves every program and every edit.
 
-   Writes, and the work endive defers to after a compile (keys, records), run on one background thread; a JVM
-   shutdown hook (and flush!) waits for them. The directory is kept under -Dvs.endive.fncache.max-mb (default 64):
-   when over, the least recently used entries go until it is under 80% of that.
+   Writes, and the work endive defers to after a compile (keys, records), run on one background thread, and so do the
+   pruning and the LRU touches. None of it starts during the compile: it is held until the host calls compiled! and
+   then runs beside the program (-Dvs.endive.fncache.store=compiled, the default). -Dvs.endive.fncache.store=exit holds
+   it until the program is done, then lets the store use every core; =now starts each piece as soon as it is queued.
+   flush! releases whatever is held and waits; so does the JVM's shutdown hook. The directory is kept
+   under -Dvs.endive.fncache.max-mb (default 64): when over, the least recently used entries go until it is under 80% of that.
 
    Off by default (default-on?). -Dvs.endive.fncache=on uses ~/.cache/vs-hosts/endive-fn, -Dvs.endive.fncache=<dir> that
    directory, -Dvs.endive.fncache=off turns it off."
@@ -79,9 +82,28 @@
   (.shutdown ex)
   (.awaitTermination ex 5 TimeUnit/MINUTES))
 
+(defn- store-mode
+  "when the work held after a compile starts: :compiled (default; once the host says the compile is done, beside the
+   program), :now (as soon as it is queued) or :exit (once the program is done)"
+  []
+  (case (System/getProperty "vs.endive.fncache.store") "now" :now "exit" :exit :compiled))
+
+(defn- release!
+  "queues the held work on the writer; from then on new work goes straight to it (a deferred store's own puts too)"
+  [held hold? ^ExecutorService ex]
+  (reset! hold? false)
+  (doseq [^Runnable t (first (swap-vals! held (constantly [])))] (.execute ex t)))
+
+(defn compiled!
+  "the host's compile is done: in the default store mode, the work held so far starts (beside the program)"
+  [{:keys [^ThreadPoolExecutor executor held hold? mode]}]
+  (when (= mode :compiled) (release! held hold? executor)))
+
 (defn flush!
-  "waits for every write and deferred task a dir-cache queued so far (and the writes those queued)"
-  [{:keys [^ThreadPoolExecutor executor]}]
+  "releases the work a dir-cache holds and waits for every write and deferred task it queued so far (and the writes
+   those queued)"
+  [{:keys [^ThreadPoolExecutor executor held hold?]}]
+  (release! held hold? executor)
   (loop []
     (let [before (.getCompletedTaskCount executor)]
       (.get (.submit executor ^Runnable (fn [])))
@@ -93,6 +115,10 @@
 
 (defn- new-dir-cache [root]
   (let [stats (atom {:hits 0 :misses 0 :puts 0})
+        held (atom [])
+        mode (store-mode)
+        alone (= mode :exit)
+        hold? (atom (not= mode :now))
         ex (ThreadPoolExecutor. 1 1 0 TimeUnit/MILLISECONDS (LinkedBlockingQueue.)
                                 (reify ThreadFactory
                                   (newThread [_ r] (doto (Thread. ^Runnable r "vs-endive-fncache-writer") (.setDaemon true)))))
@@ -101,18 +127,20 @@
                   (let [p (path root key)]
                     (if-let [b (try (Files/readAllBytes p) (catch java.io.IOException _ nil))]
                       (do (swap! stats update :hits inc)
-                          (.execute ex (logged #(Files/setLastModifiedTime p (FileTime/fromMillis (System/currentTimeMillis)))))
+                          (let [t (logged #(Files/setLastModifiedTime p (FileTime/fromMillis (System/currentTimeMillis))))] (if @hold? (swap! held conj t) (.execute ex t)))
                           (inflate b))
                       (do (swap! stats update :misses inc) nil))))
                 (put [_ key entry]
                   (let [p (path root key)]
                     (swap! stats update :puts inc)
-                    (.execute ex (logged #(write! p entry)))))
+                    (let [t (logged #(write! p entry))] (if @hold? (swap! held conj t) (.execute ex t)))))
                 (defer [_ task]
-                  (.execute ex (logged #(.run ^Runnable task)))))]
-    (.execute ex (logged #(prune! root (max-bytes))))
-    (.addShutdownHook (Runtime/getRuntime) (Thread. ^Runnable (fn [] (drain! ex))))
-    {:cache cache :stats stats :executor ex}))
+                  (let [t (logged #(.run ^Runnable task))] (if @hold? (swap! held conj t) (.execute ex t))))
+                (deferredRunsAlone [_] alone))]
+    (swap! held conj (logged #(prune! root (max-bytes)))) ; first of the held work: never beside the compile
+    (when-not @hold? (release! held hold? ex))
+    (.addShutdownHook (Runtime/getRuntime) (Thread. ^Runnable (fn [] (release! held hold? ex) (drain! ex))))
+    {:cache cache :stats stats :executor ex :held held :hold? hold? :mode mode}))
 
 (defonce ^:private caches (atom {}))
 

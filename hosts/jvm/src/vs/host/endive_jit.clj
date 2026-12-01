@@ -133,7 +133,9 @@
   [module ^Cache cache]
   (let [f (fnc/dir-cache (fnc/root))
         b (.withCache (MachineFactoryCompiler/builder ^run.endive.wasm.WasmModule module) cache)]
-    (.compile (if f (.withFunctionCache b ^FunctionCache (:cache f)) b))))
+    (let [factory (.compile (if f (.withFunctionCache b ^FunctionCache (:cache f)) b))]
+      (when f (fnc/compiled! f)) ; the cache's store runs from here on, beside the program
+      factory)))
 
 (defn lookup
   "the cached artifact for key k (its action a), or nil on a miss. The manifest must be under k, carry k as its :key

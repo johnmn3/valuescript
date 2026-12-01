@@ -23,7 +23,7 @@
 (def repo "https://github.com/bytecodealliance/endive.git")
 (def tag "1.2.0")
 (def tag-commit "9e7aee0e645c8e5bef3e5cee329f848e0062af07")
-(def version "1.2.0-vs-fncache.5")
+(def version "1.2.0-vs-fncache.6")
 (def series-dir "endive-patch")
 (def default-jar (str series-dir "/compiler-" version ".jar"))
 

@@ -50,6 +50,7 @@
         factory (.compile b)
         compile-ms (/ (- (System/nanoTime) t0) 1e6)
         compile-cpu-ms (/ (- (cpu-ns) c0) 1e6)
+        _ (when fnc ((requiring-resolve (quote vs.host.endive-fncache/compiled!)) fnc))
         _ (when-let [f (get o "--save-blob")] (when @saved (Files/write (p f) ^bytes @saved ^"[Ljava.nio.file.OpenOption;" (make-array java.nio.file.OpenOption 0))))
         out (ByteArrayOutputStream.)
         [run-ms exit] (if (flags "--no-run") [nil nil]

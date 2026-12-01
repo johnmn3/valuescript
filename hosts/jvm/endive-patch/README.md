@@ -1,6 +1,6 @@
 # Our endive build: 1.2.0 plus a per-function compile cache
 
-`compiler-1.2.0-vs-fncache.5.jar` is endive's `compiler` module
+`compiler-1.2.0-vs-fncache.6.jar` is endive's `compiler` module
 (github.com/bytecodealliance/endive, tag `1.2.0`, commit
 `9e7aee0e645c8e5bef3e5cee329f848e0062af07`) with the patch series in this directory
 applied. Every other endive module (runtime, wasm, wasi, log) stays 1.2.0 from Maven
@@ -69,13 +69,22 @@ any other runner.
      During a compile, keys are still hashed in parallel, because a lineage edit waits for them.
    - The cache format is unchanged (`FUNCTION_CACHE_VERSION` is still fncache.4).
 
+6. `0006`:
+   - **Cheaper function keys.** A key hashes the same fields as before, written as varints instead of fixed 4- and
+     8-byte ints, with operands read in place (`operands()` copies the array) and one reused SHA-256 per thread. On
+     fib (10,016 functions) the store's key hashing went from about 350 ms to about 210 ms, cold on one thread.
+     The keys change, so `FUNCTION_CACHE_VERSION` is fncache.6 and entries from earlier builds are not read.
+   - **`FunctionCache.deferredRunsAlone()`** (default false). A cache that runs the deferred store once the
+     program is done returns true, and the store then hashes keys in parallel.
+   - With `-Dendive.compile.trace=true`, the store prints its own trace line (`storeKeys`, `storeRecords`).
+
 endive's whole-module `Cache` stays in front: a hit loads its classes and never consults the
 function cache.
 
 The host side is `vs.host.endive-fncache`, a directory cache of deflated entries. It is off by
 default; turn it on with `-Dvs.endive.fncache=on` (`~/.cache/vs-hosts/endive-fn`) or
 `=<dir>`. The cache is pruned to `-Dvs.endive.fncache.max-mb` (64 by default), dropping the
-least recently used entries first. `vs.host.endive-jit/compile-factory` wires it under the
+least recently used entries first. None of its work (store, pruning, LRU touches) starts during the compile: it waits for the host's `compiled!` and then runs beside the program (`-Dvs.endive.fncache.store=compiled`). `=exit` holds it until the program is done, and `=now` starts each piece at once. `vs.host.endive-jit/compile-factory` wires it under the
 whole-module cache for `:endive-jit`, `:endive-point` and `:run-endive`.
 
 ## Rebuild
@@ -85,14 +94,14 @@ build is javac in process over the module's sources, against the Maven Central
 runtime, wasm and asm jars.
 
 ```
-clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order (0001-0005)
-clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.5.jar
+clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order (0001-0006)
+clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.6.jar
 clojure -M:endive-patch check <dir>     # rebuild and compare byte for byte with the committed jar
 ```
 
 The jar is reproducible: sorted entries, fixed timestamps and a fixed manifest.
 `check` passes on a fresh `prepare`. Its sha256 is
-`1379d409e97aa932efe3cfe933b7fb6635d80e80f6c903e070ac8cc985e540f8` (1.2.0-vs-fncache.5).
+`58b915d0722fae8c360600e6dcf91b0a1b82bb1f01397317eee11d58ccbb6508` (1.2.0-vs-fncache.6).
 
 To change the patch:
 
