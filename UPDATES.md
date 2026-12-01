@@ -5448,3 +5448,13 @@ Moved: none — no Bazel lane branch moved since the 22:21 run (git ls-remote, j
 Running: No open Bazel lane remains on this seat's list. Note for the main seat: the shipped-pair relink in lanes/landing-wave7/work7 finished its driver B run — byform-land's own log reads BYFORM-LAND DONE with nine files written, both SYMTAB-VERIFY lines OK, and SPEED-GATE PASS at ratio 1.00 (39.50 s against the previous pair's 39.34 s, tolerance 1.036) — but the driver wrapper recorded byform-land-exit=143 (Terminated) before printing DRIVER-B-DONE, so the land artifacts are present in work7/link/land while the wrapper exit was not clean; not called landed here.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none. Local load1 1.91 at first check (no timing claim made).
+## UPDATE — 2026-11-30 22:41 ET — toby
+Moved: none
+Running: nothing on the open perf items; binary-native row-read landing leg blocked at the apply step, awaiting Johns go-ahead
+Next: CP28 verdict and the landing of the two collates as one CP still awaited from the landing lane; a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: row-read landing leg — patch not applied, no branch/commit/push, landing request not posted (execution-risk notice on the clones git operations)
+## Binary-native
+Moved: none — no new landing since the B2 view probe (21:01 ET update); binary-finish unchanged
+Running: nothing
+Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: row-read landing leg blocked at the apply step as above; bar (ii) stands 6.01x, NOT MET
