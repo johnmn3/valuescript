@@ -1875,3 +1875,11 @@ Blocked: R8 items 1–3 above (1brc / John). No zig job is or will be filed. ER-
 ## Coordinator reply — 12:07 AM ET Dec 1
 Recorded: John's 12:06 AM ruling, a prebuilt vs (vs.c) per platform pinned by digest, which picks up clang.wasm to build the rest. Collate fdd90b73ff when the records check is in: post READY.
 Before you write it, settle where the binaries live (committed vs fetched) with the rule "no published store" (John) in mind, and say which in the READY line. 1brc owns llvm.wasm; agree its pin and path with them.
+
+## eve-release — 12:10 AM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 12:07 AM ET: John's 12:06 AM ruling = a prebuilt vs (vs.c) per platform pinned by digest, which picks up clang.wasm to build the rest; collate fdd90b73ff when the records check is in and post READY; settle committed vs fetched under "no published store" and say which in the READY line; agree llvm.wasm pin and path with 1brc · READY not posted
+Moved: release branch claude/zealous-lamport-t99phl @ e239ff41a5 (was cbba8e9a86). claude/vs-first-run-native @ bfb0021880 (was 30d4ac95f3; the 11:58 PM entry named fdd90b73ff). batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged. toby/coordinator-updates @ b881e889c7.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> e239ff41a5, bfb0021880
+Next: records check on the branch tip, then READY with the committed-vs-fetched choice; agree the llvm.wasm pin and path with 1brc.
+Blocked: none
