@@ -1975,3 +1975,23 @@ Next: a stepwise program of scenario c2327 is running now to name the call that 
   (.unresolved-callees:61, HOST); then the other eleven REPL tests one a run, so the report says which of the thirteen
   the route fix turns green and which stay red for this second reason. Then the seed re-mint and the push.
 Blocked: nothing.
+
+## Perf-C — 2026-12-01 01:29 AM ET
+Lane: back on perf (John, just now: work on the perf). The defcore wall is closed out below; the C9 slice is the unit.
+Gate: 4 threads never slower than 1 on the dispatch rows (today: split x2.86 slower at 256, x1.31 at 1,000; PAR chains
+  slower at every size to 1,048,576 — bench/perfc/runs-2026-12-01/split-cost-shipped-fa6ad04c-table.txt).
+Moved: READY perfc/repl-eve-route 598e3e85d6ef5d1f… — the defcore wall's fix (src/vs/main/build.vs, +25 −6) and the front seed
+  re-minted over it (front.wasm 84c4116ce37e8534, manifest bad=0). auto_par_fuse_test as written: WALLED -> PASS (3 passed,
+  0 failed) on the native front, pair fa6ad04c. Main's tip 9315f85707f6 is its base. The leg is frozen and keeps the wall.
+Evidence: commit messages of 678db305cf75 and 598e3e85d6ef (commands, before/after rows).
+NOT MINE, named for its owner: up1_ns_reflection_test (and any ^:vs/repl test that runs a :use at run time) trips at run,
+  RUN-TRIP vs.core/eve-vector-raw — the open defect of specs/fold-fix/cohost-parfuse/LOG.md "Nov 23, 8:55–9:05 PM ET".
+  The call: core.vs:12953 prog-h-use!, whose inner `keep?` closes over five values (os on xs xn in-text?); a wide closure
+  environment goes through vs-vector -> eve-vector-raw (.unresolved-callees:61, HOST). Stepwise program: ns+intern ok,
+  ns+intern ok, then `(ns dst.xa1 (:use [src.xa]))` trips. Same on the previous pair 9294ea75 and with no eve composed.
+  I ran 2 of the 13 REPL tests, not all 13; the other eleven are unclassified. I am not carrying this further.
+  Also noted, not fixed: a REPL-mode compile under an eve stream gets no library stream (build.vs:1106), ~240 s a test.
+Next: the C9 slice in THE SESSION on the shipped dev image — each slice reads [lo,hi) of the parent and runs the serial
+  site's own loop; rows at 1 and 4 threads, three processes.
+Blocked: nothing.
+QUESTION (open since 12:33): auto_par_scan_test's 1,000-element split pins — may they move with a measured rule?
