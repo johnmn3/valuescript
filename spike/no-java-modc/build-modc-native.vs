@@ -119,7 +119,8 @@
 ;; at 256 B, not 64 KiB, DESIGN.md §6).
 ;; The libraries by host: -lrt is Linux's alone (macOS has none; mingw-w64 has none).
 (defn- cc-flags [hostname out]
-  (concat ["-O2" "-w" "all.c" "-o" out "-lm"] (when (s/starts? hostname "linux") ["-lrt"]) ["-pthread"]))
+  (concat ["-O2" "-w"] (when (s/starts? hostname "darwin") ["-I" (s/join lane "darwin")])   ; macOS has no <uchar.h>
+          ["all.c" "-o" out "-lm"] (when (s/starts? hostname "linux") ["-lrt"]) ["-pthread"]))
 (defn- exe [hostname nm] (if (s/starts? hostname "windows") (str nm ".exe") nm))
 (defn- native [nm main dir cls tcp jz jar hostname]
   (let [out (exe hostname nm)

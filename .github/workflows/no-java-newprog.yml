@@ -89,7 +89,8 @@ jobs:
             CP="$CP$TCP$JZ$S$(m $W/cls/driver)$S$(m $W/cls/$dir)$S$JAR"
             t0=$(date +%s)
             java -Xmx4g -Dejt.minHeapMiB=64 -Dejt.maxHeapMiB=2047 -cp "$CP" ejt.Build $main "$(m $c)" c 2 | tail -1
-            (cd $c && $CC -O2 -w all.c -o $nm$X -lm -pthread)
+            UI=; [ "$RUNNER_OS" = macOS ] && UI="-I $PWD/spike/no-java-modc/darwin"   # macOS has no <uchar.h>
+            (cd $c && $CC -O2 -w $UI all.c -o $nm$X -lm -pthread)
             cp $c/$nm$X $W/$nm$X; rm -rf $c
             echo "$nm: $(wc -c < $W/$nm$X) B, sha256 $(openssl dgst -sha256 -r $W/$nm$X | cut -d' ' -f1), TeaVM+cc $(( $(date +%s)-t0 )) s" | tee -a $W/receipts.txt
           done
