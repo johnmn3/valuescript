@@ -1,7 +1,7 @@
 (ns vs.host.endive-fncache-rounds
   "Track A's alternating bench driver for the function cache: n rounds of fresh JVMs, stock endive 1.2.0 against our
    build (hosts/jvm/endive-patch/), each run one vs.host.endive-fncache-bench process. Odd rounds run stock first,
-   even rounds ours first. Prints a summary (medians, sorted samples) and every raw run, with the 1-minute load.
+   even rounds ours first; even rounds also run the cells in reverse order, so no cell always comes first. Prints a summary (medians, sorted samples) and every raw run, with the 1-minute load.
 
      java -cp <any clojure cp> clojure.main -m vs.host.endive-fncache-rounds <n> <work-dir> <stock-cp-file> <patched-cp-file> \\
           <fib.wasm> <fib_edit.wasm> <mini.wasm> [--java <java>] [--jvm-opt <opt>]...
@@ -80,7 +80,7 @@
                ["seen" {:stock [fib] :patched (fn [] [fib "--fn" (fresh "seen")])}]
                ["blob" {:stock [fib "--blob" sblob] :patched (fn [] [fib "--blob" pblob])}]]
         rows (atom [])]
-    (doseq [r (range 1 (inc n)) [cell {:keys [stock patched]}] cells
+    (doseq [r (range 1 (inc n)) [cell {:keys [stock patched]}] (if (odd? r) cells (reverse cells)) ; no cell always first
             impl (if (odd? r) [:stock :patched] [:patched :stock])]
       (let [ld (load1)
             args (if (= impl :stock) stock (patched))
@@ -91,7 +91,7 @@
         (swap! rows conj {:round r :cell cell :impl impl :load ld :res res})
         (binding [*out* *err*] (println r cell (name impl) "load" ld "compile-ms" (:compile-ms res)))))
     (println (str "endive function cache: stock run.endive/compiler 1.2.0 vs our build, n=" n " per cell, fresh JVM per run,"))
-    (println (str "alternating (odd rounds stock first). java " java " " (str/join " " opts) " ; "
+    (println (str "alternating (odd rounds stock first, and the cells in reverse order). java " java " " (str/join " " opts) " ; "
                   (System/getProperty "java.version") " driver JVM"))
     (println "compile-ms medians (sorted samples); compile-cpu-ms medians in brackets")
     (doseq [[cell _] cells]

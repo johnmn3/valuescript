@@ -104,6 +104,16 @@
                               org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
                               org.ow2.asm/asm-util {:mvn/version "9.11.1"}}
                  :main-opts ["-m" "vs.host.endive-patch"]}
+  ;; our endive build's per-function cache, live: clojure -M:endive-fncache-test
+  :endive-fncache-test {:extra-paths ["test"]
+                        :extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.6.jar"}
+                                     org.ow2.asm/asm {:mvn/version "9.11.1"}
+                                     org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                                     org.ow2.asm/asm-util {:mvn/version "9.11.1"}
+                                     run.endive/runtime {:mvn/version "1.2.0"}
+                                     run.endive/wasm {:mvn/version "1.2.0"}
+                                     run.endive/wasi {:mvn/version "1.2.0"}}
+                        :main-opts ["-m" "vs.host.endive-fncache-test"]}
   ;; its live test: clojure -M:endive-jit-test
   :endive-jit-test {:extra-paths ["test"]
                     :extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.6.jar"}
