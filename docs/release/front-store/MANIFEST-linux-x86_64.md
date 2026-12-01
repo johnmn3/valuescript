@@ -63,3 +63,18 @@ java from the front, the builder, the core variant and the tools; it cannot pre-
    relative to the output directory (`../../../../../../ch-front-store/src/vs/main/front.vs` vs five `../`), and the
    output directory is under `VS_AOT_CACHE`. rc 75, 365 s. Hence the re-minted seed: a current seed is adopted as is
    (vs.c:231–242), so its bytes — and its key — are the committed ones on every machine.
+
+## Re-run on main 7895821ccc (2026-11-30 9:30 PM ET, box, load ~18–22)
+
+Tree: merge 4fd43c6b009 (main `7895821ccc81dd9be2d313cbc238db3c63dfe049` into this branch, merge base `77056c3806`,
+clean, no conflicts). main moved 31 commits but touched none of the key's inputs: no change under
+`spike/chicory-selfhost/aot`, `emit-c`, `endive-patches`, `pins.sha256` or `src/vs/kernel/wasm/valuescript.wasm`;
+`vs-aot --toolchain-id` is still `83cce688…ccd2e`; the re-minted seed is still current (every `front.sources` line
+re-hashed, bad=0), so no re-mint was needed.
+
+Same gate command, fresh HOME / XDG_CACHE_HOME / TMPDIR / VS_AOT_CACHE, no JDK on PATH: stdout `6`, rc 0,
+**102,575 ms** first run (48,178 ms at 619865b6904 — the box load, not the work: the same six objects were fetched and
+nothing was built); stderr `vs: the front is the committed seed … (its sources unchanged)` /
+`vs-aot: fetched module bc20026142a1 (key f43982e3ac1c) from store`. The fresh cache held the same six keys as the
+table above, each `cmp`-identical to the store's (sizes and sha256 unchanged), no `<key>/c`, no `.failed`. Second run:
+`6` in 142 ms (68 ms before; load).
