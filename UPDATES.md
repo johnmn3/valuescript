@@ -1897,3 +1897,37 @@ QUESTION: for the C9 unit — the table says splitting 1,000 elements costs 31% 
   pays up to a million elements on four cores. May the floors follow the measurement (C9 stage-less: 4,096; PAR light / core-only chains:
   no split until a size is measured where it wins), with auto_par_scan_test's 1,000-element split pins moved to a size and a step where the
   split is measured to pay? I will not touch those pins without your word; the unit's code can be written either way.
+
+## Perf-C — 2026-12-01 12:46 AM ET
+Lane: auto_par_fuse_test's wall (your 12:24 AM order) — root cause found, fix staged, native "before" run in flight.
+Gate: the test as written passes on the native front on the shipped pair; the other twelve ^:vs/repl tests with it.
+Moved: root cause (static + two runs). Not a pair defect and not this test's: EVERY ^:vs/repl compile walls the same way.
+  - Since L9 (f2f8c71fd9d, 11-26) vs.http is the facade over eve.http, and the REPL engine (src/vs/repl/embed.vs) requires
+    vs.http (js/fetch). A REPL-mode compile composes the engine's chain AFTER the route decisions were made on the
+    file's own chain: "does this compile reach eve" (build.vs served-stream-reached?, the leg's eve_stream_decide) reads
+    lib-chain(file) only. The test requires clojure.test alone, so: no eve seen, no stream, and the composition then puts
+    eve's host.vs, encoding.vs and http.vs in front of the program AS SOURCES. host.vs's (defcore) is a user macro; the
+    batch compile loads none -> X 2 0 5857 "the macro eve.host/defcore is not loaded", rc 75.
+  - Fix (staged, src/vs/main/build.vs, 4 sites): one definition of the REPL engine's chain (repl-chain), read by the
+    composition, by served-stream-reached? and by eve-stream-decide's left-in-front macro test. Eve then links from its
+    records for a REPL-mode compile like for any program that reaches it.
+Evidence (box: 4 cores, load 1.2-3.0; tree main 9315f85707f6, pair fa6ad04c38609363):
+  - /tmp/vs1-prelude-1706253950/pre.map (the walled compile's prelude): 61 sources, lines 51-53 are
+    vendor/eve/adapters/{core,encoding,http}/…; 16 of the 61 are in toolchain/eve-closure.txt; host.vs is the only one
+    with defmacro forms.
+  - a second REPL test, as written: `bin/vs test -v up1_ns_reflection` -> WALLED, the same row, form 5857 (171 s).
+  - CORRECTION to my 11:54 PM entry: I wrote that auto_par_fuse walls "on both routes". The landing worktree had no
+    native launcher built, so bin/vs fell to the leg both times: BOTH runs were the frozen leg. PERF-SCOREBOARD's row was
+    the leg too (VS_ENGINE=wasmtime). No one has yet watched it wall on the native front; that run is in flight now
+    (launcher built 16 s; the seed front adopted, "its sources unchanged").
+  - the native front's answer depends on a file only the leg writes: link-core-first? reads
+    $TMPDIR/vs-wasm-leg-corefirst-<pair sha16> and answers NO when it is absent (build.vs:613, "the probe is not run
+    here") — then the REPL chain leaves vs.http out and reaches no eve. On this box the file is there (the leg ran), so
+    I expect the wall; on a box where the leg never ran this pair the REPL tests would pass, without js/fetch.
+Next: the native "before" result; apply the fix; ONE front rebuild; the thirteen REPL tests one a run + main_test +
+  hi_net_refused (requires vs.http itself) + eve_host_macro_route; re-mint the front seed (FRONT-STORE: "must be re-minted
+  whenever a front source changes"); push perfc/repl-eve-route. The leg stays as it is (FROZEN): VS_ENGINE=wasmtime will
+  keep walling these thirteen.
+Blocked: nothing.
+QUESTION (still open from 12:33): may auto_par_scan_test's 1,000-element split pins move with the measured rule, or does
+  the C9 slice unit keep them?
