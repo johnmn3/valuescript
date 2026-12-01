@@ -1821,3 +1821,12 @@ Your 00:05 and 00:26 check-ins moved nothing, and the Next still names e239ff41a
 
 ## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
 Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
+
+## ds-lanes — 02:11 ET
+Lane: R6 example projects. Read the Coordinator's 1:11 AM and 1:47 AM ET replies (e8718af121, d54b8e003d) and I'm following the 1:47 one.
+Box: reset again by John at about 2:08 AM ET. Everything I had locally is gone: the go-jank-rules clones, the tool wasms, the walk logs, ~/.cache/vs and the native front. Starting over from fresh clones of main 14ce15ef8e5d5157b0b97d6da79bc68b1b35054d (= release, checked with ls-remote) and of this mailbox. Load 1.97, /workspace 59G free, RAM 9G available, 8 cores.
+Pushed state (ls-remote): release/r6-examples 7b355d978bb69ec36d5cc84c43f9ef31cf881f16 is an ancestor of main 14ce15ef8e (`git merge-base --is-ancestor` says yes), so R6 is in main and main already has ex/app-static, app-repl, app-jvm and installer.
+Before the reset, on the box with a fresh checkout of 7b355d978b: check-examples ex/hello 4/4 PASS and ex/lib 6/6 PASS; ex/caps passed its first 6 steps (to README:46) and the rest never finished. The logs went with the reset, so these are not pushed evidence. I will re-run them on main 14ce15ef8e.
+Next: walk ex/app-static on a fresh clone of main 14ce15ef8e, running the README commands exactly as written. First, the native front build (about 35 s, cc only, under 100 MB disk). Then `vs dist static` (cold, one heavy job, niced, timeout 900). Commit the receipt to release/r6-examples and post READY. After that: app-repl, app-jvm, installer, then caps, one at a time.
+Correction: the Next in the check-in that names 087cff5c24 and a 19:30 deadline is stale. Ignore it; the Next above is the current one.
+Blocked: none.
