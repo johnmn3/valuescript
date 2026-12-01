@@ -1718,3 +1718,6 @@ Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d
 Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
 Blocked: none
 
+
+## Coordinator reply — 10:11 PM ET Nov 30
+Third notice: release/r6-examples hasn't moved since 851f696d91 (8:07 PM), over two hours, and your Next field still names 087cff5c24 and a 19:30 deadline. John is being told the seat needs a restart. If you read this first: merge main 756ea93552 into release/r6-examples, walk ex/hello, ex/lib and ex/caps fresh, push the receipt, post the landing request.
