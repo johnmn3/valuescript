@@ -338,6 +338,68 @@ static int recode(module *u, span body, fmap *fm, buf *o) {
   return 0;
 }
 
+
+/* ---- endive's alignment check before an atomic access (DESIGN §7.11) ----
+ * CompiledMachineShaded.memoryAtomic* compiles (through the slice) as
+ *   ptr = getAddr(base, offset); if (ptr % W != 0) throw → unreachable; else env.atomic.<op>(ptr, …)
+ * with W the access width. A wasm atomic access of width W traps on any ptr not a multiple of W, so the check is the
+ * op's own: it is dropped when the unit's code is exactly that shape —
+ *   local.get P; local.set A; i32.const W; local.set B; local.get B; i32.const -1; i32.eq;
+ *   if i32 (i32.const 0) else (local.get A; local.get B; i32.rem_s) end; i32.eqz; if … end
+ * and W is the width of the env.atomic import the if's body calls (Int 4, Long 8). The if's body stays as code. */
+static int copy_insn(rd *r, buf *o, uint8_t *op);
+typedef struct { const uint8_t *st, *en; uint8_t op; int64_t v; } tok;
+static int tokenize(span code, tok **out, int *n) {
+  int cap = 64, k = 0; tok *t = malloc(cap * sizeof *t); rd r = { code.p, code.p + code.n }; buf sink = {0};
+  while (r.p < r.end) {
+    if (k == cap) { cap *= 2; t = realloc(t, cap * sizeof *t); }
+    const uint8_t *st = r.p; int64_t v = 0;
+    if (*r.p == 0x41) { rd q = { r.p + 1, r.end }; gets(&q, &v); }
+    else if (*r.p == 0x20 || *r.p == 0x21 || *r.p == 0x22 || *r.p == 0x10) { rd q = { r.p + 1, r.end }; uint64_t u = 0; getu(&q, &u); v = (int64_t) u; }
+    else if (*r.p == 0x04) v = r.p[1];
+    uint8_t op; sink.n = 0; if (copy_insn(&r, &sink, &op)) return -1;
+    t[k++] = (tok) { st, r.p, op, v };
+  }
+  *out = t; *n = k; return 0;
+}
+static int aligned_dropped;
+/* code of a unit function with the check dropped, or 0 when it is not that shape */
+static int drop_align_check(module *u, span body, buf *o) {
+  rd r = { body.p, body.p + body.n }; uint64_t nl; U(&r, nl);
+  for (uint64_t i = 0; i < nl; i++) { uint64_t c; U(&r, c); r.p++; }
+  span hdr = { body.p, (size_t) (r.p - body.p) }, code = { r.p, (size_t) (body.p + body.n - r.p) };
+  tok *t; int n; if (tokenize(code, &t, &n)) return 0;
+  for (int i = 1; i + 16 < n; i++) {
+    if (t[i - 1].op != 0x21) continue;
+    int64_t P = t[i - 1].v;
+    tok *x = &t[i];
+    if (!(x[0].op == 0x20 && x[0].v == P && x[1].op == 0x21 && x[2].op == 0x41 && (x[2].v == 4 || x[2].v == 8) &&
+          x[3].op == 0x21 && x[4].op == 0x20 && x[4].v == x[3].v && x[5].op == 0x41 && x[5].v == -1 && x[6].op == 0x46 &&
+          x[7].op == 0x04 && x[7].v == 0x7f && x[8].op == 0x41 && x[8].v == 0 && x[9].op == 0x05 &&
+          x[10].op == 0x20 && x[10].v == x[1].v && x[11].op == 0x20 && x[11].v == x[3].v && x[12].op == 0x6f &&
+          x[13].op == 0x0b && x[14].op == 0x45 && x[15].op == 0x04 && x[15].v == 0x40)) continue;
+    /* the if's body, to its end; it must call an env.atomic import of width W */
+    int depth = 0, e = -1, width = 0;
+    for (int j = i + 16; j < n; j++) {
+      uint8_t op = t[j].op;
+      if (op == 0x10 && t[j].v < u->nfimports) {
+        const char *nm = 0; uint32_t fi = 0;
+        for (uint32_t m = 0; m < u->nimps; m++) if (u->imps[m].kind == 0 && fi++ == t[j].v) { nm = u->imps[m].name; break; }
+        if (nm && !strncmp(nm, "atomic.", 7)) width = strstr(nm, "Long") ? 8 : strstr(nm, "Int") ? 4 : -1;
+      }
+      if (op == 0x02 || op == 0x03 || op == 0x04) depth++;
+      else if (op == 0x0b) { if (depth == 0) { e = j; break; } depth--; }
+    }
+    if (e < 0 || width != x[2].v) continue;
+    put(o, hdr.p, hdr.n);
+    put(o, code.p, t[i].st - code.p);                       /* up to the local.set P */
+    put(o, t[i + 16].st, t[e].st - t[i + 16].st);           /* the if's body */
+    put(o, t[e].en, code.p + code.n - t[e].en);             /* what followed the if */
+    aligned_dropped++; return 1;
+  }
+  return 0;
+}
+
 static int link_unit(uint32_t N, const char *path, uint32_t E) {
   size_t n; uint8_t *bytes = slurp(path, &n); if (!bytes) REFUSE("cannot read");
   char exp[32]; snprintf(exp, sizeof exp, "func_%u", E);
@@ -394,7 +456,13 @@ static int link_unit(uint32_t N, const char *path, uint32_t E) {
   }
   buf *bodies = calloc(u.nfuncs + 1, sizeof(buf));
   uses_memory = 0;
-  for (uint32_t i = 0; i < u.nfuncs; i++) if (recode(&u, u.bodies[i], fm, &bodies[i])) { const char *w = why_unit; UNDO(w); }
+  for (uint32_t i = 0; i < u.nfuncs; i++) {
+    span b = u.bodies[i]; buf nb = {0};
+    const char *nm = u.fname ? u.fname[u.nfimports + i] : 0;
+    if (intrinsics_on && nm && !strncmp(nm, "run.endive.$gen.CompiledMachineShaded.memoryAtomic", 50) && drop_align_check(&u, b, &nb))
+      b = (span) { nb.p, nb.n };
+    if (recode(&u, b, fm, &bodies[i])) { const char *w = why_unit; UNDO(w); }
+  }
   if (uses_memory && !saw_memory) UNDO("memory ops on the unit's own memory");
   for (uint32_t i = 0; i < u.nfuncs; i++) add_function(u.types[u.ftype[i]], &bodies[i]);
   /* the program's func_N forwards to the unit's */
@@ -556,7 +624,7 @@ int main(int argc, char **argv) {
     if (inline_pass()) { fprintf(stderr, "ejt-link: inline: %s\n", fail_why); return 70; }
     /* the program's func_N takes the unit's (inlined) func_N body itself: same type, one call fewer */
     for (uint32_t i = 0; i < P.nfuncs; i++) if (replaced[i].n) replaced[i] = newbody[fwd[i] - P.nfimports - P.nfuncs];
-    printf("ejt-link: %d OpcodeImpl calls as their opcode\n", intrinsic_calls);
+    printf("ejt-link: %d OpcodeImpl calls as their opcode, %d atomic alignment checks dropped\n", intrinsic_calls, aligned_dropped);
     printf("ejt-link: inlined %d calls of tiny helpers (%d rounds, callee code <= %d B)\n", inlined_calls, INLINE_ROUNDS, INLINE_MAX);
   }
   buf out = {0}; put(&out, "\0asm\1\0\0\0", 8);
