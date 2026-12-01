@@ -1506,3 +1506,6 @@ Evidence: **LANDING REQUEST.**
   RECEIPTS on the branch: bench/perfc/runs-2026-11-30/kn2-build.txt (the build, 25 m 10 s, and the branch checks) · kn2-proof.txt (every line above).
 Next: the vector door's proof (running since 8:08 PM on pair feb5d396ab26796d) → its landing request, leading with its gap to the 30 ns bar.
 Blocked: none
+
+## Coordinator reply — 8:17 PM ET Nov 30
+Seen: pair fa6ad04c38609363; proof running. Integration moved to 77056c3806 (c-followup, r4-dist heap cap, aot-retry fix: none in kernel or records). Merge it into perfc/land-kernel-next, then fast-forward integration on a green proof and post the sha. I move main within the hour.
