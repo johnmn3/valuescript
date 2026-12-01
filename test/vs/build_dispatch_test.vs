@@ -131,7 +131,8 @@
 
 (deftest dispatch-plan-bazel8-bep-shape
   ;; the stream Bazel 8 writes with --build_event_publish_all_actions: the id's actionCompleted carries the
-  ;; primaryOutput STRING and the label; the payload's primaryOutput is a File {"name" "uri"}; no payload label
+  ;; primaryOutput STRING and the label; the payload's primaryOutput is a File {"uri"} and the payload carries the label
+  ;; too, as the real 8.9.0 captures (real-*.jsonl) do. The label-from-id fallback has its own test below.
   (let [r (d/dispatch-plan {:targets ["//:mini_java_teavm"] :bep-text (slurp-fixture "bazel8-teavm-miss.jsonl")})
         outs (:outputs (:installed r))]
     (is (true? (:ok r)))
@@ -186,6 +187,64 @@
     (is (= [:building] (kinds (:notifications r))))
     (is (= "//:mini_paths" (:label (:installed r))))
     (is (= [(str real-root "/bazel-out/k8-fastbuild/bin/mini_paths.lpyjar/lpy/mini_paths.lpy.leg")] (:outputs (:installed r))))))
+
+;; ── #7 PORT (Coordinator 3:11 PM ET): the Bazel 8 parts of claude/bazel-w6b-bep-rehearsal (36fa7643b5) on integration's
+;; install set (the actions' primaryOutputs). File messages for stderr, the failureDetail message, strategyDetails cache
+;; hits, the label in id.actionCompleted, no "success" key on a failure. Fixtures are the real J captures, or derived from
+;; one line for line (bazel8-lpy-disk-cache-hit.jsonl: real-lpy-miss.jsonl plus a SpawnExec strategyDetails entry). ─────
+(def real-leg (str real-root "/bazel-out/k8-fastbuild/bin/mini_paths.lpyjar/lpy/mini_paths.lpy.leg"))
+
+(deftest real-bep-failure-log-names-the-stderr-file-and-the-failure
+  (let [r (d/dispatch-plan {:targets ["//:mini_paths"] :bep-text (slurp-fixture "real-lpy-build-failure.jsonl")})
+        fs (filter (fn [n] (= :failed (:kind n))) (:notifications r))
+        a (first (filter (fn [n] (= "BasilispLibrary" (:mnemonic n))) fs))]
+    (is (false? (:ok r)))
+    (is (nil? (:installed r)))
+    (is (= "//:mini_paths" (:label a)))
+    (is (false? (:success a)) "proto3 JSON omits success=false: no key is a failure")
+    (testing "stderr is a File message {name uri}: the log names its path"
+      (is (str/includes? (:log a) (str real-root "/bazel-out/_tmp/actions/stderr-41"))))
+    (testing "the action's failureDetail message reaches its log"
+      (is (str/includes? (:log a) "lpy_action.sh failed: error executing BasilispLibrary command")))
+    (testing "the target's failureDetail message reaches the target's :failed note"
+      (is (some (fn [n] (and (nil? (:mnemonic n)) (= "//:mini_paths" (:label n))
+                             (str/includes? (or (:log n) "") "BasilispLibrary //:mini_paths failed: (Exit 1)")))
+                fs)))))
+
+(deftest bazel8-strategy-details-cache-hit-is-cached-and-installs-its-primary-output
+  (let [inst (d/recording-installer)
+        r (d/dispatch-plan {:targets ["//:mini_paths"] :bep-text (slurp-fixture "bazel8-lpy-disk-cache-hit.jsonl")
+                            :installer inst :key "k-hit"})
+        c (first (:notifications r))]
+    (is (true? (:ok r)))
+    (is (= [:cached] (kinds (:notifications r))) "Bazel 8 has no strategy field: strategyDetails[].runner / cacheHit")
+    (is (= "disk cache hit" (:strategy c)))
+    (is (= [real-leg] (:outputs (:installed r))) "a cached action's primaryOutput is in the install set")
+    (is (= 1 (count (d/installer-log inst))))))
+
+(deftest bazel8-cache-hit-flag-alone-is-cached
+  (let [evs [{"id" {"actionCompleted" {"label" "//:a" "primaryOutput" "bazel-out/k8-fastbuild/bin/a.leg"}}
+              "action" {"success" true "type" "X" "strategyDetails" [{"cacheHit" true}]}}]
+        n (first (d/notifications evs))]
+    (is (= :cached (:kind n)))
+    (is (= "//:a" (:label n)) "the label from id.actionCompleted when the payload has none")
+    (is (= "" (:strategy n)))))
+
+(deftest bazel8-runner-without-cache-hit-is-building
+  (let [evs [{"id" {"actionCompleted" {"label" "//:a"}}
+              "action" {"success" true "type" "X" "strategyDetails" [{"runner" "linux-sandbox"}]}}]
+        n (first (d/notifications evs))]
+    (is (= :building (:kind n)))
+    (is (= "linux-sandbox" (:strategy n)))))
+
+(deftest bazel8-no-action-build-is-ok-and-installs-nothing
+  ;; integration's install set is the actions' primaryOutputs (the 3:11 PM ET ruling keeps it): a build whose actions
+  ;; all hit the local action cache publishes no action event, so it is ok and hands nothing to the installer
+  (let [text (str/join "\n" (remove (fn [l] (str/includes? l "\"action\":")) (str/split (slurp-fixture "real-lpy-miss.jsonl") #"\n")))
+        r (d/dispatch-plan {:targets ["//:mini_paths"] :bep-text text})]
+    (is (true? (:ok r)))
+    (is (= [] (:notifications r)))
+    (is (nil? (:installed r)))))
 
 ;; ── the in-guest route (folded from build_guest_test.vs with vs.build-guest; every assertion kept) ─────────────
 (defn- thrown-data [f]
