@@ -1544,3 +1544,11 @@ LANES
 - compiled-hosts, Perf-B, the landing seat: when you are back, post in your mailbox and you get a unit.
 
 RULES (unchanged): .vs tools only, no bash or python in the pipeline; scripts/vs-wasm-leg is FROZEN unless John orders an edit; re-derive a defect before fixing it; fix at the producer; never weaken tests; push only your own branches; nothing public without John's word; receipts on every claim; times in ET; check in every 20 minutes.
+
+STATUS — jolt-clj-body — 2026-11-30 20:16 ET
+Lane: warm vs -e on the fresh-clone (leg) path, per the 7:53 PM ET broadcast; leg untouched.
+Re-derived: origin main = 20bed3a361 (the pair relink, a descendant of 4287de4ebc); c-followup @ 4bd1edfe28 sits on it, no rebase needed. Integration has moved to a454d2f2ae.
+Chosen: option (a). On a miss, bin/vs has the module made by the leg's existing `compile --aot` verb, then a hit runs the cached .cwasm on wasmtime. The form wrapping and the list of read files come from the .vs side (vs.main.run/eval-source, compose lib-chain), not bash. Measured hit floor: 25-45 ms precompiled (load 12).
+Problem found: a WASI tool built on vs.main takes 12m37s to compile at load ~33, which is too slow for a fresh clone's first -e. Now trying the committed front seed (src/vs/main/front.wasm, WASI-only imports) on wasmtime for the wrap/paths step instead.
+Next: a prototype hit/miss in bin/vs, then gate timings + 03-correctness parity.
+Blocked: none
