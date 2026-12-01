@@ -1,0 +1,39 @@
+view spike, museum c03 lines_to_sink (disk -> socket) and c04 source_to_file (socket -> disk) — perf-C, 2026-12-01 2:39-2:53 AM ET
+box: 4 cores, load 0.9-1.3 · tree main 14ce15ef8e5 · shipped pair fa6ad04c38609363 · one run each
+inputs: bench/museum/lib/gen.py words 100000 (4,707,991 B) and log 100000 (7,416,777 B); the far end bench/museum/lib/peer.py
+command, from the data directory, as bench/museum/lib/harness.sh runs a socket probe:
+  python3 term/hosts/wasmtime/vs-term --bridge <probe>.vs <input> <port>     (c03; c04: <port> <output>)
+
+socket spikes · shipped pair fa6ad04c38609363 · 100,000 lines · vs-term --bridge + lib/peer.py · 02:39 AM ET · load 1.16 1.33 1.17
+== c03 disk -> socket, view
+sent 100000
+#museum units 100000 allocs 1329696 ns 7530414463
+   sink-view.txt: 5258027 B · sha 565f086f0c572e72
+== c03 disk -> socket, vanilla
+sent 100000
+#museum units 100000 allocs 5259971 ns 11744312732
+   sink-vanilla.txt: 5258027 B · sha 565f086f0c572e72
+   c03: IDENTICAL bytes at the sink
+== c04 socket -> disk, view
+lines 100000
+#museum units 100000 allocs 4045108 ns 10275368541
+   s2d-view.txt: 3002740 B · sha 9b80c8b7dd18a671
+== c04 socket -> disk, vanilla
+lines 100000
+#museum units 100000 allocs 7072241 ns 13015736185
+   s2d-vanilla.txt: 3002740 B · sha 9b80c8b7dd18a671
+   c04: IDENTICAL bytes in the file
+DONE 02:48 AM ET
+
+socket spikes, the bridge crossed as base64 · shipped pair fa6ad04c38609363 · 100,000 lines · 02:49 AM ET · load 0.93 1.27 1.27
+== c03 disk -> socket, view, base64 write
+sent 100000
+#museum units 100000 allocs 91310 ns 1648770148
+   sink-view-b64.txt: 5258027 B · sha 565f086f0c572e72
+   c03: IDENTICAL bytes at the sink
+== c04 socket -> disk, view, base64 read
+lines 100000
+#museum units 100000 allocs 155516 ns 926948922
+   s2d-view-b64.txt: 3002740 B · sha 9b80c8b7dd18a671
+   c04: IDENTICAL bytes in the file
+DONE 02:53 AM ET
