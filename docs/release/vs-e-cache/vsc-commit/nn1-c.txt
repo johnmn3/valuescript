@@ -1,0 +1,33 @@
+N0: commit adds src/vsdemo/answer.vs (41)
+  HEAD fb32e1a2dd2
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '41' rc=0 98041 ms load 14.66
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '41' rc=0 82 ms load 14.66
+  vs -e (+ 1 2 3) -> '6' rc=0 364 ms load 14.66
+    stderr: vs: -e: the entry of commit 041a838b8010 adopted for fb32e1a2dd21 (its sources unchanged)
+  front stamp: fb32e1a2dd2154f9adcd8f2b0fdfc167424198ea ; front.wasm mtime 2026-12-01 02:20:24.331234250 -0500
+N1: README-only commit (entry sources unchanged: adopt)
+  HEAD b17f4f143e3
+  vs -e (+ 1 2 3) -> '6' rc=0 577 ms load 14.66
+    stderr: vs: -e: the entry of commit fb32e1a2dd21 adopted for b17f4f143e3d (its sources unchanged)
+  vs -e (+ 1 2 3) -> '6' rc=0 135 ms load 14.66
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '41' rc=0 562 ms load 14.93
+    stderr: vs: -e: the entry of commit fb32e1a2dd21 adopted for b17f4f143e3d (its sources unchanged)
+  front stamp: b17f4f143e3dae6bae1fa728a94532869802f7b5 ; front.wasm mtime 2026-12-01 02:20:24.331234250 -0500
+N2: commit changes the library (41 -> 42): the entry not served, the front's -e builds the new one
+  HEAD 7c873754b45
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 26451 ms load 15.13
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 195 ms load 15.13
+  vs -e (+ 1 2 3) -> '6' rc=0 584 ms load 15.13
+    stderr: vs: -e: the entry of commit b17f4f143e3d adopted for 7c873754b454 (its sources unchanged)
+  front stamp: 7c873754b4545ef3377619838afe40eca4aafbf7 ; front.wasm mtime 2026-12-01 02:20:24.331234250 -0500
+N3: commit changes a front source (src/vs/main/fs.vs comment): the cached old front rebuilds the front
+  HEAD 4454f07c9f9
+  vs -e (+ 1 2 3) -> '6' rc=0 387168 ms load 26.65
+    stderr: vs: the front's sources changed; rebuilding it with /workspace/jcb-r/g/gc1/cache/vs/aot/front/%workspace%jcb-r%vs/front.wasm
+  vs -e (+ 1 2 3) -> '6' rc=0 110 ms load 26.65
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 16042 ms load 27.80
+  front stamp: 4454f07c9f9dab06dd18e251d26c566197f7bdd0 ; front.wasm mtime 2026-12-01 02:40:11.052934432 -0500
+dirty: uncommitted edit (answer 43): nothing certified
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 222 ms load 27.80
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 25 ms load 27.80
+  front stamp: 4454f07c9f9dab06dd18e251d26c566197f7bdd0 ; front.wasm mtime 2026-12-01 02:40:11.052934432 -0500

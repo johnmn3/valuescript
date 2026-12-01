@@ -1,0 +1,8 @@
+commit ed597bf64c118aa7347bfcf9c81c610812682bcb dirty lines 0
+[nocache] 57600 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}| load 14.48
+[miss] 1259 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}|
+[hit] 41 ms rc=1 form=(throw (ex-info "boom" {})) out='' err=RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}|
+[nocache] 69816 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err= load 11.65
+[miss] 1306 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err=
+[hit] 87 ms rc=0 form=(prn *command-line-args*) out=\(\"a\"\ \"b\"\) err=
+DONE differences 0

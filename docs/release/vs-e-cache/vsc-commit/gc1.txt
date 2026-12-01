@@ -1,0 +1,15 @@
+commit 041a838b8010d366b031e8dd8bf0f4da8368355d vs=/workspace/jcb-r/vs/spike/chicory-selfhost/aot/out/vs status: 0 dirty lines
+vs -e (+ 1 2 3) -> '6' rc=0 624034 ms load 17.78
+vs-aot: emitted the universal C in 18701 ms
+vs-aot: 1336 C files for linux-x86_64: 0 from the object cache, 1336 to compile, 8 at a time
+vs-aot: compiled in 91247 ms, linked in 1824 ms
+vs -e (+ 1 2 3) -> '6' rc=0 95 ms load 17.78
+vs -e (+ 1 2 3) -> '6' rc=0 128 ms load 17.78
+vs -e (+ 1 2 3) -> '6' rc=0 34 ms load 17.78
+vs -e (+ 1 2 3) -> '6' rc=0 36 ms load 17.78
+vs -e (+ 1 2 3) -> '6' rc=0 28 ms load 17.78
+vs -e (+ 1 2 3) -> '6' rc=0 36 ms load 17.78
+entry /workspace/jcb-r/g/gc1/cache/vs/run-e/217755f407d383798a69e25a1e980df6f3ee2550a9518c325c3a83e545fd3cb6: 041a838b8010d366b031e8dd8bf0f4da8368355d
+/workspace/jcb-r/vs/spike/chicory-selfhost/aot/out/vs-embed-native mesh /workspace/jcb-r/g/gc1/cache/vs/run-e/217755f407d383798a69e25a1e980df6f3ee2550a9518c325c3a83e545fd3cb6/prog.threads.wasm --workers 8 -> '6' rc=0 160 ms load 17.64
+/workspace/jcb-r/vs/spike/chicory-selfhost/aot/out/vs-embed-native mesh /workspace/jcb-r/g/gc1/cache/vs/run-e/217755f407d383798a69e25a1e980df6f3ee2550a9518c325c3a83e545fd3cb6/prog.threads.wasm --workers 8 -> '6' rc=0 119 ms load 17.64
+/workspace/jcb-r/vs/spike/chicory-selfhost/aot/out/vs-embed-native mesh /workspace/jcb-r/g/gc1/cache/vs/run-e/217755f407d383798a69e25a1e980df6f3ee2550a9518c325c3a83e545fd3cb6/prog.threads.wasm --workers 8 -> '6' rc=0 27 ms load 17.64

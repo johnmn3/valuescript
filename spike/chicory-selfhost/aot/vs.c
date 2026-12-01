@@ -20,7 +20,9 @@
  * equal, the cached front runs. Any differing (or no cached front), the front is rebuilt by the cached front — or, the
  * first time, by the committed seed <tree>/src/vs/main/front.wasm — with `vs compile <entry> -o …`, under a lock
  * (<cache>/front/lock), published by rename, its manifest last. The seed need only be able to compile the entry; it
- * is never run once a cached front exists.
+ * is never run once a cached front exists. Once per commit (THE TREE'S COMMIT STAMP, <front dir>/commit; John 9:54-9:55
+ * PM ET 2026-11-30, freshness is the commit): a launch whose HEAD equals the stamp of a clean tree hashes nothing, and
+ * runs THE -e ENTRY certified for that commit before any front work; a moved HEAD runs the refresh above, once.
  *
  * The tree: $VSROOT, else -DVS_ROOT when compiled in, else the one this executable sits in (<tree>/spike/chicory-selfhost/aot/out/vs: self_locate; aot/build.c and //engine compile no path in). $VS_FRONT names a front
  * to run as is (no manifest, no rebuild). The cache: vs-aot's ($VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else
@@ -479,6 +481,112 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   return 1;
 }
 
+/* FRESHNESS IS THE COMMIT (John 9:54 PM ET 2026-11-30: "a build level feature, that exists at build time, that notices
+ * when the commit has changed, and then triggers the rebuild from outside"; 9:55 PM ET: "the old build would build the
+ * new build"; 11:00 PM ET: P1, on eve-release's claude/vs-first-run-native). The tree's commit is read from .git as git
+ * wrote it — HEAD, its ref loose or packed, a worktree's gitdir and commondir — with no process started. 1 and the 40
+ * hex digits in `out` when read; 0 for anything else (no .git, a detached HEAD that is not a sha, an unborn branch). */
+static int read_line(const char *p, char *out, size_t n) {
+  FILE *f = fopen(p, "r");
+  if (!f) return 0;
+  int ok = fgets(out, (int) n, f) != 0;
+  fclose(f);
+  if (ok) out[strcspn(out, "\r\n")] = 0;
+  return ok;
+}
+static int is_sha(const char *h) {
+  if (strlen(h) != 40) return 0;
+  for (int i = 0; i < 40; i++) if (!((h[i] >= '0' && h[i] <= '9') || (h[i] >= 'a' && h[i] <= 'f'))) return 0;
+  return 1;
+}
+static int git_head(const char *root, char out[41]) {
+  char gd[PATH_MAX], cd[PATH_MAX * 2], p[PATH_MAX * 3], line[PATH_MAX + 16];
+  struct stat st;
+  snprintf(gd, sizeof gd, "%s/.git", root);
+  if (stat(gd, &st) != 0) return 0;
+  if (!S_ISDIR(st.st_mode)) {   /* a worktree: `gitdir: <dir>` */
+    if (!read_line(gd, line, sizeof line) || strncmp(line, "gitdir: ", 8)) return 0;
+    if (line[8] == '/') snprintf(gd, sizeof gd, "%s", line + 8);
+    else snprintf(gd, sizeof gd, "%s/%s", root, line + 8);
+  }
+  snprintf(p, sizeof p, "%s/commondir", gd);
+  if (read_line(p, line, sizeof line)) {
+    if (line[0] == '/') snprintf(cd, sizeof cd, "%s", line);
+    else snprintf(cd, sizeof cd, "%s/%s", gd, line);
+  } else snprintf(cd, sizeof cd, "%s", gd);
+  snprintf(p, sizeof p, "%s/HEAD", gd);
+  if (!read_line(p, line, sizeof line)) return 0;
+  if (is_sha(line)) { memcpy(out, line, 41); return 1; }
+  if (strncmp(line, "ref: ", 5)) return 0;
+  char ref[PATH_MAX];
+  snprintf(ref, sizeof ref, "%s", line + 5);
+  snprintf(p, sizeof p, "%s/%s", gd, ref);
+  if (read_line(p, line, sizeof line) && is_sha(line)) { memcpy(out, line, 41); return 1; }
+  snprintf(p, sizeof p, "%s/%s", cd, ref);
+  if (read_line(p, line, sizeof line) && is_sha(line)) { memcpy(out, line, 41); return 1; }
+  snprintf(p, sizeof p, "%s/packed-refs", cd);   /* `<sha> <ref>` a line (`#` and `^` lines skipped) */
+  FILE *f = fopen(p, "r");
+  if (!f) return 0;
+  int found = 0;
+  size_t rl = strlen(ref);
+  while (!found && fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\r\n")] = 0;
+    if (strlen(line) == 41 + rl && line[40] == ' ' && !strcmp(line + 41, ref)) {
+      line[40] = 0;
+      if (is_sha(line)) { memcpy(out, line, 41); found = 1; }
+    }
+  }
+  fclose(f);
+  return found;
+}
+/* ONLY A CLEAN TREE CACHES (the rule bin/vs's fallback keeps): no tracked file differs from HEAD. A process (git), so it
+ * runs once per commit — when the stamp below is written — and on a miss or an adoption (tree_clean_now), never on a hit. MEASURED (2026-11-30 10:00 PM ET, a depth-1
+ * clone, 119,118 files, load ~25): `git status` 126-170 ms a call, so no launch pays it. */
+static int tree_clean(void) {
+  char *av[] = {"git", "-C", ROOT, "diff", "--quiet", "HEAD", "--", 0};
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
+  posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
+  pid_t pid;
+  int r = posix_spawnp(&pid, "git", &fa, 0, av, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  if (r != 0) return 0;
+  int st;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+}
+/* the tree clean NOW, asked at most once a launch and only where an entry would be certified or adopted (a miss, an
+ * adoption: never a hit). The stamp's clean is the tree when the stamp was written; an edit since does not show in it
+ * (MEASURED 2026-12-01 2:50 AM ET, real front: answer.vs edited after a clean stamp, the front's rebuilt entry was
+ * certified for HEAD). */
+static int CLEAN_NOW = -1;
+static int tree_clean_now(void) { if (CLEAN_NOW < 0) CLEAN_NOW = tree_clean(); return CLEAN_NOW; }
+/* an entry kept on a dirty tree, marked `<sha> dirty` for this commit: served while its files stat as kept, never
+ * certified, never adopted, and the tree not asked again */
+static int put_file(const char *path, const char *text);
+static void entry_mark_dirty(const char *dir, const char *head) {
+  char f[PATH_MAX + 160], t[64];
+  snprintf(f, sizeof f, "%s/commit", dir);
+  snprintf(t, sizeof t, "%s dirty\n", head);
+  put_file(f, t);
+  snprintf(f, sizeof f, "%s/sources", dir);
+  unlink(f);   /* an earlier certificate's sources name other bytes than this entry's: never adopted from */
+}
+/* write `text` to `path` through `path`.<pid> and a rename; 1 on success */
+static int put_file(const char *path, const char *text) {
+  char tmp[PATH_MAX + 32];
+  snprintf(tmp, sizeof tmp, "%s.%ld", path, (long) getpid());
+  FILE *f = fopen(tmp, "w");
+  if (!f) return 0;
+  int ok = fputs(text, f) >= 0;
+  if (fclose(f) != 0) ok = 0;
+  if (ok && rename(tmp, path) != 0) ok = 0;
+  if (!ok) remove(tmp);
+  return ok;
+}
+
+
 /* THE -e ENTRY (John 1:58 PM ET, 2026-11-30: "We're doing something wrong there. That should be ms. We're not caching our
  * compilation correctly"): `vs -e '<form>' [-q] [-- args…]` whose entry stands is run here, before the front boots —
  * the front (vs.main.run, eval-form-run) keeps the entry after a compile, in <cache home>/vs/run-e/<key>, the key the
@@ -525,6 +633,13 @@ static int env_holds(const char *text) {   /* every NAME=VALUE line is this proc
   }
   return 1;
 }
+/* a file's stat signature, dev:ino:size:mtime-ns (vs.main.fs stat-sig), or "-" (run_: main's Windows stat_sig is the front manifest's) */
+static void run_stat_sig(const char *path, char *sig, size_t n) {
+  struct stat st;
+  if (stat(path, &st) != 0) snprintf(sig, n, "-");
+  else snprintf(sig, n, "%llu:%llu:%lld:%lld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,
+                (long long) st.st_size, (long long) st.st_mtime * 1000000000LL + ENGINE_MTIME_NSEC(st));
+}
 static int stats_hold(const char *paths, const char *stats) {   /* the run cache's rule (vs.main.run run-stats-hit?) */
   const char *p = paths, *s = stats;
   int n = 0;
@@ -536,9 +651,8 @@ static int stats_hold(const char *paths, const char *stats) {   /* the run cache
     if ((size_t) (pe - p) >= sizeof path) return 0;
     memcpy(path, p, (size_t) (pe - p));
     path[pe - p] = 0;
-    if (stat(path, &st) != 0) snprintf(sig, sizeof sig, "-");
-    else snprintf(sig, sizeof sig, "%llu:%llu:%lld:%lld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,
-                  (long long) st.st_size, (long long) st.st_mtim.tv_sec * 1000000000LL + st.st_mtim.tv_nsec);
+    (void) st;
+    run_stat_sig(path, sig, sizeof sig);
     if (strlen(sig) != (size_t) (se - s) || memcmp(sig, s, (size_t) (se - s))) return 0;
     p = pe + 1;
     s = se + 1;
@@ -635,30 +749,33 @@ static int inproc_run(int n, char **av) {
   vs_inproc_exit(vs_inproc_mesh(n - 1, av + 1));   /* av[0] the embedder, av[1] "mesh" */
 }
 #endif
-static int eval_fast(const char *front, int argc, char **argv) {
-  const char *w = getenv("VS_WORKERS"), *x;
+
+/* THE -e ENTRY's slot for this command line: <cache home>/vs/run-e/<sha256 of vs-e-v1\n<tree>\n<cwd>\n<form>> in `dir`,
+ * the `--` position in *dd and the run's thread count in *workers; -1 when the line is not one this runs */
+static int eval_slot(int argc, char **argv, char *dir, size_t dn, int *dd, long *workers) {
+  const char *x;
   if (argc < 3 || (strcmp(argv[1], "-e") && strcmp(argv[1], "--eval"))) return -1;
   if (((x = getenv("VS_RUN_CACHE")) && !strcmp(x, "0")) || ((x = getenv("VS_COMPILE_CACHE")) && !strcmp(x, "0")) ||
       ((x = getenv("VS_MESH_RUN_CACHE")) && !strcmp(x, "0")))
     return -1;
-  int i = 3, dd = argc;
-  for (; i < argc; i++) {
-    if (!strcmp(argv[i], "--")) { dd = i; break; }
+  *dd = argc;
+  for (int i = 3; i < argc; i++) {
+    if (!strcmp(argv[i], "--")) { *dd = i; break; }
     if (strcmp(argv[i], "-q") && strcmp(argv[i], "--quiet")) return -1;
   }
   /* the run's thread count as vs.main.run run-workers gives it: a thread a core, capped by VS_MAX_THREADS; VS_WORKERS
    * (refused there, naming the cap) and a malformed cap are the front's to report */
-  if (w) return -1;
-  long workers = sysconf(_SC_NPROCESSORS_ONLN);
+  if (getenv("VS_WORKERS")) return -1;
+  *workers = sysconf(_SC_NPROCESSORS_ONLN);
   const char *m = getenv("VS_MAX_THREADS");
   if (m) {
     char *end;
     long cap = strtol(m, &end, 10);
     if (!*m || *end || cap < 1) return -1;
-    if (cap < workers) workers = cap;
+    if (cap < *workers) *workers = cap;
   }
-  if (workers <= 1) return -1;
-  char home[PATH_MAX], dir[PATH_MAX + 128], f[PATH_MAX + 192], hex[65];
+  if (*workers <= 1) return -1;
+  char home[PATH_MAX], hex[65];
   const char *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
   if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
   else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
@@ -677,39 +794,104 @@ static int eval_fast(const char *front, int argc, char **argv) {
   sha_update(&s, "\n", 1);
   sha_update(&s, argv[2], strlen(argv[2]));
   sha_hex(&s, hex);
-  snprintf(dir, sizeof dir, "%s/vs/run-e/%s", home, hex);
+  snprintf(dir, dn, "%s/vs/run-e/%s", home, hex);
+  return 0;
+}
+/* the entry in `dir` is whole: its env is this process's, its threads module and map are there, its embedder runs;
+ * the embedder's path in *emb (the caller frees it) */
+static int entry_whole(const char *dir, const char *front, char **emb) {
+  char f[PATH_MAX + 224], *envt;
   /* the front's environment, as front_argv gives it, before the entry's switches are read */
   setenv("VSROOT", ROOT, 1);
   setenv("PWD", CWD, 1);
   setenv("VS_FRONT", front, 1);
-  char *envt, *paths, *stats, *emb;
   snprintf(f, sizeof f, "%s/env", dir);
-  if (!(envt = slurp(f, 0))) return -1;
-  snprintf(f, sizeof f, "%s/paths", dir);
-  paths = slurp(f, 0);
-  snprintf(f, sizeof f, "%s/stats", dir);
-  stats = slurp(f, 0);
-  snprintf(f, sizeof f, "%s/embedder", dir);
-  emb = slurp(f, 0);
-  char tw[PATH_MAX + 192], tcb[PATH_MAX + 224];
-  snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
-  snprintf(tcb, sizeof tcb, "%s.tcb.json", tw);
-#ifdef _WIN32
-  if (emb) host_path(emb);   /* the front wrote the guest's /C:/… */
-  int abs_emb = emb && *emb && emb[1] == ':';
-#else
-  int abs_emb = emb && *emb == '/';
-#endif
-  int ok = paths && stats && abs_emb && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
-           exists(tcb) && access(emb, X_OK) == 0;
+  if (!(envt = slurp(f, 0))) return 0;
+  int ok = env_holds(envt);
   free(envt);
+  snprintf(f, sizeof f, "%s/embedder", dir);
+  *emb = ok ? slurp(f, 0) : 0;
+#ifdef _WIN32   /* the release's rule (R4 windows): the front wrote the guest's /C:/…; the host runs C:/… */
+  if (*emb) host_path(*emb);
+  ok = ok && *emb && **emb && (*emb)[1] == ':' && access(*emb, X_OK) == 0;
+#else
+  ok = ok && *emb && **emb == '/' && access(*emb, X_OK) == 0;
+#endif
+  snprintf(f, sizeof f, "%s/prog.threads.wasm", dir);
+  ok = ok && exists(f);
+  snprintf(f, sizeof f, "%s/prog.threads.wasm.tcb.json", dir);
+  ok = ok && exists(f);
+  if (!ok) { free(*emb); *emb = 0; }
+  return ok;
+}
+/* the entry's sources by content: `sources` (`<sha256> <absolute path>` a line, every file of its `paths`) holds when
+ * each file's bytes are the ones recorded — vs.c's front.sources law (manifest_current), for the -e entry */
+static int entry_sources_hold(const char *dir) {
+  char f[PATH_MAX + 32], line[PATH_MAX + 80], hex[65];
+  snprintf(f, sizeof f, "%s/sources", dir);
+  FILE *in = fopen(f, "r");
+  if (!in) return 0;
+  int n = 0, ok = 1;
+  while (ok && fgets(line, sizeof line, in)) {
+    line[strcspn(line, "\n")] = 0;
+    if (strlen(line) < 67 || line[64] != ' ' || line[65] != '/') { ok = 0; break; }
+#ifdef _WIN32   /* recorded as the front's paths name them, the guest's /C:/…; read as the host's C:/… */
+    host_path(line + 65);
+#endif
+    if (!sha_file(line + 65, hex) || strncmp(hex, line, 64)) ok = 0;
+    n++;
+  }
+  fclose(in);
+  return ok && n > 0;
+}
+/* THE ENTRY CERTIFIED FOR A COMMIT: `sources` (every file of `paths`, hashed), `stats` rewritten to the files' signatures
+ * now (so the front's own run-e-hit agrees), and `commit` last. Only for a clean tree. 1 on success. */
+static int entry_certify(const char *dir, const char *head) {
+  char f[PATH_MAX + 32], sig[128], hex[65], *paths;
+  snprintf(f, sizeof f, "%s/paths", dir);
+  if (!(paths = slurp(f, 0))) return 0;
+  size_t cap = strlen(paths) * 2 + 4096, sl = 0, tl = 0;
+  char *src = malloc(cap + 64 * 1024), *sts = malloc(cap);
+  int ok = src && sts, n = 0;
+  for (char *p = paths, *e; ok && *p; p = e + 1) {
+    if (!(e = strchr(p, '\n'))) { ok = 0; break; }
+    *e = 0;
+#ifdef _WIN32   /* `paths` names the guest's /C:/…: hashed and signed as the host's C:/…, recorded as written */
+    char hp[PATH_MAX + 2];
+    snprintf(hp, sizeof hp, "%s", p);
+    host_path(hp);
+    if (*p != '/' || !sha_file(hp, hex)) { ok = 0; break; }
+    run_stat_sig(hp, sig, sizeof sig);
+#else
+    if (*p != '/' || !sha_file(p, hex)) { ok = 0; break; }
+    run_stat_sig(p, sig, sizeof sig);
+#endif
+    sl += (size_t) snprintf(src + sl, cap + 64 * 1024 - sl, "%s %s\n", hex, p);
+    tl += (size_t) snprintf(sts + tl, cap - tl, "%s\n", sig);
+    n++;
+  }
+  if (ok && n > 0) {
+    snprintf(f, sizeof f, "%s/sources", dir);
+    ok = put_file(f, src);
+    snprintf(f, sizeof f, "%s/stats", dir);
+    ok = ok && put_file(f, sts);
+    char c[48];
+    snprintf(c, sizeof c, "%s\n", head);
+    snprintf(f, sizeof f, "%s/commit", dir);
+    ok = ok && put_file(f, c);
+  } else ok = 0;
   free(paths);
-  free(stats);
-  if (!ok) { free(emb); return -1; }
-  char wn[32];
+  free(src);
+  free(sts);
+  return ok;
+}
+/* the entry's threads module run on its embedder, its stdout printed as run_eval_file_bb prints it; the exit code */
+static int eval_exec(const char *dir, char *emb, long workers, int dd, int argc, char **argv) {
+  char tw[PATH_MAX + 192], wn[32];
+  snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
   snprintf(wn, sizeof wn, "%ld", workers);
   char **av = calloc((size_t) argc + 8, sizeof *av);
-  int n = 0;
+  int n = 0, i;
   av[n++] = emb;
   av[n++] = "mesh";
   av[n++] = tw;
@@ -762,6 +944,83 @@ static int eval_fast(const char *front, int argc, char **argv) {
   }
   fflush(stdout);
   return rc;
+}
+/* the entry's files as last certified: a stat each, no hash (MEASURED 2026-12-01 2:41 AM ET, vsc-commit-r3 N->N+1:
+ * without it an edit not yet committed was not seen — answer.vs 42 -> 43 uncommitted still printed 42 — and only clean
+ * trees cache, John 11:00 PM ET P1). The forms measured name 6-7 files. */
+static int entry_stats_hold(const char *dir) {
+  char f[PATH_MAX + 160], *paths, *stats;
+  snprintf(f, sizeof f, "%s/paths", dir);
+  paths = slurp(f, 0);
+  snprintf(f, sizeof f, "%s/stats", dir);
+  stats = slurp(f, 0);
+  int held = paths && stats && stats_hold(paths, stats);
+  free(paths);
+  free(stats);
+  return held;
+}
+/* THE COMMIT HIT, before any front work: the entry stands for this commit (its `commit` is HEAD), is whole, and its
+ * files are as certified (entry_stats_hold: a stat each; no file is hashed). A file touched since: its certificate is
+ * dropped (the front's -e decides; an entry rebuilt from a dirty tree is never certified). -1 when not run here. */
+static int eval_commit(const char *front, int argc, char **argv, const char *head) {
+  char dir[PATH_MAX + 128], f[PATH_MAX + 160], c[64], *emb = 0;
+  int dd;
+  long workers;
+  if (!*head || eval_slot(argc, argv, dir, sizeof dir, &dd, &workers) < 0) return -1;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
+  if (!entry_whole(dir, front, &emb)) return -1;
+  if (!entry_stats_hold(dir)) { free(emb); unlink(f); return -1; }   /* f is <dir>/commit */
+  return eval_exec(dir, emb, workers, dd, argc, argv);
+}
+/* after the front is current: an entry certified for an EARLIER commit whose sources are byte-identical now is this
+ * commit's (adopted: nothing compiles); an uncertified one whose stats hold (the front's own rule: it was just kept)
+ * is certified for this commit — both only when the tree is clean (`clean`). Then it runs. -1 when not run here. */
+static int eval_fast(const char *front, int argc, char **argv, const char *head, int clean) {
+  char dir[PATH_MAX + 128], f[PATH_MAX + 160], c[64], dm[64], *emb = 0;
+  int dd;
+  long workers;
+  if (eval_slot(argc, argv, dir, sizeof dir, &dd, &workers) < 0) return -1;
+  if (!entry_whole(dir, front, &emb)) return -1;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  int had = read_line(f, c, sizeof c);
+  int held = entry_stats_hold(dir);
+  snprintf(dm, sizeof dm, "%s dirty", head);
+  if (had && *head && !strcmp(c, head)) {   /* the commit hit: this commit's entry, its files untouched since */
+    if (held) return eval_exec(dir, emb, workers, dd, argc, argv);
+    free(emb);
+    unlink(f);   /* <dir>/commit: a file of it touched since; the front's -e decides, certified only on a clean tree */
+    return -1;
+  }
+  if (had && *head && !strcmp(c, dm)) {   /* kept on this commit's dirty tree: served while its files stat as kept */
+    if (held) return eval_exec(dir, emb, workers, dd, argc, argv);
+    free(emb);
+    unlink(f);
+    return -1;
+  }
+  if (had && *head && clean && is_sha(c) && entry_sources_hold(dir) && tree_clean_now()) {   /* certified, not dirty */
+    if (entry_certify(dir, head))
+      fprintf(stderr, "vs: -e: the entry of commit %.12s adopted for %.12s (its sources unchanged)\n", c, head);
+    return eval_exec(dir, emb, workers, dd, argc, argv);
+  }
+  if (!held) { free(emb); return -1; }
+  if (*head && clean) { if (tree_clean_now()) entry_certify(dir, head); else entry_mark_dirty(dir, head); }
+  return eval_exec(dir, emb, workers, dd, argc, argv);
+}
+/* after the front's own -e (a miss): the entry it kept, certified for this commit when the tree is clean */
+static void eval_certify_after(const char *front, int argc, char **argv, const char *head) {
+  char dir[PATH_MAX + 128], f[PATH_MAX + 160], *emb = 0, *paths, *stats;
+  int dd;
+  long workers;
+  if (eval_slot(argc, argv, dir, sizeof dir, &dd, &workers) < 0 || !entry_whole(dir, front, &emb)) return;
+  free(emb);
+  snprintf(f, sizeof f, "%s/paths", dir);
+  paths = slurp(f, 0);
+  snprintf(f, sizeof f, "%s/stats", dir);
+  stats = slurp(f, 0);
+  if (paths && stats && stats_hold(paths, stats)) { if (tree_clean_now()) entry_certify(dir, head); else entry_mark_dirty(dir, head); }
+  free(paths);
+  free(stats);
 }
 
 int main(int argc, char **argv) {
@@ -816,8 +1075,12 @@ int main(int argc, char **argv) {
   snprintf(ENVROOT, sizeof ENVROOT, "VSROOT=%s", ROOT);
   snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", CWD);
 #endif
+  /* THE COMMIT (FRESHNESS IS THE COMMIT, above): read once, no process; "" when the tree has none git wrote */
+  char head[41] = "", stamp[PATH_MAX * 2 + 64], sv[96] = "";
+  int clean = 0;
+  if (!git_head(ROOT, head)) head[0] = 0;
+  char real[PATH_MAX], mine[PATH_MAX], fronts[PATH_MAX + 16];
   if (!front || !*front) {
-    char real[PATH_MAX], mine[PATH_MAX], fronts[PATH_MAX + 16];
     cache_root(cache, sizeof cache);
     if (!realpath(ROOT, real)) die(64, "the tree", strerror(errno));
     snprintf(mine, sizeof mine, "%s", real);
@@ -836,8 +1099,20 @@ int main(int argc, char **argv) {
     snprintf(entry, sizeof entry, "%s/src/vs/main/front.vs", ROOT);
 #endif
     snprintf(seed, sizeof seed, "%s/src/vs/main/front.wasm", ROOT);
+    /* THE TREE'S COMMIT STAMP: <front dir>/commit is `<sha>` when the front was current at that commit on a clean tree,
+     * `<sha> dirty` when the tree had an uncommitted change then. HEAD equal to a clean stamp: the front is current by
+     * construction and its sources are not hashed (the 28-file hash every launch paid); THE -e ENTRY certified for
+     * this commit runs here, before any front work. HEAD moved (or a dirty stamp): the front's own refresh below —
+     * the cached, old front builds the new one — then the stamp is written for this commit. */
+    snprintf(stamp, sizeof stamp, "%s/commit", dir);
+    int stamped = *head && read_line(stamp, sv, sizeof sv) && !strncmp(sv, head, 40);   /* this commit's, clean or not */
+    if (stamped && !strcmp(sv, head) && exists(cur)) {
+      int rc = eval_commit(cur, argc, argv, head);
+      if (rc >= 0) return rc;
+      clean = 1;
+    }
     mkdirs(dir);
-    if (!(exists(cur) && manifest_current(man))) {
+    if (!clean && !(exists(cur) && manifest_current(man))) {
       /* one rebuild at a time: a launch that finds the lock waits for it, then reads the manifest again. The lock names
        * its holder (<lock>/pid); a lock whose holder is gone — a rebuild killed, a box restarted — is taken over, not
        * waited on. MEASURED before (2026-11-26 8:25 AM ET): a rebuild killed at 6:28 AM left <cache>/front/lock, and
@@ -885,18 +1160,42 @@ int main(int argc, char **argv) {
       unlink(lpid);
       rmdir(lock);
     }
+    if (stamped) clean = !strcmp(sv, head);   /* this commit's stamp stands (a front rebuilt under it is current again) */
+    else if (*head) {   /* the stamp for this commit, once: the front is current now */
+      clean = tree_clean();
+      char t[96];
+      snprintf(t, sizeof t, "%s%s\n", head, clean ? "" : " dirty");
+      put_file(stamp, t);
+    }
     front = cur;
   }
   if (!exists(front)) die(74, "no front", front);
 #ifdef _WIN32
   win_mark(2);
 #endif
-  { int rc = eval_fast(front, argc, argv); if (rc >= 0) return rc; }   /* THE -e ENTRY: a standing one runs here */
+  { int rc = eval_fast(front, argc, argv, head, clean); if (rc >= 0) return rc; }   /* THE -e ENTRY: a standing one runs here */
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);
   for (int i = 1; i < argc; i++) av[n++] = argv[i];
   av[n] = 0;
+  {
+    /* a miss of THE -e ENTRY on a clean tree: the front runs as a child, and the entry it kept is certified for this
+     * commit after it (exec would leave nobody to do it, and the next launch would pay the stats) */
+    char ed[PATH_MAX + 128];
+    int edd;
+    long ew;
+    if (*head && clean && eval_slot(argc, argv, ed, sizeof ed, &edd, &ew) == 0) {
+      pid_t pid;
+      int r = posix_spawn(&pid, AOT, 0, 0, av, environ);
+      if (r != 0) die(74, AOT, strerror(r));
+      int st;
+      while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+      int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+      eval_certify_after(front, argc, argv, head);
+      return rc;
+    }
+  }
   execv(AOT, av);
   die(74, AOT, strerror(errno));
   return 74;

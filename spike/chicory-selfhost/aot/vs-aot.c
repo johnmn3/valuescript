@@ -102,6 +102,11 @@
 #ifndef VS_PATH_LIST_SEP
   #define VS_PATH_LIST_SEP ':'   /* PATH's separator (win32/vs_platform.h: ';') */
 #endif
+#ifdef _WIN32
+  #define EXE_SUFFIX ".exe"         /* the native translators are <name>.exe there (no-java-newprog) */
+#else
+  #define EXE_SUFFIX ""
+#endif
 #ifndef VS_DEFAULT_CC
   #define VS_DEFAULT_CC "cc" /* the host's C compiler when CC is unset (win32/vs_platform.h: mingw-w64's "gcc") */
 #endif
@@ -486,6 +491,26 @@ static void c_text_store(const char *cache, const char *cdir) {
  * names one explicitly. Looked up at <cache>/.toolchain/modc-native-<tid16>/HOST/modc, else fetched from the store
  * (VS_AOT_STORE, <aot>/prebuilt) at <store>/modc-native/<tid>/HOST/modc. */
 static int fetch_from_store_rel(const char *rel, const char *dir, const char *dst);
+/* macOS ships /usr/bin/java as a stub launcher whether or not a JDK is installed (it runs the JDK java_home finds, or
+ * prints "Unable to locate a Java Runtime" and fails): it counts only when JAVA_HOME is set or
+ * /Library/Java/JavaVirtualMachines holds a JDK (Actions run 46584046335, macos-latest) */
+static int darwin_stub_without_jdk(const char *c) {
+#if defined(__APPLE__)
+  if (strcmp(c, "/usr/bin/java") != 0) return 0;
+  const char *h = getenv("JAVA_HOME");
+  if (h && *h) return 0;
+  DIR *d = opendir("/Library/Java/JavaVirtualMachines");
+  if (!d) return 1;
+  struct dirent *e;
+  int any = 0;
+  while ((e = readdir(d))) if (e->d_name[0] != '.') { any = 1; break; }
+  closedir(d);
+  return !any;
+#else
+  (void) c;
+  return 0;
+#endif
+}
 static int jvm_reachable(void) {
   const char *j = getenv("JAVA");
   if (j && *j) return 1;
@@ -497,12 +522,26 @@ static int jvm_reachable(void) {
     char c[4200];
     if (L && L < 4096) {
       snprintf(c, sizeof c, "%.*s/java", (int) L, p);
-      if (access(c, X_OK) == 0) return 1;
+      if (access(c, X_OK) == 0 && !darwin_stub_without_jdk(c)) return 1;
     }
     if (!q) break;
     p = q + 1;
   }
   return 0;
+}
+/* the native translators' path arguments: TeaVM's Windows file system (file.c teavm_file_*) takes backslashed paths —
+ * modc.exe given D:/…/module.c could not create it (Actions run 46584046335: CVirtualFile.createFile, "Could not create
+ * file"), so on win32 every '/' becomes '\\'; elsewhere the path is returned as it is. */
+static const char *native_path(const char *p, char *buf, size_t n) {
+#ifdef _WIN32
+  if (!p) return p;
+  snprintf(buf, n, "%s", p);
+  for (char *c = buf; *c; c++) if (*c == '/') *c = '\\';
+  return buf;
+#else
+  (void) buf; (void) n;
+  return p;
+#endif
 }
 static int native_translator(const char *cache, const char *tid, char *out, size_t n) {
   const char *given = getenv("VS_AOT_MODC");
@@ -510,9 +549,9 @@ static int native_translator(const char *cache, const char *tid, char *out, size
   if (jvm_reachable()) return 0;
   char dir[4300], rel[200];
   snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
-  snprintf(out, n, "%s/modc", dir);
+  snprintf(out, n, "%s/modc" EXE_SUFFIX, dir);
   if (access(out, X_OK) == 0) return 1;
-  snprintf(rel, sizeof rel, "modc-native/%s/" HOST "/modc", tid);
+  snprintf(rel, sizeof rel, "modc-native/%s/" HOST "/modc" EXE_SUFFIX, tid);
   if (fetch_from_store_rel(rel, dir, out)) {
     fprintf(stderr, "vs-aot: fetched the native module compiler (toolchain %.12s) from store\n", tid);
     return 1;
@@ -585,7 +624,9 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     t = now_ms();
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
-    char *nargv[] = {nat, (char *) wasm, out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
+    char nw[4400], no[4400], nn[4400];
+    char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(out, no, sizeof no), "--split", SPLIT,
+                     names ? "--names" : 0, (char *) native_path(names, nn, sizeof nn), 0};
     if (native) fprintf(stderr, "vs-aot: no JVM: emitting with the native module compiler %s\n", nat);
     if (!run_kill_retry(native ? nargv : argv, log, &killed) || !exists(out)) {
       ok = 0;
@@ -705,6 +746,24 @@ static void translator_id(char out[65], char ***srcs, int *nsrc) {
   sha_update(&s, line, strlen(line));
   sha_hex(&s, out);
 }
+/* no-java-newprog: ModI translated ahead of time like ModC (native_translator), keyed by the translator id; looked up at
+ * <cache>/.toolchain/modi-native-<trid16>/HOST/modi, else fetched from the store at <store>/modi-native/<trid>/HOST/modi;
+ * used only when no JVM is reachable, or when VS_AOT_MODI names one. */
+static int native_modi(const char *cache, const char *trid, char *out, size_t n) {
+  const char *given = getenv("VS_AOT_MODI");
+  if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+  if (jvm_reachable()) return 0;
+  char dir[4300], rel[200];
+  snprintf(dir, sizeof dir, "%s/.toolchain/modi-native-%.16s/" HOST, cache, trid);
+  snprintf(out, n, "%s/modi" EXE_SUFFIX, dir);
+  if (access(out, X_OK) == 0) return 1;
+  snprintf(rel, sizeof rel, "modi-native/%s/" HOST "/modi" EXE_SUFFIX, trid);
+  if (fetch_from_store_rel(rel, dir, out)) {
+    fprintf(stderr, "vs-aot: fetched the native interpreter translator (translator %.12s) from store\n", trid);
+    return 1;
+  }
+  return 0;
+}
 static void ir_object(const char *wasm, char *out, size_t outn) {
   char cache[4096], dir[4200], tid[65], mhex[65], key[65], line[256], lock[4400], log[4400], tmp[4400], jar[4400],
        cls[4400], clsclass[4500], clstmp[4500];
@@ -724,11 +783,13 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   if (!take_lock(lock, out)) return;
   snprintf(log, sizeof log, "%s.log", out);
   remove(log);
-  if (!ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
+  char nat[4400];
+  int native = native_modi(cache, tid, nat, sizeof nat);   /* no JVM: ModI as a native executable */
+  if (!native && !ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
   /* every source of the module compiler's directory, with the Endive patch, compiled once per translator id */
   snprintf(cls, sizeof cls, "%s/.toolchain/modi-%.16s", cache, tid);
   snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModI.class", cls);
-  if (!exists(clsclass)) {
+  if (!native && !exists(clsclass)) {
     const char *javac = getenv("JAVAC");
     char enc[4400];
     encoding_patch(enc, sizeof enc);
@@ -761,7 +822,10 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
     snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModI", (char *) wasm,
                     tmp, 0};
-    if (!run(argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
+    char nw[4400], nt[4400];
+    char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(tmp, nt, sizeof nt), 0};
+    if (native) fprintf(stderr, "vs-aot: no JVM: translating with the native ModI %s\n", nat);
+    if (!run(native ? nargv : argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
   }
   if (rename(tmp, out) != 0) { remove(tmp); unlock(lock); die(72, "translator: publish", out); }
   remove(log);
@@ -1184,6 +1248,13 @@ int main(int argc, char **argv) {
     fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
+  }
+  if (!strcmp(argv[1], "--translator-id")) { /* the interpreter translator's id (ModI's key, no-java-newprog) */
+    char trid[65], **srcs = 0;
+    int nsrc = 0;
+    translator_id(trid, &srcs, &nsrc);
+    printf("%s\n", trid);
+    return 0;
   }
   if (!strcmp(argv[1], "--toolchain-id")) {
     toolchain_id(tid);

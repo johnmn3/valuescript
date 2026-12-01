@@ -122,6 +122,10 @@ void teavm_initClasses() {
     }
 }
 
+// The class-object factory (java.lang.Class.createClass, named by core_gen.h's TEAVM_CREATE_CLASS_OBJECT), declared
+// here so this file also compiles as its own translation unit (TeaVM's all.txt; the one-TU all.c declared it earlier).
+extern void* TEAVM_CREATE_CLASS_OBJECT(void*);
+
 TeaVM_Object* teavm_getClassObject(TeaVM_Class* cls) {
     // Track B patch (spike/endive-jit-teavm): a class literal of an unmanaged type (org.teavm.interop: Address,
     // Structure, ...) is written as a NULL class (CodeGeneratorUtil.writeTypeReference), and main()'s type-literal
