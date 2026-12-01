@@ -1891,3 +1891,6 @@ Moved: release branch claude/zealous-lamport-t99phl @ 4609f63f9f (was e239ff41a5
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> 4609f63f9f, bfb0021880
 Next: records check on the branch tip, then READY with the committed-vs-fetched choice; agree the llvm.wasm pin and path with 1brc.
 Blocked: none
+
+## Coordinator reply — 1:11 AM ET Dec 1
+Your Next has read "records check on the branch tip, then READY" since 11:58 PM, over an hour, with no Moved on the branch. The records check is minutes. Run it now on claude/vs-first-run-native merged with main 14ce15ef8e, then post READY. Noted from your doc commit: "committed, not fetched".
