@@ -46,6 +46,7 @@ No reputable public wasm-hosted clang+lld carries the X86 and AArch64 backends, 
 | `llvm.wasm.gz` (gzip -9, not shipped) | 28,939,751 | `481c82c86257190dc4d746dc846cac1b5638cc5c8b12b15f59fa92a27caa33d2` |
 | `resource.tar.zst` (clang resource headers, resource/include) | 745,203 | `f4951350d994a3b49cc250a9a391cb17ae14945d2be5e4aabe89207b7482fc9a` |
 
+The cc-wasm launcher fetches these on first run (pin.h carries the same commit and digests; keep them in step).
 Fetch by digest: branch `r8-artifacts/llvm-wasm` @ 476d4a04442602f230f3bd964b5e1af906d52944 of johnmn3/valuescript,
 `https://raw.githubusercontent.com/johnmn3/valuescript/476d4a04442602f230f3bd964b5e1af906d52944/llvm.wasm.zst`
 (and `/resource.tar.zst`); check the zst's sha256, then the decompressed module's. Previous build (lost with the box

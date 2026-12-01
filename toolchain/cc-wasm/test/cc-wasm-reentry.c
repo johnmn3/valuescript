@@ -121,25 +121,25 @@ int main(int argc, char **argv) {
     snprintf(h, sizeof h, "VS_CC_WASM_HOST=%s", HOST);
     snprintf(ncc_self, sizeof ncc_self, "VS_CC_WASM_NATIVE_CC=%s", LAUNCHER);
     {
-      const char *e[] = {cc, h, "VS_CC_WASM_NATIVE_CC=", "VS_CC_WASM_ACTIVE=", 0};
+      const char *e[] = {cc, h, "VS_CC_WASM=/bin/true", "VS_CC_WASM_NATIVE_CC=", "VS_CC_WASM_ACTIVE=", 0};
       rc = run(e, &ms);
       printf("  CC=launcher, no native CC: exit %d, %d ms\n", rc, ms);
       check(rc == 0, "CC = the launcher: the host gets no CC, so it does not start the launcher again");
     }
     {
-      const char *e[] = {cc, h, "VS_CC_WASM_NATIVE_CC=/bin/true", "VS_CC_WASM_ACTIVE=", 0};
+      const char *e[] = {cc, h, "VS_CC_WASM=/bin/true", "VS_CC_WASM_NATIVE_CC=/bin/true", "VS_CC_WASM_ACTIVE=", 0};
       rc = run(e, &ms);
       printf("  native CC /bin/true: exit %d, %d ms\n", rc, ms);
       check(rc == 0, "VS_CC_WASM_NATIVE_CC is the host's CC");
     }
     {
-      const char *e[] = {cc, h, ncc_self, "VS_CC_WASM_ACTIVE=", 0};
+      const char *e[] = {cc, h, "VS_CC_WASM=/bin/true", ncc_self, "VS_CC_WASM_ACTIVE=", 0};
       rc = run(e, &ms);
       printf("  native CC = the launcher (misconfigured): exit %d, %d ms\n", rc, ms);
       check(rc == 125 && ms < 10000, "a CC that leads back to the launcher: the nested launch exits 125 at once, no recursion");
     }
     {
-      const char *e[] = {cc, h, "VS_CC_WASM_NATIVE_CC=", "VS_CC_WASM_ACTIVE=1", 0};
+      const char *e[] = {cc, h, "VS_CC_WASM=/bin/true", "VS_CC_WASM_NATIVE_CC=", "VS_CC_WASM_ACTIVE=1", 0};
       rc = run(e, &ms);
       printf("  VS_CC_WASM_ACTIVE preset: exit %d, %d ms\n", rc, ms);
       check(rc == 125, "VS_CC_WASM_ACTIVE set: the launcher refuses before it execs anything");
