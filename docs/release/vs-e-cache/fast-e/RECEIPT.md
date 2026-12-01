@@ -54,3 +54,20 @@ RUN-TRIP's form number (`(throw "boom")` reads `form 1`, the slow path `form 0`)
 number rebased (a .vs reader of the p.rec stream) or a builder switch. Below ~1 s needs what this lane may not touch:
 a form module that IMPORTS a core precompiled once by content (pairlink is the kernel's), and a resident builder (a
 booted image or a long-lived vs-embed-native mesh) — a coordinator / John call.
+
+## Step 1 landed — THE PRINTER WINDOW (bin/vs ewin + toolchain/eval-window.vs), 3:44 AM ET 2026-12-01
+The printer is `(def vs-e-render <eval-render.vs>)`, compiled once per commit and switches as its own window
+(<cache>/vs/run-e-leg/printer/<commit>/<FNV>); a new expression compiles only its own forms (`compile pair w1:…`, the
+builder argv the leg's own `--print-argv compile` prints, taken only when it composes nothing), its records renumbered
+form k+1 -> k by toolchain/eval-window.vs (a .vs reader/writer of THE PAIR's record stream), linked after the printer's
+run over the template the leg's core-modules.awk picks, then `wasmtime compile`. Any anomaly (a compose, an X/U row,
+an unresolved callee, a form naming vs-e-render or reflecting on its ns, a missing template) falls back to the leg's
+whole compile — never a different answer. VS_E_WINDOW=0 turns it off.
+| tree | add-a | add-b | defn-call | str-op | float-op | throw | median | load | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| lane, printer window | 3157 | 2913 | 2893 | 2827 | 3115 | 3147 | 3115 | 11.9-12.9 | 6/6 ok (throw: `RUN-TRIP form 0 throw boom<N>`, exit 1, = slow path) |
+`time bin/vs -e` new exprs: user 3.5-3.6 s, wall 2.8-3.1 s (load ~11); before this step user 6.0 s, wall 5.0-6.1 s.
+Warm repeat of identical text: 0.030 s (user 0.022 s). The first new expression on a new commit also mints the
+printer window (~2 s once).
+Trace of one new expression (wall): builder `compile pair` of the form 0.92 s · eval-entry 0.65 s · `wasmtime compile`
+0.58 s (2.2 s user: the whole core again) · leg --print-argv 0.33 s · rebase + link ~0.3 s.
