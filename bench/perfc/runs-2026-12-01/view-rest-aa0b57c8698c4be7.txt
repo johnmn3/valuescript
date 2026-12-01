@@ -1,0 +1,16 @@
+THE VIEW, AT REST over the persistent layout (a record arriving as an argument, read in place) — second pair — perf-C, 2026-12-01 10:21 AM ET
+box: 4 cores, load about 3 · tree perfc/view-rest 809aab258899 · pair aa0b57c8698c4be7 · shipped fa6ad04c38609363 · one thread · ONE process a side
+RESULT: A REGRESSION ON ITS OWN ROW. NOT FOR LANDING.
+   record that arrives as an argument, (:a r) summed: shipped 1,025 ns and 0.87 allocations a read -> this pair 2,474 ns and 1.87.
+   cause NOT determined. Two candidates, neither checked: the emitter's arm is not taken in this function (then the read is a plain call whose layout literals are boxed), or it is taken and its guard misses (then the same call follows the guard).
+   the in-frame rows are the first pair's (unchanged); test/vs/view_type_test.vs passes.
+== this pair
+   ROW record-field (:a r), built in the frame ns 1.08931 allocs 2.0E-5 = 500000
+   ROW record-new (:b (R. i 2)) ns 1.04863 allocs 2.0E-5 = 200000
+   ROW two records a pass ns 1.4836 allocs 3.0E-5 = 9999900000
+   ROW deftype-field (.-a t), built in the frame ns 1.13667 allocs 2.0E-5 = 500000
+   ROW deftype-new (.-b (T. i 2)) ns 1.03905 allocs 2.0E-5 = 200000
+   ROW record still named (built once) ns 10.72549 allocs 2.2E-4 = 500002
+   ROW record that arrives as an argument (not this unit) ns 2473.66803 allocs 1.86895 = 500000
+   DONE
+   rc 0
