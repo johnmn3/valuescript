@@ -75,29 +75,65 @@ fi
 }
 # THE FIRST RUN FETCHES A PINNED ENGINE when one exists for this host (John 2026-12-01 2:48 PM ET): no compile.
 # Digest-pinned on r8-artifacts/engine-native (toolchain/engine-prebuilt/pin.h, the same shape as cc-wasm/pin.h).
-# A host without a pin, a digest mismatch, VS_PREBUILT=0 or VS_ENGINE=wasmtime falls through to vs_boot (clang.wasm).
-vs_prebuilt() {
-  [ "${VS_ENGINE:-}" = wasmtime ] && return 0
-  [ "${VS_PREBUILT:-1}" = 0 ] && return 0
-  [ -x "$n" ] && return 0
-  local r
-  case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; esac
-  [ -f "$r/toolchain/engine-prebuilt/fetch.sh" ] || return 0
-  bash "$r/toolchain/engine-prebuilt/fetch.sh" "$(cd "$r" && pwd)" || return 0
+# A stale engine (out/vs exits 78: a pull changed engine sources) is replaced the same way — fetch the pin again,
+# never a clang.wasm self-build (MEASURED on John's Mac, 2026-12-01: a stale vs-aot.c rebuilt the front in 2359 s).
+# A host with no pin, or a pin that is itself stale for this tree, fails immediately with a message. The clang.wasm
+# boot is only for an explicit VS_PREBUILT=0 (a developer self-build). VS_ENGINE=wasmtime still takes the leg below.
+vs_tree() { case "$d" in /*) echo "$d/.." ;; *) echo "$PWD/$d/.." ;; esac; }
+vs_host() {
+  case "$(uname -s)-$(uname -m)" in
+    Linux-x86_64|Linux-amd64) echo linux-x86_64 ;;
+    Linux-aarch64|Linux-arm64) echo linux-aarch64 ;;
+    Darwin-arm64) echo darwin-aarch64 ;;
+    Darwin-x86_64) echo darwin-x86_64 ;;
+    MINGW*|MSYS*|CYGWIN*|Windows_NT-*) echo windows-x86_64 ;;
+    *) echo "$(uname -s)-$(uname -m)" ;;
+  esac
 }
-vs_prebuilt
-vs_boot
-# A STALE ENGINE (a pull changed its sources: out/vs exits 78 before running anything) is rebuilt the same way, with
-# clang.wasm, and the call runs again on it — never "run cc". VS_BOOT=0 keeps the old stop.
+vs_fetch() { # vs_fetch [refresh] — 0 when out/vs is present after the call
+  [ "${VS_ENGINE:-}" = wasmtime ] && return 0
+  [ "${VS_PREBUILT:-1}" = 0 ] && return 1
+  local r
+  r="$(cd "$(vs_tree)" && pwd)"
+  [ -f "$r/toolchain/engine-prebuilt/fetch.sh" ] || return 1
+  if [ "${1:-}" = refresh ]; then
+    rm -f "$n" "${n}.exe" "${n%/vs}/vs.exe"
+  fi
+  [ -x "$n" ] || [ -x "${n}.exe" ] && return 0
+  bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r"
+}
+vs_refuse_compile() { # vs_refuse_compile <why>
+  echo "vs: $1" >&2
+  echo "vs: this checkout will not compile the native engine (a self-build can take hours). VS_ENGINE=wasmtime uses the interpreter; VS_PREBUILT=0 allows a clang.wasm self-build." >&2
+  exit 69
+}
+vs_fetch
+if [ "${VS_PREBUILT:-1}" = 0 ]; then
+  vs_boot
+fi
 # `-e` is native too: the packed eval-any (vs.c eval_any_run) answers a first form in ~2 s, and this commit's snapshot
 # in ~25-40 ms. The earlier skip of native -e (coordinator 10:56 AM ET 2026-12-01: 196 s to compile the form's object,
 # vs 2.8 s on the leg) no longer applies once the tarball holds eval-any. VS_ENGINE=wasmtime still takes the leg below.
 if [ "${VS_ENGINE:-}" != wasmtime ] && [ -x "$n" ]; then
-  [ "${VS_BOOT:-1}" = 0 ] && exec "$n" "$@"
   "$n" "$@"; rc=$?; [ $rc = 78 ] || exit $rc
-  echo "vs: (no cc needed) rebuilding the stale engine with clang.wasm + lld.wasm now" >&2
-  rm -f "$n" "${n%/vs}/boot.failed"; vs_boot
-  [ -x "$n" ] && exec "$n" "$@"
+  # stale: replace with the pinned prebuilt, never clang.wasm
+  if [ "${VS_PREBUILT:-1}" = 0 ]; then
+    echo "vs: the native engine is stale; VS_PREBUILT=0, rebuilding with clang.wasm + lld.wasm" >&2
+    rm -f "$n" "${n%/vs}/boot.failed"; vs_boot
+    [ -x "$n" ] && exec "$n" "$@"
+    vs_refuse_compile "the stale engine was not rebuilt"
+  fi
+  echo "vs: the native engine is stale for this tree; fetching the pinned $(vs_host) prebuilt (no compile)" >&2
+  rm -f "$n" "${n%/vs}/boot.failed"
+  if vs_fetch refresh && [ -x "$n" ]; then
+    "$n" "$@"; rc=$?
+    [ $rc = 78 ] && vs_refuse_compile "the pinned $(vs_host) engine is also stale for this tree (the pin is older than these engine sources)"
+    exit $rc
+  fi
+  vs_refuse_compile "could not fetch a pinned $(vs_host) engine to replace the stale one"
+fi
+if [ "${VS_ENGINE:-}" != wasmtime ] && [ ! -x "$n" ]; then
+  vs_refuse_compile "no pinned $(vs_host) prebuilt engine is available (no pin, a digest mismatch, or the fetch failed)"
 fi
 # THE -e ENTRY ON THE LEG (John 7:06 PM ET 2026-11-30: a fresh clone's warm `bin/vs -e "(+ 1 2 3)"` took 2.3-2.6 s on his
 # Mac, every time; coordinator 7:53 PM ET: the gate — a fresh clone, no aot/out, no user cc, the second `vs -e` <= 50 ms,
