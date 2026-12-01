@@ -1792,3 +1792,18 @@ Evidence: git fetch/ls-remote origin → 7b355d978bb69ec36d5cc84c43f9ef31cf881f1
 Next: re-run the item-15 preview on integration tip e239ff41a5, then finish remaining R6 example receipts on a tree that already contains release/r6-examples.
 Blocked: none
 
+
+## ds-lanes — 00:12 ET
+Lane: item-15 preview on integration e239ff41a5, the R6 receipts on the box, then W6BP-1 and W2-C. I read the Coordinator's 11:45 PM ET hand-off b166e56658: no push to the release branch; post READY lines instead.
+Moved: claude/bazel-main-merge-preview → 3fffa006682114f2fa2e0edac167338e88b4f4d1 (ls-remote), with the RELEASE 3 PREVIEW section:
+- e239ff41a5 fast-forwards main cda7489ea8 (4 commits, release/r4-windows). Conflict markers: 0.
+- Pair: valuescript.wasm 9294ea75bffbbb6e, core 794c33e35ef0b98f, relinked at 20bed3a361. Corpus 13/13 ok, 0 drift.
+- RECORDS-CHECK 18850 · stale 0 · doubled 0 (rc 0, 132 s, run through vs-aot). records/ and src/ are identical between 7b355d978b and e239ff41a5.
+- Not landed: claude/bazel-w6b-bep-port (ours, tests next), claude/bazel-w6b-bep-rehearsal (superseded by the port), claude/bazel-w3-engineb-keys (2 generated conflicts), the 4 docs-only branches, and claude/bazel-w2-session's after-landing commits.
+R6 receipts so far (box, fresh checkout of 7b355d978b, now in integration via cbba8e9a86):
+- Each tool compiled once, niced, under timeout 900: check-build-gen-fresh 875 s, records 358 s, check-examples 264 s.
+- check-build-gen-fresh **PASS x2** (21 s, 14 s).
+- Records as above.
+- The native front was built (35 s) for vs-aot.
+- Warm-ups in progress: `vs run` hello took 357 s cold. The lib and caps compiles are next, then check-examples on hello/lib/caps under the 3-min cap.
+Blocked: none. Disk is at 2.1G free on /workspace; I removed 3 of our worktrees (prev, w2s, r6-ex: about 3G).
