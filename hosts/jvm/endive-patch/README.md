@@ -1,6 +1,6 @@
 # Our endive build: 1.2.0 plus a per-function compile cache
 
-`compiler-1.2.0-vs-fncache.6.jar` is endive's `compiler` module
+`compiler-1.2.0-vs-fncache.7.jar` is endive's `compiler` module
 (github.com/bytecodealliance/endive, tag `1.2.0`, commit
 `9e7aee0e645c8e5bef3e5cee329f848e0062af07`) with the patch series in this directory
 applied. Every other endive module (runtime, wasm, wasi, log) stays 1.2.0 from Maven
@@ -78,6 +78,14 @@ any other runner.
      program is done returns true, and the store then hashes keys in parallel.
    - With `-Dendive.compile.trace=true`, the store prints its own trace line (`storeKeys`, `storeRecords`).
 
+7. `0007`:
+   - **Smaller groups.** With parallel emission, a FuncGroup class holds 1024 functions, not 2048, so fib's 10,016
+     functions make 10 classes instead of 5 and keep 8 cores busy. Cold compile is 9% faster and compile+run 8% faster
+     (n=9, 1024 vs 768, 1280 and 2048; `docs/perf-endive-jit/receipts/track-a/cold/group-size.txt`).
+     Records from 2048-function groups are not reused, since the group size is part of their keys.
+   - The trace adds the cache's own compile-time work: `cacheProbe`, `lineage`, `storeSync`. On cold fib these come
+     to 5-20 ms in total.
+
 endive's whole-module `Cache` stays in front: a hit loads its classes and never consults the
 function cache.
 
@@ -94,14 +102,14 @@ build is javac in process over the module's sources, against the Maven Central
 runtime, wasm and asm jars.
 
 ```
-clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order (0001-0006)
-clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.6.jar
+clojure -M:endive-patch prepare <dir>   # clone tag 1.2.0 (checks the commit), git apply endive-patch/*.patch in order (0001-0007)
+clojure -M:endive-patch build <dir>     # javac --release 11 + a deterministic jar -> endive-patch/compiler-1.2.0-vs-fncache.7.jar
 clojure -M:endive-patch check <dir>     # rebuild and compare byte for byte with the committed jar
 ```
 
 The jar is reproducible: sorted entries, fixed timestamps and a fixed manifest.
 `check` passes on a fresh `prepare`. Its sha256 is
-`58b915d0722fae8c360600e6dcf91b0a1b82bb1f01397317eee11d58ccbb6508` (1.2.0-vs-fncache.6).
+`e0fd7be038d16c91dc02e4db5fa4c156b80198aa452b8917b188e60d166ef71a` (1.2.0-vs-fncache.7).
 
 To change the patch:
 
