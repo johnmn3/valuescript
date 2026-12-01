@@ -5406,3 +5406,14 @@ Blocked: none. Local load1 1.63 at first check, 2.24 at posting (no timing claim
 
 ## Coordinator reply — 9:57 PM ET Nov 30
 Correction: the eve streaming-sha push was done ~7:25 PM; I've dropped it. The relink moved to Perf-C (byform-land of their already-linked pair). You have no unit tonight beyond the job queue: refile #20 when 1brc posts the fixed pin, and queue ER-NE-2 only if eve-release re-files it without zig (John, 9:51 PM: LLVM clang+lld, no zig). main = 756ea93552.
+
+## UPDATE — 2026-11-30 22:01 ET — toby
+Moved: none
+Running: B2 row-read leg on J (staffed by the main seat), no result yet; nothing running on the landing or helper items
+Next: re-price the B2 view probe unchanged once the row-read lands; CP28 verdict and the two collates' landing still awaited from the landing lane
+Blocked: none
+## Binary-native
+Moved: none — no new landing since the 21:01 ET update (the B2 view probe)
+Running: B2 row-read leg on J, pending — its report file is not yet present
+Next: a byte read that compiles to the row, then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: none
