@@ -577,7 +577,13 @@ static void entry_mark_dirty(const char *dir, const char *head) {
 static int put_file(const char *path, const char *text) {
   char tmp[PATH_MAX + 32];
   snprintf(tmp, sizeof tmp, "%s.%ld", path, (long) getpid());
+#ifdef _WIN32   /* binary: a text-mode "\n" is written "\r\n", and `stats` is compared byte for byte (stats_hold, and
+                 * the front's run-e-hit) — run 46605406111: every warm -e failed its stats, re-certified (git diff,
+                 * ~1.1 s) and wrote "\r\n" again: 1157-1718 ms a launch */
+  FILE *f = fopen(tmp, "wb");
+#else
   FILE *f = fopen(tmp, "w");
+#endif
   if (!f) return 0;
   int ok = fputs(text, f) >= 0;
   if (fclose(f) != 0) ok = 0;

@@ -525,6 +525,39 @@ static void *mrun_main(void *arg) {
     __atomic_store_n((uint32_t *) (mbase() + m_tcb_base + 4), 1u, __ATOMIC_SEQ_CST);
   return NULL;
 }
+#ifdef _WIN32
+/* THE OBJECT'S MEMO (Windows): mmodule_object asks vs-aot --build for the module's object every launch — a second
+ * process and a hash of the module (3 MB: the 9.3 ms "module" phase of Actions run 46605406111, Windows' CreateProcess
+ * its most). The answer is memoised by the module's and the engine's signatures (size and mtime-ns each: Windows' stat
+ * has no inode), and used while that object is there; any change asks vs-aot again. */
+static void mobject_memo(const char *path, char *so, size_t cap) {
+  struct stat sm, se;
+  const char *home = getenv("HOME"), *cd = getenv("VS_MESH_CWASM_DIR");
+  char dir[4200], memo[4600], eng[4200];
+  snprintf(eng, sizeof eng, "%s.exe", engine_path);
+  if (stat(path, &sm) || (stat(eng, &se) && stat(engine_path, &se))) { mmodule_object(path, so, cap); return; }
+  if (cd && *cd) snprintf(dir, sizeof dir, "%s/memo", cd);
+  else snprintf(dir, sizeof dir, "%s/.cache/vs-hosts/vs-embed-native-mesh/memo", home ? home : ".");
+  snprintf(memo, sizeof memo, "%s/obj-%lld-%lld.%09ld-%lld-%lld.%09ld", dir, (long long) sm.st_size,
+           (long long) sm.st_mtim.tv_sec, sm.st_mtim.tv_nsec, (long long) se.st_size, (long long) se.st_mtim.tv_sec,
+           se.st_mtim.tv_nsec);
+  FILE *m = fopen(memo, "rb");
+  if (m) {
+    size_t k = fread(so, 1, cap - 1, m);
+    fclose(m);
+    so[k] = 0;
+    so[strcspn(so, "\r\n")] = 0;
+    if (*so && access(so, R_OK) == 0) return;
+  }
+  mmodule_object(path, so, cap);
+  if (mkdirs_m(dir)) {
+    char tmp[4700];
+    snprintf(tmp, sizeof tmp, "%s.%d.tmp", memo, (int) getpid());
+    FILE *f = fopen(tmp, "wb");
+    if (f) { fprintf(f, "%s\n", so); if (fclose(f) || rename(tmp, memo)) unlink(tmp); }
+  }
+}
+#endif
 static void musage(void) {
   fprintf(stderr, "usage: vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]\n");
   exit(2);
@@ -561,7 +594,11 @@ static int mesh_main(int argc, char **argv) {
   }
   mload_sidecar(path);
   char so[4600];
+#ifdef _WIN32
+  mobject_memo(path, so, sizeof so);
+#else
   mmodule_object(path, so, sizeof so);
+#endif
   mmodule_key(path);
   if (getenv("VS_MESH_PRECOMPILE_ONLY")) return 0;
   mmod = module_open(so);

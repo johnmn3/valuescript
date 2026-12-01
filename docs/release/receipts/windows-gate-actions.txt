@@ -58,3 +58,12 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             Next (Windows only): the snapshot written sparse and mapped by its allocated ranges only (the 18 ms map
             was the whole file read, zero pages too); the system timer at 1 ms in the in-process mesh (Windows'
             15.6 ms tick under every timed wait); VS_TIME=1 phases of vs.exe itself (from the process's creation).
+46605406111 41757ba9a6  https://github.com/johnmn3/valuescript/actions/runs/46605406111 — GATE FAIL on time, a regression from the
+            merged tip's commit-keyed -e: cache restored (prefix), first run 6 in 7135 ms; warm 1578 1532, then
+            1355 1219 1157 1190 1172 ms; spawned 1411 1718 1322; empty spawn 10 ms. VS_TIME: created->main 6.4, engine
+            6.8, front 7.7, entry held 1179.0 ms — vs.c's put_file wrote `stats` in text mode ("\r\n"), stats_hold
+            compares bytes, so every launch failed the entry, re-certified (git diff, ~1.1 s) and wrote "\r\n" again.
+            Mesh (in-process, VS_MESH_STATS): module 9.3 (vs-aot --build spawned for the object's path every launch),
+            snapshot map 11.7 (was 18.1: sparse), main_end 31.2, exit 46.0 ms. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix (Windows only): put_file binary; the module object's path memoised by the module's and vs-aot's
+            size+mtime-ns (no vs-aot spawn on a warm launch).
