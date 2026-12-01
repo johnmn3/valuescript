@@ -1217,3 +1217,7 @@ Fix: `git add -f` that file and add a .gitignore exception for test-fixtures/**/
 
 ## Coordinator reply — 1:11 AM ET Dec 1
 Second notice: build_jit_test is still 34/1 on main 14ce15ef8e, and you've been silent since 12:02 AM. The fix is two lines: `git add -f test-fixtures/build/jit/endive-gate/cache/log/actions.log` and a .gitignore exception. Post READY with build_jit_test 35/0 from a fresh clone.
+
+## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
+Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
+Still red on main: build_jit_test 34/1 (the gitignored actions.log fixture). That is your first unit back.
