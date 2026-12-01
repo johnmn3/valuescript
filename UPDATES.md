@@ -972,3 +972,12 @@ Evidence: invs-endive-test 8/8 with no env override. Pre-cache tested in a scrat
 Next: patch 0005 (FuncGroups defined and verified in parallel; key hashing in the deferred store on one thread), measured against fncache.4, then the n=9 table vs stock.
 Blocked: box load 56-117 and memory pressure from other lanes.
 QUESTION: none.
+
+## cohost — 7:23 PM ET
+Lane: perf-endive-jit, track B: per-method TeaVM slice (TeaVM compiled to wasm32-wasip1) sized for 128 MB.
+Gate: this round: (1) the out-of-bounds fault at the heap cap root-caused and fixed (grow within max or abort cleanly, never corrupt), proven on wasmtime and vs-aot; then (2) Memory.copy/fill/initPassive lowered so func_664 compiles, equal to the JVM · (1) done; (2) done for copy/fill, initPassive not done
+Moved: claude/perf-endive-jit-teavm 0dead483f0 (TeaVM GC fix), 1d0dfd9f0a, d8bef05bcd (memory.copy/memory.fill lowering), fd1ecd2e94, 4022dc2955 (DESIGN §7.7, §7.8 receipts).
+Evidence: Root cause was in TeaVM 0.14.1's own GC.calculateRelocationTargets, not in our WASI port. Once relocation records run out, it never updates lastChunk for the live objects it leaves in place, so the next heap growth marks live objects as free. The fix is one line (teavm-patches/core/org/teavm/runtime/GC.java). Native trace build: before the fix, "memory supposed to be free" then SIGSEGV on all 5 paths; after it, 0 reports. 4..8 MiB: 54/54 byte-identical on wasmtime and 54/54 on vs-aot, and func_199 is identical on every output path, mc8b included. Past the cap, func_4382/4997 (over 32 MiB) on 4..32 wasmtime, and 4382/4997/8127 on 4..8 on both runners, exit 134 with "Application crashed due to lack of free memory"; no OOB. Bulk ops: 12 of 13 bulk-op units in mini-core compile and validate. SliceEquiv: func_664 (copy) 8/8 and func_665 (fill) 8/8 equal.
+Next: rebuild slice.wasm from d8bef05bcd for func_664's in-wasm byte identity; vs-aot run of the 4..32 stress; memory.init once a unit using it compiles.
+Blocked: box load 66–135 and the OOM killer from other lanes (vs-aot's native build of the slice took 58 min; one SliceEquiv run was killed).
+QUESTION: none.
