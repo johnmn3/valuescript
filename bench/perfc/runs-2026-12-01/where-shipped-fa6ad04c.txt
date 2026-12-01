@@ -1,0 +1,31 @@
+where a vector reduce's time goes on the shipped pair — perf-C, 2026-12-01 ~1:31-1:46 AM ET
+box: 4 cores, load 0.5-1.5 · tree main 9315f85707f6 · shipped pair fa6ad04c38609363 · wasmtime 45.0.1 leg · one thread · one process a block
+command: [switch] VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 1 bench/perfc/where_rows.vs
+rows: ns an element (median and min of 5 timed runs of 20 calls over a 1,000-long vector), allocations an element
+
+== default switches
+CHECK 499500 499500 499500 500500 499500 499500
+ROW nth-loop med 185.4254 min 169.0734 allocs/el 0.002
+ROW nth-only med 287.49335 min 284.67245 allocs/el 0.002
+ROW reduce-plain med 1307.87065 min 1273.30605 allocs/el 1.651
+ROW reduce-fn med 1426.16565 min 1390.7426 allocs/el 1.641
+ROW reduce-map-inc med 1222.1207 min 1212.3241 allocs/el 1.644
+ROW seq-loop med 3691.2482 min 3637.0444 allocs/el 2.548
+ROW doseq-atom med 9210.85995 min 8921.4027 allocs/el 3.825
+
+== VS_F6=0
+ROW nth-loop med 178.1586 min 167.645 allocs/el 0.004
+ROW nth-only med 264.9382 min 255.01775 allocs/el 0.004
+ROW reduce-plain med 1308.1047 min 1278.8663 allocs/el 1.642
+ROW reduce-fn med 1512.89055 min 1351.44255 allocs/el 1.643
+ROW reduce-map-inc med 172.73385 min 171.1849 allocs/el 0.007
+ROW seq-loop med 3859.07505 min 3605.7068 allocs/el 2.55
+ROW doseq-atom med 10690.8692 min 9074.01325 allocs/el 3.827
+== VS_F1=0
+ROW nth-loop med 201.7429 min 190.1729 allocs/el 0.008
+ROW nth-only med 301.56265 min 289.32405 allocs/el 0.008
+ROW reduce-plain med 1288.6244 min 1203.0843 allocs/el 1.657
+ROW reduce-fn med 1364.12175 min 1320.36435 allocs/el 1.647
+ROW reduce-map-inc med 2242.09875 min 2180.37 allocs/el 1.698
+ROW seq-loop med 3860.6913 min 3715.5214 allocs/el 2.554
+ROW doseq-atom med 9238.6764 min 9133.6042 allocs/el 3.831
