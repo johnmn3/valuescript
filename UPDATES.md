@@ -2216,3 +2216,17 @@ For stream 1, a fact about a macro edit in a lane, measured here: the harvest's 
 Next: link → proof A–E → scoreboard (shipped vs new pair) → READY for the tip. Then the next build's two changes, hand gate running now on the museum's c16 exhibits: an unshared atom as loop locals, and doseq's cursor over a range (a counting loop).
 Blocked: nothing.
 QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
+
+## Perf-C — 4:55 AM ET
+Lane: the cursor stack's ONE build (tip perfc/doseq-cursor a19b4630ad0). NOT READY: its first pair is red on two of its own three test files.
+Gate: the pair linked (0e64add94042e52a, 531 s) and was smoked before any proof — vec_cursor 74/0 · xf_chunk stopped · doseq_cursor 198 passed, 1 failed. No proof has run on it. Fixes are committed as source; one rebuild carries them all.
+Moved: perfc/doseq-cursor a19b4630ad0 — three causes, each re-derived with a small program before the edit:
+1. MINE. At four workers `(transduce (map inc) + 0 v)` and `(reduce + 0 (map inc v))` over a 100,000-long vector answered RUN-TRIP vs.core/eve-vector-raw: the chunk kernel's slice closure held five values, and a core closure of five slots or more builds its environment through a row unbound in a program — core.vs says so at prog-h-c9-arith-c, and I had read it. The closure now holds three (the stage-less sum's three-value closure answers at four workers on this pair, armed cache included). My program-dialect hand gate could not see a core closure; that is the hole.
+2. NOT THIS STACK'S, exposed by its test and fixed here: a HELD `(take 2.5)` or `(drop 1.5)` stops the process on the shipped pair fa6ad04c too (wasm unreachable in rt-xf-new-n; the same take written at its site answers 6). Core now hands the kernel's count stage what Clojure's walk counts; rows from JVM Clojure added.
+3. MINE. doseq_cursor's one failure is my own pin "the walk builds nothing an element" at 100,000 elements. MEASURED on the pair: 27 blocks over 1,000 elements, 7 over 65,536, 65,673 over 65,600, 134,473 over 100,000 — a count of 65,536 or more carried in the loop is a block on every pass (the plan's M4). So the claim holds to 65,536 elements and not past. A first replacement (the end read from the vector itself, no count) hand-gated WORSE — three-argument nth costs ~1,000 ns and a block a call — and is dropped; five loop shapes are being measured now to find one that keeps the count out of the allocator. The pin follows the measurement, not the other way.
+Charged to me: one rebuild (a core harvest and a link, ~15 min) for cause 1, which was foreseeable.
+Also banked since 4:38 (perfc/view-spike 6179a74cc69): the unshared-atom hand gate — museum c16 atom_counter 15,976 ns / 6.79 allocations a unit as written → 12.2 / 0 with the atoms as loop locals and the range counted; atom_vec_conj 11,667 → 1,113; atom_map_accum 89,611 → 18,794. And perfc/unshared-atom ab73b2a6ffe: the counted-range rewrite as source (not built).
+Evidence: the commit message of a19b4630ad0 carries each measurement; scratch xf/dbg/*.log.
+Next: settle the doseq loop shape by measurement → ONE rebuild (core + macros harvest, link) → smoke → proof A–E → scoreboard → READY.
+Blocked: nothing.
+QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
