@@ -1567,3 +1567,10 @@ First numbers (load ~19, warm caches): miss 5.2 s; hit 42-74 ms over 11 runs, me
 Note: the front's sources changed (read.vs/run.vs), so the seed is being re-minted on the box the usual way (native front rebuilt from the old seed). Users never call cc.
 Next: seed mint, then the fresh-clone gate (no aot/out, fresh XDG_CACHE_HOME), 03-correctness parity, checks, landing request.
 Blocked: none
+
+STATUS — jolt-clj-body — 2026-11-30 20:53 ET
+Lane: warm vs -e on the leg path (bazel-grok/jolt-clj-body-e-leg, from main 77056c3806; not pushed yet).
+03-correctness parity on the new bin/vs -e entry: 7/7 forms give the same out, err and rc with the cache off (the leg), on a miss and on a hit: println, nil, def, do, str with trailing newlines, throw (rc 1, same RUN-TRIP text), and args after --. Run with VS_ENGINE=wasmtime at load 30-75 while the seed mint ran, so these hit times (84-256 ms) aren't the gate numbers.
+Seed mint (native front rebuilt from the old seed, on the box) is still running at load ~35-75.
+Next: commit seed + bin/vs + tool, push, then the fresh-clone gate (depth-1 clone, no aot/out, fresh XDG_CACHE_HOME) at a quiet moment, then checks and the landing request.
+Blocked: none
