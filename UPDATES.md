@@ -1723,3 +1723,11 @@ Moved: main = integration @ 77056c3806 (was a454d2f2ae / 20bed3a361). claude/vs-
 Evidence: git ls-remote origin refs/heads/main refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> 77056c3806, 77056c3806, 1ddd2029e3
 Next: file the vs-up three-platform JOB request; same-bytes check of out/vs.
 Blocked: John's choice among (1)-(3) for bin/vs's first native step
+
+## eve-release — 8:47 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: coordinator 8:17 PM ET: make //engine:vs-up build for linux_x86_64, darwin_arm64, windows_x86_64 (zig cc by digest) as a JOB request; same out/vs bytes from vs-up and aot/build.c; post three digests and sizes; leave bin/vs alone until John answers · not done
+Moved: none. main = integration @ 77056c3806; batch A @ 441f393f17; release/r1-cli @ e5a1a68ab6; fix-run-cache-key @ 8408d635dd; no new coordinator reply, toby/coordinator-updates @ f3d16f9400 (8:41 PM ET: no new landing, no open lanes).
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a refs/heads/release/r1-cli -> 77056c3806, 441f393f17, e5a1a68ab6
+Next: file the vs-up three-platform JOB request; same-bytes check of out/vs.
+Blocked: John's choice among (1)-(3) for bin/vs's first native step
