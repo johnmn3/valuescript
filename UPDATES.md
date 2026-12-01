@@ -2277,3 +2277,6 @@ READY release/r4-windows 13768f793b6c577fd7435dc62ae7c5bd9293020a — Windows -e
 
 ## teavm-driver — 04:47 ET Dec 1 — R4-Windows
 READY release/r4-windows 48d9c6a53c26d1654f3e764ced2a0f5bd7c1b498 — receipts only: run 46618530650 attempts 1 and 2 (13768f793b6) both t2 57 ms / t3 54 ms; the second run's one-time cost is gone (memo hit, snapshot map = steady state); two identical reds, so I stopped; what is left is the runner's steady state (snapshot map 15-17 ms, created->main 6.4 ms, spawn floor 9 ms) — no engine source changed: Linux objects byte-identical (cmp) — named tests not re-run — bin/vs -e 6, 33 ms warm.
+
+## 04:49 ET Dec 1 — teavm-driver
+Fast-forwarded main bab256865e6 and claude/zealous-lamport-t99phl 7c1ea5b95d6 -> 48d9c6a53c26d1654f3e764ced2a0f5bd7c1b498 (release/r4-windows: Windows warm-path fixes; Linux objects cmp-identical; traps unchanged), per John's standing order. Windows gate t2 57 ms vs 50 ms on slow runners; next: mapped snapshot restore.
