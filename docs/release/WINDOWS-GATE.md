@@ -36,7 +36,9 @@ with mingw-w64 headers and lld)
     link   : $A/win32/vs_platform_win32.c -Wl,--export-all-symbols -static -lws2_32 -lbcrypt -lm
     vs-load.exe : $CC common -o $A/out/vs-load.exe $A/vs-load.c link
     vs-aot.exe  : $CC common -DVS_AOT_DIR="\"<A, as C:/…>\"" -o $A/out/vs-aot.exe $A/vs-aot.c link
-    vs.exe      : $CC common -DVS_AOT_DIR="\"<A>\"" -DVS_ROOT="\"<tree>\"" -o $A/out/vs.exe $A/vs.c link
+    vs.exe      : $CC common -I$A/out -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/win32" -DVS_AOT_DIR="\"<A>\"" -DVSEN_AOT_DIR="\"<A>\""
+                  -DVS_ROOT="\"<tree>\"" -Wno-unused-function -o $A/out/vs.exe $A/vs.c $A/win32/vs_inproc_mesh.c link
+                  (after the adapters: vs.exe runs a warm -e's mesh in-process, win32/vs_inproc_mesh.c)
     vs-embed.exe (term/hosts/c, wasmtime 45.0.1 x86_64-mingw C API, released zip sha256 5d4a18aa9fc216f1…ff547):
                   $CC -O2 -I$A/win32 -include vs_platform.h -I<c-api>/include -DWASM_API_EXTERN= -DWASI_API_EXTERN=
                   -o vs-embed.exe vs-embed.c bench.c mesh.c $A/win32/vs_platform_win32.c <c-api>/lib/libwasmtime.a

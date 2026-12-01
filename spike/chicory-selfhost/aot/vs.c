@@ -164,7 +164,77 @@ static int run_front(const char *front, char *const args[], const char *out, con
  * outside THIS tree is not current: it is another tree's front. MEASURED before (2026-11-30 11:07 AM ET, worktree w-r2 and the clone repo on one box, one ~/.cache/vs/aot): the cache's front.sources
  * listed /workspace/1brc-z/repo/src/vs/…, every hash held, and w-r2's `vs` ran repo's front — an edit to w-r2's
  * src/vs/main/fs.vs never rebuilt it, and `vs compile` answered with the other tree's code. */
+#ifdef _WIN32
+/* THE WARM LAUNCH ON WINDOWS: every launch hashed the front's sources (28 files, 0.86 MB: an open and a SHA-256 each,
+ * slow under Windows' file filters); a check that held writes <manifest>.stat — the manifest's and every source's size
+ * and mtime (Windows' stat has no inode: size and mtime-ns are the signature) — and a later launch whose signatures all
+ * hold skips the hashing. Any difference (a source touched, the manifest rewritten) is the full check again. */
+static int stat_sig(const char *p, char *sig, size_t n) {
+  struct stat st;
+  if (stat(p, &st) != 0) return 0;
+  snprintf(sig, n, "%lld %lld", (long long) st.st_size, (long long) st.st_mtim.tv_sec * 1000000000LL + st.st_mtim.tv_nsec);
+  return 1;
+}
+static void manifest_paths(const char *manifest, const char *root, void (*each)(const char *, void *), void *arg) {
+  FILE *f = fopen(manifest, "r");
+  char line[PATH_MAX + 80], path[PATH_MAX * 2];
+  if (!f) return;
+  while (fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\n")] = 0;
+    if (strlen(line) < 66) continue;
+    if (line[65] != '/') snprintf(path, sizeof path, "%s/%s", root, line + 65);
+    else snprintf(path, sizeof path, "%s", line + 65);
+    each(path, arg);
+  }
+  fclose(f);
+}
+static void sig_line(const char *p, void *arg) {
+  char sig[64], **b = arg;
+  if (!stat_sig(p, sig, sizeof sig)) snprintf(sig, sizeof sig, "-");
+  size_t have = *b ? strlen(*b) : 0, add = strlen(sig) + 1;
+  char *nb = realloc(*b, have + add + 1);
+  if (!nb) return;
+  snprintf(nb + have, add + 1, "%s\n", sig);
+  *b = nb;
+}
+static char *manifest_sigs(const char *manifest, const char *root) {   /* the manifest's line, then a line a source */
+  char *b = 0;
+  sig_line(manifest, &b);
+  manifest_paths(manifest, root, sig_line, &b);
+  return b;
+}
+static int manifest_stat_holds(const char *manifest, const char *root) {
+  char sp[PATH_MAX * 2 + 80];
+  snprintf(sp, sizeof sp, "%s.stat", manifest);
+  FILE *f = fopen(sp, "rb");
+  if (!f) return 0;
+  char had[16384];
+  size_t k = fread(had, 1, sizeof had - 1, f);
+  fclose(f);
+  had[k] = 0;
+  char *now = manifest_sigs(manifest, root);
+  int ok = now && strchr(now, '\n') && strchr(strchr(now, '\n') + 1, '\n') && !strcmp(now, had);
+  free(now);
+  return ok;
+}
+static void manifest_stat_write(const char *manifest, const char *root) {
+  char sp[PATH_MAX * 2 + 80], tp[PATH_MAX * 2 + 112];
+  snprintf(sp, sizeof sp, "%s.stat", manifest);
+  snprintf(tp, sizeof tp, "%s.%ld", sp, (long) getpid());
+  char *now = manifest_sigs(manifest, root);
+  FILE *f = now ? fopen(tp, "wb") : 0;
+  if (f) {
+    int ok = fputs(now, f) >= 0;
+    if (fclose(f) != 0) ok = 0;
+    if (!ok || rename(tp, sp) != 0) remove(tp);
+  }
+  free(now);
+}
+#endif
 static int manifest_current_at(const char *manifest, const char *root) {
+#ifdef _WIN32
+  if (manifest_stat_holds(manifest, root)) return 1;
+#endif
   FILE *f = fopen(manifest, "r");
   char line[PATH_MAX + 80], hex[65], path[PATH_MAX * 2];
   int n = 0, ok = 1;
@@ -182,6 +252,9 @@ static int manifest_current_at(const char *manifest, const char *root) {
     n++;
   }
   fclose(f);
+#ifdef _WIN32
+  if (ok && n > 0) manifest_stat_write(manifest, root);
+#endif
   return ok && n > 0;
 }
 /* the same for THIS tree */
@@ -473,6 +546,79 @@ static int stats_hold(const char *paths, const char *stats) {   /* the run cache
   }
   return n > 0 && !*p && !*s;
 }
+#ifdef _WIN32
+/* THE WARM -e IN-PROCESS (win32/vs_inproc_mesh.c): the mesh's stdout (fd 1) read through a pipe by a thread while it
+ * runs; its every exit is vs_inproc_exit, which prints that output as the spawned path below prints it */
+#include <ctype.h>
+#include <io.h>
+#include <pthread.h>
+int vs_inproc_mesh(int argc, char **argv);
+static int ip_rfd = -1, ip_out = -1;
+static char *ip_buf;
+static size_t ip_len, ip_cap;
+static pthread_t ip_reader;
+static void *ip_read(void *arg) {
+  (void) arg;
+  for (;;) {
+    if (ip_len == ip_cap) {
+      size_t nc = ip_cap ? ip_cap * 2 : 65536;
+      char *nb = realloc(ip_buf, nc);
+      if (!nb) break;
+      ip_buf = nb;
+      ip_cap = nc;
+    }
+    int k = _read(ip_rfd, ip_buf + ip_len, (unsigned) (ip_cap - ip_len));
+    if (k <= 0) break;
+    ip_len += (size_t) k;
+  }
+  return 0;
+}
+__attribute__((noreturn)) void vs_inproc_exit(int rc) {
+  static volatile long once;
+  if (__atomic_exchange_n(&once, 1, __ATOMIC_SEQ_CST)) for (;;) Sleep(1000);   /* the first exit prints; others wait */
+  fflush(stdout);
+  _dup2(ip_out, 1);   /* the pipe's last write end closed: the reader sees its end */
+  pthread_join(ip_reader, 0);
+  size_t len = ip_len;
+  char *out = ip_buf ? ip_buf : "";
+  while (len && out[len - 1] == '\n') len--;
+  if (rc == 0) {
+    if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
+      if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
+      fwrite(out, 1, len, stdout);
+      fputc('\n', stdout);
+    }
+  } else if (len) {
+    fwrite(out, 1, len, stdout);
+    fputc('\n', stdout);
+  }
+  fflush(stdout);
+  fflush(stderr);
+  ExitProcess((UINT) rc);
+}
+static int inproc_ok(const char *emb) {   /* the entry's embedder is this engine's own (AOT is <aot>/out/vs-aot) */
+  char mine[PATH_MAX + 32];
+  size_t l = strlen(AOT);
+  if (l < 6 || l + 20 >= sizeof mine) return 0;
+  snprintf(mine, sizeof mine, "%.*svs-embed-native.exe", (int) (l - 6), AOT);
+  for (const char *a = emb, *b = mine;; a++, b++) {
+    char x = *a == '\\' ? '/' : (char) tolower((unsigned char) *a), y = *b == '\\' ? '/' : (char) tolower((unsigned char) *b);
+    if (x != y) return 0;
+    if (!x) return 1;
+  }
+}
+static int inproc_run(int n, char **av) {
+  int pfd[2];
+  fflush(stdout);
+  if (_pipe(pfd, 65536, _O_BINARY | _O_NOINHERIT)) return -1;
+  ip_rfd = pfd[0];
+  if ((ip_out = _dup(1)) < 0) { _close(pfd[0]); _close(pfd[1]); return -1; }
+  if (pthread_create(&ip_reader, 0, ip_read, 0)) { _close(pfd[0]); _close(pfd[1]); _close(ip_out); return -1; }
+  if (_dup2(pfd[1], 1)) { _close(pfd[1]); _close(pfd[0]); pthread_join(ip_reader, 0); _close(ip_out); return -1; }
+  _close(pfd[1]);
+  vs_inproc_exit(vs_inproc_mesh(n - 1, av + 1));   /* av[0] the embedder, av[1] "mesh" */
+}
+#endif
 static int eval_fast(const char *front, int argc, char **argv) {
   const char *w = getenv("VS_WORKERS"), *x;
   if (argc < 3 || (strcmp(argv[1], "-e") && strcmp(argv[1], "--eval"))) return -1;
@@ -556,6 +702,9 @@ static int eval_fast(const char *front, int argc, char **argv) {
   if (dd < argc && dd + 1 < argc) { av[n++] = "--"; for (i = dd + 1; i < argc; i++) av[n++] = argv[i]; }
   av[n] = 0;
   setenv("VS_MESH_PREOPEN", CWD, 1);
+#ifdef _WIN32
+  if (inproc_ok(emb) && !getenv("VS_INPROC_MESH_OFF")) inproc_run(n, av);   /* runs and exits; -1: spawn below */
+#endif
   int pfd[2];
   if (pipe(pfd)) return -1;
   posix_spawn_file_actions_t fa;
