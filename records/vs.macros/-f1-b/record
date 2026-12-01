@@ -1,0 +1,9 @@
+vs-record 1
+name vs.macros/-f1-b
+source src/vs/macros.vs
+span sha256:c2e177e5451beba9fb282c3c9851372ad7e97128a898b23d48f0b444cf457a76 51
+module fn fn.wasm sha256:4743a42d5bf45c240ac481c93c3672276099a6224245fb8fee018c74415f2193 384 kind=1
+leaf fn 0 "vs.kernel-collections/reader_accum_push"
+inline vs.macros/-acc-push
+layout none
+minter 9294ea75bffbbb6e54bcb522eb9f941df8135856d1607f4fc300c92c6353b09d

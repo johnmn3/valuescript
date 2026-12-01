@@ -1,0 +1,17 @@
+*
++
+-
+<
+<=
+=
+>=
+bit-and
+bit-shift-left
+bit-shift-right
+mmap/i32
+mmap/i64
+mmap/load-i32
+vs.core/num-long
+vs.core/rt-addr
+vs.core/rt-memory-pages
+vs.macros/defn-core
