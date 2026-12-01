@@ -5,6 +5,8 @@
 =
 >
 >=
+bit-and
+bit-shift-right
 deref
 form-count
 form-nth

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rfield?
 source src/vs/jit_wasm.vs
-span sha256:305bbccd88ff62bed20e50e40ee674b1834757c4008607a15cb1d6d48afdb688 469
-module fn fn.wasm sha256:1018745a19fdf538dd5d9d1b2084dd99a58189c249e94f621a9d6abe60deaed5 3231 kind=1
+span sha256:79b7a9d31e0c3a67bda52c77ca6e7cbb2a12a421f43d9ebcdb425113a21df4ba 359
+module fn fn.wasm sha256:d084325a9eca8e4231331f7d0a6596f442889ff3641aef954c7987e7836702c1 2895 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.core/prog-h-rfield"
@@ -10,14 +10,11 @@ leaf fn 3 "values-equal"
 leaf fn 4 "args"
 leaf fn 5 "vs.jit-wasm/ir-get"
 leaf fn 6 "vs.jit-wasm/ir-count"
-leaf fn 7 "vs.jit-wasm/w5-arr-local?"
-leaf fn 8 "kind"
-leaf fn 9 "value"
-leaf fn 10 "greater-or-equal"
-leaf fn 11 "less-or-equal"
-leaf fn 12 "vs.jit-wasm/-wcoff"
-leaf fn 13 "vs.core/rt-slot-ref"
-leaf fn 14 "vs.jit-wasm/wasm-intern-str"
+leaf fn 7 "kind"
+leaf fn 8 "value"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "less-or-equal"
+leaf fn 11 "vs.jit-wasm/-wcoff"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-lit-i32?

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rec-layout
 source src/vs/analyzer.vs
-span sha256:d92532f0f8a20a063759354ab069b7b6f0caf53cfa0cd82aeebafaeed189bd01 2282
-module fn fn.wasm sha256:6a59a9a4f759fc307ecf144329ca98332f852f31ebbf30ab65695547268c6917 4927 kind=1
+span sha256:eacd059c1a860c47f288ea356a6c599b3dfde740e69323a9998f78e181a86ba1 2281
+module fn fn.wasm sha256:1b0f1a73c4bacf6b58b9f143397928a9c3ee3fef5d1c51ed956e366c17661ad0 4926 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "vs-type"

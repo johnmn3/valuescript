@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rv-rfield-form
 source src/vs/analyzer.vs
-span sha256:6d86de8ceb75ffb268f0934f59ed1baca7e8da45de8003f4d889c78bf7148868 1335
-module fn fn.wasm sha256:cbe0ff8798da8d3f7a8fa15efb80a6c7fce8c441d43305cc2de2fa098d14e281 3038 kind=1
+span sha256:cb366e9ceeb54589737641bca3ce259f1f0572fe4aba553c0191f82badaa224b 1525
+module fn fn.wasm sha256:01cc14e37a5f92ed33d86479aaddccadb3c01f1c22b4e24a563ffd4d7cd9aff9 3187 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "get"
 leaf fn 2 "values-equal"

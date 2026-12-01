@@ -2,42 +2,35 @@
 vs-pos 1 relative
 b0+11 2 2 10 2 29
 b0+17 2 2 7 2 32
-b0+51 2 2 3 9 14
+b0+51 2 2 3 7 14
 b0+58 2 4 12 4 34
 b0+64 2 4 9 4 59
-b0+150 2 4 5 9 13
+b0+150 2 4 5 7 13
 b0+152 2 5 15 5 34 vs.jit-wasm/ir-call-argc
 b0+313 2 5 12 5 37
-b0+321 2 5 7 8 59 and
-b0+407 2 5 38 5 78
-b0+409 2 5 56 5 73 vs.jit-wasm/call-arg
-b0+454 2 5 38 5 78
-b0+460 2 5 7 8 59 and
-b0+546 2 5 92 5 109 vs.jit-wasm/call-arg
-b0+591 2 5 79 5 110 vs.jit-wasm/w5-lit-i32?
-b0+975 2 5 7 8 59 and
-b0+1061 2 6 25 6 42 vs.jit-wasm/call-arg
-b0+1106 2 6 12 6 43 vs.jit-wasm/w5-lit-i32?
-b0+1490 2 5 7 8 59 and
-b0+1576 2 6 57 6 74 vs.jit-wasm/call-arg
-b0+1621 2 6 44 6 75 vs.jit-wasm/w5-lit-i32?
-b0+2005 2 5 7 8 59 and
-b0+2091 2 7 28 7 45 vs.jit-wasm/call-arg
-b0+2136 2 7 15 7 46
-b0+2152 2 7 28 7 45 vs.jit-wasm/call-arg
-b0+2197 2 7 15 7 46
-b0+2209 2 7 28 7 45 vs.jit-wasm/call-arg
-b0+2254 2 7 15 7 46
-b0+2261 2 7 28 7 45 vs.jit-wasm/call-arg
-b0+2306 2 7 15 7 46
-b0+2311 2 7 12 7 58
-b0+2325 2 5 7 8 59 and
-b0+2411 2 7 63 7 76
-b0+2417 2 7 59 7 79
-b0+2425 2 5 7 8 59 and
-b0+2511 2 8 16 8 55
-b0+2517 2 8 12 8 58
-b0+2525 2 5 7 8 59 and
-b0+2553 2 4 5 9 13
-b0+2559 2 2 3 9 14
-b0+2560 0 0 0 0 0
+b0+321 2 5 7 6 112 and
+b0+407 2 5 51 5 68 vs.jit-wasm/call-arg
+b0+452 2 5 38 5 69 vs.jit-wasm/w5-lit-i32?
+b0+836 2 5 7 6 112 and
+b0+922 2 5 83 5 100 vs.jit-wasm/call-arg
+b0+967 2 5 70 5 101 vs.jit-wasm/w5-lit-i32?
+b0+1351 2 5 7 6 112 and
+b0+1437 2 6 25 6 42 vs.jit-wasm/call-arg
+b0+1482 2 6 12 6 43 vs.jit-wasm/w5-lit-i32?
+b0+1866 2 5 7 6 112 and
+b0+1952 2 6 60 6 77 vs.jit-wasm/call-arg
+b0+1997 2 6 47 6 78
+b0+2013 2 6 60 6 77 vs.jit-wasm/call-arg
+b0+2058 2 6 47 6 78
+b0+2070 2 6 60 6 77 vs.jit-wasm/call-arg
+b0+2115 2 6 47 6 78
+b0+2122 2 6 60 6 77 vs.jit-wasm/call-arg
+b0+2167 2 6 47 6 78
+b0+2172 2 6 44 6 90
+b0+2186 2 5 7 6 112 and
+b0+2272 2 6 95 6 108
+b0+2278 2 6 91 6 111
+b0+2286 2 5 7 6 112 and
+b0+2306 2 4 5 7 13
+b0+2312 2 2 3 7 14
+b0+2313 0 0 0 0 0

@@ -1,14 +1,18 @@
+*
 +
+-
+<
+>=
 bit-and
 bit-shift-right
 vs.jit-wasm/call-arg
+vs.jit-wasm/emit-gap
 vs.jit-wasm/ir-lit-int
 vs.jit-wasm/numbox-scratch
+vs.jit-wasm/w5-emit-as-boxed
 vs.jit-wasm/w5-emit-dcall
 vs.jit-wasm/w5-rf-else-slow
 vs.jit-wasm/w5-rf-mem
-vs.jit-wasm/w5-rf-s
-vs.jit-wasm/w5-rf-x
 vs.jit-wasm/w6-mt-host
 vs.jit-wasm/wasm-intern-str
 vs.jit-wasm/wu-fi-d1
@@ -24,4 +28,5 @@ vs.jit.wasm-builder/i32-sub
 vs.jit.wasm-builder/if-result-i32
 vs.jit.wasm-builder/local-get
 vs.jit.wasm-builder/local-set
+vs.jit.wasm-builder/wasm-buffer-byte
 vs.macros/defn-core
