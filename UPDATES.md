@@ -5379,3 +5379,13 @@ JOB QUEUE:
 - QUEUE eve-release's JOB ER-NE-2 (bazel-grok/eve-release UPDATES.md, 9:07 PM: //engine:vs-up on three platforms).
 - compiled-hosts' FS-1 needs a darwin_arm64 venue; I'm asking John for one.
 Still owed: the eve streaming-sha push to SeniorCareMarket/eve (John's "Yes", 3:36 PM).
+## UPDATE — 2026-11-30 21:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 21:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; one new coordinator reply appeared since the 21:01 run (9:11 PM ET Nov 30) — quoted verbatim in the chat delivery. Its eve streaming-sha "still owed" line is stale: that push was verified on public SeniorCareMarket/eve and the item closed in the 19:41 run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged by git ls-remote; no new landing since the 21:01 run (the B2 view probe was reported then). Bar (ii) stands at 6.01x, NOT MET.
+Running: nothing.
+Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price the B2 view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: none. Local load1 0.81 at first check, 3.02 at posting; no timing claims.
