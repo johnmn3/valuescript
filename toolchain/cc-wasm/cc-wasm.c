@@ -33,6 +33,7 @@
 #include <signal.h>
 #include <spawn.h>
 #include <sys/stat.h>
+#include <sys/file.h>
 #include <sys/wait.h>
 #include <stdint.h>
 #include "../../spike/chicory-selfhost/aot/sha256.h"
@@ -55,6 +56,21 @@ static int spawn_wait(char *const argv[]) {
     fprintf(stderr, "cc-wasm: fetch: cannot run %s (install it: curl, zstd, tar)\n", argv[0]);
     return 0;
   }
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+}
+
+/* argv with its stdout and stderr to /dev/null: 1 when it exits 0 */
+static int spawn_quiet(char *const argv[]) {
+  posix_spawn_file_actions_t fa;
+  pid_t pid;
+  int st = 0, r;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
+  posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
+  r = posix_spawnp(&pid, argv[0], &fa, 0, argv, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  if (r != 0) return 0;
   while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
   return WIFEXITED(st) && WEXITSTATUS(st) == 0;
 }
@@ -251,6 +267,27 @@ int main(int argc, char **argv) {
   if (!host || !*host) host = CC_WASM_HOST_DEFAULT;
   if (!drv || !*drv) drv = CC_WASM_DRIVER;
   if (hc && *hc) setenv("VS_AOT_CACHE", hc, 1);
+  /* THE DRIVER'S NATIVE OBJECT, ONE BUILD AT A TIME: a build running N compiles through this launcher started N hosts,
+   * each finding no object of the driver and building it with N jobs of its own (MEASURED 2026-12-01 09:19 ET, a fresh
+   * clone: 16 clang.wasm at once, ~8 GB). So: `<host> --built <driver>`, else under an flock on
+   * <cache>/vs/cc-wasm/.driver.lock, `<host> --build <driver>` once; the others wait and find it built. */
+  if (!getenv("VS_CC_WASM_NO_WARM")) {
+    char *q[] = {(char *) host, "--built", (char *) drv, 0};
+    if (!spawn_quiet(q)) {
+      const char *x = getenv("XDG_CACHE_HOME"), *hm = getenv("HOME");
+      char ld[PATH_MAX - 64], lf[PATH_MAX];
+      if (x && *x) snprintf(ld, sizeof ld, "%s/vs/cc-wasm", x); else snprintf(ld, sizeof ld, "%s/.cache/vs/cc-wasm", hm && *hm ? hm : "");
+      snprintf(lf, sizeof lf, "%s/.driver.lock", ld);
+      int fd = mkdirs(ld) ? open(lf, O_RDWR | O_CREAT, 0644) : -1;
+      if (fd >= 0) while (flock(fd, LOCK_EX) != 0 && errno == EINTR) {}
+      if (!spawn_quiet(q)) {
+        char *b[] = {(char *) host, "--build", (char *) drv, 0};
+        fprintf(stderr, "cc-wasm: building the cc-wasm driver's native object (once per toolchain)\n");
+        spawn_wait(b);
+      }
+      if (fd >= 0) close(fd);
+    }
+  }
   a[n++] = (char *) host;
   a[n++] = "--host";
   a[n++] = "--inherit-env";
