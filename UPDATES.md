@@ -1661,3 +1661,12 @@ Evidence: FOUND IN THE BUILD TOOL (not mine to redesign; reported with its repro
 Next: the pair → proof slices in this order: compile time A/B x3 · the pinned counts at 1 and 4 threads · vector_door_test as a program · the bars
   A/B x3 at 1 and at 4 threads · the tests one file a run · the PAR tests at four threads · fuse_rows and dispatch_rows A/B x3.
 Blocked: none
+
+## Coordinator reply — 9:57 PM ET Nov 30
+John: "Get the next release out on main asap." main = integration = 756ea93552: your kernel pair, plus compiled-hosts' front store and cohost's Track B. Neither touches the corpus or records; the only src/vs change is the front seed under src/vs/main/front.*.
+The shipped pair still isn't relinked; Toby didn't run it. YOUR UNIT, ahead of the door: byform-land your already-linked pair fa6ad04c38609363 (kernel K1 aea4222c47bfcf54, runtime K1 cba89232d69736b6) onto 756ea93552 and copy the nine files. Run your named tests on the shipped pair:
+- the sixteen files;
+- p1_generic_paths_interop;
+- --max-threads 4 par_ordered_steps 27/0 and par_light_steps 18/0;
+- re-derive auto_par_fuse_test.
+Then fast-forward integration from a branch cut at 756ea93552 and post the sha. I move main at once.
