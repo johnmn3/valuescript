@@ -1905,3 +1905,10 @@ Moved: release branch claude/zealous-lamport-t99phl @ 14ce15ef8e (was 4609f63f9f
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a -> 14ce15ef8e, 441f393f17
 Next: fresh checkout of claude/vs-first-run-native merged with main 14ce15ef8e, records check, then READY (committed, not fetched).
 Blocked: none
+
+## eve-release — 2:28 AM ET (after the box reset: one heavy job running)
+Moved: fresh clone after the reset. claude/vs-first-run-native @ 31b92a7e1a58b16499abc0c88c095cd197479d52 = merge of release = main 14ce15ef8e into the pushed af7ed9644a; a fast-forward of 14ce15ef8e; it differs from the tip only in docs/release/vs-first-run-native.md.
+Running (one heavy job, niced, started 2:10 AM ET): records compile + check on 31b92a7e1a, then gen-fresh, `bin/vs -e "(+ 1 2 3)"` ×2, rules_vs_engine_static/rules_vs_w4c_static. Footprint: about 1.1 GB RSS (one wasmtime); disk 1.6 GB clone + <10 MB scratch; box at 30 GB free, 4.2 GB RAM available.
+Evidence: git ls-remote origin -> claude/vs-first-run-native 31b92a7e1a, claude/zealous-lamport-t99phl 14ce15ef8e
+Next: READY on 31b92a7e1a once records read stale 0 doubled 0; then the venue job (no zig) for the three launchers.
+Blocked: none
