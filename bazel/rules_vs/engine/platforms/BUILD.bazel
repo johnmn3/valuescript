@@ -1,7 +1,6 @@
 # The native engine's target platforms (bazel/rules_vs/engine). Build for one with --platforms=//engine/platforms:<name>.
-# The C toolchain each resolves to is the host's (rules_cc's auto-configured local toolchain on Linux, apple_support's
-# Xcode / Command Line Tools toolchain on macOS — the macOS SDK is Xcode's, not redistributable, so darwin_arm64 is
-# built on a Mac). Why the host's: engine/BUILD.bazel's header.
+# Each resolves to the one hermetic toolchain, zig cc (hermetic_cc_toolchain; MODULE.bazel says why), cross-compiled
+# from any exec host: x86_64-linux-gnu, aarch64-macos-none, x86_64-windows-gnu (mingw-w64, no MSVC).
 package(default_visibility = ["//visibility:public"])
 
 platform(
@@ -17,5 +16,13 @@ platform(
     constraint_values = [
         "@platforms//os:macos",
         "@platforms//cpu:aarch64",
+    ],
+)
+
+platform(
+    name = "windows_x86_64",
+    constraint_values = [
+        "@platforms//os:windows",
+        "@platforms//cpu:x86_64",
     ],
 )

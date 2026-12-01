@@ -11,12 +11,29 @@ module(
 bazel_dep(name = "rules_java", version = "8.6.1")
 
 # ── the native engine (//engine, bazel/rules_vs/engine): cc_binary targets for aot/build.c's outputs + vs-embed ──────
-# Versions: BCR metadata.json latest, read 2026-11-30 7:35 PM ET (not yet resolved on a venue; JOB ER-NE-1 pins them).
-# apple_support first, so on macOS its Xcode / CLT toolchain is the one resolved (on Linux it registers nothing usable
-# and rules_cc's auto-configured local toolchain is chosen). Why the host's toolchain: engine/BUILD.bazel's header.
-bazel_dep(name = "apple_support", version = "2.12.0", repo_name = "build_bazel_apple_support")
+# Versions: BCR metadata.json latest, read 2026-11-30 7:35–7:45 PM ET (not yet resolved on a venue; the engine's
+# venue job pins them).
+# TOOLCHAIN (coordinator 7:21 PM ET, John: "We need a solution for windows too"): ONE hermetic toolchain for all three
+# targets, zig cc (hermetic_cc_toolchain): linux_x86_64 (x86_64-linux-gnu.2.28), windows_x86_64 (x86_64-windows-gnu:
+# mingw-w64 headers and libs shipped in zig, no MSVC) and darwin_arm64 (aarch64-macos-none: zig's macOS libc headers and
+# libSystem stubs, no Xcode SDK). Why zig: it is the one toolchain that cross-compiles C to all three from any one
+# exec host, is a single pinned download (Bazel fetches it by digest, so no user cc), and needs no SDK for plain C.
+# Rejected: the host cc (not on Windows; Xcode SDK on macOS), llvm-mingw (Windows only, a second toolchain for the
+# other two), MSVC (excluded). Caveat, upstream's own: macOS targets are "not well tested" and a non-trivial program
+# may need a macOS sysroot (none supported yet) — John's Mac is that check. sqlite3 comes from source (BCR sqlite3),
+# since a hermetic link has no host libsqlite3.
+bazel_dep(name = "hermetic_cc_toolchain", version = "4.3.0")
 bazel_dep(name = "rules_cc", version = "0.2.28")
 bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "sqlite3", version = "3.54.1")
+
+zig_toolchains = use_extension("@hermetic_cc_toolchain//toolchain:ext.bzl", "toolchains")
+use_repo(zig_toolchains, "zig_sdk")
+
+register_toolchains(
+    "@zig_sdk//toolchain/...",
+    "@zig_sdk//libc_aware/toolchain/...",
+)
 
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 http_jar = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_jar")
@@ -32,7 +49,8 @@ http_jar(
 )
 
 # vs-embed's prebuilt wasmtime 45.0.1 c-api, one per target platform. linux: term/hosts/c/build's pin (measured
-# 2026-10-30); darwin arm64: sha256 of the release asset, measured on the box 2026-11-30 7:30 PM ET.
+# 2026-10-30); darwin arm64 and windows x86_64 (mingw): sha256 of the release assets, measured on the box 2026-11-30
+# 7:30 and 7:40 PM ET.
 _WASMTIME_C_API_BUILD = """
 load("@rules_cc//cc:defs.bzl", "cc_library")
 cc_library(
@@ -58,6 +76,14 @@ http_archive(
     sha256 = "fd97ec51d483684f4bd9c5c258e9be38b209ba0c293d7f7c986bd5b231735c37",
     strip_prefix = "wasmtime-v45.0.1-aarch64-macos-c-api",
     urls = ["https://github.com/bytecodealliance/wasmtime/releases/download/v45.0.1/wasmtime-v45.0.1-aarch64-macos-c-api.tar.xz"],
+)
+
+http_archive(
+    name = "wasmtime_c_api_windows_x86_64",
+    build_file_content = _WASMTIME_C_API_BUILD,
+    sha256 = "5d4a18aa9fc216f15f3d38d00cad5442d1a04a77ff27147a319dc2de958ff547",
+    strip_prefix = "wasmtime-v45.0.1-x86_64-mingw-c-api",
+    urls = ["https://github.com/bytecodealliance/wasmtime/releases/download/v45.0.1/wasmtime-v45.0.1-x86_64-mingw-c-api.zip"],
 )
 
 vs = use_extension("//vs:extensions.bzl", "vs")
