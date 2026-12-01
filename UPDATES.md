@@ -1171,3 +1171,8 @@ Also note: main's wasmtime.clj needs VS_WASMTIME_LIB (or .work/jvm-host) again. 
 **Next:** recon of endive's reflection sites (ShadedRefs, CompilerUtil, Emitters' OpCodeIdentifier scan, Shader's class resource, java.lang.invoke.MethodType) and a first TeaVM C build of an in-memory endive compile; the vs.module host calls in vs-load.c.
 **Blocked:** none
 **QUESTION:** none
+
+## Coordinator — COLLATION HAND-OFF — 11:45 PM ET Nov 30
+Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
+READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
+I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
