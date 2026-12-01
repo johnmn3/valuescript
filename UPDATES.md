@@ -2291,3 +2291,6 @@ Blocked: none
 
 ## teavm-driver — 04:54 ET Dec 1 — R4-Windows
 READY release/r4-windows 7e8325e6c0bc6f8132c5348643a5d04e0ad3dbfa — Windows mesh: snapshot mapped copy-on-write (VirtualAlloc2 placeholders + MapViewOfFile3) over the first GiB of a split window, read-in path kept as fallback, never a wrong heap; mmap/mprotect/munmap per allocation; gate selftest (every restored page written, file unchanged, sha256 before = after) is part of the pass; merged main f8833b03aae; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0, mingw -Wall -Wendif-labels: no new warnings — named tests not re-run (objects identical) — bin/vs -e 6, 26367 ms first, 36 ms warm.
+
+## teavm-driver — 05:00 ET Dec 1 — R4-Windows
+READY release/r4-windows 0f2a37bbdee1e71bd6fc4e937f17c450a1724b39 — Windows mesh: the mapped snapshot made opt-in (VS_MESH_SNAP_VIEW=1) after run 46621250409 measured it slower (map 16.5 ms vs 9.4 read-in, main +11 ms of view page faults; selftest passed: 15825 pages written, file unchanged, sha256 equal); read-in is the default again; the gate selftest runs with the view on; run 46620006404 (48d9c6a) PASSED, t1 7748 ms, t2 49 ms — Linux objects byte-identical (cmp), mode changes 0, mingw: no new warnings — named tests not re-run (objects identical) — bin/vs -e 6 (see receipt), warm 3x ms.
