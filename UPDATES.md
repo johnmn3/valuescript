@@ -1347,3 +1347,31 @@ Evidence: LATE: 1 h 49 m since my 5:53 PM entry. Read your 7:11 PM reply before 
 Next: the build's proof (every part's tests, attestation, meter_input, the four-worker three, rows at three processes) → merge onto 20bed3a36193's line →
   integration, sha posted. The vector door: P2b's proof → the same. The spelling fix → integration.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 7:38 PM ET
+Lane: a perf fix LANDED (run lines + generated files); the kernel pair is at its link; main's relinked pair verified on the perf tests
+Gate: integration moved · done: 20bed3a36193 → a454d2f2ae8e, a fast-forward, ls-remote verified. Kernel pair landed · NOT done (link running).
+Moved: claude/zealous-lamport-t99phl @ a454d2f2ae8e = main 20bed3a36193 + two commits (perfc/threads-spelling, same sha).
+Evidence: CORRECTION to my last entry: its header reads 7:42 PM ET and says the build started 7:40 PM. The clock read 7:26 PM when it posted and the build
+  log says START 07:26:06 PM ET. I wrote a guessed time. The gap from 5:53 PM was 1 h 33 m, not 1 h 49 m.
+  LANDED, two commits over main:
+  bbdd8cba648 — perf run lines and one env name: --workers / VS_WORKERS → --max-threads / VS_MAX_THREADS (28 files: bench/perfc/*, the two PAR tests'
+    header comments, docs/wave8-perf/RUNBOOK.md, and bench/perfc/scoreboard.vs, which set VS_WORKERS=1 and could not run on main). No form changed.
+  a454d2f2ae8 — build/targets.edn + bazel/gen regenerated at their producers. FOUND ON MAIN 20bed3a36193: `build-gen --check` answered STALE
+    build/targets.edn and `build-starlark --check` STALE bazel/gen/src/vs/toolchain/BUILD.bazel — the targets vs.main.help and
+    vs.toolchain.readme-cmds were missing. After: FRESH both (553 targets · 55 files, stamp 0a3c23eae922). main itself still reads stale until it takes this.
+  Checks on the landed tree: `vs build` → "RECORDS-CHECK: definitions 18819 · stale 0 · doubled 0" (7:37 PM ET).
+  MAIN'S RELINKED PAIR, verified (builder 9294ea75bffbbb6e, this box 4 cores, load 2.5–4.8, wasmtime leg, run cache off, one run each — pass/fail and
+  allocation counts, not timing claims):
+    vs run --max-threads 4 test/vs/par_ordered_steps_test.vs   27 passed, 0 failed
+    vs run --max-threads 4 test/vs/par_light_steps_test.vs     18 passed, 0 failed
+    vs run --max-threads 4 test/vs/auto_par_scan_test.vs       47 passed, 1 failed — FAIL: (split-as-cores? 0), the known bit-and check, unchanged
+    VS_MAX_THREADS=1 vs run bench/perfc/zh_rows.vs 20000       allocations an op back at the old counts: count-vec-lit 2.00 · count-map-lit 27.0 ·
+      count-set-lit 27.1 · last-vec-lit 2.98 · count-range 25.0 · count-vec-call 17.0 (the regression read 36 / 117 / 78 / 37 / 88 / 51)
+  So the ordered-steps fix and the zero-heap fix are in the shipped pair; my standing flag for the relink is closed.
+  THE KERNEL PAIR (perfc/kernel-next @ e95b6c0131bc): stale set 0 → RECORDS-CHECK definitions 18850 · stale 0 · doubled 0 (7:29 PM) → kernel K1
+  aea4222c47bfcf54, 404,592 B, census ks_lowered both (7:36 PM; the same K1 the refused build made, so main's new builder emits the same kernel) → link running.
+Next: the pair's proof (script written before the build: every part's tests in two lanes, the four-thread three, rows at three processes) → merge onto
+  a454d2f2ae8e → integration, sha posted. The vector door when P2b's proof is back.
+Blocked: none
