@@ -1,11 +1,20 @@
 /* toolchain/cc-wasm/pin.h — the clang+lld module the cc-wasm launcher fetches on first run, by digest (PIN.md "Built
- * module"; keep the two in step). Branch r8-artifacts/llvm-wasm of johnmn3/valuescript, at a commit id, so the URL is
- * content-addressed twice: the commit, then each file's sha256. */
+ * modules"; keep the two in step). Branch r8-artifacts/llvm-wasm of johnmn3/valuescript, at a commit id, so the URL is
+ * content-addressed twice: the commit, then each file's sha256. One native backend per module, picked by the CPU this
+ * launcher was compiled for: X86;WebAssembly (x86_64 hosts) or AArch64;WebAssembly (arm64 hosts). */
 #define CC_WASM_PIN_REPO "johnmn3/valuescript"
-#define CC_WASM_PIN_COMMIT "476d4a04442602f230f3bd964b5e1af906d52944"
-#define CC_WASM_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/476d4a04442602f230f3bd964b5e1af906d52944"
+#define CC_WASM_PIN_COMMIT "cbeebf3982673b36d64c771124dcd7ffe6ea8777"
+#define CC_WASM_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/cbeebf3982673b36d64c771124dcd7ffe6ea8777"
+#if defined(__x86_64__) || defined(_M_X64)
+#define CC_WASM_PIN_MOD "llvm-x86_64.wasm"
+#define CC_WASM_PIN_ZST "llvm-x86_64.wasm.zst"
+#define CC_WASM_PIN_ZST_SHA256 "15403f99903ff71e6732e047649f283921377f418ebf309cd6fd7c2845e9081d"
+#define CC_WASM_PIN_SHA256 "7050f451a3b634a85cecea22d2e37de7b45d998d1805b65886206d9a20089791" /* 85,981,730 B */
+#else /* arm64 (until its slim module is pinned) and any other CPU: the three-backend module (X86;AArch64;WebAssembly) */
+#define CC_WASM_PIN_MOD "llvm.wasm"
 #define CC_WASM_PIN_ZST "llvm.wasm.zst"
 #define CC_WASM_PIN_ZST_SHA256 "46196935c4526e44d4b27b2bfce259703fd6858fa80bb91d016e5dd988133e63"
-#define CC_WASM_PIN_SHA256 "fafec52e88e2ba663b389966b9d3d11605abbb7e62783d67ea25c284d12e6db0" /* llvm.wasm, 103,521,931 B */
+#define CC_WASM_PIN_SHA256 "fafec52e88e2ba663b389966b9d3d11605abbb7e62783d67ea25c284d12e6db0" /* 103,521,931 B */
+#endif
 #define CC_WASM_PIN_RES "resource.tar.zst"
 #define CC_WASM_PIN_RES_SHA256 "f4951350d994a3b49cc250a9a391cb17ae14945d2be5e4aabe89207b7482fc9a"
