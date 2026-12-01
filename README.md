@@ -20,3 +20,9 @@
   file limit, so the raw module is not stored here). RECEIPT-x86_64-o2.txt is its receipt. The existing
   resource.tar.zst / resource.tar.gz serve it (same clang resource headers).
 - `llvm-x86_64-o2.wasm.gz` — gzip -9 of the same module, for a machine with no zstd.
+- `llvm-aarch64-o2.wasm.zst` — zstd -19 of the speed-optimized arm64-host module (AArch64;WebAssembly,
+  Release/-O2, --strip-all, LTO off, the nine unused LLVM tools off), raw sha256
+  2a371f5c298ff75595a36290c43a8bd72142666a35d851a30c9c55511e1d8f8e, 107,402,140 B (over GitHub's 100 MiB
+  file limit, so the raw module is not stored here). RECEIPT-aarch64-o2.txt is its receipt. The existing
+  resource.tar.zst / resource.tar.gz serve it.
+- `llvm-aarch64-o2.wasm.gz` — gzip -9 of the same module, for a machine with no zstd (a stock Mac).
