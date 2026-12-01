@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-rf-s
+source src/vs/jit_wasm.vs
+span sha256:e2bab2f44120772c6c0f8119f61642e5ea1b6606c42810aeb4c73958d966b865 90
+module fn fn.wasm sha256:596df8d530654a1ac3762124fb8ad13b05343c76078596a44b52fabe8c539a8b 522 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w6-mt-host"
+leaf fn 3 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 4 "vs.jit.wasm-builder/i32-load"
+inline vs.jit-wasm/w5-rf-x
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

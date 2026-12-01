@@ -1,0 +1,11 @@
+<
+inc
+vs.jit-wasm/-wcoff
+vs.jit-wasm/call-arg
+vs.jit-wasm/w5-emit-as-boxed
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/w5-rf-x
+vs.jit-wasm/w6-mt-host
+vs.jit-wasm/wu-fi-d5
+vs.macros/defn-core
+vs.macros/when-core

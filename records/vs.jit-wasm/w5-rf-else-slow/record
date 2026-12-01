@@ -1,0 +1,17 @@
+vs-record 1
+name vs.jit-wasm/w5-rf-else-slow
+source src/vs/jit_wasm.vs
+span sha256:be853104149bd6348a4b01016db7e40a8fb33033ef54e2f2a6d824f383ac5255 146
+module fn fn.wasm sha256:d95de87e02eda7dd72dfc2ca466260233e35f4f85a3b7119f7a2e26f3ab7fbda 798 kind=1
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w6-mt-host"
+leaf fn 4 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 5 "vs.jit-wasm/-wcoff"
+leaf fn 6 "vs.jit-wasm/wu-fi-d5"
+leaf fn 7 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/w5-rf-slow
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

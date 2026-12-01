@@ -1,0 +1,10 @@
+vs-record 1
+name vs.jit-wasm/w5-rf-mem
+source src/vs/jit_wasm.vs
+span sha256:1980ec62e87edc5b116389057e37a641bdff3b7f721597bc24daca5e518e77c4 138
+module fn fn.wasm sha256:8d02e40836b4012e444acf04d330f30058a5d94dbcaaebe836d30dc861f935c7 457 kind=1
+leaf fn 0 "vs.jit.wasm-builder/memory-size"
+leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 2 "vs.jit.wasm-builder/i32-mul"
+layout none
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
