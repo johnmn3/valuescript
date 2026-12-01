@@ -1888,3 +1888,8 @@ STATUS — jolt-clj-body — 2026-12-01 02:52 ET
 - N->N+1 on the real native front (on 041a838b801, local throwaway commits, nothing pushed): N0 lib 41: run1 98.0 s, run2 82 ms · README-only commit: adopted ("the entry of commit fb32e1a2dd21 adopted for b17f4f143e3d"), 577 ms then 135 ms · library 41->42 commit: 42 in 26.5 s (front's -e), then 195 ms · front-source commit: "the front's sources changed; rebuilding it with <cache>/front/.../front.wasm" (the old front built the new) 387 s at load 27, then 110 ms. Load 15-28.
 - Still the known limit of the P1 design (John's "freshness is the commit"): an UNCOMMITTED edit to a FRONT source under a clean stamp is not seen until the next commit (the front's manifest is not hashed on a stamped clean HEAD). Not changed; flagging for John.
 - Next: dirty proof re-run on ed597bf64c1, native 03-correctness parity, receipts into docs/release/vs-e-cache/vsc-commit/, READY.
+
+STATUS — jolt-clj-body — 2026-12-01 03:02 ET
+- Resumed after the 2:59 AM interruption. Dirty proof on ed597bf64c1 (receipt dirty-c2, load 13.5): clean 42 -> uncommitted edit 43 seen (1.6 s, then 44 ms), entry marked `<sha> dirty` -> revert 42 seen (1.7 s, then 57 ms), re-certified for HEAD; a hit at 11 ms.
+- Native 03-correctness parity on ed597bf64c1 running (one job: the front, ~1.5 GB RAM, <50 MB disk): 6/7 forms identical off/miss/hit so far (load 13.7-17.2). /workspace 22G free, mine 2.2G.
+- Next: last form, receipts to docs/release/vs-e-cache/vsc-commit/, READY.
