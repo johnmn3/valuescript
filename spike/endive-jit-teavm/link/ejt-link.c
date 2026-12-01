@@ -3,7 +3,7 @@
  * by the slice (TeaVM in wasm), linked back INTO the program as plain wasm, so ANY wasm runner runs them, including
  * hosts that cannot compile or instantiate wasm at run time (the Cloudflare model) and VS's own vs-aot.
  *
- *   ejt-link <program.wasm> <out.wasm> <N>=<func_N.wasm>[@<E>]...   (@E: a negative control, func_E's unit as func_N)
+ *   ejt-link <program.wasm> <out.wasm> [--no-inline] <N>=<func_N.wasm>[@<E>]...   (@E: a negative control, func_E's unit as func_N)
  *
  * Each slice unit (MethodSlice's output for endive's generated func_N) is a module that imports env.memory (the
  * program's memory), env.global_get/global_set (the raw-long global cells endive reads), env.interrupt,
@@ -168,6 +168,7 @@ static span *T; static uint32_t nT, capT;           /* all types: the program's,
 static uint32_t *newftype; static uint32_t nnew, capnew; /* appended functions' types */
 static buf *newbody;                                /* appended functions' bodies (locals + code) */
 static buf *replaced;
+static int64_t *fwd;                                /* replaced func_N -> the appended unit func_N it forwards to */
 
 static uint32_t type_index(span t) {
   for (uint32_t i = 0; i < nT; i++) if (span_eq(T[i], t)) return i;
@@ -361,7 +362,128 @@ static int link_unit(uint32_t N, const char *path, uint32_t E) {
   buf b = {0}; put1(&b, 0);
   for (uint64_t k = 0; k < np; k++) { put1(&b, 0x20); putu(&b, k); }
   put1(&b, 0x10); putu(&b, fm[u.export_func].idx); put1(&b, 0x0b);
-  replaced[N - P.nfimports] = b;
+  replaced[N - P.nfimports] = b; fwd[N - P.nfimports] = fm[u.export_func].idx;
+  return 0;
+}
+
+
+/* ---- inlining the units' tiny helpers (DESIGN §7.11) ----
+ * The slice keeps every OpcodeImpl helper (I32_EQZ, the bounds-checked address, the alignment check, the atomic
+ * wrappers) as its own function, and no runner here inlines across functions, so each linked unit pays a call per
+ * opcode. After every unit is linked, an appended function whose code is at most INLINE_MAX bytes, has at most one
+ * result and only numeric locals is inlined at each call from an appended function or a replaced func_N:
+ *   the arguments are popped into fresh caller locals (last first), the callee's own locals into fresh caller
+ *   locals set to zero (as a call would start them), and the callee's code runs inside `block <result>`, with its
+ *   local indices moved and each `return` turned into `br` to that block (the callee's `br` to its body label
+ *   already lands there: same depth). The callee's final `end` closes the block.
+ * INLINE_ROUNDS rounds, each over the previous round's bodies, so helpers that call helpers flatten. A callee is
+ * never inlined into itself. The program's func_N then takes the unit's func_N body itself (same type), not a call. */
+#define INLINE_MAX 96
+#define INLINE_ROUNDS 3
+typedef struct { uint32_t np; uint8_t pt[32]; uint32_t nr; uint8_t rt; int ok; } fsig;
+static fsig sig_of(span t) {
+  fsig s = {0}; rd r = { t.p + 1, t.p + t.n }; uint64_t np, nr;
+  if (getu(&r, &np) || np > 32) return s;
+  s.np = np; for (uint64_t k = 0; k < np; k++) s.pt[k] = *r.p++;
+  if (getu(&r, &nr) || nr > 1) return s;
+  s.nr = nr; s.rt = nr ? *r.p : 0x40; s.ok = 1; return s;
+}
+static uint32_t nparams(span t) { rd r = { t.p + 1, t.p + t.n }; uint64_t np = 0; getu(&r, &np); return (uint32_t) np; }
+typedef struct { uint32_t ng; uint32_t *cnt; uint8_t *ty; uint32_t nlocals; const uint8_t *code; size_t ncode; } fbody;
+static int body_of(const buf *b, fbody *f) {
+  rd r = { b->p, b->p + b->n }; uint64_t ng; U(&r, ng);
+  f->ng = ng; f->cnt = calloc(ng + 1, 4); f->ty = calloc(ng + 1, 1); f->nlocals = 0;
+  for (uint64_t i = 0; i < ng; i++) { uint64_t c; U(&r, c); f->cnt[i] = c; f->ty[i] = *r.p++; f->nlocals += c; }
+  f->code = r.p; f->ncode = r.end - r.p; return 0;
+}
+static void copy_leb(rd *r, buf *o) { while (*r->p & 0x80) put1(o, *r->p++); put1(o, *r->p++); }
+/* one instruction of the link's own output subset, copied as it is; its opcode in *op (0xfc/0xfe: the prefix) */
+static int copy_insn(rd *r, buf *o, uint8_t *op) {
+  uint8_t c = *r->p++; *op = c; put1(o, c);
+  switch (c) {
+    case 0x02: case 0x03: case 0x04: case 0x0c: case 0x0d: case 0x10: case 0x20: case 0x21: case 0x22: case 0x23:
+    case 0x24: case 0x41: case 0x42: copy_leb(r, o); return 0;
+    case 0x0e: { rd t = *r; uint64_t n; U(&t, n); copy_leb(r, o); for (uint64_t k = 0; k <= n; k++) copy_leb(r, o); return 0; }
+    case 0x1c: { rd t = *r; uint64_t n; U(&t, n); copy_leb(r, o); put(o, r->p, n); r->p += n; return 0; }
+    case 0x43: put(o, r->p, 4); r->p += 4; return 0;
+    case 0x44: put(o, r->p, 8); r->p += 8; return 0;
+    case 0x3f: case 0x40: put1(o, *r->p++); return 0;
+    case 0xfc: { rd t = *r; uint64_t sub; U(&t, sub); copy_leb(r, o);
+      if (sub <= 7) return 0;
+      if (sub == 10) { put(o, r->p, 2); r->p += 2; return 0; }
+      if (sub == 11) { put1(o, *r->p++); return 0; }
+      FAIL("0xfc op"); }
+    case 0xfe: copy_leb(r, o); copy_leb(r, o); copy_leb(r, o); return 0;
+    default:
+      if (c >= 0x28 && c <= 0x3e) { copy_leb(r, o); copy_leb(r, o); return 0; }
+      if (c <= 0x01 || c == 0x05 || c == 0x0b || c == 0x0f || c == 0x1a || c == 0x1b || c == 0xd1 || (c >= 0x45 && c <= 0xc4)) return 0;
+      FAIL("opcode outside the inliner's subset");
+  }
+}
+typedef struct { int ok; fsig s; buf body; } inl_cand;
+static inl_cand *cand;
+static int inlinable(const buf *b, fsig s) {
+  fbody f; if (!s.ok || body_of(b, &f) || f.ncode > INLINE_MAX) return 0;
+  for (uint32_t i = 0; i < f.ng; i++) if (f.ty[i] < 0x7c || f.ty[i] > 0x7f) return 0;
+  for (uint32_t i = 0; i < s.np; i++) if (s.pt[i] < 0x7c || s.pt[i] > 0x7f) return 0;
+  return 1;
+}
+static void zero_of(buf *o, uint8_t t) {
+  if (t == 0x7f) { put1(o, 0x41); put1(o, 0); } else if (t == 0x7e) { put1(o, 0x42); put1(o, 0); }
+  else if (t == 0x7d) { put1(o, 0x43); put(o, "\0\0\0\0", 4); } else { put1(o, 0x44); put(o, "\0\0\0\0\0\0\0\0", 8); }
+}
+static int inlined_calls;
+/* body `in` of function `self` (type cs) with its calls of candidates inlined, into `out` */
+static int inline_into(const buf *in, fsig cs, int64_t self, buf *out) {
+  fbody f; if (body_of(in, &f)) return -1;
+  uint32_t next = cs.np + f.nlocals;
+  buf extra = {0}; uint32_t nextra = 0; buf code = {0};
+  rd r = { f.code, f.code + f.ncode };
+  while (r.p < r.end) {
+    if (*r.p == 0x10) {
+      rd t = { r.p + 1, r.end }; uint64_t x; U(&t, x);
+      int64_t a = (int64_t) x - (P.nfimports + P.nfuncs);
+      if (a >= 0 && a < nnew && (int64_t) x != self && cand[a].ok) {
+        r.p = t.p; inl_cand *c = &cand[a]; fbody g; body_of(&c->body, &g);
+        uint32_t base = next;
+        for (uint32_t k = 0; k < c->s.np; k++) { putu(&extra, 1); put1(&extra, c->s.pt[k]); nextra++; }
+        for (uint32_t i = 0; i < g.ng; i++) for (uint32_t k = 0; k < g.cnt[i]; k++) { putu(&extra, 1); put1(&extra, g.ty[i]); nextra++; }
+        next += c->s.np + g.nlocals;
+        for (uint32_t k = c->s.np; k-- > 0;) { put1(&code, 0x21); putu(&code, base + k); }
+        uint32_t li = base + c->s.np;
+        for (uint32_t i = 0; i < g.ng; i++) for (uint32_t k = 0; k < g.cnt[i]; k++) { zero_of(&code, g.ty[i]); put1(&code, 0x21); putu(&code, li++); }
+        put1(&code, 0x02); put1(&code, c->s.rt);
+        rd cr = { g.code, g.code + g.ncode }; int depth = 0;
+        while (cr.p < cr.end) {
+          uint8_t op = *cr.p;
+          if (op == 0x20 || op == 0x21 || op == 0x22) { cr.p++; uint64_t l; U(&cr, l); put1(&code, op); putu(&code, base + l); continue; }
+          if (op == 0x0f) { cr.p++; put1(&code, 0x0c); putu(&code, depth); continue; }
+          if (copy_insn(&cr, &code, &op)) return -1;
+          if (op == 0x02 || op == 0x03 || op == 0x04) depth++;
+          else if (op == 0x0b) depth--;
+        }
+        inlined_calls++;
+        continue;
+      }
+    }
+    uint8_t op; if (copy_insn(&r, &code, &op)) return -1;
+  }
+  putu(out, f.ng + nextra);
+  for (uint32_t i = 0; i < f.ng; i++) { putu(out, f.cnt[i]); put1(out, f.ty[i]); }
+  put(out, extra.p, extra.n); put(out, code.p, code.n);
+  return 0;
+}
+static int inline_pass(void) {
+  cand = calloc(nnew + 1, sizeof *cand);
+  for (int round = 0; round < INLINE_ROUNDS; round++) {
+    for (uint32_t i = 0; i < nnew; i++) { fsig s = sig_of(T[newftype[i]]); cand[i] = (inl_cand) { inlinable(&newbody[i], s), s, newbody[i] }; }
+    buf *nb = calloc(nnew + 1, sizeof(buf));
+    for (uint32_t i = 0; i < nnew; i++) {
+      fsig s = { .np = nparams(T[newftype[i]]) };
+      if (inline_into(&newbody[i], s, P.nfimports + P.nfuncs + i, &nb[i])) return -1;
+    }
+    for (uint32_t i = 0; i < nnew; i++) newbody[i] = nb[i];
+  }
   return 0;
 }
 
@@ -373,9 +495,11 @@ int main(int argc, char **argv) {
   if (parse(&P, prog, n, 0)) { fprintf(stderr, "ejt-link: %s: %s\n", argv[1], fail_why); return 65; }
   if (P.nbodies != P.nfuncs) { fprintf(stderr, "ejt-link: function/code count mismatch\n"); return 65; }
   capT = P.ntypes + 64; T = malloc(capT * sizeof(span)); memcpy(T, P.types, P.ntypes * sizeof(span)); nT = P.ntypes;
-  replaced = calloc(P.nfuncs, sizeof(buf));
+  replaced = calloc(P.nfuncs, sizeof(buf)); fwd = calloc(P.nfuncs, sizeof *fwd);
+  int do_inline = 1, a0 = 3;
+  if (argc > 3 && !strcmp(argv[3], "--no-inline")) { do_inline = 0; a0 = 4; }
   int linked = 0, refused = 0;
-  for (int i = 3; i < argc; i++) {
+  for (int i = a0; i < argc; i++) {
     char *eq = strchr(argv[i], '='); if (!eq) { fprintf(stderr, "ejt-link: bad unit %s\n", argv[i]); return 2; }
     *eq = 0; uint32_t N = (uint32_t) strtoul(argv[i], 0, 10);
     if (N >= P.nfimports && N < P.nfimports + P.nfuncs && replaced[N - P.nfimports].n) { printf("func_%u refused: listed twice\n", N); refused++; continue; }
@@ -383,6 +507,12 @@ int main(int argc, char **argv) {
     if (at) { *at = 0; E = (uint32_t) strtoul(at + 1, 0, 10); } /* negative control: link func_E's unit as func_N */
     if (link_unit(N, eq + 1, E)) { printf("func_%u refused: %s\n", N, why_unit); refused++; }
     else { printf("func_%u linked\n", N); linked++; }
+  }
+  if (do_inline) {
+    if (inline_pass()) { fprintf(stderr, "ejt-link: inline: %s\n", fail_why); return 70; }
+    /* the program's func_N takes the unit's (inlined) func_N body itself: same type, one call fewer */
+    for (uint32_t i = 0; i < P.nfuncs; i++) if (replaced[i].n) replaced[i] = newbody[fwd[i] - P.nfimports - P.nfuncs];
+    printf("ejt-link: inlined %d calls of tiny helpers (%d rounds, callee code <= %d B)\n", inlined_calls, INLINE_ROUNDS, INLINE_MAX);
   }
   buf out = {0}; put(&out, "\0asm\1\0\0\0", 8);
   for (int s = 0; s < P.nsec; s++) {
