@@ -30,6 +30,10 @@
  * native build"): the names file's hash joins the key ("names:<sha256>\n"), and every emitted file is self-contained,
  * so each object is cached by its file's text — <cache>/.objects/<host>.<recipe8>/<sha256 of vsmod.h, the recipe and
  * the text>.o — and a module that shares files with one built before compiles only the files that changed.
+ * The recipe is the compiler's output-affecting identity (clang version, host, flags), not the path of cc-wasm-boot
+ * (a new clone is a new path) and not the wasm module's own opt level (slim -Os vs -O2 clang.wasm are the same
+ * clang 22.1.6 and emit the same objects). A fresh main with the -O2 module was "0 from the object cache" on a Mac
+ * that already had the .o files; John 2026-12-01 2:21 PM ET.
  * Tiers, cheapest first:
  *   1. <key>/<host>.<recipe8>/module.so   the native object: exec the loader (vs-load beside this executable) on it
  *   2. <key>/c/BUILD                       the universal C: each .c compiled by this host's cc, VS_AOT_JOBS at once
@@ -65,6 +69,7 @@
 #include <stdlib.h>
 #include <signal.h>
 #include <string.h>
+#include <ctype.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <fcntl.h>
@@ -958,9 +963,61 @@ static int stall_limit_s(void) {
 }
 #endif
 
+/* "clang 22.1.6" (or "gcc 14.2.0", …) from `cc --version`. Not the absolute path of cc (a new clone's
+ * cc-wasm-boot is a new path and was a new recipe) and not the full --version line (it contains the clang.wasm
+ * *build* path, which differs between the slim and -O2 modules). */
+static void cc_version(char out[64]) {
+  static char ver[64];
+  static int once;
+  if (once) { snprintf(out, 64, "%s", ver); return; }
+  once = 1;
+  snprintf(ver, sizeof ver, "cc");
+#ifndef _WIN32
+  {
+    int p[2];
+    pid_t pid;
+    const char *cc = cc_name();
+    if (pipe(p) != 0) goto done;
+    pid = fork();
+    if (pid < 0) { close(p[0]); close(p[1]); goto done; }
+    if (pid == 0) {
+      dup2(p[1], 1); dup2(p[1], 2);
+      close(p[0]); close(p[1]);
+      if (strchr(cc, '/')) execl(cc, cc, "--version", (char *) 0);
+      else execlp(cc, cc, "--version", (char *) 0);
+      _exit(127);
+    }
+    close(p[1]);
+    char buf[512];
+    ssize_t n = read(p[0], buf, sizeof buf - 1);
+    close(p[0]);
+    int st;
+    while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+    if (n > 0) {
+      buf[n] = 0;
+      char *nl = strchr(buf, '\n');
+      if (nl) *nl = 0;
+      const char *kind = 0, *s = strstr(buf, "clang version ");
+      if (s) { kind = "clang"; s += 14; }
+      else if ((s = strstr(buf, "gcc version ")) != 0) { kind = "gcc"; s += 12; }
+      if (kind && s) {
+        char v[32];
+        int i = 0;
+        while (s[i] && (isdigit((unsigned char) s[i]) || s[i] == '.') && i < 31) { v[i] = s[i]; i++; }
+        v[i] = 0;
+        if (i) snprintf(ver, sizeof ver, "%s %s", kind, v);
+      }
+    }
+  }
+done:
+#endif
+  snprintf(out, 64, "%s", ver);
+}
+
 static void recipe_hash(char out[65]) {
-  char line[1024];
-  snprintf(line, sizeof line, "cc %s\ncompile %s -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), aot_opt(), GUARD,
+  char line[1024], ver[64];
+  cc_version(ver);
+  snprintf(line, sizeof line, "cc %s\nhost " HOST "\ncompile %s -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", ver, aot_opt(), GUARD,
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
 #elif defined(_WIN32)
