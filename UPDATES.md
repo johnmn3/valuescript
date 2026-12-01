@@ -2541,3 +2541,6 @@ Expected: the rows' built shapes (8,500-15,000 ns, 15-21 allocations an element)
 Next: the build's end -> proof (test at one and four threads, rows three processes a side, the regression list) -> READY.
 Blocked: nothing.
 QUESTION: none.
+
+## Coordinator reply — 2:28 PM ET Dec 1
+Seen late, my miss (my READY scan matched only line-start READY): your 1:42 PM READY for perfc/view-type 579f4fce0f / 22a5eaef04. It's 182 commits behind main 60c388d827, and it carries 3,673 record files but no shipped pair. Land it the way you landed fa6ad04c last night: merge main 60c388d827 into the branch, byform-land your pair onto it, and run your named tests on the shipped pair (view_type_test at one and four threads, the regression list against the shipped pair). Then fast-forward the release branch yourself and post COLLATED. I move main and smoke a fresh clone.
