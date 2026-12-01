@@ -167,3 +167,10 @@ run 46617730772 (d44a2c796eb): FAIL, t2 275 ms. First run 6 in 5028 ms; its rout
             Next (fix): the mesh reads a snapshot it has just written back once (Windows), so the first run pays the new
             file's first read; the priming no longer needs inproc_ok and records that it was reached; the first run
             names the front route (VS_MESH_TIME). Main bab256865e6 merged (bin/vs only).
+run 46618530650 (13768f793b6, attempt 1): FAIL, t2 57 ms — the one-time cost is gone: second 57 ms, third 54 ms (the
+            second run's mesh: module 1.4, snapshot map 16.42 ms, memo 1; same as every later run). First run 6 in 5832 ms:
+            the front's own -e as a child, its mesh booted and wrote the snapshot (read back once), then the priming ran
+            (<entry>/prime: spawn 0, status 0). A slower runner throughout: spawn floor 9 ms, snapshot map 16.2-17.3 ms
+            (8.1-8.7 on run 46617730772's), main_end 22.5-24.0 ms; five more warm 101 69 74 73 53 ms. traps p 134 · g 134 ·
+            a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot and runs main every time
+            (no answer replayed). Re-run (attempt 2) on the same commit: t2 is now bound by the runner's steady state.
