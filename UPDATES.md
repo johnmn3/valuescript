@@ -2569,3 +2569,16 @@ Moved:
 Next: the last 4 JVM batches + the hosts -> the status note with the matrix -> push release/eve-view-type to the eve repo.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 3:10 PM ET Dec 1
+Lane: eve release branch (John's word): testing and fixing before the push. VS waits (its build was killed at 2:49 PM; relaunch after the push).
+Gate: nothing fails on the release tree that does not fail on main, per host; behaviour of the public surface probed value for value against main.
+Moved (eve, local branch release/eve-view-type, five local commits over main 6f52953, to be squashed to three before the push; patches staged at perfc/view-spike a11de35905f + later):
+- JVM, ALL 125 test namespaces in 16 fresh JVMs of 8, both trees: 734+ tests; the same failures and errors on both (29 / 115 over the first 112 namespaces; they are the box's and main's own) and ONE test that failed only on the release tree, which asserted the old contract (a deref answers the flat SISTER). Fixed to the exact new contract. Re-run of the 30 deftype / flat / view namespaces on the committed final tree: nothing fails only there.
+- API probe on the JVM (constructed and read values, main against release): hash, pack, pack/open =, wire data? / encodable? / round trip, deliver-flat, a store, a store nested, the Type? predicate — the same. ONE regression found and fixed: thaw / plain-of answered the view itself where it answered the flat sister's field map; now the same map (a test row added to the portable test).
+- A cost I had added on values that are no deftypes, found through the downstream read workload and fixed: the view's handler at the IO edge is a nominal converter (asked about EVERY value a pack converts) and it, the store's root test and cross-kind equality used a raw satisfies? (a miss walks the class's supers on the JVM). Now one instanceof there (eve.flat.source/view-kind?, the form eve.flat.chunk already uses for the sister). The quiet-box re-measure of that workload is still owed.
+- per-host view + sister tests on the final tree: babashka 33 + 45 assertions, jolt 33 + 45, nbb 33 (its one sister-test failure, sister-fingerprint-mismatch, is identical on main), Glojure 28; ClojureScript under Node: view test 33 assertions 0 failures, flat-sister 30 / 0 (its other builds' failures await their main run). jank, ClojureCLR, Basilisp running.
+- DOWNSTREAM: eve.db.ds c11fdbc over both eve trees, its read workload (ds_matrix.sh jvm runtime): correct on both (keys-exact true). Its suite with its own alias is running on both. It WILL need a companion change: it registers print-methods and class-name sets for Datom__Flat / DB__Flat; drafted locally (not pushed) to test against the release tree.
+Next: jank / CLR / Basilisp + ClojureScript's main run + the downstream suite -> squash, status note with the table -> push release/eve-view-type -> quiet-box timing -> VS.
+Blocked: nothing.
+QUESTION: none.
