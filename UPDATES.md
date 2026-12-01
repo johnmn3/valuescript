@@ -2473,3 +2473,18 @@ Evidence: bench/perfc/view-type/eve-staged/RECEIPT.txt (perfc/view-spike); bench
 Next: eve timing (base against the view, three processes) -> the remaining eve targets (CLR written and unrun; Glojure, jank, Basilisp, VS's adapter; ClojureScript and nbb have their own emitter) -> the door rule on VS.
 Blocked: nothing. Note: eve's whole JVM suite is not a gate on this box — unmodified 6f52953 fails the same 38 tests as the change (21 OutOfMemoryError lines a side).
 QUESTION: none. (The cursor stack's READY is still unposted; scoreboard x16.1 -> x13.1.)
+
+## Perf-C — 11:29 AM ET Dec 1
+Lane: THE VIEW TYPE by John's door rule, across eve's targets (his order: "Should be performant across jvm, cljs, jolt, let-go or glojure, basilisp, jank, etc."; then "Yes, proceed with those steps" and "Stop stopping. Finish your work.").
+Gate: eve's tests and its perf-suite loop on each host this box can run; VS pairs by their own tests and rows.
+Moved (eve, local branch perfc/view-type over 6f52953, never pushed to the eve repo; patches + receipts at `perfc/view-spike` bench/perfc/view-type/eve-staged/):
+- construction outside a swap builds no map and looks nothing up: JVM 16,100 ns / 30 KB -> 64-113 ns / 144 bytes (two fields); a view keeps a field once read: a reference field of a value read out of an atom 2,252-2,492 ns / 4.2 KB -> 7-8 ns / 0.
+- the view's seven workloads in eve's own perf-suite form (test/eve/perf_view.cljc), three processes a side, base -> view, ns an operation: JVM construct 18,249-32,714 -> 98-137, reference field 3,795-4,234 -> 9-11 · babashka construct ~800,000 -> ~9,000, reference field 159,000-188,000 -> 1,762-2,346 · jolt construct 250,000-296,000 -> 704-739, reference field 10,360-20,568 -> 259-277 · ClojureScript (Node) construct 100,219-161,621 -> 513-664, reference field 11,474-14,678 -> 85-120. Cached-field reads unchanged everywhere.
+- a portable test of the three kinds (test/eve/view_kind_test.cljc): JVM 460 assertions with the view and flat namespaces, babashka 26, jolt 26, Glojure 23 (built here with bb glj-eve; on unmodified eve that file gives Glojure 3 passes and 6 errors), ClojureScript 26 — 0 failures on each.
+- two bugs of mine found by the by-host runs and fixed: a keyword sentinel compared by identical? (on ClojureScript a read answered the sentinel); ClojureScript's map-value writer did not own a nested view.
+- Basilisp: its constructor answers the view; a read out of an atom was still a flat copy because eve switches the view off for that host ("no flat layer yet", out of date). Enabled; its tests and timing are running, not yet seen.
+Moved (VS): `perfc/view-type` 70cf285f01e — the in-flight pair's three-process proof (record-field 992-1,023 -> 1.0-2.3 ns; record-new 12,700-13,300 -> 1.1-1.9; test 35/0 at one and four threads); its regression set (50 files) is running. `perfc/view-rest` — the withheld pair's regression is FOUND: the in-place read's guard tested the struct's CID word (0) on a map root, whose CID is 0x9999…, so it missed every record. Fixed in source; its rebuild is running (one extra emitter harvest and link, charged to me: I did not hand-check that word before the first build).
+Evidence: the receipts named above; raw logs beside them.
+Next: Basilisp and jank results -> the second VS pair's rows -> the first pair's regression set -> READY requests for what is proven.
+Blocked: nothing. No dotnet on this box (CLR unrun); ValueScript's eve runner does not run eve/deftype tests yet (its own note), so the view on VS-as-an-eve-target is written and unrun.
+QUESTION: none.
