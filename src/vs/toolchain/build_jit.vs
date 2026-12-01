@@ -4,13 +4,13 @@
 
    KEY (§3.7). (module digest, runtime+version, target platform, grant shape) → native artifact, stored in the tier-2
    basis cache layout (vs.toolchain.build-cas). The key is the §3.3 action key (bk/action-key) of
-     {:rule :vs-jit/1 :tool {:id \"endive\" :digest <digest of {:id \"endive\" :version \"1.2.0\"}>}
+     {:rule :vs-jit/1 :tool {:id \"endive\" :digest <digest of (endive-runtime): {:id \"endive\" :version <endive-patch/VERSION>}>}
       :cmd [\"jit\" \"--platform\" <platform>] :env {} :inputs [<module digest>]
       :sister :jvm :unit :ns :grant <grant shape: manifest world ∩ local policy, sorted>}
    Grant shape is IN the key (many-body §10.5). The JVM runner computes the same key with its own port of
    canonical EDN; the test asserts the two agree on the miniature jar.
 
-   RUNTIME. endive (run.endive, the Chicory successor) 1.2.0 from Maven Central, as published — its compiler
+   RUNTIME. endive (run.endive, the Chicory successor) 1.2.0, its compiler our build (hosts/jvm/endive-patch) — the compiler
    (run.endive.compiler.MachineFactoryCompiler) JIT-compiles the module to JVM bytecode on first use and takes a
    run.endive.compiler.Cache; the runner's Cache stores the compiled machine under the key above. This namespace
    does not run wasm; it holds the key, the jar/leg reading over 1brc's vs.toolchain.build-jar (META-INF/vs/caps.edn
@@ -22,8 +22,19 @@
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-proof :as proof]))
 
-(def endive-runtime "the runtime the JVM runner uses (hosts/jvm deps.edn :endive-jit)" {:id "endive" :version "1.2.0"})
+(def endive-version-file
+  "our endive build's version, its one source: vs.host.endive-patch stamps it into the compiler jar's manifest and
+   the JVM runner reads it back from the jar it loaded (vs.host.endive-jit/runtime)"
+  "hosts/jvm/endive-patch/VERSION")
 
+(defn endive-runtime
+  "the runtime the JVM runner uses (hosts/jvm deps.edn :endive-jit): endive at our build's version, read from
+   endive-version-file (tried at the root preopen, then relative)"
+  []
+  (let [f endive-version-file
+        v (or (cas/read-file (str "/" f)) (cas/read-file f))]
+    (when-not v (throw (ex-info (str "build-jit: no " f) {:type :build-jit/no-endive-version :file f})))
+    {:id "endive" :version (str/trim v)}))
 
 (defn- fail [type msg data]
   (throw (ex-info msg (assoc data :type type))))

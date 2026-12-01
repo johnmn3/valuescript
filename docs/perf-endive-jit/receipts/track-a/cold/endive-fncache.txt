@@ -1,0 +1,136 @@
+endive JIT per-function compile cache: our endive build (hosts/jvm/endive-patch/, compiler-1.2.0-vs-fncache.1.jar,
+sha256 63299ab0bc9e2052a37b0955029f8e3884c4b72f00b9b3b319f7fa76a2e11a23) vs stock run.endive/compiler 1.2.0 (Maven Central).
+One compile + run per fresh JVM, n=9 per cell, stock/patched alternating (odd rounds stock first, even rounds patched first):
+  java -Xss64m -cp <classpath> clojure.main -m vs.host.endive-fncache-bench <leg.wasm> [--fn <dir>] [--blob <f>]
+classpaths: `clojure -Spath -M:endive-bench` (patched jar) and the same with run.endive/compiler 1.2.0 (stock).
+2026-11-30, 3:17-3:23 PM EST, JDK 25.0.5.1+2, 8 cores, loadavg (1 min) 6.63-12.27, median 7.62 (another agent ran beside).
+Legs as built by `bin/vs compile` (endive compiles the leg itself):
+  fib.wasm       fc6d63bc8e76dab98770937fe5fc5848a7744a3b335eabef939795691645d412  test-fixtures/build/jit/bench/fib.vs
+  fib_edit.wasm  c47d9dca38916c6afacdb9100495d1936e3b7cff356121b1eae6249dba545aad  fib.vs with (< n 2) -> (<= n 1): 2 bodies change
+  mini.wasm      45d2534d02f1e49cccfacf382715f68d133a5eb192ae095e94921386ae1eee41  test-fixtures/build/w7-invs/mini-core-compiled.wasm
+Cells (patched --fn dir: empty for cold, else a copy of the dir one fib compile filled; stock has no function cache):
+  cold   fib, nothing cached
+  mini   mini-core after fib (9971 of its 9996 bodies are fib's): stock compiles all, patched reuses fib's units
+  edit   fib_edit after fib (a one-function VS edit)
+  fnhit  fib again with the whole-module cache missing, function cache full (layout bundle + group classes hit)
+  blob   whole-module hit: endive's Cache returns the module's blob (stock's blob for stock, the patched build's for patched)
+
+compile-ms medians (sorted samples)                      stock        patched   delta
+  cold    1840  2518   +36%
+         stock   [1715 1717 1759 1796 1840 1854 1892 2045 3844 ]
+         patched [2318 2392 2393 2448 2518 2600 2732 2867 4557 ]
+  mini    1776  2014   +13%
+         stock   [1676 1692 1736 1752 1776 1779 1789 2431 2658 ]
+         patched [1716 1822 1881 1971 2014 2202 2366 2685 2854 ]
+  edit    1930  1432   -25%
+         stock   [1649 1668 1737 1761 1930 1932 1980 2152 2962 ]
+         patched [1265 1329 1339 1349 1432 1486 1487 1598 1930 ]
+  fnhit   1769   938   -46%
+         stock   [1688 1721 1728 1763 1769 1799 1945 2035 2518 ]
+         patched [819 868 871 909 938 974 1013 1119 1384 ]
+  blob     206   201    -2%
+         stock   [200 202 203 204 206 208 216 274 309 ]
+         patched [198 199 199 201 201 201 205 221 352 ]
+
+Correctness: every run above exited 0 and printed 196418 (fib, fib_edit) or :mini.core/ok (mini): 90 of 90.
+-Dendive.functionCache.verify=true (rebuild everything fresh, fail on any byte difference from a cached unit, group class or
+layout bundle) passed on fib (all hit), fib_edit after fib (layout bundle shared, 2 bodies + 1 group recompiled) and mini
+after fib.
+Tests on the wired hosts/jvm (patched jar, function cache on at ~/.cache/vs-hosts/endive-fn):
+  clojure -M:invs-endive-test   8 assertions, 0 failures (fib 196418, mini.core ok, miss then hit, narrow grant refused)
+  clojure -M:endive-jit-test    15 assertions, 0 failures
+  VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 bin/vs test test/vs/build_jit_test.vs   files=1 pass=1 fail=0
+Disk: the function cache one fib compile fills is 9996 files, 18.5 MB of bytes, 52 MB on disk (4 KB blocks).
+Rebuild: clojure -M:endive-patch prepare <dir> && clojure -M:endive-patch check <dir>  -> PASS, byte-identical jar.
+
+Raw runs (round cell impl load compile-ms stdout run-ms [function cache counters]):
+1 cold stock load=6.63 :compile-ms 1854 :stdout "196418\n" :run-ms 407 
+1 cold patched load=6.63 :compile-ms 2600 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 364 
+1 mini stock load=7.30 :compile-ms 1779 :stdout ":mini.core/ok\n" :run-ms 259 
+1 mini patched load=7.28 :compile-ms 1716 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 272 
+1 edit stock load=7.01 :compile-ms 1668 :stdout "196418\n" :run-ms 383 
+1 edit patched load=7.01 :compile-ms 1349 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 412 
+1 fnhit stock load=7.49 :compile-ms 1728 :stdout "196418\n" :run-ms 337 
+1 fnhit patched load=7.21 :compile-ms 909 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 461 
+1 blob stock load=7.21 :compile-ms 206 :stdout "196418\n" :run-ms 361 
+1 blob patched load=7.20 :compile-ms 198 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 361 
+2 cold patched load=7.20 :compile-ms 2393 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 372 
+2 cold stock load=7.58 :compile-ms 1715 :stdout "196418\n" :run-ms 360 
+2 mini patched load=7.58 :compile-ms 1881 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 285 
+2 mini stock load=7.13 :compile-ms 1676 :stdout ":mini.core/ok\n" :run-ms 278 
+2 edit patched load=6.96 :compile-ms 1339 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 443 
+2 edit stock load=6.96 :compile-ms 1761 :stdout "196418\n" :run-ms 364 
+2 fnhit patched load=6.72 :compile-ms 938 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 356 
+2 fnhit stock load=7.15 :compile-ms 1688 :stdout "196418\n" :run-ms 543 
+2 blob patched load=7.15 :compile-ms 201 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 445 
+2 blob stock load=7.30 :compile-ms 200 :stdout "196418\n" :run-ms 561 
+3 cold stock load=7.30 :compile-ms 1759 :stdout "196418\n" :run-ms 542 
+3 cold patched load=7.19 :compile-ms 2392 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 366 
+3 mini stock load=7.10 :compile-ms 1776 :stdout ":mini.core/ok\n" :run-ms 255 
+3 mini patched load=7.10 :compile-ms 1971 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 321 
+3 edit stock load=7.33 :compile-ms 1649 :stdout "196418\n" :run-ms 525 
+3 edit patched load=7.62 :compile-ms 1598 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 410 
+3 fnhit stock load=7.62 :compile-ms 1721 :stdout "196418\n" :run-ms 530 
+3 fnhit patched load=7.33 :compile-ms 868 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 388 
+3 blob stock load=7.07 :compile-ms 274 :stdout "196418\n" :run-ms 550 
+3 blob patched load=7.07 :compile-ms 201 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 392 
+4 cold patched load=7.07 :compile-ms 2518 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 397 
+4 cold stock load=6.98 :compile-ms 1796 :stdout "196418\n" :run-ms 563 
+4 mini patched load=6.90 :compile-ms 1822 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 271 
+4 mini stock load=7.07 :compile-ms 1789 :stdout ":mini.core/ok\n" :run-ms 277 
+4 edit patched load=7.07 :compile-ms 1329 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 427 
+4 edit stock load=7.31 :compile-ms 1737 :stdout "196418\n" :run-ms 548 
+4 fnhit patched load=7.36 :compile-ms 1013 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 360 
+4 fnhit stock load=7.36 :compile-ms 1945 :stdout "196418\n" :run-ms 398 
+4 blob patched load=7.41 :compile-ms 199 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 393 
+4 blob stock load=7.41 :compile-ms 216 :stdout "196418\n" :run-ms 416 
+5 cold stock load=7.30 :compile-ms 1840 :stdout "196418\n" :run-ms 454 
+5 cold patched load=7.35 :compile-ms 2867 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 402 
+5 mini stock load=7.35 :compile-ms 2658 :stdout ":mini.core/ok\n" :run-ms 535 
+5 mini patched load=7.43 :compile-ms 2366 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 341 
+5 edit stock load=7.43 :compile-ms 1930 :stdout "196418\n" :run-ms 477 
+5 edit patched load=7.64 :compile-ms 1432 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 359 
+5 fnhit stock load=8.07 :compile-ms 1763 :stdout "196418\n" :run-ms 374 
+5 fnhit patched load=8.07 :compile-ms 871 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 444 
+5 blob stock load=7.74 :compile-ms 309 :stdout "196418\n" :run-ms 712 
+5 blob patched load=9.37 :compile-ms 352 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 738 
+6 cold patched load=9.37 :compile-ms 4557 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 632 
+6 cold stock load=10.52 :compile-ms 3844 :stdout "196418\n" :run-ms 726 
+6 mini patched load=11.60 :compile-ms 2854 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 493 
+6 mini stock load=11.95 :compile-ms 2431 :stdout ":mini.core/ok\n" :run-ms 377 
+6 edit patched load=12.27 :compile-ms 1265 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 413 
+6 edit stock load=12.27 :compile-ms 1932 :stdout "196418\n" :run-ms 397 
+6 fnhit patched load=11.93 :compile-ms 819 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 380 
+6 fnhit stock load=11.93 :compile-ms 1799 :stdout "196418\n" :run-ms 367 
+6 blob patched load=11.45 :compile-ms 199 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 384 
+6 blob stock load=11.33 :compile-ms 204 :stdout "196418\n" :run-ms 380 
+7 cold stock load=11.33 :compile-ms 1892 :stdout "196418\n" :run-ms 389 
+7 cold patched load=11.07 :compile-ms 2732 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 350 
+7 mini stock load=10.34 :compile-ms 1736 :stdout ":mini.core/ok\n" :run-ms 317 
+7 mini patched load=10.34 :compile-ms 2202 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 374 
+7 edit stock load=10.31 :compile-ms 1980 :stdout "196418\n" :run-ms 401 
+7 edit patched load=10.13 :compile-ms 1486 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 381 
+7 fnhit stock load=9.72 :compile-ms 1769 :stdout "196418\n" :run-ms 377 
+7 fnhit patched load=9.72 :compile-ms 1119 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 517 
+7 blob stock load=9.50 :compile-ms 208 :stdout "196418\n" :run-ms 445 
+7 blob patched load=9.50 :compile-ms 221 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 360 
+8 cold patched load=9.46 :compile-ms 2318 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 381 
+8 cold stock load=9.46 :compile-ms 2045 :stdout "196418\n" :run-ms 456 
+8 mini patched load=9.02 :compile-ms 2014 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 385 
+8 mini stock load=9.02 :compile-ms 1752 :stdout ":mini.core/ok\n" :run-ms 278 
+8 edit patched load=8.62 :compile-ms 1487 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 434 
+8 edit stock load=8.62 :compile-ms 2962 :stdout "196418\n" :run-ms 562 
+8 fnhit patched load=9.77 :compile-ms 1384 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 524 
+8 fnhit stock load=9.63 :compile-ms 2035 :stdout "196418\n" :run-ms 417 
+8 blob patched load=9.98 :compile-ms 205 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 384 
+8 blob stock load=9.98 :compile-ms 203 :stdout "196418\n" :run-ms 351 
+9 cold stock load=9.90 :compile-ms 1717 :stdout "196418\n" :run-ms 385 
+9 cold patched load=9.90 :compile-ms 2448 :fn {:hits 0, :misses 9996, :puts 9996} :stdout "196418\n" :run-ms 400 
+9 mini stock load=10.63 :compile-ms 1692 :stdout ":mini.core/ok\n" :run-ms 273 
+9 mini patched load=10.34 :compile-ms 2685 :fn {:hits 9969, :misses 29, :puts 29} :stdout ":mini.core/ok\n" :run-ms 561 
+9 edit stock load=10.87 :compile-ms 2152 :stdout "196418\n" :run-ms 527 
+9 edit patched load=11.04 :compile-ms 1930 :fn {:hits 9993, :misses 3, :puts 3} :stdout "196418\n" :run-ms 506 
+9 fnhit stock load=11.04 :compile-ms 2518 :stdout "196418\n" :run-ms 419 
+9 fnhit patched load=10.80 :compile-ms 974 :fn {:hits 2, :misses 0, :puts 0} :stdout "196418\n" :run-ms 408 
+9 blob stock load=10.89 :compile-ms 202 :stdout "196418\n" :run-ms 397 
+9 blob patched load=10.89 :compile-ms 201 :fn {:hits 0, :misses 0, :puts 0} :stdout "196418\n" :run-ms 372 
