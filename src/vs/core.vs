@@ -6793,6 +6793,74 @@
                            (rt-passoc (rt-map0) :vs.fold/deopt
                                       prog-h-fold-deopt-mark))))
 
+;; THE VECTOR DOOR'S CHECKS (perf-C 2026-11-30; macros.vs -f1-arm2, THE DOOR'S CHECKS ARE A CALL). F1's long loop over a
+;; kernel vector asks, at a leaf's edge, how many leaves from that one are SERVED; inside a served run it reads each element
+;; from its bytes (the slot's INNER_OFFSET @+16, the INT32 box's payload @+16) with no check of its own. This is the door's
+;; whole check, compiled once instead of at every site: the walk from the root to each leaf (vec.vs: count @257, shift
+;; @261, tail_len @265, tail slot @273, trie slot @337; a node's 32 slots @265, 64 B each; a slot's page-CID @0..15 and
+;; INNER_OFFSET @16 — no layout change), every slot read checked by eve_slot_resolve's LOCAL case (kernel eve.vs): page-CID
+;; nonzero, INNER_OFFSET past the header (65536) and under the memory bound, no foreign run (alloc.vs REGION_FL_OFF 176
+;; holds 0 or 1), the region base (REGION_SIZE 1 MB) carrying 'PAGE' and the slot's page-CID @+4 — and then every ELEMENT
+;; slot of the leaf the same way, its block an INT32 box (type word -791621423). A leaf is immutable and the caller holds
+;; the vector, so what is true of a leaf's slots here is true while the loop reads them. ONE loop, every variable a long
+;; (q the slot being checked, s the shift still to descend, lfb the leaf once the walk reached it, k the element being
+;; checked, i the leaf's first index, c the leaves served so far), and an answer under 65,536 (a permanent box).
+;; MEASURED while it was written by hand (bench/perfc/p2c_leaf_hand.vs, kernel pair fa6ad04c38609363): the walk's loop
+;; bound in an init under an `if`, then a second loop — ~96 allocations a call, the leaf's base left the rung; one leaf a
+;; call — an allocation a leaf (rt-addr's boxed answer), 1,252 for a 40,000-long vector; this shape — 4 and 5 a whole call.
+(defn prog-h-vd-run
+  "v a kernel T_VEC root (the caller tested its root CID and tag), j a leaf ordinal (index >> 5) below
+  (count + 31) >> 5 (the tail is the last leaf): how many consecutive leaves from j are served — every slot on the
+  walk to the leaf and every element slot of it local, every element an INT32 box — up to 1,024 a call."
+  [v j]
+  (let [r (num-long (rt-addr v))
+        n (mmap/i32 (+ r 257))
+        tl (mmap/i32 (+ r 265))
+        t0 (- n tl)
+        sh (mmap/i32 (+ r 261))
+        mb (* 65536 (num-long (rt-memory-pages)))
+        i0 (bit-shift-left (num-long j) 5)]
+    (loop [q (if (>= i0 t0) (+ r 273) (+ r 337))
+           s (if (>= i0 t0) 0 sh)
+           lfb 0
+           k 0
+           i i0
+           c 0]
+      (let [e (mmap/i32 (+ q 16))
+            b (+ 65536 (bit-and (- e 65536) -1048576))
+            ;; an all-zero page-CID names no local block
+            z (if (= 0 (mmap/i64 q)) (if (= 0 (mmap/i64 (+ q 8))) 1 0) 0)]
+        (if (>= e 65536)
+          (if (<= e (- mb 32))
+            (if (<= (mmap/load-i32 176) 1)
+              (if (= (mmap/i32 b) 1346455365)
+                (if (= (mmap/i64 (+ b 4)) (mmap/i64 q))
+                  (if (= (mmap/i64 (+ b 12)) (mmap/i64 (+ q 8)))
+                    (if (= z 0)
+                      (if (= lfb 0)
+                        ;; walking: e is a node — one more level, or it is the leaf and its first element is next
+                        (if (>= s 5)
+                          (recur (+ e (+ 265 (* 64 (bit-and (bit-shift-right i s) 31)))) (- s 5) 0 0 i c)
+                          (recur (+ e 265) 0 e 0 i c))
+                        ;; checking: e is element k's block
+                        (if (= (mmap/i32 e) -791621423)
+                          (if (< (+ k 1) (if (>= i t0) tl 32))
+                            (recur (+ q 64) 0 lfb (+ k 1) i c)
+                            ;; the leaf is served: the next one, or the answer
+                            (if (< (+ i 32) n)
+                              (if (< (+ c 1) 1024)
+                                (recur (if (>= (+ i 32) t0) (+ r 273) (+ r 337)) (if (>= (+ i 32) t0) 0 sh) 0 0 (+ i 32) (+ c 1))
+                                (+ c 1))
+                              (+ c 1)))
+                          c))
+                      c)
+                    c)
+                  c)
+                c)
+              c)
+            c)
+          c)))))
+
 (defn prog-h-fold-k
   "F6c-2: the run-time chunk size from the source's count n and the worker count w:
   (max floor (ceil-div n w)). A K that covers the source (the floor past n included)

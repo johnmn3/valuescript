@@ -3732,89 +3732,59 @@
                   (-f1-exit cx acc))))
 ;; ── THE VECTOR DOOR (wave-8 P2 / U5(a), 2026-11-30; docs/wave8-perf/P2-reads.md) ──────────────────────────────────────────────────
 ;; Inside THE LONG LOOP, the element of a kernel vector (T_VEC: root CID 0x5555… @+0, tag 18 @+256) is read from the bytes as they
-;; are laid out (vec.vs: count @257, shift @261, tail_len @265, tail slot @273, trie slot @337; a node's 32 slots @265, 64 B each;
-;; a slot's page-CID @0..15 and INNER_OFFSET @16) — no layout change. The leaf is three more loop variables (its base, its first
-;; index, its end), found once per leaf by the walk below and kept across its elements (they ride the loop as states: -f1-vd-cx).
-;; Every slot read is checked by eve_slot_resolve's LOCAL case (kernel eve.vs): page-CID nonzero, INNER_OFFSET past the header
-;; (65536) and under the memory bound (hoisted once a loop: memory only grows, so a stale bound only refuses), no foreign run
-;; (alloc.vs REGION_FL_OFF 176 holds 0 or 1), the region base (REGION_SIZE 1 MB) carrying 'PAGE' and the slot's page-CID @+4. An
-;; element whose slot passes and whose block is an INT32 box (type word -791621423, payload @+16) is that long; ANYTHING else — a
-;; slot not local, a foreign region, another element type (a Long past i32, a Double, a non-number), a vector that is no kernel
-;; T_VEC (a subvec), a leaf the walk refused — takes (nth s i) and THE LONG LOOP's own int? test, with the same answer. MEASURED,
-;; the hand shape on the shipped pair (bench/perfc/p2_vec_hand3.vs, every slot checked, the leaf held for 32 elements): a reduce
-;; over a 1,000-element vector 23.1-23.7 ns an element against the row's 2,549-3,355. The walk is a fixed chain of guarded steps
-;; (shift 30 down to 5), not an inner loop.
+;; are laid out (vec.vs: a node's 32 slots @265, 64 B each; a slot's page-CID @0..15 and INNER_OFFSET @16; an INT32 box's
+;; payload @+16) — no layout change. The leaf is three more loop variables (its base, its end, the end of the run of leaves
+;; core has served), core asked once a run (vs.core/prog-h-vd-run: the walk from the root, every slot on it and every
+;; element slot of each leaf checked by eve_slot_resolve's LOCAL case, every element an INT32 box) and kept across its
+;; elements (they ride the loop as states: -f1-vd-cx). An element of a served leaf is that long; ANYTHING else — a leaf with a slot not local, a foreign region,
+;; another element type in it (a Long past i32, a Double, a non-number), a vector that is no kernel T_VEC — takes (nth s i)
+;; and THE LONG LOOP's own int? test, with the same answer; a refused leaf is refused whole, to its end. MEASURED, the
+;; first hand shape on the shipped pair of 2026-11-30 (bench/perfc/p2_vec_hand3.vs, every slot checked inline, the leaf
+;; held for 32 elements): a reduce over a 1,000-element vector 23.1-23.7 ns an element against the row's 2,549-3,355.
 (defn- -mm [op a] (-list2 (vs.reader-host/sym op "mmap") a))
 (defn- -f1-plus [a b] (-list3 (-sym "+") a b))
-;; THE DOOR'S FORMS ARE FLAT (perf-C 2026-11-30). The first door wrote every conjunction with `and` and every slot read as three
-;; nested lets, the leaf walk seven such steps deep in a binding's init. `and` is a let a level, and the rung's purity walk
-;; (jit_wasm.vs w5-sc-elide? / w5-sc-pure?) and its type walk (w5-rung-let-mt) each re-walk a let's whole subtree at every
-;; nested let. MEASURED (pair feb5d396ab26796d, `vs compile bench/perfc/p2b_bar_rows.vs`, a 30-line program): 356 s against 31 s
-;; on a pair with no door, 84% of the compile's samples under w5-sc-elide?; (defn sum [v] (reduce + 0 v)) 20,233 B of code
-;; against 1,069. So: a conjunction is a nest of `if`s answering a long (-f1-if0), a slot read is three bindings of ONE let
-;; (-f1-vd-push), and the walk's seven steps are bindings of that same let (-f1-vd-step) — the same reads and the same checks
-;; in the same order, no let below a binding's init but the leaf's own.
+;; THE DOOR'S CHECKS ARE A CALL (perf-C 2026-11-30). The first door inlined, at every site, the walk to the leaf (seven
+;; guarded steps) and eve_slot_resolve's LOCAL case for every element. MEASURED (pair feb5d396ab26796d): (defn sum [v]
+;; (reduce + 0 v)) 20,233 B of code against 1,069 on a pair with no door, and `vs compile bench/perfc/p2b_bar_rows.vs`
+;; (30 lines) 356 s against 31 s — 84% of the compile's samples under the rung's purity walk (jit_wasm.vs w5-sc-elide? /
+;; w5-sc-pure?), whose cost follows a site's node count. The same forms written flat (no `and`, no let below a binding's
+;; init) cut a fn's first compile in THE SESSION from 111.0 s to 29.4 s; a plain loop fn's is 0.36 s. So the site carries
+;; none of the checks: at a leaf's edge it asks core how many leaves from this one are SERVED —
+;; (vs.core/prog-h-vd-run s (bit-shift-right i 5)): the walk to each leaf and every element slot of it checked, the door's
+;; own checks, compiled once, up to 1,024 leaves a call — and keeps the run's end (hi). Inside a served run the site finds
+;; a leaf's base by the same walk with NO checks (core checked every slot on it: a leaf is immutable and the loop holds the
+;; vector), and an element is two loads (its slot's INNER_OFFSET, then the INT32 box's payload). A leaf core does not serve
+;; reads by (nth s i) to its end, as any element the first door refused. The leaf is three loop variables: its base (lf),
+;; its end (le), the served run's end (hi). An edge is an iteration of its own: it rebinds the three and recurs at the same
+;; index, so an element's iteration is one compare and two loads past THE LONG LOOP's own.
+;; MEASURED, the hand shape (bench/perfc/p2c_leaf_hand.vs, kernel pair fa6ad04c38609363, one thread, one process):
+;; 22.0-23.1 ns an element, 4 allocations a call of a 1,000-long vector and 5 of a 40,000-long one, fourteen answers right,
+;; the whole program compiled and run in 14 s. (One leaf a call cost an allocation a leaf — rt-addr's boxed answer inside
+;; the helper: 1,252 for the 40,000-long vector.)
 (defn- -f1-eqf [a b] (-list3 (-sym "=") a b))
-;; (if t a 0): one link of a conjunction kept as a long
+;; (if t a 0): one link of a conjunction kept as a long (`and` is a let a level, which the rung's walks re-walk)
 (defn- -f1-if0 [t a] (-list4 (-sym "if") t a 0))
 ;; a s v: the binding s := v pushed on the accumulator a
 (defn- -f1-b [a s v] (-acc-push (-acc-push a s) v))
-;; the region base of the block at the form qi
-(defn- -f1-vd-base [qi] (-f1-plus 65536 (-list3 (-sym "bit-and") (-list3 (-sym "-") qi 65536) -1048576)))
-;; eve_slot_resolve's LOCAL case of the slot at q (qi its INNER_OFFSET, qb its region base): the form `yes` when it holds, else 0
-(defn- -f1-vd-ok [q qi qb mb yes]
-  (-f1-if0 (-list3 (-sym ">=") qi 65536)
-    (-f1-if0 (-list3 (-sym "<=") qi (-list3 (-sym "-") mb 32))
-      (-f1-if0 (-list3 (-sym "<=") (-mm "load-i32" 176) 1)
-        (-f1-if0 (-f1-eqf (-mm "i32" qb) 1346455365)
-          (-f1-if0 (-f1-eqf (-mm "i64" (-f1-plus qb 4)) (-mm "i64" q))
-            (-f1-if0 (-f1-eqf (-mm "i64" (-f1-plus qb 12)) (-mm "i64" (-f1-plus q 8)))
-              (-list4 (-sym "if") (-f1-eqf 0 (-mm "i64" q))
-                      (-list4 (-sym "if") (-f1-eqf 0 (-mm "i64" (-f1-plus q 8))) 0 yes)
-                      yes))))))))
-;; the three bindings of an unguarded slot read pushed on a: q the slot's address (the form sl), qi its INNER_OFFSET, qb its region base
-(defn- -f1-vd-push [a q qi qb sl]
-  (-f1-b (-f1-b (-f1-b a q sl) qi (-mm "i32" (-f1-plus q 16))) qb (-f1-vd-base qi)))
-;; one level of the walk as four bindings pushed on a: the child slot of the node ndp for index i at shift st, read and checked
-;; only where ndp is a node and st <= sh; the level's node (-f1-t (str "vnd" st) k) is that child's block, 0 when its slot is
-;; refused, ndp itself where the level is not taken (a top-level fn: a local closure of five or more captures is packed into a
-;; run-time vector the compiler image does not serve — P3's c6b24660 receipt)
-(defn- -f1-vd-step [a k ndp sh i mb st]
-  (let [q (-f1-t (str "vq" st) k) qi (-f1-t (str "vqi" st) k) qb (-f1-t (str "vqb" st) k) ndn (-f1-t (str "vnd" st) k)
-        live (-list3 (-sym ">") ndp 0) deep (-list3 (-sym ">=") sh st)]
-    (-f1-b (-f1-b (-f1-b (-f1-b a
-                                q (-f1-plus ndp (-f1-plus 265 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") (-list3 (-sym "bit-shift-right") i st) 31)))))
-                         qi (-list4 (-sym "if") live (-list4 (-sym "if") deep (-mm "i32" (-f1-plus q 16)) 0) 0))
-                  qb (-f1-vd-base qi))
-           ndn (-list4 (-sym "if") live (-list4 (-sym "if") deep (-f1-vd-ok q qi qb mb qi) ndp) ndp))))
-;; the checked leaf holding index i of the vector root r (t0 its tail start, mb the memory bound), 0 when a slot is refused: the
-;; tail's slot, or the trie slot then one guarded step per level (STEP 30 .. 5, taken where STEP <= the root's shift)
-(defn- -f1-vd-leaf [k r i t0 mb]
-  (let [sh (-f1-t "vsh" k)
-        tq (-f1-t "vqt" k) tqi (-f1-t "vqit" k) tqb (-f1-t "vqbt" k)
-        rq (-f1-t "vqr" k) rqi (-f1-t "vqir" k) rqb (-f1-t "vqbr" k) nd0 (-f1-t "vndr" k)
-        a0 (-f1-b (-acc0) sh (-mm "i32" (-f1-plus r 261)))
-        a1 (-f1-b (-f1-vd-push a0 rq rqi rqb (-f1-plus r 337)) nd0 (-f1-vd-ok rq rqi rqb mb rqi))
-        a2 (-f1-vd-step a1 k nd0 sh i mb 30)
-        a3 (-f1-vd-step a2 k (-f1-t "vnd30" k) sh i mb 25)
-        a4 (-f1-vd-step a3 k (-f1-t "vnd25" k) sh i mb 20)
-        a5 (-f1-vd-step a4 k (-f1-t "vnd20" k) sh i mb 15)
-        a6 (-f1-vd-step a5 k (-f1-t "vnd15" k) sh i mb 10)
-        a7 (-f1-vd-step a6 k (-f1-t "vnd10" k) sh i mb 5)]
-    (-list4 (-sym "if") (-list3 (-sym ">=") i t0)
-            (-list3 (-sym "let") (-make-vector (-f1-vd-push (-acc0) tq tqi tqb (-f1-plus r 273))) (-f1-vd-ok tq tqi tqb mb tqi))
-            (-list3 (-sym "let") (-make-vector a7) (-f1-t "vnd5" k)))))
+;; one level of the walk with no checks, as a binding pushed on a: the node at shift st (-f1-t (str "vnd" st) k) is the child
+;; for index i of the node a level up (shift st + 5) where st <= the root's shift sh, else that node itself
+(defn- -f1-vd-down [a k sh i st]
+  (let [up (-f1-t (str "vnd" (+ st 5)) k)]
+    (-f1-b a (-f1-t (str "vnd" st) k)
+           (-list4 (-sym "if") (-list3 (-sym ">=") sh st)
+                   (-mm "i32" (-f1-plus up (-f1-plus 281 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") (-list3 (-sym "bit-shift-right") i st) 31)))))
+                   up))))
 ;; v with the three leaf symbols appended
-(defn- -f1-vd-app [v lf ls le]
+(defn- -f1-vd-app [v lf le hi]
   (let [n (vs.form-runtime/formCount v)]
-    (-make-vector (loop [i 0 a (-acc0)] (if (< i n) (recur (+ i 1) (-acc-push a (-fnth v i))) (-acc-push (-acc-push (-acc-push a lf) ls) le))))))
-;; cx with the leaf's three loop variables appended to its states and to their next values (each its own symbol: the body's let
-;; rebinds them, so the recur carries the leaf it read)
-(defn- -f1-vd-cx [cx lf ls le]
+    (-make-vector (loop [i 0 a (-acc0)] (if (< i n) (recur (+ i 1) (-acc-push a (-fnth v i))) (-acc-push (-acc-push (-acc-push a lf) le) hi))))))
+;; cx with the leaf's three loop variables appended to its states and to their next values (each its own symbol: an edge's
+;; let rebinds them, so the recur carries the leaf it found)
+(defn- -f1-vd-cx [cx lf le hi]
   (let [m (vs.form-runtime/formCount cx) sts (-f1-sts cx) svs (-f1-svs cx)]
     (-make-vector (loop [i 0 a (-acc0)]
                     (if (< i 8)
-                      (recur (+ i 1) (-acc-push a (cond (= i 6) (-f1-vd-app sts lf ls le) (= i 7) (-f1-vd-app svs lf ls le)
+                      (recur (+ i 1) (-acc-push a (cond (= i 6) (-f1-vd-app sts lf le hi) (= i 7) (-f1-vd-app svs lf le hi)
                                                         (< i m) (-fnth cx i) :else nil)))
                       a)))))
 ;; THE DOOR'S DEOPT MODE (wave-8 P2b / U5(a), 2026-11-30): held true by the analyzer (f6-c9-walk-f1) only while it lowers C9's
@@ -3853,12 +3823,12 @@
         _ (f1-door-trace! (str "F1 indexed arm, site " k ": " (if deopt? "door+deopt" (if door? "door" (if long? "long" "plain")))))
         dz (-list1 (vs.reader-host/sym "prog-h-fold-deopt!" "vs.core"))
         hi62 (-list3 (-core-sym "bit-shift-left") 1 62)
-        r (-f1-t "vr" k) t0 (-f1-t "vt0" k) mb (-f1-t "vmb" k) lf (-f1-t "vlf" k) ls (-f1-t "vls" k) le (-f1-t "vle" k)
-        sl (-f1-t "vsl" k) e (-f1-t "ve" k) b (-f1-t "vb" k) ra (-f1-t "vra" k)
-        cx (if door? (-f1-vd-cx cx0 lf ls le) cx0)
-        fr (-f1-t "vfr" k) ok (-f1-t "vok" k)
-        ;; the leaf in hand still holds index i, or there is no kernel vector: a long, read by three bindings
-        fresh (-f1-eqf fr 1)
+        r (-f1-t "vr" k) t0 (-f1-t "vt0" k) lf (-f1-t "vlf" k) le (-f1-t "vle" k) hi (-f1-t "vhi" k)
+        e (-f1-t "ve" k) ra (-f1-t "vra" k) sh (-f1-t "vsh" k)
+        cx (if door? (-f1-vd-cx cx0 lf le hi) cx0)
+        ;; the leaf in hand still holds index i · the source is a kernel vector
+        fresh (-list3 (-sym "<") i le)
+        live (-list3 (-sym ">") r 0)
         body-long (if deopt?
                     ;; C9's step: the sum kept inside ±2^62 (an INT32 element cannot carry an i64 add past it), else the deopt
                     (let [a (-f1-t "a" k)]
@@ -3877,23 +3847,38 @@
                                  (-list3 (-sym "let") (-vec2 x (-list2 (-sym "long") x0))
                                          (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
                                  (-f1-arm2-loop cx s n i acc x (-f1-lb-self cx i acc)))))
-        door (-list3 (-sym "let")
+        ;; a served leaf's base by the walk with no checks: the tail's block (its slot's INNER_OFFSET @273 + 16), or down the
+        ;; trie from the root node (@337 + 16), one load a level
+        walk (-list4 (-sym "if") (-list3 (-sym ">=") i t0)
+                     (-mm "i32" (-f1-plus r 289))
+                     (-list3 (-sym "let")
+                             (-make-vector
+                               (-f1-vd-down (-f1-vd-down (-f1-vd-down (-f1-vd-down (-f1-vd-down (-f1-vd-down
+                                 (-f1-b (-f1-b (-acc0) sh (-mm "i32" (-f1-plus r 261))) (-f1-t "vnd35" k) (-mm "i32" (-f1-plus r 353)))
+                                 k sh i 30) k sh i 25) k sh i 20) k sh i 15) k sh i 10) k sh i 5))
+                             (-f1-t "vnd5" k)))
+        ;; a leaf's edge: the three leaf variables rebound, and the same index again
+        edge (-list3 (-sym "let")
                      (-make-vector
-                       (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-acc0)
-                         fr (-list4 (-sym "if") (-list3 (-sym "<") i le) 1 (-list4 (-sym "if") (-f1-eqf r 0) 1 0)))
-                         lf (-list4 (-sym "if") fresh lf (-f1-vd-leaf k r i t0 mb)))
-                         ls (-list4 (-sym "if") fresh ls (-list4 (-sym "if") (-list3 (-sym ">=") i t0) t0 (-list3 (-sym "bit-and") i -32))))
-                         le (-list4 (-sym "if") fresh le (-list4 (-sym "if") (-list3 (-sym ">=") i t0) n
-                                                                  (-list3 (-sym "min") (-f1-plus (-list3 (-sym "bit-and") i -32) 32) t0))))
-                         sl (-f1-plus lf (-f1-plus 265 (-list3 (-sym "*") 64 (-list3 (-sym "-") i ls)))))
-                         e (-list4 (-sym "if") (-list3 (-sym ">") lf 0) (-mm "i32" (-f1-plus sl 16)) 0))
-                         b (-f1-vd-base e))
-                         ;; the element's slot in the local case and its block an INT32 box: 1, else 0
-                         ok (-list4 (-sym "if") (-list3 (-sym ">") lf 0)
-                                    (-f1-vd-ok sl e b mb (-list4 (-sym "if") (-f1-eqf (-mm "i32" e) -791621423) 1 0))
-                                    0)))
-                     (-list4 (-sym "if") (-f1-eqf ok 1) body-long body-nth))
-        ;; the root, once a loop: the vector's own block when it is a kernel T_VEC, else 0; its tail start; the memory bound
+                       (-f1-b (-f1-b (-f1-b (-acc0)
+                         ;; the served run's end: still ahead, else this index plus core's count of served leaves from this one
+                         hi (-list4 (-sym "if") (-list3 (-sym "<") i hi) hi
+                                    (-list4 (-sym "if") live
+                                            (-f1-plus i (-list3 (-sym "*") 32 (-list2 (-sym "long") (-list3 (vs.reader-host/sym "prog-h-vd-run" "vs.core") s (-list3 (-sym "bit-shift-right") i 5)))))
+                                            0)))
+                         ;; the leaf holding i: its base inside the served run, else 0 (refused, or no kernel vector)
+                         lf (-list4 (-sym "if") (-list3 (-sym "<") i hi) walk 0))
+                         ;; its end: the next multiple of 32 or the count (the tail); no kernel vector: one refused run to the end
+                         le (-list4 (-sym "if") live (-list3 (-sym "min") n (-f1-plus (-list3 (-sym "bit-and") i -32) 32)) n)))
+                     (-f1-recur cx i acc (-f1-flag cx)))
+        ;; an element of the leaf in hand: its block is its slot's INNER_OFFSET (slot (i mod 32): @265 + 64 a slot, +16)
+        door (-list4 (-sym "if") fresh
+                     (-list4 (-sym "if") (-list3 (-sym ">") lf 0)
+                             (-list3 (-sym "let") (-vec2 e (-mm "i32" (-f1-plus lf (-f1-plus 281 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") i 31))))))
+                                     body-long)
+                             body-nth)
+                     edge)
+        ;; the root, once a loop: the vector's own block when it is a kernel T_VEC, else 0; its tail's first index
         root (-list3 (-sym "let") (-vec2 ra (-list2 (-sym "long") (-list2 (vs.reader-host/sym "rt-addr" "vs.core") s)))
                      (-f1-if0 (-list3 (-sym ">") ra 65535)
                               (-f1-if0 (-f1-eqf (-mm "i32" ra) 1431655765)
@@ -3902,12 +3887,11 @@
     (-list3 (-sym "let") (-vec2 n (-list2 (-core-sym "count") s))
             (if door?
               (-list3 (-sym "let") (-vec2 r root)
-                      (-list3 (-sym "let") (-vec2 t0 (-list4 (-sym "if") (-list3 (-sym ">") r 0) (-list3 (-sym "-") n (-mm "i32" (-f1-plus r 265))) 0))
-                              (-list3 (-sym "let") (-vec2 mb (-list3 (-sym "*") 65536 (-list2 (-sym "long") (-list1 (vs.reader-host/sym "rt-memory-pages" "vs.core")))))
-                                      (-list3 (-sym "loop") (-f1-lb cx i 0 acc init)
-                                              (-list4 (-sym "if") (-list3 (-sym "<") i n)
-                                                      (-f1-head cx door (-f1-exit cx acc))
-                                                      (-f1-exit cx acc))))))
+                      (-list3 (-sym "let") (-vec2 t0 (-list4 (-sym "if") live (-list3 (-sym "-") n (-mm "i32" (-f1-plus r 265))) 0))
+                              (-list3 (-sym "loop") (-f1-lb cx i 0 acc init)
+                                      (-list4 (-sym "if") (-list3 (-sym "<") i n)
+                                              (-f1-head cx door (-f1-exit cx acc))
+                                              (-f1-exit cx acc)))))
               (if long?
                 ;; P3's long loop as landed (a mapcat site): (int? x0) then (long x0), the boxed loop at the first non-int
                 (-list3 (-sym "loop") (-f1-lb cx0 i 0 acc init)

@@ -28,7 +28,18 @@
   (testing "empty, one, the two-arity reduce"
     (is (= 0 (sum [])))
     (is (= 7 (sum [7])))
-    (is (= 499500 (sum2 (vec (range 1000)))))))
+    (is (= 499500 (sum2 (vec (range 1000))))))
+  ;; perf-C (2026-11-30): the leaf is asked of core once a leaf (core.vs prog-h-vd-leaf) — every count around a leaf, a
+  ;; tail and a trie level's edge (32, 1,024 + tail, 32,768 + tail), and a leaf refused whole for one element in it
+  (testing "counts at the edges of a leaf, of the tail, of a trie level"
+    (doseq [n [2 31 32 33 63 64 65 1023 1024 1025 1055 1056 1057 1088 32767 32768 32769 32799 32800 32801 33000]]
+      (is (= (quot (* n (dec n)) 2) (sum (vec (range n)))))
+      (is (= (quot (* n (inc n)) 2) (sum-inc (vec (range n)))))))
+  (testing "one element that is no INT32 box, in the trie and in the tail: its leaf reads by nth, the answer is the same"
+    (is (= 499500.5 (sum (assoc (vec (range 1000)) 500 500.5))))
+    (is (= 499500.5 (sum (assoc (vec (range 1000)) 999 999.5))))
+    (is (= 3000499200 (sum (assoc (vec (range 1000)) 300 3000000000))))
+    (is (= 500500.5 (sum-inc (assoc (vec (range 1000)) 64 64.5))))))
 
 (deftest anything-else-takes-the-ordinary-path
   (testing "a subvec"
