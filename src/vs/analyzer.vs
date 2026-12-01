@@ -4620,6 +4620,57 @@
                                   (ls-source (form-nth (form-nth form 1) 1))))
         :else nil))
     nil))
+;; ── THE COUNTED RANGE (perf-C 2026-12-01; the cursor over a range is a number) ─────────────────────────────────────────
+;; `(doseq [B (range N)] body…)` and `(doseq [B (range A E)] body…)`, where doseq and range are the core's (no local,
+;; refer or def of this namespace spells either), are the counting loop Clojure's own walk of that range is:
+;;   (let [e N] (loop [x 0] (when (< x e) (let [B x] body…) (recur (+ x 1)))))
+;; — N (and A, then E) evaluated once before the walk as they were, the elements the same numbers in the same order for
+;; every numeric N (a Long counts by Longs; a Double end stops where Clojure's range stops; a non-Long start adds 1 each
+;; step as clojure.lang.Range does), nil answered, no seq cell and no boxed element: the binding is the loop's own number.
+;; A doseq of more bindings whose FIRST is such a range and whose second is a binding (not a :when / :while / :let, which
+;; belong to the first) is that loop around the doseq of the rest. A three-argument range, a bare (range) and every other
+;; collection take doseq's own expansion (macros.vs build-for-loops). In a user namespace only (java-lowering?), as THE
+;; LINE SOURCE above. MEASURED before (shipped pair fa6ad04c, one thread, museum c16 atom_counter by hand,
+;; bench/perfc/runs-2026-12-01/unshared-atom-hand-gate.txt): the same statements over doseq's seq walk 6,468 ns and 5.57
+;; allocations a unit, over the counted range 12.2 and none.
+(defn rng-doseq-form [form uname scope ns]
+  (if (if (= uname "doseq") (java-lowering? ns) false)
+    (let [n (form-count form)
+          bv (if (>= n 2) (form-nth form 1) nil)
+          nb (if (if (nil? bv) false (form-vector? bv)) (form-count bv) 0)]
+      (if (if (= nb 2) true (if (if (> nb 3) (= 0 (rem nb 2)) false) (not (reader-keyword? (form-nth bv 2))) false))
+        (let [c (form-nth bv 1)
+              nc (if (form-list? c) (form-count c) 0)
+              h (if (> nc 0) (form-nth c 0) nil)]
+          (if (and (or (= nc 2) (= nc 3))
+                   (reader-symbol? h) (nil? (reader-symbol-ns h)) (= (reader-symbol-name h) "range")
+                   (ls-core-name? "range" scope ns) (ls-core-name? "doseq" scope ns))
+            (let [e (vs.reader-host/sym "e--vs-dq" nil)
+                  s (vs.reader-host/sym "s--vs-dq" nil)
+                  x (vs.reader-host/sym "x--vs-dq" nil)
+                  bind (make-vector (accumulator-2 (form-nth bv 0) x))
+                  ;; one binding: the body as written; more: the doseq of the rest around it
+                  body (if (= nb 2)
+                         (make-list (mx-acc-onto (accumulator-2 (reader-symbol "let") bind) form 2 n))
+                         (make-list (accumulator-3 (reader-symbol "let") bind
+                                                   (make-list (mx-acc-onto (accumulator-2 (form-nth form 0)
+                                                                                          (make-vector (mx-acc-onto (reader-accum-new) bv 2 nb)))
+                                                                           form 2 n)))))
+                  lp (make-list (accumulator-3 (reader-symbol "loop")
+                                               (make-vector (accumulator-2 x (if (= nc 2) 0 s)))
+                                               (make-list (accumulator-4 (reader-symbol "when")
+                                                                         (make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") x e))
+                                                                         body
+                                                                         (make-list (accumulator-2 (reader-symbol "recur")
+                                                                                                   (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1))))))))]
+              (make-list (accumulator-3 (reader-symbol "let")
+                                        (make-vector (if (= nc 2)
+                                                       (accumulator-2 e (form-nth c 1))
+                                                       (accumulator-4 s (form-nth c 1) e (form-nth c 2))))
+                                        lp)))
+            nil))
+        nil))
+    nil))
 ;; (clojure.test/deftest …), (t/is …), (clojure.test/testing …), (clojure.test/are …): a macro of clojure.test (or
 ;; cljs.test) named through its namespace, spelled out or through an alias, is that macro — its built-in expander
 ;; applied to the bare form (macros.vs deftest-core, m08-report …), as Clojure resolves a qualified macro name to the
@@ -4660,9 +4711,11 @@
                  nil)
             iife (if (form-list? head) (iife-let-form form scope) nil)  ;; L12 C7: ((fn [p …] body) a …) as a let, when exact
             sr (if (= uname "reduce") (sbv-reduce-form form scope ns) nil)  ;; SBV: a literal-vector accumulator on slots
-            ls (line-src-form form uname scope ns)]   ;; THE LINE SOURCE: a reduced (line-seq x), its reader's own walk
+            ls (line-src-form form uname scope ns)   ;; THE LINE SOURCE: a reduced (line-seq x), its reader's own walk
+            rd (if (nil? ls) (rng-doseq-form form uname scope ns) nil)]   ;; THE COUNTED RANGE: a doseq over (range N)
         (cond
           ls (vs-analyze ls scope ns opts)
+          rd (vs-analyze rd scope ns opts)
           (nil? head) (vs-compile-error! "Can't call nil")  ;; Clojure's compiler refuses a nil head: `(nil 1)` (L12 C3, JIT-04)
           iife (vs-analyze iife scope ns opts)
           sr (vs-analyze sr scope ns opts)
