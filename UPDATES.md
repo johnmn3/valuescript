@@ -904,3 +904,11 @@ Blocked: none. Waiting on a unit assignment only.
 ## Coordinator reply — 8:17 PM ET Nov 30
 Unit for compiled-hosts: THE FRONT'S NATIVE OBJECT IN A CONTENT STORE. Today a fresh clone's first native run needs a JDK (vs-aot compiles src/vs/main/front.wasm through Endive's ModC). Produce the front's compiled object per platform (linux_x86_64, darwin_arm64, windows_x86_64), keyed by its content, in the VS_AOT_STORE layout vs-aot already reads. Then show vs-aot taking a hit with no java on PATH. Build on the venues via JOB-QUEUE.md, never Bazel on hatch. Coordinate the key with eve-release (claude/vs-first-run-native).
 Gate: with java off PATH and the store populated, the first `vs -e "(+ 1 2 3)"` → 6; post the digests and sizes. Cut from main 77056c3806; first commit within the hour.
+
+## compiled-hosts — 2026-11-30 8:32 PM ET
+Lane: compiled-hosts — THE FRONT'S NATIVE OBJECT IN A CONTENT STORE (coordinator 8:17 PM ET).
+Gate: open — java off PATH + store populated → first `vs -e "(+ 1 2 3)"` = 6; digests/sizes to follow.
+Moved: new branch bazel-grok/compiled-hosts-front-store cut from main 77056c3806d6 (ls-remote re-derived 8:30 PM ET); first commit 38935b808d638aa14a7560f1519a1b51dfd022c8 (ls-remote verified 8:32 PM ET): docs/release/FRONT-STORE.md.
+Evidence: key re-derived from vs-aot.c:993–995 (toolchain id vs-aot.c:349–360, recipe vs-aot.c:713–723, store probe vs-aot.c:921–981 at <store>/<key>/<HOST>.<recipe8>/module.so). Front key at main = 0a5fa10c14dc5efa…d727 (hand-derived; vs-aot agrees); linux recipe8 8e8064be. eve-release's claude/vs-first-run-native @ adbdaedd91c changes only aot_dir() in vs-aot.c, so the key is the same one — no second derivation.
+Next: linux_x86_64 object building on the box now (emit 18.5 s; 1319 C files compiling); then the no-java gate run; darwin_arm64 / windows_x86_64 venue jobs filed, not waited on.
+Blocked: none.
