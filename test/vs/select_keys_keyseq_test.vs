@@ -3,11 +3,11 @@
    select the same keys; nil selects nothing. MEASURED before the fix (W2-C, 2026-11-29): (select-keys {:a 1 :b 2} #{:a})
    answered {} — a set keyseq selected nothing.
 
-   XFAIL (docs/testing.md: red until a work unit lands): the fix is in src/vs/core.vs and its harvested records
-   (records/vs.core/prog-h-coll-select-keys, prog--select-keys--2); a compiled program links over the shipped template
-   (src/vs/kernel/wasm/valuescript-core.wasm), whose select-keys member is the pre-fix one until the pair is relinked
-   from records at a landing. Measured after the harvest: 6 passed, 3 failed (the three set rows), as before. Moves to
-   test/vs/ at the landing that relinks the pair."
+   The fix is 6360ca7b32 (src/vs/core.vs and its harvested records records/vs.core/prog-h-coll-select-keys,
+   prog--select-keys--2), in integration since batch A (087cff5c24). A compiled program links over the shipped template
+   (src/vs/kernel/wasm/valuescript-core.wasm), so this test is green only on a pair linked from those records: 9/0 on
+   the W2-C probe relink (58230764d733f3bd), 6/3 on a pre-fix pair (the three set rows). Moved from test-xfail/collections
+   (JOB-W2C-1 proves it on the venue)."
   (:require [clojure.test :refer [deftest is testing]]))
 
 (def m {:a 1 :b 2 :c nil})
