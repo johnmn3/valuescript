@@ -5,7 +5,7 @@
 ;; walk of raw loads); each element is two loads and a type test. WHAT THE HAND SHAPE OMITS: the per-slot residency check
 ;; (eve_slot_resolve: the slot's page-CID against the region at INNER_OFFSET) that makes a raw slot read safe for an adopted page,
 ;; and every element type but INT32 (the slow arm would be the row). So this is the floor, not the cost of a safe door.
-;;   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_vec_hand.vs 100000
+;;   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_vec_hand.vs 100000
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 (defn row [nm n g]
   (loop [i 0] (if (< i 5) (do (g) (recur (inc i))) nil))

@@ -3,7 +3,7 @@
 ;; and the mmap arms). The array is the raw array of program_runtime.vs THE RAW ARRAY (handle: class @+4 = 1 for i64
 ;; elements, length @+8, data block @+24; elements at data + 24 + 8i). The base and the length are read once per call; each
 ;; access is a bounds check and one i64 load / store. Beside it the same loops through aget / aset as written today.
-;;   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_hand.vs 100000
+;;   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_hand.vs 100000
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 (defn row [nm n g]
   (loop [i 0] (if (< i 5) (do (g) (recur (inc i))) nil))

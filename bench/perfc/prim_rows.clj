@@ -1,7 +1,7 @@
 ;; prim_rows — Perf-C, wave-8 scoping: what one of each ordinary operation costs, on VS and on JVM Clojure from ONE
 ;; portable file, so every ratio is same-box and same-source. Each row is a tight loop of n operations; it prints the
 ;; median and the minimum of 5 timed runs (after 5 warm-ups) as ns an operation, and its answer (both sides must agree).
-;;   VS:   VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/prim_rows.clj 100000
+;;   VS:   VS_ENGINE=wasmtime VS_MAX_THREADS=1 bin/vs run bench/perfc/prim_rows.clj 100000
 ;;   JVM:  clojure -M -i bench/perfc/prim_rows.clj -e "(perfc.prim-rows/-main \"100000\")"
 (ns perfc.prim-rows)
 

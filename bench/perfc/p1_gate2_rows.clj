@@ -2,7 +2,7 @@
 ;; by hand on the shipped pair: a keyword lookup straight to the kernel's one-probe row (vs.core/rt-hm-get3, the row
 ;; -c2-get3 ends in for a plain map) on a plain map and on a record, and the multimethod's parts. Rows test with nil?
 ;; so the boxed add (M4) is not in them.
-;;   VS:   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_gate2_rows.clj 100000
+;;   VS:   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_gate2_rows.clj 100000
 (ns perfc.p1-gate2-rows)
 
 (defrecord R [a b])

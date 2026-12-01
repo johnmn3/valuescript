@@ -1,0 +1,19 @@
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/main-e --dir /::/ /workspace/main-e-tools/check-build-gen-fresh.wasm /workspace/main-e @ 6f2b42afe2 21:07:18 ET
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/main-e --dir /::/ /workspace/main-e-tools/check-caps-drift.wasm /workspace/main-e @ 6f2b42afe2 21:07:47 ET
+check-caps-drift: RED ex/lib //src/greet:greet.core :vs: cannot read module greet.wasm
+check-caps-drift: RED ex/caps //src/caps:caps.main :vs: cannot read module caps.wasm
+check-caps-drift: RED /workspace/main-e: 379 wasm artifacts · 4 caps roots, 11 legs (8 manifest-only) · 6 EXPECT-RED fixture dirs skipped (2 finding(s))
+exit 1
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=/workspace/main-e --dir /::/ /workspace/main-e-tools/check-build-lock.wasm /workspace/main-e @ 6f2b42afe2 21:07:51 ET
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: PASS ex/caps (1 targets with :caps, 1 legs)
+check-build-lock: GREEN /workspace/main-e: 3 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /workspace/main-e::/ /workspace/main-e-tools/records.wasm check records @ 6f2b42afe2 21:07:54 ET
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18819 · stale 0 · doubled 0 · layout value 13202 collection 2077 none 1886 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 15088 (shown equivalent per file: 4ce95931a56eed7f 564b3c62b9507ea3 772121dabcafbc4d c440d10e96da6543 f7a16406d0478f27)
+exit 0
