@@ -1,0 +1,50 @@
+wasmtime's own module cache vs ours: fib -O, java @.work/host/endive-wasm-run.args, n=9 alternating A,B,C,D;
+-Dvs.wasmtime.compile=cache=<toml> (new setting: wasmtime_config_cache_config_load); private dirs /tmp/ie9-wtc, /tmp/ie9-wtc2;
+2026-11-30 ~2:23 PM EST. Columns: kind, runs printing 196418, wall ms, the runner's phase ms.
+A = --no-cache, no wasmtime cache (a full miss)
+B = --no-cache + wasmtime cache, its modules dir removed before each run (miss + its zstd write)
+C = --no-cache + wasmtime cache already warm (wasmtime cache hit; still reads, parses and emits the leg)
+D = our cache hit (no flags)
+load_start 9.40 12.93 23.87
+A 1 1270 :parse 194 :emit 110 :compile 550
+B 1 1245 :parse 142 :emit 84 :compile 630
+C 1 995 :parse 202 :emit 149 :compile 48
+D 1 421 :deserialize 9
+A 1 1486 :parse 170 :emit 135 :compile 657
+B 1 1276 :parse 137 :emit 110 :compile 603
+C 1 1078 :parse 231 :emit 137 :compile 65
+D 1 550 :deserialize 11
+A 1 2065 :parse 280 :emit 225 :compile 938
+B 1 1898 :parse 256 :emit 180 :compile 835
+C 1 1276 :parse 349 :emit 199 :compile 58
+D 1 638 :deserialize 14
+A 1 1803 :parse 288 :emit 158 :compile 747
+B 1 2100 :parse 300 :emit 203 :compile 878
+C 1 1348 :parse 341 :emit 194 :compile 67
+D 1 640 :deserialize 11
+A 1 2240 :parse 332 :emit 231 :compile 1070
+B 1 2638 :parse 359 :emit 230 :compile 1259
+C 1 1315 :parse 312 :emit 213 :compile 39
+D 1 500 :deserialize 10
+A 1 2688 :parse 462 :emit 303 :compile 1097
+B 1 2708 :parse 427 :emit 252 :compile 1038
+C 1 1384 :parse 326 :emit 199 :compile 49
+D 1 526 :deserialize 6
+A 1 2769 :parse 408 :emit 305 :compile 1229
+B 1 3428 :parse 543 :emit 310 :compile 1474
+C 1 2100 :parse 515 :emit 250 :compile 110
+D 1 1083 :deserialize 12
+A 1 3145 :parse 378 :emit 280 :compile 1327
+B 1 2903 :parse 439 :emit 236 :compile 1253
+C 1 1733 :parse 397 :emit 217 :compile 110
+D 1 940 :deserialize 22
+A 1 2702 :parse 357 :emit 298 :compile 1237
+B 1 3099 :parse 374 :emit 324 :compile 1397
+C 1 1936 :parse 373 :emit 278 :compile 135
+D 1 729 :deserialize 16
+load_end 21.27 15.51 24.06
+Medians (wall / compile): A 2240 / 1070; B 2638 / 1038; C 1348 / 65; D 638 / deserialize 11.
+One fib module in wasmtime's cache: 3.3 MB (zstd), next to our mmap'd .cwasm.
+Reading: wasmtime's cache is whole-module like ours but keyed by the EMITTED bytes, so its hit still pays read + parse +
+emit (C is 2.1x our hit D); on a miss it only adds a second compressed copy (B ~ A within noise). It adds nothing
+when ours is on: the runner leaves it off; cache=<toml> stays an opt-in for experiments.

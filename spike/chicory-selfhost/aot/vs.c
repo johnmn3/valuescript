@@ -45,7 +45,10 @@
 #include <unistd.h>
 #include "sha256.h"
 #include "engine-sources.h"
-#if defined(__APPLE__)
+#if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
+  #define st_mtim st_mtimespec
+  #define st_atim st_atimespec
+  #define st_ctim st_ctimespec
 #include <mach-o/dyld.h>
 #endif
 
@@ -82,6 +85,20 @@ static void die(int code, const char *what, const char *detail) {
   fprintf(stderr, "vs: %s%s%s\n", what, detail ? ": " : "", detail ? detail : "");
   exit(code);
 }
+#ifdef _WIN32
+/* the guest (WASI: POSIX paths) names a drive path as /C:/… under the "/" preopen (win32/vs_platform_win32.c's wpath
+ * maps it back): a guest handed "D:/a/x" took it as relative and joined it to PWD — MEASURED 2026-11-30 9:17 PM ET,
+ * windows-latest (Actions run 46558703874): "vs: no such program file: D:/a/valuescript/valuescript/src/vs/main/front.vs" */
+static void guest_path(char *out, size_t n, const char *p) {
+  int drive = ((p[0] | 32) >= 'a' && (p[0] | 32) <= 'z') && p[1] == ':';
+  snprintf(out, n, "%s%s", drive ? "/" : "", p);
+  for (char *c = out; *c; c++) if (*c == '\\') *c = '/';
+}
+/* a path the guest gave back (/C:/…) as the host names it (C:/…) */
+static void host_path(char *p) {
+  if (p[0] == '/' && ((p[1] | 32) >= 'a' && (p[1] | 32) <= 'z') && p[2] == ':') memmove(p, p + 1, strlen(p));
+}
+#endif
 static void cache_root(char *out, size_t n) {
   const char *v = getenv("VS_AOT_CACHE");
   if (v && *v) { snprintf(out, n, "%s", v); return; }
@@ -180,7 +197,14 @@ static int manifest_write(const char *list, const char *manifest) {
   while (ok && fgets(line, sizeof line, in)) {
     line[strcspn(line, "\n")] = 0;
     if (!*line) continue;
-    if (line[0] != '/' || !sha_file(line, hex)) { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
+#ifdef _WIN32
+    if (line[0] == '/') host_path(line);
+    if (line[0] != '/' && !(line[0] && line[1] == ':')) line[0] = 0;   /* not absolute: refused below */
+    if (!*line || !sha_file(line, hex))
+#else
+    if (line[0] != '/' || !sha_file(line, hex))
+#endif
+    { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
     {
       size_t rl = strlen(ROOT);   /* under the tree: relative, as the committed seed manifest is */
       fprintf(out, "%s %s\n", hex, (!strncmp(line, ROOT, rl) && line[rl] == '/') ? line + rl + 1 : line);
@@ -282,10 +306,17 @@ static int sibling_adopt(const char *fronts, const char *mine, const char *dir) 
   int ok = 0;
   if (!d) return 0;
   while (!ok && (e = readdir(d))) {
+#ifdef _WIN32
+    if (!(e->d_name[0] && e->d_name[1] == '!') || !strcmp(e->d_name, mine)) continue;   /* <drive>!%… (main: C:/x is C!%x) */
+#else
     if (e->d_name[0] != '%' || !strcmp(e->d_name, mine)) continue;
+#endif
     char strip[PATH_MAX], man[PATH_MAX * 2], wasm[PATH_MAX * 2], names[PATH_MAX * 2];
     snprintf(strip, sizeof strip, "%s", e->d_name);
     for (char *c = strip; *c; c++) if (*c == '%') *c = '/';
+#ifdef _WIN32
+    for (char *c = strip; *c; c++) if (*c == '!') *c = ':';
+#endif
     snprintf(man, sizeof man, "%s/%s/front.sources", fronts, e->d_name);
     snprintf(wasm, sizeof wasm, "%s/%s/front.wasm", fronts, e->d_name);
     snprintf(names, sizeof names, "%s/%s/front.names", fronts, e->d_name);
@@ -316,7 +347,13 @@ static int rebuild_in(const char *tmp, const char *builder, const char *entry, c
     if (rc != 0) { fprintf(stderr, "vs: the front's sources: exit %d (log %s)\n", rc, log); return 0; }
   }
   {
+#ifdef _WIN32
+    char gw[PATH_MAX + 40];   /* the guest writes it: /C:/… */
+    guest_path(gw, sizeof gw, wasm);
+    char *a[] = {"compile", (char *) entry, "-o", gw, 0};
+#else
     char *a[] = {"compile", (char *) entry, "-o", (char *) wasm, 0};
+#endif
     int rc = run_front(builder, a, log, log);
     if (rc != 0 || !exists(wasm)) { fprintf(stderr, "vs: the front's compile: exit %d (log %s)\n", rc, log); return 0; }
   }
@@ -341,9 +378,23 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   const char *otmp = getenv("TMPDIR");
   char saved[PATH_MAX];
   snprintf(saved, sizeof saved, "%s", otmp ? otmp : "");
-  setenv("TMPDIR", tmp, 1);
+  /* …but not <dir> itself: <dir> is the tree's path %-escaped, and LLVM's temporary-file model replaces each '%' of
+   * TMPDIR with a random character, so a clang under it cannot make a temporary (MEASURED 2026-11-30 8:05 PM ET, R8:
+   * CC=clang, the front's 1319-object link died "clang: error: unable to make temporary file"; gcc does not care).
+   * The scratch is <dir>'s parent (the same file system, no '%' added) /tmp.<pid>. */
+  char ttmp[PATH_MAX + 32];
+  {
+    snprintf(ttmp, sizeof ttmp, "%s", dir);
+    char *sl = strrchr(ttmp, '/');
+    if (sl && sl != ttmp) *sl = 0;
+    size_t l = strlen(ttmp);
+    snprintf(ttmp + l, sizeof ttmp - l, "/tmp.%ld", (long) getpid());
+    mkdirs(ttmp);
+  }
+  setenv("TMPDIR", ttmp, 1);   /* Windows: the host's C:/…; vs-load hands the guest /C:/… (vs_guest_env) */
   int built = rebuild_in(tmp, builder, entry, list, log, wasm);
   if (otmp) setenv("TMPDIR", saved, 1); else unsetenv("TMPDIR");
+  rm_tree(ttmp);
   if (!built) return 0;
   if (!manifest_write(list, man)) { fprintf(stderr, "vs: the front's manifest (log %s)\n", log); return 0; }
   snprintf(dst, sizeof dst, "%s/front.wasm", dir);
@@ -481,6 +532,12 @@ static int env_holds(const char *text) {   /* every NAME=VALUE line is this proc
     name[nl] = 0;
     const char *v = getenv(name);
     if (!v) v = "";
+#ifdef _WIN32   /* the guest saw a drive path as /C:/… (vs-load: vs_guest_env) */
+    char kv[PATH_MAX + 260];
+    snprintf(kv, sizeof kv, "%s=%s", name, v);
+    const char *g = vs_guest_env(kv);
+    if (g != kv) v = strchr(g, '=') + 1;
+#endif
     if (strlen(v) != vl || memcmp(v, eq + 1, vl)) return 0;
     l = e + 1;
   }
@@ -546,9 +603,15 @@ static int eval_slot(int argc, char **argv, char *dir, size_t dn, int *dd, long 
   sha256 s;
   sha_init(&s);
   sha_update(&s, "vs-e-v1\n", 8);
+#ifdef _WIN32   /* keyed as the front keys it: by the guest's VSROOT and PWD (/C:/…) */
+  { char g[PATH_MAX + 2];
+    guest_path(g, sizeof g, ROOT); sha_update(&s, g, strlen(g)); sha_update(&s, "\n", 1);
+    guest_path(g, sizeof g, CWD); sha_update(&s, g, strlen(g)); }
+#else
   sha_update(&s, ROOT, strlen(ROOT));
   sha_update(&s, "\n", 1);
   sha_update(&s, CWD, strlen(CWD));
+#endif
   sha_update(&s, "\n", 1);
   sha_update(&s, argv[2], strlen(argv[2]));
   sha_hex(&s, hex);
@@ -569,7 +632,12 @@ static int entry_whole(const char *dir, const char *front, char **emb) {
   free(envt);
   snprintf(f, sizeof f, "%s/embedder", dir);
   *emb = ok ? slurp(f, 0) : 0;
+#ifdef _WIN32   /* the release's rule (R4 windows): the front wrote the guest's /C:/…; the host runs C:/… */
+  if (*emb) host_path(*emb);
+  ok = ok && *emb && **emb && (*emb)[1] == ':' && access(*emb, X_OK) == 0;
+#else
   ok = ok && *emb && **emb == '/' && access(*emb, X_OK) == 0;
+#endif
   snprintf(f, sizeof f, "%s/prog.threads.wasm", dir);
   ok = ok && exists(f);
   snprintf(f, sizeof f, "%s/prog.threads.wasm.tcb.json", dir);
@@ -588,6 +656,9 @@ static int entry_sources_hold(const char *dir) {
   while (ok && fgets(line, sizeof line, in)) {
     line[strcspn(line, "\n")] = 0;
     if (strlen(line) < 67 || line[64] != ' ' || line[65] != '/') { ok = 0; break; }
+#ifdef _WIN32   /* recorded as the front's paths name them, the guest's /C:/…; read as the host's C:/… */
+    host_path(line + 65);
+#endif
     if (!sha_file(line + 65, hex) || strncmp(hex, line, 64)) ok = 0;
     n++;
   }
@@ -606,8 +677,16 @@ static int entry_certify(const char *dir, const char *head) {
   for (char *p = paths, *e; ok && *p; p = e + 1) {
     if (!(e = strchr(p, '\n'))) { ok = 0; break; }
     *e = 0;
+#ifdef _WIN32   /* `paths` names the guest's /C:/…: hashed and signed as the host's C:/…, recorded as written */
+    char hp[PATH_MAX + 2];
+    snprintf(hp, sizeof hp, "%s", p);
+    host_path(hp);
+    if (*p != '/' || !sha_file(hp, hex)) { ok = 0; break; }
+    stat_sig(hp, sig, sizeof sig);
+#else
     if (*p != '/' || !sha_file(p, hex)) { ok = 0; break; }
     stat_sig(p, sig, sizeof sig);
+#endif
     sl += (size_t) snprintf(src + sl, cap + 64 * 1024 - sl, "%s %s\n", hex, p);
     tl += (size_t) snprintf(sts + tl, cap - tl, "%s\n", sig);
     n++;
@@ -740,6 +819,9 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
 }
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
+#endif
   const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
   char cache[PATH_MAX], dir[PATH_MAX * 2 + 32], cur[PATH_MAX * 2 + 64], man[PATH_MAX * 2 + 64], lock[PATH_MAX * 2 + 64],
        entry[PATH_MAX + 32], seed[PATH_MAX + 32];
@@ -776,8 +858,14 @@ int main(int argc, char **argv) {
   snprintf(ROOT, sizeof ROOT, "%s", root);
   snprintf(AOT, sizeof AOT, "%s/out/vs-aot", aotdir);
   if (!getcwd(CWD, sizeof CWD)) die(71, "the working directory", strerror(errno));
+#ifdef _WIN32
+  { char g[PATH_MAX + 2];   /* the guest's VSROOT and PWD: /C:/… */
+    guest_path(g, sizeof g, ROOT); snprintf(ENVROOT, sizeof ENVROOT, "VSROOT=%s", g);
+    guest_path(g, sizeof g, CWD); snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", g); }
+#else
   snprintf(ENVROOT, sizeof ENVROOT, "VSROOT=%s", ROOT);
   snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", CWD);
+#endif
   /* THE COMMIT (FRESHNESS IS THE COMMIT, above): read once, no process; "" when the tree has none git wrote */
   char head[41] = "", stamp[PATH_MAX * 2 + 64], sv[96] = "";
   int clean = 0;
@@ -788,12 +876,19 @@ int main(int argc, char **argv) {
     if (!realpath(ROOT, real)) die(64, "the tree", strerror(errno));
     snprintf(mine, sizeof mine, "%s", real);
     for (char *c = mine; *c; c++) if (*c == '/') *c = '%';
+#ifdef _WIN32
+    for (char *c = mine; *c; c++) if (*c == ':') *c = '!';   /* a drive's colon names an NTFS stream: C:/x is C!%x */
+#endif
     snprintf(fronts, sizeof fronts, "%s/front", cache);
     snprintf(dir, sizeof dir, "%s/%s", fronts, mine);   /* THE FRONT IS THE TREE'S */
     snprintf(cur, sizeof cur, "%s/front.wasm", dir);
     snprintf(man, sizeof man, "%s/front.sources", dir);
     snprintf(lock, sizeof lock, "%s/lock", dir);
+#ifdef _WIN32
+    { char g[PATH_MAX + 2]; guest_path(g, sizeof g, ROOT); snprintf(entry, sizeof entry, "%s/src/vs/main/front.vs", g); }
+#else
     snprintf(entry, sizeof entry, "%s/src/vs/main/front.vs", ROOT);
+#endif
     snprintf(seed, sizeof seed, "%s/src/vs/main/front.wasm", ROOT);
     /* THE TREE'S COMMIT STAMP: <front dir>/commit is `<sha>` when the front was current at that commit on a clean tree,
      * `<sha> dirty` when the tree had an uncommitted change then. HEAD equal to a clean stamp: the front is current by

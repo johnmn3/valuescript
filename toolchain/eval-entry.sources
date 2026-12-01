@@ -1,0 +1,4 @@
+1c5f0f53ccef7de07c16abab3acf78124ff7efd2c585de9742c90dcb924be7e9 toolchain/eval-entry.vs
+5ff4f11199ebf4588a7123672354f78ee9e9e28bfa8af727d3df6c77af976fac src/vs/main/read.vs
+35c1c690ddfca3eb41147fad3319ee811b59302f62210f92b2fbe9486da2abf6 src/vs/main/compose.vs
+403b494758f2928b8e055bf1cae0a141330cca78b768eca4247bc30c431de127 src/vs/main/fs.vs

@@ -1,0 +1,23 @@
+fib -O cache hit via java @.work/host/endive-wasm-run.args; B = 55433d5422, A = + JDK paths in AOT training (file: URL time, System.Logger at exit) + FFM guard; n=9 alternating B A; 2026-11-30 14:13 EST
+classes loaded outside the AOT cache (one -Xlog:class+load run): B 168, A 97 (57 of them FFM/invokeWithArguments LambdaForms, hidden classes JDK 25 cannot archive)
+load before: 23.86 32.41 34.49
+B run1 830 ms out=196418 load=23.86
+A run1 771 ms out=196418 load=23.86
+B run2 750 ms out=196418 load=23.86
+A run2 792 ms out=196418 load=23.86
+B run3 987 ms out=196418 load=23.86
+A run3 836 ms out=196418 load=24.43
+B run4 713 ms out=196418 load=24.43
+A run4 755 ms out=196418 load=24.43
+B run5 796 ms out=196418 load=24.43
+A run5 733 ms out=196418 load=24.43
+B run6 937 ms out=196418 load=24.43
+A run6 957 ms out=196418 load=24.80
+B run7 910 ms out=196418 load=24.80
+A run7 738 ms out=196418 load=24.80
+B run8 1011 ms out=196418 load=24.80
+A run8 979 ms out=196418 load=24.80
+B run9 1012 ms out=196418 load=24.80
+A run9 888 ms out=196418 load=25.37
+load after: 25.37 32.33 34.43
+medians (ms): B 910  A 792; all 18 runs printed 196418
