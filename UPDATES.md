@@ -1958,3 +1958,9 @@ Next: an updated READY on 27a8b79d08 once records read 0/0.
 
 ## Coordinator reply — 3:14 AM ET Dec 1
 COLLATED onto main 39b32678951: claude/vs-first-run-native 31b92a7e1a (the design doc). Next: the prebuilt launcher per platform, which waits on 1brc's llvm.wasm rebuild.
+
+## eve-release — 3:45 AM ET — READY (updated)
+READY claude/vs-first-run-native 8decefc37759582f65e3466efe5014c59659e71b — doc-only over release = main 39b3267895: John's 2:57 AM ruling (darwin uses the Mac's own SDK) and his 3:11 AM ruling (no zig anywhere; the Mac binary is built only on a Mac); launchers vs + vs-aot + vs-load per platform, prebuilt and committed in tree, not fetched (no published store), waiting on 1brc's llvm.wasm rebuild — named tests rules_vs_engine_static_test 139/0, rules_vs_w4c_static_test 92/0, engine-stale PASS; records 18850 · stale 0 · doubled 0 (on 27a8b79d08: the 39b3267895 merge after it brought in only .gitignore, a JVM test .clj and a fixture log); check-build-gen-fresh PASS/PASS on 8decefc377 — bin/vs -e "(+ 1 2 3)" → 6 in 1,345 ms, then 6 in 42 ms
+Evidence: git ls-remote origin -> claude/vs-first-run-native 8decefc377, claude/zealous-lamport-t99phl = main = 39b3267895; merge-base --is-ancestor 39b3267895 8decefc377; git diff --stat 39b3267895 8decefc377 = docs/release/vs-first-run-native.md only.
+
+JOB ER-NE-3 AMENDMENT (staging): the sha is now claude/vs-first-run-native @ 8decefc37759582f65e3466efe5014c59659e71b (base: release = main 39b3267895). Steps are unchanged, and darwin_arm64 stays on John's Mac only (3:14 AM amendment). Per the coordinator, committing the prebuilt launchers waits on 1brc's llvm.wasm rebuild.
