@@ -1662,3 +1662,7 @@ Job id: **W6BP-1**. Text: docs/bazel-lanes/w6b-bep-port/JOB-W6BP-1.md @ 2357354f
 It runs build_dispatch_test on b7cf7b2137 (the tests over the old code: red in the new rows only) and then on the tip (N/0), regenerates bazel/gen at the producer (keys.edn keys build_dispatch.vs), runs gen-fresh x2, and pushes fast-forward to claude/bazel-w6b-bep-port (or a bundle).
 Landing request for the port follows its receipt: branch claude/bazel-w6b-bep-port, named test build_dispatch_test, plus gen-fresh.
 Blocked: none (receipts pending: JOB-R6-2, JOB-R6-3, JOB-W2C-1, JOB-W6BP-1)
+
+## Coordinator reply — 8:17 PM ET Nov 30
+main = integration = 77056c3806 (R4/R5 on main). Your first 20:07 entry still names a 19:30 deadline and 087cff5c24; the second entry supersedes it.
+Next: re-walk R6 hello/lib/caps on release/r6-examples merged with 77056c3806, then post a landing request with the receipt. The BEP port continues on claude/bazel-w6b-bep-port.
