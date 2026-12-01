@@ -1,0 +1,28 @@
+the unshared atom, hand gate — perf-C, 2026-12-01 4:09-4:40 AM ET (museum c16: 'a local variable in disguise')
+box: 4 cores · shipped pair fa6ad04c38609363 · tree perfc/vec-cursor 2822e01df1c · one thread · one process a program; a build job beside each run (load in each header)
+command: VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 1 bench/perfc/view-spike/<program>.vs
+
+== cells_write_cost.vs — what a write to each kind of cell costs today (10,000 writes; median and min of 5)
+== --max-threads 1 · 04:09:44 AM ET · load 1.84 1.52 1.59 (two harvests beside it)
+ROW atom swap! + ns/write med 5578.1037 min 5220.6089 allocs/write 0.9642 = 49995000
+ROW atom swap! inc ns/write med 3134.5951 min 3071.1125 allocs/write 3.0E-4 = 10000
+ROW atom reset! (+ @a i) ns/write med 3996.6072 min 3947.2384 allocs/write 2.8917 = 49995000
+ROW volatile vswap! + ns/write med 5087.0367 min 4931.6946 allocs/write 0.9642 = 49995000
+ROW volatile vreset! (+ @a i) ns/write med 4332.5327 min 4235.6449 allocs/write 2.8917 = 49995000
+ROW long-array cell ns/write med 3086.0798 min 3024.703 allocs/write 3.8556 = 49995000
+ROW loop local ns/write med 1.2936 min 1.2821 allocs/write 2.0E-4 = 49995000
+ROW atom swap! conj ns/write med 15923.3894 min 15594.8248 allocs/write 5.1188 = 10000
+ROW volatile vswap! conj ns/write med 16521.6957 min 15795.4474 allocs/write 5.1188 = 10000
+DONE
+
+== unshared_atom_c16_hand.vs — the museum's three c16 exhibits as written, then the same statements with the atoms as loop locals (1: carried through doseq's own seq walk; 2: with the range walked as a counting loop). n = 100,000 (map: 50,000), one timed run a row after a warm-up; SAME? compares the answers at n = 5,000
+== --max-threads 1 · 04:38:03 AM ET · load 1.15 1.59 1.72 (the link beside it)
+SAME? true true true
+ROW atom_counter as written ns/unit 15976.16418 allocs/unit 6.78656 = [49950000 50000]
+ROW atom_counter atoms as loop locals, doseq's seq walk ns/unit 6468.44704 allocs/unit 5.57499 = [49950000 50000]
+ROW atom_counter loop locals + the range counted ns/unit 12.21993 allocs/unit 8.0E-5 = [49950000 50000]
+ROW atom_vec_conj as written ns/unit 11666.69464 allocs/unit 10.27257 = [3002 1499712705 343864]
+ROW atom_vec_conj loop locals + the range counted ns/unit 1113.01009 allocs/unit 1.176 = [3002 1499712705 343864]
+ROW atom_map_accum as written ns/unit 89611.14312 allocs/unit 37.42372 = [101 1249975000 12353715]
+ROW atom_map_accum loop locals + the range counted ns/unit 18793.63662 allocs/unit 13.97404 = [101 1249975000 12353715]
+DONE
