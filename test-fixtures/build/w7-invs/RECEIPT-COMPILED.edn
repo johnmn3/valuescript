@@ -1,0 +1,28 @@
+;; W7-C COMPILED leg, wasmtime execution point — receipt (cohost, grok box, 2026-11-30 12:17 AM ET; wasmtime 45.0.1
+;; (83166ba31 2026-06-05); load ~8.5). The leg: test-fixtures/build/w7-invs/mini_core_leg.vs compiled by
+;;   VS_LIB_ROOTS=test-fixtures/build/mini/src bin/vs compile test-fixtures/build/w7-invs/mini_core_leg.vs
+;; -> mini-core-compiled.wasm (sha256 below), packed as //src/mini:mini.core's :vs leg by
+;;   invs-wasmtime --pack test-fixtures/build/w7-invs/mini-core-compiled.wasm --lock test-fixtures/build/mini/bazel.lock.edn
+;;                 -o test-fixtures/build/w7-invs/mini-core-compiled.jar
+;; Then, from a scratch dir holding no sources (toolchain/invs-wasmtime.vs compiled, run under wasmtime, / preopened):
+;;   invs-wasmtime --jar …/mini-core-compiled.jar --leg vs -o mini.core.vs.wasm   -> ADMITTED, wrote the leg, printed :argv;
+;;     :argv run as printed (stdin </dev/null)                                     -> :stdout, :exit
+;;   the same with --policy <caps.edn :vs set minus wasi:random/random>, in a fresh dir -> REFUSED (exit 1), no leg file
+;;     written, no wasmtime started
+;; Checked by test/vs/invs_compiled_test.vs. Transcribed from the run output; do not edit.
+{:receipt/kind :w7-invs-compiled-wasmtime
+ :wasmtime "45.0.1"
+ :admitted {:jar "test-fixtures/build/w7-invs/mini-core-compiled.jar"
+            :jar-sha256 "c5a680ca0298460f7b03f2570ee7af3f8dd51da5509a8a6a039866f3d91e8cae"
+            :leg-sha256 "45d2534d02f1e49cccfacf382715f68d133a5eb192ae095e94921386ae1eee41"
+            :argv ["wasmtime" "run" "-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y" "-W" "max-wasm-stack=67108864" "-S" "cli=y" "-S" "inherit-network=n" "-S" "tcp=n" "-S" "udp=n" "-S" "allow-ip-name-lookup=n" "-S" "http=n" "-S" "keyvalue=n" "-S" "inherit-env=n" "-S" "inherit-stdin=y" "-S" "inherit-stdout=y" "-S" "inherit-stderr=y" "--dir" ".::/" "mini.core.vs.wasm"]
+            :stdout ":mini.core/ok\n"
+            :stderr ""
+            :exit 0}
+ :refused {:jar "test-fixtures/build/w7-invs/mini-core-compiled.jar"
+           :policy ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"]
+           :capability "wasi:random/random"
+           :line "REFUSED wasi:random/random :invs-runner/refused: instantiation refused: //src/mini:mini.core leg :vs (sha256 45d2534d02f1e49cccfacf382715f68d133a5eb192ae095e94921386ae1eee41) — program requires :random (wasi:random/random) — host serves #{\"wasi:clocks/monotonic-clock\" \"wasi:cli/stderr\" \"wasi:io/streams\" \"wasi:cli/environment\" \"wasi:filesystem/types\" \"wasi:cli/stdout\" \"wasi:filesystem/preopens\" \"wasi:cli/exit\" \"wasi:clocks/wall-clock\" \"wasi:cli/stdin\"} (not in META-INF/vs/caps.edn grant; extras {\"wasi:random/random\" [\"wasi_snapshot_preview1/random_get\"]})"
+           :leg-written false
+           :argv nil
+           :exit 1}}

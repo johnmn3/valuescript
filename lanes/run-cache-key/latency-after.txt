@@ -1,0 +1,4 @@
+== warm-run latency AFTER (fast path retired) tree 1fa13d2379 08:30:18 ET  08:30:18 up 2 days,  7:18,  0 users,  load average: 4.47, 4.61, 4.55; VS_ENGINE=wasmtime VS_SOURCEMAP=0 bin/vs run --workers 4 .work/ab.vs, builder A, compile cache warm; 3 rounds x 5 runs, ms
+round 1: 620 622 639 653 690
+round 2: 606 608 1036 810 652
+round 3: 681 733 1314 960 854

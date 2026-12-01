@@ -1,0 +1,27 @@
+Extracting Bazel installation...
+Starting local Bazel server (8.9.0) and connecting to it...
+Computing main repo mapping: 
+Computing main repo mapping: 
+WARNING: For repository 'rules_java', the root module requires module version rules_java@8.6.1, but got rules_java@8.14.0 in the resolved dependency graph. Please update the version in your MODULE.bazel or set --check_direct_dependencies=off
+Loading: 
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+Analyzing: target //:mini_paths (1 packages loaded, 0 targets configured)
+Analyzing: target //:mini_paths (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //:mini_paths (8 packages loaded, 2864 targets configured).
+[3 / 5] [Prepa] Expanding template mini_paths.lpy_inputs/py/mini_paths.py
+[4 / 5] lpy leg //:mini_paths; 0s local
+INFO: From lpy leg //:mini_paths:
+lpy_action.sh: grant-patched 0 imports
+INFO: Found 1 target...
+Target //:mini_paths up-to-date:
+  bazel-bin/mini_paths.lpyjar/lpy/mini_paths.lpy.leg
+  bazel-bin/mini_paths.lpyjar/META-INF/vs/artifact.edn
+  bazel-bin/mini_paths.lpyjar/META-INF/vs/caps.edn
+  bazel-bin/mini_paths.lpy.key.edn
+  bazel-bin/mini_paths.lpy.unit
+[5 / 5] no actions running
+INFO: Elapsed time: 10.329s, Critical Path: 1.59s
+INFO: 5 processes: 4 internal, 1 local.
+INFO: Build completed successfully, 5 total actions

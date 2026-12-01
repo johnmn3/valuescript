@@ -13,12 +13,14 @@ Commands are run from the repository root; paths in the prose are relative to `v
 | tool            | version                                                                | used for                                                                               |
 | --------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `wasmtime`      | 45.0.1                                                                 | running everything: the CLI, compiled programs, the build                              |
-| Node            | 22 or later                                                            | `bin/vs` only: it spawns the launcher (`scripts/vs-wasm-leg`) and relays its exit code |
+| Node            | 22 or later                                                            | `npm install` (its postinstall runs `scripts/vendor.py`) and Veil's browser host; `bin/vs` itself is bash and starts no Node |
 | bash, coreutils | —                                                                      | the launcher, the build and the gates                                                  |
 | wabt            | 1.0.39 (`npm install wabt@1.0.39`, its `bin/` on `PATH` as `wat2wasm`) | the template cut assembles the kernel's WAT                                            |
-| python3         | 3.x                                                                    | the static gates and the independent checkers in `scripts/the-link/`                   |
+| python3         | 3.x                                                                    | the REPL and nREPL hosts (`repl/vs-repl`, `repl/vs-nrepl`: bare `vs` on the leg), `npm install`'s postinstall, the static gates and `scripts/the-link/` |
+| a C compiler    | `cc` (gcc or clang)                                                    | the C embedder `term/hosts/c/vs-embed`, built on the first `vs run`; the native front (`cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`) |
+| Java            | 21 (`javac`)                                                           | the native front's build only (its module compiler)                                    |
 
-`npm install` in `vs/` (or the parent workspace) links `vs` into `node_modules/.bin`; `npm link` puts it on `PATH`.
+`npm install` installs the dependencies; it does not put `vs` on `PATH` or in `node_modules/.bin` (measured 2026-11-30, `lanes/r1-cli/walkthrough-today.txt`). Put `bin/` on `PATH`, or `npm link` (which writes the global npm prefix).
 
 ## Using the CLI
 
@@ -33,9 +35,15 @@ vs test [-v] [pattern…]              # the .vs suite (docs/testing.md)
 vs edit [--browser] notes.txt        # edit a file in Veil, the code editor, on this terminal or in a browser (veil/README.md)
 ```
 
+The full verb list is `vs --help`; `eval`, `detranspile`, `dwarf`, `src`, `src!`, `inspect`, `build`, `-M` and the REPL
+(bare `vs`) are there, and every exit code is in [Exit codes](#exit-codes) below. `docs/release/CLI.md` is the inventory of what
+each verb does on each route and the proposed release surface.
+
 `vs run` compiles and links the program exactly as `vs compile` does, in a scratch directory of its own, and runs the
 linked module with the working directory preopened at `/`: the output and the exit code are the program's, and a
-compile that links nothing reports as `vs compile` does. `vs eval` and `vs -e` do the same with the program's last
+compile that links nothing reports as `vs compile` does. Every run is multi-threaded over one shared memory, a thread a core:
+there is no thread count to give; `--max-threads N` (before the file) or `VS_MAX_THREADS=N` only caps it (`vs eval` takes
+`--max-threads` on the native front only). `vs eval` and `vs -e` do the same with the program's last
 top-level form wrapped to print its value as the builder's boot interpreter printed it (`scripts/eval-render.vs`:
 strings raw, floats to six decimals, `{:a 1 :b 2}`); `-e` drops a final `nil`.
 
@@ -52,8 +60,9 @@ The output is an ordinary WASI module:
 wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir .::/ hello.wasm
 ```
 
-The compile prints one receipt per stage on stdout (forms read, analyzed, lowered to IR, bytes emitted) and the link's
-`L <bytes> <functions> <legs> <leaves>` row on stderr. A form the emitter cannot lower stops the compile at that form
+A compile prints one receipt per stage on stdout (forms read, analyzed, lowered to IR, bytes emitted) and the link's
+`L <bytes> <functions> <legs> <leaves>` row on stderr. A compile served from the compile cache prints the receipts of the compile that made
+the entry (the native front; the leg prints none on a hit). A form the emitter cannot lower stops the compile at that form
 (`V <form> 0 <pages> <name>`, exit 77, followed by `G <form> <kind> <def>`: the form's IR node kind and the first def under it, so a gap names its form); a malformed source stops at its read, `X 1 0 <pages> <message> (line L, col C)`,
 and an unresolved name in analysis or IR is named as `X <stage> …` — both exit 75. A symbol that no def of the file
 binds (a later def may: the compiler takes a file whole) is refused once the file is analyzed, as Clojure refuses it:
@@ -66,7 +75,7 @@ windowed program compile) is not checked: `scripts/check-unresolved-callees` mea
 `vs.jit-wasm/w5-intrinsic-callee?`) is bound in any namespace as a call head; used as a value it is refused, `Unable to
 resolve symbol: <name> (a compiler intrinsic: it can only be called, not used as a value — wrap it: #(<name> %)) in
 this context`. A compiled program that throws past its top level prints `RUN-TRIP form <k> …` and exits 1.
-`scripts/vs-wasm-leg --help` is the full contract, exit codes included.
+Every exit code is in [Exit codes](#exit-codes).
 
 A compiled program links over the core and carries only what it reaches of it. A program that names one of the
 compiler's own namespaces links over the builder instead (`LINK-TEMPLATE valuescript.wasm …` on stderr).
@@ -75,6 +84,28 @@ compiler's own namespaces links over the builder instead (`LINK-TEMPLATE valuesc
 are signed i32). A source larger than `VS_COMPILE_WINDOW_BYTES` (default 320 KiB) compiles in windows of about
 `VS_COMPILE_WINDOW_SLICE` bytes (128 KiB), one process each, `VS_COMPILE_JOBS` at a time, joined by one link; the
 result is the same module the single process would write.
+
+## Exit codes
+
+Every exit code `vs` answers, on every route (the native front, and `scripts/vs-wasm-leg`, which a checkout without the
+native front runs). `vs --help` points here.
+
+| Code | Meaning |
+|---|---|
+| 0.. | the program's own exit code, relayed verbatim (`run`, `eval`, `-e`, `<file.vs>`); `count` / `compile`: the compile's |
+| 1 | `vs test`: a file failed or walled, or no file matched · `compile`: an output or scratch file could not be written or moved · a program that throws past its top level (`RUN-TRIP form <k> …`) · a run host failure |
+| 2 | usage: an unknown verb or option, a missing or malformed argument, no such file; also `vs mesh` (there is none: `vs run`), and `--workers` / `VS_WORKERS` (gone: `--max-threads N` / `VS_MAX_THREADS`) |
+| 3 | the artifact (`src/vs/kernel/wasm/valuescript.wasm`) is absent · `--compile-core` with no core to link over |
+| 4 | wasmtime is absent where a verb needs it (`detranspile --dsl`, the leg's runs) |
+| 65 | the compile completed (rc 0) but wrote no `<stem>.wasm` |
+| 66 | the linked module does not validate (`VS_COMPILE_VALIDATE=0` turns the check off); the failing function is named, the module left in place |
+| 67 | `compile --aot`: the native engine could not build the module's object (the engine's last words on stderr) — native front |
+| 69 | `detranspile --dsl` where wasm2wat is on PATH: that reading is not ported to the native front (named on stderr) |
+| 70 | `compile` / `run` of a program that reaches eve when eve's records make no stream here (named, with the mint's log) — native front |
+| 75 | a malformed source (`X 1 …`) or an unresolved name in analysis or IR (`X <stage> …`); with `VS_UNRESOLVED=strict`, an unresolved callee at the link |
+| 77 | a form the emitter cannot lower (`V <form> 0 …`, then `G <form> <kind> <def>`) |
+| 134 | the program trapped |
+| 143 | interrupted (TERM / INT); the compile's or run's scratch directories are removed |
 
 ## Rebuilding the artifact: the by-form build
 

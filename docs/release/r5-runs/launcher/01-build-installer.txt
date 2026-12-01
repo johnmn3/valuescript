@@ -1,0 +1,59 @@
+$ mkdir -p $A/out && cc -o $A/out/build $A/build.c && $A/out/build
+# 2026-11-30 13:31:03 ET
+build: /workspace/r5-walk/vs/spike/chicory-selfhost/aot/out: vs-load 104288 B, vs-aot 44544 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /workspace/r5-walk/build-cache3/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+# exit 0 · 43.628 s
+$ mkdir -p build && VS_ENGINE=wasmtime $VS/bin/vs compile $VS/toolchain/vs-install.vs -o build/vs-install.wasm
+# 2026-11-30 13:31:46 ET
+490
+490
+490
+1077036
+LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:ex-info)
+# exit 0 · 280.207 s
+$ $A/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm build $VS src/app/main.vs $PWD/greet-app --lib /workspace/r5-walk/gitlibs3/libs/acme/greet/03f646b77a256f8a4259f891eee92835f0e33968/jar/acme.greet.jar
+# 2026-11-30 13:36:27 ET
+vs-aot: building module 61d56ab751d0 (key 6f3215a0a98d) ahead of time
+vs-aot: emitted the universal C in 9381 ms
+vs-aot: 683 C files for linux-x86_64: 0 from the object cache, 683 to compile, 8 at a time
+vs-aot: compiled in 36596 ms, linked in 380 ms
+vs-install: mkdir 0.003 s
+Cloning: https://github.com/johnmn3/vs-lib-demo.git
+Checking out: https://github.com/johnmn3/vs-lib-demo.git at 03f646b77a256f8a4259f891eee92835f0e33968
+vs-install: clojure -Spath 2.882 s
+4
+4
+4
+2027
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)
+vs-install: vs compile 6.134 s
+vs-aot: building module 14d7e17edf82 (key 17e9727713e4) ahead of time
+vs-aot: emitted the universal C in 3258 ms
+vs-aot: 528 C files for linux-x86_64: 82 from the object cache, 446 to compile, 8 at a time
+vs-aot: compiled in 24116 ms, linked in 392 ms
+vs-install: vs-aot --build 27.789 s
+vs-install: toolchain id 0.006 s
+vs-install: mkdir 0.004 s
+vs-install: copy universal C 0.086 s
+vs-install: copy launcher 0.008 s
+vs-install: copy loader 0.005 s
+vs-install: mkdir 0.004 s
+vs-install: copy aot/vsmod.h 0.008 s
+vs-install: mkdir 0.004 s
+vs-install: copy emit-c/spike/modc/ModC.java 0.008 s
+vs-install: mkdir 0.004 s
+vs-install: copy endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java 0.004 s
+vs-install: mkdir 0.008 s
+vs-install: copy pins.sha256 0.004 s
+vs-install: toolchain id 0.004 s
+vs-install: tar 1.140 s
+vs-install: BUILT /workspace/r5-walk/app/greet-app · app/greet-app.wasm 1844773 B sha256 14d7e17edf820d4393f2f1f5b562e703bd9c16b180b0b10776ddbe64a73f86f2 · key 17e9727713e4 · caps 12 · libs 1 · /workspace/r5-walk/app/greet-app.tar.gz · 38.430 s
+# exit 0 · 85.023 s
+$ $A/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm check $VS greet-app && ls -l greet-app.tar.gz && du -sh greet-app greet-app/*
+# 2026-11-30 13:37:52 ET
+vs-install: toolchain id 0.004 s
+vs-install: CHECK PASS /workspace/r5-walk/app/greet-app · app/greet-app.wasm sha256 14d7e17edf820d4393f2f1f5b562e703bd9c16b180b0b10776ddbe64a73f86f2 · key 17e9727713e4 recomputed · toolchain id 83cce6880719 · caps 12 · libs 1 · launcher present
+run: /workspace/r5-walk/app/greet-app/bin/greet-app   (the first run compiles the universal C natively, then it is cached)
+-rw-r--r-- 1 box box 3773497 Nov 30 13:37 greet-app.tar.gz
+36M	greet-app
+# exit 0 · 0.378 s
+# BUILD INSTALLER total (cold: native toolchain, tool and app compiles, empty caches) 409.272 s

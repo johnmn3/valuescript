@@ -1,0 +1,6 @@
+SPAWN cwd /workspace/w6b/hosts/jvm
+SPAWN argv clojure -M:jar-points-1cpu jvm /workspace/w6b/test-fixtures/build/w7-invs/mini-core-print-42.jar vs /workspace/perf-tmp/cache-mini-3 6
+REP 0 load1-start 9.28 load1-end 9.42 wall-ms 1154.4 exit 0 stdout-sha256 df7579d9a24120a1ad7317c81a9f1ff98f8b9297b1726cef376334350e24602c first-line "REP 0 cache miss ms 193.4 exit 0 stdout \"42\\n\""
+   ROW jvm-cold-miss "42\n" ms 193.4
+   ROW jvm-warm-hit "42\n" med 7.5 min 4.5 max 13.6 n 5
+SUMMARY wall-ms median 1154.4 min 1154.4 max 1154.4 n 1

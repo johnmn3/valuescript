@@ -1,0 +1,22 @@
+# perfc/par-ordered-steps — the proof, on probe pair abf1374695369712 linked from this branch's records (tree 41ec8e7b7bb2), wasmtime 45.0.1, 4 cores
+tree 41ec8e7b7bb2 · probe pair abf1374695369712 · wasmtime 45.0.1 · load 3.30 4.15 3.81 · 11:42 AM ET
+== vs run --workers 4 test/vs/par_ordered_steps_test.vs
+27 passed, 0 failed
+== vs run --workers 4 test/vs/auto_par_scan_test.vs (parallel sites still dispatch)
+FAIL: (split-as-cores? 0)
+47 passed, 1 failed
+== vs test (one thread): the landing's seven named tests + this one
+VS-TEST: files=8 pass=8 fail=0 walled=0
+DONE 11:50 AM ET load 3.31 3.50 3.63
+
+# auto_par_scan_test at four workers BEFORE this fix (its two failures predate it; the fix removes the take-while one, (= 0 16): a take-while site dispatched 16 slices)
+== shipped pair f7a16406 · load 2.94 3.40 3.59 · 11:50 AM ET
+FAIL: (= 0 16)
+FAIL: (split-as-cores? 0)
+46 passed, 2 failed
+== pp2 (perf landing, before this fix) · load 3.00 2.78 3.03 · 12:02 PM ET
+FAIL: (= 0 16)
+FAIL: (split-as-cores? 0)
+46 passed, 2 failed
+
+# harvest: VS-BUILD RECORDS-CHECK: definitions 18747 · stale 0 · doubled 0 (14 m 16 s) · link 10 m 52 s

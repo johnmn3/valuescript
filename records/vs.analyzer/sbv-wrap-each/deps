@@ -1,0 +1,17 @@
++
+-
+<
+=
+>=
+bit-and
+form-count
+form-nth
+js-nth
+nil?
+vs.analyzer/accumulator-1
+vs.analyzer/make-list
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.analyzer/sbv-wrap
+vs.macros/and-core
+vs.macros/defn-core

@@ -267,11 +267,40 @@
   [ctx k]
   (vec (for [d (fs/colon-fields (env ctx k)) :when (directory? ctx d)] (fs/strip-one-slash d))))
 
+(defn- edn-map-get
+  "the value form under the keyword token `k` in a [:coll \"{\" items] form read with keep, or nil"
+  [m k]
+  (when (and (vector? m) (= :coll (nth m 0)) (= "{" (nth m 1)))
+    (loop [xs (nth m 2)]
+      (cond (< (count xs) 2) nil
+            (= k (first xs)) (second xs)
+            :else (recur (drop 2 xs))))))
+
+(defn project-paths
+  "THE PROJECT'S :paths — the working directory's deps.edn :paths (Clojure's default [\"src\"] when the file names
+   none), each an absolute directory that exists, in order; [] without a deps.edn, and at the vs tree itself (its
+   own src is already a root). `vs run app.vs` in a project then finds the project's namespaces with no VS_LIB_ROOTS,
+   as the REPL does (vs.repl.session/deps-paths). Only the literal strings of a :paths vector are read: an alias
+   keyword in it names no directory."
+  [ctx]
+  (let [pwd (:pwd ctx)
+        f (str (fs/strip-one-slash pwd) "/deps.edn")
+        home (fs/cd-pwd pwd (if (= "" (:vsroot ctx)) "/" (:vsroot ctx)))]
+    (if (or (not (file? ctx f)) (= (fs/cd-pwd pwd ".") home))
+      []
+      (let [top (first (rd/read-forms (rd/strip-noise (or (read-source ctx f) "") true) true))
+            v (edn-map-get top ":paths")
+            strs (cond (nil? v) ["src"]
+                       (and (vector? v) (= :coll (nth v 0)) (= "[" (nth v 1)))
+                       (vec (keep (fn [x] (when (and (vector? x) (= :str (nth x 0))) (nth x 1))) (nth v 2)))
+                       :else [])]
+        (vec (keep (fn [p] (when-let [d (fs/cd-pwd pwd p)] (fs/strip-one-slash d))) strs))))))
+
 (declare lib-roots*)
 
 (defn lib-roots
   "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
-   VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
+   the project's deps.edn :paths (project-paths), VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
    vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots)."
   [ctx]
   (memo ctx [:lib-roots (:vsroot ctx) (:pwd ctx)
@@ -282,6 +311,7 @@
   [ctx]
   (let [own (env ctx "VS_SOURCE_DIR")]
     (vec (concat (when (and own (directory? ctx own)) [(fs/strip-one-slash own)])
+                 (project-paths ctx)
                  (root-dirs ctx "VS_CLJ_ROOTS")
                  (root-dirs ctx "VS_GIT_ROOTS")
                  [(str (:vsroot ctx) "/src")]

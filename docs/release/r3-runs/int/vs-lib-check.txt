@@ -1,0 +1,10 @@
+=== vs-lib check (tree 43af4b1863) 10:49:46 ET
+<tree>/term/hosts/c/mesh.c: In function ‘mesh_main_with’:
+<tree>/term/hosts/c/mesh.c:699:13: warning: variable ‘dbt’ set but not used [-Wunused-but-set-variable]
+  699 |   pthread_t dbt;
+      |             ^~~
+built <tree>/term/hosts/c/vs-embed against /home/box/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api (7a4f3bfb53620dea libwasmtime.a)
+vs-lib: CHECK PASS acme/greet 0.1.0 · lock verifies · 1 jar(s) match lib.edn and the lock's :caps · sources unchanged since the build
+publish: commit and push these files (the git repository is the store), then depend on the commit:
+  {acme/greet {:git/url "<repo url>" :git/sha "<commit sha>"}}
+exit 0

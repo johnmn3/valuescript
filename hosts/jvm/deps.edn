@@ -1,6 +1,76 @@
+;; host aliases launch through vs.host.boot: the first run pre-caches the host namespaces as class files in .work/classes,
+;; later runs load them instead of compiling source (see src/vs/host/boot.clj)
 {:paths ["src"]
  :deps {org.clojure/clojure {:mvn/version "1.12.0"}}
  :aliases
  {;; the host: clojure -M:run [--dir HOST::GUEST]… [--env NAME=VALUE]… <program.wasm> [args…]
-  :run {:main-opts ["-m" "vs.host.jvm"]
-        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}}}
+  :run {:extra-paths [".work/classes"]
+               :main-opts ["-m" "vs.host.boot" "vs.host.jvm"]
+        :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+  ;; the host serving the endive family (--serve endive): the in-VS point's [endive run <jar> <leg> <capmap> <cache>]
+  ;; frame runs the jar's leg on vs.host.endive-point (endive 1.2.0's JIT): clojure -M:run-endive --serve endive …
+  :run-endive {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                            run.endive/runtime {:mvn/version "1.2.0"}
+                            run.endive/wasm {:mvn/version "1.2.0"}
+                            run.endive/wasi {:mvn/version "1.2.0"}}
+               :extra-paths [".work/classes"]
+               :main-opts ["-m" "vs.host.boot" "--also" "vs.host.endive-point" "vs.host.jvm"]
+               :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+  ;; the JVM runner on endive's JIT (IMPL-PLAN §3.7, W7-B): clojure -M:endive-jit <jar> --cache <dir> …
+  ;; endive consumed from Maven Central as published (run.endive 1.2.0, the pin spike/chicory-selfhost/pins.sha256 names)
+  :endive-jit {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                            run.endive/runtime {:mvn/version "1.2.0"}
+                            run.endive/wasm {:mvn/version "1.2.0"}
+                            run.endive/wasi {:mvn/version "1.2.0"}}
+               :extra-paths [".work/classes"]
+               :main-opts ["-m" "vs.host.boot" "vs.host.endive-jit"]}
+  ;; JIT-vs-interpreter bench, single-threaded posture: clojure -M:endive-bench <wasm> --mode jit|interp --reps N
+  :endive-bench {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                              run.endive/runtime {:mvn/version "1.2.0"}
+                              run.endive/wasm {:mvn/version "1.2.0"}
+                              run.endive/wasi {:mvn/version "1.2.0"}}
+                 :jvm-opts ["-XX:ActiveProcessorCount=1" "-XX:+UseSerialGC" "-Xss64m"]
+                 :main-opts ["-m" "vs.host.endive-bench"]}
+  ;; Track A's runner: the leg through the backend and wasmtime in this JVM, cached by content (first run populates):
+  ;; clojure -M:endive-wasm-run <in.wasm> [-O|-O2] [--cache <dir> | --no-cache] [-- args]
+  :endive-wasm-run {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
+                    :extra-paths [".work/classes"]
+               :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-run"]
+                    :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+  ;; Track A: endive's frontend -> a wasm module (the wasm-emitting backend): clojure -M:endive-wasm <in.wasm> -o <out.wasm>
+  :endive-wasm {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
+                :extra-paths [".work/classes"]
+               :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm"]}
+  ;; W7-C: the JVM execution point (endive JIT + WASI preview1, grant from the capability map): clojure -M:endive-point …
+  :endive-point {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                              run.endive/runtime {:mvn/version "1.2.0"}
+                              run.endive/wasm {:mvn/version "1.2.0"}
+                              run.endive/wasi {:mvn/version "1.2.0"}}
+                 :extra-paths [".work/classes"]
+               :main-opts ["-m" "vs.host.boot" "vs.host.endive-point"]}
+  ;; the in-VS point on endive, live: clojure -M:invs-endive-test (JDK 22+)
+  :invs-endive-test {:extra-paths ["test"]
+                     :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                                  run.endive/runtime {:mvn/version "1.2.0"}
+                                  run.endive/wasm {:mvn/version "1.2.0"}
+                                  run.endive/wasi {:mvn/version "1.2.0"}}
+                     :main-opts ["-m" "vs.host.invs-endive-test"]}
+  ;; R4 shape (c): the runnable app jar (java -jar app.jar): clojure -M:endive-uber <in.jar> <out.jar>
+  :endive-uber {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                             run.endive/runtime {:mvn/version "1.2.0"}
+                             run.endive/wasm {:mvn/version "1.2.0"}
+                             run.endive/wasi {:mvn/version "1.2.0"}}
+                :main-opts ["-m" "vs.host.endive-uber"]}
+  ;; the receipts harness (TD-9, claude/perf-native-rows a19347a607; R4 DISTRIBUTION.md): clojure -M:native-rows machine|spawn …
+  :native-rows {:main-opts ["-m" "vs.host.native-rows"]}
+  ;; its live test: clojure -M:endive-jit-test
+  :endive-jit-test {:extra-paths ["test"]
+                    :extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+                                 run.endive/runtime {:mvn/version "1.2.0"}
+                                 run.endive/wasm {:mvn/version "1.2.0"}
+                                 run.endive/wasi {:mvn/version "1.2.0"}}
+                    :main-opts ["-m" "vs.host.endive-jit-test"]}
+  ;; TD-10 PERF harness, scoreboard row 14 (the museum's in-memory probes, no python): clojure -M:museum <tree> …
+  :museum {:main-opts ["-m" "vs.host.museum"]}
+  ;; TD-9 PERF harness, scoreboard rows 5/9/15 (native host): clojure -M:native-rows machine|spawn …
+  :native-rows {:main-opts ["-m" "vs.host.native-rows"]}}}

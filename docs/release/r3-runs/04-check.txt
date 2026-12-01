@@ -1,0 +1,6 @@
+$ $VS/bin/vs run $VS/toolchain/vs-lib.vs check
+# 2026-11-30 10:46:16 ET · cwd <walk>/greet
+vs-lib: CHECK PASS acme/greet 0.1.0 · lock verifies · 1 jar(s) match lib.edn and the lock's :caps · sources unchanged since the build
+publish: commit and push these files (the git repository is the store), then depend on the commit:
+  {acme/greet {:git/url "<repo url>" :git/sha "<commit sha>"}}
+# exit 0 · 1 s

@@ -1,0 +1,22 @@
+$ rm -rf /workspace/r5-walk/install-l && mkdir -p /workspace/r5-walk/install-l && tar -xzf /workspace/r5-walk/app/greet-app.tar.gz -C /workspace/r5-walk/install-l --strip-components=1 && find /workspace/r5-walk/install-l -maxdepth 2 | sort | head -30 && env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent sh -c 'command -v wasmtime || echo no wasmtime on PATH'
+# 2026-11-30 13:37:52 ET
+/workspace/r5-walk/install-l
+/workspace/r5-walk/install-l/INSTALL.edn
+/workspace/r5-walk/install-l/app
+/workspace/r5-walk/install-l/app/META-INF
+/workspace/r5-walk/install-l/app/greet-app.names
+/workspace/r5-walk/install-l/app/greet-app.wasm
+/workspace/r5-walk/install-l/bin
+/workspace/r5-walk/install-l/bin/greet-app
+/workspace/r5-walk/install-l/bin/vs-load
+/workspace/r5-walk/install-l/cache
+/workspace/r5-walk/install-l/cache/17e9727713e4eab3f451bebd10838c7ba28dccecb82211827d1d35d1eba3f66f
+/workspace/r5-walk/install-l/lib
+/workspace/r5-walk/install-l/lib/acme.greet.jar
+/workspace/r5-walk/install-l/toolchain
+/workspace/r5-walk/install-l/toolchain/aot
+/workspace/r5-walk/install-l/toolchain/emit-c
+/workspace/r5-walk/install-l/toolchain/endive-patches
+/workspace/r5-walk/install-l/toolchain/pins.sha256
+no wasmtime on PATH
+# exit 0 · 0.236 s

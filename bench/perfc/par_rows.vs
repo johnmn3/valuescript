@@ -1,6 +1,6 @@
 (ns perfc.par-rows)
-;; Perf-C probe: the parfuse rows at a size the split is worth — the same sites at --workers 1 and --workers 4.
-;; args: <n> <runs>.   vs run --workers 4 bench/perfc/par_rows.vs 2000000 3
+;; Perf-C probe: the parfuse rows at a size the split is worth — the same sites at --max-threads 1 and --max-threads 4.
+;; args: <n> <runs>.   vs run --max-threads 4 bench/perfc/par_rows.vs 2000000 3
 
 (defn f [x] (+ x 3))
 (defn sum-map [n] (reduce + 0 (map f (range n))))

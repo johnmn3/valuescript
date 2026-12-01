@@ -1,13 +1,25 @@
 vs-record 1
 name vs.wasm.backend/d-guard-test
 source src/vs/wasm/backend.vs
-span sha256:255ed1ce1cc0396552f31d74a52f7c261bb1388bc762933f301cc12bd1d2c1a9 500
-module fn fn.wasm sha256:d87792726428162d91c883808078883175577cbe634089db2b7202d0b9662c97 1283 kind=1
+span sha256:54150f2b9e39f6934d425a03342e3b3920d57825f759a3cb56b46c3d4a99c984 832
+module fn fn.wasm sha256:8c30ae7d0ba79bdc0f0949324a1e2303d9bcbc170faf17daee5aaead067ed195 2298 kind=1
 leaf fn 0 "vs.jit-wasm/w5-guard-has?"
 leaf fn 1 "vs.wasm.backend/d-guard-test-one"
 leaf fn 2 "vs.wasm.backend/d-guard-test-str"
-leaf fn 3 "\x01wasm\x00bit-and"
-leaf fn 4 "vs.core/rt-flist3"
-inline vs.compiler-utils/dsl-list3
+leaf fn 3 "l"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "\x01wasm\x00if"
+leaf fn 7 "\x02:-"
+leaf fn 8 "\x02:i32"
+leaf fn 9 "vs.wasm.backend/d-acc-test"
+leaf fn 10 "\x01wasm\x00="
+leaf fn 11 "\x01wasm\x00i32-load"
+leaf fn 12 "\x02:offset"
+leaf fn 13 "vs.compiler-utils/dsl-list4"
+leaf fn 14 "vs.compiler-utils/dsl-list3"
+leaf fn 15 "vs.compiler-utils/dsl-list6"
+leaf fn 16 "\x01wasm\x00bit-and"
+inline vs.wasm.backend/d-guard-test-arr
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

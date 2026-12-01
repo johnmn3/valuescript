@@ -1,0 +1,5 @@
+=== check-build-lock . @ 59ca23beb4 10:33:32 ET
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0

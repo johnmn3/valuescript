@@ -1,0 +1,12 @@
+AFTER 2026-11-30 15:02:53 EST  15:02:53 up 2 days, 13:50,  0 users,  load average: 10.67, 20.96, 22.25
+run 1: 75 ms out=6
+run 2: 131 ms out=6
+run 3: 11 ms out=6
+run 4: 10 ms out=6
+run 5: 10 ms out=6
+run 6: 10 ms out=6
+run 7: 11 ms out=6
+run 8: 10 ms out=6
+run 9: 9 ms out=6
+run 10: 10 ms out=6
+end  15:02:53 up 2 days, 13:50,  0 users,  load average: 10.67, 20.96, 22.25

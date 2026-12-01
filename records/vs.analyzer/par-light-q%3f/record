@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/par-light-q?
+source src/vs/analyzer.vs
+span sha256:e2828f8b7990bea29863442ce09de4d920dac84895c752913eaede6c5564ad18 54
+module fn fn.wasm sha256:282d96862464ad4bc874721255ee3ffe595744cbd99663b86d975864a4b8d9e6 995 kind=1
+leaf fn 0 "vs.analyzer/par-lights"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "light"
+inline vs.analyzer/par-light-find
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

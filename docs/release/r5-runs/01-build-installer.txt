@@ -1,0 +1,55 @@
+$ clojure -Spath
+# 2026-11-30 12:04:27 ET
+Cloning: https://github.com/johnmn3/vs-lib-demo.git
+Checking out: https://github.com/johnmn3/vs-lib-demo.git at 03f646b77a256f8a4259f891eee92835f0e33968
+src:/workspace/r5-walk/gitlibs/libs/acme/greet/03f646b77a256f8a4259f891eee92835f0e33968/src:/home/box/.m2/repository/org/clojure/clojure/1.12.6/clojure-1.12.6.jar:/home/box/.m2/repository/org/clojure/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar:/home/box/.m2/repository/org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.jar
+# exit 0 · 3.544 s
+$ mkdir -p build && VS_CLJ_ROOTS="$(clojure -Spath)" $VS/bin/vs compile src/app/main.vs -o build/app.wasm && ls -l build
+# 2026-11-30 12:04:31 ET
+4
+4
+4
+2027
+V 0 409 1585
+V 1 860 1601
+V 2 409 1601
+V 3 349 1601
+S 0 0 0 0
+E 742 15597 0 0
+Z 6167 2459550 3829 9996
+I 960 1567 1680 13371
+B 974 1513 65 35269
+L 1844178 17 5 25
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)
+total 2020
+-rw-r--r-- 1 box box  218948 Nov 30 12:05 app.names
+-rw-r--r-- 1 box box 1844777 Nov 30 12:07 app.wasm
+# exit 0 · 177.012 s
+$ cp $GITLIBS/libs/acme/greet/03f646b77a256f8a4259f891eee92835f0e33968/jar/acme.greet.jar build/
+# 2026-11-30 12:07:28 ET
+# exit 0 · 0.018 s
+$ $VS/bin/vs run $VS/toolchain/vs-install.vs build build/app.wasm greet-app build/acme.greet.jar
+# 2026-11-30 12:07:28 ET
+/workspace/r5-walk/vs/term/hosts/c/mesh.c: In function ‘mesh_main_with’:
+/workspace/r5-walk/vs/term/hosts/c/mesh.c:699:13: warning: variable ‘dbt’ set but not used [-Wunused-but-set-variable]
+  699 |   pthread_t dbt;
+      |             ^~~
+built /workspace/r5-walk/vs/term/hosts/c/vs-embed against /home/box/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api (7a4f3bfb53620dea libwasmtime.a)
+vs-install: BUILT greet-app · app/app.wasm 1844777 B sha256 143559b0110af1b15fe1d416553f08c360e51166362771838be22be41a96f34c · caps 12 · libs 1
+next: cp "$(command -v wasmtime)" greet-app/runtime/wasmtime   (the runtime, wasmtime 45.0.1)
+# exit 0 · 285.565 s
+$ cp "$(command -v wasmtime)" greet-app/runtime/wasmtime && greet-app/runtime/wasmtime --version
+# 2026-11-30 12:12:13 ET
+wasmtime 45.0.1 (83166ba31 2026-06-05)
+# exit 0 · 0.277 s
+$ $VS/bin/vs run $VS/toolchain/vs-install.vs check greet-app
+# 2026-11-30 12:12:14 ET
+vs-install: CHECK PASS greet-app · app/app.wasm sha256 143559b0110af1b15fe1d416553f08c360e51166362771838be22be41a96f34c · caps 12 · libs 1 · runtime present
+run: greet-app/greet-app/runtime/wasmtime run --config greet-app/app/run.toml greet-app/app/app.wasm   (the first run compiles native, then it is cached)
+# exit 0 · 0.462 s
+$ tar -czf greet-app.tar.gz greet-app && ls -l greet-app.tar.gz && sha256sum greet-app.tar.gz
+# 2026-11-30 12:12:14 ET
+-rw-r--r-- 1 box box 18418711 Nov 30 12:12 greet-app.tar.gz
+2a38bae5bbc8dc3b86829ba0d5f7f6bceded35a1f6ca55f5bf5c31e74649e41a  greet-app.tar.gz
+# exit 0 · 5.866 s
+# BUILD INSTALLER total 472.791 s

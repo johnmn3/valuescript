@@ -305,3 +305,24 @@
         (is (= [[2 k]] @(:refused st2)))))
     (testing "a miss everywhere is nil"
       (is (nil? (cas/stack-get-manifest st (cas/digest "no such key")))))))
+
+(deftest record-action-tiers-once
+  (let [r (str root "-tiers")
+        t1 (cas/mem-tier) t2 (cas/disk-tier r)
+        a {:rule :r/x-1 :tool {:id "t" :digest "d"} :cmd ["c"] :env {} :inputs [] :sister :vs :unit :ns :grant nil}
+        m (cas/record-action-tiers! [t1 t2] a 0 "log bytes" {"out" "out bytes"})
+        k (:key m)]
+    (testing "one manifest, published to both tiers, byte-identical to record-action! into each"
+      (is (= m (cas/get-manifest t1 k)))
+      (is (= m (cas/get-manifest t2 k)))
+      (is (= (cas/manifest-text m) (cas/manifest-text (cas/record-action! (cas/mem-tier) a 0 "log bytes" {"out" "out bytes"}))))
+      (is (= "out bytes" (cas/get-blob t2 (:digest (get (:outputs m) "out")))))
+      (is (= "log bytes" (cas/get-blob t1 (:digest (:log m))))))
+    (testing "a tier-2 hit promotes the bytes it read into tier 1"
+      (let [f1 (cas/mem-tier)
+            st (cas/stack [f1 t2])
+            [tier hm] (cas/stack-get-manifest st k)]
+        (is (= 2 tier))
+        (is (= m hm))
+        (is (= [1 m] (cas/stack-get-manifest st k)))
+        (is (= (cas/manifest-text m) (first (get @(:acs f1) k))))))))

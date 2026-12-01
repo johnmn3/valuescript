@@ -243,14 +243,18 @@
   (let [n (dec (count s))]
     (if (< (find-bytes s "\\" 0) 0)
       (subs s 1 n)
+      ;; the bytes between escapes are copied as one run each (r: the run's start), not one 1-byte piece per byte:
+      ;; MEASURED (2026-11-28, the native front's eve-stream mint, CP33e): unq under leaf-table was the mint's most
+      ;; sampled site, a quarter of eve's leaves carrying an escape
       (b/join-bytes
-       (loop [i 1 out []]
-         (cond (>= i n) out
+       (loop [i 1 r 1 out []]
+         (cond (>= i n) (if (< r n) (conj out (subs s r n)) out)
                (= (.charCodeAt s i) 92)
-               (if (= (.charCodeAt s (inc i)) 120)
-                 (recur (+ i 4) (conj out (b/byte-str (+ (* 16 (hexv (.charCodeAt s (+ i 2)))) (hexv (.charCodeAt s (+ i 3)))))))
-                 (recur (+ i 2) (conj out (subs s (inc i) (+ i 2)))))
-               :else (recur (inc i) (conj out (subs s i (inc i))))))))))
+               (let [out (if (< r i) (conj out (subs s r i)) out)]
+                 (if (= (.charCodeAt s (inc i)) 120)
+                   (recur (+ i 4) (+ i 4) (conj out (b/byte-str (+ (* 16 (hexv (.charCodeAt s (+ i 2)))) (hexv (.charCodeAt s (+ i 3)))))))
+                   (recur (+ i 2) (+ i 2) (conj out (subs s (inc i) (+ i 2))))))
+               :else (recur (inc i) r out)))))))
 
 (defn- field1 "the second space-separated field of a line" [l]
   (let [i (index-of-byte l 32 0)]
@@ -965,6 +969,26 @@
            (sections s))]
       [(b/join-bytes parts) sites])))
 
+;; THE SESSION FORM, ONCE A STREAM: served-stream's `records` runs evestream, then bundle over the same records, and each
+;; read every module file and ran session-form on it again. MEASURED (2026-11-28, the native front's eve-stream mint on
+;; CP33e): the two passes over 13,076 modules ran past 3 min 45 s and never finished inside a compile, where the same
+;; mint by Python took ~25 s. While the memo is a map (served/records sets it for the stream it mints and clears it
+;; after) a module's [form sites] is computed once, keyed by its file; any other caller computes it as before.
+(def sform-memo (atom nil))
+
+(defn- session-form-of
+  "[session form, sites] of the canonical module file `f` in definition directory `d`, with nleaf leaves"
+  [d f nleaf]
+  (let [p (join-path d f)
+        mm @sform-memo
+        k (when mm (cat* p " " (str nleaf)))
+        hit (when mm (get mm k))]
+    (or hit
+        (let [canon (or (read-bytes p) (die 1 (cat* "records: cannot read " d "/" f)))
+              v (session-form canon nleaf)]
+          (when mm (swap! sform-memo assoc k v))
+          v))))
+
 (defn present "a module key's value when it is there and non-empty (Python's truthiness of m.get(k))" [m k]
   (let [v (get m k)] (when (and (some? v) (not= v "") (not= v 0)) v)))
 
@@ -1012,8 +1036,7 @@
              (if (and (= (:link r) "drop-hc") (not keep-drophc))
                [parts nrec nleaf nent ntpl lf]
                (let [mods (mapv (fn [m] (let [lv (leaves-of r (get m "role"))
-                                              canon (or (read-bytes (join-path d (get m "file"))) (die 1 (cat* "records: cannot read " d "/" (get m "file"))))
-                                              [mod sites] (session-form canon (count lv))]
+                                              [mod sites] (session-form-of d (get m "file") (count lv))]
                                           [m mod lv sites]))
                                 (:mods r))
                      lf (if keep-drophc
@@ -1171,9 +1194,8 @@
                         [(b/uleb 0)])))
 
 (defn- record-modules "[[m mod lv] …] of a record: each module's session form and leaves" [d r]
-  (mapv (fn [m] (let [lv (leaves-of r (get m "role"))
-                      canon (or (read-bytes (join-path d (get m "file"))) (die 1 (cat* "records: cannot read " d "/" (get m "file"))))]
-                  [m (first (session-form canon (count lv))) lv]))
+  (mapv (fn [m] (let [lv (leaves-of r (get m "role"))]
+                  [m (first (session-form-of d (get m "file") (count lv))) lv]))
         (:mods r)))
 
 (defn evestream

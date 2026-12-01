@@ -39,7 +39,8 @@
             [vs.host :as host]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.text :as text]
-            [vs.file :as file]))
+            [vs.file :as file]
+            [vs.main.help :as help]))
 
 (defn- fail [msg] (binding [*out* *err*] (println msg)) (System/exit 1))
 
@@ -1480,16 +1481,8 @@
           t (try (file/read-file p) (catch Exception e (fail (str "pmint2: no parse-probe wall at " p))))]
       (mp/parse-float (trimmed t)))))
 
-(def usage
-  (str "usage: vs-build plan <check-out> [<tree>]\n"
-       "       vs-build mint <tree> <cwd> <work-dir> <out-root> [--builder <wasm>] [--jobs N] [--serial] [--fresh]"
-       " [--into-existing] [--partition] core|universe|<path>=<logical> ...\n"
-       "       vs-build probes <work>\n"
-       "       vs-build plan2 <work> <jobs> <plan2.json>\n"
-       "       vs-build tasks <work> <plan2.json> <jobs>\n"
-       "       vs-build eve-mint <tree> <list> <out-root> [<work>]\n"
-       "       vs-build eve-mint-par <tool-tree> <cwd> <list> <out-root> <work> [--groups K] [--jobs N] [--weights <dir>] [--root <tree>] [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--write-only]\n"
-       "       vs-build build <tree> [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel] [--tests <names>]"))
+;; the usage lives in vs.main.help (one source with `vs build --help`, which the front answers uncompiled)
+(def usage help/build-usage)
 
 (let [args (vec *command-line-args*) verb (first args) n (count args)]
   (cond

@@ -1,0 +1,11 @@
+TYPES parse-long java.lang.Long Long/parseLong java.lang.Long Integer/parseInt java.lang.Long = ? true
+ROW sum-to/parse-long 4999950000 med 1.39842 min 1.39662 allocs/op 4.0E-5
+ROW sum-to/Long.parseLong 4999950000 med 194.28063 min 188.43528 allocs/op 0.34469
+ROW sum-to/Integer.parseInt 4999950000 med 186.21857 min 184.84842 allocs/op 0.34469
+ROW sum-to-long/Long.parseLong 4999950000 med 1.04709 min 1.04453 allocs/op 4.0E-5
+ROW sum-lit 4999950000 med 1.74771 min 1.73262 allocs/op 3.0E-5
+ROW dsum-to/parse-long 150000.0 med 12.65197 min 12.0298 allocs/op 4.0E-5
+ROW dsum-lit 150000.0 med 11.76804 min 11.5271 allocs/op 4.0E-5
+ROW dmul-lit 499.9999999999712 med 13.6341 min 12.27086 allocs/op 4.0E-5
+DONE
+rc=0

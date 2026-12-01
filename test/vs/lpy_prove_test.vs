@@ -3,7 +3,6 @@
   "W4-B gate (c): Layer-2 proof for the miniature Python dep. inferred ⊇ proven
    on mini_paths.py, with the runtime ceiling checked in. Never weakens the
    Layer-1 tagger tests. New namespace: no records."
-  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.build-tags-py :as tags]
             [vs.toolchain.lpy-prove :as prove]

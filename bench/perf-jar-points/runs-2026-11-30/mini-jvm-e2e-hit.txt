@@ -1,0 +1,6 @@
+SPAWN cwd /workspace/w6b/hosts/jvm
+SPAWN argv clojure -M:endive-jit /workspace/w6b/test-fixtures/build/w7-invs/mini-core-print-42.jar --cache /workspace/perf-tmp/cache-mini-1 --leg vs --run-export _start
+REP 0 load1-start 9.42 load1-end 9.42 wall-ms 2667.4 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+REP 1 load1-start 9.42 load1-end 9.70 wall-ms 1308.4 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+REP 2 load1-start 9.70 load1-end 9.70 wall-ms 985.5 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+SUMMARY wall-ms median 1308.4 min 985.5 max 2667.4 n 3

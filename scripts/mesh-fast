@@ -6,60 +6,28 @@
 # guest_env_args, compile_cache_key and THE MESH RUN CACHE
 GUEST_SWITCHES=(VS_PAR VS_PAR_TRACE VS_ZH VS_ROW_TRACE VS_F1 VS_F3a VS_F3b VS_F3c VS_F3d VS_F3e VS_F3f VS_F3h VS_F3r VS_F3j VS_RUNG VS_F2 VS_F4 VS_F5 VS_F5_TRACE VS_F5_SPLICE VS_TUPLE VS_STAB_VEC VS_LINEVIEW VS_F6 VS_F6_FWD VS_BYTEROW VS_KSR VS_SBV)
 # _session_image_id <vs root> <builder path> — THE IMAGE A SESSION COMPILE RUNS IN, named as macro_image (vs-wasm-leg) finds it:
-# VS_CLI_SESSION_IMAGE's path, else the landed <pair dir>/valuescript-dev.wasm by content, else the builder's sha16 and the
-# records tree's git id — the dev-image cache dir. A program that compiles in THE SESSION is compiled by that image's
+# VS_CLI_SESSION_IMAGE's path and sha16, else the landed <pair dir>/valuescript-dev.wasm by content, else the
+# builder's sha16 and the records tree's git id — the dev-image cache dir. A program that compiles in THE SESSION is compiled by that image's
 # analyzer, not by the builder: the compile cache key and THE MESH RUN CACHE carry this id for such a program. MEASURED
 # before (2026-11-21): `vs mesh` of the emitted cohost program on CP13 was served the module spike 5 had compiled in the
 # image linked from the pre-CP13 records (same builder bytes) — fold 11.5 s where CP13's analyzer folds it in 25-43 ms.
 _session_image_id() {
-  if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf 'image:%s' "$VS_CLI_SESSION_IMAGE"; return 0; fi
-  local d k r; d="$(dirname "$2")/valuescript-dev.wasm"
-  k="$(sha256sum < "$2" | cut -c1-16)"; r="$(git -C "$1" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  # a named image by path AND bytes (2026-11-30): relinked at the same path it is a new id; file_sha (vs-wasm-leg) keeps
+  # each digest by stat signature, so neither the image nor the builder is hashed per call
+  local d k r; k="$(file_sha "${VS_CLI_SESSION_IMAGE:-$2}")"
+  if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf 'image:%s:%s' "$VS_CLI_SESSION_IMAGE" "${k:0:16}"; return 0; fi
+  d="$(dirname "$2")/valuescript-dev.wasm"
+  k="${k:0:16}"; r="$(git -C "$1" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
   # landed only when its valuescript-dev.key names this pair and records tree (macro_image's own test)
   if [ -f "$d" ] && [ -f "${d%.wasm}.key" ] && [ "$(tr -d '[:space:]' < "${d%.wasm}.key")" = "$k-${r:-norev}" ]; then
-    printf 'landed:%s' "$(sha256sum < "$d" | cut -c1-16)"; return 0; fi
+    k="$(file_sha "$d")"; printf 'landed:%s' "${k:0:16}"; return 0; fi
   printf 'dev:%s-%s' "$k" "$r"
 }
-# _mesh_fast <vs root> <vs-wasm-leg> <the mesh verb's arguments…>: when an entry for this program stands under the same
-# switches, exec the C embedder on it (`vs-embed mesh --cache-entry`), which checks the entry's stat signature with
-# stat(2) and, on a miss, execs the leg's slow path itself (VS_MESH_RUN_CACHE_SKIP=1). Anything this cannot decide in
-# builtins — another host, an unknown flag, no entry, other switches — returns, and the caller runs the leg as before.
-# MEASURED (race-nk LOG 2026-11-16 8:20 PM ET entry): bin/vs mesh hello 11.93-12.07 ms against vs-embed direct 5.84;
-# the leg's bash start and its `stat` fork were most of the 6 ms.
-_mesh_fast() {
-  local _vr="$1" _leg="$2" _mf="" _mw="" _mh=embed _a _n _sw _mk _md _ms="" _vrc _o
-  local -a _ma=() _wk=()
-  shift 2
-  [ "${VS_MESH_RUN_CACHE:-1}" != 0 ] && [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] || return 0
-  while [ $# -gt 0 ]; do
-    _a="$1"; shift
-    case "$_a" in
-      --workers) [ $# -gt 0 ] || return 0; _mw="$1"; shift ;;
-      --host)    [ $# -gt 0 ] || return 0; _mh="$1"; shift ;;
-      -q|--quiet) ;;
-      --)        _ma=("$@"); break ;;
-      -*)        return 0 ;;
-      *)         [ -z "$_mf" ] || return 0; _mf="$_a" ;;
-    esac
-  done
-  [ "$_mh" = embed ] && [ -n "$_mf" ] && [ -f "$_mf" ] && [ -x "$_vr/term/hosts/c/vs-embed" ] || return 0
-  case "$_mw" in '') ;; *[!0-9]*) return 0 ;; esac
-  case "$_mf" in /*) _mk="$_mf" ;; *) _mk="$PWD/$_mf" ;; esac
-  _sw=""; for _n in "${GUEST_SWITCHES[@]}"; do _sw="$_sw ${_n}=${!_n:-}"; done
-  # THE MESH LINK (the default; VS_MESH_LINK=0 or VS_MESH_TRANSFORM=1 takes the transform): the entry names the path
-  # that built it, so one path's module never answers the other's run (vs-wasm-leg cli_mesh writes the same word)
-  _ml=1; { [ "${VS_MESH_LINK:-1}" = 0 ] || [ "${VS_MESH_TRANSFORM:-0}" = 1 ]; } && _ml=0
-  _sw="$_sw mesh-link=$_ml"
-  # THE KEY NAMES THE TREE (2026-11-22): the VS root, canonical by the cd builtin (no fork), then the program. MEASURED
-  # before, keyed by the program alone: a worktree's entry (its builder recorded in `paths`, those files unchanged, so
-  # the stat check held) was served to every other tree's `vs mesh` of the same program — a CP16 soak ran R12's module
-  _o="$PWD"; builtin cd -P -- "$_vr" 2>/dev/null || return 0; _vrc="$PWD"; builtin cd -- "$_o" || return 0
-  _md="${XDG_CACHE_HOME:-$HOME/.cache}/vs/mesh-run/${_vrc//\//%}@@${_mk//\//%}"
-  [ -f "$_md/switches" ] && [ -f "$_md/paths" ] && [ -f "$_md/stats" ] && [ -f "$_md/prog.threads.wasm" ] || return 0
-  IFS= read -r -d '' _ms < "$_md/switches"
-  # a program compiled in THE SESSION: its entry names the session image; recompute it (one git call) only then
-  case "$_ms" in *" session-image="*) _sw="$_sw session-image=$(_session_image_id "$_vr" "${VALUESCRIPT_PATH:-$_vr/src/vs/kernel/wasm/valuescript.wasm}")" ;; esac
-  [ "$_ms" = "$_sw" ] || return 0
-  [ -z "$_mw" ] || _wk=(--workers "$_mw")
-  exec "$_vr/term/hosts/c/vs-embed" mesh --cache-entry "$_md" --leg "$_leg" --file "$_mf" ${_wk[@]+"${_wk[@]}"} ${_ma[@]+-- "${_ma[@]}"}
-}
+# _mesh_fast — RETIRED (John, 2026-11-30 8:24 AM ET): THE MESH RUN CACHE's fast path keyed an entry by tree and program
+# only, so a run naming another builder or session image was served the first one's module (PERF-SCOREBOARD.md §8;
+# lanes/run-cache-key/ab-before.txt). bin/vs no longer calls it; its one other caller, scripts/vs-wasm-leg's
+# `--cli mesh` line, falls through to cli_mesh. THE KEY NAMES THE BUILDER now (John, 2026-11-30 8:48 AM ET): cli_mesh
+# writes and reads <cache>/vs/mesh-run/<tree>@@<program>@@b<builder sha16>[@@s<image sha16>], and bin/vs hands a run to
+# `vs-embed mesh --run-cache` (term/hosts/c/mesh.c), which computes the same name. GUEST_SWITCHES and _session_image_id
+# above stay: the leg's keys and mesh.c read them.
+_mesh_fast() { return 0; }

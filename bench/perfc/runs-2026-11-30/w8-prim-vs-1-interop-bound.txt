@@ -1,0 +1,38 @@
+== VS shipped f7a16406, wasmtime leg, 1 worker · 08:06:24 ET · load 0.43 0.71 0.41
+ROW long-add 4999950000 med 376.38389 min 310.40246
+ROW double-add 150000.0 med 357.15124 min 202.91228
+ROW double-mul-add 499.9999999999712 med 192.78584 min 190.04817
+ROW double-cmp 99998 med 253.4668 min 219.18594
+ROW defn-call-long 5000250000 med 200.40512 min 189.47671
+ROW defn-call-double 499.9999999999712 med 207.89589 min 191.07832
+ROW closure-call 5000650000 med 1496.06849 min 1446.52445
+ROW hof-call 5000250000 med 1613.38824 min 1469.45543
+ROW protocol-mono 5000250000 med 2331.788 min 2144.24978
+ROW protocol-bi 4999950000 med 2197.8122 min 2104.01205
+ROW multimethod-call 150000 med 24455.2888 min 24258.24683
+ROW kw-lookup 200000 med 4058.12368 min 3310.97932
+ROW map-get-int 49950000 med 4371.03291 min 4187.02061
+ROW map-assoc 1000 med 43234.39873 min 42412.20172
+ROW vec-nth 49950000 med 1162.84853 min 1159.89879
+ROW vec-conj 100000 med 11454.76385 min 11263.60948
+ROW vec-assoc 1000 med 38176.66756 min 35589.02717
+ROW record-field 500000 med 54469.08521 min 52797.02968
+ROW record-new 200000 med 82708.69129 min 77236.94205
+ROW str-concat 588890 med 2116.78912 min 2072.18756
+ROW char-scan 14300 med 2146.39086 min 2050.15995
+ROW aget-long 0 med 389.56463 min 385.39198
+ROW aset-long 99999 med 1656.3899 min 1592.1995
+ROW list-walk 49950000 med 7754.61664 min 7377.75882
+ROW vec-seq-walk 49950000 med 6199.41566 min 5568.32347
+ROW vec-reduce 49950000 med 1805.61663 min 1770.19482
+ROW lazy-map-reduce 5000250000 med 1918.1322 min 1741.31061
+ROW atom-swap 4999950000 med 7770.87311 min 7001.91243
+ROW alloc-vec2 200000 med 3523.17346 min 2960.41782
+ROW alloc-map2 200000 med 18053.74377 min 17087.21735
+ROW kw-eq 100000 med 278.10969 min 270.10382
+DONE
+
+real	7m7.416s
+user	7m1.950s
+sys	0m2.143s
+vs rc=0

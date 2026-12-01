@@ -1,0 +1,11 @@
++
+<
+>
+form-count
+form-list?
+form-nth
+form-vector?
+vs.analyzer/par-light-kids?
+vs.macros/add-binding-locals
+vs.macros/cond-core
+vs.macros/defn-core

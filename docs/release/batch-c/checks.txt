@@ -1,0 +1,41 @@
+=== /workspace/bazel-vs-impl/lanes/release-2-dx/tools/check-build-gen-fresh.wasm /workspace/bazel-vs-impl/lanes/w7-int/vs @ e519eaa28d 14:16:15 ET
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/gen.manifest
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/keys.edn
+exit 1
+=== /workspace/bazel-vs-impl/lanes/release-2-dx/tools/check-caps-drift.wasm /workspace/bazel-vs-impl/lanes/w7-int/vs @ e519eaa28d 14:16:33 ET
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/w7-int/vs: 379 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (8 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== /workspace/bazel-vs-impl/lanes/release-2-dx/tools/check-caps-drift.wasm --root /workspace/bazel-vs-impl/lanes/w7-int/vs/test-fixtures/build/mini @ e519eaa28d 14:16:35 ET
+check-caps-drift: GREEN /workspace/bazel-vs-impl/lanes/w7-int/vs/test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file
+exit 0
+=== /workspace/bazel-vs-impl/lanes/release-2-dx/tools/check-build-lock.wasm /workspace/bazel-vs-impl/lanes/w7-int/vs @ e519eaa28d 14:16:36 ET
+check-build-lock: PASS . (0 targets with :caps, 0 legs)
+check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/w7-int/vs: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+exit 0
+=== /workspace/bazel-vs-impl/lanes/release-2-dx/tools/check-build-lock.wasm /workspace/bazel-vs-impl/lanes/w7-int/vs/test-fixtures/build/mini @ e519eaa28d 14:16:37 ET
+check-build-lock: PASS . (8 targets with :caps, 8 legs)
+check-build-lock: GREEN /workspace/bazel-vs-impl/lanes/w7-int/vs/test-fixtures/build/mini: 1 lockfiles verify · 0 EXPECT-RED fixture dirs skipped
+exit 0
+=== /workspace/bazel-vs-impl/lanes/release-2-dx/tools/build-proof.wasm --tree /workspace/bazel-vs-impl/lanes/w7-int/vs @ e519eaa28d 14:16:38 ET
+usage: build-proof <module.wasm> · build-proof --imports <module.wasm> · build-proof --tree <root> <out.edn> · build-proof --package <root>
+exit 2
+=== /workspace/bazel-vs-impl/lanes/release-2-dx/tools/records.wasm check records @ e519eaa28d 14:16:39 ET
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18747 · stale 0 · doubled 0 · layout value 13132 collection 2077 none 1884 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 15016 (shown equivalent per file: 564b3c62b9507ea3 772121dabcafbc4d c440d10e96da6543 f7a16406d0478f27)
+exit 0
+=== build-starlark.wasm /workspace/bazel-vs-impl/lanes/w7-int/vs @ e519eaa28d 14:18:34 ET
+build-starlark: 55 files -> /workspace/bazel-vs-impl/lanes/w7-int/vs · tree stamp 5e3bf799a7cf1922920962fc18f4bea709f86140e7aada03bfdbda350226d879
+exit 0
+=== check-build-gen-fresh /workspace/bazel-vs-impl/lanes/w7-int/vs (run 1) @ 2c577f6d13 14:19:10 ET
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
+=== check-build-gen-fresh /workspace/bazel-vs-impl/lanes/w7-int/vs (run 2) @ 2c577f6d13 14:19:24 ET
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+exit 0
+=== build-proof --tree @ e519eaa28d 14:18:45 ET
+build-proof: 383 artifacts · 3961 imports · 0 unknown · 23 refused -> /workspace/bazel-vs-impl/lanes/release-2-dx/logs/census-e519eaa28d.edn
+exit 0

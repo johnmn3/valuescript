@@ -4,7 +4,6 @@
    is mapped, not narrowed; the :lpy grant is the 5-name budget, enforced at
    instantiation. Never weakens the Layer-1 tagger or the existing lpy proof
    tests. New namespace: no records."
-  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.lpy-grant :as g]
             [vs.toolchain.build-proof :as proof]

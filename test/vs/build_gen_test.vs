@@ -79,6 +79,18 @@
                    nil
                    (catch Exception e e))]
       (is (some? err))
+      (is (= :build-gen/unknown-override (:type (ex-data err))))))
+  (testing "a declared sister-leg target (non-VS :rule) is not an override: no error, no extra ns target"
+    (let [merged (gen/merge-overrides targets [{:label "//:miniprobe" :rule :glojure_program}
+                                               {:label "//:mini_paths" :rule :basilisp_library}])]
+      (is (= targets merged))
+      (is (gen/leg-target? {:label "//:miniprobe" :rule :glojure_program}))
+      (is (not (gen/leg-target? {:label "//:x" :rule :vs_library})))
+      (is (not (gen/leg-target? {:label "//:x" :unit :lib})))))
+  (testing "an unseen label under a VS rule is still an error"
+    (let [err (try (gen/merge-overrides targets [{:label "//src/mini:mini.ghost" :rule :vs_library}])
+                   nil
+                   (catch Exception e e))]
       (is (= :build-gen/unknown-override (:type (ex-data err)))))))
 
 (deftest regeneration-byte-stable

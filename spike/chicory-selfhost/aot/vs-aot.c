@@ -9,6 +9,8 @@
  *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host, --term, --plain,
  *                                       --names <file>) go to vs-load
  *   vs-aot --build <module.wasm>        build (or find) the module's native object; print its path
+ *   vs-aot --objects <module.wasm>      build (or find) the module's native object; print its objects, one a line in link
+ *                                       order (named builds), for a linked program (vs-load.c -DVS_LOAD_LINKED)
  *   vs-aot --built <module.wasm>        the module's native object when it is built already: its path, exit 0; else
  *                                       exit 1, nothing built (the run engine's warm test, vs.main.build/program-argv)
  *   vs-aot --ir <module.wasm>           translate (or find) the module for the interpreter (ModI's IR, cached by
@@ -17,6 +19,8 @@
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
  *                                       directory's name, one a line (a host building into the same cache reads it)
  *   vs-aot --toolchain-id               print the toolchain id
+ *   <I>/bin/<app> [args...]             THE INSTALLED APP (Release R5): this executable under another name runs
+ *                                       <I>/app/<app>.wasm, sources <I>/toolchain/aot, cache <I>/cache (main)
  *
  * The cache law (PROVIDER-SPEC P2): a module's artifacts live under <cache>/<key>,
  * key = sha256("toolchain:<id>\nmodule:<sha256 of the module>\n"); the toolchain id hashes every input of the C a
@@ -36,7 +40,12 @@
  *                                          compiler; its classes compiled once per source into the toolchain dir, the
  *                                          jar fetched once and checked against its pin), into <key>.tmp.<pid>, under
  *                                          the lock <key>.lock, published by one rename; a failure is kept at
- *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1
+ *                                          <key>.failed with its log and not retried unless VS_AOT_RETRY=1 — but a
+ *                                          step the kernel KILLED is run again once (R4, 677ca941e1 / fdc0270c51); killed
+ *                                          twice, the signal is named, its log kept at <key>.killed (not .failed;
+ *                                          dbec3aeba7), and the next launch builds again. Batch C merge, 2026-11-30:
+ *                                          the two kill paths combined, both tests kept (test/run.c killed,
+ *                                          test/aot-retry.c)
  * Paths: the spike's aot directory is compiled in (-DVS_AOT_DIR, aot/build sets it; VS_AOT_DIR overrides), the
  * emitter's source beside it. cache: $VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else $HOME/.cache/vs/aot.
  * Env: CC (default cc), VS_AOT_JOBS, VS_AOT_ENDIVE_JAR (a local copy of the pinned jar), JAVA, JAVAC (default java,
@@ -50,6 +59,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <signal.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -234,11 +244,16 @@ static pid_t spawn(char *const argv[], const char *log, int without_java_opts) {
   if (env != environ) free(env);
   return rc == 0 ? pid : -1;
 }
+/* the signal that ended the last child wait_ok reaped (0: it exited) — a step killed by a signal (the kernel's OOM
+ * killer's SIGKILL on a memory-starved machine, a SIGTERM) is not the module's fault and not deterministic */
+static int last_signal;
 static int wait_ok(pid_t pid) {
   int st;
+  last_signal = 0;
   if (pid < 0) return 0;
   while (waitpid(pid, &st, 0) < 0)
     if (errno != EINTR) return 0;
+  if (WIFSIGNALED(st)) last_signal = WTERMSIG(st);
   return WIFEXITED(st) && WEXITSTATUS(st) == 0;
 }
 static int run(char *const argv[], const char *log, int without_java_opts) {
@@ -249,6 +264,20 @@ static void logf_(const char *log, const char *fmt, const char *a, double ms) {
   if (!f) return;
   fprintf(f, fmt, a, ms);
   fclose(f);
+}
+/* run, without the java options, once more when the kernel killed it (the OOM killer's SIGKILL under memory pressure);
+ * *killed is set when the last try died by a signal: no fault of the module, so its build is not kept as failed */
+static int run_kill_retry(char *const argv[], const char *log, int *killed) {
+  for (int t = 0;; t++) {
+    int st;
+    pid_t pid = spawn(argv, log, 1);
+    if (pid < 0) return 0;
+    while (waitpid(pid, &st, 0) < 0)
+      if (errno != EINTR) return 0;
+    if (!WIFSIGNALED(st)) return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+    if (t == 1) { *killed = last_signal = WTERMSIG(st); return 0; } /* the signal, for the .killed message (Batch C merge) */
+    logf_(log, "vs-aot: %s was killed by a signal; running it again%.0f\n", argv[0], 0);
+  }
 }
 
 /* ---- the toolchain id: every input of a module's C except the module ---- */
@@ -381,6 +410,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
        clstmp[4500], lock[4300], tmp[4300], cdir[4400], log[4400], modc[4500], hdr[4400], hdrcp[4500], build[4500],
        failed[4300], failedlog[4400], wasmhex[65];
   double t0 = now_ms(), t;
+  int killed = 0;   /* a step ended by a signal: the failure is not kept as <key>.failed */
   snprintf(tc, sizeof tc, "%s/.toolchain", cache);
   snprintf(lib, sizeof lib, "%s/lib", tc);
   mkdirs(lib);
@@ -418,7 +448,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       mkdirs(clstmp);
       char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
                       "-d", clstmp, modc, enc, 0};
-      if (!run(argv, log, 1)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
+      if (!run_kill_retry(argv, log, &killed)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
       else {
         if (!exists(cls)) rename(clstmp, cls);
         rm_rf(clstmp);
@@ -435,7 +465,15 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     t = now_ms();
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
-    if (!run(argv, log, 1) || !exists(out)) { ok = 0; logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0); }
+    if (!run_kill_retry(argv, log, &killed) || !exists(out)) {
+      ok = 0;
+      if (killed) {
+        char why[200];
+        snprintf(why, sizeof why, "%d (%s%s)", killed, strsignal(killed),
+                 killed == SIGKILL ? ": out of memory? the kernel's OOM killer sends it" : "");
+        logf_(log, "vs-aot: emit-c was killed by signal %s%.0f\n", why, 0);
+      } else logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0);
+    }
     else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
   }
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
@@ -464,6 +502,19 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     unlock(lock);
     if (ok) { fprintf(stderr, "vs-aot: emitted the universal C in %.0f ms\n", now_ms() - t0); return; }
     die(72, "build: publish", keydir);
+  }
+  if (killed) {
+    /* killed, not refused: the log is kept at <key>.killed (the next launch builds again, no VS_AOT_RETRY needed) */
+    snprintf(failed, sizeof failed, "%s.killed", keydir);
+    rm_rf(failed);
+    mkdirs(failed);
+    snprintf(failedlog, sizeof failedlog, "%s/build.log", failed);
+    copy_file(log, failedlog);
+    rm_rf(tmp);
+    unlock(lock);
+    fprintf(stderr, "vs-aot: build killed by signal %d (%s) after %.0f ms, not kept as failed; log %s\n", killed,
+            strsignal(killed), now_ms() - t0, failedlog);
+    exit(72);
   }
   rm_rf(failed);
   mkdirs(failed);
@@ -652,13 +703,34 @@ static int obj_key(const char *src, const char *hhex, const char *rhex, char out
   return 1;
 }
 
-/* objcache (a named build): each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8> */
-static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache) {
+/* how many compiles the kernel killed so far, by the log: cc's driver reports a killed cc1 (the OOM killer's
+ * SIGKILL) as "Killed signal terminated program" and exits 1, so the exit status alone cannot tell it from an error */
+static int log_kills(const char *log) {
+  static const char pat[] = "Killed signal terminated program";
+  FILE *f = fopen(log, "rb");
+  int n = 0, c;
+  size_t m = 0;
+  if (!f) return 0;
+  while ((c = getc(f)) != EOF) {
+    if (c == pat[m]) { if (++m == sizeof pat - 1) { n++; m = 0; } }
+    else m = c == pat[0];
+  }
+  fclose(f);
+  return n;
+}
+
+/* objcache: each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8>. A named build's
+ * files are self-contained, so a file's object is keyed by vsmod.h, the recipe and its text. An unnamed build's files
+ * all include the module's own module.h, so its hash joins the key (`shared`): MEASURED before (2026-11-28, CP33e's
+ * session image valuescript-dev.wasm, 211 MB of C in 11 files, ~6 min of cc on this 4-core box) the unnamed build
+ * compiled into its scratch directory alone, so a build stopped part way kept nothing and every later one began again. */
+static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
   char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
   char **srcs, **objs, **fin;
-  int n, jobs, bad = -1, next = 0, running = 0, hits = 0;
+  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0;
   double t0 = now_ms(), t1;
   pid_t *pid;
+  char *retried; /* 1: killed, to compile again alone; 2: compiled again */
   srcs = list_c(cdir, &n);
   if (n == 0) die(73, "compile: no C files in", cdir);
   mkdirs(hostdir);
@@ -669,11 +741,19 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   objs = calloc(n, sizeof *objs);
   fin = calloc(n, sizeof *fin);
   pid = calloc(n, sizeof *pid);
-  if (!objs || !fin || !pid) die(71, "memory", "out of memory");
+  retried = calloc(n, 1);
+  if (!objs || !fin || !pid || !retried) die(71, "memory", "out of memory");
   if (objcache) {
     char h[4500];
     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
     if (!sha_file(h, hhex)) die(73, "compile: the ABI header", h);
+    if (shared) { /* an unnamed build: its files' module.h joins the key */
+      char mh[4500], mhex[65], both[200];
+      snprintf(mh, sizeof mh, "%s/module.h", cdir);
+      if (!sha_file(mh, mhex)) die(73, "compile: the module header", mh);
+      snprintf(both, sizeof both, "vsmod.h:%s\nmodule.h:%s\n", hhex, mhex);
+      sha_str(both, hhex);
+    }
     recipe_hash(rhex);
     mkdirs(objcache);
   }
@@ -697,7 +777,21 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
   for (;;) {
-    while (bad < 0 && next < n && running < jobs) {
+    if (again > 0 && running == 0 && bad < 0) { /* a compile the kernel killed: alone, once */
+      char src[4600], inc[4500];
+      int k = 0;
+      while (retried[k] != 1) k++;
+      retried[k] = 2;
+      again--;
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[k]);
+      snprintf(inc, sizeof inc, "-I%s", cdir);
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], 0};
+      fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
+      pid[k] = spawn(argv, log, 0);
+      if (pid[k] < 0) { bad = k; break; }
+      running++;
+    }
+    while (bad < 0 && again == 0 && next < n && running < jobs) {
       char src[4600], inc[4500];
       size_t len = strlen(srcs[next]) - 2;
       size_t m = (fin[next] ? strlen(fin[next]) : strlen(tmpdir) + len) + 32;
@@ -722,7 +816,10 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (pid[k] == p) {
         pid[k] = 0;
         running--;
-        if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
+        int killed = WIFSIGNALED(st);
+        if (!killed && !(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { killed = log_kills(log) > kills; kills += killed; } /* each kill line credits one failure */
+        if (killed && !retried[k] && bad < 0) { retried[k] = 1; again++; jobs = jobs > 2 ? jobs / 2 : 1; }
+        else if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
         else if (fin[k]) { /* publish into the object cache, then link from it */
           if (rename(objs[k], fin[k]) != 0 && !exists(fin[k]) && bad < 0) bad = k;
           free(objs[k]);
@@ -756,7 +853,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
   rmdir(tmpdir);
-  free(srcs); free(objs); free(fin); free(pid);
+  free(srcs); free(objs); free(fin); free(pid); free(retried);
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);
 }
 
@@ -865,7 +962,7 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
     char cdir[4300];
     snprintf(cdir, sizeof cdir, "%s/c", keydir);
     snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
-    compile_native(cdir, hostdir, obj, named ? objcache : 0);
+    compile_native(cdir, hostdir, obj, objcache, !named);
   }
   return 1;
 }
@@ -874,8 +971,40 @@ int main(int argc, char **argv) {
   char selfdir[4096], loader[4200], obj[4600], tid[65];
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
+  /* THE INSTALLED APP (Release R5, docs/release/INSTALLERS.md). Provenance: John, 2026-11-30 12:48 PM ET — "That small
+   * native launcher already exists. It's the 'universal C launcher' that has been built for this purpose." This
+   * executable, copied into an installer as <I>/bin/<app> (any name but vs-aot), runs <I>/app/<app>.wasm with the
+   * arguments given; its sources (the toolchain id's inputs) are <I>/toolchain/aot and its cache <I>/cache unless
+   * VS_AOT_DIR / VS_AOT_CACHE name others. The installer ships the module's universal C (<I>/cache/<key>/c, tier 2),
+   * so the first run compiles it with this host's cc and every later run execs the cached object (tier 1); vs-load
+   * is found beside this executable, as always. A name with no <I>/app/<name>.wasm is vs-aot as before. */
+  {
+    const char *b = strrchr(argv[0], '/');
+    char root[4096], app[4400], dir[4400];
+    char *sl;
+    b = b ? b + 1 : argv[0];
+    snprintf(root, sizeof root, "%s", selfdir);
+    if (strcmp(b, "vs-aot") && (sl = strrchr(root, '/')) != 0) {
+      *sl = 0;
+      snprintf(app, sizeof app, "%s/app/%s.wasm", root, b);
+      if (exists(app)) {
+        char **nargv = malloc((size_t) (argc + 2) * sizeof *nargv);
+        if (!nargv) die(71, "memory", "out of memory");
+        snprintf(dir, sizeof dir, "%s/toolchain/aot", root);
+        if (!getenv("VS_AOT_DIR")) setenv("VS_AOT_DIR", dir, 1);
+        snprintf(dir, sizeof dir, "%s/cache", root);
+        if (!getenv("VS_AOT_CACHE")) setenv("VS_AOT_CACHE", dir, 1);
+        nargv[0] = argv[0];
+        nargv[1] = strdup(app);
+        for (int i = 1; i < argc; i++) nargv[i + 1] = argv[i];
+        nargv[argc + 1] = 0;
+        argc++;
+        argv = nargv;
+      }
+    }
+  }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
   }
@@ -913,6 +1042,34 @@ int main(int argc, char **argv) {
     if (argc != 3) die(64, "usage", "vs-aot --build <module.wasm>");
     native_object(argv[2], obj, sizeof obj, 1);
     printf("%s\n", obj);
+    return 0;
+  }
+  if (!strcmp(argv[1], "--objects")) { /* the module's native objects, one path a line in link order (named builds:
+                                         the object cache keeps each file's object) — what a linked program links,
+                                         vs-load.c -DVS_LOAD_LINKED (docs/release/DISTRIBUTION.md) */
+    char keydir[4600], cdir[4700], cache[4096], objcache[4300], hhex[65], rhex[65], h[4800], *sl;
+    char **srcs;
+    int n;
+    if (argc != 3) die(64, "usage", "vs-aot --objects <module.wasm>");
+    native_object(argv[2], obj, sizeof obj, 1);
+    snprintf(keydir, sizeof keydir, "%s", obj);
+    if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key>/<host>.<recipe8> */
+    if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;   /* <key> */
+    snprintf(cdir, sizeof cdir, "%s/c", keydir);
+    snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+    if (!sha_file(h, hhex)) die(73, "objects: the module's C is absent (fetched from a store, or emitted unnamed)", cdir);
+    recipe_hash(rhex);
+    cache_dir(cache, sizeof cache);
+    snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    srcs = list_c(cdir, &n);
+    for (int i = 0; i < n; i++) {
+      char src[4800], key[65], o[4400];
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+      if (!obj_key(src, hhex, rhex, key)) die(73, "objects: read", src);
+      snprintf(o, sizeof o, "%s/%s.o", objcache, key);
+      if (!exists(o)) die(73, "objects: not in the object cache (an unnamed build keeps none)", o);
+      printf("%s\n", o);
+    }
     return 0;
   }
   if (!strcmp(argv[1], "--built")) { /* the native object when it is built already (exit 0, its path printed), else

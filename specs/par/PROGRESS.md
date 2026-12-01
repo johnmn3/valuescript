@@ -133,6 +133,7 @@ program's MAIN line.
 - Under VS_F6=0 the caller's split-lines (7 s at m5) is sequential, so whole-run ns/row at m5 4w is about
   (469 + 7393 + 10300) ms / 5M ≈ 3,630 ns/row (phases), against seq's ≈ 6,820. The next lever for this shape is
   the caller split, which F6's A' already avoids. PAR composes with A' only where A' does not take the site.
+
 ## On the integration tip's shipped pair — this box (2026-11-24)
 
 Provenance: worktree of grok/par-fused-reduce-z on claude/zealous-lamport-t99phl @ 6d7de39c9f;
@@ -151,6 +152,7 @@ under the TIP's F1/F2 walks needs a scoped mint of this branch's analyzer — th
 item 1 measurement, not a shipped-pair question.
 
 Correctness on the tip's pair (both switch arms, 1 and 4 workers):
+
 - par_collatz (n=200,000) answers the babashka reference exactly (best [156159 382],
   odd-total 12084762, capped 1000162, long-ones 324 (26623 34239 35497 35655 37503) 199449).
 - par_lines (NK1 v500k) is arm-identical (checksum 401982383, longest-name 26, neg-count 43487);
@@ -164,3 +166,150 @@ So on the shipped pair a VS_PAR-independent path (not A' — these are not parti
 parallelises plain reduce sites, and the line-sum shape stays sequential. The VS_F6=0 matrix
 arms are queued to name that path.
 
+## The +4 path named (2026-11-24, this box)
+
+The queued arms ran (matrix, VS_F6=0, both VS_PAR arms, 4 workers): every site spawns +0 —
+A, C and D lose their +4 the moment F6 is off, and B stays +0. Answers are identical in every
+arm. So the VS_PAR-independent path that parallelises plain reduce sites on the shipped pair
+is F6 itself (its fold-engine routes over prog-h-fold-site claim the sites before any other
+walk; B's defn step, whose body is a reduce, fails F6's purity gate as it would PAR's).
+matrix-par-nof6 and matrix-off compile byte-identical — the shipped pair's analyzer has no
+par-emit for VS_PAR to switch — while VS_F6=0 changes the wasm against the F6-on build, so
+the switch forwarding itself is proven live. Item 2 is closed on both shapes: vanilla's site
+is F6 arm A' (AB seat, above); plain reduce sites are F6's engine routes (this section).
+What remains open is only whether the ported par-emit fires under the tip's F1/F2 walks on a
+builder that carries it — the scoped-mint measurement.
+
+## The scoped mint is blocked by a kernel-export inconsistency in the tip tree (2026-11-24, J)
+
+Provenance: J clone of this branch @ be1e56c84d (tree at ~/vs on j.slaa.us), wasmtime 45.0.1,
+wabt 1.0.39 (the atom.broker node_modules copy), python 3.13.3. The scoped analyzer mint ran
+clean (mint-records rc=0; records check stale 0, doubled 0 over the minted copy) and linkstream
+over the minted records ran rc=0. byform-link then failed in its template bake:
+bake-cut assembled the kernel modules from the kernel-port records, and bake/assemble threw
+RUN-TRIP form 351, "bake: kernel.hm_cur_init not a kernel export".
+
+Discriminators, all firsthand: the kernel-port records (3,617) are the tip's committed ones —
+the mint touched only vs.analyzer records. The shipped kernel.wasm (sha ad3b0e7f423d5238, the
+same file on this box and J) does not export hm_cur_init either. The export's source exists:
+src/vs/kernel/wasm/hamt.vs:3051 defines (wasm/defn hm_cur_init [root cur] ...) (lane D3,
+2026-11-23), and a record records/vs.kernel.wasm.program-runtime/pg_hm_cur_init exists. So
+the tip's committed kernel state does not assemble to the kernel its own bake requires. This
+is kernel-port territory (out of this lane's scope, and kernel ports are not fast-loop work);
+it blocks any scoped pair build on this tree, for any lane minting here, until the kernel
+records/assembly are reconciled. The control reading: over unminted records, linkstream
+refuses earlier and for the expected reason — 2 stale records, vs.analyzer/f1-call-purity and
+vs.analyzer/f1-walk, exactly the two forms the port rewrote (plus doubled f1-walk-top) — which
+confirms the mint was the right and sufficient analyzer step.
+
+Item 1's remaining questions (does par-site? accept vanilla's site under the tip's walks;
+fold-chunk's verdict with and without the widening) are therefore being taken at the site
+analysis itself, in a fast-loop session with the port's delta forms loaded over the tip's
+image — verdict-level evidence, no pair required.
+
+## PAR-HOFDATA gated PAR-locally — the redesign (2026-11-24)
+
+The perf-eval verdict (specs/perf-eval/EVAL.md, origin/perf-eval): with every lane switch
+off, HOFDATA alone took vanilla's fold from the base builder's 34 ms to 1,541 ms at v500k
+(m5 225-395 ms -> 17,949 ms); F1 judged fold-chunk pure, fused it, its emitted form grew
+3,129 B -> 255,831 B, arm A' no longer took the site, and vanilla's compile went 20 s ->
+192 s. The widening lived in f1-call-purity, the purity inference every consumer shares —
+F1's fusion gates, F6's gates, the transient-local fold — so a judging rule written for
+PAR's site analysis silently rewired the default path. Attribution there was by elimination
+(HOFDATA has no switch); the mechanism is confirmed in the source here: f1-hof-kids-purity
+is called from exactly one place, f1-call-purity's pure-core-hof branch.
+
+The fix (this commit, src/vs/analyzer.vs): the widened judging is gated behind a par-wide
+atom that only par-site? holds, set around its step loop with the same save/restore pattern
+par-inner already uses. With the flag down, f1-call-purity's branch is the pre-HOFDATA call
+verbatim — (f1-kids-purity f 1 locals ns <the tip's own hof? expression>) — so every
+non-PAR verdict is the tip's own BY CONSTRUCTION, not by re-measurement: fold-chunk is
+exactly as pure as the tip judges it, F1 does not fuse it, A' keeps vanilla's site. With
+the flag up (only while PAR judges a candidate site's steps), the widened data-position
+judging applies, so PAR keeps the reach HOFDATA was written for (a defn step folding over
+its own parameter — the line-sum shape). f1-step-pure?'s other callers (F1's gates, F6's)
+never hold the flag and are unaffected.
+
+Verification state, honestly: the edited file parses to 1,164 top-level forms (baseline
+1,163 + the par-wide def) and the three edited forms read back as intended. Pair-level
+verification is owed at stream 1's landing, because this tree currently cannot build a
+pair at all (the kernel-export inconsistency above) — the numbers to answer for are the
+eval's: default-path vanilla fold and compile wall with the fix must read at the base
+builder's rows (34 ms / 20 s class), and PAR's rows under VS_F6=0 must hold where they
+fired before. The alternative the eval lane is carrying, pair 2 (HOFDATA reverted whole),
+trades the line-sum reach away entirely; this gating keeps it, at the price of one atom
+read per purity call.
+
+The session route was attempted for verdict-level evidence and stopped: the dev session's
+exec protocol does not surface eval'd forms' results or prints in a readable row (V/T/P/D
+records only), (in-ns ...) enters a fresh empty namespace rather than the image's populated
+one, and reader-host names the analyzer declares (make-list) do not resolve in eval'd
+forms. Three probe drivers' worth of rows are on J (~/par-probe*.log) if stream 1 wants
+the archaeology. Item 4 (scaling pricing) rests on the measurements already banked: the
+AB seat's one-builder A/B (m5 4w/1w 2.55x over 20 units; v500k's 1.80x is its 2-unit
+bound) and the eval's hot-load rows (inconclusive at load1 30-35). No further pricing is
+possible from this lane until a pair can be built on this tree.
+
+## Museum claim (2026-11-24, measurement policy t90u)
+
+The bar is the shape museum (bench/museum, catalog specs/museum/README.md): on one builder, with this lane's switch on
+and off (`bench/museum/run.sh <tree> --sets lanes --workers "1 4"`), the claimed categories' allocation counts fall, no
+other category's count rises, and every probe's hash matches refs.tsv. Times are information only (with load1).
+Vanilla is brc_plain, one exhibit; the 113 / 30 ns/row targets are retired.
+
+Claimed (from the catalog's "should be optimized by" column): **c01** group-by fold (PAR split + merge), **c07**
+injest parfusables (PAR across workers for the stateless part), **c08** folds (PAR merge-with), **c13** Rosetta numeric
+(mandelbrot only). Switch: VS_PAR. PAR's first-class effect is at 4 workers; at 1 worker its counts must not rise.
+
+Next gap claim: **c20 lazy-chain fusion**. Analysis: deforestation over infinite sources (iterate / range / cycle as
+generators, take as a counter), so F1 sees a finite fused loop and PAR can split it by index; c20's iterate_chain is
+the first probe.
+
+## Integration-tip verification on shipped pair (2026-11-29, box)
+
+Provenance: branch `grok/par-fused-reduce-z` merged with `origin/claude/zealous-lamport-t99phl` (`1d444569dd`); shipped builder (`records.py check`: `definitions 18634 · stale 0 · doubled 0 · untagged 0 · unpriced 0`).
+
+1. **Probes (`par_collatz`, `par_lines`, `diag_lines`):**
+   - `par_collatz.vs` (`n=200000`): answers exact across all arms; `VS_PAR=1 1w fold-ms 29,347 -> 4w 13,927` (2.10x speedup), `VS_PAR=0 1w 45,436 / 4w 108,221`.
+   - `par_lines.vs` (`v500k`): identical output across all arms (`lines 500000 checksum 33368234 longest-name 26 neg-count 43595`).
+   - `diag_lines.vs` (`4w`): `VS_PAR=1` spawns `stats2 [16 0]` (`sum-ms 54,738`); `VS_PAR=0` spawns `stats2 [0 0]` (`sum-ms 69,014`).
+2. **16-chunk scaling on `specs/fold-fix/probes/vanilla_stream.vs` (`m5`, chunk `312500`, `VS_ROW` unset, `cfast` `1574a5dda1af652f...`):**
+   - `VS_F6=0, VS_PAR=1`: `1w fold-ms 53,196 (load1 23.80)` -> `4w fold-ms 19,187 (load1 16.96)` (**2.77x** speedup), both match `cfast`.
+   - `VS_F6=0, VS_PAR=0`: `1w fold-ms 52,237 (load1 14.28)` -> `4w fold-ms 55,148 (load1 13.53)` (**0.95x**, sequential), both match `cfast`.
+   - `VS_F6` unset (default F6 arm A'): `VS_PAR=1 4w fold-ms 13,568 (load1 12.37)`, `VS_PAR=0 4w fold-ms 13,886 (load1 10.42)`, both match `cfast`.
+3. **`v500k` (`250000` chunk, `cfast` `5876a4408aec023a...`):**
+   - `VS_F6=0, VS_PAR=1`: `1w fold-ms 3,930 (load1 8.21)` -> `4w fold-ms 2,331 (load1 7.99)` (**1.69x** over 2 chunks).
+   - `VS_F6=0, VS_PAR=0`: `1w fold-ms 3,696 (load1 7.99)` -> `4w fold-ms 3,881 (load1 7.53)`.
+   - `VS_F6` unset: `VS_PAR=1 4w fold-ms 2,510 (load1 7.33)`, `VS_PAR=0 4w fold-ms 2,405 (load1 7.30)`.
+4. **Compile wall (`VS_COMPILE_CACHE=0`, `vanilla_stream.vs`):** `VS_PAR=1` 12559 ms vs `VS_PAR=0` 9552 ms.
+
+## Calm-gated and noted-load verification (2026-11-30, box)
+
+Provenance: `grok/par-fused-reduce-z` @ `acc87a7155`; builder = this tree's `src/vs/kernel/wasm/valuescript.wasm` (`f7a16406d0478f27…`). `VALUESCRIPT_PATH` unset. `VS_ENGINE=wasmtime`. `VS_ROW` unset. Hashes are SHA-256 of the `{…}` map line plus the `stations=N` line (no MAIN). cfast on this box's files: v500k `5876a4408aec023a…`, m5 `1574a5dda1af652f…`. Every vanilla row below is IDENTICAL to cfast.
+
+Calm gate used for the short rows was load1 ≤ 4.50 at start, relative to this box's idle band of 3.3–3.8. After 01:19 ET a teavm G01 session 3 held the box at load1 9–17, so the remaining m5 16-chunk rows, default-F6 confirmations, and probes were taken with load noted rather than skipped.
+
+1. **Honest PAR A/B (`vanilla_stream.vs`, `VS_F6=0`, chunk 250000 / 312500):**
+
+   | file  | PAR | w | fold-ms | wall-ms | ns/row | load1 start→end | gate | hash16           |
+   | ----- | --- | - | ------- | ------- | ------ | --------------- | ---- | ---------------- |
+   | v500k | 0   | 1 | 3520    | 3652    | 7304   | 4.38→4.35       | CALM | 5876a4408aec023a |
+   | v500k | 0   | 4 | 3593    | 3688    | 7376   | 4.35→4.80       | CALM | 5876a4408aec023a |
+   | v500k | 1   | 1 | 3594    | 3716    | 7432   | 4.14→4.05       | CALM | 5876a4408aec023a |
+   | v500k | 1   | 4 | 2392    | 2491    | 4982   | 4.05→4.05       | CALM | 5876a4408aec023a |
+   | m5    | 0   | 1 | 38908   | 39078   | 7816   | 4.05→4.82       | CALM | 1574a5dda1af652f |
+   | m5    | 0   | 4 | 51491   | 51959   | 10392  | 13.46→12.34     | noted | 1574a5dda1af652f |
+   | m5    | 1   | 1 | 37617   | 37953   | 7591   | 12.34→9.75      | noted | 1574a5dda1af652f |
+   | m5    | 1   | 4 | 20559   | 20746   | 4149   | 9.75→12.17      | noted | 1574a5dda1af652f |
+
+   v500k (2 units) PAR 1w→4w **1.50x** under the calm gate. m5 16-chunk PAR 1w→4w **1.83x** (37617/20559) with load1 9.75–12.17. VS_PAR=0 4w is sequential (calm v500k 3593 vs 3520; noted m5 51491 is slower than the calm 1w 38908, load 13.46).
+
+2. **Default F6 confirmatory 4w** (F6 DIRECT arm A' is already parallel; PAR is not the firing path). Noted load 11.99–12.56. v500k: PAR=0 fold-ms 2260 / PAR=1 2171. m5: PAR=0 14448 / PAR=1 19237 (PAR=1 slower at this load; not a PAR claim).
+
+3. **Probes** (noted load 11–17; answers exact on every arm):
+   - `par_collatz.vs` (n=200000): `best [156159 382]`, `odd-total 12084762`, `capped 1000162`, `long-ones 324 (26623 34239 35497 35655 37503) 199449`. VS_PAR=0: 1w 27720 / 4w 29351 (no speedup). VS_PAR=1: 1w 34003 / 4w 19058 (**1.78x**).
+   - `par_lines.vs` (this box's v500k.txt): `lines 500000 checksum 33368234 longest-name 26 neg-count 43595` on all four arms (independent check agrees; committed `ref-lines-v500k.txt` is from a different file). Timings at load1 12–17 are noisy and are not a scaling claim: VS_PAR=0 1w 65076 / 4w 43138; VS_PAR=1 1w 67083 / 4w 53459.
+
+4. **Compile wall** (`VS_COMPILE_CACHE=0`, load1 ~5–6): vanilla_stream VS_PAR=0 / VS_F6=0 32320 ms, VS_PAR=1 / VS_F6=0 36157 ms; default-F6 33676 / 39107; par_collatz 39719 / 50848; par_lines 33792 / 40246.
+
+5. **Tests:** `test/vs/fold_par_test.vs` on this tree's builder (`VS_ENGINE=wasmtime`, `VALUESCRIPT_PATH` unset): `VS_PAR=1` 78 passed, 0 failed (`VS-TEST: files=1 pass=1 fail=0 walled=0`, load1 14.01); `VS_PAR=0` 78 passed, 0 failed (load1 12.96).

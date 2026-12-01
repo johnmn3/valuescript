@@ -30,6 +30,7 @@ vs.analyzer/mx-expand
 vs.analyzer/mx-fold-macroexpand
 vs.analyzer/mx-macro-for-head
 vs.analyzer/rt-loc-macro
+vs.analyzer/sbv-reduce-form
 vs.analyzer/special-form-name?
 vs.analyzer/special-head-replaced?
 vs.analyzer/sq-nested?

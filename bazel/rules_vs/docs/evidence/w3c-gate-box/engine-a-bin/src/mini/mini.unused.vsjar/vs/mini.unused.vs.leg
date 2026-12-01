@@ -1,0 +1,1 @@
+{:label "//src/mini:mini.unused" :ns mini.unused :records [] :srcs [["src/mini/unused.vs" "0f77cf4333f5f6cb27b4b804c69bafae03b8be3b70929cb67ade84c8e078236e"]] :unit :ns :unit-digest "586840079bab0e8ece649a682c4430d334b5189112d1ec8fd51a083ae85cddfd" :vs/leg-artifact :stub}

@@ -1,0 +1,15 @@
+=== build-gen.wasm /workspace/bazel-vs-impl/lanes/w6-caps/w4set (23:09:34)
+build-gen: 538 targets -> /workspace/bazel-vs-impl/lanes/w6-caps/w4set/build/targets.edn
+exit 0
+=== build-starlark.wasm /workspace/bazel-vs-impl/lanes/w6-caps/w4set (23:09:40)
+build-starlark: 55 files -> /workspace/bazel-vs-impl/lanes/w6-caps/w4set · tree stamp 77e38cb5e26aa0901aa144c5b0593742e56513438ff28461f03654b4799a6505
+exit 0
+=== build-proof.wasm --tree /workspace/bazel-vs-impl/lanes/w6-caps/w4set (23:09:48)
+usage: build-proof <module.wasm> · build-proof --imports <module.wasm> · build-proof --tree <root> <out.edn> · build-proof --package <root>
+exit 2
+=== build-proof.wasm --tree /workspace/bazel-vs-impl/lanes/w6-caps/w4set /workspace/bazel-vs-impl/lanes/w6-caps/w4set/build/proof.edn (23:09:55)
+build-proof: 377 artifacts · 3906 imports · 0 unknown · 23 refused -> /workspace/bazel-vs-impl/lanes/w6-caps/w4set/build/proof.edn
+exit 0
+=== build-proof.wasm --package /workspace/bazel-vs-impl/lanes/w6-caps/w4set/test-fixtures/build/mini (23:10:08)
+build-proof: FAIL cannot read module out/w4c/jank_src_hello.wasm of //:jank_src_hello leg :jank
+exit 1
