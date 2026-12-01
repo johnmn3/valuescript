@@ -305,7 +305,7 @@ static int32_t w_clock_time_get(vs_inst *I, int32_t id, int64_t precision, int32
 
 /* ---- the fd table: 0-2 the host's stdio, then the preopened directories (--dir host::guest), then opened files ---- */
 enum { E_ACCES = 2, E_EXIST = 20, E_ISDIR = 31, E_LOOP = 32, E_NAMETOOLONG = 37, E_NOENT = 44, E_NOSPC = 51,
-       E_NOTDIR = 54, E_NOTEMPTY = 55, E_PERM = 63, E_NOTCAPABLE = 76 };
+       E_NOTDIR = 54, E_NOTEMPTY = 55, E_PERM = 63, E_XDEV = 75, E_NOTCAPABLE = 76 };
 #define NFD 1024
 typedef struct { int used, host, is_dir; const char *pre; } wfd;
 static wfd FD[NFD];
@@ -315,6 +315,8 @@ static int32_t werr(int e) {
     case ENOENT: return E_NOENT; case EEXIST: return E_EXIST; case EACCES: return E_ACCES; case ENOTDIR: return E_NOTDIR;
     case EISDIR: return E_ISDIR; case ENOTEMPTY: return E_NOTEMPTY; case EBADF: return E_BADF; case EINVAL: return E_INVAL;
     case ENOSPC: return E_NOSPC; case EPERM: return E_PERM; case ENAMETOOLONG: return E_NAMETOOLONG; case ELOOP: return E_LOOP;
+    /* a rename across file systems: WASI's xdev, so a caller can fall back to a copy (it read E_IO before) */
+    case EXDEV: return E_XDEV;
     default: return E_IO;
   }
 }
@@ -614,8 +616,18 @@ static int32_t w_fd_readdir(vs_inst *I, int32_t fd, int32_t buf, int32_t len, in
     memcpy(ent, &next, 8);
     memcpy(ent + 8, &ino, 8);
     memcpy(ent + 16, &nl, 4);
-    ent[20] = e->d_type == DT_DIR ? 3 : e->d_type == DT_REG ? 4 : e->d_type == DT_LNK ? 7 : e->d_type == DT_CHR ? 2
-            : e->d_type == DT_BLK ? 1 : e->d_type == DT_SOCK ? 6 : 0;
+    /* a file system that leaves d_type DT_UNKNOWN (some XFS, overlay and network mounts) gives the type by stat, as
+     * wasmtime's does. REPORTED (Toby, 2026-11-27, box J's data disk): toolchain/records.wasm under vs-aot --host read
+     * the records tree as empty — every entry typed 0, neither a directory to walk nor a file to read */
+    unsigned char dt = e->d_type;
+    if (dt == DT_UNKNOWN) {
+      struct stat est;
+      if (fstatat(h, e->d_name, &est, AT_SYMLINK_NOFOLLOW) == 0)
+        dt = S_ISDIR(est.st_mode) ? DT_DIR : S_ISREG(est.st_mode) ? DT_REG : S_ISLNK(est.st_mode) ? DT_LNK
+           : S_ISCHR(est.st_mode) ? DT_CHR : S_ISBLK(est.st_mode) ? DT_BLK : S_ISSOCK(est.st_mode) ? DT_SOCK : DT_UNKNOWN;
+    }
+    ent[20] = dt == DT_DIR ? 3 : dt == DT_REG ? 4 : dt == DT_LNK ? 7 : dt == DT_CHR ? 2
+            : dt == DT_BLK ? 1 : dt == DT_SOCK ? 6 : 0;
     uint32_t k = cap - at < 24 ? cap - at : 24;
     memcpy(I->mem + (uint32_t) buf + at, ent, k);
     at += k;
@@ -800,11 +812,22 @@ static uint32_t strhash(const char *s) {
   return h;
 }
 
+#ifdef VS_LOAD_LINKED
+/* THE LINKED LOADER (docs/release/DISTRIBUTION.md, R4): this file compiled with -DVS_LOAD_LINKED and linked with one
+ * module's objects (vs-aot --objects) is that program as one executable — no dlopen, the module's vsmod_describe
+ * resolved at link time; `cc -static` makes it the static shape, a plain link the dynamic one */
+const vsmod_desc *vsmod_describe(void);
+#endif
 static module *module_open(const char *path) {
+#ifdef VS_LOAD_LINKED
+  void *so = 0;
+  vsmod_describe_fn describe = vsmod_describe;
+#else
   void *so = dlopen(path, RTLD_NOW | RTLD_LOCAL);
   if (!so) { refused("dlopen: %s", dlerror()); return 0; }
   vsmod_describe_fn describe = (vsmod_describe_fn) dlsym(so, "vsmod_describe");
   if (!describe) { refused("%s exports no vsmod_describe", path); return 0; }
+#endif
   const vsmod_desc *d = describe();
   if (d->abi != VSMOD_ABI) { refused("%s: module ABI %u, loader ABI %u", path, d->abi, VSMOD_ABI); return 0; }
   module *m = calloc(1, sizeof *m);
@@ -1034,6 +1057,22 @@ static void on_host_signal(int s) {
 int main(int argc, char **argv) {
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
   int a = 1;
+#ifdef VS_LOAD_LINKED
+  /* the linked program's command line is the guest's: the loader's options are fixed — this process's environment,
+   * `/` preopened as `/` (as `vs run` grants a program), the vs.host bridge — then the module, argv0 and the args */
+  {
+    static char root[] = "/::/";   /* writable: the --dir parse splits it in place */
+    static char *pre[] = {"--inherit-env", "--dir", root, "--host", "(linked)"};
+    int np = (int) (sizeof pre / sizeof pre[0]);
+    char **nv = calloc((size_t) (argc + np + 2), sizeof *nv);
+    if (!nv) { fprintf(stderr, "vs-load: out of memory\n"); return 71; }
+    nv[0] = argv[0];
+    for (int k = 0; k < np; k++) nv[1 + k] = pre[k];
+    for (int k = 0; k < argc; k++) nv[1 + np + k] = argv[k];
+    argv = nv;   /* argv0, the fixed options, the module, then argv0 and its args again */
+    argc += np + 1;
+  }
+#endif
   /* --or-exec <argv...> --: a refusal before the guest's first instruction execs that argv in this process's place
    * (a launcher passes the wasmtime call it was given), so a module the native tier cannot load still runs — one
    * process, its exit code and signals the caller's, nothing of the guest run twice */

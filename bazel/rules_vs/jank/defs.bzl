@@ -23,6 +23,8 @@ Two routes, both ending in one wasm32-wasip1 module <name>.wasm (§3.3 native re
     Run: wasmtime run -W exceptions=y <name>.wasm. The runtime alone proves 12 capabilities (jank/wasm/README.md
     "Caps"), so a jank-source target declares at least those.
   cc_srcs (C++ → wasm, the rules_cc half; the C++ proof fixtures use it): one clang++ action, -fno-exceptions.
+    Only llvm (wasi-sdk 24) is fetched: the jank_library macro sets the source route's three runtimes only when srcs
+    are given (W4C-E venue receipt).
 """
 
 load("//caps:actions.bzl", "CAPS_TOOL_ATTRS", "caps_edn", "proof_action")
@@ -92,14 +94,21 @@ def _jank_source_module(ctx, label_text, llvm):
     name = ctx.label.name
     if not ctx.attr.ns:
         fail("jank_library %s has jank srcs but no ns" % label_text)
-    if not ctx.attr.jank_runtime:
-        fail("jank_library %s has jank srcs but no jank_runtime (the jank compiler sister_runtime)" % label_text)
+    for attr_name in ["jank_runtime", "wasm_runtime", "wasm_opt"]:
+        if not getattr(ctx.attr, attr_name):
+            fail("jank_library %s has jank srcs but no %s (a source-route sister_runtime)" % (label_text, attr_name))
     jrt = ctx.attr.jank_runtime[SisterRuntimeInfo]
     wrt = ctx.attr.wasm_runtime[SisterRuntimeInfo]
     wopt = ctx.attr.wasm_opt[SisterRuntimeInfo]
 
     # 1. jank → C++
     outdir = ctx.actions.declare_directory("%s.jank_cpp" % name)
+
+    # jank builds its precompiled header under $HOME/.cache/jank on first run (jank::util::build_pch). A Bazel action
+    # has no HOME (W4C-E2 venue receipt 6671020442, J 10:52 PM ET: "cannot create directories: Permission denied
+    # [/.cache/jank/…]"), so the action gets its own writable HOME: a declared directory, cwd-relative (box hand-run
+    # 2026-11-29: HOME=/ reproduces the error; HOME=<relative dir> builds the PCH and emits byte-identical C++).
+    home = ctx.actions.declare_directory("%s.jank_home" % name)
     ctx.actions.run(
         executable = jrt.entry,
         arguments = [
@@ -115,7 +124,8 @@ def _jank_source_module(ctx, label_text, llvm):
             ctx.attr.ns,
         ],
         inputs = depset(ctx.files.srcs, transitive = [jrt.files]),
-        outputs = [outdir],
+        outputs = [outdir, home],
+        env = {"HOME": home.path},
         mnemonic = "JankCpp",
         progress_message = "jank → C++ %{label}",
     )
@@ -168,8 +178,18 @@ def _cc_module(ctx, llvm):
     cpp = list(ctx.files.cc_srcs)
     module = ctx.actions.declare_file("%s.wasm" % name)
     sysroot = llvm.entry.dirname + "/../share/wasi-sysroot"
+
+    # libc++ by explicit -isystem (W4C-E venue receipt, J 9:29 PM ET: "'cstdio' file not found"). clang 18's wasm
+    # toolchain adds <sysroot>/include/wasm32-wasip1/c++/v1 only after detecting the libc++ version from the EMPTY
+    # directory <sysroot>/include/c++/v1 — and a Bazel sandbox has no empty directories (inputs are files), so the
+    # path was never searched although every header is an input (llvm.files = the whole fetched tree). Reproduced on
+    # the box in a file-symlink forest of the pinned tarball; with the -isystem below it compiles.
+    libcxx = [f for f in llvm.files.to_list() if f.path.endswith("/share/wasi-sysroot/include/wasm32-wasip1/c++/v1/cstdio")]
+    if not libcxx:
+        fail("jank_library %s: the llvm sister_runtime %s ships no wasm32-wasip1 libc++ headers" % (_gen_label(ctx.label), llvm.digest))
     args = ctx.actions.args()
     args.add_all(["--target=wasm32-wasip1", "--sysroot=" + sysroot, "-O2", "-fno-exceptions", "-s"])
+    args.add_all(["-isystem", libcxx[0].dirname])
     args.add_all(ctx.attr.copts)
     args.add("-o", module)
     args.add_all(cpp)
@@ -241,7 +261,7 @@ def _jank_library_impl(ctx):
         OutputGroupInfo(caps = depset([declared, proof]), modules = depset([module])),
     ]
 
-jank_library = rule(
+_jank_library = rule(
     implementation = _jank_library_impl,
     doc = "A jank target: declared caps, Layer-2 proof only (no tagger exists for the leg). srcs = jank source → wasm.",
     attrs = dict({
@@ -252,22 +272,47 @@ jank_library = rule(
         "caps": attr.string_list_dict(mandatory = True, doc = "§3.1 per-sister budget; the \"jank\" entry is the declared set"),
         "unit": attr.string(default = "ns", values = ["ns", "record", "lib"]),
         "jank_runtime": attr.label(
-            default = Label("@sister_jank//:runtime"),
             providers = [SisterRuntimeInfo],
             cfg = "exec",
             doc = "the jank compiler (0.1-alpha deb) — host code generator for the srcs route",
         ),
         "wasm_runtime": attr.label(
-            default = Label("@sister_jank_wasm//:runtime"),
             providers = [SisterRuntimeInfo],
             cfg = "exec",
             doc = "jank's AOT runtime built for wasm32-wasip1 (lib + headers + overlay sysroot + entry template)",
         ),
         "wasm_opt": attr.label(
-            default = Label("@sister_binaryen//:runtime"),
             providers = [SisterRuntimeInfo],
             cfg = "exec",
+            doc = "binaryen wasm-opt (sister_binaryen) — the srcs route's post-link pass",
         ),
         "llvm": attr.label(default = Label("@sister_wasi_sdk//:runtime"), providers = [SisterRuntimeInfo], cfg = "exec"),
     }, **CAPS_TOOL_ATTRS),
 )
+
+# The source route's three runtimes. They are set ONLY when srcs are given (W4C-E venue receipt, J 6:26 PM ET:
+# with these as attr defaults every jank_library, the cc route too, made Bazel fetch the jank deb, the jank wasm
+# runtime and binaryen, and the cc-route target jank_declared_ok failed at the sister_jank fetch).
+_SOURCE_ROUTE_RUNTIMES = {
+    "jank_runtime": Label("@sister_jank//:runtime"),
+    "wasm_runtime": Label("@sister_jank_wasm//:runtime"),
+    "wasm_opt": Label("@sister_binaryen//:runtime"),
+}
+
+def jank_library(name, srcs = [], cc_srcs = [], **kwargs):
+    """A jank target: declared caps, Layer-2 proof only (no Layer-1 tagger exists for the leg).
+
+    srcs = jank source → wasm (fetches the jank compiler, the jank wasm runtime and binaryen by digest);
+    cc_srcs = C++ → wasm (fetches only llvm = wasi-sdk 24). Explicit runtime attributes win over the defaults.
+
+    Args:
+      name: the target name.
+      srcs: jank sources (.jank/.cljc); the source route.
+      cc_srcs: C++ sources; the cc route.
+      **kwargs: the remaining _jank_library attributes (caps, ns, copts, unit, llvm, jank_runtime, …).
+    """
+    if srcs:
+        for attr_name, default in _SOURCE_ROUTE_RUNTIMES.items():
+            if kwargs.get(attr_name) == None:
+                kwargs[attr_name] = default
+    _jank_library(name = name, srcs = srcs, cc_srcs = cc_srcs, **kwargs)

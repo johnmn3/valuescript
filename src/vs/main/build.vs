@@ -20,8 +20,8 @@
 ;; native embedder (vs-embed-native, `--exec-load abi`, over the box's `:redef` dev image: compile-session, BUILD-CUTOVER
 ;; §5 C4); the image is found as the bash finds it, and an absent one is linked here once (vs.main.seslink: the bash's
 ;; macro_image_link — byform-link's steps — with no bash or Python on the path).
-;; Not served (named, exit 69): a program THE SERVED STREAM would serve (its chain reaches the vendored eve: the stream
-;; is minted and joined by toolchain/served-stream, Python). THE LIBRARY STREAM is served and minted here, its bookkeeping
+;; A program whose chain reaches the vendored eve links eve compiled from its records (compile-file*); where its records
+;; make no stream it is refused, named, exit 70 (it once answered 69, "not served": R1 G15, 2026-11-30). THE LIBRARY STREAM is served and minted here, its bookkeeping
 ;; vs.toolchain.served's in-process (lib-mint, join: served-stream's verbs, byte-identical to the Python).
 ;; A user namespace (Clojure's model); text is read by byte through .charCodeAt, .-length and .slice.
 
@@ -908,8 +908,8 @@
         fnm (str (.slice f 0 (- (.-length f) 5)) ".names") tnm (str (.slice t 0 (- (.-length t) 5)) ".names")]
     (if (and (fs/file? f) (fs/file? (str f ".tcb.json")))
       (when-not (= f t)
-        (when (fs/rename f t) (fs/rename (str f ".tcb.json") (str t ".tcb.json")))
-        (if (fs/file? fnm) (fs/rename fnm tnm) (fs/unlink tnm)))
+        (when (fs/move-file f t) (fs/move-file (str f ".tcb.json") (str t ".tcb.json")))
+        (if (fs/file? fnm) (fs/move-file fnm tnm) (fs/unlink tnm)))
       (do (fs/unlink t) (fs/unlink (str t ".tcb.json")) (fs/unlink tnm)))))
 
 ;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
@@ -1438,11 +1438,14 @@
                  (:vsroot ctx) (session-image-box ctx)))
 
 (defn session-image-id
-  "_session_image_id (scripts/mesh-fast): the session image's identity in a compile-cache key — image:<path>,
-   landed:<sha16>, or dev:<artifact sha16>-<records tree id16>."
+  "_session_image_id (scripts/mesh-fast): the session image's identity in a compile-cache key — image:<path>:<sha16>,
+   landed:<sha16>, or dev:<artifact sha16>-<records tree id16>. THE IMAGE BY ITS BYTES (2026-11-30): a named image
+   (VS_CLI_SESSION_IMAGE) carries its content's sha16 beside its path — named by path alone, an image linked again at
+   that path kept its key (the run cache's stats do not list the image), the hazard Perf-C measured on the bash fast
+   path (PERF-SCOREBOARD.md §8, 2026-11-30 3:24–3:28 AM ET: the standing module answered another image's run)."
   [ctx]
   (if-let [v (env ctx "VS_CLI_SESSION_IMAGE")]
-    (str "image:" v)
+    (str "image:" v ":" (.slice (file-sha ctx v) 0 16))
     (let [d (landed-image ctx)]
       (if d
         (str "landed:" (.slice (file-sha ctx d) 0 16))
@@ -1620,8 +1623,8 @@
                                  (not (attach-sourcemap ctx lk stem src pre nil)) 1
                                  :else 0)))]
           (when (and (= rc 0) (fs/file? (str lk "/" stem ".wasm")))
-            (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
-            (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm")))
+            (when (fs/file? (str lk "/" stem ".names")) (fs/move-file (str lk "/" stem ".names") (str dir "/" stem ".names")))
+            (fs/move-file (str lk "/" stem ".wasm") (str dir "/" stem ".wasm")))
           ;; THE MESH LINK's outputs (VS_LINK_MESH=1: link-stream's mesh-link!) travel with the module, as the bash's
           ;; compile_session ends (`mesh_move`); without it a session-compiled program's threads module was removed with
           ;; the scratch dir
@@ -1779,9 +1782,9 @@
                   (do (cleanup) (die (str "compile: the stream's link wrote no program " stem ".wasm — this artifact's pairlink has no `program` flavor") 65))
                   (not (attach-sourcemap ctx lk stem file pre fb)) (do (cleanup) 1)
                   :else
-                  (do (when-not (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
+                  (do (when-not (fs/move-file (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
                         (die (str "compile: cannot write " dir "/" stem ".wasm") 1))
-                      (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
+                      (when (fs/file? (str lk "/" stem ".names")) (fs/move-file (str lk "/" stem ".names") (str dir "/" stem ".names")))
                       (mesh-move (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
                       (cleanup)
                       0)))))))))
@@ -1948,15 +1951,20 @@
              (do (fs/unlink (str t ".wasm")) (fs/unlink (str t ".wasm.tcb.json")) (fs/unlink (str t ".names")) true))))))
 
 (defn compile-cache-put
-  "compile_cache_put: the module and its names kept under the key (built beside, moved in whole), then the cache
+  "compile_cache_put: the module, its names and the compile's receipts kept under the key (built beside, moved in whole), then the cache
    trimmed to its newest 64 entries when it holds more than 80."
-  [ctx key dest names]
+  ([ctx key dest names] (compile-cache-put ctx key dest names nil))
+  ([ctx key dest names receipts]
   (when (and (not= "0" (env ctx "VS_COMPILE_CACHE")) key (fs/file? dest))
     (let [root (compile-cache-root ctx)
           tmp (str root "/.tmp." key "." (fs/unique))]
       (fs/rm-rf tmp)
       (when (and (fs/mkdirs tmp) (fs/copy-file dest (str tmp "/out.wasm")))
         (when (fs/file? names) (fs/copy-file names (str tmp "/out.names")))
+        ;; the compile's receipts (stdout, stderr), which a hit prints (compile-file*, G17)
+        (when receipts
+          (fs/write-file (str tmp "/receipts.out") (or (:out receipts) ""))
+          (fs/write-file (str tmp "/receipts.err") (or (:err receipts) "")))
         (let [t (str (.slice dest 0 (- (.-length dest) 5)) ".threads")]
           (when (and (fs/file? (str t ".wasm")) (fs/file? (str t ".wasm.tcb.json")))
             (if (and (fs/copy-file (str t ".wasm") (str tmp "/out.threads.wasm"))
@@ -1967,7 +1975,7 @@
         (let [es (remove (fn [nm] (str/starts-with? nm ".")) (or (fs/list-names root) []))]
           (when (> (count es) 80)
             (doseq [e (drop 64 (sort-by (fn [e] (- (or (fs/mtime (str root "/" e)) 0))) es))]
-              (fs/rm-rf (str root "/" e)))))))))
+              (fs/rm-rf (str root "/" e))))))))))
 
 ;; ── the verb: vs compile (cli_compile) ───────────────────────────────────────────────────────────────────────────────
 
@@ -1995,14 +2003,17 @@
 (defn compile-file
   "cli_compile's work for the parsed verb: `file` compiled into :out (default <stem>.wasm beside it) and its names —
    the compile cache first, then a scratch copy compiled (compile_here), moved, validated, attached (--debug), kept in
-   the cache, precompiled (--aot: `<aot> --build`). With :quiet the receipts are captured into :log instead of
-   printed (vs_tool). {:exit n :log s}."
+   the cache, precompiled (--aot: `<aot> --build`). With :quiet nothing is printed: the compile's stderr (its rows, the
+   link's, a refusal) is captured into :log, which a caller prints on its stderr, and the stage receipts (stdout) into
+   :receipts, apart — R1 G18: one capture for both put the read receipt (`2`, the forms read) on a failed `vs run`'s
+   stderr above its `X 2 …` row. {:exit n :log s :receipts s}."
   [ctx file opts]
   (if (:quiet opts)
     (let [k (atom "")
-          r (try (compile-file (assoc ctx :sink-out k :sink-err k) file (dissoc opts :quiet))
+          ko (atom "")
+          r (try (compile-file (assoc ctx :sink-out ko :sink-err k) file (dissoc opts :quiet))
                  (catch :default e (if-let [x (:vs.main/exit (ex-data e))] {:exit x :log (str (ex-message e) "\n")} (throw e))))]
-      (assoc r :log (str @k (or (:log r) ""))))
+      (assoc r :log (str @k (or (:log r) "")) :receipts @ko))
     (compile-file* ctx file opts)))
 
 (defn- compile-file*
@@ -2024,7 +2035,13 @@
         smsrc (or (env ctx "VS_SOURCEMAP_SOURCE") (fs/relative (fs/dirname dest) (str dir "/" base)) base)
         key (when (not= "0" (env ctx "VS_COMPILE_CACHE")) (compile-cache-key ctx (str dir "/" base) flags smsrc))]
     (if (and key (compile-cache-get ctx key dest names))
-      (do (when (:aot opts) (aot-compile ctx dest)) {:exit 0 :log ""})
+      ;; a hit prints the receipts the compile that made the entry printed (R1 G17: a cached compile printed nothing,
+      ;; where docs/build.md documents a receipt per stage and the link's L row) — an entry from before them prints none
+      (let [d (str (compile-cache-root ctx) "/" key)]
+        (when (fs/file? (str d "/receipts.out")) (out! ctx (or (fs/read-text (str d "/receipts.out")) "")))
+        (when (fs/file? (str d "/receipts.err")) (err! ctx (or (fs/read-text (str d "/receipts.err")) "")))
+        (when (:aot opts) (aot-compile ctx dest))
+        {:exit 0 :log ""})
       (let [tmp (or (fs/temp-dir (tmpdir ctx) "vs-compile") (die "compile: no scratch directory" 1))
             src (str tmp "/" base)
             _ (when-not (fs/copy-file (str dir "/" base) src) (die (str "compile: cannot copy " file " into " tmp) 1))
@@ -2033,23 +2050,27 @@
                 (fs/write-file src (str (fs/read-text src) "\n(vs.repl.embed/repl-if-asked!)\n")))
             cctx (-> ctx (assoc-in [:env "VS_SOURCEMAP_SOURCE"] smsrc)
                      (assoc-in [:env "VS_SOURCEMAP_CONTENT"] (when (:sourcemap opts) src)))
-            rc (compile-here cctx src)
+            ;; the receipts, teed: printed as the compile ends and kept with the cache entry for a hit to print (G17)
+            tout (atom "")
+            terr (atom "")
+            rc (compile-here (assoc cctx :sink-out tout :sink-err terr) src)
+            _ (do (out! ctx @tout) (err! ctx @terr))
             produced (str tmp "/" stem ".wasm")]
         (cond
           (not= rc 0) (do (fs/rm-rf tmp) {:exit rc})
           (not (fs/file? produced))
           (do (fs/rm-rf tmp) (die (str "compile: the artifact completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
           :else
-          (do (when-not (fs/rename produced dest) (fs/rm-rf tmp) (die (str "compile: cannot write " dest) 1))
+          (do (when-not (fs/move-file produced dest) (fs/rm-rf tmp) (die (str "compile: cannot write " dest) 1))
               (when (fs/file? (str tmp "/" stem ".names"))
-                (when-not (fs/rename (str tmp "/" stem ".names") names) (fs/rm-rf tmp) (die (str "compile: cannot write " names) 1)))
+                (when-not (fs/move-file (str tmp "/" stem ".names") names) (fs/rm-rf tmp) (die (str "compile: cannot write " names) 1)))
               (mesh-move produced dest)   ; THE MESH LINK's outputs (VS_LINK_MESH=1), when the link wrote them
               (fs/rm-rf tmp)
               (cond
                 (and validate (not (validate-module ctx dest names))) {:exit 66}
                 :else
                 (do (when (:debug opts) (attach-names ctx "compile --debug" dest names dest))
-                    (when key (compile-cache-put ctx key dest names))
+                    (when key (compile-cache-put ctx key dest names {:out @tout :err @terr}))
                     (when (:aot opts) (aot-compile ctx dest))
                     {:exit 0}))))))))
 

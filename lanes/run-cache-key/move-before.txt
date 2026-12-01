@@ -1,0 +1,5 @@
+MESH-REPOINT vs.core/prog-h-worker? 1
+MESH tcb_base=16966224 tcb_size=1685016 max_data_end=16949840 region_ctr_target=18 mem_initial=263 mem_maximum=32768 image_globals=9107 setters=vec_set_current_thread_id,vec_transient_set_current_thread_id,sarr_set_current_thread_id,alloc_set_current_thread_id queue_capacity=1024 max_workers=64 ks_sync=1 snap_globals=9265 snap_area=18576608 header_size=65536 region_size=1048576 hooks=15
+vs: compile: cannot write /workspace/fix-run-cache-key/.work/mv-out.wasm
+rc=1
+ls: cannot access '.work/mv-out.wasm': No such file or directory

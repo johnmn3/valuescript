@@ -1,6 +1,6 @@
 ;; zh_rows — Perf-C: terminals directly over a BARE fresh source (no pipeline stage), the shape the zero-heap releasing walk
 ;; (analyzer.vs zh-sp-site / zh-sp-pipe-or-src) takes since the perf landing. ns and allocations an op.
-;;   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 [VS_ZH=0] bin/vs run bench/perfc/zh_rows.vs 20000
+;;   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 [VS_ZH=0] bin/vs run bench/perfc/zh_rows.vs 20000
 (ns perfc.zh-rows)
 
 (defn count-vec-lit [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count [i i]))) acc)))

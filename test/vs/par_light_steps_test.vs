@@ -9,7 +9,7 @@
 ;; core-only floor (4,096 elements); a step that may loop or recurse still splits from 2.
 ;; The dispatch counter is the kernel's (auto_par_scan_test.vs). The split happens only with more than one worker and
 ;; `vs test` runs one thread, where every count below is 0 before and after. The run that shows the change:
-;;   vs run --workers 4 test/vs/par_light_steps_test.vs
+;;   vs run --max-threads 4 test/vs/par_light_steps_test.vs
 ;; BEFORE the change, that run on pair abf1374695369712: the six light checks failed — (= 0 8) and (= 0 16), the slices
 ;; each site dispatched — and the loop step's two split checks passed.
 ;; Every answer is JVM Clojure 1.12's. No Java interop, so the file runs on a probe pair.

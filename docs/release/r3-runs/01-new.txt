@@ -1,0 +1,16 @@
+$ $VS/bin/vs run $VS/toolchain/vs-lib.vs new acme/greet acme.greet
+# 2026-11-30 10:39:32 ET · cwd <walk>/greet · VS=<fresh clone @ 59ca23beb4>
+<fresh clone>/term/hosts/c/mesh.c: In function ‘mesh_main_with’:
+<fresh clone>/term/hosts/c/mesh.c:699:13: warning: variable ‘dbt’ set but not used [-Wunused-but-set-variable]
+  699 |   pthread_t dbt;
+      |             ^~~
+built <fresh clone>/term/hosts/c/vs-embed against /home/box/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api (7a4f3bfb53620dea libwasmtime.a)
+vs-lib: new library acme/greet (namespace acme.greet, target //src/acme:acme.greet)
+  wrote deps.edn
+  wrote bazel.vs.edn
+  wrote caps.inferred.edn
+  wrote caps.modules.edn
+  wrote src/acme/greet.vs
+  wrote .gitignore
+next: vs compile src/acme/greet.vs -o out/vs/acme.greet.wasm   then: vs-lib build
+# exit 0 · 378 s

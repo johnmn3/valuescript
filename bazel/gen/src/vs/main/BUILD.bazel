@@ -50,6 +50,22 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.main.help",
+    ns = "vs.main.help",
+    srcs = ["//:src/vs/main/help.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.main.java",
     ns = "vs.main.java",
     srcs = ["//:src/vs/main/java.vs"],

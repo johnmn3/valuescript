@@ -1,0 +1,2 @@
+;; the module each leg ships: the one `vs compile src/greet/core.vs -o greet.wasm` writes
+{"//src/greet:greet.core" {:vs "greet.wasm"}}

@@ -1,7 +1,7 @@
 (ns perfc.source-rows)
 ;; Perf-C probe: the same fused chain over each way a program holds its source — written in place, a parameter, a let
 ;; local — for a range and a vector. One process, RUNS timed runs a row. args: <n> <runs>.
-;; Run:  VS_WORKERS=1 vs run bench/perfc/source_rows.vs 100000 5      (arms: VS_PAR=0, VS_F6=0)
+;; Run:  VS_MAX_THREADS=1 vs run bench/perfc/source_rows.vs 100000 5      (arms: VS_PAR=0, VS_F6=0)
 
 (defn f [x] (+ x 3))
 

@@ -1,0 +1,12 @@
+;; ex/caps's build file (Bazel build-out §3.1): one PROGRAM target and its capability budget. A program is never a
+;; compile error over budget (D2); its gate is the lockfile: bazel.lock.edn's :caps widening past this budget fails
+;; `build-lock verify`, naming the capability.
+{:bazel/version 1
+ :module {:name "ex-caps" :version "1.0.0"}
+ :paths ["src"]
+ :sisters {:vs {:runtime :wasmtime :version "45.0.1"}}
+ :targets [{:label "//src/caps:caps.main" :sisters [:vs] :kind :program
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}}}]}

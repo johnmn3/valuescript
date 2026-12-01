@@ -218,11 +218,25 @@
                       :unit :ns})
                    parsed)))))
 
+(defn leg-target?
+  "A bazel.vs.edn :targets entry that DECLARES a sister-leg target (§3.1, Wave 4): its :rule names a
+   non-VS rule (glojure_program, teavm_library, basilisp_library, jank_library …). Its sources are
+   Go/Java/Python/C++, which the ns walk never reads, so it is not an override of a generated
+   target; it is a declared one, named by its explicit :rule. A VS rule (vs_*) or no :rule at all
+   is an override."
+  [o]
+  (let [r (:rule o)]
+    (and (some? r) (not (str/starts-with? (name r) "vs_")))))
+
 (defn merge-overrides
   "Merge bazel.vs.edn's :targets overrides over generated targets: an override's keys win on
-   the target of the same :label. An override naming an unseen label is an error."
-  [targets overrides]
-  (let [by-label (into {} (map (fn [t] [(:label t) t]) targets))]
+   the target of the same :label. An override naming an unseen label is an error. Declared
+   sister-leg targets (leg-target?) are not overrides of the ns walk and are skipped here;
+   generate-project reports them under :legs."
+  [targets all-overrides]
+  (let [by-label (into {} (map (fn [t] [(:label t) t]) targets))
+        overrides (vec (remove (fn [o] (and (leg-target? o) (not (contains? by-label (:label o)))))
+                               all-overrides))]
     (doseq [o overrides]
       (when-not (contains? by-label (:label o))
         (throw (ex-info (str "build-gen: override names a target the generator cannot see: "
@@ -282,7 +296,8 @@
 
 (defn generate-project
   "Generate root's targets: walk its :paths, generate, merge its bazel.vs.edn overrides.
-   Returns {:targets […] :config {…} :census-digest <hex|nil> :bazel-digest <hex|nil>}."
+   Returns {:targets […] :legs […] :config {…} :census-digest <hex|nil> :bazel-digest <hex|nil>};
+   :legs are the declared sister-leg targets (leg-target?), sorted by label, as written."
   [root]
   (let [config (project-config root)
         files (mapcat (fn [dir] (files-under root dir)) (:paths config))
@@ -293,6 +308,9 @@
         census-text (read-or-nil (str root "/build/census.edn"))
         bazel-text (read-or-nil (str root "/bazel.vs.edn"))]
     {:targets targets
+     :legs (vec (sort-by :label (filter (fn [o] (and (leg-target? o)
+                                                     (not (some (fn [t] (= (:label t) (:label o))) targets))))
+                                        (:overrides config))))
      :config config
      :census-digest (when census-text (sha/hex census-text))
      :bazel-digest (when bazel-text (sha/hex bazel-text))}))

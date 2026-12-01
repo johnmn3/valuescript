@@ -3,7 +3,6 @@
   "Python Layer-1 tagger (W4-B): vs.toolchain.build-tags-py over the checked-in
    stdlib table, the miniature pathlib+time module, and the subprocess finding
    fixture. New namespace: no records."
-  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.cap :as cap]
             [vs.toolchain.build-tags-py :as tags]))

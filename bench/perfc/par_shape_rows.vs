@@ -1,7 +1,7 @@
 (ns perfc.par-shape-rows)
 ;; Perf-C probe: PAR's emission written by hand, before and after the seed fix, so the shipped compiler prices both
 ;; shapes without a pair. Run with VS_PAR=0 VS_F6=0 (F1 lowers each inner site as par-inner-emit does; nothing wraps
-;; it again). args: <n> <runs>.   VS_WORKERS=1 VS_PAR=0 VS_F6=0 vs run bench/perfc/par_shape_rows.vs 100000 5
+;; it again). args: <n> <runs>.   VS_MAX_THREADS=1 VS_PAR=0 VS_F6=0 vs run bench/perfc/par_shape_rows.vs 100000 5
 
 (defn f [x] (+ x 3))
 

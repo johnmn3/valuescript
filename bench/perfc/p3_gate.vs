@@ -1,7 +1,7 @@
 (ns perfc.p3-gate)
 ;; P3 step 1 hand gate: F1's indexed arm as it emits today (x untyped) against the two-loop shape (a long loop while the
 ;; elements are longs, handing (i, acc) to today's loop at the first element that is not).
-;; args: <n> <runs>.   VS_WORKERS=1 vs run bench/perfc/p3_gate.vs 100000 5
+;; args: <n> <runs>.   VS_MAX_THREADS=1 vs run bench/perfc/p3_gate.vs 100000 5
 
 (defn chain [v n] (reduce + 0 (map (fn [x] (+ x 3)) v)))
 (defn chain-long [v n] (reduce + 0 (map (fn [x] (+ (long x) 3)) v)))

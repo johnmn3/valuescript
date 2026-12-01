@@ -1,0 +1,88 @@
+== RELINK at the same path (cp over: same inode, new bytes), 08:56:42 ET; XDG_CACHE_HOME=.work/xdg5, VS_SOURCEMAP=0, no skip variable; bin/vs run --workers 4 .work/ab.vs
+-- 1: VALUESCRIPT_PATH=/workspace/fix-run-cache-key/.work/relink/valuescript.wasm holding A's bytes (sha16 f7a16406d0478f27, ino 7574906)
+   rc=0 187 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:56:23.449
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:55:44.001
+-- 2: again (warm)
+   rc=0 130 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:56:23.449
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:55:44.001
+-- 3: B's bytes copied over /workspace/fix-run-cache-key/.work/relink/valuescript.wasm (sha16 e818d4d473ed1b88, ino 7574906)
+   rc=0 262 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:56:23.449
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:55:44.001
+-- 4: again (warm)
+   rc=0 210 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:56:23.449
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:55:44.001
+-- 5: builder A, VS_CLI_SESSION_IMAGE=/workspace/fix-run-cache-key/.work/relink/session.wasm (sha16 b873cce066eb02ed, ino 7574907)
+   rc=0 606 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:56:23.449
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:55:44.001
+     …@@bf7a16406d0478f27@@sb873cce066eb02ed  prog 3090475 B, written 08:56:43.905
+-- 6: again (warm)
+   rc=0 173 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:56:23.449
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:55:44.001
+     …@@bf7a16406d0478f27@@sb873cce066eb02ed  prog 3090475 B, written 08:56:43.905
+-- 7: new bytes written over /workspace/fix-run-cache-key/.work/relink/session.wasm (sha16 a761c47da1bdd87f, ino 7574907)
+   rc=0 517 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:56:23.449
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:55:44.001
+     …@@bf7a16406d0478f27@@sa761c47da1bdd87f  prog 3090475 B, written 08:56:44.722
+     …@@bf7a16406d0478f27@@sb873cce066eb02ed  prog 3090475 B, written 08:56:43.905
+-- 8: again (warm)
+   rc=0 152 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:56:23.449
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:55:44.001
+     …@@bf7a16406d0478f27@@sa761c47da1bdd87f  prog 3090475 B, written 08:56:44.722
+     …@@bf7a16406d0478f27@@sb873cce066eb02ed  prog 3090475 B, written 08:56:43.905
+
+== RELINK of the builder into a FRESH cache (XDG_CACHE_HOME=.work/xdg6), 08:56:57 ET: every entry below is one this run wrote
+-- 1: VALUESCRIPT_PATH=/workspace/fix-run-cache-key/.work/relink/valuescript.wasm holding A's bytes (sha16 f7a16406d0478f27, ino 7574906)
+vs: the thread transform refused .work/ab.vs (could not find program/leg:utility.apply-value-0 (the closure dispatcher)): running on one thread
+   rc=0 20184 ms; entries:
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+     …@@/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*  prog  B, written 
+-- 2: again (warm)
+vs: the thread transform refused .work/ab.vs (could not find program/leg:utility.apply-value-0 (the closure dispatcher)): running on one thread
+   rc=0 3455 ms; entries:
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+     …@@/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*  prog  B, written 
+-- 3: B's bytes copied over /workspace/fix-run-cache-key/.work/relink/valuescript.wasm (sha16 e818d4d473ed1b88, ino 7574906)
+vs: the thread transform refused .work/ab.vs (could not find program/leg:utility.apply-value-0 (the closure dispatcher)): running on one thread
+   rc=0 18124 ms; entries:
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+     …@@/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*  prog  B, written 
+-- 4: again (warm)
+vs: the thread transform refused .work/ab.vs (could not find program/leg:utility.apply-value-0 (the closure dispatcher)): running on one thread
+   rc=0 2656 ms; entries:
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+     …@@/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*  prog  B, written 
+-- 5: A's bytes copied back over /workspace/fix-run-cache-key/.work/relink/valuescript.wasm (sha16 f7a16406d0478f27, ino 7574906)
+vs: the thread transform refused .work/ab.vs (could not find program/leg:utility.apply-value-0 (the closure dispatcher)): running on one thread
+   rc=0 3569 ms; entries:
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+stat: cannot statx '/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*/prog.threads.wasm': No such file or directory
+     …@@/workspace/fix-run-cache-key/.work/xdg6/vs/mesh-run/*  prog  B, written 
+
+== (the copy of valuescript.wasm alone above is not a pair: the link refused, a one-thread run, no entry — rerun with the whole pair)
+== RELINK of the builder's pair into a FRESH cache (XDG_CACHE_HOME=.work/xdg6), 08:58:07 ET: every entry below is one this run wrote; pair dir /workspace/fix-run-cache-key/.work/relink/pair
+-- 1: VALUESCRIPT_PATH=/workspace/fix-run-cache-key/.work/relink/pair/valuescript.wasm, A's pair (sha16 f7a16406d0478f27, ino 7574946)
+   rc=0 18169 ms; entries:
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:58:25.686
+-- 2: again (warm)
+   rc=0 137 ms; entries:
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:58:25.686
+-- 3: B's pair copied over /workspace/fix-run-cache-key/.work/relink/pair (valuescript.wasm sha16 e818d4d473ed1b88, ino 7574946: same path, same inode)
+   rc=0 17132 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:58:42.922
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:58:25.686
+-- 4: again (warm)
+   rc=0 208 ms; entries:
+     …@@be818d4d473ed1b88  prog 1374083 B, written 08:58:42.922
+     …@@bf7a16406d0478f27  prog 3090475 B, written 08:58:25.686

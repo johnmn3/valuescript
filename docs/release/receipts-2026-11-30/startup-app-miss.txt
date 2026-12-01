@@ -1,0 +1,13 @@
+SPAWN cwd /workspace/perf-tmp/r4/m
+SPAWN env VS_JIT_TRACE=1
+SPAWN argv sh -c VS_JIT_CACHE=$(mktemp -d /workspace/perf-tmp/r4/m/jitmiss.XXXX) java -jar hello-app.jar
+REP 0 load1-start 16.63 load1-end 20.42 wall-ms 19288.0 exit 0
+  THREADS peak-total 29 peak-by-name {"java" 28, "sh" 1} samples 134
+   hello from valuescript [] 499500
+REP 1 load1-start 20.42 load1-end 21.15 wall-ms 13302.6 exit 0
+  THREADS peak-total 29 peak-by-name {"java" 28, "sh" 1} samples 101
+   hello from valuescript [] 499500
+REP 2 load1-start 21.15 load1-end 21.97 wall-ms 16638.6 exit 0
+  THREADS peak-total 29 peak-by-name {"java" 28, "sh" 1} samples 121
+   hello from valuescript [] 499500
+SUMMARY wall-ms median 16638.6 min 13302.6 max 19288.0 n 3

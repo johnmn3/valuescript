@@ -1,0 +1,41 @@
+=== 11:52:07 load1 30.24 cwd /workspace/r4-walk :: git log --oneline -1
+5f011b698d3 R4: docs/release/DISTRIBUTION.md, the three-shape table and its receipts
+=== exit 0 at 11:52:07
+=== 11:52:07 load1 30.24 cwd /workspace/r4-walk :: sh -c cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
+/usr/bin/ld: cannot open output file spike/chicory-selfhost/aot/out/build: No such file or directory
+collect2: error: ld returned 1 exit status
+=== exit 1 at 11:52:08
+=== 11:52:08 load1 30.24 cwd /workspace/r4-walk :: bin/vs dist static docs/release/hello.vs -o hello
+vs: unknown verb 'dist' (see `vs --help`)
+=== exit 2 at 11:52:08
+=== 11:52:08 load1 30.24 cwd /workspace/r4-walk :: ./hello
+environment: line 1: ./hello: No such file or directory
+=== exit 127 at 11:52:08
+=== 11:52:08 load1 30.24 cwd /workspace/r4-walk :: bin/vs dist dynamic docs/release/hello.vs -o hello-repl
+vs: unknown verb 'dist' (see `vs --help`)
+=== exit 2 at 11:52:08
+=== 11:52:08 load1 30.24 cwd /workspace/r4-walk :: sh -c printf "(+ 1 2)\n" | VS_REPL_ATTACH=1 ./hello-repl
+sh: 1: ./hello-repl: not found
+=== exit 127 at 11:52:08
+=== 11:52:08 load1 30.24 cwd /workspace/r4-walk :: bin/vs dist jvm docs/release/hello.vs -o hello.jar
+vs: unknown verb 'dist' (see `vs --help`)
+=== exit 2 at 11:52:08
+=== 11:52:08 load1 30.24 cwd /workspace/r4-walk/hosts/jvm :: clojure -M:endive-jit /workspace/r4-walk/hello.jar --cache /workspace/r4-walk/jit --run-export _start
+Reflection warning, vs/host/endive_jit.clj:272:36 - reference to field typeSection can't be resolved.
+Reflection warning, vs/host/endive_jit.clj:272:26 - call to method getType can't be resolved (target class is unknown).
+Execution error (NoSuchFileException) at sun.nio.fs.UnixException/translateToIOException (UnixException.java:92).
+/workspace/r4-walk/hello.jar
+
+Full report at:
+/tmp/clojure-1655707058204042827.edn
+=== exit 1 at 11:52:11
+=== 11:52:11 load1 29.42 cwd /workspace/r4-walk/hosts/jvm :: clojure -M:endive-jit /workspace/r4-walk/hello.jar --cache /workspace/r4-walk/jit --run-export _start
+Reflection warning, vs/host/endive_jit.clj:272:36 - reference to field typeSection can't be resolved.
+Reflection warning, vs/host/endive_jit.clj:272:26 - call to method getType can't be resolved (target class is unknown).
+Execution error (NoSuchFileException) at sun.nio.fs.UnixException/translateToIOException (UnixException.java:92).
+/workspace/r4-walk/hello.jar
+
+Full report at:
+/tmp/clojure-1323612817095837278.edn
+=== exit 1 at 11:52:13
+=== WALK-DONE 11:52:13

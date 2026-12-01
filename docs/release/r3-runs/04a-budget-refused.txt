@@ -1,0 +1,10 @@
+$ cp bazel.vs.edn /tmp/r3-bvs.bak; perl -0pi -e 's/\n\s*"wasi:random\/random"//' bazel.vs.edn; grep -c random bazel.vs.edn; sha256sum bazel.lock.edn jar/acme.greet.jar; $VS/bin/vs run $VS/toolchain/vs-lib.vs build; echo "build rc $?"; sha256sum bazel.lock.edn jar/acme.greet.jar; cp /tmp/r3-bvs.bak bazel.vs.edn
+# 2026-11-30 10:46:15 ET · cwd <walk>/greet
+0
+7490bcceb4681bb73bc5f90a38925c15990c0bff925304aff0a15ca1f75cae20  bazel.lock.edn
+bd0436806350e00dac83e1fdc1a192d6af2a05954afdac062cd0ea6e21ad5a1e  jar/acme.greet.jar
+vs-lib: REFUSED build-model: compile error: library //src/acme:acme.greet leg :vs infers wasi:random/random outside its declared :caps budget ["wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams"] — D2: a library over budget is a hard compile error [capability wasi:random/random]
+build rc 1
+7490bcceb4681bb73bc5f90a38925c15990c0bff925304aff0a15ca1f75cae20  bazel.lock.edn
+bd0436806350e00dac83e1fdc1a192d6af2a05954afdac062cd0ea6e21ad5a1e  jar/acme.greet.jar
+# exit 0 · 1 s

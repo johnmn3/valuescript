@@ -1,0 +1,7 @@
+=== bin/vs run test/vs/main_test.vs @ 25868c2d3e code (tree 7792c13c8d), 17:56:53 ET, load 22.04 74.24 84.90
+FAIL: (= ["/src/vs/cljs/json.vs" "/src/vs/host.vs" "/src/vs/fetch.vs"] ["/src/vs/cljs/json.vs" "/src/vs/cap.vs" "/src/vs/host/err.vs" "/src/vs/host/lower.vs" "/src/vs/host/frame.vs" "/src/vs/host/wasi.vs" "/src/vs/host/roots.vs" "/src/vs/host.vs" "/src/vs/base/http.vs" "/src/vs/base/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs" "/vendor/eve/adapters/encoding/vs/src/eve/encoding.vs" "/v
+FAIL: (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"] ())
+FAIL: (= "/src/vs/eve_disk.vs" nil)
+FAIL: (= 21 0)
+275 passed, 4 failed
+exit 0 18:08:01 ET

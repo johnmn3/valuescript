@@ -1,0 +1,63 @@
+$ vs --version   → rc=0 (647 ms)
+  out| vs 0.0.1
+$ vs run hello.vs a -x   → rc=0 (142662 ms)
+  out| hello (a -x)
+$ vs hello.vs b   → rc=0 (233 ms)
+  out| hello (b)
+$ vs run --workers 1 hello.vs   → rc=0 (10185 ms)
+  out| hello nil
+$ vs run exit3.vs   → rc=3 (142960 ms)
+$ vs run throw.vs   → rc=1 (153809 ms)
+  err| RUN-TRIP form 0 throw #error {  :cause "boom"  :data {}  :via  [{:type clojure.lang.ExceptionInfo    :message "boom"    :data {}}]  :trace  []}
+$ vs run bad.vs   → rc=75 (1754 ms)
+  err| X 1 0 1553 EOF while reading string (line 2, col 1)
+$ vs run unres.vs   → rc=75 (1322 ms)
+  err| 2
+  err| X 2 0 1569 Unable to resolve symbol: undefined-thing in this context
+$ vs run nope.vs   → rc=2 (519 ms)
+  err| vs: no such program file: nope.vs
+$ vs eval last.vs   → rc=0 (159651 ms)
+  out| 3
+$ vs -e '(+ 1 2)'   → rc=0 (34442 ms)
+  out| 3
+$ vs -e '(println *command-line-args*)' -- x y   → rc=0 (180311 ms)
+  out| (x y)
+$ vs count hello.vs   → rc=0 (1260 ms)
+  out| 1
+$ vs compile hello.vs -o hello.wasm   → rc=0 (687 ms)
+$ vs compile bad.vs   → rc=75 (1080 ms)
+  err| X 1 0 1553 EOF while reading string (line 2, col 1)
+$ vs compile   → rc=2 (579 ms)
+  err| vs: compile: no program file (`vs compile <file.vs> [-o <out.wasm>]`)
+$ vs bogus   → rc=2 (420 ms)
+  err| vs: unknown verb 'bogus' (see `vs --help`)
+$ vs --bogus   → rc=2 (876 ms)
+  err| vs: unknown option '--bogus' (see `vs --help`)
+$ vs mesh hello.vs   → rc=2 (686 ms)
+  err| vs: unknown verb 'mesh' (see `vs --help`)
+$ vs build --plan   → rc=124 (300035 ms)
+  err| vs: compiling the build (toolchain/vs-build.vs) (once per build) ...
+$ vs new app   → rc=2 (615 ms)
+  err| vs: unknown verb 'new' (see `vs --help`)
+$ vs repl   → rc=2 (338 ms)
+  err| vs: unknown verb 'repl' (see `vs --help`)
+$ vs deps   → rc=2 (385 ms)
+  err| vs: unknown verb 'deps' (see `vs --help`)
+$ vs test --list --bogus   → rc=2 (383 ms)
+  err| vs: test: unknown option '--bogus' (`vs test [-v] [--jobs N] [--rebank] [--list] [pattern…]`; --help)
+$ vs -M -e '(+ 1 2)'   → rc=0 (1468 ms)
+  out| 3
+$ vs -M hello.vs z   → rc=0 (777 ms)
+  out| hello (z)
+$ vs -Sdeps '{}' -M hello.vs   → rc=2 (1111 ms)
+  err| vs: '-Sdeps' is not answered by the vs shell — parity row P8: deps data feeds dependency resolution, which the vs shell does not perform — the resolver family owns it
+$ vs -X:foo   → rc=2 (488 ms)
+  err| vs: '-X:foo' is not answered by the vs shell — parity row P31: an exec function from a clj lib runs through the sister — the execution family owns it (Phase 3)
+$ vs -m my.lib   → rc=2 (648 ms)
+  err| vs: '-m my.lib' is not answered by the vs shell — parity row P22: a main namespace is clj code and runs through the sister — the execution family owns it (Phase 3)
+$ vs --repl   → rc=124 (300021 ms)
+  err| vs: compiling the REPL's engine (once per build) ...
+$ vs -Spath   → rc=2 (480 ms)
+  err| vs: '-Spath' is not answered by the vs shell — parity row P12: the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it
+$ vs dep/app.vs   → rc=75 (945 ms)
+  err| X 2 0 0 Could not locate my/lib.vs, my/lib.clj, my/lib.cljc or my/lib.cljs on the library roots: no source for namespace my.lib (required by app.vs)

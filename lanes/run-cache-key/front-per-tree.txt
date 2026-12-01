@@ -1,0 +1,8 @@
+== FIX 1 receipt 10:06:29 ET: two trees, one VS_AOT_CACHE (.work/aot3), two fronts
+front dir %workspace%fix-run-cache-key: front.wasm 6971926 B sha16 7189e8bf6edb7417; manifest roots: /workspace/fix-run-cache-key 
+front dir %workspace%frc-tree2: front.wasm 6967180 B sha16 60723a3cd6ec17f5; manifest roots: /workspace/frc-tree2 
+run.vs of each tree: tree1 f395f70607e3970f (run-cache-key with @@b), tree2 7934dfb379729139 (tree+program)
+the run-mesh entries each front wrote for the same trivial program:
+  %workspace%fix-run-cache-key@@%workspace%fix-run-cache-key%.work%ab.vs
+  %workspace%fix-run-cache-key@@%workspace%fix-run-cache-key%.work%ab.vs@@bf7a16406d0478f27
+  %workspace%frc-tree2@@%workspace%frc-tree2%ab-frc.vs

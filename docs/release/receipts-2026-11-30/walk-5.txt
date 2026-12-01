@@ -1,0 +1,22 @@
+=== 14:21:20 load1 7.62 cwd /workspace/r4-walk :: git log --oneline -1; echo XDG_CACHE_HOME=$XDG_CACHE_HOME TMPDIR=${TMPDIR:-unset}; findmnt -n -o SOURCE -T /tmp; findmnt -n -o SOURCE -T $XDG_CACHE_HOME
+d3bf20afd6f R4: regenerate bazel/gen/{gen.manifest,keys.edn} at the producer (bin/vs run toolchain/build-starlark.vs .: 55 files, tree stamp a83c02ff505f); walk 4's freshness check found them stale after the vs.main fs/run edits (f51607f934)
+XDG_CACHE_HOME=/home/box/r4-walk-cache TMPDIR=unset
+/dev/vdc
+/dev/vdb[/box]
+=== exit 0 at 14:21:20
+=== 14:21:20 load1 7.62 cwd /workspace/r4-walk :: mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
+build: /workspace/r4-walk/spike/chicory-selfhost/aot/out: vs-load 104288 B, vs-aot 48728 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /home/box/r4-walk-cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+=== exit 0 at 14:21:37
+=== 14:21:37 load1 9.40 cwd /workspace/r4-walk :: bin/vs dist static docs/release/hello.vs -o hello
+vs: the front is the committed seed /workspace/r4-walk/src/vs/main/front.wasm (its sources unchanged)
+vs-aot: building module c4830b18fe55 (key 436d013483fe) ahead of time
+vs-aot: emitted the universal C in 7835 ms
+vs-aot: 1319 C files for linux-x86_64: 0 from the object cache, 1319 to compile, 8 at a time
+vs-aot: compiled in 81220 ms, linked in 980 ms
+vs-aot: building module f7a16406d047 (key 51eb26fbc48f) ahead of time
+vs-aot: build failed after 22666 ms; log /home/box/r4-walk-cache/vs/aot/51eb26fbc48f6d067fbd122ed6c964112d6ca40b0b100f30998967020e0e65f6.failed/build.log
+vs: the native build of /workspace/r4-walk/src/vs/kernel/wasm/valuescript.wasm failed (/workspace/r4-walk/spike/chicory-selfhost/aot/out/vs-aot --build, exit 72)
+vs: the tool /workspace/r4-walk/toolchain/dist.vs did not compile
+vs: dist: the tool toolchain/dist.vs did not compile
+=== exit 1 at 14:23:47
+=== WALK-STOPPED 14:23:47 (a prerequisite step failed)

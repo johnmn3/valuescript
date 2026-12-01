@@ -5,7 +5,6 @@
    source orders, under wasm CPython 3.13.18 + wasmtime. This test asserts
    the checked-in proof: both unit digests are present and equal. New
    namespace: no records."
-  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]))
 
 (def proof-path "docs/bazel-lanes/w4-basilisp/determinism-proof.edn")
