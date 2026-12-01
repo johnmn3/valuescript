@@ -10,7 +10,8 @@
      cold      fib, nothing cached                       cold-off  fib on our build with the function cache off
      mini      mini-core after fib (a new program)       edit      fib_edit after fib (a one-function edit)
      seen      fib after fib, whole-module cache missing blob      a whole-module hit (each build's own blob)
-   --ab: both classpaths are our builds (an A/B of two of them): the first gets the same arguments as the second.
+   --ab: both classpaths are our builds (an A/B of two of them): the first gets the same arguments as the second,
+   and each primes its own cache dir for the cells that start from one (the builds' keys can differ).
    <work-dir> must not exist; it is created and deleted (that exact directory) at the end."
   (:require [clojure.edn :as edn]
             [clojure.string :as str])
@@ -65,10 +66,13 @@
         primed (str work "/primed")
         sblob (str work "/stock.blob")
         pblob (str work "/patched.blob")
+        sprimed (str work "/primed-a")
         _ (run! java opts pcp fib "--fn" primed "--no-run")
+        _ (when (:ab o) (run! java opts scp fib "--fn" sprimed "--no-run")) ; each build primes its own (their keys differ)
         _ (run! java opts scp fib "--save-blob" sblob "--no-run")
         _ (run! java opts pcp fib "--save-blob" pblob "--no-run")
-        fresh (fn [tag] (let [d (str work "/fn-" tag)] (delete-tree! d) (if (= tag "cold") (.mkdirs (File. d)) (copy-tree! primed d)) d))
+        side (atom :patched)
+        fresh (fn [tag] (let [d (str work "/fn-" tag)] (delete-tree! d) (if (= tag "cold") (.mkdirs (File. d)) (copy-tree! (if (= @side :stock) sprimed primed) d)) d))
         cells [["cold" {:stock [fib] :patched (fn [] [fib "--fn" (fresh "cold")])}]
                ["cold-off" {:stock [fib] :patched (fn [] [fib])}]
                ["mini" {:stock [mini] :patched (fn [] [mini "--fn" (fresh "mini")])}]
@@ -80,7 +84,7 @@
             impl (if (odd? r) [:stock :patched] [:patched :stock])]
       (let [ld (load1)
             args (if (= impl :stock) stock (patched))
-            args (if (and (:ab o) (= impl :stock)) (patched) args)
+            args (if (and (:ab o) (= impl :stock)) (do (reset! side :stock) (try (patched) (finally (reset! side :patched)))) args)
             res (apply run! java opts (if (= impl :stock) scp pcp) args)]
         (when-not (#{"196418\n" ":mini.core/ok\n"} (:stdout res))
           (throw (ex-info (str "wrong output " (pr-str (:stdout res))) {:res res})))
