@@ -1,0 +1,36 @@
+U4 step 1, the hand gate owed (docs/wave8-perf/PLAN.md §0.1, unit U4) — perf-C, 2026-12-01 4:24-4:26 AM ET
+what a defrecord instance IS on the shipped pair, and a field read through a VIEW over that persistent layout as it lies today (no layout change)
+box: 4 cores, load 1.1-1.7 (one build harvest beside it) · tree perfc/vec-cursor 2822e01df1c · shipped pair fa6ad04c38609363 · one thread · one process a program
+command: VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 1 bench/perfc/view-spike/<program>.vs
+
+== record_node_dump.vs — the layout (hamt.vs's: root tag @256, count @257, root child slot @261; node data_bm @261, node_bm @265, then hashes and the kv region)
+   a record is a map root + ONE bitmap node; its entries are :vs-type (the type's mark) and one a field, each [klen][key bytes][vlen 64][a 64-B value slot];
+   for one record type every slot is at a fixed place in the node (R [a b]: 317 / 398 / 473); a long is a slot naming an INT32 block, payload @+16
+R(5,2) root 42358208 tag 237 count 3 node 42352448 ntag 1 data_bm 2057 node_bm 0 dc 3 cc 0 kv_total 231 kv@ 317
+   entry 0 @ 317 klen 9 key :vs-type 1 vlen 64 val [3 228 188 95 172 108 37 3 198 38 176 39 71 243 134 182 224 103 200 1 0 0 3 0 1 0 0 0 0 0 0 0 236 4 134 17 178 64 30 112]
+   entry 1 @ 398 klen 3 key :a 1 vlen 64 val [3 133 76 132 221 83 144 73 61 84 13 53 149 86 132 95 240 100 97 1 0 0 3 0 1 0 0 0 0 0 0 0 209 208 208 208 208 208 208 208]
+   entry 2 @ 473 klen 3 key :b 1 vlen 64 val [3 133 76 132 221 83 144 73 61 84 13 53 149 86 132 95 48 100 97 1 0 0 3 0 1 0 0 0 0 0 0 0 209 208 208 208 208 208 208 208]
+R(70000,2) root 42348992 tag 237 count 3 node 42360512 ntag 1 data_bm 2057 node_bm 0 dc 3 cc 0 kv_total 231 kv@ 317
+   entry 0 @ 317 klen 9 key :vs-type 1 vlen 64 val [3 228 188 95 172 108 37 3 198 38 176 39 71 243 134 182 224 103 200 1 0 0 3 0 1 0 0 0 0 0 0 0 236 4 134 17 178 64 30 112]
+   entry 1 @ 398 klen 3 key :a 1 vlen 64 val [3 228 188 95 172 108 37 3 198 38 176 39 71 243 134 182 192 112 200 1 0 0 3 0 1 0 0 0 0 0 0 0 209 208 208 208 208 208 208 208]
+   entry 2 @ 473 klen 3 key :b 1 vlen 64 val [3 133 76 132 221 83 144 73 61 84 13 53 149 86 132 95 48 100 97 1 0 0 3 0 1 0 0 0 0 0 0 0 209 208 208 208 208 208 208 208]
+R(2.5,nil) root 42086336 tag 237 count 3 node 42321344 ntag 1 data_bm 2057 node_bm 0 dc 3 cc 0 kv_total 231 kv@ 317
+   entry 0 @ 317 klen 9 key :vs-type 1 vlen 64 val [3 228 188 95 172 108 37 3 198 38 176 39 71 243 134 182 224 103 200 1 0 0 3 0 1 0 0 0 0 0 0 0 236 4 134 17 178 64 30 112]
+   entry 1 @ 398 klen 3 key :a 1 vlen 64 val [3 228 188 95 172 108 37 3 198 38 176 39 71 243 134 182 192 113 200 1 0 0 3 0 1 1 0 0 0 0 0 0 246 246 246 246 246 246 246 246]
+   entry 2 @ 473 klen 3 key :b 1 vlen 64 val [3 228 188 95 172 108 37 3 198 38 176 39 71 243 134 182 32 37 200 1 0 0 3 0 1 0 0 0 0 0 0 0 234 234 234 234 234 234 234 234]
+Q root 42352448 tag 237 count 4 node 30488368 ntag 1 data_bm 83894273 node_bm 0 dc 4 cc 0 kv_total 309 kv@ 333
+   entry 0 @ 333 klen 9 key :vs-type 1 vlen 64 val [3 228 188 95 172 108 37 3 198 38 176 39 71 243 134 182 128 105 200 1 0 0 3 0 1 0 0 0 0 0 0 0 31 9 223 3 87 232 18 143]
+   entry 1 @ 414 klen 3 key :x 1 vlen 64 val [7 103 160 186 80 158 114 200 69 109 174 253 190 194 147 240 192 49 134 2 0 0 3 0 1 2 0 0 0 0 0 0 47 4 136 166 200 194 54 249]
+   entry 2 @ 489 klen 6 key :name 1 vlen 64 val [3 228 188 95 172 108 37 3 198 38 176 39 71 243 134 182 128 110 200 1 0 0 3 0 1 0 0 0 0 0 0 0 1 242 109 179 101 174 252 37]
+   entry 3 @ 567 klen 3 key :n 1 vlen 64 val [3 133 76 132 221 83 144 73 61 84 13 53 149 86 132 95 112 101 97 1 0 0 3 0 1 0 0 0 0 0 0 0 209 208 208 208 208 208 208 208]
+{:a 5 :b 2} root 42348992 tag 237 count 2 node 42355904 ntag 1 data_bm 2056 node_bm 0 dc 2 cc 0 kv_total 150 kv@ 301
+   entry 0 @ 301 klen 3 key :a 1 vlen 64 val [3 133 76 132 221 83 144 73 61 84 13 53 149 86 132 95 240 100 97 1 0 0 3 0 1 0 0 0 0 0 0 0 209 208 208 208 208 208 208 208]
+   entry 1 @ 376 klen 3 key :b 1 vlen 64 val [3 133 76 132 221 83 144 73 61 84 13 53 149 86 132 95 48 100 97 1 0 0 3 0 1 0 0 0 0 0 0 0 209 208 208 208 208 208 208 208]
+
+== record_view_read.vs — (:a r) today against the view read (root -> node -> the field's slot -> the block's payload), the type checked by the :vs-type slot's block address every read; 100,000 reads, median and min of 5
+== --max-threads 1 · 04:25:26 AM ET · load 1.07 1.52 1.74 (a harvest beside it)
+CHECK slots 334 409 484 mark 29911200 a-block 23160048 type-word -791621423 payload@16 5 | b payload 2 | 70000's block type-word -791621423 payload@16 70000
+ANSWERS 500000 500000 200000 200000 700000 700000
+ROW (:a r) today ns/read med 1042.4499 min 989.8895 allocs/read 0.86895 = 500000
+ROW (:a r) view read, type checked ns/read med 3.51922 min 3.31494 allocs/read 3.0E-5 = 500000
+DONE
