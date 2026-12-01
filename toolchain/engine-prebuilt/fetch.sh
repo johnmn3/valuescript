@@ -33,68 +33,36 @@ case "$(uname -s)-$(uname -m)" in
   MINGW*|MSYS*|CYGWIN*|Windows_NT-*) host=windows-x86_64 ;;
   *) exit 1 ;;
 esac
-# parse pin.h the same way bin/vs reads cc-wasm/pin.h: evaluate #define ENGINE_PREBUILT_* for this host
-eval "$(
-  s=all
-  while read -r x y z _; do
-    case "$x $y" in
-      "#define ENGINE_PREBUILT_HOST"*) [ "$z" = "\"$host\"" ] || [ "$z" = "$host" ] || [ "$s" = all ] || continue
-        ;;
-    esac
-    case "$x" in
-      "#if"|"#elif") s=skip ;;
-      "#else"*) s=other ;;
-      "#endif"*) s=all ;;
-    esac
-    case "$x $y" in
-      "#define ENGINE_PREBUILT_"*)
-        # crude: only keep defines while we are in the matching host block or the common preamble
-        :
-        ;;
-    esac
-  done < "$pin"
-  # simpler: awk the file for the host's #if branch
-  python3 - "$pin" "$host" <<'PY'
-import sys,re
-pin,host=sys.argv[1],sys.argv[2]
-text=open(pin,encoding='utf-8',errors='replace').read()
-# grab the common defines, then the first #if/#elif block whose condition mentions this host's macros,
-# or whose ENGINE_PREBUILT_HOST line is this host.
-common={}
-blocks=[]
-cur=None
-cond=None
-for line in text.splitlines():
-    s=line.strip()
-    m=re.match(r'#define\s+(ENGINE_PREBUILT_\w+)\s+(".*"|)', s)
-    if s.startswith('#if ') or s.startswith('#elif '):
-        if cur is not None: blocks.append((cond,cur))
-        cond,s_rest=s,{}
-        cur=s_rest
-        continue
-    if s.startswith('#else'):
-        if cur is not None: blocks.append((cond,cur))
-        cond,cur='else',{}
-        continue
-    if s.startswith('#endif'):
-        if cur is not None: blocks.append((cond,cur))
-        cond,cur=None,None
-        continue
-    if not m: continue
-    k,v=m.group(1),m.group(2).strip().strip('"')
-    if cur is None: common[k]=v
-    else: cur[k]=v
-if cur is not None: blocks.append((cond,cur))
-chosen=dict(common)
-for cond,b in blocks:
-    if b.get('ENGINE_PREBUILT_HOST')==host:
-        chosen.update(b); break
-else:
-    sys.exit(0)  # no block: print nothing
-for k,v in chosen.items():
-    print(f'{k}={v!r}')
-PY
-)"
+# Read pin.h here, with no other tool: one `#define ENGINE_PREBUILT_<NAME> "<value>"` per line, the common defines
+# before the first #if, then one block per host, each naming itself with ENGINE_PREBUILT_HOST. The first pass finds
+# this host's block; the second keeps the common defines and that block's. (Until 2026-12-01 this was a python3
+# program in a here-document inside a command substitution: python3 is not on every machine, and bash 3.2, the
+# /bin/bash of macOS, refuses to parse that construct — engine-prebuilt run 46760326361, job darwin-aarch64,
+# "fetch.sh: line 115: unexpected EOF". Keep this file free of both.)
+cr=$(printf '\r')
+want=0; n=0
+while read -r x y z _; do
+  x=${x%"$cr"}; z=${z%"$cr"}
+  case "$x" in "#if"|"#ifdef"|"#ifndef"|"#elif"|"#else") n=$((n + 1)) ;; esac
+  if [ "$x" = "#define" ] && [ "$y" = ENGINE_PREBUILT_HOST ] && [ "$z" = "\"$host\"" ]; then want=$n; fi
+done < "$pin"
+if [ "$want" = 0 ]; then echo "vs: toolchain/engine-prebuilt/pin.h has no block for $host" >&2; exit 1; fi
+n=0; cur=0
+while read -r x y z _; do
+  x=${x%"$cr"}; y=${y%"$cr"}; z=${z%"$cr"}
+  case "$x" in
+    "#if"|"#ifdef"|"#ifndef"|"#elif"|"#else") n=$((n + 1)); cur=$n ;;
+    "#endif") cur=0 ;;
+    "#define")
+      if [ "$cur" = 0 ] || [ "$cur" = "$want" ]; then
+        case "$y" in ENGINE_PREBUILT_*) ok=1 ;; *) ok=0 ;; esac
+        case "$y" in *[!A-Z0-9_]*) ok=0 ;; esac
+        case "$z" in \"*\") z=${z#\"}; z=${z%\"} ;; *) ok=0 ;; esac
+        case "$z" in *[!A-Za-z0-9./:_-]*) ok=0 ;; esac
+        if [ "$ok" = 1 ]; then eval "$y=\$z"; fi
+      fi ;;
+  esac
+done < "$pin"
 : "${ENGINE_PREBUILT_PIN_COMMIT:=}"
 : "${ENGINE_PREBUILT_ZST_SHA256:=}"
 : "${ENGINE_PREBUILT_GZ_SHA256:=}"
@@ -115,7 +83,10 @@ get() { # get <name> <sha> <dest>
       -o "$tmp" "https://api.github.com/repos/$ENGINE_PREBUILT_PIN_REPO/contents/$name?ref=$ENGINE_PREBUILT_PIN_COMMIT"; } ||
   { command -v gh >/dev/null && gh api -H "Accept: application/vnd.github.raw" \
       "/repos/$ENGINE_PREBUILT_PIN_REPO/contents/$name?ref=$ENGINE_PREBUILT_PIN_COMMIT" > "$tmp"; } ||
-  curl -fsSL --retry 3 -o "$tmp" "$base/$name" || { rm -f "$tmp"; return 1; }
+  curl -fsSL --retry 3 -o "$tmp" "$base/$name" || { rm -f "$tmp"
+    echo "vs: could not download $name from $ENGINE_PREBUILT_PIN_REPO@${ENGINE_PREBUILT_PIN_COMMIT:0:10}. The repository is private:" >&2
+    echo "vs:   set GH_TOKEN (or GITHUB_TOKEN) to a token that can read it, or sign in with: gh auth login" >&2
+    return 1; }
   [ "$(sha "$tmp")" = "$want" ] || { echo "vs: $name: sha256 $(sha "$tmp"), pinned $want" >&2; rm -f "$tmp"; return 1; }
   mv -f "$tmp" "$dest"
 }
