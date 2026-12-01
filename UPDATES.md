@@ -2460,3 +2460,16 @@ Evidence: bench/perfc/runs-2026-12-01/view-type-generated-csv-project.txt (perfc
 Next: the build's link -> test/vs/view_type_test.vs and the two record rows on the scoreboard (record-field x252, record-new x1,813 today) -> then the generator driven from deftype for rows at rest in a file window.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 10:30 AM ET Dec 1
+Lane: THE VIEW TYPE, by John's rule given this morning (verbatim): "Anywhere inside an atomic transaction, we treat things as persistent. On the edges, at disk and io boundaries, we convert to flat. It's basically between atoms and io boundaries that we need this third representation to be active." and "Between io and atoms, we'll do the same check to see if we're in a transaction and, if not, we always use the view type." He also wants it across every eve target.
+Gate: eve's own view and flat tests on the JVM and on babashka (below). No timing in eve yet (running).
+Moved:
+- eve, local branch perfc/view-type over 6f52953 (NOT pushed to the eve repo — public; six patches + receipt staged at `perfc/view-spike` bench/perfc/view-type/eve-staged/): eve-deftype generates a third kind, Type__View, beside the persistent and flat ones. The constructor's existing check (*domain-sio*) now answers the view outside a swap (it threw before Nov 14, built flat since); the STORE door builds the persistent kind from a view (root and nested); the DEREF door answers the generated view and reads ONE field in place (it read every field into a map to pick one); the packer (the IO edge) writes a view as its type's flat form. A host with no view class keeps the flat path.
+- JVM: 7 namespaces that touch views or the flat kind — 36 tests, 434 assertions, 0 failures, 0 errors. Two assertions in boundary-conversion stated the old contract (a deref outside a swap is flat) and now state the view, John's ruling quoted beside them. babashka 1.13.230: view, record, sister, tally — 23 tests, 341 assertions, 0 failures, 0 errors.
+- VS, `perfc/view-type` 9751edf0cfe, pair d48f0cabdb9e5bf0: fields held as locals when a value is built in the function — test passes; (:a r) summed 1,021 -> 1.04 ns, (:b (R. i 2)) 13,265 ns and 21 allocations -> 1.17 and none (ONE process a side, under load; three-run proof owed). It triggers on syntax, which John's door rule replaces: a correct special case, not the rule.
+- VS, `perfc/view-rest` b6865bee652, pair aa0b57c8698c4be7: the in-place read of a record arriving as an argument is A REGRESSION on its own row (1,025 -> 2,474 ns, +1 allocation a read). NOT for landing; cause not determined.
+Evidence: bench/perfc/view-type/eve-staged/RECEIPT.txt (perfc/view-spike); bench/perfc/runs-2026-12-01/view-type-in-flight-d48f0cabdb9e5bf0.txt (perfc/view-type); view-rest-aa0b57c8698c4be7.txt (perfc/view-rest).
+Next: eve timing (base against the view, three processes) -> the remaining eve targets (CLR written and unrun; Glojure, jank, Basilisp, VS's adapter; ClojureScript and nbb have their own emitter) -> the door rule on VS.
+Blocked: nothing. Note: eve's whole JVM suite is not a gate on this box — unmodified 6f52953 fails the same 38 tests as the change (21 OutOfMemoryError lines a side).
+QUESTION: none. (The cursor stack's READY is still unposted; scoreboard x16.1 -> x13.1.)
