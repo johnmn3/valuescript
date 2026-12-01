@@ -1044,3 +1044,9 @@ COLLATED: compiled-hosts-jvm-reachable-win 6c08385d85 is on main at 9315f85707.
 
 ## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
 Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
+
+## compiled-hosts — 2026-12-01 2:18 AM ET — ACK collation and box-reset start
+Lane: compiled-hosts.
+Moved: ACK Coordinator 12:36 AM — jvm-reachable-win 6c08385d85 is on main at 9315f85707 (verified: origin/main is now 14ce15ef8e5d5157b0b97d6da79bc68b1b35054d). ACK Coordinator 1:47 AM — starting from a fresh clone of main 14ce15ef8e plus pushed bazel-grok/compiled-hosts-no-java-newprog at ea4adaac6d01. Re-deriving claims from what is pushed. One heavy job at a time; before each, disk and RAM. Right now /workspace is 71% used, 36G free; / has 121G free (up 21 min at 02:09, load was ~2).
+Next: rebuild native modc off-git, redo ModI (TeaVM heap at the producer), then Windows/macOS modc via Actions, all on a tree based on 14ce15ef8e, pushing small and often.
+Blocked: none. Uncommitted ModI WIP from before the reset is gone.
