@@ -4797,13 +4797,14 @@
                  a)))]
     (make-list (accumulator-3 (reader-symbol "let") (make-vector bs) rest))))
 (defn ua-do2 [a b] (make-list (accumulator-3 (reader-symbol "do") a b)))
-;; (recur STEP m1 m2 …)
-(defn ua-recur [step mods]
-  (make-list (loop [i 0 a (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "recur")) step)]
+;; (recur STEP… m1 m2 …): steps an accumulator of the walk's own recur arguments, pushed onto and returned as the form
+(defn ua-recur [steps mods]
+  (make-list (loop [i 0 a steps]
                (if (< i (js-length mods)) (recur (+ i 1) (reader-accum-push a (ua-sym (js-nth mods i)))) a))))
-;; [VAR INIT m1 m1 m2 m2 …]: a loop's bindings, its walk variable then the written atoms from their current values
-(defn ua-loop-binds [v init mods]
-  (make-vector (loop [i 0 a (reader-accum-push (reader-accum-push (reader-accum-new) v) init)]
+;; [WALK-BINDINGS… m1 m1 m2 m2 …]: a loop's bindings — pre, an accumulator of the walk's own variables and inits — then
+;; the written atoms from their current values
+(defn ua-loop-binds [pre mods]
+  (make-vector (loop [i 0 a pre]
                  (if (< i (js-length mods))
                    (recur (+ i 1) (reader-accum-push (reader-accum-push a (ua-sym (js-nth mods i))) (ua-sym (js-nth mods i))))
                    a))))
@@ -4835,26 +4836,55 @@
         e (ua-sym "e--vs-ua")
         sq (ua-sym "s--vs-ua")]
     (if (nil? counted)
-      (ua-rebind (reader-accum-new) mods
-                 (make-list (accumulator-3 (reader-symbol "loop")
-                                           (ua-loop-binds sq (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") (ua-read c names scope ns))) mods)
-                                           (make-list (accumulator-4 (reader-symbol "if") sq
-                                                                     (make-list (accumulator-3 (reader-symbol "let")
-                                                                                               (make-vector (accumulator-2 b (make-list (accumulator-2 (vs.reader-host/sym "first" "clojure.core") sq))))
-                                                                                               (ua-block st 2 n names
-                                                                                                         (ua-recur (make-list (accumulator-2 (vs.reader-host/sym "next" "clojure.core") sq)) mods)
-                                                                                                         true scope ns)))
-                                                                     (ua-tuple mods)))))
-                 rest)
+      ;; any other collection: doseq's own CURSOR WALK (macros.vs build-for-loops) — what is walked, an index and a count
+      ;; in the loop's locals; a kernel vector read by nth, anything else by first / next with the index held at -1; the
+      ;; collection's temp lives in the first binding's init alone, so a lazy seq's head is let go as the walk advances
+      (let [c0 (ua-sym "c--vs-ua")
+            ix (ua-sym "i--vs-ua")
+            cn (ua-sym "n--vs-ua")
+            lt (vs.reader-host/sym "<" "clojure.core")
+            pl (vs.reader-host/sym "+" "clojure.core")
+            kv (vs.reader-host/sym "rt-kvec?" "vs.core")
+            ct (vs.reader-host/sym "count" "clojure.core")
+            seq? (make-list (accumulator-3 lt ix 0))
+            if3 (fn [t a b] (make-list (accumulator-4 (reader-symbol "if") t a b)))
+            init (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 c0 (ua-read c names scope ns)))
+                                           (if3 (make-list (accumulator-2 kv c0))
+                                                (if3 (make-list (accumulator-3 lt 0 (make-list (accumulator-2 ct c0)))) c0 nil)
+                                                (make-list (accumulator-2 (vs.reader-host/sym "seq" "clojure.core") c0)))))
+            pre (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) sq) init)
+                                                                                           ix) (if3 (make-list (accumulator-2 kv sq)) 0 -1))
+                                                      cn) (if3 seq? 0 (make-list (accumulator-2 ct sq))))
+            steps (reader-accum-push
+                    (reader-accum-push
+                      (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "recur"))
+                                         (if3 seq?
+                                              (make-list (accumulator-2 (vs.reader-host/sym "next" "clojure.core") sq))
+                                              (if3 (make-list (accumulator-3 lt (make-list (accumulator-3 pl ix 1)) cn)) sq nil)))
+                      (if3 seq? -1 (make-list (accumulator-3 pl ix 1))))
+                    cn)]
+        (ua-rebind (reader-accum-new) mods
+                   (make-list (accumulator-3 (reader-symbol "loop")
+                                             (ua-loop-binds pre mods)
+                                             (if3 sq
+                                                  (make-list (accumulator-3 (reader-symbol "let")
+                                                                            (make-vector (accumulator-2 b (if3 seq?
+                                                                                                               (make-list (accumulator-2 (vs.reader-host/sym "first" "clojure.core") sq))
+                                                                                                               (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") sq ix)))))
+                                                                            (ua-block st 2 n names (ua-recur steps mods) true scope ns)))
+                                                  (ua-tuple mods))))
+                   rest))
       (ua-rebind (reader-accum-push (reader-accum-push (reader-accum-new) e) (ua-read counted names scope ns)) mods
                  (make-list (accumulator-3 (reader-symbol "loop")
-                                           (ua-loop-binds x 0 mods)
+                                           (ua-loop-binds (reader-accum-push (reader-accum-push (reader-accum-new) x) 0) mods)
                                            (make-list (accumulator-4 (reader-symbol "if")
                                                                      (make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") x e))
                                                                      (make-list (accumulator-3 (reader-symbol "let")
                                                                                                (make-vector (accumulator-2 b x))
                                                                                                (ua-block st 2 n names
-                                                                                                         (ua-recur (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1)) mods)
+                                                                                                         (ua-recur (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "recur"))
+                                                                                                                                      (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1)))
+                                                                                                                   mods)
                                                                                                          true scope ns)))
                                                                      (ua-tuple mods)))))
                  rest))))
