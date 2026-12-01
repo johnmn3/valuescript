@@ -3889,8 +3889,14 @@
                   (let [g (-fnth allf j)
                         d (if (-fnth direct j) true false)
                         sym? (reader-symbol? g)
-                        beta (if sym? false (not (nil? (-f1-beta g (if (-val-eq j 0) 2 (if (-val-eq (-fnth kinds (- j 1)) "map-indexed") 2 1))))))
-                        temp? (if sym? false (not beta))
+                        ;; THE KEYWORD STAGE (perf-C 2026-12-01): a keyword literal is no evaluation, so it is written
+                        ;; in place, (:a y), as a symbol is — bound to a temp it was (g__k_j y), a call of an unknown
+                        ;; local, which the in-frame view counts as an escape: (map mk) (map :a) built the record every
+                        ;; element (MEASURED pair 0b715d18, gate7: 20,660 allocations for 1,000; the same read as a fn
+                        ;; literal, beta-reduced, 22)
+                        kw? (reader-keyword? g)
+                        beta (if (or sym? kw?) false (not (nil? (-f1-beta g (if (-val-eq j 0) 2 (if (-val-eq (-fnth kinds (- j 1)) "map-indexed") 2 1))))))
+                        temp? (if (or sym? kw?) false (not beta))
                         tsym (-f1-tj "g" k j)
                         scal (if temp? tsym g)
                         psym (-f1-tj "fp" k j)]
