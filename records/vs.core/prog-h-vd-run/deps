@@ -1,0 +1,17 @@
+mmap/i32
+mmap/i64
+mmap/load-i32
+vs.core/num-add
+vs.core/num-band
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-le
+vs.core/num-long
+vs.core/num-lt
+vs.core/num-mul
+vs.core/num-shl
+vs.core/num-shr
+vs.core/num-sub
+vs.core/rt-addr
+vs.core/rt-memory-pages
+vs.macros/defn-core
