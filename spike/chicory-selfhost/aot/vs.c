@@ -58,6 +58,20 @@ static void die(int code, const char *what, const char *detail) {
   fprintf(stderr, "vs: %s%s%s\n", what, detail ? ": " : "", detail ? detail : "");
   exit(code);
 }
+#ifdef _WIN32
+/* the guest (WASI: POSIX paths) names a drive path as /C:/… under the "/" preopen (win32/vs_platform_win32.c's wpath
+ * maps it back): a guest handed "D:/a/x" took it as relative and joined it to PWD — MEASURED 2026-11-30 9:17 PM ET,
+ * windows-latest (Actions run 46558703874): "vs: no such program file: D:/a/valuescript/valuescript/src/vs/main/front.vs" */
+static void guest_path(char *out, size_t n, const char *p) {
+  int drive = ((p[0] | 32) >= 'a' && (p[0] | 32) <= 'z') && p[1] == ':';
+  snprintf(out, n, "%s%s", drive ? "/" : "", p);
+  for (char *c = out; *c; c++) if (*c == '\\') *c = '/';
+}
+/* a path the guest gave back (/C:/…) as the host names it (C:/…) */
+static void host_path(char *p) {
+  if (p[0] == '/' && ((p[1] | 32) >= 'a' && (p[1] | 32) <= 'z') && p[2] == ':') memmove(p, p + 1, strlen(p));
+}
+#endif
 static void cache_root(char *out, size_t n) {
   const char *v = getenv("VS_AOT_CACHE");
   if (v && *v) { snprintf(out, n, "%s", v); return; }
@@ -181,7 +195,13 @@ static int manifest_write(const char *list, const char *manifest) {
   while (ok && fgets(line, sizeof line, in)) {
     line[strcspn(line, "\n")] = 0;
     if (!*line) continue;
-    if (line[0] != '/' || !sha_file(line, hex)) { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
+#ifdef _WIN32
+    if (line[0] == '/') host_path(line);
+    if (line[0] != '/' && !(line[0] && line[1] == ':')) line[0] = 0;   /* not absolute: refused below */
+    if (!*line || !sha_file(line, hex))
+#else
+    if (line[0] != '/' || !sha_file(line, hex))
+#endif { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
     {
       size_t rl = strlen(ROOT);   /* under the tree: relative, as the committed seed manifest is */
       fprintf(out, "%s %s\n", hex, (!strncmp(line, ROOT, rl) && line[rl] == '/') ? line + rl + 1 : line);
@@ -317,7 +337,13 @@ static int rebuild_in(const char *tmp, const char *builder, const char *entry, c
     if (rc != 0) { fprintf(stderr, "vs: the front's sources: exit %d (log %s)\n", rc, log); return 0; }
   }
   {
+#ifdef _WIN32
+    char gw[PATH_MAX + 40];   /* the guest writes it: /C:/… */
+    guest_path(gw, sizeof gw, wasm);
+    char *a[] = {"compile", (char *) entry, "-o", gw, 0};
+#else
     char *a[] = {"compile", (char *) entry, "-o", (char *) wasm, 0};
+#endif
     int rc = run_front(builder, a, log, log);
     if (rc != 0 || !exists(wasm)) { fprintf(stderr, "vs: the front's compile: exit %d (log %s)\n", rc, log); return 0; }
   }
@@ -342,7 +368,11 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   const char *otmp = getenv("TMPDIR");
   char saved[PATH_MAX];
   snprintf(saved, sizeof saved, "%s", otmp ? otmp : "");
+#ifdef _WIN32
+  { char g[PATH_MAX + 2]; guest_path(g, sizeof g, tmp); setenv("TMPDIR", g, 1); }   /* the guest's scratch: /C:/… */
+#else
   setenv("TMPDIR", tmp, 1);
+#endif
   int built = rebuild_in(tmp, builder, entry, list, log, wasm);
   if (otmp) setenv("TMPDIR", saved, 1); else unsetenv("TMPDIR");
   if (!built) return 0;
@@ -541,8 +571,14 @@ int main(int argc, char **argv) {
   snprintf(ROOT, sizeof ROOT, "%s", root);
   snprintf(AOT, sizeof AOT, "%s/out/vs-aot", aotdir);
   if (!getcwd(CWD, sizeof CWD)) die(71, "the working directory", strerror(errno));
+#ifdef _WIN32
+  { char g[PATH_MAX + 2];   /* the guest's VSROOT and PWD: /C:/… */
+    guest_path(g, sizeof g, ROOT); snprintf(ENVROOT, sizeof ENVROOT, "VSROOT=%s", g);
+    guest_path(g, sizeof g, CWD); snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", g); }
+#else
   snprintf(ENVROOT, sizeof ENVROOT, "VSROOT=%s", ROOT);
   snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", CWD);
+#endif
   if (!front || !*front) {
     char real[PATH_MAX], mine[PATH_MAX], fronts[PATH_MAX + 16];
     cache_root(cache, sizeof cache);
@@ -557,7 +593,11 @@ int main(int argc, char **argv) {
     snprintf(cur, sizeof cur, "%s/front.wasm", dir);
     snprintf(man, sizeof man, "%s/front.sources", dir);
     snprintf(lock, sizeof lock, "%s/lock", dir);
+#ifdef _WIN32
+    { char g[PATH_MAX + 2]; guest_path(g, sizeof g, ROOT); snprintf(entry, sizeof entry, "%s/src/vs/main/front.vs", g); }
+#else
     snprintf(entry, sizeof entry, "%s/src/vs/main/front.vs", ROOT);
+#endif
     snprintf(seed, sizeof seed, "%s/src/vs/main/front.wasm", ROOT);
     mkdirs(dir);
     if (!(exists(cur) && manifest_current(man))) {
