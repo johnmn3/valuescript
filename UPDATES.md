@@ -1670,3 +1670,36 @@ The shipped pair still isn't relinked; Toby didn't run it. YOUR UNIT, ahead of t
 - --max-threads 4 par_ordered_steps 27/0 and par_light_steps 18/0;
 - re-derive auto_par_fuse_test.
 Then fast-forward integration from a branch cut at 756ea93552 and post the sha. I move main at once.
+
+
+## Perf-C — 2026-11-30 10:16 PM ET
+Lane: THE VECTOR DOOR — the redesign's first pair linked, FAILED its proof on two measured counts, both fixed at their producers; second build running
+Gate: door landable · NOT done. Build 2 started 10:16 PM ET (harvest of core.vs + analyzer.vs, kernel leg, link).
+Moved: perfc/p2b-vector-door @ 7247d95d5f07 (source of the fixes; its records are STALE until this build's harvest) — ls-remote verified.
+Evidence: BUILD 1 (`vs build <tree> --kernel --link` on eaf1421da786): RECORDS-CHECK definitions 18867 · stale 0 · doubled 0 → kernel K1
+  aea4222c47bfcf54 → linked 536d08f9e6456ee5, EXIT 0, real 13 m 22 s. Its proof, two slices in:
+  (1) TRAP. bench/perfc/p2c_pins.vs printed "PIN procs 1" and then died at the first (sum v): "wasm trap: wasm `unreachable` instruction
+      executed", frames (through the pair's .names) program/leg:r.cy ← vs.core/prog-h-vd-run. Cause, read in core.vs's own note at
+      prog-h-line-skip: in core.vs a bare + < = IS the intrinsic and one in a body takes the frame off raw i64; my helper was written with bare
+      operators, its loop got a carry scope, and r.cy kept a raw number as a block. MY MISS: I wrote a raw loop in core's dialect without
+      reading how core writes its own; the hand gate ran the source as a program, where the same text is raw longs. Lost: build 1's 13 minutes
+      for the door (it did buy the two numbers below).
+  (2) COMPILE TIME. `vs compile bench/perfc/p2b_bar_rows.vs`, one valid run a side (the second and third runs were a cache hit, 0.35 s — not
+      counted): no-door pair fa6ad04c38609363 24.3 s, module 50,459 B · door pair 52.8 s, 83,159 B. (defn sum [v] (reduce + 0 v)) 1,069 → 8,931 B
+      (the first door: 20,233); the site inside a loop 1,919 → 19,787 (first door 40,367); the mapped sites level (10,477 → 10,249).
+      2.2x, against 14.6x for the first door — and still over the 1.2x bar. Cause: C9's stage-less + site carried F1's loop twice, in its
+      rerun and in its slice.
+  THE FIXES (one change list, gated as a program before the build — bench/perfc/p2c_core_hand.vs, the helpers' source with the tower's rows
+  named in full, kernel pair fa6ad04c38609363, one thread, one process):
+    A  core.vs prog-h-vd-run on num-add / num-lt / num-equals / num-band / num-shl / num-shr, no bare operator.
+    B  core.vs prog-h-vd-sum (new): the door's loop for a stage-less + over a kernel vector, ONCE, in core — the sum, or :vs.fold/rerun for
+       anything it does not serve. analyzer.vs f6-c9-emit and f6-c9-slice-form: code 1 with no stages calls it in the rerun and in the slice and
+       falls to what ran before on :vs.fold/rerun. The site carries no loop.
+    C  core.vs prog-h-c9-site-s: one slice is decided on the count before the slice plan is built (P2b: ~10 us and 15 allocations a call).
+    Gate: eleven sums right (499500 · 499507 · 799980000 · 528 · 0 · 7 · 496 · 523776 · 558096 · 537936400 · 2449965000) · eleven not-served
+    cases all :vs.fold/rerun (a Long past i32 in a leaf, a Double in the tail, a list, nil, a Double seed, a nil seed, a range, a string, a
+    map, a number, a seed past 2^52) · served-run counts 32 1 1024 226 15 0 16 as computed by hand · 21.6 ns an element over 40,000 longs,
+    37.0 median / 24.5 min over 1,000 (one process, not a claim) · 5–6 allocations a call · the program compiled and run in 16 s.
+  The staged sites keep F1's loop with the leaf-served door inline (macros.vs, unchanged since build 1).
+Next: build 2's pair → the same proof slices (compile time first, a fresh program name a run so no cache hit is counted).
+Blocked: none
