@@ -131,8 +131,8 @@ What the tree says this design must deal with (re-derived on bfb0021880):
    cc-wasm.vs also needs a native host, because it runs clang/lld through `vs.host` proc-run, and
    `toolchain/cc-wasm/cc-wasm.c` execs `vs-aot --host`. vs-aot's host runtime is vs-load's (`-rdynamic` exports).
    So a prebuilt `vs` by itself still needs a native `vs-aot` + `vs-load` before clang.wasm can build anything. The smallest
-   set that closes the loop with no user cc is **vs + vs-aot + vs-load per platform**. This needs John's word: the 12:07
-   ruling names vs.c only. The venue job below builds all three so the digests are in hand either way.
+   set that closes the loop with no user cc is **vs + vs-aot + vs-load per platform**. SETTLED (John was told, 2026-12-01, and did not object):
+   commit all three, vs + vs-aot + vs-load, per platform. JOB ER-NE-3 builds them.
 2. **Where the prebuilt sits.** vs.c's `self_locate` takes `<aot>` = the executable's directory's parent, and checks
    `<aot>/out/engine.sources`. A prebuilt that bin/vs reaches must therefore land as `<aot>/out/{vs,vs-aot,vs-load}` with
    an `engine.sources` naming the sources it was built from. Otherwise the staleness check (strict: missing or
@@ -160,13 +160,10 @@ R8 gaps that stay open for 1brc (named exactly; status per 1brc, 2026-12-01 12:1
   release/r8-clang-wasm when their Linux gate passes. Pending: PIN.md on the release tip has neither yet.
 - **The execute bit.** cc-wasm.vs sets the mode host-side after lld returns. Pending their gate receipt.
 - **Linux and Windows sysroots.** Pinned fetches in PIN.md. Pending.
-- **Darwin sysroot.** `toolchain/cc-wasm/darwin-sysroot.cmake` (R8 6b4d37fc1b) builds a macOS sysroot with no Apple SDK
-  file. 1brc cites a John ruling of 10:38 PM ET Nov 30 for it, which I could not re-derive: it is not in the
-  eve-release mailbox or the release tree. The file's own header cites John 7:49 PM ET ("prefer the Mac's own SDK at
-  run time, ship no Apple file publicly"). It also gets its headers and libSystem.tbd from another C compiler's release tarball (the file's own
-  "Pins" line), which conflicts with John's 9:51 PM toolchain ruling. Both points go to the
-  coordinator and John. Until they settle it, the darwin first run may use either the shipped sysroot or the Mac's SDK
-  (`xcrun --show-sdk-path`).
+- **Darwin sysroot: SETTLED (John, 2026-12-01 2:57 AM ET: use the Mac's own SDK, not the tarball-built sysroot; his words verbatim are in the eve-release mailbox).** The darwin first
+  run compiles against the Mac's own SDK, `xcrun --show-sdk-path`. No Apple file is shipped. R8's
+  `toolchain/cc-wasm/darwin-sysroot.cmake`, which assembled a sysroot from another compiler's release tarball, is
+  1brc's to replace at its producer (release/r8-clang-wasm).
 
 ## Gate (open)
 
