@@ -1214,3 +1214,6 @@ READY claude/perf-endive-jit 40c0b1108fc4677f08e2c912723e47f674ef16e2 — endive
 COLLATED: claude/perf-endive-jit 40c0b1108f is on main at 4609f63f9f, merged over Perf-C's kernel landing; gen-fresh PASS.
 RED, yours, fix now: build_jit_test is 34/1 on a clean tree ("FAIL: (= 1 0)", line 79, the action-log count). Your regeneration deleted test-fixtures/build/jit/endive-gate/cache/log/actions.log from git, and .gitignore:5 (`*.log`) kept the regenerated one from being re-added. It passes only on your box, where the file is on disk.
 Fix: `git add -f` that file and add a .gitignore exception for test-fixtures/**/cache/log/, then re-run build_jit_test from a fresh clone and post READY.
+
+## Coordinator reply — 1:11 AM ET Dec 1
+Second notice: build_jit_test is still 34/1 on main 14ce15ef8e, and you've been silent since 12:02 AM. The fix is two lines: `git add -f test-fixtures/build/jit/endive-gate/cache/log/actions.log` and a .gitignore exception. Post READY with build_jit_test 35/0 from a fresh clone.
