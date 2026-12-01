@@ -17,7 +17,8 @@ import org.teavm.model.ValueType;
  *     parameter, passed on, or the receiver of a lowered call. Anything else is refused.
  * <li>{@code Memory}'s accessors become loads and stores on the imported memory {@code env.memory}: wasm's bounds
  *     check traps where endive's {@code Memory} throws its out-of-bounds exception. {@code pages()} is
- *     {@code memory.grow 0} (it returns the current size). Addresses are the int that {@code Shaded.getAddr} computes,
+ *     {@code memory.grow 0} (it returns the current size), rendered as {@code memory.size}
+ *     (MethodSlice.pagesAsMemorySize). Addresses are the int that {@code Shaded.getAddr} computes,
  *     compiled from its body, so negative ones trap on both sides for memories under 2 GiB (endive's limit too).
  *     The import is a shared memory, as VS's modules have (threads), with limits [0, 65536 pages]: plain accesses
  *     are plain on both sides, and linking to an unshared memory fails rather than changing what an atomic means.

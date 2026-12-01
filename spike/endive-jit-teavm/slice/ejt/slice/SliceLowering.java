@@ -1062,7 +1062,9 @@ final class SliceLowering implements StatementVisitor, ExprVisitor {
                 break;
             }
             case "pages()I":
-                set(new WasmMemoryGrow(i32(0)), WasmType.INT32); // grow by 0 returns the current size in pages
+                // grow by 0 returns the current size in pages; TeaVM's model has no memory.size, so MethodSlice
+                // turns this i32.const 0; memory.grow into memory.size after rendering (pagesAsMemorySize)
+                set(new WasmMemoryGrow(i32(0)), WasmType.INT32);
                 break;
             default:
                 if (m.getName().startsWith("atomic")) {

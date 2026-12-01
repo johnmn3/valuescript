@@ -316,8 +316,9 @@ static int recode(module *u, span body, fmap *fm, buf *o) {
       case 0x43: put1(o, op); put(o, r.p, 4); r.p += 4; break;
       case 0x44: put1(o, op); put(o, r.p, 8); r.p += 8; break;
       case 0x3f: case 0x40: uses_memory = 1; if (*r.p++ != 0) REFUSE("memory index");
-        /* the slice lowers endive's pages() as `memory.grow 0` (TeaVM's wasm model has no memory.size); on a shared
-           memory a grow takes the runner's grow lock, so `i32.const 0; memory.grow` becomes `memory.size`: same result */
+        /* FALLBACK for units from a slice before MethodSlice.pagesAsMemorySize (the producer now renders pages() as
+           memory.size itself): `i32.const 0; memory.grow` (a grow takes the runner's lock on a shared memory) becomes
+           `memory.size`, the same result. A current unit has none, so this rewrites nothing. */
         if (op == 0x40 && lastwasconst && lastconst == 0) { o->n = last; op = 0x3f; }
         put1(o, op); put1(o, 0); break;
       case 0xfc: {
@@ -347,7 +348,11 @@ static int recode(module *u, span body, fmap *fm, buf *o) {
  * op's own: it is dropped when the unit's code is exactly that shape —
  *   local.get P; local.set A; i32.const W; local.set B; local.get B; i32.const -1; i32.eq;
  *   if i32 (i32.const 0) else (local.get A; local.get B; i32.rem_s) end; i32.eqz; if … end
- * and W is the width of the env.atomic import the if's body calls (Int 4, Long 8). The if's body stays as code. */
+ * and W is the width of the env.atomic import the if's body calls (Int 4, Long 8). The if's body stays as code.
+ * WHY HERE AND NOT IN THE SLICE (the producer): the unit's contract is env.atomic.* with endive's semantics, and only
+ * the binder knows whether its atomics trap on a misaligned address. ejt-link binds them to wasm atomics, which do, so
+ * the check is redundant here; another binder (SliceEquiv binds them to endive's Memory.atomic*, a JVM VarHandle) may
+ * not trap the same way, so the slice keeps the check and the link drops it. */
 static int copy_insn(rd *r, buf *o, uint8_t *op);
 typedef struct { const uint8_t *st, *en; uint8_t op; int64_t v; } tok;
 static int tokenize(span code, tok **out, int *n) {

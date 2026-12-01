@@ -257,9 +257,131 @@ public final class MethodSlice {
                 WasmBinaryStatsCollector.EMPTY).render(module);
         sampleHeap();
         byte[] wasm = module.sharedMemory ? widenSharedMemoryImport(writer.getData()) : writer.getData();
+        pagesAsMemorySize(wasm);
         return new Result(wasm, asts.size(), lowering.importCount());
     }
 
+
+
+    /**
+     * endive's {@code Memory.pages()} is the current size, which wasm reads with {@code memory.size}; TeaVM 0.14.1's
+     * wasm model has no memory.size expression, so SliceLowering lowers it as {@code memory.grow} by a constant 0
+     * (the same value). On a shared memory a grow takes the runner's grow lock (MEASURED 2026-11-30, DESIGN §7.11:
+     * the largest single cost of the linked fib), so after rendering, each {@code i32.const 0; memory.grow 0} of a
+     * function body becomes {@code memory.size 0; nop; nop} — the same four bytes, so no size changes. The bodies are
+     * walked instruction by instruction (the opcode subset SliceLowering emits); a body with an opcode outside it
+     * is left as rendered (the grow stays: correct, only slower). Returns the number rewritten; edits wasm in place.
+     */
+    static int pagesAsMemorySize(byte[] wasm) {
+        int[] at = { 8 };
+        int rewritten = 0;
+        while (at[0] < wasm.length) {
+            int id = wasm[at[0]++] & 0xFF;
+            int size = (int) leb(wasm, at);
+            int end = at[0] + size;
+            if (id == 10) {
+                long count = leb(wasm, at);
+                for (long f = 0; f < count; f++) {
+                    int bodySize = (int) leb(wasm, at);
+                    int bodyEnd = at[0] + bodySize;
+                    rewritten += rewriteBody(wasm, at[0], bodyEnd);
+                    at[0] = bodyEnd;
+                }
+            }
+            at[0] = end;
+        }
+        return rewritten;
+    }
+
+    private static int rewriteBody(byte[] w, int from, int end) {
+        int[] at = { from };
+        long groups = leb(w, at);
+        for (long g = 0; g < groups; g++) {
+            leb(w, at);
+            at[0]++;
+        }
+        java.util.List<Integer> sites = new java.util.ArrayList<>();
+        int lastConst0 = -1;
+        while (at[0] < end) {
+            int here = at[0];
+            int op = w[at[0]++] & 0xFF;
+            boolean const0 = false;
+            if (op == 0x41) {
+                const0 = (w[at[0]] & 0xFF) == 0;
+                leb(w, at);
+            } else if (op == 0x40) {
+                if ((w[at[0]] & 0xFF) != 0) {
+                    return 0;
+                }
+                at[0]++;
+                if (lastConst0 >= 0 && here == lastConst0 + 2) {
+                    sites.add(lastConst0);
+                }
+            } else if (!skipImmediates(w, at, op)) {
+                return 0; // outside the subset: leave the body as rendered
+            }
+            lastConst0 = const0 ? here : -1;
+        }
+        if (at[0] != end) {
+            return 0;
+        }
+        for (int s : sites) {
+            w[s] = 0x3f; // memory.size 0
+            w[s + 1] = 0;
+            w[s + 2] = 0x01; // nop
+            w[s + 3] = 0x01; // nop
+        }
+        return sites.size();
+    }
+
+    /** the immediates of one instruction of SliceLowering's subset, skipped; false for any other opcode */
+    private static boolean skipImmediates(byte[] w, int[] at, int op) {
+        switch (op) {
+            case 0x00: case 0x01: case 0x05: case 0x0b: case 0x0f: case 0x1a: case 0x1b: case 0xd1:
+                return true;
+            case 0x02: case 0x03: case 0x04: case 0x0c: case 0x0d: case 0x10: case 0x20: case 0x21: case 0x22:
+            case 0x23: case 0x24: case 0x42:
+                leb(w, at);
+                return true;
+            case 0x0e: {
+                long n = leb(w, at);
+                for (long k = 0; k <= n; k++) {
+                    leb(w, at);
+                }
+                return true;
+            }
+            case 0x1c: {
+                long n = leb(w, at);
+                at[0] += (int) n;
+                return true;
+            }
+            case 0x43: at[0] += 4; return true;
+            case 0x44: at[0] += 8; return true;
+            case 0x3f: at[0]++; return true;
+            case 0xfc: {
+                long sub = leb(w, at);
+                if (sub <= 7) {
+                    return true;
+                }
+                if (sub == 10) {
+                    at[0] += 2;
+                    return true;
+                }
+                if (sub == 11) {
+                    at[0]++;
+                    return true;
+                }
+                return false;
+            }
+            default:
+                if (op >= 0x28 && op <= 0x3e) {
+                    leb(w, at);
+                    leb(w, at);
+                    return true;
+                }
+                return op >= 0x45 && op <= 0xc4;
+        }
+    }
 
     /**
      * TeaVM 0.14.1 renders a shared memory import with its maximum equal to its minimum, which links to nothing that
