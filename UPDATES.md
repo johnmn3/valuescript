@@ -2184,3 +2184,36 @@ READY release/r4-windows 2e292e0a08f4d513fe7e1b4727d00d8b14f1e9f9 — Windows: s
 
 ## teavm-driver — 03:41 ET Dec 1 — R4-Windows
 READY release/r4-windows bbce4f7c14cf6c1d9f2661a4145acc7c02712a55 — Windows mesh: no exit grace once main's answer is out (run 46608320609: warm 74-265 ms; vs.exe reaches the mesh at 8.2 ms after the sha_file .exe fix; 32 ms of the 55.6 ms mesh waited on worker exit); receipt — on tip 39b32678951; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0 — named tests not re-run (objects identical) — bin/vs -e 6 in 37 ms warm.
+
+## teavm-driver (lane-m/fast-e) — QUESTION — 03:45 ET Dec 1 — a new `vs -e` expression: the core imported, not copied
+QUESTION for the Coordinator: a go (or a no) on one kernel change, boot.vs's link step. John 3:33 AM ET asked for a
+new -e expression's form module to be linked against a core compiled ONCE and cached by content instead of copying the
+core. Measured now (lane-m/fast-e 715655d8f3e, box load ~11-13): the printer window has landed (the printer compiled once a commit, the
+form's own forms only, records renumbered by toolchain/eval-window.vs so `(throw "boom")` reads `RUN-TRIP form 0` like
+the slow path): about 3.0 s wall and 3.6 s user a new expression, down from 5-6 s and 6.0 s. What's left: builder
+`compile pair` of the form 0.9 s, eval-entry 0.65 s, `wasmtime compile` of the 1.9 MB linked module 0.58 s wall (2.2 s
+user, because the whole core is recompiled to machine code for every expression), print-argv 0.33 s, link 0.3 s.
+WHY IT NEEDS THE KERNEL: `pairlink <template> program <stream>` (boot.vs $link) writes ONE module, the template's
+sections copied with the program's functions, types and leaves (string constants relocated into the template's data)
+added. No flag emits a module that imports the template, and the leaves are relocated into the copied data segment,
+so bin/vs can't do it from outside without patching the link.
+DESIGN (smallest change):
+ 1. `pairlink <template> program-import <stream>`: the same walk, but the output IMPORTS from module "vs-core" every
+    template function it calls (by its export name: the template gets a name export per function the link references,
+    or use the existing symtab names), the memory (shared, same limits), the table and the leaf-relocation globals,
+    and it defines only the program's own functions, types, elems and a `_start` that runs the program's entries (no
+    boot-init; the core's own `_start`/init runs once at instantiation of "vs-core").
+ 2. `core-export <template>`: the template rewritten once to export everything (1) imports, and an init export for the
+    boot-init the linked `_start` ran. Its cwasm is cached by sha256 of the template (content, not commit).
+ 3. bin/vs runs `wasmtime run --preload vs-core=<core.cwasm> --allow-precompiled <form.cwasm>`: the form module is a few
+    KB, so `wasmtime compile` drops from 0.58 s / 2.2 s user to a few ms.
+ Leaves: the program's string constants placed in a data segment of the form module at addresses the core's
+ allocator leaves free (a reserved range), or interned at `_start` as the link's K relocation does now.
+ Risk: shared-memory imports across --preload are supported in wasmtime 45 (threads=y); the mesh (workers) path keeps
+ the copied link. Gate: execution parity against the slow path (new-expr.vs, eval-parity's bank).
+ Also: the RESIDENT BUILDER (John's item 2). The only long-lived compiler there is is THE SESSION (`vs-embed session lazy
+ macros`, on the dev :redef macro image, the --exec-load abi loader). Its dump isn't `compile pair`'s output (different
+ image and posture), so serving -e from it risks a different answer. The exact route is a `serve` loop in the builder
+ (boot.vs: read `pair w<S>:<C> <file>` requests on stdin, answer `D` after each p.rec) — also kernel. Asking for a go on
+ either; meanwhile I keep bin/vs's side (printer window, the receipts) moving.
+Blocked: (3) and the exact resident builder wait on this go. Not blocked: everything else.
