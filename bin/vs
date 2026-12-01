@@ -28,4 +28,8 @@ case "${1:-}" in run|*.vs) if [ -n "${VS_RUN_CACHE_MISSED:-}" ]; then unset VS_R
 # the suite's native half re-derived (2026-11-25: 84 of 84 DIFFs the same verdict alone and warm).
 n="$d/../spike/chicory-selfhost/aot/out/vs"
 if [ "${VS_ENGINE:-}" != wasmtime ] && [ -x "$n" ]; then exec "$n" "$@"; fi
+# NO SILENT FALLBACK (coordinator 2026-11-30 7:53 PM ET plan, step 5; John 8:09 PM ET: the engine's first-run self-build
+# waits for lane R8's clang.wasm/lld.wasm): with no native engine, one stderr line says so and names the fix, once per
+# process tree (VS_NO_ENGINE_SAID); VS_ENGINE=wasmtime chooses the leg and says nothing. A stale engine is vs.c's to say.
+[ "${VS_ENGINE:-}" = wasmtime ] || [ -n "${VS_NO_ENGINE_SAID:-}" ] || { echo "vs: no native engine ($n is not built), so this runs on the wasmtime leg (no tier, no JIT). Fix: build it once: cc -o $d/../spike/chicory-selfhost/aot/out/build $d/../spike/chicory-selfhost/aot/build.c && $d/../spike/chicory-selfhost/aot/out/build (vs will do this itself once lane R8's wasm clang lands), or set VS_ENGINE=wasmtime to choose the leg quietly." >&2; export VS_NO_ENGINE_SAID=1; }
 exec bash "$d/../scripts/vs-wasm-leg" --cli "$@"
