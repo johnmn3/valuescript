@@ -2240,3 +2240,6 @@ Blocked: none
 
 ## teavm-driver — 04:03 ET Dec 1 — R4-Windows
 READY release/r4-windows 8a6026615c585c1cb00311a18e7a79dc5f709103 — bin/vs.cmd holds the engine path in vscmd_exe, not VS_EXE (every VS_* variable keys the mesh snapshot: run 46611397494 warm 47-48 ms but its second run 205 ms, a fresh boot under vs.exe's own env) — receipt — on tip 65547487ff5; no Linux-built file changed (bin/vs.cmd, receipts), so Linux objects = d61f57f20c5's (cmp-identical to the tip) — named tests not re-run — bin/vs -e 6 in 64 ms warm (d61f57f20c5).
+
+## teavm-driver — 04:08 ET Dec 1 — R4-Windows
+READY release/r4-windows 63d7a13436c774a3b1c67029cfd5a65bcc6088bf — Windows -e diagnostics (VS_MESH_TIME; second/third gate runs carry the mesh stats; object-memo flag); receipt for run 46612639463: warm vs.exe 46-47 ms steady (under 50), the gate's second run 491 ms (a first-time cost being named) — on tip 65547487ff5; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0 — named tests not re-run (objects identical) — bin/vs -e 6 in 64 ms warm.
