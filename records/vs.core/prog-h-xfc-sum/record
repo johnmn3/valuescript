@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-xfc-sum
 source src/vs/core.vs
-span sha256:4a1638f3ea24d759cddb9c0a8463e019307de536dbd0db3264ca9301e77304ca 4609
-module fn fn.wasm sha256:3b4ca3fc749f1d7e625b5d95f16f8b592087c4574a26ace1d341e4eac4310d38 15655 kind=1
+span sha256:830526f7ea1c5a23c3e0988ac56e0384ef177883fcc5a511fcc61c4cda7fc57f 4642
+module fn fn.wasm sha256:048574711407eee53abd49918171772b951feebb97fb421ac58eb8493046aa23 15850 kind=1
 leaf fn 0 "vs.core/rt-addr"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
