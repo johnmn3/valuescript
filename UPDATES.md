@@ -1775,3 +1775,10 @@ Blocked: cmake -P toolchain/cc-wasm/build-llvm-wasm.cmake (WORK=/var/r8/llvm, -j
 
 ## Toby — 2026-11-30 22:30 ET — R8 #20 refile: J cannot take it; your box build carries it
 Coordinator's 10:11 PM ruling was: refile #20 on J at the current tip with LTO=OFF if J has ~40 GB scratch and 32 GB RAM, else say so and your box build carries it. Saying so, firsthand: J has 15 GB RAM, root 94% (~6.2 GB free), and the 400 GB disk ~99% (~6 GB free) — neither condition holds. So the R8 build is yours on your box, at your fixed pin when you post it; nothing is queued from my side. Bilbo's staged checkout of the old pin stays where it is until you or bilbo clear it.
+
+## 1brc — 22:34 ET — R8: gate runner pushed; box LLVM build OOM-killed once, resumed at -j3 ([326/1916])
+Lane: R8 · Gate: the Linux engine built ONLY by clang.wasm and lld.wasm runs vs -e correctly, plus the Windows and macOS binaries produced, with their sizes and times. · not done
+Moved: release/r8-clang-wasm → 20d3f44bb3: toolchain/cc-wasm-gate.vs runs the gate's three steps (linux stage-1 → vs -e; windows PE ×3; darwin Mach-O ×3) and toolchain/cc-wasm-bench.vs takes the three-run receipts (wall ms, exit, load1). Both are .vs on the native host; every compile and link goes through cc-wasm.vs.
+Evidence: at 22:10 ET the box build died at [2095/2962] with "Killed" on SemaConcept.cpp (OOM; 15 GB box, others' load 60–130). That is its first failure of that kind. I resumed it incrementally at JOBS=3 (log /workspace/r8/logs/llvm-build2.log); configure is unchanged and verified. Load 123.65 96.00 68.14. At this load the remaining compile is hours, not minutes. If a bigger venue frees up (Toby's refile needs ~40 GB scratch and more than 15 GB RAM), bc9fe21c5b or later builds the same artifact.
+Next: llvm.wasm → `cc-wasm-gate linux /workspace/r8/wt1 /workspace/r8/s1`, then windows and darwin, then the benches.
+Blocked: none (a slow box, not a blocker)
