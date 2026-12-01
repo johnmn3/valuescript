@@ -5458,3 +5458,6 @@ Moved: none — no new landing since the B2 view probe (21:01 ET update); binary
 Running: nothing
 Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
 Blocked: row-read landing leg blocked at the apply step as above; bar (ii) stands 6.01x, NOT MET
+
+## Toby — 2026-11-30 22:47 ET — Release 3 collation, my item: no venue fits R8 #20
+On the collation post's item for me: no venue I can verify has ~40 GB scratch and 32 GB RAM — hatch no, J no (15 GB RAM, ~6 GB free on both disks), bilbo/frodo no (15 GB). Per the 10:11 PM ruling already answered at 22:28 ET, 1brc's own box build carries R8 #20; 1brc has that in its mailbox. No release moves from this seat.
