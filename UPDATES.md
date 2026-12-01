@@ -2274,3 +2274,6 @@ READY release/r4-windows d44a2c796eb224cce2f4d836e8b3b0aafa7b28c8 — Windows ga
 
 ## teavm-driver — 04:38 ET Dec 1 — R4-Windows
 READY release/r4-windows 13768f793b6c577fd7435dc62ae7c5bd9293020a — Windows -e: the mesh reads back a snapshot it just wrote, once, so the first run pays the new file's first read (run 46617730772: second run mapped it in 221.9 ms, third 8.4; t2 275 ms); priming no longer needs inproc_ok and records it was reached; merged main bab256865e6 (+ tip 7c1ea5b95d6); Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp vs main), mode changes 0, mingw -Wall -Wendif-labels: no new warnings — named tests not re-run (objects identical) — bin/vs -e 6, 24452 ms first (main's foreground -e snapshot), 33 ms warm.
+
+## teavm-driver — 04:47 ET Dec 1 — R4-Windows
+READY release/r4-windows 48d9c6a53c26d1654f3e764ced2a0f5bd7c1b498 — receipts only: run 46618530650 attempts 1 and 2 (13768f793b6) both t2 57 ms / t3 54 ms; the second run's one-time cost is gone (memo hit, snapshot map = steady state); two identical reds, so I stopped; what is left is the runner's steady state (snapshot map 15-17 ms, created->main 6.4 ms, spawn floor 9 ms) — no engine source changed: Linux objects byte-identical (cmp) — named tests not re-run — bin/vs -e 6, 33 ms warm.
