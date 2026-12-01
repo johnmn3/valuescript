@@ -1,0 +1,49 @@
+From 6c0a446e8381ba7db5e45155b734fca808771cf8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:28:31 +0000
+Subject: [PATCH 17/17] =?UTF-8?q?Basilisp:=20a=20read=20out=20of=20an=20at?=
+ =?UTF-8?q?om=20loads=20the=20view=20layer=20as=20on=20every=20other=20hos?=
+ =?UTF-8?q?t=20(it=20was=20switched=20off=20there:=20'no=20flat=20layer=20?=
+ =?UTF-8?q?yet',=20out=20of=20date)=20=E2=80=94=20work=20in=20progress,=20?=
+ =?UTF-8?q?its=20tests=20and=20timing=20running?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ src/eve/atom.cljc | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/src/eve/atom.cljc b/src/eve/atom.cljc
+index d0c8f04..6bcca1c 100644
+--- a/src/eve/atom.cljc
++++ b/src/eve/atom.cljc
+@@ -1429,8 +1429,8 @@
+ (defn- view-read-fn
+   "The registered view read, loading eve.view (which registers it) the first
+    time a read needs it — a program that reads an atom need not have required
+-   eve.view (or eve.alpha) first. ::none caches its absence (a host with no
+-   flat layer yet: basilisp)."
++   eve.view (or eve.alpha) first. ::none caches its absence (a host where
++   eve.view does not load)."
+   []
+   (let [h @view-read-hook]
+     (cond
+@@ -1438,7 +1438,12 @@
+       (= ::none h) nil
+       :else #?(:cljs nil
+                :clje nil
+-               :lpy (do (reset! view-read-hook ::none) nil)
++               ;; basilisp has the flat layer and eve.view loads there (MEASURED 2026-12-01, basilisp 0.5.1: with
++               ;; eve.view required, a deftype read out of an atom is its view over the block). John, 2026-12-01: no
++               ;; flat kind between an atom and an IO edge — so a read here loads the view as on every other host.
++               :lpy (do (try (require 'eve.view) (catch Exception _ nil))
++                        (let [h @view-read-hook]
++                          (if (fn? h) h (do (reset! view-read-hook ::none) nil))))
+                :default (do (try (requiring-resolve 'eve.view/wrap)
+                                  (catch #?(:cljd dynamic :cljr Exception :glj go/any :jank jank.runtime.object_ref :default Throwable) _ nil))
+                             (let [h @view-read-hook]
+-- 
+2.43.0
+

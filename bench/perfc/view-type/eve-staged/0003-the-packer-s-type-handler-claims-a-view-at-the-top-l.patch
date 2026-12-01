@@ -1,7 +1,7 @@
 From 4fb6a2770dd77e1aab461078f4e48873605b8750 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:19:44 +0000
-Subject: [PATCH 03/15] the packer's type handler claims a view at the top
+Subject: [PATCH 03/17] the packer's type handler claims a view at the top
  level too (eve.flat.sister-test + proto-types-test on the JVM: see the staged
  receipt)
 

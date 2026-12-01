@@ -1,0 +1,68 @@
+From f835c9314885dcd7add08e44554697e52a2fce38 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:25:52 +0000
+Subject: [PATCH 16/17] =?UTF-8?q?ClojureScript:=20a=20view=20nested=20as?=
+ =?UTF-8?q?=20a=20map's=20value=20is=20owned=20at=20the=20store=20too=20(t?=
+ =?UTF-8?q?he=20codec's=20key+value=20writer)=20=E2=80=94=20eve.view-kind-?=
+ =?UTF-8?q?test=2026=20assertions,=200=20failures=20under=20Node;=20flat-s?=
+ =?UTF-8?q?ister-test=2030,=200?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ adapters/codec/js/src/eve/codec.cljs | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/adapters/codec/js/src/eve/codec.cljs b/adapters/codec/js/src/eve/codec.cljs
+index b851273..98fd8ba 100644
+--- a/adapters/codec/js/src/eve/codec.cljs
++++ b/adapters/codec/js/src/eve/codec.cljs
+@@ -627,6 +627,18 @@
+     (throw (js/Error. (str "eve: symbol segment longer than 255 bytes has no encoding: " elem))))
+   n)
+ 
++(defn- own-view
++  "A view on its way into a domain (John, 2026-12-01: a view is never
++   stored): the type's persistent kind, built from its fields in the domain
++   being written."
++  [elem]
++  (let [p (if d/*domain-sio*
++            (vsource/-own elem)
++            (binding [d/*domain-sio* encoding-sio] (vsource/-own elem)))]
++    (if (satisfies? vsource/IView p)
++      (throw (js/Error. "eve.codec: a view cannot be stored outside an Eve domain"))
++      p)))
++
+ (defn- serialize-value-a
+   "Serialize an element as a VALUE using scratch buffer A: scalars inline,
+    collections as slab pointers (an eve type's own pointer, a CLJS map through
+@@ -645,12 +657,7 @@
+           ;; the domain being written, and that is what is encoded (as
+           ;; eve.codec's byte-array twin does, value+sio->eve-bytes).
+           (satisfies? vsource/IView elem)
+-          (let [p (if d/*domain-sio*
+-                    (vsource/-own elem)
+-                    (binding [d/*domain-sio* encoding-sio] (vsource/-own elem)))]
+-            (if (satisfies? vsource/IView p)
+-              (throw (js/Error. "eve.codec: a view cannot be stored outside an Eve domain"))
+-              (serialize-value-a p)))
++          (serialize-value-a (own-view elem))
+ 
+           ;; SAB types — already in shared memory, encode as pointer
+           (satisfies? d/ISabStorable elem)
+@@ -783,6 +790,10 @@
+         (serialize-char elem)
+         ;; Variable-size types - same as serialize-key but uses scratch B
+         (cond
++          ;; a view is never stored: its persistent kind (own-view)
++          (satisfies? vsource/IView elem)
++          (serialize-val (own-view elem))
++
+           ;; Eve types — already in shared memory, encode as SAB pointer
+           ;; Must check before map? since EveHashMap satisfies map?
+           (satisfies? d/ISabStorable elem)
+-- 
+2.43.0
+
