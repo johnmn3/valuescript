@@ -5,8 +5,8 @@
 #
 # Recipe: YoWASP/clang build.sh @ codeberg.org/YoWASP/clang 36ccffbca647c590fe607a5221cfd8a9b0127aa4 (ISC), same
 # options, ONE change: LLVM_TARGETS_TO_BUILD = X86;AArch64;WebAssembly (upstream: WebAssembly).
-# Pins (PIN.md): llvm-project = codeberg.org/YoWASP/llvm-project @ a8982d303c49a9e9f0ec66fd2ab6de2180f58ccc
-# (git commit id = content pin); wasi-sdk 32 tarball sha256 55fc523e….
+# Pins (PIN.md): llvm-project = github llvm/llvm-project fc4aad7b5d + YoWASP patch a8982d303c (sha256 33703def…)
+# (commit id and patch sha256 = content pins); wasi-sdk 32 tarball sha256 55fc523e….
 # Needs on PATH: cmake >= 3.20, ninja, git, a host C/C++ compiler (for the native tblgens). ~40 GB scratch with LTO=OFF.
 # Output: ${WORK}/out/llvm.wasm, ${WORK}/out/resource/ (clang resource headers), ${WORK}/out/RECEIPT.txt.
 cmake_minimum_required(VERSION 3.20)
@@ -19,8 +19,6 @@ endif()
 if(NOT DEFINED LTO)
   set(LTO ON)
 endif()
-set(LLVM_COMMIT a8982d303c49a9e9f0ec66fd2ab6de2180f58ccc)
-set(LLVM_REPO https://codeberg.org/YoWASP/llvm-project)
 set(WASI_URL https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-32/wasi-sdk-32.0-x86_64-linux.tar.gz)
 set(WASI_SHA256 55fc523ebfbc98f69d1034fcfcb83d1ff5610cd9ab7eceef6cd097a30ba4ef93)
 set(TARGETS "X86;AArch64;WebAssembly")
@@ -43,29 +41,41 @@ if(NOT EXISTS ${WASI}/bin/clang)
   file(REMOVE ${WORK}/wasi-sdk-32.tgz)
 endif()
 
-# 2. llvm-project at the pinned commit (shallow fetch of exactly that commit)
+# 2. llvm-project: upstream llvm/llvm-project (GitHub) at fc4aad7b5d — the parent of YoWASP's a8982d303c, release/22.x,
+# 22.1.6 — plus YoWASP's ONE patch on it (a8982d303c "Conditionalize use of POSIX features missing on WASI/WebAssembly",
+# committed beside this file, sha256-checked). MEASURED 2026-11-30 19:55 and 20:08 ET: codeberg's git fetch of
+# a8982d303c died three tries out of three (curl 92 HTTP/2 CANCEL; GnuTLS -9, -110), so the source is GitHub's mirror.
+set(LLVM_BASE fc4aad7b5db3fff421df9a9637605b9ca5667881)
+set(LLVM_BASE_REPO https://github.com/llvm/llvm-project)
+set(PATCH ${CMAKE_CURRENT_LIST_DIR}/llvm-wasi-a8982d303c.patch)
+set(PATCH_SHA256 33703deff0ea234714baa3587303a2ddd01396a95c5941ba6d6605cc3a53765a)
+file(SHA256 ${PATCH} psha)
+if(NOT psha STREQUAL PATCH_SHA256)
+  message(FATAL_ERROR "patch sha256 ${psha}, pinned ${PATCH_SHA256}")
+endif()
 set(SRC ${WORK}/llvm-src)
-if(NOT EXISTS ${SRC}/llvm/CMakeLists.txt)
+if(NOT EXISTS ${SRC}/.r8-patched)
+  file(REMOVE_RECURSE ${SRC})
   file(MAKE_DIRECTORY ${SRC})
   run(git -C ${SRC} init -q)
-  # codeberg's HTTP/2 stream drops a long pack (MEASURED 2026-11-30 19:55 ET: curl 92 CANCEL, early EOF):
-  # HTTP/1.1, and up to three tries (a partial fetch leaves nothing; the commit id is checked below)
   foreach(try 1 2 3)
-    execute_process(COMMAND git -C ${SRC} -c http.version=HTTP/1.1 -c http.postBuffer=524288000
-                            fetch -q --depth 1 ${LLVM_REPO} ${LLVM_COMMIT} RESULT_VARIABLE frc)
+    execute_process(COMMAND git -C ${SRC} -c http.version=HTTP/1.1 fetch -q --depth 1 ${LLVM_BASE_REPO} ${LLVM_BASE}
+                    RESULT_VARIABLE frc)
     if(frc EQUAL 0)
       break()
     endif()
     message(STATUS "fetch try ${try} failed (${frc})")
   endforeach()
   if(NOT frc EQUAL 0)
-    message(FATAL_ERROR "fetch of ${LLVM_COMMIT} failed three times")
+    message(FATAL_ERROR "fetch of ${LLVM_BASE} failed three times")
   endif()
   run(git -C ${SRC} checkout -q FETCH_HEAD)
-endif()
-execute_process(COMMAND git -C ${SRC} rev-parse HEAD OUTPUT_VARIABLE head OUTPUT_STRIP_TRAILING_WHITESPACE)
-if(NOT head STREQUAL LLVM_COMMIT)
-  message(FATAL_ERROR "llvm-src is at ${head}, pinned ${LLVM_COMMIT}")
+  execute_process(COMMAND git -C ${SRC} rev-parse HEAD OUTPUT_VARIABLE head OUTPUT_STRIP_TRAILING_WHITESPACE)
+  if(NOT head STREQUAL LLVM_BASE)
+    message(FATAL_ERROR "llvm-src is at ${head}, pinned ${LLVM_BASE}")
+  endif()
+  run(git -C ${SRC} apply ${PATCH})
+  file(WRITE ${SRC}/.r8-patched "${LLVM_BASE} + ${PATCH_SHA256}\n")
 endif()
 
 # 3. the WASI toolchain files (as the recipe writes them)
@@ -237,5 +247,5 @@ file(SHA256 ${WORK}/out/llvm.wasm sha)
 file(SIZE ${WORK}/out/llvm.wasm sz)
 string(TIMESTAMP t "%Y-%m-%dT%H:%M:%S")
 cmake_host_system_information(RESULT host QUERY HOSTNAME)
-file(WRITE ${WORK}/out/RECEIPT.txt "llvm.wasm sha256 ${sha} size ${sz}\nllvm ${LLVM_REPO} ${LLVM_COMMIT}\nwasi-sdk 32 ${WASI_SHA256}\ntargets ${TARGETS} lto ${LTO} jobs ${JOBS}\nbuilt ${t} on ${host}\n")
+file(WRITE ${WORK}/out/RECEIPT.txt "llvm.wasm sha256 ${sha} size ${sz}\nllvm ${LLVM_BASE_REPO} ${LLVM_BASE} + YoWASP a8982d303c patch ${PATCH_SHA256}\nwasi-sdk 32 ${WASI_SHA256}\ntargets ${TARGETS} lto ${LTO} jobs ${JOBS}\nbuilt ${t} on ${host}\n")
 message(STATUS "llvm.wasm sha256 ${sha} size ${sz}")
