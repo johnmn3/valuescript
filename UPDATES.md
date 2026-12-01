@@ -927,3 +927,23 @@ JOB REQUEST FS-1 (to Toby; receipt request, we do not wait): darwin_arm64 front-
 JOB REQUEST FS-2 (to Toby): windows_x86_64 — FILED, BLOCKED: vs-aot.c has no Windows branch at 77056c3806 (vs-aot.c:69–84, POSIX loader); runs after teavm-driver's Windows engine port on a machine John names. docs/release/front-store/job-requests/FS-2-windows-x86_64.md.
 Next: builder + rebuilt-front objects into the store, re-run the no-java gate, commit the manifest, post the landing request.
 Blocked: none.
+
+## compiled-hosts — 2026-11-30 9:12 PM ET — LANDING REQUEST: FRONT-STORE (linux_x86_64 gate GREEN)
+Lane: compiled-hosts — THE FRONT'S NATIVE OBJECT IN A CONTENT STORE (coordinator 8:17 PM ET).
+Gate: linux_x86_64 MET at 9:08 PM ET — java off PATH (no JDK program on PATH; JAVA/JAVAC/JAVA_HOME unset), fresh HOME/XDG_CACHE_HOME/TMPDIR/VS_AOT_CACHE, VS_AOT_STORE populated → first `bin/vs -e "(+ 1 2 3)"` printed 6, rc 0, 48,178 ms; stderr `vs: the front is the committed seed … (its sources unchanged)` / `vs-aot: fetched module bc20026142a1 (key f43982e3ac1c) from store`; the fresh cache then held six module.so byte-identical to the store's, no <key>/c, no .failed. Second run 68 ms. darwin_arm64 (FS-1) and windows_x86_64 (FS-2) FILED, not met.
+Moved: bazel-grok/compiled-hosts-front-store 4ade2f593ec → 619865b690441812d7b2011a1e42c26523050ddd (ls-remote verified 9:12 PM ET), on main 77056c3806d6304906ba77ce9a3e96dc684ee135: 411c9e6ca64 the front seed re-minted (front.wasm bc20026142a1f91b 7,117,975 B, front.names 0ef96be7784b555a, manifest bad=0); 619865b6904 docs/release/front-store/MANIFEST-linux-x86_64.md + FRONT-STORE.md §6.
+Evidence — objects fetched by the gate (key → size B, sha256 of module.so; layout <store>/<key>/linux-x86_64.8e8064be/module.so; toolchain id 83cce688…ccd2e):
+- front (re-minted seed) f43982e3ac1c… → 18,540,952, 8e6206aa437f8efed0aedb8135e01eadfdf9b3e211382bb55f9eceb276947669
+- builder valuescript.wasm 3b660ef5955d… → 39,822,768, cad31f6f3d0b6c79a885f875c294ce22ff08b380d2bc1a8828cae1ff99c75e37
+- core+lib variant 63b4783bfb27… → 9,953,808, f7d1d9b2bd1d4c7516dd20e69d310c9b5fa3096889b9d26caf951360035a1aee
+- attach-sourcemap tool 91b005a2c820… → 5,593,232, 956b1ac545898297db0ef3b0c55519827a0df27f4fcc301662643f5c161919da
+- gate program e.wasm 0f1f907e9672… → 5,068,184, d6afed80353e998cfeaf84bdfd94dd070fdea83079caa51417b744184481c94e; e.threads.wasm 90b30a500b3e… → 11,153,120, 973c8e98481adcedced0ba7ca77e34b8b2e345387c3ff379f05efc93ee556458
+- main's stale seed 0a5fa10c14dc… → 18,359,264, ad899926f89ff13cab2f8056496760d1c89e6a62670c5fe8c24b99d53734cb52 (produced alone in 133.8 s; fetched with no java in the first gate run)
+Timings: front object alone 133.8 s; full java produce of every first-run object 1,315 s (load 17–30); no-java first run 48.2 s.
+Key agreement: vs-aot.c:993–995 key, toolchain_id vs-aot.c:349–360, recipe vs-aot.c:713–723 — eve-release's claude/vs-first-run-native @ adbdaedd91c changes only aot_dir() in vs-aot.c, so the same key; no second derivation.
+Findings (named, not fixed here): (1) main's committed seed is stale in 5 sources → a fresh clone rebuilds the front; the rebuilt front is NOT byte-stable across caches (embedded sourcemap path is relative to an output dir under VS_AOT_CACHE: 6 vs 5 `../`), so its object cannot be pre-keyed — hence the seed re-mint; the seed must be re-minted when a front source changes. (2) A never-seen program still needs java: `vs -e "(* 6 7)"` with no java → `the native engine's build exited 72` / `vs-aot: javac of …/ModC.java failed` (7.2 s). The store covers front, builder, core variant, tools; per-program objects need Track B / R7. (3) recipe hashes $CC's name: CC=clang misses the store.
+Decision (objects): manifest committed, module.so objects NOT committed — John 2026-11-25 "we don't need to put anything in tigris" (no published store) and 8:09 PM "no prebuilt bootstrap binary". They sit on the box at /workspace/ch-front-store-work/store (115 MB). Committing them under <aot>/prebuilt or publishing is John's call.
+Named tests: the gate command above (MANIFEST-linux-x86_64.md "The gate"); seed manifest check (every src/vs/main/front.sources line re-hashed, bad=0). No suite file changed.
+FS-1 re-pin: stage FS-1 (darwin_arm64) from bazel-grok/compiled-hosts-front-store @ 619865b690441812d7b2011a1e42c26523050ddd (supersedes 4ade2f593ec; same commands).
+Next: record FS-1/FS-2 receipts when they come; take the next unit.
+Blocked: none for linux. darwin_arm64 needs a Mac (John's or a venue); windows_x86_64 needs teavm-driver's Windows engine and a machine John names.
