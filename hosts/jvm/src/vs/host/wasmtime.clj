@@ -1,9 +1,9 @@
 (ns vs.host.wasmtime
     "The wasmtime C API (45.0.1) over Java's FFM API (java.lang.foreign, final in JDK 22): the calls the JVM host makes,
-   one downcall each, nothing else. Layouts are the C compiler's (sizeof / offsetof on the release's headers):
+   each through one shared downcall handle (call-handle), nothing else. Layouts are the C compiler's (sizeof / offsetof on the release's headers):
    wasmtime_extern_t 32 B with its union at +8 (kind u8 at +0), wasmtime_func_t 16 B, wasmtime_instance_t 16 B,
-   wasm_byte_vec_t {size_t size; char *data} 16 B. The library is VS_WASMTIME_LIB, else the release `fetch` unpacked
-   under vs/.work/jvm-host/."
+   wasm_byte_vec_t {size_t size; char *data} 16 B. The library is found by lib-path (VS_WASMTIME_LIB, WASMTIME_C_API,
+   ~/.cache/vs-hosts, vs/.work/jvm-host); the first run on a machine with none pre-caches the release."
     (:import [java.lang.foreign Arena FunctionDescriptor Linker MemoryLayout MemorySegment SymbolLookup ValueLayout]
              [java.lang.invoke MethodHandle]
              [java.nio.file Path]))
@@ -13,9 +13,61 @@
 (def ^:private ^Arena arena (Arena/global))
 (def ^:private ^Linker linker (Linker/nativeLinker))
 
-(defn- lib-path []
-       (or (System/getenv "VS_WASMTIME_LIB")
-           (str (System/getProperty "user.dir") "/../../.work/jvm-host/wasmtime-v45.0.1-x86_64-linux-c-api/lib/libwasmtime.so")))
+(def ^:private c-api-version "45.0.1")
+(def ^:private c-api-name (str "wasmtime-v" c-api-version "-x86_64-linux-c-api"))
+(def ^:private c-api-sha256 "641417c7b86324e3dd986cebd33da68e88963f2b7707a86551c366f178086d79") ;; term/hosts/c/build's
+(def ^:private c-api-url
+  (str "https://github.com/bytecodealliance/wasmtime/releases/download/v" c-api-version "/" c-api-name ".tar.xz"))
+
+(defn- home [] (or (System/getenv "HOME") (System/getProperty "user.home")))
+
+(defn- file? [^String p] (and p (.isFile (java.io.File. p))))
+
+(defn- hex [^bytes b] (apply str (map #(format "%02x" (bit-and (int %) 0xff)) b)))
+
+(defn- fetch-c-api!
+  "pre-caches the wasmtime C API release once into <dir> (~/.cache/vs-hosts/<release>, the directory term/hosts/c/build
+   fills too): download, check its sha256, unpack beside, rename into place. A concurrent first run that wins the rename
+   is fine: the loser drops its copy."
+  [^String dir]
+  (let [parent (java.io.File. (.getParent (java.io.File. dir)))
+        _ (.mkdirs parent)
+        tmp (.toFile (java.nio.file.Files/createTempDirectory (.toPath parent) ".c-api-fetch"
+                                                               (make-array java.nio.file.attribute.FileAttribute 0)))
+        tarf (java.io.File. tmp "c-api.tar.xz")
+        rm-tree! (fn [^java.io.File f] (doseq [^java.io.File x (reverse (file-seq f))] (.delete x)))]
+    (binding [*out* *err*] (println (str "vs.host.wasmtime: pre-caching the wasmtime " c-api-version " C API into " dir)))
+    (try
+      (let [client (-> (java.net.http.HttpClient/newBuilder)
+                       (.followRedirects java.net.http.HttpClient$Redirect/NORMAL) (.build))
+            resp (.send client (.build (java.net.http.HttpRequest/newBuilder (java.net.URI. c-api-url)))
+                        (java.net.http.HttpResponse$BodyHandlers/ofFile (.toPath tarf)))]
+        (when-not (= 200 (.statusCode resp))
+          (throw (ex-info (str "fetch " c-api-url ": HTTP " (.statusCode resp)) {})))
+        (let [sha (hex (.digest (java.security.MessageDigest/getInstance "SHA-256")
+                                (java.nio.file.Files/readAllBytes (.toPath tarf))))]
+          (when-not (= sha c-api-sha256)
+            (throw (ex-info (str "fetch " c-api-url ": sha256 " sha ", expected " c-api-sha256) {}))))
+        (let [p (-> (ProcessBuilder. ^java.util.List (vector "tar" "-C" (.getPath tmp) "-xf" (.getPath tarf)))
+                    (.inheritIO) (.start))]
+          (when-not (zero? (.waitFor p)) (throw (ex-info "tar -xf of the C API release failed" {}))))
+        (let [from (java.io.File. ^java.io.File tmp ^String c-api-name)]
+          (when-not (or (.renameTo from (java.io.File. dir)) (file? (str dir "/lib/libwasmtime.so")))
+            (throw (ex-info (str "could not move the C API into " dir) {})))))
+      (finally (rm-tree! tmp)))))
+
+(defn- lib-path
+  "libwasmtime.so: VS_WASMTIME_LIB, else $WASMTIME_C_API/lib, else ~/.cache/vs-hosts/<release>/lib (shared with
+   term/hosts/c/build), else the older vs/.work/jvm-host copy; when none is there, the first run pre-caches the release
+   into ~/.cache/vs-hosts (sha256-checked) and uses it from then on."
+  []
+  (let [cache-dir (str (home) "/.cache/vs-hosts/" c-api-name)
+        candidates [(System/getenv "VS_WASMTIME_LIB")
+                    (some-> (System/getenv "WASMTIME_C_API") (str "/lib/libwasmtime.so"))
+                    (str cache-dir "/lib/libwasmtime.so")
+                    (str (System/getProperty "user.dir") "/../../.work/jvm-host/" c-api-name "/lib/libwasmtime.so")]]
+    (or (first (filter file? candidates))
+        (do (fetch-c-api! cache-dir) (str cache-dir "/lib/libwasmtime.so")))))
 
 (def ^:private ^SymbolLookup lookup
      (SymbolLookup/libraryLookup (Path/of ^String (lib-path) (into-array String [])) arena))
@@ -24,18 +76,89 @@
 (def ^ValueLayout i64 ValueLayout/JAVA_LONG)
 (def ^ValueLayout bool* ValueLayout/JAVA_BOOLEAN)
 
-(defn- handle ^MethodHandle [nm ret args]
-       (let [sym (.orElseThrow (.find lookup nm))
-             ^"[Ljava.lang.foreign.MemoryLayout;" a (into-array MemoryLayout args)
-             fd (if ret (FunctionDescriptor/of ret a) (FunctionDescriptor/ofVoid a))]
-            (.downcallHandle linker ^MemorySegment sym fd (into-array java.lang.foreign.Linker$Option []))))
+(defn arg
+  "a pointer or integer argument as the long every binding takes: a segment's address, else the integer"
+  ^long [x]
+  (if (instance? MemorySegment x) (.address ^MemorySegment x) (long x)))
+
+(def ^:private max-args 10)
+
+(def ^:private register-args
+  "integer/pointer parameters passed in registers on the supported conventions (SysV x86-64: 6; AAPCS64 and Apple
+   arm64: 8); a parameter past these goes on the stack"
+  6)
+
+(defn calling-convention
+  "the C calling convention of this JVM's platform when call-handle is sound on it, else nil: :sysv-x86-64 (Linux,
+   macOS, the BSDs on x86-64) or :aapcs64 (Linux and macOS on aarch64). Windows x64 and every other platform: nil"
+  []
+  (let [arch (System/getProperty "os.arch") os (.toLowerCase ^String (System/getProperty "os.name"))]
+    (when (and (== 8 (.byteSize ValueLayout/ADDRESS)) (not (.startsWith os "windows")))
+      (case arch
+        ("amd64" "x86_64") :sysv-x86-64
+        "aarch64" :aapcs64
+        nil))))
+
+(def ^:private call-handle
+  "THE downcall: one handle for every C function the host calls, (fn-address, long x 10) -> long.
+
+   Why one handle is sound, and where: on SysV x86-64 and on AAPCS64 (Apple's arm64 variant included) every integer
+   and pointer parameter travels in its own 64-bit register, or, past the registers, in an 8-byte stack slot the
+   caller owns and pops; a callee reads only the parameters it declares, so the extra zero arguments are ignored; a
+   narrower result is the low bits of the result register (bool* and JAVA_BYTE results are masked to them). It is NOT
+   sound for float or double parameters or results (other registers), for structs by value, for variadic functions,
+   or on Windows x64 or any other convention: defc refuses the first three at compile time and this handle refuses
+   other platforms when it is first made, rather than ever calling wrongly. Narrow parameters (bool*, JAVA_BYTE) are
+   passed zero-extended (0/1, 0-255), which both conventions accept; on Apple arm64 a narrow parameter on the stack
+   would be packed, so defc also refuses a narrow parameter past the register parameters.
+
+   One shape means one downcall stub and one set of method-handle adapters per JVM start, where a handle per
+   signature made the JVM generate ~200 classes (receipts/track-a/ffm-classes.txt)."
+  (delay
+    (when-not (calling-convention)
+      (throw (ex-info (str "vs.host.wasmtime: the shared downcall handle is only sound on SysV x86-64 and AAPCS64 "
+                           "(Linux/macOS on x86-64 or aarch64); this JVM is " (System/getProperty "os.name") " "
+                           (System/getProperty "os.arch") ". Give the bindings a handle per signature for this platform.")
+                      {:os (System/getProperty "os.name") :arch (System/getProperty "os.arch")})))
+    (.downcallHandle linker (FunctionDescriptor/of i64 (into-array MemoryLayout (repeat max-args i64)))
+                     (into-array java.lang.foreign.Linker$Option []))))
+
+(defn- sym ^MemorySegment [nm] (.orElseThrow (.find lookup nm)))
+
+(def ^:private int-params '#{ptr i64 bool* ValueLayout/JAVA_BYTE})
+(def ^:private narrow-params '#{bool* ValueLayout/JAVA_BYTE})
 
 (defmacro ^:private defc
-          "a C function as a Clojure fn of the same name (underscores kept): ret nil for void"
+          "a C function as a Clojure fn of the same name (underscores kept), called through call-handle. Parameters: ptr,
+   i64, bool* (passed 0/1) or ValueLayout/JAVA_BYTE (passed 0-255); result nil for void, ptr (a zero-length segment,
+   as the ADDRESS layout gives), bool*, i64 or ValueLayout/JAVA_BYTE. Anything else (float, double, a struct) is
+   refused here: such a function needs its own handle. Passing addresses as longs is safe here: every segment the host
+   passes is a native pointer or from the global arena, never freed."
           [nm ret & args]
-          (let [h (gensym "h") xs (repeatedly (count args) gensym)]
-               `(let [~h (delay (handle ~(str nm) ~ret [~@args]))]
-                     (defn ~nm [~@xs] (.invokeWithArguments ^MethodHandle @~h ^java.util.List (list ~@xs))))))
+          (when (> (count args) max-args) (throw (ex-info (str nm ": more than " max-args " parameters") {})))
+          (when-let [bad (seq (remove int-params args))]
+            (throw (ex-info (str nm ": parameter types " (vec bad) " cannot go through the shared integer handle; give this function its own handle") {})))
+          (when-not (contains? (conj int-params nil) ret)
+            (throw (ex-info (str nm ": result type " ret " cannot come back through the shared integer handle; give this function its own handle") {})))
+          (when (some narrow-params (drop register-args args))
+            (throw (ex-info (str nm ": a bool*/JAVA_BYTE parameter past the first " register-args " would be on the stack, where Apple arm64 packs it; give this function its own handle") {})))
+          (let [s (gensym "sym") xs (repeatedly (count args) gensym) r (gensym "r")
+                conv (fn [t x] (case t
+                                 bool* `(if ~x 1 0)
+                                 ValueLayout/JAVA_BYTE `(bit-and (long ~x) 0xff)
+                                 `(arg ~x)))
+                call `(long (.invokeWithArguments ^MethodHandle @call-handle
+                                                  ^java.util.List (list @~s ~@(map conv args xs)
+                                                                        ~@(repeat (- max-args (count args)) 0))))]
+               `(let [~s (delay (sym ~(str nm)))]
+                     (defn ~nm [~@xs]
+                       (let [~r ~call]
+                         ~(case ret
+                            nil nil
+                            ptr `(MemorySegment/ofAddress ~r)
+                            bool* `(not (zero? (bit-and ~r 0xff)))
+                            i64 r
+                            ValueLayout/JAVA_BYTE `(unchecked-byte ~r)))))))
 
 (defc wasm_config_new ptr)
 (defc wasmtime_config_wasm_threads_set nil ptr bool*)
@@ -94,6 +217,7 @@
 ;; the wasm-emitting backend's runner (vs.host.endive-wasm-run): precompiled modules, a captured stdout
 (defc wasmtime_module_serialize ptr ptr ptr)
 (defc wasmtime_module_deserialize ptr ptr ptr i64 ptr)
+(defc wasmtime_module_deserialize_file ptr ptr ptr ptr)
 (defc wasm_byte_vec_delete nil ptr)
 (defc wasmtime_module_delete nil ptr)
 (defc wasi_config_set_stdout_file bool* ptr ptr)
