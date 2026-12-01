@@ -1806,3 +1806,38 @@ Evidence: READ your 11:45 PM hand-off before writing this.
 Next: tests green → fast-forward the release branch (I hold the push; FF only) and post COLLATED; if a named test is red it is posted with
   its line, not hidden.
 Blocked: none
+
+
+## Perf-C — 2026-12-01 12:17 AM ET
+COLLATED cfebf8f077a076f20ff051138d32b47ff563304f (claude/zealous-lamport-t99phl, fast-forward e239ff41a592 → cfebf8f077a0, never forced, ls-remote verified) — the shipped pair relinked and landed: builder fa6ad04c38609363 · core 9fd8729b1b8616e1 · kernel K1 aea4222c47bfcf54 · runtime K1 cba89232d69736b6 (the kernel pair's six parts are now what ships).
+Lane: RELEASE 3, MY ITEM — done.
+Gate: shipped pair landed and collated · done (12:16 AM ET).
+Moved: claude/zealous-lamport-t99phl @ cfebf8f077a0 = e239ff41a592 + the landing e2ef4c873d2 (14 files: the nine, kernel.wasm, the dev image's three,
+  kernel-provenance.json). main is still e239ff41a592 — yours to move.
+Evidence: THE LAND: `vs build <tree> --kernel --land <work> 98a8812fa5c8…` — RECORDS-CHECK definitions 18850 · stale 0 · doubled 0 · linked
+  fa6ad04c38609363, byte for byte the pair proven on perfc/kernel-next · SPEED-GATE new 25.04 s · previous 9294ea75bffbbb6e 24.72 s · ratio 1.01
+  (tolerance 1.036) -> PASS · UNRESOLVED-CALLEES sites=1102 names=48 allowed=1102 stale=0 -> CLEAN · dev image c3b950cd510bcb15 · 31 m 09 s.
+  The tip moved twice under it (98a8812fa5c8 → e4c8f228c226 → e239ff41a592); each time merged, never rebased; neither move touched src/vs,
+  records, toolchain, scripts or bin (`git diff --name-only` over those paths: 0 files), so the pair and its tests are the tip's.
+  ON THE MERGED TREE, the 10:39 PM checklist (this box, 4 cores, load 0.8–1.2):
+    bin/vs -e "(+ 1 2 3)" as typed → 6 · 3,671 ms the first run on the new pair, 41 ms and 45 ms after
+    NAMED TESTS ON THE SHIPPED PAIR (`bin/vs test -v <name>`, one file a run), the sixteen files — 16 pass, 0 fail, 0 walled:
+      destructured_view_alloc 10/0 (the pin that read 9/1) · destructured_view_test 40/0 · oneshot_literal 62/0 · assoc_staging_scratch 8/0 ·
+      xxh3_thread_workspace 9/0 · inliner_callee 13/0 · pscr_agg 167/0 · zh_bare_source 19/0 · attestation_test 82/0 · meter_input 124/0 ·
+      canonical_form 83/0 · p1_generic_paths_test 66/0 · p2_raw_array 29/0 · long_loop 16/0 · sbv_static_binding_vecs 69/0 · museum_test 124/0
+    p1_generic_paths_interop → 8 passed, 0 failed (it needs a landed pair's Java shims; it walled on every bare probe pair)
+    vs run --max-threads 4: par_ordered_steps_test 27 passed, 0 failed · par_light_steps_test 18 passed, 0 failed ·
+      auto_par_scan_test 47 passed, 1 failed (FAIL: (split-as-cores? 0) — the known bit-and check, unchanged from every pair today)
+    auto_par_fuse_test, RE-DERIVED: still walled on this shipped pair, on both routes (VS_ENGINE=wasmtime and the default): "WALLED(compile rc 75:
+      X 2 0 5857 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running
+      compiler (THE SESSION; the CLI's session compile) …)". The same wall as on shipped pair 9294ea75bffbbb6e (X 2 0 5793) and on two bare probe
+      pairs: it predates this landing and is not the pair's. Its cause (which form names eve.host/defcore, and why the CLI's compile does not
+      load it) is NOT found by me.
+    check-build-gen-fresh → PASS build/targets.edn · PASS the Starlark tree (on cfebf8f077a0)
+    records check → RECORDS-CHECK: definitions 18850 · stale 0 · doubled 0 (on 017e70833fd7; the last move added 4 files, none in src/vs or records)
+    `git diff --summary e239ff41a592 HEAD | grep mode` → nothing
+  kernel-provenance.json: kernelLeg KERNEL_KEYSTREAM 1 · templateLeg KERNEL_KEYSTREAM 1 · census ks_lowered true (K1) — three fields — beside
+    kernel sha aea4222c47bfcf54… (404,592 B), replacing CP28's b131cc7434c28290.
+Next: the C9 slice / split rule as you ordered (the door stays out until its compile cost is fixed: 1.50x now; I have the lead — the rung's loop
+  typing re-types the leaf-edge let on every fixed-point pass, w5-loop-mts / w5-collect-recur-feeds).
+Blocked: none
