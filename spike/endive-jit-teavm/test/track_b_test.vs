@@ -28,11 +28,11 @@
                            with a new key and the same output; the stat memo holds the slice's sha.
 
    INPUTS (environment; the defaults are the box's prebuilt tree under $EJT_TEST_ROOT, default /tmp/ejt3-work):
-     EJT_SLICE        the slice module (the default 4..8 build)            <root>/out-slice-d8/slice.wasm
+     EJT_SLICE        the slice module (the default 4..8 build)            <root>/out-slice-p1/slice.wasm
      EJT_GEN_PROG/MINI endive's generated classes of each program         <root>/dump-prog, <root>/dump-mini
      EJT_RT           endive's runtime classes                             <root>/rt
      EJT_PROG/MINI    the programs                                         <root>/fx/prog.wasm, <root>/fx/mini.wasm
-     EJT_SLICE_CP     the JVM class path of MethodSlice                    <root>/slice-cls3:<root>/tcp.txt's
+     EJT_SLICE_CP     the JVM class path of MethodSlice                    <root>/slice-cls4:<root>/tcp.txt's
      EJT_EQUIV_CP     the JVM class path of SliceEquiv                     <root>/eq-cls2:EJT_SLICE_CP:<root>/ecpw.txt's
      EJT_SLICE_TOOL   ejt-slice.vs's module                                <root>/vsout2/ejt-slice.wasm
      EJT_WORK         scratch (made; never removed)                        <root>/track-b-test
@@ -52,12 +52,12 @@
 (defn- cp-file [f] (when (s/exists? f) (str/trim (slurp f))))
 
 (def in
-  {:slice (env "EJT_SLICE" (str root "/out-slice-d8/slice.wasm"))
+  {:slice (env "EJT_SLICE" (str root "/out-slice-p1/slice.wasm"))
    :gen {"prog" (env "EJT_GEN_PROG" (str root "/dump-prog")) "mini" (env "EJT_GEN_MINI" (str root "/dump-mini"))}
    :rt (env "EJT_RT" (str root "/rt"))
    :program {"prog" (env "EJT_PROG" (str root "/fx/prog.wasm")) "mini" (env "EJT_MINI" (str root "/fx/mini.wasm"))}
-   :slice-cp (env "EJT_SLICE_CP" (str root "/slice-cls3:" (cp-file (str root "/tcp.txt"))))
-   :equiv-cp (env "EJT_EQUIV_CP" (str root "/eq-cls2:" root "/slice-cls3:" (cp-file (str root "/tcp.txt")) ":"
+   :slice-cp (env "EJT_SLICE_CP" (str root "/slice-cls4:" (cp-file (str root "/tcp.txt"))))
+   :equiv-cp (env "EJT_EQUIV_CP" (str root "/eq-cls2:" root "/slice-cls4:" (cp-file (str root "/tcp.txt")) ":"
                                       (cp-file (str root "/ecpw.txt"))))
    :tool (env "EJT_SLICE_TOOL" (str root "/vsout2/ejt-slice.wasm"))
    :work (env "EJT_WORK" (str root "/track-b-test"))

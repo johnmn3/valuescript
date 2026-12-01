@@ -585,3 +585,57 @@ interleaved, n = 15 each, 2026-11-30:
 
 **Not done:** TeaVM's own `Inlining` pass in the slice. It needs TeaVM's dependency info, a rebuilt slice (about
 10 minutes) and new JVM references. The linker reached the target without it.
+
+### 7.12 Named tests, and pages() moved to the producer (John, 8:10 PM round)
+
+**The tests.** `spike/endive-jit-teavm/test/track_b_test.vs` (`ns ejt.track-b-test`) holds six named checks. Each
+prints `PASS|FAIL <name> (ms)` and its receipts. The program exits 0 when every selected check passes, 1 when one
+fails and 2 when an input is missing. Name checks on the command line to run only those:
+
+- `slice-byte-identity`: the 66 units in `test/units.txt` come out of slice.wasm byte for byte as they do from the
+  JVM MethodSlice.
+- `jvm-value-equality`: SliceEquiv compares the units' results with endive's interpreted results on the fib hot
+  methods (654, 2204, 48, 767, 768) and the mini-core ones (664, 665, 191, 48, 27, 779). A negative control (func_654
+  checked against func_48's slice, 8 checks) must fail.
+- `heap-cap-clean-oom`: mini 4382, 4997 and 8127 at the 4..8 MiB cap end in TeaVM's out-of-memory abort (rc 134),
+  never an out-of-bounds trap.
+- `link-fib` and `link-mini`: ejt-link links the units the in-wasm slice produced. The linked module's import set
+  must be unchanged (`--imports`). The linked module must print `196418` / `:mini.core/ok` on wasmtime and vs-aot,
+  and so must the `--no-inline --no-intrinsics` variant on wasmtime.
+- `cache-key-memo`: on a fresh cache, a first lookup misses, a second hits the same entry, and a byte copy hits. A
+  slice with a 5-byte custom section appended misses under a new key and gives the same bytes. The stat memo holds
+  the slice's sha.
+
+**Run it on the box.** The full run takes 144 s at load about 8:
+
+    bin/vs compile spike/endive-jit-teavm/test/track_b_test.vs -o T.wasm
+    VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ T.wasm [check …]
+
+The test does not rebuild slice.wasm (about 3–10 minutes), the endive dumps or the JVM class dirs. It reads them as
+prebuilt fixtures, named by env vars (EJT_*; see the ns doc), with defaults under EJT_TEST_ROOT=/tmp/ejt3-work.
+
+**Why it is not a `vs test` deftest.** MEASURED: `vs test` runs each program with only its own directory preopened,
+and `(vs.host/serves? :proc)` is false there. The checks need processes: java, wasmtime, cc and vs-aot. So the tests
+run as a program under `vs-aot --host`, the way ejt-slice.vs runs. They are spike files, not `:paths ["src"]`
+namespaces, so build/targets.edn does not change. Checked on the merged tree with `bin/vs toolchain/<tool>.vs .`:
+
+- build-gen gave 553 targets with no diff;
+- build-starlark gave 55 files with no diff;
+- check-build-gen-fresh gave PASS on both halves.
+
+(With an absolute root these tools cannot see the path in the guest and report a false FAIL.)
+
+**pages() at the producer.** TeaVM 0.14.1's wasm model has `WasmMemoryGrow` but no memory-size expression, so the
+lowering itself cannot emit `memory.size`. MethodSlice therefore rewrites after rendering, as it already does in
+widenSharedMemoryImport. `pagesAsMemorySize` walks each body instruction by instruction. It turns each
+`i32.const 0; memory.grow 0` into `memory.size 0; nop; nop`, which has the same length, so no offsets move. A body
+with an opcode it does not know is left as it is.
+
+Effect on the JVM outputs: 63 of the 66 units are unchanged. The 3 with pages() (fib 767, mini 767, mini 358) now
+carry memory.size and validate. In slice.wasm a2378f3f937b, rebuilt from this source, all 6 checks pass. ejt-link's
+rewrite stays as a fallback for units from older slices, and it rewrites nothing in current units.
+
+**The atomic alignment check stays in the linker.** Dropping it is sound only where `env.atomic.*` is bound to wasm
+atomics, which trap on a misaligned address themselves. ejt-link binds them that way. SliceEquiv binds the same
+imports to endive's `Memory.atomic*` (a JVM VarHandle), so the unit has to keep endive's check. This is a property of
+the binder, not of the lowering (§7.11; noted in ejt-link.c).
