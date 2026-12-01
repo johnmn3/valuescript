@@ -2158,3 +2158,17 @@ Evidence: HAND GATE before the build — the same code as a program over the shi
   a 100,000-long vector, which still splits; no pin is edited.
 Next: the pair's proof, compile time first; then step 2, chunk arities for the built-in stages (the kernel landing).
 Blocked: nothing. Open with you: the landing of perfc/c9-long-loop c688419ed54b (02:42 AM entry).
+
+## Perf-C — 2026-12-01 03:32 AM ET
+Lane: the cursor contract, step 1 (the vector as its first source) — pair built, proof running.
+Gate: (reduce + 0 v) over a vector of longs ~25-30 ns an element at one thread; four threads faster than one from 65,536
+  elements; vec_cursor_test and the named tests as written.
+Moved: perfc/vec-cursor f5fbe7ca814 — sources, records (definitions 18,858 · stale 0 · doubled 0), test, benches.
+  Probe pair a03316e9f0e62b8e (core harvest 178 s; the build's own harvest of one analyzer record + link 1,104 s).
+  Also banked: bench/perfc/xf_held_rows.vs and its baseline on the shipped pair — a transducer that arrives as a value
+  costs 1,833-4,809 ns an element over a 1,000-long vector (sequence 4,261-4,375; transduce … conj [] 7,478-9,233), the
+  same for core's fn values and the program's own: the per-element stage walk with a boxed accumulator, not the stages.
+Evidence: bench/perfc/runs-2026-12-01/vec-cursor-hand-gate.txt, xf-held-shipped-fa6ad04c.txt; the proof's receipt follows.
+Next: the proof's numbers; then step 2, the chunk-level step for transduce / into / sequence over a vector — in core, one
+  typed loop a chunk with the accumulator raw (no kernel landing needed for the first cut).
+Blocked: nothing. Open with you: the landing of perfc/c9-long-loop c688419ed54b.
