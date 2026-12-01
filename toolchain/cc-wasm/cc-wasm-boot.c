@@ -50,14 +50,17 @@ static void cwasm_init(void) {
   char w[PATH_MAX], tmp[PATH_MAX + 128], lk[PATH_MAX + 128];
   struct stat st;
   CWASM[0] = 0;
-  if ((off && !strcmp(off, "0")) || !which(wasmtime_bin(), w, sizeof w) || stat(w, &st) != 0) return;
+  struct stat ms;
+  if ((off && !strcmp(off, "0")) || !which(wasmtime_bin(), w, sizeof w) || stat(w, &st) != 0 || stat(MODULE, &ms) != 0) return;
   {
     char base[PATH_MAX];
     snprintf(base, sizeof base, "%s", MODULE);
     size_t L = strlen(base);
     if (L > 5 && !strcmp(base + L - 5, ".wasm")) base[L - 5] = 0;
-    snprintf(CWASM, sizeof CWASM, "%s.%llx-%llx-%llx.cwasm", base, (unsigned long long) st.st_ino,
-             (unsigned long long) st.st_size, (unsigned long long) st.st_mtime);
+    /* keyed by the wasmtime binary and by the module file itself (a module replaced in place never reuses the old code) */
+    snprintf(CWASM, sizeof CWASM, "%s.%llx-%llx-%llx.%llx-%llx.cwasm", base, (unsigned long long) st.st_ino,
+             (unsigned long long) st.st_size, (unsigned long long) st.st_mtime, (unsigned long long) ms.st_size,
+             (unsigned long long) ms.st_mtime);
   }
   if (access(CWASM, R_OK) == 0) return;
   snprintf(lk, sizeof lk, "%s.lock", CWASM);
