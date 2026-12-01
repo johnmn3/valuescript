@@ -68,7 +68,16 @@
                    (assoc m nm {:med (median ms) :lo (apply min ms) :hi (apply max ms) :ans (:ans (first rs))})))
                {} names)])))
 
-(defn f1 [x] (format "%.1f" (double x)))
+;; one decimal, half up, WITHOUT `format`: on the shipped pair fa6ad04c (format "%.1f" 0.0949) — and 0.049, 0.0104: any
+;; value under 0.1 of more than one digit — throws ClassCastException "not a character" (core.vs prog-h-fmt-round reads
+;; the whole digit string as one char when it keeps no digit). MEASURED 2026-12-01: this tool stopped on its last row,
+;; with no geomean, the first time a ratio fell under 0.1.
+(defn f1 [x]
+  (let [d (double x)
+        neg (< d 0.0)
+        a (if neg (- 0.0 d) d)
+        r (long (+ (* a 10.0) 0.5))]
+    (str (if neg "-" "") (quot r 10) "." (rem r 10))))
 
 (defn pad [s n] (let [s (str s)] (if (< (count s) n) (str s (apply str (repeat (- n (count s)) " "))) s)))
 
