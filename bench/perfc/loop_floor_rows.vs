@@ -1,7 +1,7 @@
 (ns perfc.loop-floor-rows)
 ;; Perf-C probe: what makes a plain counted loop cost ~200 ns an iteration in prim_rows.clj and ~1 ns in fuse_rows.vs.
 ;; One variable a row: where the bound comes from, and what the loop body adds.  args: <n as text>
-;; VS_ENGINE=wasmtime VS_WORKERS=1 vs run bench/perfc/loop_floor_rows.vs 100000
+;; VS_ENGINE=wasmtime VS_MAX_THREADS=1 vs run bench/perfc/loop_floor_rows.vs 100000
 
 (defn sum-to [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc)))
 (defn sum-to-long [n] (let [n (long n)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc))))
