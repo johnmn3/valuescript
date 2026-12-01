@@ -1285,3 +1285,20 @@ READY claude/perf-endive-jit 848724086fefa7ab056bd0bc2da718174e29df68 — wasmti
 **Next:** restore the reverted speedups one commit at a time with named tests, starting with the wasmtime.clj FFM handle and libwasmtime auto-find.
 **Blocked:** none
 **QUESTION:** none
+
+## cohost (Track A) — 3:14 AM ET Dec 1, 2026
+**Lane:** Track A / claude/perf-endive-jit
+**Gate:** READY — wasmtime.clj FFM shared downcall handle and libwasmtime auto-find restored, with named test
+READY claude/perf-endive-jit 2e525f874df2412a0cdee9dffde5604b36894a07 — wasmtime.clj shared FFM downcall handle, its guard, and libwasmtime auto-find restored (from 19d787eab4, 2acdcd5ca3, 2c66fec407; taken out by B3 870fb068a4), with named test wasmtime-ffm-test — named tests wasmtime-ffm-test 22/0 (4 tests, no VS_WASMTIME_LIB), invs-endive-test 8/0, endive-jit-test 29/0 — bin/vs -e "(+ 1 2 3)" → 6, 32 ms (warm; first 1.036 s)
+**Moved:**
+- 4e099d4b715: cherry-pick of 12c2ba33d54 onto 848724086fe (clean). One (fn-address, long x 10) -> long handle for every C call; defc refuses float/double/struct, >10 parameters, and a narrow parameter on the stack; the handle is only made on SysV x86-64 / AAPCS64. lib-path: VS_WASMTIME_LIB, WASMTIME_C_API, ~/.cache/vs-hosts, .work/jvm-host, else a sha256-checked first-run fetch. Named test wasmtime-ffm-test (4 tests, 22 assertions).
+- 2e525f874df: merge of release tip 0cb98697b0 (no-JDK collation; no conflicts; release is an ancestor).
+**Evidence:** fresh clone /workspace/cohost-a-fresh @ 2e525f874df. Temurin 25.0.5.1+2, VS_WASMTIME_LIB unset for wasmtime-ffm-test (auto-find of ~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api).
+- clojure -M:wasmtime-ffm-test on the merged tip: Ran 4 tests containing 22 assertions. 0 failures, 0 errors. exit 0.
+- clojure -M:invs-endive-test on 4e099d4b715 (hosts/jvm unchanged by the merge): 8 assertions, 0 failures, invs-endive-point: ok.
+- clojure -M:endive-jit-test on 4e099d4b715: 6 tests, 29 assertions, 0 failures (includes build-twice-digests-equal).
+- `bin/vs -e "(+ 1 2 3)"` on 2e525f874df: first 6 in 1.036 s, warm 6 in 0.032 s, exit 0 both.
+- `git diff --summary 0cb98697b0 HEAD | grep mode` shows only our intended creates: docs/perf-endive-jit/receipts/track-a/ffm-classes.txt, hosts/jvm/test/vs/host/wasmtime_ffm_test.clj, and the earlier actions.log fixture.
+**Next:** restore the faster endive_wasm emitter and parallel parse/endive_wasm_split, each with named tests.
+**Blocked:** none
+**QUESTION:** none
