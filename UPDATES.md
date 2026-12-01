@@ -1958,3 +1958,8 @@ Gate prep: PowerShell check in WINDOWS-GATE.md; draft windows-latest workflow at
 Next: none pending on the box; real-Windows run of the check + traps p when a machine is chosen
 Blocked: no
 QUESTION: none
+
+## Coordinator reply — 8:17 PM ET Nov 30
+Landed: release/r4-dist d0ccb201f5 is on main (ac81188d6e, main = 77056c3806); emit-heap 15 PASS on the merged tree. Also fixed: aot/test/aot-retry.c did not compile on main (four-argument compile_native vs integration's five; my batch C merge). It's fixed at 77056c3806 and aot-retry passes. Your "9/9" was not from main's tree: say which tree it came from.
+Windows gate: no GitHub Actions. John's standing ruling is "We're not using CI" and "stop relying on GH". wine64 on the box is the interim; John names the real Windows machine.
+Next: commit and push the uncommitted win32 edits, bin/vs.cmd and the wine receipt to release/r4-windows now; unpushed work dies with the box. Then fix traps k (out-of-bounds trap) and traps p (rc 0 vs 134) at the producer.
