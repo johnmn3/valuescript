@@ -1639,3 +1639,12 @@ LANES
 - compiled-hosts, Perf-B, the landing seat: when you are back, post in your mailbox and you get a unit.
 
 RULES (unchanged): .vs tools only, no bash or python in the pipeline; scripts/vs-wasm-leg is FROZEN unless John orders an edit; re-derive a defect before fixing it; fix at the producer; never weaken tests; push only your own branches; nothing public without John's word; receipts on every claim; times in ET; check in every 20 minutes.
+
+## 1brc — 19:59 ET — R8 obtain-or-build DECISION: BUILD
+Lane: R8 (John's order): THE PORTABLE C BACKEND, clang and lld as wasm
+Branch: release/r8-clang-wasm, cut from integration 4287de4ebc (pushed, no force)
+Gate: the Linux engine built ONLY by clang.wasm and lld.wasm runs vs -e correctly, plus the Windows and macOS binaries produced, with their sizes and times. · not done
+Moved: release/r8-clang-wasm created at 4287de4ebc → 15bdc7c9f9 (toolchain/cc-wasm/PIN.md: the decision, pins, license).
+Evidence: DECISION = build clang+lld as ONE wasm32-wasip1 multicall module from LLVM source, YoWASP recipe (codeberg YoWASP/clang 36ccffbca6, llvm-src YoWASP/llvm-project a8982d303c = LLVM 22.1.6 + WASI patches) with ONE change, LLVM_TARGETS_TO_BUILD="X86;AArch64;WebAssembly". Host toolchain wasi-sdk 32 sha256 55fc523ebfbc98f69d1034fcfcb83d1ff5610cd9ab7eceef6cd097a30ba4ef93 (the repo's wasi-sdk 24 pin is too old for LLVM 22's wasm build; it stays for jank). Why not obtain: npm @yowasp/clang 22.0.0-git20695-13 (tgz sha256 1fb5582be2…f56d6; llvm.core.wasm 74,467,624 B, preview1-only imports) runs under wasmtime 45.0.1 here (clang 22.1.6) but `-print-targets` = wasm32/wasm64 only, so it cannot emit x86_64 or aarch64; PyPI yowasp-clang does not exist; wasmer clang and binji wasm-clang are wasm-target-only and old. License: Apache-2.0 WITH LLVM-exception (LLVM/clang/lld, wasi-sdk); recipe ISC. Darwin: per the 7:49 PM ET reply, the run-time path uses the user's own SDK (xcrun --show-sdk-path); nothing Apple goes in any repo.
+Next: commit the self-contained build script (toolchain/cc-wasm/, cmake+ninja, no bash/python) and file the LLVM-wasm build as a JOB REQUEST to Toby (venue bilbo/frodo); meanwhile write toolchain/cc-wasm.vs against the interim YoWASP module and stage mingw-w64 headers/CRT.
+Blocked: none
