@@ -12,10 +12,11 @@
    `clang -### -fuse-ld=lld …` on the objects prints the linker's command line, and this driver runs that linker
    (the multicall module's ld.lld / lld-link / ld64.lld) on it.
 
-   Defaults (each only when the caller did not say): --target=x86_64-unknown-linux-gnu; -resource-dir <the module's
+   Defaults (each only when the caller did not say): --target=<the host's> (x86_64|aarch64-unknown-linux-gnu,
+   arm64|x86_64-apple-macos11, x86_64-w64-windows-gnu; VS_CC_WASM_TARGET overrides); -resource-dir <the module's
    resource/>; for a *-linux-gnu target --sysroot=/ (the module was built with DEFAULT_SYSROOT=/usr, a WASI
    choice); for *-windows-gnu --sysroot=$VS_CC_WASM_MINGW (default /usr/x86_64-w64-mingw32 — mingw-w64's headers
-   and CRT, redistributable); for *-apple-darwin -isysroot $SDKROOT (the user's own SDK: `xcrun --show-sdk-path`;
+   and CRT, redistributable); for *-apple-* -isysroot $SDKROOT, else `xcrun --show-sdk-path` (the user's own SDK;
    no Apple file is shipped).
 
    Env: VS_CC_WASM the module (default $XDG_CACHE_HOME/vs/cc-wasm/llvm-<x86_64|aarch64>.wasm by the host's CPU —
@@ -89,15 +90,33 @@
   (or (some #(when (str/starts-with? % "--target=") (subs % 9)) args)
       (let [i (pos-of args "-target")] (when (>= i 0) (nth args (inc i) nil)))))
 
+(defn- sh-out [argv]
+  (try (let [r (h/proc-run argv {:out :capture :err :null})] (when (= 0 (:exit r)) (str/trim (str (:out r)))))
+       (catch Exception _ nil)))
+
+(defn- host-triple
+  "the target when the caller names none: the host's own (VS_CC_WASM_TARGET overrides) — so the same build.c, run with
+   CC = the launcher, makes a Linux ELF on Linux, a Mach-O on a Mac and a PE on Windows"
+  []
+  (or (let [v (System/getenv "VS_CC_WASM_TARGET")] (when (and v (not= v "")) v))
+      (let [a (or (host-arch) "x86_64")
+            os (if (= "Windows_NT" (System/getenv "OS")) "Windows" (or (sh-out ["uname" "-s"]) "Linux"))]
+        (cond (= os "Darwin") (str (if (= a "aarch64") "arm64" a) "-apple-macos11")
+              (= os "Windows") (str a "-w64-windows-gnu")
+              :else (str a "-unknown-linux-gnu")))))
+
 (defn- defaults
   "the caller's clang args with the driver's defaults added where the caller said nothing"
   [args]
-  (let [t (or (target-of args) "x86_64-unknown-linux-gnu")
+  (let [t (or (target-of args) (host-triple))
         sys? (or (has-prefix? args "--sysroot") (has-prefix? args "-isysroot"))
         sysroot (cond sys? []
                       (str/includes? t "linux") ["--sysroot=/"]
                       (str/includes? t "windows") [(str "--sysroot=" (env "VS_CC_WASM_MINGW" "/usr/x86_64-w64-mingw32"))]
-                      (str/includes? t "darwin") (if-let [s (System/getenv "SDKROOT")] ["-isysroot" s] [])
+                      (or (str/includes? t "darwin") (str/includes? t "apple"))
+                      (if-let [s (or (let [v (System/getenv "SDKROOT")] (when (and v (not= v "")) v))
+                                     (sh-out ["xcrun" "--show-sdk-path"]))]
+                        ["-isysroot" s] [])
                       :else [])]
     (vec (concat ["-working-directory" (env "PWD" "/")]
                  (when-not (target-of args) [(str "--target=" t)])
