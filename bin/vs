@@ -83,7 +83,7 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
         P="$c/printer/$h/$xe"; W="$t/w"; L="$t/l"; mkdir -p "$W" "$L" || return 1
         printf '(def vs-e-render\n%s\n)\n' "$R" > "$W/e.vs" && printf '%s\n' "$a" >> "$W/e.vs" || return 1
         while IFS= read -r l; do av+=("$l"); done < <(VS_SOURCE_DIR="$t" bash "$r/scripts/vs-wasm-leg" --print-argv compile "$W/e.vs" 2>/dev/null)
-        n=${#av[@]}; [ $n -gt 6 ] && [ "${av[n-4]}" = compile ] && [ "${av[n-3]}" = link ] && [ "${av[n-1]}" = e.vs ] && [ "${av[n-5]}" = "$A" ] || return 1
+        n=${#av[@]}; [ $n -gt 6 ] && [ "${av[n-4]}" = compile ] && [ "${av[n-3]}" = link ] && [ "${av[n-1]}" = e.vs ] && [ "${av[n-5]}" -ef "$A" ] && A="${av[n-5]}" || return 1
         for l in "${av[@]}"; do [ "$l" = test ] && return 1; done
         for ((i = 0; i < n - 5; i++)); do case "${av[i]}" in *::/vs1-src|*::/vs1-cwd) fd+=(--dir "${av[i]}") ;; esac; done
         av=("${av[@]:0:n-4}")   # wasmtime run … <builder>
