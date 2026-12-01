@@ -3491,8 +3491,8 @@
 ;; The prototype's fields hold 1 … n, so a slot naming an INT32 block (type word -791621423, payload @+16) names its field.
 (defn rec-layout [qname names]
   (let [n (form-count names)
-        m (loop [i 0 m (vs.core/rt-passoc (vs.core/rt-map0) (keyword "vs-type") qname)]
-            (if (< i n) (recur (+ i 1) (vs.core/rt-passoc m (keyword (form-nth names i)) (+ i 1))) m))
+        m (loop [i 0 m (vs.core/rt-passoc (vs.core/rt-map0) (vs.core/prog--keyword--1 "vs-type") qname)]
+            (if (< i n) (recur (+ i 1) (vs.core/rt-passoc m (vs.core/prog--keyword--1 (form-nth names i)) (+ i 1))) m))
         x (vs.core/rt-addr m)
         none (make-vector (reader-accum-new))]
     (if (if (< n 62) (if (= (bit-and (mmap/i32 (+ x 256)) 255) 237) (= (mmap/i32 (+ x 257)) (+ n 1)) false) false)
@@ -3673,7 +3673,7 @@
                 (cond
                   (= hn r) f
                   (local-head? hn scope) (make-list (rv-sub-from f 1 r names temps scope ns))
-                  (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (rem (form-count (form-nth f 1)) 2)) false) false) false)
+                  (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (bit-and (form-count (form-nth f 1)) 1)) false) false) false)
                   (rv-sub-let f r names temps scope ns)
                   (or (= hn "if") (= hn "do") (= hn "recur") (= hn "when") (= hn "when-not") (= hn "if-not") (= hn "and")
                       (= hn "or") (= hn "cond"))
@@ -3726,7 +3726,7 @@
     nil
     (if (java-lowering? ns)
       (if (if (rv-usym? head) (if (= (reader-symbol-name head) "let") (not (local-head? "let" scope)) false) false)
-        (if (if (> (form-count form) 2) (if (form-vector? (form-nth form 1)) (= 0 (rem (form-count (form-nth form 1)) 2)) false) false)
+        (if (if (> (form-count form) 2) (if (form-vector? (form-nth form 1)) (= 0 (bit-and (form-count (form-nth form 1)) 1)) false) false)
           (rv-let-form form scope ns)
           nil)
         (let [d (rv-direct-form form scope ns)] (if (nil? d) (rv-rfield-form form scope ns) d)))
