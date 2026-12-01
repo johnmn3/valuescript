@@ -1,0 +1,263 @@
+/*
+ * cc-wasm-boot — a C compiler command that IS clang.wasm + lld.wasm on wasmtime, with no other native program: the
+ * compiler of a fresh clone's first build (bin/vs builds this file with clang.wasm itself, then aot/build.c with it,
+ * then the engine through it: VS_ENGINE_CC), and of the cc-wasm driver's own native object under the cc-wasm launcher
+ * (vs-aot.c cc_name: the launcher's host needs a compiler that is not the launcher; before this, the host cc).
+ *
+ *   cc-wasm-boot [clang args…]     compile (-c, -S, -E, …: one clang run) or compile-and-link (each source to an
+ *                                  object beside the output, `clang -###` for the link line, lld run on it, chmod +x)
+ *
+ * The same defaults as toolchain/cc-wasm.vs (the driver it stands in for): --target=<the host's>, -resource-dir <the
+ * module's resource/>, --sysroot=/ for *-linux-gnu, -isysroot $SDKROOT or `xcrun --show-sdk-path` on a Mac, and
+ * -working-directory $PWD (clang in WASI has no cwd). The module: $VS_CC_WASM, else <cache>/vs/cc-wasm/<pin.h's
+ * module for this CPU>, fetched by digest on first use (cc-wasm.c fetch_module). wasmtime: $WASMTIME_BIN, $WASMTIME,
+ * else wasmtime on PATH. Nothing here calls vs-aot or the cc-wasm launcher, so it cannot recurse.
+ */
+#define main cc_wasm_launcher_main
+#include "cc-wasm.c"
+#undef main
+
+static const char *wasmtime_bin(void) {
+  const char *w = getenv("WASMTIME_BIN");
+  if (!w || !*w) w = getenv("WASMTIME");
+  return w && *w ? w : "wasmtime";
+}
+
+static char MODULE[PATH_MAX], MODDIR[PATH_MAX], RESDIR[PATH_MAX + 16], BINDIR[PATH_MAX + 16], CWD[PATH_MAX];
+
+static int module_init(void) {
+  const char *m = getenv("VS_CC_WASM"), *x = getenv("XDG_CACHE_HOME"), *hm = getenv("HOME");
+  if (m && *m) snprintf(MODULE, sizeof MODULE, "%s", m);
+  else {
+    char dir[PATH_MAX - 64];
+    if (x && *x) snprintf(dir, sizeof dir, "%s/vs/cc-wasm", x);
+    else snprintf(dir, sizeof dir, "%s/.cache/vs/cc-wasm", hm && *hm ? hm : "");
+    snprintf(MODULE, sizeof MODULE, "%s/" CC_WASM_PIN_MOD, dir);
+    if (access(MODULE, F_OK) != 0) {
+      const char *nf = getenv("VS_CC_WASM_NO_FETCH");
+      if (nf && *nf && strcmp(nf, "0")) { fprintf(stderr, "cc-wasm-boot: no module at %s (VS_CC_WASM_NO_FETCH)\n", MODULE); return 0; }
+      if (!fetch_module(dir)) { fprintf(stderr, "cc-wasm-boot: the module fetch failed\n"); return 0; }
+    }
+  }
+  snprintf(MODDIR, sizeof MODDIR, "%s", MODULE);
+  { char *s = strrchr(MODDIR, '/'); if (s) *s = 0; else snprintf(MODDIR, sizeof MODDIR, "."); }
+  const char *r = getenv("VS_CC_WASM_RESOURCE");
+  snprintf(RESDIR, sizeof RESDIR, "%s", r && *r ? r : "");
+  if (!*RESDIR) snprintf(RESDIR, sizeof RESDIR, "%s/resource", MODDIR);
+  snprintf(BINDIR, sizeof BINDIR, "%s/bin/", MODDIR);
+  if (!getcwd(CWD, sizeof CWD)) snprintf(CWD, sizeof CWD, "/");
+  return 1;
+}
+
+/* the wasmtime argv prefix that runs multicall `tool` of the module; n slots used */
+static int engine(char **a, const char *tool) {
+  static char pwd[PATH_MAX + 8], tmp[PATH_MAX + 16];
+  const char *t = getenv("TMPDIR");
+  int n = 0;
+  snprintf(pwd, sizeof pwd, "PWD=%s", CWD);
+  snprintf(tmp, sizeof tmp, "TMPDIR=%s", t && *t ? t : "/tmp");
+  a[n++] = (char *) wasmtime_bin(); a[n++] = "run"; a[n++] = "-C"; a[n++] = "cache=y"; a[n++] = "-W";
+  a[n++] = "max-wasm-stack=8388608"; a[n++] = "--dir"; a[n++] = "/::/"; a[n++] = "--env"; a[n++] = pwd;
+  a[n++] = "--env"; a[n++] = tmp; a[n++] = "--argv0"; a[n++] = (char *) tool; a[n++] = MODULE;
+  return n;
+}
+
+static int run_argv(char **a) {
+  pid_t pid;
+  int st = 0;
+  if (getenv("VS_CC_WASM_VERBOSE")) { fprintf(stderr, "cc-wasm-boot:"); for (char **p = a; *p; p++) fprintf(stderr, " %s", *p); fprintf(stderr, "\n"); }
+  if (posix_spawnp(&pid, a[0], 0, 0, a, environ) != 0) { fprintf(stderr, "cc-wasm-boot: cannot run %s\n", a[0]); return 127; }
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + (WIFSIGNALED(st) ? WTERMSIG(st) : 0);
+}
+
+static int has_prefix(int argc, char **argv, const char *p) {
+  for (int i = 0; i < argc; i++) if (!strncmp(argv[i], p, strlen(p))) return 1;
+  return 0;
+}
+static const char *target_of(int argc, char **argv) {
+  for (int i = 0; i < argc; i++) {
+    if (!strncmp(argv[i], "--target=", 9)) return argv[i] + 9;
+    if (!strcmp(argv[i], "-target") && i + 1 < argc) return argv[i + 1];
+  }
+  return 0;
+}
+static const char *host_triple(void) {
+  const char *v = getenv("VS_CC_WASM_TARGET");
+  if (v && *v) return v;
+#if defined(__APPLE__)
+#if defined(__aarch64__)
+  return "arm64-apple-macos11";
+#else
+  return "x86_64-apple-macos11";
+#endif
+#elif defined(__aarch64__)
+  return "aarch64-unknown-linux-gnu";
+#else
+  return "x86_64-unknown-linux-gnu";
+#endif
+}
+
+/* one line of a command's stdout (trimmed), or 0 */
+static char *capture_line(char *const argv[], char *buf, size_t n) {
+  int p[2];
+  pid_t pid;
+  posix_spawn_file_actions_t fa;
+  if (pipe(p) != 0) return 0;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_adddup2(&fa, p[1], 1);
+  posix_spawn_file_actions_addclose(&fa, p[0]);
+  int r = posix_spawnp(&pid, argv[0], &fa, 0, argv, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  close(p[1]);
+  if (r != 0) { close(p[0]); return 0; }
+  size_t k = 0;
+  ssize_t g;
+  while (k + 1 < n && (g = read(p[0], buf + k, n - 1 - k)) > 0) k += (size_t) g;
+  buf[k] = 0;
+  close(p[0]);
+  int st;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  buf[strcspn(buf, "\r\n")] = 0;
+  return WIFEXITED(st) && WEXITSTATUS(st) == 0 && *buf ? buf : 0;
+}
+
+/* the driver's defaults ahead of the caller's args into a (from slot n); returns the new n */
+static int defaults(char **a, int n, int argc, char **argv) {
+  static char tgt[128], rd[PATH_MAX + 32], sdk[PATH_MAX];
+  const char *t = target_of(argc, argv);
+  a[n++] = "-working-directory"; a[n++] = CWD;
+  if (!t) { t = host_triple(); snprintf(tgt, sizeof tgt, "--target=%s", t); a[n++] = tgt; }
+  if (!has_prefix(argc, argv, "-resource-dir")) { a[n++] = "-resource-dir"; a[n++] = RESDIR; (void) rd; }
+  if (!has_prefix(argc, argv, "--sysroot") && !has_prefix(argc, argv, "-isysroot")) {
+    if (strstr(t, "linux")) a[n++] = "--sysroot=/";
+    else if (strstr(t, "apple") || strstr(t, "darwin")) {
+      const char *s = getenv("SDKROOT");
+      char *x[] = {"xcrun", "--show-sdk-path", 0};
+      if (s && *s) snprintf(sdk, sizeof sdk, "%s", s);
+      else if (!capture_line(x, sdk, sizeof sdk)) sdk[0] = 0;
+      if (*sdk) { a[n++] = "-isysroot"; a[n++] = sdk; }
+    }
+  }
+  return n;
+}
+
+static int source_p(const char *s) {
+  static const char *ext[] = {".c", ".cc", ".cpp", ".cxx", ".s", ".S", ".m", 0};
+  if (*s == '-') return 0;
+  size_t L = strlen(s);
+  for (int i = 0; ext[i]; i++) { size_t e = strlen(ext[i]); if (L > e && !strcmp(s + L - e, ext[i])) return 1; }
+  return 0;
+}
+
+/* split one `clang -###` line ( "a" "b" … , backslash escapes) into argv; returns the count */
+static int unquote(char *line, char **out, int max) {
+  int n = 0;
+  char *p = line, *w;
+  while (*p && n < max - 1) {
+    while (*p == ' ') p++;
+    if (*p != '"') break;
+    p++;
+    w = p;
+    out[n++] = w;
+    while (*p && *p != '"') { if (*p == '\\' && p[1]) p++; *w++ = *p++; }
+    if (*p == '"') p++;
+    *w = 0;
+  }
+  out[n] = 0;
+  return n;
+}
+
+static int link_(int argc, char **argv) {
+  char **flags = calloc((size_t) argc + 64, sizeof *flags), **objs = calloc((size_t) argc + 1, sizeof *objs);
+  char **srcs = calloc((size_t) argc + 1, sizeof *srcs);
+  const char *out = "a.out";
+  int nf = 0, ns = 0, rc = 0;
+  char base[PATH_MAX + 8];
+  for (int i = 0; i < argc; i++) {
+    if (!strcmp(argv[i], "-o") && i + 1 < argc) out = argv[++i];
+    else if (!strncmp(argv[i], "-o", 2) && argv[i][2]) out = argv[i] + 2;
+    else if (source_p(argv[i])) srcs[ns++] = argv[i];
+    else flags[nf++] = argv[i];
+  }
+  if (*out == '/') snprintf(base, sizeof base, "%s", out); else snprintf(base, sizeof base, "%s/%s", CWD, out);
+  for (int i = 0; i < ns && rc == 0; i++) {
+    char **a = calloc((size_t) nf + 64, sizeof *a);
+    int n = engine(a, "clang");
+    objs[i] = malloc(strlen(base) + 32);
+    sprintf(objs[i], "%s.cc-wasm.%d.o", base, i);
+    n = defaults(a, n, nf, flags);
+    for (int k = 0; k < nf; k++) a[n++] = flags[k];
+    a[n++] = "-Wno-unused-command-line-argument"; a[n++] = "-c"; a[n++] = srcs[i]; a[n++] = "-o"; a[n++] = objs[i]; a[n] = 0;
+    rc = run_argv(a);
+    free(a);
+  }
+  if (rc == 0) {
+    /* clang -### of the link (objects only): its command line on stderr */
+    char **a = calloc((size_t) nf + ns + 64, sizeof *a), tmpl[PATH_MAX + 32];
+    int n = engine(a, "clang");
+    snprintf(tmpl, sizeof tmpl, "%s.cc-wasm.link", base);
+    a[n++] = "-###"; a[n++] = "-fuse-ld=lld"; a[n++] = "-B"; a[n++] = BINDIR;
+    n = defaults(a, n, nf, flags);
+    for (int k = 0; k < nf; k++) a[n++] = flags[k];
+    for (int k = 0; k < ns; k++) a[n++] = objs[k];
+    a[n++] = "-o"; a[n++] = base; a[n] = 0;
+    {
+      posix_spawn_file_actions_t fa;
+      pid_t pid;
+      int st = 0;
+      posix_spawn_file_actions_init(&fa);
+      posix_spawn_file_actions_addopen(&fa, 2, tmpl, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+      posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
+      if (posix_spawnp(&pid, a[0], &fa, 0, a, environ) != 0) rc = 127;
+      else { while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} rc = WIFEXITED(st) ? WEXITSTATUS(st) : 1; }
+      posix_spawn_file_actions_destroy(&fa);
+    }
+    free(a);
+    FILE *f = fopen(tmpl, "r");
+    static char line[1 << 20];
+    int ran = 0;
+    if (rc != 0) { if (f) { while (fgets(line, sizeof line, f)) fputs(line, stderr); } }
+    while (rc == 0 && f && fgets(line, sizeof line, f)) {
+      char *p = line, *la[16384];
+      while (*p == ' ') p++;
+      if (*p != '"') continue;
+      line[strcspn(line, "\r\n")] = 0;
+      int k = unquote(p, la, 16384);
+      if (k < 1) continue;
+      const char *b = strrchr(la[0], '/') ? strrchr(la[0], '/') + 1 : la[0];
+      const char *tool = strstr(b, "lld-link") ? "lld-link" : strstr(b, "ld64") ? "ld64.lld" : strstr(b, "wasm-ld") ? "wasm-ld"
+                       : (k > 1 && (!strcmp(la[1], "-cc1") || !strcmp(la[1], "-cc1as"))) ? "clang" : "ld.lld";
+      char **e = calloc((size_t) k + 32, sizeof *e);
+      int m = engine(e, tool);
+      for (int j = 1; j < k; j++) e[m++] = la[j];
+      e[m] = 0;
+      rc = run_argv(e);
+      free(e);
+      ran = 1;
+    }
+    if (f) fclose(f);
+    unlink(tmpl);
+    if (rc == 0 && !ran) { fprintf(stderr, "cc-wasm-boot: clang -### printed no link line\n"); rc = 1; }
+    if (rc == 0) chmod(base, 0755);   /* WASI has no mode bits: lld wrote 0644 */
+  }
+  for (int i = 0; i < ns; i++) if (objs[i]) unlink(objs[i]);
+  return rc;
+}
+
+int main(int argc, char **argv) {
+  static const char *only[] = {"-c", "-S", "-E", "-M", "-MM", "-fsyntax-only", "--version", "-v", "-###", "-print-targets",
+                               "--help", "-dumpversion", "-dumpmachine", 0};
+  if (!module_init()) return 69;
+  for (int i = 1; i < argc; i++)
+    for (int k = 0; only[k]; k++)
+      if (!strcmp(argv[i], only[k])) {
+        char **a = calloc((size_t) argc + 64, sizeof *a);
+        int n = engine(a, "clang");
+        n = defaults(a, n, argc - 1, argv + 1);
+        for (int j = 1; j < argc; j++) a[n++] = argv[j];
+        a[n] = 0;
+        return run_argv(a);
+      }
+  return link_(argc - 1, argv + 1);
+}

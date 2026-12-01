@@ -20,7 +20,7 @@
  *                         unset and that file is absent, the launcher fetches the pinned module BY DIGEST (pin.h =
  *                         PIN.md; one module per host CPU, X86 or AArch64): llvm-<arch>.wasm.zst and resource.tar.zst (curl from $VS_CC_WASM_URL, else GitHub's API with
  *                         $GH_TOKEN/$GITHUB_TOKEN or `gh api` — the repository is private), each sha256-checked, unpacked with
- *                         zstd (and tar), the module's own sha256 checked, then bin/{ld.lld,ld64.lld,lld-link,wasm-ld};
+ *                         zstd (else the gzip copies: gzip) and tar, the module's own sha256 checked, then bin/{ld.lld,ld64.lld,lld-link,wasm-ld};
  *                         one fetch at a time (<dir>/.fetch, its pid). VS_CC_WASM_NO_FETCH=1: no fetch, fail instead.
  */
 #include <stdio.h>
@@ -33,6 +33,7 @@
 #include <signal.h>
 #include <spawn.h>
 #include <sys/stat.h>
+#include <sys/file.h>
 #include <sys/wait.h>
 #include <stdint.h>
 #include "../../spike/chicory-selfhost/aot/sha256.h"
@@ -55,6 +56,21 @@ static int spawn_wait(char *const argv[]) {
     fprintf(stderr, "cc-wasm: fetch: cannot run %s (install it: curl, zstd, tar)\n", argv[0]);
     return 0;
   }
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+}
+
+/* argv with its stdout and stderr to /dev/null: 1 when it exits 0 */
+static int spawn_quiet(char *const argv[]) {
+  posix_spawn_file_actions_t fa;
+  pid_t pid;
+  int st = 0, r;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
+  posix_spawn_file_actions_addopen(&fa, 2, "/dev/null", O_WRONLY, 0);
+  r = posix_spawnp(&pid, argv[0], &fa, 0, argv, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  if (r != 0) return 0;
   while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
   return WIFEXITED(st) && WEXITSTATUS(st) == 0;
 }
@@ -117,6 +133,18 @@ static int mkdirs(const char *d) {
   return mkdir(p, 0777) == 0 || errno == EEXIST;
 }
 
+static int on_path(const char *name) {
+  const char *p = getenv("PATH");
+  char c[PATH_MAX];
+  while (p && *p) {
+    const char *q = strchr(p, ':');
+    size_t L = q ? (size_t) (q - p) : strlen(p);
+    if (L && L < sizeof c - 64) { snprintf(c, sizeof c, "%.*s/%s", (int) L, p, name); if (access(c, X_OK) == 0) return 1; }
+    p = q ? q + 1 : 0;
+  }
+  return 0;
+}
+
 /* the pinned module into dir (CC_WASM_PIN_MOD, resource/, bin/): 1 when it is there */
 static int fetch_module(const char *dir) {
   char mod[PATH_MAX + 64], lock[PATH_MAX + 64], pidf[PATH_MAX + 64], zst[PATH_MAX + 64], part[PATH_MAX + 64],
@@ -143,10 +171,17 @@ static int fetch_module(const char *dir) {
   snprintf(part, sizeof part, "%s/" CC_WASM_PIN_MOD ".part", dir);
   snprintf(res, sizeof res, "%s/" CC_WASM_PIN_RES, dir);
   snprintf(tar, sizeof tar, "%s/resource.tar", dir);
-  if (!get_file(CC_WASM_PIN_ZST, zst) || !sha_is(zst, CC_WASM_PIN_ZST_SHA256)) goto out;
-  if (!get_file(CC_WASM_PIN_RES, res) || !sha_is(res, CC_WASM_PIN_RES_SHA256)) goto out;
-  { char *a[] = {"zstd", "-d", "-q", "-f", zst, "-o", part, 0}; if (!spawn_wait(a) || !sha_is(part, CC_WASM_PIN_SHA256)) goto out; }
-  { char *a[] = {"zstd", "-d", "-q", "-f", res, "-o", tar, 0}; if (!spawn_wait(a)) goto out; }
+  if (on_path("zstd") || !*CC_WASM_PIN_GZ) {
+    if (!get_file(CC_WASM_PIN_ZST, zst) || !sha_is(zst, CC_WASM_PIN_ZST_SHA256)) goto out;
+    if (!get_file(CC_WASM_PIN_RES, res) || !sha_is(res, CC_WASM_PIN_RES_SHA256)) goto out;
+    { char *a[] = {"zstd", "-d", "-q", "-f", zst, "-o", part, 0}; if (!spawn_wait(a) || !sha_is(part, CC_WASM_PIN_SHA256)) goto out; }
+    { char *a[] = {"zstd", "-d", "-q", "-f", res, "-o", tar, 0}; if (!spawn_wait(a)) goto out; }
+  } else {   /* no zstd (a stock Mac): the gzip copies */
+    if (!get_file(CC_WASM_PIN_GZ, zst) || !sha_is(zst, CC_WASM_PIN_GZ_SHA256)) goto out;
+    if (!get_file(CC_WASM_PIN_RES_GZ, res) || !sha_is(res, CC_WASM_PIN_RES_GZ_SHA256)) goto out;
+    { char *a[] = {"gzip", "-dc", zst, 0}; if (!spawn_to(a, part) || !sha_is(part, CC_WASM_PIN_SHA256)) goto out; }
+    { char *a[] = {"gzip", "-dc", res, 0}; if (!spawn_to(a, tar)) goto out; }
+  }
   { char *a[] = {"tar", "-xf", tar, "-C", (char *) dir, 0}; if (!spawn_wait(a)) goto out; }
   snprintf(b, sizeof b, "%s/bin", dir);
   mkdir(b, 0777);
@@ -232,6 +267,27 @@ int main(int argc, char **argv) {
   if (!host || !*host) host = CC_WASM_HOST_DEFAULT;
   if (!drv || !*drv) drv = CC_WASM_DRIVER;
   if (hc && *hc) setenv("VS_AOT_CACHE", hc, 1);
+  /* THE DRIVER'S NATIVE OBJECT, ONE BUILD AT A TIME: a build running N compiles through this launcher started N hosts,
+   * each finding no object of the driver and building it with N jobs of its own (MEASURED 2026-12-01 09:19 ET, a fresh
+   * clone: 16 clang.wasm at once, ~8 GB). So: `<host> --built <driver>`, else under an flock on
+   * <cache>/vs/cc-wasm/.driver.lock, `<host> --build <driver>` once; the others wait and find it built. */
+  if (!getenv("VS_CC_WASM_NO_WARM")) {
+    char *q[] = {(char *) host, "--built", (char *) drv, 0};
+    if (!spawn_quiet(q)) {
+      const char *x = getenv("XDG_CACHE_HOME"), *hm = getenv("HOME");
+      char ld[PATH_MAX - 64], lf[PATH_MAX];
+      if (x && *x) snprintf(ld, sizeof ld, "%s/vs/cc-wasm", x); else snprintf(ld, sizeof ld, "%s/.cache/vs/cc-wasm", hm && *hm ? hm : "");
+      snprintf(lf, sizeof lf, "%s/.driver.lock", ld);
+      int fd = mkdirs(ld) ? open(lf, O_RDWR | O_CREAT, 0644) : -1;
+      if (fd >= 0) while (flock(fd, LOCK_EX) != 0 && errno == EINTR) {}
+      if (!spawn_quiet(q)) {
+        char *b[] = {(char *) host, "--build", (char *) drv, 0};
+        fprintf(stderr, "cc-wasm: building the cc-wasm driver's native object (once per toolchain)\n");
+        spawn_wait(b);
+      }
+      if (fd >= 0) close(fd);
+    }
+  }
   a[n++] = (char *) host;
   a[n++] = "--host";
   a[n++] = "--inherit-env";

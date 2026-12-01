@@ -248,6 +248,9 @@ int main(int argc, char **argv) {
    * clang and lld as wasm, on the committed driver <tree>/toolchain/cc-wasm.wasm and this vs-aot, both found from its
    * own path; the module fetched by digest on its first run (toolchain/cc-wasm/pin.h). VS_HOST_CC=1 opts out. */
   { char *x[] = {"-DCC_WASM_SELF_RELATIVE", "-Wno-format-truncation"}; cc_as("cc-wasm", "../../../toolchain/cc-wasm/cc-wasm", x, 2); }
+  /* cc-wasm-boot: clang.wasm + lld.wasm straight on wasmtime — the compiler of the launcher's own host (vs-aot.c
+   * cc_name) and of a fresh clone's first build (bin/vs), so no step needs the host's cc */
+  { char *x[] = {"-Wno-format-truncation"}; cc_as("cc-wasm-boot", "../../../toolchain/cc-wasm/cc-wasm-boot", x, 1); }
 #endif
   { char *x[] = {"-Wno-format-truncation"}; cc("vs-term", x, 1); }   /* the terminal host's command line (vs-term.h) */
   /* the `vs` command (vs.c). No path compiled in: it finds <aot> and the tree from its own path (vs.c self_locate), so
