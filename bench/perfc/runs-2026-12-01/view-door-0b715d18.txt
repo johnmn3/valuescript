@@ -11,4 +11,7 @@ after  (pair 0b715d183ab1d5c6): 51 of 54 pass; every answer right; six of the ni
     transduce (map mk) (map :a), 1,000 elements: 20931 allocations
     (vs test: VS-TEST: files=1 pass=0 fail=1 walled=0)
 
-Read of the three (not yet probed): the let-bound vector's 642 matches the passes where the sum is past 65,536 (642 of 1,000), the boxed add (M4) the map's 913 also carries; the keyword stage (map :a) after (map mk) is not served while a fn-literal stage after it is.
+Read of the three (not yet probed). The let-bound vector's 642 is close to the number of passes where the sum is past
+65,536 (about 640 of 1,000), which would make it the boxed add (M4) rather than the vector; but (let [r (mk i)] (+ acc
+(+ (:a r) (:b r)))) sums the same values and passes at < 100, so that reading is in doubt and not a finding. The keyword
+stage (map :a) after (map mk) is not served while a fn-literal stage after it is. Each needs its own probe on this pair.
