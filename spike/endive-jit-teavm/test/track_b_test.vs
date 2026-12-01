@@ -1,7 +1,8 @@
 (ns ejt.track-b-test
   "Track B's named tests (DESIGN §7.12): the per-method TeaVM slice and its bundle-time link, each check a real run of
    the real pieces — the slice module on a wasm runner, the slice on the JVM, endive's SliceEquiv, ejt-link, the linked
-   programs and the ejt-slice cache tool — over prebuilt inputs, because the slice's own build takes about 10 minutes.
+   programs and the ejt-slice cache tool — over inputs built from this tree and pinned sources (test/fixtures.vs,
+   whose cache keeps them between runs).
 
      vs-aot --host --inherit-env --dir /::/ track_b_test.wasm [<check-name>…]
 
@@ -27,17 +28,16 @@
                            a byte copy of the slice at another path hits; a copy with a custom section appended misses
                            with a new key and the same output; the stat memo holds the slice's sha.
 
-   INPUTS (environment; the defaults are the box's prebuilt tree under $EJT_TEST_ROOT, default /tmp/ejt3-work):
-     EJT_SLICE        the slice module (the default 4..8 build)            <root>/out-slice-p1/slice.wasm
-     EJT_GEN_PROG/MINI endive's generated classes of each program         <root>/dump-prog, <root>/dump-mini
-     EJT_RT           endive's runtime classes                             <root>/rt
-     EJT_PROG/MINI    the programs                                         <root>/fx/prog.wasm, <root>/fx/mini.wasm
-     EJT_SLICE_CP     the JVM class path of MethodSlice                    <root>/slice-cls4:<root>/tcp.txt's
-     EJT_EQUIV_CP     the JVM class path of SliceEquiv                     <root>/eq-cls2:EJT_SLICE_CP:<root>/ecpw.txt's
-     EJT_SLICE_TOOL   ejt-slice.vs's module                                <root>/vsout2/ejt-slice.wasm
-     EJT_WORK         scratch (made; never removed)                        <root>/track-b-test
-     JAVA, WASMTIME, CC, VS_AOT                                             java, wasmtime, cc,
-                                                                            spike/chicory-selfhost/aot/out/vs-aot"
+   INPUTS: every input comes from this tree, built or fetched by test/fixtures.vs (compiled and run here first) into
+   its content-addressed cache, sha256-pinned in test/fixtures/pins.txt; this test re-checks the slice and program
+   pins before any check runs (a mismatch: exit 2, named). The first run builds the slice (C generation + wasi-sdk
+   clang, about 3–10 minutes by load); later runs find every fixture in the cache.
+     EJT_FIXTURE_CACHE    fixtures.vs's cache (and this test's scratch, <cache>/work)   $HOME/.cache/ejt-track-b
+     EJT_M2               a Maven repository fixtures.vs may read pinned jars from      $HOME/.m2/repository
+     EJT_WORK             scratch (made; never removed)                                 <cache>/work
+     JAVA, WASMTIME, CC, VS_AOT                                                          java, wasmtime, cc,
+                                                                                         spike/chicory-selfhost/aot/out/vs-aot
+   Run from the repository root (bin/vs compiles fixtures.vs and the ejt-slice tool)."
   {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.session :as s]
@@ -46,24 +46,57 @@
 
 (defn- env [k d] (let [v (System/getenv k)] (if (or (nil? v) (= v "")) d v)))
 (defn- now-ms [] (quot (System/nanoTime) 1000000))
-(def root (env "EJT_TEST_ROOT" "/tmp/ejt3-work"))
 (def here (let [p (or (System/getenv "PWD") "/")] p))
 (defn- abs [p] (if (s/starts? p "/") p (s/join here p)))
-(defn- cp-file [f] (when (s/exists? f) (str/trim (slurp f))))
+(def cache (env "EJT_FIXTURE_CACHE" (str (env "HOME" "/root") "/.cache/ejt-track-b")))
 
-(def in
-  {:slice (env "EJT_SLICE" (str root "/out-slice-p1/slice.wasm"))
-   :gen {"prog" (env "EJT_GEN_PROG" (str root "/dump-prog")) "mini" (env "EJT_GEN_MINI" (str root "/dump-mini"))}
-   :rt (env "EJT_RT" (str root "/rt"))
-   :program {"prog" (env "EJT_PROG" (str root "/fx/prog.wasm")) "mini" (env "EJT_MINI" (str root "/fx/mini.wasm"))}
-   :slice-cp (env "EJT_SLICE_CP" (str root "/slice-cls4:" (cp-file (str root "/tcp.txt"))))
-   :equiv-cp (env "EJT_EQUIV_CP" (str root "/eq-cls2:" root "/slice-cls4:" (cp-file (str root "/tcp.txt")) ":"
-                                      (cp-file (str root "/ecpw.txt"))))
-   :tool (env "EJT_SLICE_TOOL" (str root "/vsout2/ejt-slice.wasm"))
-   :work (env "EJT_WORK" (str root "/track-b-test"))
+(def base
+  {:work (env "EJT_WORK" (str cache "/work"))
    :java (env "JAVA" "java") :wasmtime (env "WASMTIME" "wasmtime") :cc (env "CC" "cc")
    :aot (abs (env "VS_AOT" "spike/chicory-selfhost/aot/out/vs-aot"))
    :ejt (abs "spike/endive-jit-teavm")})
+
+(defn- run0 [argv & [opts]] (host/proc-run (vec argv) (merge {:out :capture :err :capture :in :null} opts)))
+(defn- sha0 [p] (when (s/exists? p) (s/sha (slurp-bytes p))))
+
+(defn- pins []
+  (keep (fn [l] (let [t (str/trim l)]
+                  (when (and (not= t "") (not (s/starts? t "#")))
+                    (let [[kind nm sha] (str/split t #" ")] [(str kind "/" nm) sha]))))
+        (s/text-lines (slurp (str (:ejt base) "/test/fixtures/pins.txt")))))
+
+(defn- fixtures
+  "compiles and runs test/fixtures.vs, compiles launch/ejt-slice.vs; -> {:in {…} :lines […]} or {:error why :lines […]}"
+  []
+  (s/mkdirs! (:work base))
+  (let [vs (abs "bin/vs") fw (str (:work base) "/fixtures.wasm") tw (str (:work base) "/ejt-slice.wasm")
+        t0 (now-ms)
+        c1 (run0 [vs "compile" (str (:ejt base) "/test/fixtures.vs") "-o" fw] {:cwd here})
+        c2 (run0 [vs "compile" (str (:ejt base) "/launch/ejt-slice.vs") "-o" tw] {:cwd here})
+        r (when (and (= 0 (:exit c1)) (= 0 (:exit c2)))
+            (run0 [(:aot base) "--host" "--inherit-env" "--dir" "/::/" fw here]))
+        out (s/text-lines (str (:out r)))
+        got (into {} (keep (fn [l] (when (s/starts? l "FIXTURE ") (let [[_ n p] (str/split l #" ")] [n p]))) out))
+        in (merge base {:slice (get got "slice") :rt (get got "rt") :tool tw
+                        :gen {"prog" (get got "gen-prog") "mini" (get got "gen-mini")}
+                        :program {"prog" (get got "prog") "mini" (get got "mini")}
+                        :slice-cp (get got "slice-cp") :equiv-cp (get got "equiv-cp")})
+        pin (into {} (pins))
+        pinned [["slice" (:slice in) (get pin "slice/slice")] ["prog" (get (:program in) "prog") (get pin "program/prog")]
+                ["mini" (get (:program in) "mini") (get pin "program/mini")]]
+        checked (mapv (fn [[n p want]] (let [h (sha0 p)] [n (and h (= h want)) h want])) pinned)
+        lines (concat [(str "  fixtures: " (- (now-ms) t0) " ms · cache " cache)]
+                      (map (fn [[n ok h want]] (str "  pin " n " " (if ok "ok " "MISMATCH ") (when h (subs h 0 12))
+                                                    (when-not ok (str " (pin " want ")"))))
+                           checked))]
+    (cond (not= 0 (:exit c1)) {:error "fixtures.vs did not compile" :lines [(str (:err c1))]}
+          (not= 0 (:exit c2)) {:error "ejt-slice.vs did not compile" :lines [(str (:err c2))]}
+          (not (some #(= "FIXTURES ok" %) out)) {:error "fixtures.vs failed" :lines (concat out [(str (:err r))])}
+          (not (every? second checked)) {:error "a fixture is not its pin" :lines lines}
+          :else {:in in :lines lines})))
+
+(def fx (fixtures))
+(def in (or (:in fx) base))
 
 (defn- say [& xs] (println (apply str xs)))
 (defn- run [argv & [opts]] (host/proc-run (vec argv) (merge {:out :capture :err :capture :in :null} opts)))
@@ -219,7 +252,8 @@
                              [:prog (get (:program in) "prog")] [:mini (get (:program in) "mini")]]))))
 
 (defn main [names]
-  (let [miss (missing-inputs)]
+  (doseq [l (:lines fx)] (say l))
+  (let [miss (if (:error fx) [(str "fixtures: " (:error fx))] (missing-inputs))]
     (if (seq miss)
       (do (doseq [m miss] (say "MISSING input " m)) (say "0 passed, " (count checks) " failed") 2)
       (let [_ (s/mkdirs! (:work in))

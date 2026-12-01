@@ -606,13 +606,33 @@ fails and 2 when an input is missing. Name checks on the command line to run onl
   slice with a 5-byte custom section appended misses under a new key and gives the same bytes. The stat memo holds
   the slice's sha.
 
-**Run it on the box.** The full run takes 144 s at load about 8:
+**Run it.** From the repository root, in any clone (vs-aot built by `spike/chicory-selfhost/aot/build.c`):
 
     bin/vs compile spike/endive-jit-teavm/test/track_b_test.vs -o T.wasm
     VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ T.wasm [check …]
 
-The test does not rebuild slice.wasm (about 3–10 minutes), the endive dumps or the JVM class dirs. It reads them as
-prebuilt fixtures, named by env vars (EJT_*; see the ns doc), with defaults under EJT_TEST_ROOT=/tmp/ejt3-work.
+**Fixtures (portable).** The test reads nothing outside the tree and its own cache. It first compiles and runs
+`test/fixtures.vs`. That step builds or fetches every input into a content-addressed cache
+(`$EJT_FIXTURE_CACHE`, default `~/.cache/ejt-track-b`; each entry is `<name>-<sha256 of its inputs>`, built in a
+tmp directory and renamed into place). Every input is pinned by sha256 in `test/fixtures/pins.txt`:
+
+- The two programs are checked in as `test/fixtures/{prog,mini}.wasm.gz` (312 KB each, `gzip -9 -n`). Their unit
+  numbers are these bytes' function indexes, so they cannot be recompiled from today's compiler.
+- The jars are TeaVM 0.14.1, endive 1.2.0 with ASM 9.11.1, and jzlib 1.1.3. They come from `$EJT_M2` when the sha
+  matches, else from Maven Central, checked.
+- wasi-sdk 27 comes from the release tarball, checked.
+- The classes are javac'd from this tree's sources: slice/, endive/, driver/, teavm-patches/, and the chicory
+  spike's sister C-backend classes with wasi-port/*.c|h. The endive runtime is unpacked from its jar.
+- The endive dumps come from `ejt.endive.Dump <program> <dir> 1`.
+- slice.wasm is built by the C generation, then clang, as in §7.9.
+
+The test then re-checks the slice and program pins before any check runs. slice.wasm is reproducible: two
+independent builds from this tree's sources, 2026-11-30, gave the same sha256 `de3914e22b15…` (5,233,276 B). It
+differs from the earlier `a2378f3f937b` build only in TeaVM's call-site line numbers, because the sources were
+rewrapped. A source change that changes the slice fails the pin, by name; rebuild it, rerun, then update the pin.
+
+The first run in a fresh cache builds everything: about 4–6 minutes at load 15–20, most of it clang. Later runs
+find every fixture in the cache.
 
 **Why it is not a `vs test` deftest.** MEASURED: `vs test` runs each program with only its own directory preopened,
 and `(vs.host/serves? :proc)` is false there. The checks need processes: java, wasmtime, cc and vs-aot. So the tests
