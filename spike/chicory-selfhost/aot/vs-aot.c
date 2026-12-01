@@ -935,6 +935,29 @@ static void progress(int done, int total, double t0) {
   fflush(f);
 }
 
+/* a stall is never silent: waitpid wakes every 30 s (SIGALRM, no SA_RESTART); with no compile finished since, the files
+ * still running are named; a compile running longer than VS_AOT_STALL_S (default 900; 0 = no limit) is killed and the
+ * module build fails with that file named, instead of waiting forever */
+#ifndef _WIN32
+static void on_alarm(int sig) { (void) sig; }
+static void stall_arm(void) {
+  static int armed;
+  if (!armed) {
+    struct sigaction sa;
+    memset(&sa, 0, sizeof sa);
+    sa.sa_handler = on_alarm; /* no SA_RESTART: waitpid returns EINTR */
+    sigemptyset(&sa.sa_mask);
+    sigaction(SIGALRM, &sa, 0);
+    armed = 1;
+  }
+  alarm(30);
+}
+static int stall_limit_s(void) {
+  const char *e = getenv("VS_AOT_STALL_S");
+  return e && *e ? atoi(e) : 900;
+}
+#endif
+
 static void recipe_hash(char out[65]) {
   char line[1024];
   snprintf(line, sizeof line, "cc %s\ncompile %s -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), aot_opt(), GUARD,
@@ -1037,6 +1060,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   double t0 = now_ms(), t1;
   pid_t *pid;
   char *retried; /* 1: killed, to compile again alone; 2: compiled again */
+  double *tstart, lastdone;
   srcs = list_c(cdir, &n);
   if (n == 0) die(73, "compile: no C files in", cdir);
   mkdirs(hostdir);
@@ -1048,7 +1072,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   fin = calloc(n, sizeof *fin);
   pid = calloc(n, sizeof *pid);
   retried = calloc(n, 1);
-  if (!objs || !fin || !pid || !retried) die(71, "memory", "out of memory");
+  tstart = calloc(n, sizeof *tstart);
+  lastdone = now_ms();
+  if (!objs || !fin || !pid || !retried || !tstart) die(71, "memory", "out of memory");
   if (objcache) {
     char h[4500];
     snprintf(h, sizeof h, "%s/vsmod.h", cdir);
@@ -1095,6 +1121,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], 0};
       fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
       pid[k] = spawn(argv, log, 0);
+      tstart[k] = now_ms();
       if (pid[k] < 0) { bad = k; break; }
       running++;
     }
@@ -1111,14 +1138,39 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       snprintf(inc, sizeof inc, "-I%s", cdir);
       char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], 0};
       pid[next] = spawn(argv, log, 0);
+      tstart[next] = now_ms();
       if (pid[next] < 0) { bad = next; break; }
       next++;
       running++;
     }
     if (running == 0) break;
     int st;
+#ifndef _WIN32
+    stall_arm();
+#endif
     pid_t p = waitpid(-1, &st, 0);
+#ifndef _WIN32
+    alarm(0);
+    if (p < 0 && errno == EINTR) {
+      double t = now_ms();
+      int lim = stall_limit_s();
+      if (t - lastdone >= 25000)
+        for (int k = 0; k < next; k++)
+          if (pid[k] > 0) {
+            double s = (t - tstart[k]) / 1000;
+            if (lim > 0 && s >= lim) {
+              note("vs-aot: %s: %s has been compiling for %.0f s (limit VS_AOT_STALL_S=%d); stopping it: this module build "
+                   "fails, see %s\n", CUR_MODULE, srcs[k], s, lim, log);
+              kill(pid[k], SIGTERM); /* cc-wasm-boot passes it to wasmtime */
+              if (bad < 0) bad = k;
+            } else
+              note("vs-aot: %s: still compiling %s (%.0f s; %d/%d done)\n", CUR_MODULE, srcs[k], s, ndone, n - hits);
+          }
+      continue;
+    }
+#endif
     if (p < 0) { if (errno == EINTR) continue; break; }
+    lastdone = now_ms();
     for (int k = 0; k < next; k++)
       if (pid[k] == p) {
         pid[k] = 0;
@@ -1180,7 +1232,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   { char rsp[4700]; snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir); remove(rsp); }
 #endif
   rmdir(tmpdir);
-  free(srcs); free(objs); free(fin); free(pid); free(retried);
+  free(srcs); free(objs); free(fin); free(pid); free(retried); free(tstart);
   note("vs-aot: %s: compiled in %.0f ms, linked in %.0f ms\n", CUR_MODULE, t1 - t0, now_ms() - t1);
 }
 
