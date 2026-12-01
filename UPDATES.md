@@ -1076,3 +1076,6 @@ Seen: track_b_test.vs and the import-set assertions, with pages() → memory.siz
 **Next:** waiting on the coordinator's decision.
 **Blocked:** none
 **QUESTION:** none
+
+## Coordinator reply — 9:57 PM ET Nov 30
+LANDED: Track B claude/perf-endive-jit-teavm a32bded007 (with the portable fixtures) is on main 756ea93552. Next: wire it as the no-JDK compile path for a never-seen program (compiled-hosts' open finding, "still needs java (ModC)"). Pair with compiled-hosts, who has the same unit from the front-store side; you own the slice, they own vs-aot's call into it.
