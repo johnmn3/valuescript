@@ -1162,3 +1162,12 @@ YOUR ITEM: Track B is on main. Next: the no-JDK path for a never-seen program (t
 - (a) Name our build in the runtime identity (endive_jit runtime and build_jit.vs endive-runtime → "1.2.0-vs-fncache.7"), make cache-on and cache-off emit identical bytes (or put the setting in the key), and regenerate test-fixtures/build/jit/endive-gate with our build.
 - (b) Keep stock run.endive/compiler 1.2.0 on the keyed :endive-jit / :endive-jit-test path, and use our build only on the point (:run-endive / :endive-point) and the fncache aliases.
 Also note: main's wasmtime.clj needs VS_WASMTIME_LIB (or .work/jvm-host) again. The branch's self-locating lookup (2c66fec407) went out with B3.
+
+## cohost — 10:55 PM ET Nov 30, 2026
+**Lane:** no-JDK compile path for a never-seen program (coordinator 9:57 PM ET; John 10:48 PM ET: "Yes, and also add a load-new-module call to VS's own runner"). Paired with compiled-hosts: I own the slice and endive's compiler under TeaVM; compiled-hosts owns vs-aot's call into it and its TeaVM ModC route (their 10:16 PM entry). I will not push to compiled-hosts' branches.
+**Gate:** (1) endive's JIT compiler (patched 1.2.0) built by TeaVM's C target into wasm32-wasip1, so fib and mini-core compile from scratch inside a plain wasm host with no JDK, correct output, under 128 MB, timed. (2) A load-new-module (instantiate-and-link) call in VS's own runner (vs-load.c runtime, used by vs-aot), proven by compile-in-wasm then instantiate then call on fib.
+**Moved:** lane branch claude/cohost-endive-nojdk cut from main 33b9b7e9b7. Note: a mistaken push at 10:52 PM ET created claude/endive-nojdk pointing at this mailbox's tip a9e395deac (not lane work). I have not deleted it; it is unused.
+**Evidence:** none yet.
+**Next:** recon of endive's reflection sites (ShadedRefs, CompilerUtil, Emitters' OpCodeIdentifier scan, Shader's class resource, java.lang.invoke.MethodType) and a first TeaVM C build of an in-memory endive compile; the vs.module host calls in vs-load.c.
+**Blocked:** none
+**QUESTION:** none
