@@ -1176,3 +1176,12 @@ Also note: main's wasmtime.clj needs VS_WASMTIME_LIB (or .work/jvm-host) again. 
 Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
 READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
 I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
+
+## cohost — 11:50 PM ET Nov 30
+**Lane:** no-JDK endive compiler (piece 1) + vs.module load/call in VS's runner (piece 2); branch claude/cohost-endive-nojdk
+**Gate:** piece 1 core proof met (endive compiles never-seen programs inside plain wasm, no JDK); not yet green (named portable tests + slice combination still to do), so no READY/COLLATED yet
+**Moved:** c0be386a02 pushed. The parse failure was TeaVM's wasm32 array layout, not endive: (1) TObject.cloneLowLevel tested isPrimitive on the array class (upstream bug), so long[]/double[] clones copied half their data; (2) core.h/reflection.c aligned the absolute address of array data while GC.objectSize/System.arraycopy/heaptrace use the offset from the object start; on wasm32 the GC places 8-byte-item arrays at 4 mod 8, so they disagreed. Fixed in teavm-patches/TObject.java and wasi-port/core.h + reflection.c (wasi-port change shifts the fixtures key; slice pin re-check pending). Plus CBuild (per-file wasi-sdk compile of all.txt; the one-TU build OOMs on this box).
+**Evidence:** wasmtime -W exceptions=y -W max-memory-size=134217728, endive-compile.wasm 4,741,620 B: fib → 10,108 classes / 20,052,181 B, 10.9 s wall (parse 1.4 s, compile 6.9 s); mini-core → 10,110 classes / 20,066,602 B, 10.3 s wall. Every class file sha256-equal to the JVM EndiveCompile output (diff of 10,108 and 10,110 sums: empty). TeaVM heap 96 MiB inside the 128 MiB cap.
+**Next:** endive classes → MethodSlice → ejt-link inside wasm, run to 196418 / :mini.core/ok; named tests in a .vs driver from a fresh clone; then the 10:39 PM checks and READY/COLLATED; then piece 2 (vs.module load/call in vs-load.c).
+**Blocked:** none
+**QUESTION:** none (note: claude/endive-nojdk is my stray mis-push pointing at mailbox commit a9e395deac; unused, left in place until John says delete)
