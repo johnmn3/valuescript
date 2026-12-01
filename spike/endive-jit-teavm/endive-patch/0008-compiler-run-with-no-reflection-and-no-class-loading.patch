@@ -1,0 +1,2248 @@
+From 688e0a97bc3cce3bcbe051c78b55e851d26835f0 Mon Sep 17 00:00:00 2001
+From: "John Newman (grok AB seat)" <johnmn3@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 23:02:10 -0500
+Subject: [PATCH 08/10] compiler: run with no reflection and no class loading
+ (TeaVM): MethodRef/MethodTable for java.lang.reflect.Method and
+ @OpCodeIdentifier, own MethodType descriptor builder, Builder.build(factory),
+ two-arg Thread ctors, no bodyless thread on one processor
+
+---
+ .../endive/compiler/internal/Compiler.java    |  31 +-
+ .../compiler/internal/CompilerUtil.java       |  40 +-
+ .../endive/compiler/internal/Emitters.java    |  16 +-
+ .../endive/compiler/internal/MethodRef.java   |  91 +++
+ .../endive/compiler/internal/MethodTable.java | 404 ++++++++++
+ .../endive/compiler/internal/MethodType.java  |  71 ++
+ .../endive/compiler/internal/ShadedRefs.java  | 741 +++++++++---------
+ 7 files changed, 979 insertions(+), 415 deletions(-)
+ create mode 100644 compiler/src/main/java/run/endive/compiler/internal/MethodRef.java
+ create mode 100644 compiler/src/main/java/run/endive/compiler/internal/MethodTable.java
+ create mode 100644 compiler/src/main/java/run/endive/compiler/internal/MethodType.java
+
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+index b826dd1..d10a71f 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+@@ -2,7 +2,7 @@ package run.endive.compiler.internal;
+ 
+ import static java.lang.Math.max;
+ import static java.lang.Math.min;
+-import static java.lang.invoke.MethodType.methodType;
++import static run.endive.compiler.internal.MethodType.methodType;
+ import static java.util.Objects.requireNonNull;
+ import static java.util.Objects.requireNonNullElse;
+ import static java.util.stream.Collectors.toSet;
+@@ -69,7 +69,6 @@ import java.io.DataOutputStream;
+ import java.io.IOException;
+ import java.io.OutputStream;
+ import java.io.UncheckedIOException;
+-import java.lang.invoke.MethodType;
+ import java.util.ArrayList;
+ import java.util.HashMap;
+ import java.util.HashSet;
+@@ -333,6 +332,19 @@ public final class Compiler {
+         }
+ 
+         public Compiler build() {
++            var factory = this.classCollectorFactory;
++            if (factory == null) {
++                factory = ClassLoadingCollector::new;
++            }
++            return build(factory);
++        }
++
++        /**
++         * As {@link #build()}, with the given collector factory. A caller that never loads the
++         * classes (one that only wants their bytes, as under TeaVM) calls this one, so nothing
++         * reaches {@link ClassLoadingCollector}.
++         */
++        public Compiler build(Supplier<ClassCollector> classCollectorFactory) {
+             var className = this.className;
+             if (className == null) {
+                 className = DEFAULT_CLASS_NAME;
+@@ -343,10 +355,6 @@ public final class Compiler {
+                 maxFunctionsPerClass = PARALLEL_GROUPS ? PARALLEL_FUNCTIONS_PER_CLASS : DEFAULT_MAX_FUNCTIONS_PER_CLASS;
+             }
+ 
+-            if (this.classCollectorFactory == null) {
+-                this.classCollectorFactory = ClassLoadingCollector::new;
+-            }
+-
+             var compiler =
+                     new Compiler(
+                             module,
+@@ -602,7 +610,7 @@ public final class Compiler {
+         int threads = Math.min(chunks, Runtime.getRuntime().availableProcessors());
+         var helpers = new Thread[threads - 1];
+         for (int t = 0; t < helpers.length; t++) {
+-            helpers[t] = new Thread(null, work, "endive-compiler-group-" + t, 0);
++            helpers[t] = new Thread(work, "endive-compiler-group-" + t);
+             helpers[t].setDaemon(true);
+             helpers[t].start();
+         }
+@@ -1112,7 +1120,7 @@ public final class Compiler {
+                         Opcodes.INVOKEVIRTUAL,
+                         AOT_INTERPRETER_MACHINE_TYPE.getInternalName(),
+                         "call",
+-                        getMethodDescriptor(AOT_INTERPRETER_MACHINE_CALL),
++                        AOT_INTERPRETER_MACHINE_CALL.getDescriptor(),
+                         false);
+                 asm.areturn(OBJECT_TYPE);
+             }
+@@ -2528,7 +2536,8 @@ public final class Compiler {
+     // failed, they are emitted here as before. Bytes and class order are the same either way.
+     // -Dendive.compiler.parallel=false turns it off.
+     private static final boolean PARALLEL_BODYLESS =
+-            !"false".equals(System.getProperty("endive.compiler.parallel"));
++            !"false".equals(System.getProperty("endive.compiler.parallel"))
++                    && Runtime.getRuntime().availableProcessors() > 1;
+     private final ThreadLocal<ClassCollector> targetOverride = new ThreadLocal<>();
+     private byte[] bodylessMain;
+ 
+@@ -2561,7 +2570,6 @@ public final class Compiler {
+         var holder = new BodylessWorker[1];
+         Thread t =
+                 new Thread(
+-                        null,
+                         () -> {
+                             var w = holder[0];
+                             targetOverride.set(w.classes);
+@@ -2576,8 +2584,7 @@ public final class Compiler {
+                                 targetOverride.remove();
+                             }
+                         },
+-                        "endive-compiler-bodyless",
+-                        0);
++                        "endive-compiler-bodyless");
+         t.setDaemon(true);
+         holder[0] = new BodylessWorker(layoutStamp(), t);
+         t.start();
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/CompilerUtil.java b/compiler/src/main/java/run/endive/compiler/internal/CompilerUtil.java
+index 814b939..f3783c6 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/CompilerUtil.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/CompilerUtil.java
+@@ -1,18 +1,14 @@
+ package run.endive.compiler.internal;
+ 
+-import static java.lang.invoke.MethodType.methodType;
++import static run.endive.compiler.internal.MethodType.methodType;
+ import static java.util.stream.Collectors.joining;
+ import static org.objectweb.asm.Type.DOUBLE_TYPE;
+ import static org.objectweb.asm.Type.FLOAT_TYPE;
+ import static org.objectweb.asm.Type.INT_TYPE;
+ import static org.objectweb.asm.Type.LONG_TYPE;
+ import static org.objectweb.asm.Type.getInternalName;
+-import static org.objectweb.asm.Type.getMethodDescriptor;
+ import static run.endive.wasm.types.Value.REF_NULL_VALUE;
+ 
+-import java.lang.invoke.MethodType;
+-import java.lang.reflect.Method;
+-import java.lang.reflect.Modifier;
+ import java.util.List;
+ import java.util.Locale;
+ import org.objectweb.asm.ClassWriter;
+@@ -40,17 +36,17 @@ final class CompilerUtil {
+     // Memory args.
+     private static final int MAX_PARAMETER_COUNT = 253;
+ 
+-    private static final Method LONG_TO_F32;
+-    private static final Method LONG_TO_F64;
+-    private static final Method F32_TO_LONG;
+-    private static final Method F64_TO_LONG;
++    private static final MethodRef LONG_TO_F32;
++    private static final MethodRef LONG_TO_F64;
++    private static final MethodRef F32_TO_LONG;
++    private static final MethodRef F64_TO_LONG;
+ 
+     static {
+         try {
+-            LONG_TO_F32 = Value.class.getMethod("longToFloat", long.class);
+-            LONG_TO_F64 = Value.class.getMethod("longToDouble", long.class);
+-            F32_TO_LONG = Value.class.getMethod("floatToLong", float.class);
+-            F64_TO_LONG = Value.class.getMethod("doubleToLong", double.class);
++            LONG_TO_F32 = MethodRef.find(Value.class, "longToFloat", long.class);
++            LONG_TO_F64 = MethodRef.find(Value.class, "longToDouble", long.class);
++            F32_TO_LONG = MethodRef.find(Value.class, "floatToLong", float.class);
++            F64_TO_LONG = MethodRef.find(Value.class, "doubleToLong", double.class);
+         } catch (NoSuchMethodException e) {
+             throw new AssertionError(e);
+         }
+@@ -280,24 +276,24 @@ final class CompilerUtil {
+         }
+     }
+ 
+-    public static void emitInvokeStatic(MethodVisitor asm, Method method) {
+-        assert Modifier.isStatic(method.getModifiers());
++    public static void emitInvokeStatic(MethodVisitor asm, MethodRef method) {
++        assert method.isStatic();
+         asm.visitMethodInsn(
+                 Opcodes.INVOKESTATIC,
+-                getInternalName(method.getDeclaringClass()),
++                method.getOwnerInternalName(),
+                 method.getName(),
+-                getMethodDescriptor(method),
++                method.getDescriptor(),
+                 false);
+     }
+ 
+-    public static void emitInvokeVirtual(MethodVisitor asm, Method method) {
+-        assert !Modifier.isStatic(method.getModifiers());
+-        assert !method.getDeclaringClass().isInterface();
++    public static void emitInvokeVirtual(MethodVisitor asm, MethodRef method) {
++        assert !method.isStatic();
++        assert !method.ownerIsInterface();
+         asm.visitMethodInsn(
+                 Opcodes.INVOKEVIRTUAL,
+-                getInternalName(method.getDeclaringClass()),
++                method.getOwnerInternalName(),
+                 method.getName(),
+-                getMethodDescriptor(method),
++                method.getDescriptor(),
+                 false);
+     }
+ 
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/Emitters.java b/compiler/src/main/java/run/endive/compiler/internal/Emitters.java
+index c4e767a..b9121e0 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/Emitters.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/Emitters.java
+@@ -26,8 +26,6 @@ import static run.endive.compiler.internal.CompilerUtil.valueMethodType;
+ import static run.endive.compiler.internal.ShadedRefs.EXCEPTION_MATCHES;
+ import static run.endive.wasm.types.Value.REF_NULL_VALUE;
+ 
+-import java.lang.reflect.Method;
+-import java.lang.reflect.Modifier;
+ import java.util.EnumMap;
+ import java.util.List;
+ import java.util.Map;
+@@ -35,7 +33,6 @@ import org.objectweb.asm.Label;
+ import org.objectweb.asm.MethodVisitor;
+ import org.objectweb.asm.Opcodes;
+ import org.objectweb.asm.commons.InstructionAdapter;
+-import run.endive.runtime.OpCodeIdentifier;
+ import run.endive.runtime.WasmException;
+ import run.endive.wasm.WasmEngineException;
+ import run.endive.wasm.WasmModule;
+@@ -1249,7 +1246,7 @@ final class Emitters {
+     }
+ 
+     private static void emitLoadOrStore(
+-            Context ctx, CompilerInstruction ins, InstructionAdapter asm, Method method) {
++            Context ctx, CompilerInstruction ins, InstructionAdapter asm, MethodRef method) {
+         long offset = ins.operand(1);
+ 
+         if (offset < 0 || offset >= Integer.MAX_VALUE) {
+@@ -1531,12 +1528,11 @@ final class Emitters {
+      * @return a BytecodeEmitter that will implement the opcode via a call to the shared implementation
+      */
+     public static BytecodeEmitter intrinsify(CompilerOpCode opcode, Class<?> staticHelpers) {
+-        for (var method : staticHelpers.getDeclaredMethods()) {
+-            if (Modifier.isStatic(method.getModifiers())
+-                    && method.isAnnotationPresent(OpCodeIdentifier.class)
+-                    && method.getAnnotation(OpCodeIdentifier.class).value() == opcode.opcode()) {
+-                return (ctx, ins, asm) -> emitInvokeStatic(asm, method);
+-            }
++        // the annotated static method, from MethodTable (generated from the runtime classes'
++        // @OpCodeIdentifier annotations): no reflection at compile time
++        var method = MethodRef.forOpcode(staticHelpers, opcode.opcode());
++        if (method != null && method.isStatic()) {
++            return (ctx, ins, asm) -> emitInvokeStatic(asm, method);
+         }
+         throw new IllegalArgumentException(
+                 "Static helper "
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/MethodRef.java b/compiler/src/main/java/run/endive/compiler/internal/MethodRef.java
+new file mode 100644
+index 0000000..0f84728
+--- /dev/null
++++ b/compiler/src/main/java/run/endive/compiler/internal/MethodRef.java
+@@ -0,0 +1,91 @@
++package run.endive.compiler.internal;
++
++import java.util.HashMap;
++import java.util.Map;
++import org.objectweb.asm.Type;
++
++/**
++ * A method the generated code calls, as the compiler needs it: owner, name, descriptor and
++ * whether it is static. It replaces {@code java.lang.reflect.Method} in the compiler so that the
++ * compiler itself runs with no reflection (an ahead-of-time Java-to-native/wasm compiler such as
++ * TeaVM keeps no method metadata). The facts come from {@link MethodTable}, which is generated
++ * from the runtime classes on the JVM by reflection (GenMethodTable) and checked against them.
++ */
++public final class MethodRef {
++    private static final Map<String, MethodRef> BY_KEY = new HashMap<>();
++    private static final Map<String, MethodRef> BY_OPCODE = new HashMap<>();
++
++    static {
++        for (String row : MethodTable.ROWS) {
++            // key owner | name | descriptor | declaring owner (internal) | flags (s static, i interface) | opcode
++            String[] f = row.split("\\|", -1);
++            var ref = new MethodRef(f[3], f[1], f[2], f[4].indexOf('s') >= 0, f[4].indexOf('i') >= 0);
++            String params = f[2].substring(0, f[2].indexOf(')') + 1);
++            BY_KEY.put(f[0] + '.' + f[1] + params, ref);
++            if (!f[5].isEmpty()) {
++                BY_OPCODE.put(f[0] + '#' + f[5], ref);
++            }
++        }
++    }
++
++    private final String owner;
++    private final String name;
++    private final String descriptor;
++    private final boolean isStatic;
++    private final boolean ownerIsInterface;
++
++    private MethodRef(
++            String owner, String name, String descriptor, boolean isStatic, boolean ownerIsInterface) {
++        this.owner = owner;
++        this.name = name;
++        this.descriptor = descriptor;
++        this.isStatic = isStatic;
++        this.ownerIsInterface = ownerIsInterface;
++    }
++
++    /** As {@code owner.getMethod(name, params)}: the public method of that name and parameters. */
++    public static MethodRef find(Class<?> owner, String name, Class<?>... params)
++            throws NoSuchMethodException {
++        var sb = new StringBuilder(owner.getName()).append('.').append(name).append('(');
++        for (Class<?> p : params) {
++            sb.append(Type.getDescriptor(p));
++        }
++        String key = sb.append(')').toString();
++        MethodRef ref = BY_KEY.get(key);
++        if (ref == null) {
++            throw new NoSuchMethodException(key + " (not in MethodTable)");
++        }
++        return ref;
++    }
++
++    /** The static method of {@code owner} annotated {@code @OpCodeIdentifier(opcode)}, or null. */
++    public static MethodRef forOpcode(Class<?> owner, Enum<?> opcode) {
++        return BY_OPCODE.get(owner.getName() + '#' + opcode.name());
++    }
++
++    /** The internal name of the class that declares the method. */
++    public String getOwnerInternalName() {
++        return owner;
++    }
++
++    public String getName() {
++        return name;
++    }
++
++    public String getDescriptor() {
++        return descriptor;
++    }
++
++    public boolean isStatic() {
++        return isStatic;
++    }
++
++    public boolean ownerIsInterface() {
++        return ownerIsInterface;
++    }
++
++    @Override
++    public String toString() {
++        return owner + '.' + name + descriptor;
++    }
++}
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/MethodTable.java b/compiler/src/main/java/run/endive/compiler/internal/MethodTable.java
+new file mode 100644
+index 0000000..16f20bd
+--- /dev/null
++++ b/compiler/src/main/java/run/endive/compiler/internal/MethodTable.java
+@@ -0,0 +1,404 @@
++package run.endive.compiler.internal;
++
++/**
++ * GENERATED by ejt.nojdk.GenMethodTable (valuescript spike/endive-jit-teavm/nojdk) from the runtime
++ * classes by reflection, on the JVM. Do not edit: regenerate, and `GenMethodTable --check` fails
++ * when it is stale. Read by {@link MethodRef}.
++ */
++final class MethodTable {
++    static final String[] ROWS = {
++        "run.endive.compiler.internal.Shaded|anyConvertExtern|(Ljava/lang/Object;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayCopy|(Ljava/lang/Object;ILjava/lang/Object;IILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayFillRef|(Ljava/lang/Object;ILjava/lang/Object;IILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayFill|(Ljava/lang/Object;IJIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayGetRef|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayGetS|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayGetU|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayGet|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayInitData|(Ljava/lang/Object;IIIIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayInitElem|(Ljava/lang/Object;IIIIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayLen|(Ljava/lang/Object;Lrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayNewData|(IIIILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayNewDefault|(IILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayNewElem|(IIIILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayNewFixedRefs|([Ljava/lang/Object;ILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayNewFixed|([JILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayNewRef|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arrayNew|(JIILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arraySetRef|(Ljava/lang/Object;ILjava/lang/Object;ILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|arraySet|(Ljava/lang/Object;IJILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|callHostFunctionWithRefs|(Lrun/endive/runtime/Instance;I[J[Ljava/lang/Object;)Lrun/endive/runtime/CallResult;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|callHostFunction|(Lrun/endive/runtime/Instance;I[J)[J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|callIndirectOnInterpreterWithRefs|([J[Ljava/lang/Object;ILrun/endive/runtime/Instance;)Lrun/endive/runtime/CallResult;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|callIndirectWithRefs|([J[Ljava/lang/Object;IILrun/endive/runtime/Instance;)Lrun/endive/runtime/CallResult;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|callIndirectWithRefs|([J[Ljava/lang/Object;Lrun/endive/wasm/types/FunctionType;ILrun/endive/runtime/Instance;)Lrun/endive/runtime/CallResult;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|callIndirect|([JIILrun/endive/runtime/Instance;)[J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|callIndirect|([JILrun/endive/runtime/Instance;)[J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|callIndirect|([JLrun/endive/wasm/types/FunctionType;ILrun/endive/runtime/Instance;)[J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|castTestInt|(IIILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|castTestNullInt|(IIILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|castTestNull|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|castTest|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|checkInterruption|()V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|createWasmExceptionGc|([J[Ljava/lang/Object;ILrun/endive/runtime/Instance;)Lrun/endive/runtime/WasmException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|createWasmException|([JILrun/endive/runtime/Instance;)Lrun/endive/runtime/WasmException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|dataDrop|(ILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|exceptionMatches|(Lrun/endive/runtime/WasmException;ILrun/endive/runtime/Instance;)Z|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|externConvertAny|(Ljava/lang/Object;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|gcRefAsNonNull|(Ljava/lang/Object;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|getAddr|(II)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|heapTypeMatchInt|(IZIILrun/endive/runtime/Instance;)Z|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|heapTypeMatch|(Ljava/lang/Object;ZIILrun/endive/runtime/Instance;)Z|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|i31GetS|(Ljava/lang/Object;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|i31GetU|(Ljava/lang/Object;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|i32_ge_u|(II)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|i32_lt_u|(II)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|isGcRefNull|(Ljava/lang/Object;)Z|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|isRefNull|(I)Z|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|isTailCallPending|(Lrun/endive/runtime/Instance;)Z|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicFence|(Lrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntByteRead|(IILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntByteWrite|(IBILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRead|(IILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw16AddU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw16AndU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw16CmpxchgU|(IIIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw16OrU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw16SubU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw16XchgU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw16XorU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw8AddU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw8AndU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw8CmpxchgU|(IIIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw8OrU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw8SubU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw8XchgU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmw8XorU|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmwAdd|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmwAnd|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmwCmpxchg|(IIIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmwOr|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmwSub|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmwXchg|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntRmwXor|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntShortRead|(IILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntShortWrite|(ISILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicIntWrite|(IIILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongByteRead|(IILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongByteWrite|(IBILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongIntRead|(IILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongIntWrite|(IIILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRead|(IILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw16AddU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw16AndU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw16CmpxchgU|(IJJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw16OrU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw16SubU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw16XchgU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw16XorU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw32AddU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw32AndU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw32CmpxchgU|(IJJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw32OrU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw32SubU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw32XchgU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw32XorU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw8AddU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw8AndU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw8CmpxchgU|(IJJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw8OrU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw8SubU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw8XchgU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmw8XorU|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmwAdd|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmwAnd|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmwCmpxchg|(IJJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmwOr|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmwSub|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmwXchg|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongRmwXor|(IJILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongShortRead|(IILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongShortWrite|(ISILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicLongWrite|(IJILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicNotify|(IIILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicWait32|(IIJILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryAtomicWait64|(IJJILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryCopy|(IIILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryCopy|(IIILrun/endive/runtime/Memory;Lrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryDrop|(ILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryFill|(IBILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryGrow|(ILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryInit|(IIIILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryPages|(Lrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryReadByte|(IILrun/endive/runtime/Memory;)B|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryReadDouble|(IILrun/endive/runtime/Memory;)D|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryReadFloat|(IILrun/endive/runtime/Memory;)F|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryReadInt|(IILrun/endive/runtime/Memory;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryReadLong|(IILrun/endive/runtime/Memory;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryReadShort|(IILrun/endive/runtime/Memory;)S|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryWriteByte|(IBILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryWriteDouble|(IDILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryWriteFloat|(IFILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryWriteInt|(IIILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryWriteLong|(IJILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|memoryWriteShort|(ISILrun/endive/runtime/Memory;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|readGlobalRef|(ILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|readGlobal|(ILrun/endive/runtime/Instance;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|refAsNonNull|(I)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|refEq|(Ljava/lang/Object;Ljava/lang/Object;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|refI31|(I)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|refTestInt|(IIILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|refTestNullInt|(IIILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|refTestNull|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|refTest|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|resolveTailCallWithRefs|(Lrun/endive/runtime/Instance;)Lrun/endive/runtime/CallResult;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|resolveTailCall|(Lrun/endive/runtime/Instance;)[J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|setTailCallIndirectWithRefs|([J[Ljava/lang/Object;IIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|setTailCallIndirect|([JIIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|setTailCallWithRefs|(I[J[Ljava/lang/Object;Lrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|setTailCall|(I[JLrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|structGetRef|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|structGetS|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|structGetU|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|structGet|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)J|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|structNewDefault|(ILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|structNew|([J[Ljava/lang/Object;ILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|structSetRef|(Ljava/lang/Object;Ljava/lang/Object;IILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|structSet|(Ljava/lang/Object;JIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableCopy|(IIIIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableFillRef|(ILjava/lang/Object;IILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableFill|(IIIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableGetRef|(IILrun/endive/runtime/Instance;)Ljava/lang/Object;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableGet|(IILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableGrowRef|(Ljava/lang/Object;IILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableGrow|(IIILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableInit|(IIIIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableSetRef|(ILjava/lang/Object;ILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableSet|(IIILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|tableSize|(ILrun/endive/runtime/Instance;)I|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|throwCallStackExhausted|(Ljava/lang/StackOverflowError;)Ljava/lang/RuntimeException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|throwIndirectCallTypeMismatch|()Ljava/lang/RuntimeException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|throwNullFunctionReference|()Ljava/lang/RuntimeException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|throwOutOfBoundsMemoryAccess|()Ljava/lang/RuntimeException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|throwOutOfMemory|(Ljava/lang/OutOfMemoryError;)Ljava/lang/RuntimeException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|throwTrapException|()Ljava/lang/RuntimeException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|throwUnknownFunction|(I)Ljava/lang/RuntimeException;|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|writeGlobalRef|(Ljava/lang/Object;ILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.compiler.internal.Shaded|writeGlobal|(JILrun/endive/runtime/Instance;)V|run/endive/compiler/internal/Shaded|s|",
++        "run.endive.runtime.Instance|array|(I)[J|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|builder|(Lrun/endive/runtime/CompiledModule;)Lrun/endive/runtime/Instance$Builder;|run/endive/runtime/Instance|s|",
++        "run.endive.runtime.Instance|builder|(Lrun/endive/wasm/WasmModule;)Lrun/endive/runtime/Instance$Builder;|run/endive/runtime/Instance|s|",
++        "run.endive.runtime.Instance|clearTailCall|()V|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|close|()V|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|dataSegmentData|(I)[B|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|dropDataSegment|(I)V|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|elementCount|()I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|element|(I)Lrun/endive/wasm/types/Element;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|exn|(I)Lrun/endive/runtime/WasmException;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|exportType|(Ljava/lang/String;)Lrun/endive/wasm/types/FunctionType;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|exports|()Lrun/endive/runtime/Instance$Exports;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|export|(Ljava/lang/String;)Lrun/endive/runtime/ExportFunction;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|functionCount|()I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|functionType|(I)I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|function|(J)Lrun/endive/wasm/types/FunctionBody;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|gcRef|(I)Lrun/endive/runtime/WasmGcRef;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|getMachine|()Lrun/endive/runtime/Machine;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|globalCount|()I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|global|(I)Lrun/endive/runtime/GlobalInstance;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|heapTypeMatchRef|(Ljava/lang/Object;ZII)Z|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|heapTypeMatch|(JZII)Z|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|imports|()Lrun/endive/runtime/ImportValues;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|initialize|(Z)Lrun/endive/runtime/Instance;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|isTailCallPending|()Z|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|memory|()Lrun/endive/runtime/Memory;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|memory|(I)Lrun/endive/runtime/Memory;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|module|()Lrun/endive/wasm/WasmModule;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|registerException|(Lrun/endive/runtime/WasmException;)I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|registerGcRef|(Lrun/endive/runtime/WasmGcRef;)I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|setElement|(ILrun/endive/wasm/types/Element;)V|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|setTailCall|(I[J)V|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|setTailCall|(I[J[Ljava/lang/Object;)V|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|tableCount|()I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|table|(I)Lrun/endive/runtime/TableInstance;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|tagCount|()I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|tag|(I)Lrun/endive/runtime/TagInstance;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|tailCallArgs|()[J|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|tailCallFuncId|()I|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|tailCallRefArgs|()[Ljava/lang/Object;|run/endive/runtime/Instance||",
++        "run.endive.runtime.Instance|type|(I)Lrun/endive/wasm/types/FunctionType;|run/endive/runtime/Instance||",
++        "run.endive.runtime.OpcodeImpl|ATOMIC_FENCE|()V|run/endive/runtime/OpcodeImpl|s|ATOMIC_FENCE",
++        "run.endive.runtime.OpcodeImpl|F32_ABS|(F)F|run/endive/runtime/OpcodeImpl|s|F32_ABS",
++        "run.endive.runtime.OpcodeImpl|F32_CEIL|(F)F|run/endive/runtime/OpcodeImpl|s|F32_CEIL",
++        "run.endive.runtime.OpcodeImpl|F32_CONVERT_I32_S|(I)F|run/endive/runtime/OpcodeImpl|s|F32_CONVERT_I32_S",
++        "run.endive.runtime.OpcodeImpl|F32_CONVERT_I32_U|(I)F|run/endive/runtime/OpcodeImpl|s|F32_CONVERT_I32_U",
++        "run.endive.runtime.OpcodeImpl|F32_CONVERT_I64_S|(J)F|run/endive/runtime/OpcodeImpl|s|F32_CONVERT_I64_S",
++        "run.endive.runtime.OpcodeImpl|F32_CONVERT_I64_U|(J)F|run/endive/runtime/OpcodeImpl|s|F32_CONVERT_I64_U",
++        "run.endive.runtime.OpcodeImpl|F32_COPYSIGN|(FF)F|run/endive/runtime/OpcodeImpl|s|F32_COPYSIGN",
++        "run.endive.runtime.OpcodeImpl|F32_EQ|(FF)I|run/endive/runtime/OpcodeImpl|s|F32_EQ",
++        "run.endive.runtime.OpcodeImpl|F32_FLOOR|(F)F|run/endive/runtime/OpcodeImpl|s|F32_FLOOR",
++        "run.endive.runtime.OpcodeImpl|F32_GE|(FF)I|run/endive/runtime/OpcodeImpl|s|F32_GE",
++        "run.endive.runtime.OpcodeImpl|F32_GT|(FF)I|run/endive/runtime/OpcodeImpl|s|F32_GT",
++        "run.endive.runtime.OpcodeImpl|F32_LE|(FF)I|run/endive/runtime/OpcodeImpl|s|F32_LE",
++        "run.endive.runtime.OpcodeImpl|F32_LT|(FF)I|run/endive/runtime/OpcodeImpl|s|F32_LT",
++        "run.endive.runtime.OpcodeImpl|F32_MAX|(FF)F|run/endive/runtime/OpcodeImpl|s|F32_MAX",
++        "run.endive.runtime.OpcodeImpl|F32_MIN|(FF)F|run/endive/runtime/OpcodeImpl|s|F32_MIN",
++        "run.endive.runtime.OpcodeImpl|F32_NEAREST|(F)F|run/endive/runtime/OpcodeImpl|s|F32_NEAREST",
++        "run.endive.runtime.OpcodeImpl|F32_NE|(FF)I|run/endive/runtime/OpcodeImpl|s|F32_NE",
++        "run.endive.runtime.OpcodeImpl|F32_REINTERPRET_I32|(I)F|run/endive/runtime/OpcodeImpl|s|F32_REINTERPRET_I32",
++        "run.endive.runtime.OpcodeImpl|F32_SQRT|(F)F|run/endive/runtime/OpcodeImpl|s|F32_SQRT",
++        "run.endive.runtime.OpcodeImpl|F32_TRUNC|(F)F|run/endive/runtime/OpcodeImpl|s|F32_TRUNC",
++        "run.endive.runtime.OpcodeImpl|F64_ABS|(D)D|run/endive/runtime/OpcodeImpl|s|F64_ABS",
++        "run.endive.runtime.OpcodeImpl|F64_CEIL|(D)D|run/endive/runtime/OpcodeImpl|s|F64_CEIL",
++        "run.endive.runtime.OpcodeImpl|F64_CONVERT_I32_S|(I)D|run/endive/runtime/OpcodeImpl|s|F64_CONVERT_I32_S",
++        "run.endive.runtime.OpcodeImpl|F64_CONVERT_I32_U|(I)D|run/endive/runtime/OpcodeImpl|s|F64_CONVERT_I32_U",
++        "run.endive.runtime.OpcodeImpl|F64_CONVERT_I64_S|(J)D|run/endive/runtime/OpcodeImpl|s|F64_CONVERT_I64_S",
++        "run.endive.runtime.OpcodeImpl|F64_CONVERT_I64_U|(J)D|run/endive/runtime/OpcodeImpl|s|F64_CONVERT_I64_U",
++        "run.endive.runtime.OpcodeImpl|F64_COPYSIGN|(DD)D|run/endive/runtime/OpcodeImpl|s|F64_COPYSIGN",
++        "run.endive.runtime.OpcodeImpl|F64_EQ|(DD)I|run/endive/runtime/OpcodeImpl|s|F64_EQ",
++        "run.endive.runtime.OpcodeImpl|F64_FLOOR|(D)D|run/endive/runtime/OpcodeImpl|s|F64_FLOOR",
++        "run.endive.runtime.OpcodeImpl|F64_GE|(DD)I|run/endive/runtime/OpcodeImpl|s|F64_GE",
++        "run.endive.runtime.OpcodeImpl|F64_GT|(DD)I|run/endive/runtime/OpcodeImpl|s|F64_GT",
++        "run.endive.runtime.OpcodeImpl|F64_LE|(DD)I|run/endive/runtime/OpcodeImpl|s|F64_LE",
++        "run.endive.runtime.OpcodeImpl|F64_LT|(DD)I|run/endive/runtime/OpcodeImpl|s|F64_LT",
++        "run.endive.runtime.OpcodeImpl|F64_MAX|(DD)D|run/endive/runtime/OpcodeImpl|s|F64_MAX",
++        "run.endive.runtime.OpcodeImpl|F64_MIN|(DD)D|run/endive/runtime/OpcodeImpl|s|F64_MIN",
++        "run.endive.runtime.OpcodeImpl|F64_NEAREST|(D)D|run/endive/runtime/OpcodeImpl|s|F64_NEAREST",
++        "run.endive.runtime.OpcodeImpl|F64_NE|(DD)I|run/endive/runtime/OpcodeImpl|s|F64_NE",
++        "run.endive.runtime.OpcodeImpl|F64_REINTERPRET_I64|(J)D|run/endive/runtime/OpcodeImpl|s|F64_REINTERPRET_I64",
++        "run.endive.runtime.OpcodeImpl|F64_SQRT|(D)D|run/endive/runtime/OpcodeImpl|s|F64_SQRT",
++        "run.endive.runtime.OpcodeImpl|F64_TRUNC|(D)D|run/endive/runtime/OpcodeImpl|s|F64_TRUNC",
++        "run.endive.runtime.OpcodeImpl|I32_CLZ|(I)I|run/endive/runtime/OpcodeImpl|s|I32_CLZ",
++        "run.endive.runtime.OpcodeImpl|I32_CTZ|(I)I|run/endive/runtime/OpcodeImpl|s|I32_CTZ",
++        "run.endive.runtime.OpcodeImpl|I32_DIV_S|(II)I|run/endive/runtime/OpcodeImpl|s|I32_DIV_S",
++        "run.endive.runtime.OpcodeImpl|I32_DIV_U|(II)I|run/endive/runtime/OpcodeImpl|s|I32_DIV_U",
++        "run.endive.runtime.OpcodeImpl|I32_EQZ|(I)I|run/endive/runtime/OpcodeImpl|s|I32_EQZ",
++        "run.endive.runtime.OpcodeImpl|I32_EQ|(II)I|run/endive/runtime/OpcodeImpl|s|I32_EQ",
++        "run.endive.runtime.OpcodeImpl|I32_EXTEND_16_S|(I)I|run/endive/runtime/OpcodeImpl|s|I32_EXTEND_16_S",
++        "run.endive.runtime.OpcodeImpl|I32_EXTEND_8_S|(I)I|run/endive/runtime/OpcodeImpl|s|I32_EXTEND_8_S",
++        "run.endive.runtime.OpcodeImpl|I32_GE_S|(II)I|run/endive/runtime/OpcodeImpl|s|I32_GE_S",
++        "run.endive.runtime.OpcodeImpl|I32_GE_U|(II)I|run/endive/runtime/OpcodeImpl|s|I32_GE_U",
++        "run.endive.runtime.OpcodeImpl|I32_GT_S|(II)I|run/endive/runtime/OpcodeImpl|s|I32_GT_S",
++        "run.endive.runtime.OpcodeImpl|I32_GT_U|(II)I|run/endive/runtime/OpcodeImpl|s|I32_GT_U",
++        "run.endive.runtime.OpcodeImpl|I32_LE_S|(II)I|run/endive/runtime/OpcodeImpl|s|I32_LE_S",
++        "run.endive.runtime.OpcodeImpl|I32_LE_U|(II)I|run/endive/runtime/OpcodeImpl|s|I32_LE_U",
++        "run.endive.runtime.OpcodeImpl|I32_LT_S|(II)I|run/endive/runtime/OpcodeImpl|s|I32_LT_S",
++        "run.endive.runtime.OpcodeImpl|I32_LT_U|(II)I|run/endive/runtime/OpcodeImpl|s|I32_LT_U",
++        "run.endive.runtime.OpcodeImpl|I32_NE|(II)I|run/endive/runtime/OpcodeImpl|s|I32_NE",
++        "run.endive.runtime.OpcodeImpl|I32_POPCNT|(I)I|run/endive/runtime/OpcodeImpl|s|I32_POPCNT",
++        "run.endive.runtime.OpcodeImpl|I32_REINTERPRET_F32|(F)I|run/endive/runtime/OpcodeImpl|s|I32_REINTERPRET_F32",
++        "run.endive.runtime.OpcodeImpl|I32_REM_S|(II)I|run/endive/runtime/OpcodeImpl|s|I32_REM_S",
++        "run.endive.runtime.OpcodeImpl|I32_REM_U|(II)I|run/endive/runtime/OpcodeImpl|s|I32_REM_U",
++        "run.endive.runtime.OpcodeImpl|I32_ROTL|(II)I|run/endive/runtime/OpcodeImpl|s|I32_ROTL",
++        "run.endive.runtime.OpcodeImpl|I32_ROTR|(II)I|run/endive/runtime/OpcodeImpl|s|I32_ROTR",
++        "run.endive.runtime.OpcodeImpl|I32_TRUNC_F32_S|(F)I|run/endive/runtime/OpcodeImpl|s|I32_TRUNC_F32_S",
++        "run.endive.runtime.OpcodeImpl|I32_TRUNC_F32_U|(F)I|run/endive/runtime/OpcodeImpl|s|I32_TRUNC_F32_U",
++        "run.endive.runtime.OpcodeImpl|I32_TRUNC_F64_S|(D)I|run/endive/runtime/OpcodeImpl|s|I32_TRUNC_F64_S",
++        "run.endive.runtime.OpcodeImpl|I32_TRUNC_F64_U|(D)I|run/endive/runtime/OpcodeImpl|s|I32_TRUNC_F64_U",
++        "run.endive.runtime.OpcodeImpl|I32_TRUNC_SAT_F32_S|(F)I|run/endive/runtime/OpcodeImpl|s|I32_TRUNC_SAT_F32_S",
++        "run.endive.runtime.OpcodeImpl|I32_TRUNC_SAT_F32_U|(F)I|run/endive/runtime/OpcodeImpl|s|I32_TRUNC_SAT_F32_U",
++        "run.endive.runtime.OpcodeImpl|I32_TRUNC_SAT_F64_S|(D)I|run/endive/runtime/OpcodeImpl|s|I32_TRUNC_SAT_F64_S",
++        "run.endive.runtime.OpcodeImpl|I32_TRUNC_SAT_F64_U|(D)I|run/endive/runtime/OpcodeImpl|s|I32_TRUNC_SAT_F64_U",
++        "run.endive.runtime.OpcodeImpl|I64_CLZ|(J)J|run/endive/runtime/OpcodeImpl|s|I64_CLZ",
++        "run.endive.runtime.OpcodeImpl|I64_CTZ|(J)J|run/endive/runtime/OpcodeImpl|s|I64_CTZ",
++        "run.endive.runtime.OpcodeImpl|I64_DIV_S|(JJ)J|run/endive/runtime/OpcodeImpl|s|I64_DIV_S",
++        "run.endive.runtime.OpcodeImpl|I64_DIV_U|(JJ)J|run/endive/runtime/OpcodeImpl|s|I64_DIV_U",
++        "run.endive.runtime.OpcodeImpl|I64_EQZ|(J)I|run/endive/runtime/OpcodeImpl|s|I64_EQZ",
++        "run.endive.runtime.OpcodeImpl|I64_EQ|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_EQ",
++        "run.endive.runtime.OpcodeImpl|I64_EXTEND_16_S|(J)J|run/endive/runtime/OpcodeImpl|s|I64_EXTEND_16_S",
++        "run.endive.runtime.OpcodeImpl|I64_EXTEND_32_S|(J)J|run/endive/runtime/OpcodeImpl|s|I64_EXTEND_32_S",
++        "run.endive.runtime.OpcodeImpl|I64_EXTEND_8_S|(J)J|run/endive/runtime/OpcodeImpl|s|I64_EXTEND_8_S",
++        "run.endive.runtime.OpcodeImpl|I64_EXTEND_I32_U|(I)J|run/endive/runtime/OpcodeImpl|s|I64_EXTEND_I32_U",
++        "run.endive.runtime.OpcodeImpl|I64_GE_S|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_GE_S",
++        "run.endive.runtime.OpcodeImpl|I64_GE_U|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_GE_U",
++        "run.endive.runtime.OpcodeImpl|I64_GT_S|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_GT_S",
++        "run.endive.runtime.OpcodeImpl|I64_GT_U|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_GT_U",
++        "run.endive.runtime.OpcodeImpl|I64_LE_S|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_LE_S",
++        "run.endive.runtime.OpcodeImpl|I64_LE_U|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_LE_U",
++        "run.endive.runtime.OpcodeImpl|I64_LT_S|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_LT_S",
++        "run.endive.runtime.OpcodeImpl|I64_LT_U|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_LT_U",
++        "run.endive.runtime.OpcodeImpl|I64_NE|(JJ)I|run/endive/runtime/OpcodeImpl|s|I64_NE",
++        "run.endive.runtime.OpcodeImpl|I64_POPCNT|(J)J|run/endive/runtime/OpcodeImpl|s|I64_POPCNT",
++        "run.endive.runtime.OpcodeImpl|I64_REINTERPRET_F64|(D)J|run/endive/runtime/OpcodeImpl|s|I64_REINTERPRET_F64",
++        "run.endive.runtime.OpcodeImpl|I64_REM_S|(JJ)J|run/endive/runtime/OpcodeImpl|s|I64_REM_S",
++        "run.endive.runtime.OpcodeImpl|I64_REM_U|(JJ)J|run/endive/runtime/OpcodeImpl|s|I64_REM_U",
++        "run.endive.runtime.OpcodeImpl|I64_ROTL|(JJ)J|run/endive/runtime/OpcodeImpl|s|I64_ROTL",
++        "run.endive.runtime.OpcodeImpl|I64_ROTR|(JJ)J|run/endive/runtime/OpcodeImpl|s|I64_ROTR",
++        "run.endive.runtime.OpcodeImpl|I64_TRUNC_F32_S|(F)J|run/endive/runtime/OpcodeImpl|s|I64_TRUNC_F32_S",
++        "run.endive.runtime.OpcodeImpl|I64_TRUNC_F32_U|(F)J|run/endive/runtime/OpcodeImpl|s|I64_TRUNC_F32_U",
++        "run.endive.runtime.OpcodeImpl|I64_TRUNC_F64_S|(D)J|run/endive/runtime/OpcodeImpl|s|I64_TRUNC_F64_S",
++        "run.endive.runtime.OpcodeImpl|I64_TRUNC_F64_U|(D)J|run/endive/runtime/OpcodeImpl|s|I64_TRUNC_F64_U",
++        "run.endive.runtime.OpcodeImpl|I64_TRUNC_SAT_F32_S|(F)J|run/endive/runtime/OpcodeImpl|s|I64_TRUNC_SAT_F32_S",
++        "run.endive.runtime.OpcodeImpl|I64_TRUNC_SAT_F32_U|(F)J|run/endive/runtime/OpcodeImpl|s|I64_TRUNC_SAT_F32_U",
++        "run.endive.runtime.OpcodeImpl|I64_TRUNC_SAT_F64_S|(D)J|run/endive/runtime/OpcodeImpl|s|I64_TRUNC_SAT_F64_S",
++        "run.endive.runtime.OpcodeImpl|I64_TRUNC_SAT_F64_U|(D)J|run/endive/runtime/OpcodeImpl|s|I64_TRUNC_SAT_F64_U",
++        "run.endive.runtime.OpcodeImpl|TABLE_COPY|(Lrun/endive/runtime/Instance;IIIII)V|run/endive/runtime/OpcodeImpl|s|",
++        "run.endive.runtime.OpcodeImpl|TABLE_FILL|(Lrun/endive/runtime/Instance;IIII)V|run/endive/runtime/OpcodeImpl|s|",
++        "run.endive.runtime.OpcodeImpl|TABLE_GET|(Lrun/endive/runtime/Instance;II)I|run/endive/runtime/OpcodeImpl|s|",
++        "run.endive.runtime.OpcodeImpl|TABLE_INIT|(Lrun/endive/runtime/Instance;IIIII)V|run/endive/runtime/OpcodeImpl|s|",
++        "run.endive.runtime.OpcodeImpl|boxForTable|(JLrun/endive/runtime/Instance;)I|run/endive/runtime/OpcodeImpl|s|",
++        "run.endive.runtime.OpcodeImpl|unboxFromTable|(ILrun/endive/runtime/Instance;Lrun/endive/wasm/types/ValType;)J|run/endive/runtime/OpcodeImpl|s|",
++        "run.endive.runtime.TableInstance|elementType|()Lrun/endive/wasm/types/ValType;|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|growWithRef|(ILjava/lang/Object;Lrun/endive/runtime/Instance;)I|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|grow|(IILrun/endive/runtime/Instance;)I|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|instance|(I)Lrun/endive/runtime/Instance;|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|limits|()Lrun/endive/wasm/types/TableLimits;|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|objRef|(I)Ljava/lang/Object;|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|ref|(I)I|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|requiredRef|(I)I|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|reset|()V|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|setObjRef|(ILjava/lang/Object;Lrun/endive/runtime/Instance;)V|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|setRef|(IILrun/endive/runtime/Instance;)V|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.TableInstance|size|()I|run/endive/runtime/TableInstance||",
++        "run.endive.runtime.WasmException|args|()[J|run/endive/runtime/WasmException||",
++        "run.endive.runtime.WasmException|builder|()Lrun/endive/runtime/WasmException$Builder;|run/endive/runtime/WasmException|s|",
++        "run.endive.runtime.WasmException|checked|(Ljava/lang/Object;)Lrun/endive/runtime/WasmException;|run/endive/runtime/WasmException|s|",
++        "run.endive.runtime.WasmException|instance|()Lrun/endive/runtime/Instance;|run/endive/runtime/WasmException||",
++        "run.endive.runtime.WasmException|refArgs|()[Ljava/lang/Object;|run/endive/runtime/WasmException||",
++        "run.endive.runtime.WasmException|tagIdx|()I|run/endive/runtime/WasmException||",
++        "run.endive.runtime.internal.CompilerInterpreterMachine|callWithRefs|(I[J[Ljava/lang/Object;)Lrun/endive/runtime/CallResult;|run/endive/runtime/InterpreterMachine||",
++        "run.endive.runtime.internal.CompilerInterpreterMachine|call|(I[J)[J|run/endive/runtime/InterpreterMachine||",
++        "run.endive.runtime.internal.CompilerInterpreterMachine|call|(I[J[Ljava/lang/Object;)[J|run/endive/runtime/Machine|i|",
++        "run.endive.runtime.internal.CompilerInterpreterMachine|close|()V|run/endive/runtime/Machine|i|",
++        "run.endive.wasm.types.Value|asDouble|()D|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|asFloat|()F|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|asInt|()I|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|asLong|()J|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|bytesToVec|([B)[J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|decodeI31S|(J)I|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|decodeI31U|(J)I|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|doubleToLong|(D)J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|encodeI31|(I)J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|equals|(Ljava/lang/Object;)Z|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|externRef|(J)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|f32ToVec|([[J)[J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|f32|(J)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|f64ToVec|([[J)[J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|f64|(J)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|floatToLong|(F)J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|fromDouble|(D)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|fromFloat|(F)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|funcRef|(J)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|hashCode|()I|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|i16ToVec|([[J)[J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|i32ToVec|([[J)[J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|i32|(I)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|i32|(J)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|i64ToVec|([[J)[J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|i64|(J)Lrun/endive/wasm/types/Value;|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|i8ToVec|([[J)[J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|isI31|(J)Z|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|longToDouble|(J)D|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|longToFloat|(J)F|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|raw|()J|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|toString|()Ljava/lang/String;|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|type|()Lrun/endive/wasm/types/ValType;|run/endive/wasm/types/Value||",
++        "run.endive.wasm.types.Value|vecTo16|([J)[I|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|vecTo32|([J)[J|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|vecTo8|([J)[B|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|vecToF32|([J)[F|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|vecToF64|([J)[D|run/endive/wasm/types/Value|s|",
++        "run.endive.wasm.types.Value|zero|(Lrun/endive/wasm/types/ValType;)J|run/endive/wasm/types/Value|s|",
++    };
++
++    private MethodTable() {}
++}
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/MethodType.java b/compiler/src/main/java/run/endive/compiler/internal/MethodType.java
+new file mode 100644
+index 0000000..ff3339c
+--- /dev/null
++++ b/compiler/src/main/java/run/endive/compiler/internal/MethodType.java
+@@ -0,0 +1,71 @@
++package run.endive.compiler.internal;
++
++import java.util.Arrays;
++import org.objectweb.asm.Type;
++
++/**
++ * The part of {@code java.lang.invoke.MethodType} the compiler uses: a return type and parameter
++ * types, and their JVM descriptor. The compiler only ever needs the descriptor of a method it
++ * emits or calls, so it needs no method handles (and runs where there are none, as under TeaVM).
++ * {@link #toMethodDescriptorString()} is the same string {@code java.lang.invoke.MethodType}
++ * gives.
++ */
++public final class MethodType {
++    private final Class<?> rtype;
++    private final Class<?>[] ptypes;
++
++    private MethodType(Class<?> rtype, Class<?>[] ptypes) {
++        this.rtype = rtype;
++        this.ptypes = ptypes;
++    }
++
++    public static MethodType methodType(Class<?> rtype) {
++        return new MethodType(rtype, new Class<?>[0]);
++    }
++
++    public static MethodType methodType(Class<?> rtype, Class<?> ptype0) {
++        return new MethodType(rtype, new Class<?>[] {ptype0});
++    }
++
++    public static MethodType methodType(Class<?> rtype, Class<?> ptype0, Class<?>... ptypes) {
++        var all = new Class<?>[ptypes.length + 1];
++        all[0] = ptype0;
++        System.arraycopy(ptypes, 0, all, 1, ptypes.length);
++        return new MethodType(rtype, all);
++    }
++
++    public static MethodType methodType(Class<?> rtype, Class<?>[] ptypes) {
++        return new MethodType(rtype, ptypes.clone());
++    }
++
++    public MethodType appendParameterTypes(Class<?>... more) {
++        var all = Arrays.copyOf(ptypes, ptypes.length + more.length);
++        System.arraycopy(more, 0, all, ptypes.length, more.length);
++        return new MethodType(rtype, all);
++    }
++
++    public Class<?> returnType() {
++        return rtype;
++    }
++
++    public Class<?>[] parameterArray() {
++        return ptypes.clone();
++    }
++
++    public int parameterCount() {
++        return ptypes.length;
++    }
++
++    public String toMethodDescriptorString() {
++        var sb = new StringBuilder("(");
++        for (Class<?> p : ptypes) {
++            sb.append(Type.getDescriptor(p));
++        }
++        return sb.append(')').append(Type.getDescriptor(rtype)).toString();
++    }
++
++    @Override
++    public String toString() {
++        return toMethodDescriptorString();
++    }
++}
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/ShadedRefs.java b/compiler/src/main/java/run/endive/compiler/internal/ShadedRefs.java
+index c4ea3c1..69e2f29 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/ShadedRefs.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/ShadedRefs.java
+@@ -1,6 +1,5 @@
+ package run.endive.compiler.internal;
+ 
+-import java.lang.reflect.Method;
+ import run.endive.runtime.Instance;
+ import run.endive.runtime.Memory;
+ import run.endive.runtime.TableInstance;
+@@ -11,245 +10,245 @@ import run.endive.wasm.types.FunctionType;
+ 
+ public final class ShadedRefs {
+ 
+-    static final Method CHECK_INTERRUPTION;
+-    static final Method CALL_INDIRECT;
+-    static final Method CALL_INDIRECT_CROSS_MODULE;
+-    static final Method CALL_INDIRECT_ON_INTERPRETER;
+-    static final Method CALL_INDIRECT_ON_INTERPRETER_WITH_REFS;
+-    static final Method INSTANCE_MEMORY;
+-    static final Method INSTANCE_MEMORY_IDX;
+-    static final Method CALL_HOST_FUNCTION;
+-    static final Method READ_GLOBAL;
+-    static final Method READ_GLOBAL_REF;
+-    static final Method WRITE_GLOBAL;
+-    static final Method WRITE_GLOBAL_REF;
+-    static final Method INSTANCE_SET_ELEMENT;
+-    static final Method INSTANCE_TABLE;
+-    static final Method INSTANCE_GET_TYPE;
+-    static final Method MEMORY_COPY;
+-    static final Method MEMORY_COPY_2;
+-    static final Method MEMORY_FILL;
+-    static final Method MEMORY_INIT;
+-    static final Method MEMORY_GROW;
+-    static final Method MEMORY_DROP;
+-    static final Method MEMORY_PAGES;
+-    static final Method MEMORY_READ_BYTE;
+-    static final Method MEMORY_READ_SHORT;
+-    static final Method MEMORY_READ_INT;
+-    static final Method MEMORY_READ_LONG;
+-    static final Method MEMORY_READ_FLOAT;
+-    static final Method MEMORY_READ_DOUBLE;
+-    static final Method MEMORY_WRITE_BYTE;
+-    static final Method MEMORY_WRITE_SHORT;
+-    static final Method MEMORY_WRITE_INT;
+-    static final Method MEMORY_WRITE_LONG;
+-    static final Method MEMORY_WRITE_FLOAT;
+-    static final Method MEMORY_WRITE_DOUBLE;
+-    static final Method MEMORY_ATOMIC_INT_BYTE_READ;
+-    static final Method MEMORY_ATOMIC_INT_SHORT_READ;
+-    static final Method MEMORY_ATOMIC_INT_READ;
+-    static final Method MEMORY_ATOMIC_LONG_BYTE_READ;
+-    static final Method MEMORY_ATOMIC_LONG_SHORT_READ;
+-    static final Method MEMORY_ATOMIC_LONG_INT_READ;
+-    static final Method MEMORY_ATOMIC_LONG_READ;
+-    static final Method I32_GE_U;
+-    static final Method I32_LT_U;
+-    static final Method REF_IS_NULL;
+-    static final Method GC_REF_IS_NULL;
+-    static final Method REF_AS_NON_NULL;
+-    static final Method GC_REF_AS_NON_NULL;
+-    static final Method TABLE_GET;
+-    static final Method TABLE_GET_REF;
+-    static final Method TABLE_SET;
+-    static final Method TABLE_SET_REF;
+-    static final Method TABLE_SIZE;
+-    static final Method TABLE_GROW;
+-    static final Method TABLE_GROW_REF;
+-    static final Method TABLE_FILL;
+-    static final Method TABLE_FILL_REF;
+-    static final Method TABLE_COPY;
+-    static final Method TABLE_INIT;
+-    static final Method TABLE_REQUIRED_REF;
+-    static final Method TABLE_INSTANCE;
+-    static final Method THROW_CALL_STACK_EXHAUSTED;
+-    static final Method THROW_INDIRECT_CALL_TYPE_MISMATCH;
+-    static final Method THROW_OUT_OF_BOUNDS_MEMORY_ACCESS;
+-    static final Method THROW_TRAP_EXCEPTION;
+-    static final Method THROW_NULL_FUNCTION_REFERENCE;
+-    static final Method THROW_UNKNOWN_FUNCTION;
+-    static final Method AOT_INTERPRETER_MACHINE_CALL;
++    static final MethodRef CHECK_INTERRUPTION;
++    static final MethodRef CALL_INDIRECT;
++    static final MethodRef CALL_INDIRECT_CROSS_MODULE;
++    static final MethodRef CALL_INDIRECT_ON_INTERPRETER;
++    static final MethodRef CALL_INDIRECT_ON_INTERPRETER_WITH_REFS;
++    static final MethodRef INSTANCE_MEMORY;
++    static final MethodRef INSTANCE_MEMORY_IDX;
++    static final MethodRef CALL_HOST_FUNCTION;
++    static final MethodRef READ_GLOBAL;
++    static final MethodRef READ_GLOBAL_REF;
++    static final MethodRef WRITE_GLOBAL;
++    static final MethodRef WRITE_GLOBAL_REF;
++    static final MethodRef INSTANCE_SET_ELEMENT;
++    static final MethodRef INSTANCE_TABLE;
++    static final MethodRef INSTANCE_GET_TYPE;
++    static final MethodRef MEMORY_COPY;
++    static final MethodRef MEMORY_COPY_2;
++    static final MethodRef MEMORY_FILL;
++    static final MethodRef MEMORY_INIT;
++    static final MethodRef MEMORY_GROW;
++    static final MethodRef MEMORY_DROP;
++    static final MethodRef MEMORY_PAGES;
++    static final MethodRef MEMORY_READ_BYTE;
++    static final MethodRef MEMORY_READ_SHORT;
++    static final MethodRef MEMORY_READ_INT;
++    static final MethodRef MEMORY_READ_LONG;
++    static final MethodRef MEMORY_READ_FLOAT;
++    static final MethodRef MEMORY_READ_DOUBLE;
++    static final MethodRef MEMORY_WRITE_BYTE;
++    static final MethodRef MEMORY_WRITE_SHORT;
++    static final MethodRef MEMORY_WRITE_INT;
++    static final MethodRef MEMORY_WRITE_LONG;
++    static final MethodRef MEMORY_WRITE_FLOAT;
++    static final MethodRef MEMORY_WRITE_DOUBLE;
++    static final MethodRef MEMORY_ATOMIC_INT_BYTE_READ;
++    static final MethodRef MEMORY_ATOMIC_INT_SHORT_READ;
++    static final MethodRef MEMORY_ATOMIC_INT_READ;
++    static final MethodRef MEMORY_ATOMIC_LONG_BYTE_READ;
++    static final MethodRef MEMORY_ATOMIC_LONG_SHORT_READ;
++    static final MethodRef MEMORY_ATOMIC_LONG_INT_READ;
++    static final MethodRef MEMORY_ATOMIC_LONG_READ;
++    static final MethodRef I32_GE_U;
++    static final MethodRef I32_LT_U;
++    static final MethodRef REF_IS_NULL;
++    static final MethodRef GC_REF_IS_NULL;
++    static final MethodRef REF_AS_NON_NULL;
++    static final MethodRef GC_REF_AS_NON_NULL;
++    static final MethodRef TABLE_GET;
++    static final MethodRef TABLE_GET_REF;
++    static final MethodRef TABLE_SET;
++    static final MethodRef TABLE_SET_REF;
++    static final MethodRef TABLE_SIZE;
++    static final MethodRef TABLE_GROW;
++    static final MethodRef TABLE_GROW_REF;
++    static final MethodRef TABLE_FILL;
++    static final MethodRef TABLE_FILL_REF;
++    static final MethodRef TABLE_COPY;
++    static final MethodRef TABLE_INIT;
++    static final MethodRef TABLE_REQUIRED_REF;
++    static final MethodRef TABLE_INSTANCE;
++    static final MethodRef THROW_CALL_STACK_EXHAUSTED;
++    static final MethodRef THROW_INDIRECT_CALL_TYPE_MISMATCH;
++    static final MethodRef THROW_OUT_OF_BOUNDS_MEMORY_ACCESS;
++    static final MethodRef THROW_TRAP_EXCEPTION;
++    static final MethodRef THROW_NULL_FUNCTION_REFERENCE;
++    static final MethodRef THROW_UNKNOWN_FUNCTION;
++    static final MethodRef AOT_INTERPRETER_MACHINE_CALL;
+ 
+     // Exception handling methods
+-    static final Method CREATE_WASM_EXCEPTION;
+-    static final Method CREATE_WASM_EXCEPTION_GC;
+-    static final Method WASM_EXCEPTION_CHECKED;
+-    static final Method EXCEPTION_MATCHES;
++    static final MethodRef CREATE_WASM_EXCEPTION;
++    static final MethodRef CREATE_WASM_EXCEPTION_GC;
++    static final MethodRef WASM_EXCEPTION_CHECKED;
++    static final MethodRef EXCEPTION_MATCHES;
+ 
+-    static final Method MEMORY_ATOMIC_INT_WRITE;
+-    static final Method MEMORY_ATOMIC_INT_BYTE_WRITE;
+-    static final Method MEMORY_ATOMIC_INT_SHORT_WRITE;
+-    static final Method MEMORY_ATOMIC_LONG_WRITE;
+-    static final Method MEMORY_ATOMIC_LONG_BYTE_WRITE;
+-    static final Method MEMORY_ATOMIC_LONG_SHORT_WRITE;
+-    static final Method MEMORY_ATOMIC_LONG_INT_WRITE;
+-    static final Method MEMORY_ATOMIC_INT_RMW_ADD;
+-    static final Method MEMORY_ATOMIC_INT_RMW_SUB;
+-    static final Method MEMORY_ATOMIC_INT_RMW_AND;
+-    static final Method MEMORY_ATOMIC_INT_RMW_OR;
+-    static final Method MEMORY_ATOMIC_INT_RMW_XOR;
+-    static final Method MEMORY_ATOMIC_INT_RMW_XCHG;
+-    static final Method MEMORY_ATOMIC_INT_RMW_CMPXCHG;
++    static final MethodRef MEMORY_ATOMIC_INT_WRITE;
++    static final MethodRef MEMORY_ATOMIC_INT_BYTE_WRITE;
++    static final MethodRef MEMORY_ATOMIC_INT_SHORT_WRITE;
++    static final MethodRef MEMORY_ATOMIC_LONG_WRITE;
++    static final MethodRef MEMORY_ATOMIC_LONG_BYTE_WRITE;
++    static final MethodRef MEMORY_ATOMIC_LONG_SHORT_WRITE;
++    static final MethodRef MEMORY_ATOMIC_LONG_INT_WRITE;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW_ADD;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW_SUB;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW_AND;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW_OR;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW_XOR;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW_XCHG;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW_CMPXCHG;
+ 
+-    static final Method MEMORY_ATOMIC_INT_RMW8_ADD_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW8_SUB_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW8_AND_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW8_OR_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW8_XOR_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW8_XCHG_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW8_CMPXCHG_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW16_ADD_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW16_SUB_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW16_AND_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW16_OR_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW16_XOR_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW16_XCHG_U;
+-    static final Method MEMORY_ATOMIC_INT_RMW16_CMPXCHG_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW_ADD;
+-    static final Method MEMORY_ATOMIC_LONG_RMW_SUB;
+-    static final Method MEMORY_ATOMIC_LONG_RMW_AND;
+-    static final Method MEMORY_ATOMIC_LONG_RMW_OR;
+-    static final Method MEMORY_ATOMIC_LONG_RMW_XOR;
+-    static final Method MEMORY_ATOMIC_LONG_RMW_XCHG;
+-    static final Method MEMORY_ATOMIC_LONG_RMW_CMPXCHG;
+-    static final Method MEMORY_ATOMIC_LONG_RMW8_ADD_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW8_SUB_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW8_AND_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW8_OR_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW8_XOR_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW8_XCHG_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW8_CMPXCHG_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW16_ADD_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW16_SUB_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW16_AND_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW16_OR_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW16_XOR_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW16_XCHG_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW16_CMPXCHG_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW32_ADD_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW32_SUB_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW32_AND_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW32_OR_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW32_XOR_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW32_XCHG_U;
+-    static final Method MEMORY_ATOMIC_LONG_RMW32_CMPXCHG_U;
+-    static final Method MEMORY_ATOMIC_WAIT32;
+-    static final Method MEMORY_ATOMIC_WAIT64;
+-    static final Method MEMORY_ATOMIC_NOTIFY;
+-    static final Method MEMORY_ATOMIC_FENCE;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW8_ADD_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW8_SUB_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW8_AND_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW8_OR_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW8_XOR_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW8_XCHG_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW8_CMPXCHG_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW16_ADD_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW16_SUB_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW16_AND_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW16_OR_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW16_XOR_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW16_XCHG_U;
++    static final MethodRef MEMORY_ATOMIC_INT_RMW16_CMPXCHG_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW_ADD;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW_SUB;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW_AND;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW_OR;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW_XOR;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW_XCHG;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW_CMPXCHG;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW8_ADD_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW8_SUB_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW8_AND_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW8_OR_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW8_XOR_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW8_XCHG_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW8_CMPXCHG_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW16_ADD_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW16_SUB_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW16_AND_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW16_OR_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW16_XOR_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW16_XCHG_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW16_CMPXCHG_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW32_ADD_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW32_SUB_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW32_AND_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW32_OR_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW32_XOR_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW32_XCHG_U;
++    static final MethodRef MEMORY_ATOMIC_LONG_RMW32_CMPXCHG_U;
++    static final MethodRef MEMORY_ATOMIC_WAIT32;
++    static final MethodRef MEMORY_ATOMIC_WAIT64;
++    static final MethodRef MEMORY_ATOMIC_NOTIFY;
++    static final MethodRef MEMORY_ATOMIC_FENCE;
+ 
+     // Tail calls
+-    static final Method SET_TAIL_CALL;
+-    static final Method SET_TAIL_CALL_WITH_REFS;
+-    static final Method SET_TAIL_CALL_INDIRECT;
+-    static final Method SET_TAIL_CALL_INDIRECT_WITH_REFS;
+-    static final Method IS_TAIL_CALL_PENDING;
+-    static final Method RESOLVE_TAIL_CALL;
+-    static final Method RESOLVE_TAIL_CALL_WITH_REFS;
++    static final MethodRef SET_TAIL_CALL;
++    static final MethodRef SET_TAIL_CALL_WITH_REFS;
++    static final MethodRef SET_TAIL_CALL_INDIRECT;
++    static final MethodRef SET_TAIL_CALL_INDIRECT_WITH_REFS;
++    static final MethodRef IS_TAIL_CALL_PENDING;
++    static final MethodRef RESOLVE_TAIL_CALL;
++    static final MethodRef RESOLVE_TAIL_CALL_WITH_REFS;
+ 
+     // WithRefs overloads for cross-module/host calls
+-    static final Method CALL_HOST_FUNCTION_WITH_REFS;
+-    static final Method CALL_INDIRECT_WITH_REFS;
+-    static final Method CALL_INDIRECT_WITH_REFS_CROSS_MODULE;
++    static final MethodRef CALL_HOST_FUNCTION_WITH_REFS;
++    static final MethodRef CALL_INDIRECT_WITH_REFS;
++    static final MethodRef CALL_INDIRECT_WITH_REFS_CROSS_MODULE;
+ 
+     // GC
+-    static final Method STRUCT_NEW;
+-    static final Method STRUCT_NEW_DEFAULT;
+-    static final Method STRUCT_GET;
+-    static final Method STRUCT_GET_REF;
+-    static final Method STRUCT_GET_S;
+-    static final Method STRUCT_GET_U;
+-    static final Method STRUCT_SET;
+-    static final Method STRUCT_SET_REF;
+-    static final Method ARRAY_NEW;
+-    static final Method ARRAY_NEW_REF;
+-    static final Method ARRAY_NEW_DEFAULT;
+-    static final Method ARRAY_NEW_FIXED;
+-    static final Method ARRAY_NEW_FIXED_REFS;
+-    static final Method ARRAY_NEW_DATA;
+-    static final Method ARRAY_NEW_ELEM;
+-    static final Method ARRAY_GET;
+-    static final Method ARRAY_GET_REF;
+-    static final Method ARRAY_GET_S;
+-    static final Method ARRAY_GET_U;
+-    static final Method ARRAY_SET;
+-    static final Method ARRAY_SET_REF;
+-    static final Method ARRAY_LEN;
+-    static final Method ARRAY_FILL;
+-    static final Method ARRAY_FILL_REF;
+-    static final Method ARRAY_COPY;
+-    static final Method ARRAY_INIT_DATA;
+-    static final Method ARRAY_INIT_ELEM;
+-    static final Method REF_TEST;
+-    static final Method REF_TEST_NULL;
+-    static final Method CAST_TEST;
+-    static final Method CAST_TEST_NULL;
+-    static final Method HEAP_TYPE_MATCH;
++    static final MethodRef STRUCT_NEW;
++    static final MethodRef STRUCT_NEW_DEFAULT;
++    static final MethodRef STRUCT_GET;
++    static final MethodRef STRUCT_GET_REF;
++    static final MethodRef STRUCT_GET_S;
++    static final MethodRef STRUCT_GET_U;
++    static final MethodRef STRUCT_SET;
++    static final MethodRef STRUCT_SET_REF;
++    static final MethodRef ARRAY_NEW;
++    static final MethodRef ARRAY_NEW_REF;
++    static final MethodRef ARRAY_NEW_DEFAULT;
++    static final MethodRef ARRAY_NEW_FIXED;
++    static final MethodRef ARRAY_NEW_FIXED_REFS;
++    static final MethodRef ARRAY_NEW_DATA;
++    static final MethodRef ARRAY_NEW_ELEM;
++    static final MethodRef ARRAY_GET;
++    static final MethodRef ARRAY_GET_REF;
++    static final MethodRef ARRAY_GET_S;
++    static final MethodRef ARRAY_GET_U;
++    static final MethodRef ARRAY_SET;
++    static final MethodRef ARRAY_SET_REF;
++    static final MethodRef ARRAY_LEN;
++    static final MethodRef ARRAY_FILL;
++    static final MethodRef ARRAY_FILL_REF;
++    static final MethodRef ARRAY_COPY;
++    static final MethodRef ARRAY_INIT_DATA;
++    static final MethodRef ARRAY_INIT_ELEM;
++    static final MethodRef REF_TEST;
++    static final MethodRef REF_TEST_NULL;
++    static final MethodRef CAST_TEST;
++    static final MethodRef CAST_TEST_NULL;
++    static final MethodRef HEAP_TYPE_MATCH;
+     // int-based variants for funcref/externref (non-GC refs, int on JVM stack)
+-    static final Method REF_TEST_INT;
+-    static final Method REF_TEST_NULL_INT;
+-    static final Method CAST_TEST_INT;
+-    static final Method CAST_TEST_NULL_INT;
+-    static final Method HEAP_TYPE_MATCH_INT;
+-    static final Method REF_EQ;
+-    static final Method REF_I31;
+-    static final Method I31_GET_S;
+-    static final Method I31_GET_U;
+-    static final Method ANY_CONVERT_EXTERN;
+-    static final Method EXTERN_CONVERT_ANY;
+-    static final Method DATA_DROP;
++    static final MethodRef REF_TEST_INT;
++    static final MethodRef REF_TEST_NULL_INT;
++    static final MethodRef CAST_TEST_INT;
++    static final MethodRef CAST_TEST_NULL_INT;
++    static final MethodRef HEAP_TYPE_MATCH_INT;
++    static final MethodRef REF_EQ;
++    static final MethodRef REF_I31;
++    static final MethodRef I31_GET_S;
++    static final MethodRef I31_GET_U;
++    static final MethodRef ANY_CONVERT_EXTERN;
++    static final MethodRef EXTERN_CONVERT_ANY;
++    static final MethodRef DATA_DROP;
+ 
+     static {
+         try {
+-            CHECK_INTERRUPTION = Shaded.class.getMethod("checkInterruption");
++            CHECK_INTERRUPTION = MethodRef.find(Shaded.class, "checkInterruption");
+             CALL_INDIRECT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "callIndirect", long[].class, int.class, int.class, Instance.class);
+             CALL_INDIRECT_CROSS_MODULE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "callIndirect",
+                             long[].class,
+                             FunctionType.class,
+                             int.class,
+                             Instance.class);
+             CALL_INDIRECT_ON_INTERPRETER =
+-                    Shaded.class.getMethod("callIndirect", long[].class, int.class, Instance.class);
++                    MethodRef.find(Shaded.class, "callIndirect", long[].class, int.class, Instance.class);
+             CALL_INDIRECT_ON_INTERPRETER_WITH_REFS =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "callIndirectOnInterpreterWithRefs",
+                             long[].class,
+                             Object[].class,
+                             int.class,
+                             Instance.class);
+-            INSTANCE_MEMORY = Instance.class.getMethod("memory");
+-            INSTANCE_MEMORY_IDX = Instance.class.getMethod("memory", int.class);
++            INSTANCE_MEMORY = MethodRef.find(Instance.class, "memory");
++            INSTANCE_MEMORY_IDX = MethodRef.find(Instance.class, "memory", int.class);
+             CALL_HOST_FUNCTION =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "callHostFunction", Instance.class, int.class, long[].class);
+-            READ_GLOBAL = Shaded.class.getMethod("readGlobal", int.class, Instance.class);
+-            READ_GLOBAL_REF = Shaded.class.getMethod("readGlobalRef", int.class, Instance.class);
++            READ_GLOBAL = MethodRef.find(Shaded.class, "readGlobal", int.class, Instance.class);
++            READ_GLOBAL_REF = MethodRef.find(Shaded.class, "readGlobalRef", int.class, Instance.class);
+             WRITE_GLOBAL =
+-                    Shaded.class.getMethod("writeGlobal", long.class, int.class, Instance.class);
++                    MethodRef.find(Shaded.class, "writeGlobal", long.class, int.class, Instance.class);
+             WRITE_GLOBAL_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "writeGlobalRef", Object.class, int.class, Instance.class);
+-            INSTANCE_SET_ELEMENT = Instance.class.getMethod("setElement", int.class, Element.class);
+-            INSTANCE_TABLE = Instance.class.getMethod("table", int.class);
+-            INSTANCE_GET_TYPE = Instance.class.getMethod("type", int.class);
++            INSTANCE_SET_ELEMENT = MethodRef.find(Instance.class, "setElement", int.class, Element.class);
++            INSTANCE_TABLE = MethodRef.find(Instance.class, "table", int.class);
++            INSTANCE_GET_TYPE = MethodRef.find(Instance.class, "type", int.class);
+             MEMORY_COPY =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryCopy", int.class, int.class, int.class, Memory.class);
+             MEMORY_COPY_2 =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryCopy",
+                             int.class,
+                             int.class,
+@@ -257,89 +256,89 @@ public final class ShadedRefs {
+                             Memory.class,
+                             Memory.class);
+             MEMORY_FILL =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryFill", int.class, byte.class, int.class, Memory.class);
+             MEMORY_INIT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryInit", int.class, int.class, int.class, int.class, Memory.class);
+-            MEMORY_GROW = Shaded.class.getMethod("memoryGrow", int.class, Memory.class);
+-            MEMORY_DROP = Shaded.class.getMethod("memoryDrop", int.class, Memory.class);
+-            MEMORY_PAGES = Shaded.class.getMethod("memoryPages", Memory.class);
++            MEMORY_GROW = MethodRef.find(Shaded.class, "memoryGrow", int.class, Memory.class);
++            MEMORY_DROP = MethodRef.find(Shaded.class, "memoryDrop", int.class, Memory.class);
++            MEMORY_PAGES = MethodRef.find(Shaded.class, "memoryPages", Memory.class);
+             MEMORY_READ_BYTE =
+-                    Shaded.class.getMethod("memoryReadByte", int.class, int.class, Memory.class);
++                    MethodRef.find(Shaded.class, "memoryReadByte", int.class, int.class, Memory.class);
+             MEMORY_READ_SHORT =
+-                    Shaded.class.getMethod("memoryReadShort", int.class, int.class, Memory.class);
++                    MethodRef.find(Shaded.class, "memoryReadShort", int.class, int.class, Memory.class);
+             MEMORY_READ_INT =
+-                    Shaded.class.getMethod("memoryReadInt", int.class, int.class, Memory.class);
++                    MethodRef.find(Shaded.class, "memoryReadInt", int.class, int.class, Memory.class);
+             MEMORY_READ_LONG =
+-                    Shaded.class.getMethod("memoryReadLong", int.class, int.class, Memory.class);
++                    MethodRef.find(Shaded.class, "memoryReadLong", int.class, int.class, Memory.class);
+             MEMORY_READ_FLOAT =
+-                    Shaded.class.getMethod("memoryReadFloat", int.class, int.class, Memory.class);
++                    MethodRef.find(Shaded.class, "memoryReadFloat", int.class, int.class, Memory.class);
+             MEMORY_READ_DOUBLE =
+-                    Shaded.class.getMethod("memoryReadDouble", int.class, int.class, Memory.class);
++                    MethodRef.find(Shaded.class, "memoryReadDouble", int.class, int.class, Memory.class);
+             MEMORY_WRITE_BYTE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryWriteByte", int.class, byte.class, int.class, Memory.class);
+             MEMORY_WRITE_SHORT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryWriteShort", int.class, short.class, int.class, Memory.class);
+             MEMORY_WRITE_INT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryWriteInt", int.class, int.class, int.class, Memory.class);
+             MEMORY_WRITE_LONG =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryWriteLong", int.class, long.class, int.class, Memory.class);
+             MEMORY_WRITE_FLOAT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryWriteFloat", int.class, float.class, int.class, Memory.class);
+             MEMORY_WRITE_DOUBLE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryWriteDouble", int.class, double.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_BYTE_READ =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntByteRead", int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_SHORT_READ =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntShortRead", int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_READ =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRead", int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_LONG_READ =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRead", int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_LONG_BYTE_READ =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongByteRead", int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_LONG_SHORT_READ =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongShortRead", int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_LONG_INT_READ =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongIntRead", int.class, int.class, Memory.class);
+-            I32_GE_U = Shaded.class.getMethod("i32_ge_u", int.class, int.class);
+-            I32_LT_U = Shaded.class.getMethod("i32_lt_u", int.class, int.class);
+-            REF_IS_NULL = Shaded.class.getMethod("isRefNull", int.class);
+-            GC_REF_IS_NULL = Shaded.class.getMethod("isGcRefNull", Object.class);
+-            REF_AS_NON_NULL = Shaded.class.getMethod("refAsNonNull", int.class);
+-            GC_REF_AS_NON_NULL = Shaded.class.getMethod("gcRefAsNonNull", Object.class);
+-            TABLE_GET = Shaded.class.getMethod("tableGet", int.class, int.class, Instance.class);
++            I32_GE_U = MethodRef.find(Shaded.class, "i32_ge_u", int.class, int.class);
++            I32_LT_U = MethodRef.find(Shaded.class, "i32_lt_u", int.class, int.class);
++            REF_IS_NULL = MethodRef.find(Shaded.class, "isRefNull", int.class);
++            GC_REF_IS_NULL = MethodRef.find(Shaded.class, "isGcRefNull", Object.class);
++            REF_AS_NON_NULL = MethodRef.find(Shaded.class, "refAsNonNull", int.class);
++            GC_REF_AS_NON_NULL = MethodRef.find(Shaded.class, "gcRefAsNonNull", Object.class);
++            TABLE_GET = MethodRef.find(Shaded.class, "tableGet", int.class, int.class, Instance.class);
+             TABLE_GET_REF =
+-                    Shaded.class.getMethod("tableGetRef", int.class, int.class, Instance.class);
++                    MethodRef.find(Shaded.class, "tableGetRef", int.class, int.class, Instance.class);
+             TABLE_SET =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "tableSet", int.class, int.class, int.class, Instance.class);
+             TABLE_SET_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "tableSetRef", int.class, Object.class, int.class, Instance.class);
+-            TABLE_SIZE = Shaded.class.getMethod("tableSize", int.class, Instance.class);
++            TABLE_SIZE = MethodRef.find(Shaded.class, "tableSize", int.class, Instance.class);
+             TABLE_GROW =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "tableGrow", int.class, int.class, int.class, Instance.class);
+             TABLE_GROW_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "tableGrowRef", Object.class, int.class, int.class, Instance.class);
+             TABLE_FILL =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "tableFill",
+                             int.class,
+                             int.class,
+@@ -347,7 +346,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             TABLE_FILL_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "tableFillRef",
+                             int.class,
+                             Object.class,
+@@ -355,7 +354,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             TABLE_COPY =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "tableCopy",
+                             int.class,
+                             int.class,
+@@ -364,7 +363,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             TABLE_INIT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "tableInit",
+                             int.class,
+                             int.class,
+@@ -372,106 +371,106 @@ public final class ShadedRefs {
+                             int.class,
+                             int.class,
+                             Instance.class);
+-            TABLE_REQUIRED_REF = TableInstance.class.getMethod("requiredRef", int.class);
+-            TABLE_INSTANCE = TableInstance.class.getMethod("instance", int.class);
++            TABLE_REQUIRED_REF = MethodRef.find(TableInstance.class, "requiredRef", int.class);
++            TABLE_INSTANCE = MethodRef.find(TableInstance.class, "instance", int.class);
+             THROW_CALL_STACK_EXHAUSTED =
+-                    Shaded.class.getMethod("throwCallStackExhausted", StackOverflowError.class);
++                    MethodRef.find(Shaded.class, "throwCallStackExhausted", StackOverflowError.class);
+             THROW_INDIRECT_CALL_TYPE_MISMATCH =
+-                    Shaded.class.getMethod("throwIndirectCallTypeMismatch");
++                    MethodRef.find(Shaded.class, "throwIndirectCallTypeMismatch");
+             THROW_OUT_OF_BOUNDS_MEMORY_ACCESS =
+-                    Shaded.class.getMethod("throwOutOfBoundsMemoryAccess");
+-            THROW_TRAP_EXCEPTION = Shaded.class.getMethod("throwTrapException");
+-            THROW_NULL_FUNCTION_REFERENCE = Shaded.class.getMethod("throwNullFunctionReference");
+-            THROW_UNKNOWN_FUNCTION = Shaded.class.getMethod("throwUnknownFunction", int.class);
++                    MethodRef.find(Shaded.class, "throwOutOfBoundsMemoryAccess");
++            THROW_TRAP_EXCEPTION = MethodRef.find(Shaded.class, "throwTrapException");
++            THROW_NULL_FUNCTION_REFERENCE = MethodRef.find(Shaded.class, "throwNullFunctionReference");
++            THROW_UNKNOWN_FUNCTION = MethodRef.find(Shaded.class, "throwUnknownFunction", int.class);
+ 
+             AOT_INTERPRETER_MACHINE_CALL =
+-                    CompilerInterpreterMachine.class.getMethod("call", int.class, long[].class);
++                    MethodRef.find(CompilerInterpreterMachine.class, "call", int.class, long[].class);
+ 
+             // Exception handling methods
+             CREATE_WASM_EXCEPTION =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "createWasmException", long[].class, int.class, Instance.class);
+             CREATE_WASM_EXCEPTION_GC =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "createWasmExceptionGc",
+                             long[].class,
+                             Object[].class,
+                             int.class,
+                             Instance.class);
+-            WASM_EXCEPTION_CHECKED = WasmException.class.getMethod("checked", Object.class);
++            WASM_EXCEPTION_CHECKED = MethodRef.find(WasmException.class, "checked", Object.class);
+             EXCEPTION_MATCHES =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "exceptionMatches", WasmException.class, int.class, Instance.class);
+ 
+             MEMORY_ATOMIC_INT_WRITE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntWrite", int.class, int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_BYTE_WRITE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntByteWrite",
+                             int.class,
+                             byte.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_SHORT_WRITE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntShortWrite",
+                             int.class,
+                             short.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_WRITE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongWrite",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_BYTE_WRITE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongByteWrite",
+                             int.class,
+                             byte.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_SHORT_WRITE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongShortWrite",
+                             int.class,
+                             short.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_INT_WRITE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongIntWrite",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW_ADD =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmwAdd", int.class, int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_RMW_SUB =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmwSub", int.class, int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_RMW_AND =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmwAnd", int.class, int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_RMW_OR =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmwOr", int.class, int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_RMW_XOR =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmwXor", int.class, int.class, int.class, Memory.class);
+             MEMORY_ATOMIC_INT_RMW_XCHG =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmwXchg",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW_CMPXCHG =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmwCmpxchg",
+                             int.class,
+                             int.class,
+@@ -480,49 +479,49 @@ public final class ShadedRefs {
+                             Memory.class);
+ 
+             MEMORY_ATOMIC_INT_RMW8_ADD_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw8AddU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW8_SUB_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw8SubU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW8_AND_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw8AndU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW8_OR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw8OrU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW8_XOR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw8XorU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW8_XCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw8XchgU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW8_CMPXCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw8CmpxchgU",
+                             int.class,
+                             int.class,
+@@ -530,49 +529,49 @@ public final class ShadedRefs {
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW16_ADD_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw16AddU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW16_SUB_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw16SubU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW16_AND_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw16AndU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW16_OR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw16OrU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW16_XOR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw16XorU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW16_XCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw16XchgU",
+                             int.class,
+                             int.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_INT_RMW16_CMPXCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicIntRmw16CmpxchgU",
+                             int.class,
+                             int.class,
+@@ -580,49 +579,49 @@ public final class ShadedRefs {
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW_ADD =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmwAdd",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW_SUB =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmwSub",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW_AND =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmwAnd",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW_OR =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmwOr",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW_XOR =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmwXor",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW_XCHG =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmwXchg",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW_CMPXCHG =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmwCmpxchg",
+                             int.class,
+                             long.class,
+@@ -630,49 +629,49 @@ public final class ShadedRefs {
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW8_ADD_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw8AddU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW8_SUB_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw8SubU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW8_AND_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw8AndU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW8_OR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw8OrU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW8_XOR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw8XorU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW8_XCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw8XchgU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW8_CMPXCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw8CmpxchgU",
+                             int.class,
+                             long.class,
+@@ -680,49 +679,49 @@ public final class ShadedRefs {
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW16_ADD_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw16AddU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW16_SUB_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw16SubU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW16_AND_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw16AndU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW16_OR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw16OrU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW16_XOR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw16XorU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW16_XCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw16XchgU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW16_CMPXCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw16CmpxchgU",
+                             int.class,
+                             long.class,
+@@ -730,49 +729,49 @@ public final class ShadedRefs {
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW32_ADD_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw32AddU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW32_SUB_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw32SubU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW32_AND_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw32AndU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW32_OR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw32OrU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW32_XOR_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw32XorU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW32_XCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw32XchgU",
+                             int.class,
+                             long.class,
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_LONG_RMW32_CMPXCHG_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicLongRmw32CmpxchgU",
+                             int.class,
+                             long.class,
+@@ -780,7 +779,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_WAIT32 =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicWait32",
+                             int.class,
+                             int.class,
+@@ -788,7 +787,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_WAIT64 =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicWait64",
+                             int.class,
+                             long.class,
+@@ -796,22 +795,22 @@ public final class ShadedRefs {
+                             int.class,
+                             Memory.class);
+             MEMORY_ATOMIC_NOTIFY =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "memoryAtomicNotify", int.class, int.class, int.class, Memory.class);
+-            MEMORY_ATOMIC_FENCE = Shaded.class.getMethod("memoryAtomicFence", Memory.class);
++            MEMORY_ATOMIC_FENCE = MethodRef.find(Shaded.class, "memoryAtomicFence", Memory.class);
+ 
+             // Tail calls
+             SET_TAIL_CALL =
+-                    Shaded.class.getMethod("setTailCall", int.class, long[].class, Instance.class);
++                    MethodRef.find(Shaded.class, "setTailCall", int.class, long[].class, Instance.class);
+             SET_TAIL_CALL_WITH_REFS =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "setTailCallWithRefs",
+                             int.class,
+                             long[].class,
+                             Object[].class,
+                             Instance.class);
+             SET_TAIL_CALL_INDIRECT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "setTailCallIndirect",
+                             long[].class,
+                             int.class,
+@@ -819,7 +818,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             SET_TAIL_CALL_INDIRECT_WITH_REFS =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "setTailCallIndirectWithRefs",
+                             long[].class,
+                             Object[].class,
+@@ -827,21 +826,21 @@ public final class ShadedRefs {
+                             int.class,
+                             int.class,
+                             Instance.class);
+-            IS_TAIL_CALL_PENDING = Shaded.class.getMethod("isTailCallPending", Instance.class);
+-            RESOLVE_TAIL_CALL = Shaded.class.getMethod("resolveTailCall", Instance.class);
++            IS_TAIL_CALL_PENDING = MethodRef.find(Shaded.class, "isTailCallPending", Instance.class);
++            RESOLVE_TAIL_CALL = MethodRef.find(Shaded.class, "resolveTailCall", Instance.class);
+             RESOLVE_TAIL_CALL_WITH_REFS =
+-                    Shaded.class.getMethod("resolveTailCallWithRefs", Instance.class);
++                    MethodRef.find(Shaded.class, "resolveTailCallWithRefs", Instance.class);
+ 
+             // WithRefs overloads for cross-module/host calls
+             CALL_HOST_FUNCTION_WITH_REFS =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "callHostFunctionWithRefs",
+                             Instance.class,
+                             int.class,
+                             long[].class,
+                             Object[].class);
+             CALL_INDIRECT_WITH_REFS =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "callIndirectWithRefs",
+                             long[].class,
+                             Object[].class,
+@@ -849,7 +848,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             CALL_INDIRECT_WITH_REFS_CROSS_MODULE =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "callIndirectWithRefs",
+                             long[].class,
+                             Object[].class,
+@@ -859,24 +858,24 @@ public final class ShadedRefs {
+ 
+             // GC
+             STRUCT_NEW =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "structNew", long[].class, Object[].class, int.class, Instance.class);
+             STRUCT_NEW_DEFAULT =
+-                    Shaded.class.getMethod("structNewDefault", int.class, Instance.class);
++                    MethodRef.find(Shaded.class, "structNewDefault", int.class, Instance.class);
+             STRUCT_GET =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "structGet", Object.class, int.class, int.class, Instance.class);
+             STRUCT_GET_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "structGetRef", Object.class, int.class, int.class, Instance.class);
+             STRUCT_GET_S =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "structGetS", Object.class, int.class, int.class, Instance.class);
+             STRUCT_GET_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "structGetU", Object.class, int.class, int.class, Instance.class);
+             STRUCT_SET =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "structSet",
+                             Object.class,
+                             long.class,
+@@ -884,7 +883,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             STRUCT_SET_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "structSetRef",
+                             Object.class,
+                             Object.class,
+@@ -892,21 +891,21 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             ARRAY_NEW =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayNew", long.class, int.class, int.class, Instance.class);
+             ARRAY_NEW_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayNewRef", Object.class, int.class, int.class, Instance.class);
+             ARRAY_NEW_DEFAULT =
+-                    Shaded.class.getMethod("arrayNewDefault", int.class, int.class, Instance.class);
++                    MethodRef.find(Shaded.class, "arrayNewDefault", int.class, int.class, Instance.class);
+             ARRAY_NEW_FIXED =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayNewFixed", long[].class, int.class, Instance.class);
+             ARRAY_NEW_FIXED_REFS =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayNewFixedRefs", Object[].class, int.class, Instance.class);
+             ARRAY_NEW_DATA =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayNewData",
+                             int.class,
+                             int.class,
+@@ -914,7 +913,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             ARRAY_NEW_ELEM =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayNewElem",
+                             int.class,
+                             int.class,
+@@ -922,19 +921,19 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             ARRAY_GET =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayGet", Object.class, int.class, int.class, Instance.class);
+             ARRAY_GET_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayGetRef", Object.class, int.class, int.class, Instance.class);
+             ARRAY_GET_S =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayGetS", Object.class, int.class, int.class, Instance.class);
+             ARRAY_GET_U =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayGetU", Object.class, int.class, int.class, Instance.class);
+             ARRAY_SET =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arraySet",
+                             Object.class,
+                             int.class,
+@@ -942,16 +941,16 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             ARRAY_SET_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arraySetRef",
+                             Object.class,
+                             int.class,
+                             Object.class,
+                             int.class,
+                             Instance.class);
+-            ARRAY_LEN = Shaded.class.getMethod("arrayLen", Object.class, Instance.class);
++            ARRAY_LEN = MethodRef.find(Shaded.class, "arrayLen", Object.class, Instance.class);
+             ARRAY_FILL =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayFill",
+                             Object.class,
+                             int.class,
+@@ -960,7 +959,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             ARRAY_FILL_REF =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayFillRef",
+                             Object.class,
+                             int.class,
+@@ -969,7 +968,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             ARRAY_COPY =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayCopy",
+                             Object.class,
+                             int.class,
+@@ -978,7 +977,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             ARRAY_INIT_DATA =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayInitData",
+                             Object.class,
+                             int.class,
+@@ -988,7 +987,7 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             ARRAY_INIT_ELEM =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "arrayInitElem",
+                             Object.class,
+                             int.class,
+@@ -998,19 +997,19 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             REF_TEST =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "refTest", Object.class, int.class, int.class, Instance.class);
+             REF_TEST_NULL =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "refTestNull", Object.class, int.class, int.class, Instance.class);
+             CAST_TEST =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "castTest", Object.class, int.class, int.class, Instance.class);
+             CAST_TEST_NULL =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "castTestNull", Object.class, int.class, int.class, Instance.class);
+             HEAP_TYPE_MATCH =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "heapTypeMatch",
+                             Object.class,
+                             boolean.class,
+@@ -1018,32 +1017,32 @@ public final class ShadedRefs {
+                             int.class,
+                             Instance.class);
+             REF_TEST_INT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "refTestInt", int.class, int.class, int.class, Instance.class);
+             REF_TEST_NULL_INT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "refTestNullInt", int.class, int.class, int.class, Instance.class);
+             CAST_TEST_INT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "castTestInt", int.class, int.class, int.class, Instance.class);
+             CAST_TEST_NULL_INT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "castTestNullInt", int.class, int.class, int.class, Instance.class);
+             HEAP_TYPE_MATCH_INT =
+-                    Shaded.class.getMethod(
++                    MethodRef.find(Shaded.class,
+                             "heapTypeMatchInt",
+                             int.class,
+                             boolean.class,
+                             int.class,
+                             int.class,
+                             Instance.class);
+-            REF_EQ = Shaded.class.getMethod("refEq", Object.class, Object.class);
+-            REF_I31 = Shaded.class.getMethod("refI31", int.class);
+-            I31_GET_S = Shaded.class.getMethod("i31GetS", Object.class);
+-            I31_GET_U = Shaded.class.getMethod("i31GetU", Object.class);
+-            ANY_CONVERT_EXTERN = Shaded.class.getMethod("anyConvertExtern", Object.class);
+-            EXTERN_CONVERT_ANY = Shaded.class.getMethod("externConvertAny", Object.class);
+-            DATA_DROP = Shaded.class.getMethod("dataDrop", int.class, Instance.class);
++            REF_EQ = MethodRef.find(Shaded.class, "refEq", Object.class, Object.class);
++            REF_I31 = MethodRef.find(Shaded.class, "refI31", int.class);
++            I31_GET_S = MethodRef.find(Shaded.class, "i31GetS", Object.class);
++            I31_GET_U = MethodRef.find(Shaded.class, "i31GetU", Object.class);
++            ANY_CONVERT_EXTERN = MethodRef.find(Shaded.class, "anyConvertExtern", Object.class);
++            EXTERN_CONVERT_ANY = MethodRef.find(Shaded.class, "externConvertAny", Object.class);
++            DATA_DROP = MethodRef.find(Shaded.class, "dataDrop", int.class, Instance.class);
+ 
+         } catch (NoSuchMethodException e) {
+             throw new AssertionError(e);
+-- 
+2.47.3
+
