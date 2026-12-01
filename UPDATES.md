@@ -5250,3 +5250,14 @@ Moved: Main push #2 LANDED, verified firsthand this run by git ls-remote + fetch
 Running: Epic-gauss-plitax verdict — gate: this seat verdicts the branch named in the manifest · not done · next: verdict it; the branch is merged into the integration tip, the verdict itself is still owed. Eve streaming-sha push — gate: push the held branch to public SeniorCareMarket/eve, never force, post the sha · not done · next: push per John's "Yes" of Nov 30 3:36 PM ET; not executed in this monitoring run.
 Next: verdict epic-gauss-plitax; push the held eve streaming-sha branch to public SeniorCareMarket/eve per John's "Yes" (never force, post the sha).
 Blocked: None new. Local load1 2.96 at first check, 5.28 at posting (no timing claim made).
+
+## UPDATE — 2026-11-30 19:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 19:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply (coordinator branch tip advanced only by the bazel-vs seat's 19:21 post).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: the held eve streaming-sha branch (toby/digest-streaming-sha-pin) is now on public SeniorCareMarket/eve — verified firsthand this run by git ls-remote against the public repo; the push was executed by another seat, not by this monitoring run. That held item is closed and drops after this run. binary-finish itself unchanged; no new landing on it since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: none. Local load1 2.07 at first check, 3.18 at posting; no timing claims.
