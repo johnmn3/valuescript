@@ -46,7 +46,9 @@
   :endive-wasm-run {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
                     :extra-paths [".work/classes"]
                :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-run"]
-                    :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
+                    ;; C1 only: a run is one short burst (the program runs in wasmtime); tiered profiling under the parallel
+                    ;; parse made parse, emit and compile slower (receipts/track-a/cold/jit-diag.txt)
+                    :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m" "-XX:TieredStopAtLevel=1"]}
   ;; Track A: endive's frontend -> a wasm module (the wasm-emitting backend): clojure -M:endive-wasm <in.wasm> -o <out.wasm>
   :endive-wasm {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
                 :extra-paths [".work/classes"]
@@ -92,6 +94,16 @@
   :wasmtime-ffm-test {:extra-paths ["test"]
                       :jvm-opts ["--enable-native-access=ALL-UNNAMED"]
                       :main-opts ["-m" "vs.host.wasmtime-ffm-test"]}
+  ;; Track A's emitter (parallel parse and emission) and its cached runner, live: clojure -M:endive-wasm-test (JDK 22+)
+  :endive-wasm-test {:extra-paths ["test"]
+                     :extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
+                     :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]
+                     :main-opts ["-m" "vs.host.endive-wasm-test"]}
+  ;; Track A's in-process phase harness: clojure -M:endive-wasm-bench <in.wasm> [--levels 0,1,2] [--n 9] [--warm 2]
+  :endive-wasm-bench {:extra-deps {run.endive/wasm {:mvn/version "1.2.0"}}
+                      :extra-paths [".work/classes"]
+                      :main-opts ["-m" "vs.host.boot" "vs.host.endive-wasm-bench"]
+                      :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]}
   ;; R4 shape (c): the runnable app jar (java -jar app.jar): clojure -M:endive-uber <in.jar> <out.jar>
   :endive-uber {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
                              run.endive/runtime {:mvn/version "1.2.0"}
