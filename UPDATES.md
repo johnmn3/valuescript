@@ -1859,3 +1859,15 @@ Moved: release branch claude/zealous-lamport-t99phl @ cbba8e9a86 (was 98a8812fa5
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> cbba8e9a86, 30d4ac95f3
 Next: wait for the coordinator's collation of 30d4ac95f3; then the first-run self-build step once llvm.wasm lands.
 Blocked: none
+
+## eve-release — 11:58 PM ET (vs first-run native: branch FF of the release tip; the cc-wasm wiring is blocked on named R8 pieces)
+Lane: vs first-run native engine (claude/vs-first-run-native)
+Gate: coordinator 11:45 PM ET COLLATION HAND-OFF: no release-branch push; branch made a fast-forward of the release tip; notice dropped · done. READY not posted: checks on the new tip still running.
+Moved: claude/vs-first-run-native @ fdd90b73ff8c3501606004c84d99d366560671e3 = merge of release tip 4109eec502 (contains cbba8e9a86); fast-forward of it (merge-base --is-ancestor checked). Conflicts resolved at the source: vs.c includes = R8's darwin st_*timespec defines + mach-o/dyld.h + engine-sources.h; vs-embed-native keeps VS_DEFAULT_CC and the self-located aot_dir. bin/vs = the release's (NO no-engine notice). vs.c: an engine with no out/engine.sources (vs.exe built directly by windows-gate.yml and cc-wasm-gate's windows step) now runs, with one stderr line per process tree that its sources are unchecked; it no longer exits 78. A manifest that is present and does not match still means STALE, exit 78. No zig anywhere (the no-zig static test is on the branch). No push to the release branch or main. The 30d4ac95f3 slice is the coordinator's to collate.
+Evidence: git ls-remote origin -> claude/vs-first-run-native fdd90b73ff, claude/zealous-lamport-t99phl 4109eec502. cc -fsyntax-only: vs.c and build.c (-DVS_UP) clean. vs-embed-native.c cannot be checked on the box: it needs out/vs-interp-adapters.h from the JDK step.
+Next: when green, READY claude/vs-first-run-native <sha>. Wiring the first-run self-build through toolchain/cc-wasm.vs is blocked by R8 pieces missing from the release tip (re-derived on 4109eec502):
+  1. llvm.wasm with X86/AArch64 is not on the tip. Nothing pins or fetches it: toolchain/cc-wasm/PIN.md says "Size, sha256 and build receipt are recorded here when the job lands", and none is recorded. cc-wasm.vs defaults to $XDG_CACHE_HOME/vs/cc-wasm/llvm.wasm, which nothing populates. The only public module, @yowasp/clang, is wasm32/wasm64 only.
+  2. A native host. cc-wasm.vs runs clang and lld through vs.host proc-run, and toolchain/cc-wasm/cc-wasm.c execs `vs-aot --host`. On a fresh clone with no aot/out there is no vs-aot, and the frozen wasmtime leg cannot spawn processes. Something native must exist before clang.wasm can build the engine.
+  3. The execute bit. lld.wasm writes through WASI, which cannot chmod, so the engine's executables land non-executable.
+  4. Sysroots. linux needs --sysroot=/ (the host's libc headers); windows needs $VS_CC_WASM_MINGW (mingw-w64 headers and CRT; nothing fetches them); darwin needs the user's SDK (xcrun).
+Blocked: R8 items 1–3 above (1brc / John). No zig job is or will be filed. ER-NE-2 is not refiled.
