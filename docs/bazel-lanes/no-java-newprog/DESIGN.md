@@ -216,3 +216,47 @@ The two failures still open:
 The gh token here has the scopes 'gist', 'read:org' and 'repo'. The edited workflow is committed beside this file as
 `no-java-newprog.yml.next`. It needs `gh auth refresh -h github.com -s workflow`, which John has to approve in a
 browser, then a copy over `.github/workflows/`.
+
+### 7a. After the box reset (2:10–2:50 AM ET; fresh clone at main 14ce15ef8e, merged; JDK reinstalled for the build only)
+
+**Rebuilt on the box.** `build-modc-native.vs` was run with the classes from before the Windows path patch:
+- `modc` came out at `e32a085c171f…dde8` (6,206,656 B), the same sha as before the reset;
+- `modi` came out at `15d87939…2551` (5,690,744 B), also the same;
+- gate: modc prog 10, modi prog, modc front 1,336 and modi front were all byte-identical (`MODC-NATIVE ok`, run 198 s).
+
+**The ModI heap is fixed at the producer, in ModI.** `ModI.Out` now starts at 256 B. ModI fits the 2047 MiB TeaVM heap
+on the front, so it needs no heap setting and no post-patch of the generated C (§6).
+
+**The no-JDK interpreter tier, on the box (2:37–2:45 AM ET, load 15–33).** The setup:
+- PATH = a link farm of /usr/local/bin, /usr/bin and /bin minus everything in /usr/lib/jvm (`command -v java javac` →
+  none);
+- `env -i`, with fresh HOME, XDG_CACHE_HOME, TMPDIR and VS_AOT_CACHE under /home/box/ch-irgate;
+- `VS_AOT_STORE` = the tool's store;
+- `VS_RUN_ENGINE=interp`.
+
+The runs (newprog5 is never-seen: Σ i³, i = 1..14):
+
+| run | output | rc | time |
+| --- | --- | --- | --- |
+| first `bin/vs run --max-threads 1 newprog5.vs` (builds the front natively with the fetched modc) | `ir:11025` | 0 | 472,971 ms |
+| second | `ir:11025` | 0 | 950 ms |
+
+What the cache showed afterwards:
+- the IR went through `--ir`: `ir/bdbab246…c6d6c0.vsi`, 7,498,160 B;
+- `.toolchain` holds `modc-native-83cce688…` and `modi-native-038537a0…` (fetched from the store);
+- there is no `modi-<trid>` classes directory, and `.toolchain/lib` is empty (the jar was never fetched);
+- the `.vsi` is byte-identical to the JVM ModI's on the same module (`78c41a58…92bb`).
+
+**Actions [46599257167](https://github.com/johnmn3/valuescript/actions/runs/46599257167) (26b6b53d10, with the
+TDefaultFileSystem patch).**
+
+Windows x64, **all green** (modc.exe 3,163,648 B `c94d44c6…41de` and modi.exe 2,832,384 B `6fa7eac5…9a5d`, MSVC):
+- gate: modc prog 10, modi prog, modc front 1,336 and modi front were all byte-identical;
+- then **no JDK**: `vs-aot --build` rc 0 in 126 s ("emitting with the native module compiler …\modc.exe"), and
+  `vs-aot --ir` in 2 s;
+- the IR equals the JVM ModI's, the module C equals the JVM ModC's (10 files): `NO-JDK: PASS`.
+
+macOS arm64 (modc 4,496,216 B `25d48a83…a713`, modi 4,089,176 B `11c702b8…995f`):
+- gate 4/4 byte-identical;
+- the no-JDK step is still the old one, which drops /usr/bin, so it exits 127. Its fix is in `no-java-newprog.yml.next`
+  and waits on the `workflow` scope (§7).
