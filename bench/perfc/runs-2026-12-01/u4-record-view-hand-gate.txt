@@ -34,3 +34,17 @@ ANSWERS 500000 500000 200000 200000 700000 700000
 ROW (:a r) today ns/read med 1042.4499 min 989.8895 allocs/read 0.86895 = 500000
 ROW (:a r) view read, type checked ns/read med 3.51922 min 3.31494 allocs/read 3.0E-5 = 500000
 DONE
+
+== keyword_read_scan.vs — THE GENERAL READ, no schema, no cached place, no type mark: (:k x) with a literal keyword walks the one node's inline entries comparing klen and the key's words (compile-time constants), on entry boundaries only; a map this shape does not serve (a child node, another tag, a value that is no INT32 block) reads by today's get in the same loop
+   written as ONE FLAT LOOP of longs in the program dialect — an upper bound: the first two cuts (a helper defn a read; a nested loop whose address crosses a join) measured the dialect's own boxing, 1,897 ns / 4 allocations and 924 ns / 3 allocations a read, with the same answers
+   the 8-key map is NOT served (its node has a child) — its 'scan' row is today's get under a typed consumer: the generic get itself
+== --max-threads 1 · 04:35:37 AM ET · load 1.54 1.80 1.79 (the link beside it)
+KW3 6371841 6437377
+ANSWERS record :a 500000 500000 | map :b 200000 200000 | 8-key map :b 800000 800000 | a 70000 field 700000 700000 | a string-keyed map 40
+ROW record-field (:a r) today ns/read med 1154.37462 min 1053.95207 allocs/read 0.86895 = 500000
+ROW record-field (:a r) scan ns/read med 59.4005 min 57.1262 allocs/read 3.0E-5 = 500000
+ROW kw-lookup (:b m) today ns/read med 1569.66544 min 1147.87698 allocs/read 0.67235 = 200000
+ROW kw-lookup (:b m) scan ns/read med 64.13335 min 61.82508 allocs/read 3.0E-5 = 200000
+ROW 8-key map (:b m8) today ns/read med 1105.25383 min 1005.16606 allocs/read 0.91811 = 800000
+ROW 8-key map (:b m8) scan ns/read med 415.90054 min 388.1816 allocs/read 3.0E-5 = 800000
+DONE
