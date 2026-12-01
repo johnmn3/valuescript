@@ -36,3 +36,9 @@ is declined (11:00 PM ET 2026-11-30). Nothing here changes either.
   a dirty entry is marked `<sha> dirty`.
 - Known limit, kept for John (not changed): an uncommitted edit to a FRONT source under a clean stamp is not seen until
   the next commit (a stamped clean HEAD does not hash the front's manifest) — "freshness is the commit".
+
+## r4 (rebased on main 924bc16284), 2026-12-01 ~3:05 AM ET, load 6.9-9.1
+
+- tests-r4.txt: commit-key 9/9, front-key 5/5, engine-stale PASS; cc -fsyntax-only -Wall clean on Linux and mingw.
+- dirty-r4.txt: clean 42 -> uncommitted 43 seen (1.16 s, then 39 ms), entry `<sha> dirty` -> revert 42 seen, re-certified; hits 9-49 ms (load 7.2-7.4).
+- par-r4.txt: 03-correctness 7/7, 0 differences (caches off / miss / hit); hits 39-50 ms (load 6.9-7.6).

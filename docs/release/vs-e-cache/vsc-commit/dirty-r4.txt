@@ -1,0 +1,14 @@
+clean commit dc1fd4dba0c (vs.c r4 d327b81c4e built)
+  vs -e (+ 1 2 3) -> '6' rc=0 1122 ms load 7.36
+  vs -e (+ 1 2 3) -> '6' rc=0 38 ms load 7.36
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 1241 ms load 7.36
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 43 ms load 7.36
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 9 ms load 7.36
+uncommitted edit: answer 43
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '43' rc=0 1163 ms load 7.36
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '43' rc=0 39 ms load 7.36
+  entry commit file: dc1fd4dba0c1a5fc1298fae3e9c206e59b714e75 dirty
+reverted (git checkout): answer 42
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 1220 ms load 7.17
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 49 ms load 7.17
+  entry commit file: dc1fd4dba0c1a5fc1298fae3e9c206e59b714e75
