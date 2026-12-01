@@ -531,3 +531,57 @@ because nothing is instantiated at run time.
   generation is still JVM at bundle time. In a plain wasm host the program is already native wasm. The slice tier
   pays off only once endive itself (interpreter + compiler) runs in wasm, which needs a patched endive compiler build
   under TeaVM.
+
+### 7.11 Matching the program's speed: what `ejt-link` does to the units' helpers (John, 7:51 PM round)
+
+The slice is unchanged (4..8, `827e90e8b291…`). All 66 test-method units are still byte-identical to the JVM
+compile (rechecked 8:04 PM ET). Everything below is in the linker, applied to a unit's own code. `--no-inline` and
+`--no-intrinsics` turn the steps off for A/B runs.
+
+1. **OpcodeImpl as opcodes.** A unit function named `run.endive.runtime.OpcodeImpl.X<desc>` (the unit's name section,
+   exact descriptor) is called as wasm op X. Endive defines OpcodeImpl.X as wasm's X. The slice's bodies, read off
+   the units, are:
+   - EQZ/EQ/NE/LT_S/GT_S/LE_S/GE_S/I64_EQ: `if (cmp) 0 else 1` on the opposite comparison.
+   - LT_U/GT_U/LE_U/GE_U: `Integer.compareUnsigned` (`gt_u - lt_u` compared with 0). The Shaded
+     `i32_ge_u`/`i32_lt_u` forward to them.
+   - DIV_U/REM_U: `if (b) a op b else unreachable`, which is wasm's own trap on zero.
+   - ROTR: `(v >>> c) | (v << (32 - c))`, with the JVM's 5-bit shift masks.
+   - I64_EXTEND_I32_U: the op itself.
+2. **`pages()` as `memory.size`.** The slice lowers `pages()` as `i32.const 0; memory.grow` because TeaVM's wasm model
+   has no memory.size. On a shared memory a grow takes the runner's grow lock; it was the largest single cost
+   (`func_767`: 119 → 75 ms cpu alone).
+3. **The atomic alignment check dropped.** `memoryAtomic*` compiles as `ptr = getAddr(…); if (ptr % W != 0)
+   unreachable; env.atomic.op(ptr, …)`. A wasm atomic of width W traps on that same condition. The check is dropped
+   only on the exact token shape (documented in `ejt-link.c`), with W equal to the width of the atomic import it guards.
+   That covered 5/5 in fib and 18/18 in mini-core.
+4. **Inlining.** After linking, an appended function with code of at most 96 B, at most one result and numeric locals
+   is inlined at every call:
+   - The arguments and the callee's own locals go to fresh caller locals; the callee's locals are zeroed, as a call
+     would start them.
+   - The callee's body runs in `block <result>`, and each `return` becomes `br` to that block.
+   - There are 3 rounds, and a function is never inlined into itself.
+   - The program's `func_N` then takes the unit's `func_N` body itself instead of a forwarding call.
+
+**Measured** with `wait4` rusage (cpu = user + sys) and wall, wasmtime `-W max-memory-size=134217728`, all files
+interleaved, n = 15 each, 2026-11-30:
+
+| wasmtime, 8:07 PM ET, load 53–65 | cpu median ms | wall median ms | peak RSS |
+|---|---|---|---|
+| fib: original / linked before (§7.10) / linked now | 72 / 186 / **75** | 170 / 481 / 183 | 36.0 / 35.9 / 36.0 MB |
+| mini-core: original / before / now | 51 / 96 / **52** | 127 / 285 / 121 | 35.8 / 36.3 / 36.2 MB |
+| (the same at 8:03 PM ET, load 17) fib / mini-core, original vs now | 70 vs 71 · 48 vs 48 | 73 vs 75 · 51 vs 51 | |
+
+| vs-aot, warm, 8:07 PM ET, load 72–83 | cpu median ms | wall median ms | peak RSS |
+|---|---|---|---|
+| fib: original / before / now | 34 / 114 / **34** | 130 / 388 / 135 | 12.6 / 12.6 / 12.6 MB |
+| mini-core: original / before / now | 19 / 52 / **19** | 73 / 190 / 62 | 12.7 / 12.6 / 12.8 MB |
+
+- **Step by step on wasmtime fib cpu:** helpers inlined, 202 → 125; plus `memory.size`, 92; plus OpcodeImpl as
+  opcodes, 79; plus the alignment check dropped, 71 (original 70; the other runs at load 10–54).
+- **Correctness:** `196418` and `:mini.core/ok` in every run on both runners (all 30 vs-aot runs checked). Both
+  modules pass `wasm-validate --enable-threads --enable-exceptions`. Both pass with guest memory capped at the
+  initial 263 pages: no growth.
+- **vs-aot native build** of each linked module: about 150 s at load 40–70.
+
+**Not done:** TeaVM's own `Inlining` pass in the slice. It needs TeaVM's dependency info, a rebuilt slice (about
+10 minutes) and new JVM references. The linker reached the target without it.
