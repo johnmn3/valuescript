@@ -1484,3 +1484,19 @@ Moved: vs -e cache pushed at bazel-grok/jolt-clj-body-vs-e-cache @ 20f08ffcd0 (w
 Evidence: git ls-remote origin bazel-grok/jolt-clj-body -> 3d1d768ed5eff57d5950adc46629224d78d06a40
 Next: C2 merge vs-e-cache (+ its parity test) and R4 into Batch C; R6 after ds-lanes walkthrough green; C3 rebuild on post-A/B tip
 Blocked: none
+
+## jolt-clj-body — 19:24 ET — DESIGN: warm vs -e on the user's path (coordinator 7:06 PM ET, John 7:06 PM ET)
+
+Lane: c-followup (warm `bin/vs -e` on a fresh clone of main; no cc, no native build)
+Gate: on a fresh clone with no spike/chicory-selfhost/aot/out and no prior cache, the second `bin/vs -e "(+ 1 2 3)"` takes ≤ 50 ms; the 03-correctness parity cases still hold. The frozen scripts/vs-wasm-leg is not edited.
+DESIGN: The existing run-e entry lives in vs.c and the front's run.vs, which a user never runs, because bin/vs only execs aot/out/vs when that binary is built. A miss therefore always goes to scripts/vs-wasm-leg --cli: cli_eval_form writes a fresh temp e.vs, run_program compiles it, and the scratch (including the module) is deleted. That is why John's Mac, on main 4287de4ebc / 20bed3a3619 after a pull, takes 2.3–2.6 s on every run.
+
+The cache stays on the standing entry `<cache>/vs/run-e/<sha256("vs-e-v1\n" vsroot "\n" pwd "\n" form)>`, but the hit and the write move onto the path a fresh clone actually runs:
+
+1. Hit, in bin/vs (not the frozen leg): when the first argument is `-e` or `--eval` and that entry stands (module present, stats still match), bin/vs execs wasmtime on the cached module with the working directory preopened at `/` — no compose, no compile, no cc, no front, no leg. wasmtime is already the leg's runner. The existing native vs.c path is left as it is, for trees that have aot/out/vs built.
+
+2. Miss: bin/vs falls through to the leg unchanged. After the leg's compile_here successfully compiles the eval program, the compiler already running inside valuescript.wasm (the .vs sources that compile_here invokes) writes the linked module the leg already produced (`$stem.wasm`, the one wasmtime would run) into that same run-e slot. The form used for the key is the unwrapped text in `$VS_SOURCE_DIR/e.vs`, which cli_eval_form already stages and which run_program already exports as VS_SOURCE_DIR. Invalidation is the existing stat signature of the compile's inputs, including scripts/eval-render.vs, plus cwd and switches.
+
+No edit to scripts/vs-wasm-leg. If a hit cannot be served from bin/vs without a one-line leg change, that line will be named and will wait on John; it will not be applied. The 7:04 follow-ups (regenerate bazel/gen/* and build/targets.edn at their producers, check-build-gen-fresh PASS; reconcile vs.c's unused front_key() against the per-tree front) ride in the same branch, bazel-grok/jolt-clj-body-c-followup, cut from current main 20bed3a3619. Fix follows this design line.
+
+Blocked: none
