@@ -1,0 +1,14 @@
++
+<
+=
+form-count
+form-nth
+nil?
+not
+reader-symbol-name
+reader-symbol?
+vs.analyzer/reader-symbol-meta
+vs.analyzer/sbv-pat?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

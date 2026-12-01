@@ -34,7 +34,8 @@
         h2 (hook/open {:on true :cas-root (str root "-b") :builder-digest "b"})
         r2 (session h2 mini)]
     (testing "run 1: one :built action a build request, none for stat"
-      (is (= [[:built] [:built] [:built] [:built] []] (mapv (fn [x] (mapv :outcome x)) r1))))
+      (is (= [[:built] [:built] [:built] [:built] []] (mapv (fn [x] (mapv :outcome x)) r1)))
+      (is (= [[2] [2] [2] [2] []] (mapv (fn [x] (mapv :tier x)) r1))))
     (testing "run 2, a new process over the same tier 2: the same keys, every action a tier-2 hit"
       (is (= (mapv (fn [x] (mapv :key x)) r1) (mapv (fn [x] (mapv :key x)) r2)))
       (is (= [[:hit] [:hit] [:hit] [:hit] []] (mapv (fn [x] (mapv :outcome x)) r2)))
@@ -69,7 +70,8 @@
         r2 (session h2 miniature)]
     (testing "run 1: a switch back into a seen namespace plans nothing; the edit plans exactly the edited unit and its one dependent"
       (is (= [["mini.core"] ["mini.core"] ["mini.app"] ["mini.app"] [] ["mini.core" "mini.app"] [] ["mini.app"]] (labels r1)))
-      (is (every? (fn [x] (every? (fn [e] (= :built (:outcome e))) x)) r1)))
+      (is (every? (fn [x] (every? (fn [e] (= :built (:outcome e))) x)) r1))
+      (is (every? (fn [x] (every? (fn [e] (= 2 (:tier e))) x)) r1)))
     (testing "run 2, identical: the same keys, every action a tier-2 hit"
       (is (= (mapv (fn [x] (mapv :key x)) r1) (mapv (fn [x] (mapv :key x)) r2)))
       (is (= {:actions 7 :built 0 :hit 7 :diverged 0 :t1 0 :t2 7 :t3 0} (hook/summary h2))))))
@@ -102,3 +104,20 @@
       (is (= 2 (:tier e)))
       (is (= :diverged (get-in @(:engine h) [:actions (:key e) :state])))
       (is (= 1 (count lines))))))
+
+(deftest tier-contract
+  (let [rows ["V 1 2 3 4 5 9 -" "D 1 1 0 2 77 3 -"]
+        h (hook/open {:on true :cas-root (str root "-t") :builder-digest "b"})
+        as (hook/plan! h "eval" "(ns tc)")
+        first-run (mapv (fn [l] (read-string (subs l 4))) (hook/done! h (hook/lookups h as) rows 5))
+        replay (mapv (fn [l] (read-string (subs l 4))) (hook/done! h (hook/lookups h as) rows 5))
+        h2 (hook/open {:on true :cas-root (str root "-t") :builder-digest "b"})
+        as2 (hook/plan! h2 "eval" "(ns tc)")
+        fresh (mapv (fn [l] (read-string (subs l 4))) (hook/done! h2 (hook/lookups h2 as2) rows 5))]
+    (testing "a fresh build (miss) is :built tier 2"
+      (is (= [[:built 2]] (mapv (juxt :outcome :tier) first-run))))
+    (testing "an in-process replay on the same hook is :hit tier 1"
+      (is (= [[:hit 1]] (mapv (juxt :outcome :tier) replay))))
+    (testing "a new session on the same CAS is :hit tier 2, same key"
+      (is (= [[:hit 2]] (mapv (juxt :outcome :tier) fresh)))
+      (is (= (mapv :key first-run) (mapv :key replay) (mapv :key fresh))))))

@@ -8,22 +8,19 @@
 src="${BASH_SOURCE[0]}"
 while [ -L "$src" ]; do d="$(cd -P "$(dirname "$src")" && pwd)"; src="$(readlink "$src")"; case "$src" in /*) ;; *) src="$d/$src" ;; esac; done
 case "$src" in */*) d="${src%/*}" ;; *) d=. ;; esac
-# THE RUN CACHE's fast path (scripts/mesh-fast, sourced here so a cached run starts no second bash and forks no `stat`):
-# `vs run <file> [args…]` and `vs <file.vs> [args…]` — every run multi-threaded, a worker a core — first look for a
-# standing entry for this tree and program, run on the embedder with no compile. On a miss, or any other spelling
-# (flags before the file, `--workers 1`), the run is the front's below (vs.main.run/mesh-run). There is no mesh verb
-# (operator, 2026-11-27: "There's just no such thing as a \"mesh\" verb in clojure world").
-if [ "${VS_WORKERS:-}" != 1 ] && [ "${VS_INLINING:-}" != 1 ] && [ -z "${WASMTIME_BIN:-}" ]; then
-  case "${1:-}" in
-    # `vs run --workers N <file>` (N > 1) is the same run with its count: MEASURED before (2026-11-23, the emitted cohost
-    # 1BRC program, CP17), the flag sent every such run to the leg's slow path, 37-47 s a run against 1.5-2 s here
-    run) case "${2:-}" in
-           --workers) case "${3:-}" in ''|*[!0-9]*|0|1) ;; *) case "${4:-}" in -*|'') ;; *) export VS_MESH_FALLBACK=1 VS_MESH_PREOPEN="$PWD"; . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" --workers "$3" "$4" -- "${@:5}"; unset VS_MESH_FALLBACK VS_MESH_PREOPEN ;; esac ;; esac ;;
-           -*|'') ;;
-           *) export VS_MESH_FALLBACK=1 VS_MESH_PREOPEN="$PWD"; . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" "$2" -- "${@:3}"; unset VS_MESH_FALLBACK VS_MESH_PREOPEN ;; esac ;;
-    *.vs) export VS_MESH_FALLBACK=1 VS_MESH_PREOPEN="$PWD"; . "$d/../scripts/mesh-fast" && _mesh_fast "$d/.." "$d/../scripts/vs-wasm-leg" "$1" -- "${@:2}"; unset VS_MESH_FALLBACK VS_MESH_PREOPEN ;;
-  esac
-fi
+# THE RUN CACHE's bash fast path is RETIRED (John, 2026-11-30 8:24 AM ET): bin/vs no longer sources scripts/mesh-fast.
+# That cache keyed an entry by tree and program, so a run naming another builder (VALUESCRIPT_PATH) or session image
+# (VS_CLI_SESSION_IMAGE) was served the first one's module — MEASURED (PERF-SCOREBOARD.md §8, Perf-C 2026-11-30;
+# lanes/run-cache-key/ab-before.txt): builder B ran A's 3,090,475-byte threads module in 0.14 s, then A ran B's. There
+# is no mesh verb (operator, 2026-11-27: "There's just no such thing as a \"mesh\" verb in clojure world").
+# THE RUN CACHE's hand-off (John, 2026-11-30 8:48 AM ET): `vs run [--workers N] <file>` and `vs <file.vs>` go first to
+# `vs-embed mesh --run-cache` (term/hosts/c/mesh.c), which keys the entry by tree, program, the builder's digest and the
+# named session image's digest — the name scripts/vs-wasm-leg cli_mesh writes — and runs it with no compile. A miss
+# execs this file again with VS_RUN_CACHE_MISSED=1 (cleared here, so neither the program nor the leg sees it): the
+# front's run below (the native front's run cache, src/vs/main/run.vs run-cache-key, or the leg's cli_mesh). MEASURED
+# (lanes/run-cache-key/latency-*.txt): 143 ms warm with the old fast path (wrong: keyed by tree and program alone),
+# 652 ms with none.
+case "${1:-}" in run|*.vs) if [ -n "${VS_RUN_CACHE_MISSED:-}" ]; then unset VS_RUN_CACHE_MISSED; elif [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] && [ -x "$d/../term/hosts/c/vs-embed" ]; then exec "$d/../term/hosts/c/vs-embed" mesh --run-cache "$src" "$@"; fi ;; esac
 # THE FLIP (BUILD-CUTOVER §5 C7): every verb runs on the native front — the `vs` command (spike/chicory-selfhost/aot/vs.c)
 # over the native launcher, its front a ValueScript program (src/vs/main) — when it is built. VS_ENGINE=wasmtime keeps the
 # leg (scripts/vs-wasm-leg on wasmtime), as does a tree whose native launcher is not built. C7's gates (STATUS "C7's
@@ -31,4 +28,81 @@ fi
 # the suite's native half re-derived (2026-11-25: 84 of 84 DIFFs the same verdict alone and warm).
 n="$d/../spike/chicory-selfhost/aot/out/vs"
 if [ "${VS_ENGINE:-}" != wasmtime ] && [ -x "$n" ]; then exec "$n" "$@"; fi
+# THE -e ENTRY ON THE LEG (John 7:06 PM ET 2026-11-30: a fresh clone's warm `bin/vs -e "(+ 1 2 3)"` took 2.3-2.6 s on his
+# Mac, every time; John 1:58 PM ET: "That should be ms. We're not caching our compilation correctly"; coordinator 7:53 PM
+# ET: the shared gate — a fresh clone, no aot/out, no user cc, two `vs -e "(+ 1 2 3)"`: 6, then the second <= 50 ms; the
+# leg frozen). A tree whose native front is not built runs every verb on the leg, and the leg's -e compiles the form
+# afresh each time: MEASURED before (2026-11-30 7:42 PM ET, 20bed3a361, load 12, docs/release/vs-e-cache/main-followup/
+# timing.txt): 4.6-5.5 s warm, 12.25 s of a 12.5 s run the compile. So `vs -e '<form>' [-q] [-- args…]` keeps an entry,
+# <cache>/vs/run-e-leg/<cksum of its key>/: `key` (the tree, the working directory, the form and every VS_* /
+# VALUESCRIPT_* / HOME / XDG_* / TMPDIR / WASMTIME_BIN / LIB_CHAIN_SKIP variable, held whole and compared whole), `paths`
+# (every file the compile and run read: toolchain/eval-entry.vs's answer, the composition's own — vs.main.read and
+# vs.main.compose), `stats` (their stat signatures), `warn` (the lines the leg's run prints before a run: its
+# unresolved-callee count, IMAGE-REFUSED) and e.wasm (the program -e compiles, linked by the leg's own `compile` verb).
+# A hit runs e.wasm's machine code (e.cwasm, `wasmtime compile`d on the miss; the wasmtime binary is one of the paths)
+# with the working directory preopened at /, printed as the leg's run_eval_file_bb prints (trailing newlines dropped, a
+# final `nil` line dropped). A miss makes the entry, then runs it. Anything the entry does not cover — a cache turned off,
+# VS_WORKERS, VS_INLINING, an option
+# this does not know, a form THE REPL MODE could take, a compile that fails (its message is then the leg's own) — is the
+# leg's, unchanged. A trap's frames are not read through the source map here (vs.c's -e entry is the same).
+case "${1:-}" in -e|--eval)
+  if [ $# -ge 2 ] && [ "${VS_RUN_CACHE:-1}" != 0 ] && [ "${VS_COMPILE_CACHE:-1}" != 0 ] && [ "${VS_MESH_RUN_CACHE:-1}" != 0 ] \
+     && [ -z "${VS_INLINING:-}" ] && [ -z "${VS_WORKERS:-}" ]; then
+    vs_e_sig() { stat -L -c '%d:%i:%s:%.9Y' "$@" 2>/dev/null || stat -L -f '%d:%i:%z:%Fm' "$@" 2>/dev/null; }
+    vs_e_hit() {   # the entry at $1 stands for key $2: its key is this one, every path's signature the one kept
+      local s="$1" kk="" ss="" p ps=()
+      [ -f "$s/e.cwasm" ] && [ -f "$s/stats" ] && [ -f "$s/key" ] || return 1
+      IFS= read -r -d '' kk < "$s/key"; [ "$kk" = "$2" ] || return 1
+      while IFS= read -r p; do [ -n "$p" ] && ps+=("$p"); done < "$s/paths"
+      [ ${#ps[@]} -gt 0 ] || return 1
+      IFS= read -r -d '' ss < "$s/stats"; [ "$ss" = "$(vs_e_sig "${ps[@]}")"$'\n' ]
+    }
+    vs_e() {
+      local form="$2" a dd=0 pa=() root k n c slot tmp p ps=() w out="" rc
+      shift 2
+      for a in "$@"; do
+        if [ "$dd" = 1 ]; then pa+=("$a"); continue; fi
+        case "$a" in --) dd=1 ;; -q|--quiet) ;; *) return 1 ;; esac
+      done
+      case "$d" in /*) root="$d/.." ;; *) root="$PWD/$d/.." ;; esac   # spelled, not resolved: no subshell (~5 ms under load)
+      k="vs-e-leg-v1"$'\n'"$root"$'\n'"$PWD"$'\n'"$form"$'\n'
+      for n in $(compgen -e); do
+        case "$n" in VS_*|VALUESCRIPT_*|HOME|XDG_CACHE_HOME|XDG_CONFIG_HOME|TMPDIR|WASMTIME_BIN|LIB_CHAIN_SKIP) k="$k$n=${!n}"$'\n' ;; esac
+      done
+      c="${XDG_CACHE_HOME:-$HOME/.cache}/vs/run-e-leg"
+      { read -r n p; } <<< "$(cksum <<< "$k")"; slot="$c/$n-$p"
+      w="${WASMTIME_BIN:-wasmtime}"
+      if ! vs_e_hit "$slot" "$k"; then
+        tmp="$c/.tmp.$$"; rm -rf "$tmp"; mkdir -p "$tmp" "$c/tool" || return 1
+        # the entry's program and paths: toolchain/eval-entry.vs, compiled by the leg's compile verb (its compile cache
+        # keeps it) and run on wasmtime; then the program, compiled by the same verb
+        bash "$root/scripts/vs-wasm-leg" --cli compile "$root/toolchain/eval-entry.vs" -o "$c/tool/eval-entry.wasm" \
+             > /dev/null 2> "$tmp/tool.err" \
+          && VSROOT="$root" "$w" run -C cache=y -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
+               -S inherit-env=y --dir /::/ "$c/tool/eval-entry.wasm" "$tmp" "$form" 2>> "$tmp/tool.err" \
+          && bash "$root/scripts/vs-wasm-leg" --cli compile "$tmp/e.vs" -o "$tmp/e.wasm" > /dev/null 2> "$tmp/compile.err" \
+          || { rm -rf "$tmp"; return 1; }
+        # the machine code kept beside it (wasmtime compile; run --allow-precompiled): wasmtime itself is then one of the paths
+        "$w" compile -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 "$tmp/e.wasm" -o "$tmp/e.cwasm" \
+          && p="$(command -v "$w")" && [ -n "$p" ] && printf '%s\n' "$p" >> "$tmp/paths" || { rm -rf "$tmp"; return 1; }
+        while IFS= read -r p; do [ -n "$p" ] && ps+=("$p"); done < "$tmp/paths"
+        n="$(grep -c '^unresolved callee ' "$tmp/compile.err")"
+        { if [ "${n:-0}" -gt 0 ]; then echo "unresolved callees: $n (VS_UNRESOLVED=strict to refuse; \`vs compile <file>\` lists them)"; fi
+          grep -h '^IMAGE-REFUSED ' "$tmp/compile.err" | sort -u; } > "$tmp/warn"
+        printf '%s' "$k" > "$tmp/key" && printf '%s\n' "$(vs_e_sig "${ps[@]}")" > "$tmp/stats" \
+          && rm -rf "$slot" && mv "$tmp" "$slot" || { rm -rf "$tmp"; return 1; }
+      fi
+      if [ -s "$slot/warn" ]; then IFS= read -r -d '' out < "$slot/warn"; printf '%s' "$out" >&2; fi
+      out="$("$w" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir "$PWD::/" \
+             --allow-precompiled "$slot/e.cwasm" ${pa[@]+"${pa[@]}"})"; rc=$?
+      if [ "$rc" = 0 ]; then
+        case "$out" in nil|'') ;; *$'\n'nil) printf '%s\n' "${out%$'\n'nil}" ;; *) printf '%s\n' "$out" ;; esac
+      else
+        [ -z "$out" ] || printf '%s\n' "$out"
+      fi
+      exit "$rc"
+    }
+    vs_e "$@"
+  fi ;;
+esac
 exec bash "$d/../scripts/vs-wasm-leg" --cli "$@"

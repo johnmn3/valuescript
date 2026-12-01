@@ -1,0 +1,186 @@
+claude/fix-run-cache-key receipts (box, wasmtime 45.0.1, leg: VS_ENGINE=wasmtime; bigjob.lock held by teavm-driver, run one job at a time)
+
+### run_cache_key-1.log
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  WALLED(run: form 1229 throw #error {  :cause "integer overflow"  :via  [{:type java.lang.ArithmeticException    :message "integer overflow"}]  :trace  []}) vs/run_cache_key_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
+
+real	2m40.611s
+user	9m49.444s
+sys	0m16.858s
+rc=1
+
+### run_cache_key-2.log
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  PASS    vs/run_cache_key_test.vs  (21 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+
+real	2m33.705s
+user	9m49.540s
+sys	0m18.277s
+rc=0
+
+### main_test-1.log
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  FAIL    vs/main_test.vs  (228 passed, 6 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+
+real	1m15.251s
+user	1m24.969s
+sys	0m11.445s
+rc=1
+
+### main_test-base.log
+== main_test on pristine integration aca968c57d 08:06:02 ET  08:06:02 up 2 days,  6:54,  0 users,  load average: 3.79, 3.88, 4.49
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  WALLED(run: form 1233 throw #error {  :cause "integer overflow"  :via  [{:type java.lang.ArithmeticException    :message "integer overflow"}]  :trace  []}) vs/main_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
+rc=1
+
+### gen-fresh-1.log
+== gen-fresh 08:11:45 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/gen.manifest
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/keys.edn
+rc=1
+
+### build-starlark-1.log
+== build-starlark 08:13:38 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+build-starlark: 55 files -> . · tree stamp 65fb83ca2d40dfa954fdacd18424a5c37611bd4e563d9b10dfc3706edca1685a
+rc=0
+
+### gen-fresh-2.log
+== gen-fresh 08:15:22 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+rc=0
+
+### records-1.log
+I 1003 9104 9217 164493
+B 979 1674 66 42098
+L 2935745 1735 5 993
+U 1 0 0 0
+LINK-TEMPLATE valuescript.wasm (the core does not carry 1 name(s) this program names: U 1)
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18634 · stale 0 · doubled 0 · layout value 13057 collection 2077 none 1846 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 14903 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27)
+rc=0
+
+### main_test FAIL lines — this branch (bin/vs run test/vs/main_test.vs) and integration aca968c57d + only the fs.vs fix: identical (diff empty)
+FAIL: (= #{"vs test" "vs edit" "vs src!" "vs compile" "vs src" "vs count" "vs dwarf" "vs " "vs -h" "vs detranspile" "vs -V" "vs -M" "vs <file.vs>" "vs -Sdescribe"} #{"vs test" "vs edit" "vs src!" "vs 
+FAIL: (= ["vs edit" ["  vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>" "                                        edit <file> in Veil, the code editor: on this terminal, or in a 
+FAIL: (= ["/src/vs/cljs/json.vs" "/src/vs/host.vs" "/src/vs/fetch.vs"] ["/src/vs/cljs/json.vs" "/src/vs/cap.vs" "/src/vs/host/err.vs" "/src/vs/host/lower.vs" "/src/vs/host/frame.vs" "/src/vs/host/wasi
+FAIL: (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"] ())
+FAIL: (= "/src/vs/eve_disk.vs" nil)
+FAIL: (= 21 0)
+
+## after John's 8:24 AM ET ruling (bash fast path retired), tree 6ceef41fea (merged integration c5f6bec8e1)
+
+### run_cache_key-3.log
+== run_cache_key 08:30:39 ET tree 1fa13d2379
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+  PASS    vs/run_cache_key_test.vs  (21 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+rc=0
+
+### gen-fresh-3.log
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/gen.manifest
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/keys.edn
+rc=1
+
+### build-starlark-2.log
+== build-starlark 08:37:37 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+build-starlark: 55 files -> . · tree stamp 2f99a20bea64dfef0ec96236695b8f74bc0f92c18bb259cdbf9c209cb0133803
+rc=0
+
+### gen-fresh-4.log
+== gen-fresh 08:39:26 ET
+IMAGE-REFUSED /home/box/.cache/vs-session/images/f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b-45.0.1-83166ba31-x86_64.cwasm: no key file
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+rc=0
+
+### records-2.log
+== records check 08:41:27 ET
+RECORDS-CHECK-KERNEL: 3731 kernel-port records · layout kernel · minter 6452f0b0b07e20c3 486 7c781f158d7e89af 82 7f54f5677572151f 3105 a1e26109de831770 36 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 18635 · stale 0 · doubled 0 · layout value 13058 collection 2077 none 1846 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 14904 (shown equivalent per file: 772121dabcafbc4d f7a16406d0478f27)
+rc=0
+
+### main_test: this branch (VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run test/vs/main_test.vs): 228 passed, 6 failed; integration c5f6bec8e1 as is: RUN-TRIP form 1239 throw #error {  :cause "integer overflow"  :via  [{:type java.lang.ArithmeticException    :message "i; c5f6bec8e1 + the fs.vs fix only: 228 passed, 6 failed — FAIL lines identical (diff empty)
+A/B and latency: ab-before.txt, ab-after.txt, latency-before.txt, latency-after.txt beside this file
+
+### parts a + b + c (John 8:48 AM ET: "All 3 of those sound necessary"), 9:40 AM ET, branch tip before this commit 47b51ea55a (integration 3bfc095ecd merged)
+(a) bin/vs → vs-embed mesh --run-cache (term/hosts/c/mesh.c): key = tree@@program@@b<builder sha16>[@@s<image sha16>], digests from the kept map
+    <cache>/vs/sha (dev:ino:size:mtime-ns → hex), then switches + stats; a miss re-execs bin/vs (VS_RUN_CACHE_MISSED=1, cleared there).
+(b) scripts/vs-wasm-leg: file_sha (kept by stat signature) for compile_cache_key / art_sha_prime; cli_mesh keys @@b/@@s and hits BEFORE the compile.
+(c) native front built (spike/chicory-selfhost/aot/out, 13 s; front rebuilt from this tree in its own VS_AOT_CACHE=.work/aot, TMPDIR=.work/tmp).
+A/B/A/B/A/B (ab-handoff.txt): two entries @@bf7a16406d0478f27 (3,090,475 B) / @@be818d4d473ed1b88 (1,374,083 B), each warm run read its own (vs-embed memo per entry inode).
+Relink (relink-handoff.txt): a builder pair copied over the same path (same inode) → new entry @@be818…; an image rewritten in place → new @@s… entry.
+Latency (latency-handoff.txt: interleaved, 3 rounds × 5 each path, load 13–20 from other lanes — noisy), median of 15 ms (range):
+  trivial .work/ab.vs     program alone 251 (192–334) · (a) 209 (172–315) · (b) 286 (207–360) · (c) 710 (537–931) · (c-before) 491 (377–799)
+  big scaling_fold 200000 program alone 1158 (1028–1652) · (a) 895 (708–1216) · (b) 919 (811–1317) · (c) 1115 (907–1686) · (c-before) 946 (848–1279)
+  (a) = VS_ENGINE=wasmtime bin/vs run (hit served by vs-embed); (b) = leg forced; (c) = native front, this tree's front (@@b key); (c-before) = native front
+  over the shared ~/.cache/vs/aot front compiled from /workspace/1brc-z/repo (old key). Reference: 143 ms old fast path (keyed wrong), 652 ms retired.
+run_cache_key_test: PASS 28 passed, 0 failed (logs/run_cache_key-5.log)
+main_test: 228 passed, 6 failed; the 6 FAIL lines identical to pristine integration + fs.vs fix (logs/main_test-run-handoff.log)
+gen-fresh: Starlark regenerated (build-starlark stamp 70a77b09), then PASS both halves (logs/gen-fresh-6.log)
+records (compiled wasm): definitions 18745 · stale 0 · doubled 0 (logs/records-3.log)
+
+### the four open items (brief 9:41 AM ET), 10:23 AM ET
+fix 1 vs.c THE FRONT IS THE TREE'S: <cache>/front/<tree realpath %>/; a sibling's front adopted only when its sources hash equal under this tree.
+  front-per-tree.txt: one cache, two trees → two fronts, each manifest naming only its own tree; this tree's front wrote ab.vs@@bf7a… (run.vs with @@b),
+  frc-tree2 (integration 3bfc095ecd) wrote ab-frc.vs with no @@b (its own run.vs).
+fix 2 fs/move-file (copy beside the destination + rename) at every scratch→output move in build.vs; vs.c also runs the front's rebuild with TMPDIR in its
+  build dir (the committed seed predates move-file). move-before.txt: native compile -o .work with TMPDIR=/tmp → "compile: cannot write", rc 1;
+  move-after.txt: rc 0, the module runs ("moved 3"); front-tree1b log: the front rebuilt into /dev/vdb with TMPDIR=/tmp (/dev/vdc).
+fix 3 profile-fronts.txt: both fronts from this tree's base — F1 (this branch) 482–551 vs F2 (integration) 478–529 ms per round median, entry alone ~140–150
+  for both; the front's fixed startup (vs --version, no manifest) F1 304 / F2 283 / OLD shared 1brc-z front 186 ms. The ~220 ms was the other tree's
+  smaller front (5.84 MB vs 6.97 MB), not the key or the cache path. Not fixed in the front (its start-up is outside the key); warm runs skip it (fix 4).
+fix 4 mesh.c rc_native: with the native front built (bin/vs's flip), the hand-off reads the native front's own entry (<cache>/vs/run-mesh/<run.vs key>,
+  its switches from build.vs guest-switches + run.vs run-cache-env-keys, its dev:ino:size:mtime-ns stats) and execs vs-embed-native as mesh-exec does.
+  handoff-native-ps.txt: the warm `bin/vs run` process is vs-embed-native on run-mesh/…scaling_fold.vs@@bf7a… with no front parent.
+  The leg's vs/mesh-run stays separate: it is VS_ENGINE=wasmtime's entry, run on the wasmtime C embedder (vs-embed), not the native object.
+latency-fixes.txt (interleaved 3×5, load 17–26, bigjob.lock held elsewhere):
+== SUMMARY (median of 15, range)
+  alone-native trivial: 181 ms (150–212)
+  alone-wasmtime trivial: 257 ms (211–338)
+  a trivial: 181 ms (143–229)
+  a-leg trivial: 214 ms (159–283)
+  b trivial: 260 ms (212–315)
+  c trivial: 667 ms (540–875)
+  c-before trivial: 664 ms (559–872)
+  alone-native big: 728 ms (579–928)
+  alone-wasmtime big: 1207 ms (1062–1537)
+  a big: 715 ms (542–1027)
+  a-leg big: 889 ms (789–1049)
+  b big: 979 ms (868–1286)
+  c big: 1231 ms (1032–1941)
+  c-before big: 1203 ms (900–2118)
+== end 10:11:53 ET
+run_cache_key_test 34 passed, 0 failed · main_test 228/6, FAIL lines identical · gen-fresh PASS (Starlark regenerated, stamp 7b80c5e0) · records stale 0 · doubled 0
+
+### MUST-LAND re-merge (coordinator 11:46 / 12:11 PM ET, John: "Make sure those fixes make it into our push to main"), 12:02–13:39 ET
+Merged integration three times as it moved (merge, no rebase): 0345be93d3 → c5012ca0fc, e5bb0b72e7 (PAR ordered steps) → 87a3a20bd6, be02501046 (pair relink) → b37d78d0d8.
+Conflicts: one per merge for the first two, bazel/gen/gen.manifest only (generated; its keys.edn digest line). Resolved by regenerating with
+  toolchain/build-starlark.vs (stamps e7ccb557, bbba933f); keys.edn auto-merged byte-identical to the regeneration, carrying integration's keys
+  (build-jar, build-jit, invs-*, vs.analyzer, vs.macros) and this fix's (main.build, main.fs, main.run). Third merge (relink): clean.
+No source file was changed by both sides (comm of the two diffs from base 3bfc095ecd: bazel/gen/gen.manifest, bazel/gen/keys.edn only).
+At b37d78d0d8 (integration be02501046 merged):
+  run_cache_key_test 34 passed, 0 failed (logs/run_cache_key-merge-be02.log; also 34/0 at c5012ca0fc and 87a3a20bd6)
+  main_test 228 passed, 6 failed; integration be02501046 as is: 228/6; FAIL lines identical (diff empty) (logs/main_test-{merge,int}-be02.log;
+    same at 0345be93d3 and e5bb0b72e7)
+  gen-fresh PASS both halves (logs/gen-fresh-merge-be02.log)
+  records (compiled records.vs, wasmtime --env PWD --dir /::/ check records): definitions 18747 · stale 0 · doubled 0 (logs/records-merge-be02.log)
+  The relinked pair gets its own key: warm entries are @@b4ce95931a56eed7f (were @@bf7a16406d0478f27) — the fix doing its job.
+  Warm latency (latency-merge-be02.txt, run 3, interleaved 3×5, load 19–21), median of 15: a trivial 165 ms (was 181), a big 708 ms (was 715);
+    a-leg 215 / 967; program alone (vs-embed-native on the entry's prog.threads.wasm) 198 / 900. Runs 1–2 in that file have invalid alone rows (noted there).
+Integration moved again to 6aff6fd6b5 (perf-endive-jit landing): merged → 983c6a59b7; one conflict, bazel/gen/gen.manifest, regenerated with
+  toolchain/build-starlark.vs (stamp e62a9ba9), keys.edn auto-merge byte-identical to the regeneration. At 983c6a59b7: run_cache_key_test 34/0;
+  main_test 228/6, integration 6aff6fd6b5 as is 228/6, FAIL lines identical; gen-fresh PASS both halves; records (compiled) 18747 · stale 0 · doubled 0;
+  warm latency (latency-merge-6aff.txt, load 12–16, median of 15): a trivial 211 / program alone 204 ms; a big 767 / program alone 1064 ms — the
+  warm run costs what the program costs (a big below alone: alone pays its own wasm load, the hand-off shares vs-embed's memo).

@@ -1,0 +1,16 @@
+ 20:15:15 up  6:13,  0 user,  load average: 4.69, 4.35, 4.91
+shipped pair of release-2-perf 842e88c8bce5, wasmtime, VS_WORKERS=1, n=100000
+ROW closure-call 5000650000 ns 1529.26601 allocs/op 1.68588
+ROW closure-inlined 5000650000 ns 2.14704 allocs/op 8.0E-5
+ROW hof-call 5000250000 ns 1416.54977 allocs/op 1.68587
+ROW hof-inlined 5000250000 ns 1.76783 allocs/op 8.0E-5
+ROW closure-call 5000650000 ns 1341.66558 allocs/op 1.68588
+ROW closure-inlined 5000650000 ns 1.74809 allocs/op 8.0E-5
+ROW hof-call 5000250000 ns 1323.28832 allocs/op 1.68587
+ROW hof-inlined 5000250000 ns 2.63905 allocs/op 8.0E-5
+ROW closure-call 5000650000 ns 1299.81501 allocs/op 1.68588
+ROW closure-inlined 5000650000 ns 1.73539 allocs/op 8.0E-5
+ROW hof-call 5000250000 ns 1306.2895 allocs/op 1.68587
+ROW hof-inlined 5000250000 ns 1.57576 allocs/op 8.0E-5
+exit=0
+ 20:36:37 up  6:34,  0 user,  load average: 4.35, 4.33, 4.35

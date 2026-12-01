@@ -1,0 +1,59 @@
+# Walk 7 (17:20–18:03 ET): R4's fresh-checkout walk on Batch C 25868c2d3e (it has r4-dist through fdc0270c51; integration 4b7953317b has no r4-dist).
+# Fresh worktree, fresh XDG_CACHE_HOME, TMPDIR unset. STOPPED after two failures the same way: the OOM killer took the kernel module's ModC java twice (dmesg below).
+# 4b7953317b + r4-dist (local throwaway merge d685a44e7f, conflicts in bazel/gen and hosts/jvm/deps.edn resolved locally, not pushed) was not walked: stopped by hand at its native build step.
+
+## try 1 (VS_AOT_JOBS=4)
+=== 17:22:48 load1 25.12 cwd /workspace/r4-walk-a :: git log --oneline -1; echo XDG_CACHE_HOME=$XDG_CACHE_HOME TMPDIR=${TMPDIR:-unset} VS_AOT_JOBS=$VS_AOT_JOBS; findmnt -n -o SOURCE -T /tmp; findmnt -n -o SOURCE -T $XDG_CACHE_HOME; java -version 2>&1 | head -1; cc --version | head -1; wasmtime --version; clojure --version
+25868c2d3eb Batch C: bazel/gen regenerated at its producer after the vs-e-cache merge (build-starlark 55 files, stamp 78d0fb6d2039; targets.edn unchanged; check-build-gen-fresh PASS both halves)
+XDG_CACHE_HOME=/home/box/r4-walk-cache-a TMPDIR=unset VS_AOT_JOBS=4
+/dev/vdc
+/dev/vdb[/box]
+openjdk version "21.0.13.1" 2026-11-17
+cc (Debian 14.2.0-19) 14.2.0
+wasmtime 45.0.1 (83166ba31 2026-06-05)
+Clojure CLI version 1.12.6.1673
+=== exit 0 at 17:22:48
+=== 17:22:48 load1 25.27 cwd /workspace/r4-walk-a :: mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
+build: /workspace/r4-walk-a/spike/chicory-selfhost/aot/out: vs-load 104288 B, vs-aot 48872 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /home/box/r4-walk-cache-a/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+=== exit 0 at 17:23:18
+=== 17:23:18 load1 24.21 cwd /workspace/r4-walk-a :: bin/vs dist static docs/release/hello.vs -o hello
+vs: the front is the committed seed /workspace/r4-walk-a/src/vs/main/front.wasm (its sources unchanged)
+vs-aot: building module fb499db9acc1 (key 0a5fa10c14dc) ahead of time
+vs-aot: emitted the universal C in 15232 ms
+vs-aot: 1319 C files for linux-x86_64: 0 from the object cache, 1319 to compile, 4 at a time
+vs-aot: compiled in 370203 ms, linked in 1442 ms
+vs: the native build of /workspace/r4-walk-a/src/vs/kernel/wasm/valuescript.wasm failed (/workspace/r4-walk-a/spike/chicory-selfhost/aot/out/vs-aot --build, exit 72)
+vs: the tool /workspace/r4-walk-a/toolchain/dist.vs did not compile
+vs: dist: the tool toolchain/dist.vs did not compile
+=== exit 1 at 17:33:34
+=== WALK-STOPPED 17:33:34 (static failed)
+
+## try 2 (VS_AOT_JOBS=2, a new empty cache, the worktree cleaned with git clean -fdx)
+=== 17:54:49 load1 63.02 cwd /workspace/r4-walk-a :: git log --oneline -1; echo XDG_CACHE_HOME=$XDG_CACHE_HOME TMPDIR=${TMPDIR:-unset} VS_AOT_JOBS=$VS_AOT_JOBS; findmnt -n -o SOURCE -T /tmp; findmnt -n -o SOURCE -T $XDG_CACHE_HOME; java -version 2>&1 | head -1; cc --version | head -1; wasmtime --version; clojure --version
+25868c2d3eb Batch C: bazel/gen regenerated at its producer after the vs-e-cache merge (build-starlark 55 files, stamp 78d0fb6d2039; targets.edn unchanged; check-build-gen-fresh PASS both halves)
+XDG_CACHE_HOME=/home/box/r4-walk-cache-a TMPDIR=unset VS_AOT_JOBS=2
+/dev/vdc
+/dev/vdb[/box]
+openjdk version "21.0.13.1" 2026-11-17
+cc (Debian 14.2.0-19) 14.2.0
+wasmtime 45.0.1 (83166ba31 2026-06-05)
+Clojure CLI version 1.12.6.1673
+=== exit 0 at 17:54:49
+=== 17:54:49 load1 63.02 cwd /workspace/r4-walk-a :: mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
+build: /workspace/r4-walk-a/spike/chicory-selfhost/aot/out: vs-load 104288 B, vs-aot 48872 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /home/box/r4-walk-cache-a/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+=== exit 0 at 17:55:10
+=== 17:55:10 load1 49.27 cwd /workspace/r4-walk-a :: bin/vs dist static docs/release/hello.vs -o hello
+vs: the front is the committed seed /workspace/r4-walk-a/src/vs/main/front.wasm (its sources unchanged)
+vs-aot: building module fb499db9acc1 (key 0a5fa10c14dc) ahead of time
+vs-aot: emitted the universal C in 13490 ms
+vs-aot: 1319 C files for linux-x86_64: 0 from the object cache, 1319 to compile, 2 at a time
+vs-aot: compiled in 225410 ms, linked in 1177 ms
+vs: the native build of /workspace/r4-walk-a/src/vs/kernel/wasm/valuescript.wasm failed (/workspace/r4-walk-a/spike/chicory-selfhost/aot/out/vs-aot --build, exit 72)
+vs: the tool /workspace/r4-walk-a/toolchain/dist.vs did not compile
+vs: dist: the tool toolchain/dist.vs did not compile
+=== exit 1 at 18:02:36
+=== WALK-STOPPED 18:02:36 (static failed)
+
+## dmesg OOM kills (uptime seconds; boot about 15:57 ET)
+[ 7472.073446] Out of memory: Killed process 1252536 (java) total-vm:8188168kB, anon-rss:3049784kB, file-rss:2900kB, shmem-rss:0kB, UID:1000 pgtables:6500kB oom_score_adj:0
+[ 7555.625082] Out of memory: Killed process 1255355 (java) total-vm:8106724kB, anon-rss:2607876kB, file-rss:2816kB, shmem-rss:0kB, UID:1000 pgtables:5732kB oom_score_adj:0

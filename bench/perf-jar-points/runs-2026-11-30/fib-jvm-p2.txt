@@ -1,0 +1,6 @@
+SPAWN cwd /workspace/w6b/hosts/jvm
+SPAWN argv clojure -M:jar-points-1cpu jvm /workspace/perf-tmp/fib.jar vs /workspace/perf-tmp/cache-fib-2 6
+REP 0 load1-start 11.31 load1-end 11.57 wall-ms 10572.0 exit 0 stdout-sha256 e7669e604d53782e76bd52418fe82b54752fdd9b13f20943038710a621c572d2 first-line "REP 0 cache miss ms 3624.8 exit 0 stdout \"196418\\n\""
+   ROW jvm-cold-miss "196418\n" ms 3624.8
+   ROW jvm-warm-hit "196418\n" med 1271.3 min 903.1 max 1305.6 n 5
+SUMMARY wall-ms median 10572.0 min 10572.0 max 10572.0 n 1

@@ -1,0 +1,62 @@
+== side probe-02ff9674 · pair 02ff96748fb8c8ef · core 22123c17ccf67bb9 · 2026-11-30T19:30:46Z
+== p2_rows run 1 · loadavg 5.34 5.38 5.83
+ROW rem-only 49950000 med 12.90734 min 12.28535
+ROW aget-rem 149850000 med 15.41997 min 14.57188
+ROW aget-let 149850000 med 13.94737 min 13.65334
+ROW aget-mask 76565520 med 14.07582 min 13.57522
+ROW aset-rem 99999 med 14.20319 min 13.48965
+ROW aset-let 99999 med 14.29674 min 13.65575
+ROW aset-mask 99839 med 12.70766 min 12.44824
+ROW aset-small 7 med 12.33797 min 12.04191
+ROW vec-nth-rem 49950000 med 1048.22025 min 1021.87981
+ROW vec-nth-mask 25521840 med 1017.18087 min 1007.06105
+DONE
+== p2_rows run 2 · loadavg 5.62 5.44 5.84
+ROW rem-only 49950000 med 12.53386 min 12.14822
+ROW aget-rem 149850000 med 14.91523 min 14.31652
+ROW aget-let 149850000 med 14.25044 min 13.73288
+ROW aget-mask 76565520 med 13.93139 min 13.61026
+ROW aset-rem 99999 med 14.10137 min 13.70819
+ROW aset-let 99999 med 18.19445 min 14.1313
+ROW aset-mask 99839 med 13.09549 min 12.26679
+ROW aset-small 7 med 13.24166 min 12.89124
+ROW vec-nth-rem 49950000 med 1019.63857 min 996.50946
+ROW vec-nth-mask 25521840 med 1041.96064 min 1006.24885
+DONE
+== p2_rows run 3 · loadavg 5.03 5.32 5.79
+ROW rem-only 49950000 med 12.35573 min 12.03763
+ROW aget-rem 149850000 med 14.84375 min 14.34296
+ROW aget-let 149850000 med 14.0072 min 13.75739
+ROW aget-mask 76565520 med 13.89728 min 13.34663
+ROW aset-rem 99999 med 13.89927 min 13.38774
+ROW aset-let 99999 med 14.45353 min 13.89531
+ROW aset-mask 99839 med 13.32647 min 12.50231
+ROW aset-small 7 med 13.2677 min 12.8916
+ROW vec-nth-rem 49950000 med 1002.55994 min 999.18252
+ROW vec-nth-mask 25521840 med 1007.06118 min 1000.96776
+DONE
+== matmul 50 run 1 · loadavg 4.43 5.17 5.74
+-4.546666400000001
+wall_ms 4076
+== matmul 300 run 1 · loadavg 4.23 5.12 5.72
+-28.500833332098754
+wall_ms 4750
+== matmul 50 run 2 · loadavg 4.14 5.09 5.70
+-4.546666400000001
+wall_ms 2937
+== matmul 300 run 2 · loadavg 4.14 5.09 5.70
+-28.500833332098754
+wall_ms 4637
+== matmul 50 run 3 · loadavg 3.88 5.02 5.68
+-4.546666400000001
+wall_ms 3041
+== matmul 300 run 3 · loadavg 3.81 4.98 5.66
+-28.500833332098754
+wall_ms 5046
+== node matmul 50 run 1 wall_ms 42
+== node matmul 300 run 1 wall_ms 86
+== node matmul 50 run 2 wall_ms 35
+== node matmul 300 run 2 wall_ms 76
+== node matmul 50 run 3 wall_ms 46
+== node matmul 300 run 3 wall_ms 109
+SIDE-DONE

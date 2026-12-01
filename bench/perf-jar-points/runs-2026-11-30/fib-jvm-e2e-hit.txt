@@ -1,0 +1,6 @@
+SPAWN cwd /workspace/w6b/hosts/jvm
+SPAWN argv clojure -M:endive-jit /workspace/perf-tmp/fib.jar --cache /workspace/perf-tmp/cache-fib-1 --leg vs --run-export _start
+REP 0 load1-start 11.46 load1-end 11.46 wall-ms 2992.4 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+REP 1 load1-start 11.46 load1-end 11.43 wall-ms 2348.0 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+REP 2 load1-start 11.43 load1-end 11.43 wall-ms 2418.4 exit 0 stdout-sha256 b8726240f6df9471dd03b4e7e352ab482e45c7009f05949fa3aab09beb4b662a first-line "196418"
+SUMMARY wall-ms median 2418.4 min 2348.0 max 2992.4 n 3

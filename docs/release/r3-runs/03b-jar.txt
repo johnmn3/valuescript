@@ -1,0 +1,11 @@
+$ unzip -l jar/acme.greet.jar && unzip -p jar/acme.greet.jar META-INF/vs/caps.edn
+# 2026-11-30 10:46:05 ET · cwd <walk>/greet · VS=<fresh clone @ 59ca23beb4>
+Archive:  jar/acme.greet.jar
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      922  1980-00-00 00:00   META-INF/vs/caps.edn
+  1843368  1980-00-00 00:00   vs/acme.greet.vs.leg
+---------                     -------
+  1844290                     2 files
+{:aggregate-world #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"} :analyzers {:layer1 nil :layer2 nil} :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}} :label "//src/acme:acme.greet" :namespaces {"acme.greet" {:vs {:proven #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}}} :vs/manifest 1}
+# exit 0 · 0 s

@@ -125,8 +125,7 @@
                              [tier outcome] (if hit
                                               [(nth hit 0) :hit]
                                               (let [[exit out log] (execute @state a)]
-                                                (doseq [t [(:t1 @state) (:t2 @state)]]
-                                                  (cas/record-action! t (:key-inputs a) exit log {"out" out}))
+                                                (cas/record-action-tiers! [(:t1 @state) (:t2 @state)] (:key-inputs a) exit log {"out" out})
                                                 [2 :built]))]
                          (swap! state update :graph eng/settle-told a tier outcome (- (now) t0))
                          (short-row (last (:log (:graph @state))))))
@@ -189,14 +188,31 @@
 ;; ── a TOLD session script (test/vs/build/miniature-session.edn: :units with digests, :steps edits) ─────────────
 
 (defn script-graph
-  "engine B's unit graph for a told script's :units (ids, kinds, starting digests, sources, deps)"
+  "engine B's unit graph for a told script's :units (ids, kinds, starting digests, sources, action fields, deps)"
   [script]
   (let [g (reduce (fn [g u]
                     (let [g (eng/add-unit g (:id u) (or (:kind u) :ns))
-                          g (if (:digest u) (eng/set-digest g (:id u) (:digest u)) g)]
-                      (if (:source u) (eng/set-source g (:id u) (:source u)) g)))
+                          g (if (:digest u) (eng/set-digest g (:id u) (:digest u)) g)
+                          g (if (:source u) (eng/set-source g (:id u) (:source u)) g)]
+                      ;; the unit's action fields (W2-B gate script, real fixture: :rule :tool :cmd :env :grant) key its action
+                      (if (:action u) (eng/set-action g (:id u) (:action u)) g)))
                   (eng/empty-graph) (:units script))]
     (reduce (fn [g u] (reduce (fn [g d] (eng/add-dep g (:id u) d)) g (or (:deps u) []))) g (:units script))))
+
+(defn- script-units [script ids] (let [want (set ids)] (filter (fn [u] (contains? want (:id u))) (:units script))))
+
+(defn script-step-inputs
+  "[src digests] of a script step: told maps, or :from-file — each dirty unit's :source read (a path the process
+   resolves) and keyed as open! keys a project file: src {path → source digest}, digests {id → unit-digest of its bytes}"
+  [script step]
+  (let [text (fn [p] (or (cas/read-file p) (throw (ex-info (str "script-run!: cannot read " p) {:path p}))))
+        us (script-units script (:dirty step))]
+    [(if (= :from-file (:src step))
+       (into {} (map (fn [u] [(:source u) (cas/digest (text (:source u)))]) us))
+       (or (:src step) {}))
+     (if (= :from-file (:digests step))
+       (into {} (map (fn [u] [(:id u) (unit-digest (text (:source u)))]) us))
+       (or (:digests step) {}))]))
 
 (defn script-run!
   "a told session script through engine B and the CAS tiers, from the REPL (the Wave-2 gate harness's W2-C driver):
@@ -210,12 +226,12 @@
         t3 (when (:remote opts) (cas/remote-stub (:remote opts)))
         stack (cas/stack (vec (remove nil? [t1 t2 t3])))
         g (reduce (fn [g step]
-                    (let [r (eng/edit g (set (:dirty step)) (or (:src step) {}) (or (:digests step) {}))]
+                    (let [[src ds] (script-step-inputs script step)
+                          r (eng/edit g (set (:dirty step)) src ds)]
                       (reduce (fn [g a]
                                 (let [hit (cas/stack-get-manifest stack (:key a))]
                                   (when-not hit
-                                    (doseq [t [t1 t2]]
-                                      (cas/record-action! t (:key-inputs a) 0 "" {"out" (bk/canonical-edn {:unit (str (:unit a))})})))
+                                    (cas/record-action-tiers! [t1 t2] (:key-inputs a) 0 "" {"out" (bk/canonical-edn {:unit (str (:unit a))})}))
                                   (eng/settle-told g a (if hit (nth hit 0) 2) (if hit :hit :built) 0)))
                               (:graph r) (:actions (:plan r)))))
                   (script-graph script) (:steps script))

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.core/prog-h-kw-door?
+source src/vs/core.vs
+span sha256:3177b3dcf51822d67604816d2debc0e41caa53ad2e1c01a680ea8ff7153a38c3 99
+module fn fn.wasm sha256:0e37e7b731c3b1b8ee3592adf8d4854ddbd3a5965759a3d8bc9b57051a9d0bab 620 kind=1
+leaf fn 0 "vs.core/rt-kw?"
+leaf fn 1 "vs.core/rt-map?"
+leaf fn 2 "vs.core/rt-typed-kind"
+leaf fn 3 "less-than"
+layout value
+minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

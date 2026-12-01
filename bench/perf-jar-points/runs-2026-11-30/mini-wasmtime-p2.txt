@@ -1,0 +1,9 @@
+SPAWN cwd /workspace/w6b/test-fixtures/build/w7-invs
+SPAWN argv wasmtime run -S cli=y -S inherit-network=n -S tcp=n -S udp=n -S allow-ip-name-lookup=n -S http=n -S keyvalue=n -S inherit-env=n -S inherit-stdin=y -S inherit-stdout=y -S inherit-stderr=y --dir .::/ print-42.wasm
+REP 0 load1-start 8.87 load1-end 8.87 wall-ms 13.8 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+REP 1 load1-start 8.87 load1-end 8.87 wall-ms 6.7 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+REP 2 load1-start 8.87 load1-end 8.87 wall-ms 5.7 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+REP 3 load1-start 8.87 load1-end 8.87 wall-ms 9.9 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+REP 4 load1-start 8.87 load1-end 8.87 wall-ms 5.5 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+REP 5 load1-start 8.87 load1-end 8.87 wall-ms 4.9 exit 0 stdout-sha256 084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0 first-line "42"
+SUMMARY wall-ms median 6.2 min 4.9 max 13.8 n 6

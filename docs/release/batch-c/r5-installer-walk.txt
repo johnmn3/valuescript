@@ -1,0 +1,75 @@
+# R5 walk (INSTALLERS.md) on the Batch C merged tree @ 2c577f6d13, clean clone /var/tmp/batch-c/repo, the R3 consumer /var/tmp/batch-c/w3/app (HOME /var/tmp/batch-c/h3, its gitlibs), install into /var/tmp/batch-c/inst/greet-app with a user env -i of PATH=/usr/bin:/bin only (no VS tree, no wasmtime, JAVA=/nonexistent); 2026-11-30 14:56:07 ET
+# lib jar: /home/box/.gitlibs/libs/acme/greet/afa798257025722e9099f7aba57b6f7055686edb/jar/acme.greet.jar (gitlibs follow the JVM user.home, not HOME)
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb sh -c mkdir -p /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out && cc -o /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out/build /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/build.c && /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out/build   → rc=0 (15964 ms, 14:56:07 ET, load 78.78)
+  out| build: /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out: vs-load 104288 B, vs-aot 44632 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /var/tmp/batch-c/h3/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb sh -c mkdir -p build && VS_ENGINE=wasmtime /var/tmp/batch-c/repo/bin/vs compile /var/tmp/batch-c/repo/toolchain/vs-install.vs -o build/vs-install.wasm   → rc=0 (278229 ms, 14:56:23 ET, load 59.29)
+  out| 490
+  out| 490
+  out| 490
+  out| 1077026
+  err| V 0 47 1761
+  err| V 1 894 1777
+  err| V 2 399 1777
+  err| V 3 1089 1777
+  err| V 4 4140 1777
+  err| V 5 4265 1793
+  err| V 6 1021 1793
+  err| V 7 1205 1793
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm build /var/tmp/batch-c/repo src/app/main.vs /var/tmp/batch-c/w3/app/greet-app --lib /home/box/.gitlibs/libs/acme/greet/afa798257025722e9099f7aba57b6f7055686edb/jar/acme.greet.jar   → rc=1 (28928 ms, 15:01:01 ET, load 17.26)
+  out| vs-install: mkdir 0.006 s
+  out| vs-install: REFUSED vs compile failed (exit 2): /var/tmp/batch-c/repo/bin/vs compile //src/app/main.vs -o /var/tmp/batch-c/w3/app/greet-app/app/greet-app.wasm
+  err| vs-aot: building module e54e1bb2802d (key 0e03d6acc471) ahead of time
+  err| vs-aot: emitted the universal C in 6985 ms
+  err| vs-aot: 683 C files for linux-x86_64: 313 from the object cache, 370 to compile, 8 at a time
+  err| vs-aot: compiled in 21240 ms, linked in 431 ms
+  err| vs: no such program file: //src/app/main.vs
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm check /var/tmp/batch-c/repo greet-app   → rc=1 (136 ms, 15:01:30 ET, load 18.16)
+  out| vs-install: REFUSED no //greet-app/INSTALL.edn
+$ env -i PATH=/usr/bin:/bin HOME=/var/tmp/batch-c/inst JAVA=/nonexistent sh -c mkdir -p /var/tmp/batch-c/inst/greet-app && tar -xzf greet-app.tar.gz -C /var/tmp/batch-c/inst/greet-app --strip-components=1   → rc=2 (68 ms, 15:01:30 ET, load 18.16)
+  err| tar (child): greet-app.tar.gz: Cannot open: No such file or directory
+  err| tar (child): Error is not recoverable: exiting now
+  err| tar: Child returned status 2
+  err| tar: Error is not recoverable: exiting now
+$ env -i PATH=/usr/bin:/bin HOME=/var/tmp/batch-c/inst JAVA=/nonexistent /var/tmp/batch-c/inst/greet-app/bin/greet-app   → rc=127 (3 ms, 15:01:30 ET, load 18.16)
+  err| env: ‘/var/tmp/batch-c/inst/greet-app/bin/greet-app’: No such file or directory
+$ env -i PATH=/usr/bin:/bin HOME=/var/tmp/batch-c/inst JAVA=/nonexistent /var/tmp/batch-c/inst/greet-app/bin/greet-app   → rc=127 (3 ms, 15:01:30 ET, load 18.16)
+  err| env: ‘/var/tmp/batch-c/inst/greet-app/bin/greet-app’: No such file or directory
+# end 15:01:30 ET
+## RE-RUN 15:04:47 ET: the build above was refused because this harness's env -i dropped PWD (vs-install.vs reads PWD, line 33, as every interactive shell exports it); same commands with PWD=$PWD added, as a user's shell has it
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb PWD=/var/tmp/batch-c/w3/app /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm build /var/tmp/batch-c/repo src/app/main.vs /var/tmp/batch-c/w3/app/greet-app --lib /home/box/.gitlibs/libs/acme/greet/afa798257025722e9099f7aba57b6f7055686edb/jar/acme.greet.jar   → rc=0 (8575 ms, 15:04:47 ET, load 9.81)
+  out| vs-install: mkdir 0.004 s
+  out| vs-install: clojure -Spath 0.026 s
+  out| 4
+  out| 4
+  out| 4
+  out| 2027
+  out| vs-install: vs compile 3.904 s
+  out| vs-install: vs-aot --build 3.718 s
+  out| vs-install: toolchain id 0.003 s
+  out| vs-install: mkdir 0.002 s
+  out| vs-install: copy universal C 0.028 s
+  out| vs-install: copy launcher 0.002 s
+  err| V 0 409 1585
+  err| V 1 860 1601
+  err| V 2 409 1601
+  err| V 3 349 1601
+  err| S 0 0 0 0
+  err| E 742 15597 0 0
+  err| Z 6167 2459796 3835 10002
+  err| I 966 1573 1692 13371
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb PWD=/var/tmp/batch-c/w3/app /var/tmp/batch-c/repo/spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm check /var/tmp/batch-c/repo greet-app   → rc=0 (284 ms, 15:04:55 ET, load 10.29)
+  out| vs-install: toolchain id 0.003 s
+  out| vs-install: CHECK PASS /var/tmp/batch-c/w3/app/greet-app · app/greet-app.wasm sha256 5f914a3735313cd8a5739a9282ed72bff973014ebc68dde4c932688e9f94a302 · key 417386d5f67f recomputed · toolchain id 83cce6880719 · caps 12 · libs 1 · launcher present
+  out| run: /var/tmp/batch-c/w3/app/greet-app/bin/greet-app   (the first run compiles the universal C natively, then it is cached)
+$ env -i PATH=/home/box/.local/bin:/usr/local/bin:/usr/bin:/bin HOME=/var/tmp/batch-c/h3 TERM=dumb PWD=/var/tmp/batch-c/w3/app sh -c ls -la greet-app.tar.gz   → rc=0 (5 ms, 15:04:56 ET, load 10.29)
+  out| -rw-r--r-- 1 box box 3771532 Nov 30 15:04 greet-app.tar.gz
+$ env -i PATH=/usr/bin:/bin HOME=/var/tmp/batch-c/inst JAVA=/nonexistent sh -c mkdir -p /var/tmp/batch-c/inst/greet-app && tar -xzf greet-app.tar.gz -C /var/tmp/batch-c/inst/greet-app --strip-components=1   → rc=0 (159 ms, 15:04:56 ET, load 10.29)
+$ env -i PATH=/usr/bin:/bin HOME=/var/tmp/batch-c/inst JAVA=/nonexistent /var/tmp/batch-c/inst/greet-app/bin/greet-app   → rc=0 (13041 ms, 15:04:56 ET, load 10.29)
+  out| Hello, VS!
+  err| vs-aot: 528 C files for linux-x86_64: 0 from the object cache, 528 to compile, 8 at a time
+  err| vs-aot: compiled in 12885 ms, linked in 127 ms
+$ env -i PATH=/usr/bin:/bin HOME=/var/tmp/batch-c/inst JAVA=/nonexistent /var/tmp/batch-c/inst/greet-app/bin/greet-app   → rc=0 (19 ms, 15:05:09 ET, load 12.65)
+  out| Hello, VS!
+$ env -i PATH=/usr/bin:/bin HOME=/var/tmp/batch-c/inst JAVA=/nonexistent /var/tmp/batch-c/inst/greet-app/bin/greet-app   → rc=0 (19 ms, 15:05:09 ET, load 12.65)
+  out| Hello, VS!
+# end 15:05:09 ET

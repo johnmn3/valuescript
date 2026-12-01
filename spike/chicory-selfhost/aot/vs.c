@@ -13,7 +13,8 @@
  * the file system at `/`, runs other programs through the bridge's proc family (aot/vs-bridge.h), and its exit code
  * is this command's.
  *
- * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/ holds the
+ * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/<the tree's realpath,
+ * each / as %>/ (main; THE FRONT IS THE TREE'S, sibling_adopt) holds the
  * current one (front.wasm, its front.names) and its manifest (front.sources: `<sha256> <path>` for every source its
  * compile composed — `vs compile <entry> --print-sources`, the front's own answer). A launch hashes those files; all
  * equal, the cached front runs. Any differing (or no cached front), the front is rebuilt by the cached front — or, the
@@ -26,8 +27,10 @@
  * $HOME/.cache/vs/aot).
  */
 #define _GNU_SOURCE
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <ftw.h>
 #include <limits.h>
 #include <signal.h>
 #include <spawn.h>
@@ -119,21 +122,32 @@ static int run_front(const char *front, char *const args[], const char *out, con
   return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
 }
 
-/* is the manifest's every file present with its recorded sha256? (no manifest: no) */
-static int manifest_current(const char *manifest) {
+/* is the manifest's every file present with its recorded sha256? (no manifest: no) A manifest naming a source
+ * outside THIS tree is not current: it is another tree's front. MEASURED before (2026-11-30 11:07 AM ET, worktree w-r2 and the clone repo on one box, one ~/.cache/vs/aot): the cache's front.sources
+ * listed /workspace/1brc-z/repo/src/vs/…, every hash held, and w-r2's `vs` ran repo's front — an edit to w-r2's
+ * src/vs/main/fs.vs never rebuilt it, and `vs compile` answered with the other tree's code. */
+static int manifest_current_at(const char *manifest, const char *root) {
   FILE *f = fopen(manifest, "r");
-  char line[PATH_MAX + 80], hex[65];
+  char line[PATH_MAX + 80], hex[65], path[PATH_MAX * 2];
   int n = 0, ok = 1;
+  size_t rl = strlen(root);
   if (!f) return 0;
   while (ok && fgets(line, sizeof line, f)) {
     line[strcspn(line, "\n")] = 0;
     if (strlen(line) < 66 || line[64] != ' ') { ok = 0; break; }
-    if (!sha_file(line + 65, hex) || strncmp(hex, line, 64)) ok = 0;
+    /* a path under the tree is written relative (manifest_write), so trees with the same sources share one front;
+     * an absolute one must still be this tree's */
+    if (line[65] != '/') snprintf(path, sizeof path, "%s/%s", root, line + 65);
+    else if (strncmp(line + 65, root, rl) || line[65 + rl] != '/') { ok = 0; break; }
+    else snprintf(path, sizeof path, "%s", line + 65);
+    if (!sha_file(path, hex) || strncmp(hex, line, 64)) ok = 0;
     n++;
   }
   fclose(f);
   return ok && n > 0;
 }
+/* the same for THIS tree */
+static int manifest_current(const char *manifest) { return manifest_current_at(manifest, ROOT); }
 
 /* the manifest of the sources listed one per line in `list` (the front's --print-sources answer) */
 static int manifest_write(const char *list, const char *manifest) {
@@ -144,7 +158,10 @@ static int manifest_write(const char *list, const char *manifest) {
     line[strcspn(line, "\n")] = 0;
     if (!*line) continue;
     if (line[0] != '/' || !sha_file(line, hex)) { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
-    fprintf(out, "%s %s\n", hex, line);
+    {
+      size_t rl = strlen(ROOT);   /* under the tree: relative, as the committed seed manifest is */
+      fprintf(out, "%s %s\n", hex, (!strncmp(line, ROOT, rl) && line[rl] == '/') ? line + rl + 1 : line);
+    }
     n++;
   }
   if (in) fclose(in);
@@ -169,6 +186,48 @@ static int copy_file(const char *src, const char *dst) {
   return ok;
 }
 
+/* ADOPTION: a front whose manifest still holds for THIS tree's sources is this tree's front, without a rebuild.
+ * `man_src` lists `<sha256> <path>`; with `strip` empty each path is relative to the tree it came from (the committed
+ * seed's manifest), else each path must start with `strip`/ (another tree's front, THE FRONT IS THE TREE'S below) and
+ * the rest is taken under ROOT. Every file is hashed here: the same relative sources with the same bytes, or nothing is
+ * adopted. 1 when adopted (front.wasm, front.names and the manifest, rewritten to ROOT's paths, last, into `dir`). */
+static int adopt(const char *dir, const char *man_src, const char *strip, const char *wasm_src, const char *names_src) {
+  char path[PATH_MAX * 2], line[PATH_MAX + 80], hex[65], dst[PATH_MAX + 32], tmp[PATH_MAX + 48];
+  size_t sl = strlen(strip);
+  int n = 0, ok = 1;
+  FILE *f = fopen(man_src, "r");
+  if (!f) return 0;
+  snprintf(tmp, sizeof tmp, "%s/front.sources.%ld", dir, (long) getpid());
+  FILE *out = fopen(tmp, "w");
+  if (!out) { fclose(f); return 0; }
+  while (ok && fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\n")] = 0;
+    if (!*line) continue;
+    if (strlen(line) < 66 || line[64] != ' ') { ok = 0; break; }
+    const char *p = line + 65;
+    /* a sibling's line is absolute under `strip` (an adopted front's) or relative to its tree (a rebuilt one's,
+     * manifest_write); the seed's is relative. MEASURED before (2026-11-30 7:40 PM ET, aot/test/front-key.c on
+     * 20bed3a361): an adopted front's absolute lines failed the sibling's manifest_current (read against THIS tree) and a
+     * rebuilt front's relative ones failed the strip check here, so no sibling front was ever adopted */
+    if (*p == '/') { if (!sl || strncmp(p, strip, sl) || p[sl] != '/') { ok = 0; break; } p += sl + 1; }
+    snprintf(path, sizeof path, "%s/%s", ROOT, p);
+    if (!sha_file(path, hex) || strncmp(hex, line, 64)) { ok = 0; break; }
+    fprintf(out, "%.64s %s\n", line, p);   /* relative, as manifest_write writes it */
+    n++;
+  }
+  fclose(f);
+  if (fclose(out) != 0) ok = 0;
+  ok = ok && n > 0;
+  snprintf(dst, sizeof dst, "%s/front.names", dir);
+  if (ok && names_src && exists(names_src) && !copy_file(names_src, dst)) ok = 0;
+  snprintf(dst, sizeof dst, "%s/front.wasm", dir);
+  if (ok && !copy_file(wasm_src, dst)) ok = 0;
+  snprintf(dst, sizeof dst, "%s/front.sources", dir);   /* the manifest last, as rebuild publishes it */
+  if (ok && rename(tmp, dst) != 0) ok = 0;
+  if (!ok) remove(tmp);
+  return ok;
+}
+
 /* THE CURRENT SEED IS THE FRONT: a cache with no front adopts the committed seed <tree>/src/vs/main/front.wasm when
  * its committed manifest <tree>/src/vs/main/front.sources (`<sha256> <path under the tree>` a line, the seed's own
  * front.sources with the tree's prefix taken off) still holds for every source — the seed, rebuilt, is itself (a
@@ -177,36 +236,68 @@ static int copy_file(const char *src, const char *dst) {
  * every time — 584 s with a stale seed, 532 s with a current one whose rebuild came out byte-identical to it. Any source
  * changed, or no committed manifest: nothing adopted, the rebuild runs as before. 1 when adopted. */
 static int seed_adopt(const char *dir, const char *seed) {
-  char sman[PATH_MAX + 32], path[PATH_MAX * 2], line[PATH_MAX + 80], hex[65], dst[PATH_MAX + 32], tmp[PATH_MAX + 48],
-       snames[PATH_MAX + 32];
-  int n = 0, ok = 1;
+  char sman[PATH_MAX + 32], snames[PATH_MAX + 32];
   snprintf(sman, sizeof sman, "%s/src/vs/main/front.sources", ROOT);
-  FILE *f = fopen(sman, "r");
-  if (!f) return 0;
-  snprintf(tmp, sizeof tmp, "%s/front.sources.%ld", dir, (long) getpid());
-  FILE *out = fopen(tmp, "w");
-  if (!out) { fclose(f); return 0; }
-  while (ok && fgets(line, sizeof line, f)) {
-    line[strcspn(line, "\n")] = 0;
-    if (!*line) continue;
-    if (strlen(line) < 66 || line[64] != ' ' || line[65] == '/') { ok = 0; break; }
-    snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
-    if (!sha_file(path, hex) || strncmp(hex, line, 64)) { ok = 0; break; }
-    fprintf(out, "%.64s %s\n", line, path);
-    n++;
-  }
-  fclose(f);
-  if (fclose(out) != 0) ok = 0;
-  ok = ok && n > 0;
   snprintf(snames, sizeof snames, "%s/src/vs/main/front.names", ROOT);
-  snprintf(dst, sizeof dst, "%s/front.names", dir);
-  if (ok && exists(snames) && !copy_file(snames, dst)) ok = 0;
-  snprintf(dst, sizeof dst, "%s/front.wasm", dir);
-  if (ok && !copy_file(seed, dst)) ok = 0;
-  snprintf(dst, sizeof dst, "%s/front.sources", dir);   /* the manifest last, as rebuild publishes it */
-  if (ok && rename(tmp, dst) != 0) ok = 0;
-  if (!ok) remove(tmp);
+  return adopt(dir, sman, "", seed, snames);
+}
+
+/* THE FRONT IS THE TREE'S (2026-11-30): <cache>/front/<the tree's realpath, each / as %>/ holds one tree's front and
+ * its manifest. MEASURED before (2026-11-30 9:08 AM ET, this box): <cache>/front was ONE front for every tree, its
+ * manifest naming the absolute sources of the tree that last built it (/workspace/1brc-z/repo) — those unchanged, it
+ * ran for every other tree too, so /workspace/fix-run-cache-key's `vs run` ran 1brc-z's src/vs/main/run.vs (its run
+ * cache entry keyed without the builder) and never its own. A tree with no front first adopts another tree's whose
+ * sources, taken under this tree, are byte-identical (adopt: every file hashed) — a new worktree of the same commit
+ * builds nothing — else the committed seed, else it rebuilds. 1 when a sibling's front was adopted.
+ * RECONCILED (2026-11-30, coordinator 7:04 PM ET follow-up): batch C's content-digest front_key() (<cache>/front/<sha256 of the
+ * committed front.sources digests>) is removed, not folded in — the merge kept this per-tree layout, which already gives
+ * its two properties (equal sources: the sibling's front adopted, no rebuild; differing: never another tree's), and a
+ * warm `vs -e` (THE -e ENTRY, keyed by tree, cwd and form) never reads the front, so a shared directory buys it no hit. */
+static int sibling_adopt(const char *fronts, const char *mine, const char *dir) {
+  DIR *d = opendir(fronts);
+  struct dirent *e;
+  int ok = 0;
+  if (!d) return 0;
+  while (!ok && (e = readdir(d))) {
+    if (e->d_name[0] != '%' || !strcmp(e->d_name, mine)) continue;
+    char strip[PATH_MAX], man[PATH_MAX * 2], wasm[PATH_MAX * 2], names[PATH_MAX * 2];
+    snprintf(strip, sizeof strip, "%s", e->d_name);
+    for (char *c = strip; *c; c++) if (*c == '%') *c = '/';
+    snprintf(man, sizeof man, "%s/%s/front.sources", fronts, e->d_name);
+    snprintf(wasm, sizeof wasm, "%s/%s/front.wasm", fronts, e->d_name);
+    snprintf(names, sizeof names, "%s/%s/front.names", fronts, e->d_name);
+    if (exists(wasm) && manifest_current_at(man, strip) && adopt(dir, man, strip, wasm, names)) {
+      fprintf(stderr, "vs: the front is %s's (its sources and this tree's are byte-identical)\n", strip);
+      ok = 1;
+    }
+  }
+  closedir(d);
   return ok;
+}
+
+static int rm_one(const char *p, const struct stat *st, int flag, struct FTW *ftw) {
+  (void) st; (void) flag; (void) ftw;
+  remove(p);
+  return 0;
+}
+/* `rm -rf dir`, symlinks not followed */
+static void rm_tree(const char *dir) { nftw(dir, rm_one, 16, FTW_DEPTH | FTW_PHYS); }
+
+/* the front's two compiles (its sources, then the module) by `builder`, into <tmp>; 1 on success */
+static int rebuild_in(const char *tmp, const char *builder, const char *entry, const char *list, const char *log,
+                      const char *wasm) {
+  (void) tmp;
+  {
+    char *a[] = {"compile", (char *) entry, "--print-sources", 0};
+    int rc = run_front(builder, a, list, log);
+    if (rc != 0) { fprintf(stderr, "vs: the front's sources: exit %d (log %s)\n", rc, log); return 0; }
+  }
+  {
+    char *a[] = {"compile", (char *) entry, "-o", (char *) wasm, 0};
+    int rc = run_front(builder, a, log, log);
+    if (rc != 0 || !exists(wasm)) { fprintf(stderr, "vs: the front's compile: exit %d (log %s)\n", rc, log); return 0; }
+  }
+  return 1;
 }
 
 /* rebuild the front in <dir> with `builder`; 1 on success */
@@ -220,16 +311,17 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   snprintf(wasm, sizeof wasm, "%s/front.wasm", tmp);
   snprintf(names, sizeof names, "%s/front.names", tmp);
   snprintf(man, sizeof man, "%s/front.sources", tmp);
-  {
-    char *a[] = {"compile", (char *) entry, "--print-sources", 0};
-    int rc = run_front(builder, a, list, log);
-    if (rc != 0) { fprintf(stderr, "vs: the front's sources: exit %d (log %s)\n", rc, log); return 0; }
-  }
-  {
-    char *a[] = {"compile", (char *) entry, "-o", wasm, 0};
-    int rc = run_front(builder, a, log, log);
-    if (rc != 0 || !exists(wasm)) { fprintf(stderr, "vs: the front's compile: exit %d (log %s)\n", rc, log); return 0; }
-  }
+  /* the compile's scratch beside its output (TMPDIR = the build directory): a builder whose compile renames its output
+   * out of TMPDIR — the committed seed's does — cannot cross file systems. MEASURED before (2026-11-30 9:44–9:47 AM ET,
+   * this box: /tmp on /dev/vdc, the cache on /dev/vdb): the seed's rebuild of this tree's front died "compile: cannot
+   * write …/front.wasm" after 2m15s; src/vs/main/fs.vs move-file fixes the fronts built after it, this the seed's. */
+  const char *otmp = getenv("TMPDIR");
+  char saved[PATH_MAX];
+  snprintf(saved, sizeof saved, "%s", otmp ? otmp : "");
+  setenv("TMPDIR", tmp, 1);
+  int built = rebuild_in(tmp, builder, entry, list, log, wasm);
+  if (otmp) setenv("TMPDIR", saved, 1); else unsetenv("TMPDIR");
+  if (!built) return 0;
   if (!manifest_write(list, man)) { fprintf(stderr, "vs: the front's manifest (log %s)\n", log); return 0; }
   snprintf(dst, sizeof dst, "%s/front.wasm", dir);
   if (rename(wasm, dst) != 0) return 0;
@@ -238,15 +330,186 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   else remove(dst);
   snprintf(dst, sizeof dst, "%s/front.sources", dir);
   if (rename(man, dst) != 0) return 0;
-  remove(list);
-  remove(log);
-  rmdir(tmp);
+  rm_tree(tmp);   /* the compile's scratch too (TMPDIR was here): MEASURED 9.5 MB left per rebuild before */
   return 1;
+}
+
+/* THE -e ENTRY (John 1:58 PM ET, 2026-11-30: "We're doing something wrong there. That should be ms. We're not caching our
+ * compilation correctly"): `vs -e '<form>' [-q] [-- args…]` whose entry stands is run here, before the front boots —
+ * the front (vs.main.run, eval-form-run) keeps the entry after a compile, in <cache home>/vs/run-e/<key>, the key the
+ * SHA-256 of `vs-e-v1\n<tree>\n<cwd>\n<form>`; it stands while its `env` (NAME=VALUE a line: every switch the compile
+ * reads) is this process's, every file of its `paths` has the stat signature (dev:ino:size:mtime-ns) of its `stats`,
+ * and its threads module is there. A hit runs the module on its `embedder` (`mesh <module> --workers N [-- args…]`, the
+ * working directory preopened, VS_MESH_PREOPEN) with stdout read and printed as the front's run_eval_file_bb prints it
+ * (trailing newlines dropped, a final `nil` line dropped); anything else — a miss, a one-core run (VS_MAX_THREADS=1), VS_WORKERS (refused by the front), a cache turned off, an
+ * option this does not know — is the front's, unchanged. Returns the run's exit code, or -1 (not run here).
+ * MEASURED before (2026-11-30 2:08 PM ET, 6aff6fd6b5, load 50-61 on 8 cores): a warm `vs -e '(+ 1 2 3)'` took 615-743 ms —
+ * the front's boot (~150 ms), its compose and compile key, the compile cache's copy and a run-mesh entry no run read. */
+static char *slurp(const char *p, size_t *len) {
+  FILE *f = fopen(p, "rb");
+  if (!f) return 0;
+  size_t cap = 4096, n = 0, k;
+  char *b = malloc(cap + 1);
+  while (b && (k = fread(b + n, 1, cap - n, f)) > 0) {
+    n += k;
+    if (n == cap) { char *nb = realloc(b, cap * 2 + 1); if (!nb) { free(b); b = 0; break; } b = nb; cap *= 2; }
+  }
+  fclose(f);
+  if (b) { b[n] = 0; if (len) *len = n; }
+  return b;
+}
+static int env_holds(const char *text) {   /* every NAME=VALUE line is this process's (unset: empty) */
+  for (const char *l = text; *l;) {
+    const char *e = strchr(l, '\n'), *eq = memchr(l, '=', e ? (size_t) (e - l) : strlen(l));
+    if (!e || !eq) return 0;
+    char name[256];
+    size_t nl = (size_t) (eq - l), vl = (size_t) (e - eq - 1);
+    if (nl == 0 || nl >= sizeof name) return 0;
+    memcpy(name, l, nl);
+    name[nl] = 0;
+    const char *v = getenv(name);
+    if (!v) v = "";
+    if (strlen(v) != vl || memcmp(v, eq + 1, vl)) return 0;
+    l = e + 1;
+  }
+  return 1;
+}
+static int stats_hold(const char *paths, const char *stats) {   /* the run cache's rule (vs.main.run run-stats-hit?) */
+  const char *p = paths, *s = stats;
+  int n = 0;
+  while (*p && *s) {
+    const char *pe = strchr(p, '\n'), *se = strchr(s, '\n');
+    if (!pe || !se) return 0;
+    char path[PATH_MAX], sig[128];
+    struct stat st;
+    if ((size_t) (pe - p) >= sizeof path) return 0;
+    memcpy(path, p, (size_t) (pe - p));
+    path[pe - p] = 0;
+    if (stat(path, &st) != 0) snprintf(sig, sizeof sig, "-");
+    else snprintf(sig, sizeof sig, "%llu:%llu:%lld:%lld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,
+                  (long long) st.st_size, (long long) st.st_mtim.tv_sec * 1000000000LL + st.st_mtim.tv_nsec);
+    if (strlen(sig) != (size_t) (se - s) || memcmp(sig, s, (size_t) (se - s))) return 0;
+    p = pe + 1;
+    s = se + 1;
+    n++;
+  }
+  return n > 0 && !*p && !*s;
+}
+static int eval_fast(const char *front, int argc, char **argv) {
+  const char *w = getenv("VS_WORKERS"), *x;
+  if (argc < 3 || (strcmp(argv[1], "-e") && strcmp(argv[1], "--eval"))) return -1;
+  if (((x = getenv("VS_RUN_CACHE")) && !strcmp(x, "0")) || ((x = getenv("VS_COMPILE_CACHE")) && !strcmp(x, "0")) ||
+      ((x = getenv("VS_MESH_RUN_CACHE")) && !strcmp(x, "0")))
+    return -1;
+  int i = 3, dd = argc;
+  for (; i < argc; i++) {
+    if (!strcmp(argv[i], "--")) { dd = i; break; }
+    if (strcmp(argv[i], "-q") && strcmp(argv[i], "--quiet")) return -1;
+  }
+  /* the run's thread count as vs.main.run run-workers gives it: a thread a core, capped by VS_MAX_THREADS; VS_WORKERS
+   * (refused there, naming the cap) and a malformed cap are the front's to report */
+  if (w) return -1;
+  long workers = sysconf(_SC_NPROCESSORS_ONLN);
+  const char *m = getenv("VS_MAX_THREADS");
+  if (m) {
+    char *end;
+    long cap = strtol(m, &end, 10);
+    if (!*m || *end || cap < 1) return -1;
+    if (cap < workers) workers = cap;
+  }
+  if (workers <= 1) return -1;
+  char home[PATH_MAX], dir[PATH_MAX + 128], f[PATH_MAX + 192], hex[65];
+  const char *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
+  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
+  sha256 s;
+  sha_init(&s);
+  sha_update(&s, "vs-e-v1\n", 8);
+  sha_update(&s, ROOT, strlen(ROOT));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, CWD, strlen(CWD));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, argv[2], strlen(argv[2]));
+  sha_hex(&s, hex);
+  snprintf(dir, sizeof dir, "%s/vs/run-e/%s", home, hex);
+  /* the front's environment, as front_argv gives it, before the entry's switches are read */
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_FRONT", front, 1);
+  char *envt, *paths, *stats, *emb;
+  snprintf(f, sizeof f, "%s/env", dir);
+  if (!(envt = slurp(f, 0))) return -1;
+  snprintf(f, sizeof f, "%s/paths", dir);
+  paths = slurp(f, 0);
+  snprintf(f, sizeof f, "%s/stats", dir);
+  stats = slurp(f, 0);
+  snprintf(f, sizeof f, "%s/embedder", dir);
+  emb = slurp(f, 0);
+  char tw[PATH_MAX + 192], tcb[PATH_MAX + 224];
+  snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
+  snprintf(tcb, sizeof tcb, "%s.tcb.json", tw);
+  int ok = paths && stats && emb && *emb == '/' && env_holds(envt) && stats_hold(paths, stats) && exists(tw) &&
+           exists(tcb) && access(emb, X_OK) == 0;
+  free(envt);
+  free(paths);
+  free(stats);
+  if (!ok) { free(emb); return -1; }
+  char wn[32];
+  snprintf(wn, sizeof wn, "%ld", workers);
+  char **av = calloc((size_t) argc + 8, sizeof *av);
+  int n = 0;
+  av[n++] = emb;
+  av[n++] = "mesh";
+  av[n++] = tw;
+  av[n++] = "--workers";
+  av[n++] = wn;
+  if (dd < argc && dd + 1 < argc) { av[n++] = "--"; for (i = dd + 1; i < argc; i++) av[n++] = argv[i]; }
+  av[n] = 0;
+  setenv("VS_MESH_PREOPEN", CWD, 1);
+  int pfd[2];
+  if (pipe(pfd)) return -1;
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
+  posix_spawn_file_actions_addclose(&fa, pfd[0]);
+  posix_spawn_file_actions_addclose(&fa, pfd[1]);
+  pid_t pid;
+  int r = posix_spawn(&pid, emb, &fa, 0, av, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  close(pfd[1]);
+  if (r != 0) die(74, emb, strerror(r));
+  size_t cap = 65536, len = 0;
+  char *out = malloc(cap);
+  ssize_t k;
+  for (;;) {
+    if (len == cap) { char *nb = realloc(out, cap * 2); if (!nb) die(71, "the run's output", "out of memory"); out = nb; cap *= 2; }
+    k = read(pfd[0], out + len, cap - len);
+    if (k < 0 && errno == EINTR) continue;
+    if (k <= 0) break;
+    len += (size_t) k;
+  }
+  close(pfd[0]);
+  int st;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+  while (len && out[len - 1] == '\n') len--;
+  if (rc == 0) {
+    if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
+      if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
+      fwrite(out, 1, len, stdout);
+      fputc('\n', stdout);
+    }
+  } else if (len) {
+    fwrite(out, 1, len, stdout);
+    fputc('\n', stdout);
+  }
+  fflush(stdout);
+  return rc;
 }
 
 int main(int argc, char **argv) {
   const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
-  char cache[PATH_MAX], dir[PATH_MAX + 16], cur[PATH_MAX + 32], man[PATH_MAX + 32], lock[PATH_MAX + 32],
+  char cache[PATH_MAX], dir[PATH_MAX * 2 + 32], cur[PATH_MAX * 2 + 64], man[PATH_MAX * 2 + 64], lock[PATH_MAX * 2 + 64],
        entry[PATH_MAX + 32], seed[PATH_MAX + 32];
   if (!root || !*root) root = VS_ROOT;
   if (!aotdir || !*aotdir) aotdir = VS_AOT_DIR;
@@ -257,8 +520,13 @@ int main(int argc, char **argv) {
   snprintf(ENVROOT, sizeof ENVROOT, "VSROOT=%s", ROOT);
   snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", CWD);
   if (!front || !*front) {
+    char real[PATH_MAX], mine[PATH_MAX], fronts[PATH_MAX + 16];
     cache_root(cache, sizeof cache);
-    snprintf(dir, sizeof dir, "%s/front", cache);
+    if (!realpath(ROOT, real)) die(64, "the tree", strerror(errno));
+    snprintf(mine, sizeof mine, "%s", real);
+    for (char *c = mine; *c; c++) if (*c == '/') *c = '%';
+    snprintf(fronts, sizeof fronts, "%s/front", cache);
+    snprintf(dir, sizeof dir, "%s/%s", fronts, mine);   /* THE FRONT IS THE TREE'S */
     snprintf(cur, sizeof cur, "%s/front.wasm", dir);
     snprintf(man, sizeof man, "%s/front.sources", dir);
     snprintf(lock, sizeof lock, "%s/lock", dir);
@@ -296,7 +564,8 @@ int main(int argc, char **argv) {
         struct timespec ts = {0, 100 * 1000 * 1000};
         nanosleep(&ts, 0);
       }
-      if (!exists(cur) && seed_adopt(dir, seed))
+      if (!exists(cur) && sibling_adopt(fronts, mine, dir)) {}
+      else if (!exists(cur) && seed_adopt(dir, seed))
         fprintf(stderr, "vs: the front is the committed seed %s (its sources unchanged)\n", seed);
       if (!(exists(cur) && manifest_current(man))) {
         const char *builder = exists(cur) ? cur : seed;
@@ -315,6 +584,7 @@ int main(int argc, char **argv) {
     front = cur;
   }
   if (!exists(front)) die(74, "no front", front);
+  { int rc = eval_fast(front, argc, argv); if (rc >= 0) return rc; }   /* THE -e ENTRY: a standing one runs here */
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);

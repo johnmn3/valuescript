@@ -1,0 +1,55 @@
+=== 12:59:52 load1 18.47 :: sh -c git log --oneline -1; echo XDG_CACHE_HOME=$XDG_CACHE_HOME TMPDIR=${TMPDIR:-/tmp}; findmnt -n -o SOURCE -T /tmp; findmnt -n -o SOURCE -T $XDG_CACHE_HOME
+aa977e574c0 vs.main: the front seed re-minted over release/r4-dist (the vs dist verb, fs/rename across file systems)
+XDG_CACHE_HOME=/home/box/r4-walk-cache TMPDIR=/tmp
+/dev/vdc
+/dev/vdb[/box]
+=== exit 0 at 12:59:52
+=== 12:59:52 load1 18.47 :: sh -c mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
+build: /workspace/r4-walk/spike/chicory-selfhost/aot/out: vs-load 104288 B, vs-aot 44552 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /home/box/r4-walk-cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+=== exit 0 at 13:00:12
+=== 13:00:12 load1 17.70 :: bin/vs dist static docs/release/hello.vs -o hello
+vs: the front is the committed seed /workspace/r4-walk/src/vs/main/front.wasm (its sources unchanged)
+vs-aot: building module c4830b18fe55 (key 436d013483fe) ahead of time
+vs-aot: emitted the universal C in 9716 ms
+vs-aot: 1319 C files for linux-x86_64: 0 from the object cache, 1319 to compile, 8 at a time
+vs-aot: compiled in 79954 ms, linked in 823 ms
+vs-aot: building module f7a16406d047 (key 51eb26fbc48f) ahead of time
+vs-aot: emitted the universal C in 20755 ms
+vs-aot: 995 C files for linux-x86_64: 3 from the object cache, 992 to compile, 8 at a time
+vs-aot: compile failed (module.big1.c); log /home/box/r4-walk-cache/vs/aot/51eb26fbc48f6d067fbd122ed6c964112d6ca40b0b100f30998967020e0e65f6/linux-x86_64.8e8064be/build.3284049/cc.log
+vs: the native build of /workspace/r4-walk/src/vs/kernel/wasm/valuescript.wasm failed (/workspace/r4-walk/spike/chicory-selfhost/aot/out/vs-aot --build, exit 73)
+vs: the tool /workspace/r4-walk/toolchain/dist.vs did not compile
+vs: dist: the tool toolchain/dist.vs did not compile
+=== exit 1 at 13:07:43
+=== 13:07:43 load1 144.78 :: ./hello
+environment: line 1: ./hello: No such file or directory
+=== exit 127 at 13:07:43
+=== 13:07:43 load1 144.78 :: sh -c ls -l $XDG_CACHE_HOME/vs/aot/front; cmp $XDG_CACHE_HOME/vs/aot/front/front.wasm src/vs/main/front.wasm && echo ADOPTED-SEED
+total 7480
+-rw-r--r-- 1 box box  677710 Nov 30 13:00 front.names
+-rw-r--r-- 1 box box    2841 Nov 30 13:00 front.sources
+-rw-r--r-- 1 box box 6971171 Nov 30 13:00 front.wasm
+ADOPTED-SEED
+=== exit 0 at 13:07:44
+=== PROOF-DONE
+=== RETRY after the OOM kill (box memory; cc1 killed by the kernel), VS_AOT_JOBS=2, the .failed marker of my cache removed
+=== 13:09:29 load1 108.26 :: bin/vs dist static docs/release/hello.vs -o hello
+2
+2
+2
+1040
+V 0 409 1585
+V 1 631 1617
+S 0 0 0 0
+E 708 14543 0 0
+Z 5942 2322442 4056 9998
+I 980 1567 1680 12949
+B 974 1513 65 35269
+L 1986040 19 5 20
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-c9-site-e)
+dist: static /workspace/r4-walk/hello 7837424 B (527 objects)
+=== exit 0 at 13:26:40
+=== 13:26:40 load1 14.96 :: ./hello
+hello from valuescript [] 499500
+=== exit 0 at 13:26:40
+=== PROOF2-DONE

@@ -1,0 +1,16 @@
+law:
+83cce6880719ba47b4703d28e849cf98f1ef971137085472cde5842abd0ccd2e
+/home/box/.cache/vs/aot
+linux-x86_64.8e8064be
+11:50:39 ET
+vs-aot: building module 2a9cb7bd7d02 (key a1f7762e4f3e) ahead of time
+vs-aot: emitted the universal C in 5458 ms
+vs-aot: 528 C files for linux-x86_64: 521 from the object cache, 7 to compile, 4 at a time
+vs-aot: compiled in 10135 ms, linked in 466 ms
+Hello, VS!
+wall 16.124 s
+rc 0
+11:50:55 ET
+Hello, VS!
+wall 0.038 s
+rc 0

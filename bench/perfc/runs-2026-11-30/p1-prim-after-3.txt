@@ -1,0 +1,35 @@
+# prim_rows AFTER: probe pair 492e8014ec04ddf1 (perfc/p1-generic-paths records @ 2a5c21ecc5), box vm, run 3, paired with p1-prim-before-3.txt, 2026-11-30T17:21:49Z UTC, load: 5.90 6.08 5.16
+# VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 VALUESCRIPT_PATH=<pair> VALUESCRIPT_CORE_PATH=src/vs/kernel/wasm/valuescript-core.wasm /home/user/bin/probe bin/vs run bench/perfc/prim_rows.clj 100000
+ROW long-add 4999950000 med 1.39703 min 1.3954
+ROW double-add 150000.0 med 13.01838 min 11.99786
+ROW double-mul-add 499.9999999999712 med 11.77521 min 11.3032
+ROW double-cmp 99998 med 12.22448 min 12.01512
+ROW defn-call-long 5000250000 med 1.81899 min 1.74323
+ROW defn-call-double 499.9999999999712 med 11.99987 min 11.26417
+ROW closure-call 5000650000 med 1318.6611 min 1295.65705
+ROW hof-call 5000250000 med 1511.44549 min 1275.49171
+ROW protocol-mono 5000250000 med 1935.57588 min 1910.3549
+ROW protocol-bi 4999950000 med 1959.48112 min 1905.62219
+ROW multimethod-call 150000 med 56522.55195 min 52871.49697
+ROW kw-lookup 200000 med 1487.99519 min 1423.47608
+ROW map-get-int 49950000 med 4014.74813 min 3857.02698
+ROW map-assoc 1000 med 2881.43794 min 2778.25354
+ROW vec-nth 49950000 med 1030.91448 min 1010.70326
+ROW vec-conj 100000 med 1476.75445 min 1416.61721
+ROW vec-assoc 1000 med 34753.75669 min 33555.49552
+ROW record-field 500000 med 1515.02264 min 1509.09497
+ROW record-new 200000 med 26253.74589 min 25544.60746
+ROW str-concat 588890 med 1794.87628 min 1790.23554
+ROW char-scan 14300 med 1674.25756 min 1659.19583
+ROW aget-long 0 med 188.30871 min 186.82014
+ROW aset-long 99999 med 1559.58499 min 1391.71008
+ROW list-walk 49950000 med 7321.71998 min 7235.59215
+ROW vec-seq-walk 49950000 med 5133.31948 min 5125.44174
+ROW vec-reduce 49950000 med 1704.21682 min 1700.2668
+ROW lazy-map-reduce 5000250000 med 13.42972 min 12.55262
+ROW atom-swap 4999950000 med 6922.88879 min 6768.05517
+ROW alloc-vec2 200000 med 44760.12673 min 42952.3325
+ROW alloc-map2 200000 med 111364.79832 min 109844.86652
+ROW kw-eq 100000 med 31.9837 min 31.76823
+DONE
+# end load: 5.13 5.44 5.50

@@ -1,0 +1,17 @@
+=== 11:53:29 load1 21.67 cwd /workspace/r4-walk :: git log --oneline -1
+912e5f5f955 R4: DISTRIBUTION.md, make out/ before the native build (walkthrough 1 found it)
+=== exit 0 at 11:53:29
+=== 11:53:29 load1 21.67 cwd /workspace/r4-walk :: sh -c mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
+build: /workspace/r4-walk/spike/chicory-selfhost/aot/out: vs-load 104288 B, vs-aot 44552 B, vs-interp 184424 B, vs-embed-native 264896 B, test-run, embed-ab, modc/ (Endive /home/box/r4-walk-cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar)
+=== exit 0 at 11:53:51
+=== 11:53:51 load1 19.65 cwd /workspace/r4-walk :: bin/vs dist static docs/release/hello.vs -o hello
+vs: the front's sources changed; rebuilding it with /workspace/r4-walk/src/vs/main/front.wasm
+vs: the front's compile: exit 1 (log /home/box/r4-walk-cache/vs/aot/front/build.2551296/build.log)
+vs: the front was not rebuilt
+=== exit 75 at 12:03:14
+=== 12:03:14 load1 14.10 cwd /workspace/r4-walk :: ./hello
+environment: line 1: ./hello: No such file or directory
+=== exit 127 at 12:03:14
+=== 12:03:14 load1 14.10 cwd /workspace/r4-walk :: bin/vs dist dynamic docs/release/hello.vs -o hello-repl
+vs: the front's sources changed; rebuilding it with /workspace/r4-walk/src/vs/main/front.wasm
+=== KILLED by exact pid at 12:04:19: the dynamic step's front rebuild, the same failure as the static step's (stop rule)

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.jit-wasm/w5-arr-dbl-pure?
+source src/vs/jit_wasm.vs
+span sha256:19f540ffafb9ef006f760161b6e498f887bcc7ee4dfa14b8aca1eebb161127d5 778
+module fn fn.wasm sha256:00eabfc7494c6b93ec94b1d437d02e4476fdcf2ff3d4e4b6bbe6933fcd956dc9 2967 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "less-or-equal"
+leaf fn 8 "vs.jit-wasm/w5-rung-mt"
+leaf fn 9 "vs.jit-wasm/w5-arr-dbl-pure?"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-rung-simple?
+layout value
+minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

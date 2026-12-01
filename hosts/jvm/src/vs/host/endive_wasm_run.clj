@@ -12,8 +12,7 @@
    Entries are written whole and then renamed into place. The directory must be private to the user: wasmtime trusts
    a .cwasm it deserializes (the same rule as `wasmtime run --allow-precompiled`).
    Exit: the program's exit status; 134 when it traps; 1 a host failure; 2 usage. The receipt (stderr, and --receipt)
-   carries the phase times. -Dvs.endive.parse=whole makes a miss parse with endive's whole validated parse (emit) instead of
-   emit-fast, for comparison."
+   carries the phase times."
   (:require [clojure.java.io :as io]
             [vs.host.endive-wasm :as ew]
             [vs.host.wasmtime :as w])
@@ -140,7 +139,7 @@
             t2 (System/nanoTime)
             m (deserialize engine b)]
         {:module m :cache :hit :key k :ms {:key t-key :read t-read :deserialize (ms-since t2)}})
-      (let [r (if (= "whole" (System/getProperty "vs.endive.parse")) (ew/emit in level) (ew/emit-fast in level))
+      (let [r (ew/emit in level)
             t3 (System/nanoTime)
             m (compile! engine (:bytes r))
             t-compile (ms-since t3)]
@@ -150,63 +149,6 @@
           (write-atomic! (str cw) (serialize m)))
         {:module m :cache (when cache :miss) :key k :emit (dissoc r :bytes)
          :ms (merge {:key t-key} (:ms r) {:compile t-compile})}))))
-
-(defn deserialize-file
-  "a precompiled module file (serialize's bytes, this engine's configuration) -> a wasmtime_module_t*; wasmtime maps
-   the file itself (wasmtime_module_deserialize_file), so the bytes are neither read into the JVM nor copied"
-  [engine ^String path]
-  (let [mout (w/alloc 8)
-        err (w/wasmtime_module_deserialize_file engine (w/cstr path) mout)]
-    (when-not (w/null? err) (throw (ex-info (str "wasmtime deserialize: " (emsg err nil)) {})))
-    (w/deref-ptr mout)))
-
-;; ── the input's digest, remembered by (path, size, mtime) ─────────────────────────────────────────────────────
-;; A cached run needs only the key, and the key needs the input's sha256: 1.8 MB hashed by a cold JVM is ~50 ms
-;; (SHA-256 runs interpreted until the JIT reaches it). <cache>/index/<h>.txt remembers, per input path, the size and
-;; modification time (ns) the digest was taken at; a run whose input still has both reuses the digest without
-;; reading the input. Any other run hashes and rewrites the entry.
-
-(defn- index-file ^java.io.File [cache ^String abs]
-  (io/file cache "index" (str (Integer/toHexString (.hashCode abs)) ".txt")))
-
-(defn- stat [^Path p]
-  [(Files/size p) (.to (Files/getLastModifiedTime p (into-array java.nio.file.LinkOption [])) java.util.concurrent.TimeUnit/NANOSECONDS)])
-
-(defn indexed-sha
-  "the input's sha256 from the index when its path, size and mtime match, else nil"
-  [cache ^Path p]
-  (when cache
-    (let [abs (str (.toAbsolutePath p)) f (index-file cache abs)]
-      (when (.exists f)
-        (let [[a s m h] (.split (Files/readString (.toPath f)) "\n")
-              [size mtime] (stat p)]
-          (when (and (= a abs) (= s (str size)) (= m (str mtime)) h) h))))))
-
-(defn- index! [cache ^Path p ^String sha]
-  (let [abs (str (.toAbsolutePath p)) f (index-file cache abs) [size mtime] (stat p)]
-    (.mkdirs (.getParentFile f))
-    (write-atomic! (str f) (.getBytes (str abs "\n" size "\n" mtime "\n" sha "\n") "UTF-8"))))
-
-(defn prepare-file!
-  "like prepare!, from the input's path: a hit whose digest the index remembers reads nothing of the input and maps the
-   .cwasm; the engine is a delay, forced only when a module is made"
-  [engine-d ^String in level cache]
-  (let [t0 (System/nanoTime)
-        p (Path/of in (into-array String []))
-        known (indexed-sha cache p)
-        bytes (when-not known (Files/readAllBytes p))
-        in-sha (or known (sha256-hex bytes))
-        k (key-of in-sha level)
-        cw (when cache (io/file cache (str k ".cwasm")))
-        t-key (ms-since t0)]
-    (when (and cache (not known)) (index! cache p in-sha))
-    (if (and cw (.exists ^java.io.File cw))
-      (let [t2 (System/nanoTime)
-            e @engine-d
-            t3 (System/nanoTime)
-            m (deserialize-file e (str cw))]
-        {:module m :cache :hit :key k :ms {:key t-key :index (boolean known) :engine-wait (/ (- t3 t2) 1e6) :deserialize (ms-since t3)}})
-      (assoc (prepare! @engine-d (or bytes (Files/readAllBytes p)) level cache) :index (boolean known)))))
 
 (defn default-cache
   "the cache a run uses unless told otherwise: $VS_ENDIVE_WASM_CACHE, else $XDG_CACHE_HOME/vs-endive-wasm, else
@@ -226,13 +168,10 @@
     (when (nil? in)
       (binding [*out* *err*] (println "usage: endive-wasm-run <in.wasm> [-O | -O2] [--cache <dir> | --no-cache] [--receipt <r.edn>] [-- args…]"))
       (System/exit 2))
-    (let [t0 (System/nanoTime)
-          ;; the engine (libwasmtime's load, the first downcalls: ~90 ms cold) is made on another thread while the
-          ;; key is found
-          ef (future (engine))
-          p (prepare-file! ef in level cache)
+    (let [e (engine)
+          t0 (System/nanoTime)
+          p (prepare! e (Files/readAllBytes (Path/of ^String in (into-array String []))) level cache)
           t1 (System/nanoTime)
-          e @ef
           rc (run-module! e (:module p) (into [in] (rest prog)) nil)
           rcpt (assoc (dissoc p :module) :in in :level level :exit rc
                       :ms (assoc (:ms p) :prepare (/ (- t1 t0) 1e6) :run (ms-since t1)))]
@@ -240,29 +179,3 @@
       (binding [*out* *err*] (println (pr-str rcpt)))
       (when-let [f (get o "--receipt")] (spit f (str (pr-str rcpt) "\n")))
       (System/exit rc))))
-
-(def ^:private train-module
-  "a minimal WASI command: (func (export \"_start\"))"
-  (byte-array (map unchecked-byte [0x00 0x61 0x73 0x6d 0x01 0x00 0x00 0x00
-                                   0x01 0x04 0x01 0x60 0x00 0x00
-                                   0x03 0x02 0x01 0x00
-                                   0x07 0x0a 0x01 0x06 0x5f 0x73 0x74 0x61 0x72 0x74 0x00 0x00
-                                   0x0a 0x04 0x01 0x02 0x00 0x0b])))
-
-(defn aot-train
-  "vs.host.boot's AOT training workload (run in the training JVM only): -main's path over a minimal module in a
-   private temporary directory, a miss (parse, emit, compile, serialize, index) and then a hit (index, mapped
-   deserialize, run), so the cache archives the classes and profiles a real run loads, not only the namespaces'"
-  []
-  (let [d (Files/createTempDirectory "vs-aot-train" (make-array java.nio.file.attribute.FileAttribute 0))
-        in (str (.resolve d "t.wasm")) cache (str (.resolve d "cache"))]
-    (try
-      (Files/write (.resolve d "t.wasm") ^bytes train-module ^"[Ljava.nio.file.OpenOption;" (make-array java.nio.file.OpenOption 0))
-      (let [ef (future (engine))]
-        (dotimes [_ 2]
-          (let [t0 (System/nanoTime) p (prepare-file! ef in 1 cache) t1 (System/nanoTime)
-                rc (run-module! @ef (:module p) [in] nil)]
-            (pr-str (assoc (dissoc p :module) :in in :level 1 :exit rc
-                           :ms (assoc (:ms p) :prepare (/ (- t1 t0) 1e6) :run (ms-since t1)))))))
-      (finally
-        (doseq [^java.io.File f (reverse (file-seq (.toFile d)))] (.delete f))))))

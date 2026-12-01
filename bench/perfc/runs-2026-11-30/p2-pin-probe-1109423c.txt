@@ -1,0 +1,5 @@
+== pin on probe pair 1109423c22a35407 · loadavg 5.64 6.57 5.96 · 18:33:25Z
+  FAIL    vs/p2_raw_array_test.vs  (28 passed, 1 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+rc=1
+== the failing assertion, named (the pin with (pr-str [r n]) messages, run-tests): [4999.5 15907] form (< n 50) — dset-rem, (aset a (rem i 1000) (* 0.5 i)) on an f64 array, both operands computed: took the row

@@ -1,0 +1,8 @@
+== fuse_profiles (shipped pair f7a16406d0478f27, VS_ENGINE=wasmtime bin/vs test -v fuse_profiles) 07:28:47 ET  07:28:47 up 2 days,  6:16,  0 users,  load average: 3.82, 5.04, 5.16
+  WALLED(compile rc 124: timeout 60s) vs/fuse_profiles_test.vs
+VS-TEST: files=1 pass=0 fail=0 walled=1
+
+real	1m1.931s
+user	0m1.923s
+sys	0m0.897s
+rc=1

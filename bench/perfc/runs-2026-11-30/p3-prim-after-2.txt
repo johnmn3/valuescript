@@ -1,0 +1,36 @@
+ 19:10:37 up  5:08,  0 user,  load average: 6.83, 7.06, 5.96
+AFTER: probe pair 3c6bea14930971c9 (tree 3b4b1ddd4c95), wasmtime, VS_WORKERS=1, n=100000, run 2
+ROW long-add 4999950000 med 1.3966 min 1.39446
+ROW double-add 150000.0 med 1.05071 min 1.0495
+ROW double-mul-add 499.9999999999712 med 2.43319 min 2.42955
+ROW double-cmp 99998 med 2.57021 min 2.49123
+ROW defn-call-long 5000250000 med 1.5686 min 1.56684
+ROW defn-call-double 499.9999999999712 med 2.47115 min 2.42938
+ROW closure-call 5000650000 med 1328.6305 min 1298.83362
+ROW hof-call 5000250000 med 1405.69776 min 1294.46872
+ROW protocol-mono 5000250000 med 1927.73822 min 1898.15824
+ROW protocol-bi 4999950000 med 1895.45434 min 1889.99643
+ROW multimethod-call 150000 med 23870.74938 min 22136.29678
+ROW kw-lookup 200000 med 3024.81441 min 2827.63061
+ROW map-get-int 49950000 med 4350.50695 min 3884.98688
+ROW map-assoc 1000 med 3086.25417 min 2882.18233
+ROW vec-nth 49950000 med 1024.67115 min 1005.19021
+ROW vec-conj 100000 med 1444.95007 min 1425.13761
+ROW vec-assoc 1000 med 36585.38308 min 35748.84541
+ROW record-field 500000 med 3881.0886 min 3816.93636
+ROW record-new 200000 med 29421.68996 min 27547.02931
+ROW str-concat 588890 med 1816.34182 min 1759.9386
+ROW char-scan 14300 med 1657.62616 min 1631.59135
+ROW aget-long 0 med 189.45685 min 178.13731
+ROW aset-long 99999 med 1464.76468 min 1406.5028
+ROW list-walk 49950000 med 7224.17054 min 7098.80902
+ROW vec-seq-walk 49950000 med 5180.03973 min 5141.16278
+ROW vec-reduce 49950000 med 1684.04119 min 1680.67531
+ROW lazy-map-reduce 5000250000 med 15.38033 min 14.28511
+ROW atom-swap 4999950000 med 6965.31274 min 6888.78683
+ROW alloc-vec2 200000 med 44806.40962 min 43408.42674
+ROW alloc-map2 200000 med 110713.83559 min 109512.40551
+ROW kw-eq 100000 med 84.85306 min 84.0703
+DONE
+exit=0
+ 19:37:01 up  5:35,  0 user,  load average: 3.46, 3.78, 4.90

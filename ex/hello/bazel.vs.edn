@@ -1,0 +1,11 @@
+;; ex/hello's build file (Bazel build-out §3.1): one program target. A program is never over budget at compile time;
+;; its gate is the lockfile (D2). rules_vs reads this file; the box runs the project with `vs run` (README.md).
+{:bazel/version 1
+ :module {:name "ex-hello" :version "1.0.0"}
+ :paths ["src"]
+ :sisters {:vs {:runtime :wasmtime :version "45.0.1"}}
+ :targets [{:label "//src/hello:hello.core" :sisters [:vs] :kind :program
+            :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin"
+                         "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock"
+                         "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll"
+                         "wasi:io/streams" "wasi:random/random"}}}]}

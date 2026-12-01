@@ -1,0 +1,16 @@
+$ $VS/bin/vs compile src/acme/greet.vs -o out/vs/acme.greet.wasm
+# 2026-11-30 10:45:50 ET · cwd <walk>/greet · VS=<fresh clone @ 59ca23beb4>
+2
+2
+2
+1269
+V 0 409 1585
+V 1 860 1601
+S 0 0 0 0
+E 739 15444 0 0
+Z 6170 2460178 3823 9993
+I 960 1567 1680 13371
+B 974 1513 65 35269
+L 1843029 14 5 21
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)
+# exit 0 · 8 s

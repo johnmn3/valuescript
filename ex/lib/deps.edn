@@ -1,0 +1,2 @@
+;; ex/lib — a VS library (greet.core under src/) and a program that consumes it (app/main.vs).
+{:paths ["src"]}

@@ -1,0 +1,14 @@
+# P4b: scripts/dsl-port-gate program-runtime on this branch (the dvw_* pass in), box vm, 10:54-11:06 AM ET, one thread:
+# VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 DSL_PORT_JOBS=1 /home/user/bin/probe scripts/dsl-port-gate program-runtime
+# (the port emits and assembles under bake-cut's wabt call; the emitted WAT holds all 18 dvw_* functions)
+exit 0
+dsl-emit: KERNEL_KEYSTREAM=1 (K1: driver runs with --keystream)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs plan 35s (total 35s) (10:55:21 AM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs windows (93 emitted, 3123 of 3123 defns, 0 resumed) 649s (total 684s) (11:06:10 AM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs preamble 5s (total 689s) (11:06:15 AM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs exports 4s (total 693s) (11:06:19 AM ET)
+dsl-emit: src/vs/kernel/wasm/program_runtime.vs stitch 4s (total 697s) (11:06:23 AM ET)
+DSL-PORT program-runtime EMITTED 1316217 B sha256=d99bc1e778db5ada6d93a3cb5353619c3fb09ee99394ba40d3e7cda6e8c5b663 exports=1315 declared=858 port=6733694B windows=93 defns=3123/3123 ops=0 generated=CURRENT secs=698
+DSL-PORT: 1/1 emitted
+
+[exited with code 0]

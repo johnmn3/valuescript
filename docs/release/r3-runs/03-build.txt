@@ -1,0 +1,8 @@
+$ $VS/bin/vs run $VS/toolchain/vs-lib.vs build
+# 2026-11-30 10:45:58 ET · cwd <walk>/greet · VS=<fresh clone @ 59ca23beb4>
+vs-lib: BUILT acme/greet 0.1.0 · 1 target(s) · budgets hold · drift holds
+  //src/acme:acme.greet -> jar/acme.greet.jar sha256 bd0436806350e00dac83e1fdc1a192d6af2a05954afdac062cd0ea6e21ad5a1e (1844544 bytes)
+  jar/acme.greet.jar!META-INF/vs/caps.edn:
+    {:aggregate-world #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"} :analyzers {:layer1 nil :layer2 nil} :caps {:vs #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}} :label "//src/acme:acme.greet" :namespaces {"acme.greet" {:vs {:proven #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout" "wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/poll" "wasi:io/streams" "wasi:random/random"}}}} :vs/manifest 1}
+  wrote caps.proof.edn bazel.lock.edn lib.edn
+# exit 0 · 7 s

@@ -16053,20 +16053,38 @@
          (wasm/set! b (alloc_sized sz))
          (wasm/memory-copy b x sz)
          b))
-     ;; a call arg that a param may be replaced by outright: a literal, or a local (no effect, read any number of times)
+     ;; a call arg that a param may be replaced by outright: a literal, or a local (no effect, read any number of times),
+     ;; or THE PROVEN CALLEE (U3, P3, 2026-11-30): the name of a template ($il_tname) — a defn that is never ^:dynamic /
+     ;; ^:redef (a template never is: $il_root, D9-41), so every read of the name is the same fn. Substituted, a param
+     ;; called in the body becomes a call of that name, which $il_subwalk then inlines. MEASURED before (hand shape,
+     ;; shipped pair of 842e88c8bce5, p3-callee-hand.txt): hof-call `(apply-f f1 n)` 1,306–1,417 ns and 1.686 allocations
+     ;; an op as compiled (the param let-bound to f1 and called through apply-value); its body inlined by hand 1.58–2.64 / 0
      (wasm/defn- il_pure [x]
        (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
-       (wasm/bit-or (wasm/= (wasm/i32-load x) 1313622356) (wasm/= (wasm/i32-load x) 1313623875)))
+       (wasm/when (wasm/bit-or (wasm/= (wasm/i32-load x) 1313622356) (wasm/= (wasm/i32-load x) 1313623875))
+         (wasm/return 1))
+       (il_tname x))
+     ;; is $x an IRSymRef naming a template this root may use (THE FORM ORDER)?
+     (wasm/defn- il_tname [x]
+       (wasm/let [nm 0]
+         (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load x) 1314085197) (wasm/return 0))   ;; IRSymRef
+         (wasm/set! nm (wasm/i32-load (wasm/+ x 24)))
+         (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+         (wasm/when (wasm/zero? (irnode_p (vars/vr-find-str (il_key nm)))) (wasm/return 0))
+         (wasm/when (il_late nm) (wasm/return 0))
+         1))
      ;; a copy of template subtree $x: every IRLocal of slot s is slot $base + s, or — when s is the slot of param i
      ;; (list $ps) and call arg i (list $as) is pure — a copy of that arg. $ps 0 copies with no params.
-     (wasm/defn- il_copy [x base ps as]
+     (wasm/defn- il_copy [x base ps as bnd]
        (wasm/let [tk 0 n 0 i 0 b 0 s 0 y 0 p 0]
          (wasm/when (wasm/<=u x 65535) (wasm/return x))
          ;; an INT32 box around a node or a list: the copy, boxed again (the slot keeps its class)
          (wasm/when (wasm/= (wasm/i32-load x) -791621423)
            (wasm/set! y (wasm/i32-load (wasm/+ x 16)))
            (wasm/when (wasm/bit-or (irnode_p y) (irlist_p y))
-             (wasm/return (cbox_i32 (il_copy y base ps as))))
+             (wasm/return (cbox_i32 (il_copy y base ps as bnd))))
            (wasm/return x))
          (wasm/when (irlist_p x)
            (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -16075,7 +16093,7 @@
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
                (wasm/set! p (wasm/+ 24 (wasm/shl i 2)))
-               (wasm/i32-store (wasm/+ b p) (il_copy (wasm/i32-load (wasm/+ x p)) base ps as))
+               (wasm/i32-store (wasm/+ b p) (il_copy (wasm/i32-load (wasm/+ x p)) base ps as bnd))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
            (wasm/return b))
@@ -16096,22 +16114,25 @@
                    (wasm/br d1))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l1))))
+           ;; THE INLINED CLOSURE ($il_call): with $bnd (the fn's own bound slots, $fv_walk mode 1) a slot outside it is a
+           ;; CAPTURE — the enclosing frame's own local (slots are unique per form) — and stays as it is
+           (wasm/when (wasm/bit-and (wasm/not= bnd 0) (wasm/zero? (cb_has bnd s))) (wasm/return (il_copy1 x)))
            (wasm/set! b (il_copy1 x))
            (wasm/i32-store (wasm/+ b 24) (wasm/+ base s))
            (wasm/return b))
          (wasm/set! b (il_copy1 x))
          (wasm/when (wasm/= tk 1313427028)   ;; IRInterop: target · args
-           (wasm/i32-store (wasm/+ b 28) (il_copy (wasm/i32-load (wasm/+ x 28)) base ps as))
-           (wasm/i32-store (wasm/+ b 36) (il_copy (wasm/i32-load (wasm/+ x 36)) base ps as))
+           (wasm/i32-store (wasm/+ b 28) (il_copy (wasm/i32-load (wasm/+ x 28)) base ps as bnd))
+           (wasm/i32-store (wasm/+ b 36) (il_copy (wasm/i32-load (wasm/+ x 36)) base ps as bnd))
            (wasm/return b))
          ;; THE INLINED LOOP ($il_size): an IRLoop's bindings and body (its budget an i32, kept) · an IRRecur's args (a
          ;; two-slot one, $sv_fix's [args args], keeps both slots the one copy) · an IRThrow's expr
          (wasm/when (wasm/= tk 1313624096)
-           (wasm/i32-store (wasm/+ b 24) (il_copy (wasm/i32-load (wasm/+ x 24)) base ps as))
-           (wasm/i32-store (wasm/+ b 28) (il_copy (wasm/i32-load (wasm/+ x 28)) base ps as))
+           (wasm/i32-store (wasm/+ b 24) (il_copy (wasm/i32-load (wasm/+ x 24)) base ps as bnd))
+           (wasm/i32-store (wasm/+ b 28) (il_copy (wasm/i32-load (wasm/+ x 28)) base ps as bnd))
            (wasm/return b))
          (wasm/when (wasm/bit-or (wasm/= tk 1314014531) (wasm/= tk 1314146386))
-           (wasm/i32-store (wasm/+ b 24) (il_copy (wasm/i32-load (wasm/+ x 24)) base ps as))
+           (wasm/i32-store (wasm/+ b 24) (il_copy (wasm/i32-load (wasm/+ x 24)) base ps as bnd))
            (wasm/when (wasm/>= (wasm/i32-load (wasm/+ x 16)) 2) (wasm/i32-store (wasm/+ b 28) (wasm/i32-load (wasm/+ b 24))))
            (wasm/return b))
          (wasm/when (il_inner tk)
@@ -16120,18 +16141,28 @@
              (wasm/loop l2
                (wasm/br-if d2 (wasm/>= i n))
                (wasm/set! p (wasm/+ 24 (wasm/shl i 2)))
-               (wasm/i32-store (wasm/+ b p) (il_copy (wasm/i32-load (wasm/+ x p)) base ps as))
+               (wasm/i32-store (wasm/+ b p) (il_copy (wasm/i32-load (wasm/+ x p)) base ps as bnd))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l2))))
          b))
      ;; the call at slot address $a, inlined when its callee names a template at its arity: the template body's copy
      ;; (slots moved to fresh ones), wrapped in an IRLet binding each param whose arg is not pure to that arg, in order.
-     ;; -> 1 when the slot was rewritten.
-     (wasm/defn- il_call [a]
-       (wasm/let [c 0 f 0 nm 0 t 0 as 0 ps 0 n 0 i 0 base 0 nb 0 bl 0 j 0 x 0 body 0 l 0]
+     ;; -> 1 when the slot was rewritten. $sub 1: a call $il_subwalk reached inside a copy just inserted (no further
+     ;; sub-walk from it, so a name passed to itself — `(h h)` — inlines once and stops).
+     ;; THE INLINED CLOSURE (U3, P3, 2026-11-30): a callee that is a LOCAL whose binding is a fn literal of this root
+     ;; ($il_lfn: a let-bound single fixed arity of the admitted kinds, never set!) is inlined the same way, its own
+     ;; bound slots renumbered and its captures left as they are (slots are unique per form). MEASURED before (hand shape,
+     ;; shipped pair of 842e88c8bce5, p3-callee-hand.txt): closure-call `(let [g (fn [x] (+ x k))] … (g i) …)` 1,300–1,529
+     ;; ns and 1.686 allocations an op (the arg boxed, apply-value, the answer boxed); its body inlined by hand 1.74–2.15 / 0
+     (wasm/defn- il_call [a sub]
+       (wasm/let [c 0 f 0 nm 0 t 0]
          (wasm/set! c (wasm/i32-load a))
          (wasm/set! f (wasm/i32-load (wasm/+ c 24)))
          (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
+         (wasm/when (wasm/= (wasm/i32-load f) 1313623875)   ;; the callee: a local
+           (wasm/set! t (il_lfn (wasm/i32-load (wasm/+ f 24))))
+           (wasm/when (wasm/zero? t) (wasm/return 0))
+           (wasm/return (il_splice a c t 0 (fv_walk t 1 (vec_create)) sub)))
          (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return 0))   ;; the callee: a name
          (wasm/set! nm (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
@@ -16146,13 +16177,18 @@
          (wasm/set! t (vars/vr-find-str (il_key nm)))
          (wasm/when (wasm/zero? (irnode_p t)) (wasm/return 0))
          (wasm/when (il_late nm) (wasm/return 0))   ;; a later form's template (THE FORM ORDER)
+         (il_splice a c t nm 0 sub)))
+     ;; the splice of $il_call: fn $t (a template, or a local fn literal with its bound slots $bnd) at call $c in slot $a.
+     ;; $nm the template's name (0 for a local fn: no template edge, no source breadcrumb). -> 1 when the slot was rewritten
+     (wasm/defn- il_splice [a c t nm bnd sub]
+       (wasm/let [as 0 ps 0 n 0 i 0 base 0 nb 0 bl 0 j 0 x 0 body 0 l 0 r 0]
          (wasm/set! as (wasm/i32-load (wasm/+ c 28)))
          (wasm/when (wasm/zero? (irlist_p as)) (wasm/return 0))
          (wasm/set! ps (wasm/i32-load (wasm/+ t 24)))
          (wasm/set! n (wasm/i32-load (wasm/+ ps 16)))
          (wasm/when (wasm/not= n (wasm/i32-load (wasm/+ as 16))) (wasm/return 0))
          (wasm/set! base (il_fresh (wasm/+ (maxslot t) 1)))
-         (wasm/set! body (il_copy (wasm/i32-load (wasm/+ t 28)) base ps as))
+         (wasm/set! body (il_copy (wasm/i32-load (wasm/+ t 28)) base ps as bnd))
          (wasm/block d
            (wasm/loop l0
              (wasm/br-if d (wasm/>= i n))
@@ -16160,28 +16196,159 @@
                (wasm/set! nb (wasm/+ nb 1)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l0)))
-         ;; the copy maps to the call, naming the callee (THE SOURCE-LOCATION TABLE, $srcinl)
-         (wasm/when (wasm/zero? nb) (srcinl body c nm) (il_note nm) (wasm/i32-store a body) (wasm/return 1))
-         (wasm/set! bl (ppblk 1818850164 (wasm/shl nb 1)))   ;; [local init …]
-         (wasm/set! i 0)
+         (wasm/set! r body)
+         (wasm/when nb
+           (wasm/set! bl (ppblk 1818850164 (wasm/shl nb 1)))   ;; [local init …]
+           (wasm/set! i 0)
+           (wasm/block d2
+             (wasm/loop l2
+               (wasm/br-if d2 (wasm/>= i n))
+               (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ as 24) (wasm/shl i 2))))
+               (wasm/when (wasm/zero? (il_pure x))
+                 (wasm/i32-store (wasm/+ (wasm/+ bl 24) (wasm/shl j 2))
+                   (il_copy (wasm/i32-load (wasm/+ (wasm/+ ps 24) (wasm/shl i 2))) base 0 0 0))   ;; the param's IRLocal, moved
+                 (wasm/i32-store (wasm/+ (wasm/+ bl 28) (wasm/shl j 2)) x)
+                 (wasm/set! j (wasm/+ j 2)))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l2)))
+           (wasm/set! l (ppblk 1313621332 2))   ;; IRLet [bindings body]
+           (wasm/i32-store (wasm/+ l 24) bl)
+           (wasm/i32-store (wasm/+ l 28) body)
+           (wasm/set! r l))
+         ;; the copy maps to the call, naming the callee (THE SOURCE-LOCATION TABLE, $srcinl), and the template edge
+         (wasm/when nm (srcinl r c nm) (il_note nm))
+         (wasm/i32-store a r)
+         ;; THE PROVEN CALLEE: a template's name passed as an arg is now the callee of the copy's calls of that param
+         (wasm/when (wasm/zero? sub) (il_subwalk a as))
+         1))
+     ;; the calls under slot address $a (a copy $il_splice just inserted) whose callee is a template name one of the call's
+     ;; args $as passed ($il_pure's proven callee): inlined, once ($il_call's $sub 1), outside nested fns ($il_walkslot)
+     (wasm/defn- il_subwalk {:return :none} [a as]
+       (wasm/let [x 0 tk 0 n 0 i 0]
+         (wasm/set! x (wasm/i32-load a))
+         (wasm/when (irlist_p x)
+           (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= i n))
+               (il_subwalk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) as)
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l)))
+           (wasm/return))
+         (wasm/when (wasm/zero? (irnode_p x)) (wasm/return))
+         (wasm/set! tk (wasm/i32-load x))
+         (wasm/when (wasm/= tk 1313030476)   ;; IRCall: the args, then the call
+           (il_subwalk (wasm/+ x 28) as)
+           (wasm/when (il_argname (wasm/i32-load (wasm/+ x 24)) as) (wasm/drop (il_call a 1)))
+           (wasm/return))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
          (wasm/block d2
            (wasm/loop l2
              (wasm/br-if d2 (wasm/>= i n))
-             (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ as 24) (wasm/shl i 2))))
-             (wasm/when (wasm/zero? (il_pure x))
-               (wasm/i32-store (wasm/+ (wasm/+ bl 24) (wasm/shl j 2))
-                 (il_copy (wasm/i32-load (wasm/+ (wasm/+ ps 24) (wasm/shl i 2))) base 0 0))   ;; the param's IRLocal, moved
-               (wasm/i32-store (wasm/+ (wasm/+ bl 28) (wasm/shl j 2)) x)
-               (wasm/set! j (wasm/+ j 2)))
+             (wasm/when (il_walkslot tk i) (il_subwalk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) as))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l2)))))
+     ;; is callee $f a template name that one of the args $as passed?
+     (wasm/defn- il_argname [f as]
+       (wasm/let [n 0 i 0 y 0]
+         (wasm/when (wasm/zero? (il_tname f)) (wasm/return 0))
+         (wasm/when (wasm/zero? (irlist_p as)) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load (wasm/+ as 16)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ as 24) (wasm/shl i 2))))
+             (wasm/when (il_tname y)
+               (wasm/when (str_content_eq (wasm/i32-load (wasm/+ f 24)) (wasm/i32-load (wasm/+ y 24))) (wasm/return 1)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; THE INLINED CLOSURE's map, for the root $il_root walks (01 "ilv"): [slot-box fn …] of every let binding in the root
+     ;; whose init is a fn literal $il_lfok admits; a slot some set! targets is listed with a box in place of the fn
+     (wasm/defn- il_lfkey []
+       (mklit 1986816257 0 4))
+     ;; the fn literal local slot $s is bound to, or 0 (none, a set! slot, or no map)
+     (wasm/defn- il_lfn [s]
+       (wasm/let [v 0 n 0 i 0 r 0 y 0]
+         (wasm/set! v (vars/vr-find-str (il_lfkey)))
+         (wasm/when (wasm/zero? v) (wasm/return 0))
+         (wasm/set! n (kernel/vec_count v))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= (wasm/+ i 1) n))
+             (wasm/when (wasm/= (uzp1 (vnth v i)) s)
+               (wasm/set! y (vnth v (wasm/+ i 1)))
+               (wasm/when (wasm/zero? (irnode_p y)) (wasm/return 0))   ;; a set! slot
+               (wasm/set! r y))
+             (wasm/set! i (wasm/+ i 2))
+             (wasm/br l)))
+         r))
+     ;; a fn literal THE INLINED CLOSURE takes: one fixed arity of at most 8 IRLocal params, a body $il_size admits as a
+     ;; vs. template (64 nodes, no interop, no `js/` name, no self slot)
+     (wasm/defn- il_lfok [f]
+       (wasm/let [ps 0 n 0 i 0 p 0]
+         (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load f) 1313230368) (wasm/return 0))   ;; IRFn
+         (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
+         (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return 0))   ;; multi-arity
+         (wasm/when (uzp (wasm/i32-load (wasm/+ f 40))) (wasm/return 0))   ;; variadic
+         (wasm/set! n (wasm/i32-load (wasm/+ ps 16)))
+         (wasm/when (wasm/>u n 8) (wasm/return 0))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! p (wasm/i32-load (wasm/+ (wasm/+ ps 24) (wasm/shl i 2))))
+             (wasm/when (wasm/zero? (nlocp p)) (wasm/return 0))
+             (wasm/when (wasm/< (wasm/i32-load (wasm/+ p 24)) 0) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/when (wasm/< (il_size (wasm/i32-load (wasm/+ f 28)) (mklit 1 0 1) 64 0 0) 0) (wasm/return 0))
+         1))
+     ;; the map's entries under $x, onto $acc: each IRLet binding whose init $il_lfok admits; each set! of a local poisons it
+     (wasm/defn- il_lfscan [x acc]
+       (wasm/let [tk 0 n 0 i 0 b 0 p 0 y 0]
+         (wasm/when (wasm/<=u x 65535) (wasm/return acc))
+         (wasm/when (irlist_p x)
+           (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= i n))
+               (wasm/set! acc (il_lfscan (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) acc))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l)))
+           (wasm/return acc))
+         (wasm/when (wasm/zero? (irnode_p x)) (wasm/return acc))
+         (wasm/set! tk (wasm/i32-load x))
+         (wasm/when (wasm/= tk 1313621332)   ;; IRLet: [local init …]
+           (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (irlist_p b)
+             (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+             (wasm/block d1
+               (wasm/loop l1
+                 (wasm/br-if d1 (wasm/>= (wasm/+ i 1) n))
+                 (wasm/set! p (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))))
+                 (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl i 2))))
+                 (wasm/when (nlocp p)
+                   (wasm/when (il_lfok y)
+                     (wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ p 24)))) y))))
+                 (wasm/set! i (wasm/+ i 2))
+                 (wasm/br l1))))
+           (wasm/set! i 0))
+         (wasm/when (wasm/= tk 1314079265)   ;; IRSetBang: a local target is never a fn's
+           (wasm/set! y (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (nlocp y)
+             (wasm/set! acc (vjl (vjl acc (cbox_i32 (wasm/i32-load (wasm/+ y 24)))) (cbox_i32 0)))))
+         (wasm/when (wasm/= tk 1313230368)   ;; IRFn: its body (a set! there poisons a capture too)
+           (wasm/return (il_lfscan (wasm/i32-load (wasm/+ x 28)) acc)))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+         (wasm/block d2
+           (wasm/loop l2
+             (wasm/br-if d2 (wasm/>= i n))
+             (wasm/when (il_walkslot tk i)
+               (wasm/set! acc (il_lfscan (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) acc)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l2)))
-         (wasm/set! l (ppblk 1313621332 2))   ;; IRLet [bindings body]
-         (wasm/i32-store (wasm/+ l 24) bl)
-         (wasm/i32-store (wasm/+ l 28) body)
-         (srcinl l c nm)
-         (il_note nm)
-         (wasm/i32-store a l)
-         1))
+         acc))
      ;; slot $i of node kind $tk is walked for calls (the SHAPE TABLE's refs, an IRFn's never, IRDef's meta never)
      (wasm/defn- il_walkslot [tk i]
        ;; IRTry: none of its slots. $sv_walk (after this pass, $clobox) rewrites every try into (try-runtime (fn [] body)
@@ -16235,7 +16402,7 @@
            (wasm/when (wasm/not= (wasm/i32-load (wasm/i32-load (wasm/+ x 24))) 1314085197)
              (wasm/set! k (il_walk (wasm/+ x 24) k)))
            (wasm/when (wasm/< k 64)
-             (wasm/when (il_call a)
+             (wasm/when (il_call a 0)
                (wasm/set! k (wasm/+ k 1))))
            (wasm/return k))
          (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
@@ -16264,12 +16431,17 @@
            (wasm/drop (vars/vr-set (intern_leaf key) 0)))
          (wasm/set! f (wasm/i32-load (wasm/+ d 28)))
          (wasm/when (wasm/zero? (irnode_p f)) (wasm/return))
+         ;; THE INLINED CLOSURE's map ($il_lfn) holds for this root's walk only: set from the root's own IR, cleared after
          (wasm/when (wasm/not= (wasm/i32-load f) 1313230368)   ;; not a fn: the init itself
+           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan f (vec_create))))
            (wasm/drop (il_walk (wasm/+ d 28) 0))
+           (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
            (wasm/return))
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return))   ;; multi-arity: masplit's
+         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) (il_lfscan (wasm/i32-load (wasm/+ f 28)) (vec_create))))
          (wasm/drop (il_walk (wasm/+ f 28) 0))
+         (wasm/drop (vars/vr-set (intern_leaf (il_lfkey)) 0))
          ;; D9-41: never a template of an OPTED def (^:dynamic / ^:redef, $defvarp on the def's meta, slot 2): its callers
          ;; must CALL it, so THE LINK routes the call through its Var (boot.vs, the per-var opt-out) — as Clojure never
          ;; inlines a dynamic or redef var. MEASURED before (probe build 15841a6009785ff9, PROBE rows of $lk_dres): a 1-arity
@@ -16327,8 +16499,8 @@
          (wasm/when (wasm/bit-and (wasm/not= (vars/vr-find-str key) 0) (us_is (vars/vr-find-str (il_ukey nm))))
            (wasm/return))
          (wasm/set! t (il_copy1 f))
-         (wasm/i32-store (wasm/+ t 24) (il_copy ps 0 0 0))
-         (wasm/i32-store (wasm/+ t 28) (il_copy (wasm/i32-load (wasm/+ f 28)) 0 0 0))
+         (wasm/i32-store (wasm/+ t 24) (il_copy ps 0 0 0 0))
+         (wasm/i32-store (wasm/+ t 28) (il_copy (wasm/i32-load (wasm/+ f 28)) 0 0 0 0))
          (wasm/drop (vars/vr-set (intern_leaf key) t))
          (wasm/drop (vars/vr-set (intern_leaf (il_ukey nm)) (cbox_i32 (us_now))))   ;; its unit
          ;; its form (THE FORM ORDER, $il_late)
@@ -18590,6 +18762,446 @@
         (wasm/br l5)))))
 (wasm/defn- bw_root {:return :none} [hold]
   (bw_walk (wasm/+ hold 24) (vec_create) (vec_create) (vec_create)))
+;; ══ THE IN-FRAME VIEW (wave 8 P4b, docs/wave8-perf/P4b-call-views.md) ═════════════════════════════════════════════════
+;; An aggregate literal whose producer and every consumer sit in this frame is never built. The aggregates: a vector
+;; literal, and a map literal whose keys are distinct keyword literals. Each item flows as an ordinary let-bound value
+;; in a fresh slot, typed by the emitter as any let is (a number stays the value it is: representation is P3's). Two
+;; shapes are served:
+;; - LET-BOUND: a let binding L whose init ends (through the inliner's IRLet arg wrappers) in the aggregate, and whose
+;;   every reference in the let's later inits and body is a served read. Run right after THE INLINER, so a callee's
+;;   `[x (inc x)]` copied into a destructuring caller is reached as an in-frame literal (MEASURED,
+;;   bench/perfc/runs-2026-11-30/p4b-inline-evidence.txt: v0 holds pair's body, no call).
+;; - DIRECT: a served read whose collection argument IS the literal: `(count [i i])`, `(:b {:a i :b j})`.
+;; The served reads: `(nth L i)` with i an int literal below k, `(nth L i d)`, `(count L)`, `(get L :k)`, `(get L :k d)`,
+;; `(:k L)` and `(:k L d)`, d a literal or a local. The proof is static and whole: any other reference (stored,
+;; captured by a nested fn, returned, passed to any other fn, read under a boxed slot, a non-literal index or key)
+;; keeps the aggregate exactly as before. It allocates nothing at run time, keeps no scratch, and nothing reaches the
+;; tally or the epoch.
+;; the flat [k0 v0 k1 v1 …] list of a map literal the analyzer lowered to `(vs.core/rt-kvmap-own [k0 v0 …])` (a literal
+;; holding a symbol or a call: analyzer.vs lu-literal-form, called from vs-analyze-map), else 0. MEASURED (pair
+;; d58d46948b66abf1): `(count {:a i :b i})` reached the pre-pass as that call, never as an IRMap, so the map was built
+(wasm/defn- dvw_kvl [x]
+  (wasm/let [f 0 as 0 v 0 l 0 nm 0 n 0]
+    (wasm/when (wasm/not= (wasm/i32-load x) 1313030476) (wasm/return 0))   ;; IRCall
+    (wasm/set! f (wasm/i32-load (wasm/+ x 24)))
+    (wasm/when (wasm/zero? (irnode_p f)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return 0))   ;; IRSymRef
+    (wasm/set! nm (wasm/i32-load (wasm/+ f 24)))
+    (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+    (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+    (wasm/set! n (kernel/string_length nm))
+    (wasm/when (wasm/= n 20)
+      (wasm/when (wasm/zero? (str_content_eq nm (scat (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x70616d766b2d7472") 16)
+                                                      (mklit (wasm/i64-const "0x6e776f2d") (wasm/i64-const "0x0") 4))))
+        (wasm/return 0)))
+    (wasm/when (wasm/= n 12)
+      (wasm/when (wasm/zero? (str_content_eq nm (mklit (wasm/i64-const "0x70616d766b2d7472") (wasm/i64-const "0x6e776f2d") 12)))
+        (wasm/return 0)))
+    (wasm/when (wasm/bit-and (wasm/not= n 20) (wasm/not= n 12)) (wasm/return 0))
+    (wasm/set! as (wasm/i32-load (wasm/+ x 28)))
+    (wasm/when (wasm/zero? (irlist_p as)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load (wasm/+ as 16)) 1) (wasm/return 0))
+    (wasm/set! v (wasm/i32-load (wasm/+ as 24)))
+    (wasm/when (wasm/zero? (irnode_p v)) (wasm/return 0))
+    (wasm/when (wasm/not= (wasm/i32-load v) 1314276675) (wasm/return 0))   ;; IRVector
+    (wasm/set! l (wasm/i32-load (wasm/+ v 24)))
+    (wasm/when (wasm/zero? (irlist_p l)) (wasm/return 0))
+    (wasm/set! n (wasm/i32-load (wasm/+ l 16)))
+    (wasm/when (wasm/bit-or (wasm/zero? n) (wasm/bit-and n 1)) (wasm/return 0))
+    l))
+;; the aggregate's field count
+(wasm/defn- dvw_k [x]
+  (wasm/when (wasm/= (wasm/i32-load x) 1314276675) (wasm/return (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ x 24)) 16))))
+  (wasm/when (wasm/= (wasm/i32-load x) 1313685840) (wasm/return (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ x 24)) 16))))
+  (wasm/shr-u (wasm/i32-load (wasm/+ (dvw_kvl x) 16)) 1))
+;; field $i's item: a vector's item, a map's val
+(wasm/defn- dvw_item [x i]
+  (wasm/when (wasm/= (wasm/i32-load x) 1314276675)
+    (wasm/return (wasm/i32-load (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ x 24)) 24) (wasm/shl i 2)))))
+  (wasm/when (wasm/= (wasm/i32-load x) 1313685840)
+    (wasm/return (wasm/i32-load (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ x 28)) 24) (wasm/shl i 2)))))
+  (wasm/i32-load (wasm/+ (wasm/+ (dvw_kvl x) 28) (wasm/shl i 3))))
+;; field $j's key node (a map's)
+(wasm/defn- dvw_key [x j]
+  (wasm/when (wasm/= (wasm/i32-load x) 1313685840)
+    (wasm/return (wasm/i32-load (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ x 24)) 24) (wasm/shl j 2)))))
+  (wasm/i32-load (wasm/+ (wasm/+ (dvw_kvl x) 24) (wasm/shl j 3))))
+;; the aggregate node $x is: 1 a vector literal · 2 a map literal of distinct keyword-literal keys (an IRMap, or the
+;; rt-kvmap-own call above) · 0 neither
+(wasm/defn- dvw_agg [x]
+  (wasm/let [ks 0 vs 0 n 0 i 0 j 0 a 0]
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+    (wasm/when (wasm/= (wasm/i32-load x) 1314276675)   ;; IRVector
+      (wasm/return (irlist_p (wasm/i32-load (wasm/+ x 24)))))
+    (wasm/if (wasm/= (wasm/i32-load x) 1313685840)   ;; IRMap
+      (wasm/do
+        (wasm/set! ks (wasm/i32-load (wasm/+ x 24)))
+        (wasm/set! vs (wasm/i32-load (wasm/+ x 28)))
+        (wasm/when (wasm/zero? (wasm/bit-and (irlist_p ks) (irlist_p vs))) (wasm/return 0))
+        (wasm/when (wasm/not= (wasm/i32-load (wasm/+ ks 16)) (wasm/i32-load (wasm/+ vs 16))) (wasm/return 0)))
+      (wasm/when (wasm/zero? (dvw_kvl x)) (wasm/return 0)))
+    (wasm/set! n (dvw_k x))
+    (wasm/block d
+      (wasm/loop l
+        (wasm/br-if d (wasm/>= i n))
+        (wasm/set! a (dvw_key x i))
+        (wasm/when (wasm/zero? (irnode_p a)) (wasm/return 0))
+        (wasm/when (wasm/not= (wasm/i32-load a) 1313622356) (wasm/return 0))   ;; IRLiteral …
+        (wasm/when (wasm/not= (wasm/i32-load (wasm/+ a 28)) 5) (wasm/return 0))   ;; … of kind KW
+        (wasm/set! j 0)
+        (wasm/block d2
+          (wasm/loop l2
+            (wasm/br-if d2 (wasm/>= j i))
+            (wasm/when (name_eq (wasm/i32-load (wasm/+ a 24)) (wasm/i32-load (wasm/+ (dvw_key x j) 24)))
+              (wasm/return 0))
+            (wasm/set! j (wasm/+ j 1))
+            (wasm/br l2)))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l)))
+    2))
+;; the payload of an INT32 box around a node or a list, else 0
+(wasm/defn- dvw_unbox [x]
+  (wasm/when (wasm/<=u x 65535) (wasm/return 0))
+  (wasm/when (wasm/not= (wasm/i32-load x) -791621423) (wasm/return 0))
+  (wasm/when (wasm/bit-or (irnode_p (wasm/i32-load (wasm/+ x 16))) (irlist_p (wasm/i32-load (wasm/+ x 16))))
+    (wasm/return (wasm/i32-load (wasm/+ x 16))))
+  0)
+;; slot $i of node kind $tk holds code (a node or a list of nodes): every IR shape's refs, nested fns included
+(wasm/defn- dvw_refslot [tk i]
+  (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= tk 1313622356) (wasm/= tk 1313623875))   ;; IRLiteral · IRLocal
+               (wasm/bit-or (wasm/bit-or (wasm/= tk 1314085197) (wasm/= tk 1314280006))   ;; IRSymRef · IRVarRef
+                 (wasm/bit-or (wasm/= tk 1313755936) (wasm/= tk 1313952800))))   ;; IRNs · IRQuote
+    (wasm/return 0))
+  (wasm/when (wasm/= tk 1313030484) (wasm/return (wasm/= i 1)))   ;; IRCatch: body
+  (wasm/when (wasm/= tk 1313427028) (wasm/return (wasm/bit-or (wasm/= i 1) (wasm/= i 3))))   ;; IRInterop: target · args
+  (wasm/when (wasm/bit-or (wasm/= tk 1313097030) (wasm/= tk 1313752407)) (wasm/return (wasm/= i 1)))   ;; IRDef · IRNew
+  (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= tk 1313230368) (wasm/= tk 1313493792))   ;; IRFn · IRJsStar
+               (wasm/bit-or (wasm/bit-or (wasm/= tk 1313621332) (wasm/= tk 1313624096))   ;; IRLet · IRLoop
+                 (wasm/= tk 1313621582)))   ;; IRLetfn
+    (wasm/return (wasm/<u i 2)))
+  1)
+;; a callee name: 1 core nth · 2 core count · 3 core get · 0 else
+(wasm/defn- dvw_core [nm]
+  (wasm/let [n 0]
+    (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+    (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+    (wasm/set! n (kernel/string_length nm))
+    (wasm/when (wasm/= n 3)
+      (wasm/when (str_content_eq nm (mklit (wasm/i64-const "0x68746e") (wasm/i64-const "0x0") 3)) (wasm/return 1))
+      (wasm/return (wasm/* (str_content_eq nm (mklit (wasm/i64-const "0x746567") (wasm/i64-const "0x0") 3)) 3)))
+    (wasm/when (wasm/= n 16)
+      (wasm/when (str_content_eq nm (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x68746e2f65726f63") 16))
+        (wasm/return 1))
+      (wasm/return
+        (wasm/* (str_content_eq nm (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7465672f65726f63") 16)) 3)))
+    (wasm/when (wasm/= n 5)
+      (wasm/return (wasm/shl (str_content_eq nm (mklit (wasm/i64-const "0x746e756f63") (wasm/i64-const "0x0") 5)) 1)))
+    ;; 11: vs.core/nth, vs.core/get — the core's own names, as a lowered read may carry them (MEASURED, pair
+    ;; d58d46948b66abf1: a keyword read of the known-callee map in `km` reached the module as vs.core/prog--get--2)
+    (wasm/when (wasm/= n 11)
+      (wasm/when (str_content_eq nm (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x68746e") 11)) (wasm/return 1))
+      (wasm/return (wasm/* (str_content_eq nm (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x746567") 11)) 3)))
+    ;; 18: clojure.core/count, or vs.core/char-count — the name a user namespace's `count` is routed to (analyzer.vs
+    ;; text-core-name). MEASURED (pair 95ad4592, bench/perfc/p4b_direct_shapes.clj): without it `(count [i i])` in a
+    ;; user namespace was never served
+    (wasm/when (wasm/= n 18)
+      (wasm/when (str_content_eq nm (scat (mklit (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x756f632d72616863") 16)
+                                          (mklit (wasm/i64-const "0x746e") (wasm/i64-const "0x0") 2)))
+        (wasm/return 2))
+      (wasm/return
+        (wasm/shl (str_content_eq nm (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x756f632f65726f63") 16)
+                                           (mklit (wasm/i64-const "0x746e") (wasm/i64-const "0x0") 2))) 1)))
+    0))
+;; a default arg the read may drop or answer: a literal, or a local other than slot $s
+(wasm/defn- dvw_pure [d s]
+  (wasm/when (wasm/zero? (il_pure d)) (wasm/return 0))
+  (wasm/when (wasm/= (wasm/i32-load d) 1313623875)
+    (wasm/when (wasm/= (wasm/i32-load (wasm/+ d 24)) s) (wasm/return 0)))
+  1)
+;; the default arg of read $c: a keyword invoke's second arg, else the third
+(wasm/defn- dvw_dflt [c]
+  (wasm/if (wasm/= (wasm/i32-load (wasm/i32-load (wasm/+ c 24))) 1313622356)
+    (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ c 28)) 28))
+    (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ c 28)) 32))))
+;; call node $c as a read of aggregate $agg — through the local of slot $s, or ($direct) the literal itself as its arg:
+;; -> the item index it reads, 65536 its default, 131072 the count, 196608 nil; -1 when it is no served read
+(wasm/defn- dvw_site [c s agg direct]
+  (wasm/let [f 0 as 0 n 0 a0 0 a1 0 at 0 k 0 m 0 v 0 kw 0 dp 0 ks 0 j 0]
+    (wasm/set! f (wasm/i32-load (wasm/+ c 24)))
+    (wasm/when (wasm/zero? (irnode_p f)) (wasm/return -1))
+    (wasm/set! as (wasm/i32-load (wasm/+ c 28)))
+    (wasm/when (wasm/zero? (irlist_p as)) (wasm/return -1))
+    (wasm/set! n (wasm/i32-load (wasm/+ as 16)))
+    (wasm/when (wasm/zero? n) (wasm/return -1))
+    (wasm/set! a0 (wasm/i32-load (wasm/+ as 24)))
+    (wasm/if direct
+      (wasm/when (wasm/not= a0 agg) (wasm/return -1))
+      (wasm/do
+        (wasm/when (wasm/zero? (irnode_p a0)) (wasm/return -1))
+        (wasm/when (wasm/not= (wasm/i32-load a0) 1313623875) (wasm/return -1))   ;; IRLocal
+        (wasm/when (wasm/not= (wasm/i32-load (wasm/+ a0 24)) s) (wasm/return -1))))
+    (wasm/set! at (dvw_agg agg))
+    (wasm/set! k (dvw_k agg))
+    (wasm/if (wasm/= (wasm/i32-load f) 1313622356)
+      ;; a keyword invoke (:k L) / (:k L d)
+      (wasm/do
+        (wasm/when (wasm/not= (wasm/i32-load (wasm/+ f 28)) 5) (wasm/return -1))
+        (wasm/when (wasm/bit-or (wasm/not= at 2) (wasm/>u n 2)) (wasm/return -1))
+        (wasm/set! kw (wasm/i32-load (wasm/+ f 24)))
+        (wasm/set! dp (wasm/= n 2)))
+      (wasm/do
+        (wasm/when (wasm/not= (wasm/i32-load f) 1314085197) (wasm/return -1))   ;; IRSymRef
+        (wasm/set! m (dvw_core (wasm/i32-load (wasm/+ f 24))))
+        (wasm/when (wasm/= m 2) (wasm/return (wasm/if (wasm/= n 1) 131072 -1)))
+        (wasm/when (wasm/zero? m) (wasm/return -1))
+        (wasm/when (wasm/bit-and (wasm/not= n 2) (wasm/not= n 3)) (wasm/return -1))
+        (wasm/set! a1 (wasm/i32-load (wasm/+ as 28)))
+        (wasm/when (wasm/zero? (irnode_p a1)) (wasm/return -1))
+        (wasm/when (wasm/not= (wasm/i32-load a1) 1313622356) (wasm/return -1))   ;; a literal index or key
+        (wasm/when (wasm/= m 1)   ;; nth over a vector
+          (wasm/when (wasm/not= at 1) (wasm/return -1))
+          (wasm/when (wasm/not= (wasm/i32-load (wasm/+ a1 28)) 0) (wasm/return -1))   ;; kind INT
+          (wasm/set! v (wasm/i32-load (wasm/+ a1 24)))
+          (wasm/when (wasm/< v 0) (wasm/return -1))
+          (wasm/when (wasm/= n 2) (wasm/return (wasm/if (wasm/<u v k) v -1)))   ;; 2-arg nth past the end throws: kept
+          (wasm/when (wasm/zero? (dvw_pure (wasm/i32-load (wasm/+ as 32)) s)) (wasm/return -1))
+          (wasm/return (wasm/if (wasm/<u v k) v 65536)))
+        ;; get over a map
+        (wasm/when (wasm/not= at 2) (wasm/return -1))
+        (wasm/when (wasm/not= (wasm/i32-load (wasm/+ a1 28)) 5) (wasm/return -1))   ;; kind KW
+        (wasm/set! kw (wasm/i32-load (wasm/+ a1 24)))
+        (wasm/set! dp (wasm/= n 3))))
+    (wasm/when dp
+      (wasm/when (wasm/zero? (dvw_pure (dvw_dflt c) s)) (wasm/return -1)))
+    (wasm/block d
+      (wasm/loop l
+        (wasm/br-if d (wasm/>= j k))
+        (wasm/when (name_eq kw (wasm/i32-load (wasm/+ (dvw_key agg j) 24)))
+          (wasm/return j))
+        (wasm/set! j (wasm/+ j 1))
+        (wasm/br l)))
+    (wasm/if dp 65536 196608)))
+;; the node a served read $c of code $code becomes (items in slots $base …, count $k)
+(wasm/defn- dvw_res [c code base k]
+  (wasm/when (wasm/= code 131072) (wasm/return (irlit k 0 0)))
+  (wasm/when (wasm/= code 196608) (wasm/return (irlitnull)))
+  (wasm/when (wasm/= code 65536) (wasm/return (dvw_dflt c)))
+  (dvw_local (wasm/+ base code)))
+;; any reference to local slot $s under node/list $x that is no served read of $agg -> 1 (an escape), else 0. $bx:
+;; under a boxed slot or a nested fn, where nothing is rewritten, so every reference there escapes
+(wasm/defn- dvw_esc [x s agg bx]
+  (wasm/let [tk 0 n 0 i 0 y 0]
+    (wasm/when (wasm/<=u x 65535) (wasm/return 0))
+    (wasm/when (irlist_p x)
+      (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+      (wasm/block d
+        (wasm/loop l
+          (wasm/br-if d (wasm/>= i n))
+          (wasm/when (dvw_esc (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) s agg bx) (wasm/return 1))
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br l)))
+      (wasm/return 0))
+    (wasm/set! y (dvw_unbox x))
+    (wasm/when y (wasm/return (dvw_esc y s agg 1)))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+    (wasm/set! tk (wasm/i32-load x))
+    (wasm/when (wasm/= tk 1313623875) (wasm/return (wasm/= (wasm/i32-load (wasm/+ x 24)) s)))   ;; IRLocal
+    (wasm/when (wasm/bit-and (wasm/= tk 1313030476) (wasm/zero? bx))   ;; IRCall: a served read is no escape
+      (wasm/when (wasm/>= (dvw_site x s agg 0) 0) (wasm/return 0)))
+    ;; a nested fn: a capture (its closedOver names L), so every reference inside escapes
+    (wasm/when (wasm/= tk 1313230368) (wasm/set! bx 1))
+    (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+    (wasm/block d2
+      (wasm/loop l2
+        (wasm/br-if d2 (wasm/>= i n))
+        (wasm/when (dvw_refslot tk i)
+          (wasm/when (dvw_esc (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) s agg bx) (wasm/return 1)))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l2)))
+    0))
+;; an IRLocal node of slot $s (the shape table's IRLocal: slot)
+(wasm/defn- dvw_local [s]
+  (wasm/let [b 0]
+    (wasm/set! b (mkblk 1313623875 1))
+    (wasm/i32-store (wasm/+ b 24) s)
+    b))
+;; every served read of slot $s under slot address $a rewritten to its item, default, count or nil
+(wasm/defn- dvw_rep {:return :none} [a s agg base k]
+  (wasm/let [x 0 tk 0 n 0 i 0 m 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/when (wasm/<=u x 65535) (wasm/return))
+    (wasm/when (irlist_p x)
+      (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+      (wasm/block d
+        (wasm/loop l
+          (wasm/br-if d (wasm/>= i n))
+          (dvw_rep (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) s agg base k)
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br l)))
+      (wasm/return))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return))   ;; a boxed slot holds no served read ($dvw_esc)
+    (wasm/set! tk (wasm/i32-load x))
+    (wasm/when (wasm/= tk 1313030476)
+      (wasm/set! m (dvw_site x s agg 0))
+      (wasm/when (wasm/>= m 0)
+        (wasm/i32-store a (dvw_res x m base k))
+        (wasm/return)))
+    (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+    (wasm/block d2
+      (wasm/loop l2
+        (wasm/br-if d2 (wasm/>= i n))
+        (wasm/when (dvw_refslot tk i) (dvw_rep (wasm/+ (wasm/+ x 24) (wasm/shl i 2)) s agg base k))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l2)))))
+;; the aggregate literal init $x ends in (through IRLets whose bindings are a list), else 0
+(wasm/defn- dvw_tail [x]
+  (wasm/when (wasm/zero? (irnode_p x)) (wasm/return 0))
+  (wasm/when (dvw_agg x) (wasm/return x))
+  (wasm/when (wasm/= (wasm/i32-load x) 1313621332)   ;; IRLet
+    (wasm/when (wasm/zero? (irlist_p (wasm/i32-load (wasm/+ x 24)))) (wasm/return 0))
+    (wasm/return (dvw_tail (wasm/i32-load (wasm/+ x 28)))))
+  0)
+;; the binding entries the init $x flattens to: its IRLets' bindings, then a pair per item
+(wasm/defn- dvw_flatn [x]
+  (wasm/when (wasm/not= (wasm/i32-load x) 1313621332)
+    (wasm/return (wasm/shl (dvw_k x) 1)))
+  (wasm/+ (wasm/i32-load (wasm/+ (wasm/i32-load (wasm/+ x 24)) 16)) (dvw_flatn (wasm/i32-load (wasm/+ x 28)))))
+;; the init $x's entries written into list $dst from entry $j, item i bound to slot $base + i -> the entry after the last
+(wasm/defn- dvw_flatw [x dst j base]
+  (wasm/let [b 0 n 0 i 0]
+    (wasm/if (wasm/= (wasm/i32-load x) 1313621332)
+      (wasm/do
+        (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+        (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+        (wasm/block d2
+          (wasm/loop l2
+            (wasm/br-if d2 (wasm/>= i n))
+            (wasm/i32-store (wasm/+ (wasm/+ dst 24) (wasm/shl j 2)) (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl i 2))))
+            (wasm/set! j (wasm/+ j 1))
+            (wasm/set! i (wasm/+ i 1))
+            (wasm/br l2)))
+        (wasm/set! j (dvw_flatw (wasm/i32-load (wasm/+ x 28)) dst j base)))
+      (wasm/do
+        (wasm/set! n (dvw_k x))
+        (wasm/block d
+          (wasm/loop l
+            (wasm/br-if d (wasm/>= i n))
+            (wasm/i32-store (wasm/+ (wasm/+ dst 24) (wasm/shl j 2)) (dvw_local (wasm/+ base i)))
+            (wasm/i32-store (wasm/+ (wasm/+ dst 28) (wasm/shl j 2)) (dvw_item x i))
+            (wasm/set! j (wasm/+ j 2))
+            (wasm/set! i (wasm/+ i 1))
+            (wasm/br l)))))
+    j))
+;; LET-BOUND: the IRLet $x's bindings served, each binding whose aggregate the view replaces
+(wasm/defn- dvw_let {:return :none} [x]
+  (wasm/let [b 0 n 0 j 0 l 0 v 0 k 0 s 0 m 0 esc 0 base 0 nn 0 nb 0 jj 0]
+    (wasm/set! b (wasm/i32-load (wasm/+ x 24)))
+    (wasm/when (wasm/zero? (irlist_p b)) (wasm/return))
+    (wasm/set! n (wasm/i32-load (wasm/+ b 16)))
+    (wasm/block done
+      (wasm/loop nxt
+        (wasm/br-if done (wasm/>= (wasm/+ j 1) n))
+        (wasm/set! l (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl j 2))))
+        (wasm/set! v 0)
+        (wasm/when (irnode_p l)
+          (wasm/when (wasm/= (wasm/i32-load l) 1313623875)
+            (wasm/set! v (dvw_tail (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl j 2)))))))
+        (wasm/when v
+          (wasm/set! k (dvw_k v))
+          (wasm/when (wasm/bit-or (wasm/zero? k) (wasm/>u k 16)) (wasm/set! v 0)))
+        (wasm/when v
+          (wasm/set! s (wasm/i32-load (wasm/+ l 24)))
+          (wasm/set! esc (dvw_esc (wasm/i32-load (wasm/+ x 28)) s v 0))
+          (wasm/set! m (wasm/+ j 2))
+          (wasm/block d1
+            (wasm/loop l1
+              (wasm/br-if d1 (wasm/bit-or esc (wasm/>= m n)))
+              (wasm/set! esc (dvw_esc (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl m 2))) s v 0))
+              (wasm/set! m (wasm/+ m 1))
+              (wasm/br l1)))
+          (wasm/when (wasm/zero? esc)
+            (wasm/set! base (il_fresh k))
+            (wasm/set! nn (wasm/+ (wasm/- n 2) (dvw_flatn (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl j 2))))))
+            (wasm/set! nb (ppblk 1818850164 nn))
+            (wasm/set! m 0)
+            (wasm/block d2
+              (wasm/loop l2
+                (wasm/br-if d2 (wasm/>= m j))
+                (wasm/i32-store (wasm/+ (wasm/+ nb 24) (wasm/shl m 2)) (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl m 2))))
+                (wasm/set! m (wasm/+ m 1))
+                (wasm/br l2)))
+            (wasm/set! jj (dvw_flatw (wasm/i32-load (wasm/+ (wasm/+ b 28) (wasm/shl j 2))) nb j base))
+            (wasm/set! m (wasm/+ j 2))
+            (wasm/block d3
+              (wasm/loop l3
+                (wasm/br-if d3 (wasm/>= m n))
+                (wasm/i32-store (wasm/+ (wasm/+ nb 24) (wasm/shl jj 2)) (wasm/i32-load (wasm/+ (wasm/+ b 24) (wasm/shl m 2))))
+                (dvw_rep (wasm/+ (wasm/+ nb 24) (wasm/shl jj 2)) s v base k)
+                (wasm/set! jj (wasm/+ jj 1))
+                (wasm/set! m (wasm/+ m 1))
+                (wasm/br l3)))
+            (dvw_rep (wasm/+ x 28) s v base k)
+            (wasm/i32-store (wasm/+ x 24) nb)
+            (wasm/set! b nb)
+            (wasm/set! n nn)
+            (wasm/br nxt)))   ;; the entry at j is now the init's first: looked at again
+        (wasm/set! j (wasm/+ j 2))
+        (wasm/br nxt)))))
+;; DIRECT: the call at slot address $a, a served read whose collection arg is the literal itself, becomes
+;; (let [e0 item0 … ] <the item, default, count or nil>) — every item still evaluated, in order
+(wasm/defn- dvw_direct {:return :none} [a]
+  (wasm/let [x 0 as 0 g 0 k 0 code 0 base 0 bl 0 i 0 l 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/set! as (wasm/i32-load (wasm/+ x 28)))
+    (wasm/when (wasm/zero? (irlist_p as)) (wasm/return))
+    (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ as 16))) (wasm/return))
+    (wasm/set! g (wasm/i32-load (wasm/+ as 24)))
+    (wasm/when (wasm/zero? (dvw_agg g)) (wasm/return))
+    (wasm/set! k (dvw_k g))
+    (wasm/when (wasm/bit-or (wasm/zero? k) (wasm/>u k 16)) (wasm/return))
+    (wasm/set! code (dvw_site x -1 g 1))
+    (wasm/when (wasm/< code 0) (wasm/return))
+    (wasm/set! base (il_fresh k))
+    (wasm/set! bl (ppblk 1818850164 (wasm/shl k 1)))
+    (wasm/block d
+      (wasm/loop lp
+        (wasm/br-if d (wasm/>= i k))
+        (wasm/i32-store (wasm/+ (wasm/+ bl 24) (wasm/shl i 3)) (dvw_local (wasm/+ base i)))
+        (wasm/i32-store (wasm/+ (wasm/+ bl 28) (wasm/shl i 3)) (dvw_item g i))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br lp)))
+    (wasm/set! l (ppblk 1313621332 2))   ;; IRLet [bindings body]
+    (wasm/i32-store (wasm/+ l 24) bl)
+    (wasm/i32-store (wasm/+ l 28) (dvw_res x code base k))
+    (wasm/i32-store a l)))
+;; THE IN-FRAME VIEW over the code under slot address $a: every served direct read and every IRLet, outermost first,
+;; nested fns included
+(wasm/defn- dvw_walk {:return :none} [a]
+  (wasm/let [x 0 tk 0 n 0 i 0]
+    (wasm/set! x (wasm/i32-load a))
+    (wasm/when (wasm/<=u x 65535) (wasm/return))
+    (wasm/when (irlist_p x)
+      (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+      (wasm/block d
+        (wasm/loop l
+          (wasm/br-if d (wasm/>= i n))
+          (dvw_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2)))
+          (wasm/set! i (wasm/+ i 1))
+          (wasm/br l)))
+      (wasm/return))
+    (wasm/when (wasm/zero? (irnode_p x)) (wasm/return))
+    (wasm/when (wasm/= (wasm/i32-load x) 1313030476)   ;; IRCall
+      (dvw_direct a)
+      (wasm/set! x (wasm/i32-load a)))
+    (wasm/set! tk (wasm/i32-load x))
+    (wasm/when (wasm/= tk 1313621332) (dvw_let x))
+    (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+    (wasm/block d2
+      (wasm/loop l2
+        (wasm/br-if d2 (wasm/>= i n))
+        (wasm/when (dvw_refslot tk i) (dvw_walk (wasm/+ (wasm/+ x 24) (wasm/shl i 2))))
+        (wasm/set! i (wasm/+ i 1))
+        (wasm/br l2)))))
 (wasm/defn clobox [root]
        (wasm/let [acc 0 hold 0 setacc 0 cells 0 i 0 n 0 s 0]
          (wasm/set! hold (ppblk 1818850164 1))
@@ -18601,6 +19213,8 @@
          ;; THE INLINER (above): a def root's calls to earlier small defns of its namespace become their bodies, before
          ;; any other rewrite here; the root, when small, becomes a template for the roots after it
          (il_root root)
+         ;; THE IN-FRAME VIEW (above): after THE INLINER, so a callee's returned literal is reached in the caller
+         (dvw_walk (wasm/+ hold 24))
          (uq_root hold)
          (sr_root hold)
          (bw_root hold)
@@ -29361,7 +29975,76 @@
      ;; mint freed, an array map while it holds at most 8 entries (a literal's, as $zipmap_o's lim 8), each superseded
      ;; intermediate root freed as $zipmap_o frees it; nil -> {} (the empty literal names no vector). rt-setof-own [v] ->
      ;; #{...}: $setof, then v's nodes; nil -> #{}. A literal holds no duplicate key (the analyzer refused it).
+     ;; THE ONE-SHOT LITERAL (wave 8, P1): a literal of k pairs is ONE kernel/hm_build_entries call over its k key mints —
+     ;; every node built whole and sealed once — where the chain below made k persistent assocs from {}, each
+     ;; intermediate root path-copied, sealed and retired. MEASURED before (release-2-perf @ d1d430745fdc via pair
+     ;; ae0d1731, bench/perfc/runs-2026-11-30/p1-oneshot-gate-*.txt): the intermediates are 40 % of a 2-key literal (29.1k
+     ;; ns, 27.7 allocations, against 17.6k / 13.3 for the one assoc that makes the same map), 54 % of 3 keys, 77 % of 8.
+     ;; BYTE FOR BYTE THE CHAIN'S MAP: hm_build_entries builds the hm_assoc_off chain's map node for node, its root SHA
+     ;; the chain's (hamt.vs THE ONE-PASS BUILD; wasm-threads/tests/kernel_direct_hm_build.py `canonical`); a key given
+     ;; twice keeps its last value, as the chain. The root's ORDER (+325 bit 4, +336 the count, +337 the fingerprints) is
+     ;; replayed as the chain's aord_w leaves it, and the one-shot takes only the literals where that replay is exact: k
+     ;; pairs whose k fingerprints ($kfp) are all distinct — so k distinct keys — ordered over the k when k <= 8 (aord_w
+     ;; adds a key while the map holds fewer than 8), unordered past 8 (the 9th key makes the chain a hash map). Any two
+     ;; equal fingerprints — a key written twice ({k1 1 k2 2} with k1 = k2 at run time) or two keys whose fingerprints
+     ;; collide — and any literal past 256 pairs (the pairwise check's bound) take the chain, unchanged. Still ONE seal of
+     ;; each node at construction: when a value gets its digest is not changed, and no stored byte of any value either.
      (wasm/defn rk_kvmapown {:export "prog:vs.core/rt-kvmap-own"} [kvs]
+       (wasm/let [n 0 k 0 j 0 i 0 x 0 f 0 dup 0 pairs 0 fps 0 root 0]
+         (wasm/when (nilp kvs) (wasm/return (khm0)))
+         (wasm/set! n (fcr kvs))
+         (wasm/set! k (wasm/shr-u n 1))
+         (wasm/when (wasm/bit-or (wasm/zero? k) (wasm/>u k 256)) (wasm/return (rk_kvmap_chain kvs)))
+         (wasm/set! pairs (alloc_sized (wasm/* k 8)))
+         (wasm/set! fps (alloc_sized (wasm/* k 4)))
+         ;; mint the k keys, in Clojure's evaluation order (k0 v0 k1 v1 …: the vector holds them evaluated), and their
+         ;; fingerprints; any fingerprint met twice ends the one-shot
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= j k))
+             (wasm/set! x (k7tokey (fnthr kvs (wasm/shl j 1))))
+             (wasm/when (wasm/< x 0) (oom_map))
+             (wasm/i32-store (wasm/+ pairs (wasm/shl j 3)) x)
+             (wasm/i32-store (wasm/+ pairs (wasm/shl j 3)) (fnthr kvs (wasm/+ (wasm/shl j 1) 1)) :offset 4)
+             (wasm/set! f (kfp x))
+             (wasm/set! i 0)
+             (wasm/block d2
+               (wasm/loop l2
+                 (wasm/br-if d2 (wasm/>= i j))
+                 (wasm/when (wasm/= (wasm/i32-load (wasm/+ fps (wasm/shl i 2))) f) (wasm/set! dup 1))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l2)))
+             (wasm/i32-store (wasm/+ fps (wasm/shl j 2)) f)
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br-if d dup)
+             (wasm/br l)))
+         (wasm/when (wasm/zero? dup)
+           (wasm/set! root (pg_hm_build pairs k))
+           (wasm/when (wasm/< root 0) (oom_map))   ;; the slab's sentinel is no map (pscr_promote_core's K3 rule)
+           (wasm/when (wasm/<=u k 8)
+             (aord_on root k)
+             (wasm/set! i 0)
+             (wasm/block d3
+               (wasm/loop l3
+                 (wasm/br-if d3 (wasm/>= i k))
+                 (aord_put root i (wasm/i32-load (wasm/+ fps (wasm/shl i 2))))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l3)))))
+         ;; the mints are dead either way (the build copied their spans; the chain mints its own): j of them were made
+         (wasm/set! i 0)
+         (wasm/block d4
+           (wasm/loop l4
+             (wasm/br-if d4 (wasm/>= i j))
+             (wasm/drop (kernel/free_block_off (wasm/i32-load (wasm/+ pairs (wasm/shl i 3)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l4)))
+         (free_sized pairs (wasm/* k 8))
+         (free_sized fps (wasm/* k 4))
+         (wasm/when dup (wasm/return (rk_kvmap_chain kvs)))
+         (wasm/drop (kernel/retire_drop_nodes kvs))
+         root))
+     ;; the literal as the chain builds it: k persistent assocs from {} (the one-shot's fallback, and its reference)
+     (wasm/defn- rk_kvmap_chain [kvs]
        (wasm/let [n 0 x 0 m 0 i 0 n0 0]
          (wasm/set! m (khm0))
          (wasm/when (nilp kvs) (wasm/return m))
@@ -30411,6 +31094,19 @@
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_assoc_off a0 a1 a2))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     ;; THE ONE-SHOT LITERAL's build (rk_kvmapown), guarded as pg_hm_assoc_off guards one assoc: a fault a tier serves
+     ;; retries the whole build
+     (wasm/defn- pg_hm_build [a0 a1]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/hm_build_entries a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
              (wasm/set! tk (pm_serve_g p tk g))
              (wasm/br again)))
