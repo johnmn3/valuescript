@@ -34,7 +34,7 @@ n="$d/../spike/chicory-selfhost/aot/out/vs"
 # runs the engine's build with VS_ENGINE_CC=cc-wasm-boot; out/vs then runs this call. Its log: <aot>/out/boot.log. A
 # failure keeps out/boot.failed (remove it to retry) and the leg runs, as before. VS_BOOT=0 or VS_ENGINE=wasmtime skip it.
 if [ "${VS_ENGINE:-}" != wasmtime ] && [ "${VS_BOOT:-1}" != 0 ] && [ ! -x "$n" ] && [ ! -e "${n%/vs}/boot.failed" ]; then
-  o="${n%/vs}"; mkdir -p "$o" 2>/dev/null
+  mkdir -p "${n%/vs}" 2> /dev/null; o="$(cd "${n%/vs}" && pwd)"
   while ! mkdir "$o/.boot" 2>/dev/null; do { read -r q < "$o/.boot/pid" && kill -0 "$q"; } 2>/dev/null || { rm -rf "$o/.boot"; continue; }
     [ -n "${bw:-}" ] || { bw=1; echo "vs: waiting for this clone's first engine build (log: $o/boot.log)" >&2; }; sleep 2; done
   echo $$ > "$o/.boot/pid"
