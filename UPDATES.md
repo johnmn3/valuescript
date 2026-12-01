@@ -1995,3 +1995,33 @@ Next: the C9 slice in THE SESSION on the shipped dev image — each slice reads 
   site's own loop; rows at 1 and 4 threads, three processes.
 Blocked: nothing.
 QUESTION (open since 12:33): auto_par_scan_test's 1,000-element split pins — may they move with a measured rule?
+
+## Perf-C — 2026-12-01 01:40 AM ET
+Lane: perf — where the time goes on the shipped pair, measured; then the vector door's compile cost (the unit that lands a x48).
+Gate: door compile <= 1.2x the no-door compile on bench/perfc/p2b_bar_rows.vs (today 1.50x), then its proof and landing.
+Moved (measurement; shipped pair fa6ad04c38609363, tree main 9315f85707f6, 4 cores, load 0.5-1.5, one thread, 5 timed
+  runs a row, median; `VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 1 <file>`, one process each —
+  three-process receipts follow with the unit they feed):
+  ONE ALLOCATION COSTS 660-1,070 ns. Loop bodies that make and drop a fixed number of blocks:
+    nothing 0.9 ns · a boxed long 661 ns (1 block) · (atom nil) 1,388 (2) · (str "a" i) 1,363 (2) · (vector i) 2,135 (2)
+    · [i i] 2,695 (2) · (cons i nil) 5,287 (6 blocks) · (list i) 6,301 (8 blocks).
+  Over a 1,000-long vector, ns an element / blocks an element:
+    (nth v i) loop 185 / 0 · (reduce + 0 v) 1,308 / 1.65 · (reduce + 0 (map inc v)) 1,222 / 1.64 ·
+    seq + first/next loop 3,691 / 2.55 · doseq + swap! 9,211 / 3.83.
+  So every row is its block count times ~700 ns; the split table's 4-thread losses sit on top of the same per-element cost.
+  Where a block's 661 ns goes (90 gdb samples of the boxed-long loop under wasmtime's perf map, frames named through
+  kernel.wasm's exports and tally.vs's definition order): the allocation itself ~17% (runtime.box-i32); the loop carry
+  r.cy -> tally_keep_set ~37% (tally_hold of the new block, tally_drop of the old -> enqueue); the body's scope close
+  r.sc -> tally_scope_close -> tally_scope_toss ~45%, most of it tl_flush_run/tl_flush_round freeing the parked block;
+  tl_desc alone 11% self. Batched flush is already the default (boot.vs, W2b). wasmtime's inliner (VS_INLINING=1):
+  boxed long 661 -> 526, (vector i) 2,135 -> 1,859, reduce unchanged — not the lever.
+  The native route's first run is the interpreter tier (reduce 28,000-36,000 ns an element until promotion; warm 1,605).
+Evidence: scratch c9s/where.vs, alloc.vs and their logs; prof/box.samples (this box). I will commit the two bench files
+  with three-process receipts under bench/perfc with the door unit.
+Next: (1) the door's staged-site loop in its cheaper shape, compile-gated on the shipped compiler as hand shapes (no build),
+  then ONE build of perfc/p2b-vector-door and its proof, compile time first. (2) A proposal, not started: the per-block
+  tally cost (hold + drop + flush ~80% of 661 ns) is the lever with the widest reach, and it is the memory model.
+Blocked: nothing.
+QUESTION for John: the tally's per-block cost — do you want perf-C to take a unit there (a fresh, never-stored block
+  dropped by its only holder: fewer steps on that one path, the model's rules unchanged), or does that belong to the
+  memory model's owner? My recommendation: yes, as the unit after the door, design posted before any edit.
