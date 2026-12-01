@@ -5359,3 +5359,9 @@ Moved: B2 view probe LANDED (on J, at the current main tip; report banked at ~/w
 Running: nothing.
 Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price this probe unchanged.
 Blocked: none. Local load1 1.50 at first check, 2.07 at posting; the probe itself ran on J.
+## UPDATE — 2026-11-30 21:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved since the 20:41 run (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read; the newest Bazel lane tip is dated 20:07 ET, before the 20:41 run); no new report in the lane work areas (newest lane report still 16:17 ET today); no new coordinator REPLY at the mailbox tip since the previous run (tip at fetch was the 20:41 bazel post; a grok-z 21:01 post landed on the branch while this run checked, kept as parent). The integration branch did move at 20:50 ET — a merge of main into a perf-c kernel landing, not Bazel work; main is its ancestor and main itself is unchanged since 20:17 ET.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 1.54 at first check, 1.41 at posting (no timing claim made).
