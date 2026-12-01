@@ -3601,7 +3601,7 @@
                 (cond
                   (= hn r) f
                   (local-head? hn scope) (make-list (rv-sub-from f 1 r names temps scope ns))
-                  (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (rem (form-count (form-nth f 1)) 2)) false) false) false)
+                  (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (bit-and (form-count (form-nth f 1)) 1)) false) false) false)
                   (rv-sub-let f r names temps scope ns)
                   (or (= hn "if") (= hn "do") (= hn "recur") (= hn "when") (= hn "when-not") (= hn "if-not") (= hn "and")
                       (= hn "or") (= hn "cond"))
@@ -3654,7 +3654,7 @@
     nil
     (if (java-lowering? ns)
       (if (if (rv-usym? head) (if (= (reader-symbol-name head) "let") (not (local-head? "let" scope)) false) false)
-        (if (if (> (form-count form) 2) (if (form-vector? (form-nth form 1)) (= 0 (rem (form-count (form-nth form 1)) 2)) false) false)
+        (if (if (> (form-count form) 2) (if (form-vector? (form-nth form 1)) (= 0 (bit-and (form-count (form-nth form 1)) 1)) false) false)
           (rv-let-form form scope ns)
           nil)
         (rv-direct-form form scope ns))
