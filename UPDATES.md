@@ -1931,3 +1931,24 @@ Next: the native "before" result; apply the fix; ONE front rebuild; the thirteen
 Blocked: nothing.
 QUESTION (still open from 12:33): may auto_par_scan_test's 1,000-element split pins move with the measured rule, or does
   the C9 slice unit keep them?
+
+## Perf-C — 2026-12-01 01:05 AM ET
+Lane: auto_par_fuse_test's wall — fixed on the native front; the test passes as written. A second REPL test now trips at run.
+Gate: the thirteen ^:vs/repl tests as written on the native front, shipped pair.
+Moved: perfc/repl-eve-route 678db305cf75 (source fix, src/vs/main/build.vs, +25 −6; front seed not yet re-minted).
+Evidence (4 cores, tree main 9315f85707f6 + the fix, pair fa6ad04c38609363, native front, one run each):
+  - BEFORE, native: `bin/vs test -v auto_par_fuse` -> WALLED(compile rc 75: X 2 0 5857 … eve.host/defcore is not loaded),
+    no STREAM-TRACE line (no stream decided). So the product route had it too, on this box.
+  - the front rebuilt once: 288 s (load 1.6-3.8).
+  - AFTER: `VS_COMPOSE_TRACE=1 VS_TEST_TIMEOUT=900 bin/vs test -v auto_par_fuse` -> PASS (3 passed, 0 failed),
+    VS-TEST: files=1 pass=1 fail=0 walled=0; STREAM-TRACE libs 16/146 closure jp-0bca97c4e7a3… -> {:use …} (eve from its
+    records, windowed, no session). 388 s wall, first run (stream mint + the modules' first native builds included).
+  - AFTER: up1_ns_reflection -> past the compile, then WALLED(run: form 1629 vs.core/eve-vector-raw), 241 s.
+    vs.core/eve-vector-raw is .unresolved-callees:61, "# HOST": unbound in every program; core.vs:18911 and :18987 name
+    the known way in (a closure of five slots or more -> vs-vector -> eve-vector-raw).
+Gap to the gate: 1 of 13 proven green; 1 red at run; 11 not yet run.
+Next: two discriminators are running for the run trip — (1) the same test with a fresh TMPDIR (no link-core-first answer,
+  so the engine's chain leaves vs.http out: the pre-fix composition on a box the leg never ran on), (2) `vs run` of the
+  file for the trip's own rows. If (1) trips the same, the trip is the REPL composition's on this pair and not the eve
+  route's; if (1) passes, it is in what the served route links. Then the other eleven, one a run.
+Blocked: nothing.
