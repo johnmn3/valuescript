@@ -46,6 +46,10 @@ if [ "${VS_ENGINE:-}" != wasmtime ] && [ -x "$n" ]; then exec "$n" "$@"; fi
 # else (an option, -- args, VS_WORKERS, VS_INLINING, a form the tool will not keep) is the leg's. The commit is read from
 # .git without a fork; a worktree or a packed ref (git gc, an auto-gc on pull) reads it with one `git rev-parse` instead
 # — MEASURED 2026-12-01 12:45 AM ET, a clone after `git pack-refs --all`: 6.2 s and 5.9 s a call on the leg before this.
+# THE MISS VALIDATES ONCE (2026-12-01 3:17 AM ET, lane-m/fast-e): the leg's compile runs with VS_COMPILE_VALIDATE=0 here, since
+# the `wasmtime compile` below validates the same module with the same features; a module it refuses keeps no entry and
+# the leg's own -e (which validates and names the function) runs. MEASURED: the leg's opt-0 validation compile cost
+# 0.35-0.5 s of every new expression.
 case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; esac
   if [ $# = 2 ] && [ "${VS_RUN_CACHE:-1}${VS_COMPILE_CACHE:-1}${VS_MESH_RUN_CACHE:-1}" = 111 ] && [ -z "${VS_INLINING:-}${VS_WORKERS:-}" ] \
      && { { read -r h 2>/dev/null < "$r/.git/HEAD" && { [ "${h#ref: }" = "$h" ] || read -r h 2>/dev/null < "$r/.git/${h#ref: }"; } && [ ${#h} = 40 ]; } \
@@ -59,7 +63,59 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
       x() { VSROOT="$r" "$w" run -C cache=y "${f[@]}" -S inherit-env=y --dir /::/ "$1/eval-entry.wasm" "$1" "$t" "$3"; }
       x "$r/toolchain" "$@"; [ $? = 75 ] && { if [ -f "$e" ]; then x "$c/tool" "$@"; else (exit 75); fi; [ $? = 75 ] && rm -f "$c/tool/eval-entry.sources" \
         && bash "$r/scripts/vs-wasm-leg" --cli compile "$r/toolchain/eval-entry.vs" -o "$e" > /dev/null 2> "$t/tool.err" && x "$c/tool" "$@"; }
-      [ -f "$t/e.cwasm" ] || { [ -f "$t/e.vs" ] && bash "$r/scripts/vs-wasm-leg" --cli compile "$t/e.vs" -o "$t/e.wasm" > /dev/null 2> "$t/compile.err" \
+      # THE PRINTER WINDOW (John 3:33 AM ET 2026-12-01: a new expression compiles only its own forms; lane-m/fast-e): the
+      # printer is `(def vs-e-render <scripts/eval-render.vs>)`, form 0 of its own window, compiled ONCE for this commit
+      # and switches (<cache>/printer/<commit>/<FNV of the tree and switches>: p.rec + m<k>.wasm); e.vs with its spliced
+      # printer replaced by that name is compiled as forms 1.. alone (`compile pair w1:…`, the argv the leg's own
+      # compose_argv prints, used only when it composes nothing: no prelude, no `test`), its records renumbered back by
+      # toolchain/eval-window.vs (form k+1 -> k: `(throw "boom")` reads `RUN-TRIP form 0` as on the slow path), linked
+      # after the printer's run over the template the leg's modules_need picks, and compiled by wasmtime. ANY miss — a
+      # form naming vs-e-render or reflecting on its namespace, a compose, an X row, a U row, an unresolved callee, an
+      # absent template, a failed step — returns 1 and the leg compiles e.vs whole, as before. VS_E_WINDOW=0 turns it off.
+      ewin() {
+        local R s a P W L av=() fd=() l i n tm mods need ck tool A="$r/src/vs/kernel/wasm/valuescript.wasm" ke="" xe=2166136261
+        [ "${VS_E_WINDOW:-1}" = 1 ] && [ -z "${VALUESCRIPT_PATH:-}${VALUESCRIPT_CORE_PATH:-}${VS_EVE_STREAM_USE:-}" ] && [ -f "$t/e.vs" ] || return 1
+        R="$(< "$r/scripts/eval-render.vs")"; s="$(< "$t/e.vs")"; a="${s/"$R"/vs-e-render}"
+        [ -n "$R" ] && [ "$a" != "$s" ] && [[ "$a" != *"$R"* ]] && [[ "$s" != *vs-e-render* ]] || return 1
+        case "$a" in *ns-publics*|*ns-interns*|*ns-map*|*resolve*|*all-ns*|*ns-unmap*|*find-var*|*'*ns*'*|*intern*) return 1 ;; esac
+        for n in ${!VS_@} ${!VALUESCRIPT_@} ${!XDG_@} HOME TMPDIR WASMTIME_BIN LIB_CHAIN_SKIP; do ke="$ke$n=${!n}"$'\n'; done; ke="$r"$'\n'"$ke"
+        for ((i = 0; i < ${#ke}; i++)); do printf -v n '%d' "'${ke:i:1}"; xe=$(( ((xe ^ n) * 16777619) & 4294967295 )); done
+        P="$c/printer/$h/$xe"; W="$t/w"; L="$t/l"; mkdir -p "$W" "$L" || return 1
+        printf '(def vs-e-render\n%s\n)\n' "$R" > "$W/e.vs" && printf '%s\n' "$a" >> "$W/e.vs" || return 1
+        while IFS= read -r l; do av+=("$l"); done < <(VS_SOURCE_DIR="$t" bash "$r/scripts/vs-wasm-leg" --print-argv compile "$W/e.vs" 2>/dev/null)
+        n=${#av[@]}; [ $n -gt 6 ] && [ "${av[n-4]}" = compile ] && [ "${av[n-3]}" = link ] && [ "${av[n-1]}" = e.vs ] && [ "${av[n-5]}" -ef "$A" ] && A="${av[n-5]}" || return 1
+        for l in "${av[@]}"; do [ "$l" = test ] && return 1; done
+        for ((i = 0; i < n - 5; i++)); do case "${av[i]}" in *::/vs1-src|*::/vs1-cwd) fd+=(--dir "${av[i]}") ;; esac; done
+        av=("${av[@]:0:n-4}")   # wasmtime run … <builder>
+        if [ ! -s "$P/p.rec" ]; then   # the printer's window, minted once for this commit and these switches
+          rm -rf "$P.$$"; mkdir -p "$P.$$" && printf '(def vs-e-render\n%s\n)\n' "$R" > "$P.$$/e.vs" || return 1
+          for ((i = 0; i < ${#av[@]}; i++)); do [ "${av[i]}" = "$(dirname "$W/e.vs")::/" ] && av[i]="$P.$$::/"; done
+          ( cd "$P.$$" && "${av[@]}" compile pair w0:1 e.vs > out.txt 2>&1 ) && [ -s "$P.$$/p.rec" ] && ! grep -q '^X ' "$P.$$/out.txt" || { rm -rf "$P.$$"; return 1; }
+          for ((i = 0; i < ${#av[@]}; i++)); do [ "${av[i]}" = "$P.$$::/" ] && av[i]="$W::/"; done
+          ck="$( { sha256sum < "$A"; sha256sum < "${A%/*}/valuescript-core.modules"; } | sha256sum | cut -c1-24)" || ck=""
+          l="${A%/*}/valuescript-core.manifest.json"; [ "${VS_LINK_CORE:-1}" != 0 ] && [ -f "$l" ] && [ -n "$ck" ] \
+            && [ "$(sed -n 's/.*"builderSha256": *"\([0-9a-f]\{64\}\)".*/\1/p' "$l" | head -1)" = "$(sha256sum < "$A" | cut -d' ' -f1)" ] \
+            && printf '%s\n' "${VS_CORE_MODULES_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/core-modules}/$ck" > "$P.$$/core-modules" || { rm -rf "$P.$$"; return 1; }
+          tool="$(bash "$r/scripts/vs-wasm-leg" --tool eval-window 2> "$P.$$/tool.err")" && [ -f "$tool" ] && printf '%s\n' "$tool" > "$P.$$/tool" || { rm -rf "$P.$$"; return 1; }
+          mkdir -p "${P%/*}" && mv -T "$P.$$" "$P" 2>/dev/null || rm -rf "$P.$$"
+          [ -s "$P/p.rec" ] || return 1
+        fi
+        read -r tool < "$P/tool" && read -r ck < "$P/core-modules" && [ -f "$tool" ] || return 1
+        ( cd "$W" && "${av[@]}" compile pair "w1:1000000" e.vs > out.txt 2>&1 ) && [ -s "$W/p.rec" ] && ! grep -q '^X ' "$W/out.txt" || return 1
+        cp -al "$P" "$L/r0" 2>/dev/null || { rm -rf "$L/r0"; cp -a "$P" "$L/r0"; } || return 1
+        mkdir -p "$L/r1" && mv "$W/p.rec" "$L/r1/" && for l in "$W"/m*.wasm; do [ -e "$l" ] && { mv "$l" "$L/r1/" || return 1; }; done
+        "$w" run "${f[@]}" --dir /::/ "$tool" rebase "$L/e.rec" "$L/r0/p.rec" 1 "$L/r1/p.rec" > /dev/null 2> "$L/rebase.err" || return 1
+        IFS=$'\t' read -r mods need < <(if command -v basenc > /dev/null 2>&1; then basenc --base16 -w0 "$L/e.rec"; else od -An -v -tx1 "$L/e.rec" | tr -d ' \n'; fi \
+          | awk -f "$r/scripts/core-modules.awk" "${A%/*}/valuescript-core.modules" -)
+        if [ -z "$mods" ]; then tm="${A%/*}/valuescript-core.wasm"; else tm="$ck/valuescript-core+$mods.wasm"; fi
+        [ -f "$tm" ] || return 1
+        ( cd "$L" && "$w" run "${f[@]}" --dir "$L::/" --dir "${tm%/*}::/vs1" "${fd[@]}" "$tm" pairlink "${tm##*/}" program e.rec > link.out 2> link.err ) \
+          && [ -s "$L/e.wasm" ] && ! grep -q -e '^U ' -e '^unresolved callee ' -e '^X ' "$L/link.err" || return 1
+        "$w" compile "${f[@]}" "$L/e.wasm" -o "$t/e.cwasm" && mv "$L/e.wasm" "$t/e.wasm" && printf 'window %s\n' "$P" > "$t/window" || { rm -f "$t/e.cwasm"; return 1; }
+        rm -rf "$W" "$L"
+      }
+      ewin || rm -rf "$t/w" "$t/l"
+      [ -f "$t/e.cwasm" ] || { [ -f "$t/e.vs" ] && VS_COMPILE_VALIDATE=0 bash "$r/scripts/vs-wasm-leg" --cli compile "$t/e.vs" -o "$t/e.wasm" > /dev/null 2> "$t/compile.err" \
         && ! grep -q -e '^unresolved callee ' -e '^IMAGE-REFUSED ' "$t/compile.err" && "$w" compile "${f[@]}" "$t/e.wasm" -o "$t/e.cwasm"; }
       [ -f "$t/e.cwasm" ] && mv "$t" "$s" 2>/dev/null; rm -rf "$t"
     fi

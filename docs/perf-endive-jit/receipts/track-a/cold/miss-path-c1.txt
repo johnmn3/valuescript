@@ -1,0 +1,35 @@
+cache-miss fib -O run (--no-cache: parse + emit + compile every run), wall and phases; B = db23085538 via clojure -M:endive-wasm-run (emit-fast, tiered JIT); J = new tree via java @.work/host/endive-wasm-run.args (emit-fast, C1 only); C = new tree via clojure -M:endive-wasm-run; n=9 alternating B J C; 2026-11-30 13:30 EST
+load before: 17.52 17.90 36.85
+B run1 wall=5276 out=196418 load=18.84 :ms {:key 2, :parse 889, :emit 1051, :compile 1632, :prepare 3884, :run 350}
+J run1 wall=4093 out=196418 load=18.84 :ms {:key 41, :parse 530, :emit 844, :compile 1221, :prepare 2895, :run 166}
+C run1 wall=4380 out=196418 load=19.33 :ms {:key 54, :parse 526, :emit 612, :compile 1710, :prepare 3167, :run 288}
+B run2 wall=5245 out=196418 load=20.19 :ms {:key 2, :parse 1055, :emit 1065, :compile 1317, :prepare 3820, :run 204}
+J run2 wall=4123 out=196418 load=20.97 :ms {:key 34, :parse 464, :emit 928, :compile 1348, :prepare 3032, :run 171}
+C run2 wall=4191 out=196418 load=22.34 :ms {:key 32, :parse 619, :emit 867, :compile 1388, :prepare 3161, :run 167}
+B run3 wall=5179 out=196418 load=23.19 :ms {:key 8, :parse 946, :emit 1048, :compile 1505, :prepare 3882, :run 251}
+J run3 wall=3666 out=196418 load=23.26 :ms {:key 37, :parse 474, :emit 877, :compile 1124, :prepare 2755, :run 221}
+C run3 wall=3676 out=196418 load=23.96 :ms {:key 30, :parse 447, :emit 851, :compile 1170, :prepare 2674, :run 173}
+B run4 wall=3659 out=196418 load=23.96 :ms {:key 6, :parse 666, :emit 648, :compile 964, :prepare 2516, :run 219}
+J run4 wall=3277 out=196418 load=23.80 :ms {:key 33, :parse 355, :emit 670, :compile 1219, :prepare 2464, :run 146}
+C run4 wall=3987 out=196418 load=25.10 :ms {:key 31, :parse 445, :emit 707, :compile 1457, :prepare 2890, :run 250}
+B run5 wall=4893 out=196418 load=26.21 :ms {:key 7, :parse 865, :emit 1149, :compile 1336, :prepare 3688, :run 223}
+J run5 wall=4000 out=196418 load=26.52 :ms {:key 36, :parse 434, :emit 916, :compile 1374, :prepare 3000, :run 264}
+C run5 wall=3643 out=196418 load=26.52 :ms {:key 30, :parse 446, :emit 817, :compile 1160, :prepare 2702, :run 187}
+B run6 wall=4635 out=196418 load=26.95 :ms {:key 3, :parse 731, :emit 729, :compile 1749, :prepare 3430, :run 291}
+J run6 wall=4284 out=196418 load=27.68 :ms {:key 34, :parse 480, :emit 766, :compile 1577, :prepare 3087, :run 183}
+C run6 wall=3273 out=196418 load=28.03 :ms {:key 28, :parse 370, :emit 732, :compile 1058, :prepare 2411, :run 173}
+B run7 wall=4825 out=196418 load=28.50 :ms {:key 2, :parse 849, :emit 914, :compile 1547, :prepare 3581, :run 332}
+J run7 wall=3772 out=196418 load=28.50 :ms {:key 31, :parse 428, :emit 650, :compile 1415, :prepare 2722, :run 256}
+C run7 wall=3810 out=196418 load=28.38 :ms {:key 30, :parse 475, :emit 787, :compile 1276, :prepare 2799, :run 207}
+B run8 wall=4955 out=196418 load=28.19 :ms {:key 5, :parse 959, :emit 1211, :compile 1169, :prepare 3652, :run 280}
+J run8 wall=3920 out=196418 load=28.42 :ms {:key 26, :parse 433, :emit 1059, :compile 1228, :prepare 2966, :run 178}
+C run8 wall=4870 out=196418 load=28.22 :ms {:key 34, :parse 448, :emit 1004, :compile 2199, :prepare 3928, :run 253}
+B run9 wall=4908 out=196418 load=28.29 :ms {:key 2, :parse 861, :emit 847, :compile 1481, :prepare 3475, :run 303}
+J run9 wall=3108 out=196418 load=27.94 :ms {:key 41, :parse 476, :emit 519, :compile 939, :prepare 2257, :run 95}
+C run9 wall=2256 out=196418 load=27.94 :ms {:key 26, :parse 239, :emit 402, :compile 922, :prepare 1718, :run 113}
+load after: 27.94 21.80 36.14
+medians (ms)  parse  emit  compile  wall
+B            865  1048  1481   4908
+J            464   844  1228   3920
+C            447   787  1276   3810
+all 27 runs printed 196418
