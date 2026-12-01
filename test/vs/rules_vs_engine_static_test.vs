@@ -41,7 +41,7 @@
 (deftest every-build-c-output-is-a-cc-binary
   (let [outs (build-c-outputs)
         bins (binaries)]
-    (is (= ["vs-load" "vs-aot" "vs-term" "vs" "vs-interp" "vs-embed-native" "vs-boot" "test-run" "embed-ab" "builder-ab"]
+    (is (= ["vs-load" "vs-aot" "cc-wasm" "cc-wasm-boot" "vs-term" "vs" "vs-interp" "vs-embed-native" "vs-boot" "test-run" "embed-ab" "builder-ab"]
            outs))
     (doseq [o outs]
       (testing o (is (contains? bins o))))
