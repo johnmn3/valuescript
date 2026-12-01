@@ -1,0 +1,7 @@
+EXAMPLE ex/app-repl — 4 step(s) from ex/app-repl/README.md
+  PASS  README:22  $ export PATH=$PWD/bin:$PATH
+  PASS  README:23  $ cd ex/app-repl  (cwd /home/box/dsl/r6/ex/app-repl)
+  PASS  README:24  $ vs dist dynamic src/app/main.vs -o hello-repl  (13 s, exit 0)
+  PASS  README:25  $ ./hello-repl  (0 s, exit 0)
+EXAMPLE ex/app-repl: 4/4 -> PASS
+CHECK-EXAMPLES: 1/1 -> PASS

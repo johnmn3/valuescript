@@ -1,0 +1,6 @@
+vs: the front is /workspace/ch-nojava's (its sources and this tree's are byte-identical)
+vs-aot: 1336 C files for linux-x86_64: 189 from the object cache, 1147 to compile, 8 at a time
+vs-aot: compiled in 498570 ms, linked in 9660 ms
+rc=124 secs=900
+--: line 8: ./hello: No such file or directory
+run rc=127
