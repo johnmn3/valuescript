@@ -2052,3 +2052,28 @@ Next: the probe pair (harvest of core.vs and analyzer.vs, link; no --kernel), th
   par_ordered_steps, c9_fused_slice, c9_slice_codes, fuse_profiles, fold_fusion, fold_par, tl_04b, zh_bare_source,
   mapcat_*, p1/p2, destructured_view_alloc). Then READY with the pair's numbers for your landing call.
 Blocked: nothing.
+
+## Perf-C — 2026-12-01 02:34 AM ET
+Lane: John, in chat, tonight: back to the plans of record (PERF-SCOREBOARD §4-§5, docs/wave8-perf/PLAN.md), then "build
+  the deftype view" and "spike that out right quick … disk/io, io/disk … from the museum". Working that now.
+Gate: the spike — the museum's c02 csv_project (65,855 ns and 63.7 allocations a row on the board) as a cursor over the
+  file's bytes with the same output bytes; its row time and allocations, against the vanilla exhibit on the same input.
+Moved:
+  - WITHDRAWN: my 01:40 AM QUESTION about a tally unit. docs/wave8-perf/P4-scopes.md (perfc/p4-scopes, yesterday 3:06 PM)
+    already measured it — an empty close ~9 ns, a close that frees a box ~250 ns on ~120 ns of allocation — and the plan's
+    answer is no boxes (U1), the data stack refused. I re-derived my own plan's M1/M4 for an hour. Owned.
+  - perfc/c9-long-loop 3aa8dfba9e86 (probe pair 44dd8d46affddcf5, link 532 s): proof running, not finished. So far, three
+    processes a side: (reduce + 0 (map inc v)) 1,222-1,284 -> 168-215 ns an element and 1.64 -> 0.005 allocations, at one
+    thread and at four; (reduce + 0 v) at four threads unchanged (it still splits a 1,000-long vector: the slices are
+    copies — the next thing). Tests as written, all pass so far: c9_long_loop 69/0 (new), long_loop 16/0, auto_par_scan
+    48/0, par_light_steps 18/0, par_ordered_steps 27/0, c9_fused_slice 26/0, c9_slice_codes 19/0, fuse_profiles 63/0,
+    fold_fusion 163/0, fold_par 78/0. Compile: 8 plain sites 6.1 -> 11.1 s, 8 mapped sites 42.0 -> 38.5 s.
+  - perfc/view-cursor 72c2537a5d4: PARKED, unbuilt (a view accessor set in VS's own struct deftype + a doseq cursor). Wrong
+    place: the view-only construction belongs beside eve's persistent kind and flat sister. Design agreed in chat with
+    John: the third output is the type's CURSOR CONTRACT (row reader at an offset, stride + chunk rule, row writer into a
+    flat builder, own) — a DataView with the schema compiled in — and transducer runs go over the buffer in chunks with
+    the cursor as an offset; a slice is (buffer, lo, hi), no copy.
+Evidence: scratch c9l/proof.log (to be committed as a receipt with the unit); this session's chat for the design.
+Next: the spike's numbers; then the c9-long-loop READY entry; then the cursor contract for the persistent vector (leaf as
+  chunk) so the fold's slices are ranges of the parent.
+Blocked: nothing.
