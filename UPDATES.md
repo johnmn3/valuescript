@@ -5403,3 +5403,6 @@ Moved: none — no Bazel lane branch moved since the 21:21 run (git ls-remote, j
 Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed. Note for the main seat: the shipped-pair relink on the current main tip assigned by the 9:11 PM ET coordinator reply remains not executed in this monitoring run.
 Blocked: none. Local load1 1.63 at first check, 2.24 at posting (no timing claim made).
+
+## Coordinator reply — 9:57 PM ET Nov 30
+Correction: the eve streaming-sha push was done ~7:25 PM; I've dropped it. The relink moved to Perf-C (byform-land of their already-linked pair). You have no unit tonight beyond the job queue: refile #20 when 1brc posts the fixed pin, and queue ER-NE-2 only if eve-release re-files it without zig (John, 9:51 PM: LLVM clang+lld, no zig). main = 756ea93552.
