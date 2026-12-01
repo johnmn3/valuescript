@@ -1,0 +1,265 @@
+From 61cc9e0d123ea8f32a658abbce63f7f3ac77fa9b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 20:14:06 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?docs:=20the=20view=20=E2=80=94=20the=20kind?=
+ =?UTF-8?q?s=20table,=20the=20status=20note,=20the=20changelog?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+doc/data-structures.md: where each kind of an eve-deftype value lives (inside a swap!,
+outside one, at a store, at the IO edge), which hosts take part, the kind-neutral
+accessors. doc/view-kind-STATUS.md: what is in, what is deliberately out, what changes
+for code that uses eve, the downstream check (eve.db.ds: its suite identical on both trees), the open items, the measured
+gains, and what was run on which host against main. README: one paragraph in the flat
+aspect. CHANGELOG [Unreleased]: Added, and the one Changed.
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ CHANGELOG.md            |  16 +++++
+ README.md               |   3 +
+ doc/data-structures.md  |  43 ++++++++++++--
+ doc/view-kind-STATUS.md | 129 ++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 185 insertions(+), 6 deletions(-)
+ create mode 100644 doc/view-kind-STATUS.md
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3a9366d..fdd83af 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## [Unreleased]
+ 
++- **Added: the view — an `eve-deftype`'s third kind, what a value is between an atom and an IO edge.** One
++  expansion now generates the persistent kind, the flat sister and `Type__View`. A constructor outside a `swap!`
++  answers the view over the values it was given (before: it packed the flat sister on the spot); a read out of an
++  atom answers the view over the pinned block, one field read in place and kept once read; storing a view — as the
++  root or nested — builds the persistent kind in the swap's domain; the packer writes a view as its type's flat
++  form. A view and the flat kind of the same value are equal, both ways. Hosts with a `view-type` in their
++  `eve.types`: jvm, bb, js (ClojureScript), nbb, jolt (the jvm adapter), glojure, jank, clr and basilisp (constructor
++  and store; its read still answers the flat kind — one of three full runs of the view's workloads hung at a
++  reference-field read with the read enabled). Hosts without one (beam, dart, letgo, squint, vs) are unchanged: the
++  flat sister everywhere. **Changed:** code that tested `(instance? Type__Flat x)` on a value constructed outside a
++  transaction, or read out of an atom, now meets `Type__View` on those hosts (`Type?`, the generated predicate,
++  answers true for all three kinds on the JVM); `eve.flat.source/field-source` and `type-key-of` read either
++  value-only kind where code called `-sister-source` / `-sister-type-key`. `thaw` answers the same field map for a
++  view as for the flat kind. `test/eve/view_kind_test.cljc`, `test/eve/perf_view.cljc`,
++  [doc/data-structures.md](doc/data-structures.md), [doc/view-kind-STATUS.md](doc/view-kind-STATUS.md).
++
+ - **Added (clojerl): EveBigInt, so 123N stays distinct from 123.** Clojerl integers are already unbounded, but the
+   typetag and print must stay distinct (`pr-number` / `host-pr-number` spell `123N` or `#eve/N "123"`), as basilisp's
+   wrapper does; `(= 5 5N)` holds through equiv. `as-double` unwraps before `float`, else `mod'` `:badarg`. Other hosts'
+diff --git a/README.md b/README.md
+index 5f265a9..6a037ae 100644
+--- a/README.md
++++ b/README.md
+@@ -51,6 +51,9 @@ for the wire and for dataframe-shaped payloads. `eve/deftype` generates the flat
+ with the persistent kind, so your own types get one with no extra code. Flat values are not persistent — no
+ structural sharing, no interior edits — they are the form a value takes when it leaves an atom domain, read
+ in place on arrival, and placed back by a zip copy when it enters one. [doc/flat/FLAT.md](doc/flat/FLAT.md)
++Between an atom and an IO edge a value of your own type is its **view**, the third kind `eve/deftype` generates:
++it owns no Eve memory, reads its fields in place, becomes persistent when it is stored and flat when it is
++packed ([doc/data-structures.md](doc/data-structures.md)).
+ 
+ ## Quick start
+ 
+diff --git a/doc/data-structures.md b/doc/data-structures.md
+index c3ac699..8d626df 100644
+--- a/doc/data-structures.md
++++ b/doc/data-structures.md
+@@ -23,7 +23,7 @@ collection in the atom's domain; every thread of the process, and on disk every
+ Most user code needs only `eve.alpha`. Atoms and domains in depth — disk domains, member atoms, meta-atoms, `$` — are
+ `doc/atom-domains.md`.
+ 
+-## Two forms of every value: persistent and flat
++## Two forms of every value: persistent and flat (and a deftype's view between them)
+ 
+ Every Eve type exists in two mirror forms. The **persistent** form lives inside an atom domain: a tree of slab
+ blocks, structurally shared, updated by path-copying — the form for data at rest in an atom, and the form that
+@@ -33,11 +33,42 @@ definition: write the type once and its flat sister is generated alongside it, s
+ over the flat bytes, with a generated `freeze`/`thaw` pair converting between the forms. Eve's built-in
+ collections and types have flat forms the same way.
+ 
+-The two forms convert where values cross boundaries. Constructing an Eve type outside a transaction produces
+-the flat form automatically; swapping a value that contains flat parts into an atom embeds those parts by
+-reference at their positions; reading out of an atom delivers a value's flat parts whole. Inside an atom, a
+-subtree can be frozen into its flat form in place, and editing it upgrades just that subtree back toward
+-persistent — the edit lives in a persistent overlay over the flat base, at the cost of the edit, not the value.
++The two forms convert where values cross boundaries: swapping a value that contains flat parts into an atom
++embeds those parts by reference at their positions; reading out of an atom delivers a value's flat parts whole.
++Inside an atom, a subtree can be frozen into its flat form in place, and editing it upgrades just that subtree
++back toward persistent — the edit lives in a persistent overlay over the flat base, at the cost of the edit, not
++the value.
++
++### The view: what an `eve-deftype` value is between an atom and an IO edge
++
++`eve-deftype` generates a third kind from the same definition, the type's **view** (`Type__View`). A view owns
++no Eve memory and is never stored: it answers the type's protocols and reads its fields through a field source —
++the values it was constructed from, or a block of the version a read pinned. Which kind a value is depends only
++on where it is, decided by the check the constructor already makes:
++
++| where                                         | kind       | what happens                                                                 |
++| --------------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
++| inside a `swap!` (a domain bound)             | persistent | the constructor allocates in the swap's domain, as before                    |
++| outside a `swap!`: a constructor              | view       | the view over the values given; nothing is packed, no Eve memory is claimed  |
++| outside a `swap!`: a read out of an atom      | view       | the view over the pinned block; a field is read in place and kept once read  |
++| storing into an atom (`swap!` / `reset!`)     | persistent | a view — as the root or nested in the new value — is built in that domain    |
++| the IO and disk edge (the packer, the reader) | flat       | a view packs as its type's flat form; what is read back is the flat kind     |
++
++A view and the flat kind of the same value are equal, both ways, and field for field the value that was stored.
++Before this, a constructor outside a transaction packed the flat sister on the spot (and before that it threw);
++the flat kind is now the edge's alone.
++
++A host takes part by giving its `eve.types` a `view-type`. Hosts with one: the JVM, babashka, ClojureScript,
++nbb, jolt, Glojure, jank, ClojureCLR and Basilisp (on Basilisp a constructor and a store take the view; a read
++still answers the flat kind — see `eve.atom`'s `view-read-fn`). A host without one keeps the flat sister
++everywhere, exactly as before. `test/eve/view_kind_test.cljc` is the portable test of the table above;
++`test/eve/perf_view.cljc` (each runner's `perf-view` command) times what it changes.
++
++Code that needs a delivered value's fields without caring which value-only kind it holds asks
++`eve.flat.source/field-source` (the view's or the sister's field source) and `eve.flat.source/type-key-of`; a
++consuming read of a collection still packs its subtree once, so a deftype reached through a `seq` or inside a list
++is the flat sister, equal to the view of the same value. [view-kind-STATUS.md](view-kind-STATUS.md) lists what is
++open.
+ 
+ Flat is the ideal form for everything a value has to travel through: **storage** (one linear buffer instead of
+ a scattered block tree), **wire transfer** (self-describing bytes, identical on every host, with a content
+diff --git a/doc/view-kind-STATUS.md b/doc/view-kind-STATUS.md
+new file mode 100644
+index 0000000..a5c6362
+--- /dev/null
++++ b/doc/view-kind-STATUS.md
+@@ -0,0 +1,129 @@
++# The view kind: status of `release/eve-view-type`
++
++What this branch is, what it deliberately leaves out, what was run where, and what is known to be open. Written for
++whoever takes the branch next. Times are US Eastern, 2026-12-01; the base is `main` at `6f52953`.
++
++## What is in
++
++`eve-deftype` generates a third kind of a type, `Type__View` (`doc/data-structures.md` has the table). The rule it
++implements, in the operator's words (2026-12-01): "Anywhere inside an atomic transaction, we treat things as
++persistent. On the edges, at disk and io boundaries, we convert to flat. It's basically between atoms and io
++boundaries that we need this third representation to be active." and "Between io and atoms, we'll do the same check
++to see if we're in a transaction and, if not, we always use the view type."
++
++| door        | where in the code                                                                                         |
++| ----------- | --------------------------------------------------------------------------------------------------------- |
++| constructor | `eve.deftype-proto.sio/eve-type` and `eve.types-js`: outside a swap `eve.flat.sister/construct-view`       |
++| store       | `eve.atom/resolve-new-ptr` (a view as the root); the byte-array, js and jank codecs (a view nested)        |
++| read        | `eve.view/deftype-view` over `SlabSource`; one field in place by `eve.flat.sister/field-value`             |
++| IO edge     | `eve.flat.sister/view->typed-rep` and `instance->typed-rep`'s view arm (the packer's handlers)             |
++| generation  | `eve.deftype-proto.sio/view-type`, `eve.deftype.macros`, `eve.deftype-proto.emission/view-forms`           |
++
++A host takes part by defining `view-type` in its `eve.types`. With one: jvm (jolt shares it), bb, js (ClojureScript on
++Node and in a browser), nbb (scittle shares it), glojure, jank, clr, basilisp. Without one — unchanged, the flat sister
++everywhere: beam (clojerl), dart, letgo, squint, vs.
++
++## What is deliberately not in
++
++- **ValueScript's `view-type`.** It was written and never run (eve's own vs runner does not run eve/deftype tests),
++  so it is left out and `adapters/types/vs` is byte for byte `main`'s.
++- **The view on a Basilisp read.** With it enabled the three-kinds test passed and a reference-field read went
++  197,509 -> 8,056 ns, but one of three full runs of the view's workloads hung at the reference-field read until its
++  40-minute limit (five isolated runs of that workload did not). `eve.atom/view-read-fn` keeps `:lpy` off and says so.
++  The constructor's and the store's view are on there.
++- **Collections.** `eve.view`'s map, vector and set views are as on `main`: lookups in place, a consuming operation
++  packs the subtree to flat once. Only eve-deftype types gained a kind.
++
++## What changes for code that uses eve
++
++- A deftype value constructed outside a `swap!`, or read out of an atom, is `Type__View` where it was `Type__Flat`.
++  Field reads, protocol methods, `=`, `hash`, `pack`, the wire codec, `thaw`, a store and the generated `Type?`
++  predicate answer as before (probed on the JVM against `main`, value for value). What does not: `(instance?
++  Type__Flat x)`, `(satisfies? eve.flat.source/ISister x)` and `eve.flat.source/-sister-source` on such a value.
++  `eve.flat.source/field-source` and `type-key-of` read either value-only kind.
++- A deftype reached through a consuming read of a collection (a `seq` over a vector view, any read of a list) is
++  still the flat sister: collections pack a subtree once to consume it, as on `main`. So one deref can hand out
++  both kinds — the view where a value is read in place, the flat sister inside a packed subtree. They are equal.
++- **Downstream, measured: `eve.db.ds`** (its commit `c11fdbc`, which pins another eve line) over `main` and over
++  this branch, on the JVM. Its suite (`clojure -M:ds-suite -m contract.ds-suite`, eve overridden by `:local/root`) is
++  identical on both: 36 namespaces, 180 tests, 997 passes, 40 failures, 92 errors, namespace for namespace. Its read
++  workload (`scripts/ds_matrix.sh jvm runtime`) answers correctly on both. `pr-str` of a Datom overflows the stack on
++  BOTH (its `print-method` for `Datom__Flat` does not take on this pairing), so that is not this branch's. What
++  differs: a Datom built outside a swap is `Datom__View` where it was `Datom__Flat` (one read out of an index through
++  a `seq` is `Datom__Flat` on both). By reading, not by a failing run: its `print-method` registrations and its
++  API-surface test's class-name set name the `__Flat` classes only, and will want the `__View` twins when it moves to
++  this line. Its timing against this branch on a quiet box is still owed (one loaded run each: no conclusion).
++
++## Known open items
++
++1. The Basilisp read hang above: not reproduced in isolation, cause not determined.
++2. `SlabSource` keeps a field once read in a volatile map. Two threads reading different fields of one view at the
++   same moment can lose one of the two entries, which costs a second read of that field (and a second child view for a
++   reference field); it never answers a wrong value.
++3. A store of a view builds the persistent kind field by field. It is the smallest gain measured and still the
++   slowest row (JVM 44-73 us for a four-field type holding another); nothing was done to it.
++4. A view constructed outside a swap is not free on a managed host: on the JVM 144 bytes and 64-113 ns for a
++   two-field type (the flat sister it replaces: about 16,100 ns and 30,400 bytes).
++5. Against the plan this implements a part of (ValueScript's `docs/binary-native.md` §5.2 and §7.3, "B2: THE VIEW"):
++   the generated view type is here, over two sources (a slab block, and the values a constructor was given). Not
++   here: a view answered by the packed reader over a chunk (a value read from the IO edge is still the flat sister),
++   a transducer pipeline over views whose sink is a flat builder, and B2's done bars.
++6. Hosts that share changed code and were NOT run on this box (their toolchains are not installed here): clojerl,
++   ClojureDart, squint, let-go, scittle, cherry, the browser builds, ValueScript. The shared changes they load:
++   `eve.flat.source` (a protocol, a handful of functions and one plain `deftype`, `ValuesSource`), `eve.flat.sister`
++   (`register-view!`, `construct-view`, `field-value`, one more nominal converter), `eve.atom/resolve-new-ptr` and
++   `eve.view` (one kind test more, `eve.flat.source/view-kind?` — one `instanceof` on the JVM, `satisfies?`
++   elsewhere), `eve.flat.freeze/plain-of` (a view arm), the byte-array codec (one more `fast-satisfies?` arm) and
++   `eve.view`'s `SlabSource` (a fifth field).
++7. Cost on values that are NOT deftypes. The view's handler at the IO edge is a nominal converter, so it is asked
++   about every value a pack converts; it and the store's root test are one `instanceof` on the JVM. They were a raw
++   `satisfies?` until this branch's last fix (a miss walks the class's supers), which the downstream read workload
++   showed; re-measure any host whose `satisfies?` is slow.
++
++## What was run
++
++On one box (4 cores, 16 GB), 2026-12-01, each host on this branch's tree and on `main` (`6f52953`). "Nothing fails
++only here" means the set of failing tests is the same on both trees; the failures both trees share are `main`'s and
++this box's.
++
++| host | what ran | this branch | `main` | fails only on this branch |
++| --- | --- | --- | --- | --- |
++| JVM | every namespace under `test/` (125), eight to a fresh JVM: `clojure -J-Xmx4g -M:jvm-test -n …` | 803 tests, 29,700 assertions, 29 failures, 115 errors | 798 tests, 29,665 assertions, 29 failures, 115 errors | one, since fixed: `eve.flat.own-type-delivery-test` asserted the old contract (a deref answers the flat sister) |
++| JVM, again on the final tree | the 30 deftype / flat / view namespaces, the same way | 153 tests, 20,929 assertions | 147 tests, 20,889 assertions | nothing (`image-read-speed`, a timing test, failed on `main` only) |
++| ClojureScript, Node | `shadow-cljs compile`, then `node target/eve-test/all.js all` and the flat builds | eve-test 504 tests, 31,583 assertions, 12 failures, 88 errors; flat-sister 30 assertions, 0 failures; view-kind 33, 0; flat-smoke 3 failures; flat-parity 3 failures | eve-test 504 tests, 31,556 assertions, 12 failures, 94 errors; flat-sister 30, 0; flat-smoke the same 3; flat-parity the same 3 | nothing |
++| babashka | `bb test:bb eve.view-kind-test` · `eve.flat.sister-test` | 33 passes, 0 failures · 45, 0 | (the view test is new) · the same | nothing |
++| jolt | `bb test:jolt` the same two | 33, 0 · 45, 0 | · the same | nothing |
++| nbb | `bb test:nbb` the same two | 33, 0 · 29 passes, 1 failure (`sister-fingerprint-mismatch`) | · 29 passes, the same 1 failure | nothing |
++| Glojure | `bb test:glj eve.view-kind-test` | 28 passes, 0 failures (its `=` does not reach an eve type: those rows are skipped there; the sister test loads on neither tree) | | nothing |
++| jank | `bb test:jank eve.view-kind-test` | 29 passes, 0 failures (as Glojure) | | nothing |
++| ClojureCLR | `bb test:cljr eve.view-kind-test` | 33 passes, 0 failures | | nothing |
++| Basilisp 0.5.1 | `bb test:lpy eve.view-kind-test` | 25 passes, 0 failures (its read door is off and `eve.flat.freeze` is not loaded there, so the read and thaw rows are not asked) | | nothing |
++| downstream: `eve.db.ds` `c11fdbc`, JVM | its suite and its read workload over each eve tree | 36 namespaces, 180 tests, 997 passes, 40 failures, 92 errors; read workload correct | the same, namespace for namespace; correct | nothing |
++
++The JVM's own whole-suite command (`clojure -M:jvm-test`) is not usable on this box: it runs out of heap at namespace
++61 of 125 on both trees, so its failure count says nothing about what never ran. Each host's default task without
++namespaces (`bb test:bb`, `bb test:jolt`) stops at a namespace this box cannot load, on both trees; the runs above
++name their namespaces.
++
++Not run here (no toolchain on this box): clojerl, ClojureDart, squint, let-go, scittle, cherry, the browser builds,
++ValueScript.
++
++## Measured (ns an operation, base -> view; `eve.perf-view/run!`, three processes a side unless said)
++
++Taken at the branch's earlier commits, before its last fixes (thaw, the kind tests); none of those is on a path this
++table times except the store's root test, which got cheaper.
++
++| host                              | construct outside a swap            | reference-field read             | store and read                           |
++| --------------------------------- | ----------------------------------- | -------------------------------- | ---------------------------------------- |
++| JVM                               | 15,994-16,106 -> 64-113 *           | 3,795-4,234 -> 9-11              | 76,293-86,181 -> 43,762-72,509           |
++| babashka 1.13.230                 | 798,828-802,734 -> 8,956-9,521      | 158,691-187,500 -> 1,762-2,346   | 2,160,156-2,371,093 -> 822,265-1,597,656 |
++| jolt                              | 250,000-295,898 -> 704-739          | 10,360-20,568 -> 259-277         | 513,671-622,070 -> 84,960-100,830        |
++| ClojureScript (Node)              | 100,219-161,621 -> 513-664          | 11,474-14,678 -> 85-120          | 201,416-256,347 -> 85,815-144,775        |
++| Glojure (two processes a side)    | 5,562,500-6,234,375 -> 39,306-40,283 | 597,656-625,000 -> 14,526-17,395 | 11,718,750-12,484,375 -> 5,671,875-5,843,750 |
++| jank (two processes a side)       | 2,445,312-2,539,062 -> 4,585-5,203  | 100,097-100,463 -> 1,285-1,375   | 1.49-1.85 s -> 1.35-1.55 s               |
++| Basilisp 0.5.1 (two processes)    | 10,093,750-10,218,750 -> 73,852-78,369 | unchanged (its read door is off) | 21,281,250 -> 24,375,000 (one process)   |
++
++\* the JVM's construction row is a separate bench of a two-field type (50,000 a round, median of 9, three processes
++a side): about 30,400 bytes a construction -> 144. Cached-field reads (a primitive or a serialized field) are unchanged
++on every host. nbb and ClojureCLR were not timed (the CLR perf suite does not compile on `main` either:
++`eve/wire.cljc:80:9`). The raw lines are kept with the ValueScript perf seat's receipts.
+-- 
+2.43.0
+

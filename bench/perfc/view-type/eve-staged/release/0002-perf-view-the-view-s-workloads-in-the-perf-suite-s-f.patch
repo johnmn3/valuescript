@@ -1,7 +1,7 @@
-From e9712353fd6cae6bde3df7a0985d02fdf0439666 Mon Sep 17 00:00:00 2001
+From ed52512a73d04832ae0c3d99291739e694bb6f6a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Tue, 1 Dec 2026 19:33:49 +0000
-Subject: [PATCH 2/4] perf-view: the view's workloads in the perf suite's form,
+Date: Tue, 1 Dec 2026 20:14:06 +0000
+Subject: [PATCH 2/3] perf-view: the view's workloads in the perf suite's form,
  one command a runner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
