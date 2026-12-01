@@ -255,3 +255,15 @@ run 46629813872 (workflow_dispatch fresh=true, 97966cc07bb): FAIL, t1 2040316 ms
             Next (diagnostic, no engine change): vs.exe prints when the mesh is entered (VS_MESH_TIME, win32 only), and
             the gate lists what is still running after the first run (vs*/gcc/cc1/ld, Defender) with the CPU load,
             before the second run and after the third.
+run 46637288539 (583d2ea6d9c, push, cache restored; main 9e7a61e81d6 merged): PASS, t1 5124 ms, t2 32, third 31; five
+            more 30 29 37 30 29; spawn floor 7. Mesh entered 6.9-7.2 ms from vs.exe's creation, output printed 18.7-19.2.
+THE FRESH-CLONE RECEIPT: run 46637302242 (workflow_dispatch fresh=true, 583d2ea6d9c, empty cache): PASS, t1 1430967 ms
+            (the front's C and the program's object built; the priming's module phase 174.6 s), first output 6, t2 37 ms,
+            third 32; five more 31 30 30 29 45; spawn floor 9. Second run: entry held 8.5 ms, mesh entered 9.2, packed
+            restore clear 0.30 ms (17 written pages zeroed) and read 5.45 ms (2 threads), main_end +12.8, output printed
+            22.7 from vs.exe's creation; in-process, memo 1. Nothing left running after the first run (no vs*/gcc/cc1/ld
+            listed; CPU 47% over the 1 s before the second run). Selftest ok (15569 pages, the file unchanged). Traps
+            p 134 (Linux 134), g 134, a 134, q 1, s 3. Run 46629813872's fresh t2 69 (97966cc07bb, the same engine) did not
+            recur: its extra time was outside the mesh's phases with nothing of the first run's left behind — the
+            runner's load, not a missing artifact. The warm run reuses the program's compiled native object (memo) and
+            the post-boot memory snapshot; main runs every time, no answer is replayed.
