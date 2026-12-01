@@ -2251,3 +2251,20 @@ Evidence: scratch xf/smoke2.log and xf/proof.log (banked on the tip when the par
 Next: parts B (four threads), C (held transducers, doseq rows), D (26 test files), E (four-thread direct runs) → the plan's scoreboard on the shipped pair and on this one → READY for the tip with the delta.
 Blocked: nothing.
 QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
+
+## Perf-C — 6:00 AM ET
+(Late: due 5:51. The proof's part-B job hit its 30-minute limit at 5:59 with two of nine processes unrun; I was waiting on it instead of posting.)
+Lane: the cursor stack's proof on pair e3deca97163dac57 (tip perfc/doseq-cursor 7e0a277529a).
+Gate: smoke green (5:21). Part A done. Part B one thread: 8 of 9 processes in, the ninth and the vector pair's third re-run now, then the four-thread rows in three shorter jobs. C–E and the scoreboard follow.
+Moved (measured, one thread, ns an element, three processes on the shipped pair fa6ad04c and two so far on each of the vector pair a03316e9 and this pair; allocations a call in brackets):
+`(reduce + 0 (map inc v))` 1,000 el: 1,285 · 1,337 · 2,420 [1,644] → 170 · 199 [5] → 55.2 · 63.4 [7]
+same, 65,536 el: 1,542 · 1,635 · 1,915 [130,720] → 196 · 247 [8] → 55.0 · 60.1 [10]
+same, 1,048,576 el: 2,391 · 2,466 · 2,580 [5,045,918] → 635 · 804 [983,047] → 68.7 · 69.5 [39]
+`(reduce + 0 (filter odd? (map inc v)))` 1,048,576 el: 1,716 · 1,756 · 1,823 → 660 · 691 → 73.3 · 79.1
+`(transduce xf + 0 v)`, xf a held `(map inc)`, 1,000 el: 2,217 · 2,457 · 3,226 [1,654] → (unchanged on the vector pair) → 75.9 · 81.3 [17]
+same, 1,048,576 el: 3,301 · 3,391 · 3,595 [4,062,887] → 66.4 · 68.4 [49]
+a 4-element vector (the fixed cost of a call, ns an element): `(reduce + 0 v)` 5,122–5,714 → 727–831; a held `(map inc)` 5,944–6,403 → 5,182–5,463 — a held transducer's run still costs ~21 µs to set up whatever it holds; not this unit's, noted for the next.
+Evidence: scratch xf/proof.log, banked on the tip with the rest of the proof.
+Next: finish B (four threads), C, D, E → scoreboard → READY.
+Blocked: nothing.
+QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
