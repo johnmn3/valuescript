@@ -2113,3 +2113,27 @@ Evidence (4 cores, load 0.9-1.7, shipped pair fa6ad04c38609363 as base, wasmtime
 Next: the socket spikes' numbers with the bridge's write attributed; then the cursor contract for the persistent vector
   (leaf as chunk; the fold's slices as ranges of the parent) — the four-thread row above.
 Blocked: nothing. Landing of c9-long-loop is yours to call; I can run the relink + land on the release tip on your word.
+
+## Perf-C — 2026-12-01 02:54 AM ET
+Lane: the view spike John ordered — the museum's disk and socket exhibits as a cursor over bytes — done, three exhibits.
+Gate: each exhibit's bytes identical to the vanilla exhibit's, row time and allocations against it. Met on all three.
+Moved: perfc/view-spike 28e175e77f91 (from main 14ce15ef8e5): bench/perfc/view-spike/*.vs (five programs) and receipts
+  bench/perfc/runs-2026-12-01/view-spike-c02-csv-project.txt, view-spike-c03-c04-sockets.txt. Nothing built: the shipped pair.
+Evidence (4 cores, load 0.9-1.7, shipped pair fa6ad04c38609363, 100,000 rows or lines, one thread; c02 three runs of the
+  cursor and one of the vanilla exhibit, the socket rows one run each; ns / allocations a row):
+    c02 csv_project, disk -> disk      vanilla  95,253 / 62.3    cursor     455-468 / 0.008              x205
+    c03 lines_to_sink, disk -> socket  vanilla 117,443 / 52.6    cursor  75,304 / 13.3 text frames       x1.6
+                                                                 cursor  16,488 / 0.91 base64 frames     x7.1
+    c04 source_to_file, socket -> disk vanilla 130,157 / 70.7    cursor 102,754 / 40.5 text frames       x1.3
+                                                                 cursor   9,269 / 1.56 base64 frames     x14
+  The shape: the source read through a 64 KiB window (wasi/pread!, or the socket's bytes copied in once), the cursor a byte
+  offset, a row's fields byte runs and numbers in ONE typed loop's locals, the sink an output window handed on a window at
+  a time. The first c02 cut, with two helper defns called in the loop, ran 1,527 ns and 0.51 allocations: off the rung.
+  FOUND (not fixed): vs.host frames a socket payload as JSON text, and a payload needing an escape — every line ends in a
+  newline — is written a character at a time (~5,600 allocations a 20 KB write) and read back the same way. As base64 the
+  kernel's rows do the run in one call. What is left on the socket rows, 9-16 us a line, is ~250 frame round trips.
+Next: these are hand shapes over raw memory rows. The unit they gate is the generated one — the third deftype output as
+  the cursor contract (row reader at an offset, stride and chunk rule, row writer into a flat builder, own), eve-first,
+  staged on a perfc/* branch — and the persistent vector as its first source. Waiting on John's word on scope (fused loops
+  first, or the chunk-level step for run-time-composed pipelines too).
+Blocked: nothing. Still open with you: the landing of perfc/c9-long-loop c688419ed54b (02:42 AM entry).
