@@ -269,6 +269,7 @@ static int recode(module *u, span body, fmap *fm, buf *o) {
       case 0x10: {
         uint64_t f; U(&r, f);
         if (f >= u->nfimports + u->nfuncs) REFUSE("call index");
+        if (fm[f].kind == R_CALL && (int64_t) fm[f].idx == h_interrupt) break; /* the never-firing poll: no call at all */
         if (fm[f].kind == R_CALL) { put1(o, 0x10); putu(o, fm[f].idx); break; }
         if (!lastwasconst) REFUSE("a global index that is not a constant");
         o->n = last;                      /* drop the i32.const k */

@@ -474,3 +474,60 @@ sha256 `827e90e8…7c000b`. On wasmtime 45.0.1, every unit's in-wasm output is *
 **66 / 66**, i.e. the 54 hot units (whose JVM outputs did not change with the bulk-memory lowering) plus the 12
 bulk-op units, `func_664` among them (1,182 B, compiled in 73 ms by the module's own clock, heap 4,194,304 B).
 Largest heap peak 8,387,760 B (`func_199`).
+
+### 7.10 End to end: slice-compiled hot functions in a plain wasm host (John, 7:24 PM round)
+
+**The flow that is real today: ahead of time, at bundle time.** It runs on any runner, the Cloudflare model included,
+because nothing is instantiated at run time.
+
+1. Endive (on the JVM, at bundle time) generates the program's per-function classes.
+2. `ejt-slice.vs` (§7.4, the runner-neutral cache) compiles each hot `func_N` with the slice (the default 4..8 build,
+   `slice.wasm` sha `827e90e8b291…`, 5,226,738 B) on wasmtime. The output is one `.wasm` per method.
+3. `link/ejt-link.c` (a static linker, C) links those units into the VS program's own module.
+   - It resolves each unit's imports into that module: `env.memory` becomes its memory, and
+     `i32.const k; call env.global_get/global_set` becomes `global.get/set k` plus a widen or narrow.
+     `env.atomic.*` becomes helpers with `0xFE` ops, `f.func_M` a direct call, and the `env.interrupt` poll is dropped.
+   - The program's `func_N` body then forwards to the unit.
+   - A unit is refused, and the original body kept, when it has globals, tables or data of its own, an unknown
+     import or opcode, or a non-constant global index. TeaVM also gives a unit that never touches memory an empty
+     memory of its own (0 pages). That memory is allowed when the unit's code has no memory op.
+4. The result is one standalone module. The run uses no JVM and no instantiate.
+
+**Measured 2026-11-30, 7:30–7:50 PM ET** (load 14 for the wasmtime runs, 23–60 for vs-aot):
+
+| | fib (`fx/prog.wasm`) | mini-core (`fx/mini.wasm`) |
+|---|---|---|
+| units linked | 15 / 15 hot | 51 / 51 (39 hot + 12 bulk-op) |
+| functions appended, size | 84, 1,840,099 → 1,842,391 B | 261, 1,842,479 → 1,849,058 B |
+| `wasm-validate --enable-threads --enable-exceptions` | valid | valid |
+| output | `196418` | `:mini.core/ok`, the same bytes as the original |
+| wasmtime warm wall, median n=6, original → linked | 107 → 223 ms | 74 → 109 ms |
+| vs-aot warm wall, median n=5, original → linked | 75 → 316 ms | 76 → 154 ms |
+| peak RSS (wait4 rusage), wasmtime / vs-aot | 36.0 / 12.6 MB, both builds | 36.1 / 12.8 MB, both builds |
+| guest memory | passes with `-W max-memory-size` = 128 MiB **and** = 17,235,968 B (its initial 263 pages): no growth | same |
+| bundle: slice misses (sum of slice runs) | 1,481 ms | 5,541 ms |
+| bundle: all hits | 2.5 s for 15 (vs-aot launch of the tool) | 9.1 s for 51 |
+| bundle: `ejt-link` | 18 ms | 19 ms |
+
+- The cache-fed bundle is byte-identical to the one linked from §7.9's in-wasm outputs.
+- vs-aot's first run of each module includes its native build: about 100 s for each of the four, built two at a time
+  at load 60.
+- **Negative control:** the linked code is what runs. Linking `func_48`'s unit in place of `func_654` (same type)
+  makes fib hang; it was killed at 60 s.
+
+**It is slower, and why.** The slice re-lowers endive's JVM form of code that was already wasm.
+
+- Every `OpcodeImpl` helper stays a call: `I32_EQZ`, `I32_GE_S`, and the bounds-checked read wrapper.
+- The slice's TeaVM pass list (§7.2) has no `Inlining`, and neither Cranelift nor vs-aot inlines across functions.
+- The lever is TeaVM's `Inlining` pass in the slice, or an inliner in `ejt-link`. It is not done yet.
+
+**Gaps (not faked):**
+
+- **Runtime instantiate.** Compiling in the same process and then instantiating the result needs an embedder with an
+  instantiate call, such as the C host on the wasmtime C API (`term/hosts/c/vs-embed.c`). A wasm module cannot
+  instantiate a module, and `vs-load` does not link several modules. No such host exists yet, so the runtime flow is
+  not demonstrated.
+- **Endive at run time.** Endive's compiler (JVM classes, about 200 reflection sites) is not in wasm, so class
+  generation is still JVM at bundle time. In a plain wasm host the program is already native wasm. The slice tier
+  pays off only once endive itself (interpreter + compiler) runs in wasm, which needs a patched endive compiler build
+  under TeaVM.
