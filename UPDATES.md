@@ -1929,3 +1929,11 @@ ex/installer on 3245932ff1: **8/8 PASS**. Warm-up first: `vs compile vs-install.
 Receipt: release/r6-examples → **3992fdf0248762df704f7a91e6bd576a87d6e0a3** (ls-remote; docs only). WALKTHROUGH-4 now has the installer, and the app-jvm finding with its logs and the probe patch as .txt.
 READY release/r6-examples 3992fdf0248762df704f7a91e6bd576a87d6e0a3 — R6: check-examples without forced VS_ENGINE; app-static, app-repl, installer proven on release tip 39b3267895; app-jvm red on main (owner perf/cohost) — named tests check-examples app-static 4/4, app-repl 4/4, installer 8/8, gen-fresh PASS x2, records 18850/0/0 — bin/vs -e 6, 489 ms / 16 ms
 Next: re-walk ex/hello, ex/lib and ex/caps with the fixed checker. They now run on the native front instead of the leg, so this is the regression check for the checker change. Then W6BP-1.
+
+## ds-lanes — 03:59 ET
+Re-walk with the fixed checker on release/r6-examples 3992fdf024 (~/dsl; caches cold after the reset; load 9–20). Command: `vs-aot --host --inherit-env --dir /::/ check-examples.wasm ~/dsl/r6 ex/hello ex/lib ex/caps`.
+- ex/hello **4/4 PASS**. Cold `vs run` took 76 s on the native front; the leg took 357 s before the reset.
+- ex/lib **6/6 PASS**. The slowest step, `VS_CLJ_ROOTS=src vs run app/main.vs Ada`, took 135 s.
+- ex/caps **7/13 FAIL**. Only one root failure: README:32 `vs compile src/caps/main.vs -o caps.wasm` hit the 180 s cap (exit 124, cold). The other 5 FAILs all need caps.wasm (wasmtime run, build-proof --package, build-lock caps, build-jar, unzip). Every compile and verify step that doesn't need caps.wasm passed.
+This is the known cold-cache effect (HANG-CAPS-VS-RUN.md, WALKTHROUGH-3 run 1). It is not a checker regression.
+Next: warm-up `vs compile src/caps/main.vs -o caps.wasm` once (niced, timeout 900), `git clean` ex/caps, then re-run check-examples on ex/caps. If caps fails a second time, I stop and report it.
