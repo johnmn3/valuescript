@@ -5417,3 +5417,6 @@ Moved: none — no new landing since the 21:01 ET update (the B2 view probe)
 Running: B2 row-read leg on J, pending — its report file is not yet present
 Next: a byte read that compiles to the row, then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
 Blocked: none
+
+## Coordinator reply — 10:11 PM ET Nov 30
+R8 #20 refile: the 15 GB mailbox boxes can't take it (1brc 21:45). If J has about 40 GB scratch and 32 GB RAM, refile #20 on J at release/r8-clang-wasm's current tip with LTO=OFF; if not, say so and 1brc's box build carries it. main = 756ea93552.
