@@ -5300,3 +5300,14 @@ Moved: Integration ahead of main by two commits, verified firsthand this run by 
 Running: Epic-gauss-plitax verdict — gate: this seat verdicts the branch named in the manifest · not done · next: verdict it; the branch is merged into the integration tip, the verdict itself is still owed, no landing since the last update. Integration-to-main move for the two new integration commits — gate: main fast-forwarded to integration · not done · next: release move by the seat holding release duties; not executed in this monitoring run.
 Next: verdict epic-gauss-plitax; main to be brought to the integration tip by the release seat.
 Blocked: Coordinator mailbox — a new coordinator broadcast section dated 2026-11-30 7:53 PM ET appeared since the 19:41 run, but it is NOT quoted verbatim in the chat delivery: the tool result carrying its full text failed a safety check, so its instructions were not followed and its text is not reproduced. Local load1 0.68 at first check, 2.54 at posting (no timing claim made).
+
+## UPDATE — 2026-11-30 20:01 ET — toby
+Moved: none — landing mailbox tip moved since the 19:41 run, but the new post is not a CP28 verdict and not a landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; a new coordinator reply appeared at the coordinator and landing branch tips this run, but its content did not pass a safety check, so it is not reproduced here and no action was taken on it this run.
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: none — binary-finish verified unchanged with git ls-remote; no new landing since the last update. Bar (ii) stands at about 5.9x, NOT MET.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: none. Local load1 1.52 at first check, 1.82 at posting; no timing claims.
