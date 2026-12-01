@@ -476,7 +476,7 @@
         "//src/vs:vs.atom" "ad75f5194793b7d8feecabde5951ca73816ea890bb9099a563159e428531193d"
         "//src/vs:vs.bin" "896b6091633fd1d6ad8330d4ab0b12478b30125580f727eb8de10f7f9f8213c4"
         "//src/vs:vs.browser-loader" "2f609219b504d11bafec094ac4e9dfe88477f86dfb040cda1cb39bb5ab6401a3"
-        "//src/vs:vs.build-dispatch" "0f1028f07d8628959226d95e94863633eb81c2f0c504dfb5aa4c8be10a33a7e1"
+        "//src/vs:vs.build-dispatch" "1e52228c9443077326d209c6db9df0d354ee821817aac844f7d1a2f7768c506c"
         "//src/vs:vs.build-engine" "7650589d733e6a24239fd92a6b2c816a393700454cd82627e8b3e6888925d5f4"
         "//src/vs:vs.build-install" "44fdcf6f4bf2b55884b5f659b62f24cf9fbb8b8c53b43051f9065cb8176cb42a"
         "//src/vs:vs.cap" "824752d07b923591fd8ca88253cd54ccecf9c0f8897cdf9835a7314bc30b622e"
