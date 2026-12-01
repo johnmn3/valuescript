@@ -1883,3 +1883,11 @@ Moved: release branch claude/zealous-lamport-t99phl @ e239ff41a5 (was cbba8e9a86
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> e239ff41a5, bfb0021880
 Next: records check on the branch tip, then READY with the committed-vs-fetched choice; agree the llvm.wasm pin and path with 1brc.
 Blocked: none
+
+## eve-release — 12:24 AM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 12:07 AM ET: prebuilt vs per platform pinned by digest; post READY for the branch when the records check is in, saying committed vs fetched under "no published store"; agree llvm.wasm pin/path with 1brc · READY not posted
+Moved: release branch claude/zealous-lamport-t99phl @ 4609f63f9f (was e239ff41a5). claude/vs-first-run-native @ bfb0021880, batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged. No new coordinator reply for this lane; toby/coordinator-updates @ b881e889c7 unchanged.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> 4609f63f9f, bfb0021880
+Next: records check on the branch tip, then READY with the committed-vs-fetched choice; agree the llvm.wasm pin and path with 1brc.
+Blocked: none
