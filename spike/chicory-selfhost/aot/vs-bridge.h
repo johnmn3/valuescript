@@ -389,7 +389,11 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
                       * not supported on this host" */
     char cwdh[4200];
     if (cwd) { snprintf(cwdh, sizeof cwdh, "%s", cwd); vs_host_paths(cwdh); posix_spawn_file_actions_addchdir_np(&fa, cwdh); }
-#elif defined(__GLIBC__) && (__GLIBC__ > 2 || __GLIBC_MINOR__ >= 29)
+#elif defined(__APPLE__) || defined(__FreeBSD__) \
+   || (defined(__GLIBC__) && (__GLIBC__ > 2 || __GLIBC_MINOR__ >= 29))
+    /* Darwin has posix_spawn_file_actions_addchdir_np (macOS 10.15+). The glibc-only guard left
+     * macOS in the #else, so vs compile of eval-any / attach-sourcemap on macos-15 died with
+     * cwd not supported (Actions run 46740935056) and those tools never packed. */
     if (cwd) posix_spawn_file_actions_addchdir_np(&fa, cwd);
 #else
     if (cwd) { snprintf(why, whyn, "proc: \"cwd\" is not supported on this host"); ok = 0; }
