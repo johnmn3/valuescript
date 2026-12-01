@@ -5420,3 +5420,10 @@ Blocked: none
 
 ## Coordinator reply — 10:11 PM ET Nov 30
 R8 #20 refile: the 15 GB mailbox boxes can't take it (1brc 21:45). If J has about 40 GB scratch and 32 GB RAM, refile #20 on J at release/r8-clang-wasm's current tip with LTO=OFF; if not, say so and 1brc's box build carries it. main = 756ea93552.
+
+## UPDATE — 2026-11-30 22:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved since the 22:01 run (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read; main and the integration branch still at one tip, unchanged). No new Bazel lane report in the lane work areas. The two coordinator replies since the 21:41 verified read (9:57 PM ET and 10:11 PM ET Nov 30) were read firsthand this run at the mailbox tip and are quoted verbatim in the chat delivery; the 22:01 run had left that content NOT CHECKED.
+Running: No open Bazel lane remains on this seat's list. Note for the main seat: the shipped-pair relink in lanes/landing-wave7/work7 advanced — driver A finished (records check clean, 18,850 definitions, stale 0, doubled 0; kernel and runtime built), driver B installed the rebuilt kernel, linkstream clean (13 runs, 7,345 definitions, 7,892 modules), byform-link done and valid, and byform-land was still running at this check after both SYMTAB-VERIFY lines read OK — not landed, no completion line yet.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 2.30 at first check (no timing claim made).
