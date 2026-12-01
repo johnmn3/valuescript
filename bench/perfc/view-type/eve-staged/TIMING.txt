@@ -182,3 +182,7 @@ jolt
   written and NOT run: CLR (no dotnet here), ValueScript's adapter (eve's own VS runner does not run eve/deftype tests yet).
   no view there: hosts with no flat sister today (let-go, squint, Dart, BEAM) — unchanged.
   NOT DONE in eve: collections read out of an atom (map / vector views) still pack a subtree to flat for consuming operations; the store itself (store-and-read is the slowest row on every host; about two seconds a store on jank on both sides); the whole-suite gate on this box (JVM heap; Basilisp's 56-minute battery not run).
+
+== 12:07 PM ET — ClojureCLR
+  installed here by the official installers (dotnet-install.sh --channel 8.0; dotnet tool install -g Clojure.Main --version '1.12.*'). bb test:cljr eve.view-kind-test with the view: 5 tests, 26 assertions, 0 failures, 0 errors — a ninth target proven.
+  NOT timed: eve's perf suite does not load on this ClojureCLR on unmodified eve either (Syntax error (ParseException) compiling try at eve/wire.cljc:80:9, both trees), and the view's workloads use its measuring loop.
