@@ -2137,3 +2137,24 @@ Next: these are hand shapes over raw memory rows. The unit they gate is the gene
   staged on a perfc/* branch — and the persistent vector as its first source. Waiting on John's word on scope (fused loops
   first, or the chunk-level step for run-time-composed pipelines too).
 Blocked: nothing. Still open with you: the landing of perfc/c9-long-loop c688419ed54b (02:42 AM entry).
+
+## Perf-C — 2026-12-01 03:09 AM ET
+Lane: the cursor contract, step 1 — the persistent vector as its first source (John, in chat: "Why not both?" — the fused
+  loop and the chunk-level step are one design: a source hands out chunks (buffer, lo, hi); a compiled site inlines its
+  stages in the chunk loop, a run-time pipeline is stepped a chunk at a time; a parallel slice is a range, no copy).
+Gate: (reduce + 0 v) over a vector of longs at ~25-30 ns an element at one thread (shipped 1,224-1,283; perfc/c9-long-loop
+  171-353), and four threads faster than one where the work pays for the fold; vec_cursor_test and the named tests as
+  written; compile of the site files not above perfc/c9-long-loop's.
+Moved: perfc/vec-cursor 56123724294 (on perfc/c9-long-loop c688419ed54b): core.vs prog-h-vd-run, prog-h-vd-sum-range (the
+  range kernel: the cursor an index, a leaf checked once and read two loads an element), prog-h-c9-vsum (one slice: the
+  kernel; more: [lo hi] ranges of the parent through prog-h-fold-site), analyzer.vs f6-c9-emit (the stage-less code-1 site
+  asks core first), test/vs/vec_cursor_test.vs, bench/perfc/vec_cursor_rows.vs. Probe pair building (core harvest + link).
+Evidence: HAND GATE before the build — the same code as a program over the shipped pair's own fold engine
+  (bench/perfc/runs-2026-12-01/vec-cursor-hand-gate.txt; 4 cores, load 0.0-0.4, one process a thread count):
+    one thread     27.0 ns an element at 1,000 · 24.5 at 65,536 · 45.9 at 1,048,576; every sum right at 20 sizes
+    four threads, the engine's own K (floor 117)   736 at 1,000 · 38.6 at 65,536 · 17.0 at 1,048,576
+  A fold of four slices costs ~0.7 ms and ~625 allocations whatever the slices hold. So this site's floor is 32,768
+  elements a slice (prog-h-vsum-floor): under 65,536 elements it does not split. auto_par_scan_test's stage-less + pin is
+  a 100,000-long vector, which still splits; no pin is edited.
+Next: the pair's proof, compile time first; then step 2, chunk arities for the built-in stages (the kernel landing).
+Blocked: nothing. Open with you: the landing of perfc/c9-long-loop c688419ed54b (02:42 AM entry).
