@@ -368,11 +368,7 @@ static int rebuild(const char *dir, const char *builder, const char *entry) {
   const char *otmp = getenv("TMPDIR");
   char saved[PATH_MAX];
   snprintf(saved, sizeof saved, "%s", otmp ? otmp : "");
-#ifdef _WIN32
-  { char g[PATH_MAX + 2]; guest_path(g, sizeof g, tmp); setenv("TMPDIR", g, 1); }   /* the guest's scratch: /C:/… */
-#else
-  setenv("TMPDIR", tmp, 1);
-#endif
+  setenv("TMPDIR", tmp, 1);   /* Windows: the host's C:/…; vs-load hands the guest /C:/… (vs_guest_env) */
   int built = rebuild_in(tmp, builder, entry, list, log, wasm);
   if (otmp) setenv("TMPDIR", saved, 1); else unsetenv("TMPDIR");
   if (!built) return 0;

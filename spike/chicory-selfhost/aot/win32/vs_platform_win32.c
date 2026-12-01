@@ -87,6 +87,7 @@ __attribute__((constructor)) static void vs_platform_init(void) {
   }
 }
 
+static int drive_at(const char *p);
 /* a path for Win32: '/' kept (Win32 takes both), a trailing separator dropped (except a root), "/dev/null" is NUL */
 static const char *wpath(const char *p, char *buf, size_t n) {
   size_t L;
@@ -365,6 +366,9 @@ char *vs_mkdtemp(char *t) {
 }
 int vs_mkstemp(char *t) {
   char save[PATH_MAX];
+  /* a template named in the guest's form (/C:/…, a TMPDIR a guest set) is the host's C:/… — MEASURED 2026-11-30 9:45 PM
+   * ET, windows-latest (Actions run 46561668692): "proc: a temporary file: Invalid argument" in the front's compile */
+  if (t[0] == '/' && drive_at(t + 1)) memmove(t, t + 1, strlen(t));
   snprintf(save, sizeof save, "%s", t);
   for (int k = 0; k < 100; k++) {
     snprintf(t, strlen(save) + 1, "%s", save);
