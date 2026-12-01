@@ -45,10 +45,14 @@ VS_AOT="$out/vs-aot"
 [ -x "$VS_AOT" ] || { echo "no vs-aot" >&2; exit 1; }
 
 install_obj() { # install_obj <wasm> <label>
-  local wasm=$1 label=$2 so
+  # return 1 on AOT failure (do not exit): harvest of path-keyed vs/ cache can hit
+  # non-modules (MEASURED, darwin-aarch64 run 46754052004: install_obj exit 1 on
+  # %var%folders%...%front.wasm aborted the pack; the gate never ran).
+  local wasm=$1 label=$2 so rc
   echo "build-and-pack: vs-aot --build $label ($wasm)"
-  so=$("$VS_AOT" --build "$wasm")
-  [ -f "$so" ] || { echo "no module.so for $label" >&2; exit 1; }
+  so=$("$VS_AOT" --build "$wasm") && rc=0 || rc=$?
+  so=${so##*$'\n'}
+  [ "$rc" -eq 0 ] && [ -n "$so" ] && [ -f "$so" ] || { echo "no module.so for $label" >&2; return 1; }
   # key is the parent of the host.recipe directory
   local hostdir keydir key
   hostdir=$(dirname "$so")
@@ -337,12 +341,18 @@ harvest_dir vs-edit vs-edit
 harvest_dir vs-tools vs-tools
 harvest_dir vs-src vs-src
 # vs/compile and vs/run-fast are path-keyed (run-cache-key includes the tree path);
-# we still AOT their wasm (content key) but do not rely on seeding those caches.
+# we still AOT content-keyed wasm (module.so may still match) but do not seed those
+# caches. Skip path-encoded names (%var%folders%…, %Users%…): they are not modules
+# the client looks up, and AOT of one aborted the darwin pack (run 46754052004).
 if [ -d "$packc/vs" ]; then
   while IFS= read -r w; do
     [ -n "$w" ] || continue
-    echo "build-and-pack: harvest AOT $(basename "$w") from vs/ cache"
-    install_obj "$w" "cache-$(basename "$w" .wasm)" || gap "AOT failed for $w"
+    base=$(basename "$w")
+    case "$base" in
+      *%*) echo "build-and-pack: skip path-keyed $base"; continue ;;
+    esac
+    echo "build-and-pack: harvest AOT $base from vs/ cache"
+    install_obj "$w" "cache-${base%.wasm}" || gap "AOT failed for $w"
   done < <(find "$packc/vs" -type f -name '*.wasm' ! -name '*.building.wasm')
 fi
 
