@@ -3850,16 +3850,25 @@
                                  (-list3 (-sym "let") (-vec2 x (-list2 (-sym "long") x0))
                                          (-f1-body cx 0 x acc (-list2 (-sym "inc") i)))
                                  (-f1-arm2-loop cx s n i acc x (-f1-lb-self cx i acc)))))
-        ;; a served leaf's base by the walk with no checks: the tail's block (its slot's INNER_OFFSET @273 + 16), or down the
-        ;; trie from the root node (@337 + 16), one load a level
-        walk (-list4 (-sym "if") (-list3 (-sym ">=") i t0)
-                     (-mm "i32" (-f1-plus r 289))
+        ;; a served leaf's base by the walk with no checks, written as ONE load whose operand is the address of the leaf's own
+        ;; slot's INNER_OFFSET: the tail's (@273 + 16), or — down the trie from the root node (@337 + 16), one load a level
+        ;; to the leaf's parent — its slot in that parent (the root's trie slot itself where the root's shift is 0). Why one
+        ;; load on top: the rung types a loop to a fixed point (jit_wasm.vs w5-loop-mts), and each pass types every binding
+        ;; of every let on the loop's tail path — but a memory arm is a long whatever its address (w5-rung-call-mt, ops
+        ;; 40-45), so nothing under it is typed again. MEASURED with the walk as a let's value (pair ee0ef7760805dcc6):
+        ;; `vs compile bench/perfc/p2b_bar_rows.vs` 34.4 s against 23.0 s on a pair with no door (medians of three), the
+        ;; four sites with stages the whole of it.
+        addr (-list4 (-sym "if") (-list3 (-sym ">=") i t0)
+                     (-f1-plus r 289)
                      (-list3 (-sym "let")
                              (-make-vector
-                               (-f1-vd-down (-f1-vd-down (-f1-vd-down (-f1-vd-down (-f1-vd-down (-f1-vd-down
+                               (-f1-vd-down (-f1-vd-down (-f1-vd-down (-f1-vd-down (-f1-vd-down
                                  (-f1-b (-f1-b (-acc0) sh (-mm "i32" (-f1-plus r 261))) (-f1-t "vnd35" k) (-mm "i32" (-f1-plus r 353)))
-                                 k sh i 30) k sh i 25) k sh i 20) k sh i 15) k sh i 10) k sh i 5))
-                             (-f1-t "vnd5" k)))
+                                 k sh i 30) k sh i 25) k sh i 20) k sh i 15) k sh i 10))
+                             (-list4 (-sym "if") (-list3 (-sym ">=") sh 5)
+                                     (-f1-plus (-f1-t "vnd10" k) (-f1-plus 281 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") (-list3 (-sym "bit-shift-right") i 5) 31))))
+                                     (-f1-plus r 353))))
+        walk (-mm "i32" addr)
         ;; a leaf's edge: the three leaf variables rebound, and the same index again (shallow bindings, as -f1-vd-down's)
         ej (-f1-t "vej" k) ec (-f1-t "vec" k) eb (-f1-t "veb" k) ex (-f1-t "vex" k) ea (-f1-t "vea" k)
         edge (-list3 (-sym "let")
