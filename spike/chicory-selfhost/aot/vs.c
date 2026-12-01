@@ -41,6 +41,9 @@
 #include <time.h>
 #include <unistd.h>
 #include "sha256.h"
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
 
 #ifndef VS_ROOT
 #define VS_ROOT ""
@@ -54,6 +57,23 @@ static char ROOT[PATH_MAX], AOT[PATH_MAX], CWD[PATH_MAX], ENVROOT[PATH_MAX + 16]
             ENVFRONT[PATH_MAX + 64];
 
 static int exists(const char *p) { struct stat st; return stat(p, &st) == 0; }
+/* <aot> and the tree from this executable's own path (<aot>/out/vs); 0 when it cannot be read */
+static int self_locate(char *aot, char *root) {
+  char self[PATH_MAX], up[PATH_MAX + 16], *s;
+#if defined(__APPLE__)
+  char q[PATH_MAX];
+  uint32_t sz = sizeof q;
+  if (_NSGetExecutablePath(q, &sz) != 0 || !realpath(q, self)) return 0;
+#else
+  ssize_t r = readlink("/proc/self/exe", self, sizeof self - 1);
+  if (r <= 0) return 0;
+  self[r] = 0;
+#endif
+  for (int k = 0; k < 2; k++) { if (!(s = strrchr(self, '/'))) return 0; *s = 0; }   /* <aot>/out/vs -> <aot> */
+  snprintf(aot, PATH_MAX, "%s", self);
+  snprintf(up, sizeof up, "%s/../../..", self);
+  return realpath(up, root) != 0;
+}
 static void die(int code, const char *what, const char *detail) {
   fprintf(stderr, "vs: %s%s%s\n", what, detail ? ": " : "", detail ? detail : "");
   exit(code);
@@ -530,6 +550,13 @@ int main(int argc, char **argv) {
        entry[PATH_MAX + 32], seed[PATH_MAX + 32];
   if (!root || !*root) root = VS_ROOT;
   if (!aotdir || !*aotdir) aotdir = VS_AOT_DIR;
+  /* none compiled in (a Bazel-built engine, bazel/rules_vs/engine: its outputs carry no checkout path, so they are
+   * cached by content): this executable is <aot>/out/vs, the sources are <aot> and the tree <aot>/../../.. */
+  static char self_aot[PATH_MAX], self_root[PATH_MAX];
+  if ((!*root || !*aotdir) && self_locate(self_aot, self_root)) {
+    if (!*aotdir) aotdir = self_aot;
+    if (!*root) root = self_root;
+  }
   if (!*root) die(64, "no tree (set VSROOT)", 0);
   snprintf(ROOT, sizeof ROOT, "%s", root);
   snprintf(AOT, sizeof AOT, "%s/out/vs-aot", aotdir);
