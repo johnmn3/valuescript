@@ -1,0 +1,22 @@
+=== warm bin/vs -e '(+ 1 2 3)' @ 25868c2d3e, 17:20:06 ET, load 27.67 50.57 40.41
+run 1: 81 ms out=6
+run 2: 168 ms out=6
+run 3: 159 ms out=6
+run 4: 62 ms out=6
+run 5: 152 ms out=6
+run 6: 52 ms out=6
+run 7: 63 ms out=6
+run 8: 52 ms out=6
+run 9: 163 ms out=6
+run 10: 153 ms out=6
+run 11: 148 ms out=6
+run 12: 35 ms out=6
+run 13: 37 ms out=6
+run 14: 37 ms out=6
+run 15: 163 ms out=6
+run 16: 55 ms out=6
+run 17: 139 ms out=6
+run 18: 147 ms out=6
+run 19: 36 ms out=6
+run 20: 126 ms out=6
+end 17:20:08 ET load 26.50 49.94 40.26

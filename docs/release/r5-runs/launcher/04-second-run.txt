@@ -1,0 +1,16 @@
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-l/bin/greet-app
+# 2026-11-30 13:38:17 ET
+Hello, VS!
+# exit 0 · 0.028 s
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-l/bin/greet-app
+# 2026-11-30 13:38:17 ET
+Hello, VS!
+# exit 0 · 0.031 s
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-l/bin/greet-app
+# 2026-11-30 13:38:17 ET
+Hello, VS!
+# exit 0 · 0.037 s
+$ env -i HOME=/workspace/r5-walk/user-home2 PATH=/usr/bin:/bin JAVA=/nonexistent JAVAC=/nonexistent /workspace/r5-walk/install-l/bin/greet-app
+# 2026-11-30 13:38:17 ET
+Hello, VS!
+# exit 0 · 0.048 s

@@ -1,0 +1,8 @@
+=== regen at 962b0ce926 16:47:27 ET load 6.48 14.67 30.92
+build-starlark: 55 files -> . · tree stamp 78d0fb6d20399d560b23e91e7a0ae3b0cbf83a5901ed5338820450992ed4bfa2
+build-starlark rc 0 447 s
+ M bazel/gen/gen.manifest
+ M bazel/gen/keys.edn
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation
+fresh 474 s, 17:02:49 ET

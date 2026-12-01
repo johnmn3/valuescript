@@ -197,6 +197,18 @@
           gone (str dir "/gone.vs")]
       (is (nil? (w/reload! wt gone)))
       (is (= [:error gone] (vec (take 2 (first @events)))))))
+  (testing "next-wait-ms: the interval while idle; a pending change waits only out its debounce"
+    (let [wt (w/start-watcher [dir] {:debounce-ms 50 :interval-ms 250})
+          p (str dir "/x.vs")]
+      (is (= 250 (w/next-wait-ms wt 1000)))
+      (swap! (:pending wt) assoc p [nil 1000])
+      (is (= 50 (w/next-wait-ms wt 1000)))
+      (is (= 20 (w/next-wait-ms wt 1030)))
+      (is (= 1 (w/next-wait-ms wt 1050)))
+      (is (= 1 (w/next-wait-ms wt 5000)))
+      (swap! (:pending wt) assoc (str dir "/y.vs") [nil 1010])
+      (is (= 20 (w/next-wait-ms wt 1030)))
+      (is (= 250 (w/next-wait-ms (assoc wt :debounce-ms 600000) 1000)))))
   (testing "the watcher's defaults"
     (let [wt (w/start-watcher [dir] {})]
       (is (= [50 1000] [(:debounce-ms wt) (:interval-ms wt)]))
