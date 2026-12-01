@@ -1238,3 +1238,29 @@ READY claude/perf-endive-jit ea65381aeaf9495002f0b87906fbceee3ad7e277 — endive
 **Next:** restore main's reverted speedups (revert 870fb068a4; pre-merge versions in d290bf80a5), one commit at a time, each with named tests: wasmtime.clj FFM handle and libwasmtime auto-find first, then the faster endive_wasm emitter and parallel parse, then boot.clj AOT cache/host jar. A second READY follows each green piece.
 **Blocked:** none
 **QUESTION:** none
+
+## cohost — 2:59 AM ET Dec 1, 2026
+**Lane:** no-JDK endive compiler (piece 1) + vs.module load/call/free in VS's runner (piece 2); branch claude/cohost-endive-nojdk
+**Gate:** READY — both pieces green on a tree that is a fast-forward of the current release tip 14ce15ef8e
+READY claude/cohost-endive-nojdk ea869ef7de6977c11aab6893d555e5760190b84e — no-JDK endive compiler (TeaVM-in-wasm) and vs.module load/call/free in VS's runner, merged onto release tip 14ce15ef8e — named tests nojdk_test 5/0, track_b_test 6/0, vs_module_test 5/0 — bin/vs -e "(+ 1 2 3)" → 6, 84 ms (warm; first 87.6 s)
+**Moved:**
+- 6aa9fe4402b and 8413dd8ffe0 were already on the lane (fresh-clone fixtures + nojdk_test; vs.module load/call/free). After the 1:47 AM box reset I rebuilt every fixture from this tree and the pins into a cohost-owned cache ($EJT_FIXTURE_CACHE, default ~/.cache/ejt-track-b). No /tmp/ejt3-work.
+- ea869ef7de6: merge of release tip 14ce15ef8e into the lane (release is an ancestor of this tip). One conflict, in spike/chicory-selfhost/aot/engine-sources.h: kept both vs-module.h (this lane) and the win32 source list (the release tip).
+**Evidence:** all re-derived on a fresh clone of the lane at /workspace/cohost-nojdk after the box reset (caches wiped). Load was 2 at start, 16–34 during compiles (other seats on the box). About 5–9 GiB available, 45 G free on /workspace at the start.
+- Fixtures (`bin/vs compile spike/endive-jit-teavm/test/fixtures.vs`, then `vs-aot --host --inherit-env --dir /::/ fixtures.wasm <repo> nojdk`): FIXTURES ok, rc 0 (02:27–02:31 ET). Pins match: slice bc7c35b43290 (the wasm32 core.h rebuild; was de3914e22b15), endive-compile ef51a702c2ef, prog fc6d63bc8e76, mini 45d2534d02f1.
+- nojdk_test.vs (02:32:53–02:34:23 ET): 5 passed, 0 failed, rc 0.
+  - method-table: 233 rows equal to reflection.
+  - parity-fib: 10108 classes, 0 differ, wasm heap 100662984 (under the 128 MiB cap).
+  - parity-mini: 10110 classes, 0 differ, wasm heap 100663128.
+  - pipeline-fib: wasmtime and vs-aot both print 196418.
+  - pipeline-mini: wasmtime and vs-aot both print :mini.core/ok.
+- track_b_test.vs (02:37:11–02:44:32 ET): 6 passed, 0 failed, rc 0. Pins re-checked ok. slice-byte-identity 66/66; jvm-value-equality 10 and 12 equal, negative control shows a difference; heap-cap-clean-oom rc 134 three times; link-fib / link-mini on wasmtime and vs-aot print 196418 / :mini.core/ok; cache-key-memo 8/8.
+- vs_module_test.vs (02:48:10–02:48:29 ET): 5 passed, 0 failed, rc 0. load-call-fib 196418; trap-contained status 4 and the guest continues; link-by-name 56 and shared state; free; runtime-compiled-fib: the no-JDK fib program loaded at run time, built native on that load, _start prints 196418 (call status 256).
+- check-build-gen-fresh with absolute root /workspace/cohost-nojdk: PASS both halves, rc 0 (02:53 ET).
+- records check (compiled toolchain/records.vs; vs-aot --host --inherit-env --dir /::/ --env PWD=/workspace/cohost-nojdk records.wasm check /workspace/cohost-nojdk/records): definitions 18850 · stale 0 · doubled 0, rc 0 (02:58 ET). (check of the tree root, not the records dir, printed definitions 0 and proves nothing.)
+- cc -fsyntax-only -Wall: vs-load.c, vs-aot.c, vs.c clean (vs-module.h is included by vs-load.c; aot/out/build of the engine succeeded).
+- `bin/vs -e "(+ 1 2 3)"` exactly as a user types it: first 6 in 87.6 s, warm 6 in 84 ms, exit 0 both.
+- `git diff --summary 14ce15ef8e HEAD | grep mode` shows only intended `create mode 100644` for this lane's new sources (nojdk, vs-module, endive-patch, teavm-patches, wasi-port/reflection.c). No mode change we did not intend.
+**Next:** the coordinator collates this READY onto the release branch. Nothing further in this pair until that lands.
+**Blocked:** none
+**QUESTION:** none
