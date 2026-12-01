@@ -16,11 +16,11 @@
  *                         with a native CC: `CC=cc vs-aot --build cc-wasm.wasm` (cc-wasm-gate does).
  *   VS_CC_WASM_ACTIVE     set by this launcher for everything under it; a launch that finds it set exits 125 at once,
  *                         so a CC that leads back here fails instead of recursing (test/cc-wasm-reentry.c)
- *   VS_CC_WASM            the module (the driver's default: $XDG_CACHE_HOME/vs/cc-wasm/llvm.wasm). FIRST RUN: when it is
+ *   VS_CC_WASM            the module (the driver's default: $XDG_CACHE_HOME/vs/cc-wasm/llvm-<arch>.wasm). FIRST RUN: when it is
  *                         unset and that file is absent, the launcher fetches the pinned module BY DIGEST (pin.h =
- *                         PIN.md): llvm.wasm.zst and resource.tar.zst (curl from $VS_CC_WASM_URL, else GitHub's API with
+ *                         PIN.md; one module per host CPU, X86 or AArch64): llvm-<arch>.wasm.zst and resource.tar.zst (curl from $VS_CC_WASM_URL, else GitHub's API with
  *                         $GH_TOKEN/$GITHUB_TOKEN or `gh api` — the repository is private), each sha256-checked, unpacked with
- *                         zstd (and tar), llvm.wasm's own sha256 checked, then bin/{ld.lld,ld64.lld,lld-link,wasm-ld};
+ *                         zstd (and tar), the module's own sha256 checked, then bin/{ld.lld,ld64.lld,lld-link,wasm-ld};
  *                         one fetch at a time (<dir>/.fetch, its pid). VS_CC_WASM_NO_FETCH=1: no fetch, fail instead.
  */
 #include <stdio.h>
@@ -117,12 +117,12 @@ static int mkdirs(const char *d) {
   return mkdir(p, 0777) == 0 || errno == EEXIST;
 }
 
-/* the pinned module into dir (llvm.wasm, resource/, bin/): 1 when it is there */
+/* the pinned module into dir (CC_WASM_PIN_MOD, resource/, bin/): 1 when it is there */
 static int fetch_module(const char *dir) {
   char mod[PATH_MAX + 64], lock[PATH_MAX + 64], pidf[PATH_MAX + 64], zst[PATH_MAX + 64], part[PATH_MAX + 64],
       res[PATH_MAX + 64], tar[PATH_MAX + 64], b[PATH_MAX + 64], t[PATH_MAX + 128];
   int ok = 0;
-  snprintf(mod, sizeof mod, "%s/llvm.wasm", dir);
+  snprintf(mod, sizeof mod, "%s/" CC_WASM_PIN_MOD, dir);
   snprintf(lock, sizeof lock, "%s/.fetch", dir);
   snprintf(pidf, sizeof pidf, "%s/.fetch/pid", dir);
   if (!mkdirs(dir)) { perror(dir); return 0; }
@@ -138,9 +138,9 @@ static int fetch_module(const char *dir) {
   }
   { FILE *f = fopen(pidf, "w"); if (f) { fprintf(f, "%ld\n", (long) getpid()); fclose(f); } }
   if (access(mod, F_OK) == 0) { ok = 1; goto out; }
-  fprintf(stderr, "cc-wasm: first run: fetching clang+lld (llvm.wasm %.12s…) into %s\n", CC_WASM_PIN_SHA256, dir);
+  fprintf(stderr, "cc-wasm: first run: fetching clang+lld (" CC_WASM_PIN_MOD " %.12s…) into %s\n", CC_WASM_PIN_SHA256, dir);
   snprintf(zst, sizeof zst, "%s/" CC_WASM_PIN_ZST, dir);
-  snprintf(part, sizeof part, "%s/llvm.wasm.part", dir);
+  snprintf(part, sizeof part, "%s/" CC_WASM_PIN_MOD ".part", dir);
   snprintf(res, sizeof res, "%s/" CC_WASM_PIN_RES, dir);
   snprintf(tar, sizeof tar, "%s/resource.tar", dir);
   if (!get_file(CC_WASM_PIN_ZST, zst) || !sha_is(zst, CC_WASM_PIN_ZST_SHA256)) goto out;
@@ -152,7 +152,7 @@ static int fetch_module(const char *dir) {
   mkdir(b, 0777);
   {
     const char *ls[] = {"ld.lld", "ld64.lld", "lld-link", "wasm-ld"};
-    for (int i = 0; i < 4; i++) { snprintf(t, sizeof t, "%s/%s", b, ls[i]); unlink(t); if (symlink("../llvm.wasm", t) != 0) { perror(t); goto out; } }
+    for (int i = 0; i < 4; i++) { snprintf(t, sizeof t, "%s/%s", b, ls[i]); unlink(t); if (symlink("../" CC_WASM_PIN_MOD, t) != 0) { perror(t); goto out; } }
   }
   {
     /* warm wasmtime's code cache once, under the lock, with the driver's flags: a cold cache makes every parallel
@@ -167,7 +167,7 @@ static int fetch_module(const char *dir) {
   }
   if (rename(part, mod) != 0) { perror(mod); goto out; }
   ok = 1;
-  fprintf(stderr, "cc-wasm: llvm.wasm %s in %s\n", CC_WASM_PIN_SHA256, dir);
+  fprintf(stderr, "cc-wasm: " CC_WASM_PIN_MOD " %s in %s\n", CC_WASM_PIN_SHA256, dir);
 out:
   unlink(zst); unlink(res); unlink(tar); unlink(part);
   unlink(pidf);
@@ -194,7 +194,7 @@ int main(int argc, char **argv) {
     if (!m || !*m) {
       snprintf(dir, sizeof dir, "%s/vs/cc-wasm", x && *x ? x : "");
       if (!(x && *x)) snprintf(dir, sizeof dir, "%s/.cache/vs/cc-wasm", hm && *hm ? hm : "/");
-      snprintf(mod, sizeof mod, "%s/llvm.wasm", dir);
+      snprintf(mod, sizeof mod, "%s/" CC_WASM_PIN_MOD, dir);
       if (access(mod, F_OK) != 0) {
         const char *nf = getenv("VS_CC_WASM_NO_FETCH");
         if (nf && *nf && strcmp(nf, "0")) { fprintf(stderr, "cc-wasm: no module at %s (VS_CC_WASM_NO_FETCH)\n", mod); return 69; }
