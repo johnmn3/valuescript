@@ -25,15 +25,21 @@ fi
 export TMPDIR="${TMPDIR:-/tmp}"
 mkdir -p "$TMPDIR" "$out" "$dest"
 
-# 1. the engine binaries: aot/build through the existing first-run compiler when out/vs is missing or stale
+# 1. the engine binaries. CI runners have a host cc; use it (VS_HOST_CC=1). clang.wasm's
+#    first-run boot is the fallback for a machine with no cc, but on Actions it failed at
+#    link time (`-fuse-ld=lld` without -B, and ld64.lld -platform_version on macOS).
 if [ ! -x "$out/vs" ] && [ ! -x "$out/vs.exe" ]; then
   echo "build-and-pack: building the engine (vs, vs-aot, vs-load)…"
-  # use the clone's own boot, but skip the prebuilt fetch (we are producing it)
-  VS_PREBUILT=0 VS_BOOT=1 "$tree/bin/vs" --version || {
-    # boot may have written out/vs; --version failing is still ok if vs exists
-    [ -x "$out/vs" ] || [ -x "$out/vs.exe" ] || { echo "engine build failed; see $out/boot.log" >&2; exit 1; }
-  }
+  hostcc=$(command -v clang || command -v cc || command -v gcc || true)
+  if [ -n "$hostcc" ]; then
+    "$hostcc" -O2 -w -o "$out/build" "$aot/build.c"
+    VS_HOST_CC=1 VS_ENGINE_CC="$hostcc" "$out/build"
+  else
+    VS_PREBUILT=0 VS_BOOT=1 "$tree/bin/vs" --version || true
+  fi
+  [ -x "$out/vs" ] || [ -x "$out/vs.exe" ] || { echo "engine build failed; see $out/boot.log or cc-*.log" >&2; exit 1; }
 fi
+export VS_HOST_CC="${VS_HOST_CC:-1}"
 VS_AOT="$out/vs-aot"
 [ -x "$VS_AOT" ] || VS_AOT="$out/vs-aot.exe"
 [ -x "$VS_AOT" ] || { echo "no vs-aot" >&2; exit 1; }
