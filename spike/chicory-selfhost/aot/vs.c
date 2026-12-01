@@ -1047,9 +1047,14 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
     snprintf(tw, sizeof tw, "%s/prog.threads.wasm", dir);
     char *pav[] = {emb, "mesh", tw, 0};
     pid_t pid;
+    int sr, st = -1;
     setenv("VS_MESH_PRECOMPILE_ONLY", "1", 1);
-    if (posix_spawn(&pid, emb, 0, 0, pav, environ) == 0) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+    if ((sr = posix_spawn(&pid, emb, 0, 0, pav, environ)) == 0) { while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
     unsetenv("VS_MESH_PRECOMPILE_ONLY");
+    char pf[PATH_MAX + 160], pl[PATH_MAX + 400];
+    snprintf(pf, sizeof pf, "%s/prime", dir);   /* what the priming did (the gate prints it) */
+    snprintf(pl, sizeof pl, "%s mesh %s: spawn %d, status %d\n", emb, tw, sr, st);
+    put_file(pf, pl);
   }
   free(emb);
 #endif

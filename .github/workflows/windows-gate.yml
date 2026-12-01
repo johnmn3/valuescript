@@ -101,6 +101,8 @@ jobs:
           "first stdout: [$($s1.Trim())]" | Tee-Object -Append $r
           "first stderr+stdout: [$($o1.Trim())]" | Tee-Object -Append $r
           if ($c1 -ne 0) { "GATE: FAIL (the first run; no warm runs: each would redo the self-build)" | Tee-Object -Append $r; exit 1 }
+          Get-ChildItem -Directory "$env:USERPROFILE\.cache\vs\run-e" -ErrorAction SilentlyContinue | ForEach-Object { "  run-e $($_.Name.Substring(0,12)) prime: [$((Get-Content -Raw (Join-Path $_.FullName 'prime') -ErrorAction SilentlyContinue | Out-String).Trim())]  module: $((Get-Item (Join-Path $_.FullName 'prog.threads.wasm') -ErrorAction SilentlyContinue).LastWriteTimeUtc.ToString('o'))" | Tee-Object -Append $r }
+          Get-ChildItem "$env:USERPROFILE\.cache\vs-hosts\vs-embed-native-mesh\memo" -Filter 'obj-*' -ErrorAction SilentlyContinue | ForEach-Object { "  memo after the first run: $($_.Name) -> [$((Get-Content -Raw $_.FullName | Out-String).Trim())]" | Tee-Object -Append $r }
           # the second and third runs carry the diagnostics (VS_MESH_* names: outside the snapshot's key; stderr to the log)
           "second and third runs' stderr (VS_MESH_STATS=1 VS_MESH_TIME=1):" | Tee-Object -Append $r
           $env:VS_MESH_STATS = '1'; $env:VS_MESH_TIME = '1'

@@ -132,3 +132,12 @@ run 46613474974 (63d7a13436c, cache restored by prefix): FAIL, t2 67 ms (needs <
             it runs the program's main every time (no answer is replayed).
             Next (fix): after the first run certifies the -e entry, vs.exe asks the embedder once with
             VS_MESH_PRECOMPILE_ONLY=1 (object answered, memo written, nothing run), so the second run hits the memo.
+run 46614644827 (5a8b9a922f7: the memo primed after the first run's certify; tip 7c1ea5b95d6 merged): FAIL, t2 2658 ms.
+            First run (vs.cmd) 6 in 5171 ms; second 6 in 2658 ms ("module 71.4 ... memo 0", snapshot map 2514.66 ms:
+            restored but read from a cold disk); third 104 ms; five more 67 69 47 45 50 ms (a slower runner: spawn floor
+            12 ms vs 6, main_end 17.6-19.6 ms, snapshot 10.9-12.8). The priming did not reach the second run's memo:
+            not yet known whether it ran. traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled
+            program's native object and the post-boot memory snapshot, and runs main every time (no answer replayed).
+            Next: the priming records what it did (<entry>/prime: spawn and status), the gate prints it and the memo
+            directory after the first run, the mesh names a missed memo's path (VS_MESH_STATS); and the priming child
+            reads this module's boot snapshot through once (the OS file cache; nothing run or kept).

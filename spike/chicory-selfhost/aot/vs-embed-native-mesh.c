@@ -585,6 +585,7 @@ static void mobject_memo(const char *path, char *so, size_t cap) {
     so[strcspn(so, "\r\n")] = 0;
     if (*so && access(so, R_OK) == 0) { m_obj_memo = 1; return; }
   }
+  if (getenv("VS_MESH_STATS")) fprintf(stderr, "vs-embed-native mesh: object memo miss %s\n", memo);
   mmodule_object(path, so, cap);
   if (mkdirs_m(dir)) {
     char tmp[4700];
@@ -636,6 +637,22 @@ static int mesh_main(int argc, char **argv) {
   mmodule_object(path, so, sizeof so);
 #endif
   mmodule_key(path);
+#ifdef _WIN32
+  /* THE FIRST RUN'S PRIMING (vs.c eval_certify_after, Windows): this module's boot snapshot, when there is one, read
+   * through once so the next launch maps it from memory rather than a cold disk (Actions run 46614644827: the second
+   * run's snapshot map 2514.66 ms, every later one 9-16 ms). Bytes are read, nothing is run or kept. */
+  if (getenv("VS_MESH_PRECOMPILE_ONLY") && m_sha[0] && m_dir[0]) {
+    char ek[17], sp[4400];
+    mboot_env_key(ek);
+    snprintf(sp, sizeof sp, "%s/%s-snap2s-%s.snap", m_dir, m_sha, ek);
+    FILE *sf = fopen(sp, "rb");
+    if (sf) {
+      static char sb[1 << 20];
+      while (fread(sb, 1, sizeof sb, sf) == sizeof sb) {}
+      fclose(sf);
+    }
+  }
+#endif
   if (getenv("VS_MESH_PRECOMPILE_ONLY")) return 0;
   mmod = module_open(so);
   if (!mmod) mdie(1, "cannot load the module's native object", so);
