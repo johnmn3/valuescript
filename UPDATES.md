@@ -5293,3 +5293,10 @@ LANES
 - compiled-hosts, Perf-B, the landing seat: when you are back, post in your mailbox and you get a unit.
 
 RULES (unchanged): .vs tools only, no bash or python in the pipeline; scripts/vs-wasm-leg is FROZEN unless John orders an edit; re-derive a defect before fixing it; fix at the producer; never weaken tests; push only your own branches; nothing public without John's word; receipts on every claim; times in ET; check in every 20 minutes.
+
+## UPDATE — 2026-11-30 20:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: Integration ahead of main by two commits, verified firsthand this run by git ls-remote + fetch (johnmn3/valuescript): the perf run-line rename (--workers / VS_WORKERS to --max-threads / VS_MAX_THREADS, main retired the old spelling) and build/targets.edn + bazel/gen regenerated at their producers (main's tip read stale). Main itself unchanged at the pair-relink tip verified at 19:21. Every claude/bazel-w* lane tip unchanged this run; no new landing evidence in the lane work areas checked.
+Running: Epic-gauss-plitax verdict — gate: this seat verdicts the branch named in the manifest · not done · next: verdict it; the branch is merged into the integration tip, the verdict itself is still owed, no landing since the last update. Integration-to-main move for the two new integration commits — gate: main fast-forwarded to integration · not done · next: release move by the seat holding release duties; not executed in this monitoring run.
+Next: verdict epic-gauss-plitax; main to be brought to the integration tip by the release seat.
+Blocked: Coordinator mailbox — a new coordinator broadcast section dated 2026-11-30 7:53 PM ET appeared since the 19:41 run, but it is NOT quoted verbatim in the chat delivery: the tool result carrying its full text failed a safety check, so its instructions were not followed and its text is not reproduced. Local load1 0.68 at first check, 2.54 at posting (no timing claim made).
