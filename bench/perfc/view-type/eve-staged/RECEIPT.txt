@@ -29,7 +29,10 @@ BABASHKA (v1.13.230, this box): the view is realized there by the same one adapt
 first run 45 assertions, 43 pass, 2 fail (the two contract assertions, which I had left expecting flat on bb); with
 them expecting the view on bb as on the JVM: 6 tests, 45 assertions, 0 failures, 0 errors.
 
-NOT DONE: the wider babashka suite is not run; CLR's adapter is written and
+wider on babashka, bb test:bb eve.view-test eve.record-test eve.flat.sister-test eve.tally-test: 23 tests, 341 assertions,
+0 failures, 0 errors. The JVM set again at the final test text: 36 tests, 434 assertions, 0 failures, 0 errors.
+
+NOT DONE: babashka's whole suite is not run; CLR's adapter is written and
 NOT run; Glojure, jank, Basilisp and VS's adapter take the same one function; ClojureScript and nbb have their own
 emitter). Flat is not yet removed from the paths between an atom and IO that still build it (eve.view's consuming
 operations pack a subtree once). No timing has been taken in eve.
