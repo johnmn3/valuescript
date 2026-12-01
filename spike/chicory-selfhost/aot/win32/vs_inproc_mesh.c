@@ -1,0 +1,19 @@
+/* win32/vs_inproc_mesh.c — THE WARM -e ON WINDOWS RUNS IN vs.exe (coordinator 2026-11-30 11:54 PM ET: "vs.exe loads the
+ * cached module itself"). Actions run 46583612951: a warm `vs -e "(+ 1 2 3)"` took 95 ms against the gate's 50, its
+ * vs.exe spawning vs-embed-native.exe (CreateProcess, and the second image's load, under Windows' file filters).
+ * Windows' vs.exe links the native embedder's mesh (vs-embed-native.c, its main renamed) and vs.c's eval_fast calls it
+ * in-process when the run-e entry's embedder is this engine's own out/vs-embed-native.exe — the same sources, built in
+ * the same gate. Every _exit of the embedder's runtime goes to vs.c's vs_inproc_exit, which prints the run's output as
+ * eval_fast prints a spawned mesh's, then exits. Windows only: no Linux source changes; Linux spawns as before. */
+#ifndef _WIN32
+#error "win32/vs_inproc_mesh.c is Windows' vs.exe's"
+#endif
+#include <unistd.h>
+#include <stdlib.h>
+__attribute__((noreturn)) void vs_inproc_exit(int code);
+#define _exit vs_inproc_exit
+#define main vsen_main
+#include "../vs-embed-native.c"
+#undef main
+#undef _exit
+int vs_inproc_mesh(int argc, char **argv) { return mesh_main(argc, argv); }

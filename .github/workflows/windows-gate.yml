@@ -1,0 +1,143 @@
+# The R4-Windows gate (docs/release/WINDOWS-GATE.md), enabled on release/r4-windows only (John, 2026-11-30 8:21 PM ET:
+# "Sure, try it on GH actions."). windows-latest: a fresh checkout with core.autocrlf=false; the engine's executables
+# built on the runner with MSYS2's mingw-w64 gcc (the flags of WINDOWS-GATE.md; eve-release's first-run self-build is
+# not there yet); then `vs -e "(+ 1 2 3)"` twice — 6 both times, the second (vs.exe timed directly) in 50 ms or less —
+# and the stack-overflow trap (test/traps.wat p) on real Windows, its exit code recorded against Linux's 134.
+name: windows-gate
+on:
+  push:
+    branches: [release/r4-windows]
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: 'no actions/cache restore: the first run builds the front and the program from nothing (the receipt run)'
+        type: boolean
+        default: false
+jobs:
+  gate:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: core.autocrlf false (the toolchain id hashes sources byte for byte)
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc
+          path-type: inherit
+      - name: build the engine (mingw-w64 gcc; WINDOWS-GATE.md's flags)
+        shell: msys2 {0}
+        run: |
+          set -eux
+          A=spike/chicory-selfhost/aot
+          WA=$(cygpath -m "$PWD/$A"); WR=$(cygpath -m "$PWD"); JH=$(cygpath -u "$JAVA_HOME")
+          mkdir -p $A/out
+          C="-O2 -I$A -I$A/win32 -include vs_platform.h"
+          L="$A/win32/vs_platform_win32.c -Wl,--export-all-symbols -static -lws2_32 -lbcrypt -lm"
+          gcc --version | head -1
+          gcc $C -o $A/out/vs-load.exe $A/vs-load.c $L
+          gcc $C -DVS_AOT_DIR="\"$WA\"" -o $A/out/vs-aot.exe $A/vs-aot.c $L
+          # the pinned Endive jar, the module compiler's classes and the interpreter's adapters (aot/build.c's steps)
+          $A/out/vs-aot.exe --jar > $A/out/jar.path
+          JAR=$(head -1 $A/out/jar.path | tr -d '\r'); echo "jar: $JAR"
+          javac -nowarn -encoding UTF-8 -cp "$JAR" -d $A/out/modc $A/../emit-c/spike/modc/*.java \
+            $A/../endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java
+          java -cp "$(cygpath -m $A/out/modc);$JAR" spike.modc.Adapters emit $A/vs-interp.sigs $A/out/vs-interp-adapters.h
+          gcc $C -I$A/out -I"$JH/include" -I"$JH/include/win32" -DVSEN_AOT_DIR="\"$WA\"" -Wno-unused-function \
+            -o $A/out/vs-embed-native.exe $A/vs-embed-native.c $L
+          # vs.exe after the adapters: a warm -e's mesh runs in it (win32/vs_inproc_mesh.c; no second process)
+          gcc $C -I$A/out -I"$JH/include" -I"$JH/include/win32" -DVS_AOT_DIR="\"$WA\"" -DVSEN_AOT_DIR="\"$WA\"" \
+            -DVS_ROOT="\"$WR\"" -Wno-unused-function -o $A/out/vs.exe $A/vs.c $A/win32/vs_inproc_mesh.c $L
+          # aot/build.c's last step: <out>/engine.sources, what vs.c checks every launch (win32/engine-manifest.c)
+          gcc $C -o $A/out/engine-manifest.exe $A/win32/engine-manifest.c $A/win32/vs_platform_win32.c -static -lws2_32 -lbcrypt
+          $A/out/engine-manifest.exe "$WA" "$WA/out" && cat $A/out/engine.sources
+          # wat2wasm for the trap cases (MSYS2 has no wabt package): wabt 1.0.39's Windows release, checksum-checked
+          W=wabt-1.0.39-windows-x64.tar.gz; U=https://github.com/WebAssembly/wabt/releases/download/1.0.39
+          curl -fsSLo $A/out/$W $U/$W && curl -fsSLo $A/out/$W.sha256 $U/$W.sha256
+          (cd $A/out && sha256sum -c $W.sha256 && mkdir -p wabt && tar -xzf $W -C wabt --strip-components=1)
+          printf 'int main(void) { return 0; }\n' > $A/out/noop.c && gcc -O2 -static -o $A/out/noop.exe $A/out/noop.c   # the spawn floor
+          ls -la $A/out $A/out/wabt/bin
+          echo "$(cygpath -w /mingw64/bin)" >> "$GITHUB_PATH"   # gcc for the run-time module builds (self-nativizing)
+      # ITERATION SPEED, not a gate change: the run-time cache (~/.cache/vs: the front's and the programs' module objects,
+      # content-keyed) restored by the sources' digest; a fresh run (workflow_dispatch fresh=true) restores nothing
+      - name: the run-time cache (restore)
+        id: vscache
+        if: ${{ !inputs.fresh }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/vs
+          key: vs-cache-${{ runner.os }}-${{ hashFiles('src/**', 'toolchain/**', 'bin/**', 'spike/chicory-selfhost/aot/**') }}
+          restore-keys: vs-cache-${{ runner.os }}-
+      - name: the gate
+        shell: pwsh
+        run: |
+          $out = "spike\chicory-selfhost\aot\out"
+          $r = "windows-gate-actions.txt"
+          "run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID  commit $env:GITHUB_SHA" | Tee-Object $r
+          "gcc: $((Get-Command gcc).Source)  java: $((Get-Command java).Source)" | Tee-Object -Append $r
+          "cache: $(if ('${{ inputs.fresh }}' -eq 'true') { 'FRESH (none restored)' } elseif ('${{ steps.vscache.outputs.cache-matched-key }}') { 'restored ${{ steps.vscache.outputs.cache-matched-key }} (exact: ${{ steps.vscache.outputs.cache-hit }})' } else { 'none (a miss: fresh)' })" | Tee-Object -Append $r
+          # the stack-overflow trap first (minutes, not the self-build's tens): Linux "vs-load: trap: call stack exhausted (or a native fault)", exit 134
+          & "$out\wabt\bin\wat2wasm.exe" --enable-threads --enable-exceptions spike/chicory-selfhost/aot/test/traps.wat -o traps.wasm
+          $tp = & "$out\vs-aot.exe" traps.wasm p 2>&1 | Out-String; $cp = $LASTEXITCODE
+          "trap p: exit $cp (Linux 134): [$($tp.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
+          foreach ($m in 'g','a','q','s') { $x = & "$out\vs-aot.exe" traps.wasm $m 2>&1 | Out-String; "trap ${m}: exit $LASTEXITCODE [$($x.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r }
+          # the first run under a watchdog: past 45 min, what is running (command lines) is recorded, then the tree killed
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          $p1 = Start-Process -FilePath "$PWD\bin\vs.cmd" -ArgumentList '-e','"(+ 1 2 3)"' -NoNewWindow -PassThru -RedirectStandardOutput o1.txt -RedirectStandardError e1.txt
+          $done = $p1.WaitForExit(45 * 60 * 1000); $sw.Stop(); $t1 = $sw.Elapsed
+          if (-not $done) {
+            "first run: STILL RUNNING after 45 min; the processes:" | Tee-Object -Append $r
+            Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(vs|vs-aot|vs-load|vs-embed-native|gcc|cc1|ld|as|java|javac|cmd)\.exe$' } | ForEach-Object { "  pid $($_.ProcessId) ppid $($_.ParentProcessId) cpu $([int]($_.KernelModeTime/1e7 + $_.UserModeTime/1e7)) s: $($_.CommandLine)" } | Tee-Object -Append $r
+            & taskkill /T /F /PID $p1.Id | Out-Null; $c1 = 124
+          } else { $c1 = $p1.ExitCode }
+          $s1 = "$(Get-Content o1.txt -Raw)"; $o1 = $s1 + "$(Get-Content e1.txt -Raw)"   # the gate reads stdout; stderr is the self-build's story
+          "first run (vs.cmd, fresh cache: the front and the program built): exit $c1 in $([int]$t1.TotalMilliseconds) ms" | Tee-Object -Append $r
+          "first stdout: [$($s1.Trim())]" | Tee-Object -Append $r
+          "first stderr+stdout: [$($o1.Trim())]" | Tee-Object -Append $r
+          if ($c1 -ne 0) { "GATE: FAIL (the first run; no warm runs: each would redo the self-build)" | Tee-Object -Append $r; exit 1 }
+          $t2 = Measure-Command { $o2 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c2 = $LASTEXITCODE
+          $t3 = Measure-Command { $o3 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c3 = $LASTEXITCODE
+          "second run (vs.exe): [$($o2.Trim())] exit $c2 in $([int]$t2.TotalMilliseconds) ms" | Tee-Object -Append $r
+          "third run (vs.exe): [$($o3.Trim())] exit $c3 in $([int]$t3.TotalMilliseconds) ms" | Tee-Object -Append $r
+          # the warm run's story (diagnostic only): the spawn floor, five more runs, the mesh's own phases
+          $tn = Measure-Command { & "$out\noop.exe" | Out-String }
+          "spawn floor (noop.exe under Measure-Command): $([int]$tn.TotalMilliseconds) ms" | Tee-Object -Append $r
+          $ts = 1..5 | ForEach-Object { [int](Measure-Command { & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }).TotalMilliseconds }
+          "five more warm runs (vs.exe): $($ts -join ' ') ms" | Tee-Object -Append $r
+          $env:VS_MESH_STATS = '1'; $sx = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; Remove-Item Env:VS_MESH_STATS
+          "VS_MESH_STATS=1 run: [$($sx.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
+          "cores: $([Environment]::ProcessorCount)" | Tee-Object -Append $r
+          $env:VS_INPROC_MESH_OFF = '1'; $tf = 1..3 | ForEach-Object { [int](Measure-Command { & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }).TotalMilliseconds }; Remove-Item Env:VS_INPROC_MESH_OFF
+          "three warm runs, the mesh spawned (VS_INPROC_MESH_OFF=1): $($tf -join ' ') ms" | Tee-Object -Append $r
+          $pass = ($c1 -eq 0 -and $c2 -eq 0 -and $s1.Trim() -eq "6" -and $o2.Trim() -eq "6" -and $t2.TotalMilliseconds -le 50)
+          "GATE: $(if ($pass) { 'PASS' } else { 'FAIL' })" | Tee-Object -Append $r
+          if (-not $pass) { exit 1 }
+      - name: the run-time cache (save)
+        if: ${{ always() && !inputs.fresh && steps.vscache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/vs
+          key: vs-cache-${{ runner.os }}-${{ hashFiles('src/**', 'toolchain/**', 'bin/**', 'spike/chicory-selfhost/aot/**') }}
+      - name: the build logs (on failure)
+        if: failure() || cancelled()
+        shell: pwsh
+        run: Get-ChildItem -Recurse -Include build.log,cc.log "$env:USERPROFILE\.cache\vs" -ErrorAction SilentlyContinue | ForEach-Object { "==== $($_.FullName)"; Get-Content $_.FullName -Tail 60 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-gate-receipts
+          path: windows-gate-actions.txt
+      - uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: windows-gate-logs
+          path: |
+            ~/.cache/vs/**/*.log
+            ~/.cache/vs/**/sources.txt
+          if-no-files-found: ignore

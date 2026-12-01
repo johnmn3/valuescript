@@ -1,0 +1,14 @@
+=== base 20bed3a361 vs.c, the new test/front-key.c
+PASS each tree adopts its seed (exit 0)
+FAIL two trees with equal front sources: the second adopts the first's front (no rebuild)
+PASS a tree whose front sources differ has its own front
+PASS an edited tree does not run the other tree's front (rebuild attempted, exit 75)
+PASS the other tree's front is untouched
+front-key-test: 1 failed
+=== this branch's vs.c
+PASS each tree adopts its seed (exit 0)
+PASS two trees with equal front sources: the second adopts the first's front (no rebuild)
+PASS a tree whose front sources differ has its own front
+PASS an edited tree does not run the other tree's front (rebuild attempted, exit 75)
+PASS the other tree's front is untouched
+front-key-test: 0 failed

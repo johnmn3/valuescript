@@ -66,11 +66,18 @@
 #include <fcntl.h>
 #include <time.h>
 #include <unistd.h>
+#if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
+  #define st_mtim st_mtimespec
+  #define st_atim st_atimespec
+  #define st_ctim st_ctimespec
+#endif
 #if defined(__APPLE__)
   #include <mach-o/dyld.h>
   #define VS_OS "darwin"
 #elif defined(__linux__)
   #define VS_OS "linux"
+#elif defined(_WIN32)
+  #define VS_OS "windows"   /* win32/vs_platform.h; docs/release/WINDOWS-INVENTORY.md */
 #else
   #define VS_OS "unix"
 #endif
@@ -83,11 +90,26 @@
 #endif
 #define HOST VS_OS "-" VS_ARCH
 #ifndef VS_AOT_DIR
-  #define VS_AOT_DIR "."
+  #define VS_AOT_DIR ""   /* none compiled in (a Bazel-built engine, //engine:vs-aot): the sources are this executable's
+                               * directory's parent, <aot>/out/vs-aot -> <aot> (aot_dir) */
 #endif
 #define SPLIT "8"
 #define JAR_NAME "wasm-1.2.0.jar"
 #define JAR_PATH "run/endive/wasm/1.2.0/wasm-1.2.0.jar"
+#ifndef VS_CP_SEP
+  #define VS_CP_SEP ":"      /* a Java classpath's separator (win32/vs_platform.h: ";") */
+#endif
+#ifndef VS_PATH_LIST_SEP
+  #define VS_PATH_LIST_SEP ':'   /* PATH's separator (win32/vs_platform.h: ';') */
+#endif
+#ifdef _WIN32
+  #define EXE_SUFFIX ".exe"         /* the native translators are <name>.exe there (no-java-newprog) */
+#else
+  #define EXE_SUFFIX ""
+#endif
+#ifndef VS_DEFAULT_CC
+  #define VS_DEFAULT_CC "cc" /* the host's C compiler when CC is unset (win32/vs_platform.h: mingw-w64's "gcc") */
+#endif
 
 extern char **environ;
 
@@ -150,7 +172,7 @@ static void self_dir(char *out, size_t n, const char *argv0) {
   char q[4096];
   uint32_t sz = sizeof q;
   ok = _NSGetExecutablePath(q, &sz) == 0 && realpath(q, p) != 0;
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(_WIN32)   /* Windows: GetModuleFileName, by win32/vs_platform.h */
   ssize_t r = readlink("/proc/self/exe", p, sizeof p - 1);
   if (r > 0) { p[r] = 0; ok = 1; }
 #endif
@@ -169,9 +191,15 @@ static void cache_dir(char *out, size_t n) {
   if (v && *v) { snprintf(out, n, "%s/.cache/vs/aot", v); return; }
   die(71, "cache", "no VS_AOT_CACHE, XDG_CACHE_HOME or HOME");
 }
+/* the sources: $VS_AOT_DIR, else the directory compiled in (aot/build.c), else — no directory compiled in, so the
+ * outputs carry no checkout path and are cached by content (the Bazel engine targets, bazel/rules_vs/engine) — this
+ * executable's directory's parent (SELF_AOT, set by main), else "." (a test that includes this file) */
+static char SELF_AOT[4096];
 static const char *aot_dir(void) {
   const char *v = getenv("VS_AOT_DIR");
-  return v && *v ? v : VS_AOT_DIR;
+  if (v && *v) return v;
+  if (*VS_AOT_DIR) return VS_AOT_DIR;
+  return *SELF_AOT ? SELF_AOT : ".";
 }
 
 /* ---- THE DIGEST KEPT: a file's sha256 kept across launches by its stat signature ----
@@ -188,6 +216,9 @@ static int sha_kept(const char *path, char out[65]) {
   if (stat(path, &st) != 0) return sha_file(path, out);
   for (i = 0; path[i] && j + 1 < sizeof esc; i++) esc[j++] = path[i] == '/' ? '%' : path[i];
   esc[j] = 0;
+#ifdef _WIN32
+  for (i = 0; esc[i]; i++) if (esc[i] == ':') esc[i] = '!';   /* a drive's colon names an NTFS stream */
+#endif
   cache_dir(cache, sizeof cache);
   snprintf(kf, sizeof kf, "%s/.sha/%s", cache, esc);
   snprintf(sig, sizeof sig, "%llu:%llu:%llu:%lld%09ld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,
@@ -278,6 +309,53 @@ static int run_kill_retry(char *const argv[], const char *log, int *killed) {
     if (t == 1) { *killed = last_signal = WTERMSIG(st); return 0; } /* the signal, for the .killed message (Batch C merge) */
     logf_(log, "vs-aot: %s was killed by a signal; running it again%.0f\n", argv[0], 0);
   }
+}
+
+/* ---- the C emitter's heap: an explicit -Xmx (spawn strips JAVA_TOOL_OPTIONS, so it cannot come from there) ----
+ * ModC under the JVM's default heap (a quarter of the RAM) reached 2.6-3.0 GB RSS on the kernel module and was taken
+ * by the OOM killer twice (walk 7, Batch C, 2026-11-30 17:33 and 18:02 ET). Its -Xmx is VS_AOT_EMIT_HEAP_MB when set;
+ * else half of MemAvailable, at least EMIT_HEAP_FLOOR_MB and at most EMIT_HEAP_CEIL_MB. The floor is what the largest
+ * module emitted here needs, with margin (the Batch C kernel, 19,442,328 B, measured 18:10 ET: -Xmx1024m ran out of heap, 1280m passed at 1,499 MB peak RSS, 2048m at 2,011 MB; the JVM's default, G1 with a quarter of the RAM, peaked at 2,867 MB): below it the emit cannot finish, so a smaller heap would only
+ * trade the OOM killer for an OutOfMemoryError. The serial collector keeps the RSS close to the heap. A heap that runs
+ * out ends the JVM at once (ExitOnOutOfMemoryError: no hang), vs-aot says so and how to raise it, and the build is
+ * not kept as <key>.failed (the heap, not the module, was short). Test: test/emit-heap.c. */
+#define EMIT_HEAP_FLOOR_MB 2048
+#define EMIT_HEAP_CEIL_MB 4096
+#define EMIT_JVM_FLAGS "-XX:+UseSerialGC", "-XX:+ExitOnOutOfMemoryError"
+static const char *meminfo_path = "/proc/meminfo";
+static long mem_available_mb(void) { /* MemAvailable in MB, or -1 */
+  char line[256];
+  long kb = -1;
+  FILE *f = fopen(meminfo_path, "r");
+  if (!f) return -1;
+  while (fgets(line, sizeof line, f))
+    if (!strncmp(line, "MemAvailable:", 13)) { kb = strtol(line + 13, 0, 10); break; }
+  fclose(f);
+  return kb < 0 ? -1 : kb / 1024;
+}
+static long emit_heap_used; /* the last -Xmx given, in MB */
+static long emit_heap_mb(void) {
+  const char *v = getenv("VS_AOT_EMIT_HEAP_MB");
+  long n = v && *v ? strtol(v, 0, 10) : 0, a;
+  if (n <= 0) {
+    a = mem_available_mb();
+    n = a > 0 ? a / 2 : EMIT_HEAP_FLOOR_MB;
+    if (n < EMIT_HEAP_FLOOR_MB) n = EMIT_HEAP_FLOOR_MB;
+    if (n > EMIT_HEAP_CEIL_MB) n = EMIT_HEAP_CEIL_MB;
+  }
+  return emit_heap_used = n;
+}
+static int log_has(const char *log, const char *pat) { /* the file at log holds pat */
+  FILE *f = fopen(log, "rb");
+  size_t m = 0, n = strlen(pat);
+  int c, hit = 0;
+  if (!f) return 0;
+  while (!hit && (c = getc(f)) != EOF) {
+    if (c == pat[m]) { if (++m == n) hit = 1; }
+    else m = c == pat[0];
+  }
+  fclose(f);
+  return hit;
 }
 
 /* ---- the toolchain id: every input of a module's C except the module ---- */
@@ -404,6 +482,83 @@ static void c_text_store(const char *cache, const char *cdir) {
   closedir(d);
 }
 
+/* ---- the module compiler without a JVM (no-java-newprog, docs/bazel-lanes/no-java-newprog/DESIGN.md) ----
+ * The same ModC, translated ahead of time by TeaVM's C target (Track B's driver ejt.Build + its teavm-patches,
+ * spike/no-java-modc/build-modc-native.vs) into one native executable, `modc`, whose module.c is byte-identical to the
+ * JVM ModC's. It is keyed by the toolchain id it translates for (ModC.java, vsmod.h, the Endive patch, the jar pin,
+ * the split: toolchain_id), so a ModC change is a new key and an old translator is never used for it. Used only when
+ * no JVM is reachable (JAVA unset and no `java` on PATH) — with a JVM the emit is unchanged — or when VS_AOT_MODC
+ * names one explicitly. Looked up at <cache>/.toolchain/modc-native-<tid16>/HOST/modc, else fetched from the store
+ * (VS_AOT_STORE, <aot>/prebuilt) at <store>/modc-native/<tid>/HOST/modc. */
+static int fetch_from_store_rel(const char *rel, const char *dir, const char *dst);
+/* macOS ships /usr/bin/java as a stub launcher whether or not a JDK is installed (it runs the JDK java_home finds, or
+ * prints "Unable to locate a Java Runtime" and fails): it counts only when JAVA_HOME is set or
+ * /Library/Java/JavaVirtualMachines holds a JDK (Actions run 46584046335, macos-latest) */
+static int darwin_stub_without_jdk(const char *c) {
+#if defined(__APPLE__)
+  if (strcmp(c, "/usr/bin/java") != 0) return 0;
+  const char *h = getenv("JAVA_HOME");
+  if (h && *h) return 0;
+  DIR *d = opendir("/Library/Java/JavaVirtualMachines");
+  if (!d) return 1;
+  struct dirent *e;
+  int any = 0;
+  while ((e = readdir(d))) if (e->d_name[0] != '.') { any = 1; break; }
+  closedir(d);
+  return !any;
+#else
+  (void) c;
+  return 0;
+#endif
+}
+static int jvm_reachable(void) {
+  const char *j = getenv("JAVA");
+  if (j && *j) return 1;
+  const char *path = getenv("PATH");
+  if (!path) return 0;
+  for (const char *p = path; *p;) {
+    const char *q = strchr(p, VS_PATH_LIST_SEP); /* win32: ';'; access is vs_access and finds java.exe */
+    size_t L = q ? (size_t) (q - p) : strlen(p);
+    char c[4200];
+    if (L && L < 4096) {
+      snprintf(c, sizeof c, "%.*s/java", (int) L, p);
+      if (access(c, X_OK) == 0 && !darwin_stub_without_jdk(c)) return 1;
+    }
+    if (!q) break;
+    p = q + 1;
+  }
+  return 0;
+}
+/* the native translators' path arguments: TeaVM's Windows file system (file.c teavm_file_*) takes backslashed paths —
+ * modc.exe given D:/…/module.c could not create it (Actions run 46584046335: CVirtualFile.createFile, "Could not create
+ * file"), so on win32 every '/' becomes '\\'; elsewhere the path is returned as it is. */
+static const char *native_path(const char *p, char *buf, size_t n) {
+#ifdef _WIN32
+  if (!p) return p;
+  snprintf(buf, n, "%s", p);
+  for (char *c = buf; *c; c++) if (*c == '/') *c = '\\';
+  return buf;
+#else
+  (void) buf; (void) n;
+  return p;
+#endif
+}
+static int native_translator(const char *cache, const char *tid, char *out, size_t n) {
+  const char *given = getenv("VS_AOT_MODC");
+  if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+  if (jvm_reachable()) return 0;
+  char dir[4300], rel[200];
+  snprintf(dir, sizeof dir, "%s/.toolchain/modc-native-%.16s/" HOST, cache, tid);
+  snprintf(out, n, "%s/modc" EXE_SUFFIX, dir);
+  if (access(out, X_OK) == 0) return 1;
+  snprintf(rel, sizeof rel, "modc-native/%s/" HOST "/modc" EXE_SUFFIX, tid);
+  if (fetch_from_store_rel(rel, dir, out)) {
+    fprintf(stderr, "vs-aot: fetched the native module compiler (toolchain %.12s) from store\n", tid);
+    return 1;
+  }
+  return 0;
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
@@ -426,7 +581,9 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   mkdirs(cdir);
   snprintf(log, sizeof log, "%s/build.log", cdir);
   int ok = 1;
-  if (!ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
+  char nat[4400];
+  int native = native_translator(cache, tid, nat, sizeof nat);   /* no JVM: ModC as a native executable */
+  if (!native && !ensure_jar(cache, jar, sizeof jar, log)) ok = 0;
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
   snprintf(modc, sizeof modc, "%s/ModC.java", src);
@@ -437,7 +594,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
     if (!sha_file(modc, a) || !sha_file(enc, e)) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
     else { snprintf(both, sizeof both, "%s\n%s\n", a, e); sha_str(both, srchex); }
   }
-  if (ok) {
+  if (ok && !native) {
     snprintf(cls, sizeof cls, "%s/emit-c-%.16s", tc, srchex);
     snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
     if (!exists(clsclass)) {
@@ -459,13 +616,19 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   /* emit */
   if (ok) {
     const char *java = getenv("JAVA");
-    char cp[9000], out[4500];
-    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    char cp[9000], out[4500], xmx[32];
+    long heap = emit_heap_mb();
+    snprintf(xmx, sizeof xmx, "-Xmx%ldm", heap);
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     snprintf(out, sizeof out, "%s/module.c", cdir);
     t = now_ms();
-    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
+    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
-    if (!run_kill_retry(argv, log, &killed) || !exists(out)) {
+    char nw[4400], no[4400], nn[4400];
+    char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(out, no, sizeof no), "--split", SPLIT,
+                     names ? "--names" : 0, (char *) native_path(names, nn, sizeof nn), 0};
+    if (native) fprintf(stderr, "vs-aot: no JVM: emitting with the native module compiler %s\n", nat);
+    if (!run_kill_retry(native ? nargv : argv, log, &killed) || !exists(out)) {
       ok = 0;
       if (killed) {
         char why[200];
@@ -474,7 +637,18 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
         logf_(log, "vs-aot: emit-c was killed by signal %s%.0f\n", why, 0);
       } else logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0);
     }
-    else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+    else logf_(log, native ? "vs-aot: emit-c with the native module compiler (%s), %.0f ms\n"
+                           : "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+  }
+  if (!ok && log_has(log, "OutOfMemoryError")) { /* the emitter's heap, not the module: said, and no .failed */
+    char oomlog[4500];
+    snprintf(oomlog, sizeof oomlog, "%s.oom.log", keydir);
+    copy_file(log, oomlog);
+    rm_rf(tmp);
+    unlock(lock);
+    fprintf(stderr, "vs-aot: the C emitter ran out of its heap (java.lang.OutOfMemoryError) on %s; it had %ld MB (-Xmx), "
+                    "VS_AOT_EMIT_HEAP_MB=<MB> gives it more; log %s (not kept as failed)\n", wasm, emit_heap_used, oomlog);
+    exit(72);
   }
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
   snprintf(hdrcp, sizeof hdrcp, "%s/vsmod.h", cdir);
@@ -572,6 +746,24 @@ static void translator_id(char out[65], char ***srcs, int *nsrc) {
   sha_update(&s, line, strlen(line));
   sha_hex(&s, out);
 }
+/* no-java-newprog: ModI translated ahead of time like ModC (native_translator), keyed by the translator id; looked up at
+ * <cache>/.toolchain/modi-native-<trid16>/HOST/modi, else fetched from the store at <store>/modi-native/<trid>/HOST/modi;
+ * used only when no JVM is reachable, or when VS_AOT_MODI names one. */
+static int native_modi(const char *cache, const char *trid, char *out, size_t n) {
+  const char *given = getenv("VS_AOT_MODI");
+  if (given && *given) { snprintf(out, n, "%s", given); return access(out, X_OK) == 0; }
+  if (jvm_reachable()) return 0;
+  char dir[4300], rel[200];
+  snprintf(dir, sizeof dir, "%s/.toolchain/modi-native-%.16s/" HOST, cache, trid);
+  snprintf(out, n, "%s/modi" EXE_SUFFIX, dir);
+  if (access(out, X_OK) == 0) return 1;
+  snprintf(rel, sizeof rel, "modi-native/%s/" HOST "/modi" EXE_SUFFIX, trid);
+  if (fetch_from_store_rel(rel, dir, out)) {
+    fprintf(stderr, "vs-aot: fetched the native interpreter translator (translator %.12s) from store\n", trid);
+    return 1;
+  }
+  return 0;
+}
 static void ir_object(const char *wasm, char *out, size_t outn) {
   char cache[4096], dir[4200], tid[65], mhex[65], key[65], line[256], lock[4400], log[4400], tmp[4400], jar[4400],
        cls[4400], clsclass[4500], clstmp[4500];
@@ -591,11 +783,13 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   if (!take_lock(lock, out)) return;
   snprintf(log, sizeof log, "%s.log", out);
   remove(log);
-  if (!ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
+  char nat[4400];
+  int native = native_modi(cache, tid, nat, sizeof nat);   /* no JVM: ModI as a native executable */
+  if (!native && !ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
   /* every source of the module compiler's directory, with the Endive patch, compiled once per translator id */
   snprintf(cls, sizeof cls, "%s/.toolchain/modi-%.16s", cache, tid);
   snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModI.class", cls);
-  if (!exists(clsclass)) {
+  if (!native && !exists(clsclass)) {
     const char *javac = getenv("JAVAC");
     char enc[4400];
     encoding_patch(enc, sizeof enc);
@@ -625,10 +819,13 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   {
     const char *java = getenv("JAVA");
     char cp[9000];
-    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModI", (char *) wasm,
                     tmp, 0};
-    if (!run(argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
+    char nw[4400], nt[4400];
+    char *nargv[] = {nat, (char *) native_path(wasm, nw, sizeof nw), (char *) native_path(tmp, nt, sizeof nt), 0};
+    if (native) fprintf(stderr, "vs-aot: no JVM: translating with the native ModI %s\n", nat);
+    if (!run(native ? nargv : argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
   }
   if (rename(tmp, out) != 0) { remove(tmp); unlock(lock); die(72, "translator: publish", out); }
   remove(log);
@@ -644,10 +841,24 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
 #else
   #define GUARD "-UVS_GUARD"
 #endif
-static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : "cc"; }
+static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : VS_DEFAULT_CC; }
 #define COMP_FLAGS "-O2", "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
+#elif defined(_WIN32)
+/* a PE DLL cannot leave vs_* undefined: the shim forwards them to the loader executable's exports (win32/vsmod_win32_shim.c) */
+static char *win32_shim(void) {
+  static char p[4200];
+  snprintf(p, sizeof p, "%s/win32/vsmod_win32_shim.c", aot_dir());
+  return p;
+}
+/* its exports: vsmod_describe and the shim's binder alone (win32/vsmod.def), as a .so's on Linux */
+static char *win32_def(void) {
+  static char p[4200];
+  snprintf(p, sizeof p, "%s/win32/vsmod.def", aot_dir());
+  return p;
+}
+  #define LINK_FLAGS "-shared", "-Wl,--exclude-all-symbols", win32_shim(), win32_def()
 #else
   #define LINK_FLAGS "-shared"
 #endif
@@ -656,6 +867,8 @@ static void recipe_hash(char out[65]) {
   snprintf(line, sizeof line, "cc %s\ncompile -O2 -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), GUARD,
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
+#elif defined(_WIN32)
+           "-shared -Wl,--exclude-all-symbols win32/vsmod_win32_shim.c win32/vsmod.def"
 #else
            "-shared"
 #endif
@@ -837,7 +1050,23 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
     { char *lf[] = {LINK_FLAGS}; for (size_t k = 0; k < sizeof lf / sizeof *lf; k++) argv[a++] = lf[k]; }
     argv[a++] = "-o";
     argv[a++] = tmpobj;
+#ifdef _WIN32
+    /* CreateProcess caps a command line at 32767 chars; 1319 object paths are ~160 KB: gcc reads them from a response file */
+    char rsp[4700], rspa[4710];
+    snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir);
+    FILE *rf = fopen(rsp, "wb");
+    if (!rf) die(73, "link: the response file", rsp);
+    for (int i = 0; i < n; i++) {
+      fputc('"', rf);
+      for (const char *c = objs[i]; *c; c++) { if (*c == '\\' || *c == '"') fputc('\\', rf); fputc(*c, rf); }
+      fputs("\"\n", rf);
+    }
+    if (fclose(rf) != 0) die(73, "link: the response file", rsp);
+    snprintf(rspa, sizeof rspa, "@%s", rsp);
+    argv[a++] = rspa;
+#else
     for (int i = 0; i < n; i++) argv[a++] = objs[i];
+#endif
     argv[a++] = "-lm";
     argv[a] = 0;
     if (!run(argv, log, 0)) bad = n;
@@ -852,6 +1081,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
   for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
+#ifdef _WIN32
+  { char rsp[4700]; snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir); remove(rsp); }
+#endif
   rmdir(tmpdir);
   free(srcs); free(objs); free(fin); free(pid); free(retried);
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);
@@ -861,13 +1093,12 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
  * the answer is whether tier 1 stands (1) or not (0) — `--built`, the run engine's question (vs.main.build) ---- */
 /* ---- content-keyed prebuilt object store (VS_AOT_STORE: comma/semicolon-separated dirs or http(s):// URLs, plus
  * <aot>/prebuilt if present): fetches <store>/<key>/<HOST>.<recipe8>/module.so into `obj` before building ---- */
-static int fetch_one_store(const char *store, const char *key, const char *rhex, const char *hostdir, const char *obj) {
-  char base[4096], rel[160], part[4600];
+static int fetch_one_store(const char *store, const char *rel, const char *hostdir, const char *obj) {
+  char base[4096], part[4600];
   size_t len = strlen(store);
   if (!len || len >= sizeof base) return 0;
   memcpy(base, store, len + 1);
   while (len > 1 && base[len - 1] == '/') base[--len] = 0;
-  snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
   snprintf(part, sizeof part, "%s.part.%ld", obj, (long) getpid());
   if (!strncmp(base, "http://", 7) || !strncmp(base, "https://", 8)) {
     char url[4600], log[4600];
@@ -895,6 +1126,12 @@ static int fetch_one_store(const char *store, const char *key, const char *rhex,
   }
 }
 static int fetch_from_store(const char *key, const char *rhex, const char *hostdir, const char *obj) {
+  char rel[200];
+  snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
+  return fetch_from_store_rel(rel, hostdir, obj);
+}
+/* <store>/<rel> into dst (its directory dir), from each VS_AOT_STORE item, then <aot>/prebuilt */
+static int fetch_from_store_rel(const char *rel, const char *hostdir, const char *obj) {
   const char *env = getenv("VS_AOT_STORE");
   char prebuilt[4300];
   if (env && *env) {
@@ -911,13 +1148,13 @@ static int fetch_from_store(const char *key, const char *rhex, const char *hostd
         char item[4096];
         memcpy(item, p, (size_t) (q - p));
         item[q - p] = 0;
-        if (fetch_one_store(item, key, rhex, hostdir, obj)) return 1;
+        if (fetch_one_store(item, rel, hostdir, obj)) return 1;
       }
       p = (*q == ':' || *q == ',' || *q == ';' || *q == ' ' || *q == '\t') ? q + 1 : q;
     }
   }
   snprintf(prebuilt, sizeof prebuilt, "%s/prebuilt", aot_dir());
-  if (exists(prebuilt) && fetch_one_store(prebuilt, key, rhex, hostdir, obj)) return 1;
+  if (exists(prebuilt) && fetch_one_store(prebuilt, rel, hostdir, obj)) return 1;
   return 0;
 }
 static int native_object(const char *wasm, char *obj, size_t objn, int build) {
@@ -968,9 +1205,13 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
 }
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+  vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
+#endif
   char selfdir[4096], loader[4200], obj[4600], tid[65];
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
+  { char *sl; snprintf(SELF_AOT, sizeof SELF_AOT, "%s", selfdir); if ((sl = strrchr(SELF_AOT, '/')) != 0) *sl = 0; else SELF_AOT[0] = 0; }
   /* THE INSTALLED APP (Release R5, docs/release/INSTALLERS.md). Provenance: John, 2026-11-30 12:48 PM ET — "That small
    * native launcher already exists. It's the 'universal C launcher' that has been built for this purpose." This
    * executable, copied into an installer as <I>/bin/<app> (any name but vs-aot), runs <I>/app/<app>.wasm with the
@@ -1007,6 +1248,13 @@ int main(int argc, char **argv) {
     fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
+  }
+  if (!strcmp(argv[1], "--translator-id")) { /* the interpreter translator's id (ModI's key, no-java-newprog) */
+    char trid[65], **srcs = 0;
+    int nsrc = 0;
+    translator_id(trid, &srcs, &nsrc);
+    printf("%s\n", trid);
+    return 0;
   }
   if (!strcmp(argv[1], "--toolchain-id")) {
     toolchain_id(tid);

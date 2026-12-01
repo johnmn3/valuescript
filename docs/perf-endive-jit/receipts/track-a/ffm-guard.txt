@@ -1,0 +1,9 @@
+shared FFM handle guard checks (2026-11-30, JDK 25.0.5.1, Linux x86-64), 55433d5422 -> this commit
+fib -O via java @.work/host/endive-wasm-run.args: miss then hit, both 196418
+-Dos.arch=riscv64: refused at the first call: 'vs.host.wasmtime: the shared downcall handle is only sound on SysV x86-64 and AAPCS64 (Linux/macOS on x86-64 or aarch64); this JVM is Linux riscv64. Give the bindings a handle per signature for this platform.'
+-Dos.name=Windows: refused the same way ('this JVM is Windows amd64')
+defc at compile time (eval in vs.host.wasmtime):
+  (defc t1 nil ptr ValueLayout/JAVA_DOUBLE)  -> t1: parameter types [ValueLayout/JAVA_DOUBLE] cannot go through the shared integer handle; give this function its own handle
+  (defc t2 ValueLayout/JAVA_FLOAT ptr)       -> t2: result type ValueLayout/JAVA_FLOAT cannot come back through the shared integer handle; give this function its own handle
+  (defc t3 nil ptr ptr ptr ptr ptr ptr bool*) -> t3: a bool*/JAVA_BYTE parameter past the first 6 would be on the stack, where Apple arm64 packs it; give this function its own handle
+  (defc t4 i64 ptr bool* ValueLayout/JAVA_BYTE) -> accepted
