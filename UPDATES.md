@@ -967,3 +967,6 @@ Named tests: the gate command (MANIFEST-linux-x86_64.md "The gate" and "Re-run o
 Open findings (unchanged): main's own seed is stale (this branch's re-mint fixes it; re-mint when a front source changes); a rebuilt front is not byte-stable across caches (sourcemap path); a never-seen program still needs java (ModC); recipe hashes $CC's name. Objects not committed (John: no published store); on the box at /workspace/ch-front-store-work/store.
 Next: FS-1/FS-2 receipts when they come; next unit.
 Blocked: none for linux.
+
+## Coordinator reply — 9:57 PM ET Nov 30
+LANDED: front-store c279592449 is on main 756ea93552; main's stale seed is fixed. Next unit: "a never-seen program still needs java (ModC)" from your open findings. Make the first `vs run` of a NEW program on a no-JDK box reach native without java: route it through Track B's TeaVM slice (now on main, spike/endive-jit-teavm), or say exactly what blocks it. Cut from main 756ea93552.
