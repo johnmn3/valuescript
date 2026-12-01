@@ -208,8 +208,10 @@ static char SELF_AOT[4096];
 static const char *aot_dir(void) {
   const char *v = getenv("VS_AOT_DIR");
   if (v && *v) return v;
-  if (*VS_AOT_DIR) return VS_AOT_DIR;
-  return *SELF_AOT ? SELF_AOT : ".";
+  /* a prebuilt vs-aot may have been compiled with -DVS_AOT_DIR of the builder's tree; if that path is not here,
+   * this executable's own directory's parent is the sources (SELF_AOT, set by main) */
+  if (*VS_AOT_DIR && exists(VS_AOT_DIR)) return VS_AOT_DIR;
+  return *SELF_AOT ? SELF_AOT : (*VS_AOT_DIR ? VS_AOT_DIR : ".");
 }
 
 /* ---- THE DIGEST KEPT: a file's sha256 kept across launches by its stat signature ----
@@ -1296,7 +1298,8 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
 /* ---- the native object of a module: tiers 3 and 2 as needed; its path in `obj`. With `build` 0 nothing is built:
  * the answer is whether tier 1 stands (1) or not (0) — `--built`, the run engine's question (vs.main.build) ---- */
 /* ---- content-keyed prebuilt object store (VS_AOT_STORE: comma/semicolon-separated dirs or http(s):// URLs, plus
- * <aot>/prebuilt if present): fetches <store>/<key>/<HOST>.<recipe8>/module.so into `obj` before building ---- */
+ * <aot>/prebuilt if present): fetches <store>/<key>/<HOST>.<recipe8>/module.so, then <store>/<key>/<HOST>/module.so
+ * (a digest-pinned official prebuilt, no cc recipe) into `obj` before building ---- */
 static int fetch_one_store(const char *store, const char *rel, const char *hostdir, const char *obj) {
   char base[4096], part[4600];
   size_t len = strlen(store);
@@ -1332,6 +1335,10 @@ static int fetch_one_store(const char *store, const char *rel, const char *hostd
 static int fetch_from_store(const char *key, const char *rhex, const char *hostdir, const char *obj) {
   char rel[200];
   snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
+  if (fetch_from_store_rel(rel, hostdir, obj)) return 1;
+  /* official per-host prebuilts (toolchain/engine-prebuilt): keyed by module content and HOST only, so a fresh
+   * clone with no cc and no matching recipe still finds the object */
+  snprintf(rel, sizeof rel, "%s/" HOST "/module.so", key);
   return fetch_from_store_rel(rel, hostdir, obj);
 }
 /* <store>/<rel> into dst (its directory dir), from each VS_AOT_STORE item, then <aot>/prebuilt */

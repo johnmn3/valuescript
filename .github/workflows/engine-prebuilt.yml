@@ -1,0 +1,213 @@
+# Digest-pinned per-host native engine (vs, vs-aot, vs-load and the AOT objects of the front, kernel and core+lib).
+# Publishes to branch r8-artifacts/engine-native of this repo — not a tag or a Release — the same shape as
+# r8-artifacts/llvm-wasm. bin/vs fetches the host's tarball by sha256 (toolchain/engine-prebuilt/pin.h).
+#
+# darwin-aarch64: macos-14 when that image still exists (John 2026-12-01: "built on a macos-14 runner"). The macos-14
+# image was scheduled to retire on 2026-11-02; if the label is refused, re-run with the macos-15 input (also Apple
+# silicon). darwin-x86_64: macos-15-intel. linux-aarch64: ubuntu-24.04-arm. Windows: as far as the port goes; a job
+# failure is recorded, not a failed workflow (fail-fast: false).
+name: engine-prebuilt
+on:
+  workflow_dispatch:
+    inputs:
+      darwin_arm_runner:
+        description: 'runner label for darwin-aarch64 (macos-14 preferred)'
+        type: string
+        default: macos-14
+  push:
+    branches: [release/r8-clang-wasm]
+    paths:
+      - 'spike/chicory-selfhost/aot/**'
+      - 'src/vs/main/front.wasm'
+      - 'src/vs/main/front.names'
+      - 'src/vs/kernel/wasm/valuescript.wasm'
+      - 'src/vs/kernel/wasm/valuescript.names'
+      - 'src/vs/kernel/wasm/valuescript-core.wasm'
+      - 'src/vs/kernel/wasm/valuescript-core.names'
+      - 'src/vs/kernel/wasm/valuescript-core.modules'
+      - 'toolchain/engine-prebuilt/**'
+      - 'toolchain/cc-wasm/pin.h'
+      - '.github/workflows/engine-prebuilt.yml'
+      - 'bin/vs'
+jobs:
+  build:
+    name: ${{ matrix.host }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: linux-x86_64
+            os: ubuntu-24.04
+          - host: linux-aarch64
+            os: ubuntu-24.04-arm
+          - host: darwin-aarch64
+            os: macos-14
+          - host: darwin-x86_64
+            os: macos-15-intel
+          - host: windows-x86_64
+            os: windows-latest
+    runs-on: ${{ matrix.host == 'darwin-aarch64' && inputs.darwin_arm_runner || matrix.os }}
+    # workflow_dispatch-only expression: inputs is empty on push; the && short-circuits to matrix.os when unset? 
+    # Actually on push, inputs.darwin_arm_runner is null, and `null && x` is falsy, so matrix.os is used.
+    # On dispatch, the input replaces only the darwin-aarch64 row via the expression above — wait, the expression
+    # applies to every row. For linux, matrix.host != darwin-aarch64 so the first part is false and we use matrix.os.
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: core.autocrlf false (ids hash sources byte for byte)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: wasmtime
+        uses: bytecodealliance/actions/wasmtime/setup@v1
+        with:
+          version: v45.0.1
+        continue-on-error: true
+      - name: wasmtime (fallback curl)
+        if: hashFiles('toolchain/engine-prebuilt/build-and-pack.sh') != ''
+        run: |
+          if command -v wasmtime >/dev/null; then wasmtime --version; exit 0; fi
+          case "$(uname -s)-$(uname -m)" in
+            Linux-x86_64) a=x86_64-linux ;;
+            Linux-aarch64) a=aarch64-linux ;;
+            Darwin-arm64) a=aarch64-macos ;;
+            Darwin-x86_64) a=x86_64-macos ;;
+            *) echo "no wasmtime asset for this host"; exit 0 ;;
+          esac
+          curl -fsSL "https://github.com/bytecodealliance/wasmtime/releases/download/v45.0.1/wasmtime-v45.0.1-$a.tar.xz" \
+            | tar -xJ
+          sudo mv wasmtime-v45.0.1-$a/wasmtime /usr/local/bin/ 2>/dev/null \
+            || mkdir -p "$HOME/.local/bin" && mv wasmtime-v45.0.1-$a/wasmtime "$HOME/.local/bin/" && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          wasmtime --version
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc zstd
+          path-type: inherit
+      - name: zstd (posix)
+        if: runner.os != 'Windows'
+        run: |
+          if command -v zstd >/dev/null; then zstd --version; exit 0; fi
+          if command -v brew >/dev/null; then brew install zstd; else sudo apt-get update -qq && sudo apt-get install -y zstd; fi
+      - name: record the runner
+        run: |
+          echo "host=${{ matrix.host }}"
+          echo "runs-on label intent: ${{ matrix.os }}"
+          echo "image=$ImageOS ${ImageVersion:-}"
+          uname -a
+          echo "RUNNER_OS=$RUNNER_OS RUNNER_ARCH=$RUNNER_ARCH"
+      - name: build and pack
+        id: pack
+        env:
+          VS_PREBUILT: '0'
+        run: |
+          set -eux
+          dest="$RUNNER_TEMP/engine-prebuilt"
+          mkdir -p "$dest"
+          if [ "${{ matrix.host }}" = windows-x86_64 ]; then
+            # as far as the port goes: MSYS2 gcc, WINDOWS-GATE flags, then try the pack script
+            export PATH="/mingw64/bin:$PATH"
+            A=spike/chicory-selfhost/aot
+            mkdir -p $A/out
+            C="-O2 -I$A -I$A/win32 -include vs_platform.h"
+            L="$A/win32/vs_platform_win32.c -Wl,--export-all-symbols -static -lws2_32 -lbcrypt -lm"
+            gcc $C -o $A/out/vs-load.exe $A/vs-load.c $L
+            gcc $C -DVS_AOT_DIR="\"$PWD/$A\"" -o $A/out/vs-aot.exe $A/vs-aot.c $L || true
+            gcc $C -o $A/out/vs-term.exe $A/vs-term.c $L || true
+            $A/out/vs-aot.exe --jar > $A/out/jar.path || true
+            JAR=$(tr -d '\r' < $A/out/jar.path || true)
+            if [ -n "${JAR:-}" ]; then
+              javac -nowarn -encoding UTF-8 -cp "$JAR" -d $A/out/modc $A/../emit-c/spike/modc/*.java \
+                $A/../endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java || true
+              java -cp "$A/out/modc;$JAR" spike.modc.Adapters emit $A/vs-interp.sigs $A/out/vs-interp-adapters.h || true
+            fi
+            gcc $C -I$A/out -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/win32" \
+              -DVS_AOT_DIR="\"$PWD/$A\"" -DVSEN_AOT_DIR="\"$PWD/$A\"" -DVS_ROOT="\"$PWD\"" \
+              -Wno-unused-function -o $A/out/vs.exe $A/vs.c $A/win32/vs_inproc_mesh.c $L -lwinmm
+            gcc $C -o $A/out/engine-manifest.exe $A/win32/engine-manifest.c $A/win32/vs_platform_win32.c -static -lws2_32 -lbcrypt || true
+            $A/out/engine-manifest.exe "$(pwd)/$A" "$(pwd)/$A/out" || true
+            if ! bash toolchain/engine-prebuilt/build-and-pack.sh windows-x86_64 "$PWD" "$dest"; then
+              echo "GAP: windows-x86_64 AOT object build or pack failed; shipping binaries only if present" | tee -a "$dest/GAPS-windows-x86_64.txt"
+              # pack binaries alone if any module.so appeared
+              if ls $A/out/vs.exe >/dev/null 2>&1; then
+                mkdir -p $A/prebuilt/.empty
+                # pack.sh requires a module.so; if none, still publish the binaries as a receipt-only artifact
+                mkdir -p "$dest/bin-only"
+                cp -a $A/out/*.exe $A/out/engine.sources "$dest/bin-only/" 2>/dev/null || true
+              fi
+              # do not fail the job — the publish job records the gap
+              exit 0
+            fi
+          else
+            bash toolchain/engine-prebuilt/build-and-pack.sh "${{ matrix.host }}" "$PWD" "$dest"
+          fi
+          ls -la "$dest"
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-${{ matrix.host }}
+          path: |
+            ${{ runner.temp }}/engine-prebuilt/**
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish:
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src
+      - uses: actions/download-artifact@v4
+        with:
+          path: arts
+      - name: publish to r8-artifacts/engine-native
+        run: |
+          set -eux
+          # gather tarballs and receipts
+          find arts -type f | sort
+          mkdir -p work
+          find arts -type f \( -name 'engine-*.tar.zst' -o -name 'engine-*.tar.gz' -o -name 'RECEIPT-*' -o -name 'PIN-*' -o -name 'GAPS-*' \) \
+            -exec cp -a {} work/ \;
+          ls -la work
+          git init dest
+          cd dest
+          git config user.name "John Newman (grok AB seat)"
+          git config user.email "johnmn3@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch origin r8-artifacts/engine-native --depth=1; then
+            git checkout -B r8-artifacts/engine-native origin/r8-artifacts/engine-native
+          else
+            git checkout --orphan r8-artifacts/engine-native
+            git rm -rf . 2>/dev/null || true
+            printf '%s\n' '# Per-host prebuilt native engines (digest-pinned; see toolchain/engine-prebuilt/PIN.md on main).' > README.md
+          fi
+          cp -a ../work/. .
+          # SHA256SUMS of the compressed tarballs
+          ( { command -v sha256sum >/dev/null && sha256sum engine-*.tar.zst engine-*.tar.gz 2>/dev/null; } \
+            || true ) | sort > SHA256SUMS || true
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing new to publish"
+            exit 0
+          fi
+          srcsha=$(git -C ../src rev-parse HEAD)
+          git commit -m "engine-prebuilt from ${srcsha} ($(date -u +%Y-%m-%d))"
+          git push origin r8-artifacts/engine-native
+          echo "published $(git rev-parse HEAD)"
+          echo "Fill toolchain/engine-prebuilt/pin.h ENGINE_PREBUILT_PIN_COMMIT with $(git rev-parse HEAD)"
+          cat PIN-*.txt 2>/dev/null || true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
