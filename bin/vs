@@ -65,13 +65,13 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
     # background on a clean tree — said once on stderr — starting when this process has exited, detached (INT and HUP
     # ignored, stdio its log). <dir>/pid names the builder (a builder that is gone is retried; mkdir is the lock, so a
     # concurrent -e starts no second one); `failed` keeps a failed build from being retried at that commit.
-    p="$c/snap/$y/$h"
-    if [ "${VS_E_SNAP:-1}${VS_REPL:-}" != 1 ] || [[ "$2" == *exit* || "$2" == *:vs/repl* ]] || [ -f "$s/e.cwasm" ]; then :
+    p="$c/snap/$y/$h"; cl=""
+    if [ -n "${VSE_MINT:-}" ] || [ "${VS_E_SNAP:-1}${VS_REPL:-}" != 1 ] || [[ "$2" == *exit* || "$2" == *:vs/repl* ]] || [ -f "$s/e.cwasm" ]; then :
     elif [ -f "$p/snap.cwasm" ]; then
       o="$(VS_E_FORM="$2" VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ --allow-precompiled "$p/snap.cwasm")"
       if [ $? = 0 ]; then case "$o" in nil|'') ;; *$'\n'nil) printf '%s\n' "${o%$'\n'nil}" ;; *) printf '%s\n' "$o" ;; esac; exit 0; fi
     elif [ ! -f "$p/failed" ] && { [ ! -e "$p" ] || { read -r q < "$p/pid" && ! kill -0 "$q"; } 2>/dev/null; } \
-         && git -C "$r" diff-index --quiet HEAD -- 2>/dev/null && rm -rf "$p" && mkdir -p "$c/snap/$y" && mkdir "$p" 2>/dev/null; then
+         && { [ -n "${cl:-}" ] || { git -C "$r" diff-index --quiet HEAD -- 2>/dev/null; cl=$?; }; [ "$cl" = 0 ]; } && rm -rf "$p" && mkdir -p "$c/snap/$y" && mkdir "$p" 2>/dev/null; then
       ( trap "" INT HUP; pp=$$; t="$p/t"; L() { bash "$r/scripts/vs-wasm-leg" --cli compile "$r/toolchain/$1.vs" -o "$t/$1.wasm"; }
         R() { VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ "$@"; }; while kill -0 "$pp" 2>/dev/null; do sleep 1; done; date
         mkdir "$t" && { L eval-snap > "$t/snap.log" 2>&1 & L eval-any; a=$?; wait $! && [ $a = 0 ]; } \
@@ -79,11 +79,12 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
         && R "$t/eval-snap.wasm" bake "$t/eval-any.wasm" "$t/eval-any.names" "$t/dump" "$t/s.wasm" && "$w" compile "${f[@]}" "$t/s.wasm" -o "$t/s.cwasm" \
         && [ "$(VS_E_FORM='(+ 1 2)' VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ --allow-precompiled "$t/s.cwasm")" = 3 ] && mv "$t/s.cwasm" "$p/snap.cwasm" \
         && for o in "$c/snap/$y"/*; do [ "$o" = "$p" ] || rm -rf "$o"; done; cat "$t/snap.log" 2>/dev/null; rm -rf "$t"; date
+        VSE_MINT=1 bash "$r/bin/vs" -e '(+ 0 0)'; echo "printer window: rc $?"; date
         [ -f "$p/snap.cwasm" ] || { : > "$p/failed"; echo "FAILED (kept: not retried at this commit; remove $p to retry)"; } ) < /dev/null > "$p/log" 2>&1 &
       echo "$!" > "$p/pid"
       echo "vs: -e: building this commit's fast evaluator in the background (log: $p/log); new expressions get fast once it finishes" >&2
     fi
-    if [ ! -f "$s/e.cwasm" ] && [ "${kk:-$k}" = "$k" ] && git -C "$r" diff-index --quiet HEAD -- 2>/dev/null; then   # the miss
+    if [ ! -f "$s/e.cwasm" ] && [ "${kk:-$k}" = "$k" ] && { [ -n "${cl:-}" ] || { git -C "$r" diff-index --quiet HEAD -- 2>/dev/null; cl=$?; }; [ "$cl" = 0 ]; }; then   # the miss
       t="$s.$$"; e="$c/tool/eval-entry.wasm"; rm -rf "$t"; mkdir -p "$t" "$c/tool" && printf '%s' "$k" > "$c/$x/key" && kk="$k" || exit 1
       x() { VSROOT="$r" "$w" run -C cache=y "${f[@]}" -S inherit-env=y --dir /::/ "$1/eval-entry.wasm" "$1" "$t" "$3"; }
       x "$r/toolchain" "$@"; [ $? = 75 ] && { if [ -f "$e" ]; then x "$c/tool" "$@"; else (exit 75); fi; [ $? = 75 ] && rm -f "$c/tool/eval-entry.sources" \
@@ -113,6 +114,7 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
         for ((i = 0; i < n - 5; i++)); do case "${av[i]}" in *::/vs1-src|*::/vs1-cwd) fd+=(--dir "${av[i]}") ;; esac; done
         av=("${av[@]:0:n-4}")   # wasmtime run … <builder>
         if [ ! -s "$P/p.rec" ]; then   # the printer's window, minted once for this commit and these switches
+          [ -n "${VSE_MINT:-}" ] || return 1   # minted by the detached snapshot builder, never before an answer (its tool: 187 s on a fresh cache)
           rm -rf "$P.$$"; mkdir -p "$P.$$" && printf '(def vs-e-render\n%s\n)\n' "$R" > "$P.$$/e.vs" || return 1
           for ((i = 0; i < ${#av[@]}; i++)); do [ "${av[i]}" = "$(dirname "$W/e.vs")::/" ] && av[i]="$P.$$::/"; done
           ( cd "$P.$$" && "${av[@]}" compile pair w0:1 e.vs > out.txt 2>&1 ) && [ -s "$P.$$/p.rec" ] && ! grep -q '^X ' "$P.$$/out.txt" || { rm -rf "$P.$$"; return 1; }
