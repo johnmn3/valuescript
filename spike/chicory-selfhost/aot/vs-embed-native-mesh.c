@@ -382,7 +382,89 @@ static void msnap_selftest(int fd, size_t flen) {
   if (changed) mdie(1, "snapshot selftest: a write to the restored heap reached the snapshot file", NULL);
 }
 #endif
+#ifdef _WIN32
+/* THE PACKED SNAPSHOT (Windows, the default): only the memory's non-zero pages, as runs. MEASURED (the -e module
+ * 0d6989c12e64's image, 15569 pages): 3599 non-zero pages (14.1 MB) in 292 runs, where the sparse file was read 64 KiB
+ * at a time (NTFS allocates a sparse file in 64 KiB units: 452 of them, 28 MB) or whole (61 MB, after a cache restore:
+ * tar writes it dense) — 20.8 ms on a slow runner (Actions run 46622188866). The memory [0, len) is made fresh zeros
+ * (decommit and commit: no copy) and each run read into its place.
+ * File: "VSNAPPK1", u64 len, u32 nruns, u32 0, nruns x {u32 first page, u32 pages}, then the runs' pages in order. */
+#define MSNAP_PK_MAGIC "VSNAPPK1"
+static void msnap_write_packed(const char *path, size_t n) {
+  uint8_t *base = mbase();
+  static const uint8_t zero[4096];
+  size_t np = n / 4096, nr = 0, cap = 256, last = 0;
+  uint32_t *rs = malloc(cap * 2 * sizeof *rs);
+  if (!rs) return;
+  for (size_t i = 0; i < np;) {
+    if (!memcmp(base + i * 4096, zero, 4096)) { i++; continue; }
+    size_t j = i;
+    while (j < np && memcmp(base + j * 4096, zero, 4096)) j++;
+    if (nr == cap) { uint32_t *g = realloc(rs, cap * 4 * sizeof *rs); if (!g) { free(rs); return; } rs = g; cap *= 2; }
+    rs[2 * nr] = (uint32_t) i;
+    rs[2 * nr + 1] = (uint32_t) (j - i);
+    nr++;
+    last = j * 4096;
+    i = j;
+  }
+  char tmp[4500];
+  snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int) getpid());
+  FILE *f = fopen(tmp, "wb");
+  if (!f) { free(rs); return; }
+  uint64_t len = last;
+  uint32_t hdr[2] = {(uint32_t) nr, 0};
+  int ok = fwrite(MSNAP_PK_MAGIC, 1, 8, f) == 8 && fwrite(&len, 8, 1, f) == 1 && fwrite(hdr, 4, 2, f) == 2 &&
+           fwrite(rs, 8, nr, f) == nr;
+  for (size_t r = 0; ok && r < nr; r++) ok = fwrite(base + (size_t) rs[2 * r] * 4096, 4096, rs[2 * r + 1], f) == rs[2 * r + 1];
+  free(rs);
+  if (fclose(f) || !ok) { unlink(tmp); fprintf(stderr, "vs-embed mesh: snapshot write failed\n"); return; }
+  rename(tmp, path);
+  {   /* read back once by its writer (the first run): the new file's first read is not the next launch's */
+    FILE *sf = fopen(path, "rb");
+    if (sf) {
+      static char sb[1 << 20];
+      while (fread(sb, 1, sizeof sb, sf) == sizeof sb) {}
+      fclose(sf);
+    }
+  }
+}
+/* 1 restored; 0 not a packed snapshot this memory takes (nothing changed); a failure after the memory was touched stops */
+static int msnap_map_packed(const char *path) {
+  int fd = open(path, O_RDONLY);
+  if (fd < 0) return 0;
+  char mg[8];
+  uint64_t len = 0;
+  uint32_t hdr[2] = {0, 0};
+  if (pread(fd, mg, 8, 0) != 8 || memcmp(mg, MSNAP_PK_MAGIC, 8) || pread(fd, &len, 8, 8) != 8 || pread(fd, hdr, 8, 16) != 8 ||
+      len > msize() || (len & 4095) || hdr[0] > (1u << 24)) { close(fd); return 0; }
+  size_t nr = hdr[0];
+  uint32_t *rs = malloc(nr * 8 + 8);
+  if (!rs || (nr && pread(fd, rs, nr * 8, 24) != (ssize_t) (nr * 8))) { free(rs); close(fd); return 0; }
+  for (size_t r = 0; r < nr; r++)
+    if ((uint64_t) rs[2 * r] * 4096 + (uint64_t) rs[2 * r + 1] * 4096 > len) { free(rs); close(fd); return 0; }
+  uint8_t *base = mbase();
+  if (len && mmap(base, (size_t) len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED)
+    mdie(1, "snapshot: the memory could not be made fresh", NULL);
+  int64_t off = 24 + (int64_t) nr * 8;
+  for (size_t r = 0; r < nr; r++) {
+    size_t want = (size_t) rs[2 * r + 1] * 4096, got = 0;
+    uint8_t *dst = base + (size_t) rs[2 * r] * 4096;
+    while (got < want) {
+      ssize_t k = pread(fd, dst + got, want - got, off + (int64_t) got);
+      if (k <= 0) mdie(1, "snapshot: a short read after the memory was cleared", path);
+      got += (size_t) k;
+    }
+    off += (int64_t) want;
+  }
+  free(rs);
+  close(fd);
+  return 1;
+}
+#endif
 static int msnap_map(const char *path) {
+#ifdef _WIN32
+  if (!msnap_view_on()) return msnap_map_packed(path);
+#endif
   int fd = open(path, O_RDONLY);
   if (fd < 0) return 0;
   struct stat st;
@@ -415,6 +497,9 @@ static void msnap_write(const char *path) {
   size_t hw = (size_t) m_snap_header + (size_t) ctr * (size_t) m_snap_region, tend = (size_t) (m_tcb_base + m_tcb_size);
   if (hw < tend) hw = tend;
   if (m_snap_region > 0 && hw < n) n = (hw + 4095) & ~(size_t) 4095;
+#ifdef _WIN32
+  if (!msnap_view_on()) { msnap_write_packed(path, n); return; }
+#endif
   char tmp[4500];
   snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int) getpid());
   int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0600);
@@ -577,8 +662,8 @@ static void *mrun_main(void *arg) {
     if (m_sha[0] && m_dir[0] && mkdirs_m(m_dir)) {
       char ek[17];
       mboot_env_key(ek);
-#ifdef _WIN32   /* a sparse snapshot (vs_set_sparse), not one an older engine wrote dense */
-      snprintf(snapp, sizeof snapp, "%s/%s-snap2s-%s.snap", m_dir, m_sha, ek);
+#ifdef _WIN32   /* THE PACKED SNAPSHOT (snap3p, msnap_write_packed); the mapped view's own (snap2s, sparse) when it is on */
+      snprintf(snapp, sizeof snapp, "%s/%s-%s-%s.snap", m_dir, m_sha, msnap_view_on() ? "snap2s" : "snap3p", ek);
 #else
       snprintf(snapp, sizeof snapp, "%s/%s-snap2-%s.snap", m_dir, m_sha, ek);
 #endif
@@ -707,7 +792,7 @@ static int mesh_main(int argc, char **argv) {
   if (getenv("VS_MESH_PRECOMPILE_ONLY") && m_sha[0] && m_dir[0]) {
     char ek[17], sp[4400];
     mboot_env_key(ek);
-    snprintf(sp, sizeof sp, "%s/%s-snap2s-%s.snap", m_dir, m_sha, ek);
+    snprintf(sp, sizeof sp, "%s/%s-%s-%s.snap", m_dir, m_sha, msnap_view_on() ? "snap2s" : "snap3p", ek);
     FILE *sf = fopen(sp, "rb");
     if (sf) {
       static char sb[1 << 20];
