@@ -50,14 +50,17 @@ static void cwasm_init(void) {
   char w[PATH_MAX], tmp[PATH_MAX + 128], lk[PATH_MAX + 128];
   struct stat st;
   CWASM[0] = 0;
-  if ((off && !strcmp(off, "0")) || !which(wasmtime_bin(), w, sizeof w) || stat(w, &st) != 0) return;
+  struct stat ms;
+  if ((off && !strcmp(off, "0")) || !which(wasmtime_bin(), w, sizeof w) || stat(w, &st) != 0 || stat(MODULE, &ms) != 0) return;
   {
     char base[PATH_MAX];
     snprintf(base, sizeof base, "%s", MODULE);
     size_t L = strlen(base);
     if (L > 5 && !strcmp(base + L - 5, ".wasm")) base[L - 5] = 0;
-    snprintf(CWASM, sizeof CWASM, "%s.%llx-%llx-%llx.cwasm", base, (unsigned long long) st.st_ino,
-             (unsigned long long) st.st_size, (unsigned long long) st.st_mtime);
+    /* keyed by the wasmtime binary and by the module file itself (a module replaced in place never reuses the old code) */
+    snprintf(CWASM, sizeof CWASM, "%s.%llx-%llx-%llx.%llx-%llx.cwasm", base, (unsigned long long) st.st_ino,
+             (unsigned long long) st.st_size, (unsigned long long) st.st_mtime, (unsigned long long) ms.st_size,
+             (unsigned long long) ms.st_mtime);
   }
   if (access(CWASM, R_OK) == 0) return;
   snprintf(lk, sizeof lk, "%s.lock", CWASM);
@@ -112,11 +115,21 @@ static int engine(char **a, const char *tool) {
   return n;
 }
 
+/* a SIGTERM (vs-aot stopping a stalled compile) takes the wasmtime child with it, so nothing is left running */
+static volatile pid_t RUN_CHILD;
+static void on_term(int sig) {
+  if (RUN_CHILD > 0) kill(RUN_CHILD, SIGKILL);
+  signal(sig, SIG_DFL);
+  raise(sig);
+}
+
 static int run_argv(char **a) {
   pid_t pid;
   int st = 0;
+  signal(SIGTERM, on_term);
   if (getenv("VS_CC_WASM_VERBOSE")) { fprintf(stderr, "cc-wasm-boot:"); for (char **p = a; *p; p++) fprintf(stderr, " %s", *p); fprintf(stderr, "\n"); }
   if (posix_spawnp(&pid, a[0], 0, 0, a, environ) != 0) { fprintf(stderr, "cc-wasm-boot: cannot run %s\n", a[0]); return 127; }
+  RUN_CHILD = pid;
   while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
   return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + (WIFSIGNALED(st) ? WTERMSIG(st) : 0);
 }
