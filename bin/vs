@@ -66,12 +66,13 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
     elif [ -f "$p/snap.cwasm" ]; then
       o="$(VS_E_FORM="$2" VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ --allow-precompiled "$p/snap.cwasm" 2> "$p/err.$$")"
       if [ $? = 0 ]; then cat "$p/err.$$" >&2; rm -f "$p/err.$$"; case "$o" in nil|'') ;; *$'\n'nil) printf '%s\n' "${o%$'\n'nil}" ;; *) printf '%s\n' "$o" ;; esac; exit 0; fi; rm -f "$p/err.$$"
-    elif [ ! -e "$p" ] && git -C "$r" diff-index --quiet HEAD -- 2>/dev/null && mkdir -p "$c/snap/$y" && mkdir "$p" 2>/dev/null; then
-      ( t="$p/t"; L() { bash "$r/scripts/vs-wasm-leg" --cli compile "$r/toolchain/$1.vs" -o "$t/$1.wasm"; }; R() { VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ "$@"; }
+    elif [ ! -f "$p/failed" ] && { [ ! -e "$p" ] || { read -r q < "$p/pid" && ! kill -0 "$q"; } 2>/dev/null; } && git -C "$r" diff-index --quiet HEAD -- 2>/dev/null \
+         && rm -rf "$p" && mkdir -p "$c/snap/$y" && mkdir "$p" 2>/dev/null; then   # none, or its builder gone (a failure is kept: not retried)
+      ( trap "" INT HUP; echo $BASHPID > "$p/pid"; t="$p/t"; L() { bash "$r/scripts/vs-wasm-leg" --cli compile "$r/toolchain/$1.vs" -o "$t/$1.wasm"; }; R() { VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ "$@"; }
         mkdir "$t" && L eval-any && L eval-snap && R "$t/eval-snap.wasm" instrument "$t/eval-any.wasm" "$t/eval-any.names" "$t/i.wasm" && R "$t/i.wasm" > "$t/dump" \
         && R "$t/eval-snap.wasm" bake "$t/eval-any.wasm" "$t/eval-any.names" "$t/dump" "$t/s.wasm" && "$w" compile "${f[@]}" "$t/s.wasm" -o "$t/s.cwasm" \
         && [ "$(VS_E_FORM='(+ 1 2)' R --allow-precompiled "$t/s.cwasm")" = 3 ] && mv "$t/s.cwasm" "$p/snap.cwasm" \
-        && for o in "$c/snap/$y"/*; do [ "$o" = "$p" ] || rm -rf "$o"; done; rm -rf "$t" ) < /dev/null > "$p/log" 2>&1 &
+        && for o in "$c/snap/$y"/*; do [ "$o" = "$p" ] || rm -rf "$o"; done; rm -rf "$t"; [ -f "$p/snap.cwasm" ] || : > "$p/failed" ) < /dev/null > "$p/log" 2>&1 &
     fi
     if [ ! -f "$s/e.cwasm" ] && [ "${kk:-$k}" = "$k" ] && git -C "$r" diff-index --quiet HEAD -- 2>/dev/null; then   # the miss
       t="$s.$$"; e="$c/tool/eval-entry.wasm"; rm -rf "$t"; mkdir -p "$t" "$c/tool" && printf '%s' "$k" > "$c/$x/key" && kk="$k" || exit 1
