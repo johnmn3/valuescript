@@ -1829,3 +1829,5 @@ entry checking its own freshness, bin/vs one exec. Freshness stays build-level. 
   /bin/true 1-10 ms); the rest is vs-embed-native mesh (8 workers) alone 40-264 ms at that load. <=50 ms not readable on
   this box at load 18-129. N->N+1 on the real front not yet receipted (stopped at load ~100); the unit test covers
   commit hit / adopt / invalidate / dirty / the old front as builder.
+
+- 23:39 ET addendum to LANDING REQUEST (2): records check on vsc-commit 58d8788db70: definitions 18850 · stale 0 · doubled 0 (load 69.7). All named checks now receipted.
