@@ -43,10 +43,13 @@ if [ "${VS_ENGINE:-}" != wasmtime ] && [ -x "$n" ]; then exec "$n" "$@"; fi
 # are both stale for this tree. ONLY A
 # CLEAN TREE CACHES: a tree with an uncommitted change to a tracked file keeps nothing (git diff-index on the miss); an
 # edit made after an entry was kept is not seen until it is committed (VS_RUN_CACHE=0 turns the entry off). Anything
-# else (an option, -- args, VS_WORKERS, VS_INLINING, a worktree or a packed ref, a form the tool will not keep) is the leg's.
+# else (an option, -- args, VS_WORKERS, VS_INLINING, a form the tool will not keep) is the leg's. The commit is read from
+# .git without a fork; a worktree or a packed ref (git gc, an auto-gc on pull) reads it with one `git rev-parse` instead
+# — MEASURED 2026-12-01 12:45 AM ET, a clone after `git pack-refs --all`: 6.2 s and 5.9 s a call on the leg before this.
 case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; esac
   if [ $# = 2 ] && [ "${VS_RUN_CACHE:-1}${VS_COMPILE_CACHE:-1}${VS_MESH_RUN_CACHE:-1}" = 111 ] && [ -z "${VS_INLINING:-}${VS_WORKERS:-}" ] \
-     && read -r h < "$r/.git/HEAD" && { [ "${h#ref: }" = "$h" ] || read -r h < "$r/.git/${h#ref: }"; } && [ ${#h} = 40 ]; then
+     && { { read -r h 2>/dev/null < "$r/.git/HEAD" && { [ "${h#ref: }" = "$h" ] || read -r h 2>/dev/null < "$r/.git/${h#ref: }"; } && [ ${#h} = 40 ]; } \
+          || h=$(git -C "$r" rev-parse -q --verify HEAD 2>/dev/null); } && [ ${#h} = 40 ]; then
     k="$r"$'\n'"$PWD"$'\n'"$2"$'\n'; for n in ${!VS_@} ${!VALUESCRIPT_@} ${!XDG_@} HOME TMPDIR WASMTIME_BIN LIB_CHAIN_SKIP; do k="$k$n=${!n}"$'\n'; done
     x=2166136261; for ((i = 0; i < ${#k}; i++)); do printf -v n '%d' "'${k:i:1}"; x=$(( ((x ^ n) * 16777619) & 4294967295 )); done   # FNV-1a, no fork
     c="${XDG_CACHE_HOME:-$HOME/.cache}/vs/run-e-leg"; s="$c/$x/$h"; w="${WASMTIME_BIN:-wasmtime}"; kk=""
