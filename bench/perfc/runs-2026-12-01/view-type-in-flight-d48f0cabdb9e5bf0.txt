@@ -1,0 +1,27 @@
+THE VIEW, IN FLIGHT (fields held as locals when a value is built in the function) — first pair — perf-C, 2026-12-01 10:21 AM ET
+box: 4 cores, load about 3 (an eve JVM suite and another VS run beside it) · tree perfc/view-type 6c12d1223bc2 · pair d48f0cabdb9e5bf0 · shipped fa6ad04c38609363 · one thread
+ONE process a side: indicative, not the three-run proof (owed, on a quiet box).
+NOTE: this unit triggers on syntax (construction in the same function). John's rule of 2026-12-01 activates the view at the doors (deref, swap, disk, socket), not by spelling; this is a special case of it, not the rule.
+command: VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 [VALUESCRIPT_PATH=<pair>] bin/vs run --max-threads 1 bench/perfc/view_type_rows.vs
+test: VALUESCRIPT_PATH=<pair> VS_EVE_STREAM=0 bin/vs test test/vs/view_type_test.vs -> VS-TEST: files=1 pass=1 fail=0 walled=0
+== shipped pair
+   ROW record-field (:a r), built in the frame ns 1021.2288 allocs 0.86915 = 500000
+   ROW record-new (:b (R. i 2)) ns 13264.57989 allocs 21.01699 = 200000
+   ROW two records a pass ns 25921.33683 allocs 42.7037 = 9999900000
+   ROW deftype-field (.-a t), built in the frame ns 627.23486 allocs 0.86898 = 500000
+   ROW deftype-new (.-b (T. i 2)) ns 2644.30543 allocs 3.01699 = 200000
+   ROW record still named (built once) ns 1023.04362 allocs 0.86916 = 500002
+   ROW record that arrives as an argument (not this unit) ns 1025.30092 allocs 0.86895 = 500000
+   DONE
+   rc 0
+== this pair
+   ROW record-field (:a r), built in the frame ns 1.04056 allocs 2.0E-5 = 500000
+   ROW record-new (:b (R. i 2)) ns 1.17113 allocs 2.0E-5 = 200000
+   ROW two records a pass ns 1.23922 allocs 3.0E-5 = 9999900000
+   ROW deftype-field (.-a t), built in the frame ns 1.16211 allocs 2.0E-5 = 500000
+   ROW deftype-new (.-b (T. i 2)) ns 1.04148 allocs 2.0E-5 = 200000
+   ROW record still named (built once) ns 10.20164 allocs 2.2E-4 = 500002
+   ROW record that arrives as an argument (not this unit) ns 1012.97358 allocs 0.86895 = 500000
+   DONE
+   rc 0
+charged to me: the first link of this unit was lost to a name the compiler's dialect does not have (rem) — one extra harvest (548 s) and link (521 s).
