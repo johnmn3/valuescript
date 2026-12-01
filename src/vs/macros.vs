@@ -3766,14 +3766,17 @@
 (defn- -f1-if0 [t a] (-list4 (-sym "if") t a 0))
 ;; a s v: the binding s := v pushed on the accumulator a
 (defn- -f1-b [a s v] (-acc-push (-acc-push a s) v))
-;; one level of the walk with no checks, as a binding pushed on a: the node at shift st (-f1-t (str "vnd" st) k) is the child
-;; for index i of the node a level up (shift st + 5) where st <= the root's shift sh, else that node itself
+;; one level of the walk with no checks, as three bindings pushed on a: the node at shift st (-f1-t (str "vnd" st) k) is the
+;; child for index i of the node a level up (shift st + 5) where st <= the root's shift sh, else that node itself. Each
+;; binding is a shallow form: the rung's walks re-type a call's operands at every level of a nest, so a five-deep address
+;; expression costs far more to compile than five bindings (MEASURED in THE SESSION, the first call of a one-site fn: 9.6 s
+;; with the address nests written out, against the bindings below)
 (defn- -f1-vd-down [a k sh i st]
-  (let [up (-f1-t (str "vnd" (+ st 5)) k)]
-    (-f1-b a (-f1-t (str "vnd" st) k)
-           (-list4 (-sym "if") (-list3 (-sym ">=") sh st)
-                   (-mm "i32" (-f1-plus up (-f1-plus 281 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") (-list3 (-sym "bit-shift-right") i st) 31)))))
-                   up))))
+  (let [up (-f1-t (str "vnd" (+ st 5)) k) ci (-f1-t (str "vci" st) k) ca (-f1-t (str "vca" st) k)]
+    (-f1-b (-f1-b (-f1-b a
+                         ci (-list3 (-sym "bit-and") (-list3 (-sym "bit-shift-right") i st) 31))
+                  ca (-f1-plus up (-f1-plus 281 (-list3 (-sym "*") 64 ci))))
+           (-f1-t (str "vnd" st) k) (-list4 (-sym "if") (-list3 (-sym ">=") sh st) (-mm "i32" ca) up))))
 ;; v with the three leaf symbols appended
 (defn- -f1-vd-app [v lf le hi]
   (let [n (vs.form-runtime/formCount v)]
@@ -3857,24 +3860,32 @@
                                  (-f1-b (-f1-b (-acc0) sh (-mm "i32" (-f1-plus r 261))) (-f1-t "vnd35" k) (-mm "i32" (-f1-plus r 353)))
                                  k sh i 30) k sh i 25) k sh i 20) k sh i 15) k sh i 10) k sh i 5))
                              (-f1-t "vnd5" k)))
-        ;; a leaf's edge: the three leaf variables rebound, and the same index again
+        ;; a leaf's edge: the three leaf variables rebound, and the same index again (shallow bindings, as -f1-vd-down's)
+        ej (-f1-t "vej" k) ec (-f1-t "vec" k) eb (-f1-t "veb" k) ex (-f1-t "vex" k) ea (-f1-t "vea" k)
         edge (-list3 (-sym "let")
                      (-make-vector
-                       (-f1-b (-f1-b (-f1-b (-acc0)
-                         ;; the served run's end: still ahead, else this index plus core's count of served leaves from this one
-                         hi (-list4 (-sym "if") (-list3 (-sym "<") i hi) hi
-                                    (-list4 (-sym "if") live
-                                            (-f1-plus i (-list3 (-sym "*") 32 (-list2 (-sym "long") (-list3 (vs.reader-host/sym "prog-h-vd-run" "vs.core") s (-list3 (-sym "bit-shift-right") i 5)))))
-                                            0)))
+                       (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-f1-b (-acc0)
+                         ej (-list3 (-sym "bit-shift-right") i 5))
+                         ;; core's count of served leaves from this one, asked only past the served run's end
+                         ec (-list4 (-sym "if") (-list3 (-sym "<") i hi) 0
+                                    (-list4 (-sym "if") live (-list2 (-sym "long") (-list3 (vs.reader-host/sym "prog-h-vd-run" "vs.core") s ej)) 0)))
+                         ;; the served run's end: still ahead, else this index plus 32 a served leaf
+                         hi (-list4 (-sym "if") (-list3 (-sym "<") i hi) hi (-f1-plus i (-list3 (-sym "*") 32 ec))))
                          ;; the leaf holding i: its base inside the served run, else 0 (refused, or no kernel vector)
                          lf (-list4 (-sym "if") (-list3 (-sym "<") i hi) walk 0))
+                         eb (-list3 (-sym "bit-and") i -32))
                          ;; its end: the next multiple of 32 or the count (the tail); no kernel vector: one refused run to the end
-                         le (-list4 (-sym "if") live (-list3 (-sym "min") n (-f1-plus (-list3 (-sym "bit-and") i -32) 32)) n)))
+                         le (-list4 (-sym "if") live (-list3 (-sym "min") n (-f1-plus eb 32)) n)))
                      (-f1-recur cx i acc (-f1-flag cx)))
         ;; an element of the leaf in hand: its block is its slot's INNER_OFFSET (slot (i mod 32): @265 + 64 a slot, +16)
         door (-list4 (-sym "if") fresh
                      (-list4 (-sym "if") (-list3 (-sym ">") lf 0)
-                             (-list3 (-sym "let") (-vec2 e (-mm "i32" (-f1-plus lf (-f1-plus 281 (-list3 (-sym "*") 64 (-list3 (-sym "bit-and") i 31))))))
+                             (-list3 (-sym "let")
+                                     (-make-vector
+                                       (-f1-b (-f1-b (-f1-b (-acc0)
+                                         ex (-list3 (-sym "bit-and") i 31))
+                                         ea (-f1-plus lf (-f1-plus 281 (-list3 (-sym "*") 64 ex))))
+                                         e (-mm "i32" ea)))
                                      body-long)
                              body-nth)
                      edge)
