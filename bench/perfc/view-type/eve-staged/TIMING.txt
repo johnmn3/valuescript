@@ -124,3 +124,29 @@ load at end 1.49 1.48 2.09
     -- view 849485d (the values passed straight through) · process 3
        ROW construct a two-field type outside a swap, read one field ns 113.1 bytes 143.9
        ROW construct a four-field type holding another, read one field ns 97.4 bytes 151.9
+
+== THE VIEW'S WORKLOADS BY HOST — eve.perf-view/run! (test/eve/perf_view.cljc, eve's perf suite's own doubling loop, 500 ms a workload) — ns an operation, three processes a side, one host at a time — 11:01 AM ET · load 0.49 1.11 1.44
+   base = unmodified eve 6f52953 plus these workloads only (a local commit, never pushed); view = eve c587754. errors: 0.
+   :deftype-primitive-field-read              base 3 3 5                  view 4 4 5
+   :deftype-serialized-field-read             base 3 4 3                  view 4 4 3
+   :deftype-reference-field-read              base 3826 3795 4234         view 9 11 10
+   :deftype-field-of-reference-read           base 4127 3837 4287         view 12 18 15
+   :deftype-store-and-read                    base 86181 76293 83862      view 43762 63354 72509
+babashka 1.13.230
+   :deftype-construct-outside-swap            base 802734 799804 798828   view 9521 9017 8956
+   :deftype-construct-nested-outside-swap     base 1474609 2046875 1619140 view 15991 11993 15838
+   :deftype-primitive-field-read              base 1079 974 929           view 967 1001 957
+   :deftype-serialized-field-read             base 1076 984 1010          view 811 993 876
+   :deftype-reference-field-read              base 163818 187500 158691   view 1762 1811 2346
+   :deftype-field-of-reference-read           base 165771 176269 170654   view 2368 2925 2716
+   :deftype-store-and-read                    base 2371093 2160156 2304687 view 1033203 1597656 822265
+jolt
+   :deftype-construct-outside-swap            base 295898 261718 250000   view 704 739 718
+   :deftype-construct-nested-outside-swap     base 424804 434570 465820   view 892 1092 1050
+   :deftype-primitive-field-read              base 124 119 133            view 112 146 121
+   :deftype-serialized-field-read             base 141 108 116            view 112 125 144
+   :deftype-reference-field-read              base 12390 10360 20568      view 277 267 259
+   :deftype-field-of-reference-read           base 11413 15243 13534      view 495 370 359
+   :deftype-store-and-read                    base 513671 584960 622070   view 84960 87402 100830
+   read: the two cached-field rows are unchanged on every host; the other five are faster on all three, by one to two orders of magnitude on construction and on reference-field reads. Store-and-read is the smallest gain and still the slowest row (JVM 44-73 us).
+   load at end 1.19 1.32 1.47

@@ -1,0 +1,43 @@
+From c5877547d97efb80a727df1eb30e42abad4773b5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:01:38 +0000
+Subject: [PATCH 10/10] the view's workloads reachable from the babashka and
+ jolt runners (perf-view), as the suite's are
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ test/eve/runner/bb_main.clj   | 4 ++++
+ test/eve/runner/jolt_main.clj | 4 ++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/test/eve/runner/bb_main.clj b/test/eve/runner/bb_main.clj
+index 967236c..fe791a2 100644
+--- a/test/eve/runner/bb_main.clj
++++ b/test/eve/runner/bb_main.clj
+@@ -62,5 +62,9 @@
+     "perf"  (do (require 'eve.perf-suite)
+                 ((resolve 'eve.perf-suite/run!) {:budget-ms (some-> (first args) read-string)})
+                 (System/exit 0))
++    ;; the view's workloads (test/eve/perf_view.cljc), in the suite's form
++    "perf-view"  (do (require 'eve.perf-view)
++                ((resolve 'eve.perf-view/run!) {:budget-ms (some-> (first args) read-string)})
++                (System/exit 0))
+     (do (println "usage: -m eve.runner.bb-main test [ns ...] | smoke [ns ...] | bench [name n mode]")
+         (System/exit 2))))
+diff --git a/test/eve/runner/jolt_main.clj b/test/eve/runner/jolt_main.clj
+index db642b2..7208c6d 100644
+--- a/test/eve/runner/jolt_main.clj
++++ b/test/eve/runner/jolt_main.clj
+@@ -42,5 +42,9 @@
+     "perf" (do (require 'eve.perf-suite)
+                ((resolve 'eve.perf-suite/run!) {:budget-ms (some-> (first args) read-string)})
+                (System/exit 0))
++    ;; the view's workloads (test/eve/perf_view.cljc), in the suite's form
++    "perf-view" (do (require 'eve.perf-view)
++               ((resolve 'eve.perf-view/run!) {:budget-ms (some-> (first args) read-string)})
++               (System/exit 0))
+     (do (println "usage: -m eve.runner.jolt-main test [ns ...]")
+         (System/exit 2))))
+-- 
+2.43.0
+

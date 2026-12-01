@@ -1,10 +1,10 @@
 From 401369a49ec208809963f9b9f1740a43e9e00ecf Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:46:22 +0000
-Subject: [PATCH 8/9] =?UTF-8?q?a=20view=20keeps=20a=20field's=20value=20on?=
- =?UTF-8?q?ce=20read=20(work=20in=20progress=20=E2=80=94=20re-timing=20and?=
- =?UTF-8?q?=20tests=20running):=20a=20reference=20field=20no=20longer=20re?=
- =?UTF-8?q?builds=20its=20child=20view=20on=20every=20read?=
+Subject: [PATCH 08/10] =?UTF-8?q?a=20view=20keeps=20a=20field's=20value=20?=
+ =?UTF-8?q?once=20read=20(work=20in=20progress=20=E2=80=94=20re-timing=20a?=
+ =?UTF-8?q?nd=20tests=20running):=20a=20reference=20field=20no=20longer=20?=
+ =?UTF-8?q?rebuilds=20its=20child=20view=20on=20every=20read?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
