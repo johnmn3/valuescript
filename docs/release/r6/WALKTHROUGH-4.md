@@ -23,3 +23,20 @@ and the leg has no `dist` verb. The checker now adds nothing to the host's envir
 
 Still open on a fresh machine: the first cold `vs dist static` takes longer than 900 s at load 30 (the 36 min
 DISTRIBUTION.md records at load 16–20 still applies). The README says so and does not claim otherwise.
+
+## Re-run on release tip 39b3267895 (merge a5d1a65ccb), 03:2x ET, fresh clone in ~/dsl
+
+At 03:13–03:14 ET another session's `rm -rf` removed the first clone (all of /workspace/bazel-vs-impl). The checks were
+redone from a fresh clone outside /workspace, tools compiled once each from this tree: check-build-gen-fresh PASS x2,
+records 18850 · stale 0 · doubled 0, `bin/vs -e "(+ 1 2 3)"` 6 in 489 ms then 16 ms, and check-examples ex/app-static
+**4/4 PASS** (6 s) ([log](walkthrough-4/app-static-check-on-39b3267895.txt)).
+
+## ex/app-repl (tree a5d1a65ccb)
+
+| run                                                            | result                                                                                                     |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| warm-up: `vs dist dynamic src/app/main.vs -o hello-repl`, `nice timeout 900` | rc 0, 360 s at load 8, 34843360 B (1385 objects); `./hello-repl` prints both README lines   |
+| check-examples ex/app-repl after `git clean`                   | **4/4 PASS**, 14 s total; `vs dist dynamic` 13 s                                                            |
+
+`hello-repl`: ELF 64-bit PIE, dynamically linked, sha256 8bb3721f691971dab4efa1c76cc64d9d544f0fee0d4a257b68180df64d5a9d23.
+Logs: [warm-up](walkthrough-4/app-repl-warm.txt), [check](walkthrough-4/app-repl-check.txt).

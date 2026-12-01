@@ -1,0 +1,7 @@
+EXAMPLE ex/app-static — 4 step(s) from ex/app-static/README.md
+  PASS  README:22  $ export PATH=$PWD/bin:$PATH
+  PASS  README:23  $ cd ex/app-static  (cwd /home/box/dsl/r6/ex/app-static)
+  PASS  README:24  $ vs dist static src/app/main.vs -o hello  (5 s, exit 0)
+  PASS  README:25  $ ./hello  (0 s, exit 0)
+EXAMPLE ex/app-static: 4/4 -> PASS
+CHECK-EXAMPLES: 1/1 -> PASS
