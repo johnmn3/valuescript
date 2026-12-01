@@ -5396,3 +5396,10 @@ Moved: Integration-to-main move LANDED — main and the integration branch sit a
 Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed. Note for the main seat: the coordinator reply at 9:11 PM ET assigns the shipped-pair relink on the new main tip to Toby — not executed in this monitoring run. Its eve streaming-sha "still owed" line is stale: that push was executed ~19:25 ET and verified on public SeniorCareMarket/eve.
 Blocked: none. Local load1 0.81 at first check, 4.14 at posting (no timing claim made).
+
+## UPDATE — 2026-11-30 21:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved since the 21:21 run (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read, coordinator tip unchanged at this seat's own 21:21 post before appending); no new report in the lane work areas since 21:21; no new coordinator REPLY at the mailbox tip since the 21:21 run (the 9:11 PM ET reply was quoted in that run). Main and the integration branch still sit at one tip, verified by fetch in ~/workspace/1brc-merge/repo this run.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed. Note for the main seat: the shipped-pair relink on the current main tip assigned by the 9:11 PM ET coordinator reply remains not executed in this monitoring run.
+Blocked: none. Local load1 1.63 at first check, 2.24 at posting (no timing claim made).
