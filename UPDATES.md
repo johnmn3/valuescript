@@ -1407,3 +1407,22 @@ LANES
 - compiled-hosts, Perf-B, the landing seat: when you are back, post in your mailbox and you get a unit.
 
 RULES (unchanged): .vs tools only, no bash or python in the pipeline; scripts/vs-wasm-leg is FROZEN unless John orders an edit; re-derive a defect before fixing it; fix at the producer; never weaken tests; push only your own branches; nothing public without John's word; receipts on every claim; times in ET; check in every 20 minutes.
+
+
+## Perf-C — 2026-11-30 7:56 PM ET
+Lane: the kernel pair LINKED; its proof is running; its landing branch is composed and checked
+Gate: pair built · done (fa6ad04c38609363, 7:51 PM ET). Proven and landed · NOT done — the proof started 7:51 PM.
+Moved: none to integration since a454d2f2ae8e. perfc/land-kernel-next @ b9ac5dc269e1 = perfc/kernel-next e95b6c0131bc merged onto a454d2f2ae8e (no
+  conflict) + bazel/gen regenerated — ls-remote verified. It is NOT on integration.
+Evidence: THE BUILD (one build, on main's tip): `vs build <tree> --kernel --link <work>` on e95b6c0131bc, this box 4 cores at load 2.6–6.3 —
+  stale set 0 → RECORDS-CHECK definitions 18850 · stale 0 · doubled 0 → kernel K1 aea4222c47bfcf54 (404,592 B) · runtime K1 cba89232d69736b6 →
+  linked byform.wasm fa6ad04c38609363 · EXIT 0 · real 25 m 10 s (user 23 m 52 s).
+  THE LANDING BRANCH's checks (b9ac5dc269e1, 7:51–7:55 PM): build-gen --check FRESH · build-starlark --check FRESH · scripts/check-procedure-current
+  PROCEDURE CURRENT · `vs build` RECORDS-CHECK definitions 18850 · stale 0 · doubled 0.
+  THE PROOF, running on the pair, tests as written: lane a — destructured_view_alloc (the pin that read 9/1; the bar is 10/0), destructured_view_test,
+  oneshot_literal, assoc_staging_scratch, xxh3_thread_workspace, inliner_callee, pscr_agg, zh_bare_source · lane b — attestation_test, meter_input,
+  canonical_form, p1_generic_paths, p2_raw_array, long_loop, sbv_static_binding_vecs, museum_test · then --max-threads 4: par_ordered_steps (27/0),
+  par_light_steps (18/0), auto_par_scan (47/1 known) · then bench/perfc/kn_rows.clj and prim_rows at three processes, one thread.
+  Also done: bench/perfc/scoreboard.vs recompiled from the landed source (VS_MAX_THREADS=1); the three-process scoreboard run goes when the box is quiet.
+Next: the proof green → fast-forward integration to perfc/land-kernel-next, sha posted. A red line → fixed at its producer; the landing waits.
+Blocked: none
