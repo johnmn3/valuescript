@@ -18,7 +18,8 @@
    and CRT, redistributable); for *-apple-darwin -isysroot $SDKROOT (the user's own SDK: `xcrun --show-sdk-path`;
    no Apple file is shipped).
 
-   Env: VS_CC_WASM the module (default $XDG_CACHE_HOME/vs/cc-wasm/llvm.wasm), VS_CC_WASM_RESOURCE (default
+   Env: VS_CC_WASM the module (default $XDG_CACHE_HOME/vs/cc-wasm/llvm-<x86_64|aarch64>.wasm by the host's CPU —
+   X86;WebAssembly or AArch64;WebAssembly, PIN.md — else llvm.wasm there), VS_CC_WASM_RESOURCE (default
    <module's dir>/resource), VS_CC_WASM_ENGINE wasmtime|native|auto (default auto), WASMTIME (default wasmtime),
    VS_AOT (vs-aot, for the native path), VS_CC_WASM_VERBOSE=1 prints each run's argv on stderr."
   {:vs/lang true}
@@ -28,7 +29,25 @@
 (defn- env [k d] (let [v (System/getenv k)] (if (and v (not= v "")) v d)))
 
 (def ^:private home (env "HOME" "/"))
-(def ^:private module (env "VS_CC_WASM" (str (env "XDG_CACHE_HOME" (str home "/.cache")) "/vs/cc-wasm/llvm.wasm")))
+(defn- host-arch
+  "x86_64 | aarch64 | nil: the host's CPU, which picks the module (one native backend per module, PIN.md)"
+  []
+  (let [w (System/getenv "PROCESSOR_ARCHITECTURE")
+        m (or (when (and w (not= w "")) w)
+              (try (let [r (h/proc-run ["uname" "-m"] {:out :capture :err :null})]
+                     (when (= 0 (:exit r)) (str/trim (str (:out r)))))
+                   (catch Exception _ nil)))]
+    (case (str/lower-case (str m))
+      ("x86_64" "amd64") "x86_64"
+      ("arm64" "aarch64") "aarch64"
+      nil)))
+
+(def ^:private module
+  (or (let [v (System/getenv "VS_CC_WASM")] (when (and v (not= v "")) v))
+      (let [d (str (env "XDG_CACHE_HOME" (str home "/.cache")) "/vs/cc-wasm/")
+            a (host-arch)
+            m (when a (str d "llvm-" a ".wasm"))]
+        (if (and m (not (number? (wasi/path-filestat m)))) m (str d "llvm.wasm")))))
 (def ^:private module-dir (let [i (str/last-index-of module "/")] (if i (subs module 0 i) ".")))
 (def ^:private resource (env "VS_CC_WASM_RESOURCE" (str module-dir "/resource")))
 (def ^:private verbose? (= "1" (env "VS_CC_WASM_VERBOSE" "0")))
