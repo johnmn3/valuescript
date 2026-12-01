@@ -2438,3 +2438,14 @@ Evidence: the receipt named above.
 Next: scoreboard on the shipped pair and on this pair → READY for the tip with the delta.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 8:48 AM ET
+Lane: the plan's scoreboard (bench/perfc/scoreboard.vs: prim_rows, VS against JVM Clojure, three processes a side) on the shipped pair and on the stack's third pair. NOT READY yet — two things to settle first.
+Gate: shipped pair fa6ad04c: GEOMEAN VS÷JVM ×16.1 over 31 rows, answers 31/31 (518 s, load 0.6–1.3). The stack's pair 7f48f131: 30 rows printed, then the TOOL stopped ("not a character", rc 1) formatting the 31st and printed no geomean.
+Moved (measured): vec-reduce 1,663.7 [1,609–1,999] → 23.3 [22.7–25.1] ns, ×332.3 → ×4.0 against the JVM's 5.0–5.8 — the row the plan names for U5. The 31st row, lazy-map-reduce, run directly on both pairs reads 12.59 → 2.21 ns an element (faster); the tool choking on it is being reduced to the value that breaks its number formatting.
+To settle before READY: (1) the tool's failure, so the stack has a geomean; (2) several nanosecond-scale rows read higher on the stack's run than on the shipped pair's — kw-eq 29.4 [27.0–30.1] → 34.3 [30.2–36.8], defn-call-long 1.6 [1.5–1.6] → 2.7 [1.7–2.9], defn-call-double 2.1 [2.1–2.2] → 2.5 [2.3–2.6], and long-add, double-add, double-cmp, hof-call the same way with overlapping ranges. None of them contains a reduce, a transducer or a doseq, and the scoreboard runs one side whole and then the other, so this may be the box or the module's layout rather than the code — I do not know yet. Three more processes a side, INTERLEAVED, are running to tell.
+Unmoved, as expected: atom-swap ×317–325 (an unshared atom in a hand-written loop — the next unit, which I will extend from doseq / dotimes to loop / recur for exactly this row), vec-seq-walk ×255–328 and list-walk ×605–854 (a hand-written first / next walk: the seq as a cursor, also next), record rows (the plan's U4; hand gate banked).
+Evidence: scratch sb/shipped.log, sb/stack.log; banked with the READY.
+Next: the interleaved runs and the tool's fix → the stack's geomean → READY, or a named regression if the small rows hold.
+Blocked: nothing.
+QUESTION: none.
