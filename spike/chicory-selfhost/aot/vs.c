@@ -42,13 +42,13 @@
 #include <time.h>
 #include <unistd.h>
 #include "sha256.h"
+#include "engine-sources.h"
 #if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
   #define st_mtim st_mtimespec
   #define st_atim st_atimespec
   #define st_ctim st_ctimespec
 #include <mach-o/dyld.h>
 #endif
-#include "engine-sources.h"
 
 #ifndef VS_ROOT
 #define VS_ROOT ""
@@ -625,18 +625,7 @@ int main(int argc, char **argv) {
      * exec (test/front-key.c points it at a stub), not the engine running here */
     if (!located) die(71, "this executable's own path (to check its engine's sources)", strerror(errno));
     snprintf(outd, sizeof outd, "%s/out", self_aot);
-    /* an engine built without aot/build.c (the Windows gate's and R8's Windows builds compile vs.c directly, and write
-     * no manifest): it runs, and one stderr line per process tree says its sources are not checked — never silent. A
-     * manifest that is there and does not match is STALE below. */
-    char man[PATH_MAX + 32];
-    snprintf(man, sizeof man, "%s/" ENGINE_MANIFEST, outd);
-    if (!exists(man)) {
-      if (!getenv("VS_ENGINE_UNCHECKED_SAID")) {
-        fprintf(stderr, "vs: %s is missing: this engine was not built by aot/build.c, so whether it is current is not "
-                        "checked (aot/build.c writes it).\n", man);
-        setenv("VS_ENGINE_UNCHECKED_SAID", "1", 1);
-      }
-    } else if (engine_stale(self_aot, outd, why, sizeof why)) {
+    if (engine_stale(self_aot, outd, why, sizeof why)) {
       fprintf(stderr,
               "vs: the native engine in %s is STALE: %s.\n"
               "vs: rebuild it:  cc -o %s/build %s/build.c && %s/build\n"

@@ -43,7 +43,7 @@ macOS ARM64, llvm-mingw's Windows-hosted `llvm-mingw-20261117-ucrt-x86_64.zip` (
 | No checkout path compiled in; each tool finds `<aot>` beside itself | `aot/vs.c` self_locate, `aot/vs-aot.c` aot_dir, `aot/vs-embed-native.c` toolchain_init |
 | THE TOOLCHAIN SEAM: the engine's compiler as words in `VS_ENGINE_CC` (pinned LLVM clang today, R8's clang.wasm runner later) | `aot/build.c` cc_prefix |
 | Staleness: `<aot>/out/engine.sources` written by build.c; vs.c checks it every launch; stale → one message, the fix, exit 78 | `aot/engine-sources.h`, `aot/build.c`, `aot/vs.c`, `aot/test/engine-stale.c` |
-| No-engine notice in `bin/vs`: DROPPED (coordinator 11:45 PM ET: it printed on every fresh-clone call and told the user to run cc; John: users never call cc). An engine with no `engine.sources` (built without aot/build.c, e.g. the Windows gate) runs and says once per process tree that its sources are unchecked; a mismatched manifest is STALE, exit 78 | `aot/vs.c` |
+| No-engine notice in `bin/vs`: DROPPED (coordinator 11:45 PM ET: it printed on every fresh-clone call and told the user to run cc; John: users never call cc). The engine check stays strict: no or a mismatched `engine.sources` is STALE, exit 78; the Windows gate writes its manifest at the producer (win32/engine-manifest.c, e239ff41a5) | `aot/vs.c` |
 | Static checks | `test/vs/rules_vs_engine_static_test.vs` |
 
 ## What remains for R8's one native step
