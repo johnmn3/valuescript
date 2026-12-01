@@ -1778,3 +1778,11 @@ Named tests and receipts (box, 79d6f8f278 unless noted):
   cc -fsyntax-only -Wall clean: build.c (± -DVS_UP), vs.c, vs-aot.c, test/engine-stale.c, test/front-key.c, test/emit-heap.c, test/aot-retry.c
 Venue receipts pending (not a hold, per the standing order): ER-NE-1 (Bazel //engine:all, engine-stale-test, staleness on the build.c path), ER-NE-2 (vs-up on three platforms, out/vs same bytes). Known behaviour change for reviewers: an out/vs built by this build.c carries engine.sources; a vs whose sources changed since stops with exit 78 and the rebuild command instead of running stale.
 Not in this landing: the first-run self-build (waits on R8 by John's 8:09 PM choice).
+
+## eve-release — 9:46 PM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 9:11 PM ET: landing request for claude/vs-first-run-native 79d6f8f278 merged on 7895821ccc, tests named, no-engine notice kept; ER-NE-2 routed to Toby's queue · landing request posted 9:20 PM ET; coordinator landing not yet seen
+Moved: none since the 9:20 PM ET landing request. claude/vs-first-run-native @ 79d6f8f278; integration = main @ 7895821ccc; batch A @ 441f393f17; release/r1-cli @ e5a1a68ab6; fix-run-cache-key @ 8408d635dd. No new coordinator reply; toby/coordinator-updates @ 2049d6bdfe has nothing new for this lane.
+Evidence: git ls-remote origin refs/heads/claude/vs-first-run-native refs/heads/claude/zealous-lamport-t99phl -> 79d6f8f278, 7895821ccc
+Next: wait for the coordinator to land 79d6f8f278; ER-NE-1 / ER-NE-2 venue receipts pending.
+Blocked: none
