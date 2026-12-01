@@ -9,11 +9,32 @@
   (:require [clojure.java.io :as io]
             [clojure.string :as str])
   (:import [java.io File FileOutputStream]
+           [java.nio.charset StandardCharsets]
            [java.nio.file Files]
            [java.util.jar Attributes$Name JarEntry JarFile JarOutputStream Manifest]
            [java.util.zip ZipEntry ZipFile]))
 
 (set! *warn-on-reflection* true)
+
+(defn- compiler-version-for-uber
+  "the version the §3.7 key already names, read without loading vs.host.endive-jit (requiring it here would
+   load the runner from source and compile would not write its classes into the app jar)"
+  []
+  (let [ver (fn [^String jar]
+              (when (.isFile (File. jar))
+                (with-open [z (ZipFile. jar)]
+                  (when-let [e (.getEntry z "META-INF/MANIFEST.MF")]
+                    (with-open [in (.getInputStream z e)]
+                      (let [text (String. (.readAllBytes in) StandardCharsets/UTF_8)
+                            attr (fn [k] (some (fn [l] (when (str/starts-with? l (str k ": "))
+                                                         (str/trim (subs l (+ 2 (count k))))))
+                                               (str/split-lines text)))]
+                        (when (= "run.endive/compiler" (attr "Implementation-Title"))
+                          (attr "Implementation-Version"))))))))]
+    (or (some ver (filter #(str/ends-with? % ".jar")
+                          (str/split (System/getProperty "java.class.path") (re-pattern File/pathSeparator))))
+        (when (.isFile (io/file "endive-patch/VERSION")) (str/trim (slurp "endive-patch/VERSION")))
+        (throw (ex-info "cannot stamp compiler version into the app jar" {})))))
 
 (defn- skip? [^String n]
   (or (= n "META-INF/MANIFEST.MF")
@@ -54,6 +75,10 @@
         (with-open [o (JarOutputStream. (FileOutputStream. tmp) mf)]
           (zip-into! o seen in)                     ; the leg and caps.edn first
           (dir-into! o seen classes)                ; the AOT classes (the runner's too)
+          ;; the app jar drops the compiler manifest (skip? META-INF/MANIFEST.MF); stamp the version the §3.7 key
+          ;; already names, so compiler-version inside java -jar is the same string as clojure -M:endive-jit
+          (put! o seen "META-INF/vs/endive-compiler-version"
+                (.getBytes (str (compiler-version-for-uber) "\n") StandardCharsets/UTF_8))
           (doseq [^String p (str/split (System/getProperty "java.class.path") (re-pattern File/pathSeparator))
                   :when (str/ends-with? p ".jar")]
             (zip-into! o seen p)))

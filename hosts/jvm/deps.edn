@@ -138,11 +138,26 @@
                      :jvm-opts ["--enable-native-access=ALL-UNNAMED" "-Xss64m"]
                      :main-opts ["-m" "vs.host.endive-wasm-test"]}
   ;; R4 shape (c): the runnable app jar (java -jar app.jar): clojure -M:endive-uber <in.jar> <out.jar>
-  :endive-uber {:extra-deps {run.endive/compiler {:mvn/version "1.2.0"}
+  ;; the runner it AOT-compiles (vs.host.endive-jit) requires endive-fncache, so this alias uses the patched
+  ;; compiler jar like every other endive alias, not Maven's stock 1.2.0
+  :endive-uber {:extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.7.jar"}
+                             org.ow2.asm/asm {:mvn/version "9.11.1"}
+                             org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                             org.ow2.asm/asm-util {:mvn/version "9.11.1"}
                              run.endive/runtime {:mvn/version "1.2.0"}
                              run.endive/wasm {:mvn/version "1.2.0"}
                              run.endive/wasi {:mvn/version "1.2.0"}}
                 :main-opts ["-m" "vs.host.endive-uber"]}
+  ;; R4 shape (c) live: clojure -M:endive-uber-test builds hello.jar and runs it (JDK 21+)
+  :endive-uber-test {:extra-paths ["test"]
+                     :extra-deps {run.endive/compiler {:local/root "endive-patch/compiler-1.2.0-vs-fncache.7.jar"}
+                                  org.ow2.asm/asm {:mvn/version "9.11.1"}
+                                  org.ow2.asm/asm-commons {:mvn/version "9.11.1"}
+                                  org.ow2.asm/asm-util {:mvn/version "9.11.1"}
+                                  run.endive/runtime {:mvn/version "1.2.0"}
+                                  run.endive/wasm {:mvn/version "1.2.0"}
+                                  run.endive/wasi {:mvn/version "1.2.0"}}
+                     :main-opts ["-m" "vs.host.endive-uber-test"]}
   ;; TD-10 PERF harness, scoreboard row 14 (the museum's in-memory probes, no python): clojure -M:museum <tree> …
   :museum {:main-opts ["-m" "vs.host.museum"]}
   ;; TD-9 PERF harness, scoreboard rows 5/9/15 (native host): clojure -M:native-rows machine|spawn …
