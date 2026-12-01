@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-deftype
 source src/vs/analyzer.vs
-span sha256:dbf1df1d613c852193d61bf6f8d251c788af2a8e7501b753a2e0350fb6863e3c 4208
-module fn fn.wasm sha256:f86d6374d038c881bb62e6341d5e01e5e5ae43ceab9bd63dc74e630a7e16060c 5680 kind=1
+span sha256:b088656301c2221bcb45e91a2a991e6b8bae2bd81ba5632cd07763fc19c19c8c 4499
+module fn fn.wasm sha256:09e17d146121e6e411e7e452edb81883095b0329c4837cde21601cfc222081d5 6336 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "--vs-field/"
@@ -17,18 +17,18 @@ leaf fn 10 "vs.analyzer/native-mutable-fields"
 leaf fn 11 "vs.analyzer/reader-accum-new"
 leaf fn 12 "vs.analyzer/make-vector"
 leaf fn 13 "--vs-nativemut/"
-leaf fn 14 "vs.analyzer-scope/nsc-name"
-leaf fn 15 "vs.analyzer/view-type-ok?"
+leaf fn 14 "vs.analyzer/view-type-ok?"
+leaf fn 15 "vs.analyzer-scope/nsc-name"
 leaf fn 16 "vs.analyzer/reader-accum-push"
 leaf fn 17 "identity"
-leaf fn 18 "vs.analyzer/view-types"
-leaf fn 19 "lookup-value"
-leaf fn 20 "deref"
-leaf fn 21 "vs.analyzer/mx-acc-from"
-leaf fn 22 "vs.analyzer/accumulator-3"
-leaf fn 23 "vs.analyzer/make-list"
-leaf fn 24 "reset!"
-leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 18 "vs.analyzer/rec-layout"
+leaf fn 19 "vs.analyzer/view-types"
+leaf fn 20 "lookup-value"
+leaf fn 21 "deref"
+leaf fn 22 "vs.analyzer/mx-acc-from"
+leaf fn 23 "vs.analyzer/accumulator-4"
+leaf fn 24 "vs.analyzer/make-list"
+leaf fn 25 "reset!"
 leaf fn 26 "vs.analyzer/cljs-lowering?"
 leaf fn 27 "vs.analyzer/cljs-type-form?"
 leaf fn 28 "vs.analyzer/cljs-mutable-fields"

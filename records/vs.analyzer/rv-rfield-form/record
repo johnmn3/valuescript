@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/rv-rfield-form
+source src/vs/analyzer.vs
+span sha256:6d86de8ceb75ffb268f0934f59ed1baca7e8da45de8003f4d889c78bf7148868 1335
+module fn fn.wasm sha256:cbe0ff8798da8d3f7a8fa15efb80a6c7fce8c441d43305cc2de2fa098d14e281 3038 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "get"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/rv-read"
+leaf fn 4 "vs.analyzer/rv-usym?"
+leaf fn 5 "vs.analyzer/scope-local"
+leaf fn 6 "vs.analyzer/view-types"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.analyzer/rv-index"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "prog-h-rfield"
+leaf fn 14 "vs.core"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.analyzer/accumulator-6"
+leaf fn 17 "vs.analyzer/make-list"
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/rec-layout
+source src/vs/analyzer.vs
+span sha256:d92532f0f8a20a063759354ab069b7b6f0caf53cfa0cd82aeebafaeed189bd01 2282
+module fn fn.wasm sha256:6a59a9a4f759fc307ecf144329ca98332f852f31ebbf30ab65695547268c6917 4927 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-map0"
+leaf fn 2 "vs-type"
+leaf fn 3 "vs.core/prog--keyword--1"
+leaf fn 4 "vs.core/rt-passoc"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.core/rt-addr"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "mmap/i32"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.core/rt-type-word"
+leaf fn 13 "greater-than"
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
