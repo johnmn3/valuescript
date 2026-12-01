@@ -1,0 +1,14 @@
+windows-gate on GitHub Actions (johnmn3/valuescript, .github/workflows/windows-gate.yml, windows-latest)
+Route: the engine built ON the runner (MSYS2 MINGW64 gcc via msys2/setup-msys2@v2, Temurin 21), the flags of WINDOWS-GATE.md.
+Gate: fresh checkout (core.autocrlf=false); bin\vs.cmd -e "(+ 1 2 3)" then vs.exe -e "(+ 1 2 3)" timed (6; <= 50 ms).
+All times ET (UTC-5), 2026-11-30.
+
+PROGRESS LOG (one line a run: run, commit, the failing step, the fix pushed after it)
+46554626436 c40aa6df23  setup-msys2: "target not found: mingw-w64-x86_64-wabt" -> wat2wasm from wabt's Windows release (5714108c20)
+46556062814 5714108c20  gate: front sources exit 73 (link failed); trap p exit 72 (wabt 1.0.42 --enable-all emitted import kind 0x7F, Endive refused) -> log dump (ba8ef347c9)
+46557344534 ba8ef347c9  same; logs: the link's 1319 object paths overran CreateProcess's 32767 chars -> gcc response file (dd50221886); wabt pinned 1.0.39, threads+exceptions (827a63dcc3)
+46558703874 827a63dcc3  front linked; front sources exit 2 "no such program file: D:/a/…/front.vs" (guest took D:/ as relative); TRAPS NOW MATCH LINUX: p 134, g 134, a 134, q 1, s 3 -> guest paths /C:/… (f8735a8678, 3cddf1ce2c: the WASI path boundary in vs-load env / bridge argv+env)
+46559884207 f8735a8678  cancelled (superseded by 3cddf1ce2c)
+46560176075 3cddf1ce2c  front sources OK; front compile exit 4 "the native engine is absent: /D:/…/out/vs-aot" (fstatat had no .exe fallback) -> 3fc82ea8a3
+46561668692 3fc82ea8a3  front compile exit 1 "proc: a temporary file: Invalid argument" (TMPDIR handed to host in /C:/ form) -> 908686eeb7
+46563319876 908686eeb7  (started 21:46; still in "the gate" at 22:16 — past every earlier failure point)
