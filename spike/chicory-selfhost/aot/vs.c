@@ -41,6 +41,7 @@
 #include <time.h>
 #include <unistd.h>
 #include "sha256.h"
+#include "engine-sources.h"
 #if defined(__APPLE__)
 #include <mach-o/dyld.h>
 #endif
@@ -558,6 +559,22 @@ int main(int argc, char **argv) {
     if (!*root) root = self_root;
   }
   if (!*root) die(64, "no tree (set VSROOT)", 0);
+  /* THE ENGINE IS CURRENT, or this says so loudly and stops (coordinator 2026-11-30 7:07 / 7:21 PM ET: never a silent
+   * fallback). The engine in <aot>/out records what it was built from (<aot>/out/engine.sources, aot/build.c's last step,
+   * engine-sources.h); a pull that changed one of those sources leaves an engine they no longer describe. A stat per
+   * source while nothing moved. Refreshing it here instead is the bootstrap step (held for John's choice). */
+  {
+    char outd[PATH_MAX + 8], why[PATH_MAX + 256];
+    snprintf(outd, sizeof outd, "%s/out", aotdir);
+    if (engine_stale(aotdir, outd, why, sizeof why)) {
+      fprintf(stderr,
+              "vs: the native engine in %s is STALE: %s.\n"
+              "vs: rebuild it:  cc -o %s/build %s/build.c && %s/build\n"
+              "vs: or run on the wasmtime leg meanwhile:  VS_ENGINE=wasmtime %s/bin/vs ...\n",
+              outd, why, outd, aotdir, outd, root);
+      return 78;
+    }
+  }
   snprintf(ROOT, sizeof ROOT, "%s", root);
   snprintf(AOT, sizeof AOT, "%s/out/vs-aot", aotdir);
   if (!getcwd(CWD, sizeof CWD)) die(71, "the working directory", strerror(errno));
