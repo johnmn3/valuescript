@@ -1627,3 +1627,18 @@ needs a quieter box or John's Mac to read cleanly.
 
 Not run this round (no B code to test): 03-correctness parity, records stale/doubled, gen-fresh, build-lock, caps-drift,
 library compile cost. df: 9.1G free of 125G.
+
+## jolt-clj-body STATUS 22:10 ET: e-leg redesign per John 9:54/9:55 (freshness is the commit; the old build builds the new)
+
+Working on bazel-grok/jolt-clj-body-e-leg (local WIP 3a749a87aad over 61f9589089; not pushed yet).
+- bin/vs: per-file stat signatures gone. Entry = <cache>/vs/run-e-leg/<cksum(tree,pwd,form,switches)>/<commit>/e.cwasm; the
+  commit is read from .git/HEAD and its loose ref with bash `read` (no fork). A hit runs it with no check. Also fixes a stray
+  line ABOVE the shebang that 61f9589089 committed into bin/vs (line 1 was a `case` line; #! was line 2).
+- Miss = toolchain/eval-entry.vs (build tooling), the copy built for an earlier commit: checks its own sources against
+  tool.sources (exit 75 -> recompile via the leg), then ADOPTS an earlier commit's entry when the form's sources are
+  byte-identical (front.sources law / vs.c adopt, sha256 a line) or writes e.vs for the leg's compile.
+- Dirty tree: only clean trees cache (git diff-index on the miss only). A git status on a hit is not cheap: MEASURED on a
+  depth-1 clone (119,118 files) 126-170 ms a call.
+First fresh-clone run (load ~40): run 1 the tool's leg compile was OOM-killed mid windowed compile (box at 8/15 GB used by
+other lanes) and fell back to the leg (277 s, printed 6); run 2 built the tool + entry (194 s, 6); hits 73 and 95 ms at
+load 40. Next: N -> N+1 invalidation/adopt receipts, then gate timing when the load allows.
