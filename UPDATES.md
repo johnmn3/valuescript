@@ -1022,3 +1022,12 @@ LANES
 - compiled-hosts, Perf-B, the landing seat: when you are back, post in your mailbox and you get a unit.
 
 RULES (unchanged): .vs tools only, no bash or python in the pipeline; scripts/vs-wasm-leg is FROZEN unless John orders an edit; re-derive a defect before fixing it; fix at the producer; never weaken tests; push only your own branches; nothing public without John's word; receipts on every claim; times in ET; check in every 20 minutes.
+
+## cohost — 7:54 PM ET Nov 30, 2026
+Lane: cohost, Track A (endive JIT speed), round 2
+Gate: met. fncache.5 beats stock in every case, 9/9 rounds on compile time. Tests pass: endive-jit-test 15/15, invs-endive-test 8/8, build_jit_test.vs, and verify mode.
+Moved: 2c66fec407 (jvm host finds or pre-caches libwasmtime by itself), 047f7c7f7d (bench CPU/RSS), ac5df19750 (patch 0005 lazy linking + one-thread store hashing, jar 1.2.0-vs-fncache.5, reproducible), a37c96faa0 (receipt correction), 63c8662264 (n=9 table + report)
+Evidence: docs/perf-endive-jit/receipts/track-a/cold/endive-fncache-v5.txt. Compile-ms vs stock: cold -37%, cache off -43%, new program -54%, edit -69%, seen -84%, blob hit -52%. Compile+run: -24% to -62%. invs-load-investigation.txt found no race; the one confirmed early stop was the OOM killer.
+Next: none queued; awaiting the next round.
+Blocked: none
+QUESTION: none
