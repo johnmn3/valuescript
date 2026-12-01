@@ -71,3 +71,20 @@ Warm repeat of identical text: 0.030 s (user 0.022 s). The first new expression 
 printer window (~2 s once).
 Trace of one new expression (wall): builder `compile pair` of the form 0.92 s · eval-entry 0.65 s · `wasmtime compile`
 0.58 s (2.2 s user: the whole core again) · leg --print-argv 0.33 s · rebase + link ~0.3 s.
+
+## Step 1b — eval-entry's HASH MEMO (cb4c09e2527), 3:47 AM ET
+eval-entry.vs keeps `<stat-sig> <sha256> <path>` in <cache>/vs/run-e-leg/sha-memo (the front's stat law): the tool
+0.65 s -> 0.17-0.22 s a new expression; its `sources` manifest byte-identical to the old tool's; seed re-minted.
+Trace of one new expression now (load 17.7, wall 2.80 s): builder `compile pair` 0.90 · `wasmtime compile` 0.75 ·
+link 0.32 · leg --print-argv 0.30 · eval-entry 0.17 · rebase 0.11 · git diff-index 0.10 · run 0.07.
+new-expr.vs at load 17-23: 3258 / 4481 / 3906 / 3978 / 3882 / 3258 ms, median 3906, 6/6 ok (the box's load, not the
+change: the trace's per-step times all fell or held).
+## Not landed, and why
+- THE RESIDENT BUILDER: the builder (valuescript.wasm) has no request loop; `compile pair` is one shot (0.30 s of every
+  call is its start: `--version` alone 0.30 s user). The one long-lived compiler, THE SESSION (`vs-embed session lazy
+  macros` on the dev :redef image), is a different image and posture, so its records are not `compile pair`'s — serving
+  -e from it could answer differently. A declared stub in place of the printer's def for the form window was tried
+  (would save the printer's analysis, ~0.2 s): its records and module differ from the def's (cmp), so not taken.
+  Asked for a go on a `serve` loop in boot.vs (QUESTION, bazel-grok/teavm-driver 3c7b1500b4a).
+- THE CORE IMPORTED (John's 3): pairlink copies the template; an importing link is boot.vs's — design and QUESTION posted
+  with it. It would take `wasmtime compile` from 0.6-0.75 s (2.2 s user) to a few ms.
