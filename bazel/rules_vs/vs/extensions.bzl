@@ -28,6 +28,20 @@ exports_files([
     "tree/src/vs/toolchain/build_tags_go.edn",
 ])
 
+# The native engine's sources (bazel/rules_vs/engine: one cc_binary per aot/build.c output, plus term/hosts/c's
+# vs-embed). Exported file by file so //engine names each source; the aot directory's headers and its #include'd .c
+# files are one header set there.
+exports_files(glob([
+    "tree/spike/chicory-selfhost/aot/*.c",
+    "tree/spike/chicory-selfhost/aot/*.h",
+    "tree/spike/chicory-selfhost/aot/vs-interp.sigs",
+    "tree/spike/chicory-selfhost/aot/test/*.c",
+    "tree/spike/chicory-selfhost/aot/test/embed/*.c",
+    "tree/spike/chicory-selfhost/emit-c/spike/modc/*.java",
+    "tree/spike/chicory-selfhost/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java",
+    "tree/term/hosts/c/*.c",
+]))
+
 # What the launcher reads: bin/vs -> scripts/vs-wasm-leg -> the pair under src/vs/kernel/wasm, the C embedder,
 # the sources a worker program requires (vs.toolchain.build-keys from src/). records/ is excluded (the VS leg's
 # records come from the session); bazel/ is excluded (rules_vs itself, and nested workspaces' bazel-* symlinks).
@@ -65,8 +79,11 @@ _vs_tree_repo = repository_rule(
 _tree = tag_class(attrs = {"path": attr.string(doc = "checkout path (absolute, or relative to the workspace root); empty = --repo_env=VS_TREE")})
 
 def _vs_impl(mctx):
+    # --repo_env=VS_TREE stands on its own: with no vs.tree tag the tag list is empty, and VS_TREE is still the tree
+    # (JOB ER-NE-2, frodo: a root module with no vs.tree tag failed analysis here before).
     env = mctx.getenv("VS_TREE", "")
-    paths = [env or t.path for m in mctx.modules for t in m.tags.tree]
+    tags = [t.path for m in mctx.modules for t in m.tags.tree]
+    paths = [env] if env else tags
     if len(paths) != 1 or not paths[0]:
         fail("rules_vs: exactly one vs.tree(path=...) (or --repo_env=VS_TREE=...) is required, got %s" % paths)
     _vs_tree_repo(name = "vs", path = paths[0])

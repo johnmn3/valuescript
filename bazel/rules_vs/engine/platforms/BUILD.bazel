@@ -1,0 +1,29 @@
+# The native engine's target platforms (bazel/rules_vs/engine). Build for one with --platforms=//engine/platforms:<name>.
+# Each resolves to the engine's LLVM toolchain, clang + lld (MODULE.bazel says why): toolchains_llvm's LLVM 23.1.5 for
+# linux_x86_64 and darwin_arm64 (darwin built on a Mac, with its SDK), llvm-mingw's x86_64-w64-mingw32 for windows_x86_64
+# (no MSVC; exec linux_x86_64).
+package(default_visibility = ["//visibility:public"])
+
+platform(
+    name = "linux_x86_64",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+)
+
+platform(
+    name = "darwin_arm64",
+    constraint_values = [
+        "@platforms//os:macos",
+        "@platforms//cpu:aarch64",
+    ],
+)
+
+platform(
+    name = "windows_x86_64",
+    constraint_values = [
+        "@platforms//os:windows",
+        "@platforms//cpu:x86_64",
+    ],
+)
