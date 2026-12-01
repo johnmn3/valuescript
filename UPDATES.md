@@ -2426,3 +2426,15 @@ Evidence: scratch xf/proof3.log section D (banked on the tip with E).
 Next: E (nine files run directly at four threads, running) → the plan's scoreboard on the shipped pair and on this one → READY for the tip.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 8:24 AM ET
+Lane: the cursor stack on its third pair 7f48f131a75a4710 (tip perfc/doseq-cursor c8abaf3cf9f) — the proof is through; the plan's scoreboard is running (shipped pair first).
+Gate: R, Q, D, E done and banked on the tip (bench/perfc/runs-2026-12-01/stack-proof-7f48f131a75a4710.txt, beside the second pair's). READY follows the scoreboard.
+Moved: perfc/doseq-cursor c8abaf3cf9f.
+E, nine files run directly at four threads: xf_chunk 399/0 · doseq_cursor 201/0 · vec_cursor 74/0 · par_ordered_steps 27/0 · par_light_steps 18/0 · long_loop 16/0 · comp_transducers 6/0 · auto_par_scan 47/1 (the shipped pair's own `(split-as-cores? 0)`) · c9_long_loop 89/2.
+Those two were MY new "the gain is kept" pins, and the fault was the pins': I took them over 1,000-long sources from one-thread readings, and at four threads a 1,000-long source splits into the parallel path. Measured before touching them (blocks a call, shipped | this pair): at four threads `(reduce max 0 v)` 1,460 | 1,460 and `(reduce + 0 a-range)` 692 | 692 — the parallel path reads the same on both, nothing regressed; over 100 elements (one slice at any thread count, this file's own convention) 113 | 5 and 132 | 35. Re-pinned over 100 elements with the sources built outside the measured call (my first re-pin built the vector inside it and failed on the vector's own blocks): c9_long_loop 91/0 at one thread, at four, and under vs test; on the shipped pair the gain pins fail, as they must.
+Noted, not claimed: at four threads a 1,000-long `(reduce max 0 v)` costs 1,460 blocks on every pair where one thread costs 5 here — the engine's slice floor (117) splits what the loop does faster whole. The stage-less `+` already has its own floor (32,768); the other reducers do not.
+Evidence: the receipt named above.
+Next: scoreboard on the shipped pair and on this pair → READY for the tip with the delta.
+Blocked: nothing.
+QUESTION: none.
