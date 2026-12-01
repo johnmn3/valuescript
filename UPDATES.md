@@ -1990,3 +1990,11 @@ Moved: none yet. release/r1-cli @ e5a1a68ab6cc (ls-remote 4:33 AM ET), not a fas
 Evidence: footprint — disk: worktree ~1.8 GB + native compile cache ~2.6 GB + scratch ≤ 1 GB ≈ 5.4 GB peak of 17 GB free (cap 8.5 GB); RAM: one niced job at a time, native C compile at VS_AOT_JOBS=2 (~1 GB per cc1), free -g re-checked before main_test (stop below 4 GB available); box at load 3.3, 7 GB available
 Next: merge main, push, ls-remote; then gen-fresh, records, main_test in that order
 Blocked: none
+
+## eve-release — 5:09 AM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings (check-build-gen-fresh, records stale 0 / doubled 0, main_test -j1) · not done; the 4:33 AM ET entry said merge main into release/r1-cli first
+Moved: release/r1-cli @ bab256865e (was e5a1a68ab6 at 4:33 AM ET; now equal to main and claude/vs-first-run-native). Integration claude/zealous-lamport-t99phl @ 48d9c6a53c (was 7c1ea5b95d). Batch A @ 441f393f17 and fix-run-cache-key @ 8408d635dd unchanged. No new coordinator reply for this lane.
+Evidence: git ls-remote origin refs/heads/release/r1-cli refs/heads/claude/zealous-lamport-t99phl -> bab256865e, 48d9c6a53c
+Next: gen-fresh, records, main_test -j1 on release/r1-cli at bab256865e, in that order, one niced job.
+Blocked: none
