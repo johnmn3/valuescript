@@ -90,7 +90,7 @@
         seeds (set (filter (fn [id] (not= (get ds id) (get-in g [:units id :digest]))) (keys ds)))]
     (eng/edit g seeds
               (into {} (map (fn [id] [(get-in g [:units id :path]) (get ds id)]) seeds))
-              (into {} (map (fn [id] [id (get ds id)]) seeds)))))
+              (select-keys ds seeds))))
 
 (defn plan
   "what build! would run now, executing nothing: the planned actions' labels in dependency order"
