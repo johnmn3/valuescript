@@ -200,6 +200,127 @@ if [ -d "$packc/vs-tools" ]; then
   mkdir -p "$aot/prebuilt/tools"
   find "$packc/vs-tools" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' \) -exec cp -a {} "$aot/prebuilt/tools/" \;
 fi
+
+# ── first-run programs: same cache keys the client looks up ──────────────────
+# Compile every module a fresh `bin/vs` can invoke (REPL, file run, src, tools,
+# edit, build, nREPL engine) under $XDG_CACHE_HOME, then harvest the cache into
+# prebuilt/ and install each wasm's AOT object. The release gate (gate.sh) then
+# runs those paths with VS_AOT_NO_COMPILE=1.
+run_to() {
+  local sec=$1; shift
+  [ "${1:-}" = "--" ] && shift
+  python3 -c '
+import subprocess, sys
+sec = int(sys.argv[1]); cmd = sys.argv[2:]
+p = subprocess.Popen(cmd)
+try:
+    sys.exit(p.wait(timeout=sec))
+except subprocess.TimeoutExpired:
+    p.terminate()
+    try: p.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        p.kill(); p.wait()
+    sys.exit(124)
+' "$sec" "$@"
+}
+gap() { echo "GAP: $*" | tee -a "$dest/GAPS-$host.txt"; }
+hello="$tree/toolchain/engine-prebuilt/gate/hello.vs"
+
+# REPL + host: the real client path (edit-compile into vs-edit/repl-<key>.wasm).
+echo "build-and-pack: compiling the REPL (repl.vs + host.vs) via bin/vs --repl"
+set +e
+printf ':quit\n' | run_to 1200 -- "$tree/bin/vs" --repl
+ec=$?
+set -e
+if [ "$ec" -ne 0 ] && [ "$ec" -ne 124 ]; then
+  gap "REPL compile/run failed (exit $ec)"
+elif [ ! -d "$packc/vs-edit" ] || ! find "$packc/vs-edit" -name 'repl-*.wasm' | grep -q .; then
+  gap "REPL did not produce vs-edit/repl-*.wasm"
+else
+  echo "build-and-pack: REPL landed in vs-edit:"
+  ls -l "$packc/vs-edit"/repl*.wasm "$packc/vs-edit"/repl*.names 2>/dev/null || true
+fi
+
+# File-run fixture: compile + run so AOT objects and the compile cache exist.
+if [ -f "$hello" ]; then
+  echo "build-and-pack: compile + run gate fixture $hello"
+  mkdir -p "$packc/gate-out"
+  set +e
+  "$tree/bin/vs" compile "$hello" -o "$packc/gate-out/hello.wasm"
+  cec=$?
+  "$tree/bin/vs" "$hello"
+  rec=$?
+  "$tree/bin/vs" count "$hello" >/dev/null
+  "$tree/bin/vs" eval "$hello" >/dev/null
+  set -e
+  if [ "$cec" -eq 0 ] && [ -f "$packc/gate-out/hello.wasm" ]; then
+    install_obj "$packc/gate-out/hello.wasm" gate-hello
+    if [ -f "$packc/gate-out/hello.threads.wasm" ]; then
+      install_obj "$packc/gate-out/hello.threads.wasm" gate-hello.threads
+    fi
+  else
+    gap "gate fixture compile failed (exit $cec)"
+  fi
+  if [ "$rec" -ne 0 ]; then gap "gate fixture run failed (exit $rec)"; fi
+else
+  gap "missing gate fixture $hello"
+fi
+
+# src, dwarf, detranspile, dist, attach-names: compile the tools / programs the verbs use.
+set +e
+"$tree/bin/vs" src "$hello" >/dev/null
+[ -f "$packc/gate-out/hello.wasm" ] && "$tree/bin/vs" detranspile "$packc/gate-out/hello.wasm" -o "$packc/gate-out/hello.dt"
+[ -f "$packc/gate-out/hello.wasm" ] && "$tree/bin/vs" dwarf "$packc/gate-out/hello.wasm" -o "$packc/gate-out/hello.dwarf.wasm"
+"$tree/bin/vs" dist >/dev/null
+# attach-names is pulled in by a --debug compile; compile with --debug if supported
+"$tree/bin/vs" compile "$hello" --debug -o "$packc/gate-out/hello-debug.wasm" >/dev/null
+# test --list should not need a heavy runner but warms whatever it touches
+VS_TEST_DIR="$tree/toolchain/engine-prebuilt/gate" "$tree/bin/vs" test --list >/dev/null
+# vs-build (edit-compile of toolchain/vs-build.vs); --plan is enough
+run_to 600 -- "$tree/bin/vs" build --plan
+# editor (veil/edit.vs); kill once compile finishes / vs-term starts
+if [ -x "$out/vs-term" ] || [ -x "$out/vs-term.exe" ]; then
+  run_to 600 -- "$tree/bin/vs" edit --no-open "$hello"
+fi
+# nREPL engine wasm (also used by repl/vs-nrepl)
+if [ -f "$tree/repl/nrepl.vs" ]; then
+  compile_tool "$tree/repl/nrepl.vs" "$aot/prebuilt/eval-any/nrepl.wasm" nrepl || gap "nrepl compile failed"
+fi
+set -e
+
+# Harvest client caches into the tarball and install AOT objects for every wasm.
+harvest_dir() { # harvest_dir <cache-subdir> <prebuilt-subdir>
+  local src="$packc/$1" dest="$aot/prebuilt/$2"
+  [ -d "$src" ] || return 0
+  mkdir -p "$dest"
+  # copy the tree as the client will look it up (files only, keep basenames at the dest root
+  # for vs-edit / vs-tools / vs-src; keep relative dirs for vs/compile etc.)
+  while IFS= read -r rel; do
+    f="$packc/$rel"
+    tail="${rel#"$1"/}"
+    mkdir -p "$dest/$(dirname "$tail")"
+    cp -a "$f" "$dest/$tail"
+  done < <(cd "$packc" && find "$1" -type f \( -name '*.wasm' -o -name '*.names' -o -name '*.so' -o -name 'module.so' \))
+  # AOT every wasm so a fresh vs-aot hits prebuilt/<content-key>/$HOST/module.so
+  while IFS= read -r w; do
+    [ -n "$w" ] || continue
+    echo "build-and-pack: harvest AOT $(basename "$w")"
+    install_obj "$w" "cache-$(basename "$w" .wasm)" || gap "AOT failed for $w"
+  done < <(find "$src" -type f -name '*.wasm')
+}
+harvest_dir vs-edit vs-edit
+harvest_dir vs-tools vs-tools
+harvest_dir vs-src vs-src
+# vs/compile and vs/run-fast are path-keyed (run-cache-key includes the tree path);
+# we still AOT their wasm (content key) but do not rely on seeding those caches.
+if [ -d "$packc/vs" ]; then
+  while IFS= read -r w; do
+    [ -n "$w" ] || continue
+    echo "build-and-pack: harvest AOT $(basename "$w") from vs/ cache"
+    install_obj "$w" "cache-$(basename "$w" .wasm)" || gap "AOT failed for $w"
+  done < <(find "$packc/vs" -type f -name '*.wasm')
+fi
+
 unset XDG_CACHE_HOME
 
 bash "$tree/toolchain/engine-prebuilt/pack.sh" "$host" "$aot" "$dest"

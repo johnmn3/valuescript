@@ -22,6 +22,14 @@ a clang.wasm self-build. A host with no pin, a digest mismatch, or a pin that is
 immediately (exit 69) with a message; it does not compile. `VS_PREBUILT=0` is the explicit developer self-build
 (`vs_boot`, clang.wasm). `VS_ENGINE=wasmtime` still uses the interpreter leg.
 
+A platform is pinned only after `toolchain/engine-prebuilt/gate.sh` passes on that host: every `bin/vs` path
+(REPL, `-e`, file run, compile, eval, count, src, dwarf, detranspile, dist, test, build, edit, inspect,
+`--help` / `--version` / `-Sdescribe`, plus `vs-aot` and `repl/vs-nrepl --help`) is run on a fresh cache with
+`VS_AOT_NO_COMPILE=1` and `cc` / clang.wasm hidden. The pack must include each module those paths look up
+(`vs-edit/repl-<key>.wasm` and `repl-host-<key>.wasm`, the gate fixture's AOT object, `vs-src`, `vs-tools`,
+…) under the exact key the client computes. The workflow runs this gate as a step on every non-Windows
+platform; a failing gate is not pinned or merged.
+
 The `darwin-aarch64` pin (artifact `4cab56a9dd1`, macos-15, source 1d015e06cfb) ships the engine, the AOT objects for
 the front, kernel, `core+lib`, `core+rx` and `core+rx+lib`, and the packed `eval-any`, `eval-snap` and
 `attach-sourcemap` tools. `vs.host` now serves `proc` `cwd` on Darwin via `posix_spawn_file_actions_addchdir_np`

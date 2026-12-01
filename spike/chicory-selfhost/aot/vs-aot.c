@@ -1397,6 +1397,16 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
     fprintf(stderr, "vs-aot: fetched module %.12s (key %.12s) from store\n", mhex, key);
     return 1;
   }
+  /* VS_AOT_NO_COMPILE: the engine-prebuilt release gate. A missing prebuilt must fail immediately
+   * rather than start clang.wasm / the host cc (John 2026-12-01: every first-run path, zero compiles). */
+  {
+    const char *noc = getenv("VS_AOT_NO_COMPILE");
+    if (noc && noc[0] && strcmp(noc, "0") != 0) {
+      fprintf(stderr, "vs-aot: VS_AOT_NO_COMPILE: no prebuilt for %s (key %.16s); refusing to compile\n",
+              CUR_MODULE, key);
+      exit(69);
+    }
+  }
   if (!exists(built)) {
     char failed[4400];
     const char *retry = getenv("VS_AOT_RETRY");

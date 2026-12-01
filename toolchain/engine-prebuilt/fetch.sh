@@ -7,19 +7,25 @@ tree="${1:?usage: fetch.sh <tree-root>}"
 pin="$tree/toolchain/engine-prebuilt/pin.h"
 aot="$tree/spike/chicory-selfhost/aot"
 out="$aot/out"
-# Seed <cache>/vs-tools from the packed tools (attach-sourcemap-<key>.wasm, …) so a later
-# front compile does not rebuild them. Harmless when the directory is absent.
-seed_tools() {
-  local src="$aot/prebuilt/tools"
+# Seed packed first-run caches (vs-tools, vs-edit, vs-src) so a fresh `bin/vs` never
+# recompiles the REPL, attach-sourcemap, src, etc. Harmless when a directory is absent.
+seed_dir() { # seed_dir <prebuilt-subdir> <cache-subdir>
+  local src="$aot/prebuilt/$1"
   [ -d "$src" ] || return 0
-  local dest="${XDG_CACHE_HOME:-$HOME/.cache}/vs-tools"
-  mkdir -p "$dest"
-  local f b
-  for f in "$src"/*; do
-    [ -f "$f" ] || continue
-    b=$(basename "$f")
-    if [ ! -e "$dest/$b" ]; then cp -a "$f" "$dest/$b"; fi
+  local dest="${XDG_CACHE_HOME:-$HOME/.cache}/$2"
+  local rel ddir
+  # walk the packed tree; skip existing dest files (do not clobber a newer cache)
+  (cd "$src" && find . -type f) | while read -r rel; do
+    rel=${rel#./}
+    ddir="$dest/$(dirname "$rel")"
+    mkdir -p "$ddir"
+    if [ ! -e "$dest/$rel" ]; then cp -a "$src/$rel" "$dest/$rel"; fi
   done
+}
+seed_tools() {
+  seed_dir tools vs-tools
+  seed_dir vs-edit vs-edit
+  seed_dir vs-src vs-src
 }
 
 # Windows names vs.exe
