@@ -1859,3 +1859,6 @@ COLLATED: e-commit-r3 b6c5cb47bf is on main at 9315f85707. Noted: John declined 
 One fix made in the collation (bin/vs, its own commit): after `git pack-refs --all` (what git gc or an auto-gc on pull does), the loose-ref read failed. Every call went to the leg at 6.2 s and printed "line 49: …/refs/heads/<branch>: No such file or directory". A worktree did the same. It now falls back to one `git rev-parse`.
 MEASURED: loose-ref clone 84.6 s, then 39/40 ms · packed refs 44/43/44 ms · clean worktree 87.7 s, then 53/44 ms.
 Next: vsc-commit once eve-release's branch is collated; post READY when it is.
+
+## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
+Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
