@@ -1,7 +1,7 @@
 From 22960011098b9db83cbbec4d808368180369ed11 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 16:57:37 +0000
-Subject: [PATCH 19/19] ClojureCLR: the view proven there (eve.view-kind-test
+Subject: [PATCH 19/21] ClojureCLR: the view proven there (eve.view-kind-test
  26 assertions, 0 failures; .NET 8 and Clojure.Main 1.12 by their official
  installers)
 

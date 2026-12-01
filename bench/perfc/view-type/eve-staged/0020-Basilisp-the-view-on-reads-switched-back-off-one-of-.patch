@@ -1,0 +1,53 @@
+From 23b38d5ce962e67bf6264baf8cf378d652cd26ab Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 18:14:41 +0000
+Subject: [PATCH 20/21] =?UTF-8?q?Basilisp:=20the=20view=20on=20reads=20swi?=
+ =?UTF-8?q?tched=20back=20off=20=E2=80=94=20one=20of=20three=20full=20runs?=
+ =?UTF-8?q?=20of=20its=20workloads=20hung=20at=20the=20reference-field=20r?=
+ =?UTF-8?q?ead=20(five=20isolated=20runs=20did=20not);=20the=20constructor?=
+ =?UTF-8?q?'s=20view=20there=20stays?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ src/eve/atom.cljc | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/src/eve/atom.cljc b/src/eve/atom.cljc
+index 6bcca1c..1550bc8 100644
+--- a/src/eve/atom.cljc
++++ b/src/eve/atom.cljc
+@@ -1430,7 +1430,8 @@
+   "The registered view read, loading eve.view (which registers it) the first
+    time a read needs it — a program that reads an atom need not have required
+    eve.view (or eve.alpha) first. ::none caches its absence (a host where
+-   eve.view does not load)."
++   eve.view does not load, or where the view on reads is not enabled yet:
++   basilisp)."
+   []
+   (let [h @view-read-hook]
+     (cond
+@@ -1438,12 +1439,12 @@
+       (= ::none h) nil
+       :else #?(:cljs nil
+                :clje nil
+-               ;; basilisp has the flat layer and eve.view loads there (MEASURED 2026-12-01, basilisp 0.5.1: with
+-               ;; eve.view required, a deftype read out of an atom is its view over the block). John, 2026-12-01: no
+-               ;; flat kind between an atom and an IO edge — so a read here loads the view as on every other host.
+-               :lpy (do (try (require 'eve.view) (catch Exception _ nil))
+-                        (let [h @view-read-hook]
+-                          (if (fn? h) h (do (reset! view-read-hook ::none) nil))))
++               ;; basilisp: a read answers the flat kind, as before. With eve.view loaded a read there IS the view
++               ;; (MEASURED 2026-12-01, basilisp 0.5.1: PerfWidget__View over eve.view.SlabSource; the three-kinds
++               ;; test passes; a reference-field read 197,509 -> 8,056 ns) — but one of three full runs of the view's
++               ;; workloads HUNG at the reference-field read until its 40-minute limit (five isolated runs of that
++               ;; workload did not). Not enabled until that hang is understood; the constructor's view is unaffected.
++               :lpy (do (reset! view-read-hook ::none) nil)
+                :default (do (try (requiring-resolve 'eve.view/wrap)
+                                  (catch #?(:cljd dynamic :cljr Exception :glj go/any :jank jank.runtime.object_ref :default Throwable) _ nil))
+                             (let [h @view-read-hook]
+-- 
+2.43.0
+

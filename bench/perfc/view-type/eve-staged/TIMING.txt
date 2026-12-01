@@ -186,3 +186,8 @@ jolt
 == 12:07 PM ET — ClojureCLR
   installed here by the official installers (dotnet-install.sh --channel 8.0; dotnet tool install -g Clojure.Main --version '1.12.*'). bb test:cljr eve.view-kind-test with the view: 5 tests, 26 assertions, 0 failures, 0 errors — a ninth target proven.
   NOT timed: eve's perf suite does not load on this ClojureCLR on unmodified eve either (Syntax error (ParseException) compiling try at eve/wire.cljc:80:9, both trees), and the view's workloads use its measuring loop.
+
+== 01:14 PM ET — Basilisp's read door switched BACK OFF
+  on a quieter box the view's workloads were re-taken on Basilisp; the view tree's first full run printed four rows and then HUNG at :deftype-reference-field-read until its 2,400 s limit (the earlier full run had completed it at 8,056 ns). Five isolated 420-s runs of the read workloads on the same tree all completed in 5-6 s (reference field 7,583-7,980 ns; store and read 7,218,750). One hang in three full runs, cause not found.
+  so eve.atom's :lpy branch is as it was (a read answers the flat kind); the constructor's view on Basilisp stays; the three-kinds test no longer asks Basilisp for a view on a read. Basilisp's earlier 'reads gain' figures stand as measured with the door on, and are NOT what the patches give now.
+  eight targets answer the view at all three doors (JVM, babashka, jolt, ClojureScript, nbb, Glojure, jank, ClojureCLR); Basilisp at the constructor and the store only.

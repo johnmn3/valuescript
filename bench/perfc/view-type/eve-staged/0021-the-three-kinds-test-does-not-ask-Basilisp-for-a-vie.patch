@@ -1,0 +1,29 @@
+From fe220127423161c682232885e5ab579ecf9663fa Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 18:14:58 +0000
+Subject: [PATCH 21/21] the three-kinds test does not ask Basilisp for a view
+ on a read (its read door is off again)
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ test/eve/view_kind_test.cljc | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/test/eve/view_kind_test.cljc b/test/eve/view_kind_test.cljc
+index 7504095..376d0f2 100644
+--- a/test/eve/view_kind_test.cljc
++++ b/test/eve/view_kind_test.cljc
+@@ -80,7 +80,9 @@
+         w (widget)]
+     (reset! a w)
+     (let [r @a]
+-      (when (view-host?)
++      ;; basilisp's reads still answer the flat kind (eve.atom view-read-fn: the view on reads is not enabled there —
++      ;; a hang, MEASURED 2026-12-01); every other host that constructs a view reads one
++      (when (and (view-host?) #?(:lpy false :default true))
+         (is (view? r))
+         (is (view? (vk-part r)) "a reference field of a view is a view of the same read")
+         (is (identical? (vk-part r) (vk-part r)) "a field is read once a view"))
+-- 
+2.43.0
+
