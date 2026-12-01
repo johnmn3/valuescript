@@ -5,7 +5,7 @@
    · every tree source the targets name exists in the tree, and the @vs repo exports it (vs/extensions.bzl);
    · no target compiles a checkout path in (no -DVS_ROOT, -DVS_AOT_DIR, -DVSEN_AOT_DIR), so the outputs cache by
      content; the C finds its sources beside itself instead (vs.c self_locate, vs-aot.c SELF_AOT);
-   · MODULE.bazel's pins equal the tree's: the Endive jar = spike/chicory-selfhost/pins.sha256's wasm-1.2.0.jar, the
+   · the engine extension's pins (engine/extensions.bzl, used by MODULE.bazel) equal the tree's: the Endive jar = spike/chicory-selfhost/pins.sha256's wasm-1.2.0.jar, the
      linux wasmtime c-api = term/hosts/c/build's SHA; the darwin one is a 64-hex sha256;
    · both platforms, linux_x86_64 and darwin_arm64, are declared."
   (:require [clojure.test :refer [deftest is testing]]
@@ -15,6 +15,7 @@
 (def AOT "spike/chicory-selfhost/aot/")
 (def build (slurp (str R "engine/BUILD.bazel")))
 (def module (slurp (str R "MODULE.bazel")))
+(def engine-ext (slurp (str R "engine/extensions.bzl")))
 (def ext (slurp (str R "vs/extensions.bzl")))
 (def build-code
   "engine/BUILD.bazel without its comments: what Bazel reads (the header names the flags it does NOT pass)."
@@ -82,10 +83,10 @@
     (is (str/includes? (slurp (str AOT "vs-embed-native.c")) "if (*VSEN_AOT_DIR) snprintf(aot_dir"))))
 
 (defn- module-sha
-  "The sha256 = \"…\" of the MODULE.bazel repo rule named n."
+  "The sha256 = \"…\" of the engine extension's repo rule named n (engine/extensions.bzl)."
   [n]
-  (let [i (str/index-of module (str "name = \"" n "\""))
-        tail (subs module i)]
+  (let [i (str/index-of engine-ext (str "name = \"" n "\""))
+        tail (subs engine-ext i)]
     (second (re-find #"sha256 = \"([0-9a-f]+)\"" tail))))
 
 (defn- line-field
@@ -123,3 +124,10 @@
       (testing n
         (is (re-matches #"[0-9a-f]{64}" (or (module-sha n) "")))
         (is (str/includes? build (str "\"@" n "//:wasmtime\"")))))))
+
+(deftest module-bazel-keeps-only-the-sister-pins
+  (testing "the engine's downloads come through its extension, not MODULE.bazel (whose 64-hex pins are the five sisters')"
+    (is (str/includes? module "engine = use_extension(\"//engine:extensions.bzl\", \"engine\")"))
+    (is (str/includes? module "use_repo(engine, \"endive_wasm_jar\", \"wasmtime_c_api_darwin_arm64\", \"wasmtime_c_api_linux_x86_64\", \"wasmtime_c_api_windows_x86_64\")"))
+    (doseq [n ["endive_wasm_jar" "wasmtime_c_api_linux_x86_64" "wasmtime_c_api_darwin_arm64" "wasmtime_c_api_windows_x86_64"]]
+      (testing n (is (not (str/includes? module (str "name = \"" n "\""))))))))
