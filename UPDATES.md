@@ -1841,3 +1841,47 @@ Blocked: none
 - Batch C was recomposed onto integration 087cff5c24 as fd539634ff (19:04 ET), and main is now 20bed3a361.
 - main has r4-dist through 93e28364b3. It does **not** have the heap cap 1435a4807e, or the walk 7/8 receipts c457c359d8..d0ccb201f5.
 - **Ask:** take 1435a4807e (vs-aot.c and test/emit-heap.c) as a follow-up onto main. Without it, a cold `vs dist`/`vs-aot --build` of the kernel can be taken by the OOM killer under load (walk 7). Walk 8 proved it on 25868c2d3e. The cap only touches lines that are unchanged in Batch C's vs-aot.c, so it should apply to fd539634ff cleanly. I haven't tried that or walked it on main.
+
+## teavm-driver — 19:45 ET R4-Windows INVENTORY (before the port)
+Lane: R4-Windows (John via coordinator 19:21: "We need a solution for windows too.")
+Gate: not done (inventory posted; port, vs.exe, cross-compile, gate script next)
+Moved: release/r4-windows cut from integration 4287de4ebc, pushed; docs/release/WINDOWS-INVENTORY.md @ 771bb721e7
+Evidence: 24 files scanned (aot/*.c *.h, aot/test, term/hosts/c); per-file line numbers in the doc's appendix
+Toolchain: mingw-w64 gcc 14 (posix threads) — same -O2/-fPIC/-shared recipe vs-aot composes, winpthreads covers pthreads/clock/readdir; wasmtime 45.0.1 x86_64-mingw C API (released zip, sha 5d4a18aa). wine64 10 on the box for smoke only.
+
+| Category | Lines/files | Windows equivalent |
+|---|---|---|
+| spawn/wait/kill, execv | 145/17 | CreateProcessW + WaitForSingleObject/GetExitCodeProcess; no execv: spawn, wait, exit with child's code |
+| fd I/O, pipes | 144/16 | mingw _pipe/_dup2/_read; pread/pwrite → ReadFile/WriteFile+OVERLAPPED |
+| poll | 15/4 | WSAPoll / PeekNamedPipe / WaitForMultipleObjects |
+| dlopen/dlsym | 16/5 | LoadLibraryW/GetProcAddress |
+| .so naming, -rdynamic back-binding | 65/11 | module.dll; PE can't leave vs_* undefined → 9-entry host shim table linked into each DLL (vsmod.h, ModC unchanged) |
+| mmap/mprotect 8 GiB guard window | 35/5 | VirtualAlloc RESERVE/NOACCESS + COMMIT on grow; file maps MapViewOfFile(3) |
+| atomics wait | 49/7 | already mutex+condvar buckets → winpthreads as is (WaitOnAddress optional) |
+| signals (SEGV trap, INT/TERM, TSTP) | 79/14 | AddVectoredExceptionHandler (ACCESS_VIOLATION, STACK_OVERFLOW) → trap; SetConsoleCtrlHandler |
+| setjmp/longjmp | 19/4 | mingw; longjmp from a redirected context, not inside the VEH |
+| rename/EXDEV/unlink | 80/10 | MoveFileExW(REPLACE_EXISTING\|COPY_ALLOWED) — CRT rename fails over an existing file (the cache law publishes by rename) |
+| readdir/nftw | 41/6 | readdir mingw; nftw → FindFirstFileW/FindNextFileW |
+| mkdir/mkdtemp | 38/13 | _mkdir(1-arg); GetTempPathW + CreateDirectoryW |
+| stat/access/chmod | 84/17 | _stat64; X_OK → exists; chmod no-op |
+| symlinks, /proc/self/exe | 18/12 | GetModuleFileNameW; lstat → stat |
+| sysconf/rlimit | 5/4 | GetSystemInfo / GetActiveProcessorCount; stack via -Wl,--stack |
+| realpath/getcwd/PATH_MAX | 89/13 | GetFullPathNameW (+GetFinalPathNameByHandleW) |
+| unistd misc | 59/15 | mingw |
+| pthreads | 309/10 | winpthreads |
+| clock_gettime/nanosleep | 27/12 | winpthreads |
+| environ/setenv | 79/13 | _environ; _putenv_s |
+| termios/ioctl | 9/1 | Get/SetConsoleMode VT, GetConsoleScreenBufferInfo |
+| sockets | 23/2 | Winsock2 |
+| random | 1/1 | BCryptGenRandom |
+| backtrace | 4/2 | CaptureStackBackTrace |
+| locks (mkdir+pid) | 12/4 | same; liveness via OpenProcess |
+| cc/java invocation | 23/5 | CC default gcc (mingw-w64); java.exe; JNI include/win32, bin/server/jvm.dll |
+| path sep, PATH ':' | 132/19 | keep '/' joins; parse '\' too; split PATH/classpath on ';'; drive letters |
+| GNU ext | 65/19 | gcc attrs ok; shims for strndup/getline/memmem |
+| sqlite3, bash builders | 1+1 | amalgamation or LoadLibrary; vs.exe from aot/vs.c, no bash |
+
+Hard five: back-binding (.dll), guard window, fault→trap, spawn-without-execv, rename-over-existing.
+Next: vs_platform.h + vs_platform_win32.c on the gate path (vs.c → vs-aot.c → vs-load.c), cross-compile, wine smoke, gate script + draft windows-latest workflow (not pushed to .github).
+Blocked: no
+QUESTION: none
