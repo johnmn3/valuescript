@@ -147,9 +147,12 @@
               :else (recur (next as) srcs (conj flags a) out))))))
 
 (defn- link-lines
-  "clang -### for a link of objects only (no source, so the driver makes no temporary): its command lines"
+  "clang -### for a link of objects only (no source, so the driver makes no temporary): its command lines. -B
+   <module dir>/bin/: clang resolves -fuse-ld=lld by finding ld.lld / ld64.lld / lld-link on its program path, and
+   the module has no directory of its own and the host none on PATH (MEASURED 2026-12-01 04:31 ET: \"invalid linker
+   name in argument '-fuse-ld=lld'\"); build-llvm-wasm puts those names in out/bin/ as links to the module"
   [tool args]
-  (let [r (run-tool tool (vec (concat ["-###" "-fuse-ld=lld"] args)) {:err :capture :out :capture})]
+  (let [r (run-tool tool (vec (concat ["-###" "-fuse-ld=lld" "-B" (str module-dir "/bin/")] args)) {:err :capture :out :capture})]
     (if (not= 0 (:exit r))
       (do (binding [*out* *err*] (print (:err r))) (:exit r))
       (->> (str/split-lines (str (:err r)))
@@ -187,6 +190,8 @@
                           e (:exit (run-tool t (vec as) {}))]
                       (if (= 0 e) (recur (rest ls)) e)))))]
         (cleanup)
+        (when (= 0 e)   ;; WASI has no mode bits: lld writes 0666, so the host marks the link's output executable
+          (try (h/proc-run ["chmod" "+x" base] {:out :null :err :null}) (catch Exception _ nil)))
         e))))
 
 (defn run

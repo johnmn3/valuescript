@@ -362,6 +362,13 @@ else()
   endif()
   file(COPY ${rdir}/ DESTINATION ${WORK}/out/resource)
 endif()
+# out/bin/{ld.lld,ld64.lld,lld-link,wasm-ld}: links to the module, so clang -fuse-ld=lld (cc-wasm passes -B out/bin/)
+# finds a linker by name; cc-wasm runs the module's own linker on the line clang prints
+file(MAKE_DIRECTORY ${WORK}/out/bin)
+foreach(l ld.lld ld64.lld lld-link wasm-ld)
+  file(REMOVE ${WORK}/out/bin/${l})
+  file(CREATE_LINK ../llvm-${TAG}.wasm ${WORK}/out/bin/${l} SYMBOLIC)
+endforeach()
 # compressed copies at once (zstd -19, gzip -9), to move the module off the box: llvm.wasm.zst, llvm.wasm.gz
 find_program(ZSTD zstd)
 find_program(GZIP gzip)
