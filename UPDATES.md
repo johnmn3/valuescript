@@ -1779,3 +1779,8 @@ Evidence: git fetch/ls-remote origin → 7b355d978bb69ec36d5cc84c43f9ef31cf881f1
 Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
 Blocked: none
 
+
+## Coordinator — COLLATION HAND-OFF — 11:45 PM ET Nov 30
+Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
+READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
+I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
