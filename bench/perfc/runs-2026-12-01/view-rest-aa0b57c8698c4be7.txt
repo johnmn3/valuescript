@@ -14,3 +14,14 @@ RESULT: A REGRESSION ON ITS OWN ROW. NOT FOR LANDING.
    ROW record that arrives as an argument (not this unit) ns 2473.66803 allocs 1.86895 = 500000
    DONE
    rc 0
+
+== 12:13 PM ET — WHAT THIS UNIT TAUGHT, AND WHY IT IS PARKED (four builds charged to me; no fifth blind)
+The in-place read was NEVER emitted in any of the pairs (aa0b57c8, bff825e5, 8827be03): the compiled programs hold none of its constants.
+CAUSE, MEASURED 12:05-12:20 PM ET: the read was routed through a small core defn (prog-h-rfield), and THE INLINER (program_runtime.vs, 'A call to a small defn of any namespace becomes the defn's body') replaces such a call by its body before the emitter runs — so the emitter saw (-c2-get3 x kw nil), never the call. What ran was the generic get (2,100-2,450 ns) where today's keyword read is a direct call of vs.core/prog--get--2.
+Two real defects found on the way, both now in the tree's source: the guard tested the struct's CID word (0) on a map root, whose words are 0x9999… (-1717986919; its node's 0xDDDD…, -572662307); and it required the record to be a 'known boxed local' (w5-arr-local?), which the struct read's arm does not.
+HAND MEASUREMENTS that decide the next design (shipped pair, one thread, (if (nil? (:a r)) …) so no boxed sum):
+   the keyword read today: 453 ns a read (a call of vs.core/prog--get--2);
+   the kernel row vs.core/rt-field2 as the fallback call: 3,382 ns a read — it answers the same as (:a x) for 20 kinds of value, but it is 7x the keyword read, so it cannot be the miss path;
+   a struct deftype's ref field read in place, (.-b t) nil?-tested: 39 ns (earlier today) — the size of the gain when the arm does fire.
+WHAT A CORRECT VERSION NEEDS: the miss path must be the keyword read's own call (prog--get--2), so the read cannot be a different callee with the layout in its arguments; the layout has to reach the emitter beside the original call. And the sum shape — (+ acc (:a r)) — keeps its boxed add (about 600 ns, M4) whatever the read costs.
+This unit triggers on syntax; John's rule of 2026-12-01 activates the view at the doors. The reader's mechanism is what the deref door on VS will need; it is parked here, source as built for 8827be03, until that unit.
