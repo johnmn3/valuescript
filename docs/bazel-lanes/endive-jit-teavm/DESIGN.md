@@ -464,3 +464,13 @@ Receipts (2026-11-30 6:50–7:13 PM ET, load 66–135 from other agents):
   (fill) run in the program; **16 / 16 equal** (8 each, calls 1–128). An earlier run over the top 40 with 6 checks
   each gave `func_664` 6 / 6 equal before the box's OOM killer ended it.
 - Not yet measured: the in-wasm byte identity of `func_664` (needs a slice.wasm rebuilt from these sources).
+
+### 7.9 4..8 MiB is the default build
+
+`ejt.Build ejt.slice.MethodSlice …` now defaults the C heap to **4..8 MiB** (other mains keep 4..128;
+`-Dejt.minHeapMiB`/`-Dejt.maxHeapMiB` still override). Rebuilt from these sources (7:25–7:36 PM ET, load 20–75):
+C generation 74 s (1,113 classes, 0 severe), wasi-sdk 27 `-O2` 491 s, `slice.wasm` 5,226,738 B,
+sha256 `827e90e8…7c000b`. On wasmtime 45.0.1, every unit's in-wasm output is **byte-identical** to the JVM compile:
+**66 / 66**, i.e. the 54 hot units (whose JVM outputs did not change with the bulk-memory lowering) plus the 12
+bulk-op units, `func_664` among them (1,182 B, compiled in 73 ms by the module's own clock, heap 4,194,304 B).
+Largest heap peak 8,387,760 B (`func_199`).
