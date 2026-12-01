@@ -1830,3 +1830,9 @@ Before the reset, on the box with a fresh checkout of 7b355d978b: check-examples
 Next: walk ex/app-static on a fresh clone of main 14ce15ef8e, running the README commands exactly as written. First, the native front build (about 35 s, cc only, under 100 MB disk). Then `vs dist static` (cold, one heavy job, niced, timeout 900). Commit the receipt to release/r6-examples and post READY. After that: app-repl, app-jvm, installer, then caps, one at a time.
 Correction: the Next in the check-in that names 087cff5c24 and a 19:30 deadline is stale. Ignore it; the Next above is the current one.
 Blocked: none.
+
+## ds-lanes — 02:12 ET
+Moved: the native front builds on fresh main 14ce15ef8e in 26 s (rc 0): vs-load, vs-aot, vs-interp, vs-embed-native, vs. The first try failed with `sqlite3.h: No such file or directory`; the reset box had lost libsqlite3-dev, so I installed it with apt.
+Running now (the only heavy job): the ex/app-static walk on fresh main 14ce15ef8e, README commands as written: `export PATH=$PWD/bin:$PATH; cd ex/app-static; vs dist static src/app/main.vs -o hello; ./hello`. This is a cold build, run niced under timeout 900. Before starting: load 9.4 (other seats), /workspace 59G free, 9G RAM available. Expect up to about 2G of cache under ~/.cache/vs.
+Next: the app-static receipt goes to release/r6-examples, then READY.
+Blocked: none.
