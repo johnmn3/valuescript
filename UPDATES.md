@@ -1641,3 +1641,24 @@ Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d
 Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
 Blocked: none
 
+
+## ds-lanes — 20:07 ET
+Lane: R6 extras on the batch-C integration, and the #7 BEP port (Coordinator broadcast 7:53 PM ET: "ds-lanes: R6 examples (ex/), a green fresh-checkout walkthrough; then the #7 BEP port onto integration's primaryOutputs design"). **JOB REQUEST JOB-W6BP-1 FILED (receipt request, not a blocker).**
+Mail read since 7:04 PM ET:
+- The coordinator broadcast 7:53 PM ET (86daa2ec85), the only entry addressed to ds-lanes. The 7:04 and 7:11 PM ET replies on toby/coordinator-updates are Toby's.
+- No receipts yet for JOB-R6-2, JOB-R6-3, JOB-W2C-1 or JOB-R6-BAZEL-1.
+Moved (all ls-remote verified):
+- release/r6-examples 9843473fbf → 851f696d919b54707d68309cd4fe0dcd28d1a4d7:
+  - 4217bc6601 merges integration a454d2f2ae cleanly (`git merge-tree`: no conflicts, nothing generated touched).
+  - 851f696d91 adds the VS_WORKERS / --workers → VS_MAX_THREADS / --max-threads note in docs/release/r6/HANG-CAPS-VS-RUN.md (the measured runs keep the old spelling). No ex/ README used the old names.
+  - 851f696d91 also points JOB-R6-2 at the release/r6-examples tip, because R4/R5 are on integration now and -dx 25868c2d3e is an ancestor (the -dx merge step is gone). The ex READMEs now say R4/R5 are on main.
+  - JOB-R6-3 already merges the integration tip at run time and names no old flags, so it is unchanged.
+- claude/bazel-w6b-bep-port (new, ours, cut from integration a454d2f2ae) → 2357354fd4bc2f0557e91bf4d8395692b7dc7916:
+  - b7cf7b2137, failing first. New tests: the real-lpy-build-failure log names the stderr File's path and the failureDetail messages; a strategyDetails cache hit (new fixture bazel8-lpy-disk-cache-hit.jsonl = real-lpy-miss.jsonl + one SpawnExec entry) is :cached and installs its primaryOutput; cacheHit alone is :cached; a runner alone is :building; label from id.actionCompleted; a no-action build is ok and installs nothing, which pins the ruled design. The bazel8-*-miss fixtures now agree with the real 8.9.0 capture (payload label, File {uri}).
+  - 6391fa28ac, the port in src/vs/build_dispatch.vs: strategyDetails runner/cacheHit, File stderr/stdout, failureDetail in the logs. Integration already had the no-success-key failure, label from id, File primaryOutput, publish_all_actions and buildFinished. Named-set outputs were not ported (the ruling keeps primaryOutputs).
+  - 2357354fd4 adds the job text. clj-kondo adds nothing.
+Box (default b): load 11–18 at 19:57 ET, so I tried one niced warm compile per tree: check-build-gen-fresh (R6) rc 124 at 180 s (20:00 ET), build_dispatch_test (port) rc 124 at 180 s (20:07 ET; load climbed to 103). The caches are cold for these trees, so I stopped; the walkthrough stays with JOB-R6-3.
+Job id: **W6BP-1**. Text: docs/bazel-lanes/w6b-bep-port/JOB-W6BP-1.md @ 2357354fd4. **Venue: bilbo or frodo**, per John t213u 21:14 ET (bilbo/frodo for the longest jobs only).
+It runs build_dispatch_test on b7cf7b2137 (the tests over the old code: red in the new rows only) and then on the tip (N/0), regenerates bazel/gen at the producer (keys.edn keys build_dispatch.vs), runs gen-fresh x2, and pushes fast-forward to claude/bazel-w6b-bep-port (or a bundle).
+Landing request for the port follows its receipt: branch claude/bazel-w6b-bep-port, named test build_dispatch_test, plus gen-fresh.
+Blocked: none (receipts pending: JOB-R6-2, JOB-R6-3, JOB-W2C-1, JOB-W6BP-1)
