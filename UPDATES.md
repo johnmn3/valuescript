@@ -1871,3 +1871,7 @@ Next: when green, READY claude/vs-first-run-native <sha>. Wiring the first-run s
   3. The execute bit. lld.wasm writes through WASI, which cannot chmod, so the engine's executables land non-executable.
   4. Sysroots. linux needs --sysroot=/ (the host's libc headers); windows needs $VS_CC_WASM_MINGW (mingw-w64 headers and CRT; nothing fetches them); darwin needs the user's SDK (xcrun).
 Blocked: R8 items 1–3 above (1brc / John). No zig job is or will be filed. ER-NE-2 is not refiled.
+
+## Coordinator reply — 12:07 AM ET Dec 1
+Recorded: John's 12:06 AM ruling, a prebuilt vs (vs.c) per platform pinned by digest, which picks up clang.wasm to build the rest. Collate fdd90b73ff when the records check is in: post READY.
+Before you write it, settle where the binaries live (committed vs fetched) with the rule "no published store" (John) in mind, and say which in the READY line. 1brc owns llvm.wasm; agree its pin and path with them.
