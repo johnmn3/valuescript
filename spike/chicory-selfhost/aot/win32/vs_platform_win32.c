@@ -69,12 +69,20 @@ static int err_of(DWORD e) {
 }
 static int fail_last(void) { errno = err_of(GetLastError()); return -1; }
 
+static void slashes(char *p);
 /* binary stdio, as on POSIX: no \n -> \r\n on the way out, no ^Z or \r\n folding on the way in */
 __attribute__((constructor)) static void vs_platform_init(void) {
   _fmode = _O_BINARY;
   _setmode(0, _O_BINARY);
   _setmode(1, _O_BINARY);
   _setmode(2, _O_BINARY);
+  /* the cache law's fallback is $HOME/.cache/vs/aot: Windows names the home USERPROFILE (with / separators here) */
+  if (!getenv("HOME") && getenv("USERPROFILE")) {
+    char h[PATH_MAX];
+    snprintf(h, sizeof h, "%s", getenv("USERPROFILE"));
+    slashes(h);
+    _putenv_s("HOME", h);
+  }
 }
 
 /* a path for Win32: '/' kept (Win32 takes both), a trailing separator dropped (except a root), "/dev/null" is NUL */
@@ -700,6 +708,8 @@ int vs_execvp(const char *file, char *const argv[]) {
 /* ---- signals: faults through a vectored exception handler, Ctrl-C / close through the console's ctrl handler ---- */
 static struct sigaction SA[NSIG];
 static PVOID VEH;
+struct alt_call { struct sigaction *a; int sig; siginfo_t si; void *ctx; };
+static DWORD WINAPI alt_run(LPVOID p);
 static LONG CALLBACK on_exception(PEXCEPTION_POINTERS x) {
   DWORD c = x->ExceptionRecord->ExceptionCode;
   int sig;
@@ -717,7 +727,15 @@ static LONG CALLBACK on_exception(PEXCEPTION_POINTERS x) {
   si.si_addr = c == EXCEPTION_STACK_OVERFLOW ? (void *) x->ContextRecord->Rsp
              : x->ExceptionRecord->NumberParameters >= 2 ? (void *) x->ExceptionRecord->ExceptionInformation[1]
              : x->ExceptionRecord->ExceptionAddress;
-  /* the engine's handlers report and _exit (vs-load on_segv): they run here, on the faulting thread */
+  /* the engine's handlers report and _exit (vs-load on_segv). A stack overflow has no stack left to run one on: it
+   * runs on a thread of its own (POSIX's sigaltstack), this thread waiting; any other fault runs it here */
+  if (c == EXCEPTION_STACK_OVERFLOW) {
+    static struct alt_call ac;
+    ac.a = a; ac.sig = sig; ac.si = si; ac.ctx = x->ContextRecord;
+    HANDLE t = CreateThread(0, 1 << 20, alt_run, &ac, 0, 0);
+    if (t) { WaitForSingleObject(t, INFINITE); CloseHandle(t); }
+    return EXCEPTION_CONTINUE_SEARCH;
+  }
   if (a->sa_flags & SA_SIGINFO) a->sa_sigaction(sig, &si, x->ContextRecord);
   else a->sa_handler(sig);
   return EXCEPTION_CONTINUE_EXECUTION;
@@ -953,3 +971,21 @@ SQF(int, sqlite3_column_bytes, (sqlite3_stmt *s, int i), (s, i), 0)
 SQF(double, sqlite3_column_double, (sqlite3_stmt *s, int i), (s, i), 0)
 SQF(sqlite3_int64, sqlite3_column_int64, (sqlite3_stmt *s, int i), (s, i), 0)
 SQF(const unsigned char *, sqlite3_column_text, (sqlite3_stmt *s, int i), (s, i), 0)
+
+/* the stack-overflow handler's own thread (on_exception) */
+static DWORD WINAPI alt_run(LPVOID p) {
+  struct alt_call *c = p;
+  if (c->a->sa_flags & SA_SIGINFO) c->a->sa_sigaction(c->sig, &c->si, c->ctx);
+  else c->a->sa_handler(c->sig);
+  return 0;
+}
+
+/* every thread keeps 64 KiB of stack back for the overflow's exception (SetThreadStackGuarantee): without it the
+ * exception has no room to be delivered and the thread ends silently (MEASURED under wine 10: "stack overflow 3776
+ * bytes", the guest thread gone and vs-load exiting 0). A TLS callback runs on every thread's start, so the loader's
+ * pthread_create needs no change. */
+static void NTAPI vs_tls_cb(PVOID h, DWORD reason, PVOID r) {
+  (void) h; (void) r;
+  if (reason == DLL_THREAD_ATTACH || reason == DLL_PROCESS_ATTACH) { ULONG g = 64 << 10; SetThreadStackGuarantee(&g); }
+}
+__attribute__((section(".CRT$XLB"), used)) PIMAGE_TLS_CALLBACK vs_tls_callback = vs_tls_cb;

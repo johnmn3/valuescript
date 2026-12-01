@@ -400,6 +400,8 @@ void *vs_memmem(const void *h, size_t hn, const void *n, size_t nn);
 #define getrandom(b, n, f) vs_getrandom(b, n)
 ssize_t vs_getrandom(void *buf, size_t n);
 #define GRND_NONBLOCK 1
+#define VS_CP_SEP ";"
+#define VS_DEFAULT_CC "gcc"
 #define getentropy(b, n) (vs_getentropy(b, n) == (ssize_t) (n) ? 0 : -1)
 ssize_t vs_getentropy(void *buf, size_t n);
 typedef struct { const char *dli_fname; void *dli_fbase; const char *dli_sname; void *dli_saddr; } Dl_info;

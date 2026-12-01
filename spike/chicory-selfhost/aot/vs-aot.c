@@ -71,6 +71,8 @@
   #define VS_OS "darwin"
 #elif defined(__linux__)
   #define VS_OS "linux"
+#elif defined(_WIN32)
+  #define VS_OS "windows"   /* win32/vs_platform.h; docs/release/WINDOWS-INVENTORY.md */
 #else
   #define VS_OS "unix"
 #endif
@@ -88,6 +90,12 @@
 #define SPLIT "8"
 #define JAR_NAME "wasm-1.2.0.jar"
 #define JAR_PATH "run/endive/wasm/1.2.0/wasm-1.2.0.jar"
+#ifndef VS_CP_SEP
+  #define VS_CP_SEP ":"      /* a Java classpath's separator (win32/vs_platform.h: ";") */
+#endif
+#ifndef VS_DEFAULT_CC
+  #define VS_DEFAULT_CC "cc" /* the host's C compiler when CC is unset (win32/vs_platform.h: mingw-w64's "gcc") */
+#endif
 
 extern char **environ;
 
@@ -150,7 +158,7 @@ static void self_dir(char *out, size_t n, const char *argv0) {
   char q[4096];
   uint32_t sz = sizeof q;
   ok = _NSGetExecutablePath(q, &sz) == 0 && realpath(q, p) != 0;
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(_WIN32)   /* Windows: GetModuleFileName, by win32/vs_platform.h */
   ssize_t r = readlink("/proc/self/exe", p, sizeof p - 1);
   if (r > 0) { p[r] = 0; ok = 1; }
 #endif
@@ -460,7 +468,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   if (ok) {
     const char *java = getenv("JAVA");
     char cp[9000], out[4500];
-    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     snprintf(out, sizeof out, "%s/module.c", cdir);
     t = now_ms();
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
@@ -625,7 +633,7 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   {
     const char *java = getenv("JAVA");
     char cp[9000];
-    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModI", (char *) wasm,
                     tmp, 0};
     if (!run(argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
@@ -644,10 +652,18 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
 #else
   #define GUARD "-UVS_GUARD"
 #endif
-static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : "cc"; }
+static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : VS_DEFAULT_CC; }
 #define COMP_FLAGS "-O2", "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
+#elif defined(_WIN32)
+/* a PE DLL cannot leave vs_* undefined: the shim forwards them to the loader executable's exports (win32/vsmod_win32_shim.c) */
+static char *win32_shim(void) {
+  static char p[4200];
+  snprintf(p, sizeof p, "%s/win32/vsmod_win32_shim.c", aot_dir());
+  return p;
+}
+  #define LINK_FLAGS "-shared", "-Wl,--export-all-symbols", win32_shim()
 #else
   #define LINK_FLAGS "-shared"
 #endif
@@ -656,6 +672,8 @@ static void recipe_hash(char out[65]) {
   snprintf(line, sizeof line, "cc %s\ncompile -O2 -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), GUARD,
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
+#elif defined(_WIN32)
+           "-shared -Wl,--export-all-symbols win32/vsmod_win32_shim.c"
 #else
            "-shared"
 #endif
