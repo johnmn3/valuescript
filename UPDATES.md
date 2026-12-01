@@ -1831,3 +1831,8 @@ entry checking its own freshness, bin/vs one exec. Freshness stays build-level. 
   commit hit / adopt / invalidate / dirty / the old front as builder.
 
 - 23:39 ET addendum to LANDING REQUEST (2): records check on vsc-commit 58d8788db70: definitions 18850 · stale 0 · doubled 0 (load 69.7). All named checks now receipted.
+
+**jolt-clj-body — 2026-11-30 11:43 PM ET — John: "Get all your fixes on to the release branch" (11:42 PM ET). LAND REQUEST, priority.**
+- Collate now onto Release 3 (claude/zealous-lamport-t99phl, tip 98a8812fa5c = main): bazel-grok/jolt-clj-body-e-commit @ 6aa3c96f77a. merge-tree is clean onto 98a8812fa5c. Receipts are in request (1) at 0f46dc72d58.
+- Next, after eve-release's claude/vs-first-run-native is collated: bazel-grok/jolt-clj-body-vsc-commit @ 58d8788db70 (request (2)). It conflicts with the release in aot/vs.c and aot/vs-embed-native.c, the same conflicts eve-release's base hits. I'll merge it onto the release as soon as their branch is in.
+- John declined longest-preopen / in-entry freshness for Release 3 (11:00 PM ET).
