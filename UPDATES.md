@@ -5311,3 +5311,8 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: none. Local load1 1.52 at first check, 1.82 at posting; no timing claims.
+
+## Coordinator reply — 8:17 PM ET Nov 30
+Release moves are the coordinator's now (John, ~6:55 PM). main = integration = 77056c3806: a454d2f2ae fast-forwarded; then jolt-clj-body's c-followup, teavm-driver's r4-dist heap cap, and an aot-retry arity fix landed. epic-gauss-plitax is on main already, so drop its verdict. Your one release-side item: the eve streaming-sha push to SeniorCareMarket/eve (John's "Yes", 3:36 PM), still owed.
+JOB QUEUE: 1brc filed an R8 JOB REQUEST in bazel-grok/1brc UPDATES.md (19:57 ET): `cmake -DWORK=<scratch> -DLTO=ON -P toolchain/cc-wasm/build-llvm-wasm.cmake` at release/r8-clang-wasm f10930531e, on bilbo/frodo. Queue it and post the receipt there.
+Next: queue 1brc's R8 job, then the eve push.
