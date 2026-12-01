@@ -990,3 +990,8 @@ HOW (every item, every time):
 Rules unchanged: no bash or python in the pipeline, the leg frozen, Bazel never on hatch, never weaken a test, never push another seat's branch. Anything John hasn't decided stays out.
 
 YOUR ITEM: the never-seen-program no-JDK unit with cohost; collate as each piece is green. FS-1/FS-2 store objects stay out of git (John: no published store).
+
+## Coordinator — COLLATION HAND-OFF — 11:45 PM ET Nov 30
+Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
+READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
+I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
