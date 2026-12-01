@@ -442,6 +442,7 @@ static vs_inst *minst_new(thr_t *th, const char *who) {
 }
 static thr_t *m_thr[MESH_MAXW + 1];
 #ifdef _WIN32
+static int m_obj_memo;   /* the object's path from the memo (1) or from vs-aot --build (0): the stats line's "memo" */
 static long long m_t_mod, m_t_prespawn, m_t_threads;   /* the module loaded; the memory and WASI set; every thread spawned */
 /* THE MESH'S THREADS ON WINDOWS: the 1 GB guest stack (guest_stack) RESERVED, not committed — winpthreads passes a
  * stack size to _beginthreadex as a commit, 1 GB a thread charged up front and released at exit (4 threads: workers,
@@ -548,9 +549,9 @@ static void *mrun_main(void *arg) {
                  * thread's teardown (a 1 GB stack: 12.8 ms between main_end and exit in Actions run 46609241988) */
   if (!(getenv("VS_MESH_GRACE") && !strcmp(getenv("VS_MESH_GRACE"), "1"))) {
     if (getenv("VS_MESH_STATS"))
-      fprintf(stderr, "vs-embed-native mesh: stats module %.1f setup %.1f threads %.1f inst+ready %.1f thread_init %.1f main_end %.1f ms workers=%d snap-map %.2f ms (exit now)\n",
+      fprintf(stderr, "vs-embed-native mesh: stats module %.1f setup %.1f threads %.1f inst+ready %.1f thread_init %.1f main_end %.1f ms workers=%d snap-map %.2f ms memo %d (exit now)\n",
               (m_t_mod - m_t_start) / 1e6, (m_t_prespawn - m_t_start) / 1e6, (m_t_threads - m_t_start) / 1e6, (m_t_inst - m_t_start) / 1e6,
-              (m_t_init - m_t_start) / 1e6, (m_t_main_end - m_t_start) / 1e6, m_nworkers, m_t_snap_ms);
+              (m_t_init - m_t_start) / 1e6, (m_t_main_end - m_t_start) / 1e6, m_nworkers, m_t_snap_ms, m_obj_memo);
     fflush(stdout);
     fflush(stderr);
     _exit(m_main_rc);
@@ -582,7 +583,7 @@ static void mobject_memo(const char *path, char *so, size_t cap) {
     fclose(m);
     so[k] = 0;
     so[strcspn(so, "\r\n")] = 0;
-    if (*so && access(so, R_OK) == 0) return;
+    if (*so && access(so, R_OK) == 0) { m_obj_memo = 1; return; }
   }
   mmodule_object(path, so, cap);
   if (mkdirs_m(dir)) {

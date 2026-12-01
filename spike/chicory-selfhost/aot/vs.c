@@ -674,7 +674,7 @@ static int stats_hold(const char *paths, const char *stats) {   /* the run cache
 #include <pthread.h>
 int vs_inproc_mesh(int argc, char **argv);
 static int ip_rfd = -1, ip_out = -1;
-/* VS_TIME=1: the warm launch's phases on stderr, from the process's creation (GetProcessTimes), so the loader's share
+/* VS_MESH_TIME=1 (a VS_MESH_ name: VS_* others key the mesh snapshot): the warm launch's phases on stderr, from the process's creation (GetProcessTimes), so the loader's share
  * shows: "vs: time created→main a, engine b, front c, entry d ms" (Actions run 46599323690: warm 93-186 ms, the
  * mesh's own phases 49.5 ms of it, the empty spawn 12) */
 static double win_ms_since_created(void) {
@@ -685,9 +685,9 @@ static double win_ms_since_created(void) {
   return (double) (b.QuadPart - a.QuadPart) / 1e4;
 }
 static double win_t[4];
-static void win_mark(int i) { if (getenv("VS_TIME")) win_t[i] = win_ms_since_created(); }
+static void win_mark(int i) { if (getenv("VS_MESH_TIME")) win_t[i] = win_ms_since_created(); }
 static void win_report(void) {
-  if (getenv("VS_TIME"))
+  if (getenv("VS_MESH_TIME"))
     fprintf(stderr, "vs: time created->main %.1f, engine checked %.1f, front checked %.1f, entry held %.1f ms\n", win_t[0], win_t[1], win_t[2], win_t[3]);
 }
 static char *ip_buf;
@@ -729,7 +729,7 @@ __attribute__((noreturn)) void vs_inproc_exit(int rc) {
     fputc('\n', stdout);
   }
   fflush(stdout);
-  if (getenv("VS_TIME")) fprintf(stderr, "vs: time output printed %.1f ms (then ExitProcess)\n", win_ms_since_created());
+  if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: time output printed %.1f ms (then ExitProcess)\n", win_ms_since_created());
   fflush(stderr);
   ExitProcess((UINT) rc);
 }
@@ -867,7 +867,7 @@ static int entry_certify(const char *dir, const char *head) {
     char hp[PATH_MAX + 2];
     snprintf(hp, sizeof hp, "%s", p);
     host_path(hp);
-    if (*p != '/' || !sha_file(hp, hex)) { if (getenv("VS_TIME")) fprintf(stderr, "vs: -e: certify: cannot hash %s\n", hp); ok = 0; break; }
+    if (*p != '/' || !sha_file(hp, hex)) { if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: -e: certify: cannot hash %s\n", hp); ok = 0; break; }
     run_stat_sig(hp, sig, sizeof sig);
 #else
     if (*p != '/' || !sha_file(p, hex)) { ok = 0; break; }
@@ -978,7 +978,7 @@ static int eval_commit(const char *front, int argc, char **argv, const char *hea
   if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
   if (!entry_whole(dir, front, &emb)) return -1;
 #ifdef _WIN32
-  if (getenv("VS_TIME") && !entry_stats_hold(dir)) fprintf(stderr, "vs: -e: commit hit's stats do not hold (%s)\n", dir);
+  if (getenv("VS_MESH_TIME") && !entry_stats_hold(dir)) fprintf(stderr, "vs: -e: commit hit's stats do not hold (%s)\n", dir);
 #endif
   if (!entry_stats_hold(dir)) { free(emb); unlink(f); return -1; }   /* f is <dir>/commit */
   return eval_exec(dir, emb, workers, dd, argc, argv);
@@ -997,7 +997,7 @@ static int eval_fast(const char *front, int argc, char **argv, const char *head,
   int held = entry_stats_hold(dir);
   snprintf(dm, sizeof dm, "%s dirty", head);
 #ifdef _WIN32
-  if (getenv("VS_TIME")) fprintf(stderr, "vs: -e: entry commit [%s] had %d held %d head [%s] clean %d\n", had ? c : "", had, held, head, clean);
+  if (getenv("VS_MESH_TIME")) fprintf(stderr, "vs: -e: entry commit [%s] had %d held %d head [%s] clean %d\n", had ? c : "", had, held, head, clean);
 #endif
   if (had && *head && !strcmp(c, head)) {   /* the commit hit: this commit's entry, its files untouched since */
     if (held) return eval_exec(dir, emb, workers, dd, argc, argv);

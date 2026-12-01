@@ -114,3 +114,11 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             first with vs.exe's own environment, so its mesh found no snapshot (booted and wrote one): the snapshot is
             keyed by every VS_* variable, and bin\vs.cmd set VS_EXE for the first run. traps p 134 · g 134 · a 134 · q 1 · s 3.
             Fix: vs.cmd holds the path in "vscmd_exe" (no VS_ name), so the first run's snapshot is the second's.
+46612639463 8a6026615c  https://github.com/johnmn3/valuescript/actions/runs/46612639463 — GATE FAIL on the second run only: first
+            run (cache restored) 6 in 7391 ms; SECOND 491 ms; third 46; then 46 47 47 46 96 ms (warm steady UNDER 50);
+            spawned 163 61 73; empty spawn 9 ms. Mesh: main_end 15.6-16.6 ms, snapshot 9.4-10.0. One snapshot key now
+            (vs.cmd no longer sets a VS_ name). The second run's 491 ms is a first-time cost still unnamed.
+            traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Next (diagnostic): VS_TIME renamed VS_MESH_TIME (a VS_MESH_ name stays out of the snapshot's key), the
+            second and third runs carry VS_MESH_STATS=1 VS_MESH_TIME=1 (stderr to the log), the stats name whether the
+            module object came from its memo; the gate prints HOME/USERPROFILE/XDG_CACHE_HOME.
