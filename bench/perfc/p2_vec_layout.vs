@@ -1,7 +1,7 @@
 ;; p2_vec_layout — wave-8 P2 / U5(a): read one vector's bytes the way a leaf door would, and print what is there, so the
 ;; hand gate is written against measured offsets (vec.vs: count @257, shift @261, tail_len @265, tail slot @273, trie slot
 ;; @337; a node's 32 slots @265, 64 B each; a slot's page-CID @0..15, INNER_OFFSET @16).
-;;   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_vec_layout.vs
+;;   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p2_vec_layout.vs
 (defn w [a] (mmap/i32 a))
 (let [v (vec (range 1000))
       r (long (vs.core/rt-addr v))

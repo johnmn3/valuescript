@@ -1,7 +1,7 @@
 ;; p1_split_rows — Perf-C wave 8, unit P1: THE SPLIT of each P1 row into its own mechanism and the boxed add around it.
 ;; prim_rows.clj's rows add each answer into acc, (+ acc x) over a boxed x — M4 (PLAN §2: 615 ns an untyped add). These
 ;; rows read the same operation and test it with nil? instead, so the row is the operation (plus the loop and its scope).
-;;   VS:   VS_ENGINE=wasmtime VS_WORKERS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_split_rows.clj 100000
+;;   VS:   VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 bin/vs run bench/perfc/p1_split_rows.clj 100000
 (ns perfc.p1-split-rows)
 
 (defprotocol P (pm [this x]))
