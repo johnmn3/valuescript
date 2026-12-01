@@ -46,7 +46,22 @@ public final class EndiveCompile {
         }
     }
 
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws Throwable {
+        try {
+            run(args);
+        } catch (Throwable e) {
+            // TeaVM's C target ends an uncaught exception with abort() and no message: name it, with its causes
+            for (Throwable c = e; c != null; c = c.getCause()) {
+                System.err.println((c == e ? "EndiveCompile: " : "  caused by: ") + c.getClass().getName() + ": " + c.getMessage());
+                for (StackTraceElement s : c.getStackTrace()) {
+                    System.err.println("    at " + s);
+                }
+            }
+            throw e; // non-zero exit (abort); TeaVM's C classlib has no System.exit
+        }
+    }
+
+    static void run(String[] args) throws IOException {
         long t0 = System.nanoTime();
         WasmModule module = Parser.parse(readAll(new File(args[0])));
         byte[] shaded = readAll(new File(args[2]));

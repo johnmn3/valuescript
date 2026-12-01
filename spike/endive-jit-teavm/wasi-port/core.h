@@ -159,7 +159,10 @@ static inline void teavm_initializeClass(TeaVM_Class* cls, void (*initializer)()
 #define TEAVM_FIELD(ptr, type, name) (TEAVM_AS(ptr, type)->name)
 #define TEAVM_ALIGN(addr, alignment) ((void*) (((uintptr_t) (addr) + ((alignment) - 1)) / (alignment) * (alignment)))
 #define TEAVM_ARRAY_LENGTH(array) (((TeaVM_Array*) (array))->size)
-#define TEAVM_ARRAY_DATA(array, type) ((type*) TEAVM_ALIGN((((TeaVM_Array*) (array)) + 1), sizeof(type)))
+/* ejt wasm32 port: array data sits at the header size aligned to the item size, measured from the
+   object start, as GC.objectSize, System.arraycopy and heaptrace.c compute it. Upstream aligned the
+   absolute address, which differs when the GC places an 8-byte-item array at 4 mod 8 on wasm32. */
+#define TEAVM_ARRAY_DATA(array, type) ((type*) ((char*) (array) + (uintptr_t) TEAVM_ALIGN(sizeof(TeaVM_Array), sizeof(type))))
 #define TEAVM_ARRAY_DATAN(array, type) (array != NULL ? TEAVM_ARRAY_DATA(array, type) : NULL)
 #define TEAVM_ARRAY_AT(array, type, index) (((type*) TEAVM_ARRAY_DATA(array, type))[index])
 #define TEAVM_ADDRESS_ADD(address, offset) ((char *) (address) + (offset))
