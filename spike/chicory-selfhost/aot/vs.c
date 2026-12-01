@@ -1396,8 +1396,12 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   { char *av[] = WRUN("--dir", "/::/", ew, "instrument", eaw, ean, ins); ok = ok && snap_step(log, 0, av); }
   { char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", ins); ok = ok && snap_step(log, dump, av); }
   { char *av[] = WRUN("--dir", "/::/", ew, "bake", eaw, ean, dump, bak); ok = ok && snap_step(log, 0, av); }
+  /* -O memory-guaranteed-dense-image-size: the baked image (ACTIVE segments, toolchain/eval-snap.vs) is stored dense in the
+   * .cwasm and mapped copy-on-write, so a run touches only the pages it uses (MEASURED, linux-x86_64, (+ 1 2 6): peak RSS
+   * 63.8 -> 43.3 MB, 25.9 -> 15.2 ms; without the flag the image is copied at instantiation) */
   { char *av[] = {w, "compile", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W",
-                  "max-wasm-stack=67108864", bak, "-o", cwt, 0}; ok = ok && snap_step(log, 0, av); }
+                  "max-wasm-stack=67108864", "-O", "memory-guaranteed-dense-image-size=268435456", bak, "-o", cwt, 0};
+    ok = ok && snap_step(log, 0, av); }
   /* 3. its own check before it is published: (+ 1 2) prints 3 */
   if (ok) {
     char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", "--allow-precompiled", cwt);

@@ -174,18 +174,21 @@ jobs:
             bash toolchain/engine-prebuilt/build-and-pack.sh "${{ matrix.host }}" "$PWD" "$dest"
           fi
           ls -la "$dest"
-      - name: first-run gate (compiles forbidden)
+      - name: first-run gate (fresh clone, compiles forbidden)
         if: runner.os != 'Windows'
         env:
-          GATE_SUMMARY: ${{ runner.temp }}/engine-prebuilt/GATE-${{ matrix.host }}.txt
-          GATE_LOGS: ${{ runner.temp }}/engine-prebuilt/gate-logs
+          GATE_SUMMARY: ${{ runner.temp }}/engine-prebuilt/GATE-FRESH-${{ matrix.host }}.txt
+          GATE_LOGS: ${{ runner.temp }}/engine-prebuilt/gate-fresh-logs
         run: |
           set -u
-          # The pack left out/ + prebuilt/ in this checkout. The gate uses a fresh
-          # XDG_CACHE_HOME, hides cc / clang.wasm, sets VS_AOT_NO_COMPILE=1, and
-          # runs every bin/vs path. A platform that fails is not published as a pin.
-          bash toolchain/engine-prebuilt/gate.sh "$PWD"
+          # A clean tree (no out/ or prebuilt/), fetch the just-built tarball by digest,
+          # then every bin/vs path with VS_AOT_NO_COMPILE=1, plus six-form snap-verify and RSS.
+          # A platform that fails is not pinned or merged.
+          bash toolchain/engine-prebuilt/gate-fresh-clone.sh "$PWD" "$RUNNER_TEMP/engine-prebuilt"
           if [ -f "$GATE_SUMMARY" ]; then cat "$GATE_SUMMARY"; fi
+          if [ -f "$RUNNER_TEMP/engine-prebuilt/SNAP-${{ matrix.host }}.txt" ]; then
+            cat "$RUNNER_TEMP/engine-prebuilt/SNAP-${{ matrix.host }}.txt"
+          fi
       - name: upload
         if: always()
         uses: actions/upload-artifact@v4

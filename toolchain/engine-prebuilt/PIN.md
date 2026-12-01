@@ -40,5 +40,10 @@ pinned front/kernel wasm). `darwin-aarch64` is built on `macos-15` (Apple silico
 macos-14 runner is no longer available; the architecture and first-run artifact are the same. `darwin-x86_64` is built on `macos-15-intel`. `linux-aarch64` is built on
 `ubuntu-24.04-arm`. Windows is taken as far as the port goes; gaps are in the receipt and in the workflow summary.
 
-The pins in `pin.h` are filled after a publish commit lands on `r8-artifacts/engine-native`. A pin-only commit does
-not change `engine.sources`, so a binary built at the previous source commit stays current.
+Each host's pin in `pin.h` has its own `ENGINE_PREBUILT_PIN_COMMIT` — the artifacts commit that actually contains
+that host's tarball — plus the file's sha256. A shared COMMIT with another host's leftover tarball is how
+`linux-x86_64` broke on main `d5f8e41de51` (COMMIT `4cab56a`, pinned zst `954b5ff4`, file at that commit `ce9fb7d1`):
+a fresh linux clone failed with "no pinned linux-x86_64 prebuilt engine". Pin and merge a host only after
+`toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the just-built tarball into a clean tree,
+then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six `-e` forms). A pin-only commit does not
+change `engine.sources`, so a binary built at the previous source commit stays current.

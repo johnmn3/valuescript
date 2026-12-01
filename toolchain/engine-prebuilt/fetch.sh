@@ -106,16 +106,21 @@ PY
 : "${ENGINE_PREBUILT_GZ_SHA256:=}"
 : "${ENGINE_PREBUILT_SHA256:=}"
 : "${ENGINE_PREBUILT_PIN_REPO:=johnmn3/valuescript}"
-if [ -z "${ENGINE_PREBUILT_PIN_COMMIT:-}" ] || [ -z "${ENGINE_PREBUILT_SHA256:-}" ]; then exit 1; fi
+# VS_ENGINE_PREBUILT_DIR: a local directory of the tarball (the fresh-clone gate, before the pin is published).
+if [ -z "${ENGINE_PREBUILT_SHA256:-}" ]; then exit 1; fi
+if [ -z "${ENGINE_PREBUILT_PIN_COMMIT:-}" ] && [ -z "${VS_ENGINE_PREBUILT_DIR:-}" ]; then exit 1; fi
 base="${ENGINE_PREBUILT_PIN_BASE:-https://raw.githubusercontent.com/$ENGINE_PREBUILT_PIN_REPO/$ENGINE_PREBUILT_PIN_COMMIT}"
-cache="${XDG_CACHE_HOME:-$HOME/.cache}/vs/engine-prebuilt/$ENGINE_PREBUILT_PIN_COMMIT"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/vs/engine-prebuilt/${ENGINE_PREBUILT_PIN_COMMIT:-local}"
 mkdir -p "$cache"
 sha() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -d' ' -f1; }
 get() { # get <name> <sha> <dest>
   local name=$1 want=$2 dest=$3
   if [ -f "$dest" ] && [ "$(sha "$dest")" = "$want" ]; then return 0; fi
   local tmp="$dest.part.$$"
-  { [ -n "${VS_ENGINE_PREBUILT_URL:-}" ] && curl -fsSL --retry 3 -o "$tmp" "$VS_ENGINE_PREBUILT_URL/$name"; } ||
+  if [ -n "${VS_ENGINE_PREBUILT_DIR:-}" ] && [ -f "$VS_ENGINE_PREBUILT_DIR/$name" ]; then
+    cp -a "$VS_ENGINE_PREBUILT_DIR/$name" "$tmp"
+  fi
+  { [ -f "$tmp" ] || { [ -n "${VS_ENGINE_PREBUILT_URL:-}" ] && curl -fsSL --retry 3 -o "$tmp" "$VS_ENGINE_PREBUILT_URL/$name"; }; } ||
   { [ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ] && curl -fsSL --retry 3 \
       -H "Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}" -H "Accept: application/vnd.github.raw" \
       -o "$tmp" "https://api.github.com/repos/$ENGINE_PREBUILT_PIN_REPO/contents/$name?ref=$ENGINE_PREBUILT_PIN_COMMIT"; } ||

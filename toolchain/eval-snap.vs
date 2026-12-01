@@ -157,9 +157,16 @@
         _ (when-not (wasm/section m 12) (fail "no data count section"))
         runs (conj (nonzero-runs d n) [n gb])
         segs (map-indexed (fn [j [off len]] [(+ nseg0 j) off len]) runs)
-        init (b/join-bytes (map (fn [[k off len]]
-                                  (by 0x41 (s* off) 0x41 (s* 0) 0x41 (s* len) 0xfc (u 8) (u k) 0 0xfc (u 9) (u k)))
-                                segs))
+        ;; ACTIVE segments when the module spawns no threads: wasmtime then maps the image copy-on-write (touched pages
+        ;; only) instead of memory.init copying every run (14 MB anonymous + the file pages read) at _start. A module
+        ;; with wasi:thread-spawn keeps PASSIVE ones: a thread's instance would re-apply an active segment to the
+        ;; shared memory.
+        active? (nil? (func-import m "wasi" "thread-spawn"))
+        init (if active?
+               ""
+               (b/join-bytes (map (fn [[k off len]]
+                                    (by 0x41 (s* off) 0x41 (s* 0) 0x41 (s* len) 0xfc (u 8) (u k) 0 0xfc (u 9) (u k)))
+                                  segs)))
         restore (b/join-bytes (map-indexed (fn [k [g t]]
                                              (by 0x41 (s* 0) (if (= t 0x7e) (by 0x29 3) (by 0x28 2)) (u (+ n (* 8 k))) 0x24 (u g)))
                                            gs))
@@ -173,7 +180,10 @@
         _ (when (and mx (> need mx)) (fail "the dump does not fit the memory's maximum"))
         mem (section-bytes 5 (b/join-bytes [(u 1) (b/byte-str fl) (u (max mn need)) (if mx (u mx) "")]))
         data (section-bytes 11 (b/join-bytes (concat [(u (+ nseg0 (count runs))) (subs s (wasm/leb-end s dst) de)]
-                                                     (map (fn [[off len]] (b/join-bytes [(u 1) (u len) (subs d off (+ off len))])) runs))))
+                                                     (map (fn [[off len]] (b/join-bytes (if active?
+                                                                                    [(u 0) (by 0x41 (s* off) 0x0b) (u len) (subs d off (+ off len))]
+                                                                                    [(u 1) (u len) (subs d off (+ off len))])))
+                                                          runs))))
         dcount (section-bytes 12 (u (+ nseg0 (count runs))))]
     [(rebuild m {5 mem 10 (code-section m st entry) 11 data 12 dcount}) (count runs) n]))
 
