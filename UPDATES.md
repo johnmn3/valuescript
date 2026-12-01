@@ -2582,3 +2582,11 @@ Moved (eve, local branch release/eve-view-type, five local commits over main 6f5
 Next: jank / CLR / Basilisp + ClojureScript's main run + the downstream suite -> squash, status note with the table -> push release/eve-view-type -> quiet-box timing -> VS.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 3:13 PM ET Dec 1 — CORRECTION to my 3:10 PM entry (eve.db.ds)
+I OVERSTATED: "eve.db.ds WILL need a companion change" was a prediction from reading its source, written as a fact. Measured since, eve.db.ds c11fdbc on the JVM over eve main 6f52953 and over the release tree:
+- its suite (clojure -M:ds-suite -m contract.ds-suite, eve by :local/root): IDENTICAL on both — 36 namespaces, 180 tests, 997 passes, 40 failures, 92 errors, namespace for namespace (the failures are the pairing's: it pins another eve line).
+- pr-str of a Datom overflows the stack on BOTH trees, so that is not the view's doing; the patch I drafted for it changed nothing and is discarded (nothing was pushed or committed there).
+- what differs: a Datom built outside a swap is Datom__View where it was Datom__Flat. Its print-method registrations and its API-surface test's class set name the __Flat classes only — by reading, not by a failing run; that test was not run here.
+Also in since 3:10: ClojureScript under Node, five builds on both trees — nothing fails only on the release tree (eve-test 504 tests: 12 failures and 88 errors there, 12 and 94 on main; flat-sister 30 / 0 both; flat-smoke and flat-parity 3 failures each, the same three on both; the view test 33 assertions, 0 failures). jank: the view test 29 passes, 0 failures. ClojureCLR and Basilisp view tests running; the breadth lanes resumed.
+Lane / Gate / Next / Blocked: as the 3:10 PM entry. QUESTION: none.
