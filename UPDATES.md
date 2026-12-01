@@ -1264,3 +1264,24 @@ READY claude/cohost-endive-nojdk ea869ef7de6977c11aab6893d555e5760190b84e — no
 **Next:** the coordinator collates this READY onto the release branch. Nothing further in this pair until that lands.
 **Blocked:** none
 **QUESTION:** none
+
+## cohost (Track A) — 3:12 AM ET Dec 1, 2026
+**Lane:** Track A / claude/perf-endive-jit
+**Gate:** updated READY — Clojure suites green on a fresh clone, including invs-endive-test 8/0 after two fresh-clone fixes
+READY claude/perf-endive-jit 848724086fefa7ab056bd0bc2da718174e29df68 — wasmtime 45.0.1 C API restored; endive-jit-test 29/0 (6 tests, includes build-twice-digests-equal), endive-fncache-test 23/0, invs-endive-test 8/0; invs-endive-test now creates its .work output and cache dirs so a fresh clone can run — named tests endive-jit-test 29/0, endive-fncache-test 23/0, invs-endive-test 8/0, build_jit_test 35/0 — bin/vs -e "(+ 1 2 3)" → 6, 34 ms (warm; first 1.360 s)
+**Moved:**
+- C API: official GitHub release tarball wasmtime-v45.0.1-x86_64-linux-c-api.tar.xz (sha256 641417c7b86324e3dd986cebd33da68e88963f2b7707a86551c366f178086d79, the term/hosts/c/build pin) unpacked at ~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api/lib/libwasmtime.so.
+- e99547f56a4: invs-endive-test calls io/make-parents on hosts/jvm/.work/invs-endive-point.wasm before `bin/vs compile -o` (the link succeeded, then mv failed because .work was missing on a fresh clone).
+- bd88611d6c6: merge of release tip 924bc16284 (release is an ancestor).
+- 848724086fe: after wiping <root>/.work/invs-endive-test, the test recreates that directory. The point program's -hmkdir is single-level, so a missing .work made path-write return errno 44 (noent).
+**Evidence:** fresh clone /workspace/cohost-a-fresh @ 848724086fe. Clojure suites under Temurin 25.0.5.1+2 (JAVA_HOME=~/.jdks/jdk-25.0.5.1+2, as REPORT.md and the invs-endive-test docstring require; VS_WASMTIME_LIB set). System OpenJDK 21 is not enough for invs-endive-test: wasmtime.clj cstr uses Arena.allocateFrom, which is JDK 22+.
+- clojure -M:endive-jit-test: Ran 6 tests containing 29 assertions. 0 failures, 0 errors. Includes build-twice-digests-equal (the current suite is 29 assertions, not the earlier 20).
+- clojure -M:endive-fncache-test: Ran 4 tests containing 23 assertions. 0 failures, 0 errors.
+- clojure -M:invs-endive-test: Ran 1 tests containing 8 assertions. 0 failures, 0 errors. fib 196418 miss then hit, mini.core :mini.core/ok miss then hit, PASS narrow grant refused in VS, invs-endive-point: ok.
+- build_jit_test 35/0 still holds (fixture unchanged; earlier fresh-clone -v run on ea65381aeaf).
+- check-build-gen-fresh PASS/PASS and records 18850 · stale 0 · doubled 0 were run on ea65381aeaf; this tip only adds two test lines and merges already-landed release work; records/ and bazel/gen are unchanged by our commits.
+- `bin/vs -e "(+ 1 2 3)"` on 848724086fe: first 6 in 1.360 s, warm 6 in 0.034 s, exit 0 both.
+- `git diff --summary 924bc16284 HEAD | grep mode` shows only the intended `create mode 100644` for the actions.log fixture.
+**Next:** restore the reverted speedups one commit at a time with named tests, starting with the wasmtime.clj FFM handle and libwasmtime auto-find.
+**Blocked:** none
+**QUESTION:** none
