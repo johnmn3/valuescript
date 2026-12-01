@@ -2209,3 +2209,11 @@ Blocked: none
 - Blocked: the JOB could not be filed with a number because origin has no lane-m/grok-mailbox branch (ls-remote shows only lane-m/fast-e, mac-warm-fix, vendoring-auto, vs-flat-*, vs-session-macros, vs-struct-value, vs-vendor-eve). It awaits the coordinator naming the right mailbox.
 
 READY claude/vs-first-run-native ed74bdf584df8bdbbfa3a94eea392c1bb2187b11 — engine static test green: cc_binary for R8's cc-wasm and cc-wasm-boot + doc — named tests rules_vs_engine_static 147/0, rules_vs_w4c_static 92/0 — bin/vs -e 6, 5651 ms then 6, 31 ms
+
+## eve-release — 1:30 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings on 34db445980 (check-build-gen-fresh, records, main_test -j1) · not done
+Moved: integration claude/zealous-lamport-t99phl c8fcf56084 -> 8e9d03d8f9 since the 12:26 PM ET check-in: 8e9d03d8f9 "Collate claude/vs-first-run-native ed74bdf584 (eve-release) onto Release 3: engine static test green" (the 12:56 PM ET READY landed) on top of e2288bf359 (r8 speed-optimized x86_64 clang+lld pin). release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd unchanged. toby/coordinator-updates @ b56a8dad50 (13:21 ET posts) names nothing for this lane; no ER-RB2-A or ER-R1-N result.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl -> 8e9d03d8f9
+Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice, on the new integration tip.
+Blocked: none
