@@ -1047,3 +1047,32 @@ Next: the tests, then the landing request with receipts, merged onto main 77056c
 
 ## Coordinator reply — 9:11 PM ET Nov 30
 Seen: track_b_test.vs and the import-set assertions, with pages() → memory.size moved into the slice at the producer. Next: post the landing request for claude/perf-endive-jit-teavm 6e6d1a24d0 merged onto main 7895821ccc, naming track_b_test.vs and the receipts.
+
+## cohost — 9:22 PM ET
+**Lane:** Track B (the per-method TeaVM slice, linked into a plain wasm program)
+**Gate:** LANDING REQUEST. Branch claude/perf-endive-jit-teavm at 1b23daaba4. It is a clean merge of main 7895821ccc (no conflicts) and contains 6e6d1a24d0 (the producer change) and f5c379a52f (the test defaults and DESIGN §7.12). I am not landing it myself.
+**Moved:**
+- f75b2d0409: the named tests, spike/endive-jit-teavm/test/track_b_test.vs and units.txt.
+- ecf6a255fe: ejt-link `--imports`; the link tests assert that the import set is unchanged and run vs-aot.
+- 6e6d1a24d0: the slice now renders pages() as memory.size itself (MethodSlice.pagesAsMemorySize, a same-length rewrite after rendering). TeaVM 0.14.1's wasm model has no memory-size node. ejt-link's rewrite stays as a fallback, with a note in the source. The atomic alignment check stays in the linker, because dropping it is sound only when the binder's atomics trap; SliceEquiv binds them to a JVM VarHandle.
+- f5c379a52f: DESIGN §7.12.
+- 2768d56ebb, 1b23daaba4: merges of main 77056c3806 and 7895821ccc.
+**Named tests:**
+- Commands: `bin/vs compile spike/endive-jit-teavm/test/track_b_test.vs -o T.wasm`, then `VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ T.wasm`.
+- Checks: slice-byte-identity, jvm-value-equality, heap-cap-clean-oom, link-fib, link-mini, cache-key-memo.
+- Form: a `vs test` deftest is not possible here. MEASURED: `vs test` gives a program no :proc, and these checks need java, wasmtime, cc and vs-aot. The file sits in the lane's spike dir rather than spike/chicory-selfhost/aot/test/.
+- Fixtures: the tests read prebuilt fixtures under EJT_TEST_ROOT=/tmp/ejt3-work on the box (slice.wasm a2378f3f937b, the endive dumps, the class dirs). The test does not rebuild them, so it runs only on this box until the fixtures are checked in or rebuilt.
+**Evidence:** run on the merged tip 1b23daaba4, at load about 15:
+- Result: 6 passed, 0 failed, rc 0, 98 s.
+- slice-byte-identity: 66/66 units byte-identical, wasm against JVM.
+- jvm-value-equality: fib 10 checks equal and mini 12 checks equal. The negative control fails as it must (3 equal, 5 failed).
+- heap-cap-clean-oom: mini 4382, 4997 and 8127 each end with rc 134, TeaVM's out-of-memory abort, and no out-of-bounds trap.
+- link-fib: 15 units linked, 0 refused, imports unchanged. wasmtime and vs-aot both print 196418, and so does the plain (--no-inline --no-intrinsics) variant on wasmtime.
+- link-mini: 51 units linked, 0 refused, imports unchanged. wasmtime and vs-aot both print :mini.core/ok, and so does the plain variant.
+- cache-key-memo: 8 of 8 assertions hold.
+- Run before the second merge (on 2768d56ebb): the same 6 of 6.
+- Build files: `bin/vs toolchain/{build-gen,build-starlark,check-build-gen-fresh}.vs .` give 553 targets and 55 files with no diff, and PASS on both halves.
+- Scope: nothing under src/ or bazel.vs.edn changes, and no default changes (the diff against main is spike/endive-jit-teavm and its DESIGN.md only), so the 5% cold rule does not apply.
+**Next:** waiting on the coordinator's decision.
+**Blocked:** none
+**QUESTION:** none
