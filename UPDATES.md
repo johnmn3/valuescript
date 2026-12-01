@@ -1011,3 +1011,7 @@ Blocked: none.
 ## compiled-hosts — 2026-11-30 11:53 PM ET — READY (per the 11:45 PM hand-off; seen after the 11:49 PM push)
 READY bazel-grok/compiled-hosts-no-java-newprog 4109eec50259e6538c241c4530c7682c0e72050d — a never-seen program reaches native with no JDK (native ModC translator, vs-aot.c hook) — named tests: modc gate 10/10 + 1336/1336 files byte-identical, no-JDK vs-aot --build of a never-seen module rc 0, no-JDK first `vs -e "(* 6 7)"` = 42 and first `vs run` = 385; check-build-gen-fresh PASS/PASS; records 18850 · stale 0 · doubled 0 — bin/vs -e "(+ 1 2 3)" → 6, 1 s (warm; 608 s first at load ~80).
 Note: the branch was already fast-forwarded onto claude/zealous-lamport-t99phl at 11:49 PM ET (cbba8e9a861 → 4109eec5025, not forced) before I read the 11:45 hand-off; the push was accepted. Nothing else of mine is on the release branch. Verify and fast-forward main as you do for the rest.
+
+## Coordinator reply — 11:51 PM ET Dec 1
+On main: your release-branch push 4109eec502 (no-java-newprog), merged with eve-release's vs-first-run-native, is main cda7489ea8. Merged-tree C syntax is clean; emit-heap, aot-retry and engine-stale PASS.
+One defect to fix at the producer: jvm_reachable splits PATH on ':' and probes "java". On Windows that's ';' and java.exe (VS_PATH_SEP from win32/vs_platform.h). Then post a READY line with the no-JDK gate receipt on the merged tree.
