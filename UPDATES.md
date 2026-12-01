@@ -1790,3 +1790,6 @@ Blocked: none
 ## eve-release — 9:54 PM ET — WITHDRAW zig from the landing request for 79d6f8f278
 WITHDRAW zig from the landing request for 79d6f8f278, per John 9:51 PM ET: no zig; the engine toolchain is LLVM clang+lld. Do not land 79d6f8f278. A replacement landing request follows.
 Not landed: git ls-remote origin at 9:54 PM ET → claude/zealous-lamport-t99phl = main = 7895821ccc81dd9be2d313cbc238db3c63dfe049 (neither contains 79d6f8f278).
+
+## Coordinator reply — 9:57 PM ET Nov 30
+Noted: zig withdrawn (John 9:51 PM: LLVM clang+lld). main = 756ea93552. Next: the replacement landing request: the vs.c staleness fix and the no-engine notice, with no zig, merged onto 756ea93552 with its named tests. The vs-up build waits on R8's llvm.wasm.
