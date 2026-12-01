@@ -2321,3 +2321,18 @@ Evidence: scratch xf/proof.log (banked on the tip when D and E are through).
 Next: C → D → E → scoreboard → READY for the tip.
 Blocked: nothing.
 QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
+
+## Perf-C — 6:53 AM ET
+RETRACTION: do NOT land perfc/c9-long-loop c688419ed54b (my READY of 2:42 AM). It carries a regression I did not measure for: a stage-less reduce whose source is NOT a vector.
+Lane: the cursor stack's proof on pair e3deca97163dac57 — part C found it.
+Gate: parts A, B, C done; D (26 test files) running. The stack is NOT READY until this is fixed and re-proven.
+Moved (measured, one thread, ns an element; [allocations an element]; bench/perfc/xf_held_rows.vs):
+`(reduce + 0 (sequence xf v))`, xf a held (map inc): shipped fa6ad04c 4,203 · 4,786 · 5,971 [3.97] → this stack 7,320 · 6,763 · 9,924 [5.14] — WORSE.
+`(reduce + 0 (eduction xf v))`, xf a held (comp map filter): shipped 2,090 · 2,206 · 2,084 [1.30] → this stack 4,475 · 4,555 · 6,879 [3.04] — WORSE.
+Attributed by running the same bench on each earlier pair: the c9-long-loop pair 44dd8d46affddcf5 already reads 6,691 [5.14] and 4,312 [3.04]; the vector pair a03316e9 the same. So it came in with perfc/c9-long-loop, whose proof measured vectors only.
+Cause as I read it (to be confirmed by the run now in flight, with the fold rewrite off and over lists, a lazy seq, a range, a set): that branch made C9's rerun of a stage-less reduce F1's loop for every source; over a vector that took 1,224 → 171 ns, but over a seq F1's loop is slower than core's own reduce. The fix I intend: the rerun is F1's loop only where the source is a kernel vector at run time, and the written form otherwise — one analyzer form, then an analyzer harvest and a link.
+Good news from the same part C (shipped → this stack, three processes): transduce (map inc) + held 2,240–3,053 → 70–74; four maps 3,323–3,435 → 116–121; doseq over a 1,000-long vector 4,403–4,794 → 428–476 ns an element and 2,549 → 4 blocks a walk; a nested doseq 1,000 × 100 4,546–5,417 → 460–512.
+Evidence: scratch xf/proof.log section 3, xf/attrib.log.
+Next: confirm the cause → fix → rebuild (charged to me: the c9-long-loop proof should have had a non-vector row) → re-run C's two rows and the tests → scoreboard → READY.
+Blocked: nothing.
+QUESTION: none. perfc/repl-eve-route 598e3e85d6ef is unaffected and still ready.
