@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wirgf
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:895c31aa411c4bf7c40f495d22acc57107a4b1bb92588fc25ce9403260c4c5d0 732
-module kbody k1.body sha256:a8eb72fe296dd3a082621960c7c0a224ecfdf8c9cbd750ced14853c84d3242e0 138 mode=k1
+module kbody k1.body sha256:b98fdfbb88c5f454876cfb193788223a4787358692b4292cdc7b635f94563fdb 138 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_header_ext_bin
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:101d08d94de5819738055632359dacb01db2ab622c9b16ced9ec675a47c328ef 105
-module kbody k1.body sha256:62faf6eb871ef472f3099213101da4605974f4b02503e816a1226897f20c043f 10 mode=k1
+module kbody k1.body sha256:f6737268c866213be3715ad796109537196656b3315f8302c4395cdc01872786 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-header-ext-bin"
 layout kernel

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/jhook2
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0ebd8708df46e18a66de6cf6e811dcace0ea0fc0c0964015efb80da34b616d25 167
-module kbody k1.body sha256:784e48ceecb403de63a944d5cf963bce928b7386586d233075cb9715f2658efc 31 mode=k1
+module kbody k1.body sha256:1e1e995293ee9ddb6acf5ae80f828c187c4a4c735437f9038a6c72922c76a5f6 31 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

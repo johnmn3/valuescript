@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/afn_pick
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c6e7d36e08539b2bf70a78ddf82ba8b6ffb8971eb3b1fb429e163031c4a2c183 362
-module kbody k1.body sha256:82bf68c1f1e570e4b806840bead210aecebf9e23498f5080467911385c241f68 67 mode=k1
+module kbody k1.body sha256:6bd4a64635268c222f63dd258c8cee129d371e5dc4da7dc519a6896b47d3b7d5 67 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

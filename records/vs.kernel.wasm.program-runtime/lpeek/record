@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lpeek
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1a9547fe1bc2aa0f22e6141d76e3a20bbf7798e0f8e1949d66408ab590259691 162
-module kbody k1.body sha256:41ab7657145e59add4e5a9f237bf1fb5b3fa0957f1547db7f232ea62d3caa813 35 mode=k1
+module kbody k1.body sha256:b55731d4e1ec8d03f3e7f833866cd103c81f5ee5bfc16a1b00382227b5b78ff1 35 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

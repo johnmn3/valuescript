@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_header_u32
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4a28b95bbff6ee4f4c9097d82358cc03e6c3f0be21c813c01fbcf7056a2eb3cb 133
-module kbody k1.body sha256:3a7a528df2eaefed3a57ef0b1ec717cae9b1c0412215fa2500ba6d445e36793f 13 mode=k1
+module kbody k1.body sha256:422219522ad5e25c41aa3e42ad08044cd80d61db0055bd2024562ebbd4acd3ee 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-header-u32"
 layout kernel

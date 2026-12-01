@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wcfx
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ee9e5152c8f3b5b14955b5283bcd7a567c35f0f37d47660484402ba69a05d503 40
-module kbody k1.body sha256:8010992fd296105c126e40a0169dbdc1ba856363889b59ff33a0eb4e2e67eade 7 mode=k1
+module kbody k1.body sha256:2e09da32565b4b03dca4bcbd7ac42b1fad84c238f1e4bd008466b9bf939dbdcf 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

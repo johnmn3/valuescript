@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f_wclose
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:60caf5e467e4bfc5012071dcb940d12f2d7734cd6298d2d50d3ffe39dc690dce 149
-module kbody k1.body sha256:416db3a331764b5b5ec59106c2a8bc5396028154dab1ac52d2dc4a08b040fe4c 14 mode=k1
+module kbody k1.body sha256:10d65db2ea12bfafaa33401245708de6adc4b715c780f4b4a9c84d204a963a87 14 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/close/1"
 layout kernel

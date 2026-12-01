@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f1232
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3e0fd17990c70ea323ff0564d7180f93486b55203af0bfd2ea7a8a6fec50bcfc 298
-module kbody k1.body sha256:0dbaebe6419f70388a70a680201c00800c559135075dc8d438736e053816b6f4 52 mode=k1
+module kbody k1.body sha256:8d4998b36297727761397e346c5dcd88c04566d40d6110c54b32bffeb4b2032f 52 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-gensym-next"
 layout kernel

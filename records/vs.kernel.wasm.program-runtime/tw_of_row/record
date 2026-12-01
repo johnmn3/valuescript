@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tw_of_row
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a0fe410d29709dec2643bbd0569d381232058882ffc0ca6873b6d18e53d6be82 80
-module kbody k1.body sha256:c65b1fb8b366b1d6e382d33afa9d04eb61938168f221edd4c0c049036c72ed14 10 mode=k1
+module kbody k1.body sha256:4afcd460b13fdf7246dba910eb853c31fc5841df4f422c5e9c29b8e0b4da77d0 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-tw-of"
 layout kernel

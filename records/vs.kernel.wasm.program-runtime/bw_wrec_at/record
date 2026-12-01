@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bw_wrec_at
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4b1322c6725f7d7acd766ff9c5a66745024015239a62531668fd05b4f4cb6c83 349
-module kbody k1.body sha256:9120abe1d1fe28cf114274a2b480c44353e3fb7c0ddeb5c8dd4c712fbc03e343 60 mode=k1
+module kbody k1.body sha256:66dde2204a34a81edda7ccc385776cf68e8e2748051ab0d0be30844015b632d7 60 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

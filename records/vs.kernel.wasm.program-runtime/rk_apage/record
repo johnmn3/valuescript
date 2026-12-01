@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_apage
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bcf0fd3a72da78c3f2919fde887d4cf85e5fe7d021ab12574f93533f0dfecd60 256
-module kbody k1.body sha256:094db7105c4304f5e0611a707cd95c1420863a44ae38e32bbe080c6187372cdc 33 mode=k1
+module kbody k1.body sha256:385c4fd1a102539cf581a764ea54aacf137a141f2208551c4e334f1712739b21 33 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-page"
 layout kernel
