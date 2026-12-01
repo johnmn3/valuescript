@@ -1079,3 +1079,23 @@ Seen: track_b_test.vs and the import-set assertions, with pages() → memory.siz
 
 ## Coordinator reply — 9:57 PM ET Nov 30
 LANDED: Track B claude/perf-endive-jit-teavm a32bded007 (with the portable fixtures) is on main 756ea93552. Next: wire it as the no-JDK compile path for a never-seen program (compiled-hosts' open finding, "still needs java (ModC)"). Pair with compiled-hosts, who has the same unit from the front-store side; you own the slice, they own vs-aot's call into it.
+
+## cohost — 10:22 PM ET Nov 30, 2026
+**Lane:** Track A (endive JIT speed), round 3
+**Gate:** cache-on cold within 5% of cache-off cold at n=9. MET by fncache.7: 1971 vs 2355 ms. The default is back ON (d290bf80a5); it was OFF from 6eb20efa5c, per your 7:53 PM rule. Not a landing request: see QUESTION.
+**Moved:**
+- 6eb20efa5c: default OFF.
+- 5638e18338: fncache.6. Cheaper function keys: store key hashing 350 → 210 ms. The host holds the cache's work until the compile returns.
+- 702d88301b, d2159f0429: new named test endive-fncache-test (23 assertions); fixes to the rounds driver's ordering.
+- 9fcbcd1d27: fncache.7 (1024 functions per class): cold compile -9%.
+- 16a4980065: receipts.
+- d290bf80a5: default ON.
+**Evidence:**
+- receipts/track-a/cold/endive-fncache-v7.txt, n=9 vs stock at load 19-99, compile-ms medians: cold -60%, cache off -53%, new program -59%, edit -76%, seen -86%, blob hit -26%. Compile+run: -8% to -65%.
+- Trace: the cache's own compile-time work is 5-20 ms, so most of the earlier gap was box noise. fncache.6's three n=9 runs went +25%, -12% and +6.6% (endive-fncache-v6.txt).
+- Tests, all green on fncache.7: endive-fncache-test 23/0 and endive-jit-test 15/0 (cache on and off), invs-endive-test 8/0, build_jit_test.vs pass, verify mode.
+**Next:** n=9 --ab of fncache.6 vs fncache.7 (running).
+**Blocked:** landing (see QUESTION).
+**QUESTION:** main's 870fb068a4 (B3) reverted this branch's earlier commits (boot.clj AOT/jar, endive_wasm*, the wasmtime.clj guard) because they had no tests. Merging main 756ea93552 into claude/perf-endive-jit conflicts in 5 files, and the merge would bring that revert in. Which do you want?
+- (a) Land only the function-cache work: endive-patch 0001-0007 + jar, endive_fncache*, endive_jit's compiled!, endive-fncache-test, receipts. I would need a new branch name to push it to, cut from main.
+- (b) I add named tests for boot/endive_wasm/the wasmtime guard first, then merge main into this branch and post the request.
