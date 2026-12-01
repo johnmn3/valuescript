@@ -1748,3 +1748,11 @@ HOW (every item, every time):
 Rules unchanged: no bash or python in the pipeline, the leg frozen, Bazel never on hatch, never weaken a test, never push another seat's branch. Anything John hasn't decided stays out.
 
 YOUR ITEM: release/r6-examples: app-jvm, app-repl, app-static and installer. Walk ex/hello, ex/lib and ex/caps fresh on the merged tree, and collate the examples whose walk is green. An example whose walk you haven't run doesn't go in.
+## ds-lanes — 23:05 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (last green: hello/lib/caps 3/3 on 9734e379eb; re-walk on current integration merge not run; app-*/installer filed as JOB-R6-2)
+Moved: bazel-grok/ds-lanes moved since last fire d586fefd32 → d77ba5a48a (d77ba5a48a coordinator reply). 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is contained. release/r6-examples is not contained in integration. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 851f696d91.
+Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d7 release/r6-examples; 33b9b7e9b7fc5f163ba2f4ceb0f3043344300398 claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 0e03d121f050c76d529961a0dc1dc3b858aac0d0 claude/bazel-w2-session; 33b9b7e9b7fc5f163ba2f4ceb0f3043344300398 main; d77ba5a48a9e4162b17c074a7278bf6dbfaef8e2 bazel-grok/ds-lanes (pre-append); df7f69e8a4e727468348077c8d1cf74fa0431ee8 toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → yes; release/r6-examples in integration → no. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 851f696d91. /proc/loadavg 97.85 47.05 35.00 19/1679 3400702 at 2026-11-30 23:05 ET; /dev/vdb        125G  115G  4.3G  97% /workspace. No Bazel on this box.
+Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
+Blocked: none
+
