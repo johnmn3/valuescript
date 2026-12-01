@@ -107,3 +107,10 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             Fix (Windows only): the mesh's threads get their 1 GB stacks RESERVED (CreateThread
             STACK_SIZE_PARAM_IS_A_RESERVATION), not committed as winpthreads' _beginthreadex does (4 GB charged up front
             and released at exit); stats split setup from threads; VS_TIME stamps the output's print before ExitProcess.
+46611397494 d61f57f20c  https://github.com/johnmn3/valuescript/actions/runs/46611397494 — GATE FAIL on the second run only: first
+            run 6 in 156302 ms (the tip's new eval-entry seed rebuilt); second 205 ms; third 68; then 48 47 274 201
+            178 ms; spawned 143 49 85; empty spawn 11 ms. Mesh steady: module 1.4, setup 4.0, threads 4.2 (was 9.3: the
+            reserved stacks), inst+ready 5.3, thread_init 15.9 (snapshot 10.0), main_end 16.4 ms. The second run is the
+            first with vs.exe's own environment, so its mesh found no snapshot (booted and wrote one): the snapshot is
+            keyed by every VS_* variable, and bin\vs.cmd set VS_EXE for the first run. traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Fix: vs.cmd holds the path in "vscmd_exe" (no VS_ name), so the first run's snapshot is the second's.
