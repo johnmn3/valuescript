@@ -1,0 +1,411 @@
+/*
+ * ejt-link — Track B's bundle-time static link (DESIGN §7.10): a VS program's hot functions, compiled per method
+ * by the slice (TeaVM in wasm), linked back INTO the program as plain wasm, so ANY wasm runner runs them, including
+ * hosts that cannot compile or instantiate wasm at run time (the Cloudflare model) and VS's own vs-aot.
+ *
+ *   ejt-link <program.wasm> <out.wasm> <N>=<func_N.wasm>[@<E>]...   (@E: a negative control, func_E's unit as func_N)
+ *
+ * Each slice unit (MethodSlice's output for endive's generated func_N) is a module that imports env.memory (the
+ * program's memory), env.global_get/global_set (the raw-long global cells endive reads), env.interrupt,
+ * env.atomic.<name> (endive's Memory.atomic*) and f.func_M (the program's other functions), and exports func_N.
+ * The link resolves each import inside the program, by one rule per class:
+ *   env.memory                      the program's memory 0 (it must be shared, as the unit's import is)
+ *   f.func_M                        a direct call of the program's function M (types must match exactly)
+ *   i32.const k; call global_get    global.get k, widened to endive's raw long (i32 zero-extended, f32/f64 by bits)
+ *   i32.const k; call global_set    narrowed from the raw long, then global.set k (k must be mutable)
+ *   env.interrupt                   a function that returns (endive polls Thread.interrupted(); a wasm program has
+ *                                   no other thread to interrupt it, so the poll can never fire)
+ *   env.atomic.<name>               a function doing the wasm atomic op on memory 0 (read/write/add/cmpxchg)
+ * The unit's own functions are appended to the program; the program's func_N keeps its type and index and its
+ * body becomes a call of the unit's func_N. Anything else in a unit (its own globals, tables, data, a global index
+ * that is not a constant, an unknown import or opcode) refuses THAT unit: the program's own body stays, so the
+ * function runs as it was (the tier below). Every other byte of the program is copied as it is.
+ * Prints one line per unit (linked | refused: why) and a summary; exit 0 when the output was written.
+ */
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct { uint8_t *p; size_t n, cap; } buf;
+static void put(buf *b, const void *d, size_t n) {
+  if (b->n + n > b->cap) { b->cap = (b->n + n) * 2 + 64; b->p = realloc(b->p, b->cap); }
+  memcpy(b->p + b->n, d, n); b->n += n;
+}
+static void put1(buf *b, uint8_t c) { put(b, &c, 1); }
+static void putu(buf *b, uint64_t v) { do { uint8_t c = v & 0x7f; v >>= 7; if (v) c |= 0x80; put1(b, c); } while (v); }
+static void puts32(buf *b, int64_t v) {
+  for (;;) { uint8_t c = v & 0x7f; v >>= 7;
+    if ((v == 0 && !(c & 0x40)) || (v == -1 && (c & 0x40))) { put1(b, c); return; } put1(b, c | 0x80); }
+}
+static void putvec(buf *b, buf *payload, uint32_t count) { putu(b, count); put(b, payload->p, payload->n); }
+
+typedef struct { const uint8_t *p, *end; } rd;
+static const char *fail_why;
+#define FAIL(why) do { fail_why = (why); return -1; } while (0)
+static int getu(rd *r, uint64_t *v) {
+  uint64_t x = 0; int s = 0;
+  for (;;) { if (r->p >= r->end || s > 63) FAIL("truncated LEB"); uint8_t c = *r->p++; x |= (uint64_t) (c & 0x7f) << s; s += 7; if (!(c & 0x80)) break; }
+  *v = x; return 0;
+}
+static int gets(rd *r, int64_t *v) {
+  int64_t x = 0; int s = 0; uint8_t c;
+  do { if (r->p >= r->end || s > 63) FAIL("truncated LEB"); c = *r->p++; x |= (int64_t) (c & 0x7f) << s; s += 7; } while (c & 0x80);
+  if (s < 64 && (c & 0x40)) x |= -((int64_t) 1 << s);
+  *v = x; return 0;
+}
+#define U(r, v) do { uint64_t _t; if (getu(r, &_t)) return -1; (v) = _t; } while (0)
+#define S(r, v) do { int64_t _t; if (gets(r, &_t)) return -1; (v) = _t; } while (0)
+
+static uint8_t *slurp(const char *path, size_t *n) {
+  FILE *f = fopen(path, "rb"); if (!f) return 0;
+  fseek(f, 0, SEEK_END); long l = ftell(f); fseek(f, 0, SEEK_SET);
+  uint8_t *p = malloc(l > 0 ? l : 1); if (fread(p, 1, l, f) != (size_t) l) { fclose(f); free(p); return 0; }
+  fclose(f); *n = l; return p;
+}
+
+/* ---- a module, as sections ---- */
+typedef struct { uint8_t id; const uint8_t *p; size_t n; } section;
+typedef struct { const uint8_t *p; size_t n; } span;
+typedef struct {
+  section sec[64]; int nsec;
+  span *types; uint32_t ntypes;            /* each functype's encoding (0x60 …) */
+  uint32_t nfimports, nmimports, ngimports, ntimports;
+  struct imp { char mod[64], name[96]; uint8_t kind; uint32_t type; int shared; } *imps; uint32_t nimps;
+  uint32_t *ftype; uint32_t nfuncs;        /* defined functions' type indices */
+  struct glob { uint8_t vt, mut; } *globs; uint32_t nglobs;
+  span *bodies; uint32_t nbodies;
+  int memshared;
+  int has_other;                           /* a section a unit may not have */
+  int64_t export_func;                     /* the unit's export "func_N" */
+} module;
+
+static int skip_init(rd *r) { /* a constant expression up to its end */
+  for (;;) {
+    if (r->p >= r->end) FAIL("init expr");
+    uint8_t op = *r->p++;
+    if (op == 0x0b) return 0;
+    if (op == 0x41 || op == 0x42) { int64_t v; S(r, v); (void) v; }
+    else if (op == 0x43) r->p += 4;
+    else if (op == 0x44) r->p += 8;
+    else if (op == 0x23 || op == 0xd2) { uint64_t v; U(r, v); (void) v; }
+    else if (op == 0xd0) r->p++;
+    else if (op == 0x6a || op == 0x6b || op == 0x6c || op == 0x7c || op == 0x7d || op == 0x7e) {}
+    else FAIL("init expr opcode");
+  }
+}
+
+static int parse(module *m, const uint8_t *p, size_t n, const char *exportname) {
+  memset(m, 0, sizeof *m); m->export_func = -1;
+  if (n < 8 || memcmp(p, "\0asm\1\0\0\0", 8)) FAIL("not a wasm module");
+  rd r = { p + 8, p + n };
+  while (r.p < r.end) {
+    uint8_t id = *r.p++; uint64_t len; if (getu(&r, &len)) return -1;
+    if ((size_t) (r.end - r.p) < len) FAIL("section length");
+    if (m->nsec == 64) FAIL("too many sections");
+    m->sec[m->nsec++] = (section) { id, r.p, len };
+    rd s = { r.p, r.p + len };
+    uint64_t cnt = 0;
+    if (id != 0 && id != 8 && id != 12) U(&s, cnt);
+    switch (id) {
+      case 1: /* type */
+        m->types = calloc(cnt + 1, sizeof(span)); m->ntypes = cnt;
+        for (uint64_t i = 0; i < cnt; i++) {
+          const uint8_t *st = s.p; if (*s.p++ != 0x60) FAIL("non-func type");
+          uint64_t np, nr; U(&s, np); s.p += np; U(&s, nr); s.p += nr;
+          m->types[i] = (span) { st, (size_t) (s.p - st) };
+        }
+        break;
+      case 2: /* import */
+        m->imps = calloc(cnt + 1, sizeof *m->imps); m->nimps = cnt;
+        for (uint64_t i = 0; i < cnt; i++) {
+          struct imp *im = &m->imps[i]; uint64_t l;
+          U(&s, l); if (l >= sizeof im->mod) FAIL("import name"); memcpy(im->mod, s.p, l); s.p += l;
+          U(&s, l); if (l >= sizeof im->name) FAIL("import name"); memcpy(im->name, s.p, l); s.p += l;
+          im->kind = *s.p++;
+          if (im->kind == 0) { U(&s, im->type); m->nfimports++; }
+          else if (im->kind == 2) { uint8_t fl = *s.p++; uint64_t v; U(&s, v); if (fl & 1) U(&s, v); im->shared = (fl & 2) != 0; m->nmimports++; }
+          else if (im->kind == 3) { s.p += 2; m->ngimports++; }
+          else if (im->kind == 1) { s.p++; uint8_t fl = *s.p++; uint64_t v; U(&s, v); if (fl & 1) U(&s, v); m->ntimports++; }
+          else FAIL("import kind");
+        }
+        break;
+      case 3:
+        m->ftype = calloc(cnt + 1, 4); m->nfuncs = cnt;
+        for (uint64_t i = 0; i < cnt; i++) U(&s, m->ftype[i]);
+        break;
+      case 5: { /* memory */
+        if (cnt) { uint8_t fl = *s.p; m->memshared = (fl & 2) != 0; }
+        m->has_other |= 1; break;
+      }
+      case 6:
+        m->globs = calloc(cnt + 1, sizeof *m->globs); m->nglobs = cnt;
+        for (uint64_t i = 0; i < cnt; i++) { m->globs[i].vt = *s.p++; m->globs[i].mut = *s.p++; if (skip_init(&s)) return -1; }
+        m->has_other |= 2; break;
+      case 7: /* export */
+        for (uint64_t i = 0; i < cnt; i++) {
+          uint64_t l; U(&s, l); const uint8_t *nm = s.p; s.p += l; uint8_t k = *s.p++; uint64_t idx; U(&s, idx);
+          if (exportname && k == 0 && l == strlen(exportname) && !memcmp(nm, exportname, l)) m->export_func = idx;
+        }
+        break;
+      case 10:
+        m->bodies = calloc(cnt + 1, sizeof(span)); m->nbodies = cnt;
+        for (uint64_t i = 0; i < cnt; i++) { uint64_t l; U(&s, l); m->bodies[i] = (span) { s.p, l }; s.p += l; }
+        break;
+      case 0: case 12: break;
+      default: m->has_other |= 4; break; /* table, start, elem, data, tag */
+    }
+    r.p += len;
+  }
+  return 0;
+}
+
+static int span_eq(span a, span b) { return a.n == b.n && !memcmp(a.p, b.p, a.n); }
+
+/* ---- the program, being extended ---- */
+static module P;
+static span *T; static uint32_t nT, capT;           /* all types: the program's, then appended */
+static uint32_t *newftype; static uint32_t nnew, capnew; /* appended functions' types */
+static buf *newbody;                                /* appended functions' bodies (locals + code) */
+static buf *replaced;
+
+static uint32_t type_index(span t) {
+  for (uint32_t i = 0; i < nT; i++) if (span_eq(T[i], t)) return i;
+  if (nT == capT) { capT = capT * 2 + 16; T = realloc(T, capT * sizeof(span)); }
+  uint8_t *c = malloc(t.n); memcpy(c, t.p, t.n); T[nT] = (span) { c, t.n }; return nT++;
+}
+static uint32_t add_function(span type, buf *body) {
+  if (nnew == capnew) { capnew = capnew * 2 + 16; newftype = realloc(newftype, capnew * 4); newbody = realloc(newbody, capnew * sizeof(buf)); }
+  newftype[nnew] = type_index(type); newbody[nnew] = *body;
+  return P.nfimports + P.nfuncs + nnew++;
+}
+static span mktype(const char *params, const char *results) { /* "i" "l" "f" "d" */
+  buf b = {0}; put1(&b, 0x60);
+  const char *ps[2] = { params, results };
+  for (int k = 0; k < 2; k++) { putu(&b, strlen(ps[k]));
+    for (const char *c = ps[k]; *c; c++) put1(&b, *c == 'i' ? 0x7f : *c == 'l' ? 0x7e : *c == 'f' ? 0x7d : 0x7c); }
+  return (span) { b.p, b.n };
+}
+
+/* helpers, made once */
+static int64_t h_interrupt = -1;
+static struct { const char *name, *params, *results; uint8_t op, align; int64_t idx; } ATOM[] = {
+  { "atomic.atomicReadInt", "i", "i", 0x10, 2, -1 },  { "atomic.atomicReadLong", "i", "l", 0x11, 3, -1 },
+  { "atomic.atomicWriteInt", "ii", "", 0x17, 2, -1 }, { "atomic.atomicWriteLong", "il", "", 0x18, 3, -1 },
+  { "atomic.atomicAddInt", "ii", "i", 0x1e, 2, -1 },  { "atomic.atomicAddLong", "il", "l", 0x1f, 3, -1 },
+  { "atomic.atomicCmpxchgInt", "iii", "i", 0x48, 2, -1 }, { "atomic.atomicCmpxchgLong", "ill", "l", 0x49, 3, -1 },
+};
+static int64_t helper(const char *name, span want, const char **why) {
+  if (!strcmp(name, "interrupt")) {
+    if (!span_eq(want, mktype("", ""))) { *why = "env.interrupt type"; return -1; }
+    if (h_interrupt < 0) { buf b = {0}; put1(&b, 0); put1(&b, 0x0b); h_interrupt = add_function(want, &b); }
+    return h_interrupt;
+  }
+  for (size_t i = 0; i < sizeof ATOM / sizeof *ATOM; i++) if (!strcmp(name, ATOM[i].name)) {
+    if (!span_eq(want, mktype(ATOM[i].params, ATOM[i].results))) { *why = "env.atomic type"; return -1; }
+    if (ATOM[i].idx < 0) {
+      buf b = {0}; put1(&b, 0);
+      for (size_t k = 0; k < strlen(ATOM[i].params); k++) { put1(&b, 0x20); putu(&b, k); }
+      put1(&b, 0xfe); putu(&b, ATOM[i].op); putu(&b, ATOM[i].align); putu(&b, 0); put1(&b, 0x0b);
+      ATOM[i].idx = add_function(want, &b);
+    }
+    return ATOM[i].idx;
+  }
+  *why = "unknown env import"; return -1;
+}
+
+/* raw-long global access, inline */
+static int global_get(buf *o, uint32_t k, const char **why) {
+  if (k >= P.nglobs) { *why = "global index"; return -1; }
+  put1(o, 0x23); putu(o, k);
+  switch (P.globs[k].vt) {
+    case 0x7f: put1(o, 0xad); return 0;                 /* i64.extend_i32_u */
+    case 0x7e: return 0;
+    case 0x7d: put1(o, 0xbc); put1(o, 0xad); return 0;  /* i32.reinterpret_f32, extend_u */
+    case 0x7c: put1(o, 0xbd); return 0;                 /* i64.reinterpret_f64 */
+  }
+  *why = "global type"; return -1;
+}
+static int global_set(buf *o, uint32_t k, const char **why) {
+  if (k >= P.nglobs || !P.globs[k].mut) { *why = "global_set on an immutable or absent global"; return -1; }
+  switch (P.globs[k].vt) {
+    case 0x7f: put1(o, 0xa7); break;                    /* i32.wrap_i64 */
+    case 0x7e: break;
+    case 0x7d: put1(o, 0xa7); put1(o, 0xbe); break;     /* wrap, f32.reinterpret_i32 */
+    case 0x7c: put1(o, 0xbf); break;                    /* f64.reinterpret_i64 */
+    default: *why = "global type"; return -1;
+  }
+  put1(o, 0x24); putu(o, k); return 0;
+}
+
+/* ---- one unit's code, re-encoded into the program's index spaces ---- */
+enum { R_CALL, R_GGET, R_GSET };
+typedef struct { int kind; int64_t idx; } fmap;
+static const char *why_unit;
+static int uses_memory;
+#define REFUSE(w) do { why_unit = (w); return -1; } while (0)
+
+static int memarg(rd *r, buf *o) {
+  uint64_t a, off; U(r, a); if (a & 0x40) REFUSE("multi-memory"); U(r, off); putu(o, a); putu(o, off); return 0;
+}
+static int blocktype(rd *r, buf *o, module *u) {
+  int64_t bt; const uint8_t *st = r->p; S(r, bt);
+  if (bt < 0) { put(o, st, r->p - st); return 0; }
+  if ((uint64_t) bt >= u->ntypes) REFUSE("block type index");
+  puts32(o, type_index(u->types[bt])); return 0;
+}
+static int recode(module *u, span body, fmap *fm, buf *o) {
+  rd r = { body.p, body.p + body.n };
+  uint64_t nl; U(&r, nl); putu(o, nl);
+  for (uint64_t i = 0; i < nl; i++) { uint64_t c; U(&r, c); putu(o, c); put1(o, *r.p++); }
+  size_t last = (size_t) -1; int64_t lastconst = 0; int lastwasconst = 0;
+  while (r.p < r.end) {
+    size_t here = o->n; uint8_t op = *r.p++; int isconst = 0;
+    switch (op) {
+      case 0x00: case 0x01: case 0x05: case 0x0b: case 0x0f: case 0x1a: case 0x1b: case 0xd1: put1(o, op); break;
+      case 0x02: case 0x03: case 0x04: put1(o, op); if (blocktype(&r, o, u)) return -1; break;
+      case 0x0c: case 0x0d: case 0x20: case 0x21: case 0x22: { uint64_t v; U(&r, v); put1(o, op); putu(o, v); break; }
+      case 0x0e: { uint64_t n, v; U(&r, n); put1(o, op); putu(o, n); for (uint64_t k = 0; k <= n; k++) { U(&r, v); putu(o, v); } break; }
+      case 0x10: {
+        uint64_t f; U(&r, f);
+        if (f >= u->nfimports + u->nfuncs) REFUSE("call index");
+        if (fm[f].kind == R_CALL) { put1(o, 0x10); putu(o, fm[f].idx); break; }
+        if (!lastwasconst) REFUSE("a global index that is not a constant");
+        o->n = last;                      /* drop the i32.const k */
+        const char *w = 0;
+        if ((fm[f].kind == R_GGET ? global_get : global_set)(o, (uint32_t) lastconst, &w)) REFUSE(w);
+        break;
+      }
+      case 0x1c: { uint64_t n; U(&r, n); put1(o, op); putu(o, n); put(o, r.p, n); r.p += n; break; }
+      case 0x41: { const uint8_t *st = r.p; int64_t v; S(&r, v); put1(o, op); put(o, st, r.p - st); isconst = 1; lastconst = (int32_t) v; break; }
+      case 0x42: { const uint8_t *st = r.p; int64_t v; S(&r, v); (void) v; put1(o, op); put(o, st, r.p - st); break; }
+      case 0x43: put1(o, op); put(o, r.p, 4); r.p += 4; break;
+      case 0x44: put1(o, op); put(o, r.p, 8); r.p += 8; break;
+      case 0x3f: case 0x40: uses_memory = 1; put1(o, op); if (*r.p++ != 0) REFUSE("memory index"); put1(o, 0); break;
+      case 0xfc: {
+        uint64_t sub; U(&r, sub); put1(o, op); putu(o, sub);
+        if (sub <= 7) break;
+        uses_memory = 1;
+        if (sub == 10) { if (r.p[0] || r.p[1]) REFUSE("memory index"); r.p += 2; put1(o, 0); put1(o, 0); break; }
+        if (sub == 11) { if (*r.p++) REFUSE("memory index"); put1(o, 0); break; }
+        REFUSE("0xfc op (data/table)");
+      }
+      default:
+        if (op >= 0x28 && op <= 0x3e) { uses_memory = 1; put1(o, op); if (memarg(&r, o)) return -1; break; }
+        if (op >= 0x45 && op <= 0xc4) { put1(o, op); break; }
+        REFUSE("opcode outside the link's subset");
+    }
+    if (r.p > r.end) REFUSE("truncated body");
+    last = here; lastwasconst = isconst;
+  }
+  return 0;
+}
+
+static int link_unit(uint32_t N, const char *path, uint32_t E) {
+  size_t n; uint8_t *bytes = slurp(path, &n); if (!bytes) REFUSE("cannot read");
+  char exp[32]; snprintf(exp, sizeof exp, "func_%u", E);
+  module u; if (parse(&u, bytes, n, exp)) REFUSE(fail_why);
+  /* TeaVM gives a unit that never touches memory an unused memory of its own (0 pages): allowed while its code has
+     no memory op (checked after recoding); globals, tables, data or a second memory refuse the unit */
+  if ((u.has_other & ~1) || u.ngimports || u.ntimports || ((u.has_other & 1) && u.nmimports))
+    REFUSE("the unit has its own globals, tables, data or a second memory");
+  if (u.export_func < (int64_t) u.nfimports) REFUSE("no exported func_N");
+  if (N < P.nfimports || N >= P.nfimports + P.nfuncs) REFUSE("N is not a defined function of the program");
+  span ptype = P.types[P.ftype[N - P.nfimports]];
+  if (!span_eq(u.types[u.ftype[u.export_func - u.nfimports]], ptype)) REFUSE("func_N type differs from the program's");
+  /* resolve imports */
+  uint32_t nfu = u.nfimports + u.nfuncs;
+  fmap *fm = calloc(nfu, sizeof *fm);
+  uint32_t fi = 0; int saw_memory = 0;
+  uint32_t mark_nnew = nnew, mark_nT = nT;
+  int64_t mark_int = h_interrupt; int64_t mark_atom[sizeof ATOM / sizeof *ATOM];
+  for (size_t i = 0; i < sizeof ATOM / sizeof *ATOM; i++) mark_atom[i] = ATOM[i].idx;
+  #define UNDO(w) do { nnew = mark_nnew; nT = mark_nT; h_interrupt = mark_int; \
+    for (size_t _i = 0; _i < sizeof ATOM / sizeof *ATOM; _i++) { ATOM[_i].idx = mark_atom[_i]; } REFUSE(w); } while (0)
+  for (uint32_t i = 0; i < u.nimps; i++) {
+    struct imp *im = &u.imps[i];
+    if (im->kind == 2) {
+      if (strcmp(im->mod, "env") || strcmp(im->name, "memory")) UNDO("memory import name");
+      if (!im->shared || !P.memshared) UNDO("memory sharedness differs");
+      saw_memory = 1; continue;
+    }
+    span t = u.types[im->type];
+    if (!strcmp(im->mod, "f") && !strncmp(im->name, "func_", 5)) {
+      uint32_t M = (uint32_t) strtoul(im->name + 5, 0, 10);
+      if (M < P.nfimports || M >= P.nfimports + P.nfuncs) UNDO("f.func_M is not a defined function");
+      if (!span_eq(P.types[P.ftype[M - P.nfimports]], t)) UNDO("f.func_M type differs");
+      fm[fi++] = (fmap) { R_CALL, M };
+    } else if (!strcmp(im->mod, "env") && !strcmp(im->name, "global_get")) {
+      if (!span_eq(t, mktype("i", "l"))) UNDO("global_get type");
+      fm[fi++] = (fmap) { R_GGET, 0 };
+    } else if (!strcmp(im->mod, "env") && !strcmp(im->name, "global_set")) {
+      if (!span_eq(t, mktype("li", ""))) UNDO("global_set type");
+      fm[fi++] = (fmap) { R_GSET, 0 };
+    } else if (!strcmp(im->mod, "env")) {
+      const char *w = 0; int64_t h = helper(im->name, t, &w); if (h < 0) UNDO(w);
+      fm[fi++] = (fmap) { R_CALL, h };
+    } else UNDO("unknown import module");
+  }
+  (void) saw_memory;
+  /* the unit's functions get consecutive indices after what is appended so far */
+  uint32_t base = P.nfimports + P.nfuncs + nnew;
+  for (uint32_t i = 0; i < u.nfuncs; i++) fm[u.nfimports + i] = (fmap) { R_CALL, base + i };
+  buf *bodies = calloc(u.nfuncs + 1, sizeof(buf));
+  uses_memory = 0;
+  for (uint32_t i = 0; i < u.nfuncs; i++) if (recode(&u, u.bodies[i], fm, &bodies[i])) { const char *w = why_unit; UNDO(w); }
+  if (uses_memory && !saw_memory) UNDO("memory ops on the unit's own memory");
+  for (uint32_t i = 0; i < u.nfuncs; i++) add_function(u.types[u.ftype[i]], &bodies[i]);
+  /* the program's func_N forwards to the unit's */
+  rd tr = { ptype.p + 1, ptype.p + ptype.n }; uint64_t np; U(&tr, np);
+  buf b = {0}; put1(&b, 0);
+  for (uint64_t k = 0; k < np; k++) { put1(&b, 0x20); putu(&b, k); }
+  put1(&b, 0x10); putu(&b, fm[u.export_func].idx); put1(&b, 0x0b);
+  replaced[N - P.nfimports] = b;
+  return 0;
+}
+
+static void section_out(buf *o, uint8_t id, buf *payload) { put1(o, id); putu(o, payload->n); put(o, payload->p, payload->n); }
+
+int main(int argc, char **argv) {
+  if (argc < 3) { fprintf(stderr, "usage: ejt-link <program.wasm> <out.wasm> <N>=<func_N.wasm>...\n"); return 2; }
+  size_t n; uint8_t *prog = slurp(argv[1], &n); if (!prog) { fprintf(stderr, "ejt-link: cannot read %s\n", argv[1]); return 66; }
+  if (parse(&P, prog, n, 0)) { fprintf(stderr, "ejt-link: %s: %s\n", argv[1], fail_why); return 65; }
+  if (P.nbodies != P.nfuncs) { fprintf(stderr, "ejt-link: function/code count mismatch\n"); return 65; }
+  capT = P.ntypes + 64; T = malloc(capT * sizeof(span)); memcpy(T, P.types, P.ntypes * sizeof(span)); nT = P.ntypes;
+  replaced = calloc(P.nfuncs, sizeof(buf));
+  int linked = 0, refused = 0;
+  for (int i = 3; i < argc; i++) {
+    char *eq = strchr(argv[i], '='); if (!eq) { fprintf(stderr, "ejt-link: bad unit %s\n", argv[i]); return 2; }
+    *eq = 0; uint32_t N = (uint32_t) strtoul(argv[i], 0, 10);
+    if (N >= P.nfimports && N < P.nfimports + P.nfuncs && replaced[N - P.nfimports].n) { printf("func_%u refused: listed twice\n", N); refused++; continue; }
+    char *at = strchr(eq + 1, '@'); uint32_t E = N;
+    if (at) { *at = 0; E = (uint32_t) strtoul(at + 1, 0, 10); } /* negative control: link func_E's unit as func_N */
+    if (link_unit(N, eq + 1, E)) { printf("func_%u refused: %s\n", N, why_unit); refused++; }
+    else { printf("func_%u linked\n", N); linked++; }
+  }
+  buf out = {0}; put(&out, "\0asm\1\0\0\0", 8);
+  for (int s = 0; s < P.nsec; s++) {
+    section *sec = &P.sec[s];
+    if (sec->id == 1) {
+      buf pl = {0}; for (uint32_t i = 0; i < nT; i++) put(&pl, T[i].p, T[i].n);
+      buf v = {0}; putvec(&v, &pl, nT); section_out(&out, 1, &v);
+    } else if (sec->id == 3) {
+      buf pl = {0}; for (uint32_t i = 0; i < P.nfuncs; i++) putu(&pl, P.ftype[i]);
+      for (uint32_t i = 0; i < nnew; i++) putu(&pl, newftype[i]);
+      buf v = {0}; putvec(&v, &pl, P.nfuncs + nnew); section_out(&out, 3, &v);
+    } else if (sec->id == 10) {
+      buf pl = {0};
+      for (uint32_t i = 0; i < P.nfuncs; i++) {
+        if (replaced[i].n) { putu(&pl, replaced[i].n); put(&pl, replaced[i].p, replaced[i].n); }
+        else { putu(&pl, P.bodies[i].n); put(&pl, P.bodies[i].p, P.bodies[i].n); }
+      }
+      for (uint32_t i = 0; i < nnew; i++) { putu(&pl, newbody[i].n); put(&pl, newbody[i].p, newbody[i].n); }
+      buf v = {0}; putvec(&v, &pl, P.nfuncs + nnew); section_out(&out, 10, &v);
+    } else { put1(&out, sec->id); putu(&out, sec->n); put(&out, sec->p, sec->n); }
+  }
+  FILE *f = fopen(argv[2], "wb");
+  if (!f || fwrite(out.p, 1, out.n, f) != out.n || fclose(f)) { fprintf(stderr, "ejt-link: cannot write %s\n", argv[2]); return 73; }
+  printf("ejt-link: %d linked, %d refused, %u functions appended, %u types (%u new), %zu -> %zu B\n",
+         linked, refused, nnew, nT, nT - P.ntypes, n, out.n);
+  return 0;
+}
