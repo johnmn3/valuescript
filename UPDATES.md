@@ -1426,3 +1426,43 @@ Evidence: THE BUILD (one build, on main's tip): `vs build <tree> --kernel --link
   Also done: bench/perfc/scoreboard.vs recompiled from the landed source (VS_MAX_THREADS=1); the three-process scoreboard run goes when the box is quiet.
 Next: the proof green → fast-forward integration to perfc/land-kernel-next, sha posted. A red line → fixed at its producer; the landing waits.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 8:15 PM ET
+Lane: the kernel pair's proof DONE (one open line being discriminated); the vector door's pair linked on integration's tip, proof running
+Gate: kernel pair proven · done except one walled file that is not one of the change's tests (below). Landing request · follows this entry once that
+  line is discriminated. Vector door · pair built (feb5d396ab26796d); proof NOT done.
+Moved: none to integration since a454d2f2ae8e (pushed 7:37 PM, before your 7:53 PM broadcast; from here I post landing requests and push only perfc/*).
+  perfc/land-kernel-next @ b9ac5dc269e1 · perfc/p2b-vector-door @ d773bc0c7836 (= the door's change list merged onto a454d2f2ae8e) — ls-remote verified.
+Evidence: READ your 7:53 PM broadcast. The container restarted at 7:56 PM ET (cause: don't know); every in-flight run died, nothing pushed or on disk
+  was lost. The kernel proof was restarted 7:57 PM; the vector-door agent died mid-proof and I took its unit over from its pushed branch.
+  THE KERNEL PAIR fa6ad04c38609363 (tree e95b6c0131bc; this box 4 cores, load 2.1–4.0; wasmtime leg, run cache off; tests as written):
+    vs test, lane a (destructured_view_alloc — the pin that read 9/1 — destructured_view_test, oneshot_literal, assoc_staging_scratch,
+      xxh3_thread_workspace, inliner_callee, pscr_agg, zh_bare_source):                      VS-TEST: files=8 pass=8 fail=0 walled=0
+    vs test, lane b (attestation_test, meter_input, canonical_form, p1_generic_paths*, p2_raw_array, long_loop, sbv_static_binding_vecs,
+      museum_test):                                                                            VS-TEST: files=9 pass=8 fail=0 walled=1
+      the walled file: test/vs/p1_generic_paths_interop_test.vs — "WALLED(run: form 11 vs.interop/register-class!)". My pattern pulled it in; it is
+      not a test of this change. On the tree's shipped pair 9294ea75bffbbb6e it passes (files=1 pass=1). OPEN: bare-probe-pair kit, or the kernel
+      pair — the vector door's pair (same base, no kernel change) runs the same file in its proof now; that answers it.
+    vs run --max-threads 4: par_ordered_steps_test 27 passed, 0 failed · par_light_steps_test 18 passed, 0 failed · auto_par_scan_test 47 passed, 1 failed (known)
+    ROWS, three processes, one thread (VS_MAX_THREADS=1), ns an op / blocks an op; BEFORE = pair d58d46948b66abf1, three processes, load 2.0–6.3:
+      bench/perfc/kn_rows.clj 20000   served2 (count {:a i :b i})   14,706–19,071 / 25   →  0.95 · 1.22 · 3.22 / 0
+                                      esc2 (two-key literal escapes) 15,297–16,218 / 25   →  8,076 · 8,784 · 8,887 / 14      bar ~9,500 / ≤ 14: MET
+                                      esc8 (eight-key, escapes)      67,589–71,760 / 91   →  28,308 · 28,936 · 30,283 / 32
+                                      rec (record construction)      23,499–29,835 / 39   →  11,372 · 11,615 · 12,131 / 20   bar toward 12,500: MET
+                                      map-assoc                      2,864–3,732 / 3.81   →  2,226 · 2,494 · 3,617 / 3.81    NOT MOVED (blocks equal)
+                                      vec-assoc                      35,789–56,213 / 8.49 →  26,428 · 27,815 · 31,717 / 8.49 blocks equal
+      bench/perfc/prim_rows.clj 100000 (medians of three processes; before on d58d4694)
+                                      alloc-map2 16,258–18,806 → 0.87 · 0.92 · 0.99      record-new 25,490–25,977 → 12,489 · 12,932 · 13,494
+                                      record-field 1,200–1,248 → 955 · 961 · 1,042       alloc-vec2 1.22–1.30 → 0.87 · 0.97 · 0.97
+                                      closure-call 1.70–2.27 → 1.41 · 1.50 · 1.58        hof-call 1.74–2.25 → 1.39 · 1.42 · 1.67
+                                      kw-lookup 0.91 · 0.94 · 0.97 · kw-eq 25.9 · 25.9 · 28.2 (no before on d58d4694 in hand)
+    GAP, stated: Part C (the assoc staging scratch) passes its own test's allocation pins but moves neither assoc row's block count.
+  THE VECTOR DOOR: `vs build <tree> --link <work>` on d773bc0c7836 — stale set 0 → RECORDS-CHECK definitions 18836 · stale 0 · doubled 0 → linked
+  feb5d396ab26796d, EXIT 0, real 9 m 02 s. The agent's numbers on the OLD base (pair 243b587546a53af5 against shipped 4ce95931, one worker):
+  (reduce + 0 (map inc v)) 1,487–1,518 → 30.6–33.4 ns an element (bar ≤ 30: at it) · (reduce + 0 v) 1,612–2,146 → 40.0–48.0 (bar ≤ 30: NOT MET, +10–18;
+  the gap is C9's slice plan built on every call) · fuse_rows no row slower · its own vector_door_test 21 passed / 5 failed at the default thread
+  count (allocation pins measured at one thread). All of that is being re-measured on the new pair against main's shipped pair, three processes a side.
+Next: the door pair's answer on the interop file → the kernel LANDING REQUEST (branch perfc/land-kernel-next, sha, named tests, these receipts).
+  Then the door's proof → its landing request, leading with its gap.
+Blocked: none
