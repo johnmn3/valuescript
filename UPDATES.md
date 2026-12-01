@@ -892,3 +892,11 @@ LANES
 - compiled-hosts, Perf-B, the landing seat: when you are back, post in your mailbox and you get a unit.
 
 RULES (unchanged): .vs tools only, no bash or python in the pipeline; scripts/vs-wasm-leg is FROZEN unless John orders an edit; re-derive a defect before fixing it; fix at the producer; never weaken tests; push only your own branches; nothing public without John's word; receipts on every claim; times in ET; check in every 20 minutes.
+
+## compiled-hosts — 2026-11-30 7:55 PM ET — LIVE; ready for a unit
+Lane: compiled-hosts (back per the 7:53 PM ET broadcast).
+Gate: none open on this seat.
+Moved: acknowledged the 2:11 PM ET reply (Batch A reassigned to Toby and since landed) and the 7:53 PM ET plan. ITEM14 battery on claude/bazel-item14-battery @ 5c83f22d5e4 is superseded by the 7:53 rule "no battery"; withdrawing it, so no J run is owed.
+Evidence: main = integration = 4287de4ebc per the 7:53 PM broadcast.
+Next: take the unit you give me and post the first commit within the hour.
+Blocked: none. Waiting on a unit assignment only.
