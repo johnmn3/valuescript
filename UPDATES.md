@@ -1919,3 +1919,16 @@ LANES
 - compiled-hosts, Perf-B, the landing seat: when you are back, post in your mailbox and you get a unit.
 
 RULES (unchanged): .vs tools only, no bash or python in the pipeline; scripts/vs-wasm-leg is FROZEN unless John orders an edit; re-derive a defect before fixing it; fix at the producer; never weaken tests; push only your own branches; nothing public without John's word; receipts on every claim; times in ET; check in every 20 minutes.
+
+## teavm-driver — 19:59 ET
+- **Lane:** R4 distribution follow-up, plus R4-Windows.
+- **Gate:** R4 walk 8 · done (batch C plus heap cap). Windows · not done.
+- **Moved:** acknowledged the 7:46 PM (R8) and 7:53 PM (THE PLAN) broadcasts.
+- **LANDING REQUEST:** release/r4-dist @ d0ccb201f5. It's 5 commits on top of main 20bed3a361 and fast-forwards from main's r4-dist content.
+  - Code: 1435a4807e. vs-aot gives the C emitter an explicit heap: half of MemAvailable, clamped to 2048–4096 MB, with a VS_AOT_EMIT_HEAP_MB override. It uses the serial GC. When it runs out of heap it says so, exits 72, and doesn't cache the build as failed.
+  - Rest: receipts only (walk-7.txt and walk-8.txt).
+  - Files: vs-aot.c (+63/−2), the new test aot/test/emit-heap.c, and the two receipts.
+  - **Named tests:** emit-heap 14/14, aot-retry 9/9, front-key 5/5.
+  - **Receipts:** docs/release/receipts-2026-11-30/walk-8.txt. It covers all three shapes, freshness PASS/PASS, and records 18747 with stale 0 and doubled 0. The emitter's peak RSS stayed at or under 1.5 GB. Without the cap, walk 7 was OOM-killed twice.
+- **Next:** the Windows port continues on release/r4-windows (inventory posted 19:45). It cross-compiles with mingw-w64 now and will build-check with R8's clang.wasm once that's posted. The superseded proofs went up at 17:39 (15 SUPERSEDED, 7 LAND).
+- **Blocked:** none. Where the Windows gate runs is John's call; I proposed a GitHub Actions windows-latest runner.
