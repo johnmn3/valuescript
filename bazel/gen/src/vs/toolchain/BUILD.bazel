@@ -695,6 +695,22 @@ vs_library(
 )
 
 vs_library(
+    name = "vs.toolchain.readme-cmds",
+    ns = "vs.toolchain.readme-cmds",
+    srcs = ["//:src/vs/toolchain/readme_cmds.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.toolchain.records",
     ns = "vs.toolchain.records",
     srcs = ["//:src/vs/toolchain/records.vs"],
