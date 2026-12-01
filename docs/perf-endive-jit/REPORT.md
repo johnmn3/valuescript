@@ -606,3 +606,46 @@ to 64 MB; `-Dvs.endive.fncache=off` turns it off. Checks at fncache.4:
 - Cold with the cache on is ~150 ms behind cold with it off: lookups plus the store thread.
 - The deferred store competes with the run.
 - Parallel emission gives nothing on a 1-CPU host; there it is serial, at the same cost as before.
+
+## Round 2: fncache.5 (Nov 30, 2026)
+
+What changed:
+- **libwasmtime without VS_WASMTIME_LIB** (2c66fec407). The jvm host looks in VS_WASMTIME_LIB, then `$WASMTIME_C_API/lib`,
+  then `~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api`, then the old `.work/jvm-host` copy. If none has it, the
+  host downloads the pinned C API once (sha256 checked) into the cache. invs-endive-test passes again with no env setting.
+- **invs-endive-test failures at high load: no race found.** See `receipts/track-a/cold/invs-load-investigation.txt`.
+  These all passed: a CPU burner, six concurrent writers to one cache dir, and stores that land late and out of order with
+  verify mode on. The test has no timeouts of its own. The one early stop we captured was the kernel OOM killer
+  (box 16 GB, no swap, other lanes' cc1 builds). The 5:41 PM failure itself predates the kernel log, so its cause is unproven.
+- **Class verification off the compile path** (patch 0005, lazy linking). Generated classes are defined at compile time
+  but verified on first use. `-Dendive.compiler.lazyLink=false` restores eager verification.
+  - Tried and dropped: defining FuncGroup classes in parallel with a parallel-capable loader. Total verify CPU went up
+    and the critical path did not shrink.
+- **Cache store off the critical path.** The store already ran on the host writer thread after the compile. In 0005 its
+  key hashing runs on that thread alone instead of a parallel stream, so it takes at most one core from the program.
+  - We did not lower the thread's priority, because Java thread priorities are ignored on Linux.
+
+n=9 vs stock, alternating, fresh JVMs, load 13-78
+(`receipts/track-a/cold/endive-fncache-v5.txt`):
+
+| case | compile-ms stock | compile-ms patched | change | compile+run stock | compile+run patched | change | won (compile / total) |
+|---|---|---|---|---|---|---|---|
+| cold | 2817 | 1765 | -37% | 3588 | 2710 | -24% | 9/9, 9/9 |
+| cold, cache off | 2774 | 1587 | -43% | 3647 | 2484 | -32% | 9/9, 9/9 |
+| mini after fib | 2706 | 1249 | -54% | 3291 | 1894 | -42% | 9/9, 9/9 |
+| one-function edit | 3303 | 1032 | -69% | 3986 | 1865 | -53% | 9/9, 8/9 |
+| seen, blob gone | 2956 | 471 | -84% | 3734 | 1432 | -62% | 9/9, 9/9 |
+| blob hit | 401 | 194 | -52% | 1245 | 961 | -23% | 9/9, 9/9 |
+
+Blob hit went from 5/9 wins in v4 to 9/9 in v5, because lazy linking skips verifying classes the run never touches.
+
+Tests, with defaults (cache on, lazy on):
+- endive-jit-test: 15/15
+- invs-endive-test: 8/8
+- build_jit_test.vs: pass
+- verify mode: fib cold, fib cached, fib_edit and mini all pass
+
+Gaps:
+- Cold with the cache on is still slower than with it off (1765 vs 1587 ms), because of the store and key hashing.
+- Part of the compile win moves into run-ms, which is why the compile+run column is shown.
+- Parallel emission gives nothing on a 1-CPU machine.
