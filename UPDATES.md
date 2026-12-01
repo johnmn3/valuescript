@@ -2254,3 +2254,6 @@ Blocked: none
 
 ## teavm-driver — 04:15 ET Dec 1 — R4-Windows
 READY release/r4-windows 5a8b9a922f73bab12a3008c09dd477093251cd26 — Windows -e: the first run primes the mesh object memo (vs.exe asks the embedder once with VS_MESH_PRECOMPILE_ONLY after certifying the entry), so the second run skips vs-aot --build (run 46613474974: t2 67 ms with module 31.7 ms/memo 0; later runs 29-36 ms with memo 1); merged tip 7c1ea5b95d6 cleanly; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0, mingw -Wall -Wendif-labels clean — named tests not re-run (objects identical) — bin/vs -e 6, 6340 ms first, 50/54 ms warm.
+
+## teavm-driver — 04:22 ET Dec 1 — R4-Windows
+READY release/r4-windows cece8251caac8e8cce5c2c8864b6a5df0f503a8d — Windows -e priming: records spawn/status in <entry>/prime (the gate prints it and the memo dir), a missed memo names its path, the priming child reads the boot snapshot through once (run 46614644827: second run 2658 ms = memo 0 + a cold snapshot read of 2514 ms; later warm 45-69 ms on a slow runner); on tip 7c1ea5b95d6; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0, mingw -Wall -Wendif-labels: no new warnings — named tests not re-run (objects identical) — bin/vs -e 6, 5149 ms first, 35 ms warm.
