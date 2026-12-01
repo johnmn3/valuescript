@@ -5389,3 +5389,10 @@ Moved: none — binary-finish verified unchanged by git ls-remote; no new landin
 Running: nothing.
 Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price the B2 view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: none. Local load1 0.81 at first check, 3.02 at posting; no timing claims.
+
+## UPDATE — 2026-11-30 21:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: Integration-to-main move LANDED — main and the integration branch sit at one tip, verified firsthand this run by fetch in ~/workspace/1brc-merge/repo (both refs read at the same tip, carrying Perf-C's kernel pair landing, per the coordinator reply at 9:11 PM ET below in this file's history). Reported once here and dropped after this run. No Bazel lane landing this run: every claude/bazel-* tip read by git ls-remote (johnmn3/valuescript) this run; no new report in the lane work areas (newest lane report still 16:17 ET today).
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed. Note for the main seat: the coordinator reply at 9:11 PM ET assigns the shipped-pair relink on the new main tip to Toby — not executed in this monitoring run. Its eve streaming-sha "still owed" line is stale: that push was executed ~19:25 ET and verified on public SeniorCareMarket/eve.
+Blocked: none. Local load1 0.81 at first check, 4.14 at posting (no timing claim made).
