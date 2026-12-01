@@ -139,13 +139,15 @@ for line in open(idx, encoding="utf-8", errors="replace"):
 open(drop, "w").writelines(out)
 print(f"drop {len(out)} functions (kept {sorted(keep)}) from {idx}")
 PY
-  if [ ! -s "$tmp/drop.txt" ]; then
-    echo "build-and-pack: drop.txt empty for $label"
-    echo "GAP: $label drop list was empty" >> "$dest/GAPS-$host.txt"
-    rm -rf "$tmp"
-    return 0
+  # An empty drop list is correct when every core-modules module is kept (rx+lib): the front's
+  # core-variant still runs the core verb, just without `drop drop.txt` (src/vs/main/build.vs).
+  if [ -s "$tmp/drop.txt" ]; then
+    set -- core drop drop.txt valuescript.wasm
+  else
+    echo "build-and-pack: $label keeps every core-modules module (empty drop list); running core with no drop file"
+    set -- core valuescript.wasm
   fi
-  if "$VS_AOT" --dir "$tmp::/" "$tmp/valuescript.wasm" core drop drop.txt valuescript.wasm \
+  if "$VS_AOT" --dir "$tmp::/" "$tmp/valuescript.wasm" "$@" \
         > "$tmp/core.log" 2>&1 && [ -f "$tmp/valuescript-core.wasm" ]; then
     mkdir -p "$aot/prebuilt/eval-any"
     cp -a "$tmp/valuescript-core.wasm" "$aot/prebuilt/eval-any/valuescript-core+$label.wasm"
