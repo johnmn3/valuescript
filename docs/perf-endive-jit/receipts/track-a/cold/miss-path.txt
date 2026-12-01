@@ -1,0 +1,23 @@
+miss path: fib -O, clojure -M:endive-wasm-run --no-cache (parse+emit+compile every run); B = 2ddac23252 (ew/emit: whole validated parse), A = ew/emit-fast (parse-chunked over 8 processors, validation off, falls back to the whole parse); n=9 alternating B A; 2026-11-30 12:58 EST
+load before: 17.44 41.21 55.65
+B run1 wall=3292 out=196418 load=17.16 :ms {:parse 1201.311262, :emit 511.914645} :compile 684.888015 
+A run1 wall=3296 out=196418 load=17.07 :ms {:parse 742.741686, :emit 563.563143} :compile 983.195395 
+B run2 wall=3287 out=196418 load=17.07 :ms {:parse 891.762273, :emit 484.516539} :compile 797.498599 
+A run2 wall=3456 out=196418 load=17.39 :ms {:parse 731.758953, :emit 663.423666} :compile 987.678292 
+B run3 wall=4061 out=196418 load=17.52 :ms {:parse 1472.536366, :emit 686.096881} :compile 875.197857 
+A run3 wall=2995 out=196418 load=17.39 :ms {:parse 679.23301, :emit 624.821695} :compile 797.762873 
+B run4 wall=2920 out=196418 load=17.39 :ms {:parse 854.751378, :emit 407.797835} :compile 725.038119 
+A run4 wall=3238 out=196418 load=17.04 :ms {:parse 664.259352, :emit 574.714806} :compile 883.716306 
+B run5 wall=3302 out=196418 load=17.04 :ms {:parse 1129.40183, :emit 435.362698} :compile 843.335948 
+A run5 wall=3976 out=196418 load=18.08 :ms {:parse 759.686194, :emit 609.431832} :compile 1190.859959 
+B run6 wall=4931 out=196418 load=18.39 :ms {:parse 1336.155668, :emit 914.706171} :compile 1224.225503 
+A run6 wall=3902 out=196418 load=18.28 :ms {:parse 670.319371, :emit 699.053077} :compile 1129.120416 
+B run7 wall=3870 out=196418 load=18.10 :ms {:parse 1197.398763, :emit 613.225594} :compile 834.666829 
+A run7 wall=3241 out=196418 load=18.10 :ms {:parse 582.235025, :emit 584.760814} :compile 856.551351 
+B run8 wall=3495 out=196418 load=18.33 :ms {:parse 1140.421914, :emit 528.831962} :compile 792.077831 
+A run8 wall=3176 out=196418 load=18.47 :ms {:parse 672.833301, :emit 647.68389} :compile 881.384848 
+B run9 wall=3328 out=196418 load=18.47 :ms {:parse 1123.260053, :emit 515.048933} :compile 754.869509 
+A run9 wall=3299 out=196418 load=18.67 :ms {:parse 636.971024, :emit 627.069213} :compile 946.318158 
+load after: 18.67 36.86 53.17
+medians (ms): parse B 1140 A 672 | emit B 515 A 624 | compile B 797 A 946 | wall B 3328 A 3296 (means 3832 / 3398)
+bytes: emit-fast == emit at O0/O1/O2 for fib (d5bc39c7 b9746b2d b8793f31) and mini-core-compiled (ded29332 b769526c 91a108aa)
