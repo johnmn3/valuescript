@@ -208,10 +208,12 @@ static char SELF_AOT[4096];
 static const char *aot_dir(void) {
   const char *v = getenv("VS_AOT_DIR");
   if (v && *v) return v;
-  /* a prebuilt vs-aot may have been compiled with -DVS_AOT_DIR of the builder's tree; if that path is not here,
-   * this executable's own directory's parent is the sources (SELF_AOT, set by main) */
+  /* this executable's own directory's parent first: a digest-pinned vs-aot may have been compiled with
+   * -DVS_AOT_DIR of the builder's tree, and that path can exist on the builder (a second checkout would
+   * then look in the wrong tree). $VS_AOT_DIR still overrides. */
+  if (*SELF_AOT) return SELF_AOT;
   if (*VS_AOT_DIR && exists(VS_AOT_DIR)) return VS_AOT_DIR;
-  return *SELF_AOT ? SELF_AOT : (*VS_AOT_DIR ? VS_AOT_DIR : ".");
+  return *VS_AOT_DIR ? VS_AOT_DIR : ".";
 }
 
 /* ---- THE DIGEST KEPT: a file's sha256 kept across launches by its stat signature ----
