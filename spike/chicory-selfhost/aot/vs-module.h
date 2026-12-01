@@ -31,6 +31,9 @@
 
 #include <limits.h>
 #include <spawn.h>
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
 #include <sys/wait.h>
 
 extern char **environ;
@@ -38,14 +41,29 @@ extern char **environ;
 typedef struct { module *m; vs_inst *I; int live; int prov; } vsm_slot;
 static vsm_slot VSM[64];
 
+/* this executable's path, NUL-terminated, its length (<= 0: unknown): /proc/self/exe on Linux (and Windows, whose
+ * vs_platform.h maps it to GetModuleFileName); macOS has no /proc, so _NSGetExecutablePath + realpath */
+static ssize_t vs_self_exe(char *out, size_t cap) {
+#if defined(__APPLE__)
+  char q[PATH_MAX], r[PATH_MAX];
+  uint32_t sz = sizeof q;
+  if (_NSGetExecutablePath(q, &sz) != 0 || !realpath(q, r) || strlen(r) >= cap) return -1;
+  snprintf(out, cap, "%s", r);
+  return (ssize_t) strlen(out);
+#else
+  ssize_t n = readlink("/proc/self/exe", out, cap - 1);
+  if (n > 0) out[n] = 0;
+  return n;
+#endif
+}
+
 static int vsm_builder(char *out, size_t cap) {
   const char *b = getenv("VS_MODULE_BUILDER");
   if (b && *b) { snprintf(out, cap, "%s", b); return 1; }
-#ifdef __linux__
+#if defined(__linux__) || defined(__APPLE__)
   char self[PATH_MAX];
-  ssize_t n = readlink("/proc/self/exe", self, sizeof self - 1);
+  ssize_t n = vs_self_exe(self, sizeof self);
   if (n <= 0) return 0;
-  self[n] = 0;
   char *sl = strrchr(self, '/');
   if (!sl) return 0;
   *sl = 0;

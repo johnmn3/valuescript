@@ -38,6 +38,31 @@ static long long m_tcb_base, m_tcb_size, m_mem_initial, m_mem_maximum;
 static long long m_snap_header = 65536, m_snap_region = 0;
 static char m_setters[16][96];
 static int m_nsetters;
+#if defined(__APPLE__) || !defined(PTHREAD_BARRIER_SERIAL_THREAD)
+/* macOS has no pthread_barrier_t (POSIX barriers are optional): the same reusable barrier from a mutex, a condition
+ * and a generation count; init/wait/destroy keep pthread's signatures, so the code below is the same on every host */
+typedef struct { pthread_mutex_t mu; pthread_cond_t cv; unsigned need, have, gen; } vs_barrier_t;
+static int vs_barrier_init(vs_barrier_t *b, const void *attr, unsigned n) {
+  (void) attr;
+  if (n == 0) return EINVAL;
+  b->need = n; b->have = 0; b->gen = 0;
+  pthread_mutex_init(&b->mu, NULL);
+  return pthread_cond_init(&b->cv, NULL);
+}
+static int vs_barrier_wait(vs_barrier_t *b) {
+  pthread_mutex_lock(&b->mu);
+  unsigned g = b->gen;
+  if (++b->have == b->need) { b->have = 0; b->gen++; pthread_cond_broadcast(&b->cv); pthread_mutex_unlock(&b->mu); return -1; }
+  while (g == b->gen) pthread_cond_wait(&b->cv, &b->mu);
+  pthread_mutex_unlock(&b->mu);
+  return 0;
+}
+static int vs_barrier_destroy(vs_barrier_t *b) { pthread_cond_destroy(&b->cv); return pthread_mutex_destroy(&b->mu); }
+#define pthread_barrier_t vs_barrier_t
+#define pthread_barrier_init vs_barrier_init
+#define pthread_barrier_wait vs_barrier_wait
+#define pthread_barrier_destroy vs_barrier_destroy
+#endif
 static pthread_barrier_t m_ready, m_go;
 static volatile int m_main_rc = 0;
 static int m_done = 0;
@@ -828,7 +853,7 @@ static int mesh_main(int argc, char **argv) {
   pav[pac] = NULL;
   if (m_nworkers < 1 || m_nworkers > MESH_MAXW) { fprintf(stderr, "vs-mesh: --workers must be 1..%d\n", MESH_MAXW); musage(); }
   {
-    ssize_t k = readlink("/proc/self/exe", self_dir, sizeof self_dir - 1);
+    ssize_t k = vs_self_exe(self_dir, sizeof self_dir);
     if (k <= 0) mdie(1, "cannot find this executable's directory", NULL);
     self_dir[k] = 0;
     char *sl = strrchr(self_dir, '/');
@@ -874,12 +899,14 @@ static int mesh_main(int argc, char **argv) {
     mdie(1, "the memory window was lost splitting it (nothing ran on it)", NULL);
 #endif
   if (!mgrow_to((uint64_t) (m_tcb_base + m_tcb_size))) mdie(1, "grow", NULL);
+#ifdef MADV_HUGEPAGE   /* Linux transparent huge pages; no such advice on macOS */
   if (getenv("VS_MESH_THP") && !strcmp(getenv("VS_MESH_THP"), "1")) {
     size_t len = (size_t) m_mem_maximum * 65536;
     uintptr_t a = (uintptr_t) mbase() & ~(uintptr_t) (2 * 1024 * 1024 - 1);
     if (madvise((void *) a, len + ((uintptr_t) mbase() - a), MADV_HUGEPAGE) && getenv("VS_MESH_STATS"))
       fprintf(stderr, "vs-embed mesh: madvise(MADV_HUGEPAGE) refused: %s\n", strerror(errno));
   }
+#endif
   mdb_on = !getenv("VS_MESH_MMAP") || strcmp(getenv("VS_MESH_MMAP"), "0");
   mdb_populate = getenv("VS_MESH_MMAP_POPULATE") && !strcmp(getenv("VS_MESH_MMAP_POPULATE"), "1");
   if (mdb_on) {   /* THE DOORBELL: the memory at its maximum (the page must exist), the version word, the environment */
