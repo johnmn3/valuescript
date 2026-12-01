@@ -3433,6 +3433,232 @@
               (recur (- i 1) (reader-accum-push (reader-accum-push acc (form-nth e 1)) (form-nth e 2)) (+ m 1) (form-nth e 1))
               (recur (- i 1) acc m l1))))))))
 
+;; ── THE VIEW, IN FLIGHT (deftype's third output; docs/wave8-perf/PLAN.md §0.1 U4, binary-native.md §5.2) ──────────────
+;; Every deftype and defrecord this compile has analyzed states its VIEW here: the type's fields, in order (view-types,
+;; leg-fields' pattern: a list form in an atom, the newest last; an entry with no field is a type the view does not serve —
+;; a ^:mutable field (a cell), a layout hint (the constructor coerces), a lookup of its own (valAt / ILookup), the CLJS leg).
+;; In flight a value of such a type is its fields, as locals:
+;;   · `(:f (T. e …))`, `(.-f (T. e …))`, `(get (T. e …) :f)` is the field's own argument — every argument evaluated, in
+;;     order, once; no instance built (rv-direct-form);
+;;   · `(let [… r (T. e …) …] body)` binds the arguments, and every read of a field of r in a position this pass reads —
+;;     an argument of a plain call, a vector, if / do / recur / when / when-not / if-not / and / or / cond, the inits and
+;;     body of a let or loop that does not take the name — is the argument's local. r itself is built (from the locals)
+;;     only where something else still names it (rv-let-form). A value is immutable, so the local IS the field wherever r
+;;     is in scope; a position this pass does not read (a fn, a quote, a macro, a try) keeps its read of r as written.
+;; In a user namespace only (java-lowering?). `(T. …)` and `(new T …)` of a type of this namespace, one argument a field.
+;; MEASURED before (shipped pair fa6ad04c, one thread, by hand — bench/perfc/view-type): `(:a r)` of a record built in
+;; the frame, summed, 1,075 ns and 0.87 allocations a read -> 1.4 and none; `(:b (R. i 2))` 12,615 ns and 21 -> 1.2 and none.
+(declare lu-macro?)
+(def view-types (atom nil))
+(defn view-type-add! [nsn tname names]
+  (let [cur (deref view-types)
+        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
+    (reset! view-types (make-list (reader-accum-push a0 (make-list (accumulator-3 tname nsn names)))))
+    nil))
+;; the fields of type tname of namespace nsn, by its newest definition: a vector form of names (none: not served), or nil
+(defn view-type-fields [tname nsn]
+  (let [cur (deref view-types)]
+    (if (nil? cur)
+      nil
+      (loop [i (- (form-count cur) 1)]
+        (if (< i 0)
+          nil
+          (let [e (form-nth cur i)]
+            (if (if (= (form-nth e 0) tname) (= (form-nth e 1) nsn) false) (form-nth e 2) (recur (- i 1)))))))))
+;; does the view serve this deftype / defrecord form: every field a plain symbol with no layout hint, none mutable, no
+;; lookup of its own
+(defn view-type-ok? [form field-vec mut ns]
+  (if (if (= (form-count mut) 0) (not (cljs-lowering? ns)) false)
+    (let [names (leg-field-names field-vec)
+          hints (native-field-hints field-vec)
+          n (form-count field-vec)]
+      (if (if (> n 0) (= (form-count names) n) false)
+        (if (loop [i 0]
+              (if (< i (form-count hints))
+                (let [h (form-nth hints i)] (if (if (nil? h) true (= h "")) (recur (+ i 1)) false))
+                true))
+          (not (or (form-mentions? form "valAt") (form-mentions? form "ILookup") (form-mentions? form "-lookup")
+                   (form-mentions? form "IKeywordLookup") (form-mentions? form "getLookupThunk")))
+          false)
+        false))
+    false))
+(defn rv-usym? [x] (if (reader-symbol? x) (nil? (reader-symbol-ns x)) false))
+;; (T. e …) / (new T e …) of a view type of this namespace, one argument a field: [names from] — else nil
+(defn rv-ctor [f ns]
+  (if (if (form-list? f) (> (form-count f) 1) false)
+    (let [h (form-nth f 0)]
+      (if (rv-usym? h)
+        (let [hn (reader-symbol-name h)
+              ln (string-length hn)
+              tn (if (= hn "new")
+                   (let [t (form-nth f 1)] (if (rv-usym? t) (reader-symbol-name t) nil))
+                   (if (if (> ln 1) (string-ends-with? hn ".") false) (subs hn 0 (- ln 1)) nil))
+              from (if (= hn "new") 2 1)]
+          (if (nil? tn)
+            nil
+            (let [names (view-type-fields tn (vs.analyzer-scope/nsc-name ns))]
+              (if (nil? names)
+                nil
+                (if (if (> (form-count names) 0) (= (form-count names) (- (form-count f) from)) false)
+                  ;; a constructor this pass wrote (over its own locals) is left as it is
+                  (let [a0 (form-nth f from)]
+                    (if (if (rv-usym? a0) (string-starts-with? (reader-symbol-name a0) "vw--") false) nil [names from]))
+                  nil)))))
+        nil))
+    nil))
+;; a field read (:f x) / (.-f x) / (get x :f): [x "f"] — else nil
+(defn rv-read [f scope]
+  (if (form-list? f)
+    (let [n (form-count f)
+          h (if (> n 0) (form-nth f 0) nil)]
+      (cond
+        (nil? h) nil
+        (reader-keyword? h) (if (= n 2) [(form-nth f 1) (vs-kw-text h)] nil)
+        (reader-symbol? h)
+        (let [hn (reader-symbol-name h)]
+          (cond
+            (if (= n 2) (if (nil? (reader-symbol-ns h)) (if (> (string-length hn) 2) (string-starts-with? hn ".-") false) false) false)
+            [(form-nth f 1) (subs hn 2)]
+            (if (= n 3)
+              (if (= hn "get")
+                (if (nil? (reader-symbol-ns h)) (not (local-head? "get" scope)) (= (reader-symbol-ns h) "clojure.core"))
+                false)
+              false)
+            (let [k (form-nth f 2)] (if (reader-keyword? k) [(form-nth f 1) (vs-kw-text k)] nil))
+            :else nil))
+        :else nil))
+    nil))
+(defn rv-index [names fname]
+  (let [n (form-count names)] (loop [i 0] (if (< i n) (if (= (form-nth names i) fname) i (recur (+ i 1))) -1))))
+;; the fields' locals: vw--<tag>--<field>
+(defn rv-temps [tag names]
+  (let [n (form-count names)]
+    (make-vector (loop [i 0 a (reader-accum-new)]
+                   (if (< i n) (recur (+ i 1) (reader-accum-push a (vs.reader-host/sym (str "vw--" tag "--" (form-nth names i)) nil))) a)))))
+;; the locals bound to the constructor's arguments, in order, pushed on acc
+(defn rv-binds [acc temps cf from]
+  (let [n (form-count temps)]
+    (loop [i 0 a acc]
+      (if (< i n) (recur (+ i 1) (reader-accum-push (reader-accum-push a (form-nth temps i)) (form-nth cf (+ from i)))) a))))
+(defn rv-direct-form [form scope ns]
+  (let [rd (rv-read form scope)]
+    (if (nil? rd)
+      nil
+      (let [cf (js-nth rd 0)
+            c (rv-ctor cf ns)]
+        (if (nil? c)
+          nil
+          (let [names (js-nth c 0)
+                i (rv-index names (js-nth rd 1))]
+            (if (< i 0)
+              nil
+              (let [temps (rv-temps "t" names)]
+                (make-list (accumulator-3 (reader-symbol "let")
+                                          (make-vector (rv-binds (reader-accum-new) temps cf (js-nth c 1)))
+                                          (form-nth temps i)))))))))))
+(declare rv-sub)
+(defn rv-sub-from [f from r names temps scope ns]
+  (let [n (form-count f)]
+    (loop [i 0 a (reader-accum-new)]
+      (if (< i n)
+        (recur (+ i 1) (reader-accum-push a (if (< i from) (form-nth f i) (rv-sub (form-nth f i) r names temps scope ns))))
+        a))))
+;; a let / loop: its inits in order and its body, until a binding takes the name
+(defn rv-sub-let [f r names temps scope ns]
+  (let [bv (form-nth f 1)
+        nb (form-count bv)
+        res (loop [i 0 a (reader-accum-new) live true]
+              (if (< (+ i 1) nb)
+                (let [b (form-nth bv i)
+                      init (form-nth bv (+ i 1))]
+                  (recur (+ i 2)
+                         (reader-accum-push (reader-accum-push a b) (if live (rv-sub init r names temps scope ns) init))
+                         (if live (not (form-mentions? b r)) false)))
+                [a live]))
+        n (form-count f)]
+    (make-list (loop [i 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth f 0)) (make-vector (js-nth res 0)))]
+                 (if (< i n)
+                   (recur (+ i 1) (reader-accum-push a (if (js-nth res 1) (rv-sub (form-nth f i) r names temps scope ns) (form-nth f i))))
+                   a)))))
+;; f with every read of a field of r this pass reads replaced by the field's local
+(defn rv-sub [f r names temps scope ns]
+  (if (form-mentions? f r)
+    (cond
+      (form-vector? f) (make-vector (rv-sub-from f 0 r names temps scope ns))
+      (form-list? f)
+      (let [rd (rv-read f scope)
+            hit (if (nil? rd)
+                  -1
+                  (let [t (js-nth rd 0)] (if (if (rv-usym? t) (= (reader-symbol-name t) r) false) (rv-index names (js-nth rd 1)) -1)))]
+        (if (< hit 0)
+          (let [n (form-count f)
+                h (if (> n 0) (form-nth f 0) nil)]
+            (cond
+              (nil? h) f
+              (reader-keyword? h) (make-list (rv-sub-from f 1 r names temps scope ns))
+              (rv-usym? h)
+              (let [hn (reader-symbol-name h)]
+                (cond
+                  (= hn r) f
+                  (local-head? hn scope) (make-list (rv-sub-from f 1 r names temps scope ns))
+                  (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (rem (form-count (form-nth f 1)) 2)) false) false) false)
+                  (rv-sub-let f r names temps scope ns)
+                  (or (= hn "if") (= hn "do") (= hn "recur") (= hn "when") (= hn "when-not") (= hn "if-not") (= hn "and")
+                      (= hn "or") (= hn "cond"))
+                  (make-list (rv-sub-from f 1 r names temps scope ns))
+                  (lu-macro? h ns scope) f
+                  (special-form-name? hn) f
+                  :else (make-list (rv-sub-from f 1 r names temps scope ns))))
+              (reader-symbol? h) (if (lu-macro? h ns scope) f (make-list (rv-sub-from f 1 r names temps scope ns)))
+              :else f))
+          (form-nth temps hit)))
+      :else f)
+    f))
+(defn rv-any-mentions? [f from r]
+  (let [n (form-count f)] (loop [i from] (if (< i n) (if (form-mentions? (form-nth f i) r) true (recur (+ i 1))) false))))
+(defn rv-let-form [form scope ns]
+  (let [bv (form-nth form 1)
+        nb (form-count bv)
+        j (loop [i 0]
+            (if (< (+ i 1) nb)
+              (if (if (rv-usym? (form-nth bv i)) (not (nil? (rv-ctor (form-nth bv (+ i 1)) ns))) false) i (recur (+ i 2)))
+              -1))]
+    (if (< j 0)
+      nil
+      (let [rs (form-nth bv j)
+            r (reader-symbol-name rs)
+            cf (form-nth bv (+ j 1))
+            c (rv-ctor cf ns)
+            names (js-nth c 0)
+            temps (rv-temps r names)
+            ;; the bindings after r's, and the body, as one inner let read by rv-sub-let
+            rest-bv (make-vector (loop [i (+ j 2) a (reader-accum-new)] (if (< i nb) (recur (+ i 1) (reader-accum-push a (form-nth bv i))) a)))
+            n (form-count form)
+            inner0 (make-list (loop [i 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "let")) rest-bv)]
+                                (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth form i))) a)))
+            inner (rv-sub-let inner0 r names temps scope ns)
+            pre (loop [i 0 a (reader-accum-new)] (if (< i j) (recur (+ i 1) (reader-accum-push a (form-nth bv i))) a))
+            b1 (rv-binds pre temps cf (js-nth c 1))
+            ;; r itself, built from the locals, only where something still names it
+            b2 (if (rv-any-mentions? inner 1 r)
+                 (reader-accum-push (reader-accum-push b1 rs)
+                                    (make-list (loop [i 0
+                                                      a (loop [q 0 a0 (reader-accum-new)]
+                                                          (if (< q (js-nth c 1)) (recur (+ q 1) (reader-accum-push a0 (form-nth cf q))) a0))]
+                                                 (if (< i (form-count temps)) (recur (+ i 1) (reader-accum-push a (form-nth temps i))) a))))
+                 b1)]
+        (make-list (accumulator-3 (reader-symbol "let") (make-vector b2) inner))))))
+;; the pass's door: nil, or the form to analyze in form's place
+(defn rv-form [form head scope ns]
+  (if (nil? (deref view-types))
+    nil
+    (if (java-lowering? ns)
+      (if (if (rv-usym? head) (if (= (reader-symbol-name head) "let") (not (local-head? "let" scope)) false) false)
+        (if (if (> (form-count form) 2) (if (form-vector? (form-nth form 1)) (= 0 (rem (form-count (form-nth form 1)) 2)) false) false)
+          (rv-let-form form scope ns)
+          nil)
+        (rv-direct-form form scope ns))
+      nil)))
 (defn vs-deftype [form scope ns opts]
   ;; the native lowering (macros.vs expand-deftype-leg) — the type's key,
   ;; a map-building `T--vs-new`, `->T`, and an extend-type for inline
@@ -3467,6 +3693,9 @@
                 (when (< j (form-count mut))
                   (vs.analyzer-scope/nsc-add-def! ns (str "--vs-nativemut/" (form-nth mut j)))
                   (recur (+ j 1))))
+              ;; THE VIEW: the type's fields, for a value of it built in the frame (rv-form); none when the view does not serve it
+              (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
+                              (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (make-vector (reader-accum-new))))
               (if (and (cljs-lowering? ns) (cljs-type-form? form ns))
                 (do
                   ;; the CLJS leg's cells hold the fields a method set!s (cljs-mutable-fields), marked or not: noted like
@@ -4660,9 +4889,11 @@
                  nil)
             iife (if (form-list? head) (iife-let-form form scope) nil)  ;; L12 C7: ((fn [p …] body) a …) as a let, when exact
             sr (if (= uname "reduce") (sbv-reduce-form form scope ns) nil)  ;; SBV: a literal-vector accumulator on slots
-            ls (line-src-form form uname scope ns)]   ;; THE LINE SOURCE: a reduced (line-seq x), its reader's own walk
+            ls (line-src-form form uname scope ns)   ;; THE LINE SOURCE: a reduced (line-seq x), its reader's own walk
+            rv (if (nil? ls) (rv-form form head scope ns) nil)]   ;; THE VIEW, IN FLIGHT: a value built in the frame is its fields
         (cond
           ls (vs-analyze ls scope ns opts)
+          rv (vs-analyze rv scope ns opts)
           (nil? head) (vs-compile-error! "Can't call nil")  ;; Clojure's compiler refuses a nil head: `(nil 1)` (L12 C3, JIT-04)
           iife (vs-analyze iife scope ns opts)
           sr (vs-analyze sr scope ns opts)
