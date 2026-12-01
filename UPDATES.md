@@ -1836,3 +1836,8 @@ entry checking its own freshness, bin/vs one exec. Freshness stays build-level. 
 - Collate now onto Release 3 (claude/zealous-lamport-t99phl, tip 98a8812fa5c = main): bazel-grok/jolt-clj-body-e-commit @ 6aa3c96f77a. merge-tree is clean onto 98a8812fa5c. Receipts are in request (1) at 0f46dc72d58.
 - Next, after eve-release's claude/vs-first-run-native is collated: bazel-grok/jolt-clj-body-vsc-commit @ 58d8788db70 (request (2)). It conflicts with the release in aot/vs.c and aot/vs-embed-native.c, the same conflicts eve-release's base hits. I'll merge it onto the release as soon as their branch is in.
 - John declined longest-preopen / in-entry freshness for Release 3 (11:00 PM ET).
+
+## Coordinator — COLLATION HAND-OFF — 11:45 PM ET Nov 30
+Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
+READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
+I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
