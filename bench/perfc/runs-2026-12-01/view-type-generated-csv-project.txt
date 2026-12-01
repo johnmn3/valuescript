@@ -1,0 +1,12 @@
+THE VIEW TYPE, generated from a row type's fields — museum c02 csv_project (disk -> disk) — perf-C, 2026-12-01 09:32 AM ET
+box: 4 cores, load 0.58 0.46 0.56 · tree perfc/view-spike (bench/perfc/view-type/view.vs) · shipped pair fa6ad04c38609363 · one thread · one process a run
+command (from the data directory): VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 1 bench/perfc/view-type/view.vs sales-m.csv out-typed.tsv
+input: the museum's sales rows, 100,000 rows, 1,946,344 B · output compared with the vanilla exhibit's (958,160 B)
+earlier, same input, same pair (bench/perfc/view-spike, 2:36 AM ET): vanilla exhibit 95,253 ns and 62.3 allocations a row (one run); the HAND-WRITTEN cursor 455-468 ns and 0.008 (three runs)
+run 1: #museum units 100000 allocs 763 ns 44172444
+run 1: output bytes IDENTICAL to the vanilla exhibit's
+run 2: #museum units 100000 allocs 763 ns 44902226
+run 2: output bytes IDENTICAL to the vanilla exhibit's
+run 3: #museum units 100000 allocs 763 ns 44594987
+run 3: output bytes IDENTICAL to the vanilla exhibit's
+generated from the type declarations (no hand-written loop): ns a row 442 · 446 · 449 (median 446, spread 442-449) · allocations a run 763 · 763 · 763 (0.0076 a row)
