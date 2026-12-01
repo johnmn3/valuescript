@@ -54,3 +54,40 @@ load at end 1.49 1.48 2.09
   a field of the referenced value: base 2,340-2,510 · view 1,583-1,847 ns.
   the earlier 'possible slowdown' is withdrawn: it was a two-way split of the JIT's that the base shows as well.
   NEXT (patch 8, untested at this commit): the view keeps a field's value once read.
+
+== WITH THE FIELD KEPT ONCE READ (patch 8, eve 401369a) — three processes a side — 10:49 AM ET (view_read_bench.clj; base 6f52953)
+  reference field of a value read out of an atom: base 2,492 2,443 2,252 ns and 4,120-4,312 bytes a read -> view 7.1 7.8 7.4 ns and 0 bytes.
+  a field of the referenced value:                base 2,440 2,403 2,285 ns                              -> view 10.0 9.7 9.9 ns and 0 bytes.
+  primitive field 1.2-1.9 -> 1.2-1.4 ns; serialized field 0.3-1.7 -> 0.3-1.7 ns: unchanged (cached at construction on both).
+  tests at this commit: JVM, the 7 view and flat namespaces — 36 tests, 434 assertions, 0 failures, 0 errors; babashka, view / record / sister / tally — 23 tests, 341 assertions, 0 failures, 0 errors.
+  raw:
+    -- base 6f52953 · process 1
+       ROW primitive field of a value read out of an atom (nn w) ns 1.7 bytes 0.0
+       ROW serialized field of the same (lbl w) ns 0.3 bytes 0.0
+       ROW reference field of the same (prt w) ns 2492.1 bytes 4264.0
+       ROW a field of the referenced value (nn (prt w)) ns 2439.6 bytes 4264.0
+    -- with the view (uncommitted over 401369a) · process 1
+       ROW primitive field of a value read out of an atom (nn w) ns 1.2 bytes 0.0
+       ROW serialized field of the same (lbl w) ns 1.7 bytes 0.0
+       ROW reference field of the same (prt w) ns 7.1 bytes 0.0
+       ROW a field of the referenced value (nn (prt w)) ns 10.0 bytes 0.0
+    -- base 6f52953 · process 2
+       ROW primitive field of a value read out of an atom (nn w) ns 1.9 bytes 0.0
+       ROW serialized field of the same (lbl w) ns 1.7 bytes 0.0
+       ROW reference field of the same (prt w) ns 2442.7 bytes 4312.0
+       ROW a field of the referenced value (nn (prt w)) ns 2402.9 bytes 4312.0
+    -- with the view (uncommitted over 401369a) · process 2
+       ROW primitive field of a value read out of an atom (nn w) ns 1.2 bytes 0.0
+       ROW serialized field of the same (lbl w) ns 0.3 bytes 0.0
+       ROW reference field of the same (prt w) ns 7.8 bytes 0.0
+       ROW a field of the referenced value (nn (prt w)) ns 9.7 bytes 0.0
+    -- base 6f52953 · process 3
+       ROW primitive field of a value read out of an atom (nn w) ns 1.2 bytes 0.0
+       ROW serialized field of the same (lbl w) ns 1.7 bytes 0.0
+       ROW reference field of the same (prt w) ns 2252.3 bytes 4120.0
+       ROW a field of the referenced value (nn (prt w)) ns 2284.8 bytes 4120.0
+    -- with the view (uncommitted over 401369a) · process 3
+       ROW primitive field of a value read out of an atom (nn w) ns 1.4 bytes 0.0
+       ROW serialized field of the same (lbl w) ns 1.7 bytes 0.0
+       ROW reference field of the same (prt w) ns 7.4 bytes 0.0
+       ROW a field of the referenced value (nn (prt w)) ns 9.9 bytes 0.0
