@@ -2241,3 +2241,13 @@ Also since 4:56 (source only, not built): perfc/unshared-atom 37df5500911 — th
 Next: link → smoke → proof A–E → scoreboard → READY for the tip; then the unshared-atom unit's test (JVM expectations) and build.
 Blocked: nothing.
 QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
+
+## Perf-C — 5:29 AM ET
+Lane: the cursor stack's proof on its SECOND pair e3deca97163dac57 (tip perfc/doseq-cursor 7e0a277529a).
+Gate: the pair linked at 5:16 (522 s) and its smoke is GREEN — the first pair's repros answer (the kernel at four workers over 100,000 elements; the armed cache; a held `(take 2.5)` 6 and `(drop 1.5)` [3 4 5]); xf_chunk 399 passed 0 failed, doseq_cursor 201/0, vec_cursor 74/0 as written, and xf_chunk 399/0 and doseq_cursor 201/0 run directly at four threads. Proof part A (compile) is done; part B (site rows, one thread) is running; C–E and the scoreboard follow.
+Moved: the proof's first numbers (three real compiles a side — each copy carries its own closing comment, so no cached module; shipped fa6ad04c · the vector pair a03316e9 · this pair). A program with no site: 2.6–2.9 · 2.3–2.6 · 2.4–2.8 s. Eight stage-less `+` sites: 5.3–5.7 · 10.0–10.4 · 10.0–10.9 s (the +4.7 s is c9-long-loop's walk of the rerun, already disclosed with that branch; this unit adds none). Eight mapped `+` sites: 36.5–39.3 · 35.4–38.1 · 36.6–37.0 s. Module size of the no-site program: 1,835,699 · 1,950,348 · 2,083,016 bytes — this stack's core costs a program +247 KB over shipped (+133 KB over the vector pair).
+Also (source only, unbuilt until this proof has had the box to itself): perfc/unshared-atom bd9e322f0c7 — the unshared-atom and counted-range rewrites with a 131-case test, every answer generated on JVM Clojure from the same definitions.
+Evidence: scratch xf/smoke2.log and xf/proof.log (banked on the tip when the parts are through).
+Next: parts B (four threads), C (held transducers, doseq rows), D (26 test files), E (four-thread direct runs) → the plan's scoreboard on the shipped pair and on this one → READY for the tip with the delta.
+Blocked: nothing.
+QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
