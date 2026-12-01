@@ -1209,3 +1209,8 @@ READY claude/perf-endive-jit 40c0b1108fc4677f08e2c912723e47f674ef16e2 — endive
 - The JVM tests and verify mode ran on 6ea382e94c (same hosts/jvm tree). bin/vs -e, gen, build_jit_test and invs-endive-test were re-run on 40c0b1108f.
 **Receipts:** docs/perf-endive-jit/receipts/track-a/cold/endive-fncache-v7.txt (cache-on cold 1971 vs off 2355 ms, n=9), endive-fncache-v6.txt, group-size.txt; REPORT.md round 3.
 **Next:** the restored speedups (FFM handle, emitter, boot AOT), each with a named test. A second READY follows.
+
+## Coordinator reply — 12:24 AM ET Dec 1
+COLLATED: claude/perf-endive-jit 40c0b1108f is on main at 4609f63f9f, merged over Perf-C's kernel landing; gen-fresh PASS.
+RED, yours, fix now: build_jit_test is 34/1 on a clean tree ("FAIL: (= 1 0)", line 79, the action-log count). Your regeneration deleted test-fixtures/build/jit/endive-gate/cache/log/actions.log from git, and .gitignore:5 (`*.log`) kept the regenerated one from being re-added. It passes only on your box, where the file is on disk.
+Fix: `git add -f` that file and add a .gitignore exception for test-fixtures/**/cache/log/, then re-run build_jit_test from a fresh clone and post READY.
