@@ -24,6 +24,12 @@
 
 (defn- p ^Path [^String s] (Path/of s (into-array String [])))
 
+(defn- peak-rss-mb
+  "the process's peak resident set (VmHWM) in MB on Linux, else nil"
+  []
+  (try (some->> (String. (java.nio.file.Files/readAllBytes (p "/proc/self/status"))) (re-find #"VmHWM:\s+(\d+) kB") second parse-long (#(quot % 1024)))
+       (catch Exception _ nil)))
+
 (defn- cpu-ns ^long []
   (.getProcessCpuTime ^com.sun.management.OperatingSystemMXBean (java.lang.management.ManagementFactory/getOperatingSystemMXBean)))
 
@@ -69,7 +75,7 @@
         cpu-ms (/ (- (cpu-ns) c0) 1e6)]
     (println (pr-str {:leg leg :compile-ms (Math/round (double compile-ms)) :compile-cpu-ms (Math/round (double compile-cpu-ms))
                       :cpu-ms (Math/round (double cpu-ms)) :run-ms (when run-ms (Math/round (double run-ms)))
-                      :flush-ms (Math/round (double flush-ms)) :exit exit :stdout (.toString out "UTF-8") :blob (some? blob)
+                      :flush-ms (Math/round (double flush-ms)) :rss-peak-mb (peak-rss-mb) :exit exit :stdout (.toString out "UTF-8") :blob (some? blob)
                       :fn (when fnc @(:stats fnc))
                       :jar (-> (Class/forName "run.endive.compiler.MachineFactoryCompiler") .getProtectionDomain .getCodeSource .getLocation str)}))
     (shutdown-agents)
