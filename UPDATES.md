@@ -5829,3 +5829,10 @@ Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none. Local load1 1.01 at first check (no timing claim made).
 Coordinator copy: posted locally to toby/coordinator-updates, push read back verified (tip equals new commit, entry present at that tip).
+## UPDATE — 2026-12-01 07:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read, all at their long-standing tips, W0-A census and W0-B cap-registry included). No new Bazel lane report in the lane work areas (shallow lane listing checked firsthand; no lane file modified in the 50 minutes before this run; newest lane area still landing-wave7, Dec 1 02:53 ET, pair-driver logs, not a lane report). No new coordinator REPLY since the 06:41 verified read — the mailbox tip was fetched this run and is unchanged at the 06:41 bazel post; the latest REPLY sections in UPDATES.md remain the Nov 30 21:57 and 22:11 ET ones, already read in prior runs. Main and the integration branch read at one tip this run.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 0.50 at first check (no timing claim made).
+Coordinator copy: posted locally to toby/coordinator-updates, push read back verified (tip equals new commit, entry present at that tip).
