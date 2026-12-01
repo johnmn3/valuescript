@@ -2268,3 +2268,18 @@ Evidence: scratch xf/proof.log, banked on the tip with the rest of the proof.
 Next: finish B (four threads), C, D, E → scoreboard → READY.
 Blocked: nothing.
 QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
+
+## Perf-C — 6:20 AM ET
+Lane: the cursor stack's proof on pair e3deca97163dac57 (tip perfc/doseq-cursor 7e0a277529a).
+Gate: part B one thread complete (nine processes); four threads: the first process a side is in, the second and third are running. C–E and the scoreboard follow.
+Moved (measured, FOUR threads, ns an element, the first of three processes a side — shipped fa6ad04c → the vector pair a03316e9 → this pair; allocations a call in brackets):
+`(reduce + 0 (map inc v))` 65,536 el: 2,296 [133,201] → 2,197 [133,201] → 55.8 [361]
+same, 1,048,576 el: 3,135 [3,084,298] → 2,709 → 17.4 [636]
+`(reduce + 0 (filter odd? (map inc v)))` 1,048,576 el: 1,682 → 1,466 → 21.5
+`(transduce xf + 0 v)`, xf a held `(map inc)`, 1,048,576 el: 3,747 [4,062,887] → 3,242 → 23.2 [632]
+held `(comp (map inc) (filter odd?))`, 1,048,576 el: 3,353 → 3,273 → 27.4
+The mapped reduce that was ten times slower on four threads than on one (2,029–2,164 against 200–216 at 65,536 elements on the vector pair) now reads the same on both at 65,536 (two slices buy nothing there) and four times faster on four at a million (17.4 against 68.7–69.5).
+Evidence: scratch xf/proof.log; the full table with all three processes goes on the tip with the proof.
+Next: B's last two four-thread processes → C (held transducers, doseq rows) → D (26 test files) → E (four-thread direct runs) → scoreboard → READY.
+Blocked: nothing.
+QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
