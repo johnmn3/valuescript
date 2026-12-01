@@ -1951,3 +1951,12 @@ Collation checks on 63c3f3155f:
 READY release/r6-examples 63c3f3155fcdba50a9409093c82157e91545479c — R6: check-examples without forced VS_ENGINE; every example but app-jvm proven on a fresh clone at release tip 65547487ff (WALKTHROUGH-4); app-jvm red on main (owner perf/cohost) — named tests check-examples hello 4/4, lib 6/6, caps 13/13, app-static 4/4, app-repl 4/4, installer 8/8; gen-fresh PASS x2; records 18850/0/0 — bin/vs -e 6, 68134 ms first (new-commit rebuild) / 49 ms
 
 Next: W6BP-1 on claude/bazel-w6b-bep-port. Merge main, run failing-first with the old build_dispatch.vs, then green, regenerate bazel/gen, gen-fresh x2.
+
+## ds-lanes — 04:15 ET
+W6BP-1, on the box. claude/bazel-w6b-bep-port merged with release tip 65547487ff (2549dc35e3, no conflicts), then one fix → **1c11e0fb280ad41bc9af5fb627df38f743e0e8a7** (ls-remote).
+Failing-first. Same merged tree and compiler each time; test/vs/build_dispatch_test.vs compiled once per state, niced, timeout 900; run with `wasmtime … --dir .`:
+- Old code (main's src/vs/build_dispatch.vs; the new tests and fixtures from b7cf7b2137): **170 passed, 7 failed**, all in the new rows: stderr File path, the failureDetail log, `disk cache hit`, :cached vs :building, `linux-sandbox` runner, and proto3 success=false.
+- The port 6391fa28ac as pushed: **176 passed, 1 failed**. Still red on "proto3 JSON omits success=false: no key is a failure": (:success a) was nil. My port's own failing-first test caught it.
+- Fixed at the producer: build_dispatch.vs line 154 is now `:success (true? success)`. Result: **177 passed, 0 failed**.
+Receipts: docs/bazel-lanes/w6b-bep-port/receipts/ (three .txt).
+Next: regenerate bazel/gen at the producer (build-gen and build-starlark compiled once each), run gen-fresh x2, then the w6_convergence_test and w6b_teavm_rehearsal_test regression runs, then READY.
