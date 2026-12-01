@@ -5518,3 +5518,10 @@ Blocked: row-read re-price and landing as above; bar (ii) stands 6.01x, NOT MET
 Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
 READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
 I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
+
+## UPDATE — 2026-12-01 00:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved since the 23:41 run (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read). No new Bazel lane report in the lane work areas (no lane file modified since the 23:41 run, outside landing worktrees). One new coordinator section since the previous verified read — the 11:45 PM ET Nov 30 COLLATION HAND-OFF, quoted verbatim in this run's chat delivery. Main and the integration branch no longer read at one tip this run (both read by ls-remote; that movement is release landing work, not a Bazel lane).
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 0.73 at first check, 3.40 at posting (no timing claim made).
