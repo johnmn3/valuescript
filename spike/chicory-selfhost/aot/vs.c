@@ -467,7 +467,7 @@ static int git_head(const char *root, char out[41]) {
   return found;
 }
 /* ONLY A CLEAN TREE CACHES (the rule bin/vs's fallback keeps): no tracked file differs from HEAD. A process (git), so it
- * runs once per commit — when the stamp below is written — never on a hit. MEASURED (2026-11-30 10:00 PM ET, a depth-1
+ * runs once per commit — when the stamp below is written — and on a miss or an adoption (tree_clean_now), never on a hit. MEASURED (2026-11-30 10:00 PM ET, a depth-1
  * clone, 119,118 files, load ~25): `git status` 126-170 ms a call, so no launch pays it. */
 static int tree_clean(void) {
   char *av[] = {"git", "-C", ROOT, "diff", "--quiet", "HEAD", "--", 0};
@@ -482,6 +482,23 @@ static int tree_clean(void) {
   int st;
   while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
   return WIFEXITED(st) && WEXITSTATUS(st) == 0;
+}
+/* the tree clean NOW, asked at most once a launch and only where an entry would be certified or adopted (a miss, an
+ * adoption: never a hit). The stamp's clean is the tree when the stamp was written; an edit since does not show in it
+ * (MEASURED 2026-12-01 2:50 AM ET, real front: answer.vs edited after a clean stamp, the front's rebuilt entry was
+ * certified for HEAD). */
+static int CLEAN_NOW = -1;
+static int tree_clean_now(void) { if (CLEAN_NOW < 0) CLEAN_NOW = tree_clean(); return CLEAN_NOW; }
+/* an entry kept on a dirty tree, marked `<sha> dirty` for this commit: served while its files stat as kept, never
+ * certified, never adopted, and the tree not asked again */
+static int put_file(const char *path, const char *text);
+static void entry_mark_dirty(const char *dir, const char *head) {
+  char f[PATH_MAX + 160], t[64];
+  snprintf(f, sizeof f, "%s/commit", dir);
+  snprintf(t, sizeof t, "%s dirty\n", head);
+  put_file(f, t);
+  snprintf(f, sizeof f, "%s/sources", dir);
+  unlink(f);   /* an earlier certificate's sources name other bytes than this entry's: never adopted from */
 }
 /* write `text` to `path` through `path`.<pid> and a rename; 1 on success */
 static int put_file(const char *path, const char *text) {
@@ -793,7 +810,7 @@ static int eval_commit(const char *front, int argc, char **argv, const char *hea
  * commit's (adopted: nothing compiles); an uncertified one whose stats hold (the front's own rule: it was just kept)
  * is certified for this commit — both only when the tree is clean (`clean`). Then it runs. -1 when not run here. */
 static int eval_fast(const char *front, int argc, char **argv, const char *head, int clean) {
-  char dir[PATH_MAX + 128], f[PATH_MAX + 160], c[64], *emb = 0;
+  char dir[PATH_MAX + 128], f[PATH_MAX + 160], c[64], dm[64], *emb = 0;
   int dd;
   long workers;
   if (eval_slot(argc, argv, dir, sizeof dir, &dd, &workers) < 0) return -1;
@@ -801,19 +818,26 @@ static int eval_fast(const char *front, int argc, char **argv, const char *head,
   snprintf(f, sizeof f, "%s/commit", dir);
   int had = read_line(f, c, sizeof c);
   int held = entry_stats_hold(dir);
+  snprintf(dm, sizeof dm, "%s dirty", head);
   if (had && *head && !strcmp(c, head)) {   /* the commit hit: this commit's entry, its files untouched since */
     if (held) return eval_exec(dir, emb, workers, dd, argc, argv);
     free(emb);
     unlink(f);   /* <dir>/commit: a file of it touched since; the front's -e decides, certified only on a clean tree */
     return -1;
   }
-  if (had && *head && clean && entry_sources_hold(dir)) {
+  if (had && *head && !strcmp(c, dm)) {   /* kept on this commit's dirty tree: served while its files stat as kept */
+    if (held) return eval_exec(dir, emb, workers, dd, argc, argv);
+    free(emb);
+    unlink(f);
+    return -1;
+  }
+  if (had && *head && clean && is_sha(c) && entry_sources_hold(dir) && tree_clean_now()) {   /* certified, not dirty */
     if (entry_certify(dir, head))
       fprintf(stderr, "vs: -e: the entry of commit %.12s adopted for %.12s (its sources unchanged)\n", c, head);
     return eval_exec(dir, emb, workers, dd, argc, argv);
   }
   if (!held) { free(emb); return -1; }
-  if (*head && clean) entry_certify(dir, head);
+  if (*head && clean) { if (tree_clean_now()) entry_certify(dir, head); else entry_mark_dirty(dir, head); }
   return eval_exec(dir, emb, workers, dd, argc, argv);
 }
 /* after the front's own -e (a miss): the entry it kept, certified for this commit when the tree is clean */
@@ -827,7 +851,7 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
   paths = slurp(f, 0);
   snprintf(f, sizeof f, "%s/stats", dir);
   stats = slurp(f, 0);
-  if (paths && stats && stats_hold(paths, stats)) entry_certify(dir, head);
+  if (paths && stats && stats_hold(paths, stats)) { if (tree_clean_now()) entry_certify(dir, head); else entry_mark_dirty(dir, head); }
   free(paths);
   free(stats);
 }

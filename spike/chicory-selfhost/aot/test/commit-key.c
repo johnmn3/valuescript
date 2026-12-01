@@ -220,6 +220,17 @@ int main(int argc, char **argv) {
   slot_file("commit", c, sizeof c);
   expect(certified && rc == 0 && strstr(OUT, "--host") && !*c,
          "commit hit, an entry file edited and not committed: not served, certificate dropped, the front's -e runs");
+  /* 6c. the front keeps the edited entry again (entry(): its stats the edited lib.vs's) under the clean stamp: the tree
+   * is asked now — dirty — so the entry is marked `<sha> dirty`, not certified (MEASURED 2026-12-01 2:50 AM ET on the
+   * real front: it was certified for HEAD); it runs, and runs again without the tree asked */
+  entry();
+  rc = vs_e();
+  slot_file("commit", c, sizeof c);
+  char want3b[96];
+  snprintf(want3b, sizeof want3b, "%s dirty", h3b);
+  int marked = rc == 0 && !strcmp(OUT, "6\n") && !strcmp(c, want3b);
+  rc = vs_e();
+  expect(marked && rc == 0 && !strcmp(OUT, "6\n"), "an entry kept after an uncommitted edit under a clean stamp: marked `<sha> dirty`, not certified, runs");
   git("checkout -q -- lib.vs");
 
   /* 7. a commit that changes the front's sources: the refresh runs, the cached (old) front the builder */
