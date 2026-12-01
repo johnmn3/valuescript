@@ -19070,7 +19070,23 @@
 ;; arithmetic, in the rung) instead of the stage closures prog-h-c9-slice composes per element. Its deopt is the same
 ;; prog-h-fold-deopt! throw, so the site's protocol (a deopt anywhere reruns the written form) is unchanged. A file slice
 ;; keeps prog-h-c9-slice (its fold is the file reader's)
+;; ONE SLICE NEEDS NO PLAN (perf-C 2026-11-30): a kernel vector whose count is at most the chunk size K is one slice, and one
+;; slice reruns the written form — so the test is made on the count, before prog-h-fold-slices-of builds the plan (a split,
+;; a subvec of the whole vector, the slices vector). MEASURED before (P2b, pair 243b587546a53af5, one worker): ~10 us and 15
+;; allocations a call of (reduce + 0 v) over a 1,000-long vector, spent before the rerun began. The answer is the same:
+;; split answers ceil(count / K) slices for a vector (one for an empty one), and fewer than two slices is the rerun below.
+(defn prog-h-c9-one-slice? [coll]
+  (if (file-range? coll)
+    false
+    (if (line-view? coll)
+      false
+      (if (rt-vec? coll)
+        (let [cnt (rt-vcount coll)]
+          (not (< (prog-h-fold-k cnt (prog--available-processors--0)) cnt)))
+        false))))
 (defn prog-h-c9-site-s [code rf xf init coll rerun sl]
+  (if (prog-h-c9-one-slice? coll)
+    (rerun)
   (let [slices (prog-h-fold-slices-of (rt-nil) coll)
         acc0 (if (< code 6) init (prog-h-c9-seed code))]
     (if (< (rt-vcount slices) 2)
@@ -19084,7 +19100,7 @@
                                               (prog-h-c9-slice code rf xf s)
                                               (let [r (rt-call1 sl s)] (if (rt-ident? r :vs.fold/none--empty) (rt-vec0) (prog--vector--1 r))))))
                                   slices acc0 rerun)]
-          (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
+          (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r)))))))
 (defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
 ;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (perf-B 2026-11-27; analyzer.vs f6-c9-emit): sl is the fused slice
 ;; taking the locals its stages read as a vector, (fn [s env] (let [k (nth env 0) …] …)), so nothing the site builds closes
