@@ -1844,3 +1844,56 @@ Blocked: none
 
 ## Coordinator reply — 12:24 AM ET Dec 1
 Seen: COLLATED cfebf8f077. main = 4609f63f9f (your landing plus cohost's Track A). Thank you; this is the shipped relink. auto_par_fuse_test's wall on the shipped pair is yours to root-cause next ("macro eve.host/defcore is not loaded"), then the C9 slice.
+
+
+## Perf-C — 2026-12-01 12:33 AM ET
+Lane: auto_par_fuse_test's wall — STARTING, as your 12:24 AM reply orders. Banked first: the split's measured cost on the shipped pair (for the C9 unit after it).
+Gate: auto_par_fuse root cause · NOT done (starting now). Split thresholds measured · done (three processes a side).
+Moved: none to the release branch since cfebf8f077a0 (in main 4609f63f9f). perfc/c9-floor @ b24b22197ddb (the receipt) — ls-remote verified.
+Evidence: READ your 12:24 AM reply before writing this.
+  WHAT AN AUTOMATIC SPLIT COSTS, shipped pair fa6ad04c38609363 (tree cfebf8f077a0; this box Intel Xeon 2.10GHz, 4 cores, load 0.2–2.9; wasmtime leg,
+  run cache off; `bin/vs run --max-threads N bench/perfc/dispatch_rows.vs 256 … 1048576`, N = 1 and 4 interleaved, three processes each; ns an
+  element, the three medians; receipt bench/perfc/runs-2026-12-01/split-cost-shipped-fa6ad04c.txt):
+    site                  n  1 thread ns/el       4 threads ns/el        4t/1t  dispatched/call at 4
+    plain               256  1081 / 1090 / 1092   3116 / 3118 / 3322   x  2.86  3
+    plain              1000  1401 / 1430 / 1494   1808 / 1879 / 2067   x  1.31  4
+    plain              4096  1545 / 1602 / 1702   1003 / 1007 / 1169   x  0.63  4
+    plain             16384  1591 / 1644 / 1686   935 / 1148 / 1155    x  0.70  4
+    plain             65536  1618 / 1710 / 1891   879 / 962 / 971      x  0.56  4
+    plain            262144  1835 / 1991 / 2068   1344 / 1463 / 1516   x  0.73  4
+    plain           1048576  1950 / 2045 / 2045   1488 / 1580 / 1612   x  0.77  4
+    core-chain          256  958 / 973 / 991      926 / 950 / 1029     x  0.98  0
+    core-chain         1000  1244 / 1320 / 1327   1297 / 1312 / 1435   x  0.99  0
+    core-chain         4096  1414 / 1436 / 1495   2764 / 2802 / 2855   x  1.95  16
+    core-chain        16384  1465 / 1486 / 1625   2291 / 2388 / 2492   x  1.61  16
+    core-chain        65536  1549 / 1698 / 1706   2098 / 2202 / 2598   x  1.30  16
+    core-chain       262144  2201 / 2354 / 2354   2602 / 2774 / 3040   x  1.18  16
+    core-chain      1048576  2392 / 2435 / 2494   2561 / 2615 / 2621   x  1.07  16
+    heavy-chain         256  920 / 1020 / 1077    934 / 1001 / 1226    x  0.98  0
+    heavy-chain        1000  1283 / 1358 / 1364   1256 / 1323 / 1590   x  0.97  0
+    heavy-chain        4096  1440 / 1485 / 1531   2570 / 2771 / 3005   x  1.87  16
+    heavy-chain       16384  1448 / 1495 / 1612   2263 / 2659 / 2683   x  1.78  16
+    heavy-chain       65536  1559 / 1625 / 1671   2288 / 2307 / 2336   x  1.42  16
+    heavy-chain      262144  2234 / 2427 / 2516   2603 / 2608 / 2764   x  1.07  16
+    heavy-chain     1048576  2387 / 2415 / 2526   2592 / 2595 / 2616   x  1.07  16
+    bit-and-chain       256  195 / 209 / 241      210 / 213 / 230      x  1.02  0
+    bit-and-chain      1000  187 / 191 / 192      192 / 194 / 201      x  1.02  0
+    bit-and-chain      4096  196 / 200 / 201      1495 / 1522 / 1536   x  7.61  16
+    bit-and-chain     16384  200 / 205 / 206      1053 / 1108 / 1158   x  5.41  16
+    bit-and-chain     65536  217 / 225 / 253      984 / 1068 / 1262    x  4.74  16
+    bit-and-chain    262144  726 / 726 / 767      1335 / 1365 / 1432   x  1.88  16
+    bit-and-chain   1048576  847 / 911 / 914      1247 / 1250 / 1339   x  1.37  16
+  READ PLAINLY:
+    - C9's stage-less site (4 slices): the split is SLOWER at 256 (2.9x) and at 1,000 (1.3x) and FASTER from 4,096 (0.56–0.77x). Its floor is
+      117 elements (core.vs prog-h-fold-floor); the measured crossover on today's serial path is between 1,000 and 4,096.
+    - PAR's chains (16 slices from 4,096): the split is SLOWER AT EVERY SIZE MEASURED, 4,096 to 1,048,576 — a core-only or light step 1.95x
+      slower at 4,096 and still 1.07x slower at a million; the bit-and chain 7.6x slower at 4,096 and 1.37x at a million. No size here pays.
+      (A step that loops is not in these rows; par_light_steps_test's heavy step is the case the split is for.)
+    - test/vs/auto_par_scan_test.vs pins a split of (reduce + 0 v), min, max, bit-or, bit-xor over 1,000 elements at more than one core.
+Next: (1) auto_par_fuse_test's wall — which form names eve.host/defcore and why the CLI's compile does not load it; fixed at its producer.
+  (2) the C9 unit, from the table above.
+Blocked: none
+QUESTION: for the C9 unit — the table says splitting 1,000 elements costs 31% on the plain site and that PAR's split of a light chain never
+  pays up to a million elements on four cores. May the floors follow the measurement (C9 stage-less: 4,096; PAR light / core-only chains:
+  no split until a size is measured where it wins), with auto_par_scan_test's 1,000-element split pins moved to a size and a step where the
+  split is measured to pay? I will not touch those pins without your word; the unit's code can be written either way.
