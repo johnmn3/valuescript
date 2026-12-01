@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_eek_count
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c93ee25bfec6ce713f009b2541a8d4ce913154dd20c2ce3a54094532790181a1 497
-module kbody k1.body sha256:6192e6c816abe3058ec9072d8c499f7f2b85e27bce92b095bb811a13e286e193 77 mode=k1
+module kbody k1.body sha256:2befac78c9444e359db29b6888ff11140c47e159c847f48de066079f70f6e347 77 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-eek-count"
 layout kernel

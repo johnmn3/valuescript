@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_nfctab
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ea65e1552501fa3bfbb20ff00262c7bd27cc9e3ed0bfc0151157ff22752f8df0 2883
-module kbody k1.body sha256:a022ef0c834d1273a735f0b299b85fc01fc96e294f0ae8357708faf2c62e639c 496 mode=k1
+module kbody k1.body sha256:1c51a726dfd8e75069c803aa7ee5345387a3ea50dd390fefa0f5d74b1f5a391f 496 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

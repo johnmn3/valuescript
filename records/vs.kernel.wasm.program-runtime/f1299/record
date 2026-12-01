@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f1299
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3342021d0f8666283bfe2309f7a2b87cfbf8c00027a8d0cc02dbc9316683fab1 417
-module kbody k1.body sha256:1ee12a5d59260b73770ac5e2265f82a18ac88c4ed021d9ecbaa497ab18dd4345 64 mode=k1
+module kbody k1.body sha256:b0367937ecc330cb4612f78db5c6c3f71792b1010b7dd4bb089673738b886fc4 64 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-meta-carry"
 layout kernel

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/radix_tok
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:24341eb6996c90474d99f1d6cc594a5b926e798922e1c04c5c76e193d0f4ba7e 1302
-module kbody k1.body sha256:a741d30391c69b16711fe31f8427c151a47f0735e9e209bd1a8abad45d1717d9 164 mode=k1
+module kbody k1.body sha256:e639af0e863eca956eb81783f62c43093fad18e25961bf76d306eea17fe13b3b 164 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

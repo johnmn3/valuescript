@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_asetid
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:42c575ad40592d59f52361c374cc56572d9cb313c1ffab54c6bcf9ab6194d427 140
-module kbody k1.body sha256:5ad922af2c08d90492ccf0e010ac6440514b00bfe4d1fbbd9a918e8f6a385055 16 mode=k1
+module kbody k1.body sha256:c25156972ba11be89430ed178e421c19f75e325e1b2029b8323b0c88f8c08ba0 16 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-set-id"
 layout kernel

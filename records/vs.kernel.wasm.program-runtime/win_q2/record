@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/win_q2
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:646a34671689423efb49c79930a95cf0625b17a321c423fbca959adb0fefe619 130
-module kbody k1.body sha256:2595635642354d601384fb7bdd5ef4af0018f9b037d51fbf005e0f1ac10c6bcb 14 mode=k1
+module kbody k1.body sha256:c4a482640ad935d76481f27632f56a1bb98d9fe44c9d7a249ea03badbcc7b438 14 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-win-q2"
 layout kernel

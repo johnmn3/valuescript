@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/redef_var
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9de4dab296bf0a1a7648a7419db9692c367cb6ab4da3904ae3358763e45974df 1128
-module kbody k1.body sha256:962042f9de05ab04e9603961e58d6fb63ecddf2a625c2d781146d236acc670e8 159 mode=k1
+module kbody k1.body sha256:03aa57b755c7370f7a1f3f2b46e0c21168a78b9034ec31834c5287acb93fc2ac 159 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:redef-var"
 layout kernel

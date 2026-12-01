@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_counters
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c2ce699b3c487334a1109e7b120b7909de1a5dfb7e95abbcdd53dc1bdb073e7c 259
-module kbody k1.body sha256:172e90fb8ab7f348c1276cd4d202323df18144dc322086c1968a8bbe221be86b 29 mode=k1
+module kbody k1.body sha256:101165b1defca9afeaeae89e6fa3be8e12ab089931b43cb1f843a371499bef1e 29 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-epoch"
 layout kernel

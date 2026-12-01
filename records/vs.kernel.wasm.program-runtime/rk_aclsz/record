@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_aclsz
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:95f9a7271495c3aeeb4d5a9e842d99cf11bd8e06c42fbe7f8f70baaaad65586c 124
-module kbody k1.body sha256:9001d7e4a9ecc36c0cb57c0e401a2576d5703e5363f9bb58c5533a24e4b753d9 13 mode=k1
+module kbody k1.body sha256:eb8ddb1eafa5c8777f3c53ac015ab6ce74c9eb4a506f4eed6058e66559d7335e 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-class-block-size"
 layout kernel

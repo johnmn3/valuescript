@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ep_readers
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:715b3c97d695051461d6ceb44e2627d3c40a07f1e80bd0b475aca3b3bccb4e41 121
-module kbody k1.body sha256:0797ae833fa6919c14766c4637443ea903f8034c4c6aa05e4b12674de4defe78 13 mode=k1
+module kbody k1.body sha256:5bf4240dfff955b371d5da0b97d96de90d05546a8c1a5de1b5579eade0b0a194 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-epoch-readers"
 layout kernel

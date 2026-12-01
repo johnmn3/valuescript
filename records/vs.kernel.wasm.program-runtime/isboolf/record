@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/isboolf
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c53fb6f2d2a7cc81ee2dbe23cdfaa29baddc28206472d0f08ff85e33831c9deb 185
-module kbody k1.body sha256:0a39de96c8cd1180a99517e6e508939f75a28bf080348aa1fbe56c5998995f53 33 mode=k1
+module kbody k1.body sha256:643a59ac32e9c7e00d6416e603e7980ac8ed1dc16f2dc25e60fe5508aa726532 33 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b

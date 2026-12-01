@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_block_image_bin
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:09aff581cb0a9724a5ed4877bb9d4b70d7252f3f6e3e2a7ef0ed2e421639d868 112
-module kbody k1.body sha256:6316dde7f656a992c89ca239b639403a4f925bef7dc3872133ff4ddde4c9194e 10 mode=k1
+module kbody k1.body sha256:6a61469f19176869af89a4d37a6ba13170663eaf3207b2fdaea6ac5251a9a473 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-block-image-bin"
 layout kernel
