@@ -1,4 +1,4 @@
-eve-deftype's third kind, the VIEW — staged for eve, six patches over eve 6f52953 (local branch perfc/view-type, NOT pushed to the eve repo)
+eve-deftype's third kind, the VIEW — staged for eve, seven patches over eve 6f52953 (local branch perfc/view-type, NOT pushed to the eve repo)
 perf-C, 2026-12-01 10:20 AM ET · this box, JVM (clojure 1.12.0)
 
 John's rule (2026-12-01): inside a swap! a type is persistent; at an IO / disk edge it is flat (the flat kind answers as the
@@ -31,6 +31,20 @@ them expecting the view on bb as on the JVM: 6 tests, 45 assertions, 0 failures,
 
 wider on babashka, bb test:bb eve.view-test eve.record-test eve.flat.sister-test eve.tally-test: 23 tests, 341 assertions,
 0 failures, 0 errors. The JVM set again at the final test text: 36 tests, 434 assertions, 0 failures, 0 errors.
+
+MORE TARGETS (11:00-11:20 AM ET), eve.flat.sister-test on each:
+  jolt (bb test:jolt eve.flat.sister-test): 6 tests, 45 assertions, 0 failures, 0 errors. The test now expects the view on
+    hosts that read the Clojure branch; that jolt reads it is inferred from the pass, not checked.
+  ClojureScript under Node (npm install; clojure -M:node-test -m shadow.cljs.devtools.cli compile flat-sister-test; node
+    target/flat-sister-test/main.js): build completed (141 files, 60 warnings, none naming the edited files); 4 tests,
+    30 assertions, 0 failures, 0 errors. The compiled test holds Widget__View, construct_view in the constructors and
+    register_view! for both types. Only 4 of the 6 tests run on ClojureScript — boundary-conversion (the deref) is not
+    among them, so the deref door is NOT shown there. Not done there: the JS codec's element writer does not own a view
+    nested in a value being stored.
+  Basilisp (bb test:lpy ...): the test file did not load — a compiler error during macro expansion, 0 tests. Not yet told
+    apart from this box: the same run on unmodified eve is the check.
+  jank (bb test:jank ...): did not start — this box has no en_US.UTF-8 locale (only C.utf8); the box, not the change.
+  Glojure, CLR, nbb: adapters written, nothing run (no glj and no dotnet on this box; nbb not tried).
 
 NOT DONE: babashka's whole suite is not run; CLR's adapter is written and
 NOT run; Glojure, jank, Basilisp and VS's adapter take the same one function; ClojureScript and nbb have their own
