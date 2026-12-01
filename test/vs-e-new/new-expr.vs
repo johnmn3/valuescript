@@ -1,0 +1,62 @@
+(ns vs.test.vs-e-new
+  "new-expr <vsroot> <scratch-dir> — THE HONEST -e BENCHMARK (John 3:0x AM ET 2026-12-01, pt108u: replaying a cached answer
+   by the expression's text is cheating). After one warm-up `bin/vs -e`, five expressions never seen before (their numbers
+   drawn from the clock, so no entry keyed by text can serve them) are run as a user types them: `(+ 1 2 N)` twice, a defn
+   and a call, a string op, a float op. Each is timed (wall ms, through vs.host proc-run) and its output checked twice:
+   against the value computed here, and against the SLOW PATH's output for the same text (VS_RUN_CACHE=0: no entry is
+   read or kept). One TSV line an expression: label, wall ms, exit, load1, verdict; then min / median / max.
+   Exit 0 when every output is right; 1 on any wrong or differing output. Timing is a receipt: VS_E_NEW_BUDGET_MS, when
+   set, fails a median above it (the target is 50 ms; unset reports only). Run under a host that serves vs.host's
+   :proc family (vs-aot --host --inherit-env --dir /::/). No bash, no python."
+  {:vs/lang true}
+  (:require [clojure.string :as str]
+            [vs.host :as h]))
+
+(defn- load1 []
+  (let [r (wasi/path-read "/proc/loadavg")]
+    (if (string? r) (first (str/split r #" ")) "unreadable")))
+
+(defn- out-of [path]
+  (let [r (wasi/path-read path)] (if (string? r) (str/trim r) "")))
+
+(defn- vs-e
+  "`<vsroot>/bin/vs -e <form>`, its stdout and stderr to <scratch>/<label>.log; {:ms :exit :out}"
+  [vsroot scratch label form env]
+  (let [log (str scratch "/" label ".log")
+        t0 (System/currentTimeMillis)
+        r (h/proc-run [(str vsroot "/bin/vs") "-e" form]
+                      (cond-> {:out :file :out-file log :err :file :err-file (str log ".err")}
+                        env (assoc :env env)))
+        dt (- (System/currentTimeMillis) t0)]
+    {:ms dt :exit (:exit r) :out (out-of log)}))
+
+(defn run [[vsroot scratch]]
+  (if (or (nil? vsroot) (nil? scratch))
+    (do (println "usage: new-expr <vsroot> <scratch-dir>") 2)
+    (let [n (mod (System/currentTimeMillis) 1000000007)
+          a (+ 1000 (mod n 90001))
+          b (+ 1000 (mod (quot n 7) 90001))
+          c (+ 1000 (mod (quot n 13) 90001))
+          cases [["add-a" (str "(+ 1 2 " a ")") (str (+ 3 a))]
+                 ["add-b" (str "(+ 1 2 " b ")") (str (+ 3 b))]
+                 ["defn-call" (str "(do (defn sq" c " [x] (* x x)) (sq" c " " (mod c 1000) "))") (str (* (mod c 1000) (mod c 1000)))]
+                 ["str-op" (str "(str \"ab\" " a " \"-\" " b ")") (str "ab" a "-" b)]
+                 ["float-op" (str "(+ 0.5 " c ")") (str c ".5")]]
+          _ (vs-e vsroot scratch "warm-up" "(+ 1 2 3)" nil)
+          rows (mapv (fn [[label form want]]
+                       (let [l (load1)
+                             fast (vs-e vsroot scratch label form nil)
+                             slow (vs-e vsroot scratch (str label ".slow") form {"VS_RUN_CACHE" "0"})
+                             ok (and (= 0 (:exit fast)) (= want (:out fast)) (= (:out slow) (:out fast)))]
+                         (println (str/join "\t" [label (:ms fast) (:exit fast) l (if ok "ok" (str "WRONG want=" want " fast=" (:out fast) " slow=" (:out slow)))]))
+                         (assoc fast :ok ok)))
+                     cases)
+          s (vec (sort (map :ms rows)))
+          med (nth s (quot (count s) 2))
+          budget (let [v (System/getenv "VS_E_NEW_BUDGET_MS")] (when (and v (not= v "")) (Long/parseLong v)))]
+      (println (str/join "\t" ["new-expr" "min/median/max" (first s) med (peek s)]))
+      (cond (not (every? :ok rows)) 1
+            (and budget (> med budget)) (do (println (str "new-expr: median " med " ms over the budget " budget " ms")) 1)
+            :else 0))))
+
+(System/exit (run (vec *command-line-args*)))

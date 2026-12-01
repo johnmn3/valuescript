@@ -46,6 +46,10 @@ if [ "${VS_ENGINE:-}" != wasmtime ] && [ -x "$n" ]; then exec "$n" "$@"; fi
 # else (an option, -- args, VS_WORKERS, VS_INLINING, a form the tool will not keep) is the leg's. The commit is read from
 # .git without a fork; a worktree or a packed ref (git gc, an auto-gc on pull) reads it with one `git rev-parse` instead
 # — MEASURED 2026-12-01 12:45 AM ET, a clone after `git pack-refs --all`: 6.2 s and 5.9 s a call on the leg before this.
+# THE MISS VALIDATES ONCE (2026-12-01 3:17 AM ET, lane-m/fast-e): the leg's compile runs with VS_COMPILE_VALIDATE=0 here, since
+# the `wasmtime compile` below validates the same module with the same features; a module it refuses keeps no entry and
+# the leg's own -e (which validates and names the function) runs. MEASURED: the leg's opt-0 validation compile cost
+# 0.35-0.5 s of every new expression.
 case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; esac
   if [ $# = 2 ] && [ "${VS_RUN_CACHE:-1}${VS_COMPILE_CACHE:-1}${VS_MESH_RUN_CACHE:-1}" = 111 ] && [ -z "${VS_INLINING:-}${VS_WORKERS:-}" ] \
      && { { read -r h 2>/dev/null < "$r/.git/HEAD" && { [ "${h#ref: }" = "$h" ] || read -r h 2>/dev/null < "$r/.git/${h#ref: }"; } && [ ${#h} = 40 ]; } \
@@ -59,7 +63,7 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
       x() { VSROOT="$r" "$w" run -C cache=y "${f[@]}" -S inherit-env=y --dir /::/ "$1/eval-entry.wasm" "$1" "$t" "$3"; }
       x "$r/toolchain" "$@"; [ $? = 75 ] && { if [ -f "$e" ]; then x "$c/tool" "$@"; else (exit 75); fi; [ $? = 75 ] && rm -f "$c/tool/eval-entry.sources" \
         && bash "$r/scripts/vs-wasm-leg" --cli compile "$r/toolchain/eval-entry.vs" -o "$e" > /dev/null 2> "$t/tool.err" && x "$c/tool" "$@"; }
-      [ -f "$t/e.cwasm" ] || { [ -f "$t/e.vs" ] && bash "$r/scripts/vs-wasm-leg" --cli compile "$t/e.vs" -o "$t/e.wasm" > /dev/null 2> "$t/compile.err" \
+      [ -f "$t/e.cwasm" ] || { [ -f "$t/e.vs" ] && VS_COMPILE_VALIDATE=0 bash "$r/scripts/vs-wasm-leg" --cli compile "$t/e.vs" -o "$t/e.wasm" > /dev/null 2> "$t/compile.err" \
         && ! grep -q -e '^unresolved callee ' -e '^IMAGE-REFUSED ' "$t/compile.err" && "$w" compile "${f[@]}" "$t/e.wasm" -o "$t/e.cwasm"; }
       [ -f "$t/e.cwasm" ] && mv "$t" "$s" 2>/dev/null; rm -rf "$t"
     fi
