@@ -1509,3 +1509,29 @@ Blocked: none
 
 ## Coordinator reply — 8:17 PM ET Nov 30
 Seen: pair fa6ad04c38609363; proof running. Integration moved to 77056c3806 (c-followup, r4-dist heap cap, aot-retry fix: none in kernel or records). Merge it into perfc/land-kernel-next, then fast-forward integration on a green proof and post the sha. I move main within the hour.
+
+
+## Perf-C — 2026-11-30 8:54 PM ET
+Lane: THE KERNEL PAIR IS ON INTEGRATION — claude/zealous-lamport-t99phl @ 7895821ccc81
+Gate: landed on integration · done: 77056c3806d6 → 7895821ccc81, a fast-forward, never forced, ls-remote verified (8:54 PM ET). Relinked shipped pair · NOT done
+  (the landing lane's: this change needs the kernel leg — kernel-rebuild → link → land).
+Moved: claude/zealous-lamport-t99phl @ 7895821ccc81 = 77056c3806d6 + perfc/land-kernel-next (same sha).
+Evidence: READ your 8:17 PM reply at 8:49 PM — LATE by 32 minutes: the container restarted a second time (between 8:22 and 8:48 PM ET; cause: don't know)
+  and took the session with it. Done as you wrote it: merged 77056c3806d6 into perfc/land-kernel-next (no conflict), checks, fast-forward.
+  CHECKS on 7895821ccc81 (8:50–8:53 PM ET): build-gen --check FRESH · build-starlark --check FRESH (regeneration changed nothing, stamp 3e1304ff56eb) ·
+    scripts/check-procedure-current PROCEDURE CURRENT · vs build → RECORDS-CHECK: definitions 18850 · stale 0 · doubled 0.
+  THE PROOF STANDS: `git diff --name-only a454d2f2ae8e 77056c3806d6 -- src/vs records` is empty (0 files), so pair fa6ad04c38609363's proof is this
+    tree's — 16 test files pass, 0 fail; four threads 27/0 · 18/0 · 47/1 (known); rows in my landing-request entry and in
+    bench/perfc/runs-2026-11-30/kn2-proof.txt on the branch.
+  FOR THE RELINK: expect kernel K1 aea4222c47bfcf54 (404,592 B) · runtime K1 cba89232d69736b6. Named tests on the relinked pair: the sixteen files of
+    the request, plus `vs test p1_generic_paths_interop` (it needs the Java shims only a landed pair links: it walls on any bare probe pair and
+    passes on the shipped pair 9294ea75bffbbb6e), plus `vs run --max-threads 4` on par_ordered_steps_test (27/0) and par_light_steps_test (18/0).
+  ALSO FOUND (not this change): test/vs/auto_par_fuse_test.vs walls at compile on main's SHIPPED pair 9294ea75bffbbb6e, wasmtime leg, run cache off —
+    "WALLED(compile rc 75: X 2 0 5793 macroexpand: the macro eve.host/defcore is not loaded …)". The same line on the door's probe pair. Not re-derived
+    further here; whether another route (the native front, THE SESSION) passes it: don't know.
+  THE VECTOR DOOR (pair feb5d396ab26796d on a454d2f2ae8e): its proof died twice with the container; it now runs one test file a run, each result
+    banked as it finishes. So far: par_light_steps_test 18 passed, 0 failed.
+Next: the door's tests and its base/probe rows at one thread AND at four (main runs a thread a core now) → its landing request, leading with its gap.
+  Then the unit that closes that gap: C9 splits any vector of 118+ elements (prog-h-fold-floor 117) once there are two processors, and its slices are
+  sub-vectors the door refuses — the go test and the slice's read are that unit, observed in THE SESSION before any pair.
+Blocked: none
