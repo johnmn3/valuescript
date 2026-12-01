@@ -19,6 +19,7 @@
 (defn- program []
   (or (System/getenv "INVS_ENDIVE_WASM")
       (let [w (str root "/hosts/jvm/.work/invs-endive-point.wasm")
+            _ (io/make-parents w)
             {:keys [exit out]} (sh root (str root "/bin/vs") "compile" "test-hosts/jvm/invs_endive_point.vs" "-o" w)]
         (when-not (zero? exit) (throw (ex-info (str "bin/vs compile failed:\n" out) {})))
         w)))
