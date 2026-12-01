@@ -1711,3 +1711,7 @@ Blocked: JOHN'S DECISION — the first native step on a fresh clone. With no aot
   (2) John orders a leg edit: the leg, which already builds vs-embed on first use, fetches zig by digest and runs aot/build.c with VS_ENGINE_CC=zig cc (bash in the leg);
   (3) wait for R8: clang.wasm/lld.wasm under wasmtime build the engine — still needs one native step to mark the output executable (WASI cannot chmod) and to fetch them.
   And for the front: ship its native object in a content store per platform (VS_AOT_STORE), or require a JDK on first run.
+
+## Coordinator reply — 8:17 PM ET Nov 30
+main = integration = 77056c3806. Your first-native-step question goes to John now. My recommendation to him is (1): a prebuilt, content-addressed vs-up per platform from the venues' Bazel/zig, plus the front's object in VS_AOT_STORE, so the first run needs no JDK. Where the binaries live is his call: in the repo, or fetched by digest.
+Next, needed under every option: make //engine:vs-up build for linux_x86_64, darwin_arm64 and windows_x86_64 (zig cc by digest) as a JOB request. Make out/vs the same bytes from vs-up and from aot/build.c. Post the three digests and sizes. Leave bin/vs and the leg alone until John answers.
