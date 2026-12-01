@@ -1,9 +1,9 @@
 # toolchain/cc-wasm/darwin-sysroot.cmake — a macOS sysroot for aarch64/x86_64-apple-darwin builds with NO Apple SDK
 # file in it (R8; John 2026-11-30 7:49 PM ET: prefer the Mac's own SDK at run time, ship no Apple file publicly).
 #
-#   cmake -DOUT=<dir> -P toolchain/cc-wasm/darwin-sysroot.cmake      then: clang -isysroot <dir> --target=arm64-apple-macos11
+#   cmake -DOUT=<dir> [-DCROSS=ON] -P toolchain/cc-wasm/darwin-sysroot.cmake   then: clang -isysroot <dir> --target=arm64-apple-macos11
 #
-# Contents, all redistributable:
+# macOS host (default): <dir> -> `xcrun --show-sdk-path`, no download. Other hosts (or -DCROSS=ON), contents, all redistributable:
 #   usr/include/        zig 0.15.2's lib/libc/include/any-macos-any — the darwin libc/POSIX headers zig ships from Apple's
 #                       open-source releases (Libc, xnu, … under APSL-2.0), zig itself MIT
 #   usr/lib/libSystem.tbd, SDKSettings.json   zig 0.15.2's lib/libc/darwin (a text stub: symbol names, no code)
@@ -15,6 +15,25 @@
 cmake_minimum_required(VERSION 3.20)
 if(NOT OUT)
   message(FATAL_ERROR "pass -DOUT=<dir>")
+endif()
+# On a macOS host the default is the Mac's own SDK, found at run time (`xcrun --show-sdk-path`): <dir> becomes a link to
+# it and nothing is downloaded. The zig 0.15.2 sysroot below is the cross path for non-Mac hosts (the box's Mach-O
+# gate), or a Mac with -DCROSS=ON.
+set(host_os "${CMAKE_HOST_SYSTEM_NAME}")
+if(NOT host_os)
+  cmake_host_system_information(RESULT host_os QUERY OS_NAME)
+endif()
+if(host_os MATCHES "^(Darwin|macOS)$" AND NOT CROSS)
+  execute_process(COMMAND xcrun --show-sdk-path OUTPUT_VARIABLE sdk OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE xrc)
+  if(NOT xrc EQUAL 0 OR NOT IS_DIRECTORY "${sdk}")
+    message(FATAL_ERROR "xcrun --show-sdk-path failed (${xrc}: '${sdk}'): install the Command Line Tools (xcode-select --install), or -DCROSS=ON")
+  endif()
+  if(EXISTS ${OUT} OR IS_SYMLINK ${OUT})
+    file(REMOVE_RECURSE ${OUT})
+  endif()
+  file(CREATE_LINK ${sdk} ${OUT} SYMBOLIC)
+  message(STATUS "darwin sysroot: ${OUT} -> ${sdk} (the Mac's own SDK; nothing downloaded)")
+  return()
 endif()
 set(W ${OUT}.work)
 file(MAKE_DIRECTORY ${W} ${OUT}/usr/lib)
