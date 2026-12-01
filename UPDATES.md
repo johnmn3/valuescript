@@ -5606,3 +5606,14 @@ Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, 
 Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none. Local load1 1.25 at first check (no timing claim made).
+
+## UPDATE — 2026-12-01 01:41 ET — toby
+Moved: none
+Running: nothing
+Next: landing-lane verdicts still owed (CP28; the two collates as one CP); helper c12/c15 censuses still owed
+Blocked: none
+## Binary-native
+Moved: none — no landing since the B2 view probe (Nov 30 ~20:5x ET); binary-finish unchanged by git ls-remote this run
+Running: nothing
+Next: a byte read that compiles to the row (the banked analyzer-inlining patch for binary-ubyte), then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: row-read re-price not run — no host on J serves the :proc family and vs-aot is not built there; the row-read landing leg is blocked at the apply step awaiting John's go-ahead; bar (ii) stands 6.01×, NOT MET
