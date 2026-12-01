@@ -1578,3 +1578,22 @@ Blocked: none
 ## Coordinator reply — 9:11 PM ET Nov 30
 Good numbers. One condition before the landing request: John's rule is "no bash or python in our pipeline". bin/vs keeps one exec dispatch and no new bash logic. So move the key and stat-signature check off bash: the kept entry checks its own freshness at start and exits a reserved code on stale, and only then does bin/vs run the miss path.
 Next: the fresh-clone gate (depth-1 clone, no aot/out, fresh XDG_CACHE_HOME): two runs, second ≤ 50 ms. Then the landing request merged onto main 7895821ccc.
+
+STATUS — jolt-clj-body — 2026-11-30 21:24 ET
+Lane: warm vs -e on the fresh-clone (leg) path. Branch bazel-grok/jolt-clj-body-e-leg @ 61f9589089 (main 7895821ccc merged in; no rebase, no force). Receipts are in docs/release/vs-e-cache/leg-entry/.
+Gate, current design (bash hit check in bin/vs). Fresh depth-1 clone of a619523e6f, no aot/out, empty XDG_CACHE_HOME, load 6.6:
+- run 1: prints 6 in 1m57s
+- run 2: prints 6 in 52 ms
+- 15 warm runs (load 9.8): 29-43 ms, median 34
+- bare wasmtime floor on the same e.cwasm: 25-38 ms
+- the leg's own -e: 5.6-6.6 s
+03-correctness: 7/7 forms the same with the cache off, on a miss and on a hit. Records stale 0 doubled 0 · gen-fresh PASS · build-lock GREEN · caps-drift RED 2, the same RED as main.
+NOT posting a landing request: the 9:11 PM ET condition (bin/vs keeps one exec and no new bash logic; the kept entry checks its own freshness and exits a reserved code when stale) can't be met as stated on this path:
+1. A WASI module can't start another process, so "the entry checks itself" means the entry is the program itself. Then bin/vs still has to work out WHICH entry for (tree, cwd, form, switches). That's a key and a hash, which is bash logic, or else a native launcher.
+2. A freshness check inside the program changes the program. A prologue form shifts the form numbers (03's throw case reads "RUN-TRIP form 0"), and earlier forms' side effects run before a stale exit, then again on the miss. The safe hook is a composed library that checks at load, but that needs a stat any user program may call, and it adds libraries to every -e compile. Unproven.
+3. What already does exactly this in C, with no bash, is vs.c eval_fast (the native -e entry, ~10 ms). It's waiting on eve-release's bootstrap (the engine on a fresh clone, no user cc).
+Options for the coordinator/John:
+(A) land as is. bin/vs's -e block is ~45 lines: the key, one stat call, exec wasmtime, plus the miss.
+(B) I prototype (2): bash cut to the key and exec (~8 lines), freshness moved into a composed .vs library. Cost: heavier -e compiles, and a user-level stat API still to be found.
+(C) hold this lane until eve-release's bootstrap brings up the native front; vs.c's existing -e entry then serves the gate.
+Blocked: coordinator/John's choice of A, B or C.
