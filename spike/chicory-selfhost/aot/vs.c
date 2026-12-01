@@ -164,7 +164,77 @@ static int run_front(const char *front, char *const args[], const char *out, con
  * outside THIS tree is not current: it is another tree's front. MEASURED before (2026-11-30 11:07 AM ET, worktree w-r2 and the clone repo on one box, one ~/.cache/vs/aot): the cache's front.sources
  * listed /workspace/1brc-z/repo/src/vs/…, every hash held, and w-r2's `vs` ran repo's front — an edit to w-r2's
  * src/vs/main/fs.vs never rebuilt it, and `vs compile` answered with the other tree's code. */
+#ifdef _WIN32
+/* THE WARM LAUNCH ON WINDOWS: every launch hashed the front's sources (28 files, 0.86 MB: an open and a SHA-256 each,
+ * slow under Windows' file filters); a check that held writes <manifest>.stat — the manifest's and every source's size
+ * and mtime (Windows' stat has no inode: size and mtime-ns are the signature) — and a later launch whose signatures all
+ * hold skips the hashing. Any difference (a source touched, the manifest rewritten) is the full check again. */
+static int stat_sig(const char *p, char *sig, size_t n) {
+  struct stat st;
+  if (stat(p, &st) != 0) return 0;
+  snprintf(sig, n, "%lld %lld", (long long) st.st_size, (long long) st.st_mtim.tv_sec * 1000000000LL + st.st_mtim.tv_nsec);
+  return 1;
+}
+static void manifest_paths(const char *manifest, const char *root, void (*each)(const char *, void *), void *arg) {
+  FILE *f = fopen(manifest, "r");
+  char line[PATH_MAX + 80], path[PATH_MAX * 2];
+  if (!f) return;
+  while (fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\n")] = 0;
+    if (strlen(line) < 66) continue;
+    if (line[65] != '/') snprintf(path, sizeof path, "%s/%s", root, line + 65);
+    else snprintf(path, sizeof path, "%s", line + 65);
+    each(path, arg);
+  }
+  fclose(f);
+}
+static void sig_line(const char *p, void *arg) {
+  char sig[64], **b = arg;
+  if (!stat_sig(p, sig, sizeof sig)) snprintf(sig, sizeof sig, "-");
+  size_t have = *b ? strlen(*b) : 0, add = strlen(sig) + 1;
+  char *nb = realloc(*b, have + add + 1);
+  if (!nb) return;
+  snprintf(nb + have, add + 1, "%s\n", sig);
+  *b = nb;
+}
+static char *manifest_sigs(const char *manifest, const char *root) {   /* the manifest's line, then a line a source */
+  char *b = 0;
+  sig_line(manifest, &b);
+  manifest_paths(manifest, root, sig_line, &b);
+  return b;
+}
+static int manifest_stat_holds(const char *manifest, const char *root) {
+  char sp[PATH_MAX * 2 + 80];
+  snprintf(sp, sizeof sp, "%s.stat", manifest);
+  FILE *f = fopen(sp, "rb");
+  if (!f) return 0;
+  char had[16384];
+  size_t k = fread(had, 1, sizeof had - 1, f);
+  fclose(f);
+  had[k] = 0;
+  char *now = manifest_sigs(manifest, root);
+  int ok = now && strchr(now, '\n') && strchr(strchr(now, '\n') + 1, '\n') && !strcmp(now, had);
+  free(now);
+  return ok;
+}
+static void manifest_stat_write(const char *manifest, const char *root) {
+  char sp[PATH_MAX * 2 + 80], tp[PATH_MAX * 2 + 112];
+  snprintf(sp, sizeof sp, "%s.stat", manifest);
+  snprintf(tp, sizeof tp, "%s.%ld", sp, (long) getpid());
+  char *now = manifest_sigs(manifest, root);
+  FILE *f = now ? fopen(tp, "wb") : 0;
+  if (f) {
+    int ok = fputs(now, f) >= 0;
+    if (fclose(f) != 0) ok = 0;
+    if (!ok || rename(tp, sp) != 0) remove(tp);
+  }
+  free(now);
+}
+#endif
 static int manifest_current_at(const char *manifest, const char *root) {
+#ifdef _WIN32
+  if (manifest_stat_holds(manifest, root)) return 1;
+#endif
   FILE *f = fopen(manifest, "r");
   char line[PATH_MAX + 80], hex[65], path[PATH_MAX * 2];
   int n = 0, ok = 1;
@@ -182,6 +252,9 @@ static int manifest_current_at(const char *manifest, const char *root) {
     n++;
   }
   fclose(f);
+#ifdef _WIN32
+  if (ok && n > 0) manifest_stat_write(manifest, root);
+#endif
   return ok && n > 0;
 }
 /* the same for THIS tree */
