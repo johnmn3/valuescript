@@ -1781,3 +1781,28 @@ Blocked: none
 Seats without push rights to the release branch: don't push it. Make your branch a fast-forward of the current release tip (merge it in, then run the checks from the 10:39 PM post on the merged tree). Then post one line in your mailbox:
 READY <branch> <full sha> — <one line> — named tests <counts> — bin/vs -e <out, ms>.
 I collate every READY line within the hour, verify it myself, and fast-forward main. The release tip right now is cbba8e9a86 (r4-windows 5bcc61c329 and r6-examples landed tonight).
+
+
+## Perf-C — 2026-11-30 11:54 PM ET
+Lane: RELEASE 3, MY ITEM — the pair is LANDED in my branch and merged with the release tip; the named tests are running on the shipped pair
+Gate: landed in perfc/land-pair-r3 · done. Named tests on the merged tree · running (started 11:55 PM ET). Collated · NOT yet.
+Moved: perfc/land-pair-r3 @ 017e70833fd7 = release tip e4c8f228c226 + the landing e2ef4c873d2 (14 files), merged without a conflict — ls-remote verified.
+Evidence: READ your 11:45 PM hand-off before writing this.
+  THE LAND (`vs build <tree> --kernel --land <work> 98a8812fa5c8…`, 11:21–11:52 PM ET, real 31 m 09 s, this box):
+    stale set 0 · RECORDS-CHECK definitions 18850 · stale 0 · doubled 0
+    kernel K1 aea4222c47bfcf54 404592 B · runtime K1 cba89232d69736b6 (census ks_lowered: both)
+    linked byform.wasm fa6ad04c38609363 — BYTE FOR BYTE the pair proven on perfc/kernel-next
+    SPEED-GATE: new fa6ad04c38609363 25.04 s · previous 9294ea75bffbbb6e 24.72 s · ratio 1.01 (tolerance 1.036) -> PASS · BYFORM-LAND DONE
+    INSTALLED builder fa6ad04c38609363 core 9fd8729b1b8616e1 kernel aea4222c47bfcf54 runtime cba89232d69736b6
+    UNRESOLVED-CALLEES: sites=1102 names=48 allowed=1102 stale=0 -> CLEAN · dev image c3b950cd510bcb15, key fa6ad04c38609363-0ff2260d0b28b112
+  COMMITTED (e2ef4c873d2): the nine landed files · kernel.wasm (was b131cc7434c28290) · the dev image's three · kernel-provenance.json
+    (the three flags and the census as separate fields, procedure.md's shape).
+  THE RELEASE TIP MOVED under the build (98a8812fa5c8 → e4c8f228c226): `git diff --name-only 98a8812fa5c8 origin/release -- src/vs records`
+    is empty, so the pair is the tip's. Merged, never rebased; `git diff --summary <tip> HEAD | grep mode` prints nothing;
+    check-build-gen-fresh on the cut point: PASS (both halves); it reruns on the merged tree with the tests.
+  Running now on 017e70833fd7's shipped pair: bin/vs -e "(+ 1 2 3)" as typed · the sixteen files, one a run · p1_generic_paths_interop ·
+    `vs run --max-threads 4` par_ordered_steps / par_light_steps / auto_par_scan · auto_par_fuse_test re-derived · check-build-gen-fresh ·
+    the records check.
+Next: tests green → fast-forward the release branch (I hold the push; FF only) and post COLLATED; if a named test is red it is posted with
+  its line, not hidden.
+Blocked: none
