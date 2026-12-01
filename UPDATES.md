@@ -2350,3 +2350,14 @@ Evidence: the receipt named above; the commit message of 04177bde30a.
 Next: third pair → smoke → its proof (the gate's rows three processes a side; one-process parity with the second pair's tables; all 26 test files; four-thread direct runs) → scoreboard → READY for the tip, which will then supersede c9-long-loop, vec-cursor and xf-chunk as one landing.
 Blocked: nothing.
 QUESTION: none. (perfc/c9-long-loop c688419ed54b stays retracted; perfc/repl-eve-route 598e3e85d6ef is unaffected and ready.)
+
+## Perf-C — 7:22 AM ET
+Lane: the cursor stack with the rerun gate — third pair 7f48f131a75a4710 linked at 7:20 (tip perfc/doseq-cursor d512dd15e3d; the tool reads definitions 18,872 · stale 0 · doubled 0).
+Gate: its smoke is running. Not READY until its proof is through.
+Moved: perfc/doseq-cursor d512dd15e3d (the analyzer record the build wrote). On the SECOND pair the 26 test files finished: 24 pass, 2 stop before any assertion — and each was re-derived on the shipped pair before I say whose it is:
+· tl_04a_transducible_classification stops the same way on the shipped pair fa6ad04c ("the macro eve.host/defcore is not loaded"): not this stack's; it is the wall perfc/repl-eve-route 598e3e85d6ef removes.
+· tatwd_u3_view PASSES on the shipped pair (41/0) and stops on my pair at `vs.interop/class-of`. Reduced to four lines — `(println (class [1]))` — and bisected: EVERY probe pair I have answers RUN-TRIP vs.interop/class-of (c9-long-loop's 44dd8d46, the vector pair, all three of this stack's, a fresh-path copy too), the shipped pair run from the same tree answers, and with the launcher's served streams off (VS_EVE_STREAM=0) my third pair answers `clojure.lang.PersistentVector` / `LazySeq` / true. So the compiler is right; the launcher's SERVED Java-prelude stream (made from the tree's records, keyed by HEAD:records) does not join a pair given by VALUESCRIPT_PATH. A fact for anyone testing a probe pair on a file that names a Java class; scripts/vs-wasm-leg is frozen, so I report it and run that one file with the stream off, saying so in the receipt.
+Evidence: scratch xf/proof.log section 4, xf/walled-on-shipped.log, xf/dbg2/{bisect,nostream}.log — banked on the tip with the proof.
+Next: smoke → the third pair's proof (the gate's rows on every source kind, three processes a side; one-process parity with the second pair's tables; all 26 files; four-thread direct runs) → scoreboard → READY.
+Blocked: nothing.
+QUESTION: none. (perfc/c9-long-loop c688419ed54b stays retracted.)
