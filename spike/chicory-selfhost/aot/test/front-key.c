@@ -1,6 +1,6 @@
 /*
- * aot/test/front-key.c: the test of THE FRONT'S CACHE KEY (vs.c front_key). A tree's front lives in
- * <cache>/front/<digest of its front sources>, so two trees whose front sources are equal share one front, and a tree
+ * aot/test/front-key.c: the test of THE FRONT IS THE TREE'S (vs.c sibling_adopt; front_key removed 2026-11-30). A tree's front lives in
+ * <cache>/front/<its realpath, / as %>; a tree whose front sources equal another's adopts that front, and a tree
  * whose sources differ never runs another tree's front. Its trees are three fake ones (a front.vs, the committed
  * manifest and a seed front.wasm), and its launcher is a stub vs-aot (/bin/echo), so `vs` prints the front it would
  * run and nothing compiles.
@@ -85,7 +85,13 @@ int main(int argc, char **argv) {
   tree("c", "(ns vs.main.front) ;; two\n");
   int ea = front_of("a", a, sizeof a), eb = front_of("b", b, sizeof b), ec = front_of("c", c, sizeof c);
   expect(ea == 0 && eb == 0 && ec == 0, "each tree adopts its seed (exit 0)");
-  expect(*a && !strcmp(a, b), "two trees with equal front sources share one front");
+  /* THE FRONT IS THE TREE'S (vs.c sibling_adopt): b, its front sources equal to a's, adopts a's front — no rebuild —
+   * into its own directory (front_key's one shared directory removed, coordinator 7:04 PM ET follow-up, 2026-11-30) */
+  char eb_log[PATH_MAX + 16], eb_text[4096] = {0};
+  snprintf(eb_log, sizeof eb_log, "%s/err-b", T);
+  { FILE *ef = fopen(eb_log, "r"); if (ef) { size_t k = fread(eb_text, 1, sizeof eb_text - 1, ef); eb_text[k] = 0; fclose(ef); } }
+  expect(*a && *b && strcmp(a, b) != 0 && strstr(eb_text, "/a's (its sources and this tree's are byte-identical)"),
+         "two trees with equal front sources: the second adopts the first's front (no rebuild)");
   expect(*c && strcmp(a, c) != 0, "a tree whose front sources differ has its own front");
   snprintf(p, sizeof p, "%s/a/src/vs/main/front.vs", T);
   put(p, "(ns vs.main.front) ;; one, edited\n");
