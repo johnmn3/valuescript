@@ -251,8 +251,8 @@ if(NOT EXISTS ${WORK}/build/build.ninja)
 endif()
 file(STRINGS ${WORK}/build/CMakeCache.txt cfg REGEX "^(LLVM_TARGETS_TO_BUILD|LLVM_ENABLE_PROJECTS|LLVM_TOOL_LLD_BUILD):")
 message(STATUS "configured: ${cfg}")
-if(NOT "${cfg}" MATCHES "LLVM_TARGETS_TO_BUILD:STRING=X86.AArch64.WebAssembly"
-   OR NOT "${cfg}" MATCHES "LLVM_ENABLE_PROJECTS:STRING=clang.lld"
+if(NOT "${cfg}" MATCHES "LLVM_TARGETS_TO_BUILD:STRING=X86.+AArch64.+WebAssembly"
+   OR NOT "${cfg}" MATCHES "LLVM_ENABLE_PROJECTS:STRING=clang.+lld"
    OR "${cfg}" MATCHES "LLVM_TOOL_LLD_BUILD:BOOL=(FALSE|OFF)")
   message(FATAL_ERROR "configure did not take the targets/projects: ${cfg}")
 endif()
