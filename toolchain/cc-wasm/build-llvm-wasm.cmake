@@ -1,7 +1,7 @@
 # toolchain/cc-wasm/build-llvm-wasm.cmake — builds clang+lld as ONE wasm32-wasip1 multicall module (llvm.wasm)
 # with the X86, AArch64 and WebAssembly backends. No bash, no python: run it with
 #
-#   cmake -DWORK=<scratch dir> [-DJOBS=8] [-DLTO=ON] -P toolchain/cc-wasm/build-llvm-wasm.cmake
+#   cmake -DWORK=<scratch dir> [-DJOBS=8] [-DLTO=ON] [-DHOST_CC=cc -DHOST_CXX=c++] -P toolchain/cc-wasm/build-llvm-wasm.cmake
 #
 # Recipe: YoWASP/clang build.sh @ codeberg.org/YoWASP/clang 36ccffbca647c590fe607a5221cfd8a9b0127aa4 (ISC), same
 # options, ONE change: LLVM_TARGETS_TO_BUILD = X86;AArch64;WebAssembly (upstream: WebAssembly).
@@ -96,7 +96,16 @@ set(CMAKE_EXE_LINKER_FLAGS \"${LF}\")
 
 # 4. native tblgens
 if(NOT EXISTS ${WORK}/tblgen/bin/clang-tblgen)
-  run(cmake -G Ninja -B ${WORK}/tblgen -S ${SRC}/llvm -DCMAKE_BUILD_TYPE=MinSizeRel -DLLVM_BUILD_RUNTIME=OFF
+  # one host compiler family for C and C++ (MEASURED 2026-11-30 20:29 ET: cc = gcc with c++ = clang++ took clang's
+  # warning flags into C compiles: "cc: error: unrecognized command-line option -Wcovered-switch-default")
+  if(NOT HOST_CC)
+    set(HOST_CC cc)
+  endif()
+  if(NOT HOST_CXX)
+    set(HOST_CXX c++)
+  endif()
+  run(cmake -G Ninja -B ${WORK}/tblgen -S ${SRC}/llvm -DCMAKE_C_COMPILER=${HOST_CC} -DCMAKE_CXX_COMPILER=${HOST_CXX}
+      -DCMAKE_BUILD_TYPE=MinSizeRel -DLLVM_BUILD_RUNTIME=OFF
       -DLLVM_BUILD_TOOLS=OFF -DLLVM_INCLUDE_UTILS=OFF -DLLVM_INCLUDE_RUNTIMES=OFF -DLLVM_INCLUDE_EXAMPLES=OFF
       -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_DOCS=OFF "-DLLVM_TARGETS_TO_BUILD=${TARGETS}"
       -DLLVM_ENABLE_PROJECTS=clang -DCLANG_BUILD_EXAMPLES=OFF -DCLANG_BUILD_TOOLS=OFF -DCLANG_INCLUDE_TESTS=OFF)
