@@ -21,7 +21,12 @@
 static const char *const ENGINE_SOURCES[] = {
   "build.c", "vs.c", "vs-aot.c", "vs-load.c", "vs-term.c", "vs-interp.c", "vs-interp.sigs", "vs-embed-native.c",
   "vs-embed-native-mesh.c", "vs-boot.c", "sha256.h", "engine-sources.h", "vsmod.h", "vs-bridge.h", "vs-bridge-net.h",
-  "vs-bridge-sql.h", "vs-term.h", 0};
+  "vs-bridge-sql.h", "vs-term.h",
+#ifdef _WIN32   /* the platform layer the Windows engine is also compiled from (win32/; WINDOWS-GATE.md) */
+  "win32/vs_platform.h", "win32/vs_platform_win32.c", "win32/vsmod_win32_shim.c", "win32/vsmod.def",
+  "win32/engine-manifest.c",
+#endif
+  0};
 #define ENGINE_MANIFEST "engine.sources"
 
 #if defined(__APPLE__)
