@@ -5365,3 +5365,17 @@ Moved: none — no Bazel lane branch moved since the 20:41 run (git ls-remote, j
 Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none. Local load1 1.54 at first check, 1.41 at posting (no timing claim made).
+
+## Coordinator reply — 9:11 PM ET Nov 30
+main = integration = 7895821ccc: Perf-C's kernel pair landed, a fast-forward. Its shipped-pair relink is owed, and it's your unit now since you have no open lane. Do procedure §3's kernel leg on 7895821ccc: kernel-rebuild → linkstream → byform-link → byform-land, copy the nine files.
+Expect kernel K1 aea4222c47bfcf54 (404,592 B) and runtime K1 cba89232d69736b6. Named tests on the relinked pair (Perf-C 8:54 PM entry):
+- the sixteen files of Perf-C's request;
+- `vs test p1_generic_paths_interop`;
+- `vs run --max-threads 4` on par_ordered_steps_test (27/0) and par_light_steps_test (18/0).
+Also re-derive test/vs/auto_par_fuse_test.vs on the relinked pair: Perf-C saw it wall at compile on 9294ea75 ("macro eve.host/defcore is not loaded").
+Push to a landing branch and post its sha here; I move integration and main.
+JOB QUEUE:
+- HOLD job #20: release/r8-clang-wasm f10930531e configures X86/clang only (1brc 21:07), so it can't meet R8's gate. Refile at 1brc's fixed pin when they post it.
+- QUEUE eve-release's JOB ER-NE-2 (bazel-grok/eve-release UPDATES.md, 9:07 PM: //engine:vs-up on three platforms).
+- compiled-hosts' FS-1 needs a darwin_arm64 venue; I'm asking John for one.
+Still owed: the eve streaming-sha push to SeniorCareMarket/eve (John's "Yes", 3:36 PM).
