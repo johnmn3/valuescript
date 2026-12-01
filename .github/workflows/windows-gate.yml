@@ -11,7 +11,7 @@ on:
 jobs:
   gate:
     runs-on: windows-latest
-    timeout-minutes: 150
+    timeout-minutes: 120
     steps:
       - name: core.autocrlf false (the toolchain id hashes sources byte for byte)
         shell: pwsh
@@ -60,23 +60,33 @@ jobs:
           $r = "windows-gate-actions.txt"
           "run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID  commit $env:GITHUB_SHA" | Tee-Object $r
           "gcc: $((Get-Command gcc).Source)  java: $((Get-Command java).Source)" | Tee-Object -Append $r
-          $t1 = Measure-Command { $o1 = & .\bin\vs.cmd -e "(+ 1 2 3)" 2>&1 | Out-String }; $c1 = $LASTEXITCODE
-          "first run (vs.cmd, fresh cache: the front and the program built): exit $c1 in $([int]$t1.TotalMilliseconds) ms" | Tee-Object -Append $r
-          "first output: [$($o1.Trim())]" | Tee-Object -Append $r
-          $t2 = Measure-Command { $o2 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c2 = $LASTEXITCODE
-          $t3 = Measure-Command { $o3 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c3 = $LASTEXITCODE
-          "second run (vs.exe): [$($o2.Trim())] exit $c2 in $([int]$t2.TotalMilliseconds) ms" | Tee-Object -Append $r
-          "third run (vs.exe): [$($o3.Trim())] exit $c3 in $([int]$t3.TotalMilliseconds) ms" | Tee-Object -Append $r
-          $pass = ($c1 -eq 0 -and $c2 -eq 0 -and $o1.Trim() -eq "6" -and $o2.Trim() -eq "6" -and $t2.TotalMilliseconds -le 50)
-          "GATE: $(if ($pass) { 'PASS' } else { 'FAIL' })" | Tee-Object -Append $r
-          # the stack-overflow trap (Linux: "vs-load: trap: call stack exhausted (or a native fault)", exit 134)
+          # the stack-overflow trap first (minutes, not the self-build's tens): Linux "vs-load: trap: call stack exhausted (or a native fault)", exit 134
           & "$out\wabt\bin\wat2wasm.exe" --enable-threads --enable-exceptions spike/chicory-selfhost/aot/test/traps.wat -o traps.wasm
           $tp = & "$out\vs-aot.exe" traps.wasm p 2>&1 | Out-String; $cp = $LASTEXITCODE
           "trap p: exit $cp (Linux 134): [$($tp.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
           foreach ($m in 'g','a','q','s') { $x = & "$out\vs-aot.exe" traps.wasm $m 2>&1 | Out-String; "trap ${m}: exit $LASTEXITCODE [$($x.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r }
+          # the first run under a watchdog: past 45 min, what is running (command lines) is recorded, then the tree killed
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          $p1 = Start-Process -FilePath "$PWD\bin\vs.cmd" -ArgumentList '-e','"(+ 1 2 3)"' -NoNewWindow -PassThru -RedirectStandardOutput o1.txt -RedirectStandardError e1.txt
+          $done = $p1.WaitForExit(45 * 60 * 1000); $sw.Stop(); $t1 = $sw.Elapsed
+          if (-not $done) {
+            "first run: STILL RUNNING after 45 min; the processes:" | Tee-Object -Append $r
+            Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(vs|vs-aot|vs-load|vs-embed-native|gcc|cc1|ld|as|java|javac|cmd)\.exe$' } | ForEach-Object { "  pid $($_.ProcessId) ppid $($_.ParentProcessId) cpu $([int]($_.KernelModeTime/1e7 + $_.UserModeTime/1e7)) s: $($_.CommandLine)" } | Tee-Object -Append $r
+            & taskkill /T /F /PID $p1.Id | Out-Null; $c1 = 124
+          } else { $c1 = $p1.ExitCode }
+          $s1 = "$(Get-Content o1.txt -Raw)"; $o1 = $s1 + "$(Get-Content e1.txt -Raw)"   # the gate reads stdout; stderr is the self-build's story
+          "first run (vs.cmd, fresh cache: the front and the program built): exit $c1 in $([int]$t1.TotalMilliseconds) ms" | Tee-Object -Append $r
+          "first stdout: [$($s1.Trim())]" | Tee-Object -Append $r
+          "first stderr+stdout: [$($o1.Trim())]" | Tee-Object -Append $r
+          $t2 = Measure-Command { $o2 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c2 = $LASTEXITCODE
+          $t3 = Measure-Command { $o3 = & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }; $c3 = $LASTEXITCODE
+          "second run (vs.exe): [$($o2.Trim())] exit $c2 in $([int]$t2.TotalMilliseconds) ms" | Tee-Object -Append $r
+          "third run (vs.exe): [$($o3.Trim())] exit $c3 in $([int]$t3.TotalMilliseconds) ms" | Tee-Object -Append $r
+          $pass = ($c1 -eq 0 -and $c2 -eq 0 -and $s1.Trim() -eq "6" -and $o2.Trim() -eq "6" -and $t2.TotalMilliseconds -le 50)
+          "GATE: $(if ($pass) { 'PASS' } else { 'FAIL' })" | Tee-Object -Append $r
           if (-not $pass) { exit 1 }
       - name: the build logs (on failure)
-        if: failure()
+        if: failure() || cancelled()
         shell: pwsh
         run: Get-ChildItem -Recurse -Include build.log,cc.log "$env:USERPROFILE\.cache\vs" -ErrorAction SilentlyContinue | ForEach-Object { "==== $($_.FullName)"; Get-Content $_.FullName -Tail 60 }
       - uses: actions/upload-artifact@v4
@@ -85,7 +95,7 @@ jobs:
           name: windows-gate-receipts
           path: windows-gate-actions.txt
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: failure() || cancelled()
         with:
           name: windows-gate-logs
           path: |

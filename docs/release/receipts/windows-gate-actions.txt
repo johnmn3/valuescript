@@ -11,4 +11,5 @@ PROGRESS LOG (one line a run: run, commit, the failing step, the fix pushed afte
 46559884207 f8735a8678  cancelled (superseded by 3cddf1ce2c)
 46560176075 3cddf1ce2c  front sources OK; front compile exit 4 "the native engine is absent: /D:/…/out/vs-aot" (fstatat had no .exe fallback) -> 3fc82ea8a3
 46561668692 3fc82ea8a3  front compile exit 1 "proc: a temporary file: Invalid argument" (TMPDIR handed to host in /C:/ form) -> 908686eeb7
-46563319876 908686eeb7  (started 21:46; still in "the gate" at 22:16 — past every earlier failure point)
+46563319876 908686eeb7  still in "the gate" at 22:28 (42 min, past every earlier failure point; no live log) -> watchdog: traps first, first run killed at 45 min with its process tree recorded, stdout-only check, logs on cancel
+46563319876+1 (next)  the watchdog run
