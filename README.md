@@ -12,3 +12,5 @@
   85,981,730 B. RECEIPT-x86_64.txt is its receipt. resource.tar.zst serves every module (same headers).
 - `llvm-aarch64.wasm.zst` — zstd -19 of the slim arm64-host module (AArch64;WebAssembly, same recipe), raw sha256
   3d268142eb913b937a0cd378106ff62991433ac70f8dc7051f1352ebf7377b7f, 87,087,847 B. RECEIPT-aarch64.txt is its receipt.
+- `llvm-x86_64.wasm.gz`, `llvm-aarch64.wasm.gz`, `resource.tar.gz` — gzip -9 -n of the same files, for a machine with no
+  zstd (a stock Mac): bin/vs's first run and the cc-wasm launcher fall back to them.
