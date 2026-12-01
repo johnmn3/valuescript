@@ -1,0 +1,153 @@
+vec-cursor proof — perf-C, 2026-12-01 (3:1x-4:07 AM ET) · the vector as the cursor's first source: (reduce + 0 v) over a kernel vector of longs
+machine: this session's box, 4 cores; load in each line · commands in the section headers (VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1; probe = VALUESCRIPT_PATH=<the pair linked from this branch's records>) · three processes a side
+NOTE 1: section 1's BASE lines (324-433 ms and its neighbours) are served from the compile cache — the shipped pair compiled the same three files in the c9-long-loop proof — so they are no compile time; the base figure is that proof's (c9-long-loop-proof-44dd8d46affddcf5.txt: stage-less 6.0-6.2 s, mapped 40.9-43.0 s). The probe lines are real compiles.
+NOTE 2: the job was stopped at its 30-minute limit inside section 4, after its first line; the five remaining runs were started again and follow the marker line.
+NOTE 3: auto_par_scan_test at four threads fails (split-as-cores? 0) on the shipped pair too (c9-long-loop proof, same line).
+
+tree f5fbe7ca8143 · probe pair a03316e9f0e62b8e · base (shipped) fa6ad04c38609363 · 4 cores · 03:32:21 AM ET load 0.84 1.03 0.91
+== 1. compile time, a fresh copy a run, base and probe interleaved (ms; module bytes)
+   sites_none base run 1: rc 0 · 324 ms · 1835699 B · load 0.84
+   sites_none probe run 1: rc 0 · 2386 ms · 1950348 B · load 1.09
+   sites_plain base run 1: rc 0 · 370 ms · 1993404 B · load 1.09
+   sites_plain probe run 1: rc 0 · 10366 ms · 2202380 B · load 1.08
+   sites_mapped base run 1: rc 0 · 374 ms · 2202991 B · load 1.08
+   sites_mapped probe run 1: rc 0 · 37483 ms · 2318183 B · load 1.20
+   sites_none base run 2: rc 0 · 433 ms · 1835699 B · load 1.20
+   sites_none probe run 2: rc 0 · 2535 ms · 1950348 B · load 1.19
+   sites_plain base run 2: rc 0 · 318 ms · 1993404 B · load 1.19
+   sites_plain probe run 2: rc 0 · 10963 ms · 2202380 B · load 1.23
+   sites_mapped base run 2: rc 0 · 1445 ms · 2202991 B · load 1.23
+   sites_mapped probe run 2: rc 0 · 37495 ms · 2318183 B · load 1.75
+   sites_none base run 3: rc 0 · 415 ms · 1835699 B · load 1.75
+   sites_none probe run 3: rc 0 · 2728 ms · 1950348 B · load 1.77
+   sites_plain base run 3: rc 0 · 581 ms · 1993404 B · load 1.77
+   sites_plain probe run 3: rc 0 · 11012 ms · 2202380 B · load 1.65
+   sites_mapped base run 3: rc 0 · 373 ms · 2202991 B · load 1.65
+   sites_mapped probe run 3: rc 0 · 36061 ms · 2318183 B · load 1.41
+== 2. rows (bench/perfc/vec_cursor_rows.vs: ns an element, median and min of 5 timed runs; allocations a call), three processes a side
+   -- base · --max-threads 1 · process 1 · load 1.41 1.27 1.02
+      procs 1
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 1351.27714 min 1256.69021 allocs/call 1651
+      ROW sum 65,536 med 1642.215934753418 min 1588.3340103149415 allocs/call 130730
+      ROW sum 1,048,576 med 1910.1743300755818 min 1885.5935939153035 allocs/call 3079844
+      ROW sum-inc 1,000 med 1263.81087 min 1211.46901 allocs/call 1644
+      ROW sum-inc 65,536 med 1673.2852615356446 min 1564.7128707885743 allocs/call 130720
+   -- probe · --max-threads 1 · process 1 · load 1.56 1.32 1.06
+      procs 1
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 22.39275 min 22.2776 allocs/call 5
+      ROW sum 65,536 med 21.80695495605469 min 21.089157104492188 allocs/call 7
+      ROW sum 1,048,576 med 35.17751248677572 min 33.65924517313639 allocs/call 37
+      ROW sum-inc 1,000 med 181.19886 min 173.71389 allocs/call 5
+      ROW sum-inc 65,536 med 212.4801773071289 min 198.41182861328124 allocs/call 8
+   -- base · --max-threads 1 · process 2 · load 1.81 1.39 1.09
+      procs 1
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 1643.60886 min 1418.47804 allocs/call 1651
+      ROW sum 65,536 med 1635.1310134887694 min 1552.71912689209 allocs/call 130730
+      ROW sum 1,048,576 med 1855.3454631169636 min 1810.9123379389446 allocs/call 3079844
+      ROW sum-inc 1,000 med 1289.15582 min 1273.41075 allocs/call 1644
+      ROW sum-inc 65,536 med 1714.0511901855468 min 1626.2292785644531 allocs/call 130720
+   -- probe · --max-threads 1 · process 2 · load 1.28 1.33 1.09
+      procs 1
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 22.31922 min 22.19931 allocs/call 5
+      ROW sum 65,536 med 22.553355407714843 min 21.191339111328126 allocs/call 7
+      ROW sum 1,048,576 med 33.51219526926676 min 30.840137163798016 allocs/call 37
+      ROW sum-inc 1,000 med 170.20425 min 168.46148 allocs/call 5
+      ROW sum-inc 65,536 med 200.30616455078126 min 194.6711196899414 allocs/call 8
+   -- base · --max-threads 1 · process 3 · load 1.22 1.31 1.09
+      procs 1
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 1355.26451 min 1293.11574 allocs/call 1651
+      ROW sum 65,536 med 1604.8853668212892 min 1502.188542175293 allocs/call 130730
+      ROW sum 1,048,576 med 1871.7439641952515 min 1820.760705312093 allocs/call 3079844
+      ROW sum-inc 1,000 med 1309.21224 min 1246.16611 allocs/call 1644
+      ROW sum-inc 65,536 med 1756.1633224487305 min 1554.8836578369142 allocs/call 130720
+   -- probe · --max-threads 1 · process 3 · load 1.50 1.35 1.12
+      procs 1
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 23.69965 min 23.1993 allocs/call 5
+      ROW sum 65,536 med 21.526255798339843 min 21.4307861328125 allocs/call 7
+      ROW sum 1,048,576 med 41.43415482838949 min 39.189940452575684 allocs/call 37
+      ROW sum-inc 1,000 med 169.58095 min 166.78974 allocs/call 5
+      ROW sum-inc 65,536 med 215.87459716796874 min 212.95836029052734 allocs/call 8
+   -- base · --max-threads 4 · process 1 · load 1.64 1.40 1.14
+      procs 4
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 1996.25748 min 1910.20035 allocs/call 1484
+      ROW sum 65,536 med 857.5130157470703 min 806.9761978149414 allocs/call 807
+      ROW sum 1,048,576 med 1707.8885860443115 min 1549.094558397929 allocs/call 2314
+      ROW sum-inc 1,000 med 1259.12983 min 1213.88625 allocs/call 1644
+      ROW sum-inc 65,536 med 2211.643878173828 min 2068.445817565918 allocs/call 133201
+   -- probe · --max-threads 4 · process 1 · load 2.56 1.71 1.28
+      procs 4
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 23.03926 min 22.66865 allocs/call 6
+      ROW sum 65,536 med 22.701995849609375 min 22.281033325195313 allocs/call 369
+      ROW sum 1,048,576 med 8.587435722351074 min 6.264564196268718 allocs/call 668
+      ROW sum-inc 1,000 med 173.79875 min 166.92597 allocs/call 5
+      ROW sum-inc 65,536 med 2133.8736236572267 min 2039.525454711914 allocs/call 133201
+   -- base · --max-threads 4 · process 2 · load 2.24 1.71 1.29
+      procs 4
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 1994.77697 min 1643.06201 allocs/call 1484
+      ROW sum 65,536 med 941.1898422241211 min 822.3768768310547 allocs/call 807
+      ROW sum 1,048,576 med 1780.631914774577 min 1533.3890835444133 allocs/call 2314
+      ROW sum-inc 1,000 med 1263.17895 min 1244.15769 allocs/call 1644
+      ROW sum-inc 65,536 med 2245.9001953125 min 2083.9672454833985 allocs/call 133201
+   -- probe · --max-threads 4 · process 2 · load 3.32 2.20 1.50
+      procs 4
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 22.75669 min 22.51461 allocs/call 6
+      ROW sum 65,536 med 20.801747131347657 min 18.05242919921875 allocs/call 369
+      ROW sum 1,048,576 med 7.522967020670573 min 7.075403213500977 allocs/call 668
+      ROW sum-inc 1,000 med 172.3404 min 169.38795 allocs/call 5
+      ROW sum-inc 65,536 med 2029.0767974853516 min 2002.9444717407227 allocs/call 133201
+   -- base · --max-threads 4 · process 3 · load 3.11 2.20 1.51
+      procs 4
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 2025.59867 min 1832.51531 allocs/call 1484
+      ROW sum 65,536 med 929.2912796020507 min 887.6206176757812 allocs/call 807
+      ROW sum 1,048,576 med 1529.0564069747925 min 1487.87255636851 allocs/call 2314
+      ROW sum-inc 1,000 med 1250.13882 min 1230.34552 allocs/call 1644
+      ROW sum-inc 65,536 med 2109.545170593262 min 1959.0814163208008 allocs/call 133201
+   -- probe · --max-threads 4 · process 3 · load 2.95 2.38 1.62
+      procs 4
+      CHECK 499500 2147450880 549755289600 500500
+      ROW sum 1,000 med 22.8692 min 20.34754 allocs/call 6
+      ROW sum 65,536 med 27.698078918457032 min 26.934602355957033 allocs/call 369
+      ROW sum 1,048,576 med 7.5119374593098955 min 6.341301600138347 allocs/call 668
+      ROW sum-inc 1,000 med 170.02455 min 168.69112 allocs/call 5
+      ROW sum-inc 65,536 med 2163.914338684082 min 2058.19695892334 allocs/call 133201
+== 3. tests as written on the probe pair, one file a run (03:45:23 AM ET)
+   vec_cursor (21 s) ::   PASS    vs/vec_cursor_test.vs  (74 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   c9_long_loop (25 s) ::   PASS    vs/c9_long_loop_test.vs  (69 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   long_loop (80 s) ::   PASS    vs/c9_long_loop_test.vs  (69 passed, 0 failed)   PASS    vs/long_loop_test.vs  (16 passed, 0 failed) VS-TEST: files=2 pass=2 fail=0 walled=0 
+   auto_par_scan (40 s) ::   PASS    vs/auto_par_scan_test.vs  (48 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   par_light_steps (33 s) ::   PASS    vs/par_light_steps_test.vs  (18 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   par_ordered_steps (43 s) ::   PASS    vs/par_ordered_steps_test.vs  (27 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   c9_fused_slice (65 s) ::   PASS    vs/c9_fused_slice_test.vs  (26 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   c9_slice_codes (93 s) ::   PASS    vs/c9_slice_codes_test.vs  (19 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fuse_profiles (110 s) ::   PASS    vs/fuse_profiles_test.vs  (63 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fold_fusion (194 s) ::   PASS    vs/fold_fusion_test.vs  (163 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fold_par (39 s) ::   PASS    vs/fold_par_test.vs  (78 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   tl_04b_fusion_equals_unfused (7 s) ::   PASS    vs/tl_04b_fusion_equals_unfused_test.vs  (22 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   zh_bare_source (25 s) ::   PASS    vs/zh_bare_source_test.vs  (19 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   mapcat_literal_inner (11 s) ::   PASS    vs/mapcat_literal_inner_test.vs  (21 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   mapcat_indexed_inner (8 s) ::   PASS    vs/mapcat_indexed_inner_test.vs  (14 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   p1_generic_paths_test (14 s) ::   PASS    vs/p1_generic_paths_test.vs  (66 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   p2_raw_array (18 s) ::   PASS    vs/p2_raw_array_test.vs  (29 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   destructured_view_alloc (12 s) ::   PASS    vs/destructured_view_alloc_test.vs  (10 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   tatwd_d3_bars (95 s) ::   PASS    vs/tatwd_d3_bars_test.vs  (76 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   sbv_static_binding_vecs (28 s) ::   PASS    vs/sbv_static_binding_vecs_test.vs  (69 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+== 4. four threads on the probe pair, the same files run directly (04:01:24 AM ET)
+   vs run --max-threads 4 test/vs/vec_cursor_test.vs :: 74 passed, 0 failed 
+   (the proof's job was stopped at its 30-minute limit after the line above; the five remaining runs follow, started 04:02:56 AM ET, tree f5fbe7ca8143)
+   vs run --max-threads 4 test/vs/c9_long_loop_test.vs :: 69 passed, 0 failed 
+   vs run --max-threads 4 test/vs/par_ordered_steps_test.vs :: 27 passed, 0 failed 
+   vs run --max-threads 4 test/vs/par_light_steps_test.vs :: 18 passed, 0 failed 
+   vs run --max-threads 4 test/vs/auto_par_scan_test.vs :: FAIL: (split-as-cores? 0) 47 passed, 1 failed 
+   vs run --max-threads 4 test/vs/long_loop_test.vs :: 16 passed, 0 failed 
+PROOF-DONE 04:06:15 AM ET
