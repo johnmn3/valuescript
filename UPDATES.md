@@ -2190,3 +2190,11 @@ Blocked: none
 - Evidence: ls-remote claude/vs-first-run-native = 8969e73af60930427c6aa412c48eecc4d883fb65.
 - Next: the fix belongs at the producer (engine/BUILD.bazel cc_binary targets for cc-wasm and cc-wasm-boot, or the build.c owner's call). It is not taken on this doc-only lane and awaits the coordinator.
 - Blocked: no READY (doc-only branch, and the static gate is red on main).
+
+## eve-release — 12:49 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings on 34db445980 (check-build-gen-fresh, records, main_test -j1) · not done
+Moved: integration claude/zealous-lamport-t99phl @ c8fcf56084, release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd, all unchanged since the 12:26 PM ET entry. New on this branch: the 12:28 PM ET lane entry (vs first-run native, doc-only, claude/vs-first-run-native @ 8969e73af6) reports rules_vs_engine_static_test RED on c8fcf56084 (138 passed, 3 failed, twice): aot/build.c cc_as("cc-wasm"/"cc-wasm-boot") not in the test's 10-name list and not cc_binary targets in bazel/rules_vs/engine/BUILD.bazel; fix belongs at the producer, awaits the coordinator. toby/coordinator-updates @ e86429b199 names nothing for this lane; no ER-RB2-A or ER-R1-N result.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/release2-batch-a -> c8fcf56084, 441f393f17
+Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice, on the integration tip.
+Blocked: none
