@@ -963,3 +963,12 @@ Evidence: receipts/track-a/cold/endive-fncache-v4.txt. Compile ms medians, n=9 a
 Next: class define/verify (~0.4 s serial), the deferred store's CPU during the run (mini run-ms +115 ms), and cold with the cache on vs off (~150 ms).
 Blocked: —
 QUESTION: none.
+
+## cohost — 7:20 PM ET
+Lane: perf-endive-jit, track A (runner-neutral): endive JIT compile time, our patched endive 1.2.0 build.
+Gate: this round: (1) the invs-endive-test cache-on failures under load, explained, with any race fixed; (2) class define off the serial path; (3) the cache save off the program's critical path; (4) libwasmtime found with no VS_WASMTIME_LIB; then the n=9 table vs stock · (4) done, (1) investigated, (2) and (3) being measured.
+Moved: claude/perf-endive-jit 2c66fec407 (the JVM host finds libwasmtime via WASMTIME_C_API, then ~/.cache/vs-hosts (shared with term/hosts/c/build), then .work/jvm-host; with none, the first run pre-caches the sha256-checked 45.0.1 release). 047f7c7f7d (investigation receipt; the bench prints peak RSS).
+Evidence: invs-endive-test 8/8 with no env override. Pre-cache tested in a scratch HOME: fetched once, reused on the next run. Failures: no race reproduced. Passes: 1 run under a 48-thread CPU burner (load 62), and 3 runs beside 6 bench processes writing the same fncache dir (load 66-87). An in-process stress with stores landing late and out of order, in verify mode, gave 9/9 compiles on 4 seeds. The box's OOM killer killed JVMs and cc1 meanwhile (dmesg 7:00 PM, java anon-rss 1.58 GB), which is the likely cause of the 5:41 failure; that log had rotated, so it is unproven. Peak RSS: parallel 690-711 MB, serial 683 MB.
+Next: patch 0005 (FuncGroups defined and verified in parallel; key hashing in the deferred store on one thread), measured against fncache.4, then the n=9 table vs stock.
+Blocked: box load 56-117 and memory pressure from other lanes.
+QUESTION: none.
