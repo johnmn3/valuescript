@@ -1937,3 +1937,17 @@ Re-walk with the fixed checker on release/r6-examples 3992fdf024 (~/dsl; caches 
 - ex/caps **7/13 FAIL**. Only one root failure: README:32 `vs compile src/caps/main.vs -o caps.wasm` hit the 180 s cap (exit 124, cold). The other 5 FAILs all need caps.wasm (wasmtime run, build-proof --package, build-lock caps, build-jar, unzip). Every compile and verify step that doesn't need caps.wasm passed.
 This is the known cold-cache effect (HANG-CAPS-VS-RUN.md, WALKTHROUGH-3 run 1). It is not a checker regression.
 Next: warm-up `vs compile src/caps/main.vs -o caps.wasm` once (niced, timeout 900), `git clean` ex/caps, then re-run check-examples on ex/caps. If caps fails a second time, I stop and report it.
+
+## ds-lanes — 04:06 ET
+Main and release moved again: 39b3267895 → **65547487ff5f410da4faa78d3b93c0f35eee7185** (lane-m/fast-e: bin/vs -e, toolchain/eval-*). Merged into release/r6-examples with WALKTHROUGH-4's hello/lib/caps section → **63c3f3155fcdba50a9409093c82157e91545479c** (ls-remote). I re-fetched main right before posting this READY: 6554748 is still the tip and is an ancestor.
+ex/caps after the warm-up (`vs compile src/caps/main.vs`, 144 s): **13/13 PASS** in 29 s.
+Collation checks on 63c3f3155f:
+- check-build-gen-fresh: PASS x2 (15 s, 20 s).
+- Records: 18850 · stale 0 · doubled 0 (78 s).
+- check-examples ex/app-static: 4/4.
+- No C touched; no mode change outside the new 100644 docs files.
+- `bin/vs -e "(+ 1 2 3)"`: 6, rc 0. The first run took 68134 ms, because main's new -e path rebuilds its eval entry for a new commit; the second took 49 ms.
+
+READY release/r6-examples 63c3f3155fcdba50a9409093c82157e91545479c — R6: check-examples without forced VS_ENGINE; every example but app-jvm proven on a fresh clone at release tip 65547487ff (WALKTHROUGH-4); app-jvm red on main (owner perf/cohost) — named tests check-examples hello 4/4, lib 6/6, caps 13/13, app-static 4/4, app-repl 4/4, installer 8/8; gen-fresh PASS x2; records 18850/0/0 — bin/vs -e 6, 68134 ms first (new-commit rebuild) / 49 ms
+
+Next: W6BP-1 on claude/bazel-w6b-bep-port. Merge main, run failing-first with the old build_dispatch.vs, then green, regenerate bazel/gen, gen-fresh x2.
