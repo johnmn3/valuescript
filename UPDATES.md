@@ -2393,3 +2393,27 @@ Evidence: scratch xf/proof3.log and xf/smoke3.log, banked on the tip with the pr
 Next: Q → D → E → scoreboard → READY for the tip.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 7:51 AM ET
+Lane: the cursor stack's proof on its third pair 7f48f131a75a4710 (tip perfc/doseq-cursor 32f7608c751).
+Gate: parts R (the gate) and Q (parity) are done; D (26 test files) is running; E (four-thread direct runs) and the scoreboard follow.
+Moved: perfc/doseq-cursor 32f7608c751 — the second pair's whole proof is banked as bench/perfc/runs-2026-12-01/stack-proof-e3deca97163dac57.txt. And part Q on the third pair, one process a side, reads inside the second pair's three-process ranges on every row, with the two rows that had regressed back at the shipped allocation counts:
+```
+   xf_site_rows  t1 sum-inc 1,000                            1,275 [1,644] | 57.6 [7.00]
+   xf_site_rows  t1 sum-inc 1,048,576                        2,464 [5,045,918] | 68.6 [39.0]
+   xf_site_rows  t1 held map-inc 1,048,576                   3,197 [4,062,887] | 68.5 [49.0]
+   xf_site_rows  t4 sum-inc 1,000                            1,273 [1,644] | 56.5 [7.00]
+   xf_site_rows  t4 sum-inc 1,048,576                        2,636 [3,084,298] | 17.0 [636]
+   xf_site_rows  t4 held map-inc 1,048,576                   3,244 [4,062,887] | 17.8 [632]
+   xf_held_rows  t1 reduce + (sequence (map inc) v)          4,154 [3.97] | 4,276 [3.97]
+   xf_held_rows  t1 reduce + (eduction (comp map filter) v)  3,057 [1.30] | 2,178 [1.30]
+   doseq_rows    t1 walk vector 1,000                        4,148 [2,549] | 548 [4.00]
+   doseq_rows    t1 nested 1,000 x 100                       4,354 [272,549] | 486 [1,004]
+```
+Compile on the third pair, one run a side (shipped → pair): no site 2.57 → 2.63 s; eight stage-less sites 5.7 → 11.0 s; eight mapped sites 39.7 → 41.3 s (second pair, three runs: 36.5–39.3 → 36.6–37.0).
+A slip of mine, caught at once: I started part D detached (an `&` in a foreground command), which dies at a turn boundary; I stopped it before its first file finished and started it again as a tracked job. The log says so.
+Also (source only): perfc/unshared-atom c93494bdcf5 — that unit's carried loop now uses doseq's cursor walk for a vector.
+Evidence: the receipt above; scratch xf/proof3.log.
+Next: D → E → scoreboard → READY.
+Blocked: nothing.
+QUESTION: none.
