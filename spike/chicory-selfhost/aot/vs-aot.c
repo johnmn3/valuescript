@@ -841,7 +841,23 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
 #else
   #define GUARD "-UVS_GUARD"
 #endif
-static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : VS_DEFAULT_CC; }
+/* THE COMPILER OF A NATIVE REBUILD (John 2026-12-01 4:33 AM ET: "whenever bin/vs rebuilds itself ... it must use the
+ * clang.wasm/lld.wasm toolchain by default, not the host cc, on every platform"): $CC when set; else the cc-wasm
+ * launcher built beside this executable (aot/build.c: <out>/cc-wasm, toolchain/cc-wasm/cc-wasm.c — clang and lld as
+ * wasm, the module fetched by digest on its first run); else the host's cc. The host's cc also: VS_HOST_CC=1 (the
+ * opt-out), and under the launcher itself (VS_CC_WASM_ACTIVE: this vs-aot is the launcher's host, building the
+ * driver's own native object — the launcher again there was the 2026-12-01 00:37 ET fork bomb). */
+static char CC_WASM_LAUNCHER[4300];
+static const char *cc_name(void) {
+  const char *cc = getenv("CC"), *o = getenv("VS_HOST_CC");
+  if (cc && *cc) return cc;
+  if (getenv("VS_CC_WASM_ACTIVE")) return VS_DEFAULT_CC;
+  if (o && *o && strcmp(o, "0")) return VS_DEFAULT_CC;
+#ifndef _WIN32
+  if (CC_WASM_LAUNCHER[0] && access(CC_WASM_LAUNCHER, X_OK) == 0) return CC_WASM_LAUNCHER;
+#endif
+  return VS_DEFAULT_CC;
+}
 #define COMP_FLAGS "-O2", "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
@@ -1211,6 +1227,7 @@ int main(int argc, char **argv) {
   char selfdir[4096], loader[4200], obj[4600], tid[65];
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
+  snprintf(CC_WASM_LAUNCHER, sizeof CC_WASM_LAUNCHER, "%s/cc-wasm", selfdir);
   { char *sl; snprintf(SELF_AOT, sizeof SELF_AOT, "%s", selfdir); if ((sl = strrchr(SELF_AOT, '/')) != 0) *sl = 0; else SELF_AOT[0] = 0; }
   /* THE INSTALLED APP (Release R5, docs/release/INSTALLERS.md). Provenance: John, 2026-11-30 12:48 PM ET — "That small
    * native launcher already exists. It's the 'universal C launcher' that has been built for this purpose." This

@@ -243,6 +243,12 @@ int main(int argc, char **argv) {
   { char *x[] = {"-rdynamic"}; cc("vs-load", x, 1); }
   snprintf(aotdef, sizeof aotdef, "-DVS_AOT_DIR=\"%s\"", AOT);
   { char *x[] = {aotdef, "-Wno-format-truncation"}; cc("vs-aot", x, 2); }
+#ifndef _WIN32
+  /* cc-wasm: the compiler of vs-aot's native rebuilds by default (vs-aot.c cc_name; John 2026-12-01 4:33 AM ET) —
+   * clang and lld as wasm, on the committed driver <tree>/toolchain/cc-wasm.wasm and this vs-aot, both found from its
+   * own path; the module fetched by digest on its first run (toolchain/cc-wasm/pin.h). VS_HOST_CC=1 opts out. */
+  { char *x[] = {"-DCC_WASM_SELF_RELATIVE", "-Wno-format-truncation"}; cc_as("cc-wasm", "../../../toolchain/cc-wasm/cc-wasm", x, 2); }
+#endif
   { char *x[] = {"-Wno-format-truncation"}; cc("vs-term", x, 1); }   /* the terminal host's command line (vs-term.h) */
   /* the `vs` command (vs.c). No path compiled in: it finds <aot> and the tree from its own path (vs.c self_locate), so
    * out/vs is the same bytes from any checkout and from vs-up (coordinator 2026-11-30 8:17 PM ET) */

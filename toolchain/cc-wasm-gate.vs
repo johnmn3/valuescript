@@ -89,7 +89,11 @@
         (product (str a "/out/" x) ms)))
     (let [t0 (System/currentTimeMillis)
           r (h/proc-run [(str a "/out/vs") "-e" "(+ 1 2 3)"]
-                        {:env {"CC" launcher "VS_ENGINE_CC" nil "VS_AOT_CACHE" (str w "/cache-wasm")
+                        ;; NO CC: vs-aot's default compiler is the cc-wasm launcher build.c put beside it (John
+                        ;; 4:33 AM ET), and with VS_CC_WASM unset and a fresh XDG_CACHE_HOME the launcher fetches the
+                        ;; module by digest (pin.h) on this first run
+                        {:env {"CC" nil "VS_HOST_CC" nil "VS_ENGINE_CC" nil "VS_AOT_CACHE" (str w "/cache-wasm")
+                               "VS_CC_WASM" nil "XDG_CACHE_HOME" (str w "/xdg")
                                "VS_CC_WASM_HOST_CACHE" (host-cache w) "VS_CC_WASM_NATIVE_CC" native-cc
                                "VS_CC_WASM_ACTIVE" nil}
                          :out :capture})
@@ -109,7 +113,17 @@
     (warm! w)
     (product (str o "/vs-load.exe") (cc! w "vs-load.exe" (concat c ["-o" (str o "/vs-load.exe") (str a "/vs-load.c")] l)))
     (product (str o "/vs-aot.exe") (cc! w "vs-aot.exe" (concat c [def-aot "-o" (str o "/vs-aot.exe") (str a "/vs-aot.c")] l)))
-    (product (str o "/vs.exe") (cc! w "vs.exe" (concat c [def-aot "-DVS_ROOT=\"C:/vs\"" "-o" (str o "/vs.exe") (str a "/vs.c")] l)))
+    ;; vs.exe as the windows-gate workflow builds it: the warm -e's mesh in-process (win32/vs_inproc_mesh.c, -lwinmm),
+    ;; the interpreter's adapters (<aot>/out/vs-interp-adapters.h — the linux step, or aot/build, writes it) and JNI's
+    ;; headers ($VS_CC_WASM_JDK, default /usr/lib/jvm/default-java; MEASURED 05:08 ET: without the mesh source,
+    ;; "undefined symbol: vs_inproc_mesh")
+    (let [jdk (env "VS_CC_WASM_JDK" "/usr/lib/jvm/default-java")]
+      (product (str o "/vs.exe")
+               (cc! w "vs.exe" (concat c [(str "-I" a "/out") (str "-I" jdk "/include") (str "-I" jdk "/include/linux")
+                                          def-aot "-DVSEN_AOT_DIR=\"C:/vs/spike/chicory-selfhost/aot\"" "-DVS_ROOT=\"C:/vs\""
+                                          "-Wno-unused-function" "-o" (str o "/vs.exe") (str a "/vs.c")
+                                          (str a "/win32/vs_inproc_mesh.c")]
+                                       l ["-lwinmm"]))))
     0))
 
 (defn run [[step t w]]
