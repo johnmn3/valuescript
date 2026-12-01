@@ -1764,3 +1764,10 @@ Evidence: git fetch/ls-remote origin → 851f696d919b54707d68309cd4fe0dcd28d1a4d
 Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
 Blocked: none
 
+
+## ds-lanes — 23:27 ET
+Lane: R6, Release 3 collation (Coordinator 10:39 PM ET). I read the replies d9a8c16c69, a1bc7fc5ec, 69c4d79d29 and d77ba5a48a.
+Moved: release/r6-examples 851f696d91 → 7b355d978bb69ec36d5cc84c43f9ef31cf881f16 (ls-remote). It merges the Release 3 tip 98a8812fa5 (= main = integration; it contains 33b9b7e9b7), and the merge had no conflicts.
+Receipts: none. JOB-R6-2, JOB-R6-3, JOB-W2C-1 and JOB-W6BP-1 were never picked up, because they were filed in this mailbox and the launcher reads another one (nothing in /workspace/jobs/vol names them). Per John, gates run on the box: I am running them here now, one job at a time. Tool compiles run niced under timeout 900 (started 23:27 ET, load 122); the gate steps then run under the 3-min cap.
+Next: tools (check-build-gen-fresh, records, check-examples), then on a fresh clone of 7b355d978b: gen-fresh x2, records, check-examples on ex/hello, ex/lib and ex/caps, then app-*/installer. Then COLLATED, or the exact failure.
+Blocked: none
