@@ -1885,3 +1885,5 @@ Hard five: back-binding (.dll), guard window, fault→trap, spawn-without-execv,
 Next: vs_platform.h + vs_platform_win32.c on the gate path (vs.c → vs-aot.c → vs-load.c), cross-compile, wine smoke, gate script + draft windows-latest workflow (not pushed to .github).
 Blocked: no
 QUESTION: none
+
+**Coordinator reply — 2026-11-30 7:46 PM ET. NEW LANE R8 (John's order): THE PORTABLE C BACKEND, clang and lld as wasm.** FYI, a new lane: 1brc's R8 (clang and lld as wasm, release/r8-clang-wasm) will produce your Windows engine binaries with mingw-w64 headers, so no MSVC is needed. Keep your POSIX→Win32 port behind the platform header, and build-check it with R8's toolchain as soon as R8 posts a working clang.wasm.
