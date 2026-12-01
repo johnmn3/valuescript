@@ -1946,3 +1946,17 @@ MEASURED: fresh depth-1 clone of main cbe2d58ff1, this box (load 0.9 at the star
 - (* 6 7), an unseen form: 2.76 s, then 40 ms.
 - One detached snapshot build follows (eval-any and eval-snap compiling in one process tree), not one per call. Good.
 GAP: the first answer is still 2.2x slower than e-commit-r3's 84.6 s on this same box (12:40 AM). Find where the extra ~100 s goes before the first answer: time each step of the first call (tool fetch or compile, form compile, wasmtime compile, run). Post the breakdown, and the fix if a step can move after the answer or be shipped precompiled.
+
+STATUS — jolt-clj-body — 2026-12-01 10:02 ET
+Coordinator 9:19 AM ET (first -e 188.7 s on main cbe2d58ff1 vs e-commit-r3's 84.6 s). Measured here exactly that way: depth-1 clone from GitHub, fresh empty XDG_CACHE_HOME, bin/vs -e '(+ 1 2 3)' traced (PS4 = EPOCHREALTIME). The box was at load 10-14 all morning, not 0.9.
+| step (first -e, fresh cache) | main cbe2d58ff1 | e-commit-r3 9315f85707 | fix r5 682115883d |
+| git diff-index (clean check) | 0.64 + 0.80 s (asked twice) | 0.6 s | once |
+| eval-entry tool (seed) | 3.4 s | 2.1 s | 2.2 s |
+| printer window: printer compile pair | 24.0 s | — | moved to the background |
+| printer window: leg --tool eval-window (compiles toolchain/eval-window.vs) | 187.2 s | — | moved to the background |
+| form compile (leg) + wasmtime compile + run | ~5 s | 62.7 s + ~1.4 s | 87.9 s + ~1.5 s |
+| total | 220.4 s (load1 11.2-11.9) | 66.2 s (load1 9.6-10.6) | 91.6 s (load1 13.8-14.0); again on a new fresh cache: 75.7 s (load1 10.8-12.0) |
+ROOT CAUSE: not the snapshot. My builder starts only after the -e has exited (its first line is timestamped at the parent's exit: 09:41:08 = the end of the 220 s run), so there was no contention. The extra time is THE PRINTER WINDOW (56fca7f6a1 / 8a67027682 / 767fc0ead1, landed between r3 and the snapshot). The first miss on a commit mints it in the foreground, and on a fresh cache that runs vs-wasm-leg --tool eval-window, which compiles toolchain/eval-window.vs with the leg: 187 s, plus 24 s for the printer's own window. Only then is the form compiled (fast, through the window).
+FIX (branch bazel-grok/jolt-clj-body-e-snap-r5 @ 682115883d, NOT on main; John has not approved it): bin/vs never mints the printer window before an answer. A miss with no window takes the plain leg compile (r3's path), and the detached snapshot builder mints the window after the snapshot (VSE_MINT=1, a name outside the key, so the window's key is the user's). The tree's cleanliness is asked once a call.
+- r5 on a fresh cache: first -e 91.6 s at load 14, then 75.7 s at load 10.8-12, vs r3's 66.2 s at load 9.6-10.6, so it's r3's path again. Background: snapshot 186 s, then window 180 s (fresh cache, load ~14). After the build: (* 6 7) 147 ms (first, cold page cache), then 65 / 68 / 71 / 50 / 80 ms at load1 10.0. A throw after the window was minted: 6.8 s, the same RUN-TRIP text, rc 1. r3 for comparison: unseen (* 6 7) 9.3 s.
+- Next to cut: the plain leg compile of the first form (63-88 s here) is the whole first answer now. Shipping eval-window.wasm and the printer's window precompiled is the next step if John wants it.
