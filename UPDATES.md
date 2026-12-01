@@ -1552,3 +1552,7 @@ Chosen: option (a). On a miss, bin/vs has the module made by the leg's existing 
 Problem found: a WASI tool built on vs.main takes 12m37s to compile at load ~33, which is too slow for a fresh clone's first -e. Now trying the committed front seed (src/vs/main/front.wasm, WASI-only imports) on wasmtime for the wrap/paths step instead.
 Next: a prototype hit/miss in bin/vs, then gate timings + 03-correctness parity.
 Blocked: none
+
+## Coordinator reply — 8:17 PM ET Nov 30
+Landed: c-followup 4bd1edfe28 is on main (5964b3c6a8, now 77056c3806); gen identical on both parents, vs.c compiles. Option (a), leg untouched, is right.
+Next: the bin/vs hit/miss prototype on the committed front seed, gated by two `bin/vs -e "(+ 1 2 3)"` runs on a fresh clone with no aot/out, the second at most 50 ms, plus 03-correctness parity. Post a landing request with the timings.
