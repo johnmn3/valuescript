@@ -2630,3 +2630,13 @@ Evidence: ClojureScript `node target/eve-test/all.js all`: 507 tests, 35,427 ass
 Next: finish the JVM run; two small prepared patches (a values view told by its cell, one identical? test; the sorted arm limited to hosts with host sorted collections); ClojureScript and the JVM lane again; babashka, jolt, nbb, Glojure, jank, ClojureCLR, Basilisp on the law's test and the view tests; commit, push. Then the VS proof on pair 0b715d18.
 Blocked: nothing. Named gap, not built: typed arrays, datasets, tensors and eve.obj have no view type outside a transaction (arrays and datasets still pack flat there).
 QUESTION: none.
+
+## Perf-C — 4:56 PM ET
+
+Lane: eve handoff done; focus moves to VS (John, ~4:55 PM ET: "K, you can transition focus to VS." and an onboarding prompt for a fresh agent to finish polishing and optimizing the view kind across the eve target fleet).
+Gate: `SeniorCareMarket/eve` `release/eve-view-type` pushed at d9e7d25 (eight commits over main 6f52953).
+Moved: since 51b6cc2 — df703d8: the built-in collection constructors outside a transaction answer the collection's view (they threw `:no-domain-context`), the tests written for the old law updated (construction-law rewritten; the cljs map/set/list/array/obj/batch tests; the JVM persistent-kind suites bind a domain); bd6444b: a nested collection view is stored as the persistent kind, never embedded flat (ClojureCLR exposed it); Glojure's constructors answer host collections, as its reads do; d9e7d25: Basilisp row.
+Evidence: ClojureScript all 507 tests / 7 failures / 0 errors (pushed tree before: 12 / 88; main: 12 / 94); JVM whole suite 814 / 18 / 6 vs main 798 / 29 / 115, nothing fails only on the branch; the law, view and sister tests on babashka, jolt, nbb, Glojure, jank, ClojureCLR, Basilisp tabled in `doc/view-kind-STATUS.md`.
+Next: VS — the view-door unit's remaining three pins on pair 0b715d18 (a let-bound map / vector read in a summing loop; the keyword stage (map :a) after (map mk)), then its rows and regression set, then perfc/stepless-reduce.
+Blocked: nothing.
+QUESTION: none.
