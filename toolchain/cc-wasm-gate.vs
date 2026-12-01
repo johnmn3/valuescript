@@ -6,7 +6,7 @@
               comes from clang.wasm too; PASS when it prints 6
      windows  <tree1> = a tree with the win32 port (release/r4-windows): vs-load.exe, vs-aot.exe, vs.exe for
               x86_64-w64-windows-gnu against mingw-w64 ($VS_CC_WASM_MINGW, $VS_CC_WASM_LIBGCC)
-     darwin   <tree1>: vs, vs-aot, vs-load for arm64-apple-macos11 against $VS_CC_WASM_DARWIN (darwin-sysroot.cmake)
+     (no darwin step: Mach-O builds run only on a Mac, against its own SDK — John 2026-12-01 3:11 AM ET)
    Each step first builds the driver's native object with a NATIVE CC ($VS_CC_WASM_NATIVE_CC, default cc) into the
    host cache ($VS_CC_WASM_HOST_CACHE, default <work>/cache-host), so nothing under it calls the launcher as the host's
    CC (the 2026-12-01 fork bomb); the linux step prints the -v include search list of one compile.
@@ -112,25 +112,12 @@
     (product (str o "/vs.exe") (cc! w "vs.exe" (concat c [def-aot "-DVS_ROOT=\"C:/vs\"" "-o" (str o "/vs.exe") (str a "/vs.c")] l)))
     0))
 
-(defn- darwin [t w]
-  (let [a (str t "/spike/chicory-selfhost/aot")
-        o (str w "/darwin")
-        c ["--target=arm64-apple-macos11" "-isysroot" (env "VS_CC_WASM_DARWIN" "darwin-sysroot") "-O2" (str "-I" a)
-           "-DVS_AOT_DIR=\"/usr/local/lib/vs/aot\"" "-DVS_ROOT=\"/usr/local/lib/vs\""]
-        l ["-lm" "-lpthread" "-ldl" "-lsqlite3"]]
-    (sh! "mkdir" ["mkdir" "-p" o] {})
-    (warm! w)
-    (doseq [x ["vs" "vs-aot" "vs-load"]]
-      (product (str o "/" x) (cc! w x (concat c ["-o" (str o "/" x) (str a "/" x ".c")] l (when (= x "vs-load") ["-rdynamic"])))))
-    0))
-
 (defn run [[step t w]]
   (try
     (case step
       "linux" (linux t w)
       "windows" (windows t w)
-      "darwin" (darwin t w)
-      (do (println "usage: cc-wasm-gate linux|windows|darwin <tree> <work>") 2))
+      (do (println "usage: cc-wasm-gate linux|windows <tree> <work> (Mach-O builds run only on a Mac)") 2))
     (catch Exception e (println (str "GATE " step ": FAIL " (ex-message e))) 1)))
 
 (System/exit (run (vec *command-line-args*)))
