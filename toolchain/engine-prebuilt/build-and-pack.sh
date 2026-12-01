@@ -113,5 +113,92 @@ PY
 }
 derive_core_lib
 
+# core+rx and core+rx+lib: the snapshot / some compiles use them (first -e snap built core+rx+lib).
+derive_core_variant() {
+  local label=$1
+  shift
+  local idx="${core%.wasm}.modules"
+  if [ ! -f "$idx" ]; then
+    echo "build-and-pack: no $idx; skip $label"
+    echo "GAP: $label not derived (no module index)" >> "$dest/GAPS-$host.txt"
+    return 0
+  fi
+  local cache="${XDG_CACHE_HOME:-$HOME/.cache}/vs/engine-prebuilt-build"
+  local tmp="$cache/core-var.$$.$label"
+  mkdir -p "$tmp"
+  cp -a "$kernel" "$tmp/valuescript.wasm"
+  [ -f "${kernel%.wasm}.names" ] && cp -a "${kernel%.wasm}.names" "$tmp/valuescript.names"
+  python3 - "$idx" "$tmp/drop.txt" "$@" <<'PY'
+import sys
+idx, drop, keep = sys.argv[1], sys.argv[2], set(sys.argv[3:])
+out = []
+for line in open(idx, encoding="utf-8", errors="replace"):
+    parts = line.rstrip("\n").split("\t")
+    if len(parts) >= 4 and parts[0] == "drop" and parts[1] not in keep:
+        out.append(f"{parts[2]}\t{parts[3]}\n")
+open(drop, "w").writelines(out)
+print(f"drop {len(out)} functions (kept {sorted(keep)}) from {idx}")
+PY
+  if [ ! -s "$tmp/drop.txt" ]; then
+    echo "build-and-pack: drop.txt empty for $label"
+    echo "GAP: $label drop list was empty" >> "$dest/GAPS-$host.txt"
+    rm -rf "$tmp"
+    return 0
+  fi
+  if "$VS_AOT" --dir "$tmp::/" "$tmp/valuescript.wasm" core drop drop.txt valuescript.wasm \
+        > "$tmp/core.log" 2>&1 && [ -f "$tmp/valuescript-core.wasm" ]; then
+    mkdir -p "$aot/prebuilt/eval-any"
+    cp -a "$tmp/valuescript-core.wasm" "$aot/prebuilt/eval-any/valuescript-core+$label.wasm"
+    [ -f "$tmp/valuescript-core.names" ] && cp -a "$tmp/valuescript-core.names" "$aot/prebuilt/eval-any/valuescript-core+$label.names"
+    install_obj "$tmp/valuescript-core.wasm" "core+$label"
+  else
+    echo "build-and-pack: core+$label derive failed (log $tmp/core.log)"
+    echo "GAP: core+$label derive failed" >> "$dest/GAPS-$host.txt"
+    tail -20 "$tmp/core.log" || true
+  fi
+  rm -rf "$tmp"
+}
+derive_core_variant rx rx
+derive_core_variant rx+lib rx lib
+
+# THE FIRST-CALL TOOLS: eval-any (the generic -e evaluator), eval-snap (the wizer), and attach-sourcemap
+# (every front compile). Compiled once here and packed with their AOT objects so a fresh clone's first -e
+# never invokes clang.wasm.
+compile_tool() { # compile_tool <src.vs> <out.wasm> <label>
+  local src=$1 outw=$2 label=$3
+  echo "build-and-pack: vs compile $label ($src)"
+  mkdir -p "$(dirname "$outw")"
+  if VS_E_SNAP=0 "$tree/bin/vs" compile "$src" -o "$outw"; then
+    [ -f "$outw" ] || { echo "build-and-pack: $label compile produced no wasm" >&2; return 1; }
+    install_obj "$outw" "$label"
+    if [ -f "${outw%.wasm}.threads.wasm" ]; then
+      install_obj "${outw%.wasm}.threads.wasm" "$label.threads"
+    fi
+    return 0
+  fi
+  echo "build-and-pack: $label compile failed"
+  echo "GAP: $label compile failed" >> "$dest/GAPS-$host.txt"
+  return 1
+}
+
+packc="${TMPDIR:-/tmp}/engine-prebuilt-compile-$$"
+mkdir -p "$packc" "$aot/prebuilt/eval-any" "$aot/prebuilt/tools"
+export XDG_CACHE_HOME="$packc"
+export VS_E_SNAP=0
+# attach-sourcemap first (vs-tool compiles it during this compile, keyed into vs-tools/)
+if compile_tool "$tree/toolchain/attach-sourcemap.vs" "$aot/prebuilt/tools/attach-sourcemap.wasm" attach-sourcemap; then
+  if ls "$packc/vs-tools"/attach-sourcemap-*.wasm >/dev/null 2>&1; then
+    cp -a "$packc/vs-tools"/attach-sourcemap-* "$aot/prebuilt/tools/" 2>/dev/null || true
+  fi
+fi
+compile_tool "$tree/toolchain/eval-any.vs" "$aot/prebuilt/eval-any/eval-any.wasm" eval-any || true
+compile_tool "$tree/toolchain/eval-snap.vs" "$aot/prebuilt/eval-any/eval-snap.wasm" eval-snap || true
+# seed-friendly copies of the keyed vs-tool outputs (fetch.sh copies these into $XDG_CACHE_HOME/vs-tools)
+if [ -d "$packc/vs-tools" ]; then
+  mkdir -p "$aot/prebuilt/tools"
+  find "$packc/vs-tools" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' \) -exec cp -a {} "$aot/prebuilt/tools/" \;
+fi
+unset XDG_CACHE_HOME
+
 bash "$tree/toolchain/engine-prebuilt/pack.sh" "$host" "$aot" "$dest"
 echo "build-and-pack: done $host -> $dest"

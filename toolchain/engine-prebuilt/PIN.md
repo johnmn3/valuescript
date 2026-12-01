@@ -8,11 +8,15 @@ Each tarball holds, for one `HOST` (`linux-x86_64`, `linux-aarch64`, `darwin-aar
 `windows-x86_64`):
 
 - `out/vs`, `out/vs-aot`, `out/vs-load` (and `out/vs-term`, `out/engine.sources`)
-- `prebuilt/<key>/<HOST>/module.so` for the front, the kernel (`valuescript.wasm`) and `core+lib`
+- `prebuilt/<key>/<HOST>/module.so` for the front, the kernel (`valuescript.wasm`), `core+lib`, `core+rx`,
+  `core+rx+lib`, `eval-any`, `eval-snap` and `attach-sourcemap` (and their `.threads` modules when the compile emits them)
+- `prebuilt/eval-any/eval-any.wasm` (and `.names`, and `eval-snap.wasm` when it compiled)
+- `prebuilt/tools/attach-sourcemap*.wasm` (and the keyed `vs-tools` copies `fetch.sh` seeds into `$XDG_CACHE_HOME/vs-tools`)
 
 `bin/vs` on a clone with no `out/vs` fetches the host's tarball, checks the compressed digest, decompresses, checks
-the raw tar digest, and unpacks into `spike/chicory-selfhost/aot/`. The first `-e` then runs the prebuilt engine
-with no compile. `vs-aot` finds the objects at `<aot>/prebuilt/<key>/<HOST>/module.so` (host-only; no cc recipe).
+the raw tar digest, and unpacks into `spike/chicory-selfhost/aot/`. The first `-e` runs the packed `eval-any` module
+(no compile of the form, no `attach-sourcemap`, no clang.wasm). `vs-aot` finds the objects at
+`<aot>/prebuilt/<key>/<HOST>/module.so` (host-only; no cc recipe).
 A host with no pin, a digest mismatch, `VS_PREBUILT=0`, or `VS_ENGINE=wasmtime` falls back to the clang.wasm first-run
 build (`vs_boot`).
 

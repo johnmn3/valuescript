@@ -7,8 +7,23 @@ tree="${1:?usage: fetch.sh <tree-root>}"
 pin="$tree/toolchain/engine-prebuilt/pin.h"
 aot="$tree/spike/chicory-selfhost/aot"
 out="$aot/out"
+# Seed <cache>/vs-tools from the packed tools (attach-sourcemap-<key>.wasm, …) so a later
+# front compile does not rebuild them. Harmless when the directory is absent.
+seed_tools() {
+  local src="$aot/prebuilt/tools"
+  [ -d "$src" ] || return 0
+  local dest="${XDG_CACHE_HOME:-$HOME/.cache}/vs-tools"
+  mkdir -p "$dest"
+  local f b
+  for f in "$src"/*; do
+    [ -f "$f" ] || continue
+    b=$(basename "$f")
+    if [ ! -e "$dest/$b" ]; then cp -a "$f" "$dest/$b"; fi
+  done
+}
+
 # Windows names vs.exe
-if [ -x "$out/vs" ] || [ -x "$out/vs.exe" ]; then exit 0; fi
+if [ -x "$out/vs" ] || [ -x "$out/vs.exe" ]; then seed_tools; exit 0; fi
 [ -f "$pin" ] || exit 1
 case "$(uname -s)-$(uname -m)" in
   Linux-x86_64|Linux-amd64) host=linux-x86_64 ;;
@@ -125,5 +140,6 @@ tar -C "$aot" -xf "$tarf" out prebuilt
 chmod +x "$out/vs" "$out/vs-aot" "$out/vs-load" 2>/dev/null || true
 chmod +x "$out/vs.exe" "$out/vs-aot.exe" "$out/vs-load.exe" 2>/dev/null || true
 [ -x "$out/vs" ] || [ -x "$out/vs.exe" ] || exit 1
+seed_tools
 echo "vs: using the pinned $host prebuilt engine" >&2
 exit 0
