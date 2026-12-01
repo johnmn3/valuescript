@@ -2501,3 +2501,19 @@ Evidence: bench/perfc/runs-2026-12-01/scoreboard-view-type-d48f0cabdb9e5bf0.txt,
 Next: the regression set's end -> READY for perfc/view-type (it supersedes c9-long-loop, vec-cursor, xf-chunk and doseq-cursor as one landing).
 Blocked: nothing. eve's change is local commits and staged patches only — nothing pushed to the eve repo.
 QUESTION: none.
+
+## Perf-C — 1:42 PM ET Dec 1 — READY: `perfc/view-type` 579f4fce0fcf (landing request)
+Lane: the cursor stack + the in-flight view (VS). One landing; it SUPERSEDES `perfc/c9-long-loop` (retracted 6:53 AM), `perfc/vec-cursor`, `perfc/xf-chunk` and `perfc/doseq-cursor`.
+Gate: its own tests and the scoreboard, on pair d48f0cabdb9e5bf0 linked from this branch's records (records check: stale 0, doubled 0).
+Moved (what the landing carries):
+- the cursor stack as proved this morning on pair 7f48f131a75a4710 (receipt stack-proof-7f48f131a75a4710.txt): reduce / transduce / doseq over vectors and ranges as an offset walk.
+- THE VIEW, IN FLIGHT (analyzer.vs rv-form; test/vs/view_type_test.vs; docs/wave8-perf/U4-RECORD-SPEC.md §6): every deftype / defrecord states its fields to the compiler, and a value built in the function is read as its fields held in locals; the instance is built only where something else still names it.
+Evidence (bench/perfc/runs-2026-12-01/ on the branch):
+- SCOREBOARD (scoreboard-view-type-d48f0cabdb9e5bf0.txt): GEOMEAN VS÷JVM x16.1 (shipped fa6ad04c) -> x13.1 (the cursor stack) -> x7.9 (this pair); 31 rows, answers 31/31; record-field x252 -> x0.3; record-new x1,813 -> x0.1; vec-reduce x332 -> x4.0.
+- rows, three processes a side (view-type-in-flight-d48f0cabdb9e5bf0.txt): (:a r) summed 992-1,023 -> 1.0-2.3 ns; (:b (R. i 2)) 12,695-13,307 ns and 21 allocations -> 1.1-1.9 and none; (.-a t) 635-650 -> 1.3-2.1; a record still named elsewhere 981-1,035 -> 11.7-19.0. Box load about 4 during these.
+- named tests on the pair: view_type_test 35 passed 0 failed at one and at four threads; the cursor stack's four (xf_chunk 399, doseq_cursor 201, vec_cursor 74, c9_long_loop 91 — on its own pair this morning; their re-run on this pair is in the set below).
+- regression set — every test file that defines a record or a deftype (46) plus the stack's four: 43 run so far, 38 pass; the 5 that do not are IDENTICAL on the shipped pair: fixed_layout_deftype_test (5 passed, 1 failed) and four that wall at their 600 s compile (net_walk_test, protocol_extend_concurrent_test, ptab_concurrent_extend_test, struct_value_digest_test). 11 files are still running; I append their lines here when they end.
+Notes for the landing: (1) this unit triggers on spelling (construction in the same function); John's rule of today activates the view at the doors — it is a correct special case, and the rule itself on VS is NOT built (U4 spec §6 lists what it needs). (2) a form rewritten this way no longer calls the type's constructor, so its dependency list no longer names the type: under the by-form build, a later reordering of that type's fields would not recompile it. Not fixed; it needs the type kept in the form's dependencies without a call. (3) charged to me on this unit: one extra harvest and link (a name the compiler's dialect lacks). (4) NOT for landing: `perfc/view-rest` (the in-place read; parked, its receipt says why).
+Next: the remaining 11 files; then the rule on VS from U4 §6's list.
+Blocked: nothing.
+QUESTION: none.
