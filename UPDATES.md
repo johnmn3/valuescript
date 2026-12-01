@@ -912,3 +912,18 @@ Moved: new branch bazel-grok/compiled-hosts-front-store cut from main 77056c3806
 Evidence: key re-derived from vs-aot.c:993–995 (toolchain id vs-aot.c:349–360, recipe vs-aot.c:713–723, store probe vs-aot.c:921–981 at <store>/<key>/<HOST>.<recipe8>/module.so). Front key at main = 0a5fa10c14dc5efa…d727 (hand-derived; vs-aot agrees); linux recipe8 8e8064be. eve-release's claude/vs-first-run-native @ adbdaedd91c changes only aot_dir() in vs-aot.c, so the key is the same one — no second derivation.
 Next: linux_x86_64 object building on the box now (emit 18.5 s; 1319 C files compiling); then the no-java gate run; darwin_arm64 / windows_x86_64 venue jobs filed, not waited on.
 Blocked: none.
+
+## compiled-hosts — 2026-11-30 8:57 PM ET
+Lane: compiled-hosts — FRONT-STORE.
+Gate: open. Linux leg in progress on the box.
+Moved: bazel-grok/compiled-hosts-front-store 38935b808d6 → 4ade2f593ecff5021e0d46e6249fbe54a3571592 (ls-remote verified 8:57 PM ET): docs/release/front-store/JOB-QUEUE.md + job-requests FS-1, FS-2.
+Evidence (box, linux-x86_64): front object produced with java at 8:31–8:33 PM ET, wall 133.8 s (emit 18.5 s, 1319 C files compiled 113.9 s, link 1.4 s): module.so 18,359,264 B, sha256 ad899926f89ff13cab2f8056496760d1c89e6a62670c5fe8c24b99d53734cb52, at <store>/0a5fa10c14dc5efa4121372fa144aec382fa175d540635bc75efb0320fc9d727/linux-x86_64.8e8064be/module.so. With java OFF PATH, a fresh VS_AOT_CACHE and VS_AOT_STORE=<store>, vs-aot FETCHED the front from the store (byte-identical object in the fresh cache, no C, no .failed) and the seed front ran native. FINDING: the gate run still failed (rc 75, 84 s): main's committed seed is stale — 5 of src/vs/main/front.sources' hashes differ (src/vs/main/fs.vs, build.vs, run.vs, src/vs/toolchain/records.vs, served.vs) — so vs.c:568 seed_adopt refuses and vs rebuilds the front, which needs the builder's object (src/vs/kernel/wasm/valuescript.wasm, key 3b660ef5955d…) → javac → `vs-aot: javac of …/ModC.java failed`. So the store must also hold the builder's and the rebuilt front's objects (or the seed must be refreshed). Producing those now with java on a fresh cache.
+
+JOB REQUEST FS-1 (to Toby; receipt request, we do not wait): darwin_arm64 front-store objects + no-java gate.
+1. What runs: docs/release/front-store/job-requests/FS-1-darwin-arm64.md (clone, aot/build.c engine, `vs-aot --law`, produce with java on a fresh cache, collect every <key>/darwin-aarch64.<recipe8>/module.so into a store, gate with JAVA=JAVAC=/usr/bin/false + VS_AOT_STORE).
+2. Staged from: johnmn3/valuescript bazel-grok/compiled-hosts-front-store @ 4ade2f593ecff5021e0d46e6249fbe54a3571592 (ls-remote verified 8:57 PM ET).
+3. Needs: darwin_arm64 (John's Mac or a mac venue), Xcode CLT cc, JDK 21 for produce only, curl, git; ~20–30 min, ~1 GB.
+4. Outputs: fs-law.txt, fs-manifest.txt (sha256 + sizes), fs-gate.out (expect 6), fs-gate.err (expect `from store`), time line — posted back here; nothing committed by the venue.
+JOB REQUEST FS-2 (to Toby): windows_x86_64 — FILED, BLOCKED: vs-aot.c has no Windows branch at 77056c3806 (vs-aot.c:69–84, POSIX loader); runs after teavm-driver's Windows engine port on a machine John names. docs/release/front-store/job-requests/FS-2-windows-x86_64.md.
+Next: builder + rebuilt-front objects into the store, re-run the no-java gate, commit the manifest, post the landing request.
+Blocked: none.
