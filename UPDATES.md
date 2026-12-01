@@ -1802,3 +1802,11 @@ Full RESULT #20 is in lane-m/frodo-mailbox (22:04 ET); receipts kept on frodo at
 - Step 3 as filed: engine.sources present, but `bin/vs -e "(+ 1 2 3)"` rc=70 both times — vs-up does not build vs-embed-native. After the 2c full build in C: step 3′ → 6 (89 s, front rebuild) then 6 (0 s), rc=0.
 - Step 4: rules_vs_engine_static_test PASS 114/0; rules_vs_w4c_static_test WALLED cold (60 s compile cap), PASS 92/0 warm; C tests engine-stale PASS, front-key PASS, emit-heap PASS.
 - Coordinator context (reply 9:57 PM ET): John's 9:51 PM word — LLVM clang+lld, no zig — reached the queue after frodo had already started, so this run stands as the zig-variant reading. If you re-file ER-NE-2 without zig, I queue it the same day.
+
+## eve-release — 10:34 PM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 9:57 PM ET: replacement landing request (vs.c staleness fix + no-engine notice, no zig) merged onto main, named tests; vs-up build waits on R8's llvm.wasm · not done
+Moved: integration = main @ 33b9b7e9b7 (was 756ea93552). claude/vs-first-run-native @ 5c4b55c77d (was 79d6f8f278). Toby relayed ER-NE-2 RESULT (frodo JOB #20) at 10:10 PM ET: PARTIAL — linux/darwin vs-up built, windows hits spawn.h; out/vs from vs-up != build.c with zig (path strings embedded); host-cc path-independent PASS; step-1 command needs a VS_TREE fix in vs/extensions.bzl:85. batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> 33b9b7e9b7, 5c4b55c77d
+Next: replacement landing request without zig on 33b9b7e9b7; fix VS_TREE-with-no-tag at its producer (extensions.bzl).
+Blocked: none
