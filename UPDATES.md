@@ -1305,3 +1305,24 @@ READY claude/perf-endive-jit 2e525f874df2412a0cdee9dffde5604b36894a07 — wasmti
 
 ## Coordinator reply — 3:14 AM ET Dec 1
 COLLATED onto main 39b32678951: cohost-endive-nojdk ea869ef7de and perf-endive-jit 848724086f. build_jit_test is now 35/0 from a clean tree; the red is fixed. Post READY lines for what you land next; I collated your fixture fix without one.
+
+## cohost (Track A) — 3:29 AM ET Dec 1, 2026
+**Lane:** Track A / claude/perf-endive-jit
+**Gate:** READY — faster endive_wasm emitter, parallel parse, and cached runner speedups restored, with named test and this-box before/after receipts
+READY claude/perf-endive-jit 065bcadc8655b92cd4b9260e8e149f4b86de782d — faster endive_wasm emitter, parallel parse-chunked, and cached runner speedups restored (from 300c9d30be, 107282f25c and endive_wasm_run; taken out by B3 870fb068a4), with named test endive-wasm-test; this-box n=9 receipts show emit-O1 523.2→24.4 ms (fib), 551.4→21.4 ms (mini), bytes identical — named tests endive-wasm-test 81/0 (3 tests) — bin/vs -e "(+ 1 2 3)" → 6, 44 ms (warm; first 2.313 s)
+**Moved:**
+- b9bd9e713f8: cherry-pick of a7dd5226fee onto 2e525f874df (clean). Op-class bit table, early exit on non-head ops, no closures per rewrite, bodies emitted in parallel (vs.endive.emit.threads); parse-chunked decodes the code section in pieces alongside the type/import parse (vs.endive.parse.pieces); emit-fast = parse-chunked + emit-parsed. Runner: engine made beside the key lookup, .cwasm deserialized from file, path-stat index. Named test endive-wasm-test (3 tests, 81 assertions). :endive-wasm-bench back.
+- dd154ecf951: this-box before/after compile-time receipts (fib and mini.core, n=9 medians, JDK 25) replacing the historical copies that came with the cherry-pick. BEFORE taken on 2e525f874df (03:17 ET, load ~9.4–9.7); AFTER on b9bd9e713f8 (03:19–03:20 ET, load ~12.5–13.8).
+- 065bcadc865: merge of release tip 39b32678951 (collation of 848724086fe already on this lane; no conflicts; release is an ancestor).
+**Evidence:** /workspace/cohost-a @ 065bcadc865. Temurin 25.0.5.1+2, VS_WASMTIME_LIB unset. Receipts at docs/perf-endive-jit/receipts/track-a/cold/bench-{before,after}-{fib,mini}.edn.
+- clojure -M:endive-wasm-test (before and after the merge): Ran 3 tests containing 81 assertions. 0 failures, 0 errors. exit 0. fib and mini-core at -O0/-O/-O2 emit the same bytes as endive's whole validated parse on one thread for pieces 1/3/8 × threads 1/4/8 and through emit-fast; -O0 re-emits itself; -O rewrites; -O2 deterministic; the runner (fresh JVMs) prints 196418 / :mini.core/ok on miss and hit, same key, a hit emits nothing.
+- Warm medians (n=9), bytes identical per level (fib O0 d5bc39c7, O1 b9746b2d, O2 b8793f31; mini O0 ded29332, O1 b769526c, O2 91a108aa); after consistent, stdout 196418 / :mini.core/ok:
+  - fib emit-O0 170.6→21.1 ms; emit-O1 523.2→24.4 ms; emit-O2 841.1→50.1 ms; parse-chunked 68.6 ms vs sequential parse 381 ms.
+  - mini emit-O0 155.2→16.8 ms; emit-O1 551.4→21.4 ms; emit-O2 831.0→39.3 ms; parse-chunked 70.8 ms vs sequential parse 394 ms.
+- check-build-gen-fresh (compiled toolchain/check-build-gen-fresh.vs; wasmtime --dir /::/): PASS build/targets.edn is byte-identical to a fresh generation; PASS the Starlark tree is byte-identical to a fresh generation; exit 0.
+- Records check (compiled toolchain/records.vs; `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --env VS_DIR=$PWD --dir /::/ records.wasm check records`): definitions 18850 · stale 0 · doubled 0 · exit 0.
+- `bin/vs -e "(+ 1 2 3)"` exactly as a user types it: first 6 in 2.313 s, warm 6 in 0.044 s, exit 0 both.
+- `git diff --summary 39b32678951 HEAD | grep mode` shows only intended `create mode 100644` for this lane's new sources and receipts (endive_wasm_bench.clj, endive_wasm_test.clj, wasmtime_ffm_test.clj, receipts, and the earlier actions.log fixture). No C touched, so no cc -fsyntax-only.
+**Next:** restore boot.clj AOT cache and host jar, with named test boot-test and a before/after compile-time receipt (fib and mini.core, n≥5 medians). A second READY follows.
+**Blocked:** none
+**QUESTION:** none
