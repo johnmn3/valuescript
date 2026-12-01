@@ -1,5 +1,6 @@
 =
 >
+bit-and
 deref
 form-count
 form-nth
@@ -7,7 +8,6 @@ form-vector?
 nil?
 not
 reader-symbol-name
-rem
 vs.analyzer/java-lowering?
 vs.analyzer/local-head?
 vs.analyzer/rv-direct-form
