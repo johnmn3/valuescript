@@ -131,3 +131,22 @@
     (is (str/includes? module "use_repo(engine, \"endive_wasm_jar\", \"wasmtime_c_api_darwin_arm64\", \"wasmtime_c_api_linux_x86_64\", \"wasmtime_c_api_windows_x86_64\")"))
     (doseq [n ["endive_wasm_jar" "wasmtime_c_api_linux_x86_64" "wasmtime_c_api_darwin_arm64" "wasmtime_c_api_windows_x86_64"]]
       (testing n (is (not (str/includes? module (str "name = \"" n "\""))))))))
+
+(deftest vs-up-is-build-c-with-one-define
+  (testing "//engine:vs-up compiles aot/build.c itself with -DVS_UP, so its recipe is build.c's"
+    (is (str/includes? build-code "name = \"vs-up\",\n    srcs = [AOT + \"build.c\"],\n    copts = COPTS + [\"-DVS_UP\"],")))
+  (let [b (slurp (str AOT "build.c"))]
+    (testing "build.c compiles no checkout path into vs, so out/vs is the same bytes from any checkout and from vs-up"
+      (is (str/includes? b "  cc(\"vs\", 0, 0);"))
+      (is (not (str/includes? b "-DVS_ROOT"))))
+    (testing "vs-up's zig pins are hermetic_cc_toolchain 4.3.0's (zig 0.15.2), one per host"
+      (doseq [h ["02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239"
+                 "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b"
+                 "3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c"]]
+        (is (str/includes? b h))))
+    (testing "vs-up writes the engine's source manifest, as build.c does"
+      (is (str/includes? b "#ifdef VS_UP\n  /* vs-up builds what bin/vs runs and stops")))))
+
+(deftest vs-checks-its-own-engine
+  (testing "vs.c checks the sources of the engine it is part of (its own path), not $VS_AOT_DIR's launcher"
+    (is (str/includes? (slurp (str AOT "vs.c")) "if (engine_stale(self_aot, outd, why, sizeof why))"))))

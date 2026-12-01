@@ -239,3 +239,16 @@ cc_test(
     copts = COPTS,
     deps = [":aot_headers"],
 )
+
+# vs-up: aot/build.c compiled with -DVS_UP — the bootstrap, one per platform (--platforms=//engine/platforms:<p>), built
+# by zig cc. `vs-up [<tree>]` fetches the pinned zig for its host by digest (or takes VS_ENGINE_CC, THE TOOLCHAIN SEAM)
+# and builds <tree>'s aot/out: vs-load, vs-aot, vs-term, vs and engine.sources — build.c's own recipe, so out/vs is the
+# same bytes from vs-up and from aot/build.c with the same compiler. How vs-up reaches a machine is John's choice
+# (8:09 PM ET: option (3), R8's clang.wasm/lld.wasm); this target is the option-independent slice.
+cc_binary(
+    name = "vs-up",
+    srcs = [AOT + "build.c"],
+    copts = COPTS + ["-DVS_UP"],
+    linkopts = LINKOPTS,
+    deps = [":aot_headers"],
+)

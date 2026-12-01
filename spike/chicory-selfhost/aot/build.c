@@ -136,37 +136,113 @@ static long size_of(const char *name) {
   return stat(p, &st) == 0 ? (long) st.st_size : -1;
 }
 
+#ifdef VS_UP
+/* ---- vs-up: aot/build.c compiled with -DVS_UP (bazel/rules_vs //engine:vs-up, one per platform, zig cc by digest).
+ *   vs-up [<tree>]     builds <tree>/spike/chicory-selfhost/aot/out (default: the out/ it sits in) — vs-load, vs-aot,
+ *                      vs-term, vs and engine.sources — with THE TOOLCHAIN SEAM: $VS_ENGINE_CC when set, else the pinned
+ *                      zig (hermetic_cc_toolchain 4.3.0's: 0.15.2, sha256 per host below), fetched once by digest into
+ *                      $XDG_CACHE_HOME/vs/toolchains (else ~/.cache/vs/toolchains) with curl and tar, as `<zig> cc`.
+ * The same recipe as aot/build.c, so with the same compiler out/vs is the same bytes either way. The JDK-built tools
+ * stay aot/build.c's. */
+#if defined(__APPLE__) && defined(__aarch64__)
+  #define ZIG_HOST "aarch64-macos"
+  #define ZIG_SHA "3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b"
+  #define ZIG_EXT "tar.xz"
+#elif defined(_WIN32) && defined(__x86_64__)
+  #define ZIG_HOST "x86_64-windows"
+  #define ZIG_SHA "3a0ed1e8799a2f8ce2a6e6290a9ff22e6906f8227865911fb7ddedc3cc14cb0c"
+  #define ZIG_EXT "zip"
+#elif defined(__linux__) && defined(__x86_64__)
+  #define ZIG_HOST "x86_64-linux"
+  #define ZIG_SHA "02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239"
+  #define ZIG_EXT "tar.xz"
+#else
+  #define ZIG_HOST ""
+  #define ZIG_SHA ""
+  #define ZIG_EXT ""
+#endif
+#define ZIG_VERSION "0.15.2"
+
+static int fetch_zig(char *zig, size_t n) {
+  char cache[PATH_MAX], dir[PATH_MAX + 64], arc[PATH_MAX + 80], log[PATH_MAX + 80], hex[65];
+  const char *x = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (!*ZIG_HOST) { fprintf(stderr, "vs-up: no pinned zig for this host; set VS_ENGINE_CC to a C compiler\n"); return 0; }
+  if (x && *x) snprintf(cache, sizeof cache, "%s/vs/toolchains", x);
+  else if (h && *h) snprintf(cache, sizeof cache, "%s/.cache/vs/toolchains", h);
+  else { fprintf(stderr, "vs-up: no XDG_CACHE_HOME or HOME for the toolchain cache\n"); return 0; }
+  snprintf(dir, sizeof dir, "%s/zig-" ZIG_HOST "-" ZIG_VERSION "-%.16s", cache, ZIG_SHA);
+  snprintf(zig, n, "%s/zig", dir);
+  if (access(zig, X_OK) == 0) return 1;
+  { char p[PATH_MAX + 64]; snprintf(p, sizeof p, "%s", cache); for (char *c = p + 1; *c; c++) if (*c == '/') { *c = 0; mkdir(p, 0755); *c = '/'; } mkdir(p, 0755); }
+  mkdir(dir, 0755);
+  snprintf(arc, sizeof arc, "%s.part." ZIG_EXT, dir);
+  snprintf(log, sizeof log, "%s.log", dir);
+  fprintf(stderr, "vs-up: fetching zig " ZIG_VERSION " for " ZIG_HOST " (sha256 %.16s…) into %s\n", ZIG_SHA, dir);
+  { char *a[] = {"curl", "-fsSL", "-o", arc, "https://ziglang.org/download/" ZIG_VERSION "/zig-" ZIG_HOST "-" ZIG_VERSION "." ZIG_EXT, 0};
+    if (!run(a, log, 0, 0)) fail("fetching zig (curl)", log); }
+  if (!sha_file(arc, hex) || strcmp(hex, ZIG_SHA)) {
+    fprintf(stderr, "vs-up: zig's archive %s has sha256 %s, not the pinned %s\n", arc, hex, ZIG_SHA);
+    unlink(arc);
+    return 0;
+  }
+  { char *a[] = {"tar", "-xf", arc, "-C", dir, "--strip-components=1", 0};
+    if (!run(a, log, 0, 0)) fail("unpacking zig (tar)", log); }
+  unlink(arc);
+  return access(zig, X_OK) == 0;
+}
+
+static int vs_up_setup(int argc, char **argv) {
+  static char zcc[PATH_MAX + 8];
+  char zig[PATH_MAX];
+  if (argc > 1) {
+    char t[PATH_MAX];
+    if (!realpath(argv[1], t)) { perror(argv[1]); return 1; }
+    snprintf(AOT, sizeof AOT, "%s/spike/chicory-selfhost/aot", t);
+    snprintf(OUT, sizeof OUT, "%s/out", AOT);
+    mkdir(OUT, 0755);
+  }
+  if (getenv("VS_ENGINE_CC") && *getenv("VS_ENGINE_CC")) return 0;
+  if (!fetch_zig(zig, sizeof zig)) return 1;
+  snprintf(zcc, sizeof zcc, "%s cc", zig);
+  setenv("VS_ENGINE_CC", zcc, 1);
+  return 0;
+}
+#endif
+
 int main(int argc, char **argv) {
   char self[PATH_MAX], *slash, log[PATH_MAX + 32], jar[PATH_MAX], jarfile[PATH_MAX + 32], aotdef[PATH_MAX + 32],
        vsendef[PATH_MAX + 32], modc[PATH_MAX + 32], modcsrc[PATH_MAX + 32], sigs[PATH_MAX + 32], hdr[PATH_MAX + 32];
-  (void) argc;
 #if defined(__APPLE__)
   { char q[PATH_MAX]; uint32_t sz = sizeof q; if (_NSGetExecutablePath(q, &sz) != 0 || !realpath(q, self)) return 1; }
 #else
   { ssize_t r = readlink("/proc/self/exe", self, sizeof self - 1); if (r <= 0) { perror("build: /proc/self/exe"); return 1; } self[r] = 0; }
 #endif
-  (void) argv;
   slash = strrchr(self, '/');
   *slash = 0;
   snprintf(OUT, sizeof OUT, "%s", self);
   slash = strrchr(self, '/');
   *slash = 0;
   snprintf(AOT, sizeof AOT, "%s", self);
+#ifdef VS_UP
+  if (vs_up_setup(argc, argv) != 0) return 1;
+#endif
 
   /* the loader, then the launcher (its sources' path compiled in) */
   { char *x[] = {"-rdynamic"}; cc("vs-load", x, 1); }
   snprintf(aotdef, sizeof aotdef, "-DVS_AOT_DIR=\"%s\"", AOT);
   { char *x[] = {aotdef, "-Wno-format-truncation"}; cc("vs-aot", x, 2); }
   { char *x[] = {"-Wno-format-truncation"}; cc("vs-term", x, 1); }   /* the terminal host's command line (vs-term.h) */
-  /* the `vs` command (vs.c): the tree it was built from compiled in — <tree>/spike/chicory-selfhost/aot */
-  {
-    char up[PATH_MAX + 16], root[PATH_MAX], rootdef[PATH_MAX + 32];
-    snprintf(up, sizeof up, "%s/../../..", AOT);
-    if (!realpath(up, root)) { perror("build: the tree"); return 1; }
-    snprintf(rootdef, sizeof rootdef, "-DVS_ROOT=\"%s\"", root);
-    char *x[] = {aotdef, rootdef};
-    cc("vs", x, 2);
-  }
+  /* the `vs` command (vs.c). No path compiled in: it finds <aot> and the tree from its own path (vs.c self_locate), so
+   * out/vs is the same bytes from any checkout and from vs-up (coordinator 2026-11-30 8:17 PM ET) */
+  cc("vs", 0, 0);
+#ifdef VS_UP
+  /* vs-up builds what bin/vs runs and stops: the rest below needs a JDK (javac, java, jni.h) */
+  if (!engine_manifest_write(AOT, OUT)) { fprintf(stderr, "vs-up: writing %s/" ENGINE_MANIFEST " failed\n", OUT); return 1; }
+  printf("vs-up: %s: vs-load %ld B, vs-aot %ld B, vs-term %ld B, vs %ld B (compiler: %s). Not built here (they need a "
+         "JDK): vs-interp, vs-embed-native, vs-boot, modc/ — aot/build.c builds them.\n",
+         OUT, size_of("vs-load"), size_of("vs-aot"), size_of("vs-term"), size_of("vs"), getenv("VS_ENGINE_CC"));
+  return 0;
+#endif
 
   /* the pinned Endive jar, through the launcher (one fetch and pin check for every tool) */
   {
