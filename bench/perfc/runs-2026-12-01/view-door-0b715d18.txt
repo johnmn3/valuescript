@@ -1,0 +1,14 @@
+view-door unit on its pair 0b715d183ab1d5c6 (vsbuild build --link of perfc/view-door fa44ad1299b, linked 3:58:44 PM ET 2026-12-01)
+box: 4 cores, 16 GB; load at the run: eve host tests (jank) running beside it — a correctness run, not a timing one
+command: env VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 VS_EVE_STREAM=0 VALUESCRIPT_PATH=<pair> bin/vs test test/vs/view_door_test.vs  (and bin/vs run --max-threads 1 for the messages)
+
+before (pair d48f0cabdb9e5bf0): 45 of 54 pass; the 9 that fail are the nine allocation pins (15,913 / 3,642 / 20,911 / 20,642 / 20,660 / 20,660 / 20,641 / 20,642 / 20,662 per 1,000)
+after  (pair 0b715d183ab1d5c6): 51 of 54 pass; every answer right; six of the nine pins pass (< 100 per 1,000):
+  (:a (mk i)) · (let [r (mk i)] (+ (:a r) (:b r))) · transduce over three fn-literal stages · (:a (mk (inc i))) · (let [{:keys [a b]} (mk i)] …) · transduce (map mk) (map (fn [{:keys [a b]}] …))
+  the three that fail:
+    a let-bound map read by key, 1,000 times: 913 allocations
+    a let-bound vector read by index, 1,000 times: 642 allocations
+    transduce (map mk) (map :a), 1,000 elements: 20931 allocations
+    (vs test: VS-TEST: files=1 pass=0 fail=1 walled=0)
+
+Read of the three (not yet probed): the let-bound vector's 642 matches the passes where the sum is past 65,536 (642 of 1,000), the boxed add (M4) the map's 913 also carries; the keyword stage (map :a) after (map mk) is not served while a fn-literal stage after it is.
