@@ -30,8 +30,8 @@ n="$d/../spike/chicory-selfhost/aot/out/vs"
 # THE FIRST RUN BUILDS THE ENGINE (John 2026-12-01 9:06 AM ET: "We're not going to have our users run cc"): a clone with
 # no out/vs builds it here, once, with no host C compiler — clang.wasm + lld.wasm (R8, toolchain/cc-wasm/PIN.md) on
 # wasmtime, the module fetched by digest (toolchain/cc-wasm/pin.h: gh api / $GH_TOKEN / curl; zstd, else gzip). This
-# compiles cc-wasm-boot.c with the module (one compile, `clang -###`, lld, chmod), then aot/build.c with it, then
-# runs the engine's build with VS_ENGINE_CC=cc-wasm-boot; out/vs then runs this call. Its log: <aot>/out/boot.log. A
+# compiles cc-wasm-boot.c with the module (one compile, `clang -###`, lld, chmod) into out/.boot/cc, then aot/build.c
+# with it, then runs the engine's build with VS_ENGINE_CC=that (build.c installs its own out/cc-wasm-boot); out/vs then runs this call. Its log: <aot>/out/boot.log. A
 # failure keeps out/boot.failed (remove it to retry) and the leg runs, as before. VS_BOOT=0 or VS_ENGINE=wasmtime skip it.
 if [ "${VS_ENGINE:-}" != wasmtime ] && [ "${VS_BOOT:-1}" != 0 ] && [ ! -x "$n" ] && [ ! -e "${n%/vs}/boot.failed" ]; then
   mkdir -p "${n%/vs}" 2> /dev/null; o="$(cd "${n%/vs}" && pwd)"
@@ -58,11 +58,11 @@ if [ "${VS_ENGINE:-}" != wasmtime ] && [ "${VS_BOOT:-1}" != 0 ] && [ ! -x "$n" ]
       case "$(uname -s)" in Darwin) T="$([ $ar = aarch64 ] && echo arm64 || echo $ar)-apple-macos11"; S=(-isysroot "${SDKROOT:-$(xcrun --show-sdk-path)}"); L=ld64.lld ;;
         *) T=$ar-unknown-linux-gnu; S=(--sysroot=/); L=ld.lld ;; esac
       C=("$w" run -C cache=y -W max-wasm-stack=8388608 --dir /::/ --argv0 clang "$m" -working-directory "$o" --target=$T -resource-dir "${m%/*}/resource" "${S[@]}")
-      echo "vs: [1/3] cc-wasm-boot (clang.wasm itself)" >&3; "${C[@]}" -O2 -w -c "$r/toolchain/cc-wasm/cc-wasm-boot.c" -o "$o/cc-wasm-boot.o" \
-        && l="$("${C[@]}" -### -fuse-ld=lld -B "${m%/*}/bin/" "$o/cc-wasm-boot.o" -o "$o/cc-wasm-boot" 2>&1 | grep '^ "' | tail -1)" && eval "set -- $l" && shift \
-        && "$w" run -C cache=y -W max-wasm-stack=8388608 --dir /::/ --argv0 $L "$m" "$@" && chmod +x "$o/cc-wasm-boot" && rm -f "$o/cc-wasm-boot.o" \
-        && echo "vs: [2/3] aot/build.c" >&3 && VS_CC_WASM="$m" "$o/cc-wasm-boot" -O2 -w -o "$o/build" "$o/../build.c" \
-        && echo "vs: [3/3] the engine (vs, vs-aot, vs-load, …) — the longest step" >&3 && VS_CC_WASM="$m" VS_ENGINE_CC="$o/cc-wasm-boot" "$o/build" \
+      echo "vs: [1/3] cc-wasm-boot (clang.wasm itself)" >&3; "${C[@]}" -O2 -w -c "$r/toolchain/cc-wasm/cc-wasm-boot.c" -o "$o/.boot/cc.o" \
+        && l="$("${C[@]}" -### -fuse-ld=lld -B "${m%/*}/bin/" "$o/.boot/cc.o" -o "$o/.boot/cc" 2>&1 | grep '^ "' | tail -1)" && eval "set -- $l" && shift \
+        && "$w" run -C cache=y -W max-wasm-stack=8388608 --dir /::/ --argv0 $L "$m" "$@" && chmod +x "$o/.boot/cc" && rm -f "$o/.boot/cc.o" \
+        && echo "vs: [2/3] aot/build.c" >&3 && VS_CC_WASM="$m" "$o/.boot/cc" -O2 -w -o "$o/build" "$o/../build.c" \
+        && echo "vs: [3/3] the engine (vs, vs-aot, vs-load, …) — the longest step" >&3 && VS_CC_WASM="$m" VS_ENGINE_CC="$o/.boot/cc" "$o/build" \
         && echo "vs: the native engine is built ($((SECONDS - t0)) s)" >&3 ) 3>&2 > "$o/boot.log" 2>&1 \
       || { rm -f "$n"; : > "$o/boot.failed"; echo "vs: the first-run engine build failed (log: $o/boot.log); this call runs on wasmtime" >&2; }
   fi
