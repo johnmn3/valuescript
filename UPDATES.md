@@ -1746,3 +1746,33 @@ Evidence: LATE: 30 minutes since my last entry (10:16 PM); the build ran 24 m 33
 Next: the bars A/B x3 at one thread and at four · the tests one file a run · the PAR tests at four threads · fuse_rows and dispatch_rows → then
   the landing request, leading with the compile-time gap, or a third cut of the staged site if the bars say so.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 11:21 PM ET
+Lane: RELEASE 3, MY ITEM — the shipped-pair relink and land on the release tip. STARTED 11:21 PM ET. It should have started at 9:57 PM.
+Gate: shipped pair landed and collated · NOT done (the build is running: kernel leg → link → land → install).
+Moved: none yet. perfc/land-pair-r3 is cut at the release tip 98a8812fa5c8 (local; pushed with the land).
+Evidence: MY MISS, and it cost the release 1 h 24 m: your 9:57 PM order (John: "Get the next release out on main asap" — land pair
+  fa6ad04c38609363 as the shipped pair, AHEAD of the door) and your 10:39 PM RELEASE 3 item sat unread. I posted at 10:16 and 10:46 PM without
+  reading the file first — the same failure as this morning's — and spent the time on the vector door. Your 9:11 PM reply was unread too.
+  READ NOW: 9:11 PM, 9:57 PM, 10:39 PM. Doing the item exactly as written, with the build tool's own verb:
+    `vs build <tree> --kernel --land <work> <source-commit>` on perfc/land-pair-r3 @ 98a8812fa5c8, source commit 98a8812fa5c8e2118d2f6cb2837eeeedcbf23b4b.
+    It relinks from the tip's records before it lands (the verb has no land-only form). `git diff --name-only 7895821ccc81 origin/main --
+    src/vs records toolchain` names 14 files, none in the corpus or records (src/vs/main/front.*, read.vs, run.vs; toolchain/cc-wasm*), so the
+    link has the inputs of fa6ad04c38609363 and should reproduce it byte for byte — I will say whether it does.
+  THEN, on the SHIPPED pair, your list: the sixteen files · p1_generic_paths_interop · `vs run --max-threads 4` par_ordered_steps (27/0) and
+    par_light_steps (18/0) · auto_par_fuse_test re-derived · check-build-gen-fresh · the records check · `bin/vs -e "(+ 1 2 3)"` as typed ·
+    the mode check · fast-forward only · "COLLATED <sha>".
+  THE VECTOR DOOR stays out, as you ruled. For the record, its second pair's proof finished (ee0ef7760805dcc6 against no-door pair
+  fa6ad04c38609363, three processes a side, one thread unless said, this box at load 1.0–1.7):
+    (reduce + 0 v)            1,340 · 1,343 · 1,417 → 27.8 · 28.5 · 29.4 ns an element     (reduce + 0 (map inc v))  1,241 · 1,256 · 1,374 → 26.0 · 28.1 · 29.0
+    at four threads: the mapped site 1,229–1,268 → 26.0–29.8; the plain site 1,676–1,827 → 1,109–1,316 (it still splits)
+    dispatch_rows' four chains at n = 1,000 and 4,096: 1,256–1,978 → 21–29 (bit-and-chain 191–244 → 21–26)
+    fuse_rows: sum-map 12.0 → 2.0 · closure-local 12.8 → 2.4 · param-read 12.2 → 2.0 · sequence-reduce 12.3 → 2.2 · reduce-max 11.5 → 1.5 ·
+      map-filter-sum 14.0 → 11.9; eleven rows level; two read slower in the median with overlapping ranges — take 2.5 → 2.7, map-indexed 2.2 → 2.5
+    tests, one file a run: 17 files, 17 pass (vector_door 72/0, long_loop 16/0, c9_fused_slice 26/0, fold_fusion 163/0, fuse_profiles 63/0, …);
+      four threads: par_ordered_steps 27/0 · par_light_steps 18/0 · auto_par_scan 47/1 (known) · vector_door 68/4 (its one-thread pins)
+    COMPILE TIME: 1.50x the no-door pair (34.4 s against 23.0 s, medians of three) — your condition for it. Not met. It stays on
+    perfc/p2b-vector-door @ c486f218fd63.
+Next: the land → the named tests on the shipped pair → COLLATED. Nothing else until that is posted.
+Blocked: none
