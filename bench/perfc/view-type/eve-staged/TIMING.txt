@@ -191,3 +191,27 @@ jolt
   on a quieter box the view's workloads were re-taken on Basilisp; the view tree's first full run printed four rows and then HUNG at :deftype-reference-field-read until its 2,400 s limit (the earlier full run had completed it at 8,056 ns). Five isolated 420-s runs of the read workloads on the same tree all completed in 5-6 s (reference field 7,583-7,980 ns; store and read 7,218,750). One hang in three full runs, cause not found.
   so eve.atom's :lpy branch is as it was (a read answers the flat kind); the constructor's view on Basilisp stays; the three-kinds test no longer asks Basilisp for a view on a read. Basilisp's earlier 'reads gain' figures stand as measured with the door on, and are NOT what the patches give now.
   eight targets answer the view at all three doors (JVM, babashka, jolt, ClojureScript, nbb, Glojure, jank, ClojureCLR); Basilisp at the constructor and the store only.
+
+== 01:21 PM ET — Glojure, Basilisp and jank RE-TAKEN on a quieter box (load 1-2.5), two processes a side, base 6f52953 -> view, ns an operation (perf-quiet-raw.log)
+   :deftype-primitive-field-read              base 4165 3749                view 3570 3871
+   :deftype-serialized-field-read             base 3952 4165                view 3383 3784
+   :deftype-reference-field-read              base 625000 597656            view 14526 17395
+   :deftype-field-of-reference-read           base 729492 595703            view 20385 19348
+   :deftype-store-and-read                    base 12484375 11718750        view 5843750 5671875
+  Basilisp 0.5.1 — taken with the view ON its reads (since switched back off: the reference rows below are not what the patches give now; one of the two view runs hung at the reference-field read and printed nothing for it)
+   :deftype-construct-outside-swap            base 10093750 10218750        view 78369 73852
+   :deftype-construct-nested-outside-swap     base 16156250 16156250        view 88134 85327
+   :deftype-primitive-field-read              base 1388 1302                view 1504 1306
+   :deftype-serialized-field-read             base 1316 1312                view 1934 1396
+   :deftype-reference-field-read              base 195800 193603            view 8224
+   :deftype-field-of-reference-read           base 198486 212158            view 8331
+   :deftype-store-and-read                    base 21312500 19656250        view 5960937
+  jank
+   :deftype-construct-outside-swap            base 2445312 2539062          view 5203 4585
+   :deftype-construct-nested-outside-swap     base 2250000 2089843          view 6423 6126
+   :deftype-primitive-field-read              base 328 322                  view 343 315
+   :deftype-serialized-field-read             base 321 320                  view 361 320
+   :deftype-reference-field-read              base 100463 100097            view 1375 1285
+   :deftype-field-of-reference-read           base 103759 106201            view 1605 1607
+   :deftype-store-and-read                    base 1854000000 1487000000    view 1548000000 1345000000
+  read: on all three, construction outside a swap is two orders of magnitude faster and cached-field reads are unchanged; reference-field reads are 30-75x faster where the view is on reads (Glojure, jank). jank's store costs about 1.5 s an operation on both sides.
