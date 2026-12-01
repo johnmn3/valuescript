@@ -1,4 +1,4 @@
-eve-deftype's third kind, the VIEW — staged for eve, three patches over eve 6f52953 (local branch perfc/view-type, NOT pushed to the eve repo)
+eve-deftype's third kind, the VIEW — staged for eve, five patches over eve 6f52953 (local branch perfc/view-type, NOT pushed to the eve repo)
 perf-C, 2026-12-01 10:20 AM ET · this box, JVM (clojure 1.12.0)
 
 John's rule (2026-12-01): inside a swap! a type is persistent; at an IO / disk edge it is flat (the flat kind answers as the
@@ -10,10 +10,25 @@ fields, equality and printing through it; inside a swap! it is the persistent ki
 kind in the swap's domain; the packer (the IO edge) writes a view as its type's flat form, top level and nested.
 A host with no view class keeps the flat path, so no other target changes yet.
 
-NOT DONE: the store door (a view returned from a swap fn must be built persistent at the store — today it comes back
-from deref as the view class and what lies in the atom's memory is unverified); the deref door (deref outside a swap
-still answers the flat kind, not a view over the atom's block); every target but the JVM (bb, CLR, Glojure, jank,
-Basilisp and VS's adapter take one adapter function each; ClojureScript and nbb have their own emitter).
+ALSO DONE (JVM), added 10:30-10:50 AM ET: the STORE door — a view returned from a swap, or nested in a value being
+written, is built as the type's persistent kind in the swap's domain (resolve-new-ptr; the codec's element writer; -own
+owns nested views first) — and the DEREF door — a deftype read out of an atom outside a swap answers the generated view,
+and a field read reads that ONE field in place (SlabSource.-field read every field into a map to pick one).
+doors smoke: a view stored nested and as the root reads back outside a swap as Type__View over the atom's block, equal to
+the view it came from; from inside a swap the stored value is the persistent kind; a value made in a swap reads outside
+as Type__View.
+tests, 7 namespaces that touch views or the flat kind (eve.flat.proto-types-test, eve.flat.sister-test,
+eve.jvm-atom-lost-attempt-test, eve.record-test, eve.swap-intermediate-reclaim-test, eve.tally-test, eve.view-test),
+clojure -J-Xmx6g -M:jvm-test -n ...: as written 434 assertions, 2 failures, 0 errors — both boundary-conversion's
+(instance? Widget__Flat @b): the OLD contract (outside an atom a deftype is flat). Those two assertions now state the
+view, the ruling quoted beside them; then 36 tests, 434 assertions, 0 failures, 0 errors.
+the whole JVM suite on THIS box is not a gate yet: unmodified eve 6f52953 and eve with the view fail the SAME 38 tests
+(21 OutOfMemoryError lines a side, nothing failing on one side only) — it needs a larger heap here.
+
+NOT DONE: every target but the JVM is unproven (babashka's adapter is written, its run in flight; CLR's is written and
+NOT run; Glojure, jank, Basilisp and VS's adapter take the same one function; ClojureScript and nbb have their own
+emitter). Flat is not yet removed from the paths between an atom and IO that still build it (eve.view's consuming
+operations pack a subtree once). No timing has been taken in eve.
 
 smoke (scratch ev/smoke.clj, one run): outside a swap class Widget__View, view? true, sister? false; describe "one#1",
 total 2.5; nested Gadget__View; equal by fields; source bytes nil; inside a swap class Gadget; -own in a swap class Gadget.

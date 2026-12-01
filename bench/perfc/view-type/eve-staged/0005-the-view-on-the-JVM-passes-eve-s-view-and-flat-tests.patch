@@ -1,0 +1,89 @@
+From 21c3125e211b2dda2f97e708a4d79a88ff593d3e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:27:19 +0000
+Subject: [PATCH 5/5] the view on the JVM passes eve's view and flat tests (36
+ tests, 434 assertions, 0 failures, 0 errors); boundary-conversion's two
+ assertions follow the ruling; the view in the babashka and CLR adapters
+ (babashka's run in flight, CLR not run)
+
+John, 2026-12-01: "now, we don't want to use flat types outside of atoms ... Between io and atoms, we'll do the same
+check to see if we're in a transaction and, if not, we always use the view type."
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ adapters/types/bb/src/eve/types.clj   |  9 +++++++++
+ adapters/types/clr/src/eve/types.cljr |  7 +++++++
+ test/eve/flat/sister_test.cljc        | 12 ++++++++----
+ 3 files changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/adapters/types/bb/src/eve/types.clj b/adapters/types/bb/src/eve/types.clj
+index 0d07863..c6115ee 100644
+--- a/adapters/types/bb/src/eve/types.clj
++++ b/adapters/types/bb/src/eve/types.clj
+@@ -536,6 +536,15 @@
+   (let [{:keys [build] :as hs} (hooks)]
+     (sio/flat-type ctx (assoc hs :build (fn [type-name fields _new-name args]
+                                           (build type-name fields (symbol (str "->" (name type-name))) args))))))
++(defn view-type
++  "An eve-deftype's generated VIEW on babashka (John, 2026-12-01: what a
++   value of the type is outside a swap!): the shared generator
++   (eve.deftype-proto.sio/view-type) with the steps the flat sister takes
++   here — an instance built by the deftype's own ->T factory."
++  [ctx]
++  (let [{:keys [build] :as hs} (hooks)]
++    (sio/view-type ctx (assoc hs :build (fn [type-name fields _new-name args]
++                                          (build type-name fields (symbol (str "->" (name type-name))) args))))))
+ (defn extend-eve-type "eve-extend-type." [ctx] (sio/extend-eve-type ctx))
+ 
+ (defn existing-def
+diff --git a/adapters/types/clr/src/eve/types.cljr b/adapters/types/clr/src/eve/types.cljr
+index c52a28e..5f5ac69 100644
+--- a/adapters/types/clr/src/eve/types.cljr
++++ b/adapters/types/clr/src/eve/types.cljr
+@@ -241,6 +241,13 @@
+    lane H5): from the shared eve.deftype-proto.sio/flat-type."
+   [ctx]
+   (sio/flat-type ctx (hooks)))
++
++(defn view-type
++  "An eve-deftype's generated VIEW (eve.deftype.macros/eve-deftype*; John,
++   2026-12-01): from the shared eve.deftype-proto.sio/view-type. NOT RUN on
++   this host yet — written beside the JVM's, to be proven by this host's suite."
++  [ctx]
++  (sio/view-type ctx (hooks)))
+ (defn extend-eve-type "eve-extend-type." [ctx] (sio/extend-eve-type ctx))
+ 
+ (defn existing-def
+diff --git a/test/eve/flat/sister_test.cljc b/test/eve/flat/sister_test.cljc
+index 27d0aa3..5d9a571 100644
+--- a/test/eve/flat/sister_test.cljc
++++ b/test/eve/flat/sister_test.cljc
+@@ -240,9 +240,13 @@
+           w (widget-in (ea/atom-sio a))]
+       (swap! a (fn [_] w))
+       (st/transfer! b a)
+-      ;; the value model: outside an atom a deftype is flat — B's deref
+-      ;; delivers a Widget's flat sister, which answers Widget's protocols
+-      (is (instance? Widget__Flat @b) "what arrived in B is not a Widget")
++      ;; the value model (John, 2026-12-01: "now, we don't want to use flat
++      ;; types outside of atoms ... Between io and atoms ... we always use
++      ;; the view type"): outside an atom a deftype is its VIEW — B's deref
++      ;; delivers Widget's view, which answers Widget's protocols. A host
++      ;; that realizes no view class yet still delivers the flat sister.
++      (is (instance? #?(:bb Widget__Flat :clj Widget__View :default Widget__Flat) @b)
++          "what arrived in B is not a Widget")
+       (is (= (field-map w) (field-map @b)))
+       (is (= (reach-count a) (reach-count b))
+           "the copy in B is not self-contained: blocks it reads were left behind in A")))
+@@ -253,7 +257,7 @@
+       (swap! a (fn [_] {:w w}))
+       (ea/set-foreign-policy! b :zip)
+       (swap! b (fn [_] (ea/read-pinned a (fn [v] v))))
+-      (is (instance? Widget__Flat (:w @b)))
++      (is (instance? #?(:bb Widget__Flat :clj Widget__View :default Widget__Flat) (:w @b)))
+       (is (= (field-map w) (field-map (:w @b))))))
+   (testing "leaving the domain as a flat: the sister registration is the conversion"
+     (let [desc (sister/descriptor widget-key)]
+-- 
+2.43.0
+
