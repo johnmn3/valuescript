@@ -25,7 +25,10 @@ vs.analyzer/make-vector
 vs.analyzer/native-field-hints
 vs.analyzer/native-mutable-fields
 vs.analyzer/reader-accum-new
+vs.analyzer/view-type-add!
+vs.analyzer/view-type-ok?
 vs.analyzer/vs-analyze
+vs.core/rt-drop-own
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/expand-deftype-leg-kh

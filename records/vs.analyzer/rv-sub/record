@@ -1,0 +1,39 @@
+vs-record 1
+name vs.analyzer/rv-sub
+source src/vs/analyzer.vs
+span sha256:9ca36113891c16dac7460d940e4a7d670d0659cf8a993e13a6549168f1083779 1673
+module fn fn.wasm sha256:48e03a62bf40ce5948995a7fa13c56f0b340bde04deb6b33185f0a68a798f88a 8896 kind=1
+leaf fn 0 "vs.analyzer/form-mentions?"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/rv-sub"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/rv-read"
+leaf fn 8 "values-equal"
+leaf fn 9 "identity"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer-scope/sc-lookup"
+leaf fn 12 "let"
+leaf fn 13 "loop"
+leaf fn 14 "rem"
+leaf fn 15 "vs.analyzer/rv-sub-let"
+leaf fn 16 "if"
+leaf fn 17 "do"
+leaf fn 18 "recur"
+leaf fn 19 "when"
+leaf fn 20 "when-not"
+leaf fn 21 "if-not"
+leaf fn 22 "and"
+leaf fn 23 "or"
+leaf fn 24 "cond"
+leaf fn 25 "vs.analyzer/lu-macro?"
+leaf fn 26 "syntax-quote"
+inline vs.analyzer/local-head?
+inline vs.analyzer/rv-index
+inline vs.analyzer/rv-sub-from
+inline vs.analyzer/rv-usym?
+inline vs.analyzer/special-form-name?
+layout value collection
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/rv-direct-form
+source src/vs/analyzer.vs
+span sha256:766e9b2dd240b354b1a92b59a2238e249a89669e9b7c31cad5395aae7915967d 610
+module fn fn.wasm sha256:cd39232b8886261a7ec6a2a796a3b38abb92bfbdd890bf1bf042b021c50fcd3a 2303 kind=1
+leaf fn 0 "vs.analyzer/rv-read"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/rv-ctor"
+leaf fn 3 "form-count"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vw--"
+leaf fn 7 "t"
+leaf fn 8 "--"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "let"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "vs.analyzer/make-list"
+inline vs.analyzer/rv-binds
+inline vs.analyzer/rv-index
+inline vs.analyzer/rv-temps
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
