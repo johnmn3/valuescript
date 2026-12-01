@@ -117,6 +117,14 @@
       (is (< (nth (allocs (fn [] (r-sum-d dl))) 1) 6500))
       (is (< (nth (allocs (fn [] (r-seq xi v))) 1) 4500))
       (is (< (nth (allocs (fn [] (r-edu xf v))) 1) 2000)))
+    ;; over 100 elements — at most the fold floor, so ONE slice at any thread count, as this file's other pins (a
+    ;; 1,000-long source splits at four threads and takes the parallel path, whose blocks are the engine's on every
+    ;; pair). MEASURED, blocks a call, one and four threads alike (bench/perfc/runs-2026-12-01/
+    ;; stack-proof-7f48f131a75a4710.txt): (reduce max 0 v) the shipped pair 113, this pair 5; (reduce + 0 a-range)
+    ;; 132 and 35. This file's first cut pinned them over 1,000 elements from one-thread readings and failed at four
+    ;; threads — where the shipped pair reads the same 1,460 and 692 as this one.
     (testing "sources it does: the loop's gain is kept"
-      (is (< (nth (allocs (fn [] (r-max v))) 1) 100))
-      (is (< (nth (allocs (fn [] (r-sum rg))) 1) 200)))))
+      (let [v100 (vec (range 100))
+            r100 (range 100)]
+        (is (< (nth (allocs (fn [] (r-max v100))) 1) 60))
+        (is (< (nth (allocs (fn [] (r-sum r100))) 1) 80))))))
