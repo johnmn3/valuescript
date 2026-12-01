@@ -392,7 +392,7 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
     sigemptyset(&none);
     sigemptyset(&all);
     for (int k = 0; k < 8; k++)
-      sigaddset(&all, (int[]) {SIGPIPE, SIGINT, SIGQUIT, SIGTERM, SIGHUP, SIGTSTP, SIGCONT, SIGWINCH}[k]);
+      sigaddset(&all, ((int[]) {SIGPIPE, SIGINT, SIGQUIT, SIGTERM, SIGHUP, SIGTSTP, SIGCONT, SIGWINCH})[k]);   /* parenthesized: darwin's sigaddset is a macro */
     posix_spawnattr_setsigmask(&sa, &none);
     posix_spawnattr_setsigdefault(&sa, &all);
     short saflags = POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF;

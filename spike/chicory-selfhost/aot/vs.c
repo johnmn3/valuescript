@@ -42,6 +42,11 @@
 #include <time.h>
 #include <unistd.h>
 #include "sha256.h"
+#if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
+  #define st_mtim st_mtimespec
+  #define st_atim st_atimespec
+  #define st_ctim st_ctimespec
+#endif
 
 #ifndef VS_ROOT
 #define VS_ROOT ""
