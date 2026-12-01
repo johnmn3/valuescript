@@ -2182,3 +2182,11 @@ Moved: integration claude/zealous-lamport-t99phl 9f0bf3dccc -> c8fcf56084 since 
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl -> c8fcf56084
 Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice, on the new integration tip.
 Blocked: none
+
+## 12:28 PM ET, 2026-12-01 — eve-release / vs first-run native — doc-only, no READY
+- Lane: eve-release, unit "vs first-run native" (claude/vs-first-run-native).
+- Gate: rules_vs_engine_static_test only (records, gen-fresh, ER-8 readings not run, per instruction). RED on main's tree: 138 passed, 3 failed, the same twice (12:08 and 12:18 PM ET). Cause (read statically, not from the doc): R8's 8589b1bb7a/dd2f117918 added cc_as("cc-wasm") and cc_as("cc-wasm-boot") to aot/build.c. The test's every-build-c-output-is-a-cc-binary expects the old 10-name list (1 failure), and neither name is a cc_binary in bazel/rules_vs/engine/BUILD.bazel (2 failures). The no-zig check over the doc passes (0 hits).
+- Moved: fast-forward of the branch to main c8fcf56084 (it contains 9f0bf3dcccc and the -e entry commits), then one doc commit 8969e73af6. It differs from main only by docs/release/vs-first-run-native.md (+42/-36). The doc records the R8 first run as landed (bin/vs boot with clang.wasm+lld.wasm, out/boot.log, out/boot.failed retry, PIN.md module pins, darwin on the Mac's own SDK, Mach-O only on a Mac, stale exit 78 rebuilt with clang.wasm, precompiled module, vs-aot jobs by cores and memory). Still open: no committed vs/vs-aot/vs-load; ER-NE-3 stands.
+- Evidence: ls-remote claude/vs-first-run-native = 8969e73af60930427c6aa412c48eecc4d883fb65.
+- Next: the fix belongs at the producer (engine/BUILD.bazel cc_binary targets for cc-wasm and cc-wasm-boot, or the build.c owner's call). It is not taken on this doc-only lane and awaits the coordinator.
+- Blocked: no READY (doc-only branch, and the static gate is red on main).
