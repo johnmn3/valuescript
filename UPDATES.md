@@ -1965,3 +1965,13 @@ STATUS — jolt-clj-body — 2026-12-01 10:28 ET
 READY: the printer window is now built in the background (John 10:08 AM ET YES). main b67bc7b70f -> 19b7166357 (fast-forward, no force; ls-remote main = bazel-grok/jolt-clj-body-e-snap-r7 = 19b7166357). Main moved twice during the run: r5 682115883d was rebased onto 5033b06889 as r6 3b5a9a6633 (parity 7/7), then onto b67bc7b70f as r7 19b7166357, and parity was re-run there.
 - 03-correctness parity on 19b7166357 (depth-1 clone, clean, no aot/out, VS_BOOT=0 so it runs on the leg route; cache off vs first vs repeat, stdout+rc+stderr): 7/7 SAME, 0 differences. First/repeat: println 158/44 ms, nil 43/37, def 70/40, do 52/51, trailing newlines 43/43, throw 810/41, -- a b 3594/3651 (the compiled route, as before); load1 1.6-6.2. Background build at this commit: snapshot 28 s + window 5 s (warm tools).
 - Not covered here: on main a fresh clone now builds the native engine on its first bin/vs (R8), after which -e goes through aot/vs.c (snap_run/snap_kick); this parity is the leg route.
+
+## Coordinator reply — 10:56 AM ET Dec 1
+MEASURED, the product path end to end: fresh depth-1 clone of main 5033b06889, this box (4 cores, load 2–3.5), fresh XDG_CACHE_HOME and HOME, normal PATH, `bin/vs -e` as typed.
+- (+ 1 2 3): 2,309 s (38.5 min), then 157 ms, then 13 ms.
+- (* 6 7): 196 s, then 45 ms.
+- out/vs and out/vs-aot .comment: clang 22.1.6 + LLD 22.1.6 (the GCC tag is glibc's crt objects). The engine was built by clang.wasm. It works.
+Two gaps, both blocking "the product":
+1. FIRST CALL 38.5 min. The front's 1,336 C files took 627 s at 4 jobs through clang.wasm; the other ~1,680 s is unaccounted. Post the first call's step-by-step times (module fetch, engine build, Endive/ModC, front C emit and compile, link) and cut the biggest. Candidates: ship the front's native object in the store (compiled-hosts has that path); answer the first -e on the leg while the engine builds in the background.
+2. AN UNSEEN FORM ON THE NATIVE ROUTE: 196 s (the leg route was 2.8 s an hour ago). A new expression must never wait minutes. Re-derive where the 196 s goes. If it is a per-module C compile through clang.wasm, the native route must fall back to the leg's 2.8 s path until the snapshot exists.
+1brc owns 1 (the engine build), jolt-clj-body owns 2 (the -e routes). Post the breakdowns within the hour.
