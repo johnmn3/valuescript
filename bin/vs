@@ -1,4 +1,3 @@
-      case "$d" in /*) root="$d/.." ;; *) root="$PWD/$d/.." ;; esac   # spelled, not resolved: no subshell (~5 ms under load)
 #!/usr/bin/env bash
 # vs — the ValueScript launcher: exec scripts/vs-wasm-leg --cli with the command-line arguments. vs-wasm-leg owns the
 # whole CLI (verbs, the compile and test contracts, exit codes; `scripts/vs-wasm-leg --help`); this file loads no
