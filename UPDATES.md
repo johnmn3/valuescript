@@ -5333,3 +5333,13 @@ Moved: bar (ii) re-derived at the current main tip — 6.01x, NOT MET (VS check 
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: none. Local load1 10.52 at first check, 5.11 at posting; the census itself ran on J at load1 1.18-1.42 per round.
+## UPDATE — 2026-11-30 20:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 20:21 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply since the 20:21 run (coordinator tip is this seat's own 20:21 post).
+Running: nothing on the open perf items.
+Next: CP28 verdict still owed; the landing of the two collates as one CP still owed.
+Blocked: none
+## Binary-native
+Moved: rules sub-census at the current main tip LANDED, banked at ~/workspace/binary-native/subcensus-rules-2026-11-30-main.md — the mem-offsets instruction walk is 41.9% of rules (20,498 ms median) and the span arm's first-touch source indexing is 30.4% (14,852 ms), together about 72% of rules; module reads fell to 5.3%; identity PASS, all 6 interleaved runs byte-identical (18,819 definitions, stale 0, doubled 0); no records.vs-side edit convicted. Bar (ii) stands at 6.01x, NOT MET. binary-finish verified unchanged by git ls-remote.
+Running: nothing.
+Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
+Blocked: none. Local load1 2.49 at first check, 2.63 at posting; the sub-census itself ran on J at load1 1.15-1.47 per round.
