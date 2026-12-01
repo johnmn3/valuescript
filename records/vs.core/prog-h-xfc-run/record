@@ -1,0 +1,57 @@
+vs-record 1
+name vs.core/prog-h-xfc-run
+source src/vs/core.vs
+span sha256:0752e8b236297220494e2a85252b2020146cefb9c88cf6a242bfb482f79fcdb8 816
+module fn fn.wasm sha256:7ef523839d1f122173ec5c66b93ad15c7b301018bcb096198e8024a76eb67f78 2261 kind=1
+module clo-dff15d538c892e00 clo-dff15d538c892e00.wasm sha256:79aeacd965417ff47699a02d31d7a6e9487c44de0f6938fe428435e6c07e9b2a 383 kind=1 cid=clo-dff15d538c892e00 capc=0 argc=2
+module clo-cbdfc169dc897d60 clo-cbdfc169dc897d60.wasm sha256:7e9a646fa5c5dfafb6ad81f9921086d5b9fd49778b01e454902971578ded4222 1425 kind=1 cid=clo-cbdfc169dc897d60 capc=1 argc=1
+module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "vs.core/prog-h-vsum-floor"
+leaf fn 2 "lookup-value"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/prog--available-processors--0"
+leaf fn 5 "vs.core/prog-h-xfc-sum"
+leaf fn 6 "vs.core/rt-num?"
+leaf fn 7 "vs.core/rt-nkind"
+leaf fn 8 "vs.core/prog-h-c9-lim52"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/prog-h-c9-nlim52"
+leaf fn 11 "vs.core/prog-h-vd-k"
+leaf fn 12 "clo-dff15d538c892e00"
+leaf fn 13 "vector"
+leaf fn 14 "identity"
+leaf fn 15 "clo-cbdfc169dc897d60"
+leaf fn 16 "vs.core/rt-vec0"
+leaf fn 17 "vs.core/rt-vconj"
+leaf fn 18 "clo-c48f74a222a0a6a9"
+leaf fn 19 "vs.core/prog-h-fold-site"
+leaf fn 20 "\x02:vs.fold/c9-deopt"
+leaf fn 21 "vs.core/rt-ident?"
+leaf fn 22 "\x02:vs.fold/rerun"
+leaf clo-dff15d538c892e00 0 "vs.core/rt-nil"
+leaf clo-dff15d538c892e00 1 "vs.core/prog-h-c9-comb"
+leaf clo-cbdfc169dc897d60 0 "nth"
+leaf clo-cbdfc169dc897d60 1 "vs.core/rt-num"
+leaf clo-cbdfc169dc897d60 2 "vs.core/rt-nan?"
+leaf clo-cbdfc169dc897d60 3 "vs.core/prog-h-xfc-sum"
+leaf clo-cbdfc169dc897d60 4 "\x02:vs.fold/rerun"
+leaf clo-cbdfc169dc897d60 5 "vs.core/rt-ident?"
+leaf clo-cbdfc169dc897d60 6 "fold deopt: rerun the original form"
+leaf clo-cbdfc169dc897d60 7 "vs.core/rt-map0"
+leaf clo-cbdfc169dc897d60 8 "\x02:vs.fold/deopt"
+leaf clo-cbdfc169dc897d60 9 "vs.core/prog-h-fold-deopt-mark"
+leaf clo-cbdfc169dc897d60 10 "lookup-value"
+leaf clo-cbdfc169dc897d60 11 "vs.core/rt-passoc"
+leaf clo-cbdfc169dc897d60 12 "vs.core/prog--ex-info--2"
+leaf clo-cbdfc169dc897d60 13 "throw-error"
+leaf clo-cbdfc169dc897d60 14 "vs.core/rt-vec0"
+leaf clo-cbdfc169dc897d60 15 "vs.core/rt-vconj-lin"
+leaf clo-c48f74a222a0a6a9 0 "\x02:vs.fold/rerun"
+inline vs.core/prog--min--2
+inline vs.core/prog--vector--1
+inline vs.core/prog-h-c9-small?
+inline vs.core/prog-h-fold-deopt!
+inline vs.core/prog-h-vd-los
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

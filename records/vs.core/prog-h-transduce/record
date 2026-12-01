@@ -1,18 +1,21 @@
 vs-record 1
 name vs.core/prog-h-transduce
 source src/vs/core.vs
-span sha256:65d83a4430ac51f2007d25bf5e6eef63ee37cc401f860e77158d88d7dc792cea 432
-module fn fn.wasm sha256:f003dd4bbe6807a7c1b3c33741d6d1cdb2f1a90510cd7697dc2c20afa3b0dd2e 824 kind=1
-module clo-845ee381ccfee5cd clo-845ee381ccfee5cd.wasm sha256:607c271e75d8f952ba1093bd318e01fee29aaba7d7c93414f8b16baf4fb997e4 364 kind=1 cid=clo-845ee381ccfee5cd capc=1 argc=2
+span sha256:2924d0df5ff906c1507e36032aa025916703c308196b820b2ca625eb4d43716f 767
+module fn fn.wasm sha256:9c578291051e00e73673f2ed7f818b8413b95c2469997b2eda105172bba2775d 1002 kind=1
+module clo-f2790134ca54499d clo-f2790134ca54499d.wasm sha256:607c271e75d8f952ba1093bd318e01fee29aaba7d7c93414f8b16baf4fb997e4 364 kind=1 cid=clo-f2790134ca54499d capc=1 argc=2
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/prog-h-xf-run"
 leaf fn 2 "identity"
-leaf fn 3 "vs.core/rt-hof-len"
-leaf fn 4 "vs.core/rt-seqat"
-leaf fn 5 "clo-845ee381ccfee5cd"
-leaf fn 6 "vs.core/prog--reduce--3"
-leaf fn 7 "vs.core/prog-h-hof-xfdone"
-leaf fn 8 "vs.core/rt-call1"
-leaf clo-845ee381ccfee5cd 0 "vs.core/prog-h-hof-xfstep"
+leaf fn 3 "vs.core/prog-h-xfc-try"
+leaf fn 4 "\x02:vs.fold/rerun"
+leaf fn 5 "vs.core/rt-ident?"
+leaf fn 6 "vs.core/rt-hof-len"
+leaf fn 7 "vs.core/rt-seqat"
+leaf fn 8 "clo-f2790134ca54499d"
+leaf fn 9 "vs.core/prog--reduce--3"
+leaf fn 10 "vs.core/prog-h-hof-xfdone"
+leaf fn 11 "vs.core/rt-call1"
+leaf clo-f2790134ca54499d 0 "vs.core/prog-h-hof-xfstep"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
