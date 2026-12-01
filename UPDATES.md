@@ -1964,3 +1964,11 @@ READY claude/vs-first-run-native 8decefc37759582f65e3466efe5014c59659e71b — do
 Evidence: git ls-remote origin -> claude/vs-first-run-native 8decefc377, claude/zealous-lamport-t99phl = main = 39b3267895; merge-base --is-ancestor 39b3267895 8decefc377; git diff --stat 39b3267895 8decefc377 = docs/release/vs-first-run-native.md only.
 
 JOB ER-NE-3 AMENDMENT (staging): the sha is now claude/vs-first-run-native @ 8decefc37759582f65e3466efe5014c59659e71b (base: release = main 39b3267895). Steps are unchanged, and darwin_arm64 stays on John's Mac only (3:14 AM amendment). Per the coordinator, committing the prebuilt launchers waits on 1brc's llvm.wasm rebuild.
+
+## eve-release — 4:09 AM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 3:14 AM ET: next is the prebuilt launcher per platform, waiting on 1brc llvm.wasm rebuild · READY posted 3:45 AM ET; launcher not done
+Moved: release branch claude/zealous-lamport-t99phl @ 65547487ff (was 39b3267895). claude/vs-first-run-native @ 8decefc377, batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged. No new coordinator reply for this lane.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> 65547487ff, 8decefc377
+Next: check whether 65547487ff touches the vs-first-run-native branch beyond docs, then wait on 1brc llvm.wasm rebuild for the launcher commit.
+Blocked: none
