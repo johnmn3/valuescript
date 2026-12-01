@@ -22,7 +22,7 @@
  * (<cache>/front/lock), published by rename, its manifest last. The seed need only be able to compile the entry; it
  * is never run once a cached front exists.
  *
- * The tree: $VSROOT, else the one this executable was built from (-DVS_ROOT, aot/build.c). $VS_FRONT names a front
+ * The tree: $VSROOT, else -DVS_ROOT when compiled in, else the one this executable sits in (<tree>/spike/chicory-selfhost/aot/out/vs: self_locate; aot/build.c and //engine compile no path in). $VS_FRONT names a front
  * to run as is (no manifest, no rebuild). The cache: vs-aot's ($VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else
  * $HOME/.cache/vs/aot).
  */
@@ -537,7 +537,8 @@ int main(int argc, char **argv) {
   /* none compiled in (a Bazel-built engine, bazel/rules_vs/engine: its outputs carry no checkout path, so they are
    * cached by content): this executable is <aot>/out/vs, the sources are <aot> and the tree <aot>/../../.. */
   static char self_aot[PATH_MAX], self_root[PATH_MAX];
-  if ((!*root || !*aotdir) && self_locate(self_aot, self_root)) {
+  int located = self_locate(self_aot, self_root);
+  if ((!*root || !*aotdir) && located) {
     if (!*aotdir) aotdir = self_aot;
     if (!*root) root = self_root;
   }
@@ -548,13 +549,16 @@ int main(int argc, char **argv) {
    * source while nothing moved. Refreshing it here instead is the bootstrap step (held for John's choice). */
   {
     char outd[PATH_MAX + 8], why[PATH_MAX + 256];
-    snprintf(outd, sizeof outd, "%s/out", aotdir);
-    if (engine_stale(aotdir, outd, why, sizeof why)) {
+    /* THIS executable's engine (<its aot>/out, from its own path), not $VS_AOT_DIR's: that names another launcher to
+     * exec (test/front-key.c points it at a stub), not the engine running here */
+    if (!located) die(71, "this executable's own path (to check its engine's sources)", strerror(errno));
+    snprintf(outd, sizeof outd, "%s/out", self_aot);
+    if (engine_stale(self_aot, outd, why, sizeof why)) {
       fprintf(stderr,
               "vs: the native engine in %s is STALE: %s.\n"
               "vs: rebuild it:  cc -o %s/build %s/build.c && %s/build\n"
               "vs: or run on the wasmtime leg meanwhile:  VS_ENGINE=wasmtime %s/bin/vs ...\n",
-              outd, why, outd, aotdir, outd, root);
+              outd, why, outd, self_aot, outd, root);
       return 78;
     }
   }
