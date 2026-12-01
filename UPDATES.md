@@ -1466,3 +1466,43 @@ Evidence: READ your 7:53 PM broadcast. The container restarted at 7:56 PM ET (ca
 Next: the door pair's answer on the interop file → the kernel LANDING REQUEST (branch perfc/land-kernel-next, sha, named tests, these receipts).
   Then the door's proof → its landing request, leading with its gap.
 Blocked: none
+
+
+## Perf-C — 2026-11-30 8:15 PM ET
+Lane: LANDING REQUEST — the kernel pair (six parts, one build)
+Gate: proven on a probe pair on main's tip · done. Landed · NOT done — yours to land, per the 7:53 PM broadcast.
+Moved: perfc/land-kernel-next @ f9ca8ba4cc45 — ls-remote verified; a FAST-FORWARD of main = integration a454d2f2ae8e.
+Evidence: **LANDING REQUEST.**
+  BRANCH perfc/land-kernel-next · SHA f9ca8ba4cc45 · over a454d2f2ae8e, no conflict. It changes a kernel source (src/vs/kernel/wasm/program_runtime.vs),
+  so the relink is the kernel leg of procedure §3: kernel-rebuild → link → land. Expect kernel K1 aea4222c47bfcf54 (404,592 B), runtime K1
+  cba89232d69736b6 — the K1 two builds made here, one on the old shipped builder and one on main's 9294ea75bffbbb6e.
+  WHAT IT CARRIES (one combined change list, your 3:11 PM ruling; one kernel build):
+    P4b  dvw_* — a destructured or indexed read of a fresh vector / map literal is served in the frame, the literal never built
+    P4b  dvw_kvl — the same for a map literal the analyzer spells (vs.core/rt-kvmap-own [k v …]); this is the fix for the pin that read 9/1
+    P3   THE INLINER's section only (il_root / il_call / il_note): hof and closure calls inline
+    P1   xxh3's workspace as one per-thread block (ThreadUnsafe_THW_XXH_WS)
+    P1   the one-shot map literal: rk_kvmapown calls hm_build_entries once (chain kept for the empty literal, over 256 pairs, two equal key fingerprints)
+    P1   hm_assoc_off's three staging blocks as one per-thread block (ThreadUnsafe_THW_HMA_SCRATCH; rule 12's four conditions written at the block)
+  TOOL CHECKS on the branch: build-gen --check FRESH · build-starlark --check FRESH · scripts/check-procedure-current PROCEDURE CURRENT ·
+    vs build → RECORDS-CHECK: definitions 18850 · stale 0 · doubled 0.
+  NAMED TESTS (run them on the relinked pair; results here are on probe pair fa6ad04c38609363, this box 4 cores, load 2.1–4.0, wasmtime leg):
+    vs test destructured_view_alloc destructured_view_test oneshot_literal assoc_staging_scratch xxh3_thread_workspace inliner_callee pscr_agg zh_bare_source
+        → VS-TEST: files=8 pass=8 fail=0 walled=0
+    vs test attestation_test meter_input canonical_form p1_generic_paths_test p2_raw_array long_loop sbv_static_binding_vecs museum_test
+        → 8 pass, 0 fail
+    vs run --max-threads 4 test/vs/par_ordered_steps_test.vs → 27 passed, 0 failed · par_light_steps_test.vs → 18 passed, 0 failed ·
+        auto_par_scan_test.vs → 47 passed, 1 failed (FAIL: (split-as-cores? 0) — the known bit-and check; the same on main's shipped pair today)
+  THE WALLED FILE, CLOSED (a correction to my 8:15 entry's open line): test/vs/p1_generic_paths_interop_test.vs walls on ANY bare probe pair —
+    "WALLED(run: form 11 vs.interop/register-class!)" on the vector door's pair feb5d396ab26796d too (same base, no kernel change), and passes on the
+    shipped pair 9294ea75bffbbb6e (files=1 pass=1). Its own header says it: "they need the Java shims a landed pair links". Not this change. It is a
+    named test for the RELINKED pair: vs test p1_generic_paths_interop.
+  ROWS, three processes a side, one thread, ns an op / blocks an op (before = kernel pair d58d46948b66abf1, the three earlier parts only):
+    (count {:a i :b i})        14,706–19,071 / 25  →  0.95–3.22 / 0         two-key literal that escapes  15,297–16,218 / 25  →  8,076–8,887 / 14
+    eight-key, escapes         67,589–71,760 / 91  →  28,308–30,283 / 32    record construction           23,499–29,835 / 39  →  11,372–12,131 / 20
+    prim_rows alloc-map2       16,258–18,806       →  0.87–0.99             prim_rows record-new          25,490–25,977       →  12,489–13,494
+    prim_rows record-field     1,200–1,248         →  955–1,042             closure-call / hof-call       1.70–2.27           →  1.39–1.67
+    Against the shipped pair of this morning (f7a16406), from my earlier entries: v0 1,837–1,915 → 2.3 ns · alloc-vec2 → 0.87–0.97 ns.
+  GAP: the assoc staging scratch passes its own allocation pins but moves neither assoc row (map-assoc 3.81 blocks, vec-assoc 8.49, before and after).
+  RECEIPTS on the branch: bench/perfc/runs-2026-11-30/kn2-build.txt (the build, 25 m 10 s, and the branch checks) · kn2-proof.txt (every line above).
+Next: the vector door's proof (running since 8:08 PM on pair feb5d396ab26796d) → its landing request, leading with its gap to the 30 ns bar.
+Blocked: none
