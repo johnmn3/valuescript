@@ -157,3 +157,13 @@ run 46616823526 (4030fc15631): FAIL, t2 351 ms. First run 6 in 5065 ms; second 6
             traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot
             and runs main every time (no answer replayed).
             Next (diagnostic): the first run carries VS_MESH_TIME=1 VS_MESH_STATS=1 (its route and mesh on stderr).
+run 46617730772 (d44a2c796eb): FAIL, t2 275 ms. First run 6 in 5028 ms; its route: "entry commit [4030fc1…] had 1
+            held 0 … clean 1" (the front's own -e), its mesh "object memo miss … module 63.9 … snap-map -1.00 … memo 0":
+            it booted and WROTE the snapshot (63770624 -> 64819200 B). Second 6 in 275 ms: memo 1, module 15.3 ms,
+            snapshot map 221.90 ms (the file the first run had just written: its first open/read by another process);
+            third 39 ms (map 8.43). Stats runs main_end 13.2-13.8 ms; five more warm 36 53 55 54 55 ms; spawn floor 7.
+            <entry>/prime absent again. traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled
+            object and the post-boot snapshot and runs main every time (no answer replayed).
+            Next (fix): the mesh reads a snapshot it has just written back once (Windows), so the first run pays the new
+            file's first read; the priming no longer needs inproc_ok and records that it was reached; the first run
+            names the front route (VS_MESH_TIME). Main bab256865e6 merged (bin/vs only).

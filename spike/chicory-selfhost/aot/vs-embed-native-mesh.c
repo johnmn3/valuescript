@@ -384,6 +384,19 @@ static void msnap_write(const char *path) {
   if (ftruncate(fd, (off_t) last)) {}
   close(fd);
   rename(tmp, path);
+#ifdef _WIN32
+  /* the new snapshot read back once by its writer (the first run): Actions run 46617730772's second run mapped the
+   * snapshot the first run had just written in 221.90 ms, its third 8.43 ms — a new file's first open and read (the
+   * scanner's, the lazy writer's) paid by the next launch. Bytes read here, nothing kept. */
+  {
+    FILE *sf = fopen(path, "rb");
+    if (sf) {
+      static char sb[1 << 20];
+      while (fread(sb, 1, sizeof sb, sf) == sizeof sb) {}
+      fclose(sf);
+    }
+  }
+#endif
 }
 
 /* ── one OS thread's instance over the shared memory ─────────────────────────────────────────────────────────── */
