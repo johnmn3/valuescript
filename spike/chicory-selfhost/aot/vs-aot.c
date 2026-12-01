@@ -287,6 +287,53 @@ static int run_kill_retry(char *const argv[], const char *log, int *killed) {
   }
 }
 
+/* ---- the C emitter's heap: an explicit -Xmx (spawn strips JAVA_TOOL_OPTIONS, so it cannot come from there) ----
+ * ModC under the JVM's default heap (a quarter of the RAM) reached 2.6-3.0 GB RSS on the kernel module and was taken
+ * by the OOM killer twice (walk 7, Batch C, 2026-11-30 17:33 and 18:02 ET). Its -Xmx is VS_AOT_EMIT_HEAP_MB when set;
+ * else half of MemAvailable, at least EMIT_HEAP_FLOOR_MB and at most EMIT_HEAP_CEIL_MB. The floor is what the largest
+ * module emitted here needs, with margin (the Batch C kernel, 19,442,328 B, measured 18:10 ET: -Xmx1024m ran out of heap, 1280m passed at 1,499 MB peak RSS, 2048m at 2,011 MB; the JVM's default, G1 with a quarter of the RAM, peaked at 2,867 MB): below it the emit cannot finish, so a smaller heap would only
+ * trade the OOM killer for an OutOfMemoryError. The serial collector keeps the RSS close to the heap. A heap that runs
+ * out ends the JVM at once (ExitOnOutOfMemoryError: no hang), vs-aot says so and how to raise it, and the build is
+ * not kept as <key>.failed (the heap, not the module, was short). Test: test/emit-heap.c. */
+#define EMIT_HEAP_FLOOR_MB 2048
+#define EMIT_HEAP_CEIL_MB 4096
+#define EMIT_JVM_FLAGS "-XX:+UseSerialGC", "-XX:+ExitOnOutOfMemoryError"
+static const char *meminfo_path = "/proc/meminfo";
+static long mem_available_mb(void) { /* MemAvailable in MB, or -1 */
+  char line[256];
+  long kb = -1;
+  FILE *f = fopen(meminfo_path, "r");
+  if (!f) return -1;
+  while (fgets(line, sizeof line, f))
+    if (!strncmp(line, "MemAvailable:", 13)) { kb = strtol(line + 13, 0, 10); break; }
+  fclose(f);
+  return kb < 0 ? -1 : kb / 1024;
+}
+static long emit_heap_used; /* the last -Xmx given, in MB */
+static long emit_heap_mb(void) {
+  const char *v = getenv("VS_AOT_EMIT_HEAP_MB");
+  long n = v && *v ? strtol(v, 0, 10) : 0, a;
+  if (n <= 0) {
+    a = mem_available_mb();
+    n = a > 0 ? a / 2 : EMIT_HEAP_FLOOR_MB;
+    if (n < EMIT_HEAP_FLOOR_MB) n = EMIT_HEAP_FLOOR_MB;
+    if (n > EMIT_HEAP_CEIL_MB) n = EMIT_HEAP_CEIL_MB;
+  }
+  return emit_heap_used = n;
+}
+static int log_has(const char *log, const char *pat) { /* the file at log holds pat */
+  FILE *f = fopen(log, "rb");
+  size_t m = 0, n = strlen(pat);
+  int c, hit = 0;
+  if (!f) return 0;
+  while (!hit && (c = getc(f)) != EOF) {
+    if (c == pat[m]) { if (++m == n) hit = 1; }
+    else m = c == pat[0];
+  }
+  fclose(f);
+  return hit;
+}
+
 /* ---- the toolchain id: every input of a module's C except the module ---- */
 static void pin_of(char out[65]) { /* the jar's pin, from the spike's pins.sha256 */
   char path[4300], line[512];
@@ -466,11 +513,13 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   /* emit */
   if (ok) {
     const char *java = getenv("JAVA");
-    char cp[9000], out[4500];
+    char cp[9000], out[4500], xmx[32];
+    long heap = emit_heap_mb();
+    snprintf(xmx, sizeof xmx, "-Xmx%ldm", heap);
     snprintf(cp, sizeof cp, "%s:%s", cls, jar);
     snprintf(out, sizeof out, "%s/module.c", cdir);
     t = now_ms();
-    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
+    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
     if (!run_kill_retry(argv, log, &killed) || !exists(out)) {
       ok = 0;
@@ -482,6 +531,16 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       } else logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0);
     }
     else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+  }
+  if (!ok && log_has(log, "OutOfMemoryError")) { /* the emitter's heap, not the module: said, and no .failed */
+    char oomlog[4500];
+    snprintf(oomlog, sizeof oomlog, "%s.oom.log", keydir);
+    copy_file(log, oomlog);
+    rm_rf(tmp);
+    unlock(lock);
+    fprintf(stderr, "vs-aot: the C emitter ran out of its heap (java.lang.OutOfMemoryError) on %s; it had %ld MB (-Xmx), "
+                    "VS_AOT_EMIT_HEAP_MB=<MB> gives it more; log %s (not kept as failed)\n", wasm, emit_heap_used, oomlog);
+    exit(72);
   }
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
   snprintf(hdrcp, sizeof hdrcp, "%s/vsmod.h", cdir);

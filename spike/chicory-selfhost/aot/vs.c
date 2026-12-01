@@ -13,7 +13,8 @@
  * the file system at `/`, runs other programs through the bridge's proc family (aot/vs-bridge.h), and its exit code
  * is this command's.
  *
- * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/<source key>/ (main: front_key) holds the
+ * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/<the tree's realpath,
+ * each / as %>/ (main; THE FRONT IS THE TREE'S, sibling_adopt) holds the
  * current one (front.wasm, its front.names) and its manifest (front.sources: `<sha256> <path>` for every source its
  * compile composed — `vs compile <entry> --print-sources`, the front's own answer). A launch hashes those files; all
  * equal, the cached front runs. Any differing (or no cached front), the front is rebuilt by the cached front — or, the
@@ -146,19 +147,19 @@ static int run_front(const char *front, char *const args[], const char *out, con
  * outside THIS tree is not current: it is another tree's front. MEASURED before (2026-11-30 11:07 AM ET, worktree w-r2 and the clone repo on one box, one ~/.cache/vs/aot): the cache's front.sources
  * listed /workspace/1brc-z/repo/src/vs/…, every hash held, and w-r2's `vs` ran repo's front — an edit to w-r2's
  * src/vs/main/fs.vs never rebuilt it, and `vs compile` answered with the other tree's code. */
-static int manifest_current(const char *manifest) {
+static int manifest_current_at(const char *manifest, const char *root) {
   FILE *f = fopen(manifest, "r");
   char line[PATH_MAX + 80], hex[65], path[PATH_MAX * 2];
   int n = 0, ok = 1;
-  size_t rl = strlen(ROOT);
+  size_t rl = strlen(root);
   if (!f) return 0;
   while (ok && fgets(line, sizeof line, f)) {
     line[strcspn(line, "\n")] = 0;
     if (strlen(line) < 66 || line[64] != ' ') { ok = 0; break; }
     /* a path under the tree is written relative (manifest_write), so trees with the same sources share one front;
      * an absolute one must still be this tree's */
-    if (line[65] != '/') snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
-    else if (strncmp(line + 65, ROOT, rl) || line[65 + rl] != '/') { ok = 0; break; }
+    if (line[65] != '/') snprintf(path, sizeof path, "%s/%s", root, line + 65);
+    else if (strncmp(line + 65, root, rl) || line[65 + rl] != '/') { ok = 0; break; }
     else snprintf(path, sizeof path, "%s", line + 65);
     if (!sha_file(path, hex) || strncmp(hex, line, 64)) ok = 0;
     n++;
@@ -166,33 +167,8 @@ static int manifest_current(const char *manifest) {
   fclose(f);
   return ok && n > 0;
 }
-
-/* <cache>/front/<key>: the front's directory for this tree's front sources (see main) */
-static void front_key(char *dir, size_t n, const char *cache) {
-  char sman[PATH_MAX + 32], line[PATH_MAX + 80], path[PATH_MAX * 2], hex[65];
-  sha256 s;
-  int k = 0;
-  snprintf(sman, sizeof sman, "%s/src/vs/main/front.sources", ROOT);
-  FILE *f = fopen(sman, "r");
-  sha_init(&s);
-  sha_update(&s, "vs-front-key-v1\n", 16);
-  while (f && fgets(line, sizeof line, f)) {
-    line[strcspn(line, "\n")] = 0;
-    if (strlen(line) < 66 || line[64] != ' ' || line[65] == '/') continue;
-    snprintf(path, sizeof path, "%s/%s", ROOT, line + 65);
-    if (!sha_file(path, hex)) snprintf(hex, sizeof hex, "-");
-    sha_update(&s, hex, strlen(hex));
-    sha_update(&s, " ", 1);
-    sha_update(&s, line + 65, strlen(line + 65));
-    sha_update(&s, "\n", 1);
-    k++;
-  }
-  if (f) fclose(f);
-  if (k) { sha_hex(&s, hex); snprintf(dir, n, "%s/front/%.16s", cache, hex); return; }
-  unsigned long long h = 1469598103934665603ULL;
-  for (const char *c = ROOT; *c; c++) { h ^= (unsigned char) *c; h *= 1099511628211ULL; }
-  snprintf(dir, n, "%s/front/%016llx", cache, h);
-}
+/* the same for THIS tree */
+static int manifest_current(const char *manifest) { return manifest_current_at(manifest, ROOT); }
 
 /* the manifest of the sources listed one per line in `list` (the front's --print-sources answer) */
 static int manifest_write(const char *list, const char *manifest) {
@@ -250,11 +226,14 @@ static int adopt(const char *dir, const char *man_src, const char *strip, const 
     if (!*line) continue;
     if (strlen(line) < 66 || line[64] != ' ') { ok = 0; break; }
     const char *p = line + 65;
-    if (sl) { if (strncmp(p, strip, sl) || p[sl] != '/') { ok = 0; break; } p += sl + 1; }
-    else if (*p == '/') { ok = 0; break; }
+    /* a sibling's line is absolute under `strip` (an adopted front's) or relative to its tree (a rebuilt one's,
+     * manifest_write); the seed's is relative. MEASURED before (2026-11-30 7:40 PM ET, aot/test/front-key.c on
+     * 20bed3a361): an adopted front's absolute lines failed the sibling's manifest_current (read against THIS tree) and a
+     * rebuilt front's relative ones failed the strip check here, so no sibling front was ever adopted */
+    if (*p == '/') { if (!sl || strncmp(p, strip, sl) || p[sl] != '/') { ok = 0; break; } p += sl + 1; }
     snprintf(path, sizeof path, "%s/%s", ROOT, p);
     if (!sha_file(path, hex) || strncmp(hex, line, 64)) { ok = 0; break; }
-    fprintf(out, "%.64s %s\n", line, path);
+    fprintf(out, "%.64s %s\n", line, p);   /* relative, as manifest_write writes it */
     n++;
   }
   fclose(f);
@@ -290,7 +269,11 @@ static int seed_adopt(const char *dir, const char *seed) {
  * ran for every other tree too, so /workspace/fix-run-cache-key's `vs run` ran 1brc-z's src/vs/main/run.vs (its run
  * cache entry keyed without the builder) and never its own. A tree with no front first adopts another tree's whose
  * sources, taken under this tree, are byte-identical (adopt: every file hashed) — a new worktree of the same commit
- * builds nothing — else the committed seed, else it rebuilds. 1 when a sibling's front was adopted. */
+ * builds nothing — else the committed seed, else it rebuilds. 1 when a sibling's front was adopted.
+ * RECONCILED (2026-11-30, coordinator 7:04 PM ET follow-up): batch C's content-digest front_key() (<cache>/front/<sha256 of the
+ * committed front.sources digests>) is removed, not folded in — the merge kept this per-tree layout, which already gives
+ * its two properties (equal sources: the sibling's front adopted, no rebuild; differing: never another tree's), and a
+ * warm `vs -e` (THE -e ENTRY, keyed by tree, cwd and form) never reads the front, so a shared directory buys it no hit. */
 static int sibling_adopt(const char *fronts, const char *mine, const char *dir) {
   DIR *d = opendir(fronts);
   struct dirent *e;
@@ -304,7 +287,7 @@ static int sibling_adopt(const char *fronts, const char *mine, const char *dir) 
     snprintf(man, sizeof man, "%s/%s/front.sources", fronts, e->d_name);
     snprintf(wasm, sizeof wasm, "%s/%s/front.wasm", fronts, e->d_name);
     snprintf(names, sizeof names, "%s/%s/front.names", fronts, e->d_name);
-    if (exists(wasm) && manifest_current(man) && adopt(dir, man, strip, wasm, names)) {
+    if (exists(wasm) && manifest_current_at(man, strip) && adopt(dir, man, strip, wasm, names)) {
       fprintf(stderr, "vs: the front is %s's (its sources and this tree's are byte-identical)\n", strip);
       ok = 1;
     }
