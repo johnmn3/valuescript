@@ -146,7 +146,11 @@
                 cur (recur (+ p 4096) nil (conj out cur))
                 :else (recur (+ p 4096) nil out)))))))
 
-(defn- bake [m p d]
+(defn- bake
+  "the baked module and its counts. image? (bake-image, the native -e snapshot): no segments for the dump
+   and no memory.init — the loader maps the dump itself over memory 0 copy-on-write (vs-load --image)."
+  ([m p d] (bake m p d false))
+  ([m p d image?]
   (let [s (:bytes m) gs (mutable-globals m) gb (gblock gs)
         n (- (count d) gb)
         _ (when (or (< n 0) (not= 0 (rem n 65536))) (fail (str "the dump's length " (count d) " is not pages + " gb)))
@@ -162,7 +166,7 @@
         ;; with wasi:thread-spawn keeps PASSIVE ones: a thread's instance would re-apply an active segment to the
         ;; shared memory.
         active? (nil? (func-import m "wasi" "thread-spawn"))
-        init (if active?
+        init (if (or image? active?)
                ""
                (b/join-bytes (map (fn [[k off len]]
                                     (by 0x41 (s* off) 0x41 (s* 0) 0x41 (s* len) 0xfc (u 8) (u k) 0 0xfc (u 9) (u k)))
@@ -185,7 +189,9 @@
                                                                                     [(u 1) (u len) (subs d off (+ off len))])))
                                                           runs))))
         dcount (section-bytes 12 (u (+ nseg0 (count runs))))]
-    [(rebuild m {5 mem 10 (code-section m st entry) 11 data 12 dcount}) (count runs) n]))
+    (if image?
+      [(rebuild m {5 mem 10 (code-section m st entry)}) (count runs) n]
+      [(rebuild m {5 mem 10 (code-section m st entry) 11 data 12 dcount}) (count runs) n]))))
 
 (let [args (vec *command-line-args*) mode (get args 0)]
   (b/init-bytes!)
@@ -202,5 +208,11 @@
           [out nruns n] (bake m p (slurp (get args 3)))]
       (spit (get args 4) out)
       (println (str "eval-snap bake: " (quot n 65536) " pages · " nruns " segments · " (count out) " B")))
-    :else (do (println "usage: eval-snap instrument <in.wasm> <in.names> <out.wasm> | bake <in.wasm> <in.names> <dump> <out.wasm>")
+    (and (= mode "bake-image") (= 5 (count args)))
+    (let [m (wasm/parse (slurp (get args 1)))
+          p (or (name-index (slurp (get args 2)) "eval-any/eval-any-snap-point") (fail "no snap point in the names"))
+          [out nruns n] (bake m p (slurp (get args 3)) true)]
+      (spit (get args 4) out)
+      (println (str "eval-snap bake-image: " (quot n 65536) " pages · " nruns " nonzero runs left to the image · " (count out) " B")))
+    :else (do (println "usage: eval-snap instrument <in.wasm> <in.names> <out.wasm> | bake <in.wasm> <in.names> <dump> <out.wasm> | bake-image <in.wasm> <in.names> <dump> <out.wasm>")
               (System/exit 2))))

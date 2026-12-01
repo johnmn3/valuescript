@@ -202,8 +202,8 @@ if [ -d "$packc/vs-tools" ]; then
 fi
 
 # ── first-run programs: same cache keys the client looks up ──────────────────
-# Compile every module a fresh `bin/vs` can invoke (REPL, file run, src, tools,
-# edit, build, nREPL engine) under $XDG_CACHE_HOME, then harvest the cache into
+# Compile every module a fresh `bin/vs` can invoke (REPL engine+host, file run, src, tools,
+# edit, serve, veil-page, inspect, build, nREPL engine) under $XDG_CACHE_HOME, then harvest the cache into
 # prebuilt/ and install each wasm's AOT object. The release gate (gate.sh) then
 # runs those paths with VS_AOT_NO_COMPILE=1.
 run_to() {
@@ -281,6 +281,31 @@ run_to 600 -- "$tree/bin/vs" build --plan
 # editor (veil/edit.vs); kill once compile finishes / vs-term starts
 if [ -x "$out/vs-term" ] || [ -x "$out/vs-term.exe" ]; then
   run_to 600 -- "$tree/bin/vs" edit --no-open "$hello"
+  # serve.vs (edit-compile stem "serve")
+  if [ -f "$tree/term/hosts/browser/serve.vs" ]; then
+    echo "build-and-pack: compiling serve.vs via vs edit --browser --no-open"
+    run_to 600 -- "$tree/bin/vs" edit --browser --no-open "$hello"
+  fi
+  # veil-page (edit-compile stem "veil-page")
+  if [ -f "$tree/veil/src/veil/app/page.vs" ]; then
+    echo "build-and-pack: compiling veil-page via vs edit --dom --no-open"
+    run_to 900 -- "$tree/bin/vs" edit --dom --no-open "$hello"
+  fi
+fi
+# inspect in-tree modules (stems inspect, inspect-host, inspect-cf_sim, inspect-blob_broker,
+# inspect-thread_runtime). inspect-run requires a broker path; a stub compiles the in-tree
+# programs under the same edit-compile keys. A real atom.broker's inspect-broker key is
+# checkout-specific and is not packed here.
+if [ -f "$tree/inspect/dashboard.vs" ]; then
+  stub="$packc/inspect-broker-stub.vs"
+  printf '%s\n' '(defn -main [& _args] nil)' > "$stub"
+  echo "build-and-pack: compiling inspect programs via vs inspect --no-open (stub broker)"
+  VS_INSPECT_BROKER="$stub" run_to 900 -- "$tree/bin/vs" inspect --no-open
+  for stem in inspect inspect-host inspect-cf_sim inspect-blob_broker inspect-thread_runtime; do
+    if ! find "$packc/vs-edit" -name "${stem}-*.wasm" 2>/dev/null | grep -q .; then
+      gap "inspect warmup did not produce vs-edit/${stem}-*.wasm"
+    fi
+  done
 fi
 # nREPL engine wasm (also used by repl/vs-nrepl)
 if [ -f "$tree/repl/nrepl.vs" ]; then
@@ -300,13 +325,13 @@ harvest_dir() { # harvest_dir <cache-subdir> <prebuilt-subdir>
     tail="${rel#"$1"/}"
     mkdir -p "$dest/$(dirname "$tail")"
     cp -a "$f" "$dest/$tail"
-  done < <(cd "$packc" && find "$1" -type f \( -name '*.wasm' -o -name '*.names' -o -name '*.so' -o -name 'module.so' \))
+  done < <(cd "$packc" && find "$1" -type f \( -name '*.wasm' -o -name '*.names' -o -name '*.so' -o -name 'module.so' \) ! -name '*.building.wasm')
   # AOT every wasm so a fresh vs-aot hits prebuilt/<content-key>/$HOST/module.so
   while IFS= read -r w; do
     [ -n "$w" ] || continue
     echo "build-and-pack: harvest AOT $(basename "$w")"
     install_obj "$w" "cache-$(basename "$w" .wasm)" || gap "AOT failed for $w"
-  done < <(find "$src" -type f -name '*.wasm')
+  done < <(find "$src" -type f -name '*.wasm' ! -name '*.building.wasm')
 }
 harvest_dir vs-edit vs-edit
 harvest_dir vs-tools vs-tools
@@ -318,7 +343,7 @@ if [ -d "$packc/vs" ]; then
     [ -n "$w" ] || continue
     echo "build-and-pack: harvest AOT $(basename "$w") from vs/ cache"
     install_obj "$w" "cache-$(basename "$w" .wasm)" || gap "AOT failed for $w"
-  done < <(find "$packc/vs" -type f -name '*.wasm')
+  done < <(find "$packc/vs" -type f -name '*.wasm' ! -name '*.building.wasm')
 fi
 
 unset XDG_CACHE_HOME

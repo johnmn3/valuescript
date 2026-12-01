@@ -22,6 +22,14 @@ a clang.wasm self-build. A host with no pin, a digest mismatch, or a pin that is
 immediately (exit 69) with a message; it does not compile. `VS_PREBUILT=0` is the explicit developer self-build
 (`vs_boot`, clang.wasm). `VS_ENGINE=wasmtime` still uses the interpreter leg.
 
+Edit-compile / src-program / vs-tool write a deterministic `<stem>-<key>.building.wasm` (then rename to
+`<stem>-<key>.wasm`); vs-aot progress must never show a timestamped `repl-<key>.<ts>-N.wasm`. The pack harvests
+`vs-edit` (repl, repl-host, edit, serve, veil-page, vs-build, inspect-*), `vs-src`, `vs-tools`, and the fixture
+AOT objects, and the zero-compile gate fails on any "compiling the …" line.
+
+POSIX `-e` after the first of a commit uses the native snapshot (`vs-load --image` over a CoW `snap.img`,
+r8-native-snap; this supersedes the wasmtime dense-image path). Windows keeps wasmtime.
+
 A platform is pinned only after `toolchain/engine-prebuilt/gate.sh` passes on that host: every `bin/vs` path
 (REPL, `-e`, file run, compile, eval, count, src, dwarf, detranspile, dist, test, build, edit, inspect,
 `--help` / `--version` / `-Sdescribe`, plus `vs-aot` and `repl/vs-nrepl --help`) is run on a fresh cache with
