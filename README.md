@@ -7,3 +7,6 @@
 
     zstd -d llvm.wasm.zst -o llvm.wasm && sha256sum llvm.wasm
     zstd -dc resource.tar.zst | tar -x
+- `llvm-x86_64.wasm.zst` — zstd -19 of the slim x86_64-host module (X86;WebAssembly, MinSizeRel, --strip-all, LTO off,
+  the nine unused LLVM tools off), raw sha256 7050f451a3b634a85cecea22d2e37de7b45d998d1805b65886206d9a20089791,
+  85,981,730 B. RECEIPT-x86_64.txt is its receipt. resource.tar.zst serves every module (same headers).
