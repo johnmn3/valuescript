@@ -60,9 +60,15 @@
     (when verbose? (binding [*out* *err*] (println (str "cc-wasm: " (str/join " " argv)))))
     (h/proc-run argv opts)))
 
+(defn- pos-of
+  "the index of the first x in xs, else -1 (no .indexOf on a vector: MEASURED 2026-12-01 02:50 ET, the driver's
+   `--version` trapped RUN-TRIP form 293 indexOf)"
+  [xs x]
+  (loop [i 0 s (seq xs)] (cond (nil? s) -1 (= (first s) x) i :else (recur (inc i) (next s)))))
+
 (defn- target-of [args]
   (or (some #(when (str/starts-with? % "--target=") (subs % 9)) args)
-      (let [i (.indexOf (vec args) "-target")] (when (>= i 0) (nth args (inc i) nil)))))
+      (let [i (pos-of args "-target")] (when (>= i 0) (nth args (inc i) nil)))))
 
 (defn- defaults
   "the caller's clang args with the driver's defaults added where the caller said nothing"

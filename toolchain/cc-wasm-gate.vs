@@ -39,7 +39,9 @@
 
 (defn- host-env
   "the env the host vs-aot runs the driver with: a NATIVE CC for the driver's own native object (never the launcher:
-   CC = the launcher on a cold cache recursed without end, MEASURED 2026-12-01 00:37 ET), the host cache"
+   CC = the launcher on a cold cache recursed without end, MEASURED 2026-12-01 00:37 ET), the host cache. The
+   launcher hands the host the same CC (VS_CC_WASM_NATIVE_CC), so its runs hit the object warmed here (the cache key
+   carries the compiler: MEASURED 02:50 ET, CC unset after a gcc warm recompiled all 668 files)"
   [w]
   {"CC" native-cc "VS_AOT_CACHE" (host-cache w) "VS_ENGINE_CC" nil "VS_CC_WASM_ACTIVE" nil})
 
@@ -51,14 +53,20 @@
 
 (defn- cc! [w what args] (sh! what (concat [host "--host" "--inherit-env" "--dir" "/::/" driver "clang"] args) {:env (host-env w)}))
 
+(defn- pos-of
+  "the index of the first x in xs, else -1 (no .indexOf on a vector: MEASURED 2026-12-01 02:50 ET, the driver's
+   `--version` trapped RUN-TRIP form 293 indexOf)"
+  [xs x]
+  (loop [i 0 s (seq xs)] (cond (nil? s) -1 (= (first s) x) i :else (recur (inc i) (next s)))))
+
 (defn- include-list!
   "one compile with -v: the include search list clang.wasm used, printed line by line"
   [w args]
   (let [r (h/proc-run (vec (concat [host "--host" "--inherit-env" "--dir" "/::/" driver "clang" "-v" "-fsyntax-only"] args))
                       {:env (host-env w) :err :capture :out :null})
         ls (str/split-lines (str (:err r)))
-        from (.indexOf ls "#include <...> search starts here:")
-        to (.indexOf ls "End of search list.")]
+        from (pos-of ls "#include <...> search starts here:")
+        to (pos-of ls "End of search list.")]
     (when (or (not= 0 (:exit r)) (< from 0) (< to from))
       (throw (ex-info (str "include list: exit " (:exit r) " " (:err r)) {})))
     (doseq [l (subvec (vec ls) (inc from) to)] (println (str "include\t" (str/trim l))))))
@@ -76,13 +84,14 @@
                                        "-o" launcher]))
     (product (str a "/out/build") (cc! w "build.c" ["-O2" "-o" (str a "/out/build") (str a "/build.c")]))
     (let [ms (sh! "aot/build" [(str a "/out/build")] {:env {"CC" launcher "VS_ENGINE_CC" nil "VS_CC_WASM_HOST_CACHE" (host-cache w)
-                                                                "VS_CC_WASM_ACTIVE" nil}})]
+                                                                "VS_CC_WASM_NATIVE_CC" native-cc "VS_CC_WASM_ACTIVE" nil}})]
       (doseq [x ["vs" "vs-aot" "vs-load" "vs-term" "vs-interp" "vs-embed-native" "vs-boot"]]
         (product (str a "/out/" x) ms)))
     (let [t0 (System/currentTimeMillis)
           r (h/proc-run [(str a "/out/vs") "-e" "(+ 1 2 3)"]
                         {:env {"CC" launcher "VS_ENGINE_CC" nil "VS_AOT_CACHE" (str w "/cache-wasm")
-                               "VS_CC_WASM_HOST_CACHE" (host-cache w) "VS_CC_WASM_ACTIVE" nil}
+                               "VS_CC_WASM_HOST_CACHE" (host-cache w) "VS_CC_WASM_NATIVE_CC" native-cc
+                               "VS_CC_WASM_ACTIVE" nil}
                          :out :capture})
           dt (- (System/currentTimeMillis) t0)
           out (str/trim (str (:out r)))]
