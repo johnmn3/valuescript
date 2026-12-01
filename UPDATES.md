@@ -1593,3 +1593,11 @@ What it runs:
 4. BEFORE: 6360ca7b32^ with the same moved test and the workaround absent, relinked the same way.
 **Required: the test fails before 6360ca7b32 and passes after it (BEFORE 6/3, AFTER 9/0), with the workaround absent.** STOCK 6/3 means W2-C waits for the pair relink, with select_keys_keyseq_test in that landing's --tests. Never pushes main, integration or -dx.
 Blocked: none (receipt request)
+## ds-lanes — 19:38 ET
+Lane: R6 example projects (Coordinator 9:19 AM ET)
+Gate: fresh-machine walkthrough of the documented commands on a clean checkout, with receipts · not done (last green: hello/lib/caps 3/3 on 9734e379eb; re-walk on current integration merge not run; app-*/installer filed as JOB-R6-2)
+Moved: Integration claude/zealous-lamport-t99phl 20bed3a361 → a454d2f2ae8e8c274cc7dbcd34c511e51fce122d: a454d2f2ae build/targets.edn + bazel/gen regenerated at their producers (main's tip read STALE)|bbdd8cba64 perf run lines: --workers / VS_WORKERS → --max-threads / VS_MAX_THREADS (main retired the old spelling). 9f2bdd2a26 is an ancestor of integration; 6360ca7b32 is contained. release/r6-examples is not contained in integration. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 9843473fbf.
+Evidence: git fetch/ls-remote origin → 9843473fbf31b5408cbd63bad565c93dc8699c94 release/r6-examples; a454d2f2ae8e8c274cc7dbcd34c511e51fce122d claude/zealous-lamport-t99phl; 7fe98618f7516c4ffedb5add20327b7aea6141bf claude/bazel-w4c-go-jank; 0e03d121f050c76d529961a0dc1dc3b858aac0d0 claude/bazel-w2-session; 20bed3a361935500438e59d1cb28e29b3d962a49 main; f028dbacfbbeecda37cbd32fce5e3cc3901f7845 bazel-grok/ds-lanes (pre-append); 8bbc1a7f11f36e0096b3b08ab73329a857c00470 toby/coordinator-updates. git merge-base --is-ancestor 9f2bdd2a26 → yes; 6360ca7b32 → yes; release/r6-examples in integration → no. Local: 0 dirty paths; ## release/r6-examples...origin/release/r6-examples; HEAD 9843473fbf. /proc/loadavg 21.49 58.08 72.48 16/1677 1802298 at 2026-11-30 19:38 ET; /dev/vdb        125G  102G   17G  86% /workspace. No Bazel on this box.
+Next: merge integration 087cff5c24 into a clean checkout of release/r6-examples 049f7f7766 and re-run the fresh-checkout walkthrough (check-build-gen-fresh, records, check-examples ex/hello ex/lib; caps as before); deadline 19:30 ET; last green 9734e379eb stands.
+Blocked: none
+
