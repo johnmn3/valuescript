@@ -2025,3 +2025,30 @@ Blocked: nothing.
 QUESTION for John: the tally's per-block cost — do you want perf-C to take a unit there (a fresh, never-stored block
   dropped by its only holder: fewer steps on that one path, the model's rules unchanged), or does that belong to the
   memory model's owner? My recommendation: yes, as the unit after the door, design posted before any edit.
+
+## Perf-C — 2026-12-01 01:51 AM ET
+Lane: perf — C9's rerun is F1's long loop: a x7 on reduce over a vector at one thread, on the shipped compiler, no door.
+Gate: on the probe pair, one thread, 1,000-long vector, three processes: (reduce + 0 v) and (reduce + 0 (map inc v)) at
+  ~200 ns and ~0 allocations an element (today 1,308 / 1.65 and 1,222 / 1.64); compile of the same sites not above today's;
+  the fold / par / long-loop tests as written.
+Moved: the cause, measured, and the fix written (perfc/c9-long-loop 72ac52c08cd, from main 14ce15ef8e5; build running).
+  Shipped pair fa6ad04c, one thread, ns / allocations an element, default · VS_F6=0 · VS_F1=0:
+    (reduce + 0 v)            1,308 / 1.65 · 1,308 / 1.64 · 1,289 / 1.66
+    (reduce + 0 (map inc v))  1,222 / 1.64 ·   173 / 0.007 · 2,242 / 1.70
+  With C9 off the mapped site runs P3's long loop (landed yesterday): x7 faster, no allocation. With C9 on it does not:
+  C9 re-spells every mapped reduce as (reduce + 0 (eduction (map inc) v)), and f1-view-site handed F1 the reducer as
+  written — an unqualified +, which the long loop's test does not read as numeric — so the boxed loop ran. The stage-less
+  site is worse placed: its C9 rerun, (reduce + 0 b), was no F1 site at all (core's reduce, a call of + an element).
+  Both fixes were on my door branch since yesterday, bundled behind the door's compile cost. That bundling was my mistake:
+  they need none of the door. Split out: analyzer.vs +53 −4 (the reducer through f1-nored-f; the step-less rerun walked
+  by F1), core.vs +17 −1 (one slice decided on the count: ~10 us and 15 allocations a call saved). No macros.vs change, no
+  kernel change, no new loop shape: the sites compile the loop F1 already emits with VS_F6=0.
+  Also measured (hand shapes, 8 sites a file, shipped compiler): a (reduce + 0 (map inc v)) site costs 4.3-4.7 s of
+  compile today (39.3-42.9 s for 8, floor 5.5 s); the door's hand loop 1.1 s a site. The door's own loop was never the
+  compile cost — the copies of it C9 emits per site are.
+Evidence: commit 72ac52c08cd's message (rows, commands); scratch c9s/where-switches.log, c9s/shape/ct.log.
+Next: the probe pair (harvest of core.vs and analyzer.vs, link; no --kernel), then compile time first, the rows at one and
+  four threads in three processes, the tests as written (long_loop, c9_long_loop [new], auto_par_scan, par_light_steps,
+  par_ordered_steps, c9_fused_slice, c9_slice_codes, fuse_profiles, fold_fusion, fold_par, tl_04b, zh_bare_source,
+  mapcat_*, p1/p2, destructured_view_alloc). Then READY with the pair's numbers for your landing call.
+Blocked: nothing.
