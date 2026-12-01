@@ -189,3 +189,13 @@ Next (fix, John 4:49 AM ET): THE MAPPED SNAPSHOT. The mesh's memory window is sp
             mprotect and munmap work per allocation (a split window is two or three). The gate's new test: with
             VS_MESH_SNAP_SELFTEST=1 every restored page is written and the file's byte read back (must be unchanged),
             and the snapshot file's sha256 is the same before and after; the pass needs it (view 1, changed at 0).
+run 46620006404 (48d9c6a53c2, receipts only; read-in snapshot): PASS — t1 7748 ms (vs.cmd, 6), t2 49 ms (6), third 60;
+            snapshot map 9.3-9.8 ms, main_end 15.5-16.9 ms; five more warm 49 70 74 78 105 ms; spawn floor 12 ms.
+run 46621250409 (7e8325e6c0b, the mapped snapshot on; main f8833b03aae merged): FAIL, t2 167 ms. The view works:
+            "view 1 split 1" every warm run; selftest "view 1, 15825 pages written, the file unchanged at 15825, changed
+            at 0", file sha256 before = after (CCD49CFF…1D41). But slower: snapshot map 16.5-30 ms (read-in 9.4), and main
+            pays the view's page faults (thread_init -> main_end 11-12 ms; 0.6 read in); warm 93-118 ms. First run 6 in
+            6518 ms. traps p 134 · g 134 · a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot
+            snapshot and runs main every time (no answer replayed).
+            Next (fix): the view is opt-in (VS_MESH_SNAP_VIEW=1; the window is split only then); the read-in path is the
+            default again; the gate's selftest runs with the view on (its correctness stays tested).

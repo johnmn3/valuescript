@@ -130,11 +130,11 @@ jobs:
           Get-ChildItem -Recurse -Include *.snap,*.dll,prog.threads.wasm "$env:USERPROFILE\.cache\vs","$env:USERPROFILE\.cache\vs-hosts" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'mesh|run-e|snap' } | ForEach-Object { "  $($_.Length) B $($_.FullName)" } | Tee-Object -Append $r
           $env:VS_INPROC_MESH_OFF = '1'; $tf = 1..3 | ForEach-Object { [int](Measure-Command { & "$out\vs.exe" -e "(+ 1 2 3)" | Out-String }).TotalMilliseconds }; Remove-Item Env:VS_INPROC_MESH_OFF
           "three warm runs, the mesh spawned (VS_INPROC_MESH_OFF=1): $($tf -join ' ') ms" | Tee-Object -Append $r
-          # THE MAPPED SNAPSHOT'S TEST: every restored page written (VS_MESH_SNAP_SELFTEST=1: a byte flipped, the file read
+          # THE MAPPED SNAPSHOT'S TEST (VS_MESH_SNAP_VIEW=1: the view is opt-in): every restored page written (VS_MESH_SNAP_SELFTEST=1: a byte flipped, the file read
           # back), and the snapshot file's sha256 the same before and after: the heap's writes never reach the file
           $sf = Get-ChildItem "$env:USERPROFILE\.cache\vs-hosts\vs-embed-native-mesh" -Filter '*-snap2s-*.snap' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
           $h0 = if ($sf) { (Get-FileHash $sf.FullName).Hash } else { 'none' }
-          $env:VS_MESH_SNAP_SELFTEST = '1'; $env:VS_MESH_STATS = '1'; $sz = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; $cz = $LASTEXITCODE; Remove-Item Env:VS_MESH_SNAP_SELFTEST, Env:VS_MESH_STATS
+          $env:VS_MESH_SNAP_VIEW = '1'; $env:VS_MESH_SNAP_SELFTEST = '1'; $env:VS_MESH_STATS = '1'; $sz = & "$out\vs.exe" -e "(+ 1 2 3)" 2>&1 | Out-String; $cz = $LASTEXITCODE; Remove-Item Env:VS_MESH_SNAP_VIEW, Env:VS_MESH_SNAP_SELFTEST, Env:VS_MESH_STATS
           $h1 = if ($sf) { (Get-FileHash $sf.FullName).Hash } else { 'none' }
           $selfok = ($cz -eq 0 -and $sz -match 'selftest: view 1, [1-9][0-9]* pages written' -and $sz -match 'changed at 0' -and $h0 -ne 'none' -and $h0 -eq $h1)
           "snapshot selftest: exit $cz [$($sz.Trim() -replace '\s+', ' ')] file sha256 before $h0 after $h1 -> $(if ($selfok) { 'ok' } else { 'FAIL' })" | Tee-Object -Append $r

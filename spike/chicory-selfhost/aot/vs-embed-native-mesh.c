@@ -354,12 +354,16 @@ static void mboot_env_key(char out[17]) {
 /* THE MAPPED SNAPSHOT (Windows): the window split at 1 GiB after memory_new (vs_window_split: the doorbell page, at
  * 2 GiB - 64 KiB, in the second reservation, untouched by the remap), and the snapshot mapped copy-on-write over the
  * first (vs_map_snapshot) instead of committed and read in (15-17 ms of a 57 ms warm run: Actions run 46618530650).
- * Not mapped (older Windows, a size or alignment it cannot take, VS_MESH_SNAP_VIEW=0): the read-in path below, as
+ * Not mapped (older Windows, a size or alignment it cannot take, VS_MESH_SNAP_VIEW unset): the read-in path below, as
  * before. The pages after the snapshot are fresh zeros: what ran before the restore wrote below the snapshot's end
  * (the instances' data and the thread blocks: msnap_write keeps through the TCB) and the doorbell page. */
 static int m_split, m_snap_view;
 #define MESH_SPLIT ((size_t) 1 << 30)
-static int msnap_view_on(void) { return !(getenv("VS_MESH_SNAP_VIEW") && !strcmp(getenv("VS_MESH_SNAP_VIEW"), "0")); }
+/* opt-in (VS_MESH_SNAP_VIEW=1), MEASURED Actions run 46621250409 (2 cores): the view maps in 16.5 ms where the read-in
+ * path takes 9.4, and main then pays its pages' faults (thread_init -> main_end 0.6 ms read in, 11-12 ms mapped): a
+ * warm run 93-118 ms mapped against 49-74 read in. Its correctness is the gate's selftest (every page written, the
+ * file unchanged). */
+static int msnap_view_on(void) { return getenv("VS_MESH_SNAP_VIEW") && !strcmp(getenv("VS_MESH_SNAP_VIEW"), "1"); }
 /* VS_MESH_SNAP_SELFTEST=1: every restored page written (its first byte flipped and put back: a view's page copied),
  * and the file's byte read back after each write: the snapshot file must not change (MAP_PRIVATE's promise) */
 static void msnap_selftest(int fd, size_t flen) {
