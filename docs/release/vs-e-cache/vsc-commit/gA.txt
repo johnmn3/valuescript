@@ -1,0 +1,12 @@
+commit 14ce15ef8e5d5157b0b97d6da79bc68b1b35054d aot/out: none
+bin/vs -e (+ 1 2 3) -> '6' rc=0 149086 ms load 24.20
+bin/vs -e (+ 1 2 3) -> '6' rc=0 74 ms load 24.20
+bin/vs -e (+ 1 2 3) -> '6' rc=0 72 ms load 24.18
+bin/vs -e (+ 1 2 3) -> '6' rc=0 47 ms load 24.18
+bin/vs -e (+ 1 2 3) -> '6' rc=0 70 ms load 24.18
+bin/vs -e (+ 1 2 3) -> '6' rc=0 54 ms load 24.18
+bin/vs -e (+ 1 2 3) -> '6' rc=0 60 ms load 24.18
+entry /workspace/jcb-r/g/gA/cache/vs/run-e-leg/3231429616/14ce15ef8e5d5157b0b97d6da79bc68b1b35054d/e.cwasm
+wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /workspace/jcb-r/g/gA/repo::/ --allow-precompiled /workspace/jcb-r/g/gA/cache/vs/run-e-leg/3231429616/14ce15ef8e5d5157b0b97d6da79bc68b1b35054d/e.cwasm -> '6' rc=0 41 ms load 24.18
+wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /workspace/jcb-r/g/gA/repo::/ --allow-precompiled /workspace/jcb-r/g/gA/cache/vs/run-e-leg/3231429616/14ce15ef8e5d5157b0b97d6da79bc68b1b35054d/e.cwasm -> '6' rc=0 44 ms load 24.18
+wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /workspace/jcb-r/g/gA/repo::/ --allow-precompiled /workspace/jcb-r/g/gA/cache/vs/run-e-leg/3231429616/14ce15ef8e5d5157b0b97d6da79bc68b1b35054d/e.cwasm -> '6' rc=0 43 ms load 24.18
