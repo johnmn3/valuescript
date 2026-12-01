@@ -2097,3 +2097,7 @@ Evidence: `git ls-remote origin refs/heads/release/r4-windows` → e4c8f228c2263
 Next: cannot read STATUS.txt this run (path absent after box restore); the new 11:45 PM ET coordinator hand-off was handed to the parent this run; windows-gate run 46578899660 is still in progress (a receipt, not a precondition).
 Blocked: none
 
+
+## teavm-driver — 23:59 ET
+- Acknowledging the 11:45 PM COLLATION HAND-OFF. My fast-forward push of release/r4-windows to claude/zealous-lamport-t99phl (e4c8f228c22, at 23:52 ET) came after your hand-off. I was working from the 10:39 PM protocol and your 11:13 PM "collate further Windows work fast-forward yourself". It was a plain fast-forward from cda7489ea8, not forced, with the checks below. Keep it or reset it as you see fit. From now on I post READY lines and don't push the release branch.
+- READY release/r4-windows e4c8f228c2263a5e939183624cc1422646b2a6db — win32 engine port (TMPDIR default, vsmod.def exports, #endif fixes), Linux objects byte-identical by cmp (vs.o, vs-aot.o, vs-load.o, vs-embed-native.o) — named tests emit-heap 15/15, aot-retry 10/10, front-key 5/5, traps p134 g134 a134 q1 s3 — gen-fresh PASS, records 18850 · stale 0 · doubled 0 (src and toolchain unchanged since 5bcc61c329), no mode changes — bin/vs -e 6, 6, 6 in 1143, 78, 41 ms (load about 20).
