@@ -40,6 +40,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#ifndef _WIN32
+#include <sys/select.h>
+#endif
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
@@ -1054,6 +1057,287 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
   free(stats);
 }
 
+#ifndef _WIN32
+/* THE -e SNAPSHOT (John 3:20 AM ET 2026-12-01: "save a pre-initialised evaluator per commit, so an unseen `vs -e`
+ * expression skips the ~180 ms load/init"). The entry above is a form's own compiled program, so every NEW form paid a
+ * compile (MEASURED 3:07 AM ET: 3.5 s on John's Mac; 0.9-2.0 s on the native front here). The snapshot is one module for
+ * every form: toolchain/eval-any.vs (the REPL's evaluator, vs.repl.session, with scripts/eval-render.vs defined once)
+ * run up to its snap point, its memory and globals dumped and baked back in as data by toolchain/eval-snap.vs (a .vs
+ * wizer), then compiled by wasmtime. A run restores the image and evaluates VS_E_FORM: 25-31 ms at load ~10.
+ *   <cache home>/vs/run-e-snap/<sha256 of vs-e-snap-v1\n<tree>\n<cwd>\n<env>>/  snap.cwasm, env, commit (written last)
+ * FRESHNESS IS THE COMMIT: `commit` names the commit it was built at, on a clean tree, and it runs only when that is HEAD
+ * under a clean stamp; a new commit is built in the background by THIS build (the old build builds the new) on the first
+ * -e miss there, and the form is the compiled route's meanwhile. Any exit but 0 (75: the form raised, or the image
+ * cannot read it) is the compiled route's too: nothing the snapshot printed is shown, so a throw prints as it always did.
+ * Not taken: -- args, -q, VS_REPL / :vs/repl, a form naming `exit` (the evaluator's exit would drop the buffered output),
+ * the caches turned off (eval_slot), VS_E_SNAP=0, no wasmtime (WASMTIME_BIN or PATH). */
+static const char *SNAP_W[] = {"-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W",
+                               "max-wasm-stack=67108864", 0};
+static int snap_wasmtime(char *out, size_t n) {
+  const char *w = getenv("WASMTIME_BIN"), *p = getenv("PATH");
+  if (w && *w) { snprintf(out, n, "%s", w); return access(out, X_OK) == 0; }
+  for (const char *s = p ? p : ""; *s;) {
+    const char *e = strchr(s, ':');
+    size_t l = e ? (size_t) (e - s) : strlen(s);
+    if (l) { snprintf(out, n, "%.*s/wasmtime", (int) l, s); if (access(out, X_OK) == 0) return 1; }
+    s += l + (e ? 1 : 0);
+  }
+  return 0;
+}
+static int snap_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
+/* what the image's initialisation may read: every VS_* / VALUESCRIPT_* / XDG_* variable, HOME, TMPDIR and
+ * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM) left out */
+static char *snap_env(void) {
+  size_t n = 0, len = 1;
+  for (char **e = environ; *e; e++) n++;
+  char **v = calloc(n + 1, sizeof *v);
+  size_t k = 0;
+  for (char **e = environ; v && *e; e++) {
+    const char *s = *e;
+    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10)) continue;
+    if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) ||
+        !strncmp(s, "TMPDIR=", 7) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
+  }
+  char *t = v ? malloc(len) : 0;
+  if (t) {
+    qsort(v, k, sizeof *v, snap_cmp);
+    size_t o = 0;
+    t[0] = 0;
+    for (size_t i = 0; i < k; i++) o += (size_t) sprintf(t + o, "%s\n", v[i]);
+  }
+  free(v);
+  return t;
+}
+/* the snapshot's directory for this tree, working directory and environment; 0 when this line is not one it takes */
+static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
+  char slot[PATH_MAX + 128], home[PATH_MAX], hex[65];
+  int dd;
+  long workers;
+  const char *x = getenv("VS_E_SNAP"), *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (argc != 3 || (x && !strcmp(x, "0")) || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0) return 0;
+  if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return 0;
+  char *env = snap_env();
+  if (!env) return 0;
+  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
+  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
+  sha256 s;
+  sha_init(&s);
+  sha_update(&s, "vs-e-snap-v1\n", 13);
+  sha_update(&s, ROOT, strlen(ROOT));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, CWD, strlen(CWD));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, env, strlen(env));
+  sha_hex(&s, hex);
+  free(env);
+  snprintf(dir, dn, "%s/vs/run-e-snap/%s", home, hex);
+  return 1;
+}
+/* av run: stdin /dev/null when logging (logfd), else ours; stdout captured (out, olen), else to the file `outp`, else
+ * to logfd; stderr captured (err, elen), else to logfd. The exit code, or -1 when it could not start */
+static int snap_spawn(char **av, const char *outp, int logfd, char **out, size_t *olen, char **err, size_t *elen) {
+  int po[2] = {-1, -1}, pe[2] = {-1, -1};
+  if ((out && pipe(po)) || (err && pipe(pe))) return -1;
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  if (logfd >= 0) posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
+  if (out) { posix_spawn_file_actions_adddup2(&fa, po[1], 1); posix_spawn_file_actions_addclose(&fa, po[0]); posix_spawn_file_actions_addclose(&fa, po[1]); }
+  else if (outp) posix_spawn_file_actions_addopen(&fa, 1, outp, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  else if (logfd >= 0) posix_spawn_file_actions_adddup2(&fa, logfd, 1);
+  if (err) { posix_spawn_file_actions_adddup2(&fa, pe[1], 2); posix_spawn_file_actions_addclose(&fa, pe[0]); posix_spawn_file_actions_addclose(&fa, pe[1]); }
+  else if (logfd >= 0) posix_spawn_file_actions_adddup2(&fa, logfd, 2);
+  pid_t pid;
+  int r = posix_spawn(&pid, av[0], &fa, 0, av, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  if (out) close(po[1]);
+  if (err) close(pe[1]);
+  if (r != 0) { if (out) close(po[0]); if (err) close(pe[0]); return -1; }
+  size_t cap[2] = {65536, 4096}, len[2] = {0, 0};
+  char *b[2] = {out ? malloc(cap[0]) : 0, err ? malloc(cap[1]) : 0};
+  int fd[2] = {out ? po[0] : -1, err ? pe[0] : -1};
+  while (fd[0] >= 0 || fd[1] >= 0) {   /* both pipes drained together: neither child write blocks */
+    fd_set rs;
+    FD_ZERO(&rs);
+    int mx = -1;
+    for (int i = 0; i < 2; i++) if (fd[i] >= 0) { FD_SET(fd[i], &rs); if (fd[i] > mx) mx = fd[i]; }
+    if (select(mx + 1, &rs, 0, 0, 0) < 0) { if (errno == EINTR) continue; break; }
+    for (int i = 0; i < 2; i++) {
+      if (fd[i] < 0 || !FD_ISSET(fd[i], &rs)) continue;
+      if (len[i] == cap[i]) { char *nb = realloc(b[i], cap[i] * 2); if (!nb) die(71, "the run's output", "out of memory"); b[i] = nb; cap[i] *= 2; }
+      ssize_t k = read(fd[i], b[i] + len[i], cap[i] - len[i]);
+      if (k < 0 && errno == EINTR) continue;
+      if (k <= 0) { close(fd[i]); fd[i] = -1; } else len[i] += (size_t) k;
+    }
+  }
+  for (int i = 0; i < 2; i++) if (fd[i] >= 0) close(fd[i]);
+  int st;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  if (out) { *out = b[0]; *olen = len[0]; }
+  if (err) { *err = b[1]; *elen = len[1]; }
+  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+}
+/* the snapshot run for this command line, printed as run_eval_file_bb prints (eval_exec's rule); -1 when not taken or
+ * when its exit is not 0 (the compiled route's then, nothing of this run shown) */
+static int snap_run(int argc, char **argv, const char *head) {
+  char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], w[PATH_MAX + 16], *envt, *mine;
+  if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return -1;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (!read_line(f, c, sizeof c) || strcmp(c, head) || !snap_wasmtime(w, sizeof w)) return -1;
+  snprintf(f, sizeof f, "%s/env", dir);
+  envt = slurp(f, 0);
+  mine = snap_env();
+  int same = envt && mine && !strcmp(envt, mine);
+  free(envt);
+  free(mine);
+  snprintf(f, sizeof f, "%s/snap.cwasm", dir);
+  if (!same || !exists(f)) return -1;
+  char *av[24];
+  int n = 0;
+  av[n++] = w;
+  av[n++] = "run";
+  for (int i = 0; SNAP_W[i]; i++) av[n++] = (char *) SNAP_W[i];
+  av[n++] = "-S";
+  av[n++] = "inherit-env=y";
+  av[n++] = "--dir";
+  av[n++] = "/::/";
+  av[n++] = "--allow-precompiled";
+  av[n++] = f;
+  av[n] = 0;
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_E_FORM", argv[2], 1);
+  char *out = 0, *err = 0;
+  size_t len = 0, elen = 0;
+  int rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
+  unsetenv("VS_E_FORM");
+  if (rc != 0) { free(out); free(err); return -1; }
+  if (elen) fwrite(err, 1, elen, stderr);
+  while (len && out[len - 1] == '\n') len--;
+  if (!(len == 0 || (len == 3 && !memcmp(out, "nil", 3)))) {
+    if (len >= 4 && !memcmp(out + len - 4, "\nnil", 4)) len -= 4;
+    fwrite(out, 1, len, stdout);
+    fputc('\n', stdout);
+  }
+  fflush(stdout);
+  fflush(stderr);
+  free(out);
+  free(err);
+  return 0;
+}
+/* a step of the build, logged; 1 when it exited 0 */
+static int snap_step(int log, const char *outp, char **av) {
+  dprintf(log, "+");
+  for (char **a = av; *a; a++) dprintf(log, " %s", *a);
+  dprintf(log, "\n");
+  return snap_spawn(av, outp, log, 0, 0, 0, 0) == 0;
+}
+/* THE BUILD, in the background (a child of its own session, its output in <dir>/log), when this commit has no
+ * snapshot and none is being built (<dir>/building, its holder's pid; a holder that is gone is taken over). Nothing
+ * waits for it; a failure is recorded (`commit` is `<sha> failed`) and not retried at that commit. */
+static void snap_kick(int argc, char **argv, const char *head, const char *self_aot) {
+  char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], w[PATH_MAX + 16], lock[PATH_MAX + 192], lp[PATH_MAX + 200];
+  if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) return;   /* built, or failed, at this commit */
+  if (!snap_wasmtime(w, sizeof w)) return;
+  mkdirs(dir);
+  snprintf(lock, sizeof lock, "%s/building", dir);
+  snprintf(lp, sizeof lp, "%s/pid", lock);
+  if (mkdir(lock, 0755) != 0) {
+    long holder = 0;
+    FILE *pf = fopen(lp, "r");
+    if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
+    struct stat lst;
+    int gone = holder > 0 ? (kill((pid_t) holder, 0) != 0 && errno == ESRCH) : (stat(lock, &lst) == 0 && time(0) - lst.st_mtime > 30);
+    if (!gone) return;
+    unlink(lp);
+    rmdir(lock);
+    if (mkdir(lock, 0755) != 0) return;
+  }
+  fflush(stdout);
+  fflush(stderr);
+  pid_t pid = fork();
+  if (pid < 0) { rmdir(lock); return; }
+  if (pid > 0) return;
+  setsid();
+  if (fork() != 0) _exit(0);   /* the builder is nobody's child: the -e that started it returns at once */
+  { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
+  if (nice(10) < 0) {}
+  char lg[PATH_MAX + 200], vs[PATH_MAX + 16], src[PATH_MAX + 64], tool[PATH_MAX + 64], ea[PATH_MAX + 200],
+       eaw[PATH_MAX + 200], ean[PATH_MAX + 200], ins[PATH_MAX + 200], dump[PATH_MAX + 200], bak[PATH_MAX + 200],
+       cw[PATH_MAX + 200], cwt[PATH_MAX + 200], ew[PATH_MAX + 200], fail[64];
+  snprintf(lg, sizeof lg, "%s/log", dir);
+  int log = open(lg, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  int nul = open("/dev/null", O_RDWR);
+  if (log < 0 || nul < 0) _exit(1);
+  dup2(nul, 0);
+  dup2(log, 1);
+  dup2(log, 2);
+  dprintf(log, "vs -e snapshot for %s, tree %s, cwd %s\n", head, ROOT, CWD);
+  snprintf(vs, sizeof vs, "%s/out/vs", self_aot);
+  snprintf(src, sizeof src, "%s/toolchain/eval-any.vs", ROOT);
+  snprintf(tool, sizeof tool, "%s/toolchain/eval-snap.vs", ROOT);
+  snprintf(eaw, sizeof eaw, "%s/eval-any.wasm", dir);
+  snprintf(ean, sizeof ean, "%s/eval-any.names", dir);
+  snprintf(ew, sizeof ew, "%s/eval-snap.wasm", dir);
+  snprintf(ins, sizeof ins, "%s/instr.wasm", dir);
+  snprintf(dump, sizeof dump, "%s/dump.bin", dir);
+  snprintf(bak, sizeof bak, "%s/snap.wasm", dir);
+  snprintf(cwt, sizeof cwt, "%s/snap.cwasm.new", dir);
+  snprintf(cw, sizeof cw, "%s/snap.cwasm", dir);
+  snprintf(ea, sizeof ea, "%s", src);
+  char *env = snap_env();
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  unsetenv("VS_E_FORM");
+  unsetenv("VS_FRONT");
+  unsetenv("VS_MESH_PREOPEN");
+  int ok = env != 0;
+  /* 1. the evaluator and the wizer, compiled by this tree's front (the old build builds the new) */
+  { char *av[] = {vs, "compile", ea, "-o", eaw, 0}; ok = ok && snap_step(log, 0, av); }
+  { char *av[] = {vs, "compile", tool, "-o", ew, 0}; ok = ok && snap_step(log, 0, av); }
+  ok = ok && exists(ean);
+  /* 2. instrumented at the snap point, run to it (the image's own fd_write dumps memory and globals), baked, compiled */
+#define WRUN(...) {w, "run", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", \
+                   "max-wasm-stack=67108864", __VA_ARGS__, 0}
+  { char *av[] = WRUN("--dir", "/::/", ew, "instrument", eaw, ean, ins); ok = ok && snap_step(log, 0, av); }
+  { char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", ins); ok = ok && snap_step(log, dump, av); }
+  { char *av[] = WRUN("--dir", "/::/", ew, "bake", eaw, ean, dump, bak); ok = ok && snap_step(log, 0, av); }
+  { char *av[] = {w, "compile", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W",
+                  "max-wasm-stack=67108864", bak, "-o", cwt, 0}; ok = ok && snap_step(log, 0, av); }
+  /* 3. its own check before it is published: (+ 1 2) prints 3 */
+  if (ok) {
+    char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", "--allow-precompiled", cwt);
+    char *out = 0;
+    size_t len = 0;
+    setenv("VS_E_FORM", "(+ 1 2)", 1);
+    ok = snap_spawn(av, 0, log, &out, &len, 0, 0) == 0 && len == 2 && !memcmp(out, "3\n", 2);
+    unsetenv("VS_E_FORM");
+    dprintf(log, "check (+ 1 2): %s\n", ok ? "3" : "FAILED");
+    free(out);
+  }
+#undef WRUN
+  /* 4. published only for the commit it began at, on a tree still clean */
+  char now[41] = "";
+  ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
+  unlink(eaw); unlink(ean); unlink(ew); unlink(ins); unlink(dump); unlink(bak);
+  { char m[PATH_MAX + 220]; snprintf(m, sizeof m, "%s/eval-snap.names", dir); unlink(m); }
+  if (ok) {
+    snprintf(f, sizeof f, "%s/env", dir);
+    ok = put_file(f, env) && rename(cwt, cw) == 0;
+  }
+  unlink(cwt);
+  snprintf(f, sizeof f, "%s/commit", dir);
+  snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : " failed");
+  put_file(f, fail);
+  dprintf(log, "%s\n", ok ? "published" : "FAILED (not retried at this commit)");
+  free(env);
+  unlink(lp);
+  rmdir(lock);
+  _exit(ok ? 0 : 1);
+}
+#endif
+
 int main(int argc, char **argv) {
 #ifdef _WIN32
   win_mark(0);
@@ -1139,7 +1423,14 @@ int main(int argc, char **argv) {
     int stamped = *head && read_line(stamp, sv, sizeof sv) && !strncmp(sv, head, 40);   /* this commit's, clean or not */
     if (stamped && !strcmp(sv, head) && exists(cur)) {
       int rc = eval_commit(cur, argc, argv, head);
+#ifndef _WIN32
+      if (rc >= 0) { snap_kick(argc, argv, head, self_aot); return rc; }   /* a kept form: the snapshot still built for the next */
+#else
       if (rc >= 0) return rc;
+#endif
+#ifndef _WIN32
+      if ((rc = snap_run(argc, argv, head)) >= 0) return rc;   /* THE -e SNAPSHOT: an unseen form, this commit's image */
+#endif
       clean = 1;
     }
     mkdirs(dir);
@@ -1204,7 +1495,11 @@ int main(int argc, char **argv) {
 #ifdef _WIN32
   win_mark(2);
 #endif
-  { int rc = eval_fast(front, argc, argv, head, clean); if (rc >= 0) return rc; }   /* THE -e ENTRY: a standing one runs here */
+  { int rc = eval_fast(front, argc, argv, head, clean);   /* THE -e ENTRY: a standing one runs here */
+#ifndef _WIN32
+    if (rc >= 0 && clean) snap_kick(argc, argv, head, self_aot);
+#endif
+    if (rc >= 0) return rc; }
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);
@@ -1224,6 +1519,10 @@ int main(int argc, char **argv) {
       while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
       int rc = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
       eval_certify_after(front, argc, argv, head);
+#ifndef _WIN32
+      snap_kick(argc, argv, head, self_aot);   /* this commit's snapshot, built in the background for the next form (after
+                                                 * the front's own work: a first launch builds the front's object first) */
+#endif
       return rc;
     }
   }

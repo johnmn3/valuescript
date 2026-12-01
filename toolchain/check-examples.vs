@@ -5,8 +5,11 @@
 
        vs-aot --host --inherit-env --dir /::/ check-examples.wasm <vsroot> <example>…     (example: ex/hello)
 
-   Each README starts at <vsroot> — the root of a fresh clone, as a reader starts — with the host's environment plus
-   VS_ENGINE=wasmtime; `cd` and `export` steps move the directory and the environment for the steps after them. Every
+   Each README starts at <vsroot> — the root of a fresh clone, as a reader starts — with the host's environment and
+   nothing added (no VS_ENGINE: a reader's `vs` is the native front when it is built, and only the native front has
+   `vs dist`; with VS_ENGINE=wasmtime forced, ex/app-static's `vs dist static` answered `unknown verb 'dist'`, exit 2 —
+   MEASURED 2026-12-01 02:54 AM ET on main 14ce15ef8e); `cd` and `export` steps move the directory and the environment
+   for the steps after them. Every
    command runs under `timeout 180` (John's ~3 min rule): a step that runs longer FAILS, naming the cap. A README with
    no step FAILS. One line a step, then `EXAMPLE <example>: <passed>/<steps> -> PASS|FAIL`, and last
    `CHECK-EXAMPLES: <passed>/<examples> -> PASS|FAIL`; exit 0 only when every step of every example holds · 2 usage.
@@ -58,7 +61,7 @@
   (let [text (try (slurp (str root "/" ex "/README.md")) (catch Exception e nil))
         steps (if (string? text) (rc/blocks text) [])]
     (println (str "EXAMPLE " ex " — " (count steps) " step(s) from " ex "/README.md"))
-    (loop [ss steps st {:cwd root :env {"VS_ENGINE" "wasmtime"}} n 0]
+    (loop [ss steps st {:cwd root :env {}} n 0]
       (if (empty? ss)
         (let [pass (and (pos? (count steps)) (= n (count steps)))]
           (println (str "EXAMPLE " ex ": " n "/" (count steps) " -> " (if pass "PASS" "FAIL")))

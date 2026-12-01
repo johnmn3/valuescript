@@ -1,0 +1,17 @@
+2
+2
+2
+1021
+V 0 409 1585
+V 1 612 1617
+S 0 0 0 0
+E 708 14543 0 0
+Z 5927 2327809 4085 10012
+I 988 1575 1696 12949
+B 974 1513 65 35269
+L 1991133 19 5 18
+LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-c9-site-e)
+dist: jvm /home/box/dsl/r6/ex/app-jvm/hello.leg.jar 1992683 B sha256 47219621cd05ff5f1d6957362d81fb1c3e542ef69bbafcd4afc090d121e8a6e8 (caps wasi:cli/environment,wasi:cli/exit,wasi:cli/stderr,wasi:cli/stdin,wasi:cli/stdout,wasi:clocks/monotonic-clock,wasi:clocks/wall-clock,wasi:filesystem/preopens,wasi:filesystem/types,wasi:io/poll,wasi:io/streams,wasi:random/random)
+Reflection warning, vs/host/endive_jit.clj:309:36 - reference to field typeSection can't be resolved.
+Reflection warning, vs/host/endive_jit.clj:309:26 - call to method getType can't be resolved (target class is unknown).
+endive-uber: /home/box/dsl/r6/ex/app-jvm/hello.jar 6536711 B, 4763 entries

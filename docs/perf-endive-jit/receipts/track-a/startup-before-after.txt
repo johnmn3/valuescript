@@ -1,0 +1,48 @@
+Track A boot AOT: this-box before/after wall times for a warm module-cache hit of clojure -M:endive-wasm-run <wasm> -O --cache, fib and mini.core, n=9 medians, JDK 25.0.5.1+2. BEFORE = class-cache launcher on 065bcadc865 (no host jar / AOT cache). AFTER = a63c963aaeb (host jar + -XX:AOTCache, after the first-run pre-cache). All 36 timed runs were :hit and printed 196418 / :mini.core/ok. 2026-12-01, America/New_York.
+
+BEFORE (03:31:09–03:31:29 EST, load 14.13 → 16.08; mem ~4.4–4.6 GiB available)
+warmup (cache miss): fib 196418, mini :mini.core/ok
+fib run1 1565 ms out=196418
+fib run2 1035 ms out=196418
+fib run3 1061 ms out=196418
+fib run4 1076 ms out=196418
+fib run5 1032 ms out=196418
+fib run6 1066 ms out=196418
+fib run7 834 ms out=196418
+fib run8 1083 ms out=196418
+fib run9 1663 ms out=196418
+mini run1 1326 ms out=:mini.core/ok
+mini run2 970 ms out=:mini.core/ok
+mini run3 857 ms out=:mini.core/ok
+mini run4 878 ms out=:mini.core/ok
+mini run5 1014 ms out=:mini.core/ok
+mini run6 1458 ms out=:mini.core/ok
+mini run7 797 ms out=:mini.core/ok
+mini run8 875 ms out=:mini.core/ok
+mini run9 877 ms out=:mini.core/ok
+medians: fib 1066 ms, mini 878 ms
+
+AFTER (03:32:25–03:32:41 EST, load 17.45 → 17.96; mem ~6.5 GiB available)
+warmup fib: pre-cached vs.host.boot (55 class files, 76 ms); packed 436 classes into .work/host/host.jar (85 ms); AOT cache .work/host/endive-wasm-run.aot trained (32489472 bytes, 3380 ms); out=196418
+warmup mini: out=:mini.core/ok (AOT already trained)
+fib run1 406 ms out=196418
+fib run2 414 ms out=196418
+fib run3 385 ms out=196418
+fib run4 481 ms out=196418
+fib run5 393 ms out=196418
+fib run6 471 ms out=196418
+fib run7 547 ms out=196418
+fib run8 377 ms out=196418
+fib run9 370 ms out=196418
+mini run1 478 ms out=:mini.core/ok
+mini run2 505 ms out=:mini.core/ok
+mini run3 368 ms out=:mini.core/ok
+mini run4 392 ms out=:mini.core/ok
+mini run5 386 ms out=:mini.core/ok
+mini run6 339 ms out=:mini.core/ok
+mini run7 372 ms out=:mini.core/ok
+mini run8 379 ms out=:mini.core/ok
+mini run9 371 ms out=:mini.core/ok
+medians: fib 406 ms, mini 379 ms
+
+Speedup (warm hit medians): fib 1066 → 406 ms (2.6×); mini 878 → 379 ms (2.3×). Named test boot-test: 1 test, 22 assertions, 0 failures (03:32 ET).
