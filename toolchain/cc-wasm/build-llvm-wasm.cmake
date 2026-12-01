@@ -1,7 +1,7 @@
 # toolchain/cc-wasm/build-llvm-wasm.cmake — builds clang+lld as ONE wasm32-wasip1 multicall module (llvm.wasm)
 # with the X86, AArch64 and WebAssembly backends. No bash, no python: run it with
 #
-#   cmake -DWORK=<scratch dir> [-DTARGETS="X86;WebAssembly"|"AArch64;WebAssembly"] [-DJOBS=8] [-DLTO=ON] [-DOPT=size|speed] [-DKEEP_SCRATCH=ON] [-DHOST_CC=cc -DHOST_CXX=c++] -P toolchain/cc-wasm/build-llvm-wasm.cmake
+#   cmake -DWORK=<scratch dir> [-DTARGETS="X86;WebAssembly"|"AArch64;WebAssembly"] [-DJOBS=8] [-DLTO=ON] [-DOPT=size|speed] [-DASSERTIONS=ON|OFF] [-DKEEP_SCRATCH=ON] [-DHOST_CC=cc -DHOST_CXX=c++] -P toolchain/cc-wasm/build-llvm-wasm.cmake
 #
 # Recipe: YoWASP/clang build.sh @ codeberg.org/YoWASP/clang 36ccffbca647c590fe607a5221cfd8a9b0127aa4 (ISC), same
 # options, ONE change: LLVM_TARGETS_TO_BUILD = X86;AArch64;WebAssembly (upstream: WebAssembly).
@@ -21,7 +21,9 @@ if(NOT DEFINED LTO)
   set(LTO ON)
 endif()
 # OPT: the module's own optimization. size (default) = MinSizeRel (-Os, the slim modules of 2026-12-01 06:16 ET);
-# speed = Release with -O2 (clang.wasm compiles faster; John 2026-12-01 11:33 AM ET), still strip-all and under 100 MiB.
+# speed = Release with -O2 (clang.wasm compiles faster; John 2026-12-01 11:33 AM ET), still strip-all.
+# ASSERTIONS: default ON (the YoWASP recipe). OFF can shrink the module (the -O2 raw files are over GitHub's 100 MiB
+# limit) and may make clang.wasm faster; John 2026-12-01 12:41 PM ET.
 if(NOT OPT)
   set(OPT size)
 endif()
@@ -31,6 +33,12 @@ elseif(OPT STREQUAL "size")
   set(R8_BUILD_TYPE MinSizeRel)
 else()
   message(FATAL_ERROR "OPT ${OPT}: size or speed")
+endif()
+if(NOT DEFINED ASSERTIONS)
+  set(ASSERTIONS ON)
+endif()
+if(NOT ASSERTIONS STREQUAL "ON" AND NOT ASSERTIONS STREQUAL "OFF")
+  message(FATAL_ERROR "ASSERTIONS ${ASSERTIONS}: ON or OFF")
 endif()
 # wasi-sdk 32, one pin per build host (PIN.md), chosen by CMAKE_HOST_SYSTEM_NAME + CMAKE_HOST_SYSTEM_PROCESSOR (in -P
 # script mode the processor is unset, so it falls back to cmake_host_system_information OS_PLATFORM).
@@ -68,6 +76,9 @@ else()
 endif()
 if(OPT STREQUAL "speed")
   string(APPEND TAG "-o2")   # its own file name, so a cache holding the -Os module never mistakes one for the other
+endif()
+if(ASSERTIONS STREQUAL "OFF")
+  string(APPEND TAG "-noassert")
 endif()
 file(MAKE_DIRECTORY ${WORK} ${WORK}/out)
 
@@ -203,7 +214,7 @@ set(init_txt [=[
 set(CMAKE_BUILD_TYPE "@R8_BUILD_TYPE@" CACHE STRING "")
 set(CMAKE_C_FLAGS_RELEASE "-O2 -DNDEBUG" CACHE STRING "")
 set(CMAKE_CXX_FLAGS_RELEASE "-O2 -DNDEBUG" CACHE STRING "")
-set(LLVM_ENABLE_ASSERTIONS "ON" CACHE STRING "")
+set(LLVM_ENABLE_ASSERTIONS "@R8_ASSERTIONS@" CACHE STRING "")
 set(LLVM_BUILD_SHARED_LIBS "OFF" CACHE STRING "")
 set(LLVM_ENABLE_PIC "OFF" CACHE STRING "")
 set(LLVM_BUILD_STATIC "ON" CACHE STRING "")
@@ -328,6 +339,7 @@ set(LLVM_TARGETS_TO_BUILD "@R8_TARGETS@" CACHE STRING "")
 ]=])
 string(REPLACE "@R8_TARGETS@" "${TARGETS}" init_txt "${init_txt}")
 string(REPLACE "@R8_BUILD_TYPE@" "${R8_BUILD_TYPE}" init_txt "${init_txt}")
+string(REPLACE "@R8_ASSERTIONS@" "${ASSERTIONS}" init_txt "${init_txt}")
 write_if_changed(${WORK}/llvm-wasm-init.cmake "${init_txt}")
 if(NOT EXISTS ${WORK}/build/build.ninja)
   run(cmake -G Ninja -B ${WORK}/build -S ${SRC}/llvm -C ${WORK}/llvm-wasm-init.cmake
@@ -343,6 +355,10 @@ file(STRINGS ${WORK}/build/CMakeCache.txt have REGEX "^LLVM_TARGETS_TO_BUILD:")
 set(retarget "")
 if(NOT have STREQUAL want)
   string(APPEND retarget "set(LLVM_TARGETS_TO_BUILD \"${TARGETS}\" CACHE STRING \"\" FORCE)\n")
+endif()
+file(STRINGS ${WORK}/build/CMakeCache.txt have_as REGEX "^LLVM_ENABLE_ASSERTIONS:")
+if(NOT have_as MATCHES "=${ASSERTIONS}$")
+  string(APPEND retarget "set(LLVM_ENABLE_ASSERTIONS \"${ASSERTIONS}\" CACHE STRING \"\" FORCE)\n")
 endif()
 foreach(t AR CXXFILT DWARFDUMP NM OBJCOPY OBJDUMP READOBJ SIZE SYMBOLIZER)
   file(STRINGS ${WORK}/build/CMakeCache.txt on REGEX "^LLVM_TOOL_LLVM_${t}_BUILD:[A-Z]+=(ON|TRUE)$")
@@ -405,7 +421,7 @@ file(SHA256 ${WORK}/out/llvm-${TAG}.wasm sha)
 file(SIZE ${WORK}/out/llvm-${TAG}.wasm sz)
 string(TIMESTAMP t "%Y-%m-%dT%H:%M:%S")
 cmake_host_system_information(RESULT host QUERY HOSTNAME)
-file(WRITE ${WORK}/out/RECEIPT-${TAG}.txt "llvm-${TAG}.wasm sha256 ${sha} size ${sz}\nllvm ${LLVM_BASE_REPO} ${LLVM_BASE} + YoWASP a8982d303c patch ${PATCH_SHA256}\nwasi-sdk 32 ${WASI_HOST} ${WASI_SHA256}\ntargets ${TARGETS} opt ${OPT} (${R8_BUILD_TYPE}) lto ${LTO} jobs ${JOBS}\nbuilt ${t} on ${host}\n")
+file(WRITE ${WORK}/out/RECEIPT-${TAG}.txt "llvm-${TAG}.wasm sha256 ${sha} size ${sz}\nllvm ${LLVM_BASE_REPO} ${LLVM_BASE} + YoWASP a8982d303c patch ${PATCH_SHA256}\nwasi-sdk 32 ${WASI_HOST} ${WASI_SHA256}\ntargets ${TARGETS} opt ${OPT} (${R8_BUILD_TYPE}) assertions ${ASSERTIONS} lto ${LTO} jobs ${JOBS}\nbuilt ${t} on ${host}\n")
 set(zline "")
 foreach(c zst gz)
   if(EXISTS ${WORK}/out/llvm-${TAG}.wasm.${c})
