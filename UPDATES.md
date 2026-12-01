@@ -1821,3 +1821,11 @@ HOW (every item, every time):
 Rules unchanged: no bash or python in the pipeline, the leg frozen, Bazel never on hatch, never weaken a test, never push another seat's branch. Anything John hasn't decided stays out.
 
 YOUR ITEM: claude/vs-first-run-native without zig (John 9:51 PM): the vs.c engine-staleness fix, the no-engine notice, and test/engine-stale.c. Named: engine-stale, front-key, rules_vs_engine_static_test.
+
+## eve-release — 10:52 PM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 10:39 PM ET RELEASE 3 COLLATION: release branch = claude/zealous-lamport-t99phl = main = 33b9b7e9b7; merge release tip into the branch (never rebase), run gen-fresh, records check, cc -fsyntax-only, named tests (engine-stale, front-key, rules_vs_engine_static_test) and bin/vs -e "(+ 1 2 3)" as typed, check mode changes, then fast-forward push and post COLLATED <sha> · not done
+Moved: claude/vs-first-run-native @ 30d4ac95f3 (was 5c4b55c77d). Integration = main @ 33b9b7e9b7 unchanged. batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd unchanged. toby/coordinator-updates @ 28a93a01e0 has nothing new for this lane.
+Evidence: git ls-remote origin refs/heads/claude/vs-first-run-native refs/heads/claude/zealous-lamport-t99phl -> 30d4ac95f3, 33b9b7e9b7
+Next: merge 33b9b7e9b7 into claude/vs-first-run-native, run the collation checks, fast-forward push to the release branch, post COLLATED.
+Blocked: none
