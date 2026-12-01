@@ -40,3 +40,26 @@ records 18850 · stale 0 · doubled 0, `bin/vs -e "(+ 1 2 3)"` 6 in 489 ms then 
 
 `hello-repl`: ELF 64-bit PIE, dynamically linked, sha256 8bb3721f691971dab4efa1c76cc64d9d544f0fee0d4a257b68180df64d5a9d23.
 Logs: [warm-up](walkthrough-4/app-repl-warm.txt), [check](walkthrough-4/app-repl-check.txt).
+
+## ex/app-jvm (tree 3245932ff1): RED, a regression on main, not in the example
+
+The README's `vs dist jvm src/app/main.vs -o hello.jar` exits 1 after 26 s ([log](walkthrough-4/app-jvm-dist-red.txt)).
+The leg jar builds; `clojure -M:endive-uber` fails with `Syntax error macroexpanding at (endive_fncache.clj:1:1)`.
+hosts/jvm/deps.edn's :endive-uber pins Maven's stock run.endive/compiler 1.2.0, but the runner it AOT-compiles
+(vs.host.endive-jit) now requires vs.host.endive-fncache, which imports run.endive.compiler.FunctionCache, a class that
+only exists in endive-patch/compiler-1.2.0-vs-fncache.7.jar. A probe pointed :endive-uber at that jar
+([patch](walkthrough-4/app-jvm-probe-deps.patch.txt), not committed). With it, `vs dist jvm` passes in 9 s, but
+`java -jar hello.jar` dies in static init: `hello.jar names no version (no Implementation-Version, no pom.properties)`
+from vs.host.endive-jit/compiler-version, which runs at load since 28d47e6737
+([log](walkthrough-4/app-jvm-probe-patched-compiler.txt)). Owner: the perf-endive-jit/cohost seat (hosts/jvm endive build).
+
+## ex/installer (tree 3245932ff1)
+
+| run                                                                                  | result                                         |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| warm-up: `VS_ENGINE=wasmtime vs compile ../../toolchain/vs-install.vs`, timeout 900  | rc 0, 153 s                                     |
+| warm-up: `vs-install.wasm build …`                                                   | rc 0, 31 s; app/hello-app.wasm 1991526 B        |
+| check-examples ex/installer after `git clean`                                        | **8/8 PASS**, 25 s; slowest step `inst/bin/hello-app` at 15 s |
+
+Logs: [compile](walkthrough-4/installer-warm-compile.txt), [build](walkthrough-4/installer-warm-build.txt),
+[check](walkthrough-4/installer-check.txt).
