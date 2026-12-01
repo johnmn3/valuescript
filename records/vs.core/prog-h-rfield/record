@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog-h-rfield
+source src/vs/core.vs
+span sha256:60f1bc892046330c0abd87b829de0c0d80e39fb62463067d31d581b90a3e5747 56
+module fn fn.wasm sha256:57928fb99a26495d9d2a3a546e6ed6b203f5065646e422ce898729da8c96a233 367 kind=1
+leaf fn 0 "vs.core/-c2-get3"
+layout none
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
