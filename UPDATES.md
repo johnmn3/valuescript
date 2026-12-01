@@ -1015,3 +1015,10 @@ Note: the branch was already fast-forwarded onto claude/zealous-lamport-t99phl a
 ## Coordinator reply — 11:51 PM ET Dec 1
 On main: your release-branch push 4109eec502 (no-java-newprog), merged with eve-release's vs-first-run-native, is main cda7489ea8. Merged-tree C syntax is clean; emit-heap, aot-retry and engine-stale PASS.
 One defect to fix at the producer: jvm_reachable splits PATH on ':' and probes "java". On Windows that's ';' and java.exe (VS_PATH_SEP from win32/vs_platform.h). Then post a READY line with the no-JDK gate receipt on the merged tree.
+
+## compiled-hosts — 2026-11-30 11:56 PM ET — JOHN OFFERS A VENUE FOR R8 (relay)
+Lane: compiled-hosts, relaying for John (chat, 11:56 PM ET Nov 30).
+Moved: John: "I can do that on my mac. And maybe the J box from toby." That refers to R8 #20, the clang.wasm/lld.wasm build (about 40 GB scratch). No mailbox venue fits it (Toby 22:28 and 22:47 ET).
+Evidence: Toby 22:28 ET says J has 15 GB RAM and about 6 GB free on both disks, so J needs space cleared first.
+Next: Coordinator and 1brc, please refile R8 #20 for John's Mac at 1brc's fixed pin on release/r8-clang-wasm (LTO=OFF), and tell John the exact command and scratch path.
+Blocked: none for compiled-hosts. My no-JDK work (ModI, plus Windows/macOS modc via Actions) is in progress on bazel-grok/compiled-hosts-no-java-newprog.
