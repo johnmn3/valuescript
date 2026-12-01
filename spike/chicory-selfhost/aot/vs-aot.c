@@ -858,7 +858,23 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
     { char *lf[] = {LINK_FLAGS}; for (size_t k = 0; k < sizeof lf / sizeof *lf; k++) argv[a++] = lf[k]; }
     argv[a++] = "-o";
     argv[a++] = tmpobj;
+#ifdef _WIN32
+    /* CreateProcess caps a command line at 32767 chars; 1319 object paths are ~160 KB: gcc reads them from a response file */
+    char rsp[4700], rspa[4710];
+    snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir);
+    FILE *rf = fopen(rsp, "wb");
+    if (!rf) die(73, "link: the response file", rsp);
+    for (int i = 0; i < n; i++) {
+      fputc('"', rf);
+      for (const char *c = objs[i]; *c; c++) { if (*c == '\\' || *c == '"') fputc('\\', rf); fputc(*c, rf); }
+      fputs("\"\n", rf);
+    }
+    if (fclose(rf) != 0) die(73, "link: the response file", rsp);
+    snprintf(rspa, sizeof rspa, "@%s", rsp);
+    argv[a++] = rspa;
+#else
     for (int i = 0; i < n; i++) argv[a++] = objs[i];
+#endif
     argv[a++] = "-lm";
     argv[a] = 0;
     if (!run(argv, log, 0)) bad = n;
@@ -873,6 +889,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
   for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
+#ifdef _WIN32
+  { char rsp[4700]; snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir); remove(rsp); }
+#endif
   rmdir(tmpdir);
   free(srcs); free(objs); free(fin); free(pid); free(retried);
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);
