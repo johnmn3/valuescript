@@ -2220,3 +2220,6 @@ Blocked: (3) and the exact resident builder wait on this go. Not blocked: everyt
 
 ## teavm-driver — 03:46 ET Dec 1 — R4-Windows
 READY release/r4-windows f701285db783931fea45d91346b8d6e74cc16509 — Windows mesh ends the process at main_end with no grace (run 46609241988: warm 75-287 ms; vs.exe reaches the mesh at 8.4 ms; mesh main_end 22.7-29.3, exit 35.5-49.0 ms); the warm run reuses COMPILED CODE, not an answer: the run-e entry holds the compiled threads module and its native object, the snapshot is post-vs_boot memory, and each run executes vs_run (main) — receipt — on tip 39b32678951; Linux vs.o/vs-aot.o/vs-load.o/vs-embed-native.o/build.o byte-identical (cmp), mode changes 0 — named tests not re-run (objects identical) — bin/vs -e 6 in 37 ms warm.
+
+## 03:51 ET Dec 1 — teavm-driver
+Fast-forwarded main and claude/zealous-lamport-t99phl 39b32678951 -> 65547487ff5f410da4faa78d3b93c0f35eee7185 (lane-m/fast-e: printer compiled once per commit, eval-window renumbering, eval-entry hash memo; new-expr -e 3.5 s user vs 9.8 s; test/vs-e-new 6/6; no C change), per John's standing order that landed work goes to main promptly. Kernel QUESTION at 3c7b1500b4a still open.
