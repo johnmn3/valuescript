@@ -1,0 +1,151 @@
+# compiled-hosts' no-java-newprog translators on Windows and macOS (docs/bazel-lanes/no-java-newprog/DESIGN.md §6),
+# wired as release/r4-windows' windows-gate.yml is: push to this lane's branch, or workflow_dispatch. Each runner builds
+# the same ModC and ModI with Track B's driver (spike/endive-jit-teavm/driver ejt.Build, TeaVM 0.14.1's C target) and
+# the lane's patches, with that runner's cc — the steps of spike/no-java-modc/build-modc-native.vs, inline as
+# windows-gate.yml inlines aot/build.c's — then THE GATE: native modc/modi against the JVM's ModC/ModI on Track B's
+# pinned prog fixture and the tree's front, every file byte-identical. Then the no-JDK step: java taken off PATH (and
+# JAVA/JAVA_HOME unset), a fresh vs-aot cache with the gated translators at their toolchain/translator ids, and
+# `vs-aot --build` + `vs-aot --ir` of a module that cache has never seen; their outputs must equal the JVM's.
+name: no-java-newprog
+on:
+  push:
+    branches: [bazel-grok/compiled-hosts-no-java-newprog, bazel-grok/compiled-hosts-modi]
+  workflow_dispatch:
+jobs:
+  translators:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash   # Git Bash on windows-latest, with MSYS2's mingw64 gcc put on PATH below (as windows-gate.yml does)
+    steps:
+      - name: core.autocrlf false (the ids hash sources byte for byte)
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-gcc
+          path-type: inherit
+      - name: mingw64 gcc on PATH (windows)
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: echo "$(cygpath -w /mingw64/bin)" >> "$GITHUB_PATH"
+      - name: vs-aot, the pinned jars, and the translators' classes
+        run: |
+          set -eux
+          A=spike/chicory-selfhost/aot; T=spike/endive-jit-teavm; N=spike/no-java-modc; SP=spike/chicory-selfhost/sister-patches
+          SC=$SP/fork/core/src/main/java/org/teavm/backend/c
+          ENC=spike/chicory-selfhost/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java
+          W=$PWD/nj; mkdir -p $W/cls $W/m2 $A/out
+          if [ "$RUNNER_OS" = Windows ]; then
+            X=.exe; S=';'; m() { cygpath -m "$1"; }; CC=gcc; SHA="sha256sum"
+            CF="-O2 -I$A -I$A/win32 -include vs_platform.h"; LF="$A/win32/vs_platform_win32.c -static -lws2_32 -lbcrypt -lm"
+          else
+            X=; S=':'; m() { echo "$1"; }; CC=cc; SHA="shasum -a 256"
+            CF="-O2 -I$A"; LF="-ldl -lpthread -lm -lsqlite3"
+          fi
+          printf 'X=%s\nS=%s\nCC=%s\n' "$X" "$S" "$CC" > $W/env
+          $CC --version | head -1
+          $CC $CF -Wno-format-truncation -DVS_AOT_DIR="\"$(m $PWD/$A)\"" -o $A/out/vs-aot$X $A/vs-aot.c $LF
+          JAR=$($A/out/vs-aot$X --jar | head -1 | tr -d '\r'); echo "$JAR" > $W/jar
+          $A/out/vs-aot$X --law | tr -d '\r' > $W/law; $A/out/vs-aot$X --translator-id | tr -d '\r' > $W/trid; cat $W/law $W/trid
+          # Track B's pins: TeaVM 0.14.1 (tcp) and jzlib, from Maven Central, sha-checked
+          grep -E '^jar (tcp|jzlib) ' $T/test/fixtures/pins.txt | while read k n sha ref; do
+            mkdir -p "$W/m2/$(dirname $ref)"; curl -fsSLo "$W/m2/$ref" "https://repo1.maven.org/maven2/$ref"
+            echo "$sha  $W/m2/$ref" | $SHA -c -; done
+          TCP=$(grep -E '^jar tcp ' $T/test/fixtures/pins.txt | while read k n sha ref; do printf '%s%s' "$(m $W/m2/$ref)" "$S"; done)
+          JZ=$(grep -E '^jar jzlib ' $T/test/fixtures/pins.txt | while read k n sha ref; do printf '%s' "$(m $W/m2/$ref)"; done)
+          printf '%s' "$TCP" > $W/tcp; printf '%s' "$JZ" > $W/jz
+          jc() { d=$1; shift; javac -nowarn -encoding UTF-8 -d $W/cls/$d -cp "$TCP" "$@"; }
+          jc driver $(find $T/driver -name '*.java' | sort)
+          jc tpatch $(find $T/teavm-patches -name '*.java' ! -path '*/runtime/GC.java' | sort)
+          jc tpatch-gc $(find $T/teavm-patches -name '*.java' -path '*/runtime/GC.java' | sort)
+          jc overlay $SC/CTarget.java $SC/generate/ClassGenerator.java $SC/generate/StringPoolGenerator.java $(find $SC/intrinsic/reflection -name '*.java' | sort)
+          jc njcl $(find $N/teavm-patches/classlib -name '*.java' | sort) $SP/fork/classlib/src/main/java/org/teavm/classlib/java/lang/TRuntime.java \
+            $SP/fork/classlib/src/main/java/org/teavm/classlib/java/lang/TObject.java $SP/stubs/org/teavm/classlib/java/security/TDigestInputStream.java
+          jc njplug $(find $N/teavm-patches/plugin -name '*.java' | sort)
+          mkdir -p $W/cls/njplug/META-INF/services && cp $N/teavm-patches/plugin/META-INF/services/org.teavm.vm.spi.TeaVMPlugin $W/cls/njplug/META-INF/services/
+          javac -nowarn -encoding UTF-8 -d $W/cls/modc -cp "$JAR" spike/chicory-selfhost/emit-c/spike/modc/ModC.java $ENC
+          javac -nowarn -encoding UTF-8 -d $W/cls/modall -cp "$JAR" spike/chicory-selfhost/emit-c/spike/modc/*.java $ENC
+      - name: TeaVM C and cc — modc and modi
+        run: |
+          set -eux
+          W=$PWD/nj; . $W/env; JAR=$(cat $W/jar); TCP=$(cat $W/tcp); JZ=$(cat $W/jz)
+          if [ "$RUNNER_OS" = Windows ]; then m() { cygpath -m "$1"; }; else m() { echo "$1"; }; fi
+          for p in "modc spike.modc.ModC modc" "modi spike.modc.ModI modall"; do
+            set -- $p; nm=$1; main=$2; dir=$3; c=$W/c-$nm; rm -rf $c
+            CP=""; for d in overlay tpatch-gc tpatch njcl njplug; do CP="$CP$(m $W/cls/$d)$S"; done
+            CP="$CP$TCP$JZ$S$(m $W/cls/driver)$S$(m $W/cls/$dir)$S$JAR"
+            t0=$(date +%s)
+            java -Xmx4g -Dejt.minHeapMiB=64 -Dejt.maxHeapMiB=2047 -cp "$CP" ejt.Build $main "$(m $c)" c 2 | tail -1
+            (cd $c && $CC -O2 -w all.c -o $nm$X -lm -pthread)
+            cp $c/$nm$X $W/$nm$X; rm -rf $c
+            echo "$nm: $(wc -c < $W/$nm$X) B, sha256 $(openssl dgst -sha256 -r $W/$nm$X | cut -d' ' -f1), TeaVM+cc $(( $(date +%s)-t0 )) s" | tee -a $W/receipts.txt
+          done
+      - name: THE GATE — native vs JVM, byte-identical
+        run: |
+          set -eux
+          W=$PWD/nj; . $W/env; JAR=$(cat $W/jar)
+          if [ "$RUNNER_OS" = Windows ]; then m() { cygpath -m "$1"; }; else m() { echo "$1"; }; fi
+          R=$W/receipts.txt; echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID commit $GITHUB_SHA $RUNNER_OS $(uname -m)" | tee -a $R
+          G=$W/gate; mkdir -p $G; gzip -dc spike/endive-jit-teavm/test/fixtures/prog.wasm.gz > $G/prog.wasm
+          F=src/vs/main/front
+          jvm() { java -Xss64m -Xmx2g -XX:+UseSerialGC -cp "$(m $W/cls/$1)$S$JAR" "$2" "${@:3}"; }
+          now() { if [ -n "${EPOCHREALTIME:-}" ]; then t=${EPOCHREALTIME/[.,]/}; echo $(( t / 1000 )); else echo $(( $(date +%s) * 1000 )); fi; }
+          ms() { s=$(now); "$@" >&2; e=$(now); echo $(( e - s )); }
+          for case in "prog $G/prog.wasm" "front $F.wasm --names $F.names"; do
+            set -- $case; nm=$1; wasm=$2; shift 2
+            rm -rf $G/cj $G/cn $G/ij $G/in; mkdir -p $G/cj $G/cn $G/ij $G/in
+            a=$(ms jvm modc spike.modc.ModC "$(m $wasm)" "$(m $G/cj/module.c)" --split 8 "$@")
+            b=$(ms $W/modc$X "$(m $wasm)" "$(m $G/cn/module.c)" --split 8 "$@")
+            diff -r $G/cj $G/cn; echo "gate modc $nm: $(ls $G/cj | wc -l) files byte-identical; JVM $a ms, native $b ms" | tee -a $R
+            a=$(ms jvm modall spike.modc.ModI "$(m $wasm)" "$(m $G/ij/module.vsi)")
+            b=$(ms $W/modi$X "$(m $wasm)" "$(m $G/in/module.vsi)")
+            cmp $G/ij/module.vsi $G/in/module.vsi; echo "gate modi $nm: module.vsi byte-identical ($(openssl dgst -sha256 -r $G/ij/module.vsi | cut -d' ' -f1)); JVM $a ms, native $b ms" | tee -a $R
+            if [ $nm = prog ]; then cp $G/ij/module.vsi $W/module.vsi; mkdir -p $W/ref && rm -rf $W/ref/cj && cp -r $G/cj $W/ref/cj; fi
+          done
+          rm -rf $G/cj $G/cn $G/ij $G/in
+      - name: no JDK — a never-seen module through the native modc and modi
+        run: |
+          set -eux
+          W=$PWD/nj; . $W/env; A=spike/chicory-selfhost/aot; R=$W/receipts.txt
+          TID=$(sed -n 1p $W/law); HOST=$(sed -n 3p $W/law); HOST=${HOST%.*}; TRID=$(cat $W/trid)
+          # java off PATH: every PATH entry holding java/java.exe dropped; JAVA and JAVA_HOME unset
+          NP=""; IFS=':'; for d in $PATH; do [ -e "$d/java" ] || [ -e "$d/java.exe" ] || NP="$NP${NP:+:}$d"; done; unset IFS
+          export PATH="$NP"; unset JAVA JAVA_HOME JDK_HOME
+          for v in $(env | sed -n 's/^\(JAVA_HOME[A-Za-z0-9_]*\)=.*/\1/p'); do unset $v; done
+          if command -v java; then echo "java still reachable"; exit 1; fi
+          echo "no JDK: java is not on PATH" | tee -a $R
+          if [ "$RUNNER_OS" = Windows ]; then m() { cygpath -m "$1"; }; else m() { echo "$1"; }; fi
+          FC=$W/fresh-cache; rm -rf $FC; export VS_AOT_CACHE=$(m $FC)
+          mkdir -p $FC/.toolchain/modc-native-${TID:0:16}/$HOST $FC/.toolchain/modi-native-${TRID:0:16}/$HOST
+          cp $W/modc$X $FC/.toolchain/modc-native-${TID:0:16}/$HOST/; cp $W/modi$X $FC/.toolchain/modi-native-${TRID:0:16}/$HOST/
+          gzip -dc spike/endive-jit-teavm/test/fixtures/prog.wasm.gz > $W/new.wasm
+          s=$(date +%s); $A/out/vs-aot$X --build "$(m $W/new.wasm)" 2>&1 | tee $W/build.log; echo "no-JDK vs-aot --build: rc ${PIPESTATUS[0]} in $(( $(date +%s)-s )) s" | tee -a $R
+          grep -q 'native module compiler' $W/build.log
+          s=$(date +%s); IR=$($A/out/vs-aot$X --ir "$(m $W/new.wasm)" 2> $W/ir.log | tail -1 | tr -d '\r'); cat $W/ir.log
+          echo "no-JDK vs-aot --ir: $IR in $(( $(date +%s)-s )) s" | tee -a $R
+          grep -q 'native ModI' $W/ir.log
+          cmp "$IR" $W/module.vsi && echo "no-JDK --ir output equals the JVM ModI's" | tee -a $R
+          CD=$(dirname "$(find $FC -path "*/c/module.c" | head -1)"); [ -d "$CD/" ] && [ "$CD" != . ]
+          for f in $W/ref/cj/*; do cmp "$f" "$CD/$(basename $f)"; done
+          echo "no-JDK module C equals the JVM ModC's ($(ls $W/ref/cj | wc -l | tr -d ' ') files)" | tee -a $R
+          if find $FC -name 'javac*' -o -name '*.class' | grep -q .; then echo "a JVM artifact in the cache"; exit 1; fi
+          echo "NO-JDK: PASS" | tee -a $R
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: no-java-newprog-${{ matrix.os }}
+          path: nj/receipts.txt
+          if-no-files-found: ignore
