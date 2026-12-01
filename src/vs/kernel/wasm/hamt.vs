@@ -713,10 +713,11 @@
      ;;   slot_store: the whole 64 B, val_off's image in it), so
      ;;   hm_get_off resolves it straight back to val_off.
      ;;
-     ;; Staging slots (all freed before return):
-     ;;   val_extcid : class 4 (64 B = EXTCID_CORE) for the value slot.
-     ;;   hash_off   : class 3 (32 B) for the 16-B xxh3_128 key hash.
-     ;;   added_flag : class 3 (32 B) for hm_assoc's 4-B count-delta cookie.
+     ;; Staging spans (this thread's scratch, thread_word.vs thw_hma_scratch; wave 8 — they were
+     ;; three blocks claimed and freed per call):
+     ;;   val_extcid : @0, EXTCID_CORE (64) B, the value slot.
+     ;;   hash_off   : @EXTCID_CORE, the 16-B xxh3_128 key hash.
+     ;;   added_flag : @EXTCID_CORE+16, hm_assoc's 4-B count-delta cookie.
      ;;
      ;; Round-trip-stable body shape: VOID-tail convention (let bindings →
      ;; void `wasm/when` sentinels each `(wasm/return …)` → void write_extcid_local
@@ -729,9 +730,7 @@
                key_len    :- :i32 (wasm/i32-wrap-i64 span)
                val_extcid :- :i32 0
                hash_off   :- :i32 0
-               added_flag :- :i32 0
-               result     :- :i32 0
-               discard    :- :i32 0]
+               added_flag :- :i32 0]
          ;; F12: a negative root is the exhaustion sentinel handed
          ;; back in — refuse it with the sentinel itself, never
          ;; descend into it (the export-boundary rule the rest of
@@ -741,17 +740,23 @@
          ;; guard runs before the first allocation: a refused call
          ;; allocates nothing.
          (wasm/when (wasm/< root 0) (wasm/return root))
-         (wasm/set! val_extcid (alloc_block (size_to_class (wasm/global-get EXTCID_CORE))))   ;; one 64-B slot
+         ;; THE ASSOC STAGING IS THE THREAD'S (wave 8, P1): the value slot, the key hash and the count-delta cookie are
+         ;; three spans of thread_word.vs thw_hma_scratch — this thread's one block, made once with the tally quiet —
+         ;; where each assoc claimed three blocks and freed them on return. Root CLAUDE.md rule 12's four clauses:
+         ;; (a) its one name is the ThreadUnsafe_THW_HMA_SCRATCH global of this instance, one instance a thread; (b) it
+         ;; holds no value — a slot IMAGE (bytes hm_assoc copies into the node it builds; no reader, slot or count names
+         ;; the scratch), the 16-B hash, the 4-B cookie; (c) every byte read is written first in this call:
+         ;; write_extcid_local writes the whole slot, xxh3_128 the 16 hash bytes, hm_assoc stores the cookie (0) before it
+         ;; reads it (hm_assoc: `i32-store added_flag_off 0` first); (d) kept for the instance's life, freed by nothing —
+         ;; the tally, the epoch and the free lists never learn of it. No call under hm_assoc_off runs another
+         ;; hm_assoc_off on this thread (a fault is caught and served outside it, then the whole call is retried, every
+         ;; span rewritten). Layout: slot @0 (EXTCID_CORE B) · hash @EXTCID_CORE (16 B) · cookie @EXTCID_CORE+16 (4 B).
+         ;; MEASURED before (release-2-perf base, a map literal's samples, bench/perfc/runs-2026-11-30/p1-maplit-stacks.txt):
+         ;; hm_assoc_off's own alloc_block 2.5-2.8 % and free_block_off 3.2-4.8 % of every sample
+         (wasm/set! val_extcid (thw_hma_scratch))
          (wasm/when (wasm/< val_extcid 0) (wasm/return val_extcid))
-         (wasm/set! hash_off (alloc_block 3))
-         (wasm/when (wasm/< hash_off 0)
-           (wasm/set! discard (free_block_off val_extcid))
-           (wasm/return hash_off))
-         (wasm/set! added_flag (alloc_block 3))
-         (wasm/when (wasm/< added_flag 0)
-           (wasm/set! discard (free_block_off val_extcid))
-           (wasm/set! discard (free_block_off hash_off))
-           (wasm/return added_flag))
+         (wasm/set! hash_off (wasm/+ val_extcid (wasm/global-get EXTCID_CORE)))
+         (wasm/set! added_flag (wasm/+ hash_off 16))
          ;; Build the 64-B value slot pointing at val_off (same writer
          ;; hamt uses for child slots) so hm_get_off resolves it back.
          (write_extcid_local val_extcid val_off)
@@ -759,15 +764,10 @@
          ;; so an INT32 or STRING key written here hashes identically when
          ;; hm_get_off reads it back.
          (xxh3_128 key_data key_len hash_off)
-         (wasm/set! result (hm_assoc root hash_off key_data key_len
-                                  val_extcid (wasm/global-get EXTCID_CORE) added_flag))
-         ;; hm_assoc COPIED val_extcid's bytes into the new node (and wrote
-         ;; added_flag); all three staging blocks are dead now. Free them
-         ;; rather than leak per-write (category B — CLAUDE.md rule 12).
-         (wasm/set! discard (free_block_off val_extcid))
-         (wasm/set! discard (free_block_off hash_off))
-         (wasm/set! discard (free_block_off added_flag))
-         (wasm/return result)
+         ;; hm_assoc COPIES val_extcid's bytes into the new node (and writes
+         ;; added_flag); the scratch is dead once it returns, kept for the next.
+         (wasm/return (hm_assoc root hash_off key_data key_len
+                                val_extcid (wasm/global-get EXTCID_CORE) added_flag))
          (wasm/unreachable)))
 
      ;; hm_dissoc_off — value-return ABI dissoc.

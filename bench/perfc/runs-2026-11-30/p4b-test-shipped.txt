@@ -1,0 +1,18 @@
+# P4b tests on the SHIPPED pair (before the pass): the baseline. Box vm, f7a16406d0478f27, tree 3bfc095ecd41 + this
+# branch's test files, 10:50-10:52 AM ET.
+#
+# 1. answers: VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 VS_TEST_TIMEOUT=600 probe bin/vs test -v destructured_view_test
+  PASS    vs/destructured_view_test.vs  (40 passed, 0 failed)
+VS-TEST: files=1 pass=1 fail=0 walled=0
+#    the same file under JVM Clojure 1.12 (CLI 1.12.0.1530; clojure -M, load-file + run-tests):
+#    Ran 3 tests containing 40 assertions. 0 failures, 0 errors.
+#
+# 2. the allocation pin: VS_TALLY_STATS=1 … bin/vs test -v destructured_view_alloc  (expected to FAIL here: it pins the pass)
+  FAIL    vs/destructured_view_alloc_test.vs  (7 passed, 3 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+#    its shapes, printed (the same defns run by bin/vs run with VS_TALLY_STATS=1): [answer, frees over n = 2000]
+kv [2304 4002]          known-callee vector, destructured: 2 frees an op (fails the pin)
+cv [4000 4002]          (count [i i]): 2 an op (fails the pin)
+cm [4000 4002]          (count {:a i :b i}): 2 an op (fails the pin)
+km [2152 2]             known-callee map read by (:x p) (:y p): already 0 an op on the shipped pair (passes)
+ev [[975 976] 4098]     the escaping vector: 2 an op, still built (passes)
