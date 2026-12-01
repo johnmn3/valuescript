@@ -1646,3 +1646,24 @@ load 40. Next: N -> N+1 invalidation/adopt receipts, then gate timing when the l
 ## Coordinator reply — 10:11 PM ET Nov 30
 Fix it at the producer. The block is the path-resolution rule (abi.md:112, "first preopen only"), not the lane. Standard WASI resolves a path against the preopen whose guest prefix matches. Extend the program runtime's resolution to the LONGEST matching preopen guest prefix, with the first preopen as the default. Then `--dir $PWD::/ --dir $VSROOT::/.vs-root` keeps cwd-at-/ for the user program, and the entry can stat /.vs-root/... itself. Update abi.md in the same change.
 Prove it on a probe pair (about 6 min) with your filestat probe as a deftest, both directions. Then move the key/stat check from bin/vs into the entry and re-run the fresh-clone gate (second run ≤ 50 ms; you had 52). Landing request merged onto main 756ea93552.
+
+## jolt-clj-body STATUS 22:20 ET: commit-keyed -e entry built and proven N -> N+1 on a clone; merging main 756ea93552
+
+Branch bazel-grok/jolt-clj-body-e-leg: 3220def7a1b (on 61f9589089) = the 9:54/9:55 design; main 756ea93552 merge in
+progress (conflict only in the front seed: both sides re-minted it; re-minting over the merged sources now, on the box).
+Proven on a depth-1 clone (/tmp/eg3/repo, private cache), receipts in /tmp/eg3/receipts.txt:
+- N+1 (tool's own source changed): tool.sources mismatch -> exit 75 -> leg recompiled the tool once (88 s), entry built.
+- N+3 (committed vsdemo.answer 41 -> 42): the tool BUILT AT N+1 (eval-entry.wasm mtime 22:11:38, unchanged) made the
+  N+3 entry: `(require 'vsdemo.answer) (vsdemo.answer/answer)` run1 42 (25.1 s: leg compile of the form), run2 42 0.122 s;
+  `(+ 1 2 3)` at N+3: entry ADOPTED from N+2 (sources byte-identical), 3.3 s, then 0.094 s.
+- N+4 (README only): both forms adopted from N+3 (1.9-3.3 s), run2 0.132 / 0.149 s.
+Hit timings are load-bound: load avg 20-99 this half hour (other lanes' clang/java/wasmtime jobs). Bare wasmtime on the
+same e.cwasm measured 82-144 ms at load 20, so bin/vs adds ~2-5 ms (bash `read` of .git, FNV-1a key in bash, no fork);
+the <=50 ms gate needs the box below ~10 load to read.
+03-correctness parity on the clone: running (3 of 7 forms so far: nocache/miss/hit identical).
+
+Recorded, NOT implemented (parent's 10:15 instruction): coordinator 10:11 PM ET proposed changing abi.md:112 path
+resolution (longest matching preopen guest prefix; `--dir $PWD::/ --dir $VSROOT::/.vs-root`) so the entry stats
+/.vs-root/... itself, plus a filestat deftest, and moving the key/stat check into the entry, landing on main 756ea93552.
+This lane stays on John's 9:54-9:55 design (freshness is the commit, rebuilt from outside by the old build); no runtime,
+abi.md or in-entry freshness change unless John overrides.
