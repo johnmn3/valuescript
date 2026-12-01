@@ -1,0 +1,178 @@
+From cc4df10ac222887d7299f7fc93c5a989de6315d0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:25:35 +0000
+Subject: [PATCH 4/4] =?UTF-8?q?the=20view's=20two=20doors=20(work=20in=20p?=
+ =?UTF-8?q?rogress=20=E2=80=94=20smoke=20running,=20untested):=20storing?=
+ =?UTF-8?q?=20a=20view=20builds=20the=20persistent=20kind=20(root=20and=20?=
+ =?UTF-8?q?nested);=20deref=20answers=20the=20generated=20view,=20one=20fi?=
+ =?UTF-8?q?eld=20read=20in=20place?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ adapters/codec/byte-array/src/eve/codec.cljc |  7 +++++++
+ src/eve/atom.cljc                            |  7 +++++++
+ src/eve/deftype_proto/sio.cljc               |  3 ++-
+ src/eve/flat/sister.cljc                     | 14 ++++++++++++++
+ src/eve/flat/source.cljc                     |  6 ++++++
+ src/eve/view.cljc                            | 14 ++++++++++----
+ 6 files changed, 46 insertions(+), 5 deletions(-)
+
+diff --git a/adapters/codec/byte-array/src/eve/codec.cljc b/adapters/codec/byte-array/src/eve/codec.cljc
+index e5de707..b827d5a 100644
+--- a/adapters/codec/byte-array/src/eve/codec.cljc
++++ b/adapters/codec/byte-array/src/eve/codec.cljc
+@@ -19,6 +19,7 @@
+    [eve.deftype-proto.serialize :as ser]
+    [eve.encoding :as enc]
+    [eve.fast-proto :as fp]
++   [eve.flat.source :as vsource]
+    #?(:jolt [jolt.scheme :as scheme])))
+ 
+ (defn encode-sab-pointer
+@@ -754,6 +755,12 @@
+           (uuid? v) (enc/date? v) (enc/ratio? v) (enc/bigdec? v))
+       (value->eve-bytes v)
+ 
++      ;; A view (eve.flat.source/IView; John, 2026-12-01): the in-flight
++      ;; kind is never stored. Storing one builds the type's persistent
++      ;; kind from its fields in this domain, and that is what is written.
++      (fp/fast-satisfies? vsource/IView v)
++      (value+sio->eve-bytes sio (binding [d/*domain-sio* sio] (vsource/-own v)))
++
+       ;; A host value presenting an Eve value (babashka's map entry, a
+       ;; clojure.lang.MapEntry there: eve.types/present-map-entry) is
+       ;; written as the Eve value it presents. nil on a host presenting none.
+diff --git a/src/eve/atom.cljc b/src/eve/atom.cljc
+index bf668fa..d0c8f04 100644
+--- a/src/eve/atom.cljc
++++ b/src/eve/atom.cljc
+@@ -31,6 +31,8 @@
+    [eve.host :refer [aget alength long class volatile!
+                      vswap! locking transient persistent! conj! bytes token]]
+    [eve.encoding :as enc]
++   ;; the view kind's protocol (a leaf namespace): resolve-new-ptr owns a view at the store
++   [eve.flat.source]
+    ;; Load order: host-deftype's expansion ends in a top-level
+    ;; eve.type-readers/register! call, which needs the registry first
+    ;; in the RUNTIME graph (a macro ns's require is macro-side only).
+@@ -1640,6 +1642,11 @@
+                            {:value-type (str (type new-val))})))
+          (d/-root-header-off new-val)))
+ 
++     ;; a view (John, 2026-12-01) is never stored: the type's persistent
++     ;; kind, built from its fields in this domain, is the root
++     (satisfies? eve.flat.source/IView new-val)
++     (resolve-new-ptr sio (binding [d/*domain-sio* sio] (eve.flat.source/-own new-val)) foreign-policy)
++
+      :else
+      (or (write-typed-root! sio new-val)
+          (write-plain-collection! sio (if (= :zip foreign-policy)
+diff --git a/src/eve/deftype_proto/sio.cljc b/src/eve/deftype_proto/sio.cljc
+index 15b1be8..625da93 100644
+--- a/src/eve/deftype_proto/sio.cljc
++++ b/src/eve/deftype_proto/sio.cljc
+@@ -413,7 +413,8 @@
+                   (list* (:ctor-name view)
+                          (map (fn [a]
+                                 (when (some #(= (name a) (name (:name %))) (:slab-fields view))
+-                                  (list 'eve.flat.source/-field 'src__ (keyword (name a)))))
++                                  (list 'eve.flat.source/own-field
++                                        (list 'eve.flat.source/-field 'src__ (keyword (name a))))))
+                               (:ctor-args view))))]
+            (concat
+             ;; ISister — what the packed machinery knows a sister by
+diff --git a/src/eve/flat/sister.cljc b/src/eve/flat/sister.cljc
+index 23f93b7..4ebc0b6 100644
+--- a/src/eve/flat/sister.cljc
++++ b/src/eve/flat/sister.cljc
+@@ -269,6 +269,11 @@
+   (swap! view-factories assoc type-key factory)
+   nil)
+ 
++(defn view-factory
++  "The generated Type__view factory registered for type-key, or nil."
++  [type-key]
++  (get @view-factories type-key))
++
+ (defn deregister!
+   "Remove a type's sister registration (the descriptor only; the packed
+    reader's factory table is keyed by fingerprint and is left — a chunk
+@@ -397,6 +402,15 @@
+     :serialized (slab-runtime/slab-read-serialized sio off (:offset f))
+     nil))
+ 
++(defn field-value
++  "ONE field of a slab-backed instance of a registered type, read in
++   place (the view's read, John 2026-12-01): field keyword kw's value —
++   a primitive's number, a reference field's instance, a serialized
++   field's stored value. nil for a keyword the type does not hold."
++  [desc inst kw]
++  (when-let [f (some (fn [f] (when (= kw (:keyword f)) f)) (:fields desc))]
++    (read-field (d/-eve-sio inst) (d/-root-header-off inst) f)))
++
+ (defn field-values
+   "The field values of a slab-backed instance of a registered type, as
+    an array-map of field keyword → value in declaration order: a
+diff --git a/src/eve/flat/source.cljc b/src/eve/flat/source.cljc
+index 6bd1892..5d0f781 100644
+--- a/src/eve/flat/source.cljc
++++ b/src/eve/flat/source.cljc
+@@ -37,6 +37,12 @@
+     "The type's persistent instance of this view's fields, built in the
+      Eve domain bound at the call (inside a swap!)."))
+ 
++(defn own-field
++  "A field value on its way into the persistent kind: a view is owned
++   (its persistent kind, built in the bound domain); anything else as is."
++  [x]
++  (if (satisfies? IView x) (-own x) x))
++
+ (deftype ValuesSource [m]
+   IFieldSource
+   (-field [_ kw] (get m kw))
+diff --git a/src/eve/view.cljc b/src/eve/view.cljc
+index 2415324..b0cbbb8 100644
+--- a/src/eve/view.cljc
++++ b/src/eve/view.cljc
+@@ -170,8 +170,10 @@
+   ;; *slab-values* so serialized fields stay eve collections and wrap can
+   ;; answer a view / IFlatHandle (glojure's reader-of otherwise materializes
+   ;; a host set, and (field p :extra) failed satisfies? IFlatHandle).
+-  (-field [_ kw] (wrap (get (in cell (fn [] (binding [record-context/*slab-values* true]
+-                                              (sister/field-values desc raw)))) kw) cell))
++  ;; ONE field, read in place (John, 2026-12-01): a field read no longer
++  ;; reads every field of the block into a map to pick one.
++  (-field [_ kw] (wrap (in cell (fn [] (binding [record-context/*slab-values* true]
++                                         (sister/field-value desc raw kw)))) cell))
+   (-field-map [_]
+     (into (array-map) (map (fn [[k x]] [k (wrap x cell)]))
+           (in cell (fn [] (binding [record-context/*slab-values* true]
+@@ -190,8 +192,12 @@
+     (let [desc (sister/descriptor (d/-sabp-type-key x))]
+       (when (:factory desc) desc))))
+ 
++;; the type's generated VIEW where the host realizes one (John, 2026-12-01:
++;; between an atom and an IO edge a value is its view); its flat sister on a
++;; host that does not
+ (defn- deftype-view [raw desc cell]
+-  ((:factory desc) (SlabSource. raw desc cell (volatile! nil))))
++  ((or (sister/view-factory (:type-key desc)) (:factory desc))
++   (SlabSource. raw desc cell (volatile! nil))))
+ 
+ ;; ---------------------------------------------------------------------------
+ ;; collection views
+@@ -427,7 +433,7 @@
+   [raw ctx]
+   (let [[cell release-now] (cell-for ctx)
+         v (wrap raw cell)]
+-    (when-not (or (view? v) (satisfies? source/ISister v))
++    (when-not (or (view? v) (satisfies? source/ISister v) (satisfies? source/IView v))
+       (release-now))
+     v))
+ 
+-- 
+2.43.0
+
