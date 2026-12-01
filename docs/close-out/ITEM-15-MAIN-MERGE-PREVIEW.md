@@ -369,15 +369,15 @@ The jolt-clj-body-w7 misses are John's ordered Wave 7 stand-in removal, and the 
   native launcher (vs-aot) with `--dir /::/`. Conflict markers over e239ff41a5 (records excluded): 0 files.
 - **Not landed** (git cherry, files against e239ff41a5, `merge-tree` conflicts):
 
-| branch @ tip | ancestor | cherry + | files: absent / differ | conflicts | state |
-| --- | --- | --- | --- | --- | --- |
-| claude/bazel-w6b-bep-rehearsal @ a2a9faf28b (#7) | no | 2 | 101: 6 / 21 | 4 | superseded by the port below; do not land |
-| claude/bazel-w6b-bep-port @ 2357354fd4 (#7 port) | no | 3 | 6: 2 / 4 | 0 | ours; tests JOB-W6BP-1, to run on the box |
-| claude/bazel-w3-engineb-keys @ 22381ee9d0 | no | 3 | 5: 2 / 3 | 2 (generated) | LAND A, not collated; needs a merge + regeneration |
-| claude/bazel-main-merge-preview (this branch) | no | 11 | 1: 1 / 0 | 0 | docs-only |
-| claude/bazel-plan-w0a-corrections @ 3e20562427 | no | 4 | 22: 22 / 0 | 0 | docs-only |
-| claude/bazel-item14-battery @ 5c83f22d5e | no | 2 | 2: 2 / 0 | 0 | docs-only |
-| claude/bazel-w7-jvm-runner @ 42bd003124 | no | 1 | 2: 0 / 2 | 0 | docs-only (RESULT #19) |
-| claude/bazel-w2-session @ 0e03d121f0 (after-landing) | no | 2 | 3: 2 / 1 | 0 | ours; select_keys test move + revert, now testable on the stock pair |
+| branch @ tip                                         | ancestor | cherry + | files: absent / differ | conflicts     | state                                                                |
+| ---------------------------------------------------- | -------- | -------- | ---------------------- | ------------- | -------------------------------------------------------------------- |
+| claude/bazel-w6b-bep-rehearsal @ a2a9faf28b (#7)     | no       | 2        | 101: 6 / 21            | 4             | superseded by the port below; do not land                            |
+| claude/bazel-w6b-bep-port @ 2357354fd4 (#7 port)     | no       | 3        | 6: 2 / 4               | 0             | ours; tests JOB-W6BP-1, to run on the box                            |
+| claude/bazel-w3-engineb-keys @ 22381ee9d0            | no       | 3        | 5: 2 / 3               | 2 (generated) | LAND A, not collated; needs a merge + regeneration                   |
+| claude/bazel-main-merge-preview (this branch)        | no       | 11       | 1: 1 / 0               | 0             | docs-only                                                            |
+| claude/bazel-plan-w0a-corrections @ 3e20562427       | no       | 4        | 22: 22 / 0             | 0             | docs-only                                                            |
+| claude/bazel-item14-battery @ 5c83f22d5e             | no       | 2        | 2: 2 / 0               | 0             | docs-only                                                            |
+| claude/bazel-w7-jvm-runner @ 42bd003124              | no       | 1        | 2: 0 / 2               | 0             | docs-only (RESULT #19)                                               |
+| claude/bazel-w2-session @ 0e03d121f0 (after-landing) | no       | 2        | 3: 2 / 1               | 0             | ours; select_keys test move + revert, now testable on the stock pair |
 
 Must-land 1–6 and 8 and session-hook-fix stay landed: they are ancestors of e239ff41a5 since batch A.
