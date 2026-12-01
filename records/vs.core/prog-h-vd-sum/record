@@ -1,0 +1,23 @@
+vs-record 1
+name vs.core/prog-h-vd-sum
+source src/vs/core.vs
+span sha256:5f3a69ab9ff35cfad7d418430ba2154644fd57aaa3984e9a3ba74f29f6be6b56 2828
+module fn fn.wasm sha256:1097d22d6b8aa28f501538aa9f0f997c4e544598a8fa7ab390fcaa25f709d9fb 8682 kind=1
+leaf fn 0 "vs.core/rt-addr"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/rt-num?"
+leaf fn 4 "vs.core/rt-nkind"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog-h-c9-lim52"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/prog-h-c9-nlim52"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/prog-h-vd-run"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "\x02:vs.fold/rerun"
+inline vs.core/prog-h-c9-small?
+layout value
+minter 9294ea75bffbbb6e54bcb522eb9f941df8135856d1607f4fc300c92c6353b09d
