@@ -89,6 +89,9 @@ vs_prebuilt
 vs_boot
 # A STALE ENGINE (a pull changed its sources: out/vs exits 78 before running anything) is rebuilt the same way, with
 # clang.wasm, and the call runs again on it — never "run cc". VS_BOOT=0 keeps the old stop.
+# `-e` is native too: the packed eval-any (vs.c eval_any_run) answers a first form in ~2 s, and this commit's snapshot
+# in ~25-40 ms. The earlier skip of native -e (coordinator 10:56 AM ET 2026-12-01: 196 s to compile the form's object,
+# vs 2.8 s on the leg) no longer applies once the tarball holds eval-any. VS_ENGINE=wasmtime still takes the leg below.
 if [ "${VS_ENGINE:-}" != wasmtime ] && [ -x "$n" ]; then
   [ "${VS_BOOT:-1}" = 0 ] && exec "$n" "$@"
   "$n" "$@"; rc=$?; [ $rc = 78 ] || exit $rc

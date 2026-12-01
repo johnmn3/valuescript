@@ -40,6 +40,9 @@ exports_files(glob([
     "tree/spike/chicory-selfhost/emit-c/spike/modc/*.java",
     "tree/spike/chicory-selfhost/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java",
     "tree/term/hosts/c/*.c",
+    # lane R8's cc-wasm and cc-wasm-boot (//engine:cc-wasm, //engine:cc-wasm-boot)
+    "tree/toolchain/cc-wasm/*.c",
+    "tree/toolchain/cc-wasm/*.h",
 ]))
 
 # What the launcher reads: bin/vs -> scripts/vs-wasm-leg -> the pair under src/vs/kernel/wasm, the C embedder,

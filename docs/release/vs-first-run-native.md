@@ -46,26 +46,39 @@ macOS ARM64, llvm-mingw's Windows-hosted `llvm-mingw-20261117-ucrt-x86_64.zip` (
 | No-engine notice in `bin/vs`: DROPPED (coordinator 11:45 PM ET: it printed on every fresh-clone call and told the user to run cc; John: users never call cc). The engine check stays strict: no or a mismatched `engine.sources` is STALE, exit 78; the Windows gate writes its manifest at the producer (win32/engine-manifest.c, e239ff41a5) | `aot/vs.c` |
 | Static checks | `test/vs/rules_vs_engine_static_test.vs` |
 
-## What remains for R8's one native step
+## R8 first run: landed on main at 9f0bf3dcccc (2026-12-01)
 
-On a fresh clone with no `aot/out` and no user cc, only `bin/vs` (bash, one exec line, no new logic) and the frozen
-leg (wasmtime; its WASI programs cannot spawn or fetch — the proc family is the native bridge's only) can run. So R8's
-bootstrap still needs, and nothing on this branch yet provides:
+What landed. These facts are re-derived from the tree at 9f0bf3dcccc; the commits are 5a23128121, f2995cef0f,
+4a74e7e322, 2a8604934a and adc66412c2.
 
-1. **Fetch.** `clang.wasm`, `lld.wasm` and their sysroot (libc headers/libs per target; the macOS SDK from the Mac
-   itself at run time, per the 7:53 PM plan) must reach the machine — committed under content addresses, or fetched by
-   digest by something that can fetch. A WASI program under the stock wasmtime CLI cannot fetch.
-2. **Run.** Something must run the compile: `wasmtime run clang.wasm …` per source, then `lld.wasm`. Today the only
-   process that can start them is `bin/vs` (one exec line) or the leg (frozen).
-3. **chmod.** lld.wasm writes the executables through WASI, which has no way to set the execute bit, so
-   `aot/out/vs`, `vs-aot`, `vs-load`, … land non-executable. One native step must mark them executable (or the exec line
-   must run them through the loader). This is the "one native step" to settle with R8.
-4. **Seam.** The compile itself plugs in at `VS_ENGINE_CC` (build.c cc_prefix): a runner whose words are
-   `wasmtime run --dir … clang.wasm --` with the target triple. The link step of build.c is one `cc` call per tool, so
-   clang.wasm must also drive lld.wasm (or build.c gains a separate link seam).
-5. **The manifest.** The bootstrap writes `engine.sources` last (`engine_manifest_write`), as build.c does, so vs.c's
-   staleness check covers an R8-built engine unchanged. The toolchain identity is not yet in the manifest: swapping
-   the host clang for clang.wasm does not by itself mark an engine stale.
+- **The first bin/vs builds the native engine with clang.wasm and lld.wasm, with no host C compiler.** The boot lives in
+  `bin/vs` itself. With no `out/vs`, bin/vs fetches the pinned module by digest (`toolchain/cc-wasm/pin.h`: zstd, else
+  gzip). It then compiles `toolchain/cc-wasm/cc-wasm-boot.c` with the module into `out/.boot/cc` (one compile,
+  `clang -###`, lld, chmod), builds aot/build.c with it, and runs the engine's build with `VS_ENGINE_CC` set to that.
+  Its log is `out/boot.log`. A failure keeps `out/boot.failed`, which holds the commit it failed at; this call runs on
+  the wasmtime leg, and a new commit retries the build. `VS_BOOT=0` or `VS_ENGINE=wasmtime` skip the boot.
+- **Module pins.** `toolchain/cc-wasm/PIN.md`:
+  - `llvm-x86_64.wasm`: 85,981,730 B, sha256 `7050f451a3b634a85cecea22d2e37de7b45d998d1805b65886206d9a20089791`;
+  - `llvm-aarch64.wasm`: 87,087,847 B, sha256 `3d268142eb913b937a0cd378106ff62991433ac70f8dc7051f1352ebf7377b7f`;
+  - the zst/gz forms and the resource tarball are pinned there too.
+- **Darwin** uses the Mac's own SDK, found at run time (`$SDKROOT`, else `xcrun --show-sdk-path`), and no Apple file is
+  shipped. Mach-O builds run only on a Mac (John, 3:11 AM ET). The tarball-built sysroot path is gone from
+  `darwin-sysroot.cmake`. Linux compiles with `--sysroot=/`.
+- **A stale engine rebuilds itself.** When vs exits 78, bin/vs reruns the boot with clang.wasm, and the call then runs on
+  the new engine. Nobody is told to run cc. `VS_BOOT=0` keeps the old stop.
+- **First-run speed.** cc-wasm-boot runs a precompiled clang.wasm module: `wasmtime compile` once per wasmtime binary,
+  then `run --allow-precompiled`. Measured there: 14 front files took 3,493 ms precompiled against 15,999 ms with
+  wasmtime's cache. vs-aot sizes its compile jobs by cores and memory (`_SC_NPROCESSORS_ONLN`, and
+  `hw.memsize` on a Mac).
+
+Still open on this lane:
+
+- **The prebuilt set is not in the tree.** The 12:07 AM ET ruling, as settled below, is vs + vs-aot + vs-load per
+  platform, committed and pinned by sha256. None of those binaries, no `PINS.sha256` and no check tool exist in the
+  tree yet. JOB ER-NE-3, which builds them, stands.
+- **First run now boots from bin/vs itself.** This follows John's 9:06 AM ET note that users should not run cc. A
+  fresh clone therefore no longer depends on the prebuilt set to get an engine. What the prebuilt set adds on top of
+  the boot is John's call.
 
 ## The JDK question
 
@@ -137,9 +150,8 @@ What the tree says this design must deal with (re-derived on bfb0021880):
    `<aot>/out/engine.sources`. A prebuilt that bin/vs reaches must therefore land as `<aot>/out/{vs,vs-aot,vs-load}` with
    an `engine.sources` naming the sources it was built from. Otherwise the staleness check (strict: missing or
    mismatched → exit 78) stops it.
-3. **Staleness of a prebuilt.** A pull that changes an engine source makes the pinned prebuilt stale. Today's
-   message tells the user to run cc. Under this ruling that path must instead be the cc-wasm rebuild: the stale prebuilt
-   vs-aot hosts cc-wasm.vs, which rebuilds out/ with clang.wasm. Not built yet.
+3. **Staleness of a prebuilt.** A pull that changes an engine source makes a pinned prebuilt stale. That path is the
+   clang.wasm rebuild, which landed on main (above).
 4. **How the clone gets it, and how it is verified.** Two ways:
    - (a) **Committed.** `spike/chicory-selfhost/aot/prebuilt/<platform>/{vs,vs-aot,vs-load}` (+x in git), with
      `prebuilt/PINS.sha256` (`<sha256>  <platform>/<file>`). A `.vs` check (to be `toolchain/check-prebuilt-pins.vs`,
@@ -154,19 +166,13 @@ What the tree says this design must deal with (re-derived on bfb0021880):
    Not built: no prebuilt binaries exist until the venue job below posts them. No pins file and no check tool have
    been written: there are no digests yet.
 
-R8 gaps that stay open for 1brc (named exactly; status per 1brc, 2026-12-01 12:12 AM ET, via the coordinator):
-- **llvm.wasm, with the X86 and AArch64 backends.** Pinned in `toolchain/cc-wasm/PIN.md` and fetched by digest to
-  `$XDG_CACHE_HOME/vs/cc-wasm/llvm.wasm`. It is a pinned toolchain artifact, not a store. Its sha256 and size go on
-  release/r8-clang-wasm when their Linux gate passes. Pending: PIN.md on the release tip has neither yet.
-- **The execute bit.** cc-wasm.vs sets the mode host-side after lld returns. Pending their gate receipt.
-- **Linux and Windows sysroots.** Pinned fetches in PIN.md. Pending.
-- **Darwin sysroot: SETTLED (John, 2026-12-01 2:57 AM ET: use the Mac's own SDK, not the tarball-built sysroot; his words verbatim are in the eve-release mailbox).** The darwin first
-  run compiles against the Mac's own SDK, `xcrun --show-sdk-path`. No Apple file is shipped. R8's
-  `toolchain/cc-wasm/darwin-sysroot.cmake`, which assembled a sysroot from another compiler's release tarball, is
-  1brc's to replace at its producer (release/r8-clang-wasm).
-- **The Mac binary is built only on a Mac (John, 2026-12-01 3:11 AM ET; verbatim in the eve-release mailbox).** No
-  Linux cross-build of darwin_arm64: JOB ER-NE-3's darwin builds run on John's Mac only. The third-party compiler is
-  dropped entirely, and 1brc removes it from darwin-sysroot.cmake.
+John's rulings that settled the R8 gaps (verbatim in the eve-release mailbox):
+- 2:57 AM ET: darwin uses the Mac's own SDK.
+- 3:11 AM ET: the Mac binary is built only on a Mac. JOB ER-NE-3's darwin builds run on John's Mac only, and the
+  third-party compiler is gone.
+
+Every other R8 gap listed here earlier (the module pins, the execute bit, the sysroots) is closed on main; see "R8 first
+run" above.
 
 ## Gate (open)
 
