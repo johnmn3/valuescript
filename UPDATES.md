@@ -2640,3 +2640,14 @@ Evidence: ClojureScript all 507 tests / 7 failures / 0 errors (pushed tree befor
 Next: VS — the view-door unit's remaining three pins on pair 0b715d18 (a let-bound map / vector read in a summing loop; the keyword stage (map :a) after (map mk)), then its rows and regression set, then perfc/stepless-reduce.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 6:39 PM ET
+
+Lane: VS — the view through a let and across a call (perfc/view-door) and the fused-fold units on perfc/stepless-reduce; alongside, ClojureCLR runs for the eve agent (session_01SZEb4EhcX6EcY9VMjtAweK, John's handoff), who has no dotnet.
+Gate: pair a7c7dce7 (stepless reduce + keyword stage over view-door records) proven; pair for THE RET building (kernel re-encode, started 6:06 PM ET).
+Moved: THE KEYWORD STAGE took effect — view_door_test 52/54 on a7c7dce7 (51/54 on 0b715d18): (transduce (comp (map mk) (map :a)) …) no longer builds the record. THE STEP-LESS REDUCE did NOT: its three pins unchanged (7,489 / 1,641 / 1,440 per 1,000); the site is emitted and its arms are reachable, a staged site with the same fn literal costs 25 allocations for 1,000, the step-less one stays at the unfused count — cause not found, named in the receipt. Regression set (35 files): nothing fails only on the new pair. THE RET written and port-gated (3,148/3,148 defns emit): the analyzer's last-use wrapper (let* [g v] nil… g) around a served let collapses to v; evidence: the same loop with no wrapper ran at 0.0004 allocations a pass.
+eve (for the record): the agent's in-place reduce and shared store pass on ClojureCLR; a hang in its new rows was bisected here to main's CLR typed-aset! stub (every flat value stored in an atom on the CLR went to the slab as zeros, main 6f52953 too); fixed by the agent at efb49fc and verified here (view-kind 72/0, nothing fails only there). For VS's next re-vendor of eve, the main-side fixes are self-contained: 82c7ed6, c97d6d9, efb49fc.
+Evidence: perfc/view-door receipts view-door-0b715d18.txt, view-door-gate7.txt, view-door-gate9.txt; perfc/stepless-reduce stepless-a7c7dce7.txt (rows, regression set, probes).
+Next: THE RET pair → view_door_test and gate7 on it (expect the map pin to clear; the vector pin's 0.7 a pass is not explained yet), its regression set; then the step-less cause.
+Blocked: nothing.
+QUESTION: none.
