@@ -118,9 +118,14 @@
 ;; teavm_initHeap at 3072 and 4096 MiB segfaults (rc 139) on the front. ModI fits since its per-function Out starts
 ;; at 256 B, not 64 KiB, DESIGN.md §6).
 ;; The libraries by host: -lrt is Linux's alone (macOS has none; mingw-w64 has none).
+;; Windows: MSVC (CC=cl) — TeaVM's C takes its Windows branches (TEAVM_WINDOWS) only under _MSC_VER; mingw-w64 gcc is
+;; __GNUC__, so TEAVM_UNIX, whose mmap/timer_create/SIGRTMIN mingw has not. macOS: no <uchar.h> and no POSIX timers —
+;; spike/no-java-modc/darwin/uchar.h on the include path and darwin/fiber.c over the generated one (DESIGN.md §7).
 (defn- cc-flags [hostname out]
-  (concat ["-O2" "-w"] (when (s/starts? hostname "darwin") ["-I" (s/join lane "darwin")])   ; macOS has no <uchar.h>
-          ["all.c" "-o" out "-lm"] (when (s/starts? hostname "linux") ["-lrt"]) ["-pthread"]))
+  (if (s/starts? hostname "windows")
+    ["-nologo" "-O2" "-w" "-std:c11" "all.c" (str "-Fe:" out)]
+    (concat ["-O2" "-w"] (when (s/starts? hostname "darwin") ["-I" (s/join lane "darwin")])
+            ["all.c" "-o" out "-lm"] (when (s/starts? hostname "linux") ["-lrt"]) ["-pthread"])))
 (defn- exe [hostname nm] (if (s/starts? hostname "windows") (str nm ".exe") nm))
 (defn- native [nm main dir cls tcp jz jar hostname]
   (let [out (exe hostname nm)
@@ -135,6 +140,7 @@
                                    [java "-Xmx4g" "-Dejt.minHeapMiB=64" "-Dejt.maxHeapMiB=2047" "-cp" cp
                                     "ejt.Build" main c "c" "2"])]
                        (println (str "MODC-NATIVE teavm " (last (s/text-lines (str (:out r))))))
+                       (when (s/starts? hostname "darwin") (spit (s/join c "fiber.c") (slurp (s/join lane "darwin/fiber.c"))))
                        (run! (str "cc " nm) (concat [cc] (cc-flags hostname out)) {:cwd c})
                        (s/rename! (s/join c out) (s/join t out))
                        (s/rm-tree! c))))

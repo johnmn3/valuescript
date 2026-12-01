@@ -37,6 +37,8 @@ jobs:
           msystem: MINGW64
           install: mingw-w64-x86_64-gcc
           path-type: inherit
+      - uses: ilammy/msvc-dev-cmd@v1   # cl for the translators (TeaVM's Windows C is MSVC's)
+        if: runner.os == 'Windows'
       - name: mingw64 gcc on PATH (windows)
         if: runner.os == 'Windows'
         shell: msys2 {0}
@@ -55,7 +57,7 @@ jobs:
             X=; S=':'; m() { echo "$1"; }; CC=cc; SHA="shasum -a 256"
             CF="-O2 -I$A"; LF="-ldl -lpthread -lm -lsqlite3"
           fi
-          printf 'X=%s\nS=%s\nCC=%s\n' "$X" "$S" "$CC" > $W/env
+          printf "X='%s'\nS='%s'\nCC='%s'\n" "$X" "$S" "$CC" > $W/env   # quoted: S is ';' on Windows
           $CC --version | head -1
           $CC $CF -Wno-format-truncation -DVS_AOT_DIR="\"$(m $PWD/$A)\"" -o $A/out/vs-aot$X $A/vs-aot.c $LF
           JAR=$($A/out/vs-aot$X --jar | head -1 | tr -d '\r'); echo "$JAR" > $W/jar
@@ -89,8 +91,16 @@ jobs:
             CP="$CP$TCP$JZ$S$(m $W/cls/driver)$S$(m $W/cls/$dir)$S$JAR"
             t0=$(date +%s)
             java -Xmx4g -Dejt.minHeapMiB=64 -Dejt.maxHeapMiB=2047 -cp "$CP" ejt.Build $main "$(m $c)" c 2 | tail -1
-            UI=; [ "$RUNNER_OS" = macOS ] && UI="-I $PWD/spike/no-java-modc/darwin"   # macOS has no <uchar.h>
-            (cd $c && $CC -O2 -w $UI all.c -o $nm$X -lm -pthread)
+            # build-modc-native.vs cc-flags: Windows MSVC (TeaVM's TEAVM_WINDOWS is _MSC_VER's; mingw gcc would take its
+            # TEAVM_UNIX branches); macOS the darwin/ uchar.h and fiber.c (no <uchar.h>, no POSIX timers)
+            if [ "$RUNNER_OS" = Windows ]; then
+              (cd $c && MSYS_NO_PATHCONV=1 cl -nologo -O2 -w -std:c11 all.c -Fe:$nm.exe)
+            elif [ "$RUNNER_OS" = macOS ]; then
+              cp spike/no-java-modc/darwin/fiber.c $c/fiber.c
+              (cd $c && cc -O2 -w -I "$OLDPWD/spike/no-java-modc/darwin" all.c -o $nm -lm -pthread)
+            else
+              (cd $c && cc -O2 -w all.c -o $nm -lm -lrt -pthread)
+            fi
             cp $c/$nm$X $W/$nm$X; rm -rf $c
             echo "$nm: $(wc -c < $W/$nm$X) B, sha256 $(openssl dgst -sha256 -r $W/$nm$X | cut -d' ' -f1), TeaVM+cc $(( $(date +%s)-t0 )) s" | tee -a $W/receipts.txt
           done
