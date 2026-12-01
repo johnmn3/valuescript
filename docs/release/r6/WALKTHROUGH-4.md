@@ -19,7 +19,7 @@ e13c4fe295d962f8f059c5978927d6d6af41d48de9da32bf27b64301d211640f (attempt 2's bu
 
 The checker fix: toolchain/check-examples.vs started every README with VS_ENGINE=wasmtime on top of the host's
 environment. A reader sets no such variable, and bin/vs sends `vs` to scripts/vs-wasm-leg whenever VS_ENGINE=wasmtime,
-and the leg has no `dist` verb. The checker now adds nothing to the host's environment. Logs: [walkthrough-4/](walkthrough-4/).
+and the leg has no `dist` verb. The checker now adds nothing to the host's environment. Logs (as .txt, since .gitignore drops *.log): [walkthrough-4/](walkthrough-4/).
 
 Still open on a fresh machine: the first cold `vs dist static` takes longer than 900 s at load 30 (the 36 min
 DISTRIBUTION.md records at load 16–20 still applies). The README says so and does not claim otherwise.
