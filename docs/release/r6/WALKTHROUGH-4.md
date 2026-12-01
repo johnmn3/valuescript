@@ -63,3 +63,14 @@ from vs.host.endive-jit/compiler-version, which runs at load since 28d47e6737
 
 Logs: [compile](walkthrough-4/installer-warm-compile.txt), [build](walkthrough-4/installer-warm-build.txt),
 [check](walkthrough-4/installer-check.txt).
+
+## ex/hello, ex/lib, ex/caps with the fixed checker (tree 3992fdf024; they now run on the native front)
+
+| run                                                                    | result                                                                                                       |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| check-examples hello, lib, caps; caches cold after the reset, load 9–20 | hello **4/4** (cold `vs run` 76 s), lib **6/6** (slowest 135 s), caps **7/13**: README:32 `vs compile src/caps/main.vs` over the 180 s cap; the other five FAILs need its caps.wasm |
+| warm-up: `vs compile src/caps/main.vs -o caps.wasm`, `nice timeout 900` | rc 0, 144 s                                                                                                   |
+| check-examples ex/caps after `git clean`                               | **13/13 PASS**, 29 s; `vs compile src/caps/main.vs` 3 s                                                       |
+
+The caps failure is the cold-cache effect of [HANG-CAPS-VS-RUN.md](HANG-CAPS-VS-RUN.md), not the checker. Logs:
+[cold run](walkthrough-4/hello-lib-caps-check-cold.txt), [warm-up](walkthrough-4/caps-warm.txt), [caps](walkthrough-4/caps-check.txt).
