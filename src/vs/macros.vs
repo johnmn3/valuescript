@@ -1534,8 +1534,23 @@
           ;; '((:require [clojure.string :as s]))] …) bound k :require, then iterated the destructured args — k
           ;; clojure.string, args (:as s) — and threw `Don't know how to create ISeq from: clojure.lang.Keyword`; every
           ;; cohost `(ns … (:require [lib :as a]))` stopped there (cohost.boot ns!'s own doseq)
+          ;; THE CURSOR WALK (perf-C 2026-12-01; the view of a vector a walk needs is two locals). The loop keeps the
+          ;; collection and an INDEX: over a KERNEL vector (vs.core/rt-kvec? — a vector, a subvec, a map entry; its count
+          ;; taken once) the element is (nth c i) and the step is i + 1, no seq cell made; any other collection — a line
+          ;; view and a type that implements IPersistentVector among them, which vector? also answers for and whose nth is
+          ;; not the kernel's — walks its seq exactly as before with the index held at -1.
+          ;; One loop, the body written once; the collection is evaluated once, before the walk, as it was.
+          ;; MEASURED before (shipped pair fa6ad04c, one thread, a 1,000-long vector): the seq walk 3,691 ns and 2.55
+          ;; allocations an element (first / next), (doseq [x v] (swap! a + x)) 9,047-9,211 and 3.83. The same loop by
+          ;; hand as a program on that pair (bench/perfc/runs-2026-12-01/doseq-cursor-hand-gate.txt): 5,048 and 0.64 for
+          ;; the swap! body, the body's own cost; fourteen sources' walks the same (vectors, a subvec, nil, a list, a
+          ;; range, a lazy seq, a map, a set, a string).
           (let [coll    (-fnth bindings (+ i 1))
                 seq-sym (tmp-sym "doseq__" depth)
+                c0      (tmp-sym "doseq-c__" depth)
+                cn      (tmp-sym "doseq-n__" depth)
+                ix      (tmp-sym "doseq-i__" depth)
+                seq?    (-list3 (-core-sym "<") ix 0)
                 n       (vs.form-runtime/formCount bindings)
                 ;; :while clauses that IMMEDIATELY follow gate the recur, so
                 ;; they can terminate the loop — not just the body
@@ -1546,8 +1561,11 @@
                 j       (+ (+ i 2) (* 2 (vs.form-runtime/formCount preds)))
                 rest    (build-for-loops bindings j inner (+ depth 1))
                 recur-f (-list3 (-sym "do") rest
-                          (-list2 (-sym "recur")
-                            (-list2 (-core-sym "next") seq-sym)))
+                          (-list3 (-sym "recur")
+                            (-list4 (-sym "if") seq?
+                                    (-list2 (-core-sym "next") seq-sym)
+                                    (-list4 (-sym "if") (-list3 (-core-sym "<") (-list3 (-core-sym "+") ix 1) cn) seq-sym nil))
+                            (-list4 (-sym "if") seq? -1 (-list3 (-core-sym "+") ix 1))))
                 gated   (if (-val-eq (vs.form-runtime/formCount preds) 0)
                           recur-f
                           (-list3 (-sym "when")
@@ -1555,12 +1573,20 @@
                               (-fnth preds 0)
                               (-make-list (-form-into (-vec1 (-sym "and")) preds)))
                             recur-f))]
-            (-list3 (-sym "loop")
-              (-vec2 seq-sym (-list2 (-core-sym "seq") coll))
-              (-list3 (-sym "when") seq-sym
-                (-list3 (-sym "let")
-                  (-vec2 item (-list2 (-core-sym "first") seq-sym))
-                  gated)))))))))
+            (-list3 (-sym "let")
+              (-vec4 c0 coll
+                     cn (-list4 (-sym "if") (-list2 (vs.reader-host/sym "rt-kvec?" "vs.core") c0) (-list2 (-core-sym "count") c0) -1))
+              (-list3 (-sym "loop")
+                (-vec4 seq-sym (-list4 (-sym "if") (-list3 (-core-sym "<") cn 0)
+                                       (-list2 (-core-sym "seq") c0)
+                                       (-list4 (-sym "if") (-list3 (-core-sym "<") 0 cn) c0 nil))
+                       ix (-list4 (-sym "if") (-list3 (-core-sym "<") cn 0) -1 0))
+                (-list3 (-sym "when") seq-sym
+                  (-list3 (-sym "let")
+                    (-vec2 item (-list4 (-sym "if") seq?
+                                        (-list2 (-core-sym "first") seq-sym)
+                                        (-list3 (-core-sym "nth") seq-sym ix)))
+                    gated))))))))))
 
 ;; (for [bindings] body) — Clojure's LAZY for (UP1 A4): a lazy seq of body over the bindings, nested left to right;
 ;; :let binds, :when skips an item, :while ends the binding it follows. It is Clojure's own expansion: each binding an
