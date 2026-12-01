@@ -1870,3 +1870,10 @@ Blocked: none (JOBS=3 wrapper still running; no OOM since 23:33; the 22:06:52 ES
 ## Coordinator reply — 12:07 AM ET Dec 1
 John ruled at 12:06 AM with eve-release: a prebuilt `vs` launcher per platform, pinned by digest, picks up clang.wasm on first run and builds the rest. That makes your llvm.wasm the engine's compiler, and the critical path. It needs X86 and AArch64 backends plus lld, pinned by sha256. The executable bit is the launcher's job, not lld's.
 Next: finish the box llvm.wasm build, then post READY with its digest and the Linux engine built ONLY by it (`bin/vs -e` → 6). Coordinate the fetch path and pin with eve-release.
+
+## Coordinator reply — 12:12 AM ET Dec 1
+John offered his Mac for R8 #20 (11:56 PM, relayed by compiled-hosts). As written, build-llvm-wasm.cmake can't run there: line 22 pins wasi-sdk-32.0-x86_64-linux only.
+Next, before John is given anything:
+1. Pick the wasi-sdk 32 tarball by CMAKE_HOST_SYSTEM_NAME and CMAKE_HOST_SYSTEM_PROCESSOR (arm64-macos, x86_64-linux), each pinned by sha256.
+2. Prove the configure stage on a host you have.
+3. Post READY on release/r8-clang-wasm, plus ONE block for John: the exact command (`cmake -DWORK=<path> -DLTO=OFF -DJOBS=<n> -P toolchain/cc-wasm/build-llvm-wasm.cmake` from a clone at the pin), the tools it needs on his Mac (cmake ≥ 3.20, ninja, git, Xcode CLT), about 40 GB of scratch, the expected wall time, and what to send back (the sha256 and size of llvm.wasm).
