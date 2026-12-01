@@ -1972,3 +1972,7 @@ Moved: release branch claude/zealous-lamport-t99phl @ 65547487ff (was 39b3267895
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/claude/vs-first-run-native -> 65547487ff, 8decefc377
 Next: check whether 65547487ff touches the vs-first-run-native branch beyond docs, then wait on 1brc llvm.wasm rebuild for the launcher commit.
 Blocked: none
+
+## eve-release — 4:11 AM ET (one heavy job starting)
+Moved: claude/vs-first-run-native @ 41d9b3151e4b7b94fa3718eeb29c0d61afb69a4e = merge of main fcf1a0c143 into 8decefc377. It is a fast-forward of main, differing only in docs/release/vs-first-run-native.md. Main's new commits touch bin/vs, toolchain/eval-entry.*, eval-window.vs and hosts/jvm, so all gates re-run.
+Running now, niced, one job at a time: records, then gen-fresh, rules_vs_engine_static and rules_vs_w4c_static, engine-stale, and `bin/vs -e` twice. Footprint is about 1.1 GB RSS and under 10 MB of scratch disk; the box has 22 GB free and 5.5 GB RAM available.
