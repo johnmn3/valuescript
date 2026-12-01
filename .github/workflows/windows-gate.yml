@@ -75,6 +75,10 @@ jobs:
           "trap p: exit $cp (Linux 134): [$($tp.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
           foreach ($m in 'g','a','q','s') { $x = & "$out\vs-aot.exe" traps.wasm $m 2>&1 | Out-String; "trap ${m}: exit $LASTEXITCODE [$($x.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r }
           if (-not $pass) { exit 1 }
+      - name: the build logs (on failure)
+        if: failure()
+        shell: pwsh
+        run: Get-ChildItem -Recurse -Filter build.log "$env:USERPROFILE\.cache\vs" -ErrorAction SilentlyContinue | ForEach-Object { "==== $($_.FullName)"; Get-Content $_.FullName -Tail 60 }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
