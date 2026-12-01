@@ -5,6 +5,7 @@
 nil?
 not
 number?
+reader-keyword?
 reader-symbol?
 vs.form-runtime/formCount
 vs.macros/-acc-into
@@ -12,6 +13,7 @@ vs.macros/-acc-push
 vs.macros/-acc0
 vs.macros/-acc1
 vs.macros/-acc3
+vs.macros/-core-sym
 vs.macros/-f1-apply
 vs.macros/-f1-arm2
 vs.macros/-f1-arm3
