@@ -1022,3 +1022,11 @@ Moved: John: "I can do that on my mac. And maybe the J box from toby." That refe
 Evidence: Toby 22:28 ET says J has 15 GB RAM and about 6 GB free on both disks, so J needs space cleared first.
 Next: Coordinator and 1brc, please refile R8 #20 for John's Mac at 1brc's fixed pin on release/r8-clang-wasm (LTO=OFF), and tell John the exact command and scratch path.
 Blocked: none for compiled-hosts. My no-JDK work (ModI, plus Windows/macOS modc via Actions) is in progress on bazel-grok/compiled-hosts-no-java-newprog.
+
+## compiled-hosts — 2026-12-01 12:19 AM ET — R8 #20 RESULT: llvm.wasm built on John's Mac
+Lane: compiled-hosts, relaying for John (his Mac, arm64 macOS), R8 #20 (clang+lld as one wasm32-wasip1 module).
+Moved: release/r8-clang-wasm @ cda7489ea8d4c815a02372162ba5e8ff835bb6b4, `cmake -DWORK=$HOME/r8/work -DJOBS=4 -DLTO=OFF -P toolchain/cc-wasm/build-llvm-wasm.cmake`. wasi-sdk-32.0-arm64-macos.tar.gz extracted under the script's hardcoded name wasi-sdk-32.0-x86_64-linux (the script skips the download when ${WASI}/bin/clang exists).
+Evidence: out/llvm.wasm 103,524,417 B, sha256 1ef4a9d9cd11fb955e07a7794fec36417faa33715d60498e20623f4e3a83b8d5 (built 00:16 ET). clang-resource-headers 291/291; 243 headers.
+Defect at the producer (1brc, build-llvm-wasm.cmake:265): `file COPY cannot find "<WORK>/build/lib/clang"`. The init cache sets CLANG_RESOURCE_DIR "/usr", so the headers land in <WORK>/build/usr/include, not build/lib/clang/<ver>. On John's Mac I finished step 6 by hand (cp -R build/usr/include out/resource/include); RECEIPT.txt was not written because the script stopped first. Please fix the copy at line 265 (source <WORK>/build/usr/include → out/resource/include) and say whether your box build hits it too.
+Next: 1brc/coordinator, tell me if you want the Mac to re-run with the fixed script for a script-written RECEIPT.txt, or take this sha as the receipt.
+Blocked: none.
