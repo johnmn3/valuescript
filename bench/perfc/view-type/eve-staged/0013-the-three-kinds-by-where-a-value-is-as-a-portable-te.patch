@@ -1,0 +1,169 @@
+From bc3a5b7bb4e1b64b0c4d46c4139b651a94768c93 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:19:02 +0000
+Subject: [PATCH 13/15] the three kinds by where a value is, as a portable test
+ (eve.view-kind-test: JVM 5 tests, 25 assertions, 0 failures) with its
+ ClojureScript build; the ClojureScript codec owns a view nested in a value
+ being stored (not yet run)
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ adapters/codec/js/src/eve/codec.cljs | 13 ++++
+ shadow-cljs.edn                      |  6 ++
+ test/eve/view_kind_test.cljc         | 96 ++++++++++++++++++++++++++++
+ 3 files changed, 115 insertions(+)
+ create mode 100644 test/eve/view_kind_test.cljc
+
+diff --git a/adapters/codec/js/src/eve/codec.cljs b/adapters/codec/js/src/eve/codec.cljs
+index a4f9cb0..b851273 100644
+--- a/adapters/codec/js/src/eve/codec.cljs
++++ b/adapters/codec/js/src/eve/codec.cljs
+@@ -10,6 +10,7 @@
+   (:require [eve.hamt-util :as hu]
+             [eve.numeric :as num]
+             [eve.deftype-proto.data :as d]
++            [eve.flat.source :as vsource]
+             [eve.deftype-proto.serialize :as ser
+              :refer [FAST_TAG_CHAR FAST_TAG_DATE FAST_TAG_EVE_ARRAY FAST_TAG_FALSE
+                      FAST_TAG_FLAT_MAP FAST_TAG_FLAT_SET FAST_TAG_FLAT_VEC FAST_TAG_FLOAT64
+@@ -639,6 +640,18 @@
+         (serialize-char elem)
+         ;; Variable-size types
+         (cond
++          ;; A view (eve.flat.source/IView; John, 2026-12-01) is never stored:
++          ;; storing one builds the type's persistent kind from its fields in
++          ;; the domain being written, and that is what is encoded (as
++          ;; eve.codec's byte-array twin does, value+sio->eve-bytes).
++          (satisfies? vsource/IView elem)
++          (let [p (if d/*domain-sio*
++                    (vsource/-own elem)
++                    (binding [d/*domain-sio* encoding-sio] (vsource/-own elem)))]
++            (if (satisfies? vsource/IView p)
++              (throw (js/Error. "eve.codec: a view cannot be stored outside an Eve domain"))
++              (serialize-value-a p)))
++
+           ;; SAB types — already in shared memory, encode as pointer
+           (satisfies? d/ISabStorable elem)
+           (d/-sab-encode elem nil)
+diff --git a/shadow-cljs.edn b/shadow-cljs.edn
+index 48d8dba..a2c0e27 100644
+--- a/shadow-cljs.edn
++++ b/shadow-cljs.edn
+@@ -43,6 +43,12 @@
+    :output-to "target/flat-sister-test/main.js"
+    :ns-regexp "eve.flat.sister-test$"}
+ 
++  ;; the three kinds of an eve-deftype by where a value is (test/eve/view_kind_test.cljc)
++  :view-kind-test
++  {:target :node-test
++   :output-to "target/view-kind-test/main.js"
++   :ns-regexp "eve.view-kind-test$"}
++
+   ;; flat-all-hosts lane: the flat-abilities smoke on Node
+   ;; (see test/eve/runner/flat_smoke_main.cljs)
+   :flat-smoke-test
+diff --git a/test/eve/view_kind_test.cljc b/test/eve/view_kind_test.cljc
+new file mode 100644
+index 0000000..596aea7
+--- /dev/null
++++ b/test/eve/view_kind_test.cljc
+@@ -0,0 +1,96 @@
++(ns eve.view-kind-test
++  "The three kinds of an eve-deftype by where a value is (John, 2026-12-01): inside a swap! it is PERSISTENT; between an
++   atom and an IO edge — constructed outside a swap!, or read out of an atom — it is its VIEW, which owns no Eve memory;
++   at an IO edge it is FLAT. Written once over eve's public API, with no ^:float64 field (basilisp cannot expand one), so
++   every host that defines eve-deftypes runs it. A host that realizes no view class yet answers the flat kind where
++   this says view; the assertions that name the view kind hold only where a constructor answers one (view-host?)."
++  (:refer-clojure :exclude [swap! reset!])
++  (:require [clojure.test :refer [deftest is testing]]
++            [eve.alpha :as e]
++            [eve.deftype :as edt]
++            [eve.flat.chunk :as chunk]
++            [eve.flat.source :as src]
++            [eve.host :refer [swap! reset!]]))
++
++(defprotocol IVK
++  (vk-n [this])
++  (vk-label [this])
++  (vk-part [this]))
++
++(edt/deftype VKGadget [^:int32 k note]
++  IVK
++  (vk-n [_] k)
++  (vk-label [_] note)
++  (vk-part [_] nil))
++
++(edt/deftype VKWidget [^:int32 n ^:int32 m label ^:VKGadget part]
++  IVK
++  (vk-n [_] n)
++  (vk-label [_] label)
++  (vk-part [_] part))
++
++(defn- view? [x] (satisfies? src/IView x))
++(defn- view-host? [] (view? (->VKGadget 1 "x")))
++(defn- widget [] (->VKWidget 1 2 "one" (->VKGadget 10 "g1")))
++
++(deftest outside-a-swap-a-constructor-answers-the-view
++  (let [w (widget)]
++    (when (view-host?)
++      (is (view? w))
++      (is (view? (vk-part w)))
++      (is (not (satisfies? src/ISister w)) "a view is not the flat kind")
++      (is (nil? (src/-source-bytes (src/-view-source w))) "a view constructed from values stands on no bytes"))
++    (is (= 1 (vk-n w)))
++    (is (= "one" (vk-label w)))
++    (is (= 10 (vk-n (vk-part w))))
++    (is (= "g1" (vk-label (vk-part w))))
++    (is (= w (widget)) "equal by fields")
++    (is (= (hash w) (hash (widget))))))
++
++(deftest inside-a-swap-a-constructor-answers-the-persistent-kind
++  (let [a (e/atom ::vk-in nil)]
++    (swap! a (fn [_] (let [g (->VKGadget 5 "in")] {:view? (view? g) :n (vk-n g)})))
++    (is (= {:view? false :n 5} (into {} @a)))))
++
++(deftest storing-a-view-builds-the-persistent-kind
++  (testing "as the root"
++    (let [a (e/atom ::vk-root nil)]
++      (reset! a (->VKGadget 10 "g1"))
++      (is (= {:view? false :n 10 :label "g1"}
++             (let [r (volatile! nil)]
++               (swap! a (fn [v] (vreset! r {:view? (view? v) :n (vk-n v) :label (vk-label v)}) v))
++               @r)))))
++  (testing "nested in a map, with a view in one of its own fields"
++    (let [a (e/atom ::vk-nested nil)]
++      (reset! a {:w (widget)})
++      (is (= {:view? false :part-view? false :n 1 :part-n 10}
++             (let [r (volatile! nil)]
++               (swap! a (fn [m] (let [w (get m :w)]
++                                  (vreset! r {:view? (view? w) :part-view? (view? (vk-part w))
++                                              :n (vk-n w) :part-n (vk-n (vk-part w))})
++                                  m)))
++               @r))))))
++
++(deftest outside-a-swap-a-read-answers-the-view
++  (let [a (e/atom ::vk-read nil)
++        w (widget)]
++    (reset! a w)
++    (let [r @a]
++      (when (view-host?)
++        (is (view? r))
++        (is (view? (vk-part r)) "a reference field of a view is a view of the same read")
++        (is (identical? (vk-part r) (vk-part r)) "a field is read once a view"))
++      (is (= 1 (vk-n r)))
++      (is (= "one" (vk-label r)))
++      (is (= 10 (vk-n (vk-part r))))
++      (is (= w r) "equal to the value that was stored"))))
++
++(deftest at-the-io-edge-a-view-packs-as-its-flat-kind
++  (let [w (widget)
++        h (chunk/open (chunk/chunk-bytes (chunk/pack w)))]
++    (is (= 1 (vk-n h)))
++    (is (= "one" (vk-label h)))
++    (is (= 10 (vk-n (vk-part h))))
++    (when (view-host?)
++      (is (satisfies? src/ISister h) "what the packer wrote reads back as the flat kind")
++      (is (not (view? h))))))
+-- 
+2.43.0
+

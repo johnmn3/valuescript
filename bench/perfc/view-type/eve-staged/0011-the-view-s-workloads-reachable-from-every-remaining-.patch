@@ -1,0 +1,134 @@
+From 6aeba673cbfd0a3a831de33268042748213f01b7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:16:37 +0000
+Subject: [PATCH 11/15] =?UTF-8?q?the=20view's=20workloads=20reachable=20fr?=
+ =?UTF-8?q?om=20every=20remaining=20runner=20(ClojureScript,=20nbb,=20Gloj?=
+ =?UTF-8?q?ure,=20Basilisp,=20CLR,=20jank),=20as=20the=20suite's=20are=20?=
+ =?UTF-8?q?=E2=80=94=20none=20run=20yet?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ test/eve/runner/cljr_main.clj      |  3 +++
+ test/eve/runner/eve_test_main.cljs | 10 +++++++++-
+ test/eve/runner/glj_main.glj       |  3 +++
+ test/eve/runner/jank_main.jank     |  3 +++
+ test/eve/runner/lpy_main.lpy       |  4 ++++
+ test/eve/runner/nbb_main.cljs      |  3 +++
+ 6 files changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/test/eve/runner/cljr_main.clj b/test/eve/runner/cljr_main.clj
+index 9e322f6..9199a10 100644
+--- a/test/eve/runner/cljr_main.clj
++++ b/test/eve/runner/cljr_main.clj
+@@ -26,5 +26,8 @@
+     "perf" (do (require 'eve.perf-suite)
+                ((resolve 'eve.perf-suite/run!) {:budget-ms (some-> (first args) read-string)})
+                (Environment/Exit 0))
++    "perf-view" (do (require 'eve.perf-view)
++               ((resolve 'eve.perf-view/run!) {:budget-ms (some-> (first args) read-string)})
++               (Environment/Exit 0))
+     (do (println "usage: -m eve.runner.cljr-main test [ns ...]")
+         (Environment/Exit 2))))
+diff --git a/test/eve/runner/eve_test_main.cljs b/test/eve/runner/eve_test_main.cljs
+index b4dc38e..2551b8b 100644
+--- a/test/eve/runner/eve_test_main.cljs
++++ b/test/eve/runner/eve_test_main.cljs
+@@ -87,6 +87,7 @@
+    [eve.columnar-bench :as columnar-bench]
+    [eve.perf-audit :as perf-audit]
+    [eve.perf-suite :as perf-suite]
++   [eve.perf-view :as perf-view]
+    [eve.repro-test :as repro-test]
+    [eve.slab-leak-test :as slab-leak-test]
+    ;; the network atom's portable core (eve/doc/network-atoms/IMPL-PLAN.md §6; eve.http's Node adapter)
+@@ -326,6 +327,12 @@
+   (perf-suite/run! {})
+   (exit! 0))
+ 
++;; the view's workloads (test/eve/perf_view.cljc), in the suite's form
++(defn- run-perf-view! []
++  (load-native-addon!)
++  (perf-view/run! {:budget-ms 500})
++  (exit! 0))
++
+ (defn- run-repro! []
+   (load-native-addon!)
+   (repro-test/run-repro!))
+@@ -444,6 +451,7 @@
+    "columnar-one"   run-columnar-one!
+    "perf-audit"     run-perf-audit!
+    "perf"           run-perf-suite!
++   "perf-view"      run-perf-view!
+    "perf-growable"  run-perf-suite!
+    "repro"          run-repro!
+    "slab-leak"      run-slab-leak!
+@@ -470,7 +478,7 @@
+    "deftype" "sorted-migration" "batch2" "batch3" "batch4" "validation"
+    "typed-array" "mem" "mmap" "mmap-slab" "mmap-atom" "mmap-atom-e2e"
+    "mmap-domain" "conformance" "fuzz" "fixtures" "char-key" "em5" "hamt-util" "lustre" "lustre-bench"
+-   "dataset" "array-hosts" "tensor" "rrb-vector" "columnar-bench" "perf-audit" "perf" "perf-growable" "slab-leak" "net"
++   "dataset" "array-hosts" "tensor" "rrb-vector" "columnar-bench" "perf-audit" "perf" "perf-view" "perf-growable" "slab-leak" "net"
+    "thread-host" "thread" "thread-meta" "thread-domain" "thread-fold" "thread-fold-group"])
+ 
+ ;; Summary reporter
+diff --git a/test/eve/runner/glj_main.glj b/test/eve/runner/glj_main.glj
+index 5fe6a71..1c75ec3 100644
+--- a/test/eve/runner/glj_main.glj
++++ b/test/eve/runner/glj_main.glj
+@@ -47,5 +47,8 @@
+     "perf" (do (require 'eve.perf-suite)
+                ((resolve 'eve.perf-suite/run!) {:budget-ms (some-> (first args) read-string)})
+                (os.Exit 0))
++    "perf-view" (do (require 'eve.perf-view)
++               ((resolve 'eve.perf-view/run!) {:budget-ms (some-> (first args) read-string)})
++               (os.Exit 0))
+     (do (println "usage: -main test [ns ...]")
+         (os.Exit 2))))
+diff --git a/test/eve/runner/jank_main.jank b/test/eve/runner/jank_main.jank
+index ff4444c..7ea417b 100644
+--- a/test/eve/runner/jank_main.jank
++++ b/test/eve/runner/jank_main.jank
+@@ -64,6 +64,9 @@
+     "perf" (do (require 'eve.perf-suite)
+                ((resolve 'eve.perf-suite/run!) {:budget-ms (some-> (first args) read-string)})
+                (proc/exit! 0))
++    "perf-view" (do (require 'eve.perf-view)
++               ((resolve 'eve.perf-view/run!) {:budget-ms (some-> (first args) read-string)})
++               (proc/exit! 0))
+     ;; a program by its module name on the module path, the completion loaded first (jank has no load-file: load
+     ;; takes a module name), then a form if one is given: examples/in_memory.cljc is `-- run in-memory` with
+     ;; examples on the module path; `-- run disk-domain "(disk-domain/run! \"db\" 200)"` runs that example's fn
+diff --git a/test/eve/runner/lpy_main.lpy b/test/eve/runner/lpy_main.lpy
+index 41e69cc..c561a66 100644
+--- a/test/eve/runner/lpy_main.lpy
++++ b/test/eve/runner/lpy_main.lpy
+@@ -138,6 +138,10 @@
+     (do (require 'eve.perf-suite)
+         ((resolve 'eve.perf-suite/run!) {:budget-ms (some-> (first args) read-string)})
+         (sys/exit 0))
++    "perf-view"
++    (do (require 'eve.perf-view)
++        ((resolve 'eve.perf-view/run!) {:budget-ms (some-> (first args) read-string)})
++        (sys/exit 0))
+     (do (println "usage: -n eve.runner.lpy-main test [ns ...] | perf [budget-ms]")
+         (sys/exit 2))))
+ 
+diff --git a/test/eve/runner/nbb_main.cljs b/test/eve/runner/nbb_main.cljs
+index ace6054..aca4711 100644
+--- a/test/eve/runner/nbb_main.cljs
++++ b/test/eve/runner/nbb_main.cljs
+@@ -104,5 +104,8 @@
+     "perf"  (run (fn [] (.then (require 'eve.perf-suite)
+                                (fn [_] ((resolve 'eve.perf-suite/run!) {:budget-ms (some-> (first args) read-string)})
+                                  (js/process.exit 0)))))
++    "perf-view"  (run (fn [] (.then (require 'eve.perf-view)
++                               (fn [_] ((resolve 'eve.perf-view/run!) {:budget-ms (some-> (first args) read-string)})
++                                 (js/process.exit 0)))))
+     (do (println "usage: -m eve.runner.nbb-main test [ns ...] | bench [name n mode]")
+         (js/process.exit 2))))
+-- 
+2.43.0
+

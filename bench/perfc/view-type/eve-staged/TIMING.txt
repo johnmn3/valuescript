@@ -150,3 +150,12 @@ jolt
    :deftype-store-and-read                    base 513671 584960 622070   view 84960 87402 100830
    read: the two cached-field rows are unchanged on every host; the other five are faster on all three, by one to two orders of magnitude on construction and on reference-field reads. Store-and-read is the smallest gain and still the slowest row (JVM 44-73 us).
    load at end 1.19 1.32 1.47
+
+== 11:23 AM ET — MORE HOSTS, and a bug the by-host timing found
+  BUG (mine, fixed in eve 4e18f53..): the kept-field check compared a keyword sentinel by identical?; on ClojureScript a keyword is not one object, so a reference-field read answered the sentinel itself. The first ClojureScript 'reference field' figures (44-59 ns) were of that wrong answer and are withdrawn. Now contains?.
+  the three kinds as a portable test (test/eve/view_kind_test.cljc): JVM (with the 7 view and flat namespaces) 41 tests, 460 assertions, 0 failures, 0 errors · babashka 5 tests, 26 assertions, 0 failures · jolt 26, 0 failures · Glojure (bb glj-eve, built here) 23 assertions, 0 failures — on unmodified eve the same file gives Glojure 3 passes and 6 errors; its host = and hash do not reach a deftype, so those two assertions are not made there.
+  ClojureScript under Node: flat-sister-test 30 assertions, 0 failures; view-kind-test 26 assertions, ONE FAILURE — inside a swap, a deftype nested in the atom's map reads as the VIEW (actual {:view? true, :part-view? true, :n 1, :part-n 10}), where the rule says persistent. The root case passes. OPEN: not yet found where ClojureScript's swap hands its fn a viewed value, nor checked whether that read was the flat kind before the change.
+  ClojureScript timing (after the fix; base 6f52953 -> view), ns an operation, three processes a side:
+    construct outside a swap 100,219-161,621 -> 513-664 · nested 204,589-270,019 -> 609-974 · primitive field 12-18 -> 11-15 · serialized 11-13 -> 12-14 · reference field 11,474-14,678 -> 85-120 · field of the reference 11,795-13,092 -> 97-114 · store and read 201,416-256,347 -> 85,815-144,775
+  Basilisp 0.5.1 (base only so far; the view's run in flight): construct 9,640,625 · nested 16,125,000 · primitive 1,346 · serialized 1,468 · reference 197,509 · field of the reference 203,369 · store and read 21,281,250 ns.
+  jank and Glojure timing: not yet. ValueScript: the adapter function is written and NOT run — eve's own runner does not run eve/deftype tests on ValueScript yet (test/eve/runner/vs_main.vs says so).

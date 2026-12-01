@@ -1,0 +1,30 @@
+From 4e18f5395d397649da5ee7005dada25f0b5e695e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:19:50 +0000
+Subject: [PATCH 14/15] the view in ValueScript's adapter (written, NOT run)
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ adapters/types/vs/src/eve/types.vs | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/adapters/types/vs/src/eve/types.vs b/adapters/types/vs/src/eve/types.vs
+index c43cb4c..1d24af4 100644
+--- a/adapters/types/vs/src/eve/types.vs
++++ b/adapters/types/vs/src/eve/types.vs
+@@ -184,6 +184,12 @@
+ 
+ (defn slab-type "An eve/deftype type (eve.deftype-proto.macros/deftype)." [m] (sio/slab-type m (hooks)))
+ (defn eve-type "An eve-deftype (eve.deftype.macros/eve-deftype*)." [ctx] (sio/eve-type ctx (hooks)))
++(defn view-type
++  "An eve-deftype's generated VIEW on ValueScript (John, 2026-12-01: what a value of the type is outside a swap!): the
++   shared generator (eve.deftype-proto.sio/view-type) with this host's steps. NOT RUN on this host yet — ValueScript
++   realizes no flat sister, so until this is proven here a constructor outside a swap! answers what it did before."
++  [ctx]
++  (sio/view-type ctx (hooks)))
+ (defn extend-eve-type "eve-extend-type." [ctx] (sio/extend-eve-type ctx))
+ 
+ (defn existing-def
+-- 
+2.43.0
+

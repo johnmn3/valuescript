@@ -1,0 +1,47 @@
+From cc39603035236c5e65a1d3faffc9bf455832afef Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:17:33 +0000
+Subject: [PATCH 12/15] the view's workload types hold no float64 field, so
+ Basilisp can define them (its expansion of one fails on unmodified eve too)
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ test/eve/perf_view.cljc | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/test/eve/perf_view.cljc b/test/eve/perf_view.cljc
+index 2bc2bde..efe70b9 100644
+--- a/test/eve/perf_view.cljc
++++ b/test/eve/perf_view.cljc
+@@ -29,7 +29,9 @@
+   (pv-part [_] nil)
+   (pv-label [_] note))
+ 
+-(edt/deftype PerfWidget [^:int32 n ^:float64 score label ^:PerfGadget part]
++;; no ^:float64 field: basilisp cannot expand one (MEASURED 2026-12-01, basilisp 0.5.1 on unmodified eve: the read's
++;; Double/longBitsToDouble fails macroexpansion), and the workloads are the same types on every host
++(edt/deftype PerfWidget [^:int32 n ^:int32 m label ^:PerfGadget part]
+   IPerfView
+   (pv-n [_] n)
+   (pv-part [_] part)
+@@ -39,7 +41,7 @@
+   "A PerfWidget stored in an atom and read out of it, outside a swap!."
+   [id]
+   (let [a (e/atom id nil)]
+-    (swap! a (fn [_] (->PerfWidget 3 1.5 "three" (->PerfGadget 10 "g1"))))
++    (swap! a (fn [_] (->PerfWidget 3 4 "three" (->PerfGadget 10 "g1"))))
+     @a))
+ 
+ (defn workloads []
+@@ -50,7 +52,7 @@
+       (fn [_] (->PerfGadget (next-i) "g"))]
+      [:deftype-construct-nested-outside-swap
+       (fn [] (->PerfGadget 10 "g1"))
+-      (fn [g] (->PerfWidget (next-i) 1.5 "one" g))]
++      (fn [g] (->PerfWidget (next-i) 4 "one" g))]
+      [:deftype-primitive-field-read
+       (fn [] (held ::pv-prim))
+       (fn [w] (pv-n w))]
+-- 
+2.43.0
+
