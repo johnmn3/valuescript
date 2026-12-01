@@ -1,0 +1,26 @@
+# wine64 10.0 smoke, 2026-11-30 20:09 EST, mingw-w64 gcc 14 cross build of release/r4-windows working tree
+args-exit: windows exit 3 linux exit 3 argv tail [a b ]
+atomics: windows exit 0 linux exit 0 stdout identical (415 B)
+exn: windows exit 0 linux exit 0 stdout identical (91 B)
+traps a same: vs-load: trap: integer divide by zero rc=134 
+traps b same: vs-load: trap: integer overflow rc=134 
+traps c same: vs-load: trap: unreachable rc=134 
+traps d same: vs-load: trap: indirect call type mismatch rc=134 
+traps e same: vs-load: trap: uninitialized element rc=134 
+traps f same: vs-load: trap: undefined element rc=134 
+traps g same: vs-load: trap: out of bounds memory access rc=134 
+traps h same: vs-load: trap: out of bounds memory access rc=134 
+traps i same: vs-load: trap: out of bounds memory access rc=134 
+traps j same: vs-load: trap: out of bounds memory access rc=134 
+traps k DIFF windows[rc=124 ] linux[vs-load: trap: out of bounds memory access rc=134 ]
+traps l same: vs-load: trap: invalid conversion to integer rc=134 
+traps m same: vs-load: trap: integer overflow rc=134 
+traps n same: vs-load: trap: out of bounds table access rc=134 
+traps o same: vs-load: trap: unaligned atomic rc=134 
+traps p DIFF windows[rc=0 ] linux[vs-load: trap: call stack exhausted (or a native fault) rc=134 ]
+traps q same: vs-load: uncaught exception rc=1 
+traps r same: vs-load: trap: unreachable rc=134 
+traps s same: rc=3 
+traps t same: rc=0 
+
+# trap k re-run 20:14 EST at load average 88: 3 of 3 "vs-load: trap: out of bounds memory access" rc=134, ~3 s each (the rc=124 above is timeout(1) at 120 s under that load)

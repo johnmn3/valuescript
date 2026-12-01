@@ -1088,8 +1088,13 @@ int main(int argc, char **argv) {
   for (;;) {
     /* --env K=V (wasmtime's flag), --inherit-env (this process's whole environment), --host (the vs.host bridge:
      * vs-bridge.h; announces VS_HOST=native VS_HOST_OPS=proc) */
+#ifdef _WIN32   /* the guest's form of a drive path: /C:/… (win32/vs_platform.h, THE WASI PATH BOUNDARY) */
+    if (a + 1 < argc && !strcmp(argv[a], "--env")) { genv_set(vs_guest_env(argv[a + 1])); a += 2; continue; }
+    if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(vs_guest_env(*e)); a++; continue; }
+#else
     if (a + 1 < argc && !strcmp(argv[a], "--env")) { genv_set(argv[a + 1]); a += 2; continue; }
     if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(*e); a++; continue; }
+#endif
     if (a < argc && !strcmp(argv[a], "--host")) {
       BRIDGE = 1;
       signal(SIGPIPE, SIG_IGN);   /* a write to a closed pipe or socket answers EPIPE, as under wasmtime */
