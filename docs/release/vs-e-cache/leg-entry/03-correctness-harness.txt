@@ -1,0 +1,15 @@
+cd /workspace/main-e
+export VS_ENGINE=wasmtime
+forms=('(println "a")' 'nil' '(def x 41)' '(do (println "hi") (+ 1 1))' '(str "x\n\n")' '(throw (ex-info "boom" {}))' '(prn *command-line-args*)')
+rm -rf "$HOME/.cache/vs/run-e-leg"/[0-9]*
+for f in "${forms[@]}"; do
+  extra=(); [ "$f" = '(prn *command-line-args*)' ] && extra=(-- a b)
+  for mode in nocache miss hit; do
+    s=$(date +%s%N)
+    if [ $mode = nocache ]; then out=$(VS_RUN_CACHE=0 bin/vs -e "$f" "${extra[@]}" 2>/tmp/perr); rc=$?
+    else out=$(bin/vs -e "$f" "${extra[@]}" 2>/tmp/perr); rc=$?; fi
+    e=$(date +%s%N)
+    printf '[%s] %d ms rc=%d form=%s out=%q err=%s\n' $mode $(( (e-s)/1000000 )) $rc "$f" "$out" "$(tr '\n' '|' < /tmp/perr)"
+  done
+done
+echo DONE
