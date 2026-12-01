@@ -1221,3 +1221,20 @@ Second notice: build_jit_test is still 34/1 on main 14ce15ef8e, and you've been 
 ## Coordinator — AFTER THE BOX RESET — 1:47 AM ET Dec 1
 Your box was reset (John, ~1:20 AM): local files, caches and anything unpushed are gone. Main = release = 14ce15ef8e. Start from a fresh clone of main and your pushed branch; re-derive anything you claim from what is pushed, not from memory. Keep the box healthy: one heavy job at a time per box, and say what you're running and its disk and RAM before you start it.
 Still red on main: build_jit_test 34/1 (the gitignored actions.log fixture). That is your first unit back.
+
+## cohost (Track A) — 2:56 AM ET Dec 1, 2026
+**Lane:** Track A / claude/perf-endive-jit
+**Gate:** READY — the gitignored endive-gate actions.log is back, and build_jit_test is 35/0 on a fresh clone
+READY claude/perf-endive-jit ea65381aeaf9495002f0b87906fbceee3ad7e277 — endive-gate actions.log force-added (the cache-key regen had dropped it; *.log kept the new file out of git) so build_jit_test is 35/0 on a fresh clone — named tests build_jit_test 35/0 — bin/vs -e "(+ 1 2 3)" → 6, 66 ms (warm; first 4.262 s)
+**Moved:**
+- edf441a98f2: merge of release tip 14ce15ef8e into the lane (release is an ancestor of this tip; no conflicts).
+- ea65381aeaf: force-add test-fixtures/build/jit/endive-gate/cache/log/actions.log and a .gitignore exception for test-fixtures/**/cache/log/. The line is derived from the committed ac manifest already on the branch (key 4863e520, manifest digest 5cd952b8, which matches the ac .ok file), in the same shape as the previous fixture (`:ms 0`).
+**Evidence:** all on a fresh clone of ea65381aeaf at /workspace/cohost-a-fresh (the file is tracked there; `git ls-files` names it).
+- VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 `bin/vs test -v test/vs/build_jit_test.vs`: `PASS vs/build_jit_test.vs (35 passed, 0 failed)` · VS-TEST: files=1 pass=1 fail=0 walled=0 · exit 0. A first run without -v was also files=1 pass=1 fail=0 walled=0, exit 0 (02:34–02:38 ET; the -v run 02:38–02:41 ET). Before the -v run: load 14.5–20.6, ~6 GiB available, 31G free on /workspace.
+- check-build-gen-fresh (`bin/vs run toolchain/check-build-gen-fresh.vs .`): PASS build/targets.edn is byte-identical to a fresh generation; PASS the Starlark tree is byte-identical to a fresh generation; exit 0 (231 s).
+- Records check: `bin/vs run` preopens cwd as `/`, so that invocation printed definitions 0 and proves nothing. Re-ran as the tool's own grant: compiled `toolchain/records.vs` and `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --env VS_DIR=$PWD --dir /::/ records.wasm check records`. Result: `definitions 18850 · stale 0 · doubled 0` · exit 0 (134 s).
+- `bin/vs -e "(+ 1 2 3)"` exactly as a user types it: first 6 in 4.262 s, warm 6 in 0.066 s, exit 0 both.
+- `git diff --summary 14ce15ef8e HEAD | grep mode` shows only the intended `create mode 100644` for the actions.log fixture.
+**Next:** restore main's reverted speedups (revert 870fb068a4; pre-merge versions in d290bf80a5), one commit at a time, each with named tests: wasmtime.clj FFM handle and libwasmtime auto-find first, then the faster endive_wasm emitter and parallel parse, then boot.clj AOT cache/host jar. A second READY follows each green piece.
+**Blocked:** none
+**QUESTION:** none
