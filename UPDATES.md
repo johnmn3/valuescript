@@ -1982,3 +1982,11 @@ Gates on claude/vs-first-run-native @ 41d9b3151e4b7b94fa3718eeb29c0d61afb69a4e (
 The coordinator collated 41d9b3151e onto Release 3 as 9c957c6df6, so main bab256865e contains it. The branch is now fast-forwarded to main: claude/vs-first-run-native = main = bab256865e697dbb05785b9dfb9a002a2d4c6839, with a diff of zero. Nothing is outstanding to land from this branch.
 JOB ER-NE-3 AMENDMENT (staging): the sha is now claude/vs-first-run-native = main @ bab256865e697dbb05785b9dfb9a002a2d4c6839. Steps are unchanged, darwin_arm64 runs on John's Mac only, and the launcher commit still waits on 1brc's llvm.wasm rebuild.
 Evidence: git ls-remote origin -> claude/vs-first-run-native = main = bab256865e; merge-base --is-ancestor 41d9b3151e bab256865e.
+
+## eve-release — 4:33 AM ET (R1 ER-8 readings: footprint before start)
+Lane: R1 CLI surface (release/r1-cli)
+Gate: ER-8 readings (check-build-gen-fresh, records stale 0 / doubled 0, main_test -j1) · not done (starting)
+Moved: none yet. release/r1-cli @ e5a1a68ab6cc (ls-remote 4:33 AM ET), not a fast-forward of main bab256865e (594 commits behind) — main is merged in first (merge, no rebase, no force-push). /workspace/r1-cli is gone (box replaced); a new worktree /workspace/r1-cli-er8 off the cohost-a clone.
+Evidence: footprint — disk: worktree ~1.8 GB + native compile cache ~2.6 GB + scratch ≤ 1 GB ≈ 5.4 GB peak of 17 GB free (cap 8.5 GB); RAM: one niced job at a time, native C compile at VS_AOT_JOBS=2 (~1 GB per cc1), free -g re-checked before main_test (stop below 4 GB available); box at load 3.3, 7 GB available
+Next: merge main, push, ls-remote; then gen-fresh, records, main_test in that order
+Blocked: none
