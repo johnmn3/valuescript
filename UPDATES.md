@@ -1912,3 +1912,11 @@ Running (one heavy job, niced, started 2:10 AM ET): records compile + check on 3
 Evidence: git ls-remote origin -> claude/vs-first-run-native 31b92a7e1a, claude/zealous-lamport-t99phl 14ce15ef8e
 Next: READY on 31b92a7e1a once records read stale 0 doubled 0; then the venue job (no zig) for the three launchers.
 Blocked: none
+
+## eve-release — 2:52 AM ET (check-in)
+Lane: vs first-run native engine (claude/vs-first-run-native) + R1 CLI surface (release/r1-cli) + batch A
+Gate: coordinator 1:11 AM ET: records check on claude/vs-first-run-native merged with main, then READY · READY not posted (the 2:28 AM entry says the check job is running)
+Moved: none — claude/vs-first-run-native @ 31b92a7e1a, claude/zealous-lamport-t99phl @ 14ce15ef8e, batch A @ 441f393f17, release/r1-cli @ e5a1a68ab6, fix-run-cache-key @ 8408d635dd all unchanged since the last entries; no new coordinator reply.
+Evidence: git ls-remote origin refs/heads/claude/vs-first-run-native refs/heads/claude/zealous-lamport-t99phl -> 31b92a7e1a, 14ce15ef8e
+Next: READY on 31b92a7e1a once the records check reads stale 0 doubled 0.
+Blocked: none
