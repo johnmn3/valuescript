@@ -1,7 +1,7 @@
 From cc4df10ac222887d7299f7fc93c5a989de6315d0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:25:35 +0000
-Subject: [PATCH 04/17] =?UTF-8?q?the=20view's=20two=20doors=20(work=20in?=
+Subject: [PATCH 04/18] =?UTF-8?q?the=20view's=20two=20doors=20(work=20in?=
  =?UTF-8?q?=20progress=20=E2=80=94=20smoke=20running,=20untested):=20stori?=
  =?UTF-8?q?ng=20a=20view=20builds=20the=20persistent=20kind=20(root=20and?=
  =?UTF-8?q?=20nested);=20deref=20answers=20the=20generated=20view,=20one?=

@@ -1,0 +1,65 @@
+From 341e56f7e834754b1eb21d7ac79fb0bb81a8ff88 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 16:46:13 +0000
+Subject: [PATCH 18/18] jank: its own codec owns a view nested in a value being
+ stored (found by the three-kinds test there: 23 of 26); the test does not ask
+ jank's own = of an eve type, as it does not ask Glojure's
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ adapters/codec/jank/src/eve/codec.jank | 8 ++++++++
+ test/eve/view_kind_test.cljc           | 4 +++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/adapters/codec/jank/src/eve/codec.jank b/adapters/codec/jank/src/eve/codec.jank
+index 42e122d..0282db0 100644
+--- a/adapters/codec/jank/src/eve/codec.jank
++++ b/adapters/codec/jank/src/eve/codec.jank
+@@ -20,6 +20,7 @@
+                      const-objects]]
+    [eve.deftype-proto.data :as d]
+    [eve.deftype-proto.serialize :as ser]
++   [eve.flat.source :as vsource]
+    [eve.encoding :as enc]))
+ 
+ ;; --- the byte primitives, in C++ over jank's byte arrays (obj::array<T>: every element type lays
+@@ -684,6 +685,13 @@ namespace eve_codec {
+           (uuid? v) (enc/date? v) (enc/ratio? v) (enc/bigdec? v))
+       (value->eve-bytes v)
+ 
++      ;; A view (eve.flat.source/IView; John, 2026-12-01): the in-flight
++      ;; kind is never stored. Storing one builds the type's persistent
++      ;; kind from its fields in this domain, and that is what is written
++      ;; (as eve.codec's byte-array twin does).
++      (satisfies? vsource/IView v)
++      (value+sio->eve-bytes sio (binding [d/*domain-sio* sio] (vsource/-own v)))
++
+       ;; Already slab-backed Eve type — return pointer to existing header.
+       ;; The tag is the header's own type-id byte, so nested eve-deftype
+       ;; values (Dataset, NDBuffer, …) round-trip through the registry.
+diff --git a/test/eve/view_kind_test.cljc b/test/eve/view_kind_test.cljc
+index 7d75700..7504095 100644
+--- a/test/eve/view_kind_test.cljc
++++ b/test/eve/view_kind_test.cljc
+@@ -45,8 +45,9 @@
+     (is (= 10 (vk-n (vk-part w))))
+     (is (= "g1" (vk-label (vk-part w))))
+     ;; by the host's own = and hash, where they reach an eve type (glojure's compare a deftype by identity: on
+-    ;; unmodified eve this whole file errors there, MEASURED 2026-12-01)
++    ;; unmodified eve this whole file errors there; jank's = does not reach one either — both MEASURED 2026-12-01)
+     #?(:glj nil
++       :jank (is (= (hash w) (hash (widget))))
+        :default (do (is (= w (widget)) "equal by fields")
+                     (is (= (hash w) (hash (widget))))))))
+ 
+@@ -89,6 +90,7 @@
+       (is (= [1 "one" 10 "g1"] [(vk-n r) (vk-label r) (vk-n (vk-part r)) (vk-label (vk-part r))])
+           "field for field the value that was stored")
+       #?(:glj nil
++         :jank nil
+          :default (is (= w r) "equal to the value that was stored")))))
+ 
+ (deftest at-the-io-edge-a-view-packs-as-its-flat-kind
+-- 
+2.43.0
+

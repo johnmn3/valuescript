@@ -1,7 +1,7 @@
 From f835c9314885dcd7add08e44554697e52a2fce38 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 16:25:52 +0000
-Subject: [PATCH 16/17] =?UTF-8?q?ClojureScript:=20a=20view=20nested=20as?=
+Subject: [PATCH 16/18] =?UTF-8?q?ClojureScript:=20a=20view=20nested=20as?=
  =?UTF-8?q?=20a=20map's=20value=20is=20owned=20at=20the=20store=20too=20(t?=
  =?UTF-8?q?he=20codec's=20key+value=20writer)=20=E2=80=94=20eve.view-kind-?=
  =?UTF-8?q?test=2026=20assertions,=200=20failures=20under=20Node;=20flat-s?=
