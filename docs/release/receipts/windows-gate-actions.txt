@@ -205,3 +205,9 @@ run 46622188866 (0f2a37bbdee, the read-in path default again, view opt-in): FAIL
             pages written, the file unchanged at 15825, changed at 0", sha256 before = after. traps p 134 · g 134 ·
             a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot and runs main every time
             (no answer replayed). t2 now tracks the runner: 49 ms (pass) to 85 ms on the same read-in path.
+run 46622910341 (d0020a04f26; the read-in snapshot path, the mapped view opt-in and selftested): PASS — t1 4112 ms
+            (vs.cmd, 6), t2 39 ms (vs.exe, 6), third 40 ms; five more warm 38 55 56 56 54 ms; spawn floor 8 ms; the second
+            run's mesh: module 1.6, snapshot read-in 11.65 ms, memo 1, main_end 17.1 ms. Snapshot selftest (view on):
+            15825 pages written, the file unchanged at all 15825, sha256 before = after. traps p 134 · g 134 · a 134 ·
+            q 1 · s 3. The warm run reuses the compiled program's native object and the post-boot memory snapshot, and
+            runs main every time (no answer is replayed). Note: t2 tracks the runner (39-85 ms on the same path).
