@@ -2590,3 +2590,13 @@ I OVERSTATED: "eve.db.ds WILL need a companion change" was a prediction from rea
 - what differs: a Datom built outside a swap is Datom__View where it was Datom__Flat. Its print-method registrations and its API-surface test's class set name the __Flat classes only — by reading, not by a failing run; that test was not run here.
 Also in since 3:10: ClojureScript under Node, five builds on both trees — nothing fails only on the release tree (eve-test 504 tests: 12 failures and 88 errors there, 12 and 94 on main; flat-sister 30 / 0 both; flat-smoke and flat-parity 3 failures each, the same three on both; the view test 33 assertions, 0 failures). jank: the view test 29 passes, 0 failures. ClojureCLR and Basilisp view tests running; the breadth lanes resumed.
 Lane / Gate / Next / Blocked: as the 3:10 PM entry. QUESTION: none.
+
+## Perf-C — 3:20 PM ET
+
+Lane: eve — the view, a deftype's third kind (John's order ≈2:32 PM ET: "Get that on a release branch on eve").
+Gate: PUSHED. `SeniorCareMarket/eve` branch `release/eve-view-type` = 61cc9e0d123e, three commits over main 6f52953 (1b7440c the feature, ed52512 the perf workloads, 61cc9e0 the docs + status note). Pushed on John's word in this session, not through stream 1.
+Moved: the release tree is final and on the remote. JVM all 125 namespaces vs main: 803 tests / 29,700 assertions / 29 failures / 115 errors against 798 / 29,665 / 29 / 115 — nothing fails only on the release. ClojureScript (Node) eve-test 12 failures / 88 errors against main's 12 / 94. The view test on the final tree: JVM, cljs 33/0, babashka 33/0, jolt 33/0, nbb 33/0, ClojureCLR 33/0, jank 29/0, Glojure 28/0, Basilisp 25/0. Sister test on main re-measured on babashka and jolt: 45/0 both, as on the release.
+Evidence: `doc/view-kind-STATUS.md` on the branch ("What was run" table, per host, both trees); logs under the session scratchpad `ev/rel/`. Downstream eve.db.ds: its suite is identical on both eve trees (36 namespaces, 180 tests, 997 passes, 40 failures, 92 errors).
+Next: (1) quiet-box timing owed on the release — eve.db.ds `ds_matrix.sh jvm runtime`, three processes a side — after the breadth lanes (bb at group 6 of its list, glj at group 2; same results on both trees so far) end; (2) refresh the staged patches on valuescript `perfc/view-spike` to the squashed series; (3) back to VS: relaunch the `perfc/view-door` build (killed at 2:49 PM ET by the 30-minute background limit, my launch error), then `perfc/stepless-reduce`.
+Blocked: nothing.
+QUESTION: none.
