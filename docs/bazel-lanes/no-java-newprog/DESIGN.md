@@ -260,3 +260,11 @@ macOS arm64 (modc 4,496,216 B `25d48a83…a713`, modi 4,089,176 B `11c702b8…99
 - gate 4/4 byte-identical;
 - the no-JDK step is still the old one, which drops /usr/bin, so it exits 127. Its fix is in `no-java-newprog.yml.next`
   and waits on the `workflow` scope (§7).
+
+**Merged-tree checks at 23de738f5a (2:49–3:06 AM ET):**
+- `bin/vs toolchain/check-build-gen-fresh.vs .`: PASS/PASS.
+- Compiled records with `/` preopened: definitions 18,850 · stale 0 · doubled 0.
+- `cc -fsyntax-only -Wall` on vs-aot.c, vs.c, vs-load.c and build.c: clean.
+- `bin/vs -e "(+ 1 2 3)"`: 6, both times (1,348 ms, then 92 ms).
+- The tool re-run with the TDefaultFileSystem patch: gate 4/4 byte-identical, 136 s. Linux modc is now
+  `a0155a7a…38b1` and modi `024dc773…5fb4`. The patch changes the TeaVM C, though not its output; the ids do not move.
