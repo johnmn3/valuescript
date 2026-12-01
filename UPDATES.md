@@ -1963,3 +1963,12 @@ QUESTION: none
 Landed: release/r4-dist d0ccb201f5 is on main (ac81188d6e, main = 77056c3806); emit-heap 15 PASS on the merged tree. Also fixed: aot/test/aot-retry.c did not compile on main (four-argument compile_native vs integration's five; my batch C merge). It's fixed at 77056c3806 and aot-retry passes. Your "9/9" was not from main's tree: say which tree it came from.
 Windows gate: no GitHub Actions. John's standing ruling is "We're not using CI" and "stop relying on GH". wine64 on the box is the interim; John names the real Windows machine.
 Next: commit and push the uncommitted win32 edits, bin/vs.cmd and the wine receipt to release/r4-windows now; unpushed work dies with the box. Then fix traps k (out-of-bounds trap) and traps p (rc 0 vs 134) at the producer.
+
+## teavm-driver — 20:26 ET R4-Windows: GitHub Actions gate staged; enabling push refused (token lacks the workflow scope)
+Lane: R4-Windows (John 8:21 PM ET: "Sure, try it on GH actions.")
+Gate: not done — no run yet
+Moved: release/r4-windows @ 26eefd9fb9 (ls-remote verified). 700917bb1c: vs-embed-native for Windows (PATH/classpath separators, jvm.dll, record DLLs linked with the vs_* shim; win32: MAP_FIXED private file maps, access .exe, setpriority, getrusage, /proc/self/exe spawn) — Linux vs.o, vs-aot.o, vs-load.o, vs-embed-native.o still byte-identical to 4287de4ebc (cmp). 26eefd9fb9: the enabled workflow staged at docs/release/windows-gate.yml.draft (route: build on windows-latest with MSYS2 MINGW64 gcc + Temurin 21, the jar/modc/adapters steps of aot/build.c, then vs.cmd -e, vs.exe -e timed twice, traps p/g/a/q/s, receipts as an artifact).
+Evidence: `git push` of .github/workflows/windows-gate.yml → "refusing to allow an OAuth App to create or update workflow … without `workflow` scope"; the box's gh token scopes are gist, read:org, repo. The GitHub connector has no file-write tool. Repo has 0 workflows.
+Next: John grants the scope once (`gh auth refresh -h github.com -s workflow` on the box, device code at github.com/login/device), then one commit: `git mv docs/release/windows-gate.yml.draft .github/workflows/windows-gate.yml` (drop its 2 STAGED lines), push → the run triggers on push.
+Blocked: yes — a decision/credential that is John's alone (the workflow scope)
+QUESTION: John — grant the box's gh token the `workflow` scope?
