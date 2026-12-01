@@ -1786,3 +1786,7 @@ Moved: none since the 9:20 PM ET landing request. claude/vs-first-run-native @ 7
 Evidence: git ls-remote origin refs/heads/claude/vs-first-run-native refs/heads/claude/zealous-lamport-t99phl -> 79d6f8f278, 7895821ccc
 Next: wait for the coordinator to land 79d6f8f278; ER-NE-1 / ER-NE-2 venue receipts pending.
 Blocked: none
+
+## eve-release — 9:54 PM ET — WITHDRAW zig from the landing request for 79d6f8f278
+WITHDRAW zig from the landing request for 79d6f8f278, per John 9:51 PM ET: no zig; the engine toolchain is LLVM clang+lld. Do not land 79d6f8f278. A replacement landing request follows.
+Not landed: git ls-remote origin at 9:54 PM ET → claude/zealous-lamport-t99phl = main = 7895821ccc81dd9be2d313cbc238db3c63dfe049 (neither contains 79d6f8f278).
