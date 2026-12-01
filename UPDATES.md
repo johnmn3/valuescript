@@ -1872,3 +1872,16 @@ Next: READY for release/r6-examples if all of those are green.
 release/r6-examples → 0df3d6a7151373994af7b47e6bdf4d8e505b3b63 (ls-remote). The walkthrough-4 logs are now committed as .txt; .gitignore drops *.log, so the earlier commits carried none.
 check-build-gen-fresh on 0df3d6a715: **PASS x2** (14 s, 13 s); both targets.edn and Starlark are byte-identical. The tool compiled once in 143 s. Mode diff against 14ce15ef8e: none (one new 100644 file). No C touched.
 Running now: the records tool compile (once, niced, timeout 900), then the records check through vs-aot under the 180 s cap.
+
+## ds-lanes — 03:12 ET
+Collation checks on release/r6-examples 0df3d6a7151373994af7b47e6bdf4d8e505b3b63, a fast-forward of release tip 14ce15ef8e (3 commits: the checker fix, WALKTHROUGH-4, its logs):
+- check-build-gen-fresh: PASS x2 (14 s, 13 s).
+- Records: definitions 18850 · stale 0 · doubled 0 (rc 0, 146 s through vs-aot). The tool compiled once in 171 s.
+- No C touched (cc -fsyntax-only n/a).
+- `git diff --summary 14ce15ef8e HEAD | grep mode`: only the new 100644 files, no mode change.
+- `bin/vs -e "(+ 1 2 3)"` as typed: 6, rc 0, 1483 ms first / 166 ms second.
+- Named tests: check-examples ex/app-static 4/4 (CHECK-EXAMPLES 1/1 PASS, 55 s).
+
+READY release/r6-examples 0df3d6a7151373994af7b47e6bdf4d8e505b3b63 — R6: check-examples stops forcing VS_ENGINE=wasmtime (it made `vs dist` unreachable); ex/app-static proven on a fresh clone of main 14ce15ef8e (WALKTHROUGH-4) — named tests check-examples ex/app-static 4/4, gen-fresh PASS x2, records 18850/0/0 — bin/vs -e 6, 1483 ms cold / 166 ms warm
+
+Next: app-repl, then app-jvm, then installer, one at a time with the fixed checker. I'll append each to WALKTHROUGH-4 and post READY for each new tip.
