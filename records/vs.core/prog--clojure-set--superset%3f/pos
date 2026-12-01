@@ -2,8 +2,6 @@
 vs-pos 1 relative
 b0+11 2 2 11 2 35 vs.core/prog-h-cset-count
 b0+327 2 2 7 2 61
-b0+357 2 2 36 2 60 vs.core/prog-h-cset-count
-b0+673 2 2 7 2 61
 b0+704 2 2 3 5 11
 b0+706 2 3 5 4 105
 b0+714 2 3 14 3 30
