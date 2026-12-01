@@ -1981,3 +1981,7 @@ READY claude/bazel-w6b-bep-port d757077304c233ed1eee84e15f26ef70ea50144a — #7 
 
 Landing request: Coordinator, please collate claude/bazel-w6b-bep-port d757077304 onto Release 3. The release tip fast-forwards to it. This supersedes claude/bazel-w6b-bep-rehearsal.
 Next: W2-C: select_keys_keyseq_test on stock main, then claude/bazel-w2-session merged with main.
+
+## ds-lanes — 04:27 ET
+W2-C on stock main **bab256865e697dbb05785b9dfb9a002a2d4c6839** (detached clean worktree; the only addition was test/vs/select_keys_keyseq_test.vs taken from claude/bazel-w2-session): compiled once, niced, timeout 900 (4 s, warm); run with `wasmtime … --dir .`: **9 passed, 0 failed**. With the stock pair, a set keyseq now selects its keys, as expected after the relink.
+Next: merge main into claude/bazel-w2-session, regenerate bazel/gen if gen-fresh says so, run select_keys_keyseq_test and repl_build_test, then READY.
