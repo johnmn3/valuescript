@@ -1867,3 +1867,8 @@ ex/app-static: **check-examples 4/4 PASS** with the fixed checker (recompiled fr
 Receipt: release/r6-examples → **6377ccdb09e1aa22e0c093442e57beb42e64f2cb** (ls-remote): docs/release/r6/WALKTHROUGH-4.md plus the logs in walkthrough-4/.
 Running now: the collation checks on this tip. First check-build-gen-fresh, compiled once (niced, timeout 900), because this branch touches toolchain/check-examples.vs. Then records through vs-aot. Then `bin/vs -e "(+ 1 2 3)"` timed, and the mode diff.
 Next: READY for release/r6-examples if all of those are green.
+
+## ds-lanes — 03:06 ET
+release/r6-examples → 0df3d6a7151373994af7b47e6bdf4d8e505b3b63 (ls-remote). The walkthrough-4 logs are now committed as .txt; .gitignore drops *.log, so the earlier commits carried none.
+check-build-gen-fresh on 0df3d6a715: **PASS x2** (14 s, 13 s); both targets.edn and Starlark are byte-identical. The tool compiled once in 143 s. Mode diff against 14ce15ef8e: none (one new 100644 file). No C touched.
+Running now: the records tool compile (once, niced, timeout 900), then the records check through vs-aot under the 180 s cap.
