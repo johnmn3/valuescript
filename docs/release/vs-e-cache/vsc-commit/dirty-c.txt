@@ -1,0 +1,17 @@
+clean commit 214950e7db3 (vs.c eb40f22d198 built)
+  vs -e (+ 1 2 3) -> '6' rc=0 224079 ms load 15.68
+    stderr: vs: the front's sources changed; rebuilding it with /workspace/jcb-r/g/gc1/cache/vs/aot/front/%workspace%jcb-r%vs/front.wasm
+    stderr: vs: -e: the entry of commit 4454f07c9f9d adopted for 214950e7db36 (its sources unchanged)
+  vs -e (+ 1 2 3) -> '6' rc=0 40 ms load 15.68
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 557 ms load 15.68
+    stderr: vs: -e: the entry of commit 4454f07c9f9d adopted for 214950e7db36 (its sources unchanged)
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 147 ms load 15.68
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 36 ms load 15.68
+uncommitted edit: answer 43
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '43' rc=0 28210 ms load 16.74
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '43' rc=0 59 ms load 16.74
+  entry commit file: 214950e7db363a30e0626cbeed74980caa838552
+reverted (git checkout): answer 42
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 1365 ms load 16.20
+  vs -e (require (quote vsdemo.answer)) (vsdemo.answer/answer) -> '42' rc=0 38 ms load 16.20
+  entry commit file: 214950e7db363a30e0626cbeed74980caa838552

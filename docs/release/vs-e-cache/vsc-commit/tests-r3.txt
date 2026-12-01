@@ -1,0 +1,28 @@
+== commit-key (load 28.56)
+PASS first launch: the stamp is this commit (clean); a miss runs the front's -e
+PASS a kept entry is certified for this commit and runs (6)
+PASS commit hit: runs before any front work (no manifest read)
+PASS new commit, entry sources unchanged: the stamp moves, the entry is adopted (no compile), 6
+PASS new commit, entry source changed: the front's -e runs (the entry not served)
+PASS dirty tree: stamp `<sha> dirty`, the entry runs uncertified
+PASS new commit changing the front: the old cached front rebuilds it (stub: exit 75)
+commit-key-test: 0 failed
+rc=0
+== front-key (load 28.56)
+PASS each tree adopts its seed (exit 0)
+PASS two trees with equal front sources: the second adopts the first's front (no rebuild)
+PASS a tree whose front sources differ has its own front
+PASS an edited tree does not run the other tree's front (rebuild attempted, exit 75)
+PASS the other tree's front is untouched
+front-key-test: 0 failed
+rc=0
+== engine-stale (load 28.56)
+ok    no manifest: stale — /tmp/engine-stale-YXJMuL/out/engine.sources is missing (this engine was not built by aot/build.c)
+ok    the manifest is written
+ok    just built: current
+ok    a source touched, its bytes the same: current
+ok    a source changed: stale, named — /tmp/engine-stale-YXJMuL/vs.c changed since the engine was built
+ok    rewritten
+ok    a listed source unrecorded: stale — its source list changed (16 of 17 sources recorded)
+engine-stale: PASS
+rc=0
