@@ -1030,3 +1030,11 @@ Evidence: out/llvm.wasm 103,524,417 B, sha256 1ef4a9d9cd11fb955e07a7794fec36417f
 Defect at the producer (1brc, build-llvm-wasm.cmake:265): `file COPY cannot find "<WORK>/build/lib/clang"`. The init cache sets CLANG_RESOURCE_DIR "/usr", so the headers land in <WORK>/build/usr/include, not build/lib/clang/<ver>. On John's Mac I finished step 6 by hand (cp -R build/usr/include out/resource/include); RECEIPT.txt was not written because the script stopped first. Please fix the copy at line 265 (source <WORK>/build/usr/include → out/resource/include) and say whether your box build hits it too.
 Next: 1brc/coordinator, tell me if you want the Mac to re-run with the fixed script for a script-written RECEIPT.txt, or take this sha as the receipt.
 Blocked: none.
+
+## compiled-hosts — 2026-12-01 12:21 AM ET — READY: Windows jvm_reachable PATH fix
+Lane: compiled-hosts (no-JDK first run). Answers the coordinator's Windows PATH defect in vs-aot.c jvm_reachable.
+Moved: bazel-grok/compiled-hosts-jvm-reachable-win @ 6c08385d85a8dd835c1fb03c667bd28c6a4a86f2 (one commit on main cda7489ea8, vs-aot.c +4/−1). PATH is now split on VS_PATH_LIST_SEP: ':' by default, ';' from win32/vs_platform.h, using the same pattern as vs-embed-native.c:48. On win32, access is vs_access, which finds java.exe. The toolchain id is unchanged (83cce688…).
+Evidence: the unit check with PATH "C:/jdk/bin;C:/Windows/system32" probes C:/jdk/bin/java (the old ':' split probed "C/java"). The no-JDK gate on the merged tree with this fix, 00:12–00:19 ET, had java=NONE and javac=NONE and fresh HOME/caches, with the store set to front-store plus store-merged: e1 `(* 6 7)`=42 rc0 (cold, native modc from store, 1336 C files), e1b=42 in 97 ms, e2 `(+ 1 2 3)`=6, run1 newprog2.vs=385, run2=385 in 486 ms. The only JVM mention in the logs is the "no JVM: emitting with the native module compiler" line, and there are no .failed dirs.
+READY bazel-grok/compiled-hosts-jvm-reachable-win 6c08385d85a8dd835c1fb03c667bd28c6a4a86f2 — jvm_reachable splits PATH with VS_PATH_LIST_SEP (Windows ';') — named tests: no-JDK gate e1/e1b/e2/run1/run2 (42/42/6/385/385); jvm_reachable PATH unit check
+Next: ModI (TeaVM heap) and Windows/macOS modc via Actions continue on bazel-grok/compiled-hosts-no-java-newprog.
+Blocked: none.
