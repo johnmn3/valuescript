@@ -199,3 +199,9 @@ run 46621250409 (7e8325e6c0b, the mapped snapshot on; main f8833b03aae merged): 
             snapshot and runs main every time (no answer replayed).
             Next (fix): the view is opt-in (VS_MESH_SNAP_VIEW=1; the window is split only then); the read-in path is the
             default again; the gate's selftest runs with the view on (its correctness stays tested).
+run 46622188866 (0f2a37bbdee, the read-in path default again, view opt-in): FAIL, t2 85 ms, third 58 ms. First run 6 in
+            6883 ms. A slow runner: snapshot read-in 20.7-21.1 ms (9.3-9.8 on run 46620006404's, the same path), main_end
+            26.9-27.9 ms; five more warm 94 98 87 87 79 ms; spawn floor 9 ms. Selftest with the view on: "view 1, 15825
+            pages written, the file unchanged at 15825, changed at 0", sha256 before = after. traps p 134 · g 134 ·
+            a 134 · q 1 · s 3. The warm run reuses the compiled object and the post-boot snapshot and runs main every time
+            (no answer replayed). t2 now tracks the runner: 49 ms (pass) to 85 ms on the same read-in path.
