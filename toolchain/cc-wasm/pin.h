@@ -3,8 +3,8 @@
  * content-addressed twice: the commit, then each file's sha256. One native backend per module, picked by the CPU this
  * launcher was compiled for: X86;WebAssembly (x86_64 hosts) or AArch64;WebAssembly (arm64 hosts). */
 #define CC_WASM_PIN_REPO "johnmn3/valuescript"
-#define CC_WASM_PIN_COMMIT "9fbd8942ff592089d4ea6fdda765cedca96e76b6"
-#define CC_WASM_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/9fbd8942ff592089d4ea6fdda765cedca96e76b6"
+#define CC_WASM_PIN_COMMIT "f2af127bde8ae74ad384fcd6d459256c3c7488a2"
+#define CC_WASM_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/f2af127bde8ae74ad384fcd6d459256c3c7488a2"
 #if defined(__aarch64__) || defined(_M_ARM64)
 #define CC_WASM_PIN_MOD "llvm-aarch64.wasm"
 #define CC_WASM_PIN_ZST "llvm-aarch64.wasm.zst"
@@ -13,12 +13,12 @@
 #define CC_WASM_PIN_GZ "llvm-aarch64.wasm.gz"
 #define CC_WASM_PIN_GZ_SHA256 "c870958388068c49d5f80b92e1c46a608a054a40b0bcece39c62bad75078dbe9"
 #elif defined(__x86_64__) || defined(_M_X64)
-#define CC_WASM_PIN_MOD "llvm-x86_64.wasm"
-#define CC_WASM_PIN_ZST "llvm-x86_64.wasm.zst"
-#define CC_WASM_PIN_ZST_SHA256 "15403f99903ff71e6732e047649f283921377f418ebf309cd6fd7c2845e9081d"
-#define CC_WASM_PIN_SHA256 "7050f451a3b634a85cecea22d2e37de7b45d998d1805b65886206d9a20089791" /* 85,981,730 B */
-#define CC_WASM_PIN_GZ "llvm-x86_64.wasm.gz"
-#define CC_WASM_PIN_GZ_SHA256 "2b7e8c83f04b7f5fa7a0598dac5843f636e87403ad9c6d1b54f95fb5af1009cf"
+#define CC_WASM_PIN_MOD "llvm-x86_64-o2.wasm"
+#define CC_WASM_PIN_ZST "llvm-x86_64-o2.wasm.zst"
+#define CC_WASM_PIN_ZST_SHA256 "08cbbf6d381e9298c5bbc12abffcf8d3655e4a9ea12fca0789a1e45bea15c09c"
+#define CC_WASM_PIN_SHA256 "85825d8d2e61ee0a2bee882e9ae2a3f3a763e7323b267095d23130c100fb4aee" /* 106,356,436 B: over GitHub's 100 MiB, fetched as .zst/.gz only */
+#define CC_WASM_PIN_GZ "llvm-x86_64-o2.wasm.gz"
+#define CC_WASM_PIN_GZ_SHA256 "7c725bb90d940208a8a7650ffe66d46d8c6e98041620f94f5b0dd29547079f5e"
 #else /* any other CPU: the three-backend module (X86;AArch64;WebAssembly) */
 #define CC_WASM_PIN_MOD "llvm.wasm"
 #define CC_WASM_PIN_ZST "llvm.wasm.zst"

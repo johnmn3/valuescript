@@ -57,13 +57,27 @@ Wall and peak RSS are /usr/bin/time -v of the whole cmake -P run (peak RSS: the 
 shipped): x86_64 25,164,061 B `e37b2155…`; aarch64 24,896,472 B `8ecfb0a2…`. The AArch64 build changed the target set
 of an X86 tree, so it rebuilt 2,557 steps (the x86 build: 316).
 
+Speed-optimized x86_64 module (2026-12-01, box, JOBS=5, LTO off, Release/-O2, -Wl,--strip-all, the nine unused
+LLVM tools OFF; clang + lld only). The raw module is 106,356,436 B, over GitHub's 100 MiB file limit, so only the
+.zst and .gz are on r8-artifacts/llvm-wasm (artifact commit f2af127bde8ae74ad384fcd6d459256c3c7488a2); the launcher
+fetches one of those, decompresses, and checks the raw sha256. resource.tar.zst / .gz are unchanged (same headers).
+
+| Host CPU | File | Bytes | sha256 | Wall | Peak RSS |
+|---|---|---|---|---|---|
+| x86_64 | `llvm-x86_64-o2.wasm` (not stored; X86;WebAssembly, Release/-O2) | 106,356,436 | `85825d8d2e61ee0a2bee882e9ae2a3f3a763e7323b267095d23130c100fb4aee` | 53:00 | 1,095,784 KB |
+| x86_64 | `llvm-x86_64-o2.wasm.zst` (zstd -19) | 20,318,403 | `08cbbf6d381e9298c5bbc12abffcf8d3655e4a9ea12fca0789a1e45bea15c09c` | | |
+| x86_64 | `llvm-x86_64-o2.wasm.gz` (gzip -9) | 29,992,348 | `7c725bb90d940208a8a7650ffe66d46d8c6e98041620f94f5b0dd29547079f5e` | | |
+
+A fresh-clone first `-e` with this module was 445 s (slim -Os: 588 s): front 49 s vs 90 s, kernel 110 s vs 153 s,
+e.threads 101 s vs 122 s.
+
 Fallback for any other CPU, and the module main pinned before the slim builds (52ce5b40be, artifact commit 476d4a0444):
 `llvm.wasm` X86;AArch64;WebAssembly, 103,521,931 B `fafec52e88e2ba663b389966b9d3d11605abbb7e62783d67ea25c284d12e6db0`;
 `llvm.wasm.zst` 19,813,545 B `46196935c4526e44d4b27b2bfce259703fd6858fa80bb91d016e5dd988133e63`.
 
 The cc-wasm launcher fetches its CPU's module and resource.tar.zst on first run into $XDG_CACHE_HOME/vs/cc-wasm
 (pin.h carries the same commit and digests; keep them in step); the driver (cc-wasm.vs) prefers llvm-<arch>.wasm there,
-else llvm.wasm. Fetch by digest: branch `r8-artifacts/llvm-wasm` @ 9fbd8942ff592089d4ea6fdda765cedca96e76b6 of johnmn3/valuescript (private: GitHub's
+else llvm.wasm. Fetch by digest: branch `r8-artifacts/llvm-wasm` @ f2af127bde8ae74ad384fcd6d459256c3c7488a2 of johnmn3/valuescript (private: GitHub's
 contents API with a token, or `gh api`); check the zst's sha256, then the decompressed module's. An earlier
 three-backend build (lost with a box reset, never pushed) was e72f0082…65a4d7, 103,507,125 B: not byte-identical to
 fafec52e (+14,806 B; same source, recipe and targets; build dir /var/r8 vs /workspace/r8 — cause not investigated).
