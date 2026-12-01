@@ -1,0 +1,35 @@
+view spike, museum c02 csv_project (disk -> disk) — perf-C, 2026-12-01 ~2:34-2:37 AM ET
+box: 4 cores, load 1.2-1.7 · tree main 14ce15ef8e5 · shipped pair fa6ad04c38609363 · wasmtime 45.0.1 leg · one thread
+input: python3 bench/museum/lib/gen.py sales 100000 sales-m.csv (1,946,344 B) · run from the data directory:
+  VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 1 <probe>.vs sales-m.csv <out>
+
+--- vanilla exhibit and the first cut (helper calls in the loop), one run each
+spike c02 csv_project · shipped pair fa6ad04c38609363 · 100,000 rows · 02:34 AM ET · load 1.65 1.23 1.08
+== view (cursor over bytes)
+rows 100000
+#museum units 100000 allocs 50759 ns 152650578
+rc 0
+== vanilla, default switches
+rows 100000
+#museum units 100000 allocs 6228388 ns 9525283721
+rc 0
+== outputs
+  49946  958160 out-view.tsv
+  49946  958160 out-vanilla.tsv
+  99892 1916320 total
+IDENTICAL bytes
+9aae58bb1f8fd11b
+9aae58bb1f8fd11b
+
+--- the cut committed here (one typed loop), three runs
+spike v2 (one typed loop) · 02:36 AM ET · load 1.36 1.28 1.11
+rows 100000
+#museum units 100000 allocs 813 ns 45522057
+rc 0
+rows 100000
+#museum units 100000 allocs 813 ns 46824003
+rc 0
+rows 100000
+#museum units 100000 allocs 813 ns 45711690
+rc 0
+IDENTICAL bytes to the vanilla output
