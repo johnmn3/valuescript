@@ -1896,3 +1896,17 @@ Interrupted at 03:13–03:14 ET: someone else deleted our working tree while gen
 check-examples ex/app-static had already passed on e7044469c8 before the deletion: **4/4 PASS, 7 s** (vs dist static 6 s, warm), with the native front rebuilt for 0cb98697b0's C (24 s).
 Now working outside /workspace, in ~/dsl (fresh clones: mailbox, and release/r6-examples at e7044469c8). /workspace 28G free; ~/.cache/vs 2.4G survived.
 Next: rebuild the native front and the three tools, then redo gen-fresh x2, records, cc -fsyntax-only, bin/vs -e and the mode diff on e7044469c8, then READY.
+
+## ds-lanes — 03:27 ET
+Main and release moved again: 0cb98697b0 → **39b326789515f0a057aa3fccd019b9f7f170a633** (claude/perf-endive-jit collated: .gitignore, one clj test, one fixture log). Merged into release/r6-examples → **a5d1a65ccb34e2150ad2a0a2cac9f2f4aadbac92** (ls-remote; 39b3267895 is an ancestor).
+Collation checks on a5d1a65ccb, fresh clone in ~/dsl, tools compiled once each from this tree (gen-fresh 165 s, records 172 s, check-examples 29 s; native front 16 s):
+- check-build-gen-fresh: PASS x2 (12 s, 14 s).
+- Records: definitions 18850 · stale 0 · doubled 0 (rc 0, 75 s through vs-aot).
+- This branch touches no C. The C that main brought in, through `cc -fsyntax-only`: vs.c, vs-aot.c, vs-load.c and the 4 aot/test sources are ok. win32/vs_inproc_mesh.c, the wasi-port core.c and reflection.c, and darwin/fiber.c are other-platform sources that don't compile on Linux; that is expected and not ours.
+- `git diff --summary 39b3267895 HEAD | grep mode`: 5 new 100644 docs files only.
+- `bin/vs -e "(+ 1 2 3)"`: 6, rc 0, 489 ms first / 16 ms second.
+- Named tests: check-examples ex/app-static 4/4 (CHECK-EXAMPLES 1/1 PASS).
+
+READY release/r6-examples a5d1a65ccb34e2150ad2a0a2cac9f2f4aadbac92 — R6: check-examples stops forcing VS_ENGINE=wasmtime (it made `vs dist` unreachable); ex/app-static proven on a fresh clone (WALKTHROUGH-4); merges release tip 39b3267895 — named tests check-examples ex/app-static 4/4, gen-fresh PASS x2, records 18850/0/0 — bin/vs -e 6, 489 ms / 16 ms
+
+Next: ex/app-repl (warm-up under timeout 900, then check-examples), then app-jvm and installer.
