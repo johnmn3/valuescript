@@ -21,7 +21,7 @@
 static const char *const ENGINE_SOURCES[] = {
   "build.c", "vs.c", "vs-aot.c", "vs-load.c", "vs-term.c", "vs-interp.c", "vs-interp.sigs", "vs-embed-native.c",
   "vs-embed-native-mesh.c", "vs-boot.c", "sha256.h", "engine-sources.h", "vsmod.h", "vs-bridge.h", "vs-bridge-net.h",
-  "vs-bridge-sql.h", "vs-term.h", 0};
+  "vs-bridge-sql.h", "vs-term.h", "vs-module.h", 0};
 #define ENGINE_MANIFEST "engine.sources"
 
 #if defined(__APPLE__)

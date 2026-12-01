@@ -265,7 +265,7 @@
                 (concat out [["endive-compile" (endive-compile cls nj tcp jz ecp sdk)]
                              ["shaded" (s/join nj "comp/run/endive/compiler/internal/Shaded.class")]
                              ["nojdk-cp" (str/join ":" (concat [(s/join nj "nj") (s/join nj "comp")] (ecp-no-compiler ecp)))]
-                             ["ejt-link-wasm" (ejt-link-wasm sdk)]
+                             ["ejt-link-wasm" (ejt-link-wasm sdk)] ["wasi-sdk" sdk]
                              ["runtime-jar" (jar (first (filter #(str/ends-with? (:ref %) "/runtime-1.2.0.jar") (pins-of "jar" "ecp"))))]
                              ["wasm-jar" (jar (first (filter #(str/ends-with? (:ref %) "/wasm-1.2.0.jar") (pins-of "jar" "ecp"))))]]))
               out)]
