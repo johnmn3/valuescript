@@ -372,6 +372,9 @@ static void msnap_write(const char *path) {
   snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int) getpid());
   int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0600);
   if (fd < 0) { fprintf(stderr, "vs-embed mesh: snapshot write failed: errno %d\n", errno); return; }
+#ifdef _WIN32
+  vs_set_sparse(fd);   /* the zero pages skipped below are holes, not written zeros, so the map reads less */
+#endif
   static const uint8_t zero[4096];
   for (size_t off = 0; off < n; off += 4096) {
     if (!memcmp(base + off, zero, 4096)) continue;
@@ -490,7 +493,11 @@ static void *mrun_main(void *arg) {
     if (m_sha[0] && m_dir[0] && mkdirs_m(m_dir)) {
       char ek[17];
       mboot_env_key(ek);
+#ifdef _WIN32   /* a sparse snapshot (vs_set_sparse), not one an older engine wrote dense */
+      snprintf(snapp, sizeof snapp, "%s/%s-snap2s-%s.snap", m_dir, m_sha, ek);
+#else
       snprintf(snapp, sizeof snapp, "%s/%s-snap2-%s.snap", m_dir, m_sha, ek);
+#endif
       snap = snapp;
     }
   }

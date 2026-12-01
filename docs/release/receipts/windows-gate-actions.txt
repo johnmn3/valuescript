@@ -49,3 +49,12 @@ next run: the TMPDIR fix on release/r4-windows (after merging main 98a8812fa5)
             Next (diagnostic, not a gate change): the noop.exe spawn floor, five more warm runs and VS_MESH_STATS=1 (the
             mesh's own phases) in the receipt; ~/.cache/vs kept in actions/cache by the sources' digest so an iteration
             does not rebuild the front (workflow_dispatch fresh=true restores nothing: the receipt run).
+46599323690 e6d98e07ed  https://github.com/johnmn3/valuescript/actions/runs/46599323690 — FIRST RUN GREEN, GATE FAIL on time
+            (no cache yet: a miss, then saved): first run 6, exit 0, in 1924120 ms (1336 C files compiled in 376 s);
+            warm vs.exe, the mesh in-process: 407, 110, then 93 102 186 120 148 ms; the mesh spawned
+            (VS_INPROC_MESH_OFF=1): 296 151 95 ms; the empty spawn 12 ms; 2 cores. VS_MESH_STATS (in-process): module
+            9.4, inst+ready 17.8, thread_init 36.4 (the snapshot's map 18.1 of it), main_end 37.2, exit 49.5 ms.
+            traps p 134 · g 134 · a 134 · q 1 · s 3.
+            Next (Windows only): the snapshot written sparse and mapped by its allocated ranges only (the 18 ms map
+            was the whole file read, zero pages too); the system timer at 1 ms in the in-process mesh (Windows'
+            15.6 ms tick under every timed wait); VS_TIME=1 phases of vs.exe itself (from the process's creation).

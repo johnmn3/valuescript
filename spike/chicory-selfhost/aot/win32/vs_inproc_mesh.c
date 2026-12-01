@@ -16,4 +16,7 @@ __attribute__((noreturn)) void vs_inproc_exit(int code);
 #include "../vs-embed-native.c"
 #undef main
 #undef _exit
-int vs_inproc_mesh(int argc, char **argv) { return mesh_main(argc, argv); }
+/* the system timer at 1 ms while the mesh runs (Windows' default tick is 15.6 ms: every timed wait, Sleep and
+ * condition-variable timeout in the runtime rounds up to it; the timer is restored at process exit) */
+#include <mmsystem.h>
+int vs_inproc_mesh(int argc, char **argv) { timeBeginPeriod(1); return mesh_main(argc, argv); }

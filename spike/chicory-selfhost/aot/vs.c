@@ -554,6 +554,22 @@ static int stats_hold(const char *paths, const char *stats) {   /* the run cache
 #include <pthread.h>
 int vs_inproc_mesh(int argc, char **argv);
 static int ip_rfd = -1, ip_out = -1;
+/* VS_TIME=1: the warm launch's phases on stderr, from the process's creation (GetProcessTimes), so the loader's share
+ * shows: "vs: time created→main a, engine b, front c, entry d ms" (Actions run 46599323690: warm 93-186 ms, the
+ * mesh's own phases 49.5 ms of it, the empty spawn 12) */
+static double win_ms_since_created(void) {
+  FILETIME c, e, k, u, now;
+  if (!GetProcessTimes(GetCurrentProcess(), &c, &e, &k, &u)) return -1;
+  GetSystemTimePreciseAsFileTime(&now);
+  ULARGE_INTEGER a = {.LowPart = c.dwLowDateTime, .HighPart = c.dwHighDateTime}, b = {.LowPart = now.dwLowDateTime, .HighPart = now.dwHighDateTime};
+  return (double) (b.QuadPart - a.QuadPart) / 1e4;
+}
+static double win_t[4];
+static void win_mark(int i) { if (getenv("VS_TIME")) win_t[i] = win_ms_since_created(); }
+static void win_report(void) {
+  if (getenv("VS_TIME"))
+    fprintf(stderr, "vs: time created->main %.1f, engine checked %.1f, front checked %.1f, entry held %.1f ms\n", win_t[0], win_t[1], win_t[2], win_t[3]);
+}
 static char *ip_buf;
 static size_t ip_len, ip_cap;
 static pthread_t ip_reader;
@@ -703,6 +719,8 @@ static int eval_fast(const char *front, int argc, char **argv) {
   av[n] = 0;
   setenv("VS_MESH_PREOPEN", CWD, 1);
 #ifdef _WIN32
+  win_mark(3);
+  win_report();
   if (inproc_ok(emb) && !getenv("VS_INPROC_MESH_OFF")) inproc_run(n, av);   /* runs and exits; -1: spawn below */
 #endif
   int pfd[2];
@@ -748,6 +766,7 @@ static int eval_fast(const char *front, int argc, char **argv) {
 
 int main(int argc, char **argv) {
 #ifdef _WIN32
+  win_mark(0);
   vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
 #endif
   const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
@@ -783,6 +802,9 @@ int main(int argc, char **argv) {
       return 78;
     }
   }
+#ifdef _WIN32
+  win_mark(1);
+#endif
   snprintf(ROOT, sizeof ROOT, "%s", root);
   snprintf(AOT, sizeof AOT, "%s/out/vs-aot", aotdir);
   if (!getcwd(CWD, sizeof CWD)) die(71, "the working directory", strerror(errno));
@@ -866,6 +888,9 @@ int main(int argc, char **argv) {
     front = cur;
   }
   if (!exists(front)) die(74, "no front", front);
+#ifdef _WIN32
+  win_mark(2);
+#endif
   { int rc = eval_fast(front, argc, argv); if (rc >= 0) return rc; }   /* THE -e ENTRY: a standing one runs here */
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
