@@ -37,10 +37,10 @@
     (or (some->> (re-find #"\{:compile-ms.*" out) edn/read-string)
         (throw (ex-info (str "no result line from " leg ": " out) {:out out})))))
 
-(deftest off-by-default
-  (is (false? fnc/default-on?))
+(deftest on-by-default
+  (is (true? fnc/default-on?))
   (when-not (System/getProperty "vs.endive.fncache")
-    (is (nil? (fnc/root)))))
+    (is (= (str (System/getProperty "user.home") "/.cache/vs-hosts/endive-fn") (fnc/root)))))
 
 (deftest cold-then-seen-then-a-new-program
   (let [dir (fresh-dir)

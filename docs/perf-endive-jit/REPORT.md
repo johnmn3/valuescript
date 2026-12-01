@@ -653,3 +653,34 @@ Gaps:
 **Default OFF again (Nov 30, 2026, ~8:05 PM ET).** The coordinator ruled that the cache stays off by default until a cold
 compile with it on is within 5% of one with it off at n=9. With fncache.5 the gap is 1765 vs 1587 ms (+11%).
 `-Dvs.endive.fncache=on` (or a directory) still turns it on.
+
+## Round 3: cold with the cache on vs off; fncache.6 and fncache.7 (Nov 30, 2026)
+
+- **fncache.6** (patch 0006):
+  - Function keys hash the same fields as varints, with operands read in place and one SHA-256 reused per thread. On
+    fib the store's key hashing went from about 350 ms to about 210 ms.
+  - The host holds the cache's work (store, pruning, LRU touches) until the compile returns (`compiled!`), so none of
+    it runs beside the compile. `-Dvs.endive.fncache.store=exit|now` are the other modes.
+  - Holding the store until exit (`=exit`) was measured: compile+run+flush was about 0.5 s worse than storing beside
+    the program, so it is not the default.
+- **The gap was mostly noise.** The trace shows the cache's own compile-time work on cold fib is 5-20 ms. Across three
+  n=9 runs, fncache.6's cache-on vs cache-off cold went +25% (fixed cell order), -12% and +6.6%. The rounds driver
+  now runs the cells in reverse order on even rounds, so cold no longer always runs before cold-off.
+- **fncache.7** (patch 0007): 1024 functions per FuncGroup class instead of 2048, so fib makes 10 classes on 8 cores
+  instead of 5. Cold compile is 9% faster and compile+run 8% faster (`receipts/track-a/cold/group-size.txt`).
+- **Gate held for fncache.7** at n=9 (`receipts/track-a/cold/endive-fncache-v7.txt`, load 19-99): cache-on cold
+  1971 ms vs cache-off 2355 ms. **Default ON again** under the coordinator's 5% rule.
+
+| case | compile-ms stock | compile-ms fncache.7 | change | compile+run stock | compile+run fncache.7 | change |
+|---|---|---|---|---|---|---|
+| cold | 4950 | 1971 | -60% | 5979 | 3172 | -47% |
+| cold, cache off | 5043 | 2355 | -53% | 6371 | 3798 | -40% |
+| mini after fib | 5431 | 2200 | -59% | 6455 | 3354 | -48% |
+| one-function edit | 5483 | 1331 | -76% | 6722 | 2919 | -57% |
+| seen, blob gone | 5741 | 799 | -86% | 7002 | 2450 | -65% |
+| blob hit | 592 | 440 | -26% | 2342 | 2154 | -8% |
+
+The box was busier than in round 2 (stock cold 4950 ms vs 2817 ms then), so compare the columns within this table.
+
+Named tests: endive-fncache-test (new, 23 assertions) and endive-jit-test 15/15, both with the cache on and off.
+invs-endive-test 8/8 and build_jit_test.vs pass.
