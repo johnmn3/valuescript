@@ -1702,3 +1702,51 @@ Checks on 6aa3c96f77a: gen-fresh PASS (both) · build-lock GREEN (3) · records 
 same 2 as main (the seed first added a 3rd finding; build-proof regeneration cleared it).
 03-correctness on the pre-recut clone (3220def7a1b design): 7/7 identical nocache/miss/hit. Re-running on the recut.
 Next: fresh depth-1 clone gate x2 (direct `bin/vs`), N -> N+1 receipts, landing request. Box load has been 20-130.
+
+## jolt-clj-body STATUS 23:00 ET: re-aim at the installed C launcher (John 10:47 PM ET) — gap list and plan, nothing built yet
+
+John 10:47 PM ET: users don't run bin/vs; they run an install command that puts the universal C launcher (vs.c / vs-aot)
+on PATH, which auto-updates and starts faster than bash. Target path: install once -> `vs -e` warm (~10 ms, vs.c's own
+run-e) -> the launcher notices the commit moved and refreshes from outside, the old build building the new.
+Not done here: the coordinator's 10:39 RELEASE 3 item for this lane (longest-preopen + in-entry freshness) — John's
+9:54-9:55 model stands, so I have NOT collated onto claude/zealous-lamport-t99phl. bin/vs fallback stays as
+bazel-grok/jolt-clj-body-e-commit @ 6aa3c96f77a (no more bash growth); its fresh-clone gate is re-running as a receipt.
+
+GAP LIST (main 33b9b7e9b7 -> "install once, vs -e warm, auto-updates"), owner in brackets:
+ G1 [eve-release] No install command. CLI.md G13/G21: `vs install` / `vs package` missing (R5); nothing documented puts
+    the native launcher on PATH. Closest piece: `vs-up` (//engine:vs-up, build.c -DVS_UP) on claude/vs-first-run-native
+    @ 30d4ac95f38, not on main, and it still needs a JDK.
+ G2 [eve-release; compiled-hosts for the store] The launcher needs cc today. No-cc paths: R8 clang.wasm/lld.wasm (their
+    doc's open items: fetch, run, chmod) or prebuilt objects from the content store (FRONT-STORE.md, VS_AOT_STORE;
+    darwin-arm64 job FS-1 pending).
+ G3 [eve-release] An installed launcher finding its tree: no checkout path compiled in (self_locate, aot_dir) is on their
+    branch, not main.
+ G4 [split] Auto-update. Nothing fetches new commits. What exists detects CONTENT, per launch: the front
+    (vs.c manifest_current hashes all 28 front.sources each launch; stale -> rebuilds with the current front as the
+    builder: old-builds-new already, for the front); native objects (vs-aot keyed by module bytes); the engine
+    (engine.sources, eve-release branch: stale -> one message, exit 78, no rebuild). Missing: (a) a commit-keyed
+    refresh trigger [ours, in vs.c's front/-e producer]; (b) the engine rebuilding itself with the old engine [eve-release:
+    needs their compiler]; (c) the update source/policy — git pull of the installed tree vs a release channel [eve-release
+    / John].
+ G5 [ours] vs.c's -e cache (eval_fast, run.vs eval-form-run) is the per-file model John retired: key sha256(tree,cwd,form),
+    freshness = env + a stat signature per file (paths/stats). And it runs only AFTER the per-launch 28-file front hash.
+ G6 [ours] Dirty trees: same rule as the fallback (only a clean tree caches) unless John wants dev trees kept per-file.
+
+PLAN (ours; starting only on go, because vs.c is shared with eve-release's open branch):
+ P1 vs.c + src/vs/main/run.vs: re-key run-e by commit — HEAD and its ref read in C (no fork), the form, the cwd, the
+    switches; a hit execs the entry before any front work. A per-tree stamp <cache>/front/<tree>/commit: when HEAD equals
+    it, skip manifest_current entirely (the front is current by construction); when HEAD moved, run the existing
+    refresh (manifest -> adopt/seed/rebuild with the current front = the old build builds the new) and then write the
+    stamp. -e entries for the new commit: adopt an earlier commit's entry whose sources are byte-identical (the law
+    toolchain/eval-entry.vs uses), else compile with the refreshed front. Producer fixes with provenance; tests in
+    aot/test (front-key.c style) + a commit-move test (N -> N+1 library change -> new result; README-only -> adopt).
+ P2 Base: eve-release's claude/vs-first-run-native touches vs.c (engine.sources check, self_locate). To avoid forking
+    their lane I'd cut P1 on top of their branch tip (merge, never rebase) or wait for it on main — their call.
+ P3 Leave G1-G3 and G4(b)(c) to eve-release; P1 gives them the hook their updater needs: after a pull, the first `vs`
+    refreshes the front and -e entries itself.
+ Gate (where aot/out exists: the box builds it with cc as a dev machine; John's Mac via vs-up): `vs -e "(+ 1 2 3)"`
+    run as typed; second run <= 50 ms (target ~10); commit N -> N+1 invalidates and is refreshed by the N build.
+
+ASK (coordinator, please relay to eve-release; I don't push their mailbox): (1) may P1 build on claude/vs-first-run-native,
+or should it wait for main? (2) is the update source a git pull of the installed tree or a release channel? (3) confirm
+G1-G3 and G4(b)(c) are theirs.
