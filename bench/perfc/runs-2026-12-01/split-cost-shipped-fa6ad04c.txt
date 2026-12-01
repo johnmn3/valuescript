@@ -1,0 +1,188 @@
+tree cfebf8f077a0 · shipped builder fa6ad04c38609363 · bench/perfc/dispatch_rows.vs 256 1000 4096 16384 65536 262144 1048576 · 12:17 AM ET · Intel(R) Xeon(R) Processor @ 2.10GHz · 4 cores
+-- --max-threads 1 run 1 · load 0.21 0.98 1.21 · 12:17 AM
+workers 1
+ROW core-chain n 256 reps 781 ns/call-med 253712.9385403329 ns/call-min 246698.94750320102 ns/el-med 991.0661661731754 spawned/call 0.0 answer 25691776
+ROW heavy-chain n 256 reps 781 ns/call-med 275775.676056338 ns/call-min 243310.77464788733 ns/el-med 1077.2487345950703 spawned/call 0.0 answer 26091648
+ROW plain n 256 reps 781 ns/call-med 279571.2919334187 ns/call-min 268557.52368758 ns/el-med 1092.0753591149169 spawned/call 0.0 answer 25491840
+ROW bit-and-chain n 256 reps 781 ns/call-med 49943.01024327785 ns/call-min 49455.21895006402 ns/el-med 195.0898837628041 spawned/call 0.0 answer 0
+ROW core-chain n 1000 reps 200 ns/call-med 1320368.215 ns/call-min 1251767.205 ns/el-med 1320.368215 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1363881.53 ns/call-min 1270985.815 ns/el-med 1363.88153 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1494359.765 ns/call-min 1374592.04 ns/el-med 1494.359765 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 191719.97 ns/call-min 188240.425 ns/el-med 191.71997 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 6124123.145833333 ns/call-min 5823880.791666667 ns/el-med 1495.147252400716 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 6083857.625 ns/call-min 6043764.270833333 ns/el-med 1485.3168029785156 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 6972912.895833333 ns/call-min 6492421.5 ns/el-med 1702.3713124593098 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 803939.3333333334 ns/call-min 798901.8125 ns/el-med 196.27425130208334 spawned/call 0.0 answer 0
+ROW core-chain n 16384 reps 12 ns/call-med 2.4351111416666668E7 ns/call-min 2.3750155916666668E7 ns/el-med 1486.273890177409 spawned/call 0.0 answer 1610711040
+ROW heavy-chain n 16384 reps 12 ns/call-med 2.3730324666666668E7 ns/call-min 2.34223205E7 ns/el-med 1448.3840738932292 spawned/call 0.0 answer 1611104256
+ROW plain n 16384 reps 12 ns/call-med 2.7619348666666668E7 ns/call-min 2.7346507416666668E7 ns/el-med 1685.7512613932292 spawned/call 0.0 answer 1610514432
+ROW bit-and-chain n 16384 reps 12 ns/call-med 3374265.5 ns/call-min 3297841.6666666665 ns/el-med 205.94882202148438 spawned/call 0.0 answer 0
+ROW core-chain n 65536 reps 3 ns/call-med 1.1177839633333333E8 ns/call-min 1.0103973866666667E8 ns/el-med 1705.6029713948567 spawned/call 0.0 answer 6442549248
+ROW heavy-chain n 65536 reps 3 ns/call-med 1.06525368E8 ns/call-min 1.0304625833333333E8 ns/el-med 1625.4481201171875 spawned/call 0.0 answer 6442942464
+ROW plain n 65536 reps 3 ns/call-med 1.2394573866666667E8 ns/call-min 1.0872615666666667E8 ns/el-med 1891.2618815104167 spawned/call 0.0 answer 6442352640
+ROW bit-and-chain n 65536 reps 3 ns/call-med 1.4766111E7 ns/call-min 1.4310869333333334E7 ns/el-med 225.31297302246094 spawned/call 0.0 answer 0
+ROW core-chain n 262144 reps 1 ns/call-med 6.17140049E8 ns/call-min 5.64112308E8 ns/el-med 2354.2024574279785 spawned/call 0.0 answer 34359869440
+ROW heavy-chain n 262144 reps 1 ns/call-med 6.36291715E8 ns/call-min 5.77134473E8 ns/el-med 2427.260265350342 spawned/call 0.0 answer 34360393728
+ROW plain n 262144 reps 1 ns/call-med 5.22021019E8 ns/call-min 4.86294606E8 ns/el-med 1991.3521537780762 spawned/call 0.0 answer 34359607296
+ROW bit-and-chain n 262144 reps 1 ns/call-med 1.90216881E8 ns/call-min 1.88271615E8 ns/el-med 725.619815826416 spawned/call 0.0 answer 0
+ROW core-chain n 1048576 reps 1 ns/call-med 2.614722359E9 ns/call-min 2.542926834E9 ns/el-med 2493.5935583114624 spawned/call 0.0 answer 549756338176
+ROW heavy-chain n 1048576 reps 1 ns/call-med 2.648671292E9 ns/call-min 2.564417363E9 ns/el-med 2525.969783782959 spawned/call 0.0 answer 549758435328
+ROW plain n 1048576 reps 1 ns/call-med 2.144250875E9 ns/call-min 2.013145885E9 ns/el-med 2044.9169874191284 spawned/call 0.0 answer 549755289600
+ROW bit-and-chain n 1048576 reps 1 ns/call-med 8.88584353E8 ns/call-min 8.70283021E8 ns/el-med 847.4200754165649 spawned/call 0.0 answer 0
+DONE
+-- --max-threads 4 run 1 · load 0.99 1.02 1.19 · 12:20 AM
+workers 4
+ROW core-chain n 256 reps 781 ns/call-med 263494.2023047375 ns/call-min 236613.7605633803 ns/el-med 1029.274227752881 spawned/call 0.0 answer 25691776
+ROW heavy-chain n 256 reps 781 ns/call-med 239152.27656850193 ns/call-min 235425.80409731113 ns/el-med 934.1885803457106 spawned/call 0.0 answer 26091648
+ROW plain n 256 reps 781 ns/call-med 798300.1562099872 ns/call-min 779473.5774647887 ns/el-med 3118.3599851952627 spawned/call 3.0 answer 25491840
+ROW bit-and-chain n 256 reps 781 ns/call-med 54540.58002560819 ns/call-min 53264.32394366197 ns/el-med 213.049140725032 spawned/call 0.0 answer 0
+ROW core-chain n 1000 reps 200 ns/call-med 1311512.34 ns/call-min 1260632.505 ns/el-med 1311.51234 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1255841.53 ns/call-min 1247363.465 ns/el-med 1255.84153 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1879061.655 ns/call-min 1732158.825 ns/el-med 1879.061655 spawned/call 4.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 191753.64 ns/call-min 189542.38 ns/el-med 191.75364 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 1.1322278395833334E7 ns/call-min 1.056507875E7 ns/el-med 2764.2281239827475 spawned/call 16.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 1.0525282645833334E7 ns/call-min 1.0232929520833334E7 ns/el-med 2569.649083455404 spawned/call 16.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 4110054.9583333335 ns/call-min 3720421.2291666665 ns/el-med 1003.431386311849 spawned/call 4.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 6235773.0625 ns/call-min 6076652.8125 ns/el-med 1522.405532836914 spawned/call 16.0 answer 0
+ROW core-chain n 16384 reps 12 ns/call-med 3.7543610333333336E7 ns/call-min 3.545141125E7 ns/el-med 2291.4801228841147 spawned/call 16.0 answer 1610711040
+ROW heavy-chain n 16384 reps 12 ns/call-med 4.3561195166666664E7 ns/call-min 3.7557499916666664E7 ns/el-med 2658.7643534342446 spawned/call 16.0 answer 1611104256
+ROW plain n 16384 reps 12 ns/call-med 1.8810328416666668E7 ns/call-min 1.489249775E7 ns/el-med 1148.0913340250652 spawned/call 4.0 answer 1610514432
+ROW bit-and-chain n 16384 reps 12 ns/call-med 1.8150619583333332E7 ns/call-min 1.7421867333333332E7 ns/el-med 1107.8259023030598 spawned/call 16.0 answer 0
+ROW core-chain n 65536 reps 3 ns/call-med 1.4429031766666666E8 ns/call-min 1.2911978733333333E8 ns/el-med 2201.6955210367837 spawned/call 16.0 answer 6442549248
+ROW heavy-chain n 65536 reps 3 ns/call-med 1.5312379566666666E8 ns/call-min 1.37118767E8 ns/el-med 2336.483698527018 spawned/call 16.0 answer 6442942464
+ROW plain n 65536 reps 3 ns/call-med 5.7602553333333336E7 ns/call-min 5.5183980666666664E7 ns/el-med 878.9452107747396 spawned/call 4.0 answer 6442352640
+ROW bit-and-chain n 65536 reps 3 ns/call-med 6.4512305333333336E7 ns/call-min 6.2584319333333336E7 ns/el-med 984.3796590169271 spawned/call 16.0 answer 0
+ROW core-chain n 262144 reps 1 ns/call-med 7.27231536E8 ns/call-min 6.70277237E8 ns/el-med 2774.1681518554688 spawned/call 16.0 answer 34359869440
+ROW heavy-chain n 262144 reps 1 ns/call-med 6.83548359E8 ns/call-min 6.75578278E8 ns/el-med 2607.530055999756 spawned/call 16.0 answer 34360393728
+ROW plain n 262144 reps 1 ns/call-med 3.52197603E8 ns/call-min 3.38195968E8 ns/el-med 1343.5272331237793 spawned/call 4.0 answer 34359607296
+ROW bit-and-chain n 262144 reps 1 ns/call-med 3.57793779E8 ns/call-min 2.98076321E8 ns/el-med 1364.8749504089355 spawned/call 16.0 answer 0
+ROW core-chain n 1048576 reps 1 ns/call-med 2.742174335E9 ns/call-min 2.651321563E9 ns/el-med 2615.141234397888 spawned/call 16.0 answer 549756338176
+ROW heavy-chain n 1048576 reps 1 ns/call-med 2.743547277E9 ns/call-min 2.595637405E9 ns/el-med 2616.4505739212036 spawned/call 16.0 answer 549758435328
+ROW plain n 1048576 reps 1 ns/call-med 1.560164798E9 ns/call-min 1.492125079E9 ns/el-med 1487.8890972137451 spawned/call 4.0 answer 549755289600
+ROW bit-and-chain n 1048576 reps 1 ns/call-med 1.310347792E9 ns/call-min 1.23864865E9 ns/el-med 1249.645034790039 spawned/call 16.0 answer 0
+DONE
+-- --max-threads 1 run 2 · load 2.89 1.72 1.42 · 12:23 AM
+workers 1
+ROW core-chain n 256 reps 781 ns/call-med 249200.69654289374 ns/call-min 237952.661971831 ns/el-med 973.4402208706787 spawned/call 0.0 answer 25691776
+ROW heavy-chain n 256 reps 781 ns/call-med 261044.1434058899 ns/call-min 238882.8399487836 ns/el-med 1019.7036851792574 spawned/call 0.0 answer 26091648
+ROW plain n 256 reps 781 ns/call-med 276858.7375160051 ns/call-min 273133.695262484 ns/el-med 1081.479443421895 spawned/call 0.0 answer 25491840
+ROW bit-and-chain n 256 reps 781 ns/call-med 53444.4033290653 ns/call-min 50302.1318822023 ns/el-med 208.76720050416134 spawned/call 0.0 answer 0
+ROW core-chain n 1000 reps 200 ns/call-med 1244435.88 ns/call-min 1234291.745 ns/el-med 1244.43588 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1283423.9 ns/call-min 1246113.275 ns/el-med 1283.4239 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1401171.89 ns/call-min 1355126.935 ns/el-med 1401.17189 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 190903.125 ns/call-min 188447.91 ns/el-med 190.903125 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 5881489.3125 ns/call-min 5771257.125 ns/el-med 1435.9104766845703 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 6271136.979166667 ns/call-min 5799327.958333333 ns/el-med 1531.039301554362 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 6563192.8125 ns/call-min 6426980.666666667 ns/el-med 1602.3419952392578 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 819636.5416666666 ns/call-min 798991.4375 ns/el-med 200.10657755533853 spawned/call 0.0 answer 0
+ROW core-chain n 16384 reps 12 ns/call-med 2.6619917083333332E7 ns/call-min 2.4850778333333332E7 ns/el-med 1624.7507985432942 spawned/call 0.0 answer 1610711040
+ROW heavy-chain n 16384 reps 12 ns/call-med 2.449511075E7 ns/call-min 2.3836532583333332E7 ns/el-med 1495.0629119873047 spawned/call 0.0 answer 1611104256
+ROW plain n 16384 reps 12 ns/call-med 2.6930249083333332E7 ns/call-min 2.5343217583333332E7 ns/el-med 1643.6919606526692 spawned/call 0.0 answer 1610514432
+ROW bit-and-chain n 16384 reps 12 ns/call-med 3357967.6666666665 ns/call-min 3346884.25 ns/el-med 204.9540812174479 spawned/call 0.0 answer 0
+ROW core-chain n 65536 reps 3 ns/call-med 1.01518495E8 ns/call-min 9.752270766666667E7 ns/el-med 1549.049301147461 spawned/call 0.0 answer 6442549248
+ROW heavy-chain n 65536 reps 3 ns/call-med 1.0216255933333333E8 ns/call-min 9.900171466666667E7 ns/el-med 1558.8769429524739 spawned/call 0.0 answer 6442942464
+ROW plain n 65536 reps 3 ns/call-med 1.0604230966666667E8 ns/call-min 1.03686207E8 ns/el-med 1618.0772349039714 spawned/call 0.0 answer 6442352640
+ROW bit-and-chain n 65536 reps 3 ns/call-med 1.4191308E7 ns/call-min 1.3838764666666666E7 ns/el-med 216.54217529296875 spawned/call 0.0 answer 0
+ROW core-chain n 262144 reps 1 ns/call-med 5.76952238E8 ns/call-min 5.65100106E8 ns/el-med 2200.898124694824 spawned/call 0.0 answer 34359869440
+ROW heavy-chain n 262144 reps 1 ns/call-med 5.85648816E8 ns/call-min 5.69436971E8 ns/el-med 2234.0729370117188 spawned/call 0.0 answer 34360393728
+ROW plain n 262144 reps 1 ns/call-med 4.81158769E8 ns/call-min 4.78290239E8 ns/el-med 1835.475040435791 spawned/call 0.0 answer 34359607296
+ROW bit-and-chain n 262144 reps 1 ns/call-med 1.90434289E8 ns/call-min 1.85553998E8 ns/el-med 726.449161529541 spawned/call 0.0 answer 0
+ROW core-chain n 1048576 reps 1 ns/call-med 2.553667323E9 ns/call-min 2.489941647E9 ns/el-med 2435.3669385910034 spawned/call 0.0 answer 549756338176
+ROW heavy-chain n 1048576 reps 1 ns/call-med 2.532042235E9 ns/call-min 2.468559973E9 ns/el-med 2414.7436475753784 spawned/call 0.0 answer 549758435328
+ROW plain n 1048576 reps 1 ns/call-med 2.044971636E9 ns/call-min 1.960742685E9 ns/el-med 1950.2369270324707 spawned/call 0.0 answer 549755289600
+ROW bit-and-chain n 1048576 reps 1 ns/call-med 9.55661791E8 ns/call-min 9.20454887E8 ns/el-med 911.3901052474976 spawned/call 0.0 answer 0
+DONE
+-- --max-threads 4 run 2 · load 1.20 1.45 1.35 · 12:25 AM
+workers 4
+ROW core-chain n 256 reps 781 ns/call-med 237150.80153649166 ns/call-min 235806.01920614595 ns/el-med 926.3703185019206 spawned/call 0.0 answer 25691776
+ROW heavy-chain n 256 reps 781 ns/call-med 256202.5556978233 ns/call-min 245961.49167733674 ns/el-med 1000.7912331946222 spawned/call 0.0 answer 26091648
+ROW plain n 256 reps 781 ns/call-med 797679.5019206146 ns/call-min 772134.3597951344 ns/el-med 3115.935554377401 spawned/call 3.0 answer 25491840
+ROW bit-and-chain n 256 reps 781 ns/call-med 58884.91805377721 ns/call-min 52805.56338028169 ns/el-med 230.01921114756723 spawned/call 0.0 answer 0
+ROW core-chain n 1000 reps 200 ns/call-med 1297153.99 ns/call-min 1240550.905 ns/el-med 1297.15399 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1589565.14 ns/call-min 1302724.24 ns/el-med 1589.56514 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1807970.16 ns/call-min 1744549.99 ns/el-med 1807.97016 spawned/call 4.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 201201.505 ns/call-min 189158.01 ns/el-med 201.201505 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 1.1692866375E7 ns/call-min 1.0507959354166666E7 ns/el-med 2854.7037048339844 spawned/call 16.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 1.1349784604166666E7 ns/call-min 1.1226611541666666E7 ns/el-med 2770.9435068766275 spawned/call 16.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 4125199.75 ns/call-min 3794147.2708333335 ns/el-med 1007.1288452148438 spawned/call 4.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 6292058.145833333 ns/call-min 5739737.729166667 ns/el-med 1536.147008260091 spawned/call 16.0 answer 0
+ROW core-chain n 16384 reps 12 ns/call-med 4.083301225E7 ns/call-min 3.683867525E7 ns/el-med 2492.249282836914 spawned/call 16.0 answer 1610711040
+ROW heavy-chain n 16384 reps 12 ns/call-med 3.7078971333333336E7 ns/call-min 3.6084788083333336E7 ns/el-med 2263.120808919271 spawned/call 16.0 answer 1611104256
+ROW plain n 16384 reps 12 ns/call-med 1.5318959083333334E7 ns/call-min 1.422563025E7 ns/el-med 934.9950612386068 spawned/call 4.0 answer 1610514432
+ROW bit-and-chain n 16384 reps 12 ns/call-med 1.7259910416666668E7 ns/call-min 1.6131482E7 ns/el-med 1053.4613291422527 spawned/call 16.0 answer 0
+ROW core-chain n 65536 reps 3 ns/call-med 1.3750058333333334E8 ns/call-min 1.3494832733333334E8 ns/el-med 2098.0923970540366 spawned/call 16.0 answer 6442549248
+ROW heavy-chain n 65536 reps 3 ns/call-med 1.5117533566666666E8 ns/call-min 1.3450633E8 ns/el-med 2306.7525583902993 spawned/call 16.0 answer 6442942464
+ROW plain n 65536 reps 3 ns/call-med 6.3037487333333336E7 ns/call-min 5.5992735666666664E7 ns/el-med 961.875722249349 spawned/call 4.0 answer 6442352640
+ROW bit-and-chain n 65536 reps 3 ns/call-med 6.996553766666667E7 ns/call-min 6.0096228333333336E7 ns/el-med 1067.5893809000652 spawned/call 16.0 answer 0
+ROW core-chain n 262144 reps 1 ns/call-med 6.82186855E8 ns/call-min 6.63404165E8 ns/el-med 2602.3363304138184 spawned/call 16.0 answer 34359869440
+ROW heavy-chain n 262144 reps 1 ns/call-med 6.82450438E8 ns/call-min 6.57022778E8 ns/el-med 2603.3418197631836 spawned/call 16.0 answer 34360393728
+ROW plain n 262144 reps 1 ns/call-med 3.83464243E8 ns/call-min 3.79462335E8 ns/el-med 1462.7999992370605 spawned/call 4.0 answer 34359607296
+ROW bit-and-chain n 262144 reps 1 ns/call-med 3.50013722E8 ns/call-min 3.10601292E8 ns/el-med 1335.196388244629 spawned/call 16.0 answer 0
+ROW core-chain n 1048576 reps 1 ns/call-med 2.685519281E9 ns/call-min 2.576948506E9 ns/el-med 2561.110764503479 spawned/call 16.0 answer 549756338176
+ROW heavy-chain n 1048576 reps 1 ns/call-med 2.717537646E9 ns/call-min 2.633312402E9 ns/el-med 2591.6458568573 spawned/call 16.0 answer 549758435328
+ROW plain n 1048576 reps 1 ns/call-med 1.690122693E9 ns/call-min 1.651399239E9 ns/el-med 1611.8266038894653 spawned/call 4.0 answer 549755289600
+ROW bit-and-chain n 1048576 reps 1 ns/call-med 1.404153994E9 ns/call-min 1.320742585E9 ns/el-med 1339.1056003570557 spawned/call 16.0 answer 0
+DONE
+-- --max-threads 1 run 3 · load 2.87 1.94 1.55 · 12:27 AM
+workers 1
+ROW core-chain n 256 reps 781 ns/call-med 245279.033290653 ns/call-min 241950.728553137 ns/el-med 958.1212237916133 spawned/call 0.0 answer 25691776
+ROW heavy-chain n 256 reps 781 ns/call-med 235580.70934699103 ns/call-min 232373.15108834827 ns/el-med 920.2371458866837 spawned/call 0.0 answer 26091648
+ROW plain n 256 reps 781 ns/call-med 279043.7042253521 ns/call-min 275263.42125480156 ns/el-med 1090.0144696302816 spawned/call 0.0 answer 25491840
+ROW bit-and-chain n 256 reps 781 ns/call-med 61605.87451984635 ns/call-min 51093.700384122916 ns/el-med 240.6479473431498 spawned/call 0.0 answer 0
+ROW core-chain n 1000 reps 200 ns/call-med 1327397.785 ns/call-min 1260704.185 ns/el-med 1327.397785 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1358257.405 ns/call-min 1339734.725 ns/el-med 1358.257405 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 1429656.635 ns/call-min 1384823.93 ns/el-med 1429.656635 spawned/call 0.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 186633.615 ns/call-min 184889.075 ns/el-med 186.633615 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 5791603.395833333 ns/call-min 5735587.145833333 ns/el-med 1413.9656728108723 spawned/call 0.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 5897675.583333333 ns/call-min 5786163.854166667 ns/el-med 1439.8622029622395 spawned/call 0.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 6329694.479166667 ns/call-min 6218042.8125 ns/el-med 1545.3355662027996 spawned/call 0.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 825217.5208333334 ns/call-min 803184.1041666666 ns/el-med 201.46912129720053 spawned/call 0.0 answer 0
+ROW core-chain n 16384 reps 12 ns/call-med 2.4001626583333332E7 ns/call-min 2.3760211E7 ns/el-med 1464.9430287679036 spawned/call 0.0 answer 1610711040
+ROW heavy-chain n 16384 reps 12 ns/call-med 2.6415044083333332E7 ns/call-min 2.471362375E7 ns/el-med 1612.246342976888 spawned/call 0.0 answer 1611104256
+ROW plain n 16384 reps 12 ns/call-med 2.6059826416666668E7 ns/call-min 2.55514525E7 ns/el-med 1590.5655771891277 spawned/call 0.0 answer 1610514432
+ROW bit-and-chain n 16384 reps 12 ns/call-med 3282384.25 ns/call-min 3245460.5833333335 ns/el-med 200.34083557128906 spawned/call 0.0 answer 0
+ROW core-chain n 65536 reps 3 ns/call-med 1.1125962833333333E8 ns/call-min 9.859867533333333E7 ns/el-med 1697.6871999104817 spawned/call 0.0 answer 6442549248
+ROW heavy-chain n 65536 reps 3 ns/call-med 1.09489384E8 ns/call-min 1.06894225E8 ns/el-med 1670.6754150390625 spawned/call 0.0 answer 6442942464
+ROW plain n 65536 reps 3 ns/call-med 1.1207614433333333E8 ns/call-min 1.1081950433333333E8 ns/el-med 1710.146245320638 spawned/call 0.0 answer 6442352640
+ROW bit-and-chain n 65536 reps 3 ns/call-med 1.6554006333333334E7 ns/call-min 1.4268255333333334E7 ns/el-med 252.5940907796224 spawned/call 0.0 answer 0
+ROW core-chain n 262144 reps 1 ns/call-med 6.17047904E8 ns/call-min 5.97984422E8 ns/el-med 2353.8509521484375 spawned/call 0.0 answer 34359869440
+ROW heavy-chain n 262144 reps 1 ns/call-med 6.59632471E8 ns/call-min 5.72049449E8 ns/el-med 2516.298183441162 spawned/call 0.0 answer 34360393728
+ROW plain n 262144 reps 1 ns/call-med 5.42094732E8 ns/call-min 4.99846969E8 ns/el-med 2067.927291870117 spawned/call 0.0 answer 34359607296
+ROW bit-and-chain n 262144 reps 1 ns/call-med 2.01161373E8 ns/call-min 1.85585467E8 ns/el-med 767.3697395324707 spawned/call 0.0 answer 0
+ROW core-chain n 1048576 reps 1 ns/call-med 2.507798982E9 ns/call-min 2.432430027E9 ns/el-med 2391.6234798431396 spawned/call 0.0 answer 549756338176
+ROW heavy-chain n 1048576 reps 1 ns/call-med 2.502614349E9 ns/call-min 2.445474133E9 ns/el-med 2386.6790285110474 spawned/call 0.0 answer 549758435328
+ROW plain n 1048576 reps 1 ns/call-med 2.144860376E9 ns/call-min 2.082582744E9 ns/el-med 2045.4982528686523 spawned/call 0.0 answer 549755289600
+ROW bit-and-chain n 1048576 reps 1 ns/call-med 9.58629946E8 ns/call-min 9.28660212E8 ns/el-med 914.2207584381104 spawned/call 0.0 answer 0
+DONE
+-- --max-threads 4 run 3 · load 1.19 1.59 1.47 · 12:29 AM
+workers 4
+ROW core-chain n 256 reps 781 ns/call-med 243268.80793854033 ns/call-min 240757.58898847632 ns/el-med 950.2687810099231 spawned/call 0.0 answer 25691776
+ROW heavy-chain n 256 reps 781 ns/call-med 313874.9462227913 ns/call-min 244317.06658130602 ns/el-med 1226.0740086827784 spawned/call 0.0 answer 26091648
+ROW plain n 256 reps 781 ns/call-med 850538.9500640205 ns/call-min 700403.0524967989 ns/el-med 3322.41777368758 spawned/call 3.0 answer 25491840
+ROW bit-and-chain n 256 reps 781 ns/call-med 53660.79769526248 ns/call-min 52208.373879641484 ns/el-med 209.61249099711907 spawned/call 0.0 answer 0
+ROW core-chain n 1000 reps 200 ns/call-med 1434864.05 ns/call-min 1285747.62 ns/el-med 1434.86405 spawned/call 0.0 answer 100100000
+ROW heavy-chain n 1000 reps 200 ns/call-med 1323238.585 ns/call-min 1284575.305 ns/el-med 1323.238585 spawned/call 0.0 answer 100500000
+ROW plain n 1000 reps 200 ns/call-med 2066606.405 ns/call-min 1829518.71 ns/el-med 2066.606405 spawned/call 4.0 answer 99900000
+ROW bit-and-chain n 1000 reps 200 ns/call-med 194269.87 ns/call-min 188855.16 ns/el-med 194.26987 spawned/call 0.0 answer 0
+ROW core-chain n 4096 reps 48 ns/call-med 1.14755396875E7 ns/call-min 1.11855170625E7 ns/el-med 2801.6454315185547 spawned/call 16.0 answer 402751488
+ROW heavy-chain n 4096 reps 48 ns/call-med 1.2306552875E7 ns/call-min 1.1617163875E7 ns/el-med 3004.529510498047 spawned/call 16.0 answer 403144704
+ROW plain n 4096 reps 48 ns/call-med 4787241.666666667 ns/call-min 4100530.2916666665 ns/el-med 1168.7601725260417 spawned/call 4.0 answer 402554880
+ROW bit-and-chain n 4096 reps 48 ns/call-med 6122140.625 ns/call-min 5752116.5 ns/el-med 1494.6632385253906 spawned/call 16.0 answer 0
+ROW core-chain n 16384 reps 12 ns/call-med 3.911986825E7 ns/call-min 3.729668675E7 ns/el-med 2387.687271118164 spawned/call 16.0 answer 1610711040
+ROW heavy-chain n 16384 reps 12 ns/call-med 4.3950986666666664E7 ns/call-min 4.1148868583333336E7 ns/el-med 2682.5553385416665 spawned/call 16.0 answer 1611104256
+ROW plain n 16384 reps 12 ns/call-med 1.8918850333333332E7 ns/call-min 1.6291838333333334E7 ns/el-med 1154.7149861653645 spawned/call 4.0 answer 1610514432
+ROW bit-and-chain n 16384 reps 12 ns/call-med 1.89671185E7 ns/call-min 1.750881325E7 ns/el-med 1157.6610412597656 spawned/call 16.0 answer 0
+ROW core-chain n 65536 reps 3 ns/call-med 1.7027900966666666E8 ns/call-min 1.5603153166666666E8 ns/el-med 2598.251490275065 spawned/call 16.0 answer 6442549248
+ROW heavy-chain n 65536 reps 3 ns/call-med 1.4993345566666666E8 ns/call-min 1.4520994733333334E8 ns/el-med 2287.802973429362 spawned/call 16.0 answer 6442942464
+ROW plain n 65536 reps 3 ns/call-med 6.3637327333333336E7 ns/call-min 5.6692912666666664E7 ns/el-med 971.028554280599 spawned/call 4.0 answer 6442352640
+ROW bit-and-chain n 65536 reps 3 ns/call-med 8.2726301E7 ns/call-min 7.516700666666667E7 ns/el-med 1262.3031768798828 spawned/call 16.0 answer 0
+ROW core-chain n 262144 reps 1 ns/call-med 7.97034154E8 ns/call-min 7.53074161E8 ns/el-med 3040.444007873535 spawned/call 16.0 answer 34359869440
+ROW heavy-chain n 262144 reps 1 ns/call-med 7.24602727E8 ns/call-min 6.94942444E8 ns/el-med 2764.1400413513184 spawned/call 16.0 answer 34360393728
+ROW plain n 262144 reps 1 ns/call-med 3.97475079E8 ns/call-min 3.70544596E8 ns/el-med 1516.2470970153809 spawned/call 4.0 answer 34359607296
+ROW bit-and-chain n 262144 reps 1 ns/call-med 3.75506375E8 ns/call-min 3.55183285E8 ns/el-med 1432.4431419372559 spawned/call 16.0 answer 0
+ROW core-chain n 1048576 reps 1 ns/call-med 2.747877476E9 ns/call-min 2.619079794E9 ns/el-med 2620.5801734924316 spawned/call 16.0 answer 549756338176
+ROW heavy-chain n 1048576 reps 1 ns/call-med 2.721188454E9 ns/call-min 2.659194305E9 ns/el-med 2595.1275386810303 spawned/call 16.0 answer 549758435328
+ROW plain n 1048576 reps 1 ns/call-med 1.656672114E9 ns/call-min 1.57344044E9 ns/el-med 1579.925645828247 spawned/call 4.0 answer 549755289600
+ROW bit-and-chain n 1048576 reps 1 ns/call-med 1.307991305E9 ns/call-min 1.294480628E9 ns/el-med 1247.3977136611938 spawned/call 16.0 answer 0
+DONE
+SLICE-DONE 12:32 AM ET
