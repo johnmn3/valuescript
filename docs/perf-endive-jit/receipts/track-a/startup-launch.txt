@@ -1,0 +1,42 @@
+cached fib -O run (module-cache hit), wall; B = db23085538 via clojure -M:endive-wasm-run (last round's after, 1240 ms then); J = new tree via java @.work/host/endive-wasm-run.args (launch file + workload-trained AOT cache + C1 only); C = new tree via clojure -M:endive-wasm-run; N = clojure -M -e (print 196418) floor; n=9 alternating B J C N; 2026-11-30 13:30 EST
+load before: 14.78 17.65 37.82
+B run1 1412 ms out=196418 load=15.43
+J run1 916 ms out=196418 load=15.43
+C run1 898 ms out=196418 load=15.43
+N run1 3139 ms out=196418 load=15.40
+B run2 1032 ms out=196418 load=15.40
+J run2 837 ms out=196418 load=15.40
+C run2 812 ms out=196418 load=15.40
+N run2 1167 ms out=196418 load=15.40
+B run3 1192 ms out=196418 load=15.53
+J run3 711 ms out=196418 load=15.53
+C run3 780 ms out=196418 load=15.53
+N run3 1239 ms out=196418 load=15.53
+B run4 1015 ms out=196418 load=15.53
+J run4 988 ms out=196418 load=15.65
+C run4 823 ms out=196418 load=15.65
+N run4 1293 ms out=196418 load=15.65
+B run5 1184 ms out=196418 load=15.65
+J run5 654 ms out=196418 load=15.65
+C run5 816 ms out=196418 load=15.59
+N run5 1295 ms out=196418 load=15.59
+B run6 1060 ms out=196418 load=15.59
+J run6 771 ms out=196418 load=15.59
+C run6 916 ms out=196418 load=15.59
+N run6 1270 ms out=196418 load=15.71
+B run7 1175 ms out=196418 load=15.71
+J run7 787 ms out=196418 load=15.71
+C run7 682 ms out=196418 load=15.71
+N run7 1016 ms out=196418 load=15.71
+B run8 1096 ms out=196418 load=15.97
+J run8 768 ms out=196418 load=15.97
+C run8 987 ms out=196418 load=15.97
+N run8 990 ms out=196418 load=15.97
+B run9 1164 ms out=196418 load=15.97
+J run9 1082 ms out=196418 load=16.45
+C run9 791 ms out=196418 load=16.45
+N run9 1002 ms out=196418 load=16.45
+load after: 16.45 17.71 36.99
+medians (ms): B 1164  J 787  C 816  N 1239; all 36 runs printed 196418
+trace (one-offs, load ~11): hit with workload-trained AOT, tiered: wall 543-635; + C1 only: 381-545. Unarchived classes on a hit: 740 (namespace-trained AOT) -> ~300 (workload-trained; ~200 of them FFM's generated downcall classes)
+launch file checks: touching deps.edn makes java @args relaunch through the clojure script (exit 0, 196418) and rewrite the file; a missing file is written by the next clojure-script run
