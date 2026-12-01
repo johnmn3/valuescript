@@ -63,7 +63,7 @@
         g  (jit/grant-shape (:world (jit/jar-leg mini-jar nil)) nil)]
     (is (= md (:module-digest run1)))
     (is (= g (:grant run1)))
-    (is (= (jit/jit-key md jit/endive-runtime "jvm-21" g) (:key run1)))))
+    (is (= (jit/jit-key md (jit/endive-runtime) "jvm-21" g) (:key run1)))))
 
 (deftest runner-cache-is-a-build-cas-tier-2-store
   (is (= "vs-build-cas 1\n" (fixture (str gate "/cache/VERSION"))))
@@ -88,7 +88,7 @@
   (is (nil? (jit/check-grant "//src/mini:mini.core" :vs core-wasm (:grant run1)))))
 
 (deftest key-is-the-section-3-7-tuple
-  (let [rt jit/endive-runtime
+  (let [rt (jit/endive-runtime)
         md (bk/bytes-digest core-wasm)
         g  (jit/grant-shape (:world (jit/jar-leg mini-jar nil)) nil)
         k  (jit/jit-key md rt "jvm-21" g)]

@@ -1,0 +1,137 @@
+endive function cache v4 (hosts/jvm/endive-patch 0001-0004, compiler-1.2.0-vs-fncache.4.jar, sha256 ed0d5aa68984337b5506a7d9888f3bd8a207e94092d2d126a36a3b17a950c6d1) vs stock run.endive/compiler 1.2.0.
+2026-11-30 6:05-6:17 PM EST, box grok-bot-vm (8 vCPU), JDK 25.0.5.1+2, branch tip a4d3f476a7. Driver (cwd hosts/jvm):
+  java -cp <cp> clojure.main -m vs.host.endive-fncache-rounds 9 <work> <stock-cp> <patched-cp> fib.wasm fib_edit.wasm mini.wasm --java <jdk25 java>
+Legs: /workspace/ie14-leg (bin/vs compile; fib_edit = (< n 2) -> (<= n 1)). LOAD WAS NOT QUIET: 1-min load 18-104 (other lanes' C builds); each raw line logs it.
+Disk: one fib compile stores 12 files, 2.1 MB (v3: 4 files 2.1 MB; v2: 9996 files 52 MB).
+run-ms medians (ms, sorted samples, not the gate): cold stock 797 patched 866; cold-off 800/809; mini 589/705; edit 753/782; seen 793/719; blob 779/663.
+
+endive function cache: stock run.endive/compiler 1.2.0 vs our build, n=9 per cell, fresh JVM per run,
+alternating (odd rounds stock first). java /home/box/.jdks/jdk-25.0.5.1+2/bin/java  ; 25.0.5.1 driver JVM
+compile-ms medians (sorted samples); compile-cpu-ms medians in brackets
+  cold     stock  2855 [ 6290]  patched  1803 [ 5330]  -37%
+           stock   [2282 2750 2815 2835 2855 3074 3112 3495 4383]
+           patched [1456 1653 1719 1797 1803 1947 1980 2171 2417]
+  cold-off stock  3141 [ 6140]  patched  1656 [ 4690]  -47%
+           stock   [2786 2849 2882 3010 3141 3183 3549 3883 4439]
+           patched [1443 1524 1530 1548 1656 1658 1993 2173 2838]
+  mini     stock  3042 [ 5820]  patched  1364 [ 3660]  -55%
+           stock   [2159 2574 2595 2888 3042 3140 3301 3319 3338]
+           patched [1140 1149 1277 1325 1364 1516 1566 1602 1678]
+  edit     stock  3343 [ 6020]  patched  1167 [ 2310]  -65%
+           stock   [2447 2476 2628 2784 3343 3488 3506 3735 4357]
+           patched [1048 1061 1101 1121 1167 1169 1245 1278 1322]
+  seen     stock  3238 [ 5790]  patched   518 [  680]  -84%
+           stock   [2463 2695 2975 3037 3238 3285 3299 3437 3785]
+           patched [383 404 431 481 518 550 589 713 747]
+  blob     stock   427 [  460]  patched   334 [  420]  -22%
+           stock   [234 307 319 399 427 432 435 439 501]
+           patched [261 264 283 310 334 342 384 445 497]
+raw runs (round cell impl load compile-ms compile-cpu-ms run-ms fn stdout):
+1 cold stock load=57.73 3074 6510 797 nil "196418\n"
+1 cold patched load=54.31 2171 5450 989 {:hits 0, :misses 7, :puts 12} "196418\n"
+1 cold-off stock load=51.72 4439 6390 1717 nil "196418\n"
+1 cold-off patched load=46.85 1658 4690 641 nil "196418\n"
+1 mini stock load=44.78 3042 5820 588 nil ":mini.core/ok\n"
+1 mini patched load=40.05 1678 3630 945 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+1 edit stock load=38.45 3506 5820 753 nil "196418\n"
+1 edit patched load=36.57 1121 2500 782 {:hits 16, :misses 2, :puts 7} "196418\n"
+1 seen stock load=35.64 3437 5590 737 nil "196418\n"
+1 seen patched load=34.71 518 750 785 {:hits 7, :misses 0, :puts 0} "196418\n"
+1 blob stock load=33.13 432 460 801 nil "196418\n"
+1 blob patched load=31.60 497 450 624 nil "196418\n"
+2 cold patched load=103.72 1653 5670 782 {:hits 0, :misses 7, :puts 12} "196418\n"
+2 cold stock load=96.05 2815 6290 871 nil "196418\n"
+2 cold-off patched load=83.14 1443 4630 809 nil "196418\n"
+2 cold-off stock load=77.61 2849 6140 638 nil "196418\n"
+2 mini patched load=72.59 1140 3050 525 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+2 mini stock load=67.98 2159 5970 620 nil ":mini.core/ok\n"
+2 edit patched load=63.74 1245 2320 1026 {:hits 16, :misses 2, :puts 7} "196418\n"
+2 edit stock load=60.32 2447 6380 637 nil "196418\n"
+2 seen patched load=56.53 431 640 521 {:hits 7, :misses 0, :puts 0} "196418\n"
+2 seen stock load=56.53 3785 6260 866 nil "196418\n"
+2 blob patched load=52.56 384 420 901 nil "196418\n"
+2 blob stock load=49.55 234 440 675 nil "196418\n"
+3 cold stock load=46.87 2282 5570 621 nil "196418\n"
+3 cold patched load=43.99 1456 4720 866 {:hits 0, :misses 7, :puts 12} "196418\n"
+3 cold-off stock load=43.99 3183 5850 966 nil "196418\n"
+3 cold-off patched load=39.37 1548 5080 805 nil "196418\n"
+3 mini stock load=37.26 2595 5800 494 nil ":mini.core/ok\n"
+3 mini patched load=35.15 1516 3740 650 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+3 edit stock load=33.38 3488 6370 820 nil "196418\n"
+3 edit patched load=32.23 1169 2290 948 {:hits 16, :misses 2, :puts 7} "196418\n"
+3 seen stock load=30.53 3299 6390 793 nil "196418\n"
+3 seen patched load=29.20 747 710 804 {:hits 7, :misses 0, :puts 0} "196418\n"
+3 blob stock load=28.15 399 460 866 nil "196418\n"
+3 blob patched load=28.15 283 420 663 nil "196418\n"
+4 cold patched load=26.85 1803 5300 799 {:hits 0, :misses 7, :puts 12} "196418\n"
+4 cold stock load=25.82 2855 6420 719 nil "196418\n"
+4 cold-off patched load=24.64 1656 4610 1081 nil "196418\n"
+4 cold-off stock load=23.78 3141 6750 853 nil "196418\n"
+4 mini patched load=22.27 1149 3930 432 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+4 mini stock load=22.27 3338 6550 536 nil ":mini.core/ok\n"
+4 edit patched load=21.45 1322 2660 808 {:hits 16, :misses 2, :puts 7} "196418\n"
+4 edit stock load=20.61 2628 7530 947 nil "196418\n"
+4 seen patched load=19.76 481 720 611 {:hits 7, :misses 0, :puts 0} "196418\n"
+4 seen stock load=18.82 2975 5690 772 nil "196418\n"
+4 blob patched load=18.51 264 410 748 nil "196418\n"
+4 blob stock load=17.75 319 500 805 nil "196418\n"
+5 cold stock load=17.75 2750 5710 1061 nil "196418\n"
+5 cold patched load=17.24 1797 5170 876 {:hits 0, :misses 7, :puts 12} "196418\n"
+5 cold-off stock load=17.14 2786 5990 683 nil "196418\n"
+5 cold-off patched load=16.49 1530 5350 675 nil "196418\n"
+5 mini stock load=16.05 3140 6180 589 nil ":mini.core/ok\n"
+5 mini patched load=15.73 1364 3970 707 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+5 edit stock load=16.07 3343 5990 827 nil "196418\n"
+5 edit patched load=15.90 1278 2260 726 {:hits 16, :misses 2, :puts 7} "196418\n"
+5 seen stock load=16.31 2695 6110 652 nil "196418\n"
+5 seen patched load=15.81 404 680 673 {:hits 7, :misses 0, :puts 0} "196418\n"
+5 blob stock load=15.50 307 460 777 nil "196418\n"
+5 blob patched load=15.50 334 460 747 nil "196418\n"
+6 cold patched load=14.98 1947 5090 964 {:hits 0, :misses 7, :puts 12} "196418\n"
+6 cold stock load=15.70 3495 6420 1237 nil "196418\n"
+6 cold-off patched load=15.57 2173 4720 957 nil "196418\n"
+6 cold-off stock load=15.63 3883 6150 853 nil "196418\n"
+6 mini patched load=15.58 1566 3780 705 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+6 mini stock load=15.54 3301 5460 553 nil ":mini.core/ok\n"
+6 edit patched load=15.17 1167 2450 1388 {:hits 16, :misses 2, :puts 7} "196418\n"
+6 edit stock load=15.16 4357 8010 971 nil "196418\n"
+6 seen patched load=98.24 550 700 719 {:hits 7, :misses 0, :puts 0} "196418\n"
+6 seen stock load=91.34 3285 5790 644 nil "196418\n"
+6 blob patched load=85.14 342 430 663 nil "196418\n"
+6 blob stock load=79.20 439 450 727 nil "196418\n"
+7 cold stock load=79.20 3112 7280 598 nil "196418\n"
+7 cold patched load=73.82 1980 5490 802 {:hits 0, :misses 7, :puts 12} "196418\n"
+7 cold-off stock load=68.87 3549 6610 769 nil "196418\n"
+7 cold-off patched load=64.96 1993 4420 843 nil "196418\n"
+7 mini stock load=60.64 3319 5730 613 nil ":mini.core/ok\n"
+7 mini patched load=53.85 1602 3640 573 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+7 edit stock load=50.82 2476 5700 726 nil "196418\n"
+7 edit patched load=47.63 1101 2200 675 {:hits 16, :misses 2, :puts 7} "196418\n"
+7 seen stock load=45.02 3238 5530 919 nil "196418\n"
+7 seen patched load=42.86 713 650 1146 {:hits 7, :misses 0, :puts 0} "196418\n"
+7 blob stock load=40.79 435 420 746 nil "196418\n"
+7 blob patched load=38.80 445 470 826 nil "196418\n"
+8 cold patched load=38.80 2417 5660 972 {:hits 0, :misses 7, :puts 12} "196418\n"
+8 cold stock load=35.53 4383 6170 1439 nil "196418\n"
+8 cold-off patched load=33.29 2838 4750 1237 nil "196418\n"
+8 cold-off stock load=32.14 2882 5420 800 nil "196418\n"
+8 mini patched load=29.49 1325 3360 756 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+8 mini stock load=28.25 2888 6320 699 nil ":mini.core/ok\n"
+8 edit patched load=26.95 1048 2260 730 {:hits 16, :misses 2, :puts 7} "196418\n"
+8 edit stock load=25.99 2784 6010 555 nil "196418\n"
+8 seen patched load=25.43 383 670 623 {:hits 7, :misses 0, :puts 0} "196418\n"
+8 seen stock load=24.52 2463 5780 1033 nil "196418\n"
+8 blob patched load=23.52 261 420 552 nil "196418\n"
+8 blob stock load=23.52 427 480 779 nil "196418\n"
+9 cold stock load=22.75 2835 5900 718 nil "196418\n"
+9 cold patched load=21.73 1719 5330 688 {:hits 0, :misses 7, :puts 12} "196418\n"
+9 cold-off stock load=21.83 3010 5980 680 nil "196418\n"
+9 cold-off patched load=21.69 1524 4490 805 nil "196418\n"
+9 mini stock load=20.91 2574 5770 601 nil ":mini.core/ok\n"
+9 mini patched load=20.04 1277 3660 808 {:hits 13, :misses 5, :puts 10} ":mini.core/ok\n"
+9 edit stock load=19.31 3735 6020 884 nil "196418\n"
+9 edit patched load=18.87 1061 2310 694 {:hits 16, :misses 2, :puts 7} "196418\n"
+9 seen stock load=18.87 3037 5950 862 nil "196418\n"
+9 seen patched load=17.97 589 660 1082 {:hits 7, :misses 0, :puts 0} "196418\n"
+9 blob stock load=17.97 501 510 954 nil "196418\n"
+9 blob patched load=17.50 310 400 732 nil "196418\n"

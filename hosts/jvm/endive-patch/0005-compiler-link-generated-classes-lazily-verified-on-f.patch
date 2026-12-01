@@ -1,0 +1,78 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: "John Newman (grok AB seat)" <johnmn3@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 19:39:28 -0500
+Subject: [PATCH] compiler: link generated classes lazily (verified on first
+ use; -Dendive.compiler.lazyLink=false for eager); key hashing in the store
+ after a compile on one thread
+
+
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/ClassLoadingCollector.java b/compiler/src/main/java/run/endive/compiler/internal/ClassLoadingCollector.java
+index f7ed4dc..7952860 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/ClassLoadingCollector.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/ClassLoadingCollector.java
+@@ -26,6 +26,12 @@ import run.endive.wasm.WasmEngineException;
+  * </ul>
+  */
+ public class ClassLoadingCollector implements ClassCollector {
++    // VS patch: the classes are defined without being initialized; the JVM links and verifies each one when the
++    // program first uses it, so a class the program never uses is never verified (a module's FuncGroups and
++    // call_indirect chunks are often not all used). -Dendive.compiler.lazyLink=false verifies every class here,
++    // as stock does, so a VerifyError surfaces at compile time.
++    private static final boolean LAZY =
++            !"false".equals(System.getProperty("endive.compiler.lazyLink"));
+     private final WasmClassLoader classLoader;
+     private LinkedHashMap<String, byte[]> classBytes = new LinkedHashMap<>();
+     private String mainClass;
+@@ -112,8 +118,10 @@ public class ClassLoadingCollector implements ClassCollector {
+             long tL = Trace.t();
+             try {
+                 var clazz = classLoader.loadFromBytes(classBytes);
+-                // force initialization to run JVM verifier
+-                Class.forName(clazz.getName(), true, clazz.getClassLoader());
++                if (!LAZY) {
++                    // force initialization to run JVM verifier
++                    Class.forName(clazz.getName(), true, clazz.getClassLoader());
++                }
+                 return clazz;
+             } finally {
+                 Trace.add("define", tL);
+diff --git a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+index ea6c50d..2bdf24b 100644
+--- a/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
++++ b/compiler/src/main/java/run/endive/compiler/internal/Compiler.java
+@@ -2886,7 +2886,13 @@ public final class Compiler {
+     }
+ 
+     // every function's key for the current layout (null: an interpreted function)
+-    private synchronized byte[][] functionKeys() {
++    private byte[][] functionKeys() {
++        return functionKeys(true);
++    }
++
++    // VS patch: parallel on the compile (a lineage lookup waits for the keys); one thread in the store after the
++    // compile, which runs while the program does and should take at most one core from it
++    private synchronized byte[][] functionKeys(boolean parallel) {
+         String stamp = layoutStamp();
+         if (functionKeys != null && stamp.equals(functionKeysStamp)) {
+             return functionKeys;
+@@ -2907,9 +2913,8 @@ public final class Compiler {
+                         .i(useBridgeClasses ? bridgeChunkSize : 0)
+                         .bytes();
+         var keys = new byte[totalFunctions()][];
+-        java.util.stream.IntStream.range(0, keys.length)
+-                .parallel()
+-                .forEach(f -> keys[f] = functionKey(f));
++        var range = java.util.stream.IntStream.range(0, keys.length);
++        (parallel ? range.parallel() : range).forEach(f -> keys[f] = functionKey(f));
+         functionKeys = keys;
+         functionKeysStamp = stamp;
+         return keys;
+@@ -3297,7 +3302,7 @@ public final class Compiler {
+         Runnable store =
+                 () -> {
+                     try {
+-                        byte[][] keys = functionKeys();
++                        byte[][] keys = functionKeys(false);
+                         var entries = new ByteArrayOutputStream();
+                         var out = new DataOutputStream(entries);
+                         boolean complete = !interpretedChanged;

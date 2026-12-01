@@ -1,0 +1,30 @@
+invs-endive-test cache-on failures at high load: investigation (2026-11-30 6:28-7:15 PM EST, JDK 25.0.5.1, fncache.4)
+
+The failing run: 5:41 PM, load 88-150, JAVA_TOOL_OPTIONS=-Dvs.endive.fncache=<empty dir>, 5 of 8 assertions failed
+(the "narrow grant" line among them). Only `tail -4` was kept, so its output is lost, and the kernel log
+had rotated past 5:41 by the time it was looked at (dmesg starts 6:59 PM).
+
+Reproduction attempts, all PASS 8/8:
+- load 62, a 48-thread Clojure CPU burner (burn.clj) running alongside: 1 run.
+- load 66-87, burner plus, in parallel, 6 bench processes (mini, fib, alternating) writing the SAME fncache dir the
+  test's JVM uses (concurrent writers): 3 runs, each with a fresh dir; all 18 bench runs exit 0 with the right output.
+- In-process partial-state stress (partial.clj): fib, mini, fib_edit x3 in one JVM over a FunctionCache whose every put and
+  deferred store lands on its own thread after a random 0-700 ms delay (stores late and out of order, as a loaded
+  writer thread does), with -Dendive.functionCache.verify=true (every cached record / lineage edit / layout bundle
+  compared with a fresh compile): seeds 4, 6, 7, 8 -> 9/9 compiles each, no verify failure. Seed 5 stopped early
+  twice and seed 6 once, with no exception printed. The one captured (seed 5, exit 137) was the KERNEL OOM KILLER ( dmesg 7:00 PM "Out of memory: Killed process
+  ... (java) anon-rss:1585864kB", alongside cc1 kills from other lanes' builds; box 16 GB, ~12 GB used). The other two early stops fall before the
+  kernel log's start, so they are unconfirmed.
+- Peak RSS, mini cold with the cache on (VmHWM, bench :rss-peak-mb): parallel 690, 711 MB; serial
+  (-Dendive.compiler.parallel=false) 683 MB. Parallel emission does not raise peak memory measurably.
+
+Finding: no race was reproduced in the parallel compile or the cache. The cache entries are written to a temp file
+and moved into place, and partial states fall back to a compile (verify-checked). The likely cause of the 5:41
+failure is the box's OOM killer, which is killing JVMs and cc1 under the other lanes' load. That cannot be proved
+for 5:41 (no log). invs-endive-test has no timeouts of its own, so a slow run passes; a killed serve JVM gives
+exactly this failure shape (exit != 0, later receipts and the narrow-grant line missing).
+
+Addendum 7:20-7:30 PM: in an A/B round (fncache.4 vs a 0005 draft), one cold compile took 222,203 ms wall and 66 s CPU
+(normal: about 2 s wall, 5 s CPU), while the 1-min load went 18 -> 210 and the box was low on memory. The next runs at
+load 210 compiled in 2.4 s. Direct reclaim under memory pressure is charged to the faulting process, which fits.
+It is recorded here as a box stall; no hang reproduced in any other run.

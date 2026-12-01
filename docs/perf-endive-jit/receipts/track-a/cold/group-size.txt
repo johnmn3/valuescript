@@ -1,0 +1,53 @@
+FuncGroup size with parallel emission (functions per class), fib.wasm (10,016 functions), fncache.6 jar, cache off,
+fresh JVM per run, configs rotated per round, JDK 25.0.5.1, box 8 vCPU. bench --per-class <n>. Medians (ms).
+Run 1 (9:33-9:37 PM ET Nov 30 2026, n=7, load ~18-22):
+g1024 {:compile-cpu-ms 4380, :compile-ms 1974, :cpu-ms 6240, :flush-ms 0, :run-ms 1433, :total 3408}
+g1280 {:compile-cpu-ms 4300, :compile-ms 1997, :cpu-ms 6250, :flush-ms 0, :run-ms 1321, :total 3321}
+g2048 {:compile-cpu-ms 4670, :compile-ms 2348, :cpu-ms 6590, :flush-ms 0, :run-ms 1326, :total 3674}
+g4096 {:compile-cpu-ms 4460, :compile-ms 2642, :cpu-ms 6330, :flush-ms 0, :run-ms 1243, :total 3968}
+
+Run 2 (9:37-9:41 PM ET, n=9, load ~19-20):
+g1024 {:compile-cpu-ms 4250, :compile-ms 2016, :cpu-ms 5990, :flush-ms 0, :run-ms 1169, :total 3124}
+g1280 {:compile-cpu-ms 4040, :compile-ms 2035, :cpu-ms 5950, :flush-ms 0, :run-ms 1294, :total 3290}
+g2048 {:compile-cpu-ms 4250, :compile-ms 2221, :cpu-ms 6060, :flush-ms 0, :run-ms 1279, :total 3397}
+g768 {:compile-cpu-ms 4370, :compile-ms 2003, :cpu-ms 6130, :flush-ms 0, :run-ms 1149, :total 3131}
+
+Adopted 1024 (patch 0007): compile -9%, compile+run -8% vs 2048 in run 2; 1024 and 1280 both beat 2048 in both runs.
+
+Raw runs, run 2 (round config load {...}):
+0 g2048 21.13 {:compile-ms 2769, :compile-cpu-ms 4290, :run-ms 1371, :flush-ms 0, :total 4140, :cpu-ms 5990, :stdout 196418
+0 g1280 21.20 {:compile-ms 2960, :compile-cpu-ms 4700, :run-ms 1487, :flush-ms 0, :total 4447, :cpu-ms 6060, :stdout 196418
+0 g1024 21.80 {:compile-ms 2550, :compile-cpu-ms 4300, :run-ms 1727, :flush-ms 0, :total 4277, :cpu-ms 6350, :stdout 196418
+0 g768 21.90 {:compile-ms 2527, :compile-cpu-ms 4890, :run-ms 1269, :flush-ms 0, :total 3796, :cpu-ms 6940, :stdout 196418
+1 g1280 21.69 {:compile-ms 2068, :compile-cpu-ms 3920, :run-ms 1366, :flush-ms 0, :total 3434, :cpu-ms 5720, :stdout 196418
+1 g1024 21.47 {:compile-ms 2029, :compile-cpu-ms 4080, :run-ms 1023, :flush-ms 0, :total 3052, :cpu-ms 5890, :stdout 196418
+1 g768 21.01 {:compile-ms 2003, :compile-cpu-ms 4090, :run-ms 1478, :flush-ms 0, :total 3481, :cpu-ms 6040, :stdout 196418
+1 g2048 21.17 {:compile-ms 2483, :compile-cpu-ms 4340, :run-ms 1540, :flush-ms 0, :total 4023, :cpu-ms 6370, :stdout 196418
+2 g1024 21.07 {:compile-ms 2575, :compile-cpu-ms 4460, :run-ms 1564, :flush-ms 0, :total 4139, :cpu-ms 5990, :stdout 196418
+2 g768 20.90 {:compile-ms 2502, :compile-cpu-ms 4720, :run-ms 1283, :flush-ms 0, :total 3785, :cpu-ms 6250, :stdout 196418
+2 g2048 20.54 {:compile-ms 2118, :compile-cpu-ms 4250, :run-ms 1279, :flush-ms 0, :total 3397, :cpu-ms 6190, :stdout 196418
+2 g1280 20.82 {:compile-ms 1996, :compile-cpu-ms 3930, :run-ms 1294, :flush-ms 0, :total 3290, :cpu-ms 5950, :stdout 196418
+3 g768 20.67 {:compile-ms 2010, :compile-cpu-ms 4720, :run-ms 1117, :flush-ms 0, :total 3127, :cpu-ms 6720, :stdout 196418
+3 g2048 19.89 {:compile-ms 2079, :compile-cpu-ms 4630, :run-ms 999, :flush-ms 0, :total 3078, :cpu-ms 6450, :stdout 196418
+3 g1280 19.82 {:compile-ms 1749, :compile-cpu-ms 4040, :run-ms 1015, :flush-ms 0, :total 2764, :cpu-ms 5850, :stdout 196418
+3 g1024 20.31 {:compile-ms 2016, :compile-cpu-ms 4430, :run-ms 1221, :flush-ms 0, :total 3237, :cpu-ms 6350, :stdout 196418
+4 g2048 20.03 {:compile-ms 2221, :compile-cpu-ms 4700, :run-ms 1365, :flush-ms 0, :total 3586, :cpu-ms 6550, :stdout 196418
+4 g1280 21.07 {:compile-ms 2414, :compile-cpu-ms 4160, :run-ms 1398, :flush-ms 0, :total 3812, :cpu-ms 6230, :stdout 196418
+4 g1024 20.90 {:compile-ms 1803, :compile-cpu-ms 3840, :run-ms 1166, :flush-ms 0, :total 2969, :cpu-ms 5880, :stdout 196418
+4 g768 20.97 {:compile-ms 1807, :compile-cpu-ms 4500, :run-ms 1130, :flush-ms 0, :total 2937, :cpu-ms 6650, :stdout 196418
+5 g1280 21.30 {:compile-ms 2058, :compile-cpu-ms 4640, :run-ms 1159, :flush-ms 0, :total 3217, :cpu-ms 6480, :stdout 196418
+5 g1024 20.87 {:compile-ms 1926, :compile-cpu-ms 4250, :run-ms 1198, :flush-ms 0, :total 3124, :cpu-ms 6130, :stdout 196418
+5 g768 20.20 {:compile-ms 1764, :compile-cpu-ms 4220, :run-ms 1063, :flush-ms 0, :total 2827, :cpu-ms 6040, :stdout 196418
+5 g2048 19.95 {:compile-ms 1796, :compile-cpu-ms 4060, :run-ms 879, :flush-ms 0, :total 2675, :cpu-ms 5720, :stdout 196418
+6 g1024 20.99 {:compile-ms 2182, :compile-cpu-ms 4330, :run-ms 1169, :flush-ms 0, :total 3351, :cpu-ms 6160, :stdout 196418
+6 g768 20.91 {:compile-ms 1982, :compile-cpu-ms 4370, :run-ms 1149, :flush-ms 0, :total 3131, :cpu-ms 6100, :stdout 196418
+6 g2048 20.56 {:compile-ms 2232, :compile-cpu-ms 4030, :run-ms 1410, :flush-ms 0, :total 3642, :cpu-ms 5980, :stdout 196418
+6 g1280 20.83 {:compile-ms 2035, :compile-cpu-ms 4620, :run-ms 1294, :flush-ms 0, :total 3329, :cpu-ms 6610, :stdout 196418
+7 g768 20.53 {:compile-ms 2003, :compile-cpu-ms 4030, :run-ms 1275, :flush-ms 0, :total 3278, :cpu-ms 6130, :stdout 196418
+7 g2048 20.29 {:compile-ms 1977, :compile-cpu-ms 3970, :run-ms 1237, :flush-ms 0, :total 3214, :cpu-ms 5940, :stdout 196418
+7 g1280 20.35 {:compile-ms 1881, :compile-cpu-ms 3880, :run-ms 1083, :flush-ms 0, :total 2964, :cpu-ms 5650, :stdout 196418
+7 g1024 20.08 {:compile-ms 1848, :compile-cpu-ms 4030, :run-ms 1091, :flush-ms 0, :total 2939, :cpu-ms 5760, :stdout 196418
+8 g2048 20.08 {:compile-ms 2222, :compile-cpu-ms 4140, :run-ms 1158, :flush-ms 0, :total 3380, :cpu-ms 6060, :stdout 196418
+8 g1280 19.99 {:compile-ms 1657, :compile-cpu-ms 3990, :run-ms 1161, :flush-ms 0, :total 2818, :cpu-ms 5860, :stdout 196418
+8 g1024 19.99 {:compile-ms 1971, :compile-cpu-ms 4130, :run-ms 1074, :flush-ms 0, :total 3045, :cpu-ms 5980, :stdout 196418
+8 g768 19.99 {:compile-ms 1919, :compile-cpu-ms 4100, :run-ms 1116, :flush-ms 0, :total 3035, :cpu-ms 5900, :stdout 196418
