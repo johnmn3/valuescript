@@ -1,0 +1,11 @@
+=== before (20bed3a361, the four generated files as the batch C merge kept them)
+check-build-gen-fresh: FAIL build/targets.edn differs from a fresh generation (or is missing)
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/gen.manifest
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/keys.edn
+check-build-gen-fresh: FAIL stale Starlark file bazel/gen/src/vs/toolchain/BUILD.bazel
+=== regenerate at the producers (wasmtime run … --env PWD=<root> --dir /::/ <tool>.wasm /workspace/main-e)
+build-gen: 553 targets -> /workspace/main-e/build/targets.edn
+build-starlark: 55 files -> /workspace/main-e · tree stamp 0a3c23eae92212a8e0f6e92edcb8e46c29dd10aaff2d84e765ebb83f8a5b9d5b
+=== after
+check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation
+check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation

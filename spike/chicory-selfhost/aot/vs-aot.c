@@ -66,11 +66,18 @@
 #include <fcntl.h>
 #include <time.h>
 #include <unistd.h>
+#if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
+  #define st_mtim st_mtimespec
+  #define st_atim st_atimespec
+  #define st_ctim st_ctimespec
+#endif
 #if defined(__APPLE__)
   #include <mach-o/dyld.h>
   #define VS_OS "darwin"
 #elif defined(__linux__)
   #define VS_OS "linux"
+#elif defined(_WIN32)
+  #define VS_OS "windows"   /* win32/vs_platform.h; docs/release/WINDOWS-INVENTORY.md */
 #else
   #define VS_OS "unix"
 #endif
@@ -88,6 +95,12 @@
 #define SPLIT "8"
 #define JAR_NAME "wasm-1.2.0.jar"
 #define JAR_PATH "run/endive/wasm/1.2.0/wasm-1.2.0.jar"
+#ifndef VS_CP_SEP
+  #define VS_CP_SEP ":"      /* a Java classpath's separator (win32/vs_platform.h: ";") */
+#endif
+#ifndef VS_DEFAULT_CC
+  #define VS_DEFAULT_CC "cc" /* the host's C compiler when CC is unset (win32/vs_platform.h: mingw-w64's "gcc") */
+#endif
 
 extern char **environ;
 
@@ -150,7 +163,7 @@ static void self_dir(char *out, size_t n, const char *argv0) {
   char q[4096];
   uint32_t sz = sizeof q;
   ok = _NSGetExecutablePath(q, &sz) == 0 && realpath(q, p) != 0;
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(_WIN32)   /* Windows: GetModuleFileName, by win32/vs_platform.h */
   ssize_t r = readlink("/proc/self/exe", p, sizeof p - 1);
   if (r > 0) { p[r] = 0; ok = 1; }
 #endif
@@ -188,6 +201,9 @@ static int sha_kept(const char *path, char out[65]) {
   if (stat(path, &st) != 0) return sha_file(path, out);
   for (i = 0; path[i] && j + 1 < sizeof esc; i++) esc[j++] = path[i] == '/' ? '%' : path[i];
   esc[j] = 0;
+#ifdef _WIN32
+  for (i = 0; esc[i]; i++) if (esc[i] == ':') esc[i] = '!';   /* a drive's colon names an NTFS stream */
+#endif
   cache_dir(cache, sizeof cache);
   snprintf(kf, sizeof kf, "%s/.sha/%s", cache, esc);
   snprintf(sig, sizeof sig, "%llu:%llu:%llu:%lld%09ld", (unsigned long long) st.st_dev, (unsigned long long) st.st_ino,
@@ -278,6 +294,53 @@ static int run_kill_retry(char *const argv[], const char *log, int *killed) {
     if (t == 1) { *killed = last_signal = WTERMSIG(st); return 0; } /* the signal, for the .killed message (Batch C merge) */
     logf_(log, "vs-aot: %s was killed by a signal; running it again%.0f\n", argv[0], 0);
   }
+}
+
+/* ---- the C emitter's heap: an explicit -Xmx (spawn strips JAVA_TOOL_OPTIONS, so it cannot come from there) ----
+ * ModC under the JVM's default heap (a quarter of the RAM) reached 2.6-3.0 GB RSS on the kernel module and was taken
+ * by the OOM killer twice (walk 7, Batch C, 2026-11-30 17:33 and 18:02 ET). Its -Xmx is VS_AOT_EMIT_HEAP_MB when set;
+ * else half of MemAvailable, at least EMIT_HEAP_FLOOR_MB and at most EMIT_HEAP_CEIL_MB. The floor is what the largest
+ * module emitted here needs, with margin (the Batch C kernel, 19,442,328 B, measured 18:10 ET: -Xmx1024m ran out of heap, 1280m passed at 1,499 MB peak RSS, 2048m at 2,011 MB; the JVM's default, G1 with a quarter of the RAM, peaked at 2,867 MB): below it the emit cannot finish, so a smaller heap would only
+ * trade the OOM killer for an OutOfMemoryError. The serial collector keeps the RSS close to the heap. A heap that runs
+ * out ends the JVM at once (ExitOnOutOfMemoryError: no hang), vs-aot says so and how to raise it, and the build is
+ * not kept as <key>.failed (the heap, not the module, was short). Test: test/emit-heap.c. */
+#define EMIT_HEAP_FLOOR_MB 2048
+#define EMIT_HEAP_CEIL_MB 4096
+#define EMIT_JVM_FLAGS "-XX:+UseSerialGC", "-XX:+ExitOnOutOfMemoryError"
+static const char *meminfo_path = "/proc/meminfo";
+static long mem_available_mb(void) { /* MemAvailable in MB, or -1 */
+  char line[256];
+  long kb = -1;
+  FILE *f = fopen(meminfo_path, "r");
+  if (!f) return -1;
+  while (fgets(line, sizeof line, f))
+    if (!strncmp(line, "MemAvailable:", 13)) { kb = strtol(line + 13, 0, 10); break; }
+  fclose(f);
+  return kb < 0 ? -1 : kb / 1024;
+}
+static long emit_heap_used; /* the last -Xmx given, in MB */
+static long emit_heap_mb(void) {
+  const char *v = getenv("VS_AOT_EMIT_HEAP_MB");
+  long n = v && *v ? strtol(v, 0, 10) : 0, a;
+  if (n <= 0) {
+    a = mem_available_mb();
+    n = a > 0 ? a / 2 : EMIT_HEAP_FLOOR_MB;
+    if (n < EMIT_HEAP_FLOOR_MB) n = EMIT_HEAP_FLOOR_MB;
+    if (n > EMIT_HEAP_CEIL_MB) n = EMIT_HEAP_CEIL_MB;
+  }
+  return emit_heap_used = n;
+}
+static int log_has(const char *log, const char *pat) { /* the file at log holds pat */
+  FILE *f = fopen(log, "rb");
+  size_t m = 0, n = strlen(pat);
+  int c, hit = 0;
+  if (!f) return 0;
+  while (!hit && (c = getc(f)) != EOF) {
+    if (c == pat[m]) { if (++m == n) hit = 1; }
+    else m = c == pat[0];
+  }
+  fclose(f);
+  return hit;
 }
 
 /* ---- the toolchain id: every input of a module's C except the module ---- */
@@ -459,11 +522,13 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   /* emit */
   if (ok) {
     const char *java = getenv("JAVA");
-    char cp[9000], out[4500];
-    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    char cp[9000], out[4500], xmx[32];
+    long heap = emit_heap_mb();
+    snprintf(xmx, sizeof xmx, "-Xmx%ldm", heap);
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     snprintf(out, sizeof out, "%s/module.c", cdir);
     t = now_ms();
-    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
+    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", xmx, EMIT_JVM_FLAGS, "-cp", cp, "spike.modc.ModC", (char *) wasm,
                     out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
     if (!run_kill_retry(argv, log, &killed) || !exists(out)) {
       ok = 0;
@@ -475,6 +540,16 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       } else logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0);
     }
     else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
+  }
+  if (!ok && log_has(log, "OutOfMemoryError")) { /* the emitter's heap, not the module: said, and no .failed */
+    char oomlog[4500];
+    snprintf(oomlog, sizeof oomlog, "%s.oom.log", keydir);
+    copy_file(log, oomlog);
+    rm_rf(tmp);
+    unlock(lock);
+    fprintf(stderr, "vs-aot: the C emitter ran out of its heap (java.lang.OutOfMemoryError) on %s; it had %ld MB (-Xmx), "
+                    "VS_AOT_EMIT_HEAP_MB=<MB> gives it more; log %s (not kept as failed)\n", wasm, emit_heap_used, oomlog);
+    exit(72);
   }
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
   snprintf(hdrcp, sizeof hdrcp, "%s/vsmod.h", cdir);
@@ -625,7 +700,7 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
   {
     const char *java = getenv("JAVA");
     char cp[9000];
-    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    snprintf(cp, sizeof cp, "%s" VS_CP_SEP "%s", cls, jar);
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModI", (char *) wasm,
                     tmp, 0};
     if (!run(argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
@@ -644,10 +719,18 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
 #else
   #define GUARD "-UVS_GUARD"
 #endif
-static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : "cc"; }
+static const char *cc_name(void) { const char *cc = getenv("CC"); return cc && *cc ? cc : VS_DEFAULT_CC; }
 #define COMP_FLAGS "-O2", "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
+#elif defined(_WIN32)
+/* a PE DLL cannot leave vs_* undefined: the shim forwards them to the loader executable's exports (win32/vsmod_win32_shim.c) */
+static char *win32_shim(void) {
+  static char p[4200];
+  snprintf(p, sizeof p, "%s/win32/vsmod_win32_shim.c", aot_dir());
+  return p;
+}
+  #define LINK_FLAGS "-shared", "-Wl,--export-all-symbols", win32_shim()
 #else
   #define LINK_FLAGS "-shared"
 #endif
@@ -656,6 +739,8 @@ static void recipe_hash(char out[65]) {
   snprintf(line, sizeof line, "cc %s\ncompile -O2 -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", cc_name(), GUARD,
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
+#elif defined(_WIN32)
+           "-shared -Wl,--export-all-symbols win32/vsmod_win32_shim.c"
 #else
            "-shared"
 #endif
@@ -837,7 +922,23 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
     { char *lf[] = {LINK_FLAGS}; for (size_t k = 0; k < sizeof lf / sizeof *lf; k++) argv[a++] = lf[k]; }
     argv[a++] = "-o";
     argv[a++] = tmpobj;
+#ifdef _WIN32
+    /* CreateProcess caps a command line at 32767 chars; 1319 object paths are ~160 KB: gcc reads them from a response file */
+    char rsp[4700], rspa[4710];
+    snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir);
+    FILE *rf = fopen(rsp, "wb");
+    if (!rf) die(73, "link: the response file", rsp);
+    for (int i = 0; i < n; i++) {
+      fputc('"', rf);
+      for (const char *c = objs[i]; *c; c++) { if (*c == '\\' || *c == '"') fputc('\\', rf); fputc(*c, rf); }
+      fputs("\"\n", rf);
+    }
+    if (fclose(rf) != 0) die(73, "link: the response file", rsp);
+    snprintf(rspa, sizeof rspa, "@%s", rsp);
+    argv[a++] = rspa;
+#else
     for (int i = 0; i < n; i++) argv[a++] = objs[i];
+#endif
     argv[a++] = "-lm";
     argv[a] = 0;
     if (!run(argv, log, 0)) bad = n;
@@ -852,6 +953,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
   for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
+#ifdef _WIN32
+  { char rsp[4700]; snprintf(rsp, sizeof rsp, "%s/objects.rsp", tmpdir); remove(rsp); }
+#endif
   rmdir(tmpdir);
   free(srcs); free(objs); free(fin); free(pid); free(retried);
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);

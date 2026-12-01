@@ -1,0 +1,4 @@
+# oneshot_literal_test + assoc_staging_scratch_test on the BASE (release-2-perf @ d1d430745fdc via pair ae0d1731 + its core), before the change, run 2 (order read as the kernel reads it, bytes as ints), box vm, 2026-11-30T21:45:52Z UTC, load: 8.04 8.09 7.32
+  FAIL    vs/assoc_staging_scratch_test.vs  (6 passed, 2 failed)
+  FAIL    vs/oneshot_literal_test.vs  (61 passed, 1 failed)
+VS-TEST: files=2 pass=0 fail=2 walled=0

@@ -8,10 +8,11 @@
 ;;
 ;; Workspace: the 192-byte kSecret lives in the slab header region
 ;; (XXH_SECRET_BASE 13312, init-once under XXH_INIT_FLAG via CAS —
-;; immutable after init, safe to share). All MUTABLE scratch is
-;; caller-owned: xxh3_128 allocates a 128-byte workspace per call
-;; (alloc_block class 5, freed on return — Invariant A) and threads it
-;; through as `ws`. Layout within ws:
+;; immutable after init, safe to share). All MUTABLE scratch is the
+;; calling thread's: xxh3_128 takes thread_word.vs thw_xxh_ws, a 128-byte
+;; block made once per thread (rule 12's per-thread scratch; it was a
+;; per-call alloc_block 5 / free_block_off until wave 8) and threads it
+;; through as `ws`; the 0- and 1-3-byte paths take none. Layout within ws:
 ;;   ws+0   MUL_HI    8 B: hi-half out of mul64to128
 ;;   ws+8   MIX32_LO  8 B: mix32B's lo return
 ;;   ws+16  MIX32_HI  8 B: mix32B's hi return
@@ -564,28 +565,37 @@
      ;; Public entry point.
      ;; xxh3_128(data_off, len, out_off) — writes a 16-byte big-endian
      ;; digest to data[out_off..out_off+16]. Ensures the kSecret is
-     ;; initialized, allocates a caller-owned 128-byte workspace (class 5;
-     ;; Invariant A: freed on return), then dispatches on length to the
-     ;; appropriate path. Thread-safe: the workspace is per-call, the
-     ;; kSecret is immutable after init.
+     ;; initialized, then dispatches on length to the appropriate path,
+     ;; the paths past 3 bytes over this thread's workspace (below).
+     ;; Thread-safe: the workspace is the thread's own, the kSecret is
+     ;; immutable after init.
+     ;; THE WORKSPACE IS THE THREAD'S (wave 8, the keyword probe): `ws` is thread_word.vs thw_xxh_ws, this thread's 128-B
+     ;; block made once with the tally quiet — root CLAUDE.md rule 12's per-thread scratch: (a) its one name is the
+     ;; ThreadUnsafe_THW_XXH_WS global of this instance, one instance a thread; (b) it holds no value — mul64to128's high
+     ;; half, mix32B's two returns and the long path's eight accumulators, raw i64 words no reader, slot or count names; (c)
+     ;; every word is written before it is read in the same call (mul64to128 stores the high half its caller then loads;
+     ;; mix32B stores lo / hi before mix32B_lo / _hi read them; acc_init writes the accumulators before accumulate reads
+     ;; them), never zeroed; (d) kept for the instance's life, freed by nothing — the tally and the free lists never learn
+     ;; of it. xxh3_128 calls nothing that hashes, so no call nests inside another on one thread. The 0- and 1-3-byte paths
+     ;; take no workspace at all. MEASURED before (base pair 4ce95931, gdb samples of a keyword-probe loop, 2,000 samples,
+     ;; bench/perfc/runs-2026-11-30/p1-kwprobe-stacks.txt): xxh3_128 on the stack in 24.5 % of them, its per-call
+     ;; alloc_block 6.9 % and free_block_off 13.5 %, the hash itself (len1to3) 3.0 %
      (wasm/defn xxh3_128 {:return :none} [data_off len out_off]
        (ensure_secret)
-       (wasm/let [ws :- :i32 (alloc_block 5)]
+       (wasm/when (wasm/zero? len)
+         (wasm/do (len0 out_off) (wasm/return)))
+       (wasm/when (wasm/<=u len 3)
+         (wasm/do (len1to3 data_off len out_off) (wasm/return)))
+       (wasm/let [ws :- :i32 (thw_xxh_ws)]
          (wasm/when (wasm/< ws 0) (wasm/return))
-         ;; Each path frees the workspace before returning.
-         (wasm/when (wasm/zero? len)
-           (wasm/do (len0 out_off) (wasm/drop (free_block_off ws)) (wasm/return)))
-         (wasm/when (wasm/<=u len 3)
-           (wasm/do (len1to3 data_off len out_off) (wasm/drop (free_block_off ws)) (wasm/return)))
          (wasm/when (wasm/<=u len 8)
-           (wasm/do (len4to8 data_off len out_off ws) (wasm/drop (free_block_off ws)) (wasm/return)))
+           (wasm/do (len4to8 data_off len out_off ws) (wasm/return)))
          (wasm/when (wasm/<=u len 16)
-           (wasm/do (len9to16 data_off len out_off ws) (wasm/drop (free_block_off ws)) (wasm/return)))
+           (wasm/do (len9to16 data_off len out_off ws) (wasm/return)))
          (wasm/when (wasm/<=u len 128)
-           (wasm/do (len17to128 data_off len out_off ws) (wasm/drop (free_block_off ws)) (wasm/return)))
+           (wasm/do (len17to128 data_off len out_off ws) (wasm/return)))
          (wasm/when (wasm/<=u len 240)
-           (wasm/do (len129to240 data_off len out_off ws) (wasm/drop (free_block_off ws)) (wasm/return)))
-         (hash_long data_off len out_off ws)
-         (wasm/drop (free_block_off ws))))
+           (wasm/do (len129to240 data_off len out_off ws) (wasm/return)))
+         (hash_long data_off len out_off ws)))
    ])
 

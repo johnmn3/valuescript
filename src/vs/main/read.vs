@@ -629,3 +629,137 @@
                        (map (fn [x] (str "M " x)) (member-names t))
                        (when (str/includes? t "#js") ["#"]))))
            srcs)))
+
+;; ── last_form, eval_source (THE EVAL CONTRACT) ── moved here from vs.main.run (2026-11-30, jolt-clj-body c-followup): the
+;; text-only half of -e, so a WASI tool needing no host, build or run (toolchain/eval-entry.vs, bin/vs's -e entry on the
+;; leg) composes it with this namespace alone. MEASURED before: eval-entry.vs requiring vs.main.run compiled in 12m37s
+;; (load ~33; it composed the whole front). Provenance: John 7:06 PM ET (fresh clone's warm vs -e 2.3-2.6 s), John
+;; 1:58 PM ET ("That should be ms"), coordinator 7:53 PM ET broadcast (the shared gate).
+
+(defn- lf-ws-end
+  "last_form's ws: past blanks (space \\t \\n \\r \\f ,) and `;` comments."
+  [s i n]
+  (loop [i i]
+    (if (>= i n)
+      i
+      (let [c (.charCodeAt s i)]
+        (cond (contains? #{32 9 10 13 12 44} c) (recur (inc i))
+              (= c 59) (recur (loop [j i] (if (and (< j n) (not= 10 (.charCodeAt s j))) (recur (inc j)) j)))
+              :else i)))))
+
+(defn- lf-tok-end [s i n]
+  (loop [i i] (if (and (< i n) (not (contains? #{32 9 10 13 12 44 40 41 91 93 123 125 34 59} (.charCodeAt s i)))) (recur (inc i)) i)))
+
+(declare lf-form)
+
+(defn- lf-str
+  "last_form's str: past a string whose text starts at `i` (a `\\` skips the byte after it); bad when unterminated."
+  [s i n st]
+  (loop [i i] (cond (>= i n) (do (swap! st assoc :bad true) n)
+                    (= 92 (.charCodeAt s i)) (recur (+ i 2))
+                    (= 34 (.charCodeAt s i)) (inc i)
+                    :else (recur (inc i)))))
+
+(defn- lf-coll
+  "last_form's coll: past a collection whose forms start at `i` and that `close` closes."
+  [s i n st close]
+  (loop [i i]
+    (if (:bad @st)
+      n
+      (let [i (lf-ws-end s i n)]
+        (if (>= i n)
+          (do (swap! st assoc :bad true) n)
+          (let [c (.charCodeAt s i)]
+            (cond (= c close) (inc i)
+                  (contains? #{41 93 125} c) (do (swap! st assoc :bad true) n)
+                  (and (= c 35) (< (inc i) n) (= 95 (.charCodeAt s (inc i)))) (recur (lf-form s (lf-ws-end s (+ i 2) n) n st))
+                  :else (recur (lf-form s i n st)))))))))
+
+(defn- lf-form
+  "last_form's form: the end (exclusive) of the form at `i`; st (an atom) records :bad and :tagged."
+  [s i n st]
+  (if (>= i n)
+    (do (swap! st assoc :bad true) n)
+    (let [c (.charCodeAt s i)
+          d (if (< (inc i) n) (.charCodeAt s (inc i)) -1)]
+      (cond
+        (= c 40) (lf-coll s (inc i) n st 41)
+        (= c 91) (lf-coll s (inc i) n st 93)
+        (= c 123) (lf-coll s (inc i) n st 125)
+        (contains? #{41 93 125} c) (do (swap! st assoc :bad true) n)
+        (= c 34) (lf-str s (inc i) n st)
+        (= c 92) (lf-tok-end s (+ i 2) n)
+        (contains? #{39 96 64} c) (lf-form s (lf-ws-end s (inc i) n) n st)
+        (= c 126) (lf-form s (lf-ws-end s (if (= d 64) (+ i 2) (inc i)) n) n st)
+        (= c 94) (lf-form s (lf-ws-end s (lf-form s (lf-ws-end s (inc i) n) n st) n) n st)
+        (= c 35) (cond (= d 123) (lf-coll s (+ i 2) n st 125)
+                       (= d 40) (lf-coll s (+ i 2) n st 41)
+                       (= d 34) (lf-str s (+ i 2) n st)
+                       (= d 39) (lf-form s (lf-ws-end s (+ i 2) n) n st)
+                       (= d 95) (lf-form s (lf-ws-end s (lf-form s (lf-ws-end s (+ i 2) n) n st) n) n st)
+                       (= d 63) (lf-form s (lf-ws-end s (if (and (< (+ i 2) n) (= 64 (.charCodeAt s (+ i 2)))) (+ i 3) (+ i 2)) n) n st)
+                       (= d 35) (lf-tok-end s (+ i 2) n)
+                       :else (do (swap! st assoc :tagged true) (lf-form s (lf-ws-end s (lf-tok-end s (inc i) n) n) n st)))
+        :else (lf-tok-end s i n)))))
+
+(defn last-form
+  "last_form: the reader's top-level forms closely enough to wrap the last one — {:count :start :end :kind :name
+   :body} (0-based byte span, end exclusive; kind :wrap an expression, :value a def / defn / defn- / defonce of
+   :name, :do a (do …) whose children start at :body, :nil anything else or no form), or :malformed (an unterminated
+   string or collection, a stray or mismatched close) or :tagged (the last form holds a tagged literal)."
+  [text]
+  (let [s (if (or (= text "") (str/ends-with? text "\n")) text (str text "\n"))
+        n (.-length s)
+        st (atom {:bad false :tagged false})]
+    (loop [i 0 cnt 0 ls 0 le 0 lt false]
+      (let [i (lf-ws-end s i n)]
+        (cond
+          (:bad @st) :malformed
+          (>= i n)
+          (cond
+            lt :tagged
+            (= cnt 0) {:count 0 :start 0 :end 0 :kind :nil :name "-" :body 0}
+            :else
+            (let [head-i (lf-ws-end s (inc ls) n)
+                  head-j (lf-tok-end s head-i n)
+                  head (.slice s head-i head-j)]
+              (cond
+                (not= 40 (.charCodeAt s ls)) {:count cnt :start ls :end le :kind :wrap :name "-" :body 0}
+                (= head "do") {:count cnt :start ls :end le :kind :do :name "-" :body head-j}
+                (contains? #{"def" "defn" "defn-" "defonce"} head)
+                (let [i (loop [i (lf-ws-end s head-j n)]
+                          (if (= 94 (.charCodeAt s i)) (recur (lf-ws-end s (lf-form s (lf-ws-end s (inc i) n) n st) n)) i))
+                      nm (.slice s i (lf-tok-end s i n))]
+                  (if (or (= nm "") (re-find #"^[0-9:\"\\#(\[{]" nm))
+                    {:count cnt :start ls :end le :kind :nil :name "-" :body 0}
+                    {:count cnt :start ls :end le :kind :value :name nm :body 0}))
+                (or (str/starts-with? head "def")
+                    (contains? #{"ns" "in-ns" "require" "use" "import" "refer" "refer-clojure" "alias" "declare" "load"
+                                 "load-file" "extend" "extend-type" "extend-protocol"} head))
+                {:count cnt :start ls :end le :kind :nil :name "-" :body 0}
+                :else {:count cnt :start ls :end le :kind :wrap :name "-" :body 0})))
+          (and (= 35 (.charCodeAt s i)) (< (inc i) n) (= 95 (.charCodeAt s (inc i))))
+          (recur (lf-form s (lf-ws-end s (+ i 2) n) n st) cnt ls le lt)
+          :else
+          (do (swap! st assoc :tagged false)
+              (let [e (lf-form s i n st)]
+                (if (:bad @st) :malformed (recur e (inc cnt) i e (:tagged @st))))))))))
+
+(defn eval-source
+  "eval_source: the program `eval` and `-e` compile — `text` with its last value printed by scripts/eval-render.vs
+   (`rend`): an expression wrapped where it stands, `(let [vs--eval-v <it>\\n] (println (\\n<rend>\\n vs--eval-v)))`; a
+   last (do …)'s children unrolled, its last child taking that place; a def's value, or nil, printed by a form added
+   at the end; a malformed or tagged source left as it is."
+  [text rend]
+  (let [r (last-form text)
+        n (.-length text)
+        sl (fn [a z] (.slice text (min a n) (min z n)))]
+    (cond
+      (keyword? r) text
+      (= :do (:kind r))
+      (str (sl 0 (:start r)) (eval-source (sl (:body r) (dec (:end r))) rend) (sl (:end r) n))
+      (= :wrap (:kind r))
+      (str (sl 0 (:start r)) "(let [vs--eval-v " (sl (:start r) (:end r)) "\n] (println (\n" rend "\n vs--eval-v)))" (sl (:end r) n))
+      :else
+      (str text "\n(println (\n" rend "\n " (if (= :value (:kind r)) (:name r) "nil") "))\n"))))
+

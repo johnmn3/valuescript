@@ -335,6 +335,9 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
       return 0;
     }
     av[i] = argv->a[i].s;
+#ifdef _WIN32
+    vs_host_paths(av[i]);   /* the guest's /C:/… as the host's C:/… (win32/vs_platform.h) */
+#endif
   }
   /* the child's environment: this process's, with opts' "env" over it */
   int ne = 0;
@@ -358,6 +361,10 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
     for (size_t i = 0; i < env->n; i++) {
       offs[i] = (size_t) -1;
       if (env->a[i].t != J_STR) continue; /* null: unset */
+#ifdef _WIN32
+      vs_host_paths(env->a[i].s);
+      env->a[i].len = strlen(env->a[i].s);
+#endif
       offs[i] = envtext.n;
       sb_s(&envtext, env->k[i]);
       sb_c(&envtext, '=');
@@ -377,7 +384,12 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
     posix_spawn_file_actions_init(&fa);
     for (int s = 0; s < 3; s++) if (fds[s] >= 0) posix_spawn_file_actions_adddup2(&fa, fds[s], s);
     const char *cwd = jstrv(opts, "cwd");
-#if defined(__GLIBC__) && (__GLIBC__ > 2 || __GLIBC_MINOR__ >= 29)
+#if defined(_WIN32)   /* CreateProcess's lpCurrentDirectory (win32/vs_platform_win32.c); the guest's /C:/… as C:/… —
+                      * MEASURED 2026-11-30 10:40 PM ET, Actions run 46563319876: the front's compile died "proc: \"cwd\" is
+                      * not supported on this host" */
+    char cwdh[4200];
+    if (cwd) { snprintf(cwdh, sizeof cwdh, "%s", cwd); vs_host_paths(cwdh); posix_spawn_file_actions_addchdir_np(&fa, cwdh); }
+#elif defined(__GLIBC__) && (__GLIBC__ > 2 || __GLIBC_MINOR__ >= 29)
     if (cwd) posix_spawn_file_actions_addchdir_np(&fa, cwd);
 #else
     if (cwd) { snprintf(why, whyn, "proc: \"cwd\" is not supported on this host"); ok = 0; }
@@ -392,7 +404,7 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
     sigemptyset(&none);
     sigemptyset(&all);
     for (int k = 0; k < 8; k++)
-      sigaddset(&all, (int[]) {SIGPIPE, SIGINT, SIGQUIT, SIGTERM, SIGHUP, SIGTSTP, SIGCONT, SIGWINCH}[k]);
+      sigaddset(&all, ((int[]) {SIGPIPE, SIGINT, SIGQUIT, SIGTERM, SIGHUP, SIGTSTP, SIGCONT, SIGWINCH})[k]);   /* parenthesized: darwin's sigaddset is a macro */
     posix_spawnattr_setsigmask(&sa, &none);
     posix_spawnattr_setsigdefault(&sa, &all);
     short saflags = POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF;
