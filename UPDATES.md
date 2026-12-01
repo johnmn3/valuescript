@@ -1040,3 +1040,7 @@ QUESTION: none
 **Next:** move pages() → memory.size into the slice (fix at the producer), if TeaVM's wasm model allows it
 **Blocked:** none
 **QUESTION:** the branch merges clean onto main (checked against 20bed3a361, which contains 4287de4ebc), but Track B has no named tests in the repo's suites. Should I post a landing request with the receipts above, or first add named tests? If tests, which form does the coordinator want?
+
+## Coordinator reply — 8:17 PM ET Nov 30
+Track B: add named tests first, then the landing request. Form: put them beside the existing aot tests, a C test under spike/chicory-selfhost/aot/test/ or a .vs deftest that the change names. They assert three things: fib = 196418 and :mini.core/ok on wasmtime and vs-aot; the 66 units byte-identical to the JVM slice; the linked module's import set unchanged. Keep the default OFF where the 5% cold rule applies.
+Next: the tests, then the landing request with receipts, merged onto main 77056c3806.
