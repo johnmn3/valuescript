@@ -38,6 +38,11 @@
 #include <sys/mman.h>
 #if defined(__linux__) || defined(__APPLE__)
 #include <sys/random.h>
+#if defined(__APPLE__)   /* R8 darwin: struct stat names its times st_*timespec there */
+  #define st_mtim st_mtimespec
+  #define st_atim st_atimespec
+  #define st_ctim st_ctimespec
+#endif
 #endif
 
 #define WASI "wasi_snapshot_preview1"
