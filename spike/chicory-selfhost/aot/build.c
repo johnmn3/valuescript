@@ -103,7 +103,7 @@ static int cc_prefix(char *argv[], int max) {
 
 /* cc <AOT>/<srcrel>.c into <OUT>/<name> */
 static void cc_as(const char *name, const char *srcrel, char *const extra[], int nextra) {
-  char outp[PATH_MAX + 32], src[PATH_MAX + 64], log[PATH_MAX + 32], inc[PATH_MAX + 8], inco[PATH_MAX + 8];
+  char outp[PATH_MAX + 32], src[PATH_MAX + 64], log[PATH_MAX + 32], inc[PATH_MAX + 8], inco[PATH_MAX + 8], pmap[PATH_MAX + 32];
   char *argv[48];
   int a = 0;
   snprintf(outp, sizeof outp, "%s/%s", OUT, name);
@@ -111,8 +111,13 @@ static void cc_as(const char *name, const char *srcrel, char *const extra[], int
   snprintf(log, sizeof log, "%s/cc-%s.log", OUT, name);
   snprintf(inc, sizeof inc, "-I%s", AOT);
   snprintf(inco, sizeof inco, "-I%s", OUT);
+  snprintf(pmap, sizeof pmap, "-ffile-prefix-map=%s=aot", AOT);
   a = cc_prefix(argv, 8);
   argv[a++] = "-O2";
+  /* no checkout path in the output: __FILE__ and any debug info name aot/<file>, not <checkout>/…/aot/<file>, so an
+   * executable is the same bytes from any checkout and from vs-up (JOB ER-NE-2: three absolute paths differed) */
+  argv[a++] = pmap;
+  argv[a++] = "-g0";   /* and no debug info, whose comp_dir is the caller's cwd: a release engine carries none */
   argv[a++] = "-Wall";
   argv[a++] = inc;
   argv[a++] = inco;
@@ -242,14 +247,6 @@ int main(int argc, char **argv) {
   /* the `vs` command (vs.c). No path compiled in: it finds <aot> and the tree from its own path (vs.c self_locate), so
    * out/vs is the same bytes from any checkout and from vs-up (coordinator 2026-11-30 8:17 PM ET) */
   cc("vs", 0, 0);
-#ifdef VS_UP
-  /* vs-up builds what bin/vs runs and stops: the rest below needs a JDK (javac, java, jni.h) */
-  if (!engine_manifest_write(AOT, OUT)) { fprintf(stderr, "vs-up: writing %s/" ENGINE_MANIFEST " failed\n", OUT); return 1; }
-  printf("vs-up: %s: vs-load %ld B, vs-aot %ld B, vs-term %ld B, vs %ld B (compiler: %s). Not built here (they need a "
-         "JDK): vs-interp, vs-embed-native, vs-boot, modc/ — aot/build.c builds them.\n",
-         OUT, size_of("vs-load"), size_of("vs-aot"), size_of("vs-term"), size_of("vs"), getenv("VS_ENGINE_CC"));
-  return 0;
-#endif
 
   /* the pinned Endive jar, through the launcher (one fetch and pin check for every tool) */
   {
@@ -341,6 +338,17 @@ int main(int argc, char **argv) {
     cc("vs-embed-native", x, 7);
     cc("vs-boot", x, 7);   /* C2: a native session from a manifest of record modules (it includes vs-embed-native.c) */
   }
+
+#ifdef VS_UP
+  /* vs-up builds what bin/vs runs — through vs-embed-native (JOB ER-NE-2: with vs-load/vs-aot/vs-term/vs alone,
+   * `bin/vs -e` exited 70 until the full build) — and skips only the test drivers. It needs the same JDK as aot/build.c
+   * (javac, java, jni.h): the JDK question in docs/release/vs-first-run-native.md. */
+  if (!engine_manifest_write(AOT, OUT)) { fprintf(stderr, "vs-up: writing %s/" ENGINE_MANIFEST " failed\n", OUT); return 1; }
+  printf("vs-up: %s: vs-load %ld B, vs-aot %ld B, vs-term %ld B, vs %ld B, vs-interp %ld B, vs-embed-native %ld B, "
+         "vs-boot %ld B, modc/ (compiler: %s)\n", OUT, size_of("vs-load"), size_of("vs-aot"), size_of("vs-term"),
+         size_of("vs"), size_of("vs-interp"), size_of("vs-embed-native"), size_of("vs-boot"), env_or("VS_ENGINE_CC", "cc"));
+  return 0;
+#endif
 
   /* the tests' drivers: the tiers' conformance cases and the dev protocol's A/B against vs-embed (wasmtime) */
   { char *x[] = {"-Wno-format-truncation"}; cc_as("test-run", "test/run", x, 1); cc_as("embed-ab", "test/embed/ab", x, 1);

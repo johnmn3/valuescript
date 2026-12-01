@@ -168,8 +168,21 @@
       (is (str/includes? b "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-Linux-X64.tar.xz"))
       (is (str/includes? b "snprintf(ecc, sizeof ecc, \"%s -fuse-ld=lld\", clang);"))
       (is (str/includes? b "setenv(\"VS_ENGINE_CC\", ecc, 1);")))
-    (testing "vs-up writes the engine's source manifest, as build.c does"
-      (is (str/includes? b "#ifdef VS_UP\n  /* vs-up builds what bin/vs runs and stops")))))
+    (testing "vs-up builds through vs-embed-native (JOB ER-NE-2: without it `bin/vs -e` exited 70), then writes the
+              engine's source manifest, as build.c does"
+      (let [embed (str/index-of b "cc(\"vs-embed-native\", x, 7);")
+            up (str/index-of b "#ifdef VS_UP\n  /* vs-up builds what bin/vs runs")
+            drivers (str/index-of b "cc_as(\"test-run\"")]
+        (is (and embed up drivers (< embed up drivers))))
+      (is (str/includes? b "  if (!engine_manifest_write(AOT, OUT)) { fprintf(stderr, \"vs-up: writing")))
+    (testing "no checkout path in any executable: build.c maps <aot> out of __FILE__ and builds with no debug info
+              (JOB ER-NE-2: vs-up and build.c with the same compiler differed by three absolute paths)"
+      (is (str/includes? b "snprintf(pmap, sizeof pmap, \"-ffile-prefix-map=%s=aot\", AOT);"))
+      (is (str/includes? b "  argv[a++] = pmap;\n  argv[a++] = \"-g0\";")))))
+
+(deftest vs-tree-env-stands-alone
+  (testing "--repo_env=VS_TREE with no vs.tree tag is the tree (JOB ER-NE-2: the empty tag list failed analysis)"
+    (is (str/includes? ext "    paths = [env] if env else tags\n"))))
 
 (deftest vs-checks-its-own-engine
   (testing "vs.c checks the sources of the engine it is part of (its own path), not $VS_AOT_DIR's launcher"
