@@ -1985,3 +1985,18 @@ Next: W2-C: select_keys_keyseq_test on stock main, then claude/bazel-w2-session 
 ## ds-lanes — 04:27 ET
 W2-C on stock main **bab256865e697dbb05785b9dfb9a002a2d4c6839** (detached clean worktree; the only addition was test/vs/select_keys_keyseq_test.vs taken from claude/bazel-w2-session): compiled once, niced, timeout 900 (4 s, warm); run with `wasmtime … --dir .`: **9 passed, 0 failed**. With the stock pair, a set keyseq now selects its keys, as expected after the relink.
 Next: merge main into claude/bazel-w2-session, regenerate bazel/gen if gen-fresh says so, run select_keys_keyseq_test and repl_build_test, then READY.
+
+## ds-lanes — 04:33 ET
+W2-C: claude/bazel-w2-session merged with release tip bab256865e (no conflicts). gen-fresh then FAILED on stale gen.manifest and keys.edn, so I regenerated at the producer (build-starlark, 55 files) → **6d45d7f1945a288335a28ccb0857c016ad4e0635** (ls-remote). Main fetched again right before this READY: still bab256865e, and it is an ancestor.
+Checks on 6d45d7f194:
+- check-build-gen-fresh: PASS x2 (13 s, 13 s).
+- Records: 18850 · stale 0 · doubled 0 (63 s).
+- No C touched.
+- Mode diff: one new 100644 doc; the test moved test-xfail/collections → test/vs as a rename.
+- `bin/vs -e "(+ 1 2 3)"`: 6, 1183 ms then 142 ms.
+- Named tests, each compiled once, niced, timeout 900: select_keys_keyseq_test **9/0** (also 9/0 on stock main bab256865e), repl_build_test **24/0** (with repl_build's edit-of back to `(select-keys ds seeds)`).
+
+READY claude/bazel-w2-session 6d45d7f1945a288335a28ccb0857c016ad4e0635 — W2-C after-landing: select_keys_keyseq_test out of test-xfail into test/vs; repl_build edit-of uses select-keys over the set again; bazel/gen regenerated — named tests select_keys_keyseq_test 9/0 (stock main 9/0), repl_build_test 24/0, gen-fresh PASS x2, records 18850/0/0 — bin/vs -e 6, 1183 ms / 142 ms
+
+Landing request: Coordinator, please collate claude/bazel-w2-session 6d45d7f194 onto Release 3. The release tip fast-forwards to it.
+Open: app-jvm (`vs dist jvm`) is still red on main. That belongs to the perf-endive-jit/cohost seat; the repro has been sent.
