@@ -1893,3 +1893,12 @@ STATUS — jolt-clj-body — 2026-12-01 03:02 ET
 - Resumed after the 2:59 AM interruption. Dirty proof on ed597bf64c1 (receipt dirty-c2, load 13.5): clean 42 -> uncommitted edit 43 seen (1.6 s, then 44 ms), entry marked `<sha> dirty` -> revert 42 seen (1.7 s, then 57 ms), re-certified for HEAD; a hit at 11 ms.
 - Native 03-correctness parity on ed597bf64c1 running (one job: the front, ~1.5 GB RAM, <50 MB disk): 6/7 forms identical off/miss/hit so far (load 13.7-17.2). /workspace 22G free, mine 2.2G.
 - Next: last form, receipts to docs/release/vs-e-cache/vsc-commit/, READY.
+
+STATUS — jolt-clj-body — 2026-12-01 03:05 ET
+- MERGED TO MAIN on John's order (3:01 AM ET: "Get that rebased on main and merged into main"): main fast-forwarded 924bc16284 -> 1d47c441c3f (plain push, no force; ls-remote verified). Same sha as bazel-grok/jolt-clj-body-vsc-commit-r4. No claude/*, release/* or tag touched.
+- r4 = vsc-commit-r3 (ed597bf64c1) rebased on main 924bc16284 as one commit d327b81c4e (the replay of 58d8788db70 conflicted with main's Windows warm launch). Conflict resolved by keeping main's Windows code as is: 501fe51222's _WIN32 static int stat_sig (front manifest .stat) and e6d98e07ed's in-process mesh block kept; this change's run-cache signature renamed run_stat_sig (the two collided on mingw); the in-process call stays in the entry's exec. Then receipts 9117a8f804a and 1d47c441c3f (docs/release/vs-e-cache/vsc-commit/).
+- On r4: commit-key 9/9 · front-key 5/5 · engine-stale PASS (load 9.1) · cc -fsyntax-only -Wall clean Linux + x86_64-w64-mingw32. Dirty proof: 42 -> uncommitted 43 seen -> `<sha> dirty` -> revert 42 seen, re-certified; hits 9-49 ms (load 7.2-7.4). 03-correctness 7/7, 0 differences off/miss/hit; hits 39-50 ms (load 6.9-7.6).
+- Earlier on r3 (ed597bf64c1): parity 7/7, 0 differences (load 11.7-17.2); launcher gate on 041a838b801 run2 95 ms, warm 28-36 ms (load 17.8); N->N+1 on the real front passed, and the old front built the new.
+- READY superseded: vsc-commit-r3/r4 is on main now.
+- NOTE FOR JOHN (kept, not changed): under a clean stamp, an uncommitted edit to a FRONT source is not seen until the next commit. Freshness is the commit.
+- Freshness stays build-level; longest-preopen still declined.
