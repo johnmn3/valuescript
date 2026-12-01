@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2mnump
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fcc43fd31c5d49bab7a199fe9a9b9b8828424eee8e15c122ea97e3d932af567e 110
-module kbody k1.body sha256:613cc28ba21d72cbfd2de4efd38d24f6bdb5db67e3105bf5ca520870d8ea213d 16 mode=k1
+module kbody k1.body sha256:b72677405fd7dd2ea19b86b0142b5f5c82103d545cf6fe3c68d5c99bfd65e9d1 16 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-mnum?"
 layout kernel
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
