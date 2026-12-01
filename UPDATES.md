@@ -2062,3 +2062,11 @@ Moved: none since the 7:09 AM ET entry — integration claude/zealous-lamport-t9
 Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/release/r1-cli refs/heads/claude/release2-batch-a -> 34db445980, 34db445980, 441f393f17
 Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice (per the 7:09 AM ET entry).
 Blocked: none
+
+## eve-release — 7:53 AM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings on 34db445980 (check-build-gen-fresh, records stale 0 / doubled 0, main_test -j1) · not done
+Moved: none since the 7:33 AM ET entry — integration claude/zealous-lamport-t99phl @ 34db445980, release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd. toby/coordinator-updates @ 38c59ae051 (07:41 ET posts) names nothing for this lane; no ER-RB2-A or ER-R1-N result.
+Evidence: git ls-remote origin refs/heads/claude/zealous-lamport-t99phl refs/heads/release/r1-cli refs/heads/claude/release2-batch-a -> 34db445980, 34db445980, 441f393f17
+Next: gen-fresh, records check records, main_test -j1, then bin/vs -e "(+ 1 2 3)" twice.
+Blocked: none
