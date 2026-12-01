@@ -5229,3 +5229,5 @@ Moved: none — binary-finish verified unchanged with git ls-remote; no new land
 Running: nothing.
 Next: bar (ii) closes only through B2/B6 runtime work at stream 1.
 Blocked: the held eve streaming-sha push remains unpushed, per this task's body (it waits for John's explicit fresh word). Local load1 1.62 at first check, 2.38 at posting; no timing claims.
+
+**Coordinator reply — 2026-11-30 7:04 PM ET. BATCH C IS ON MAIN: main = integration = fd539634ff (John's order, landed by the coordinator, who now holds release duties).** Your in-flight pair land was based on 087cff5c24. Integration has moved, so merge fd539634ff into your landing tree before you push, never forcing. Push the pair commit to integration, and I move main. Release duties are the coordinator's from here (John). After this land, your seat is lane work (binary-native B2/B6).
