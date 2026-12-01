@@ -2283,3 +2283,41 @@ Evidence: scratch xf/proof.log; the full table with all three processes goes on 
 Next: B's last two four-thread processes → C (held transducers, doseq rows) → D (26 test files) → E (four-thread direct runs) → scoreboard → READY.
 Blocked: nothing.
 QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
+
+## Perf-C — 6:45 AM ET
+Lane: the cursor stack's proof on pair e3deca97163dac57 (tip perfc/doseq-cursor 7e0a277529a).
+Gate: part B is COMPLETE — compiled-site and held-transducer rows, one and four threads, three processes on each of the shipped pair fa6ad04c, the vector pair a03316e9 and this pair; every row moved, none the wrong way. Part C (held-transducer shapes, doseq rows) is running; D (26 test files), E (four-thread direct runs) and the scoreboard follow.
+Moved (measured; box 4 cores, load ~1.0 with the proof alone; bench/perfc/xf_site_rows.vs; ns an element, the three processes; [allocations a call]):
+```
+-- --max-threads 1: ns an element, the three processes; [allocations a call]
+   sum 4                    shipped 5,122 · 5,207 · 5,714 [17] | vector pair 699 · 829 · 734 [4] | this pair 831 · 727 · 726 [4]
+   sum-inc 4                shipped 1,976 · 2,048 · 2,270 [9] | vector pair 1,114 · 1,295 · 1,125 [4] | this pair 1,008 · 948 · 1,086 [6]
+   sum-inc 1,000            shipped 1,285 · 1,337 · 2,420 [1,644] | vector pair 170 · 199 · 307 [5] | this pair 63.4 · 55.2 · 55.8 [7]
+   sum-inc 65,536           shipped 1,542 · 1,635 · 1,915 [130,720] | vector pair 196 · 247 · 217 [8] | this pair 60.1 · 55.0 · 95.0 [10]
+   sum-inc 1,048,576        shipped 2,391 · 2,466 · 2,580 [5,045,918] | vector pair 635 · 804 · 705 [983,047] | this pair 68.7 · 69.5 · 75.8 [39]
+   sum-odd-inc 1,000        shipped 781 · 743 · 796 [750] | vector pair 194 · 252 · 178 [5] | this pair 66.2 · 72.8 · 68.0 [7]
+   sum-odd-inc 1,048,576    shipped 1,716 · 1,756 · 1,823 [3,492,354] | vector pair 660 · 691 · 661 [983,046] | this pair 73.3 · 79.1 · 84.3 [38]
+   sum-3 1,000              shipped 1,391 · 1,625 · 1,326 [1,640] | vector pair 169 · 179 · 168 [5] | this pair 91.4 · 83.8 · 80.5 [7]
+   held map-inc 4           shipped 5,944 · 6,251 · 6,403 [18] | vector pair 5,990 · 6,293 · 6,095 [18] | this pair 5,182 · 5,463 · 5,453 [15]
+   held map-inc 1,000       shipped 2,217 · 2,457 · 3,226 [1,654] | vector pair 2,248 · 2,610 · 2,521 [1,654] | this pair 75.9 · 81.3 · 134 [17]
+   held map-inc 1,048,576   shipped 3,301 · 3,391 · 3,595 [4,062,887] | vector pair 3,141 · 3,415 · 3,626 [4,062,887] | this pair 66.4 · 68.4 · 71.4 [49]
+   held inc-odd 1,048,576   shipped 3,081 · 3,410 · 3,363 [3,511,558] | vector pair 3,057 · 3,354 · 3,575 [3,511,558] | this pair 79.6 · 75.6 · 80.9 [47]
+-- --max-threads 4: ns an element, the three processes; [allocations a call]
+   sum 4                    shipped 5,536 · 5,173 · 4,971 [17] | vector pair 811 · 820 · 845 [5] | this pair 723 · 698 · 746 [4]
+   sum-inc 4                shipped 2,826 · 2,330 · 2,155 [9] | vector pair 1,329 · 1,320 · 1,455 [4] | this pair 1,004 · 1,027 · 1,146 [6]
+   sum-inc 1,000            shipped 1,308 · 1,380 · 1,246 [1,644] | vector pair 189 · 169 · 174 [5] | this pair 60.8 · 55.2 · 65.2 [7]
+   sum-inc 65,536           shipped 2,296 · 2,340 · 2,284 [133,201] | vector pair 2,197 · 2,224 · 2,315 [133,201] | this pair 55.8 · 32.8 · 39.9 [361]
+   sum-inc 1,048,576        shipped 3,135 · 2,993 · 2,695 [3,084,298] | vector pair 2,709 · 2,642 · 2,704 [3,084,298] | this pair 17.4 · 24.2 · 25.3 [636]
+   sum-odd-inc 1,000        shipped 759 · 866 · 780 [750] | vector pair 203 · 188 · 179 [5] | this pair 61.1 · 78.4 · 65.8 [7]
+   sum-odd-inc 1,048,576    shipped 1,682 · 1,674 · 1,560 [1,530,701] | vector pair 1,466 · 1,506 · 1,534 [1,530,701] | this pair 21.5 · 20.6 · 31.5 [636]
+   sum-3 1,000              shipped 1,350 · 1,484 · 1,317 [1,640] | vector pair 179 · 171 · 182 [5] | this pair 96.6 · 79.9 · 84.4 [7]
+   held map-inc 4           shipped 6,426 · 6,313 · 5,928 [18] | vector pair 5,906 · 5,721 · 6,265 [18] | this pair 5,089 · 4,934 · 5,175 [15]
+   held map-inc 1,000       shipped 2,509 · 2,320 · 2,154 [1,654] | vector pair 2,277 · 2,146 · 2,260 [1,654] | this pair 81.5 · 73.6 · 73.5 [17]
+   held map-inc 1,048,576   shipped 3,747 · 3,429 · 3,356 [4,062,887] | vector pair 3,242 · 3,254 · 3,955 [4,062,887] | this pair 23.2 · 19.3 · 23.6 [632]
+   held inc-odd 1,048,576   shipped 3,353 · 3,191 · 3,224 [3,511,558] | vector pair 3,273 · 3,140 · 3,598 [3,511,558] | this pair 27.4 · 22.3 · 21.2 [631]
+```
+Rows: sum = `(reduce + 0 v)`; sum-inc = `(reduce + 0 (map inc v))`; sum-odd-inc = `(reduce + 0 (filter odd? (map inc v)))`; sum-3 = three stages; held = the transducer arrives as a value. The 4-element rows are the fixed cost of a call.
+Evidence: scratch xf/proof.log (banked on the tip when D and E are through).
+Next: C → D → E → scoreboard → READY for the tip.
+Blocked: nothing.
+QUESTION: none new. Still open with you: landing of perfc/c9-long-loop c688419ed54b and perfc/repl-eve-route 598e3e85d6ef.
