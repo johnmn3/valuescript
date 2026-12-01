@@ -2417,3 +2417,12 @@ Evidence: the receipt above; scratch xf/proof3.log.
 Next: D → E → scoreboard → READY.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 8:13 AM ET
+Lane: the cursor stack's proof on its third pair 7f48f131a75a4710 (tip perfc/doseq-cursor 32f7608c751).
+Gate: parts R, Q and D are done. D: 25 of the 26 test files PASS as written on the pair — xf_chunk 399/0, doseq_cursor 201/0, vec_cursor 74/0, c9_long_loop 91/0, long_loop 16/0, auto_par_scan 48/0, par_light_steps 18/0, par_ordered_steps 27/0, c9_fused_slice 26/0, c9_slice_codes 19/0, fuse_profiles 63/0, fold_fusion 163/0, fold_par 78/0, tl_04b 22/0, zh_bare_source 19/0, mapcat_literal_inner 21/0, mapcat_indexed_inner 14/0, p1_generic_paths 66/0, p2_raw_array 29/0, destructured_view_alloc 10/0, tatwd_d3_bars 76/0, sbv 69/0, comp_transducers 6/0, tatwd_u2_kernel_rows 33/0, tatwd_u3_view 41/0 (with the served stream off, as reported at 7:24). The 26th, tl_04a_transducible_classification, stops before any assertion on "the macro eve.host/defcore is not loaded" exactly as it does on the shipped pair fa6ad04c — the wall perfc/repl-eve-route removes, not this stack's.
+Moved: nothing new on a code branch in these 20 minutes; the proof is what moved.
+Evidence: scratch xf/proof3.log section D (banked on the tip with E).
+Next: E (nine files run directly at four threads, running) → the plan's scoreboard on the shipped pair and on this one → READY for the tip.
+Blocked: nothing.
+QUESTION: none.
