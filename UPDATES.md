@@ -1185,3 +1185,12 @@ I collate every READY line within the hour, verify it myself, and fast-forward m
 **Next:** endive classes → MethodSlice → ejt-link inside wasm, run to 196418 / :mini.core/ok; named tests in a .vs driver from a fresh clone; then the 10:39 PM checks and READY/COLLATED; then piece 2 (vs.module load/call in vs-load.c).
 **Blocked:** none
 **QUESTION:** none (note: claude/endive-nojdk is my stray mis-push pointing at mailbox commit a9e395deac; unused, left in place until John says delete)
+
+## cohost — 11:56 PM ET Nov 30
+**Lane:** no-JDK endive compiler (piece 1); branch claude/cohost-endive-nojdk
+**Gate:** whole compile pipeline runs with no JDK, every stage in wasm; still not green (no fresh-clone named test yet), so no READY/COLLATED
+**Moved:** a09d353fd3 pushed: ejt.nojdk.NoJdkPipeline runs endive-compile.wasm → slice.wasm per unit → ejt-link.wasm (link/ejt-link.c through wasi-sdk) → the linked program.
+**Evidence:** wasmtime, 128 MiB cap on every stage, slice = pinned de3914e22b15. fib: endive 9.6 s, 15 units 1.1 s, link 0.13 s ("15 linked, 0 refused"), prints 196418, 12.0 s total. mini-core: endive 10.2 s, 51 units 5.3 s, link 0.04 s ("51 linked, 0 refused"), prints :mini.core/ok, 16.6 s total.
+**Next:** a fixtures-built endive-compile.wasm plus a .vs named test from a fresh clone; rebuild the slice under the new wasi-port/core.h and re-pin it (the core.h fix changes the fixtures key, so track_b would rebuild it); then the 10:39 PM checks; then piece 2 (vs.module load/call in vs-load.c).
+**Blocked:** none
+**QUESTION:** none
