@@ -1,0 +1,63 @@
+From 840153be672887d1ae898be234683b7985aa2168 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:18:42 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?the=20view's=20handler=20at=20the=20IO=20ed?=
+ =?UTF-8?q?ge:=20the=20packer=20writes=20a=20view=20as=20its=20type's=20fl?=
+ =?UTF-8?q?at=20form=20(work=20in=20progress=20=E2=80=94=20tests=20re-runn?=
+ =?UTF-8?q?ing)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Claude-Session: https://claude.ai/code/session_01SZEb4E1m9dp55yC6khFJds
+---
+ src/eve/flat/sister.cljc | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/src/eve/flat/sister.cljc b/src/eve/flat/sister.cljc
+index 32ca415..b098e8e 100644
+--- a/src/eve/flat/sister.cljc
++++ b/src/eve/flat/sister.cljc
+@@ -582,13 +582,28 @@
+              desc (descriptor tkey)]
+          (typed-rep-of tkey (:fingerprint desc) (field-values desc v)))))
+ 
++(defn view->typed-rep
++     "A view (eve.flat.source/IView) as the chunk writer's typed rep:
++      the IO edge's handler for the in-flight kind (John, 2026-12-01 —
++      the flat kind answers at the boundary). The view's fields, read
++      through its source, are written as the type's flat form; a
++      nested view is claimed the same way where the writer meets it.
++      Nil otherwise."
++     [v]
++     (when (satisfies? source/IView v)
++       (let [tkey (source/-view-type-key v)
++             desc (descriptor tkey)]
++         (typed-rep-of tkey (:fingerprint desc)
++                       (source/-field-map (source/-view-source v))))))
++
+ #?(:clje nil :default
+ (defonce ^:private converter-registered
+      (delay (when-let [register! (chunk-var 'register-rep-converter!)]
+               (register! instance->typed-rep)
+               (when-let [register-nominal! (chunk-var 'register-nominal-rep-converter!)]
+                 (register-nominal! record->typed-rep)
+-                (register-nominal! own-type->typed-rep))
++                (register-nominal! own-type->typed-rep)
++                (register-nominal! view->typed-rep))
+               true))))
+ ;; clojerl: a top-level def's value compiles in as a literal, so there is no
+ ;; delay to hold; the same registration runs once behind a flag instead
+@@ -600,7 +615,8 @@
+                (register! instance->typed-rep)
+                (when-let [register-nominal! (chunk-var 'register-nominal-rep-converter!)]
+                  (register-nominal! record->typed-rep)
+-                 (register-nominal! own-type->typed-rep))))
++                 (register-nominal! own-type->typed-rep)
++                (register-nominal! view->typed-rep))))
+            true))
+ 
+ (defn construct-flat
+-- 
+2.43.0
+
