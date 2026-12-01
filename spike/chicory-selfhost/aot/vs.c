@@ -1273,7 +1273,11 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   fflush(stderr);
   pid_t pid = fork();
   if (pid < 0) { rmdir(lock); return; }
-  if (pid > 0) return;
+  if (pid > 0) {   /* the -e answered; the build goes on detached (John 9:02 AM ET: said once, on stderr) */
+    fprintf(stderr, "vs: -e: building this commit's fast evaluator in the background (log: %s/log); new expressions get "
+                    "fast once it finishes\n", dir);
+    return;
+  }
   setsid();
   if (fork() != 0) _exit(0);   /* the builder is nobody's child: the -e that started it returns at once */
   { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
