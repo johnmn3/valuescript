@@ -847,11 +847,18 @@ static void ir_object(const char *wasm, char *out, size_t outn) {
  * wasm, the module fetched by digest on its first run); else the host's cc. The host's cc also: VS_HOST_CC=1 (the
  * opt-out), and under the launcher itself (VS_CC_WASM_ACTIVE: this vs-aot is the launcher's host, building the
  * driver's own native object — the launcher again there was the 2026-12-01 00:37 ET fork bomb). */
-static char CC_WASM_LAUNCHER[4300];
+static char CC_WASM_LAUNCHER[4300], CC_WASM_BOOT[4300];
+/* under the launcher (VS_CC_WASM_ACTIVE) the compiler is cc-wasm-boot beside this executable when it is there —
+ * clang.wasm + lld.wasm run straight on wasmtime, no vs-aot and no launcher, so it cannot recurse — else the host's cc
+ * (a fresh clone has none: John 2026-12-01 9:06 AM ET, "We're not going to have our users run cc") */
 static const char *cc_name(void) {
   const char *cc = getenv("CC"), *o = getenv("VS_HOST_CC");
   if (cc && *cc) return cc;
+#ifndef _WIN32
+  if (getenv("VS_CC_WASM_ACTIVE")) return CC_WASM_BOOT[0] && access(CC_WASM_BOOT, X_OK) == 0 ? CC_WASM_BOOT : VS_DEFAULT_CC;
+#else
   if (getenv("VS_CC_WASM_ACTIVE")) return VS_DEFAULT_CC;
+#endif
   if (o && *o && strcmp(o, "0")) return VS_DEFAULT_CC;
 #ifndef _WIN32
   if (CC_WASM_LAUNCHER[0] && access(CC_WASM_LAUNCHER, X_OK) == 0) return CC_WASM_LAUNCHER;
@@ -896,7 +903,24 @@ static int jobs_default(void) {
   long n = v && *v ? strtol(v, 0, 10) : 0;
   if (n > 0) return (int) n;
   n = sysconf(_SC_NPROCESSORS_ONLN);
-  return n > 0 ? (int) n : 1;
+  if (n < 1) n = 1;
+  /* clang.wasm on wasmtime takes ~0.5 GB a compile (MEASURED 2026-12-01: 8 at once with a busy box drew the OOM killer
+   * at 06:11 and 06:14 ET): with the wasm compiler, at most 4 at once and one per GB available (Linux) */
+  {
+    const char *c = cc_name(), *b = strrchr(c, '/');
+    b = b ? b + 1 : c;
+    if (!strcmp(b, "cc-wasm") || !strcmp(b, "cc-wasm-boot")) {
+      if (n > 4) n = 4;
+#ifdef _SC_AVPHYS_PAGES
+      long pg = sysconf(_SC_AVPHYS_PAGES), ps = sysconf(_SC_PAGESIZE);
+      FILE *mi = fopen("/proc/meminfo", "r");
+      long avail = pg > 0 && ps > 0 ? (long) ((double) pg * ps / (1 << 30)) : 0;
+      if (mi) { char l[256]; long kb; while (fgets(l, sizeof l, mi)) if (sscanf(l, "MemAvailable: %ld kB", &kb) == 1) { avail = kb >> 20; break; } fclose(mi); }
+      if (avail >= 1 && n > avail) n = avail;
+#endif
+    }
+  }
+  return (int) n;
 }
 static char **list_c(const char *dir, int *count) {
   char **v = 0;
@@ -1228,6 +1252,7 @@ int main(int argc, char **argv) {
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
   snprintf(CC_WASM_LAUNCHER, sizeof CC_WASM_LAUNCHER, "%s/cc-wasm", selfdir);
+  snprintf(CC_WASM_BOOT, sizeof CC_WASM_BOOT, "%s/cc-wasm-boot", selfdir);
   { char *sl; snprintf(SELF_AOT, sizeof SELF_AOT, "%s", selfdir); if ((sl = strrchr(SELF_AOT, '/')) != 0) *sl = 0; else SELF_AOT[0] = 0; }
   /* THE INSTALLED APP (Release R5, docs/release/INSTALLERS.md). Provenance: John, 2026-11-30 12:48 PM ET — "That small
    * native launcher already exists. It's the 'universal C launcher' that has been built for this purpose." This

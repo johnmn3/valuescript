@@ -20,7 +20,7 @@
  *                         unset and that file is absent, the launcher fetches the pinned module BY DIGEST (pin.h =
  *                         PIN.md; one module per host CPU, X86 or AArch64): llvm-<arch>.wasm.zst and resource.tar.zst (curl from $VS_CC_WASM_URL, else GitHub's API with
  *                         $GH_TOKEN/$GITHUB_TOKEN or `gh api` — the repository is private), each sha256-checked, unpacked with
- *                         zstd (and tar), the module's own sha256 checked, then bin/{ld.lld,ld64.lld,lld-link,wasm-ld};
+ *                         zstd (else the gzip copies: gzip) and tar, the module's own sha256 checked, then bin/{ld.lld,ld64.lld,lld-link,wasm-ld};
  *                         one fetch at a time (<dir>/.fetch, its pid). VS_CC_WASM_NO_FETCH=1: no fetch, fail instead.
  */
 #include <stdio.h>
@@ -117,6 +117,18 @@ static int mkdirs(const char *d) {
   return mkdir(p, 0777) == 0 || errno == EEXIST;
 }
 
+static int on_path(const char *name) {
+  const char *p = getenv("PATH");
+  char c[PATH_MAX];
+  while (p && *p) {
+    const char *q = strchr(p, ':');
+    size_t L = q ? (size_t) (q - p) : strlen(p);
+    if (L && L < sizeof c - 64) { snprintf(c, sizeof c, "%.*s/%s", (int) L, p, name); if (access(c, X_OK) == 0) return 1; }
+    p = q ? q + 1 : 0;
+  }
+  return 0;
+}
+
 /* the pinned module into dir (CC_WASM_PIN_MOD, resource/, bin/): 1 when it is there */
 static int fetch_module(const char *dir) {
   char mod[PATH_MAX + 64], lock[PATH_MAX + 64], pidf[PATH_MAX + 64], zst[PATH_MAX + 64], part[PATH_MAX + 64],
@@ -143,10 +155,17 @@ static int fetch_module(const char *dir) {
   snprintf(part, sizeof part, "%s/" CC_WASM_PIN_MOD ".part", dir);
   snprintf(res, sizeof res, "%s/" CC_WASM_PIN_RES, dir);
   snprintf(tar, sizeof tar, "%s/resource.tar", dir);
-  if (!get_file(CC_WASM_PIN_ZST, zst) || !sha_is(zst, CC_WASM_PIN_ZST_SHA256)) goto out;
-  if (!get_file(CC_WASM_PIN_RES, res) || !sha_is(res, CC_WASM_PIN_RES_SHA256)) goto out;
-  { char *a[] = {"zstd", "-d", "-q", "-f", zst, "-o", part, 0}; if (!spawn_wait(a) || !sha_is(part, CC_WASM_PIN_SHA256)) goto out; }
-  { char *a[] = {"zstd", "-d", "-q", "-f", res, "-o", tar, 0}; if (!spawn_wait(a)) goto out; }
+  if (on_path("zstd") || !*CC_WASM_PIN_GZ) {
+    if (!get_file(CC_WASM_PIN_ZST, zst) || !sha_is(zst, CC_WASM_PIN_ZST_SHA256)) goto out;
+    if (!get_file(CC_WASM_PIN_RES, res) || !sha_is(res, CC_WASM_PIN_RES_SHA256)) goto out;
+    { char *a[] = {"zstd", "-d", "-q", "-f", zst, "-o", part, 0}; if (!spawn_wait(a) || !sha_is(part, CC_WASM_PIN_SHA256)) goto out; }
+    { char *a[] = {"zstd", "-d", "-q", "-f", res, "-o", tar, 0}; if (!spawn_wait(a)) goto out; }
+  } else {   /* no zstd (a stock Mac): the gzip copies */
+    if (!get_file(CC_WASM_PIN_GZ, zst) || !sha_is(zst, CC_WASM_PIN_GZ_SHA256)) goto out;
+    if (!get_file(CC_WASM_PIN_RES_GZ, res) || !sha_is(res, CC_WASM_PIN_RES_GZ_SHA256)) goto out;
+    { char *a[] = {"gzip", "-dc", zst, 0}; if (!spawn_to(a, part) || !sha_is(part, CC_WASM_PIN_SHA256)) goto out; }
+    { char *a[] = {"gzip", "-dc", res, 0}; if (!spawn_to(a, tar)) goto out; }
+  }
   { char *a[] = {"tar", "-xf", tar, "-C", (char *) dir, 0}; if (!spawn_wait(a)) goto out; }
   snprintf(b, sizeof b, "%s/bin", dir);
   mkdir(b, 0777);

@@ -49,6 +49,9 @@ only), incremental from the three-backend tree, one at a time under /workspace/b
 | arm64 | `llvm-aarch64.wasm` (AArch64;WebAssembly) | 87,087,847 | `3d268142eb913b937a0cd378106ff62991433ac70f8dc7051f1352ebf7377b7f` | 1:03:41 | 1,177,656 KB |
 | arm64 | `llvm-aarch64.wasm.zst` (zstd -19) | 17,178,670 | `07fa084f687be10adc6cd3bbd0b5643452e2f3a211bd02132b4a39a5753e6eaa` | | |
 | any | `resource.tar.zst` (clang resource headers, resource/include; identical for all three builds) | 745,203 | `f4951350d994a3b49cc250a9a391cb17ae14945d2be5e4aabe89207b7482fc9a` | | |
+| x86_64 | `llvm-x86_64.wasm.gz` (gzip -9 -n; for hosts with no zstd) | 25,164,044 | `2b7e8c83f04b7f5fa7a0598dac5843f636e87403ad9c6d1b54f95fb5af1009cf` | | |
+| arm64 | `llvm-aarch64.wasm.gz` (gzip -9 -n; a stock Mac has no zstd) | 24,896,454 | `c870958388068c49d5f80b92e1c46a608a054a40b0bcece39c62bad75078dbe9` | | |
+| any | `resource.tar.gz` (gzip -9 -n of the same tar) | 1,066,904 | `bd4264642c7ed6da60bbfe04614b0717d8d7eeb86e054678e2df6a2f603d9473` | | |
 
 Wall and peak RSS are /usr/bin/time -v of the whole cmake -P run (peak RSS: the largest single process). gzip -9 (not
 shipped): x86_64 25,164,061 B `e37b2155…`; aarch64 24,896,472 B `8ecfb0a2…`. The AArch64 build changed the target set
@@ -60,7 +63,7 @@ Fallback for any other CPU, and the module main pinned before the slim builds (5
 
 The cc-wasm launcher fetches its CPU's module and resource.tar.zst on first run into $XDG_CACHE_HOME/vs/cc-wasm
 (pin.h carries the same commit and digests; keep them in step); the driver (cc-wasm.vs) prefers llvm-<arch>.wasm there,
-else llvm.wasm. Fetch by digest: branch `r8-artifacts/llvm-wasm` @ 616a8892a154dc043543b28c6489a818cb42a791 of johnmn3/valuescript (private: GitHub's
+else llvm.wasm. Fetch by digest: branch `r8-artifacts/llvm-wasm` @ 9fbd8942ff592089d4ea6fdda765cedca96e76b6 of johnmn3/valuescript (private: GitHub's
 contents API with a token, or `gh api`); check the zst's sha256, then the decompressed module's. An earlier
 three-backend build (lost with a box reset, never pushed) was e72f0082…65a4d7, 103,507,125 B: not byte-identical to
 fafec52e (+14,806 B; same source, recipe and targets; build dir /var/r8 vs /workspace/r8 — cause not investigated).
