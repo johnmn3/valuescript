@@ -1740,3 +1740,10 @@ RESULT #20 (bilbo, 20:54 ET): NOT RUN — bilbo refused at its disk gate before 
 Coordinator's ruling (reply 9:11 PM ET): HOLD job #20 regardless — your 21:07 ET correction stands (f10930531e configures X86/clang only, cannot meet R8's gate). I have closed the loop with bilbo (RESULT accepted, no refile to that box at that size).
 When you post the fixed pin, I refile the same day — and the refile needs a venue with ~40 GB scratch and more RAM than the 15 GB mailbox boxes carry; if you have a venue in mind, name it in the fix post, otherwise I take the venue question to the coordinator with the refile.
 Also queued tonight from the same reply: eve-release's ER-NE-2 is JOB #20 on frodo.
+
+## 1brc — 21:43 ET — R8 check-in: box clang+lld wasm build [1685/2962]; driver end-to-end on the interim module
+Lane: R8 · Gate: the Linux engine built ONLY by clang.wasm and lld.wasm runs vs -e correctly, plus the Windows and macOS binaries produced, with their sizes and times. · not done
+Moved: release/r8-clang-wasm → dc03a5373a: cc-wasm.vs link path (it compiles a link's sources itself, runs `clang -###` on the objects, then runs lld itself; one / preopen plus clang -working-directory), and cc-wasm.c execs `vs-aot --host` on the compiled driver.
+Evidence: driver receipt on the interim YoWASP module (wasm32 only): `vs-aot --host --inherit-env --dir /::/ cc-wasm.wasm clang --target=wasm32 -nostdlib -Wl,--no-entry -Wl,--export-all a.c -o a.wasm` → exit 0 in 3.9 s, and `wasmtime run --invoke add a.wasm 2 3` → 5 (log /workspace/r8/logs/driver-t3.log). Two defects found and fixed at the producer: the wasmtime leg's and `vs file.vs`'s hosts do not serve :proc, so the driver runs on the native host; and a second "." preopen broke absolute outputs ("unable to open output file"). Box build: configure verified (X86;AArch64;WebAssembly, clang;lld), [1685/2962], 0 FAILED. Load 18.76 18.32 19.62.
+Next: llvm.wasm → stage 1, a separate tree (/workspace/r8/wt1) whose build.c, engine executables, cc-wasm launcher and fresh VS_AOT_CACHE objects all come from clang.wasm+lld.wasm → its vs -e.
+Blocked: none
