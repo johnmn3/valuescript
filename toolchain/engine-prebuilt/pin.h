@@ -8,14 +8,23 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-#define ENGINE_PREBUILT_PIN_COMMIT "4cab56a9dd148f87f6e1c8cc53ada729379460d3"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/4cab56a9dd148f87f6e1c8cc53ada729379460d3"
+/* The full first-run pack of 79a2cceeca's sources, built by engine-prebuilt run 46799489589 on macos-15: the engine,
+ * the front seed, the kernel, the core variants, eval-any and the -e snapshot's objects, and the REPL, REPL host,
+ * editor, src and tool programs. Its gate on a fresh tree, compiles forbidden: snap-verify PASS (snapshot published
+ * after 26 s, -e 16-21 ms, 16.7 MB); 25 paths pass, 6 fail (-e with an option, compile and compile --aot of a user's
+ * file, detranspile without wabt, dist, build --plan: nproc), none of them a first-run path. IT NEEDS macOS 15 OR LATER
+ * (LC_BUILD_VERSION minos 15.0.0): the macOS-11 pack is engine-prebuilt run 46803357166's and replaces this pin.
+ * The .gz is two parts (GitHub's 100 MiB limit); the .zst is one. */
+#define ENGINE_PREBUILT_PIN_COMMIT "6712e670a8a71f07773033861bcaedb0d2492ac4"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/6712e670a8a71f07773033861bcaedb0d2492ac4"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "c284dcc79c6701208923398f5bc3aa64bce21ca3a486e6b57bd8e993159dd31e"
+#define ENGINE_PREBUILT_ZST_SHA256 "397a87765a563401aae185cb90eae6acca27806185ca7670d8e94e0e83bd5888"
+#define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "9814dbdfca877fe57d926718770f76c59f0629479012aa20431f7043f7cddebd"
-#define ENGINE_PREBUILT_SHA256 "b6731ab218a27f0b626a6c4e6a71f6b87cf8bc31e24c9306a0b2785caadc5bf8" /* raw tar 161,797,632 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 "fdc72de73d223d68e8e172325ab88c6a887417bbc28f7148333926405e74c18f"
+#define ENGINE_PREBUILT_GZ_PARTS "2"
+#define ENGINE_PREBUILT_SHA256 "1f41acaa30204d90c941611d61c94238a7de89d82b5ef7b0a2c4fcd34b01d69d" /* raw tar 477,989,376 B; fetched as .zst/.gz */
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
