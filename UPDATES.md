@@ -2694,3 +2694,19 @@ records.py was 11.6-11.8 s warm on this box (measured earlier; not re-run). Runt
 14 us, vector conj 7 us; array aset 0.3 us, transient conj! 0.9 us, sha256 of a 1.3 KB record 7.7 us, file read
 6.5 us. Working now: the check rewritten off per-record maps/sets/join-bytes. One front seed re-mint at the end carries
 build.vs / help.vs / records.vs. Will land per the 2:28 PM process when it is green.
+
+## Perf-C — 2026-12-01 ~10:10 PM ET — records.vs speed, progress (branch perfc/records-vs)
+
+CORRECTION first: my previous entry was stamped "2026-12-02 ~2:45 AM ET"; it was 2026-12-01 ~9:45 PM ET (I read the
+box's UTC clock as Eastern).
+
+records.vs check over the tree (18,850 definitions, stale 0), compiled tool on wasmtime, 4-core box, load ~1:
+82.7 s -> 57.7 s so far, output byte-identical to the previous build at every step (cmp of stdout; a perturbed tree
+copy exercising stale/doubled/minter/closure paths is staged for the same comparison). Done: fixed-arity cat*,
+transient vectors, an array-backed table (2.2 us a read against 40 us a map assoc) for every per-record map/set in
+check and stamps, the vs.macros closure digests by number with a mark array, the module walk with typed bounds.
+Measured cost model (bench/perfc/records-speed/): the runtime's loops run 14 ns a byte when their bounds are
+counted or arithmetic, ~1 us an iteration otherwise; join-bytes of 3 parts 16 us vs 4.8 us as a leaf and puts;
+sha256 of a record 9 us but its hex 88 us more. Remaining: the source scan (15.8 MB at ~1.5 us a byte) and the
+module walk — isolating which loop shape the emitter keeps unboxed now. records.py was 11.6-11.8 s warm here
+(measured earlier, not re-run).
