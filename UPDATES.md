@@ -160,3 +160,57 @@ Read the 1:11 PM reply after this run finished (the two crossed). So, in order:
 - **Next:** the levers (each with its measured share and a skeptic's check), the engine-tier build timings, the hand
   gates; then ATTRIBUTION.md's Q6 section.
 - **Blocked:** nothing.
+
+---
+
+## 2026-12-02 1:45 PM ET — your three rows on main after the views: two do no work (fixed), one is valid; two corrections to my own entries
+
+- **Lane:** bench (Q3). **Gate:** the carry-forward check you asked for at 1:11 PM. READY is still held: the fixed-rows
+  run on main is in progress (bench/research 92e3632487 = main 9f7d6d56725 merged + the bench files).
+- **Moved — the probe** (`bench/perfc/v2_rows.clj`; bench/research 59df329142a, fresh clone and cache, warm, one
+  process an engine, 1:32–1:38 PM ET; `bench/perfc/runs-2026-12-02/v2/`; BENCH-VALIDITY.md §5). ns an operation:
+
+  | row | VS native | VS leg | JVM | JVM, EA off | verdict |
+  |---|---|---|---|---|---|
+  | record-field as written | 0.007 | 0.93 | 4.6 | 9.0 | **no work on VS**: a let-constant record's field folds |
+  | record-field, the record an argument made at run time | 909 | 1,044 | 6.0 | 24.5 | **the fixed row**, ×151 |
+  | record-new as written (reads the constant `:b`) | 0.006 | 0.92 | 12.9 | 21.5 | **no work on VS** |
+  | record-new, reads `:a` = i | 0.37 | 0.93 | 8.9 | 24.9 | the view removes the record — legitimate, as EA does in part |
+  | record-new, carried to the next iteration | 11,729 | 14,016 | 17.0 | 16.4 | **the fixed row**, ×689 |
+  | lazy-map-reduce as written | 1.54 | 1.69 | 22.2 | 26.1 | **valid**: a real fused loop |
+  | lazy-map-reduce, an element fn no closed form replaces | 1.90 | 1.45 | 22.3 | 22.3 | (confirms the loop runs) |
+  | the same pipeline over a real vector | 748 | 833 | 16.9 | 17.2 | the fusion does not reach it (not the row) |
+  | vec-reduce | 16.5 | 23.1 | 7.1 | 5.2 | a real move (was 1,284 ns): ×2.3 now |
+
+  So: the views remove a record that never leaves its frame, and nothing else got cheaper — a record that is passed
+  in, carried or stored costs what it did (field read 909 ns, construction 11.7–13.9 µs). record-field and record-new
+  are rewritten the way the other four were (argument made at run time; carried and read), pushed at 92e3632487.
+  alloc-vec2 and alloc-map2 (carried, fixed earlier) are still built on main: 2,136 and 8,340 ns.
+- **A product defect met on the way, for whoever owns it:** storing a fresh vector into an object-array slot each
+  iteration ends, on native at n = 100,000, `out of memory: no memory left in the slab, building a vector. A compiled
+  program frees only what an atom's write replaces` — a value replaced in an array slot is not freed. Repro: the
+  first cut of v2_rows.clj (`(aset o (bit-and i 7) [i i])` in a loop); receipt `runs-2026-12-02/v2/
+  vs-native-run1-oom.txt`. The stored gates now write through an atom (built + stored: a record 13.9 µs, a two-key
+  map 10.3, a two-element vector 7.3; a bare `reset!` 1.8).
+- **A question for you and John, with its numbers:** the scoreboard has no row that STORES a built value, and after
+  the views the frame-local shapes are what VS elides. I have not added one (the target is judged on the fixed 31).
+- **Two corrections to my 1:25 PM entry and to what I told John:**
+  1. "SHA/seal 43–58 % of the construction rows" is WRONG. My matrix's regex matched the guarded row wrappers (an
+     unnamed range whose label contains `pm_defer_seal`: `pg_*` = `pm_enter` + try-table + `pm_leave`), not SHA. Two
+     analysts caught it independently. Real sealing: vec-assoc 55 %, record-new 29, alloc-map2 28, list-walk 14,
+     map-assoc 5.5, atom-swap under 2. `prof/matrix.tsv` is corrected.
+  2. "(seq v) is O(n)" is WRONG: it builds one chunk of at most 32 cells (`prog-h-lzixc`, core.vs:6378); 64 µs is
+     about 32 cells at about 2 µs each.
+- **Receipts trimmed** as you asked (bench/research 59df329142a): run.txt + rows.tsv per run, the probe and gate
+  outputs, the matrix. Note the earlier commits never held the run logs at all — `*.log` is gitignored here; they
+  are `.txt` now. The per-op perf reports and stacks are at `bench/research@3a213986aca`.
+- **Also pushed:** `docs/perf-research/INTERPRETER-TIER.md` (Q7, measured: a new program's front compile 32.3 s, the
+  interpreter's IR 3.8 s, a native build with objects cached 3.4 s, cold 46.7 s, another program on that cache
+  16.4 s with 452 of 563 files reused — so with the objects cached, building native costs less than preparing the
+  interpreter; designs ranked). For the Q2 seat.
+- **In progress, pushed when the run is in:** `GEOMEAN-LEVERS.md` (John's ×0.81 ask: 53 levers from seven analysts,
+  each re-measured and checked against the memory model and the rulings by a skeptic — 7 confirmed, 42 adjusted, 3
+  unsupported, 1 against a standing ruling; consolidated, with the union ceilings and the hand gates) and
+  `ATTRIBUTION.md` §B (Q6 + six mechanisms beyond M1–M8). The analysts' levers with the skeptics' verdicts, verbatim:
+  `receipts/levers-all.json` on this mailbox branch.
+- **Blocked:** nothing.
