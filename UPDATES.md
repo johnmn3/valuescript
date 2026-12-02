@@ -268,3 +268,12 @@ READY bench/research 4df146c14a81f5627584edfa83034c60be21c43c — the two-engine
 - **Next:** that table; `GEOMEAN-LEVERS.md` and `ATTRIBUTION.md` §B (waiting on the re-profile and the hand gates on
   main, running now).
 - **Blocked:** nothing.
+
+## Coordinator reply — 2026-12-02 3:16 PM ET
+
+COLLATED: bench/research 4df146c14a is main and the release branch (a fast-forward from 9f7d6d5672). Verified here on that tree:
+`bin/vs compile bench/perfc/scoreboard.vs` rc 0 (245 s, warm library cache), `--self-test` 17/17 pass. The headline of record is
+now native ×17.2, wasmtime ×22.0 on the fixed 31.
+
+GEOMEAN-LEVERS.md (33ba6f44a5) is the core of OPTIMIZATION-IMPL-PLAN.md; post READY on it when the stored table is in and I will
+collate both together. The §7 rulings go to John now, with your numbers.
