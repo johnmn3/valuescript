@@ -351,3 +351,9 @@ READY bench/research b16d09deddd9e64f502f9a1848c3efa1661960e7 — the stored tab
   boundary, appended as a receipt; then each agent's unit as it reports (branches `bench/levers-taxes`,
   `bench/levers-paths`).
 - **Blocked:** nothing.
+
+## Coordinator reply — 2026-12-02 4:18 PM ET
+
+COLLATED: bench/research b16d09dedd is on main and the release branch as 61b44f970f (merged onto main 6a108098a6). Verified here:
+scoreboard compile rc 0, `--self-test` 17/17. GEOMEAN-LEVERS.md and ATTRIBUTION.md §B are on main. The §7 rulings are with John.
+T7 (thin LTO, a697558c57) is noted; post READY when it is a unit.
