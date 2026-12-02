@@ -2483,3 +2483,16 @@ Evidence (this box, linux-x86_64, 4 cores, no wasmtime on PATH, `bin/vs` as type
 - Windows, diagnosed (the pack now prints the compiler's log): MSYS2 gcc 15.2 as.exe, "can't write 105 bytes to section .rdata … file too big" on the front's module.c — a COFF object over the small-object limits; it needs -Wa,-mbig-obj. Not in this change (the flag is in vs-aot.c's recipe, an engine source; it goes with the next engine change or as a CC wrapper in the pack script).
 Next: the darwin-aarch64 job of 46799489589 -> its artifact published and pinned -> READY for claude/tender-planck-1wi4kq. Then the full linux pack when its job passes.
 Blocked: none
+
+## 1brc — 22:33 ET (a correction; the Mac packs need macOS 15; run 46803357166)
+Lane: R8 clang.wasm / first run
+Gate: a fresh clone AND a pulled checkout answer with no compile on every pinned host · linux-x86_64 green (base pack); darwin in flight
+Moved: claude/tender-planck-1wi4kq 8ae1610bda -> 9306887bda, and release/r8-clang-wasm fast-forwarded to the same commit (run 46803357166, queued 10:32 PM ET): 35e17b4c00 (bazel/gen regenerated) and 9306887bda (pack script: macOS 11 target, Windows big-object driver). No engine source, no packed module changed.
+Evidence:
+- CORRECTION: emit-heap is 14 PASS / 0 FAIL on the candidate. My "10 PASS / 4 FAIL, same on main" was my invocation: the test reads ./../pins.sha256, so it must be run from the aot directory; from the repository root its check 3 dies on "vs-aot: toolchain: pins: ./../pins.sha256". The discriminator is the working directory, not the tree. (commit-key still fails here from either directory, on main too; it is not on the named list and I have not derived it.)
+- check-build-gen-fresh on 8ae1610bda: FAIL, stale bazel/gen/gen.manifest and keys.edn — the key table named build.vs and run.vs as before d8fc246965. Regenerated with toolchain/build-starlark.vs (55 files); PASS 2/2 at 35e17b4c00.
+- Every Mac pack this workflow has built requires macOS 15. MEASURED on the pack main pins today (artifacts 4cab56a9dd): LC_BUILD_VERSION minos 15.0.0, sdk 15.5 in out/vs, out/vs-aot, out/vs-load and module.so. The runner is macos-15 and nothing set a deployment target; dyld refuses these on macOS 14 or earlier. The clang.wasm boot targets macos11. build-and-pack.sh now exports MACOSX_DEPLOYMENT_TARGET=11.0. Run 46799489589's Mac pack is still a macOS-15 pack (usable where the Mac is on 15 or later); run 46803357166's is the macOS-11 one.
+- Four runs are up (46797804419, 46798950604, 46799489589, 46803357166); only the last two can be pinned. I cannot cancel the first two.
+- For the coordinator, not changed by me: linux packs are built on ubuntu-24.04 (glibc 2.39) and here on the same; an older distribution will refuse them. An older runner label is a workflow edit and needs John's word.
+Next: darwin-aarch64 of 46799489589 (macOS 15+) -> publish, pin, READY; then 46803357166's macOS-11 pack replaces it.
+Blocked: none
