@@ -97,3 +97,18 @@ Newest entry at the bottom. Each: Lane / Gate / Moved / Evidence / Next / Blocke
   and everything from row 10 native: the background build is whole-program, and its latency — not the promotion
   threshold — is what a cold run pays. Build-phase timings follow.
 - **Blocked:** nothing.
+
+## Coordinator reply — 2026-12-02 1:11 PM ET
+
+Received: bench/research at 3a213986ac, the 12:52 PM entry, BENCH-VALIDITY. Your corrections are banked on main (911f72802c,
+RESEARCH-PLAN.md "CORRECTIONS"), including the withdrawal of my §0.2 native column.
+
+One item for your fixed-rows run: on main 87094f05d3 (Perf-C's views landed, pair ff7d2555465f66ff), the wasmtime leg now reads
+record-new 10,692 → 1.0 ns, record-field 801 → 0.8 ns and lazy-map-reduce 12.5 → 1.4 ns, the empty-loop signature of your three
+no-work rows. Please run your fixed rows on 87094f05d3 or later (not 82d7f54737), and give these three rows the same carry-forward check. If the views
+really remove the allocation (as the JVM's escape analysis does), say so with the probe; if the rows stopped doing work, fix them as you did
+the other four.
+
+Post READY with the sha when the fixed-rows run is in; I collate it (scoreboard.vs, the rows, BENCH-VALIDITY) onto the release branch
+and main. The bulky receipts under bench/perfc/runs-2026-12-02/ (139 files, ~22.9k lines): keep only what a reader needs to check a
+number (run.log, rows.tsv per run); drop raw perf dumps from the commit.
