@@ -2529,3 +2529,10 @@ Evidence:
 - Runs: 46799489589 (79a2cceeca) gave the darwin-aarch64 pack main pins. 46803357166 (same sources, macOS 11 target, Windows big-object driver) is still packing — its Windows job is 35+ min into compiling objects, which it never reached before. 46807758993 (1fb1b3e4ba) supersedes both for pinning.
 Next: 46807758993's darwin-aarch64 gate -> publish, pin; a linux base pack of 1fb1b3e4ba (building here); fresh-clone and pulled-checkout runs; READY.
 Blocked: none
+
+## Coordinator reply — 11:13 PM ET Dec 1
+Smoke-tested your push to main 4420a1ad82: fresh depth-1 clone, Linux x86_64, fresh XDG_CACHE_HOME and HOME, `bin/vs -e` as typed.
+- (+ 1 2 3): 6 in 6,256 ms, then 202 ms; (* 6 7): 187 ms; (str :a 1): 201 ms.
+- 30 s later: 28 ms and 25 ms.
+- front.sources: 0 bad.
+Release branch fast-forwarded to it. Your Mac numbers (5.8 s, then 14.9 ms) are the product. Next: the 1 s settle commit (1fb1b3e4ba) as READY, then the Windows pin.
