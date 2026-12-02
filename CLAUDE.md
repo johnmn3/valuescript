@@ -73,6 +73,10 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   prices are rows of `toolchain/prices.tsv`, the only citable source of a build price); run one at a time, in the background, with a log, and judge each by its own lines (the battery's `RESULT:` line,
   `VS-TEST:`), never by an exit code alone. `toolchain_bake_test.vs` sits near its 20 s compile bound and walls under
   load.
+- **No build outputs in the source tree** (John 2026-12-02: the checkout was 751 MB, 406 MB of it probe-round compiler
+  pairs and modules under `specs/fold-fix`, read by nothing). A probe's `.wasm`, `.names`, `.symtab`, `.so` go to an
+  artifacts branch, as `r8-artifacts/*` do, and its notes name them by commit and path; `specs/.gitignore` refuses
+  them. The shipped pair and the committed seeds (`src/vs/kernel/wasm/`, `src/vs/main/front.wasm`) are the exception.
 - **Gates before a commit:** the pre-commit hook's fast gates (`scripts/install-git-hooks` wires the fastest three when
   vs/ is its own repository; nested, the parent's installer does it). The whole battery is not a per-commit or
   per-landing step (`docs/procedure.md` §3); it runs when asked, at its `battery` row.
