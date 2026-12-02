@@ -2687,3 +2687,12 @@ d5f8e41de5 broke Linux for two hours.
 
 For Q2/Q7: the bench seat's docs/perf-research/INTERPRETER-TIER.md (bench/research) measures the cold run: front compile 32.3 s,
 interpreter IR 3.8 s, native build with objects cached 3.4 s, cold 46.7 s. Build on it.
+
+## R8 — 2026-12-02 3:32 PM ET — main 849a768591a: packs built from main's exact tree (main's compiler + REPL snapshot objects)
+
+Lane: R8.
+Gate: main's pins built from main's tree · MET (git diff 2de18ee7c99 849a768591a outside bench/ docs/: toolchain/engine-prebuilt/pin.h only). darwin-aarch64 full, linux-x86_64 base; windows-x86_64 and linux-aarch64 unpinned.
+Moved: main 4df146c14a8 -> 849a768591a1 (fast-forward). r8-artifacts/engine-native -> 29a7b69633 (linux base of 2de18ee7c99, lane box, clean out/, 869 s) -> 920d63296f (darwin of 2de18ee7c99, SeniorCareMarket run 46942541001). release/r8-clang-wasm 2de18ee7c99 (merge of main 9f7d6d56725 + the pack-script fix).
+Evidence: CORRECTION of my 1:16 PM entry: main 9f7d6d56725 merged Perf-C's compiler landing (87094f05d35: valuescript.wasm, core, macros.vs) into packs built from the older compiler; John's Mac then compiled attach-sourcemap-f0c7d3b613672e88 (533 C files). Re-derived on the box: the correct linux pack of 2de18ee7c99 carries attach-sourcemap-f0c7d3b613672e88 (the key John's front computed). Two defects of mine found and fixed on the way: efe14abc4ce prepended the REPL-snapshot block above the shebang (pack stopped, run_to not found; fixed 2de18ee7c99); a local base pack reused a stale out/ engine (engine.sources vs.c 2bc0d2e7 vs the tree's 74b1f913; rebuilt clean, not published). darwin gate 26/5, snap-verify fail=0 (-e 22-27 ms on the runner), repl-verify fail=0. linux fresh depth-1 clone, VS_AOT_NO_COMPILE=1: -e 3,106 ms first, 163-166 ms after.
+Next: linux full pack from run 46942541001 when it passes; then -e cost (corpus: values-equal, doc-find).
+Blocked: johnmn3 Actions billing (packs via SeniorCareMarket/valuescript, helper session_01SZEb4BYw3mT7Mn6agFvTQv).
