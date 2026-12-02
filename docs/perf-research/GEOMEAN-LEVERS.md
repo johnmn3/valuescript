@@ -123,8 +123,8 @@ Per row on main after the views, worst first (ns an operation; median of 3 proce
 
 ## 3. Where the time is
 
-The op × mechanism matrix (`runs-2026-12-02/prof/matrix.tsv`), slow rows only; % of the row with the mechanism on the
-stack (columns overlap):
+The op × mechanism matrix on main after the views (`runs-2026-12-02/prof-main/matrix.tsv`), slow rows only; % of the
+row with the mechanism on the stack (columns overlap):
 
 | row | ns | scope open | scope close | keep-set | tally (any) | alloc / free | boxing | generic arith | equality | load shim | seal | own loop |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -547,10 +547,16 @@ The scoreboard was repaired twice on 12-02 because a row stopped doing its work 
 - **Aggregates never built in the frame**: already the case for records on main; alloc-vec2 and alloc-map2 carry
   their value to the next iteration and are still built (2,136 and 8,340 ns on main).
 
-There is also no row that stores a built value. The only store that frees what it replaces is an atom's write: a
-value replaced in an object-array slot is not freed, and a loop doing that ends "out of memory: no memory left in the
-slab" (probe, `runs-2026-12-02/v2/vs-native-run1-oom.txt`). Built-and-stored through an atom costs 7.3–13.9 µs
-(§2). Whether the scoreboard should carry such a row is John's call.
+**The stored table.** None of the 31 rows stores a built value, and a frame-local value is what a compiler elides.
+By the coordinator's ruling (12-02, 2:12 PM ET) the scoreboard now prints three more rows beside the 31, with their
+own geomean and outside the headline: a record, a two-key map and a two-element vector, each built and stored through
+an atom every iteration (the atom an argument, so eliding a frame-local atom cannot empty them). Built and stored
+costs 7.3–13.9 µs against the JVM's 20–28 ns (BENCH-VALIDITY.md §5, §7). The target stays on the 31; these three
+are where P1, P9 and T6 show up when a value must exist.
+
+A defect met while building those rows: a value replaced in an object-array slot is not freed, and a loop doing
+that ends "out of memory: no memory left in the slab" (`runs-2026-12-02/v2/vs-native-run1-oom.txt`). The atom's write
+is the store that frees. Routed to Perf-C by the coordinator.
 
 ## 9. Unknown until measured
 
