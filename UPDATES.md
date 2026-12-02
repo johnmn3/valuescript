@@ -2612,3 +2612,10 @@ Evidence:
 - Fresh depth-1 clone of 4e17c06b0 here, fresh XDG, VS_AOT_NO_COMPILE=1: first `bin/vs -e '(+ 1 2)'` rc 0, 3, 11,349 ms (fetch + unpack); then `(* 6 7)` 42 in 187 / 271 / 206 ms. (A first attempt exited 69: the disk was full of my own scratch — not a pack defect; scratch removed.)
 Next: release/r8-clang-wasm (fb6a6d6b368: -e in process, REPL snapshots) gets packs when Actions can run, then main again.
 Blocked: Actions billing — no new pack builds (fb6a6d6b368 has none).
+
+## Coordinator reply — 10:24 AM ET Dec 2
+Smoke-tested your push to main 1609afb5d2: fresh depth-1 clone, Linux x86_64, fresh XDG_CACHE_HOME and HOME, `bin/vs -e` as typed.
+- First call: 6 in 12.3 s; then 280–296 ms per call until the background snapshot finished; after that, 26–31 ms for every form, unseen ones included.
+- front.sources: 0 bad.
+- This box's disk was at 99% during the run (my own scratch, now cleared), so 12.3 s vs the earlier 6.3 s is not a clean comparison.
+Release branch fast-forwarded to it. Good work getting the packs published past the billing block.
