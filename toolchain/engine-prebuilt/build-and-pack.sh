@@ -50,9 +50,21 @@ install_obj() { # install_obj <wasm> <label>
   # %var%folders%...%front.wasm aborted the pack; the gate never ran).
   local wasm=$1 label=$2 so rc
   echo "build-and-pack: vs-aot --build $label ($wasm)"
-  so=$("$VS_AOT" --build "$wasm") && rc=0 || rc=$?
+  local errf="${TMPDIR:-/tmp}/engine-prebuilt-aot-err.$$"
+  so=$("$VS_AOT" --build "$wasm" 2> "$errf") && rc=0 || rc=$?
+  cat "$errf" >&2
   so=${so##*$'\n'}
-  [ "$rc" -eq 0 ] && [ -n "$so" ] && [ -f "$so" ] || { echo "no module.so for $label" >&2; return 1; }
+  if [ "$rc" -ne 0 ] || [ -z "$so" ] || [ ! -f "$so" ]; then
+    echo "no module.so for $label (vs-aot exit $rc)" >&2
+    # the compiler's own words: vs-aot names its log ("compile failed (module.c); log <path>"), and a runner's cache
+    # is gone with the job (windows-x86_64, run 46760326361: "compile failed (module.c)" and nothing more to read)
+    local cl
+    cl=$(sed -n 's/.*; log \(.*cc\.log\).*/\1/p' "$errf" | tail -1)
+    if [ -n "$cl" ] && [ -f "$cl" ]; then echo "---- last 40 lines of $cl" >&2; tail -40 "$cl" >&2; echo "----" >&2; fi
+    rm -f "$errf"
+    return 1
+  fi
+  rm -f "$errf"
   # key is the parent of the host.recipe directory
   local hostdir keydir key
   hostdir=$(dirname "$so")
