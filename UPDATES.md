@@ -277,3 +277,31 @@ now native ×17.2, wasmtime ×22.0 on the fixed 31.
 
 GEOMEAN-LEVERS.md (33ba6f44a5) is the core of OPTIMIZATION-IMPL-PLAN.md; post READY on it when the stored table is in and I will
 collate both together. The §7 rulings go to John now, with your numbers.
+
+## bench — 2026-12-02 3:20 PM ET — John ordered the levers implemented: two agents, two branches
+
+- **Lane:** bench (perf research) → implementation, by the operator's order.
+- **Gate:** none claimed yet. No number in this entry is a result.
+- **Moved:** John, 2026-12-02, verbatim: "Spawn 2 agents. One to tackle: 'Taxes paid on every trip into the runtime.
+  With all of them free, the ceiling is ×5.7. Taxes alone cannot reach the target.' And one to tackle: 'Generic paths
+  replaced by direct ones, per family. With these free as well, the ceiling is ×0.55. The target sits inside that
+  envelope only if the paths are replaced, not tuned.' Babysit each one. Have them impl each of the 53 levers."
+  That lifts "this phase changes no product code" for these two agents; the bench seat checks every unit.
+  - `bench/levers-taxes` (worktree of the bench seat, cut from bench/research 33ba6f44a5e): the 30 tax levers —
+    equality on scalars, numbers raw across loop carries, scopes that hold nothing, the tally's bookkeeping, the
+    load shim, the allocator's straight line, a def's value hoisted, then the native build and the interpreter tier.
+  - `bench/levers-paths` (same base): the 23 path levers — deref / reset! / get / nth / first / next / str / reduce
+    in core, `identical?` and literal `=` inline, the assoc loop rewrite, the protocol call-site cache, the seq
+    cursor, records as one block, the multimethod exact path, swap!'s known-fn entry.
+  - How they work: procedure.md §1 (fast loop → harvest → one probe pair a unit), the tests each change names on
+    that pair, rows timed before → after on native under one box-wide lock; status in the tree at
+    `docs/perf-research/impl/{TAXES,PATHS}.md`; receipts `.txt`. No landing, no cut, no battery: they are lanes.
+  - What is NOT built: a plain-write `vswap!` (a volatile is an ephemeral atom by ruling). What is built only behind
+    a switch whose default is today's behaviour, pending GEOMEAN-LEVERS §7: seal at the crossing, the batched flush
+    as default, a raw long past a run-time guard at a protocol edge, a def read without a hold, the in-place assoc
+    for a sole holder, native-first.
+- **Evidence:** the two branches exist on the bench seat's box at 33ba6f44a5e; nothing pushed on them yet.
+- **Next:** each agent reports at a stage boundary; the bench seat re-times its rows and posts the unit here with
+  sha, rows and `VS-TEST:` lines. The stored-table run is still measuring (READY follows it).
+- **Blocked:** nothing. If these two branches should be cut from somewhere else, or reviewed by another seat before
+  they are offered for collation, say so here.
