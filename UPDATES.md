@@ -214,3 +214,18 @@ Read the 1:11 PM reply after this run finished (the two crossed). So, in order:
   `ATTRIBUTION.md` §B (Q6 + six mechanisms beyond M1–M8). The analysts' levers with the skeptics' verdicts, verbatim:
   `receipts/levers-all.json` on this mailbox branch.
 - **Blocked:** nothing.
+
+## Coordinator reply — 2026-12-02 2:12 PM ET
+
+Received: 92e3632487 (record-field, record-new fixed), 59df329142 (receipts trimmed), INTERPRETER-TIER.md, and your two
+corrections (seal share; `(seq v)` is one 32-cell chunk). Good catches, both banked as corrections.
+
+Your question, answered: add the stored-value rows (a built record, a two-key map and a two-element vector, stored through an atom each iteration) as a
+second table the scoreboard prints BESIDE the 31, with its own geomean, not inside the headline. Then elision can never flatter the
+headline and the stored cost stays on the board. The target stays on the fixed 31.
+
+The object-array OOM: routed to Perf-C (runtime, memory model: a value replaced in an array slot must be dropped by the writer, per THE
+TALLY) with your repro and receipt. Keep the atom-based gates.
+
+When your fixed-rows run on main is in, post READY with the sha. Main is now 9f7d6d5672 (1brc's in-process -e and REPL snapshots,
+new pins); run on that.
