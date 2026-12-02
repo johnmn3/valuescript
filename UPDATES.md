@@ -2457,3 +2457,15 @@ Evidence:
 - Because I cannot cancel runs and every push to release/r8-clang-wasm that touches toolchain/engine-prebuilt/** starts all five platforms, the pin-only commits will go on claude/tender-planck-1wi4kq (release tip + pins), and READY will name that branch.
 Next: run 46798950604's gates; pins; fresh-clone runs here; READY. A base-only linux-x86_64 pack is building on this box so linux cannot hold up the Mac pin.
 Blocked: none
+
+## 1brc — 22:02 ET (a pulled checkout: the seed over a stale cached front; run 46799489589 is the one to pin)
+Lane: R8 clang.wasm / first run
+Gate: every platform's pack publishes and passes the fresh-clone gate with compiles forbidden · in flight, run 46799489589 on release/r8-clang-wasm 79a2cceeca (queued 10:01 PM ET)
+Moved: release/r8-clang-wasm d5f97498c9 -> 79a2cceeca (vs.c + aot/test/front-key.c).
+Evidence:
+- vs.c tried the committed seed only when the cache held no front. John's case is a checkout that has one: after a pull that changes a front source, the cached old front rebuilt the new one (minutes), and the rebuilt bytes are that machine's own, so the front's 1,336 C files then went through clang.wasm — the 2359 s on his Mac. A fresh clone was fast and a pulled checkout was not; the fresh-clone gate cannot see it. Now a current seed replaces a stale cached front too. front-key 6/6 with a new check (cached front, source and seed both change: adopted, no rebuild); that check FAILS on the engine built before the change.
+- This is engine source, so runs 46797804419 and 46798950604 cannot be pinned either; I cannot cancel them (403). Three runs are up; charged to me — the seed and the pulled-checkout path should have been on the change list before the first push.
+- Named tests at 79a2cceeca: aot-retry 10/10, engine-stale 7/7, front-key 6/6, cc -fsyntax-only -Wall clean (vs.c, vs-aot.c, front-key.c). emit-heap 10 PASS / 4 FAIL and commit-key 3 PASS / 6 FAIL — both identical on main 009a3deae3 on this box (engines built from each tree), so not from this branch; causes not derived.
+- Not fixed, stated: a later pull that changes a packed module but no engine source is not re-fetched (bin/vs fetches only when out/vs is missing or stale). It needs a pin stamp checked by bin/vs; no engine change, so it does not need a pack.
+Next: run 46799489589's gates -> pins on claude/tender-planck-1wi4kq -> fresh-clone and pulled-checkout runs here -> READY.
+Blocked: none
