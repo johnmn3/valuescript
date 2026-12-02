@@ -81,7 +81,7 @@ And one that is not a row cost: on a cold cache `vs run` executes interpreted (E
   keep-sets an iteration (the seq and the sum).
 - **Maps to** M10 + M12 + M2 (the seal) + M1 / M4 (M11 for the boxed sum).
 - **Bound.** A cursor in locals replaces the path (ceiling 79 %); what a step then costs — a nil test, a kind
-  switch, a node read — is unknown until built. For scale, an index loop over a typed array costs GATE_WALK_ARRAY.
+  switch, a node read — is unknown until built. For scale, an index loop over a typed array costs 8.77 ns an element on native (gate `walk-array`, JVM 4.9).
 
 ### B.5 vec-seq-walk — 4,266 ns an element, ×255
 

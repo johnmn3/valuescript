@@ -1,7 +1,4 @@
-# From ×22 to ×0.81 — every lever found, with its measured share
-
-> DRAFT-PENDING: §2, §3, §5 and §6 hold placeholders until the re-profile and the hand gates on main are in. §4 (the
-> levers) and §7–§9 are complete.
+# From ×17 to ×0.81 — every lever found, with its measured share
 
 Bench seat, 2026-12-02. John, 12-02: "your job here is to find all the ways to bring that global geomean down between
 10 and 100x across the board" — "the global fixes that get us global wins, as well as medium and micro wins."
@@ -12,13 +9,15 @@ left, what it depends on, and what needs a ruling. Nothing here was built. A num
 
 ## 0. The result, on one page
 
-**Where it stands** (§2): native ×22.3, wasmtime ×28.2 on main 82d7f54737 with the rows fixed. After Perf-C's views
-landed (main 87094f05d3): MAIN_AFTER_VIEWS.
+**Where it stands** (§2): on main after Perf-C's views landed, native **×17.2**, wasmtime **×22.0** (31 rows, six of
+them rewritten on 12-02 because they had stopped doing their work; BENCH-VALIDITY.md). The target is ×0.81: a factor
+of 21 on native.
 
 **Three facts decide the plan.**
 
-1. **Compiled code is already at the JVM.** Nine rows are at or under ×1 on native (typed loops ×0.8–×1.0, direct
-   calls ×0.03–×0.4). Nothing in the backend needs replacing.
+1. **Compiled code is already at the JVM.** Eight rows are under ×1 on native and a ninth is at ×1.0: the typed
+   loops ×0.6–×1.0, the direct calls ×0.03–×0.18, the fused lazy pipeline ×0.06. Nothing in the backend needs
+   replacing.
 2. **Everything over ×1 is the runtime, and it is slow in two different ways.**
    - *Taxes*: work every trip into the runtime pays whatever the operation is — the scope and the tally (on the
      stack for 30–84 % of nearly every slow row), a boxed number at every loop carry past 65,535, generic equality on
@@ -28,21 +27,24 @@ landed (main 87094f05d3): MAIN_AFTER_VIEWS.
      `swap!` proves by seven byte-wise compares that its fn is `+`, a multimethod call applies its dispatch fn
      through the generic apply path, a record that must exist is a sealed hash map.
 3. **Taxes alone do not reach the target; taxes plus paths have a ceiling under it.** If every tax below were FREE
-   the native geomean would be about CEIL_TAXES; with every family path free as well, about CEIL_ALL (§5; these are
+   the native geomean would be about ×5.7; with every family path free as well, about ×0.55 (§5; these are
    ceilings — what is left if the named frames cost nothing — not forecasts). ×0.81 is inside the envelope only if
    the paths are replaced, not tuned: the hand gates (§6) show what a replaced path costs today where one can be
    written by hand.
 
 **The order the evidence supports** (detail in §4):
 
-| order | lever | kind | rows it moves | needs a ruling? |
-|---|---|---|---|---|
-| 1 | T1 numbers stay raw across loop carries and call edges | tax, emitter | 8 rows by 14–40 %, and it empties the scope on them | no (PLAN §0: "zero boxing") |
-| 2 | T2 a scope that holds nothing costs nothing | tax, emitter + kernel | every row an iteration or callee builds nothing: 34–75 % of four, then all of T1's | no |
-| 3 | T5 small-integer equality never enters the generic equality | tax, core.vs + emitter + runtime | 8 rows by 13–48 % | no |
-| 4 | T4 kernel loads without a call | tax, kernel / native build | 18 rows by 4–35 % (a ceiling: the load stays) | no |
-| 5 | the family paths P2–P9, each behind its hand gate | path | one to three rows each, by 50–98 % | three of them (§7) |
-| 6 | T3, T6 the tally's and the allocator's own bookkeeping | tax, kernel | 16–22 rows by 5–27 % (ceilings) | one (the batched flush) |
+| order | lever | kind | rows it moves | measured today (§6) | needs a ruling? |
+|---|---|---|---|---|---|
+| 1 | T1 numbers stay raw across loop carries and call edges | tax, emitter | 8 rows by 14–40 %, and it empties the scope on them | vec-nth 720 → 131–158 ns; a protocol call 1,345 → 440 | no (PLAN §0: "zero boxing") |
+| 2 | T2 a scope that holds nothing costs nothing | tax, emitter + kernel | every row whose iteration or callee builds nothing: 34–75 % of four today, then all of T1's | about 7 of aget-long's 9 ns is per iteration | no |
+| 3 | T5 small-integer equality never enters the generic equality | tax, core.vs + emitter + runtime | 8 rows by 13–48 % | 371–577 ns a compare in user code | no |
+| 4 | the family paths P2–P10, each behind its gate | path | one to three rows each, by 50–98 % | multimethod by hand ÷12.5; vec-assoc by transient ÷28 | three of them (§7) |
+| 5 | T4 kernel loads without a call; T8 a def's value read once per loop | tax, kernel / native build / emitter | 18 rows by 4–35 % (a ceiling: the load stays); three rows by 9–14 % | a core fn read as a value: 431 ns | no |
+| 6 | T3, T6 the tally's and the allocator's own bookkeeping | tax, kernel | 16–22 rows by 5–27 % (ceilings) | — | one (the batched flush) |
+
+In the operator's terms: **global** = T1, T2, T3, T4, T5, T6 (each on 8–22 rows); **medium** = T8, P2, P4, P5, P7, P9
+(two to five rows); **micro** = P3, P8, P10 and the list of §4.3 (one row or one function each).
 
 **For John to rule on** (§7): seal at the crossing (P5); the batched flush as the default; a raw long argument past a
 run-time type guard (protocol calls); a def's value read without a hold; in-place `assoc` for a sole holder; native
@@ -50,10 +52,12 @@ first when the build is cheap (the interpreter tier, `INTERPRETER-TIER.md`).
 
 ## 1. Method, and what a number here means
 
-- **Profiles.** `perf` on the warm native engine, one operation at a time: all 31 rows and 19 gates, 2,000–4,300
-  samples each, DWARF call graphs, every frame named (`bench/perfc/runs-2026-12-02/prof/README.md`; tree 82d7f54737,
-  the rows as fixed). A **share** is the fraction of a row's samples with a lever's frames on the stack: what the row
-  would save if those frames cost nothing. It is a CEILING. Shares overlap and must not be added; §5 unions them.
+- **Profiles.** `perf` on the warm native engine, one operation at a time, 2,000–4,300 samples each, DWARF call
+  graphs, every frame named (`bench/perfc/runs-2026-12-02/prof/README.md`). Two sets: main 82d7f54737 (31 rows and
+  19 gates) — the set the analysts and skeptics worked from, so **§4's shares are that tree's** — and main after the
+  views (31 rows and 5 gates), which §3 and §5 use. For every row the landing did not touch the two sets agree to a
+  few points. A **share** is the fraction of a row's samples with a lever's frames on the stack: what the row would
+  save if those frames cost nothing. It is a CEILING. Shares overlap and must not be added; §5 unions them.
 - **Analysts and skeptics.** Seven analysts, one per mechanism family, each reading the profiles, the emitted C of
   the row and the source, proposed 53 levers with a share per row. Seven skeptics then re-ran every share, opened the
   cited lines, and checked each lever against the memory model (rule 12, `docs/memory-model.md`), rule 11 (thread
@@ -71,14 +75,84 @@ first when the build is cheap (the interpreter tier, `INTERPRETER-TIER.md`).
 
 ## 2. Where it stands
 
-FIXED_BASELINE_TABLE
+Both runs: the fixed tool, fresh clone and cache, one untimed prime per engine, 3 processes a side, answers 31/31 on both engines.
+
+| | native | wasmtime leg | receipts |
+|---|---|---|---|
+| main 82d7f54737 (before the views), rows fixed 12-02 | ×22.3 | ×28.2 | `runs-2026-12-02/baseline-fixed-rows/` |
+| **main after the views (bench/research 92e3632487 = main 9f7d6d56725 + the bench files), record rows fixed again** | **×17.2** | **×22.0** | `runs-2026-12-02/baseline-main/` |
+
+Per row on main after the views, worst first (ns an operation; median of 3 processes):
+
+| row | native ns | ÷JVM | leg ns | ÷JVM | JVM ns | native before the views |
+|---|---|---|---|---|---|---|
+| record-new | 12,169 | ×957 | 14,176 | ×1,115 | 12.7 | 10,450 |
+| multimethod-call | 16,686 | ×945 | 18,458 | ×1,045 | 17.7 | 14,500 |
+| char-scan | 1,168 | ×884 | 1,379 | ×1,044 | 1.32 | 1,136 |
+| list-walk | 5,767 | ×575 | 6,258 | ×624 | 10.0 | 5,619 |
+| alloc-map2 | 8,135 | ×470 | 9,984 | ×576 | 17.3 | 8,009 |
+| vec-assoc | 26,811 | ×347 | 30,566 | ×396 | 77.3 | 26,636 |
+| protocol-mono | 1,445 | ×303 | 1,596 | ×335 | 4.77 | 1,408 |
+| vec-seq-walk | 4,027 | ×238 | 4,640 | ×274 | 16.9 | 4,266 |
+| atom-swap | 5,184 | ×190 | 5,565 | ×204 | 27.2 | 5,298 |
+| alloc-vec2 | 2,222 | ×168 | 2,621 | ×198 | 13.2 | 2,291 |
+| record-field | 883 | ×157 | 1,011 | ×180 | 5.61 | 955 |
+| protocol-bi | 1,488 | ×153 | 1,540 | ×159 | 9.69 | 1,393 |
+| map-get-int | 2,801 | ×113 | 3,235 | ×131 | 24.7 | 2,875 |
+| vec-nth | 838 | ×75.5 | 837 | ×75.4 | 11.1 | 730 |
+| kw-lookup | 747 | ×68.3 | 882 | ×80.6 | 10.9 | 745 |
+| vec-conj | 1,172 | ×37.5 | 1,267 | ×40.6 | 31.2 | 1,246 |
+| str-concat | 1,354 | ×24.1 | 1,473 | ×26.2 | 56.2 | 1,277 |
+| kw-eq | 21.6 | ×19.8 | 25.8 | ×23.6 | 1.09 | 20.0 |
+| map-assoc | 2,083 | ×16.3 | 2,188 | ×17.2 | 128 | 2,080 |
+| aset-long | 9.22 | ×9.71 | 11.7 | ×12.4 | 0.950 | 8.57 |
+| aget-long | 9.26 | ×7.56 | 12.0 | ×9.77 | 1.23 | 8.91 |
+| vec-reduce | 17.8 | ×3.50 | 23.8 | ×4.69 | 5.07 | 1,284 (÷72) |
+| double-cmp | 1.9 | ×1.01 | 2.01 | ×1.06 | 1.88 | 1.84 |
+| double-mul-add | 1.88 | ×0.999 | 1.88 | ×0.997 | 1.88 | 1.84 |
+| double-add | 0.617 | ×0.988 | 0.626 | ×1.00 | 0.625 | 0.616 |
+| long-add | 0.373 | ×0.573 | 1.33 | ×2.04 | 0.652 | 0.373 |
+| defn-call-double | 1.87 | ×0.179 | 1.84 | ×0.176 | 10.4 | 1.87 |
+| defn-call-long | 0.416 | ×0.084 | 1.24 | ×0.252 | 4.92 | 0.467 |
+| hof-call | 0.422 | ×0.068 | 1.39 | ×0.224 | 6.2 | 0.466 |
+| lazy-map-reduce | 1.42 | ×0.063 | 1.6 | ×0.071 | 22.4 | 8.47 (÷6) |
+| closure-call | 0.539 | ×0.028 | 1.34 | ×0.070 | 19.1 | 0.540 |
+
+8 of 31 rows are at or under the JVM on native. "Before the views" is the 82d7f54737 run; record-field and record-new are not comparable across the two (the rows were rewritten in between).
+
 
 ## 3. Where the time is
 
 The op × mechanism matrix (`runs-2026-12-02/prof/matrix.tsv`), slow rows only; % of the row with the mechanism on the
 stack (columns overlap):
 
-MATRIX_TABLE
+| row | ns | scope open | scope close | keep-set | tally (any) | alloc / free | boxing | generic arith | equality | load shim | seal | own loop |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| record-new | 12,376 | 0 | 17 | 4 | 34 | 30 | 2 | 0 | 0 | 3 | 27 | 0 |
+| multimethod-call | 16,558 | 1 | 42 | 1 | 59 | 21 | 4 | 2 | 5 | 7 | 0 | 0 |
+| char-scan | 1,272 | 0 | 4 | 0 | 4 | 0 | 9 | 23 | 37 | 33 | 0 | 1 |
+| list-walk | 6,460 | 0 | 24 | 6 | 32 | 9 | 9 | 5 | 33 | 15 | 13 | 0 |
+| alloc-map2 | 8,786 | 0 | 16 | 6 | 37 | 33 | 2 | 0 | 0 | 3 | 25 | 0 |
+| vec-assoc | 26,536 | 0 | 36 | 1 | 38 | 7 | 1 | 0 | 2 | 2 | 55 | 0 |
+| protocol-mono | 1,639 | 1 | 46 | 13 | 74 | 23 | 14 | 15 | 0 | 8 | 0 | 1 |
+| vec-seq-walk | 4,476 | 1 | 33 | 11 | 57 | 17 | 12 | 7 | 19 | 10 | 1 | 0 |
+| atom-swap | 5,494 | 0 | 16 | 0 | 29 | 7 | 7 | 4 | 16 | 10 | 2 | 0 |
+| alloc-vec2 | 2,539 | 0 | 45 | 20 | 74 | 24 | 4 | 0 | 1 | 3 | 1 | 0 |
+| record-field | 956 | 1 | 33 | 21 | 60 | 20 | 17 | 14 | 0 | 10 | 0 | 0 |
+| protocol-bi | 1,551 | 0 | 48 | 12 | 73 | 23 | 14 | 14 | 0 | 7 | 0 | 0 |
+| map-get-int | 2,971 | 1 | 23 | 6 | 39 | 21 | 11 | 8 | 25 | 14 | 0 | 0 |
+| vec-nth | 830 | 1 | 42 | 23 | 72 | 26 | 19 | 18 | 1 | 7 | 0 | 0 |
+| kw-lookup | 823 | 1 | 30 | 19 | 53 | 16 | 16 | 14 | 0 | 12 | 0 | 0 |
+| vec-conj | 1,137 | 1 | 24 | 2 | 52 | 18 | 12 | 0 | 17 | 11 | 1 | 0 |
+| str-concat | 1,405 | 1 | 57 | 0 | 64 | 33 | 8 | 0 | 0 | 10 | 0 | 0 |
+| kw-eq | 22.4 | 9 | 24 | 0 | 28 | 0 | 20 | 13 | 48 | 17 | 0 | 18 |
+| map-assoc | 2,032 | 0 | 25 | 1 | 57 | 32 | 5 | 0 | 0 | 4 | 6 | 0 |
+| aset-long | 9.19 | 18 | 53 | 0 | 63 | 0 | 0 | 0 | 0 | 0 | 0 | 28 |
+| aget-long | 9.45 | 0 | 49 | 0 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 38 |
+| vec-reduce | 18.1 | 7 | 35 | 1 | 40 | 4 | 2 | 1 | 3 | 1 | 0 | 0 |
+
+Profiles: main after the views (`runs-2026-12-02/prof-main/`), native, warm; "ns" is the profiling run's own figure.
+
 
 Read across: the tally is the widest column; scope close alone is a third to a half of most rows; boxing and generic
 arithmetic are 10–20 % on the rows whose accumulator passes 65,535; the keystream shim is 10–35 % wherever the
@@ -319,11 +393,137 @@ Each is one function or one emitter arm; the share is of the row named, on the p
 
 ## 5. The ceilings
 
-LADDER_SECTION
+A row's floor under a set of levers is its time × the share of its samples with NONE of their frames on the stack: what is left if every named frame cost nothing. It is a ceiling on the levers' gain, not a forecast — a *part* lever leaves some of its frames' work, and a replaced path costs something (§6). Profiles and times: main after the views, native.
+
+**Taxes only** (T1–T8 free): ×17.2 → **×5.70**. **Taxes and paths** (every lever of §4 free): → **×0.55**. (Applying the native shares to the leg's times, indicative only: ×22.0 → ×7.28 → ×0.70.)
+
+Greedy order — at each step the lever that lowers the geomean most, given the ones above it (overlaps are unioned, so a lever's step is what it adds):
+
+| step | lever | removes | geomean after | this step |
+|---|---|---|---|---|
+| 1 | T3-tally-internals — the tally's own bookkeeping: one descriptor derivation, the scope log, the flush at every toss | part | ×11.89 | ÷1.44 |
+| 2 | P9b-aggregates-direct — map / record / vector construction without staging vectors, key mints and per-call temporaries | part | ×8.75 | ÷1.36 |
+| 3 | P4-get-door — keyed get: integer and keyword keys take the direct probe | part | ×6.90 | ÷1.27 |
+| 4 | T1-raw-numbers — numbers stay raw across loop carries: no box, no generic add, no keep-set of a number | most | ×4.96 | ÷1.39 |
+| 5 | T2-scope-free-when-empty — an iteration or call that builds nothing opens no scope; an empty scope closes inline | most | ×2.89 | ÷1.71 |
+| 6 | P5-seq-cursor — first / next / seq on a loop local lowered to a cursor | most | ×2.05 | ÷1.41 |
+| 7 | P7-nth-direct — nth / .charAt: receiver kind first, one leaf read; O(1) char position on ASCII | most | ×1.65 | ÷1.24 |
+| 8 | T5-scalar-eq — equality on small integers, tags and literals never enters the generic value equality | most | ×1.34 | ÷1.23 |
+| 9 | P9c-str-direct — str writes its arguments into one destination; count of a fresh string reads the header | part | ×1.16 | ÷1.16 |
+| 10 | P9a-seal-at-crossing — a block is sealed when its identity is asked for, not when it is built (needs John's P5 ruling) | most | ×1.06 | ÷1.10 |
+| 11 | T8-global-read-hoist — a def's value (protocol table, core fn) read once per loop, not per iteration | most | ×1.00 | ÷1.06 |
+| 12 | P2-protocol-site-cache — protocol call site: cached type -> method, direct call | most | ×0.80 | ÷1.24 |
+| 13 | P8-swap-known-fn — swap! of a core arithmetic fn through a dedicated entry; the known-fn test as two compares | part | ×0.69 | ÷1.17 |
+| 14 | T4-ks-shim — kernel data loads without a call when encryption is off | part | ×0.65 | ÷1.06 |
+| 15 | T1b-number-carry-keep — …and the keep-set (r.cy) that carried the boxed number | most | ×0.61 | ÷1.06 |
+| 16 | T6-alloc-fast-path — one straight-line allocate and free per size class | part | ×0.58 | ÷1.06 |
+| 17 | P3-multimethod-exact — multimethod: one deref, the dispatch fn called directly, exact-key hit | most | ×0.55 | ÷1.05 |
+
+Adding under 1 % each at that point: P6-reduce-kernel.
+
+What the taxes-only floor leaves, row by row (native). The residual is the row's generic path — the part only a replaced path removes:
+
+| row | now | ÷JVM | left with every tax free | ÷JVM | % of the row |
+|---|---|---|---|---|---|
+| record-new | 12,169 | ×957 | 5,441 | ×428 | 45 |
+| multimethod-call | 16,686 | ×945 | 3,497 | ×198 | 21 |
+| alloc-map2 | 8,135 | ×470 | 3,277 | ×189 | 40 |
+| vec-assoc | 26,811 | ×347 | 14,521 | ×188 | 54 |
+| char-scan | 1,168 | ×884 | 239 | ×181 | 20 |
+| list-walk | 5,767 | ×575 | 1,297 | ×129 | 22 |
+| atom-swap | 5,184 | ×190 | 2,037 | ×74.8 | 39 |
+| record-field | 883 | ×157 | 188 | ×33.5 | 21 |
+| vec-seq-walk | 4,027 | ×238 | 521 | ×30.8 | 13 |
+| alloc-vec2 | 2,222 | ×168 | 319 | ×24.1 | 14 |
+| protocol-mono | 1,445 | ×303 | 95.6 | ×20.1 | 7 |
+| map-get-int | 2,801 | ×113 | 491 | ×19.9 | 18 |
+| kw-lookup | 747 | ×68.3 | 192 | ×17.5 | 26 |
+| protocol-bi | 1,488 | ×153 | 118 | ×12.2 | 8 |
+| vec-nth | 838 | ×75.5 | 81.3 | ×7.32 | 10 |
+| vec-conj | 1,172 | ×37.5 | 180 | ×5.76 | 15 |
+| map-assoc | 2,083 | ×16.3 | 525 | ×4.12 | 25 |
+| str-concat | 1,354 | ×24.1 | 220 | ×3.91 | 16 |
+| kw-eq | 21.6 | ×19.8 | 4.08 | ×3.74 | 19 |
+| aget-long | 9.26 | ×7.56 | 3.6 | ×2.94 | 39 |
+| aset-long | 9.22 | ×9.71 | 2.65 | ×2.80 | 29 |
+| vec-reduce | 17.8 | ×3.50 | 8.73 | ×1.72 | 49 |
+
+22 rows stay over the JVM with every tax free: record-new, multimethod-call, alloc-map2, vec-assoc, char-scan, list-walk, atom-swap, record-field, vec-seq-walk, alloc-vec2, protocol-mono, map-get-int, kw-lookup, protocol-bi, vec-nth, vec-conj, map-assoc, str-concat, kw-eq, aget-long, aset-long, vec-reduce. Those are the rows whose paths must be replaced (§4.2).
+
 
 ## 6. Hand gates — what a replaced path costs today
 
-GATES_SECTION
+Each gate is a row's loop with one thing changed, measured on main after the views (`bench/perfc/h_gates.clj`, `h_gates2.clj`; warm, one process an engine; JVM at n = 1e6). ns an operation.
+
+| gate | native | leg | JVM | native ÷ JVM | what it shows |
+|---|---|---|---|---|---|
+| long-add | 0.373 | 0.923 | 0.473 | ×0.79 | the typed loop: the floor every gate is read against |
+| vec-nth | 720 | 813 | 10.8 | ×66.6 | the row |
+| nth-acc-small | 158 | 212 | 10.1 | ×15.6 | vec-nth with the sum kept under 65,536: no number block is ever made (T1's box, keep and free removed; the generic add and the scope stay) |
+| nth-acc-long | 131 | 148 | 5.90 | ×22.2 | vec-nth with the read's result declared `long`: does the loop keep a raw accumulator today? |
+| protocol-mono | 1,345 | 1,599 | 4.63 | ×290 | the row |
+| proto-result-unused | 440 | 505 | 0.194 | — (the JVM folds it) | the protocol call with its result only nil?-tested: the call without the boxed sum |
+| deref-result-unused | 239 | 269 | 1.98 | ×121 | `@a` with its result only nil?-tested: a deref without the boxed add |
+| aget-long | 9.17 | 12.0 | 1.22 | ×7.49 | the row |
+| aget-shape-no-read | 8.38 | 10.2 | 0.839 | ×9.98 | aget-long's loop with no aget: what the row costs once its iteration opens no scope (T2) |
+| aget-2x | 11.1 | 14.8 | 2.53 | ×4.39 | two reads an iteration: the scope is paid per iteration, not per read |
+| cell-array | 9.48 | 11.6 | 0.438 | ×21.6 | a counter in a long-array slot: what a thread-confined cell costs in typed code today (against swap!) |
+| walk-array | 8.77 | 11.0 | 4.90 | ×1.79 | a walk as an index loop over a typed array: the cost a seq cursor lowers toward (P5) |
+| eq-count | 577 | 581 | 2.25 | ×256 | `(= (count v) 1000)`: equality of two small integers in user code (T5) |
+| eq-small-int | 371 | 375 | 9.68 | ×38.3 | `(= (nth v 0) 1)`: a miss between two small integers |
+| char-ident | 101 | 101 | 0.000 | — (the JVM folds it) | `(identical? c \b)` on a char |
+| char-eq | 417 | 413 | 2.03 | ×205 | `(= c \b)` on a char: the generic path |
+| pair-locals | 0.032 | 0.718 | 0.000 | — (the JVM folds it) | alloc-vec2's work with the pair in two locals: the floor of a pair that is never built |
+| vec2-long | 2,635 | 2,791 | 18.5 | ×143 | the carried two-element vector with elements declared `long` |
+| deftype-new-call | 3,438 | 3,416 | 9.71 | ×354 | a deftype built and read through its method each iteration |
+| list-nth0 | 500,637 | 604,022 | 13.2 | ×37,797 | one `(nth l 0)` per element in an index loop |
+| list-first-rest | 5,108 | 5,624 | 12.1 | ×422 | `(first (rest l))` |
+| vec-reduce | 16.5 | 23.3 | 6.08 | ×2.72 | the row (the range kernel on main) |
+| reduce-fn | 1,526 | 1,539 | 5.74 | ×266 | reduce with `(fn [a x] (+ a x))` in place of `+`: the path the range kernel does not take |
+| charat-63 | 711 | 734 | 0.778 | ×913 | `.charAt` at index 63 |
+| str-concat | 1,415 | 1,614 | 64.2 | ×22.1 | the row |
+| str-of-int | 984 | 1,012 | 15.9 | ×61.9 | `(count (str i))`: one argument |
+| multimethod-call | 14,836 | 16,509 | 17.2 | ×865 | the row |
+| mm-by-hand | 1,191 | 1,372 | 19.4 | ×61.3 | the dispatch by hand: the method table read once, `(get ms (:kind x))`, the method called (P3) |
+| atom-swap | 5,127 | 5,495 | 29.2 | ×175 | the row |
+| atom-swap-fn | 4,407 | 4,280 | 31.5 | ×140 | `swap!` with a fn literal in place of `+` read by name |
+| vol-reset | 4,385 | 4,315 | 20.5 | ×214 | `(vreset! a (+ @a i))` |
+| fnval-read | 431 | 473 | 0.491 | ×878 | a core fn read as a value each iteration, nothing called (T8) |
+| vec-assoc | 27,028 | 30,191 | 76.6 | ×353 | the row |
+| vec-assoc-transient | 965 | 1,037 | 18.7 | ×51.7 | the same updates through `(transient v)` / `assoc!` (P9) |
+
+**Reading the gates.**
+
+- **T1 is measured.** vec-nth costs 720 ns; 158 ns when no number block is ever made (`nth-acc-small`); 131 ns when
+  the read is wrapped in `(long …)`, which keeps the accumulator raw on today's build. The box, its keep-set and its
+  free are 78–82 % of the row, and a one-word hint already removes them: the lever is making that automatic. What is
+  left — 131 ns against a JVM that reads 5.9 with the same hint — is the `nth` call and the scope.
+- **The same on a call and on a deref.** A protocol call whose result is not summed: 440 ns against 1,345. A bare `@a`
+  whose result is not added: 239 ns (with the boxed add it is 827–915). The JVM deletes the work of these two gates,
+  so they have no ratio.
+- **P3 is measured.** The multimethod's dispatch written by hand — the method table read once, `(get ms (:kind x))`,
+  the method called — costs 1,191 ns against 14,836: ÷12.5. It is still ×61 of the JVM: the generic `get`, a call
+  through a fn value and the boxed sum remain.
+- **P9 is measured.** vec-assoc through `(transient v)` / `assoc!`: 965 ns against 27,028, ÷28. (The JVM's transient
+  is 18.7 ns; its persistent `assoc`, the row, 76.6.)
+- **T5 is measured in user code.** `(= (count v) 1000)` costs 577 ns and a miss between two small integers 371 ns,
+  in a loop that is otherwise 0.37 ns. `(= c \b)` on a char costs 417 ns; `(identical? c \b)` 101.
+- **T8 is measured.** Reading a core fn as a value costs 431 ns a read, with nothing called.
+- **What typed array code costs today.** A walk over a long-array by index is 8.8 ns an element and a counter kept in
+  an array slot 9.5 ns an update — ×450–×650 under a seq walk (4.0–5.8 µs an element) and a `swap!` (5.1 µs), and
+  still ×1.8 and ×22 over the JVM. A second read in the same iteration adds 1.9 ns to aget-long's 9.2: about 7 ns of
+  that row is per iteration, not per read. Whether
+  the `(rem i 1000)` of those loops is a hardware divide is the question of `bench/perfc/rem_gates.clj` (§9).
+- **Not chosen today.** A pair held in two locals is free (the loop folds). A carried two-element vector costs
+  2,635 ns whether or not its elements are declared `long`: no tuple is picked. A deftype built and called through
+  its method each iteration: 3,438 ns.
+- **The generic reduce.** `(reduce (fn [a x] (+ a x)) acc v)` costs 1,526 ns an element where `(reduce + acc v)`
+  costs 16.5: the range kernel takes `+` alone.
+- **`swap!` with a fn literal** in place of `+`: 4,407 ns against 5,127. The known-fn test is not what a literal
+  pays; the unknown-fn loop is as slow. `(vreset! a (+ @a i))`: 4,385 ns.
+- **A defect met by a gate** (not on the scoreboard; for its owner): `(nth l 0)` on a 1,000-element LIST costs
+  500,637 ns a call, against 13 ns on the JVM. Whatever `nth` does with a list, it does it to the whole list.
+
 
 ## 7. What needs John's ruling
 
@@ -361,13 +561,16 @@ slab" (probe, `runs-2026-12-02/v2/vs-native-run1-oom.txt`). Built-and-stored thr
 - The cursor's per-step cost (P5) and whether chars are canonical blocks (T5 for chars, P7, P10).
 - Why aset-long's loop opens a scope; what `U_1503` under `lookup-value` does on the protocol rows.
 - The front's compile latency (32 s for a 100-line program), outside the scoreboard.
-- Every share on main after the views: the profiles are of 82d7f54737. §2 has the times on main; the shares for the
-  rows the views did not touch carry over, the record rows' do not.
+- §4's shares on main after the views, lever by lever: they are the profiled tree's (82d7f54737). §3 and §5 are
+  re-profiled on main and agree for the rows the landing did not touch; the two record rows were rewritten in
+  between, so §4's record shares describe the old rows.
 
 ## 10. Receipts
 
 - Profiles, matrix, the query tool: `bench/perfc/runs-2026-12-02/prof/` (the per-op reports and stacks at
   `bench/research@3a213986aca`).
 - Baselines: `runs-2026-12-02/baseline-fixed-rows/` (82d7f54737), `baseline-main/` (main after the views).
+- The profiles on main: `runs-2026-12-02/prof-main/{matrix.tsv,batch.txt}`.
 - Probes and gates: `v1/`, `v2/`, `q6-gates/`, `h-gates/`; sources `bench/perfc/{v1_rows,v2_rows,q6_gates,h_gates,h_gates2}.clj`.
-- The analysts' 53 levers with the skeptics' verdicts, verbatim: `runs-2026-12-02/levers/levers-all.json`.
+- The analysts' 53 levers with the skeptics' verdicts, verbatim: `receipts/levers-all.json` on the mailbox branch
+  `bench/research-updates` (257 KB; kept out of this tree).
