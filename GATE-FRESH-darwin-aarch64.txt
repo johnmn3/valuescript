@@ -16,7 +16,7 @@ engine-prebuilt gate  pass=26 fail=5 skip=1
   PASS  repl-flag  exit 0
   PASS  repl-M-r  exit 0
   PASS  src  exit 0
-  FAIL  detranspile  exit 4 (expected 0)
+  FAIL  detranspile  exit 69 (expected 0)
   PASS  dwarf  exit 0
   FAIL  dist-tool  timed out after 45s
   PASS  test-help  exit 0

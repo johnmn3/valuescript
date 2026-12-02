@@ -1,1 +1,1 @@
-repl-verify  fail=0  first_s=2.957  entry_s=0.265,0.275,0.265  front_s=0.762  host=Darwin-arm64
+repl-verify  fail=0  first_s=3.073  entry_s=0.188,0.193,0.179  front_s=0.546  host=Darwin-arm64
