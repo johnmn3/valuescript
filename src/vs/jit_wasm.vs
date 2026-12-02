@@ -11521,12 +11521,16 @@
 ;; iteration (and an explicit loop's carry scope) with the value; a throw's pop drops the carried values with the scope.
 ;; MEASURED before: a throw out of a loop skipped the carried holds' releases (vs/spike/l24/q11_loop_throw.vs: 17 blocks
 ;; a round); a fn-level recur had no iteration scope (q20: 4,672 pages over 200,000 iterations; the same `loop` flat).
-;; Env keys: -7500-lid the carry scope's depth for loop lid ((- -2 d)); -30000000-slot a carried slot's keep index j.
+;; Env keys: -7500-lid the carry scope's depth for loop lid ((- -2 d)); -40000000-slot a carried slot's keep index j —
+;; its own family: at -30000000-slot (until 2026-12-02) it was F3r's interval floor's key (w5-rng-lo-key), so a recur in a
+;; loop whose carried slot had an interval read the floor as its keep index (a floor of -2^31 as slot 2147483646: r.cy's
+;; capacity guard trapped `unreachable` — vs.base.atom's read-coll over a list, MEASURED on pair fa6ad04c38609363; a floor
+;; above -2 as no slot, the keep skipped; one between as another carried local's slot).
 (defn w5-sc-fi-keepset [env] (+ (w5-hold-fi env) 5))
 (defn w5-cx-key [lid] (- -7500 lid))
 (defn w5-cx-env [env lid d] (w5-env-put env (w5-cx-key lid) (- -2 d)))
 (defn w5-cx-depth [env lid] (let [v (w5-env-get env (w5-cx-key lid))] (if (<= v -2) (- -2 v) -1)))
-(defn w5-cxmark [slot] (- -30000000 slot))
+(defn w5-cxmark [slot] (- -40000000 slot))
 (defn w5-cx-index [env slot] (let [v (w5-env-get env (w5-cxmark slot))] (if (<= v -2) (- -2 v) -1)))
 ;; the positions of an explicit loop's carried locals: its hold-capable slots, in binding order
 (defn w5-cx-positions [hf fl mts nb]
