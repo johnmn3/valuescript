@@ -5,6 +5,16 @@
 set -euo pipefail
 host=${1:?}; tree=${2:?}; dest=${3:?}
 tree=$(cd "$tree" && pwd)
+# Windows (Git Bash / MSYS2): the workflow's destination is D:\a\_temp/engine-prebuilt, and GNU tar reads an archive
+# name with a colon as host:path — "tar: Cannot connect to D: resolve failed" (run 46803357166, the last step, after
+# the front, the kernel, the core and the tool objects had all built). The POSIX spelling has no colon. winpath is the
+# other direction, for an argument MSYS does not rewrite itself (`--dir <path>::/` reached vs-load as /c/Users/…).
+if command -v cygpath >/dev/null 2>&1; then
+  dest=$(cygpath -u "$dest")
+  winpath() { cygpath -m "$1"; }
+else
+  winpath() { printf '%s\n' "$1"; }
+fi
 aot="$tree/spike/chicory-selfhost/aot"
 out="$aot/out"
 self_host() {
@@ -148,7 +158,7 @@ PY
     rm -rf "$tmp"
     return 0
   fi
-  if "$VS_AOT" --dir "$tmp::/" "$tmp/valuescript.wasm" core drop drop.txt valuescript.wasm \
+  if "$VS_AOT" --dir "$(winpath "$tmp")::/" "$tmp/valuescript.wasm" core drop drop.txt valuescript.wasm \
         > "$tmp/core.log" 2>&1 && [ -f "$tmp/valuescript-core.wasm" ]; then
     install_obj "$tmp/valuescript-core.wasm" core+lib
   else
@@ -194,7 +204,7 @@ PY
     echo "build-and-pack: $label keeps every core-modules module (empty drop list); running core with no drop file"
     set -- core valuescript.wasm
   fi
-  if "$VS_AOT" --dir "$tmp::/" "$tmp/valuescript.wasm" "$@" \
+  if "$VS_AOT" --dir "$(winpath "$tmp")::/" "$tmp/valuescript.wasm" "$@" \
         > "$tmp/core.log" 2>&1 && [ -f "$tmp/valuescript-core.wasm" ]; then
     mkdir -p "$aot/prebuilt/eval-any"
     cp -a "$tmp/valuescript-core.wasm" "$aot/prebuilt/eval-any/valuescript-core+$label.wasm"

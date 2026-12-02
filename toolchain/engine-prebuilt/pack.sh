@@ -3,6 +3,9 @@
 # Usage: pack.sh <host> <aot-dir> <dest-dir>
 set -euo pipefail
 host=${1:?}; aot=${2:?}; dest=${3:?}
+# Windows (Git Bash / MSYS2): GNU tar reads D:\…\engine-<host>.tar as host D ("tar: Cannot connect to D: resolve
+# failed"); the POSIX spelling of the same directory has no colon.
+if command -v cygpath >/dev/null 2>&1; then dest=$(cygpath -u "$dest"); aot=$(cygpath -u "$aot"); fi
 mkdir -p "$dest"
 stage=$(mktemp -d "${TMPDIR:-/tmp}/engine-pack.XXXXXX")
 cleanup() { rm -rf "$stage"; }
