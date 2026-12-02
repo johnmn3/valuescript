@@ -84,6 +84,35 @@ VS_AOT="$out/vs-aot"
 [ -x "$VS_AOT" ] || VS_AOT="$out/vs-aot.exe"
 [ -x "$VS_AOT" ] || { echo "no vs-aot" >&2; exit 1; }
 
+# THE PACK REBUILDS ONLY WHAT CHANGED (John 2026-12-02: "Why are we recompiling the whole world every time? ... Are we
+# choosing to recompile things incrementally?"). Every product here is keyed by its inputs and none by the engine's C:
+# vs-aot's modules and objects by the module's bytes, its names and the compiler (vs-aot.c, the cache law); the front's
+# programs by their sources, their library chain, the builder and the core (build.vs vs-tool-src, run.vs src-program
+# and edit-compile). The pack kept everything after the front, the kernel and the core in a cache made new each run, so
+# it rebuilt all of it every time. MEASURED 2026-12-02, linux-x86_64, the pack of ee70017e020, whose tree differs from
+# the last pack's (1fba71fdf8c) in vs.c and two pack scripts only: the front, the kernel and the core came from the
+# persistent cache whole (no C file compiled), and everything after them was built again from its .vs sources. Three
+# stores now outlive the pack:
+#   - vs-aot's cache, for every module the pack builds, the one bin/vs uses (VS_AOT_CACHE; before, only the front, the
+#     kernel and the core used it);
+#   - the front's program caches (vs-edit, vs-tools, vs-src), carried in from the last pack and back out after the
+#     harvest: a hit is the front's own key lookup, and a program rebuilt under a new key drops its old key before the
+#     harvest, so the pack carries no stale program (pstore below, VS_PACK_CACHE moves it);
+#   - the tool compiles (compile_tool), under a key of the tree's tracked sources outside the engine, the docs, the
+#     benches, the specs and these scripts (pack_src_key); a tree with changes or untracked files gets no key.
+export VS_AOT_CACHE="${VS_AOT_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/aot}"
+pstore="${VS_PACK_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/pack-cache}/$host"
+mkdir -p "$VS_AOT_CACHE" "$pstore"
+sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
+pack_src_key() {
+  [ -z "$(git -C "$tree" status --porcelain 2>/dev/null)" ] && git -C "$tree" rev-parse -q --verify HEAD >/dev/null 2>&1 || return 0
+  git -C "$tree" ls-tree -r HEAD \
+    | grep -Ev $'\t(docs|bench|specs|spike|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' \
+    | sha16
+}
+srckey=$(pack_src_key)
+echo "build-and-pack: stores $VS_AOT_CACHE ($(find "$VS_AOT_CACHE/.objects" -name '*.o' 2>/dev/null | wc -l | tr -d ' ') objects), $pstore; source key ${srckey:-none (the tree has changes)}"
+
 install_obj() { # install_obj <wasm> <label>
   # return 1 on AOT failure (do not exit): harvest of path-keyed vs/ cache can hit
   # non-modules (MEASURED, darwin-aarch64 run 46754052004: install_obj exit 1 on
@@ -224,11 +253,31 @@ derive_core_variant rx+lib rx lib
 # (every front compile). Compiled once here and packed with their AOT objects so a fresh clone's first -e
 # never invokes clang.wasm.
 compile_tool() { # compile_tool <src.vs> <out.wasm> <label>
-  local src=$1 outw=$2 label=$3
+  local src=$1 outw=$2 label=$3 key="" kept x
+  mkdir -p "$(dirname "$outw")" "$packc/pack-tools"
+  # the tool as the last pack of these sources compiled it: <pstore>/pack-tools/<label>-<key>.{wasm,names,threads.wasm};
+  # this run's go to $packc/pack-tools, the next pack's store once this one is through (the end of this script)
+  if [ -n "$srckey" ]; then
+    key="$label-$(printf 'pack-tool-v1\n%s\n%s\n%s\n' "$label" "${src#"$tree"/}" "$srckey" | sha16)"
+    kept="$pstore/pack-tools/$key"
+    if [ -s "$kept.wasm" ]; then
+      echo "build-and-pack: $label from the last pack of these sources ($kept.wasm)"
+      for x in wasm names threads.wasm; do
+        if [ -f "$kept.$x" ]; then cp -a "$kept.$x" "${outw%.wasm}.$x"; cp -a "$kept.$x" "$packc/pack-tools/$key.$x"; fi
+      done
+      install_obj "$outw" "$label"
+      if [ -f "${outw%.wasm}.threads.wasm" ]; then install_obj "${outw%.wasm}.threads.wasm" "$label.threads"; fi
+      return 0
+    fi
+  fi
   echo "build-and-pack: vs compile $label ($src)"
-  mkdir -p "$(dirname "$outw")"
   if VS_E_SNAP=0 "$tree/bin/vs" compile "$src" -o "$outw"; then
     [ -f "$outw" ] || { echo "build-and-pack: $label compile produced no wasm" >&2; return 1; }
+    if [ -n "$key" ]; then
+      for x in wasm names threads.wasm; do
+        if [ -f "${outw%.wasm}.$x" ]; then cp -a "${outw%.wasm}.$x" "$packc/pack-tools/$key.$x"; fi
+      done
+    fi
     install_obj "$outw" "$label"
     if [ -f "${outw%.wasm}.threads.wasm" ]; then
       install_obj "${outw%.wasm}.threads.wasm" "$label.threads"
@@ -243,19 +292,17 @@ compile_tool() { # compile_tool <src.vs> <out.wasm> <label>
 packc="${TMPDIR:-/tmp}/engine-prebuilt-compile-$$"
 mkdir -p "$packc" "$aot/prebuilt/eval-any" "$aot/prebuilt/tools"
 export XDG_CACHE_HOME="$packc"
-# THE OBJECT CACHE OUTLIVES THE PACK (John 2026-12-02: "Why are we recompiling the whole world every time?"). vs-aot
-# keeps each C file's object under its text's hash (vs-aot.c header: <cache>/.objects/<host>.<recipe8>/<sha256>.o), so
-# that store is content-addressed and safe to share between packs and with bin/vs. Kept in the per-run cache above, it
-# started empty every run and every pack compiled every file: MEASURED 2026-12-02, the linux pack of 1fba71fdf8c, 10
-# lines from 2de18ee7c99's (repl/host.vs, vs.c): front.wasm 1336 of 1336 files compiled, valuescript.wasm 1009 of 1011,
-# 3244 in all, 4650 s. Now the store is the one bin/vs fills (VS_PACK_OBJECTS moves it); only changed files compile.
-# Windows (MSYS: ln copies instead of linking) keeps the per-run store.
-if ! command -v cygpath >/dev/null 2>&1; then
-  objstore="${VS_PACK_OBJECTS:-$HOME/.cache/vs/aot/.objects}"
-  mkdir -p "$objstore" "$packc/vs/aot"
-  ln -s "$objstore" "$packc/vs/aot/.objects"
-  echo "build-and-pack: object cache $objstore ($(find "$objstore" -name '*.o' 2>/dev/null | wc -l | tr -d ' ') objects)"
-fi
+# the front's program caches as the last pack left them (see the header of the stores, after the engine's build).
+# runmark: what the harvest finds newer than it was built by this run; anything older came from the store.
+progdirs="vs-edit vs-tools vs-src"
+runmark="$packc/.run-start"
+: > "$runmark"
+for d in $progdirs; do
+  [ -d "$pstore/$d" ] || continue
+  mkdir -p "$packc/$d"
+  find "$pstore/$d" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' \) ! -name '*.building.wasm' -exec cp -a {} "$packc/$d/" \;
+  echo "build-and-pack: $d carried in from the last pack: $(find "$packc/$d" -maxdepth 1 -name '*.wasm' | wc -l | tr -d ' ') programs"
+done
 export VS_E_SNAP=0
 # attach-sourcemap first (vs-tool compiles it during this compile, keyed into vs-tools/)
 if compile_tool "$tree/toolchain/attach-sourcemap.vs" "$aot/prebuilt/tools/attach-sourcemap.wasm" attach-sourcemap; then
@@ -459,6 +506,16 @@ fi
 set -e
 fi
 
+# A program the run rebuilt under a new key drops the keys the store carried in for it (<stem>-<16 hex>.*), so the
+# harvest packs only what this tree's programs are; a program the run found in the store is untouched.
+hex16='[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
+for d in $progdirs; do
+  [ -d "$packc/$d" ] || continue
+  for s in $(find "$packc/$d" -maxdepth 1 -type f -newer "$runmark" -name "*-$hex16.*" | sed 's#.*/##; s/-[0-9a-f]\{16\}\..*$//' | sort -u); do
+    find "$packc/$d" -maxdepth 1 -type f ! -newer "$runmark" -name "$s-$hex16.*" -print -exec rm -f {} \; | sed 's#^#build-and-pack: stale #'
+  done
+done
+
 # Harvest client caches into the tarball and install AOT objects for every wasm.
 harvest_dir() { # harvest_dir <cache-subdir> <prebuilt-subdir>
   local src="$packc/$1" dest="$aot/prebuilt/$2"
@@ -500,5 +557,18 @@ fi
 
 unset XDG_CACHE_HOME
 
+# the store for the next pack: this run's programs and tools, exactly (a run that stops before here leaves the last one)
+for d in $progdirs pack-tools; do
+  [ -d "$packc/$d" ] || continue
+  rm -rf "$pstore/$d.new"
+  mkdir -p "$pstore/$d.new"
+  find "$packc/$d" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' \) ! -name '*.building.wasm' -exec cp -a {} "$pstore/$d.new/" \;
+  rm -rf "$pstore/$d"
+  mv "$pstore/$d.new" "$pstore/$d"
+done
+
 bash "$tree/toolchain/engine-prebuilt/pack.sh" "$host" "$aot" "$dest"
+# the run's scratch (~2 GB on linux-x86_64, MEASURED 2026-12-02: 1.9 GB at ee70017e020's gate) goes with a pack that
+# finished; a run that stopped keeps it, for its logs
+rm -rf "$packc"
 echo "build-and-pack: done $host -> $dest"
