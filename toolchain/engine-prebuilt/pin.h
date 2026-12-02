@@ -44,18 +44,20 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* Built by engine-prebuilt from source 1d015e06cf (the engine sources of main d5f8e41de5), published at 0525b5b6b5.
- * The shared COMMIT (4cab56a) held a different linux tarball (zst ce9fb7d1) than the digests named: a fresh linux
- * clone failed its fetch. The tarball those digests did name (15019bdac6, source db2ecbc251) is stale for this tree:
- * 1d015e06cf changed vs-bridge.h after it was packed. */
-#define ENGINE_PREBUILT_PIN_COMMIT "0525b5b6b5f88c96400bb0327f12fa3412ba7b33"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/0525b5b6b5f88c96400bb0327f12fa3412ba7b33"
+/* A BASE pack built from 79a2cceeca's engine sources on the lane's box (gcc 13.3, glibc 2.39): the engine, the front
+ * seed, the kernel, the core variants, eval-any, eval-snap, attach-sourcemap and the -e snapshot's objects — not the
+ * REPL, editor or tool programs (GAPS-linux-x86_64.txt at that commit). It keeps linux current for these engine
+ * sources until engine-prebuilt run 46799489589's full linux pack passes its gate and replaces it. */
+#define ENGINE_PREBUILT_PIN_COMMIT "cdf4dab36277e85d37ab9689dbb2dca528471951"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/cdf4dab36277e85d37ab9689dbb2dca528471951"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "eb96e0d394d8d277dbf4eaeba75365345995b5bf5c5054a0abac5e00ce5509a3"
+#define ENGINE_PREBUILT_ZST_SHA256 "c05fbdd4253bc359c0f65ac2d4a54f6b1d7d19830d174a67968ebe55111ac949"
+#define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "3552d6d966bd0fd971965ddbd58323917cfb59d56306b4ee2b16f477845de6b5"
-#define ENGINE_PREBUILT_SHA256 "8e173cd9c13de6248268b958cf5d2c7b18cf991900c929d92e3c296418f30246" /* raw tar 175,861,760 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 "2f52de8ac7f4984dd6f592afc5a41ff13ea48f4c5235e4274fa55ff140ce57f9"
+#define ENGINE_PREBUILT_GZ_PARTS "1"
+#define ENGINE_PREBUILT_SHA256 "ba529682d1a09444cad71b7aacafffba641aeb430c6eaac0521c9bb4a54e055d" /* raw tar 271,841,280 B; fetched as .zst/.gz */
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
