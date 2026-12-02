@@ -1702,8 +1702,17 @@ int main(int argc, char **argv) {
         struct timespec ts = {0, 100 * 1000 * 1000};
         nanosleep(&ts, 0);
       }
+      /* A STALE CACHED FRONT IS REPLACED BY A CURRENT SEED, as an absent one is. A `git pull` that changes a front
+       * source and brings the seed minted for it (its manifest holds for every source, hashed in adopt) must not
+       * have the cached old front rebuild the new one: that is minutes of compile (MEASURED 2026-12-01: 4.5 min on
+       * 4 cores, 5.9 min on the macos-15 runner), and its bytes are that machine's own (a sourceMappingURL section;
+       * object keys 08f5dca9, d9788d8e, 1854c671 on three machines), so no pinned pack holds its object and the
+       * front's 1,336 C files go through clang.wasm (John's Mac, 2026-12-01: 2359 s). Before, the seed was tried
+       * only when the cache had no front, so a fresh clone was fast and a pulled checkout was not. The cached front
+       * still builds the new one when the seed is not current (a developer's own edit). */
+      int stale = !(exists(cur) && manifest_current(man));
       if (!exists(cur) && sibling_adopt(fronts, mine, dir)) {}
-      else if (!exists(cur) && seed_adopt(dir, seed))
+      else if (stale && seed_adopt(dir, seed))
         fprintf(stderr, "vs: the front is the committed seed %s (its sources unchanged)\n", seed);
       if (!(exists(cur) && manifest_current(man))) {
         const char *builder = exists(cur) ? cur : seed;

@@ -3,7 +3,8 @@
  * <cache>/front/<its realpath, / as %>; a tree whose front sources equal another's adopts that front, and a tree
  * whose sources differ never runs another tree's front. Its trees are three fake ones (a front.vs, the committed
  * manifest and a seed front.wasm), and its launcher is a stub vs-aot (/bin/echo), so `vs` prints the front it would
- * run and nothing compiles.
+ * run and nothing compiles. A tree whose cached front is stale and whose committed seed is current (a pull that
+ * brought the seed minted for its sources) adopts the seed and rebuilds nothing.
  *
  *   cc -Wno-format-truncation -o <aot>/out/front-key-test <aot>/test/front-key.c && <aot>/out/front-key-test
  *
@@ -101,6 +102,27 @@ int main(int argc, char **argv) {
   expect(ea2 == 75 && strcmp(a2, b) != 0, "an edited tree does not run the other tree's front (rebuild attempted, exit 75)");
   char again[PATH_MAX];
   expect(front_of("b", again, sizeof again) == 0 && !strcmp(again, b), "the other tree's front is untouched");
+  /* A PULL THAT BRINGS ITS SEED (vs.c, 2026-12-01): tree c's front source changes and so does its committed seed,
+   * minted for it. The cached front is stale and the seed is current, so the seed is adopted — no rebuild (the stub
+   * compiles nothing: a rebuild exits 75) — and the tree's front is the new seed's bytes. Before, the seed was tried
+   * only for a cache with no front: a fresh clone was fast and a pulled checkout rebuilt with its old front. */
+  {
+    char c2[PATH_MAX], q[PATH_MAX * 2], hex[65], line[PATH_MAX * 2], ec_text[4096] = {0}, got[64] = {0};
+    snprintf(q, sizeof q, "%s/c/src/vs/main/front.vs", T);
+    put(q, "(ns vs.main.front) ;; two, pulled\n");
+    if (!sha_file(q, hex)) return 2;
+    snprintf(q, sizeof q, "%s/c/src/vs/main/front.wasm", T);
+    put(q, "seed pulled");
+    snprintf(q, sizeof q, "%s/c/src/vs/main/front.sources", T);
+    snprintf(line, sizeof line, "%s src/vs/main/front.vs\n", hex);
+    put(q, line);
+    int ec2 = front_of("c", c2, sizeof c2);
+    snprintf(q, sizeof q, "%s/err-c", T);
+    { FILE *ef = fopen(q, "r"); if (ef) { size_t k = fread(ec_text, 1, sizeof ec_text - 1, ef); ec_text[k] = 0; fclose(ef); } }
+    { FILE *ff = *c2 ? fopen(c2, "r") : 0; if (ff) { size_t k = fread(got, 1, sizeof got - 1, ff); got[k] = 0; fclose(ff); } }
+    expect(ec2 == 0 && !strcmp(c2, c) && strstr(ec_text, "the front is the committed seed") && !strcmp(got, "seed pulled"),
+           "a stale cached front and a current seed: the seed is adopted (no rebuild)");
+  }
   char cmd[PATH_MAX + 16];
   snprintf(cmd, sizeof cmd, "rm -rf %s", T);
   if (!FAILS && system(cmd) != 0) fprintf(stderr, "front-key-test: %s left behind\n", T);
