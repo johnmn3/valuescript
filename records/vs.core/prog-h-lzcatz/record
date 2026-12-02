@@ -3,7 +3,7 @@ name vs.core/prog-h-lzcatz
 source src/vs/core.vs
 span sha256:adacc9a667b27ad1c1feb7c8acec6a2e44e40c6c3b6395dd6f2d81e5db82d98e 480
 module fn fn.wasm sha256:a837744c6b27d351886f52c40d9b749fbfb2261b0e920b64b4373260cc448402 429 kind=1
-module clo-47a8a3ec3851b8ba clo-47a8a3ec3851b8ba.wasm sha256:fe0494d5252943598eecf8ad3fe52d0d85d3b413b2fd6aa4a222e9d6189c9b0e 2680 kind=1 cid=clo-47a8a3ec3851b8ba capc=2 argc=0
+module clo-47a8a3ec3851b8ba clo-47a8a3ec3851b8ba.wasm sha256:2fcbf72c70e66d2cbe3d0809fba2e246255373b71bc149c5e6b588f56fd9a6f1 2804 kind=1 cid=clo-47a8a3ec3851b8ba capc=2 argc=0
 leaf fn 0 "clo-47a8a3ec3851b8ba"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-47a8a3ec3851b8ba 0 "vs.core/rt-lzv"
@@ -13,22 +13,23 @@ leaf clo-47a8a3ec3851b8ba 3 "vs.core/prog-h-lzitems"
 leaf clo-47a8a3ec3851b8ba 4 "vs.core/rt-lix"
 leaf clo-47a8a3ec3851b8ba 5 "vs.core/rt-hof-len"
 leaf clo-47a8a3ec3851b8ba 6 "vs.core/rt-seqkind"
-leaf clo-47a8a3ec3851b8ba 7 "values-equal"
-leaf clo-47a8a3ec3851b8ba 8 "vs.core/prog-h-lzix"
-leaf clo-47a8a3ec3851b8ba 9 "vs.core/rt-nil"
-leaf clo-47a8a3ec3851b8ba 10 "vs.core/prog--first"
-leaf clo-47a8a3ec3851b8ba 11 "vs.core/prog--next"
-leaf clo-47a8a3ec3851b8ba 12 "vs.core/prog-h-lzcatz"
-leaf clo-47a8a3ec3851b8ba 13 "vs.core/rt-cell-first"
-leaf clo-47a8a3ec3851b8ba 14 "vs.core/rt-cell-rest"
-leaf clo-47a8a3ec3851b8ba 15 "vs.core/frame-create"
-leaf clo-47a8a3ec3851b8ba 16 "vs.core/rt-accnew"
-leaf clo-47a8a3ec3851b8ba 17 "vs.core/rt-accpush"
-leaf clo-47a8a3ec3851b8ba 18 "vs.core/rt-hof-at"
+leaf clo-47a8a3ec3851b8ba 7 "vs.core/num-long"
+leaf clo-47a8a3ec3851b8ba 8 "vs.core/num-equals"
+leaf clo-47a8a3ec3851b8ba 9 "vs.core/prog-h-lzix"
+leaf clo-47a8a3ec3851b8ba 10 "vs.core/rt-nil"
+leaf clo-47a8a3ec3851b8ba 11 "vs.core/prog--first"
+leaf clo-47a8a3ec3851b8ba 12 "vs.core/prog--next"
+leaf clo-47a8a3ec3851b8ba 13 "vs.core/prog-h-lzcatz"
+leaf clo-47a8a3ec3851b8ba 14 "vs.core/rt-cell-first"
+leaf clo-47a8a3ec3851b8ba 15 "vs.core/rt-cell-rest"
+leaf clo-47a8a3ec3851b8ba 16 "vs.core/frame-create"
+leaf clo-47a8a3ec3851b8ba 17 "vs.core/rt-accnew"
+leaf clo-47a8a3ec3851b8ba 18 "vs.core/rt-accpush"
+leaf clo-47a8a3ec3851b8ba 19 "vs.core/rt-hof-at"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzchunk
 inline vs.core/prog-h-lzcopy
 inline vs.core/prog-h-lzk
 inline vs.core/prog-h-lzstep
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

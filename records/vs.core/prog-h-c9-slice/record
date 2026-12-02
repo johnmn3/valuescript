@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-slice
 source src/vs/core.vs
 span sha256:b12bd58af3f8ff37f5ce979963145e8629a5e3e213765850e4cb06fe666f97e5 561
-module fn fn.wasm sha256:e6cbb2f111d41f171a47e7fe3cecd75840eefe6ae5fd96dfaa438c7070a0ac5b 2821 kind=1
+module fn fn.wasm sha256:469d0741dac6e29a79e3aad9f8534bd1adaee5e879b1a9f40af5707cc50b32c8 2965 kind=1
 leaf fn 0 "vs.core/prog-h-c9-step"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-call1"
@@ -14,17 +14,19 @@ leaf fn 7 "vs.core/rt-vec0"
 leaf fn 8 "vs.core/rt-vec?"
 leaf fn 9 "vs.core/rt-vcount"
 leaf fn 10 "vs.core/prog--nth--2"
-leaf fn 11 "vs.core/prog-h-tuple?"
-leaf fn 12 " vs-file-range?"
-leaf fn 13 "vs.core/rt-var-find"
-leaf fn 14 "vs.core/rt-truthy?"
-leaf fn 15 "vs.core/prog-h-file-slice-fold"
-leaf fn 16 "vs.core/prog-h-fold-reduce"
-leaf fn 17 "vs.core/rt-ident?"
-leaf fn 18 "vs.core/rt-vconj-lin"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/prog-h-tuple?"
+leaf fn 14 " vs-file-range?"
+leaf fn 15 "vs.core/rt-var-find"
+leaf fn 16 "vs.core/rt-truthy?"
+leaf fn 17 "vs.core/prog-h-file-slice-fold"
+leaf fn 18 "vs.core/prog-h-fold-reduce"
+leaf fn 19 "vs.core/rt-ident?"
+leaf fn 20 "vs.core/rt-vconj-lin"
 inline vs.core/file-slice-desc?
 inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-seed
 inline vs.core/prog-h-reduced?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

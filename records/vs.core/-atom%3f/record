@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/-atom?
 source src/vs/core.vs
-span sha256:9857f7c01a309634e8ec0f2469aedc19eeebd49d0f25ccaf9f867d25013491d1 48
-module fn fn.wasm sha256:8fe5798fd71c8625b936cb6211526392439c95927e27ba60a85094440da235c5 377 kind=1
+span sha256:5db5447b431d4a4762b162ee489162c2667489361413ce42dcb6bfcdf987da63 84
+module fn fn.wasm sha256:78d9c015d59058282ce59bb5362d91991d90e4b9889b68ad4ec5e58c0b1ebee9 582 kind=1
 leaf fn 0 "js/kr.runtime_atom_p"
-leaf fn 1 "values-equal"
-layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+leaf fn 1 "vs.core/num-long"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

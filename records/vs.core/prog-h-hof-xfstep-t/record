@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfstep-t
 source src/vs/core.vs
 span sha256:b475fd2a22c5b5ef0eec69634b8eb20c72470529c2ea4248f9699eb2b34fdb64 2183
-module fn fn.wasm sha256:03db24d2e32d2207efa2054c48bd17f1c12616f5d5dbcd7387de56a395de7287 6752 kind=1
+module fn fn.wasm sha256:f713a891a3632e05481ae867fa7ecd7d7b54e8a23720f64fa9ef504cb7a6b752 6990 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
@@ -10,17 +10,19 @@ leaf fn 3 "vs.core/prog--apply--2"
 leaf fn 4 "vs.core/prog-h-hof-xfstep"
 leaf fn 5 "vs.core/rt-truthy?"
 leaf fn 6 "vs.core/prog-h-hof-xfstep-t"
-leaf fn 7 "vs.core/frame-create"
-leaf fn 8 "vs.core/rt-acc-set"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 "vs.core/prog-h-hof-xfcat"
-leaf fn 11 "vs.core/prog--apply--3"
-leaf fn 12 "java.lang.UnsupportedOperationException"
-leaf fn 13 "a multi-input step over a stateful transducer stage"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/frame-create"
+leaf fn 10 "vs.core/rt-acc-set"
+leaf fn 11 "vs.core/rt-nil?"
+leaf fn 12 "vs.core/prog-h-hof-xfcat"
+leaf fn 13 "vs.core/prog--apply--3"
+leaf fn 14 "java.lang.UnsupportedOperationException"
+leaf fn 15 "a multi-input step over a stateful transducer stage"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
 inline vs.core/prog--ensure-reduced--1
 inline vs.core/prog--reduced--1
 inline vs.core/prog-h-hof-bump
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
