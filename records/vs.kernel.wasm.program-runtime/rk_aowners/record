@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_aowners
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c67451c155f8ebec7811d9f25792a5733f64d894f91dd3aca81e5b24a653e764 305
-module kbody k1.body sha256:fbbcef0564361f06dfe409457b0bae08cf3e291c0fd4e3be7dfda5bb0b685cff 42 mode=k1
+module kbody k1.body sha256:772965452adb60ab0e955994e2e905988e03de509cbb93c16ffbe647d7cfa663 42 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-owners"
 layout kernel
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

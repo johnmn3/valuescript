@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_kfree_as
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:857a3f9f1f3d1d7df0a2fbf04f1cc7f8ddc2fe826da44c0e67a171029723f099 134
-module kbody k1.body sha256:8754e4e14488021755bae1f74c84c9779f9f2b3c0c14b932866649bb8619d4c5 18 mode=k1
+module kbody k1.body sha256:2fce2b1f3506335ad0b9543c16205ae6ac240bfd7e217b580efaaddd48a7ca71 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-free-as"
 layout kernel
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

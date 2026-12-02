@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/rv-index
+source src/vs/analyzer.vs
+span sha256:86f24bc79ee41dfb1cf3ef857fe44e372f66659327d7b89c98d5d71f82248330 141
+module fn fn.wasm sha256:2a8cd942be46eefe2c4408bc5ea50d3abb8f1f67ab1f8ae147b53c0b3a7a5b5f 756 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

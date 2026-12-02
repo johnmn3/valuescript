@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-xfc-try
+source src/vs/core.vs
+span sha256:ca1708627e9994b25c6f8a81c3ae557d2d0b754ae3daf6ee8d98a38e3740c601 416
+module fn fn.wasm sha256:7802c12d3ce75b183725cd7e9a1591c4dc52198fc7a3e4a60387e427165af50e 1921 kind=1
+leaf fn 0 "vs.core/rt-vec?"
+leaf fn 1 "vs.core/prog-h-xfc-ops"
+leaf fn 2 "\x02:vs.fold/rerun"
+leaf fn 3 "vs.core/prog-h-xfc-take"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/rt-num?"
+leaf fn 6 "vs.core/rt-nkind"
+leaf fn 7 "vs.core/prog-h-c9-lim52"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/prog-h-c9-nlim52"
+leaf fn 11 "vs.core/rt-hof-len"
+leaf fn 12 "vs.core/rt-num"
+leaf fn 13 "vs.core/prog-h-div0"
+leaf fn 14 "vs.core/rt-trunc-div"
+leaf fn 15 "vs.core/prog-h-quot-finite"
+leaf fn 16 "vs.core/prog-h-xfc-run"
+inline vs.core/prog--quot--2
+inline vs.core/prog-h-c9-small?
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

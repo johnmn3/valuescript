@@ -1,9 +1,18 @@
 vs-record 1
 name vs.core/prog--drop--1
 source src/vs/core.vs
-span sha256:aa8bd42179aab8f4e5ec8c9ce4d02d02888d40a136ebeb8fa92c935575ba33d7 59
-module fn fn.wasm sha256:1ae56d07e39ba606ab0000c19280f3625c3cadbb266a079bd636f2d7001b4b7a 386 kind=1
-leaf fn 0 "vs.core/rt-xf-new-n"
-leaf fn 1 "vs.core/prog-h-xf-face"
-layout none
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+span sha256:59b95b2bacc0d566caed06eab4a46874bddff2ff84f0e9a8e61c49301b1669b0 77
+module fn fn.wasm sha256:593ab4ca94333ad59c1cc5064480d2655cd4d16807772a4fa4ee82efd3f7d65c 1469 kind=1
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-nkind"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/num-float?"
+leaf fn 4 "vs.core/num-int?"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "vs.core/rt-floor-div"
+leaf fn 7 "vs.core/rt-idx"
+leaf fn 8 "vs.core/rt-xf-new-n"
+leaf fn 9 "vs.core/prog-h-xf-face"
+inline vs.core/prog-h-xf-count
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
