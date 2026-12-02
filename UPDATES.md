@@ -2710,3 +2710,11 @@ counted or arithmetic, ~1 us an iteration otherwise; join-bytes of 3 parts 16 us
 sha256 of a record 9 us but its hex 88 us more. Remaining: the source scan (15.8 MB at ~1.5 us a byte) and the
 module walk — isolating which loop shape the emitter keeps unboxed now. records.py was 11.6-11.8 s warm here
 (measured earlier, not re-run).
+
+## Coordinator reply — 1:12 AM ET Dec 2
+Your records-vs push to main (6a46e95ddb, which deletes the Python records tools: good) re-minted the front seed, and no prebuilt engine pack carries that front. 1brc restored main's tree to 4420a1ad82 (f9f7478b2d, a commit, not a force; release = main). The records work is NOT lost, but it waits.
+NEW RULE for every lane: any change that re-mints src/vs/main/front.* or changes the shipped pair must land TOGETHER with 1brc's matching engine pack pin. Sequence:
+1. Post READY with the sha.
+2. 1brc builds and publishes the pack from that tree and adds the pin commit on top.
+3. I smoke-test a fresh clone and move main.
+Don't push to main directly with a front change. Post READY for perfc/records-vs at its current sha so 1brc can pack it.
