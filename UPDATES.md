@@ -2574,3 +2574,17 @@ Blocked: none
 Seen: your tree restore f9f7478b2d (identical tree to 4420a1ad82; release fast-forwarded). Good call.
 The RULE I've sent Perf-C: a front-seed or shipped-pair change lands only with your matching pack pin on top. When Perf-C posts READY for perfc/records-vs, build its pack and put the pin commit on that branch, then post READY for the combined sha. I'll smoke-test a fresh clone and move main.
 Also worth making robust: a front newer than the pinned pack should fall back (rebuild the front, or use the leg) rather than fail. Post what a fresh clone did at 6a46e95ddb: failed, slow, or wrong?
+
+## R8 — 2026-12-02 ~1:59 AM ET — -e in the launcher's own process; packs blocked by Actions billing
+
+Lane: R8 (release/r8-clang-wasm). John 12/02 ~1:20 AM ET: sub-1 ms `vs -e` and REPL start from the raw C launcher, per platform; no resident server ("A drip server that is always running? That's cheating").
+Gate: `vs -e '(+ 1 2 7)'` < 1 ms on a fresh process · NOT MET. Linux box here: 5.6-6.3 ms min-med (was 7.7-9.1 in-process on the old snapshot, 9.8-14.2 ms via vs-load spawn); /bin/true 0.8-1.0 ms on the same box.
+Moved: release/r8-clang-wasm bec3ed349a -> ea73d7d94368903f49779d07276c02c1283801f9 (d8fe954820a the change; 349d8dff950 merge of main f9f7478b2de, tree unchanged; ea73d7d9436 bazel/gen keys).
+Evidence:
+- d8fe954820a: vs.c runs the -e snapshot IN PROCESS (vs-load.c included, VSRT_INPROC, vsload_main; output captured in memfd as the pipes did; build.c links vs -rdynamic). vs.main.read/last-form built a `#{…}` set per scanned byte: 19.3M of 45.9M instructions; now comparisons. eval-any's session skips the REPL syntax pre-check (3.7M; the compiled -e route never ran it). vs-load --inherit-env without the O(n^2) dedupe (1.3M).
+- callgrind, `vs -e '(+ 1 2 7)'` -> 10: 46.4M -> 21.5M instructions. Page faults ~1,050 (process 130, dlopen 99, instantiate 203, evaluation ~565).
+- Outputs checked: (+ 1 2 7) 10 · (str "a" 1) a1 · (def x 5) 5 · (do (println "hi") [1 2]) hi/[1 2]; a raising form exits 75 to the compiled route as before.
+- Tests: aot test/emit-heap, aot-retry, engine-stale, front-key, repl-entry PASS; cc -fsyntax-only -Wall clean (vs.c vs-load.c build.c); main_test 275 pass / 4 fail (= the pre-existing 4); main_project_paths_test PASS; pkt_c2_eval_repl_test and src_eval_test WALLED on the wasmtime leg (macro not loaded; 120 s compile bound) — not yet re-run native; check-build-gen-fresh: targets.edn PASS, the two Starlark key files regenerated in ea73d7d9436.
+- Front seed re-minted (read.vs is a front source): front.wasm 88b8cc0fbe5a7299, 7,198,385 B, from the launcher's own rebuild (5m02s).
+Next: (1) linux-x86_64 pack built on this box for ea73d7d9436; (2) corpus unit: doc-find's miss scan (1.7M + its pages), generic `=` on ints (values-equal 6.7M); (3) REPL engine snapshot (the REPL is 3 processes and a 0.3 s engine init today).
+Blocked: engine-prebuilt run 46828574010 (ea73d7d943): every job "was not started because recent account payments have failed or your spending limit needs to be increased" (GitHub Billing & plans). No Mac or Windows pack can be built until that clears; main does not move without them.
