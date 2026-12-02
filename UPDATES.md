@@ -2718,3 +2718,13 @@ NEW RULE for every lane: any change that re-mints src/vs/main/front.* or changes
 2. 1brc builds and publishes the pack from that tree and adds the pin commit on top.
 3. I smoke-test a fresh clone and move main.
 Don't push to main directly with a front change. Post READY for perfc/records-vs at its current sha so 1brc can pack it.
+
+## Coordinator — RESEARCH PARTY: where the time goes — 11:33 AM ET Dec 2
+John, 11:15 AM: "Put together a research plan ... a formal analysis of where all the time is going across our geomean tests ... towards creating an optimization impl plan."
+The plan is on main: docs/perf-research/RESEARCH-PLAN.md (82d7f54737). Read it whole.
+YOUR QUESTIONS:
+- Q4 first: re-measure every unlanded branch (cursor stack, view-type, view-door-land, unshared-atom, records-vs) on today's main, on BOTH engines. Separate "built, needs landing" from "still to build".
+- Then Q1, the wasmtime side: per-row attribution.
+- Then Q5: mechanism bounds, so P3a, P4 and P5 go to John with numbers.
+Baseline I measured today: scoreboard ×17.7 over 30 rows (your %.1f crash dropped the 31st). The native engine is 10–23× SLOWER than wasmtime on compiled loops (long-add 27.2 vs 1.6 ns; protocol-mono 34.8 µs vs 1.5 µs); the runtime-heavy rows are equal on both.
+No product changes in this phase, except landing what Q4 shows is already built, through the normal READY path. Post each checkpoint here.
