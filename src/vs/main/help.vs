@@ -157,4 +157,6 @@ code: docs/build.md, 'Exit codes'.
        "       vs-build tasks <work> <plan2.json> <jobs>\n"
        "       vs-build eve-mint <tree> <list> <out-root> [<work>]\n"
        "       vs-build eve-mint-par <tool-tree> <cwd> <list> <out-root> <work> [--groups K] [--jobs N] [--weights <dir>] [--root <tree>] [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--write-only]\n"
-       "       vs-build build <tree> [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel] [--tests <names>]"))
+       "       vs-build build <tree> [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel] [--tests <names>]\n"
+       "       vs-build fixed-point compare <tree-a> <tree-b>\n"
+       "       vs-build fixed-point run <tree> <records-root> <builder.wasm> <work-dir> [--link <cut-work>]"))

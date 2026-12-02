@@ -66,3 +66,7 @@ toolchain/pmint2.py                  the cutover: plan2 / run2 / merge2 are `vs 
 toolchain/vs-build                   the cutover: `vs build` (toolchain/vs-build.vs build: the stale set's harvest, the kernel legs, the check, THE LINK, the land, the dev image)
 toolchain/eve-mint                   the cutover: `vs build eve-mint` (toolchain/vs-build.vs eve-mint, with EVE_MINT_RESUME)
 toolchain/eve-mint-par               the cutover: `vs build eve-mint-par` (toolchain/vs-build.vs eve-mint-par)
+toolchain/records.py                 John, 2026-12-01 ("never, ever … again ever use that python records tool"): THE RECORDS TOOL is toolchain/records.vs over vs.toolchain.records (src/vs/toolchain/records.vs), every verb; vs build, the native front and the leg (records_tool) run it, check-artifact-freshness its defdrift / perturb-form verbs
+toolchain/served-stream              John, 2026-12-01: THE SERVED STREAM's bookkeeping is toolchain/served-stream.vs over vs.toolchain.served; the leg runs it compiled (served_stream), the native front in process
+toolchain/kernel-records             John, 2026-12-01: the kernel port's records are vs.toolchain.records/kernel-records — vs build's kernel leg calls it in process, toolchain/kernel-records.vs is its tool
+toolchain/fixed-point                John, 2026-12-01: THE FIXED-POINT CHECK loaded records.py; it is `vs build fixed-point compare|run` (toolchain/vs-build.vs), over vs.toolchain.records in process

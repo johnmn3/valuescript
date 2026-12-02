@@ -14,6 +14,8 @@
      records stats <root> [names…] · records layout <root> · records census <root> · records minter <root> <sha|unknown>
      records stamps <root>                              every definition's built/ stamps
      records family <root> <value|collection|none>     the records a change to that layout family re-emits
+     records defdrift <root> <now-tree> <land-tree> <corpus file>…   check-artifact-freshness's records clause
+     records perturb-form <file>                       the freshness gate's PERTURB_FORM self-test edit
      records evestream <root> <out-dir> [<sources-file>]  eve's vendored records as one run (a subset: the file's)
      records bundle <root> <out.bundle> <name>… | @<names-file> [--templates] [--keep-order] [--keep-drophc]
                                                          THE INSTALL's input (--keep-drophc: records.py's keyword
@@ -66,6 +68,10 @@
       (records/stamps vs-dir (abs-path (get a 1)))
       (and (= verb "family") (= (count a) 3))
       (records/family (abs-path (get a 1)) (get a 2))
+      (and (= verb "defdrift") (>= (count a) 4))
+      (records/defdrift (abs-path (get a 1)) (abs-path (get a 2)) (abs-path (get a 3)) (subvec a 4))
+      (and (= verb "perturb-form") (= (count a) 2))
+      (records/perturb-form (abs-path (get a 1)))
       (and (= verb "evestream") (or (= (count a) 3) (= (count a) 4)))
       (records/evestream vs-dir (abs-path (get a 1)) (abs-path (get a 2)) (get a 2)
                          (when (= (count a) 4) (records/name-lines (slurp (abs-path (get a 3))))))

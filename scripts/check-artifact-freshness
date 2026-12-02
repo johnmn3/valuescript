@@ -101,6 +101,15 @@ tool() {
   rm -f "$TOOLS/$1.wasm"
   echo "check-artifact-freshness: vs compile vs/toolchain/$1.vs failed: $(tail -c 300 "$TOOLS/compile-$1.log")" >&2; exit 2
 }
+# records_tool — THE RECORDS TOOL (vs/toolchain/records.vs) into $TOOLS, through the leg's content-keyed tool cache
+# (vs-wasm-leg --tool: a second run compiles nothing). It replaced the python3 heredocs over records.py this gate ran
+# (John, 2026-12-01: the Python records tools are never run again; records.py is deleted).
+records_tool() {
+  [ -s "$TOOLS/records.wasm" ] && return 0
+  local c; c="$(bash "$VSROOT/scripts/vs-wasm-leg" --tool records 2> "$TOOLS/compile-records.log" | tail -1)"
+  [ -s "$c" ] && cp "$c" "$TOOLS/records.wasm" && return 0
+  echo "check-artifact-freshness: the records tool (vs/toolchain/records.vs) did not compile: $(tail -c 300 "$TOOLS/compile-records.log")" >&2; exit 2
+}
 run() { local t=$1; shift; "${WASMTIME[@]}" --dir /::/ "$TOOLS/$t.wasm" "$@"; }   # a compiled tool, `/` preopened as `/`
 sha() { sha256sum < "$1" | cut -d' ' -f1; }
 # image <module> <out> — the module's own table image, `<module> symtab -`: the symtab tool is handed it (a program
@@ -264,48 +273,20 @@ done
 [ -n "${ARTIFACT_FRESHNESS_PERTURB_CORPUS:-}" ] && printf '\n(def freshness-perturb 1)\n' >> "$TMP/tree/$ARTIFACT_FRESHNESS_PERTURB_CORPUS"
 [ -n "${ARTIFACT_FRESHNESS_PERTURB_COMMENT:-}" ] && printf '\n;; freshness-perturb: a comment outside every form\n' >> "$TMP/tree/$ARTIFACT_FRESHNESS_PERTURB_COMMENT"
 if [ -n "${ARTIFACT_FRESHNESS_PERTURB_FORM:-}" ]; then
-  python3 - "$VSROOT/toolchain/records.py" "$TMP/tree/$ARTIFACT_FRESHNESS_PERTURB_FORM" <<'EOF'
-import importlib.util, sys
-s = importlib.util.spec_from_file_location('records', sys.argv[1]); R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
-t = open(sys.argv[2], 'rb').read(); f = next(x for x in R.split_forms(t) if x.startswith(b'(defn '))
-j = t.index(f) + len(f) - 1                                   # the form's closing bracket: a value inserted before it
-open(sys.argv[2], 'wb').write(t[:j] + b' nil' + t[j:])
-EOF
+  records_tool; run records perturb-form "$TMP/tree/$ARTIFACT_FRESHNESS_PERTURB_FORM" > /dev/null \
+    || { echo "check-artifact-freshness: the PERTURB_FORM self-test edit failed" >&2; exit 2; }
 fi
 
 # 3 (records). The landing (the last commit that changed the manifest, as of <rev>) and its records tree: per definition, the
-# span of the form it was compiled from against the forms of its source at <rev> (records.py's own scanner)
+# span of the form it was compiled from against the forms of its source at <rev> (vs.toolchain.records split-forms, records.py's scanner ported byte for byte)
 LAND="$(g log -1 --format=%H -M100% --diff-filter=AM "$REV_SHA" -- "$MANIFEST_REL" "$PRE_RENAME_MANIFEST_REL")"
 DRIFTMODE=files; : > "$TMP/defdrift"
 if [ -n "$LAND" ] && g cat-file -e "$LAND:vs/records" 2>/dev/null; then
   DRIFTMODE=records; mkdir -p "$TMP/rt" "$TMP/landtree"
   g archive "$LAND" vs/records | tar -x -C "$TMP/rt"
   for f in $CORPUS; do mkdir -p "$TMP/landtree/$(dirname "$f")"; g show "$LAND:$f" > "$TMP/landtree/$f" 2>/dev/null || rm -f "$TMP/landtree/$f"; done
-  python3 - "$VSROOT/toolchain/records.py" "$TMP/rt/vs/records" "$TMP/tree" "$TMP/landtree" $CORPUS > "$TMP/defdrift" <<'EOF' \
+  records_tool; run records defdrift "$TMP/rt/vs/records" "$TMP/tree" "$TMP/landtree" $CORPUS > "$TMP/defdrift" \
     || { echo "check-artifact-freshness: the records clause failed" >&2; exit 2; }
-import importlib.util, os, sys
-s = importlib.util.spec_from_file_location('records', sys.argv[1]); R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
-root, now, land, corpus = sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
-def forms(base, f):
-    p = os.path.join(base, f)
-    return {R.sha(x): x for x in R.split_forms(open(p, 'rb').read())} if os.path.exists(p) else None
-spans = {}
-for _, _, d in R.all_defs(root):
-    r = R.read_record(d)
-    if r['span']: spans.setdefault('vs/' + r['source'], []).append((r['span'].split(':', 1)[1], r['name']))
-for f in corpus:
-    fn, fl = forms(now, f), forms(land, f) or {}
-    if fn is None: print(f'FILE {f} absent 0 0'); continue
-    rec = spans.get(f, []); have = {dg for dg, _ in rec}
-    ch = sorted(n for dg, n in rec if dg not in fn)
-    # a new form that defines a changed definition's name is that definition's new text, not a second drift
-    short = {n.split('/', 1)[-1] for n in ch}
-    head = lambda x: (x.split()[1:2] or [b''])[0].decode('utf-8', 'replace')
-    new = [x for dg, x in fn.items() if dg not in fl and dg not in have and head(x) not in short]
-    for n in ch: print(f'CHANGED-DEF {f} {n}')
-    for x in new: print(f'NEW-FORM {f} {x.split(chr(10).encode())[0][:60].decode("utf-8", "replace")}')
-    print(f'FILE {f} {len(ch)} {len(new)} {len(rec)}')
-EOF
 fi
 
 # The corpus contents at <rev>, one sha256 per file (read from $TMP/tree: a self-test perturbation included).

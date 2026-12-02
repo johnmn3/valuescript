@@ -458,6 +458,71 @@
   [r]
   (get (second (source-entry (:source r))) (after-colon (:span r))))
 
+;; ── the freshness gate's records clause (scripts/check-artifact-freshness: its python3 heredocs over records.py) ──
+
+(defn- second-word
+  "the second run of non-whitespace bytes of x (Python bytes.split()[1:2]), or \"\""
+  [x]
+  (let [n (count x)
+        ws? (fn [c] (or (= c 32) (<= 9 c 13)))
+        skip (fn [i w?] (loop [i i] (if (and (< i n) (= w? (ws? (.charCodeAt x i)))) (recur (inc i)) i)))
+        a (skip 0 true) b (skip a false) c (skip b true) d (skip c false)]
+    (subs x c d)))
+
+(defn- head-60
+  "the first line of x, its first 60 bytes, as Python's .decode('utf-8', 'replace') writes them: a character the cut
+   leaves incomplete becomes U+FFFD"
+  [x]
+  (let [e (find-bytes x "\n" 0) l (if (< e 0) x (subs x 0 e)) l (if (> (count l) 60) (subs l 0 60) l) n (count l)
+        lead (loop [i (dec n) k 0] (if (and (>= i 0) (< k 3) (= 0x80 (bit-and (.charCodeAt l i) 0xc0))) (recur (dec i) (inc k)) i))
+        c (if (>= lead 0) (.charCodeAt l lead) 0)
+        need (cond (= 0xc0 (bit-and c 0xe0)) 2 (= 0xe0 (bit-and c 0xf0)) 3 (= 0xf0 (bit-and c 0xf8)) 4 :else 1)]
+    (if (and (>= lead 0) (> need 1) (< (- n lead) need)) (cat* (subs l 0 lead) (b/byte-str 0xef) (b/byte-str 0xbf) (b/byte-str 0xbd)) l)))
+
+(defn defdrift
+  "check-artifact-freshness's records clause: per corpus file `f`, the definitions of the records tree `root` whose span
+   is no top-level form of `now`/f (CHANGED-DEF, by name), the forms of `now`/f that are neither a form of `land`/f, nor
+   a record's span, nor the new text of a changed definition (NEW-FORM, its first line's first 60 bytes), then
+   `FILE <f> <changed> <new> <records>` — `FILE <f> absent 0 0` when `now` lacks f -> 0"
+  [root now land corpus]
+  (let [forms (fn [base f]
+                (when-let [t (read-bytes (join-path base f))]
+                  (reduce (fn [[m ks] [s e]] (let [x (subs t s e) d (sha x)] [(assoc m d x) (if (contains? m d) ks (conj ks d))]))
+                          [{} []] (split-forms t))))
+        spans (reduce (fn [sp [_ _ raw]]
+                        (let [r (read-record raw)]
+                          (if (:span r)
+                            (let [k (cat* "vs/" (:source r) "")] (assoc sp k (conj (get sp k []) [(after-colon (:span r)) (:name r)])))
+                            sp)))
+                      {} (all-defs root))]
+    (doseq [f corpus]
+      (let [fnow (forms now f) fl (or (first (forms land f)) {})]
+        (if (nil? fnow)
+          (println (cat* "FILE " f " absent 0 0"))
+          (let [[fm ks] fnow
+                rec (get spans f [])
+                have (set (map first rec))
+                ch (sort-strs (vec (keep (fn [[dg n]] (when-not (contains? fm dg) n)) rec)))
+                short (set (map (fn [n] (let [i (index-of-byte n 47 0)] (if (< i 0) n (subs n (inc i))))) ch))
+                new (filterv (fn [dg] (and (not (contains? fl dg)) (not (contains? have dg))
+                                           (not (contains? short (second-word (get fm dg))))))
+                             ks)]
+            (doseq [n ch] (println (cat* "CHANGED-DEF " f (cat* " " n ""))))
+            (doseq [dg new] (println (cat* "NEW-FORM " f (cat* " " (head-60 (get fm dg)) ""))))
+            (println (cat* "FILE " f " " (str (count ch)) " " (str (count new)) " " (str (count rec))))))))
+    0))
+
+(defn perturb-form
+  "the freshness gate's PERTURB_FORM self-test: ` nil` inserted before the closing bracket of the file's first `(defn `
+   form (records.py split_forms), the file rewritten -> 0"
+  [path]
+  (let [t (or (read-bytes path) (die 1 (cat* "perturb-form: no file " path)))
+        [s e] (or (first (filter (fn [[s e]] (starts? (subs t s e) "(defn ")) (split-forms t)))
+                  (die 1 (cat* "perturb-form: no (defn form in " path)))
+        j (dec (+ (find-bytes t (subs t s e) 0) (- e s)))]
+    (write-bytes! path (cat* (subs t 0 j) " nil" (subs t j)))
+    0))
+
 ;; ── the instruction walk (wasmlite's $lk_rewrite _step: a memarg is two LEBs) ───────────────────────────────────
 
 (def ^:private op-class
@@ -648,6 +713,12 @@
 (defn- minter-line "[the record's first `minter ` line] (records.py parse_minter's line), or []" [raw]
   (let [i (if (starts? raw "minter ") 0 (let [j (find-bytes raw "\nminter " 0)] (if (< j 0) -1 (inc j))))]
     (if (< i 0) [] [(subs raw i (line-end raw i (count raw)))])))
+
+(defn minter-of
+  "[primary cutoffs diverged] of a record's text (records.py parse_minter(raw, full=True)), [\"unknown\" [] []] when it
+   names no minter"
+  [raw]
+  (or (parse-minter (minter-line raw)) ["unknown" [] []]))
 
 (defn- leaf-clos
   "the lifted closures the record's leaf lines name (records.py's `\"(clo-[0-9a-f]{16})\"$` on each `leaf ` line), in
