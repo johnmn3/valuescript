@@ -2560,3 +2560,12 @@ Evidence (fresh depth-1 clone of main 6a46e95dd, fresh XDG_CACHE_HOME, linux-x86
 - Runs: 46815645812 (bec3ed349a, the REPL fix) is queued behind four superseded runs; cancelling them is refused to me too.
 Next: one merged tree (main 6a46e95dd + release bec3ed349a), the front re-minted once, pushed to release/r8-clang-wasm -> its pack -> pins -> main. Then the Windows pin (windows-x86_64 packed green in 46803357166 and 46807758993).
 Blocked: the runner queue (four superseded engine-prebuilt runs I cannot cancel).
+
+
+## 1brc — 00:41 ET (main restored to the pinned tree)
+Lane: R8 clang.wasm / first run (Perf-C)
+Gate: main moves only to a commit whose front and engine every pin has artifacts for (John, 00:3x ET: "I was only pulling when artifacts existed")
+Moved: main 6a46e95dd -> f9f7478b2d (a fast-forward; its tree is exactly 4420a1ad82's, the tree the pins carry). release/r8-clang-wasm unchanged at bec3ed349a.
+Evidence: 6a46e95dd's front a44fe5767c50 had no artifact in any pin: fresh clone `bin/vs --help` 165,711 ms compiling 1,338 C files; John's Mac `bin/vs` went to the darwin-aarch64 compile path. Charged to me.
+Next: the records work (perfc/records-vs) goes to release/r8-clang-wasm, merged with bec3ed349a, the front re-minted once; it reaches main only after its pack is pinned on every host.
+Blocked: none
