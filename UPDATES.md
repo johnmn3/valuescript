@@ -97,3 +97,40 @@ Newest entry at the bottom. Each: Lane / Gate / Moved / Evidence / Next / Blocke
   and everything from row 10 native: the background build is whole-program, and its latency — not the promotion
   threshold — is what a cold run pays. Build-phase timings follow.
 - **Blocked:** nothing.
+
+---
+
+## 2026-12-02 1:20 PM ET — READY, and the corrected baseline: native ×22.3, wasmtime ×28.2
+
+READY bench/research dc6d411c9c7ef08a7bd0385d420dfe0002cf08d9 — the scoreboard no longer dies on a ratio under 0.1, scores `--engine native|wasmtime|both` warm, and four rows that measured no work are fixed — named tests: `scoreboard --self-test` 17/17; the tool on both engines over a fresh clone, 3 processes a side: answers 31/31 native, 31/31 wasmtime, exit 0
+
+- **Lane:** bench (Q3). **Gate:** checkpoint 1 of RESEARCH-PLAN §5, with the rows valid.
+- **Moved:**
+
+  | | native (warm, the product path) | wasmtime leg |
+  |---|---|---|
+  | the fixed tool, the rows as first written (12:12 PM) | ×8.1 | ×15.7 |
+  | **the fixed tool, the four rows fixed (12:55 PM)** | **×22.3** | **×28.2** |
+
+  ×22.3 is the number to plan against: 9 rows are at or under the JVM on native (the typed loops, the direct calls),
+  22 are over it, 20 of them by ×18 to ×1,424 (record-new ×1,424, char-scan ×842, list-walk ×685, multimethod ×563,
+  alloc-map2 ×510, vec-assoc ×365, protocol-mono ×365 …). The table is BENCH-VALIDITY.md §4.
+- **To verify on a clean tree** (what the coordinator runs):
+  1. `bin/vs compile bench/perfc/scoreboard.vs -o <work>/scoreboard.wasm`
+  2. `vs-aot --host --inherit-env --dir /::/ <work>/scoreboard.wasm --self-test` → `17/17 pass`, exit 0
+  3. `vs-aot --host --inherit-env --dir /::/ <work>/scoreboard.wasm --root <fresh clone> --engine both --runs 3
+     --cache <fresh dir>` → two `GEOMEAN` lines, answers 31/31 each, exit 0 (about 18 minutes on this 4-core box).
+  It changes `bench/perfc/scoreboard.vs` and `bench/perfc/prim_rows.clj` only (plus docs and receipts); no product code.
+- **Evidence:** tree `bench/research` 3e384b41c87d (the rows and the tool are unchanged since), fresh depth-1 clone,
+  fresh XDG_CACHE_HOME; box `vm` Xeon 2.10 GHz, 4 cores; load 0.87 → 1.38; native pin.unpacked 129d671317a4, wasmtime
+  45.0.1, openjdk 21.0.13.1, Clojure 1.12.7; 12:55–1:13 PM ET. Receipts:
+  `bench/perfc/runs-2026-12-02/baseline-fixed-rows/{run.log,rows.tsv}`.
+- **Also on the branch (3a213986aca):** `perf` profiles of all 31 rows and 19 gates on warm native with named frames
+  (`bench/perfc/runs-2026-12-02/prof/`: a report per op, the folded stacks, an op × mechanism matrix, `q.py`). For the
+  Q1/Q5 seats: the native side of the attribution exists; the tally is on the stack for 30–76 % of nearly every slow
+  row, SHA/seal 43–58 % of the construction rows, and three taxes PLAN.md does not name show up — the keystream shim
+  `ks_load32` (10–42 % self on many rows), generic `values-equal` on type tags inside core's `nth`/`first` (48–51 %
+  of `.charAt` and `(first l)`), and loops whose own counters go generic after one untyped call.
+- **Next:** the levers (each with its measured share and a skeptic's check), the engine-tier build timings, the hand
+  gates; then ATTRIBUTION.md's Q6 section.
+- **Blocked:** nothing.
