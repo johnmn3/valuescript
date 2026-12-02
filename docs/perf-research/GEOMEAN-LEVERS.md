@@ -201,6 +201,11 @@ runtime reads headers or strings; generic equality is 15–48 % of the rows that
 - Skeptic's cautions: aget's scope is opened *marking* (it sets a read-floor bit every open), so the inline close
   must clear it; aset's scope is not a marked one and has a different cause that nobody read; lazy-map-reduce's fold
   runs through closures no proof covers. The read floor must hold (`docs/memory-model.md`).
+- Measured after the skeptics (§6, BENCH-VALIDITY.md §8): `rem` and `quot` by a constant are a third cause on their
+  own — the loop of `(+ acc (rem i 1000))` opens and closes a scope every iteration (9.03 ns against 0.43 for
+  `bit-and`), though the arithmetic is typed and the divide is a multiply-shift. The proof takes a call as pure only
+  when `w5-sc-numeric-call?` knows it (`jit_wasm.vs` 11600, 11631); `VS_RUNG=why` prints the node that blocks an
+  elision (`SCOPE-OPEN … first-impure=…`, 11596). aget-long and aset-long need the `rem` proof AND the array arm's.
 - Refused route: a per-thread data stack for scope temporaries (PLAN §0: an arena).
 
 **T3 — the tally's own bookkeeping.** *kernel-tally* · ceilings; the removable part is unknown until measured.
@@ -378,6 +383,7 @@ Each is one function or one emitter arm; the share is of the row named, on the p
 | a literal-keyword map read as one row; the keyword carries its hash | core.vs:5397–5405 | kw-lookup about 4 % (the hash) + 10 % (the tests before the probe) |
 | no class-name string compare per element when a vector's seq cells are built | core.vs:6378 | vec-seq-walk 4.9 % |
 | the multimethod state read once per call | program_runtime `mfn_call` | inside multimethod-call's 71 % (not separable in the profile) |
+| `rem` / `quot` by a constant counted pure by the scope proof | emitter `w5-sc-numeric-call?` (`jit_wasm.vs` 11600) | 8.6 ns an iteration of any typed loop that divides by a constant (gate rem-const 9.03 ns against and-const 0.43); a precondition of T2 on aget-long and aset-long |
 
 ### 4.4 Dropped, unsupported, refused
 
@@ -512,8 +518,14 @@ Each gate is a row's loop with one thing changed, measured on main after the vie
 - **What typed array code costs today.** A walk over a long-array by index is 8.8 ns an element and a counter kept in
   an array slot 9.5 ns an update — ×450–×650 under a seq walk (4.0–5.8 µs an element) and a `swap!` (5.1 µs), and
   still ×1.8 and ×22 over the JVM. A second read in the same iteration adds 1.9 ns to aget-long's 9.2: about 7 ns of
-  that row is per iteration, not per read. Whether
-  the `(rem i 1000)` of those loops is a hardware divide is the question of `bench/perfc/rem_gates.clj` (§9).
+  that row is per iteration, not per read.
+- **`(rem i 1000)` costs a scope, not a divide** (probe `bench/perfc/rem_gates.clj`, BENCH-VALIDITY.md §8). A typed
+  loop over `(+ acc (rem i 1000))` costs 9.03 ns an iteration on native and 10.3 on the leg; the same loop over
+  `(bit-and i 1023)` costs 0.43 and 1.06 (JVM 0.87 and 0.73). The native code multiplies and shifts — no divide
+  instruction — but the loop calls `leg:r.so` and `leg:r.sc` every iteration, which the `bit-and` loop does not.
+  `quot` the same (7.92 ns). So the two array rows have three separate causes of their per-iteration scope — the
+  `aget` (opened marking), the `aset`, and the `rem` — and each costs the whole 8.6–8.8 ns alone: aget with a mask
+  in place of the `rem` is 8.76 ns, aset with a mask 8.59. T2 moves those rows only when it proves all of them.
 - **Not chosen today.** A pair held in two locals is free (the loop folds). A carried two-element vector costs
   2,635 ns whether or not its elements are declared `long`: no tuple is picked. A deftype built and called through
   its method each iteration: 3,438 ns.
@@ -551,8 +563,8 @@ The scoreboard was repaired twice on 12-02 because a row stopped doing its work 
 By the coordinator's ruling (12-02, 2:12 PM ET) the scoreboard now prints three more rows beside the 31, with their
 own geomean and outside the headline: a record, a two-key map and a two-element vector, each built and stored through
 an atom every iteration (the atom an argument, so eliding a frame-local atom cannot empty them). Built and stored
-costs 7.3–13.9 µs against the JVM's 20–28 ns (BENCH-VALIDITY.md §5, §7). The target stays on the 31; these three
-are where P1, P9 and T6 show up when a value must exist.
+costs 7.4–14.3 µs against the JVM's 24–27 ns: STORED GEOMEAN native ×400, wasmtime ×453 (BENCH-VALIDITY.md §7).
+The target stays on the 31; these three are where P1, P9 and T6 show up when a value must exist.
 
 A defect met while building those rows: a value replaced in an object-array slot is not freed, and a loop doing
 that ends "out of memory: no memory left in the slab" (`runs-2026-12-02/v2/vs-native-run1-oom.txt`). The atom's write
@@ -565,7 +577,9 @@ is the store that frees. Routed to Perf-C by the coordinator.
 - T7: the native build with the kernel as one translation unit.
 - T9: the guarded wrappers' self time.
 - The cursor's per-step cost (P5) and whether chars are canonical blocks (T5 for chars, P7, P10).
-- Why aset-long's loop opens a scope; what `U_1503` under `lookup-value` does on the protocol rows.
+- Why aset-long's loop opens a scope with no `rem` in it (gate aset-and), and which node of a `rem` fails the
+  purity proof (`VS_RUNG=why` names both); what `U_1503` under `lookup-value` does on the protocol rows.
+- How far the headline's ±4 % run-to-run spread narrows with more processes a side (BENCH-VALIDITY.md §7).
 - The front's compile latency (32 s for a 100-line program), outside the scoreboard.
 - §4's shares on main after the views, lever by lever: they are the profiled tree's (82d7f54737). §3 and §5 are
   re-profiled on main and agree for the rows the landing did not touch; the two record rows were rewritten in

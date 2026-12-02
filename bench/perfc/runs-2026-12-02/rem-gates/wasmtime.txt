@@ -1,0 +1,14 @@
+== prime 03:21:55 PM ET load 1.82 1.44 1.67
+ROW aset-and 999 med 11.681 min 11.482
+DONE
+== wasmtime 03:22:05 PM ET load 1.69 1.42 1.66
+ROW long-add 4999950000 med 1.60843 min 0.93736
+ROW rem-const 49950000 med 10.29621 min 10.06916
+ROW quot-const 4950000 med 10.3451 min 10.21741
+ROW and-const 51031728 med 1.06165 min 1.01034
+ROW aget-rem 0 med 12.29493 min 11.81162
+ROW aget-and 0 med 11.11178 min 10.90254
+ROW aset-rem 99999 med 12.56419 min 11.89177
+ROW aset-and 99303 med 10.7742 min 10.62673
+DONE
+== end 03:22:14 PM ET load 1.66 1.43 1.66
