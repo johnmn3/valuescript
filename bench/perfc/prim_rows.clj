@@ -39,8 +39,14 @@
 (defn vec-nth [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
 (defn vec-conj [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v))))
 (defn vec-assoc [n v] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) i)) (count v))))
-(defn record-field [n] (let [r (R. 5 2)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc))))
-(defn record-new [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b (R. i 2)))) acc)))
+;; record-field, record-new — REWRITTEN 2026-12-02 after the views landed (main 87094f05d3; BENCH-VALIDITY.md §5; probe
+;; bench/perfc/v2_rows.clj). As first written they stopped doing work on VS: the field of a let-constant record and the
+;; constant field :b of a record that never leaves its expression fold away (0.007 / 0.006 ns on native, the empty-loop
+;; signature). Where the record must exist nothing got cheaper (a field read of a record passed in: 909 ns; a record
+;; carried to the next iteration: 11,729 ns). Now the read's record is an argument made at run time, and the built
+;; record is carried to the next iteration and read there.
+(defn record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
+(defn record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
 (defn str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
 (defn char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
 (defn aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))
@@ -76,7 +82,8 @@
         s (apply str (map (fn [i] (if (= 0 (rem i 7)) "a" "b")) (range 1000)))
         a (long-array 1000)
         m3 (zipmap [:a :b :c] (map inc (range 3)))   ;; kw-lookup's map, built at run time: {:a 1 :b 2 :c 3}
-        ka (keyword (str "a"))]                      ;; kw-eq's keyword, made at run time: :a
+        ka (keyword (str "a"))                       ;; kw-eq's keyword, made at run time: :a
+        rr (R. (+ 5 (rem n 7)) 2)]                   ;; record-field's record, made at run time
     (row "long-add" n #(long-add n))
     (row "double-add" n #(double-add n))
     (row "double-mul-add" n #(double-mul-add n))
@@ -94,7 +101,7 @@
     (row "vec-nth" n #(vec-nth n v))
     (row "vec-conj" n #(vec-conj n))
     (row "vec-assoc" n #(vec-assoc n v))
-    (row "record-field" n #(record-field n))
+    (row "record-field" n #(record-field n rr))
     (row "record-new" n #(record-new n))
     (row "str-concat" n #(str-concat n))
     (row "char-scan" n #(char-scan n s))

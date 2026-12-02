@@ -39,8 +39,8 @@
 (defn vec-nth [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
 (defn vec-conj [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v))))
 (defn vec-assoc [n v] (loop [i 0 v v] (if (< i n) (recur (inc i) (assoc v (rem i 1000) i)) (count v))))
-(defn record-field [n] (let [r (R. 5 2)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc))))
-(defn record-new [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b (R. i 2)))) acc)))
+(defn record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
+(defn record-new [n] (loop [i 0 r (R. 0 0)] (if (< i n) (recur (inc i) (R. i (:a r))) (+ (:a r) (:b r)))))
 (defn str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))
 (defn char-scan [n s] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= (.charAt ^String s (rem i 1000)) \a) (inc acc) acc)) acc)))
 (defn aget-long [n ^longs a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (aget a (rem i 1000)))) acc)))
@@ -96,6 +96,7 @@
         a (long-array 1000)
         m3 (zipmap [:a :b :c] (map inc (range 3)))
         ka (keyword (str "a"))
+        rr (R. (+ 5 (rem n 7)) 2)
         c (.charAt ^String s 0)
         k ka
         g (case op
@@ -116,7 +117,7 @@
             "vec-nth" #(vec-nth n v)
             "vec-conj" #(vec-conj n)
             "vec-assoc" #(vec-assoc n v)
-            "record-field" #(record-field n)
+            "record-field" #(record-field n rr)
             "record-new" #(record-new n)
             "str-concat" #(str-concat n)
             "char-scan" #(char-scan n s)
