@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-deftype
 source src/vs/analyzer.vs
 span sha256:dbf1df1d613c852193d61bf6f8d251c788af2a8e7501b753a2e0350fb6863e3c 4208
-module fn fn.wasm sha256:f86d6374d038c881bb62e6341d5e01e5e5ae43ceab9bd63dc74e630a7e16060c 5680 kind=1
+module fn fn.wasm sha256:532c121c95dc754293ee5a369b4f71bf35de2c8a15187ac39ca9cf2960f4e1ae 5796 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "--vs-field/"
@@ -39,9 +39,13 @@ leaf fn 32 "--vs-java"
 leaf fn 33 "vs.analyzer/leg-fields-add!"
 leaf fn 34 "vs.analyzer/java-deftype-form"
 leaf fn 35 "vs.analyzer/native-field-hints"
-leaf fn 36 "vs.macros/expand-deftype-leg-kh"
+leaf fn 36 "prog-h-field-cell"
+leaf fn 37 "vs.core"
+leaf fn 38 "vs.reader-host/sym"
+leaf fn 39 "vs.macros/expand-deftype-leg-kh*"
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/leg-field-names
 inline vs.analyzer/view-type-add!
+inline vs.macros/expand-deftype-leg-kh
 layout value
 minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
