@@ -2469,3 +2469,17 @@ Evidence:
 - Not fixed, stated: a later pull that changes a packed module but no engine source is not re-fetched (bin/vs fetches only when out/vs is missing or stale). It needs a pin stamp checked by bin/vs; no engine change, so it does not need a pack.
 Next: run 46799489589's gates -> pins on claude/tender-planck-1wi4kq -> fresh-clone and pulled-checkout runs here -> READY.
 Blocked: none
+
+## 1brc — 22:25 ET (linux-x86_64 on the candidate: both user flows, measured; darwin waits on run 46799489589)
+Lane: R8 clang.wasm / first run
+Gate: a fresh clone AND a pulled checkout answer with no compile on every pinned host · linux-x86_64 green here (base pack); darwin-aarch64 packing in run 46799489589 (its job started 10:01 PM ET; 48 min last time)
+Moved: claude/tender-planck-1wi4kq 009a3deae3 -> 8ae1610bda = release/r8-clang-wasm 79a2cceeca + a6fd7cdf5d (bin/vs + fetch.sh: a pull that brings a new pack fetches it; a stamp, no engine source) + 8ae1610bda (linux-x86_64 pin). r8-artifacts/engine-native 426a171c4a -> cdf4dab362 (the linux base pack, pushed by me). NOT READY: its darwin-aarch64 pin is still the pack of 1d015e06cf, stale for these engine sources.
+Evidence (this box, linux-x86_64, 4 cores, no wasmtime on PATH, `bin/vs` as typed, fresh XDG_CACHE_HOME, the published pin):
+- Fresh depth-1 clone of 8ae1610bda: first `bin/vs -e "(+ 1 2 3)"` -> 6 in 4,043 ms; then 246 and 256 ms (unseen form) while the snapshot builds; the snapshot published after ~16 s with no compile; then 35, 23 (unseen form), 22 ms. `bin/vs --version` 844 ms ("the front is the committed seed"), `--help` 303 ms.
+- A clone of main 009a3deae3 that ran -e and --help (so it holds main's engine and a cached front), then `git pull` to 8ae1610bda: `bin/vs --help` 4,597 ms — the stale engine replaced by the pin, "the front is the committed seed", no rebuild, no compile — then 305 ms; -e 322 and 240 ms.
+- The same flows on main today: every call 2.7–2.9 s; a pulled checkout of the old release tip rebuilt the front (4.5 min) and then needed its C compiled.
+- gate-fresh-clone.sh on the base pack, compilers and wasmtime forbidden: snap-verify PASS (first -e 3; snapshot published natively after 18 s; six of six forms; snapshot -e 20–22 ms wall). gate.sh on it: version, help, help-h, describe, eval-form, eval-form-long, count PASS; the paths that need the fixture's or the REPL's modules fail, as a base pack must (it carries none; its GAPS file says so). The full packs are run 46799489589's.
+- The linux pack built with no C compile: every object was reused by content key from the pack of the same sources, and it is the real build-and-pack.sh (ENGINE_PREBUILT_ONLY=base), snap_objects included.
+- Windows, diagnosed (the pack now prints the compiler's log): MSYS2 gcc 15.2 as.exe, "can't write 105 bytes to section .rdata … file too big" on the front's module.c — a COFF object over the small-object limits; it needs -Wa,-mbig-obj. Not in this change (the flag is in vs-aot.c's recipe, an engine source; it goes with the next engine change or as a CC wrapper in the pack script).
+Next: the darwin-aarch64 job of 46799489589 -> its artifact published and pinned -> READY for claude/tender-planck-1wi4kq. Then the full linux pack when its job passes.
+Blocked: none
