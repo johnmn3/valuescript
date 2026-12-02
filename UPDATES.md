@@ -2548,3 +2548,15 @@ Evidence:
 - The REPL's 1.3 s: not profiled. This box has no packed REPL (base pack); run 46799489589's linux-x86_64 pack is the first that will.
 Next: (1) 46803357166's darwin-aarch64 (macOS 11 target, main's engine sources): if its gate matches, a pin-only change for main. (2) 46807758993's darwin-aarch64 -> publish, pin, READY for the candidate. (3) the REPL start, profiled on the full linux pack.
 Blocked: none
+
+
+## 1brc — 00:40 ET (Perf-C takes the R8 lane; main moved; a regression I caused, being fixed)
+Lane: R8 clang.wasm / first run (Perf-C, from the 23:20 ET holder)
+Gate: a fresh clone AND a pulled checkout answer with no compile on every pinned host · RED on main 6a46e95dd for front commands
+Moved: main 4420a1ad82 -> 6a46e95dd (John: "Bank those fixes to main"; perfc/records-vs: the Python records tools deleted, records.vs 2x faster, a re-minted front seed). release/r8-clang-wasm bec3ed349a (the REPL fix) is being merged with it now.
+Evidence (fresh depth-1 clone of main 6a46e95dd, fresh XDG_CACHE_HOME, linux-x86_64, cc present, `bin/vs` as typed):
+- -e: (+ 1 2 3) 6 in 6,161 ms (the pinned engine fetched), then 224, 224, 219 ms; unseen (* 6 7) 255 ms.
+- `bin/vs --help`: 165,711 ms — "front.wasm: 1338 C files for linux-x86_64: 0 from the object cache, 1338 to compile". Cause: my landing re-minted the front seed without a repack, so no pin carries its object. Charged to me. On a Mac this path is clang.wasm.
+- Runs: 46815645812 (bec3ed349a, the REPL fix) is queued behind four superseded runs; cancelling them is refused to me too.
+Next: one merged tree (main 6a46e95dd + release bec3ed349a), the front re-minted once, pushed to release/r8-clang-wasm -> its pack -> pins -> main. Then the Windows pin (windows-x86_64 packed green in 46803357166 and 46807758993).
+Blocked: the runner queue (four superseded engine-prebuilt runs I cannot cancel).
