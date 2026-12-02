@@ -57,20 +57,20 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* A BASE pack of 2de18ee7c99 built on the lane's box from a clean out/ (gcc 13.3, glibc 2.39, 869 s), published as
- * r8-artifacts/engine-native 29a7b69633: the engine, the front seed, the kernel, the core variants, eval-any, eval-snap
- * and the -e snapshot's objects — not the REPL, editor or tool programs. SeniorCareMarket run 46942541001's full linux
- * pack replaces it when it passes. */
-#define ENGINE_PREBUILT_PIN_COMMIT "29a7b69633df295ded9b7c33d705c6f1eeefaa2d"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/29a7b69633df295ded9b7c33d705c6f1eeefaa2d"
+/* The FULL first-run pack of 2de18ee7c99 (main's compiler and the REPL snapshot's objects), SeniorCareMarket/valuescript
+ * engine-prebuilt run 46942541001 (ubuntu-24.04), published as r8-artifacts/engine-native 6820ebd10d. Gate on a fresh
+ * tree, compiles forbidden: 26 pass, 5 fail (compile and compile --aot of a user's file, detranspile without wabt, dist,
+ * build --plan: none a first-run path); snap-verify fail=0; repl-verify fail=0. The .zst is two parts, the .gz three. */
+#define ENGINE_PREBUILT_PIN_COMMIT "6820ebd10dea77a84c5bfdd07329d7bbd8ad375c"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/6820ebd10dea77a84c5bfdd07329d7bbd8ad375c"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "ac5c5ad6bf47a3fd821ab13726f82bfa757148402439f69aec78ec5c1986374f"
-#define ENGINE_PREBUILT_ZST_PARTS "1"
+#define ENGINE_PREBUILT_ZST_SHA256 "214073b800a67346d76052e3e6f8316e742b00e741912f510ec0d0411994a0f8"
+#define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "a5630507d1f8209f1f1b0c4584e80d7b5d4407ed2888d1343ef7605e02f52c20"
-#define ENGINE_PREBUILT_GZ_PARTS "1"
-#define ENGINE_PREBUILT_SHA256 "71f93b07645abe749b92c8d9c32851166b843323368077bf6869d3b4b4b34b7b" /* raw tar 282,296,320 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 "ef050d82fa2bdd4f4c379f5404dc73b82e1e489d8daba6a69629a53c2051282b"
+#define ENGINE_PREBUILT_GZ_PARTS "3"
+#define ENGINE_PREBUILT_SHA256 "f861b747bbb33afb3e0b6b8583e2e7de77acbb72f6b48bee4f20e7accf04622b" /* raw tar 678,758,400 B; fetched as .zst/.gz */
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
