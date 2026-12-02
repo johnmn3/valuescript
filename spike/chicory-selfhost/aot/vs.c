@@ -1487,9 +1487,29 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
     char *noc_was = noc0 ? strdup(noc0) : 0;
     if (!(sc && !strcmp(sc, "1"))) setenv("VS_AOT_NO_COMPILE", "1", 1);
     { char *av[] = {aotbin, "--build", eaw, 0}; ok = ok && snap_step(log, 0, av); }
-    { char *av[] = {aotbin, "--dir", "/::/", ew, "instrument", eaw, ean, ins, 0}; ok = ok && snap_step(log, 0, av); }
+    /* THE TWO SLOW STEPS ARE PACKED TOO. instrument (4.2 s) and bake-image (11.0 s) were 15.2 s of this build's
+     * 15.9 s (MEASURED 2026-12-01, linux-x86_64, packed -O2 objects; the build took 26 s on the macos-15 runner; on
+     * John's Mac, after every commit, "took a while to settle"), and what they write does not depend on the machine:
+     * instr.wasm is a function of eval-any and eval-snap, and snap.wasm depends on the dump only through its length
+     * (the memory's pages; baked from two dumps of different trees, cwds and environments it is the same bytes). The
+     * engine pack carries both (<aot>/prebuilt/eval-any/instr.wasm and snap.wasm, with snap.dumplen: the dump length
+     * that snap.wasm was baked for). A dump of another length is baked here as before, and the check below — (+ 1 2)
+     * through the image — is the proof either way. */
+    { char pins[PATH_MAX + 220];
+      snprintf(pins, sizeof pins, "%s/prebuilt/eval-any/instr.wasm", self_aot);
+      if (ok && exists(pins) && copy_file(pins, ins)) dprintf(log, "instr.wasm: prebuilt %s\n", pins);
+      else { char *av[] = {aotbin, "--dir", "/::/", ew, "instrument", eaw, ean, ins, 0}; ok = ok && snap_step(log, 0, av); }
+    }
     { char *av[] = {aotbin, "--inherit-env", "--dir", "/::/", ins, 0}; ok = ok && snap_step(log, dump, av); }
-    { char *av[] = {aotbin, "--dir", "/::/", ew, "bake-image", eaw, ean, dump, bak, 0}; ok = ok && snap_step(log, 0, av); }
+    { char psnap[PATH_MAX + 220], plen[PATH_MAX + 220], want[32] = "", got[32] = "";
+      struct stat ds;
+      snprintf(psnap, sizeof psnap, "%s/prebuilt/eval-any/snap.wasm", self_aot);
+      snprintf(plen, sizeof plen, "%s/prebuilt/eval-any/snap.dumplen", self_aot);
+      if (ok && stat(dump, &ds) == 0) snprintf(got, sizeof got, "%lld", (long long) ds.st_size);
+      if (ok && *got && exists(psnap) && read_line(plen, want, sizeof want) && !strcmp(want, got) && copy_file(psnap, bak))
+        dprintf(log, "snap.wasm: prebuilt %s (the dump is %s B, as it was baked for)\n", psnap, got);
+      else { char *av[] = {aotbin, "--dir", "/::/", ew, "bake-image", eaw, ean, dump, bak, 0}; ok = ok && snap_step(log, 0, av); }
+    }
     { char *av[] = {aotbin, "--build", bak, 0}; ok = ok && snap_step(log, sop, av); }
     if (ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img))
       dprintf(log, "native image: %s + %s\n", so, img);
@@ -1590,8 +1610,9 @@ int main(int argc, char **argv) {
     if (engine_stale(self_aot, outd, why, sizeof why)) {
       fprintf(stderr,
               "vs: the native engine in %s is STALE: %s.\n"
-              "vs: %s/bin/vs rebuilds it with clang.wasm (no cc); or VS_ENGINE=wasmtime %s/bin/vs ... meanwhile\n",
-              outd, why, root, root);
+              "vs: %s/bin/vs replaces it with this tree's pinned prebuilt engine (no compile; VS_PREBUILT=0 rebuilds it "
+              "with clang.wasm instead)\n",
+              outd, why, root);
       return 78;
     }
   }

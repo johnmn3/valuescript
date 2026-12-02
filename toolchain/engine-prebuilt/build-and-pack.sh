@@ -271,6 +271,12 @@ snap_objects() {
   if ! "$VS_AOT" --dir /::/ "$es" bake-image "$d/eval-any.wasm" "$d/eval-any.names" "$d/dump.bin" "$d/snap.wasm" || ! install_obj "$d/snap.wasm" snap-baked; then
     echo "GAP: -e snapshot objects: bake-image failed" | tee -a "$dest/GAPS-$host.txt"; return 0
   fi
+  # and the two modules themselves, with the dump length the baked one is for: the clone's snapshot build copies
+  # them instead of running instrument (4.2 s) and bake-image (11.0 s), 15.2 s of its 15.9 s (vs.c snap_kick)
+  cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
+  cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
+  wc -c < "$d/dump.bin" | tr -d ' ' > "$aot/prebuilt/eval-any/snap.dumplen"
+  echo "build-and-pack: packed instr.wasm, snap.wasm and snap.dumplen ($(cat "$aot/prebuilt/eval-any/snap.dumplen") B)"
   rm -f "$d/dump.bin"
 }
 snap_objects
