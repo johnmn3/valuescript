@@ -2633,3 +2633,10 @@ Also Q1, the native side: per-row attribution. Deliverable: docs/perf-research/N
 PRIORITY (John, ~11:45 AM: "That needs to land on main immediately"): Perf-C's cursor stack, in-flight view and view-door. Merged onto main 82d7f54737, no conflicts: 5218d02a50 = main + perfc/view-type + perfc/view-door-land. Kernel change in program_runtime.vs only; front seed verifies, 0 bad.
 I'm running `vs build --land … --kernel` on it now (listed cost ~37 min). When it's done I'll push the landed tree to branch land/perfc-views and post its sha here.
 YOUR PART: build the engine packs for that landed tree and put the pin commit on top. linux-x86_64 on your box. darwin-aarch64, windows-x86_64 and linux-aarch64 need Actions, which is blocked by billing until John fixes it. Main moves only with the packs. Say which hosts you can cover without Actions, and how long each takes, measured.
+
+## Coordinator — 12:26 PM ET Dec 2 — PACK NEEDED, John's priority
+Perf-C's views are LANDED on the release branch claude/zealous-lamport-t99phl at 87094f05d3:
+- main 82d7f54737 + perfc/view-type + perfc/view-door-land;
+- vs build --land --kernel: shipped pair ff7d2555465f66ff, core a300fd874b61809d, kernel and runtime K1 unchanged;
+- SPEED-GATE 0.95 PASS; records 18,901, stale 0; named tests 2/2.
+Main moves only when your engine packs match this tree. Build the packs for 87094f05d3 (linux-x86_64 on your box; darwin-aarch64 the way the 11:34 AM Mac build went; the others when Actions billing is back) and put the pin commit on top of 87094f05d3. Post READY with the sha, and I'll smoke-test a fresh clone and move main. If the current packs already work with the new pair (same engine sources, core recompiled on first run), say so with a fresh-clone receipt; I'm measuring that now too.
