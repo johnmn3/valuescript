@@ -1,0 +1,22 @@
+# bench seat measurement driver (not pipeline): the timing half of lto.sh. The three builds exist (o2, thin, full);
+# this times the same ops on each and on the product's own module.so, one process an op, 4 s each.
+# vs-load splits its `--dir host::guest` argument in place, so /proc/<pid>/cmdline shows it as two strings; the launch
+# line is rebuilt here with the pair joined again.
+# Run under the exclusive heavy lock: flock /home/user/m/heavy.lock bash /home/user/m/lto/lto-time.sh
+set -u
+L=/home/user/m/lto; T=/home/user/m/c5; X=/home/user/m/xdg5
+LOAD=$T/spike/chicory-selfhost/aot/out/vs-load
+SO=$(sed -n 5p $L/cmdline.txt); W=$(sed -n 6p $L/cmdline.txt)
+exec > $L/lto-time.txt 2>&1
+export XDG_CACHE_HOME=$X VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1
+echo "== start $(TZ=America/New_York date '+%I:%M:%S %p ET') load $(cut -d' ' -f1-3 /proc/loadavg)"
+echo "launch: $LOAD --dir $T::/ <module.so> $W <op> 100000 4"
+run() { [ -f "$1" ] || { echo nan; return; }; r=$(cd $T && timeout 90 "$LOAD" --dir "$T::/" "$1" "$W" "$2" 100000 4 2>&1 | grep -E "^PROF" | awk '{print $5}'); echo "${r:-nan}"; }
+# one untimed pass first so a failure shows its message instead of a column of nan
+(cd $T && timeout 60 "$LOAD" --dir "$T::/" $L/o2/module.so "$W" long-add 100000 1 2>&1 | tail -3)
+printf "%-18s %12s %12s %12s %12s\n" op product o2 thin full
+for op in long-add defn-call-long aget-long kw-eq vec-nth kw-lookup record-field protocol-mono map-get-int char-scan list-walk vec-conj str-concat map-assoc atom-swap multimethod-call alloc-vec2; do
+  a=$(run "$SO" $op); b=$(run $L/o2/module.so $op); c=$(run $L/thin/module.so $op); d=$(run $L/full/module.so $op)
+  printf "%-18s %12.3f %12.3f %12.3f %12.3f\n" $op "$a" "$b" "$c" "$d"
+done
+echo "== end $(TZ=America/New_York date '+%I:%M:%S %p ET') load $(cut -d' ' -f1-3 /proc/loadavg)"

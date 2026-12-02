@@ -1,0 +1,46 @@
+# bench seat measurement driver (not pipeline): what cross-file inlining is worth on the native module (lever T7).
+# The SAME emitted C of prof_rows (main after the views), built with the host's clang 18:
+#   o2    the product's flags: -O2 -fPIC -ffunction-sections -fdata-sections -fvisibility=hidden -DVS_GUARD
+#   thin  the same + -flto=thin, linked by lld
+#   full  the same + -flto (one whole-program optimization), linked by lld — the upper bound of cross-file inlining
+# and the product's own module.so (clang.wasm 22, -O2) as the reference. Then the same ops timed on each.
+# Run under the exclusive heavy lock: flock /home/user/m/heavy.lock bash /home/user/m/lto/lto.sh
+set -u
+L=/home/user/m/lto; T=/home/user/m/c5; X=/home/user/m/xdg5; P=/home/user/m/prof2
+K=$X/vs/aot/859f54b913a1c04de9bcede198ac511dd5c26b4fe0f84fdb8ea6f7886b580532
+ts() { date +%s.%N; }; el() { awk -v a="$1" -v b="$(ts)" 'BEGIN{printf "%.1f s", b-a}'; }
+exec > $L/lto.txt 2>&1
+echo "== start $(TZ=America/New_York date '+%I:%M:%S %p ET') load $(cut -d' ' -f1-3 /proc/loadavg) · $(clang --version | head -1) · $(ls $K/c/*.c | wc -l) C files"
+F="-O2 -fPIC -ffunction-sections -fdata-sections -fvisibility=hidden -DVS_GUARD -w -c"
+rm -rf $L/o2 $L/thin $L/full; mkdir -p $L/o2 $L/thin $L/full
+cd $K/c
+t=$(ts); ls *.c | xargs -P4 -I{} clang $F -I. {} -o $L/o2/{}.o; echo "o2 compile: $(el $t)"
+t=$(ts); clang -shared $L/o2/*.o -o $L/o2/module.so; echo "o2 link: $(el $t) rc=$? $(stat -c %s $L/o2/module.so 2>/dev/null) B"
+t=$(ts); ls *.c | xargs -P4 -I{} clang $F -flto=thin -I. {} -o $L/thin/{}.o; echo "thin compile: $(el $t)"
+t=$(ts); clang -shared -flto=thin -O2 -fuse-ld=lld -Wl,--thinlto-jobs=4 $L/thin/*.o -o $L/thin/module.so; echo "thin link: $(el $t) rc=$? $(stat -c %s $L/thin/module.so 2>/dev/null) B"
+t=$(ts); ls *.c | xargs -P4 -I{} clang $F -flto -I. {} -o $L/full/{}.o; echo "full compile: $(el $t)"
+t=$(ts); timeout 1500 clang -shared -flto -O2 -fuse-ld=lld $L/full/*.o -o $L/full/module.so; echo "full link: $(el $t) rc=$? $(stat -c %s $L/full/module.so 2>/dev/null) B"
+# the program's launch line, read from a live run of the product's own module
+cd $T; export XDG_CACHE_HOME=$X VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1
+bin/vs run $P/prof_rows.clj long-add 100000 6 > $L/live.txt 2>&1 &
+BG=$!
+PID=""; for i in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 0.5; PID=$(pgrep -f "vs-load.*859f54b913a1" | head -1); [ -n "$PID" ] && break; done
+if [ -z "$PID" ]; then echo "FAIL: no vs-load process of the module seen"; wait $BG; cat $L/live.txt; exit 1; fi
+tr '\0' '\n' < /proc/$PID/cmdline > $L/cmdline.txt
+wait $BG
+echo "launch line: $(tr '\n' ' ' < $L/cmdline.txt)"
+SO=$(grep "module.so" $L/cmdline.txt | head -1)
+[ -n "$SO" ] || { echo "FAIL: the launch line names no module.so"; exit 1; }
+run() { # run <module.so> <op>
+  mapfile -t A < $L/cmdline.txt
+  for i in "${!A[@]}"; do [ "${A[$i]}" = "$SO" ] && A[$i]="$1"; [ "${A[$i]}" = "long-add" ] && A[$i]="$2"; [ "${A[$i]}" = "6" ] && A[$i]="4"; done
+  [ -f "$1" ] || { echo nan; return; }
+  timeout 90 "${A[@]}" 2>&1 | grep -E "^PROF" | awk '{print $6}'
+}
+echo "== timings, ns an op (each op 4 s; one process each)  load $(cut -d' ' -f1-3 /proc/loadavg)"
+printf "%-18s %12s %12s %12s %12s\n" op product o2 thin full
+for op in long-add defn-call-long aget-long kw-eq vec-nth kw-lookup record-field protocol-mono map-get-int char-scan list-walk vec-conj str-concat map-assoc atom-swap multimethod-call alloc-vec2; do
+  a=$(run "$SO" $op); b=$(run $L/o2/module.so $op); c=$(run $L/thin/module.so $op); d=$(run $L/full/module.so $op)
+  printf "%-18s %12s %12s %12s %12s\n" $op "${a:-nan}" "${b:-nan}" "${c:-nan}" "${d:-nan}"
+done
+echo "== end $(TZ=America/New_York date '+%I:%M:%S %p ET') load $(cut -d' ' -f1-3 /proc/loadavg)"

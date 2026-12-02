@@ -1,0 +1,22 @@
+== start 03:38:25 PM ET load 1.39 1.47 1.76
+launch: /home/user/m/c5/spike/chicory-selfhost/aot/out/vs-load --dir /home/user/m/c5::/ <module.so> /home/user/m/xdg5/vs/run-fast/%home%user%m%c5@@%home%user%m%prof2%prof_rows.clj@@bff7d2555465f66ff/out.wasm <op> 100000 4
+PROF long-add 4999950000 ns/op 0.46969862148325586 calls 21291
+op                      product           o2         thin         full
+long-add                  0.424        0.465        0.409        0.436
+defn-call-long            0.490        0.538        0.468        0.545
+aget-long                 9.433        9.523        8.916        8.851
+kw-eq                    22.084       21.742       14.568       16.713
+vec-nth                 840.744      776.516      590.357      606.153
+kw-lookup               807.644      817.182      630.959      593.153
+record-field            930.986      981.265      742.075      720.477
+protocol-mono          1425.186     1493.336     1213.469     1188.708
+map-get-int            2929.233     2931.161     2037.488     2152.467
+char-scan              1291.404     1225.269      877.418      851.922
+list-walk              6748.869     5469.665     4391.357     4798.802
+vec-conj               1223.134     1077.251      961.062      992.797
+str-concat             1410.727     1410.664     1055.086     1088.173
+map-assoc              2086.313     2095.271     1656.911     1629.344
+atom-swap              5319.206     4975.153     3875.317     4191.384
+multimethod-call      16247.960    16398.612    12351.050    12453.010
+alloc-vec2             2306.785     2409.311     1893.603     1811.899
+== end 03:43:30 PM ET load 1.01 1.18 1.55

@@ -42,6 +42,7 @@ of 21 on native.
 | 4 | the family paths P2–P10, each behind its gate | path | one to three rows each, by 50–98 % | multimethod by hand ÷12.5; vec-assoc by transient ÷28 | three of them (§7) |
 | 5 | T4 kernel loads without a call; T8 a def's value read once per loop | tax, kernel / native build / emitter | 18 rows by 4–35 % (a ceiling: the load stays); three rows by 9–14 % | a core fn read as a value: 431 ns | no |
 | 6 | T3, T6 the tally's and the allocator's own bookkeeping | tax, kernel | 16–22 rows by 5–27 % (ceilings) | — | one (the batched flush) |
+| 7 | T7 the native build optimizes across files (native only; no source change) | tax, native engine | every runtime row | **measured after this table was ordered:** thin link-time optimization on the same emitted C, 15 runtime rows 6–33 % faster, geomean ×0.775; about ×17.2 → ×14.4 on the headline if all 22 runtime rows take it. Its place in the order is by cost: a build recipe, no kernel or emitter change | no |
 
 In the operator's terms: **global** = T1, T2, T3, T4, T5, T6 (each on 8–22 rows); **medium** = T8, P2, P4, P5, P7, P9
 (two to five rows); **micro** = P3, P8, P10 and the list of §4.3 (one row or one function each).
@@ -261,7 +262,7 @@ runtime reads headers or strings; generic equality is 15–48 % of the rows that
 - Where the block is a number, T1 removes it first; the durable rows are those where a block must exist.
 - Rule check: free lists stay out of band, nothing zeroed, `tl_forget` before dispatch kept.
 
-**T7 — the native build inlines across files.** *native engine* · native only; size unknown until measured.
+**T7 — the native build inlines across files.** *native engine* · native only · **measured 12-02 3:22–3:43 PM ET.**
 - The module is about 560 C files compiled `-O2 -fPIC … -fvisibility=hidden`, no `-flto` (`vs-aot.c:891`); the
   kernel alone is 128 files, so `tally_scope_close → tl_desc → tally_scope_toss` and every `ks_load32` are calls.
   Immutable wasm globals are loaded from memory on every use (`ModC.java` 1293–1296): `page_of` executes a hardware
@@ -269,6 +270,42 @@ runtime reads headers or strings; generic equality is 15–48 % of the rows that
 - Bound from data already in hand: the wasmtime leg folds those globals and is still within ×1.02–×1.22 of native on
   every runtime row, so folding alone is worth a few percent. Inlining is the open part.
 - The measurement: the kernel as one translation unit, or `-flto`, on the same emitted C.
+- **Measured** (`bench/perfc/runs-2026-12-02/lto/`): the 563 C files of main's `prof_rows` module, built three ways
+  with the host's clang 18.1.3 and the product's flags — `-O2` as the product does; `+ -flto=thin` linked by lld;
+  `+ -flto` (one whole-program optimization) — and the same ops timed on each and on the product's own `module.so`
+  (clang.wasm 22, `-O2`). One process an op, 4 s each, box to itself, load 1.0–1.4. ns an op:
+
+  | op | product | -O2 | thin LTO | full LTO | thin ÷ -O2 |
+  |---|---|---|---|---|---|
+  | long-add | 0.424 | 0.465 | 0.409 | 0.436 | — |
+  | defn-call-long | 0.490 | 0.538 | 0.468 | 0.545 | — |
+  | aget-long | 9.43 | 9.52 | 8.92 | 8.85 | 0.94 |
+  | kw-eq | 22.1 | 21.7 | 14.6 | 16.7 | 0.67 |
+  | vec-nth | 841 | 777 | 590 | 606 | 0.76 |
+  | kw-lookup | 808 | 817 | 631 | 593 | 0.77 |
+  | record-field | 931 | 981 | 742 | 720 | 0.76 |
+  | protocol-mono | 1,425 | 1,493 | 1,213 | 1,189 | 0.81 |
+  | map-get-int | 2,929 | 2,931 | 2,037 | 2,152 | 0.70 |
+  | char-scan | 1,291 | 1,225 | 877 | 852 | 0.72 |
+  | list-walk | 6,749 | 5,470 | 4,391 | 4,799 | 0.80 |
+  | vec-conj | 1,223 | 1,077 | 961 | 993 | 0.89 |
+  | str-concat | 1,411 | 1,411 | 1,055 | 1,088 | 0.75 |
+  | map-assoc | 2,086 | 2,095 | 1,657 | 1,629 | 0.79 |
+  | atom-swap | 5,319 | 4,975 | 3,875 | 4,191 | 0.78 |
+  | multimethod-call | 16,248 | 16,399 | 12,351 | 12,453 | 0.75 |
+  | alloc-vec2 | 2,307 | 2,409 | 1,894 | 1,812 | 0.79 |
+
+  - Over the 15 runtime rows: thin ÷ -O2 geomean **0.775** (0.67–0.94); full ÷ -O2 0.788 — full buys nothing over
+    thin. Host clang 18 at `-O2` ÷ the product's module 0.975: the two compilers agree, so the gain is the
+    cross-file optimization, not the compiler.
+  - On the headline: 22 of the 31 rows are runtime rows; if each takes 0.775, ×17.2 → about ×14.4. The typed loops
+    do not move (they were already one function).
+  - What it cost here, 4 cores, host tools: `-O2` 26.5 s compile + 0.3 s link; thin 14.3 s + 52.6 s; full 16.7 s +
+    93.7 s. Under clang.wasm on wasmtime, and with the per-file object cache (an LTO object is bitcode; the link
+    redoes the cross-file work unless ThinLTO's own cache is kept): unknown until measured.
+  - Not separated: how much of the 22 % a handful of always-inline kernel leaves would take (`ks_load32`,
+    `tl_desc`, the scope legs) without any link-time optimization. One process an op: a cell is good to about ±8 %
+    (list-walk read 5,470 and 6,749 on two builds of the same code); the direction is the same on all 15 rows.
 
 **T8 — a def's value read once per loop.** *emitter*
 - `prog:lookup-value`: protocol-mono 14 %, protocol-bi 13 (the protocol table's var, read every call), atom-swap 9
@@ -574,7 +611,8 @@ is the store that frees. Routed to Perf-C by the coordinator.
 
 - What T1's mid-loop exit costs per iteration, and whether the guard keeps the rows' answers on non-long operands.
 - The removable part of every *part* lever: T3 (descriptor, log, flush), T4 (call against load), T6.
-- T7: the native build with the kernel as one translation unit.
+- T7: measured for whole-module link-time optimization (§4.1). Still unknown: its build cost under clang.wasm and
+  with the object cache, and how much of it a few always-inline kernel leaves would take alone.
 - T9: the guarded wrappers' self time.
 - The cursor's per-step cost (P5) and whether chars are canonical blocks (T5 for chars, P7, P10).
 - Why aset-long's loop opens a scope with no `rem` in it (gate aset-and), and which node of a `rem` fails the
