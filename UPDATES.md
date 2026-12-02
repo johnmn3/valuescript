@@ -2588,3 +2588,15 @@ Evidence:
 - Front seed re-minted (read.vs is a front source): front.wasm 88b8cc0fbe5a7299, 7,198,385 B, from the launcher's own rebuild (5m02s).
 Next: (1) linux-x86_64 pack built on this box for ea73d7d9436; (2) corpus unit: doc-find's miss scan (1.7M + its pages), generic `=` on ints (values-equal 6.7M); (3) REPL engine snapshot (the REPL is 3 processes and a 0.3 s engine init today).
 Blocked: engine-prebuilt run 46828574010 (ea73d7d943): every job "was not started because recent account payments have failed or your spending limit needs to be increased" (GitHub Billing & plans). No Mac or Windows pack can be built until that clears; main does not move without them.
+
+## R8 — 2026-12-02 ~2:45 AM ET — REPL start 256-295 ms -> 27-29 ms (snapshots, host in the launcher's process)
+
+Lane: R8 (release/r8-clang-wasm).
+Gate: REPL start < 1 ms on a fresh process · NOT MET: 27-29 ms (start, three forms, exit). `vs -e` 5.6-6.3 ms (entry 1:59 AM).
+Moved: release/r8-clang-wasm ea73d7d94368903f49779d07276c02c1283801f9 -> fb6a6d6b368c (git ls-remote verified).
+Evidence:
+- fb6a6d6b368: repl/repl.vs and repl/host.vs snap points (env reads moved to run time); eval-snap takes the point's name; host --engine-image; vs.c builds both images in the background on a REPL start with none, and runs the host IN PROCESS on its image (vsload_main), the engine spawned on its image.
+- MEASURED (linux-x86_64 box, warm entry, `printf '(+ 1 2)\n(def x 41)\n(inc x)\n:exit\n' | vs` -> 3, #'user/x, 42): 27-29 ms x4 (52 ms first); VS_REPL_SNAP=0 same entry 256-295 ms. Before: host ~150 ms own load, engine ~90 ms.
+- Tests: aot emit-heap, aot-retry, engine-stale, front-key, repl-entry PASS; cc -fsyntax-only -Wall vs.c clean.
+Next: what the 27 ms holds (two process starts, the engine's post-point start, the host's terminal setup); the corpus unit for -e (values-equal on ints 6.7M, doc-find miss 1.7M).
+Blocked: Actions billing (run 46828574010: jobs not started, "recent account payments have failed or your spending limit needs to be increased"). No pack for any platform from this branch until it clears; main stays at f9f7478b2de.
