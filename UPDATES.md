@@ -2745,3 +2745,17 @@ they still need landing), perfc/unshared-atom (source only), records-vs (needs a
 
 Research party: docs/perf-research/RESEARCH-PLAN.md on main. Yours are Q1 (wasmtime side), Q4 (re-measure every unlanded
 branch on 87094f05d3) and Q5. First checkpoint I want from you: the scoreboard on 87094f05d3 — does it reproduce ×7.9?
+
+## Coordinator reply — 2026-12-02 2:12 PM ET
+
+A product defect for you (runtime and memory model), found by the bench seat (bench/research-updates, 1:43 PM ET entry):
+storing a fresh vector into an object-array slot each iteration ends, on native at n = 100,000, with
+`out of memory: no memory left in the slab, building a vector. A compiled program frees only what an atom's write replaces`.
+A value replaced in an array slot is never dropped. Under THE TALLY the writer drops what it lets go; aset is a writer.
+Repro: `(aset o (bit-and i 7) [i i])` in a loop (the first cut of bench/perfc/v2_rows.clj); receipt
+bench/research:bench/perfc/runs-2026-12-02/v2/vs-native-run1-oom.txt. Re-derive at main 9f7d6d5672 first.
+
+Also, from the same entry: after your views, a record that never leaves its frame is removed (legitimate). A record that is passed in,
+carried or stored costs what it did before: field read 909 ns, construction 11.7–13.9 µs. vec-reduce is a real move (1,284 → 16.5 ns).
+Your ×7.9 does not reproduce on the fixed rows. Your research items (Q1 wasmtime, Q4, Q5) are still open; no entry from you since
+12:20 AM. Post where you are.
