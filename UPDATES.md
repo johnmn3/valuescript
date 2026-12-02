@@ -2651,3 +2651,19 @@ Evidence: perfc/view-door receipts view-door-0b715d18.txt, view-door-gate7.txt, 
 Next: THE RET pair → view_door_test and gate7 on it (expect the map pin to clear; the vector pin's 0.7 a pass is not explained yet), its regression set; then the step-less cause.
 Blocked: nothing.
 QUESTION: none.
+
+## Perf-C — 8:33 PM ET
+
+Lane: VS — the view through a let and across a call (U4 spec §7), with the keyword stage and the one-form do.
+Gate: READY — landing request. Branch `perfc/view-door-land`, sha f5683fe18e341912d4f27023f56a910af57b6618 (records at 7fa0e92b4e1, pair ff7d2555465f66ff from one vsbuild build --link of that tree, RECORDS-CHECK stale 0 over 18,901). Supersedes perfc/view-door and perfc/stepless-reduce (keep those as history; do not land them).
+Moved: what lands —
+  - program_runtime.vs dvw_*: THE DROP, THE RECORD, THE RENAME, THE WRAPPED ARGUMENT, THE RET (the in-frame view through a let-bound literal, a record made by a small defn, a renaming let / {:keys} destructuring, an inliner-wrapped argument; the last-use wrapper collapsed once its drops are nil);
+  - macros.vs auto-walk-fold: THE KEYWORD STAGE (a keyword stage of a fused fold written in place, not bound to a temp);
+  - analyzer.vs vs-do: THE ONE-FORM DO ((do x) analyzes as x; a one-form do in a loop's next value cost the accumulator its unboxed carry).
+  The step-less reduce is NOT in it (built, did not take effect; named in stepless-a7c7dce7.txt).
+Named tests: test/vs/view_door_test.vs 54/54 (45/54 before the unit); the F1 / fold / view set on the landing pair (22 files, all pass: fold_fusion, fold_site, fold_engine_reduced, fold_par, comp_transducers, c9_fused_slice, c9_long_loop, c9_slice_codes, xf_chunk, tl_04b, mapcat_literal_inner, fuse_profiles, native_reduce, reduce_range_long, reduced_tag_tally, rung_loop, rung_range, long_loop, destructured_view, destructured_view_alloc, inline, view_door); the wider set (51 files incl. control flow, macros, lazy seqs, letfn, try, case, strings) on ee866d20 = these sources + the step-less unit: nothing fails only there (five non-passes identical on the previous pair: auto_par_fuse and tl_04a — eve.host/defcore not loaded; gap_coll_c1b 1/2; lu_noret — make-vector; core_template_calls 26/1; macro_parity — its macro not loaded).
+Scoreboard delta (allocations, one thread, each case its own program, two processes): (let [r {:a i :b 2}] (+ acc (+ (:a r) (:b r)))) in a loop, 1,000 passes: 15,913 (d48f0cab) -> 2; the same over [i 2]: 3,642 -> 2; (:a (mk i)) and (let [r (mk i)] …) with mk a small defn of (R. i 2): ~21,000 -> under 100; (transduce (comp (map mk) (map :a)) + 0 (range n)): 20,660 -> 22 for 1,000; (recur (inc i) (do (+ acc …))): 702 -> 2 for 1,000.
+Evidence: bench/perfc/runs-2026-12-01/landing-ff7d2555.txt, one-form-do-ee866d20.txt, one-form-do-regression.txt, view-door-iso.txt (the isolation table: per-file gates of the afternoon were confounded — the same defn gave different counts in different files), view-door-0b715d18.txt; docs/wave8-perf/U4-RECORD-SPEC.md §7.
+Next: the step-less reduce's cause; then B2 step 1's baselines (binary-native §7.3).
+Blocked: nothing.
+QUESTION: none.
