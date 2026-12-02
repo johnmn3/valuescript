@@ -24,6 +24,36 @@ if [ "$me" != "$host" ] && [ "${CROSS:-0}" != 1 ]; then
 fi
 export TMPDIR="${TMPDIR:-/tmp}"
 mkdir -p "$TMPDIR" "$out" "$dest"
+# A MAC PACK RUNS ON macOS 11 AND LATER, whatever the runner's own version. clang takes its minimum from this
+# variable; without it the engine and every module.so carry the runner's version — MEASURED 2026-12-01 on the pinned
+# darwin-aarch64 pack (artifacts 4cab56a9dd, built on macos-15): LC_BUILD_VERSION minos 15.0.0 in out/vs, out/vs-aot,
+# out/vs-load and module.so — and dyld refuses them on an older macOS. The first-run clang.wasm boot already targets
+# <arch>-apple-macos11 (bin/vs, cc-wasm-boot.c); the pack now says the same.
+case "$(uname -s)" in Darwin) export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-11.0}" ;; esac
+# WINDOWS: the module's big C files need big COFF objects. MSYS2 gcc 15.2, the front's module.c (run 46798950604):
+# as.exe "can't write 105 bytes to section .rdata … file too big". vs-aot takes its compiler from $CC as one word, so
+# the flag rides in a two-line driver built here: gcc with -Wa,-mbig-obj in front of the arguments it was given.
+if [ "$host" = windows-x86_64 ] && [ -z "${CC:-}" ] && command -v gcc >/dev/null; then
+  cat > "$out/cc-bigobj.c" <<'WRAP'
+#include <process.h>
+#include <stdlib.h>
+int main(int argc, char **argv) {
+  const char **a = calloc((size_t) argc + 2, sizeof *a);
+  int n = 0, i;
+  if (!a) return 70;
+  a[n++] = "gcc";
+  a[n++] = "-Wa,-mbig-obj";
+  for (i = 1; i < argc; i++) a[n++] = argv[i];
+  a[n] = 0;
+  return (int) _spawnvp(_P_WAIT, "gcc", a);
+}
+WRAP
+  if gcc -O2 -o "$out/cc-bigobj.exe" "$out/cc-bigobj.c"; then
+    export CC="$out/cc-bigobj.exe"
+    echo "build-and-pack: windows objects through $CC (gcc -Wa,-mbig-obj)"
+  fi
+  rm -f "$out/cc-bigobj.c"
+fi
 
 # 1. the engine binaries. CI runners have a host cc; use it (VS_HOST_CC=1). clang.wasm's
 #    first-run boot is the fallback for a machine with no cc, but on Actions it failed at
