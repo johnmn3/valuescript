@@ -1148,6 +1148,73 @@ static void repl_fast(const char *front, int argc) {
  * CI ROOT — snap_dir keys on tree/cwd/env, so a fresh clone's first -e is still eval_any_run; the kick is local.
  * Not taken: -- args, -q, VS_REPL / :vs/repl, a form naming `exit` (the evaluator's exit would drop the buffered output),
  * the caches turned off (eval_slot), VS_E_SNAP=0, and (if no vs-load --image artifacts) no wasmtime (WASMTIME_BIN or PATH). */
+/* THE LOADER IN THIS PROCESS (John 2026-12-02 1:2x AM ET: sub-1 ms -e and REPL start "using the raw c launcher", and
+ * "A drip server that is always running? That's cheating"). The snapshot ran as a second process — posix_spawn of
+ * out/vs-load, its output piped back — so every -e paid two process starts and the pipe copy. MEASURED before
+ * (2026-12-02, linux-x86_64 box, bec3ed349a + host-cc engine, `vs -e '(+ 1 2 7)'`): 9.8-14.2 ms whole, vs-load alone
+ * 6.4-6.9 ms, /bin/true 1.7 ms. vs-load.c's runtime is compiled into this executable (VSRT_INPROC: its main as
+ * vsload_main) and the snapshot runs here, its stdout and stderr captured in memory files exactly as the pipes captured
+ * the child's (snap_finish_out's rule unchanged: nothing of a failed run shown). */
+#define VSRT_NO_MAIN
+#define VSRT_INPROC
+#include "vs-load.c"
+/* a capture file: an anonymous memory file (Linux), else an unlinked temporary */
+static int snap_capfd(void) {
+#ifdef __linux__
+  int fd = memfd_create("vs-e", MFD_CLOEXEC);
+  if (fd >= 0) return fd;
+#endif
+  FILE *t = tmpfile();
+  if (!t) return -1;
+  int fd2 = dup(fileno(t));
+  fclose(t);
+  return fd2;
+}
+static char *snap_readback(int fd, size_t *n) {
+  off_t end = lseek(fd, 0, SEEK_END);
+  char *b = malloc(end > 0 ? (size_t) end + 1 : 1);
+  size_t got = 0;
+  if (!b) die(71, "the run's output", "out of memory");
+  while (end > 0 && got < (size_t) end) {
+    ssize_t k = pread(fd, b + got, (size_t) end - got, (off_t) got);
+    if (k < 0 && errno == EINTR) continue;
+    if (k <= 0) break;
+    got += (size_t) k;
+  }
+  *n = got;
+  return b;
+}
+/* av (a vs-load command line) run in this process: its exit code, its stdout and stderr captured; -1 when the
+ * capture could not be set up (the caller's compiled route then) */
+static int snap_inproc(char **av, char **out, size_t *olen, char **err, size_t *elen) {
+  int argc = 0, rc;
+  while (av[argc]) argc++;
+  int sv1 = dup(1), sv2 = dup(2), f1 = snap_capfd(), f2 = snap_capfd();
+  if (sv1 < 0 || sv2 < 0 || f1 < 0 || f2 < 0) {
+    if (sv1 >= 0) close(sv1);
+    if (sv2 >= 0) close(sv2);
+    if (f1 >= 0) close(f1);
+    if (f2 >= 0) close(f2);
+    return -1;
+  }
+  fflush(stdout);
+  fflush(stderr);
+  dup2(f1, 1);
+  dup2(f2, 2);
+  rc = vsload_main(argc, av);
+  fflush(stdout);
+  fflush(stderr);
+  dup2(sv1, 1);
+  dup2(sv2, 2);
+  close(sv1);
+  close(sv2);
+  *out = snap_readback(f1, olen);
+  *err = snap_readback(f2, elen);
+  close(f1);
+  close(f2);
+  return rc;
+}
+
 static const char *SNAP_W[] = {"-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W",
                                "max-wasm-stack=67108864", 0};
 static int snap_wasmtime(char *out, size_t n) {
@@ -1336,17 +1403,19 @@ static int snap_run(int argc, char **argv, const char *head, const char *self_ao
     char *out = 0, *err = 0;
     size_t len = 0, elen = 0;
     int rc;
+    char root_dir[] = "/::/";   /* writable: vsload_main's --dir parse splits it in place, as a child's argv */
     av[n++] = load;
     av[n++] = "--inherit-env";
     av[n++] = "--dir";
-    av[n++] = "/::/";
+    av[n++] = root_dir;
     av[n++] = "--image";
     av[n++] = img;
     if (exists(hot)) { av[n++] = "--image-hot"; av[n++] = hot; }
     av[n++] = so;
     av[n++] = "snap";
     av[n] = 0;
-    rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
+    rc = snap_inproc(av, &out, &len, &err, &elen);
+    if (rc < 0) { unsetenv("VS_E_FORM"); return -1; }
     return snap_finish_out(rc, out, len, err, elen);
   }
   snprintf(f, sizeof f, "%s/snap.cwasm", dir);

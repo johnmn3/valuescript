@@ -528,11 +528,13 @@
             (recur (inc i) nm))
           :else (recur (inc i) nm))))))
 
+(def ^:private meta-heads #{"def" "defn" "defn-" "defmacro" "defonce"})   ;; built once at load, not per form
+
 (defn- capture-meta!
   "records the doc and arglists a def / defn / defmacro form carries, under ns/name"
   [v]
   (let [h (head-name v)]
-    (when (and h (contains? #{"def" "defn" "defn-" "defmacro" "defonce"} h) (symbol? (second v)))
+    (when (and h (contains? meta-heads h) (symbol? (second v)))
       (let [qn (str (ev/current-ns) "/" (name (second v)))
             more (drop 2 v)
             doc (if (and (string? (first more)) (or (= h "def") (next more))) (first more) nil)
@@ -596,11 +598,13 @@
                   :else nil)]
       (when (and (string? w) (seq w) (not (str/includes? w " "))) w))))
 
+(def ^:private special-heads #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"})
+
 (defn- refusal-text
   "a refusal of the form named `what`: a special form's own head is malformed input; any other head is a symbol the
    analyzer could not resolve"
   [what]
-  (if (contains? #{"let" "fn" "if" "def" "loop" "do" "quote" "try" "letfn" "recur" "throw" "var" "set!" "new"} what)
+  (if (contains? special-heads what)
     (str "Syntax error compiling: malformed " what " form")
     (str "Syntax error compiling: Unable to resolve symbol: " what " in this context")))
 
@@ -729,7 +733,10 @@
   ([text] (eval-text text nil false))
   ([text on-result] (eval-text text on-result false))
   ([text on-result file?]
-   (let [why (rd/check text)
+   ;; a session map carrying :no-check (the -e snapshot, toolchain/eval-any.vs) skips the REPL's own syntax check: the
+   ;; compiler's reader below refuses what it cannot read, as the compiled -e route (which never runs this check) does.
+   ;; MEASURED before (callgrind, `vs -e '(+ 1 2 7)'` in the native snapshot, 2026-12-02): 3.66M of 25.5M instructions
+   (let [why (when-not (:no-check @ev/ctx) (rd/check text))
          emit (fn [r] (when on-result (on-result r)) r)]
      (if why
        [(emit {:error (str "Syntax error reading source: " why) :read-error true})]
