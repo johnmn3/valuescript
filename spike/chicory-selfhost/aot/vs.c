@@ -1803,11 +1803,21 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   }
   fflush(stdout);
   fflush(stderr);
+  /* VS_REPL_SNAP_SYNC=1 (the engine pack, toolchain/engine-prebuilt/build-and-pack.sh): this start waits for the build
+   * and its four intermediate modules are kept, so the pack harvests their native objects and a user's first REPL start
+   * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack) */
+  const char *sy = getenv("VS_REPL_SNAP_SYNC");
+  int sync = sy && !strcmp(sy, "1");
   pid_t pid = fork();
   if (pid < 0) { rmdir(lock); return; }
-  if (pid > 0) return;   /* this start goes on to the entry's host; the build is detached */
-  setsid();
-  if (fork() != 0) _exit(0);
+  if (pid > 0) {   /* this start goes on to the entry's host; the build is detached, or waited for when sync */
+    if (sync) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+    return;
+  }
+  if (!sync) {
+    setsid();
+    if (fork() != 0) _exit(0);
+  }
   { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
   if (nice(10) < 0) {}
   char lg[PATH_MAX + 200], aot[PATH_MAX + 16], ew[PATH_MAX + 220], tool[PATH_MAX + 64], vsb[PATH_MAX + 16];
@@ -1864,7 +1874,8 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     { char *bv[] = {aot, "--dir", "/::/", ew, "bake-image", w, nm, dump, bak, (char *) POINTS[k], 0}; ok = ok && snap_step(log, 0, bv); }
     { char *dv[] = {aot, "--build", bak, 0}; ok = ok && snap_step(log, sop, dv); }
     ok = ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img);
-    unlink(ins); unlink(dump); unlink(bak); unlink(sop);
+    if (!sync) { unlink(ins); unlink(bak); }   /* sync: kept for the pack's harvest */
+    unlink(dump); unlink(sop);
     dprintf(log, "%s: %s\n", NAMES[k], ok ? "imaged" : "FAILED");
   }
   unlink(ew);
