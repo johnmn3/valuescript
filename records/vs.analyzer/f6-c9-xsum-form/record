@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/f6-c9-xsum-form
+source src/vs/analyzer.vs
+span sha256:9ecf986605479aefe095d438a98c72823bf13ab7fa92f2f129fc2c7f334fefb8 1538
+module fn fn.wasm sha256:665314d6c22ac8980adb58b720771c96a3db52d6030f9123171f302d0ccd892a 2339 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "number?"
+leaf fn 4 "vs.analyzer/f6-c9-xsum-op"
+leaf fn 5 "rs--vs-c9"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "let"
+leaf fn 8 "vs.analyzer/reader-symbol"
+leaf fn 9 "prog-h-c9-xsum"
+leaf fn 10 "vs.core"
+leaf fn 11 "vs.analyzer/accumulator-5"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "if"
+leaf fn 16 "identical?"
+leaf fn 17 "clojure.core"
+leaf fn 18 "rerun"
+leaf fn 19 "vs.fold"
+leaf fn 20 "vs.reader-host/keyword"
+leaf fn 21 "vs.analyzer/accumulator-3"
+leaf fn 22 "vs.analyzer/accumulator-4"
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

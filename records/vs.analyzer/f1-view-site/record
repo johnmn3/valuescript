@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-view-site
 source src/vs/analyzer.vs
-span sha256:406021da8a57bb8b2c07a790cf8fd2ae205db3938b51173b0be3d4494d3610a1 1189
-module fn fn.wasm sha256:09f36a1f8050cd7d3017865b8e5bcab83ddfcaedfd631166c1235a969186c5f7 5097 kind=1
+span sha256:5a5c4186eb2329cccd146801ddab309390519ab1516bbd00c3799b95974f4c3e 1685
+module fn fn.wasm sha256:242c51330df39e20f4755b285ecdaa9f9e35850e5a40a51f7340545252bbc632 5133 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "sequence"
@@ -25,18 +25,19 @@ leaf fn 18 "pure"
 leaf fn 19 "vs.analyzer/f1-arg-purity"
 leaf fn 20 "identity"
 leaf fn 21 "reduce"
-leaf fn 22 "vs.analyzer/accumulator-6"
-leaf fn 23 "vs.analyzer/f1-walk-q"
-leaf fn 24 "lookup-value"
-leaf fn 25 "deref"
-leaf fn 26 "F1-OFF"
-leaf fn 27 "?"
-leaf fn 28 "purity"
-leaf fn 29 "println"
+leaf fn 22 "vs.analyzer/f1-nored-f"
+leaf fn 23 "vs.analyzer/accumulator-6"
+leaf fn 24 "vs.analyzer/f1-walk-q"
+leaf fn 25 "lookup-value"
+leaf fn 26 "deref"
+leaf fn 27 "F1-OFF"
+leaf fn 28 "?"
+leaf fn 29 "purity"
+leaf fn 30 "println"
 inline vs.analyzer/f1-acc-into
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f1-why-off!
 inline vs.analyzer/f1-why-xs-off!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

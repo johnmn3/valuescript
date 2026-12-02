@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-classify-wit-sig
 source src/vs/analyzer.vs
 span sha256:4688378441d86014232cd45ec0f0d5667832b56fa320d0cde6f637a28c5d46a2 7412
-module fn fn.wasm sha256:3948e60f93132355e74557617c475a0e3bc373984fcb5bd80d6816d710c24db8 15560 kind=1
+module fn fn.wasm sha256:7503f0853b1aa9e837bd7eb6053b79c3073106c4e779e72d77eb5ad6177df1d7 16756 kind=1
 module clo-6dbb2043df79e266 clo-6dbb2043df79e266.wasm sha256:f98b91a1a82ecb0f6a9188fd83347292dda6c61cac59912fdd2906437455df11 1081 kind=1 cid=clo-6dbb2043df79e266 capc=0 argc=1
 module clo-c0ed40b5fbfa8c81 clo-c0ed40b5fbfa8c81.wasm sha256:b2a1e82c57fb748f0f62866780803d068b912b7468bb28138d60ff080238328b 367 kind=1 cid=clo-c0ed40b5fbfa8c81 capc=0 argc=1
 module clo-0b527051210df9a9 clo-0b527051210df9a9.wasm sha256:5fe8c0d7a87bb5b9069443d8e8030fc943675e2694cbc97303c677c2e6892f8a 367 kind=1 cid=clo-0b527051210df9a9 capc=0 argc=1
@@ -81,22 +81,23 @@ leaf fn 59 "clo-e1694fc3e3943873"
 leaf fn 60 "tuple-canon"
 leaf fn 61 "clo-4906fda12a0cecb7"
 leaf fn 62 "clo-0d22df12b1bd3944"
-leaf fn 63 "vs.analyzer/__vs-jsConcat"
-leaf fn 64 "vs.analyzer/accumulator-some?"
-leaf fn 65 "kw-prim"
-leaf fn 66 "clo-8a5c855e71b11701"
-leaf fn 67 "clo-342a8b9f7777fb70"
-leaf fn 68 "record-prim"
-leaf fn 69 "variant-result"
-leaf fn 70 "clo-26cc7f722fca2b9e"
-leaf fn 71 "variant-canon"
-leaf fn 72 "unsupported"
-leaf fn 73 "vs.analyzer/vs-wit-type-unsupported"
-leaf fn 74 "param "
-leaf fn 75 ": "
-leaf fn 76 "str"
-leaf fn 77 "result: "
-leaf fn 78 "complex shape"
+leaf fn 63 "record"
+leaf fn 64 "vs.analyzer/__vs-jsConcat"
+leaf fn 65 "vs.analyzer/accumulator-some?"
+leaf fn 66 "kw-prim"
+leaf fn 67 "clo-8a5c855e71b11701"
+leaf fn 68 "clo-342a8b9f7777fb70"
+leaf fn 69 "record-prim"
+leaf fn 70 "variant-result"
+leaf fn 71 "clo-26cc7f722fca2b9e"
+leaf fn 72 "variant-canon"
+leaf fn 73 "unsupported"
+leaf fn 74 "vs.analyzer/vs-wit-type-unsupported"
+leaf fn 75 "param "
+leaf fn 76 ": "
+leaf fn 77 "str"
+leaf fn 78 "result: "
+leaf fn 79 "complex shape"
 leaf clo-6dbb2043df79e266 0 "vs.analyzer/wit-type"
 leaf clo-6dbb2043df79e266 1 "vs.analyzer/wit-kind"
 leaf clo-6dbb2043df79e266 2 "prim"
@@ -155,4 +156,4 @@ inline vs.analyzer/vs-is-wit-string
 inline vs.analyzer/vs-type-defs-by-name
 inline vs.analyzer/vs-wit-sig-unsupported
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

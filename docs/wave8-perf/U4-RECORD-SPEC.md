@@ -83,3 +83,45 @@ Bars, in the order the work lands:
 | record-new | 25,500 ns | ≈ 12,500 | Part 1 |
 | record-new where the record does not escape the frame | — | the cost of its argument locals | §3 |
 | record-field over a flat intermediate | — | one load + M4 | §4 |
+
+## 6. John's door rule (2026-12-01) and what that day measured
+
+The rule, verbatim: "Anywhere inside an atomic transaction, we treat things as persistent. On the edges, at disk and io
+boundaries, we convert to flat. It's basically between atoms and io boundaries that we need this third representation
+to be active. disk<->atom, disk<->socket, socket<-> atom, disk<->disk, atom<->atom, etc." · "we need flat to answer for
+the handlers for all io/disk/etc. Between IO and atoms, it's pure view types that never allocate or reclaim anything."
+· "Between io and atoms, we'll do the same check to see if we're in a transaction and, if not, we always use the view
+type." It is `docs/contention-domains.md`'s frame (the doors are deref and swap; his ruling of 2026-11-21 there).
+
+So the kind of a value is decided by WHERE it is, at the doors — not by how a call site is spelled (§3 and §4 above key
+on spelling; this tree deleted a spelling recogniser once already, analyzer.vs DEFER's header, 2026-11-24).
+
+**In eve (the reference implementation of the rule; local branch perfc/view-type over eve 6f52953, staged as patches
+at `perfc/view-spike` bench/perfc/view-type/eve-staged/, receipts beside them).** eve-deftype generates a third kind,
+`Type__View`. The constructor's existing check (`*domain-sio*`) answers it outside a swap; the store builds the
+persistent kind from a view (root and nested); a read out of an atom answers the view, one field read in place and kept;
+the packer writes a view as its type's flat form. Proven by a portable test on nine hosts (JVM, babashka, jolt,
+ClojureScript, nbb, Glojure, Basilisp, jank, ClojureCLR). Construction outside a swap and reference-field reads are one
+to two orders of magnitude faster on every host timed; cached-field reads are unchanged.
+
+**On VS, what is built.** §3's in-flight form as an analyzer pass (analyzer.vs `rv-form`, pair d48f0cabdb9e5bf0): a
+value built in the function is its fields held in locals. Three processes a side: `(:a r)` summed 992-1,023 -> 1.0-2.3
+ns; `(:b (R. i 2))` 12,695-13,307 ns and 21 allocations -> 1.1-1.9 and none. It is a correct special case of the rule
+(a value that reaches no door is never built) reached by spelling, not the rule.
+
+**On VS, what is not built: the rule itself.** VS has no run-time notion of "inside a swap" for a constructor to check
+(no such word in program_runtime.vs, core.vs or thread_word.vs, MEASURED 2026-12-01), and a record outside an atom is
+still the persistent map. The VS form of the rule is §4's flat row made the record's kind between doors: a constructor
+outside a swap answers the fixed-layout struct block deftype already has (kind 2), every field read is `rt-field`'s
+load, and the persistent map is built only at a store or where a map operation needs one (§4, "Extra keys").
+What it needs, in order: (1) the swap's entry and exit marking the thread (a thread word; rule 12's conditions);
+(2) the constructor's branch on it; (3) the store door building the persistent record from a struct; (4) the map
+operations' fallback. None of it is started.
+
+**Measurements that size it** (shipped pair fa6ad04c, one thread, `(if (nil? (:f x)) …)` so no boxed sum unless said):
+the keyword read of a record that arrives as an argument 453 ns (a call of `vs.core/prog--get--2`); a struct deftype's
+ref field read in place 39 ns; `(.-b (T. i 2))` 2,551-2,682 ns where `(:b (R. i 2))` is 12,695-13,307; a boxed sum's
+add past 65,536 about 600 ns (M4) whatever the read costs. The in-place read over the PERSISTENT layout (pairs
+aa0b57c8 / bff825e5 / 8827be03, `perfc/view-rest`) is parked: it was never emitted, because THE INLINER replaces a
+small core defn by its body before the emitter runs; the kernel row as its miss path costs 3,382 ns against the keyword
+read's 453. Its receipt has the facts (bench/perfc/runs-2026-12-01/view-rest-aa0b57c8698c4be7.txt on that branch).

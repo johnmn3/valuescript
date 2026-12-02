@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/rv-read
+source src/vs/analyzer.vs
+span sha256:2e539dadc20730ff2d8a8b7cb7d2692886069f4c3bf09a7a409bf5bc49353675 859
+module fn fn.wasm sha256:2c92053cf2d34f79e423bad8e5833d0e02ba0af5030984b902998ae532786cfc 2894 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/vs-kw-text"
+leaf fn 4 ".-"
+leaf fn 5 "subs"
+leaf fn 6 "get"
+leaf fn 7 "vs.analyzer-scope/sc-lookup"
+leaf fn 8 "clojure.core"
+inline vs.analyzer/local-head?
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

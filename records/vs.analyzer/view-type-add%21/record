@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/view-type-add!
+source src/vs/analyzer.vs
+span sha256:804c4f8376f95a02165893f36eaf9d61ba17158a9ed2f35345e80afe2b2e920b 266
+module fn fn.wasm sha256:c3f055987da3690f996da9f9c8d352c10bdf280bab041f696b11b3731e03487c 878 kind=1
+leaf fn 0 "vs.analyzer/view-types"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.analyzer/mx-acc-from"
+leaf fn 6 "vs.analyzer/accumulator-3"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "reset!"
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

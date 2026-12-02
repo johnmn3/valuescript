@@ -1,0 +1,8 @@
++
+vs.core/prog--quot--2
+vs.core/prog--rem--2
+vs.core/prog--vector--1
+vs.core/prog-h-fold-deopt!
+vs.core/prog-h-xfc-sum
+vs.core/rt-ident?
+vs.macros/defn-core

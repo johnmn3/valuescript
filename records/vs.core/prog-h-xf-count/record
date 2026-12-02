@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-xf-count
+source src/vs/core.vs
+span sha256:67d738015efe3cd90e288c49716d2c1622855e4a0659e4e32afc0f63224fbd62 86
+module fn fn.wasm sha256:bd43e813558ed37ee21395033527a289919d64f5a243b2a82c149d6ed4a71ca4 1404 kind=1
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-nkind"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/num-float?"
+leaf fn 4 "vs.core/num-int?"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "vs.core/rt-floor-div"
+leaf fn 7 "vs.core/rt-idx"
+inline vs.core/num-int?
+inline vs.core/prog-h-lzcount
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

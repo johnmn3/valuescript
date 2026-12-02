@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-reduce2
 source src/vs/analyzer.vs
 span sha256:518fd832f059edbd90b407428d10dfad50b712778ffd066d8bc5884193c9fa9b 2393
-module fn fn.wasm sha256:ae49e556c385dc13eaee394bd3b0311d5aecb7836b36b0f65f3f8f43f14e7c0a 3284 kind=1
+module fn fn.wasm sha256:661a2d42f07f7040835b8c71be531e78297d8a85aacef548ba71965805241beb 3314 kind=1
 module clo-504779a08560ed64 clo-504779a08560ed64.wasm sha256:a0bca1916c601db841fc9bec71a5234295bb99b3693b1f3c3562fc9884ae3187 455 kind=1 cid=clo-504779a08560ed64 capc=0 argc=2
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -26,18 +26,20 @@ leaf fn 18 "vs.analyzer/reader-symbol"
 leaf fn 19 "vs.analyzer/accumulator-2"
 leaf fn 20 "vs.analyzer/make-vector"
 leaf fn 21 "if"
-leaf fn 22 "vs.analyzer/accumulator-3"
-leaf fn 23 "vs.analyzer/make-list"
-leaf fn 24 "vs.analyzer/accumulator-4"
-leaf fn 25 "let"
-leaf fn 26 "vs.analyzer/accumulator-1"
-leaf fn 27 "rt-accnew"
-leaf fn 28 "vs.core"
-leaf fn 29 "vs.analyzer/f1-emit-names-culprit"
-leaf fn 30 "vs.analyzer/f1-site"
-leaf fn 31 "vs.analyzer/f1-view-call?"
-leaf fn 32 "first--mark"
-leaf fn 33 "vs.f1"
+leaf fn 22 "identical?"
+leaf fn 23 "clojure.core"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/accumulator-4"
+leaf fn 27 "let"
+leaf fn 28 "vs.analyzer/accumulator-1"
+leaf fn 29 "rt-accnew"
+leaf fn 30 "vs.core"
+leaf fn 31 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 32 "vs.analyzer/f1-site"
+leaf fn 33 "vs.analyzer/f1-view-call?"
+leaf fn 34 "first--mark"
+leaf fn 35 "vs.f1"
 leaf clo-504779a08560ed64 0 "identical?"
 leaf clo-504779a08560ed64 1 "clojure.core"
 leaf clo-504779a08560ed64 2 "vs.reader-host/sym"
@@ -46,4 +48,4 @@ leaf clo-504779a08560ed64 4 "vs.analyzer/make-list"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-emit-names-ok?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

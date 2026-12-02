@@ -1,0 +1,38 @@
+vs-record 1
+name vs.core/prog-h-xfc-run
+source src/vs/core.vs
+span sha256:feafdf6f673542a547a2f9a3fabaf32db853c84011114816e1acbe905ae81104 661
+module fn fn.wasm sha256:49d7753dc2cffd88bdfb2f9f484acc1b08b6ed441ae72fb8fca67b39d09fe0ba 2355 kind=1
+module clo-a731fe70dd7855c8 clo-a731fe70dd7855c8.wasm sha256:79aeacd965417ff47699a02d31d7a6e9487c44de0f6938fe428435e6c07e9b2a 383 kind=1 cid=clo-a731fe70dd7855c8 capc=0 argc=2
+module clo-d89063c63f23a8c5 clo-d89063c63f23a8c5.wasm sha256:3c02c227662bc806fcbb34a7ad429209620cd0629f3ef9eb92ded2772386b53e 361 kind=1 cid=clo-d89063c63f23a8c5 capc=3 argc=1
+module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "vs.core/prog-h-vsum-floor"
+leaf fn 2 "lookup-value"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/prog--available-processors--0"
+leaf fn 5 "vs.core/prog-h-xfc-sum"
+leaf fn 6 "vs.core/rt-num?"
+leaf fn 7 "vs.core/rt-nkind"
+leaf fn 8 "vs.core/prog-h-c9-lim52"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/prog-h-c9-nlim52"
+leaf fn 11 "vs.core/prog-h-vd-k"
+leaf fn 12 "identity"
+leaf fn 13 "clo-a731fe70dd7855c8"
+leaf fn 14 "clo-d89063c63f23a8c5"
+leaf fn 15 "vs.core/rt-vec0"
+leaf fn 16 "vs.core/rt-vconj"
+leaf fn 17 "clo-c48f74a222a0a6a9"
+leaf fn 18 "vs.core/prog-h-fold-site"
+leaf fn 19 "\x02:vs.fold/c9-deopt"
+leaf fn 20 "vs.core/rt-ident?"
+leaf fn 21 "\x02:vs.fold/rerun"
+leaf clo-a731fe70dd7855c8 0 "vs.core/rt-nil"
+leaf clo-a731fe70dd7855c8 1 "vs.core/prog-h-c9-comb"
+leaf clo-d89063c63f23a8c5 0 "vs.core/prog-h-xfc-slice"
+leaf clo-c48f74a222a0a6a9 0 "\x02:vs.fold/rerun"
+inline vs.core/prog-h-c9-small?
+inline vs.core/prog-h-vd-los
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

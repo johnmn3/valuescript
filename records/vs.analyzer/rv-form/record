@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/rv-form
+source src/vs/analyzer.vs
+span sha256:440299366acd73427f81ec87b7524f33612bd27cb6589ba618b670e8041e792c 464
+module fn fn.wasm sha256:a185d28a01d87dcfdc297360dda10969e67572d1f759df9155da24dc9da80329 2303 kind=1
+leaf fn 0 "vs.analyzer/view-types"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/java-lowering?"
+leaf fn 4 "let"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer-scope/sc-lookup"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/rv-let-form"
+leaf fn 10 "vs.analyzer/rv-direct-form"
+inline vs.analyzer/local-head?
+inline vs.analyzer/rv-usym?
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

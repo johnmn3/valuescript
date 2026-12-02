@@ -4,6 +4,7 @@ not
 vs.core/file-slice-desc?
 vs.core/prog--vector--1
 vs.core/prog-h-c9-comb
+vs.core/prog-h-c9-one-slice?
 vs.core/prog-h-c9-seed
 vs.core/prog-h-c9-slice
 vs.core/prog-h-c9-small?

@@ -1,0 +1,9 @@
+-
+<
+=
+deref
+form-count
+form-nth
+nil?
+vs.analyzer/view-types
+vs.macros/defn-core
