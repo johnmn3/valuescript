@@ -1,0 +1,6 @@
+== compile 01:40:53 PM ET load 0.57 1.04 1.61
+compile rc=0
+scoreboard --self-test: 17/17 pass
+selftest rc=0
+== compiled 01:53:30 PM ET load 3.83 3.37 2.71
+92e3632487390a7733412d156d163f467ff514cb

@@ -1,0 +1,14 @@
+== prime 02:48:18 PM ET load 1.18 1.11 1.18
+ROW vec-assoc-transient 1000 med 3447.108 min 1342.046
+DONE
+== wasmtime 02:48:29 PM ET load 1.24 1.12 1.19
+ROW multimethod-call 150000 med 16508.55334 min 16179.44915
+ROW mm-by-hand 150000 med 1372.10061 min 1357.04185
+ROW atom-swap 4999950000 med 5494.68088 min 5387.58237
+ROW atom-swap-fn 4999950000 med 4279.74265 min 4221.26376
+ROW vol-reset 4999950000 med 4314.74187 min 4292.18278
+ROW fnval-read 100000 med 473.27115 min 467.80739
+ROW vec-assoc 1000 med 30191.48555 min 29396.50295
+ROW vec-assoc-transient 1000 med 1037.18523 min 1006.13263
+DONE
+== end 02:49:48 PM ET load 1.06 1.09 1.17

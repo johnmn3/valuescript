@@ -1,0 +1,29 @@
+== jvm 02:49:48 PM ET load 1.06 1.09 1.17
+ROW long-add 499999500000 med 0.473275 min 0.468834
+ROW vec-nth 499500000 med 10.808758 min 9.349086
+ROW nth-acc-small 992 med 10.103325 min 9.839106
+ROW nth-acc-long 499500000 med 5.899339 min 5.348407
+ROW protocol-mono 500002500000 med 4.630055 min 4.444345
+ROW proto-result-unused 1000000 med 0.193795 min 0.162799
+ROW deref-result-unused 1000000 med 1.979333 min 1.871188
+ROW aget-long 0 med 1.224495 min 1.222709
+ROW aget-shape-no-read 499500000 med 0.839471 min 0.818947
+ROW aget-2x 0 med 2.532776 min 2.384288
+ROW cell-array 5499994500000 med 0.438136 min 0.400118
+ROW walk-array 5499994500000000 med 4.89524 min 4.686178
+ROW eq-count 1000000 med 2.250377 min 2.17027
+ROW eq-small-int 1000000 med 9.678638 min 8.263132
+ROW char-ident 0 med 1.41E-4 min 1.22E-4
+ROW char-eq 0 med 2.029633 min 2.004798
+ROW pair-locals 1999997 med 1.73E-4 min 1.27E-4
+ROW vec2-long 1999997 med 18.474917 min 17.856925
+ROW deftype-new-call 499999500000 med 9.712323 min 7.286704
+ROW list-nth0 0 med 13.245351 min 12.936625
+ROW list-first-rest 1000000 med 12.102875 min 11.984915
+ROW vec-reduce 499500000 med 6.076969 min 5.051626
+ROW reduce-fn 499500000 med 5.740506 min 5.380409
+ROW charat-63 1000000 med 0.77837 min 0.773048
+ROW str-concat 6888890 med 64.154311 min 55.588824
+ROW str-of-int 5888890 med 15.904581 min 15.447842
+DONE
+== end 02:49:52 PM ET load 1.06 1.09 1.17

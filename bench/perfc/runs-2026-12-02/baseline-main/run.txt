@@ -1,0 +1,55 @@
+== fixed-rows baseline on main, start 01:53:30 PM ET load 3.83 3.37 2.71
+scoreboard: VS native primed
+scoreboard: VS wasmtime primed
+scoreboard: VS native 1/3 · 31 rows
+scoreboard: VS native 2/3 · 31 rows
+scoreboard: VS native 3/3 · 31 rows
+scoreboard: VS wasmtime 1/3 · 31 rows
+scoreboard: VS wasmtime 2/3 · 31 rows
+scoreboard: VS wasmtime 3/3 · 31 rows
+scoreboard: JVM 1/3 · 31 rows
+scoreboard: JVM 2/3 · 31 rows
+scoreboard: JVM 3/3 · 31 rows
+scoreboard: JVM answers 1/1 · 31 rows
+scoreboard: prim_rows · 2026-12-02 01:53 PM ET
+  machine: Intel(R) Xeon(R) Processor @ 2.10GHz · 4 cores · 16473200 kB · load 3.83 3.37 2.71 → 1.30 1.19 1.80
+  tree: 92e363248739 · builder ff7d2555465f66ff (the tree's shipped pair) · openjdk version "21.0.13.1" 2026-11-17
+  VS native:  native out/vs f38590be481c2b7d · pin.unpacked 34d051a1eba4 · -u VS_ENGINE VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 -u VS_WORKERS XDG_CACHE_HOME=/home/user/m/xdg5 /home/user/m/c5/bin/vs run bench/perfc/prim_rows.clj 100000 × 3 · load 1.69 2.76 2.89 → 1.00 1.61 2.33 · primed by one untimed run at n 1000 under VS_RUN_ENGINE=native
+  VS wasmtime:  wasmtime 45.0.1 (83166ba31 2026-06-05) · VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 -u VS_WORKERS XDG_CACHE_HOME=/home/user/m/xdg5 /home/user/m/c5/bin/vs run bench/perfc/prim_rows.clj 100000 × 3 · load 1.00 1.61 2.33 → 1.00 1.13 1.79 · primed by one untimed run at n 1000
+  JVM:  (cd /tmp/tmp.ZEXVU83Kw0, deps.edn {}) clojure -M -i /home/user/m/c5/bench/perfc/prim_rows.clj -e (perfc.prim-rows/-main "1000000") × 3 · load 1.00 1.13 1.79 → 1.30 1.19 1.80
+row               VS native ns [lo–hi]              ÷JVM      VS wasmtime ns [lo–hi]            ÷JVM      JVM ns [lo–hi]              answers
+record-new        12168.9 [11750.2–12187.3]         ×957.3    14176.1 [13306.2–14836.5]         ×1115.2   12.7 [9.3–19.5]             native:agree wasmtime:agree
+multimethod-call  16685.7 [16420.3–17072.4]         ×945.1    18457.7 [17805.4–18466.8]         ×1045.4   17.7 [17.7–19.2]            native:agree wasmtime:agree
+char-scan         1168.3 [1135.3–1240.6]            ×884.5    1379.2 [1370.6–1501.2]            ×1044.2   1.3 [1.3–1.3]               native:agree wasmtime:agree
+list-walk         5767.3 [5543.8–5836.8]            ×575.3    6258.1 [5949.0–6316.1]            ×624.2    10.0 [8.0–10.1]             native:agree wasmtime:agree
+alloc-map2        8135.0 [8082.0–8170.2]            ×469.6    9983.5 [9532.2–10022.4]           ×576.3    17.3 [14.6–19.3]            native:agree wasmtime:agree
+vec-assoc         26810.5 [26623.6–27503.3]         ×346.9    30566.0 [30462.5–31151.1]         ×395.5    77.3 [76.9–81.5]            native:agree wasmtime:agree
+protocol-mono     1445.5 [1398.9–1498.5]            ×303.3    1595.9 [1581.8–1678.2]            ×334.9    4.8 [4.5–4.9]               native:agree wasmtime:agree
+vec-seq-walk      4026.6 [4008.2–4548.4]            ×237.7    4640.2 [4339.0–4769.6]            ×273.9    16.9 [15.9–21.5]            native:agree wasmtime:agree
+atom-swap         5183.7 [5130.7–5222.4]            ×190.4    5564.9 [5515.5–5711.2]            ×204.4    27.2 [24.8–28.8]            native:agree wasmtime:agree
+alloc-vec2        2221.5 [2201.9–2259.0]            ×167.9    2620.8 [2609.7–2697.2]            ×198.0    13.2 [12.6–16.8]            native:agree wasmtime:agree
+record-field      882.8 [881.1–883.6]               ×157.4    1010.5 [1001.0–1022.0]            ×180.2    5.6 [5.4–6.4]               native:agree wasmtime:agree
+protocol-bi       1487.9 [1455.9–1659.6]            ×153.5    1539.8 [1528.5–1690.9]            ×158.8    9.7 [9.1–10.1]              native:agree wasmtime:agree
+map-get-int       2801.4 [2787.4–2822.4]            ×113.4    3234.8 [3205.9–3288.0]            ×130.9    24.7 [23.9–32.5]            native:agree wasmtime:agree
+vec-nth           838.4 [813.9–842.8]               ×75.5     837.4 [825.0–852.2]               ×75.4     11.1 [10.9–11.3]            native:agree wasmtime:agree
+kw-lookup         747.4 [744.7–769.8]               ×68.3     881.9 [848.1–993.8]               ×80.6     10.9 [10.8–16.5]            native:agree wasmtime:agree
+vec-conj          1172.5 [1068.2–1214.4]            ×37.5     1266.5 [1249.5–1398.9]            ×40.6     31.2 [28.0–34.5]            native:agree wasmtime:agree
+str-concat        1354.1 [1317.3–1502.1]            ×24.1     1473.0 [1454.1–1733.6]            ×26.2     56.2 [55.1–57.7]            native:agree wasmtime:agree
+kw-eq             21.6 [21.3–21.7]                  ×19.8     25.8 [25.6–25.9]                  ×23.6     1.1 [1.1–1.5]               native:agree wasmtime:agree
+map-assoc         2083.3 [2011.1–2148.1]            ×16.3     2188.1 [2141.4–2402.2]            ×17.2     127.6 [114.4–129.0]         native:agree wasmtime:agree
+aset-long         9.2 [9.0–9.4]                     ×9.7      11.7 [11.5–14.4]                  ×12.4     0.950 [0.947–1.6]           native:agree wasmtime:agree
+aget-long         9.3 [9.3–9.4]                     ×7.6      12.0 [12.0–12.1]                  ×9.8      1.2 [1.2–2.0]               native:agree wasmtime:agree
+vec-reduce        17.8 [17.7–18.3]                  ×3.5      23.8 [22.8–24.0]                  ×4.7      5.1 [5.0–5.4]               native:agree wasmtime:agree
+double-cmp        1.9 [1.9–1.9]                     ×1.0      2.0 [2.0–2.1]                     ×1.1      1.9 [1.9–1.9]               native:agree wasmtime:agree
+double-mul-add    1.9 [1.9–1.9]                     ×0.999    1.9 [1.8–2.0]                     ×0.997    1.9 [1.9–2.7]               native:agree wasmtime:agree
+double-add        0.617 [0.615–0.619]               ×0.988    0.626 [0.623–0.629]               ×1.0      0.625 [0.623–0.633]         native:agree wasmtime:agree
+long-add          0.373 [0.373–0.374]               ×0.573    1.3 [0.947–1.4]                   ×2.0      0.652 [0.462–0.681]         native:agree wasmtime:agree
+defn-call-double  1.9 [1.9–1.9]                     ×0.179    1.8 [1.8–1.9]                     ×0.176    10.4 [8.4–12.3]             native:agree wasmtime:agree
+defn-call-long    0.416 [0.415–0.417]               ×0.084    1.2 [1.2–1.3]                     ×0.252    4.9 [4.7–5.0]               native:agree wasmtime:agree
+hof-call          0.422 [0.415–0.423]               ×0.068    1.4 [1.3–1.5]                     ×0.224    6.2 [4.4–11.6]              native:agree wasmtime:agree
+lazy-map-reduce   1.4 [1.4–1.5]                     ×0.063    1.6 [1.6–1.7]                     ×0.071    22.4 [20.9–22.6]            native:agree wasmtime:agree
+closure-call      0.539 [0.534–0.663]               ×0.028    1.3 [1.3–1.4]                     ×0.070    19.1 [16.4–23.5]            native:agree wasmtime:agree
+scoreboard: GEOMEAN VS÷JVM ×17.2 · engine native · 31 rows · 3 processes a side · answers 31/31
+scoreboard: GEOMEAN VS÷JVM ×22.0 · engine wasmtime · 31 rows · 3 processes a side · answers 31/31
+scoreboard rc=0
+== fixed-rows baseline on main, end 02:18:39 PM ET load 1.30 1.19 1.80

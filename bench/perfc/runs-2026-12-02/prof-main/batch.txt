@@ -1,0 +1,44 @@
+start 02:18:39 PM ET load 1.30 1.19 1.80 tree 92e363248739
+module key 859f54b913a1c04de9bcede198ac511dd5c26b4fe0f84fdb8ea6f7886b580532
+kernel funcs 1822 anchors 948 exact-named 1676
+mapped 960 of 1678 exact 815
+named 7961 kernel 960 program-internal 917
+68
+long-add | PROF long-add 4999950000 ns/op 0.4144710649673609 calls 96510 | samples 2002 | load 1.75
+double-add | PROF double-add 150000.0 ns/op 0.6953431072906164 calls 57526 | samples 1993 | load 1.63
+double-mul-add | PROF double-mul-add 499.9999999999712 ns/op 2.0850270838111125 calls 19186 | samples 1977 | load 1.58
+double-cmp | PROF double-cmp 99998 ns/op 2.1150081594670334 calls 18913 | samples 1970 | load 1.53
+defn-call-long | PROF defn-call-long 5000250000 ns/op 0.5276005968397172 calls 75816 | samples 1978 | load 1.49
+defn-call-double | PROF defn-call-double 499.9999999999712 ns/op 2.1290236617169622 calls 18789 | samples 1968 | load 1.45
+closure-call | PROF closure-call 5000650000 ns/op 0.6772991930103794 calls 59059 | samples 1954 | load 1.46
+hof-call | PROF hof-call 5000250000 ns/op 0.49791301969229235 calls 80336 | samples 2000 | load 1.42
+protocol-mono | PROF protocol-mono 5000250000 ns/op 1638.8355008 calls 25 | samples 2131 | load 1.47
+protocol-bi | PROF protocol-bi 4999950000 ns/op 1550.7785046153847 calls 26 | samples 2093 | load 1.43
+multimethod-call | PROF multimethod-call 150000 ns/op 16557.90828 calls 3 | samples 3335 | load 1.36
+kw-lookup | PROF kw-lookup 200000 ns/op 823.4164018367347 calls 49 | samples 2044 | load 1.31
+map-get-int | PROF map-get-int 49950000 ns/op 2971.1206892857144 calls 14 | samples 2218 | load 1.28
+map-assoc | PROF map-assoc 1000 ns/op 2032.3640485 calls 20 | samples 2131 | load 1.26
+vec-nth | PROF vec-nth 49950000 ns/op 829.6787655102041 calls 49 | samples 2031 | load 1.30
+vec-conj | PROF vec-conj 100000 ns/op 1136.8905605555556 calls 36 | samples 1954 | load 1.35
+vec-assoc | PROF vec-assoc 1000 ns/op 26535.590585 calls 2 | samples 4014 | load 1.30
+record-field | PROF record-field 1000000 ns/op 956.1031783333333 calls 42 | samples 2031 | load 1.28
+record-new | PROF record-new 199997 ns/op 12375.786885 calls 4 | samples 3160 | load 1.23
+str-concat | PROF str-concat 588890 ns/op 1405.1388948275862 calls 29 | samples 2084 | load 1.21
+char-scan | PROF char-scan 14300 ns/op 1272.17584125 calls 32 | samples 2066 | load 1.25
+aget-long | PROF aget-long 0 ns/op 9.450486784786204 calls 4233 | samples 2002 | load 1.23
+aset-long | PROF aset-long 99999 ns/op 9.1897194348725 calls 4353 | samples 1983 | load 1.21
+list-walk | PROF list-walk 49950000 ns/op 6460.4917885714285 calls 7 | samples 2507 | load 1.18
+vec-seq-walk | PROF vec-seq-walk 49950000 ns/op 4475.980473333333 calls 9 | samples 2226 | load 1.17
+vec-reduce | PROF vec-reduce 49950000 ns/op 18.08484909584087 calls 2212 | samples 2005 | load 1.15
+lazy-map-reduce | PROF lazy-map-reduce 5000250000 ns/op 1.6234091038961038 calls 24640 | samples 1993 | load 1.14
+atom-swap | PROF atom-swap 4999950000 ns/op 5494.18531625 calls 8 | samples 2362 | load 1.12
+alloc-vec2 | PROF alloc-vec2 199997 ns/op 2539.396081875 calls 16 | samples 2090 | load 1.11
+alloc-map2 | PROF alloc-map2 199997 ns/op 8785.73725 calls 5 | samples 2564 | load 1.09
+kw-eq | PROF kw-eq 100000 ns/op 22.37890144295302 calls 1788 | samples 1983 | load 1.08
+atom-deref | PROF atom-deref 700000 ns/op 874.8998441304348 calls 46 | samples 2059 | load 1.08
+char-at-0 | PROF char-at-0 100000 ns/op 771.9188857692308 calls 52 | samples 2006 | load 2.75
+list-first-only | PROF list-first-only 0 ns/op 2001.190839 calls 20 | samples 2064 | load 2.48
+list-next-only | PROF list-next-only 100000 ns/op 3588.9553625 calls 12 | samples 2244 | load 2.36
+vec-seq-only | PROF vec-seq-only 10000 ns/op 73677.08295 calls 6 | samples 2532 | load 2.15
+36 ops
+end 02:23:38 PM ET load 2.15 1.51 1.74
