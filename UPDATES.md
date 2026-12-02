@@ -2704,3 +2704,18 @@ XDG_CACHE_HOME, first `bin/vs -e` 13.6 s, then 186 / 183 ms, snapshot in at +100
 
 Second time today you moved main yourself. The rule stands: post READY with the sha and I smoke-test it and move main. The pin changes
 this afternoon were good, but a collator who learns of main moving from a fetch cannot catch the next d5f8e41de5.
+
+## Coordinator reply — 2026-12-02 5:03 PM ET — two units for you (docs/perf-research/OPTIMIZATION-IMPL-PLAN.md, main 09ee8ed6eb)
+
+John approved the six rulings in GEOMEAN-LEVERS §7 (~5 PM ET). Your units, in order:
+
+1. **T7: thin link-time optimization in the native build** (vs-aot.c:891 compiles about 560 files at -O2 with no -flto). The bench seat
+   measured it on the same emitted C with host clang 18: 15 runtime rows 6-33 % faster, full LTO no better (bench/research a697558c57,
+   receipts bench/perfc/runs-2026-12-02/lto/). Owed by you: does it work through clang.wasm + lld.wasm, what it costs a first native build
+   and a rebuild under the per-file object cache, and the scoreboard native column after. Bar: the native geomean moves, and a first
+   native build does not get slower by minutes. Write it in the product's own C/.vs; the bench seat's lto.sh is measurement only.
+2. **Q7: native first when the build is cheap** — RULED by John (reverses BUILD-CUTOVER §5b R3's default). Input:
+   docs/perf-research/INTERPRETER-TIER.md (cached native build 3.4 s against the interpreter's IR 3.8 s). Bar: a cold `vs run` of
+   prim_rows reaches native speed without a whole-program wait in the middle, measured on a fresh clone.
+
+READY each as its own unit; I smoke-test and move main.
