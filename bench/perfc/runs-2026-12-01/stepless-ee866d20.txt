@@ -1,0 +1,93 @@
+THE STEP-LESS REDUCE and THE KEYWORD STAGE on their pair a7c7dce778626da8 (perfc/stepless-reduce 3b0c2bc, over
+perfc/view-door d813a93; vsbuild build --link 5:01-5:28 PM ET 2026-12-01, RECORDS-CHECK stale 0 over 18,902).
+box: 4 cores, 16 GB, one thread, VS_ENGINE=wasmtime; allocation counts, not times, unless a ROW says ns.
+
+THE STEP-LESS REDUCE did not take effect. test/vs/stepless_reduce_test.vs: 34 passed, 3 failed, the same three
+allocation pins at the same counts as before the change (7,489 / 1,641 / 1,440 for 1,000). The rows likewise
+(r2 7.4686 allocations an element on both pairs, to four places).
+What the probes on this pair show (bench/perfc/runs-2026-12-01/stepless-probes.vs, one process each):
+  - the site IS emitted: vs compile of (defn r-range [n] (reduce (fn [acc i] (+ acc i)) 0 (range n))) holds the
+    fold's arms (rt-indexed?, rt-range-parts, nth, core reduce) — and no F1-OFF line names a refusal (VS_RUNG=why);
+  - the arms are reachable: (rt-range-parts (range 1000)) is non-nil, (rt-indexed? (vec …)) true;
+  - the arm's body, by hand, is 2 allocations for 1,000 ((let [acc acc i i] (+ acc i)) in a loop); a call of the
+    fn literal instead, 1,911;
+  - a STAGED site with the same kind of fn literal is 25 allocations for 1,000 whatever the fn
+    ((+ acc i), (+ acc (* i 2)), (if (odd? x) (+ acc x) acc)), with F6 on or off (VS_F6=0: 27);
+  - the step-less one is 7,512 / 7,515 — exactly the unfused count.
+So F1's arms and its beta reduction work and the step-less path does not reach them at run time; the cause is
+not found yet (the next reading: what the walk does with the site after f1-emit for mode "reduce0", and whether
+C9's rerun under c9-inner replaces it).
+
+rows, n = 5,000, three processes a side (base = pair 0b715d18 perfc/view-door; new = pair a7c7dce7), median ns (range) · allocations an element
+r1   (reduce + 0 (range n))                                         base 12.1 (7.9-12.2) · 0.01 | new 7.8 (7.6-13.5) · 0.01
+r2   (reduce (fn [acc i] (+ acc i)) 0 (range n))                    base 6686.6 (6673.9-7143.6) · 7.4686 | new 8671.4 (6586.5-10212.8) · 7.4686
+r3   (reduce (fn [acc i] (+ acc (* i 2))) 0 (range n))              base 8597.5 (6746.1-10382.5) · 7.4898 | new 7123.3 (6612.2-7125.9) · 7.4898
+r4   (reduce (fn [acc x] (+ acc x)) 0 v), v a vector                base 1601.1 (1584.8-1654.6) · 1.9284 | new 1386.3 (1383.0-1560.5) · 1.9282
+r5   (reduce #(+ %1 %2) 0 (range n))                                base 6742.4 (6572.5-9323.5) · 7.4686 | new 6520.0 (6501.7-8618.8) · 7.4686
+r6   (reduce (fn [acc i] (+ acc i)) 0 (map inc (range n)))          base 14.2 (13.8-15.5) · 0.005 | new 13.6 (13.4-16.8) · 0.005
+r7   (reduce + 0 (map (fn [i] (* i 2)) (range n)))                  base 4.5 (4.3-4.8) · 0.0046 | new 4.5 (4.5-4.5) · 0.0046
+r8   (reduce (fn [acc x] (if (odd? x) (+ acc x) acc)) 0 v)          base 1325.1 (1277.2-1370.5) · 1.4496 | new 1148.2 (1125.2-1283.4) · 1.4494
+r9   (reduce (fn [m i] (assoc m (bit-and i 7) i)) {} (range n))     base 3188.7 (3001.9-3343.2) · 5.198 | new 2695.9 (2539.8-2712.7) · 5.0172
+r10  the loop, the bar                                              base 1.5 (1.4-2.3) · 0.0004 | new 1.5 (1.4-1.7) · 0.0004
+(the rows' times are within each other's ranges except r4/r8/r9, where the new pair is lower — the box's load moved too: no gain is claimed; the allocation counts are the measure, and they are unchanged)
+
+THE KEYWORD STAGE took effect: test/vs/view_door_test.vs on this pair 52 of 54 (51 of 54 on pair 0b715d18): the pin "transduce (map mk) (map :a), 1,000 elements" passes.
+
+Regression set (proof part B, each file on this pair; any non-pass rerun on the base pair 0b715d18):
+   fold_fusion_test.vs (185 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fold_site_test.vs (17 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fold_engine_reduced_test.vs (5 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fold_par_test.vs (40 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   auto_par_fuse_test.vs (258 s) ::   WALLED(compile rc 75: X 2 0 5937 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running c
+      || BASE ::   WALLED(compile rc 75: X 2 0 5873 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSIO
+   comp_transducers_test.vs (7 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   c9_fused_slice_test.vs (61 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   c9_long_loop_test.vs (39 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   c9_slice_codes_test.vs (88 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   xf_chunk_test.vs (90 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   tl_04a_transducible_classification_test.vs (181 s) ::   WALLED(compile rc 75: X 2 0 5937 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, load
+      || BASE ::   WALLED(compile rc 75: X 2 0 5873 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSIO
+   tl_04b_fusion_equals_unfused_test.vs (7 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   mapcat_literal_inner_test.vs (11 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fuse_profiles_test.vs (94 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   native_reduce_test.vs (50 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   reduce_range_long_test.vs (8 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   reduced_tag_tally_test.vs (31 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   gap_coll_c1b_reduce_comparator_test.vs (6 s) ::   FAIL    vs/gap_coll_c1b_reduce_comparator_test.vs  (1 passed, 2 failed) VS-TEST: files=1 pass=0 fail=1 walled=0 
+      || BASE ::   FAIL    vs/gap_coll_c1b_reduce_comparator_test.vs  (1 passed, 2 failed) VS-TEST: files=1 pass=0 fail=1 walled=0 
+   rung_loop_test.vs (15 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   rung_range_test.vs (18 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   long_loop_test.vs (53 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   loop_nil_result_test.vs (8 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   int_loop_door_test.vs (9 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fn_literal_arity_test.vs (11 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   doseq_cursor_test.vs (21 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   vec_cursor_test.vs (25 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   view_door_test.vs (43 s) ::   FAIL    vs/view_door_test.vs  (52 passed, 2 failed) VS-TEST: files=1 pass=0 fail=1 walled=0 
+      || BASE ::   FAIL    vs/view_door_test.vs  (51 passed, 3 failed) VS-TEST: files=1 pass=0 fail=1 walled=0 
+   destructured_view_test.vs (12 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   destructured_view_alloc_test.vs (12 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   view_type_test.vs (16 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   inline_test.vs (27 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   inliner_callee_test.vs (13 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+   lu_noret_test.vs (4 s) ::   WALLED(compile rc 75: X 2 0 1649 Unable to resolve symbol: make-vector in this context) vs/lu_noret_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+      || BASE ::   WALLED(compile rc 75: X 2 0 1649 Unable to resolve symbol: make-vector in this context) vs/lu_noret_test.vs VS-TEST: files=1 pass=0 fail=0 walled=1 
+   records_protocols_test.vs (24 s) :: VS-TEST: files=1 pass=1 fail=0 walled=0 
+Every non-pass is identical on the base pair: auto_par_fuse_test and tl_04a walled on eve.host/defcore not loaded, gap_coll_c1b_reduce_comparator_test 1/2, lu_noret_test walled on make-vector. Nothing fails only on this pair.
+
+---- 2026-12-01 ~9:00 PM ET, pair ee866d20 (carries the step-less site), each case its own program, one thread:
+  z-range: (defn f [n] (reduce (fn [acc i] (+ acc i)) 0 (range n)))
+  z-vec: (defn f [n] (reduce (fn [acc x] (+ acc x)) 0 (vec (range n))))
+  s-range: (defn f [n] (reduce (fn [acc i] (+ acc i)) 0 (map inc (range n))))
+  core-plus: (defn f [n] (reduce + 0 (range n)))
+  z-range  (step-less over a range)   300: 2,236  1,000: 7,280
+  z-vec    (step-less over a vector)  300: 2,310  1,000: 7,509
+  s-range  (one (map inc) stage)       300:    23  1,000:    25
+  core-plus ((reduce + 0 (range n)))   300:    51  1,000:    50
+  s-range with VS_PAR=0 / VS_F6=0 / both off: 22 / 27 / 22 for 1,000 — the staged site is fast on F1's own fold alone,
+  not only through the parallel engine or F6. So F1's fold is fine with one stage and slow with none.
+  Ruled out by reading: f1-nored-f marks only core symbols (a fn literal is never marked, staged or not); -f1-source only
+  rewrites split-lines; par-site? needs a stage (m >= 1) but the staged site is fast with PAR off too.
+  The compiled step-less fn (VS_PAR=0 VS_F6=0) calls deref, rt-var-of, lookup-value and prog--range--1 twice, which the staged
+  one does not: a var read and the range made twice — unread. Next: print auto-walk-fold's expansion for both specs in THE SESSION
+  and diff them; no build until that names the difference.
