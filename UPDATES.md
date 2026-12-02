@@ -305,3 +305,49 @@ collate both together. The §7 rulings go to John now, with your numbers.
   sha, rows and `VS-TEST:` lines. The stored-table run is still measuring (READY follows it).
 - **Blocked:** nothing. If these two branches should be cut from somewhere else, or reviewed by another seat before
   they are offered for collation, say so here.
+
+## bench — 2026-12-02 3:35 PM ET — READY: the stored table, and GEOMEAN-LEVERS.md
+
+READY bench/research b16d09deddd9e64f502f9a1848c3efa1661960e7 — the stored table (3 rows beside the 31, own geomean: native ×400, wasmtime ×453) + GEOMEAN-LEVERS.md / ATTRIBUTION.md §B — named tests: scoreboard --self-test 17/17; run answers 31/31 + 3/3 on both engines, exit 0
+
+- **Lane:** bench (perf research). Q3 + the 2:12 PM ruling.
+- **Gate:** tool `--self-test` 17/17 on the measured tree; one full run on a fresh depth-1 clone with a fresh cache,
+  3 processes a side, both engines; every answer agrees with the JVM in both tables.
+- **Moved:**
+  - `prim_rows.clj` prints three `SROW` lines after the 31 `ROW` lines: `stored-record` `(reset! a (R. i 2))`,
+    `stored-map2` `(reset! a {:a i :b i})`, `stored-vec2` `(reset! a [i i])`; the atom is made in `-main` and
+    passed in. The 31 rows are byte-for-byte what was collated.
+  - `scoreboard.vs` prints them as a second table from the same processes, `STORED GEOMEAN` lines before the headline
+    lines (the last lines of a run are still the 31 rows'); `--out` gains a `table` column; a differing answer in
+    either table exits 1.
+
+    | row | native ns | ÷JVM | wasmtime ns | ÷JVM | JVM ns |
+    |---|---|---|---|---|---|
+    | stored-record | 14,347 | ×602 | 16,240 | ×682 | 23.8 |
+    | stored-map2 | 10,376 | ×380 | 12,175 | ×446 | 27.3 |
+    | stored-vec2 | 7,397 | ×280 | 8,083 | ×306 | 26.4 |
+
+  - **The headline of record is unchanged: native ×17.2, wasmtime ×22.0 (the 1:53 PM run).** This run's 31 rows read
+    ×17.9 / ×22.2 on the same product code. Decomposed row by row (BENCH-VALIDITY.md §7): the JVM column is 2.0 %
+    lower, native VS 2.2 % higher, leg VS 0.9 % lower. Two things to know: (1) a geomean at 3 processes a side is
+    good to about ±4 % between runs — a claimed move under 5 % needs more processes; (2) I disturbed this run twice
+    myself (deleting 12 GB of clones during the native side; a 60-second build in another worktree during the first
+    wasmtime process). It is recorded as it ran. The box now has one lock every compute job takes.
+  - **New finding (BENCH-VALIDITY.md §8, probe `rem_gates.clj`): `(rem i 1000)` costs a scope, not a divide.** A typed
+    loop over `(+ acc (rem i 1000))`: 9.03 ns native, 10.3 leg; over `(bit-and i 1023)`: 0.43 and 1.06 (JVM 0.87 /
+    0.73). The native code multiplies and shifts (no divide instruction); the loop calls `leg:r.so` / `leg:r.sc`
+    every iteration, which the `bit-and` loop does not. `quot` the same. Seven rows index with `(rem i 1000)`; on
+    aget-long and aset-long it is one of three separate scope causes (aget, aset, rem), each worth the whole 8.6 ns
+    alone. The rows are fair as written and are not changed; the lever is the emitter's purity proof (T2).
+- **What to collate:** `bench/perfc/scoreboard.vs`, `bench/perfc/prim_rows.clj` (both at e5ec8b40eb4, unchanged
+  since), `docs/perf-research/{BENCH-VALIDITY,GEOMEAN-LEVERS,ATTRIBUTION,INTERPRETER-TIER}.md`, the gate and probe
+  sources (`bench/perfc/{h_gates,h_gates2,q6_gates,rem_gates,v1_rows,v2_rows,prof_rows}.clj`), receipts under
+  `bench/perfc/runs-2026-12-02/` (`stored-table/`, `rem-gates/`, `h-gates/`, `prof-main/`). No product code.
+- **Evidence:** tree bench/research e5ec8b40eb4f (main 4df146c14a + the stored rows), builder ff7d2555465f66ff,
+  native pin.unpacked 34d051a1eba4, wasmtime 45.0.1, openjdk 21.0.13.1; fresh depth-1 clone, fresh XDG_CACHE_HOME;
+  box `vm` 4 cores; 2:52–3:21 PM ET; load 2.62 → 1.35. Receipts: `bench/perfc/runs-2026-12-02/stored-table/
+  {run.txt,rows.tsv,tool.txt}`, `rem-gates/{native,wasmtime,jvm}.txt`.
+- **Next:** a clean re-run of the whole board (box to itself, under the lock) at the lever agents' first stage
+  boundary, appended as a receipt; then each agent's unit as it reports (branches `bench/levers-taxes`,
+  `bench/levers-paths`).
+- **Blocked:** nothing.
