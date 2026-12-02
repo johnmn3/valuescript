@@ -128,9 +128,6 @@
    "toolchain/records.vs"
    {:inputs  ["the records tree" "a session's record stream (the write verb)"]
     :outputs ["the records tree's per-def layout" "linkstream / bundle / seal outputs, per verb"]}
-   "toolchain/records.py"
-   {:inputs  ["the records tree" "a session's record stream (the write verb)"]
-    :outputs ["the records tree's per-def layout" "linkstream / bundle / seal outputs, per verb"]}
    "toolchain/session-start.vs"
    {:inputs  ["the records tree" "the vs/ sources" "the builder (src/vs/kernel/wasm/valuescript.wasm)"]
     :outputs ["a running session (serve / exec)" "the install bundle and builder image in the session cache"
@@ -138,9 +135,6 @@
    "toolchain/vs-build.vs"
    {:inputs  ["the worktree (sources + records/)"]
     :outputs ["per verb: --land the landed pair + the dev image; (no args) the harvest; mint a records tree"]}
-   "toolchain/fixed-point"
-   {:inputs  ["a records root" "a builder"]
-    :outputs ["the fixed-point verdict (per-record producer digests)"]}
    "toolchain/check-fixtures"
    {:inputs  ["toolchain/fixtures/ (each .wasm and its expected .facts)"]
     :outputs ["a byte-for-byte verdict per fixture"]}

@@ -625,8 +625,8 @@
 ;; ── the caches ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn bundle-key
-  "the install bundle's key: sha256 over `session-start 1`, records.py's sha256 (hex) and, per fresh name,
-   `<name>\\0<record-sha>\\n`"
+  "the install bundle's key: sha256 over `session-start 1`, the records tool's sha256 (hex; src/vs/toolchain/records.vs
+   since records.py's deletion, 2026-12-01) and, per fresh name, `<name>\\0<record-sha>\\n`"
   [records-tool-sha infos fresh]
   (sha (b/join-bytes (concat [format-tag records-tool-sha] (mapcat (fn [n] [n (byte1 0) (:record-sha (get infos n)) "\n"]) fresh)))))
 

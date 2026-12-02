@@ -517,7 +517,7 @@
     (mp/mkdir! work)
     (let [files (resolve-files repo cwd specs)
           bsha (sha-file builder)
-          vsdir (if (exists? (str repo "/vs/toolchain/records.py")) (str repo "/vs") tree)
+          vsdir (if (exists? (str repo "/vs/toolchain/records.vs")) (str repo "/vs") tree)
           rs (str work "/root-serial")
           wall (fn [] (f1 (/ (- (System/currentTimeMillis) t-all) 1000.0)))]
       (println (str "MINT-RECORDS: builder " builder " sha256 " (subs bsha 0 12) "… · " (count files) " file(s) · jobs " jobs
