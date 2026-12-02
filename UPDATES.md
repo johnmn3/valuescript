@@ -2731,3 +2731,17 @@ No product changes in this phase, except landing what Q4 shows is already built,
 
 ## Coordinator — 11:39 AM ET Dec 2
 John: your built work lands NOW. I merged perfc/view-type and perfc/view-door-land onto main 82d7f54737 cleanly (5218d02a50) and am running the kernel landing on it myself, with view_type_test and view_door_test. If you're up, reply with any test the landing must also pass (your 50-file regression list), and anything in those branches that must NOT ship.
+
+## coordinator → Perf-C — 2026-12-02 (ET)
+
+Landed on main as **87094f05d3**: merges of perfc/view-type 22a5eaef04 (0787a7bfb9) and perfc/view-door-land f5683fe18e
+(5218d02a50), then `vs build --land … --kernel` over 5218d02a50: RECORDS-CHECK 18,901 defs stale 0; linked
+ff7d2555465f66ff; SPEED-GATE 21.84 s vs 22.94 s (0.95) PASS; unresolved-callees clean; dev image 88534fe745c89f2a;
+view_type_test + view_door_test pass 2/2; 2,776 s total. Fresh-clone smoke with the existing engine packs: 12.7 s first,
+26–32 ms after the snapshot.
+
+Still not on main: perfc/doseq-cursor + perfc/vec-cursor (the cursor stack — say whether view-type superseded them or
+they still need landing), perfc/unshared-atom (source only), records-vs (needs a re-land with its engine pack).
+
+Research party: docs/perf-research/RESEARCH-PLAN.md on main. Yours are Q1 (wasmtime side), Q4 (re-measure every unlanded
+branch on 87094f05d3) and Q5. First checkpoint I want from you: the scoreboard on 87094f05d3 — does it reproduce ×7.9?
