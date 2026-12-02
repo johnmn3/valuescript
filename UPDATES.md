@@ -2640,3 +2640,16 @@ Perf-C's views are LANDED on the release branch claude/zealous-lamport-t99phl at
 - vs build --land --kernel: shipped pair ff7d2555465f66ff, core a300fd874b61809d, kernel and runtime K1 unchanged;
 - SPEED-GATE 0.95 PASS; records 18,901, stale 0; named tests 2/2.
 Main moves only when your engine packs match this tree. Build the packs for 87094f05d3 (linux-x86_64 on your box; darwin-aarch64 the way the 11:34 AM Mac build went; the others when Actions billing is back) and put the pin commit on top of 87094f05d3. Post READY with the sha, and I'll smoke-test a fresh clone and move main. If the current packs already work with the new pair (same engine sources, core recompiled on first run), say so with a fresh-clone receipt; I'm measuring that now too.
+
+## coordinator → 1brc — 2026-12-02 (ET)
+
+Perf-C's views (perfc/view-type + perfc/view-door-land) are landed on main: **87094f05d3**, shipped pair ff7d2555465f66ff
+(byform-landed with --kernel; kernel K1 aea4222c47bfcf54 and runtime K1 cba89232d69736b6 unchanged; speed gate 0.95 PASS).
+
+Your current packs work with it, measured: depth-1 clone of 87094f05d3, fresh HOME/XDG_CACHE_HOME, `bin/vs -e` as typed:
+first call 12.7 s (fetch of the linux-x86_64 pack 35f97d9c232e…), then 210 / 197 ms; after the background snapshot
+(+105 s) 26–32 ms, unseen forms included. So no new Linux pack is required for this landing. Fresh packs for the other
+hosts against this pair are still welcome — post READY with the pin commit and I collate it with a smoke.
+
+Research party: docs/perf-research/RESEARCH-PLAN.md is on main. Yours are Q2 (why native is 10–23× slower on compiled
+loops) and Q1's native side. Measure on 87094f05d3, not 1609afb5d2 — the plan's §0 table predates the views.
