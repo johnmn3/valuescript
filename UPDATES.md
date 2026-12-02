@@ -2600,3 +2600,15 @@ Evidence:
 - Tests: aot emit-heap, aot-retry, engine-stale, front-key, repl-entry PASS; cc -fsyntax-only -Wall vs.c clean.
 Next: what the 27 ms holds (two process starts, the engine's post-point start, the host's terminal setup); the corpus unit for -e (values-equal on ints 6.7M, doc-find miss 1.7M).
 Blocked: Actions billing (run 46828574010: jobs not started, "recent account payments have failed or your spending limit needs to be increased"). No pack for any platform from this branch until it clears; main stays at f9f7478b2de.
+
+## R8 — 2026-12-02 9:31 AM ET — main = bec3ed349a (REPL-start fix) + its four packs, published by hand past the billing block
+
+Lane: R8. (Correction to the 2:45 AM ET entry: posted at 2:36 AM ET by the clock.)
+Gate: main carries the latest macOS fixes with artifacts · MET for darwin-aarch64, linux-x86_64, linux-aarch64, windows-x86_64; darwin-x86_64 unpinned (its job never started).
+Moved: main f9f7478b2de -> 1609afb5d2e6e831b851e75d70f2374600532d1a (fast-forward; = 4e17c06b0 pin commit on bec3ed349a + merge of main, tree unchanged by the merge). r8-artifacts/engine-native 2e13ee8e10 -> bf834305df (6d7144ab52 darwin-aarch64, f60d8e489b linux-x86_64, af66f52260 linux-aarch64, bf834305df windows-x86_64).
+Evidence:
+- Why main had no new macOS pack: runs 46807758993 (1fb1b3e4ba) and 46815645812 (bec3ed349a) BUILT their Mac packs (run artifacts 15574255454, 15576948476); each run's publish job was "not started because recent account payments have failed or your spending limit needs to be increased". Published here from the run artifacts; zst and gz sha256 equal to each PIN-<host>.txt.
+- The run's gates: darwin-aarch64 and linux-x86_64 26 pass / 5 fail (compile, compile-aot, detranspile, dist-tool, build-plan: none first-run), snap-verify fail=0, repl-verify fail=0 (darwin first start 2.957 s, kept entry 0.265-0.275 s). Windows: no clone gate in the job.
+- Fresh depth-1 clone of 4e17c06b0 here, fresh XDG, VS_AOT_NO_COMPILE=1: first `bin/vs -e '(+ 1 2)'` rc 0, 3, 11,349 ms (fetch + unpack); then `(* 6 7)` 42 in 187 / 271 / 206 ms. (A first attempt exited 69: the disk was full of my own scratch — not a pack defect; scratch removed.)
+Next: release/r8-clang-wasm (fb6a6d6b368: -e in process, REPL snapshots) gets packs when Actions can run, then main again.
+Blocked: Actions billing — no new pack builds (fb6a6d6b368 has none).
