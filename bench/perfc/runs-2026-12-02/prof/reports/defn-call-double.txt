@@ -1,0 +1,42 @@
+PROF defn-call-double 499.9999999999712 ns/op 2.007787101842092 calls 19923 n 100000 | samples 2002 (process 31925; 25 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 98.70   0.00  program/leg:utility.apply-value-0
+ 98.70   0.05  closures/clo-invoke0
+ 98.60  97.90  clo-d1a6b1e7366b3cae
+ 98.60   0.00  ROW/clo-0~141
+SELF% top
+ 97.90  clo-d1a6b1e7366b3cae
+  0.25  sha_compress [sha256.vs:272]
+  0.15  tl_cnt_a [tally.vs:334]
+  0.10  tl_value_form [tally.vs:784]
+  0.10  tl_desc [tally.vs:379]
+  0.10  tl_dn_pg [tally.vs:520]
+  0.05  vec_conj_lin_0 [vec.vs:946]
+  0.05  page_of [alloc.vs:2442]
+  0.05  ?kernel[atom_cas..sha_workspace_lock]
+  0.05  tally_scope_close [tally.vs:3651]
+  0.05  tl_ref_shaped [tally.vs:761]
+  0.05  ks_load32 [ks.vs:369]
+  0.05  tally_keep_set [tally.vs:3253]
+  0.05  tl_count_word_n [tally.vs:540]
+  0.05  tl_inc [tally.vs:580]
+  0.05  pcmpf [program_runtime.vs:24261]
+  0.05  region_in_foreign_run [alloc.vs:1061]
+  0.05  closures/clo-invoke0
+  0.05  tl_freeable [tally.vs:844]
+  0.05  n_dbl [program_runtime.vs:4093]
+  0.05  my_cur_page_get [alloc.vs:3682]
+  0.05  tl_lost_free [tally.vs:2371]
+  0.05  page_has_queue [alloc.vs:1319]
+  0.05  tl_col_n [tally.vs:529]
+  0.05  ks_store32 [ks.vs:399]
+  0.05  drain_page_if_queued [alloc.vs:1907]
+  0.05  eh1_pop [alloc.vs:2662]
+  0.05  ec_fmark [eve_core.vs:106]
+  0.05  eh1_push [alloc.vs:2651]
+  0.05  tl_scope_keepblk [tally.vs:2880]
+  0.05  _raw_spin_unlock_irq@[kernel.kallsyms]
+  0.05  tl_set_flag [tally.vs:584]
+  0.05  alloc_block [alloc.vs:2012]
+  0.05  aea

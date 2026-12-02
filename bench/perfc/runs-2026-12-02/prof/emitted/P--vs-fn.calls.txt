@@ -1,0 +1,110 @@
+perfc.prof-rows/P--vs-fn: 1901 lines of emitted C; calls in order (label lines kept so loops are visible)
+  … 1 branch/label lines
+  call perfc.prof-rows/P--vs-fn~1
+  … 2 branch/label lines
+  call program/leg:r.so
+  call program/prog:lookup-value
+  call vs.core/deref
+  call vs.core/prog--get--2
+  call vs.core/prog-h-vs-type
+  … 9 branch/label lines
+  call vs.core/prog-h-vs-type
+  … 2 branch/label lines
+  call program/mapq
+  … 11 branch/label lines
+  call vs.core/prog--string?--1
+  … 11 branch/label lines
+  call vs.core/prog--number?--1
+  … 11 branch/label lines
+  call vs.core/prog--boolean?--1
+  … 19 branch/label lines
+  call program/leg:runtime.box-bool
+  … 11 branch/label lines
+  call program/fnq
+  … 11 branch/label lines
+  call vs.core/prog--keyword?--1
+  … 11 branch/label lines
+  call vs.core/prog--vector?--1
+  … 11 branch/label lines
+  call program/symq
+  … 11 branch/label lines
+  call program/setq
+  … 11 branch/label lines
+  call vs.core/prog--list?--1
+  … 11 branch/label lines
+  call vs.core/prog--seq?--1
+  … 11 branch/label lines
+  call program/prog:vs.core/rt-regex?
+  … 25 branch/label lines
+  call vs.core/prog--get--2
+  … 11 branch/label lines
+  call vs.core/prog-h-proto-find
+  … 11 branch/label lines
+  call vs.core/prog-h-iface-method
+  … 19 branch/label lines
+  call program/leg:runtime.box-bool
+  … 9 branch/label lines
+  call program/leg:runtime.box-nil
+  … 2 branch/label lines
+  call vs.core/prog--get--2
+  … 12 branch/label lines
+  call vs.core/prog-h-vs-type
+  … 8 branch/label lines
+  call program/leg:runtime.box-bool
+  … 11 branch/label lines
+  call vs.core/prog--string?--1
+  … 9 branch/label lines
+  call program/prog:vs.core/rt-map?
+  … 9 branch/label lines
+  call vs.core/prog--get--2
+  … 2 branch/label lines
+  call program/leg:runtime.box-bool
+  … 10 branch/label lines
+  call DIRECT/throw-3~1
+  … 2 branch/label lines
+  call vs.core/prog--string?--1
+  … 9 branch/label lines
+  call program/leg:runtime.box-i32
+  call vs.core/prog-h-jlast-index-of
+  … 2 branch/label lines
+  call leg:host.method-call-1
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/num-lt/2
+  … 11 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-text-subs3
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/num-add/2
+  call program/prog:vs.core/rt-text-subs2
+  call vs.core/prog--str--3
+  … 3 branch/label lines
+  call program/mapq
+  … 11 branch/label lines
+  call vs.core/prog--string?--1
+  … 11 branch/label lines
+  call vs.core/prog--boolean?--1
+  … 11 branch/label lines
+  call vs.core/num-integer?
+  … 11 branch/label lines
+  call vs.core/prog--number?--1
+  … 11 branch/label lines
+  call vs.core/prog--keyword?--1
+  … 11 branch/label lines
+  call program/symq
+  … 11 branch/label lines
+  call vs.core/prog--vector?--1
+  … 11 branch/label lines
+  call program/setq
+  … 11 branch/label lines
+  call vs.core/prog--list?--1
+  … 11 branch/label lines
+  call vs.core/prog--seq?--1
+  … 11 branch/label lines
+  call program/fnq
+  … 25 branch/label lines
+  call vs.core/prog--str--4
+  call vs.core/prog-h-throwable
+  call program/prog:throw-error
+  … 4 branch/label lines
+  call program/leg:r.sc

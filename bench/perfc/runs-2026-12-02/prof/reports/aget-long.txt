@@ -1,0 +1,37 @@
+PROF aget-long 0 ns/op 9.726143668854851 calls 4113 n 100000 | samples 1987 (process 32719; 25 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 99.25   0.00  closures/clo-invoke0
+ 99.25   0.00  program/leg:utility.apply-value-0
+ 99.14   0.00  ROW/clo-0~157
+ 99.14  38.60  clo-9488163728c34dd0
+ 48.82   3.67  program/leg:r.sc
+ 45.04  12.98  tally_scope_close [tally.vs:3651]
+ 21.24  21.09  tally_scope_toss [tally.vs:3506]
+ 11.88   2.97  program/prog:vs.core/rt-scope-open-mark
+ 10.82  10.82  tl_desc [tally.vs:379]
+  8.91   8.91  tally_scope_open_mark [tally.vs:2802]
+SELF% top
+ 38.60  clo-9488163728c34dd0
+ 21.09  tally_scope_toss [tally.vs:3506]
+ 12.98  tally_scope_close [tally.vs:3651]
+ 10.82  tl_desc [tally.vs:379]
+  8.91  tally_scope_open_mark [tally.vs:2802]
+  3.67  program/leg:r.sc
+  2.97  program/prog:vs.core/rt-scope-open-mark
+  0.15  sha_compress [sha256.vs:272]
+  0.10  ?kernel[atom_cas..sha_workspace_lock]
+  0.05  _ser_raw [eve.vs:1709]
+  0.05  page_of [alloc.vs:2442]
+  0.05  eh1_push [alloc.vs:2651]
+  0.05  _raw_spin_unlock_irqrestore@[kernel.kallsyms]
+  0.05  read_data_off [alloc.vs:611]
+  0.05  ks_load32 [ks.vs:369]
+  0.05  numv [program_runtime.vs:2024]
+  0.05  tl_log_note [tally.vs:2344]
+  0.05  irqentry_exit_to_user_mode@[kernel.kallsyms]
+  0.05  dql_completed@[kernel.kallsyms]
+  0.05  ks_store64 [ks.vs:406]
+  0.05  handle_softirqs@[kernel.kallsyms]
+  0.05  tl_word_n [tally.vs:534]
+  0.05  tl_word_pg [tally.vs:502]

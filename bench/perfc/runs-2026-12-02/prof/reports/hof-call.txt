@@ -1,0 +1,56 @@
+PROF hof-call 5000250000 ns/op 0.5255778981184632 calls 76108 n 100000 | samples 1986 (process 32014; 21 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 96.88   0.05  program/leg:utility.apply-value-0
+ 96.83   0.05  closures/clo-invoke0
+ 96.63  95.57  clo-2f8fe878f4ba46ca
+ 96.63   0.00  ROW/clo-0~143
+  1.66   0.00  program/leg:r.sc
+  1.66   0.00  tally_scope_close [tally.vs:3651]
+  1.46   0.05  tally_scope_toss [tally.vs:3506]
+  1.11   0.05  free_block_off [alloc.vs:3374]
+  0.96   0.05  program/leg:runtime.box-i32
+  0.91   0.10  alloc_block [alloc.vs:2012]
+  0.86   0.05  tl_close_to [tally.vs:3005]
+  0.81   0.00  tally_log_close [tally.vs:2411]
+SELF% top
+ 95.57  clo-2f8fe878f4ba46ca
+  0.50  tl_desc [tally.vs:379]
+  0.25  sha_compress [sha256.vs:272]
+  0.25  page_of [alloc.vs:2442]
+  0.25  ks_load32 [ks.vs:369]
+  0.20  bitmap_free_in_page_plain [alloc.vs:3751]
+  0.15  tl_dn_pg [tally.vs:520]
+  0.10  __trunc_sse41@libm.so.6
+  0.10  tl_cnt_a [tally.vs:334]
+  0.10  alloc_page_dt_bytes [tally.vs:4012]
+  0.10  tl_log_note [tally.vs:2344]
+  0.10  my_cur_page_get [alloc.vs:3682]
+  0.10  region_foreign_p [alloc.vs:1197]
+  0.10  alloc_block [alloc.vs:2012]
+  0.10  tl_forget [tally.vs:2299]
+  0.10  tl_col_pg [tally.vs:490]
+  0.05  ks_copy [ks.vs:418]
+  0.05  ?kernel[sha256_stream_final..xxh3_128]
+  0.05  sha256_stream_update [sha256.vs:609]
+  0.05  tl_set_flag [tally.vs:584]
+  0.05  page_rq_off_cell [alloc.vs:2303]
+  0.05  tl_chunk_give [tally.vs:683]
+  0.05  free_block_off [alloc.vs:3374]
+  0.05  tl_wbk [tally.vs:824]
+  0.05  tally_drop [tally.vs:1681]
+  0.05  irqentry_exit_to_user_mode@[kernel.kallsyms]
+  0.05  tl_scope_mat [tally.vs:2825]
+  0.05  tl_set_flag_n [tally.vs:547]
+  0.05  tally_scope_toss [tally.vs:3506]
+  0.05  tl_chunk_take [tally.vs:665]
+  0.05  fl_push [alloc.vs:2712]
+  0.05  read_data_off [alloc.vs:611]
+  0.05  bitmap_mark_plain [alloc.vs:2732]
+  0.05  tl_edges [tally.vs:941]
+  0.05  tl_hold_one_d [tally.vs:1313]
+  0.05  alloc_current_thread_id [alloc.vs:3618]
+  0.05  page_has_queue [alloc.vs:1319]
+  0.05  l_addsub [program_runtime.vs:3845]
+  0.05  program/leg:runtime.box-i32
+  0.05  closures/clo-invoke0

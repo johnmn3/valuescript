@@ -1,0 +1,54 @@
+PROF double-add 150000.0 ns/op 0.6720085956924938 calls 59524 n 100000 | samples 2005 (process 31763; 23 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 96.81   0.05  closures/clo-invoke0
+ 96.81   0.00  program/leg:utility.apply-value-0
+ 96.71  95.46  clo-cf5f23957b86d90f
+ 96.71   0.00  ROW/clo-0~137
+  1.95   0.00  program/leg:r.sc
+  1.95   0.00  tally_scope_close [tally.vs:3651]
+  1.80   0.15  tally_scope_toss [tally.vs:3506]
+  1.30   0.25  tally_log_close [tally.vs:2411]
+  1.30   0.00  tl_close_to [tally.vs:3005]
+  0.85   0.00  free_block_off [alloc.vs:3374]
+SELF% top
+ 95.46  clo-cf5f23957b86d90f
+  0.55  tl_desc [tally.vs:379]
+  0.30  sha_compress [sha256.vs:272]
+  0.30  ks_load32 [ks.vs:369]
+  0.25  tally_log_close [tally.vs:2411]
+  0.15  tl_park_stamp_d [tally.vs:1170]
+  0.15  tally_scope_toss [tally.vs:3506]
+  0.10  tl_forget [tally.vs:2299]
+  0.10  drain_page_if_queued [alloc.vs:1907]
+  0.10  tl_edges [tally.vs:941]
+  0.10  page_of [alloc.vs:2442]
+  0.10  tl_page_of_desc [tally.vs:443]
+  0.10  tl_col_pg [tally.vs:490]
+  0.10  ec_nkind [eve_core.vs:112]
+  0.10  bitmap_mark_plain [alloc.vs:2732]
+  0.10  tl_col [tally.vs:457]
+  0.10  n_arith [program_runtime.vs:3868]
+  0.10  region_foreign_p [alloc.vs:1197]
+  0.10  tl_flush_round [tally.vs:1847]
+  0.10  tl_cnt [tally.vs:329]
+  0.05  tl_col_n [tally.vs:529]
+  0.05  _ser_slot [eve.vs:1759]
+  0.05  _eve_page_cid_to [eve.vs:1802]
+  0.05  desc_bytes_for [tally.vs:4042]
+  0.05  bitmap_alloc_in_page [alloc.vs:2144]
+  0.05  ?kernel[atom_cas..sha_workspace_lock]
+  0.05  bm_bytes_for [alloc.vs:725]
+  0.05  tl_chunk_give [tally.vs:683]
+  0.05  my_cur_page_get [alloc.vs:3682]
+  0.05  perfc.prof-rows/-main
+  0.05  _raw_spin_unlock_irq@[kernel.kallsyms]
+  0.05  ks_store64 [ks.vs:406]
+  0.05  tl_cnt_a [tally.vs:334]
+  0.05  bitmap_free_in_page_plain [alloc.vs:3751]
+  0.05  tl_scope_mat [tally.vs:2825]
+  0.05  tl_log_note [tally.vs:2344]
+  0.05  tl_set_flag [tally.vs:584]
+  0.05  free_on_owned_page [alloc.vs:3790]
+  0.05  program/leg:r.cy
+  0.05  lng_box [program_runtime.vs:3397]

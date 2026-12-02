@@ -1,0 +1,48 @@
+PROF kw-ident 100000 ns/op 24.56245364640884 calls 1629 n 100000 | samples 1985 (process 929; 27 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 99.09   0.00  closures/clo-invoke0
+ 99.09   0.00  program/leg:utility.apply-value-0
+ 98.94  19.70  clo-ba5672a618d70f4f
+ 98.94   0.00  ROW/clo-0~172
+ 48.97   1.31  program/prog:identical?
+ 27.05   6.40  ident_raw [program_runtime.vs:13412]
+ 22.57   2.12  program/leg:r.sc
+ 20.65  12.39  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+ 20.45   7.61  tally_scope_close [tally.vs:3651]
+ 14.66  14.66  ks_load32 [ks.vs:369]
+ 13.90   7.51  numk [program_runtime.vs:2018]
+  9.07   8.87  tally_scope_toss [tally.vs:3506]
+  7.86   2.22  program/leg:r.so
+  6.75   6.75  eq_raw [program_runtime.vs:2029]
+  5.64   5.64  tally_scope_open [tally.vs:2797]
+  3.83   3.83  tl_desc [tally.vs:379]
+SELF% top
+ 19.70  clo-ba5672a618d70f4f
+ 14.66  ks_load32 [ks.vs:369]
+ 12.39  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  8.87  tally_scope_toss [tally.vs:3506]
+  7.61  tally_scope_close [tally.vs:3651]
+  7.51  numk [program_runtime.vs:2018]
+  6.75  eq_raw [program_runtime.vs:2029]
+  6.40  ident_raw [program_runtime.vs:13412]
+  5.64  tally_scope_open [tally.vs:2797]
+  3.83  tl_desc [tally.vs:379]
+  2.22  program/leg:r.so
+  2.12  program/leg:r.sc
+  1.31  program/prog:identical?
+  0.30  sha_compress [sha256.vs:272]
+  0.05  tl_page_of_desc [tally.vs:443]
+  0.05  ?program[f1192..pm_defer_seal] [program_runtime.vs:30772-31501]
+  0.05  sha256_stream_update [sha256.vs:609]
+  0.05  page_of [alloc.vs:2442]
+  0.05  k7tokey [program_runtime.vs:10021]
+  0.05  tl_push [tally.vs:727]
+  0.05  tl_log_note [tally.vs:2344]
+  0.05  tl_word_n [tally.vs:534]
+  0.05  node_get [hamt.vs:385]
+  0.05  handle_softirqs@[kernel.kallsyms]
+  0.05  tl_frame_pop_to [tally.vs:2866]
+  0.05  tl_ccas_n [tally.vs:543]
+  0.05  my_cur_page_get [alloc.vs:3682]
+  0.05  ks_store32 [ks.vs:399]

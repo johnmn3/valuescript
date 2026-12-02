@@ -1,0 +1,42 @@
+perfc.prof-rows/defn-call-double: 357 lines of emitted C; calls in order (label lines kept so loops are visible)
+  … 1 branch/label lines
+  call perfc.prof-rows/defn-call-double~1
+  … 2 branch/label lines
+  call program/leg:r.so
+  … 21 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-inc/1
+  … 4 branch/label lines
+  call program/leg:runtime.box-f64
+  call program/prog:vs.core/num-double/1
+  … 5 branch/label lines
+  call program/leg:r.so
+  … 1 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-lt/2
+  … 11 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-inc/1
+  … 2 branch/label lines
+  call program/leg:r.sc
+  … 2 branch/label lines
+  call program/leg:runtime.box-f64
+  call program/prog:vs.core/num-double/1
+  call program/leg:r.sc
+  … 3 branch/label lines
+  call program/leg:r.sc

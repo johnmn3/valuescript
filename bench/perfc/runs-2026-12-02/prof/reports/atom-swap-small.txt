@@ -1,0 +1,135 @@
+PROF atom-swap-small 50000 ns/op 4077.799406 calls 10 n 100000 | samples 2067 (process 1284; 184 outside -main dropped)
+frames on every stack (omitted below): closures/clo-invoke0, perfc.prof-rows/-main, program/leg:utility.apply-value-0
+INCL%  SELF%  function [source]
+ 99.42   0.05  clo-6667d340950147b0
+ 99.42   0.00  ROW/clo-0~180
+ 86.36   0.24  vs.core/prog-h-state-swap-stmt3
+ 49.83   1.06  vs.core/prog-h-state-commit-loop-w!
+ 35.37  17.22  ?program[f1192..pm_defer_seal] [program_runtime.vs:30772-31501]
+ 35.07   0.53  program/prog:vs.core/rt-known-swap-fn?
+ 34.06   2.18  ksw_is16 [program_runtime.vs:29524]
+ 24.00   0.19  program/prog:values-equal
+ 22.79   0.05  eqv_raw [program_runtime.vs:27443]
+ 22.74   0.58  eqv_m [program_runtime.vs:27353]
+ 13.74   7.31  string_byte_at [string.vs:348]
+ 12.24   0.05  program/prog:lookup-value
+ 11.61   0.15  program/leg:host.var-or-fn-value
+ 10.84   0.39  var_lookup [program_runtime.vs:28107]
+  9.97   0.29  vs.core/prog-h-state-guarded-apply
+  9.34   0.05  program/prog:vs.core/rt-atom-cas-id!
+  8.90   0.19  program/kcas__id
+  8.18   8.18  ks_load32 [ks.vs:369]
+  6.77   2.81  ?program[tlc..k7tb] [program_runtime.vs:9327-9484]
+  6.72   0.00  U_1510
+  6.72   0.00  vars/vr-find-str
+  6.72   0.00  U_1504
+  6.53   0.24  program/leg:r.sc
+  6.29   0.68  tally_scope_close [tally.vs:3651]
+  6.14   6.14  string_length [string.vs:80]
+  5.90   1.02  eq_raw [program_runtime.vs:2029]
+  5.56   0.63  ?program[redef_var_ld..rt_str_fill_arr] [program_runtime.vs:93543-93817]
+  5.08   0.00  U_1487
+  4.79   0.48  seqkind [program_runtime.vs:27308]
+  4.16   0.00  slot_store_root [eve.vs:4239]
+  4.11   3.53  tl_desc [tally.vs:379]
+  4.06   0.24  sst_p [program_runtime.vs:92629]
+  3.97   0.15  hm_get_or_off [hamt.vs:626]
+  3.10   0.68  ?program[mkns..k7cnt] [program_runtime.vs:9915-9996]
+  2.95   0.39  lzfam_p [program_runtime.vs:26801]
+  2.90   2.90  policy_now [program_runtime.vs:31587]
+  2.81   0.15  ?program[lpeek..f845] [program_runtime.vs:22396-23282]
+  2.76   0.24  vs.core/prog-h-state-tail
+  2.66   0.00  program/prog:vs.core/rt-try2
+  2.56   1.94  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  2.47   0.24  closures/clo-invoke2
+  2.32   0.15  _slot_image [eve.vs:4302]
+  2.23   0.48  invoke/d2
+  2.23   0.00  vs.core/-atom?
+  1.94   0.34  program/leg:runtime.box-i32
+  1.79   0.10  hm_get [hamt.vs:479]
+  1.74   0.29  atom_cas_id [atom.vs:333]
+  1.74   1.74  ec_accp [eve_core.vs:464]
+  1.69   0.19  mapp [program_runtime.vs:27327]
+  1.64   1.64  string_is_rope [string.vs:315]
+  1.60   0.19  _slot_head [eve.vs:4259]
+  1.60   0.19  xxh3_128 [xxhash.vs:583]
+  1.50   0.39  ks_load64 [ks.vs:377]
+  1.40   0.92  lcell_p [program_runtime.vs:26796]
+  1.35   1.35  ?kernel[sha256_stream_final..xxh3_128]
+  1.35   0.19  node_get [hamt.vs:385]
+  1.26   1.26  string_is_string [string.vs:394]
+  1.21   0.05  program/prog:vs.core/num-add/2
+  1.21   0.05  eve_slot_child [eve.vs:3879]
+  1.21   0.48  retire_begin_read [retire.vs:1038]
+  1.16   0.10  ?program[f917..f1103j] [program_runtime.vs:25095-25569]
+  1.16   0.00  n_arith [program_runtime.vs:3868]
+  1.16   0.68  eve_slot_resolve [eve.vs:3753]
+  1.16   0.73  lzsq_p [program_runtime.vs:26791]
+  1.11   0.19  ?program[f624..accnew] [program_runtime.vs:14522-20434]
+  1.11   0.19  retire_end_read [retire.vs:1058]
+  1.11   1.11  _setjmp@plt
+  1.06   0.15  tl_dn [tally.vs:526]
+  1.06   0.15  katom_ref [program_runtime.vs:21207]
+  1.06   0.82  numk [program_runtime.vs:2018]
+  1.06   1.06  ks_load8 [ks.vs:360]
+  1.06   0.92  eek_issue [program_runtime.vs:20968]
+  1.06   0.05  program/prog:vs.core/rt-atom-peek
+  1.02   0.05  tally_hold [tally.vs:1462]
+  0.97   0.63  lvp [program_runtime.vs:26998]
+  0.97   0.97  _eve_region_base [eve.vs:1779]
+  0.97   0.24  tl_keep_skip_dn [tally.vs:3119]
+  0.97   0.05  program/prog:vs.core/rt-atom-meta-get
+  0.97   0.19  program/prog:vs.core/rt-epoch-pin
+  0.97   0.10  U_1501
+  0.92   0.00  mk_lng [program_runtime.vs:3040]
+  0.87   0.44  _slot_room_ok [eve.vs:4277]
+  0.87   0.24  ?program[ld_value..rt_reduce_str] [program_runtime.vs:92793-92903]
+  0.87   0.53  ?program[uzp..cpb1] [program_runtime.vs:828-868]
+  0.87   0.05  tupp [program_runtime.vs:90437]
+  0.82   0.00  program/prog:vs.core/rt-epoch-unpin
+  0.82   0.00  vec_nth_off [vec.vs:316]
+  0.77   0.58  tl_count_word_n [tally.vs:540]
+  0.73   0.73  tally_scope_toss [tally.vs:3506]
+  0.73   0.39  tally_atom_now [tally.vs:2667]
+  0.73   0.00  U_1500
+SELF% top
+ 17.22  ?program[f1192..pm_defer_seal] [program_runtime.vs:30772-31501]
+  8.18  ks_load32 [ks.vs:369]
+  7.31  string_byte_at [string.vs:348]
+  6.14  string_length [string.vs:80]
+  3.53  tl_desc [tally.vs:379]
+  2.90  policy_now [program_runtime.vs:31587]
+  2.81  ?program[tlc..k7tb] [program_runtime.vs:9327-9484]
+  2.18  ksw_is16 [program_runtime.vs:29524]
+  1.94  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  1.74  ec_accp [eve_core.vs:464]
+  1.64  string_is_rope [string.vs:315]
+  1.35  ?kernel[sha256_stream_final..xxh3_128]
+  1.26  string_is_string [string.vs:394]
+  1.11  _setjmp@plt
+  1.06  vs.core/prog-h-state-commit-loop-w!
+  1.06  ks_load8 [ks.vs:360]
+  1.02  eq_raw [program_runtime.vs:2029]
+  0.97  _eve_region_base [eve.vs:1779]
+  0.92  lcell_p [program_runtime.vs:26796]
+  0.92  eek_issue [program_runtime.vs:20968]
+  0.82  numk [program_runtime.vs:2018]
+  0.73  tally_scope_toss [tally.vs:3506]
+  0.73  lzsq_p [program_runtime.vs:26791]
+  0.68  ?program[mkns..k7cnt] [program_runtime.vs:9915-9996]
+  0.68  eve_slot_resolve [eve.vs:3753]
+  0.68  tally_scope_close [tally.vs:3651]
+  0.63  ?program[redef_var_ld..rt_str_fill_arr] [program_runtime.vs:93543-93817]
+  0.63  lrp [program_runtime.vs:26975]
+  0.63  lvp [program_runtime.vs:26998]
+  0.63  ks_copy [ks.vs:418]
+  0.58  tl_count_word_n [tally.vs:540]
+  0.58  rt_ring_dec [retire.vs:925]
+  0.58  eqv_m [program_runtime.vs:27353]
+  0.53  ?program[uzp..cpb1] [program_runtime.vs:828-868]
+  0.53  tl_dn_pg [tally.vs:520]
+  0.53  program/prog:vs.core/rt-known-swap-fn?
+  0.48  extcid_addr_equal [atom.vs:292]
+  0.48  xkind [numtower.vs:871]
+  0.48  _hdr_live [eve.vs:2848]
+  0.48  seqkind [program_runtime.vs:27308]

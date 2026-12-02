@@ -1,0 +1,50 @@
+PROF kw-eq-arg 100000 ns/op 24.232406553603877 calls 1651 n 100000 | samples 1999 (process 973; 31 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 99.05   0.00  closures/clo-invoke0
+ 99.05   0.00  program/leg:utility.apply-value-0
+ 99.00  17.51  clo-08927135dc0489c0
+ 99.00   0.00  ROW/clo-0~173
+ 49.67   1.90  program/prog:identical?
+ 28.36   6.25  ident_raw [program_runtime.vs:13412]
+ 22.81   2.40  program/leg:r.sc
+ 20.41   6.00  tally_scope_close [tally.vs:3651]
+ 19.41  11.71  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+ 16.11   9.35  numk [program_runtime.vs:2018]
+ 14.46  14.46  ks_load32 [ks.vs:369]
+ 10.61  10.51  tally_scope_toss [tally.vs:3506]
+  9.10   2.25  program/leg:r.so
+  6.85   6.85  tally_scope_open [tally.vs:2797]
+  6.00   6.00  eq_raw [program_runtime.vs:2029]
+  3.70   3.70  tl_desc [tally.vs:379]
+  0.70   0.00  ?program[f1192..pm_defer_seal] [program_runtime.vs:30772-31501]
+SELF% top
+ 17.51  clo-08927135dc0489c0
+ 14.46  ks_load32 [ks.vs:369]
+ 11.71  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+ 10.51  tally_scope_toss [tally.vs:3506]
+  9.35  numk [program_runtime.vs:2018]
+  6.85  tally_scope_open [tally.vs:2797]
+  6.25  ident_raw [program_runtime.vs:13412]
+  6.00  tally_scope_close [tally.vs:3651]
+  6.00  eq_raw [program_runtime.vs:2029]
+  3.70  tl_desc [tally.vs:379]
+  2.40  program/leg:r.sc
+  2.25  program/leg:r.so
+  1.90  program/prog:identical?
+  0.30  sha_compress [sha256.vs:272]
+  0.10  bitmap_alloc_in_page [alloc.vs:2144]
+  0.05  _ser_raw [eve.vs:1709]
+  0.05  ks_atomic_cas32 [ks.vs:495]
+  0.05  _sha32_zero [eve.vs:1240]
+  0.05  eh1_pop [alloc.vs:2662]
+  0.05  _slot_image [eve.vs:4302]
+  0.05  ?kernel[atom_cas..sha_workspace_lock]
+  0.05  region_foreign_p [alloc.vs:1197]
+  0.05  tl_edges [tally.vs:941]
+  0.05  ec_nkind [eve_core.vs:112]
+  0.05  tl_push [tally.vs:727]
+  0.05  irqentry_exit_to_user_mode@[kernel.kallsyms]
+  0.05  virtqueue_add_outbuf@[kernel.kallsyms]
+  0.05  clock_gettime@plt@vs-load
+  0.05  U_420

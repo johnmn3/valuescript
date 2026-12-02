@@ -1,0 +1,60 @@
+perfc.prof-rows/lazy-map-reduce: 411 lines of emitted C; calls in order (label lines kept so loops are visible)
+  … 1 branch/label lines
+  call perfc.prof-rows/lazy-map-reduce~1
+  … 2 branch/label lines
+  call program/leg:r.so
+  call vs.core/prog--range--1
+  call vs.core/prog--identity
+  call program/leg:utility.closure-1
+  call vs.core/prog-h-worker?
+  … 9 branch/label lines
+  call program/leg:runtime.box-nil
+  … 2 branch/label lines
+  call vs.core/prog--available-processors--0
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/num-lt/2
+  … 9 branch/label lines
+  call program/leg:runtime.box-nil
+  … 2 branch/label lines
+  call vs.core/prog-h-fold-counted?
+  … 9 branch/label lines
+  call vs.core/char-count
+  … 12 branch/label lines
+  call program/leg:runtime.box-bool
+  … 2 branch/label lines
+  call program/leg:runtime.box-nil
+  … 12 branch/label lines
+  call program/leg:utility.closure-0
+  call program/leg:utility.closure-0
+  call vs.core/char-count
+  … 12 branch/label lines
+  call program/leg:runtime.box-i32
+  call vs.core/prog--available-processors--0
+  call program/prog:vs.core/num-mul/2
+  … 1 branch/label lines
+  call program/leg:runtime.box-i32
+  … 3 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/num-sub/2
+  call program/prog:vs.core/num-add/2
+  call program/prog:vs.core/num-quot/2
+  … 1 branch/label lines
+  call vs.core/split
+  … 1 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call vs.core/prog-h-fold-site
+  … 2 branch/label lines
+  call program/leg:utility.apply-value-0
+  … 1 branch/label lines
+  call program/leg:r.sc

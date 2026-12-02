@@ -1,0 +1,117 @@
+perfc.prof-rows/vec-assoc: 592 lines of emitted C; calls in order (label lines kept so loops are visible)
+  … 1 branch/label lines
+  call perfc.prof-rows/vec-assoc~1
+  … 2 branch/label lines
+  call program/leg:r.so
+  … 33 branch/label lines
+  call program/leg:r.so
+  call program/leg:r.so
+  call program/leg:r.hs
+  call program/leg:r.sc
+  call program/leg:r.cy
+  call program/leg:r.ls
+  … 1 branch/label lines
+  call program/leg:r.so
+  … 3 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-inc/1
+  … 4 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-rem/2
+  … 3 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call vs.core/prog--assoc--3
+  call program/leg:r.cy
+  call program/leg:r.sc
+  … 2 branch/label lines
+  call vs.core/char-count
+  call program/leg:r.sc
+  call program/leg:r.sc
+  … 4 branch/label lines
+  call program/leg:r.so
+  call program/leg:r.so
+  call program/leg:r.hs
+  call program/leg:r.sc
+  call program/leg:r.cy
+  call program/leg:r.ls
+  … 1 branch/label lines
+  call program/leg:r.so
+  … 1 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-lt/2
+  … 11 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-inc/1
+  … 4 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-rem/2
+  … 3 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call vs.core/prog--assoc--3
+  call program/leg:r.cy
+  call program/leg:r.sc
+  … 2 branch/label lines
+  call vs.core/char-count
+  call program/leg:r.sc
+  call program/leg:r.sc
+  … 3 branch/label lines
+  call program/leg:r.sc

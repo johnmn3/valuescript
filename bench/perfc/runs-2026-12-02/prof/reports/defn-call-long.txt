@@ -1,0 +1,60 @@
+PROF defn-call-long 5000250000 ns/op 0.5355556074441022 calls 74690 n 100000 | samples 1995 (process 31885; 27 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 96.24   0.00  program/leg:utility.apply-value-0
+ 96.24   0.05  closures/clo-invoke0
+ 96.09   0.00  ROW/clo-0~140
+ 96.09  94.44  clo-27fd3d4625e5aaff
+  2.61   0.10  program/leg:r.sc
+  2.51   0.05  tally_scope_close [tally.vs:3651]
+  2.31   0.10  tally_scope_toss [tally.vs:3506]
+  1.50   0.00  free_block_off [alloc.vs:3374]
+  1.40   0.10  tally_log_close [tally.vs:2411]
+  1.40   0.00  tl_close_to [tally.vs:3005]
+  1.05   0.05  alloc_block [alloc.vs:2012]
+  0.90   0.05  free_block_off_dispatch [alloc.vs:3393]
+  0.90   0.00  tl_lost_free [tally.vs:2371]
+  0.75   0.10  tl_flush_round [tally.vs:1847]
+  0.75   0.00  tl_flush_run [tally.vs:2234]
+  0.75   0.00  tally_flush [tally.vs:2077]
+SELF% top
+ 94.44  clo-27fd3d4625e5aaff
+  0.65  tl_desc [tally.vs:379]
+  0.30  page_of [alloc.vs:2442]
+  0.25  ks_load32 [ks.vs:369]
+  0.25  bitmap_mark_plain [alloc.vs:2732]
+  0.25  bitmap_free_in_page_plain [alloc.vs:3751]
+  0.20  sha_compress [sha256.vs:272]
+  0.15  ret_pending_off [alloc.vs:684]
+  0.15  handle_softirqs@[kernel.kallsyms]
+  0.15  tl_page_of_desc [tally.vs:443]
+  0.10  tl_word_pg [tally.vs:502]
+  0.10  _ser_slot [eve.vs:1759]
+  0.10  program/leg:r.sc
+  0.10  tl_col [tally.vs:457]
+  0.10  tl_forget [tally.vs:2299]
+  0.10  tl_freeable [tally.vs:844]
+  0.10  ks_store32 [ks.vs:399]
+  0.10  tl_park_stamp_d [tally.vs:1170]
+  0.10  tl_drop_yd [tally.vs:1619]
+  0.10  tl_col_n [tally.vs:529]
+  0.10  tally_log_close [tally.vs:2411]
+  0.10  tl_flush_round [tally.vs:1847]
+  0.10  tl_fcas_n [tally.vs:537]
+  0.10  tl_wbk [tally.vs:824]
+  0.10  tally_scope_toss [tally.vs:3506]
+  0.05  ec_lng_v [eve_core.vs:134]
+  0.05  tl_edges [tally.vs:941]
+  0.05  thw_memo [thread_word.vs:81]
+  0.05  tl_col_pg [tally.vs:490]
+  0.05  program/leg:runtime.box-i32
+  0.05  alloc_current_thread_id [alloc.vs:3618]
+  0.05  ec_nkind [eve_core.vs:112]
+  0.05  tl_scope_mat_cur [tally.vs:2810]
+  0.05  page_has_queue [alloc.vs:1319]
+  0.05  region_foreign_p [alloc.vs:1197]
+  0.05  tally_keep_set [tally.vs:3253]
+  0.05  tl_chunk_give [tally.vs:683]
+  0.05  tally_scope_close [tally.vs:3651]
+  0.05  free_block_off_dispatch [alloc.vs:3393]
+  0.05  ec_i32p [eve_core.vs:99]

@@ -1,0 +1,111 @@
+perfc.prof-rows/protocol-bi: 500 lines of emitted C; calls in order (label lines kept so loops are visible)
+  … 1 branch/label lines
+  call perfc.prof-rows/protocol-bi~1
+  … 2 branch/label lines
+  call program/leg:r.so
+  … 17 branch/label lines
+  call program/prog:lookup-value
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-struct-alloc-t
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-struct-set-mut
+  call program/prog:lookup-value
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-struct-alloc-t
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-struct-set-mut
+  call program/leg:r.so
+  call program/leg:r.so
+  call program/leg:runtime.box-i32
+  call program/leg:r.hs
+  call program/leg:r.sc
+  call program/leg:r.cy
+  call program/leg:r.ls
+  … 1 branch/label lines
+  call program/leg:r.so
+  … 3 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-inc/1
+  … 6 branch/label lines
+  call program/prog:lookup-value
+  … 1 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/rt-ptab-call2
+  call program/prog:vs.core/num-add/2
+  call program/leg:r.cy
+  call program/leg:r.sc
+  … 2 branch/label lines
+  call program/leg:r.sc
+  call program/leg:r.sc
+  … 4 branch/label lines
+  call program/prog:lookup-value
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-struct-alloc-t
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-struct-set-mut
+  call program/prog:lookup-value
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-struct-alloc-t
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-struct-set-mut
+  call program/leg:r.so
+  call program/leg:r.so
+  call program/leg:runtime.box-i32
+  call program/leg:r.hs
+  call program/leg:r.sc
+  call program/leg:r.cy
+  call program/leg:r.ls
+  … 1 branch/label lines
+  call program/leg:r.so
+  … 1 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-lt/2
+  … 11 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/num-inc/1
+  … 6 branch/label lines
+  call program/prog:lookup-value
+  … 1 branch/label lines
+  call program/leg:runtime.box-i32
+  … 2 branch/label lines
+  call program/leg:runtime.box-i32
+  call program/leg:runtime.box-i32
+  call program/prog:vs.core/rt-lng-bits
+  … 1 branch/label lines
+  call program/prog:vs.core/rt-ptab-call2
+  call program/prog:vs.core/num-add/2
+  call program/leg:r.cy
+  call program/leg:r.sc
+  … 2 branch/label lines
+  call program/leg:r.sc
+  call program/leg:r.sc
+  … 3 branch/label lines
+  call program/leg:r.sc

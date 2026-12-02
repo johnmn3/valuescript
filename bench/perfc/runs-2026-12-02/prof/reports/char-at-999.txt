@@ -1,0 +1,100 @@
+PROF char-at-999 0 ns/op 1485.4704048148149 calls 27 n 100000 | samples 2060 (process 748; 31 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 99.27   0.00  program/leg:utility.apply-value-0
+ 99.27   0.00  closures/clo-invoke0
+ 99.17   0.00  ROW/clo-0~168
+ 99.17   0.73  clo-be03b9191136e76f
+ 75.29   4.08  vs.core/prog--nth--2
+ 38.54   1.36  eqv_m [program_runtime.vs:27353]
+ 37.14   0.24  program/prog:vs.core/rt-str-char-at
+ 34.32   0.29  str_upos [program_runtime.vs:93108]
+ 34.03   6.80  str_uwalk [program_runtime.vs:93081]
+ 31.17  31.17  ks_load32 [ks.vs:369]
+ 26.21   7.33  ks_load64 [ks.vs:377]
+ 23.06   0.00  program/prog:values-equal
+ 21.84   0.10  eqv_raw [program_runtime.vs:27443]
+ 20.87   0.24  program/prog:vs.core/num-equals/2
+ 12.72   2.04  eq_raw [program_runtime.vs:2029]
+ 11.46   6.12  ?program[tlc..k7tb] [program_runtime.vs:9327-9484]
+  8.54   0.34  peq [program_runtime.vs:4316]
+  8.16   0.87  seqkind [program_runtime.vs:27308]
+  6.21   3.88  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  6.02   0.49  sst_p [program_runtime.vs:92629]
+  5.68   2.96  ?program[mkns..k7cnt] [program_runtime.vs:9915-9996]
+  5.58   1.17  ?program[lpeek..f845] [program_runtime.vs:22396-23282]
+  3.79   1.55  ?program[f1192..pm_defer_seal] [program_runtime.vs:30772-31501]
+  3.59   0.63  mapp [program_runtime.vs:27327]
+  3.30   0.68  jdt_p [program_runtime.vs:27461]
+  3.06   0.63  lzfam_p [program_runtime.vs:26801]
+  3.01   3.01  ks_load8 [ks.vs:360]
+  2.96   0.34  str_content_eq [program_runtime.vs:1983]
+  2.91   0.05  program/prog:vs.core/rt-text?
+  2.91   0.78  tupp [program_runtime.vs:90437]
+  2.67   0.05  program/leg:r.sc
+  2.62   0.34  tally_scope_close [tally.vs:3651]
+  2.14   0.58  program/leg:runtime.box-i32
+  2.09   0.24  ?program[fa5rand..atm] [program_runtime.vs:4660-5048]
+  1.94   1.12  ?program[f917..f1103j] [program_runtime.vs:25095-25569]
+  1.94   1.94  ec_accp [eve_core.vs:464]
+  1.75   1.12  numk [program_runtime.vs:2018]
+  1.75   0.73  numv [program_runtime.vs:2024]
+  1.55   1.02  ?program[uzp..cpb1] [program_runtime.vs:828-868]
+  1.50   0.44  ?program[f624..accnew] [program_runtime.vs:14522-20434]
+  1.46   0.87  lvp [program_runtime.vs:26998]
+  1.41   0.83  lzsq_p [program_runtime.vs:26791]
+  1.31   1.31  string_is_string [string.vs:394]
+  1.21   0.19  u16_char [program_runtime.vs:93074]
+  1.12   1.02  tl_desc [tally.vs:379]
+  1.07   0.34  binp [program_runtime.vs:93270]
+  1.02   0.68  lcell_p [program_runtime.vs:26796]
+  0.92   0.19  program/leg:runtime.box-bool
+  0.92   0.78  ?program[ld_value..rt_reduce_str] [program_runtime.vs:92793-92903]
+  0.92   0.92  lrp [program_runtime.vs:26975]
+  0.92   0.92  string_length [string.vs:80]
+  0.83   0.10  program/prog:vs.core/rt-nil?
+  0.83   0.10  program/prog:vs.core/rt-bigint?
+  0.78   0.53  string_byte_at [string.vs:348]
+  0.73   0.05  program/prog:vs.core/rt-map?
+  0.73   0.73  policy_now [program_runtime.vs:31587]
+SELF% top
+ 31.17  ks_load32 [ks.vs:369]
+  7.33  ks_load64 [ks.vs:377]
+  6.80  str_uwalk [program_runtime.vs:93081]
+  6.12  ?program[tlc..k7tb] [program_runtime.vs:9327-9484]
+  4.08  vs.core/prog--nth--2
+  3.88  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  3.01  ks_load8 [ks.vs:360]
+  2.96  ?program[mkns..k7cnt] [program_runtime.vs:9915-9996]
+  2.04  eq_raw [program_runtime.vs:2029]
+  1.94  ec_accp [eve_core.vs:464]
+  1.55  ?program[f1192..pm_defer_seal] [program_runtime.vs:30772-31501]
+  1.36  eqv_m [program_runtime.vs:27353]
+  1.31  string_is_string [string.vs:394]
+  1.17  ?program[lpeek..f845] [program_runtime.vs:22396-23282]
+  1.12  ?program[f917..f1103j] [program_runtime.vs:25095-25569]
+  1.12  numk [program_runtime.vs:2018]
+  1.02  tl_desc [tally.vs:379]
+  1.02  ?program[uzp..cpb1] [program_runtime.vs:828-868]
+  0.92  lrp [program_runtime.vs:26975]
+  0.92  string_length [string.vs:80]
+  0.87  seqkind [program_runtime.vs:27308]
+  0.87  lvp [program_runtime.vs:26998]
+  0.83  lzsq_p [program_runtime.vs:26791]
+  0.78  ?program[ld_value..rt_reduce_str] [program_runtime.vs:92793-92903]
+  0.78  tupp [program_runtime.vs:90437]
+  0.73  clo-be03b9191136e76f
+  0.73  policy_now [program_runtime.vs:31587]
+  0.73  numv [program_runtime.vs:2024]
+  0.68  lcell_p [program_runtime.vs:26796]
+  0.68  ec_nkind [eve_core.vs:112]
+  0.68  jdt_p [program_runtime.vs:27461]
+  0.63  lzfam_p [program_runtime.vs:26801]
+  0.63  mapp [program_runtime.vs:27327]
+  0.58  program/leg:runtime.box-i32
+  0.53  string_byte_at [string.vs:348]
+  0.53  eve_is_nil [eve.vs:905]
+  0.53  tally_scope_toss [tally.vs:3506]
+  0.49  sst_p [program_runtime.vs:92629]
+  0.44  ?program[f624..accnew] [program_runtime.vs:14522-20434]
+  0.44  tally_scope_open [tally.vs:2797]

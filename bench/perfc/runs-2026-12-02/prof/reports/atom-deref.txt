@@ -1,0 +1,138 @@
+PROF atom-deref 700000 ns/op 826.2498393877551 calls 49 n 100000 | samples 2098 (process 1460; 26 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 99.33   0.00  program/leg:utility.apply-value-0
+ 99.33   0.00  closures/clo-invoke0
+ 99.19   0.05  clo-2c0f83c09ba43824
+ 99.19   0.00  ROW/clo-0~184
+ 45.52   0.43  program/leg:r.sc
+ 45.09   1.86  tally_scope_close [tally.vs:3651]
+ 32.32   1.72  tally_scope_toss [tally.vs:3506]
+ 31.36   0.76  vs.core/deref
+ 22.74   0.00  tl_flush_run [tally.vs:2234]
+ 22.74   0.00  tally_flush [tally.vs:2077]
+ 22.69   3.57  tl_flush_round [tally.vs:1847]
+ 21.31   0.05  program/leg:r.cy
+ 21.26   1.10  tally_keep_set [tally.vs:3253]
+ 19.83  17.35  tl_desc [tally.vs:379]
+ 14.39   0.00  program/prog:vs.core/num-add/2
+ 14.39   0.52  n_arith [program_runtime.vs:3868]
+ 14.30   0.67  program/leg:runtime.box-i32
+ 12.87   0.05  mk_lng [program_runtime.vs:3040]
+ 11.87   0.52  vs.core/-atom-or-volatile?
+ 11.44   0.14  free_block_off [alloc.vs:3374]
+ 10.30   0.24  U_1101
+ 10.10   0.24  tally_hold [tally.vs:1462]
+ 10.10   0.00  alloc_block [alloc.vs:2012]
+  8.63   0.19  tl_hold_d [tally.vs:1504]
+  7.86   0.24  program/kderef
+  7.67   0.14  vs.core/-atom?
+  7.48   0.24  tally_drop [tally.vs:1681]
+  7.34   0.71  vs.core/prog-h-vfuture?
+  7.29   1.14  tl_edges [tally.vs:941]
+  7.29   0.19  tl_close_to [tally.vs:3005]
+  7.24   0.14  tl_drop_y [tally.vs:1549]
+  7.10   0.81  tally_log_close [tally.vs:2411]
+  6.91   0.29  tl_drop_yd [tally.vs:1619]
+  6.63   2.14  tl_forget [tally.vs:2299]
+  5.29   0.62  tl_dn [tally.vs:526]
+  5.15   0.10  alloc_block_owned [alloc.vs:1924]
+  4.86   0.52  tl_log_note [tally.vs:2344]
+  4.67   0.48  free_block_off_dispatch [alloc.vs:3393]
+  4.34   4.34  tl_page_of_desc [tally.vs:443]
+  3.72   0.38  tl_hold_one_d [tally.vs:1313]
+  3.43   0.05  fl_pop [alloc.vs:2718]
+  3.34   3.29  ?kernel[nf_external..retire_tree_diff_free]
+  3.29   0.19  tally_scope_keep [tally.vs:3022]
+  3.24   3.24  page_of [alloc.vs:2442]
+  3.24   3.24  ks_load32 [ks.vs:369]
+  3.10   0.05  tl_keep_skip [tally.vs:3109]
+  3.05   0.29  free_on_owned_page [alloc.vs:3790]
+  2.96   2.00  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  2.86   0.29  tl_enqueue_d [tally.vs:1198]
+  2.67   1.05  bitmap_mark_plain [alloc.vs:2732]
+  2.62   0.91  tl_keep_skip_dn [tally.vs:3119]
+  2.53   0.62  tl_zq_put_d [tally.vs:1182]
+  2.24   2.10  tl_ccas_n [tally.vs:543]
+  2.14   1.67  tl_count_word_n [tally.vs:540]
+  2.00   0.14  program/katomp
+  2.00   0.05  tl_is_block [tally.vs:555]
+  1.95   1.81  tl_fcas_n [tally.vs:537]
+  1.95   1.24  retire_begin_read [retire.vs:1038]
+  1.95   0.10  program/prog:vs.core/rt-map?
+  1.81   1.81  tl_dn_pg [tally.vs:520]
+  1.81   1.62  tl_word_n [tally.vs:534]
+  1.57   1.57  aea
+  1.53   0.10  mapp [program_runtime.vs:27327]
+  1.48   0.00  tl_scope_mat_cur [tally.vs:2810]
+  1.48   0.29  tl_scope_mat [tally.vs:2825]
+  1.48   0.48  tl_formp [tally.vs:796]
+  1.43   0.19  retire_end_read [retire.vs:1058]
+  1.43   0.48  ?program[mkns..k7cnt] [program_runtime.vs:9915-9996]
+  1.38   1.38  tl_col_pg [tally.vs:490]
+  1.38   0.76  tl_set_flag [tally.vs:584]
+  1.33   0.19  page_no_queue [alloc.vs:1348]
+  1.29   0.33  drain_page_if_queued [alloc.vs:1907]
+  1.29   1.29  region_in_foreign_run [alloc.vs:1061]
+  1.19   0.10  program/prog:values-equal
+  1.14   0.19  page_has_queue [alloc.vs:1319]
+  1.10   1.10  tl_col_n [tally.vs:529]
+  1.10   1.10  tl_zq_lock [tally.vs:1144]
+  1.00   0.10  tl_log_open_raw [tally.vs:2340]
+  1.00   0.19  program/leg:r.so
+  1.00   1.00  tl_value_form [tally.vs:784]
+  0.95   0.05  katom_now [program_runtime.vs:21192]
+  0.95   0.57  ?program[tlc..k7tb] [program_runtime.vs:9327-9484]
+  0.91   0.57  tally_atom_now [tally.vs:2667]
+  0.91   0.38  tl_chunk [tally.vs:627]
+  0.86   0.86  bitmap_free_in_page_plain [alloc.vs:3751]
+  0.81   0.38  tl_word_pg [tally.vs:502]
+  0.81   0.81  tally_scope_open [tally.vs:2797]
+  0.81   0.76  tl_park_stamp_d [tally.vs:1170]
+  0.76   0.76  tl_wbk [tally.vs:824]
+  0.76   0.00  program/leg:runtime.box-bool
+  0.71   0.71  tl_cnt_a [tally.vs:334]
+  0.71   0.05  eqv_raw [program_runtime.vs:27443]
+  0.71   0.71  tl_cnt [tally.vs:329]
+  0.71   0.71  rt_ring_dec [retire.vs:925]
+SELF% top
+ 17.35  tl_desc [tally.vs:379]
+  4.34  tl_page_of_desc [tally.vs:443]
+  3.57  tl_flush_round [tally.vs:1847]
+  3.29  ?kernel[nf_external..retire_tree_diff_free]
+  3.24  page_of [alloc.vs:2442]
+  3.24  ks_load32 [ks.vs:369]
+  2.14  tl_forget [tally.vs:2299]
+  2.10  tl_ccas_n [tally.vs:543]
+  2.00  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  1.86  tally_scope_close [tally.vs:3651]
+  1.81  tl_dn_pg [tally.vs:520]
+  1.81  tl_fcas_n [tally.vs:537]
+  1.72  tally_scope_toss [tally.vs:3506]
+  1.67  tl_count_word_n [tally.vs:540]
+  1.62  tl_word_n [tally.vs:534]
+  1.57  aea
+  1.38  tl_col_pg [tally.vs:490]
+  1.29  region_in_foreign_run [alloc.vs:1061]
+  1.24  retire_begin_read [retire.vs:1038]
+  1.14  tl_edges [tally.vs:941]
+  1.10  tl_col_n [tally.vs:529]
+  1.10  tl_zq_lock [tally.vs:1144]
+  1.10  tally_keep_set [tally.vs:3253]
+  1.05  bitmap_mark_plain [alloc.vs:2732]
+  1.00  tl_value_form [tally.vs:784]
+  0.91  tl_keep_skip_dn [tally.vs:3119]
+  0.86  bitmap_free_in_page_plain [alloc.vs:3751]
+  0.81  tally_log_close [tally.vs:2411]
+  0.81  tally_scope_open [tally.vs:2797]
+  0.76  tl_wbk [tally.vs:824]
+  0.76  tl_set_flag [tally.vs:584]
+  0.76  tl_park_stamp_d [tally.vs:1170]
+  0.76  vs.core/deref
+  0.71  tl_cnt_a [tally.vs:334]
+  0.71  tl_cnt [tally.vs:329]
+  0.71  vs.core/prog-h-vfuture?
+  0.71  rt_ring_dec [retire.vs:925]
+  0.67  program/leg:runtime.box-i32
+  0.62  tl_zq_put_d [tally.vs:1182]
+  0.62  tl_dn [tally.vs:526]

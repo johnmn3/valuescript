@@ -1,0 +1,43 @@
+PROF double-cmp 99998 ns/op 2.0303098934118364 calls 19702 n 100000 | samples 1995 (process 31844; 24 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 98.35   0.00  program/leg:utility.apply-value-0
+ 98.35   0.05  closures/clo-invoke0
+ 98.20   0.05  ROW/clo-0~139
+ 98.15  97.84  clo-e59935a6c07cd614
+  0.85   0.05  tally_scope_close [tally.vs:3651]
+  0.85   0.00  program/leg:r.sc
+  0.75   0.10  tally_scope_toss [tally.vs:3506]
+SELF% top
+ 97.84  clo-e59935a6c07cd614
+  0.20  tl_desc [tally.vs:379]
+  0.15  sha_compress [sha256.vs:272]
+  0.15  ks_load32 [ks.vs:369]
+  0.10  ?kernel[atom_cas..sha_workspace_lock]
+  0.10  tally_scope_toss [tally.vs:3506]
+  0.10  tl_zq_put_d [tally.vs:1182]
+  0.10  tl_edges [tally.vs:941]
+  0.10  page_of [alloc.vs:2442]
+  0.05  tl_push [tally.vs:727]
+  0.05  sha_k_ensure [sha256.vs:246]
+  0.05  eve_slot_resolve [eve.vs:3753]
+  0.05  bitmap_alloc_in_page [alloc.vs:2144]
+  0.05  mod_memcg_lruvec_state@[kernel.kallsyms]
+  0.05  tl_page_of_desc [tally.vs:443]
+  0.05  tl_cnt [tally.vs:329]
+  0.05  tl_set_flag [tally.vs:584]
+  0.05  tl_log_note [tally.vs:2344]
+  0.05  ret_pending_off [alloc.vs:684]
+  0.05  __vdso_clock_gettime@[vdso]
+  0.05  tl_chunk_give [tally.vs:683]
+  0.05  tl_set_flag_n [tally.vs:547]
+  0.05  fl_push [alloc.vs:2712]
+  0.05  tl_ccas_n [tally.vs:543]
+  0.05  tl_col_pg [tally.vs:490]
+  0.05  tl_park_stamp_d [tally.vs:1170]
+  0.05  program/prog:vs.core/num-sub/2
+  0.05  tally_scope_close [tally.vs:3651]
+  0.05  tl_flush_round [tally.vs:1847]
+  0.05  closures/clo-invoke0
+  0.05  ROW/clo-0~139
+  0.05  perfc.prof-rows/-main

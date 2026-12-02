@@ -1,0 +1,166 @@
+PROF atom-reset 99999 ns/op 1790.4518573913044 calls 23 n 100000 | samples 2109 (process 1370; 62 outside -main dropped)
+frames on every stack (omitted below): closures/clo-invoke0, perfc.prof-rows/-main, program/leg:utility.apply-value-0
+INCL%  SELF%  function [source]
+ 99.43   0.00  ROW/clo-0~182
+ 99.43   0.05  clo-60117ab545c978eb
+ 91.42   0.28  vs.core/prog--reset!--2
+ 51.11   0.33  program/prog:vs.core/rt-try2
+ 50.88   0.19  ?program[lpeek..f845] [program_runtime.vs:22396-23282]
+ 50.36   0.33  closures/clo-invoke2
+ 49.50   0.09  clo-f23dd0d1fdfd4afe
+ 49.50   0.00  ROW/clo-2~7
+ 43.53   0.33  vs.core/prog-h-state-aset-body
+ 29.78   0.38  program/leg:r.sc
+ 29.40   1.71  tally_scope_close [tally.vs:3651]
+ 21.24   0.05  program/prog:vs.core/rt-atom-write!
+ 21.19   0.33  kwrite [program_runtime.vs:21103]
+ 19.30   0.47  vs.core/prog-h-state-aset-fn
+ 17.92  15.60  tl_desc [tally.vs:379]
+ 16.17   1.71  tally_scope_toss [tally.vs:3506]
+ 11.81   0.00  vars/vr-find-str
+ 11.81   0.00  program/prog:vs.core/rt-var-find
+ 11.76   0.05  U_1510
+ 11.71   0.38  U_1504
+  9.86   0.28  ?program[f917..f1103j] [program_runtime.vs:25095-25569]
+  9.34   0.38  tally_scope_keep [tally.vs:3022]
+  8.96   0.05  tally_flush_gated [tally.vs:2107]
+  8.96   0.00  program/prog:vs.core/rt-atom-retire!
+  8.91   0.24  tl_flush_run [tally.vs:2234]
+  8.58   0.66  atom_cas_x [atom.vs:364]
+  8.53   0.24  tl_keep_skip [tally.vs:3109]
+  8.39   0.14  tally_hold [tally.vs:1462]
+  7.82   0.05  U_1497
+  6.88   1.00  tl_flush_round [tally.vs:1847]
+  5.88   0.43  tl_hold_d [tally.vs:1504]
+  5.17   0.43  tl_dn [tally.vs:526]
+  5.17   0.14  program/prog:vs.core/rt-atom-mark!
+  5.07   0.66  tl_close_to [tally.vs:3005]
+  5.03   0.09  tally_scope_keep_strict [tally.vs:3095]
+  4.98   0.28  program/leg:runtime.box-i32
+  4.98   0.38  tl_keep_in [tally.vs:3141]
+  4.79   0.00  tl_free_private [tally.vs:3577]
+  4.55   0.05  free_block_off [alloc.vs:3374]
+  4.46   0.24  tl_drop_y [tally.vs:1549]
+  4.41   0.95  tally_log_close [tally.vs:2411]
+  4.31   0.19  ?program[redef_var_ld..rt_str_fill_arr] [program_runtime.vs:93543-93817]
+  4.13   0.09  program/kderef
+  4.08   0.00  slot_store_root [eve.vs:4239]
+  4.03   4.03  ks_load32 [ks.vs:369]
+  3.98   0.00  tally_drop [tally.vs:1681]
+  3.94   2.28  retire_begin_read [retire.vs:1038]
+  3.89   3.89  extcid_digest_equal [atom.vs:276]
+  3.84   0.71  tl_hold_one_d [tally.vs:1313]
+  3.60   0.52  tl_keep_in_owned [tally.vs:3205]
+  3.46   0.24  program/prog:vs.core/rt-atom-peek
+  3.37   0.47  tl_edges [tally.vs:941]
+  3.18   0.43  retire_end_read [retire.vs:1058]
+  3.18   3.18  tl_page_of_desc [tally.vs:443]
+  2.94   0.05  tl_scope_mat_cur [tally.vs:2810]
+  2.89   0.66  tl_scope_mat [tally.vs:2825]
+  2.56   0.71  _slot_image [eve.vs:4302]
+  2.42   0.33  free_block_off_dispatch [alloc.vs:3393]
+  2.28   2.23  tl_dn_pg [tally.vs:520]
+  2.23   0.09  tl_keep_in_strict [tally.vs:3052]
+  2.13   0.09  tl_drop_yd [tally.vs:1619]
+  2.09   1.09  ks_atomic_load32 [ks.vs:489]
+  2.09   0.05  alloc_block [alloc.vs:2012]
+  2.09   0.62  tl_forget [tally.vs:2299]
+  2.04   0.52  tl_keep_skip_dn [tally.vs:3119]
+  2.04   0.76  tl_chunk [tally.vs:627]
+  2.04   0.00  tl_log_open_raw [tally.vs:2340]
+  1.90   1.38  tl_count_word_n [tally.vs:540]
+  1.90   1.90  rt_ring_dec [retire.vs:925]
+  1.85   0.19  U_1501
+  1.80   0.14  program/prog:vs.core/rt-epoch-unpin
+  1.75   1.75  ?kernel[nf_external..retire_tree_diff_free]
+  1.66   0.14  program/prog:vs.core/rt-epoch-pin
+  1.61   0.33  program/prog:vs.core/rt-atom-meta-get
+  1.56   1.56  aea
+  1.52   1.23  tl_ccas_n [tally.vs:543]
+  1.52   0.05  free_on_owned_page [alloc.vs:3790]
+  1.47   0.05  tl_has [tally.vs:593]
+  1.47   0.00  U_1101
+  1.47   0.05  tally_refuse_transient [tally.vs:1827]
+  1.47   1.33  eek_issue [program_runtime.vs:20968]
+  1.42   0.90  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  1.38   1.23  tl_chunk_give [tally.vs:683]
+  1.33   0.19  _slot_head [eve.vs:4259]
+  1.33   1.33  tl_cnt [tally.vs:329]
+  1.19   1.19  ks_xword [ks.vs:484]
+  1.14   0.85  tl_chunk_take [tally.vs:665]
+  1.09   0.05  alloc_block_owned [alloc.vs:1924]
+  1.09   1.09  tl_col_n [tally.vs:529]
+  1.09   0.90  tl_word_n [tally.vs:534]
+  1.04   1.04  page_of [alloc.vs:2442]
+  1.04   0.38  atom_deref [atom.vs:214]
+  1.00   0.19  program/prog:vs.core/rt-map?
+  1.00   0.09  katom_ref [program_runtime.vs:21207]
+  1.00   0.81  ks_atomic_cas32 [ks.vs:495]
+  0.95   0.90  ks_copy [ks.vs:418]
+  0.95   0.14  U_1500
+  0.95   0.09  tl_log_note [tally.vs:2344]
+  0.90   0.43  retire_min_safe_epoch [retire.vs:1086]
+  0.90   0.05  page_no_queue [alloc.vs:1348]
+  0.90   0.00  tl_slots [tally.vs:930]
+  0.90   0.00  tl_push_ref [tally.vs:748]
+  0.90   0.24  ks_load64 [ks.vs:377]
+  0.90   0.57  tally_atom_now [tally.vs:2667]
+  0.85   0.14  tl_keep_block [tally.vs:2767]
+  0.85   0.14  page_has_queue [alloc.vs:1319]
+  0.85   0.09  fl_pop [alloc.vs:2718]
+  0.81   0.43  ?program[ld_value..rt_reduce_str] [program_runtime.vs:92793-92903]
+  0.81   0.57  tl_col [tally.vs:457]
+  0.81   0.81  _extcid_resolve [atom.vs:313]
+  0.81   0.81  rt_pin_note [retire.vs:966]
+  0.81   0.81  region_in_foreign_run [alloc.vs:1061]
+  0.76   0.24  _slot_room_ok [eve.vs:4277]
+  0.76   0.19  program/leg:r.so
+  0.76   0.14  alloc_kstat_block_free [alloc.vs:4885]
+  0.76   0.00  U_1495
+  0.76   0.76  rt_pin_forget [retire.vs:991]
+  0.71   0.05  U_1494
+  0.71   0.71  tl_toss_flush_due [tally.vs:2097]
+  0.71   0.05  tl_alloc [tally.vs:355]
+  0.71   0.09  program/prog:vs.core/rt-nil?
+  0.71   0.09  katom_now [program_runtime.vs:21192]
+SELF% top
+ 15.60  tl_desc [tally.vs:379]
+  4.03  ks_load32 [ks.vs:369]
+  3.89  extcid_digest_equal [atom.vs:276]
+  3.18  tl_page_of_desc [tally.vs:443]
+  2.28  retire_begin_read [retire.vs:1038]
+  2.23  tl_dn_pg [tally.vs:520]
+  1.90  rt_ring_dec [retire.vs:925]
+  1.75  ?kernel[nf_external..retire_tree_diff_free]
+  1.71  tally_scope_toss [tally.vs:3506]
+  1.71  tally_scope_close [tally.vs:3651]
+  1.56  aea
+  1.38  tl_count_word_n [tally.vs:540]
+  1.33  tl_cnt [tally.vs:329]
+  1.33  eek_issue [program_runtime.vs:20968]
+  1.23  tl_ccas_n [tally.vs:543]
+  1.23  tl_chunk_give [tally.vs:683]
+  1.19  ks_xword [ks.vs:484]
+  1.09  tl_col_n [tally.vs:529]
+  1.09  ks_atomic_load32 [ks.vs:489]
+  1.04  page_of [alloc.vs:2442]
+  1.00  tl_flush_round [tally.vs:1847]
+  0.95  tally_log_close [tally.vs:2411]
+  0.90  ks_copy [ks.vs:418]
+  0.90  tl_word_n [tally.vs:534]
+  0.90  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  0.85  tl_chunk_take [tally.vs:665]
+  0.81  ks_atomic_cas32 [ks.vs:495]
+  0.81  _extcid_resolve [atom.vs:313]
+  0.81  rt_pin_note [retire.vs:966]
+  0.81  region_in_foreign_run [alloc.vs:1061]
+  0.76  tl_chunk [tally.vs:627]
+  0.76  rt_pin_forget [retire.vs:991]
+  0.71  _slot_image [eve.vs:4302]
+  0.71  tl_toss_flush_due [tally.vs:2097]
+  0.71  tl_hold_one_d [tally.vs:1313]
+  0.66  atom_cas_x [atom.vs:364]
+  0.66  tl_scope_mat [tally.vs:2825]
+  0.66  tl_close_to [tally.vs:3005]
+  0.62  _eve_region_base [eve.vs:1779]
+  0.62  tl_forget [tally.vs:2299]

@@ -1,0 +1,146 @@
+PROF atom-reset-small 671 ns/op 1290.6421871875 calls 32 n 100000 | samples 2073 (process 1416; 62 outside -main dropped)
+frames on every stack (omitted below): perfc.prof-rows/-main
+INCL%  SELF%  function [source]
+ 99.47   0.00  closures/clo-invoke0
+ 99.47   0.00  program/leg:utility.apply-value-0
+ 99.37   0.10  clo-df7e81e97c25577b
+ 99.37   0.00  ROW/clo-0~183
+ 98.12   0.68  vs.core/prog--reset!--2
+ 46.60   0.39  program/prog:vs.core/rt-try2
+ 46.31   0.19  ?program[lpeek..f845] [program_runtime.vs:22396-23282]
+ 45.78   0.72  closures/clo-invoke2
+ 44.33   0.00  ROW/clo-2~7
+ 44.33   0.14  clo-f23dd0d1fdfd4afe
+ 41.00   0.96  vs.core/prog-h-state-aset-body
+ 27.35   0.39  kwrite [program_runtime.vs:21103]
+ 27.35   0.00  program/prog:vs.core/rt-atom-write!
+ 26.87   0.53  vs.core/prog-h-state-aset-fn
+ 23.59   0.24  program/leg:r.sc
+ 23.35   1.50  tally_scope_close [tally.vs:3651]
+ 16.88   0.19  vars/vr-find-str
+ 16.88   0.00  program/prog:vs.core/rt-var-find
+ 16.74  14.76  tl_desc [tally.vs:379]
+ 16.55   0.10  U_1510
+ 16.45   0.05  U_1504
+ 12.83   0.53  tally_scope_keep [tally.vs:3022]
+ 11.38   0.10  U_1497
+ 10.85   1.59  tally_scope_toss [tally.vs:3506]
+ 10.71   0.87  atom_cas_x [atom.vs:364]
+ 10.13   0.34  tl_keep_skip [tally.vs:3109]
+  7.48   0.24  ?program[redef_var_ld..rt_str_fill_arr] [program_runtime.vs:93543-93817]
+  7.09   0.05  slot_store_root [eve.vs:4239]
+  6.80   0.10  tally_hold [tally.vs:1462]
+  6.61   0.10  program/kderef
+  6.37   0.24  tl_keep_in [tally.vs:3141]
+  6.17   4.05  retire_begin_read [retire.vs:1038]
+  5.74   0.53  tl_dn [tally.vs:526]
+  5.21   5.21  extcid_digest_equal [atom.vs:276]
+  4.39   1.01  retire_end_read [retire.vs:1058]
+  4.29   0.05  tally_drop [tally.vs:1681]
+  4.25   0.39  tl_drop_y [tally.vs:1549]
+  4.05   0.63  tl_close_to [tally.vs:3005]
+  4.05   0.92  _slot_image [eve.vs:4302]
+  3.96   0.05  tl_scope_mat_cur [tally.vs:2810]
+  3.91   0.82  tl_scope_mat [tally.vs:2825]
+  3.62   0.19  tl_hold_d [tally.vs:1504]
+  3.52   0.10  program/prog:vs.core/rt-atom-mark!
+  3.47   0.10  program/prog:vs.core/rt-atom-peek
+  3.42   0.53  tally_log_close [tally.vs:2411]
+  3.42   0.10  tally_scope_keep_strict [tally.vs:3095]
+  3.38   0.68  tl_hold_one_d [tally.vs:1313]
+  3.38   3.38  tl_page_of_desc [tally.vs:443]
+  3.09   0.34  ?program[f917..f1103j] [program_runtime.vs:25095-25569]
+  3.04   3.04  ks_load32 [ks.vs:369]
+  2.94   0.72  tl_keep_skip_dn [tally.vs:3119]
+  2.89   1.30  ks_atomic_load32 [ks.vs:489]
+  2.85   0.14  tl_log_open_raw [tally.vs:2340]
+  2.75   1.83  tl_count_word_n [tally.vs:540]
+  2.70   1.59  tl_chunk [tally.vs:627]
+  2.65   0.29  program/prog:vs.core/rt-epoch-pin
+  2.51   0.24  program/prog:vs.core/rt-epoch-unpin
+  2.51   0.19  U_1501
+  2.41   2.41  rt_ring_dec [retire.vs:925]
+  2.36   0.10  tally_refuse_transient [tally.vs:1827]
+  2.36   0.24  program/prog:vs.core/rt-atom-retire!
+  2.36   2.07  eek_issue [program_runtime.vs:20968]
+  2.32   0.29  _slot_head [eve.vs:4259]
+  2.27   0.24  tl_has [tally.vs:593]
+  2.12   1.64  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  2.12   0.05  tally_flush_gated [tally.vs:2107]
+  2.07   0.10  tl_flush_run [tally.vs:2234]
+  2.07   2.07  tl_dn_pg [tally.vs:520]
+  2.03   1.21  tally_atom_now [tally.vs:2667]
+  1.74   1.69  ks_copy [ks.vs:418]
+  1.69   1.25  tl_chunk_give [tally.vs:683]
+  1.64   1.64  ks_xword [ks.vs:484]
+  1.64   0.05  U_1500
+  1.59   0.19  program/prog:vs.core/rt-atom-meta-get
+  1.54   0.29  tl_drop_yd [tally.vs:1619]
+  1.50   0.39  program/leg:runtime.box-i32
+  1.25   0.19  atom_deref [atom.vs:214]
+  1.21   1.21  tl_cnt [tally.vs:329]
+  1.21   0.10  katom_now [program_runtime.vs:21192]
+  1.21   1.16  tl_ccas_n [tally.vs:543]
+  1.16   1.16  tl_col_n [tally.vs:529]
+  1.11   0.19  program/prog:vs.core/rt-nil?
+  1.11   1.11  region_in_foreign_run [alloc.vs:1061]
+  1.11   0.24  program/prog:vs.core/rt-map?
+  1.06   0.87  tl_word_n [tally.vs:534]
+  1.06   0.48  _eve_page_cid_to [eve.vs:1802]
+  1.06   0.00  U_1495
+  1.01   1.01  rt_ring_base [retire.vs:897]
+  0.96   0.34  program/leg:r.so
+  0.96   0.39  _slot_room_ok [eve.vs:4277]
+  0.96   0.19  ks_load64 [ks.vs:377]
+  0.96   0.48  retire_min_safe_epoch [retire.vs:1086]
+  0.96   0.77  tl_chunk_take [tally.vs:665]
+  0.96   0.96  tl_toss_flush_due [tally.vs:2097]
+  0.92   0.87  ks_atomic_cas32 [ks.vs:495]
+  0.87   0.87  aea
+  0.87   0.87  rt_pin_forget [retire.vs:991]
+  0.82   0.82  _eve_region_base [eve.vs:1779]
+  0.82   0.82  rt_pin_note [retire.vs:966]
+  0.82   0.14  katom_ref [program_runtime.vs:21207]
+  0.82   0.10  U_1494
+  0.72   0.24  tl_word [tally.vs:566]
+SELF% top
+ 14.76  tl_desc [tally.vs:379]
+  5.21  extcid_digest_equal [atom.vs:276]
+  4.05  retire_begin_read [retire.vs:1038]
+  3.38  tl_page_of_desc [tally.vs:443]
+  3.04  ks_load32 [ks.vs:369]
+  2.41  rt_ring_dec [retire.vs:925]
+  2.07  tl_dn_pg [tally.vs:520]
+  2.07  eek_issue [program_runtime.vs:20968]
+  1.83  tl_count_word_n [tally.vs:540]
+  1.69  ks_copy [ks.vs:418]
+  1.64  ks_xword [ks.vs:484]
+  1.64  ?program[kw2..cbox_i32] [program_runtime.vs:21258-21454]
+  1.59  tally_scope_toss [tally.vs:3506]
+  1.59  tl_chunk [tally.vs:627]
+  1.50  tally_scope_close [tally.vs:3651]
+  1.30  ks_atomic_load32 [ks.vs:489]
+  1.25  tl_chunk_give [tally.vs:683]
+  1.21  tl_cnt [tally.vs:329]
+  1.21  tally_atom_now [tally.vs:2667]
+  1.16  tl_col_n [tally.vs:529]
+  1.16  tl_ccas_n [tally.vs:543]
+  1.11  region_in_foreign_run [alloc.vs:1061]
+  1.01  rt_ring_base [retire.vs:897]
+  1.01  retire_end_read [retire.vs:1058]
+  0.96  vs.core/prog-h-state-aset-body
+  0.96  tl_toss_flush_due [tally.vs:2097]
+  0.92  _slot_image [eve.vs:4302]
+  0.87  tl_word_n [tally.vs:534]
+  0.87  aea
+  0.87  rt_pin_forget [retire.vs:991]
+  0.87  ks_atomic_cas32 [ks.vs:495]
+  0.87  atom_cas_x [atom.vs:364]
+  0.82  _eve_region_base [eve.vs:1779]
+  0.82  rt_pin_note [retire.vs:966]
+  0.82  tl_scope_mat [tally.vs:2825]
+  0.77  tl_chunk_take [tally.vs:665]
+  0.72  tl_keep_skip_dn [tally.vs:3119]
+  0.72  closures/clo-invoke2
+  0.68  vs.core/prog--reset!--2
+  0.68  _slot_bits_store [eve.vs:4470]
