@@ -2517,3 +2517,15 @@ Not done, plainly:
 - A user's own program (compile, run of a new file, -e with an option) still compiles C on the user's machine through clang.wasm, and that needs wasmtime. Not changed here.
 - commit-key fails on this box on main and on this branch alike (3 PASS / 6 FAIL from the root; rc 2 from aot); not derived.
 - I cannot cancel workflow runs (403): 46797804419 and 46798950604 ran to waste. Every push to release/r8-clang-wasm that touches the pack starts five platforms.
+
+## 1brc — 23:09 ET (John's Mac ran main 4420a1ad82; the settle time, cut; run 46807758993)
+Lane: R8 clang.wasm / first run
+Gate: a fresh clone AND a pulled checkout answer with no compile on every pinned host · darwin-aarch64 proven on a real Mac for -e; linux-x86_64 green (base pack)
+Moved: release/r8-clang-wasm and claude/tender-planck-1wi4kq 4420a1ad82 -> 1fb1b3e4ba (one commit: vs.c, build-and-pack.sh, toolchain/vs-build.vs). main stays 4420a1ad82 until this commit's packs are pinned (vs.c is an engine source). Run 46807758993 queued 11:09 PM ET.
+Evidence:
+- John's Mac, main 4420a1ad82, `hyperfine 'bin/vs -e "(+ 1 2 7)"'`, five runs in a row: first call 5,837 ms (the engine fetch); then 153.5 ± 0.6 ms at 33.5 MiB while the snapshot built; then 14.9 ± 2.2 ms at 16.4 MiB (84–89 runs each). John: "Took a while to settle, but it's faster". The CI Mac said 16–21 ms and 16,720 kB. First run of any of this on a real Mac. The REPL on his Mac: not reported yet.
+- The settle is the per-commit snapshot build: 26 s on the macos-15 runner, 16–18 s here. By step here (packed -O2 objects): instrument 4,213 ms, run to the snap point 386 ms, bake-image 11,010 ms, the rest ~250 ms. instrument and bake-image write the same bytes on every machine (instr.wasm b91a5c15…, snap.wasm 83cf438d…), so the pack carries the two modules and the dump length snap.wasm is for, and the build copies them. gate/snap-verify.sh here with them in place: the snapshot published after 1 s; six of six forms; -e 17–18 ms. A dump of another length bakes locally as before.
+- Also in 1fb1b3e4ba: vs-build asks getconf _NPROCESSORS_ONLN, not nproc (the gate's `build --plan` failure on macOS); the engine's stale message no longer says "rebuilds it with clang.wasm". Named tests: emit-heap 0 failed, aot-retry 0 failed, engine-stale PASS, front-key 0 failed; check-build-gen-fresh 2/2; vs.c -Wall clean.
+- Runs: 46799489589 (79a2cceeca) gave the darwin-aarch64 pack main pins. 46803357166 (same sources, macOS 11 target, Windows big-object driver) is still packing — its Windows job is 35+ min into compiling objects, which it never reached before. 46807758993 (1fb1b3e4ba) supersedes both for pinning.
+Next: 46807758993's darwin-aarch64 gate -> publish, pin; a linux base pack of 1fb1b3e4ba (building here); fresh-clone and pulled-checkout runs; READY.
+Blocked: none
