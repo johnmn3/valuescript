@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Fetch the pinned per-host engine tarball into this clone's spike/chicory-selfhost/aot/ (out/ + prebuilt/).
-# Usage: fetch.sh <tree-root>
+# Usage: fetch.sh <tree-root> [check]
 # Exit 0: out/vs is present (already, or unpacked here). Exit 1: no pin or fetch failed (caller falls back).
+# check: the engine is present and pin.h is newer than out/pin.unpacked (bin/vs saw that); fetch the host's pack
+# when the pin names another one than was unpacked, else touch the stamp.
 set -eu
 set -o pipefail
 tree="${1:?usage: fetch.sh <tree-root>}"
@@ -29,8 +31,9 @@ seed_tools() {
   seed_dir vs-src vs-src
 }
 
+mode=${2:-}
 # Windows names vs.exe
-if [ -x "$out/vs" ] || [ -x "$out/vs.exe" ]; then seed_tools; exit 0; fi
+if [ "$mode" != check ] && { [ -x "$out/vs" ] || [ -x "$out/vs.exe" ]; }; then seed_tools; exit 0; fi
 [ -f "$pin" ] || exit 1
 case "$(uname -s)-$(uname -m)" in
   Linux-x86_64|Linux-amd64) host=linux-x86_64 ;;
@@ -79,6 +82,11 @@ done < "$pin"
 : "${ENGINE_PREBUILT_PIN_REPO:=johnmn3/valuescript}"
 case "$ENGINE_PREBUILT_ZST_PARTS" in ''|*[!0-9]*) ENGINE_PREBUILT_ZST_PARTS=1 ;; esac
 case "$ENGINE_PREBUILT_GZ_PARTS" in ''|*[!0-9]*) ENGINE_PREBUILT_GZ_PARTS=1 ;; esac
+# check with no pin for this host any more: the standing engine stays, and the stamp is touched so bin/vs stops asking
+if [ "$mode" = check ] && { [ -z "$ENGINE_PREBUILT_SHA256" ] || { [ -z "$ENGINE_PREBUILT_PIN_COMMIT" ] && [ -z "${VS_ENGINE_PREBUILT_DIR:-}" ]; }; }; then
+  if [ -f "$out/pin.unpacked" ]; then touch "$out/pin.unpacked"; fi
+  exit 0
+fi
 # VS_ENGINE_PREBUILT_DIR: a local directory of the tarball (the fresh-clone gate, before the pin is published).
 if [ -z "${ENGINE_PREBUILT_SHA256:-}" ]; then exit 1; fi
 if [ -z "${ENGINE_PREBUILT_PIN_COMMIT:-}" ] && [ -z "${VS_ENGINE_PREBUILT_DIR:-}" ]; then exit 1; fi
@@ -130,6 +138,16 @@ get() {
   fi
   mv -f "$tmp" "$dest"
 }
+if [ "$mode" = check ]; then
+  have=""
+  if [ -f "$out/pin.unpacked" ]; then read -r have < "$out/pin.unpacked" || have=""; fi
+  if [ -z "$have" ] || [ "$have" = "$ENGINE_PREBUILT_SHA256" ]; then
+    if [ -f "$out/pin.unpacked" ]; then touch "$out/pin.unpacked"; fi
+    exit 0
+  fi
+  echo "vs: this checkout's pin names a new $host engine pack (${ENGINE_PREBUILT_SHA256:0:12}…, unpacked ${have:0:12}…); fetching it (no compile)" >&2
+  rm -f "$out/vs" "$out/vs.exe"
+fi
 # ONE FETCH AT A TIME in this clone (two first commands at once): the holder's pid is in the lock; a holder that is
 # gone is taken over. The second waits, then finds out/vs and has nothing to do.
 lock="$aot/.engine-fetch.lock"
@@ -188,6 +206,7 @@ done
 for b in vs-aot vs-load vs-aot.exe vs-load.exe; do
   if [ -e "$out/$b" ]; then chmod +x "$out/$b"; fi
 done
+printf '%s\n' "$ENGINE_PREBUILT_SHA256" > "$out/pin.unpacked"   # what this clone holds: bin/vs compares pin.h with it
 for b in vs.exe vs; do
   if [ -e "$unp/out/$b" ]; then chmod +x "$unp/out/$b"; mv -f "$unp/out/$b" "$out/$b"; fi
 done

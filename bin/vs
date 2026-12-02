@@ -99,6 +99,14 @@ vs_fetch() { # vs_fetch [refresh] — 0 when out/vs is present after the call
   if [ "${1:-}" = refresh ]; then
     rm -f "$n" "${n}.exe" "${n%/vs}/vs.exe"
   fi
+  # THE PIN MOVED UNDER A STANDING ENGINE: a pull that brings a new pack and changes no engine source leaves out/vs
+  # current, so nothing fetched the new pack and its modules were compiled here instead. fetch.sh stamps what it
+  # unpacked (out/pin.unpacked); pin.h newer than the stamp — no fork to see it — has fetch.sh compare, and fetch the
+  # host's new pack when its digest differs. An engine with no stamp (a developer's own build) is never touched.
+  if [ -x "$n" ] && [ -f "${n%/vs}/pin.unpacked" ] && [ "$r/toolchain/engine-prebuilt/pin.h" -nt "${n%/vs}/pin.unpacked" ]; then
+    bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check
+    return $?
+  fi
   [ -x "$n" ] || [ -x "${n}.exe" ] && return 0
   bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r"
 }
