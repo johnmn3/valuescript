@@ -268,6 +268,13 @@ count_files() {
 }
 hello="$tree/toolchain/engine-prebuilt/gate/hello.vs"
 
+# ENGINE_PREBUILT_ONLY=base packs the first-run base alone — the engine, the front, the kernel, the core variants,
+# eval-any, eval-snap, attach-sourcemap and the snapshot's objects — and skips the programs below (the REPL, the
+# editor, the tools). It is what lets a host keep a current engine when its full pack is late or failed.
+if [ "${ENGINE_PREBUILT_ONLY:-all}" = base ]; then
+  echo "build-and-pack: ENGINE_PREBUILT_ONLY=base — the first-run programs are not packed"
+  gap "base pack: the REPL, editor and tool modules are not in this pack"
+else
 # REPL + host: the real client path (edit-compile into vs-edit/repl-<key>.wasm).
 echo "build-and-pack: compiling the REPL (repl.vs + host.vs) via bin/vs --repl"
 set +e
@@ -354,6 +361,7 @@ if [ -f "$tree/repl/nrepl.vs" ]; then
   compile_tool "$tree/repl/nrepl.vs" "$aot/prebuilt/eval-any/nrepl.wasm" nrepl || gap "nrepl compile failed"
 fi
 set -e
+fi
 
 # Harvest client caches into the tarball and install AOT objects for every wasm.
 harvest_dir() { # harvest_dir <cache-subdir> <prebuilt-subdir>
