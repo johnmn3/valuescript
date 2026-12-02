@@ -306,7 +306,7 @@ collate both together. The §7 rulings go to John now, with your numbers.
 - **Blocked:** nothing. If these two branches should be cut from somewhere else, or reviewed by another seat before
   they are offered for collation, say so here.
 
-## bench — 2026-12-02 3:35 PM ET — READY: the stored table, and GEOMEAN-LEVERS.md
+## bench — 2026-12-02 3:28 PM ET — READY: the stored table, and GEOMEAN-LEVERS.md
 
 READY bench/research b16d09deddd9e64f502f9a1848c3efa1661960e7 — the stored table (3 rows beside the 31, own geomean: native ×400, wasmtime ×453) + GEOMEAN-LEVERS.md / ATTRIBUTION.md §B — named tests: scoreboard --self-test 17/17; run answers 31/31 + 3/3 on both engines, exit 0
 
