@@ -88,13 +88,20 @@ sv="$scratch/src/toolchain/engine-prebuilt/gate/snap-verify.sh"
 [ -f "$sv" ] || sv="$tree/toolchain/engine-prebuilt/gate/snap-verify.sh"
 bash "$sv" "$scratch/src" "$dest/SNAP-$host.txt"
 snap_ec=$?
+# The REPL next, before gate.sh starts one: its first start here is the clone's first (the front's, which keeps THE
+# REPL ENTRY), and the starts after it must be the launcher's.
+echo "gate-fresh-clone: repl-verify (the REPL's first start, then the kept entry: the front does not run again)"
+rv="$scratch/src/toolchain/engine-prebuilt/gate/repl-verify.sh"
+[ -f "$rv" ] || rv="$tree/toolchain/engine-prebuilt/gate/repl-verify.sh"
+bash "$rv" "$scratch/src" "$dest/REPL-$host.txt"
+repl_ec=$?
 echo "gate-fresh-clone: running zero-compile gate"
 bash "$scratch/src/toolchain/engine-prebuilt/gate.sh" "$scratch/src"
 gate_ec=$?
 set -e
 
-if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ]; then
-  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec)" >&2
+if [ "$gate_ec" -ne 0 ] || [ "$snap_ec" -ne 0 ] || [ "$repl_ec" -ne 0 ]; then
+  echo "gate-fresh-clone: FAILED (gate=$gate_ec snap=$snap_ec repl=$repl_ec)" >&2
   exit 1
 fi
 echo "gate-fresh-clone: passed on a fresh $host tree"

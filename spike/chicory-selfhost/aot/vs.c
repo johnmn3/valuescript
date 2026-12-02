@@ -1073,6 +1073,65 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
 }
 
 #ifndef _WIN32
+/* THE REPL ENTRY (John 2026-12-01 11:21 PM ET: "Starting the repl is still super slow"): `vs` with no arguments whose
+ * entry stands execs the REPL's host here, before the front boots. The front (vs.main.run, repl-run) keeps the entry
+ * after a start, in <cache home>/vs/repl-entry/<sha256 of `vs-repl-v1\n<tree>\n<cwd>`>: `argv` (the host's command
+ * line, an argument a line), `env` (NAME=VALUE a line: every variable the front reads), `paths` and `stats` (every
+ * file the choice read — the REPL's two programs and their library sources, the builder, the core, the engine, the
+ * front, the two compiled modules — each with its stat signature). It stands while its env is this process's and
+ * every file stats as kept: the run cache's rule (THE -e ENTRY's), so an edit to any of them, committed or not, is
+ * the front's again, and the front keeps the new entry. The host is exec'd with the environment the front gave it
+ * (VSROOT, PWD and VS_FRONT set as front_argv sets them; the front's children inherit this process's).
+ * MEASURED before (2026-12-02 12:38 AM ET, 0e7d1e1c37, linux-x86_64, 4 cores, load 0.2, nothing to compile):
+ * `printf ':exit\n' | vs` 2.50-2.69 s — the front's boot 0.29 s, its two compile keys for the REPL's programs ~1.9 s
+ * (lib_chain over 22 sources, every start), the REPL's own host and engine 0.27-0.31 s.
+ * Not taken: any argument, the caches off (VS_RUN_CACHE=0, VS_COMPILE_CACHE=0), VS_REPL_ENTRY=0. Returns when the
+ * REPL is not started here (the front's, unchanged). */
+static void repl_fast(const char *front, int argc) {
+  const char *x, *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (argc != 1) return;
+  if (((x = getenv("VS_RUN_CACHE")) && !strcmp(x, "0")) || ((x = getenv("VS_COMPILE_CACHE")) && !strcmp(x, "0")) ||
+      ((x = getenv("VS_REPL_ENTRY")) && !strcmp(x, "0")))
+    return;
+  char home[PATH_MAX], hex[65], dir[PATH_MAX + 128], f[PATH_MAX + 160];
+  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
+  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
+  sha256 s;
+  sha_init(&s);
+  sha_update(&s, "vs-repl-v1\n", 11);
+  sha_update(&s, ROOT, strlen(ROOT));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, CWD, strlen(CWD));
+  sha_hex(&s, hex);
+  snprintf(dir, sizeof dir, "%s/vs/repl-entry/%s", home, hex);
+  snprintf(f, sizeof f, "%s/argv", dir);
+  char *text = slurp(f, 0);
+  if (!text) return;
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_FRONT", front, 1);
+  snprintf(f, sizeof f, "%s/env", dir);
+  char *envt = slurp(f, 0);
+  int ok = envt && *envt && env_holds(envt) && entry_stats_hold(dir);
+  free(envt);
+  size_t n = 0, cap = 1;
+  for (char *c = text; *c; c++) if (*c == '\n') cap++;
+  char **av = ok ? calloc(cap + 1, sizeof *av) : 0;
+  for (char *p = text, *e; av && *p; p = e + 1) {   /* an argument a line; a text not ended by a newline is no entry */
+    if (!(e = strchr(p, '\n'))) { n = 0; break; }
+    *e = 0;
+    av[n++] = p;
+  }
+  if (av && n > 0 && av[0][0] == '/' && access(av[0], X_OK) == 0) {
+    av[n] = 0;
+    execv(av[0], av);
+  }
+  free(av);
+  free(text);
+}
+#endif
+
+#ifndef _WIN32
 /* THE -e SNAPSHOT (John 3:20 AM ET 2026-12-01: "save a pre-initialised evaluator per commit, so an unseen `vs -e`
  * expression skips the ~180 ms load/init"). The entry above is a form's own compiled program, so every NEW form paid a
  * compile (MEASURED 3:07 AM ET: 3.5 s on John's Mac; 0.9-2.0 s on the native front here). The snapshot is one module for
@@ -1132,7 +1191,11 @@ static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
   int dd;
   long workers;
   const char *x = getenv("VS_E_SNAP"), *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
-  if (argc != 3 || (x && !strcmp(x, "0")) || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0) return 0;
+  /* `-q` / `--quiet` after the form changes nothing (vs.main: "accepted; changes nothing") and eval_slot admits
+   * nothing else before a `--`; program arguments (a `--`) are the compiled route's. MEASURED before (2026-12-01, the
+   * macos-15 gate, Actions run 46799489589): `vs -e '(+ 1 2)' -q` was refused here for its fourth word and went to
+   * the front's per-form compile — exit 66 on a machine with no C compiler. */
+  if ((x && !strcmp(x, "0")) || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return 0;
   if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return 0;
   char *env = snap_env();
   if (!env) return 0;
@@ -1318,7 +1381,7 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   int dd;
   long workers;
   const char *x;
-  if (!self_aot || !*self_aot || argc != 3 || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0) return -1;
+  if (!self_aot || !*self_aot || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return -1;
   if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return -1;
   snprintf(wasm, sizeof wasm, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
   if (!exists(wasm)) return -1;
@@ -1761,6 +1824,8 @@ int main(int argc, char **argv) {
   if (!exists(front)) die(74, "no front", front);
 #ifdef _WIN32
   win_mark(2);
+#else
+  repl_fast(front, argc);   /* THE REPL ENTRY: `vs` alone, its entry standing, is the REPL's host from here */
 #endif
   { int rc = eval_fast(front, argc, argv, head, clean);   /* THE -e ENTRY: a standing one runs here */
 #ifndef _WIN32
@@ -1770,7 +1835,25 @@ int main(int argc, char **argv) {
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);
+#ifdef _WIN32
+  /* THE WASI PATH BOUNDARY (win32/vs_platform.h) for the command line: an argument that is one drive path (C:/x,
+   * C:\x) is handed to the front as the guest names it (/C:/x), as an environment value is (vs_guest_env). MEASURED
+   * before (Actions run 46807758993, windows-latest): `vs compile D:/a/…/hello.vs` answered "no such program file:
+   * D:/a/…/hello.vs" and `vs src` read /D:/a/valuescript/valuescript/D:/a/…/hello.vs — the front took the drive path
+   * as relative. The form after -e is never a path. */
+  for (int i = 1; i < argc; i++) {
+    char *a = argv[i];
+    int form = i >= 2 && (!strcmp(argv[i - 1], "-e") || !strcmp(argv[i - 1], "--eval"));
+    if (!form && ((a[0] | 32) >= 'a' && (a[0] | 32) <= 'z') && a[1] == ':' && (a[2] == '/' || a[2] == '\\')) {
+      size_t gl = strlen(a) + 2;
+      char *g = malloc(gl);
+      if (g) { guest_path(g, gl, a); a = g; }
+    }
+    av[n++] = a;
+  }
+#else
   for (int i = 1; i < argc; i++) av[n++] = argv[i];
+#endif
   av[n] = 0;
   {
     /* a miss of THE -e ENTRY on a clean tree: the front runs as a child, and the entry it kept is certified for this

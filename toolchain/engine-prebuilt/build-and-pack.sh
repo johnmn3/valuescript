@@ -305,8 +305,11 @@ run_to() {
   local sec=$1; shift
   [ "${1:-}" = "--" ] && shift
   python3 -c '
-import subprocess, sys
+import os, subprocess, sys
 sec = int(sys.argv[1]); cmd = sys.argv[2:]
+# Windows: a native python cannot start a shell script (bin/vs) — "OSError: [WinError 193] %1 is not a valid Win32
+# application" at every warm-up (Actions run 46807758993) — so the command goes through bash there
+if os.name == "nt": cmd = ["bash", "-c", "exec \"$@\"", "bash"] + cmd
 p = subprocess.Popen(cmd)
 try:
     sys.exit(p.wait(timeout=sec))
@@ -403,7 +406,15 @@ fi
 # inspect-thread_runtime). inspect-run requires a broker path; a stub compiles the in-tree
 # programs under the same edit-compile keys. A real atom.broker's inspect-broker key is
 # checkout-specific and is not packed here.
-if [ -f "$tree/inspect/dashboard.vs" ]; then
+# NOT RUN UNLESS ENGINE_PREBUILT_INSPECT=1. Until 2026-12-02 this warm-up compiled nothing on any host: the front's
+# environment list did not carry VS_INSPECT_BROKER, so `vs inspect` answered "the atom broker's program is absent"
+# and every pack log ends in five GAP lines (Actions run 46803357166, darwin-aarch64). The front carries the variable
+# now, so the warm-up would run for the first time — five more programs and their objects, and a simulator that runs
+# until run_to's 900 s — in jobs whose time is not known to have room for it (linux-x86_64: past 110 min of its 180
+# with no full pack finished yet). It is its own unit: measure it on one host, then turn it on.
+if [ "${ENGINE_PREBUILT_INSPECT:-0}" != 1 ]; then
+  gap "the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)"
+elif [ -f "$tree/inspect/dashboard.vs" ]; then
   stub="$packc/inspect-broker-stub.vs"
   printf '%s\n' '(defn -main [& _args] nil)' > "$stub"
   echo "build-and-pack: compiling inspect programs via vs inspect --no-open (stub broker)"

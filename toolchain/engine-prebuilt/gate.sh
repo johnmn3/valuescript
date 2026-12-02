@@ -60,9 +60,11 @@ run_to() { # run_to <sec> -- <cmd...>
   local sec=$1; shift
   [ "${1:-}" = "--" ] && shift
   python3 -c '
-import subprocess, sys
+import os, subprocess, sys
 sec = int(sys.argv[1])
 cmd = sys.argv[2:]
+# Windows: a native python cannot start a shell script (bin/vs: WinError 193), so the command goes through bash there
+if os.name == "nt": cmd = ["bash", "-c", "exec \"$@\"", "bash"] + cmd
 p = subprocess.Popen(cmd)
 try:
     sys.exit(p.wait(timeout=sec))
@@ -156,7 +158,7 @@ run_path count 0 30 "$vs" count "$hello"
 run_path repl 0 45 python3 -c '
 import subprocess, sys, os
 vs, = sys.argv[1],
-p = subprocess.Popen([vs], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+p = subprocess.Popen((["bash"] if __import__("os").name == "nt" else []) + [vs], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 try:
     out, err = p.communicate(":quit\n", timeout=40)
 except subprocess.TimeoutExpired:
@@ -169,7 +171,7 @@ sys.exit(p.returncode)
 run_path repl-flag 0 45 python3 -c '
 import subprocess, sys
 vs, = sys.argv[1],
-p = subprocess.Popen([vs, "--repl"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+p = subprocess.Popen((["bash"] if __import__("os").name == "nt" else []) + [vs, "--repl"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 try:
     out, err = p.communicate(":quit\n", timeout=40)
 except subprocess.TimeoutExpired:
@@ -179,7 +181,7 @@ sys.stdout.write(out or ""); sys.stderr.write(err or ""); sys.exit(p.returncode)
 run_path repl-M-r 0 45 python3 -c '
 import subprocess, sys
 vs, = sys.argv[1],
-p = subprocess.Popen([vs, "-M", "-r"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+p = subprocess.Popen((["bash"] if __import__("os").name == "nt" else []) + [vs, "-M", "-r"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 try:
     out, err = p.communicate(":quit\n", timeout=40)
 except subprocess.TimeoutExpired:

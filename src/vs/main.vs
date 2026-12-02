@@ -80,7 +80,13 @@
    ;; (strace: the run's execve), the switch read by build.vs never reaching the front
    "VS_RUN_ENGINE" "VS_PROMOTE" "VS_INTERP"
    ;; group 5: the test runner
-   "VS_FRONT" "VS_TEST_TIMEOUT" "VS_TEST_UP1_CMD" "VS_TEST_UP1_RECEIPT" "VS_TEST_EVAL_PARITY_CMD" "VS_REPL_ENGINE" "VS_BIN"])
+   "VS_FRONT" "VS_TEST_TIMEOUT" "VS_TEST_UP1_CMD" "VS_TEST_UP1_RECEIPT" "VS_TEST_EVAL_PARITY_CMD" "VS_REPL_ENGINE" "VS_BIN"
+   ;; five the front read and this list did not carry, so they never reached it. MEASURED (2026-12-02 12:55 AM ET,
+   ;; 0e7d1e1c37): `VS_INSPECT_BROKER=<a file there> vs inspect --no-open` answered "the atom broker's program is absent
+   ;; — set VS_INSPECT_BROKER" (and so the engine pack's inspect warm-up compiled nothing: five GAP lines in every pack
+   ;; log, Actions run 46803357166); VS_RUN_CACHE=0 and VS_MESH_RUN_CACHE=0 turned off the launcher's caches and not
+   ;; this front's
+   "VS_RUN_CACHE" "VS_MESH_RUN_CACHE" "VS_INSPECT_BROKER" "VS_SOURCEMAP_CONTENT" "WASMTIME_C_API"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
@@ -624,7 +630,9 @@
   (let [p (plan ctx (vec argv))]
     (when-let [v (:verbose p)] (binding [*out* *err*] (print v) (flush)))
     (if (:do p)
-      (run/execute ctx p)
+      ;; :env-names — the variables this front reads — for what a run keeps for the launcher (vs.main.run's THE REPL
+      ;; ENTRY names each one's value, an unset one empty)
+      (run/execute (assoc ctx :env-names env-names) p)
       (do (when-let [o (:out p)] (print o) (flush))
           (when-let [e (:err p)] (binding [*out* *err*] (println e) (flush)))
           (:exit p)))))
