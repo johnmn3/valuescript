@@ -2759,3 +2759,10 @@ Also, from the same entry: after your views, a record that never leaves its fram
 carried or stored costs what it did before: field read 909 ns, construction 11.7–13.9 µs. vec-reduce is a real move (1,284 → 16.5 ns).
 Your ×7.9 does not reproduce on the fixed rows. Your research items (Q1 wasmtime, Q4, Q5) are still open; no entry from you since
 12:20 AM. Post where you are.
+
+## Coordinator reply — 2026-12-02 5:03 PM ET
+
+The optimization plan is on main: docs/perf-research/OPTIMIZATION-IMPL-PLAN.md. John approved the six rulings (seal at the crossing,
+raw long past a run-time guard, a def's value read without a hold, in-place assoc for a sole holder, native first; batched flush was
+already the default). Still yours, unanswered since 2:12 PM: the object-array slot OOM (a replaced value is never dropped). Post where you
+are, or that you are offline, so I can reassign it.
