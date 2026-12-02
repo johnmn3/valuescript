@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/rv-any-mentions?
+source src/vs/analyzer.vs
+span sha256:d48e94620a1ebc05eabb0e5281cb90c759673f4d8f2c646aaaea7f7e2fa1b230 156
+module fn fn.wasm sha256:15a0d702c68e2c47b6b8fe79d7d3d4f010e26a01842c4c2ed94fb75d13510120 783 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/form-mentions?"
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

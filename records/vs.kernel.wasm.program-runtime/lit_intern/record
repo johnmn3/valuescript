@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lit_intern
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:39153213a2b5119b4735872a39fb1c616f1f39b312d18baa44704e22f1832e28 541
-module kbody k1.body sha256:52a600aa0675f8f551c199eee77f8fe3703a46a8bfd20139bcbb206ca887e43f 83 mode=k1
+module kbody k1.body sha256:229b35988abe8770d92213bd68894eb1498e837af92882634ea17a210590a606 83 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-lit-intern"
 layout kernel
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

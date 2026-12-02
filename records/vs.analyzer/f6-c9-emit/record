@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
-span sha256:6a50bf0c66e1bb454b5050abcce5a0a8b042b5e919446148bba3dce822992505 4724
-module fn fn.wasm sha256:9e3567d3d55ebda9b10b5bb56dcd00309d22c3e37abf7171f62a2e71d375193b 4877 kind=1
+span sha256:462629c57fae5fab0989e8e24745434010e1669d9742ca02273657fe87cef7c3 7256
+module fn fn.wasm sha256:18ac49eb0379cd09b3c1d6295208838bd7a7918b97718b8aee0035032f6765f2 6080 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "b--vs-c9"
@@ -14,29 +14,33 @@ leaf fn 7 "values-equal"
 leaf fn 8 "vs.analyzer/accumulator-2"
 leaf fn 9 "number?"
 leaf fn 10 "vs.analyzer/accumulator-4"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/f6-c9-locals-of"
-leaf fn 13 "vs.analyzer/make-vector"
-leaf fn 14 "vs.analyzer/f6-c9-ident"
-leaf fn 15 "vs.analyzer/f6-c9-slice-form"
-leaf fn 16 "r--vs-c9"
-leaf fn 17 "rerun"
-leaf fn 18 "vs.fold"
-leaf fn 19 "vs.reader-host/keyword"
-leaf fn 20 "prog-h-c9-site"
-leaf fn 21 "vs.core"
-leaf fn 22 "vs.analyzer/f6-direct-walk"
-leaf fn 23 "none"
-leaf fn 24 "vs.analyzer/accumulator-6"
-leaf fn 25 "fn"
-leaf fn 26 "vs.analyzer/reader-symbol"
-leaf fn 27 "vs.analyzer/reader-accum-push"
-leaf fn 28 "let"
-leaf fn 29 "prog-h-c9-site-e"
-leaf fn 30 "if"
-leaf fn 31 "identical?"
-leaf fn 32 "clojure.core"
+leaf fn 11 "vs.analyzer/f6-c9-walk-f1"
+leaf fn 12 "if"
+leaf fn 13 "vs.analyzer/reader-symbol"
+leaf fn 14 "prog-h-c9-loop-src?"
+leaf fn 15 "vs.core"
+leaf fn 16 "vs.analyzer/reader-accum-new"
+leaf fn 17 "vs.analyzer/f6-c9-locals-of"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "vs.analyzer/f6-c9-ident"
+leaf fn 20 "vs.analyzer/f6-c9-slice-form"
+leaf fn 21 "r--vs-c9"
+leaf fn 22 "rerun"
+leaf fn 23 "vs.fold"
+leaf fn 24 "vs.reader-host/keyword"
+leaf fn 25 "prog-h-c9-site"
+leaf fn 26 "vs.analyzer/f6-direct-walk"
+leaf fn 27 "none"
+leaf fn 28 "vs.analyzer/accumulator-6"
+leaf fn 29 "fn"
+leaf fn 30 "vs.analyzer/reader-accum-push"
+leaf fn 31 "let"
+leaf fn 32 "prog-h-c9-site-e"
+leaf fn 33 "identical?"
+leaf fn 34 "clojure.core"
+leaf fn 35 "rs--vs-c9"
+leaf fn 36 "prog-h-c9-vsum"
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

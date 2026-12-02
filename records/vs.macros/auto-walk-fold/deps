@@ -5,6 +5,7 @@
 nil?
 not
 number?
+reader-keyword?
 reader-symbol?
 vs.form-runtime/formCount
 vs.macros/-acc-into

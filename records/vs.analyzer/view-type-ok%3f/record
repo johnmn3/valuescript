@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/view-type-ok?
+source src/vs/analyzer.vs
+span sha256:5d59187b6c115f3ea6c54d0b1c5f46b61381a2d1637cd17528d959039bf8195c 737
+module fn fn.wasm sha256:d76bb60bb658fcfdc8c8680ab161aac831ca5f77bc2312238c49228bd8f09cd5 2812 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/cljs-lowering?"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/native-field-hints"
+leaf fn 8 ""
+leaf fn 9 "valAt"
+leaf fn 10 "vs.analyzer/form-mentions?"
+leaf fn 11 "ILookup"
+leaf fn 12 "-lookup"
+leaf fn 13 "IKeywordLookup"
+leaf fn 14 "getLookupThunk"
+inline vs.analyzer/leg-field-names
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

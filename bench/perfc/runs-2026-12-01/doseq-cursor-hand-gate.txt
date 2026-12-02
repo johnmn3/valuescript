@@ -1,0 +1,86 @@
+doseq cursor hand gate — perf-C, 2026-12-01 3:59-4:02 AM ET
+doseq's cursor walk written by hand as a program on the shipped pair (bench/perfc/doseq_cursor_hand.vs): two loop locals, the collection and an index; a kernel vector read by nth, any other collection by its seq, in one loop
+box: 4 cores · tree perfc/xf-chunk 385aeacaabf · shipped pair fa6ad04c38609363 · one thread · one process a run; the vec-cursor proof's four-thread runs beside the second (load in each header)
+command: VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads 1 bench/perfc/doseq_cursor_hand.vs
+SAME lines: (doseq [x c] (swap! a conj x)) today and by the cursor, the count of what was collected; rows: ns an element (median, min of 5), allocations a call
+walk: the body adds into a long array's cell (2.5 allocations an element of its own); swap!: the body is (swap! a + x)
+
+-- run 1 (the guard written (vector? c))
+== --max-threads 1 · 03:59:24 AM ET · load 1.72 2.01 1.77
+SAME  empty-vec 0 
+SAME  one 1 
+SAME  v33 33 
+SAME  v1000 1000 
+SAME  subvec 50 
+SAME  nil 0 
+SAME  list 50 
+SAME  range 50 
+SAME  lazy 50 
+SAME  map 3 
+SAME  set 3 
+SAME  string 5 
+SAME  nested 4 
+SAME  mixed 6 
+CHECK 499500 499500 499500 499500 4999950000 4999950000
+ROW walk today 1,000 med 6481.34045 min 6312.1423 allocs/call 5103
+ROW walk cursor 1,000 med 2597.32624 min 2567.78272 allocs/call 2557
+ROW walk today 100,000 med 7448.31521 min 7330.62624 allocs/call 721692
+ROW walk cursor 100,000 med 3760.747964 min 3611.23755 allocs/call 467486
+ROW swap! today 1,000 med 9047.362 min 8993.0213 allocs/call 3825
+ROW swap! cursor 1,000 med 5047.9916 min 4978.8813 allocs/call 643
+DONE
+
+-- run 2 (the guard as built: (vs.core/rt-kvec? c))
+== --max-threads 1 · 04:01:33 AM ET · load 1.34 1.79 1.72
+SAME  empty-vec 0 
+SAME  one 1 
+SAME  v33 33 
+SAME  v1000 1000 
+SAME  subvec 50 
+SAME  nil 0 
+SAME  list 50 
+SAME  range 50 
+SAME  lazy 50 
+SAME  map 3 
+SAME  set 3 
+SAME  string 5 
+SAME  nested 4 
+SAME  mixed 6 
+CHECK 499500 499500 499500 499500 4999950000 4999950000
+ROW walk today 1,000 med 6893.081 min 6416.441 allocs/call 5103
+ROW walk cursor 1,000 med 2743.95197 min 2678.57478 allocs/call 2557
+ROW walk today 100,000 med 7654.5736 min 7460.61711 allocs/call 721692
+ROW walk cursor 100,000 med 4023.905202 min 3924.103726 allocs/call 467486
+ROW swap! today 1,000 med 9582.0817 min 9433.3035 allocs/call 3825
+ROW swap! cursor 1,000 med 9261.5965 min 5253.0087 allocs/call 643
+DONE
+
+-- run 3 (THE SHAPE AS BUILT: the collection's temp in the first binding's init alone, three loop locals)
+== --max-threads 1 · 04:04:12 AM ET · load 0.97 1.46 1.61
+SAME  empty-vec 0 
+SAME  one 1 
+SAME  v33 33 
+SAME  v1000 1000 
+SAME  subvec 50 
+SAME  nil 0 
+SAME  list 50 
+SAME  range 50 
+SAME  lazy 50 
+SAME  map 3 
+SAME  set 3 
+SAME  string 5 
+SAME  nested 4 
+SAME  mixed 6 
+CHECK 499500 499500 499500 499500 4999950000 4999950000
+ROW walk today 1,000 med 7859.46 min 6958.78565 allocs/call 5103
+ROW walk cursor 1,000 med 2779.75255 min 2586.43952 allocs/call 2557
+ROW walk today 100,000 med 8956.75499 min 7658.49496 allocs/call 721692
+ROW walk cursor 100,000 med 3866.657108 min 3663.843834 allocs/call 467488
+ROW swap! today 1,000 med 10227.8429 min 9960.4137 allocs/call 3825
+ROW swap! cursor 1,000 med 5866.4623 min 5691.6424 allocs/call 643
+DONE
+
+-- head retention (bench/perfc/doseq_cursor_hold.vs, one thread, shipped pair): live blocks at the last element of a lazy seq no program names; 'today' ran first in the process (its 2,000 reading is before the process's plateau)
+HOLD today live at the last of 2,000: 14880 of 20,000: 29486 growth: 14606
+HOLD built live at the last of 2,000: 29300 of 20,000: 28998 growth: -302
+HOLD draft live at the last of 2,000: 31544 of 20,000: 50193 growth: 18649

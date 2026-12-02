@@ -1,0 +1,26 @@
+vs-record 1
+name vs.core/prog-h-xfc-ops
+source src/vs/core.vs
+span sha256:e6ceaac3062163764c775a5c8a19f935c462d4f27fc9e85ff9ffd9898a49fe5a 774
+module fn fn.wasm sha256:5e15440e5396da9797b290c803d717a84d3b5856c115a4e297aca1e6eab0ce20 2048 kind=1
+leaf fn 0 "vs.core/rt-hof-len"
+leaf fn 1 "vs.core/rt-num"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/prog-h-div0"
+leaf fn 4 "vs.core/rt-trunc-div"
+leaf fn 5 "vs.core/prog-h-quot-finite"
+leaf fn 6 "vs.core/rt-seqat"
+leaf fn 7 "vs.core/rt-clo-name"
+leaf fn 8 "vs.core/rt-raw?"
+leaf fn 9 "vs.core/rt-str?"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/prog-h-xfc-op"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.core/num-shl"
+leaf fn 17 "vs.core/num-bor"
+inline vs.core/prog--quot--2
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

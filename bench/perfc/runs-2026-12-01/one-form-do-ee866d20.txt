@@ -1,0 +1,58 @@
+THE ONE-FORM DO on its pair ee866d20e80d12a0 (perfc/stepless-reduce 4f60a022cda: THE RET, THE KEYWORD STAGE, the step-less
+reduce, over perfc/view-door's records). One thread, VS_ENGINE=wasmtime, allocation counts; each iso case its own program, two
+processes. 2026-12-01 ~7:15-7:20 PM ET; the box otherwise idle.
+
+p1  sum-let      n=300   allocs 2
+p1  sum-let      n=1000  allocs 2
+p2  sum-let      n=300   allocs 2
+p2  sum-let      n=1000  allocs 2
+p1  sum-vec      n=300   allocs 2
+p1  sum-vec      n=1000  allocs 2
+p2  sum-vec      n=300   allocs 2
+p2  sum-vec      n=1000  allocs 2
+p1  drop-stmt    n=300   allocs 2
+p1  drop-stmt    n=1000  allocs 2
+p2  drop-stmt    n=300   allocs 2
+p2  drop-stmt    n=1000  allocs 2
+p1  nil-stmt     n=300   allocs 2
+p1  nil-stmt     n=1000  allocs 2
+p2  nil-stmt     n=300   allocs 2
+p2  nil-stmt     n=1000  allocs 2
+p1  plain-wrap   n=300   allocs 213
+p1  plain-wrap   n=1000  allocs 702
+p2  plain-wrap   n=300   allocs 213
+p2  plain-wrap   n=1000  allocs 702
+p1  get-spelled  n=300   allocs 2
+p1  get-spelled  n=1000  allocs 2
+p2  get-spelled  n=300   allocs 2
+p2  get-spelled  n=1000  allocs 2
+p1  plain        n=300   allocs 2
+p1  plain        n=1000  allocs 2
+p2  plain        n=300   allocs 2
+p2  plain        n=1000  allocs 2
+p1  drop-stmt-do n=300   allocs 2
+p1  drop-stmt-do n=1000  allocs 2
+p2  drop-stmt-do n=300   allocs 2
+p2  drop-stmt-do n=1000  allocs 2
+p1  do-tail      n=300   allocs 2
+p1  do-tail      n=1000  allocs 2
+p2  do-tail      n=300   allocs 2
+p2  do-tail      n=1000  allocs 2
+p1  let-do-tail  n=300   allocs 2
+p1  let-do-tail  n=1000  allocs 2
+p2  let-do-tail  n=300   allocs 2
+p2  let-do-tail  n=1000  allocs 2
+VD 54 passed, 0 failed
+SL (reduce (fn [acc i] (+ acc i)) 0 (range 1000)): 7489 allocations
+SL the same over a 1,000-long vector: 1641 allocations
+SL a conditional reducing fn over a 1,000-long vector: 1440 allocations
+SL 34 passed, 3 failed
+
+Against view-door-iso.txt (pair 1220d5e2): sum-let, sum-vec, nil-stmt, drop-stmt-do, do-tail, let-do-tail 213/702 -> 2/2.
+plain-wrap — (let* [g (+ acc (+ i 2))] nil g) written by hand with no served let around it — stays 213/702: a nil statement
+before the value in a let body (an IRDo of two forms) still costs the carry; the analyzer writes that shape only as THE RET's
+input, which THE RET collapses inside a served let.
+
+test/vs/view_door_test.vs: 54 of 54 (45 on d48f0cab before the unit, 51 on 0b715d18, 52 on a7c7dce7). Every allocation pin passes.
+test/vs/stepless_reduce_test.vs: 34 of 37, its three pins unchanged (7,489 / 1,641 / 1,440): the step-less reduce is still not served,
+and the one-form do was not its cause.

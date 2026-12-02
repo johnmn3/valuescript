@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-site
 source src/vs/analyzer.vs
-span sha256:c951d2915e77da52b439706691bc1c5ed9c13336013f2c8e132f9a62da51d599 1625
-module fn fn.wasm sha256:0f5018a686931806a681dd28bc71e818fc527d7ecb49c1e9ab008b3b901204c8 7258 kind=1
+span sha256:9a31e3bf932683dc793a7e79cee7be703258b334d240914ae29c7be8d2b3319b 1659
+module fn fn.wasm sha256:daca8c6806043b8ee4c42a30515d764a0a1a719ca6f8815931fe03d9c5397d1f 7303 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 " c9-off"
@@ -19,16 +19,17 @@ leaf fn 12 "vs.analyzer/f6-c9-chain"
 leaf fn 13 "vs.analyzer/f6-c9-eduction-form"
 leaf fn 14 "vs.analyzer/f6-c9-refused-stage?"
 leaf fn 15 "vs.analyzer/f6-c9-emit"
-leaf fn 16 "frequencies"
-leaf fn 17 "group-by"
-leaf fn 18 "fn"
-leaf fn 19 "fn*"
-leaf fn 20 "vs.analyzer/f1-purity"
-leaf fn 21 "pure"
-leaf fn 22 "vs.analyzer/f1-arg-purity"
-leaf fn 23 "count"
+leaf fn 16 "vs.analyzer/f6-c9-xsum-form"
+leaf fn 17 "frequencies"
+leaf fn 18 "group-by"
+leaf fn 19 "fn"
+leaf fn 20 "fn*"
+leaf fn 21 "vs.analyzer/f1-purity"
+leaf fn 22 "pure"
+leaf fn 23 "vs.analyzer/f1-arg-purity"
+leaf fn 24 "count"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f6-c9-core?
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

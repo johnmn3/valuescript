@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-xfc-take
+source src/vs/core.vs
+span sha256:71e76149bc63690445fc7bbff4330b16bf84e6cd6596ddf03289beba60fdbf3d 322
+module fn fn.wasm sha256:407356db1c718fdbe0e12339c0ca8fde3e0eccb271483d30bed09c8d2825fa7e 1320 kind=1
+leaf fn 0 "vs.core/rt-hof-len"
+leaf fn 1 "vs.core/rt-num"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/prog-h-div0"
+leaf fn 4 "vs.core/rt-trunc-div"
+leaf fn 5 "vs.core/prog-h-quot-finite"
+leaf fn 6 "vs.core/rt-seqat"
+leaf fn 7 "vs.core/rt-num?"
+leaf fn 8 "vs.core/rt-nkind"
+inline vs.core/prog--quot--2
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
