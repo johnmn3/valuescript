@@ -1477,6 +1477,15 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   int native_ok = 0, wasmtime_ok = 0;
   if (ok && exists(aotbin) && exists(loadbin)) {
     char sopath[PATH_MAX + 16];
+    /* THE SNAPSHOT NEVER COMPILES C. Its modules (eval-any, the instrumented one, the baked one) are functions of
+     * eval-any and eval-snap alone, and the engine pack carries their objects (engine-prebuilt/build-and-pack.sh
+     * snap_objects). A miss means the pack is older than this tree: vs-aot then refuses (exit 69) and the snapshot
+     * is not built, rather than two whole modules going through clang.wasm in the background for an hour of a
+     * user's CPU for an optimisation (MEASURED 2026-12-01: instr.wasm alone, 117 s of gcc -O0 on 4 cores).
+     * VS_E_SNAP_COMPILE=1 lets it compile (a developer's own evaluator). */
+    const char *sc = getenv("VS_E_SNAP_COMPILE"), *noc0 = getenv("VS_AOT_NO_COMPILE");
+    char *noc_was = noc0 ? strdup(noc0) : 0;
+    if (!(sc && !strcmp(sc, "1"))) setenv("VS_AOT_NO_COMPILE", "1", 1);
     { char *av[] = {aotbin, "--build", eaw, 0}; ok = ok && snap_step(log, 0, av); }
     { char *av[] = {aotbin, "--dir", "/::/", ew, "instrument", eaw, ean, ins, 0}; ok = ok && snap_step(log, 0, av); }
     { char *av[] = {aotbin, "--inherit-env", "--dir", "/::/", ins, 0}; ok = ok && snap_step(log, dump, av); }
@@ -1496,6 +1505,8 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
       free(out);
     }
     native_ok = ok;
+    if (noc_was) setenv("VS_AOT_NO_COMPILE", noc_was, 1); else unsetenv("VS_AOT_NO_COMPILE");
+    free(noc_was);
     if (!native_ok) dprintf(log, "native snap failed; %s\n", w[0] ? "trying wasmtime" : "no wasmtime fallback");
   }
 #define WRUN(...) {w, "run", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", \

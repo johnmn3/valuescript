@@ -992,15 +992,26 @@ static void cc_version(char out[64]) {
       _exit(127);
     }
     close(p[1]);
-    char buf[512];
-    ssize_t n = read(p[0], buf, sizeof buf - 1);
+    /* THE WHOLE OUTPUT IS READ, to its end. One read of 511 bytes and a close killed a cc-wasm-boot that was still
+     * fetching its module: its next message hit the closed pipe (SIGPIPE) before the rename, so the module was never
+     * kept and EVERY launch fetched the 20 MB again (MEASURED 2026-12-01, a fresh linux-x86_64 clone with no
+     * wasmtime: ~2.6 s of each 2.9 s `vs -e`; strace showed curl, zstd, tar, then "killed by SIGPIPE"). The version
+     * is looked for in all of it, not in a first line that may be the fetch's own message. */
+    char buf[8192];
+    ssize_t n = 0, r;
+    for (;;) {
+      char sink[4096];
+      int full = (size_t) n >= sizeof buf - 1;
+      r = full ? read(p[0], sink, sizeof sink) : read(p[0], buf + n, sizeof buf - 1 - (size_t) n);
+      if (r > 0) { if (!full) n += r; continue; }
+      if (r < 0 && errno == EINTR) continue;
+      break;
+    }
     close(p[0]);
     int st;
     while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
     if (n > 0) {
       buf[n] = 0;
-      char *nl = strchr(buf, '\n');
-      if (nl) *nl = 0;
       const char *kind = 0, *s = strstr(buf, "clang version ");
       if (s) { kind = "clang"; s += 14; }
       else if ((s = strstr(buf, "gcc version ")) != 0) { kind = "gcc"; s += 12; }
@@ -1398,6 +1409,19 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   if (named) snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\nnames:%s\n", tid, mhex, nhex);
   else snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\n", tid, mhex);
   sha_str(line, key);
+  /* THE OFFICIAL PREBUILT, WHERE IT LIES: <aot>/prebuilt/<key>/<HOST>/module.so (toolchain/engine-prebuilt) is keyed
+   * by the module's content and the host alone, so it answers before the recipe is asked for — no `cc --version`
+   * (cc-wasm-boot: a clang.wasm fetch, then wasmtime) and no copy into the cache. MEASURED 2026-12-01, a fresh
+   * linux-x86_64 clone: the first `vs -e` copied the evaluator's 32.6 MB object and every call paid the recipe.
+   * VS_AOT_PREBUILT_IN_PLACE=0 keeps the old order (a cc's own object, or a copy under <key>/<HOST>.<recipe8>/). */
+  {
+    const char *inp = getenv("VS_AOT_PREBUILT_IN_PLACE");
+    if (!(inp && !strcmp(inp, "0"))) {
+      char pre[4400];
+      snprintf(pre, sizeof pre, "%s/prebuilt/%s/" HOST "/module.so", aot_dir(), key);
+      if (strlen(pre) < objn && exists(pre)) { snprintf(obj, objn, "%s", pre); return 1; }
+    }
+  }
   cache_dir(cache, sizeof cache);
   snprintf(keydir, sizeof keydir, "%s/%s", cache, key);
   snprintf(built, sizeof built, "%s/c/BUILD", keydir);
