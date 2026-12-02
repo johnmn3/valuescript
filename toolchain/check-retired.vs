@@ -2,7 +2,7 @@
   "check-retired — a retired surface stays retired (vs/.vs-retired-surfaces; CLAUDE.md rule 13; the landing lane's
    cutover, 2026-11-27: \"once you get all VS build flows working through the new tools … you'll delete the old tools\").
 
-     vs run toolchain/check-retired.vs [<tree>]     <tree> defaults to the working directory (the vs/ tree)
+     vs run toolchain/check-retired.vs [<tree>]     <tree> defaults to `.`, the working directory (the vs/ tree)
 
    Each row of <tree>/.vs-retired-surfaces that is not blank and not a `#` comment names a path (its first field,
    relative to <tree>) and, after it, the change that retired it and what serves it now. A row whose path exists again
@@ -37,7 +37,10 @@
         [(subs t 0 i) (trim (subs t i))]))))
 
 (defn- check [args]
-  (let [tree (or (first args) (or (System/getenv "PWD") "."))
+  ;; the default tree is the working directory as the program reads it, `.` — `vs run` roots a program's paths at the
+  ;; working directory, so $PWD (an absolute host path) named a directory under it. MEASURED (2026-12-01, the native front):
+  ;; the pre-commit hook's `(cd $TOP && bin/vs run toolchain/check-retired.vs)` read `no list at /home/user/…` and exited 2
+  (let [tree (or (first args) ".")
         list (str tree "/.vs-retired-surfaces")
         _ (when (not (mp/exists? list))
             (println (str "CHECK-RETIRED: no list at " list)) (System/exit 2))
