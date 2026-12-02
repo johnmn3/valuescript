@@ -1788,7 +1788,11 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
     int same = t && !strcmp(t, want);
     free(t);
-    if (same) return;
+    if (same) {   /* run did not take it, so the build failed at this commit for these modules: said, not retried */
+      if (strstr(c, "failed"))
+        fprintf(stderr, "vs: REPL: the fast start failed to build at this commit (log: %s/log); starting the slower way\n", dir);
+      return;
+    }
   }
   mkdirs(dir);
   snprintf(lock, sizeof lock, "%s/building", dir);
@@ -1797,7 +1801,15 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     long holder = 0;
     FILE *pf = fopen(lp, "r");
     if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
-    if (holder > 0 && !(kill((pid_t) holder, 0) != 0 && errno == ESRCH)) return;
+    if (holder > 0 && !(kill((pid_t) holder, 0) != 0 && errno == ESRCH)) {
+      /* a start while the build runs says so (John 2026-12-02: "I just had to keep trying, not knowing if or when the
+       * new thing would kick in") */
+      struct stat ls;
+      if (stat(lock, &ls) == 0)
+        fprintf(stderr, "vs: REPL: this commit's fast start is still building (started %ld s ago; log: %s/log); this start "
+                        "takes the slower path\n", (long) (time(0) - ls.st_mtime), dir);
+      return;
+    }
     unlink(lp);
     rmdir(lock);
     if (mkdir(lock, 0755) != 0) return;
@@ -1813,6 +1825,8 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   if (pid < 0) { rmdir(lock); return; }
   if (pid > 0) {   /* this start goes on to the entry's host; the build is detached, or waited for when sync */
     if (sync) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+    else fprintf(stderr, "vs: REPL: building this commit's fast start in the background (log: %s/log); starts take the "
+                         "slower path until it finishes\n", dir);
     return;
   }
   if (!sync) {
