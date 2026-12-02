@@ -3,15 +3,20 @@
 Bench seat, 2026-12-02. Owner of RESEARCH-PLAN.md §1 Q3. Every number names its tree, engine, box, command and
 process count; "unknown until measured" where nothing was measured.
 
-**The result in one table** (§4: fresh clone, fresh cache, 3 processes a side, answers 31/31 on both engines):
+**The result in one table** (§4, §6: fresh clone, fresh cache, 3 processes a side, answers 31/31 on both engines):
 
-| | native (warm; the product path) | wasmtime leg |
-|---|---|---|
-| RESEARCH-PLAN §0.1, the tool before this work (30 rows; crashed on its table) | not scored | ×17.7 |
-| the fixed tool, the rows as first written | ×8.1 | ×15.7 |
-| **the fixed tool, the four rows fixed** | **×22.3** | **×28.2** |
+| tree | rows | native (warm; the product path) | wasmtime leg |
+|---|---|---|---|
+| f9f7478b2d (RESEARCH-PLAN §0.1) | the tool before this work: 30 rows, crashed on its table | not scored | ×17.7 |
+| main 82d7f54737 | as first written | ×8.1 | ×15.7 |
+| main 82d7f54737 | four rows fixed (§3) | ×22.3 | ×28.2 |
+| **main after the views (9f7d6d56725)** | **six rows fixed (§3, §5)** | **×17.2** | **×22.0** |
 
-The ×8.1 was three rows that did no work; the ×22.3 is the number to plan against.
+The ×8.1 was three rows that did no work. **×17.2 native and ×22.0 on the leg are the numbers to plan against.**
+Six of the 31 rows had stopped measuring what they name — five because VS folded the work away (kw-lookup,
+alloc-vec2, alloc-map2, record-field, record-new; on the two allocation rows the JVM's escape analysis had erased it
+too), one because the JVM did (kw-eq) — and are rewritten so the work is required on both sides. Five of the six
+fixes make VS look worse.
 
 Box for everything below unless said: session `vm`, Intel Xeon @ 2.10 GHz, 4 cores, 15 GB; wasmtime 45.0.1; openjdk
 21.0.13.1; Clojure CLI 1.12.7 (the plan's 1.12.0 was not installed on this box); native engine = the pinned
@@ -223,3 +228,72 @@ Reading it:
   direct-call rows (closure-call, defn-call-long, hof-call). No row is faster on the leg beyond the spread.
 - One leg outlier: long-add read 1.7 ns [0.97–1.8] here against 0.925 [0.922–1.0] in the first baseline — a
   two-level reading on the leg (0.92 or 1.7), cause unknown until measured; it moves the leg's geomean by under 2 %.
+
+## 5. After the views landed (main 87094f05d3): three rows checked again, two fixed
+
+The coordinator's post-views run on the leg (RESEARCH-PLAN.md CORRECTIONS) read record-new 1.0 ns, record-field
+0.8 ns and lazy-map-reduce 1.4 ns: the empty-loop signature of §3.1. Probe `bench/perfc/v2_rows.clj`: each row as
+written, CONSUMED (the value depends on i and is read), CARRIED to the next iteration, STORED in an atom; the read's
+record as an argument, and as one of two chosen by i. Tree `bench/research` 59df329142a (main 9f7d6d56725 merged),
+fresh clone and cache, warm, one process an engine, 1:32–1:38 PM ET, load 1.1–2.6; native pin.unpacked
+34d051a1eba4. Receipts: `bench/perfc/runs-2026-12-02/v2/`. ns an operation:
+
+| row | VS native | VS leg | JVM | JVM, EA off | native ÷ JVM | |
+|---|---|---|---|---|---|---|
+| record-field as written (a let-constant record) | 0.007 | 0.93 | 4.6 | 9.0 | ×0.002 | **no work on VS** |
+| **record-field, the record an argument** | **909** | **1,044** | **6.0** | 24.5 | **×151** | the fixed row |
+| record-field, one of two records by i | 906 | 1,063 | 6.4 | 11.9 | ×142 | |
+| record-new as written (reads `:b`, the constant 2) | 0.006 | 0.92 | 12.9 | 21.5 | ×0.0005 | **no work on VS** |
+| record-new, consumed (reads `:a` = i) | 0.37 | 0.93 | 8.9 | 24.9 | ×0.04 | the view elides the record: legitimate |
+| **record-new, carried** | **11,729** | **14,016** | **17.0** | 16.4 | **×689** | the fixed row |
+| record-new, stored in an atom | 13,908 | 16,000 | 19.7 | 17.6 | ×707 | |
+| lazy-map-reduce as written | 1.54 | 1.69 | 22.2 | 26.1 | ×0.07 | **valid** |
+| lazy-map-reduce, an element fn no closed form replaces | 1.90 | 1.45 | 22.3 | 22.3 | ×0.09 | a real loop |
+| the same pipeline over a real vector | 748 | 833 | 16.9 | 17.2 | ×44 | (not the row) |
+| alloc-vec2 (carried, §3.1's fix) · stored in an atom | 2,136 · 7,293 | 2,493 · 8,102 | 15.2 · 28.5 | 17.6 · 31.9 | ×140 · ×256 | still built |
+| alloc-map2 (carried) · stored in an atom | 8,340 · 10,297 | 9,105 · 11,390 | 21.3 · 24.4 | 20.4 · 26.9 | ×392 · ×422 | still built |
+| a bare `(reset! a i)`, to subtract from the stored rows | 1,827 | 2,031 | 13.0 | 14.4 | ×140 | |
+| vec-reduce | 16.5 | 23.1 | 7.1 | 5.2 | ×2.3 | was ×231: the range kernel, a real move |
+
+**Verdicts.**
+- **record-field: fixed.** As written the record is a compile-time constant and its field folds; the row is an
+  empty loop on VS. A field read of a record that exists costs what it did before the views: 909 ns. The row now takes
+  the record as an argument made at run time.
+- **record-new: fixed.** As written it reads the constant field of a record that never leaves its expression. With
+  the field depending on i the view removes the record and the row costs the bare loop (0.37 ns) — the same thing the
+  JVM's escape analysis does in part (8.9 ns, 24.9 with it off); that is a legitimate win, and it is not a
+  construction. Where the record must exist it costs 11,729 ns carried and 13,908 ns stored, against 17–20 ns. The
+  row now carries the record to the next iteration and reads it there, as alloc-vec2 and alloc-map2 do.
+- **lazy-map-reduce: valid as written.** 1.5 ns is a real loop: with an element function no closed form can
+  replace it costs 1.9 ns. The pipeline over a range is fused and no lazy sequence is built, where the JVM builds
+  one (22 ns). The fusion does not reach the same pipeline over a vector (748 ns an element).
+- **A defect met on the way** (not this lane's to fix): the first cut of the STORED rows wrote into an object-array
+  slot, and on native at n = 100,000 the run ended `out of memory: no memory left in the slab, building a vector. A
+  compiled program frees only what an atom's write replaces` (`v2/vs-native-run1-oom.txt`). A value replaced in an
+  array slot is not freed. The atom is the store that frees; the stored rows use it.
+
+**The scoreboard has no row that STORES a built value**, and after the views that is the case the frame-local rows
+no longer cover. Built and stored through an atom: a record 13,908 ns, a two-key map 10,297, a two-element vector
+7,293 (of which the bare `reset!` is 1,827), against the JVM's 20–28 ns. Whether to add such rows is for John and
+the coordinator; the numbers are here.
+
+## 6. The baseline on main after the views
+
+The fixed tool, the six rows fixed. Tree: `bench/research` 92e363248739 (main 9f7d6d56725 merged — Perf-C's views
+and the cursor stack landed, shipped pair ff7d2555465f66ff — plus the bench files); fresh depth-1 clone, fresh
+`XDG_CACHE_HOME`; the tool compiled from that tree (`--self-test` 17/17); one untimed prime per engine, 3 processes a
+side; 1:53–2:18 PM ET; load 3.83 at the start (the tool's own compile had just ended) → 1.30; native pin.unpacked
+34d051a1eba4. Receipts: `bench/perfc/runs-2026-12-02/baseline-main/{run.txt,rows.tsv,tool.txt}`.
+
+**GEOMEAN VS÷JVM: native ×17.2 · wasmtime ×22.0 · 31 rows · answers 31/31 on both.**
+
+The full per-row table is GEOMEAN-LEVERS.md §2. Against §4's run on 82d7f54737:
+
+- **What the landing moved:** vec-reduce 1,284 → 17.8 ns (×231 → ×3.5: the range kernel) and lazy-map-reduce
+  8.5 → 1.4 ns (×0.39 → ×0.06: the fused pipeline). Both are real work done faster (§5).
+- **What it did not move:** every other row is within its spread of §4's reading. The record rows read ×957
+  (record-new, carried) and ×157 (record-field, the record an argument): what a record that exists costs, unchanged
+  by the views.
+- 8 rows are at or under the JVM on native; 18 are over it by ×18 or more.
+- Read without the fixes, this tree prints about ×7 on the leg (the coordinator's 12:43 PM run, RESEARCH-PLAN.md
+  CORRECTIONS): five rows doing no work.
