@@ -8,22 +8,20 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* The full first-run pack of bec3ed349a's sources, built by engine-prebuilt run 46815645812 on macos-15 (minos 15.0:
- * NEEDS macOS 15 OR LATER), published from that run's artifact on 2026-12-02 by the R8 lane: the run's publish job was
- * not started (GitHub: recent account payments have failed or the spending limit needs to be increased). Its gate on a
- * fresh tree, compiles forbidden: 26 paths pass, 5 fail (compile and compile --aot of a user's file, detranspile without
- * wabt, dist, build --plan), none a first-run path; snap-verify fail=0; repl-verify fail=0 (first start 2.957 s, the kept
- * entry 0.265-0.275 s). The .gz is two parts (GitHub's 100 MiB limit); the .zst is one. */
-#define ENGINE_PREBUILT_PIN_COMMIT "6d7144ab528fffe634fe9b3224e947f7d0d6c8cc"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/6d7144ab528fffe634fe9b3224e947f7d0d6c8cc"
+/* The full first-run pack of fb6a6d6b368's engine (f28d02fafc6a's: the same sources), built on John's Mac (macOS 15.0 target,
+ * NEEDS macOS 15 OR LATER) and published as r8-artifacts/engine-native 7c9d122183. Its gate on a fresh tree, compiles
+ * forbidden: 26 pass, 5 fail (compile and compile --aot of a user's file, detranspile, dist, build --plan: none a
+ * first-run path); snap-verify fail=0 (-e 13-14 ms, 16.5 MB); repl-verify fail=0 (the kept entry 0.18-0.19 s). */
+#define ENGINE_PREBUILT_PIN_COMMIT "7c9d122183a4b1bac43da697604e03ee8245fb41"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/7c9d122183a4b1bac43da697604e03ee8245fb41"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "a9b6909f12bef413b2f8d3cdd253f2f6a8254cb012f0b38fc3e7c1772c302115"
+#define ENGINE_PREBUILT_ZST_SHA256 "85fdf5c83f788242da6da7ad11dd414218780565c67c902a6f70accdf946e50b"
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "cf02980c0f5e9d0265469f5e6ea861dd50910607980d4ba9518bb602d672b95f"
+#define ENGINE_PREBUILT_GZ_SHA256 "681c753eb2668603461057b6ef6491dfc8c5143ef7816d255a74d2ed24d0d003"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "322a495c5efb53fb398bdffe72c36727fe7481210c9167e2c9314071c53c271f" /* raw tar 509,408,768 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SHA256 "6065a77f5a221bdf44a8b420999e9c29734e0477b5f80437aeb756e77ebb7ac2" /* raw tar 507,862,016 B; fetched as .zst/.gz */
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -34,33 +32,29 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(_WIN32) && (defined(__x86_64__) || defined(_M_X64))
-/* The pack of bec3ed349a's sources, engine-prebuilt run 46815645812 (windows runner, MINGW64_NT-10.0-26100), published
- * from the run's artifact by the R8 lane (publish job not started: Actions billing). The Windows job runs no fresh-clone
- * gate: this pack is unverified on a clone. */
-#define ENGINE_PREBUILT_PIN_COMMIT "bf834305df619fbb63ec72493c6be127d50d057a"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/bf834305df619fbb63ec72493c6be127d50d057a"
+/* No pack of this engine (fb6a6d6b368's) for windows-x86_64: unpinned, not pinned stale (John 2026-12-02: no builds for a host
+ * with no tester; a workflow_dispatch with hosts=windows-x86_64 builds one). bec3ed349a's pack was r8-artifacts/engine-native
+ * bf834305df. */
+#define ENGINE_PREBUILT_PIN_COMMIT ""
+#define ENGINE_PREBUILT_PIN_BASE ""
 #define ENGINE_PREBUILT_HOST "windows-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-windows-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "192e736daaddaeaf8e807f6536d76e512881307372b52ac542c51eef6111f144"
-#define ENGINE_PREBUILT_ZST_PARTS "1"
+#define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-windows-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "eaa1b324579b83869fc4790f6b01f1cb31bad57ad69926addbcb2f6d350e099c"
-#define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "77ff0e7dfdda013ab6d9679b1faf891e4097a4b7959a71a9b3d40e2b9f370f11" /* raw tar 493,352,960 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 ""
+#define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* The full first-run pack of bec3ed349a's sources, engine-prebuilt run 46815645812, published from the run's artifact
- * by the R8 lane (publish job not started: Actions billing). snap-verify fail=0; repl-verify fail=0 (the kept entry
- * 0.37-0.59 s). */
-#define ENGINE_PREBUILT_PIN_COMMIT "af66f522606fa931f28a488e5d7c590e5dc0935c"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/af66f522606fa931f28a488e5d7c590e5dc0935c"
+/* No pack of this engine (fb6a6d6b368's) for linux-aarch64: unpinned, not pinned stale (John 2026-12-02: no builds for a host
+ * with no tester; a workflow_dispatch with hosts=linux-aarch64 builds one). bec3ed349a's pack was r8-artifacts/engine-native
+ * af66f52260. */
+#define ENGINE_PREBUILT_PIN_COMMIT ""
+#define ENGINE_PREBUILT_PIN_BASE ""
 #define ENGINE_PREBUILT_HOST "linux-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-linux-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "bdfe548fdd469a824a34ed76239d9ad7381cb035a321e695db480e4ccc1ad8af"
-#define ENGINE_PREBUILT_ZST_PARTS "1"
+#define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_GZ "engine-linux-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "6d204a2d0f930b861d9e363c34adcf7d60eee4a05d02dea531ae06f84b3a3f0d"
-#define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "eea7630d1575bde85edbac7c687dc8b0719789021b3c36f6718fa68d054ac993" /* raw tar 620,308,480 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 ""
+#define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
 /* The full first-run pack of bec3ed349a's sources, engine-prebuilt run 46815645812 (ubuntu runner), published from the
  * run's artifact by the R8 lane (its publish job was not started: Actions billing). Gate: 26 pass, 5 fail (the five
