@@ -126,7 +126,7 @@ aa0b57c8 / bff825e5 / 8827be03, `perfc/view-rest`) is parked: it was never emitt
 small core defn by its body before the emitter runs; the kernel row as its miss path costs 3,382 ns against the keyword
 read's 453. Its receipt has the facts (bench/perfc/runs-2026-12-01/view-rest-aa0b57c8698c4be7.txt on that branch).
 
-## 7. The view through a let and across a call (2026-12-01 afternoon; `perfc/view-door`, source and test, build pending)
+## 7. The view through a let and across a call (2026-12-01; built and measured, branch `perfc/view-door-land`)
 
 §6's in-flight unit serves a value built and read in ONE function. The hand gates of 1:45-2:00 PM ET
 (`bench/perfc/runs-2026-12-01/door-gates.txt`, pair d48f0cabdb9e5bf0, one thread) measured what happens one step
@@ -165,3 +165,31 @@ per 1,000), so every answer is already right and only the building changes.
 What it still does not reach, and why (the run-time side of the door rule, §6's four steps, unchanged): a producer
 THE INLINER does not take (past its node budget, or holding a loop, a `try`, interop), a consumer inside a nested fn
 (the inliner works in a def root), a callee called by value. There the value crosses a real call and is built.
+
+**What the builds measured (2026-12-01 evening).** Four pairs, each a step:
+
+| pair | adds | `view_door_test.vs` |
+| --- | --- | --- |
+| d48f0cab | (before) | 45 / 54 — the nine allocation pins fail |
+| 0b715d18 | THE DROP, THE RECORD, THE RENAME, THE WRAPPED ARGUMENT | 51 / 54 |
+| a7c7dce7 | THE KEYWORD STAGE (`macros.vs` auto-walk-fold: a keyword stage written in place, not bound to a temp) | 52 / 54 |
+| ee866d20 | THE RET (`dvw_ret`) and THE ONE-FORM DO (`analyzer.vs` vs-do) | 54 / 54 |
+
+Two more causes, found on the way, each read from a probe:
+
+4. **A keyword stage is a call of an unknown local.** auto-walk-fold bound every stage fn that is neither a symbol nor
+   a beta-reducible fn literal to a temp, so `(map :a)` became `(g__k_j y)`, which the view counts as an escape:
+   `(transduce (comp (map mk) (map :a)) + 0 (range n))` 20,660 allocations for 1,000 elements, 22 after.
+5. **A one-form `do` costs a loop's unboxed carry.** `(recur (inc i) (do (+ acc (+ i 2))))` 213 allocations for 300
+   passes and 702 for 1,000, the same loop without the `do` 2 and 2; the analyzer's last-use wrapper puts a let's value
+   in one, so every served let-bound literal paid it. `vs-do` answers `(do x)` as `x`. THE RET collapses the wrapper
+   itself, `(let* [g v] nil … g)` once its drops are nil.
+
+A method note: the same defn measured in different program files gave different allocation counts (2 / 642 in one,
+213 / 702 in another), so the per-file gates of that afternoon were confounded; the table that decided (each case its
+own program, two processes) is `bench/perfc/runs-2026-12-01/view-door-iso.txt`. Receipts: `view-door-0b715d18.txt`,
+`one-form-do-ee866d20.txt`, `one-form-do-regression.txt` (51 files, nothing fails only on the new pair). The
+step-less reduce (`(reduce (fn …) init src)` with no stage) was built beside these and did not take effect — its site
+is emitted and its arms reachable, its pins stay at the unfused counts — so it is not on the landing branch
+(`stepless-a7c7dce7.txt` names what is known).
+
