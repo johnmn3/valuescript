@@ -1,1 +1,1 @@
-GAP: base pack: the REPL, editor and tool modules are not in this pack
+GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
