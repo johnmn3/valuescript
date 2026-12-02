@@ -2446,3 +2446,14 @@ Evidence:
 - Named tests on d17683d304: aot-retry 10/10, engine-stale PASS (7 ok), cc -fsyntax-only -Wall clean on vs-aot.c and vs.c. emit-heap: 10 PASS, 4 FAIL — the same four on main 009a3deae3 on this box (check 3, emit_c with a fake java; it SKIPped at 6:55 PM, before the box had an Endive jar). Not from this change; cause not derived yet.
 Next: when a platform's job passes its gate, its pin (per host) in a pin-only commit, a fresh-clone run here for linux, then READY. darwin-aarch64 packed in 48 min last time; linux-x86_64 in 96.
 Blocked: none. Open, stated plainly: the pack and gate scripts are bash with python3 helpers (the previous holder's); fetch.sh and gate-fresh-clone.sh are python-free now, build-and-pack.sh and gate.sh are not.
+
+## 1brc — 21:57 ET (the front seed was stale on the release branch; run 46798950604 replaces 46797804419)
+Lane: R8 clang.wasm / first run
+Gate: every platform's pack publishes and passes the fresh-clone gate with compiles forbidden · in flight, run 46798950604 on release/r8-clang-wasm d5f97498c9 (started 9:57 PM ET)
+Moved: release/r8-clang-wasm d17683d304 -> d5f97498c9: the front seed re-minted (d5f97498c9), a base-only pack switch (e290d4597c), a failed object build prints its compiler log (bfb8112122, for the Windows pack).
+Evidence:
+- d8fc246965 (previous holder) changed src/vs/main/build.vs and run.vs and did not re-mint src/vs/main/front.wasm: front.sources named the old two. A fresh clone of the release branch rebuilt the front on its first command that needs it — "vs: the front's sources changed; rebuilding it": 4.5 min here (4 cores), 22:33:33 -> 22:39:29 on the macos-15 runner — and the rebuilt front's object key differs per machine (08f5dca9 linux runner, d9788d8e both Mac runners, 1854c671 here; the module carries a 272 KB sourceMappingURL section), so no pack holds its object and a clone would then compile the front's 1,336 C files. main is not affected (its manifest holds, 28/28). The path gate (20-60 s limits) would have failed every path. The seed is now this tree's rebuild (front.wasm 7555cca969d4c652, 7,159,678 B; front.sources 28 lines, bad=0); a clone adopts it as it is, one key everywhere.
+- Run 46797804419 (d17683d304) packs against the stale seed and cannot be pinned. I cannot cancel it: POST /actions/runs/46797804419/cancel -> 403 "Resource not accessible by integration". It will run to its end. Charged to me: I pushed before checking the seed.
+- Because I cannot cancel runs and every push to release/r8-clang-wasm that touches toolchain/engine-prebuilt/** starts all five platforms, the pin-only commits will go on claude/tender-planck-1wi4kq (release tip + pins), and READY will name that branch.
+Next: run 46798950604's gates; pins; fresh-clone runs here; READY. A base-only linux-x86_64 pack is building on this box so linux cannot hold up the Mac pin.
+Blocked: none
