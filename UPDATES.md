@@ -2496,3 +2496,24 @@ Evidence:
 - For the coordinator, not changed by me: linux packs are built on ubuntu-24.04 (glibc 2.39) and here on the same; an older distribution will refuse them. An older runner label is a workflow edit and needs John's word.
 Next: darwin-aarch64 of 46799489589 (macOS 15+) -> publish, pin, READY; then 46803357166's macOS-11 pack replaces it.
 Blocked: none
+
+## 1brc — 22:57 ET — LANDED on main by John's instruction; READY receipts
+John, 10:5x PM ET Dec 1, verbatim: "Get that on main so I can try it on mac". main 009a3deae3 -> 4420a1ad82487fc602e1fe20f28c49cdb0be0259 at 10:56 PM ET, a fast-forward (no merge needed, no force). Coordinator: please re-verify on a clean tree; this is what it carries.
+READY claude/tender-planck-1wi4kq 4420a1ad82487fc602e1fe20f28c49cdb0be0259 — the first-run packs: REPL, src, edit and tool modules precompiled (darwin-aarch64), native -e snapshot with no compile and no wasmtime, a pulled checkout adopts the seed, vs-aot runs packed objects in place — named tests emit-heap 14/14 (run from the aot directory), aot-retry 0 failed, engine-stale 7/7, front-key 6/6 (one new), check-build-gen-fresh 2/2, cc -fsyntax-only -Wall clean (vs.c, vs-aot.c, front-key.c, pin.h) — bin/vs -e "(+ 1 2 3)" -> 6, 4,149 ms first call on a fresh depth-1 clone (linux-x86_64, no wasmtime), 229–252 ms while the snapshot builds (16 s, background, no compile), 23–25 ms after
+What is on main now (14 commits over 009a3deae3: the previous holder's four on release/r8-clang-wasm, then mine):
+- Engine (vs-aot.c, vs.c, vs-load.c): a packed object runs where it lies, before any compiler is asked; the compiler's whole output is read; the -e snapshot on vs-load with a copy-on-write image and never a C compile; a current committed seed replaces a stale cached front.
+- The front seed re-minted for this tree (d8fc246965 had changed build.vs and run.vs without it); bazel/gen regenerated for the same two.
+- Pack and gate: parts for files over GitHub's limit, zstd --long=27, the snapshot's objects, pipefail-safe counts, a snapshot gate that waits for and asserts the snapshot, plain-shell pin in the gate, a base-only switch, the compiler's log on a failed object, macOS 11 target, a Windows big-object driver.
+- fetch.sh and bin/vs: parts, a lock, an atomic unpack, no raw tar kept, a pin stamp so a later pull that brings a new pack fetches it.
+- Pins, per host: darwin-aarch64 = artifacts 6712e670a8 (run 46799489589, macos-15; the full pack; NEEDS macOS 15+, minos 15.0.0). linux-x86_64 = artifacts cdf4dab362 (a BASE pack built here: no REPL or tool modules, as linux had before). Other hosts: no pin (exit 69 with a message, as before).
+Gates:
+- darwin-aarch64 on the macos-15 runner, fresh tree, every compiler and wasmtime forbidden: snap-verify PASS (snapshot published natively after 26 s, six of six forms, -e 16–21 ms wall, 16,720 kB peak RSS). Path gate 25 pass / 6 fail / 1 skip — PASS: version, help, describe, -e, file run, run, eval, count, REPL x3, src, dwarf, test, build --help, edit, vs-aot. FAIL: `-e <form> -q`, `compile`, `compile --aot` (each compiles the user's own module: "the native engine's build exited 69"; the same on main before), `detranspile` (no wabt on the runner), `dist` (no output in 45 s; not derived), `build --plan` ("proc: nproc: No such file or directory": vs-build calls nproc; macOS has none). The job is red for those six. I pinned it on the first-run paths; say if you want it held to all 31.
+- linux-x86_64 here: a fresh clone and a clone of main 009a3deae3 that ran and then pulled 4420a1ad82: `bin/vs --help` 4,405 ms (stale engine replaced by the pin, "the front is the committed seed", no rebuild, no compile), then 301 ms; -e 321 and 254 ms.
+- The darwin pin fetched through fetch.sh here with a faked host name, both paths: zstd 5,964 ms, two-part gzip 13,003 ms; digests hold.
+Not done, plainly:
+- No real Mac has run this. John is trying it now.
+- The Mac pack needs macOS 15+. Run 46803357166 builds the macOS-11 one; I re-pin when its gate matches.
+- linux-x86_64 has no packed REPL yet (base pack); the full linux pack is that run's too. linux-aarch64, darwin-x86_64: unpinned until their jobs report. Windows: the object build now goes through a big-object driver, untested.
+- A user's own program (compile, run of a new file, -e with an option) still compiles C on the user's machine through clang.wasm, and that needs wasmtime. Not changed here.
+- commit-key fails on this box on main and on this branch alike (3 PASS / 6 FAIL from the root; rc 2 from aot); not derived.
+- I cannot cancel workflow runs (403): 46797804419 and 46798950604 ran to waste. Every push to release/r8-clang-wasm that touches the pack starts five platforms.
