@@ -1,6 +1,7 @@
 ;; prim_rows — Perf-C, wave-8 scoping: what one of each ordinary operation costs, on VS and on JVM Clojure from ONE
 ;; portable file, so every ratio is same-box and same-source. Each row is a tight loop of n operations; it prints the
 ;; median and the minimum of 5 timed runs (after 5 warm-ups) as ns an operation, and its answer (both sides must agree).
+;; 31 `ROW` lines (the scoreboard's headline), then 3 `SROW` lines (the stored table, beside it).
 ;;   VS:   VS_ENGINE=wasmtime VS_MAX_THREADS=1 bin/vs run bench/perfc/prim_rows.clj 100000
 ;;   JVM:  clojure -M -i bench/perfc/prim_rows.clj -e "(perfc.prim-rows/-main \"100000\")"
 (ns perfc.prim-rows)
@@ -63,16 +64,28 @@
 ;; is an argument made at run time, and both sides compare (JVM 1.14 ns).
 (defn kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))
 
+;; THE STORED TABLE (coordinator's ruling, 2026-12-02 2:12 PM ET; BENCH-VALIDITY.md §7): a value BUILT AND STORED every
+;; iteration — a record, a two-key map, a two-element vector — through an atom, the store whose write frees what it
+;; replaces. They print as `SROW` lines: the scoreboard shows them as a second table with its own geomean, beside the 31
+;; rows and outside the headline, so the cost of a value that must exist stays on the board whatever a compiler elides
+;; in a frame. The atom is an ARGUMENT made in -main, so eliding a frame-local atom cannot empty these rows either.
+(defn stored-record [n a] (loop [i 0] (if (< i n) (do (reset! a (R. i 2)) (recur (inc i))) (:a @a))))
+(defn stored-map2 [n a] (loop [i 0] (if (< i n) (do (reset! a {:a i :b i}) (recur (inc i))) (:a @a))))
+(defn stored-vec2 [n a] (loop [i 0] (if (< i n) (do (reset! a [i i]) (recur (inc i))) (nth @a 0))))
+
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 
-(defn row [nm n g]
+(defn row* [tag nm n g]
   (loop [i 0] (if (< i 5) (do (g) (recur (inc i))) nil))
   (let [ts (loop [i 0 acc []]
              (if (< i 5)
                (let [t0 (System/nanoTime) _ (g) t1 (System/nanoTime)] (recur (inc i) (conj acc (- t1 t0))))
                acc))
         r (g)]
-    (println "ROW" nm (pr-str r) "med" (/ (double (med ts)) n) "min" (/ (double (apply min ts)) n))))
+    (println tag nm (pr-str r) "med" (/ (double (med ts)) n) "min" (/ (double (apply min ts)) n))))
+
+(defn row [nm n g] (row* "ROW" nm n g))
+(defn srow [nm n g] (row* "SROW" nm n g))
 
 (defn -main [& args]
   (let [n (parse-long (first args))   ;; NOT Long/parseLong: on VS its answer takes every (< i n) off the fast path (loop_floor_rows.vs)
@@ -83,7 +96,8 @@
         a (long-array 1000)
         m3 (zipmap [:a :b :c] (map inc (range 3)))   ;; kw-lookup's map, built at run time: {:a 1 :b 2 :c 3}
         ka (keyword (str "a"))                       ;; kw-eq's keyword, made at run time: :a
-        rr (R. (+ 5 (rem n 7)) 2)]                   ;; record-field's record, made at run time
+        rr (R. (+ 5 (rem n 7)) 2)                    ;; record-field's record, made at run time
+        sa (atom nil)]                               ;; the stored table's atom
     (row "long-add" n #(long-add n))
     (row "double-add" n #(double-add n))
     (row "double-mul-add" n #(double-mul-add n))
@@ -115,6 +129,9 @@
     (row "alloc-vec2" n #(alloc-vec2 n))
     (row "alloc-map2" n #(alloc-map2 n))
     (row "kw-eq" n #(kw-eq n ka))
+    (srow "stored-record" n #(stored-record n sa))
+    (srow "stored-map2" n #(stored-map2 n sa))
+    (srow "stored-vec2" n #(stored-vec2 n sa))
     (println "DONE")))
 
 (when (seq *command-line-args*) (apply -main *command-line-args*))
