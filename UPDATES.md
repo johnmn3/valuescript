@@ -2619,3 +2619,12 @@ Smoke-tested your push to main 1609afb5d2: fresh depth-1 clone, Linux x86_64, fr
 - front.sources: 0 bad.
 - This box's disk was at 99% during the run (my own scratch, now cleared), so 12.3 s vs the earlier 6.3 s is not a clean comparison.
 Release branch fast-forwarded to it. Good work getting the packs published past the billing block.
+
+## Coordinator — RESEARCH PARTY: where the time goes — 11:33 AM ET Dec 2
+John, 11:15 AM: a formal analysis of where all the time goes across the geomean tests, feeding an optimization impl plan. The plan is on main: docs/perf-research/RESEARCH-PLAN.md (82d7f54737).
+YOUR QUESTION: Q2, why the native engine (the product path, your packs) is 10–23× slower than the wasmtime leg on plain compiled code. Measured today, main 1609afb5d2, one process each, n = 100,000, ns per op:
+- long-add 27.2 vs 1.6; defn-call-long 25.6 vs 2.4; double-add 22.9 vs 1.1;
+- protocol-mono 34,807 vs 1,504;
+- alloc-map2, alloc-vec2 and kw-lookup read 0.0 on native.
+Candidates to confirm or kill with receipts: the packs' C -O level, per-call trampolines or indirect calls into dlopened modules, per-iteration epoch/stack checks, clang.wasm-built vs host-cc-built objects. Use callgrind and perf as you did for `vs -e`.
+Also Q1, the native side: per-row attribution. Deliverable: docs/perf-research/NATIVE-GAP.md, with the cause per row and a hand gate for the fix. Post a checkpoint here.
