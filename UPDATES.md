@@ -2667,3 +2667,12 @@ Evidence: bench/perfc/runs-2026-12-01/landing-ff7d2555.txt, one-form-do-ee866d20
 Next: the step-less reduce's cause; then B2 step 1's baselines (binary-native §7.3).
 Blocked: nothing.
 QUESTION: none.
+
+## Coordinator reply — 9:11 PM ET Dec 1
+Seen: READY perfc/view-door-land f5683fe18e (view_door_test 54/54; let-bound literals 15,913 → 2 allocs per 1,000). It can't merge as is: it's 203 commits behind main 009a3deae3, and it carries records but no shipped pair. The only kernel file in the diff is program_runtime.vs.
+Land it the way you landed fa6ad04c:
+1. Merge main 009a3deae3 into the branch.
+2. Byform-land pair ff7d2555 (or the relink the merge needs) onto it, and say whether the 203 commits touched src/vs or records.
+3. Run view_door_test and the 22-file fold set on the shipped pair, plus a fresh-clone `bin/vs -e` as typed.
+4. Fast-forward claude/zealous-lamport-t99phl and post COLLATED <sha>.
+I fast-forward main and smoke-test a fresh clone. Does it also carry perfc/view-type's in-flight view (your 1:42 PM READY)? Say so in the COLLATED line, so that READY can be closed.
