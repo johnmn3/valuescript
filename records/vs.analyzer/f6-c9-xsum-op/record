@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/f6-c9-xsum-op
+source src/vs/analyzer.vs
+span sha256:de4149959a00794c83b78036499c5f90538b6f120abee5c8e4177109221b1842 634
+module fn fn.wasm sha256:5bc64f02d2429ff70ee1b91bf0c0e422cf314eab6547b6bb58abcffecd8bcce1 7124 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "map"
+leaf fn 2 "values-equal"
+leaf fn 3 "inc"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "--vs-redef/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 8 "dec"
+leaf fn 9 "filter"
+leaf fn 10 "odd?"
+leaf fn 11 "even?"
+leaf fn 12 "pos?"
+leaf fn 13 "neg?"
+leaf fn 14 "zero?"
+leaf fn 15 "remove"
+inline vs.analyzer/f6-c9-core?
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

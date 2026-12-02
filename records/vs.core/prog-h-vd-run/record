@@ -1,0 +1,14 @@
+vs-record 1
+name vs.core/prog-h-vd-run
+source src/vs/core.vs
+span sha256:d611c55684f395d6ab0cf97bef54510817c7538c5ee2ff4f07c2a9909877deca 2795
+module fn fn.wasm sha256:f6622f304a2789ca5f811b4829ba84be6be1726bb549af474e6be3e34026160b 9637 kind=1
+leaf fn 0 "vs.core/rt-addr"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/rt-memory-pages"
+leaf fn 5 "vs.core/num-long"
+leaf fn 6 "vs.core/num-mul"
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

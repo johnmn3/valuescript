@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lf_walk
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:023afd48af69bcfdd8e667fda847c5fcd9b2876f63bb2c5d65548098510013cb 5331
-module kbody k1.body sha256:5e8029d6ea24f46d5073c1634960663a304434913ddfa4902b9596599395ae9c 658 mode=k1
+module kbody k1.body sha256:31ba0a5a443b55675a851d81dcc5b857bfcbf5565aa1b7d8354fcf25743433c2 658 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

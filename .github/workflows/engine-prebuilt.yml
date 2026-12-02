@@ -9,6 +9,10 @@ name: engine-prebuilt
 on:
   workflow_dispatch:
     inputs:
+      hosts:
+        description: 'space-separated hosts to build (linux-x86_64 linux-aarch64 darwin-aarch64 darwin-x86_64 windows-x86_64)'
+        type: string
+        default: 'darwin-aarch64 linux-x86_64'
       darwin_arm_runner:
         description: 'runner label for darwin-aarch64 (macos-15; macos-14 retired 2026-11-02)'
         type: string
@@ -28,23 +32,34 @@ on:
       - 'toolchain/cc-wasm/pin.h'
       - '.github/workflows/engine-prebuilt.yml'
       - 'bin/vs'
+# QUOTA (John 2026-12-02: "we need to fix the process so it doesn't hose the quota"). MEASURED 2026-11-01..12-02, this
+# repo's jobs at the private-repo multipliers (macOS 10x, Windows 2x): ~21,000 billed minutes, 11,570 of them the
+# darwin-x86_64 pack no pin used and no one ran, every push building all five hosts and superseded runs finishing.
+# So: a push builds the two hosts with a user (darwin-aarch64, linux-x86_64); any other host only by
+# workflow_dispatch `hosts`; a newer push on the branch cancels the run it supersedes.
+concurrency:
+  group: engine-prebuilt-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          HOSTS: ${{ inputs.hosts || 'darwin-aarch64 linux-x86_64' }}
+        run: |
+          all='[{"host":"linux-x86_64","os":"ubuntu-24.04"},{"host":"linux-aarch64","os":"ubuntu-24.04-arm"},{"host":"darwin-aarch64","os":"macos-15"},{"host":"darwin-x86_64","os":"macos-15-intel"},{"host":"windows-x86_64","os":"windows-latest"}]'
+          sel=$(printf '%s' "$all" | jq -c --arg h "$HOSTS" '[.[] | select(.host as $x | ($h | split(" ") | index($x)) != null)]')
+          echo "matrix={\"include\":$sel}" >> "$GITHUB_OUTPUT"
+          echo "hosts: $sel"
   build:
+    needs: plan
     name: ${{ matrix.host }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - host: linux-x86_64
-            os: ubuntu-24.04
-          - host: linux-aarch64
-            os: ubuntu-24.04-arm
-          - host: darwin-aarch64
-            os: macos-15  # macos-14 retired 2026-11-02; Apple silicon, same as macos-14
-          - host: darwin-x86_64
-            os: macos-15-intel
-          - host: windows-x86_64
-            os: windows-latest
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     runs-on: ${{ matrix.host == 'darwin-aarch64' && inputs.darwin_arm_runner || matrix.os }}
     # workflow_dispatch-only expression: inputs is empty on push; the && short-circuits to matrix.os when unset? 
     # Actually on push, inputs.darwin_arm_runner is null, and `null && x` is falsy, so matrix.os is used.

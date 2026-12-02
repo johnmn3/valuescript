@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog-h-c9-loop-src?
+source src/vs/core.vs
+span sha256:1e7d0371106108ad9c5e65d5f4dc350321f14439489e9added2b9d531f203a99 81
+module fn fn.wasm sha256:4323976e00921c85cf2d77e6a9a105ba0089a189f67c7d3c53cc84251a6d82c8 935 kind=1
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "values-equal"
+inline vs.core/prog-h-gen-kind
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

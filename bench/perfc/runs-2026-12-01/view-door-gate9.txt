@@ -1,0 +1,6 @@
+gate9 on pair 0b715d183ab1d5c6: vs compile view-door-gate9.vs -o g9.wasm, wasm2wat --enable-all (wabt /opt/wabt), calls counted per loop function (each defn is two functions here)
+  user/sum-vec: 29 leg:runtime.box-i32 · 9 leg:r.sc · 9 prog:vs.core/rt-lng-bits · 7 leg:r.so · 4 leg:r.cy · 4 prog:vs.core/num-add/2 · 2 leg:r.ls · 2 leg:r.hs · 2 prog:vs.core/num-inc/1 · 1 prog:vs.core/num-lt/2 · 1 user/sum-vec · 
+  user/sum-let: 29 leg:runtime.box-i32 · 9 leg:r.sc · 9 prog:vs.core/rt-lng-bits · 7 leg:r.so · 4 leg:r.cy · 4 prog:vs.core/num-add/2 · 2 leg:r.ls · 2 leg:r.hs · 2 prog:vs.core/num-inc/1 · 1 prog:vs.core/num-lt/2 · 1 user/sum-let · 
+  user/sum-mk-let: 39 leg:runtime.box-i32 · 13 prog:vs.core/rt-lng-bits · 4 prog:vs.core/num-add/2 · 3 leg:r.sc · 2 leg:r.so · 2 prog:vs.core/num-inc/1 · 1 prog:vs.core/num-lt/2 · 1 user/sum-mk-let · 
+
+Reading: all three loops add through num-add/2 (the generic add) and num-inc / num-lt. Only the let-bound map and vector loops call leg:r.cy, leg:r.ls and leg:r.hs (the tally's per-pass ops); the record loop, which allocates 2 in all, calls none. So what is left of those two pins is around the let and its drop (the analyzer's last-use form), not the read itself. Not yet traced to the form that emits them.

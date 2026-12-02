@@ -8,7 +8,64 @@ towards creating an optimization impl plan."*
 takes the scoreboard's geomean down. Every item in it must carry the rows it moves, by a measured amount, and a receipt.
 This phase writes no product fixes. A probe or a hand-written gate to measure a hypothesis is allowed, and expected.
 
+## CORRECTIONS (2026-12-02 ~1 PM ET) — read before §0
+
+The bench seat re-measured §0 (main 82d7f54737, fresh clone and cache, one untimed warm-up per engine so the native
+program is compiled before timing, 3 processes a side, all 31 answers agree on both engines; receipts
+`bench/perfc/runs-2026-12-02/baseline/` on the bench seat's branch). Three of the coordinator's §0 claims were wrong:
+
+1. **§0.2 measured the interpreter, not compiled native code.** The coordinator ran `bin/vs run` once on a cold cache,
+   so the native rows were the fallback evaluator while the native build ran in the background. Discriminator: the
+   native long-add row reads 0.373 ns once compiled, against 27.2 ns in §0.2. Compiled native code is at or better than
+   the JVM: long-add ×0.74, defn-call-long ×0.10, closure-call ×0.02, the double rows ×1.0. **"Native is 10–23× slower"
+   is withdrawn.** The real finding is that a cold run executes interpreted, at about 20× slower: see Q7.
+2. **Three rows do no work on VS**: kw-lookup, alloc-vec2 and alloc-map2 (0.007 ns an operation). VS's own compiler folds
+   the constant literal on both engines, and native C then removes the empty loop. With the value carried to the next
+   iteration they cost 751 / 2,107 / 8,188 ns on native: among the worst rows, not the best. The JVM's escape analysis
+   erased the same allocations. Fair ratios: ×131, ×671, ×62. So every geomean below that includes these rows is
+   flattered: §0.1's ×17.7 (30 rows) included them.
+3. **The walk rows are per element**, not per 1,000-element walk as Q6 said: list-walk costs ~5.8 µs a first/next step,
+   and `(seq v)` on a 1,000-element vector costs 64 µs.
+
+The baseline that stands (main 82d7f54737, before the views landed):
+
+| engine | geomean, all 31 rows | without the 3 no-work rows |
+|---|---|---|
+| native (compiled, what users run once warm) | ×8.1 | **×20.1** |
+| wasmtime leg | ×15.7 | **×24.7** |
+
+Also from the bench seat: the JVM needs n = 1,000,000 for steady state (every row function reaches C2); kw-eq's JVM side
+(0.16 ns) is constant-folded, and the fair version passes the keyword as an argument. Every trip into the runtime costs
+hundreds of ns whatever it does (deref 915 ns, char compare 233 ns, against a 0.47 ns defn call). The first perf
+attribution: scope close is 41% of a deref, and the kernel's loads go through a per-word check that blocks inlining.
+
+**After the views landed (coordinator, main 87094f05d3, pair ff7d2555465f66ff, wasmtime leg, same box and command as
+§0.1, 3 processes a side, 31/31 answers agree, 12:43 PM ET).** The tool prints ×7.1 over 31 rows. That figure is NOT
+the result:
+
+| row set (the 30 rows both runs share) | before (f9f7478b2d) | after (87094f05d3) |
+|---|---|---|
+| all 30 | ×18.1 | ×8.3 |
+| without the 3 no-work rows | ×29.4 | ×12.4 |
+| also without the 3 rows that now read like an empty loop | ×26.9 | **×21.2** |
+
+record-new (10,692 → 1.0 ns), record-field (801 → 0.8 ns) and lazy-map-reduce (12.5 → 1.4 ns) now cost what an empty
+counting loop costs on the leg (0.8–0.9 ns). That is the signature of the three no-work rows. The views may legitimately
+remove the allocation (as the JVM's escape analysis does), or the rows may have stopped doing their work. This is unknown
+until the carry-forward versions of these rows run (the bench seat's method). The one big move that is plausibly real
+is vec-reduce, 1,172 → 19.6 ns. protocol-mono reads slower (1,295 → 2,170 ns), but its spread overlaps.
+
+**Q7 — interpreted mode must be a fallback that hotspots (John, 12-02).** A program run cold executes in the
+interpreter (~20× slower than its compiled form) until the native build finishes. Measure when the interpreter runs,
+for how long, and whether hot code is moved to native just in time; the impl plan must make the interpreter a short,
+self-ending fallback.
+
+**The target (John, 12-02):** take the geomean from ×8.1 to ×0.81 and below, a 10–100× reduction across the board. The
+impl plan is judged against the 28-row column on both engines, measured on fixed rows.
+
 ## 0. What is already known (measured 2026-12-02, main 1609afb5d2, this coordinator's box: 4 cores, Xeon 2.3 GHz)
+
+> §0 is partly superseded: see CORRECTIONS above. §0.2's native column is interpreter time, not compiled code.
 
 ### 0.1 The scoreboard today
 
@@ -143,8 +200,8 @@ Name what each of P3a, P4 and P5 would buy in geomean terms, so John's rulings a
 `MECHANISMS.md`.
 
 **Q6 — Rows nothing in PLAN.md covers.** char-scan (`.charAt` interop at 1.2 µs a character), kw-eq (21.6 ns for an
-interned keyword compare), list-walk and vec-seq-walk (first/next), and atom-swap: map each to a mechanism, or name a
-new one. Deliverable: a section in `ATTRIBUTION.md`.
+interned keyword compare), list-walk and vec-seq-walk (first/next, priced per element: see CORRECTIONS 3), and
+atom-swap: map each to a mechanism, or name a new one. Deliverable: a section in `ATTRIBUTION.md`.
 
 ## 2. The party
 

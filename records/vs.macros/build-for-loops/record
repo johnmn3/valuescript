@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/build-for-loops
 source src/vs/macros.vs
-span sha256:116d3677ca933495e2521d719f7e11a7fc8a079542ad323eb75d0c85fcb86eab 2824
-module fn fn.wasm sha256:67f10434346fc94b1b9bc24b2d6f125aef8e59c3ac89e6b3e46b52412969c636 11061 kind=1
+span sha256:6851c82565472988358dd09abb7a985e3b005d941145038fba90643d58cd496b 5416
+module fn fn.wasm sha256:ddc9b457df8a080db092b46e54bcfab916fcb9c45b54616dacb5ab34a9e5c123 17999 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "when"
@@ -18,22 +18,38 @@ leaf fn 11 "vs.form-runtime/makeList"
 leaf fn 12 "let"
 leaf fn 13 "doseq__"
 leaf fn 14 "str"
-leaf fn 15 "vs.form-runtime/makeVector"
-leaf fn 16 "less-than"
-leaf fn 17 "vs.macros/-form-conj"
-leaf fn 18 "do"
-leaf fn 19 "recur"
-leaf fn 20 "next"
-leaf fn 21 "clojure.core"
-leaf fn 22 "vs.macros/-strict-eq"
-leaf fn 23 "and"
-leaf fn 24 "vs.macros/-form-into"
-leaf fn 25 "loop"
-leaf fn 26 "seq"
-leaf fn 27 "first"
+leaf fn 15 "doseq-c__"
+leaf fn 16 "doseq-n__"
+leaf fn 17 "doseq-i__"
+leaf fn 18 "<"
+leaf fn 19 "clojure.core"
+leaf fn 20 "rt-kvec?"
+leaf fn 21 "vs.core"
+leaf fn 22 "vs.form-runtime/makeVector"
+leaf fn 23 "less-than"
+leaf fn 24 "vs.macros/-form-conj"
+leaf fn 25 "do"
+leaf fn 26 "recur"
+leaf fn 27 "if"
+leaf fn 28 "next"
+leaf fn 29 "+"
+leaf fn 30 "vs.macros/-strict-eq"
+leaf fn 31 "and"
+leaf fn 32 "vs.macros/-form-into"
+leaf fn 33 "loop"
+leaf fn 34 "count"
+leaf fn 35 "seq"
+leaf fn 36 "vs.macros/-vec6"
+leaf fn 37 "first"
+leaf fn 38 "nth"
+leaf fn 39 "vs.macros/-core-sym"
+leaf fn 40 "vs.macros/-list3"
+leaf fn 41 "vs.macros/-list4"
+leaf fn 42 "vs.macros/-vec2"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
+inline vs.macros/-list4
 inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-val-eq
@@ -43,4 +59,4 @@ inline vs.macros/-vec2
 inline vs.macros/arr-push
 inline vs.macros/tmp-sym
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

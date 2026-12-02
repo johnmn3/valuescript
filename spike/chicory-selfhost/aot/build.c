@@ -255,7 +255,13 @@ int main(int argc, char **argv) {
   { char *x[] = {"-Wno-format-truncation"}; cc("vs-term", x, 1); }   /* the terminal host's command line (vs-term.h) */
   /* the `vs` command (vs.c). No path compiled in: it finds <aot> and the tree from its own path (vs.c self_locate), so
    * out/vs is the same bytes from any checkout and from vs-up (coordinator 2026-11-30 8:17 PM ET) */
+  /* -rdynamic: the launcher carries vs-load.c's runtime (VSRT_INPROC) and dlopens the -e snapshot itself, which binds
+   * its vs_* imports against this executable as it does against vs-load */
+#ifndef _WIN32
+  { char *x[] = {"-rdynamic"}; cc("vs", x, 1); }
+#else
   cc("vs", 0, 0);
+#endif
 
   /* the pinned Endive jar, through the launcher (one fetch and pin check for every tool) */
   {

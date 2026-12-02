@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog-h-xfc-op
+source src/vs/core.vs
+span sha256:569f1f36eb3369f16d53b3347773539a2a81e33f13ba1a780bf22f92a22bbdb5 694
+module fn fn.wasm sha256:29d3916c5094986c93c219fcb313903435c84acefc38b847b6fa596584685b13 2353 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "less-than"
+leaf fn 2 "vs.core/rt-clo-name"
+leaf fn 3 "vs.core/rt-raw?"
+leaf fn 4 "vs.core/rt-str?"
+leaf fn 5 ""
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "vs.core/num-dec"
+leaf fn 8 "vs.core/num-odd?"
+leaf fn 9 "vs.core/num-even?"
+leaf fn 10 "vs.core/num-pos?"
+leaf fn 11 "vs.core/num-neg?"
+leaf fn 12 "vs.core/num-zero?"
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

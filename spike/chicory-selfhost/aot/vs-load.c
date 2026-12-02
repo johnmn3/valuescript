@@ -1095,8 +1095,14 @@ static void on_host_signal(int s) {
 
 /* VSRT_NO_MAIN: another host (the native embedder, the interpreter tier) includes this file for its runtime —
  * memories, tables, exceptions, wait/notify, WASI, instantiation — and brings its own main */
-#ifndef VSRT_NO_MAIN
+#if !defined(VSRT_NO_MAIN) || defined(VSRT_INPROC)
+/* VSRT_INPROC: the `vs` launcher (vs.c) includes this file and runs the loader IN ITS OWN PROCESS as vsload_main — the
+ * -e snapshot without a second exec (John 2026-12-02: sub-1 ms -e from the raw C launcher, no resident server) */
+#ifdef VSRT_INPROC
+static int vsload_main(int argc, char **argv) {
+#else
 int main(int argc, char **argv) {
+#endif
 #ifdef _WIN32
   vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
 #endif
@@ -1138,7 +1144,20 @@ int main(int argc, char **argv) {
     if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(vs_guest_env(*e)); a++; continue; }
 #else
     if (a + 1 < argc && !strcmp(argv[a], "--env")) { genv_set(argv[a + 1]); a += 2; continue; }
-    if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(*e); a++; continue; }
+    /* an environment's names are distinct: the first --inherit-env appends them as they stand, no pairwise check
+     * (MEASURED before, callgrind, `vs -e` in process: genv_set's dedupe over 180 variables, 1.3M instructions) */
+    if (a < argc && !strcmp(argv[a], "--inherit-env")) {
+      if (GENVC == 0) {
+        size_t k = 0;
+        while (environ[k]) k++;
+        GENV = malloc((k + 32) * sizeof *GENV);
+        if (!GENV) { fprintf(stderr, "vs-load: out of memory\n"); return 70; }
+        GENVCAP = (int) (k + 32);
+        for (size_t i = 0; i < k; i++) GENV[GENVC++] = environ[i];
+      } else for (char **e = environ; *e; e++) genv_set(*e);
+      a++;
+      continue;
+    }
 #endif
     if (a < argc && !strcmp(argv[a], "--host")) {
       BRIDGE = 1;
@@ -1232,4 +1251,4 @@ int main(int argc, char **argv) {
             T_END - (T_INIT ? T_INIT : T_DL));
   return MAIN_TH.exit_code;
 }
-#endif /* VSRT_NO_MAIN */
+#endif /* !VSRT_NO_MAIN || VSRT_INPROC */

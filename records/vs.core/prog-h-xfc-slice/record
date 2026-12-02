@@ -1,0 +1,29 @@
+vs-record 1
+name vs.core/prog-h-xfc-slice
+source src/vs/core.vs
+span sha256:73a2c26e21e8fbad2f7b9874481a02305a20507b1468d7e95662b0cbfbf25298 205
+module fn fn.wasm sha256:53f916bf457235083d482cad1c287ff0a5c1a0012811ca85d35989fc65b7a1aa 1454 kind=1
+leaf fn 0 "vs.core/rt-num"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/prog-h-div0"
+leaf fn 3 "vs.core/rt-trunc-div"
+leaf fn 4 "vs.core/prog-h-quot-finite"
+leaf fn 5 "vs.core/prog-h-xfc-sum"
+leaf fn 6 "\x02:vs.fold/rerun"
+leaf fn 7 "vs.core/rt-ident?"
+leaf fn 8 "fold deopt: rerun the original form"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "\x02:vs.fold/deopt"
+leaf fn 11 "vs.core/prog-h-fold-deopt-mark"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "vs.core/prog--ex-info--2"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/rt-vec0"
+leaf fn 17 "vs.core/rt-vconj-lin"
+inline vs.core/prog--quot--2
+inline vs.core/prog--rem--2
+inline vs.core/prog--vector--1
+inline vs.core/prog-h-fold-deopt!
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

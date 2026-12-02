@@ -1,0 +1,162 @@
+perfc/c9-long-loop — proof on its probe pair — perf-C, 2026-12-01 2:14-2:41 AM ET
+command per row is in the section's own line; the script ran each as written (session helper c9l/proof.sh): compile = bin/vs compile of a fresh copy;
+rows = bin/vs run --max-threads N bench/perfc/where_rows.vs; tests = VALUESCRIPT_PATH=<probe> VS_TEST_TIMEOUT=900 bin/vs test -v <name>; all with VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1.
+sites_plain = 8 x (defn hsK [v] (reduce + 0 v)); sites_mapped = 8 x (defn hsK [v] (reduce + 0 (map inc v))); sites_none = no site.
+
+tree 3aa8dfba9e86 · probe pair 44dd8d46affddcf5 · base (shipped) fa6ad04c38609363 · 4 cores · 02:14:00 AM ET load 1.01 1.10 1.04
+== 1. compile time, a fresh copy a run, base and probe interleaved (ms; module bytes)
+   sites_none base run 1: rc 0 · 2930 ms · 1835699 B · load 1.01
+   sites_none probe run 1: rc 0 · 2876 ms · 1950146 B · load 1.01
+   sites_plain base run 1: rc 0 · 5979 ms · 1993404 B · load 1.01
+   sites_plain probe run 1: rc 0 · 10922 ms · 2157622 B · load 1.01
+   sites_mapped base run 1: rc 0 · 42020 ms · 2202991 B · load 1.00
+   sites_mapped probe run 1: rc 0 · 37342 ms · 2317981 B · load 1.00
+   sites_none base run 2: rc 0 · 2764 ms · 1835699 B · load 1.08
+   sites_none probe run 2: rc 0 · 2772 ms · 1950146 B · load 1.08
+   sites_plain base run 2: rc 0 · 6174 ms · 1993404 B · load 1.07
+   sites_plain probe run 2: rc 0 · 11162 ms · 2157622 B · load 1.06
+   sites_mapped base run 2: rc 0 · 43039 ms · 2202991 B · load 1.03
+   sites_mapped probe run 2: rc 0 · 39096 ms · 2317981 B · load 1.01
+   sites_none base run 3: rc 0 · 2667 ms · 1835699 B · load 1.01
+   sites_none probe run 3: rc 0 · 2889 ms · 1950146 B · load 1.01
+   sites_plain base run 3: rc 0 · 6088 ms · 1993404 B · load 1.01
+   sites_plain probe run 3: rc 0 · 11313 ms · 2157622 B · load 1.01
+   sites_mapped base run 3: rc 0 · 40852 ms · 2202991 B · load 1.00
+   sites_mapped probe run 3: rc 0 · 36998 ms · 2317981 B · load 1.00
+== 2. rows (bench where_rows.vs: ns an element, median and min of 5 timed runs; allocations an element), three processes a side
+   -- base · --max-threads 1 · process 1 · load 1.00 1.04 1.02
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 167.49545 min 165.9607 allocs/el 0.002
+      ROW nth-only med 279.4673 min 255.44885 allocs/el 0.002
+      ROW reduce-plain med 1238.58985 min 1218.52415 allocs/el 1.651
+      ROW reduce-fn med 1327.10775 min 1310.1048 allocs/el 1.641
+      ROW reduce-map-inc med 1228.9624 min 1211.5124 allocs/el 1.644
+      ROW seq-loop med 3664.9559 min 3585.8688 allocs/el 2.548
+      ROW doseq-atom med 9559.03915 min 9078.07285 allocs/el 3.825
+   -- probe · --max-threads 1 · process 1 · load 1.00 1.03 1.01
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 162.0738 min 159.05935 allocs/el 0.002
+      ROW nth-only med 248.95075 min 243.537 allocs/el 0.002
+      ROW reduce-plain med 189.737 min 173.08815 allocs/el 0.006
+      ROW reduce-fn med 1369.31595 min 1338.36285 allocs/el 1.641
+      ROW reduce-map-inc med 170.6536 min 168.6014 allocs/el 0.005
+      ROW seq-loop med 3719.87545 min 3650.0668 allocs/el 2.548
+      ROW doseq-atom med 9322.9473 min 9064.52855 allocs/el 3.825
+   -- base · --max-threads 1 · process 2 · load 1.00 1.03 1.01
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 167.0716 min 164.88115 allocs/el 0.002
+      ROW nth-only med 257.17985 min 254.16675 allocs/el 0.002
+      ROW reduce-plain med 1223.9042 min 1215.1599 allocs/el 1.651
+      ROW reduce-fn med 1337.4484 min 1314.91205 allocs/el 1.641
+      ROW reduce-map-inc med 1261.8888 min 1218.43765 allocs/el 1.644
+      ROW seq-loop med 4067.5505 min 3683.45575 allocs/el 2.548
+      ROW doseq-atom med 9381.34465 min 9039.27045 allocs/el 3.825
+   -- probe · --max-threads 1 · process 2 · load 0.94 1.01 1.00
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 160.8803 min 159.6816 allocs/el 0.002
+      ROW nth-only med 259.55995 min 246.741 allocs/el 0.002
+      ROW reduce-plain med 170.59545 min 169.37305 allocs/el 0.006
+      ROW reduce-fn med 1470.5305 min 1417.02095 allocs/el 1.641
+      ROW reduce-map-inc med 177.4728 min 164.49165 allocs/el 0.005
+      ROW seq-loop med 3725.33595 min 3672.44155 allocs/el 2.548
+      ROW doseq-atom med 9795.84145 min 9257.17465 allocs/el 3.825
+   -- base · --max-threads 1 · process 3 · load 1.03 1.03 1.01
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 165.4283 min 163.8068 allocs/el 0.002
+      ROW nth-only med 273.9933 min 250.53355 allocs/el 0.002
+      ROW reduce-plain med 1282.814 min 1244.30335 allocs/el 1.651
+      ROW reduce-fn med 1333.1038 min 1324.7602 allocs/el 1.641
+      ROW reduce-map-inc med 1271.2783 min 1255.13965 allocs/el 1.644
+      ROW seq-loop med 3855.8521 min 3831.6252 allocs/el 2.548
+      ROW doseq-atom med 9341.6505 min 9052.4221 allocs/el 3.825
+   -- probe · --max-threads 1 · process 3 · load 1.03 1.03 1.01
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 301.72215 min 213.65135 allocs/el 0.002
+      ROW nth-only med 514.70275 min 420.0483 allocs/el 0.002
+      ROW reduce-plain med 352.99835 min 347.0417 allocs/el 0.006
+      ROW reduce-fn med 1467.7056 min 1406.91525 allocs/el 1.641
+      ROW reduce-map-inc med 167.0006 min 165.25975 allocs/el 0.005
+      ROW seq-loop med 3825.68555 min 3696.42425 allocs/el 2.548
+      ROW doseq-atom med 9681.19285 min 9156.2249 allocs/el 3.825
+   -- base · --max-threads 4 · process 1 · load 1.02 1.02 1.01
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 160.50405 min 159.2226 allocs/el 0.002
+      ROW nth-only med 246.38905 min 245.331 allocs/el 0.002
+      ROW reduce-plain med 1625.13735 min 1560.5187 allocs/el 1.484
+      ROW reduce-fn med 1729.22645 min 1329.19395 allocs/el 1.641
+      ROW reduce-map-inc med 1233.20755 min 1223.17 allocs/el 1.644
+      ROW seq-loop med 3721.66785 min 3694.3383 allocs/el 2.548
+      ROW doseq-atom med 9165.2784 min 8935.13865 allocs/el 3.825
+   -- probe · --max-threads 4 · process 1 · load 1.27 1.10 1.03
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 161.38025 min 158.2416 allocs/el 0.002
+      ROW nth-only med 248.32155 min 246.46375 allocs/el 0.002
+      ROW reduce-plain med 1763.075 min 1654.5296 allocs/el 1.484
+      ROW reduce-fn med 1476.97625 min 1419.37075 allocs/el 1.641
+      ROW reduce-map-inc med 167.99845 min 165.7003 allocs/el 0.005
+      ROW seq-loop med 3914.09345 min 3764.69995 allocs/el 2.548
+      ROW doseq-atom med 9320.62425 min 9233.7591 allocs/el 3.825
+   -- base · --max-threads 4 · process 2 · load 1.42 1.14 1.04
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 170.9784 min 165.90345 allocs/el 0.002
+      ROW nth-only med 269.7381 min 247.2545 allocs/el 0.002
+      ROW reduce-plain med 1808.2879 min 1783.70745 allocs/el 1.484
+      ROW reduce-fn med 1417.53085 min 1374.8178 allocs/el 1.641
+      ROW reduce-map-inc med 1283.7915 min 1250.0733 allocs/el 1.644
+      ROW seq-loop med 3705.8649 min 3652.577 allocs/el 2.548
+      ROW doseq-atom med 9116.2041 min 8948.2475 allocs/el 3.825
+   -- probe · --max-threads 4 · process 2 · load 1.38 1.14 1.04
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 160.83285 min 158.9564 allocs/el 0.002
+      ROW nth-only med 258.4653 min 247.91825 allocs/el 0.002
+      ROW reduce-plain med 1749.0413 min 1550.81465 allocs/el 1.484
+      ROW reduce-fn med 1380.7635 min 1347.28325 allocs/el 1.641
+      ROW reduce-map-inc med 179.85265 min 166.91845 allocs/el 0.005
+      ROW seq-loop med 3677.6896 min 3615.8274 allocs/el 2.548
+      ROW doseq-atom med 9649.26005 min 9138.12155 allocs/el 3.825
+   -- base · --max-threads 4 · process 3 · load 1.35 1.13 1.04
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 161.88115 min 159.9802 allocs/el 0.002
+      ROW nth-only med 248.896 min 246.2656 allocs/el 0.002
+      ROW reduce-plain med 1975.6189 min 1675.7592 allocs/el 1.484
+      ROW reduce-fn med 1888.5478 min 1580.54055 allocs/el 1.641
+      ROW reduce-map-inc med 1279.9866 min 1222.89195 allocs/el 1.644
+      ROW seq-loop med 3875.9401 min 3689.9384 allocs/el 2.548
+      ROW doseq-atom med 9108.465 min 8953.12085 allocs/el 3.825
+   -- probe · --max-threads 4 · process 3 · load 1.32 1.13 1.04
+      CHECK 499500 499500 499500 500500 499500 499500
+      ROW nth-loop med 166.0956 min 161.7728 allocs/el 0.002
+      ROW nth-only med 275.80925 min 247.27905 allocs/el 0.002
+      ROW reduce-plain med 2015.38125 min 1806.0961 allocs/el 1.484
+      ROW reduce-fn med 1909.9102 min 1624.6523 allocs/el 1.641
+      ROW reduce-map-inc med 214.8953 min 176.0425 allocs/el 0.005
+      ROW seq-loop med 3967.39395 min 3775.2038 allocs/el 2.548
+      ROW doseq-atom med 9999.69235 min 9293.42565 allocs/el 3.825
+== 3. tests as written on the probe pair, one file a run (02:22:17 AM ET)
+   c9_long_loop (24 s) ::   PASS    vs/c9_long_loop_test.vs  (69 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   long_loop (80 s) ::   PASS    vs/c9_long_loop_test.vs  (69 passed, 0 failed)   PASS    vs/long_loop_test.vs  (16 passed, 0 failed) VS-TEST: files=2 pass=2 fail=0 walled=0 
+   auto_par_scan (39 s) ::   PASS    vs/auto_par_scan_test.vs  (48 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   par_light_steps (31 s) ::   PASS    vs/par_light_steps_test.vs  (18 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   par_ordered_steps (40 s) ::   PASS    vs/par_ordered_steps_test.vs  (27 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   c9_fused_slice (64 s) ::   PASS    vs/c9_fused_slice_test.vs  (26 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   c9_slice_codes (87 s) ::   PASS    vs/c9_slice_codes_test.vs  (19 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fuse_profiles (100 s) ::   PASS    vs/fuse_profiles_test.vs  (63 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fold_fusion (190 s) ::   PASS    vs/fold_fusion_test.vs  (163 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   fold_par (38 s) ::   PASS    vs/fold_par_test.vs  (78 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   tl_04b_fusion_equals_unfused (8 s) ::   PASS    vs/tl_04b_fusion_equals_unfused_test.vs  (22 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   zh_bare_source (26 s) ::   PASS    vs/zh_bare_source_test.vs  (19 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   mapcat_literal_inner (11 s) ::   PASS    vs/mapcat_literal_inner_test.vs  (21 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   mapcat_indexed_inner (8 s) ::   PASS    vs/mapcat_indexed_inner_test.vs  (14 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   p1_generic_paths_test (15 s) ::   PASS    vs/p1_generic_paths_test.vs  (66 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   p2_raw_array (21 s) ::   PASS    vs/p2_raw_array_test.vs  (29 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   destructured_view_alloc (12 s) ::   PASS    vs/destructured_view_alloc_test.vs  (10 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   tatwd_d3_bars (97 s) ::   PASS    vs/tatwd_d3_bars_test.vs  (76 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+   sbv_static_binding_vecs (29 s) ::   PASS    vs/sbv_static_binding_vecs_test.vs  (69 passed, 0 failed) VS-TEST: files=1 pass=1 fail=0 walled=0 
+== 4. four threads on the probe pair, the same files run directly (02:37:37 AM ET)
+   vs run --max-threads 4 test/vs/c9_long_loop_test.vs :: 69 passed, 0 failed 
+   vs run --max-threads 4 test/vs/par_ordered_steps_test.vs :: 27 passed, 0 failed 
+   vs run --max-threads 4 test/vs/par_light_steps_test.vs :: 18 passed, 0 failed 
+   vs run --max-threads 4 test/vs/auto_par_scan_test.vs :: FAIL: (split-as-cores? 0) 47 passed, 1 failed 
+   vs run --max-threads 4 test/vs/long_loop_test.vs :: 16 passed, 0 failed 
+   the same on the base pair, auto_par_scan_test: FAIL: (split-as-cores? 0) 47 passed, 1 failed 
+PROOF-DONE 02:41:34 AM ET

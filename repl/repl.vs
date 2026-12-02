@@ -21,17 +21,20 @@
             [vs.repl.session :as rs]))
 
 (def esc (vs.core/byte 27))
-(def host? (= "1" (io/getenv "VS_REPL_HOST")))
-(defn- mark! [what] (when host? (io/write! (bytes esc "_vsrepl:" what esc "\\"))))
+;; read at run time, never at load: the REPL's snapshot (vs.c, THE REPL SNAPSHOT) is taken after load, under the
+;; environment it was built in
+(defn- host? [] (= "1" (io/getenv "VS_REPL_HOST")))
+(defn- mark! [what] (when (host?) (io/write! (bytes esc "_vsrepl:" what esc "\\"))))
 
 ;; ── the session ─────────────────────────────────────────────────────────────────────────────────────────────
 
 (def session (atom (rs/new-session)))
-(def journal-path (io/getenv "VS_REPL_JOURNAL"))
+(defn- journal-path [] (io/getenv "VS_REPL_JOURNAL"))
 
 (defn- save-journal! []
-  (when (and journal-path (not= "" journal-path))
-    (spit journal-path (rs/journal-encode @rs/journal))))
+  (let [p (journal-path)]
+    (when (and p (not= "" p))
+      (spit p (rs/journal-encode @rs/journal)))))
 
 (defn run-input
   "evaluates one input; output goes to `out` as it happens -> the results"
@@ -63,17 +66,17 @@
   [prefix]
   (mapv (fn [c] (nth c 0)) (rs/completions (ev/current-ns) prefix)))
 
-(def history-path (io/getenv "VS_REPL_HISTORY"))
+(defn- history-path [] (io/getenv "VS_REPL_HISTORY"))
 
 (defn- load-history []
-  (if (and history-path (not= "" history-path))
-    (let [t (vs.core/rt-try-any (fn [] (slurp history-path)))]
+  (if (and (history-path) (not= "" (history-path)))
+    (let [t (vs.core/rt-try-any (fn [] (slurp (history-path))))]
       (if (string? t) (rs/journal-decode t) []))
     []))
 
 (defn- save-history! [h]
-  (when (and history-path (not= "" history-path))
-    (spit history-path (rs/journal-encode (map (fn [line] {:session "" :ns "" :text line}) h)))))
+  (when (and (history-path) (not= "" (history-path)))
+    (spit (history-path) (rs/journal-encode (map (fn [line] {:session "" :ns "" :text line}) h)))))
 
 ;; ── printing ────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -116,6 +119,11 @@
             :else (recur input)))))))
 
 (rs/install! (rs/project-classpath))
+
+;; THE REPL SNAPSHOT's point (toolchain/eval-snap.vs, its point named): every namespace loaded and the classpath installed;
+;; what follows — the user file, the journal, the loop — runs in every start, the snapshot's or not
+(defn repl-snap-point [] (System/getenv "VS_EVAL_ANY_SNAP_POINT"))
+(repl-snap-point)
 
 ;; ── user.clj: the first user.clj (then user.vs) on the classpath loads into the session before the first
 ;; input is answered, as stock clj loads user.clj when a REPL starts. Its own printing prints; an error in
