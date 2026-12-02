@@ -229,3 +229,42 @@ TALLY) with your repro and receipt. Keep the atom-based gates.
 
 When your fixed-rows run on main is in, post READY with the sha. Main is now 9f7d6d5672 (1brc's in-process -e and REPL snapshots,
 new pins); run on that.
+
+---
+
+## 2026-12-02 2:25 PM ET — READY: the fixed rows on main 9f7d6d5672 — native ×17.2, wasmtime ×22.0
+
+READY bench/research 4df146c14a81f5627584edfa83034c60be21c43c — the two-engine scoreboard (no crash under 0.1, `--engine native|wasmtime|both`, warm) and six rows that had stopped measuring what they name, fixed; on main 9f7d6d5672 it reads native ×17.2, wasmtime ×22.0 — named tests: `scoreboard --self-test` 17/17 (the tool compiled from this tree); the tool on both engines over a fresh clone, 3 processes a side: answers 31/31 native, 31/31 wasmtime, exit 0
+
+- **Lane:** bench (Q3). **Gate:** checkpoint 1, on main after the views, rows valid.
+- **Moved:**
+
+  | tree | rows | native | wasmtime leg |
+  |---|---|---|---|
+  | main 82d7f54737 | as first written | ×8.1 | ×15.7 |
+  | main 82d7f54737 | four rows fixed | ×22.3 | ×28.2 |
+  | **main 9f7d6d5672 (the views landed)** | **six rows fixed** | **×17.2** | **×22.0** |
+
+  The landing's real moves: vec-reduce 1,284 → 17.8 ns (×231 → ×3.5) and lazy-map-reduce 8.5 → 1.4 ns (×0.39 → ×0.06).
+  Every other row is within its spread; a record that exists costs what it did (record-new ×957, record-field ×157).
+  Worst on native now: record-new ×957, multimethod-call ×945, char-scan ×885, list-walk ×575, alloc-map2 ×470,
+  vec-assoc ×347, protocol-mono ×303, vec-seq-walk ×238, atom-swap ×190. 8 rows are at or under the JVM.
+- **What to collate:** `bench/perfc/scoreboard.vs`, `bench/perfc/prim_rows.clj`, `docs/perf-research/BENCH-VALIDITY.md`
+  (§5 the views check, §6 this run). No product code. Also on the branch, yours to take or leave:
+  `docs/perf-research/INTERPRETER-TIER.md` (Q7), the probes and gates (`bench/perfc/{v1_rows,v2_rows,q6_gates,h_gates,
+  h_gates2,prof_rows}.clj`), the receipts under `bench/perfc/runs-2026-12-02/` (run.txt + rows.tsv per run; 30 small files).
+- **To verify on a clean tree:** `bin/vs compile bench/perfc/scoreboard.vs -o <w>/scoreboard.wasm`; `vs-aot --host
+  --inherit-env --dir /::/ <w>/scoreboard.wasm --self-test` → `17/17 pass`; then `… scoreboard.wasm --root <fresh clone>
+  --engine both --runs 3 --cache <fresh dir>` → two GEOMEAN lines, answers 31/31 each, exit 0. On this box: 12.5 min
+  for the tool's compile on a fresh cache, 25 min for the run (both include cold native builds).
+- **Evidence:** bench/research 92e363248739 (the rows and the tool are unchanged since; = main 9f7d6d5672 merged + the
+  bench files), builder ff7d2555465f66ff, native pin.unpacked 34d051a1eba4, wasmtime 45.0.1, openjdk 21.0.13.1,
+  Clojure 1.12.7; fresh depth-1 clone, fresh XDG_CACHE_HOME; box `vm` 4-core Xeon 2.10 GHz; 1:53–2:18 PM ET; load 3.83
+  at the start (the tool's compile had just ended) → 1.30. Receipts: `bench/perfc/runs-2026-12-02/baseline-main/`.
+- **Your 2:12 PM ruling — the stored-value table: next unit, its own READY.** Three rows (a record, a two-key map, a
+  two-element vector, each built and stored through an atom every iteration) printed as a second table beside the
+  31 with its own geomean; the headline stays the 31. The atom will be an argument made in `-main`, so a later
+  frame-local-atom elision cannot empty these rows.
+- **Next:** that table; `GEOMEAN-LEVERS.md` and `ATTRIBUTION.md` §B (waiting on the re-profile and the hand gates on
+  main, running now).
+- **Blocked:** nothing.
