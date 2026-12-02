@@ -611,6 +611,21 @@
 
 (defn- contains-text? [t x] (>= (mp/index-of t x 0) 0))
 
+(defn- kernel-records-log!
+  "vs.toolchain.records/kernel-records in process — it was `python3 toolchain/kernel-records`, which loaded records.py
+   (John, 2026-12-01: the Python records tool is never run again): its stdout into the log file `log`, a refused input's
+   reason after it, as the shell's `> log 2>&1` had them -> 0, else the refusal's exit code"
+  [tree port ns d minter log]
+  (let [code (atom 0)
+        t (with-out-str
+            (try (records/kernel-records tree (str tree "/" port) ns (str tree "/" d) (str tree "/" d "/encode.out")
+                                         minter (str tree "/records") "records")
+                 (catch Exception e
+                   (let [c (get (ex-data e) :records/exit)]
+                     (if c (do (println (ex-message e)) (reset! code c)) (throw e))))))]
+    (file/write-file log t)
+    @code))
+
 (defn- kernel-leg
   "toolchain/vs-build kernel_leg: kernel-encode.vs compiled once into <W>/ke.wasm, then per stale kernel port the census
    (K1, N jobs) → dsl-emit + wat2wasm → kernel-encode-parity → kernel-records -> [rc the leg's output]"
@@ -646,7 +661,7 @@
                               (= 0 (run-log! ["python3" "toolchain/kernel-encode-parity" (str d "/port.wasm") (str d "/encode.out")] {:cwd tree} pl)))]
                   (cond
                     (not ok) (do (say! (str "vs-build: parity " p ": " (try (last-line (file/read-file pl)) (catch Exception e "")))) [1 (mp/buf-str out)])
-                    (not= 0 (run-log! ["python3" "toolchain/kernel-records" port ns d (str d "/encode.out") minter "records"] {:cwd tree} rl))
+                    (not= 0 (kernel-records-log! tree port ns d minter rl))
                     (do (say! (str "vs-build: kernel-records " p " (" rl ")")) [1 (mp/buf-str out)])
                     :else
                     (let [cline (last-line ctext) di (mp/index-of cline "· defns" 0)]
