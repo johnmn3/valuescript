@@ -487,14 +487,62 @@
   [t]
   (filterv (fn [x] (> (count x) 0)) (map strip (text-lines t))))
 
+(defn- form-end
+  "inside a form: from p at depth d (>= 1), the position just past the closer that brings the depth to 0, n when the
+   text ends first. Typed throughout: if / cond on < and >= only, no let, and, or or = (each puts the loop on the
+   boxed path, ~0.4-1 us a byte; bench/perfc/records-speed/micro12.vs)"
+  [t n p d]
+  (let [n (+ n 0)]
+    (loop [i (+ p 0) depth (+ d 0)]
+      (if (>= i n)
+        n
+        (cond
+          (< (.charCodeAt t i) 34) (recur (+ i 1) depth)
+          (< (.charCodeAt t i) 35)                                   ;; " a string: past its closing quote
+          (recur (+ 1 (loop [q (+ i 1)]
+                        (if (>= q n) q
+                            (if (< (.charCodeAt t q) 34) (recur (+ q 1))
+                                (if (< (.charCodeAt t q) 35) q
+                                    (if (< (.charCodeAt t q) 92) (recur (+ q 1))
+                                        (if (< (.charCodeAt t q) 93) (recur (+ q 2)) (recur (+ q 1)))))))))
+                 depth)
+          (< (.charCodeAt t i) 40) (recur (+ i 1) depth)
+          (< (.charCodeAt t i) 41) (recur (+ i 1) (+ depth 1))        ;; (
+          (< (.charCodeAt t i) 42) (if (< depth 2) (+ i 1) (recur (+ i 1) (- depth 1)))   ;; )
+          (< (.charCodeAt t i) 59) (recur (+ i 1) depth)
+          (< (.charCodeAt t i) 60)                                   ;; ; a comment: to its newline
+          (recur (loop [q i] (if (>= q n) q (if (< (.charCodeAt t q) 10) (recur (+ q 1)) (if (< (.charCodeAt t q) 11) q (recur (+ q 1))))))
+                 depth)
+          (< (.charCodeAt t i) 91) (recur (+ i 1) depth)
+          (< (.charCodeAt t i) 92) (recur (+ i 1) (+ depth 1))        ;; [
+          (< (.charCodeAt t i) 93)                                   ;; \ a char: the byte after it, then its alphanumerics
+          (recur (loop [q (+ i 2)]
+                   (if (>= q n) q
+                       (if (cond (< (.charCodeAt t q) 48) false (< (.charCodeAt t q) 58) true (< (.charCodeAt t q) 65) false
+                                 (< (.charCodeAt t q) 91) true (< (.charCodeAt t q) 97) false (< (.charCodeAt t q) 123) true
+                                 (< (.charCodeAt t q) 170) false (< (.charCodeAt t q) 171) true (< (.charCodeAt t q) 178) false
+                                 (< (.charCodeAt t q) 180) true (< (.charCodeAt t q) 181) false (< (.charCodeAt t q) 182) true
+                                 (< (.charCodeAt t q) 185) false (< (.charCodeAt t q) 187) true (< (.charCodeAt t q) 188) false
+                                 (< (.charCodeAt t q) 191) true (< (.charCodeAt t q) 192) false (< (.charCodeAt t q) 215) true
+                                 (< (.charCodeAt t q) 216) false (< (.charCodeAt t q) 247) true (< (.charCodeAt t q) 248) false
+                                 :else true)
+                         (recur (+ q 1)) q)))
+                 depth)
+          (< (.charCodeAt t i) 93) (recur (+ i 1) depth)
+          (< (.charCodeAt t i) 94) (if (< depth 2) (+ i 1) (recur (+ i 1) (- depth 1)))   ;; ]
+          (< (.charCodeAt t i) 123) (recur (+ i 1) depth)
+          (< (.charCodeAt t i) 124) (recur (+ i 1) (+ depth 1))       ;; {
+          (< (.charCodeAt t i) 125) (recur (+ i 1) depth)
+          (< (.charCodeAt t i) 126) (if (< depth 2) (+ i 1) (recur (+ i 1) (- depth 1)))  ;; }
+          :else (recur (+ i 1) depth))))))
+
 (defn- split-forms
   "the top-level form spans of a source as [[start end] …] (records.py split_forms, byte for byte): a `;` skips to the
    newline; a string runs to its closing quote (a backslash takes the byte after it); a `\\` char takes the alphanumeric
    bytes after the byte it escapes; brackets count depth; at depth 0 a string, a char or a closing bracket ends a form,
-   whitespace or a comma ends an atom. One typed loop, a byte an iteration: inside a form only the nine special bytes
-   change the scan, so the others are stepped over in place. MEASURED before (2026-12-02): the scan jumped from special to
-   special through next-special, nine calls a special byte — most of check's 26.8 s rules phase over the corpus and eve
-   sources"
+   whitespace or a comma ends an atom. A form opened at depth 0 is crossed by form-end, typed; this loop walks only
+   the bytes between forms. MEASURED (bench/perfc/records-speed/micro13.vs, 2026-12-01, the 165 sources the tree's records
+   name, 15.8 MB): 24,690 ms a byte at a time, 701 ms with form-end; the spans identical"
   [t]
   (let [n (count t)]
     (loop [i 0 depth 0 start -1 out (transient [])]
@@ -513,7 +561,10 @@
             (let [s (if (< start 0) i start)
                   e (loop [q (+ i 2)] (if (and (< q n) (alnum? (.charCodeAt t q))) (recur (+ q 1)) q))]
               (if (= depth 0) (recur e depth -1 (conj! out [s (min e n)])) (recur e depth s out)))
-            (or (= c 0x28) (= c 0x5b) (= c 0x7b)) (recur (+ i 1) (+ depth 1) (if (< start 0) i start) out)
+            (or (= c 0x28) (= c 0x5b) (= c 0x7b))
+            (if (= depth 0)
+              (let [s (if (< start 0) i start) e (form-end t n (+ i 1) 1)] (recur e 0 -1 (conj! out [s e])))
+              (recur (+ i 1) (+ depth 1) (if (< start 0) i start) out))
             (or (= c 0x29) (= c 0x5d) (= c 0x7d))
             (let [d (- depth 1)]
               (if (and (= d 0) (>= start 0)) (recur (+ i 1) d -1 (conj! out [start (+ i 1)])) (recur (+ i 1) d start out)))
@@ -659,81 +710,110 @@
                 is (loop [j 0 q (wasm/leb-end s bs)] (if (< j nl) (recur (inc j) (inc (wasm/leb-end s q))) q))]
             (recur (inc k) be (f acc bs is be)))))))
 
-;; THE CHECK'S MODULE WALK. MEASURED (bench/perfc/records-speed/walk*.vs, 2026-12-02, wasmtime, 4,000 of the tree's
-;; modules, 2.33 M instructions): mem-offsets' walk 2.3 s — 1 us an instruction — its loop running boxed: a loop whose
-;; position starts from a bare parameter (each-body's `is`) is untyped, every comparison and step a call; the same
-;; byte loop entered through (+ is 0) ran 3.6x faster (2,342 -> 654 ms), a parameter used in arithmetic being tested
-;; once at the frame's entry and unboxed (jit_wasm.vs THE RUNG). So here every position enters through (+ x 0), the
-;; opcode table and the mark array are parameters (an `aget` of a parameter array is one load there), the LEBs are
-;; read in place, and the section and body headers are walked by these fns, not sections / each-body's vectors and
-;; closure calls (500 ms over the same modules).
+;; THE CHECK'S MODULE WALK. MEASURED (bench/perfc/records-speed/, 2026-12-01, wasmtime): the runtime keeps a loop unboxed —
+;; ~10-20 ns a byte — only while its body is byte reads, arithmetic, `<` / `>=` tests in if / cond, nested loops of the
+;; same, and an aget / aset of an int-array parameter; a let, an and, an or, an = or a call in the body puts every
+;; iteration on the boxed path (micro12: 360-1,080 ns a byte). So walk-body is written to that shape and stops only where
+;; the walk needs more (an opcode of op-class 9, an atomic, an offset past 512), which body-offsets, a plain loop, takes;
+;; the offsets below 512 are marked in `seen` (an int-array of 512) with the record's number g and read back by
+;; marked-offsets. mem-offsets' walk over the same modules was ~1 us an instruction.
+
+(defn- walk-body
+  "from p, the instructions of a body up to be: each memory access's offset below 512 marked in seen with g -> where it
+   stopped, be or past it when done, else the instruction body-offsets must take"
+  [s p be oc seen g]
+  (let [e (+ be 0) g (+ g 0)]
+    (loop [p (+ p 0)]
+      (if (>= p e)
+        p
+        (if (< (.charCodeAt s p) 0x28)
+          (cond (< (aget oc (.charCodeAt s p)) 1) (recur (+ p 1))
+                (< (aget oc (.charCodeAt s p)) 2) (recur (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
+                (< (aget oc (.charCodeAt s p)) 3)
+                (recur (loop [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
+                         (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
+                :else p)
+          (if (< (.charCodeAt s p) 0x3f)
+            ;; a load or store: its align LEB, then its offset LEB
+            (if (< (loop [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))) r 0 m 1]
+                     (if (< (.charCodeAt s q) 128) (+ r (* (.charCodeAt s q) m)) (recur (+ q 1) (+ r (* (- (.charCodeAt s q) 128) m)) (* m 128))))
+                   512)
+              (do (aset seen (loop [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))) r 0 m 1]
+                               (if (< (.charCodeAt s q) 128) (+ r (* (.charCodeAt s q) m)) (recur (+ q 1) (+ r (* (- (.charCodeAt s q) 128) m)) (* m 128))))
+                        g)
+                  (recur (loop [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
+                           (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))))
+              p)
+            (cond (< (aget oc (.charCodeAt s p)) 1) (recur (+ p 1))
+                  (< (aget oc (.charCodeAt s p)) 2) (recur (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
+                  (< (aget oc (.charCodeAt s p)) 3)
+                  (recur (loop [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
+                           (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
+                  :else p)))))))
 
 (defn- body-offsets
-  "the memory immediates of the instructions [is be) of the module bytes s: each distinct one below 512 conj!'d onto
-   the transient vector acc once a record (seen: an int-array of 512 stamped with the record's number g), a larger one
-   into the set in (aget bigbox 0) -> acc"
-  [s is be oc seen g acc bigbox]
-  (let [e (+ be 0) g (+ g 0)]
-    (loop [p (+ is 0) acc acc]
-      (if (>= p e)
-        acc
-        (let [op (.charCodeAt s p)]
-          (if (and (>= op 0x28) (<= op 0x3e))
-            (let [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))
-                  o (loop [q q r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (+ r (* c m)) (recur (+ q 1) (+ r (* (- c 128) m)) (* m 128)))))
-                  q (loop [q q] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
-              (recur q (if (< o 512)
-                         (if (= (aget seen o) g) acc (do (aset seen o g) (conj! acc o)))
-                         (let [b (aget bigbox 0)] (when-not (contains? b o) (aset bigbox 0 (conj b o))) acc))))
-            (let [c (aget oc op)]
-              (cond (= c 0) (recur (+ p 1) acc)
-                    (= c 1) (recur (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))) acc)
-                    (= c 2) (recur (let [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
-                                     (loop [q q] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
-                                   acc)
-                    (= op 0xfe)
-                    (let [q (step s p) sub (wasm/uleb s (+ p 1)) r (wasm/leb-end s (+ p 1))]
-                      (if (= sub 3)
-                        (recur q acc)
-                        (let [o (wasm/uleb s (wasm/leb-end s r))]
-                          (recur q (if (< o 512)
-                                     (if (= (aget seen o) g) acc (do (aset seen o g) (conj! acc o)))
-                                     (let [b (aget bigbox 0)] (when-not (contains? b o) (aset bigbox 0 (conj b o))) acc))))))
-                    :else (recur (step s p) acc)))))))))
+  "walk-body over the instructions [is be) of s, taking the instructions it stops at: an offset past 512 into the set in
+   (aget bigbox 0), an atomic's offset marked or kept the same way, any other through step -> nil"
+  [s is be oc seen g bigbox]
+  (loop [p is]
+    (let [q (walk-body s p be oc seen g)]
+      (when (< q be)
+        (let [op (.charCodeAt s q)]
+          (cond
+            (and (>= op 0x28) (<= op 0x3e))
+            (let [a (wasm/leb-end s (+ q 1)) o (wasm/uleb s a) b (aget bigbox 0)]
+              (when-not (contains? b o) (aset bigbox 0 (conj b o)))
+              (recur (wasm/leb-end s a)))
+            (= op 0xfe)
+            (let [nq (step s q) sub (wasm/uleb s (+ q 1)) r (wasm/leb-end s (+ q 1))]
+              (when-not (= sub 3)
+                (let [o (wasm/uleb s (wasm/leb-end s r))]
+                  (if (< o 512)
+                    (aset seen o g)
+                    (let [b (aget bigbox 0)] (when-not (contains? b o) (aset bigbox 0 (conj b o)))))))
+              (recur nq))
+            :else (recur (step s q))))))))
 
 (defn- code-offsets
-  "body-offsets over every body of the code section payload [a z) of s -> acc"
-  [s a z oc seen g acc bigbox]
+  "body-offsets over every body of the code section payload [a z) of s -> nil"
+  [s a z oc seen g bigbox]
   (let [a (+ a 0)
         cnt (loop [q a r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (+ r (* c m)) (recur (+ q 1) (+ r (* (- c 128) m)) (* m 128)))))
         p0 (loop [q a] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
-    (loop [k 0 p p0 acc acc]
-      (if (= k cnt)
-        acc
+    (loop [k 0 p p0]
+      (when (< k cnt)
         (let [sz (loop [q p r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (+ r (* c m)) (recur (+ q 1) (+ r (* (- c 128) m)) (* m 128)))))
               bs (loop [q p] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))
               be (+ bs sz)
               nl (loop [q bs r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (+ r (* c m)) (recur (+ q 1) (+ r (* (- c 128) m)) (* m 128)))))
               is (loop [j 0 q (loop [q bs] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
                    (if (< j nl) (recur (+ j 1) (+ 1 (loop [q q] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))) q))]
-          (recur (+ k 1) be (body-offsets s is be oc seen g acc bigbox)))))))
+          (body-offsets s is be oc seen g bigbox)
+          (recur (+ k 1) be))))))
 
 (defn- module-offsets
-  "the memory immediates of every body of the module bytes s (\"\" for a module file that is not there: none), as
-   body-offsets takes them -> acc"
-  [s oc seen g acc bigbox]
+  "the memory immediates of every body of the module bytes s (\"\" for a module file that is not there: none), marked
+   and kept as body-offsets does -> nil"
+  [s oc seen g bigbox]
   (let [n (count s)]
-    (if (= n 0)
-      acc
-      (do
-        (when-not (and (>= n 8) (= (subs s 0 4) "\u0000asm")) (die 1 "records: not a wasm module"))
-        (loop [p 8 acc acc]
-          (if (>= p n)
-            acc
-            (let [id (.charCodeAt s p)
-                  sz (loop [q (+ p 1) r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (+ r (* c m)) (recur (+ q 1) (+ r (* (- c 128) m)) (* m 128)))))
-                  q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
-              (recur (+ q sz) (if (= id 10) (code-offsets s q (+ q sz) oc seen g acc bigbox) acc)))))))))
+    (when (> n 0)
+      (when-not (and (>= n 8) (= (subs s 0 4) "\u0000asm")) (die 1 "records: not a wasm module"))
+      (loop [p 8]
+        (when (< p n)
+          (let [id (.charCodeAt s p)
+                sz (loop [q (+ p 1) r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (+ r (* c m)) (recur (+ q 1) (+ r (* (- c 128) m)) (* m 128)))))
+                q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
+            (when (= id 10) (code-offsets s q (+ q sz) oc seen g bigbox))
+            (recur (+ q sz))))))))
+
+(defn- next-marked "the first offset at or after k (below 512) that seen marks with g, else 512" [seen k g]
+  (let [g (+ g 0)] (loop [o (+ k 0)] (if (>= o 512) o (if (< (aget seen o) g) (recur (+ o 1)) o)))))
+
+(defn- marked-offsets
+  "the offsets below 512 seen marks with g (marks only grow: a later record's number is larger), in order"
+  [seen g]
+  (loop [k 0 out (transient [])]
+    (let [o (next-marked seen k g)] (if (>= o 512) (persistent! out) (recur (+ o 1) (conj! out o))))))
 
 (defn- mem-offsets
   "the set of `offset=` immediates of every load / store / atomic access (atomic.fence has none) in a module"
@@ -1034,10 +1114,10 @@
                       (push! 1 n)
                       (let [g (inc i)
                             bigbox (let [b (make-array 1)] (aset b 0 #{}) b)
-                            acc (reduce (fn [acc m] (module-offsets (or (read-bytes (join-path d (get m "file"))) "") op-class seen g acc bigbox))
-                                        (transient []) (:mods r))
+                            _ (reduce (fn [_ m] (module-offsets (or (read-bytes (join-path d (get m "file"))) "") op-class seen g bigbox))
+                                      nil (:mods r))
                             _ (sub! 3)
-                            now (layout-family (into (persistent! acc) (aget bigbox 0)))
+                            now (layout-family (into (marked-offsets seen g) (aget bigbox 0)))
                             _ (sub! 4)]
                         (when (not= now lay) (why (cat* "layout tag \"" lay "\" but its modules bake \"" now "\"")))
                         (doseq [f (fields now)] (if (starts? f "other=") (push! 2 [n f]) (bump! fams-t f)))
