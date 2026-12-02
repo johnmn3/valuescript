@@ -1,17 +1,3 @@
-# THE REPL SNAPSHOT'S OBJECTS (John 2026-12-02: they belong in the pack). A start by the kept entry builds the host's and
-# the engine's images in the foreground (VS_REPL_SNAP_SYNC=1, vs.c repl_snap_kick) and keeps the four intermediate
-# modules (host/engine .instr.wasm, .bak.wasm) in vs/repl-snap/, where the harvest below compiles and packs them: a
-# user's first REPL start then builds its images with no compile (before: clang.wasm, in the background, for minutes).
-echo "build-and-pack: the REPL snapshot's modules (instrument, run to the point, bake) for the harvest"
-set +e
-printf ':quit\n' | run_to 1800 -- env VS_REPL_SNAP_SYNC=1 "$tree/bin/vs"
-ec=$?
-set -e
-if ls "$packc"/vs/repl-snap/*/engine.bak.wasm >/dev/null 2>&1; then
-  ls -l "$packc"/vs/repl-snap/*/*.wasm
-else
-  gap "REPL snapshot modules not built (exit $ec); log: $(ls -d "$packc"/vs/repl-snap/*/ 2>/dev/null | head -1)log"
-fi
 #!/usr/bin/env bash
 # Build the native engine and the front / kernel / core+lib AOT objects for this host (or CROSS), then pack.
 # Usage: build-and-pack.sh <host> <tree-root> <dest-dir>
