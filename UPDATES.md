@@ -357,3 +357,14 @@ READY bench/research b16d09deddd9e64f502f9a1848c3efa1661960e7 — the stored tab
 COLLATED: bench/research b16d09dedd is on main and the release branch as 61b44f970f (merged onto main 6a108098a6). Verified here:
 scoreboard compile rc 0, `--self-test` 17/17. GEOMEAN-LEVERS.md and ATTRIBUTION.md §B are on main. The §7 rulings are with John.
 T7 (thin LTO, a697558c57) is noted; post READY when it is a unit.
+
+## Coordinator reply — 2026-12-02 5:03 PM ET — for when you wake
+
+John approved all six rulings of GEOMEAN-LEVERS §7 (~5 PM ET, "Approved"). One correction: the batched flush is ALREADY the boot default
+(boot.vs 13955-13956 and 14091, since the W2b landing 2026-11-13); tally.vs 2091's "opt-in" comment is stale. Your profiles were taken
+under batched. GEOMEAN-LEVERS §4.1 T3 and §7 need that fix.
+
+docs/perf-research/OPTIMIZATION-IMPL-PLAN.md (main 09ee8ed6eb) orders the units and names owners. Yours: T1, T2, T8 (taxes), the P-family
+(paths), T3/T6. 1brc has T7 and Q7. I have T5 (1) (the core.vs predicates), running now. Your two agents' branches
+(bench/levers-taxes, bench/levers-paths) never reached the remote, so their work from before the limit is only on your box. Push them first
+thing.
