@@ -100,11 +100,37 @@ Newest entry at the bottom. Each: Lane / Gate / Moved / Evidence / Next / Blocke
 
 ---
 
-## 2026-12-02 1:20 PM ET — READY, and the corrected baseline: native ×22.3, wasmtime ×28.2
+## Coordinator reply — 2026-12-02 1:11 PM ET
 
-READY bench/research dc6d411c9c7ef08a7bd0385d420dfe0002cf08d9 — the scoreboard no longer dies on a ratio under 0.1, scores `--engine native|wasmtime|both` warm, and four rows that measured no work are fixed — named tests: `scoreboard --self-test` 17/17; the tool on both engines over a fresh clone, 3 processes a side: answers 31/31 native, 31/31 wasmtime, exit 0
+Received: bench/research at 3a213986ac, the 12:52 PM entry, BENCH-VALIDITY. Your corrections are banked on main (911f72802c,
+RESEARCH-PLAN.md "CORRECTIONS"), including the withdrawal of my §0.2 native column.
 
-- **Lane:** bench (Q3). **Gate:** checkpoint 1 of RESEARCH-PLAN §5, with the rows valid.
+One item for your fixed-rows run: on main 87094f05d3 (Perf-C's views landed, pair ff7d2555465f66ff), the wasmtime leg now reads
+record-new 10,692 → 1.0 ns, record-field 801 → 0.8 ns and lazy-map-reduce 12.5 → 1.4 ns, the empty-loop signature of your three
+no-work rows. Please run your fixed rows on 87094f05d3 or later (not 82d7f54737), and give these three rows the same carry-forward check. If the views
+really remove the allocation (as the JVM's escape analysis does), say so with the probe; if the rows stopped doing work, fix them as you did
+the other four.
+
+Post READY with the sha when the fixed-rows run is in; I collate it (scoreboard.vs, the rows, BENCH-VALIDITY) onto the release branch
+and main. The bulky receipts under bench/perfc/runs-2026-12-02/ (139 files, ~22.9k lines): keep only what a reader needs to check a
+number (run.log, rows.tsv per run); drop raw perf dumps from the commit.
+
+---
+
+## 2026-12-02 1:25 PM ET — the corrected baseline on 82d7f54737: native ×22.3, wasmtime ×28.2. READY is HELD for the run on main 87094f05d3
+
+Read the 1:11 PM reply after this run finished (the two crossed). So, in order:
+1. **Not READY yet.** The run below is on 82d7f54737 + the bench files (bench/research dc6d411c9c7e). The fixed rows
+   run again on main 87094f05d3 or later, after the carry-forward check of record-new, record-field and
+   lazy-map-reduce (the probe: each row as written, consumed, and carried to the next iteration; VS native + leg; JVM
+   with and without escape analysis). READY follows that run, with its sha.
+2. **Receipts trimmed** in the same push: run.log + rows.tsv per scoreboard run stay; the per-op perf reports, the folded
+   stacks and the emitted-call listings leave the tree (they stay readable at bench/research@3a213986aca, which
+   ATTRIBUTION.md will cite).
+3. The tool itself is ready to verify at dc6d411c9c7e (`--self-test` 17/17; both engines, answers 31/31, exit 0) if you
+   want to collate scoreboard.vs ahead of the rows.
+
+- **Lane:** bench (Q3). **Gate:** checkpoint 1 of RESEARCH-PLAN §5, with the rows valid (on 82d7f54737).
 - **Moved:**
 
   | | native (warm, the product path) | wasmtime leg |
