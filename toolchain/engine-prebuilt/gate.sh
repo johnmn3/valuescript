@@ -189,6 +189,18 @@ except subprocess.TimeoutExpired:
 sys.stdout.write(out or ""); sys.stderr.write(err or ""); sys.exit(p.returncode)
 ' "$vs"
 
+# ── the REPL on a terminal (aot/test/repl-tty.c): (+ 1 2) -> 3, C-c, :exit on a pseudo-terminal. The three checks
+# above feed it a pipe, and passed while the REPL snapshot read no key on a terminal (2026-12-02, fixed 1ab3156faaf).
+if [ "$(uname -s)" = Darwin ] || [ "$(uname -s)" = Linux ]; then
+  if cc -O1 -o "$GATEDIR/repl-tty" "$aot/test/repl-tty.c" $([ "$(uname -s)" = Linux ] && echo -lutil) >"$GATEDIR/logs/repl-tty-cc.log" 2>&1; then
+    run_path repl-tty 0 120 "$GATEDIR/repl-tty" "$vs"
+  else
+    record FAIL repl-tty "the test did not compile; see $GATEDIR/logs/repl-tty-cc.log"
+  fi
+else
+  record SKIP repl-tty "no pseudo-terminal on this host"
+fi
+
 # ── src (scripts/src.vs in vs-src) ────────────────────────────────────────────
 run_path src 0 45 "$vs" src "$hello"
 
