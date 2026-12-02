@@ -14,6 +14,12 @@
    --pair runs VS on a probe pair (VALUESCRIPT_PATH) instead of the tree's shipped pair.
    The last lines, one per engine:
      scoreboard: GEOMEAN VS÷JVM ×<g> · engine <e> · <n> rows · <K> processes a side · answers <agree>/<n>
+   THE STORED TABLE (coordinator's ruling, 2026-12-02 2:12 PM ET): prim_rows also prints `SROW` lines — a record, a
+   two-key map and a two-element vector, each built and stored through an atom every iteration. They are a second
+   table printed beside the 31 rows, with their own line per engine just above the headline's:
+     scoreboard: STORED GEOMEAN VS÷JVM ×<g> · engine <e> · <n> rows · <K> processes a side · answers <agree>/<n>
+   They are never part of the headline geomean; an answer that differs there fails the run all the same. In --out's
+   TSV the last column, `table`, is `rows` or `stored`.
    A row whose VS median reads 0.0 ns has no ratio (the clock resolved no work); it is printed as such, counted on the
    geomean line as `unrated`, and kept out of the geomean.
    Exit 0 · 1 a process failed or an answer differs · 2 usage. NOT in this cut: the four plb2 programs against node."
@@ -39,11 +45,12 @@
   (let [d (parse-double s)] (if (nil? d) (double (parse-long s)) d)))
 
 (defn parse-rows
-  "prim_rows' lines `ROW <name> <answer> med <ns> min <ns>`, in order: [[name {:ans :med :min}] …]"
-  [out]
+  "prim_rows' lines `<tag> <name> <answer> med <ns> min <ns>`, in order: [[name {:ans :med :min}] …]. The tag is ROW
+   (the 31 rows of the headline) or SROW (the stored table)."
+  [out tag]
   (reduce (fn [v l]
             (let [t (str/split (str/trim l) #" +")]
-              (if (and (= (count t) 7) (= (nth t 0) "ROW") (= (nth t 3) "med") (= (nth t 5) "min"))
+              (if (and (= (count t) 7) (= (nth t 0) tag) (= (nth t 3) "med") (= (nth t 5) "min"))
                 (conj v [(nth t 1) {:ans (nth t 2) :med (num-of (nth t 4)) :min (num-of (nth t 6))}])
                 v)))
           [] (str/split-lines (str out))))
@@ -55,25 +62,33 @@
 (defn median [xs] (let [s (vec (sort xs))] (nth s (quot (count s) 2))))
 
 (defn side
-  "K fresh processes of one side: [names {name {:med :lo :hi :ans}}] — :med the median of the processes' medians"
+  "K fresh processes of one side: their outputs, in order (each checked: exit 0 and at least one ROW line)"
   [label k run!]
-  (loop [i 0 names nil acc {}]
+  (loop [i 0 outs []]
     (if (< i k)
       (let [r (run!)
-            rows (parse-rows (:out r))]
+            rows (parse-rows (:out r) "ROW")
+            stored (count (parse-rows (:out r) "SROW"))]
         (when (or (not= 0 (:exit r)) (empty? rows))
           (throw (ex-info (str label ": process " (inc i) " exited " (:exit r) " with " (count rows) " rows: "
                                (tail (str (:out r) "\n" (:err r))))
                           {:exit 1})))
-        (err "scoreboard: " label " " (inc i) "/" k " · " (count rows) " rows")
-        (recur (inc i)
-               (if names names (mapv first rows))
-               (reduce (fn [a [nm row]] (assoc a nm (conj (get a nm []) row))) acc rows)))
-      [names
-       (reduce (fn [m nm]
-                 (let [rs (get acc nm) ms (mapv :med rs)]
-                   (assoc m nm {:med (median ms) :lo (apply min ms) :hi (apply max ms) :ans (:ans (first rs))})))
-               {} names)])))
+        (err "scoreboard: " label " " (inc i) "/" k " · " (count rows) " rows"
+             (if (> stored 0) (str " + " stored " stored") ""))
+        (recur (inc i) (conj outs (:out r))))
+      outs)))
+
+(defn summarize
+  "one tag's rows over a side's outputs: [names {name {:med :lo :hi :ans}}] — :med the median of the processes' medians"
+  [outs tag]
+  (let [per (mapv (fn [o] (parse-rows o tag)) outs)
+        names (mapv first (first per))
+        acc (reduce (fn [a rows] (reduce (fn [a [nm row]] (assoc a nm (conj (get a nm []) row))) a rows)) {} per)]
+    [names
+     (reduce (fn [m nm]
+               (let [rs (get acc nm) ms (mapv :med rs)]
+                 (assoc m nm {:med (median ms) :lo (apply min ms) :hi (apply max ms) :ans (:ans (first rs))})))
+             {} names)]))
 
 ;; fixed-point decimals, half up, WITHOUT `format`. MEASURED (Perf-C 2026-12-01 on fa6ad04c; bench seat 2026-12-02 on
 ;; main 82d7f54737): VS's (format "%.1f" x) throws ClassCastException "not a character" for a value under 0.1 of more
@@ -197,26 +212,63 @@
           primed (reduce (fn [acc e]
                            (let [r (sh [(str root "/bin/vs") "run" prog "1000"]
                                        {:cwd root :env (if (= e "native") (assoc (engine-env e pair cache) "VS_RUN_ENGINE" "native") (engine-env e pair cache))})]
-                             (when (or (not= 0 (:exit r)) (empty? (parse-rows (:out r))))
+                             (when (or (not= 0 (:exit r)) (empty? (parse-rows (:out r) "ROW")))
                                (throw (ex-info (str "VS " e " prime: exited " (:exit r) ": " (tail (str (:out r) "\n" (:err r)))) {:exit 1})))
                              (err "scoreboard: VS " e " primed")
                              (conj acc e)))
                          [] engines)
           runs (reduce (fn [acc e]
                          (let [l0 (load-of)
-                               [nm vs] (side (str "VS " e) k (fn [] (sh vs-argv {:cwd root :env (engine-env e pair cache)})))]
-                           (assoc acc e {:names nm :vs vs :load (str l0 " → " (load-of)) :id (engine-id e root)})))
+                               outs (side (str "VS " e) k (fn [] (sh vs-argv {:cwd root :env (engine-env e pair cache)})))]
+                           (assoc acc e {:outs outs :load (str l0 " → " (load-of)) :id (engine-id e root)})))
                        {} engines)
           jl0 (load-of)
-          [jnames jvm] (side "JVM" k (fn [] (sh (jvm-argv njvm) {:cwd jdir})))
-          [_ jans] (side "JVM answers" 1 (fn [] (sh (jvm-argv nvs) {:cwd jdir})))
+          jouts (side "JVM" k (fn [] (sh (jvm-argv njvm) {:cwd jdir})))
+          jaouts (side "JVM answers" 1 (fn [] (sh (jvm-argv nvs) {:cwd jdir})))
           jload (str jl0 " → " (load-of))
           load1 (load-of)
-          names (or (:names (get runs (first engines))) jnames)
-          rated (reduce (fn [m e] (assoc m e (rate names (:vs (get runs e)) jvm jans))) {} engines)
           lead (first engines)
-          sorted (sort-by (fn [nm] (- (or (:ratio (get (get rated lead) nm)) 0.0))) names)
-          stat (fn [v] (if v (str (f1 (:med v)) " [" (f1 (:lo v)) "–" (f1 (:hi v)) "]") "-"))]
+          ;; one table per tag, all from the same processes: ROW = the 31 rows of the headline; SROW = the stored table
+          ;; (a value built and stored through an atom every iteration), printed beside it with its own geomean
+          table (fn [tag]
+                  (let [[jn jvm] (summarize jouts tag)
+                        [_ jans] (summarize jaouts tag)
+                        per (reduce (fn [m e] (assoc m e (summarize (:outs (get runs e)) tag))) {} engines)
+                        names (let [n (first (get per lead))] (if (seq n) n jn))
+                        rated (reduce (fn [m e] (assoc m e (rate names (second (get per e)) jvm jans))) {} engines)]
+                    {:names names :jvm jvm :jans jans :rated rated
+                     :sorted (sort-by (fn [nm] (- (or (:ratio (get (get rated lead) nm)) 0.0))) names)}))
+          main (table "ROW")
+          stored (table "SROW")
+          stat (fn [v] (if v (str (f1 (:med v)) " [" (f1 (:lo v)) "–" (f1 (:hi v)) "]") "-"))
+          print-table (fn [t]
+                        (println (apply str (pad "row" 18)
+                                        (concat (mapcat (fn [e] [(pad (str "VS " e " ns [lo–hi]") 34) (pad "÷JVM" 10)]) engines)
+                                                [(pad "JVM ns [lo–hi]" 28) "answers"])))
+                        (doseq [nm (:sorted t)]
+                          (let [j (get (:jvm t) nm)
+                                per (map (fn [e] (get (get (:rated t) e) nm)) engines)]
+                            (println (apply str (pad nm 18)
+                                            (concat (mapcat (fn [r] [(pad (stat (:vs r)) 34)
+                                                                     (pad (if (:ratio r) (str "×" (f1 (:ratio r))) (if (:unrated r) "0 ns" "-")) 10)])
+                                                            per)
+                                                    [(pad (stat j) 28)
+                                                     (str/join " "
+                                                               (map (fn [e r] (if (:agree r) (str e ":agree")
+                                                                                  (str e ":DIFFER vs " (:ans r) " jvm " (:ans (get (:jans t) nm)))))
+                                                                    engines per))]))))))
+          geo-lines (fn [t what]
+                      (mapv (fn [e]
+                              (let [rs (vals (get (:rated t) e))
+                                    ratios (keep :ratio rs)
+                                    unrated (count (filter :unrated rs))
+                                    agree (count (filter :agree rs))]
+                                {:agree? (= agree (count (:names t)))
+                                 :line (str "scoreboard: " what " VS÷JVM ×" (f1 (geomean ratios)) " · engine " e " · "
+                                            (count ratios) " rows"
+                                            (if (> unrated 0) (str " (" unrated " unrated: VS read 0 ns)") "")
+                                            " · " k " processes a side · answers " agree "/" (count (:names t)))}))
+                            engines))]
       (println "scoreboard: prim_rows ·" at)
       (println "  machine:" (machine) "· load" load0 "→" load1)
       (println "  tree:" commit "· builder" bsha (if pair "(probe pair)" "(the tree's shipped pair)") "·" jv)
@@ -228,40 +280,23 @@
                      (str "· primed by one untimed run at n 1000" (if (= e "native") " under VS_RUN_ENGINE=native" ""))
                      ""))))
       (println "  JVM: " (str "(cd " jdir ", deps.edn {})") (str/join " " (jvm-argv njvm)) "×" k "· load" jload)
-      (println (apply str (pad "row" 18)
-                      (concat (mapcat (fn [e] [(pad (str "VS " e " ns [lo–hi]") 34) (pad "÷JVM" 10)]) engines)
-                              [(pad "JVM ns [lo–hi]" 28) "answers"])))
-      (doseq [nm sorted]
-        (let [j (get jvm nm)
-              per (map (fn [e] (get (get rated e) nm)) engines)]
-          (println (apply str (pad nm 18)
-                          (concat (mapcat (fn [r] [(pad (stat (:vs r)) 34)
-                                                   (pad (if (:ratio r) (str "×" (f1 (:ratio r))) (if (:unrated r) "0 ns" "-")) 10)])
-                                          per)
-                                  [(pad (stat j) 28)
-                                   (str/join " "
-                                             (map (fn [e r] (if (:agree r) (str e ":agree")
-                                                                (str e ":DIFFER vs " (:ans r) " jvm " (:ans (get jans nm)))))
-                                                  engines per))])))))
+      (print-table main)
+      (when (seq (:names stored))
+        (println "stored values — a value built and stored through an atom every iteration; beside the rows above, not in the headline")
+        (print-table stored))
       (when out
-        (spit out (apply str "row\tengine\tvs_med\tvs_lo\tvs_hi\tjvm_med\tjvm_lo\tjvm_hi\tratio\tanswers\n"
-                         (for [e engines nm names]
-                           (let [r (get (get rated e) nm) v (:vs r) j (get jvm nm)]
+        (spit out (apply str "row\tengine\tvs_med\tvs_lo\tvs_hi\tjvm_med\tjvm_lo\tjvm_hi\tratio\tanswers\ttable\n"
+                         (for [tw [[main "rows"] [stored "stored"]] e engines nm (:names (first tw))]
+                           (let [t (first tw) what (second tw)
+                                 r (get (get (:rated t) e) nm) v (:vs r) j (get (:jvm t) nm)]
                              (str nm "\t" e "\t" (:med v) "\t" (:lo v) "\t" (:hi v) "\t" (:med j) "\t" (:lo j) "\t" (:hi j)
-                                  "\t" (:ratio r) "\t" (if (:agree r) "agree" "differ") "\n"))))))
-      (let [lines (mapv (fn [e]
-                          (let [rs (vals (get rated e))
-                                ratios (keep :ratio rs)
-                                unrated (count (filter :unrated rs))
-                                agree (count (filter :agree rs))]
-                            {:agree? (= agree (count names))
-                             :line (str "scoreboard: GEOMEAN VS÷JVM ×" (f1 (geomean ratios)) " · engine " e " · "
-                                        (count ratios) " rows"
-                                        (if (> unrated 0) (str " (" unrated " unrated: VS read 0 ns)") "")
-                                        " · " k " processes a side · answers " agree "/" (count names))}))
-                        engines)]
+                                  "\t" (:ratio r) "\t" (if (:agree r) "agree" "differ") "\t" what "\n"))))))
+      ;; the stored table's geomeans first, the headline's last: the last lines stay the 31 rows'
+      (let [slines (if (seq (:names stored)) (geo-lines stored "STORED GEOMEAN") [])
+            lines (geo-lines main "GEOMEAN")]
+        (doseq [l slines] (println (:line l)))
         (doseq [l lines] (println (:line l)))
-        (if (every? :agree? lines) 0 1)))))
+        (if (and (every? :agree? lines) (every? :agree? slines)) 0 1)))))
 
 (let [code (try (if (= (first *command-line-args*) "--self-test") (self-test) (measure (vec *command-line-args*)))
                 (catch Exception e

@@ -297,3 +297,85 @@ The full per-row table is GEOMEAN-LEVERS.md §2. Against §4's run on 82d7f54737
 - 8 rows are at or under the JVM on native; 18 are over it by ×18 or more.
 - Read without the fixes, this tree prints about ×7 on the leg (the coordinator's 12:43 PM run, RESEARCH-PLAN.md
   CORRECTIONS): five rows doing no work.
+
+## 7. The stored table — three rows beside the 31
+
+By the coordinator's ruling (12-02, 2:12 PM ET). None of the 31 rows stores a value it builds, and a value that
+stays in its frame is what a compiler removes (§3.1, §5). Three rows now measure a value that must exist because it
+is stored:
+
+| row | each iteration | answer |
+|---|---|---|
+| `stored-record` | `(reset! a (R. i 2))` | `(:a @a)` |
+| `stored-map2` | `(reset! a {:a i :b i})` | `(:a @a)` |
+| `stored-vec2` | `(reset! a [i i])` | `(nth @a 0)` |
+
+- The atom is made in `-main` and passed in, so a compiler that removes a frame-local atom cannot empty these rows.
+- `prim_rows.clj` prints them as `SROW` lines after the 31 `ROW` lines; the 31 are unchanged.
+- The tool prints them as a second table from the same processes, with its own lines
+  `scoreboard: STORED GEOMEAN VS÷JVM ×<g> · engine <e> · 3 rows · <K> processes a side · answers <a>/3`, printed
+  BEFORE the headline lines, so the last lines of a run are still the 31 rows'. The headline and the target are the
+  31 rows' and nothing else. `--out` gains a last column, `table` (`rows` | `stored`). An answer that differs in
+  either table exits 1.
+
+**The run.** Tree `bench/research` e5ec8b40eb4f (main 4df146c14a + the stored rows); fresh depth-1 clone, fresh
+`XDG_CACHE_HOME`; the tool compiled from that tree (`--self-test` 17/17); one untimed prime per engine, 3 processes a
+side; 2:52–3:21 PM ET; load 2.62 at the start (the tool's compile had just ended) → 1.35; shipped pair
+ff7d2555465f66ff, native pin.unpacked 34d051a1eba4. Receipts: `bench/perfc/runs-2026-12-02/stored-table/`.
+
+| row | native ns [lo–hi] | ÷JVM | wasmtime ns [lo–hi] | ÷JVM | JVM ns [lo–hi] |
+|---|---|---|---|---|---|
+| stored-record | 14,347 [14,142–15,765] | ×602 | 16,240 [15,425–16,650] | ×682 | 23.8 [22.2–24.8] |
+| stored-map2 | 10,376 [10,094–10,816] | ×380 | 12,175 [11,777–13,184] | ×446 | 27.3 [25.7–28.8] |
+| stored-vec2 | 7,397 [7,312–7,620] | ×280 | 8,083 [7,978–8,553] | ×306 | 26.4 [26.0–28.9] |
+
+**STORED GEOMEAN VS÷JVM: native ×400 · wasmtime ×453 · 3 rows · answers 3/3 on both.** The three agree with the
+probe of §5 (13,908 / 10,297 / 7,293 ns native, one process) within 3 %.
+
+**The same run's 31 rows read native ×17.9 · wasmtime ×22.2** against §6's ×17.2 · ×22.0 on the same product code.
+The headline of record stays §6's. What moved between the two runs, as the geomean over the 31 rows of this run ÷
+§6's run:
+
+| column | this run ÷ §6 | rows that moved most |
+|---|---|---|
+| JVM | 0.980 | hof-call 6.2 → 10.8 ns, long-add 0.65 → 0.47, record-new 12.7 → 9.1, alloc-map2 17.3 → 13.5, closure-call 19.1 → 15.1, protocol-mono 4.8 → 5.9, kw-lookup 10.9 → 13.1 |
+| VS native | 1.022 | protocol-bi 1,488 → 1,915 (its three processes read 1,535 / 1,915 / 1,955: two modes, on the leg too), char-scan 1,168 → 1,355, vec-seq-walk 4,027 → 4,472, alloc-vec2 2,222 → 2,447, kw-eq 21.6 → 19.3 |
+| VS wasmtime | 0.991 | long-add 1.33 → 0.93, hof-call 1.39 → 1.23, protocol-bi 1,540 → 1,746 |
+
+- **So a geomean is good to about ±4 % between runs at 3 processes a side.** The JVM column alone moves 2 %: its
+  cheap rows read differently from process to process (§3.4), and the median of 3 moves with them. A claimed move
+  of the headline smaller than 5 % needs more processes a side (`--runs`), and a lever is judged on its own rows,
+  before and after on the same route, not on the headline.
+- **This run was also disturbed by the bench seat itself, twice**, and is recorded as it ran: 12 GB of finished
+  clones deleted and two caches hard-link-copied while the native side's processes ran (about 3:05–3:12 PM ET), and a
+  60-second native-front build in another worktree during the first wasmtime process (3:12–3:13 PM ET). The spread
+  columns show it (native record-new hi 14,997 against a median 11,897; atom-swap hi 6,570 against 5,110). The box
+  now has one lock every compute job takes (exclusive for a timing run), so a timing run has the box to itself.
+
+## 8. `(rem i 1000)` — what seven rows' index costs
+
+Seven rows index with `(rem i 1000)` (map-get-int, map-assoc, vec-nth, vec-assoc, char-scan, aget-long, aset-long).
+Probe `bench/perfc/rem_gates.clj`, main (bench/research 92e363248739 tree, shipped pair ff7d2555465f66ff), warm, one
+process an engine, VS at n = 1e5, JVM at n = 1e6, 3:21–3:22 PM ET, load 1.4–1.8. Receipts:
+`bench/perfc/runs-2026-12-02/rem-gates/`. ns an iteration:
+
+| gate | loop body | native | wasmtime | JVM |
+|---|---|---|---|---|
+| long-add | `(+ acc i)` | 0.373 | 1.61 (min 0.94) | 0.616 |
+| and-const | `(+ acc (bit-and i 1023))` | 0.432 | 1.06 | 0.734 |
+| rem-const | `(+ acc (rem i 1000))` | 9.03 | 10.30 | 0.872 |
+| quot-const | `(+ acc (quot i 1000))` | 7.92 | 10.35 | 0.626 |
+| aget-rem | `(+ acc (aget a (rem i 1000)))` | 9.00 | 12.29 | 2.27 |
+| aget-and | `(+ acc (aget a (bit-and i 1023)))` | 8.76 | 11.11 | 2.45 |
+| aset-rem | `(aset a (rem i 1000) i)` | 8.50 | 12.56 | 0.992 |
+| aset-and | `(aset a (bit-and i 1023) i)` | 8.59 | 10.77 | 0.324 |
+
+- **The `rem` is not a hardware divide on native.** The emitted C has the divisor as a visible constant and the
+  compiled loop multiplies and shifts (the function's disassembly holds `mul` / `imul $0x3e8` and no `idiv`).
+- **What `rem` costs is a scope.** The emitted loop of rem-const calls `leg:r.so` at its head and `leg:r.sc` at its
+  back-edge; and-const and long-add do not. A typed loop pays about 8.6 ns an iteration on native (9.2 on the leg)
+  for dividing by a constant, against the JVM's 0.25. `quot` the same.
+- **The rows are fair as written** — both sides do the same `rem` — and for five of the seven it is under 1.5 % of
+  the row. On aget-long and aset-long it is one of three separate causes of the iteration's scope (the `aget`, the
+  `aset`, the `rem`): with a mask in place of the `rem` the two loops still cost 8.8 and 8.6 ns. The rows are not
+  changed; the lever is the emitter's (GEOMEAN-LEVERS.md §4.1 T2).
