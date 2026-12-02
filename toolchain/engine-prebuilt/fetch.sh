@@ -3,6 +3,7 @@
 # Usage: fetch.sh <tree-root>
 # Exit 0: out/vs is present (already, or unpacked here). Exit 1: no pin or fetch failed (caller falls back).
 set -eu
+set -o pipefail
 tree="${1:?usage: fetch.sh <tree-root>}"
 pin="$tree/toolchain/engine-prebuilt/pin.h"
 aot="$tree/spike/chicory-selfhost/aot"
@@ -46,13 +47,13 @@ esac
 # /bin/bash of macOS, refuses to parse that construct — engine-prebuilt run 46760326361, job darwin-aarch64,
 # "fetch.sh: line 115: unexpected EOF". Keep this file free of both.)
 cr=$(printf '\r')
-want=0; n=0
+want=-1; n=0   # -1: no block names this host; 0: a pin.h with no #if at all (the fresh-clone gate writes one)
 while read -r x y z _; do
   x=${x%"$cr"}; z=${z%"$cr"}
   case "$x" in "#if"|"#ifdef"|"#ifndef"|"#elif"|"#else") n=$((n + 1)) ;; esac
   if [ "$x" = "#define" ] && [ "$y" = ENGINE_PREBUILT_HOST ] && [ "$z" = "\"$host\"" ]; then want=$n; fi
 done < "$pin"
-if [ "$want" = 0 ]; then echo "vs: toolchain/engine-prebuilt/pin.h has no block for $host" >&2; exit 1; fi
+if [ "$want" = -1 ]; then echo "vs: toolchain/engine-prebuilt/pin.h has no block for $host" >&2; exit 1; fi
 n=0; cur=0
 while read -r x y z _; do
   x=${x%"$cr"}; y=${y%"$cr"}; z=${z%"$cr"}
@@ -73,7 +74,11 @@ done < "$pin"
 : "${ENGINE_PREBUILT_ZST_SHA256:=}"
 : "${ENGINE_PREBUILT_GZ_SHA256:=}"
 : "${ENGINE_PREBUILT_SHA256:=}"
+: "${ENGINE_PREBUILT_ZST_PARTS:=1}"
+: "${ENGINE_PREBUILT_GZ_PARTS:=1}"
 : "${ENGINE_PREBUILT_PIN_REPO:=johnmn3/valuescript}"
+case "$ENGINE_PREBUILT_ZST_PARTS" in ''|*[!0-9]*) ENGINE_PREBUILT_ZST_PARTS=1 ;; esac
+case "$ENGINE_PREBUILT_GZ_PARTS" in ''|*[!0-9]*) ENGINE_PREBUILT_GZ_PARTS=1 ;; esac
 # VS_ENGINE_PREBUILT_DIR: a local directory of the tarball (the fresh-clone gate, before the pin is published).
 if [ -z "${ENGINE_PREBUILT_SHA256:-}" ]; then exit 1; fi
 if [ -z "${ENGINE_PREBUILT_PIN_COMMIT:-}" ] && [ -z "${VS_ENGINE_PREBUILT_DIR:-}" ]; then exit 1; fi
@@ -81,14 +86,13 @@ base="${ENGINE_PREBUILT_PIN_BASE:-https://raw.githubusercontent.com/$ENGINE_PREB
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/vs/engine-prebuilt/${ENGINE_PREBUILT_PIN_COMMIT:-local}"
 mkdir -p "$cache"
 sha() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -d' ' -f1; }
-get() { # get <name> <sha> <dest>
-  local name=$1 want=$2 dest=$3
-  if [ -f "$dest" ] && [ "$(sha "$dest")" = "$want" ]; then return 0; fi
-  local tmp="$dest.part.$$"
+fetch_raw() { # fetch_raw <name> <dest>: one file of the pin commit, as it is (get checks it)
+  local name=$1 tmp=$2
   if [ -n "${VS_ENGINE_PREBUILT_DIR:-}" ] && [ -f "$VS_ENGINE_PREBUILT_DIR/$name" ]; then
-    cp -a "$VS_ENGINE_PREBUILT_DIR/$name" "$tmp"
+    cp "$VS_ENGINE_PREBUILT_DIR/$name" "$tmp"
+    return 0
   fi
-  { [ -f "$tmp" ] || { [ -n "${VS_ENGINE_PREBUILT_URL:-}" ] && curl -fsSL --retry 3 -o "$tmp" "$VS_ENGINE_PREBUILT_URL/$name"; }; } ||
+  { [ -n "${VS_ENGINE_PREBUILT_URL:-}" ] && curl -fsSL --retry 3 -o "$tmp" "$VS_ENGINE_PREBUILT_URL/$name"; } ||
   { [ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ] && curl -fsSL --retry 3 \
       -H "Authorization: Bearer ${GH_TOKEN:-$GITHUB_TOKEN}" -H "Accept: application/vnd.github.raw" \
       -o "$tmp" "https://api.github.com/repos/$ENGINE_PREBUILT_PIN_REPO/contents/$name?ref=$ENGINE_PREBUILT_PIN_COMMIT"; } ||
@@ -98,29 +102,95 @@ get() { # get <name> <sha> <dest>
     echo "vs: could not download $name from $ENGINE_PREBUILT_PIN_REPO@${ENGINE_PREBUILT_PIN_COMMIT:0:10}. The repository is private:" >&2
     echo "vs:   set GH_TOKEN (or GITHUB_TOKEN) to a token that can read it, or sign in with: gh auth login" >&2
     return 1; }
-  [ "$(sha "$tmp")" = "$want" ] || { echo "vs: $name: sha256 $(sha "$tmp"), pinned $want" >&2; rm -f "$tmp"; return 1; }
+}
+# get <name> <sha> <dest> [parts]: the pinned file, checked. A file over GitHub's 100 MiB limit is published as
+# <stem>-p<i>of<n>.tar.<ext> (pack.sh); the parts are joined in order and the whole is what the digest names.
+get() {
+  local name=$1 want=$2 dest=$3 parts=${4:-1} tmp i ext stem
+  if [ -f "$dest" ] && [ "$(sha "$dest")" = "$want" ]; then return 0; fi
+  tmp="$dest.part.$$"
+  if [ "$parts" -le 1 ]; then
+    fetch_raw "$name" "$tmp" || return 1
+  else
+    case "$name" in *.tar.zst) ext=zst ;; *.tar.gz) ext=gz ;; *) return 1 ;; esac
+    stem=${name%.tar.$ext}
+    : > "$tmp"
+    i=1
+    while [ "$i" -le "$parts" ]; do
+      fetch_raw "$stem-p${i}of${parts}.tar.$ext" "$tmp.p" || { rm -f "$tmp" "$tmp.p"; return 1; }
+      cat "$tmp.p" >> "$tmp"
+      rm -f "$tmp.p"
+      i=$((i + 1))
+    done
+  fi
+  if [ "$(sha "$tmp")" != "$want" ]; then
+    echo "vs: $name: sha256 $(sha "$tmp"), pinned $want" >&2
+    rm -f "$tmp"
+    return 1
+  fi
   mv -f "$tmp" "$dest"
 }
-tarf="$cache/engine-$host.tar"
-if [ ! -f "$tarf" ] || [ "$(sha "$tarf")" != "$ENGINE_PREBUILT_SHA256" ]; then
-  echo "vs: fetching the $host prebuilt engine (sha256 ${ENGINE_PREBUILT_SHA256:0:12}…)" >&2
-  if command -v zstd >/dev/null && [ -n "${ENGINE_PREBUILT_ZST:-}" ] && [ -n "$ENGINE_PREBUILT_ZST_SHA256" ]; then
-    get "$ENGINE_PREBUILT_ZST" "$ENGINE_PREBUILT_ZST_SHA256" "$cache/$ENGINE_PREBUILT_ZST" || exit 1
-    zstd -dqf "$cache/$ENGINE_PREBUILT_ZST" -o "$tarf.part" && mv -f "$tarf.part" "$tarf"
-  elif [ -n "${ENGINE_PREBUILT_GZ:-}" ] && [ -n "$ENGINE_PREBUILT_GZ_SHA256" ]; then
-    get "$ENGINE_PREBUILT_GZ" "$ENGINE_PREBUILT_GZ_SHA256" "$cache/$ENGINE_PREBUILT_GZ" || exit 1
-    gzip -dc "$cache/$ENGINE_PREBUILT_GZ" > "$tarf.part" && mv -f "$tarf.part" "$tarf"
-  else
-    exit 1
-  fi
-  [ "$(sha "$tarf")" = "$ENGINE_PREBUILT_SHA256" ] || { echo "vs: engine-$host.tar: sha256 $(sha "$tarf"), pinned $ENGINE_PREBUILT_SHA256" >&2; rm -f "$tarf"; exit 1; }
-fi
+# ONE FETCH AT A TIME in this clone (two first commands at once): the holder's pid is in the lock; a holder that is
+# gone is taken over. The second waits, then finds out/vs and has nothing to do.
+lock="$aot/.engine-fetch.lock"
 mkdir -p "$aot"
-# tarball roots are out/ and prebuilt/ (and RECEIPT / MANIFEST)
-tar -C "$aot" -xf "$tarf" out prebuilt
-# +x in case a checkout dropped the bit
-chmod +x "$out/vs" "$out/vs-aot" "$out/vs-load" 2>/dev/null || true
-chmod +x "$out/vs.exe" "$out/vs-aot.exe" "$out/vs-load.exe" 2>/dev/null || true
+waited=0
+while ! mkdir "$lock" 2>/dev/null; do
+  q=""
+  if [ -f "$lock/pid" ]; then read -r q < "$lock/pid" || q=""; fi
+  if [ -n "$q" ] && kill -0 "$q" 2>/dev/null; then
+    if [ "$waited" = 0 ]; then echo "vs: waiting for this clone's engine fetch (pid $q)" >&2; fi
+    waited=$((waited + 1))
+    sleep 1
+  else
+    rm -rf "$lock"
+  fi
+done
+echo $$ > "$lock/pid"
+unp="$aot/.engine-unpack.$$"
+trap 'rm -rf "$unp" "$lock"' EXIT
+if [ -x "$out/vs" ] || [ -x "$out/vs.exe" ]; then seed_tools; exit 0; fi
+# The compressed file is what the pin names (its sha256, checked by get); it is decompressed straight into tar, so
+# no raw tar is written or kept (the full pack is 437 MB raw). ENGINE_PREBUILT_SHA256, the raw tar's digest, is the
+# pack's record; the pack's own gate checks it.
+if command -v zstd >/dev/null && [ -n "${ENGINE_PREBUILT_ZST:-}" ] && [ -n "$ENGINE_PREBUILT_ZST_SHA256" ]; then
+  kind=zst; arc="$cache/$ENGINE_PREBUILT_ZST"; want="$ENGINE_PREBUILT_ZST_SHA256"; name="$ENGINE_PREBUILT_ZST"; parts="$ENGINE_PREBUILT_ZST_PARTS"
+elif [ -n "${ENGINE_PREBUILT_GZ:-}" ] && [ -n "$ENGINE_PREBUILT_GZ_SHA256" ]; then
+  kind=gz; arc="$cache/$ENGINE_PREBUILT_GZ"; want="$ENGINE_PREBUILT_GZ_SHA256"; name="$ENGINE_PREBUILT_GZ"; parts="$ENGINE_PREBUILT_GZ_PARTS"
+else
+  exit 1
+fi
+if [ ! -f "$arc" ] || [ "$(sha "$arc")" != "$want" ]; then
+  echo "vs: fetching the $host prebuilt engine (sha256 ${want:0:12}…)" >&2
+  get "$name" "$want" "$arc" "$parts" || exit 1
+fi
+# UNPACKED BESIDE, THEN MOVED IN, out/vs LAST. out/vs is what says "this clone has its engine": an unpack cut short
+# (Ctrl-C, a full disk) must not leave it beside half a module.so, which vs-aot now runs where it lies.
+rm -rf "$unp"
+mkdir -p "$unp"
+if [ "$kind" = zst ]; then zstd -dcq "$arc" | tar -C "$unp" -xf - out prebuilt
+else gzip -dc "$arc" | tar -C "$unp" -xf - out prebuilt; fi
+if [ ! -f "$unp/out/vs" ] && [ ! -f "$unp/out/vs.exe" ]; then echo "vs: the $host engine tarball holds no out/vs" >&2; exit 1; fi
+mkdir -p "$aot/prebuilt" "$out"
+for d in "$unp/prebuilt"/*; do
+  if [ -e "$d" ]; then
+    b=${d##*/}
+    rm -rf "${aot:?}/prebuilt/${b:?}"
+    mv "$d" "$aot/prebuilt/$b"
+  fi
+done
+for f in "$unp/out"/*; do
+  if [ -e "$f" ]; then
+    b=${f##*/}
+    case "$b" in vs|vs.exe) ;; *) mv -f "$f" "$out/$b" ;; esac
+  fi
+done
+for b in vs-aot vs-load vs-aot.exe vs-load.exe; do
+  if [ -e "$out/$b" ]; then chmod +x "$out/$b"; fi
+done
+for b in vs.exe vs; do
+  if [ -e "$unp/out/$b" ]; then chmod +x "$unp/out/$b"; mv -f "$unp/out/$b" "$out/$b"; fi
+done
 [ -x "$out/vs" ] || [ -x "$out/vs.exe" ] || exit 1
 seed_tools
 echo "vs: using the pinned $host prebuilt engine" >&2

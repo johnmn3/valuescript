@@ -59,7 +59,8 @@ install_obj() { # install_obj <wasm> <label>
   keydir=$(dirname "$hostdir")
   key=$(basename "$keydir")
   mkdir -p "$aot/prebuilt/$key/$host"
-  cp -a "$so" "$aot/prebuilt/$key/$host/module.so"
+  # vs-aot answers with the prebuilt itself once it is installed (the object in place); nothing to copy then
+  [ "$so" -ef "$aot/prebuilt/$key/$host/module.so" ] || cp -a "$so" "$aot/prebuilt/$key/$host/module.so"
   echo "  $label key $key -> prebuilt/$key/$host/module.so ($(wc -c < "$so" | tr -d ' ') B)"
 }
 
@@ -199,6 +200,38 @@ if compile_tool "$tree/toolchain/attach-sourcemap.vs" "$aot/prebuilt/tools/attac
 fi
 compile_tool "$tree/toolchain/eval-any.vs" "$aot/prebuilt/eval-any/eval-any.wasm" eval-any || true
 compile_tool "$tree/toolchain/eval-snap.vs" "$aot/prebuilt/eval-any/eval-snap.wasm" eval-snap || true
+# THE -e SNAPSHOT'S TWO MODULES (vs.c snap_kick). After its first -e a clone builds its own snapshot: eval-snap
+# instruments eval-any (instr.wasm), that runs to the snap point and dumps its memory, and bake-image writes the
+# module vs-load maps the dump under (snap.wasm). Both are new modules to vs-aot, so on a user's machine each was a
+# whole compile by clang.wasm, or — with no wasmtime — the snapshot failed and every -e stayed on eval-any (MEASURED
+# 2026-12-01, linux-x86_64, no wasmtime: "cc-wasm-boot: cannot run wasmtime", "FAILED (not retried at this commit)").
+# Both are functions of eval-any.wasm and eval-snap alone: snap.wasm baked from two dumps taken under different
+# trees, working directories and environments is the same bytes (MEASURED, sha256 83cf438d… twice), so their objects
+# are packed here under their content keys and the clone's snapshot build compiles nothing. The names are the
+# kick's: no .names beside instr.wasm or snap.wasm (the key of an unnamed build is the toolchain and the module).
+snap_objects() {
+  local d="$packc/snap-objects" ea="$aot/prebuilt/eval-any/eval-any.wasm" es="$aot/prebuilt/eval-any/eval-snap.wasm"
+  if [ ! -f "$ea" ] || [ ! -f "${ea%.wasm}.names" ] || [ ! -f "$es" ]; then
+    echo "GAP: -e snapshot objects: eval-any or eval-snap was not compiled" | tee -a "$dest/GAPS-$host.txt"; return 0
+  fi
+  mkdir -p "$d"
+  cp "$ea" "$d/eval-any.wasm"
+  cp "${ea%.wasm}.names" "$d/eval-any.names"
+  echo "build-and-pack: the -e snapshot's instrumented module"
+  if ! "$VS_AOT" --dir /::/ "$es" instrument "$d/eval-any.wasm" "$d/eval-any.names" "$d/instr.wasm" || ! install_obj "$d/instr.wasm" snap-instr; then
+    echo "GAP: -e snapshot objects: instrument failed" | tee -a "$dest/GAPS-$host.txt"; return 0
+  fi
+  if ! ( cd "$tree" && env -u VS_E_FORM -u VS_FRONT -u VS_MESH_PREOPEN VSROOT="$tree" PWD="$tree" \
+           "$VS_AOT" --inherit-env --dir /::/ "$d/instr.wasm" > "$d/dump.bin" ); then
+    echo "GAP: -e snapshot objects: the instrumented run failed" | tee -a "$dest/GAPS-$host.txt"; return 0
+  fi
+  echo "build-and-pack: the -e snapshot's baked module (dump $(wc -c < "$d/dump.bin" | tr -d ' ') B)"
+  if ! "$VS_AOT" --dir /::/ "$es" bake-image "$d/eval-any.wasm" "$d/eval-any.names" "$d/dump.bin" "$d/snap.wasm" || ! install_obj "$d/snap.wasm" snap-baked; then
+    echo "GAP: -e snapshot objects: bake-image failed" | tee -a "$dest/GAPS-$host.txt"; return 0
+  fi
+  rm -f "$d/dump.bin"
+}
+snap_objects
 # seed-friendly copies of the keyed vs-tool outputs (fetch.sh copies these into $XDG_CACHE_HOME/vs-tools)
 if [ -d "$packc/vs-tools" ]; then
   mkdir -p "$aot/prebuilt/tools"
@@ -228,6 +261,11 @@ except subprocess.TimeoutExpired:
 ' "$sec" "$@"
 }
 gap() { echo "GAP: $*" | tee -a "$dest/GAPS-$host.txt"; }
+# count_files <dir> <name pattern>: how many files match (0 for no directory). Counted with wc, never `find | grep -q`:
+# under pipefail grep's early exit fails the pipeline when find has more to write (see pack.sh).
+count_files() {
+  if [ -d "$1" ]; then find "$1" -type f -name "$2" | wc -l | tr -d ' '; else echo 0; fi
+}
 hello="$tree/toolchain/engine-prebuilt/gate/hello.vs"
 
 # REPL + host: the real client path (edit-compile into vs-edit/repl-<key>.wasm).
@@ -238,7 +276,7 @@ ec=$?
 set -e
 if [ "$ec" -ne 0 ] && [ "$ec" -ne 124 ]; then
   gap "REPL compile/run failed (exit $ec)"
-elif [ ! -d "$packc/vs-edit" ] || ! find "$packc/vs-edit" -name 'repl-*.wasm' | grep -q .; then
+elif [ "$(count_files "$packc/vs-edit" 'repl-*.wasm')" -eq 0 ]; then
   gap "REPL did not produce vs-edit/repl-*.wasm"
 else
   echo "build-and-pack: REPL landed in vs-edit:"
@@ -306,7 +344,7 @@ if [ -f "$tree/inspect/dashboard.vs" ]; then
   echo "build-and-pack: compiling inspect programs via vs inspect --no-open (stub broker)"
   VS_INSPECT_BROKER="$stub" run_to 900 -- "$tree/bin/vs" inspect --no-open
   for stem in inspect inspect-host inspect-cf_sim inspect-blob_broker inspect-thread_runtime; do
-    if ! find "$packc/vs-edit" -name "${stem}-*.wasm" 2>/dev/null | grep -q .; then
+    if [ "$(count_files "$packc/vs-edit" "${stem}-*.wasm")" -eq 0 ]; then
       gap "inspect warmup did not produce vs-edit/${stem}-*.wasm"
     fi
   done

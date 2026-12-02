@@ -62,6 +62,24 @@ no here-document inside a command substitution (`engine-prebuilt` run 4676032636
 "fetch.sh: line 115: unexpected EOF"). It needs `curl`, `tar`, `zstd` or `gzip`, `sha256sum` or `shasum`, and read
 access to this private repository: `GH_TOKEN` / `GITHUB_TOKEN`, or a signed-in `gh`.
 
+A compressed tarball over 95,000,000 B is published in parts, `engine-<host>-p<i>of<n>.tar.<ext>` (`pack.sh`;
+`PIN-<host>.txt` gives `ZST_PARTS` / `GZ_PARTS`, `pin.h` `ENGINE_PREBUILT_ZST_PARTS` / `ENGINE_PREBUILT_GZ_PARTS`):
+GitHub refuses a file over 100 MiB in a push (`engine-prebuilt` run 46760326361's publish: the darwin `.gz` files,
+110 and 115 MiB). The digest in the pin is the whole file's; `fetch.sh` joins the parts in order and checks it. The
+`.zst` is `zstd -19 --long=27` (the modules share most of their code; the darwin-aarch64 pack of that run is
+75,430,486 B at plain `-19` and 55,738,369 B with the long window; every zstd decodes it with no flag). `fetch.sh`
+decompresses straight into `tar`, into a directory beside `out/`, and moves `out/vs` in last, so a fetch cut short
+leaves no half engine; it keeps the compressed file in the cache and no raw tar.
+
+The pack also carries the `-e` snapshot's two modules, the instrumented evaluator and the baked one
+(`build-and-pack.sh` `snap_objects`): they are functions of `eval-any.wasm` and `eval-snap` alone, so a clone builds
+its snapshot after its first `-e` with no C compile and no wasmtime (`vs.c` `snap_kick` refuses to compile:
+`VS_E_SNAP_COMPILE=1` allows it). `gate/snap-verify.sh` checks exactly that, in a scratch tree that is a git
+repository at a clean commit: the snapshot publishes (`snap.img`, `snap.so`), its log shows no compile, and six
+forms print what the packed eval-any prints. `vs-aot` runs a packed object where it lies
+(`<aot>/prebuilt/<key>/<HOST>/module.so`), before it asks any compiler for its version.
+
+
 Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the
 just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
 `-e` forms).
