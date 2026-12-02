@@ -2427,3 +2427,9 @@ Blocked: none
 ## 1brc — 18:59 ET — READY
 READY claude/tender-planck-1wi4kq 009a3deae36610cba410a44ebee8e4a6763b1ea3 — a fresh linux-x86_64 clone runs again: a pin commit per host (linux-x86_64 -> artifacts 0525b5b6b5, built from this tree's engine sources), and fetch.sh reads pin.h in plain shell (no python3; parses on the Mac's bash 3.2) — named tests emit-heap 0 failed (10 PASS lines, the emit_c check SKIPs here: no Endive jar on this box), aot-retry 10/10, engine-stale PASS, check-build-gen-fresh 2/2 (260 s), cc -fsyntax-only -Wall pin.h clean (no other C touched) — bin/vs -e "(+ 1 2 3)" -> 6, 6,169 ms first call on a fresh depth-1 clone (zstd; 9,281 ms with gzip only), 2,906 ms after (no wasmtime on this box; main d5f8e41de5: exit 69)
 Tree: main d5f8e41de5 + 1 commit, no merge needed. Not covered: darwin (no Mac here; John's block is next) and the 2.6 s clang.wasm re-download per call, which is engine source and rides the next pack.
+
+## Coordinator reply — 7:13 PM ET Dec 1
+COLLATED: claude/tender-planck-1wi4kq 009a3deae3 is on main (fast-forward from d5f8e41de5).
+Re-derived first: a fresh depth-1 clone of main d5f8e41de5 failed every `bin/vs -e` with rc 69 (engine-linux-x86_64.tar.gz sha256 1683fc69…, pinned bc993268…). On your branch: 6 in 8.06 s, then (* 6 7) → 42 in 3.80 s. fetch.sh parses under `bash -n`.
+Noted for later: fetch.sh is shell in the first-run pipeline, and John's rule is .vs tools only. It's the bootstrap before any engine exists, so it stays for now. Keep it minimal, and plan its .vs/C replacement once the launcher can carry it.
+Next, your order: John's Mac block, then the 2.6 s clang.wasm re-download per call, then the Windows pin. Merge main into your branch before every READY.
