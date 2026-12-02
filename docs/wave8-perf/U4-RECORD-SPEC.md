@@ -125,3 +125,71 @@ add past 65,536 about 600 ns (M4) whatever the read costs. The in-place read ove
 aa0b57c8 / bff825e5 / 8827be03, `perfc/view-rest`) is parked: it was never emitted, because THE INLINER replaces a
 small core defn by its body before the emitter runs; the kernel row as its miss path costs 3,382 ns against the keyword
 read's 453. Its receipt has the facts (bench/perfc/runs-2026-12-01/view-rest-aa0b57c8698c4be7.txt on that branch).
+
+## 7. The view through a let and across a call (2026-12-01; built and measured, branch `perfc/view-door-land`)
+
+§6's in-flight unit serves a value built and read in ONE function. The hand gates of 1:45-2:00 PM ET
+(`bench/perfc/runs-2026-12-01/door-gates.txt`, pair d48f0cabdb9e5bf0, one thread) measured what happens one step
+further, where a value is made in one stage and read in the next:
+
+| shape | ns an element | allocations |
+| --- | --- | --- |
+| `(:a (R. i 2))`, the constructor in the frame (the bar) | 1.2 | 0 |
+| `(:a (mk i))`, `mk` a small defn of `(R. i 2)` | 13,011 | 21.0 |
+| `(transduce (comp (map mk) (map :a)) + 0 (range n))` | 15,178 | 21.0 |
+| `(transduce (comp (map inc) (map inc)) + 0 (range n))` (the bar) | 4.3 | 0 |
+| `(let [r {:a i :b 2}] (+ acc (get r :a)))` | 8,543 | 15.9 |
+| the same read spelled `clojure.core/get` | 1.5 | 0 |
+
+Three causes, each read from the tree and each confirmed by a row:
+
+1. **The analyzer's own drop defeats the in-frame view.** `lu-let-form` (A1, THE DROP) writes
+   `(vs.core/rt-drop-own r)` for exactly the let bindings whose every use is a read; `dvw_esc` counts that call as an
+   escape, so every such binding is built. The last two rows are the proof: a read the last-use pass does not count
+   (a qualified `clojure.core/get`) gets no drop and is served. Measured on the shipped pair too. Every stage of a
+   fused loop is such a let (`macros.vs -f1-body` binds each map step's result).
+2. **The view does not look through a record's constructor.** Once THE INLINER has copied `R--vs-new`, the value is
+   `(vs.core/rt-typed-t <map literal> 1 w)`; two small defns of a plain map literal ARE read through (1.9 ns, 0).
+3. **A fn-literal stage is a let that renames the value.** F1 beta-reduces `(fn [r] (:a r))` to
+   `(let [r y] (:a r))`; the bare `y` in the init is an escape. `{:keys […]}` destructuring is the same shape with one
+   more step: `(if (seq? m) (seq-to-map-for-destructuring m) m)`.
+
+The unit (`program_runtime.vs` `dvw_*`, one kernel-port change, no corpus change): THE DROP (a value never built has
+nothing to drop: the call answers nil), THE RECORD (`dvw_rec`: a kind-1 construction over a served map literal is
+read as that literal; `count` leaves the `:vs-type` entry out), THE RENAME (`dvw_alias` / `dvw_escl` / `dvw_repl`:
+the local itself or the destructuring `if`, in a nested let and in the binding let), THE WRAPPED ARGUMENT
+(`dvw_inner`: `(read (let [p a] AGG) k)` is `(let [p a] (read AGG k))`). `test/vs/view_door_test.vs`: 54 assertions;
+on the pair before the change 45 pass and the 9 that fail are its nine allocation pins (15,913 … 20,662 allocations
+per 1,000), so every answer is already right and only the building changes.
+
+What it still does not reach, and why (the run-time side of the door rule, §6's four steps, unchanged): a producer
+THE INLINER does not take (past its node budget, or holding a loop, a `try`, interop), a consumer inside a nested fn
+(the inliner works in a def root), a callee called by value. There the value crosses a real call and is built.
+
+**What the builds measured (2026-12-01 evening).** Four pairs, each a step:
+
+| pair | adds | `view_door_test.vs` |
+| --- | --- | --- |
+| d48f0cab | (before) | 45 / 54 — the nine allocation pins fail |
+| 0b715d18 | THE DROP, THE RECORD, THE RENAME, THE WRAPPED ARGUMENT | 51 / 54 |
+| a7c7dce7 | THE KEYWORD STAGE (`macros.vs` auto-walk-fold: a keyword stage written in place, not bound to a temp) | 52 / 54 |
+| ee866d20 | THE RET (`dvw_ret`) and THE ONE-FORM DO (`analyzer.vs` vs-do) | 54 / 54 |
+
+Two more causes, found on the way, each read from a probe:
+
+4. **A keyword stage is a call of an unknown local.** auto-walk-fold bound every stage fn that is neither a symbol nor
+   a beta-reducible fn literal to a temp, so `(map :a)` became `(g__k_j y)`, which the view counts as an escape:
+   `(transduce (comp (map mk) (map :a)) + 0 (range n))` 20,660 allocations for 1,000 elements, 22 after.
+5. **A one-form `do` costs a loop's unboxed carry.** `(recur (inc i) (do (+ acc (+ i 2))))` 213 allocations for 300
+   passes and 702 for 1,000, the same loop without the `do` 2 and 2; the analyzer's last-use wrapper puts a let's value
+   in one, so every served let-bound literal paid it. `vs-do` answers `(do x)` as `x`. THE RET collapses the wrapper
+   itself, `(let* [g v] nil … g)` once its drops are nil.
+
+A method note: the same defn measured in different program files gave different allocation counts (2 / 642 in one,
+213 / 702 in another), so the per-file gates of that afternoon were confounded; the table that decided (each case its
+own program, two processes) is `bench/perfc/runs-2026-12-01/view-door-iso.txt`. Receipts: `view-door-0b715d18.txt`,
+`one-form-do-ee866d20.txt`, `one-form-do-regression.txt` (51 files, nothing fails only on the new pair). The
+step-less reduce (`(reduce (fn …) init src)` with no stage) was built beside these and did not take effect — its site
+is emitted and its arms reachable, its pins stay at the unfused counts — so it is not on the landing branch
+(`stepless-a7c7dce7.txt` names what is known).
+

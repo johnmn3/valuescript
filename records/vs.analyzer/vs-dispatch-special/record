@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-dispatch-special
 source src/vs/analyzer.vs
 span sha256:2df51658c8d5e9dcb48f1d5997a16f4299f13642185a6dc6b719a4a2ab777842 1656
-module fn fn.wasm sha256:8568c077c443c79797088509a688e29367d08eebd3bc6751f28a5bf0e5f1b242 6386 kind=1
+module fn fn.wasm sha256:b04f4b8aa31d65f4af0275d558d05b86c6b1220557f5581ef47c4ac4d6f152f7 6536 kind=1
 leaf fn 0 "def"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/vs-def"
@@ -25,20 +25,20 @@ leaf fn 18 "if"
 leaf fn 19 "vs.analyzer/vs-if"
 leaf fn 20 "do"
 leaf fn 21 "js-length"
-leaf fn 22 "vs.analyzer/vs-analyze-stmts"
-leaf fn 23 "loop"
-leaf fn 24 "vs.analyzer/vs-loop"
-leaf fn 25 "loop*"
-leaf fn 26 "recur"
-leaf fn 27 "vs.analyzer/vs-recur"
-leaf fn 28 "quote"
-leaf fn 29 "js-nth"
-leaf fn 30 "vs.analyzer/quote-meta-wrap"
-leaf fn 31 "vs.analyzer/sq-normalize"
-leaf fn 32 "vs.analyzer/auto-kw-normalize"
-leaf fn 33 "vs.analyzer/vs-analyze-literal"
-leaf fn 34 "throw"
-leaf fn 35 "vs.analyzer/vs-child-opts"
+leaf fn 22 "js-nth"
+leaf fn 23 "vs.analyzer/vs-child-opts"
+leaf fn 24 "vs.analyzer/vs-analyze-stmts"
+leaf fn 25 "loop"
+leaf fn 26 "vs.analyzer/vs-loop"
+leaf fn 27 "loop*"
+leaf fn 28 "recur"
+leaf fn 29 "vs.analyzer/vs-recur"
+leaf fn 30 "quote"
+leaf fn 31 "vs.analyzer/quote-meta-wrap"
+leaf fn 32 "vs.analyzer/sq-normalize"
+leaf fn 33 "vs.analyzer/auto-kw-normalize"
+leaf fn 34 "vs.analyzer/vs-analyze-literal"
+leaf fn 35 "throw"
 leaf fn 36 "try"
 leaf fn 37 "vs.analyzer/try-refusal"
 leaf fn 38 "vs.analyzer/vs-try-core"
@@ -83,4 +83,4 @@ inline vs.analyzer/vs-set!
 inline vs.analyzer/vs-throw
 inline vs.analyzer/vs-try
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

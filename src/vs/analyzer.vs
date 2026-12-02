@@ -930,9 +930,18 @@
                      (make-literal-node nil)))))))
 
 (defn vs-do [form scope nsc opts]
-  (if (< (polymorphic-count form) 2)
-    (make-literal-node nil)   ;; (do) is nil (UP1 finish unit 10)
-    (make-do-node (vs-analyze-stmts form scope nsc opts 1 true))))
+  (let [n (polymorphic-count form)]
+    (cond
+      (< n 2) (make-literal-node nil)   ;; (do) is nil (UP1 finish unit 10)
+      ;; THE ONE-FORM DO (perf-C 2026-12-01): (do x) is x — the form analyzed exactly as vs-analyze-stmts analyzes a
+      ;; do's last form (its child opts, the recur tail unchanged), without the IRDo around it. Around a loop's next
+      ;; value the IRDo lost the accumulator's unboxed carry: (recur (inc i) (do (+ acc (+ i 2)))) 213 allocations for
+      ;; 300 passes and 702 for 1,000, the same loop without the do 2 and 2 (MEASURED, pair 1220d5e2, each case its own
+      ;; program, two processes: bench/perfc/runs-2026-12-01/view-door-iso.txt). The analyzer's own last-use wrapper
+      ;; wraps a let's value in one (lu-let-form: (lu-after (do body…) …)), so every let-bound literal the in-frame view
+      ;; serves paid it.
+      (= n 2) (vs-analyze (polymorphic-nth form 1) scope nsc (vs-child-opts opts 1))
+      :else (make-do-node (vs-analyze-stmts form scope nsc opts 1 true)))))
 
 ;; ── STATIC BINDING VECTORS (SBV, box 2026-11-24) ─────────────────────────────────────────────────────────────────────
 ;; A literal vector met by a vector pattern at a binding site is never built. `(let [[a b] [x y]] …)` binds a temp per
