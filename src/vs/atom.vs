@@ -5,11 +5,11 @@
      watches, validators, the worker registry and the retire queue;
      at — an ordinary atom from its LOCATION, the data a peer holds to reach it ({:rung :net …} a broker-rooted atom,
      eve.net.atom's NetAtom; {:rung :disk|:window …} eve.atom's persistent atom);
-     and what vs.eve-disk offered — VS's own participant in eve's cross-process disk atoms (join!, named-atom, value,
-     update!, edit!, the e-* path edits …), served by vs.base.atom.
+     and what vs.eve-disk offered — VS's own participant in eve's cross-process disk atoms (join!, named-atom, new-atom,
+     value, update!, edit!, the e-* path edits …), served by vs.base.atom.
    close! closes either: a vs.base.atom domain (a map with :slot) through the base, anything else through eve.atom.
    A program names vs.atom, never eve.atom, eve.net.atom or vs.base.atom."
-  (:refer-clojure :exclude [init-domain-root! register-view-read! register-deref-deliver! register-notify-listener! watch-add watch-remove validator-check! fire-watches! IEveAtom IEveAtomDomain persistent? eve->clj same? set-region-off! $* set-foreign-policy! read-pinned add-watch* remove-watch* get-watches set-validator* get-validator compare-and-set!* SharedAtom domain-lookup MEM-BUDGET-DESKTOP MEM-BUDGET-BROWSER MEM-BUDGET-WORKERD persistent-atom-domain applied-request-seq join-atom-domain close-atom-domain! close! sync! lookup-or-create-mmap-atom! registered-name meta-atom version seal persistent-atom atom atom-sio shared-atom? global-domain atom-domain register-worker! unregister-worker! update-heartbeat! check-worker-liveness get-current-epoch increment-epoch! begin-read! end-read-epoch! with-read-epoch get-min-active-epoch retire-block! try-free-retired! sweep-retired-blocks! mark-stale-workers! imul murmur3 mask-hash node-bit eve-bytes eve-value key-hash read-coll join! e-get-in e-assoc-in e-update-in e-dissoc-in slot-capacity named-atom value get-in* update! reset-value! edit! update-in! assoc-in! dissoc-in! at release!])
+  (:refer-clojure :exclude [init-domain-root! register-view-read! register-deref-deliver! register-notify-listener! watch-add watch-remove validator-check! fire-watches! IEveAtom IEveAtomDomain persistent? eve->clj same? set-region-off! $* set-foreign-policy! read-pinned add-watch* remove-watch* get-watches set-validator* get-validator compare-and-set!* SharedAtom domain-lookup MEM-BUDGET-DESKTOP MEM-BUDGET-BROWSER MEM-BUDGET-WORKERD persistent-atom-domain applied-request-seq join-atom-domain close-atom-domain! close! sync! lookup-or-create-mmap-atom! registered-name meta-atom version seal persistent-atom atom atom-sio shared-atom? global-domain atom-domain register-worker! unregister-worker! update-heartbeat! check-worker-liveness get-current-epoch increment-epoch! begin-read! end-read-epoch! with-read-epoch get-min-active-epoch retire-block! try-free-retired! sweep-retired-blocks! mark-stale-workers! imul murmur3 mask-hash node-bit eve-bytes eve-value key-hash read-coll join! e-get-in e-assoc-in e-update-in e-dissoc-in slot-capacity named-atom new-atom atom-handle? atom-block-words atom-count atom-refs-counted? value get-in* update! reset-value! edit! update-in! assoc-in! dissoc-in! at release!])
   (:require [eve.atom :as e]
             [eve.net.atom :as net]
             [vs.base.atom :as b]))
@@ -99,6 +99,11 @@
 (defn e-dissoc-in [e path] (b/e-dissoc-in e path))
 (defn slot-capacity [d] (b/slot-capacity d))
 (defn named-atom [d kw] (b/named-atom d kw))
+(defn new-atom [d v] (b/new-atom d v))
+(defn atom-handle? [v] (b/atom-handle? v))
+(defn atom-block-words [a] (b/atom-block-words a))
+(defn atom-count [a] (b/atom-count a))
+(defn atom-refs-counted? [a] (b/atom-refs-counted? a))
 (defn value [a] (b/value a))
 (defn get-in* [a path] (b/get-in* a path))
 (defn update! [a f & args] (apply b/update! a f args))

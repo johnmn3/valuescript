@@ -11,7 +11,9 @@
 
      (join! base)              the domain at host path `base` (created when its .root does not exist) — a domain
      (close! d)                the worker slot released, the zero queue flushed where no reader is pinned
-     (named-atom d name)       the atom named \"ns/name\" (the registry at slot 0), created holding nil when absent
+     (named-atom d name)       the atom named \"ns/name\" (the registry at slot 0), created holding nil when absent — a
+                               block of the slab (FORMAT-DECISIONS §13); a name an older domain gave a slot reads as its slot
+     (new-atom d v)            an anonymous atom holding v (a block no name holds; kept as long as its domain)
      (value a)                 the atom's value, read whole under a pinned epoch (a fresh VS value)
      (get-in* a path)          the value at `path` of a map-rooted atom, reading only that path
      (reset-value! a v)        the value replaced by v (a fresh tree; the old one let go)
@@ -33,8 +35,11 @@
    is INT32 / INT64, past it BIGINT 0x16 [len:u32][two's complement, big-endian, minimal] — a Ratio 0x17 [len][numerator]
    [len][denominator], a BigDecimal 0x18 [scale:i32][len][unscaled], canonical (trailing zeros stripped down to scale
    0). A binary (B1) travels as eve's one bytes scalar 0x28 [len varint][bytes] — a byte[] on eve's JVM, a Uint8Array
-   on its JS hosts — both ways. Typed arrays and objs (0x1C-0x1E) refuse loudly, and so does every value eve's format
-   has no tag for.
+   on its JS hosts — both ways. An atom (FORMAT-DECISIONS §13) travels as its block's reference 0x21 [block:i32] and
+   reads back as its handle {:domain d :slot loc} — never its value; it is stored only in its own domain, never a slot
+   atom, never as a key or a set element, and inside a collection only where eve.tally counts the reference
+   (counts-atom-refs?). Typed arrays and objs (0x1C-0x1E) refuse loudly, and so does every value eve's format has no
+   tag for.
 
    Reclamation is eve's own code, read as-is (eve's src/eve/tally.cljc, eve.deftype-proto.alloc — VS resolves eve's
    roots, scripts/vs-wasm-leg eve_vs_roots): the count of how many use each block, on its descriptor row, the same
@@ -96,6 +101,15 @@
 (def ^:private NIL -1)
 (def ^:private CLAIMED -2)
 (def ^:private BLOCK_MASK 536870911)          ;; 2^29 - 1
+
+;; FORMAT-DECISIONS §13 (2026-12-02): an atom is a block. One class-0 (32-byte) block of the domain's slab: +0 the i32
+;; 0x00000021 (the kind byte 0x21, bytes 1-3 zero), +4 the root pointer (the CAS word a slot's first word is; NIL an atom
+;; holding nil), +8 the FNV-1a hash of its name (0 anonymous), +12..+31 written 0. A value references one as
+;; [0xEE 0xDB 0x21][block:i32LE], the tag the block's own kind byte; eve.atom's create-block-atom! / ptr-cell.
+(def ^:private ATOM_KIND 33)                  ;; 0x21
+(def ^:private ATOM_BLOCK_BYTES 32)
+(def ^:private ATOM_BLOCK_PTR 4)
+(def ^:private ATOM_BLOCK_HASH 8)
 
 (def ^:private FLUSH_INTERVAL_MS 50)
 (def ^:private FLUSH_QUEUE_THRESHOLD 64)
@@ -183,6 +197,14 @@
 (defn- so-class [so] (unsigned-bit-shift-right so 29))
 (defn- so-block [so] (bit-and so BLOCK_MASK))
 (defn- encode-so [ci blk] (bit-or (bit-shift-left ci 29) (bit-and blk BLOCK_MASK)))
+
+;; An atom's LOC (eve.atom's, FORMAT-DECISIONS §13): a slot of the root's table (0 the registry; 1-255 the atoms a domain
+;; made before §13, and past 255 the ones this participant's §12 growth claimed), or a block of the slab as (- -1 block)
+;; — an atom block is class 0, so its slab-qualified offset is below 2^29 and the loc negative. A handle is
+;; {:domain d :slot loc}.
+(defn- block-loc? [loc] (neg? loc))
+(defn- loc-block [loc] (- -1 loc))
+(defn- block-loc [so] (- -1 so))
 
 (defn- blk
   "The address of the block a slab-qualified offset names."
@@ -628,11 +650,63 @@
         (vs.core/rt-bin-of (mmap/bytes (inc p) n))
         (recur (inc p) n (+ sh 7))))))
 
+;; ── an atom in a value (FORMAT-DECISIONS §13) ────────────────────────────────────────────────────────────────────
+
+(defn atom-handle?
+  "Is v an atom handle of this namespace — {:domain d :slot loc} over a joined domain (named-atom, new-atom, or a 0x21
+   reference read out of a value)? A domain is never a value (it holds this process's mappings and has no EVE
+   encoding), so no value is taken for a handle."
+  [v]
+  (and (map? v) (= 2 (count v)) (contains? v :slot)
+       (let [d (:domain v)] (and (map? d) (contains? d :sio) (contains? d :root) (contains? d :base)))))
+
+(defn- atom-ref-block
+  "The block a handle is stored as — a value's [0xEE 0xDB 0x21 block] (eve.atom atom-ref-block): refused for a slot
+   atom (a slot of the domain's root table is the domain's root, never a value) and for another domain's atom (its
+   block offset names nothing here: no pointer leaks between domains). Two joins of one base are one domain."
+  [d h]
+  (let [loc (:slot h)]
+    (when-not (block-loc? loc)
+      (throw (ex-info (str "eve: an atom made before FORMAT-DECISIONS §13 (a slot of its domain's root table) is the "
+                           "domain's root, not a value: it cannot be stored in one")
+                      {:eve.atom/slot loc})))
+    (when-not (= (:base (:domain h)) (:base d))
+      (throw (ex-info (str "An Eve value allocated in a different slab domain cannot be put in this one: an atom is "
+                           "a reference into its own domain (FORMAT-DECISIONS §13)")
+                      {:eve.atom/block (loc-block loc) :domain (:base (:domain h)) :into (:base d)})))
+    (loc-block loc)))
+
+(defn- counts-atom-refs?
+  "Does this build's eve.tally count a 0x21 reference a collection's block holds — its :atom kind (eve
+   FORMAT-DECISIONS §13; eve's src/eve/tally.cljc tag-kind / refs)? Asked of the tally itself: its root-kind answers
+   :atom for an atom block only where its walk reads that kind. The vendored eve (vendor/eve, 0.9.3.2) predates §13
+   and answers :opaque: a reference written into a collection there would go uncounted, and the participant that
+   later frees the collection (eve's tally reads 0x21) would let the atom go once more than it was held."
+  [d so]
+  (= :atom (tally/root-kind (:sio d) so)))
+
+(defn- enc-atom-ref
+  "A handle as the 7-byte reference a collection holds. The tally must count it (counts-atom-refs?), unless the writer
+   holds the block's count for this holder itself (:atom-ok, the registry's: named-atom)."
+  [ctx h]
+  (let [d (:d ctx) so (atom-ref-block d h)]
+    (when-not (or (and (:atom-ok ctx) (contains? (:atom-ok ctx) so)) (counts-atom-refs? d so))
+      (throw (ex-info (str "eve-disk: an atom stored inside a collection is a reference eve.tally must count "
+                           "(FORMAT-DECISIONS §13, tally kind :atom); this build's vendored eve.tally does not, so the "
+                           "store is refused rather than left uncounted. An atom may be another atom's whole value.")
+                      {:eve.atom/block so})))
+    (enc-pointer d ATOM_KIND so)))
+
 (defn- enc-scalar
   "The EVE bytes of a scalar (a map key, or a value that is no collection); a collection here is a key's (flat)."
   [d v]
   (cond
     (nil? v) [(scratch-alloc! d 0) 0]
+    ;; an atom is a slab pointer, never flat bytes: no key, no element of a set or of a flat collection (eve's key
+    ;; encoder, which takes no slab I/O, writes none either)
+    (atom-handle? v) (throw (ex-info (str "eve-disk: an atom is a reference into its domain's slab (FORMAT-DECISIONS "
+                                          "§13): it is no map key and no set element")
+                                     {:eve.atom/slot (:slot v)}))
     (true? v) (let [a (scratch-alloc! d 3)] (put-hdr! a 2) [a 3])
     (false? v) (let [a (scratch-alloc! d 3)] (put-hdr! a 1) [a 3])
     (vs.core/rt-bin? v) (enc-bin d v)
@@ -676,11 +750,11 @@
 
 (defn- enc-value
   "A value's EVE bytes, a collection written to the slab first and named by its 7-byte pointer (0x10 map, 0x11 set,
-   0x12 vector, 0x13 list — value+sio->eve-bytes)."
+   0x12 vector, 0x13 list — value+sio->eve-bytes); an atom handle as its block's (0x21, enc-atom-ref)."
   [ctx v]
-  (if (eve-coll? v)
-    (let [[tag so] (write-coll! ctx v)] (enc-pointer (:d ctx) tag so))
-    (enc-scalar (:d ctx) v)))
+  (cond (atom-handle? v) (enc-atom-ref ctx v)
+        (eve-coll? v) (let [[tag so] (write-coll! ctx v)] (enc-pointer (:d ctx) tag so))
+        :else (enc-scalar (:d ctx) v)))
 
 (defn- bytes= [a an b bn]
   (and (= an bn)
@@ -697,6 +771,19 @@
 (defn- hex2 [b] (let [s "0123456789abcdef"] (str (subs s (quot b 16) (inc (quot b 16))) (subs s (mod b 16) (inc (mod b 16))))))
 
 (declare dec-value)
+
+(defn- atom-handle-at
+  "The handle of the atom block at slab offset so of domain d — a 0x21 reference read out of a value, or a root that is
+   an atom (eve.atom's 0x21 constructor, decode-atom): read under the reader's pin, so the block is live, and refused
+   unless it reads as an atom (class 0, kind byte 0x21). This host has no GC hook, so the handle holds no count of its
+   own — eve.atom's counted-handle takes one only where eve.gc/available? (a handle there outlives its read)."
+  [d so]
+  (when-not (:sio d)
+    (throw (ex-info "eve-disk: an atom reference (0x21) is read only inside its domain" {:eve.atom/block so})))
+  (when-not (and (= 0 (so-class so)) (= ATOM_KIND (mmap/u8 (blk d so))))
+    (throw (ex-info (str "eve-disk: a 0x21 reference names block " so ", which does not read as an atom")
+                    {:eve.atom/block so})))
+  {:domain d :slot (block-loc so)})
 
 (defn- dec-flat
   "The elements of a flat collection at a (enc-flat): count, then each element led by its length — 2 × count of them
@@ -748,6 +835,8 @@
         17 (read-coll d (mmap/i32 (+ a 3)))
         18 (read-coll d (mmap/i32 (+ a 3)))
         19 (read-coll d (mmap/i32 (+ a 3)))
+        ;; an atom (FORMAT-DECISIONS §13): its handle over the block, never its value
+        33 (atom-handle-at d (mmap/i32 (+ a 3)))
         40 (dec-bin a)
         (throw (ex-info (str "eve-disk: EVE tag " tag " is not read here") {:tag tag}))))))
 
@@ -1183,15 +1272,19 @@
   (if (or (= ptr NIL) (= ptr CLAIMED))
     nil
     (let [a (blk d ptr) t (mmap/u8 a)]
-      (if (= t 1)
-        (dec-value d (+ a 1) (- (block-bytes d ptr) 1))
-        (read-coll d ptr)))))
+      (cond (= t 1) (dec-value d (+ a 1) (- (block-bytes d ptr) 1))
+            ;; an atom as another atom's whole value (FORMAT-DECISIONS §13; eve.tally root-kind 0x21): its handle
+            (= t ATOM_KIND) (atom-handle-at d ptr)
+            :else (read-coll d ptr)))))
 
 (defn- write-root!
   "A value as an atom root (jvm-resolve-new-ptr): nil -> NIL, a collection -> its header, a scalar -> a block
-   [0x01][EVE bytes]."
+   [0x01][EVE bytes], an atom (FORMAT-DECISIONS §13) -> its block — the root pointer names it, as an eve value's
+   header is named. The slot's hold of it is the swap's own (eve.tally hold-root!: the block is counted, so the hold is
+   one increment whatever kind the tally reads it as), so this store needs no :atom kind."
   [ctx v]
   (cond (nil? v) NIL
+        (atom-handle? v) (atom-ref-block (:d ctx) v)
         (eve-coll? v) (second (write-coll! ctx v))
         :else (let [[ea el] (enc-scalar (:d ctx) v) so (alloc! ctx (inc el)) a (blk (:d ctx) so)]
                 (mmap/u8! a 1) (mmap/copy! (+ a 1) ea el) so)))
@@ -1396,6 +1489,12 @@
 
 (defn- slot-ptr [d slot] (root-addr d (+ ATOM_TABLE (* 8 slot))))
 
+(defn- ptr-addr
+  "Where the root pointer of the atom at loc lives (eve.atom ptr-cell): a slot's first word in the root's table, or a
+   block's +4 word in its class-0 slab file (FORMAT-DECISIONS §13). The address is computed per access, as eve's is."
+  [d loc]
+  (if (block-loc? loc) (+ (blk d (loc-block loc)) ATOM_BLOCK_PTR) (slot-ptr d loc)))
+
 (defn- backoff! [attempt]
   (when (> attempt 3)
     (Thread/sleep (inc (rand-int (min (bit-shift-left 1 (min (- attempt 3) 3)) 8))))))
@@ -1403,22 +1502,25 @@
 (defn- root-ptr
   "The atom's root pointer — loaded under the caller's pin — with the slab classes re-checked for growth behind the
    load (eve patch 0004's order): the refresh before the pin can miss a class another process grew, allocated from
-   and published under this root in between, and a block past this process's window must be refused, not read."
-  [d slot]
-  (let [p (mmap/load-i32 (slot-ptr d slot))]
+   and published under this root in between, and a block past this process's window must be refused, not read. loc
+   is a slot or a block (ptr-addr)."
+  [d loc]
+  (let [p (mmap/load-i32 (ptr-addr d loc))]
     (refresh! d)
     p))
 
 (defn- swap-attempt!
   "One swap attempt, run in flight: [:ok new-ptr] when its CAS lands (or nothing changed), [:retry nil] when another
    writer's did. The slot holds the new root before its CAS; a won CAS lets the old root go, a lost one its own new
-   root and every block the attempt allocated that no holder took (eve.atom swap-attempt!'s three moves)."
-  [d slot pa op]
+   root and every block the attempt allocated that no holder took (eve.atom swap-attempt!'s three moves). The CAS word
+   pa is a slot's or an atom block's +4 (FORMAT-DECISIONS §13: the slot protocol on the block's word). No commit-log
+   record is written for either: this participant writes none on a journaled domain (eve.jlog), as before §13."
+  [d loc pa op]
   (refresh! d)
   (pin! d)
   (let [sio (:sio d)
         ctx (new-ctx d)
-        old (root-ptr d slot)
+        old (root-ptr d loc)
         nw (try (op ctx old)
                 (catch Exception e
                   (tally/free-unheld! sio @(:allocs ctx))
@@ -1441,13 +1543,14 @@
 
 (defn- swap-loop!
   "Run (op ctx old-ptr) -> new-ptr until its CAS lands; the committed value's pointer. Each attempt is a write to the
-   domain (with-write); the back-off between attempts is not."
-  [d slot op]
-  (let [pa (slot-ptr d slot)]
+   domain (with-write); the back-off between attempts is not. loc is the atom's slot or block (ptr-addr)."
+  [d loc op]
+  (refresh! d)
+  (let [pa (ptr-addr d loc)]
     (loop [attempt 0]
       (when (>= attempt MAX_SWAP_RETRIES)
         (throw (ex-info "eve-disk: swap! exceeded its retries" {:attempts attempt})))
-      (let [[tag nw] (with-write d #(swap-attempt! d slot pa op))]
+      (let [[tag nw] (with-write d #(swap-attempt! d loc pa op))]
         (if (= tag :ok)
           nw
           (do (backoff! attempt)
@@ -1543,16 +1646,26 @@
 (defn- edit-op [f]
   (fn [ctx old] (:ptr (f {:ctx ctx :ptr old}))))
 
-(defn- registry-get [d kw]
-  (let [ctx (new-ctx d) p (mmap/load-i32 (slot-ptr d 0))]
-    (when (is-map? d p) (let [raw (raw-get ctx p kw)] (when raw (dec-value d (first raw) (second raw)))))))
+(defn- registry-loc
+  "The loc a registry entry names (eve.atom registry-loc): a slot index (a domain written before FORMAT-DECISIONS §13),
+   or the block of the atom a 0x21 reference names. nil for none."
+  [v]
+  (cond (nil? v) nil
+        (atom-handle? v) (:slot v)
+        :else v))
 
-;; ── the slot table grows (FORMAT-DECISIONS §12, 2026-10-24) ──────────────────────────────────────────────────────────
+(defn- registry-get
+  "The loc the registry (slot 0's map) gives name kw, or nil: the one entry read, under the caller's pin."
+  [d kw]
+  (let [ctx (new-ctx d) p (root-ptr d 0)]
+    (when (is-map? d p)
+      (let [raw (raw-get ctx p kw)] (when raw (registry-loc (dec-value d (first raw) (second raw))))))))
+
+;; ── the slot table (FORMAT-DECISIONS §12, 2026-10-24; §13, 2026-12-02) ───────────────────────────────────────────────
 ;; Slot i lives at ATOM_TABLE + 8 i for every i: the 256 of the header are followed, past ROOT_BYTES, by as many as the
-;; .root file holds. Root word 20 is the capacity; a claim past it doubles the capacity by CAS (the winner extends the
-;; file, as grow! extends a class; a loser extends to the winner's size — the bytes it gains are zero, and a zero ptr
-;; word is a slot never claimed: free). The per-process bound is the root window (VS_EVE_ROOT_MB, 1 by default:
-;; 130,000 slots); the format's is the file system's. The registry at slot 0 (a map, path-copied under CAS) is unbounded.
+;; .root file holds; root word 20 is the capacity. Since §13 no participant claims a slot: every atom made is a block
+;; (below), and the slots a domain has — 1-255, and those past 255 this participant's §12 growth claimed before —
+;; stay readable and writable as they are. The registry at slot 0 (a map, path-copied under CAS) is unbounded.
 (defn slot-capacity [d] (mmap/load-i32 (root-addr d ROOT_SLOT_CAP)))
 (defn- slot-bytes [cap] (+ ATOM_TABLE (* 8 cap)))
 (defn- ensure-root-capacity!
@@ -1563,42 +1676,77 @@
       (throw (ex-info (str "eve-disk: .root holds " (slot-capacity d) " atom slots — past this process's window; raise VS_EVE_ROOT_MB")
                       {:cap (slot-capacity d)})))
     (when (> need (vm/file-size (:root d))) (vm/extend-file! (:root d) need))))
-(defn- grow-slots!
-  "Double the slot capacity by CAS on root word 20; the winner extends the file, a loser extends to the winner's size."
+
+;; ── atom blocks (FORMAT-DECISIONS §13; eve.atom create-block-atom!) ─────────────────────────────────────────────────
+;; A block is held like any block (eve.tally): by each value whose bytes reference it, by the registry's map for a named
+;; atom (for good), and by its maker for an anonymous one — this host has no GC hook, so that count is never let go and
+;; the atom lives as long as its domain (eve.atom handle-token where eve.gc/available? is false: the leak direction,
+;; never a use-after-free). No commit-log record is written for a block's making or its commits: this participant
+;; writes none on a journaled domain (eve.jlog), for a slot or a block.
+
+(defn- alloc-atom-block!
+  "One class-0 block for an atom (an atom block is never another class's), growing class 0 as alloc-in! does."
   [d]
-  (let [cap (slot-capacity d) nc (* 2 cap)]
-    (when (> (slot-bytes nc) (:len (:root d)))
-      (throw (ex-info (str "eve-disk: " nc " atom slots would pass this process's root window; raise VS_EVE_ROOT_MB") {:cap cap})))
-    (mmap/cas-i32! (root-addr d ROOT_SLOT_CAP) cap nc)
-    (ensure-root-capacity! d)))
-(defn- claim-atom-slot! [d kw]
-  (ensure-root-capacity! d)
-  ;; i starts at the hint word (slot 0 is the registry): O(1) a claim. The hint is an mmap/load-i32 and the slot it
-  ;; becomes is encoded into the registry by the Long arm of enc-scalar (MEASURED 2026-10-25, .work/l24/enc e1/e2: two
-  ;; processes claiming from the stored hint, slots 1-10 claimed and found)
-  (let [hint (mmap/load-i32 (root-addr d ROOT_SLOT_HINT))]
-    (loop [i (if (< hint 1) 1 hint)]
-      (if (>= i (slot-capacity d))
-        (do (grow-slots! d) (recur i))
-        (let [p (slot-ptr d i) cur (mmap/load-i32 p)]
-          (if (and (or (= cur NIL) (= cur 0)) (= cur (mmap/cas-i32! p cur CLAIMED)))
-            (do (mmap/store-i32! (+ p 4) (fnv-1a kw))
-                (mmap/store-i32! (root-addr d ROOT_SLOT_HINT) (inc i))   ;; a hint: a stale one only costs a scan
-                i)
-            (recur (inc i))))))))
+  (loop [attempts 0]
+    (or (try-alloc d 0)
+        (if (and (< attempts 20) (grow! d 0))
+          (recur (inc attempts))
+          (throw (ex-info "eve-disk: no class-0 block for an atom (class 0 is past this process's window; raise VS_EVE_WINDOW_MB)"
+                          {}))))))
+
+(defn- create-block-atom!
+  "A new atom block of domain d whose name hashes to name-hash (0: anonymous), holding nil — every field written (rule
+   12: a block handed out again keeps its stale bytes, which this overwrites; nothing zeroes it beforehand), then
+   counted once (eve.tally hold!, kind :atom): the caller's hold. Run in flight. Answers the block."
+  [d name-hash]
+  (let [so (alloc-atom-block! d) a (blk d so)]
+    (mmap/store-i32! a ATOM_KIND)                        ;; +0 u8 0x21, +1..+3 0
+    (mmap/store-i32! (+ a ATOM_BLOCK_PTR) NIL)           ;; +4 the root: nil
+    (mmap/store-i32! (+ a ATOM_BLOCK_HASH) name-hash)    ;; +8
+    (loop [o 12] (when (< o ATOM_BLOCK_BYTES) (mmap/store-i32! (+ a o) 0) (recur (+ o 4))))
+    (tally/hold! (:sio d) so :atom)
+    so))
+
+(defn- drop-block-count!
+  "The caller's count of atom block so let go (eve.tally drop!): at 0 it waits on this participant's zero queue."
+  [d so]
+  (with-write d #(tally/drop! (:sio d) so :atom (park-fn d))))
+
+(defn- register-name!
+  "kw -> the atom at block so in the registry, unless the name is there already (eve.atom register-name!): one swap of
+   the registry, so of participants creating one name at once exactly one registers it. The entry is the block's 0x21
+   reference, written with the creation's count standing for the registry's hold where the tally reads no 0x21
+   (:atom-ok, named-atom). Answers the loc the name has, read under the committed attempt's pin."
+  [d kw so]
+  (let [got (atom nil)
+        h {:domain d :slot (block-loc so)}]
+    (swap-loop! d 0 (fn [ctx old]
+                      ;; every attempt overwrites got: the committed one's stands
+                      (let [have (when (is-map? d old)
+                                   (when-let [raw (raw-get ctx old kw)] (registry-loc (dec-value d (first raw) (second raw)))))]
+                        (reset! got (if (some? have) have (block-loc so)))
+                        (if (some? have) old (assoc-path (assoc ctx :atom-ok #{so}) old [kw] h)))))
+    @got))
 
 (defn named-atom
-  "The atom named `kw` (\"ns/name\") in domain d — looked up in the registry (slot 0), else created (a free slot
-   claimed NIL -> CLAIMED, the registry updated): {:domain d :slot n}."
+  "The atom named `kw` (\"ns/name\") in domain d — looked up in the registry (slot 0's map: name -> a 0x21 reference, or a
+   slot index in a domain written before FORMAT-DECISIONS §13), else created as eve.atom creates one since §13: a block
+   (never a slot) made holding nil and counted once, then the name registered (register-name!). Where the tally counts
+   a 0x21 reference (counts-atom-refs?) the registry's map holds the block from then on and the creation lets its own
+   count go (eve.atom create-block-named-atom!); where it does not, the creation's count is the registry's, kept. A
+   participant that lost the name to another lets its block go and answers the winner's. {:domain d :slot loc}."
   [d kw]
   (ensure-root-capacity! d)
+  (refresh! d)
   (pin! d)
   (let [found (try (registry-get d kw) (finally (unpin! d)))]
     (if found
       {:domain d :slot found}
-      (let [slot (with-write d #(claim-atom-slot! d kw))]
-        (swap-loop! d 0 (edit-op #(e-assoc-in % [kw] slot)))
-        {:domain d :slot slot}))))
+      (let [so (with-write d #(create-block-atom! d (fnv-1a kw)))
+            loc (register-name! d kw so)]
+        (when (or (not= loc (block-loc so)) (counts-atom-refs? d so))
+          (drop-block-count! d so))
+        {:domain d :slot loc}))))
 
 (defn value
   "The atom's value, read whole under a pinned epoch."
@@ -1632,3 +1780,42 @@
 (defn update-in! [a path f & args] (edit! a #(apply e-update-in % path f args)))
 (defn assoc-in! [a path v] (edit! a #(e-assoc-in % path v)))
 (defn dissoc-in! [a path] (edit! a #(e-dissoc-in % path)))
+
+(defn new-atom
+  "A new anonymous atom of domain d holding v (eve.atom anonymous-atom!, FORMAT-DECISIONS §13): a block whose name hash
+   is 0, held by its maker's count. This host has no GC hook to let that count go when the handle is dropped (eve.gc), so
+   it is kept: the atom lives as long as its domain, as eve's does on a host without one. It is referenced by storing
+   its handle — as another atom's whole value, or (where the tally counts 0x21) inside a collection. {:domain d :slot loc}."
+  [d v]
+  (let [so (with-write d #(create-block-atom! d 0))
+        a {:domain d :slot (block-loc so)}]
+    (when (some? v)
+      (try (reset-value! a v)
+           (catch Exception e
+             ;; never published: the maker's count goes, and the block with it
+             (drop-block-count! d so)
+             (throw e))))
+    a))
+
+(defn atom-block-words
+  "The eight i32 words of the block an atom handle names, read now — [0x21 root name-hash 0 0 0 0 0] as §13 lays it
+   out — or nil for a slot atom."
+  [a]
+  (let [loc (:slot a) d (:domain a)]
+    (when (block-loc? loc)
+      (refresh! d)
+      (let [b (blk d (loc-block loc))] (mapv #(mmap/load-i32 (+ b (* 4 %))) (range 8))))))
+
+(defn atom-count
+  "The count eve.tally keeps on the block an atom handle names (its holders: eve.tally count-of), or nil for a slot atom."
+  [a]
+  (let [loc (:slot a) d (:domain a)]
+    (when (block-loc? loc)
+      (refresh! d)
+      (tally/count-of (:sio d) (loc-block loc)))))
+
+(defn atom-refs-counted?
+  "Does this build's eve.tally count a 0x21 reference a collection holds (counts-atom-refs?), asked of atom a's block?
+   false for a slot atom."
+  [a]
+  (let [loc (:slot a)] (and (block-loc? loc) (counts-atom-refs? (:domain a) (loc-block loc)))))
