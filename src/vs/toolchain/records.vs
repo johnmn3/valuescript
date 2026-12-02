@@ -230,13 +230,45 @@
     (dotimes [c 256] (aset a c (cat* "%" (subs hexd (quot c 16) (inc (quot c 16))) (subs hexd (rem c 16) (inc (rem c 16))))))
     a))
 
+(defn- safe-run
+  "the first position at or after i of a byte esc escapes (outside [a-z0-9._-]), else n — the typed loop"
+  [s i n]
+  (let [n (+ n 0)]
+    (loop [i (+ i 0)]
+      (if (>= i n)
+        n
+        (cond (< (.charCodeAt s i) 45) i
+              (< (.charCodeAt s i) 47) (recur (+ i 1))          ;; - .
+              (< (.charCodeAt s i) 48) i
+              (< (.charCodeAt s i) 58) (recur (+ i 1))          ;; 0-9
+              (< (.charCodeAt s i) 95) i
+              (< (.charCodeAt s i) 96) (recur (+ i 1))          ;; _
+              (< (.charCodeAt s i) 97) i
+              (< (.charCodeAt s i) 123) (recur (+ i 1))         ;; a-z
+              :else i)))))
+
+(declare esc-from)
+
 (defn esc
   "records.py esc: each byte outside [a-z0-9._-] (and a leading `.`) as %xx. A name with nothing to escape is returned
    as it is, and an escaped one is joined from its runs (MEASURED 2026-11-24: the per-byte join cost 0.2 ms a name —
    stamps' 80,301 dependency lines spent 22 s in it)"
   [s]
-  (let [n (count s)]
-    (loop [i 0 st 0 parts nil]
+  ;; the run of safe bytes from 0 in the typed loop (vs.toolchain.scan's shape: < tests only); a name that is all safe
+  ;; bytes, past a leading `.`, is returned with no other work (MEASURED before, 2026-12-01, bench/perfc/records-speed/
+  ;; phases.vs: 70 us a name, this loop's and / or / = tests on the boxed path every byte)
+  (let [n (count s)
+        i0 (if (< n 1) 0
+               (if (< (.charCodeAt s 0) 46) 0 (if (< (.charCodeAt s 0) 47) 0 (safe-run s 0 n))))]
+    (if (>= i0 n)
+      s
+      (esc-from s i0 n))))
+
+(defn- esc-from
+  "esc of s from byte i0 on, the bytes before it safe"
+  [s i0 n]
+  (let []
+    (loop [i i0 st 0 parts nil]
       (if (>= i n)
         (if (nil? parts) s (b/join-bytes (conj parts (subs s st n))))
         (let [c (.charCodeAt s i)]
@@ -1284,6 +1316,30 @@
             (die 1 (cat* "records: import kind " (str k))))]
     [e (and (= mod "l") (= k 3))]))
 
+(defn- next-gget
+  "from p, the first instruction of [p be) of s that is a global.get (0x23) or of op-class 9 (step's general rule),
+   else be — in the typed loop (vs.toolchain.scan's shape: < / >= tests, nested loops, an aget of the parameter oc)"
+  [s p be oc]
+  (let [e (+ be 0)]
+    (loop [p (+ p 0)]
+      (if (>= p e)
+        e
+        (if (< (.charCodeAt s p) 0x23)
+          (cond (< (aget oc (.charCodeAt s p)) 1) (recur (+ p 1))
+                (< (aget oc (.charCodeAt s p)) 2) (recur (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
+                (< (aget oc (.charCodeAt s p)) 3)
+                (recur (loop [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
+                         (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
+                :else p)
+          (if (< (.charCodeAt s p) 0x24)
+            p
+            (cond (< (aget oc (.charCodeAt s p)) 1) (recur (+ p 1))
+                  (< (aget oc (.charCodeAt s p)) 2) (recur (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
+                  (< (aget oc (.charCodeAt s p)) 3)
+                  (recur (loop [q (loop [q (+ p 1)] (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1))))]
+                           (if (< (.charCodeAt s q) 128) (+ q 1) (recur (+ q 1)))))
+                  :else p)))))))
+
 (defn- session-form
   "canonical bytes and its leaf count -> [the session's form, the sites]: leaf k's `global.get k` as a 5-byte
    `i32.const` placeholder(k), the leaf imports dropped; sites[k] the offsets of leaf k's 5-byte immediates in the form"
@@ -1309,13 +1365,16 @@
                                                ;; as one run (MEASURED 2026-11-24: a piece an instruction was
                                                ;; most of linkstream's 130 s)
                                                (let [[pieces rel]
-                                                     (loop [p is cut bs base 0 pieces [] rel []]
-                                                       (if (>= p be) [(conj pieces (subs s cut be)) rel]
-                                                           (let [q (step s p)]
-                                                             (if (= (.charCodeAt s p) 0x23)
-                                                               (let [g (wasm/uleb s (inc p)) off (+ base (- p cut))]
-                                                                 (recur q q (+ off 6) (conj pieces (subs s cut p) "A" (enc-s5 (+ placeholder (* 8 g)))) (conj rel [g (inc off)])))
-                                                               (recur q cut base pieces rel)))))
+                                                     ;; next-gget walks to the next global.get (or an op-class-9 opcode, which
+                                                     ;; step takes here) in the typed loop: step a call an instruction was ~1 us
+                                                     (loop [p0 is cut bs base 0 pieces [] rel []]
+                                                       (let [p (next-gget s p0 be op-class)]
+                                                         (if (>= p be) [(conj pieces (subs s cut be)) rel]
+                                                             (let [q (step s p)]
+                                                               (if (= (.charCodeAt s p) 0x23)
+                                                                 (let [g (wasm/uleb s (inc p)) off (+ base (- p cut))]
+                                                                   (recur q q (+ off 6) (conj pieces (subs s cut p) "A" (enc-s5 (+ placeholder (* 8 g)))) (conj rel [g (inc off)])))
+                                                                 (recur q cut base pieces rel))))))
                                                      nb (b/join-bytes pieces)]
                                                  (conj out [nb rel])))
                                              [])
@@ -1385,6 +1444,35 @@
   [root]
   (reduce (fn [t [_ _ raw]] (reduce (fn [t l] (if (starts? l "inline ") (conj t (subs l 7)) t)) t (lines raw))) #{} (all-defs root)))
 
+(defn- bundle-entry-parts
+  "a module's bundle entry as a vector of its parts: 1 · form · kind · name · each leaf (length · bytes · its sites, a
+   count then each) · the module (length · bytes) · when it has an arity, 10 · the arity — built in a transient vector
+   (MEASURED before, 2026-12-01: concat / mapcat over the leaves and their sites, a lazy step each, ~28 us)"
+  [form kind nm lv sites mod arity]
+  (let [lv (vec lv) sites (vec sites) k (min (count lv) (count sites))
+        v (transient [(b/uleb 1) (b/uleb form) (b/uleb kind) (b/uleb (count nm)) nm (b/uleb (count lv))])
+        v (loop [g 0 v v]
+            (if (< g k)
+              (recur (inc g) (reduce (fn [v x] (conj! v (b/uleb x)))
+                                     (conj! (conj! (conj! v (b/uleb (count (nth lv g)))) (nth lv g)) (b/uleb (count (nth sites g))))
+                                     (nth sites g)))
+              v))
+        v (conj! (conj! v (b/uleb (count mod))) mod)]
+    (persistent! (if (some? arity) (conj! (conj! v (b/uleb 10)) (b/uleb arity)) v))))
+
+(defn- stream-entry-bytes
+  "a module's entry in a link stream: 1 · form · kind · name · its leaves (each placeholder(g) · length · bytes) · the
+   module's length — built in a transient vector and joined once (MEASURED before, 2026-12-01: concat / mapcat over the
+   leaves, a lazy step each, ~28 us)"
+  [form kind nm lv mod]
+  (let [lv (vec lv) k (count lv)
+        v (transient [(b/uleb 1) (b/uleb form) (b/uleb kind) (b/uleb (count nm)) nm (b/uleb k)])
+        v (loop [g 0 v v]
+            (if (< g k)
+              (recur (inc g) (conj! (conj! (conj! v (b/uleb (+ placeholder (* 8 g)))) (b/uleb (count (nth lv g)))) (nth lv g)))
+              v))]
+    (join-vec (persistent! (conj! v (b/uleb (count mod)))))))
+
 (defn bundle
   "records.py bundle: THE INSTALL's input (boot.vs ses_install, \"VSRB\" 1) for the named definitions, deps first
    (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
@@ -1410,13 +1498,8 @@
                           lf)
                      parts (reduce (fn [parts [m mod lv sites]]
                                      (let [nm (mod-name m r)]
-                                       (into parts
-                                             (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
-                                                     (mapcat (fn [leaf ss] (concat [(b/uleb (count leaf)) leaf (b/uleb (count ss))] (map b/uleb ss))) lv sites)
-                                                     [(b/uleb (count mod)) mod]
-                                                     (if (present m "arity")
-                                                       [(b/uleb 10) (b/uleb (+ (get m "arity") (if (present m "rest") 0x10000 0)))]
-                                                       [])))))
+                                       (into parts (bundle-entry-parts form (get m "kind") nm lv sites mod
+                                                                       (when (present m "arity") (+ (get m "arity") (if (present m "rest") 0x10000 0)))))))
                                    parts mods)
                      parts (reduce (fn [parts [m _ _ _]]
                                      (if (present m "cid")
@@ -1508,18 +1591,15 @@
                                          lv (leaves-of r (get m "role"))
                                          nm (mod-name m r)]
                                      (write-bytes! (cat* outd "/m" (str k) ".wasm") mod)
-                                     [(conj rec (b/join-bytes
-                                                 (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
-                                                         (mapcat (fn [g leaf] [(b/uleb (+ placeholder (* 8 g))) (b/uleb (count leaf)) leaf]) (range) lv)
-                                                         [(b/uleb (count mod))])))
+                                     [(conj rec (stream-entry-bytes form (get m "kind") nm lv mod))
                                       (inc k)
                                       (if (present m "cid") (conj clos [(get m "cid") (get m "capc") (get m "argc")]) clos)
                                       unmatched]))
                                  [rec k clos unmatched] (:mods r))))
                             [[] k [] unmatched] (map-indexed vector defs))
-                           tail (b/join-bytes (concat [(b/uleb 2) (b/uleb (count clos))]
-                                                      (mapcat (fn [[cid a c]] [(b/uleb (count cid)) cid (b/uleb a) (b/uleb c)]) clos)
-                                                      [(b/uleb 0)]))]
+                           tail (join-vec (persistent! (conj! (reduce (fn [v [cid a c]] (conj! (conj! (conj! (conj! v (b/uleb (count cid))) cid) (b/uleb a)) (b/uleb c)))
+                                                                      (transient [(b/uleb 2) (b/uleb (count clos))]) clos)
+                                                              (b/uleb 0))))]
                        [(conj (into parts rec) tail) k (+ ndefs (count defs)) unmatched]))))
              [[] 0 0 []] corpus-order)
             allrec (b/join-bytes parts)]
@@ -1548,15 +1628,12 @@
 (defn- stream-entry
   "a stream record entry (tag 1) of module m of record r, form `form`, with its session-form bytes mod"
   [form m r mod lv]
-  (let [nm (mod-name m r)]
-    (b/join-bytes (concat [(b/uleb 1) (b/uleb form) (b/uleb (get m "kind")) (b/uleb (count nm)) nm (b/uleb (count lv))]
-                          (mapcat (fn [g leaf] [(b/uleb (+ placeholder (* 8 g))) (b/uleb (count leaf)) leaf]) (range) lv)
-                          [(b/uleb (count mod))]))))
+  (stream-entry-bytes form (get m "kind") (mod-name m r) lv mod))
 
 (defn- closures-entry [clos]
-  (b/join-bytes (concat [(b/uleb 2) (b/uleb (count clos))]
-                        (mapcat (fn [[cid a c]] [(b/uleb (count cid)) cid (b/uleb a) (b/uleb c)]) clos)
-                        [(b/uleb 0)])))
+  (join-vec (persistent! (conj! (reduce (fn [v [cid a c]] (conj! (conj! (conj! (conj! v (b/uleb (count cid))) cid) (b/uleb a)) (b/uleb c)))
+                                        (transient [(b/uleb 2) (b/uleb (count clos))]) clos)
+                                (b/uleb 0)))))
 
 (defn- record-modules "[[m mod lv] …] of a record: each module's session form and leaves" [d r]
   (mapv (fn [m] (let [lv (leaves-of r (get m "role"))]

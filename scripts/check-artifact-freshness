@@ -7,14 +7,14 @@
 #
 # WHY. An artifact that silently falls behind its sources is the failure this line exists to make visible: the
 # battery prints it on every run. The shipped artifact is made by THE LINK from the checked-in records tree
-# (`records.py linkstream`, then the link's passes ending in `pairlink` over the template cut), and this gate
+# (`vs.toolchain.records` linkstream, then the link's passes ending in `pairlink` over the template cut), and this gate
 # measures that provenance, recorded in the manifest's `generation` block.
 #
 # BY-FORM LANDINGS (2026-10-22): the shipped pair is now produced by-form from the checked-in records tree
-# (vs/records; vs/toolchain/records.py linkstream -> the link's passes; manifest method=by-form). A by-form
+# (vs/records; vs/toolchain/records.vs linkstream -> the link's passes; manifest method=by-form). A by-form
 # manifest carries no generation claim, so for it the fixed-point clause reads (2026-10-25, M0: it voted STALE on every by-form landing
 # until then — the verdict tested gen2 == gen3 whatever the method) and this line reads with the by-form reason and the battery prints
-# it, not gated; the binding currency checks are records.py check / verify. The generation readings below apply
+# it, not gated; the binding currency checks are the records tool's check / verify (toolchain/records.vs). The generation readings below apply
 # to pre-flip landings measured at their own rev.
 #
 # WHAT (all at <rev>, content-based — no commit-graph walk is needed, so a shallow clone measures the same):
@@ -22,7 +22,7 @@
 #   2. the artifact IS a fixed point: generation gen2 == gen3 == the artifact's sha256;
 #   3. no corpus drift, READ FROM THE RECORDS (Act 3 U3.4): the records tree the pair was linked from (vs/records at the
 #      commit that last changed the manifest — the landing) holds one record per definition, each with the span digest of
-#      the form it was compiled from; at <rev>, every such span must still be a top-level form of its source (records.py
+#      the form it was compiled from; at <rev>, every such span must still be a top-level form of its source (vs.toolchain.records
 #      split_forms), and every form of a corpus file at <rev> that is neither a form of that file at the landing nor any
 #      record's span is NEW. A changed form names its definition (CHANGED-DEF), a new one its head (NEW-FORM); a comment
 #      or whitespace edit outside every form changes no form and is no drift. A landing with no records tree (before the
@@ -334,7 +334,7 @@ g2, g3 = gen.get('gen2', {}).get('sha256'), gen.get('gen3', {}).get('sha256')
 if gen.get('method') == 'by-form':
     # a by-form landing makes no generation claim (the header's BY-FORM LANDINGS): the clause reads with its reason and
     # decides nothing; corpus drift, the kept members, the orphans, the core and the sidecars below still do
-    rows.append(f"  by-form: no generation claim (records {str(gen.get('records'))[:16]}; the currency checks are records.py check / verify)")
+    rows.append(f"  by-form: no generation claim (records {str(gen.get('records'))[:16]}; the currency checks are toolchain/records.vs check / verify)")
 elif not (g2 and g2 == g3 == wsha):
     stale.append('fixed-point'); rows.append(f"  NOT A FIXED POINT: gen2 {str(g2)[:16]} gen3 {str(g3)[:16]} artifact {wsha[:16]}")
 else:
