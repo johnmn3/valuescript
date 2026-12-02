@@ -1,1 +1,5 @@
-GAP: rx+lib drop list was empty
+GAP: inspect warmup did not produce vs-edit/inspect-*.wasm
+GAP: inspect warmup did not produce vs-edit/inspect-host-*.wasm
+GAP: inspect warmup did not produce vs-edit/inspect-cf_sim-*.wasm
+GAP: inspect warmup did not produce vs-edit/inspect-blob_broker-*.wasm
+GAP: inspect warmup did not produce vs-edit/inspect-thread_runtime-*.wasm

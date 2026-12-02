@@ -1,9 +1,1 @@
-GAP: core+lib derive failed
-GAP: core+rx derive failed
-GAP: core+rx+lib derive failed
-GAP: attach-sourcemap compile failed
-GAP: eval-any compile failed
-GAP: eval-snap compile failed
-GAP: REPL compile/run failed (exit 1)
-GAP: gate fixture compile failed (exit 2)
-GAP: gate fixture run failed (exit 2)
+GAP: windows-x86_64 AOT object build or pack failed; shipping binaries only if present
