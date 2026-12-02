@@ -1,0 +1,37 @@
+load 1.38 2.14 1.82 1/124 5333
+ROW long-add 4999950000 med 0.37318 min 0.37291
+ROW double-add 150000.0 med 0.6206 min 0.61478
+ROW double-mul-add 499.9999999999712 med 1.82938 min 1.82653
+ROW double-cmp 99998 med 1.83656 min 1.83603
+ROW defn-call-long 5000250000 med 0.4663 min 0.46402
+ROW defn-call-double 499.9999999999712 med 1.82727 min 1.82661
+ROW closure-call 5000650000 med 0.54277 min 0.52958
+ROW hof-call 5000250000 med 0.41367 min 0.41315
+ROW protocol-mono 5000250000 med 1404.10627 min 1382.4536
+ROW protocol-bi 4999950000 med 1402.24665 min 1395.10092
+ROW multimethod-call 150000 med 16164.33781 min 15054.81542
+ROW kw-lookup 200000 med 0.00722 min 0.00585
+ROW map-get-int 49950000 med 3062.19893 min 2898.33591
+ROW map-assoc 1000 med 2024.3243 min 1990.05434
+ROW vec-nth 49950000 med 807.23809 min 746.25719
+ROW vec-conj 100000 med 1072.9312 min 1037.46809
+ROW vec-assoc 1000 med 25842.87516 min 25641.88452
+ROW record-field 500000 med 850.52938 min 848.90673
+ROW record-new 200000 med 10391.1973 min 10352.56428
+ROW str-concat 588890 med 1314.1212 min 1307.22641
+ROW char-scan 14300 med 1136.66438 min 1135.26321
+ROW aget-long 0 med 8.97296 min 8.88293
+ROW aset-long 99999 med 8.81736 min 8.57864
+ROW list-walk 49950000 med 5741.78893 min 5611.44686
+ROW vec-seq-walk 49950000 med 4493.71917 min 4320.90898
+ROW vec-reduce 49950000 med 1473.95462 min 1347.80404
+ROW lazy-map-reduce 5000250000 med 9.25309 min 8.85955
+ROW atom-swap 4999950000 med 5175.00181 min 5106.29968
+ROW alloc-vec2 200000 med 0.00614 min 0.00581
+ROW alloc-map2 200000 med 0.00596 min 0.00576
+ROW kw-eq 100000 med 22.06243 min 21.65892
+DONE
+
+real	1m32.426s
+user	1m29.356s
+sys	0m0.129s

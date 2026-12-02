@@ -1,0 +1,60 @@
+== jvm 12:38:13 PM ET load 1.07 1.09 1.26
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41957 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+ROW long-add 499999500000 med 0.627264 min 0.595184
+ROW char-scan 143000 med 1.551356 min 1.505543
+ROW char-at-0 1000000 med 0.987416 min 0.932568
+ROW char-at-999 0 med 0.677739 min 0.66989
+ROW char-nth 143000 med 6.747207 min 6.640073
+ROW char-at-only 1000000 med 1.30975 min 1.300604
+ROW char-eq-only 1000000 med 0.997086 min 0.981182
+ROW kw-eq 1000000 med 0.272444 min 0.257777
+ROW kw-ident 1000000 med 0.269379 min 0.252024
+ROW kw-eq-arg 1000000 med 1.141687 min 0.261179
+ROW bool-branch 1000000 med 0.299679 min 0.284564
+ROW list-walk 499500000 med 7.725149 min 7.613367
+ROW list-next-only 1000000 med 6.756062 min 6.348252
+ROW list-first-only 0 med 4.693995 min 4.587021
+ROW list-rest-walk 1000000 med 6.943741 min 6.670337
+ROW vec-seq-walk 499500000 med 21.496174 min 14.38219
+ROW vec-next-only 1000000 med 15.408904 min 12.86016
+ROW vec-seq-only 1000000 med 20.066352 min 19.665413
+ROW atom-swap 499999500000 med 27.426845 min 21.908519
+ROW atom-swap-small 500000 med 16.885329 min 16.773403
+ROW atom-swap-zero 0 med 15.820543 min 15.701961
+ROW atom-reset 999999 med 11.873123 min 11.741517
+ROW atom-reset-small 575 med 11.064993 min 10.995851
+ROW atom-deref 7000000 med 8.069571 min 7.475342
+ROW volatile-swap 499999500000 med 11.204353 min 10.89617
+DONE
+== jvm-noEA 12:38:17 PM ET load 1.06 1.09 1.26
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41957 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+ROW long-add 499999500000 med 8.685447 min 4.631378
+ROW char-scan 143000 med 4.92852 min 4.30892
+ROW char-at-0 1000000 med 11.374852 min 11.074966
+ROW char-at-999 0 med 3.226083 min 3.114886
+ROW char-nth 143000 med 11.268384 min 10.202416
+ROW char-at-only 1000000 med 4.312531 min 4.260573
+ROW char-eq-only 1000000 med 3.630377 min 3.240162
+ROW kw-eq 1000000 med 3.429157 min 2.874288
+ROW kw-ident 1000000 med 3.040178 min 2.946118
+ROW kw-eq-arg 1000000 med 3.185823 min 3.085272
+ROW bool-branch 1000000 med 3.601849 min 3.334899
+ROW list-walk 499500000 med 13.502535 min 8.25827
+ROW list-next-only 1000000 med 6.838708 min 5.245544
+ROW list-first-only 0 med 8.29493 min 7.949288
+ROW list-rest-walk 1000000 med 6.992453 min 6.81053
+ROW vec-seq-walk 499500000 med 17.213847 min 16.849642
+ROW vec-next-only 1000000 med 13.122162 min 11.617742
+ROW vec-seq-only 1000000 med 19.46495 min 14.974281
+ROW atom-swap 499999500000 med 22.849566 min 22.174402
+ROW atom-swap-small 500000 med 22.679477 min 20.87222
+ROW atom-swap-zero 0 med 18.134509 min 17.12669
+ROW atom-reset 999999 med 11.799668 min 11.358187
+ROW atom-reset-small 575 med 14.489135 min 13.032969
+ROW atom-deref 7000000 med 7.140437 min 5.896911
+ROW volatile-swap 499999500000 med 13.870913 min 12.571789
+DONE
+== end 12:38:22 PM ET load 1.06 1.08 1.25
+Q6-DONE
