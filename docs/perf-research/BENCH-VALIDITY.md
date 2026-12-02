@@ -1,8 +1,17 @@
 # Does the scoreboard measure what it claims? — perf research Q3
 
 Bench seat, 2026-12-02. Owner of RESEARCH-PLAN.md §1 Q3. Every number names its tree, engine, box, command and
-process count; "unknown until measured" where nothing was measured. **DRAFT: sections marked PENDING are not yet
-measured.**
+process count; "unknown until measured" where nothing was measured.
+
+**The result in one table** (§4: fresh clone, fresh cache, 3 processes a side, answers 31/31 on both engines):
+
+| | native (warm; the product path) | wasmtime leg |
+|---|---|---|
+| RESEARCH-PLAN §0.1, the tool before this work (30 rows; crashed on its table) | not scored | ×17.7 |
+| the fixed tool, the rows as first written | ×8.1 | ×15.7 |
+| **the fixed tool, the four rows fixed** | **×22.3** | **×28.2** |
+
+The ×8.1 was three rows that did no work; the ×22.3 is the number to plan against.
 
 Box for everything below unless said: session `vm`, Intel Xeon @ 2.10 GHz, 4 cores, 15 GB; wasmtime 45.0.1; openjdk
 21.0.13.1; Clojure CLI 1.12.7 (the plan's 1.12.0 was not installed on this box); native engine = the pinned
@@ -95,13 +104,23 @@ in the next run.
 What VS's own compiler does to the literal forms is a real optimization. But a row that measures it measures the
 optimizer on a constant, not a lookup or an allocation. On native the bare `+ 2` loop also reaches ~0 ns.
 
-### 3.2 kw-eq is unfair the OTHER way — the JVM folds it. FIX PENDING (its gate is running)
+### 3.2 kw-eq was unfair the OTHER way — the JVM folded it. FIXED.
 
-JVM kw-eq 0.163 ns is the bare loop: C2 folds `(= k :a)` where `k` is the constant `:a`. With escape analysis off it
-reads 3.38 ns (`runs-2026-12-02/v1/jvm-prim.log`). VS does the compare, 21.5 ns native: `=` of a keyword literal
-lowers to `identical?` (analyzer.vs kw-eq-form), still a call. The baseline's ×132 compares a call to nothing. The
-candidate fix passes the keyword as an argument built at run time (`kw-eq-arg` in `bench/perfc/q6_gates.clj`).
-PENDING: its numbers.
+JVM kw-eq 0.163 ns was its bare loop: C2 folds `(= k :a)` where `k` is the constant `:a`. With escape analysis off it
+read 3.38 ns (`runs-2026-12-02/v1/jvm-prim.log`). VS did the compare, 21.5 ns native: `=` of a keyword literal lowers
+to `identical?` (analyzer.vs kw-eq-form), still a call. The baseline's ×132 compared a call to nothing.
+
+Gate (`bench/perfc/q6_gates.clj`, `runs-2026-12-02/q6-gates/`; one process an engine), ns an operation:
+
+| | VS native | VS leg | JVM | JVM, EA off | native ÷ JVM |
+|---|---|---|---|---|---|
+| kw-eq as written (`k` a let constant) | 21.1 | 26.7 | 0.27 | 3.43 | ×78 |
+| `(identical? k :a)`, `k` a let constant | 20.6 | 26.0 | 0.27 | 3.04 | ×76 |
+| **`(= k :a)`, `k` an argument made at run time** | **24.7** | **26.2** | **1.14** | 3.19 | **×22** |
+
+**Fix (prim_rows.clj, the row name kept):** kw-eq takes the keyword as an argument, made in `-main` by
+`(keyword (str "a"))`. Both sides now compare. This one makes VS look better (×132 → ×19–22), because the old row
+charged VS for work the JVM had deleted; the three fixes of §3.1 make it look worse by far more.
 
 ### 3.3 The JVM at n = 1,000,000; its JIT tier; escape analysis
 
@@ -139,7 +158,7 @@ From the baseline (`runs-2026-12-02/baseline/run.log`, 3 processes a side, the b
 | verdict | rows |
 |---|---|
 | **fixed** (measured no work on either side) | kw-lookup, alloc-vec2, alloc-map2 — §3.1 |
-| **unfair to VS, fix pending** (the JVM folds a constant) | kw-eq — §3.2 |
+| **fixed** (the JVM folded a constant; VS did the work) | kw-eq — §3.2 |
 | **valid** | long-add, double-add, double-mul-add, double-cmp, defn-call-long, defn-call-double, closure-call, hof-call, protocol-mono, protocol-bi, multimethod-call, map-get-int, map-assoc, vec-nth, vec-conj, vec-assoc, record-field, record-new, str-concat, char-scan, aget-long, aset-long, list-walk, vec-seq-walk, vec-reduce, lazy-map-reduce, atom-swap |
 
 "Valid" means:
@@ -151,3 +170,56 @@ From the baseline (`runs-2026-12-02/baseline/run.log`, 3 processes a side, the b
 
 The double rows read the same on all three engines (0.62 / 1.9 / 1.9 ns). That is a hardware latency chain, not a
 fold.
+
+## 4. The corrected baseline
+
+The fixed tool on the fixed rows. Tree: `bench/research` 3e384b41c87d (main 82d7f54737 + the bench files), fresh
+depth-1 clone, fresh `XDG_CACHE_HOME`; 3 processes a side after one untimed prime per engine; 12:55–1:13 PM ET; load
+0.87 → 1.38 (the research's read-only analysts were reading files on the box during the run; the spreads below are as
+tight as §3.4's). Command: `vs-aot --host --inherit-env --dir /::/ scoreboard.wasm --root <clone> --engine both
+--runs 3 --cache <fresh>`. Receipts: `bench/perfc/runs-2026-12-02/baseline-fixed-rows/{run.log,rows.tsv}`.
+
+**GEOMEAN VS÷JVM: native ×22.3 · wasmtime ×28.2 · 31 rows · answers 31/31 on both.**
+
+| row | native ns [lo–hi] | ÷JVM | leg ns | ÷JVM | JVM ns |
+|---|---|---|---|---|---|
+| record-new | 10,450 [10,387–11,638] | ×1,424 | 12,382 | ×1,688 | 7.3 |
+| char-scan | 1,136 [1,133–1,283] | ×842 | 1,382 | ×1,025 | 1.3 |
+| list-walk | 5,619 [5,393–6,098] | ×685 | 5,820 | ×709 | 8.2 |
+| multimethod-call | 14,500 [14,431–14,781] | ×563 | 16,374 | ×636 | 25.8 |
+| alloc-map2 (fixed) | 8,009 [7,748–8,600] | ×510 | 9,207 | ×587 | 15.7 |
+| vec-assoc | 26,636 [25,355–26,681] | ×365 | 30,142 | ×413 | 73.0 |
+| protocol-mono | 1,408 [1,381–1,458] | ×365 | 1,540 | ×399 | 3.9 |
+| vec-seq-walk | 4,266 [4,245–4,632] | ×255 | 4,414 | ×264 | 16.7 |
+| record-field | 955 [924–973] | ×234 | 994 | ×244 | 4.1 |
+| vec-reduce | 1,284 [1,282–1,399] | ×231 | 1,409 | ×254 | 5.5 |
+| atom-swap | 5,298 [5,008–5,347] | ×222 | 5,621 | ×236 | 23.9 |
+| alloc-vec2 (fixed) | 2,291 [2,110–2,529] | ×159 | 2,503 | ×174 | 14.4 |
+| protocol-bi | 1,393 [1,378–1,478] | ×127 | 1,538 | ×141 | 10.9 |
+| map-get-int | 2,875 [2,759–3,013] | ×120 | 2,920 | ×122 | 24.0 |
+| kw-lookup (fixed) | 745 [739–749] | ×65 | 849 | ×74 | 11.5 |
+| vec-nth | 730 [718–776] | ×64 | 821 | ×72 | 11.4 |
+| vec-conj | 1,246 [1,079–1,257] | ×39 | 1,250 | ×39 | 31.9 |
+| str-concat | 1,277 [1,269–1,288] | ×22 | 1,481 | ×25 | 58.9 |
+| kw-eq (fixed) | 20.0 [19.8–25.9] | ×19 | 26.1 | ×25 | 1.0 |
+| map-assoc | 2,080 [2,008–2,276] | ×18 | 2,147 | ×19 | 115.0 |
+| aset-long | 8.6 [8.5–9.1] | ×9.0 | 11.6 | ×12 | 0.96 |
+| aget-long | 8.9 [8.8–9.0] | ×7.1 | 11.9 | ×9.6 | 1.2 |
+| double-add | 0.616 | ×0.99 | 0.622 | ×1.0 | 0.624 |
+| double-mul-add | 1.8 | ×0.98 | 1.8 | ×0.98 | 1.9 |
+| double-cmp | 1.8 | ×0.98 | 1.9 | ×1.0 | 1.9 |
+| long-add | 0.373 | ×0.82 | 1.7 [0.97–1.8] | ×3.7 | 0.454 |
+| defn-call-double | 1.9 | ×0.39 | 1.8 | ×0.38 | 4.8 |
+| lazy-map-reduce | 8.5 | ×0.39 | 11.1 | ×0.50 | 22.0 |
+| hof-call | 0.466 | ×0.11 | 1.3 | ×0.30 | 4.4 |
+| defn-call-long | 0.467 | ×0.10 | 1.2 | ×0.25 | 4.9 |
+| closure-call | 0.540 | ×0.03 | 1.3 | ×0.07 | 18.9 |
+
+Reading it:
+- 9 rows are at or under the JVM on native (the typed loops and the direct calls); 22 are over it, 20 of those by
+  ×18 or more. The geomean is those 20 rows.
+- Leg ÷ native per row: ×0.98–×1.02 on the double rows and vec-conj (even); ×1.02–×1.22 on the runtime rows (the
+  same runtime code on both engines); ×1.30–×1.35 on kw-eq, lazy-map-reduce and the array rows; ×2.5–×2.9 on the
+  direct-call rows (closure-call, defn-call-long, hof-call). No row is faster on the leg beyond the spread.
+- One leg outlier: long-add read 1.7 ns [0.97–1.8] here against 0.925 [0.922–1.0] in the first baseline — a
+  two-level reading on the leg (0.92 or 1.7), cause unknown until measured; it moves the leg's geomean by under 2 %.
