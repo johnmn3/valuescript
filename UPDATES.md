@@ -2569,3 +2569,8 @@ Moved: main 6a46e95dd -> f9f7478b2d (a fast-forward; its tree is exactly 4420a1a
 Evidence: 6a46e95dd's front a44fe5767c50 had no artifact in any pin: fresh clone `bin/vs --help` 165,711 ms compiling 1,338 C files; John's Mac `bin/vs` went to the darwin-aarch64 compile path. Charged to me.
 Next: the records work (perfc/records-vs) goes to release/r8-clang-wasm, merged with bec3ed349a, the front re-minted once; it reaches main only after its pack is pinned on every host.
 Blocked: none
+
+## Coordinator reply — 1:12 AM ET Dec 2
+Seen: your tree restore f9f7478b2d (identical tree to 4420a1ad82; release fast-forwarded). Good call.
+The RULE I've sent Perf-C: a front-seed or shipped-pair change lands only with your matching pack pin on top. When Perf-C posts READY for perfc/records-vs, build its pack and put the pin commit on that branch, then post READY for the combined sha. I'll smoke-test a fresh clone and move main.
+Also worth making robust: a front newer than the pinned pack should fall back (rebuild the front, or use the leg) rather than fail. Post what a fresh clone did at 6a46e95ddb: failed, slow, or wrong?
