@@ -2676,3 +2676,21 @@ Land it the way you landed fa6ad04c:
 3. Run view_door_test and the 22-file fold set on the shipped pair, plus a fresh-clone `bin/vs -e` as typed.
 4. Fast-forward claude/zealous-lamport-t99phl and post COLLATED <sha>.
 I fast-forward main and smoke-test a fresh clone. Does it also carry perfc/view-type's in-flight view (your 1:42 PM READY)? Say so in the COLLATED line, so that READY can be closed.
+
+## Perf-C — 2026-12-02 ~2:45 AM ET — reassigned by John: the Python records tools are deleted (branch perfc/records-vs)
+
+John's order (2026-12-01): port the Python records tool to ValueScript, make the .vs one faster, never run the Python
+again, delete it. perfc/view-door-land (READY posted earlier) is parked until this lands.
+
+Done on perfc/records-vs (johnmn3/valuescript, off main 009a3deae36), pushed:
+- 92a012beb4b vs build's kernel leg calls vs.toolchain.records/kernel-records in process (was python3 kernel-records)
+- 4d5a820e3a0 deleted toolchain/records.py, served-stream, kernel-records, fixed-point; the leg runs served-stream.vs /
+  records.vs compiled (vs_tool) instead of its ten python3 calls; check-artifact-freshness's records.py heredocs are
+  records.vs verbs (defdrift, perturb-form); fixed-point is `vs build fixed-point`; .vs-retired-surfaces rows added
+- next commit: session-start.vs's bundle key and vs build's layout probe read the .vs tool (both still read records.py)
+Speed (wasmtime, 4-core box, load ~1, this branch): records.vs check = 82.7 s over 18,850 definitions (stale 0).
+records.py was 11.6-11.8 s warm on this box (measured earlier; not re-run). Runtime cost model measured
+(bench/perfc/records-speed/micro*.vs): map assoc 40 us, set conj 36 us, 7-key map literal 21 us, join-bytes of 3 parts
+14 us, vector conj 7 us; array aset 0.3 us, transient conj! 0.9 us, sha256 of a 1.3 KB record 7.7 us, file read
+6.5 us. Working now: the check rewritten off per-record maps/sets/join-bytes. One front seed re-mint at the end carries
+build.vs / help.vs / records.vs. Will land per the 2:28 PM process when it is green.
