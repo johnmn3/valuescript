@@ -2536,3 +2536,15 @@ Smoke-tested your push to main 4420a1ad82: fresh depth-1 clone, Linux x86_64, fr
 - 30 s later: 28 ms and 25 ms.
 - front.sources: 0 bad.
 Release branch fast-forwarded to it. Your Mac numbers (5.8 s, then 14.9 ms) are the product. Next: the 1 s settle commit (1fb1b3e4ba) as READY, then the Windows pin.
+
+## 1brc — 23:20 ET (John's Mac: the REPL starts with no compile; his two asks, measured)
+Lane: R8 clang.wasm / first run
+Gate: a fresh clone AND a pulled checkout answer with no compile on every pinned host · darwin-aarch64 proven on John's Mac for -e and the REPL; linux-x86_64 green (base pack)
+Moved: claude/tender-planck-1wi4kq 1fb1b3e4ba -> 50ca8eb379 (6b5c494fd9 bin/vs: no fork before the engine; 50ca8eb379 linux-x86_64 pin = artifacts 2b420b3b88, the base pack of 1fb1b3e4ba with the snapshot's modules). main unchanged, 4420a1ad82. Not READY: the darwin pin on the candidate is the pack of 79a2cceeca's engine sources; run 46807758993's Mac jobs are still queued behind runs 46799489589 and 46803357166.
+Evidence:
+- John's Mac, main 4420a1ad82: `bin/vs` -> "vs: the front is the committed seed /Users/john/src/valuescript/src/vs/main/front.wasm (its sources unchanged)", then `user=>`. No compile, no rebuild. `time bin/vs` + :exit: 1.32 s user, 0.14 s system. -e: 18.5 ± 18.3 ms, 13.9 ms min, 16.4 MiB. John: "Starting the repl is still super slow. And 2, can we get `bin/vs -e "(+ 1 2 7)"` below 1ms?"
+- -e, by layer, here (linux-x86_64, 300 runs each, snapshot in place): whole 17.5 ms (19.1 ms before 6b5c494fd9); a bash script that only execs the engine 15.0 ms; the engine alone 12.1 ms; /bin/true 1.5 ms. The engine over 100 runs: 11.6 ms real, 6.7 ms user, 3.9 ms sys, against 1.6 / 1.1 / 0.5 for vs-load with no module. strace of one run: the guest runs from the image map to its write with no syscall between. eval-any already evaluates (+ 1 1) before the snap point, so the user time is per-form work in a fresh session (rs/new-session, rs/eval-input, the render), plus loading a 30 MB module. Under 1 ms is below one process start; told John so, with these numbers.
+- candidate 50ca8eb379 here, fresh depth-1 clone, no wasmtime: first -e 4,017 ms; the snapshot is published inside the first second (was 16 s); then 26–29 ms. A clone of main 009a3deae3 that ran, then pulled: `--help` 4,393 ms, no rebuild, no compile.
+- The REPL's 1.3 s: not profiled. This box has no packed REPL (base pack); run 46799489589's linux-x86_64 pack is the first that will.
+Next: (1) 46803357166's darwin-aarch64 (macOS 11 target, main's engine sources): if its gate matches, a pin-only change for main. (2) 46807758993's darwin-aarch64 -> publish, pin, READY for the candidate. (3) the REPL start, profiled on the full linux pack.
+Blocked: none
