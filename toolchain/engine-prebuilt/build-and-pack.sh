@@ -243,6 +243,19 @@ compile_tool() { # compile_tool <src.vs> <out.wasm> <label>
 packc="${TMPDIR:-/tmp}/engine-prebuilt-compile-$$"
 mkdir -p "$packc" "$aot/prebuilt/eval-any" "$aot/prebuilt/tools"
 export XDG_CACHE_HOME="$packc"
+# THE OBJECT CACHE OUTLIVES THE PACK (John 2026-12-02: "Why are we recompiling the whole world every time?"). vs-aot
+# keeps each C file's object under its text's hash (vs-aot.c header: <cache>/.objects/<host>.<recipe8>/<sha256>.o), so
+# that store is content-addressed and safe to share between packs and with bin/vs. Kept in the per-run cache above, it
+# started empty every run and every pack compiled every file: MEASURED 2026-12-02, the linux pack of 1fba71fdf8c, 10
+# lines from 2de18ee7c99's (repl/host.vs, vs.c): front.wasm 1336 of 1336 files compiled, valuescript.wasm 1009 of 1011,
+# 3244 in all, 4650 s. Now the store is the one bin/vs fills (VS_PACK_OBJECTS moves it); only changed files compile.
+# Windows (MSYS: ln copies instead of linking) keeps the per-run store.
+if ! command -v cygpath >/dev/null 2>&1; then
+  objstore="${VS_PACK_OBJECTS:-$HOME/.cache/vs/aot/.objects}"
+  mkdir -p "$objstore" "$packc/vs/aot"
+  ln -s "$objstore" "$packc/vs/aot/.objects"
+  echo "build-and-pack: object cache $objstore ($(find "$objstore" -name '*.o' 2>/dev/null | wc -l | tr -d ' ') objects)"
+fi
 export VS_E_SNAP=0
 # attach-sourcemap first (vs-tool compiles it during this compile, keyed into vs-tools/)
 if compile_tool "$tree/toolchain/attach-sourcemap.vs" "$aot/prebuilt/tools/attach-sourcemap.wasm" attach-sourcemap; then
