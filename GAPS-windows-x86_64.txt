@@ -1,1 +1,3 @@
-GAP: windows-x86_64 AOT object build or pack failed; shipping binaries only if present
+GAP: REPL compile/run failed (exit 1)
+GAP: gate fixture run failed (exit 70)
+GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
