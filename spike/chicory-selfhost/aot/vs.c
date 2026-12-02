@@ -1087,7 +1087,9 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
  * (lib_chain over 22 sources, every start), the REPL's own host and engine 0.27-0.31 s.
  * Not taken: any argument, the caches off (VS_RUN_CACHE=0, VS_COMPILE_CACHE=0), VS_REPL_ENTRY=0. Returns when the
  * REPL is not started here (the front's, unchanged). */
-static void repl_fast(const char *front, int argc) {
+static int repl_snap_run(char **av, int n, const char *head, const char *self_aot);
+static void repl_snap_kick(char **av, int n, const char *head, const char *self_aot);
+static void repl_fast(const char *front, int argc, const char *head, const char *self_aot) {
   const char *x, *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
   if (argc != 1) return;
   if (((x = getenv("VS_RUN_CACHE")) && !strcmp(x, "0")) || ((x = getenv("VS_COMPILE_CACHE")) && !strcmp(x, "0")) ||
@@ -1124,6 +1126,8 @@ static void repl_fast(const char *front, int argc) {
   }
   if (av && n > 0 && av[0][0] == '/' && access(av[0], X_OK) == 0) {
     av[n] = 0;
+    repl_snap_run(av, (int) n, head, self_aot);    /* THE REPL SNAPSHOT, when this commit has one: never returns */
+    repl_snap_kick(av, (int) n, head, self_aot);   /* else built in the background for the next start */
     execv(av[0], av);
   }
   free(av);
@@ -1708,6 +1712,177 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   rmdir(lock);
   _exit(ok ? 0 : 1);
 }
+
+/* THE REPL SNAPSHOT (John 2026-12-02: "Starting the repl is still super slow"; sub-1 ms start from the raw C launcher,
+ * no resident server). The REPL is its host (repl/host.vs) and its engine (repl/repl.vs), two programs whose load —
+ * every namespace's init, the engine's classpath install — was the start: MEASURED before (2026-12-02, linux-x86_64
+ * box, ea73d7d943, warm entry, `printf '(+ 1 2)\n:exit\n' | vs` 263-279 ms) the host ran ~150 ms of its own load
+ * before it spawned the engine and the engine ~90 ms of its own. Each is snapshotted at its point (vs-repl-host/
+ * host-snap-point, vs-repl/repl-snap-point) as the -e evaluator is (toolchain/eval-snap.vs, its point named), its
+ * memory a CoW image: the host runs IN THIS PROCESS on its image (vsload_main), and spawns the engine on its image
+ * (host.vs --engine-image). Freshness is the -e snapshot's: <cache home>/vs/repl-snap/<sha256 of vs-repl-snap-v1\n
+ * <tree>\n<cwd>\n<env>>/ holds `commit` (written last, this commit on a clean tree) and `from` (the entry's two
+ * modules, so a rebuilt entry is never run on another's image). A miss builds it in the background for the next start;
+ * this start is the entry's, unchanged. */
+static int repl_snap_dir(char *dir, size_t dn) {
+  char home[PATH_MAX], hex[65];
+  const char *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  char *env = snap_env();
+  if (!env) return 0;
+  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
+  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
+  sha256 s;
+  sha_init(&s);
+  sha_update(&s, "vs-repl-snap-v1\n", 16);
+  sha_update(&s, ROOT, strlen(ROOT));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, CWD, strlen(CWD));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, env, strlen(env));
+  sha_hex(&s, hex);
+  free(env);
+  snprintf(dir, dn, "%s/vs/repl-snap/%s", home, hex);
+  return 1;
+}
+/* the entry's argv: <vs-aot> --host --term --inherit-env --dir /::/ <host.wasm> <vs-aot> <src> --engine <engine.wasm> */
+static int repl_entry_shape(char **av, int n) {
+  return n == 11 && !strcmp(av[1], "--host") && !strcmp(av[2], "--term") && !strcmp(av[9], "--engine");
+}
+static int repl_snap_run(char **av, int n, const char *head, const char *self_aot) {
+  char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], from[2 * PATH_MAX + 8], want[2 * PATH_MAX + 8];
+  char himg[PATH_MAX + 192], hso[PATH_MAX + 192], eimg[PATH_MAX + 192], eso[PATH_MAX + 192], load[PATH_MAX + 32];
+  const char *x = getenv("VS_REPL_SNAP");
+  if ((x && !strcmp(x, "0")) || !*head || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir)) return -1;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
+  snprintf(f, sizeof f, "%s/from", dir);
+  char *t = slurp(f, 0);
+  snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
+  int same = t && !strcmp(t, want);
+  free(t);
+  (void) from;
+  snprintf(himg, sizeof himg, "%s/host.img", dir);
+  snprintf(hso, sizeof hso, "%s/host.so", dir);
+  snprintf(eimg, sizeof eimg, "%s/engine.img", dir);
+  snprintf(eso, sizeof eso, "%s/engine.so", dir);
+  snprintf(load, sizeof load, "%s/out/vs-load", self_aot);
+  if (!same || !exists(himg) || !exists(hso) || !exists(eimg) || !exists(eso) || !exists(load)) return -1;
+  char root_dir[] = "/::/";   /* writable: vsload_main splits it in place */
+  char *lv[] = {load, "--host", "--term", "--inherit-env", "--dir", root_dir, "--image", himg, hso, "host",
+                av[7], av[8], "--engine", av[10], "--engine-image", load, eimg, eso, 0};
+  int rc = vsload_main((int) (sizeof lv / sizeof lv[0]) - 1, lv);
+  fflush(stdout);
+  fflush(stderr);
+  exit(rc);
+}
+static void repl_snap_kick(char **av, int n, const char *head, const char *self_aot) {
+  char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], lock[PATH_MAX + 192], lp[PATH_MAX + 200];
+  const char *x = getenv("VS_REPL_SNAP");
+  if ((x && !strcmp(x, "0")) || !*head || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir)) return;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) {   /* built or failed at this commit: rebuilt only for new modules */
+    char want[2 * PATH_MAX + 8], fr[PATH_MAX + 192];
+    snprintf(fr, sizeof fr, "%s/from", dir);
+    char *t = slurp(fr, 0);
+    snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
+    int same = t && !strcmp(t, want);
+    free(t);
+    if (same) return;
+  }
+  mkdirs(dir);
+  snprintf(lock, sizeof lock, "%s/building", dir);
+  snprintf(lp, sizeof lp, "%s/pid", lock);
+  if (mkdir(lock, 0755) != 0) {
+    long holder = 0;
+    FILE *pf = fopen(lp, "r");
+    if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
+    if (holder > 0 && !(kill((pid_t) holder, 0) != 0 && errno == ESRCH)) return;
+    unlink(lp);
+    rmdir(lock);
+    if (mkdir(lock, 0755) != 0) return;
+  }
+  fflush(stdout);
+  fflush(stderr);
+  pid_t pid = fork();
+  if (pid < 0) { rmdir(lock); return; }
+  if (pid > 0) return;   /* this start goes on to the entry's host; the build is detached */
+  setsid();
+  if (fork() != 0) _exit(0);
+  { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
+  if (nice(10) < 0) {}
+  char lg[PATH_MAX + 200], aot[PATH_MAX + 16], ew[PATH_MAX + 220], tool[PATH_MAX + 64], vsb[PATH_MAX + 16];
+  snprintf(lg, sizeof lg, "%s/log", dir);
+  int log = open(lg, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
+  if (log < 0 || nul < 0) _exit(1);
+  dup2(nul, 0);
+  dup2(log, 1);
+  dup2(log, 2);
+  for (int k = 3; k < 1024; k++) if (k != log && k != nul) close(k);
+  dprintf(log, "vs REPL snapshot for %s, tree %s, cwd %s\n", head, ROOT, CWD);
+  snprintf(aot, sizeof aot, "%s/out/vs-aot", self_aot);
+  snprintf(vsb, sizeof vsb, "%s/out/vs", self_aot);
+  snprintf(tool, sizeof tool, "%s/toolchain/eval-snap.vs", ROOT);
+  snprintf(ew, sizeof ew, "%s/eval-snap.wasm", dir);
+  unsetenv("VS_AOT_NO_COMPILE");
+  int ok = 1;
+  { char pre[PATH_MAX + 220];
+    snprintf(pre, sizeof pre, "%s/prebuilt/eval-any/eval-snap.wasm", self_aot);
+    if (!(exists(pre) && copy_file(pre, ew))) { char *cv[] = {vsb, "compile", tool, "-o", ew, 0}; ok = snap_step(log, 0, cv); } }
+  /* the engine's environment as the host gives it (repl/host.vs guest-env, the journal's two left out): what its load
+   * reads is this, and the directory's key holds every VS_* / HOME of this one */
+  char epwd[PATH_MAX + 8], epath[2 * PATH_MAX + 16], eroot[PATH_MAX + 16], ehist[PATH_MAX + 24], ehome[PATH_MAX + 8];
+  const char *rp = getenv("VS_REPL_PATH"), *rr = getenv("VS_REPL_ROOT"), *rh = getenv("VS_REPL_HISTORY"), *hm = getenv("HOME");
+  snprintf(epwd, sizeof epwd, "PWD=%s", CWD);
+  if (rp && *rp) snprintf(epath, sizeof epath, "VS_REPL_PATH=%s:%s", rp, av[8]);
+  else snprintf(epath, sizeof epath, "VS_REPL_PATH=%s", av[8]);
+  snprintf(eroot, sizeof eroot, "VS_REPL_ROOT=%s", rr ? rr : "");
+  snprintf(ehist, sizeof ehist, "VS_REPL_HISTORY=%s", rh ? rh : "");
+  snprintf(ehome, sizeof ehome, "HOME=%s", hm ? hm : "");
+  static const char *NAMES[2] = {"host", "engine"}, *POINTS[2] = {"vs-repl-host/host-snap-point", "vs-repl/repl-snap-point"};
+  for (int k = 0; k < 2 && ok; k++) {
+    char w[PATH_MAX + 8], nm[PATH_MAX + 16], ins[PATH_MAX + 220], dump[PATH_MAX + 220], bak[PATH_MAX + 220], sop[PATH_MAX + 220],
+         so[PATH_MAX + 220], img[PATH_MAX + 220], sopath[PATH_MAX + 16];
+    snprintf(w, sizeof w, "%s", k == 0 ? av[6] : av[10]);
+    snprintf(nm, sizeof nm, "%.*s.names", (int) (strlen(w) - 5), w);
+    snprintf(ins, sizeof ins, "%s/%s.instr.wasm", dir, NAMES[k]);
+    snprintf(dump, sizeof dump, "%s/%s.dump", dir, NAMES[k]);
+    snprintf(bak, sizeof bak, "%s/%s.bak.wasm", dir, NAMES[k]);
+    snprintf(sop, sizeof sop, "%s/%s.sop", dir, NAMES[k]);
+    snprintf(so, sizeof so, "%s/%s.so", dir, NAMES[k]);
+    snprintf(img, sizeof img, "%s/%s.img", dir, NAMES[k]);
+    { char *iv[] = {aot, "--dir", "/::/", ew, "instrument", w, nm, ins, (char *) POINTS[k], 0}; ok = ok && snap_step(log, 0, iv); }
+    if (k == 0) {   /* no --host: the bridge reads the guest's stdout as frames, and the dump is that stdout; the point is before main,
+                      * before any bridge call, under the environment --host announces */
+      char *rv[] = {aot, "--inherit-env", "--env", "VS_HOST=native", "--env", "VS_HOST_OPS=proc,net,fetch,timer,sql", "--dir",
+                    "/::/", ins, 0};
+      ok = ok && snap_step(log, dump, rv);
+    }
+    else {
+      char *rv[] = {aot, "--dir", "/::/", "--env", epwd, "--env", epath, "--env", eroot, "--env", ehist, "--env", ehome, ins, 0};
+      ok = ok && snap_step(log, dump, rv);
+    }
+    { char *bv[] = {aot, "--dir", "/::/", ew, "bake-image", w, nm, dump, bak, (char *) POINTS[k], 0}; ok = ok && snap_step(log, 0, bv); }
+    { char *dv[] = {aot, "--build", bak, 0}; ok = ok && snap_step(log, sop, dv); }
+    ok = ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img);
+    unlink(ins); unlink(dump); unlink(bak); unlink(sop);
+    dprintf(log, "%s: %s\n", NAMES[k], ok ? "imaged" : "FAILED");
+  }
+  unlink(ew);
+  char now[41] = "";
+  ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
+  { char want[2 * PATH_MAX + 8], fr[PATH_MAX + 192];
+    snprintf(fr, sizeof fr, "%s/from", dir);
+    snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
+    ok = ok && put_file(fr, want); }
+  { char fail[64];
+    snprintf(f, sizeof f, "%s/commit", dir);
+    snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : " failed");
+    put_file(f, fail); }
+  dprintf(log, "%s\n", ok ? "published" : "FAILED (not retried for these modules at this commit)");
+  unlink(lp);
+  rmdir(lock);
+  _exit(ok ? 0 : 1);
+}
 #endif
 
 int main(int argc, char **argv) {
@@ -1894,7 +2069,7 @@ int main(int argc, char **argv) {
 #ifdef _WIN32
   win_mark(2);
 #else
-  repl_fast(front, argc);   /* THE REPL ENTRY: `vs` alone, its entry standing, is the REPL's host from here */
+  repl_fast(front, argc, head, self_aot);   /* THE REPL ENTRY: `vs` alone, its entry standing, is the REPL's host from here */
 #endif
   { int rc = eval_fast(front, argc, argv, head, clean);   /* THE -e ENTRY: a standing one runs here */
 #ifndef _WIN32

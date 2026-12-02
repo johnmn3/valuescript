@@ -193,26 +193,30 @@
       [(rebuild m {5 mem 10 (code-section m st entry)}) (count runs) n]
       [(rebuild m {5 mem 10 (code-section m st entry) 11 data 12 dcount}) (count runs) n]))))
 
+;; the snap point: the qualified name of the top-level fn called at it, eval-any's unless given (the REPL's host and engine
+;; name their own: repl/repl.vs, repl/host.vs)
+(defn- snap-point [args i] (or (get args i) "eval-any/eval-any-snap-point"))
+
 (let [args (vec *command-line-args*) mode (get args 0)]
   (b/init-bytes!)
   (cond
-    (and (= mode "instrument") (= 4 (count args)))
+    (and (= mode "instrument") (or (= 4 (count args)) (= 5 (count args))))
     (let [m (wasm/parse (slurp (get args 1)))
-          p (or (name-index (slurp (get args 2)) "eval-any/eval-any-snap-point") (fail "no snap point in the names"))
+          p (or (name-index (slurp (get args 2)) (snap-point args 4)) (fail "no snap point in the names"))
           gs (mutable-globals m)]
       (spit (get args 3) (rebuild m {10 (code-section m p (dump-body m p gs))}))
       (println (str "eval-snap instrument: snap point " p " · " (count gs) " mutable globals")))
-    (and (= mode "bake") (= 5 (count args)))
+    (and (= mode "bake") (or (= 5 (count args)) (= 6 (count args))))
     (let [m (wasm/parse (slurp (get args 1)))
-          p (or (name-index (slurp (get args 2)) "eval-any/eval-any-snap-point") (fail "no snap point in the names"))
+          p (or (name-index (slurp (get args 2)) (snap-point args 5)) (fail "no snap point in the names"))
           [out nruns n] (bake m p (slurp (get args 3)))]
       (spit (get args 4) out)
       (println (str "eval-snap bake: " (quot n 65536) " pages · " nruns " segments · " (count out) " B")))
-    (and (= mode "bake-image") (= 5 (count args)))
+    (and (= mode "bake-image") (or (= 5 (count args)) (= 6 (count args))))
     (let [m (wasm/parse (slurp (get args 1)))
-          p (or (name-index (slurp (get args 2)) "eval-any/eval-any-snap-point") (fail "no snap point in the names"))
+          p (or (name-index (slurp (get args 2)) (snap-point args 5)) (fail "no snap point in the names"))
           [out nruns n] (bake m p (slurp (get args 3)) true)]
       (spit (get args 4) out)
       (println (str "eval-snap bake-image: " (quot n 65536) " pages · " nruns " nonzero runs left to the image · " (count out) " B")))
-    :else (do (println "usage: eval-snap instrument <in.wasm> <in.names> <out.wasm> | bake <in.wasm> <in.names> <dump> <out.wasm> | bake-image <in.wasm> <in.names> <dump> <out.wasm>")
+    :else (do (println "usage: eval-snap instrument <in.wasm> <in.names> <out.wasm> [point] | bake <in.wasm> <in.names> <dump> <out.wasm> [point] | bake-image <in.wasm> <in.names> <dump> <out.wasm> [point]")
               (System/exit 2))))
