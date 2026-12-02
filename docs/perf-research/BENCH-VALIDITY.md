@@ -39,7 +39,7 @@ is one call, so on a fresh cache the cheap rows are measured interpreted.
 
 **E1** — `bin/vs run bench/perfc/prim_rows.clj 100000`, `VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1`, one fresh
 `XDG_CACHE_HOME`, four sequential processes (p4 with `VS_RUN_ENGINE=native`), 2026-12-02 ~12:00–12:10 PM ET, load
-3.00 → 1.07. Receipts: `bench/perfc/runs-2026-12-02/e1/p1..p4.log`. ns an operation, each process's median of 5:
+3.00 → 1.07. Receipts: `bench/perfc/runs-2026-12-02/e1/p1..p4.txt`. ns an operation, each process's median of 5:
 
 | row | p1 (fresh cache) | p2 | p3 | p4 (forced native) |
 |---|---|---|---|---|
@@ -107,7 +107,7 @@ optimizer on a constant, not a lookup or an allocation. On native the bare `+ 2`
 ### 3.2 kw-eq was unfair the OTHER way — the JVM folded it. FIXED.
 
 JVM kw-eq 0.163 ns was its bare loop: C2 folds `(= k :a)` where `k` is the constant `:a`. With escape analysis off it
-read 3.38 ns (`runs-2026-12-02/v1/jvm-prim.log`). VS did the compare, 21.5 ns native: `=` of a keyword literal lowers
+read 3.38 ns (`runs-2026-12-02/v1/jvm-prim.txt`). VS did the compare, 21.5 ns native: `=` of a keyword literal lowers
 to `identical?` (analyzer.vs kw-eq-form), still a call. The baseline's ×132 compared a call to nothing.
 
 Gate (`bench/perfc/q6_gates.clj`, `runs-2026-12-02/q6-gates/`; one process an engine), ns an operation:
@@ -124,12 +124,12 @@ charged VS for work the JVM had deleted; the three fixes of §3.1 make it look w
 
 ### 3.3 The JVM at n = 1,000,000; its JIT tier; escape analysis
 
-- **Tier.** `-XX:+PrintCompilation` at n = 1e6 (`runs-2026-12-02/v1/jvm-printcomp-prim_rows.txt`): every row function
+- **Tier.** `-XX:+PrintCompilation` at n = 1e6 (its extract: `bench/research@3a213986aca:bench/perfc/runs-2026-12-02/v1/jvm-printcomp-prim_rows.txt`): every row function
   reaches tier 4 (C2), both the normal compile and the OSR compile of its loop.
   - The exceptions are vec-reduce and lazy-map-reduce: their own bodies barely loop, and their time is in
     clojure.core's reduce, which compiles.
   - The two helpers `f1` and `fd` stop at tier 3 as standalone methods; they are inlined into their callers.
-- **n.** The JVM at n = 1e5 (one process, `jvm-prim.log`) is slower than its 1e6 median by ×1.3 or more on 15 rows, ×1.8–×17.
+- **n.** The JVM at n = 1e5 (one process, `jvm-prim.txt`) is slower than its 1e6 median by ×1.3 or more on 15 rows, ×1.8–×17.
   The largest: kw-eq ×17, long-add ×5.9, protocol-bi ×5.9, vec-reduce ×4.5, kw-lookup ×4.5, vec-conj ×3.3,
   record-field ×3.3, multimethod-call ×3.0. So the JVM needs n = 1e6 to be measured at steady state. VS has no JIT and is compiled before its first call
   (native object primed, the leg's Cranelift), so n = 1e5 is its steady state. The asymmetric n is CORRECT: both sides
@@ -143,7 +143,7 @@ charged VS for work the JVM had deleted; the three fixes of §3.1 make it look w
 
 ### 3.4 Spread across processes and box load
 
-From the baseline (`runs-2026-12-02/baseline/run.log`, 3 processes a side, the box running nothing else):
+From the baseline (`runs-2026-12-02/baseline/run.txt`, 3 processes a side, the box running nothing else):
 
 - **Load:** 1.0–2.1 on 4 cores throughout. Each side's load before and after is in the header.
 - **VS spread** (hi ÷ med): within 1.10 on 58 of 62 engine-rows. Widest: native aget-long 1.36 (9.0 → 12.2), native
@@ -177,7 +177,7 @@ The fixed tool on the fixed rows. Tree: `bench/research` 3e384b41c87d (main 82d7
 depth-1 clone, fresh `XDG_CACHE_HOME`; 3 processes a side after one untimed prime per engine; 12:55–1:13 PM ET; load
 0.87 → 1.38 (the research's read-only analysts were reading files on the box during the run; the spreads below are as
 tight as §3.4's). Command: `vs-aot --host --inherit-env --dir /::/ scoreboard.wasm --root <clone> --engine both
---runs 3 --cache <fresh>`. Receipts: `bench/perfc/runs-2026-12-02/baseline-fixed-rows/{run.log,rows.tsv}`.
+--runs 3 --cache <fresh>`. Receipts: `bench/perfc/runs-2026-12-02/baseline-fixed-rows/{run.txt,rows.tsv}`.
 
 **GEOMEAN VS÷JVM: native ×22.3 · wasmtime ×28.2 · 31 rows · answers 31/31 on both.**
 

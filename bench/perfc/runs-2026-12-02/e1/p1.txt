@@ -1,0 +1,38 @@
+load 3.00 2.50 1.65 2/117 781
+vs: the front is the committed seed /home/user/m/c1/src/vs/main/front.wasm (its sources unchanged)
+ROW long-add 4999950000 med 29.91571 min 28.66403
+ROW double-add 150000.0 med 25.67094 min 19.40948
+ROW double-mul-add 499.9999999999712 med 33.83304 min 33.13229
+ROW double-cmp 99998 med 60.75382 min 58.60639
+ROW defn-call-long 5000250000 med 71.21424 min 35.56462
+ROW defn-call-double 499.9999999999712 med 66.19822 min 24.50567
+ROW closure-call 5000650000 med 42.72315 min 42.22803
+ROW hof-call 5000250000 med 42.65394 min 42.4285
+ROW protocol-mono 5000250000 med 46635.35373 min 39726.08755
+ROW protocol-bi 4999950000 med 1484.94916 min 1435.56418
+ROW multimethod-call 150000 med 15042.37772 min 14632.92997
+ROW kw-lookup 200000 med 0.00859 min 0.00773
+ROW map-get-int 49950000 med 2774.40348 min 2735.57241
+ROW map-assoc 1000 med 2061.13122 min 1971.95382
+ROW vec-nth 49950000 med 751.1146 min 734.28566
+ROW vec-conj 100000 med 1093.3903 min 1071.18622
+ROW vec-assoc 1000 med 25881.62098 min 25511.38328
+ROW record-field 500000 med 843.97433 min 841.76417
+ROW record-new 200000 med 11438.49812 min 10696.10399
+ROW str-concat 588890 med 1334.62699 min 1293.2744
+ROW char-scan 14300 med 1134.78323 min 1129.51268
+ROW aget-long 0 med 9.30429 min 8.70609
+ROW aset-long 99999 med 9.06578 min 8.98131
+ROW list-walk 49950000 med 5902.08226 min 5679.51295
+ROW vec-seq-walk 49950000 med 4141.05427 min 4064.25726
+ROW vec-reduce 49950000 med 1274.13565 min 1266.86074
+ROW lazy-map-reduce 5000250000 med 9.30586 min 9.07556
+ROW atom-swap 4999950000 med 5082.87396 min 4999.84346
+ROW alloc-vec2 200000 med 0.00827 min 0.00778
+ROW alloc-map2 200000 med 0.00726 min 0.00704
+ROW kw-eq 100000 med 21.66644 min 21.03393
+DONE
+
+real	4m51.241s
+user	10m14.936s
+sys	0m16.234s

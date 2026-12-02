@@ -1,0 +1,14 @@
+== prime 12:28:59 PM ET load 0.81 1.07 1.39
+DONE
+== native 12:29:29 PM ET load 1.74 1.26 1.44
+ROW long-add 4999950000 med 0.37413 min 0.37347
+ROW kw-lookup 200000 med 0.00694 min 0.00645
+ROW kw-lookup-c 200000 med 751.46084 min 749.81799
+ROW alloc-vec2 200000 med 0.00596 min 0.0059
+ROW alloc-vec2-c 4999950000 med 2781.78002 min 2520.00503
+ROW alloc-vec2-e 199997 med 2106.67158 min 2095.7922
+ROW alloc-map2 200000 med 0.00628 min 0.00583
+ROW alloc-map2-c 4999950000 med 8724.33126 min 8346.56173
+ROW alloc-map2-e 199997 med 8188.2079 min 8100.7541
+DONE
+== end 12:29:55 PM ET load 1.45 1.23 1.42
