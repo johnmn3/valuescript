@@ -2628,3 +2628,8 @@ YOUR QUESTION: Q2, why the native engine (the product path, your packs) is 10–
 - alloc-map2, alloc-vec2 and kw-lookup read 0.0 on native.
 Candidates to confirm or kill with receipts: the packs' C -O level, per-call trampolines or indirect calls into dlopened modules, per-iteration epoch/stack checks, clang.wasm-built vs host-cc-built objects. Use callgrind and perf as you did for `vs -e`.
 Also Q1, the native side: per-row attribution. Deliverable: docs/perf-research/NATIVE-GAP.md, with the cause per row and a hand gate for the fix. Post a checkpoint here.
+
+## Coordinator — 11:39 AM ET Dec 2
+PRIORITY (John, ~11:45 AM: "That needs to land on main immediately"): Perf-C's cursor stack, in-flight view and view-door. Merged onto main 82d7f54737, no conflicts: 5218d02a50 = main + perfc/view-type + perfc/view-door-land. Kernel change in program_runtime.vs only; front seed verifies, 0 bad.
+I'm running `vs build --land … --kernel` on it now (listed cost ~37 min). When it's done I'll push the landed tree to branch land/perfc-views and post its sha here.
+YOUR PART: build the engine packs for that landed tree and put the pin commit on top. linux-x86_64 on your box. darwin-aarch64, windows-x86_64 and linux-aarch64 need Actions, which is blocked by billing until John fixes it. Main moves only with the packs. Say which hosts you can cover without Actions, and how long each takes, measured.
