@@ -1,10 +1,10 @@
-engine-prebuilt gate  pass=25 fail=6 skip=1
+engine-prebuilt gate  pass=26 fail=5 skip=1
   PASS  version  exit 0
   PASS  help  exit 0
   PASS  help-h  exit 0
   PASS  describe  exit 0
   PASS  eval-form  exit 0
-  FAIL  eval-form-q  exit 66 (expected 0)
+  PASS  eval-form-q  exit 0
   PASS  eval-form-long  exit 0
   FAIL  compile  exit 66 (expected 0)
   FAIL  compile-aot  exit 66 (expected 0)
@@ -22,7 +22,7 @@ engine-prebuilt gate  pass=25 fail=6 skip=1
   PASS  test-help  exit 0
   PASS  test-list  exit 0
   PASS  build-help  exit 0
-  FAIL  build-plan  exit 1 (expected 0)
+  FAIL  build-plan  timed out after 60s
   PASS  edit  exit 0
   SKIP  inspect  atom.broker not checked out (dependency)
   PASS  nrepl-help  exit 0
