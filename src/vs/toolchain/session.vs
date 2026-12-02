@@ -20,6 +20,7 @@
    character counts as alphanumeric (it matters only to a character literal followed directly by such a character)."
   {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
+            [vs.toolchain.scan :as scan]
             [vs.toolchain.sha256 :as sha]))
 
 (def format-tag "session-start 1")
@@ -336,7 +337,11 @@
             (= c 92) (let [st (if (< start 0) i start)
                            j (loop [j (+ i 2)] (if (and (< j n) (py-alnum? (vs.core/rt-str-byte-at t j))) (recur (inc j)) j))]
                        (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
-            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc depth) (if (< start 0) i start) out)
+            (or (= c 40) (= c 91) (= c 123))
+            ;; a form opened at depth 0: its inside crossed by vs.toolchain.scan/form-end, the typed loop
+            (if (= depth 0)
+              (let [st (if (< start 0) i start) e (scan/form-end t n (inc i) 1)] (recur e 0 -1 (conj out (subs t st e))))
+              (recur (inc i) (inc depth) (if (< start 0) i start) out))
             (or (= c 41) (= c 93) (= c 125)) (if (and (= depth 1) (>= start 0))
                                                 (recur (inc i) 0 -1 (conj out (subs t start (inc i))))
                                                 (recur (inc i) (dec depth) start out))
@@ -382,7 +387,13 @@
                            j (if (< (inc i) n) (+ i 1 (cp-len t (inc i) n)) (inc i))
                            j (loop [j j] (if (and (< j n) (py-alnum? (cp-at t j))) (recur (+ j (cp-len t j n))) j))]
                        (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
-            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc depth) (if (< start 0) i start) out)
+            (or (= c 40) (= c 91) (= c 123))
+            ;; a form opened at depth 0: crossed by vs.toolchain.scan/form-end — inside a form only brackets, strings, comments
+            ;; and an escaped byte move the scan, and a UTF-8 continuation byte is none of them, so its byte-wise rule ends the
+            ;; form where this one does
+            (if (= depth 0)
+              (let [st (if (< start 0) i start) e (scan/form-end t n (inc i) 1)] (recur e 0 -1 (conj out (subs t st e))))
+              (recur (inc i) (inc depth) (if (< start 0) i start) out))
             (or (= c 41) (= c 93) (= c 125)) (if (and (= depth 1) (>= start 0))
                                                 (recur (inc i) 0 -1 (conj out (subs t start (inc i))))
                                                 (recur (inc i) (dec depth) start out))

@@ -41,6 +41,7 @@
   (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as h]
+            [vs.toolchain.scan :as scan]
             [vs.toolchain.wasm :as wasm]))
 
 (b/init-bytes!)
@@ -487,55 +488,6 @@
   [t]
   (filterv (fn [x] (> (count x) 0)) (map strip (text-lines t))))
 
-(defn- form-end
-  "inside a form: from p at depth d (>= 1), the position just past the closer that brings the depth to 0, n when the
-   text ends first. Typed throughout: if / cond on < and >= only, no let, and, or or = (each puts the loop on the
-   boxed path, ~0.4-1 us a byte; bench/perfc/records-speed/micro12.vs)"
-  [t n p d]
-  (let [n (+ n 0)]
-    (loop [i (+ p 0) depth (+ d 0)]
-      (if (>= i n)
-        n
-        (cond
-          (< (.charCodeAt t i) 34) (recur (+ i 1) depth)
-          (< (.charCodeAt t i) 35)                                   ;; " a string: past its closing quote
-          (recur (+ 1 (loop [q (+ i 1)]
-                        (if (>= q n) q
-                            (if (< (.charCodeAt t q) 34) (recur (+ q 1))
-                                (if (< (.charCodeAt t q) 35) q
-                                    (if (< (.charCodeAt t q) 92) (recur (+ q 1))
-                                        (if (< (.charCodeAt t q) 93) (recur (+ q 2)) (recur (+ q 1)))))))))
-                 depth)
-          (< (.charCodeAt t i) 40) (recur (+ i 1) depth)
-          (< (.charCodeAt t i) 41) (recur (+ i 1) (+ depth 1))        ;; (
-          (< (.charCodeAt t i) 42) (if (< depth 2) (+ i 1) (recur (+ i 1) (- depth 1)))   ;; )
-          (< (.charCodeAt t i) 59) (recur (+ i 1) depth)
-          (< (.charCodeAt t i) 60)                                   ;; ; a comment: to its newline
-          (recur (loop [q i] (if (>= q n) q (if (< (.charCodeAt t q) 10) (recur (+ q 1)) (if (< (.charCodeAt t q) 11) q (recur (+ q 1))))))
-                 depth)
-          (< (.charCodeAt t i) 91) (recur (+ i 1) depth)
-          (< (.charCodeAt t i) 92) (recur (+ i 1) (+ depth 1))        ;; [
-          (< (.charCodeAt t i) 93)                                   ;; \ a char: the byte after it, then its alphanumerics
-          (recur (loop [q (+ i 2)]
-                   (if (>= q n) q
-                       (if (cond (< (.charCodeAt t q) 48) false (< (.charCodeAt t q) 58) true (< (.charCodeAt t q) 65) false
-                                 (< (.charCodeAt t q) 91) true (< (.charCodeAt t q) 97) false (< (.charCodeAt t q) 123) true
-                                 (< (.charCodeAt t q) 170) false (< (.charCodeAt t q) 171) true (< (.charCodeAt t q) 178) false
-                                 (< (.charCodeAt t q) 180) true (< (.charCodeAt t q) 181) false (< (.charCodeAt t q) 182) true
-                                 (< (.charCodeAt t q) 185) false (< (.charCodeAt t q) 187) true (< (.charCodeAt t q) 188) false
-                                 (< (.charCodeAt t q) 191) true (< (.charCodeAt t q) 192) false (< (.charCodeAt t q) 215) true
-                                 (< (.charCodeAt t q) 216) false (< (.charCodeAt t q) 247) true (< (.charCodeAt t q) 248) false
-                                 :else true)
-                         (recur (+ q 1)) q)))
-                 depth)
-          (< (.charCodeAt t i) 93) (recur (+ i 1) depth)
-          (< (.charCodeAt t i) 94) (if (< depth 2) (+ i 1) (recur (+ i 1) (- depth 1)))   ;; ]
-          (< (.charCodeAt t i) 123) (recur (+ i 1) depth)
-          (< (.charCodeAt t i) 124) (recur (+ i 1) (+ depth 1))       ;; {
-          (< (.charCodeAt t i) 125) (recur (+ i 1) depth)
-          (< (.charCodeAt t i) 126) (if (< depth 2) (+ i 1) (recur (+ i 1) (- depth 1)))  ;; }
-          :else (recur (+ i 1) depth))))))
-
 (defn- split-forms
   "the top-level form spans of a source as [[start end] …] (records.py split_forms, byte for byte): a `;` skips to the
    newline; a string runs to its closing quote (a backslash takes the byte after it); a `\\` char takes the alphanumeric
@@ -563,7 +515,7 @@
               (if (= depth 0) (recur e depth -1 (conj! out [s (min e n)])) (recur e depth s out)))
             (or (= c 0x28) (= c 0x5b) (= c 0x7b))
             (if (= depth 0)
-              (let [s (if (< start 0) i start) e (form-end t n (+ i 1) 1)] (recur e 0 -1 (conj! out [s e])))
+              (let [s (if (< start 0) i start) e (scan/form-end t n (+ i 1) 1)] (recur e 0 -1 (conj! out [s e])))
               (recur (+ i 1) (+ depth 1) (if (< start 0) i start) out))
             (or (= c 0x29) (= c 0x5d) (= c 0x7d))
             (let [d (- depth 1)]

@@ -15,6 +15,7 @@
    here over the program runtime's file arms (wasi/path-*). Solution code (rule 16): no other host interop."
   {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
+            [vs.toolchain.scan :as scan]
             [vs.toolchain.text :as text]
             [vs.file :as file]))
 
@@ -310,7 +311,11 @@
             (let [st (if (< start 0) i start)
                   i (loop [i (+ i 2)] (if (and (< i n) (alnum? (.charCodeAt t i))) (recur (inc i)) i))]
               (if (= depth 0) (do (emit st i) (recur i depth -1)) (recur i depth st)))
-            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc depth) (if (< start 0) i start))
+            (or (= c 40) (= c 91) (= c 123))
+            ;; a form opened at depth 0: its inside crossed by vs.toolchain.scan/form-end, the typed loop
+            (if (= depth 0)
+              (let [st (if (< start 0) i start) e (scan/form-end t n (inc i) 1)] (emit st e) (recur e 0 -1))
+              (recur (inc i) (inc depth) (if (< start 0) i start)))
             (or (= c 41) (= c 93) (= c 125))
             (let [d (dec depth)]
               (if (and (= d 0) (>= start 0)) (do (emit start (inc i)) (recur (inc i) d -1)) (recur (inc i) d start)))
