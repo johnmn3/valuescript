@@ -940,7 +940,7 @@
       (if (and (fs/size out) (pos? (fs/size out)))
         out
         (do (fs/mkdirs cache)
-            (let [tmp (str cache "/" name "-" key "." (fs/unique) ".wasm")
+            (let [tmp (str cache "/" name "-" key ".building.wasm")
                   r (compile-file (assoc-in ctx [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
               ;; the names move with the module: vs-aot keys a module with <stem>.names beside it on both (its cache law,
               ;; "names:<sha256>"), so the compile's validation built the named key, and a tool left without its names

@@ -398,7 +398,7 @@
     (when-not (fs/file? out)
       (fs/mkdirs cache)
       (b/errln! ctx (str "vs src: compiling the " which " program (once per build) ..."))
-      (let [tmp (str cache "/" which "-" key "." (fs/unique) ".wasm")
+      (let [tmp (str cache "/" which "-" key ".building.wasm")
             r (b/compile-file ctx src {:out tmp :quiet true})]
         (when-not (and (= 0 (:exit r)) (fs/file? tmp))
           (b/err! ctx (:log r)) (fs/unlink tmp)
@@ -757,7 +757,9 @@
            ;; fresh on this box): `vs inspect`'s first compile built the new builder's native object (~266 MB of C) and
            ;; the core+lib variant inside its compile, and the run's 300 s bound expired before the dashboard compiled
            (b/warm-natives! ctx)
-           (let [tmp (str cache "/" stem "-" key "." (fs/unique) ".wasm")
+           ;; .building.wasm is deterministic (not a timestamp): vs-aot's module name and the packed
+           ;; prebuilt lookup must match the client's (John 2026-12-01: repl-<key>.<ts>-2.wasm compiled 1273 files).
+           (let [tmp (str cache "/" stem "-" key ".building.wasm")
                  tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
                  r (b/compile-file ctx src {:out tmp :quiet true})]
              (if (and (= 0 (:exit r)) (fs/file? tmp))

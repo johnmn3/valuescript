@@ -99,6 +99,14 @@ vs_fetch() { # vs_fetch [refresh] — 0 when out/vs is present after the call
   if [ "${1:-}" = refresh ]; then
     rm -f "$n" "${n}.exe" "${n%/vs}/vs.exe"
   fi
+  # THE PIN MOVED UNDER A STANDING ENGINE: a pull that brings a new pack and changes no engine source leaves out/vs
+  # current, so nothing fetched the new pack and its modules were compiled here instead. fetch.sh stamps what it
+  # unpacked (out/pin.unpacked); pin.h newer than the stamp — no fork to see it — has fetch.sh compare, and fetch the
+  # host's new pack when its digest differs. An engine with no stamp (a developer's own build) is never touched.
+  if [ -x "$n" ] && [ -f "${n%/vs}/pin.unpacked" ] && [ "$r/toolchain/engine-prebuilt/pin.h" -nt "${n%/vs}/pin.unpacked" ]; then
+    bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check
+    return $?
+  fi
   [ -x "$n" ] || [ -x "${n}.exe" ] && return 0
   bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r"
 }
@@ -183,7 +191,7 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
         R() { VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ "$@"; }; while kill -0 "$pp" 2>/dev/null; do sleep 1; done; date
         mkdir "$t" && { L eval-snap > "$t/snap.log" 2>&1 & L eval-any; a=$?; wait $! && [ $a = 0 ]; } \
         && R "$t/eval-snap.wasm" instrument "$t/eval-any.wasm" "$t/eval-any.names" "$t/i.wasm" && R "$t/i.wasm" > "$t/dump" \
-        && R "$t/eval-snap.wasm" bake "$t/eval-any.wasm" "$t/eval-any.names" "$t/dump" "$t/s.wasm" && "$w" compile "${f[@]}" "$t/s.wasm" -o "$t/s.cwasm" \
+        && R "$t/eval-snap.wasm" bake "$t/eval-any.wasm" "$t/eval-any.names" "$t/dump" "$t/s.wasm" && "$w" compile "${f[@]}" -O memory-guaranteed-dense-image-size=268435456 "$t/s.wasm" -o "$t/s.cwasm" \
         && [ "$(VS_E_FORM='(+ 1 2)' VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ --allow-precompiled "$t/s.cwasm")" = 3 ] && mv "$t/s.cwasm" "$p/snap.cwasm" \
         && for o in "$c/snap/$y"/*; do [ "$o" = "$p" ] || rm -rf "$o"; done; cat "$t/snap.log" 2>/dev/null; rm -rf "$t"; date
         VSE_MINT=1 bash "$r/bin/vs" -e '(+ 0 0)'; echo "printer window: rc $?"; date

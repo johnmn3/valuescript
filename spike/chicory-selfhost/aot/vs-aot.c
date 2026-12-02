@@ -888,7 +888,7 @@ static const char *aot_opt(void) {
   const char *o = getenv("VS_AOT_OPT");
   return o && o[0] == '-' && o[1] == 'O' && strlen(o) <= 4 ? o : "-O2";
 }
-#define COMP_FLAGS (char *) aot_opt(), "-fPIC", "-fvisibility=hidden", GUARD, "-w", "-c"
+#define COMP_FLAGS (char *) aot_opt(), "-fPIC", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", GUARD, "-w", "-c"
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
 #elif defined(_WIN32)
@@ -992,15 +992,26 @@ static void cc_version(char out[64]) {
       _exit(127);
     }
     close(p[1]);
-    char buf[512];
-    ssize_t n = read(p[0], buf, sizeof buf - 1);
+    /* THE WHOLE OUTPUT IS READ, to its end. One read of 511 bytes and a close killed a cc-wasm-boot that was still
+     * fetching its module: its next message hit the closed pipe (SIGPIPE) before the rename, so the module was never
+     * kept and EVERY launch fetched the 20 MB again (MEASURED 2026-12-01, a fresh linux-x86_64 clone with no
+     * wasmtime: ~2.6 s of each 2.9 s `vs -e`; strace showed curl, zstd, tar, then "killed by SIGPIPE"). The version
+     * is looked for in all of it, not in a first line that may be the fetch's own message. */
+    char buf[8192];
+    ssize_t n = 0, r;
+    for (;;) {
+      char sink[4096];
+      int full = (size_t) n >= sizeof buf - 1;
+      r = full ? read(p[0], sink, sizeof sink) : read(p[0], buf + n, sizeof buf - 1 - (size_t) n);
+      if (r > 0) { if (!full) n += r; continue; }
+      if (r < 0 && errno == EINTR) continue;
+      break;
+    }
     close(p[0]);
     int st;
     while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
     if (n > 0) {
       buf[n] = 0;
-      char *nl = strchr(buf, '\n');
-      if (nl) *nl = 0;
       const char *kind = 0, *s = strstr(buf, "clang version ");
       if (s) { kind = "clang"; s += 14; }
       else if ((s = strstr(buf, "gcc version ")) != 0) { kind = "gcc"; s += 12; }
@@ -1021,7 +1032,7 @@ done:
 static void recipe_hash(char out[65]) {
   char line[1024], ver[64];
   cc_version(ver);
-  snprintf(line, sizeof line, "cc %s\nhost " HOST "\ncompile %s -fPIC -fvisibility=hidden %s -w -c\nlink %s -lm\n", ver, aot_opt(), GUARD,
+  snprintf(line, sizeof line, "cc %s\nhost " HOST "\ncompile %s -fPIC -ffunction-sections -fdata-sections -fvisibility=hidden %s -w -c\nlink %s -lm\n", ver, aot_opt(), GUARD,
 #if defined(__APPLE__)
            "-shared -undefined dynamic_lookup"
 #elif defined(_WIN32)
@@ -1256,6 +1267,19 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
     if (!argv) die(71, "memory", "out of memory");
     argv[a++] = (char *) cc_name();
     { char *lf[] = {LINK_FLAGS}; for (size_t k = 0; k < sizeof lf / sizeof *lf; k++) argv[a++] = lf[k]; }
+    /* r8-native-snap: hot-first layout (lld --symbol-ordering-file, Apple ld64 -order_file) */
+    {
+      const char *ord = getenv("VS_AOT_ORDER_FILE");
+      static char ordflag[4300];
+      if (ord && ord[0] && exists(ord)) {
+#if defined(__APPLE__)
+        snprintf(ordflag, sizeof ordflag, "-Wl,-order_file,%s", ord);
+#else
+        snprintf(ordflag, sizeof ordflag, "-Wl,--symbol-ordering-file,%s", ord);
+#endif
+        argv[a++] = ordflag;
+      }
+    }
     argv[a++] = "-o";
     argv[a++] = tmpobj;
 #ifdef _WIN32
@@ -1385,6 +1409,19 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   if (named) snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\nnames:%s\n", tid, mhex, nhex);
   else snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\n", tid, mhex);
   sha_str(line, key);
+  /* THE OFFICIAL PREBUILT, WHERE IT LIES: <aot>/prebuilt/<key>/<HOST>/module.so (toolchain/engine-prebuilt) is keyed
+   * by the module's content and the host alone, so it answers before the recipe is asked for — no `cc --version`
+   * (cc-wasm-boot: a clang.wasm fetch, then wasmtime) and no copy into the cache. MEASURED 2026-12-01, a fresh
+   * linux-x86_64 clone: the first `vs -e` copied the evaluator's 32.6 MB object and every call paid the recipe.
+   * VS_AOT_PREBUILT_IN_PLACE=0 keeps the old order (a cc's own object, or a copy under <key>/<HOST>.<recipe8>/). */
+  {
+    const char *inp = getenv("VS_AOT_PREBUILT_IN_PLACE");
+    if (!(inp && !strcmp(inp, "0"))) {
+      char pre[4400];
+      snprintf(pre, sizeof pre, "%s/prebuilt/%s/" HOST "/module.so", aot_dir(), key);
+      if (strlen(pre) < objn && exists(pre)) { snprintf(obj, objn, "%s", pre); return 1; }
+    }
+  }
   cache_dir(cache, sizeof cache);
   snprintf(keydir, sizeof keydir, "%s/%s", cache, key);
   snprintf(built, sizeof built, "%s/c/BUILD", keydir);
@@ -1396,6 +1433,16 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   if (fetch_from_store(key, rhex, hostdir, obj)) {
     fprintf(stderr, "vs-aot: fetched module %.12s (key %.12s) from store\n", mhex, key);
     return 1;
+  }
+  /* VS_AOT_NO_COMPILE: the engine-prebuilt release gate. A missing prebuilt must fail immediately
+   * rather than start clang.wasm / the host cc (John 2026-12-01: every first-run path, zero compiles). */
+  {
+    const char *noc = getenv("VS_AOT_NO_COMPILE");
+    if (noc && noc[0] && strcmp(noc, "0") != 0) {
+      fprintf(stderr, "vs-aot: VS_AOT_NO_COMPILE: no prebuilt for %s (key %.16s); refusing to compile\n",
+              CUR_MODULE, key);
+      exit(69);
+    }
   }
   if (!exists(built)) {
     char failed[4400];
