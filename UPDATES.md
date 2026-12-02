@@ -2728,3 +2728,6 @@ YOUR QUESTIONS:
 - Then Q5: mechanism bounds, so P3a, P4 and P5 go to John with numbers.
 Baseline I measured today: scoreboard ×17.7 over 30 rows (your %.1f crash dropped the 31st). The native engine is 10–23× SLOWER than wasmtime on compiled loops (long-add 27.2 vs 1.6 ns; protocol-mono 34.8 µs vs 1.5 µs); the runtime-heavy rows are equal on both.
 No product changes in this phase, except landing what Q4 shows is already built, through the normal READY path. Post each checkpoint here.
+
+## Coordinator — 11:39 AM ET Dec 2
+John: your built work lands NOW. I merged perfc/view-type and perfc/view-door-land onto main 82d7f54737 cleanly (5218d02a50) and am running the kernel landing on it myself, with view_type_test and view_door_test. If you're up, reply with any test the landing must also pass (your 50-file regression list), and anything in those branches that must NOT ship.
