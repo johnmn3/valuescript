@@ -1,0 +1,325 @@
+1049 2079       3       perfc.prim_rows$_main$fn__268::invoke (25 bytes)
+1054 2100 %     3       perfc.prim_rows$long_add::invokeStatic @ 4 (35 bytes)
+1054 2101       3       perfc.prim_rows$long_add::invokeStatic (35 bytes)
+1055 2102 %     4       perfc.prim_rows$long_add::invokeStatic @ 4 (35 bytes)
+1058 2100 %     3       perfc.prim_rows$long_add::invokeStatic @ 4 (35 bytes)   made not entrant
+1059 2102 %     4       perfc.prim_rows$long_add::invokeStatic @ 4 (35 bytes)   made not entrant
+1060 2103 %     4       perfc.prim_rows$long_add::invokeStatic @ 4 (35 bytes)
+1064 2104       4       perfc.prim_rows$long_add::invokeStatic (35 bytes)
+1069 2101       3       perfc.prim_rows$long_add::invokeStatic (35 bytes)   made not entrant
+1077 2113 %     3       perfc.prim_rows$double_add::invokeStatic @ 4 (35 bytes)
+1077 2114       3       perfc.prim_rows$double_add::invokeStatic (35 bytes)
+1079 2119 %     4       perfc.prim_rows$double_add::invokeStatic @ 4 (35 bytes)
+1081 2113 %     3       perfc.prim_rows$double_add::invokeStatic @ 4 (35 bytes)   made not entrant
+1081 2119 %     4       perfc.prim_rows$double_add::invokeStatic @ 4 (35 bytes)   made not entrant
+1082 2120 %     4       perfc.prim_rows$double_add::invokeStatic @ 4 (35 bytes)
+1085 2120 %     4       perfc.prim_rows$double_add::invokeStatic @ 4 (35 bytes)   made not entrant
+1087 2121 %     4       perfc.prim_rows$double_add::invokeStatic @ 4 (35 bytes)
+1089 2122       4       perfc.prim_rows$double_add::invokeStatic (35 bytes)
+1093 2114       3       perfc.prim_rows$double_add::invokeStatic (35 bytes)   made not entrant
+1109 2124 %     3       perfc.prim_rows$double_mul_add::invokeStatic @ 6 (41 bytes)
+1112 2125       3       perfc.prim_rows$double_mul_add::invokeStatic (41 bytes)
+1113 2126 %     4       perfc.prim_rows$double_mul_add::invokeStatic @ 6 (41 bytes)
+1115 2124 %     3       perfc.prim_rows$double_mul_add::invokeStatic @ 6 (41 bytes)   made not entrant
+1116 2126 %     4       perfc.prim_rows$double_mul_add::invokeStatic @ 6 (41 bytes)   made not entrant
+1116 2127 %     4       perfc.prim_rows$double_mul_add::invokeStatic @ 6 (41 bytes)
+1121 2127 %     4       perfc.prim_rows$double_mul_add::invokeStatic @ 6 (41 bytes)   made not entrant
+1123 2128 %     4       perfc.prim_rows$double_mul_add::invokeStatic @ 6 (41 bytes)
+1127 2129       4       perfc.prim_rows$double_mul_add::invokeStatic (41 bytes)
+1134 2125       3       perfc.prim_rows$double_mul_add::invokeStatic (41 bytes)   made not entrant
+1159 2130 %     3       perfc.prim_rows$double_cmp::invokeStatic @ 9 (64 bytes)
+1159 2131       3       perfc.prim_rows$double_cmp::invokeStatic (64 bytes)
+1160 2132 %     4       perfc.prim_rows$double_cmp::invokeStatic @ 9 (64 bytes)
+1163 2130 %     3       perfc.prim_rows$double_cmp::invokeStatic @ 9 (64 bytes)   made not entrant
+1164 2132 %     4       perfc.prim_rows$double_cmp::invokeStatic @ 9 (64 bytes)   made not entrant
+1164 2133 %     4       perfc.prim_rows$double_cmp::invokeStatic @ 9 (64 bytes)
+1169 2133 %     4       perfc.prim_rows$double_cmp::invokeStatic @ 9 (64 bytes)   made not entrant
+1176 2135 %     4       perfc.prim_rows$double_cmp::invokeStatic @ 9 (64 bytes)
+1179 2136       4       perfc.prim_rows$double_cmp::invokeStatic (64 bytes)
+1184 2131       3       perfc.prim_rows$double_cmp::invokeStatic (64 bytes)   made not entrant
+1203 2140       3       perfc.prim_rows$f1::invoke (7 bytes)
+1203 2141       3       perfc.prim_rows$f1::invokeStatic (10 bytes)
+1205 2145       4       perfc.prim_rows$f1::invoke (7 bytes)
+1206 2140       3       perfc.prim_rows$f1::invoke (7 bytes)   made not entrant
+1208 2146 %     3       perfc.prim_rows$defn_call_long::invokeStatic @ 7 (56 bytes)
+1209 2147       3       perfc.prim_rows$defn_call_long::invokeStatic (56 bytes)
+1210 2148 %     4       perfc.prim_rows$defn_call_long::invokeStatic @ 7 (56 bytes)
+1216 2146 %     3       perfc.prim_rows$defn_call_long::invokeStatic @ 7 (56 bytes)   made not entrant
+1216 2148 %     4       perfc.prim_rows$defn_call_long::invokeStatic @ 7 (56 bytes)   made not entrant
+1216 2149 %     4       perfc.prim_rows$defn_call_long::invokeStatic @ 7 (56 bytes)
+1227 2149 %     4       perfc.prim_rows$defn_call_long::invokeStatic @ 7 (56 bytes)   made not entrant
+1229 2150 %     4       perfc.prim_rows$defn_call_long::invokeStatic @ 7 (56 bytes)
+1236 2151       4       perfc.prim_rows$defn_call_long::invokeStatic (56 bytes)
+1243 2147       3       perfc.prim_rows$defn_call_long::invokeStatic (56 bytes)   made not entrant
+1308 2161       3       perfc.prim_rows$fd::invokeStatic (19 bytes)
+1308 2160       3       perfc.prim_rows$fd::invoke (10 bytes)
+1309 2167       4       perfc.prim_rows$fd::invoke (10 bytes)
+1311 2160       3       perfc.prim_rows$fd::invoke (10 bytes)   made not entrant
+1312 2169 %     3       perfc.prim_rows$defn_call_double::invokeStatic @ 9 (54 bytes)
+1313 2170       3       perfc.prim_rows$defn_call_double::invokeStatic (54 bytes)
+1314 2171 %     4       perfc.prim_rows$defn_call_double::invokeStatic @ 9 (54 bytes)
+1318 2169 %     3       perfc.prim_rows$defn_call_double::invokeStatic @ 9 (54 bytes)   made not entrant
+1318 2171 %     4       perfc.prim_rows$defn_call_double::invokeStatic @ 9 (54 bytes)   made not entrant
+1319 2172 %     4       perfc.prim_rows$defn_call_double::invokeStatic @ 9 (54 bytes)
+1326 2172 %     4       perfc.prim_rows$defn_call_double::invokeStatic @ 9 (54 bytes)   made not entrant
+1327 2173 %     4       perfc.prim_rows$defn_call_double::invokeStatic @ 9 (54 bytes)
+1331 2174       4       perfc.prim_rows$defn_call_double::invokeStatic (54 bytes)
+1342 2170       3       perfc.prim_rows$defn_call_double::invokeStatic (54 bytes)   made not entrant
+1441 2178       3       perfc.prim_rows$closure_call$g__229::invoke (13 bytes)
+1441 2179       4       perfc.prim_rows$closure_call$g__229::invoke (13 bytes)
+1443 2178       3       perfc.prim_rows$closure_call$g__229::invoke (13 bytes)   made not entrant
+1445 2180 %     3       perfc.prim_rows$closure_call::invokeStatic @ 19 (68 bytes)
+1446 2181       3       perfc.prim_rows$closure_call::invokeStatic (68 bytes)
+1447 2182 %     4       perfc.prim_rows$closure_call::invokeStatic @ 19 (68 bytes)
+1454 2180 %     3       perfc.prim_rows$closure_call::invokeStatic @ 19 (68 bytes)   made not entrant
+1455 2182 %     4       perfc.prim_rows$closure_call::invokeStatic @ 19 (68 bytes)   made not entrant
+1455 2183 %     4       perfc.prim_rows$closure_call::invokeStatic @ 19 (68 bytes)
+1469 2183 %     4       perfc.prim_rows$closure_call::invokeStatic @ 19 (68 bytes)   made not entrant
+1471 2184 %     4       perfc.prim_rows$closure_call::invokeStatic @ 19 (68 bytes)
+1478 2185       4       perfc.prim_rows$closure_call::invokeStatic (68 bytes)
+1484 2181       3       perfc.prim_rows$closure_call::invokeStatic (68 bytes)   made not entrant
+1506 2185       4       perfc.prim_rows$closure_call::invokeStatic (68 bytes)   made not entrant
+1506 2186       3       perfc.prim_rows$closure_call::invokeStatic (68 bytes)
+1587 2187       4       perfc.prim_rows$closure_call::invokeStatic (68 bytes)
+1597 2186       3       perfc.prim_rows$closure_call::invokeStatic (68 bytes)   made not entrant
+1640 2188 %     3       perfc.prim_rows$apply_f::invokeStatic @ 8 (57 bytes)
+1642 2189       3       perfc.prim_rows$apply_f::invokeStatic (57 bytes)
+1644 2190 %     4       perfc.prim_rows$apply_f::invokeStatic @ 8 (57 bytes)
+1650 2188 %     3       perfc.prim_rows$apply_f::invokeStatic @ 8 (57 bytes)   made not entrant
+1651 2190 %     4       perfc.prim_rows$apply_f::invokeStatic @ 8 (57 bytes)   made not entrant
+1652 2191 %     4       perfc.prim_rows$apply_f::invokeStatic @ 8 (57 bytes)
+1674 2191 %     4       perfc.prim_rows$apply_f::invokeStatic @ 8 (57 bytes)   made not entrant
+1677 2192 %     4       perfc.prim_rows$apply_f::invokeStatic @ 8 (57 bytes)
+1687 2193       4       perfc.prim_rows$apply_f::invokeStatic (57 bytes)
+1691 2189       3       perfc.prim_rows$apply_f::invokeStatic (57 bytes)   made not entrant
+1763 2194       3       perfc.prim_rows.T1::pm (13 bytes)
+1763 2196       4       perfc.prim_rows.T1::pm (13 bytes)
+1766 2194       3       perfc.prim_rows.T1::pm (13 bytes)   made not entrant
+1768 2197 %     3       perfc.prim_rows$protocol_mono::invokeStatic @ 19 (111 bytes)
+1769 2198       3       perfc.prim_rows$protocol_mono::invokeStatic (111 bytes)
+1770 2199 %     4       perfc.prim_rows$protocol_mono::invokeStatic @ 19 (111 bytes)
+1788 2197 %     3       perfc.prim_rows$protocol_mono::invokeStatic @ 19 (111 bytes)   made not entrant
+1789 2199 %     4       perfc.prim_rows$protocol_mono::invokeStatic @ 19 (111 bytes)   made not entrant
+1789 2200 %     4       perfc.prim_rows$protocol_mono::invokeStatic @ 19 (111 bytes)
+1800 2200 %     4       perfc.prim_rows$protocol_mono::invokeStatic @ 19 (111 bytes)   made not entrant
+1803 2201 %     4       perfc.prim_rows$protocol_mono::invokeStatic @ 19 (111 bytes)
+1811 2202       4       perfc.prim_rows$protocol_mono::invokeStatic (111 bytes)
+1816 2198       3       perfc.prim_rows$protocol_mono::invokeStatic (111 bytes)   made not entrant
+1855 2216       3       perfc.prim_rows.T2::pm (13 bytes)
+1860 2222       4       perfc.prim_rows.T2::pm (13 bytes)
+1862 2216       3       perfc.prim_rows.T2::pm (13 bytes)   made not entrant
+1863 2223 %     3       perfc.prim_rows$protocol_bi::invokeStatic @ 30 (155 bytes)
+1864 2224       3       perfc.prim_rows$protocol_bi::invokeStatic (155 bytes)
+1866 2225 %     4       perfc.prim_rows$protocol_bi::invokeStatic @ 30 (155 bytes)
+1877 2223 %     3       perfc.prim_rows$protocol_bi::invokeStatic @ 30 (155 bytes)   made not entrant
+1878 2225 %     4       perfc.prim_rows$protocol_bi::invokeStatic @ 30 (155 bytes)   made not entrant
+1878 2226 %     4       perfc.prim_rows$protocol_bi::invokeStatic @ 30 (155 bytes)
+1895 2226 %     4       perfc.prim_rows$protocol_bi::invokeStatic @ 30 (155 bytes)   made not entrant
+1898 2227 %     4       perfc.prim_rows$protocol_bi::invokeStatic @ 30 (155 bytes)
+1910 2228       4       perfc.prim_rows$protocol_bi::invokeStatic (155 bytes)
+1923 2224       3       perfc.prim_rows$protocol_bi::invokeStatic (155 bytes)   made not entrant
+2024 2233       3       perfc.prim_rows$eval215$fn__216::invoke (4 bytes)
+2024 2234       3       perfc.prim_rows$eval219$fn__220::invoke (4 bytes)
+2025 2232       3       perfc.prim_rows$eval209$fn__210::invoke (44 bytes)
+2033 2244 %     3       perfc.prim_rows$multimethod_call::invokeStatic @ 16 (100 bytes)
+2034 2245       3       perfc.prim_rows$multimethod_call::invokeStatic (100 bytes)
+2038 2243       4       perfc.prim_rows$eval209$fn__210::invoke (44 bytes)
+2044 2232       3       perfc.prim_rows$eval209$fn__210::invoke (44 bytes)   made not entrant
+2044 2246 %     4       perfc.prim_rows$multimethod_call::invokeStatic @ 16 (100 bytes)
+2049 2237       4       perfc.prim_rows$eval215$fn__216::invoke (4 bytes)
+2049 2233       3       perfc.prim_rows$eval215$fn__216::invoke (4 bytes)   made not entrant
+2049 2238       4       perfc.prim_rows$eval219$fn__220::invoke (4 bytes)
+2049 2234       3       perfc.prim_rows$eval219$fn__220::invoke (4 bytes)   made not entrant
+2063 2244 %     3       perfc.prim_rows$multimethod_call::invokeStatic @ 16 (100 bytes)   made not entrant
+2064 2246 %     4       perfc.prim_rows$multimethod_call::invokeStatic @ 16 (100 bytes)   made not entrant
+2065 2247 %     4       perfc.prim_rows$multimethod_call::invokeStatic @ 16 (100 bytes)
+2078 2247 %     4       perfc.prim_rows$multimethod_call::invokeStatic @ 16 (100 bytes)   made not entrant
+2081 2248 %     4       perfc.prim_rows$multimethod_call::invokeStatic @ 16 (100 bytes)
+2087 2249       4       perfc.prim_rows$multimethod_call::invokeStatic (100 bytes)
+2094 2245       3       perfc.prim_rows$multimethod_call::invokeStatic (100 bytes)   made not entrant
+2276 2250 %     3       perfc.prim_rows$kw_lookup::invokeStatic @ 12 (89 bytes)
+2277 2251       3       perfc.prim_rows$kw_lookup::invokeStatic (89 bytes)
+2278 2252 %     4       perfc.prim_rows$kw_lookup::invokeStatic @ 12 (89 bytes)
+2293 2250 %     3       perfc.prim_rows$kw_lookup::invokeStatic @ 12 (89 bytes)   made not entrant
+2294 2252 %     4       perfc.prim_rows$kw_lookup::invokeStatic @ 12 (89 bytes)   made not entrant
+2294 2253 %     4       perfc.prim_rows$kw_lookup::invokeStatic @ 12 (89 bytes)
+2310 2253 %     4       perfc.prim_rows$kw_lookup::invokeStatic @ 12 (89 bytes)   made not entrant
+2311 2254 %     4       perfc.prim_rows$kw_lookup::invokeStatic @ 12 (89 bytes)
+2326 2255       4       perfc.prim_rows$kw_lookup::invokeStatic (89 bytes)
+2335 2251       3       perfc.prim_rows$kw_lookup::invokeStatic (89 bytes)   made not entrant
+2477 2264 %     3       perfc.prim_rows$map_get_int::invokeStatic @ 8 (58 bytes)
+2479 2265       3       perfc.prim_rows$map_get_int::invokeStatic (58 bytes)
+2482 2266 %     4       perfc.prim_rows$map_get_int::invokeStatic @ 8 (58 bytes)
+2488 2264 %     3       perfc.prim_rows$map_get_int::invokeStatic @ 8 (58 bytes)   made not entrant
+2489 2266 %     4       perfc.prim_rows$map_get_int::invokeStatic @ 8 (58 bytes)   made not entrant
+2489 2267 %     4       perfc.prim_rows$map_get_int::invokeStatic @ 8 (58 bytes)
+2537 2267 %     4       perfc.prim_rows$map_get_int::invokeStatic @ 8 (58 bytes)   made not entrant
+2542 2268 %     4       perfc.prim_rows$map_get_int::invokeStatic @ 8 (58 bytes)
+2548 2269       4       perfc.prim_rows$map_get_int::invokeStatic (58 bytes)
+2552 2265       3       perfc.prim_rows$map_get_int::invokeStatic (58 bytes)   made not entrant
+2810 2277 %     3       perfc.prim_rows$map_assoc::invokeStatic @ 6 (68 bytes)
+2811 2278       3       perfc.prim_rows$map_assoc::invokeStatic (68 bytes)
+2836 2279 %     4       perfc.prim_rows$map_assoc::invokeStatic @ 6 (68 bytes)
+2840 2277 %     3       perfc.prim_rows$map_assoc::invokeStatic @ 6 (68 bytes)   made not entrant
+2842 2279 %     4       perfc.prim_rows$map_assoc::invokeStatic @ 6 (68 bytes)   made not entrant
+2842 2280 %     4       perfc.prim_rows$map_assoc::invokeStatic @ 6 (68 bytes)
+2932 2280 %     4       perfc.prim_rows$map_assoc::invokeStatic @ 6 (68 bytes)   made not entrant
+2938 2281 %     4       perfc.prim_rows$map_assoc::invokeStatic @ 6 (68 bytes)
+2948 2282       4       perfc.prim_rows$map_assoc::invokeStatic (68 bytes)
+2956 2278       3       perfc.prim_rows$map_assoc::invokeStatic (68 bytes)   made not entrant
+4057 2297 %     3       perfc.prim_rows$vec_nth::invokeStatic @ 8 (56 bytes)
+4061 2298       3       perfc.prim_rows$vec_nth::invokeStatic (56 bytes)
+4064 2299 %     4       perfc.prim_rows$vec_nth::invokeStatic @ 8 (56 bytes)
+4073 2297 %     3       perfc.prim_rows$vec_nth::invokeStatic @ 8 (56 bytes)   made not entrant
+4073 2299 %     4       perfc.prim_rows$vec_nth::invokeStatic @ 8 (56 bytes)   made not entrant
+4073 2300 %     4       perfc.prim_rows$vec_nth::invokeStatic @ 8 (56 bytes)
+4087 2300 %     4       perfc.prim_rows$vec_nth::invokeStatic @ 8 (56 bytes)   made not entrant
+4088 2301 %     4       perfc.prim_rows$vec_nth::invokeStatic @ 8 (56 bytes)
+4104 2302       4       perfc.prim_rows$vec_nth::invokeStatic (56 bytes)
+4116 2298       3       perfc.prim_rows$vec_nth::invokeStatic (56 bytes)   made not entrant
+4214 2309 %     3       perfc.prim_rows$vec_conj::invokeStatic @ 6 (58 bytes)
+4215 2310       3       perfc.prim_rows$vec_conj::invokeStatic (58 bytes)
+4231 2312 %     4       perfc.prim_rows$vec_conj::invokeStatic @ 6 (58 bytes)
+4236 2309 %     3       perfc.prim_rows$vec_conj::invokeStatic @ 6 (58 bytes)   made not entrant
+4237 2312 %     4       perfc.prim_rows$vec_conj::invokeStatic @ 6 (58 bytes)   made not entrant
+4237 2314 %     4       perfc.prim_rows$vec_conj::invokeStatic @ 6 (58 bytes)
+4251 2314 %     4       perfc.prim_rows$vec_conj::invokeStatic @ 6 (58 bytes)   made not entrant
+4253 2315 %     4       perfc.prim_rows$vec_conj::invokeStatic @ 6 (58 bytes)
+4261 2316       4       perfc.prim_rows$vec_conj::invokeStatic (58 bytes)
+4266 2310       3       perfc.prim_rows$vec_conj::invokeStatic (58 bytes)   made not entrant
+4533 2333 %     3       perfc.prim_rows$vec_assoc::invokeStatic @ 7 (74 bytes)
+4534 2334       3       perfc.prim_rows$vec_assoc::invokeStatic (74 bytes)
+4538 2335 %     4       perfc.prim_rows$vec_assoc::invokeStatic @ 7 (74 bytes)
+4542 2333 %     3       perfc.prim_rows$vec_assoc::invokeStatic @ 7 (74 bytes)   made not entrant
+4543 2335 %     4       perfc.prim_rows$vec_assoc::invokeStatic @ 7 (74 bytes)   made not entrant
+4543 2336 %     4       perfc.prim_rows$vec_assoc::invokeStatic @ 7 (74 bytes)
+4601 2336 %     4       perfc.prim_rows$vec_assoc::invokeStatic @ 7 (74 bytes)   made not entrant
+4605 2337 %     4       perfc.prim_rows$vec_assoc::invokeStatic @ 7 (74 bytes)
+4613 2338       4       perfc.prim_rows$vec_assoc::invokeStatic (74 bytes)
+4620 2334       3       perfc.prim_rows$vec_assoc::invokeStatic (74 bytes)   made not entrant
+5296 2342       3       perfc.prim_rows.R$reify__192::get (40 bytes)
+5297 2344       4       perfc.prim_rows.R$reify__192::get (40 bytes)
+5298 2342       3       perfc.prim_rows.R$reify__192::get (40 bytes)   made not entrant
+5300 2345 %     3       perfc.prim_rows$record_field::invokeStatic @ 22 (99 bytes)
+5301 2346       3       perfc.prim_rows$record_field::invokeStatic (99 bytes)
+5302 2347 %     4       perfc.prim_rows$record_field::invokeStatic @ 22 (99 bytes)
+5309 2345 %     3       perfc.prim_rows$record_field::invokeStatic @ 22 (99 bytes)   made not entrant
+5315 2347 %     4       perfc.prim_rows$record_field::invokeStatic @ 22 (99 bytes)   made not entrant
+5317 2348 %     4       perfc.prim_rows$record_field::invokeStatic @ 22 (99 bytes)
+5325 2349       4       perfc.prim_rows$record_field::invokeStatic (99 bytes)
+5330 2346       3       perfc.prim_rows$record_field::invokeStatic (99 bytes)   made not entrant
+5369 2354       3       perfc.prim_rows.R$reify__190::get (40 bytes)
+5369 2352       3       perfc.prim_rows.R::<init> (38 bytes)
+5369 2353       3       perfc.prim_rows.R::<init> (11 bytes)
+5370 2355       4       perfc.prim_rows.R::<init> (11 bytes)
+5371 2353       3       perfc.prim_rows.R::<init> (11 bytes)   made not entrant
+5371 2357       4       perfc.prim_rows.R$reify__190::get (40 bytes)
+5375 2354       3       perfc.prim_rows.R$reify__190::get (40 bytes)   made not entrant
+5375 2356       4       perfc.prim_rows.R::<init> (38 bytes)
+5377 2358 %     3       perfc.prim_rows$record_new::invokeStatic @ 7 (92 bytes)
+5378 2352       3       perfc.prim_rows.R::<init> (38 bytes)   made not entrant
+5379 2359       3       perfc.prim_rows$record_new::invokeStatic (92 bytes)
+5380 2360 %     4       perfc.prim_rows$record_new::invokeStatic @ 7 (92 bytes)
+5390 2358 %     3       perfc.prim_rows$record_new::invokeStatic @ 7 (92 bytes)   made not entrant
+5396 2360 %     4       perfc.prim_rows$record_new::invokeStatic @ 7 (92 bytes)   made not entrant
+5399 2361 %     4       perfc.prim_rows$record_new::invokeStatic @ 7 (92 bytes)
+5411 2362       4       perfc.prim_rows$record_new::invokeStatic (92 bytes)
+5417 2359       3       perfc.prim_rows$record_new::invokeStatic (92 bytes)   made not entrant
+5512 2391 %     3       perfc.prim_rows$str_concat::invokeStatic @ 4 (58 bytes)
+5513 2392       3       perfc.prim_rows$str_concat::invokeStatic (58 bytes)
+5522 2393 %     4       perfc.prim_rows$str_concat::invokeStatic @ 4 (58 bytes)
+5532 2391 %     3       perfc.prim_rows$str_concat::invokeStatic @ 4 (58 bytes)   made not entrant
+5533 2393 %     4       perfc.prim_rows$str_concat::invokeStatic @ 4 (58 bytes)   made not entrant
+5534 2394 %     4       perfc.prim_rows$str_concat::invokeStatic @ 4 (58 bytes)
+5582 2394 %     4       perfc.prim_rows$str_concat::invokeStatic @ 4 (58 bytes)   made not entrant
+5588 2395 %     4       perfc.prim_rows$str_concat::invokeStatic @ 4 (58 bytes)
+5608 2396       4       perfc.prim_rows$str_concat::invokeStatic (58 bytes)
+5618 2392       3       perfc.prim_rows$str_concat::invokeStatic (58 bytes)   made not entrant
+6127 2399 %     3       perfc.prim_rows$char_scan::invokeStatic @ 5 (74 bytes)
+6128 2400       3       perfc.prim_rows$char_scan::invokeStatic (74 bytes)
+6129 2401 %     4       perfc.prim_rows$char_scan::invokeStatic @ 5 (74 bytes)
+6133 2399 %     3       perfc.prim_rows$char_scan::invokeStatic @ 5 (74 bytes)   made not entrant
+6134 2401 %     4       perfc.prim_rows$char_scan::invokeStatic @ 5 (74 bytes)   made not entrant
+6134 2402 %     4       perfc.prim_rows$char_scan::invokeStatic @ 5 (74 bytes)
+6142 2402 %     4       perfc.prim_rows$char_scan::invokeStatic @ 5 (74 bytes)   made not entrant
+6144 2403 %     4       perfc.prim_rows$char_scan::invokeStatic @ 5 (74 bytes)
+6148 2404       4       perfc.prim_rows$char_scan::invokeStatic (74 bytes)
+6153 2400       3       perfc.prim_rows$char_scan::invokeStatic (74 bytes)   made not entrant
+6175 2405 %     3       perfc.prim_rows$aget_long::invokeStatic @ 5 (51 bytes)
+6177 2406       3       perfc.prim_rows$aget_long::invokeStatic (51 bytes)
+6178 2407 %     4       perfc.prim_rows$aget_long::invokeStatic @ 5 (51 bytes)
+6181 2405 %     3       perfc.prim_rows$aget_long::invokeStatic @ 5 (51 bytes)   made not entrant
+6181 2407 %     4       perfc.prim_rows$aget_long::invokeStatic @ 5 (51 bytes)   made not entrant
+6182 2408 %     4       perfc.prim_rows$aget_long::invokeStatic @ 5 (51 bytes)
+6186 2408 %     4       perfc.prim_rows$aget_long::invokeStatic @ 5 (51 bytes)   made not entrant
+6187 2409 %     4       perfc.prim_rows$aget_long::invokeStatic @ 5 (51 bytes)
+6194 2410       4       perfc.prim_rows$aget_long::invokeStatic (51 bytes)
+6201 2406       3       perfc.prim_rows$aget_long::invokeStatic (51 bytes)   made not entrant
+6212 2413 %     3       perfc.prim_rows$aset_long::invokeStatic @ 2 (56 bytes)
+6213 2414       3       perfc.prim_rows$aset_long::invokeStatic (56 bytes)
+6214 2415 %     4       perfc.prim_rows$aset_long::invokeStatic @ 2 (56 bytes)
+6218 2413 %     3       perfc.prim_rows$aset_long::invokeStatic @ 2 (56 bytes)   made not entrant
+6219 2415 %     4       perfc.prim_rows$aset_long::invokeStatic @ 2 (56 bytes)   made not entrant
+6219 2416 %     4       perfc.prim_rows$aset_long::invokeStatic @ 2 (56 bytes)
+6223 2416 %     4       perfc.prim_rows$aset_long::invokeStatic @ 2 (56 bytes)   made not entrant
+6224 2417 %     4       perfc.prim_rows$aset_long::invokeStatic @ 2 (56 bytes)
+6229 2418       4       perfc.prim_rows$aset_long::invokeStatic (56 bytes)
+6234 2414       3       perfc.prim_rows$aset_long::invokeStatic (56 bytes)   made not entrant
+6246 2420 %     3       perfc.prim_rows$list_walk$fn__250::invoke @ 34 (96 bytes)
+6247 2421       3       perfc.prim_rows$list_walk$fn__250::invoke (96 bytes)
+6248 2422 %     4       perfc.prim_rows$list_walk$fn__250::invoke @ 34 (96 bytes)
+6257 2420 %     3       perfc.prim_rows$list_walk$fn__250::invoke @ 34 (96 bytes)   made not entrant
+6257 2426       3       perfc.prim_rows$list_walk$fn__250::<init> (15 bytes)
+6257 2427       4       perfc.prim_rows$list_walk$fn__250::invoke (96 bytes)
+6264 2421       3       perfc.prim_rows$list_walk$fn__250::invoke (96 bytes)   made not entrant
+6317 2433       4       perfc.prim_rows$list_walk$fn__250::<init> (15 bytes)
+6318 2426       3       perfc.prim_rows$list_walk$fn__250::<init> (15 bytes)   made not entrant
+6357 2437 %     3       perfc.prim_rows$vec_seq_walk$fn__255::invoke @ 34 (96 bytes)
+6358 2439       3       perfc.prim_rows$vec_seq_walk$fn__255::invoke (96 bytes)
+6360 2440 %     4       perfc.prim_rows$vec_seq_walk$fn__255::invoke @ 34 (96 bytes)
+6367 2437 %     3       perfc.prim_rows$vec_seq_walk$fn__255::invoke @ 34 (96 bytes)   made not entrant
+6369 2443       3       perfc.prim_rows$vec_seq_walk$fn__255::<init> (15 bytes)
+6372 2442       4       perfc.prim_rows$vec_seq_walk$fn__255::invoke (96 bytes)
+6380 2439       3       perfc.prim_rows$vec_seq_walk$fn__255::invoke (96 bytes)   made not entrant
+6469 2444       4       perfc.prim_rows$vec_seq_walk$fn__255::<init> (15 bytes)
+6471 2443       3       perfc.prim_rows$vec_seq_walk$fn__255::<init> (15 bytes)   made not entrant
+6895 2509 %     3       perfc.prim_rows$atom_swap::invokeStatic @ 20 (82 bytes)
+6896 2510       3       perfc.prim_rows$atom_swap::invokeStatic (82 bytes)
+6900 2511 %     4       perfc.prim_rows$atom_swap::invokeStatic @ 20 (82 bytes)
+6909 2509 %     3       perfc.prim_rows$atom_swap::invokeStatic @ 20 (82 bytes)   made not entrant
+6909 2511 %     4       perfc.prim_rows$atom_swap::invokeStatic @ 20 (82 bytes)   made not entrant
+6910 2512 %     4       perfc.prim_rows$atom_swap::invokeStatic @ 20 (82 bytes)
+6930 2512 %     4       perfc.prim_rows$atom_swap::invokeStatic @ 20 (82 bytes)   made not entrant
+6932 2513 %     4       perfc.prim_rows$atom_swap::invokeStatic @ 20 (82 bytes)
+6951 2514       4       perfc.prim_rows$atom_swap::invokeStatic (82 bytes)
+6960 2510       3       perfc.prim_rows$atom_swap::invokeStatic (82 bytes)   made not entrant
+7185 2522 %     3       perfc.prim_rows$alloc_vec2::invokeStatic @ 4 (49 bytes)
+7186 2523       3       perfc.prim_rows$alloc_vec2::invokeStatic (49 bytes)
+7187 2524 %     4       perfc.prim_rows$alloc_vec2::invokeStatic @ 4 (49 bytes)
+7192 2522 %     3       perfc.prim_rows$alloc_vec2::invokeStatic @ 4 (49 bytes)   made not entrant
+7193 2524 %     4       perfc.prim_rows$alloc_vec2::invokeStatic @ 4 (49 bytes)   made not entrant
+7193 2525 %     4       perfc.prim_rows$alloc_vec2::invokeStatic @ 4 (49 bytes)
+7199 2525 %     4       perfc.prim_rows$alloc_vec2::invokeStatic @ 4 (49 bytes)   made not entrant
+7201 2526 %     4       perfc.prim_rows$alloc_vec2::invokeStatic @ 4 (49 bytes)
+7206 2527       4       perfc.prim_rows$alloc_vec2::invokeStatic (49 bytes)
+7210 2523       3       perfc.prim_rows$alloc_vec2::invokeStatic (49 bytes)   made not entrant
+7251 2533 %     3       perfc.prim_rows$alloc_map2::invokeStatic @ 4 (71 bytes)
+7252 2534       3       perfc.prim_rows$alloc_map2::invokeStatic (71 bytes)
+7255 2535 %     4       perfc.prim_rows$alloc_map2::invokeStatic @ 4 (71 bytes)
+7260 2533 %     3       perfc.prim_rows$alloc_map2::invokeStatic @ 4 (71 bytes)   made not entrant
+7261 2535 %     4       perfc.prim_rows$alloc_map2::invokeStatic @ 4 (71 bytes)   made not entrant
+7261 2536 %     4       perfc.prim_rows$alloc_map2::invokeStatic @ 4 (71 bytes)
+7270 2536 %     4       perfc.prim_rows$alloc_map2::invokeStatic @ 4 (71 bytes)   made not entrant
+7278 2537 %     4       perfc.prim_rows$alloc_map2::invokeStatic @ 4 (71 bytes)
+7284 2538       4       perfc.prim_rows$alloc_map2::invokeStatic (71 bytes)
+7291 2534       3       perfc.prim_rows$alloc_map2::invokeStatic (71 bytes)   made not entrant
+7321 2539 %     3       perfc.prim_rows$kw_eq::invokeStatic @ 9 (58 bytes)
+7322 2540       3       perfc.prim_rows$kw_eq::invokeStatic (58 bytes)
+7323 2541 %     4       perfc.prim_rows$kw_eq::invokeStatic @ 9 (58 bytes)
+7328 2539 %     3       perfc.prim_rows$kw_eq::invokeStatic @ 9 (58 bytes)   made not entrant
+7329 2541 %     4       perfc.prim_rows$kw_eq::invokeStatic @ 9 (58 bytes)   made not entrant
+7330 2542 %     4       perfc.prim_rows$kw_eq::invokeStatic @ 9 (58 bytes)
+7336 2543       4       perfc.prim_rows$kw_eq::invokeStatic (58 bytes)
+7336 2542 %     4       perfc.prim_rows$kw_eq::invokeStatic @ 9 (58 bytes)   made not entrant
+7341 2540       3       perfc.prim_rows$kw_eq::invokeStatic (58 bytes)   made not entrant
+7342 2544 %     4       perfc.prim_rows$kw_eq::invokeStatic @ 9 (58 bytes)

@@ -27,7 +27,13 @@
 (defn protocol-mono [n] (let [t (T1. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t i))) acc))))
 (defn protocol-bi [n] (let [a (T1. 3) b (T2. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm (if (even? i) a b) i))) acc))))
 (defn multimethod-call [n] (let [a {:kind :a} b {:kind :b}] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (mm (if (even? i) a b)))) acc))))
-(defn kw-lookup [n] (let [m {:a 1 :b 2 :c 3}] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc))))
+;; kw-lookup, alloc-vec2, alloc-map2 — REWRITTEN 2026-12-02 (bench seat, perf research Q3; docs/perf-research/
+;; BENCH-VALIDITY.md §3.1). As first written they measured no work on either side: VS folded the literal map's
+;; lookup and the literal's count to constants (0.92 ns on the leg = the bare loop; 0.006 ns on native, where the C
+;; compiler then closed the loop), and JVM escape analysis erased the allocations (alloc-vec2 0.81 ns, 23.0 with
+;; -XX:-DoEscapeAnalysis). Now: the map is an argument built at run time; the built value is carried to the next
+;; iteration and read, so it must exist on both sides (JVM 16.1 / 12.2 ns with EA, 13.8 / 19.8 without).
+(defn kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
 (defn map-get-int [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (get m (rem i 1000)))) acc)))
 (defn map-assoc [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m (rem i 1000) i)) (count m))))
 (defn vec-nth [n v] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i 1000)))) acc)))
@@ -44,9 +50,12 @@
 (defn vec-reduce [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc v)) acc)))
 (defn lazy-map-reduce [n] (reduce + 0 (map f1 (range n))))
 (defn atom-swap [n] (let [a (atom 0)] (loop [i 0] (if (< i n) (do (swap! a + i) (recur (inc i))) @a))))
-(defn alloc-vec2 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count [i i]))) acc)))
-(defn alloc-map2 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count {:a i :b i}))) acc)))
-(defn kw-eq [n] (let [k :a] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc))))
+(defn alloc-vec2 [n] (loop [i 0 v [0 0]] (if (< i n) (recur (inc i) [i (nth v 0)]) (+ (nth v 0) (nth v 1)))))
+(defn alloc-map2 [n] (loop [i 0 m {:a 0 :b 0}] (if (< i n) (recur (inc i) {:a i :b (:a m)}) (+ (:a m) (:b m)))))
+;; kw-eq — REWRITTEN 2026-12-02 (BENCH-VALIDITY.md §3.2): with `k` a constant the JVM folded the compare (0.16 ns = its
+;; bare loop; 3.4 ns with -XX:-DoEscapeAnalysis) while VS ran it, so the row compared a call to nothing. Now the keyword
+;; is an argument made at run time, and both sides compare (JVM 1.14 ns).
+(defn kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))
 
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 
@@ -65,7 +74,9 @@
         m (zipmap (range 1000) (range 1000))
         l (apply list (range 1000))
         s (apply str (map (fn [i] (if (= 0 (rem i 7)) "a" "b")) (range 1000)))
-        a (long-array 1000)]
+        a (long-array 1000)
+        m3 (zipmap [:a :b :c] (map inc (range 3)))   ;; kw-lookup's map, built at run time: {:a 1 :b 2 :c 3}
+        ka (keyword (str "a"))]                      ;; kw-eq's keyword, made at run time: :a
     (row "long-add" n #(long-add n))
     (row "double-add" n #(double-add n))
     (row "double-mul-add" n #(double-mul-add n))
@@ -77,7 +88,7 @@
     (row "protocol-mono" n #(protocol-mono n))
     (row "protocol-bi" n #(protocol-bi n))
     (row "multimethod-call" n #(multimethod-call n))
-    (row "kw-lookup" n #(kw-lookup n))
+    (row "kw-lookup" n #(kw-lookup n m3))
     (row "map-get-int" n #(map-get-int n m))
     (row "map-assoc" n #(map-assoc n))
     (row "vec-nth" n #(vec-nth n v))
@@ -96,7 +107,7 @@
     (row "atom-swap" n #(atom-swap n))
     (row "alloc-vec2" n #(alloc-vec2 n))
     (row "alloc-map2" n #(alloc-map2 n))
-    (row "kw-eq" n #(kw-eq n))
+    (row "kw-eq" n #(kw-eq n ka))
     (println "DONE")))
 
 (when (seq *command-line-args*) (apply -main *command-line-args*))
