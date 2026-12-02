@@ -56,19 +56,20 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* The full first-run pack of bec3ed349a's sources, engine-prebuilt run 46815645812 (ubuntu runner), published from the
- * run's artifact by the R8 lane (its publish job was not started: Actions billing). Gate: 26 pass, 5 fail (the five
- * non-first-run paths above); snap-verify fail=0; repl-verify fail=0 (the kept entry 0.60-0.83 s). */
-#define ENGINE_PREBUILT_PIN_COMMIT "f60d8e489b5b37483566370457aecd7f7e4b6d88"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/f60d8e489b5b37483566370457aecd7f7e4b6d88"
+/* A BASE pack of fb6a6d6b368's engine (f28d02fafc6a's sources) built on the lane's box (gcc 13.3, glibc 2.39,
+ * ENGINE_PREBUILT_ONLY=base, 1140 s), published as r8-artifacts/engine-native 8b6a301bd6: the engine, the front seed, the
+ * kernel, the core variants, eval-any, eval-snap and the -e snapshot's objects — not the REPL, editor or tool programs
+ * (GAPS-linux-x86_64.txt). The full linux pack (SeniorCareMarket/valuescript run 46922430589) replaces it when it passes. */
+#define ENGINE_PREBUILT_PIN_COMMIT "8b6a301bd6f85a965d0b0427555299459838d1d6"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/8b6a301bd6f85a965d0b0427555299459838d1d6"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "05d758b0ddc262c4960e0da7b65c1d4f0a26abf1f28b453be81959bd9c3eb56c"
+#define ENGINE_PREBUILT_ZST_SHA256 "3ab5d2ceaea8626e3fa9045822b93dca0f16284607a375f16299eb7b66c79ee8"
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "35f97d9c232e2e9ee3b40a3cfc3ae7d570d79b4216c3e2396d836fc1d49a9848"
-#define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "129d671317a4a4e246e999329d8a3fda1f23fc49556c822a29d26bb989ec1613" /* raw tar 587,069,440 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 "a8755c0eae3e2a86e0436e862a39d971468e3884dc6d32b0c2c87096163b441b"
+#define ENGINE_PREBUILT_GZ_PARTS "1"
+#define ENGINE_PREBUILT_SHA256 "34d051a1eba47a625ebc8c3c63fa0d0dd8587f9fb955140828bae81131c6511a" /* raw tar 278,579,200 B; fetched as .zst/.gz */
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
