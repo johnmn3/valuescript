@@ -1234,7 +1234,7 @@ static int snap_wasmtime(char *out, size_t n) {
 }
 static int snap_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
 /* what the image's initialisation may read: every VS_* / VALUESCRIPT_* / XDG_* variable, HOME, TMPDIR and
- * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM) left out */
+ * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_REPL_SNAP_SYNC) left out */
 static char *snap_env(void) {
   size_t n = 0, len = 1;
   for (char **e = environ; *e; e++) n++;
@@ -1242,7 +1242,8 @@ static char *snap_env(void) {
   size_t k = 0;
   for (char **e = environ; v && *e; e++) {
     const char *s = *e;
-    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10)) continue;
+    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10) ||
+        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18)) continue;   /* how a build runs, not what it reads */
     if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) ||
         !strncmp(s, "TMPDIR=", 7) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
   }
