@@ -130,9 +130,7 @@ two definitions, no index file anywhere — the index is derived by walking the 
 | `<role>.wasm`            | the definition's modules in canonical form (every leaf address an imported global named by the leaf's name bytes), so the bytes are the same whichever session compiled the def and wherever it sits in its file. **No `.cwasm` is ever written to the tree** — a `.cwasm` is a per-host install cache |
 | `pos`                    | text: the module's `vs.pos` marks, relative to the form's first line (debug only)                                                                                                                                                                                                                      |
 
-THE RECORDS TOOL — `vs/toolchain/records.vs` over the library `vs.toolchain.records`, which `vs build` and the native front
-also call in process — is the bridge between the tree and the link (records.py, its Python original, was deleted on
-2026-12-01): `write` (a session's records into the
+`vs/toolchain/records.py` is the bridge between the tree and the link: `write` (a session's records into the
 layout; a def the session no longer produces from a given source is removed), `stamps` (the final pass), `check`
 (stamps vs the current records: stale / doubled), `stream` / `linkstream` (a link stream from the tree — for the
 builder link: one run per corpus file in corpus order, the file's definitions in source order, every record
@@ -140,7 +138,7 @@ carried; the link's own drophc pass zeroes the drop-hc records there), `bundle` 
 (what a program's records reach), `seal` / `verify` (an artifact bound to its records), `stats`.
 
 **The build.** From the records tree, the builder link (`vs/toolchain/byform-link`) runs the link's own passes,
-unchanged: `vs.toolchain.records` linkstream → merge2 → drophc → dropdel → pairlink over the **template cut** → seal →
+unchanged: `records.py linkstream` → merge2 → drophc → dropdel → pairlink over the **template cut** → seal →
 dropdel --verify, then the
 smoke. The template is built by `toolchain/byform-link` every link (U4.4 (i)), which runs `toolchain/bake-cut` with `KERNEL_KEYSTREAM=1`
 (the K1 build) by default — that flag is the cut leg's: it keys the port modules `bake-cut` emits, and does
@@ -161,7 +159,7 @@ first ten). The manifest records the commit they were compiled from, and the man
 working tree whose corpus differs from that commit.
 
 **Working incrementally.** A source edit does not need a build: recompile the affected forms in a session, write
-their records, and the tree is current — the records check (`vs.toolchain.records`, run by `vs build`) reads the stamps against the records and names any
+their records, and the tree is current — `records.py check` reads the stamps against the records and names any
 that are stale or doubled. A token-swap edit moves exactly one record. Programs and tests run against the shipped
 builder throughout; the pair itself moves only at a landing (below).
 
@@ -217,9 +215,9 @@ THE SERVED STREAM).** eve's closure — `toolchain/eve-closure.txt`, 128 sources
 `vs.interop`, the class files their Java spellings load — is vendored in `records/` beside the compiler's thirteen,
 minted once by `toolchain/eve-mint` (one source form a request through THE SESSION over the macro image, so each
 file's macros are live for the next; a top-level statement is a record named `<ns>/__form<j>`) and held by the
-provenance rule like every record (the records check). It is PROGRAM code, not the builder's: a namespace the builder
-carries runs as a compiler member on the builder's own core, so the builder link skips eve's sources (`vs.toolchain.records`
-linkstream). A program takes it as a **record stream**: `served-stream records` (`vs.toolchain.served`; `vs.toolchain.records` evestream)
+provenance rule like every record (`records.py check`). It is PROGRAM code, not the builder's: a namespace the builder
+carries runs as a compiler member on the builder's own core, so the builder link skips eve's sources (`records.py
+linkstream`). A program takes it as a **record stream**: `toolchain/served-stream records` (`records.py evestream`)
 writes eve's records as one run — closure order, each source's records in form order — in seconds, compiling nothing,
 with a manifest under `${XDG_CACHE_HOME:-~/.cache}/vs-hosts/eve-stream/<key>/` (`files.sha256`, `namespaces`,
 `macros`, `forms`). The key is the records tree's git id, the closure list and `vendor/eve/PIN`; `files.sha256` catches
@@ -237,7 +235,7 @@ files.
 **Landing a new artifact.** A corpus edit is planned as a landing: the by-form build run once over the merged tree.
 The steps, their prices and the landing's validation — the build's own checks plus the tests the change names, nothing
 appended — are `vs/docs/procedure.md` §3; this section only says what the tools do. There is no cut step (U4.4 (i)):
-`vs.toolchain.records` linkstream lays
+`records.py linkstream` lays
 out the link stream; `vs/toolchain/byform-link <work> <stream>` builds its template from records, then runs the link's passes over it
 (dropdel → pairlink over that template → seal → dropdel --verify); `vs/toolchain/byform-land` derives the core from
 the builder as the core enactment describes (below) and writes the pair, its symtabs, names and manifests with
@@ -585,8 +583,7 @@ What the census shows, beyond the count:
   `.vs` port (`records.py`/`records.vs`, `kernel-records`, `eve-kernel`, `served-stream`,
   `serving-table`, `wat-port-gen`, `wat-roundtrip`, `gen-net-fixtures`, and the
   `cljs-ns`/`core-modules` awk twins). The census disambiguates them by extension suffix;
-  which twin is live is a Wave 1 question, not a census one. Since 2026-12-01 records.py and the Python
-  `served-stream` and `kernel-records` are deleted: those three are `.vs` only.
+  which twin is live is a Wave 1 question, not a census one.
 - `toolchain/README.md` is partly stale at this base: it documents `mint-records`,
   `pmint.py` and `session-start.py`, none of which exist here — their roles are carried by
   `toolchain/vs-build.vs` and `toolchain/session-start.vs`.

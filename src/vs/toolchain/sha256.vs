@@ -19,13 +19,10 @@
 
 (defn hex
   "the sha256 of the bytes of s (a binary or a byte string), lowercase hex (FIPS 180-4)"
-  ;; the 64 digits put into one leaf, a pair a put — MEASURED (bench/perfc/records-speed/micro5.vs, 2026-12-01,
-  ;; wasmtime, a 1.3 KB record): 38.9 us a digest against 97.1 us for (apply str) over the 32 pairs (the sha256 itself
-  ;; 9.1 us of either), the bytes identical
   [s]
-  (let [d (vs.core/rt-crypto-sha256 s) d (if (binary? d) (vs.core/rt-bin-str d) d) out (__vs-rt-strleaf 64)]
+  (let [d (vs.core/rt-crypto-sha256 s) d (if (binary? d) (vs.core/rt-bin-str d) d) out (make-array 32)]
     (loop [i 0]
       (when (< i 32)
-        (__vs-rt-strput out (* 2 i) (aget hex-pairs (bit-and (.charCodeAt d i) 255)))
+        (aset out i (aget hex-pairs (bit-and (.charCodeAt d i) 255)))
         (recur (+ i 1))))
-    out))
+    (apply str out)))

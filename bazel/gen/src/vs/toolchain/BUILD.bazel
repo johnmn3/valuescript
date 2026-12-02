@@ -643,7 +643,6 @@ vs_library(
     deps = [
         "//bazel/gen/src/vs:vs.file",
         ":vs.toolchain.bytes",
-        ":vs.toolchain.scan",
         ":vs.toolchain.text",
     ],
     sisters = [
@@ -717,7 +716,6 @@ vs_library(
     srcs = ["//:src/vs/toolchain/records.vs"],
     deps = [
         ":vs.toolchain.bytes",
-        ":vs.toolchain.scan",
         ":vs.toolchain.sha256",
         ":vs.toolchain.wasm",
     ],
@@ -744,22 +742,6 @@ vs_library(
         ":vs.toolchain.session",
         ":vs.toolchain.session-hook",
     ],
-    sisters = [
-        "cloudflare",
-        "eve-mmap",
-        "jvm",
-        "lpy",
-        "teavm-sister",
-        "vs",
-    ],
-    unit = "ns",
-)
-
-vs_library(
-    name = "vs.toolchain.scan",
-    ns = "vs.toolchain.scan",
-    srcs = ["//:src/vs/toolchain/scan.vs"],
-    deps = [],
     sisters = [
         "cloudflare",
         "eve-mmap",
@@ -834,7 +816,6 @@ vs_library(
     srcs = ["//:src/vs/toolchain/session.vs"],
     deps = [
         ":vs.toolchain.bytes",
-        ":vs.toolchain.scan",
         ":vs.toolchain.sha256",
     ],
     sisters = [

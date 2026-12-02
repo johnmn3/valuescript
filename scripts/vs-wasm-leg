@@ -889,7 +889,7 @@ eve_internal_requirer() {   # <file> -> rc 0 when it may require eve.*
 # compile, 20.6 s to run. eve's closure (toolchain/eve-closure.txt: eve's sources and adapters, vs.interop, the class
 # files their Java spellings load — 128 sources) is VENDORED AS RECORDS in records/ (minted once by toolchain/eve-mint,
 # held by the provenance rule like the compiler's), and THE SERVED STREAM is those records as one run
-# (served-stream records -> vs.toolchain.records evestream: closure order, each source's records in form order; nothing
+# (toolchain/served-stream records -> records.py evestream: closure order, each source's records in form order; nothing
 # compiled — seconds), kept under <cache>/vs-hosts/eve-stream/<key>/ with its manifest (the sources by sha256, the
 # namespaces, the macros, the form count). A program of VS's own trees whose require chain names a served namespace then
 #   - stops its chain there (lib_chain), composes none of the stream's sources (compose_argv drops them from its prelude:
@@ -901,28 +901,10 @@ eve_internal_requirer() {   # <file> -> rc 0 when it may require eve.*
 # (evestream refuses a stale record: re-mint with toolchain/eve-mint). The stream is rebuilt when the records tree, the
 # closure list, vendor/eve/PIN or a source changes (its key; files.sha256).
 # THE INTERNAL EVE holds: lib_path answers an eve.* namespace only for an internal requirer, before any of this is asked.
-# THE RECORDS TOOLS, IN THE LANGUAGE (John, 2026-12-01: the Python records tools are never run again; records.py,
-# the Python served-stream and kernel-records are deleted). served_stream <verb> … and records_tool <verb> … run
-# toolchain/served-stream.vs and toolchain/records.vs compiled (vs_tool), on wasmtime with `/` preopened, a relative
-# path read against $PWD and a record's `source` against VS_DIR (default this tree). The tool's own compile asks for
-# no stream (a stream minted while the tool that mints it compiles would ask for the tool again).
-VS_STREAM_TOOLS=("$VSROOT/toolchain/served-stream.vs" "$VSROOT/src/vs/toolchain/served.vs" "$VSROOT/src/vs/toolchain/records.vs")
-served_stream() {
-  [ -z "${VS_STREAM_TOOL_COMPILE:-}" ] || return 1
-  local t; t="$(export VS_STREAM_TOOL_COMPILE=1; vs_tool served-stream)" || return 1
-  "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
-    --env PWD="$PWD" --env VS_DIR="${VS_DIR:-$VSROOT}" --dir /::/ "$t" "$@"
-}
-records_tool() {
-  [ -z "${VS_STREAM_TOOL_COMPILE:-}" ] || return 1
-  local t; t="$(export VS_STREAM_TOOL_COMPILE=1; vs_tool records)" || return 1
-  "$WASMTIME" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \
-    --env PWD="$PWD" --env VS_DIR="${VS_DIR:-$VSROOT}" --dir /::/ "$t" "$@"
-}
 EVE_STREAM_ROOTS="$VSROOT/src/vs/eve_stream.vs"
 EVE_STREAM_LIST="$VSROOT/toolchain/eve-closure.txt"
 # The key names what the stream's bytes are a function of: the records tree (its git id; a tree with no git: the
-# builder's sha256), the closure list, the eve pin, and the tools that write it (VS_STREAM_TOOLS).
+# builder's sha256), the closure list, the eve pin, and the tools that write it (records.py, served-stream).
 eve_stream_dir() {   # -> where the stream of these records lives (present or not); rc 1: no stream in this posture
   # (built from records, the stream does not depend on THE SESSION's image: VS_CLI_SESSION_IMAGE leaves it on)
   [ "${VS_EVE_STREAM:-1}" != 0 ] && [ -z "${VS_EVE_ROOT:-}" ] || return 1
@@ -931,7 +913,7 @@ eve_stream_dir() {   # -> where the stream of these records lives (present or no
   printf '%s/vs-hosts/eve-stream/%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
     "$( { echo records-v1; if [ -n "$rid" ]; then echo "$rid"; else sha256sum < "$ARTIFACT"; fi
           sha256sum < "$EVE_STREAM_LIST"; sha256sum < "$VSROOT/vendor/eve/PIN"
-          cat "${VS_STREAM_TOOLS[@]}" | sha256sum; } | sha256sum | cut -c1-24)"
+          cat "$VSROOT/toolchain/records.py" "$VSROOT/toolchain/served-stream" | sha256sum; } | sha256sum | cut -c1-24)"
 }
 eve_stream_ready() {   # -> the stream's directory when it stands and every source it was compiled from is unchanged
   local d; d="$(eve_stream_dir)" || return 1
@@ -946,7 +928,7 @@ eve_stream_mint() {
   local d w rc
   d="$(eve_stream_dir)" || return 1
   mkdir -p "$(dirname "$d")" && w="$(mktemp -d "$d.mint.XXXXXX")" || return 1
-  served_stream records "$VSROOT/records" "$w/stream" "$VSROOT" > "$w/mint.log" 2>&1; rc=$?
+  python3 "$VSROOT/toolchain/served-stream" records "$VSROOT/records" "$w/stream" "$VSROOT" > "$w/mint.log" 2>&1; rc=$?
   if [ "$rc" != 0 ]; then
     cp "$w/mint.log" "$d.log" 2>/dev/null
     echo "vs: eve's records make no stream (rc $rc): $d.log" >&2; tail -3 "$w/mint.log" >&2
@@ -989,7 +971,7 @@ eve_stream_decide() {
   # SHAPES' stubs composed first (compose_argv) — MEASURED (at.vs, 2026-11-19): the session route 2,667 s, the windowed
   # 235 s. compile_session reads VS_EVE_STREAM_SESSION
   if grep -qE '(^|[^"])\(defmacro([[:space:]]|$)' "$file" "${rest[@]}" 2>/dev/null \
-     || served_stream calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
+     || python3 "$VSROOT/toolchain/served-stream" calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
     [ -s "$d/eve.vsrb" ] || { export VS_EVE_STREAM_USE=""; return 0; }
     export VS_EVE_STREAM_SESSION=1
   fi
@@ -1020,7 +1002,7 @@ java_stream_decide() {
   java_stream_ready "$d" || java_stream_mint "$d" "${libs[@]}" || return 0
   while IFS= read -r l; do [ -n "$l" ] && rest+=("$l"); done < <(VS_EVE_STREAM_USE="$d" lib_chain "$file" 2>/dev/null)
   if grep -qE '(^|[^"])\(defmacro([[:space:]]|$)' "$file" "${rest[@]}" 2>/dev/null \
-     || served_stream calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
+     || python3 "$VSROOT/toolchain/served-stream" calls-macro "$d" "$file" "${rest[@]}" > /dev/null 2>&1; then
     return 0
   fi
   export VS_EVE_STREAM_USE="$d"
@@ -1032,7 +1014,7 @@ java_stream_dir() {   # <prelude source>… -> its stream's directory (present o
   printf '%s/vs-hosts/eve-stream/jp-%s\n' "${XDG_CACHE_HOME:-$HOME/.cache}" \
     "$( { echo java-v1; if [ -n "$rid" ]; then echo "$rid"; else sha256sum < "$ARTIFACT"; fi
           sha256sum < "$EVE_STREAM_LIST"; sha256sum < "$VSROOT/vendor/eve/PIN"
-          cat "${VS_STREAM_TOOLS[@]}" | sha256sum
+          cat "$VSROOT/toolchain/records.py" "$VSROOT/toolchain/served-stream" | sha256sum
           for l in "$@"; do echo "${l#"$VSROOT"/}"; done; } | sha256sum | cut -c1-24)"
 }
 java_stream_ready() {   # <dir> -> rc 0 when the stream stands and every source it was made from is unchanged
@@ -1042,8 +1024,8 @@ java_stream_ready() {   # <dir> -> rc 0 when the stream stands and every source 
 java_stream_mint() {   # <dir> <prelude source>… — built in a scratch directory beside its place and moved in whole, as eve's
   local d="$1" w rc; shift
   mkdir -p "$(dirname "$d")" && w="$(mktemp -d "$d.mint.XXXXXX")" || return 1
-  served_stream java-closure "$VSROOT/records" "$VSROOT" "$@" > "$w/srcs" 2> "$w/mint.log" \
-    && served_stream records "$VSROOT/records" "$w/stream" "$VSROOT" "$w/srcs" >> "$w/mint.log" 2>&1
+  python3 "$VSROOT/toolchain/served-stream" java-closure "$VSROOT/records" "$VSROOT" "$@" > "$w/srcs" 2> "$w/mint.log" \
+    && python3 "$VSROOT/toolchain/served-stream" records "$VSROOT/records" "$w/stream" "$VSROOT" "$w/srcs" >> "$w/mint.log" 2>&1
   rc=$?
   if [ "$rc" != 0 ]; then
     cp "$w/mint.log" "$d.log" 2>/dev/null
@@ -1103,7 +1085,7 @@ lib_stream_mint() {   # <dir> <windows dir> <k> <pre.vs> <bytes> — runs r0 …
     cat "$lk/r$j/p.rec" >> "$w/p.rec"
   done
   printf '%s\n' "$k" > "$w/runs"
-  if ! served_stream lib-mint "$w" "$4" "$5" > "$w/mint.log" 2>&1; then
+  if ! python3 "$VSROOT/toolchain/served-stream" lib-mint "$w" "$4" "$5" > "$w/mint.log" 2>&1; then
     echo "vs: compile: the library stream was not kept: $(tail -1 "$w/mint.log")" >&2; rm -rf "$w"; return 0
   fi
   mv -T "$w" "$d" 2>/dev/null || rm -rf "$w"
@@ -2809,7 +2791,7 @@ compile_windowed() {
     i=1
     for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
     local dropf=0; [ -s "$VS_EVE_STREAM_USE/shapes.forms" ] && dropf="$(cat "$VS_EVE_STREAM_USE/shapes.forms")"
-    served_stream join "$lk/$stem.rec" "$VS_EVE_STREAM_USE" "--drop-forms=$dropf" "${precs[@]}" \
+    python3 "$VSROOT/toolchain/served-stream" join "$lk/$stem.rec" "$VS_EVE_STREAM_USE" "--drop-forms=$dropf" "${precs[@]}" \
       || die "compile: cannot join the served stream with the program's runs" 1
   elif [ -n "$lsserve" ]; then
     # THE LIBRARY STREAM's runs r0 … r<k-1> (hard-linked; copied where the cache is another filesystem), the program's after
@@ -2819,7 +2801,7 @@ compile_windowed() {
     done
     i=$LIB_STREAM_RUNS
     for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
-    served_stream join "$lk/$stem.rec" "$lsd" "--drop-forms=$lsn" "${precs[@]}" \
+    python3 "$VSROOT/toolchain/served-stream" join "$lk/$stem.rec" "$lsd" "--drop-forms=$lsn" "${precs[@]}" \
       || die "compile: cannot join the library stream with the program's runs" 1
   else
     for wc in "${wins[@]}"; do
@@ -3085,7 +3067,7 @@ macro_image_link() {
   mkdir -p "$root" && ln -sfn ../.. "$root/vs" || { echo "vs: the macro image: cannot make $root" >&2; return 1; }
   echo "vs: linking the macro image for this builder, once (a :redef link of the tree's records; 618 s on a 4-core box, 2026-11-17): $c" >&2
   ( cd "$root" && mkdir -p "$w" \
-      && VS_DIR="$root/vs" records_tool linkstream vs/records "$w/stream" > "$w/link.out" 2>&1 \
+      && python3 vs/toolchain/records.py linkstream vs/records "$w/stream" > "$w/link.out" 2>&1 \
       && BYFORM_LINK_POLICY=redef BYFORM_LINK_PURPOSE=macro-image KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$w/link" "$w/stream" >> "$w/link.out" 2>&1 ); rc=$?
   if [ "$rc" != 0 ] || [ ! -f "$root/$w/link/byform.wasm" ] || [ ! -f "$root/$w/link/byform.symtab" ]; then
     echo "vs: the macro image did not link (rc $rc): $root/$w/link.out" >&2; tail -3 "$root/$w/link.out" >&2

@@ -1151,21 +1151,13 @@
                   (fs/file? (path ctx (eve-stream-list ctx))) (fs/directory? (path ctx (str v "/records")))
                   (fs/file? (path ctx (str v "/vendor/eve/PIN"))) (fs/file? (path ctx (artifact ctx)))))))
 
-(defn- stream-tools-sha
-  "the stream keys' tools line: sha256 of the tools that write a stream, end to end (the leg's VS_STREAM_TOOLS:
-   toolchain/served-stream.vs, vs.toolchain.served, vs.toolchain.records — the Python records.py and served-stream they
-   replaced are deleted, John 2026-12-01)"
-  [ctx]
-  (let [v (:vsroot ctx)]
-    (sha256-hex (apply str (map (fn [p] (or (fs/read-text (path ctx (str v p))) ""))
-                                ["/toolchain/served-stream.vs" "/src/vs/toolchain/served.vs" "/src/vs/toolchain/records.vs"])))))
-
 (defn java-stream-dir
   "java_stream_dir: the stream's directory (present or not) for the prelude sources `libs` (absolute, under the tree)."
   [ctx libs]
   (let [v (:vsroot ctx)
         rid (records-rid ctx)
-        tools (stream-tools-sha ctx)]
+        tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/jp-"
          (.slice (sha256-hex (str "java-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
                                   (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
@@ -1245,7 +1237,8 @@
   [ctx]
   (let [v (:vsroot ctx)
         rid (records-rid ctx)
-        tools (stream-tools-sha ctx)]
+        tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/"
          (.slice (sha256-hex (str "records-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
                                   (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))

@@ -517,7 +517,7 @@
     (mp/mkdir! work)
     (let [files (resolve-files repo cwd specs)
           bsha (sha-file builder)
-          vsdir (if (exists? (str repo "/vs/toolchain/records.vs")) (str repo "/vs") tree)
+          vsdir (if (exists? (str repo "/vs/toolchain/records.py")) (str repo "/vs") tree)
           rs (str work "/root-serial")
           wall (fn [] (f1 (/ (- (System/currentTimeMillis) t-all) 1000.0)))]
       (println (str "MINT-RECORDS: builder " builder " sha256 " (subs bsha 0 12) "… · " (count files) " file(s) · jobs " jobs
@@ -611,21 +611,6 @@
 
 (defn- contains-text? [t x] (>= (mp/index-of t x 0) 0))
 
-(defn- kernel-records-log!
-  "vs.toolchain.records/kernel-records in process — it was `python3 toolchain/kernel-records`, which loaded records.py
-   (John, 2026-12-01: the Python records tool is never run again): its stdout into the log file `log`, a refused input's
-   reason after it, as the shell's `> log 2>&1` had them -> 0, else the refusal's exit code"
-  [tree port ns d minter log]
-  (let [code (atom 0)
-        t (with-out-str
-            (try (records/kernel-records tree (str tree "/" port) ns (str tree "/" d) (str tree "/" d "/encode.out")
-                                         minter (str tree "/records") "records")
-                 (catch Exception e
-                   (let [c (get (ex-data e) :records/exit)]
-                     (if c (do (println (ex-message e)) (reset! code c)) (throw e))))))]
-    (file/write-file log t)
-    @code))
-
 (defn- kernel-leg
   "toolchain/vs-build kernel_leg: kernel-encode.vs compiled once into <W>/ke.wasm, then per stale kernel port the census
    (K1, N jobs) → dsl-emit + wat2wasm → kernel-encode-parity → kernel-records -> [rc the leg's output]"
@@ -661,7 +646,7 @@
                               (= 0 (run-log! ["python3" "toolchain/kernel-encode-parity" (str d "/port.wasm") (str d "/encode.out")] {:cwd tree} pl)))]
                   (cond
                     (not ok) (do (say! (str "vs-build: parity " p ": " (try (last-line (file/read-file pl)) (catch Exception e "")))) [1 (mp/buf-str out)])
-                    (not= 0 (kernel-records-log! tree port ns d minter rl))
+                    (not= 0 (run-log! ["python3" "toolchain/kernel-records" port ns d (str d "/encode.out") minter "records"] {:cwd tree} rl))
                     (do (say! (str "vs-build: kernel-records " p " (" rl ")")) [1 (mp/buf-str out)])
                     :else
                     (let [cline (last-line ctext) di (mp/index-of cline "· defns" 0)]
@@ -1496,95 +1481,6 @@
           t (try (file/read-file p) (catch Exception e (fail (str "pmint2: no parse-probe wall at " p))))]
       (mp/parse-float (trimmed t)))))
 
-;; ── THE FIXED-POINT CHECK (model-migration Act 3 [G3]; scope §15.3 / §15.4 step 7) ─────────────────────────────────
-;; The compiler compiled by itself reproduces its own records, and a rebuild from the same tree reproduces the pair byte
-;; for byte. A BACKGROUND VERIFICATION, read when someone needs the answer — never a lane step and never a landing step
-;; (docs/procedure.md §4, "Independent checks of a landing"). It was toolchain/fixed-point, Python over records.py; John,
-;; 2026-12-01: the Python records tools are never run again — it is this verb, over vs.toolchain.records, in process.
-
-(defn- fp-defs
-  "per definition of a records tree: its record's digest (records.py record_digest), its modules' [role digest] in
-   order, its minter [primary cutoffs diverged]"
-  [root]
-  (reduce (fn [m [_ _ raw]]
-            (let [r (records/read-record raw)
-                  mods (vec (keep (fn [l] (when (records/starts? l "module ") (let [f (records/fields l)] [(nth f 1) (nth f 3)])))
-                                  (records/lines raw)))]
-              (assoc m (:name r) {:digest (records/record-digest raw) :mods mods :minter (records/minter-of raw)})))
-          {} (records/all-defs root)))
-
-(defn- fp-short [x] (if (> (count x) 16) (subs x 0 16) x))
-
-(defn fixed-point-compare
-  "fixed-point compare <tree-a> <tree-b>: per definition, its record digest; a disagreement named with both producers
-   (`modules differ` when the modules' digests do, else `record lines differ`; ` diverged` when b's minter says so);
-   a name in one tree only; the totals -> 0 at a fixed point (no disagreement, nothing in one tree only), else 1"
-  [a b]
-  (let [A (fp-defs a) B (fp-defs b)
-        [equal dis] (reduce (fn [[eq dis] n]
-                              (let [x (get A n) y (get B n)]
-                                (if (= (:digest x) (:digest y))
-                                  [(inc eq) dis]
-                                  [eq (conj dis [n (:minter x) (:minter y) (if (not= (:mods x) (:mods y)) "modules differ" "record lines differ")])])))
-                            [0 []] (b/sort-strings (vec (filter (fn [n] (contains? B n)) (keys A)))))
-        oa (b/sort-strings (vec (remove (fn [n] (contains? B n)) (keys A))))
-        ob (b/sort-strings (vec (remove (fn [n] (contains? A n)) (keys B))))
-        producers (fn [D] (apply str (interpose "," (map fp-short (b/sort-strings (vec (distinct (map (fn [v] (first (:minter v))) (vals D)))))))))]
-    (doseq [[n mx my why] dis]
-      (println (str "FIXED-POINT-DISAGREE " n ": " (fp-short (first mx)) " vs " (fp-short (first my)) " — " why
-                    (if (seq (nth my 2)) " diverged" ""))))
-    (doseq [n oa] (println (str "FIXED-POINT-ONLY a " n)))
-    (doseq [n ob] (println (str "FIXED-POINT-ONLY b " n)))
-    (println (str "FIXED-POINT: defs " (count (distinct (concat (keys A) (keys B)))) " · equal " equal " · disagree " (count dis)
-                  " · only-a " (count oa) " · only-b " (count ob) " (" (producers B) " vs " (producers A) ")"))
-    (if (or (seq dis) (seq oa) (seq ob)) 1 0)))
-
-(defn fixed-point-run
-  "fixed-point run <tree> <records-root> <builder.wasm> <work-dir> [--link <cut-work>]:
-     1. <records-root> copied to <work-dir>/tree and the universe minted into it with <builder.wasm>, serial,
-        --into-existing (`vs build mint`, its own process; price: the `mint-universe` row of prices.tsv). The write path
-        marks each definition: an unchanged output gains `cutoff=<builder>`, a changed output with its span and stamped
-        dependencies unchanged gains `diverged=<old minter>` (THE PROVENANCE RULE);
-     2. <records-root> compared with <work-dir>/tree (fixed-point compare);
-     3. with --link: the stream of <work-dir>/tree (vs.toolchain.records linkstream, in process), `byform-link <cut-work>
-        <stream>` over the same cut, and the linked builder's sha256 against the installed
-        <tree>/src/vs/kernel/wasm/valuescript.wasm (procedure.md §4: a rebuild from the same records tree reproduces the
-        pair byte for byte) -> 0 at a fixed point, else 1"
-  [vsdir root builder work cut]
-  (let [tree (str work "/tree")
-        cwd (or (System/getenv "PWD") vsdir)]
-    (delete-tree! tree)
-    (copy-tree! root tree)
-    (let [r (host/proc-run [(str vsdir "/bin/vs") "build" "mint" vsdir cwd (str work "/mint") tree "--builder" builder
-                            "--into-existing" "--serial" "universe"]
-                           {:in :null :out :capture :err :capture})
-          rc (:exit r)]
-      (print (str (or (:out r) "") (or (:err r) ""))) (flush)
-      (println (str "FIXED-POINT-MINT: vs build mint exit " rc " (its own check reads the provenance rule: a divergence is red there too)"))
-      ;; a failed mint leaves the copy (in part) as it was, so the compare may read equal: it is not a fixed point.
-      ;; MEASURED before (Act 3, 4:37 PM, the landed 0dd5c7c2 trapping on 5 of 13 files): `equal 6001 · disagree 0`, exit 0
-      (let [res (fixed-point-compare root tree)
-            res (if (not= rc 0)
-                  (do (println (str "FIXED-POINT: NOT A FIXED POINT — the mint failed (exit " rc "); the compare above is not a verdict"))
-                      (if (= res 0) 1 res))
-                  res)]
-        (if (nil? cut)
-          res
-          (let [stream (str work "/stream")
-                lrc (try (records/linkstream vsdir tree stream stream)
-                         (catch Exception e
-                           (let [c (get (ex-data e) :records/exit)] (if c (do (println (ex-message e)) c) (throw e)))))
-                _ (when (not= lrc 0) (fail (str "FIXED-POINT: the stream of " tree " was refused (exit " lrc ")")))
-                l (host/proc-run ["bash" (str vsdir "/toolchain/byform-link") cut stream] {:in :null :out :capture :err :capture})
-                _ (print (str (or (:out l) "") (or (:err l) ""))) _ (flush)
-                _ (when (not= (:exit l) 0) (fail (str "FIXED-POINT: byform-link exit " (:exit l))))
-                got (sha-file (str cut "/byform.wasm"))
-                want (sha-file (str vsdir "/src/vs/kernel/wasm/valuescript.wasm"))
-                same (= got want)]
-            (println (str "FIXED-POINT-REBUILD: byform.wasm " (fp-short got) " · installed " (fp-short want) " -> "
-                          (if same "IDENTICAL" "DIFFERENT")))
-            (if (= res 0) (if same 0 1) res)))))))
-
 ;; the usage lives in vs.main.help (one source with `vs build --help`, which the front answers uncompiled)
 (def usage help/build-usage)
 
@@ -1607,11 +1503,6 @@
     (and (= verb "eve-mint") (or (= n 4) (= n 5))) (eve-mint (nth args 1) (nth args 2) (nth args 3) (when (= n 5) (nth args 4)))
     (and (= verb "eve-mint-par") (>= n 3)) (eve-mint-par (nth args 1) (nth args 2) (vec (drop 3 args)))
     (and (= verb "build") (>= n 2)) (build (nth args 1) (vec (drop 2 args)))
-    (and (= verb "fixed-point") (= n 4) (= (nth args 1) "compare"))
-    (System/exit (fixed-point-compare (nth args 2) (nth args 3)))
-    (and (= verb "fixed-point") (or (= n 6) (= n 8)) (= (nth args 1) "run")
-         (or (= n 6) (= (nth args 6) "--link")))
-    (System/exit (fixed-point-run (nth args 2) (nth args 3) (nth args 4) (nth args 5) (when (= n 8) (nth args 7))))
     (and (= verb "tasks") (= n 4))
     (doseq [[tag src owned cset sdir stem] (mp/run2-tasks (nth args 1) (nth args 2) (parse-long (nth args 3)))]
       (println (str "SPAWN " tag " " src " owned " owned "+closure " (- cset owned) ": wasmtime run " wflags

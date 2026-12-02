@@ -75,12 +75,12 @@
 # the retired generation ceremony; the dispatch is closed so the machinery cannot be
 # run by mistake, and the refusal below fires before any work happens (including when
 # the file is sourced). The pair is produced by-form (U4.4 (i): no cut step):
-# vs.toolchain.records linkstream (toolchain/records.vs) for the stream, toolchain/byform-link for the link and
+# records.py linkstream for the stream, toolchain/byform-link for the link and
 # toolchain/byform-land for the land (vs/docs/build.md). The body below is kept as
 # the ceremony's record and as the text the import-dag check reads; the maintained
 # copies of the link/land steps live in byform-link / byform-land.
 echo "chain: RETIRED — its stages are the retired generation ceremony, not a producing path." >&2
-echo "chain: the pair is produced by-form: toolchain/records.vs linkstream -> toolchain/byform-link (it builds its template from records) -> toolchain/byform-land (vs/docs/procedure.md §3)." >&2
+echo "chain: the pair is produced by-form: records.py linkstream -> toolchain/byform-link (it builds its template from records) -> toolchain/byform-land (vs/docs/procedure.md §3)." >&2
 exit 2
 set -uo pipefail
 [ $# -ge 2 ] || { sed -n '/^#/!q; 2,$p' "$0" >&2; exit 2; }

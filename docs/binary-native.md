@@ -137,17 +137,6 @@ port, 2026-11-24, wasmtime; native `vs-aot --host` about 1.4x faster):
 | linkstream                             | 71 s       | ~4 s       |
 | evestream (full closure)               | 116 s      | ~5 s       |
 
-UPDATE 2026-12-01 (Perf-C; receipts `bench/perfc/records-speed/RECEIPTS.md`): records.py is deleted (John: the Python
-records tool is never run again), so its column is history. On the tree of 18,850 definitions, wasmtime, this box:
-check 82.7 s -> 38.5 s (median of three; records.py measured 11.6-11.8 s warm here before its deletion), linkstream
-69.5 s -> 50.3 s, evestream 141.7 s -> 113.0 s, bundle 25.3 s -> 18.1 s, every output byte-identical to the build
-before. The floor named below turned out to be two costs a program can avoid, measured
-(`bench/perfc/records-speed/micro*.vs`): (1) a loop runs unboxed, 10-20 ns a byte, only while its body is byte reads,
-arithmetic, `<` / `>=` in if / cond, nested loops of the same and an aget / aset of an int-array parameter — a let, an
-and, an or, an = or a call in the body puts every iteration on the boxed path, 360-1,080 ns a byte; (2) a persistent
-map assoc (40 us) or set conj (36 us) a record, where an array table reads in 2.2 us. `vs.toolchain.scan/form-end` is
-the first shared piece written to that shape: the four source splitters run 11-40x faster with it.
-
 The port names the floor as the runtime's per-operation cost, not records.vs: a persistent map assoc ~45 µs, a vector
 conj ~9 µs, a lazy-seq step ~28 µs, a byte-string join piece ~7.5 µs, a byte in a loop ~0.5 µs; and `str` / `str/join`
 cannot be used on byte data (they read a string led by 0x01 as the symbol carrier's `\x01ns\x00name`, dropping the
@@ -842,10 +831,8 @@ Not started by this lane. Branch `binary-finish`; the scratch receipts it names 
 
 **B2 — the VIEW construction (§5.2), its first unit and its first measurement.**
 
-1. Measure first (rule 18): `records.vs check` on the same tree, this box, the same load window, against records.py's
-   last measurement — the done bar is within 2x (§5.1: 72.9 s against 9.5 s, wasmtime; records.py is deleted and
-   never re-run, so its figures are history: 11.6-11.8 s warm on 2026-12-01, when records.vs check was 82.7 s; 38.5 s
-   after the 2026-12-01 speed work). And vanilla 1BRC's bytes allocated per row
+1. Measure first (rule 18): `records.py check` against `records.vs check` on the same tree, this box, the same load
+   window — the done bar is within 2x (§5.1: 72.9 s against 9.5 s, wasmtime). And vanilla 1BRC's bytes allocated per row
    and fold ms on today's row fold (the baseline the view path is graded against).
 2. The first view is `eve.bin` (§7.2.1): a binary is already a view (chunk or block, offset, length) with a pin. The next
    unit is the generated one: `eve/deftype` emits a view type — the schema, a source (`fio` chunk or slab block) and an

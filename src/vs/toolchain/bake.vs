@@ -63,20 +63,12 @@
 (defn zeros [n] (let [z (leaf n)] (put-zeros z 0 n) z))
 
 (defn join-bytes
-  "the byte strings of `parts` (a seq), one after another, in one leaf. A vector is walked by index (MEASURED,
-   bench/perfc/records-speed/micro2.vs and micro4.vs, 2026-12-01: a reduce step with a fn 1.45 us, three parts joined
-   16.3 us; the leaf and its puts are ~5 us of that)"
+  "the byte strings of `parts` (a seq), one after another, in one leaf"
   [parts]
-  (if (vector? parts)
-    (let [k (count parts)
-          n (loop [i 0 a 0] (if (< i k) (recur (inc i) (+ a (count (nth parts i)))) a))
-          out (leaf n)]
-      (loop [i 0 p 0] (when (< i k) (recur (inc i) (put-str out p (nth parts i)))))
-      out)
-    (let [n (reduce (fn [a s] (+ a (count s))) 0 parts)
-          out (leaf n)]
-      (reduce (fn [p s] (put-str out p s)) 0 parts)
-      out)))
+  (let [n (reduce (fn [a s] (+ a (count s))) 0 parts)
+        out (leaf n)]
+    (reduce (fn [p s] (put-str out p s)) 0 parts)
+    out))
 
 (defn bytes-of-ints
   "the byte string of a seq of byte values"

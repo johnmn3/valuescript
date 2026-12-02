@@ -132,7 +132,7 @@
    its key, else built by vs.toolchain.records bundle into <out>.tmp-<ms> (its RECORDS-BUNDLE line on stdout, as
    records.py's) and renamed into place"
   [c p]
-  (let [tool-sha (s/sha (slurp (s/join (:vsdir c) "src/vs/toolchain/records.vs")))
+  (let [tool-sha (s/sha (slurp (s/join (:vsdir c) "toolchain/records.py")))
         templates? (s/builder-templates? (:builder c))
         out (s/bundle-path (:cache c) (s/bundle-key tool-sha (:infos p) (:fresh p)) templates?)]
     (if (s/exists? out)
