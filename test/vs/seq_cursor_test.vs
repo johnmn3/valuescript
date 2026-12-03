@@ -26,6 +26,15 @@
   (is (= ["a" "b"] (walk-side ["a" "b"])))
   (is (= 6 (walk-nested [[1 2] [] [3]]))))
 
+(deftest a-list-walks-by-index-over-one-builder
+  (is (= 15 (walk-sum (list 1 2 3 4 5))))
+  (is (= 0 (walk-sum (list))))
+  (is (= 4950 (walk-sum (apply list (range 100)))))
+  (is (= 2 (walk-cond (list 1 2))))
+  (is (= 14 (walk-let (list 1 2 3))))
+  (is (= [:a nil "s"] (walk-side (list :a nil "s"))))
+  (is (= 6 (walk-nested [(list 1 2) () (list 3)]))))
+
 (deftest anything-else-walks-as-written
   (is (= 15 (walk-sum '(1 2 3 4 5))))
   (is (= 15 (walk-sum (range 1 6))))
