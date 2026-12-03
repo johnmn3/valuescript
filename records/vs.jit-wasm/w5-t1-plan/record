@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-t1-plan
 source src/vs/jit_wasm.vs
-span sha256:928511fa0d362cb953408f54a158e0c978f5364ae484f86c9b5a8ef658ec2475 1753
-module fn fn.wasm sha256:5170500a493e8ee175c29fb3fe102ff0a4340357e825e15185d7bdf674f19863 10265 kind=1
+span sha256:7f5523c0ea522dc1986f5c0923008e9e2c946e8540f1ad79b683510f8cd64fb0 2313
+module fn fn.wasm sha256:fd817ca69a01d24ec940cf417b45ee07347090fe8f36aab264836da51487ca43 16017 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 2 "lookup-value"
@@ -23,18 +23,37 @@ leaf fn 16 "vs.jit-wasm/w5-loop-mts"
 leaf fn 17 "vs.jit-wasm/-ACCB-TK"
 leaf fn 18 "vs.jit-wasm/emit-gap"
 leaf fn 19 "nth"
-leaf fn 20 "vs.jit-wasm/w5-loop-slots"
-leaf fn 21 "vs.jit-wasm/w5-loop-env"
-leaf fn 22 "vs.jit-wasm/w5-loop-rngs"
-leaf fn 23 "vs.jit-wasm/w5-rngs-env"
-leaf fn 24 "body"
-leaf fn 25 "vs.jit-wasm/w5-tail-result-mt"
-leaf fn 26 "vs.jit-wasm/w5-t1-clean?"
-leaf fn 27 "vs.jit-wasm/w7i-refs-slot?"
-leaf fn 28 "vs.jit-wasm/w5-t1-tail-ok?"
-leaf fn 29 "vs.jit-wasm/w5-loop-hold-flags"
-leaf fn 30 "vs.jit-wasm/w5-hold-loop-slot?"
-leaf fn 31 "vs.jit-wasm/w5-env-put"
+leaf fn 20 "no-acc mts="
+leaf fn 21 "vs.jit-wasm/w5-t1-mts-str"
+leaf fn 22 "str"
+leaf fn 23 "vs.jit-wasm/w5-why-cur"
+leaf fn 24 "T1-OFF"
+leaf fn 25 "println"
+leaf fn 26 "vs.jit-wasm/w5-loop-slots"
+leaf fn 27 "vs.jit-wasm/w5-loop-env"
+leaf fn 28 "vs.jit-wasm/w5-loop-rngs"
+leaf fn 29 "vs.jit-wasm/w5-rngs-env"
+leaf fn 30 "body"
+leaf fn 31 "vs.jit-wasm/w5-tail-result-mt"
+leaf fn 32 "result "
+leaf fn 33 "vs.jit-wasm/w5-t1-clean?"
+leaf fn 34 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 35 "inits"
+leaf fn 36 "clean"
+leaf fn 37 "vs.jit-wasm/w5-t1-tail-ok?"
+leaf fn 38 "tail"
+leaf fn 39 "vs.jit-wasm/w5-loop-hold-flags"
+leaf fn 40 "vs.jit-wasm/w5-hold-loop-slot?"
+leaf fn 41 "hold"
+leaf fn 42 "vs.jit-wasm/w5-env-put"
+leaf fn 43 "carry mts="
+leaf fn 44 " mt1="
+leaf fn 45 "gate off="
+leaf fn 46 " slot="
+leaf fn 47 " slab="
+leaf fn 48 " numbox="
+leaf fn 49 " rt="
+leaf fn 50 "vs.core/rt-scat"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
@@ -46,6 +65,7 @@ inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-t1-env
 inline vs.jit-wasm/w5-t1-off
 inline vs.jit-wasm/w5-t1-slot
+inline vs.jit-wasm/w5-t1-why
 inline vs.jit-wasm/w5-t1?
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

@@ -10,6 +10,7 @@ reader-symbol?
 vs.analyzer/accumulator-1
 vs.analyzer/h8-cand?
 vs.analyzer/h8-has?
+vs.analyzer/h8-kept?
 vs.analyzer/h8-local
 vs.analyzer/h8-no-enter?
 vs.analyzer/make-list

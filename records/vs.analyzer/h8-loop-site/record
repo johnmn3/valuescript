@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/h8-loop-site
 source src/vs/analyzer.vs
-span sha256:491f1d4521f78d2cf1b8709bf28a3f762f60042bc2467f581c17649328426910 1923
-module fn fn.wasm sha256:3ea2a4b8de1cf93db4aaa219edad9cc4cb5d28491e7386964f4099aadad4908c 4472 kind=1
+span sha256:163559989650ff9069e0a13515a3ba10c91634d66a8a55e9a5b718b002099efb 2414
+module fn fn.wasm sha256:b3a21a8db890cb6fd81ffd69e66336057d53aca112798bf1258395d5755aadee 4770 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.macros/add-binding-locals"
@@ -16,11 +16,11 @@ leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/accumulator-2"
 leaf fn 11 "vs.analyzer/h8-sub"
 leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.analyzer/f1-form-locals"
-leaf fn 14 "vs.analyzer/zh-walk"
-leaf fn 15 "__h8"
-leaf fn 16 "str"
-leaf fn 17 "vs.reader-host/sym"
+leaf fn 13 "__h8"
+leaf fn 14 "str"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.analyzer/f1-form-locals"
+leaf fn 17 "vs.analyzer/zh-walk"
 leaf fn 18 "clojure.core"
 leaf fn 19 "let"
 leaf fn 20 "vs.analyzer/accumulator-3"
@@ -30,4 +30,4 @@ inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sym
 inline vs.analyzer/zh-walk-kids
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

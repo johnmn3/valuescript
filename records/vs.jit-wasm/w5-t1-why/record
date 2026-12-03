@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-why
+source src/vs/jit_wasm.vs
+span sha256:c789d6690a02fa98993e91424498bdcf1d8d8f797c1506d9ef8b28221180a92e 130
+module fn fn.wasm sha256:b8aded0d7e93ef0adc47896a9a118e47d48da5da8f1a2f3cb829f4a93e3ca4ab 997 kind=1
+leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 4 "reset!"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 7 "vs.jit-wasm/w5-why-cur"
+leaf fn 8 "T1-OFF"
+leaf fn 9 "println"
+inline vs.jit-wasm/w5-rung-frame?
+inline vs.jit-wasm/w5-rung-why?
+inline vs.jit-wasm/w5-why-line
+layout value
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

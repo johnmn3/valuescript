@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/h8-cand?
 source src/vs/analyzer.vs
-span sha256:5c8eb3da4fe3bf7fc30dbf698d19814173d95310faecef2ce1eb9e29751d16b6 304
-module fn fn.wasm sha256:d3cd0c46865aff28af2a9071c135ab7638f0064fba8ec90828dd9d4ea3af788b 1312 kind=1
+span sha256:7ae5ddd7d41ff350c9409d827e59ca8f8c6120634c21ff2acecfa232544298d7 330
+module fn fn.wasm sha256:6c060fa63076e323790a5918db7eba8786259af6d06ef90b3de8b49cf07dd022 1433 kind=1
 leaf fn 0 "nil"
 leaf fn 1 "values-equal"
 leaf fn 2 "true"
@@ -12,6 +12,7 @@ leaf fn 5 "recur"
 leaf fn 6 "count"
 leaf fn 7 "subs"
 leaf fn 8 "*"
-leaf fn 9 "vs.analyzer/f1-core-head?"
+leaf fn 9 "vs.analyzer/core-var?"
+leaf fn 10 "vs.analyzer/f1-core-head?"
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

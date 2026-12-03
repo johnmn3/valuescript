@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-eqk-box-test
 source src/vs/jit_wasm.vs
-span sha256:198b01de1e457bcdcf908dc614c7d2de77706442fcba742d61b2e08fe3aae24f 684
-module fn fn.wasm sha256:715af559d38a06f0be8d2fad4fee451cdae803eeaaec9877ec55acc7554c68fc 1566 kind=1
+span sha256:03d0de127143b35ddb71f28973268560c14833b61835facc27c39ca96ea87016 1815
+module fn fn.wasm sha256:dbf6a109c5d0da3370dd69582878465518c93d97102032b50389f6f0636130ae 2168 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.jit-wasm/w5-eqk-k"
 leaf fn 2 "args"
@@ -23,11 +23,16 @@ leaf fn 16 "values-equal"
 leaf fn 17 "vs.jit.wasm-builder/i32-ne"
 leaf fn 18 "vs.jit.wasm-builder/i32-eq"
 leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 20 "vs.jit-wasm/w5-emit-test-generic"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 20 "vs.jit.wasm-builder/memory-size"
+leaf fn 21 "vs.jit.wasm-builder/i32-mul"
+leaf fn 22 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 23 "vs.jit-wasm/w5-emit-test-generic"
+leaf fn 24 "vs.jit.wasm-builder/i32-load"
+leaf fn 25 "vs.jit.wasm-builder/i32-const"
+leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-emit-typed
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

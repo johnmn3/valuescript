@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-eqk-box-test
 source src/vs/wasm/backend.vs
-span sha256:8da2cf8b95222c9efa0c9ae89a9680306e96c50f3b9de04a6f57c3e2dad6bae5 720
-module fn fn.wasm sha256:a5621b749612e6fd94788524d77c207c201c5a07b376c90a72e3eb6d3b7422f4 2413 kind=1
+span sha256:b9b96ca61c77099fd2319033d9220f207c5c3d03f54da0824dd9d9ed2ebd6efb 1484
+module fn fn.wasm sha256:fda23bba0e5895a0c82f595be4b9b6b61e97f7b0608afb339c5fc9801acc853e 3700 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "l"
@@ -30,8 +30,16 @@ leaf fn 23 "vs.jit-wasm/-u5-core-name"
 leaf fn 24 "not="
 leaf fn 25 "\x01wasm\x00not="
 leaf fn 26 "\x01wasm\x00="
-leaf fn 27 "vs.wasm.backend/d-emit-test-generic"
-leaf fn 28 "vs.compiler-utils/dsl-list6"
+leaf fn 27 "\x01wasm\x00>=u"
+leaf fn 28 "\x01wasm\x00*"
+leaf fn 29 "\x01wasm\x00memory-size"
+leaf fn 30 "vs.compiler-utils/dsl-list1"
+leaf fn 31 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 32 "\x01wasm\x00i32-load"
+leaf fn 33 "vs.compiler-utils/dsl-list2"
+leaf fn 34 "\x02:offset"
+leaf fn 35 "vs.compiler-utils/dsl-list4"
+leaf fn 36 "vs.compiler-utils/dsl-list6"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-lit-int
@@ -39,5 +47,6 @@ inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
+inline vs.wasm.backend/slab-end
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

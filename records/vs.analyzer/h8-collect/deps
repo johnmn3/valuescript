@@ -13,6 +13,7 @@ reader-symbol?
 vs.analyzer/form-set?
 vs.analyzer/h8-cand?
 vs.analyzer/h8-has?
+vs.analyzer/h8-kept?
 vs.analyzer/h8-no-enter?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-push

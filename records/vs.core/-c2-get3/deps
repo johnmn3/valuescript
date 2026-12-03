@@ -1,4 +1,5 @@
 =
+not
 type-byte
 vs.core/__vs-amContains
 vs.core/__vs-amGetArm
@@ -18,6 +19,7 @@ vs.core/rt-int-key?
 vs.core/rt-kw?
 vs.core/rt-map?
 vs.core/rt-nil?
+vs.core/rt-rec-kw-get
 vs.core/rt-rec-struct?
 vs.core/rt-set?
 vs.core/struct-get-arm

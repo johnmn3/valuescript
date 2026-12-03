@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/rm-by-var
+source src/vs/analyzer.vs
+span sha256:92bfec2bb19d19ea4051555c050005f32ff4764a0b4540b455a253092c1dec2b 92
+module fn fn.wasm sha256:5831b4543fec4089669d3833eaf74714e37d9046eaec944a47030df4890a9d8b 511 kind=1
+leaf fn 0 "deref"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "var"
+leaf fn 4 "vs.analyzer/accumulator-2"
+leaf fn 5 "vs.analyzer/make-list"
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sym
+layout none
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

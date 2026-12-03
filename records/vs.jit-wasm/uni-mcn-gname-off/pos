@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 11 2 28
-b0+17 2 2 3 3 57
+b0+11 2 2 3 3 57
 b0+19 2 3 9 3 17
 b0+156 2 3 5 3 56
 b0+163 2 3 38 3 54 vs.jit-wasm/w7i-mc-gname

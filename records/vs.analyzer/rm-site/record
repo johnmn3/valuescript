@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rm-site
 source src/vs/analyzer.vs
-span sha256:36ce4f2e9c4a62ce66099a5a5c98b7c3a9e533747bfdee4e37664133f83abadc 1936
-module fn fn.wasm sha256:0c71bea6baa9077ed5af720f52e647dcdbaa66df6e4a3d4698813abc6c653e07 2715 kind=1
+span sha256:b6ac2b7dcd10785d802793151bb2e73ac86225dd1bb656e02b8be10ced970a33 1688
+module fn fn.wasm sha256:381ad37cee2bd339ace158d14fbcc3f1f1af3a58d13247a59b050f848cafd3c6 2221 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -14,34 +14,26 @@ leaf fn 7 "vs.reader-host/sym"
 leaf fn 8 "ri__rm"
 leaf fn 9 "rm__rm"
 leaf fn 10 "rv__rm"
-leaf fn 11 "rn__rm"
-leaf fn 12 "rk__rm"
-leaf fn 13 "ra__rm"
-leaf fn 14 "rr__rm"
-leaf fn 15 "nth"
-leaf fn 16 "clojure.core"
-leaf fn 17 "vs.analyzer/accumulator-3"
-leaf fn 18 "vs.analyzer/make-list"
+leaf fn 11 "prog-h-reduce-vmap"
+leaf fn 12 "vs.core"
+leaf fn 13 "vs.analyzer/accumulator-4"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "deref"
+leaf fn 17 "clojure.core"
+leaf fn 18 "var"
 leaf fn 19 "vs.analyzer/accumulator-2"
-leaf fn 20 "let"
-leaf fn 21 "count"
-leaf fn 22 "vs.analyzer/make-vector"
-leaf fn 23 "loop"
-leaf fn 24 "vs.analyzer/accumulator-4"
-leaf fn 25 "if"
-leaf fn 26 "<"
-leaf fn 27 "reduced?"
-leaf fn 28 "deref"
-leaf fn 29 "recur"
-leaf fn 30 "inc"
-leaf fn 31 "vector?"
-leaf fn 32 "vs.analyzer/zh-guard"
-leaf fn 33 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/accumulator-3"
+leaf fn 21 "vs.analyzer/make-vector"
+leaf fn 22 "vs.analyzer/zh-guard"
+leaf fn 23 "let"
+inline vs.analyzer/rm-by-var
 inline vs.analyzer/zh-core?
-inline vs.analyzer/zh-sp-l2
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-l5
 inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sp-vsq
 inline vs.analyzer/zh-sym
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/h8-sub
 source src/vs/analyzer.vs
-span sha256:6dad34540d4fafc55b7e370e03264587b69bda4d9dd61747d91e26f3e2fee26e 1092
-module fn fn.wasm sha256:96a22e4dda44b350e9a4a669119f680e9d61bc597ce52c85a7be884b0e225473 2457 kind=1
+span sha256:9d051adb09ede05ad1ca437262888d2123db637e18e51c1aa700e8ebc0bb2b0a 1118
+module fn fn.wasm sha256:87c50efe4a2a89967b576ea43b164e536a74d7687a004dfef0ba82d6531c975a 2904 kind=1
 leaf fn 0 "vs.analyzer/h8-no-enter?"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
@@ -10,14 +10,16 @@ leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/h8-sub"
 leaf fn 5 "vs.analyzer/accumulator-1"
 leaf fn 6 "vs.analyzer/h8-cand?"
-leaf fn 7 "__h8"
-leaf fn 8 "str"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 7 "reduce"
+leaf fn 8 "__h8"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/make-vector"
 inline vs.analyzer/h8-has?
+inline vs.analyzer/h8-kept?
 inline vs.analyzer/h8-local
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

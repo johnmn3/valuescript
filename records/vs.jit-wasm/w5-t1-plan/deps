@@ -3,6 +3,7 @@
 >=
 inc
 not
+str
 vs.jit-wasm/-vnth
 vs.jit-wasm/bind-init
 vs.jit-wasm/ir-body
@@ -18,9 +19,11 @@ vs.jit-wasm/w5-rung-frame?
 vs.jit-wasm/w5-rung-type?
 vs.jit-wasm/w5-t1-clean?
 vs.jit-wasm/w5-t1-env
+vs.jit-wasm/w5-t1-mts-str
 vs.jit-wasm/w5-t1-off
 vs.jit-wasm/w5-t1-slot
 vs.jit-wasm/w5-t1-tail-ok?
+vs.jit-wasm/w5-t1-why
 vs.jit-wasm/w5-t1?
 vs.jit-wasm/w5-tail-result-mt
 vs.jit-wasm/w6-mt-host
