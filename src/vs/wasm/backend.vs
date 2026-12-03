@@ -1641,7 +1641,7 @@
                                                                                   (cu/dsl-list3 'wasm/= (cu/dsl-list3 'wasm/> s0 0) (cu/dsl-list3 'wasm/> s1 0)))
                                                                     s2 (cu/dsl-list3 'wasm/+ s2 s1))))))))
 
-(declare d-rung-minmax d-rung-length d-rung-boxed-long d-rung-addr d-rung-scan16)
+(declare d-rung-minmax d-rung-length d-rung-boxed-long d-rung-addr d-rung-scan16 d-t1-door)
 (defn d-rung-call
   "w5-emit-rung-call"
   [cx node env]
@@ -1651,6 +1651,7 @@
       (= op 30) (d-rung-dbl-lit node)
       (= op 31) (d-rung-lng-lit node)
       (and (= op 2) (= (jw/ir-call-argc node) 1)) (d-rung-neg cx node env)
+      (jw/w5-t1-door? node env) (d-t1-door cx node env op)   ;; T1's door (jw/w5-rung-fold-mt): a rung copy's accumulator feed
       (and (>= op 1) (<= op 3)) (d-rung-fold cx node env op)
       (or (= op 4) (= op 5)) (d-rung-step cx node env op)
       (and (>= op 6) (<= op 10)) (d-rung-unchecked cx node env op)
@@ -2326,7 +2327,7 @@
                 (cu/form-range argc (fn [i] (cu/pair-form (d-emit-as cx (jw/call-arg node i) env (jw/w5-env-get env i)))))) rb))))
 
 (defn d-emit-loop-value "w5-emit-loop-value: d-emit-loop-at at the value walk's own type" [cx node env] (d-emit-loop-at cx node env -1))
-(declare d-emit-loop-at1)
+(declare d-emit-loop-at1 d-emit-loop-at2 d-emit-t1-loop)
 (defn d-idoor-test
   "w5-emit-idoor-test: one candidate's guard — L a raw array of kind 2 or 3 whose length bounds the literal k"
   [cx init env]
@@ -2352,13 +2353,26 @@
     ;; the door only when its inits answer every candidate (jw/w5-emit-loop-at's rule): else the loop as it was
     (if (and (> (jw/-vcount cs) 0) (= (jw/-vcount (jw/w5-idoor-inits (cx-mb cx) node env cs)) (jw/-vcount cs)))
       (d-emit-idoor cx node env rt cs)
-      (d-emit-loop-at1 cx node env rt))))
+      ;; T1 (jw/w5-t1-plan decides): the rung copy, then the boxed copy as the bail landing (d-emit-t1-loop)
+      (let [a (jw/w5-t1-plan (cx-mb cx) node env rt)]
+        (if (>= a 0)
+          (d-emit-t1-loop cx node env a)
+          (d-emit-loop-at1 cx node env rt))))))
 (defn d-emit-loop-at1
-  "w5-emit-loop-at1: each binding's init at its joined type (held when it is a slab offset), set; then `loop (result rmt)`
-   over the tail walk, whose env carries the loop's depth and a mark on each held loop local; rmt is rt when a rung consumer
-   set it (jw/w5-loop-rung-mt), else the value walk's own type"
+  "w5-emit-loop-at1: d-emit-loop-at2 with no bail entry"
   [cx node env rt]
+  (d-emit-loop-at2 cx node env rt -1 -1))
+(defn d-emit-loop-at2
+  "w5-emit-loop-at2: each binding's init at its joined type (held when it is a slab offset), set; then `loop (result rmt)`
+   over the tail walk, whose env carries the loop's depth and a mark on each held loop local; rmt is rt when a rung consumer
+   set it (jw/w5-loop-rung-mt), else the value walk's own type. THE BAIL ENTRY (T1; bx >= 0, a the accumulator's binding
+   index): no init runs, the accumulator's local takes the bail value in local bx, held already by the door (d-t1-door), and
+   the counts settle as jw/w5-emit-loop-at2 reasons at its form — when the loop carries, the carry scope opens alone (no
+   init scope), the accumulator is not held again, it is kept and released (net: the carry's keep); else it is set with no
+   hold and marked held (the door's hold is the init's)"
+  [cx node env rt bx a]
   (let [mb (cx-mb cx)
+        bail (>= bx 0)
         nb (jw/nbinds node)
         mts (jw/w5-loop-mts node env)
         e2 (jw/w5-rng-loop-env node env)
@@ -2377,28 +2391,37 @@
         ;; a lazy-seq head as a loop init stayed in the enclosing scope for the loop's life with every realized cell behind it
         ;; (max RSS 87 / 242 / 549 MB at 100k / 400k / 1M against 40 / 41 / 41 MB with the head made in the iteration)
         sets (if cxl
-               (cu/form-conj (cu/form-conj (cu/dsl-list0) (d-sc-open cx env (+ (jw/w5-sc-base mb env) d0) (jw/ir-body node)))
-                             (d-sc-open cx env (+ (jw/w5-sc-base mb env) (+ d0 1)) nil))
+               (if bail
+                 (cu/form-conj (cu/dsl-list0) (d-sc-open cx env (+ (jw/w5-sc-base mb env) d0) (jw/ir-body node)))   ;; THE BAIL ENTRY: no init scope
+                 (cu/form-conj (cu/form-conj (cu/dsl-list0) (d-sc-open cx env (+ (jw/w5-sc-base mb env) d0) (jw/ir-body node)))
+                               (d-sc-open cx env (+ (jw/w5-sc-base mb env) (+ d0 1)) nil)))
                (cu/dsl-list0))
-        sets (loop [i 0 e (if cxl (jw/w5-sc-open-env (jw/w5-sc-open-env env)) env) acc sets]
-               (if (< i nb)
-                 (recur (inc i) (jw/w5-env-put e (jw/-vnth slots i) (jw/-vnth mts i))
-                        (cu/form-conj acc (cu/dsl-list3 'wasm/set! (lsym (jw/windex mb (jw/-vnth slots i)))
-                                        (let [v (cu/pair-form (d-emit-as cx (jw/bind-init node i) e (jw/-vnth mts i)))]
-                                          (if (and (not cxl) (jw/w5-hold-loop-slot? hf fl mts i)) (d-hold-form cx env v) v)))))
-                 acc))
+        sets (if bail
+               (cu/form-conj sets (cu/dsl-list3 'wasm/set! (lsym (jw/windex mb (jw/-vnth slots a))) (lsym bx)))   ;; THE BAIL ENTRY: no init runs
+               (loop [i 0 e (if cxl (jw/w5-sc-open-env (jw/w5-sc-open-env env)) env) acc sets]
+                 (if (< i nb)
+                   (recur (inc i) (jw/w5-env-put e (jw/-vnth slots i) (jw/-vnth mts i))
+                          (cu/form-conj acc (cu/dsl-list3 'wasm/set! (lsym (jw/windex mb (jw/-vnth slots i)))
+                                          (let [v (cu/pair-form (d-emit-as cx (jw/bind-init node i) e (jw/-vnth mts i)))]
+                                            (if (and (not cxl) (jw/w5-hold-loop-slot? hf fl mts i)) (d-hold-form cx env v) v)))))
+                   acc)))
         ;; L24 K7: each carried local held (r.hs), the init scope closed with no value (the carry scope is then the innermost:
         ;; its lazy frame materializes at its first keep — a keep into it under an open scope above traps in tally_keep_set),
-        ;; each kept at its slot of the carry scope, and the hold given back (r.ls): the carry slot's count is the one left
+        ;; each kept at its slot of the carry scope, and the hold given back (r.ls): the carry slot's count is the one left.
+        ;; THE BAIL ENTRY: the accumulator's hold is the door's (not taken again) and there is no init scope to close
         sets (if cxl
                (let [nps (jw/-vcount ps)
                      xs (fn [j] (lsym (jw/windex mb (jw/-vnth slots (jw/-vnth ps j)))))
                      held (loop [j 0 acc sets]
                             (if (< j nps)
-                              (recur (inc j) (cu/form-conj acc (cu/dsl-list3 'wasm/set! (xs j) (d-hold-form cx env (xs j)))))
+                              (recur (inc j) (if (and bail (= (jw/-vnth ps j) a))
+                                               acc
+                                               (cu/form-conj acc (cu/dsl-list3 'wasm/set! (xs j) (d-hold-form cx env (xs j))))))
                               acc))
-                     closed (cu/form-conj held (cu/dsl-list2 'wasm/drop (call-fi cx (jw/w5-sc-fi-close env)
-                                                                                 (cu/dsl-list2 0 (lsym (+ (jw/w5-sc-base mb env) (+ d0 1)))))))
+                     closed (if bail
+                              held
+                              (cu/form-conj held (cu/dsl-list2 'wasm/drop (call-fi cx (jw/w5-sc-fi-close env)
+                                                                                   (cu/dsl-list2 0 (lsym (+ (jw/w5-sc-base mb env) (+ d0 1))))))))
                      kept (d-cx-keep-ps cx env (+ (jw/w5-sc-base mb env) d0) slots ps closed)]
                  (loop [j 0 acc kept]
                    (if (< j nps)
@@ -2671,10 +2694,63 @@
         cd (jw/w5-cx-depth env lid)
         sets (if (>= cd 0) (d-cx-keep-all cx env (+ (jw/w5-sc-base mb env) cd) slots sets) sets)
         rels (if (>= hf 0) (d-rel-neutral cx env (jw/w5-hold-marks env lid slots) sets) sets)
-        rels (if (jw/w5-sc-on? mb env) (d-sc-close-neutral-all cx env (jw/w5-sc-depth env) (jw/w5-sc-recur-base env) rels) rels)]   ;; L24
+        rels (if (jw/w5-sc-on? mb env) (d-sc-close-neutral-all cx env (jw/w5-sc-depth env) (jw/w5-sc-recur-base env) rels) rels)   ;; L24
+        ;; T1 (jw/w5-emit-recur): a recur of a T1 loop's rung copy leaves for the bail landing when the door set the bail value
+        ts (jw/w5-t1-slot env)
+        rels (if (and (>= ts 0) (jw/w5-hold-in? slots ts))
+               (cu/form-conj rels (cu/dsl-list3 'wasm/br-if 't1-bail (lsym (+ (jw/numbox-scratch mb) (jw/w5-t1-off env) 1))))
+               rels)]
     (if (= (cu/form-count rels) 0)
       (cu/dsl-list2 'wasm/br lbl)
       (cu/dsl-list* 'wasm/do (cu/form-conj rels (cu/dsl-list2 'wasm/br lbl))))))
+
+;; ══ T1, THE RAW ACCUMULATOR CARRY — the DSL twins of jit_wasm.vs's w5-emit-t1-door / w5-emit-t1-loop (every decision is
+;; jw/w5-t1-*'s: the plan, the door's admission, the frame's two T1 locals, the remap layer) ═══════════════════════════════════
+
+(defn d-t1-door
+  "w5-emit-t1-door: (+ acc x) / (- acc x) in a rung copy — the carry, then x boxed into the derived i32 scratch t; a Long in
+   i32 ($i32p) unboxed in place, anything else the node's own row over the boxed carry and t, its answer held (the frame's
+   hold imports) into the bail local and 0 in x's place; then the checked long op over the carry and that (d-long-checked)"
+  [cx node env op]
+  (let [mb (cx-mb cx)
+        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
+        lc (lsym carry)
+        lbx (lsym (+ carry 1))
+        ti (jw/w5-mmap-scratch mb)
+        t (lsym ti)
+        noff (jw/-wcoff node)]
+    (when (< noff 0) (gap! "w5-emit-t1-door: the callee leaf"))
+    (let [row (dcall-form cx (cu/dsl-list2 (d-box-local cx lc 0xF2) t) noff (jw/wu-fi-d2))
+          bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
+      (d-long-checked cx node op lc
+                      (cu/dsl-list3 'wasm/do
+                                    (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 1) env host-type)))
+                                    (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
+                                                  (d-unbox-q t)
+                                                  (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))
+                      2 -1 0))))
+
+(defn d-emit-t1-loop
+  "w5-emit-t1-loop: `(block :- :i32 (block t1-bail (set! bail 0) <the rung copy> (br out)) <the boxed copy, THE BAIL ENTRY>)`
+   -> [form host-type]. The rung copy is d-emit-loop-at1 under the rung copy's env (jw/w5-t1-env) with the accumulator's
+   slot remapped to the frame's carry local (jw/w5-t1-remap-on / -off around it: the forms are built here, so the remap
+   covers exactly the rung copy's windex reads); a rung copy's recur leaves through `(br-if t1-bail bail)` (d-emit-recur).
+   The label t1-bail is the innermost of its name wherever a rung copy's recur names it: jw/w5-t1-plan takes no loop inside
+   a rung copy, and a landing is outside its bail block"
+  [cx node env a]
+  (let [mb (cx-mb cx)
+        s (jw/-vnth (jw/w5-loop-slots node) a)
+        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
+        bx (+ carry 1)
+        out (cu/fresh-label "T")
+        tok (jw/w5-t1-remap-on mb s carry)
+        rung (cu/pair-form (d-emit-loop-at1 cx node (jw/w5-t1-env env s) host-type))
+        _ (jw/w5-t1-remap-off mb s tok)
+        land (cu/pair-form (d-emit-loop-at2 cx node env host-type bx a))]
+    (cu/pair (cu/dsl-list6 'wasm/block out :- :i32
+                           (cu/dsl-list5 'wasm/block 't1-bail (cu/dsl-list3 'wasm/set! (lsym bx) 0) rung (cu/dsl-list2 'wasm/br out))
+                           land)
+             host-type)))
 
 (defn d-emit-tail-node
   "w5-emit-tail-node: the TAIL-position walk of a loop body (the frame's fn-level loop, or a loop form) — a recur
