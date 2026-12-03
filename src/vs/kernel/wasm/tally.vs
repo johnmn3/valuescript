@@ -3663,10 +3663,24 @@
 
      ;; a program's top-level form ended (core.vs vs/form-end, after each top-level form of a program link): no frame of
      ;; that form holds anything, so the run's mark goes — only at the run's depth (a form-end inside a scope clears nothing)
+     ;; THE UNIT'S FLUSH AT THE FORM'S END (2026-12-03): the batched flush (mode 1) leaves counted-then-dropped zeros for
+     ;; "the unit's toss", but a top-level form whose depth-1 scope never materialized has no toss that flushes
+     ;; (tally_scope_toss flushes only past a materialized scope), so its last batch — up to T zeros and the subtrees they
+     ;; hold — waited for some later form. The form's end is that unit's end: at the run's depth, with a zero this thread
+     ;; parked waiting (ZPEND) and no flush running, it runs the advancing flush as a unit's toss does (TALLY_UNIT: THE
+     ;; GATE's re-queues followed too). Every safety check is tl_flush_round's, unchanged. MEASURED before (pair
+     ;; 379a41b0f45aaba2, scope_per_form_test d7c, the window spanning three top-level forms): left [[4 12] [5 4] [7 271]
+     ;; [8 154] [9 78] [10 28] [11 49] [12 69]] after 1,000 against [[5 1]] — identical on 97d1257895fb7b67 and
+     ;; 3fc5dd85cc65685e, whatever the flush rounds counted: the flush never ran
      (wasm/defn tally_floor_reset {:export true} []
        (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
          (wasm/global-set ThreadUnsafe_TALLY_RMASK
-           (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) -2)))
+           (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) -2))
+         (wasm/when (wasm/bit-and (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_ZPEND) 0)
+                                  (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_FLUSHING)))
+           (wasm/global-set ThreadUnsafe_TALLY_UNIT 1)
+           (wasm/drop (tally_flush))
+           (wasm/global-set ThreadUnsafe_TALLY_UNIT 0)))
        0)
 
      ;; pstore's applied path (program_runtime.vs) in one call — the store rule, the slot written (at a, THE GATE's
