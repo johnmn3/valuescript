@@ -520,6 +520,15 @@
                     (wasm/set! v (vr_var_val x))
                     (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
                     v))
+                ;; vr-gen -> the registry's current VALUE (its map's 2-vector, the atom at cell 264's slot; 0 or 1 before it
+                ;; exists), read as ONE WORD with no pin: it is compared, never dereferenced. Every intern swaps the registry
+                ;; atom to a new value, so an unchanged word says no name was registered since it was read — program_runtime's
+                ;; negative fn-value cache (f1024, T8 2026-12-03) keys its "no row for this name" on it
+                (wasm/defn vr-gen []
+                  (wasm/let [a 0]
+                    (wasm/set! a (wasm/atomic-load :i32 264))
+                    (wasm/when (wasm/<=u a 1) (wasm/return a))
+                    (vr_reg a)))
                 ;; the ROOT read of name $s, whatever binding this thread has in force: the identity cache, else the registry
                 ;; (pinned: the walk, the deref and the keep), else the module's `var` rows -> the value, or -1 on a miss
                 (wasm/defn- vr_root_read [s]

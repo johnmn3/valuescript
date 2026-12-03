@@ -579,6 +579,7 @@
      (wasm/import vars/vr-var-root [:i32])   ;; a Var block's ROOT (its mark holds it), no binding consulted: THE CELL's read (U2.2 (iv))
      (wasm/import vars/vr-var-of [:i32])   ;; a name's Var block, or 0 (no mint): THE CELL's publication (U2.2 (iv))
      (wasm/import vars/vr-cas [:i32 :i32 :i32])   ;; ONE swap attempt on a var's atom (G1 Y1): 1 when root exp became new
+     (wasm/import vars/vr-gen [])   ;; the registry's current value, one word (T8: f1024's negative fn-value cache)
      (wasm/import vars/vr-cached [:i32])   ;; THE IDENTITY CACHE's root value (L20), 0 on a miss or with a binding in force
      ;; THE PER-THREAD BINDING STACK (kernel bnd.vs, L05 C7): this thread's frames; the var table keeps the roots
      (wasm/import kernel/bnd_n [])
@@ -28321,7 +28322,7 @@
      ;; inc [1 2])` tripped `RUN-TRIP inc` here (vr-get throws on a miss). A var bound to nil holds a NIL
      ;; block, never 0, so 0 is only ever the miss; an unbound name that is no fn traps at the chain tail.
      (wasm/defn var_or_fnval {:export "leg:host.var-or-fn-value"} [name]
-       (wasm/let [v 0 i 0 n 0]
+       (wasm/let [v 0 i 0 n 0 g 0]
          (wasm/set! n (kernel/string_length name))   ;; the three special names below read it
          ;; `js/process.env.<NAME>` — the host environment, WASI environ_get; nil when unset
          ;; (MEASURED: net/coordinator_test.vs's `(def api-key js/process.env.EVE_API_KEY)` read a fn value,
@@ -28363,10 +28364,14 @@
                             (mklit (wasm/i64-const "0x65626d754e2f736a") (wasm/i64-const "0x41535f4e494d2e72")
                               16) (mklit (wasm/i64-const "0x4745544e495f4546") 21061 10)))
                (wasm/return (runtime/runtime_box_f64 (wasm/f64-const "-9007199254740991"))))))
-         ;; the registry's answer ($var_lookup), else the fn value of the name
+         ;; the registry's answer ($var_lookup), else the fn value of the name — the registry's value read FIRST, so a name
+         ;; registered while the lookup ran leaves the entry's word stale and f1024's negative cache never answers for it
+         (wasm/set! g (vars/vr-gen))
          (wasm/set! v (var_lookup name))
          (wasm/when v (wasm/return v))
-         (fnval name)))   ;; one block a name ($fnval)
+         (wasm/set! v (fnval name))   ;; one block a name ($fnval)
+         (wasm/when (wasm/zero? (kernel/bnd_n)) (wasm/i32-store (fnv_entry name) g :offset 8))
+         v))
      ;; THE REGISTRY's answer for a value read of the name, 0 when it has none — $var_or_fnval's own lookup, without its
      ;; special names and its last resort: a VAR derefs through it (UP1 A5). A name a var block holds is no name the
      ;; core's walk can see, so it must never reach $fnval's mint (boot.wat §5.9: a closure's cid is a constant, a
@@ -28412,6 +28417,8 @@
      (wasm/defn f1024 {:export "prog:lookup-value"} [name]
        (wasm/let [v 0]
          (wasm/set! v (vars/vr-cached name))
+         (wasm/when v (wasm/return v))
+         (wasm/set! v (fnv_neg name))   ;; T8: a core fn's value, its registry miss still standing
          (wasm/when v (wasm/return v))
          (var_or_fnval name)))
      ;; h.E — the wext frame's value equality ((i32, i32) -> raw 0/1, jit_wasm.vs wext-fi-eq): Clojure's
@@ -90240,7 +90247,7 @@
      (wasm/defn- fnval [name]
        (wasm/let [t 0 e 0 c 0 w 0]
          ;; this thread's table ($tmemo 3; V12: one table for every thread before, CAS-published at the box table's +32784)
-         (wasm/set! e (wasm/+ (tmemo 3 8192) (wasm/shl (wasm/shr-u (wasm/* name -1640531535) 22) 3)))
+         (wasm/set! e (fnv_entry name))
          (wasm/set! c (wasm/i32-load e :offset 4))
          (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name)
                       (wasm/bit-and (wasm/>=u c 65536)
@@ -90258,6 +90265,30 @@
            (wasm/drop (kernel/tally_release (wasm/i32-load e :offset 4) 1)))
          (wasm/i32-store e name)
          (wasm/i32-store e c :offset 4)
+         (wasm/i32-store e -1 :offset 8)   ;; no registry miss stands for this fill (var_or_fnval writes its own)
+         c))
+     ;; this thread's by-name fn-value table ($tmemo 3): 1,024 entries of [name:4][fn value:4][registry value:4][pad:4]
+     ;; (T8, 2026-12-03: 16-byte entries, the third word f1024's negative cache; ld_value uses the entry at index xor 512)
+     (wasm/defn- fnv_entry [name]
+       (wasm/+ (tmemo 3 16384) (wasm/shl (wasm/shr-u (wasm/* name -1640531535) 22) 4)))
+     ;; T8 (GEOMEAN-LEVERS §4.1, 2026-12-03): a core fn read as a value — `+` passed to swap!, `inc` to map — is no
+     ;; registry row, so each read missed the identity cache and paid var_or_fnval's three registry lookups (vr-find-str,
+     ;; "user/"+name, vr-get-tail: a key minted, interned and freed each) before $fnval's memo answered. MEASURED before
+     ;; (GEOMEAN-LEVERS §6 fnval-read): 431 ns a read; `+` read by name 9 % of atom-swap. The miss is remembered with the
+     ;; registry's value it was decided under (vars/vr-gen): while that value is unchanged — no name registered since —
+     ;; and this thread has no binding in force, the memo's fn value is the answer the slow path would give. 0 otherwise
+     (wasm/defn- fnv_neg [name]
+       (wasm/let [e 0 c 0]
+         (wasm/when (kernel/bnd_n) (wasm/return 0))
+         (wasm/set! e (fnv_entry name))
+         (wasm/when (wasm/not= (wasm/i32-load e) name) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load e :offset 8) (vars/vr-gen)) (wasm/return 0))
+         (wasm/set! c (wasm/i32-load e :offset 4))
+         (wasm/when (wasm/<u c 65536) (wasm/return 0))
+         (wasm/when (wasm/>u (wasm/+ c 24) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load c) 1668050720) (wasm/return 0))   ;; 'clo '
+         (wasm/when (wasm/i32-load c :offset 16) (wasm/return 0))   ;; capc 0
+         (wasm/when (wasm/not= (wasm/i32-load c :offset 20) name) (wasm/return 0))   ;; cid = the name
          c))
      ;; $slab_full [site, <= 16 bytes packed LE in two i64s, its length] — RUNNING OUT OF THE SLAB, ATTRIBUTED (defect
      ;; sweep 2, the D1 follow-up). A site below met the allocator's negative sentinel. When the slab is in fact
@@ -93177,7 +93208,7 @@
              (wasm/br ql)))
          (wasm/when v (wasm/return (vl_val name v)))   ;; THE SESSION, a redefined linked rest name: its raw callers' 'vfn '
          (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
-         (wasm/set! e (wasm/+ (tmemo 3 8192) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 3)))
+         (wasm/set! e (wasm/+ (tmemo 3 16384) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 4)))
          (wasm/set! c (wasm/i32-load e :offset 4))
          (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name)
                       (wasm/bit-and (wasm/>=u c 65536)
