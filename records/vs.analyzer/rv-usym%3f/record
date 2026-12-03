@@ -1,0 +1,7 @@
+vs-record 1
+name vs.analyzer/rv-usym?
+source src/vs/analyzer.vs
+span sha256:4785056b3d3bf3dca43d5f8370fc6cef9d9e087656005181da3aff943ccb0848 77
+module fn fn.wasm sha256:9845c4f116caabdaa0343d1be930d8adb4b1463d7b7913bac9ee10ce4042c051 580 kind=1
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

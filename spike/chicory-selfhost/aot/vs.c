@@ -1073,6 +1073,69 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
 }
 
 #ifndef _WIN32
+/* THE REPL ENTRY (John 2026-12-01 11:21 PM ET: "Starting the repl is still super slow"): `vs` with no arguments whose
+ * entry stands execs the REPL's host here, before the front boots. The front (vs.main.run, repl-run) keeps the entry
+ * after a start, in <cache home>/vs/repl-entry/<sha256 of `vs-repl-v1\n<tree>\n<cwd>`>: `argv` (the host's command
+ * line, an argument a line), `env` (NAME=VALUE a line: every variable the front reads), `paths` and `stats` (every
+ * file the choice read — the REPL's two programs and their library sources, the builder, the core, the engine, the
+ * front, the two compiled modules — each with its stat signature). It stands while its env is this process's and
+ * every file stats as kept: the run cache's rule (THE -e ENTRY's), so an edit to any of them, committed or not, is
+ * the front's again, and the front keeps the new entry. The host is exec'd with the environment the front gave it
+ * (VSROOT, PWD and VS_FRONT set as front_argv sets them; the front's children inherit this process's).
+ * MEASURED before (2026-12-02 12:38 AM ET, 0e7d1e1c37, linux-x86_64, 4 cores, load 0.2, nothing to compile):
+ * `printf ':exit\n' | vs` 2.50-2.69 s — the front's boot 0.29 s, its two compile keys for the REPL's programs ~1.9 s
+ * (lib_chain over 22 sources, every start), the REPL's own host and engine 0.27-0.31 s.
+ * Not taken: any argument, the caches off (VS_RUN_CACHE=0, VS_COMPILE_CACHE=0), VS_REPL_ENTRY=0. Returns when the
+ * REPL is not started here (the front's, unchanged). */
+static int repl_snap_run(char **av, int n, const char *head, const char *self_aot);
+static void repl_snap_kick(char **av, int n, const char *head, const char *self_aot);
+static void repl_fast(const char *front, int argc, const char *head, const char *self_aot) {
+  const char *x, *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  if (argc != 1) return;
+  if (((x = getenv("VS_RUN_CACHE")) && !strcmp(x, "0")) || ((x = getenv("VS_COMPILE_CACHE")) && !strcmp(x, "0")) ||
+      ((x = getenv("VS_REPL_ENTRY")) && !strcmp(x, "0")))
+    return;
+  char home[PATH_MAX], hex[65], dir[PATH_MAX + 128], f[PATH_MAX + 160];
+  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
+  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
+  sha256 s;
+  sha_init(&s);
+  sha_update(&s, "vs-repl-v1\n", 11);
+  sha_update(&s, ROOT, strlen(ROOT));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, CWD, strlen(CWD));
+  sha_hex(&s, hex);
+  snprintf(dir, sizeof dir, "%s/vs/repl-entry/%s", home, hex);
+  snprintf(f, sizeof f, "%s/argv", dir);
+  char *text = slurp(f, 0);
+  if (!text) return;
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_FRONT", front, 1);
+  snprintf(f, sizeof f, "%s/env", dir);
+  char *envt = slurp(f, 0);
+  int ok = envt && *envt && env_holds(envt) && entry_stats_hold(dir);
+  free(envt);
+  size_t n = 0, cap = 1;
+  for (char *c = text; *c; c++) if (*c == '\n') cap++;
+  char **av = ok ? calloc(cap + 1, sizeof *av) : 0;
+  for (char *p = text, *e; av && *p; p = e + 1) {   /* an argument a line; a text not ended by a newline is no entry */
+    if (!(e = strchr(p, '\n'))) { n = 0; break; }
+    *e = 0;
+    av[n++] = p;
+  }
+  if (av && n > 0 && av[0][0] == '/' && access(av[0], X_OK) == 0) {
+    av[n] = 0;
+    repl_snap_run(av, (int) n, head, self_aot);    /* THE REPL SNAPSHOT, when this commit has one: never returns */
+    repl_snap_kick(av, (int) n, head, self_aot);   /* else built in the background for the next start */
+    execv(av[0], av);
+  }
+  free(av);
+  free(text);
+}
+#endif
+
+#ifndef _WIN32
 /* THE -e SNAPSHOT (John 3:20 AM ET 2026-12-01: "save a pre-initialised evaluator per commit, so an unseen `vs -e`
  * expression skips the ~180 ms load/init"). The entry above is a form's own compiled program, so every NEW form paid a
  * compile (MEASURED 3:07 AM ET: 3.5 s on John's Mac; 0.9-2.0 s on the native front here). The snapshot is one module for
@@ -1084,8 +1147,78 @@ static void eval_certify_after(const char *front, int argc, char **argv, const c
  * under a clean stamp; a new commit is built in the background by THIS build (the old build builds the new) on the first
  * -e miss there, and the form is the compiled route's meanwhile. Any exit but 0 (75: the form raised, or the image
  * cannot read it) is the compiled route's too: nothing the snapshot printed is shown, so a throw prints as it always did.
+ * POSIX runs vs-load --image on a CoW mapping of the dump (r8-native-snap; this supersedes the wasmtime
+ * dense-image path). Windows, or a kick that only built snap.cwasm, keeps wasmtime. A packed snap.img may bake
+ * CI ROOT — snap_dir keys on tree/cwd/env, so a fresh clone's first -e is still eval_any_run; the kick is local.
  * Not taken: -- args, -q, VS_REPL / :vs/repl, a form naming `exit` (the evaluator's exit would drop the buffered output),
- * the caches turned off (eval_slot), VS_E_SNAP=0, no wasmtime (WASMTIME_BIN or PATH). */
+ * the caches turned off (eval_slot), VS_E_SNAP=0, and (if no vs-load --image artifacts) no wasmtime (WASMTIME_BIN or PATH). */
+/* THE LOADER IN THIS PROCESS (John 2026-12-02 1:2x AM ET: sub-1 ms -e and REPL start "using the raw c launcher", and
+ * "A drip server that is always running? That's cheating"). The snapshot ran as a second process — posix_spawn of
+ * out/vs-load, its output piped back — so every -e paid two process starts and the pipe copy. MEASURED before
+ * (2026-12-02, linux-x86_64 box, bec3ed349a + host-cc engine, `vs -e '(+ 1 2 7)'`): 9.8-14.2 ms whole, vs-load alone
+ * 6.4-6.9 ms, /bin/true 1.7 ms. vs-load.c's runtime is compiled into this executable (VSRT_INPROC: its main as
+ * vsload_main) and the snapshot runs here, its stdout and stderr captured in memory files exactly as the pipes captured
+ * the child's (snap_finish_out's rule unchanged: nothing of a failed run shown). */
+#define VSRT_NO_MAIN
+#define VSRT_INPROC
+#include "vs-load.c"
+/* a capture file: an anonymous memory file (Linux), else an unlinked temporary */
+static int snap_capfd(void) {
+#ifdef __linux__
+  int fd = memfd_create("vs-e", MFD_CLOEXEC);
+  if (fd >= 0) return fd;
+#endif
+  FILE *t = tmpfile();
+  if (!t) return -1;
+  int fd2 = dup(fileno(t));
+  fclose(t);
+  return fd2;
+}
+static char *snap_readback(int fd, size_t *n) {
+  off_t end = lseek(fd, 0, SEEK_END);
+  char *b = malloc(end > 0 ? (size_t) end + 1 : 1);
+  size_t got = 0;
+  if (!b) die(71, "the run's output", "out of memory");
+  while (end > 0 && got < (size_t) end) {
+    ssize_t k = pread(fd, b + got, (size_t) end - got, (off_t) got);
+    if (k < 0 && errno == EINTR) continue;
+    if (k <= 0) break;
+    got += (size_t) k;
+  }
+  *n = got;
+  return b;
+}
+/* av (a vs-load command line) run in this process: its exit code, its stdout and stderr captured; -1 when the
+ * capture could not be set up (the caller's compiled route then) */
+static int snap_inproc(char **av, char **out, size_t *olen, char **err, size_t *elen) {
+  int argc = 0, rc;
+  while (av[argc]) argc++;
+  int sv1 = dup(1), sv2 = dup(2), f1 = snap_capfd(), f2 = snap_capfd();
+  if (sv1 < 0 || sv2 < 0 || f1 < 0 || f2 < 0) {
+    if (sv1 >= 0) close(sv1);
+    if (sv2 >= 0) close(sv2);
+    if (f1 >= 0) close(f1);
+    if (f2 >= 0) close(f2);
+    return -1;
+  }
+  fflush(stdout);
+  fflush(stderr);
+  dup2(f1, 1);
+  dup2(f2, 2);
+  rc = vsload_main(argc, av);
+  fflush(stdout);
+  fflush(stderr);
+  dup2(sv1, 1);
+  dup2(sv2, 2);
+  close(sv1);
+  close(sv2);
+  *out = snap_readback(f1, olen);
+  *err = snap_readback(f2, elen);
+  close(f1);
+  close(f2);
+  return rc;
+}
+
 static const char *SNAP_W[] = {"-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W",
                                "max-wasm-stack=67108864", 0};
 static int snap_wasmtime(char *out, size_t n) {
@@ -1101,7 +1234,7 @@ static int snap_wasmtime(char *out, size_t n) {
 }
 static int snap_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
 /* what the image's initialisation may read: every VS_* / VALUESCRIPT_* / XDG_* variable, HOME, TMPDIR and
- * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM) left out */
+ * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_REPL_SNAP_SYNC) left out */
 static char *snap_env(void) {
   size_t n = 0, len = 1;
   for (char **e = environ; *e; e++) n++;
@@ -1109,7 +1242,8 @@ static char *snap_env(void) {
   size_t k = 0;
   for (char **e = environ; v && *e; e++) {
     const char *s = *e;
-    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10)) continue;
+    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10) ||
+        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18)) continue;   /* how a build runs, not what it reads */
     if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) ||
         !strncmp(s, "TMPDIR=", 7) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
   }
@@ -1129,7 +1263,11 @@ static int snap_dir(int argc, char **argv, char *dir, size_t dn) {
   int dd;
   long workers;
   const char *x = getenv("VS_E_SNAP"), *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
-  if (argc != 3 || (x && !strcmp(x, "0")) || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0) return 0;
+  /* `-q` / `--quiet` after the form changes nothing (vs.main: "accepted; changes nothing") and eval_slot admits
+   * nothing else before a `--`; program arguments (a `--`) are the compiled route's. MEASURED before (2026-12-01, the
+   * macos-15 gate, Actions run 46799489589): `vs -e '(+ 1 2)' -q` was refused here for its fourth word and went to
+   * the front's per-form compile — exit 66 on a machine with no C compiler. */
+  if ((x && !strcmp(x, "0")) || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return 0;
   if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return 0;
   char *env = snap_env();
   if (!env) return 0;
@@ -1191,39 +1329,42 @@ static int snap_spawn(char **av, const char *outp, int logfd, char **out, size_t
   if (err) { *err = b[1]; *elen = len[1]; }
   return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
 }
+static int snap_write_image(const char *src, const char *dst) {
+  /* THE NATIVE SNAP IMAGE: the dump as a sparse file. vs-load --image maps it MAP_PRIVATE; a hole is a zero page. */
+  int in = open(src, O_RDONLY | O_CLOEXEC), out = open(dst, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  struct stat st;
+  long pg;
+  unsigned char *buf;
+  off_t off = 0;
+  ssize_t n;
+  if (in < 0 || out < 0 || fstat(in, &st) != 0) {
+    if (in >= 0) close(in);
+    if (out >= 0) close(out);
+    return 0;
+  }
+  pg = sysconf(_SC_PAGESIZE);
+  if (pg <= 0) pg = 4096;
+  if (ftruncate(out, st.st_size) != 0) { close(in); close(out); return 0; }
+  buf = malloc((size_t) pg);
+  if (!buf) { close(in); close(out); return 0; }
+  while ((n = read(in, buf, (size_t) pg)) > 0) {
+    int z = 1;
+    ssize_t i;
+    for (i = 0; i < n; i++) if (buf[i]) { z = 0; break; }
+    if (!z) {
+      if (lseek(out, off, SEEK_SET) != off || write(out, buf, (size_t) n) != n) { free(buf); close(in); close(out); return 0; }
+    }
+    off += n;
+  }
+  free(buf);
+  close(in);
+  close(out);
+  return n >= 0;
+}
+
 /* the snapshot run for this command line, printed as run_eval_file_bb prints (eval_exec's rule); -1 when not taken or
- * when its exit is not 0 (the compiled route's then, nothing of this run shown) */
-static int snap_run(int argc, char **argv, const char *head) {
-  char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], w[PATH_MAX + 16], *envt, *mine;
-  if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return -1;
-  snprintf(f, sizeof f, "%s/commit", dir);
-  if (!read_line(f, c, sizeof c) || strcmp(c, head) || !snap_wasmtime(w, sizeof w)) return -1;
-  snprintf(f, sizeof f, "%s/env", dir);
-  envt = slurp(f, 0);
-  mine = snap_env();
-  int same = envt && mine && !strcmp(envt, mine);
-  free(envt);
-  free(mine);
-  snprintf(f, sizeof f, "%s/snap.cwasm", dir);
-  if (!same || !exists(f)) return -1;
-  char *av[24];
-  int n = 0;
-  av[n++] = w;
-  av[n++] = "run";
-  for (int i = 0; SNAP_W[i]; i++) av[n++] = (char *) SNAP_W[i];
-  av[n++] = "-S";
-  av[n++] = "inherit-env=y";
-  av[n++] = "--dir";
-  av[n++] = "/::/";
-  av[n++] = "--allow-precompiled";
-  av[n++] = f;
-  av[n] = 0;
-  setenv("VSROOT", ROOT, 1);
-  setenv("PWD", CWD, 1);
-  setenv("VS_E_FORM", argv[2], 1);
-  char *out = 0, *err = 0;
-  size_t len = 0, elen = 0;
-  int rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
+ * when its exit is not 0 (the compiled route's then, nothing of this run shown). POSIX prefers vs-load --image. */
+static int snap_finish_out(int rc, char *out, size_t len, char *err, size_t elen) {
   unsetenv("VS_E_FORM");
   if (rc != 0) { free(out); free(err); return -1; }
   if (elen) fwrite(err, 1, elen, stderr);
@@ -1239,6 +1380,71 @@ static int snap_run(int argc, char **argv, const char *head) {
   free(err);
   return 0;
 }
+
+static int snap_run(int argc, char **argv, const char *head, const char *self_aot) {
+  char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], w[PATH_MAX + 16], *envt, *mine;
+  char img[PATH_MAX + 192], so[PATH_MAX + 192], hot[PATH_MAX + 192], load[PATH_MAX + 32];
+  if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return -1;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
+  snprintf(f, sizeof f, "%s/env", dir);
+  envt = slurp(f, 0);
+  mine = snap_env();
+  int same = envt && mine && !strcmp(envt, mine);
+  free(envt);
+  free(mine);
+  if (!same) return -1;
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_E_FORM", argv[2], 1);
+  snprintf(img, sizeof img, "%s/snap.img", dir);
+  snprintf(so, sizeof so, "%s/snap.so", dir);
+  snprintf(hot, sizeof hot, "%s/snap.hot", dir);
+  if (self_aot && *self_aot) snprintf(load, sizeof load, "%s/out/vs-load", self_aot);
+  else load[0] = 0;
+  if (exists(img) && exists(so) && load[0] && exists(load)) {
+    char *av[16];
+    int n = 0;
+    char *out = 0, *err = 0;
+    size_t len = 0, elen = 0;
+    int rc;
+    char root_dir[] = "/::/";   /* writable: vsload_main's --dir parse splits it in place, as a child's argv */
+    av[n++] = load;
+    av[n++] = "--inherit-env";
+    av[n++] = "--dir";
+    av[n++] = root_dir;
+    av[n++] = "--image";
+    av[n++] = img;
+    if (exists(hot)) { av[n++] = "--image-hot"; av[n++] = hot; }
+    av[n++] = so;
+    av[n++] = "snap";
+    av[n] = 0;
+    rc = snap_inproc(av, &out, &len, &err, &elen);
+    if (rc < 0) { unsetenv("VS_E_FORM"); return -1; }
+    return snap_finish_out(rc, out, len, err, elen);
+  }
+  snprintf(f, sizeof f, "%s/snap.cwasm", dir);
+  if (!snap_wasmtime(w, sizeof w) || !exists(f)) { unsetenv("VS_E_FORM"); return -1; }
+  {
+    char *av[24];
+    int n = 0;
+    char *out = 0, *err = 0;
+    size_t len = 0, elen = 0;
+    int rc;
+    av[n++] = w;
+    av[n++] = "run";
+    for (int i = 0; SNAP_W[i]; i++) av[n++] = (char *) SNAP_W[i];
+    av[n++] = "-S";
+    av[n++] = "inherit-env=y";
+    av[n++] = "--dir";
+    av[n++] = "/::/";
+    av[n++] = "--allow-precompiled";
+    av[n++] = f;
+    av[n] = 0;
+    rc = snap_spawn(av, 0, -1, &out, &len, &err, &elen);
+    return snap_finish_out(rc, out, len, err, elen);
+  }
+}
 /* A PREBUILT EVALUATOR for a first -e (John 2026-12-01: first -e in seconds, no clang.wasm).
  * toolchain/eval-any.vs packed at <aot>/prebuilt/eval-any/eval-any.wasm, with its names and its native object
  * under prebuilt/<key>/<HOST>/. Same module snap_kick compiles; run with VS_E_FORM, no per-form e.vs / e.threads
@@ -1249,7 +1455,7 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   int dd;
   long workers;
   const char *x;
-  if (!self_aot || !*self_aot || argc != 3 || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0) return -1;
+  if (!self_aot || !*self_aot || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return -1;
   if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return -1;
   snprintf(wasm, sizeof wasm, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
   if (!exists(wasm)) return -1;
@@ -1305,7 +1511,13 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   if (!*head || !snap_dir(argc, argv, dir, sizeof dir)) return;
   snprintf(f, sizeof f, "%s/commit", dir);
   if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) return;   /* built, or failed, at this commit */
-  if (!snap_wasmtime(w, sizeof w)) return;
+  if (!snap_wasmtime(w, sizeof w)) w[0] = 0;
+  {
+    char aotbin[PATH_MAX + 16], loadbin[PATH_MAX + 16];
+    snprintf(aotbin, sizeof aotbin, "%s/out/vs-aot", self_aot);
+    snprintf(loadbin, sizeof loadbin, "%s/out/vs-load", self_aot);
+    if (!(exists(aotbin) && exists(loadbin)) && !w[0]) return;
+  }
   mkdirs(dir);
   snprintf(lock, sizeof lock, "%s/building", dir);
   snprintf(lp, sizeof lp, "%s/pid", lock);
@@ -1335,7 +1547,8 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   if (nice(10) < 0) {}
   char lg[PATH_MAX + 200], vs[PATH_MAX + 16], src[PATH_MAX + 64], tool[PATH_MAX + 64], ea[PATH_MAX + 200],
        eaw[PATH_MAX + 200], ean[PATH_MAX + 200], ins[PATH_MAX + 200], dump[PATH_MAX + 200], bak[PATH_MAX + 200],
-       cw[PATH_MAX + 200], cwt[PATH_MAX + 200], ew[PATH_MAX + 200], fail[64];
+       cw[PATH_MAX + 200], cwt[PATH_MAX + 200], ew[PATH_MAX + 200], fail[64],
+       aotbin[PATH_MAX + 16], loadbin[PATH_MAX + 16], img[PATH_MAX + 200], so[PATH_MAX + 200], sop[PATH_MAX + 200];
   snprintf(lg, sizeof lg, "%s/log", dir);
   int log = open(lg, O_WRONLY | O_CREAT | O_TRUNC, 0644);
   int nul = open("/dev/null", O_RDWR);
@@ -1358,6 +1571,11 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   snprintf(bak, sizeof bak, "%s/snap.wasm", dir);
   snprintf(cwt, sizeof cwt, "%s/snap.cwasm.new", dir);
   snprintf(cw, sizeof cw, "%s/snap.cwasm", dir);
+  snprintf(img, sizeof img, "%s/snap.img", dir);
+  snprintf(so, sizeof so, "%s/snap.so", dir);
+  snprintf(sop, sizeof sop, "%s/snap.so.path", dir);
+  snprintf(aotbin, sizeof aotbin, "%s/out/vs-aot", self_aot);
+  snprintf(loadbin, sizeof loadbin, "%s/out/vs-load", self_aot);
   snprintf(ea, sizeof ea, "%s", src);
   char *env = snap_env();
   setenv("VSROOT", ROOT, 1);
@@ -1390,41 +1608,292 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
     }
   }
   ok = ok && exists(ean) && exists(eaw) && exists(ew);
-  /* 2. instrumented at the snap point, run to it (the image's own fd_write dumps memory and globals), baked, compiled */
+  /* 2. instrumented at the snap point, run to it (the image's own fd_write dumps memory and globals), then either
+   * bake-image + vs-aot --build (POSIX, r8-native-snap: a named build is an object-cache hit against eval-any except
+   * _start) or the wasmtime bake + dense-image compile (fallback, Windows, or if the native path failed). */
+  int native_ok = 0, wasmtime_ok = 0;
+  if (ok && exists(aotbin) && exists(loadbin)) {
+    char sopath[PATH_MAX + 16];
+    /* THE SNAPSHOT NEVER COMPILES C. Its modules (eval-any, the instrumented one, the baked one) are functions of
+     * eval-any and eval-snap alone, and the engine pack carries their objects (engine-prebuilt/build-and-pack.sh
+     * snap_objects). A miss means the pack is older than this tree: vs-aot then refuses (exit 69) and the snapshot
+     * is not built, rather than two whole modules going through clang.wasm in the background for an hour of a
+     * user's CPU for an optimisation (MEASURED 2026-12-01: instr.wasm alone, 117 s of gcc -O0 on 4 cores).
+     * VS_E_SNAP_COMPILE=1 lets it compile (a developer's own evaluator). */
+    const char *sc = getenv("VS_E_SNAP_COMPILE"), *noc0 = getenv("VS_AOT_NO_COMPILE");
+    char *noc_was = noc0 ? strdup(noc0) : 0;
+    if (!(sc && !strcmp(sc, "1"))) setenv("VS_AOT_NO_COMPILE", "1", 1);
+    { char *av[] = {aotbin, "--build", eaw, 0}; ok = ok && snap_step(log, 0, av); }
+    /* THE TWO SLOW STEPS ARE PACKED TOO. instrument (4.2 s) and bake-image (11.0 s) were 15.2 s of this build's
+     * 15.9 s (MEASURED 2026-12-01, linux-x86_64, packed -O2 objects; the build took 26 s on the macos-15 runner; on
+     * John's Mac, after every commit, "took a while to settle"), and what they write does not depend on the machine:
+     * instr.wasm is a function of eval-any and eval-snap, and snap.wasm depends on the dump only through its length
+     * (the memory's pages; baked from two dumps of different trees, cwds and environments it is the same bytes). The
+     * engine pack carries both (<aot>/prebuilt/eval-any/instr.wasm and snap.wasm, with snap.dumplen: the dump length
+     * that snap.wasm was baked for). A dump of another length is baked here as before, and the check below — (+ 1 2)
+     * through the image — is the proof either way. */
+    { char pins[PATH_MAX + 220];
+      snprintf(pins, sizeof pins, "%s/prebuilt/eval-any/instr.wasm", self_aot);
+      if (ok && exists(pins) && copy_file(pins, ins)) dprintf(log, "instr.wasm: prebuilt %s\n", pins);
+      else { char *av[] = {aotbin, "--dir", "/::/", ew, "instrument", eaw, ean, ins, 0}; ok = ok && snap_step(log, 0, av); }
+    }
+    { char *av[] = {aotbin, "--inherit-env", "--dir", "/::/", ins, 0}; ok = ok && snap_step(log, dump, av); }
+    { char psnap[PATH_MAX + 220], plen[PATH_MAX + 220], want[32] = "", got[32] = "";
+      struct stat ds;
+      snprintf(psnap, sizeof psnap, "%s/prebuilt/eval-any/snap.wasm", self_aot);
+      snprintf(plen, sizeof plen, "%s/prebuilt/eval-any/snap.dumplen", self_aot);
+      if (ok && stat(dump, &ds) == 0) snprintf(got, sizeof got, "%lld", (long long) ds.st_size);
+      if (ok && *got && exists(psnap) && read_line(plen, want, sizeof want) && !strcmp(want, got) && copy_file(psnap, bak))
+        dprintf(log, "snap.wasm: prebuilt %s (the dump is %s B, as it was baked for)\n", psnap, got);
+      else { char *av[] = {aotbin, "--dir", "/::/", ew, "bake-image", eaw, ean, dump, bak, 0}; ok = ok && snap_step(log, 0, av); }
+    }
+    { char *av[] = {aotbin, "--build", bak, 0}; ok = ok && snap_step(log, sop, av); }
+    if (ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img))
+      dprintf(log, "native image: %s + %s\n", so, img);
+    else ok = 0;
+    if (ok) {
+      char *av[] = {loadbin, "--inherit-env", "--dir", "/::/", "--image", img, so, "snap", 0};
+      char *out = 0;
+      size_t len = 0;
+      setenv("VS_E_FORM", "(+ 1 2)", 1);
+      ok = snap_spawn(av, 0, log, &out, &len, 0, 0) == 0 && len == 2 && !memcmp(out, "3\n", 2);
+      unsetenv("VS_E_FORM");
+      dprintf(log, "native check (+ 1 2): %s\n", ok ? "3" : "FAILED");
+      free(out);
+    }
+    native_ok = ok;
+    if (noc_was) setenv("VS_AOT_NO_COMPILE", noc_was, 1); else unsetenv("VS_AOT_NO_COMPILE");
+    free(noc_was);
+    if (!native_ok) dprintf(log, "native snap failed; %s\n", w[0] ? "trying wasmtime" : "no wasmtime fallback");
+  }
 #define WRUN(...) {w, "run", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W", \
                    "max-wasm-stack=67108864", __VA_ARGS__, 0}
-  { char *av[] = WRUN("--dir", "/::/", ew, "instrument", eaw, ean, ins); ok = ok && snap_step(log, 0, av); }
-  { char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", ins); ok = ok && snap_step(log, dump, av); }
-  { char *av[] = WRUN("--dir", "/::/", ew, "bake", eaw, ean, dump, bak); ok = ok && snap_step(log, 0, av); }
-  { char *av[] = {w, "compile", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W",
-                  "max-wasm-stack=67108864", bak, "-o", cwt, 0}; ok = ok && snap_step(log, 0, av); }
-  /* 3. its own check before it is published: (+ 1 2) prints 3 */
-  if (ok) {
-    char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", "--allow-precompiled", cwt);
-    char *out = 0;
-    size_t len = 0;
-    setenv("VS_E_FORM", "(+ 1 2)", 1);
-    ok = snap_spawn(av, 0, log, &out, &len, 0, 0) == 0 && len == 2 && !memcmp(out, "3\n", 2);
-    unsetenv("VS_E_FORM");
-    dprintf(log, "check (+ 1 2): %s\n", ok ? "3" : "FAILED");
-    free(out);
+  if (!native_ok && w[0]) {
+    ok = 1;
+    { char *av[] = WRUN("--dir", "/::/", ew, "instrument", eaw, ean, ins); ok = ok && snap_step(log, 0, av); }
+    { char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", ins); ok = ok && snap_step(log, dump, av); }
+    { char *av[] = WRUN("--dir", "/::/", ew, "bake", eaw, ean, dump, bak); ok = ok && snap_step(log, 0, av); }
+    /* wasmtime fallback: -O memory-guaranteed-dense-image-size maps the ACTIVE-segment image copy-on-write */
+    { char *av[] = {w, "compile", "-W", "threads=y", "-W", "shared-memory=y", "-W", "exceptions=y", "-W",
+                    "max-wasm-stack=67108864", "-O", "memory-guaranteed-dense-image-size=268435456", bak, "-o", cwt, 0};
+      ok = ok && snap_step(log, 0, av); }
+    if (ok) {
+      char *av[] = WRUN("-S", "inherit-env=y", "--dir", "/::/", "--allow-precompiled", cwt);
+      char *out = 0;
+      size_t len = 0;
+      setenv("VS_E_FORM", "(+ 1 2)", 1);
+      ok = snap_spawn(av, 0, log, &out, &len, 0, 0) == 0 && len == 2 && !memcmp(out, "3\n", 2);
+      unsetenv("VS_E_FORM");
+      dprintf(log, "wasmtime check (+ 1 2): %s\n", ok ? "3" : "FAILED");
+      free(out);
+    }
+    wasmtime_ok = ok;
   }
 #undef WRUN
+  ok = native_ok || wasmtime_ok;
   /* 4. published only for the commit it began at, on a tree still clean */
   char now[41] = "";
   ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
-  unlink(eaw); unlink(ean); unlink(ew); unlink(ins); unlink(dump); unlink(bak);
+  unlink(eaw); unlink(ean); unlink(ew); unlink(ins); unlink(dump); unlink(bak); unlink(sop);
   { char m[PATH_MAX + 220]; snprintf(m, sizeof m, "%s/eval-snap.names", dir); unlink(m); }
   if (ok) {
     snprintf(f, sizeof f, "%s/env", dir);
-    ok = put_file(f, env) && rename(cwt, cw) == 0;
+    ok = put_file(f, env);
+    if (ok && native_ok) ok = exists(so) && exists(img);
+    if (ok && wasmtime_ok && !native_ok) ok = rename(cwt, cw) == 0;
   }
+  if (!ok) { unlink(so); unlink(img); }
   unlink(cwt);
   snprintf(f, sizeof f, "%s/commit", dir);
   snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : " failed");
   put_file(f, fail);
   dprintf(log, "%s\n", ok ? "published" : "FAILED (not retried at this commit)");
   free(env);
+  unlink(lp);
+  rmdir(lock);
+  _exit(ok ? 0 : 1);
+}
+
+/* THE REPL SNAPSHOT (John 2026-12-02: "Starting the repl is still super slow"; sub-1 ms start from the raw C launcher,
+ * no resident server). The REPL is its host (repl/host.vs) and its engine (repl/repl.vs), two programs whose load —
+ * every namespace's init, the engine's classpath install — was the start: MEASURED before (2026-12-02, linux-x86_64
+ * box, ea73d7d943, warm entry, `printf '(+ 1 2)\n:exit\n' | vs` 263-279 ms) the host ran ~150 ms of its own load
+ * before it spawned the engine and the engine ~90 ms of its own. Each is snapshotted at its point (vs-repl-host/
+ * host-snap-point, vs-repl/repl-snap-point) as the -e evaluator is (toolchain/eval-snap.vs, its point named), its
+ * memory a CoW image: the host runs IN THIS PROCESS on its image (vsload_main), and spawns the engine on its image
+ * (host.vs --engine-image). Freshness is the -e snapshot's: <cache home>/vs/repl-snap/<sha256 of vs-repl-snap-v1\n
+ * <tree>\n<cwd>\n<env>>/ holds `commit` (written last, this commit on a clean tree) and `from` (the entry's two
+ * modules, so a rebuilt entry is never run on another's image). A miss builds it in the background for the next start;
+ * this start is the entry's, unchanged. */
+static int repl_snap_dir(char *dir, size_t dn) {
+  char home[PATH_MAX], hex[65];
+  const char *xdg = getenv("XDG_CACHE_HOME"), *h = getenv("HOME");
+  char *env = snap_env();
+  if (!env) return 0;
+  if (xdg && *xdg) snprintf(home, sizeof home, "%s", xdg);
+  else snprintf(home, sizeof home, "%s/.cache", h ? h : "");
+  sha256 s;
+  sha_init(&s);
+  sha_update(&s, "vs-repl-snap-v1\n", 16);
+  sha_update(&s, ROOT, strlen(ROOT));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, CWD, strlen(CWD));
+  sha_update(&s, "\n", 1);
+  sha_update(&s, env, strlen(env));
+  sha_hex(&s, hex);
+  free(env);
+  snprintf(dir, dn, "%s/vs/repl-snap/%s", home, hex);
+  return 1;
+}
+/* the entry's argv: <vs-aot> --host --term --inherit-env --dir /::/ <host.wasm> <vs-aot> <src> --engine <engine.wasm> */
+static int repl_entry_shape(char **av, int n) {
+  return n == 11 && !strcmp(av[1], "--host") && !strcmp(av[2], "--term") && !strcmp(av[9], "--engine");
+}
+static int repl_snap_run(char **av, int n, const char *head, const char *self_aot) {
+  char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], from[2 * PATH_MAX + 8], want[2 * PATH_MAX + 8];
+  char himg[PATH_MAX + 192], hso[PATH_MAX + 192], eimg[PATH_MAX + 192], eso[PATH_MAX + 192], load[PATH_MAX + 32];
+  const char *x = getenv("VS_REPL_SNAP");
+  if ((x && !strcmp(x, "0")) || !*head || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir)) return -1;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (!read_line(f, c, sizeof c) || strcmp(c, head)) return -1;
+  snprintf(f, sizeof f, "%s/from", dir);
+  char *t = slurp(f, 0);
+  snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
+  int same = t && !strcmp(t, want);
+  free(t);
+  (void) from;
+  snprintf(himg, sizeof himg, "%s/host.img", dir);
+  snprintf(hso, sizeof hso, "%s/host.so", dir);
+  snprintf(eimg, sizeof eimg, "%s/engine.img", dir);
+  snprintf(eso, sizeof eso, "%s/engine.so", dir);
+  snprintf(load, sizeof load, "%s/out/vs-load", self_aot);
+  if (!same || !exists(himg) || !exists(hso) || !exists(eimg) || !exists(eso) || !exists(load)) return -1;
+  char root_dir[] = "/::/";   /* writable: vsload_main splits it in place */
+  char *lv[] = {load, "--host", "--term", "--inherit-env", "--dir", root_dir, "--image", himg, hso, "host",
+                av[7], av[8], "--engine", av[10], "--engine-image", load, eimg, eso, 0};
+  int rc = vsload_main((int) (sizeof lv / sizeof lv[0]) - 1, lv);
+  fflush(stdout);
+  fflush(stderr);
+  exit(rc);
+}
+static void repl_snap_kick(char **av, int n, const char *head, const char *self_aot) {
+  char dir[PATH_MAX + 160], f[PATH_MAX + 192], c[96], lock[PATH_MAX + 192], lp[PATH_MAX + 200];
+  const char *x = getenv("VS_REPL_SNAP");
+  if ((x && !strcmp(x, "0")) || !*head || !repl_entry_shape(av, n) || !repl_snap_dir(dir, sizeof dir)) return;
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) {   /* built or failed at this commit: rebuilt only for new modules */
+    char want[2 * PATH_MAX + 8], fr[PATH_MAX + 192];
+    snprintf(fr, sizeof fr, "%s/from", dir);
+    char *t = slurp(fr, 0);
+    snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
+    int same = t && !strcmp(t, want);
+    free(t);
+    if (same) return;
+  }
+  mkdirs(dir);
+  snprintf(lock, sizeof lock, "%s/building", dir);
+  snprintf(lp, sizeof lp, "%s/pid", lock);
+  if (mkdir(lock, 0755) != 0) {
+    long holder = 0;
+    FILE *pf = fopen(lp, "r");
+    if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
+    if (holder > 0 && !(kill((pid_t) holder, 0) != 0 && errno == ESRCH)) return;
+    unlink(lp);
+    rmdir(lock);
+    if (mkdir(lock, 0755) != 0) return;
+  }
+  fflush(stdout);
+  fflush(stderr);
+  /* VS_REPL_SNAP_SYNC=1 (the engine pack, toolchain/engine-prebuilt/build-and-pack.sh): this start waits for the build
+   * and its four intermediate modules are kept, so the pack harvests their native objects and a user's first REPL start
+   * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack) */
+  const char *sy = getenv("VS_REPL_SNAP_SYNC");
+  int sync = sy && !strcmp(sy, "1");
+  pid_t pid = fork();
+  if (pid < 0) { rmdir(lock); return; }
+  if (pid > 0) {   /* this start goes on to the entry's host; the build is detached, or waited for when sync */
+    if (sync) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+    return;
+  }
+  if (!sync) {
+    setsid();
+    if (fork() != 0) _exit(0);
+  }
+  { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
+  if (nice(10) < 0) {}
+  char lg[PATH_MAX + 200], aot[PATH_MAX + 16], ew[PATH_MAX + 220], tool[PATH_MAX + 64], vsb[PATH_MAX + 16];
+  snprintf(lg, sizeof lg, "%s/log", dir);
+  int log = open(lg, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
+  if (log < 0 || nul < 0) _exit(1);
+  dup2(nul, 0);
+  dup2(log, 1);
+  dup2(log, 2);
+  for (int k = 3; k < 1024; k++) if (k != log && k != nul) close(k);
+  dprintf(log, "vs REPL snapshot for %s, tree %s, cwd %s\n", head, ROOT, CWD);
+  snprintf(aot, sizeof aot, "%s/out/vs-aot", self_aot);
+  snprintf(vsb, sizeof vsb, "%s/out/vs", self_aot);
+  snprintf(tool, sizeof tool, "%s/toolchain/eval-snap.vs", ROOT);
+  snprintf(ew, sizeof ew, "%s/eval-snap.wasm", dir);
+  unsetenv("VS_AOT_NO_COMPILE");
+  int ok = 1;
+  { char pre[PATH_MAX + 220];
+    snprintf(pre, sizeof pre, "%s/prebuilt/eval-any/eval-snap.wasm", self_aot);
+    if (!(exists(pre) && copy_file(pre, ew))) { char *cv[] = {vsb, "compile", tool, "-o", ew, 0}; ok = snap_step(log, 0, cv); } }
+  /* the engine's environment as the host gives it (repl/host.vs guest-env, the journal's two left out): what its load
+   * reads is this, and the directory's key holds every VS_* / HOME of this one */
+  char epwd[PATH_MAX + 8], epath[2 * PATH_MAX + 16], eroot[PATH_MAX + 16], ehist[PATH_MAX + 24], ehome[PATH_MAX + 8];
+  const char *rp = getenv("VS_REPL_PATH"), *rr = getenv("VS_REPL_ROOT"), *rh = getenv("VS_REPL_HISTORY"), *hm = getenv("HOME");
+  snprintf(epwd, sizeof epwd, "PWD=%s", CWD);
+  if (rp && *rp) snprintf(epath, sizeof epath, "VS_REPL_PATH=%s:%s", rp, av[8]);
+  else snprintf(epath, sizeof epath, "VS_REPL_PATH=%s", av[8]);
+  snprintf(eroot, sizeof eroot, "VS_REPL_ROOT=%s", rr ? rr : "");
+  snprintf(ehist, sizeof ehist, "VS_REPL_HISTORY=%s", rh ? rh : "");
+  snprintf(ehome, sizeof ehome, "HOME=%s", hm ? hm : "");
+  static const char *NAMES[2] = {"host", "engine"}, *POINTS[2] = {"vs-repl-host/host-snap-point", "vs-repl/repl-snap-point"};
+  for (int k = 0; k < 2 && ok; k++) {
+    char w[PATH_MAX + 8], nm[PATH_MAX + 16], ins[PATH_MAX + 220], dump[PATH_MAX + 220], bak[PATH_MAX + 220], sop[PATH_MAX + 220],
+         so[PATH_MAX + 220], img[PATH_MAX + 220], sopath[PATH_MAX + 16];
+    snprintf(w, sizeof w, "%s", k == 0 ? av[6] : av[10]);
+    snprintf(nm, sizeof nm, "%.*s.names", (int) (strlen(w) - 5), w);
+    snprintf(ins, sizeof ins, "%s/%s.instr.wasm", dir, NAMES[k]);
+    snprintf(dump, sizeof dump, "%s/%s.dump", dir, NAMES[k]);
+    snprintf(bak, sizeof bak, "%s/%s.bak.wasm", dir, NAMES[k]);
+    snprintf(sop, sizeof sop, "%s/%s.sop", dir, NAMES[k]);
+    snprintf(so, sizeof so, "%s/%s.so", dir, NAMES[k]);
+    snprintf(img, sizeof img, "%s/%s.img", dir, NAMES[k]);
+    { char *iv[] = {aot, "--dir", "/::/", ew, "instrument", w, nm, ins, (char *) POINTS[k], 0}; ok = ok && snap_step(log, 0, iv); }
+    if (k == 0) {   /* no --host: the bridge reads the guest's stdout as frames, and the dump is that stdout; the point is before main,
+                      * before any bridge call, under the environment --host announces */
+      char *rv[] = {aot, "--inherit-env", "--env", "VS_HOST=native", "--env", "VS_HOST_OPS=proc,net,fetch,timer,sql", "--dir",
+                    "/::/", ins, 0};
+      ok = ok && snap_step(log, dump, rv);
+    }
+    else {
+      char *rv[] = {aot, "--dir", "/::/", "--env", epwd, "--env", epath, "--env", eroot, "--env", ehist, "--env", ehome, ins, 0};
+      ok = ok && snap_step(log, dump, rv);
+    }
+    { char *bv[] = {aot, "--dir", "/::/", ew, "bake-image", w, nm, dump, bak, (char *) POINTS[k], 0}; ok = ok && snap_step(log, 0, bv); }
+    { char *dv[] = {aot, "--build", bak, 0}; ok = ok && snap_step(log, sop, dv); }
+    ok = ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img);
+    if (!sync) { unlink(ins); unlink(bak); }   /* sync: kept for the pack's harvest */
+    unlink(dump); unlink(sop);
+    dprintf(log, "%s: %s\n", NAMES[k], ok ? "imaged" : "FAILED");
+  }
+  unlink(ew);
+  char now[41] = "";
+  ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
+  /* `from` is written for a failure too: the kick above skips (commit, from) already tried, and without it a failed build
+   * started again at every REPL start, a clang compile beside each one (read from this code 2026-12-02 after John's Mac
+   * REPL start went 160 -> 330 ms) */
+  { char want[2 * PATH_MAX + 8], fr[PATH_MAX + 192];
+    snprintf(fr, sizeof fr, "%s/from", dir);
+    snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
+    if (!put_file(fr, want)) ok = 0; }
+  { char fail[64];
+    snprintf(f, sizeof f, "%s/commit", dir);
+    snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : " failed");
+    put_file(f, fail); }
+  dprintf(log, "%s\n", ok ? "published" : "FAILED (not retried for these modules at this commit)");
   unlink(lp);
   rmdir(lock);
   _exit(ok ? 0 : 1);
@@ -1463,8 +1932,9 @@ int main(int argc, char **argv) {
     if (engine_stale(self_aot, outd, why, sizeof why)) {
       fprintf(stderr,
               "vs: the native engine in %s is STALE: %s.\n"
-              "vs: %s/bin/vs rebuilds it with clang.wasm (no cc); or VS_ENGINE=wasmtime %s/bin/vs ... meanwhile\n",
-              outd, why, root, root);
+              "vs: %s/bin/vs replaces it with this tree's pinned prebuilt engine (no compile; VS_PREBUILT=0 rebuilds it "
+              "with clang.wasm instead)\n",
+              outd, why, root);
       return 78;
     }
   }
@@ -1498,7 +1968,7 @@ int main(int argc, char **argv) {
       if (*head) snap_kick(argc, argv, head, self_aot);
       return erc;
     }
-    if ((erc = snap_run(argc, argv, head)) >= 0) return erc;
+    if ((erc = snap_run(argc, argv, head, self_aot)) >= 0) return erc;
     if ((erc = eval_any_run(argc, argv, self_aot)) >= 0) {
       if (*head) snap_kick(argc, argv, head, self_aot);
       return erc;
@@ -1539,7 +2009,7 @@ int main(int argc, char **argv) {
       if (rc >= 0) return rc;
 #endif
 #ifndef _WIN32
-      if ((rc = snap_run(argc, argv, head)) >= 0) return rc;   /* THE -e SNAPSHOT: an unseen form, this commit's image */
+      if ((rc = snap_run(argc, argv, head, self_aot)) >= 0) return rc;   /* THE -e SNAPSHOT: an unseen form, this commit's image */
 #endif
       clean = 1;
     }
@@ -1575,8 +2045,17 @@ int main(int argc, char **argv) {
         struct timespec ts = {0, 100 * 1000 * 1000};
         nanosleep(&ts, 0);
       }
+      /* A STALE CACHED FRONT IS REPLACED BY A CURRENT SEED, as an absent one is. A `git pull` that changes a front
+       * source and brings the seed minted for it (its manifest holds for every source, hashed in adopt) must not
+       * have the cached old front rebuild the new one: that is minutes of compile (MEASURED 2026-12-01: 4.5 min on
+       * 4 cores, 5.9 min on the macos-15 runner), and its bytes are that machine's own (a sourceMappingURL section;
+       * object keys 08f5dca9, d9788d8e, 1854c671 on three machines), so no pinned pack holds its object and the
+       * front's 1,336 C files go through clang.wasm (John's Mac, 2026-12-01: 2359 s). Before, the seed was tried
+       * only when the cache had no front, so a fresh clone was fast and a pulled checkout was not. The cached front
+       * still builds the new one when the seed is not current (a developer's own edit). */
+      int stale = !(exists(cur) && manifest_current(man));
       if (!exists(cur) && sibling_adopt(fronts, mine, dir)) {}
-      else if (!exists(cur) && seed_adopt(dir, seed))
+      else if (stale && seed_adopt(dir, seed))
         fprintf(stderr, "vs: the front is the committed seed %s (its sources unchanged)\n", seed);
       if (!(exists(cur) && manifest_current(man))) {
         const char *builder = exists(cur) ? cur : seed;
@@ -1604,6 +2083,8 @@ int main(int argc, char **argv) {
   if (!exists(front)) die(74, "no front", front);
 #ifdef _WIN32
   win_mark(2);
+#else
+  repl_fast(front, argc, head, self_aot);   /* THE REPL ENTRY: `vs` alone, its entry standing, is the REPL's host from here */
 #endif
   { int rc = eval_fast(front, argc, argv, head, clean);   /* THE -e ENTRY: a standing one runs here */
 #ifndef _WIN32
@@ -1613,7 +2094,25 @@ int main(int argc, char **argv) {
   char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);
+#ifdef _WIN32
+  /* THE WASI PATH BOUNDARY (win32/vs_platform.h) for the command line: an argument that is one drive path (C:/x,
+   * C:\x) is handed to the front as the guest names it (/C:/x), as an environment value is (vs_guest_env). MEASURED
+   * before (Actions run 46807758993, windows-latest): `vs compile D:/a/…/hello.vs` answered "no such program file:
+   * D:/a/…/hello.vs" and `vs src` read /D:/a/valuescript/valuescript/D:/a/…/hello.vs — the front took the drive path
+   * as relative. The form after -e is never a path. */
+  for (int i = 1; i < argc; i++) {
+    char *a = argv[i];
+    int form = i >= 2 && (!strcmp(argv[i - 1], "-e") || !strcmp(argv[i - 1], "--eval"));
+    if (!form && ((a[0] | 32) >= 'a' && (a[0] | 32) <= 'z') && a[1] == ':' && (a[2] == '/' || a[2] == '\\')) {
+      size_t gl = strlen(a) + 2;
+      char *g = malloc(gl);
+      if (g) { guest_path(g, gl, a); a = g; }
+    }
+    av[n++] = a;
+  }
+#else
   for (int i = 1; i < argc; i++) av[n++] = argv[i];
+#endif
   av[n] = 0;
   {
     /* a miss of THE -e ENTRY on a clean tree: the front runs as a child, and the entry it kept is certified for this

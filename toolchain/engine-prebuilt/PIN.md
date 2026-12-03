@@ -22,6 +22,22 @@ a clang.wasm self-build. A host with no pin, a digest mismatch, or a pin that is
 immediately (exit 69) with a message; it does not compile. `VS_PREBUILT=0` is the explicit developer self-build
 (`vs_boot`, clang.wasm). `VS_ENGINE=wasmtime` still uses the interpreter leg.
 
+Edit-compile / src-program / vs-tool write a deterministic `<stem>-<key>.building.wasm` (then rename to
+`<stem>-<key>.wasm`); vs-aot progress must never show a timestamped `repl-<key>.<ts>-N.wasm`. The pack harvests
+`vs-edit` (repl, repl-host, edit, serve, veil-page, vs-build, inspect-*), `vs-src`, `vs-tools`, and the fixture
+AOT objects, and the zero-compile gate fails on any "compiling the …" line.
+
+POSIX `-e` after the first of a commit uses the native snapshot (`vs-load --image` over a CoW `snap.img`,
+r8-native-snap; this supersedes the wasmtime dense-image path). Windows keeps wasmtime.
+
+A platform is pinned only after `toolchain/engine-prebuilt/gate.sh` passes on that host: every `bin/vs` path
+(REPL, `-e`, file run, compile, eval, count, src, dwarf, detranspile, dist, test, build, edit, inspect,
+`--help` / `--version` / `-Sdescribe`, plus `vs-aot` and `repl/vs-nrepl --help`) is run on a fresh cache with
+`VS_AOT_NO_COMPILE=1` and `cc` / clang.wasm hidden. The pack must include each module those paths look up
+(`vs-edit/repl-<key>.wasm` and `repl-host-<key>.wasm`, the gate fixture's AOT object, `vs-src`, `vs-tools`,
+…) under the exact key the client computes. The workflow runs this gate as a step on every non-Windows
+platform; a failing gate is not pinned or merged.
+
 The `darwin-aarch64` pin (artifact `4cab56a9dd1`, macos-15, source 1d015e06cfb) ships the engine, the AOT objects for
 the front, kernel, `core+lib`, `core+rx` and `core+rx+lib`, and the packed `eval-any`, `eval-snap` and
 `attach-sourcemap` tools. `vs.host` now serves `proc` `cwd` on Darwin via `posix_spawn_file_actions_addchdir_np`
@@ -45,3 +61,25 @@ A pin-only commit does not change `engine.sources`, so a binary built at the pre
 no here-document inside a command substitution (`engine-prebuilt` run 46760326361, job `darwin-aarch64`:
 "fetch.sh: line 115: unexpected EOF"). It needs `curl`, `tar`, `zstd` or `gzip`, `sha256sum` or `shasum`, and read
 access to this private repository: `GH_TOKEN` / `GITHUB_TOKEN`, or a signed-in `gh`.
+
+A compressed tarball over 95,000,000 B is published in parts, `engine-<host>-p<i>of<n>.tar.<ext>` (`pack.sh`;
+`PIN-<host>.txt` gives `ZST_PARTS` / `GZ_PARTS`, `pin.h` `ENGINE_PREBUILT_ZST_PARTS` / `ENGINE_PREBUILT_GZ_PARTS`):
+GitHub refuses a file over 100 MiB in a push (`engine-prebuilt` run 46760326361's publish: the darwin `.gz` files,
+110 and 115 MiB). The digest in the pin is the whole file's; `fetch.sh` joins the parts in order and checks it. The
+`.zst` is `zstd -19 --long=27` (the modules share most of their code; the darwin-aarch64 pack of that run is
+75,430,486 B at plain `-19` and 55,738,369 B with the long window; every zstd decodes it with no flag). `fetch.sh`
+decompresses straight into `tar`, into a directory beside `out/`, and moves `out/vs` in last, so a fetch cut short
+leaves no half engine; it keeps the compressed file in the cache and no raw tar.
+
+The pack also carries the `-e` snapshot's two modules, the instrumented evaluator and the baked one
+(`build-and-pack.sh` `snap_objects`): they are functions of `eval-any.wasm` and `eval-snap` alone, so a clone builds
+its snapshot after its first `-e` with no C compile and no wasmtime (`vs.c` `snap_kick` refuses to compile:
+`VS_E_SNAP_COMPILE=1` allows it). `gate/snap-verify.sh` checks exactly that, in a scratch tree that is a git
+repository at a clean commit: the snapshot publishes (`snap.img`, `snap.so`), its log shows no compile, and six
+forms print what the packed eval-any prints. `vs-aot` runs a packed object where it lies
+(`<aot>/prebuilt/<key>/<HOST>/module.so`), before it asks any compiler for its version.
+
+
+Pin and merge a host only after `toolchain/engine-prebuilt/gate-fresh-clone.sh` passes on that host (fetch the
+just-built tarball into a clean tree, then `gate.sh` with compiles forbidden, plus `gate/snap-verify.sh` on six
+`-e` forms).

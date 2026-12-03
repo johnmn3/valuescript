@@ -1,0 +1,16 @@
+-
+=
+>
+form-count
+form-list?
+form-nth
+nil?
+reader-symbol-name
+string-ends-with?
+string-length
+string-starts-with?
+subs
+vs.analyzer-scope/nsc-name
+vs.analyzer/rv-usym?
+vs.analyzer/view-type-fields
+vs.macros/defn-core

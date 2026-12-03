@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tr_persistedp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:09d4b7091aa96d5d0bb164383bcc1d53b336cc97ea553c4047f4fc1c083a5e41 219
-module kbody k1.body sha256:6efd3afa31b64a6e45771ecf172f7fa59f386680ee50df44216908d8c7f1d6a8 35 mode=k1
+module kbody k1.body sha256:ca976d1530a27afa513b3851826b36275231b12ef9750737f3c5a95084b2b477 35 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-persisted?"
 layout kernel
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

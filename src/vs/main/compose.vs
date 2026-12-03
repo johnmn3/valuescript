@@ -197,6 +197,53 @@
     "vs"
     (file-dialect ctx file)))
 
+;; THE REQUIRES KEPT: a file's ns_requires answer outlives the process in <cache>/vs/req/<the path, escaped>, reused
+;; while the file's stat signature (dev:ino:size:mtime-ns, fs/stat-sig), its read dialect and the front that read it
+;; (VS_FRONT's own signature: another front may read requires another way) are the same — vs.main.build's THE DIGEST
+;; KEPT, for the requires. MEASURED before (2026-12-02 12:38 AM ET, 0e7d1e1c37, linux-x86_64, 4 cores, load 0.2): `vs`
+;; with no arguments — the REPL, John 2026-12-01 11:21 PM ET "Starting the repl is still super slow" — took 2.50-2.69 s
+;; to its prompt: 0.29 s the front's boot, 0.27-0.31 s the REPL's own host and engine, and the rest lib_chain's walk
+;; of the 22 sources of repl/repl.vs and repl/host.vs for edit_compile's two keys — each source read whole and scanned
+;; three times here (src/vs/repl/vocab.vs, 144,675 B: 459 ms under strace) on every start, nothing compiled.
+;; Kept as vs.main.build keeps a digest — only for an absolute path and a cache home the environment names
+;; (XDG_CACHE_HOME or HOME) — and only for a source of the vs tree itself, read by a front the launcher named
+;; (VS_FRONT): a scratch copy (`vs -e`'s e.vs, a run's copy under TMPDIR) has a new path every run, and one kept file
+;; a run would only grow the cache. Otherwise the answer is read, as before.
+(defn- requires-kept-file [ctx a]
+  (let [home (or (env ctx "XDG_CACHE_HOME") (when-let [h (env ctx "HOME")] (str h "/.cache")))
+        v (:vsroot ctx)]
+    (when (and home (str/starts-with? home "/") (env ctx "VS_FRONT")
+               (str/starts-with? v "/") (str/starts-with? a (str v "/")))
+      (str home "/vs/req/" (str/replace a #"/" "%")))))
+
+(defn- front-sig
+  "The stat signature of the running front (VS_FRONT), \"-\" when it cannot be read; once a context."
+  [ctx]
+  (memo ctx [:front-sig] (fn [] (or (fs/stat-sig (path ctx (env ctx "VS_FRONT"))) "-"))))
+
+(defn- requires-kept
+  "THE REQUIRES KEPT's answer [py names] in `text` — `head`, the count of py, then py and the names, a line each —
+   or nil when `text` is not that (no file, another head, cut short)."
+  [text head]
+  (when text
+    (let [ls (rd/source-lines text)]
+      (when (and (>= (count ls) 2) (= head (nth ls 0)))
+        (let [n (parse-long (nth ls 1))
+              xs (vec (drop 2 ls))]
+          (when (and n (<= 0 n) (<= n (count xs)))
+            [(subvec xs 0 n) (subvec xs n)]))))))
+
+(defn- requires-keep!
+  "THE REQUIRES KEPT written: `ans` ([py names]) under `head` in the file `kf`, through a rename. Not kept when a name
+   is empty or holds a line break (it would not be read back as written)."
+  [kf head [py names]]
+  (when (every? (fn [x] (and (string? x) (not= x "") (not (re-find #"[\n\r]" x)))) (concat py names))
+    (let [tmp (str kf "." (fs/unique))]
+      (when (and (fs/mkdirs (.slice kf 0 (.lastIndexOf kf "/")))
+                 (fs/write-file tmp (str head "\n" (count py) "\n"
+                                         (str/join (map (fn [x] (str x "\n")) (concat py names))))))
+        (when-not (fs/rename tmp kf) (fs/unlink tmp))))))
+
 ;; ── requires ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn ns-requires
@@ -207,14 +254,24 @@
   [ctx file]
   (memo ctx [:ns-requires file]
         (fn []
-          (let [src (or (read-source ctx file) "")
-                py (rd/requires src (read-dialect ctx file))]
-            [py
-             (rd/distinct-strings
-              (concat py
-                      (rd/top-level-requires src)
-                      (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src))
-                        ["vs.wasm.cabi"])))]))))
+          (let [dl (read-dialect ctx file)
+                a (path ctx file)
+                kf (requires-kept-file ctx a)
+                sig (when kf (fs/stat-sig a))
+                head (when sig (str "vs-req-v1 " (front-sig ctx) " " sig " " dl))
+                kept (when head (requires-kept (fs/read-text kf) head))]
+            (or kept
+                (let [src (or (read-source ctx file) "")
+                      py (rd/requires src dl)
+                      ans [py
+                           (rd/distinct-strings
+                            (concat py
+                                    (rd/top-level-requires src)
+                                    (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src))
+                                      ["vs.wasm.cabi"])))]]
+                  (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                    (requires-keep! kf head ans))
+                  ans))))))
 
 (defn requires-of
   "requires_of: the namespaces the file requires (ns-requires)."
@@ -303,8 +360,13 @@
    the project's deps.edn :paths (project-paths), VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
    vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots)."
   [ctx]
+  ;; the key's variables are a VECTOR. MEASURED before (2026-12-02 12:20 AM ET, 0e7d1e1c37, linux-x86_64): written
+  ;; `(map …)`, a lazy seq, the key was never found again — `(get {[:k "a" (map inc [1 2])] 1} [:k "a" (map inc [1 2])]
+  ;; :miss)` answers :miss on this runtime (1 with mapv; Clojure answers 1 for both) — so the roots were computed at
+  ;; every lib_path: 38 times in one start of the REPL (strace: 38 reads of vendor/eve/hosts.edn, 76 stats of each
+  ;; of its 22 adapter roots), ~0.9 s of that start's 2.5 s
   (memo ctx [:lib-roots (:vsroot ctx) (:pwd ctx)
-             (map (fn [k] (env ctx k)) ["VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_GIT_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_EVE_ROOT"])]
+             (mapv (fn [k] (env ctx k)) ["VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_GIT_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_EVE_ROOT"])]
         (fn [] (lib-roots* ctx))))
 
 (defn- lib-roots*

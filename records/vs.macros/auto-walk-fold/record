@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/auto-walk-fold
 source src/vs/macros.vs
-span sha256:de9b3945d7e6e6b2ac01603328448e2e4fcce334fbbf367a5b6df92bcd1d03a2 4602
-module fn fn.wasm sha256:e68f11741a286687f7d3d23013a060fc0ded3d201dfe93d0d05d3b823872997a 18353 kind=1
+span sha256:0b4a22e1227b004afebc740bec575b44fd67f0bcdc2277b67f0555c34166f972 5200
+module fn fn.wasm sha256:0c9af815f5a4b0c91a6bea438dadd125f2efc1f5bc811e9c26920726c6ea09ce 18590 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -74,4 +74,4 @@ inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

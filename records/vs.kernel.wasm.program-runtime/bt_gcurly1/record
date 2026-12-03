@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bt_gcurly1
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e95b1eb97d9ad11dc2ee5841b85b2378aa48b4c51d2f9e2ce7ec67b2d4dd512b 695
-module kbody k1.body sha256:e0b1f2b8694901ea4634a6f6f034ad0af696b24864ad8703f943bb51585e943b 138 mode=k1
+module kbody k1.body sha256:db07baee481016259a1136c28dd288e198900419a6e72ab5ced4e43239ad958e 138 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

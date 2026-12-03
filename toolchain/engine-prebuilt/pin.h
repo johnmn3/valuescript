@@ -8,14 +8,17 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-#define ENGINE_PREBUILT_PIN_COMMIT "4cab56a9dd148f87f6e1c8cc53ada729379460d3"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/4cab56a9dd148f87f6e1c8cc53ada729379460d3"
+/* darwin-aarch64: the full pack of 1fba71fdf8c (r8-artifacts/engine-native f540ea6c19, built on John's Mac 2026-12-02) */
+#define ENGINE_PREBUILT_PIN_COMMIT "f540ea6c196b23cd52c51bbe245fd14118ef58cb"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/f540ea6c196b23cd52c51bbe245fd14118ef58cb"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "c284dcc79c6701208923398f5bc3aa64bce21ca3a486e6b57bd8e993159dd31e"
+#define ENGINE_PREBUILT_ZST_SHA256 "30e294a27311da46cf46a0331dc365e1d787a4de8e01e8376da3e0fc9e29679f"
+#define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "9814dbdfca877fe57d926718770f76c59f0629479012aa20431f7043f7cddebd"
-#define ENGINE_PREBUILT_SHA256 "b6731ab218a27f0b626a6c4e6a71f6b87cf8bc31e24c9306a0b2785caadc5bf8" /* raw tar 161,797,632 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 "d511da22715738c80843fc5c63374270529b34a430c3e34d5dd408719d7565ae"
+#define ENGINE_PREBUILT_GZ_PARTS "2"
+#define ENGINE_PREBUILT_SHA256 "903554a6cea7705de5f485b6675fd5a8fc4775e45305052bf4424d89d0e69425" /* raw tar 589,633,024 B; fetched as .zst/.gz */
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -26,6 +29,9 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(_WIN32) && (defined(__x86_64__) || defined(_M_X64))
+/* No pack of this engine (fb6a6d6b368's) for windows-x86_64: unpinned, not pinned stale (John 2026-12-02: no builds for a host
+ * with no tester; a workflow_dispatch with hosts=windows-x86_64 builds one). bec3ed349a's pack was r8-artifacts/engine-native
+ * bf834305df. */
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
 #define ENGINE_PREBUILT_HOST "windows-x86_64"
@@ -35,6 +41,9 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__aarch64__) || defined(_M_ARM64))
+/* No pack of this engine (fb6a6d6b368's) for linux-aarch64: unpinned, not pinned stale (John 2026-12-02: no builds for a host
+ * with no tester; a workflow_dispatch with hosts=linux-aarch64 builds one). bec3ed349a's pack was r8-artifacts/engine-native
+ * af66f52260. */
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
 #define ENGINE_PREBUILT_HOST "linux-aarch64"
@@ -44,18 +53,17 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* Built by engine-prebuilt from source 1d015e06cf (the engine sources of main d5f8e41de5), published at 0525b5b6b5.
- * The shared COMMIT (4cab56a) held a different linux tarball (zst ce9fb7d1) than the digests named: a fresh linux
- * clone failed its fetch. The tarball those digests did name (15019bdac6, source db2ecbc251) is stale for this tree:
- * 1d015e06cf changed vs-bridge.h after it was packed. */
-#define ENGINE_PREBUILT_PIN_COMMIT "0525b5b6b5f88c96400bb0327f12fa3412ba7b33"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/0525b5b6b5f88c96400bb0327f12fa3412ba7b33"
+/* linux-x86_64: the full pack of 1fba71fdf8c (r8-artifacts/engine-native 51dc00288c, lane box, clean out/, 4650 s). The .zst is two parts, the .gz three. */
+#define ENGINE_PREBUILT_PIN_COMMIT "51dc00288c47fa57c4a44050c3674453422f491b"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/51dc00288c47fa57c4a44050c3674453422f491b"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "eb96e0d394d8d277dbf4eaeba75365345995b5bf5c5054a0abac5e00ce5509a3"
+#define ENGINE_PREBUILT_ZST_SHA256 "6092d4c3d29ef362dcc6f38f06e2c58ee458e3512185a0c95c3fa0e334e1a6fa"
+#define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "3552d6d966bd0fd971965ddbd58323917cfb59d56306b4ee2b16f477845de6b5"
-#define ENGINE_PREBUILT_SHA256 "8e173cd9c13de6248268b958cf5d2c7b18cf991900c929d92e3c296418f30246" /* raw tar 175,861,760 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_GZ_SHA256 "131b4bf325fb2ca9b0e63dc76d5e55ae76838649a185af508dcc4dc151e3d9bc"
+#define ENGINE_PREBUILT_GZ_PARTS "3"
+#define ENGINE_PREBUILT_SHA256 "d1e10914350064abe321df2251e713d3a087ecf5eb72af840441aa10124ad914" /* raw tar 678,717,440 B; fetched as .zst/.gz */
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""

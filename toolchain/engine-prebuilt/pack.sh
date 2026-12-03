@@ -3,6 +3,9 @@
 # Usage: pack.sh <host> <aot-dir> <dest-dir>
 set -euo pipefail
 host=${1:?}; aot=${2:?}; dest=${3:?}
+# Windows (Git Bash / MSYS2): GNU tar reads D:\…\engine-<host>.tar as host D ("tar: Cannot connect to D: resolve
+# failed"); the POSIX spelling of the same directory has no colon.
+if command -v cygpath >/dev/null 2>&1; then dest=$(cygpath -u "$dest"); aot=$(cygpath -u "$aot"); fi
 mkdir -p "$dest"
 stage=$(mktemp -d "${TMPDIR:-/tmp}/engine-pack.XXXXXX")
 cleanup() { rm -rf "$stage"; }
@@ -20,7 +23,12 @@ done
 if [ ! -x "$stage/out/vs" ] && [ ! -x "$stage/out/vs.exe" ]; then
   echo "pack.sh: no out/vs in $aot/out" >&2; exit 1
 fi
-if [ ! -d "$aot/prebuilt" ] || ! find "$aot/prebuilt" -name 'module.so' -o -name 'module.dll' | grep -q .; then
+# Counted, not `find | grep -q`: under pipefail grep's early exit breaks find's pipe and the pipeline FAILS when there
+# are many matches — engine-prebuilt run 46760326361, job linux-x86_64: 96 minutes of pack, then "find: write error"
+# and "pack.sh: no prebuilt module.so" with every object present.
+nso=0
+if [ -d "$aot/prebuilt" ]; then nso=$(find "$aot/prebuilt" \( -name 'module.so' -o -name 'module.dll' \) | wc -l | tr -d ' '); fi
+if [ "$nso" -eq 0 ]; then
   echo "pack.sh: no prebuilt module.so under $aot/prebuilt" >&2; exit 1
 fi
 # copy prebuilt/<key>/<host>/module.so (and any host.recipe copies if present)
@@ -45,12 +53,42 @@ tar -C "$stage" -cf "$dest/engine-$host.tar" out prebuilt RECEIPT.txt
 raw=$( { sha256sum "$dest/engine-$host.tar" 2>/dev/null || shasum -a 256 "$dest/engine-$host.tar"; } | cut -d' ' -f1)
 rawn=$(wc -c < "$dest/engine-$host.tar" | tr -d ' ')
 echo "raw engine-$host.tar $rawn B sha256 $raw"
+sha() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -d' ' -f1; }
+# --long=27: a 128 MiB window, which every zstd decodes with no flag. The modules share most of their code, and a
+# plain -19 window (8 MiB) does not reach from one to the next. MEASURED 2026-12-01 on the darwin-aarch64 pack of
+# engine-prebuilt run 46760326361 (437,244,928 B raw): -19 75,430,486 B; -19 --long=27 55,738,369 B; gzip -9 115,803,560 B.
 if command -v zstd >/dev/null; then
-  zstd -f -19 -q -o "$dest/engine-$host.tar.zst" "$dest/engine-$host.tar"
-  echo "zst $( { sha256sum "$dest/engine-$host.tar.zst" 2>/dev/null || shasum -a 256 "$dest/engine-$host.tar.zst"; } | awk '{print $1, $NF}')"
+  zstd -f -19 --long=27 -q -o "$dest/engine-$host.tar.zst" "$dest/engine-$host.tar"
+  zsha=$(sha "$dest/engine-$host.tar.zst")
+  echo "zst $zsha $(wc -c < "$dest/engine-$host.tar.zst" | tr -d ' ') B"
 fi
 gzip -9 -n -c "$dest/engine-$host.tar" > "$dest/engine-$host.tar.gz"
-echo "gz  $( { sha256sum "$dest/engine-$host.tar.gz" 2>/dev/null || shasum -a 256 "$dest/engine-$host.tar.gz"; } | awk '{print $1, $NF}')"
+gsha=$(sha "$dest/engine-$host.tar.gz")
+echo "gz  $gsha $(wc -c < "$dest/engine-$host.tar.gz" | tr -d ' ') B"
+# A FILE OVER GITHUB'S LIMIT IS PUBLISHED IN PARTS. GitHub refuses a file over 100 MiB in a push, and the contents API
+# serves at most 100 MB raw (that pack's .gz, 115.8 MB, could not be published at all). A compressed tarball over
+# PART_MAX is cut into engine-<host>-p<i>of<n>.tar.<ext> (names the workflow's publish step already copies) and the
+# whole file is removed; its digest stays the pin, checked by fetch.sh over the parts joined in order.
+PART_MAX=${ENGINE_PREBUILT_PART_MAX:-95000000}
+parts_of() { # parts_of <ext>: prints the number of parts (1: the file as it is)
+  local ext=$1 f="$dest/engine-$host.tar.$1" n i t
+  [ -f "$f" ] || { echo 0; return 0; }
+  if [ "$(wc -c < "$f" | tr -d ' ')" -le "$PART_MAX" ]; then echo 1; return 0; fi
+  t=$(mktemp -d "${TMPDIR:-/tmp}/engine-parts.XXXXXX")
+  split -b "$PART_MAX" "$f" "$t/p."
+  n=$(ls "$t" | wc -l | tr -d ' ')
+  i=0
+  for x in $(ls "$t" | sort); do
+    i=$((i + 1))
+    mv "$t/$x" "$dest/engine-$host-p${i}of${n}.tar.$ext"
+  done
+  rmdir "$t"
+  rm -f "$f"
+  echo "$n"
+}
+zparts=$(parts_of zst)
+gparts=$(parts_of gz)
+echo "parts: zst $zparts, gz $gparts (limit $PART_MAX B a file)"
 # drop the raw tar if it is over GitHub's 100 MiB raw limit; fetchers use .zst/.gz
 if [ "$rawn" -gt 104857600 ]; then
   echo "raw $rawn B is over GitHub's 100 MiB limit; not keeping engine-$host.tar in the publish dir"
@@ -61,7 +99,8 @@ fi
   echo "HOST=$host"
   echo "SHA256=$raw"
   echo "BYTES=$rawn"
-  [ -f "$dest/engine-$host.tar.zst" ] && echo "ZST_SHA256=$( { sha256sum "$dest/engine-$host.tar.zst" 2>/dev/null || shasum -a 256 "$dest/engine-$host.tar.zst"; } | cut -d' ' -f1)"
-  echo "GZ_SHA256=$( { sha256sum "$dest/engine-$host.tar.gz" 2>/dev/null || shasum -a 256 "$dest/engine-$host.tar.gz"; } | cut -d' ' -f1)"
+  [ "$zparts" -gt 0 ] && echo "ZST_SHA256=$zsha" && echo "ZST_PARTS=$zparts"
+  echo "GZ_SHA256=$gsha"
+  echo "GZ_PARTS=$gparts"
 } > "$dest/PIN-$host.txt"
 cat "$dest/PIN-$host.txt"

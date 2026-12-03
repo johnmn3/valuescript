@@ -146,7 +146,11 @@
                 cur (recur (+ p 4096) nil (conj out cur))
                 :else (recur (+ p 4096) nil out)))))))
 
-(defn- bake [m p d]
+(defn- bake
+  "the baked module and its counts. image? (bake-image, the native -e snapshot): no segments for the dump
+   and no memory.init — the loader maps the dump itself over memory 0 copy-on-write (vs-load --image)."
+  ([m p d] (bake m p d false))
+  ([m p d image?]
   (let [s (:bytes m) gs (mutable-globals m) gb (gblock gs)
         n (- (count d) gb)
         _ (when (or (< n 0) (not= 0 (rem n 65536))) (fail (str "the dump's length " (count d) " is not pages + " gb)))
@@ -157,9 +161,16 @@
         _ (when-not (wasm/section m 12) (fail "no data count section"))
         runs (conj (nonzero-runs d n) [n gb])
         segs (map-indexed (fn [j [off len]] [(+ nseg0 j) off len]) runs)
-        init (b/join-bytes (map (fn [[k off len]]
-                                  (by 0x41 (s* off) 0x41 (s* 0) 0x41 (s* len) 0xfc (u 8) (u k) 0 0xfc (u 9) (u k)))
-                                segs))
+        ;; ACTIVE segments when the module spawns no threads: wasmtime then maps the image copy-on-write (touched pages
+        ;; only) instead of memory.init copying every run (14 MB anonymous + the file pages read) at _start. A module
+        ;; with wasi:thread-spawn keeps PASSIVE ones: a thread's instance would re-apply an active segment to the
+        ;; shared memory.
+        active? (nil? (func-import m "wasi" "thread-spawn"))
+        init (if (or image? active?)
+               ""
+               (b/join-bytes (map (fn [[k off len]]
+                                    (by 0x41 (s* off) 0x41 (s* 0) 0x41 (s* len) 0xfc (u 8) (u k) 0 0xfc (u 9) (u k)))
+                                  segs)))
         restore (b/join-bytes (map-indexed (fn [k [g t]]
                                              (by 0x41 (s* 0) (if (= t 0x7e) (by 0x29 3) (by 0x28 2)) (u (+ n (* 8 k))) 0x24 (u g)))
                                            gs))
@@ -173,24 +184,39 @@
         _ (when (and mx (> need mx)) (fail "the dump does not fit the memory's maximum"))
         mem (section-bytes 5 (b/join-bytes [(u 1) (b/byte-str fl) (u (max mn need)) (if mx (u mx) "")]))
         data (section-bytes 11 (b/join-bytes (concat [(u (+ nseg0 (count runs))) (subs s (wasm/leb-end s dst) de)]
-                                                     (map (fn [[off len]] (b/join-bytes [(u 1) (u len) (subs d off (+ off len))])) runs))))
+                                                     (map (fn [[off len]] (b/join-bytes (if active?
+                                                                                    [(u 0) (by 0x41 (s* off) 0x0b) (u len) (subs d off (+ off len))]
+                                                                                    [(u 1) (u len) (subs d off (+ off len))])))
+                                                          runs))))
         dcount (section-bytes 12 (u (+ nseg0 (count runs))))]
-    [(rebuild m {5 mem 10 (code-section m st entry) 11 data 12 dcount}) (count runs) n]))
+    (if image?
+      [(rebuild m {5 mem 10 (code-section m st entry)}) (count runs) n]
+      [(rebuild m {5 mem 10 (code-section m st entry) 11 data 12 dcount}) (count runs) n]))))
+
+;; the snap point: the qualified name of the top-level fn called at it, eval-any's unless given (the REPL's host and engine
+;; name their own: repl/repl.vs, repl/host.vs)
+(defn- snap-point [args i] (or (get args i) "eval-any/eval-any-snap-point"))
 
 (let [args (vec *command-line-args*) mode (get args 0)]
   (b/init-bytes!)
   (cond
-    (and (= mode "instrument") (= 4 (count args)))
+    (and (= mode "instrument") (or (= 4 (count args)) (= 5 (count args))))
     (let [m (wasm/parse (slurp (get args 1)))
-          p (or (name-index (slurp (get args 2)) "eval-any/eval-any-snap-point") (fail "no snap point in the names"))
+          p (or (name-index (slurp (get args 2)) (snap-point args 4)) (fail "no snap point in the names"))
           gs (mutable-globals m)]
       (spit (get args 3) (rebuild m {10 (code-section m p (dump-body m p gs))}))
       (println (str "eval-snap instrument: snap point " p " · " (count gs) " mutable globals")))
-    (and (= mode "bake") (= 5 (count args)))
+    (and (= mode "bake") (or (= 5 (count args)) (= 6 (count args))))
     (let [m (wasm/parse (slurp (get args 1)))
-          p (or (name-index (slurp (get args 2)) "eval-any/eval-any-snap-point") (fail "no snap point in the names"))
+          p (or (name-index (slurp (get args 2)) (snap-point args 5)) (fail "no snap point in the names"))
           [out nruns n] (bake m p (slurp (get args 3)))]
       (spit (get args 4) out)
       (println (str "eval-snap bake: " (quot n 65536) " pages · " nruns " segments · " (count out) " B")))
-    :else (do (println "usage: eval-snap instrument <in.wasm> <in.names> <out.wasm> | bake <in.wasm> <in.names> <dump> <out.wasm>")
+    (and (= mode "bake-image") (or (= 5 (count args)) (= 6 (count args))))
+    (let [m (wasm/parse (slurp (get args 1)))
+          p (or (name-index (slurp (get args 2)) (snap-point args 5)) (fail "no snap point in the names"))
+          [out nruns n] (bake m p (slurp (get args 3)) true)]
+      (spit (get args 4) out)
+      (println (str "eval-snap bake-image: " (quot n 65536) " pages · " nruns " nonzero runs left to the image · " (count out) " B")))
+    :else (do (println "usage: eval-snap instrument <in.wasm> <in.names> <out.wasm> [point] | bake <in.wasm> <in.names> <dump> <out.wasm> [point] | bake-image <in.wasm> <in.names> <dump> <out.wasm> [point]")
               (System/exit 2))))

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-memo-call
 source src/vs/core.vs
 span sha256:58e847a0ad097dae8f9945f97e0d47c0569cdca32116bf9444f73b6e89c15100 303
-module fn fn.wasm sha256:cfe36f997fdc4caafaba3041fe4e85063f7edd0a6edea5376f206e79ef49188d 2050 kind=1
+module fn fn.wasm sha256:74d3a9cb8dabcab85d7a383e2bdd6fbc3b3b003105bc3d32ac9c0d72b82e24ae 2058 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-accvec"
 leaf fn 2 "js/kr.runtime_deref"
@@ -29,4 +29,4 @@ leaf fn 22 "vs.core/prog-h-state-swap-loop!"
 inline vs.core/prog--apply--2
 inline vs.core/prog--swap!--4
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

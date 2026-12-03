@@ -10,6 +10,7 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-6
 vs.analyzer/f1-acc-into
 vs.analyzer/f1-fn-name
+vs.analyzer/f1-nored-f
 vs.analyzer/f1-step-pure?
 vs.analyzer/f1-why-off!
 vs.analyzer/f1-why-xs-off!

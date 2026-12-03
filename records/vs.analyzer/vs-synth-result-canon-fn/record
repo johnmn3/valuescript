@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-synth-result-canon-fn
 source src/vs/analyzer.vs
 span sha256:f116f2e0ad60bf33593aa4c3ff038a6b3d49f6ec4ad38c040e122791754779ac 5901
-module fn fn.wasm sha256:f284359637e64d735fd59a5e77e9db4a8eaa8b56652b3620b0c43389d24cf44c 3969 kind=1
+module fn fn.wasm sha256:dffb0950aa3c9e80c9a41a23d709e34e08f25f5c61b69c5b91c06bae01019153 4068 kind=1
 module clo-bbb6c1a312d75ef7 clo-bbb6c1a312d75ef7.wasm sha256:642d9dbf96e8ee6255fee27e8893ec923e75d540b02c960315f86581e71c518f 407 kind=1 cid=clo-bbb6c1a312d75ef7 capc=2 argc=1
 module clo-34a2e6f83f927c50 clo-34a2e6f83f927c50.wasm sha256:8dca43ced3991aa65fa3a8345adad2b9b38775a7e63f9a9a2303ce7299a991d5 695 kind=1 cid=clo-34a2e6f83f927c50 capc=3 argc=1
 module clo-65c685ec8705ff27 clo-65c685ec8705ff27.wasm sha256:e45ed7971922cf5673e760c3bd3ac7ec02dcd312adf83300abef1d47f292b49a 945 kind=1 cid=clo-65c685ec8705ff27 capc=3 argc=1
@@ -36,28 +36,31 @@ leaf fn 26 "+"
 leaf fn 27 "vs.analyzer/accumulator-3"
 leaf fn 28 "vs.analyzer/accumulator-4"
 leaf fn 29 "if"
-leaf fn 30 "_w"
-leaf fn 31 "wasm-memory-write-s32"
-leaf fn 32 "vs.analyzer/wit-result-spec"
-leaf fn 33 "_outPtr"
-leaf fn 34 "_"
-leaf fn 35 "wasm-call"
-leaf fn 36 "vs.analyzer/wit-name"
-leaf fn 37 "vs.analyzer/__vs-jsConcat"
-leaf fn 38 "_disc"
-leaf fn 39 "wasm-memory-read-s32"
-leaf fn 40 "vs.analyzer/vs-prim-read-fn"
-leaf fn 41 ":tag"
-leaf fn 42 ":err"
-leaf fn 43 ":"
-leaf fn 44 ":payload"
-leaf fn 45 "vs.analyzer/vs-kw-map"
-leaf fn 46 "throw"
-leaf fn 47 "ex-info"
-leaf fn 48 "wit error"
-leaf fn 49 "="
-leaf fn 50 "let"
-leaf fn 51 "defn"
+leaf fn 30 "and"
+leaf fn 31 "vector?"
+leaf fn 32 "="
+leaf fn 33 ":err"
+leaf fn 34 "vs.analyzer/vs-kw"
+leaf fn 35 "_w"
+leaf fn 36 "wasm-memory-write-s32"
+leaf fn 37 "vs.analyzer/wit-result-spec"
+leaf fn 38 "_outPtr"
+leaf fn 39 "_"
+leaf fn 40 "wasm-call"
+leaf fn 41 "vs.analyzer/wit-name"
+leaf fn 42 "vs.analyzer/__vs-jsConcat"
+leaf fn 43 "_disc"
+leaf fn 44 "wasm-memory-read-s32"
+leaf fn 45 "vs.analyzer/vs-prim-read-fn"
+leaf fn 46 ":tag"
+leaf fn 47 ":"
+leaf fn 48 ":payload"
+leaf fn 49 "vs.analyzer/vs-kw-map"
+leaf fn 50 "throw"
+leaf fn 51 "ex-info"
+leaf fn 52 "wit error"
+leaf fn 53 "let"
+leaf fn 54 "defn"
 leaf clo-bbb6c1a312d75ef7 0 "nth"
 leaf clo-bbb6c1a312d75ef7 1 "vs.analyzer/accumulator-3"
 leaf clo-34a2e6f83f927c50 0 "and"
@@ -81,4 +84,4 @@ leaf clo-65c685ec8705ff27 10 "nth"
 leaf clo-65c685ec8705ff27 11 "vs.analyzer/accumulator-4"
 inline vs.analyzer/vs-kw
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

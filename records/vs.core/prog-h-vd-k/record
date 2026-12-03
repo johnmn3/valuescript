@@ -1,0 +1,17 @@
+vs-record 1
+name vs.core/prog-h-vd-k
+source src/vs/core.vs
+span sha256:fb2673c1415218f56dac023c284019e08147dca7142add182c9f06373d1f6ee3 124
+module fn fn.wasm sha256:5be1f5e6cfe57fa8bc521077be5164b0fa61015cc1d36a4c828c55203107e7d2 1343 kind=1
+leaf fn 0 "vs.core/prog-h-vsum-floor"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-num"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/prog-h-div0"
+leaf fn 5 "vs.core/rt-trunc-div"
+leaf fn 6 "vs.core/prog-h-quot-finite"
+leaf fn 7 "vs.core/rt-nan?"
+inline vs.core/prog--max--2
+inline vs.core/prog--quot--2
+layout value
+minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b

@@ -996,6 +996,33 @@ static vs_inst *instantiate_with(const module *m, vs_thread *thr, binder_fn bind
 
 static vs_inst *instantiate(const module *m, vs_thread *thr) { return instantiate_with(m, thr, default_binder, 0, 0); }
 
+/* --image <file>: THE NATIVE -e SNAPSHOT (r8-native-snap). The file is memory 0 as the snapshot left it
+ * (eval-snap bake-image: the dump, [0, n) then the mutable globals block), mapped MAP_PRIVATE over the committed
+ * memory after the module's init: copy-on-write, so a run pays only for the pages it touches. Holes in a sparse
+ * file read as zero pages. macOS: the same mmap. Windows: snap_run keeps wasmtime for now. */
+#ifndef _WIN32
+static const char *IMAGE, *IMAGE_HOT;
+static int image_map(vs_inst *I) {
+  int fd = open(IMAGE, O_RDONLY | O_CLOEXEC);
+  struct stat st;
+  if (fd < 0 || fstat(fd, &st) != 0) { if (fd >= 0) close(fd); return 0; }
+  uint64_t pg = (uint64_t) sysconf(_SC_PAGESIZE), len = ((uint64_t) st.st_size + pg - 1) / pg * pg;
+  if (!I->memory || len > I->memory->size) { close(fd); errno = EFBIG; return 0; }
+  void *r = len ? mmap(I->mem, (size_t) len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, 0) : I->mem;
+  close(fd);
+  if (r != (void *) I->mem) return 0;
+  /* --image-hot: write-fault each listed page first so the kernel does not fault-around 15 neighbours (Linux). */
+  FILE *h = IMAGE_HOT ? fopen(IMAGE_HOT, "r") : 0;
+  char ln[64];
+  while (h && fgets(ln, sizeof ln, h)) {
+    uint64_t o = strtoull(ln, 0, 16);
+    if (o < len) __atomic_fetch_or(I->mem + o, 0, __ATOMIC_RELAXED);
+  }
+  if (h) fclose(h);
+  return 1;
+}
+#endif
+
 typedef struct { const module *m; vs_inst *I; } run_args;
 static run_args RUN;
 static vs_thread MAIN_THR;
@@ -1017,6 +1044,13 @@ static void *run_guest(void *unused) {
   vs_inst *I = RUN.I;
   if (setjmp(MAIN_TH.exit_frame) == 0) {
     if (d->init) d->init(I);
+#ifndef _WIN32
+    if (IMAGE && !image_map(I)) {
+      fprintf(stderr, "vs-load: --image %s: %s\n", IMAGE, strerror(errno));
+      MAIN_TH.exit_code = 70;
+      return 0;
+    }
+#endif
     T_INIT = now_ms();
     if (d->start >= 0) {
       const vs_ref *r = func_ref(RUN.m, I, (uint32_t) d->start);
@@ -1061,8 +1095,14 @@ static void on_host_signal(int s) {
 
 /* VSRT_NO_MAIN: another host (the native embedder, the interpreter tier) includes this file for its runtime —
  * memories, tables, exceptions, wait/notify, WASI, instantiation — and brings its own main */
-#ifndef VSRT_NO_MAIN
+#if !defined(VSRT_NO_MAIN) || defined(VSRT_INPROC)
+/* VSRT_INPROC: the `vs` launcher (vs.c) includes this file and runs the loader IN ITS OWN PROCESS as vsload_main — the
+ * -e snapshot without a second exec (John 2026-12-02: sub-1 ms -e from the raw C launcher, no resident server) */
+#ifdef VSRT_INPROC
+static int vsload_main(int argc, char **argv) {
+#else
 int main(int argc, char **argv) {
+#endif
 #ifdef _WIN32
   vs_default_tmpdir();   /* TMPDIR set for this process, its children and its guests (win32/vs_platform.h) */
 #endif
@@ -1104,7 +1144,20 @@ int main(int argc, char **argv) {
     if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(vs_guest_env(*e)); a++; continue; }
 #else
     if (a + 1 < argc && !strcmp(argv[a], "--env")) { genv_set(argv[a + 1]); a += 2; continue; }
-    if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(*e); a++; continue; }
+    /* an environment's names are distinct: the first --inherit-env appends them as they stand, no pairwise check
+     * (MEASURED before, callgrind, `vs -e` in process: genv_set's dedupe over 180 variables, 1.3M instructions) */
+    if (a < argc && !strcmp(argv[a], "--inherit-env")) {
+      if (GENVC == 0) {
+        size_t k = 0;
+        while (environ[k]) k++;
+        GENV = malloc((k + 32) * sizeof *GENV);
+        if (!GENV) { fprintf(stderr, "vs-load: out of memory\n"); return 70; }
+        GENVCAP = (int) (k + 32);
+        for (size_t i = 0; i < k; i++) GENV[GENVC++] = environ[i];
+      } else for (char **e = environ; *e; e++) genv_set(*e);
+      a++;
+      continue;
+    }
 #endif
     if (a < argc && !strcmp(argv[a], "--host")) {
       BRIDGE = 1;
@@ -1118,6 +1171,10 @@ int main(int argc, char **argv) {
     if (a < argc && !strcmp(argv[a], "--term")) { TERM_ON = 1; a++; continue; }
     if (a < argc && !strcmp(argv[a], "--plain")) { TERM_PLAIN = 1; a++; continue; }
     if (a + 1 < argc && !strcmp(argv[a], "--names")) { NAMES = argv[a + 1]; a += 2; continue; }
+#ifndef _WIN32
+    if (a + 1 < argc && !strcmp(argv[a], "--image")) { IMAGE = argv[a + 1]; a += 2; continue; }
+    if (a + 1 < argc && !strcmp(argv[a], "--image-hot")) { IMAGE_HOT = argv[a + 1]; a += 2; continue; }
+#endif
     if (!(a + 1 < argc && !strcmp(argv[a], "--dir"))) break;
     /* --dir <host>[::<guest>]: a preopened directory, as wasmtime's flag of the same name */
     char *spec = argv[a + 1], *sep = strstr(spec, "::");
@@ -1131,7 +1188,7 @@ int main(int argc, char **argv) {
   }
   if (argc - a < 2) {
     fprintf(stderr, "usage: vs-load [--or-exec <argv...> --] [--dir <host>[::<guest>] | --env K=V | --inherit-env | --host"
-                    " | --term | --plain | --names <file>]... <module.so> <argv0> [args...]\n");
+                    " | --term | --plain | --names <file> | --image <file> | --image-hot <file>]... <module.so> <argv0> [args...]\n");
     return 64;
   }
   argv += a - 1;
@@ -1194,4 +1251,4 @@ int main(int argc, char **argv) {
             T_END - (T_INIT ? T_INIT : T_DL));
   return MAIN_TH.exit_code;
 }
-#endif /* VSRT_NO_MAIN */
+#endif /* !VSRT_NO_MAIN || VSRT_INPROC */

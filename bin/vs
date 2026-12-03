@@ -79,7 +79,6 @@ fi
 # never a clang.wasm self-build (MEASURED on John's Mac, 2026-12-01: a stale vs-aot.c rebuilt the front in 2359 s).
 # A host with no pin, or a pin that is itself stale for this tree, fails immediately with a message. The clang.wasm
 # boot is only for an explicit VS_PREBUILT=0 (a developer self-build). VS_ENGINE=wasmtime still takes the leg below.
-vs_tree() { case "$d" in /*) echo "$d/.." ;; *) echo "$PWD/$d/.." ;; esac; }
 vs_host() {
   case "$(uname -s)-$(uname -m)" in
     Linux-x86_64|Linux-amd64) echo linux-x86_64 ;;
@@ -93,11 +92,22 @@ vs_host() {
 vs_fetch() { # vs_fetch [refresh] — 0 when out/vs is present after the call
   [ "${VS_ENGINE:-}" = wasmtime ] && return 0
   [ "${VS_PREBUILT:-1}" = 0 ] && return 1
+  # No fork on this path: every launch runs it, and `r="$(cd "$(vs_tree)" && pwd)"` was two subshells — MEASURED
+  # 2026-12-01 (linux-x86_64, 200 runs): `bin/vs -e` 17.7 ms, the engine alone 12.3 ms, a bash script that only execs
+  # it 15.6 ms. The tree's path is used as it is written (it may hold `..`): the tests below and fetch.sh take it so.
   local r
-  r="$(cd "$(vs_tree)" && pwd)"
+  case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; esac
   [ -f "$r/toolchain/engine-prebuilt/fetch.sh" ] || return 1
   if [ "${1:-}" = refresh ]; then
     rm -f "$n" "${n}.exe" "${n%/vs}/vs.exe"
+  fi
+  # THE PIN MOVED UNDER A STANDING ENGINE: a pull that brings a new pack and changes no engine source leaves out/vs
+  # current, so nothing fetched the new pack and its modules were compiled here instead. fetch.sh stamps what it
+  # unpacked (out/pin.unpacked); pin.h newer than the stamp — no fork to see it — has fetch.sh compare, and fetch the
+  # host's new pack when its digest differs. An engine with no stamp (a developer's own build) is never touched.
+  if [ -x "$n" ] && [ -f "${n%/vs}/pin.unpacked" ] && [ "$r/toolchain/engine-prebuilt/pin.h" -nt "${n%/vs}/pin.unpacked" ]; then
+    bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check
+    return $?
   fi
   [ -x "$n" ] || [ -x "${n}.exe" ] && return 0
   bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r"
@@ -183,7 +193,7 @@ case "${1:-}" in -e|--eval) case "$d" in /*) r="$d/.." ;; *) r="$PWD/$d/.." ;; e
         R() { VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ "$@"; }; while kill -0 "$pp" 2>/dev/null; do sleep 1; done; date
         mkdir "$t" && { L eval-snap > "$t/snap.log" 2>&1 & L eval-any; a=$?; wait $! && [ $a = 0 ]; } \
         && R "$t/eval-snap.wasm" instrument "$t/eval-any.wasm" "$t/eval-any.names" "$t/i.wasm" && R "$t/i.wasm" > "$t/dump" \
-        && R "$t/eval-snap.wasm" bake "$t/eval-any.wasm" "$t/eval-any.names" "$t/dump" "$t/s.wasm" && "$w" compile "${f[@]}" "$t/s.wasm" -o "$t/s.cwasm" \
+        && R "$t/eval-snap.wasm" bake "$t/eval-any.wasm" "$t/eval-any.names" "$t/dump" "$t/s.wasm" && "$w" compile "${f[@]}" -O memory-guaranteed-dense-image-size=268435456 "$t/s.wasm" -o "$t/s.cwasm" \
         && [ "$(VS_E_FORM='(+ 1 2)' VSROOT="$r" "$w" run "${f[@]}" -S inherit-env=y --dir /::/ --allow-precompiled "$t/s.cwasm")" = 3 ] && mv "$t/s.cwasm" "$p/snap.cwasm" \
         && for o in "$c/snap/$y"/*; do [ "$o" = "$p" ] || rm -rf "$o"; done; cat "$t/snap.log" 2>/dev/null; rm -rf "$t"; date
         VSE_MINT=1 bash "$r/bin/vs" -e '(+ 0 0)'; echo "printer window: rc $?"; date

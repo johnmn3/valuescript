@@ -48,6 +48,11 @@
         o
         (let [x (first a)]
           (cond
+            ;; --engine-image <vs-load> <img> <so>: the engine from its snapshot (vs.c, THE REPL SNAPSHOT) — vs-load maps the
+            ;; image of an engine already past its load, so a start pays no namespace init
+            (= x "--engine-image")
+            (do (when (< (count a) 4) (die "--engine-image needs <vs-load> <image> <module.so>"))
+                (recur (subvec a 4) (assoc o :image [(nth a 1) (nth a 2) (nth a 3)])))
             (contains? #{"--wasmtime" "--env" "--engine"} x)
             (do (when (< (count a) 2) (die (str x " needs a value")))
                 (let [v (nth a 1)]
@@ -76,7 +81,10 @@
     (if i (assoc kvs i [k v]) (conj kvs [k v]))))
 
 (defn command [o kvs]
-  (into [(:aot o) "--dir" "/::/"] (concat (mapcat (fn [[k v]] ["--env" (str k "=" v)]) kvs) [(:engine o)])))
+  (let [envs (mapcat (fn [[k v]] ["--env" (str k "=" v)]) kvs)]
+    (if-let [[load img so] (:image o)]
+      (into [load "--dir" "/::/"] (concat envs ["--image" img so "repl"]))
+      (into [(:aot o) "--dir" "/::/"] (concat envs [(:engine o)])))))
 
 ;; ── the engine's marks on its stdout (engine.py's Marks) ─────────────────────────────────────────────────────
 (def OPEN (str ESC "_vsrepl:"))
@@ -342,5 +350,14 @@
     (when (str/ends-with? (:engine o) ".vs")
       (die (str (:engine o) " is a .vs source; the native host runs a linked engine: `vs compile` it first")))
     (System/exit (if (host/serves? :tty) (run-tty o) (run-plain o)))))
+
+;; THE REPL SNAPSHOT's point (toolchain/eval-snap.vs, its point named): every namespace loaded; main runs in every start
+(defn host-snap-point [] (System/getenv "VS_EVAL_ANY_SNAP_POINT"))
+(host-snap-point)
+;; what the load read of the bridge, dropped: the image is dumped with no bridge (vs.c repl_snap_kick), and vs.host keeps
+;; the announced families (VS_HOST_OPS) in an atom once read. MEASURED before (box, a pty, 2026-12-02): the image kept
+;; the dump's "proc,net,fetch,timer,sql" — no tty — so the host ran its plain loop on a terminal: the prompt, then no
+;; key read and no C-c, until killed (the snapshot started from a pipe worked)
+(reset! host/-served nil)
 
 (main *command-line-args*)

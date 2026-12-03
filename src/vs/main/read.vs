@@ -328,7 +328,7 @@
 (defn- lib-byte?
   "[a-zA-Z0-9.*+!?_$-]"
   [c]
-  (or (alpha? c) (and (>= c 48) (<= c 57)) (contains? #{46 42 43 33 63 95 36 45} c)))
+  (or (alpha? c) (and (>= c 48) (<= c 57)) (= c 46) (= c 42) (= c 43) (= c 33) (= c 63) (= c 95) (= c 36) (= c 45)))
 
 (defn- starts-at? [s i lit] (= lit (.slice s i (min (.-length s) (+ i (.-length lit))))))
 
@@ -636,6 +636,17 @@
 ;; (load ~33; it composed the whole front). Provenance: John 7:06 PM ET (fresh clone's warm vs -e 2.3-2.6 s), John
 ;; 1:58 PM ET ("That should be ms"), coordinator 7:53 PM ET broadcast (the shared gate).
 
+;; last_form's byte classes as comparisons, and its head names as sets built once at load. MEASURED before (callgrind,
+;; the native -e snapshot, 2026-12-02, `vs -e '(+ 1 2 7)'`): a `#{…}` literal in a scan loop was built on every byte —
+;; last-form took 19.3M of the run's 45.9M instructions, 17.8M of them constructing those sets.
+(defn- lf-ws? [c] (or (= c 32) (= c 9) (= c 10) (= c 13) (= c 12) (= c 44)))
+(defn- lf-delim? [c] (or (lf-ws? c) (= c 40) (= c 41) (= c 91) (= c 93) (= c 123) (= c 125) (= c 34) (= c 59)))
+(defn- lf-close? [c] (or (= c 41) (= c 93) (= c 125)))
+(defn- lf-quote? [c] (or (= c 39) (= c 96) (= c 64)))
+(def ^:private lf-def-heads #{"def" "defn" "defn-" "defonce"})
+(def ^:private lf-nil-heads #{"ns" "in-ns" "require" "use" "import" "refer" "refer-clojure" "alias" "declare" "load"
+                              "load-file" "extend" "extend-type" "extend-protocol"})
+
 (defn- lf-ws-end
   "last_form's ws: past blanks (space \\t \\n \\r \\f ,) and `;` comments."
   [s i n]
@@ -643,12 +654,12 @@
     (if (>= i n)
       i
       (let [c (.charCodeAt s i)]
-        (cond (contains? #{32 9 10 13 12 44} c) (recur (inc i))
+        (cond (lf-ws? c) (recur (inc i))
               (= c 59) (recur (loop [j i] (if (and (< j n) (not= 10 (.charCodeAt s j))) (recur (inc j)) j)))
               :else i)))))
 
 (defn- lf-tok-end [s i n]
-  (loop [i i] (if (and (< i n) (not (contains? #{32 9 10 13 12 44 40 41 91 93 123 125 34 59} (.charCodeAt s i)))) (recur (inc i)) i)))
+  (loop [i i] (if (and (< i n) (not (lf-delim? (.charCodeAt s i)))) (recur (inc i)) i)))
 
 (declare lf-form)
 
@@ -671,7 +682,7 @@
           (do (swap! st assoc :bad true) n)
           (let [c (.charCodeAt s i)]
             (cond (= c close) (inc i)
-                  (contains? #{41 93 125} c) (do (swap! st assoc :bad true) n)
+                  (lf-close? c) (do (swap! st assoc :bad true) n)
                   (and (= c 35) (< (inc i) n) (= 95 (.charCodeAt s (inc i)))) (recur (lf-form s (lf-ws-end s (+ i 2) n) n st))
                   :else (recur (lf-form s i n st)))))))))
 
@@ -686,10 +697,10 @@
         (= c 40) (lf-coll s (inc i) n st 41)
         (= c 91) (lf-coll s (inc i) n st 93)
         (= c 123) (lf-coll s (inc i) n st 125)
-        (contains? #{41 93 125} c) (do (swap! st assoc :bad true) n)
+        (lf-close? c) (do (swap! st assoc :bad true) n)
         (= c 34) (lf-str s (inc i) n st)
         (= c 92) (lf-tok-end s (+ i 2) n)
-        (contains? #{39 96 64} c) (lf-form s (lf-ws-end s (inc i) n) n st)
+        (lf-quote? c) (lf-form s (lf-ws-end s (inc i) n) n st)
         (= c 126) (lf-form s (lf-ws-end s (if (= d 64) (+ i 2) (inc i)) n) n st)
         (= c 94) (lf-form s (lf-ws-end s (lf-form s (lf-ws-end s (inc i) n) n st) n) n st)
         (= c 35) (cond (= d 123) (lf-coll s (+ i 2) n st 125)
@@ -726,7 +737,7 @@
               (cond
                 (not= 40 (.charCodeAt s ls)) {:count cnt :start ls :end le :kind :wrap :name "-" :body 0}
                 (= head "do") {:count cnt :start ls :end le :kind :do :name "-" :body head-j}
-                (contains? #{"def" "defn" "defn-" "defonce"} head)
+                (contains? lf-def-heads head)
                 (let [i (loop [i (lf-ws-end s head-j n)]
                           (if (= 94 (.charCodeAt s i)) (recur (lf-ws-end s (lf-form s (lf-ws-end s (inc i) n) n st) n)) i))
                       nm (.slice s i (lf-tok-end s i n))]
@@ -734,8 +745,7 @@
                     {:count cnt :start ls :end le :kind :nil :name "-" :body 0}
                     {:count cnt :start ls :end le :kind :value :name nm :body 0}))
                 (or (str/starts-with? head "def")
-                    (contains? #{"ns" "in-ns" "require" "use" "import" "refer" "refer-clojure" "alias" "declare" "load"
-                                 "load-file" "extend" "extend-type" "extend-protocol"} head))
+                    (contains? lf-nil-heads head))
                 {:count cnt :start ls :end le :kind :nil :name "-" :body 0}
                 :else {:count cnt :start ls :end le :kind :wrap :name "-" :body 0})))
           (and (= 35 (.charCodeAt s i)) (< (inc i) n) (= 95 (.charCodeAt s (inc i))))

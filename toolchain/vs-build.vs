@@ -722,7 +722,9 @@
                               (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
                 (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
               (System/exit (if (dev-image! tree root w dl (str tree "/src/vs/kernel/wasm")) 0 1))))
-        jobs (or jobs (trimmed (or (:out (host/proc-run ["nproc"] {:out :capture})) "4")))
+        ;; getconf, not nproc: macOS has no nproc, and a missing program is a thrown host error, not an empty :out
+        ;; (engine-prebuilt run 46799489589, darwin-aarch64: `vs build --plan` -> "proc: nproc: No such file or directory")
+        jobs (or jobs (trimmed (or (try (:out (host/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture})) (catch Exception _ nil)) "4")))
         w (str tree "/.work/vs-build") root (str tree "/.work/layout")
         _ (mkdirs! w) _ (mkdirs! root)
         _ (host/proc-run ["ln" "-sfn" "../.." (str root "/vs")])

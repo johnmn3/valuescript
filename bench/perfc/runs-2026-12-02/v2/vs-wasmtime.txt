@@ -1,0 +1,23 @@
+== prime 01:34:31 PM ET load 1.25 2.20 2.10
+ROW vec-reduce 499500 med 24.192 min 23.776
+DONE
+== wasmtime 01:35:47 PM ET load 1.42 2.04 2.05
+ROW long-add 4999950000 med 0.97072 min 0.92304
+ROW record-field 500000 med 0.93201 min 0.9182
+ROW record-field-arg 500000 med 1044.08129 min 1025.95626
+ROW record-field-bi 600000 med 1063.25199 min 994.53129
+ROW record-new 200000 med 0.92109 min 0.91683
+ROW record-new-c 4999950000 med 0.92648 min 0.92028
+ROW record-new-e 199997 med 14016.00844 min 13775.57923
+ROW record-new-a 99999 med 15999.51014 min 15378.71619
+ROW alloc-vec2 199997 med 2492.90671 min 2482.89679
+ROW alloc-vec2-a 99999 med 8101.80066 min 7836.27689
+ROW alloc-map2 199997 med 9105.32221 min 9045.19173
+ROW alloc-map2-a 99999 med 11389.96124 min 11293.2347
+ROW atom-reset-only 99999 med 2031.36998 min 1968.80319
+ROW lazy-map-reduce 5000250000 med 1.6882 min 1.67915
+ROW lazy-map-reduce-x 5020804784 med 1.44463 min 1.37838
+ROW lazy-map-reduce-v 50250000 med 833.19631 min 826.25992
+ROW vec-reduce 49950000 med 23.05266 min 22.9841
+DONE
+== end 01:37:29 PM ET load 1.07 1.73 1.93

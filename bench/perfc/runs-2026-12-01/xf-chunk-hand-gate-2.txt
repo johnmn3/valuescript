@@ -1,0 +1,62 @@
+xf-chunk hand gate 2 — perf-C, 2026-12-01 3:54-3:58 AM ET
+the build's second and third changes as a program on the shipped pair (bench/perfc/xf_chunk_hand2.vs): the chunk kernel over a range, its run split across the workers as ranges of the parent (each slice named by the Long it starts at) through core's own fold engine, and the form the analyzer will emit for a compiled mapped + site against the site as written
+box: 4 cores, load 2.0-2.3 (the vec-cursor proof's test files running beside it) · tree perfc/xf-chunk 568a84ecf2d + this commit's sources · shipped pair fa6ad04c38609363 · one process a thread count
+command: VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 bin/vs run --max-threads N bench/perfc/xf_chunk_hand2.vs
+SAME lines: source, then written / emitted answers of (reduce + 0 (map inc v)), (reduce + (filter odd? (map inc v))), (reduce + 7 (remove zero? (filter pos? (map dec v)))); rows: ns an element (median, min of 5), allocations a call
+CACHE-ARMED: two 100,000-long vectors through one site with the fold's content cache armed (vs.core/fold-cache-arm!)
+the last line of each run is the disarm's 1-arity, which is not callable on the shipped pair (RUN-TRIP vs.core/fold-cache-arm!); the program now disarms through the atom
+
+== --max-threads 1 · 03:54:18 AM ET · load 2.31 1.92 1.64
+procs 1
+SAME  4 10 10 4 4 10 10
+SAME  1000 500500 500500 250000 250000 498508 498508
+SAME  neg 500 500 0 0 124258 124258
+SAME  65536 2147516416 2147516416 1073741824 1073741824 2147385352 2147385352
+SAME  100000 5000050000 5000050000 2500000000 2500000000 4999850008 4999850008
+SAME  1048576 549756338176 549756338176 274877906944 274877906944 549754241032 549754241032
+SAME  empty 0 0 0 0 7 7
+SAME  dbl 500500.5 500500.5 :throws :throws 498508.5 498508.5
+SAME  big 5450034700 5450034700 4224999700 4224999700 5449894708 5449894708
+SAME  lst 5050 5050 2500 2500 4858 4858
+SAME  range 5050 5050 2500 2500 4858 4858
+ROW written map-inc 4 med 1956.1131125 min 1917.887775 allocs/call 9
+ROW emitted map-inc 4 med 1037.1086125 min 999.4183625 allocs/call 4
+ROW emitted filter-odd-map-inc 4 med 890.01515 min 866.0229625 allocs/call 4
+ROW written map-inc 1000 med 1264.28939 min 1236.04976 allocs/call 1644
+ROW emitted map-inc 1000 med 57.901455 min 56.823315 allocs/call 5
+ROW emitted filter-odd-map-inc 1000 med 63.762685 min 63.174465 allocs/call 5
+ROW written map-inc 65536 med 1720.0195121765137 min 1646.3155136108398 allocs/call 130720
+ROW emitted map-inc 65536 med 58.077308654785156 min 57.408599853515625 allocs/call 11
+ROW emitted filter-odd-map-inc 65536 med 72.26816177368164 min 69.25888442993164 allocs/call 10
+ROW written map-inc 1048576 med 2485.941809654236 min 2340.6749172210693 allocs/call 5045918
+ROW emitted map-inc 1048576 med 68.68006134033203 min 66.75437545776367 allocs/call 38
+ROW emitted filter-odd-map-inc 1048576 med 85.10393905639648 min 74.952223777771 allocs/call 37
+CACHE-ARMED 5000050000 10000000000 5000050000 want 5000050000 10000000000 5000050000
+RUN-TRIP form 20 vs.core/fold-cache-arm!
+== --max-threads 4 · 03:56:04 AM ET · load 2.05 1.95 1.68
+procs 4
+SAME  4 10 10 4 4 10 10
+SAME  1000 500500 500500 250000 250000 498508 498508
+SAME  neg 500 500 0 0 124258 124258
+SAME  65536 2147516416 2147516416 1073741824 1073741824 2147385352 2147385352
+SAME  100000 5000050000 5000050000 2500000000 2500000000 4999850008 4999850008
+SAME  1048576 549756338176 549756338176 274877906944 274877906944 549754241032 549754241032
+SAME  empty 0 0 0 0 7 7
+SAME  dbl 500500.5 500500.5 :throws :throws 498508.5 498508.5
+SAME  big 5450034700 5450034700 4224999700 4224999700 5449894708 5449894708
+SAME  lst 5050 5050 2500 2500 4858 4858
+SAME  range 5050 5050 2500 2500 4858 4858
+ROW written map-inc 4 med 2185.39395 min 2038.4814375 allocs/call 9
+ROW emitted map-inc 4 med 832.854725 min 807.5891 allocs/call 4
+ROW emitted filter-odd-map-inc 4 med 855.045825 min 838.12205 allocs/call 4
+ROW written map-inc 1000 med 1272.30039 min 1225.074355 allocs/call 1644
+ROW emitted map-inc 1000 med 60.961325 min 58.48852 allocs/call 5
+ROW emitted filter-odd-map-inc 1000 med 69.82976 min 68.88652 allocs/call 5
+ROW written map-inc 65536 med 2211.3378982543945 min 2118.2893104553223 allocs/call 133201
+ROW emitted map-inc 65536 med 34.1104850769043 min 33.631656646728516 allocs/call 364
+ROW emitted filter-odd-map-inc 65536 med 40.25327682495117 min 36.75545120239258 allocs/call 358
+ROW written map-inc 1048576 med 2734.3800086975098 min 2615.7495126724243 allocs/call 3084298
+ROW emitted map-inc 1048576 med 29.854283332824707 min 27.22188377380371 allocs/call 622
+ROW emitted filter-odd-map-inc 1048576 med 32.17515850067139 min 29.341981887817383 allocs/call 622
+CACHE-ARMED 5000050000 10000000000 5000050000 want 5000050000 10000000000 5000050000
+RUN-TRIP form 20 vs.core/fold-cache-arm!

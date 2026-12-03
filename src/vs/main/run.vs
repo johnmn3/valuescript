@@ -398,7 +398,7 @@
     (when-not (fs/file? out)
       (fs/mkdirs cache)
       (b/errln! ctx (str "vs src: compiling the " which " program (once per build) ..."))
-      (let [tmp (str cache "/" which "-" key "." (fs/unique) ".wasm")
+      (let [tmp (str cache "/" which "-" key ".building.wasm")
             r (b/compile-file ctx src {:out tmp :quiet true})]
         (when-not (and (= 0 (:exit r)) (fs/file? tmp))
           (b/err! ctx (:log r)) (fs/unlink tmp)
@@ -732,6 +732,12 @@
 ;; eve's network itself is bb's (`bb net:local`), started by the host. For `edit`, edit-run launches vs-term, or serve.vs
 ;; on vs-aot --host (`--browser` / `--dom`).
 
+(defn- edit-files
+  "The files edit_compile's key names for the program `src`: it, the builder, the core, the running front (VS_FRONT:
+   the bash keyed on its own script) and the sources lib_chain composes in front of it."
+  [ctx src]
+  (concat [src (b/artifact ctx) (b/core ctx)] (when-let [f (env ctx "VS_FRONT")] [f]) (c/lib-chain ctx src)))
+
 (defn edit-compile
   "edit_compile: the program `src` compiled once per key into <cache>/vs-edit as <stem>-<key>.wasm (its .names beside)
    — the key the SHA-256 of the program, the builder, the core, the running front (VS_FRONT: the bash keyed on its own
@@ -741,7 +747,7 @@
   ([ctx src stem say what] (edit-compile ctx src stem say what nil))
   ([ctx src stem say what extra-texts]
    (let [cache (str (b/cache-home ctx) "/vs-edit")
-         files (concat [src (b/artifact ctx) (b/core ctx)] (when-let [f (env ctx "VS_FRONT")] [f]) (c/lib-chain ctx src))
+         files (edit-files ctx src)
          key (.slice (b/sha256-hex
                       (str (str/join (map (fn [f] (str (or (b/file-sha ctx f) "-") "\n")) files))
                            (when (seq extra-texts)
@@ -757,7 +763,9 @@
            ;; fresh on this box): `vs inspect`'s first compile built the new builder's native object (~266 MB of C) and
            ;; the core+lib variant inside its compile, and the run's 300 s bound expired before the dashboard compiled
            (b/warm-natives! ctx)
-           (let [tmp (str cache "/" stem "-" key "." (fs/unique) ".wasm")
+           ;; .building.wasm is deterministic (not a timestamp): vs-aot's module name and the packed
+           ;; prebuilt lookup must match the client's (John 2026-12-01: repl-<key>.<ts>-2.wasm compiled 1273 files).
+           (let [tmp (str cache "/" stem "-" key ".building.wasm")
                  tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
                  r (b/compile-file ctx src {:out tmp :quiet true})]
              (if (and (= 0 (:exit r)) (fs/file? tmp))
@@ -929,9 +937,52 @@
                                        "VS_INSPECT_CF_SIM" cf "VS_INSPECT_BLOB" blob "VS_INSPECT_THREAD" thr
                                        "VS_INSPECT_BROKER_WASM" bw}}))))))
 
+;; THE REPL ENTRY (John 2026-12-01 11:21 PM ET: "Starting the repl is still super slow"): what a start of the REPL
+;; decided — the host's command line — kept in <cache home>/vs/repl-entry/<sha256 of `vs-repl-v1\n<tree>\n<cwd>`>/ as
+;; THE -e ENTRY keeps a form's module: `argv` (an argument a line), `env` (NAME=VALUE a line: every variable this front
+;; reads but PATH and TMPDIR, an unset one empty), `paths` (every file the decision read: the two programs, the
+;; builder, the core and its module index, the launcher's vs-aot and vs-load, this front, both lib_chains, and the two
+;; compiled modules) and `stats` (their stat signatures, a line each). It stands while every variable is this
+;; process's and every file stats as kept — the run cache's rule (run-stats-hit?) — and aot/vs.c reads the same entry
+;; and execs the host before this front boots (repl_fast). MEASURED before (2026-12-02 12:38 AM ET, 0e7d1e1c37,
+;; linux-x86_64, 4 cores, load 0.2, everything compiled): `printf ':exit\n' | vs` 2.50-2.69 s; the same host command
+;; line run directly 0.27-0.31 s; the front alone (`vs --help`) 0.29-0.31 s. Not kept with the run cache off
+;; (VS_RUN_CACHE=0 or VS_COMPILE_CACHE=0), nor when an argument or a value holds a line break.
+(def ^:private repl-entry-env-skip #{"PATH" "TMPDIR"})
+
+(defn- repl-entry-env-text
+  "THE REPL ENTRY's `env`, or nil when the context carries no list of the front's variables or a value holds a newline."
+  [ctx]
+  (when-let [names (seq (:env-names ctx))]
+    (let [vs (map (fn [n] [n (or (env ctx n) "")]) (remove repl-entry-env-skip names))]
+      (when-not (some (fn [[_ v]] (str/includes? v "\n")) vs)
+        (str/join (map (fn [[n v]] (str n "=" v "\n")) vs))))))
+
+(defn repl-entry-put!
+  "THE REPL ENTRY kept: the host's command line `argv` and the `files` its choice read."
+  [ctx argv files]
+  (when (run-cache-on? ctx)
+    (when-let [et (repl-entry-env-text ctx)]
+      (let [dst (str (b/cache-home ctx) "/vs/repl-entry/" (b/sha256-hex (str "vs-repl-v1\n" (:vsroot ctx) "\n" (:pwd ctx))))
+            tmp (str dst ".tmp." (fs/unique))
+            ps (vec (distinct (map (fn [f] (b/path ctx f)) (remove nil? files))))
+            ss (mapv (fn [p] (or (fs/stat-sig p) "-")) ps)]
+        (when (and (str/starts-with? dst "/")
+                   (not-any? (fn [a] (str/includes? a "\n")) (concat argv ps)))
+          (fs/rm-rf tmp)
+          (if (and (fs/mkdirs tmp)
+                   (fs/write-file (str tmp "/argv") (str (str/join "\n" argv) "\n"))
+                   (fs/write-file (str tmp "/env") et)
+                   (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
+                   (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n")))
+            (do (fs/rm-rf dst)
+                (when-not (fs/rename tmp dst) (fs/rm-rf tmp)))
+            (fs/rm-rf tmp)))))))
+
 (defn repl-run
   "launch_repl: compile repl/host.vs and repl/repl.vs (or VS_REPL_ENGINE) into <cache>/vs-edit and exec the REPL host
-   (repl-host-argv) on vs-aot --host --term; its exit code."
+   (repl-host-argv) on vs-aot --host --term; its exit code. What it decided is kept (THE REPL ENTRY) for the next
+   start."
   [ctx]
   (let [root (:vsroot ctx)
         hsrc (str root "/repl/host.vs")
@@ -940,15 +991,21 @@
     (b/check-env* ctx)
     (when-not (fs/file? hsrc)
       (die (str "repl: the REPL's host is absent: " hsrc) 3))
-    (let [engine (if (and eng-env (str/ends-with? eng-env ".wasm") (fs/file? (b/path ctx eng-env)))
+    (let [wasm? (and eng-env (str/ends-with? eng-env ".wasm") (fs/file? (b/path ctx eng-env)))
+          engine (if wasm?
                    (b/path ctx eng-env)
                    (do (when-not (fs/file? esrc)
                          (die (str "repl: the REPL's engine is absent: " esrc) 3))
                        (edit-compile ctx esrc "repl" "vs: compiling the REPL's engine"
                                      (str "repl: the engine did not compile (" esrc ")"))))
           host (edit-compile ctx hsrc "repl-host" "vs: compiling the REPL's host"
-                             (str "repl: the host did not compile (" hsrc ")"))]
-      (:exit (h/proc-run (repl-host-argv ctx host engine) {:in :inherit :out :inherit :err :inherit})))))
+                             (str "repl: the host did not compile (" hsrc ")"))
+          argv (repl-host-argv ctx host engine)]
+      (repl-entry-put! ctx argv
+                       (concat [engine host (b/aot ctx) (str (fs/dirname (b/aot ctx)) "/vs-load") (b/core-modules-file ctx)]
+                               (edit-files ctx hsrc)
+                               (when-not wasm? (edit-files ctx esrc))))
+      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
 
 (defn build-run
   "`vs build` — THE BUILD in the language (BUILD-CUTOVER §5c; the landing lane's cutover, 2026-11-27): toolchain/vs-build.vs

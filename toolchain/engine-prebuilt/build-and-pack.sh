@@ -5,6 +5,16 @@
 set -euo pipefail
 host=${1:?}; tree=${2:?}; dest=${3:?}
 tree=$(cd "$tree" && pwd)
+# Windows (Git Bash / MSYS2): the workflow's destination is D:\a\_temp/engine-prebuilt, and GNU tar reads an archive
+# name with a colon as host:path — "tar: Cannot connect to D: resolve failed" (run 46803357166, the last step, after
+# the front, the kernel, the core and the tool objects had all built). The POSIX spelling has no colon. winpath is the
+# other direction, for an argument MSYS does not rewrite itself (`--dir <path>::/` reached vs-load as /c/Users/…).
+if command -v cygpath >/dev/null 2>&1; then
+  dest=$(cygpath -u "$dest")
+  winpath() { cygpath -m "$1"; }
+else
+  winpath() { printf '%s\n' "$1"; }
+fi
 aot="$tree/spike/chicory-selfhost/aot"
 out="$aot/out"
 self_host() {
@@ -24,6 +34,36 @@ if [ "$me" != "$host" ] && [ "${CROSS:-0}" != 1 ]; then
 fi
 export TMPDIR="${TMPDIR:-/tmp}"
 mkdir -p "$TMPDIR" "$out" "$dest"
+# A MAC PACK RUNS ON macOS 11 AND LATER, whatever the runner's own version. clang takes its minimum from this
+# variable; without it the engine and every module.so carry the runner's version — MEASURED 2026-12-01 on the pinned
+# darwin-aarch64 pack (artifacts 4cab56a9dd, built on macos-15): LC_BUILD_VERSION minos 15.0.0 in out/vs, out/vs-aot,
+# out/vs-load and module.so — and dyld refuses them on an older macOS. The first-run clang.wasm boot already targets
+# <arch>-apple-macos11 (bin/vs, cc-wasm-boot.c); the pack now says the same.
+case "$(uname -s)" in Darwin) export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-11.0}" ;; esac
+# WINDOWS: the module's big C files need big COFF objects. MSYS2 gcc 15.2, the front's module.c (run 46798950604):
+# as.exe "can't write 105 bytes to section .rdata … file too big". vs-aot takes its compiler from $CC as one word, so
+# the flag rides in a two-line driver built here: gcc with -Wa,-mbig-obj in front of the arguments it was given.
+if [ "$host" = windows-x86_64 ] && [ -z "${CC:-}" ] && command -v gcc >/dev/null; then
+  cat > "$out/cc-bigobj.c" <<'WRAP'
+#include <process.h>
+#include <stdlib.h>
+int main(int argc, char **argv) {
+  const char **a = calloc((size_t) argc + 2, sizeof *a);
+  int n = 0, i;
+  if (!a) return 70;
+  a[n++] = "gcc";
+  a[n++] = "-Wa,-mbig-obj";
+  for (i = 1; i < argc; i++) a[n++] = argv[i];
+  a[n] = 0;
+  return (int) _spawnvp(_P_WAIT, "gcc", a);
+}
+WRAP
+  if gcc -O2 -o "$out/cc-bigobj.exe" "$out/cc-bigobj.c"; then
+    export CC="$out/cc-bigobj.exe"
+    echo "build-and-pack: windows objects through $CC (gcc -Wa,-mbig-obj)"
+  fi
+  rm -f "$out/cc-bigobj.c"
+fi
 
 # 1. the engine binaries. CI runners have a host cc; use it (VS_HOST_CC=1). clang.wasm's
 #    first-run boot is the fallback for a machine with no cc, but on Actions it failed at
@@ -45,17 +85,34 @@ VS_AOT="$out/vs-aot"
 [ -x "$VS_AOT" ] || { echo "no vs-aot" >&2; exit 1; }
 
 install_obj() { # install_obj <wasm> <label>
-  local wasm=$1 label=$2 so
+  # return 1 on AOT failure (do not exit): harvest of path-keyed vs/ cache can hit
+  # non-modules (MEASURED, darwin-aarch64 run 46754052004: install_obj exit 1 on
+  # %var%folders%...%front.wasm aborted the pack; the gate never ran).
+  local wasm=$1 label=$2 so rc
   echo "build-and-pack: vs-aot --build $label ($wasm)"
-  so=$("$VS_AOT" --build "$wasm")
-  [ -f "$so" ] || { echo "no module.so for $label" >&2; exit 1; }
+  local errf="${TMPDIR:-/tmp}/engine-prebuilt-aot-err.$$"
+  so=$("$VS_AOT" --build "$wasm" 2> "$errf") && rc=0 || rc=$?
+  cat "$errf" >&2
+  so=${so##*$'\n'}
+  if [ "$rc" -ne 0 ] || [ -z "$so" ] || [ ! -f "$so" ]; then
+    echo "no module.so for $label (vs-aot exit $rc)" >&2
+    # the compiler's own words: vs-aot names its log ("compile failed (module.c); log <path>"), and a runner's cache
+    # is gone with the job (windows-x86_64, run 46760326361: "compile failed (module.c)" and nothing more to read)
+    local cl
+    cl=$(sed -n 's/.*; log \(.*cc\.log\).*/\1/p' "$errf" | tail -1)
+    if [ -n "$cl" ] && [ -f "$cl" ]; then echo "---- last 40 lines of $cl" >&2; tail -40 "$cl" >&2; echo "----" >&2; fi
+    rm -f "$errf"
+    return 1
+  fi
+  rm -f "$errf"
   # key is the parent of the host.recipe directory
   local hostdir keydir key
   hostdir=$(dirname "$so")
   keydir=$(dirname "$hostdir")
   key=$(basename "$keydir")
   mkdir -p "$aot/prebuilt/$key/$host"
-  cp -a "$so" "$aot/prebuilt/$key/$host/module.so"
+  # vs-aot answers with the prebuilt itself once it is installed (the object in place); nothing to copy then
+  [ "$so" -ef "$aot/prebuilt/$key/$host/module.so" ] || cp -a "$so" "$aot/prebuilt/$key/$host/module.so"
   echo "  $label key $key -> prebuilt/$key/$host/module.so ($(wc -c < "$so" | tr -d ' ') B)"
 }
 
@@ -101,7 +158,7 @@ PY
     rm -rf "$tmp"
     return 0
   fi
-  if "$VS_AOT" --dir "$tmp::/" "$tmp/valuescript.wasm" core drop drop.txt valuescript.wasm \
+  if "$VS_AOT" --dir "$(winpath "$tmp")::/" "$tmp/valuescript.wasm" core drop drop.txt valuescript.wasm \
         > "$tmp/core.log" 2>&1 && [ -f "$tmp/valuescript-core.wasm" ]; then
     install_obj "$tmp/valuescript-core.wasm" core+lib
   else
@@ -147,7 +204,7 @@ PY
     echo "build-and-pack: $label keeps every core-modules module (empty drop list); running core with no drop file"
     set -- core valuescript.wasm
   fi
-  if "$VS_AOT" --dir "$tmp::/" "$tmp/valuescript.wasm" "$@" \
+  if "$VS_AOT" --dir "$(winpath "$tmp")::/" "$tmp/valuescript.wasm" "$@" \
         > "$tmp/core.log" 2>&1 && [ -f "$tmp/valuescript-core.wasm" ]; then
     mkdir -p "$aot/prebuilt/eval-any"
     cp -a "$tmp/valuescript-core.wasm" "$aot/prebuilt/eval-any/valuescript-core+$label.wasm"
@@ -195,11 +252,239 @@ if compile_tool "$tree/toolchain/attach-sourcemap.vs" "$aot/prebuilt/tools/attac
 fi
 compile_tool "$tree/toolchain/eval-any.vs" "$aot/prebuilt/eval-any/eval-any.wasm" eval-any || true
 compile_tool "$tree/toolchain/eval-snap.vs" "$aot/prebuilt/eval-any/eval-snap.wasm" eval-snap || true
+# THE -e SNAPSHOT'S TWO MODULES (vs.c snap_kick). After its first -e a clone builds its own snapshot: eval-snap
+# instruments eval-any (instr.wasm), that runs to the snap point and dumps its memory, and bake-image writes the
+# module vs-load maps the dump under (snap.wasm). Both are new modules to vs-aot, so on a user's machine each was a
+# whole compile by clang.wasm, or — with no wasmtime — the snapshot failed and every -e stayed on eval-any (MEASURED
+# 2026-12-01, linux-x86_64, no wasmtime: "cc-wasm-boot: cannot run wasmtime", "FAILED (not retried at this commit)").
+# Both are functions of eval-any.wasm and eval-snap alone: snap.wasm baked from two dumps taken under different
+# trees, working directories and environments is the same bytes (MEASURED, sha256 83cf438d… twice), so their objects
+# are packed here under their content keys and the clone's snapshot build compiles nothing. The names are the
+# kick's: no .names beside instr.wasm or snap.wasm (the key of an unnamed build is the toolchain and the module).
+snap_objects() {
+  local d="$packc/snap-objects" ea="$aot/prebuilt/eval-any/eval-any.wasm" es="$aot/prebuilt/eval-any/eval-snap.wasm"
+  if [ ! -f "$ea" ] || [ ! -f "${ea%.wasm}.names" ] || [ ! -f "$es" ]; then
+    echo "GAP: -e snapshot objects: eval-any or eval-snap was not compiled" | tee -a "$dest/GAPS-$host.txt"; return 0
+  fi
+  mkdir -p "$d"
+  cp "$ea" "$d/eval-any.wasm"
+  cp "${ea%.wasm}.names" "$d/eval-any.names"
+  echo "build-and-pack: the -e snapshot's instrumented module"
+  if ! "$VS_AOT" --dir /::/ "$es" instrument "$d/eval-any.wasm" "$d/eval-any.names" "$d/instr.wasm" || ! install_obj "$d/instr.wasm" snap-instr; then
+    echo "GAP: -e snapshot objects: instrument failed" | tee -a "$dest/GAPS-$host.txt"; return 0
+  fi
+  if ! ( cd "$tree" && env -u VS_E_FORM -u VS_FRONT -u VS_MESH_PREOPEN VSROOT="$tree" PWD="$tree" \
+           "$VS_AOT" --inherit-env --dir /::/ "$d/instr.wasm" > "$d/dump.bin" ); then
+    echo "GAP: -e snapshot objects: the instrumented run failed" | tee -a "$dest/GAPS-$host.txt"; return 0
+  fi
+  echo "build-and-pack: the -e snapshot's baked module (dump $(wc -c < "$d/dump.bin" | tr -d ' ') B)"
+  if ! "$VS_AOT" --dir /::/ "$es" bake-image "$d/eval-any.wasm" "$d/eval-any.names" "$d/dump.bin" "$d/snap.wasm" || ! install_obj "$d/snap.wasm" snap-baked; then
+    echo "GAP: -e snapshot objects: bake-image failed" | tee -a "$dest/GAPS-$host.txt"; return 0
+  fi
+  # and the two modules themselves, with the dump length the baked one is for: the clone's snapshot build copies
+  # them instead of running instrument (4.2 s) and bake-image (11.0 s), 15.2 s of its 15.9 s (vs.c snap_kick)
+  cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
+  cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
+  wc -c < "$d/dump.bin" | tr -d ' ' > "$aot/prebuilt/eval-any/snap.dumplen"
+  echo "build-and-pack: packed instr.wasm, snap.wasm and snap.dumplen ($(cat "$aot/prebuilt/eval-any/snap.dumplen") B)"
+  rm -f "$d/dump.bin"
+}
+snap_objects
 # seed-friendly copies of the keyed vs-tool outputs (fetch.sh copies these into $XDG_CACHE_HOME/vs-tools)
 if [ -d "$packc/vs-tools" ]; then
   mkdir -p "$aot/prebuilt/tools"
   find "$packc/vs-tools" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' \) -exec cp -a {} "$aot/prebuilt/tools/" \;
 fi
+
+# ── first-run programs: same cache keys the client looks up ──────────────────
+# Compile every module a fresh `bin/vs` can invoke (REPL engine+host, file run, src, tools,
+# edit, serve, veil-page, inspect, build, nREPL engine) under $XDG_CACHE_HOME, then harvest the cache into
+# prebuilt/ and install each wasm's AOT object. The release gate (gate.sh) then
+# runs those paths with VS_AOT_NO_COMPILE=1.
+run_to() {
+  local sec=$1; shift
+  [ "${1:-}" = "--" ] && shift
+  python3 -c '
+import os, subprocess, sys
+sec = int(sys.argv[1]); cmd = sys.argv[2:]
+# Windows: a native python cannot start a shell script (bin/vs) — "OSError: [WinError 193] %1 is not a valid Win32
+# application" at every warm-up (Actions run 46807758993) — so the command goes through bash there
+if os.name == "nt": cmd = ["bash", "-c", "exec \"$@\"", "bash"] + cmd
+p = subprocess.Popen(cmd)
+try:
+    sys.exit(p.wait(timeout=sec))
+except subprocess.TimeoutExpired:
+    p.terminate()
+    try: p.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        p.kill(); p.wait()
+    sys.exit(124)
+' "$sec" "$@"
+}
+gap() { echo "GAP: $*" | tee -a "$dest/GAPS-$host.txt"; }
+# count_files <dir> <name pattern>: how many files match (0 for no directory). Counted with wc, never `find | grep -q`:
+# under pipefail grep's early exit fails the pipeline when find has more to write (see pack.sh).
+count_files() {
+  if [ -d "$1" ]; then find "$1" -type f -name "$2" | wc -l | tr -d ' '; else echo 0; fi
+}
+hello="$tree/toolchain/engine-prebuilt/gate/hello.vs"
+
+# ENGINE_PREBUILT_ONLY=base packs the first-run base alone — the engine, the front, the kernel, the core variants,
+# eval-any, eval-snap, attach-sourcemap and the snapshot's objects — and skips the programs below (the REPL, the
+# editor, the tools). It is what lets a host keep a current engine when its full pack is late or failed.
+if [ "${ENGINE_PREBUILT_ONLY:-all}" = base ]; then
+  echo "build-and-pack: ENGINE_PREBUILT_ONLY=base — the first-run programs are not packed"
+  gap "base pack: the REPL, editor and tool modules are not in this pack"
+else
+# REPL + host: the real client path (edit-compile into vs-edit/repl-<key>.wasm).
+echo "build-and-pack: compiling the REPL (repl.vs + host.vs) via bin/vs --repl"
+set +e
+printf ':quit\n' | run_to 1200 -- "$tree/bin/vs" --repl
+ec=$?
+set -e
+if [ "$ec" -ne 0 ] && [ "$ec" -ne 124 ]; then
+  gap "REPL compile/run failed (exit $ec)"
+elif [ "$(count_files "$packc/vs-edit" 'repl-*.wasm')" -eq 0 ]; then
+  gap "REPL did not produce vs-edit/repl-*.wasm"
+else
+  echo "build-and-pack: REPL landed in vs-edit:"
+  ls -l "$packc/vs-edit"/repl*.wasm "$packc/vs-edit"/repl*.names 2>/dev/null || true
+fi
+# THE REPL SNAPSHOT'S OBJECTS (John 2026-12-02: they belong in the pack). A start by the kept entry builds the host's and
+# the engine's images in the foreground (VS_REPL_SNAP_SYNC=1, vs.c repl_snap_kick) and keeps the four intermediate
+# modules (host/engine .instr.wasm, .bak.wasm) in vs/repl-snap/, where the harvest below compiles and packs them: a
+# user's first REPL start then builds its images with no compile (before: clang.wasm, in the background, for minutes).
+echo "build-and-pack: the REPL snapshot's modules (instrument, run to the point, bake) for the harvest"
+set +e
+printf ':quit\n' | run_to 1800 -- env VS_REPL_SNAP_SYNC=1 "$tree/bin/vs"
+ec=$?
+set -e
+if ls "$packc"/vs/repl-snap/*/engine.bak.wasm >/dev/null 2>&1; then
+  ls -l "$packc"/vs/repl-snap/*/*.wasm
+else
+  gap "REPL snapshot modules not built (exit $ec); log: $(ls -d "$packc"/vs/repl-snap/*/ 2>/dev/null | head -1)log"
+fi
+
+# File-run fixture: compile + run so AOT objects and the compile cache exist.
+if [ -f "$hello" ]; then
+  echo "build-and-pack: compile + run gate fixture $hello"
+  mkdir -p "$packc/gate-out"
+  set +e
+  "$tree/bin/vs" compile "$hello" -o "$packc/gate-out/hello.wasm"
+  cec=$?
+  "$tree/bin/vs" "$hello"
+  rec=$?
+  "$tree/bin/vs" count "$hello" >/dev/null
+  "$tree/bin/vs" eval "$hello" >/dev/null
+  set -e
+  if [ "$cec" -eq 0 ] && [ -f "$packc/gate-out/hello.wasm" ]; then
+    install_obj "$packc/gate-out/hello.wasm" gate-hello
+    if [ -f "$packc/gate-out/hello.threads.wasm" ]; then
+      install_obj "$packc/gate-out/hello.threads.wasm" gate-hello.threads
+    fi
+  else
+    gap "gate fixture compile failed (exit $cec)"
+  fi
+  if [ "$rec" -ne 0 ]; then gap "gate fixture run failed (exit $rec)"; fi
+else
+  gap "missing gate fixture $hello"
+fi
+
+# src, dwarf, detranspile, dist, attach-names: compile the tools / programs the verbs use.
+set +e
+"$tree/bin/vs" src "$hello" >/dev/null
+[ -f "$packc/gate-out/hello.wasm" ] && "$tree/bin/vs" detranspile "$packc/gate-out/hello.wasm" -o "$packc/gate-out/hello.dt"
+[ -f "$packc/gate-out/hello.wasm" ] && "$tree/bin/vs" dwarf "$packc/gate-out/hello.wasm" -o "$packc/gate-out/hello.dwarf.wasm"
+"$tree/bin/vs" dist >/dev/null
+# attach-names is pulled in by a --debug compile; compile with --debug if supported
+"$tree/bin/vs" compile "$hello" --debug -o "$packc/gate-out/hello-debug.wasm" >/dev/null
+# test --list should not need a heavy runner but warms whatever it touches
+VS_TEST_DIR="$tree/toolchain/engine-prebuilt/gate" "$tree/bin/vs" test --list >/dev/null
+# vs-build (edit-compile of toolchain/vs-build.vs); --plan is enough
+run_to 600 -- "$tree/bin/vs" build --plan
+# editor (veil/edit.vs); kill once compile finishes / vs-term starts
+if [ -x "$out/vs-term" ] || [ -x "$out/vs-term.exe" ]; then
+  run_to 600 -- "$tree/bin/vs" edit --no-open "$hello"
+  # serve.vs (edit-compile stem "serve")
+  if [ -f "$tree/term/hosts/browser/serve.vs" ]; then
+    echo "build-and-pack: compiling serve.vs via vs edit --browser --no-open"
+    run_to 600 -- "$tree/bin/vs" edit --browser --no-open "$hello"
+  fi
+  # veil-page (edit-compile stem "veil-page")
+  if [ -f "$tree/veil/src/veil/app/page.vs" ]; then
+    echo "build-and-pack: compiling veil-page via vs edit --dom --no-open"
+    run_to 900 -- "$tree/bin/vs" edit --dom --no-open "$hello"
+  fi
+fi
+# inspect in-tree modules (stems inspect, inspect-host, inspect-cf_sim, inspect-blob_broker,
+# inspect-thread_runtime). inspect-run requires a broker path; a stub compiles the in-tree
+# programs under the same edit-compile keys. A real atom.broker's inspect-broker key is
+# checkout-specific and is not packed here.
+# NOT RUN UNLESS ENGINE_PREBUILT_INSPECT=1. Until 2026-12-02 this warm-up compiled nothing on any host: the front's
+# environment list did not carry VS_INSPECT_BROKER, so `vs inspect` answered "the atom broker's program is absent"
+# and every pack log ends in five GAP lines (Actions run 46803357166, darwin-aarch64). The front carries the variable
+# now, so the warm-up would run for the first time — five more programs and their objects, and a simulator that runs
+# until run_to's 900 s — in jobs whose time is not known to have room for it (linux-x86_64: past 110 min of its 180
+# with no full pack finished yet). It is its own unit: measure it on one host, then turn it on.
+if [ "${ENGINE_PREBUILT_INSPECT:-0}" != 1 ]; then
+  gap "the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)"
+elif [ -f "$tree/inspect/dashboard.vs" ]; then
+  stub="$packc/inspect-broker-stub.vs"
+  printf '%s\n' '(defn -main [& _args] nil)' > "$stub"
+  echo "build-and-pack: compiling inspect programs via vs inspect --no-open (stub broker)"
+  VS_INSPECT_BROKER="$stub" run_to 900 -- "$tree/bin/vs" inspect --no-open
+  for stem in inspect inspect-host inspect-cf_sim inspect-blob_broker inspect-thread_runtime; do
+    if [ "$(count_files "$packc/vs-edit" "${stem}-*.wasm")" -eq 0 ]; then
+      gap "inspect warmup did not produce vs-edit/${stem}-*.wasm"
+    fi
+  done
+fi
+# nREPL engine wasm (also used by repl/vs-nrepl)
+if [ -f "$tree/repl/nrepl.vs" ]; then
+  compile_tool "$tree/repl/nrepl.vs" "$aot/prebuilt/eval-any/nrepl.wasm" nrepl || gap "nrepl compile failed"
+fi
+set -e
+fi
+
+# Harvest client caches into the tarball and install AOT objects for every wasm.
+harvest_dir() { # harvest_dir <cache-subdir> <prebuilt-subdir>
+  local src="$packc/$1" dest="$aot/prebuilt/$2"
+  [ -d "$src" ] || return 0
+  mkdir -p "$dest"
+  # copy the tree as the client will look it up (files only, keep basenames at the dest root
+  # for vs-edit / vs-tools / vs-src; keep relative dirs for vs/compile etc.)
+  while IFS= read -r rel; do
+    f="$packc/$rel"
+    tail="${rel#"$1"/}"
+    mkdir -p "$dest/$(dirname "$tail")"
+    cp -a "$f" "$dest/$tail"
+  done < <(cd "$packc" && find "$1" -type f \( -name '*.wasm' -o -name '*.names' -o -name '*.so' -o -name 'module.so' \) ! -name '*.building.wasm')
+  # AOT every wasm so a fresh vs-aot hits prebuilt/<content-key>/$HOST/module.so
+  while IFS= read -r w; do
+    [ -n "$w" ] || continue
+    echo "build-and-pack: harvest AOT $(basename "$w")"
+    install_obj "$w" "cache-$(basename "$w" .wasm)" || gap "AOT failed for $w"
+  done < <(find "$src" -type f -name '*.wasm' ! -name '*.building.wasm')
+}
+harvest_dir vs-edit vs-edit
+harvest_dir vs-tools vs-tools
+harvest_dir vs-src vs-src
+# vs/compile and vs/run-fast are path-keyed (run-cache-key includes the tree path);
+# we still AOT content-keyed wasm (module.so may still match) but do not seed those
+# caches. Skip path-encoded names (%var%folders%…, %Users%…): they are not modules
+# the client looks up, and AOT of one aborted the darwin pack (run 46754052004).
+if [ -d "$packc/vs" ]; then
+  while IFS= read -r w; do
+    [ -n "$w" ] || continue
+    base=$(basename "$w")
+    case "$base" in
+      *%*) echo "build-and-pack: skip path-keyed $base"; continue ;;
+    esac
+    echo "build-and-pack: harvest AOT $base from vs/ cache"
+    install_obj "$w" "cache-${base%.wasm}" || gap "AOT failed for $w"
+  done < <(find "$packc/vs" -type f -name '*.wasm' ! -name '*.building.wasm')
+fi
+
 unset XDG_CACHE_HOME
 
 bash "$tree/toolchain/engine-prebuilt/pack.sh" "$host" "$aot" "$dest"

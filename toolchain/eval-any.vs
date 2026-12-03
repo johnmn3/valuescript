@@ -14,7 +14,7 @@
             [vs.repl.session :as rs]))
 (def rend-src (fs/read-text (str (or (System/getenv "VSROOT") "") "/scripts/eval-render.vs")))
 (rs/install! (rs/project-classpath))
-(defn- run-form [text out-fn] (nth (rs/eval-input (assoc (rs/new-session) :output-limit nil) "vs-e" text out-fn) 1))
+(defn- run-form [text out-fn] (nth (rs/eval-input (assoc (rs/new-session) :output-limit nil :no-check true) "vs-e" text out-fn) 1))
 (def rend
   (when rend-src
     (let [warm (run-form (str "(def eval-any-render " rend-src ")\n" (rd/eval-source "(+ 1 1)\n" "user/eval-any-render")) (fn [t] nil))]
