@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mentp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1fec5899bd070ae2dcf5ed76b89e4e8b55753ef14f0636537ad5df35a0cbf7d0 195
-module kbody k1.body sha256:4986b2fab79c0eabfdcc0420d6fc9c464e63bddb59f89ed3ba97b3168b8890ee 39 mode=k1
+module kbody k1.body sha256:c7b4dc0ca4ae11571d441f1e78c8169cbc75d2b9b6525584203e1c98688fdd98 39 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lfhoist
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b34da01f70f15d14510338b6f5f3a33cccf021c1ebcf289761bd7aa407d051a8 688
-module kbody k1.body sha256:3c764c23fccd0f760ac7d3d870ec7a7d8a40d202c0bbc92d420756ff9be5f5d1 128 mode=k1
+module kbody k1.body sha256:2aa7e8844d4e705513c9f57d0b664ff2238f1f171ccbb991812ca547f9573ca1 128 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

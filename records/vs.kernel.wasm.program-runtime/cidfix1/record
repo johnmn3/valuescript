@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cidfix1
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fa5a4f169dd0859a504c246d3665130273bf693dcc045f0e6a198b4388d88a89 1237
-module kbody k1.body sha256:57ae3f4968d8e657652afd666f54400efed82f64509ddd9eaf5d0929f8175c76 141 mode=k1
+module kbody k1.body sha256:ec3ade555a8d755296d5b11afe39053658b83c7c71143c34bd27a069047b19c8 141 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

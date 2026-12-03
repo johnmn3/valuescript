@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tup_items
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d9adbb52d3d2dd989b2ddac7980e8d16c33dcac4e38457ffe5f2c7fb64aaab04 358
-module kbody k1.body sha256:3c4cc5e916cd18235d630191eef9c2e12758523f52cf434a5350e1d054d4d7bb 56 mode=k1
+module kbody k1.body sha256:8f29930067b3e6a83b434958969b7fc8ff3a91e41ee830cdc06248f5b545617d 56 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

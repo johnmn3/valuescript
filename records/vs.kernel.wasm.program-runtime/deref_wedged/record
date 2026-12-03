@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/deref_wedged
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9c73cb4b36b832bf3dbe402d69207020a3f9d5af42203729ea98459673cfcf5a 1783
-module kbody k1.body sha256:bdf538fa6a7f59d9c9ac3725d70af3e5a7103d6508c62acf2ddfdcb4925a2f5c 352 mode=k1
+module kbody k1.body sha256:6bc5d6ab29e3ce41d2ef33f7d26a48b93a801f652bb23a451ddd25333c424d97 352 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

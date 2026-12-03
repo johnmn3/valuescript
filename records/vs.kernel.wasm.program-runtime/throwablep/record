@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/throwablep
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4eaf3254745089346c073bf2f2db1fff991aa2411e6693792c59f358d4e46f3b 297
-module kbody k1.body sha256:1c64064c51a0f15168aa46ac7b0a45ad1bdfd32748fbcea2619e16b46134ee0a 58 mode=k1
+module kbody k1.body sha256:6121505734dc3cce3e17fd691ea466dee76cea25d7634f0806167fbae5ca967e 58 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

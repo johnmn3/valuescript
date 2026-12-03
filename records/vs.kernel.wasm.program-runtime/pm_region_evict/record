@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_region_evict
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7abcc44b9c7229758022b0271b4dbe40b88d1d73261608e189c4a7df46322bd1 227
-module kbody k1.body sha256:24ba85e238a7d59ed37dfa9a9ae93646fb6b1dcff33af33cc7f30bbb372524be 29 mode=k1
+module kbody k1.body sha256:0e1368947617f4a9b4cb2409b4ed4d80f9f8d3622e6ea8e7023702b1045af894 29 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-region-evict!"
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

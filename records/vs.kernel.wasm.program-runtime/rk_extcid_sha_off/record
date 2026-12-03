@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_extcid_sha_off
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:05a189e86c364db1c811bcd3e12d49f5f80048d11f9da2326c560b2035154bd8 89
-module kbody k1.body sha256:6435907226ad5d59dd0d1bad9a07835316b953761d5c67604aa807e27c38ac62 7 mode=k1
+module kbody k1.body sha256:b5a9d846a93fabad890e08bf0c432292138b9ac3e67bda2dc8e81ecd7e17efff 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-extcid-sha-off"
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

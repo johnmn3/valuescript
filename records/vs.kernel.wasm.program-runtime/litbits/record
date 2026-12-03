@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/litbits
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:235da2506ab23b9f56ad7df2b475d09d0194c427483878423bec0bb3d3c1d80b 438
-module kbody k1.body sha256:b91651d75f8bde3904e49a9ef1946953633077d0c88c6874811514b2dc69c29a 65 mode=k1
+module kbody k1.body sha256:03e4e8adbc5cba6c4ae1d5a5754c11e1ca23cd55fda7dc4bff09b0aadab421fb 65 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734

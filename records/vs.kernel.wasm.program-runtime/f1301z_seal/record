@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f1301z_seal
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b580826f8f32dfd1b3874676c267a46a20233571a41fd2a06c152cf492d1e9c9 94
-module kbody k1.body sha256:3db693b23982e92c76a9117f0a721a03f19737fbfd1e120a51ed02d9f140f35d 10 mode=k1
+module kbody k1.body sha256:17d191fd043f70f1dbff56714e5b6e62c006f72022487d114bb30c5f7bf573df 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-strleaf-done"
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
