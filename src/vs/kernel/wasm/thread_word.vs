@@ -75,23 +75,25 @@
        (wasm/global-get ThreadUnsafe_THW_READ_MARK))
      (wasm/defn thw_read_mark_set {:export true :return :none} [on]
        (wasm/global-set ThreadUnsafe_THW_READ_MARK (wasm/not= on 0)))
-     ;; this thread's memo table k (0 $bdm · 1 DOUBLE · 2 LONG · 3 $fnval), 0 when not made yet · set once its maker has
-     ;; written every entry; k 4 is THE KEY SCRATCH's block, k 5 THE CAS SCRATCH's, k 6 THE PIN STACK's (program_runtime.vs),
-     ;; no memo: rule 12's per-thread scratch
+     ;; this thread's memo table k (0 $bdm · 1 DOUBLE · 2 LONG · 3 $fnval · 7 THE PROTOCOL CALL-SITE CACHE, P2 2026-12-03),
+     ;; 0 when not made yet · set once its maker has written every entry; k 4 is THE KEY SCRATCH's block, k 5 THE CAS
+     ;; SCRATCH's, k 6 THE PIN STACK's (program_runtime.vs), no memo: rule 12's per-thread scratch
      (wasm/defn thw_memo {:export true} [k]
        (wasm/if (wasm/= k 0) (wasm/global-get ThreadUnsafe_THW_MEMO_BDM)
          (wasm/if (wasm/= k 1) (wasm/global-get ThreadUnsafe_THW_MEMO_DBL)
            (wasm/if (wasm/= k 2) (wasm/global-get ThreadUnsafe_THW_MEMO_LNG)
              (wasm/if (wasm/= k 4) (wasm/global-get ThreadUnsafe_THW_KEY_SCRATCH)
                (wasm/if (wasm/= k 5) (wasm/global-get ThreadUnsafe_THW_CAS_SCRATCH)
-                 (wasm/if (wasm/= k 6) (wasm/global-get ThreadUnsafe_THW_PIN_TAB) (wasm/global-get ThreadUnsafe_THW_MEMO_FNV))))))))
+                 (wasm/if (wasm/= k 6) (wasm/global-get ThreadUnsafe_THW_PIN_TAB)
+                   (wasm/if (wasm/= k 7) (wasm/global-get ThreadUnsafe_THW_MEMO_PTC) (wasm/global-get ThreadUnsafe_THW_MEMO_FNV)))))))))
      (wasm/defn thw_memo_set {:export true :return :none} [k t]
        (wasm/if (wasm/= k 0) (wasm/global-set ThreadUnsafe_THW_MEMO_BDM t)
          (wasm/if (wasm/= k 1) (wasm/global-set ThreadUnsafe_THW_MEMO_DBL t)
            (wasm/if (wasm/= k 2) (wasm/global-set ThreadUnsafe_THW_MEMO_LNG t)
              (wasm/if (wasm/= k 4) (wasm/global-set ThreadUnsafe_THW_KEY_SCRATCH t)
                (wasm/if (wasm/= k 5) (wasm/global-set ThreadUnsafe_THW_CAS_SCRATCH t)
-                 (wasm/if (wasm/= k 6) (wasm/global-set ThreadUnsafe_THW_PIN_TAB t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t))))))))
+                 (wasm/if (wasm/= k 6) (wasm/global-set ThreadUnsafe_THW_PIN_TAB t)
+                   (wasm/if (wasm/= k 7) (wasm/global-set ThreadUnsafe_THW_MEMO_PTC t) (wasm/global-set ThreadUnsafe_THW_MEMO_FNV t)))))))))
 
      ;; THE PERSISTENT SCRATCH'S PER-THREAD STATE (c-speed U2.1 K6e; PLAN.md §2.A "Per-thread state",
      ;; vs/bench/runs-2026-11-05/cspeed/PLAN.md:85-183): the vs.ThreadUnsafePscr rows' words — the head run (its first
@@ -127,6 +129,7 @@
      (wasm/global ThreadUnsafe_THW_HM_SCRATCH {:mut :i32} 0)     ;; hamt.vs hm_get_or_off's cookie and key hash (64 B), 0 = not made yet
      (wasm/global ThreadUnsafe_THW_XXH_WS {:mut :i32} 0)         ;; xxhash.vs xxh3_128's workspace (128 B), 0 = not made yet — appended last
      (wasm/global ThreadUnsafe_THW_HMA_SCRATCH {:mut :i32} 0)    ;; hamt.vs hm_assoc_off's staging (slot, hash, cookie), 0 = not made yet — appended last
+     (wasm/global ThreadUnsafe_THW_MEMO_PTC {:mut :i32} 0)       ;; k 7 of thw_memo: program_runtime.vs THE PROTOCOL CALL-SITE CACHE (16 KB), 0 = not made yet — appended last
 
      (wasm/defn thw_pscr_head {:export true} []
        (wasm/global-get ThreadUnsafe_THW_PSCR_HEAD))
