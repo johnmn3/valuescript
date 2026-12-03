@@ -436,6 +436,27 @@
                          (wasm/bit-and (wasm/+ (wasm/* n (wasm/global-get DESC_COL_BYTES_BM)) 15) -16))
                  (wasm/* idx 4))))
 
+     ;; ── THE DESCRIPTOR'S STABILITY (levers T3 / T6, 2026-12-03): what lets an operation derive a block's descriptor ONCE
+     ;; and use it for every later step of the same operation, instead of calling tl_desc again at each entry point.
+     ;;   (S1) Any block, while the operation holds it (a holder's count, a claim, a log entry it took, the caller's pin):
+     ;;        tl_desc reads nothing the operation's own steps write. Its inputs are the page's header words (written once,
+     ;;        at mint: alloc.vs page_init / the class-15 mint — the T1 note at tl_dn_pg below), the region's magic, owner
+     ;;        and foreign record (see S2), and, on class 15 only, the descriptor's STATUS (ALLOCATED until the block's
+     ;;        free). This is the rule T1 already uses: tl_hold_one_d takes tally_hold's d, and tally_scope_close keeps its
+     ;;        vd across its own toss.
+     ;;   (S2) A bitmap-class block, ALWAYS, even across another thread's free of it: once tl_desc(v) = d != 0, tl_desc(v)
+     ;;        answers d for the slab's life. On a bitmap class descriptor i is block i's for the page's life (header note,
+     ;;        line 23: they never split or merge) and tl_desc's bitmap arm never reads the descriptor itself. The guards it
+     ;;        does read never move for a page it accepted: memory only grows; a page alloc.vs minted is never evicted
+     ;;        (eve.vs eve_region_evict refuses any owner but PT_ADOPTED_OWNER — its own note: "a page of this slab's own
+     ;;        allocator is never evicted here"), never released (region_free_push's three callers push an EH1 region,
+     ;;        a refused claim and an evicted adopted region), never recorded foreign (region_foreign_mark's callers —
+     ;;        eve.vs _pt_refuse, eve_core.vs ec_mm_reserve, program_runtime.vs mm_reserve and pscr_claim_run — mark only
+     ;;        regions they just claimed), and never stamped PT_ADOPTED_OWNER (eve.vs _pt_own_region and _bp_make stamp
+     ;;        only a registered adoption's region or a fresh block page, both refused by tl_desc's owner test).
+     ;;   Class 15 has no (S2): a freed class-15 descriptor is merged or split away (alloc.vs coalesce_adjacent) and may
+     ;;   name another block, so a d kept past a point where another thread could free the block is re-derived there.
+
      ;; ── tl_page_of_desc(d) — the page whose header band holds descriptor d (tl_desc's answer: a bitmap class's STATUS
      ;; column entry, or a class-15 table entry, both inside the page's header, so the page is the mask page_of takes for
      ;; any offset in it: the region, then the sub-page the region's PHV2_PAGE_SIZE word names). No magic read: d is a
@@ -594,6 +615,12 @@
        (wasm/let [d :- :i32 (tl_desc v)]
          (wasm/when (wasm/zero? d) (wasm/return 0))
          (wasm/not= (wasm/bit-and (tl_word d) f) 0)))
+     ;; T3 (2026-12-03): tl_has with v's descriptor d = tl_desc(v) in hand (0: no block) — the same one atomic load of the
+     ;; same FLAGS word, without deriving d again. tl_counted / tl_is_logged / tl_is_logheld are tl_has of one flag, so an
+     ;; operation that asks several of them of one block (tally_store, tally_release) reads each through this
+     (wasm/defn- tl_has_d [d f]
+       (wasm/when (wasm/zero? d) (wasm/return 0))
+       (wasm/not= (wasm/bit-and (tl_word d) f) 0))
 
      ;; counted: a holder took it (PUB)
      (wasm/defn- tl_counted [off]
@@ -1311,13 +1338,17 @@
      ;; twice per hold — tl_is_block's and this one's — and the answer never differed)
      ;; T1 (1BRC Unit 1): the page geometry n is derived once here (tl_dn), not once per field (items 1-2)
      (wasm/defn- tl_hold_one_d [b d leaf]
+       (wasm/when (wasm/zero? d) (wasm/return 0))
+       (tl_hold_one_dn b d (tl_dn d) leaf))
+     ;; T3 (2026-12-03): the same with d's geometry n = tl_dn(d) in hand too — tl_hold_one_d's body from its (tl_dn d) on,
+     ;; unchanged; a caller that already holds n (tally_scope_close's vn) passes it instead of a second tl_dn. Exact: tl_dn's
+     ;; inputs are the page's CLASS_IDX and TOTAL_BLOCKS, written once at mint (the T1 note at tl_dn_pg)
+     (wasm/defn- tl_hold_one_dn [b d n leaf]
        (wasm/let [t :- :i32 0
                c :- :i32 0
                nt :- :i32 0
-               k :- :i32 0
-               n :- :i32 0]
+               k :- :i32 0]
          (wasm/when (wasm/zero? d) (wasm/return 0))
-         (wasm/set! n (tl_dn d))
          (wasm/block done
            (wasm/loop again
              (wasm/set! t (tl_word_n d n))
@@ -1460,10 +1491,17 @@
      ;; the run takes one arm; both write the same flags and counts the same way, so neither leaves a state the other
      ;; could not read
      (wasm/defn tally_hold {:export true} [v]
-       (wasm/let [d :- :i32 (tl_desc v)]
-         (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
-           (tl_hold_d_u0 v d)
-           (tl_hold_d v d))))
+       (tl_hold_dv v (tl_desc v)))
+     ;; T3 (2026-12-03): tally_hold with v's descriptor d = tl_desc(v) in hand (0: no block) — tally_hold's own body from its
+     ;; d on, unchanged, THE SPIKE's choice included (U1_DERIVE set: tl_hold_d_u0; clear: tl_hold_d). An operation that
+     ;; already derived d for its own tests (a keep's skip test, a store's flag reads, a release's) holds through this
+     ;; instead of tally_hold, which derived d again. Exact under THE DESCRIPTOR'S STABILITY (S1): the operation holds v
+     ;; from its derivation to this hold, so tl_desc(v) here is the d it passes. As T1 item 5 kept the close's vd in both
+     ;; arms of the spike, the shared d is this lever's, not a U1 item's: OFF still runs 22f1b1c132^'s hold body on it
+     (wasm/defn- tl_hold_dv [v d]
+       (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+         (tl_hold_d_u0 v d)
+         (tl_hold_d v d)))
      ;; THE SPIKE, U1_DERIVE OFF: 22f1b1c132^ tally.vs:1046-1084's tally_hold body from its d on, verbatim but for the walk
      ;; mode TALLY_HOLD_U0 (the push filter is tl_desc's, item 4 reverted) and the _u0 one-block holds
      (wasm/defn- tl_hold_d_u0 [v d]
@@ -1502,15 +1540,22 @@
      ;; tally_hold with v's descriptor d in hand (0: no block). T1 item 5: tally_scope_close derived it once for its skip
      ;; test, its hold and its drop (before: three tl_desc of the same block)
      (wasm/defn- tl_hold_d [v d]
+       ;; no block: a per-thread scratch address traps (c-speed U2.1 K5, eve.vs _pscr_backstop); any other word holds nothing
+       (wasm/when (wasm/zero? d) (_pscr_backstop v) (wasm/return 0))
+       (tl_hold_dn v d (tl_dn d)))
+     ;; T3 (2026-12-03): tl_hold_d with d's geometry n = tl_dn(d) in hand (tally_scope_close's vn): tl_hold_d's body, the
+     ;; root's one-block hold given n (tl_hold_one_dn) instead of deriving it again. The walk's per-edge holds are other
+     ;; blocks and derive their own, as before
+     (wasm/defn- tl_hold_dn [v d n]
        (wasm/let [wl :- :i32 0
                x :- :i32 0
                b :- :i32 0
-               n :- :i32 0
+               k :- :i32 0
                old :- :i32 0
                h :- :i32 0]
          ;; no block: a per-thread scratch address traps (c-speed U2.1 K5, eve.vs _pscr_backstop); any other word holds nothing
          (wasm/when (wasm/zero? d) (_pscr_backstop v) (wasm/return 0))
-         (wasm/set! h (tl_hold_one_d v d 0))
+         (wasm/set! h (tl_hold_one_dn v d n 0))
          (wasm/when (wasm/< h 0) (wasm/return 0))   ;; refused: nothing held, reported
          (wasm/when (wasm/zero? h) (wasm/return 1))
          ;; the worklist starts empty (tl_push makes its chunk): a block with no edge — a fresh keep block, a leaf — costs
@@ -1520,16 +1565,16 @@
          (wasm/when (wasm/zero? wl) (wasm/return 1))
          (wasm/block done
            (wasm/loop step
-             (wasm/set! n (wasm/i32-load (wasm/+ wl 4) :memory data))
-             (wasm/when (wasm/= n 0)
+             (wasm/set! k (wasm/i32-load (wasm/+ wl 4) :memory data))
+             (wasm/when (wasm/= k 0)
                (wasm/set! old (wasm/i32-load wl :memory data))
                (wasm/br-if done (wasm/= old 0))
-               (tl_chunk_give wl)   ;; U5.9 4′: drained to n = 0 here
+               (tl_chunk_give wl)   ;; U5.9 4′: drained to k = 0 here
                (wasm/set! wl old)
                (wasm/br step))
-             (wasm/set! n (wasm/- n 1))
-             (wasm/i32-store (wasm/+ wl 4) n :memory data)
-             (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ wl 16) (wasm/shl n 2)) :memory data))
+             (wasm/set! k (wasm/- k 1))
+             (wasm/i32-store (wasm/+ wl 4) k :memory data)
+             (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ wl 16) (wasm/shl k 2)) :memory data))
              (wasm/set! b (wasm/bit-and x (wasm/global-get TALLY_LOW31)))
              (wasm/when (wasm/= (tl_hold_one b (wasm/bit-and x (wasm/global-get TALLY_LEAF_FLAG))) 1)   ;; not a refused edge's
                (wasm/when (wasm/zero? (wasm/bit-and x (wasm/global-get TALLY_LEAF_FLAG)))
@@ -1552,6 +1597,18 @@
        (wasm/let [d :- :i32 (tl_desc (wasm/bit-and x (wasm/global-get TALLY_LOW31)))]
          (wasm/when (wasm/zero? d) (wasm/return 0))
          (tl_drop_yd x d (tl_dn d))))
+     ;; T3 (2026-12-03): tl_drop_y x with d = tl_desc(x) in hand, for an operation that derived it for its own tests (a
+     ;; store's container, a release's value). The same answer, by the same body: tl_drop_y's spike test first (U1_DERIVE
+     ;; set: tl_drop_y_u0, which derives its own — 22f1b1c132^'s drop exactly), then its own arm with d. tl_drop_y derives
+     ;; from x & LOW31; an x with bit 31 set (no holder names such a block — the bit is a worklist entry's LEAF flag) is
+     ;; given to tl_drop_y itself, so d is only ever used where tl_desc(x) and tl_desc(x & LOW31) are the same call. Exact
+     ;; under THE DESCRIPTOR'S STABILITY (S1): the caller holds x from its derivation to this drop
+     (wasm/defn- tl_drop_dv [x d]
+       (wasm/when (wasm/bit-and x (wasm/global-get TALLY_LEAF_FLAG)) (wasm/return (tl_drop_y x)))
+       (wasm/when (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+         (wasm/return (tl_drop_y_u0 x)))
+       (wasm/when (wasm/zero? d) (wasm/return 0))
+       (tl_drop_yd x d (tl_dn d)))
      ;; THE SPIKE, U1_DERIVE OFF: 22f1b1c132^ tally.vs:1087-1116 verbatim — a page derivation per field access (items 1-2
      ;; reverted), the enqueue's own tl_desc for its park stamp (tl_enqueue_u0: item 2 reverted), DROPS and ZEROS counted
      ;; always (item 7 reverted) — plus Area 2 A's ZPEND count exactly where tl_drop_yd keeps it (the flush gate is its
@@ -1703,39 +1760,56 @@
      ;; ClassCastException :length, q12's transient reduce, the pair's own compiler once compiled with scopes). A c no log
      ;; noted (the run's, a quiet block) keeps the old answer: its publish counts it.
      (wasm/defn tally_store {:export true} [c old new]
-       (wasm/when (wasm/zero? (tl_counted c))
-         ;; COMPOSED at the L24 landing merge (2026-10-25): the two arms partition on whether an open log noted c —
-         ;; U4's arm (perf-1brc, below) fires only when NO log noted c (its own guard says so), K6's (L24, the defn
-         ;; header above) only when one did; each side left the other's case at the old answer, so both texts stand.
-         (wasm/when (wasm/zero? (tl_is_logged c))
-           ;; THE STORE RULE for an uncounted container (U4, perf-1brc-vanilla 2026-10-25): a block an open log noted (new,
-           ;; allocated inside the unit) stored into a container no open log noted (c: a frame-held carrier made before the
-           ;; unit, a shared lazy seq's) gains a holder — the store — or the unit's toss frees it under every reader of c.
-           ;; MEASURED before: a lazy seq shared across units read a freed cell (l06-c1 `cat` at 10,000 elements on the
-           ;; mesh; at 1,025 and 10,000 on one thread when the serial future ran as a unit). The hold is never given back
-           ;; (c is uncounted: no drop reaches it) — what a frame holds lives on, as the model says of frames. A c the same
-           ;; log noted dies with new; a c an enclosing open log noted is not told apart from one the same log noted (the
-           ;; flag names no log) — a unit inside a unit keeps the old rule.
-           ;; WIDENED (lazy-carrier custody fix, 2026-10-28): the logged-new condition left the twin case open — a new
-           ;; no open log notes at the store instant, whose only custody was the producing unit's log (that log's toss
-           ;; is what frees it, before or after the store): the store held nothing and the value was freed under the
-           ;; carrier that names it. MEASURED: the kernel rebuild dies at eval_ir — emit:fn's dedup loop lazily
-           ;; realizes collect-locals (~10,250 visits, 669 locals) and partway through, a force-store into an
-           ;; uncounted, unlogged LZSQ carrier (program_runtime.vs cv_lzhead) stored a realized value no arm held;
-           ;; the next realization step read it freed — the page fault or the ISeq throw, the death point wandering
-           ;; run to run (scope-chunk-diagnosis-2026-10-28.md; the eager-realization A/B completes 3/3). The rule
-           ;; now: an uncounted, unlogged container's store holds what it names, logged or not — the same
-           ;; never-given-back hold this arm already took, extended to the case whose custody is the weakest.
-           (wasm/when (wasm/not= old new)
-             (wasm/when (tally_hold new) (wasm/drop (tl_set_flag (tl_desc new) (wasm/global-get TALLY_F_RULEHELD)))))
-           (wasm/return 0))
-         (wasm/drop (tally_hold c))
-         (wasm/drop (tally_drop c))
-         (wasm/when (wasm/zero? (tl_counted c)) (wasm/return 0)))
-       (wasm/when (wasm/not= old new)
-         (wasm/drop (tally_hold new))
-         (wasm/drop (tally_drop old)))
-       1)
+       (tl_store c old new -1))
+     ;; T3 (2026-12-03), DERIVE ONCE: tally_store's body with c's descriptor dc derived once for the whole store — before,
+     ;; tl_counted c, tl_is_logged c, tally_hold c, tally_drop c and the second tl_counted c derived it five times on the
+     ;; logged arm (K6), twice on the unlogged arm (C) — and new's dn derived once for its hold and its RULEHELD flag (two
+     ;; before; tally_store_rel passes the one it already has: three before, counting its tl_keep_run). dnw is tl_desc(new),
+     ;; or -1 (no descriptor address is negative: tl_desc answers 0 or an offset past HEADER_SIZE) when the caller has not
+     ;; derived it — then it is derived where tally_hold new derived it, and only there. Every flag read is the same
+     ;; atomic load of the same word in the same order (tl_has_d), every hold and drop the same body (tl_hold_dv /
+     ;; tl_drop_dv). Exact under THE DESCRIPTOR'S STABILITY (S1): c is the container being stored into and new the value
+     ;; being stored, both held by the caller across the store
+     (wasm/defn- tl_store [c old new dnw]
+       (wasm/let [dc :- :i32 (tl_desc c)
+               dn :- :i32 dnw]
+         (wasm/when (wasm/zero? (tl_has_d dc (wasm/global-get TALLY_F_PUB)))   ;; tl_counted c
+           ;; COMPOSED at the L24 landing merge (2026-10-25): the two arms partition on whether an open log noted c —
+           ;; U4's arm (perf-1brc, below) fires only when NO log noted c (its own guard says so), K6's (L24, the defn
+           ;; header above) only when one did; each side left the other's case at the old answer, so both texts stand.
+           (wasm/when (wasm/zero? (tl_has_d dc (wasm/global-get TALLY_F_LOGGED)))   ;; tl_is_logged c
+             ;; THE STORE RULE for an uncounted container (U4, perf-1brc-vanilla 2026-10-25): a block an open log noted (new,
+             ;; allocated inside the unit) stored into a container no open log noted (c: a frame-held carrier made before the
+             ;; unit, a shared lazy seq's) gains a holder — the store — or the unit's toss frees it under every reader of c.
+             ;; MEASURED before: a lazy seq shared across units read a freed cell (l06-c1 `cat` at 10,000 elements on the
+             ;; mesh; at 1,025 and 10,000 on one thread when the serial future ran as a unit). The hold is never given back
+             ;; (c is uncounted: no drop reaches it) — what a frame holds lives on, as the model says of frames. A c the same
+             ;; log noted dies with new; a c an enclosing open log noted is not told apart from one the same log noted (the
+             ;; flag names no log) — a unit inside a unit keeps the old rule.
+             ;; WIDENED (lazy-carrier custody fix, 2026-10-28): the logged-new condition left the twin case open — a new
+             ;; no open log notes at the store instant, whose only custody was the producing unit's log (that log's toss
+             ;; is what frees it, before or after the store): the store held nothing and the value was freed under the
+             ;; carrier that names it. MEASURED: the kernel rebuild dies at eval_ir — emit:fn's dedup loop lazily
+             ;; realizes collect-locals (~10,250 visits, 669 locals) and partway through, a force-store into an
+             ;; uncounted, unlogged LZSQ carrier (program_runtime.vs cv_lzhead) stored a realized value no arm held;
+             ;; the next realization step read it freed — the page fault or the ISeq throw, the death point wandering
+             ;; run to run (scope-chunk-diagnosis-2026-10-28.md; the eager-realization A/B completes 3/3). The rule
+             ;; now: an uncounted, unlogged container's store holds what it names, logged or not — the same
+             ;; never-given-back hold this arm already took, extended to the case whose custody is the weakest.
+             (wasm/when (wasm/not= old new)
+               (wasm/when (wasm/= dn -1) (wasm/set! dn (tl_desc new)))
+               ;; T3: tl_hold_dv answers 1 only for dn != 0 (tl_hold_d / tl_hold_d_u0 answer 0 for no block), so the
+               ;; flag's dn is new's descriptor, as the old (tl_desc new) was
+               (wasm/when (tl_hold_dv new dn) (wasm/drop (tl_set_flag dn (wasm/global-get TALLY_F_RULEHELD)))))
+             (wasm/return 0))
+           (wasm/drop (tl_hold_dv c dc))   ;; tally_hold c
+           (wasm/drop (tl_drop_dv c dc))   ;; tally_drop c (its answer dropped, as before)
+           (wasm/when (wasm/zero? (tl_has_d dc (wasm/global-get TALLY_F_PUB))) (wasm/return 0)))   ;; tl_counted c
+         (wasm/when (wasm/not= old new)
+           (wasm/when (wasm/= dn -1) (wasm/set! dn (tl_desc new)))
+           (wasm/drop (tl_hold_dv new dn))   ;; tally_hold new
+           (wasm/drop (tally_drop old)))
+         1))
 
      ;; v is held forever (a table's or a cache's block): counted first (its edges held), then its count all ones —
      ;; never freed here. A v the hold refused (the allocator calls it free) is left as it is. No block: a per-thread
@@ -1875,7 +1949,17 @@
          (wasm/set! n (tl_zq_lock (wasm/global-get TALLY_SPIN)))
          (wasm/when (wasm/< n 0) (wasm/return 0))
          ;; THE PARTITION (two-pointer compaction of the entries that stay)
-         (wasm/set! todo (tl_wchunk 0))   ;; U5.9 4′: the todo chunk off the stage when one is idle (tl_chunk 0 0 before)
+         ;; U5.9 4′: the todo chunk off the stage when one is idle (tl_chunk 0 0 before).
+         ;; T3 (2026-12-03), THE TODO MADE BY ITS FIRST PUSH: todo stays 0 until the partition lists an entry, and is made
+         ;; then by the same call (tl_wchunk 0), still under the queue lock; a round whose partition lists nothing (every
+         ;; entry kept for its epoch, or left) takes no chunk and runs no round loop. Exact: the partition reads and writes
+         ;; no chunk but todo, and nothing between the old take and the first push allocates, so the first push's chunk is
+         ;; the one the old take answered. A round that lists nothing: before, it took the todo, popped nothing (its n 0,
+         ;; its older 0) and gave it back — with an idle chunk staged that is the same chunk off the stage's top and back
+         ;; on it, stage unchanged (its header words are raw: rewritten by every take before any read, tl_chunk_give's
+         ;; note); with none staged it was an allocation and a give, now neither (the round below is skipped when todo is
+         ;; 0, and the tail's tl_chunk_give of 0 gives nothing)
+         (wasm/set! todo 0)
          (wasm/block done
            (wasm/loop step
              (wasm/br-if done (wasm/>=u i n))
@@ -1891,13 +1975,15 @@
                  (wasm/set! c (tl_count_word_pg d pg tn))
                  (wasm/when (wasm/not= c (wasm/global-get TALLY_CDEAD))
                    (wasm/if (wasm/bit-or (wasm/not= c 0) (wasm/not= (wasm/bit-and t (wasm/global-get TALLY_F_TAKEN)) 0))
-                     (wasm/set! todo (tl_push todo x))
+                     (wasm/do (wasm/when (wasm/zero? todo) (wasm/set! todo (tl_wchunk 0)))   ;; T3: the todo, at its first push
+                              (wasm/set! todo (tl_push todo x)))
                      ;; THE PARK EPOCH (K3d): a count-0, not-TAKEN entry whose block carries another park's stamp is a stale
                      ;; entry of a block freed while queued and handed out again — dropped here, the block untouched (its live
                      ;; park, if any, is its own entry's business)
                      (wasm/when (wasm/zero? (wasm/not= (wasm/atomic-load :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_EPOCH))) ep))
                        (wasm/if (wasm/>= (wasm/- ms ep) 2)
-                         (wasm/set! todo (tl_push todo x))
+                         (wasm/do (wasm/when (wasm/zero? todo) (wasm/set! todo (tl_wchunk 0)))   ;; T3: the todo, at its first push
+                                  (wasm/set! todo (tl_push todo x)))
                          (wasm/set! keep 1)))))))
              (wasm/when keep
                (wasm/when (wasm/not= i j)
@@ -1909,6 +1995,8 @@
          (wasm/atomic-store :i32 (wasm/global-get TALLY_ZQ_N_OFF) j)       ;; releases the queue lock
          ;; THE ROUND
          (wasm/block fdone
+           ;; T3: a partition that listed nothing took no todo — no round (the tail's give of 0 gives nothing)
+           (wasm/br-if fdone (wasm/zero? todo))
            (wasm/loop fstep
              (wasm/set! k (wasm/i32-load (wasm/+ todo 4) :memory data))
              (wasm/when (wasm/= k 0)
@@ -2136,6 +2224,15 @@
                ep :- :i32 0
                left :- :i32 0
                lx :- :i32 0]
+         ;; T3 (2026-12-03), NOTHING PENDED: this thread's own chain empty and the shared stack read empty — the drain
+         ;; below would do nothing (chain 0 and own 0: no walk, no entry, no leftover; PEND already 0). Exact: the xchg it
+         ;; skips would have swapped 0 for 0, so this atomic load (seq-cst, as the xchg) reads the same write the xchg would
+         ;; have read and the drain linearizes there; a push racing after it is the next drain's, as it is when it lands
+         ;; just after the xchg. tl_flush_run calls the drain once per call and once per round, most of them with nothing
+         ;; pended (a pend is the full-queue refusal path, D59)
+         (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_PEND))
+           (wasm/when (wasm/zero? (wasm/atomic-load :i32 (wasm/global-get TALLY_ZP_HEAD_OFF)))
+             (wasm/return)))
          (wasm/set! chain (wasm/atomic-rmw-xchg :i32 (wasm/global-get TALLY_ZP_HEAD_OFF) 0))
          (wasm/set! own (wasm/global-get ThreadUnsafe_TALLY_PEND))
          (wasm/global-set ThreadUnsafe_TALLY_PEND 0)
@@ -2348,8 +2445,11 @@
          ;; a MANUAL-LIFETIME allocation (retire.vs rt_alloc_manual: the diff's sink, typedefs, eve.vs's scratch and hold
          ;; chunks — freed by hand) is no scope's
          (wasm/when (wasm/> (wasm/global-get rt_manual_hold) 0) (wasm/return))
-         ;; THE LAZY SCOPE: the innermost scope's first logged allocation materializes it (its record and log)
-         (tl_scope_mat_cur)
+         ;; THE LAZY SCOPE: the innermost scope's first logged allocation materializes it (its record and log).
+         ;; T3 / T6 (2026-12-03): tl_scope_mat_cur's test written here (its whole body, the same signed compare of the same
+         ;; two globals), so a note into an already materialized scope — every note but a scope's first — pays no call
+         (wasm/when (wasm/< (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
+           (tl_scope_mat))
          (wasm/set! lg (wasm/global-get ThreadUnsafe_TALLY_LOG))
          (wasm/when (wasm/zero? lg) (wasm/return))
          (wasm/set! n (wasm/i32-load (wasm/+ lg 4) :memory data))
@@ -3020,53 +3120,69 @@
 
      ;; the open scope keeps v (holds it); answers v. No scope open: the run's scope keeps it (tl_keep_run)
      (wasm/defn tally_scope_keep {:export true} [v]
-       (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH)) (wasm/return (tl_keep_run v)))
-       (wasm/when (tl_keep_skip v) (wasm/return v))
+       (tl_scope_keep_d v (tl_desc v)))
+     ;; T3 (2026-12-03), DERIVE ONCE: the keep with v's descriptor d = tl_desc(v) in hand. Before, one keep derived it three
+     ;; times — tl_keep_skip here, tl_keep_skip again inside tl_keep_in, tally_hold's — and tl_dn twice; now once (tl_desc is
+     ;; a pure read, so deriving it before the depth test changes nothing the test reads). tally_release's keepers
+     ;; (tl_keep_rel_d) pass the d they derived. The second skip test is gone: between the two only tl_scope_mat_cur runs
+     ;; (this thread's frame push and its log's chunk — no hold, drop or free of v), so on this thread the second answer was
+     ;; the first; another thread can change it only by tally_permanent's CAS to TALLY_CPERM, and then the hold below finds
+     ;; CPERM and changes nothing (tl_hold_one_dn's first arm), the slot records v, and the toss's drop of a CPERM block
+     ;; changes nothing (tl_drop_yd) — the same counts and the same frees as answering the second skip. Exact under THE
+     ;; DESCRIPTOR'S STABILITY (S1): the caller holds v (its pin, or its own hold) across the keep
+     (wasm/defn- tl_scope_keep_d [v d]
+       (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH)) (wasm/return (tl_keep_run_d v d)))
+       (wasm/when (tl_keep_skip_d d) (wasm/return v))
        (tl_scope_mat_cur)
-       (tl_keep_in (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v))
+       (tl_keep_in_d (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v d))
      ;; D58 MOVE 3 (E9): the strict keep -- 1 kept / 0 REFUSED, the refusal threaded out instead of swallowed.
      ;; The dedupe arms (skip / inline value already v / newest slot already v / the run scope's KEPT bit) answer
      ;; 1 WITHOUT a new hold, justified by the pairing invariant (a recorded slot owns exactly one count unit
      ;; from its recording hold until it is unrecorded at scope close, so count >= 1 stands and the flush's
      ;; claim CAS cannot fire). As defence in depth each dedupe arm validates the count word once and TRAPS on
      ;; 0 or CDEAD -- a pairing break announces itself instead of silently serving an unprotected value.
-     (wasm/defn- tl_keep_validate [v]
-       (wasm/let [d :- :i32 (tl_desc v)
-               c :- :i32 0]
+     ;; T3 (2026-12-03): the validation with v's descriptor d = tl_desc(v) in hand (the strict keeps derived it) — the same
+     ;; one count-word load and the same trap. tl_keep_validate itself had no other caller
+     (wasm/defn- tl_keep_validate_d [d]
+       (wasm/let [c :- :i32 0]
          (wasm/when (wasm/not= d 0)
            (wasm/set! c (tl_count_word d))
            (wasm/when (wasm/bit-or (wasm/zero? c) (wasm/= c (wasm/global-get TALLY_CDEAD)))
              (wasm/unreachable)))
          1))
+     ;; T3: the strict run keep derives v's descriptor once for its tests, its validation and its hold (tl_desc 2 -> 1;
+     ;; THE DESCRIPTOR'S STABILITY (S1): the caller holds v)
      (wasm/defn- tl_keep_run_strict [v]
        (wasm/let [d :- :i32 (tl_desc v)]
          (wasm/when (wasm/zero? d) (wasm/return 1))
          (wasm/when (wasm/= (tl_count_word d) (wasm/global-get TALLY_CPERM)) (wasm/return 1))
          (wasm/when (wasm/= (alloc_kstat_block_free v) 1) (wasm/return 0))   ;; dangling: nothing kept
          (wasm/when (tl_set_flag d (wasm/global-get TALLY_F_KEPT))
-           (wasm/drop (tl_keep_validate v))
+           (wasm/drop (tl_keep_validate_d d))
            (wasm/return 1))
-         (wasm/if (wasm/zero? (tally_hold v))
+         (wasm/if (wasm/zero? (tl_hold_dv v d))
            (wasm/do (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_KEPT))) 0)
            1)))
-     (wasm/defn- tl_keep_in_strict [s v]
+     ;; T3 (2026-12-03): tl_keep_in_strict with v's descriptor d in hand, its skip test already asked by its one caller
+     ;; (tally_scope_keep_strict, on the same d, with only tl_scope_mat_cur between: the argument at tl_scope_keep_d). Every
+     ;; tally_hold v is tl_hold_dv v d and every tl_keep_validate v is tl_keep_validate_d d (tl_desc 2-3 -> 0 here)
+     (wasm/defn- tl_keep_in_strict_d [s v d]
        (wasm/let [f :- :i32 0
                n :- :i32 0
                nf :- :i32 0]
          (wasm/when (wasm/zero? s) (wasm/return (tl_keep_run_strict v)))
-         (wasm/when (tl_keep_skip v) (wasm/return 1))
          (wasm/set! f (wasm/i32-load s :memory data))
          (wasm/when (wasm/zero? f)
-           (wasm/return (wasm/if (wasm/zero? (tally_hold v))
+           (wasm/return (wasm/if (wasm/zero? (tl_hold_dv v d))
                           0
                           (wasm/do (wasm/i32-store s (wasm/global-get TALLY_KEEP_INLINE) :memory data)
                                    (wasm/i32-store (wasm/+ s 16) v :memory data)
                                    1))))
          (wasm/when (wasm/= f (wasm/global-get TALLY_KEEP_INLINE))
            (wasm/if (wasm/= (wasm/i32-load (wasm/+ s 16) :memory data) v)
-             (wasm/do (wasm/drop (tl_keep_validate v)) (wasm/return 1))
+             (wasm/do (wasm/drop (tl_keep_validate_d d)) (wasm/return 1))
              (wasm/do
-               (wasm/when (wasm/zero? (tally_hold v)) (wasm/return 0))
+               (wasm/when (wasm/zero? (tl_hold_dv v d)) (wasm/return 0))
                (wasm/set! nf (tl_keep_block 0))
                (wasm/drop (tally_hold nf))
                (wasm/i32-store (wasm/+ nf 16) 1 :memory data)
@@ -3079,9 +3195,9 @@
          (wasm/set! n (wasm/i32-load (wasm/+ f 16) :memory data))
          (wasm/when (wasm/> n 0)
            (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/+ f 24) (wasm/shl (wasm/- n 1) 2)) :memory data) v)
-             (wasm/drop (tl_keep_validate v))
+             (wasm/drop (tl_keep_validate_d d))
              (wasm/return 1)))
-         (wasm/when (wasm/zero? (tally_hold v)) (wasm/return 0))
+         (wasm/when (wasm/zero? (tl_hold_dv v d)) (wasm/return 0))
          (wasm/when (wasm/>=u n (wasm/i32-load (wasm/+ f 20) :memory data))
            (wasm/set! nf (tl_keep_block f))
            (wasm/drop (tally_hold nf))
@@ -3092,11 +3208,16 @@
          (wasm/i32-store (wasm/+ (wasm/+ f 24) (wasm/shl n 2)) v :memory data)
          (wasm/i32-store (wasm/+ f 16) (wasm/+ n 1) :memory data)
          1))
+     ;; T3: v's descriptor derived once for the skip test and tl_keep_in_strict_d (before: tl_keep_skip here, again inside
+     ;; tl_keep_in_strict, and each tally_hold / tl_keep_validate). The depth-0 arm is unchanged (tl_keep_run_strict derives
+     ;; its own, once)
      (wasm/defn tally_scope_keep_strict {:export true} [v]
-       (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH)) (wasm/return (tl_keep_run_strict v)))
-       (wasm/when (tl_keep_skip v) (wasm/return 1))
-       (tl_scope_mat_cur)
-       (tl_keep_in_strict (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v))
+       (wasm/let [d :- :i32 0]
+         (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH)) (wasm/return (tl_keep_run_strict v)))
+         (wasm/set! d (tl_desc v))
+         (wasm/when (tl_keep_skip_d d) (wasm/return 1))
+         (tl_scope_mat_cur)
+         (tl_keep_in_strict_d (wasm/global-get ThreadUnsafe_TALLY_SCOPE) v d)))
      ;; the handout, strict (E9/E11): inside the writer's pin the pin keeps it (1, nothing recorded); outside,
      ;; the strict keep's answer.
      (wasm/defn tally_handout_strict {:export true} [v]
@@ -3107,13 +3228,16 @@
      ;; a value no scope need keep: no block, or a PERMANENT one (its count all ones: a table's, a cache's, an interned
      ;; literal — never freed). MEASURED (L24 R6): 46,684,738 of 47,283,856 keeps of a block in one window were of these
      (wasm/defn- tl_keep_skip [v]
-       (wasm/let [d :- :i32 (tl_desc v)]   ;; once: tl_is_block is this same descriptor's existence
-         (wasm/when (wasm/zero? d) (wasm/return 1))
-         ;; THE SPIKE, U1_DERIVE set (header-map.vs U1_OFF 972): 22f1b1c132^ tally.vs:2083, the count read with its own
-         ;; page derivation; clear (the default): Unit 1's, one plain load added
-         (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
-           (wasm/= (tl_count_word d) (wasm/global-get TALLY_CPERM))
-           (tl_keep_skip_dn d (tl_dn d)))))
+       (tl_keep_skip_d (tl_desc v)))   ;; once: tl_is_block is this same descriptor's existence
+     ;; T3 (2026-12-03): tl_keep_skip's body with v's descriptor d = tl_desc(v) in hand (0: no block), unchanged — the keeps
+     ;; that derived d for their hold too ask through it
+     (wasm/defn- tl_keep_skip_d [d]
+       (wasm/when (wasm/zero? d) (wasm/return 1))
+       ;; THE SPIKE, U1_DERIVE set (header-map.vs U1_OFF 972): 22f1b1c132^ tally.vs:2083, the count read with its own
+       ;; page derivation; clear (the default): Unit 1's, one plain load added
+       (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+         (wasm/= (tl_count_word d) (wasm/global-get TALLY_CPERM))
+         (tl_keep_skip_dn d (tl_dn d))))
      ;; the same with the block's descriptor d (non-zero) and its geometry n in hand (T1 item 5: the close path derives
      ;; them once, tally_scope_close)
      (wasm/defn- tl_keep_skip_dn [d n]
@@ -3125,31 +3249,39 @@
      ;; close it). MEASURED without it (chain-p3b, gen-0's smoke): the compile verb opens no scope, a deref there kept
      ;; nothing, and the next write's flush freed what the analyzer still read — `Unable to resolve symbol: x`
      (wasm/defn- tl_keep_run [v]
-       (wasm/let [d :- :i32 (tl_desc v)]
-         (wasm/when (wasm/zero? d) (wasm/return v))
-         (wasm/when (wasm/= (tl_count_word d) (wasm/global-get TALLY_CPERM)) (wasm/return v))   ;; permanent: nothing to keep
-         (wasm/when (wasm/= (alloc_kstat_block_free v) 1) (wasm/return v))   ;; a dangling reference is its caller's
-         (wasm/when (tl_set_flag d (wasm/global-get TALLY_F_KEPT)) (wasm/return v))
-         ;; THE REFUSED HOLD: the run-kept bit is this keep's record — taken back when the hold is refused (a block a flush
-         ;; claimed after the free test above), so no later keep reads the bit and skips its own hold
-         (wasm/when (wasm/zero? (tally_hold v))
-           (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_KEPT))))
-         v))
+       (tl_keep_run_d v (tl_desc v)))
+     ;; T3 (2026-12-03): the run's keep with v's descriptor d = tl_desc(v) in hand — tl_keep_run's body from its d on, its
+     ;; hold through tl_hold_dv v d (tally_hold derived d a second time: tl_desc 2 -> 1 a keep, and 0 more for a caller
+     ;; that passes its own d: tl_scope_keep_d's depth-0 arm, tally_store_rel, the read floor). Exact under THE DESCRIPTOR'S
+     ;; STABILITY (S1): the caller holds v across the keep
+     (wasm/defn- tl_keep_run_d [v d]
+       (wasm/when (wasm/zero? d) (wasm/return v))
+       (wasm/when (wasm/= (tl_count_word d) (wasm/global-get TALLY_CPERM)) (wasm/return v))   ;; permanent: nothing to keep
+       (wasm/when (wasm/= (alloc_kstat_block_free v) 1) (wasm/return v))   ;; a dangling reference is its caller's
+       (wasm/when (tl_set_flag d (wasm/global-get TALLY_F_KEPT)) (wasm/return v))
+       ;; THE REFUSED HOLD: the run-kept bit is this keep's record — taken back when the hold is refused (a block a flush
+       ;; claimed after the free test above), so no later keep reads the bit and skips its own hold
+       (wasm/when (wasm/zero? (tl_hold_dv v d))
+         (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_KEPT))))
+       v)
 
      ;; scope s keeps v (answers v). The newest value s kept is kept once however often it is handed out again (a loop
-     ;; that derefs an unchanged atom keeps one slot); s 0 is the run's scope
-     (wasm/defn- tl_keep_in [s v]
+     ;; that derefs an unchanged atom keeps one slot); s 0 is the run's scope.
+     ;; T3 (2026-12-03): tl_keep_in became tl_keep_in_d — v's descriptor d = tl_desc(v) in hand from its one caller
+     ;; (tl_scope_keep_d), which asked the skip test on that d; the second test here is gone (the argument at
+     ;; tl_scope_keep_d), and each tally_hold v is tl_hold_dv v d (tally_hold's own body, tl_desc not re-derived: THE
+     ;; DESCRIPTOR'S STABILITY, S1 — the caller holds v)
+     (wasm/defn- tl_keep_in_d [s v d]
        (wasm/let [f :- :i32 0
                n :- :i32 0
                nf :- :i32 0]
-         (wasm/when (wasm/zero? s) (wasm/return (tl_keep_run v)))
-         (wasm/when (tl_keep_skip v) (wasm/return v))
+         (wasm/when (wasm/zero? s) (wasm/return (tl_keep_run_d v d)))
          (wasm/set! f (wasm/i32-load s :memory data))   ;; the frame's keep word: 0 none, KEEP_INLINE one kept inline, else a block
          (wasm/when (wasm/zero? f)
            ;; D7-32 (the lazy keep): the scope's FIRST keep stores the value INLINE in the frame — no class-5 block.
            ;; The value's hold is taken below (a refused hold records nothing, rule 2), so the frame's inline word is
            ;; written only after the hold took.
-           (wasm/if (wasm/zero? (tally_hold v))
+           (wasm/if (wasm/zero? (tl_hold_dv v d))
              (wasm/return v)
              (wasm/do (wasm/i32-store s (wasm/global-get TALLY_KEEP_INLINE) :memory data)
                       (wasm/i32-store (wasm/+ s 16) v :memory data)
@@ -3161,7 +3293,7 @@
              (wasm/return v)
              (wasm/do
                ;; THE REFUSED HOLD before the promotion: a refused v leaves the scope inline as it was
-               (wasm/when (wasm/zero? (tally_hold v)) (wasm/return v))
+               (wasm/when (wasm/zero? (tl_hold_dv v d)) (wasm/return v))
                (wasm/set! nf (tl_keep_block 0))
                (wasm/drop (tally_hold nf))              ;; the thread's hold of the new block
                (wasm/i32-store (wasm/+ nf 16) 1 :memory data)               ;; count: 1 slot now
@@ -3178,7 +3310,7 @@
            (wasm/when (wasm/= (wasm/i32-load (wasm/+ (wasm/+ f 24) (wasm/shl (wasm/- n 1) 2)) :memory data) v)
              (wasm/return v)))
          ;; THE REFUSED HOLD: the hold before the record — a refused one leaves the scope as it was (no slot, no growth)
-         (wasm/when (wasm/zero? (tally_hold v)) (wasm/return v))
+         (wasm/when (wasm/zero? (tl_hold_dv v d)) (wasm/return v))
          (wasm/when (wasm/>=u n (wasm/i32-load (wasm/+ f 20) :memory data))
            ;; full: a new keep block holding the old one (its slot 0) — the thread's hold moves to it and the frame's keep
            ;; word follows it (a raw word)
@@ -3281,32 +3413,43 @@
      ;; THE READ FLOOR's (bottom 2: an in-place store's old, pstore — kept until the toss of the lowest depth a frame that
      ;; read such a slot uncounted still runs at, tl_floor_rel) — and v lives until that scope's toss (the run's: never);
      ;; then the holder's hold goes
+     ;; T3 (2026-12-03), DERIVE ONCE: v's descriptor d = tl_desc(v) derived once for the whole release. Before, each of
+     ;; tl_is_block, tl_is_logged, tl_is_logheld, tl_counted (once or twice), the keeper's skip tests and hold, and
+     ;; tally_drop derived it again — a counted release kept by its innermost scope paid tl_desc ~7 times, a plain read-floor
+     ;; release 4; now once. Each test is the same atomic load of the same FLAGS word in the same order (tl_has_d), each
+     ;; keep the same body (tl_keep_rel_d and below), the drop tally_drop's own body (tl_drop_dv: tally_drop v is
+     ;; (if (zero? (tl_drop_y v)) 0 1)). Exact under THE DESCRIPTOR'S STABILITY (S1): the raw holder letting v go holds it
+     ;; until this call's own drop, which is the release's last step
      (wasm/defn tally_release {:export true} [v bottom]
-       (wasm/when (wasm/zero? (tl_is_block v)) (wasm/return 0))
-       ;; THE LOG'S HOLD (Unit E): a block an open log still notes is that log's until its close — every frame that may
-       ;; still read it runs inside the log's scope — so the holder's count simply goes (a log-held block), or there is
-       ;; nothing to do (one no holder counted: the log frees it at its close). MEASURED before (the Unit D builder): the
-       ;; run's scope kept every value a raw holder let go — each new number's box the int memo evicted (one 32-B block a
-       ;; `swap!` of a counter), each future (the core's " vs-yield-scope" row), each agent action's held sends, each
-       ;; watch map add-watch / remove-watch replaced
-       (wasm/when (tl_is_logged v)
-         (wasm/when (tl_is_logheld v) (wasm/drop (tally_drop v)) (wasm/return 0))
-         (wasm/when (wasm/zero? (tl_counted v)) (wasm/return 0)))
-       ;; a value no holder ever counted (stored by a path the store rule did not see) is only kept: a drop would free it
-       (wasm/when (wasm/zero? (tl_counted v))
-         ;; THE READ FLOOR: whoever holds a value no holder counted is unknown — bottom 2 keeps it for the run here, so
-         ;; tl_floor_rel needs no count test of its own
-         (wasm/drop (tl_keep_rel v (wasm/select 1 bottom (wasm/= bottom 2))))
-         (wasm/return 0))
-       (wasm/drop (tl_keep_rel v bottom))
-       (tally_drop v))
+       (wasm/let [d :- :i32 (tl_desc v)]
+         (wasm/when (wasm/zero? d) (wasm/return 0))   ;; tl_is_block v
+         ;; THE LOG'S HOLD (Unit E): a block an open log still notes is that log's until its close — every frame that may
+         ;; still read it runs inside the log's scope — so the holder's count simply goes (a log-held block), or there is
+         ;; nothing to do (one no holder counted: the log frees it at its close). MEASURED before (the Unit D builder): the
+         ;; run's scope kept every value a raw holder let go — each new number's box the int memo evicted (one 32-B block a
+         ;; `swap!` of a counter), each future (the core's " vs-yield-scope" row), each agent action's held sends, each
+         ;; watch map add-watch / remove-watch replaced
+         (wasm/when (tl_has_d d (wasm/global-get TALLY_F_LOGGED))   ;; tl_is_logged v
+           (wasm/when (tl_has_d d (wasm/global-get TALLY_F_LOGHELD)) (wasm/drop (tl_drop_dv v d)) (wasm/return 0))
+           (wasm/when (wasm/zero? (tl_has_d d (wasm/global-get TALLY_F_PUB))) (wasm/return 0)))
+         ;; a value no holder ever counted (stored by a path the store rule did not see) is only kept: a drop would free it
+         (wasm/when (wasm/zero? (tl_has_d d (wasm/global-get TALLY_F_PUB)))   ;; tl_counted v
+           ;; THE READ FLOOR: whoever holds a value no holder counted is unknown — bottom 2 keeps it for the run here, so
+           ;; tl_floor_rel needs no count test of its own
+           (wasm/drop (tl_keep_rel_d v d (wasm/select 1 bottom (wasm/= bottom 2))))
+           (wasm/return 0))
+         (wasm/drop (tl_keep_rel_d v d bottom))
+         (wasm/if (wasm/zero? (tl_drop_dv v d)) 0 1)))   ;; tally_drop v
 
      ;; the release's keeper: the thread's innermost scope (bottom 0: materialized when it must keep v), the run's (bottom
-     ;; 1), or THE READ FLOOR's (bottom 2, pstore: tl_floor_rel)
-     (wasm/defn- tl_keep_rel [v bottom]
+     ;; 1), or THE READ FLOOR's (bottom 2, pstore: tl_floor_rel).
+     ;; T3: tl_keep_rel became tl_keep_rel_d (its one caller is tally_release), v's descriptor d in hand: tl_keep_run v ->
+     ;; tl_keep_run_d v d, tally_scope_keep v -> tl_scope_keep_d v d (tally_scope_keep's own body), tl_floor_rel ->
+     ;; tl_floor_rel_d
+     (wasm/defn- tl_keep_rel_d [v d bottom]
        (wasm/if (wasm/= bottom 2)
-         (tl_floor_rel v)
-         (wasm/if (wasm/not= bottom 0) (tl_keep_run v) (tally_scope_keep v))))
+         (tl_floor_rel_d v d)
+         (wasm/if (wasm/not= bottom 0) (tl_keep_run_d v d) (tl_scope_keep_d v d))))
 
      ;; ── THE READ FLOOR (bottom 2: pstore's release narrowed from the run to the scope of the task) ──────────────────────
      ;; An in-place store (pstore: a builder's slot, a stream's) lets go of old, which a frame may still hold UNCOUNTED: a
@@ -3354,22 +3497,25 @@
      ;;     for a first keep, no block), dropped by that scope's own toss — no chain, no walk;
      ;;   - a lower mark: the floor chain (tl_floor_keep), dropped at that depth's toss (tl_floor_toss);
      ;;   - the run's mark (bit 0): the run keeps v.
-     (wasm/defn- tl_floor_rel [v]
+     ;; T3 (2026-12-03): tl_floor_rel became tl_floor_rel_d (its one caller is tl_keep_rel_d), v's descriptor vd in hand;
+     ;; each keeper is its _d body with vd (tl_keep_run_d, tl_scope_keep_d, tl_floor_keep_d), the arms' order unchanged.
+     ;; The local d (this thread's depth) keeps its name; the descriptor is vd here
+     (wasm/defn- tl_floor_rel_d [v vd]
        (wasm/let [d :- :i32 (wasm/global-get ThreadUnsafe_TALLY_DEPTH)
                m :- :i32 (wasm/global-get ThreadUnsafe_TALLY_RMASK)
                t :- :i32 0]
          ;; (a value no holder counted never comes here: tally_release's uncounted arm keeps it for the run)
-         (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_MAIN)) (wasm/return (tl_keep_run v)))
+         (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_MAIN)) (wasm/return (tl_keep_run_d v vd)))
          (wasm/when (wasm/not= (wasm/atomic-load :i32 (wasm/global-get TALLY_MT_OFF)) 0)
            (wasm/when (wasm/not= (wasm/atomic-rmw-cas :i32 (wasm/global-get TALLY_UNITS_OFF) 0 0)
                                  (wasm/global-get ThreadUnsafe_TALLY_OWNU))
-             (wasm/return (tl_keep_run v))))
+             (wasm/return (tl_keep_run_d v vd))))
          (wasm/when (wasm/zero? m) (wasm/return v))
          (wasm/set! t (wasm/i32-ctz m))
          (wasm/when (wasm/>u t d) (wasm/set! t d))
-         (wasm/when (wasm/zero? t) (wasm/return (tl_keep_run v)))
-         (wasm/when (wasm/= t d) (wasm/return (tally_scope_keep v)))
-         (tl_floor_keep v t)))
+         (wasm/when (wasm/zero? t) (wasm/return (tl_keep_run_d v vd)))
+         (wasm/when (wasm/= t d) (wasm/return (tl_scope_keep_d v vd)))
+         (tl_floor_keep_d v vd t)))
 
      ;; a unit opens / closes on this thread (program_runtime.vs rt-unit-begin / rt-unit-end): counted on the slab and on
      ;; the thread (THE GATE above); a thread that is not the run's main also raises TALLY_MT_OFF (once: a plain load
@@ -3399,17 +3545,20 @@
        (wasm/global-set ThreadUnsafe_TALLY_MAIN 1)
        0)
 
-     ;; the floor chain keeps v until the toss of depth t (answers v); a refused hold keeps nothing, as tl_keep_in
-     (wasm/defn- tl_floor_keep [v t]
+     ;; the floor chain keeps v until the toss of depth t (answers v); a refused hold keeps nothing, as tl_keep_in.
+     ;; T3 (2026-12-03): tl_floor_keep became tl_floor_keep_d (its one caller is tl_floor_rel_d), v's descriptor vd in hand:
+     ;; the skip test, the run's keep and the hold read it (tl_keep_skip_d, tl_keep_run_d, tl_hold_dv — each the same body
+     ;; with tl_desc not re-derived; tl_desc 3 -> 0 here), S1: the releasing holder holds v
+     (wasm/defn- tl_floor_keep_d [v vd t]
        (wasm/let [f :- :i32 (wasm/global-get ThreadUnsafe_TALLY_FLR)
                n :- :i32 0
                nf :- :i32 0]
-         (wasm/when (tl_keep_skip v) (wasm/return v))
+         (wasm/when (tl_keep_skip_d vd) (wasm/return v))
          ;; the chain's order, defended: a newest block deeper than t is never there (see above); were it, the run keeps v
          (wasm/when (wasm/bit-and (wasm/not= f 0) (wasm/>u (wasm/i32-load (wasm/+ f 8) :memory data) t))
-           (wasm/return (tl_keep_run v)))
+           (wasm/return (tl_keep_run_d v vd)))
          ;; THE REFUSED HOLD: the hold before the record
-         (wasm/when (wasm/zero? (tally_hold v)) (wasm/return v))
+         (wasm/when (wasm/zero? (tl_hold_dv v vd)) (wasm/return v))
          (wasm/when (wasm/bit-or (wasm/zero? f) (wasm/not= (wasm/i32-load (wasm/+ f 8) :memory data) t))
            ;; a block of depth t over the chain: it holds the older newest block in its slot 0 (the thread's hold moves to it)
            (wasm/set! nf (tl_keep_block f))
@@ -3487,10 +3636,14 @@
          (wasm/when (wasm/not= d 0)
            (wasm/when (wasm/zero? (wasm/bit-and (tl_word d) (wasm/bit-or (wasm/global-get TALLY_F_PUB) (wasm/global-get TALLY_F_LOGGED))))
              (wasm/set! run 1)))
-         ;; old passed 0, as pstore's tally_store call: c holds new and drops nothing — old's release is below
-         (wasm/when (wasm/zero? (tally_store c 0 new)) (wasm/return 0))
+         ;; old passed 0, as pstore's tally_store call: c holds new and drops nothing — old's release is below.
+         ;; T3 (2026-12-03): new's descriptor d, derived above, is handed to the store (tl_store's dnw: tally_store's own
+         ;; body, which derived it once more for new's hold; d may be 0, which is what that derivation answered for no
+         ;; block) and to the run's keep (tl_keep_run_d: tl_keep_run's body, which derived it twice — its own and its
+         ;; hold's). tl_desc 4 -> 1 on a run-kept store, 2 -> 1 on the others. S1: the caller holds new across the store
+         (wasm/when (wasm/zero? (tl_store c 0 new d)) (wasm/return 0))
          (wasm/i32-store a new :memory data)
-         (wasm/when run (wasm/drop (tl_keep_run new)))
+         (wasm/when run (wasm/drop (tl_keep_run_d new d)))
          (wasm/drop (tally_release old 2))
          1))
 
@@ -3712,10 +3865,12 @@
          ;; THE SPIKE, U1_DERIVE (m): set -> 22f1b1c132^'s hold body on the close's one descriptor (tl_hold_d_u0: per-field
          ;; derivation, the free check always, the full push filter, always-counted stats); clear -> Unit 1's tl_hold_d.
          ;; The shared vd is T1 item 5's, the handover's share, so it stays in both
+         ;; T3 (2026-12-03): the clear arm takes the close's vn too (tl_hold_dn: tl_hold_d's body after its two first steps,
+         ;; vd = 0 — answered above, never here — and n = tl_dn vd, which vn already is): tl_dn 2 -> 1 a close
          (wasm/when (wasm/zero? h)
            (wasm/set! h (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
                           (tl_hold_d_u0 v vd)
-                          (tl_hold_d v vd))))   ;; 0 when refused (THE REFUSED HOLD)
+                          (tl_hold_dn v vd vn))))   ;; 0 when refused (THE REFUSED HOLD)
          (wasm/when (wasm/zero? h)
            ;; THE REFUSED HOLD: today's path — the toss, the keep's own (refused again) hold attempt, no drop
            (wasm/drop (tally_scope_toss d))
@@ -3725,7 +3880,10 @@
          (wasm/if (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_DEPTH))
            ;; THE SPIKE, U1_DERIVE (m): set -> tl_drop_yd_u0 (22f1b1c132^'s drop on the close's one descriptor); clear ->
            ;; Unit 1's tl_drop_yd, unchanged
-           (wasm/do (wasm/drop (tl_keep_run v))
+           ;; T3: the run's keep on the close's vd (tl_keep_run_d: tl_keep_run's body, its own tl_desc and its hold's not
+           ;; re-derived — tl_desc 2 -> 0 here). v is held by h across the toss (the drop below gives that hold back), the
+           ;; same S1 the drop's vd already relies on
+           (wasm/do (wasm/drop (tl_keep_run_d v vd))
                     (wasm/drop (wasm/if (wasm/bit-and m (wasm/global-get U1_DERIVE))
                                  (tl_drop_yd_u0 v vd)
                                  (tl_drop_yd v vd vn))))
