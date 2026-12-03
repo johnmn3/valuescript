@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 20262913,
-  "sha256": "3fc5dd85cc65685e573caf59b8a536bb995f8b95436dca20595ffde8b32b7755",
+  "bytes": 20263011,
+  "sha256": "001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,11 +16,11 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 30689
+    "published": 30691
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "f3b30965e1494e15691031ff5dab8eade05f1db8324e40abe0583fe13dd88158",
+    "sha256": "7d4bd783f20d3b59b69f1f42cebac5ab3af86c276da86b30ab4b322c2d35d497",
     "rows": 10440,
     "bytes": 545360,
     "sigSourceDefault": 7084
@@ -7372,7 +7372,7 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "e349fdded044cbcd5ba3305f59ac82d5e622a845",
+    "sourceCommit": "be9cbb4c03b9aadde7d0e915231eeac1028f2684",
     "corpus": {
       "vs/src/vs/reader.vs": "1a509011c5b63182300df1468e869fab1c4d989c832ee5c7a2f3eec1fec53281",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
@@ -7389,10 +7389,10 @@
       "vs/src/vs/wasm/encode.vs": "73f8f06cbf7d0ba66193ec6d21e1c2fe9738665108248e2e4d9c72d06790d78b"
     },
     "template": {
-      "sha256": "cfcc89c5e4a7137762566dde183a2d9066c1ccaf81ac2d87a8cae9c24a13fa27",
-      "bytes": 1893732,
+      "sha256": "263a0a4637cbfb064148f59b17fb3abea02a1ba28c61fa766eb3423d2cde676e",
+      "bytes": 1893810,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955"
+      "wasSha256": "3fc5dd85cc65685e573caf59b8a536bb995f8b95436dca20595ffde8b32b7755"
     },
     "method": "by-form",
     "records": 8019,
