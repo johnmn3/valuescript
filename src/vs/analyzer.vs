@@ -5202,6 +5202,14 @@
   (cond
     (nil? q) "unknown"
     (= q "vs.core/rt-typed-t") "pure"
+    ;; P1 record-struct (2026-12-03): a record's (and a deftype's) T--vs-new is now (let [s (rt-struct-alloc-t …)]
+    ;; (rt-struct-set-mut s i f) … s) — a fresh block written field by field before it is answered; the writes reach no
+    ;; block but the one just allocated (every caller is a generated constructor: macros.vs -leg-slab-body, this file's
+    ;; lit-typed-build, core's tuple builders), so the factory stays pure as rt-typed-t's was. MEASURED risk before: the
+    ;; R8 row's (->Stats …) in a fold step left F1 unknown and the ROW site unplanned (the FLAT U4b note above)
+    (= q "vs.core/rt-struct-alloc-t") "pure"
+    (= q "vs.core/rt-struct-set-mut") "pure"
+    (= q "vs.core/rt-struct-get") "pure"
     (string-starts-with? q "clojure.core/") (f1-core-verdict (substring-from q 13))
     (string-starts-with? q "clojure.string/") (if (f1-string-pure? (substring-from q 15)) "pure" "unknown")
     :else (f1-verdict-of q)))
