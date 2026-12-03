@@ -1,9 +1,9 @@
 vs-record 1
 name vs.interop/class-name-of
 source src/vs/interop.vs
-span sha256:b51538482d4ac686583976138b38b31174eabd7ebfc6ce4463042ec2e920bc72 4384
+span sha256:193c85bd4fbe5706a74cee0800b4af9cc798f8d01b1d097b0b329710b3f1e7ba 4787
 order 1000000
-module fn fn.wasm sha256:ce77b318952e24651f619c52cd3f2fc0df49cd564c53b233b776d18a72c9816f 6832 kind=1 arity=65
+module fn fn.wasm sha256:ef42f24874fa4add66362c0a40d56991101e4f8d69485cbd33e3e63242733687 6832 kind=1 arity=65
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -30,10 +30,10 @@ leaf fn 22 "vs.core/prog-h-struct?"
 leaf fn 23 "vs.core/prog-h-vs-type"
 leaf fn 24 "string?"
 leaf fn 25 "map?"
-leaf fn 26 "clojure.core/Delay"
-leaf fn 27 "clojure.lang.Delay"
-leaf fn 28 "sorted?"
-leaf fn 29 "clojure.lang.PersistentTreeMap"
+leaf fn 26 "sorted?"
+leaf fn 27 "clojure.lang.PersistentTreeMap"
+leaf fn 28 "clojure.core/Delay"
+leaf fn 29 "clojure.lang.Delay"
 leaf fn 30 "vs.core/rt-array-map?"
 leaf fn 31 "clojure.lang.PersistentArrayMap"
 leaf fn 32 "clojure.lang.PersistentHashMap"
@@ -87,4 +87,4 @@ leaf fn 79 "vs.core/-volatile?"
 leaf fn 80 "clojure.lang.Volatile"
 leaf fn 81 "java.lang.Object"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

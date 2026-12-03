@@ -7,4 +7,4 @@ module fn fn.wasm sha256:984d0fe03a254afc68f4daab1d765381d257b5b7548ae7c4db36b26
 leaf fn 0 "java.util.zip.CRC32/-p32"
 leaf fn 1 "lookup-value"
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

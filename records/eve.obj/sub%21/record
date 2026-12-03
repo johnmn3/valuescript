@@ -63,4 +63,4 @@ leaf fn 37 "eve.deftype-proto.alloc/-sio-cas-i32!"
 leaf fn 38 "=="
 inline eve.obj/update-i32-field!
 layout value collection
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca,a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

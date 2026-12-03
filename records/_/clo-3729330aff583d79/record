@@ -6,4 +6,4 @@ module clo-3729330aff583d79 clo-3729330aff583d79.wasm sha256:9b97d4763d963c81887
 leaf clo-3729330aff583d79 0 "rest"
 leaf clo-3729330aff583d79 1 "clo-cf45d434add10724"
 layout value collection
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb
