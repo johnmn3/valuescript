@@ -76,6 +76,13 @@
 (defn kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
 (defn record-field [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
 (defn protocol-mono [n] (let [t (T1. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t i))) acc))))
+;; the same reads with the accumulator kept below 1024 (bit-and), so no row pays a Long box an operation: an accumulator
+;; past 65,535 is a fresh box each `+` — MEASURED (2026-12-03, pair 08eb915035051988, native): (+ a (nth v (rem i 1000)))
+;; 597 ns an operation, its bit-and twin 122 — and that box hid the lookup levers (kw-lookup-big -3 % against main)
+(defn kw-lookup-small [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-and (+ acc (:k7 m)) 1023)) acc)))
+(defn map-get-int-small [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-and (+ acc (get m (rem i 1000))) 1023)) acc)))
+(defn protocol-small [n] (let [t (T1. 3)] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-and (+ acc (pm t i)) 1023)) acc))))
+(defn record-field-small [n r] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (bit-and (+ acc (:a r)) 1023)) acc)))
 
 (defn med [v] (nth (sort v) (quot (count v) 2)))
 
@@ -109,6 +116,10 @@
     (row "t1-kw-lookup" n #(kw-lookup n m3))
     (row "t1-record-field" n #(record-field n rr))
     (row "t1-protocol-mono" n #(protocol-mono n))
+    (row "kw-lookup-small" n #(kw-lookup-small n m16))
+    (row "map-get-int-small" n #(map-get-int-small n m))
+    (row "protocol-small" n #(protocol-small n))
+    (row "record-field-small" n #(record-field-small n rr))
     (println "DONE")))
 
 (when (seq *command-line-args*) (apply -main *command-line-args*))
