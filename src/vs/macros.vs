@@ -2093,7 +2093,11 @@
   (let [names (-leg-field-names (-fnth form 2))
         n     (vs.form-runtime/formCount names)
         slab  (-leg-slab? n mut kind (-val-eq (reader-symbol-name cellctor) "prog-h-field-cell"))
-        lay   (if slab (-leg-layout qname names hints) nil)
+        ;; P1 record-struct: a record's fields are all REF slots (code 4) whatever their hints — the hint still coerces the
+        ;; value at construction (-leg-coerce), and the slot hands back exactly the value the record map held (a code-2
+        ;; slot reads an integral double back as a Long: the C11 note at core.vs prog-h-tup-class)
+        lhints (if (= kind 1) (-vec0) hints)
+        lay   (if slab (-leg-layout qname names lhints) nil)
         ;; the type's WORD (L20, C3): eve's from the qualified name, the index of every method table (program_runtime.vs
         ;; THE METHOD TABLES); a struct holds it @+4, a typed map in its mark
         tw    (vs.core/rt-type-word qname)
@@ -2143,7 +2147,7 @@
                                                (-list3 (-sym "def") (-sym (str tname "--vs-shape"))
                                                        (-list5 (vs.reader-host/sym "prog-h-rec-shape!" "vs.core") qname
                                                                (-make-vector (-acc-into (-acc0) names))
-                                                               (-leg-hint-codes hints n)
+                                                               (-leg-hint-codes lhints n)
                                                                (-sym (str tname "--vs-mat"))))))
                                       (-acc2 (-sym "do")
                                              tdef))
