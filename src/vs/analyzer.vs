@@ -11642,13 +11642,16 @@
     :else acc))
 (defn h8-has? [acc nm]
   (let [n (form-count acc)] (loop [i 0] (if (< i n) (if (= (form-nth acc i) nm) true (recur (+ i 1))) false))))
+;; core-var?: the name is a var core defines. f1-core-head? answers only that no local, def, refer or macro takes the name,
+;; which a class name passes too: (is (thrown? Exception …)) in a doseq hoisted Exception__h8 into the class's place
+;; (MEASURED 2026-12-03, pair 108b46f9caca0f1a: doseq_cursor_test WALLED `run: form 44 Exception`)
 (defn h8-cand? [x locals ns]
   (if (reader-symbol? x)
     (let [nm (reader-symbol-name x)]
       (if (or (= nm "nil") (= nm "true") (= nm "false") (= nm "&") (= nm "recur")
               (if (> (count nm) 1) (= (subs nm 0 1) "*") false))
         false
-        (f1-core-head? x nm locals ns)))
+        (if (core-var? nm) (f1-core-head? x nm locals ns) false)))
     false))
 ;; the hoistable names x reads as values, onto acc (a vector form of strings, each once)
 (defn h8-collect [x acc locals ns]
@@ -11702,7 +11705,12 @@
               (let [body (loop [i 2 a (accumulator-2 (form-nth f 0) bv)]
                            (if (< i n) (recur (+ i 1) (reader-accum-push a (h8-sub (form-nth f i) names l2 ns))) a))
                     l2f (make-list body)
-                    kids (zh-walk-kids l2f (f1-form-locals l2f locals) ns)
+                    ;; the kids are walked with each <name>__h8 a local, as it is inside the let this site wraps them in
+                    ;; (walked without, a nested site reads the name as no local: clojure_string_test WALLED `run: form 13
+                    ;; str__h8` on pair 108b46f9caca0f1a)
+                    lh (let [c (form-count names)]
+                         (loop [i 0 l locals] (if (< i c) (recur (+ i 1) (vs.macros/add-binding-locals (h8-local (form-nth names i)) l)) l)))
+                    kids (zh-walk-kids l2f (f1-form-locals l2f lh) ns)
                     lp (if (nil? kids) l2f (make-list kids))
                     binds (let [c (form-count names)]
                             (loop [i 0 a (reader-accum-new)]
