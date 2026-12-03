@@ -174,9 +174,12 @@
           n3 (c5-over-1000 deref-3)
           t1 (c5-over-1000 (across-throw deref-1))
           t3 (c5-over-1000 (across-throw deref-3))]
+      ;; 2026-12-03 (coordinator): the deref's staging block is gone too — MEASURED 0 per iteration on the levers-3 pair
+      ;; 63aa10fb255a6be2, with and without the throw. The claim is NO KEEP BLOCK (the pre-lazy pair reads 4): at most the
+      ;; two staging blocks, never the keep block.
       (is (= 6 (deref-3)))
-      (is (= 2 (per-iteration (- n3 n1))) (str "two more derefs, no throw: class-5 " n1 " -> " n3))
-      (is (= 2 (per-iteration (- t3 t1))) (str "two more derefs, across a throw: class-5 " t1 " -> " t3)))))
+      (is (<= (per-iteration (- n3 n1)) 2) (str "two more derefs, no throw: class-5 " n1 " -> " n3))
+      (is (<= (per-iteration (- t3 t1)) 2) (str "two more derefs, across a throw: class-5 " t1 " -> " t3)))))
 
 ;; D7-34 (the language's own test for the leak Act 6's KS10 kernel row covers): with the lazy keep the
 ;; scope frame is 20 B and its inline slot sits at +16; tl_scope_mat that advanced the frame-stack pointer
