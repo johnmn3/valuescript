@@ -12564,44 +12564,60 @@
 ;;   accumulator feeds and exits (w5-t1-tail-ok?); and the counts pair (THE BAIL ENTRY): no hold imports, or the boxed copy
 ;;   holds the accumulator (w5-hold-loop-slot? — in a scoped frame every slab-offset binding of a loop that opens its
 ;;   iteration's scope)
+;; VS_RUNG=why under VS_T1=1: a `T1-OFF <frame> <what>` line for each loop of a rung frame the plan refuses, naming the
+;; first condition that refused it — gate (the frame's T1 locals, the slot, the slab builder, the numbox, rt), no-acc (the
+;; joined types), result, inits, clean, tail, hold, carry (the types under the rung copy's env). MEASURED before
+;; (2026-12-03, pair 108b46f9caca0f1a): VS_T1=1 compiled lever_rows' vec-nth to the same bytes as without it, and nothing
+;; said which premise refused the loop
+(defn w5-t1-why [env what]
+  (when (and (w5-rung-why?) (w5-rung-frame? env)) (w5-why-line "T1-OFF" (deref w5-why-cur) what))
+  -1)
+(defn w5-t1-mts-str [mts n]
+  (loop [i 0 s ""] (if (< i n) (recur (inc i) (str s (if (= i 0) "" ",") (-vnth mts i))) s)))
 (defn w5-t1-plan [mb node env rt]
-  (if (and (w5-t1?) (w5-rung-frame? env) (>= (w5-t1-off env) 0) (< (w5-t1-slot env) 0)
-           (.-_wbSlab mb) (>= (numbox-scratch mb) 0)
-           (or (< rt 0) (= rt (w6-mt-host))))
-    (let [nb (nbinds node)
-          mts (w5-loop-mts node env)
-          a (loop [i 0 a -1]
-              (if (< i nb)
-                (let [t (-vnth mts i)]
-                  (cond
-                    (= t (w6-mt-host)) (if (< a 0) (recur (inc i) i) -1)
-                    (w5-rung-type? t) (recur (inc i) a)
-                    :else -1))
-                a))]
-      (if (< a 0)
-        -1
-        (let [slots (w5-loop-slots node)
-              s (-vnth slots a)
-              e2 (w5-rng-loop-env node env)
-              rmt (if (>= rt 0) rt (let [r (w5-tail-result-mt (ir-body node) e2)] (if (= r -1) 0x7f r)))
-              hf (w5-hold-fi env)]
-          (if (and (= rmt (w6-mt-host))
-                   (loop [i 0]
+  (if (w5-t1?)
+    (if (and (w5-rung-frame? env) (>= (w5-t1-off env) 0) (< (w5-t1-slot env) 0)
+             (.-_wbSlab mb) (>= (numbox-scratch mb) 0)
+             (or (< rt 0) (= rt (w6-mt-host))))
+      (let [nb (nbinds node)
+            mts (w5-loop-mts node env)
+            a (loop [i 0 a -1]
+                (if (< i nb)
+                  (let [t (-vnth mts i)]
+                    (cond
+                      (= t (w6-mt-host)) (if (< a 0) (recur (inc i) i) -1)
+                      (w5-rung-type? t) (recur (inc i) a)
+                      :else -1))
+                  a))]
+        (if (< a 0)
+          (w5-t1-why env (str "no-acc mts=" (w5-t1-mts-str mts nb)))
+          (let [slots (w5-loop-slots node)
+                s (-vnth slots a)
+                e2 (w5-rng-loop-env node env)
+                rmt (if (>= rt 0) rt (let [r (w5-tail-result-mt (ir-body node) e2)] (if (= r -1) 0x7f r)))
+                hf (w5-hold-fi env)]
+            (cond
+              (not (= rmt (w6-mt-host))) (w5-t1-why env (str "result " rmt))
+              (not (loop [i 0]
                      (if (< i nb)
                        (let [init (bind-init node i)]
                          (if (and (w5-t1-clean? init s) (not (w7i-refs-slot? init s))) (recur (inc i)) false))
-                       true))
-                   (w5-t1-clean? (ir-body node) s)
-                   (w5-t1-tail-ok? (ir-body node) s a nb)
-                   (or (< hf 0) (w5-hold-loop-slot? hf (w5-loop-hold-flags node env e2) mts a))
-                   (let [mt1 (w5-loop-mts node (w5-t1-env env s))]
-                     (and (= (-vnth mt1 a) 0xF2)
-                          (loop [i 0]
-                            (if (< i nb)
-                              (if (or (= i a) (= (-vnth mt1 i) (-vnth mts i))) (recur (inc i)) false)
-                              true)))))
-            a
-            -1))))
+                       true)))
+              (w5-t1-why env "inits")
+              (not (w5-t1-clean? (ir-body node) s)) (w5-t1-why env "clean")
+              (not (w5-t1-tail-ok? (ir-body node) s a nb)) (w5-t1-why env "tail")
+              (not (or (< hf 0) (w5-hold-loop-slot? hf (w5-loop-hold-flags node env e2) mts a))) (w5-t1-why env "hold")
+              :else
+              (let [mt1 (w5-loop-mts node (w5-t1-env env s))]
+                (if (and (= (-vnth mt1 a) 0xF2)
+                         (loop [i 0]
+                           (if (< i nb)
+                             (if (or (= i a) (= (-vnth mt1 i) (-vnth mts i))) (recur (inc i)) false)
+                             true)))
+                  a
+                  (w5-t1-why env (str "carry mts=" (w5-t1-mts-str mts nb) " mt1=" (w5-t1-mts-str mt1 nb)))))))))
+      (w5-t1-why env (str "gate off=" (w5-t1-off env) " slot=" (w5-t1-slot env) " slab=" (if (.-_wbSlab mb) 1 0)
+                          " numbox=" (numbox-scratch mb) " rt=" rt)))
     -1))
 ;; T1's door: (+ acc x) / (- acc x) in a rung copy (w5-t1-door?) — the carry, then x boxed into the derived i32 scratch t; a
 ;; Long in i32 ($i32p) unboxed in place; anything else the node's own row over the boxed carry and t, its answer held (the
