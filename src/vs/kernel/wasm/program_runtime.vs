@@ -27614,6 +27614,11 @@
      (wasm/defn- eqv_m [a b strict]
        (wasm/let [ka 0 kb 0 n 0 i 0 ks 0 vs 0 k 0 r 0 ca 0 cb 0]
          (wasm/when (wasm/= a b) (wasm/return (wasm/zero? (nanbox a))))
+         ;; T5 front door (2026-12-03): two DISTINCT raw scalars (below 64 KiB is a raw scalar, never a block — $uzp's
+         ;; convention) are unequal, answered before the ladder below that each climbs whole (lzfam_p, arr_kind, seqkind,
+         ;; mapp): `(= (type-byte c) 18)`, `(= n 0)` and core's other ~800 small-integer tests that miss. MEASURED before
+         ;; (GEOMEAN-LEVERS §4.1 T5): values-equal 35.5 % of list-walk, 29 % of char-scan, 25 % of map-get-int
+         (wasm/when (wasm/<u a 65536) (wasm/when (wasm/<u b 65536) (wasm/return 0)))
          (wasm/when (pchp a) (wasm/when (pchp b) (wasm/return (chr_eq a b))))
          ;; a delayed seq compares as its items, realized whole (Clojure's `=` walks both)
          (wasm/when (lzfam_p a) (wasm/set! a (lzall a)))
