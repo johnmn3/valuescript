@@ -117,6 +117,11 @@ pack_src_key() {
 }
 srckey=$(pack_src_key)
 echo "build-and-pack: stores $VS_AOT_CACHE ($(find "$VS_AOT_CACHE/.objects" -name '*.o' 2>/dev/null | wc -l | tr -d ' ') objects), $pstore; source key ${srckey:-none (the tree has changes)}"
+# prebuilt/ holds this run's harvest and nothing else: pack.sh tars all of it. Left in place it carried whatever earlier
+# runs had put there: John's Mac, the pack of 3d5610df643 (2026-12-03), 2,084,377,600 B raw, against 690,319,360 B for
+# the lane box's pack of the same sources, whose prebuilt/ had been emptied by hand before the run. The stores above
+# (the object cache and the program memos) are what make a run incremental; prebuilt/ is only their copy for the tar.
+rm -rf "$aot/prebuilt"
 
 install_obj() { # install_obj <wasm> <label>
   # return 1 on AOT failure (do not exit): harvest of path-keyed vs/ cache can hit
