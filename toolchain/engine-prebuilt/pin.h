@@ -55,19 +55,19 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of 3d5610df643 (r8-artifacts/engine-native 1bd7a841fba, lane box; main's T5 (1) shipped pair 0332e11c97bb).
- * The .zst is two parts, the .gz three. */
-#define ENGINE_PREBUILT_PIN_COMMIT "1bd7a841fba9ef5b2a70b12a22fa9343d5d588ea"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/1bd7a841fba9ef5b2a70b12a22fa9343d5d588ea"
+/* linux-x86_64: the pack of 02cc310c9ea (r8-artifacts/engine-native 691c01f9f4d, lane box, 2026-12-03 12:02-12:21 AM ET;
+ * Veil's page in it, no GAP but inspect's). The .zst is two parts, the .gz three. */
+#define ENGINE_PREBUILT_PIN_COMMIT "691c01f9f4d4af55ecbb5ee30cf356163531b7b3"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/691c01f9f4d4af55ecbb5ee30cf356163531b7b3"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "40b91bb540bc1ee4896b0bb079f48616307992e82e2e5f347a96569f94fb5aa1"
+#define ENGINE_PREBUILT_ZST_SHA256 "ca8fb0ec4580159ee6938ef69728a7f7e73b27d5b44201435d199f2361b3afa4"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "c36c0341bfe8e3218a3ab36631705cfb5e15cc5e20f1c76ddac39cd19e0018f4"
+#define ENGINE_PREBUILT_GZ_SHA256 "007aa314f9cf579af6cb837dcecc64ab3b754ba36a8f329cb0c07347a6c79a51"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "01a74dca459c5b2d251479d776f49b92bf243b17cd18d6709166ec5b019e34cc" /* raw tar 690,319,360 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "3743598b3e74c92a"
+#define ENGINE_PREBUILT_SHA256 "adaeff28bc5e05f03c3a67b8266ce2eb9c4ad952898c2de1ef8695cb9f8ae229" /* raw tar 690,329,600 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "1c5b8e289bb1ec4b"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
