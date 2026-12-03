@@ -27599,9 +27599,22 @@
      ;; `=` crosses an encoding — a number but INT32, a nested vector — beneath either steps aside), and -1 walks: a
      ;; list, a sorted map, a record, a block no seal has run over. MEASURED before (8e6eb848c): two equal 100k maps
      ;; walked 2,444 ms per `=` on the merge box.
+     ;; two CHARS (pchp: the 'chlf' block, its UTF-8 byte count @+16, its bytes from @+24 — at most 4, inside the memory
+     ;; pchp checked) are `=` exactly when their texts are: Character.equals, both strict modes (eq_raw / peq compare a
+     ;; char by its text). T5 / P7 (2026-12-02): answered before the collection ladder below (lzfam_p, arr_kind, seqkind
+     ;; and mapp of each side), which a char climbs whole — MEASURED before (GEOMEAN-LEVERS §4.2 P7): `(= c \a)` through
+     ;; num-equals/2 → eqv_m 20 % of char-scan, 201-233 ns a compare
+     (wasm/defn- chr_eq [a b]
+       (wasm/let [n 0]
+         (wasm/set! n (wasm/i32-load a :offset 16))
+         (wasm/when (wasm/not= n (wasm/i32-load b :offset 16)) (wasm/return 0))
+         (wasm/when (wasm/>=u n 4) (wasm/return (wasm/= (wasm/i32-load a :offset 24) (wasm/i32-load b :offset 24))))
+         (wasm/zero? (wasm/bit-and (wasm/bit-xor (wasm/i32-load a :offset 24) (wasm/i32-load b :offset 24))
+                                   (wasm/- (wasm/shl 1 (wasm/shl n 3)) 1)))))
      (wasm/defn- eqv_m [a b strict]
        (wasm/let [ka 0 kb 0 n 0 i 0 ks 0 vs 0 k 0 r 0 ca 0 cb 0]
          (wasm/when (wasm/= a b) (wasm/return (wasm/zero? (nanbox a))))
+         (wasm/when (pchp a) (wasm/when (pchp b) (wasm/return (chr_eq a b))))
          ;; a delayed seq compares as its items, realized whole (Clojure's `=` walks both)
          (wasm/when (lzfam_p a) (wasm/set! a (lzall a)))
          (wasm/when (lzfam_p b) (wasm/set! b (lzall b)))
