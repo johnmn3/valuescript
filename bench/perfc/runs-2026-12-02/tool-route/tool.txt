@@ -1,0 +1,15 @@
+== compile start 03:39:15 PM ET load 1.17 1.40 1.72
+L 5770670 5180 5 3174
+L 0 0 0 5
+N 1 5
+LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:ex-info)
+
+real	7m2.006s
+user	3m26.377s
+sys	0m4.789s
+compile rc=0
+-rw-r--r-- 1 root root 5782213 Dec  2 20:44 /home/user/m/work5/scoreboard.wasm
+== self-test 03:46:17 PM ET
+scoreboard --self-test: 23/23 pass
+selftest rc=0
+== end 04:06:59 PM ET load 1.04 2.81 4.22

@@ -41,13 +41,13 @@ of 21 on native.
 | 3 | T5 small-integer equality never enters the generic equality | tax, core.vs + emitter + runtime | 8 rows by 13–48 % | 371–577 ns a compare in user code | no |
 | 4 | the family paths P2–P10, each behind its gate | path | one to three rows each, by 50–98 % | multimethod by hand ÷12.5; vec-assoc by transient ÷28 | three of them (§7) |
 | 5 | T4 kernel loads without a call; T8 a def's value read once per loop | tax, kernel / native build / emitter | 18 rows by 4–35 % (a ceiling: the load stays); three rows by 9–14 % | a core fn read as a value: 431 ns | no |
-| 6 | T3, T6 the tally's and the allocator's own bookkeeping | tax, kernel | 16–22 rows by 5–27 % (ceilings) | — | one (the batched flush) |
+| 6 | T3, T6 the tally's and the allocator's own bookkeeping | tax, kernel | 16–22 rows by 5–27 % (ceilings) | — | no (the batched flush is already the default) |
 | 7 | T7 the native build optimizes across files (native only; no source change) | tax, native engine | every runtime row | **measured after this table was ordered:** thin link-time optimization on the same emitted C, 15 runtime rows 6–33 % faster, geomean ×0.775; about ×17.2 → ×14.4 on the headline if all 22 runtime rows take it. Its place in the order is by cost: a build recipe, no kernel or emitter change | no |
 
 In the operator's terms: **global** = T1, T2, T3, T4, T5, T6 (each on 8–22 rows); **medium** = T8, P2, P4, P5, P7, P9
 (two to five rows); **micro** = P3, P8, P10 and the list of §4.3 (one row or one function each).
 
-**For John to rule on** (§7): seal at the crossing (P5); the batched flush as the default; a raw long argument past a
+**For John to rule on** (§7): seal at the crossing (P5); a raw long argument past a
 run-time type guard (protocol calls); a def's value read without a hold; in-place `assoc` for a sole holder; native
 first when the build is cheap (the interpreter tier, `INTERPRETER-TIER.md`).
 
@@ -215,10 +215,12 @@ runtime reads headers or strings; generic equality is 15–48 % of the rows that
   entry points. Lever: derive once per operation. A descriptor kept in a shared queue entry needs its rule-11
   argument written.
 - The flush at every materialized toss (`tally_flush` → `tl_flush_round`): alloc-vec2 35 %, vec-nth 27,
-  protocol-mono and -bi 20, record-field and vec-assoc 19, kw-lookup 18. Batched mode exists behind
-  `VS_TALLY_FLUSH=batched` (tally.vs:2091–2105), opt-in "for measurement"; the share includes the frees themselves
-  (8.3 of protocol-mono's 19.6), which stay. **Needs John's answer** (operator question 1,
-  bench/runs-2026-11-05/b1/PLANS.md) before it is more than a measurement — and the measurement needs no build.
+  protocol-mono and -bi 20, record-field and vec-assoc 19, kw-lookup 18. The share includes the frees themselves
+  (8.3 of protocol-mono's 19.6), which stay. **Correction, 2026-12-02 evening:** the batched flush is already the
+  boot default — `boot.vs` 13955–13956 and 14091 store mode 1 on every boot since the W2b landing (2026-11-13); any
+  other `VS_TALLY_FLUSH` value is the strict opt-out, and the "opt-in, for measurement" comment at tally.vs:2091,
+  which this section first repeated, is stale. Every profile in this file was taken under batched, so these shares
+  are what is left WITH batching. No ruling is owed; what strict costs beside it is unknown until measured.
 - The keep-set (`tally_keep_set`, tally.vs:3253–3276): confirmed; only matters for carries that are real structures
   once T1 lands (alloc-vec2 20 %, alloc-map2 6, list-walk, vec-seq-walk).
 - The scope log (`tl_log_note|tally_log_close|tl_close_to`): vec-nth 15 %, map-assoc 13, protocol-mono 12,
@@ -579,7 +581,7 @@ Each gate is a row's loop with one thing changed, measured on main after the vie
 | ruling | lever | what it decides | the numbers |
 |---|---|---|---|
 | seal at the crossing, not at construction (PLAN §4 item 3) | P9, P5 | whether an unpublished value has an ExtCID before something asks | vec-assoc 55 %, alloc-map2 28, list-walk 14, map-assoc 7 |
-| the batched flush as the default (operator question 1) | T3 | whether a zero is freed at the toss that made it or at a later round | alloc-vec2 35 %, vec-nth 27, protocol 20 (ceilings; measurable today with `VS_TALLY_FLUSH=batched`, no build) |
+| ~~the batched flush as the default~~ — not a ruling: it has been the boot default since 2026-11-13 (`boot.vs` 13955–13956, 14091; §4.1 T3) | T3 | — | the T3 shares were measured under it |
 | a raw long argument and result past a RUN-TIME type guard | P2 | whether a protocol call may take a typed entry its site proves only at run time (PLAN §0.1 says the generic entry) | the 74 % of the protocol rows that is not dispatch |
 | a def's value read without a hold | T8 variant | whether a redefined def's old value is permanent | protocol 13–14 %; the hoist needs no ruling and takes most of it |
 | in-place `assoc` for a sole holder | P9 | whether "an in-place store is a write" extends to a persistent vector the program has read | vec-assoc's scope share (36 %); the transient rewrite needs no ruling |
