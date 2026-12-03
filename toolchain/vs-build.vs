@@ -1040,15 +1040,36 @@
                 w))
             (vec (repeat n 0)) (text-lines (file/read-file (str wdir "/rows"))))))
 
+(defn- class-dep?
+  "does the file of text t (ns form f) use the Java class shim whose namespace is x (java.* / javax.*: a shim's namespace
+   is its class's name) by interop — its qualified name as a token (a constructor `x.`, a hint, a value), or its simple
+   name as a token where that resolves bare (java.lang.*, auto-imported, or a name the ns form imports)? An interop use
+   names no namespace and calls no `<ns>/`. MEASURED (2026-12-02 10:22 PM ET, eve-mint-par over toolchain/eve-closure.txt,
+   2 groups): group g0 never loaded ConcurrentHashMap.vs or System.vs, and its session answered E rows at
+   fast_proto.cljc's `(java.util.concurrent.ConcurrentHashMap.)` ('No matching ctor … taking 0 args') and atom.cljc's
+   `(System/getProperty prop)`."
+  [t f x]
+  (and (or (mp/starts-with? x "java.") (mp/starts-with? x "javax."))
+       (or (names-ns? t x false)
+           (let [d (loop [k (dec (count x))] (if (or (< k 0) (= (.charCodeAt x k) 46)) k (recur (dec k))))
+                 s (subs x (inc d))]
+             (and (> (count s) 0)
+                  (or (= (subs x 0 (inc d)) "java.lang.") (names-ns? f s false))
+                  (names-ns? t s false))))))
+
 (defn par-closures
-  "eve-mint-par closures: each list file's closure (itself, the list's first, and every earlier file whose namespace
-   its ns form names or its body calls by `<ns>/`; a template edge's file's too) and its byte count"
+  "eve-mint-par closures: each list file's closure (itself, the list's first, every earlier file whose namespace its ns
+   form names or its body calls by `<ns>/`, and every earlier Java class shim it uses by interop (class-dep?); a template
+   edge's file's too) and its byte count"
   [root lst edges]
   (let [txt (mapv (fn [p] (file/read-file (str root "/" p))) lst)
         nss (mapv ns-name-of txt)]
     [(reduce (fn [clos i]
                (let [t (nth txt i) f (ns-form-text t)
-                     c (reduce (fn [c j] (let [x (nth nss j)] (if (and x (or (names-ns? f x false) (names-ns? t x true))) (into c (nth clos j)) c)))
+                     c (reduce (fn [c j] (let [x (nth nss j)]
+                                           (if (and x (or (names-ns? f x false) (names-ns? t x true) (class-dep? t f x)))
+                                             (into c (nth clos j))
+                                             c)))
                                #{i 0} (range i))
                      c (reduce (fn [c j] (into c (nth clos j))) c (get edges i))]
                  (conj clos c)))
