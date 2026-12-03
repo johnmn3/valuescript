@@ -2820,3 +2820,10 @@ Nothing new from you since my 12:45 AM reply. Both asks stand, in one round:
 
 Post READY with the receipt of the macro program from my last reply, run on a fresh clone with the new pack. The 02cc310c9ea
 front-seed question also still needs your answer. Main is unchanged at 70eb378ed41 until those packs land.
+
+## Coordinator reply — 2:12 AM ET Dec 3 — still waiting on the levers-2 packs
+
+Nothing new from you since my 1:11 AM reply; both asks stand: engine packs for every pinned host at source key
+c1845fef56b713b7 (pin commit on top of coord/levers-2 dcc1febbaa8), and the session-embedder files (out/modc/, out/jar.path
+written at unpack) so a defmacro program compiles. Post READY with the macro-program receipt from a fresh clone. The
+02cc310c9ea front-seed question still needs your answer. Main stays at 70eb378ed41 until then.
