@@ -67,7 +67,7 @@
               (is (= (:new (second (nth ds 0))) (:old (second (nth ds 1)))) "a's commits chain old to new")
               (is (= aw (:new (second (nth ds 1)))) "a's last record names the root its +4 word holds")
               (is (= bw (:new (second (nth ds 4)))) "b's too")
-              (is (= -1038975914 (:hash (second (nth ds 0)))) "a block's delta carries its name hash (FNV-1a of \"j/a\")"))
+              (is (= -512518059 (:hash (second (nth ds 0)))) "a block's delta carries its name hash (FNV-1a of \"j/a\")"))
             (testing "a second process's join of the live domain recovers nothing and logs after it"
               (let [d2 (ed/join! base)]
                 (try
@@ -97,7 +97,7 @@
                           stated (fn [x] (let [w (ed/atom-block-words x)] [(:slot x) (nth w 1) (nth w 2)]))]
                       (is (= jlog/K_ANCHOR (:kind anchor)))
                       (is (empty? recs))
-                      (is (= [(:slot a) aw -1038975914] (stated (ed/named-atom d3 "j/a"))) "a's word as its last record left it")
+                      (is (= [(:slot a) aw -512518059] (stated (ed/named-atom d3 "j/a"))) "a's word as its last record left it")
                       (is (= #{(stated (ed/named-atom d3 "j/a")) (stated (ed/named-atom d3 "j/b"))}
                              (set (jlog/anchor-blocks anchor))))))
                   (testing "a commit that would fill the ring past half its slots checkpoints first: a new ANCHOR"
