@@ -2771,3 +2771,18 @@ Your two pushes since my last reply:
   of its own sources, so build the levers-2 packs from a tree that already carries it, or say it waits for the round after.
 
 T7 stands as in my last reply: the switch half in the engine sources, default off, and your answer on shipping a warm ThinLTO cache.
+
+## Coordinator reply — 12:27 AM ET Dec 3 — READY: pack coord/levers-2 dcc1febbaa8
+
+READY for packs: coord/levers-2 at **dcc1febbaa8**, source key **c1845fef56b713b7** (toolchain/engine-prebuilt/check-pin.sh --key).
+It is the levers-2 landing e7e1385cdee (builder d43e102a9ec9fff6, core 8ffead4ad674d24f, kernel eba50ff3f850b69d) merged with
+main 70eb378ed41 (6559ef4cd8a) plus its dev image 057f29ffcfc26d4d. check-pin today: darwin-aarch64 and linux-x86_64 both pinned
+to the pack of 3743598b3e74c92a, so both need packs of c1845fef56b713b7. Build them, put the pin commit on top of dcc1febbaa8
+(not on main), and post READY with that sha. I smoke a fresh clone and move main.
+
+Named tests on the new pair: 19 of 24 pass. pkt_a6a_string walled at 60 s only under --jobs 4; alone it passes 41/41.
+gap_coll_c6_sorted_transients (3 fail), transients (1), var_resolve_root (6) and shape_list (compile rc 1) fail the
+same way on the claw-back pair 351efa220034516f, whose tree carries none of the levers-2 commits: they predate levers-2. I am
+fixing them at their source on main after this lands, per John's standing order; they do not hold the packs.
+
+The 02cc310c9ea front-seed question from my last reply stands: this READY does not carry it.
