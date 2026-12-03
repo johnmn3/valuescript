@@ -39,3 +39,21 @@
   (let [orig map]
     (with-redefs [map (fn [f c] (orig (comp f f) c))]
       (is (= 12 (sum-inc 0 [1 2 3]))))))
+
+;; the site's own shape since 2026-12-03 (rm-site takes an F that names a core fn; `+` is F6 C9's site first): max
+(defn max-inc [v] (reduce max 0 (map inc v)))
+(defn max-ordered [log v]
+  (reduce max (do (swap! log conj :i) 0) (map (do (swap! log conj :m) inc) (do (swap! log conj :v) v))))
+
+(deftest a-core-f-fuses
+  (is (= 4 (max-inc [1 2 3])))
+  (is (= 0 (max-inc [])))
+  (is (= 1000 (max-inc (vec (range 1000)))))
+  (is (= 4 (max-inc '(1 2 3))))
+  (is (= 0 (max-inc nil)))
+  (let [log (atom [])]
+    (is (= 4 (max-ordered log [3 1 2])))
+    (is (= [:i :m :v] @log)))
+  (let [orig map]
+    (with-redefs [map (fn [f c] (orig (comp f f) c))]
+      (is (= 5 (max-inc [1 2 3]))))))
