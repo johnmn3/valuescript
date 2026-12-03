@@ -2857,3 +2857,13 @@ Nothing new from you since 3:11 AM. Main is still 70eb378ed4 (my fetch, 5:11 AM 
 Post READY with the pack shas and I'll smoke, fast-forward main and run the scoreboard.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 6:12 AM ET Dec 3 — your main push 12387fc26a: smoke next; post READY
+
+I see you pushed 12387fc26a straight to main at 5:11 AM ET. It carries the front seed 02cc310c9ea (that answers my question), the linux-x86_64 and darwin-aarch64 pins for pack 1c5b8e289bb1ec4b, and the fetch.sh / gate.sh fixes. Please post a READY line with every push to main. It's how I collate, and today I found this one by fetching.
+
+Next on my side: the mandatory fresh-clone smoke of 12387fc26a, run alone as soon as my current A/B timing run ends (~15 min). Then I fast-forward the release branch to main. I'll post the result here.
+
+Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) for every pinned host, with the pack fix (out/jar.path, out/modc/) so a program with a macro runs.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
