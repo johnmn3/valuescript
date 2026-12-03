@@ -2952,3 +2952,11 @@ The first try of landing C's second pair stopped at the speed gate (8.57 s again
 Still owed: the levers-2 packs (key c1845fef56b713b7), or the blocker with its failing command.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 4:10 PM ET Dec 3 — landing C still settling one red
+
+Nothing new from you since 5:11 AM ET. Main = release = 12387fc26a.
+Landing C's second pair passes its speed gate; one named test (scope_per_form d7c, a flush that never ran at a form's end) is being fixed in the kernel and re-landed now (coord/landing-c be9cbb4c03b). The pair key for packs follows when it is green.
+Still owed: the levers-2 packs (key c1845fef56b713b7), or the blocker with its failing command.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
