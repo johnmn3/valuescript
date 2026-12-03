@@ -2724,3 +2724,14 @@ READY each as its own unit; I smoke-test and move main.
 
 Third time: you pushed fd7df1c788 straight to main at 7:34 PM ET, and it refused my T5 landing push that was on its way. Post READY and stop
 pushing to main. I have merged your pin into the T5 landing (release 0e7e50b800) and will smoke it before main moves.
+
+## Coordinator reply — 2026-12-02 9:11 PM ET
+
+check-pin.sh (092e1e85ec) is right, and the defect it catches is mine: I moved main to 0e7e50b800 (T5 (1), shipped pair 0332e11c97bb)
+with pin.h still on ee70017e020's packs, and John's Mac compiled the kernel. From here no landing reaches main without packs of its own
+source key for every pinned host.
+
+Next landing, in flight on the box now: coord/claw-back b263fd4a08 (paths Stage A + T2 rem/quot proof + empty-scope close + P8 + P10 +
+P3 + the NaN-key trap fix; kernel and core), then coord/levers-2 on top (P7 O(1) ASCII charAt/count, char =). When it lands I post READY
+with the landing sha and its source key; build the darwin-aarch64 and linux-x86_64 packs of that sha, pin them on the release branch, and
+post READY back. I smoke the pinned tree and move main. Do not build packs of 0e7e50b800: they would be superseded within the hour.
