@@ -24,3 +24,16 @@
   (is (= [:plus :minus :other] (cased '[+ - *])))
   (is (= ['inc #'inc] (quoted 1)))
   (is (= [[:r]] (mapv vec (redef 1)))))
+
+;; a step's fn stays as written (h8-kept?): F1's fold reads M's purity by its name, and a hoisted `inc` is a local with no
+;; verdict — the pass ran as core's reduce over map's lazy seq (pair c63dec768bb25dfd: 3,444 ns an element against main's
+;; 693, bench/levers/p6.clj p6-reduce-fn-map). The fold walks the vector and allocates no seq cell an element
+(defn fn-over-map [n v] (loop [k 0 acc 0] (if (< k n) (recur (inc k) (reduce (fn [a x] (+ a x)) acc (map inc v))) acc)))
+(defn allocs-per-element [n v]
+  (vs.core/start-alloc-tracking)
+  (let [r (fn-over-map n v)] [r (/ (double (reduce + (map :allocs (vs.core/stop-alloc-tracking)))) (* n (count v)))]))
+
+(deftest a-step-fn-stays-for-the-fold
+  (let [[r a] (allocs-per-element 10 (vec (range 1000)))]
+    (is (= 5005000 r))
+    (is (< a 1))))

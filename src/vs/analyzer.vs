@@ -11684,8 +11684,20 @@
 ;; the guard's arm that runs read `+` from its local and took core's generic walk. MEASURED (pair 108b46f9caca0f1a,
 ;; prim_rows vec-reduce, (reduce + acc v) in a loop): 14.2 → 14.7 ns an element native, 18.4 → 21.6 wasmtime; its
 ;; function held two copies of the loop and C9's calls in one of them, the guard's other arm
+;; So does a step's fn — M of (map M …), (filter M …), (remove M …), (keep M …) and F1's counted steps: F1's fold and C9 read
+;; M's purity by its name (f1-step-pure?), and a hoisted M is a local, no verdict: the form ran as written. MEASURED (pair
+;; c63dec768bb25dfd against main 0332e11c97bb8992, bench/levers/p6.clj p6-reduce-fn-map, (reduce (fn [a x] (+ a x)) acc
+;; (map inc v)) in a loop, 7 processes a side): 693 → 3,444 ns an element native, 766 → 3,960 wasmtime — main's function
+;; held F1's fold (p6-reduce-fn-map__line-fold1), the pair's none. The step's fn is read once a pass, not once an element
 (defn h8-kept? [x i]
-  (if (= i 1) (let [h (form-nth x 0)] (if (reader-symbol? h) (= (reader-symbol-name h) "reduce") false)) false))
+  (if (= i 1)
+    (let [h (form-nth x 0)]
+      (if (reader-symbol? h)
+        (let [nm (reader-symbol-name h)]
+          (or (= nm "reduce") (= nm "map") (= nm "filter") (= nm "remove") (= nm "keep") (= nm "take-while")
+              (= nm "map-indexed") (= nm "mapcat")))
+        false))
+    false))
 ;; the hoistable names x reads as values, onto acc (a vector form of strings, each once)
 (defn h8-collect [x acc locals ns]
   (cond
