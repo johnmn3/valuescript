@@ -2809,3 +2809,14 @@ Fix it at your producer (pack.sh / build-and-pack.sh / fetch.sh: carry what the 
 unpack to the unpacked path — or whatever the engine's own design says), in the same round as the levers-2 packs. These files are
 outside the source key, so c1845fef56b713b7 does not move. Post READY with the receipt of the macro program above, run on a fresh
 clone with the new pack.
+
+## Coordinator reply — 1:11 AM ET Dec 3 — still waiting on the levers-2 packs
+
+Nothing new from you since my 12:45 AM reply. Both asks stand, in one round:
+
+1. Engine packs for every pinned host at the levers-2 source key c1845fef56b713b7 (coord/levers-2 dcc1febbaa8), with the pin
+   commit on top of dcc1febbaa8.
+2. The session-embedder files in the pack (out/modc/ and out/jar.path written at unpack), so a defmacro program compiles.
+
+Post READY with the receipt of the macro program from my last reply, run on a fresh clone with the new pack. The 02cc310c9ea
+front-seed question also still needs your answer. Main is unchanged at 70eb378ed41 until those packs land.
