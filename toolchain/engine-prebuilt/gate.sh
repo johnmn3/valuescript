@@ -32,6 +32,11 @@ if ! bash "$tree/toolchain/engine-prebuilt/fetch.sh" "$tree"; then
   # still continue if out/vs exists; seed may have run
 fi
 
+# The host's own cc, found before the stubs shadow it: the gate's terminal test (aot/test/repl-tty.c) is the gate's
+# harness, not a path of the pack, and compiled with the stubbed cc it always failed (repl-tty: "the test did not
+# compile", its log `gate: cc is forbidden`, run 47061409771 on both hosts).
+host_cc=$(command -v cc 2>/dev/null || true)
+
 # Stubs first on PATH: any compile driver dies 69. Keep the rest of PATH for bash, timeout, python, …
 for c in cc gcc clang clang++ c++ g++ as ld ld.lld lld wasm-ld; do
   printf '#!/bin/sh\necho "gate: %s is forbidden (VS_AOT_NO_COMPILE)" >&2\nexit 69\n' "$c" > "$GATEDIR/bin/$c"
@@ -193,7 +198,9 @@ sys.stdout.write(out or ""); sys.stderr.write(err or ""); sys.exit(p.returncode)
 # ── the REPL on a terminal (aot/test/repl-tty.c): (+ 1 2) -> 3, C-c, :exit on a pseudo-terminal. The three checks
 # above feed it a pipe, and passed while the REPL snapshot read no key on a terminal (2026-12-02, fixed 1ab3156faaf).
 if [ "$(uname -s)" = Darwin ] || [ "$(uname -s)" = Linux ]; then
-  if cc -O1 -o "$GATEDIR/repl-tty" "$aot/test/repl-tty.c" $([ "$(uname -s)" = Linux ] && echo -lutil) >"$GATEDIR/logs/repl-tty-cc.log" 2>&1; then
+  if [ -z "$host_cc" ]; then
+    record SKIP repl-tty "no cc on this host to build the test"
+  elif "$host_cc" -O1 -o "$GATEDIR/repl-tty" "$aot/test/repl-tty.c" $([ "$(uname -s)" = Linux ] && echo -lutil) >"$GATEDIR/logs/repl-tty-cc.log" 2>&1; then
     run_path repl-tty 0 120 "$GATEDIR/repl-tty" "$vs"
   else
     record FAIL repl-tty "the test did not compile; see $GATEDIR/logs/repl-tty-cc.log"
