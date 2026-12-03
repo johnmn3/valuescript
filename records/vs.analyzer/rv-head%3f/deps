@@ -1,0 +1,9 @@
+=
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/rd-name-ok?
+vs.analyzer/scope-local
+vs.macros/defn-core
+vs.macros/or-core

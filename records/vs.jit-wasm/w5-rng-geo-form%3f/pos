@@ -40,7 +40,8 @@ b0+1985 2 5 17 5 60
 b0+1999 2 5 12 6 52 and
 b0+2085 2 5 79 5 93 vs.jit-wasm/call-arg
 b0+2130 2 5 64 5 94 vs.jit-wasm/ir-local-slot
-b0+2140 2 5 12 6 52 and
+b0+2140 2 5 61 5 100
+b0+2146 2 5 12 6 52 and
 b0+2232 2 6 32 6 46 vs.jit-wasm/call-arg
 b0+2277 2 6 20 6 47 vs.jit-wasm/w5-rng-lit
 b0+2757 2 6 17 6 51

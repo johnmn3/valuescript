@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-commit-loop-w!
 source src/vs/core.vs
 span sha256:17171a98340de69a074d38f7fbccccce812b8586527c1798e0ebe0585114e4a9 751
-module fn fn.wasm sha256:3d983f1374c8d098ab4cdccd44a58b6fe5505c511a52d7a91015b734e2575cc1 2494 kind=1
+module fn fn.wasm sha256:a5702c357a7a911de24ccff05c3ae7c29074cb370536fa49e666b4715162cd3a 2798 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-atom-peek"
@@ -35,4 +35,4 @@ inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-own?
 inline vs.core/prog-h-state-pinned-apply
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1 cutoff=108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

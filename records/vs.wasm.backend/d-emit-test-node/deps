@@ -12,6 +12,7 @@ vs.jit-wasm/w5-eq-test-fusible?
 vs.jit-wasm/w5-eq-test-name-off
 vs.jit-wasm/w5-eqk-box-test?
 vs.jit-wasm/w5-heapclass-test-fusible?
+vs.jit-wasm/w5-ident-test?
 vs.jit-wasm/w5-int-edge-test?
 vs.jit-wasm/w5-rung-test?
 vs.jit-wasm/w5-typename-eq?
@@ -25,5 +26,6 @@ vs.wasm.backend/d-emit-heapclass-pred-x
 vs.wasm.backend/d-emit-test-generic
 vs.wasm.backend/d-emit-typename-eq
 vs.wasm.backend/d-eqk-box-test
+vs.wasm.backend/d-ident-test
 vs.wasm.backend/d-int-edge-test
 vs.wasm.backend/d-rung-test

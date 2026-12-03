@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tripstr
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3ebd4821c6023219ce0f7ef2d43514c1f8ecfdabce0fbb7d964c08272781ab98 369
-module kbody k1.body sha256:ef7d224d039fa46274e1ffc6c587d7ac7ab38cfeb795e8dd9db16868318c4927 86 mode=k1
+module kbody k1.body sha256:1ef01f7404327d73529f571ee4a8c90c2a1373fbdd008177f12823ed155f05ca 86 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

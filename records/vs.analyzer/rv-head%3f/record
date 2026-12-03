@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/rv-head?
+source src/vs/analyzer.vs
+span sha256:7d7a40db4fcc4a910ed3fb798e745bb48a34a974865173d85aa472e18a9c7fe9 328
+module fn fn.wasm sha256:80acef17706515fda5fe0eb0a6dfd6e8419823022e37283ca71bc21634cb02ed 1410 kind=1
+leaf fn 0 "resolve"
+leaf fn 1 "values-equal"
+leaf fn 2 "ns-resolve"
+leaf fn 3 "find-var"
+leaf fn 4 "vs.analyzer/scope-local"
+leaf fn 5 "vs.analyzer/rd-name-ok?"
+layout value
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

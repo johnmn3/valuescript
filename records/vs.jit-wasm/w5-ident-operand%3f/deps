@@ -1,0 +1,10 @@
+<
+=
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/w5-ident-kw-lit?
+vs.jit-wasm/w5-rung-mt
+vs.jit-wasm/w5-value-mt
+vs.jit-wasm/w6-mt-host
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

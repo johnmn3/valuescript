@@ -11,6 +11,8 @@ vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-hold-fi
 vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/w5-t1-off
+vs.jit-wasm/w5-t1-slot
+vs.jit-wasm/w5-t1-x-idx
 vs.jit-wasm/wu-fi-d2
 vs.macros/defn-core
 vs.macros/when-core

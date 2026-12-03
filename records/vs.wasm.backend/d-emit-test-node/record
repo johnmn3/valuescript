@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-test-node
 source src/vs/wasm/backend.vs
-span sha256:c715b3ec5d0c1ee40a381036f6082b1f4c58feccd268722a2db8af0649ded319 1083
-module fn fn.wasm sha256:5d25250865a01474e9b01bbf9a488a0f7dfe530cacc46aad1895554854280b96 2966 kind=1
+span sha256:5daad62401ed841b5e216cb1cc72912076f486093c3cb424b3256f9e57be6c04 1156
+module fn fn.wasm sha256:cac9c58f6071c77097a226044b6057d079c2ca523b77553be6b2a67fbcd6b9b2 3136 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-rung-test?"
 leaf fn 2 "vs.wasm.backend/d-rung-test"
@@ -30,9 +30,11 @@ leaf fn 23 "vs.jit-wasm/w5-int-edge-test?"
 leaf fn 24 "vs.wasm.backend/d-int-edge-test"
 leaf fn 25 "vs.jit-wasm/w5-eqk-box-test?"
 leaf fn 26 "vs.wasm.backend/d-eqk-box-test"
-leaf fn 27 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 27 "vs.jit-wasm/w5-ident-test?"
+leaf fn 28 "vs.wasm.backend/d-ident-test"
+leaf fn 29 "vs.wasm.backend/d-emit-test-generic"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1 cutoff=108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

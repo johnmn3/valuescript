@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_slot_ref
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:8c0944d5f95cde2de6cd632d626f24c86edda8d2c8da484f2729b3553965a358 82
-module kbody k1.body sha256:b1960ca4c0e317589477b2f1869bb97c0f0557f4252df636619b2faf66de1aea 7 mode=k1
+module kbody k1.body sha256:6de74104ecbb6a481275935ff67b025386074e7991851182cdd837b3f47e0b71 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-slot-ref"
 layout kernel
-minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

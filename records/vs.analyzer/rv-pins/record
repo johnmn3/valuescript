@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/rv-pins
+source src/vs/analyzer.vs
+span sha256:d3ae8bd71f9eb05f7994acdcadbf35efd723dd4ce3d88ed60e05069f848fa706 526
+module fn fn.wasm sha256:c08bf26d0d03a7b60c32c4090e24da3da08eec9975acab2a647512a98fdba369 1280 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/rv-core-quoted"
+leaf fn 4 "var"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "values-equal"
+layout value
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

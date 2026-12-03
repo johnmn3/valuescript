@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-ident-operand?
+source src/vs/jit_wasm.vs
+span sha256:3d35c1f1b250e77cabf75646643b35c657a4cd80f66f409e398b12998e4e9bae 165
+module fn fn.wasm sha256:7bfb6501f2ffd80f475f3e7f8a89653bcbf9fe129667b6b4a47d124719bc6a63 1007 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-rung-mt"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.jit-wasm/w5-value-mt"
+leaf fn 6 "vs.jit-wasm/w6-mt-host"
+inline vs.jit-wasm/w5-ident-kw-lit?
+layout value
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

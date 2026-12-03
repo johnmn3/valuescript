@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/rv-pinned-form
+source src/vs/analyzer.vs
+span sha256:607a051977813cac45dc72ce97f232101c343a52e1b10a9d37e07c33a85bee55 346
+module fn fn.wasm sha256:89a94f55c5300bd955582c468b71607403860bd447595a44f76dc520d9904b13 655 kind=1
+leaf fn 0 "do"
+leaf fn 1 "vs.analyzer/reader-symbol"
+leaf fn 2 "vs.analyzer/accumulator-1"
+leaf fn 3 "vs.analyzer/__vs-jsConcat"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.analyzer/form-slice"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+layout none
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

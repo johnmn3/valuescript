@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfcat
 source src/vs/core.vs
 span sha256:5ed3d3fef75979271c2655cf7de2f73409b8e76aca9411a12544040f056af035 315
-module fn fn.wasm sha256:f5ffc5389fc66112b61d03dcaa5d01831e8f8db143b18a1602c3067a2912ef34 1892 kind=1
+module fn fn.wasm sha256:bd13e7d5148bca6e02fd13f58cd11a69e933a1a75032b6f59aa39ec3ebbab14c 2500 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-xv-cat-range"
@@ -17,4 +17,4 @@ leaf fn 10 "vs.core/prog-h-xv-cat-ix"
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-lzchunked?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

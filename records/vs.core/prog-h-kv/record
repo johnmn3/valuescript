@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-kv
 source src/vs/core.vs
 span sha256:81a85d8b02e3f145c800d57fd667a749b7813eac535807866bce05dcfe843ed0 1207
-module fn fn.wasm sha256:fe3d8c45f180b7970c135453ac2822933e4a603df6a5101adeef6f698c4e070a 3523 kind=1
+module fn fn.wasm sha256:278be374c82543bf756a2de9167a8dde07828e372d936f11dbbbb5f9e546bb6c 3733 kind=1
 module clo-66ef824775c02bd0 clo-66ef824775c02bd0.wasm sha256:092f796e5642b7ba2238c3b1ad458b428f7f093c53703565962599fc2cdf48a2 1014 kind=1 cid=clo-66ef824775c02bd0 capc=0 argc=1
 module clo-85d701b95df9bee8 clo-85d701b95df9bee8.wasm sha256:ce0b3252a5d2904d0a03c142e098ddffed36853f2ff11dcace167d4e3609caef 1014 kind=1 cid=clo-85d701b95df9bee8 capc=0 argc=1
 module clo-a85df6bdadb4dd84 clo-a85df6bdadb4dd84.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-a85df6bdadb4dd84 capc=1 argc=0
@@ -11,32 +11,33 @@ leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/-c2-get3"
-leaf fn 8 " vs-jview"
-leaf fn 9 "vs.core/rt-var-find"
-leaf fn 10 "vs.core/rt-call1"
-leaf fn 11 "vs.core/rt-set?"
-leaf fn 12 "vs.core/rt-typed-kind"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.core/__vs-hmKeysArm"
-leaf fn 15 "vs.core/__vs-amKeysArm"
-leaf fn 16 "alength"
-leaf fn 17 "vs.core/keys-vals-nonslab"
-leaf fn 18 "vs.core/__vs-hmValsArm"
-leaf fn 19 "vs.core/__vs-amValsArm"
-leaf fn 20 "vs.core/flat-map?"
-leaf fn 21 "vs.core/flat-map-kv-v"
-leaf fn 22 "vs.core/prog--seq"
-leaf fn 23 "clo-66ef824775c02bd0"
-leaf fn 24 "vs.core/prog--map"
-leaf fn 25 "clo-85d701b95df9bee8"
-leaf fn 26 "identity"
-leaf fn 27 "clo-a85df6bdadb4dd84"
-leaf fn 28 "clojure.lang.APersistentMap$KeySeq"
-leaf fn 29 "clojure.lang.APersistentMap$ValSeq"
-leaf fn 30 "vs.core/lazy-seq-named"
+leaf fn 5 "vs.core/rt-sorted?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 " vs-jview"
+leaf fn 10 "vs.core/rt-var-find"
+leaf fn 11 "vs.core/rt-call1"
+leaf fn 12 "vs.core/rt-set?"
+leaf fn 13 "vs.core/rt-typed-kind"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.core/__vs-hmKeysArm"
+leaf fn 16 "vs.core/__vs-amKeysArm"
+leaf fn 17 "alength"
+leaf fn 18 "vs.core/keys-vals-nonslab"
+leaf fn 19 "vs.core/__vs-hmValsArm"
+leaf fn 20 "vs.core/__vs-amValsArm"
+leaf fn 21 "vs.core/flat-map?"
+leaf fn 22 "vs.core/flat-map-kv-v"
+leaf fn 23 "vs.core/prog--seq"
+leaf fn 24 "clo-66ef824775c02bd0"
+leaf fn 25 "vs.core/prog--map"
+leaf fn 26 "clo-85d701b95df9bee8"
+leaf fn 27 "identity"
+leaf fn 28 "clo-a85df6bdadb4dd84"
+leaf fn 29 "clojure.lang.APersistentMap$KeySeq"
+leaf fn 30 "clojure.lang.APersistentMap$ValSeq"
+leaf fn 31 "vs.core/lazy-seq-named"
 leaf clo-66ef824775c02bd0 0 "vs.core/prog-h-kv-entry"
 leaf clo-66ef824775c02bd0 1 "clojure.lang.IMapEntry"
 leaf clo-66ef824775c02bd0 2 "key"
@@ -71,4 +72,4 @@ inline vs.core/prog-h-jview
 inline vs.core/vs-keys
 inline vs.core/vs-vals
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

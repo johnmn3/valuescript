@@ -1,0 +1,6 @@
+=
+vs.jit-wasm/call-core-name
+vs.jit-wasm/uni-callee-name
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

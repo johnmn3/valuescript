@@ -10,6 +10,7 @@ vs.jit-wasm/uni-flag
 vs.jit-wasm/w5-emit-eq-typekey
 vs.jit-wasm/w5-emit-eqk-box-test
 vs.jit-wasm/w5-emit-heapclass-pred-x
+vs.jit-wasm/w5-emit-ident-test
 vs.jit-wasm/w5-emit-int-edge-test
 vs.jit-wasm/w5-emit-rung-test
 vs.jit-wasm/w5-emit-test-generic
@@ -18,6 +19,7 @@ vs.jit-wasm/w5-eq-test-fusible?
 vs.jit-wasm/w5-eq-test-name-off
 vs.jit-wasm/w5-eqk-box-test?
 vs.jit-wasm/w5-heapclass-test-fusible?
+vs.jit-wasm/w5-ident-test?
 vs.jit-wasm/w5-int-edge-test?
 vs.jit-wasm/w5-rung-test?
 vs.jit-wasm/w5-typename-eq?

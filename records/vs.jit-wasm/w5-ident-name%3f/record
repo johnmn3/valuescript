@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/w5-ident-name?
+source src/vs/jit_wasm.vs
+span sha256:2ac602dae7d68225da54d371047954e9eef8b67dffe7072f43a412521f28bab3 358
+module fn fn.wasm sha256:7ca212a6e8d7038d2768c804c816987a99d28fffc4e9939adec14ac98ee84162 1047 kind=1
+leaf fn 0 "vs.jit-wasm/-u5-core-name"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "identical?"
+leaf fn 3 "values-equal"
+leaf fn 4 "clojure.core/identical?"
+leaf fn 5 "vs.core/vs-identical?"
+leaf fn 6 "\x02:ident"
+leaf fn 7 "="
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "\x02:eq"
+inline vs.jit-wasm/call-core-name
+layout value
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

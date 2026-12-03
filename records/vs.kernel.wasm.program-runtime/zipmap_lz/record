@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/zipmap_lz
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:172525dc5b2bba1152b7745220b70a2a31b2a2a86090a600cc9b8edf5f7b7fb5 2117
-module kbody k1.body sha256:c836c267d640938afde42a75d7cbfb4c3c269194e6177e15afbfc2abf67eea3a 327 mode=k1
+module kbody k1.body sha256:125fe31028a3e0500003d8e9fdbec7b1f79db0df6a733a2b35124ad4692b0fc3 327 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

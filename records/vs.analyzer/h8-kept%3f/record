@@ -1,10 +1,17 @@
 vs-record 1
 name vs.analyzer/h8-kept?
 source src/vs/analyzer.vs
-span sha256:0517529d565071056dc88612f6e85b650255e36ccb475aee76221e4c78c23cf8 133
-module fn fn.wasm sha256:02d57e9c8986b00a434037f41663de5506de287a2c1a2f41bfbcffb230ccebeb 714 kind=1
+span sha256:8519b214b5582425266c9b953b7bb8c98a1fc111d3d6db0a18f5484f37c6c2d3 322
+module fn fn.wasm sha256:6d39a9024af4079b7f11db1f8b443df67a6aedbddf183c5b7c203eb4f853c30f 1492 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "js-nth"
 leaf fn 2 "reduce"
+leaf fn 3 "map"
+leaf fn 4 "filter"
+leaf fn 5 "remove"
+leaf fn 6 "keep"
+leaf fn 7 "take-while"
+leaf fn 8 "map-indexed"
+leaf fn 9 "mapcat"
 layout value
-minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734 cutoff=08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

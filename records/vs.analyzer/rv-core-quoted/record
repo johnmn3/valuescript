@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/rv-core-quoted
+source src/vs/analyzer.vs
+span sha256:8a086aa1063f8cb4d2e0ae85be0f23ab2070a12908fed4dfdaca8b454a2dc9e4 531
+module fn fn.wasm sha256:d8f03a2bef25ee0940010267f645fd116aed018c2586aa28cf0ef5a347e50040 1794 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.analyzer/core-var?"
+layout value
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

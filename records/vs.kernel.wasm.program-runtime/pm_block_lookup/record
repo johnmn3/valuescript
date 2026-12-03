@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_block_lookup
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fe1c60a9d358d78bb224b0a647362aee11c6c70b577624a771a3584b40fe1608 368
-module kbody k1.body sha256:d4f2a5b55f4a9307c60476a8d47db697c473265b14f391b1f288d25d91a97726 46 mode=k1
+module kbody k1.body sha256:427798d32e0156b53fba0769f42f1dbab27c073e740938d7307d8325eafb6d09 46 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-block-lookup"
 layout kernel
-minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

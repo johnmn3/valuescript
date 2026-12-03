@@ -1,16 +1,17 @@
 vs-record 1
 name vs.core/prog-h-eve-proto-impl
 source src/vs/core.vs
-span sha256:a5061a7b02acacbaebdfa209fd612c3cdc3bb3214bdadcfee7afa32a7506f341 322
-module fn fn.wasm sha256:dc7c8deca472df61f904af59d225e1bbf4b4db5ec3edde6f4426a2d50b527a34 1042 kind=1
+span sha256:bf0d2b8e9b90e56202e416f5645e6f36197c93d14c5e1ea09de4de008b24d05a 442
+module fn fn.wasm sha256:8dc350dc0d4b2c12b9dfbf720d443f2679b0fb7e857e7f207cf2f2020c91a1cf 1160 kind=1
 leaf fn 0 "vs.core/rt-map?"
-leaf fn 1 "vs.core/prog-h-struct?"
-leaf fn 2 "\x02:vs-type"
-leaf fn 3 "vs.core/prog--get--2"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/rt-str?"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "vs.core/-atom?"
-leaf fn 8 "vs.core/deref"
+leaf fn 1 "vs.core/rt-sorted?"
+leaf fn 2 "vs.core/prog-h-struct?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/rt-str?"
+leaf fn 7 "vs.core/rt-var-find"
+leaf fn 8 "vs.core/-atom?"
+leaf fn 9 "vs.core/deref"
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

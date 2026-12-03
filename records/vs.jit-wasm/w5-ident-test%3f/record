@@ -1,0 +1,34 @@
+vs-record 1
+name vs.jit-wasm/w5-ident-test?
+source src/vs/jit_wasm.vs
+span sha256:b1bc4c1cb101db4597d6e0da4f31cc5aa919e26073ee95b4ccbb08ef79e7a8dc 404
+module fn fn.wasm sha256:fcdb4aa08f908a9722f36a2244b699678623a58279bfa0f0d38e58e669457523 4015 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/w5-env-get"
+leaf fn 5 "vs.jit-wasm/w6-mt-host"
+leaf fn 6 "vs.jit-wasm/numbox-scratch"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "vs.jit-wasm/-u5-core-name"
+leaf fn 9 "vs.jit-wasm/uni-callee-name"
+leaf fn 10 "identical?"
+leaf fn 11 "clojure.core/identical?"
+leaf fn 12 "vs.core/vs-identical?"
+leaf fn 13 "\x02:ident"
+leaf fn 14 "="
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "\x02:eq"
+leaf fn 17 "kind"
+leaf fn 18 "vs.jit-wasm/w5-rung-mt"
+leaf fn 19 "less-than"
+leaf fn 20 "vs.jit-wasm/w5-value-mt"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-ident-kw-lit?
+inline vs.jit-wasm/w5-ident-name?
+inline vs.jit-wasm/w5-ident-operand?
+inline vs.jit-wasm/w5-uni-env?
+layout value
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

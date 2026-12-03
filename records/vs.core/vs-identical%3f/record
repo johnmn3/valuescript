@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/vs-identical?
 source src/vs/core.vs
 span sha256:8ad9ebc45f94c054cede6e6b5496ca8107427000443b38bc30f39e0734f06547 1594
+order 1000000
 module fn fn.wasm sha256:65a4ee5cdbb534f31e00499681fdf549915785a0997ee92b92812f336943c819 1277 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "off"
@@ -10,4 +11,4 @@ leaf fn 3 "\x02:off"
 leaf fn 4 "get"
 leaf fn 5 "vs.core/strict-equal?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

@@ -1,22 +1,16 @@
 vs-record 1
 name vs.jit-wasm/w5-t1-door?
 source src/vs/jit_wasm.vs
-span sha256:25258a099213d0fb6885240112146917a23dbab5b5c14c071ab310c3e2e27c8a 435
-module fn fn.wasm sha256:67e4c9d7060223505342b9fe0bca0dba75519e5ec37b8793b9783e2808914ce3 1800 kind=1
+span sha256:854c2e703ef38da300389f6bc9c313c863a4ba6987f8ebe5386b74feb74094a2 272
+module fn fn.wasm sha256:91ee181ee875eb53ac0e8ee3fd73beebd8efa429419da60749af3a9fe7df1ce3 1004 kind=1
 leaf fn 0 "vs.jit-wasm/w5-env-get"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/uni-callee-name"
-leaf fn 3 "vs.jit-wasm/w5-rung-opname"
-leaf fn 4 "args"
-leaf fn 5 "vs.jit-wasm/ir-get"
-leaf fn 6 "vs.jit-wasm/ir-count"
-leaf fn 7 "slot"
-leaf fn 8 "vs.jit-wasm/w5-rung-mt"
-leaf fn 9 "less-than"
+leaf fn 1 "vs.jit-wasm/w5-t1-x-idx"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit-wasm/w5-rung-mt"
+leaf fn 5 "values-equal"
+leaf fn 6 "less-than"
 inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
-inline vs.jit-wasm/ir-local-slot
-inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-t1-slot
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1 cutoff=108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

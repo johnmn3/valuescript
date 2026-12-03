@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-sp-site
 source src/vs/analyzer.vs
-span sha256:d6dc366eb43e1f727b3ee7e268fbe972f560821558a0ff243b5a8631a1d1b50d 3013
-module fn fn.wasm sha256:11b087f4f1ff2f00bb536f262fba3e287adfff74022ae1be21ae163a9138ac60 5710 kind=1
+span sha256:a3bb1e4f1b1c7847623ab54cb031aabd2ea1106bbd72d1ff30fab4795b6606d9 3818
+module fn fn.wasm sha256:b33ad68642c044726b33ffd32e7723e860e7887ee0eef4193ee2c9c64a044908 5940 kind=1
 leaf fn 0 "vs.analyzer/zh-top"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -18,21 +18,22 @@ leaf fn 11 "last"
 leaf fn 12 "vs.analyzer/zh-site-vars"
 leaf fn 13 "reset!"
 leaf fn 14 "vs.analyzer/zh-sp-pipe"
-leaf fn 15 "vs.analyzer/zh-sp-fresh?"
-leaf fn 16 "vs.analyzer/zh-push-var!"
-leaf fn 17 "__zhsp-"
-leaf fn 18 "str"
-leaf fn 19 "vs.reader-host/sym"
-leaf fn 20 "vs.analyzer/zh-walk"
-leaf fn 21 "vs.analyzer/accumulator-4"
-leaf fn 22 "vs.analyzer/make-list"
-leaf fn 23 "vs.analyzer/accumulator-3"
-leaf fn 24 "vs.analyzer/accumulator-2"
-leaf fn 25 "rel"
-leaf fn 26 "vs.analyzer/zh-sp-emit!"
-leaf fn 27 "vs.core/rt-drop-own"
-leaf fn 28 "vs.analyzer/zh-sp-fallback"
-leaf fn 29 "vs.analyzer/zh-guard"
+leaf fn 15 "vs.analyzer/zh-sp-bare-held?"
+leaf fn 16 "vs.analyzer/zh-sp-fresh?"
+leaf fn 17 "vs.analyzer/zh-push-var!"
+leaf fn 18 "__zhsp-"
+leaf fn 19 "str"
+leaf fn 20 "vs.reader-host/sym"
+leaf fn 21 "vs.analyzer/zh-walk"
+leaf fn 22 "vs.analyzer/accumulator-4"
+leaf fn 23 "vs.analyzer/make-list"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/accumulator-2"
+leaf fn 26 "rel"
+leaf fn 27 "vs.analyzer/zh-sp-emit!"
+leaf fn 28 "vs.core/rt-drop-own"
+leaf fn 29 "vs.analyzer/zh-sp-fallback"
+leaf fn 30 "vs.analyzer/zh-guard"
 inline vs.analyzer/zh-sp-h
 inline vs.analyzer/zh-sp-l2
 inline vs.analyzer/zh-sp-l3
@@ -41,4 +42,4 @@ inline vs.analyzer/zh-sp-pipe-or-src
 inline vs.analyzer/zh-sp-use!
 inline vs.analyzer/zh-sp-walked
 layout value
-minter 08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660 cutoff=73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

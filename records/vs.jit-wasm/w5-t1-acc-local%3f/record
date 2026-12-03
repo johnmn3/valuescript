@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-acc-local?
+source src/vs/jit_wasm.vs
+span sha256:699e85cda36c018af49663f9a4a0c7d51632cf088e83e7007be85a60bb5bef06 90
+module fn fn.wasm sha256:d842feb5f8d0d97b541b13cde2d449fd1a153a366f12d83b23444783ae810b7e 541 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "slot"
+leaf fn 2 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/ir-local-slot
+layout value
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

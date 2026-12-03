@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-ident-kw-lit?
+source src/vs/jit_wasm.vs
+span sha256:f6d34ff7409269e9893d8e8dcabbef88e1e1448889a745a1c7538d53c7239601 86
+module fn fn.wasm sha256:16e115f6650b4f8412c178085b5312b3ee16247e63893121bb9e668c46259900 543 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "kind"
+leaf fn 2 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/ir-lit-kind
+layout value
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe

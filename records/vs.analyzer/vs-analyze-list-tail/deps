@@ -3,6 +3,7 @@
 form-count
 form-nth
 nil?
+not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
@@ -10,6 +11,9 @@ str
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer/mark-redef-vars!
 vs.analyzer/redef-call-form
+vs.analyzer/rv-head?
+vs.analyzer/rv-pinned-form
+vs.analyzer/rv-pins
 vs.analyzer/scope-local
 vs.analyzer/vs-analyze
 vs.analyzer/vs-analyze-list-tail2

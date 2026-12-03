@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-f3-read-mask
 source src/vs/jit_wasm.vs
-span sha256:44091f3b5389622f0213c230a416e51276b7573eb11b8a850f9eccef4d86e141 407
-module fn fn.wasm sha256:32272902de8e963aac6d31bc629013d5ca632108c6cb0bcebe1680408ae2bb6d 1801 kind=1
+span sha256:01b213563e1191183eebbc27c602282b265f64edf988c5f1745e7647814f6522 391
+module fn fn.wasm sha256:c7e1503a11c49ee1ed2afafdc560007573f83c140fccb35f40d0d7e16ef8ad99 1794 kind=1
 leaf fn 0 "VS_F3a"
 leaf fn 1 "System/getenv"
 leaf fn 2 "0"
@@ -19,7 +19,6 @@ leaf fn 12 "why"
 leaf fn 13 "VS_F3i"
 leaf fn 14 "VS_F3j"
 leaf fn 15 "VS_T1"
-leaf fn 16 "1"
 inline vs.jit-wasm/w5-f3-on-bit
 layout value
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1 cutoff=108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
