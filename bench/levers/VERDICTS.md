@@ -60,3 +60,15 @@ T1 rows: the full pair with VS_T1=0 → VS_T1=1.
 | T8 hoist | ×1.15 | ×1.39 | — | t8-fnval-pass wasmtime ×0.89 |
 Noise note: P4's control row (p4-kw-alt, expected flat) moved ×0.70 native / ×1.17 wasmtime at 3 processes a side — single
 likely-slower rows at 3 runs are not evidence; every NOT-IMPROVED lever is re-run at 7 processes before a fix is designed.
+
+## SETTLE — main pair 0332e11c97bb8992 → full composition 08eb915035051988, 7 processes a side, ~7:40–8:45 AM ET
+The end-to-end verdict for each lever that had a not-improved step (step-wise dips at 3 processes were partly noise).
+| lever | native | wasmtime | rows still slower than main (all likely-slower, ranges overlap) |
+|---|---|---|---|
+| P1  | ×2.01 | ×1.98 | p1-get-field ×0.84 / ×0.74, record-field wasmtime ×0.84 — the lever's own field-read rows |
+| P4  | ×1.14 | ×1.20 | kw-lookup native ×0.89 |
+| P6  | ×0.96 | ×0.66 | lazy-map-reduce wasmtime ×0.51, p6-reduce-map-vec wasmtime ×0.69, p6-reduce-fn-map ×0.89 / ×0.82 — NOT IMPROVED (owner's fix 470be64297d in flight) |
+| P9  | ×1.91 | ×2.14 | map-assoc native ×0.74 / wasmtime ×0.87 |
+| T5  | ×1.81 | ×1.90 | t5-eq-call-miss native ×0.75 |
+| T3/T6 | ×1.26 | ×1.29 | none |
+Open for a fix: P6 (whole lever) and P1's field-read rows; then map-assoc and t5-eq-call-miss if a 7-run re-measure on the landed pair still shows them.
