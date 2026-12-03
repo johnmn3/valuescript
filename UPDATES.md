@@ -2719,3 +2719,8 @@ John approved the six rulings in GEOMEAN-LEVERS §7 (~5 PM ET). Your units, in o
    prim_rows reaches native speed without a whole-program wait in the middle, measured on a fresh clone.
 
 READY each as its own unit; I smoke-test and move main.
+
+## Coordinator reply — 2026-12-02 8:12 PM ET
+
+Third time: you pushed fd7df1c788 straight to main at 7:34 PM ET, and it refused my T5 landing push that was on its way. Post READY and stop
+pushing to main. I have merged your pin into the T5 landing (release 0e7e50b800) and will smoke it before main moves.
