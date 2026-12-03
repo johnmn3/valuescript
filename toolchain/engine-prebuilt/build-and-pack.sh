@@ -514,7 +514,12 @@ if [ -f "$hello" ]; then
   echo "build-and-pack: compile + run gate fixture $hello"
   mkdir -p "$packc/gate-out"
   set +e
-  "$tree/bin/vs" compile "$hello" -o "$packc/gate-out/hello.wasm"
+  # Named by its tree path, as gate.sh's compile names it: a compile's source map otherwise names the program relative
+  # to the output's folder, and the gate compiles into another folder of another checkout — other bytes, so this
+  # object missed and the gate's no-compile compile was refused. MEASURED: the pack of 02cc310c9ea (this box,
+  # 2026-12-03) mapped "../../../home/user/wt-f28/toolchain/engine-prebuilt/gate/hello.vs"; the darwin-aarch64 gate of
+  # run 46815645812 (bec3ed349a3) failed compile and compile-aot on "the native engine's build exited 69".
+  VS_SOURCEMAP_SOURCE=toolchain/engine-prebuilt/gate/hello.vs "$tree/bin/vs" compile "$hello" -o "$packc/gate-out/hello.wasm"
   cec=$?
   "$tree/bin/vs" "$hello"
   rec=$?

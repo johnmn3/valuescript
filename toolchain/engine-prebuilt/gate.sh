@@ -139,10 +139,11 @@ run_path eval-form-q 0 30 "$vs" -e '(+ 1 2)' -q
 run_path eval-form-long 0 30 "$vs" --eval '(+ 1 2)'
 
 # ── compile of the packed fixture (front + attach-sourcemap only) ─────────────
-run_path compile 0 60 "$vs" compile "$hello" -o "$GATEDIR/out/hello.wasm"
+# The fixture named by its tree path, as build-and-pack.sh compiles it: the same module bytes, so the packed object.
+run_path compile 0 60 env VS_SOURCEMAP_SOURCE=toolchain/engine-prebuilt/gate/hello.vs "$vs" compile "$hello" -o "$GATEDIR/out/hello.wasm"
 # --aot would precompile a .cwasm; still must not invoke cc
 if [ -f "$GATEDIR/out/hello.wasm" ]; then
-  run_path compile-aot 0 60 "$vs" compile "$hello" --aot -o "$GATEDIR/out/hello-aot.wasm"
+  run_path compile-aot 0 60 env VS_SOURCEMAP_SOURCE=toolchain/engine-prebuilt/gate/hello.vs "$vs" compile "$hello" --aot -o "$GATEDIR/out/hello-aot.wasm"
 else
   record SKIP compile-aot "no hello.wasm from compile"
 fi
@@ -206,7 +207,14 @@ run_path src 0 45 "$vs" src "$hello"
 
 # ── tools over the compiled fixture ───────────────────────────────────────────
 if [ -f "$GATEDIR/out/hello.wasm" ]; then
-  run_path detranspile 0 45 "$vs" detranspile "$GATEDIR/out/hello.wasm" -o "$GATEDIR/out/hello.dt"
+  # detranspile reads a module that embeds no source text through wasm2wat (src/vs/main/run.vs, exit 4 without it).
+  # GitHub's macOS image has no wabt: the darwin-aarch64 gate of run 46815645812 (bec3ed349a3, 2026-12-02) failed here
+  # on "needs wasm2wat (wabt) on PATH", the tool itself packed and run. A missing dependency is a SKIP, as inspect's is.
+  if command -v wasm2wat >/dev/null 2>&1; then
+    run_path detranspile 0 45 "$vs" detranspile "$GATEDIR/out/hello.wasm" -o "$GATEDIR/out/hello.dt"
+  else
+    record SKIP detranspile "wasm2wat (wabt) not on PATH (dependency)"
+  fi
   run_path dwarf 0 45 "$vs" dwarf "$GATEDIR/out/hello.wasm" -o "$GATEDIR/out/hello.dwarf.wasm"
 else
   record SKIP detranspile "no hello.wasm"
@@ -224,8 +232,11 @@ run_path test-list 0 45 env VS_TEST_DIR="$tree/toolchain/engine-prebuilt/gate" "
 # ── build / edit / inspect: start far enough that edit-compile would run ──────
 # --help for build is served by the front (no vs-build compile).
 run_path build-help 0 30 "$vs" build --help
-# --plan compiles toolchain/vs-build.vs then runs it; must be packed.
-run_path build-plan 0 60 "$vs" build --plan
+# `build usage` compiles toolchain/vs-build.vs (it must be packed) and runs it to its usage line, exit 2 — the pack's
+# own warm-up of the tool. `--plan`, the path before, also computes the records' stale set: 74 s of the 76bf9f9ebb5
+# pack on a 4-core linux-x86_64 box (MEASURED 2026-12-03, build-and-pack.sh), past this path's 60 s on every host; the
+# darwin-aarch64 gate of run 46815645812 (bec3ed349a3) timed out on it.
+run_path build-usage 2 60 "$vs" build usage
 
 # edit --no-open: compiles the editor, then would launch vs-term; timeout is failure
 # unless the editor module was packed and vs-term starts (we then expect a start, kill).
