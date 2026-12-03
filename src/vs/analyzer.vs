@@ -9741,8 +9741,35 @@
                                                                                           (vs.reader-host/keyword "rerun" "vs.fold")))
                                                                 ed rs)))))))
       ed)))
-;; the site's emission, or nil (the form stays as written and the walk goes on into it)
+(declare zh-guard zh-sp-fallback)
+;; THE GUARD (coordinator 2026-12-03): the emission replaces core calls by name — the site's head and every stage of its
+;; chain — so a with-redefs of one of them (Clojure's user code calls core through its vars) must take the form as
+;; written through the vars. Guarded as the spine site is: each head's var checked against its value captured at load
+;; (zh-guard), the fallback calling each guarded head through its var (zh-sp-fallback). MEASURED before (landing C pair
+;; 97d1257895fb7b67, reduce_map_fused_test a-redefined-map-is-honoured): (with-redefs [map (fn [f c] (orig (comp f f) c))]
+;; (reduce + 0 (map inc [1 2 3]))) answered 9, Clojure's 12
+(defn f6-c9-stage-head? [c]
+  (if (if (form-list? c) (> (form-count c) 1) false)
+    (let [h (form-nth c 0)]
+      (if (reader-symbol? h)
+        (let [nm (reader-symbol-name h)]
+          (or (= nm "map") (= nm "filter") (= nm "remove") (= nm "keep") (= nm "map-indexed") (= nm "mapcat")
+              (= nm "take-while") (= nm "take") (= nm "take-nth")))
+        false))
+    false))
+(defn f6-c9-heads [x]
+  (loop [c (form-nth x (- (form-count x) 1)) a (accumulator-1 (form-nth x 0))]
+    (if (f6-c9-stage-head? c)
+      (recur (form-nth c (- (form-count c) 1)) (reader-accum-push a (form-nth c 0)))
+      (make-vector a))))
 (defn f6-c9-site [x cx]
+  (let [r (f6-c9-site* x cx)]
+    (if (nil? r)
+      nil
+      (let [vars (f6-c9-heads x)]
+        (zh-guard vars r (zh-sp-fallback x vars) (form-nth cx 5))))))
+;; the site's emission, or nil (the form stays as written and the walk goes on into it)
+(defn f6-c9-site* [x cx]
   (if (if (form-list? x) (if (> (form-count x) 1) (not (f1-local? (form-nth cx 0) " c9-off")) false) false)
     (let [h (form-nth x 0)
           n (form-count x)]
@@ -11867,7 +11894,6 @@
       false)))
 ;; the root form walked (zh-helpers holds its NAME__zh defns; zh-splice puts them before what F1 makes of it)
 (defn zh-walk-top [form ns]
-  (reset! zh-helpers nil)
   (reset! zh-site-vars nil)
   (reset! zh-n 0)
   (reset! zh-top (f1-top-name form))
@@ -14137,6 +14163,9 @@
                   (if (nil? tn)
                     nil
                     (str (vs.analyzer-scope/nsc-name ns) "/" tn)))
+        ;; zh-helpers collects the root form's helper defs from C9's guard (f6-c9-site) as well as ZH's, so it is emptied
+        ;; here, before F5 / C9, and no longer by zh-walk-top
+        _ (reset! zh-helpers nil)
         f5 (if f5w
              (agg-walk-top k0 ns)
              (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top k0 ns) k0) k0))
