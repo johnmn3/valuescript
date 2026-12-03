@@ -2,21 +2,28 @@ vs-record 1
 name vs.wasm.backend/d-emit-reader-ctor
 source src/vs/wasm/backend.vs
 span sha256:9043c494637bd04bbdc6fd9b90a9bcd4b1382aec30671300577b975253a0f793 591
-module fn fn.wasm sha256:4999e5e626d54734b9615eccd3355848e72acbdf633e731d10d8e2224b3b6511 1495 kind=1
-module clo-63691313c5342ca6 clo-63691313c5342ca6.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-63691313c5342ca6 capc=3 argc=1
-leaf fn 0 "clo-63691313c5342ca6"
-leaf fn 1 "reader-keyword"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.wasm.backend/d-host-operand"
-leaf fn 4 "vs.compiler-utils/dsl-list2"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.wasm.backend/host-type"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.compiler-utils/pair"
-leaf fn 10 "reader-wrap-symbol"
-leaf fn 11 "vs.compiler-utils/dsl-list1"
-leaf clo-63691313c5342ca6 0 "vs.wasm.backend/d-host-operand-c"
+module fn fn.wasm sha256:fc059a1011c099044d566664df5b4fdc110ccbba2922e91ba85b386da432b2f8 1701 kind=1
+module clo-63691313c5342ca6 clo-63691313c5342ca6.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-63691313c5342ca6 capc=3 argc=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "clo-63691313c5342ca6"
+leaf fn 4 "reader-keyword"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.wasm.backend/d-host-operand"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
+leaf fn 8 "vs.wasm.backend/callee"
+leaf fn 9 "vs.compiler-utils/dsl-list*"
+leaf fn 10 "vs.wasm.backend/host-type"
+leaf fn 11 "lookup-value"
+leaf fn 12 "vs.compiler-utils/pair"
+leaf fn 13 "reader-wrap-symbol"
+leaf fn 14 "vs.compiler-utils/dsl-list1"
+leaf clo-63691313c5342ca6 0 "args"
+leaf clo-63691313c5342ca6 1 "vs.jit-wasm/ir-get"
+leaf clo-63691313c5342ca6 2 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 layout value
