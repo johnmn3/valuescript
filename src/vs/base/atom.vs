@@ -1498,6 +1498,15 @@
 
 (declare jlog-checkpoint!)
 
+(defn flush!
+  "eve.atom flush-zero-queue!: the zero queue flushed now, unthrottled — its blocks still at 0 that every pinned reader
+   has passed freed, and what they referenced let go (eve.tally/flush!). A write parks what it let go and the flush is
+   throttled (FLUSH_INTERVAL_MS, FLUSH_QUEUE_THRESHOLD), so a count read right after a write is read after one (eve's
+   test/eve/atom_block_test.cljc reads its counts after a flush, as this host's tests do)."
+  [d]
+  (with-write d #(flush-retires! d true))
+  nil)
+
 (defn close!
   "close-atom-domain!: the zero queue flushed where no reader is pinned (the rest stay — eve leaks them the same way
    on close); a journaled domain anchors its log as it closes (eve.atom journal-checkpoint!: jlog-checkpoint!, then the

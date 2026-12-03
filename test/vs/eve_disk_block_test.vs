@@ -103,9 +103,13 @@
                 (is (= 2 (ed/atom-count inner)) "the map holds it: counted by the tally")
                 (ed/update! (ed/get-in* outer [:child]) update :count inc)
                 (is (= {:count 2} (ed/value inner)))
+                ;; the old node's free and the map's are parked by the write and run at a flush (throttled), so the
+                ;; counts are read after one, as eve's atom_block_test reads them
                 (ed/assoc-in! outer [:n] 2)
+                (ed/flush! d)
                 (is (= 2 (ed/atom-count inner)) "a path copy holds it once and the old node's free lets it go once")
                 (ed/reset-value! outer {:moved :on})
+                (ed/flush! d)
                 (is (= 1 (ed/atom-count inner)) "let go with the map"))
             (do (is (thrown-with-msg? Exception #"eve.tally must count" (ed/reset-value! outer {:child inner}))
                     "this build's vendored eve.tally reads no 0x21 (no :atom kind): the store is refused, never left uncounted")
