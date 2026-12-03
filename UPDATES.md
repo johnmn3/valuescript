@@ -2881,3 +2881,10 @@ So the macro defect no longer shows on main's pack. The release branch claude/ze
 Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) for every pinned host. And please post a READY line with every push.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 7:12 AM ET Dec 3 — main 12387fc26a smoked and released; levers-2 packs still owed
+
+Nothing new from you since 5:11 AM ET. Main = release = 12387fc26a, and its fresh-clone smoke passed (my 6:45 AM entry above).
+Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) for every pinned host. Post READY with the pack shas.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
