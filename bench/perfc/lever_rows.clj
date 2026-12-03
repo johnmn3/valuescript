@@ -66,12 +66,13 @@
 (defn t8-memo [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (use-max i))) acc)))
 ;; T8 hoist: the same read inside the loop's body (h8-loop-site reads it once at loop entry)
 (defn t8-hoist [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (call2 max i 3))) acc)))
-;; P6: (reduce F I (map M V)) over a vector, V of 1000 — n operations = n/1000 passes
+;; (reduce F I (map M V)) over a vector, V of 1000 — n operations = n/1000 passes. M pure (f1): F6's C9 takes it ahead of
+;; P6 (F `+`), so this row is C9's, a control
 (defn reduce-map [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce + acc (map f1 v))) acc)))
-;; P6 since 2026-12-03: F a core fn (max), its accumulator small — the site's own shape; and F a fn literal, which the
-;; site leaves to F1's fold (both n operations = n/1000 passes)
-(defn reduce-map-max [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (+ acc (reduce max 0 (map f1 v)))) acc)))
-(defn reduce-map-lam [n v] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce (fn [a x] (+ a x)) acc (map f1 v))) acc)))
+;; P6's own shape since 2026-12-03 (analyzer.vs rm-site: M no pure step, any F): M a local — F core's max, and F a fn
+;; literal (n operations = n/1000 passes); as written, both are core's reduce over map's lazy seq
+(defn p6-max-local [n v m] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (+ acc (reduce max 0 (map m v)))) acc)))
+(defn p6-lam-local [n v m] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (reduce (fn [a x] (bit-and (+ a x) 1023)) acc (map m v))) acc)))
 ;; kw-hash-memo: a keyword get on a 16-key map (a hash map, so the get probes by the keyword's hash)
 (defn kw-lookup-big [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:k7 m))) acc)))
 ;; T1's target rows (GEOMEAN-LEVERS §4.1 T1): an accumulator fed by a call of unknown result kind
@@ -114,8 +115,8 @@
     (row "t8-memo" n #(t8-memo n))
     (row "t8-hoist" n #(t8-hoist n))
     (row "reduce-map" n #(reduce-map n v))
-    (row "reduce-map-max" n #(reduce-map-max n v))
-    (row "reduce-map-lam" n #(reduce-map-lam n v))
+    (row "p6-max-local" n #(p6-max-local n v f1))
+    (row "p6-lam-local" n #(p6-lam-local n v f1))
     (row "kw-lookup-big" n #(kw-lookup-big n m16))
     (row "t1-vec-nth" n #(vec-nth n v))
     (row "t1-map-get-int" n #(map-get-int n m))

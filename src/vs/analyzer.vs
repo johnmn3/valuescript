@@ -11583,22 +11583,24 @@
 ;; evaluates them. M is applied to each element as F reaches it (map's chunks applied M to 32 elements ahead of F; a
 ;; Reduced stops the fused loop where it stops, so M runs no further than the element F consumed — chunking is no part
 ;; of map's contract). Any other V takes the form as written, over the same evaluated values; a with-redefs of reduce or
-;; map does too (zh-guard). MEASURED before (§4.2 P6, main after the views): (reduce + acc (map f1 v)) 748 ns an element
-;; F IS CORE'S (2026-12-03): the site takes only an F that is a symbol naming a core fn. The walk calls F from core, and a
-;; program fn called from core is a dynamic call each element, where the form as written leaves F to F1's fold in the
-;; program. MEASURED (pair 73daa792ef1ee34a against main 0e7e50b800, (vec (range 1000)), M a program fn, ns an element,
-;; native, two runs each): F core's max — 124 / 138 on main, 109 / 108 here (the walk's win); F a fn literal — (fn [a x]
-;; (+ a x)) 667 / 707 on main, 926 / 843 here, its bit-and twin 282 / 300 against 348 / 378 (the walk's loss). An F of `+`
-;; never reaches the site: F6's C9 (f6-c9-site, the F5 stage, ahead of zh) takes (reduce + I (map M V)) first.
+;; map does too (zh-guard). MEASURED before (§4.2 P6, main after the views): (reduce + acc (map f1 v)) 748 ns an element.
+;; M IS NO PURE STEP (2026-12-03): the site takes the form only when M is not a pure step (f1-step-pure? false: a local, an
+;; impure fn, a name with no verdict), whatever F is. A pure M is folded in the program — F6's C9 (f6-c9-site, the F5
+;; stage, ahead of zh) when F is in its combiner family (+ * min max bit-and bit-or bit-xor concat merge conj into),
+;; F1's fold (f1-walk-top, after zh) for any other F, an impure one included — and that fold beats the walk, which calls F
+;; and M from core. Neither fold takes an M that is not pure: the form as written is core's reduce over map's lazy seq, and
+;; the walk wins there. MEASURED (pair c63dec768bb25dfd against main 0e7e50b800, (vec (range 1000)), ns an element,
+;; native; scratch probes p6e, p6f): as written → the walk, (reduce max 0 (map m v)) M a local 2,890 / 2,910 → 375 / 391;
+;; M an impure program fn 3,039 / 2,851 → 365 / 364; (reduce conj [] (map m v)) 8,770 / 9,392 → 5,865 / 5,897; F a fn
+;; literal over an impure M 2,797 → 326; F a program fn over a local M 3,079 → 336. A pure M, left to the folds: F core's
+;; `-` 627 / 596 folded against 931 / 985 walked; F an impure fn literal 291 folded against 356 walked.
 (defn rm-by-var [s] (zh-sp-l2 (zh-sym "deref") (zh-sp-l2 (vs.reader-host/sym "var" nil) s)))   ;; (deref (var s))
-(defn rm-core-rf? [rf locals ns]   ;; F a symbol naming a core fn: not a local, not this namespace's own
-  (if (reader-symbol? rf) (f1-core-head? rf (reader-symbol-name rf) locals ns) false))
 (defn rm-site [f locals ns]
-  (if (if (= (form-count f) 4)
-        (if (f1-core-head? (form-nth f 0) "reduce" locals ns) (rm-core-rf? (form-nth f 1) locals ns) false)
-        false)
+  (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
     (let [c (form-nth f 3)]
-      (if (if (zh-core? c "map" locals ns) (= (form-count c) 3) false)
+      (if (if (zh-core? c "map" locals ns)
+            (if (= (form-count c) 3) (not (f1-step-pure? (form-nth c 1) locals ns)) false)
+            false)
         (let [rf (zh-sp-u "rf__rm") ri (zh-sp-u "ri__rm") rm (zh-sp-u "rm__rm") rv (zh-sp-u "rv__rm")
               ;; the walk is core's (prog-h-reduce-vmap: a kernel vector by its items, any other v the form as written):
               ;; the same walk emitted here, an index loop over (nth v k), MEASURED 1,421 ns an element against the form as
