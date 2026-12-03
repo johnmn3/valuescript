@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-sp-site
 source src/vs/analyzer.vs
-span sha256:cf46e07f55da3f1195b84fd72677c2a4f3eadf8b7bc89f612d0b62f3c15545b8 2990
-module fn fn.wasm sha256:46da154e233045a231173f629e1bfcb673556ce633831a0cbd999d33c50b4f94 5672 kind=1
+span sha256:fb644c4979958759b6744118edf40581389607a76c90073d72a7d65d22bdebdd 3795
+module fn fn.wasm sha256:4e49002c8104e324a2d88871b5764ac74b5ccd802273c899b8fd96a6353594ad 5902 kind=1
 leaf fn 0 "vs.analyzer/zh-top"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -18,20 +18,21 @@ leaf fn 11 "last"
 leaf fn 12 "vs.analyzer/zh-site-vars"
 leaf fn 13 "reset!"
 leaf fn 14 "vs.analyzer/zh-sp-pipe"
-leaf fn 15 "vs.analyzer/zh-sp-fresh?"
-leaf fn 16 "vs.analyzer/zh-push-var!"
-leaf fn 17 "__zhsp-"
-leaf fn 18 "str"
-leaf fn 19 "vs.reader-host/sym"
-leaf fn 20 "vs.analyzer/zh-walk"
-leaf fn 21 "vs.analyzer/accumulator-4"
-leaf fn 22 "vs.analyzer/make-list"
-leaf fn 23 "vs.analyzer/accumulator-3"
-leaf fn 24 "vs.analyzer/accumulator-2"
-leaf fn 25 "rel"
-leaf fn 26 "vs.analyzer/zh-sp-emit!"
-leaf fn 27 "vs.core/rt-drop-own"
-leaf fn 28 "vs.analyzer/zh-guard"
+leaf fn 15 "vs.analyzer/zh-sp-bare-held?"
+leaf fn 16 "vs.analyzer/zh-sp-fresh?"
+leaf fn 17 "vs.analyzer/zh-push-var!"
+leaf fn 18 "__zhsp-"
+leaf fn 19 "str"
+leaf fn 20 "vs.reader-host/sym"
+leaf fn 21 "vs.analyzer/zh-walk"
+leaf fn 22 "vs.analyzer/accumulator-4"
+leaf fn 23 "vs.analyzer/make-list"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/accumulator-2"
+leaf fn 26 "rel"
+leaf fn 27 "vs.analyzer/zh-sp-emit!"
+leaf fn 28 "vs.core/rt-drop-own"
+leaf fn 29 "vs.analyzer/zh-guard"
 inline vs.analyzer/zh-sp-h
 inline vs.analyzer/zh-sp-l2
 inline vs.analyzer/zh-sp-l3
@@ -40,4 +41,4 @@ inline vs.analyzer/zh-sp-pipe-or-src
 inline vs.analyzer/zh-sp-use!
 inline vs.analyzer/zh-sp-walked
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c
+minter 63aa10fb255a6be22d526d110ca5e8acdc6318b208ac2c144ec79f71a54aba41

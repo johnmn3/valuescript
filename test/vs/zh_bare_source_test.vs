@@ -24,6 +24,10 @@
 (defn count-vec-call [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (vec (list i i))))) acc)))
 (defn reduce-vec-lit [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (reduce + 0 [i i]))) acc)))
 (defn count-pipe [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (filter even? (map inc [i i i]))))) acc)))
+;; coordinator 2026-12-03: a reduce over a bare (range n) / (vec …) — the elements' op is one element
+(def m100 (zipmap (range 100) (range 100)))
+(defn reduce-range-map [n] (count (reduce (fn [m i] m) m100 (range n))))
+(defn reduce-vec-map [n] (count (reduce (fn [m i] m) m100 (vec (range n)))))
 
 ;; [answer allocations-an-op] of n ops
 (defn allocs [n g]
@@ -37,6 +41,13 @@
   (let [[r a] (allocs 1000 last-vec-lit)] (is (= 499500 r)) (is (< a 8)))     ;; old 3, the walk 37
   (let [[r a] (allocs 1000 count-range)] (is (= 8000 r)) (is (< a 45)))       ;; old 25, the walk 88
   (let [[r a] (allocs 1000 count-vec-call)] (is (= 2000 r)) (is (< a 30))))   ;; old 17, the walk 51
+
+;; MEASURED before (pair 63aa10fb255a6be2, n = 5,000): the releasing walk over (range n) 28,608 allocations, 5.7 an
+;; element; the kernel's counted loop as written 924, 0.18 an element. Over (vec (range n)) the walk read 28,933, 5.8
+;; an element, about 1,070 of them the vector's own build (classes 7–12).
+(deftest a-reduce-over-a-bare-held-source-is-as-written
+  (let [[r a] (allocs 5000 reduce-range-map)] (is (= 100 r)) (is (< a 1)))   ;; the walk 5.7
+  (let [[r a] (allocs 5000 reduce-vec-map)] (is (= 100 r)) (is (< a 1))))    ;; the walk 5.8
 
 (deftest the-other-terminals-answer-as-before
   (testing "a reduce over a bare literal"

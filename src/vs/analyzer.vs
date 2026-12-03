@@ -11312,6 +11312,17 @@
           false)
         false))
     false))
+;; a source with no lazy spine: a literal, or a core (range n …) / (vec …) / (vector …) / (list …) call. A reduce over one
+;; as written takes the kernel's own walk (prog-h-reduce-range's counted loop, the vector's chunk walk) and realizes no
+;; cell; the releasing walk would build one per element just to release it.
+(defn zh-sp-bare-held? [x locals ns]
+  (if (form-list? x)
+    (if (> (form-count x) 1)
+      (let [h (form-nth x 0)
+            hn (if (reader-symbol? h) (reader-symbol-name h) nil)]
+        (if (or (= hn "range") (= hn "vec") (= hn "vector") (= hn "list")) (f1-core-head? h hn locals ns) false))
+      false)
+    (not (reader-symbol? x))))
 ;; a terminal walk over a proven pipeline becomes the releasing walk, guarded on every var it substitutes
 (defn zh-sp-site [f locals ns]
   (if (if (nil? (deref zh-top)) true (zh-sp-f1-takes? f locals ns))
@@ -11338,9 +11349,17 @@
               ;; (count (range 8)) 26,445 / 25 -> 98,087 / 88 · (count (vec (list i i))) 18,304 / 17 -> 60,458 / 51.
               ;; A reduce over a bare source is level (27,632 -> 30,029, 24 allocations both) and keeps the walk.
               ;; So count and last need a pipeline stage (zh-sp-pipe); a bare source leaves the form as written.
+              ;; THE BARE HELD SOURCE IS NO REDUCE SITE EITHER (coordinator 2026-12-03): "level" held for a two-element
+              ;; literal only. Over (range n) the releasing walk replaces the kernel's counted loop with a first / rest
+              ;; walk that builds each cell. MEASURED before (pair 63aa10fb255a6be2, n = 5,000, allocator counters):
+              ;; (reduce (fn [m i] m) m100 (range n)) 28,608 allocations / 1,734,496 bytes as rewritten against 924 /
+              ;; 30,240 for the same call through a local (no site); class 3/4/5 blocks 16,112 / 5,952 / 5,635 — about
+              ;; 5.7 an element. A lazy source (iterate, repeatedly, a fresh lazy-seq defn) keeps the walk.
               c2 (if (or (= term "count") (= term "last"))
                    (zh-sp-pipe (form-nth f (dec n)) locals ns)
-                   (zh-sp-pipe-or-src (form-nth f (dec n)) locals ns))
+                   (if (zh-sp-bare-held? (form-nth f (dec n)) locals ns)
+                     nil
+                     (zh-sp-pipe-or-src (form-nth f (dec n)) locals ns)))
               fast (if (nil? c2)
                      nil
                      (do (zh-push-var! h)
