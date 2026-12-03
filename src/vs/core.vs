@@ -306,6 +306,7 @@
 (declare rt-scat-int)   ;; str-concat-once (P7, 2026-12-02)
 (declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
 (declare rt-int-key?)   ;; int-key-door (2026-12-03)
+(declare rt-rec-struct? rt-struct-with prog-h-rec-mat prog-h-rec-assoc)   ;; P1 record-struct (2026-12-03)
 (declare rt-swap-own-kind)   ;; prog-h-state-own? (2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
@@ -3441,7 +3442,7 @@
              ;; (struct-get-arm). Every internal reader routes here — get-in, update, select-keys, destructuring. MEASURED
              ;; before (2026-11-18, the matrix): (get-in {:x h} [:x :a]) nil and (update h :a inc) threw for a map deftype
              ;; whose (get h :a) answered 1. A field read never comes here: (.-f x) is prog-h-dot-get (analyzer.vs)
-             (if (= tb 26) (if (flat-map? coll) (flat-map-get coll k not-found) (let [f (prog-h-iface-method coll "clojure.lang.ILookup" "valAt")] (if (rt-nil? f) (struct-get-arm coll k not-found) (rt-call3 f coll k not-found))))   ;; RACE-NK FLAT U1
+             (if (= tb 26) (if (rt-rec-struct? coll) (struct-get-arm coll k not-found) (if (flat-map? coll) (flat-map-get coll k not-found) (let [f (prog-h-iface-method coll "clojure.lang.ILookup" "valAt")] (if (rt-nil? f) (struct-get-arm coll k not-found) (rt-call3 f coll k not-found)))))   ;; P1: a record struct by its fields · RACE-NK FLAT U1
                (coll-get-rest coll k not-found)))))))))))
 
 ;; a delayed carrier / cell walks its index: a linked program's 2-arg `nth` lands HERE (the link aliases the
@@ -5223,7 +5224,9 @@
                   (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "conj: not a collection: " (rt-jstype c))))))))
           (if (flat-map? c)
             (prog--conj (flat-map->map c) x)   ;; RACE-NK FLAT U1: conj onto a flat map is conj onto its HAMT
-            (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "conj: not a collection: " (rt-jstype c))))))))))
+            (if (rt-rec-struct? c)
+              (prog--conj (prog-h-rec-mat c) x)   ;; P1: conj onto a record struct is conj onto its record map
+              (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "conj: not a collection: " (rt-jstype c)))))))))))
 (defn prog--conj [c0 x]
   ;; a deftype implementing clojure.lang.IPersistentCollection: its own cons (prog-h-iface-method)
   (let [jm-- (prog-h-iface-method c0 "clojure.lang.IPersistentCollection" "cons")]
@@ -5636,7 +5639,9 @@
               (if (= k 0)
                 (if (flat-map? x)
                   (if (< 0 (flat-map-n x)) false true)   ;; RACE-NK FLAT U1: a flat map by its rows
-                  (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype x)))))
+                  (if (rt-rec-struct? x)
+                    (= (rt-count x) 0)   ;; P1: a record struct by its fields
+                  (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype x))))))
                 (if (= (rt-seqn x k) 0) true false))))))))))
 ;; peek: a vector's last, a list's (or builder's) first, nil for nil or empty · pop: a list's rest (a kernel
 ;; list's, or a LIST view's — the builder `list` answers when an item cannot sit in a list node), a vector
@@ -5734,7 +5739,7 @@
         (throw (prog-h-throwable "java.lang.IllegalArgumentException" "contains? not supported on type: java.lang.String")))
       (let [sk (rt-seqkind c)]
         (if (= sk 0)
-          (if (flat-map? c) (flat-map-contains? c k) false)   ;; RACE-NK FLAT U1: a flat map by key
+          (if (flat-map? c) (flat-map-contains? c k) (if (rt-rec-struct? c) (prog--contains?--2 (prog-h-rec-mat c) k) false))   ;; RACE-NK FLAT U1: a flat map by key · P1 a record struct as its map
           ;; a seq (a list, a seq view, a lazy seq, a line range) is no Associative: Clojure 1.12's RT.contains throws
           ;; IllegalArgumentException "contains? not supported on type: …"; an indexed one answers an INTEGER key in
           ;; range (APersistentVector.containsKey: Util.isInteger, so 1.0 is false). MEASURED before (the cohost :vs
@@ -5788,14 +5793,14 @@
   (if (prog-h-pred-uvec? x) true (if (prog-h-pred-seq? x) true (prog-h-coll-map? x))))))
 ;; a map Clojure's collection predicates read as one: no host object, no deftype instance or ExceptionInfo ($typed_kind
 ;; 2; UP1 finish unit 5 / 13 — MEASURED on bake 8: (coll? (->T 1)) true)
-(defn prog-h-coll-map? [x] (if (rt-map? x) (if (< 1 (rt-typed-kind x)) false (if (prog-h-host-obj? x) false true)) (flat-map? x)))   ;; RACE-NK FLAT U1: a flat map is one
+(defn prog-h-coll-map? [x] (if (rt-map? x) (if (< 1 (rt-typed-kind x)) false (if (prog-h-host-obj? x) false true)) (if (flat-map? x) true (rt-rec-struct? x))))   ;; RACE-NK FLAT U1: a flat map is one · P1 a record struct
 (defn prog--indexed?--1 [x]
   (if (prog-h-implements? x "clojure.lang.Indexed") true (do (prog-h-pred-uvec? x))))
 (defn prog--reversible?--1 [x]
   (if (prog-h-implements? x "clojure.lang.Reversible") true (do (if (prog-h-pred-uvec? x) true (if (rt-map? x) (rt-sorted? x) false)))))
 (defn prog--associative?--1 [x]
   (if (prog-h-implements? x "clojure.lang.Associative") true (do
-  (if (prog-h-pred-uvec? x) true (if (rt-map? x) (if (rt-set? x) false (prog-h-coll-map? x)) (flat-map? x))))))   ;; RACE-NK FLAT U1
+  (if (prog-h-pred-uvec? x) true (if (rt-map? x) (if (rt-set? x) false (prog-h-coll-map? x)) (if (flat-map? x) true (rt-rec-struct? x)))))))   ;; RACE-NK FLAT U1 · P1
 (defn prog--counted?--1 [x]
   (if (prog-h-implements? x "clojure.lang.Counted") true (do
   (if (< 0 (rt-arr-kind x))
@@ -5810,7 +5815,7 @@
     true
     (if (rt-str? x)
       true
-      (if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqable? x) false true) (flat-map? x)))))))))   ;; RACE-NK FLAT U1
+      (if (prog-h-pred-vec? x) true (if (prog-h-pred-seq? x) true (if (rt-map? x) (if (prog-h-host-unseqable? x) false true) (if (flat-map? x) true (rt-rec-struct? x))))))))))   ;; RACE-NK FLAT U1 · P1
 (defn prog--ifn?--1 [x]
   (if (prog-h-implements? x "clojure.lang.IFn") true (do
   (if (rt-raw? x)
@@ -5827,7 +5832,7 @@
               true
               (if (rt-map? x)
                 (if (prog-h-host-obj? x) (= (-c2-get3 x :vs-type (rt-nil)) "clojure.core.Promise") true)
-                (flat-map? x)))))))))))   ;; RACE-NK FLAT U1: a flat map is a fn of its keys
+                (if (flat-map? x) true (rt-rec-struct? x))))))))))))   ;; RACE-NK FLAT U1: a flat map is a fn of its keys · P1 a record, as its map
 ;; the number predicates over this leg's reps: a NUMBER is a raw sub-64K scalar, an INT32 or FLOAT64 box, a
 ;; BIGINT, a RATIO or a BIGDEC (UP1 A2: the exact numbers are values — program-runtime.wat $xkind); an INTEGER is a
 ;; raw scalar, an INT32, a FLOAT64 whose value is finite and integral, or a BIGINT; `int?` is the fixed-precision
@@ -6510,9 +6515,11 @@
               s
               (if (flat-map? s)
                 (flat-map-items s)   ;; RACE-NK FLAT U1: a flat map's entries in its order, as $pitems answers the HAMT's
+                (if (rt-rec-struct? s)
+                  (rt-items s)   ;; P1: a record struct's entries ($pitems: its record map's, in its order)
                 (throw (prog-h-throwable "java.lang.IllegalArgumentException"
                                        (rt-scat "Don't know how to create ISeq from: "
-                                                (prog-h-class-name s))))))))))))
+                                                (prog-h-class-name s)))))))))))))
 ;; THE CELL VIEW of a non-lazy source's items it[j..n): a chunk of up to 32 a step when it is chunked (ch), one cell
 ;; a step when not; nil past the end. Reading them runs no fn.
 (defn prog-h-lzix [it j n ch]
@@ -7543,7 +7550,7 @@
   (let [jm-- (prog-h-iface-method x "clojure.lang.IPersistentCollection" "empty")]
     (if (rt-nil? jm--)
      (do
-  (if (= (rt-typed-kind x) 1)
+  (if (if (rt-rec-struct? x) true (= (rt-typed-kind x) 1))   ;; P1: a record struct is a record
     (throw (prog-h-throwable "java.lang.UnsupportedOperationException" (rt-scat "Can't create empty: " (prog-h-class-name x))))
     (rt-meta-carry x (prog-h-coll-empty x))))
      (rt-call1 jm-- x))))
@@ -9777,7 +9784,9 @@
           (rt-nil))
         (if (flat-map? m)
           (flat-map-find m k)   ;; RACE-NK FLAT U1: a flat map's entry
-          (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "find not supported on type: " (prog-h-class-name m)))))))))
+          (if (rt-rec-struct? m)
+            (prog--find--2 (prog-h-rec-mat m) k)   ;; P1: a record struct's entry, as its map's
+            (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "find not supported on type: " (prog-h-class-name m))))))))))
      (rt-call2 jm-- m k))))
 ;; merge-with: each later map's entries into the first non-nil map, a key present in both taking (f old new), left to
 ;; right; nil maps add nothing, and all-nil maps answer nil (Clojure's `(when (some identity maps) …)`)
@@ -9857,7 +9866,7 @@
 ;; trap before): a [k v] vector its entry, any other vector IllegalArgumentException "Vector arg to map conj must be
 ;; a pair", anything else IllegalArgumentException "Don't know how to create ISeq from: <kind>"
 ;; a deftype instance — a struct block, or a typed map of kind 2 (program-runtime $jdt_p's receivers)
-(defn prog-h-jdt? [x] (if (prog-h-struct? x) (if (flat-map? x) false (if (line-view? x) false (if (line-range? x) false (if (prog-h-tuple? x) false true)))) (if (rt-map? x) (< 1 (rt-typed-kind x)) false)))   ;; RACE-NK: a flat map, line view, line range or tuple is a struct block, no deftype
+(defn prog-h-jdt? [x] (if (prog-h-struct? x) (if (flat-map? x) false (if (rt-rec-struct? x) false (if (line-view? x) false (if (line-range? x) false (if (prog-h-tuple? x) false true))))) (if (rt-map? x) (< 1 (rt-typed-kind x)) false)))   ;; RACE-NK: a flat map, line view, line range or tuple is a struct block, no deftype
 (defn prog--merge--2 [a b0]
   ;; a deftype instance on either side (a struct block, a typed map of kind 2): Clojure's merge is (conj a b), and
   ;; conj of a map onto a map conjs (seq b)'s entries — through conj's row, so a deftype a's own cons answers. MEASURED
@@ -9889,7 +9898,9 @@
 ;; a record or deftype instance as the plain map of its entries — what Clojure's conj of a record onto a map adds (its
 ;; :vs-type entry the kernel's mark hides is no entry of it; UP1 finish unit 5); any other value itself
 (defn prog-h-rec-plain [x]
-  (if (< 0 (rt-typed-kind x)) (rt-coll-map-dissoc (rt-untyped x) :vs-type) x))
+  (if (rt-rec-struct? x)
+    (prog-h-rec-plain (prog-h-rec-mat x))   ;; P1: a record struct as its record map
+    (if (< 0 (rt-typed-kind x)) (rt-coll-map-dissoc (rt-untyped x) :vs-type) x)))
 (defn prog--merge--1 [a] a)
 (defn prog--merge--3 [a b c] (prog--merge--2 (prog--merge--2 a b) c))
 (defn prog--merge--4 [a b c d] (prog--merge--2 (prog--merge--3 a b c) d))
@@ -10016,7 +10027,9 @@
         (throw (prog-h-throwable "java.lang.ClassCastException"
                                  (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.Associative")))
         (rt-passoc m k v))
-      (rt-passoc (flat-promote m) k v))))   ;; RACE-NK FLAT U1: a flat map is written as its HAMT
+      (if (rt-rec-struct? m)
+        (prog-h-rec-assoc m k v)   ;; P1: a record struct — a declared field's assoc a new struct, any other key its record map's
+        (rt-passoc (flat-promote m) k v)))))   ;; RACE-NK FLAT U1: a flat map is written as its HAMT
      (rt-call3 jm-- m k v))))
 (defn prog--assoc--5 [m k v k2 v2] (prog--assoc--3 (prog--assoc--3 m k v) k2 v2))
 ;; RACE-NK FLAT U1: a line view is updated as its vector; a flat map through assoc (it writes as its HAMT)
@@ -10098,8 +10111,10 @@
         (if (= (rt-typed-kind m) 0) r (prog-h-rec-dissoc m k r)))   ;; a record's declared field (UP1 finish unit 5)
       (if (flat-map? m)
         (prog--dissoc--2 (flat-map->map m) k)   ;; RACE-NK FLAT U1: a flat map loses the key as its HAMT
+        (if (rt-rec-struct? m)
+          (prog--dissoc--2 (prog-h-rec-mat m) k)   ;; P1: a record struct as its record map (a field's dissoc a plain map)
         (throw (prog-h-throwable "java.lang.ClassCastException"
-                                 (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.IPersistentMap")))))))
+                                 (rt-scat (rt-scat "class " (prog-h-class-name m)) " cannot be cast to class clojure.lang.IPersistentMap"))))))))
      (rt-call2 jm-- m k))))
 ;; disj: the same removal, the SET flag carried to the new root (a miss answers the set itself, already flagged)
 (defn prog--disj--2 [c x]
@@ -10486,7 +10501,9 @@
             (rt-root-with-meta (prog--vec--1 x) m)
             (if (flat-map? x)
               (prog--with-meta--2 (flat-map->map x) m)   ;; RACE-NK FLAT U1: a flat map carries metadata as its HAMT
-              (prog-h-meta-cce x))))))))
+              (if (rt-rec-struct? x)
+                (prog--with-meta--2 (prog-h-rec-mat x) m)   ;; P1: a record struct carries metadata as its record map
+                (prog-h-meta-cce x)))))))))
      (rt-call2 jm-- x m))))
 ;; a var of a namespace the core carries (clojure.core, clojure.string …) takes its :arglists, :doc, :macro, :dynamic (and a
 ;; special form's :special-form / :forms) from THE DOC TABLE, JVM Clojure 1.12.0's own (UP1 finish unit 2; MEASURED
@@ -13807,9 +13824,11 @@
         (rt-str1 x)
         (if (flat-map? x)
           (flat-map-pr x true)   ;; RACE-NK FLAT U1: print's rendering of its HAMT (string keys bare)
+        (if (rt-rec-struct? x)
+          (prog-h-print1 (prog-h-rec-mat x))   ;; P1: a record struct prints as its record map
         (if (if (prog-h-cpr-coll? x) (prog-h-print-text? x) false)
           (prog-h-cpr x [(rt-nil) (rt-nil) false false] 0)
-          (if (prog-h-reduced? x) (prog-h-print-reduced x) (prog-h-pr1 x))))))))
+          (if (prog-h-reduced? x) (prog-h-print-reduced x) (prog-h-pr1 x)))))))))
 ;; print / println render a collection as *print-readably* nil does (UP1 C6: Clojure's print binds it): a string or a
 ;; char in it bare (prog-h-cpr under [nil nil false false]) — taken only for a collection that holds one at any depth
 ;; (this walk), every other one printing as pr prints it, by the native printer
@@ -14478,8 +14497,10 @@
         (throw (prog-h-throwable "java.lang.NullPointerException" (rt-nil)))
         (if (flat-map? c)
           (rt-transient (flat-map->map c))   ;; RACE-NK FLAT U1: a flat map's transient is its HAMT's
+          (if (rt-rec-struct? c)
+            (prog--transient--1 (prog-h-rec-mat c))   ;; P1: a record struct as its record map
           (throw (prog-h-throwable "java.lang.ClassCastException"
-                                   (rt-scat (rt-scat "class " (prog-h-class-name c)) " cannot be cast to class clojure.lang.IEditableCollection"))))))))
+                                   (rt-scat (rt-scat "class " (prog-h-class-name c)) " cannot be cast to class clojure.lang.IEditableCollection")))))))))
 (defn prog--persistent!--1 [t]
   (if (rt-acc? t)
     (if (prog-h-tr-spent? t) (prog-h-tr-done) (let [v (rt-accvec t)] (rt-arr-kind! t -1) v))
@@ -18100,10 +18121,12 @@
             (recur (+ i 1) (rt-passoc m (prog--keyword--1 (-c2-nth2 names i)) (rt-struct-get s i)))
             (rt-typed m 2)))))))
 (defn prog-h-struct-print [s]
+  (if (rt-rec-struct? s)
+    (vs-pr-str (prog-h-rec-mat s))   ;; P1: a record struct prints as its record map, #<ns>.R{…}
   (if (line-range? s)
     ;; a LineRange prints as the seq of its lines, as Clojure prints a seq: ("a" "b"), an empty one ()
     (let [q (prog--seq s)] (if (rt-nil? q) "()" (vs-pr-str q)))
-    (let [m (prog-h-struct-map s)] (if (rt-nil? m) "#object[struct]" (vs-pr-str m)))))
+    (let [m (prog-h-struct-map s)] (if (rt-nil? m) "#object[struct]" (vs-pr-str m))))))
 ;; the three hooks, installed once (a program that never defines a fixed-layout type never calls this)
 (defn prog-h-struct-install! []
   (if (rt-nil? (rt-var-find " vs-struct-get"))
@@ -18111,6 +18134,31 @@
         (rt-var-set! " vs-struct-type" (fn [s] (prog-h-struct-type s)))
         (rt-var-set! " vs-struct-print" (fn [s] (prog-h-struct-print s))))
     (rt-nil)))
+;; ── P1 RECORD-STRUCT (2026-12-03, GEOMEAN-LEVERS §4.2 P1; PLAN M5b) ─────────────────────────────────────────────────────
+;; A defrecord's constructor builds ONE struct block of its type's shape (macros.vs: one slot per declared field, flags
+;; 0x20 — program_runtime.vs $recp), so a keyword field read is the slot read. The record contract past the read answers
+;; as the record MAP the constructor built before ({:vs-type "<qname>" :f v …} typed 1): the type's own T--vs-mat builds it
+;; from the block's fields, the shape's note keeps it ([qname names mk]), and prog-h-rec-mat answers it — the kernel's
+;; count, map? / coll?, items, hash, key and `=` reach it through the hook " vs-rec-mat", core's writes (assoc of a key
+;; past the fields, dissoc, conj, with-meta, transient, merge) through flat-promote and their record-struct arms. A
+;; record struct and the record map of the same entries are one value: `=`, one hash, one key.
+(defn prog-h-rec-mat [s]
+  (let [e (prog-h-struct-entry s)] (rt-call1 (-c2-nth2 e 2) s)))
+;; assoc of a record struct: a declared field (a keyword naming one) is a new struct with that field (rt-struct-with); any
+;; other key the record map's assoc — a record with that key past its fields
+(defn prog-h-rec-assoc [s k v]
+  (let [i (if (rt-kw? k) (rt-struct-index s (prog--name--1 k)) -1)]
+    (if (< i 0) (rt-passoc (prog-h-rec-mat s) k v) (rt-struct-with s i v))))
+(defn prog-h-rec-shape! [qname names types mk]
+  (let [id (rt-shape-register (prog-h-shape-sig qname names types) names types)
+        a (rt-var-find " vs-struct-types")
+        e [qname names mk]]
+    (if (rt-nil? a)
+      (rt-var-set! " vs-struct-types" (rt-atom-new (rt-passoc (rt-map0) id e)))
+      (prog--swap!--2 a (fn [m] (rt-passoc m id e))))
+    (prog-h-struct-install!)
+    (if (rt-nil? (rt-var-find " vs-rec-mat")) (rt-var-set! " vs-rec-mat" (fn [s] (prog-h-rec-mat s))) (rt-nil))
+    id))
 ;; the shape of a fixed-layout type: registered (idempotent on the signature) and noted, its id answered
 (defn prog-h-type-shape! [qname names types]
   (let [id (rt-shape-register (prog-h-shape-sig qname names types) names types)]
@@ -18940,7 +18988,7 @@
                             (vs-pr-str (flat-map-row-g i g)))))
           (rt-scat acc "}"))))))
 ;; a write's operand: a flat map as its HAMT (the writes answer what they answer on (flat-map->map m)), else itself
-(defn flat-promote [x] (if (flat-map? x) (flat-map->map x) x))
+(defn flat-promote [x] (if (flat-map? x) (flat-map->map x) (if (rt-rec-struct? x) (prog-h-rec-mat x) x)))   ;; P1: a record struct writes as its record map
 
 ;; the worker/caller bracket open: fd of the range's path, its stamp re-read from the fd
 ;; and compared before any byte is read; a file that is gone, no longer regular, or no
@@ -21573,7 +21621,7 @@
       (rt-nil)
       (if (rt-set? x) (rt-nil) (let [t (-c2-get3 x :vs-type (rt-nil))] (if (rt-str? t) t (rt-nil)))))
     (if (prog-h-struct? x) (prog-h-struct-call " vs-struct-type" x) (rt-nil))))   ;; a fixed-layout instance's key (L11 C12)
-(defn prog--record?--1 [x] (= (rt-typed-kind x) 1))
+(defn prog--record?--1 [x] (if (rt-rec-struct? x) true (= (rt-typed-kind x) 1)))   ;; P1: a record struct is one
 ;; PROTOCOL DISPATCH THROUGH A CLASS'S SUPERTYPES (UP1 finish unit 5): an impl a protocol keys under a host class or an
 ;; interface — (extend-protocol P Throwable …), clojure.lang.IRef, clojure.lang.IReduceInit, clojure.lang.IRecord,
 ;; clojure.lang.IMeta — reaches a value whose class extends or implements it, as Clojure's find-protocol-impl walks the
