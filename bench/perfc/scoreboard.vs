@@ -8,7 +8,7 @@
    under a host that serves the :proc family:
      bin/vs compile bench/perfc/scoreboard.vs -o <work>/scoreboard.wasm
      vs-aot --host --inherit-env --dir /::/ <work>/scoreboard.wasm --root <tree, absolute> [--engine native|wasmtime|both]
-            [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--pair <builder.wasm>] [--cache <dir>] [--out <rows.tsv>]
+            [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--pair <builder.wasm>] [--cache <dir>] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>]
    --cache <dir> runs the VS processes with XDG_CACHE_HOME=<dir> (a fresh directory for a baseline).
    --engine both (the default) scores the native engine and the wasmtime leg against ONE set of JVM processes.
    --pair runs VS on a probe pair (VALUESCRIPT_PATH) instead of the tree's shipped pair.
@@ -185,16 +185,19 @@
         njvm (arg args "--n-jvm" "1000000")
         pair (arg args "--pair" nil)
         cache (arg args "--cache" nil)
-        out (arg args "--out" nil)]
+        out (arg args "--out" nil)
+        ;; --prog / --ns: another row file of the same shape (ROW / SROW lines, a -main of n) — the lever benches,
+        ;; bench/perfc/lever_rows.clj (perfc.lever-rows); an absolute --prog is read where it is
+        prog (arg args "--prog" "bench/perfc/prim_rows.clj")
+        pns (arg args "--ns" "perfc.prim-rows")]
     (when (or (nil? root) (not (str/starts-with? root "/")) (nil? k) (< k 1) (nil? engines))
-      (throw (ex-info "usage: scoreboard --root <tree, absolute> [--engine native|wasmtime|both] [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--pair <builder.wasm>] [--cache <dir>] [--out <rows.tsv>]" {:exit 2})))
-    (let [prog "bench/perfc/prim_rows.clj"
-          builder (if pair pair (str root "/src/vs/kernel/wasm/valuescript.wasm"))
+      (throw (ex-info "usage: scoreboard --root <tree, absolute> [--engine native|wasmtime|both] [--runs 3] [--n-vs 100000] [--n-jvm 1000000] [--pair <builder.wasm>] [--cache <dir>] [--out <rows.tsv>] [--prog <rows.clj> --ns <ns>]" {:exit 2})))
+    (let [builder (if pair pair (str root "/src/vs/kernel/wasm/valuescript.wasm"))
           vs-argv [(str root "/bin/vs") "run" prog nvs]
           ;; the JVM runs from an empty directory whose deps.edn is {} (docs/wave8-perf/RUNBOOK.md): the tree's own deps.edn
           ;; names git dependencies that are no part of the operation table
           jdir (let [d (sh-line ["mktemp" "-d"] {})] (spit (str d "/deps.edn") "{}\n") d)
-          jvm-argv (fn [n] ["clojure" "-M" "-i" (str root "/" prog) "-e" (str "(perfc.prim-rows/-main \"" n "\")")])
+          jvm-argv (fn [n] ["clojure" "-M" "-i" (if (str/starts-with? prog "/") prog (str root "/" prog)) "-e" (str "(" pns "/-main \"" n "\")")])
           at (sh-line ["date" "+%Y-%m-%d %I:%M %p ET"] {:env {"TZ" "America/New_York"}})
           commit (sh-line ["git" "-C" root "rev-parse" "--short=12" "HEAD"] {})
           bsha (subs (sh-line ["sha256sum" builder] {}) 0 16)
