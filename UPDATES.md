@@ -2944,3 +2944,11 @@ The second landing on coord/landing-c (tally flush fix, C9 redefs guard, P1 doub
 Still owed: the levers-2 packs (key c1845fef56b713b7), or the blocker with its failing command.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 3:10 PM ET Dec 3 — landing C's second pair is in its land step
+
+Nothing new from you since 5:11 AM ET. Main = release = 12387fc26a.
+The first try of landing C's second pair stopped at the speed gate (8.57 s against 8.19 s); the cause was a tally flush change, now narrowed (coord/landing-c). The re-landing is linked (3fc5dd85cc65685e) and running its gate and named tests; I'll post the landed pair key here for packs.
+Still owed: the levers-2 packs (key c1845fef56b713b7), or the blocker with its failing command.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
