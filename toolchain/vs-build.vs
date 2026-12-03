@@ -845,6 +845,36 @@
     (req "dump" (+ id 2) "")
     [(mp/buf-str out) m i (+ id 2)]))
 
+(def ^:private eve-snap
+  "the records tree as an eve mint found it, before it removed the family (records/snapshot): carry-family-provenance!'s
+   old records"
+  (atom {}))
+
+(defn- carry-family-provenance!
+  "the family's records were removed before the write, so the write saw no old record and named every record its own
+   (a fresh-root record): each record at <out>/<rel> that had one before gets that record's provenance back — output the
+   old record's byte for byte keeps the old minter with this builder as a cutoff (records/carry-provenance!, the early
+   cutoff), output changed while its span and every stamped dependency stayed the same is marked diverged
+   (records/mark-divergence!). MEASURED before (2026-12-03 12:05 AM ET, eve-mint-par over toolchain/eve-closure.txt on
+   the pair ff7d2555465f66ff, the tree's builder of record 4e1d888718e303f1): all 7,819 family records were written as
+   ff7d2555's own, which made it the plurality minter, so the check took it as the builder of record and read 7,384
+   corpus records `unverified` (stale 7384, exit 1)"
+  [out snap rels minter tag]
+  (let [[names kept] (reduce (fn [[names kept] rel]
+                               (let [d (str out "/" rel) rp (str d "/record")]
+                                 (if (exists? rp)
+                                   (let [nm (:name (records/read-record (file/read-file rp))) old (first (get snap nm))]
+                                     (if (some? old)
+                                       (do (records/carry-provenance! d old)
+                                           [(conj names nm) (if (< (mp/index-of (file/read-file rp) (str "\nminter " minter) 0) 0) (inc kept) kept)])
+                                       [names kept]))
+                                   [names kept])))
+                             [[] 0] rels)
+        marked (records/mark-divergence! out snap names minter)]
+    (println (str tag ": provenance carried over the removal: " (count names) " records had one before · " kept
+                  " reproduced byte for byte (old minter, cutoff= this builder) · diverged " (count marked)))
+    (doseq [n (take 20 marked)] (println (str tag " DIVERGED " n ": span and dependencies unchanged, output changed — the emitters differ")))))
+
 (defn eve-mint
   "toolchain/eve-mint <list> <out-root> [<work>]: eve's closure minted through THE SESSION on the macro image
    (vs-embed --exec-load abi … session lazy macros library), one form a request, the family's records replaced in
@@ -902,7 +932,9 @@
       (eprint "eve-mint: REFUSED (E rows)") (System/exit 1))
     (when (not (and (> (count-tag rows (str "D " dump " ")) 0) (> (mp/file-size (str ses "/p.rec")) 0)))
       (eprint "eve-mint: the dump did not answer (no D " dump " / p.rec)") (System/exit 1))
-    ;; THE FAMILY IS REPLACED, NOT OVERLAID: every record of a list source leaves out-root before the write
+    ;; THE FAMILY IS REPLACED, NOT OVERLAID: every record of a list source leaves out-root before the write (the tree
+    ;; before it kept, so each record's provenance is carried across the removal after the write)
+    (reset! eve-snap (records/snapshot out))
     (let [[names sources dirs] (record-sources out) srcset (set srcs)
           gone (loop [k 0 gone 0]
                  (if (< k (mp/buf-n names))
@@ -917,6 +949,10 @@
       ;; the same session and its tree compared with this one's (the writers' comparison proof)
       (file/write-file (str w "/write-args") (apply str (map (fn [a] (str a "\n")) args)))
       (records/write tree ses (str w "/rows") out args (when (and v (not= v "")) v)))
+    (let [srcset (set srcs) [names sources dirs] (record-sources out) pre (count (str out "/"))]
+      (carry-family-provenance! out @eve-snap
+                                (keep (fn [k] (when (contains? srcset (mp/buf-get sources k)) (subs (mp/buf-get dirs k) pre))) (range (mp/buf-n names)))
+                                minter "eve-mint"))
     (records/stamps tree out)
     (System/exit (records/check tree out nil))))
 
@@ -1206,9 +1242,12 @@
           res (mapv (fn [g] (get @res g)) (range (count groups)))]
       (when (some (fn [r] (or (> (:e r) 0) (not= (:rc r) 0) (not (:dumped r)))) res)
         (println "EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)") (System/exit 1))
-      (let [srcs (set L) [names sources dirs] (record-sources out)
+      ;; the tree before the removal (records.py snapshot): each record's provenance is carried across it below
+      (let [snap (records/snapshot out)
+            srcs (set L) [names sources dirs] (record-sources out)
             gone (count (filter (fn [k2] (when (contains? srcs (mp/buf-get sources k2)) (delete-tree! (mp/buf-get dirs k2)) true)) (range (mp/buf-n names))))]
-        (println (str "EVE-PAR: " gone " records of the list's sources removed from " out " before the write")))
+        (println (str "EVE-PAR: " gone " records of the list's sources removed from " out " before the write"))
+        (reset! eve-snap snap))
       ;; the write: each group into its own copy of the tree, then its owned sources' records into out-root
       (let [t0 (now-s)
             van (str work "/vanames")
@@ -1277,6 +1316,7 @@
                                         [xn xd] (get (:copies acc) (:g r))))
                               [0 0] res)]
           (println (str "EVE-PAR XCHECK: " xn " non-owned copies compared with their owners' · " xd " differ")))
+        (carry-family-provenance! out @eve-snap (map (fn [[rel _]] rel) taken) minter "EVE-PAR")
         (let [t-write (secs t0)
               rc1 (records/stamps root out)
               rc2 (records/check root out nil)]
