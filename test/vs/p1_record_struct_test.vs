@@ -79,3 +79,13 @@
     (is (double? (:d r)))
     (is (= 3 (:n r)))
     (is (= r (map->Dbl {:d 2.0 :n 3})))))
+
+;; the record-struct door (core.vs prog--get--2/3, landing C 2026-12-03): get's answers through the door equal the path's
+(deftest the-get-door-answers-as-the-path
+  (let [p (->Pt nil 2)]
+    (is (nil? (:x p)))
+    (is (nil? (get p :x :nf)))
+    (is (= 2 (get p :y :nf)))
+    (is (= :nf (get p :p1-record-struct-test/y :nf)))
+    (is (= :nf (get p "y" :nf)))
+    (is (= 2 (get (->Pt 1 2) :y)))))
