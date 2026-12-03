@@ -5,4 +5,4 @@ span sha256:4db9c8e60fd179edda4a7b020973d27ebc48aedca37fa8c159f9bae4e189a9a5 52
 module fn fn.wasm sha256:c5794ac5cdaf5f979d4ab8ced505b6abbd5885f1247d7cadf792ef94e78a6e66 357 kind=1
 leaf fn 0 "vs.core/prog-h-arr-2"
 layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

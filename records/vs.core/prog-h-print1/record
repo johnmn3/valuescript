@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-print1
 source src/vs/core.vs
 span sha256:f75f68fe576d36efa11a8e7eaf7830220d81becc6611ccdc9bd918814960e591 467
-module fn fn.wasm sha256:43824954ef1460a62ee54a0f7d124d408ac5d92b3120ca3f8aae05e030fc6d00 1965 kind=1
+module fn fn.wasm sha256:74080b4bb89887d98733484b1b306d7e64217345b644b4d41cf6244f7e08b784 2154 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "nil"
 leaf fn 2 "vs.core/rt-str?"
@@ -14,7 +14,7 @@ leaf fn 7 "vs.core/prog-h-cpr-coll?"
 leaf fn 8 "vs.core/prog-h-print-text?"
 leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/prog-h-cpr"
-leaf fn 11 "values-equal"
+leaf fn 11 "vs.core/num-long"
 leaf fn 12 "#object[clojure.lang.Reduced 0x"
 leaf fn 13 "vs.core/rt-addr"
 leaf fn 14 "vs.core/prog-h-fmt-hex32"
@@ -30,4 +30,4 @@ inline vs.core/prog-h-pr1
 inline vs.core/prog-h-print-reduced
 inline vs.core/prog-h-reduced?
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

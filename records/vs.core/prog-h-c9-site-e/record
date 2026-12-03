@@ -2,11 +2,11 @@ vs-record 1
 name vs.core/prog-h-c9-site-e
 source src/vs/core.vs
 span sha256:8adb56c1f4f191b60ca681e14461940ec25837f658ab944882ec7d5f88109dfa 599
-module fn fn.wasm sha256:0b66758cd29e9191720db10e2e1b87ec38ff68870f3c5f8a9196301a62f6f744 1441 kind=1
+module fn fn.wasm sha256:c7e3011874b53c1f8ce2f8a4684b03e89f943e390af12cc33e1492e6ce3cfd7f 1536 kind=1
 module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
 module clo-e83423d216f98778 clo-e83423d216f98778.wasm sha256:43802e6a0b9862971b220c5c408ad4e37c8704e7ca0d6a77ade2c0b52197c507 521 kind=1 cid=clo-e83423d216f98778 capc=2 argc=1
 leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-long"
 leaf fn 2 "vs.core/prog-h-tuple?"
 leaf fn 3 " vs-file-range?"
 leaf fn 4 "vs.core/rt-var-find"
@@ -23,4 +23,4 @@ leaf clo-e83423d216f98778 2 "vs.core/rt-ident?"
 leaf clo-e83423d216f98778 3 "\x02:vs.fold/none--empty"
 inline vs.core/file-range?
 layout value collection
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

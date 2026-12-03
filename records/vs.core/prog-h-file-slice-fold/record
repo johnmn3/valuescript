@@ -3,7 +3,7 @@ name vs.core/prog-h-file-slice-fold
 source src/vs/core.vs
 span sha256:5a0998831281a98a4721e5dec9a97085d85c0615803badc863c1be327d40bd63 1365
 module fn fn.wasm sha256:4dafcd8f8c2df3a8d8df334dc316e158a183c3a9babd57c40097f1a54b796f8c 962 kind=1
-module clo-d6264b75615ed318 clo-d6264b75615ed318.wasm sha256:c8e3d2ef17b5483c0a2612bead128a0d10d2d56e5a0e3c4d81fe6c438ec07d47 2406 kind=1 cid=clo-d6264b75615ed318 capc=4 argc=0
+module clo-d6264b75615ed318 clo-d6264b75615ed318.wasm sha256:fd8e652c912feceb9502fe0ccca6537c4140212b07e594f79544c301f1bded84 2454 kind=1 cid=clo-d6264b75615ed318 capc=4 argc=0
 module clo-94133e80e0f5f608 clo-94133e80e0f5f608.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-94133e80e0f5f608 capc=1 argc=0
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "identity"
@@ -25,17 +25,19 @@ leaf clo-d6264b75615ed318 4 "vs.core/fr-throw!"
 leaf clo-d6264b75615ed318 5 "vs.core/rt-strlen"
 leaf clo-d6264b75615ed318 6 "vs.core/rt-num"
 leaf clo-d6264b75615ed318 7 "vs.core/rt-nan?"
-leaf clo-d6264b75615ed318 8 "values-equal"
-leaf clo-d6264b75615ed318 9 "vs.core/prog-h-tuple?"
-leaf clo-d6264b75615ed318 10 " vs-line-range?"
-leaf clo-d6264b75615ed318 11 "vs.core/rt-var-find"
-leaf clo-d6264b75615ed318 12 "vs.core/rt-nil?"
-leaf clo-d6264b75615ed318 13 "vs.core/rt-call1"
-leaf clo-d6264b75615ed318 14 "vs.core/rt-truthy?"
-leaf clo-d6264b75615ed318 15 "vs.core/rt-ssub"
-leaf clo-d6264b75615ed318 16 "\x0a"
-leaf clo-d6264b75615ed318 17 "vs.core/rt-cs-split"
-leaf clo-d6264b75615ed318 18 "vs.core/file-stamp-of-fd"
+leaf clo-d6264b75615ed318 8 "vs.core/num-long"
+leaf clo-d6264b75615ed318 9 "vs.core/num-equals"
+leaf clo-d6264b75615ed318 10 "vs.core/prog-h-tuple?"
+leaf clo-d6264b75615ed318 11 " vs-line-range?"
+leaf clo-d6264b75615ed318 12 "vs.core/rt-var-find"
+leaf clo-d6264b75615ed318 13 "vs.core/rt-nil?"
+leaf clo-d6264b75615ed318 14 "vs.core/rt-call1"
+leaf clo-d6264b75615ed318 15 "vs.core/rt-truthy?"
+leaf clo-d6264b75615ed318 16 "vs.core/rt-ssub"
+leaf clo-d6264b75615ed318 17 "\x0a"
+leaf clo-d6264b75615ed318 18 "vs.core/rt-cs-split"
+leaf clo-d6264b75615ed318 19 "vs.core/file-stamp-of-fd"
+leaf clo-d6264b75615ed318 20 "values-equal"
 leaf clo-94133e80e0f5f608 0 "wasi/close"
 inline vs.core/bw-view
 inline vs.core/file-range-size
@@ -43,4 +45,4 @@ inline vs.core/fr-restamp!
 inline vs.core/prog--max--2
 inline vs.core/prog--vector--1
 layout value collection
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-str1
 source src/vs/core.vs
 span sha256:f1f8810062a8db08450ea3f41edf09227556cfc034d1b72be634b78f0ec1cc27 1220
-module fn fn.wasm sha256:772e0804e75ec5f996ad2049550515a8c6af394a56563f3ace950218dde6fc79 1994 kind=1
+module fn fn.wasm sha256:c50dad3a8e914f539745c4903dd04e2780f4105a8d751f9bb8805d07ce657852 2183 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/prog-h-uuid?"
 leaf fn 2 "\x02:uuid"
@@ -22,10 +22,10 @@ leaf fn 15 "vs.core/flat-map?"
 leaf fn 16 "vs.core/flat-map-pr"
 leaf fn 17 " vs-struct-print"
 leaf fn 18 "vs.core/prog-h-struct-call"
-leaf fn 19 "values-equal"
+leaf fn 19 "vs.core/num-long"
 leaf fn 20 "clojure.lang.Reduced@"
 leaf fn 21 "vs.core/rt-addr"
 leaf fn 22 "vs.core/prog-h-fmt-hex32"
 inline vs.core/prog-h-reduced?
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

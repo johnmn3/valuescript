@@ -5,4 +5,4 @@ span sha256:c190697858c3ad0e7bd06da6fa1f355295ab7fdf904667a388d22cd2971e6734 66
 module fn fn.wasm sha256:7d2fb1e949f96d4e75aabf071937f21e866e8bc1160b341bd1122fdc423f5779 354 kind=1
 leaf fn 0 "vs.core/prog-h-isa?"
 layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

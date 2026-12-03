@@ -1,10 +1,10 @@
 vs-record 1
 name vs.core/prog--nth--2
 source src/vs/core.vs
-span sha256:17b7fe8961f3eae02d4e0f00d3f169c290ed3f5f3d82919e6747e0b9019a8aa9 2572
-module fn fn.wasm sha256:7ddec6f911e65a7ee9934b25956eba2f9e2d304471c69f0935e43e2af1030756 5312 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-int32?"
+span sha256:8736a3a26923ef20776a528c3785048f3e02af1c9b8f55473d3950f2701e5c8d 2977
+module fn fn.wasm sha256:7a89c88f5661397f8e9d7f70efebb9ff780442f40c080c0d65f0d9f57e48a185 5312 kind=1
+leaf fn 0 "vs.core/rt-int32?"
+leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/vector-nth2"
 leaf fn 3 "vs.core/prog-h-tuple?"
 leaf fn 4 "vs.core/rt-trunc"
@@ -51,4 +51,4 @@ inline vs.core/lazy-cell?
 inline vs.core/lazy-seq?
 inline vs.core/tuple-nth
 layout value collection
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

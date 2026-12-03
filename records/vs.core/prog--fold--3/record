@@ -6,4 +6,4 @@ module fn fn.wasm sha256:f464211b59a154710e358e2c145c093d37beaf4562b0f18979d18bc
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog--fold--4"
 layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

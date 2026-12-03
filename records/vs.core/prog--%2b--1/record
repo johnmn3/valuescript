@@ -5,4 +5,4 @@ span sha256:95e96a618c114b9225f2bf4d7e09736e5816d81324c27b6b5c6ce0b9e1c789d4 41
 module fn fn.wasm sha256:54a2785eda6ff4bfbca3c1c1bf6fcf6d1c9f9f0434005288ec55044f4db19a5f 354 kind=1
 leaf fn 0 "vs.core/prog-h-num-cast"
 layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

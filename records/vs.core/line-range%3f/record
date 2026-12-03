@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/line-range?
 source src/vs/core.vs
 span sha256:4a30953397cc94cd3acefd334d04fb26e79285488bc59ccf5aae92d83c980bf7 161
-module fn fn.wasm sha256:037f07560542b2e3cb84632b9487b088ed70a78dce3521677fb088243477079b 1058 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:ae154d3dae5809e3b533ee1c1fcda6ee13596e2cb2b34a724800e857f38fef03 1153 kind=1
+leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 " vs-line-range?"
 leaf fn 3 "vs.core/rt-var-find"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.core/rt-call1"
 leaf fn 6 "vs.core/rt-truthy?"
 inline vs.core/prog-h-struct?
 layout value collection
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

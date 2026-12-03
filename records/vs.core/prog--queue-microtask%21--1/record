@@ -5,4 +5,4 @@ span sha256:d71047ce18c57b14d83d77ea5de5ca2b7b89738afbfcb0e79059526e76e55c89 58
 module fn fn.wasm sha256:c63408d6a9ece3706d0dbfa94b95aaf2c8c74a9ae26e108622ff2cd8ac75f6b4 356 kind=1
 leaf fn 0 "vs.core/task-queue-micro!"
 layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

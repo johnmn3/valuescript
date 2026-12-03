@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog-h-xv-cat-range
 source src/vs/core.vs
 span sha256:1b84d489c3901c4cf8be85a76840235ebbe422122d44fad2e4f27c0efeb5c579 511
-module fn fn.wasm sha256:ab0344c58417659139249915ffedb9be9a89f60c39c4946886621207aa6627a1 2131 kind=1
+module fn fn.wasm sha256:2405b190f37387be5d0c897bcc899449a2aee3e4c02d49b989449d17a05846f0 2329 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-hof-xfstep"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-hof-len"
 leaf fn 5 "vs.core/rt-hof-at"
@@ -15,4 +15,4 @@ inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-full?
 inline vs.core/prog-h-xv-park
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

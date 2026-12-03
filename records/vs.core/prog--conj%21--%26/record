@@ -2,23 +2,24 @@ vs-record 1
 name vs.core/prog--conj!--&
 source src/vs/core.vs
 span sha256:8f2781c54da9ac7617a6da9f4bf4e882921d87f5a89589744632f22d2ce6d84c 142
-module fn fn.wasm sha256:4c8a2f7836c5121b0c77d375cce3e276770d563612910b8b4a5d1302c8693844 1386 kind=1
+module fn fn.wasm sha256:d4a1b51bb9f24b58d1e5f15162ad664c4b7395fcadf40a14f66fd81ba51a6fa7 1510 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-acc?"
 leaf fn 3 "vs.core/rt-arr-kind"
-leaf fn 4 "values-equal"
-leaf fn 5 "java.lang.IllegalAccessError"
-leaf fn 6 "Transient used after persistent! call"
-leaf fn 7 "vs.core/prog-h-throwable"
-leaf fn 8 "throw-error"
-leaf fn 9 "vs.core/rt-store!"
-leaf fn 10 "vs.core/rt-accpush"
-leaf fn 11 "vs.core/rt-transient?"
-leaf fn 12 "vs.core/prog-h-tr-conj"
-leaf fn 13 "vs.core/rt-persisted?"
-leaf fn 14 "vs.core/prog-h-tr-check"
-leaf fn 15 "vs.core/prog--conj"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "java.lang.IllegalAccessError"
+leaf fn 7 "Transient used after persistent! call"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "throw-error"
+leaf fn 10 "vs.core/rt-store!"
+leaf fn 11 "vs.core/rt-accpush"
+leaf fn 12 "vs.core/rt-transient?"
+leaf fn 13 "vs.core/prog-h-tr-conj"
+leaf fn 14 "vs.core/rt-persisted?"
+leaf fn 15 "vs.core/prog-h-tr-check"
+leaf fn 16 "vs.core/prog--conj"
 inline vs.core/prog--conj!--2
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

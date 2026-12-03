@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog--persistent!--1
 source src/vs/core.vs
 span sha256:615cd4b2a286ac5741e7b848d312c746b97916ef15ca9f959797bfed9437ad2d 830
-module fn fn.wasm sha256:6ab0bb0cb4807ed5d77ed084eb8dc5cc1e58ad11d60a82f709d49705385d8cb2 1308 kind=1
+module fn fn.wasm sha256:5866753811d43e3f4858cfe682e131739610cfa53ca8508d231589674ce4551d 1511 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-long"
 leaf fn 3 "java.lang.IllegalAccessError"
 leaf fn 4 "Transient used after persistent! call"
 leaf fn 5 "vs.core/prog-h-throwable"
@@ -23,4 +23,4 @@ leaf fn 16 "vs.core/prog-h-tr-check"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

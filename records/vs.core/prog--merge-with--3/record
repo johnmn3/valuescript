@@ -5,4 +5,4 @@ span sha256:688ee8d7c498888d0fd07a0c59ed601c2d6bab41342d310912363842e1966628 65
 module fn fn.wasm sha256:13f7d3e81540f5b6ec1e84f89329a5cd10e2f3dac8aa224fd80286b677f84255 365 kind=1
 leaf fn 0 "vs.core/prog-h-coll-merge-with"
 layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

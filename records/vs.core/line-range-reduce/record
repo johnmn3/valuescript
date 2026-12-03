@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-range-reduce
 source src/vs/core.vs
 span sha256:ab5472d12a2234c1f01704f2dec411ac50d71435658a555a8f0b58f9e9af0d04 445
-module fn fn.wasm sha256:6c99130d87380140809221b691415b6e3105745818b0a82abc9d9c63cb237856 1742 kind=1
+module fn fn.wasm sha256:98fa7fbf66d1d22c39598757f5f8db2e8e4703f0f8c30e2ffd72881e46f8d8e5 1884 kind=1
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-str-find"
@@ -11,8 +11,10 @@ leaf fn 4 "vs.core/rt-str-byte-at"
 leaf fn 5 "values-equal"
 leaf fn 6 "vs.core/rt-ssub"
 leaf fn 7 "vs.core/rt-call2"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/num-equals"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 inline vs.core/prog-h-reduced?
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

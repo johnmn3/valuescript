@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/-volatile?
 source src/vs/core.vs
-span sha256:f93a1e5694020bd5ca482d1f44aca1298a4d1d07b928363c731f90ffe82fa377 56
-module fn fn.wasm sha256:5ceba3a7b173d2dd09c43c23a02dae11cff4d4891d65accb4aee46a9f8006d42 381 kind=1
+span sha256:417bde695572cc2ff92c7ba3d14f4c8c19a9cc9b585f2c4de03125b997908f1c 92
+module fn fn.wasm sha256:ffcdcdd8c6bc925122bc885c9a0678fe2a3789be3bf49dc64e042eaf03b5bf2b 586 kind=1
 leaf fn 0 "js/kr.runtime_volatile_p"
-leaf fn 1 "values-equal"
-layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+leaf fn 1 "vs.core/num-long"
+layout value
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

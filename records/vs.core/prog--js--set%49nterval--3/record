@@ -5,4 +5,4 @@ span sha256:155514fd58e91ebb0a3423794278dfb2aa9a94365cb5ca217a5966beb3c2859f 66
 module fn fn.wasm sha256:d2a77e63c3208462b006af747728154cb29d6cbe6bac9ca4d35f5059adbb62e4 374 kind=1
 leaf fn 0 "vs.core/task-set!"
 layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--next
 source src/vs/core.vs
-span sha256:333cd8ca94881f1cd43664978456ec4b429e89570894dda610843dbab22b26b9 571
-module fn fn.wasm sha256:2e199699c5e11e046d956bc38baa21172c55ab77c148d32afadf7cd5842a990f 2324 kind=1
+span sha256:7612ee8c93328ab90c7aefb6ec0b87721fd3bdfea5a9083e17d1f194f24da02d 709
+module fn fn.wasm sha256:d20914de85ad296fc87374653dc04282e779beecb9eda1d87bc604a4f4e12324 2566 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -23,10 +23,10 @@ leaf fn 16 "vs.core/prog--seq"
 leaf fn 17 "vs.core/prog-h-lzchunked?"
 leaf fn 18 "vs.core/prog--next"
 leaf fn 19 "vs.core/rt-seqkind"
-leaf fn 20 "values-equal"
+leaf fn 20 "vs.core/num-long"
 leaf fn 21 "vs.core/prog-h-lzitems"
 leaf fn 22 "vs.core/rt-seqn"
 leaf fn 23 "vs.core/rt-seq-from"
 inline vs.core/prog-h-jview
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

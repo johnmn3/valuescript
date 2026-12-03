@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--count--1
 source src/vs/core.vs
 span sha256:551d85a27322a461f6ed1bb073ac83020eac69d191fe624acdc59455b044e707 488
-module fn fn.wasm sha256:8892a165fd6f7e2954e9a9e7a292a02447abdcff084f892d4eafa092a6db4daf 5299 kind=1
+module fn fn.wasm sha256:da87ce8af40127e82402aba1963942b11fc05b810a25d7834c0cb01da587b036 5673 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-typed-kind"
 leaf fn 2 "less-than"
@@ -30,17 +30,18 @@ leaf fn 23 "vs.core/rt-atom-meta-get"
 leaf fn 24 "array"
 leaf fn 25 "values-equal"
 leaf fn 26 "n"
-leaf fn 27 "vs.core/prog-h-tuple?"
-leaf fn 28 " vs-deferred-text?"
-leaf fn 29 "vs.core/rt-truthy?"
-leaf fn 30 "vs.core/materialise-text!"
-leaf fn 31 "vs.core/prog--count--1"
-leaf fn 32 " vs-file-range?"
-leaf fn 33 " vs-file-range-count"
-leaf fn 34 " vs-line-range?"
-leaf fn 35 " vs-line-range-count"
-leaf fn 36 " vs-line-view?"
-leaf fn 37 "vs.core/line-view-count"
+leaf fn 27 "vs.core/num-long"
+leaf fn 28 "vs.core/prog-h-tuple?"
+leaf fn 29 " vs-deferred-text?"
+leaf fn 30 "vs.core/rt-truthy?"
+leaf fn 31 "vs.core/materialise-text!"
+leaf fn 32 "vs.core/prog--count--1"
+leaf fn 33 " vs-file-range?"
+leaf fn 34 " vs-file-range-count"
+leaf fn 35 " vs-line-range?"
+leaf fn 36 " vs-line-range-count"
+leaf fn 37 " vs-line-view?"
+leaf fn 38 "vs.core/line-view-count"
 inline vs.core/deferred-text?
 inline vs.core/file-range?
 inline vs.core/line-range?
@@ -51,4 +52,4 @@ inline vs.core/prog-h-iface-method
 inline vs.core/prog-h-jview
 inline vs.core/prog-h-struct-call
 layout value collection
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

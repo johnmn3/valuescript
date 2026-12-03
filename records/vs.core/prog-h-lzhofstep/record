@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzhofstep
 source src/vs/core.vs
 span sha256:088bc75b50e95a52d92dbc03a9b87e7e34d0f2cd695aa50b02ef35742d3cc889 1042
-module fn fn.wasm sha256:c3f5c5ac607123b3259fea5c829fa40b9906d372eee704fc0f363595f9587be4 3898 kind=1
+module fn fn.wasm sha256:b39b0eedfe5a935adfbe646767a18e6517d1d0b7591eba4c7cecfe8ce217bfea 4040 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -22,8 +22,10 @@ leaf fn 15 "vs.core/rt-hof-at"
 leaf fn 16 "vs.core/prog-h-lzitems"
 leaf fn 17 "vs.core/rt-lix"
 leaf fn 18 "vs.core/rt-seqkind"
-leaf fn 19 "vs.core/rt-accpush"
-leaf fn 20 "vs.core/prog-h-lzhofix"
+leaf fn 19 "vs.core/num-long"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "vs.core/rt-accpush"
+leaf fn 22 "vs.core/prog-h-lzhofix"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzcall
 inline vs.core/prog-h-lzchunk
@@ -33,4 +35,4 @@ inline vs.core/prog-h-lzk
 inline vs.core/prog-h-lzst
 inline vs.core/prog-h-lzval
 layout value
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb

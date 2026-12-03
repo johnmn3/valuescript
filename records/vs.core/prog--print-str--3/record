@@ -5,4 +5,4 @@ span sha256:7380ce8b7dfc5c72253b6eab9f5484909ee1b7fe95bb3002771a394ff9f829e1 63
 module fn fn.wasm sha256:5fa9a18c9be337226fa4762dff0d4c780a738fe80972bf7f8396e362275c8f51 383 kind=1
 leaf fn 0 "vs.core/prog-h-pr-join"
 layout none
-minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca cutoff=a53ec7901612b987a37f9b7c7452de89d75e5f47578a783c70add47709f8a3cb
