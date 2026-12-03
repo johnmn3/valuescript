@@ -330,7 +330,25 @@ snap_objects() {
   if [ ! -f "$ea" ] || [ ! -f "${ea%.wasm}.names" ] || [ ! -f "$es" ]; then
     echo "GAP: -e snapshot objects: eval-any or eval-snap was not compiled" | tee -a "$dest/GAPS-$host.txt"; return 0
   fi
-  mkdir -p "$d"
+  mkdir -p "$d" "$packc/pack-tools"
+  # the two modules as the last pack of this eval-any and eval-snap built them (they are functions of those alone, the
+  # comment above): no instrument, no run to the snap point, no bake — 36 s of the 76bf9f9ebb5 pack (MEASURED 2026-12-03)
+  local skey kept
+  skey="snap-$(cat "$ea" "${ea%.wasm}.names" "$es" | sha16)"
+  kept="$pstore/pack-tools/$skey"
+  if [ -s "$kept.instr.wasm" ] && [ -s "$kept.snap.wasm" ] && [ -s "$kept.dumplen" ]; then
+    echo "build-and-pack: the -e snapshot's modules from the last pack of this eval-any and eval-snap ($kept.*)"
+    cp "$kept.instr.wasm" "$d/instr.wasm"
+    cp "$kept.snap.wasm" "$d/snap.wasm"
+    if install_obj "$d/instr.wasm" snap-instr && install_obj "$d/snap.wasm" snap-baked; then
+      cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
+      cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
+      cp "$kept.dumplen" "$aot/prebuilt/eval-any/snap.dumplen"
+      for x in instr.wasm snap.wasm dumplen; do cp -a "$kept.$x" "$packc/pack-tools/$skey.$x"; done
+      echo "build-and-pack: packed instr.wasm, snap.wasm and snap.dumplen ($(cat "$aot/prebuilt/eval-any/snap.dumplen") B)"
+      return 0
+    fi
+  fi
   cp "$ea" "$d/eval-any.wasm"
   cp "${ea%.wasm}.names" "$d/eval-any.names"
   echo "build-and-pack: the -e snapshot's instrumented module"
@@ -350,6 +368,9 @@ snap_objects() {
   cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
   cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
   wc -c < "$d/dump.bin" | tr -d ' ' > "$aot/prebuilt/eval-any/snap.dumplen"
+  cp "$d/instr.wasm" "$packc/pack-tools/$skey.instr.wasm"
+  cp "$d/snap.wasm" "$packc/pack-tools/$skey.snap.wasm"
+  cp "$aot/prebuilt/eval-any/snap.dumplen" "$packc/pack-tools/$skey.dumplen"
   echo "build-and-pack: packed instr.wasm, snap.wasm and snap.dumplen ($(cat "$aot/prebuilt/eval-any/snap.dumplen") B)"
   rm -f "$d/dump.bin"
 }
@@ -365,25 +386,45 @@ fi
 # edit, serve, veil-page, inspect, build, nREPL engine) under $XDG_CACHE_HOME, then harvest the cache into
 # prebuilt/ and install each wasm's AOT object. The release gate (gate.sh) then
 # runs those paths with VS_AOT_NO_COMPILE=1.
+# run_to <sec> [--ready <regex>] -- <cmd…>: <cmd> on this script's stdin, in a process group of its own, its output
+# into the pack's log when it ends. At <sec> seconds the GROUP ends — <cmd> and every process it started — exit 124;
+# with --ready, as soon as a line of its output matches <regex> (exit 0: the program is up, all a warm-up needs).
+# THE WARM-UPS OF THE TWO SERVERS NEVER ENDED ON THEIR OWN. `vs edit --browser` and `vs edit --dom` start the browser
+# host, which serves until it is stopped, and the old run_to (python) stopped bin/vs alone: MEASURED 2026-12-03,
+# linux-x86_64, release 76bf9f9ebb5 — serve.vs compiled and its host up in 6 s, then 594 s waiting for the bound;
+# veil-page up in 11 s, then the rest of its 900 s; and both hosts still running after the pack, orphans holding the
+# pack's stdout. A pack piped into tee therefore never ended after "done" (John's Mac, the pack of ee70017e020).
 run_to() {
-  local sec=$1; shift
+  local sec=$1 ready="" pid rc=0 n=0 limit log
+  shift
+  if [ "${1:-}" = "--ready" ]; then ready=$2; shift 2; fi
   [ "${1:-}" = "--" ] && shift
-  python3 -c '
-import os, subprocess, sys
-sec = int(sys.argv[1]); cmd = sys.argv[2:]
-# Windows: a native python cannot start a shell script (bin/vs) — "OSError: [WinError 193] %1 is not a valid Win32
-# application" at every warm-up (Actions run 46807758993) — so the command goes through bash there
-if os.name == "nt": cmd = ["bash", "-c", "exec \"$@\"", "bash"] + cmd
-p = subprocess.Popen(cmd)
-try:
-    sys.exit(p.wait(timeout=sec))
-except subprocess.TimeoutExpired:
-    p.terminate()
-    try: p.wait(timeout=15)
-    except subprocess.TimeoutExpired:
-        p.kill(); p.wait()
-    sys.exit(124)
-' "$sec" "$@"
+  limit=$((sec * 4))
+  log="$packc/run_to.$$.$n.$RANDOM.log"
+  : > "$log"
+  set -m
+  "$@" <&0 > "$log" 2>&1 &
+  pid=$!
+  set +m
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ -n "$ready" ] && grep -E -q -- "$ready" "$log"; then rc=up; break; fi
+    if [ "$n" -ge "$limit" ]; then rc=124; break; fi
+    sleep 0.25
+    n=$((n + 1))
+  done
+  if [ "$rc" = 0 ]; then
+    wait "$pid" && rc=0 || rc=$?
+  else
+    kill -TERM -- "-$pid" 2>/dev/null || true
+    n=0
+    while kill -0 -- "-$pid" 2>/dev/null && [ "$n" -lt 40 ]; do sleep 0.25; n=$((n + 1)); done
+    kill -KILL -- "-$pid" 2>/dev/null || true
+    wait "$pid" 2>/dev/null || true
+    if [ "$rc" = up ]; then rc=0; fi
+  fi
+  cat "$log"
+  rm -f "$log"
+  return "$rc"
 }
 gap() { echo "GAP: $*" | tee -a "$dest/GAPS-$host.txt"; }
 # count_files <dir> <name pattern>: how many files match (0 for no directory). Counted with wc, never `find | grep -q`:
@@ -418,15 +459,44 @@ fi
 # the engine's images in the foreground (VS_REPL_SNAP_SYNC=1, vs.c repl_snap_kick) and keeps the four intermediate
 # modules (host/engine .instr.wasm, .bak.wasm) in vs/repl-snap/, where the harvest below compiles and packs them: a
 # user's first REPL start then builds its images with no compile (before: clang.wasm, in the background, for minutes).
-echo "build-and-pack: the REPL snapshot's modules (instrument, run to the point, bake) for the harvest"
-set +e
-printf ':quit\n' | run_to 1800 -- env VS_REPL_SNAP_SYNC=1 "$tree/bin/vs"
-ec=$?
-set -e
-if ls "$packc"/vs/repl-snap/*/engine.bak.wasm >/dev/null 2>&1; then
-  ls -l "$packc"/vs/repl-snap/*/*.wasm
+# The four are the same bytes from pack to pack while their inputs are: MEASURED 2026-12-03, linux-x86_64, the packs of
+# ee70017e020 and 76bf9f9ebb5 (other trees, other working directories, other pids) — host.bak ec32e0f6…, engine.instr
+# 67b37820…, host.instr 333e089f…, engine.bak 12795811… in both. So they are kept with the tools, under a key of what
+# they are made from — the REPL's two programs, eval-snap, the kernel, the cores and the engine's sources — and a pack
+# of the same inputs harvests them with no instrument, no run and no bake (51 s of the 76bf9f9ebb5 pack). A key that
+# takes in a program a new tree left behind only misses, once: the harvest then drops the old program.
+rkey="replsnap-$( { for f in $(ls "$packc/vs-edit"/repl-host-*.wasm "$packc/vs-edit"/repl-[0-9a-f]*.wasm 2>/dev/null | sort) \
+                         "$aot/prebuilt/eval-any/eval-snap.wasm" "$aot/prebuilt/eval-any/eval-snap.names" "$kernel" "$core" \
+                         $(ls "$aot/prebuilt/eval-any"/valuescript-core+*.wasm 2>/dev/null | sort) "$out/engine.sources"; do
+                    if [ -f "$f" ]; then printf '%s\n' "${f##*/}"; cat "$f"; fi
+                  done; } | sha16)"
+rkept="$pstore/pack-tools/$rkey"
+mkdir -p "$packc/pack-tools"
+replsnap_mods="host.instr host.bak engine.instr engine.bak"
+rhit=1
+for m in $replsnap_mods; do [ -s "$rkept.$m.wasm" ] || rhit=0; done
+if [ "$rhit" = 1 ]; then
+  echo "build-and-pack: the REPL snapshot's modules from the last pack of these inputs ($rkept.*)"
+  mkdir -p "$packc/vs/repl-snap/pack-kept"
+  for m in $replsnap_mods; do
+    cp "$rkept.$m.wasm" "$packc/vs/repl-snap/pack-kept/$m.wasm"
+    cp -a "$rkept.$m.wasm" "$packc/pack-tools/$rkey.$m.wasm"
+  done
 else
-  gap "REPL snapshot modules not built (exit $ec); log: $(ls -d "$packc"/vs/repl-snap/*/ 2>/dev/null | head -1)log"
+  echo "build-and-pack: the REPL snapshot's modules (instrument, run to the point, bake) for the harvest"
+  set +e
+  printf ':quit\n' | run_to 1800 -- env VS_REPL_SNAP_SYNC=1 "$tree/bin/vs"
+  ec=$?
+  set -e
+  if ls "$packc"/vs/repl-snap/*/engine.bak.wasm >/dev/null 2>&1; then
+    ls -l "$packc"/vs/repl-snap/*/*.wasm
+    rdir=$(dirname "$(ls "$packc"/vs/repl-snap/*/engine.bak.wasm | head -1)")
+    for m in $replsnap_mods; do
+      if [ -f "$rdir/$m.wasm" ]; then cp "$rdir/$m.wasm" "$packc/pack-tools/$rkey.$m.wasm"; fi
+    done
+  else
+    gap "REPL snapshot modules not built (exit $ec); log: $(ls -d "$packc"/vs/repl-snap/*/ 2>/dev/null | head -1)log"
+  fi
 fi
 
 # File-run fixture: compile + run so AOT objects and the compile cache exist.
@@ -464,20 +534,21 @@ set +e
 "$tree/bin/vs" compile "$hello" --debug -o "$packc/gate-out/hello-debug.wasm" >/dev/null
 # test --list should not need a heavy runner but warms whatever it touches
 VS_TEST_DIR="$tree/toolchain/engine-prebuilt/gate" "$tree/bin/vs" test --list >/dev/null
-# vs-build (edit-compile of toolchain/vs-build.vs); --plan is enough
-run_to 600 -- "$tree/bin/vs" build --plan
+# vs-build (edit-compile of toolchain/vs-build.vs). `vs build usage` compiles it and runs it to its usage line (exit 2);
+# `--plan`, the warm-up before, then computed the records' stale set: 74 s of the 76bf9f9ebb5 pack (MEASURED 2026-12-03)
+run_to 600 -- "$tree/bin/vs" build usage
 # editor (veil/edit.vs); kill once compile finishes / vs-term starts
 if [ -x "$out/vs-term" ] || [ -x "$out/vs-term.exe" ]; then
   run_to 600 -- "$tree/bin/vs" edit --no-open "$hello"
   # serve.vs (edit-compile stem "serve")
   if [ -f "$tree/term/hosts/browser/serve.vs" ]; then
     echo "build-and-pack: compiling serve.vs via vs edit --browser --no-open"
-    run_to 600 -- "$tree/bin/vs" edit --browser --no-open "$hello"
+    run_to 600 --ready 'browser host: http' -- "$tree/bin/vs" edit --browser --no-open "$hello"
   fi
   # veil-page (edit-compile stem "veil-page")
   if [ -f "$tree/veil/src/veil/app/page.vs" ]; then
     echo "build-and-pack: compiling veil-page via vs edit --dom --no-open"
-    run_to 900 -- "$tree/bin/vs" edit --dom --no-open "$hello"
+    run_to 900 --ready 'browser host: http' -- "$tree/bin/vs" edit --dom --no-open "$hello"
   fi
 fi
 # inspect in-tree modules (stems inspect, inspect-host, inspect-cf_sim, inspect-blob_broker,
@@ -566,7 +637,8 @@ for d in $progdirs pack-tools; do
   [ -d "$packc/$d" ] || continue
   rm -rf "$pstore/$d.new"
   mkdir -p "$pstore/$d.new"
-  find "$packc/$d" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' \) ! -name '*.building.wasm' -exec cp -a {} "$pstore/$d.new/" \;
+  find "$packc/$d" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' -o -name '*.dumplen' \) ! -name '*.building.wasm' \
+    -exec cp -a {} "$pstore/$d.new/" \;
   rm -rf "$pstore/$d"
   mv "$pstore/$d.new" "$pstore/$d"
 done
