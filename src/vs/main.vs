@@ -66,6 +66,9 @@
    "VS_SRC_INDEX_BUDGET" "VS_SRC_INDEX_JOBS" "VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d"
    "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE"
    "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"
+   ;; lever T1's switch (jit_wasm.vs w5-f3-read-mask bit 2048), forwarded by build.vs guest-env-args: unread here, the
+   ;; front never saw it and the compile ran without T1 (MEASURED 2026-12-03, pair 08eb915035051988: byte-equal modules)
+   "VS_T1"
    ;; the cap on the run's threads (vs.main.run/run-workers) and VS_WORKERS, read only to be refused (it is gone,
    ;; 2026-11-30); THE MESH LINK's switch (the cache key)
    "VS_MAX_THREADS" "VS_WORKERS" "VS_INLINING" "VS_LINK_MESH" "VS_LIB_STREAM" "VS_LIB_STREAM_MIN"

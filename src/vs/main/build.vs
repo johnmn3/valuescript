@@ -242,17 +242,19 @@
 
 (defn guest-env-args
   "guest_env_args: --env pairs of the switches the guest reads with System/getenv, each only when set: VS_UNI_FRAME,
-   then THE COMPILER'S SWITCHES (scripts/mesh-fast GUEST_SWITCHES)."
+   then THE COMPILER'S SWITCHES (scripts/mesh-fast GUEST_SWITCHES). VS_T1 (jit_wasm.vs w5-f3-read-mask, lever T1) is one:
+   MEASURED before (2026-12-03, pair 08eb915035051988) a `VS_T1=1 vs compile` of bench rows wrote a module byte-equal to
+   the compile without it — the guest never saw the switch — and VS_T1=1 test runs exercised nothing of T1."
   [ctx]
   (vec (mapcat (fn [n] (when-let [v (env ctx n)] ["--env" (str n "=" v)]))
                ["VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h"
                 "VS_F3r" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC"
-                "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES"])))
+                "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_T1"])))
 
 (def guest-switches
   ["VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG"
    "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD"
-   "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"])
+   "VS_F6_LINES" "VS_ROW" "VS_BYTEROW" "VS_T1"])
 
 ;; ── the artifact's table, the core ───────────────────────────────────────────────────────────────────────────────────
 
