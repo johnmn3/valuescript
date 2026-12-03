@@ -1774,7 +1774,8 @@
                     ;; the runs the stream keeps: every window that ends at or before the libraries' end
                     lsk (when mint (count (take-while (fn [[_ e]] (<= e lsP)) wins)))]
                 (when (and (= rc 0) mint (pos? lsk))
-                  (lib-stream-mint! ctx (:dir mint) lk lsk (:pre comp0) (:bytes mint)))
+                  (lib-stream-mint! ctx (:dir mint) lk lsk (:pre comp0) (:bytes mint))
+                  (when-let [a (:lib-minted ctx)] (reset! a (:dir mint))))
                 (cond
                   (not= rc 0) (do (cleanup) rc)
                   (or (some (fn [l] (str/starts-with? l "R ")) (lines-of (fs/read-text (str lk "/link.err"))))
@@ -1791,9 +1792,29 @@
 
 (defn compile-windowed
   "compile_windowed: a source THE MACRO ROUTE sends to THE SESSION (session-route?) compiles there (compile-session);
-   every other one in THE WINDOWED COMPILE's windows (compile-windowed*). The rc."
+   every other one in THE WINDOWED COMPILE's windows (compile-windowed*). The rc.
+
+   ONE PROGRAM, ONE MODULE, whatever the cache holds. A compile that MINTS its library stream links the libraries from
+   its own windows; every later compile is SERVED from the stream and links them from its runs, and the two modules
+   differ: MEASURED 2026-12-03 9:25 PM ET (092e1e85ec4, linux-x86_64): repl/repl.vs minting, 15,687,728 B (sha256
+   86717ddb, vs-repl/complete and vs-repl/prompt defined twice, its anonymous forms numbered from form464); served at 1,
+   2 and 4 threads, 15,435,457 B every time (eb5bb4f6, each once, from form479). A module of other bytes is other C:
+   John's Mac compiled 1,080 of the REPL's 1,339 C files after the T5 (1) landing where this box's served REPL differed
+   from the last one in 107, and a client's first compile missed the pack's prebuilt module. So a compile that mints
+   compiles again, served, and that is its module: the minting pass's receipts are dropped unless it is the answer
+   (it failed, or the stream did not stand). The second pass costs one served compile, once per library part
+   (13-82 s for the REPL here)."
   [ctx file single]
-  (if (session-route? ctx file) (compile-session ctx file) (compile-windowed* ctx file single)))
+  (if (session-route? ctx file)
+    (compile-session ctx file)
+    (let [minted (atom nil)
+          ko (atom "")
+          ke (atom "")
+          rc (try (compile-windowed* (assoc ctx :lib-minted minted :sink-out ko :sink-err ke) file single)
+                  (catch :default e (out! ctx @ko) (err! ctx @ke) (throw e)))]
+      (if (and (= rc 0) @minted (lib-stream-ready? @minted))
+        (compile-windowed* (dissoc ctx :lib-minted) file single)
+        (do (out! ctx @ko) (err! ctx @ke) rc)))))
 
 (defn parse-double*
   "awk's numeric reading of a field: its leading number, 0 when none."

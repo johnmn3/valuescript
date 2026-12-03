@@ -1,0 +1,11 @@
++
+<
+form-nth
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/f1-local?
+vs.analyzer/zh-binds?
+vs.analyzer/zh-empty-lit?
+vs.macros/defn-core

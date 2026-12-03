@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ks_rt_sync
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5d6286f6df8f1d6a57134a217b20151dd24954705b7c9226ed38c623f58929db 96
-module kbody k1.body sha256:71442aa7b53dd99b094fcefd9441811e049d8133f61e98f0de76d172fb0de41a 7 mode=k1
+module kbody k1.body sha256:3e2e7d2ffa9f26dc300d0094fa9a979806c2f83af72a0d91accc52d267a2da65 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ks-sync"
 layout kernel
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

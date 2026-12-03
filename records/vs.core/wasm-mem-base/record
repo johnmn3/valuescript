@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/wasm-mem-base
 source src/vs/core.vs
 span sha256:1651c911787f99be543a3034a9cd02fec5b0e1fa588bf25d6c01706e9eae6c3d 374
-module fn fn.wasm sha256:8d4a7f26f7320499707bf73d8d43cdbcd179ef9cfead21b9e228e328e28a7456 1625 kind=1
+module fn fn.wasm sha256:932ed9db914df4c323b9784b0556c14a70f5a554280138a732d3ebd01e4e44c5 1842 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/wasm-mem-scratch-base"
 leaf fn 2 "vs.core/rt-num?"
@@ -14,17 +14,18 @@ leaf fn 7 "vs.core/-c2-get3"
 leaf fn 8 "vs.core/prog-h-pr-join"
 leaf fn 9 "wasm-memory op: bad mem operand "
 leaf fn 10 "vs.core/rt-text?"
-leaf fn 11 "vs.core/rt-str1"
-leaf fn 12 "vs.core/prog-h-str1"
-leaf fn 13 "vs.core/rt-scat"
-leaf fn 14 "vs.core/rt-map0"
-leaf fn 15 "\x02:vs-type"
-leaf fn 16 "java.lang.IllegalArgumentException"
-leaf fn 17 "vs.core/rt-passoc"
-leaf fn 18 "\x02:message"
-leaf fn 19 "throw-error"
+leaf fn 11 "vs.core/rt-scat-int"
+leaf fn 12 "vs.core/rt-str1"
+leaf fn 13 "vs.core/prog-h-str1"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/rt-map0"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.lang.IllegalArgumentException"
+leaf fn 18 "vs.core/rt-passoc"
+leaf fn 19 "\x02:message"
+leaf fn 20 "throw-error"
 inline vs.core/prog--pr-str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

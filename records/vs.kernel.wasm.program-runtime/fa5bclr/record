@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5bclr
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5e4315f5b8438f6469ab3274218270b3729a791cd9bd8a18177e2a668f68063d 77
-module kbody k1.body sha256:aaf7e50223f481c0efc2a3b59a6155b71b2b717ccd4e321c21b7f1c29e45f766 11 mode=k1
+module kbody k1.body sha256:c91dc7de2e5c7e2b6107dd3a89f7a89631b8f0c456cb9951c9846fff14821df7 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-bclr/2"
 layout kernel
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

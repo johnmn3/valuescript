@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-cast-error
 source src/vs/core.vs
 span sha256:a97f11e10a32624a18d6e414a7cfafd722a9a417407eeb23d06bcd601333d785 226
-module fn fn.wasm sha256:0c7609a2115018ad95b32cfc165129e240fe1ec47775481ba853846b2afd1d55 1222 kind=1
+module fn fn.wasm sha256:989120b66afd1100f86c6230cccb52dcb23fadb5e49e86da2e04563e79b1209c 1453 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-map0"
@@ -15,11 +15,12 @@ leaf fn 8 "vs.core/rt-jstype"
 leaf fn 9 "cannot cast "
 leaf fn 10 "vs.core/rt-text?"
 leaf fn 11 "vs.core/rt-num?"
-leaf fn 12 "vs.core/rt-str1"
-leaf fn 13 "vs.core/prog-h-str1"
-leaf fn 14 "vs.core/rt-scat"
-leaf fn 15 "java.lang.ClassCastException"
+leaf fn 12 "vs.core/rt-scat-int"
+leaf fn 13 "vs.core/rt-str1"
+leaf fn 14 "vs.core/prog-h-str1"
+leaf fn 15 "vs.core/rt-scat"
+leaf fn 16 "java.lang.ClassCastException"
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

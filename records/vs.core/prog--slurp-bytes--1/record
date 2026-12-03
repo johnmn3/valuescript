@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--slurp-bytes--1
 source src/vs/core.vs
 span sha256:0bf4f0f9927eb1002b9a7d33eea5e159ab3285fc3c95d6d724dad46458f4c041 374
-module fn fn.wasm sha256:0cb8780af9b724c7c2fc42d4fb6aa5ac28484ef3b55c30f2279d5021e6aa6cd4 1663 kind=1
+module fn fn.wasm sha256:e6de98c9b19b79b51a8c8d6440d02efa5737d86c1443426cc29647c661d249b0 1894 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/rt-str1"
@@ -13,15 +13,16 @@ leaf fn 6 "wasi/path-read"
 leaf fn 7 "values-equal"
 leaf fn 8 "java.io.FileNotFoundException"
 leaf fn 9 " (No such file or directory)"
-leaf fn 10 "vs.core/rt-scat"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "java.io.IOException"
-leaf fn 13 "slurp-bytes: "
-leaf fn 14 ": errno "
-leaf fn 15 "vs.core/prog--str--4"
-leaf fn 16 "throw-error"
-leaf fn 17 "vs.core/rt-bin-of"
+leaf fn 10 "vs.core/rt-scat-int"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "java.io.IOException"
+leaf fn 14 "slurp-bytes: "
+leaf fn 15 ": errno "
+leaf fn 16 "vs.core/prog--str--4"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/rt-bin-of"
 inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

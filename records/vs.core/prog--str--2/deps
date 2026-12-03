@@ -1,4 +1,6 @@
 vs.core/prog-h-str1n
+vs.core/rt-num?
 vs.core/rt-scat
+vs.core/rt-scat-int
 vs.core/rt-text?
 vs.macros/defn-core
