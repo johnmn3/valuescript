@@ -11546,11 +11546,43 @@
                 (recur (+ p 2))))
             nil)))
       nil)))
+;; THE FUSED REDUCE-MAP (P6, 2026-12-03; GEOMEAN-LEVERS §4.2 P6): (reduce F I (map M V)), V a vector at run time, is
+;; ONE loop over V's indices — (F acc (M (nth V k))), a Reduced ending it with its value — where the form as written
+;; built map's lazy chunked seq and reduce walked its cells. F, I, M and V are evaluated once, in that order, as the form
+;; evaluates them. M is applied to each element as F reaches it (map's chunks applied M to 32 elements ahead of F; a
+;; Reduced stops the fused loop where it stops, so M runs no further than the element F consumed — chunking is no part
+;; of map's contract). Any other V takes the form as written, over the same evaluated values; a with-redefs of reduce or
+;; map does too (zh-guard). MEASURED before (§4.2 P6, main after the views): (reduce + acc (map f1 v)) 748 ns an element
+(defn rm-site [f locals ns]
+  (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
+    (let [c (form-nth f 3)]
+      (if (if (zh-core? c "map" locals ns) (= (form-count c) 3) false)
+        (let [rf (zh-sp-u "rf__rm") ri (zh-sp-u "ri__rm") rm (zh-sp-u "rm__rm") rv (zh-sp-u "rv__rm")
+              rn (zh-sp-u "rn__rm") rk (zh-sp-u "rk__rm") ra (zh-sp-u "ra__rm") rr (zh-sp-u "rr__rm")
+              step (zh-sp-l3 rf ra (zh-sp-l2 rm (zh-sp-l3 (zh-sym "nth") rv rk)))
+              fast (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 rn (zh-sp-l2 (zh-sym "count") rv)))
+                             (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 rk 0 ra ri))
+                                       (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") rk rn)
+                                                 (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 rr step))
+                                                           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "reduced?") rr)
+                                                                     (zh-sp-l2 (zh-sym "deref") rr)
+                                                                     (zh-sp-l3 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "inc") rk) rr)))
+                                                 ra)))
+              slow (zh-sp-l4 (form-nth f 0) rf ri (zh-sp-l3 (form-nth c 0) rm rv))
+              guarded (zh-guard (make-vector (accumulator-2 (zh-sym "reduce") (zh-sym "map")))
+                                (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "vector?") rv) fast slow)
+                                slow ns)
+              binds (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                      (accumulator-4 rf (form-nth f 1) ri (form-nth f 2)) rm) (form-nth c 1)) rv) (form-nth c 2))]
+          (zh-sp-l3 (zh-sym "let") (make-vector binds) guarded))
+        nil))
+    nil))
 (defn zh-site-or-spine [f locals ns hn]
   (let [s (zh-site f locals ns)]
     (if (not (nil? s))
       s
-      (if (or (= hn "reduce") (= hn "count") (= hn "last")) (zh-sp-site f locals ns) nil))))
+      (let [sp (if (or (= hn "reduce") (= hn "count") (= hn "last")) (zh-sp-site f locals ns) nil)]
+        (if (nil? sp) (if (= hn "reduce") (rm-site f locals ns) nil) sp)))))
 ;; f walked: the rewritten form, nil when nothing in it changed — not entered where F1 does not enter (f1-walk)
 (defn zh-walk [f locals ns]
   (cond
