@@ -1,34 +1,39 @@
 vs-record 1
 name vs.analyzer/rm-site
 source src/vs/analyzer.vs
-span sha256:a8c2dd0ae048bc7877c8b53e00bdc1914403219c38851622701750d80e50e808 1754
-module fn fn.wasm sha256:68a8b7afd4c4c6da214610d36e38ee2eef608e714274d66a399f8031985c2c8a 2543 kind=1
+span sha256:3614fa5a9f24fffe49173b4dab269e29acee610051927a7234a4e84294d214bc 1770
+module fn fn.wasm sha256:06a634cf71fd633cdbca20ffbcd6316014055dfb195612c5e557edcb2872dc64 2988 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
 leaf fn 3 "reduce"
 leaf fn 4 "vs.analyzer/f1-core-head?"
 leaf fn 5 "map"
-leaf fn 6 "rf__rm"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "ri__rm"
-leaf fn 9 "rm__rm"
-leaf fn 10 "rv__rm"
-leaf fn 11 "prog-h-reduce-vmap"
-leaf fn 12 "vs.core"
-leaf fn 13 "vs.analyzer/accumulator-4"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "vs.analyzer/make-list"
-leaf fn 16 "deref"
-leaf fn 17 "clojure.core"
-leaf fn 18 "var"
-leaf fn 19 "vs.analyzer/accumulator-2"
-leaf fn 20 "vs.analyzer/accumulator-3"
-leaf fn 21 "vs.analyzer/make-vector"
-leaf fn 22 "vs.analyzer/zh-guard"
-leaf fn 23 "let"
+leaf fn 6 "fn"
+leaf fn 7 "fn*"
+leaf fn 8 "vs.analyzer/f1-purity"
+leaf fn 9 "pure"
+leaf fn 10 "vs.analyzer/f1-arg-purity"
+leaf fn 11 "rf__rm"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "ri__rm"
+leaf fn 14 "rm__rm"
+leaf fn 15 "rv__rm"
+leaf fn 16 "prog-h-reduce-vmap"
+leaf fn 17 "vs.core"
+leaf fn 18 "vs.analyzer/accumulator-4"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/make-list"
+leaf fn 21 "deref"
+leaf fn 22 "clojure.core"
+leaf fn 23 "var"
+leaf fn 24 "vs.analyzer/accumulator-2"
+leaf fn 25 "vs.analyzer/accumulator-3"
+leaf fn 26 "vs.analyzer/make-vector"
+leaf fn 27 "vs.analyzer/zh-guard"
+leaf fn 28 "let"
+inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/rm-by-var
-inline vs.analyzer/rm-core-rf?
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sp-l4
@@ -37,4 +42,4 @@ inline vs.analyzer/zh-sp-u
 inline vs.analyzer/zh-sp-vsq
 inline vs.analyzer/zh-sym
 layout value
-minter 73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6
+minter c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393
