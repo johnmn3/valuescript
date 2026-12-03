@@ -30061,7 +30061,8 @@
      ;;     caller that assocs after a miss assocs its OWN keyword, minted by $k7tokey on the write path as before (tr_assoc,
      ;;     the persistent assoc) — no write path reads this block.
      ;; (c) FULLY OVERWRITTEN BEFORE EACH READ, NEVER ZEROED: each attempt writes the tag and the text, then the hash (xxh3
-     ;;     over exactly those bytes), before hm_get reads them; the out words are read only on a hit, which hm_get writes
+     ;;     over exactly those bytes), before hm_get reads them — or finds the same text already there, whole (kw_probe's
+     ;;     length word, written last and voided first, then a byte-for-byte compare: kw-hash-memo); the out words are read only on a hit, which hm_get writes
      ;;     first. The block is taken from the allocator unzeroed (alloc_sized, tally quiet) and no byte is ever cleared.
      ;; (d) NEVER ADOPTED: made once by its thread with the tally quiet (as keep_alloc's memo tables), freed by nothing,
      ;;     named by no slot, reader, count or epoch — the tally never walks it and no free list holds it.
@@ -30075,16 +30076,46 @@
            (wasm/drop (kernel/tally_quiet_begin))
            (wasm/set! b (alloc_sized 2048))
            (wasm/drop (kernel/tally_quiet_end))
+           (wasm/i32-store b -1 :offset 2040)   ;; the key's length word: no key written yet (kw_probe reads it)
            (kernel/thw_memo_set 4 b))
          b))
-     ;; one probe of root m for keyword k's key through the scratch: its val_off on a hit, -1 on a miss
+     ;; one probe of root m for keyword k's key through the scratch: its val_off on a hit, -1 on a miss.
+     ;; kw-hash-memo (2026-12-03; GEOMEAN-LEVERS §4.3 "the keyword carries its hash"): the scratch keeps the last key it
+     ;; built — its tag, its text and their hash, and @2040 the text's length, written LAST (after the hash) and set to -1
+     ;; before any of the three is rewritten, -1 from the block's creation (key_scratch). A keyword whose length is that
+     ;; word and whose text equals the bytes @33 byte for byte has, by construction, the hash @16 over exactly its own
+     ;; key bytes: it probes with them, no copy and no xxh3. Any other keyword rewrites the key as before. The compare is
+     ;; the proof, so a keyword's address is never trusted (a freed keyword's block reused for another text is a
+     ;; different text). Rule 12's scratch with a per-thread memo of its own bytes: this thread alone writes or reads the
+     ;; block; the words read are words this thread wrote, validated before use. MEASURED before (§4.3): the hash about
+     ;; 4 % of kw-lookup
      (wasm/defn- kw_probe [m k]
-       (wasm/let [n 0 b 0]
+       (wasm/let [n 0 b 0 i 0 hit 0]
          (wasm/set! n (wasm/i32-load k :offset 16))
          (wasm/set! b (key_scratch))
-         (wasm/i32-store8 b 1 :offset 32)                                     ;; tks's string-kind tag
-         (wasm/memory-copy (wasm/+ b 33) (wasm/+ k 24) n)                     ;; the keyword's text
-         (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))           ;; the key's hash, as hm_get_or_off takes it
+         (wasm/when (wasm/= (wasm/i32-load b :offset 2040) n)
+           (wasm/set! hit 1)
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= i n))
+               (wasm/if (wasm/<= (wasm/+ i 8) n)
+                 (wasm/do
+                   (wasm/when (wasm/not= (wasm/i64-load (wasm/+ (wasm/+ b 33) i)) (wasm/i64-load (wasm/+ (wasm/+ k 24) i)))
+                     (wasm/set! hit 0)
+                     (wasm/set! i n))
+                   (wasm/set! i (wasm/+ i 8)))
+                 (wasm/do
+                   (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ (wasm/+ b 33) i)) (wasm/i32-load8-u (wasm/+ (wasm/+ k 24) i)))
+                     (wasm/set! hit 0)
+                     (wasm/set! i n))
+                   (wasm/set! i (wasm/+ i 1))))
+               (wasm/br l))))
+         (wasm/when (wasm/zero? hit)
+           (wasm/i32-store b -1 :offset 2040)                                 ;; the memo is void while the key is rewritten
+           (wasm/i32-store8 b 1 :offset 32)                                   ;; tks's string-kind tag
+           (wasm/memory-copy (wasm/+ b 33) (wasm/+ k 24) n)                   ;; the keyword's text
+           (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))         ;; the key's hash, as hm_get_or_off takes it
+           (wasm/i32-store b n :offset 2040))                                 ;; the key is whole: its length, last
          (wasm/if (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) (wasm/+ n 1) b) (wasm/i32-load b) -1)))
      ;; the value under keyword k in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
      (wasm/defn- kw_get [m k nf]
