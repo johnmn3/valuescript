@@ -11597,7 +11597,18 @@
 ;; `SCOPE-OPEN … first-impure=call:vs.core/rt-dbl-bits`; MEASURED, shipped pair f7a16406, (loop [i 0 x 0.25] … (+ (* x 0.999)
 ;; 0.5)) 11.2 ns an iteration against 1.5 for the same loop on longs, r.so / r.sc in the loop body)
 (defn w5-sc-lit-call? [node] (let [op (w5-rung-op node)] (and (or (= op 30) (= op 31)) (w5-dbl-lit? node))))
-(defn w5-sc-numeric-call? [node] (or (w5-rung-num-op? (w5-rung-op node)) (w5-ah-numeric-callee? node) (w5-sc-lit-call? node)))
+;; T2 (taxes, 2026-12-02): rem / quot / mod (ops 62-64) of two longs whose divisor is an i32 literal other than 0 and -1 is a
+;; numeric call too — the rung emits it as one i64 divide (or its multiply-shift) that can neither throw (no zero divisor)
+;; nor trap (no MIN / -1 overflow), allocates nothing and holds nothing. Left out, `(+ acc (rem i 1000))` opened and closed
+;; a scope every iteration: MEASURED (bench seat, main, native, bench/perfc/rem_gates.clj) rem-const 9.03 ns, quot-const
+;; 7.92 against bit-and 0.43; seven scoreboard rows index with (rem i 1000). A variable divisor keeps its scope (it can throw)
+(defn w5-sc-div-const-call? [node]
+  (let [op (w5-rung-op node)]
+    (if (and (>= op 62) (<= op 64) (= (ir-call-argc node) 2))
+      (let [d (call-arg node 1)]
+        (if (w5-lit-i32? d) (let [v (ir-lit-int d)] (if (= v 0) false (if (= v -1) false true))) false))
+      false)))
+(defn w5-sc-numeric-call? [node] (or (w5-rung-num-op? (w5-rung-op node)) (w5-ah-numeric-callee? node) (w5-sc-lit-call? node) (w5-sc-div-const-call? node)))
 (defn w5-sc-rung-call? [node env] (or (w5-rung-type? (w5-rung-mt node env)) (w5-rung-test? node env)))
 ;; F3a (c-speed Unit 1): a memory arm allocates nothing and holds nothing where it is the arm's own wasm instruction — a load
 ;; (40-45, one operand; it passes w5-sc-rung-call?, its class is long) or a store (50-55 inline, w5-mmap-store?) whose EVERY operand

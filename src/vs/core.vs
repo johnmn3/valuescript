@@ -21147,12 +21147,15 @@
                            (rt-scat (prog--str--7 "Multiple methods in multimethod '" (prog--nth--2 s 5) "' match dispatch value: "
                                                   (vs-pr-str v) " -> " (vs-pr-str k) " and ")
                                     (rt-scat (vs-pr-str best) ", and neither is preferred")))))
+;; P3 (paths, 2026-12-02): the exact key is tested before the hierarchy is read (prog-h-mm-hier derefs the global
+;; hierarchy or the multimethod's own) and the count compare is a raw one (T5's num-equals) — an exact hit reads no
+;; hierarchy at all. MEASURED before (GEOMEAN-LEVERS §4.2 P3): the hierarchy read before the exact-key test, on every call
 (defn prog-h-mm-best [st v]
   (let [ms (prog--nth--2 st 0)
-        h (prog-h-mm-hier st)
         pt (prog--nth--2 st 1)]
-    (if (if (= (rt-count pt) 0) (rt-truthy? (prog--contains?--2 ms v)) false)
+    (if (if (num-equals (num-long (rt-count pt)) 0) (rt-truthy? (prog--contains?--2 ms v)) false)
       [true v]
+      (let [h (prog-h-mm-hier st)]
       (loop [s (prog--seq ms) found false best (rt-nil)]
         (if (rt-nil? s)
           (if found
@@ -21165,16 +21168,32 @@
                 (if (prog-h-mm-dominates? pt h b k)
                   (recur (prog--next s) true b)
                   (prog-h-mm-ambiguous st v k b)))
-              (recur (prog--next s) found best))))))))
+              (recur (prog--next s) found best)))))))))
 ;; the wrapper's body: a is the multimethod's STATE ATOM, deref'd once per call
+;; P3 (paths, 2026-12-02): a dispatch FN over one or two args (a non-lazy arg seq: its kind and count are kernel rows) is
+;; called directly (rt-call1 / rt-call2), not through apply's cat-and-seq path (prog-h-hof-applyv: a builder, a seq, the
+;; generic apply); and with no preference recorded an exact key is the answer itself — no [found? key] vector minted.
+;; Every other dispatch (a keyword or a var as the dispatch fn, three args or more, a lazy arg seq, a key that is not
+;; exact) takes the path as it was. MEASURED before (GEOMEAN-LEVERS §4.2 P3, main 9f7d6d5672, native): vfn_acc 71 % of
+;; multimethod-call, the dispatch fn applied through prog-h-hof-applyv
 (defn prog-h-mm-dispatch [a args]
   (let [st (deref a)
-        v (prog-h-hof-applyv (prog--nth--2 st 4) (rt-accnew) args)
-        r (prog-h-mm-best st v)]
-    (if (rt-seqat r 1 0)
-      (rt-seqat r 1 1)
-      (throw (prog-h-throwable "java.lang.IllegalArgumentException"
-                               (prog--str--4 "No method in multimethod '" (prog--nth--2 st 5) "' for dispatch value: " (vs-pr-str v)))))))
+        df (prog--nth--2 st 4)
+        k (if (rt-fn? df) (if (rt-lazy? args) 0 (rt-seqkind args)) 0)
+        n (if (num-equals (num-long k) 0) 0 (rt-seqn args k))
+        v (if (num-equals (num-long n) 1)
+            (rt-call1 df (rt-seqat args k 0))
+            (if (num-equals (num-long n) 2)
+              (rt-call2 df (rt-seqat args k 0) (rt-seqat args k 1))
+              (prog-h-hof-applyv df (rt-accnew) args)))
+        ms (prog--nth--2 st 0)]
+    (if (if (num-equals (num-long (rt-count (prog--nth--2 st 1))) 0) (rt-truthy? (prog--contains?--2 ms v)) false)
+      v
+      (let [r (prog-h-mm-best st v)]
+        (if (rt-seqat r 1 0)
+          (rt-seqat r 1 1)
+          (throw (prog-h-throwable "java.lang.IllegalArgumentException"
+                                   (prog--str--4 "No method in multimethod '" (prog--nth--2 st 5) "' for dispatch value: " (vs-pr-str v)))))))))
 ;; the defmulti: an existing multimethod in v is kept (defonce); else a fresh block over a fresh state atom, whose
 ;; dispatch is the wrapper closed over that atom (the block is not needed: no self cell)
 (defn prog-h-defmulti [v nm d dflt h]

@@ -13409,7 +13409,15 @@
      ;; whose JS-era body reads a Ref's `.off` and calls `strict-equal?`, which no program template serves
      ;; (MEASURED on 945fae70 and B0: `(let [m {:a 1}] (identical? m m))` → RUN-TRIP form 0 vs.core/strict-equal?).
      ;; The compiler's own pair is unaffected: a bare-name override binds in a program link only.
+     ;; P10 (paths, 2026-12-02): the same word on both sides is identical — what the two arms below answer for it — except
+     ;; a FLOAT64 box holding NaN (numv's compare: NaN never) and a word past the slab (a handle: eq_raw's named trap), so
+     ;; those two keep the arms. Before, every call ran numk on both operands before any compare: MEASURED (GEOMEAN-LEVERS
+     ;; §4.2 P10) 47 % of kw-eq
      (wasm/defn- ident_raw [a b]
+       (wasm/when (wasm/= a b)
+         (wasm/when (wasm/<u a 65536) (wasm/return 1))
+         (wasm/when (wasm/<u a (wasm/- (wasm/shl (wasm/memory-size) 16) 24))
+           (wasm/when (wasm/not= (wasm/i32-load a) -151587082) (wasm/return 1))))
        (wasm/when (wasm/bit-and (numk a) (numk b))
          (wasm/return (wasm/= (numv a) (numv b))))
        (eq_raw a b))
@@ -29567,13 +29575,25 @@
      ;; (post-string-nth) the byte of char k by $str_cpos: O(1) on an ASCII leaf, O(64) by the leaf's index table, the
      ;; walk from byte 0 only within a leaf's first 64 chars or a string of at most 10,216 bytes — MEASURED before:
      ;; 2,000 reads at index 6,000,000 26,499 ms, at index 100 10 ms
+     ;; a FLOAT64 index is converted as Clojure's Number.intValue: NaN reads index 0, a value past the i32 range answers
+     ;; nf (2026-12-02, the paths hand check: `(get "abc" ##NaN)` and `(get "abc" 1e300)` TRAPPED the instance in uzp's
+     ;; i32-trunc-f64-s, `invalid conversion to integer`; the JVM answers \a and nil)
      (wasm/defn f1103i {:export "prog:vs.core/rt-str-char-at"} [s i nf]
-       (wasm/let [k 0 n 0 p 0 b 0]
+       (wasm/let [k 0 n 0 p 0 b 0 fl 0 v :- :f64 0]
          (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/unreachable))
          (wasm/when (wasm/zero? (wasm/bit-or (wasm/bit-and (wasm/> i 0) (wasm/<u i 65536))
                                              (numk i)))
            (wasm/return nf))
-         (wasm/set! k (uzp i))
+         (wasm/when (wasm/>u i 65535)
+           (wasm/when (wasm/= (wasm/i32-load i) -151587082) (wasm/set! fl 1)))
+         (wasm/if fl
+           (wasm/do
+             (wasm/set! v (wasm/f64-load (wasm/+ i 16)))
+             (wasm/when (wasm/not= v v) (wasm/set! v (wasm/f64-const "0")))
+             (wasm/when (wasm/>= v (wasm/f64-const "2147483648")) (wasm/return nf))
+             (wasm/when (wasm/< v (wasm/f64-const "-2147483648")) (wasm/return nf))
+             (wasm/set! k (wasm/i32-trunc-f64-s v)))
+           (wasm/set! k (uzp i)))
          (wasm/when (wasm/< k 0) (wasm/return nf))
          (wasm/set! n (kernel/string_length s))
          (wasm/set! p (str_flat s))
@@ -29757,39 +29777,48 @@
      ;; name)? MEASURED (D10-48/50 probes on 2ca3f37b): the .vs check walked ~11-27 structural string compares on the
      ;; closure's name every swap, ~3.3-4.4 us of a ~13 us vswap!; in .vs a case 3.9 us, a set lookup 2.6 us, an identical?
      ;; chain 4.9 us (each step a core call). Here: the name's LENGTH first (kernel/string_length, one import), so a name of
-     ;; no known length is answered at once, then the bytes against inline immediates ($str_is8, $ksw_is16) — no allocation,
+     ;; no known length is answered at once, then the bytes, each read once into a word ($ksw_word), against inline immediates — no allocation,
      ;; no state (a cache of interned pointers needs global.set, which vs.wasm.encode refuses: MEASURED, the census row
      ;; 'R 1774 ksw_init vs.wasm.encode: head wasm global-set')
-     (wasm/defn- ksw_is16 [s :- :i32 lo :- :i64 hi :- :i64 n :- :i32]
+     ;; bytes [off, off+n) of s (n <= 8) packed little-endian into one i64, each byte read ONCE (P8, 2026-12-02): f_ksw
+     ;; compares that word against its constants. Before, every candidate name re-read the name byte by byte through
+     ;; pg_string_byte_at (a guarded call a byte), and the bit-or chains ran all of them: for `+` (vs.core/num-add, 15
+     ;; bytes) seven ksw_is16 calls — MEASURED (GEOMEAN-LEVERS §4.3) 29 % of atom-swap
+     (wasm/defn- ksw_word {:return :i64} [s off n]
        (wasm/let [i 0 w :- :i64 0]
-         (wasm/when (wasm/not= (kernel/string_length s) n) (wasm/return 0))
-         (wasm/set! w lo)
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= i n))
-             (wasm/when (wasm/= i 8) (wasm/set! w hi))
-             (wasm/when (wasm/not= (pg_string_byte_at s i)
-                          (wasm/i32-wrap-i64
-                            (wasm/bit-and (wasm/shr-u w (wasm/i64-extend-i32-u (wasm/shl (wasm/bit-and i 7) 3))) 255)))
-               (wasm/return 0))
+             (wasm/set! w (wasm/bit-or w (wasm/shl (wasm/i64-extend-i32-u (wasm/bit-and (pg_string_byte_at s (wasm/+ off i)) 255))
+                                                   (wasm/i64-extend-i32-u (wasm/shl i 3)))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         1))
+         w))
      (wasm/defn f_ksw {:export "prog:vs.core/rt-known-swap-fn?"} [f]
-       (wasm/let [nm 0 n 0]
+       (wasm/let [nm 0 n 0 w :- :i64 0]
          (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return (box_bool 0)))
          (wasm/when (wasm/i32-load f :offset 16) (wasm/return (box_bool 0)))
          (wasm/set! nm (wasm/i32-load f :offset 20))
          (wasm/when (wasm/zero? nm) (wasm/return (box_bool 0)))
          (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return (box_bool 0)))
          (wasm/set! n (kernel/string_length nm))
-         (wasm/when (wasm/= n 1) (wasm/return (box_bool (wasm/bit-or (wasm/bit-or (str_is8 nm (wasm/i64-const "0x000000000000002b") 1) (str_is8 nm (wasm/i64-const "0x000000000000002d") 1)) (str_is8 nm (wasm/i64-const "0x000000000000002a") 1)))))
-         (wasm/when (wasm/= n 3) (wasm/return (box_bool (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/bit-or (str_is8 nm (wasm/i64-const "0x0000000000636e69") 3) (str_is8 nm (wasm/i64-const "0x0000000000636564") 3)) (str_is8 nm (wasm/i64-const "0x0000000000706f70") 3)) (str_is8 nm (wasm/i64-const "0x000000000078616d") 3)) (str_is8 nm (wasm/i64-const "0x00000000006e696d") 3)))))
-         (wasm/when (wasm/= n 4) (wasm/return (box_bool (wasm/bit-or (str_is8 nm (wasm/i64-const "0x000000006a6e6f63") 4) (str_is8 nm (wasm/i64-const "0x000000006a736964") 4)))))
-         (wasm/when (wasm/= n 5) (wasm/return (box_bool (str_is8 nm (wasm/i64-const "0x000000636f737361") 5))))
-         (wasm/when (wasm/= n 6) (wasm/return (box_bool (str_is8 nm (wasm/i64-const "0x0000636f73736964") 6))))
-         (wasm/when (wasm/= n 8) (wasm/return (box_bool (str_is8 nm (wasm/i64-const "0x6e692d636f737361") 8))))
-         (wasm/when (wasm/= n 15) (wasm/return (box_bool (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/bit-or (ksw_is16 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x006464612d6d756e") 15) (ksw_is16 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x006275732d6d756e") 15)) (ksw_is16 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x006c756d2d6d756e") 15)) (ksw_is16 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x00636e692d6d756e") 15)) (ksw_is16 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x006365642d6d756e") 15)) (ksw_is16 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x0078616d2d6d756e") 15)) (ksw_is16 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x006e696d2d6d756e") 15)))))
+         (wasm/when (wasm/= n 15)
+           (wasm/when (wasm/not= (ksw_word nm 0 8) (wasm/i64-const "0x2f65726f632e7376")) (wasm/return (box_bool 0)))
+           (wasm/set! w (ksw_word nm 8 7))
+           (wasm/return (box_bool (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/bit-or
+                                    (wasm/= w (wasm/i64-const "0x006464612d6d756e")) (wasm/= w (wasm/i64-const "0x006275732d6d756e")))
+                                    (wasm/= w (wasm/i64-const "0x006c756d2d6d756e"))) (wasm/= w (wasm/i64-const "0x00636e692d6d756e")))
+                                    (wasm/= w (wasm/i64-const "0x006365642d6d756e"))) (wasm/= w (wasm/i64-const "0x0078616d2d6d756e")))
+                                    (wasm/= w (wasm/i64-const "0x006e696d2d6d756e"))))))
+         (wasm/when (wasm/> n 8) (wasm/return (box_bool 0)))
+         (wasm/when (wasm/zero? n) (wasm/return (box_bool 0)))
+         (wasm/set! w (ksw_word nm 0 n))
+         (wasm/when (wasm/= n 1) (wasm/return (box_bool (wasm/bit-or (wasm/bit-or (wasm/= w (wasm/i64-const "0x000000000000002b")) (wasm/= w (wasm/i64-const "0x000000000000002d"))) (wasm/= w (wasm/i64-const "0x000000000000002a"))))))
+         (wasm/when (wasm/= n 3) (wasm/return (box_bool (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/bit-or (wasm/= w (wasm/i64-const "0x0000000000636e69")) (wasm/= w (wasm/i64-const "0x0000000000636564"))) (wasm/= w (wasm/i64-const "0x0000000000706f70"))) (wasm/= w (wasm/i64-const "0x000000000078616d"))) (wasm/= w (wasm/i64-const "0x00000000006e696d"))))))
+         (wasm/when (wasm/= n 4) (wasm/return (box_bool (wasm/bit-or (wasm/= w (wasm/i64-const "0x000000006a6e6f63")) (wasm/= w (wasm/i64-const "0x000000006a736964"))))))
+         (wasm/when (wasm/= n 5) (wasm/return (box_bool (wasm/= w (wasm/i64-const "0x000000636f737361")))))
+         (wasm/when (wasm/= n 6) (wasm/return (box_bool (wasm/= w (wasm/i64-const "0x0000636f73736964")))))
+         (wasm/when (wasm/= n 8) (wasm/return (box_bool (wasm/= w (wasm/i64-const "0x6e692d636f737361")))))
          (box_bool 0)))
      (wasm/defn f1137 {:export "prog:vs.core/rt-str-all"} [it k n]
        (pstr_all it (uzp k) (uzp n)))

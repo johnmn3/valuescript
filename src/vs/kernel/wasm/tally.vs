@@ -2088,7 +2088,7 @@
      ;;     180-183 and 210, unchanged); what is skipped is a flush with nothing of this thread's to serve. This is a
      ;;     SUPERSET of the plan's "this toss parked a block" trigger: that one alone let r.ls- and kcas-parked zeros wait
      ;;     for an unrelated toss's park (on a lazy chain, up to the CAP/2 pressure), which is the batched relaxation;
-     ;;   1 BATCHED (VS_TALLY_FLUSH=batched; opt-in, for measurement — operator question 1, PLANS.md) — counted-then-
+     ;;   1 BATCHED (the boot default since 2026-11-13: boot.vs stores mode 1; any other VS_TALLY_FLUSH is the strict opt-out) — counted-then-
      ;;     dropped blocks wait for the unit's toss, the pressure, or T = TALLY_FLUSH_T_OFF (964; boot's default 1024, a
      ;;     word 0 read as 1) zeros this thread parked since its last advancing flush.
      ;; Skipping frees nothing early: a queued block stays queued (the state the gated write flush leaves between writes)
@@ -3648,6 +3648,13 @@
      ;; could not read anyway: both end with v recorded once in the open scope's inline word or keep block (tl_keep_in /
      ;; tl_keep_in_owned write the same D7-32 layout; tl_keep_block, unchanged by Unit 1, writes TALLY_KEEP_FIRST_CAP into
      ;; every first block), and both end with the same counts
+     ;; T2 (taxes, 2026-12-02), THE EMPTY CLOSE: a value below HEADER_SIZE (nil, a raw scalar — tl_desc's first answer 0,
+     ;; so both arms below only toss) closing a scope that never materialized (SDEPTH < d) with no read mark and no floor
+     ;; chain is the toss's two global tests and its depth write, which is all tally_scope_toss does for it (its
+     ;; materialized-scope block and its flush are under SDEPTH >= d). Answered here, before the mode line's load, the
+     ;; tl_desc call and the toss's call. MEASURED before (GEOMEAN-LEVERS §4.1 T2): leg:r.sc → tally_scope_close → tl_desc
+     ;; + tally_scope_toss on every row whose iteration builds nothing — aset-long 74.5 %, aget-long 61, kw-eq 34 (with
+     ;; the open). Every other close takes the body below unchanged
      (wasm/defn tally_scope_close {:export true} [d v]
        (wasm/let [h :- :i32 0
                vd :- :i32 0
@@ -3656,6 +3663,12 @@
                f :- :i32 0
                n :- :i32 0
                m :- :i32 0]
+         (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE))
+           (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= d 1) (wasm/<= d (wasm/global-get ThreadUnsafe_TALLY_DEPTH)))
+                                    (wasm/< (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d))
+             (wasm/when (wasm/zero? (wasm/bit-or (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/global-get ThreadUnsafe_TALLY_FLR)))
+               (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
+               (wasm/return v))))
          ;; the U1_OFF mask, ONE plain load per close: the handover's test here and U1_DERIVE's two choices below (the
          ;; hold, tl_hold_d or tl_hold_d_u0; the drop, tl_drop_yd or tl_drop_yd_u0) read this local, not the line again
          (wasm/set! m (wasm/i32-load (wasm/global-get U1_OFF) :memory data))
