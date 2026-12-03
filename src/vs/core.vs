@@ -1233,7 +1233,8 @@
 ;; eve.thread.future/Future, …/Promise, eve.atom/MmapAtom …, and the key computed for a Promise was "object"), never a
 ;; supertype's: eve.core extends IDeref to Object as (deref o), which would call this deref again
 (defn prog-h-eve-proto-impl [pvar m x]
-  (let [k (if (if (rt-map? x) true (prog-h-struct? x)) (prog--get--2 x :vs-type) (rt-nil))]
+  ;; a sorted map is no typed value, and its lookup asks the comparator (prog-h-jview's note)
+  (let [k (if (if (rt-map? x) (if (rt-sorted? x) false true) (prog-h-struct? x)) (prog--get--2 x :vs-type) (rt-nil))]
     (if (rt-str? k)
       (let [p (rt-var-find pvar)
             t (if (-atom? p) (prog--get--2 (deref p) m) (rt-nil))]
@@ -5021,10 +5022,14 @@
 ;; shipped builder, no macros): (sort (map (fn [e] [(key e) (val e)]) (doto (HashMap.) (.put :a 1)))) walked the shim's
 ;; own fields, [:state …] [:vs-type "java.util.HashMap"], and threw ClassCastException; JVM 1.12.0 ([:a 1]); eve's
 ;; eve.flat.chunk/scan (its :clj arm iterates its HashMaps) threw NullPointerException on every input
+;; A sorted collection is never a shim, and its lookup asks the comparator (GAP-COLL-1), so it is not probed — as
+;; prog-h-host-obj? and the other :vs-type tests skip it. MEASURED before (pair 63aa10fb255a6be2, 2026-12-03):
+;; (vec (sorted-set-by (fn [a b] (> a b)) 1 3)) called the comparator with :vs-type 1 and threw ClassCastException,
+;; on the persistent path as on the transient one (gap_coll_c6_sorted_transients_test's three reds)
 (defn prog-h-jview [c]
   (let [s (prog-h-iface-method c "clojure.lang.Seqable" "seq")]
     (if (rt-nil? s)
-      (if (rt-map? c)
+      (if (if (rt-map? c) (if (rt-sorted? c) false true) false)
         (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
           c
           (let [h (rt-var-find " vs-jview")]

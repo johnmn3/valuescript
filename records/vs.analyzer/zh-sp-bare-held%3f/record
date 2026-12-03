@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/zh-sp-bare-held?
+source src/vs/analyzer.vs
+span sha256:1bcebeb630f66096fb1e1553004fabdfd30fcf67f8fa99545d20bdea6cabbc16 340
+module fn fn.wasm sha256:6cf71f9b08493b5a3301e9c09dd8d97d36b5a60f3e5280cf52954da1c5d83202 1434 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "range"
+leaf fn 3 "values-equal"
+leaf fn 4 "vec"
+leaf fn 5 "vector"
+leaf fn 6 "list"
+leaf fn 7 "vs.analyzer/f1-core-head?"
+layout value
+minter 63aa10fb255a6be22d526d110ca5e8acdc6318b208ac2c144ec79f71a54aba41
