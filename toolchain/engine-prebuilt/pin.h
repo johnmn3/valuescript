@@ -8,17 +8,18 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the full pack of 1fba71fdf8c (r8-artifacts/engine-native f540ea6c19, built on John's Mac 2026-12-02) */
-#define ENGINE_PREBUILT_PIN_COMMIT "f540ea6c196b23cd52c51bbe245fd14118ef58cb"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/f540ea6c196b23cd52c51bbe245fd14118ef58cb"
+/* darwin-aarch64: the pack of ee70017e020 (r8-artifacts/engine-native 88e851f011, built on John's Mac 2026-12-02, every
+ * C module from the object cache, 0 compiled) */
+#define ENGINE_PREBUILT_PIN_COMMIT "88e851f011ccf01647b18a7f1887e10e42414b2e"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/88e851f011ccf01647b18a7f1887e10e42414b2e"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "30e294a27311da46cf46a0331dc365e1d787a4de8e01e8376da3e0fc9e29679f"
+#define ENGINE_PREBUILT_ZST_SHA256 "642c5376acf72a3d986e7a169dc068af31ff24a0c0ffd9a01190399ad28be7cd"
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "d511da22715738c80843fc5c63374270529b34a430c3e34d5dd408719d7565ae"
+#define ENGINE_PREBUILT_GZ_SHA256 "c92a059dd9d0b00828a71d4be12420a701d1b59c080f4c36efe9a385433ac184"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "903554a6cea7705de5f485b6675fd5a8fc4775e45305052bf4424d89d0e69425" /* raw tar 589,633,024 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SHA256 "1e0f96459da043aee6644cd54b1b6c65f8c33561c431725098bda23fb0d8f9bc" /* raw tar 589,649,408 B; fetched as .zst/.gz */
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
