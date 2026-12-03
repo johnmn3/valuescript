@@ -5899,10 +5899,10 @@
 9485	vs.analyzer/sc-loop-site
 9486	vs.analyzer/sc-loop-site
 9487	vs.analyzer/rm-by-var
-9488	vs.analyzer/rm-site
-9489	vs.analyzer/rm-site
-9490	vs.analyzer/rm-t1-site
-9491	vs.analyzer/rm-t1-site
+9488	vs.analyzer/rm-core-rf?
+9489	vs.analyzer/rm-core-rf?
+9490	vs.analyzer/rm-site
+9491	vs.analyzer/rm-site
 9492	vs.analyzer/h8-refused-head?
 9493	vs.analyzer/h8-refused-head?
 9494	vs.analyzer/h8-no-enter?

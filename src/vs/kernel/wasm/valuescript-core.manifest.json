@@ -36,11 +36,11 @@
     "file": "src/vs/kernel/wasm/valuescript-core.names",
     "sha256": "22ae3ebff0f2c3985c6d02ad072a00f3b5f5b42a7e8646cffbef489a84008c51"
   },
-  "builderSha256": "73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6",
+  "builderSha256": "c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393",
   "builder": {
     "file": "src/vs/kernel/wasm/valuescript.wasm",
-    "bytes": 20208050,
-    "sourceCommit": "a755d2fd4ebb230335019ad8b4b90ef6adb1efc6"
+    "bytes": 20204527,
+    "sourceCommit": "0bfcddd35caefdda7cf7117086425eaac6718da4"
   },
   "maker": "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) \u2014 the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness",
   "functions": 7685,
