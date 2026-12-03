@@ -1186,11 +1186,14 @@
    chain-final builder and on BASE's: `(try (deref {:a 1}) (catch :default
    e :threw))`)."
   [atm]
-  (if (prog-h-vfuture? atm)
-    (prog-h-future-deref atm)
-    (if (-atom-or-volatile? atm)
+  ;; THE ATOM FIRST (wave 8 paths, deref-atom-first): an ATOM or VOLATILE block is no map, so it is no future (a
+  ;; future is a map carrying :vs-type, prog-h-vfuture?) — the common read no longer pays the future test's map probe.
+  ;; MEASURED before (main 9f7d6d5672, native, bench/perfc/prof_rows.clj atom-deref): prog-h-vfuture? 7.5 % of a bare @a
+  (if (-atom-or-volatile? atm)
     (let [t (rt-txn)]                                 ;; a ref in the transaction in force reads its value there (UP1 C6)
       (if (rt-nil? t) (js/kr.runtime_deref atm) (prog-h-txn-deref t atm)))
+    (if (prog-h-vfuture? atm)
+    (prog-h-future-deref atm)
     (if (rt-var? atm)
       (prog-h-var-get-forced atm)
       (if (prog-h-delay? atm)
@@ -1960,6 +1963,13 @@
   ;; ArrayMap (the first `[k v]` entry via the key arm + get), set
   ;; (the first member via `__vs-setSeqArm`). Empty → nil. Strings
   ;; and JS arrays take `coll-first-rest`.
+  ;; The receiver's kind first (wave 8 paths, seq-entry-kind-first): a kernel VEC or LIST root carries no brand
+  ;; field, so it is no node and no lazy carrier — its head arm (the type-byte 18 / 19 arms below; each row answers
+  ;; nil of an empty root itself) is taken on the root's boolean row, before the two brand probes
+  (if (rt-kvec? coll)
+    (vector-nth-arm coll 0 (rt-nil))
+  (if (if (rt-kroot? coll) (rt-klist? coll) false)
+    (list-peek-arm coll)
   (if (coll-node? coll)
     (coll-node-first coll)
       (if (coll-lazy? coll)
@@ -1984,7 +1994,7 @@
                     ;; a struct block (0x1A) that is a LineRange: its first line (c-speed Unit 1)
                     (if (= tb 26)
                       (if (prog-h-tuple? coll) (if (= (rt-seqn coll 4) 0) nil (rt-seqat coll 4 0)) (if (file-range? coll) (prog-h-struct-call " vs-file-range-first" coll) (if (line-range? coll) (prog-h-struct-call " vs-line-range-first" coll) (if (line-view? coll) (line-view-first coll) (if (flat-map? coll) (flat-map-first coll) (coll-first-rest coll))))))   ;; RACE-NK FLAT U1: a flat map's first entry
-                      (coll-first-rest coll)))))))))))
+                      (coll-first-rest coll)))))))))))))
 
 ;; ─── seq + iteration core ────────────────────────────────────
 ;;
@@ -3387,6 +3397,16 @@
       (if (and (>= i 0) (< i (rt-seqn t 4))) (rt-seqat t 4 i) not-found))
     not-found))
 (defn -c2-get3 [coll k not-found]
+  ;; A KERNEL HASH MAP FIRST (wave 8 paths, get-door): a MAP root that is no set (type byte 237) is no LineView and
+  ;; no tuple — both are struct blocks — so its arm is taken on two boolean rows, and a keyword or an INT32 key is
+  ;; no identity key (no fn, atom, volatile, struct or array), so prog-h-ident-key?'s five tests are not asked of
+  ;; one. The arm's two answers are the type-byte-237 arm's below, word for word. MEASURED before (main 9f7d6d5672,
+  ;; native, prof_rows.clj map-get-int 2,971 ns): prog-h-ident-key? 26.6 %, line-view? 8.6 %, prog-h-tuple? 3.5 %
+  ;; of the row — each a generic `=` of two small integers that differ, under a predicate of its own
+  (if (if (rt-map? coll) (if (rt-set? coll) false true) false)
+    (if (if (rt-kw? k) false (if (rt-int32? k) false (if (prog-h-tuple? k) false (prog-h-ident-key? k))))
+      (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
+      (rt-hm-get3 coll k not-found))
   (if (line-view? coll)
     (line-view-get coll k not-found)
     (if (prog-h-tuple? coll)
@@ -3418,7 +3438,7 @@
              ;; before (2026-11-18, the matrix): (get-in {:x h} [:x :a]) nil and (update h :a inc) threw for a map deftype
              ;; whose (get h :a) answered 1. A field read never comes here: (.-f x) is prog-h-dot-get (analyzer.vs)
              (if (= tb 26) (if (flat-map? coll) (flat-map-get coll k not-found) (let [f (prog-h-iface-method coll "clojure.lang.ILookup" "valAt")] (if (rt-nil? f) (struct-get-arm coll k not-found) (rt-call3 f coll k not-found))))   ;; RACE-NK FLAT U1
-               (coll-get-rest coll k not-found))))))))))
+               (coll-get-rest coll k not-found)))))))))))
 
 ;; a delayed carrier / cell walks its index: a linked program's 2-arg `nth` lands HERE (the link aliases the
 ;; bare `nth` to this member), and `coll-nth-total` does not read lazy carriers. The array reps (the compiler's
@@ -5003,7 +5023,12 @@
       (let [r (rt-call1 s c)] (if (rt-nil? r) [] r)))))
 
 (defn prog--seq [c0]
-  (let [c0 (prog-h-jview c0)]
+  ;; the receiver's kind first (prog--first's note): a kernel LIST root is its own seq, nil when empty — the answer
+  ;; of the ladder below, whose items of a list are the list (prog-h-seq-plain's k 2) — and a delayed seq or a kernel
+  ;; VEC root skips the java.util / Seqable probe, which answers each of them unchanged
+  (if (if (rt-kroot? c0) (rt-klist? c0) false)
+    (if (< 0 (rt-seqn c0 2)) c0 (rt-nil))
+  (let [c0 (if (rt-lazy? c0) c0 (if (rt-kvec? c0) c0 (prog-h-jview c0)))]
   (if (rt-nil? c0)
     (rt-nil)
     (let [c (if (rt-lazy? c0) (rt-lzv c0) c0)]
@@ -5028,9 +5053,22 @@
                       ;; RACE-NK FLAT U1: a flat map's seq as its HAMT's (prog-h-lzitems' arm gave its entries)
                       (lazy-seq-named (fn [] (rt-seq-from it k 0)) "clojure.lang.PersistentHashMap$NodeSeq")
                       (prog-h-seq-plain it k c))
-                    (prog-h-seq-plain it k c))))))))))))
+                    (prog-h-seq-plain it k c)))))))))))))
 (defn prog--first [c0]
-  (let [c0 (prog-h-jview c0)]
+  ;; THE RECEIVER'S KIND FIRST (wave 8 paths, seq-entry-kind-first): a kernel LIST root answers its head (lpeek: nil
+  ;; of an empty list) and a kernel VEC root its element 0 (nil of an empty vector) on one or two boolean kernel rows
+  ;; (a kernel list ALONE is rt-kroot? and rt-klist?: rt-klist? is true of a list VIEW, a builder, too); a delayed seq
+  ;; goes straight to its cell. None of the three is a map or a struct, so prog-h-jview answers each unchanged (it
+  ;; asks a deftype's Seqable and a map's :vs-type, nothing else) and no arm of the ladder below — the map, text,
+  ;; scalar and array arms, vs-first's brand probes — can claim one. MEASURED before (main 9f7d6d5672, native,
+  ;; prof_rows.clj list-first-only 2,001 ns): the head's read is 3.5 % of the row; prog-h-iface-method 14.0 %,
+  ;; prog-h-ea? 14.7 %, vs-first's two brand probes and its type-byte compares 55 % — generic `=` of small integers
+  ;; that differ, each under a predicate of its own
+  (if (if (rt-kroot? c0) (rt-klist? c0) false)
+    (list-peek-arm c0)
+  (if (rt-kvec? c0)
+    (vector-nth-arm c0 0 (rt-nil))
+  (let [c0 (if (rt-lazy? c0) c0 (prog-h-jview c0))]
   (let [lz (rt-lazy? c0)
         c (if lz (rt-lzv c0) c0)]
     (if (if lz (rt-nil? c) false)
@@ -5048,11 +5086,15 @@
             (if (if (rt-kw? c) true (if (rt-char? c) true (if (rt-num? c) true (rt-bool? c))))
               (throw (prog-h-throwable "java.lang.IllegalArgumentException"
                                        (rt-scat "Don't know how to create ISeq from: " (prog-h-class-name c))))
-              (if (prog-h-ea? c) (prog--first (prog--seq c)) (vs-first c))))))))))
+              (if (prog-h-ea? c) (prog--first (prog--seq c)) (vs-first c))))))))))))
 ;; rest / next of a seqable the walk cannot index — a string (its characters), a map, a set
 ;; — read through its items (the seq view); anything else still walls there
 (defn prog--rest [c0]
-  (let [c0 (prog-h-jview c0)]
+  ;; the receiver's kind first (prog--first's note): a kernel LIST root answers the kernel's rest at once (the
+  ;; ladder's seqkind-2 arm below), and a delayed seq or a kernel VEC root skips the java.util / Seqable probe
+  (if (if (rt-kroot? c0) (rt-klist? c0) false)
+    (rt-seq-from c0 2 1)
+  (let [c0 (if (rt-lazy? c0) c0 (if (rt-kvec? c0) c0 (prog-h-jview c0)))]
   (if (rt-nil? c0)
     (rt-list0)
     (let [lz (rt-lazy? c0)
@@ -5065,9 +5107,16 @@
           (if (prog-h-lzchunked? c)
             (let [s (prog--seq c)] (if (rt-nil? s) (rt-list0) (prog--rest s)))
             (let [k (rt-seqkind c)]
-              (if (= k 0) (prog--rest (prog-h-lzitems c)) (rt-seq-from c k 1))))))))))
+              (if (= k 0) (prog--rest (prog-h-lzitems c)) (rt-seq-from c k 1)))))))))))
 (defn prog--next [c0]
-  (let [c0 (prog-h-jview c0)]
+  ;; the receiver's kind first (prog--first's note): a kernel LIST root answers its rest — nil when it has fewer
+  ;; than two items, the ladder's seqkind-2 arm below — and a delayed seq or a kernel VEC root skips the java.util /
+  ;; Seqable probe. MEASURED before (main 9f7d6d5672, native, prof_rows.clj list-next-only 3,589 ns):
+  ;; prog-h-lzchunked? 25.2 % (four `=` of the list's seqkind 2 against 1, 3, 4 and 5), prog-h-iface-method 9.1 %,
+  ;; `(= k 0)` 5.1 % of the row; the kernel's rest itself (rt-seq-from: a root allocated and sealed) is 27.3 % and stays
+  (if (if (rt-kroot? c0) (rt-klist? c0) false)
+    (if (< (rt-seqn c0 2) 2) (rt-nil) (rt-seq-from c0 2 1))
+  (let [c0 (if (rt-lazy? c0) c0 (if (rt-kvec? c0) c0 (prog-h-jview c0)))]
   (if (rt-nil? c0)
     (rt-nil)
     (let [lz (rt-lazy? c0)
@@ -5083,7 +5132,7 @@
               (if (num-equals (num-long k) 0)
                 (prog--next (prog-h-lzitems c))
                 (let [n (rt-seqn c k)]
-                  (if (num-lt (num-long n) 2) (rt-nil) (rt-seq-from c k 1))))))))))))
+                  (if (num-lt (num-long n) 2) (rt-nil) (rt-seq-from c k 1)))))))))))))
 (defn prog--nnext [x] (prog--next (prog--next x)))
 ;; out += c's items, in order (a builder; nil adds nothing)
 (defn prog-h-cat [out c]
@@ -5314,17 +5363,26 @@
 (defn prog--nth--1 [c] (throw (prog-h-throwable "clojure.lang.ArityException" "Wrong number of args (1) passed to: nth")))
 (declare prog-h-iterate-nth? prog-h-iterate-nth)
 (defn prog--nth--2 [c i]
-  ;; a kernel VEC at an INT32 index first: vector-nth2 checks the bounds itself (perf-1brc 2026-10-25: the index and
-  ;; string tests ahead of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold). T5 (1) (above -atom?): each door asks
-  ;; rt-int32? (a row answering a canonical boolean) BEFORE the type byte's bare `=` — the two tests are total and pure, so
-  ;; the order changes no answer, and an index that is no INT32 box (every index under 65,536) never enters values-equal
-  ;; (char-scan: 29.2 % in values-equal from here). This frame keeps its bare `<`, so a num-equals here would be a row
-  (if (if (rt-int32? i) (= (type-byte c) 18) false)
+  ;; THE RECEIVER'S KIND FIRST, at an INT32 index (wave 8 paths, nth-direct-leaf): each direct arm is decided by ONE
+  ;; boolean kernel row — a kernel VEC root (rt-kvec?), a text (rt-text?), a tuple (rt-tuple?: tag 26, CID 0 and the
+  ;; flags byte, the test prog-h-tuple? is) — and every other receiver or index takes the ladder below as it was.
+  ;; MEASURED before (main 9f7d6d5672, native, prof_rows.clj): `(= (type-byte c) 18)` and `(= (type-byte c) 26)` of a
+  ;; STRING are two generic `=` of small integers that differ — prog:values-equal 47.9 % of `.charAt` at index 0
+  ;; (772 ns), 29.2 % of char-scan — and the index's number / bigint / NaN / finite tests another 5 %.
+  ;; a kernel VEC first: vector-nth2 checks the bounds itself (perf-1brc 2026-10-25: the index and string tests ahead
+  ;; of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold)
+  (let [i32 (rt-int32? i)]
+  (if (if i32 (rt-kvec? c) false)
    (vector-nth2 c i)
-  ;; a tuple at an INT32 index next (C11: a small vector as one block, prog-h-tuple-lit<n>): its field, no walk down the
-  ;; text / view / lazy arms (MEASURED CP17 2026-11-23: 4 nth of a tuple 485-506 B and 17-32 us a row against a vector's
-  ;; 229 B and 11-13 us, specs/fold-fix/probes/c11/door2.vs)
-  (if (if (rt-int32? i) (if (= (type-byte c) 26) (prog-h-tuple? c) false) false)
+  ;; a text next: its char at that index, else String.charAt's StringIndexOutOfBoundsException (the text arm below,
+  ;; whose NaN / infinity test an INT32 index cannot meet)
+  (if (if i32 (rt-text? c) false)
+   (let [ch (rt-str-char-at c i (rt-nil))]
+     (if (rt-nil? ch) (prog-h-sioobe (rt-trunc i) (rt-text-count c)) ch))
+  ;; a tuple (C11: a small vector as one block, prog-h-tuple-lit<n>): its field, no walk down the text / view / lazy
+  ;; arms (MEASURED CP17 2026-11-23: 4 nth of a tuple 485-506 B and 17-32 us a row against a vector's 229 B and
+  ;; 11-13 us, specs/fold-fix/probes/c11/door2.vs)
+  (if (if i32 (rt-tuple? c) false)
    (tuple-nth c i)
   (if (if (rt-num? i) (rt-bigint? i) true)
     (coll-nth-index-error i)
@@ -5355,10 +5413,13 @@
           (if (prog-h-ea? c)
             (prog-h-ea-nth c i (rt-nil) false)   ;; an eventually-linear array (L09 C11)
             (let [f (prog-h-nth-method c)]
-              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i))))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
+              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i))))))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
 (defn prog--nth--3 [c i d]
-  (if (if (= (type-byte c) 18) (rt-int32? i) false)   ;; a kernel VEC at an INT32 index first (as prog--nth--2)
+  (let [i32 (rt-int32? i)]
+  (if (if i32 (rt-kvec? c) false)   ;; a kernel VEC at an INT32 index first, by its boolean row (as prog--nth--2)
    (if (if (< i 0) true (if (< i (rt-vcount c)) false true)) d (vector-nth2 c i))
+  (if (if i32 (rt-text? c) false)   ;; a text at an INT32 index next: the text arm below, its NaN / infinity test moot
+   (rt-str-char-at c i d)
   (if (rt-nil? c)
     d
     (if (if (rt-num? i) (rt-bigint? i) true)
@@ -5389,7 +5450,7 @@
                       (coll-nth-checked c i d))
                     (rt-call3 f c i d))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
               (let [n (rt-seqn c k)]
-                (if (if (< i 0) true (if (< i n) false true)) d (rt-seqat c k (rt-idx (rt-trunc i)))))))))))))))
+                (if (if (< i 0) true (if (< i n) false true)) d (rt-seqat c k (rt-idx (rt-trunc i)))))))))))))))))
 ;; nth / get of a STRING (UP1 A1): its char at that code-point index — nth past either end throws as the total
 ;; path does, get answers nil (or not-found); anything else is the members' (`-c2-nth2` / `-c2-get3`)
 ;; get at 0 / 1 arguments (D70): Clojure throws ArityException. No row served the counts, so a call fell
@@ -5408,20 +5469,32 @@
 ;; bench/perfc/runs-2026-11-30/p1-split-1.txt): (:b m) of a 3-key map 2,502 ns, (:a r) of a record 3,476 ns
 (defn prog-h-kw-door? [c k]
   (if (rt-kw? k) (if (rt-map? c) (< (rt-typed-kind c) 2) false) false))
+;; THE INTEGER DOOR (wave 8 paths, get-door): an INT32 key over a kernel hash map takes the same one probe. The door
+;; is the keyword door's map test (a plain map or a record; a deftype's map, kind 2, may answer through its own
+;; valAt) less the SETS: a set is read by the set arm (-c2-get3's type byte 238), a sorted set through its
+;; comparator there, so a set keeps the long path. For every map the door admits, the long path's own answer is this
+;; call — no ILookup method (prog-h-iface-method asks only a deftype's), no LineView, no tuple, type byte 237, and an
+;; INT32 is no identity key — so the answer is the same and four predicates are not run. MEASURED before (main
+;; 9f7d6d5672, native, prof_rows.clj map-get-int 2,971 ns): the four are 42.8 % of the row. The door's tests are
+;; written in the two bodies (no predicate of its own: a call is a scope)
 (defn prog--get--2 [c k]
   (if (prog-h-kw-door? c k)
+    (rt-hm-get3 c k (rt-nil))
+  (if (if (rt-int32? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
     (rt-hm-get3 c k (rt-nil))
   (if (rt-text? c)
     (rt-str-char-at c k (rt-nil))
     (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k))))))
+      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))))
 (defn prog--get--3 [c k d]
   (if (prog-h-kw-door? c k)
+    (rt-hm-get3 c k d)
+  (if (if (rt-int32? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
     (rt-hm-get3 c k d)
   (if (rt-text? c)
     (rt-str-char-at c k d)
     (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d))))))
+      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))))
 (defn prog--last--1 [c]
   (if (rt-nil? c)
     (rt-nil)
@@ -6391,11 +6464,14 @@
   (if (>= j n)
     (rt-nil)
     (let [e (if (< (+ j 32) n) (+ j 32) n)
-          t (lazy-seq-named (fn [] (prog-h-lzixc it e n cname)) cname)]
+          t (lazy-seq-named (fn [] (prog-h-lzixc it e n cname)) cname)
+          ;; the class decided ONCE a chunk, not once an element (wave 8 paths, seq-entry-kind-first (c)): a vector's
+          ;; cells compared the two class names as strings 32 times a chunk — MEASURED 4.9 % of vec-seq-walk
+          ss (= cname "clojure.lang.StringSeq")]
       (loop [q (- e 1) tail t]
         (if (< q j)
           tail
-          (recur (- q 1) (if (= cname "clojure.lang.StringSeq")
+          (recur (- q 1) (if ss
                             (prog-h-lzccs (rt-hof-at it (bit-shift-right q 12) (bit-and q 4095)) tail (- e q) (- n q) cname)
                             (prog-h-lzcc (rt-hof-at it (bit-shift-right q 12) (bit-and q 4095)) tail (- e q) (- n q)))))))))
 ;; a non-lazy seqable read in chunks: a vector or a builder (a list, a map, a set, a string are not). Its kind compares are
@@ -7307,8 +7383,14 @@
                     (prog-h-reduce-linechunk f init c seeded)   ;; a LINE CHUNK of a text (prog-h-line-chunk)
                     (prog-h-reduce-cycle f init c seeded)))))))))))
 (defn prog--reduce--3 [f init c]
-  (let [c (prog-h-jview c)]
-  (if (rt-lazy? c)
+  ;; A KERNEL VEC FIRST (wave 8 paths, vec-reduce-kernel (b)): a kernel VEC root is no java.util shim, no delayed seq,
+  ;; no FileRange / LineRange / flat map (structs), no text, no list and no map, so `kv` — its boolean row — sends it
+  ;; to the items loop at the end with none of those questions asked; each of them is a generic `=` of two small
+  ;; integers that differ (prog-h-struct?'s type-byte test, the seqkind test), about 1 us a reduce CALL together,
+  ;; whatever the vector's length. Every other source is asked exactly what it was
+  (let [kv (rt-kvec? c)
+        c (if kv c (prog-h-jview c))]
+  (if (if kv false (rt-lazy? c))
     (if (< 0 (prog-h-gen-kind c))
       (prog-h-reduce-gen f init c true)
       ;; a delayed seq is walked one element at a time: it may be unbounded and a reduced value ends the walk
@@ -7329,20 +7411,20 @@
                   (frame-slot-offset r 0)
                   (recur (if (< k 2) (prog--seq (rt-cell-rest s)) (rt-cell-rest s)) r))))))))
     ;; a LineRange (c-speed Unit 1): its lines in order, each made as it is reached (line-range-reduce)
-    (if (file-range? c)
+    (if (if kv false (file-range? c))
       (rt-call3 (rt-var-find " vs-file-range-reduce") f init c)
-      (if (line-range? c)
+      (if (if kv false (line-range? c))
         (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
         ;; TATWD U2 wave 2: a STRING by its characters and a kernel LIST by its nodes, each ONE native walk in the kernel
         ;; (program_runtime.vs rt_reduce_str / rt_reduce_list: no builder, no copy, the reducing fn the only call back,
         ;; a Reduced answered unwrapped) — before, pitems' $str_chars / $lix builder of every element
-        (if (rt-text? c)
+        (if (if kv false (rt-text? c))
           (rt-reduce-str f init c true)
-        (if (= (rt-seqkind c) 2)
+        (if (if kv false (if (rt-kroot? c) (rt-klist? c) false))   ;; a kernel LIST root (seqkind 2), by its boolean rows
           (rt-reduce-list f init c true)
-        (if (prog-h-kv-map? c)
+        (if (if kv false (prog-h-kv-map? c))
           (prog-h-reduce-map f c true init)
-        (if (flat-map? c)
+        (if (if kv false (flat-map? c))
           (flat-map-reduce f c true init)   ;; RACE-NK FLAT U1: a flat map's entries in its order
         (let [it (rt-lix (rt-items c))
               n (rt-hof-len it)]
@@ -7354,21 +7436,23 @@
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
               acc))))))))))))
 (defn prog--reduce--2 [f c]
-  (let [c (prog-h-jview c)]
-  (if (rt-lazy? c)
+  ;; a kernel VEC first (prog--reduce--3's note): `kv` sends it to the items loop with no other question asked
+  (let [kv (rt-kvec? c)
+        c (if kv c (prog-h-jview c))]
+  (if (if kv false (rt-lazy? c))
     (if (< 0 (prog-h-gen-kind c))
       (prog-h-reduce-gen f (rt-nil) c false)
       (let [s (prog--seq c)]
         (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s)))))
-    (if (rt-text? c)
+    (if (if kv false (rt-text? c))
       (rt-reduce-str f (rt-nil) c false)   ;; TATWD U2 wave 2: one native walk by characters (reduce/3's note)
-    (if (= (rt-seqkind c) 2)
+    (if (if kv false (if (rt-kroot? c) (rt-klist? c) false))   ;; a kernel LIST root (seqkind 2), by its boolean rows
       (rt-reduce-list f (rt-nil) c false)   ;; TATWD U2 wave 2: one native walk by nodes (reduce/3's note)
-    (if (prog-h-kv-map? c)
+    (if (if kv false (prog-h-kv-map? c))
       (prog-h-reduce-map f c false (rt-nil))
-      (if (flat-map? c)
+      (if (if kv false (flat-map? c))
         (flat-map-reduce f c false (rt-nil))   ;; RACE-NK FLAT U1: a flat map's entries in its order
-      (let [it (rt-lix (rt-items (if (line-range? c) (prog-h-struct-call " vs-line-range-lines" c) c)))   ;; a LineRange: its lines (c-speed Unit 1)
+      (let [it (rt-lix (rt-items (if (if kv false (line-range? c)) (prog-h-struct-call " vs-line-range-lines" c) c)))   ;; a LineRange: its lines (c-speed Unit 1)
             n (rt-hof-len it)]
         (if (< n 1)
           (rt-call0 f)
@@ -7411,7 +7495,16 @@
 ;; cannot recur: the test reads the typekey, never (get x :vs-type)). The compare is T5 (1)'s (above -atom?): lazy-tag
 ;; answers an integer always (0, or the block's i32 type key), and the 'RDCD' literal is an i32, so the rung's compare
 ;; takes it raw — the bare `=` boxed it (past 65,535) on every test (vec-reduce: 12.9 % in values-equal)
-(defn prog-h-reduced? [x] (if (num-equals (num-long (lazy-tag x)) 1145259090) true false))   ;; 'RDCD'
+;; THE KINDS THAT ARE NO REDUCED, FIRST (wave 8 paths, vec-reduce-kernel (b)): a number box, nil and a kernel
+;; collection root are none of them a 'RDCD' frame, and each is told by one boolean kernel row — so a reduce whose
+;; accumulator is a number, nil, a vector, a map, a set or a list asks one to three rows a step and never reaches the
+;; typekey compare. That compare is `=` of two boxed longs past 65,535 (the tag and the constant): each step allocated
+;; a box, ran generic equality's ladder and freed the box at the scope's close — MEASURED (main 82d7f54737, native,
+;; vec-reduce before the range kernel took it): prog-h-reduced? 37.1 % of prog--reduce--3. Any other accumulator (a
+;; keyword, a string, a record's struct, a fn) still takes the compare; the raw row that answers every kind is the
+;; kernel's (Stage B)
+(defn prog-h-reduced? [x]
+  (if (rt-num? x) false (if (rt-nil? x) false (if (rt-kroot? x) false (if (num-equals (num-long (lazy-tag x)) 1145259090) true false)))))   ;; 'RDCD'
 (defn prog--reduced--1 [x] (frame-set-slot-offset (frame-create 1145259090 1) 0 x))
 (defn prog--reduced?--1 [x] (prog-h-reduced? x))
 (defn prog--unreduced--1 [x] (if (prog-h-reduced? x) (frame-slot-offset x 0) x))
@@ -11490,10 +11583,30 @@
   (if (prog-h-state-known4? f y)
     (prog-h-state-commit-loop-w! a f x y 2 q0 q1 q2)
     (prog-h-state-swap-loop! a f x y 2 false)))
+;; THE DIRECT WRITE (wave 8 paths, reset-direct-write): an ATOM or VOLATILE block whose aux word is empty (rt-atom-meta
+;; nil: no meta atom yet, or one holding no map) has no validator and no watches, so prog-h-state-aset-body's write
+;; validates nothing and notifies nothing — and then nothing between the pin and its release can throw (the operand's
+;; cast is decided before the pin, by -atom-or-volatile?, katom_ref's accept set; rt-atom-peek, the kernel write, the
+;; retire and the mark raise nothing of an atom). The same rows in the same order — pin, peek, write, retire under the
+;; mark the write found, mark v, unpin, mark the atom's value now — run inline: no closure found by name
+;; (prog-h-state-aset-fn's rt-var-find, a by-string registry scan a call) and no guarded region (rt-try2). Every other
+;; operand — an atom with any aux map, a non-atom, nil — takes prog-h-state-aset as before. A validator or a watch
+;; another thread installs while the write is in flight is or is not applied to that one write, as on the general
+;; path, which reads the validator before it writes. MEASURED before (main 82d7f54737, native, the gates atom-reset /
+;; atom-reset-small): rt-var-find 11.8 % / 16.9 % of a reset!, the guarded region's own overhead 5.6 / 7.6 points
 (defn prog--reset!--2 [a v]
-  (let [r (prog-h-state-aset a v)]
-    (rt-atom-mark! a (js/kr.runtime_deref a))
-    r))
+  (if (if (-atom-or-volatile? a) (rt-nil? (rt-atom-meta a)) false)
+    (let [e (rt-epoch-pin)
+          old (rt-atom-peek a)]
+      (rt-atom-write! a v)
+      (rt-atom-retire! a old v)
+      (rt-atom-mark! a v)
+      (when (>= e 0) (rt-epoch-unpin e))
+      (rt-atom-mark! a (js/kr.runtime_deref a))
+      v)
+    (let [r (prog-h-state-aset a v)]
+      (rt-atom-mark! a (js/kr.runtime_deref a))
+      r)))
 ;; compare-and-set! (L07 C7) is ONE compare-and-swap against the version it compared (Clojure's Atom.compareAndSet:
 ;; validate(newv); state.compareAndSet(oldv, newv)): the compare is by value (`=`, as VSv1's _equals), the CAS is on the
 ;; identity of the version it read -- a validator that writes the atom during validation moves the version, the CAS

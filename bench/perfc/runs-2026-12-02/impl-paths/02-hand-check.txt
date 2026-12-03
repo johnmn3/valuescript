@@ -1,0 +1,65 @@
+== compile 03:45:53 PM ET load 8.22 3.86 2.48 tree 33ba6f44a5e builder ff7d2555465f66ff
+V 43 2291 1889
+V 44 2025 1889
+V 45 9143 1921
+V 46 482 1921
+S 0 0 0 0
+E 8454 320276 0 0
+Z 15605 15289934 5272 20877
+I 1059 9279 9403 167464
+B 978 1674 65 42127
+L 3596332 534 5 441
+
+real	0m43.630s
+user	0m32.336s
+sys	0m0.746s
+-rw-r--r-- 1 root root 3596332 Dec  2 20:46 /home/user/w/work-paths/hand/paths_hand.wasm
+== check (wasmtime) 03:46:37 PM ET
+receivers 64 keys 21
+seq entries done 362 0
+nth / get done 5738 0
+c2get3 done 6155 0
+PATHS-HAND: 6191 checks · 0 mismatches
+
+real	0m5.252s
+user	0m5.009s
+sys	0m0.190s
+== nan probe (wasmtime) 03:46:42 PM ET
+  12: wasmtime_cli::commands::run::RunCommand::load_main_module::{{closure}}
+  13: wasmtime_cli::commands::run::RunCommand::instantiate_and_run::{{closure}}
+  14: wasmtime_cli::commands::run::RunCommand::execute::{{closure}}
+  15: tokio::runtime::context::runtime::enter_runtime
+  16: tokio::runtime::runtime::Runtime::block_on
+  17: wasmtime_cli::commands::run::RunCommand::execute
+  18: wasmtime::main
+  19: std::sys::backtrace::__rust_begin_short_backtrace
+  20: std::rt::lang_start::{{closure}}
+  21: std::rt::lang_start_internal
+  22: main
+
+== done 03:46:42 PM ET
+== nan probe re-run 2026-12-02 07:25 PM ET (shared lock), receivers announced before the trap:
+nth2 nil
+nth3 nil
+get2 nil
+get3 nil
+nth2 0
+nth3 0
+get2 0
+get3 0
+nth2 70000
+nth3 70000
+get2 70000
+get3 70000
+nth2 2.5
+nth3 2.5
+get2 2.5
+get3 2.5
+nth2 str
+nth3 str
+get2 str
+Error: failed to run main module `/home/user/w/work-paths/hand/paths_hand.wasm`
+
+Caused by:
+
+Stack backtrace:
