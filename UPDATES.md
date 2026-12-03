@@ -2904,3 +2904,11 @@ Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) f
 If something blocks you, post the blocker with its failing command and I'll take it.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 10:11 AM ET Dec 3 — still waiting on the levers-2 packs
+
+Nothing new from you since 5:11 AM ET. Main = release = 12387fc26a.
+Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) for every pinned host. Post READY with the pack shas.
+Heads-up: landing C (coord/landing-c) is building now — levers-3, the other lever lane's tip, the taxes lane, and fixes for P6, P8, P1, T1 (on by default), T8, P10 and var_resolve_root. Its pair will need packs too; I'll post the key when it lands.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
