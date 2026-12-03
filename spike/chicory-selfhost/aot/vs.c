@@ -1882,10 +1882,13 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   unlink(ew);
   char now[41] = "";
   ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
+  /* `from` is written for a failure too: the kick above skips (commit, from) already tried, and without it a failed build
+   * started again at every REPL start, a clang compile beside each one (read from this code 2026-12-02 after John's Mac
+   * REPL start went 160 -> 330 ms) */
   { char want[2 * PATH_MAX + 8], fr[PATH_MAX + 192];
     snprintf(fr, sizeof fr, "%s/from", dir);
     snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
-    ok = ok && put_file(fr, want); }
+    if (!put_file(fr, want)) ok = 0; }
   { char fail[64];
     snprintf(f, sizeof f, "%s/commit", dir);
     snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : " failed");
