@@ -1,5 +1,13 @@
 ;; vs-test-timeout: 900
+;; vs-test-tier: native
 ;; gap_coll_c4_sorted_enumeration_test.vs — L08 C4 (GAP-COLL-2).
+;;
+;; The tier: the wall-time ratio below times two walks one after the other, and on the interpreter tier promotion's
+;; background native build can swap the hot functions in between them, so the ratio times the swap, not the walks.
+;; MEASURED 2026-12-03 4:20–4:40 PM ET (pair 24313a5fbd12518f; cold copies of this file run by vs test --jobs 4 beside
+;; the landing's other eight named tests, output kept by a VS_INTERP wrapper): interpreter tier, sorted/hash 322/167 ms
+;; and 392/22 ms (FAIL, 22 ms is the native walk), 314/307 ms (pass); promotion out of reach (VS_PROMOTE=1e9) 256/211,
+;; 230/211 (pass); this marker, 3 of 3 pass. Alone on the interpreter tier 287/261 (pass).
 ;;
 ;; A full enumeration of a sorted collection (seq, keys, vals, rseq) makes 0 comparator calls and walks in O(n);
 ;; subseq / rsubseq reach their first item in O(log n) comparator calls; the walk's wall time tracks the hash-map
