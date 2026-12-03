@@ -140,8 +140,12 @@ install_obj() { # install_obj <wasm> <label>
   keydir=$(dirname "$hostdir")
   key=$(basename "$keydir")
   mkdir -p "$aot/prebuilt/$key/$host"
-  # vs-aot answers with the prebuilt itself once it is installed (the object in place); nothing to copy then
-  [ "$so" -ef "$aot/prebuilt/$key/$host/module.so" ] || cp -a "$so" "$aot/prebuilt/$key/$host/module.so"
+  # vs-aot answers with the prebuilt itself once it is installed (the object in place); nothing to copy then. A link,
+  # not a copy, where the filesystem allows one: vs-aot publishes a module.so by rename and never writes it again, and
+  # a copy of every module the cache already holds (~650 MB on linux-x86_64) cost the pack that much disk and time.
+  [ "$so" -ef "$aot/prebuilt/$key/$host/module.so" ] \
+    || ln -f "$so" "$aot/prebuilt/$key/$host/module.so" 2>/dev/null \
+    || cp -a "$so" "$aot/prebuilt/$key/$host/module.so"
   echo "  $label key $key -> prebuilt/$key/$host/module.so ($(wc -c < "$so" | tr -d ' ') B)"
 }
 
@@ -571,4 +575,4 @@ bash "$tree/toolchain/engine-prebuilt/pack.sh" "$host" "$aot" "$dest"
 # the run's scratch (~2 GB on linux-x86_64, MEASURED 2026-12-02: 1.9 GB at ee70017e020's gate) goes with a pack that
 # finished; a run that stopped keeps it, for its logs
 rm -rf "$packc"
-echo "build-and-pack: done $host -> $dest"
+echo "build-and-pack: done $host -> $dest in $SECONDS s"

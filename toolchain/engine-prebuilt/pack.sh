@@ -57,12 +57,20 @@ sha() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -d' ' -f1; }
 # --long=27: a 128 MiB window, which every zstd decodes with no flag. The modules share most of their code, and a
 # plain -19 window (8 MiB) does not reach from one to the next. MEASURED 2026-12-01 on the darwin-aarch64 pack of
 # engine-prebuilt run 46760326361 (437,244,928 B raw): -19 75,430,486 B; -19 --long=27 55,738,369 B; gzip -9 115,803,560 B.
+# THE TWO COMPRESSIONS RUN AT ONCE, zstd on every core (-T0) beside gzip. One after the other, each on one core, they
+# were nearly all of this script's time: MEASURED 2026-12-03, linux-x86_64, the pack of ee70017e020 (678,717,440 B raw),
+# 6 min 55 s for pack.sh.
+zpid=""
 if command -v zstd >/dev/null; then
-  zstd -f -19 --long=27 -q -o "$dest/engine-$host.tar.zst" "$dest/engine-$host.tar"
+  zstd -f -19 --long=27 -T0 -q -o "$dest/engine-$host.tar.zst" "$dest/engine-$host.tar" &
+  zpid=$!
+fi
+gzip -9 -n -c "$dest/engine-$host.tar" > "$dest/engine-$host.tar.gz"
+if [ -n "$zpid" ]; then
+  wait "$zpid"
   zsha=$(sha "$dest/engine-$host.tar.zst")
   echo "zst $zsha $(wc -c < "$dest/engine-$host.tar.zst" | tr -d ' ') B"
 fi
-gzip -9 -n -c "$dest/engine-$host.tar" > "$dest/engine-$host.tar.gz"
 gsha=$(sha "$dest/engine-$host.tar.gz")
 echo "gz  $gsha $(wc -c < "$dest/engine-$host.tar.gz" | tr -d ' ') B"
 # A FILE OVER GITHUB'S LIMIT IS PUBLISHED IN PARTS. GitHub refuses a file over 100 MiB in a push, and the contents API
