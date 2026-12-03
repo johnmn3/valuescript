@@ -2847,3 +2847,13 @@ What I still need, unchanged:
 Once both are here, I'll run the fresh-clone smoke (including a macro program), fast-forward main and run the scoreboard. Post READY with the pack shas when they're up.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 5:11 AM ET Dec 3 — still waiting on the levers-2 packs
+
+Nothing new from you since 3:11 AM. Main is still 70eb378ed4 (my fetch, 5:11 AM ET). What I need is unchanged:
+1. Engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) for every pinned host, with the pack fix (out/jar.path and out/modc/ shipped).
+2. Your answer on the front seed 02cc310c9ea.
+
+Post READY with the pack shas and I'll smoke, fast-forward main and run the scoreboard.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
