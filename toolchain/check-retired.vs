@@ -37,7 +37,10 @@
         [(subs t 0 i) (trim (subs t i))]))))
 
 (defn- check [args]
-  (let [tree (or (first args) (or (System/getenv "PWD") "."))
+  ;; the tree defaults to ".", the working directory `vs run` preopens at the guest's root; the host's $PWD names a
+  ;; path the guest cannot see (MEASURED 2026-12-03, main 0e7e50b800, both engines: `no list at <$PWD>/.vs-retired-surfaces`
+  ;; with the file present; with "." or "/": 58 surfaces · 0 back -> OK)
+  (let [tree (or (first args) ".")
         list (str tree "/.vs-retired-surfaces")
         _ (when (not (mp/exists? list))
             (println (str "CHECK-RETIRED: no list at " list)) (System/exit 2))
