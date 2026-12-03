@@ -3,6 +3,11 @@
 # Usage: build-and-pack.sh <host> <tree-root> <dest-dir>
 # Env: CROSS=1 with host darwin-x86_64 on an arm64 Mac (clang -target), else host must match uname.
 set -euo pipefail
+# A pack reads no input. run_to starts each warm-up in a process group of its own, and a background group that reads a
+# terminal is stopped (SIGTTIN) until run_to's bound: `vs edit --no-open` sat its full 600 s on John's Mac (2026-12-03,
+# release 3d5610df643, the pack started from a terminal), where the lane box's run, stdin /dev/null, ended it at once
+# ("hello.vs: 176 bytes, 0 saves"). The REPL warm-ups pipe their own ':quit' into run_to and are unaffected.
+exec < /dev/null
 host=${1:?}; tree=${2:?}; dest=${3:?}
 tree=$(cd "$tree" && pwd)
 # Windows (Git Bash / MSYS2): the workflow's destination is D:\a\_temp/engine-prebuilt, and GNU tar reads an archive
@@ -84,6 +89,40 @@ VS_AOT="$out/vs-aot"
 [ -x "$VS_AOT" ] || VS_AOT="$out/vs-aot.exe"
 [ -x "$VS_AOT" ] || { echo "no vs-aot" >&2; exit 1; }
 
+# THE PACK REBUILDS ONLY WHAT CHANGED (John 2026-12-02: "Why are we recompiling the whole world every time? ... Are we
+# choosing to recompile things incrementally?"). Every product here is keyed by its inputs and none by the engine's C:
+# vs-aot's modules and objects by the module's bytes, its names and the compiler (vs-aot.c, the cache law); the front's
+# programs by their sources, their library chain, the builder and the core (build.vs vs-tool-src, run.vs src-program
+# and edit-compile). The pack kept everything after the front, the kernel and the core in a cache made new each run, so
+# it rebuilt all of it every time. MEASURED 2026-12-02, linux-x86_64, the pack of ee70017e020, whose tree differs from
+# the last pack's (1fba71fdf8c) in vs.c and two pack scripts only: the front, the kernel and the core came from the
+# persistent cache whole (no C file compiled), and everything after them was built again from its .vs sources. Three
+# stores now outlive the pack:
+#   - vs-aot's cache, for every module the pack builds, the one bin/vs uses (VS_AOT_CACHE; before, only the front, the
+#     kernel and the core used it);
+#   - the front's program caches (vs-edit, vs-tools, vs-src), carried in from the last pack and back out after the
+#     harvest: a hit is the front's own key lookup, and a program rebuilt under a new key drops its old key before the
+#     harvest, so the pack carries no stale program (pstore below, VS_PACK_CACHE moves it);
+#   - the tool compiles (compile_tool), under a key of the tree's tracked sources outside the engine, the docs, the
+#     benches, the specs and these scripts (pack_src_key); a tree with changes or untracked files gets no key.
+export VS_AOT_CACHE="${VS_AOT_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/aot}"
+pstore="${VS_PACK_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/pack-cache}/$host"
+mkdir -p "$VS_AOT_CACHE" "$pstore"
+sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
+pack_src_key() {
+  [ -z "$(git -C "$tree" status --porcelain 2>/dev/null)" ] && git -C "$tree" rev-parse -q --verify HEAD >/dev/null 2>&1 || return 0
+  git -C "$tree" ls-tree -r HEAD \
+    | grep -Ev $'\t(docs|bench|specs|spike|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' \
+    | sha16
+}
+srckey=$(pack_src_key)
+echo "build-and-pack: stores $VS_AOT_CACHE ($(find "$VS_AOT_CACHE/.objects" -name '*.o' 2>/dev/null | wc -l | tr -d ' ') objects), $pstore; source key ${srckey:-none (the tree has changes)}"
+# prebuilt/ holds this run's harvest and nothing else: pack.sh tars all of it. Left in place it carried whatever earlier
+# runs had put there: John's Mac, the pack of 3d5610df643 (2026-12-03), 2,084,377,600 B raw, against 690,319,360 B for
+# the lane box's pack of the same sources, whose prebuilt/ had been emptied by hand before the run. The stores above
+# (the object cache and the program memos) are what make a run incremental; prebuilt/ is only their copy for the tar.
+rm -rf "$aot/prebuilt"
+
 install_obj() { # install_obj <wasm> <label>
   # return 1 on AOT failure (do not exit): harvest of path-keyed vs/ cache can hit
   # non-modules (MEASURED, darwin-aarch64 run 46754052004: install_obj exit 1 on
@@ -111,8 +150,12 @@ install_obj() { # install_obj <wasm> <label>
   keydir=$(dirname "$hostdir")
   key=$(basename "$keydir")
   mkdir -p "$aot/prebuilt/$key/$host"
-  # vs-aot answers with the prebuilt itself once it is installed (the object in place); nothing to copy then
-  [ "$so" -ef "$aot/prebuilt/$key/$host/module.so" ] || cp -a "$so" "$aot/prebuilt/$key/$host/module.so"
+  # vs-aot answers with the prebuilt itself once it is installed (the object in place); nothing to copy then. A link,
+  # not a copy, where the filesystem allows one: vs-aot publishes a module.so by rename and never writes it again, and
+  # a copy of every module the cache already holds (~650 MB on linux-x86_64) cost the pack that much disk and time.
+  [ "$so" -ef "$aot/prebuilt/$key/$host/module.so" ] \
+    || ln -f "$so" "$aot/prebuilt/$key/$host/module.so" 2>/dev/null \
+    || cp -a "$so" "$aot/prebuilt/$key/$host/module.so"
   echo "  $label key $key -> prebuilt/$key/$host/module.so ($(wc -c < "$so" | tr -d ' ') B)"
 }
 
@@ -224,11 +267,31 @@ derive_core_variant rx+lib rx lib
 # (every front compile). Compiled once here and packed with their AOT objects so a fresh clone's first -e
 # never invokes clang.wasm.
 compile_tool() { # compile_tool <src.vs> <out.wasm> <label>
-  local src=$1 outw=$2 label=$3
+  local src=$1 outw=$2 label=$3 key="" kept x
+  mkdir -p "$(dirname "$outw")" "$packc/pack-tools"
+  # the tool as the last pack of these sources compiled it: <pstore>/pack-tools/<label>-<key>.{wasm,names,threads.wasm};
+  # this run's go to $packc/pack-tools, the next pack's store once this one is through (the end of this script)
+  if [ -n "$srckey" ]; then
+    key="$label-$(printf 'pack-tool-v1\n%s\n%s\n%s\n' "$label" "${src#"$tree"/}" "$srckey" | sha16)"
+    kept="$pstore/pack-tools/$key"
+    if [ -s "$kept.wasm" ]; then
+      echo "build-and-pack: $label from the last pack of these sources ($kept.wasm)"
+      for x in wasm names threads.wasm; do
+        if [ -f "$kept.$x" ]; then cp -a "$kept.$x" "${outw%.wasm}.$x"; cp -a "$kept.$x" "$packc/pack-tools/$key.$x"; fi
+      done
+      install_obj "$outw" "$label"
+      if [ -f "${outw%.wasm}.threads.wasm" ]; then install_obj "${outw%.wasm}.threads.wasm" "$label.threads"; fi
+      return 0
+    fi
+  fi
   echo "build-and-pack: vs compile $label ($src)"
-  mkdir -p "$(dirname "$outw")"
   if VS_E_SNAP=0 "$tree/bin/vs" compile "$src" -o "$outw"; then
     [ -f "$outw" ] || { echo "build-and-pack: $label compile produced no wasm" >&2; return 1; }
+    if [ -n "$key" ]; then
+      for x in wasm names threads.wasm; do
+        if [ -f "${outw%.wasm}.$x" ]; then cp -a "${outw%.wasm}.$x" "$packc/pack-tools/$key.$x"; fi
+      done
+    fi
     install_obj "$outw" "$label"
     if [ -f "${outw%.wasm}.threads.wasm" ]; then
       install_obj "${outw%.wasm}.threads.wasm" "$label.threads"
@@ -243,19 +306,17 @@ compile_tool() { # compile_tool <src.vs> <out.wasm> <label>
 packc="${TMPDIR:-/tmp}/engine-prebuilt-compile-$$"
 mkdir -p "$packc" "$aot/prebuilt/eval-any" "$aot/prebuilt/tools"
 export XDG_CACHE_HOME="$packc"
-# THE OBJECT CACHE OUTLIVES THE PACK (John 2026-12-02: "Why are we recompiling the whole world every time?"). vs-aot
-# keeps each C file's object under its text's hash (vs-aot.c header: <cache>/.objects/<host>.<recipe8>/<sha256>.o), so
-# that store is content-addressed and safe to share between packs and with bin/vs. Kept in the per-run cache above, it
-# started empty every run and every pack compiled every file: MEASURED 2026-12-02, the linux pack of 1fba71fdf8c, 10
-# lines from 2de18ee7c99's (repl/host.vs, vs.c): front.wasm 1336 of 1336 files compiled, valuescript.wasm 1009 of 1011,
-# 3244 in all, 4650 s. Now the store is the one bin/vs fills (VS_PACK_OBJECTS moves it); only changed files compile.
-# Windows (MSYS: ln copies instead of linking) keeps the per-run store.
-if ! command -v cygpath >/dev/null 2>&1; then
-  objstore="${VS_PACK_OBJECTS:-$HOME/.cache/vs/aot/.objects}"
-  mkdir -p "$objstore" "$packc/vs/aot"
-  ln -s "$objstore" "$packc/vs/aot/.objects"
-  echo "build-and-pack: object cache $objstore ($(find "$objstore" -name '*.o' 2>/dev/null | wc -l | tr -d ' ') objects)"
-fi
+# the front's program caches as the last pack left them (see the header of the stores, after the engine's build).
+# runmark: what the harvest finds newer than it was built by this run; anything older came from the store.
+progdirs="vs-edit vs-tools vs-src"
+runmark="$packc/.run-start"
+: > "$runmark"
+for d in $progdirs; do
+  [ -d "$pstore/$d" ] || continue
+  mkdir -p "$packc/$d"
+  find "$pstore/$d" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' \) ! -name '*.building.wasm' -exec cp -a {} "$packc/$d/" \;
+  echo "build-and-pack: $d carried in from the last pack: $(find "$packc/$d" -maxdepth 1 -name '*.wasm' | wc -l | tr -d ' ') programs"
+done
 export VS_E_SNAP=0
 # attach-sourcemap first (vs-tool compiles it during this compile, keyed into vs-tools/)
 if compile_tool "$tree/toolchain/attach-sourcemap.vs" "$aot/prebuilt/tools/attach-sourcemap.wasm" attach-sourcemap; then
@@ -279,7 +340,25 @@ snap_objects() {
   if [ ! -f "$ea" ] || [ ! -f "${ea%.wasm}.names" ] || [ ! -f "$es" ]; then
     echo "GAP: -e snapshot objects: eval-any or eval-snap was not compiled" | tee -a "$dest/GAPS-$host.txt"; return 0
   fi
-  mkdir -p "$d"
+  mkdir -p "$d" "$packc/pack-tools"
+  # the two modules as the last pack of this eval-any and eval-snap built them (they are functions of those alone, the
+  # comment above): no instrument, no run to the snap point, no bake — 36 s of the 76bf9f9ebb5 pack (MEASURED 2026-12-03)
+  local skey kept
+  skey="snap-$(cat "$ea" "${ea%.wasm}.names" "$es" | sha16)"
+  kept="$pstore/pack-tools/$skey"
+  if [ -s "$kept.instr.wasm" ] && [ -s "$kept.snap.wasm" ] && [ -s "$kept.dumplen" ]; then
+    echo "build-and-pack: the -e snapshot's modules from the last pack of this eval-any and eval-snap ($kept.*)"
+    cp "$kept.instr.wasm" "$d/instr.wasm"
+    cp "$kept.snap.wasm" "$d/snap.wasm"
+    if install_obj "$d/instr.wasm" snap-instr && install_obj "$d/snap.wasm" snap-baked; then
+      cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
+      cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
+      cp "$kept.dumplen" "$aot/prebuilt/eval-any/snap.dumplen"
+      for x in instr.wasm snap.wasm dumplen; do cp -a "$kept.$x" "$packc/pack-tools/$skey.$x"; done
+      echo "build-and-pack: packed instr.wasm, snap.wasm and snap.dumplen ($(cat "$aot/prebuilt/eval-any/snap.dumplen") B)"
+      return 0
+    fi
+  fi
   cp "$ea" "$d/eval-any.wasm"
   cp "${ea%.wasm}.names" "$d/eval-any.names"
   echo "build-and-pack: the -e snapshot's instrumented module"
@@ -299,6 +378,9 @@ snap_objects() {
   cp "$d/instr.wasm" "$aot/prebuilt/eval-any/instr.wasm"
   cp "$d/snap.wasm" "$aot/prebuilt/eval-any/snap.wasm"
   wc -c < "$d/dump.bin" | tr -d ' ' > "$aot/prebuilt/eval-any/snap.dumplen"
+  cp "$d/instr.wasm" "$packc/pack-tools/$skey.instr.wasm"
+  cp "$d/snap.wasm" "$packc/pack-tools/$skey.snap.wasm"
+  cp "$aot/prebuilt/eval-any/snap.dumplen" "$packc/pack-tools/$skey.dumplen"
   echo "build-and-pack: packed instr.wasm, snap.wasm and snap.dumplen ($(cat "$aot/prebuilt/eval-any/snap.dumplen") B)"
   rm -f "$d/dump.bin"
 }
@@ -314,25 +396,45 @@ fi
 # edit, serve, veil-page, inspect, build, nREPL engine) under $XDG_CACHE_HOME, then harvest the cache into
 # prebuilt/ and install each wasm's AOT object. The release gate (gate.sh) then
 # runs those paths with VS_AOT_NO_COMPILE=1.
+# run_to <sec> [--ready <regex>] -- <cmd…>: <cmd> on this script's stdin, in a process group of its own, its output
+# into the pack's log when it ends. At <sec> seconds the GROUP ends — <cmd> and every process it started — exit 124;
+# with --ready, as soon as a line of its output matches <regex> (exit 0: the program is up, all a warm-up needs).
+# THE WARM-UPS OF THE TWO SERVERS NEVER ENDED ON THEIR OWN. `vs edit --browser` and `vs edit --dom` start the browser
+# host, which serves until it is stopped, and the old run_to (python) stopped bin/vs alone: MEASURED 2026-12-03,
+# linux-x86_64, release 76bf9f9ebb5 — serve.vs compiled and its host up in 6 s, then 594 s waiting for the bound;
+# veil-page up in 11 s, then the rest of its 900 s; and both hosts still running after the pack, orphans holding the
+# pack's stdout. A pack piped into tee therefore never ended after "done" (John's Mac, the pack of ee70017e020).
 run_to() {
-  local sec=$1; shift
+  local sec=$1 ready="" pid rc=0 n=0 limit log
+  shift
+  if [ "${1:-}" = "--ready" ]; then ready=$2; shift 2; fi
   [ "${1:-}" = "--" ] && shift
-  python3 -c '
-import os, subprocess, sys
-sec = int(sys.argv[1]); cmd = sys.argv[2:]
-# Windows: a native python cannot start a shell script (bin/vs) — "OSError: [WinError 193] %1 is not a valid Win32
-# application" at every warm-up (Actions run 46807758993) — so the command goes through bash there
-if os.name == "nt": cmd = ["bash", "-c", "exec \"$@\"", "bash"] + cmd
-p = subprocess.Popen(cmd)
-try:
-    sys.exit(p.wait(timeout=sec))
-except subprocess.TimeoutExpired:
-    p.terminate()
-    try: p.wait(timeout=15)
-    except subprocess.TimeoutExpired:
-        p.kill(); p.wait()
-    sys.exit(124)
-' "$sec" "$@"
+  limit=$((sec * 4))
+  log="$packc/run_to.$$.$n.$RANDOM.log"
+  : > "$log"
+  set -m
+  "$@" <&0 > "$log" 2>&1 &
+  pid=$!
+  set +m
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ -n "$ready" ] && grep -E -q -- "$ready" "$log"; then rc=up; break; fi
+    if [ "$n" -ge "$limit" ]; then rc=124; break; fi
+    sleep 0.25
+    n=$((n + 1))
+  done
+  if [ "$rc" = 0 ]; then
+    wait "$pid" && rc=0 || rc=$?
+  else
+    kill -TERM -- "-$pid" 2>/dev/null || true
+    n=0
+    while kill -0 -- "-$pid" 2>/dev/null && [ "$n" -lt 40 ]; do sleep 0.25; n=$((n + 1)); done
+    kill -KILL -- "-$pid" 2>/dev/null || true
+    wait "$pid" 2>/dev/null || true
+    if [ "$rc" = up ]; then rc=0; fi
+  fi
+  cat "$log"
+  rm -f "$log"
+  return "$rc"
 }
 gap() { echo "GAP: $*" | tee -a "$dest/GAPS-$host.txt"; }
 # count_files <dir> <name pattern>: how many files match (0 for no directory). Counted with wc, never `find | grep -q`:
@@ -367,15 +469,44 @@ fi
 # the engine's images in the foreground (VS_REPL_SNAP_SYNC=1, vs.c repl_snap_kick) and keeps the four intermediate
 # modules (host/engine .instr.wasm, .bak.wasm) in vs/repl-snap/, where the harvest below compiles and packs them: a
 # user's first REPL start then builds its images with no compile (before: clang.wasm, in the background, for minutes).
-echo "build-and-pack: the REPL snapshot's modules (instrument, run to the point, bake) for the harvest"
-set +e
-printf ':quit\n' | run_to 1800 -- env VS_REPL_SNAP_SYNC=1 "$tree/bin/vs"
-ec=$?
-set -e
-if ls "$packc"/vs/repl-snap/*/engine.bak.wasm >/dev/null 2>&1; then
-  ls -l "$packc"/vs/repl-snap/*/*.wasm
+# The four are the same bytes from pack to pack while their inputs are: MEASURED 2026-12-03, linux-x86_64, the packs of
+# ee70017e020 and 76bf9f9ebb5 (other trees, other working directories, other pids) — host.bak ec32e0f6…, engine.instr
+# 67b37820…, host.instr 333e089f…, engine.bak 12795811… in both. So they are kept with the tools, under a key of what
+# they are made from — the REPL's two programs, eval-snap, the kernel, the cores and the engine's sources — and a pack
+# of the same inputs harvests them with no instrument, no run and no bake (51 s of the 76bf9f9ebb5 pack). A key that
+# takes in a program a new tree left behind only misses, once: the harvest then drops the old program.
+rkey="replsnap-$( { for f in $(ls "$packc/vs-edit"/repl-host-*.wasm "$packc/vs-edit"/repl-[0-9a-f]*.wasm 2>/dev/null | sort) \
+                         "$aot/prebuilt/eval-any/eval-snap.wasm" "$aot/prebuilt/eval-any/eval-snap.names" "$kernel" "$core" \
+                         $(ls "$aot/prebuilt/eval-any"/valuescript-core+*.wasm 2>/dev/null | sort) "$out/engine.sources"; do
+                    if [ -f "$f" ]; then printf '%s\n' "${f##*/}"; cat "$f"; fi
+                  done; } | sha16)"
+rkept="$pstore/pack-tools/$rkey"
+mkdir -p "$packc/pack-tools"
+replsnap_mods="host.instr host.bak engine.instr engine.bak"
+rhit=1
+for m in $replsnap_mods; do [ -s "$rkept.$m.wasm" ] || rhit=0; done
+if [ "$rhit" = 1 ]; then
+  echo "build-and-pack: the REPL snapshot's modules from the last pack of these inputs ($rkept.*)"
+  mkdir -p "$packc/vs/repl-snap/pack-kept"
+  for m in $replsnap_mods; do
+    cp "$rkept.$m.wasm" "$packc/vs/repl-snap/pack-kept/$m.wasm"
+    cp -a "$rkept.$m.wasm" "$packc/pack-tools/$rkey.$m.wasm"
+  done
 else
-  gap "REPL snapshot modules not built (exit $ec); log: $(ls -d "$packc"/vs/repl-snap/*/ 2>/dev/null | head -1)log"
+  echo "build-and-pack: the REPL snapshot's modules (instrument, run to the point, bake) for the harvest"
+  set +e
+  printf ':quit\n' | run_to 1800 -- env VS_REPL_SNAP_SYNC=1 "$tree/bin/vs"
+  ec=$?
+  set -e
+  if ls "$packc"/vs/repl-snap/*/engine.bak.wasm >/dev/null 2>&1; then
+    ls -l "$packc"/vs/repl-snap/*/*.wasm
+    rdir=$(dirname "$(ls "$packc"/vs/repl-snap/*/engine.bak.wasm | head -1)")
+    for m in $replsnap_mods; do
+      if [ -f "$rdir/$m.wasm" ]; then cp "$rdir/$m.wasm" "$packc/pack-tools/$rkey.$m.wasm"; fi
+    done
+  else
+    gap "REPL snapshot modules not built (exit $ec); log: $(ls -d "$packc"/vs/repl-snap/*/ 2>/dev/null | head -1)log"
+  fi
 fi
 
 # File-run fixture: compile + run so AOT objects and the compile cache exist.
@@ -383,7 +514,12 @@ if [ -f "$hello" ]; then
   echo "build-and-pack: compile + run gate fixture $hello"
   mkdir -p "$packc/gate-out"
   set +e
-  "$tree/bin/vs" compile "$hello" -o "$packc/gate-out/hello.wasm"
+  # Named by its tree path, as gate.sh's compile names it: a compile's source map otherwise names the program relative
+  # to the output's folder, and the gate compiles into another folder of another checkout — other bytes, so this
+  # object missed and the gate's no-compile compile was refused. MEASURED: the pack of 02cc310c9ea (this box,
+  # 2026-12-03) mapped "../../../home/user/wt-f28/toolchain/engine-prebuilt/gate/hello.vs"; the darwin-aarch64 gate of
+  # run 46815645812 (bec3ed349a3) failed compile and compile-aot on "the native engine's build exited 69".
+  VS_SOURCEMAP_SOURCE=toolchain/engine-prebuilt/gate/hello.vs "$tree/bin/vs" compile "$hello" -o "$packc/gate-out/hello.wasm"
   cec=$?
   "$tree/bin/vs" "$hello"
   rec=$?
@@ -413,20 +549,25 @@ set +e
 "$tree/bin/vs" compile "$hello" --debug -o "$packc/gate-out/hello-debug.wasm" >/dev/null
 # test --list should not need a heavy runner but warms whatever it touches
 VS_TEST_DIR="$tree/toolchain/engine-prebuilt/gate" "$tree/bin/vs" test --list >/dev/null
-# vs-build (edit-compile of toolchain/vs-build.vs); --plan is enough
-run_to 600 -- "$tree/bin/vs" build --plan
+# vs-build (edit-compile of toolchain/vs-build.vs). `vs build usage` compiles it and runs it to its usage line (exit 2);
+# `--plan`, the warm-up before, then computed the records' stale set: 74 s of the 76bf9f9ebb5 pack (MEASURED 2026-12-03)
+run_to 600 -- "$tree/bin/vs" build usage
 # editor (veil/edit.vs); kill once compile finishes / vs-term starts
 if [ -x "$out/vs-term" ] || [ -x "$out/vs-term.exe" ]; then
   run_to 600 -- "$tree/bin/vs" edit --no-open "$hello"
   # serve.vs (edit-compile stem "serve")
   if [ -f "$tree/term/hosts/browser/serve.vs" ]; then
     echo "build-and-pack: compiling serve.vs via vs edit --browser --no-open"
-    run_to 600 -- "$tree/bin/vs" edit --browser --no-open "$hello"
+    run_to 600 --ready 'browser host: http' -- "$tree/bin/vs" edit --browser --no-open "$hello" ||
+      gap "serve.vs: vs edit --browser did not reach its host (exit $?)"
   fi
-  # veil-page (edit-compile stem "veil-page")
+  # veil-page (edit-compile stem "veil-page"). Its failure is a GAP: no darwin pack carried the page (88e851f011c,
+  # f540ea6c196, 0e3b7c316db) and no pack log said so — the page did not compile on macOS (TMPDIR's trailing slash,
+  # vs.main.build/tmpdir), and run_to's exit went unread.
   if [ -f "$tree/veil/src/veil/app/page.vs" ]; then
     echo "build-and-pack: compiling veil-page via vs edit --dom --no-open"
-    run_to 900 -- "$tree/bin/vs" edit --dom --no-open "$hello"
+    run_to 900 --ready 'browser host: http' -- "$tree/bin/vs" edit --dom --no-open "$hello" ||
+      gap "veil-page: vs edit --dom did not reach its host (exit $?)"
   fi
 fi
 # inspect in-tree modules (stems inspect, inspect-host, inspect-cf_sim, inspect-blob_broker,
@@ -458,6 +599,16 @@ if [ -f "$tree/repl/nrepl.vs" ]; then
 fi
 set -e
 fi
+
+# A program the run rebuilt under a new key drops the keys the store carried in for it (<stem>-<16 hex>.*), so the
+# harvest packs only what this tree's programs are; a program the run found in the store is untouched.
+hex16='[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
+for d in $progdirs; do
+  [ -d "$packc/$d" ] || continue
+  for s in $(find "$packc/$d" -maxdepth 1 -type f -newer "$runmark" -name "*-$hex16.*" | sed 's#.*/##; s/-[0-9a-f]\{16\}\..*$//' | sort -u); do
+    find "$packc/$d" -maxdepth 1 -type f ! -newer "$runmark" -name "$s-$hex16.*" -print -exec rm -f {} \; | sed 's#^#build-and-pack: stale #'
+  done
+done
 
 # Harvest client caches into the tarball and install AOT objects for every wasm.
 harvest_dir() { # harvest_dir <cache-subdir> <prebuilt-subdir>
@@ -500,5 +651,37 @@ fi
 
 unset XDG_CACHE_HOME
 
+# the store for the next pack: this run's programs and tools, exactly (a run that stops before here leaves the last one)
+for d in $progdirs pack-tools; do
+  [ -d "$packc/$d" ] || continue
+  rm -rf "$pstore/$d.new"
+  mkdir -p "$pstore/$d.new"
+  find "$packc/$d" -maxdepth 1 -type f \( -name '*.wasm' -o -name '*.names' -o -name '*.dumplen' \) ! -name '*.building.wasm' \
+    -exec cp -a {} "$pstore/$d.new/" \;
+  rm -rf "$pstore/$d"
+  mv "$pstore/$d.new" "$pstore/$d"
+done
+
 bash "$tree/toolchain/engine-prebuilt/pack.sh" "$host" "$aot" "$dest"
-echo "build-and-pack: done $host -> $dest"
+# the sources this pack is of: pin.h carries it as ENGINE_PREBUILT_SOURCE_KEY, and check-pin.sh refuses a main whose
+# key a pinned host's pack does not have. A tree with changes has no key, and its pack cannot be pinned.
+if [ -n "$srckey" ]; then
+  echo "SOURCE_KEY=$srckey" >> "$dest/PIN-$host.txt"
+  echo "SOURCE_KEY=$srckey"
+else
+  echo "build-and-pack: the tree had changes: no source key, and this pack is not one to pin" >&2
+fi
+# THIS TREE NOW HOLDS THE PACK IT BUILT (out/ and prebuilt/ are the tar's), so it is kept as fetch.sh keeps an unpacked
+# one: out/pin.unpacked names the raw tar's digest, so a pin.h naming another pack has bin/vs fetch it; and the packed
+# programs are seeded into this user's caches, so this machine's next `bin/vs` runs the packed REPL, editor and tools.
+# MEASURED before (John's Mac, 2026-12-02 after 11:12 PM ET, main 58360829bd3 over that machine's own pack of
+# 3743598b3e74c92a): out/vs carried no stamp, so bin/vs never ran fetch.sh and nothing was seeded; the REPL's engine
+# was compiled again (sha256 66fd81e8, the pack's 6c9b1d1a; 60 of its 1,339 C files, 148 s) and the fast start was
+# built again from it in the background.
+raw=$(sed -n 's/^SHA256=//p' "$dest/PIN-$host.txt")
+if [ -n "$raw" ]; then printf '%s\n' "$raw" > "$out/pin.unpacked"; fi
+bash "$tree/toolchain/engine-prebuilt/fetch.sh" "$tree" || echo "build-and-pack: the packed programs were not seeded into this user's caches" >&2
+# the run's scratch (~2 GB on linux-x86_64, MEASURED 2026-12-02: 1.9 GB at ee70017e020's gate) goes with a pack that
+# finished; a run that stopped keeps it, for its logs
+rm -rf "$packc"
+echo "build-and-pack: done $host -> $dest in $SECONDS s"

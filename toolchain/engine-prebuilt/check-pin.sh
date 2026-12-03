@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# check-pin.sh [<rev>]       every host pinned in <rev>'s pin.h has a pack of <rev>'s sources (default HEAD)
+# check-pin.sh --key [<rev>]  print <rev>'s source key and exit
+# check-pin.sh --install-hook write this clone's pre-push hook: a push to main runs the pushed commit's own check-pin.sh
+#                             on the pushed commit, and goes only when it passes (a commit from before the check has
+#                             none and is not checked). Once per clone; the hook lives in the repository's hooks
+#                             directory, which every worktree shares.
+#
+# THE SOURCE KEY of a commit: its tracked files outside docs/, bench/, specs/, spike/, toolchain/engine-prebuilt/ and the
+# top level's *.md, hashed (git ls-tree -r <rev> | sha256, 16 hex). build-and-pack.sh keys its tool memo by it and
+# writes it into PIN-<host>.txt, and pin.h carries it per host as ENGINE_PREBUILT_SOURCE_KEY: the sources that host's
+# pack was built from.
+#
+# WHY (John, 2026-12-02: "If there's no new artifacts for a new pin, it shouldn't try to move the compiler to the new
+# pin. And bots shouldn't put pins that don't have artifacts."; 2026-12-03: "We have artifacts before anyone sees a new
+# pin, right?"): main 0e7e50b8003 (the T5 (1) landing) moved the shipped pair to 0332e11c97bb with pin.h still on the
+# packs of ee70017e020, so bin/vs on a pull of main fetched those and compiled the new kernel itself (John's Mac, 123 of
+# 1011 C files). The pre-push hook (--install-hook) runs it on every push to main. It is installed from here and not
+# from scripts/install-git-hooks because scripts/ is inside the source key: an edit there needs packs of its own.
+#
+# A pinned host is one whose block has a PIN_COMMIT. Exit 0: every pinned host's SOURCE_KEY is <rev>'s key. Exit 1:
+# a pinned host's pack is of other sources (or names none); the message names the host and both keys. Exit 2: usage.
+set -euo pipefail
+sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
+src_key() { git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' | sha16; }
+
+if [ "${1:-}" = --key ]; then
+  src_key "${2:-HEAD}"
+  exit 0
+fi
+if [ "${1:-}" = --install-hook ]; then
+  hooks=$(git rev-parse --path-format=absolute --git-path hooks)
+  mkdir -p "$hooks"
+  if [ -e "$hooks/pre-push" ] && ! grep -q 'check-pin.sh --install-hook' "$hooks/pre-push"; then
+    echo "check-pin: $hooks/pre-push exists and is not this hook; not overwriting it" >&2
+    exit 1
+  fi
+  cat > "$hooks/pre-push" <<'EOF'
+#!/usr/bin/env bash
+# Written by toolchain/engine-prebuilt/check-pin.sh --install-hook. Re-run that to update.
+set -eu
+z=0000000000000000000000000000000000000000
+while read -r lref lsha rref rsha; do
+  [ "$rref" = refs/heads/main ] && [ "$lsha" != "$z" ] || continue
+  t=$(mktemp)
+  if git show "$lsha:toolchain/engine-prebuilt/check-pin.sh" > "$t" 2>/dev/null; then
+    bash "$t" "$lsha" < /dev/null || { rm -f "$t"; exit 1; }
+  fi
+  rm -f "$t"
+done
+EOF
+  chmod +x "$hooks/pre-push"
+  echo "check-pin: installed $hooks/pre-push (check-pin on a push to main)"
+  exit 0
+fi
+case "${1:-}" in -*) echo "usage: check-pin.sh [<rev>] | --key [<rev>]" >&2; exit 2 ;; esac
+rev=${1:-HEAD}
+git rev-parse -q --verify "$rev^{commit}" >/dev/null || { echo "check-pin: $rev is not a commit here" >&2; exit 2; }
+pin=toolchain/engine-prebuilt/pin.h
+# git ls-tree -r and git show take paths from the repository's top level; vs/ is that top level.
+pinh=$(git show "$rev:$pin" 2>/dev/null) || { echo "check-pin: $rev has no $pin; nothing pinned"; exit 0; }
+key=$(src_key "$rev")
+
+bad=0 n=0 host="" commit="" skey=""
+end_block() {
+  if [ -n "$commit" ]; then
+    n=$((n + 1))
+    if [ "$skey" != "$key" ]; then
+      echo "check-pin: ${host:-?} is pinned to a pack of other sources (pack ${skey:-names none}, $rev ${key}): build and publish its pack of $rev, then pin it" >&2
+      bad=1
+    fi
+  fi
+  host="" commit="" skey=""
+}
+while read -r x y z _; do
+  case "$x" in
+    "#if"|"#ifdef"|"#ifndef"|"#elif"|"#else"|"#endif") end_block ;;
+    "#define")
+      z=${z#\"}; z=${z%\"}
+      case "$y" in
+        ENGINE_PREBUILT_HOST) host=$z ;;
+        ENGINE_PREBUILT_PIN_COMMIT) commit=$z ;;
+        ENGINE_PREBUILT_SOURCE_KEY) skey=$z ;;
+      esac ;;
+  esac
+done <<< "$pinh"
+end_block
+if [ "$bad" = 0 ]; then echo "check-pin: $n pinned hosts, every pack of $rev's sources ($key) -> OK"; fi
+exit "$bad"
