@@ -11605,6 +11605,42 @@
           (zh-sp-l3 (zh-sym "let") (make-vector binds) guarded))
         nil))
     nil))
+;; P6 UNDER T1 (2026-12-03): with VS_T1=1, (reduce + I (map M V)) — F core's `+` — is ONE index loop in the program over a
+;; vector V, (+ a (rm (nth rv i))): the shape T1 carries raw (jit_wasm.vs w5-t1-plan's door, (+ acc x) with x a call the
+;; rung does not class). It takes the site ahead of the spine (zh-site-or-spine). I, M and V are evaluated once, in that
+;; order; M is read once (rm), as map reads it; a V that is no vector takes the core walk (prog-h-reduce-vmap), a
+;; with-redefs of reduce or map the form through the vars (zh-guard, as rm-site). Without T1 the site is left to the spine
+;; and rm-site as before: the same loop with its accumulator boxed is slower than the form as written. MEASURED (pair
+;; 08eb915035051988, n = 10^6 elements of (vec (range 1000)), ns an element, native, scratch p6b probes): the form as
+;; written (the spine's walk) 612 · prog-h-reduce-vmap called directly 781 (a dynamic call of `+` and of M from core, each
+;; ~255 ns: (reduce (fn [a x] (f1 x)) 0 v) 265) · the index loop calling M, accumulator boxed, 656 direct / 708 through a
+;; local (a Long box made in the program each iteration ~300 ns: (+ a x) past 65,535 597 against 121 below it) · T1's own
+;; row of the same shape, vec-nth, 612 → 110 with VS_T1=1.
+(defn rm-t1-site [f locals ns]
+  (if (if (= (System/getenv "VS_T1") "1")
+        (if (= (form-count f) 4)
+          (if (f1-core-head? (form-nth f 0) "reduce" locals ns)
+            (let [p (form-nth f 1)] (if (reader-symbol? p) (f1-core-head? p "+" locals ns) false))
+            false)
+          false)
+        false)
+    (let [c (form-nth f 3)]
+      (if (if (zh-core? c "map" locals ns) (= (form-count c) 3) false)
+        (let [ri (zh-sp-u "ri__rmt") rm (zh-sp-u "rm__rmt") rv (zh-sp-u "rv__rmt")
+              n (zh-sp-u "n__rmt") i (zh-sp-u "i__rmt") a (zh-sp-u "a__rmt")
+              lp (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 i 0 a ri))
+                           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") i n)
+                                     (zh-sp-l3 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "inc") i)
+                                               (zh-sp-l3 (zh-sym "+") a (zh-sp-l2 rm (zh-sp-l3 (zh-sym "nth") rv i))))
+                                     a))
+              fast (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "vector?") rv)
+                             (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 n (zh-sp-l2 (zh-sym "count") rv))) lp)
+                             (zh-sp-l5 (zh-sp-vsq "prog-h-reduce-vmap") (zh-sym "+") ri rm rv))
+              redef (zh-sp-l4 (rm-by-var (form-nth f 0)) (form-nth f 1) ri (zh-sp-l3 (rm-by-var (form-nth c 0)) rm rv))
+              guarded (zh-guard (make-vector (accumulator-2 (zh-sym "reduce") (zh-sym "map"))) fast redef ns)]
+          (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-6 ri (form-nth f 2) rm (form-nth c 1) rv (form-nth c 2))) guarded))
+        nil))
+    nil))
 ;; THE HOISTED CORE READ (T8 hoist, 2026-12-03; GEOMEAN-LEVERS §4.1 T8): a clojure.core fn named as a VALUE inside a loop's
 ;; body — `+` in (swap! a + i), `inc` in (update m k inc), a reducing fn handed on — is read by name on every iteration
 ;; (prog:lookup-value: an identity-cache miss, then a by-string scan; MEASURED before, §4.1 T8: atom-swap 9 %, the
@@ -11745,8 +11781,11 @@
   (let [s (zh-site f locals ns)]
     (if (not (nil? s))
       s
-      (let [sp (if (or (= hn "reduce") (= hn "count") (= hn "last")) (zh-sp-site f locals ns) nil)]
-        (if (nil? sp) (if (= hn "reduce") (rm-site f locals ns) nil) sp)))))
+      (let [t1 (if (= hn "reduce") (rm-t1-site f locals ns) nil)]   ;; P6 under T1 first (rm-t1-site)
+        (if (not (nil? t1))
+          t1
+          (let [sp (if (or (= hn "reduce") (= hn "count") (= hn "last")) (zh-sp-site f locals ns) nil)]
+            (if (nil? sp) (if (= hn "reduce") (rm-site f locals ns) nil) sp)))))))
 ;; f walked: the rewritten form, nil when nothing in it changed — not entered where F1 does not enter (f1-walk)
 (defn zh-walk [f locals ns]
   (cond
