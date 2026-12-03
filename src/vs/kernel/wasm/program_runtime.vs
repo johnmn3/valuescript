@@ -580,6 +580,8 @@
      (wasm/import vars/vr-var-of [:i32])   ;; a name's Var block, or 0 (no mint): THE CELL's publication (U2.2 (iv))
      (wasm/import vars/vr-cas [:i32 :i32 :i32])   ;; ONE swap attempt on a var's atom (G1 Y1): 1 when root exp became new
      (wasm/import vars/vr-gen [])   ;; the registry's current value, one word (T8: f1024's negative fn-value cache)
+     (wasm/import vars/vr-var-leaf [:i32])   ;; the Var whose key IS this leaf (the identity cache), or 0 (P2: rt-ptc-*'s fill)
+     (wasm/import vars/vr-var-word [:i32])   ;; a Var's root as one word, no pin, no keep: compared only (P2: rt-ptc-*'s hit)
      (wasm/import vars/vr-cached [:i32])   ;; THE IDENTITY CACHE's root value (L20), 0 on a miss or with a binding in force
      ;; THE PER-THREAD BINDING STACK (kernel bnd.vs, L05 C7): this thread's frames; the var table keeps the roots
      (wasm/import kernel/bnd_n [])
@@ -23642,18 +23644,35 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          h))
-     ;; a builder's items as a FRESH kernel vector ($vjl: the linear conj, sound on a root no one else holds)
-     (wasm/defn- accvec [h]
+     ;; a builder's items as a FRESH kernel vector ($vjl: the linear conj, sound on a root no one else holds).
+     ;; P9 vec-conj (2026-12-03; GEOMEAN-LEVERS §4.2 P9: persistent! 30 % of vec-conj): the n linear conjs run under ONE
+     ;; guard (accvec's own, as pg_vec_conj_lin guards one), not one guard — a pin test, a tick and a try-table — per
+     ;; element. A fault a tier serves retries the whole build from a fresh root: the root and the leaves a lost attempt
+     ;; made are this scope's fresh, uncounted allocations (no holder took them — the vector is answered only by the
+     ;; attempt that completes), so its toss frees them, as a lost CAS frees what it allocated
+     (wasm/defn- accvec_run [h]
        (wasm/let [v 0 i 0 n 0]
          (wasm/set! v (vec_create))
          (wasm/set! n (acc_len h))
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= i n))
-             (wasm/set! v (vjl v (acc_get h i)))
+             (wasm/set! v (k_vec_conj_lin v (acc_get h i)))
+             (wasm/when (wasm/< v 0) (oom_vec))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          v))
+     (wasm/defn- accvec [h]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (accvec_run h))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
      (wasm/defn- preduce [f acc it from]
        (wasm/let [k 0 n 0 i 0]
          (wasm/set! k (seqkind it))
@@ -29879,6 +29898,11 @@
      ;; 0 — core.vs prog-h-state-own?'s three `=` tests of a string, which a statement swap! asked every attempt through
      ;; the generic equality's ladder. MEASURED before (TAXES.md, Unit T5 "not in this unit"): 11.7 % of atom-swap
      ;; (2026-12-03)
+     ;; (vs.core/rt-int-key? x): true for an integer key the hash-map door serves — a raw sub-64K scalar or an INT32
+     ;; box (ksw_iv's two shapes). int-key-door (2026-12-03): rt-int32? alone is false for a raw scalar, so `(get m 5)`
+     ;; walked rt-text?, the ILookup method probe and -c2-get3 before reaching the same rt-hm-get3
+     (wasm/defn rk_int_key {:export "prog:vs.core/rt-int-key?"} [x]
+       (box_bool (ksw_iv x)))
      (wasm/defn rk_swap_own {:export "prog:vs.core/rt-swap-own-kind"} [f]
        (wasm/let [nm 0 n 0 w :- :i64 0]
          (wasm/set! nm (f1136 f))
@@ -30056,7 +30080,8 @@
      ;;     caller that assocs after a miss assocs its OWN keyword, minted by $k7tokey on the write path as before (tr_assoc,
      ;;     the persistent assoc) — no write path reads this block.
      ;; (c) FULLY OVERWRITTEN BEFORE EACH READ, NEVER ZEROED: each attempt writes the tag and the text, then the hash (xxh3
-     ;;     over exactly those bytes), before hm_get reads them; the out words are read only on a hit, which hm_get writes
+     ;;     over exactly those bytes), before hm_get reads them — or finds the same text already there, whole (kw_probe's
+     ;;     length word, written last and voided first, then a byte-for-byte compare: kw-hash-memo); the out words are read only on a hit, which hm_get writes
      ;;     first. The block is taken from the allocator unzeroed (alloc_sized, tally quiet) and no byte is ever cleared.
      ;; (d) NEVER ADOPTED: made once by its thread with the tally quiet (as keep_alloc's memo tables), freed by nothing,
      ;;     named by no slot, reader, count or epoch — the tally never walks it and no free list holds it.
@@ -30070,16 +30095,46 @@
            (wasm/drop (kernel/tally_quiet_begin))
            (wasm/set! b (alloc_sized 2048))
            (wasm/drop (kernel/tally_quiet_end))
+           (wasm/i32-store b -1 :offset 2040)   ;; the key's length word: no key written yet (kw_probe reads it)
            (kernel/thw_memo_set 4 b))
          b))
-     ;; one probe of root m for keyword k's key through the scratch: its val_off on a hit, -1 on a miss
+     ;; one probe of root m for keyword k's key through the scratch: its val_off on a hit, -1 on a miss.
+     ;; kw-hash-memo (2026-12-03; GEOMEAN-LEVERS §4.3 "the keyword carries its hash"): the scratch keeps the last key it
+     ;; built — its tag, its text and their hash, and @2040 the text's length, written LAST (after the hash) and set to -1
+     ;; before any of the three is rewritten, -1 from the block's creation (key_scratch). A keyword whose length is that
+     ;; word and whose text equals the bytes @33 byte for byte has, by construction, the hash @16 over exactly its own
+     ;; key bytes: it probes with them, no copy and no xxh3. Any other keyword rewrites the key as before. The compare is
+     ;; the proof, so a keyword's address is never trusted (a freed keyword's block reused for another text is a
+     ;; different text). Rule 12's scratch with a per-thread memo of its own bytes: this thread alone writes or reads the
+     ;; block; the words read are words this thread wrote, validated before use. MEASURED before (§4.3): the hash about
+     ;; 4 % of kw-lookup
      (wasm/defn- kw_probe [m k]
-       (wasm/let [n 0 b 0]
+       (wasm/let [n 0 b 0 i 0 hit 0]
          (wasm/set! n (wasm/i32-load k :offset 16))
          (wasm/set! b (key_scratch))
-         (wasm/i32-store8 b 1 :offset 32)                                     ;; tks's string-kind tag
-         (wasm/memory-copy (wasm/+ b 33) (wasm/+ k 24) n)                     ;; the keyword's text
-         (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))           ;; the key's hash, as hm_get_or_off takes it
+         (wasm/when (wasm/= (wasm/i32-load b :offset 2040) n)
+           (wasm/set! hit 1)
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= i n))
+               (wasm/if (wasm/<= (wasm/+ i 8) n)
+                 (wasm/do
+                   (wasm/when (wasm/not= (wasm/i64-load (wasm/+ (wasm/+ b 33) i)) (wasm/i64-load (wasm/+ (wasm/+ k 24) i)))
+                     (wasm/set! hit 0)
+                     (wasm/set! i n))
+                   (wasm/set! i (wasm/+ i 8)))
+                 (wasm/do
+                   (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ (wasm/+ b 33) i)) (wasm/i32-load8-u (wasm/+ (wasm/+ k 24) i)))
+                     (wasm/set! hit 0)
+                     (wasm/set! i n))
+                   (wasm/set! i (wasm/+ i 1))))
+               (wasm/br l))))
+         (wasm/when (wasm/zero? hit)
+           (wasm/i32-store b -1 :offset 2040)                                 ;; the memo is void while the key is rewritten
+           (wasm/i32-store8 b 1 :offset 32)                                   ;; tks's string-kind tag
+           (wasm/memory-copy (wasm/+ b 33) (wasm/+ k 24) n)                   ;; the keyword's text
+           (kernel/xxh3_128 (wasm/+ b 32) (wasm/+ n 1) (wasm/+ b 16))         ;; the key's hash, as hm_get_or_off takes it
+           (wasm/i32-store b n :offset 2040))                                 ;; the key is whole: its length, last
          (wasm/if (k_hm_get m (wasm/+ b 16) (wasm/+ b 32) (wasm/+ n 1) b) (wasm/i32-load b) -1)))
      ;; the value under keyword k in root m (hm_get_or_off's answer: the slot's child on a hit), else nf
      (wasm/defn- kw_get [m k nf]
@@ -31571,7 +31626,18 @@
              (wasm/set! tk (pm_serve_g p tk g))
              (wasm/br again)))
          (wasm/unreachable)))
+     ;; T9 guarded-byte-direct (2026-12-03): a resident STRING_LEAF (its CID, its 24-B header inside memory) at an index
+     ;; under its length, while no page tier is installed (PAGE_TABLE_ROOT_OFF 148 zero: pm_enter takes no pin and no
+     ;; fault has a tier to serve it) and no working-set policy (PR_TIER_POLICY_OFF 164 zero: pm_tick has nothing to
+     ;; run), answers its byte by one load — kernel string_byte_at's own leaf arm, without the guard's tick and
+     ;; try-table around every byte (leaf_addr reads the same bytes directly). GEOMEAN-LEVERS §4.1 T9: one guard per byte
      (wasm/defn- pg_string_byte_at [a0 a1]
+       (wasm/when (wasm/>=u a0 65536)
+         (wasm/when (wasm/<=u (wasm/+ a0 24) (wasm/shl (wasm/memory-size) 16))
+           (wasm/when (wasm/= (wasm/i64-load a0) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+             (wasm/when (wasm/<u a1 (wasm/i32-load a0 :offset 16))   ;; STRING_LEN_OFF
+               (wasm/when (wasm/zero? (wasm/bit-or (wasm/atomic-load :i32 148) (wasm/atomic-load :i32 164)))
+                 (wasm/return (wasm/i32-load8-u (wasm/+ (wasm/+ a0 24) a1))))))))   ;; STRING_BYTES_OFF
        (wasm/let [p 0 tk 0 g 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
@@ -94244,6 +94310,113 @@
              (wasm/br L)))
          (wasm/when stg (free_sized stg (wasm/+ slen 1)))
          (cbox_i32 n)))
+     ;; ── P2 THE PROTOCOL CALL-SITE CACHE (GEOMEAN-LEVERS §4.2 P2, 2026-12-03) — after $rt_str_fill_arr, the module's
+     ;; last defns, so no landed index moves. A protocol method's body was `(rt-ptab-call<k> P--vs-t-<m> this …)`: each
+     ;; call read the method TABLE's var by name (prog:lookup-value: the identity cache, then the Var's atom under a pin,
+     ;; the value KEPT by the open scope) and then the table's entry (THE METHOD TABLES' $ptab_find: a second pin, the
+     ;; table atom's value, two loads). MEASURED before (§2 matrix, prog:lookup-value): 14 % of protocol-mono, 13 % of
+     ;; protocol-bi — dispatch proper 19 % / 18 % with the table read. Now the body is `(rt-ptc-call<k> "<ns>/P--vs-t-<m>"
+     ;; this …)` (macros.vs expand-defprotocol-leg): the table var's NAME, an interned literal leaf (the very leaf the
+     ;; var's own reads pass, analyzer vs-analyze-symbol), and the receiver.
+     ;; THIS THREAD's table ($tmemo 7, thread_word.vs ThreadUnsafe_THW_MEMO_PTC; rule 12's per-thread memo: made once, read
+     ;; and written by this thread only, never published): 512 direct-mapped entries of 32 B on (name leaf, receiver's
+     ;; word) — [name:4][word:4][Var:4][table:4][table value:4][impl:4][pad:8]. A HIT, with no pin, no keep, no lookup:
+     ;;   - no binding in force on this thread (a bound table var reads its binding: the slow path's);
+     ;;   - the receiver has a WORD ($tw_of: a deftype struct, a record, nil) — any other receiver's call reads its kind
+     ;;     through the miss fn as before, so the cache never answers for a fallback (Object / "default", a supertype's
+     ;;     impl by prog-h-proto-find, an interface method): only for the exact type's own table entry;
+     ;;   - the entry's name and word are the call's;
+     ;;   - the entry's Var's ROOT is the entry's table (vars vr-var-word: one word, compared only). The Var is the one
+     ;;     whose key IS the name leaf (vars vr-var-leaf at the fill), so the leaf is held for the run by a permanent Var
+     ;;     and its offset is never another name's; a def, a with-redefs, an alter-var-root of the table var swaps the
+     ;;     Var's atom and the word moves;
+     ;;   - the table's atom's VALUE is the entry's value ($ptab_handle is set-once; tally_atom_now: one word, compared
+     ;;     only). An extend-type / extend of the method swaps that atom ($ptab_put) and the word moves.
+     ;; The entry HOLDS its table and its table value (THE TALLY: a counted hold each, taken at the fill under the pin
+     ;; that read them, dropped when the entry is overwritten), so neither block can be freed and its address reused
+     ;; while the entry names it: an equal word is the same block, never an ABA. The impl needs no hold: every impl a
+     ;; table publishes is permanent ($ptab_put's tally_permanent), and a published value block is immutable, so
+     ;; (table value, word) -> impl is fixed. The table and its value are never handed out from here (the hit returns
+     ;; the impl only), so an eviction is a plain tally_drop, not $fnval's release-with-keep. A MISS is exactly the call
+     ;; before this change: the table read by lookup-value (f1024: the read a loaded record's `lookup-value/L` gives a
+     ;; qualified non-fn name too, $ld_value / $vl_val), then $ptab_fn's answer — the type's entry, else the MISS FN in
+     ;; slot 1 (P--vs-fn: the kind cond, prog-h-proto-find, the interface hook, "default", Clojure's miss message) — and
+     ;; only a type's own entry fills. Leaks bounded by the entries: at most 512 tables and values a thread holds.
+     (wasm/defn- ptc_entry [name w]
+       (wasm/+ (tmemo 7 16384)
+               (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor name (wasm/* w -2048144789)) -1640531535) 23) 5)))
+     ;; the fill: only when the table's own entry for w answers (re-read here under one pin with the Var's root and the
+     ;; table's value, so the three words the entry keeps are one consistent read), both holds taken before the pin ends;
+     ;; the entry it overwrites gives its two holds back after
+     (wasm/defn- ptc_fill {:return :none} [name w tab]
+       (wasm/let [x 0 h 0 g -1 v 0 a 0 impl 0 e 0 otab 0 oval 0 ok 0]
+         (wasm/when (kernel/bnd_n) (wasm/return))
+         (wasm/set! x (vars/vr-var-leaf name))
+         (wasm/when (wasm/zero? x) (wasm/return))
+         (wasm/set! h (ptab_handle tab))
+         (wasm/when (wasm/zero? h) (wasm/return))
+         (wasm/set! g (kernel/retire_begin_read))
+         (wasm/block out
+           (wasm/br-if out (wasm/not= (vars/vr-var-word x) tab))
+           (wasm/set! v (kernel/tally_atom_now h))
+           (wasm/set! a (wasm/+ (wasm/+ v 24) (wasm/shl (wasm/bit-and w 255) 3)))
+           (wasm/br-if out (wasm/not= (tw_val (wasm/i32-load a)) w))
+           (wasm/set! impl (wasm/i32-load a :offset 4))
+           (wasm/br-if out (wasm/zero? impl))
+           ;; THE REFUSED HOLD: an entry records only blocks whose hold took
+           (wasm/br-if out (wasm/zero? (kernel/tally_hold tab)))
+           (wasm/when (wasm/zero? (kernel/tally_hold v))
+             (wasm/drop (kernel/tally_drop tab))
+             (wasm/br out))
+           (wasm/set! e (ptc_entry name w))
+           (wasm/set! otab (wasm/i32-load e :offset 12))
+           (wasm/set! oval (wasm/i32-load e :offset 16))
+           (wasm/i32-store e name)
+           (wasm/i32-store e w :offset 4)
+           (wasm/i32-store e x :offset 8)
+           (wasm/i32-store e tab :offset 12)
+           (wasm/i32-store e v :offset 16)
+           (wasm/i32-store e impl :offset 20)
+           (wasm/set! ok 1))
+         (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
+         (wasm/when ok
+           (wasm/when otab (wasm/drop (kernel/tally_drop otab)))
+           (wasm/when oval (wasm/drop (kernel/tally_drop oval))))))
+     ;; the fn a protocol call applies: the entry's impl on a hit (above), else $ptab_fn's answer over the table
+     ;; lookup-value reads by name — the same tests in the same order
+     (wasm/defn- ptc_fn [name x]
+       (wasm/let [w 0 e 0 r 0 h 0 tab 0 f 0]
+         (wasm/set! w (tw_of x))
+         (wasm/when (wasm/bit-and (wasm/not= w 0) (wasm/zero? (kernel/bnd_n)))
+           (wasm/set! e (ptc_entry name w))
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name) (wasm/= (wasm/i32-load e :offset 4) w))
+             (wasm/set! r (wasm/i32-load e :offset 12))
+             (wasm/when (wasm/= (vars/vr-var-word (wasm/i32-load e :offset 8)) r)
+               (wasm/set! h (ptab_handle r))
+               (wasm/when h
+                 (wasm/when (wasm/= (kernel/tally_atom_now h) (wasm/i32-load e :offset 16))
+                   (wasm/return (wasm/i32-load e :offset 20)))))))
+         ;; THE MISS: $ptab_fn over the table read by name, filling on the type's own entry
+         (wasm/set! tab (f1024 name))
+         (wasm/when (wasm/zero? (acc_is tab)) (wasm/return 0))
+         (wasm/when (wasm/<u (acc_len tab) 512) (wasm/return 0))
+         (wasm/when w
+           (wasm/set! f (ptab_find tab w))
+           (wasm/when f
+             (ptc_fill name w tab)
+             (wasm/return f)))
+         (kernel/ks_atomic_load32 (wasm/+ (acc_data tab) 28))))
+     ;; (vs.core/rt-ptc-fn name x) — the fn a method of several arities, or of more than 3, applies (rt-ptab-fn's place);
+     ;; (vs.core/rt-ptc-call1 name x) · (rt-ptc-call2 name x a) · (rt-ptc-call3 name x a b) — a fixed arity of 1-3, the fn
+     ;; applied in this row (rt-ptab-call<k>'s place: a closure impl through clo-invoke1, any other fn value its pcall)
+     (wasm/defn ptc_fn_row {:export "prog:vs.core/rt-ptc-fn"} [name x] (ptc_fn name x))
+     (wasm/defn ptc_call1 {:export "prog:vs.core/rt-ptc-call1"} [name x]
+       (wasm/let [f 0]
+         (wasm/set! f (ptc_fn name x))
+         (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f x)))
+         (pcall1 f x)))
+     (wasm/defn ptc_call2 {:export "prog:vs.core/rt-ptc-call2"} [name x a] (pcall2 (ptc_fn name x) x a))
+     (wasm/defn ptc_call3 {:export "prog:vs.core/rt-ptc-call3"} [name x a b] (pcall3 (ptc_fn name x) x a b))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

@@ -2203,9 +2203,12 @@
 ;;                        (str "No implementation of method: :" m " of protocol: #'<qname> found for class: "
 ;;                             <this's class name, -miss-class-form>))))))
 ;;       (defn P--vs-sat? [this] …)                                    ;; `satisfies?`: an impl for this's key
-;;       (defn m [this] ((P--vs-fn "m" this) this))                     ;; one signature: its arity
-;;       (defn m2 ([this a1__] ((P--vs-fn "m2" this) this a1__))        ;; several: an arity each
-;;                ([this a1__ a2__] ((P--vs-fn "m2" this) this a1__ a2__)))
+;;       (def P--vs-t-m (object-array 512))                             ;; the method's TABLE (L20), per method:
+;;       (aset P--vs-t-m 1 (fn [this] ((P--vs-fn "m" this) this)))      ;;   slot 1 the MISS FN, the lookup above
+;;       (vs.core/prog-h-ptab-reg! P "m" P--vs-t-m)
+;;       (defn m [this] (vs.core/rt-ptc-call1 "<ns>/P--vs-t-m" this))   ;; one signature of 1-3 params: its row (P2)
+;;       (defn m2 ([this a1__] ((vs.core/rt-ptc-fn "<ns>/P--vs-t-m2" this) this a1__))   ;; several: an arity each
+;;                ([this a1__ a2__] ((vs.core/rt-ptc-fn "<ns>/P--vs-t-m2" this) this a1__ a2__)))
 ;;       …)
 ;; Several signatures were one variadic defn, `(defn m2 [this & args] (apply … this args))`, when a multi-arity defn
 ;; did not run in a linked program (MEASURED then: `RUN-TRIP … g2` for `(defn g2 ([a] …) ([a b] …))`; it runs since).
@@ -2339,7 +2342,7 @@
                             ;; (program_runtime.vs THE METHOD TABLES), registered on the protocol for extend / extend-type
                             ;; to fill (core.vs prog-h-ptab-reg!). Entry 0 (no type's byte) holds in its impl slot, index 1,
                             ;; the MISS FN — (fn [this a…] ((P--vs-fn "m" this) this a…)), the lookup above then the call,
-                            ;; variadic for a method of several arities — so the call is (vs.core/rt-ptab-fn tab this): the
+                            ;; variadic for a method of several arities — so the call is (vs.core/rt-ptc-fn "<tab var>" this): the
                             ;; type's impl or the miss fn, applied, with no `or` (its let held and released the impl, two
                             ;; legs a call, MEASURED) and no test
                             tsym  (-sym (str pname "--vs-t-" mname))
@@ -2357,16 +2360,24 @@
                             acc   (-acc-push (-acc-push (-acc-push acc (-list3 (-sym "def") tsym (-list2 (-core-sym "object-array") 512)))
                                                         (-list4 (-core-sym "aset") tsym 1 miss))
                                              (-list4 (vs.reader-host/sym "prog-h-ptab-reg!" "vs.core") (-sym pname) mname tsym))
-                            call  (-list3 (vs.reader-host/sym "rt-ptab-fn" "vs.core") tsym this)
+                            ;; P2 (GEOMEAN-LEVERS §4.2, 2026-12-03): the call names the table by its VAR's qualified name
+                            ;; — "<ns>/<P>--vs-t-<m>", the id a read of tsym compiles to (analyzer vs-analyze-symbol: an
+                            ;; own def reads as "<nsc-name>/<name>", qname's own prefix), an interned literal leaf — in
+                            ;; place of reading tsym. The row (program_runtime.vs THE PROTOCOL CALL-SITE CACHE) answers the
+                            ;; type's impl from this thread's cache while the var's root and the table's value are the
+                            ;; ones it filled under; on a miss it reads the table by that name and takes rt-ptab-fn's path,
+                            ;; the miss fn above included, unchanged
+                            tnm   (str qname "--vs-t-" mname)
+                            call  (-list3 (vs.reader-host/sym "rt-ptc-fn" "vs.core") tnm this)
                             dfn   (cond
                                     (= (-fnth nv 0) 1)
                                     (let [ar (-fnth nv 1)]
                                       (if (and (>= ar 1) (<= ar 3))
-                                        ;; EM1 EVM-7: a fixed arity of 1-3 (the receiver counted) is ONE row, (vs.core/rt-ptab-call<ar>
-                                        ;; tab this a...) -- the table read and the impl's indexed entry together (program_runtime.vs THE
-                                        ;; PROTOCOL CALL); past 3 the fn value is applied as before
+                                        ;; EM1 EVM-7: a fixed arity of 1-3 (the receiver counted) is ONE row, (vs.core/rt-ptc-call<ar>
+                                        ;; "<table var>" this a...) -- the table and the impl's indexed entry together (program_runtime.vs
+                                        ;; THE PROTOCOL CALL, THE PROTOCOL CALL-SITE CACHE); past 3 the fn value is applied as before
                                         (-list4 (-sym "defn") (-sym mname) (-make-vector (-leg-params this ar))
-                                          (-make-list (-acc-into (-acc2 (vs.reader-host/sym (str "rt-ptab-call" ar) "vs.core") tsym)
+                                          (-make-list (-acc-into (-acc2 (vs.reader-host/sym (str "rt-ptc-call" ar) "vs.core") tnm)
                                                                  (-make-vector (-leg-params this ar)))))
                                         (-list4 (-sym "defn") (-sym mname) (-make-vector (-leg-params this ar))
                                           (-make-list (-acc-into (-acc1 call) (-make-vector (-leg-params this ar)))))))
