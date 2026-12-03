@@ -23650,18 +23650,35 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          h))
-     ;; a builder's items as a FRESH kernel vector ($vjl: the linear conj, sound on a root no one else holds)
-     (wasm/defn- accvec [h]
+     ;; a builder's items as a FRESH kernel vector ($vjl: the linear conj, sound on a root no one else holds).
+     ;; P9 vec-conj (2026-12-03; GEOMEAN-LEVERS §4.2 P9: persistent! 30 % of vec-conj): the n linear conjs run under ONE
+     ;; guard (accvec's own, as pg_vec_conj_lin guards one), not one guard — a pin test, a tick and a try-table — per
+     ;; element. A fault a tier serves retries the whole build from a fresh root: the root and the leaves a lost attempt
+     ;; made are this scope's fresh, uncounted allocations (no holder took them — the vector is answered only by the
+     ;; attempt that completes), so its toss frees them, as a lost CAS frees what it allocated
+     (wasm/defn- accvec_run [h]
        (wasm/let [v 0 i 0 n 0]
          (wasm/set! v (vec_create))
          (wasm/set! n (acc_len h))
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= i n))
-             (wasm/set! v (vjl v (acc_get h i)))
+             (wasm/set! v (k_vec_conj_lin v (acc_get h i)))
+             (wasm/when (wasm/< v 0) (oom_vec))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          v))
+     (wasm/defn- accvec [h]
+       (wasm/let [p 0 tk 0 g 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (accvec_run h))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/br again)))
+         (wasm/unreachable)))
      (wasm/defn- preduce [f acc it from]
        (wasm/let [k 0 n 0 i 0]
          (wasm/set! k (seqkind it))
