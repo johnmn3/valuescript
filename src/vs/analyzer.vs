@@ -11566,6 +11566,7 @@
 ;; Reduced stops the fused loop where it stops, so M runs no further than the element F consumed — chunking is no part
 ;; of map's contract). Any other V takes the form as written, over the same evaluated values; a with-redefs of reduce or
 ;; map does too (zh-guard). MEASURED before (§4.2 P6, main after the views): (reduce + acc (map f1 v)) 748 ns an element
+(defn rm-by-var [s] (zh-sp-l2 (zh-sym "deref") (zh-sp-l2 (vs.reader-host/sym "var" nil) s)))   ;; (deref (var s))
 (defn rm-site [f locals ns]
   (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
     (let [c (form-nth f 3)]
@@ -11582,9 +11583,14 @@
                                                                      (zh-sp-l3 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "inc") rk) rr)))
                                                  ra)))
               slow (zh-sp-l4 (form-nth f 0) rf ri (zh-sp-l3 (form-nth c 0) rm rv))
+              ;; the guard's other arm — reduce's or map's var no longer holds the fn it captured (a with-redefs) — calls
+              ;; each through its var, as Clojure does: a direct call is linked to core's own fn (MEASURED 2026-12-03, pair
+              ;; 108b46f9caca0f1a: (with-redefs [map (fn [f c] (orig (comp f f) c))] (sum-inc 0 [1 2 3])) answered 9,
+              ;; Clojure's answer 12 — reduce_map_fused_test)
+              redef (zh-sp-l4 (rm-by-var (form-nth f 0)) rf ri (zh-sp-l3 (rm-by-var (form-nth c 0)) rm rv))
               guarded (zh-guard (make-vector (accumulator-2 (zh-sym "reduce") (zh-sym "map")))
                                 (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "vector?") rv) fast slow)
-                                slow ns)
+                                redef ns)
               binds (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
                       (accumulator-4 rf (form-nth f 1) ri (form-nth f 2)) rm) (form-nth c 1)) rv) (form-nth c 2))]
           (zh-sp-l3 (zh-sym "let") (make-vector binds) guarded))
