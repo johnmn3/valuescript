@@ -74,7 +74,7 @@ lane owns is edited.
 
 **The behaviours each direct arm must keep** (pinned in `test/vs/paths_direct_entries_test.vs`, and checked before
 the build by `bench/perfc/paths_hand.clj check`, which runs each arm written by hand against the shipped entry over
-64 receivers × 23 keys): nil; an index out of range (a string: StringIndexOutOfBoundsException; a vector:
+64 receivers × 21 keys — **6,191 checks · 0 mismatches** on the shipped pair, receipt `impl-paths/02-hand-check.txt`): nil; an index out of range (a string: StringIndexOutOfBoundsException; a vector:
 IndexOutOfBoundsException); a non-ASCII string and a surrogate pair; a non-integer and a non-number index or key; an
 identity key (a fn, an atom, a deftype instance) over a map; a set and a sorted map; a list view, a lazy seq, a
 chunked seq; a validator, a watch and a non-atom under `reset!`.
@@ -86,3 +86,12 @@ or is not applied to that one write, as on the general path (which reads the val
 
 **Moved to Stage B (each needs a kernel row or a kernel edit)**: `str-concat-once`; the O(1) position and the count of
 an ASCII leaf; the number key's probe from the thread key scratch; a raw `reduced?` row.
+
+**A defect the hand check found on the SHIPPED pair** (builder ff7d2555465f66ff, tree 33ba6f44a5e; not made by this
+unit): `(get "abc" ##NaN)` TRAPS the instance — wasm `invalid conversion to integer` inside the kernel row
+`str-char-at`, which truncates its key with a trapping conversion; a key past the i32 range (1e300) is the same
+conversion. The JVM answers `\a` for NaN (`Number.intValue` of NaN is 0) and nil past the range. Repro:
+`wasmtime run … /home/user/w/work-paths/hand/paths_hand.wasm nan 0 0` — the last announced receiver is `get2 str`
+(receipt `impl-paths/02-hand-check.txt`). The producer is the kernel row's own conversion: it is fixed in Stage B's
+kernel pair, with its pin, alongside the O(1) position work on the same row. `nth` of a string, and `get` / `nth` of
+nil, a number and a boxed number with a NaN key, do not trap (same receipt).
