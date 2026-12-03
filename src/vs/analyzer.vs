@@ -11650,6 +11650,12 @@
         false
         (if (core-var? nm) (f1-core-head? x nm locals ns) false)))
     false))
+;; the reducing fn of (reduce F …) stays as written: the vector sum's site (C9, prog-h-c9-vsum) knows F by its name, and
+;; the guard's arm that runs read `+` from its local and took core's generic walk. MEASURED (pair 108b46f9caca0f1a,
+;; prim_rows vec-reduce, (reduce + acc v) in a loop): 14.2 → 14.7 ns an element native, 18.4 → 21.6 wasmtime; its
+;; function held two copies of the loop and C9's calls in one of them, the guard's other arm
+(defn h8-kept? [x i]
+  (if (= i 1) (let [h (form-nth x 0)] (if (reader-symbol? h) (= (reader-symbol-name h) "reduce") false)) false))
 ;; the hoistable names x reads as values, onto acc (a vector form of strings, each once)
 (defn h8-collect [x acc locals ns]
   (cond
@@ -11659,7 +11665,7 @@
                        (if (< i n)
                          (let [e (form-nth x i)]
                            (recur (+ i 1) (if (h8-cand? e locals ns)
-                                            (if (h8-has? (make-vector a) (reader-symbol-name e)) a (reader-accum-push a (reader-symbol-name e)))
+                                            (if (if (h8-kept? x i) true (h8-has? (make-vector a) (reader-symbol-name e))) a (reader-accum-push a (reader-symbol-name e)))
                                             (h8-collect e a locals ns))))
                          (let [h (if (> n 0) (form-nth x 0) nil)]
                            (if (if (nil? h) false (not (reader-symbol? h))) (h8-collect h a locals ns) a)))))
@@ -11676,7 +11682,7 @@
                        (make-list (loop [i 1 a (accumulator-1 (let [h (form-nth x 0)] (if (reader-symbol? h) h (h8-sub h names locals ns))))]
                                     (if (< i n)
                                       (let [e (form-nth x i)]
-                                        (recur (+ i 1) (reader-accum-push a (if (if (h8-cand? e locals ns) (h8-has? names (reader-symbol-name e)) false)
+                                        (recur (+ i 1) (reader-accum-push a (if (if (h8-cand? e locals ns) (if (h8-kept? x i) false (h8-has? names (reader-symbol-name e))) false)
                                                                               (h8-local (reader-symbol-name e))
                                                                               (h8-sub e names locals ns)))))
                                       a)))))
