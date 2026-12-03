@@ -81,7 +81,15 @@
   [ctx]
   (let [k (core ctx)] (str (if (str/ends-with? k ".wasm") (.slice k 0 (- (.-length k) 5)) k) ".modules")))
 
-(defn tmpdir [ctx] (or (env ctx "TMPDIR") "/tmp"))
+;; TMPDIR as an absolute, normalized path. Every scratch directory is made under it, among them the compile's copy of the
+;; program (VS_PROGRAM_COPY), which compose maps back to its source by comparing that spelling against the normalized
+;; path it reads (compose.vs program-source). macOS sets TMPDIR with a trailing slash (/var/folders/…/T/), so the copy
+;; was spelled …/T//vs-compile.…/page.vs, the comparison failed, and a file under VS_CLJS_ROOTS read as a Clojure file
+;; under TMPDIR: no CLJS prelude, no dialect. MEASURED before (2026-12-03 04:54-04:55 UTC, 234c7656171, linux-x86_64):
+;; `(ns t.a) (defn f [] js/zzzNope)` under VS_CLJS_ROOTS, `vs compile` with TMPDIR=/tmp rc 0, with TMPDIR=/tmp/ rc 75
+;; "X 2 0 1601 Unable to resolve symbol: js/zzzNope in this context" — John's Mac, `vs edit --dom` (Veil's page, which
+;; no darwin pack has ever carried): "X 2 0 7553 Unable to resolve symbol: js/document in this context".
+(defn tmpdir [ctx] (path ctx (or (env ctx "TMPDIR") "/tmp")))
 
 (defn cache-home [ctx] (or (env ctx "XDG_CACHE_HOME") (str (or (env ctx "HOME") "") "/.cache")))
 

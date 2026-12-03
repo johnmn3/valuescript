@@ -553,12 +553,16 @@ if [ -x "$out/vs-term" ] || [ -x "$out/vs-term.exe" ]; then
   # serve.vs (edit-compile stem "serve")
   if [ -f "$tree/term/hosts/browser/serve.vs" ]; then
     echo "build-and-pack: compiling serve.vs via vs edit --browser --no-open"
-    run_to 600 --ready 'browser host: http' -- "$tree/bin/vs" edit --browser --no-open "$hello"
+    run_to 600 --ready 'browser host: http' -- "$tree/bin/vs" edit --browser --no-open "$hello" ||
+      gap "serve.vs: vs edit --browser did not reach its host (exit $?)"
   fi
-  # veil-page (edit-compile stem "veil-page")
+  # veil-page (edit-compile stem "veil-page"). Its failure is a GAP: no darwin pack carried the page (88e851f011c,
+  # f540ea6c196, 0e3b7c316db) and no pack log said so — the page did not compile on macOS (TMPDIR's trailing slash,
+  # vs.main.build/tmpdir), and run_to's exit went unread.
   if [ -f "$tree/veil/src/veil/app/page.vs" ]; then
     echo "build-and-pack: compiling veil-page via vs edit --dom --no-open"
-    run_to 900 --ready 'browser host: http' -- "$tree/bin/vs" edit --dom --no-open "$hello"
+    run_to 900 --ready 'browser host: http' -- "$tree/bin/vs" edit --dom --no-open "$hello" ||
+      gap "veil-page: vs edit --dom did not reach its host (exit $?)"
   fi
 fi
 # inspect in-tree modules (stems inspect, inspect-host, inspect-cf_sim, inspect-blob_broker,
