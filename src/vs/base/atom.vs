@@ -51,6 +51,8 @@
    (eve.tally/flush!). A value an eve process shares between atoms is freed only when its last holder lets it go,
    whichever participant drops it." {:vs/lang true}
   (:require [vs.base.region :as vm]
+            [eve.int32 :as i32]
+            [eve.jlog :as jlog]
             [eve.tally :as tally]
             [eve.deftype-proto.alloc :as alloc]
             [eve.slab-io :as slab]))
@@ -97,6 +99,7 @@
 (def ^:private ROOT_HOLD 24)                  ;; FORMAT-DECISIONS.md §1: the exclusive-hold words (zero before)
 (def ^:private ROOT_INFLIGHT 28)
 (def ^:private HOLD_JOINING 257)              ;; a lock-only joiner's hold before it has a slot (MAX_WORKERS + 1)
+(def ^:private HOLD_RECOVERING 258)           ;; a joiner's recovery hold (eve.atom HOLD_RECOVERING, MAX_WORKERS + 2): no slot
 
 (def ^:private NIL -1)
 (def ^:private CLAIMED -2)
@@ -1306,12 +1309,12 @@
   (or (loop [i 0]
         (when (< i MAX_WORKERS)
           (if (= 0 (mmap/cas-i32! (ws-addr d i 0) 0 1))
-            (do (mmap/store-i32! (ws-addr d i 4) 0) i)
+            (do (write-heartbeat! d i) (mmap/store-i32! (ws-addr d i 4) 0) i)
             (recur (inc i)))))
       (loop [i 0]
         (when (< i MAX_WORKERS)
           (if (and (= 1 (mmap/load-i32 (ws-addr d i 0))) (stale? d i) (= 1 (mmap/cas-i32! (ws-addr d i 0) 1 1)))
-            (do (mmap/store-i32! (ws-addr d i 4) 0) i)
+            (do (write-heartbeat! d i) (mmap/store-i32! (ws-addr d i 4) 0) i)
             (recur (inc i)))))
       (throw (ex-info "eve-disk: no free worker slot in .root" {}))))
 
@@ -1328,9 +1331,11 @@
                   {:op op :inflight-before old :hold (mmap/load-i32 (root-addr d ROOT_HOLD))})))
 
 (defn- hold-stale?
-  "A hold whose holder's heartbeat is HEARTBEAT_MS old, or a joining hold watched that long."
+  "A hold whose holder's heartbeat is HEARTBEAT_MS old, or a joining or recovering hold (no slot yet) watched that long
+   (eve.atom hold-holder-stale?). MEASURED before (2026-12-02): HOLD_RECOVERING read as slot 257's heartbeat, a word
+   past the worker table, so a waiter could clear an eve joiner's recovery hold while it recovered."
   [d hold waited-ms]
-  (if (= hold HOLD_JOINING) (> waited-ms HEARTBEAT_MS) (stale? d (dec hold))))
+  (if (or (= hold HOLD_JOINING) (= hold HOLD_RECOVERING)) (> waited-ms HEARTBEAT_MS) (stale? d (dec hold))))
 
 (defn- wait-hold-clear!
   "Spin, then sleep, until ROOT_HOLD is 0; a dead holder's hold is cleared."
@@ -1447,8 +1452,11 @@
     (dotimes [s MAX_ATOMS] (mmap/store-i32! (+ r ATOM_TABLE (* 8 s)) NIL) (mmap/store-i32! (+ r ATOM_TABLE (* 8 s) 4) 0))
     (mmap/store-i32! r ROOT_MAGIC_V2)))
 
+(declare with-recovery-hold domain-live? jlog-recover!)
+
 (defn join!
-  "The eve domain at host path `base`: joined when its .root exists, else created (persistent-atom-domain)."
+  "The eve domain at host path `base`: joined when its .root exists, else created (persistent-atom-domain). A journaled
+   domain (one with a <base>.jlog) no live process holds is recovered from its log first, as eve's joiner recovers it."
   [base]
   (let [root? (vm/try-map-file! (str base ".root") 1048576 {})
         _ (when root? (vm/unmap! root?))
@@ -1472,15 +1480,33 @@
                                                    ;; eve's [count flags pointer] triple a class (alloc.cljc
                                                    ;; make-jvm-slab-ctx desc-regions-vec), none for class 6
                                                    (conj (mapv (fn [t] (mapv :addr t)) (:desc f)) nil)))
-          slot (with-write d #(claim-worker-slot! d))]
-      (write-heartbeat! d slot)
-      (assoc d :slot slot))))
+          ;; a journaled domain (its <base>.jlog: eve's persistent-atom-domain makes one by default) is written through
+          ;; its commit log, opened by eve.jlog itself
+          jlp (str base ".jlog")
+          jprobe (vm/try-map-file! jlp 4096 {})
+          _ (when jprobe (vm/unmap! jprobe))]
+      (if jprobe
+        ;; eve.atom jlog-open!'s joiner: under the recovery hold, a live domain is joined as it stands (its log opened,
+        ;; then a slot claimed as any write claims one); a domain no process holds is recovered first and this
+        ;; process's slot claimed inside the hold (jlog-recover!)
+        (let [r (with-recovery-hold d (fn [] (when (not (domain-live? d)) (jlog-recover! d jlp))))]
+          (if r
+            (assoc d :slot (:slot r) :journal {:log (:log r)})
+            (let [log (jlog/open jlp HEARTBEAT_MS nil)]
+              (assoc d :slot (with-write d #(claim-worker-slot! d)) :journal {:log log}))))
+        (assoc d :slot (with-write d #(claim-worker-slot! d)))))))
+
+(declare jlog-checkpoint!)
 
 (defn close!
   "close-atom-domain!: the zero queue flushed where no reader is pinned (the rest stay — eve leaks them the same way
-   on close), then the worker slot released."
+   on close); a journaled domain anchors its log as it closes (eve.atom journal-checkpoint!: jlog-checkpoint!, then the
+   reader map and the root forced); then the worker slot released."
   [d]
   (with-write d #(flush-retires! d true))
+  (when (:journal d)
+    (jlog-checkpoint! d)
+    (doseq [w [(:rmap d) (:root d)]] (vm/sync! (:addr w) (min (:len w) (vm/file-size w)))))
   (mmap/store-i32! (ws-addr d (:slot d) 4) 0)
   (mmap/store-i32! (ws-addr d (:slot d) 0) 0)
   nil)
@@ -1509,12 +1535,336 @@
     (refresh! d)
     p))
 
+;; ── the commit log of a journaled domain (eve.jlog; eve doc/jlog-redo-spec.md) ─────────────────────────────────────
+;; eve's disk domains are journaled by default (persistent-atom-domain: <base>.jlog, a ring of 4 KiB record slots), and
+;; a recovery — an open no live process holds — folds the newest ANCHOR and the records after it over the root's table
+;; and the atom blocks' root words. So this participant journals every commit as eve.atom's writer does, through eve's
+;; own eve.jlog (over eve.region on this host's mapped windows): the seq reserved after the old root is read and before
+;; the CAS (log order extends happens-before), a lost CAS's reservation written ABORT, a won one's record written — its
+;; delta [loc old new hash] keyed by the slot, or by the block as (- -1 block) for a block atom (FORMAT-DECISIONS §13), and
+;; its redo (the new blocks' bytes, flags and pointer column; the rows its holds touched) or, for a commit allocating in
+;; the coalesced class, NOREDO after a force — then the wait until the prefix watermark passes it (the record durable),
+;; and only then the old root let go. A block atom's making is a COMMIT keyed by the block (old CLAIMED, new NIL) whose
+;; redo is the block itself, durable before the atom can be named. A reservation past half the ring checkpoints first,
+;; and close! checkpoints as eve's close does.
+
+(defn- jl [d] (:log (:journal d)))
+
+(declare jlog-reserve!)
+
+(defn- loc-name-hash
+  "The name hash of the atom at loc: a slot's second word, a block's +8 word (eve.atom atom-name-hash)."
+  [d loc]
+  (if (block-loc? loc)
+    (mmap/load-i32 (+ (blk d (loc-block loc)) ATOM_BLOCK_HASH))
+    (mmap/load-i32 (+ (slot-ptr d loc) 4))))
+
+(defn- force-domain!
+  "Every window of the domain forced to its file (the host's msync): eve.atom jlog-force-domain!'s whole-domain force."
+  [d]
+  (doseq [w (concat [(:root d) (:c6 d)] (:data d) (:bm d) (apply concat (:desc d)))]
+    (vm/sync! (:addr w) (min (:len w) (vm/file-size w)))))
+
+(defn- jl-stale [d] (fn [w] (stale? d w)))
+
+(defn- jlog-await!
+  "Return once the log's prefix watermark has passed seq (eve.jlog/await-durable!: this process forces what is ready; a
+   dead writer's hole is voided after a whole-domain force)."
+  [d seq]
+  (jlog/await-durable! (jl d) seq (jl-stale d) HEARTBEAT_MS (fn [] (force-domain! d))))
+
+(defn- jlog-write!
+  "Write the record of the cnt seqs from seq this process reserved (body split over them, each part its own CRC-checked
+   record) and release the slots (eve.atom jlog-write!). false when a resolver voided a slot of the run first (this
+   process was judged dead while alive): what it won is written ABORT."
+  [d seq kind label body cnt]
+  (let [log (jl d)
+        me (:slot d)
+        seqs (mapv (fn [i] (i32/i32 (+ seq i))) (range cnt))
+        won (mapv (fn [x] (jlog/claim-seal! log x me)) seqs)
+        ok? (every? true? won)
+        parts (if (and ok? (> cnt 1)) (jlog/split-body body cnt) [body])]
+    (dotimes [i cnt]
+      (let [x (nth seqs i)]
+        (when (nth won i)
+          (jlog/write-slot! log x (if ok?
+                                    (jlog/encode-record x kind label (:nonce log) (inc me) (nth parts i) (jlog/part-word i cnt))
+                                    (jlog/encode-record x jlog/K_ABORT 0 (:nonce log) (inc me) nil)))
+          (jlog/release! log x))))
+    ok?))
+
+(defn- reads-as-atom?
+  "Is so allocated and does it read as the atom block of name hash h (kind byte 0x21; eve.atom reads-as-atom?)?"
+  [d so h]
+  (and (= 0 (so-class so)) (alloc/allocated? (:sio d) so)
+       (= ATOM_KIND (mmap/u8 (blk d so))) (= h (mmap/load-i32 (+ (blk d so) ATOM_BLOCK_HASH)))))
+
+(defn- jlog-checkpoint!
+  "A checkpoint (eve.atom jlog-checkpoint!): reserve a run of seqs as wide as the anchor can be, wait until every seq
+   before it is durable, force the whole domain, then write an ANCHOR there — the newest anchor's table folded with every
+   delta between, and a statement of every live block atom's root word (BLK1: the newest anchor's statements folded with
+   the deltas keyed by block, less the atoms the tally freed) — wait until it is durable and advance the anchor."
+  [d]
+  (let [log (jl d)
+        bound (+ (count (jlog/anchor-blocks (jlog/read-anchor log (jlog/anchor-seq log)))) (:n log))
+        cnt (jlog/parts-for (jlog/anchor-max-bytes bound))
+        _ (when (> cnt (quot (:n log) 2))
+            (throw (ex-info (str "eve.jlog: an anchor stating this domain's block atoms takes " cnt " slots, past half the log's "
+                                 (:n log) ": the domain needs a larger :jlog-slots")
+                            {:slots cnt :log-slots (:n log)})))
+        seq (jlog-reserve! d true cnt)]
+    (jlog-await! d (i32/i32 (dec seq)))
+    (force-domain! d)
+    (let [a (jlog/anchor-seq log)
+          anchor (jlog/read-anchor log a)
+          recs (loop [x (i32/i32 (+ a (or (:cnt anchor) 1))) acc []]
+                 (if (= x seq) acc (recur (i32/i32 (inc x)) (conj acc (jlog/read-record log x)))))
+          lrecs (jlog/logical (remove nil? recs))
+          [table label] (jlog/fold anchor lrecs)
+          rids (jlog/fold-rids anchor lrecs)
+          blocks (into [] (keep (fn [[loc [root h]]] (when (reads-as-atom? d (loc-block loc) h) [loc root h])))
+                       (sort-by key (jlog/fold-blocks anchor lrecs)))]
+      (when (jlog-write! d seq jlog/K_ANCHOR label (jlog/encode-anchor-body table rids blocks) cnt)
+        (jlog-await! d (i32/i32 (+ seq (dec cnt))))
+        (jlog/advance-anchor! log seq)))))
+
+(defn- jlog-reserve!
+  "This process's next cnt consecutive seqs (the first answered; eve.atom jlog-reserve!). A commit may fill the ring to
+   half its slots past the newest anchor; at that mark it runs a checkpoint first (checkpoint? true: the checkpoint's own
+   reservation, which may use the other half)."
+  [d checkpoint? cnt]
+  (let [log (jl d)
+        room (if checkpoint? (:n log) (quot (:n log) 2))
+        gate (fn [t] (< (i32/i32 (- t (jlog/anchor-seq log))) room))]
+    (loop [i 0]
+      (let [r (jlog/reserve-run! log (:slot d) cnt (jl-stale d) HEARTBEAT_MS gate)]
+        (cond (not= :full r) (:seq r)
+              checkpoint? (do (when (> i 100) (Thread/sleep 1)) (recur (inc i)))
+              :else (do (jlog-checkpoint! d) (recur (inc i))))))))
+
+(defn- desc-word [row k] (slab/region-load-i32 (nth row k) (nth row (inc k))))
+
+(defn- jlog-plan
+  "How a commit is logged, decided before its CAS, after the hold of its new root (eve.atom jlog-plan): {:cnt :kept
+   :pins} — kept the blocks the attempt allocated that a holder took (the new root reaches them), pins the other rows its
+   holds touched, cnt the slots their redo takes — or :fallback (NOREDO after a force): an allocation in the coalesced
+   class, or a redo past a quarter of the ring."
+  [d allocs touches]
+  (let [sio (:sio d)
+        log (jl d)
+        mine (set allocs)]
+    (if (some (fn [so] (= 6 (so-class so))) allocs)
+      :fallback
+      (let [kept (filterv (fn [so] (when-let [row (alloc/desc-row sio so)]
+                                     (not= 0 (bit-and (desc-word row 2) tally/F_PUB))))
+                          allocs)
+            pins (filterv (fn [so] (and (not (contains? mine so)) (alloc/desc-row sio so))) (distinct touches))
+            body (+ 24 (reduce + 0 (map (fn [so] (+ 16 (nth SIZES (so-class so)))) kept)) (* 8 (count pins)))
+            cnt (max 1 (quot (+ body (dec jlog/REC_MAX_BODY)) jlog/REC_MAX_BODY))]
+        (if (> cnt (quot (:n log) 4)) :fallback {:cnt cnt :kept kept :pins pins})))))
+
+(defn- jlog-redo
+  "A commit's redo from its plan (eve.atom jlog-redo): [blocks pins] — each kept block with its bytes, flags and pointer
+   column (W1-W3); each pinned row (W4)."
+  [d kept pins]
+  (let [sio (:sio d)]
+    [(mapv (fn [so]
+             (let [row (alloc/desc-row sio so)]
+               {:off so :flags (desc-word row 2) :pointer (desc-word row 4)
+                :bytes (slab/read-bytes sio so 0 (nth SIZES (so-class so)))}))
+           kept)
+     (mapv (fn [so] {:off so :flags 0}) pins)]))
+
+(defn- jlog-commit!
+  "A won commit, after its CAS and epoch bump (label): its record over the cnt seqs from seq — COMMIT with the redo, or
+   NOREDO for a fallback (forced before its CAS) — then the wait until the watermark passes it, then the old root let go
+   (eve.atom jlog-commit!, one commit a boundary). A record a resolver voided (this process judged dead) is replaced by
+   a checkpoint, whose forced domain and ANCHOR cover the commit."
+  [d seq cnt label loc old-ptr new-ptr plan fallback?]
+  (let [sio (:sio d)
+        delta {:slot loc :old old-ptr :new new-ptr :hash (loc-name-hash d loc)}
+        body (if fallback?
+               (jlog/encode-commit-body delta nil nil nil)
+               (let [[blocks pins] (jlog-redo d (:kept plan) (:pins plan))] (jlog/encode-commit-body delta blocks pins nil)))]
+    (if (jlog-write! d seq (if fallback? jlog/K_NOREDO jlog/K_COMMIT) label body cnt)
+      (jlog-await! d (i32/i32 (+ seq (dec cnt))))
+      (jlog-checkpoint! d))
+    (tally/drop-root! sio old-ptr (park-fn d))))
+
+(defn- jlog-abort!
+  "A lost CAS's reservation of cnt slots: an ABORT record in each (the watermark forces them with their neighbours)."
+  [d seq cnt]
+  (dotimes [i cnt] (jlog-write! d (i32/i32 (+ seq i)) jlog/K_ABORT 0 nil 1)))
+
+(defn- jlog-note-block!
+  "An atom block made (FORMAT-DECISIONS §13), its fields written and its count taken: a COMMIT record keyed by the
+   block — old CLAIMED, new NIL, its name hash — whose redo is the block itself (its 32 bytes, flags and pointer column),
+   durable before the atom is used (eve.atom jlog-note-block!)."
+  [d so]
+  (let [x (jlog-reserve! d false 1)
+        loc (block-loc so)
+        [blocks pins] (jlog-redo d [so] [])]
+    (jlog-write! d x jlog/K_COMMIT (mmap/load-i32 (root-addr d ROOT_EPOCH))
+                 (jlog/encode-commit-body {:slot loc :old CLAIMED :new NIL :hash (loc-name-hash d loc)} blocks pins nil) 1)
+    (jlog-await! d x)))
+
+;; ── opening a journaled domain: the recovery hold and recovery (eve.atom jlog-open!, eve-mmap-journal-plan §4.4) ──
+;; A joiner takes the recovery hold (ROOT_HOLD = HOLD_RECOVERING: writes and slot claims back off while it is set) and
+;; judges the domain's liveness under it. A live domain is joined as it stands. One no process holds is recovered from
+;; its log (doc/jlog-redo-spec.md §6): the newest ANCHOR and the prefix after it folded into the root's table, each
+;; COMMIT's redo replayed in log order (block bytes, bitmap bits, flags and pointer columns; every row it names pinned
+;; at CPERM), the block atoms' root words laid as the anchor states them and as the prefix's deltas keyed by block move
+;; them, the domain forced, the table and epoch installed, the records past the prefix voided, the reservation state
+;; rebuilt, and a fresh ANCHOR laid down; then this process's slot is claimed inside the hold.
+
+(def ^:private RECOVERY_DRAIN_MS 1000)
+
+(defn- with-recovery-hold
+  "Run (f) holding the domain's recovery hold (eve.atom with-recovery-hold*, a lock-free host): taken by CAS once the
+   hold is clear (a dead holder's is cleared by wait-hold-clear!), then up to RECOVERY_DRAIN_MS for the writes already
+   in flight to finish; the hold let go after (f), whatever it throws."
+  [d f]
+  (let [h (root-addr d ROOT_HOLD)]
+    (loop []
+      (wait-hold-clear! d)
+      (if (= 0 (mmap/cas-i32! h 0 HOLD_RECOVERING))
+        (try
+          (let [t0 (System/currentTimeMillis)]
+            (loop [i 0]
+              (when (and (pos? (mmap/load-i32 (root-addr d ROOT_INFLIGHT)))
+                         (< (- (System/currentTimeMillis) t0) RECOVERY_DRAIN_MS))
+                (when (> i 100) (Thread/sleep 1))
+                (recur (inc i)))))
+          (f)
+          (finally (mmap/cas-i32! h HOLD_RECOVERING 0)))
+        (recur)))))
+
+(defn- domain-live?
+  "Any worker slot ACTIVE with a fresh heartbeat: a process holds this domain open right now (eve.atom domain-live?)."
+  [d]
+  (loop [i 0]
+    (cond (>= i MAX_WORKERS) false
+          (and (= 1 (mmap/load-i32 (ws-addr d i 0))) (not (stale? d i))) true
+          :else (recur (inc i)))))
+
+(defn- lay-block-word!
+  "The root word of the atom block at loc set to root where the block still reads as that atom (eve.atom
+   lay-block-word!): recovery's write of a word the log states."
+  [d loc root h]
+  (let [so (loc-block loc)]
+    (when (reads-as-atom? d so h)
+      (mmap/store-i32! (+ (blk d so) ATOM_BLOCK_PTR) root))))
+
+(defn- replay-block-delta!
+  "Recovery's replay of one delta keyed by block, in log order after the redo of the records before it (eve.atom
+   replay-block-delta!): the block's +4 word set to the delta's new root — only past the block's newest making record
+   (born: block key -> seq) and only where the block still reads as that atom. A making record is its redo alone."
+  [d born delta x]
+  (let [loc (:slot delta)]
+    (when (and (neg? loc)
+               (not= (:old delta) CLAIMED)
+               (let [b (get born loc)] (or (nil? b) (pos? (i32/i32 (- x b))))))
+      (lay-block-word! d loc (:new delta) (:hash delta)))))
+
+(defn- root-table-bytes
+  "The root's atom table (jlog/TABLE_BYTES from ATOM_TABLE) as a byte array, what an ANCHOR states."
+  [d]
+  (let [a (root-addr d ATOM_TABLE) n jlog/TABLE_BYTES b (byte-array n)]
+    (loop [i 0] (when (< i n) (aset b i (unchecked-byte (mmap/u8 (+ a i)))) (recur (inc i))))
+    b))
+
+(defn- jlog-anchor-fresh!
+  "A fresh ANCHOR of the root's table (with rids and block statements, recovery's folds) at the log's tail, written by
+   no worker (writer 0), forced, the anchor advanced (eve.atom jlog-anchor-fresh!). Run under the recovery hold."
+  [d log rids blocks]
+  (let [body (jlog/encode-anchor-body (root-table-bytes d) rids blocks)
+        cnt (jlog/parts-for (alength body))
+        x (:seq (jlog/reserve-run! log 0 cnt (fn [_] false) HEARTBEAT_MS nil))
+        parts (if (> cnt 1) (jlog/split-body body cnt) [body])
+        label (mmap/load-i32 (root-addr d ROOT_EPOCH))]
+    (dotimes [i cnt]
+      (let [s (i32/i32 (+ x i))]
+        (jlog/claim-seal! log s 0)
+        (jlog/write-slot! log s (jlog/encode-record s jlog/K_ANCHOR label (:nonce log) 0 (nth parts i) (jlog/part-word i cnt)))
+        (jlog/release! log s)))
+    (jlog/force-through! log)
+    (jlog/advance-anchor! log x)
+    x))
+
+(defn- jlog-replay!
+  "Recovery of a log under the recovery hold, no live writer (eve.atom jlog-replay!; doc/jlog-redo-spec.md §6)."
+  [d log]
+  (let [sio (:sio d)
+        [anchor & recs] (jlog/recovery-prefix log)
+        lrecs (jlog/logical recs)
+        e-root (mmap/load-i32 (root-addr d ROOT_EPOCH))
+        ;; each atom block's newest making record in the prefix (FORMAT-DECISIONS §13): its present life starts there
+        born (reduce (fn [m rec]
+                       (let [b (:body rec)]
+                         (if (and (= jlog/K_COMMIT (:kind rec)) (neg? (jlog/body-slot b)) (= CLAIMED (jlog/body-old b)))
+                           (assoc m (jlog/body-slot b) (:seq rec))
+                           m)))
+                     {} lrecs)]
+    (when anchor
+      ;; every block atom's root word as the anchor states it, before the prefix replays over it
+      (doseq [[loc root h] (jlog/anchor-blocks anchor)]
+        (lay-block-word! d loc root h))
+      (doseq [rec lrecs]
+        (when (or (= jlog/K_COMMIT (:kind rec))
+                  ;; a delta-only record keyed by block (a forced commit's) is replayed onto its block too
+                  (and (= jlog/K_NOREDO (:kind rec)) (neg? (jlog/body-slot (:body rec)))))
+          (let [body (jlog/decode-commit-body (:body rec))]
+            (doseq [{:keys [off flags pointer bytes]} (:blocks body)]
+              (slab/write-bytes! sio off 0 bytes)
+              (alloc/mark-allocated! sio off)
+              (when-let [row (alloc/desc-row sio off)]
+                (slab/region-store-i32! (nth row 2) (nth row 3) flags)
+                (slab/region-store-i32! (nth row 4) (nth row 5) pointer)
+                (slab/region-store-i32! (nth row 0) (nth row 1) tally/CPERM)))
+            (doseq [p (:pins body)]
+              (when-let [row (alloc/desc-row sio (:off p))]
+                (slab/region-store-i32! (nth row 0) (nth row 1) tally/CPERM)))
+            (replay-block-delta! d born body (:seq rec)))))
+      (force-domain! d)
+      (let [[table label] (jlog/fold anchor lrecs)
+            a (root-addr d ATOM_TABLE)]
+        (dotimes [i (alength table)] (mmap/u8! (+ a i) (bit-and (aget table i) 255)))
+        (mmap/store-i32! (root-addr d ROOT_EPOCH) (if (pos? (i32/i32 (- label e-root))) label e-root))
+        (vm/sync! (:addr (:root d)) (min (:len (:root d)) (vm/file-size (:root d))))))
+    (let [nxt (if anchor
+                ;; the prefix follows the anchor's run of slots
+                (i32/i32 (+ (:seq anchor) (:cnt anchor) (count recs)))
+                (i32/i32 (inc (or (jlog/max-seq (keep (fn [i] (jlog/read-slot log i)) (range (:n log)))) -1))))]
+      ;; records at or past nxt were never acknowledged: voided before anything new is written there
+      (jlog/void-from! log nxt)
+      (jlog/rebuild-header! log nxt)
+      (jlog-anchor-fresh! d log
+                          (when anchor (jlog/fold-rids anchor lrecs))
+                          (when anchor
+                            (into [] (keep (fn [[loc [root h]]] (when (reads-as-atom? d (loc-block loc) h) [loc root h])))
+                                  (sort-by key (jlog/fold-blocks anchor lrecs)))))
+      (mmap/load-i32 (root-addr d ROOT_EPOCH)))))
+
+(defn- jlog-recover!
+  "Recovery of a non-live journaled domain under the recovery hold (eve.atom jlog-recover!): a leaked in-flight count
+   repaired, the log opened (or laid down fresh when its creator died before its magic), its prefix replayed, this
+   process's slot claimed inside the hold. {:log :slot}. A legacy <base>.journal is eve's to migrate: refused here."
+  [d jlp]
+  (mmap/store-i32! (root-addr d ROOT_INFLIGHT) 0)
+  (when-let [w (vm/try-map-file! (str (:base d) ".journal") 4096 {})]
+    (vm/unmap! w)
+    (throw (ex-info "eve-disk: a legacy .journal beside the domain: an eve process migrates it" {:base (:base d)})))
+  (let [log (if (not= 0 (jlog/magic jlp)) (jlog/open jlp HEARTBEAT_MS nil) (jlog/create! jlp {}))]
+    (jlog-replay! d log)
+    {:log log :slot (claim-worker-slot! d)}))
+
 (defn- swap-attempt!
   "One swap attempt, run in flight: [:ok new-ptr] when its CAS lands (or nothing changed), [:retry nil] when another
    writer's did. The slot holds the new root before its CAS; a won CAS lets the old root go, a lost one its own new
    root and every block the attempt allocated that no holder took (eve.atom swap-attempt!'s three moves). The CAS word
-   pa is a slot's or an atom block's +4 (FORMAT-DECISIONS §13: the slot protocol on the block's word). No commit-log
-   record is written for either: this participant writes none on a journaled domain (eve.jlog), as before §13."
+   pa is a slot's or an atom block's +4 (FORMAT-DECISIONS §13: the slot protocol on the block's word). On a journaled
+   domain the commit is logged as eve.atom's is (the journal section above): its seq reserved before the CAS, an ABORT
+   for a lost one, the record and the wait for it to be durable before the old root goes."
   [d loc pa op]
   (refresh! d)
   (pin! d)
@@ -1528,15 +1878,30 @@
                   (throw e)))]
     (if (= nw old)
       (do (unpin! d) [:ok nw])
-      (let [_ (tally/hold-root! sio nw)
+      (let [journaled? (some? (:journal d))
+            ;; the rows the hold touches (eve.tally *touches*): a journaled commit's pins
+            touches (atom [])
+            _ (if journaled?
+                (binding [tally/*touches* touches] (tally/hold-root! sio nw))
+                (tally/hold-root! sio nw))
+            plan (when journaled? (jlog-plan d @(:allocs ctx) @touches))
+            fallback? (= :fallback plan)
+            jcnt (if (map? plan) (:cnt plan) 1)
+            ;; the fallback (NOREDO): what the commit wrote forced before its CAS can publish it
+            _ (when fallback? (force-domain! d))
+            ;; the log seq, after the old root was read and before the CAS
+            jseq (when journaled? (jlog-reserve! d false jcnt))
             w (mmap/cas-i32! pa old nw)]
         (if (= w old)
-          (do (mmap/add-i32! (root-addr d ROOT_EPOCH) 1)
-              (tally/drop-root! sio old (park-fn d))
-              (unpin! d)
-              (flush-retires! d)
-              [:ok nw])
-          (do (tally/drop-root! sio nw (park-fn d))
+          (let [label (i32/i32 (inc (mmap/add-i32! (root-addr d ROOT_EPOCH) 1)))]
+            (if journaled?
+              (jlog-commit! d jseq jcnt label loc old nw plan fallback?)
+              (tally/drop-root! sio old (park-fn d)))
+            (unpin! d)
+            (flush-retires! d)
+            [:ok nw])
+          (do (when journaled? (jlog-abort! d jseq jcnt))
+              (tally/drop-root! sio nw (park-fn d))
               (tally/free-unheld! sio @(:allocs ctx))
               (unpin! d)
               [:retry nil]))))))
@@ -1681,8 +2046,7 @@
 ;; A block is held like any block (eve.tally): by each value whose bytes reference it, by the registry's map for a named
 ;; atom (for good), and by its maker for an anonymous one — this host has no GC hook, so that count is never let go and
 ;; the atom lives as long as its domain (eve.atom handle-token where eve.gc/available? is false: the leak direction,
-;; never a use-after-free). No commit-log record is written for a block's making or its commits: this participant
-;; writes none on a journaled domain (eve.jlog), for a slot or a block.
+;; never a use-after-free). On a journaled domain a block's making is a record of the commit log (jlog-note-block!).
 
 (defn- alloc-atom-block!
   "One class-0 block for an atom (an atom block is never another class's), growing class 0 as alloc-in! does."
@@ -1705,6 +2069,8 @@
     (mmap/store-i32! (+ a ATOM_BLOCK_HASH) name-hash)    ;; +8
     (loop [o 12] (when (< o ATOM_BLOCK_BYTES) (mmap/store-i32! (+ a o) 0) (recur (+ o 4))))
     (tally/hold! (:sio d) so :atom)
+    ;; on a journaled domain the block's making is logged and durable before anything can name it (jlog-note-block!)
+    (when (:journal d) (jlog-note-block! d so))
     so))
 
 (defn- drop-block-count!

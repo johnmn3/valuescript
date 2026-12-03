@@ -60,10 +60,18 @@ the count moves with the node, exact while that node has one holder; a node anot
 it, let the atom go once more than it is held. The re-mint closes all three.
 
 **Journaled domains.** eve's disk domains are journaled by default (`persistent-atom-domain`: `<base>.jlog`, eve's
-doc/jlog-redo-spec.md). This participant writes no commit-log record — for a slot commit, a block commit or a block's
-making — as before §13. Live, that is invisible: every participant reads the words. A recovery (an open no live process
-holds) replays the log's view over the table and the block words, so this participant's commits since the last logged
-commit of that atom are lost then, and the blocks it freed after them may be the ones the restored root names.
+doc/jlog-redo-spec.md), and a recovery (an open no live process holds) folds the log's newest anchor and the records
+after it over the root's table and the atom blocks' root words. So this participant journals its commits through eve's
+own `eve.jlog` (over `eve.region` on these windows), as `eve.atom`'s writer does: the seq reserved after the old root is
+read and before the CAS, ABORT for a lost CAS, the COMMIT — its delta keyed by the slot, or by the block as `(- -1 block)`,
+and the redo of its new blocks and touched rows — or NOREDO after a force when it allocates in the coalesced class; then
+the wait until the prefix watermark passes it (the host's msync, `OP_SYNC`), and only then the old root let go. A block
+atom's making is its own COMMIT, durable before the atom can be named; a reservation past half the ring checkpoints
+first, and `close!` checkpoints as eve's close does (an ANCHOR with the BLK1 block statements, then the reader map and
+the root forced). Its open is eve's joiner's: under the recovery hold (`ROOT_HOLD` =
+`HOLD_RECOVERING`) a live domain is joined as it stands, and one no live process holds is recovered first — the prefix's
+redo replayed, the table and the block words laid, the records past the prefix voided, a fresh ANCHOR — before its slot
+is claimed inside the hold. A legacy `<base>.journal` is left to an eve process to migrate (the open refuses).
 
 ## The doorbell page (little-endian)
 

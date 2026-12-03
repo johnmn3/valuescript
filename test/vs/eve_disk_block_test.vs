@@ -127,6 +127,20 @@
           (is (= {:moved :on} (ed/value outer)) "every refused store left the value as it was")
           (is (= 1 (ed/atom-count inner))))))))
 
+(deftest lists-read-back
+  ;; read-coll's list loop carries a memory read; until jit_wasm.vs's carry marks left F3r's interval-floor keys
+  ;; (w5-cxmark, 2026-12-02, 8659cf2600) its recur kept that local at keep index 2147483646 and the kernel's
+  ;; tally_keep_set trapped `unreachable` on every list read — eve's round-trip values among them. It passes once the
+  ;; pair this file is compiled by carries that emitter.
+  (with-domain "lists"
+    (fn [d _]
+      (let [a (ed/named-atom d "l/a")]
+        (ed/reset-value! a (list 1 2 3))
+        (is (= '(1 2 3) (ed/value a)) "a list as the root")
+        (ed/reset-value! a {:l (list 1 2 3) :by {"x" {:seq (list 2 4 6) :tags #{:a}}}})
+        (is (= {:l '(1 2 3) :by {"x" {:seq '(2 4 6) :tags #{:a}}}} (ed/value a)) "lists inside maps")
+        (is (= '(2 4 6) (ed/get-in* a [:by "x" :seq])) "a list read by path")))))
+
 (deftest an-atom-reference-reads-only-in-its-domain
   (testing "the scalar codec has no domain: a 0x21 reference names a block of the domain it is read from"
     (is (thrown-with-msg? Exception #"only inside its domain" (ed/eve-value [238 219 33 0 0 0 0])))))
