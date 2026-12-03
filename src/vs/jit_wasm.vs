@@ -11338,9 +11338,9 @@
 ;; a word below 65536 (nil or a raw scalar), or a block inside the slab whose typekey is not FLOAT64's (a NaN box is never
 ;; identical to itself, nor = to itself) — and = agrees there (a value is = to itself but for NaN). Any other case — two
 ;; different words, a FLOAT64 box, a word past the slab — takes the test as written, the call. Before, every test called
-;; prog:identical? (box_bool over ident_raw, its result decoded back to a flag): MEASURED (2026-12-03, pair
-;; c63dec768bb25dfd against main 0332e11c97bb8992, bench/levers/p10.clj, 7 processes a side) the kernel hunk alone moved
-;; P10's rows ×1.18 native, ×1.14 wasmtime (main → claw), the call and its box left in every iteration.
+;; prog:identical? (box_bool over ident_raw, its result decoded back to a flag): MEASURED (2026-12-03, bench/levers/p10.clj,
+;; main's pair against claw 351efa220034516f) the kernel hunk alone moved P10's rows ×1.18 native, ×1.14 wasmtime, the call
+;; and its box left in every iteration.
 ;; vs.wasm.backend's d-ident-test is the DSL twin
 (defn w5-ident-name? [test]   ;; :ident for identical?, :eq for = (core or the routed num-equals), else nil
   (let [cn (call-core-name test) fnm (uni-callee-name test)]
