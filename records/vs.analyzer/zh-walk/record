@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-walk
 source src/vs/analyzer.vs
-span sha256:4ad02d305ac019a810a297d967320f425dc50340f655da4e9c8d7e3f21f9de2d 977
-module fn fn.wasm sha256:90dc8854dc6fd2b36233feb75315a68d75fea4fe52c41ebe6dab950350159d8f 6066 kind=1
+span sha256:c4d03b03d2092bc554992a73e834939a4cd7f9167a0f20e00885cc6065e77ff9 1078
+module fn fn.wasm sha256:666f1b28488dd2bf2455bf5a10a2a54218cbf712392a450cd56582f20b922356 6712 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -17,19 +17,22 @@ leaf fn 10 "fn*"
 leaf fn 11 "vs.analyzer/zh-body-lit-wrap"
 leaf fn 12 "loop"
 leaf fn 13 "vs.analyzer/zh-loop-site"
-leaf fn 14 "vs.analyzer/zh-site"
-leaf fn 15 "reduce"
-leaf fn 16 "count"
-leaf fn 17 "last"
-leaf fn 18 "vs.analyzer/zh-sp-site"
-leaf fn 19 "vs.analyzer/f1-form-locals"
-leaf fn 20 "vs.analyzer/reader-accum-new"
-leaf fn 21 "vs.analyzer/zh-walk"
-leaf fn 22 "vs.analyzer/reader-accum-push"
-leaf fn 23 "vs.analyzer/make-list"
-leaf fn 24 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/sc-loop-site"
+leaf fn 15 "vs.analyzer/h8-loop-site"
+leaf fn 16 "vs.analyzer/zh-site"
+leaf fn 17 "reduce"
+leaf fn 18 "count"
+leaf fn 19 "last"
+leaf fn 20 "vs.analyzer/zh-sp-site"
+leaf fn 21 "vs.analyzer/rm-site"
+leaf fn 22 "vs.analyzer/f1-form-locals"
+leaf fn 23 "vs.analyzer/reader-accum-new"
+leaf fn 24 "vs.analyzer/zh-walk"
+leaf fn 25 "vs.analyzer/reader-accum-push"
+leaf fn 26 "vs.analyzer/make-list"
+leaf fn 27 "vs.analyzer/make-vector"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/zh-site-or-spine
 inline vs.analyzer/zh-walk-kids
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

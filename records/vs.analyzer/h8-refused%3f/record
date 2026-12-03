@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/h8-refused?
+source src/vs/analyzer.vs
+span sha256:b35d5e41a833963d1326867979638ac81f0475b90c4390b98dea9b3e168dc4a8 299
+module fn fn.wasm sha256:5eb39d409313b83fe5f343aa7c531f45e936f5a817169cd9b1ed101c96201de2 1369 kind=1
+leaf fn 0 "vs.analyzer/h8-refused-head?"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/h8-refused?"
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

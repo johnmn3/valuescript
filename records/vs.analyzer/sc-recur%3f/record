@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/sc-recur?
+source src/vs/analyzer.vs
+span sha256:194554c70c52c6c19ed762911783c8007fffa78cf21e90a4b20a77accb25d7da 112
+module fn fn.wasm sha256:737fe1e4a2861f84c04311a9c75c8fe5402a00a21c103f068210b44b724e8f69 1012 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "recur"
+leaf fn 3 "values-equal"
+inline vs.analyzer/zh-is?
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

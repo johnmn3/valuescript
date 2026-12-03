@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/sc-bv
+source src/vs/analyzer.vs
+span sha256:fbfd96911a23328496156d3cb02d51556e8f9258a95e542e95a5606a9dfa01c4 282
+module fn fn.wasm sha256:b3d7e2093a7997ddcf4dd2c0c68fc2f466dda90706192f15f8bf144aee7df41f 1140 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "values-equal"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-vector"
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

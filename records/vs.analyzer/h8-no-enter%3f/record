@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/h8-no-enter?
+source src/vs/analyzer.vs
+span sha256:cef849490702d9eac7ac4012814efeefc13a6d4a19826dbbc8533026bad27ca5 643
+module fn fn.wasm sha256:432f900969d2114c84c14a6e1214c58065018a66880f927ec731a83aa2fd5e18 3167 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "values-equal"
+leaf fn 4 "fn*"
+leaf fn 5 "letfn"
+leaf fn 6 "quote"
+leaf fn 7 "syntax-quote"
+leaf fn 8 "reify"
+leaf fn 9 "proxy"
+leaf fn 10 "deftype"
+leaf fn 11 "defrecord"
+leaf fn 12 "case"
+leaf fn 13 "case*"
+leaf fn 14 "var"
+leaf fn 15 "."
+leaf fn 16 ".."
+leaf fn 17 "new"
+leaf fn 18 "catch"
+leaf fn 19 "as->"
+leaf fn 20 "defmethod"
+leaf fn 21 "definterface"
+leaf fn 22 "defprotocol"
+leaf fn 23 "extend-type"
+leaf fn 24 "extend-protocol"
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

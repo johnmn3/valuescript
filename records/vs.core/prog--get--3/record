@@ -1,14 +1,14 @@
 vs-record 1
 name vs.core/prog--get--3
 source src/vs/core.vs
-span sha256:4ad57d105834449eed8b448256e5a16ac0ecf7803a377360df2628d9e0f7c68c 379
-module fn fn.wasm sha256:802099b5eebd884976171b60b432d8acdb7ce04cf558ff02856762c644bc4537 1583 kind=1
+span sha256:3936795d28716c767ef2a800c2d6b5e0d261ad54355de13a743d1bd607b1806f 381
+module fn fn.wasm sha256:611be8ed7f57ff3669398cc4c42fd1199dc1758a6b96eb3d8e4c3ed818237b15 1585 kind=1
 leaf fn 0 "vs.core/rt-kw?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-typed-kind"
 leaf fn 3 "less-than"
 leaf fn 4 "vs.core/rt-hm-get3"
-leaf fn 5 "vs.core/rt-int32?"
+leaf fn 5 "vs.core/rt-int-key?"
 leaf fn 6 "vs.core/rt-set?"
 leaf fn 7 "vs.core/rt-text?"
 leaf fn 8 "vs.core/rt-str-char-at"
@@ -20,4 +20,4 @@ leaf fn 13 "vs.core/-c2-get3"
 leaf fn 14 "vs.core/rt-call3"
 inline vs.core/prog-h-kw-door?
 layout value
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

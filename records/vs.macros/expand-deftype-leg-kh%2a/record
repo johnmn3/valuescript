@@ -1,58 +1,71 @@
 vs-record 1
 name vs.macros/expand-deftype-leg-kh*
 source src/vs/macros.vs
-span sha256:b63dd79e64c592f302b17e62633b5787a1ae0f8c79b214a4c9a6dcae40168219 4569
-module fn fn.wasm sha256:649dff7032a9d3b4e76b9c29d6b1cb573659cec29ef43a34ed98e4f4cff873bd 14751 kind=1
+span sha256:d503fe4106a617bb1d0a780b103018834e9e681de3c4f71e5e2bf5e4f926b70a 6991
+module fn fn.wasm sha256:8ade3cabed0b901f94210a15e173adf4ed8b2a9dbb9fd873e42fbf3933a9e134 16176 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-leg-field-names"
 leaf fn 2 "vs.form-runtime/formCount"
 leaf fn 3 "prog-h-field-cell"
 leaf fn 4 "vs.macros/-strict-eq"
 leaf fn 5 "values-equal"
-leaf fn 6 "vs.macros/-leg-layout"
-leaf fn 7 "vs.core/rt-type-word"
-leaf fn 8 "vs.macros/-tail-of"
-leaf fn 9 "vs.macros/-leg-field-impls-l"
-leaf fn 10 "--vs-new"
-leaf fn 11 "str"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs-type"
-leaf fn 14 "vs.reader-host/keyword"
-leaf fn 15 "vs.kernel-collections/reader_accum_new"
-leaf fn 16 "vs.kernel-collections/reader_accum_push"
-leaf fn 17 "vs.macros/-leg-coerce"
-leaf fn 18 "vs.form-runtime/isVector"
-leaf fn 19 "vs.form-runtime/isList"
-leaf fn 20 "vs.form-runtime/makeList"
-leaf fn 21 "def"
-leaf fn 22 "prog-h-type-def!"
-leaf fn 23 "vs.core"
-leaf fn 24 "do"
-leaf fn 25 "--vs-shape"
-leaf fn 26 "prog-h-type-shape!"
-leaf fn 27 "vs.form-runtime/makeVector"
-leaf fn 28 "vs.macros/-leg-hint-codes"
-leaf fn 29 "defn"
-leaf fn 30 "vs.macros/-leg-slab-body"
-leaf fn 31 "rt-typed-t"
-leaf fn 32 "vs.reader-host/makeMap"
-leaf fn 33 "->"
-leaf fn 34 "m__vsrec"
-leaf fn 35 "e__vsrec"
-leaf fn 36 "--vs-new-ext"
-leaf fn 37 "prog-h-rec-ext"
-leaf fn 38 "extend-type"
-leaf fn 39 "clojure.core"
-leaf fn 40 "vs-inline"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/makeVector"
+leaf fn 11 "vs.macros/-leg-layout"
+leaf fn 12 "vs.core/rt-type-word"
+leaf fn 13 "vs.macros/-tail-of"
+leaf fn 14 "vs.macros/-leg-field-impls-l"
+leaf fn 15 "--vs-new"
+leaf fn 16 "str"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "vs-type"
+leaf fn 19 "vs.reader-host/keyword"
+leaf fn 20 "vs.macros/-leg-coerce"
+leaf fn 21 "vs.form-runtime/makeList"
+leaf fn 22 "def"
+leaf fn 23 "prog-h-type-def!"
+leaf fn 24 "vs.core"
+leaf fn 25 "s__vsrec"
+leaf fn 26 "rt-struct-get"
+leaf fn 27 "defn"
+leaf fn 28 "--vs-mat"
+leaf fn 29 "rt-typed-t"
+leaf fn 30 "vs.reader-host/makeMap"
+leaf fn 31 "do"
+leaf fn 32 "--vs-shape"
+leaf fn 33 "prog-h-type-shape!"
+leaf fn 34 "vs.macros/-leg-hint-codes"
+leaf fn 35 "prog-h-rec-shape!"
+leaf fn 36 "vs.macros/-leg-slab-body"
+leaf fn 37 "->"
+leaf fn 38 "vs.macros/-acc-into"
+leaf fn 39 "vs.macros/-make-list"
+leaf fn 40 "vs.macros/-list4"
 leaf fn 41 "vs.macros/-acc-push"
-leaf fn 42 "vs.macros/-make-list"
+leaf fn 42 "m__vsrec"
+leaf fn 43 "vs.macros/-sym"
+leaf fn 44 "e__vsrec"
+leaf fn 45 "--vs-new-ext"
+leaf fn 46 "vs.macros/-leg-syms"
+leaf fn 47 "vs.macros/-make-vector"
+leaf fn 48 "prog-h-rec-ext"
+leaf fn 49 "vs.macros/-acc1"
+leaf fn 50 "extend-type"
+leaf fn 51 "vs.macros/-core-sym"
+leaf fn 52 "vs.macros/-acc2"
+leaf fn 53 "vs-inline"
+leaf fn 54 "vs.macros/-kw"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc1
 inline vs.macros/-acc2
 inline vs.macros/-acc3
-inline vs.macros/-core-sym
+inline vs.macros/-acc4
+inline vs.macros/-acc5
 inline vs.macros/-kw
 inline vs.macros/-leg-in?
 inline vs.macros/-leg-slab?
@@ -65,5 +78,7 @@ inline vs.macros/-make-map
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-val-eq
+inline vs.macros/-vec0
+inline vs.macros/-vec1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

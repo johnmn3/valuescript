@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog-h-rec-key
+source src/vs/core.vs
+span sha256:20db68fd2f721084b212d9ff02541f22b8b4eca8152054d8430c5613a124ee76 117
+module fn fn.wasm sha256:24de6912c780d909d17c48288fb02eaa6766977a55117dfefd6c3add54cc267f 639 kind=1
+leaf fn 0 "vs.core/rt-kw?"
+leaf fn 1 "vs.core/prog--namespace--1"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/prog--name--1"
+leaf fn 4 "vs.core/rt-nil"
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

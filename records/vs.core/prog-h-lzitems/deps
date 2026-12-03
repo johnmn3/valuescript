@@ -15,6 +15,7 @@ vs.core/rt-items
 vs.core/rt-lazy?
 vs.core/rt-map?
 vs.core/rt-nil?
+vs.core/rt-rec-struct?
 vs.core/rt-scat
 vs.core/rt-seqkind
 vs.core/rt-text?

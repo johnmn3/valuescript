@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/h8-refused-head?
+source src/vs/analyzer.vs
+span sha256:99910ccb44abeec16483c0b6035f83474a66dd6e12bfcf2312f2cb33a56e348c 452
+module fn fn.wasm sha256:004180ac303597aa45bdb6682966d3c9a787915496ab9f63d4aa7ac60bb4d2e5 1970 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "binding"
+leaf fn 3 "values-equal"
+leaf fn 4 "with-redefs"
+leaf fn 5 "with-redefs-fn"
+leaf fn 6 "alter-var-root"
+leaf fn 7 "def"
+leaf fn 8 "intern"
+leaf fn 9 "set!"
+leaf fn 10 "defn"
+leaf fn 11 "defonce"
+leaf fn 12 "eval"
+leaf fn 13 "load-string"
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

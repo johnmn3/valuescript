@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_seals
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2fee8caff50022abfa5ca74b6038c05608c9109d93d18269520b8a5724f7ef58 105
-module kbody k1.body sha256:e606c67c0a2840ffcc3c56ba0256bc2dd253895bf660de84ad9f97ef4f2237be 7 mode=k1
+module kbody k1.body sha256:80b6ffb23495279e132d23d98282909a4f83f46869e1175f886f1f0ffed6e6f1 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-seals"
 layout kernel
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

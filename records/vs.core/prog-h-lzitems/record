@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-lzitems
 source src/vs/core.vs
-span sha256:eca8c98ece6414eba3af06f6a58de7f68c7a6ad5dc41fd1e0d09b5a264a48412 1256
-module fn fn.wasm sha256:b1dcfa1f6ba018c550dfbc118ee5caa43db52aafe2d749563cc9424811cb7461 2008 kind=1
+span sha256:5d7a3fa9db11a59046c1d4853654034b1a44424b0289fc401e038b30f9e07c48 1404
+module fn fn.wasm sha256:e7acc826640f8605aa704698cf2a6fbede9da625b4c34b6aa2fe53530c578dc3 2132 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-seqkind"
 leaf fn 2 "vs.core/rt-text?"
@@ -21,11 +21,12 @@ leaf fn 14 " vs-line-range-lines"
 leaf fn 15 "vs.core/line-view?"
 leaf fn 16 "vs.core/flat-map?"
 leaf fn 17 "vs.core/flat-map-items"
-leaf fn 18 "java.lang.IllegalArgumentException"
-leaf fn 19 "Don't know how to create ISeq from: "
-leaf fn 20 "vs.core/prog-h-class-name"
-leaf fn 21 "vs.core/rt-scat"
-leaf fn 22 "vs.core/prog-h-throwable"
-leaf fn 23 "throw-error"
+leaf fn 18 "vs.core/rt-rec-struct?"
+leaf fn 19 "java.lang.IllegalArgumentException"
+leaf fn 20 "Don't know how to create ISeq from: "
+leaf fn 21 "vs.core/prog-h-class-name"
+leaf fn 22 "vs.core/rt-scat"
+leaf fn 23 "vs.core/prog-h-throwable"
+leaf fn 24 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

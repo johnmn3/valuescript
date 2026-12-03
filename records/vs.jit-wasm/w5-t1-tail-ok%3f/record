@@ -1,0 +1,32 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-tail-ok?
+source src/vs/jit_wasm.vs
+span sha256:c8f606e9161d10dcad9a6ac283953f352e84d9f06fadcf7ad51658e583412526 1232
+module fn fn.wasm sha256:d1bff00533dc1607cf9db0fc68eeb42564a1c0cde256a3ac2221d9c2c30fe8db 3818 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/-ir-node-block?"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/-ir-slab-get"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "vs.jit-wasm/w5-recur-arg"
+leaf fn 6 "vs.jit-wasm/w5-t1-feed-ok?"
+leaf fn 7 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 8 "test"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "then"
+leaf fn 11 "vs.jit-wasm/w5-t1-tail-ok?"
+leaf fn 12 "else"
+leaf fn 13 "forms"
+leaf fn 14 "bindings"
+leaf fn 15 "body"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/ir-if-else
+inline vs.jit-wasm/ir-if-test
+inline vs.jit-wasm/ir-if-then
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/recur-argc
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

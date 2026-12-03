@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-loop-at
 source src/vs/jit_wasm.vs
-span sha256:36f5f222166b45f1b81bb3912d3c0ab0769ac143ae679a591d2b50477a9876cb 254
-module fn fn.wasm sha256:a2c2224eecbd5ef67f1771fe96a58a85cd2e2c32f953f8b7f766779f4068eed0 2268 kind=1
+span sha256:fddb5d29b717f5ebd240b864bd6a3c600eecaec9784aa6a914fcd607cce910d3 366
+module fn fn.wasm sha256:ad24e17d68380033e136d734ed22ddf173fa44bb8c70150e327c09d3bf119cef 2393 kind=1
 leaf fn 0 "vs.jit-wasm/w5-idoor-cands"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/-ACCB-TK"
@@ -11,7 +11,9 @@ leaf fn 4 "count"
 leaf fn 5 "greater-than"
 leaf fn 6 "vs.jit-wasm/w5-idoor-inits"
 leaf fn 7 "vs.jit-wasm/w5-emit-idoor"
-leaf fn 8 "vs.jit-wasm/w5-emit-loop-at1"
+leaf fn 8 "vs.jit-wasm/w5-t1-plan"
+leaf fn 9 "vs.jit-wasm/w5-emit-t1-loop"
+leaf fn 10 "vs.jit-wasm/w5-emit-loop-at1"
 inline vs.jit-wasm/-vcount
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-edn--read-string--&
 source src/vs/core.vs
 span sha256:f2457c5a211248652840315f936463c2bdc51c595f20ce62fe6421578527a719 473
-module fn fn.wasm sha256:f0d2873d22c590e52aff574316adcf8bbb02d152254088ba2323ab6ae8ecc729 2800 kind=1
+module fn fn.wasm sha256:52842b53ebfbd5ab263da57186b9415456ece4227344048550702168f2deedc6 1963 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-count"
@@ -12,38 +12,22 @@ leaf fn 5 "vs.core/rt-seqkind"
 leaf fn 6 "values-equal"
 leaf fn 7 "vs.core/rt-seqn"
 leaf fn 8 "vs.core/rt-map0"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "clojure.lang.Associative"
-leaf fn 11 "assoc"
-leaf fn 12 "vs.core/prog-h-iface-method"
-leaf fn 13 "vs.core/line-view?"
-leaf fn 14 "vs.core/line-view-vec"
-leaf fn 15 "\x02:eof"
-leaf fn 16 "vs.core/rt-passoc"
-leaf fn 17 "vs.core/rt-set?"
-leaf fn 18 "java.lang.ClassCastException"
-leaf fn 19 "class "
-leaf fn 20 "vs.core/prog-h-class-name"
-leaf fn 21 "vs.core/rt-scat"
-leaf fn 22 " cannot be cast to class clojure.lang.Associative"
-leaf fn 23 "vs.core/prog-h-throwable"
-leaf fn 24 "throw-error"
-leaf fn 25 "vs.core/flat-promote"
-leaf fn 26 "vs.core/rt-call3"
-leaf fn 27 "vs.core/prog--nth--3"
-leaf fn 28 "vs.core/prog-h-cs-text"
-leaf fn 29 "vs.core/rt-strlen"
-leaf fn 30 "vs.core/rt-accnew"
-leaf fn 31 "vs.core/rt-ssub"
-leaf fn 32 "vs.core/rt-first-char"
-leaf fn 33 "vs.core/rt-char-code"
-leaf fn 34 "vs.core/rt-accpush"
-leaf fn 35 "vs.core/rt-accvec"
-leaf fn 36 "vs.core/prog--contains?--2"
-leaf fn 37 "vs.core/prog--get--3"
-leaf fn 38 "vs.core/prog-h-edn-read"
-inline vs.core/prog--assoc--3
+leaf fn 9 "\x02:eof"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/prog--assoc--3"
+leaf fn 12 "vs.core/prog--nth--3"
+leaf fn 13 "vs.core/prog-h-cs-text"
+leaf fn 14 "vs.core/rt-strlen"
+leaf fn 15 "vs.core/rt-accnew"
+leaf fn 16 "vs.core/rt-ssub"
+leaf fn 17 "vs.core/rt-first-char"
+leaf fn 18 "vs.core/rt-char-code"
+leaf fn 19 "vs.core/rt-accpush"
+leaf fn 20 "vs.core/rt-accvec"
+leaf fn 21 "vs.core/prog--contains?--2"
+leaf fn 22 "vs.core/prog--get--3"
+leaf fn 23 "vs.core/prog-h-edn-read"
 inline vs.core/prog-h-cset-count
 inline vs.core/prog-h-edn-cps
 layout value
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

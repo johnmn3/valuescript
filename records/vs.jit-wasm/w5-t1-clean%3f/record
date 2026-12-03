@@ -1,0 +1,19 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-clean?
+source src/vs/jit_wasm.vs
+span sha256:530018296b5905e7b627684fc41b3f46d0cf2ecbbd256c4c3ff8036f23f0850d 1118
+module fn fn.wasm sha256:341ad3885c009d66ae83ae7089dc49c419ed4b75e3efe91accb2fc3ef9710c19 2956 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "slot"
+leaf fn 5 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 6 "vs.jit-wasm/w7i-node-ref"
+leaf fn 7 "vs.jit-wasm/w5-t1-clean?"
+leaf fn 8 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 9 "vs.jit-wasm/w7i-seq-ref"
+inline vs.jit-wasm/ir-bind-slot
+inline vs.jit-wasm/nbinds
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

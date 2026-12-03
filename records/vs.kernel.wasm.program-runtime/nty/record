@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/nty
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:12104d3f4e832ebbfbb3b93aff182262317614b7d6f1c8c9d5a400e40753375a 383
-module kbody k1.body sha256:7c5b2790f4f3079afb9a7aa621fcf8616c549e1f391b36fd5e713bb303c36e25 105 mode=k1
+module kbody k1.body sha256:2f297aff728f1292dd9edac9ffa9046b3cbde1637e5dc4f6139e6ec3ee73deb2 105 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

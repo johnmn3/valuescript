@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w5-eqk-k
+source src/vs/jit_wasm.vs
+span sha256:10c398cda38f39b29852ea5c5a98844e8dd98255d1107cd8f2c89dbd67ab8316 259
+module fn fn.wasm sha256:bbf4e32280185ef551600dd17d8e8913943ef5db7c9cc05e03dbba90a36aa18a 1250 kind=1
+module clo-190ca97d46455d0b clo-190ca97d46455d0b.wasm sha256:32b4fd77335d4b75b0fb26a9b52e8681349c38e0ccf11a933b0dc46d386c78a4 1033 kind=1 cid=clo-190ca97d46455d0b capc=0 argc=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "clo-190ca97d46455d0b"
+leaf fn 3 "vs.jit-wasm/w5-lit-i32?"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "less-or-equal"
+leaf clo-190ca97d46455d0b 0 "values-equal"
+leaf clo-190ca97d46455d0b 1 "kind"
+leaf clo-190ca97d46455d0b 2 "vs.jit-wasm/ir-get"
+leaf clo-190ca97d46455d0b 3 "value"
+leaf clo-190ca97d46455d0b 4 "greater-or-equal"
+leaf clo-190ca97d46455d0b 5 "less-or-equal"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-lit-int
+inline vs.jit-wasm/w5-lit-i32?
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

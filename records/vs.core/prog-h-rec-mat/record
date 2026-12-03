@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog-h-rec-mat
+source src/vs/core.vs
+span sha256:60ac63541d0b743639d94e3ac35b8371ac3fc7019583965d75cce0a70e6b5e99 89
+module fn fn.wasm sha256:1c5cda89d7c5222702269a76f2e1b83ad721ff88a054e9acf787f5375a37216d 422 kind=1
+leaf fn 0 "vs.core/prog-h-struct-entry"
+leaf fn 1 "vs.core/-c2-nth2"
+leaf fn 2 "vs.core/rt-call1"
+layout none
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

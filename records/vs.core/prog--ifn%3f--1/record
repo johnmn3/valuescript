@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--ifn?--1
 source src/vs/core.vs
-span sha256:6bb69566726f4b4b6c9b139772dec3d00e6e4a43414388e8b05fe246d9c0bde9 485
-module fn fn.wasm sha256:ffb18fd18afb207f2ebe75ad2df5da9e51797bc596aac3ffee6619623d5d27c8 2241 kind=1
+span sha256:869220fad6a2b10177932ab978c7c42eefc6100a35948377fc963c3a441b7f42 514
+module fn fn.wasm sha256:81f2c49564dad7d8e7902cb2c32ec863e3af4de987a32d9cc091d1094c2979fb 2363 kind=1
 leaf fn 0 "clojure.lang.IFn"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/rt-raw?"
@@ -24,6 +24,7 @@ leaf fn 17 "vs.core/-c2-get3"
 leaf fn 18 "clojure.core.Promise"
 leaf fn 19 "values-equal"
 leaf fn 20 "vs.core/flat-map?"
+leaf fn 21 "vs.core/rt-rec-struct?"
 inline vs.core/prog-h-pred-vec?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

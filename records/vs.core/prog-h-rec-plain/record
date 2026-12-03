@@ -1,11 +1,14 @@
 vs-record 1
 name vs.core/prog-h-rec-plain
 source src/vs/core.vs
-span sha256:076d14cd3ad267af9ee5f8d7f49098ade1fa730ead09aabfdec74f9e72d9ef23 105
-module fn fn.wasm sha256:c4e4c9da80d3844c1c534b5670adf6104b08702b588810b456e160feba464d30 489 kind=1
-leaf fn 0 "vs.core/rt-typed-kind"
-leaf fn 1 "vs.core/rt-untyped"
-leaf fn 2 "\x02:vs-type"
-leaf fn 3 "vs.core/rt-coll-map-dissoc"
+span sha256:07b1fb78717f015a2c43b7d58d2591bd99e0ef6699ea28f82166cf2d5573983b 218
+module fn fn.wasm sha256:9fdfbcb16091a1edd6b22538d941327053b7fe0faef999af647f18963d353ebb 677 kind=1
+leaf fn 0 "vs.core/rt-rec-struct?"
+leaf fn 1 "vs.core/prog-h-rec-mat"
+leaf fn 2 "vs.core/prog-h-rec-plain"
+leaf fn 3 "vs.core/rt-typed-kind"
+leaf fn 4 "vs.core/rt-untyped"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.core/rt-coll-map-dissoc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

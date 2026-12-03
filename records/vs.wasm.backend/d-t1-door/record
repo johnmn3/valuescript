@@ -1,0 +1,69 @@
+vs-record 1
+name vs.wasm.backend/d-t1-door
+source src/vs/wasm/backend.vs
+span sha256:f1750d3ec395a7f9eac70bee83067aa39bb64354bb466b2e2ad5594e6802d20b 1378
+module fn fn.wasm sha256:11a8cbc3b0ff566260e7eb0f75e402a2af0eb13b333b8e24e3e5ae2f0d7bf2ce 3146 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "vs.jit-wasm/w5-t1-off"
+leaf fn 3 "l"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.jit-wasm/w5-mmap-scratch"
+leaf fn 7 "vs.jit-wasm/-wcoff"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.wasm.backend/gap-why-mode"
+leaf fn 13 "VS_UNI_FRAME"
+leaf fn 14 "System/getenv"
+leaf fn 15 "why"
+leaf fn 16 "reset!"
+leaf fn 17 "UNI-GAP"
+leaf fn 18 "w5-emit-t1-door: the callee leaf"
+leaf fn 19 "println"
+leaf fn 20 "vs.jit-wasm/emit-gap"
+leaf fn 21 "\x02:dsl-gap"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.wasm.backend/d-box-local"
+leaf fn 25 "vs.compiler-utils/dsl-list2"
+leaf fn 26 "vs.jit-wasm/wu-fi-d2"
+leaf fn 27 "vs.compiler-utils/form-conj"
+leaf fn 28 "vs.wasm.backend/callee"
+leaf fn 29 "vs.compiler-utils/dsl-list*"
+leaf fn 30 "vs.jit-wasm/w5-hold-fi"
+leaf fn 31 "vs.compiler-utils/dsl-list1"
+leaf fn 32 "\x01wasm\x00do"
+leaf fn 33 "\x01wasm\x00set!"
+leaf fn 34 "args"
+leaf fn 35 "vs.jit-wasm/ir-get"
+leaf fn 36 "vs.wasm.backend/host-type"
+leaf fn 37 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 38 "vs.compiler-utils/pair-form"
+leaf fn 39 "vs.compiler-utils/dsl-list3"
+leaf fn 40 "\x01wasm\x00if"
+leaf fn 41 "\x02:-"
+leaf fn 42 "\x02:i64"
+leaf fn 43 "vs.wasm.backend/d-guard-test-one"
+leaf fn 44 "\x01wasm\x00<u"
+leaf fn 45 "greater-or-equal"
+leaf fn 46 "less-than"
+leaf fn 47 "\x01wasm\x00bit-xor"
+leaf fn 48 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 49 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 50 "\x01wasm\x00i32-load"
+leaf fn 51 "\x02:offset"
+leaf fn 52 "vs.compiler-utils/dsl-list4"
+leaf fn 53 "vs.compiler-utils/dsl-list6"
+leaf fn 54 "vs.wasm.backend/d-long-checked"
+inline vs.jit-wasm/call-arg
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-hold-form
+inline vs.wasm.backend/d-unbox-q
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/gap!
+inline vs.wasm.backend/lsym
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

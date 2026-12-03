@@ -1,25 +1,28 @@
 vs-record 1
 name vs.analyzer/f1-qverdict
 source src/vs/analyzer.vs
-span sha256:fcd1264e8b544e4563f59e821c96c9d7f5fcce0d898c035a145e985e4cf1e037 312
-module fn fn.wasm sha256:027834051b194e96311f1d6bee71c65ff2972500a5d9ee70c10e12945fe6e08b 2154 kind=1
+span sha256:8f6e14617f6cfa31316fcf921c602cea6dc33211527523a1b0159e74023341a5 1039
+module fn fn.wasm sha256:a591c88e9bf2acb188d6480709110623c685805857e8d3b603d2dfb3f76683ff 2525 kind=1
 leaf fn 0 "unknown"
 leaf fn 1 "vs.core/rt-typed-t"
 leaf fn 2 "values-equal"
 leaf fn 3 "pure"
-leaf fn 4 "clojure.core/"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "vs.macros/purity-sym"
-leaf fn 7 "vs.analyzer/f1-core-extra-pure?"
-leaf fn 8 "clojure.string/"
-leaf fn 9 "vs.analyzer/f1-string-pure?"
-leaf fn 10 "vs.analyzer/f1-verdicts"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "form-count"
-leaf fn 14 "js-nth"
-leaf fn 15 "identity"
+leaf fn 4 "vs.core/rt-struct-alloc-t"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 6 "vs.core/rt-struct-get"
+leaf fn 7 "clojure.core/"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.macros/purity-sym"
+leaf fn 10 "vs.analyzer/f1-core-extra-pure?"
+leaf fn 11 "clojure.string/"
+leaf fn 12 "vs.analyzer/f1-string-pure?"
+leaf fn 13 "vs.analyzer/f1-verdicts"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "form-count"
+leaf fn 17 "js-nth"
+leaf fn 18 "identity"
 inline vs.analyzer/f1-core-verdict
 inline vs.analyzer/f1-verdict-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

@@ -1,15 +1,16 @@
 vs-record 1
 name vs.core/prog-h-jdt?
 source src/vs/core.vs
-span sha256:fd9d86d1d0f401b321da12259641560daa081a4bbe6dd00388279255a5ac9b30 205
-module fn fn.wasm sha256:da043b1746e1da0f79718b0cca052c987e45c89222ec70227997929b89bb7c05 1103 kind=1
+span sha256:a88bda0043bf55f6a7c9ee5beaa4d7ac7500b691f954d0affdf4e6e5d42f45b1 235
+module fn fn.wasm sha256:05d42b8966a2dba9ebddd5912a261aea06083bb7db6ae1e3c052c86f21b8a9b0 1225 kind=1
 leaf fn 0 "vs.core/prog-h-struct?"
 leaf fn 1 "vs.core/flat-map?"
-leaf fn 2 "vs.core/line-view?"
-leaf fn 3 "vs.core/line-range?"
-leaf fn 4 "vs.core/prog-h-tuple?"
-leaf fn 5 "vs.core/rt-map?"
-leaf fn 6 "vs.core/rt-typed-kind"
-leaf fn 7 "less-than"
+leaf fn 2 "vs.core/rt-rec-struct?"
+leaf fn 3 "vs.core/line-view?"
+leaf fn 4 "vs.core/line-range?"
+leaf fn 5 "vs.core/prog-h-tuple?"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "vs.core/rt-typed-kind"
+leaf fn 8 "less-than"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

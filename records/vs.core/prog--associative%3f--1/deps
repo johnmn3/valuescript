@@ -3,5 +3,6 @@ vs.core/prog-h-coll-map?
 vs.core/prog-h-implements?
 vs.core/prog-h-pred-uvec?
 vs.core/rt-map?
+vs.core/rt-rec-struct?
 vs.core/rt-set?
 vs.macros/defn-core

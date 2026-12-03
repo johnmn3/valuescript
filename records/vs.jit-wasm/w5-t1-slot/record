@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-slot
+source src/vs/jit_wasm.vs
+span sha256:9d6506be04b3081b320caafba828476c71acae4af430ca6c9f0078484d3ac3ea 94
+module fn fn.wasm sha256:ee51a2b92ef3092181bb06c5fc289bbb890ea0adcb44c1280e66048c3a877667 500 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+inline vs.jit-wasm/w5-t1-slot-key
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

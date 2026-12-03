@@ -3,11 +3,13 @@ vs.core/line-view-vec
 vs.core/line-view?
 vs.core/prog-h-class-name
 vs.core/prog-h-iface-method
+vs.core/prog-h-rec-assoc
 vs.core/prog-h-throwable
 vs.core/rt-call3
 vs.core/rt-map?
 vs.core/rt-nil?
 vs.core/rt-passoc
+vs.core/rt-rec-struct?
 vs.core/rt-scat
 vs.core/rt-set?
 vs.macros/defn-core

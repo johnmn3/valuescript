@@ -7,6 +7,7 @@ vs.core/prog-h-class-name
 vs.core/prog-h-iface-method
 vs.core/prog-h-pred-int?
 vs.core/prog-h-pred-seq?
+vs.core/prog-h-rec-mat
 vs.core/prog-h-throwable
 vs.core/rt-call2
 vs.core/rt-float?
@@ -16,6 +17,7 @@ vs.core/rt-map?
 vs.core/rt-nil?
 vs.core/rt-num?
 vs.core/rt-raw?
+vs.core/rt-rec-struct?
 vs.core/rt-seqkind
 vs.core/rt-seqn
 vs.core/rt-text-count

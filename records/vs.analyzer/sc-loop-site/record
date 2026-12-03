@@ -1,0 +1,57 @@
+vs-record 1
+name vs.analyzer/sc-loop-site
+source src/vs/analyzer.vs
+span sha256:9f8c189e21d07a662fe5e8a15f3a0314b8290a3a4e5d956e194f3c30d8262cca 3081
+module fn fn.wasm sha256:d93a16286753c17fe53188ae88863e9b23e6977f973ddeacee25d8616c7576d6 9131 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.macros/add-binding-locals"
+leaf fn 4 "seq"
+leaf fn 5 "vs.analyzer/f1-core-head?"
+leaf fn 6 "vs.analyzer/sc-pre-ok?"
+leaf fn 7 "vs.analyzer/zh-mentions?"
+leaf fn 8 "vs.analyzer/sc-ok?"
+leaf fn 9 "identity"
+leaf fn 10 "__scv"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "__scn"
+leaf fn 14 "__sci"
+leaf fn 15 "__scb"
+leaf fn 16 "__sck"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "vs.analyzer/make-vector"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf fn 21 "vs.analyzer/sc-rw"
+leaf fn 22 "vs.analyzer/make-list"
+leaf fn 23 "clojure.core"
+leaf fn 24 "let"
+leaf fn 25 "if"
+leaf fn 26 "vector?"
+leaf fn 27 "count"
+leaf fn 28 "vs.analyzer/accumulator-3"
+leaf fn 29 "rt-kroot?"
+leaf fn 30 "vs.core"
+leaf fn 31 "rt-klist?"
+leaf fn 32 "vs.analyzer/accumulator-4"
+leaf fn 33 "rt-lix"
+leaf fn 34 "rt-seqkind"
+inline vs.analyzer/sc-bv
+inline vs.analyzer/sc-kids-ok?
+inline vs.analyzer/sc-post-ok?
+inline vs.analyzer/sc-rw-onto
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zh-half
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-onto
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-seq
+inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sp-vsq
+inline vs.analyzer/zh-sym
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

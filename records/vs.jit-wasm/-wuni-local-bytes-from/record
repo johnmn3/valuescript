@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/-wuni-local-bytes-from
 source src/vs/jit_wasm.vs
-span sha256:209f6184428b1ff0423cff0afe08096d8a60a5c5c06d58e6a20d8ad2275aa34e 2626
-module fn fn.wasm sha256:96faf35640a007bd553687f365832c2a2fbcba6b843766f7486c8cc2dc1bd55f 14587 kind=1
+span sha256:c2c78a3d2e924a209de9eb30bc44e3ca1460781c7255b8b66dfa82cc8e88266a 2857
+module fn fn.wasm sha256:7a0756de873c2b099f12989771866ed92a2c8d81504e9cf416259c0cd04c9ffa 16724 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -25,4 +25,4 @@ inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/param-count
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

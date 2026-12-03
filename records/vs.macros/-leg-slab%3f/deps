@@ -1,3 +1,4 @@
 =
 vs.form-runtime/formCount
 vs.macros/defn-core
+vs.macros/or-core

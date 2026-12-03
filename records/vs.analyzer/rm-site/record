@@ -1,0 +1,47 @@
+vs-record 1
+name vs.analyzer/rm-site
+source src/vs/analyzer.vs
+span sha256:36ce4f2e9c4a62ce66099a5a5c98b7c3a9e533747bfdee4e37664133f83abadc 1936
+module fn fn.wasm sha256:0c71bea6baa9077ed5af720f52e647dcdbaa66df6e4a3d4698813abc6c653e07 2715 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "reduce"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "map"
+leaf fn 6 "rf__rm"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "ri__rm"
+leaf fn 9 "rm__rm"
+leaf fn 10 "rv__rm"
+leaf fn 11 "rn__rm"
+leaf fn 12 "rk__rm"
+leaf fn 13 "ra__rm"
+leaf fn 14 "rr__rm"
+leaf fn 15 "nth"
+leaf fn 16 "clojure.core"
+leaf fn 17 "vs.analyzer/accumulator-3"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "vs.analyzer/accumulator-2"
+leaf fn 20 "let"
+leaf fn 21 "count"
+leaf fn 22 "vs.analyzer/make-vector"
+leaf fn 23 "loop"
+leaf fn 24 "vs.analyzer/accumulator-4"
+leaf fn 25 "if"
+leaf fn 26 "<"
+leaf fn 27 "reduced?"
+leaf fn 28 "deref"
+leaf fn 29 "recur"
+leaf fn 30 "inc"
+leaf fn 31 "vector?"
+leaf fn 32 "vs.analyzer/zh-guard"
+leaf fn 33 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sym
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

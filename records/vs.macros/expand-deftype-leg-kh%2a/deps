@@ -2,6 +2,7 @@
 <
 =
 >
+nil?
 reader-symbol-name
 str
 vs.core/rt-type-word
@@ -12,6 +13,8 @@ vs.macros/-acc0
 vs.macros/-acc1
 vs.macros/-acc2
 vs.macros/-acc3
+vs.macros/-acc4
+vs.macros/-acc5
 vs.macros/-core-sym
 vs.macros/-fnth
 vs.macros/-kw
@@ -33,5 +36,7 @@ vs.macros/-make-vector
 vs.macros/-sym
 vs.macros/-tail-of
 vs.macros/-val-eq
+vs.macros/-vec0
+vs.macros/-vec1
 vs.macros/defn-core
 vs.reader-host/sym

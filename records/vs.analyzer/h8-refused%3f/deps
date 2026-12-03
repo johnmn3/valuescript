@@ -1,0 +1,11 @@
++
+<
+form-count
+form-list?
+form-map?
+form-nth
+form-vector?
+vs.analyzer/form-set?
+vs.analyzer/h8-refused-head?
+vs.macros/defn-core
+vs.macros/or-core

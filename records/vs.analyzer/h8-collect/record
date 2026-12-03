@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/h8-collect
+source src/vs/analyzer.vs
+span sha256:9d2c9a8935ab08f36605124bba3bc9b8652da54d521f0cfd9b23828585d1e55c 888
+module fn fn.wasm sha256:54eeb29509e6e7e2155f47463a9e9552e1aa7a8e89384805da2d3aac1fbdd78c 2726 kind=1
+leaf fn 0 "vs.analyzer/h8-no-enter?"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/h8-cand?"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/h8-collect"
+leaf fn 8 "vs.analyzer/form-set?"
+inline vs.analyzer/h8-has?
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

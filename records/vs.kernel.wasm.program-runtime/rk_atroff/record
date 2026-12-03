@@ -6,4 +6,4 @@ module kbody k1.body sha256:842226e3e8c2e821ec2ffee6bf1032d6824da44b40ca2f7bda46
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-trace-off"
 layout kernel
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

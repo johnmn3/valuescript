@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/h8-sub
+source src/vs/analyzer.vs
+span sha256:6dad34540d4fafc55b7e370e03264587b69bda4d9dd61747d91e26f3e2fee26e 1092
+module fn fn.wasm sha256:96a22e4dda44b350e9a4a669119f680e9d61bc597ce52c85a7be884b0e225473 2457 kind=1
+leaf fn 0 "vs.analyzer/h8-no-enter?"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/h8-sub"
+leaf fn 5 "vs.analyzer/accumulator-1"
+leaf fn 6 "vs.analyzer/h8-cand?"
+leaf fn 7 "__h8"
+leaf fn 8 "str"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.analyzer/make-vector"
+inline vs.analyzer/h8-has?
+inline vs.analyzer/h8-local
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

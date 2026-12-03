@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-line-at
 source src/vs/core.vs
 span sha256:ca4f660251206a70c33722a87131b33707df8b8c24ce54c0bcef07d6f497b4f4 612
-module fn fn.wasm sha256:8ed60d8b81d349ed8cb58fc2ab878662b61b3b5ecfe7067cd0dfacbd670f2f38 1908 kind=1
+module fn fn.wasm sha256:7b3d4a1041e9bbf2a107029c3f32fb3fa4a65bc6b1c46910b528028d2f429c98 2084 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-struct-get"
 leaf fn 2 "js/kr.runtime_deref"
@@ -16,9 +16,11 @@ leaf fn 9 "values-equal"
 leaf fn 10 "vs.core/rt-strlen"
 leaf fn 11 "vs.core/rt-str-byte-at"
 leaf fn 12 "vs.core/rt-ssub"
-leaf fn 13 "vs.core/line-view-vec-put"
-leaf fn 14 "vs.core/lazy-cas!"
+leaf fn 13 "vs.core/rt-vconj"
+leaf fn 14 "vs.core/prog--assoc--3"
+leaf fn 15 "vs.core/lazy-cas!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
+inline vs.core/line-view-vec-put
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

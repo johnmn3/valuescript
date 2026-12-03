@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--counted?--1
 source src/vs/core.vs
 span sha256:e31de02354e4339d92743931ebc186ecdac129e6c48a8b3a97a060696485f261 394
-module fn fn.wasm sha256:9c77b0f4bbfe189e8ff0005ab207dc65e78772d68b35028046b1e99cf986da1d 2136 kind=1
+module fn fn.wasm sha256:1f5a66c3bd66e7d9cd3fe47b7c237ef22e12cdfa63ff4704fcca1d13af76a4de 2258 kind=1
 leaf fn 0 "clojure.lang.Counted"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/rt-arr-kind"
@@ -20,7 +20,8 @@ leaf fn 13 "vs.core/rt-map?"
 leaf fn 14 "vs.core/rt-typed-kind"
 leaf fn 15 "vs.core/prog-h-host-obj?"
 leaf fn 16 "vs.core/flat-map?"
+leaf fn 17 "vs.core/rt-rec-struct?"
 inline vs.core/prog-h-coll-map?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

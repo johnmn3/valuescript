@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--derive--3
 source src/vs/core.vs
 span sha256:3c7cb2e8bff6a51c5aa129a4879b8996b0486fe0db808e7d25da922fcefa99ac 1373
-module fn fn.wasm sha256:912159c6004b1a6222db96805c98667b3280ceed2aba0e762f6481d1897f4d0a 4017 kind=1
+module fn fn.wasm sha256:e9c2b74f0aabce1a95ed52d0343b5bb65c582fad68937be0707ef827af92be9d 4002 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "equiv"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -39,27 +39,22 @@ leaf fn 32 "Cyclic derivation:"
 leaf fn 33 "vs.core/rt-map0"
 leaf fn 34 "vs.core/rt-setof"
 leaf fn 35 "vs.core/prog--conj"
-leaf fn 36 "clojure.lang.Associative"
-leaf fn 37 "assoc"
-leaf fn 38 "vs.core/line-view?"
-leaf fn 39 "vs.core/line-view-vec"
-leaf fn 40 "vs.core/rt-passoc"
-leaf fn 41 "vs.core/rt-set?"
-leaf fn 42 "java.lang.ClassCastException"
-leaf fn 43 "class "
-leaf fn 44 "vs.core/prog-h-class-name"
-leaf fn 45 " cannot be cast to class clojure.lang.Associative"
-leaf fn 46 "vs.core/flat-promote"
-leaf fn 47 "vs.core/rt-call3"
-leaf fn 48 "vs.core/prog-h-hier-tf"
+leaf fn 36 "vs.core/prog--assoc--3"
+leaf fn 37 "vs.core/rt-passoc"
+leaf fn 38 "vs.core/prog-h-hier-set"
+leaf fn 39 "vs.core/prog--seq"
+leaf fn 40 "vs.core/prog--cons"
+leaf fn 41 "vs.core/prog--first"
+leaf fn 42 "vs.core/prog--rest"
+leaf fn 43 "vs.core/prog-h-hier-union"
 inline vs.core/prog--=
-inline vs.core/prog--assoc--3
 inline vs.core/prog--print-str--2
 inline vs.core/prog--print-str--3
 inline vs.core/prog-h-assert-fail
 inline vs.core/prog-h-hier-class?
 inline vs.core/prog-h-hier-has?
 inline vs.core/prog-h-hier-set
+inline vs.core/prog-h-hier-tf
 inline vs.core/prog-h-named?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

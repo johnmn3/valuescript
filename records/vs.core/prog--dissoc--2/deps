@@ -4,12 +4,14 @@ vs.core/flat-map?
 vs.core/prog-h-class-name
 vs.core/prog-h-iface-method
 vs.core/prog-h-rec-dissoc
+vs.core/prog-h-rec-mat
 vs.core/prog-h-throwable
 vs.core/rt-call2
 vs.core/rt-coll-map-dissoc
 vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-nil?
+vs.core/rt-rec-struct?
 vs.core/rt-scat
 vs.core/rt-set?
 vs.core/rt-typed-kind

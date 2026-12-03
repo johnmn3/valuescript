@@ -1,0 +1,43 @@
+vs-record 1
+name vs.wasm.backend/d-eqk-box-test
+source src/vs/wasm/backend.vs
+span sha256:8da2cf8b95222c9efa0c9ae89a9680306e96c50f3b9de04a6f57c3e2dad6bae5 720
+module fn fn.wasm sha256:a5621b749612e6fd94788524d77c207c201c5a07b376c90a72e3eb6d3b7422f4 2413 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/numbox-scratch"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.jit-wasm/w5-eqk-k"
+leaf fn 6 "args"
+leaf fn 7 "vs.jit-wasm/ir-get"
+leaf fn 8 "value"
+leaf fn 9 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 10 "vs.wasm.backend/d-ah-hook"
+leaf fn 11 "vs.compiler-utils/pair-form"
+leaf fn 12 "vs.wasm.backend/rt-pos-link"
+leaf fn 13 "\x01wasm\x00if"
+leaf fn 14 "\x02:-"
+leaf fn 15 "\x02:i32"
+leaf fn 16 "\x01wasm\x00<u"
+leaf fn 17 "\x01wasm\x00local-tee"
+leaf fn 18 "vs.compiler-utils/dsl-list3"
+leaf fn 19 "greater-or-equal"
+leaf fn 20 "less-than"
+leaf fn 21 "values-equal"
+leaf fn 22 "\x01wasm\x00bit-xor"
+leaf fn 23 "vs.jit-wasm/-u5-core-name"
+leaf fn 24 "not="
+leaf fn 25 "\x01wasm\x00not="
+leaf fn 26 "\x01wasm\x00="
+leaf fn 27 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 28 "vs.compiler-utils/dsl-list6"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-lit-int
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-emit-typed
+inline vs.wasm.backend/int-form
+inline vs.wasm.backend/lsym
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

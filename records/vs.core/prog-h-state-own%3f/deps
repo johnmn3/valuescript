@@ -1,5 +1,6 @@
-=
+vs.core/num-equals
+vs.core/num-long
 vs.core/prog-h-state-conj-own?
-vs.core/rt-clo-name
+vs.core/rt-swap-own-kind
 vs.core/rt-win-fresh?
 vs.macros/defn-core

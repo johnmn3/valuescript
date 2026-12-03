@@ -3,7 +3,7 @@ name vs.core/prog--prefer-method--3
 source src/vs/core.vs
 span sha256:1a735d2d1b1919d33f347adbaad604fca348b5009f8926943bce1b754119da55 143
 module fn fn.wasm sha256:24dcb04675e5aaac6fa78aa4fa6b272096ba9f19ff2101b8f59477e83b1f84ce 1614 kind=1
-module clo-9d4621e31bf3d2e7 clo-9d4621e31bf3d2e7.wasm sha256:011d004fc44f0e26e3e45ad8c7b73ddfb0a4cbad963bf4828a5534f446f01fdd 359 kind=1 cid=clo-9d4621e31bf3d2e7 capc=0 argc=3
+module clo-9d4621e31bf3d2e7 clo-9d4621e31bf3d2e7.wasm sha256:eebd323a5212ee56807fe1da8d148e0258acdb3ad955e6da91f71b248b087e47 962 kind=1 cid=clo-9d4621e31bf3d2e7 capc=0 argc=3
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "java.lang.ClassCastException"
 leaf fn 2 "class "
@@ -23,9 +23,27 @@ leaf fn 15 "values-equal"
 leaf fn 16 "update-in"
 leaf fn 17 "vs.core/prog-h-state-commit-loop!"
 leaf fn 18 "vs.core/prog-h-state-swap-loop!"
-leaf clo-9d4621e31bf3d2e7 0 "vs.core/prog-h-mm-prefer"
+leaf clo-9d4621e31bf3d2e7 0 "vs.core/prog--nth--2"
+leaf clo-9d4621e31bf3d2e7 1 "vs.core/prog-h-mm-prefers?"
+leaf clo-9d4621e31bf3d2e7 2 "Preference conflict in multimethod '"
+leaf clo-9d4621e31bf3d2e7 3 "': "
+leaf clo-9d4621e31bf3d2e7 4 "vs.core/vs-pr-str"
+leaf clo-9d4621e31bf3d2e7 5 " is already preferred to "
+leaf clo-9d4621e31bf3d2e7 6 "vs.core/prog--str--6"
+leaf clo-9d4621e31bf3d2e7 7 "vs.core/rt-map0"
+leaf clo-9d4621e31bf3d2e7 8 "\x02:vs-type"
+leaf clo-9d4621e31bf3d2e7 9 "java.lang.IllegalStateException"
+leaf clo-9d4621e31bf3d2e7 10 "vs.core/rt-passoc"
+leaf clo-9d4621e31bf3d2e7 11 "\x02:message"
+leaf clo-9d4621e31bf3d2e7 12 "throw-error"
+leaf clo-9d4621e31bf3d2e7 13 "vs.core/rt-nil"
+leaf clo-9d4621e31bf3d2e7 14 "vs.core/rt-setof"
+leaf clo-9d4621e31bf3d2e7 15 "vs.core/-c2-get3"
+leaf clo-9d4621e31bf3d2e7 16 "vs.core/rt-set-assoc"
+leaf clo-9d4621e31bf3d2e7 17 "vs.core/prog--assoc--3"
 inline vs.core/prog--swap!--4
 inline vs.core/prog-h-mfn-check
 inline vs.core/prog-h-mm-atom
+inline vs.core/prog-h-mm-prefer
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

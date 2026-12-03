@@ -1,0 +1,8 @@
+<
+vs.core/prog-h-rec-key
+vs.core/prog-h-rec-mat
+vs.core/rt-nil?
+vs.core/rt-passoc
+vs.core/rt-struct-index
+vs.core/rt-struct-with
+vs.macros/defn-core

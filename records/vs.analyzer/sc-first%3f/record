@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/sc-first?
+source src/vs/analyzer.vs
+span sha256:5081ad9072b055a0bd5d42493d2af9d87308e24860b98678aca9e3065d8c1c9d 134
+module fn fn.wasm sha256:c637b69785addf6bcee721455f9b07c1adf8e8566f97dc65dc35786256a59aa5 1354 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "first"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+leaf fn 4 "values-equal"
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zh-is?
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

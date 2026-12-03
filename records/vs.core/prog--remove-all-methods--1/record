@@ -3,7 +3,7 @@ name vs.core/prog--remove-all-methods--1
 source src/vs/core.vs
 span sha256:5ac6db2f63e3ff0b43eac75ce2c5363a7598478b4507c8618164b1b0a0b58612 142
 module fn fn.wasm sha256:b9989b44676c734010f9c5565edd1e6246d55b20d4d8d89a84ab88b83c10eadd 1048 kind=1
-module clo-f901ac52a0aff661 clo-f901ac52a0aff661.wasm sha256:d189d835b4bc7181b4c2f4c8cf66fa3d27872c41424c9fdde40da7d18eff9d4f 1267 kind=1 cid=clo-f901ac52a0aff661 capc=0 argc=1
+module clo-f901ac52a0aff661 clo-f901ac52a0aff661.wasm sha256:6dcccc65c695a2e61a108b142833dd29a372e0e7b622c60fb5fcc845f379c607 382 kind=1 cid=clo-f901ac52a0aff661 capc=0 argc=1
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "java.lang.ClassCastException"
 leaf fn 2 "class "
@@ -19,27 +19,9 @@ leaf fn 11 "vs.core/rt-nil"
 leaf fn 12 "vs.core/prog-h-state-commit-loop!"
 leaf fn 13 "vs.core/prog-h-state-swap-loop!"
 leaf clo-f901ac52a0aff661 0 "vs.core/rt-map0"
-leaf clo-f901ac52a0aff661 1 "clojure.lang.Associative"
-leaf clo-f901ac52a0aff661 2 "assoc"
-leaf clo-f901ac52a0aff661 3 "vs.core/prog-h-iface-method"
-leaf clo-f901ac52a0aff661 4 "vs.core/rt-nil?"
-leaf clo-f901ac52a0aff661 5 "vs.core/line-view?"
-leaf clo-f901ac52a0aff661 6 "vs.core/line-view-vec"
-leaf clo-f901ac52a0aff661 7 "vs.core/rt-passoc"
-leaf clo-f901ac52a0aff661 8 "vs.core/rt-map?"
-leaf clo-f901ac52a0aff661 9 "vs.core/rt-set?"
-leaf clo-f901ac52a0aff661 10 "java.lang.ClassCastException"
-leaf clo-f901ac52a0aff661 11 "class "
-leaf clo-f901ac52a0aff661 12 "vs.core/prog-h-class-name"
-leaf clo-f901ac52a0aff661 13 "vs.core/rt-scat"
-leaf clo-f901ac52a0aff661 14 " cannot be cast to class clojure.lang.Associative"
-leaf clo-f901ac52a0aff661 15 "vs.core/prog-h-throwable"
-leaf clo-f901ac52a0aff661 16 "throw-error"
-leaf clo-f901ac52a0aff661 17 "vs.core/flat-promote"
-leaf clo-f901ac52a0aff661 18 "vs.core/rt-call3"
-inline vs.core/prog--assoc--3
+leaf clo-f901ac52a0aff661 1 "vs.core/prog--assoc--3"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-mfn-check
 inline vs.core/prog-h-mm-atom
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

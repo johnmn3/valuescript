@@ -2,25 +2,7 @@ vs-record 1
 name vs.core/prog--assoc--5
 source src/vs/core.vs
 span sha256:6795fed04bb985b82f1bae7c40c04daff26f2059e7697b96f162198169311358 81
-module fn fn.wasm sha256:b9d9dae69a0afae54bf0d5772f85678aa59c9b84fdb19c824ab2860438734e47 1684 kind=1
-leaf fn 0 "clojure.lang.Associative"
-leaf fn 1 "assoc"
-leaf fn 2 "vs.core/prog-h-iface-method"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/line-view?"
-leaf fn 5 "vs.core/line-view-vec"
-leaf fn 6 "vs.core/rt-passoc"
-leaf fn 7 "vs.core/rt-map?"
-leaf fn 8 "vs.core/rt-set?"
-leaf fn 9 "java.lang.ClassCastException"
-leaf fn 10 "class "
-leaf fn 11 "vs.core/prog-h-class-name"
-leaf fn 12 "vs.core/rt-scat"
-leaf fn 13 " cannot be cast to class clojure.lang.Associative"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-leaf fn 16 "vs.core/flat-promote"
-leaf fn 17 "vs.core/rt-call3"
-inline vs.core/prog--assoc--3
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+module fn fn.wasm sha256:7133389372f7788b89054a222df9c8fbdcfc83e090decf2805243a06d1051600 365 kind=1
+leaf fn 0 "vs.core/prog--assoc--3"
+layout none
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

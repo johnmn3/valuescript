@@ -1,15 +1,17 @@
 vs-record 1
 name vs.core/prog-h-state-guarded-apply
 source src/vs/core.vs
-span sha256:6726c78086dfe1d3ddf2f52e9ca1aef0594b25ed76be462063e3463c007f6fc0 294
-module fn fn.wasm sha256:21a1a713be455ccee131c6af18701efacd323beaf742a10b3f5cc351b2b959dd 922 kind=1
+span sha256:d1ac937e847e45811b05a66770e6f6b5b38ec59db45584f5162aea4655578fea 471
+module fn fn.wasm sha256:c0faa26f4915ccbfb5db71f4c73ab5a82adfabaa28c2591efa225a2c60f9e042 1183 kind=1
 module clo-b0e5ef6cb8690b3a clo-b0e5ef6cb8690b3a.wasm sha256:4e0352dfb2881c83f020bc13ab3ec9bc5263978b2c6e891015c916f4e93c6076 804 kind=1 cid=clo-b0e5ef6cb8690b3a capc=3 argc=0
 leaf fn 0 "vs.core/rt-try1"
-leaf fn 1 "vs.core/rt-try2"
-leaf fn 2 "vs.core/rt-try3"
-leaf fn 3 "clo-b0e5ef6cb8690b3a"
-leaf fn 4 "vs.core/rt-try0"
-leaf fn 5 "vs.core/num-long"
+leaf fn 1 "vs.core/rt-swap-add2"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-try2"
+leaf fn 4 "vs.core/rt-try3"
+leaf fn 5 "clo-b0e5ef6cb8690b3a"
+leaf fn 6 "vs.core/rt-try0"
+leaf fn 7 "vs.core/num-long"
 leaf clo-b0e5ef6cb8690b3a 0 "vs.core/rt-var?"
 leaf clo-b0e5ef6cb8690b3a 1 "vs.core/rt-var-get"
 leaf clo-b0e5ef6cb8690b3a 2 "vs.core/rt-lazy?"
@@ -18,4 +20,4 @@ leaf clo-b0e5ef6cb8690b3a 4 "vs.core/prog-h-hof-lzapply"
 leaf clo-b0e5ef6cb8690b3a 5 "vs.core/prog-h-hof-apply-eager"
 inline vs.core/prog-h-hof-apply
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

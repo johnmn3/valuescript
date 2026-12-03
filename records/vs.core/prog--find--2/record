@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--find--2
 source src/vs/core.vs
-span sha256:323d718e08242017868522672a7fcf9bc5d0b9b13c2929e2dea63fe0e8bfe093 1083
-module fn fn.wasm sha256:a94324833a36123149e2c8b17a2c9e420234ec84d1a301a2af2e3e0d574f0dbb 2896 kind=1
+span sha256:c1e67ab9efc9d98c70a567bdab4dc6842c752d97f2efd856d0fd93f911c53284 1215
+module fn fn.wasm sha256:cf9bf18eace79c16b2c02871a21b557a6ab63fb3efb7d62800ac6b14f43b430a 3081 kind=1
 leaf fn 0 "clojure.lang.Associative"
 leaf fn 1 "entryAt"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -30,13 +30,16 @@ leaf fn 23 "less-than"
 leaf fn 24 "vs.core/rt-seqat"
 leaf fn 25 "vs.core/flat-map?"
 leaf fn 26 "vs.core/flat-map-find"
-leaf fn 27 "java.lang.IllegalArgumentException"
-leaf fn 28 "find not supported on type: "
-leaf fn 29 "vs.core/prog-h-class-name"
-leaf fn 30 "vs.core/prog--str--2"
-leaf fn 31 "vs.core/prog-h-throwable"
-leaf fn 32 "throw-error"
-leaf fn 33 "vs.core/rt-call2"
+leaf fn 27 "vs.core/rt-rec-struct?"
+leaf fn 28 "vs.core/prog-h-rec-mat"
+leaf fn 29 "vs.core/prog--find--2"
+leaf fn 30 "java.lang.IllegalArgumentException"
+leaf fn 31 "find not supported on type: "
+leaf fn 32 "vs.core/prog-h-class-name"
+leaf fn 33 "vs.core/prog--str--2"
+leaf fn 34 "vs.core/prog-h-throwable"
+leaf fn 35 "throw-error"
+leaf fn 36 "vs.core/rt-call2"
 inline vs.core/prog-h-pred-vec?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--seqable?--1
 source src/vs/core.vs
-span sha256:43e5cb9f0860898ca47f38823d9a0c0dff195ec944f24c8ed1fe21958f67940d 293
-module fn fn.wasm sha256:972f275e6a75b3bf2dbe615fd41fccd972ff7a1f79750dc5248337c874cc15cd 2239 kind=1
+span sha256:44b9bd2f1eb53bb974c0ebe558f45697171c6fb6bf323cffe4f65e6c0fb3aec5 322
+module fn fn.wasm sha256:90693fe45f10aa8799585bed1ceb357328200ca00402307a908c23ec04c79946 2361 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/rt-nil?"
@@ -19,7 +19,8 @@ leaf fn 12 "vs.core/line-range?"
 leaf fn 13 "vs.core/rt-map?"
 leaf fn 14 "vs.core/prog-h-host-unseqable?"
 leaf fn 15 "vs.core/flat-map?"
+leaf fn 16 "vs.core/rt-rec-struct?"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

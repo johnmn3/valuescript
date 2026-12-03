@@ -1,14 +1,11 @@
 vs-record 1
 name vs.core/prog-h-state-own?
 source src/vs/core.vs
-span sha256:6b0fd0bf2c6df12c5ff30e0531143905ba816258351214c6e3cedca128c7e326 296
-module fn fn.wasm sha256:bfb445ed55652984a5bd3284fbcd6398c59290839c76343779c672b04ffabb32 898 kind=1
-leaf fn 0 "vs.core/rt-clo-name"
-leaf fn 1 "conj"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/prog-h-state-conj-own?"
-leaf fn 4 "assoc"
-leaf fn 5 "assoc-in"
-leaf fn 6 "vs.core/rt-win-fresh?"
+span sha256:25952edc5923a196cbac08cc8a6cf8085fb5089d2a70e682162f26ac2815c707 455
+module fn fn.wasm sha256:c266c8051b639b7f05aef474e7477f86b69d6e8c4c7e3824ac34d4f92ca88742 789 kind=1
+leaf fn 0 "vs.core/rt-swap-own-kind"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/prog-h-state-conj-own?"
+leaf fn 3 "vs.core/rt-win-fresh?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

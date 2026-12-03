@@ -1,5 +1,7 @@
 <
+vs.core/prog-h-rec-mat
 vs.core/rt-coll-map-dissoc
+vs.core/rt-rec-struct?
 vs.core/rt-typed-kind
 vs.core/rt-untyped
 vs.macros/defn-core

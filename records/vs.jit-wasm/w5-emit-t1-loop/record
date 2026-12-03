@@ -1,0 +1,30 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-t1-loop
+source src/vs/jit_wasm.vs
+span sha256:50b967c4cdcdb6c1c7c5f52f16716a496913b6a8eaf94a63e1f36e5f9f3ad900 692
+module fn fn.wasm sha256:99ae5ff18daebf7c6c5a30401be97435e66f20f1788fb7b69b3cc7f7cdb2b13e 2311 kind=1
+leaf fn 0 "vs.jit-wasm/w5-loop-slots"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/-ACCB-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+leaf fn 7 "vs.jit-wasm/numbox-scratch"
+leaf fn 8 "vs.jit-wasm/w5-env-get"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-block"
+leaf fn 10 "vs.jit.wasm-builder/i32-const"
+leaf fn 11 "vs.jit.wasm-builder/local-set"
+leaf fn 12 "vs.jit-wasm/w5-t1-remap-on"
+leaf fn 13 "vs.jit-wasm/w5-env-put"
+leaf fn 14 "vs.jit-wasm/w6-mt-host"
+leaf fn 15 "vs.jit-wasm/w5-emit-loop-at2"
+leaf fn 16 "vs.jit-wasm/w5-t1-remap-off"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-br"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/-vnth
+inline vs.jit-wasm/w5-emit-loop-at1
+inline vs.jit-wasm/w5-t1-env
+inline vs.jit-wasm/w5-t1-off
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

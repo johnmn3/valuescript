@@ -9,6 +9,7 @@ vs.core/rt-kw?
 vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-raw?
+vs.core/rt-rec-struct?
 vs.core/rt-sym?
 vs.core/rt-var?
 vs.macros/defn-core

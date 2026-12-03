@@ -17,4 +17,4 @@ inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-full?
 inline vs.core/prog-h-xv-park
 layout value
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691 cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

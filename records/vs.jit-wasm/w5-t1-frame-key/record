@@ -1,0 +1,7 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-frame-key
+source src/vs/jit_wasm.vs
+span sha256:fdc1d62b5ff9308f6b2e76c23016bb7c000154eb5999b027cf013becdbcacdc1 31
+module fn fn.wasm sha256:cf3129a00b78bc319fb3ee826e3d22f8b818c0d55f2832b5f5514fa289514767 316 kind=1
+layout none
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

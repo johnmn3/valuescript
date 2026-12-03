@@ -3,7 +3,7 @@ name vs.core/prog-h-par-stat!
 source src/vs/core.vs
 span sha256:85f1a70c003140e4414af219e5a85afdc10cadf8039391a07c77b2e1db9f313c 128
 module fn fn.wasm sha256:87dc5bd548352920caa467c0e6c25476df010f5d71d9265a5db04976d4dc943e 730 kind=1
-module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:61037bb0a77cde89ec2a623878cbf60cc96c14543a065137144dcf69376ed5b3 1494 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
+module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:8312a2b99ddd93bc2e8c9a5c90712ea72c6d1b8058a41c41009d23d295ae9a51 470 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
 leaf fn 0 " vs-par-stats"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,25 +14,7 @@ leaf fn 6 "vs.core/rt-var-put-absent!"
 leaf fn 7 "clo-20f0692088c3e679"
 leaf fn 8 "vs.core/prog-h-place-swap!"
 leaf clo-20f0692088c3e679 0 "vs.core/prog--nth--2"
-leaf clo-20f0692088c3e679 1 "clojure.lang.Associative"
-leaf clo-20f0692088c3e679 2 "assoc"
-leaf clo-20f0692088c3e679 3 "vs.core/prog-h-iface-method"
-leaf clo-20f0692088c3e679 4 "vs.core/rt-nil?"
-leaf clo-20f0692088c3e679 5 "vs.core/line-view?"
-leaf clo-20f0692088c3e679 6 "vs.core/line-view-vec"
-leaf clo-20f0692088c3e679 7 "vs.core/rt-passoc"
-leaf clo-20f0692088c3e679 8 "vs.core/rt-map?"
-leaf clo-20f0692088c3e679 9 "vs.core/rt-set?"
-leaf clo-20f0692088c3e679 10 "java.lang.ClassCastException"
-leaf clo-20f0692088c3e679 11 "class "
-leaf clo-20f0692088c3e679 12 "vs.core/prog-h-class-name"
-leaf clo-20f0692088c3e679 13 "vs.core/rt-scat"
-leaf clo-20f0692088c3e679 14 " cannot be cast to class clojure.lang.Associative"
-leaf clo-20f0692088c3e679 15 "vs.core/prog-h-throwable"
-leaf clo-20f0692088c3e679 16 "throw-error"
-leaf clo-20f0692088c3e679 17 "vs.core/flat-promote"
-leaf clo-20f0692088c3e679 18 "vs.core/rt-call3"
-inline vs.core/prog--assoc--3
+leaf clo-20f0692088c3e679 1 "vs.core/prog--assoc--3"
 inline vs.core/prog-h-par-place
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

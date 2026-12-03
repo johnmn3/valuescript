@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-loop-at
 source src/vs/wasm/backend.vs
-span sha256:8e93001a3869bae03e84d8b8c9ab2b8f2634d4920b8219d333d94a04c07153cf 497
-module fn fn.wasm sha256:ae81522fc67c7f1ea09a0b685904ab807a09ae18560a52d50bcd8e5cd5195aef 826 kind=1
+span sha256:67fba5898205769220022f590d1f7dfacd6dd6511da51771c9400ef5c03bdaa3 728
+module fn fn.wasm sha256:23f29cbf6e7e988113a247d53696874b03b9ae9303a96b5062bff30940ff250d 976 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-idoor-cands"
 leaf fn 2 "vs.jit-wasm/-vcount"
@@ -10,7 +10,9 @@ leaf fn 3 "greater-than"
 leaf fn 4 "vs.jit-wasm/w5-idoor-inits"
 leaf fn 5 "values-equal"
 leaf fn 6 "vs.wasm.backend/d-emit-idoor"
-leaf fn 7 "vs.wasm.backend/d-emit-loop-at1"
+leaf fn 7 "vs.jit-wasm/w5-t1-plan"
+leaf fn 8 "vs.wasm.backend/d-emit-t1-loop"
+leaf fn 9 "vs.wasm.backend/d-emit-loop-at1"
 inline vs.wasm.backend/cx-mb
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

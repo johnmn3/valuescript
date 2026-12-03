@@ -7,7 +7,7 @@ module clo-28c8901af02825a9 clo-28c8901af02825a9.wasm sha256:0df7693a0a588f54ac3
 module clo-2cf8bce5e31ddba1 clo-2cf8bce5e31ddba1.wasm sha256:8291a7a0dd7e634c66f41edb2100fb296e132871e001468ed9de5b60033f1f0c 363 kind=1 cid=clo-2cf8bce5e31ddba1 capc=2 argc=0
 module clo-9b7790a347cb854f clo-9b7790a347cb854f.wasm sha256:b3552e30ba037d397b4e648a2e123711ce456e1b94960a4d48a45fd465a3ab45 730 kind=1 cid=clo-9b7790a347cb854f capc=0 argc=1
 module clo-1c15f8f47b70d389 clo-1c15f8f47b70d389.wasm sha256:4094e533f17b33a07c6980dfe163a738cd9b628ea3656493aa4658af8e23cf4f 1985 kind=1 cid=clo-1c15f8f47b70d389 capc=2 argc=1
-module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:145d95b1d3dc34ea06632640484b44b8d4cd821f679ea7e6d885e2633e04ea53 1270 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
+module clo-68b3ee99eca64bd8 clo-68b3ee99eca64bd8.wasm sha256:c1b527ce8c1ab96645bbbdcfd3f434a190e53d8f215919eb855c1916fcf9e4e8 391 kind=1 cid=clo-68b3ee99eca64bd8 capc=2 argc=1
 leaf fn 0 "clo-28c8901af02825a9"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/prog-h-fold-cache"
@@ -59,27 +59,9 @@ leaf clo-1c15f8f47b70d389 18 "vs.core/rt-known-swap-fn?"
 leaf clo-1c15f8f47b70d389 19 "vs.core/prog-h-state-commit-loop!"
 leaf clo-1c15f8f47b70d389 20 "vs.core/prog-h-state-swap-loop!"
 leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
-leaf clo-68b3ee99eca64bd8 1 "clojure.lang.Associative"
-leaf clo-68b3ee99eca64bd8 2 "assoc"
-leaf clo-68b3ee99eca64bd8 3 "vs.core/prog-h-iface-method"
-leaf clo-68b3ee99eca64bd8 4 "vs.core/rt-nil?"
-leaf clo-68b3ee99eca64bd8 5 "vs.core/line-view?"
-leaf clo-68b3ee99eca64bd8 6 "vs.core/line-view-vec"
-leaf clo-68b3ee99eca64bd8 7 "vs.core/rt-passoc"
-leaf clo-68b3ee99eca64bd8 8 "vs.core/rt-map?"
-leaf clo-68b3ee99eca64bd8 9 "vs.core/rt-set?"
-leaf clo-68b3ee99eca64bd8 10 "java.lang.ClassCastException"
-leaf clo-68b3ee99eca64bd8 11 "class "
-leaf clo-68b3ee99eca64bd8 12 "vs.core/prog-h-class-name"
-leaf clo-68b3ee99eca64bd8 13 "vs.core/rt-scat"
-leaf clo-68b3ee99eca64bd8 14 " cannot be cast to class clojure.lang.Associative"
-leaf clo-68b3ee99eca64bd8 15 "vs.core/prog-h-throwable"
-leaf clo-68b3ee99eca64bd8 16 "throw-error"
-leaf clo-68b3ee99eca64bd8 17 "vs.core/flat-promote"
-leaf clo-68b3ee99eca64bd8 18 "vs.core/rt-call3"
-inline vs.core/prog--assoc--3
+leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-fold-slice-key
 inline vs.core/prog-h-reduced?
 layout value
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

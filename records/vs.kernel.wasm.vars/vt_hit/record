@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.vars/vt_hit
 source src/vs/kernel/wasm/vars.vs
 span sha256:f55859202033701b96999a3410714fa8082711acce22dd3e7e5a55a29cb8c58b 211
-module kbody k1.body sha256:e7035472959939ae6fb3df5f6924a6d4fb9967a14551115b5dd401f1ba03f291 23 mode=k1
+module kbody k1.body sha256:3ca68886c187002a4315e1cccb8ec9ba62efd4e7251158e0cab683d2bf2e1e22 23 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

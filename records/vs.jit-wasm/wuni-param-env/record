@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/wuni-param-env
 source src/vs/jit_wasm.vs
-span sha256:8489cbe2ec17af73a576fcddb377a9d65b451ee02d4449b9a9fb75203a2101d9 805
-module fn fn.wasm sha256:7c753d192537f93c5c8965de5f5d0a62951ca47a2f69e471dcd35a189369c622 3739 kind=1
+span sha256:43f6c7d3fb7b852d458207b2928e261760d2f9302201ae994f361765fefdf279 906
+module fn fn.wasm sha256:c9593e89b95be769f80d0eb8cf1b97585303a76e55f1335fd12a5bfcf42f86bf 3778 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 2 "lookup-value"
@@ -33,7 +33,8 @@ leaf fn 26 "vs.jit-wasm/w5-ah-need"
 leaf fn 27 "vs.jit-wasm/w5-ah-env"
 leaf fn 28 "vs.jit-wasm/w5-sc-need"
 leaf fn 29 "vs.jit-wasm/contains-recur"
-leaf fn 30 "vs.jit-wasm/-w39-memo-put"
+leaf fn 30 "vs.jit-wasm/w5-t1-frame-env"
+leaf fn 31 "vs.jit-wasm/-w39-memo-put"
 inline vs.jit-wasm/-w39-memo-get
 inline vs.jit-wasm/-wuni-param-env-build
 inline vs.jit-wasm/ir-body
@@ -43,4 +44,4 @@ inline vs.jit-wasm/w5-sc-env
 inline vs.jit-wasm/w5-why-def-set!
 inline vs.jit-wasm/w5-why-frame
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

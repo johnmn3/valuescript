@@ -10,6 +10,7 @@ vs.core/prog-h-meta-same?
 vs.core/prog-h-meta-side
 vs.core/prog-h-pred-seq?
 vs.core/prog-h-pred-vec?
+vs.core/prog-h-rec-mat
 vs.core/rt-acc-cat
 vs.core/rt-accnew
 vs.core/rt-call2
@@ -21,6 +22,7 @@ vs.core/rt-lazy?
 vs.core/rt-map-entry?
 vs.core/rt-mfn?
 vs.core/rt-nil?
+vs.core/rt-rec-struct?
 vs.core/rt-root-with-meta
 vs.core/rt-seq-from
 vs.core/rt-sym-copy

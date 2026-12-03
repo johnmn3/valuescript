@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/line-view-bundle
 source src/vs/core.vs
 span sha256:60d2f816c2266ae7b822cc3e98315f3fa2c78160ab17b27cbb277ef10eac0468 928
-module fn fn.wasm sha256:ab14f6bbd0ecd2398c03f924b85a257f88a9bd88315031b9e01cfed841ff5fdf 3032 kind=1
+module fn fn.wasm sha256:d5da9708b9bd55b783f49e98c539fbcdd30a508762dd096873ee9b79e1979ebc 3249 kind=1
 module clo-3ffee54a0d8c3184 clo-3ffee54a0d8c3184.wasm sha256:dd03b38286bb2e3c856542487d9ee8a3c53ae1c7b0a2e3520e9ffc3bebaabcec 354 kind=1 cid=clo-3ffee54a0d8c3184 capc=0 argc=1
 module clo-ee66f5e816d6b885 clo-ee66f5e816d6b885.wasm sha256:c6ab081da4f7b030734560bf24c2619adb8ffbcce7ac25d1520d0ef8543471de 354 kind=1 cid=clo-ee66f5e816d6b885 capc=0 argc=1
 module clo-4cc06e7bf47a3295 clo-4cc06e7bf47a3295.wasm sha256:023b4f1f11f881ff1ab8cedc98470330f96dd1cd5bee09f09fa23e21c2a17824 354 kind=1 cid=clo-4cc06e7bf47a3295 capc=0 argc=1
@@ -32,28 +32,29 @@ leaf fn 20 "vs.core/materialise-text!"
 leaf fn 21 "vs.core/prog-h-str1"
 leaf fn 22 "vs.core/rt-str-hash32"
 leaf fn 23 "vs-lay-"
-leaf fn 24 "vs.core/rt-nil"
-leaf fn 25 "vs.core/rt-kw?"
-leaf fn 26 "vs.core/rt-sym?"
-leaf fn 27 "vs.core/prog--namespace--1"
-leaf fn 28 "vs.core/prog--name--1"
-leaf fn 29 "vs.core/prog--keyword--2"
-leaf fn 30 "vs.core/rt-str?"
-leaf fn 31 "vs.core/rt-kw-of"
-leaf fn 32 " vs-line-view-first"
-leaf fn 33 "clo-3ffee54a0d8c3184"
-leaf fn 34 "vs.core/rt-var-set!"
-leaf fn 35 " vs-line-view-lines"
-leaf fn 36 "clo-ee66f5e816d6b885"
-leaf fn 37 " vs-line-view-count"
-leaf fn 38 "clo-4cc06e7bf47a3295"
-leaf fn 39 " vs-line-view-line"
-leaf fn 40 "clo-1999f8acd6e5f0ce"
-leaf fn 41 " vs-line-view-caches"
-leaf fn 42 "vs.core/rt-vec0"
-leaf fn 43 "vs.core/rt-atom-new"
-leaf fn 44 " vs-line-view?"
-leaf fn 45 "clo-9d148fc3237cf078"
+leaf fn 24 "vs.core/rt-scat-int"
+leaf fn 25 "vs.core/rt-nil"
+leaf fn 26 "vs.core/rt-kw?"
+leaf fn 27 "vs.core/rt-sym?"
+leaf fn 28 "vs.core/prog--namespace--1"
+leaf fn 29 "vs.core/prog--name--1"
+leaf fn 30 "vs.core/prog--keyword--2"
+leaf fn 31 "vs.core/rt-str?"
+leaf fn 32 "vs.core/rt-kw-of"
+leaf fn 33 " vs-line-view-first"
+leaf fn 34 "clo-3ffee54a0d8c3184"
+leaf fn 35 "vs.core/rt-var-set!"
+leaf fn 36 " vs-line-view-lines"
+leaf fn 37 "clo-ee66f5e816d6b885"
+leaf fn 38 " vs-line-view-count"
+leaf fn 39 "clo-4cc06e7bf47a3295"
+leaf fn 40 " vs-line-view-line"
+leaf fn 41 "clo-1999f8acd6e5f0ce"
+leaf fn 42 " vs-line-view-caches"
+leaf fn 43 "vs.core/rt-vec0"
+leaf fn 44 "vs.core/rt-atom-new"
+leaf fn 45 " vs-line-view?"
+leaf fn 46 "clo-9d148fc3237cf078"
 leaf clo-3ffee54a0d8c3184 0 "vs.core/line-view-first"
 leaf clo-ee66f5e816d6b885 0 "vs.core/line-view-lines"
 leaf clo-4cc06e7bf47a3295 0 "vs.core/line-view-count"
@@ -66,4 +67,4 @@ inline vs.core/prog--keyword--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-shape-sig
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

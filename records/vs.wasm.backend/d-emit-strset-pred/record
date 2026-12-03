@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-strset-pred
 source src/vs/wasm/backend.vs
 span sha256:e3d6f3ed59d5e2b74174622401428ee3b515e77bbbd6cfa74be523ed7ee5fe70 1302
-module fn fn.wasm sha256:1f2dfa53425d2cf4b346902bc165ea8c9285a7532e3df8f0c470a770c002297d 1793 kind=1
+module fn fn.wasm sha256:80cfa2cc3433b80f1ff7b6214e402f9f9071a1a3d9c30b32759a4f0e52f2b450 1873 kind=1
 module clo-316b02bc1f05aa9d clo-316b02bc1f05aa9d.wasm sha256:f166a28892195b74c975d5bf6aad76397e3a7888ab1664928e81a40f045cbef8 1567 kind=1 cid=clo-316b02bc1f05aa9d capc=1 argc=3
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "identity"
@@ -15,9 +15,10 @@ leaf fn 7 "\x01wasm\x00i32-load"
 leaf fn 8 "\x02:offset"
 leaf fn 9 "vs.compiler-utils/dsl-list4"
 leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "values-not-equal"
-leaf fn 12 "\x01wasm\x00bit-or"
-leaf fn 13 "vs.wasm.backend/guarded-pred"
+leaf fn 11 "vs.wasm.backend/int-form"
+leaf fn 12 "values-not-equal"
+leaf fn 13 "\x01wasm\x00bit-or"
+leaf fn 14 "vs.wasm.backend/guarded-pred"
 leaf clo-316b02bc1f05aa9d 0 "\x01wasm\x00="
 leaf clo-316b02bc1f05aa9d 1 "\x01wasm\x00bit-and"
 leaf clo-316b02bc1f05aa9d 2 "\x01wasm\x00i32-load"
@@ -31,4 +32,4 @@ leaf clo-316b02bc1f05aa9d 9 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/int-form
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-jstypeof
 source src/vs/wasm/backend.vs
 span sha256:688ae1f21ab7dfc6ce0ddb74eefc25e583b1535bf98e01be61b50ebceaa584ad 1036
-module fn fn.wasm sha256:0c2572861e32e5a22d4df4deb0c078e85d37895c6022a61ec387df00b2c2f496 1921 kind=1
+module fn fn.wasm sha256:3333fa57ff8a3850feca9a9ca59cfc0fa894678f64ad690844355481b9cbcddb 1962 kind=1
 module clo-08f63e87d79ec210 clo-08f63e87d79ec210.wasm sha256:7b2c3db50abe6ad62febb4512bf72922f07778c2366159788707a8d8f150e40a 1081 kind=1 cid=clo-08f63e87d79ec210 capc=3 argc=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -29,15 +29,16 @@ leaf fn 21 "less-than"
 leaf fn 22 "values-equal"
 leaf fn 23 "\x01wasm\x00bit-xor"
 leaf fn 24 "vs.compiler-utils/dsl-list3"
-leaf fn 25 "number"
-leaf fn 26 "vs.jit-wasm/wasm-intern-str"
-leaf fn 27 "string"
-leaf fn 28 "boolean"
-leaf fn 29 "object"
-leaf fn 30 "vs.compiler-utils/dsl-list6"
-leaf fn 31 "vs.wasm.backend/host-type"
-leaf fn 32 "lookup-value"
-leaf fn 33 "vs.compiler-utils/pair"
+leaf fn 25 "vs.wasm.backend/d-eq-emit-word-eq"
+leaf fn 26 "number"
+leaf fn 27 "vs.jit-wasm/wasm-intern-str"
+leaf fn 28 "string"
+leaf fn 29 "boolean"
+leaf fn 30 "object"
+leaf fn 31 "vs.compiler-utils/dsl-list6"
+leaf fn 32 "vs.wasm.backend/host-type"
+leaf fn 33 "lookup-value"
+leaf fn 34 "vs.compiler-utils/pair"
 leaf clo-08f63e87d79ec210 0 "\x01wasm\x00="
 leaf clo-08f63e87d79ec210 1 "\x01wasm\x00i32-load"
 leaf clo-08f63e87d79ec210 2 "vs.wasm.backend/d-host-operand-c"
@@ -52,4 +53,4 @@ inline vs.wasm.backend/d-emit-jstype-host-leg
 inline vs.wasm.backend/d-eq-emit-bad?
 inline vs.wasm.backend/d-eq-emit-word-eq
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

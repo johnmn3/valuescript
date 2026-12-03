@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/h8-local
+source src/vs/analyzer.vs
+span sha256:328e2f41024fd5dfba1dba33fdf6348b3df30f244863152eb51def38db5e9ff4 46
+module fn fn.wasm sha256:637a81898a2aa9ce6f45445c1c985bf367f40b78b9ec991ba4731085be1831e2 398 kind=1
+leaf fn 0 "__h8"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+inline vs.analyzer/zh-sp-u
+layout none
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

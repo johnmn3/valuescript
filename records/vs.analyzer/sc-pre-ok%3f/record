@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/sc-pre-ok?
+source src/vs/analyzer.vs
+span sha256:b478eb6a823e887b644ff23f2b84d1e0d6bf8e5f1a9c05f14255148dd9ce6194 399
+module fn fn.wasm sha256:251e62ddf72922675e0b77f6de4f4ea3fc331aa4fa2f846099de6674344fa924 1699 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "vs.analyzer/zh-mentions?"
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

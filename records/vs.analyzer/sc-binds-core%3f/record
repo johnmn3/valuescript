@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/sc-binds-core?
+source src/vs/analyzer.vs
+span sha256:32fc52d31db917fe025cc86519a8ccb3c4adab18f9b210c694633aeef4c0745d 340
+module fn fn.wasm sha256:cee9e1c39d9fc96ea18cb43560ed1e700de49ef7196b995524fbfa65f655de5d 1722 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "let"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+leaf fn 4 "let*"
+leaf fn 5 "first"
+leaf fn 6 "vs.analyzer/zh-mentions?"
+leaf fn 7 "next"
+leaf fn 8 "when"
+leaf fn 9 "if"
+leaf fn 10 "recur"
+inline vs.analyzer/zh-core?
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

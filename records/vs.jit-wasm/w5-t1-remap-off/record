@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-remap-off
+source src/vs/jit_wasm.vs
+span sha256:cc31e77afd8bef33dfde63fa0a6b0e3ed2b8c80f09633992d419829bb3fd47a2 182
+module fn fn.wasm sha256:77e49d83c2613ee272a5d272d373185da8e2e9c84eb52f52ac1d430e5310e1c0 719 kind=1
+leaf fn 0 "_wbSlab"
+leaf fn 1 "vs.jit-wasm/mb-set-remap"
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

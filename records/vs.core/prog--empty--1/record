@@ -1,22 +1,23 @@
 vs-record 1
 name vs.core/prog--empty--1
 source src/vs/core.vs
-span sha256:b653ad1354ec5a5adf52e03229018edb7c18693efa3fa3b0f40550439c2a58db 469
-module fn fn.wasm sha256:60950b334bb4c8443b767e72866cc1b6cb6a4c1c25fcec11271703f591e31a1e 965 kind=1
+span sha256:1e5e237d135de1c888e1eac6960f00d0c10d42e7de1adecc59b98a82875a2f0d 535
+module fn fn.wasm sha256:ff56ceb88b185b6cb8e60b3d1cf17b7ad756e0301cdedbc4949477272483154a 1101 kind=1
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "empty"
 leaf fn 2 "vs.core/prog-h-iface-method"
 leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-typed-kind"
-leaf fn 5 "values-equal"
-leaf fn 6 "java.lang.UnsupportedOperationException"
-leaf fn 7 "Can't create empty: "
-leaf fn 8 "vs.core/prog-h-class-name"
-leaf fn 9 "vs.core/rt-scat"
-leaf fn 10 "vs.core/prog-h-throwable"
-leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/prog-h-coll-empty"
-leaf fn 13 "vs.core/rt-meta-carry"
-leaf fn 14 "vs.core/rt-call1"
+leaf fn 4 "vs.core/rt-rec-struct?"
+leaf fn 5 "vs.core/rt-typed-kind"
+leaf fn 6 "values-equal"
+leaf fn 7 "java.lang.UnsupportedOperationException"
+leaf fn 8 "Can't create empty: "
+leaf fn 9 "vs.core/prog-h-class-name"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/prog-h-coll-empty"
+leaf fn 14 "vs.core/rt-meta-carry"
+leaf fn 15 "vs.core/rt-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

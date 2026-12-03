@@ -1,20 +1,22 @@
 vs-record 1
 name vs.core/prog-h-struct-get
 source src/vs/core.vs
-span sha256:761b0d0ad44b878860690c586eb0aa923ed28798e31ae7b225fc5cb7d7727230 262
-module fn fn.wasm sha256:137f98fecad620c10abd2725b546ec65d027402b7b7726cf75d5df684dd16376 1138 kind=1
+span sha256:3942f8bfebd014c5ada2657d4a272c09c7c4fada039f2e9aaf405b1de1c0f072 305
+module fn fn.wasm sha256:a21ca05ec711d9cba513061dc4c4a7608067f14f9d1db9a8723888f30bfa4c93 1290 kind=1
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-struct-entry"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/-c2-nth2"
-leaf fn 6 "vs.core/rt-str?"
-leaf fn 7 "vs.core/rt-kw?"
-leaf fn 8 "vs.core/prog--name--1"
-leaf fn 9 "vs.core/rt-struct-index"
-leaf fn 10 "vs.core/rt-struct-get"
+leaf fn 6 "vs.core/rt-rec-struct?"
+leaf fn 7 "vs.core/prog-h-rec-key"
+leaf fn 8 "vs.core/rt-str?"
+leaf fn 9 "vs.core/rt-kw?"
+leaf fn 10 "vs.core/prog--name--1"
+leaf fn 11 "vs.core/rt-struct-index"
+leaf fn 12 "vs.core/rt-struct-get"
 inline vs.core/prog-h-struct-key
 inline vs.core/prog-h-struct-type
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

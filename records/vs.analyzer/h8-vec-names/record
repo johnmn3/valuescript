@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/h8-vec-names
+source src/vs/analyzer.vs
+span sha256:ea665d1b2bd752124c7e4cf50a170785776dcc1530edd5213bf2d484b2677f9f 528
+module fn fn.wasm sha256:dac7ff9324b4d2d1b3fd370ca853cf6e011fff596072c7b3addf8f4f74ba3b77 1707 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/reader-accum-push"
+leaf fn 3 "vs.analyzer/h8-vec-names"
+leaf fn 4 "vs.analyzer/form-set?"
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

@@ -1,0 +1,22 @@
+vs-record 1
+name vs.jit-wasm/w5-t1-door?
+source src/vs/jit_wasm.vs
+span sha256:25258a099213d0fb6885240112146917a23dbab5b5c14c071ab310c3e2e27c8a 435
+module fn fn.wasm sha256:67e4c9d7060223505342b9fe0bca0dba75519e5ec37b8793b9783e2808914ce3 1800 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/uni-callee-name"
+leaf fn 3 "vs.jit-wasm/w5-rung-opname"
+leaf fn 4 "args"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "slot"
+leaf fn 8 "vs.jit-wasm/w5-rung-mt"
+leaf fn 9 "less-than"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/ir-local-slot
+inline vs.jit-wasm/w5-rung-op
+inline vs.jit-wasm/w5-t1-slot
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

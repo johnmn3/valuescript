@@ -1,12 +1,12 @@
 vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
-span sha256:dafbaa0b01706d31e85551caa0393edaec98a2d6a4a65f122dbb54b3f8eee334 3969
-module fn fn.wasm sha256:74a3e48a95f32fb4166ac64466131bc0a035a23255a6178bb36761b4b3e25c94 3947 kind=1
+span sha256:7ac7cec9b5eac850666efba6734a9986890bc5a7a31f3a249929bbee93dd8b46 4069
+module fn fn.wasm sha256:5803680db273e25d1200237b3e4930f9d5d175453d6e7f868dbb154e377f2997 4077 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-set?"
 leaf fn 2 "vs.core/rt-kw?"
-leaf fn 3 "vs.core/rt-int32?"
+leaf fn 3 "vs.core/rt-int-key?"
 leaf fn 4 "vs.core/prog-h-tuple?"
 leaf fn 5 "vs.core/prog-h-ident-key?"
 leaf fn 6 "vs.core/__vs-amContains"
@@ -19,14 +19,15 @@ leaf fn 12 "values-equal"
 leaf fn 13 "vs.core/rt-float?"
 leaf fn 14 "vs.core/vector-get-arm"
 leaf fn 15 "vs.core/__vs-setGetArm"
-leaf fn 16 "vs.core/flat-map?"
-leaf fn 17 "vs.core/flat-map-get"
-leaf fn 18 "clojure.lang.ILookup"
-leaf fn 19 "valAt"
-leaf fn 20 "vs.core/prog-h-iface-method"
-leaf fn 21 "vs.core/rt-nil?"
-leaf fn 22 "vs.core/struct-get-arm"
-leaf fn 23 "vs.core/rt-call3"
-leaf fn 24 "vs.core/coll-get-rest"
+leaf fn 16 "vs.core/rt-rec-struct?"
+leaf fn 17 "vs.core/struct-get-arm"
+leaf fn 18 "vs.core/flat-map?"
+leaf fn 19 "vs.core/flat-map-get"
+leaf fn 20 "clojure.lang.ILookup"
+leaf fn 21 "valAt"
+leaf fn 22 "vs.core/prog-h-iface-method"
+leaf fn 23 "vs.core/rt-nil?"
+leaf fn 24 "vs.core/rt-call3"
+leaf fn 25 "vs.core/coll-get-rest"
 layout value collection
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
