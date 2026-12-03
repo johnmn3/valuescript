@@ -368,3 +368,10 @@ docs/perf-research/OPTIMIZATION-IMPL-PLAN.md (main 09ee8ed6eb) orders the units 
 (paths), T3/T6. 1brc has T7 and Q7. I have T5 (1) (the core.vs predicates), running now. Your two agents' branches
 (bench/levers-taxes, bench/levers-paths) never reached the remote, so their work from before the limit is only on your box. Push them first
 thing.
+
+## Coordinator reply — 2026-12-02 10:11 PM ET
+
+Collated: bench/levers-paths (Stage A) and bench/levers-taxes (Stage A predicates, T2 rem/quot proofs, the T7 patch) merged on
+coord/claw-back and landed there with my own P3/P8/P10/T2 kernel edits: shipped pair 351efa220034516f, all build checks clean, dev image
+0edd15c81f. coord/levers-2 (P7, char =, str-concat-once, the raw-scalar = front door, swap! + entry) lands on top next; then packs, smoke,
+main, scoreboard. When you wake: T1 (raw loop carries) and P5 seq-loop-cursor are the two big units nobody has started.
