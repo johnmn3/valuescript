@@ -8,19 +8,23 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of 3d5610df643's sources, built from 61839a91a26 (r8-artifacts/engine-native 0e3b7c316db, built on
- * John's Mac 2026-12-02). The .zst is one part, the .gz two. */
-#define ENGINE_PREBUILT_PIN_COMMIT "0e3b7c316db3f39693535c79d99064871e2534fc"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/0e3b7c316db3f39693535c79d99064871e2534fc"
+/* darwin-aarch64: the pack of a0f27039420's sources (key 1c5b8e289bb1ec4b), built on macos-15 by engine-prebuilt run
+ * 47061409771 of SeniorCareMarket/valuescript, the enterprise-paid CI mirror of this repository (johnmn3's Actions are
+ * refused for billing; John 2026-12-03: "have the build system do the builds"); its r8-artifacts/engine-native 883cb315d4a.
+ * So this host's block names its own PIN_REPO (fetch.sh reads a host block's defines after the common ones); bin/vs
+ * fetches it with the gh login or GH_TOKEN of an account that can read the mirror. The .zst is one part, the .gz two. */
+#define ENGINE_PREBUILT_PIN_REPO "SeniorCareMarket/valuescript"
+#define ENGINE_PREBUILT_PIN_COMMIT "883cb315d4a5ea15e0193ce45c21917dc64c6b65"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/883cb315d4a5ea15e0193ce45c21917dc64c6b65"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "c9abb54481b9d19f694eb14a09c547f60e77625e3bdd3652c8f28a98dc4d26a7"
+#define ENGINE_PREBUILT_ZST_SHA256 "aed75bc5566da96152fbab71e2eb0d36bbe49433f05791b1287665957ab6db7a"
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "95ad169c1de232b6f0245a5d444ebd0b2adc98647650d45348a12dda11632b15"
+#define ENGINE_PREBUILT_GZ_SHA256 "b769343dc4f3fbd4aaaf248fdbfa06a4a2461f13973f64623038eb68d86d1a41"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "b77a9d7d929a51de3c0de1cef8ba50a30bf607648cd4f9d3487247519e848ba9" /* raw tar 591,788,544 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "3743598b3e74c92a"
+#define ENGINE_PREBUILT_SHA256 "d8789f8bd7e51c3f40e53b5b9b8ff84cb8de22b2f1a281992f0b0f573f8f349b" /* raw tar 621,019,648 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "1c5b8e289bb1ec4b"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""

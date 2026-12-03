@@ -2,7 +2,9 @@
 
 Digest-pinned artifacts on branch `r8-artifacts/engine-native` of `johnmn3/valuescript` (the same shape as
 `r8-artifacts/llvm-wasm` and `toolchain/cc-wasm/pin.h`): a commit id, then each file's sha256. Not a tag or a
-GitHub Release.
+GitHub Release. A host whose pack the CI mirror built (`SeniorCareMarket/valuescript`, enterprise-paid Actions; since
+2026-12-03 the `darwin-aarch64` pack) names that repository in its own block of `pin.h` (`ENGINE_PREBUILT_PIN_REPO`),
+and the pin is the mirror's `r8-artifacts/engine-native` commit.
 
 Each tarball holds, for one `HOST` (`linux-x86_64`, `linux-aarch64`, `darwin-aarch64`, `darwin-x86_64`,
 `windows-x86_64`):
