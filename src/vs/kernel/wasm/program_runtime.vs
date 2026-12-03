@@ -23583,7 +23583,12 @@
            ;; items of the hook " vs-jview" (java.util.AbstractCollection's -items) when the hook is set and answers other
            ;; than the shim itself. MEASURED before (the landed pair 39fe89e4f): sort, sort-by, frequencies, set, apply,
            ;; zipmap, reverse, last, concat, mapv, transduce of an ArrayList walked the shim's own [:state …] [:vs-type …]
-           (wasm/when (wasm/zero? (typed_kind c))
+           ;; A sorted map is no shim and is asked nothing, as core.vs prog-h-jview asks it nothing: in a sorted map the
+           ;; lookup is a tree search, its comparator comparing :vs-type with the keys. MEASURED before (2026-12-03, pair
+           ;; 752a4d890aa451ea): every walk of (sorted-map-by > 1 :a 3 :c 2 :b) — seq, first, rest, into, vec, rseq,
+           ;; subseq, last, some — threw "class clojure.lang.Keyword cannot be cast to class java.lang.Number", and a
+           ;; (sorted-map-by cmp) walk made log n comparator calls (gap_coll_c4: "seq makes 0 comparator calls")
+           (wasm/when (wasm/zero? (wasm/bit-or (typed_kind c) (sortedp c)))
              (wasm/set! sk (k7_hmget c (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
              (wasm/when (wasm/zero? (nilp sk))
                (wasm/set! sk (vars/vr-find-str (mklit (wasm/i64-const "0x6569766a2d737620") (wasm/i64-const "0x77") 9)))   ;; " vs-jview"
@@ -25323,9 +25328,14 @@
          (wasm/set! r (passoc (throwable (cls_exinfo) msg) (kw_of_text (mklit 418564367418 0 5)) (wasm/if (nilp data) (khm0) data)))
          ;; a typed value of kind 2, as a deftype instance: no map?, no coll?, `=` to itself only (UP1 finish unit 13)
          (root_copy_slot r (rtyp_mk (root_meta r) 2))))
+     ;; a sorted map or set is no throwable and is asked nothing (its lookup is a tree search, its comparator comparing
+     ;; :vs-type with the keys). MEASURED before (2026-12-03, pair 752a4d890aa451ea): (ex-message (sorted-map-by > 1 :a))
+     ;; and ex-data of it, and of (sorted-set-by > 1), threw "class clojure.lang.Keyword cannot be cast to class
+     ;; java.lang.Number"; Clojure 1.12.0 answers nil
      (wasm/defn- throwablep [x]
        (wasm/let [t 0]
          (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
+         (wasm/when (sortedp x) (wasm/return 0))
          (wasm/set! t (vs1_get3 x (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
          (wasm/bit-and (wasm/>u t 65535) (kernel/string_is_string t))))
      (wasm/defn f916 {:export "prog:ex-message/1"} [e]
