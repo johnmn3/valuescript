@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_tick
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:28b4ab3672d37c15f286b1f93adbf321cb42493618ab29aee95cc17a3756cf2b 871
-module kbody k1.body sha256:97a11ad96a7558433d109d773f3e73fd9b880726a921a120659ef315df65d73e 106 mode=k1
+module kbody k1.body sha256:f9005741f3f243af8a903fc3afbf3e966244c0e65e54b87d3a8a78899c1fc694 106 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

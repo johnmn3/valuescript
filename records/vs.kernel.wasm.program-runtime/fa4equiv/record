@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa4equiv
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:692c0b671a6d876d3829cf8ab11a5143566a66e94d243e84b03bc8b46645a2ca 98
-module kbody k1.body sha256:3a35a33fcd14fe721d7db31d94d4268541618c4348a8a420fd3c31d8bb86fb2a 13 mode=k1
+module kbody k1.body sha256:572467daad379fb5e9ea995fb744e7f130f3c1d930cabf1a6f5060d5e27ed3e2 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-equiv/2"
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

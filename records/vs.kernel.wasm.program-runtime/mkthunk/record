@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mkthunk
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6b2a750d49abc911d7acead73f98509b840222da1879b55dab008ee914246f20 1846
-module kbody k1.body sha256:0ee4863dd3bc53359b804e05580944c2842f5805fc827c01b1e3d7115eaaf88a 348 mode=k1
+module kbody k1.body sha256:db8c760722e9900c55af64fb34545958eb193fa09e5f6cc9853d5eeb17b5455e 348 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

@@ -1,0 +1,43 @@
+vs-record 1
+name vs.analyzer/sc-rw
+source src/vs/analyzer.vs
+span sha256:66d5e70ac90dca3068a8744af5431f9fe98f4771d2d8b1d4630b3379af4a7715 1235
+module fn fn.wasm sha256:a6ca3a4821e48aa16df94b06752a1ddd5ab30d4f51c93c3c3a41cbac0c92ee71 5693 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/sc-rw"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "values-equal"
+leaf fn 8 "recur"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "inc"
+leaf fn 11 "clojure.core"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "first"
+leaf fn 16 "vs.analyzer/f1-core-head?"
+leaf fn 17 "vs.analyzer/accumulator-4"
+leaf fn 18 "if"
+leaf fn 19 "<"
+leaf fn 20 "vs.analyzer/accumulator-3"
+leaf fn 21 "rt-seqat"
+leaf fn 22 "vs.core"
+leaf fn 23 "vs.analyzer/sc-test?"
+leaf fn 24 "vs.analyzer/sc-plain-head?"
+leaf fn 25 "vs.analyzer/zh-capture-head?"
+inline vs.analyzer/sc-first?
+inline vs.analyzer/sc-recur?
+inline vs.analyzer/sc-rw-onto
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sp-vsq
+inline vs.analyzer/zh-sym
+layout value
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

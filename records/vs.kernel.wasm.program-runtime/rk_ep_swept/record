@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ep_swept
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e0333ce8905f43a733a8898eb967753292666556ceb0b8f4d230e2f43d7c2754 125
-module kbody k1.body sha256:ea333a61dc513a668e15e39235ffb5afe29f8b30cd2c289a7f7ed823fae69e5d 13 mode=k1
+module kbody k1.body sha256:416c66d915457cff99624d1226db7c68eb58c56f8149b7fc1627e9e1eebfeee4 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-epoch-swept!"
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

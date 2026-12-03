@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3max
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9747989169fe66b98e30219e93c5adde87b8f2bee3926d17ec1894909e0524dc 76
-module kbody k1.body sha256:1ea51f1956dbcd1c5f256bd931b2d0c34a95d59a888ee978edde212d7c8cf2fb 11 mode=k1
+module kbody k1.body sha256:ec059a20b68a3b8728e0c55802bb1487bae34c72b0fb89ac95c01216c7d3aef8 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-max/2"
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

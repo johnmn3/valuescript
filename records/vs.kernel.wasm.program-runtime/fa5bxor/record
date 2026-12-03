@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5bxor
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:092240b8b62d0ae7acd5c4d131fb1ad0e8a4916a040cf146108ed05db09c9ffe 77
-module kbody k1.body sha256:08d4904e304c006ba5d83bb3a1c7fcde0376678e745a9e9b120cb1b18a1744c6 11 mode=k1
+module kbody k1.body sha256:60ec19d7438ccdd1401ceadfc24b516710b2c7b10f9d1285c1ecdc7507d39a0a 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-bxor/2"
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

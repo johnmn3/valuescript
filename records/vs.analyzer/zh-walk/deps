@@ -15,6 +15,7 @@ vs.analyzer/f1-local?
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/mx-macro-for-head
+vs.analyzer/sc-loop-site
 vs.analyzer/zh-body-lit-wrap
 vs.analyzer/zh-loop-site
 vs.analyzer/zh-site-or-spine

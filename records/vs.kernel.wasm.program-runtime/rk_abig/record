@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_abig
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:aa2ac8f76b13467a495870ea8578df4a929d081772bef412d76c20b2d7807846 107
-module kbody k1.body sha256:c2ffd3b7ae9e1e441227793ef91d102a4830075e1ce78526e9d8ed7409b03bfe 13 mode=k1
+module kbody k1.body sha256:4bea5682e080bc35cfde9a6dc129895c3f8f160e636f28fa9babdcb9314ef8a2 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-big"
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

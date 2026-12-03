@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lit_loc3d
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5aa7c16cb1cb3d393df39a8fad92086ac28eaf39c5546a1736acf9f0a320c96f 422
-module kbody k1.body sha256:afb00f40a1b98e381194e29e3185d2607671a0128db5254ade59f32ed67cbacb 78 mode=k1
+module kbody k1.body sha256:dfd3073c47893bb3f612a673b008f64744694b6e450e5729cb9d127e074e6615 78 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

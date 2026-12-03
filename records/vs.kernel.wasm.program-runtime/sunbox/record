@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sunbox
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bc43a3014226c9a5cfff0989636263147afa20ff10cc497313cdf079d51ee4fd 161
-module kbody k1.body sha256:ff7e3f1a434806283f7d32343f1ebc9f468ec9f95ca0fe40db6c1724ad6ea6eb 27 mode=k1
+module kbody k1.body sha256:44ffb6574494c3355a9774b39e394deba56fdc244fa7d9e21cd2a4855dfc311d 27 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

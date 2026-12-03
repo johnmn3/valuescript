@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/imax
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:156418feb4f5a74ac5707ebac84404803ee7a9f798496b4e96a90023d9fe5cc3 386
-module kbody k1.body sha256:ae989fd202b16c3f5e39e81ebb2d2b70c271d4df105c821ab2ddf4fe635f3aaa 66 mode=k1
+module kbody k1.body sha256:5a69976bab047971f8ef625f21ad3fc5a4b4bfccd8c25064a8302633e8a56f8f 66 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/expand-defprotocol-leg
 source src/vs/macros.vs
-span sha256:8ebaa7ffe3eb9ae4cc2122f972904877bb99c14e669454aea2b028dd57c1d10c 8493
-module fn fn.wasm sha256:9d01b1fd54ca9b90eda338b8571fada2e08f650837efcbb17f82cfe8a5796abb 18142 kind=1
+span sha256:d77ac2eab170eba4647fe860363ea58b213f578a5b4df22a3b8b199bfa7f8b73 9396
+module fn fn.wasm sha256:cbc3bdf80f73627f42adbd23915c97645549f1d4eaff94f74737bdf08d1a9e2b 18153 kind=1
 leaf fn 0 "vs.macros/-tail-of"
 leaf fn 1 "--vs-fn"
 leaf fn 2 "str"
@@ -83,10 +83,10 @@ leaf fn 76 "object-array"
 leaf fn 77 "vs.macros/-acc-push"
 leaf fn 78 "aset"
 leaf fn 79 "prog-h-ptab-reg!"
-leaf fn 80 "rt-ptab-fn"
+leaf fn 80 "rt-ptc-fn"
 leaf fn 81 "greater-or-equal"
 leaf fn 82 "less-or-equal"
-leaf fn 83 "rt-ptab-call"
+leaf fn 83 "rt-ptc-call"
 leaf fn 84 "vs.macros/-acc2"
 inline vs.macros/-acc5
 inline vs.macros/-acc6
@@ -100,4 +100,4 @@ inline vs.macros/-sym
 inline vs.macros/-vec1
 inline vs.macros/-vec2
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

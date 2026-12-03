@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.vars/vr-get-tail
 source src/vs/kernel/wasm/vars.vs
 span sha256:a834e6569c9b92c47f6ff13984d748896d13a4f73dad93748a4e0ceab06913db 3652
-module kbody k1.body sha256:a9781d61aee692f0088c547af8d3104f4a7ac270fbc0f432dc2b48fd6d764675 273 mode=k1
+module kbody k1.body sha256:b539ff3fb0179fd0a8115f95c61b37ebd49d53a7fbd7254bb4a6ad28baa60491 273 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

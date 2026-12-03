@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/nx_chk
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6756c4e5ae0a38aba748d97865493ed9a7ce62f1b3a29791b485037c21727a32 118
-module kbody k1.body sha256:d1cb6f0bd6d2436f536ee20ceb908e3e4104382ce01f38c8b9d70ac43a39ae21 26 mode=k1
+module kbody k1.body sha256:c71af080f3c294b1b67709454153e0e338ac51fcf9b15dc3bd6d370eba1ce4d8 26 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

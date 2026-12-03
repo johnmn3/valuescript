@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/qchunks
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:69a59f9d48abb9e81da4fdad754632bffea4cd62cfcc91e40cfb5991b92b317f 795
-module kbody k1.body sha256:3f8ae3f2fb7f60aece1597a828508382e1cb5a543bf278b16947185ce29288bc 141 mode=k1
+module kbody k1.body sha256:9d6f3dfb55918b0245e6763f7c981b112ad76d57c1b309410b008a460e70411b 141 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

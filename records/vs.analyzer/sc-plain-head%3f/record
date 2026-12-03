@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/sc-plain-head?
+source src/vs/analyzer.vs
+span sha256:7837e1be89096c63ea1a20b8f0a68857da995bb98a31fff2644472568c88e7d5 263
+module fn fn.wasm sha256:542246fcb9606d28172d9a665f415202a7b2ec88cf00df78758659e14f91b8f1 2811 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "if"
+leaf fn 3 "vs.analyzer/f1-core-head?"
+leaf fn 4 "do"
+leaf fn 5 "when"
+leaf fn 6 "when-not"
+leaf fn 7 "cond"
+leaf fn 8 "let"
+leaf fn 9 "let*"
+inline vs.analyzer/zh-core?
+layout value
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c

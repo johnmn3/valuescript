@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/sc-ok?
+source src/vs/analyzer.vs
+span sha256:b5d2407fe183801078ebfc8d4fa701f807009b69b2072a2c9af99fffec088fb9 1327
+module fn fn.wasm sha256:1e2f5c4911c876188edcf62e553e9511f9bff704297512975b57637583570194 8196 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/sc-ok?"
+leaf fn 4 "vs.analyzer/form-set?"
+leaf fn 5 "vs.analyzer/zh-mentions?"
+leaf fn 6 "recur"
+leaf fn 7 "next"
+leaf fn 8 "vs.analyzer/f1-core-head?"
+leaf fn 9 "first"
+leaf fn 10 "vs.analyzer/sc-test?"
+leaf fn 11 "vs.analyzer/sc-plain-head?"
+leaf fn 12 "vs.analyzer/sc-binds-core?"
+leaf fn 13 "vs.analyzer/zh-capture-head?"
+leaf fn 14 ""
+leaf fn 15 "loop"
+leaf fn 16 "loop*"
+leaf fn 17 "fn"
+leaf fn 18 "fn*"
+leaf fn 19 "letfn"
+leaf fn 20 "quote"
+inline vs.analyzer/sc-first?
+inline vs.analyzer/sc-kids-ok?
+inline vs.analyzer/sc-next?
+inline vs.analyzer/sc-recur?
+inline vs.analyzer/zh-is?
+layout value
+minter d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c
