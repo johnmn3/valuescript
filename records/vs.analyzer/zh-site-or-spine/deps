@@ -2,7 +2,6 @@
 nil?
 not
 vs.analyzer/rm-site
-vs.analyzer/rm-t1-site
 vs.analyzer/zh-site
 vs.analyzer/zh-sp-site
 vs.macros/defn-core

@@ -1,15 +1,14 @@
 vs-record 1
 name vs.analyzer/zh-site-or-spine
 source src/vs/analyzer.vs
-span sha256:1940c2b2b7549792972fa505cc266f1ba9a754faccf87f88ba6169bb41b6f7e7 433
-module fn fn.wasm sha256:94ab30680cde4ec01bd644e7b6198ca9ac8eb4bbb7f317df9348993785ab7640 1615 kind=1
+span sha256:3bfc77751dafccf39cbbddb4c0fb27787b3c4b621582325fc64562f89650f39d 280
+module fn fn.wasm sha256:32c0ac640095e7ecf89a1aa62dcee06292aeb10b2c3c8ed0dfab725478d05bbb 1255 kind=1
 leaf fn 0 "vs.analyzer/zh-site"
 leaf fn 1 "reduce"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/rm-t1-site"
-leaf fn 4 "count"
-leaf fn 5 "last"
-leaf fn 6 "vs.analyzer/zh-sp-site"
-leaf fn 7 "vs.analyzer/rm-site"
+leaf fn 3 "count"
+leaf fn 4 "last"
+leaf fn 5 "vs.analyzer/zh-sp-site"
+leaf fn 6 "vs.analyzer/rm-site"
 layout value
-minter 08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660
+minter 73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6

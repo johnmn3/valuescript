@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/rm-site
 source src/vs/analyzer.vs
-span sha256:b6ac2b7dcd10785d802793151bb2e73ac86225dd1bb656e02b8be10ced970a33 1688
-module fn fn.wasm sha256:381ad37cee2bd339ace158d14fbcc3f1f1af3a58d13247a59b050f848cafd3c6 2221 kind=1
+span sha256:a8c2dd0ae048bc7877c8b53e00bdc1914403219c38851622701750d80e50e808 1754
+module fn fn.wasm sha256:68a8b7afd4c4c6da214610d36e38ee2eef608e714274d66a399f8031985c2c8a 2543 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -28,6 +28,7 @@ leaf fn 21 "vs.analyzer/make-vector"
 leaf fn 22 "vs.analyzer/zh-guard"
 leaf fn 23 "let"
 inline vs.analyzer/rm-by-var
+inline vs.analyzer/rm-core-rf?
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sp-l4
@@ -36,4 +37,4 @@ inline vs.analyzer/zh-sp-u
 inline vs.analyzer/zh-sp-vsq
 inline vs.analyzer/zh-sym
 layout value
-minter 108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734 cutoff=08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660
+minter 73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6

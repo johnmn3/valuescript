@@ -1,0 +1,4 @@
+reader-symbol-name
+reader-symbol?
+vs.analyzer/f1-core-head?
+vs.macros/defn-core
