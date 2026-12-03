@@ -1,8 +1,0 @@
-vs-record 1
-name vs.analyzer/rm-core-rf?
-source src/vs/analyzer.vs
-span sha256:0abdb33bbc2bdb9d57ae24c5c37a26c007b05fc1db300a5602880a9239bfd5a2 191
-module fn fn.wasm sha256:1b02c978470bc193467be33dc8240b9f7a104035a45e28de930b4801a2c7f083 566 kind=1
-leaf fn 0 "vs.analyzer/f1-core-head?"
-layout value
-minter 73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6
