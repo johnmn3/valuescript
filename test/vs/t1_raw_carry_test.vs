@@ -1,0 +1,96 @@
+;; t1_raw_carry_test.vs — T1 (docs/perf-research/GEOMEAN-LEVERS.md §4.1, "numbers stay raw across loop carries"): the
+;; answers a loop's accumulator must give when one operand of its `+` is a call the rung does not class — `(nth v i)`,
+;; `(get m k)`, `(:a r)`, a protocol method, `@a`. Today such an accumulator is boxed every iteration; T1 keeps it a raw
+;; long behind a run-time guard and leaves to the boxed loop when the operand is not a long. Whatever the emitter does,
+;; the answers are Clojure's: a sum of longs is a Long (past 65,535 and past i32 alike), a Double operand anywhere makes
+;; the sum a Double from there on, a BigInt operand a BigInt, a long overflow throws ArithmeticException as `+` does, and
+;; a nil operand throws NullPointerException as `(+ 1 nil)` does. The shapes are the bench rows' own
+;; (bench/perfc/prof_rows.clj vec-nth, map-get-int, kw-lookup, record-field, protocol-mono, protocol-bi).
+(ns t1-raw-carry-test
+  (:require [clojure.test :refer [deftest is testing]]))
+
+(defprotocol P (pm [this x]))
+(deftype T1 [k] P (pm [_ x] (+ x k)))
+(deftype T2 [k] P (pm [_ x] (- x k)))
+(defrecord R [a b])
+
+(defn- vec-sum [v n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v i))) acc)))
+(defn- vec-sum-rem [v n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (nth v (rem i (count v))))) acc)))
+(defn- vec-diff [v n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (- acc (nth v i))) acc)))
+(defn- map-sum [m n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (get m i))) acc)))
+(defn- kw-sum [m n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))
+(defn- rec-sum [r n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:a r))) acc)))
+(defn- proto-mono [t n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm t i))) acc)))
+(defn- proto-bi [a b n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (pm (if (even? i) a b) i))) acc)))
+(defn- deref-sum [a n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc @a)) acc)))
+
+(deftest small-longs-sum-to-a-long
+  (let [v (vec (range 100))]
+    (is (= 4950 (vec-sum v 100)))
+    (is (= java.lang.Long (class (vec-sum v 100))))
+    (is (= 0 (vec-sum v 0)))
+    (is (= -4950 (vec-diff v 100)))))
+
+(deftest a-sum-past-65535-stays-exact
+  (let [v (vec (range 1000))]
+    (is (= 499500 (vec-sum v 1000)))
+    (is (= 4995000 (vec-sum-rem v 10000)))
+    (is (= java.lang.Long (class (vec-sum-rem v 10000))))))
+
+(deftest elements-past-65535-and-past-i32
+  (is (= 200000 (vec-sum [70000 65536 64464] 3)))
+  (is (= 9000000000 (vec-sum [3000000000 3000000000 3000000000] 3)))
+  (is (= java.lang.Long (class (vec-sum [3000000000 3000000000 3000000000] 3))))
+  (is (= -2147483649 (vec-sum [-2147483648 -1] 2)))
+  (is (= 4294967296 (vec-sum [2147483647 2147483647 2] 3))))
+
+(deftest a-double-makes-the-sum-a-double
+  (testing "a Double in the middle: the sum is a Double from there on, later longs included"
+    (is (= 11.5 (vec-sum [1 2 1.5 3 4] 5)))
+    (is (= java.lang.Double (class (vec-sum [1 2 1.5 3 4] 5)))))
+  (testing "a Double first, and a Double last"
+    (is (= 6.5 (vec-sum [0.5 2 4] 3)))
+    (is (= 6.5 (vec-sum [2 4 0.5] 3)))
+    (is (= java.lang.Double (class (vec-sum [2 4 0.5] 3)))))
+  (testing "an integral Double is still a Double"
+    (is (= java.lang.Double (class (vec-sum [1 2.0 3] 3))))
+    (is (= 6.0 (vec-sum [1 2.0 3] 3))))
+  (testing "the next call starts over: longs answer a Long after a Double call"
+    (is (= java.lang.Double (class (vec-sum [1 1.5] 2))))
+    (is (= java.lang.Long (class (vec-sum [1 2] 2))))
+    (is (= 3 (vec-sum [1 2] 2))))
+  (testing "a difference"
+    (is (= -3.5 (vec-diff [1 2.5] 2)))))
+
+(deftest a-bigint-makes-the-sum-a-bigint
+  (is (= 15N (vec-sum [1 2 3N 4 5] 5))))
+
+(deftest a-long-overflow-throws-as-plus-does
+  (is (thrown? ArithmeticException (vec-sum [9223372036854775807 1] 2)))
+  (is (thrown? ArithmeticException (vec-sum [1 9223372036854775807] 2)))
+  (is (thrown? ArithmeticException (vec-diff [2 9223372036854775807] 2)))
+  (is (thrown? ArithmeticException (vec-sum [4611686018427387904 4611686018427387904] 2))))
+
+(deftest nil-throws-as-before
+  (is (thrown? NullPointerException (vec-sum [1 nil 3] 3)))
+  (is (thrown? NullPointerException (vec-sum [nil] 1)))
+  (is (thrown? NullPointerException (map-sum {0 1} 2))))
+
+(deftest map-keyword-and-record-reads
+  (let [m (zipmap (range 1000) (range 1000))]
+    (is (= 499500 (map-sum m 1000)))
+    (is (= java.lang.Long (class (map-sum m 1000)))))
+  (is (= 3.0 (map-sum {0 1 1 0.5 2 1.5} 3)))
+  (is (= 70000 (kw-sum {:b 7} 10000)))
+  (is (= 7500.0 (kw-sum {:b 0.75} 10000)))
+  (is (= 300000 (rec-sum (->R 3 4) 100000)))
+  (is (= java.lang.Double (class (rec-sum (->R 2.5 4) 3)))))
+
+(deftest protocol-and-deref-reads
+  (is (= (+ 4950 300) (proto-mono (T1. 3) 100)))
+  (is (= java.lang.Long (class (proto-mono (T1. 3) 100))))
+  (is (= 499000.5 (proto-mono (T1. 0.5) 999)))
+  (is (= 4950 (proto-bi (T1. 3) (T2. 3) 100)))
+  (is (= 70000 (deref-sum (atom 7) 10000)))
+  (is (= 1.5 (deref-sum (atom 0.5) 3)))
+  (is (thrown? NullPointerException (deref-sum (atom nil) 1))))

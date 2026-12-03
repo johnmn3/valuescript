@@ -580,6 +580,8 @@
      (wasm/import vars/vr-var-of [:i32])   ;; a name's Var block, or 0 (no mint): THE CELL's publication (U2.2 (iv))
      (wasm/import vars/vr-cas [:i32 :i32 :i32])   ;; ONE swap attempt on a var's atom (G1 Y1): 1 when root exp became new
      (wasm/import vars/vr-gen [])   ;; the registry's current value, one word (T8: f1024's negative fn-value cache)
+     (wasm/import vars/vr-var-leaf [:i32])   ;; the Var whose key IS this leaf (the identity cache), or 0 (P2: rt-ptc-*'s fill)
+     (wasm/import vars/vr-var-word [:i32])   ;; a Var's root as one word, no pin, no keep: compared only (P2: rt-ptc-*'s hit)
      (wasm/import vars/vr-cached [:i32])   ;; THE IDENTITY CACHE's root value (L20), 0 on a miss or with a binding in force
      ;; THE PER-THREAD BINDING STACK (kernel bnd.vs, L05 C7): this thread's frames; the var table keeps the roots
      (wasm/import kernel/bnd_n [])
@@ -94291,6 +94293,113 @@
              (wasm/br L)))
          (wasm/when stg (free_sized stg (wasm/+ slen 1)))
          (cbox_i32 n)))
+     ;; ── P2 THE PROTOCOL CALL-SITE CACHE (GEOMEAN-LEVERS §4.2 P2, 2026-12-03) — after $rt_str_fill_arr, the module's
+     ;; last defns, so no landed index moves. A protocol method's body was `(rt-ptab-call<k> P--vs-t-<m> this …)`: each
+     ;; call read the method TABLE's var by name (prog:lookup-value: the identity cache, then the Var's atom under a pin,
+     ;; the value KEPT by the open scope) and then the table's entry (THE METHOD TABLES' $ptab_find: a second pin, the
+     ;; table atom's value, two loads). MEASURED before (§2 matrix, prog:lookup-value): 14 % of protocol-mono, 13 % of
+     ;; protocol-bi — dispatch proper 19 % / 18 % with the table read. Now the body is `(rt-ptc-call<k> "<ns>/P--vs-t-<m>"
+     ;; this …)` (macros.vs expand-defprotocol-leg): the table var's NAME, an interned literal leaf (the very leaf the
+     ;; var's own reads pass, analyzer vs-analyze-symbol), and the receiver.
+     ;; THIS THREAD's table ($tmemo 7, thread_word.vs ThreadUnsafe_THW_MEMO_PTC; rule 12's per-thread memo: made once, read
+     ;; and written by this thread only, never published): 512 direct-mapped entries of 32 B on (name leaf, receiver's
+     ;; word) — [name:4][word:4][Var:4][table:4][table value:4][impl:4][pad:8]. A HIT, with no pin, no keep, no lookup:
+     ;;   - no binding in force on this thread (a bound table var reads its binding: the slow path's);
+     ;;   - the receiver has a WORD ($tw_of: a deftype struct, a record, nil) — any other receiver's call reads its kind
+     ;;     through the miss fn as before, so the cache never answers for a fallback (Object / "default", a supertype's
+     ;;     impl by prog-h-proto-find, an interface method): only for the exact type's own table entry;
+     ;;   - the entry's name and word are the call's;
+     ;;   - the entry's Var's ROOT is the entry's table (vars vr-var-word: one word, compared only). The Var is the one
+     ;;     whose key IS the name leaf (vars vr-var-leaf at the fill), so the leaf is held for the run by a permanent Var
+     ;;     and its offset is never another name's; a def, a with-redefs, an alter-var-root of the table var swaps the
+     ;;     Var's atom and the word moves;
+     ;;   - the table's atom's VALUE is the entry's value ($ptab_handle is set-once; tally_atom_now: one word, compared
+     ;;     only). An extend-type / extend of the method swaps that atom ($ptab_put) and the word moves.
+     ;; The entry HOLDS its table and its table value (THE TALLY: a counted hold each, taken at the fill under the pin
+     ;; that read them, dropped when the entry is overwritten), so neither block can be freed and its address reused
+     ;; while the entry names it: an equal word is the same block, never an ABA. The impl needs no hold: every impl a
+     ;; table publishes is permanent ($ptab_put's tally_permanent), and a published value block is immutable, so
+     ;; (table value, word) -> impl is fixed. The table and its value are never handed out from here (the hit returns
+     ;; the impl only), so an eviction is a plain tally_drop, not $fnval's release-with-keep. A MISS is exactly the call
+     ;; before this change: the table read by lookup-value (f1024: the read a loaded record's `lookup-value/L` gives a
+     ;; qualified non-fn name too, $ld_value / $vl_val), then $ptab_fn's answer — the type's entry, else the MISS FN in
+     ;; slot 1 (P--vs-fn: the kind cond, prog-h-proto-find, the interface hook, "default", Clojure's miss message) — and
+     ;; only a type's own entry fills. Leaks bounded by the entries: at most 512 tables and values a thread holds.
+     (wasm/defn- ptc_entry [name w]
+       (wasm/+ (tmemo 7 16384)
+               (wasm/shl (wasm/shr-u (wasm/* (wasm/bit-xor name (wasm/* w -2048144789)) -1640531535) 23) 5)))
+     ;; the fill: only when the table's own entry for w answers (re-read here under one pin with the Var's root and the
+     ;; table's value, so the three words the entry keeps are one consistent read), both holds taken before the pin ends;
+     ;; the entry it overwrites gives its two holds back after
+     (wasm/defn- ptc_fill {:return :none} [name w tab]
+       (wasm/let [x 0 h 0 g -1 v 0 a 0 impl 0 e 0 otab 0 oval 0 ok 0]
+         (wasm/when (kernel/bnd_n) (wasm/return))
+         (wasm/set! x (vars/vr-var-leaf name))
+         (wasm/when (wasm/zero? x) (wasm/return))
+         (wasm/set! h (ptab_handle tab))
+         (wasm/when (wasm/zero? h) (wasm/return))
+         (wasm/set! g (kernel/retire_begin_read))
+         (wasm/block out
+           (wasm/br-if out (wasm/not= (vars/vr-var-word x) tab))
+           (wasm/set! v (kernel/tally_atom_now h))
+           (wasm/set! a (wasm/+ (wasm/+ v 24) (wasm/shl (wasm/bit-and w 255) 3)))
+           (wasm/br-if out (wasm/not= (tw_val (wasm/i32-load a)) w))
+           (wasm/set! impl (wasm/i32-load a :offset 4))
+           (wasm/br-if out (wasm/zero? impl))
+           ;; THE REFUSED HOLD: an entry records only blocks whose hold took
+           (wasm/br-if out (wasm/zero? (kernel/tally_hold tab)))
+           (wasm/when (wasm/zero? (kernel/tally_hold v))
+             (wasm/drop (kernel/tally_drop tab))
+             (wasm/br out))
+           (wasm/set! e (ptc_entry name w))
+           (wasm/set! otab (wasm/i32-load e :offset 12))
+           (wasm/set! oval (wasm/i32-load e :offset 16))
+           (wasm/i32-store e name)
+           (wasm/i32-store e w :offset 4)
+           (wasm/i32-store e x :offset 8)
+           (wasm/i32-store e tab :offset 12)
+           (wasm/i32-store e v :offset 16)
+           (wasm/i32-store e impl :offset 20)
+           (wasm/set! ok 1))
+         (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
+         (wasm/when ok
+           (wasm/when otab (wasm/drop (kernel/tally_drop otab)))
+           (wasm/when oval (wasm/drop (kernel/tally_drop oval))))))
+     ;; the fn a protocol call applies: the entry's impl on a hit (above), else $ptab_fn's answer over the table
+     ;; lookup-value reads by name — the same tests in the same order
+     (wasm/defn- ptc_fn [name x]
+       (wasm/let [w 0 e 0 r 0 h 0 tab 0 f 0]
+         (wasm/set! w (tw_of x))
+         (wasm/when (wasm/bit-and (wasm/not= w 0) (wasm/zero? (kernel/bnd_n)))
+           (wasm/set! e (ptc_entry name w))
+           (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) name) (wasm/= (wasm/i32-load e :offset 4) w))
+             (wasm/set! r (wasm/i32-load e :offset 12))
+             (wasm/when (wasm/= (vars/vr-var-word (wasm/i32-load e :offset 8)) r)
+               (wasm/set! h (ptab_handle r))
+               (wasm/when h
+                 (wasm/when (wasm/= (kernel/tally_atom_now h) (wasm/i32-load e :offset 16))
+                   (wasm/return (wasm/i32-load e :offset 20)))))))
+         ;; THE MISS: $ptab_fn over the table read by name, filling on the type's own entry
+         (wasm/set! tab (f1024 name))
+         (wasm/when (wasm/zero? (acc_is tab)) (wasm/return 0))
+         (wasm/when (wasm/<u (acc_len tab) 512) (wasm/return 0))
+         (wasm/when w
+           (wasm/set! f (ptab_find tab w))
+           (wasm/when f
+             (ptc_fill name w tab)
+             (wasm/return f)))
+         (kernel/ks_atomic_load32 (wasm/+ (acc_data tab) 28))))
+     ;; (vs.core/rt-ptc-fn name x) — the fn a method of several arities, or of more than 3, applies (rt-ptab-fn's place);
+     ;; (vs.core/rt-ptc-call1 name x) · (rt-ptc-call2 name x a) · (rt-ptc-call3 name x a b) — a fixed arity of 1-3, the fn
+     ;; applied in this row (rt-ptab-call<k>'s place: a closure impl through clo-invoke1, any other fn value its pcall)
+     (wasm/defn ptc_fn_row {:export "prog:vs.core/rt-ptc-fn"} [name x] (ptc_fn name x))
+     (wasm/defn ptc_call1 {:export "prog:vs.core/rt-ptc-call1"} [name x]
+       (wasm/let [f 0]
+         (wasm/set! f (ptc_fn name x))
+         (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke1 f x)))
+         (pcall1 f x)))
+     (wasm/defn ptc_call2 {:export "prog:vs.core/rt-ptc-call2"} [name x a] (pcall2 (ptc_fn name x) x a))
+     (wasm/defn ptc_call3 {:export "prog:vs.core/rt-ptc-call3"} [name x a b] (pcall3 (ptc_fn name x) x a b))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

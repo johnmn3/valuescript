@@ -529,6 +529,18 @@
                     (wasm/set! a (wasm/atomic-load :i32 264))
                     (wasm/when (wasm/<=u a 1) (wasm/return a))
                     (vr_reg a)))
+                ;; P2 (GEOMEAN-LEVERS §4.2, 2026-12-03): the two reads program_runtime's PROTOCOL CALL-SITE CACHE (rt-ptc-*)
+                ;; needs. vr-var-leaf (name) -> the Var whose KEY IS the leaf $s itself, by THE IDENTITY CACHE alone
+                ;; ($vr_cached: only an identity hit ever enters it), else 0. No pin: the cache block is permanent and its
+                ;; entries are read key-before-and-after. So a caller holding the answer knows the leaf is held for the run
+                ;; by that Var — its offset is never another name's.
+                (wasm/defn vr-var-leaf [s]
+                  (vr_cached s))
+                ;; vr-var-word (Var x) -> x's ROOT as ONE WORD ($vr_root: the atom's seqlock, its value word), with NO pin and
+                ;; NO keep: it is compared, never dereferenced. The Var and its atom are permanent (set once, tally_permanent),
+                ;; so the read touches only run-lifetime blocks; no binding is consulted (the caller tests bnd_n)
+                (wasm/defn vr-var-word [x]
+                  (vr_root x))
                 ;; the ROOT read of name $s, whatever binding this thread has in force: the identity cache, else the registry
                 ;; (pinned: the walk, the deref and the keep), else the module's `var` rows -> the value, or -1 on a miss
                 (wasm/defn- vr_root_read [s]
