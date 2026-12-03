@@ -2,17 +2,19 @@ vs-record 1
 name vs.core/prog-h-xv-cat-ix
 source src/vs/core.vs
 span sha256:f624beb864a09adc2ddf98fb244662f4469725c99785c082255147ea9798e3b5 403
-module fn fn.wasm sha256:1dc5d0193e5a12a9c02c37f81bd5b0546624809da09dfdef9565728fc1cf899c 1930 kind=1
+module fn fn.wasm sha256:c22ada5bec5ad3a321d2d9ce03f3141182de08d10c1ce5ddc1c053594df8010e 2538 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-hof-at"
 leaf fn 2 "vs.core/prog-h-hof-xfstep"
-leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "vs.core/rt-acc-set"
+leaf fn 3 "vs.core/rt-num?"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-kroot?"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "vs.core/rt-acc-set"
 inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-full?
 inline vs.core/prog-h-xv-park
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

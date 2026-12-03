@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfb3
 source src/vs/core.vs
 span sha256:9643998b8b5b0ac7a20c6e371ad4672c056e2bcb4714dde05166e2da957ade57 1619
-module fn fn.wasm sha256:ad571cffffe188722561e4ecd1721b7134cc2e061c76aabb7c08f92f8212d7e8 4252 kind=1
+module fn fn.wasm sha256:2425df755d446293e20a80f50c6554506c8fd1162c1282f67544edd2055b1f2b 4860 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-acc-set"
 leaf fn 2 "vs.core/rt-num"
@@ -12,16 +12,18 @@ leaf fn 5 "vs.core/rt-trunc-div"
 leaf fn 6 "vs.core/prog-h-quot-finite"
 leaf fn 7 "vs.core/prog-h-hof-xfstep"
 leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/num-long"
-leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.core/rt-call1"
-leaf fn 12 "vs.core/rt-accnew"
-leaf fn 13 "vs.core/rt-accpush"
-leaf fn 14 "vs.core/rt-nil"
-leaf fn 15 "vs.core/rt-accvec"
+leaf fn 9 "vs.core/rt-num?"
+leaf fn 10 "vs.core/rt-kroot?"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/rt-call1"
+leaf fn 14 "vs.core/rt-accnew"
+leaf fn 15 "vs.core/rt-accpush"
+leaf fn 16 "vs.core/rt-nil"
+leaf fn 17 "vs.core/rt-accvec"
 inline vs.core/prog--rem--2
 inline vs.core/prog--zero?
 inline vs.core/prog-h-hof-bump
 inline vs.core/prog-h-reduced?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

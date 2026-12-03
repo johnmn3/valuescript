@@ -2,10 +2,13 @@ vs-record 1
 name vs.core/prog--ensure-reduced--1
 source src/vs/core.vs
 span sha256:8ba656ad534732efaa3e24afabe3b39a5d76ce9a0525c64cb6509dbd19a698da 82
-module fn fn.wasm sha256:8f107dc81267796787f19807955cb2cc1fda16b4233a88d41533d74e5ae7f622 990 kind=1
-leaf fn 0 "vs.core/num-long"
-leaf fn 1 "vs.core/frame-create"
+module fn fn.wasm sha256:f3a0a49c32aa42e57ba216ac7e5bbbc7cf6d9da227eefb3af76af9d19fbd30aa 1337 kind=1
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-kroot?"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/frame-create"
 inline vs.core/prog--reduced--1
 inline vs.core/prog-h-reduced?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

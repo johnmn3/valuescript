@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-field-int32?
 source src/vs/jit_wasm.vs
 span sha256:d0f968d081a189f11856448e8b3d24fec5045752411394f6600a0535432c1a7b 685
-module fn fn.wasm sha256:c4fe65591498e612b8e77dee9b1a58dfb4cceff96afb026f4b7a2ccede6572d8 3137 kind=1
+module fn fn.wasm sha256:5a61ac256e8fde74a426a937fd807e533b8373889d9513cca213c2b481ec8ce9 3819 kind=1
 module clo-355ad01d5fbc533f clo-355ad01d5fbc533f.wasm sha256:df452ce36a759486b336cd3c83113e2e23db3b3e54fae322fb58a7c8b9df4f4b 1232 kind=1 cid=clo-355ad01d5fbc533f capc=1 argc=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -11,9 +11,10 @@ leaf fn 3 "clo-355ad01d5fbc533f"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.jit-wasm/uni-callee-name"
 leaf fn 6 "vs.core/rt-field"
-leaf fn 7 "vs.jit-wasm/-wcoff"
-leaf fn 8 "greater-or-equal"
-leaf fn 9 "vs.core/rt-field2"
+leaf fn 7 "vs.jit-wasm/w5-lit-i32?"
+leaf fn 8 "vs.jit-wasm/-wcoff"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "vs.core/rt-field2"
 leaf clo-355ad01d5fbc533f 0 "args"
 leaf clo-355ad01d5fbc533f 1 "vs.jit-wasm/ir-get"
 leaf clo-355ad01d5fbc533f 2 "values-equal"
@@ -26,4 +27,4 @@ inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

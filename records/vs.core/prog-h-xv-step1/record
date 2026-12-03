@@ -2,14 +2,17 @@ vs-record 1
 name vs.core/prog-h-xv-step1
 source src/vs/core.vs
 span sha256:35841120972319ee4f624973c86a2082a21839fb91d283d99d57d4f162e9415f 243
-module fn fn.wasm sha256:0a1e18ae1e50d5e1d192cec967df5272216840dcd381878df803583194e3699e 1413 kind=1
+module fn fn.wasm sha256:07f07133763038ee2603b1f8c74790ce00f03844e7aea315eec89f4d63b43dff 2042 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-call2"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.core/rt-call1"
-leaf fn 5 "vs.core/prog-h-hof-xfstep"
-leaf fn 6 "vs.core/prog-h-hof-xfdone"
+leaf fn 2 "vs.core/rt-num?"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-kroot?"
+leaf fn 5 "vs.core/num-long"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/prog-h-hof-xfstep"
+leaf fn 9 "vs.core/prog-h-hof-xfdone"
 inline vs.core/prog-h-reduced?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

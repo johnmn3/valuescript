@@ -1,7 +1,6 @@
 <
 =
 not
-type-byte
 vs.core/coll-nth-checked
 vs.core/coll-nth-index-error
 vs.core/line-view-nth-d
@@ -22,6 +21,7 @@ vs.core/rt-call3
 vs.core/rt-finite?
 vs.core/rt-idx
 vs.core/rt-int32?
+vs.core/rt-kvec?
 vs.core/rt-lazy?
 vs.core/rt-nan?
 vs.core/rt-nil?

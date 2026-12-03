@@ -1,4 +1,7 @@
 vs.core/lazy-tag
 vs.core/num-equals
 vs.core/num-long
+vs.core/rt-kroot?
+vs.core/rt-nil?
+vs.core/rt-num?
 vs.macros/defn-core

@@ -1,3 +1,4 @@
+<
 vs.core/num-equals
 vs.core/num-long
 vs.core/num-lt
@@ -7,6 +8,9 @@ vs.core/prog-h-lzchunked?
 vs.core/prog-h-lzitems
 vs.core/rt-cell-rest
 vs.core/rt-cell?
+vs.core/rt-klist?
+vs.core/rt-kroot?
+vs.core/rt-kvec?
 vs.core/rt-lazy?
 vs.core/rt-lzv
 vs.core/rt-nil

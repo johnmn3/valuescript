@@ -1,34 +1,32 @@
 vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
-span sha256:bdf57b526b1f7bb8c9734db9103fb5346fa4484c528dd2213a1b35f49281cc77 3011
-order 1000000
-module fn fn.wasm sha256:036841cfc193e5aa7419e8a45721a115ba282cc6a7d748d4927a345ca3afa491 3506 kind=1
-leaf fn 0 "vs.core/line-view?"
-leaf fn 1 "vs.core/line-view-get"
-leaf fn 2 "vs.core/prog-h-tuple?"
-leaf fn 3 "vs.core/rt-num?"
-leaf fn 4 "vs.core/rt-trunc"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "vs.core/rt-seqn"
-leaf fn 7 "less-than"
-leaf fn 8 "vs.core/rt-seqat"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.core/prog-h-ident-key?"
-leaf fn 11 "vs.core/__vs-amContains"
-leaf fn 12 "vs.core/__vs-amGetArm"
-leaf fn 13 "vs.core/rt-hm-get3"
-leaf fn 14 "vs.core/rt-float?"
-leaf fn 15 "vs.core/vector-get-arm"
-leaf fn 16 "vs.core/__vs-setGetArm"
-leaf fn 17 "vs.core/flat-map?"
-leaf fn 18 "vs.core/flat-map-get"
-leaf fn 19 "clojure.lang.ILookup"
-leaf fn 20 "valAt"
-leaf fn 21 "vs.core/prog-h-iface-method"
-leaf fn 22 "vs.core/rt-nil?"
-leaf fn 23 "vs.core/struct-get-arm"
-leaf fn 24 "vs.core/rt-call3"
-leaf fn 25 "vs.core/coll-get-rest"
+span sha256:dafbaa0b01706d31e85551caa0393edaec98a2d6a4a65f122dbb54b3f8eee334 3969
+module fn fn.wasm sha256:74a3e48a95f32fb4166ac64466131bc0a035a23255a6178bb36761b4b3e25c94 3947 kind=1
+leaf fn 0 "vs.core/rt-map?"
+leaf fn 1 "vs.core/rt-set?"
+leaf fn 2 "vs.core/rt-kw?"
+leaf fn 3 "vs.core/rt-int32?"
+leaf fn 4 "vs.core/prog-h-tuple?"
+leaf fn 5 "vs.core/prog-h-ident-key?"
+leaf fn 6 "vs.core/__vs-amContains"
+leaf fn 7 "vs.core/__vs-amGetArm"
+leaf fn 8 "vs.core/rt-hm-get3"
+leaf fn 9 "vs.core/line-view?"
+leaf fn 10 "vs.core/line-view-get"
+leaf fn 11 "vs.core/tuple-get"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.core/rt-float?"
+leaf fn 14 "vs.core/vector-get-arm"
+leaf fn 15 "vs.core/__vs-setGetArm"
+leaf fn 16 "vs.core/flat-map?"
+leaf fn 17 "vs.core/flat-map-get"
+leaf fn 18 "clojure.lang.ILookup"
+leaf fn 19 "valAt"
+leaf fn 20 "vs.core/prog-h-iface-method"
+leaf fn 21 "vs.core/rt-nil?"
+leaf fn 22 "vs.core/struct-get-arm"
+leaf fn 23 "vs.core/rt-call3"
+leaf fn 24 "vs.core/coll-get-rest"
 layout value collection
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

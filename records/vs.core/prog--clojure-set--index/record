@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--clojure-set--index
 source src/vs/core.vs
 span sha256:47dcd3ba2348f480e80b7dc9ae9a1b57a6f1b1603a25cddf2a82df45f68fec01 295
-module fn fn.wasm sha256:ea36b66783534ecf2beef2f5636ca97b859dc9e7f8c0cf8f5a6593d8d941a783 2543 kind=1
+module fn fn.wasm sha256:63473615f5cbf8fc086ceaf31c2f7c40f11b34fa0c690cc3f449ba4b5dcfcd09 1846 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,34 +14,25 @@ leaf fn 7 "vs.core/rt-meta-carry"
 leaf fn 8 "vs.core/prog--next"
 leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/rt-setof"
-leaf fn 11 "vs.core/rt-kw?"
-leaf fn 12 "vs.core/rt-typed-kind"
-leaf fn 13 "less-than"
-leaf fn 14 "vs.core/rt-hm-get3"
-leaf fn 15 "vs.core/rt-text?"
-leaf fn 16 "vs.core/rt-str-char-at"
-leaf fn 17 "clojure.lang.ILookup"
-leaf fn 18 "valAt"
-leaf fn 19 "vs.core/prog-h-iface-method"
-leaf fn 20 "vs.core/-c2-get3"
-leaf fn 21 "vs.core/rt-call3"
-leaf fn 22 "vs.core/prog--conj"
-leaf fn 23 "clojure.lang.Associative"
-leaf fn 24 "assoc"
-leaf fn 25 "vs.core/line-view?"
-leaf fn 26 "vs.core/line-view-vec"
-leaf fn 27 "vs.core/rt-passoc"
-leaf fn 28 "vs.core/rt-set?"
-leaf fn 29 "java.lang.ClassCastException"
-leaf fn 30 "class "
-leaf fn 31 "vs.core/prog-h-class-name"
-leaf fn 32 "vs.core/rt-scat"
-leaf fn 33 " cannot be cast to class clojure.lang.Associative"
-leaf fn 34 "vs.core/prog-h-throwable"
-leaf fn 35 "throw-error"
+leaf fn 11 "vs.core/prog--get--3"
+leaf fn 12 "vs.core/prog--conj"
+leaf fn 13 "clojure.lang.Associative"
+leaf fn 14 "assoc"
+leaf fn 15 "vs.core/prog-h-iface-method"
+leaf fn 16 "vs.core/line-view?"
+leaf fn 17 "vs.core/line-view-vec"
+leaf fn 18 "vs.core/rt-passoc"
+leaf fn 19 "vs.core/rt-set?"
+leaf fn 20 "java.lang.ClassCastException"
+leaf fn 21 "class "
+leaf fn 22 "vs.core/prog-h-class-name"
+leaf fn 23 "vs.core/rt-scat"
+leaf fn 24 " cannot be cast to class clojure.lang.Associative"
+leaf fn 25 "vs.core/prog-h-throwable"
+leaf fn 26 "throw-error"
+leaf fn 27 "vs.core/rt-call3"
 inline vs.core/prog--assoc--3
-inline vs.core/prog--get--3
 inline vs.core/prog--hash-set--0
 inline vs.core/prog--select-keys--2
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

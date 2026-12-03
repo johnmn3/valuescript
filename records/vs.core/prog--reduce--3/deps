@@ -1,7 +1,6 @@
 *
 +
 <
-=
 vs.core/file-range?
 vs.core/flat-map-reduce
 vs.core/flat-map?
@@ -25,12 +24,14 @@ vs.core/rt-cell?
 vs.core/rt-hof-at
 vs.core/rt-hof-len
 vs.core/rt-items
+vs.core/rt-klist?
+vs.core/rt-kroot?
+vs.core/rt-kvec?
 vs.core/rt-lazy?
 vs.core/rt-lix
 vs.core/rt-nil?
 vs.core/rt-reduce-list
 vs.core/rt-reduce-str
-vs.core/rt-seqkind
 vs.core/rt-text?
 vs.core/rt-var-find
 vs.macros/defn-core

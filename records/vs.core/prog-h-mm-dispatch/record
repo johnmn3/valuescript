@@ -1,24 +1,34 @@
 vs-record 1
 name vs.core/prog-h-mm-dispatch
 source src/vs/core.vs
-span sha256:98364f4c8585bbcc00110104e540d9af619c6f233c720560ff26a939aea74619 409
-module fn fn.wasm sha256:f0edac0e4abb4faa478a8b267bff57f952790e493488d3335fe6333439df2fbe 914 kind=1
+span sha256:22c303977663846f3beec3abb3e32fac3ccc2cf5ad83b6730ad5c26518d0bcff 938
+module fn fn.wasm sha256:5aaec0b25449d7a8cd9e1f253b2f920ab8a664a27b9e127fbc5e451c438d883d 2283 kind=1
 leaf fn 0 "vs.core/deref"
 leaf fn 1 "vs.core/prog--nth--2"
-leaf fn 2 "vs.core/rt-accnew"
-leaf fn 3 "vs.core/prog-h-hof-applyv"
-leaf fn 4 "vs.core/prog-h-mm-best"
-leaf fn 5 "vs.core/rt-seqat"
-leaf fn 6 "No method in multimethod '"
-leaf fn 7 "' for dispatch value: "
-leaf fn 8 "vs.core/vs-pr-str"
-leaf fn 9 "vs.core/prog--str--4"
-leaf fn 10 "vs.core/rt-map0"
-leaf fn 11 "\x02:vs-type"
-leaf fn 12 "java.lang.IllegalArgumentException"
-leaf fn 13 "vs.core/rt-passoc"
-leaf fn 14 "\x02:message"
-leaf fn 15 "throw-error"
+leaf fn 2 "vs.core/rt-fn?"
+leaf fn 3 "vs.core/rt-lazy?"
+leaf fn 4 "vs.core/rt-seqkind"
+leaf fn 5 "vs.core/num-long"
+leaf fn 6 "vs.core/rt-seqn"
+leaf fn 7 "vs.core/rt-seqat"
+leaf fn 8 "vs.core/rt-call1"
+leaf fn 9 "vs.core/rt-call2"
+leaf fn 10 "vs.core/rt-accnew"
+leaf fn 11 "vs.core/prog-h-hof-applyv"
+leaf fn 12 "vs.core/rt-count"
+leaf fn 13 "vs.core/prog--contains?--2"
+leaf fn 14 "vs.core/rt-truthy?"
+leaf fn 15 "vs.core/prog-h-mm-best"
+leaf fn 16 "No method in multimethod '"
+leaf fn 17 "' for dispatch value: "
+leaf fn 18 "vs.core/vs-pr-str"
+leaf fn 19 "vs.core/prog--str--4"
+leaf fn 20 "vs.core/rt-map0"
+leaf fn 21 "\x02:vs-type"
+leaf fn 22 "java.lang.IllegalArgumentException"
+leaf fn 23 "vs.core/rt-passoc"
+leaf fn 24 "\x02:message"
+leaf fn 25 "throw-error"
 inline vs.core/prog-h-throwable
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

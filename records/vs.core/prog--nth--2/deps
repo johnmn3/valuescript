@@ -24,6 +24,7 @@ vs.core/rt-call2
 vs.core/rt-finite?
 vs.core/rt-idx
 vs.core/rt-int32?
+vs.core/rt-kvec?
 vs.core/rt-nan?
 vs.core/rt-nil
 vs.core/rt-nil?
@@ -34,6 +35,7 @@ vs.core/rt-str-char-at
 vs.core/rt-text-count
 vs.core/rt-text?
 vs.core/rt-trunc
+vs.core/rt-tuple?
 vs.core/tuple-nth
 vs.core/vector-nth2
 vs.macros/defn-core

@@ -1,15 +1,15 @@
 vs-record 1
 name vs.core/deref
 source src/vs/core.vs
-span sha256:48286e57380070a01bbf13a85ff6f3394308dadbd3395bb201a9388c22402ec8 2852
-module fn fn.wasm sha256:698c25cb783008e23049dd812b2557cc0953460cd54675a239d04e5d06a2c45d 2565 kind=1
-leaf fn 0 "vs.core/prog-h-vfuture?"
-leaf fn 1 "vs.core/prog-h-future-deref"
-leaf fn 2 "vs.core/-atom-or-volatile?"
-leaf fn 3 "vs.core/rt-txn"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "js/kr.runtime_deref"
-leaf fn 6 "vs.core/prog-h-txn-deref"
+span sha256:71be49d4ed304fa53d117a9300924ec6dab9e39efad73b116732ddf105286324 3207
+module fn fn.wasm sha256:2d9133d5d8a1c58c4c5846c9301acf410607c1e5a27b66fc4a3f2e57eb3f879b 2565 kind=1
+leaf fn 0 "vs.core/-atom-or-volatile?"
+leaf fn 1 "vs.core/rt-txn"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "js/kr.runtime_deref"
+leaf fn 4 "vs.core/prog-h-txn-deref"
+leaf fn 5 "vs.core/prog-h-vfuture?"
+leaf fn 6 "vs.core/prog-h-future-deref"
 leaf fn 7 "vs.core/rt-var?"
 leaf fn 8 "vs.core/prog-h-var-get-forced"
 leaf fn 9 "vs.core/prog-h-delay?"
@@ -36,4 +36,4 @@ leaf fn 29 "java.lang.ClassCastException"
 leaf fn 30 "deref: not an atom or volatile"
 leaf fn 31 "vs.core/rt-call1"
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

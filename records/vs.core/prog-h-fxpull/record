@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fxpull
 source src/vs/core.vs
 span sha256:8fe3a029ab50bf71b96b8bf8a9b38d82413c3d3ba2b65abb4e8f4fc48bac79a6 493
-module fn fn.wasm sha256:d7f028b9e9cc4e7e0ece789841b93bd6b00fff9a5c39410ea8538f6e41e83c29 2111 kind=1
+module fn fn.wasm sha256:9af962ef8a893e722b0ae41b4f767dbb74daa352b92b59acc645702c48d0bc1e 2437 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-lzv"
 leaf fn 2 "vs.core/rt-nil?"
@@ -18,8 +18,10 @@ leaf fn 11 "vs.core/rt-call1"
 leaf fn 12 "vs.core/rt-cell-first"
 leaf fn 13 "vs.core/prog-h-hof-apply"
 leaf fn 14 "vs.core/rt-call2"
-leaf fn 15 "vs.core/rt-cell-rest"
+leaf fn 15 "vs.core/rt-num?"
+leaf fn 16 "vs.core/rt-kroot?"
+leaf fn 17 "vs.core/rt-cell-rest"
 inline vs.core/prog-h-lzstep
 inline vs.core/prog-h-reduced?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

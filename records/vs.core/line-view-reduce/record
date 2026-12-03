@@ -2,13 +2,16 @@ vs-record 1
 name vs.core/line-view-reduce
 source src/vs/core.vs
 span sha256:e5ad6707eb5506e099f07c3de4328c31e510194009ceecdbf23a58566fdfde37 266
-module fn fn.wasm sha256:73ccec217f555d65ea94d91f479126caa08c293732d483a18b81addaec99537d 1174 kind=1
+module fn fn.wasm sha256:647b7aee676611f8f0321ddd12a3538297d07ea93c72195c3238e7c5ad69c1d0 1521 kind=1
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/line-view-nth-d"
 leaf fn 3 "vs.core/rt-call2"
-leaf fn 4 "vs.core/num-long"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-num?"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-kroot?"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-equals"
 inline vs.core/prog-h-reduced?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

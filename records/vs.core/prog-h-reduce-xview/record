@@ -2,18 +2,18 @@ vs-record 1
 name vs.core/prog-h-reduce-xview
 source src/vs/core.vs
 span sha256:21b72ecac303746a32055ec5abb02713746d0a390bf2af9ab4cd00df10612f20 555
-module fn fn.wasm sha256:d517f5eb224d740f35a2aa28358da7f2e07e494ac178ad8f199718f8575d6294 2996 kind=1
+module fn fn.wasm sha256:d25499d4935c7fa40b95f9f7e93f1d7d752442060eb18919c955a39b3d802a7b 2172 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-call0"
 leaf fn 2 "vs.core/lazy-force"
 leaf fn 3 "vs.core/rt-hof-at"
 leaf fn 4 "vs.core/rt-hof-len"
-leaf fn 5 "vs.core/rt-call2"
-leaf fn 6 "vs.core/num-long"
-leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "identity"
+leaf fn 5 "vs.core/prog-h-xv-walk"
+leaf fn 6 "vs.core/rt-num?"
+leaf fn 7 "vs.core/rt-kroot?"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/num-equals"
 inline vs.core/lazy-realize
 inline vs.core/prog-h-reduced?
-inline vs.core/prog-h-xv-walk
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
