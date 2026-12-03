@@ -196,15 +196,34 @@
   (let [v1 (build 100)
         v2 (let [x (build 200)] x)]   ;; the nested scope: opens, keeps x, closes
     [(count v1) (count v2)]))         ;; v2 read past the nested toss: it survives only if its keep held
-(defn- left-after [n] (tracked-left (fn [] (dotimes [_ n] (nested-inline-keep-form)))))
+(defn- reps [n] (dotimes [_ n] (nested-inline-keep-form)))
+;; THE WINDOW SPANS TOP-LEVEL FORMS (coordinator 2026-12-03). Read inside one form, the window's left-over was the
+;; batched flush's queue (boot's default since 2026-11-13: zeros wait for the unit's toss, the queue pressure at
+;; TALLY_ZQ_CAP / 2, or T zeros — tally.vs tl_toss_flush_due), not a leak. MEASURED (pair 63aa10fb255a6be2, one session,
+;; consecutive windows of this form in one form each, allocs - frees, all classes): 10,000 repetitions 6,580 · 30,000
+;; 21,668 · 10,000 659 · 60,000 31,129 · 10,000 -1,792 · 10,000 554 · 30,000 1,677 — 5,376 allocations a repetition,
+;; the running sum bounded at 60,475 under the queue's pressure mark (65,535 entries) over 160,000 repetitions, a 10,000
+;; window anywhere from -1,792 to 6,580: a bounded backlog, no per-repetition block. A leaked outer keep (the f+20 bug)
+;; is a class-5 map a repetition, which no flush frees. So each window opens in one top-level form, runs in the next and
+;; closes in a third: every unit's toss is depth 1 and runs the advancing flush (tl_toss_flush_due's first arm), so the
+;; counters read what the units left after their flushes — the claim, without the batch's phase. A form before each
+;; window drains what came before it; both windows have the same three-form shape
+(defn- left-start [] (vs.core/rt-alloc-track-start) nil)
+(defn- left-stop [] (let [s (vs.core/rt-alloc-track-stop) r (left-by-class s)] (vs.core/rt-kstat-free s) r))
+(reps 10)
+(def ^:private d7c-drain-0 nil)
+(left-start)
+(reps 0)
+(def ^:private d7c-base (left-stop))
+(def ^:private d7c-drain-1 nil)
+(left-start)
+(reps 1000)
+(def ^:private d7c-l (left-stop))
 
 (deftest d7c-nested-inline-keeps-leak-nothing
   (testing "an outer scope keeps v1, a nested scope keeps v2, both close: the values read whole after the tosses and
-            1,000 repetitions leave what 0 leave, through the same window — before the f+20 fix the outer inline keep
-            leaked on every nesting"
-    (let [warm (left-after 10)
-          base (left-after 0)
-          l    (left-after 1000)
-          r    (nested-inline-keep-form)]
+            1,000 repetitions leave what 0 leave, each window's units flushed by their own tosses — before the f+20 fix
+            the outer inline keep leaked on every nesting"
+    (let [r (nested-inline-keep-form)]
       (is (= [100 200] r) (str "the values read whole after the tosses: " (pr-str r)))
-      (is (= base l) (str "left by class after 1,000 " (pr-str l) " vs after 0 " (pr-str base))))))
+      (is (= d7c-base d7c-l) (str "left by class after 1,000 " (pr-str d7c-l) " vs after 0 " (pr-str d7c-base))))))
