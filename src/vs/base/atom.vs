@@ -555,9 +555,9 @@
 (defn- vs-uuid?
   "uuid?, false for a sorted map. VS's UUID is a map ({:vs-type \"java.util.UUID\" …}) and core.vs's uuid?
    (prog-h-uuid?) looks up :vs-type in any map — in a sorted map whose comparator cannot take a keyword that lookup
-   throws (MEASURED 2026-10-16: (uuid? (sorted-map-by > 1 :a)) throws ClassCastException; Clojure answers false).
-   inst? (prog-h-inst?) already answers false for a sorted map; uuid? wants the same guard in core.vs, a corpus
-   file (test/coop-atom/COOP-ATOM-REPORT-ROUND2.md §11)."
+   threw (MEASURED 2026-10-16: (uuid? (sorted-map-by > 1 :a)) threw ClassCastException; Clojure answers false).
+   core.vs's prog-h-uuid? now asks a sorted map nothing, as prog-h-inst? does; the guard here is kept as the
+   coop-atom round 2 report's §11 placed it, and costs one sorted? test."
   [v]
   (and (not (sorted? v)) (uuid? v)))
 

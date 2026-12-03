@@ -32,9 +32,8 @@
     (is (= [[3 :c] [2 :b] [1 :a] ] (vec (assoc m 2 :b))))))
 
 ;; the same lookup in the kernel's walk (program_runtime.vs pitems: every row that reads items) and its throwable test
-;; (throwablep: ex-message, ex-data). MEASURED before (2026-12-03, pair 752a4d890aa451ea, past the prog-h-jview fix):
-;; each below threw the same ClassCastException. (vs.interop class-name-of — instance?, class — asks the same of a sorted
-;; map; its fix is an eve-family re-mint of its own.)
+;; (throwablep: ex-message, ex-data), and in vs.interop's class-name-of (instance?, class). MEASURED before (2026-12-03,
+;; pair 752a4d890aa451ea, past the prog-h-jview fix): each below threw the same ClassCastException
 (deftest a-sorted-collection-is-asked-nothing
   (is (= 3 (count (seq m))))
   (is (true? (map-entry? (first m))))
@@ -42,6 +41,8 @@
   (is (nil? (ex-data m)))
   (is (nil? (ex-message s)))
   (is (nil? (ex-data s)))
+  (is (false? (instance? Exception m)))
+  (is (false? (instance? Throwable s)))
   (is (= [{3 :c 2 :b 1 :a} "boom"] (try (throw (ex-info "boom" m)) (catch Exception e [(into {} (ex-data e)) (ex-message e)])))))
 
 (deftest a-sorted-set-by-a-numeric-comparator-walks
