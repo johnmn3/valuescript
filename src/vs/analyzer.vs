@@ -10369,6 +10369,22 @@
 ;; copied once per root form as NAME__zh; its other callers keep the persistent one. No shape is matched: any step that
 ;; passes the analysis is rewritten, any other is left as written. Runs after F5 and before F1 (auto-walk-analyze), so
 ;; F1 fuses the rewritten fold like any other; ROW (rd-hook?) sees the source form first. VS_ZH=0 turns it off.
+;; P9 (in-place assoc for a sole holder, GEOMEAN-LEVERS §4.2 / §7 — ruled 2026-12-02): a loop accumulator seeded from a
+;; LOCAL — a fn argument, an outer let — is owned the same way once the seed is copied: (transient v) of a vector is a fresh
+;; builder over v's items (core.vs prog--transient--1: prog-h-cat into a new accumulator), so nothing else can name what the
+;; loop then writes in place, and v itself is never written. The seed is a bare symbol bound OUTSIDE this loop (no binding
+;; before it in the same vector names it), so the run-time test `(vector? v)` the rewrite wraps around the loop reads the
+;; same value the loop would; anything else at run time — a map, a list, nil — runs the loop as written. MEASURED before
+;; (GEOMEAN-LEVERS §6 vec-assoc-transient): a vector updated through the transient ÷28 against the persistent path copy.
+(defn zh-init-ok? [init bv p locals]
+  (if (zh-empty-lit? init)
+    true
+    (if (if (reader-symbol? init) (nil? (reader-symbol-ns init)) false)
+      (let [nm (reader-symbol-name init)]
+        (if (f1-local? locals nm)
+          (loop [q 0] (if (< q p) (if (zh-binds? (form-nth bv q) nm) false (recur (+ q 2))) true))
+          false))
+      false)))
 (def zh-mode (atom 0))
 (defn zh-on? []
   (let [m (deref zh-mode)]
@@ -10829,7 +10845,7 @@
                   a (if (if (reader-symbol? b) (nil? (reader-symbol-ns b)) false) (reader-symbol-name b) nil)
                   ok (if (nil? a)
                        false
-                       (if (zh-empty-lit? (form-nth bv (+ p 1)))
+                       (if (zh-init-ok? (form-nth bv (+ p 1)) bv p locals)
                          (loop [q 0]
                            (if (< q nv)
                              (if (if (= q p) false (zh-binds? (form-nth bv q) a))
@@ -10850,8 +10866,14 @@
                                                                 (if (= q p) (zh-l (accumulator-2 (zh-sym "transient") (form-nth bv (+ q 1))))
                                                                     (form-nth bv (+ q 1)))))
                               (make-vector acc)))
-                      fast (zh-l (zh-onto (accumulator-2 (form-nth f 0) nbv) (zh-l body) 0))]
-                  (if (nil? svars) fast (zh-guard svars fast f ns)))))
+                      fast (zh-l (zh-onto (accumulator-2 (form-nth f 0) nbv) (zh-l body) 0))
+                      init (form-nth bv (+ p 1))
+                      fast2 (if (nil? svars) fast (zh-guard svars fast f ns))]
+                  ;; a seed that is a local (P9, below): the in-place loop only when it holds a vector at run time, else
+                  ;; the loop as written
+                  (if (zh-empty-lit? init)
+                    fast2
+                    (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-l (accumulator-2 (zh-sym "vector?") init)) fast2 f))))))
             nil)))
       nil)))
 (declare zh-walk)
