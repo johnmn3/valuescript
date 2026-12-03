@@ -4986,10 +4986,16 @@
   (let [s (prog-h-iface-method c "clojure.lang.Seqable" "seq")]
     (if (rt-nil? s)
       (if (rt-map? c)
-        (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
+        ;; a sorted map or set is asked nothing, as in prog-h-inst? and prog-h-uuid?: no shim is sorted, and its
+        ;; comparator would compare :vs-type with its keys. MEASURED before (2026-12-03): every walk of a
+        ;; (sorted-map-by > 1 :a 3 :c 2 :b) or a (sorted-set-by > 3 1 2) — seq, first, reduce, into, vec, keys, rseq —
+        ;; threw "class clojure.lang.Keyword cannot be cast to class java.lang.Number"; Clojure 1.12.0 walks both
+        (if (rt-sorted? c)
           c
-          (let [h (rt-var-find " vs-jview")]
-            (if (rt-nil? h) c (rt-call1 h c))))
+          (if (rt-nil? (-c2-get3 c :vs-type (rt-nil)))
+            c
+            (let [h (rt-var-find " vs-jview")]
+              (if (rt-nil? h) c (rt-call1 h c)))))
         c)
       ;; a deftype implementing clojure.lang.Seqable: its own seq (nil -> no items), as RT.seq calls .seq()
       (let [r (rt-call1 s c)] (if (rt-nil? r) [] r)))))
