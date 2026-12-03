@@ -268,6 +268,8 @@
      (wasm/global ThreadUnsafe_TALLY_MAIN {:mut :i32} 0)
      (wasm/global ThreadUnsafe_TALLY_OWNU {:mut :i32} 0)
      (wasm/global ThreadUnsafe_TALLY_PINS  {:mut :i32} 0)   ;; the writer pins this thread holds (tally_pin_enter / _leave)
+     (wasm/global ThreadUnsafe_TALLY_REQG  {:mut :i32} 0)   ;; THE GATE's re-queues a round made (followed by a unit's toss only)
+     (wasm/global ThreadUnsafe_TALLY_UNIT  {:mut :i32} 0)   ;; 1 while a depth-1 toss runs its flush (tally_scope_toss)
      (wasm/global ThreadUnsafe_TALLY_REQ   {:mut :i32} 0)   ;; the children a flush round queued (tl_flush_round -> tl_flush_run; before: a 4-B cell allocated and freed per flush run)
      ;; THE TOSS'S FLUSH GATE (1BRC Unit 1, PLANS.md Area 2 Option A): the zeros THIS thread parked (tl_drop_yd's 1 -> 0,
      ;; tally_retire) since its last advancing flush — a raw count in an instance global, never a value, never memory, never
@@ -2101,14 +2103,17 @@
                      ;; not this round's — QUEUED goes back and the block is queued again at the epoch now
                      (wasm/when (wasm/< (wasm/- ms (wasm/atomic-load :i32 ea)) 2)
                        (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
-                         ;; NOT a round's work (no tl_req_bump): a stamp not yet 2 behind is a later toss's to free, never
-                         ;; this flush's to advance for. MEASURED (land speed gate, toolchain/speed-probe.vs over 54 MB):
-                         ;; bumped here too, e94279628e9308e3 ran 8.57 / 9.46 / 9.80 s against 97d1257895fb7b67's 8.19 /
-                         ;; 8.34 / 8.66 s — a scope-per-iteration loop's tosses ran rounds for entries they could not free
-                         (wasm/when (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
-                                                         (tl_enqueue_u0 x)
-                                                         (tl_enqueue_d x d (tl_dn_pg pg))))
-                           (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))))
+                         ;; A UNIT'S round's work only (REQG, not REQ): a stamp not yet 2 behind is the unit's own last
+                         ;; garbage — its toss (d 1, tl_flush_run's TALLY_UNIT) moves the epoch and runs the round that
+                         ;; frees it; any other flush leaves it queued. MEASURED: bumping REQ here (every flush follows it),
+                         ;; land speed gate over 54 MB, e94279628e9308e3 8.57 / 9.46 / 9.80 s against 97d1257895fb7b67's
+                         ;; 8.19 / 8.34 / 8.66 s; not counting it at all, scope_per_form_test d7c left [[4 12] [5 4] [7 271]
+                         ;; [8 154] [9 78] [10 28] [11 49] [12 69]] after 1,000 against [[5 1]] (pair 3fc5dd85cc65685e)
+                         (wasm/if (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+                                                       (tl_enqueue_u0 x)
+                                                       (tl_enqueue_d x d (tl_dn_pg pg))))
+                           (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))
+                           (wasm/global-set ThreadUnsafe_TALLY_REQG (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_REQG) 1))))
                        (wasm/br got))
                      ;; THE STILL-ZERO CHECK, one CAS of the count: 0 -> TALLY_CDEAD claims it (a hold racing in is refused)
                      (wasm/when (wasm/= (wasm/atomic-rmw-cas :i32 ca 0 (wasm/global-get TALLY_CDEAD)) 0)
@@ -2397,13 +2402,19 @@
          (wasm/block done
            (wasm/loop round
              (wasm/global-set ThreadUnsafe_TALLY_REQ 0)
+             (wasm/global-set ThreadUnsafe_TALLY_REQG 0)
              (tl_zp_drain)   ;; D59: the children the last round pended (its drops under a full queue) drain before this round's partition reads the queue
              (wasm/set! ms (retire_min_safe_epoch))
              (wasm/drop (retire_set_last_swept ms))
              (wasm/set! freed (wasm/+ freed (tl_flush_round ms)))
              (wasm/set! rounds (wasm/+ rounds 1))
              (wasm/br-if done (wasm/zero? advance))                         ;; gated: one round, the epoch untouched
-             (wasm/br-if done (wasm/= (wasm/global-get ThreadUnsafe_TALLY_REQ) 0))
+             ;; THE GATE's re-queues (REQG) run another round only for a unit's toss (TALLY_UNIT): a stamp not yet 2 behind
+             ;; is the unit's own last garbage, which its toss must serve; a pressure flush inside a unit leaves it for a
+             ;; later toss (MEASURED, land speed gate: REQG followed by every flush cost the probe 8.57 s against 8.19 s)
+             (wasm/br-if done (wasm/bit-and (wasm/= (wasm/global-get ThreadUnsafe_TALLY_REQ) 0)
+                                            (wasm/bit-or (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_UNIT))
+                                                         (wasm/= (wasm/global-get ThreadUnsafe_TALLY_REQG) 0))))
              ;; a reader is pinned: the children it may still reach wait for its unpin
              (wasm/br-if done (wasm/< (retire_min_safe_epoch) (retire_epoch_current)))
              (wasm/br-if done (wasm/>=u rounds 4096))
@@ -3755,7 +3766,10 @@
            (wasm/when (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_FLUSHGATE))
                                1
                                (tl_toss_flush_due d))
-             (wasm/set! freed (tally_flush))))
+             ;; THE UNIT'S TOSS (d 1) follows THE GATE's re-queues too (tl_flush_run, ThreadUnsafe_TALLY_REQG)
+             (wasm/global-set ThreadUnsafe_TALLY_UNIT (wasm/= d 1))
+             (wasm/set! freed (tally_flush))
+             (wasm/global-set ThreadUnsafe_TALLY_UNIT 0)))
          (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
          freed))
 
