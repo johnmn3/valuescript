@@ -146,7 +146,7 @@
      ;; their own 64-B line, the modes on another (boot.vs enc-policy! writes them before any worker; read-only after)
      (wasm/global TALLY_CNT_FLUSH_CALLS_OFF 896)  ;; advancing flush calls (tally_flush; the gated flush is not counted)
      (wasm/global TALLY_CNT_FLUSH_EMPTY_OFF 900)  ;; of them, calls that freed nothing
-     (wasm/global TALLY_FLUSH_MODE_OFF      960)  ;; the toss flush: 0 strict (default) · 1 batched
+     (wasm/global TALLY_FLUSH_MODE_OFF      960)  ;; the toss flush: 0 strict · 1 batched (boot's default since 2026-11-13)
      (wasm/global TALLY_FLUSH_T_OFF         964)  ;; the batched mode's T (further zeros before a flush), default 1024
      (wasm/global TALLY_UNITS_OFF           924)  ;; header-map row 924: the units open on every thread (tally_unit_enter / _leave) — THE READ FLOOR's gate
      (wasm/global TALLY_MT_OFF              928)  ;; header-map row 928: 1 once a worker set its id or a non-main thread opened a unit — the gate's CAS only then
@@ -2169,7 +2169,7 @@
      ;; boot.vs writes it from VS_TALLY_FLUSH before any worker, read-only after: a plain load).
      ;;   always — d 1 (the thread's unit: the depth-1 rigs, kernel_direct_tally.py, rely on it), and QUEUE PRESSURE (the
      ;;     shared queue at TALLY_ZQ_CAP / 2 or more, read masked as tl_flush_run reads it), in both modes;
-     ;;   0 STRICT (the default, a fresh slab's word) — any zero THIS thread parked since its last advancing flush
+     ;;   0 STRICT (a fresh slab's word; boot stores 1 unless VS_TALLY_FLUSH opts out) — any zero THIS thread parked since its last advancing flush
      ;;     (ThreadUnsafe_TALLY_ZPEND: this toss's own — its log close's LOG'S HOLD drops, its keep blocks' private frees,
      ;;     its inline drop — and the r.ls / kcas / store drops before it, or entries a pinned reader left). Every zero this
      ;;     thread parks is flushed at its next materialized toss, as when every toss flushed (L24, memory-model.md
