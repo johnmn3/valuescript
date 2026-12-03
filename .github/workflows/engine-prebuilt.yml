@@ -248,6 +248,14 @@ jobs:
             git rm -rf . 2>/dev/null || true
             printf '%s\n' '# Per-host prebuilt native engines (digest-pinned; see toolchain/engine-prebuilt/PIN.md on main).' > README.md
           fi
+          # A host's new pack replaces all of its old files. Its part counts change between packs (linux-x86_64's .zst
+          # went from one file to two), and a file the new pack does not name stayed beside it: 883cb315d4a (run
+          # 47061409771) still carried run 46922430589's engine-linux-x86_64.tar.zst (34c5679b…) and its two .gz parts.
+          for pin in ../work/PIN-*.txt; do
+            [ -e "$pin" ] || continue
+            h=$(basename "$pin" .txt); h=${h#PIN-}
+            git rm -q --ignore-unmatch -- "engine-$h.tar.*" "engine-$h-p*of*.tar.*"
+          done
           cp -a ../work/. .
           # SHA256SUMS of the compressed tarballs
           ( { command -v sha256sum >/dev/null && sha256sum engine-*.tar.zst engine-*.tar.gz 2>/dev/null; } \
