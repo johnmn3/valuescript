@@ -249,9 +249,10 @@
                           0 (wasm/global-get EXTCID_CORE) :memory data)
            (write_list_extcid_local
              (wasm/+ new_root (wasm/global-get LIST_HEAD_OFF)) next_off))
-         ;; Seal the new root. (The next node it points at was sealed
-         ;; when it was originally created via list_put.)
-         (seal_block new_root (wasm/global-get LIST_ROOT_PAYLOAD))
+         ;; THE PENDING LIST SEAL (eve.vs, P5 seal at the crossing): the root's SHA written PENDING (32 zero bytes, every
+         ;; byte of it initialized here), sealed by whatever first needs its digest (list_seal_pending). The next node it
+         ;; points at was sealed when list_put made it.
+         (wasm/memory-fill (wasm/+ new_root (wasm/global-get EXTCID_SHA_OFF)) 0 (wasm/global-get EXTCID_SHA_SIZE) :memory data)
          new_root))
 
      ;; ============================================================

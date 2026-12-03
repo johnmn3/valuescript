@@ -1490,6 +1490,29 @@
          (wasm/drop (eve_defer_seal_set prev))
          (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
 
+     ;; ── THE PENDING LIST SEAL (seal at the crossing, GEOMEAN-LEVERS §4.2 P5 / §7, ruled 2026-12-02) ──────────────────
+     ;; list.vs list_rest (`next` / `rest` of a kernel list) writes its fresh root's SHA as 32 zero bytes, PENDING, as a
+     ;; pending vector: the root is sealed when something needs its digest — _slot_image (a parent's slot image, a key's
+     ;; kmap.vs tkr, _ser_deferred) and hamt.vs _cc_seal call list_seal_pending beside vec_seal_pending; eve_seal_eq and
+     ;; hmemo already read a zero SHA as "no digest yet". The node it points at was sealed at its own list_put. MEASURED
+     ;; before (GEOMEAN-LEVERS §4.2 P5, the `next`-only gate): list_rest's seal 21 % of a walk step, its root 28 %.
+     (wasm/defn- list_is_pending [blk]
+       (wasm/when (wasm/<u blk (wasm/global-get HEADER_SIZE)) (wasm/return 0))
+       (wasm/when (wasm/>u blk (wasm/- (wasm/* (wasm/memory-size) 65536) 288)) (wasm/return 0))
+       (wasm/when (wasm/not= (wasm/i64-load blk :memory data) (wasm/global-get LIST_ROOT_CID_LO)) (wasm/return 0))
+       (wasm/when (wasm/<u (eve_block_alloc_size blk) 288) (wasm/return 0))
+       (wasm/when (wasm/not= (read_block_type_tag blk) (wasm/global-get T_LIST)) (wasm/return 0))
+       (_sha32_zero blk))
+     (wasm/defn list_seal_pending {:return :none} [blk]
+       (wasm/let [prev :- :i32 0
+               bits :- :i32 0]
+         (wasm/when (wasm/zero? (list_is_pending blk)) (wasm/return))
+         (wasm/set! bits (wasm/global-get ThreadUnsafe_EVE_SEAL_BITS))
+         (wasm/set! prev (eve_defer_seal_set 0))
+         (seal_block blk (wasm/global-get LIST_ROOT_PAYLOAD))
+         (wasm/drop (eve_defer_seal_set prev))
+         (wasm/global-set ThreadUnsafe_EVE_SEAL_BITS bits)))
+
      ;; ── THE PENDING STRUCT SEAL (c-speed U2.1 K6b; PLAN.md §2.B 2 "Content address" and B-1.0) ──────────────────────
      ;; No seal ever ran over a slab struct (sstruct.vs: init_block_extcid writes its SHA field as 32 zero bytes, and no
      ;; builder seals), so _slot_image's tier 1 copied the zero SHA into every parent slot: every struct, and every tuple,
@@ -4323,6 +4346,7 @@
            (wasm/return (wasm/global-get EXTCID_F_IDENT)))
          ;; THE PENDING VECTOR SEAL (U1): a pending T_VEC child is sealed now, once, before its image is read
          (vec_seal_pending child_block)
+         (list_seal_pending child_block)   ;; THE PENDING LIST SEAL (P5): so is a list root `next` made
          ;; THE PENDING STRUCT SEAL (c-speed U2.1 K6b): so is a pending slab struct, so tier 1 copies its content's SHA
          (sstruct_seal_pending child_block)
          (wasm/set! asize (eve_block_alloc_size child_block))

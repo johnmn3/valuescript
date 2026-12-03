@@ -3530,6 +3530,7 @@
      (wasm/defn- _cc_seal [w b]
        (wasm/let [pay :- :i32 (_blk_payload b)]
          (vec_seal_pending b)   ;; THE PENDING VECTOR SEAL (eve.vs, U1): a pending vector is sealed before it is checked
+         (list_seal_pending b)   ;; THE PENDING LIST SEAL (eve.vs, P5): so is a pending list root
          (wasm/when (wasm/< pay 0) (wasm/return (wasm/global-get CANON_LAYOUT)))
          (_seal_sha0 b pay (wasm/+ w (wasm/global-get CW_HASH)))
          (wasm/if (_sha32_eqx (wasm/+ w (wasm/global-get CW_HASH)) (wasm/+ b (wasm/global-get EXTCID_SHA_OFF)) 0N)
