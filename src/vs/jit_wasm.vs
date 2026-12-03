@@ -11142,7 +11142,7 @@
 ;; every number: its value is evaluated, dropped, and the flag is 1. Before, a raw
 ;; int test treated 0 as false (and an f64 one 0.0), diverging from Clojure.
 ;; the test's position marks around its code (THE POSITION MARKS, above w5-emit-typed)
-(declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic)
+(declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic w5-eqk-box-test? w5-emit-eqk-box-test)
 (defn w5-emit-test [mb test env]
   (let [pm (rt-pos-enter mb test)
         r (w5-emit-test-node mb test env)]
@@ -11191,6 +11191,9 @@
       :ok)
     (w5-int-edge-test? mb test env)
     (do (w5-emit-int-edge-test mb test env) :ok)
+    ;; T5 (3): `=` / `not=` of a boxed local and a small integer literal (THE SMALL-INTEGER TEST, below)
+    (w5-eqk-box-test? mb test env)
+    (do (w5-emit-eqk-box-test mb test env) :ok)
     :else (w5-emit-test-generic mb test env)))
 ;; THE INT EDGE IN A TEST (P3, wave 8, 2026-11-30): (int? x) of a boxed local in test position reads the parameter edge's own
 ;; predicate inline ($i32p, w5-emit-guard-test-one): nil no · below 65536 a raw scalar, yes · an INT32 box inside the slab,
@@ -11232,6 +11235,39 @@
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; THE SMALL-INTEGER TEST (T5 (3), 2026-12-03; GEOMEAN-LEVERS §4.1 T5 way 3): (= x K) / (= K x) / (not= …) in test position,
+;; K an integer literal in [1, 65535] and x a boxed local (a long local the rung types takes w5-rung-test? above), reads x
+;; once: a word below 65536 is nil (0) or a raw small integer — the value it names, so it equals K exactly when it IS K
+;; (eqv_m's front door: two distinct raw scalars are unequal, and nil is no number) — and any other word (a box: an INT32,
+;; a FLOAT64, anything) takes the test as written, values-equal's call. Before, every such test called values-equal, whose
+;; collection ladder ran before any scalar test (§4.1 T5: 13–35 % of six rows). vs.wasm.backend's d-eqk-box-test is the
+;; DSL twin
+(defn w5-eqk-k [test]   ;; the literal operand's index (0 / 1), or -1
+  (let [a0 (call-arg test 0) a1 (call-arg test 1)
+        k? (fn [a] (if (w5-lit-i32? a) (let [v (ir-lit-int a)] (and (>= v 1) (<= v 65535))) false))]
+    (if (k? a1) 1 (if (k? a0) 0 -1))))
+(defn w5-eqk-box-test? [mb test env]
+  (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 2)
+       (w5-uni-env? env) (>= (numbox-scratch mb) 0)
+       (let [nm (call-core-name test)] (or (= nm "=") (= nm "not=")))
+       (let [ki (w5-eqk-k test)]
+         (and (>= ki 0)
+              (let [x (call-arg test (- 1 ki))]
+                (and (= (ir-type-key x) 0x4e4c4f43)
+                     (< (w5-rung-mt x env) 0)
+                     (= (w5-value-mt x env) (w6-mt-host))))))))
+(defn w5-emit-eqk-box-test [mb test env]
+  (let [ts (+ (numbox-scratch mb) 1)
+        ki (w5-eqk-k test)
+        k (ir-lit-int (call-arg test ki))]
+    (w5-emit-typed mb (call-arg test (- 1 ki)) env)
+    (vs.jit.wasm-builder/local-tee mb ts) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-const-int mb k)
+    (if (= (call-core-name test) "not=") (vs.jit.wasm-builder/i32-ne mb) (vs.jit.wasm-builder/i32-eq mb))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
 (defn w5-emit-test-generic [mb test env]
   (let [tmt (w5-emit-typed mb test env)]

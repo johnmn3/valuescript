@@ -4315,7 +4315,7 @@
                    (cu/form-conj (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))) noff)) host-type)))))
 
 ;; jw/w5-emit-test-node — a test's raw 0/1 i32 (the fused arms, else the generic decode)
-(declare d-int-edge-test)
+(declare d-int-edge-test d-eqk-box-test)
 (defn d-emit-test-node
   [cx test env]
   (let [mb (cx-mb cx)]
@@ -4335,6 +4335,8 @@
           (cu/pair-form (d-emit-eq-typekey cx test env negate (jw/w5-eq-test-name-off test negate) true)))
       (jw/w5-int-edge-test? mb test env)
         (d-int-edge-test cx test env)
+      (jw/w5-eqk-box-test? mb test env)
+        (d-eqk-box-test cx test env)
       :else
         (d-emit-test-generic cx test env))))
 
@@ -4353,6 +4355,18 @@
                                                             (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load ts) -791621423)
                                                             1
                                                             (d-emit-test-generic cx test env)))))))
+
+(defn d-eqk-box-test
+  "jw/w5-emit-eqk-box-test (T5 (3)): (= x K) of a boxed local and a literal K in [1, 65535] — a word below 65536 compared
+   raw with K (i32.ne for not=), any other word the test as written"
+  [cx test env]
+  (let [mb (cx-mb cx) ts (lsym (+ (jw/numbox-scratch mb) 1))
+        ki (jw/w5-eqk-k test)
+        k (jw/ir-lit-int (jw/call-arg test ki))
+        a (cu/pair-form (d-emit-typed cx (jw/call-arg test (- 1 ki)) env))]
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a) (int-form 65536))
+                  (cu/dsl-list3 (if (= (jw/call-core-name test) "not=") 'wasm/not= 'wasm/=) ts (int-form k))
+                  (d-emit-test-generic cx test env))))
 
 ;; jw/w5-emit-test — d-emit-test-node's form, carrying the test's source-location record (THE POSITION MARKS, above
 ;; d-emit-typed)

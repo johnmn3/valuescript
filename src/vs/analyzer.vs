@@ -11577,6 +11577,128 @@
           (zh-sp-l3 (zh-sym "let") (make-vector binds) guarded))
         nil))
     nil))
+;; THE HOISTED CORE READ (T8 hoist, 2026-12-03; GEOMEAN-LEVERS §4.1 T8): a clojure.core fn named as a VALUE inside a loop's
+;; body — `+` in (swap! a + i), `inc` in (update m k inc), a reducing fn handed on — is read by name on every iteration
+;; (prog:lookup-value: an identity-cache miss, then a by-string scan; MEASURED before, §4.1 T8: atom-swap 9 %, the
+;; protocol rows 13–14 %). The loop is wrapped as (let [<name>__h8 <name> …] <loop with each such value read the local>):
+;; the read moves from once an iteration to once a loop entry. A name is hoisted only when it is core's fn there (no local,
+;; no def of this namespace, no refer elsewhere, not a macro: f1-core-head?), is no dynamic var (*name*), never sits in a
+;; vector inside the body (a binding vector could shadow it: none is risked), and the body holds no `binding`,
+;; `with-redefs`, `alter-var-root`, `def`, `intern` or `set!` (each could change what the name reads during the loop). A
+;; name in call position is untouched (a direct call stays a direct call); a fn, letfn, quote or syntax-quote in the body is
+;; not entered (its reads keep their own timing), nor a form where a symbol is no value read (case's constants, var, interop,
+;; catch's class, as->'s name, a type or protocol body). A redefinition of a core fn from outside the loop's lexical reach while
+;; it runs is not seen until the loop is entered again — core's fns are not redefined by a program except through the
+;; forms this site refuses. Nested loop sites inside are walked afterwards (zh-walk-kids)
+(defn h8-refused-head? [x]
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (let [nm (reader-symbol-name h)]
+            (or (= nm "binding") (= nm "with-redefs") (= nm "with-redefs-fn") (= nm "alter-var-root") (= nm "def")
+                (= nm "intern") (= nm "set!") (= nm "defn") (= nm "defonce") (= nm "eval") (= nm "load-string")))
+          false))
+      false)
+    false))
+(defn h8-no-enter? [x]
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (let [nm (reader-symbol-name h)]
+            (or (= nm "fn") (= nm "fn*") (= nm "letfn") (= nm "quote") (= nm "syntax-quote") (= nm "reify") (= nm "proxy")
+                (= nm "deftype") (= nm "defrecord")
+                (= nm "case") (= nm "case*") (= nm "var") (= nm ".") (= nm "..") (= nm "new") (= nm "catch") (= nm "as->")
+                (= nm "defmethod") (= nm "definterface") (= nm "defprotocol") (= nm "extend-type") (= nm "extend-protocol")))
+          false))
+      false)
+    false))
+(defn h8-refused? [x]   ;; any refused head anywhere in x
+  (if (h8-refused-head? x)
+    true
+    (if (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)] (loop [i 0] (if (< i n) (if (h8-refused? (form-nth x i)) true (recur (+ i 1))) false)))
+      false)))
+(defn h8-vec-names [x acc]   ;; every symbol name inside a vector of x, onto acc (a vector form of strings)
+  (cond
+    (form-vector? x) (let [n (form-count x)]
+                       (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (let [e (form-nth x i)] (if (reader-symbol? e) (reader-accum-push a (reader-symbol-name e)) (h8-vec-names e a)))) a)))
+    (or (form-list? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)] (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (h8-vec-names (form-nth x i) a)) a)))
+    :else acc))
+(defn h8-has? [acc nm]
+  (let [n (form-count acc)] (loop [i 0] (if (< i n) (if (= (form-nth acc i) nm) true (recur (+ i 1))) false))))
+(defn h8-cand? [x locals ns]
+  (if (reader-symbol? x)
+    (let [nm (reader-symbol-name x)]
+      (if (or (= nm "nil") (= nm "true") (= nm "false") (= nm "&") (= nm "recur")
+              (if (> (count nm) 1) (= (subs nm 0 1) "*") false))
+        false
+        (f1-core-head? x nm locals ns)))
+    false))
+;; the hoistable names x reads as values, onto acc (a vector form of strings, each once)
+(defn h8-collect [x acc locals ns]
+  (cond
+    (h8-no-enter? x) acc
+    (form-list? x) (let [n (form-count x)]
+                     (loop [i 1 a acc]
+                       (if (< i n)
+                         (let [e (form-nth x i)]
+                           (recur (+ i 1) (if (h8-cand? e locals ns)
+                                            (if (h8-has? (make-vector a) (reader-symbol-name e)) a (reader-accum-push a (reader-symbol-name e)))
+                                            (h8-collect e a locals ns))))
+                         (let [h (if (> n 0) (form-nth x 0) nil)]
+                           (if (if (nil? h) false (not (reader-symbol? h))) (h8-collect h a locals ns) a)))))
+    (or (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)] (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (h8-collect (form-nth x i) a locals ns)) a)))
+    :else acc))
+(defn h8-local [nm] (zh-sp-u (str nm "__h8")))
+(defn h8-sub [x names locals ns]   ;; x with each value read of a hoisted name its local
+  (cond
+    (h8-no-enter? x) x
+    (form-list? x) (let [n (form-count x)]
+                     (if (= n 0)
+                       x
+                       (make-list (loop [i 1 a (accumulator-1 (let [h (form-nth x 0)] (if (reader-symbol? h) h (h8-sub h names locals ns))))]
+                                    (if (< i n)
+                                      (let [e (form-nth x i)]
+                                        (recur (+ i 1) (reader-accum-push a (if (if (h8-cand? e locals ns) (h8-has? names (reader-symbol-name e)) false)
+                                                                              (h8-local (reader-symbol-name e))
+                                                                              (h8-sub e names locals ns)))))
+                                      a)))))
+    (form-vector? x) (make-vector (let [n (form-count x)] (loop [i 0 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (reader-accum-push a (h8-sub (form-nth x i) names locals ns))) a))))
+    :else x))
+(defn h8-loop-site [f locals ns]
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
+    (if (if (nil? bv) false (form-vector? bv))
+      (let [l2 (vs.macros/add-binding-locals bv locals)
+            n (form-count f)
+            refused (loop [i 2] (if (< i n) (if (h8-refused? (form-nth f i)) true (recur (+ i 1))) false))]
+        (if refused
+          nil
+          (let [vnames (make-vector (loop [i 2 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (h8-vec-names (form-nth f i) a)) a)))
+                cands (make-vector (loop [i 2 a (reader-accum-new)] (if (< i n) (recur (+ i 1) (h8-collect (form-nth f i) a l2 ns)) a)))
+                names (make-vector (let [c (form-count cands)]
+                                     (loop [i 0 a (reader-accum-new)]
+                                       (if (< i c)
+                                         (recur (+ i 1) (let [nm (form-nth cands i)] (if (h8-has? vnames nm) a (reader-accum-push a nm))))
+                                         a))))]
+            (if (= (form-count names) 0)
+              nil
+              (let [body (loop [i 2 a (accumulator-2 (form-nth f 0) bv)]
+                           (if (< i n) (recur (+ i 1) (reader-accum-push a (h8-sub (form-nth f i) names l2 ns))) a))
+                    l2f (make-list body)
+                    kids (zh-walk-kids l2f (f1-form-locals l2f locals) ns)
+                    lp (if (nil? kids) l2f (make-list kids))
+                    binds (let [c (form-count names)]
+                            (loop [i 0 a (reader-accum-new)]
+                              (if (< i c)
+                                (recur (+ i 1) (reader-accum-push (reader-accum-push a (h8-local (form-nth names i)))
+                                                                  (zh-sym (form-nth names i))))
+                                a)))]
+                (zh-sp-l3 (zh-sym "let") (make-vector binds) lp))))))
+      nil)))
 (defn zh-site-or-spine [f locals ns hn]
   (let [s (zh-site f locals ns)]
     (if (not (nil? s))
@@ -11594,7 +11716,7 @@
                 (if (nil? hn) false (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
                 (if (reader-symbol? h) (not (nil? (mx-macro-for-head h ns))) false))
           nil
-          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z (zh-loop-site f locals ns)] (if (nil? z) (sc-loop-site f locals ns) z)) (zh-site-or-spine f locals ns hn))]
+          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z (zh-loop-site f locals ns) z2 (if (nil? z) (sc-loop-site f locals ns) z)] (if (nil? z2) (h8-loop-site f locals ns) z2)) (zh-site-or-spine f locals ns hn))]
             (if (nil? s)
               (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
               s))))
