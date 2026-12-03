@@ -889,6 +889,16 @@ static const char *aot_opt(void) {
   return o && o[0] == '-' && o[1] == 'O' && strlen(o) <= 4 ? o : "-O2";
 }
 #define COMP_FLAGS (char *) aot_opt(), "-fPIC", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", GUARD, "-w", "-c"
+/* THE THIN LINK (taxes T7, 2026-12-02; native-cross-file-inline's other form): VS_AOT_LTO=thin compiles each file to
+ * bitcode and lets the linker inline across the files, over a ThinLTO cache kept beside the object cache. OFF unless
+ * asked for — MEASURED under the pinned lld.wasm (one core; it has no threads), a 563-file module: the first link
+ * 259 s, the same link again 1.0 s, after one program file changed 3.4 s (2 backends rerun): a first build minutes
+ * slower than the per-file one, so never the default. In the recipe when on (bitcode objects and their module.so
+ * under their own keys); off, the recipe's text is what it was. */
+static int aot_lto(void) {
+  const char *o = getenv("VS_AOT_LTO");
+  return o && !strcmp(o, "thin");
+}
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
 #elif defined(_WIN32)
@@ -1041,6 +1051,7 @@ static void recipe_hash(char out[65]) {
            "-shared"
 #endif
   );
+  if (aot_lto()) { size_t L = strlen(line); snprintf(line + L, sizeof line - L, "lto thin\n"); }
   sha_str(line, out);
 }
 static int jobs_default(void) {
@@ -1125,10 +1136,38 @@ static int log_kills(const char *log) {
  * all include the module's own module.h, so its hash joins the key (`shared`): MEASURED before (2026-11-28, CP33e's
  * session image valuescript-dev.wasm, 211 MB of C in 11 files, ~6 min of cc on this 4-core box) the unnamed build
  * compiled into its scratch directory alone, so a build stopped part way kept nothing and every later one began again. */
+/* THE SEEDED OBJECTS (taxes T7, seed-objcache-from-pack, 2026-12-02): a second, READ-ONLY tier of the object cache —
+ * <store>/.objects/<host>.<recipe8>/<key>.o under the same key law, for each LOCAL store directory (VS_AOT_STORE's
+ * items, then <aot>/prebuilt). An engine pack that carries the objects of the kernel's and the core's files (the same
+ * text in every program) leaves a program's first native build its own files to compile. A hit is linked where it
+ * lies: nothing is copied and nothing is ever written to, or removed from, a store. A pack built from another emitter,
+ * header or recipe has other keys: every file misses and compiles as before. 1 and the path in `out`, or 0. */
+static int seeded_object(const char *rel, char *out, size_t n) {
+  const char *env = getenv("VS_AOT_STORE");
+  if (env && *env) {
+    const char *p = env;
+    while (*p) {
+      while (*p == ',' || *p == ';' || *p == ' ' || *p == '\t') p++;
+      if (!*p) break;
+      const char *q = p;
+      while (*q && *q != ',' && *q != ';' && *q != ' ' && *q != '\t') {
+        if (*q == ':' && !(q[1] == '/' && q[2] == '/')) break;
+        q++;
+      }
+      if (q > p && (size_t) (q - p) < 4096 && strncmp(p, "http://", 7) && strncmp(p, "https://", 8)) {
+        snprintf(out, n, "%.*s/%s", (int) (q - p), p, rel);
+        if (exists(out)) return 1;
+      }
+      p = (*q == ':' || *q == ',' || *q == ';' || *q == ' ' || *q == '\t') ? q + 1 : q;
+    }
+  }
+  snprintf(out, n, "%s/prebuilt/%s", aot_dir(), rel);
+  return exists(out);
+}
 static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
   char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
   char **srcs, **objs, **fin;
-  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, again = 0, kills = 0;
+  int n, jobs, bad = -1, next = 0, running = 0, hits = 0, seeded = 0, again = 0, kills = 0;
   double t0 = now_ms(), t1;
   pid_t *pid;
   char *retried; /* 1: killed, to compile again alone; 2: compiled again */
@@ -1175,10 +1214,21 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (!fin[i]) die(71, "memory", "out of memory");
       snprintf(fin[i], m, "%s/%s.o", objcache, key);
       if (exists(fin[i])) { objs[i] = xstrdup(fin[i]); hits++; }
+      else { /* THE SEEDED OBJECTS: `fin` names the store's file too, so no path below renames onto it or removes it */
+        char rel[200], sp[4700];
+        snprintf(rel, sizeof rel, ".objects/" HOST ".%.8s/%s.o", rhex, key);
+        if (seeded_object(rel, sp, sizeof sp)) {
+          free(fin[i]);
+          fin[i] = xstrdup(sp);
+          objs[i] = xstrdup(sp);
+          hits++;
+          seeded++;
+        }
+      }
     }
   }
-  note("vs-aot: %s: %d C files for " HOST ": %d from the object cache, %d to compile, %d at a time\n", CUR_MODULE, n, hits,
-          n - hits, jobs);
+  note("vs-aot: %s: %d C files for " HOST ": %d from the object cache (%d of them a store's), %d to compile, %d at a time\n",
+       CUR_MODULE, n, hits, seeded, n - hits, jobs);
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
   for (;;) {
@@ -1190,7 +1240,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       again--;
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[k]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
-      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], 0};
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], aot_lto() ? "-flto=thin" : 0, 0};
       fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
       pid[k] = spawn(argv, log, 0);
       tstart[k] = now_ms();
@@ -1208,7 +1258,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       else snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
-      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], 0};
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], aot_lto() ? "-flto=thin" : 0, 0};
       pid[next] = spawn(argv, log, 0);
       tstart[next] = now_ms();
       if (pid[next] < 0) { bad = next; break; }
@@ -1262,11 +1312,25 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   }
   t1 = now_ms();
   if (bad < 0) {
-    char **argv = calloc((size_t) n + 8, sizeof *argv);
+    char **argv = calloc((size_t) n + 16, sizeof *argv);
     int a = 0;
     if (!argv) die(71, "memory", "out of memory");
     argv[a++] = (char *) cc_name();
     { char *lf[] = {LINK_FLAGS}; for (size_t k = 0; k < sizeof lf / sizeof *lf; k++) argv[a++] = lf[k]; }
+    if (aot_lto()) { /* THE THIN LINK */
+      argv[a++] = "-flto=thin";
+      argv[a++] = (char *) aot_opt();
+#if !defined(__APPLE__) && !defined(_WIN32)
+      /* lld's ELF spelling. The cache is never pruned by the link (as the object cache is not): lld.wasm aborts in the
+       * size pruning ("Can't get available size": WASI has no disk_space), and the default policy has it on */
+      static char ltocache[4500];
+      if (objcache) {
+        snprintf(ltocache, sizeof ltocache, "-Wl,--thinlto-cache-dir=%s.thinlto", objcache);
+        argv[a++] = ltocache;
+        argv[a++] = "-Wl,--thinlto-cache-policy=prune_after=0s:cache_size=0%:cache_size_bytes=0:cache_size_files=0";
+      }
+#endif
+    }
     /* r8-native-snap: hot-first layout (lld --symbol-ordering-file, Apple ld64 -order_file) */
     {
       const char *ord = getenv("VS_AOT_ORDER_FILE");

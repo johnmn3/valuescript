@@ -288,6 +288,50 @@ public final class ModC {
     // order of the module's, reaches a bundle's text.
     static final int BUCKET = 16;
 
+    // THE SMALL-CALLEE COPIES (taxes T7, 2026-12-02). A bucket file's bodies reach the functions of other files only
+    // through real calls: every function is a VS_HIDDEN external and the files are compiled one at a time, so the C
+    // compiler never inlines across them. MEASURED on prof_rows over the builder (20,767 functions): the median body
+    // is 179 characters of C — three functions in four are one-call wrappers (`program/leg:…`, `prog:…`) — and the
+    // host's thin LTO over the same C runs the runtime rows at 0.775 of -O2's time (bench seat, 2026-12-02). So a file
+    // carries, ahead of its bodies, a `static inline` copy of every SMALL function its bodies call (COPY_CAP characters
+    // of C at most) and of the small functions those call, COPY_DEPTH deep, and a #define points the rest of the file
+    // at the copy. The one external definition stays where it is (tables, ref.func, large callers). A file's text is
+    // still decided by what it defines and the small bodies it reaches — never by an index or by the rest of the
+    // module — so the object-cache law above holds: a changed small function changes the files that copy it, as it
+    // must. Not copied: a body with a try_table (setjmp: never inlined) and a body that calls itself.
+    // VS_NOTAIL inside a copy: under clang the copy is `disable_tail_calls` instead — an out-of-line copy still never
+    // turns its last call into a jump, and an inlined one sits in a body whose own VS_NOTAIL stands — so the empty asm,
+    // which the optimizer must treat as a write to all memory, is not planted in the middle of every caller. Any other
+    // compiler keeps the asm in the copies.
+    static final int COPY_CAP = 600, COPY_DEPTH = 3;
+    static final String COPY_HEAD = String.join("\n",
+            "",
+            "/* the small callees of this file, copied (ModC: THE SMALL-CALLEE COPIES) */",
+            "#if defined(__clang__)",
+            "#define VS_COPY static inline __attribute__((disable_tail_calls))",
+            "#undef VS_NOTAIL",
+            "#define VS_NOTAIL ((void) 0)",
+            "#else",
+            "#define VS_COPY static inline",
+            "#endif",
+            "");
+    static final String COPY_TAIL = String.join("\n",
+            "#if defined(__clang__)",
+            "#undef VS_NOTAIL",
+            "#define VS_NOTAIL __asm__ __volatile__(\"\")",
+            "#endif",
+            "",
+            "");
+    Map<Integer, Body> bodyOf; // named: a defined function's body by its index
+
+    // (a body's `calls` always holds the body itself — its own declaration names it — so a call to itself is read
+    // from the text: the symbol applied to the instance)
+    boolean copyable(Body b) {
+        if (b.text.length() > COPY_CAP || !b.text.startsWith("VS_HIDDEN ") || b.text.contains("setjmp(")) return false;
+        String me = fsym[b.idx - fimports.size()];
+        return !b.text.contains(me + "(I,") && !b.text.contains(me + "(I)");
+    }
+
     String nsOf(Body b) {
         String l = label[b.idx - fimports.size()];
         if (l == null) return "(unnamed)";
@@ -303,6 +347,8 @@ public final class ModC {
                 + "#include \"vsmod.h\"\n#include <math.h>\n#define VS_HIDDEN __attribute__((visibility(\"hidden\")))\n\n"
                 + PRELUDE + resultStructs() + "\n";
         files = 0;
+        bodyOf = new HashMap<>();
+        for (Body b : nbodies) bodyOf.put(b.idx, b);
         StringBuilder main = new StringBuilder(head).append('\n');
         for (Body b : nbodies) main.append("VS_HIDDEN ").append(decl(b.idx)).append(";\n");
         for (int g = 0; g < gsym.length; g++) {
@@ -352,11 +398,44 @@ public final class ModC {
             protos.put(fsym[b.idx - nfi], b.idx);
             for (int f : b.calls) protos.put(fsym[f - nfi], f);
         }
+        // the small-callee copies: level by level from the bodies' callees, so the set is every small function within
+        // COPY_DEPTH calls through small functions — the same set whatever order the bodies come in; emitted by symbol
+        TreeMap<String, Body> copies = new TreeMap<>();
+        if (!giant && COPY_CAP > 0) {
+            TreeSet<Integer> here = new TreeSet<>();
+            for (Body b : sorted) here.add(b.idx);
+            List<Body> level = sorted;
+            for (int d = 1; d <= COPY_DEPTH && !level.isEmpty(); d++) {
+                List<Body> next = new ArrayList<>();
+                for (Body b : level) {
+                    for (int f : b.calls) {
+                        Body cb = bodyOf.get(f);
+                        if (cb == null || here.contains(f) || copies.containsKey(fsym[f - nfi]) || !copyable(cb)) continue;
+                        copies.put(fsym[f - nfi], cb);
+                        next.add(cb);
+                    }
+                }
+                level = next;
+            }
+            for (Body cb : copies.values()) {
+                imps.addAll(cb.imps);
+                consts.addAll(cb.consts);
+                for (int d : cb.datas) datas.add(dsym[d]);
+                for (int f : cb.calls) protos.put(fsym[f - nfi], f);
+            }
+        }
         StringBuilder c = new StringBuilder(head).append('\n');
         for (int i : imps) c.append(importMacro(i));
         for (String k : consts) c.append("extern VS_HIDDEN const uint32_t ").append(k).append(";\n");
         for (String d : datas) c.append("extern VS_HIDDEN const uint8_t ").append(d).append("[];\n");
         for (int f : protos.values()) c.append("VS_HIDDEN ").append(decl(f)).append(";\n");
+        if (!copies.isEmpty()) {
+            c.append(COPY_HEAD);
+            for (String s : copies.keySet()) c.append("#define ").append(s).append(' ').append(s).append("__c\n");
+            for (Body cb : copies.values()) c.append("VS_COPY ").append(decl(cb.idx)).append(";\n");
+            for (Body cb : copies.values()) c.append("VS_COPY ").append(cb.text, "VS_HIDDEN ".length(), cb.text.length());
+            c.append(COPY_TAIL);
+        }
         c.append('\n');
         for (Body b : sorted) c.append(giant ? wrapBig(b.text) : b.text);
         Files.write(file, c.toString().getBytes(StandardCharsets.UTF_8));
