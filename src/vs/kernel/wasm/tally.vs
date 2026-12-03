@@ -1923,9 +1923,9 @@
          1))
 
      ;; ── the flush ──
-     ;; THE RE-QUEUE IS A ROUND'S WORK (2026-12-03): a round that queues an entry again at the epoch now — a TAKEN entry
-     ;; (taken back and dropped again since its stamp: judged by its last zero) or a newer stamp not yet 2 behind (THE GATE)
-     ;; — counts it in ThreadUnsafe_TALLY_REQ as it counts the children it parks, so an advancing flush with no reader
+     ;; THE RE-QUEUE IS A ROUND'S WORK (2026-12-03): a round that queues a TAKEN entry again at the epoch now (taken back
+     ;; and dropped again since its stamp: judged by its last zero; THE GATE's newer-stamp re-queue is not counted — see
+     ;; there) counts it in ThreadUnsafe_TALLY_REQ as it counts the children it parks, so an advancing flush with no reader
      ;; pinned moves the epoch two and runs the round that frees it (the still-zero CAS, the park epoch and the gate decide
      ;; there exactly as for a child). Before, only the children counted: a round whose listed entries were all TAKEN
      ;; re-queued them and tl_flush_run stopped (REQ 0), so a depth-1 toss left every TAKEN zero — and the subtree it holds —
@@ -2101,11 +2101,14 @@
                      ;; not this round's — QUEUED goes back and the block is queued again at the epoch now
                      (wasm/when (wasm/< (wasm/- ms (wasm/atomic-load :i32 ea)) 2)
                        (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
-                         (wasm/if (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
-                                                       (tl_enqueue_u0 x)
-                                                       (tl_enqueue_d x d (tl_dn_pg pg))))
-                           (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))
-                           (tl_req_bump)))   ;; THE RE-QUEUE IS A ROUND'S WORK, as the TAKEN arm above
+                         ;; NOT a round's work (no tl_req_bump): a stamp not yet 2 behind is a later toss's to free, never
+                         ;; this flush's to advance for. MEASURED (land speed gate, toolchain/speed-probe.vs over 54 MB):
+                         ;; bumped here too, e94279628e9308e3 ran 8.57 / 9.46 / 9.80 s against 97d1257895fb7b67's 8.19 /
+                         ;; 8.34 / 8.66 s — a scope-per-iteration loop's tosses ran rounds for entries they could not free
+                         (wasm/when (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+                                                         (tl_enqueue_u0 x)
+                                                         (tl_enqueue_d x d (tl_dn_pg pg))))
+                           (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))))
                        (wasm/br got))
                      ;; THE STILL-ZERO CHECK, one CAS of the count: 0 -> TALLY_CDEAD claims it (a hold racing in is refused)
                      (wasm/when (wasm/= (wasm/atomic-rmw-cas :i32 ca 0 (wasm/global-get TALLY_CDEAD)) 0)
