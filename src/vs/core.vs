@@ -3520,8 +3520,14 @@
 (defn -host-method-call-5 [target method a0 a1 a2 a3 a4] (-host-method-miss method "5"))
 (defn -host-method-call-6 [target method a0 a1 a2 a3 a4 a5] (-host-method-miss method "6"))
 
-(defn -atom? [x] (= 1 (js/kr.runtime_atom_p x)))
-(defn -volatile? [x] (= 1 (js/kr.runtime_volatile_p x)))
+;; THE KERNEL'S 0 / 1 READ BY AN INLINE COMPARE (taxes T5, 2026-12-02). `(= 1 (js/kr.runtime_atom_p x))` was a call into
+;; the generic value equality: the pre-pass spells `=` values-equal in every position (program_runtime.vs sv_eqname), and
+;; a NON-atom — the common operand: every key of a `get` asks both — is a miss, 0 against 1, which eqv_m answers only
+;; after its whole collection ladder (lzfam_p, arr_kind, seqkind, mapp, each twice). `<` in an `if` test stays inline: the
+;; row's INT32 box is unboxed in place and compared, no call and no box. MEASURED before (main 9f7d6d5672, native, perf,
+;; bench/perfc/prof_rows.clj): prog:values-equal under -atom? and -volatile? 12.5 % of map-get-int, 2.5 % of list-walk
+(defn -atom? [x] (if (< 0 (js/kr.runtime_atom_p x)) true false))
+(defn -volatile? [x] (if (< 0 (js/kr.runtime_volatile_p x)) true false))
 (defn -atom-or-volatile? [x] (if (-atom? x) true (-volatile? x)))
 
 (defn -atom-check!
@@ -6387,7 +6393,10 @@
                             (prog-h-lzccs (rt-hof-at it (bit-shift-right q 12) (bit-and q 4095)) tail (- e q) (- n q) cname)
                             (prog-h-lzcc (rt-hof-at it (bit-shift-right q 12) (bit-and q 4095)) tail (- e q) (- n q)))))))))
 ;; a non-lazy seqable read in chunks: a vector or a builder (a list, a map, a set, a string are not)
-(defn prog-h-lzchunked? [c] (let [k (rt-seqkind c)] (if (= k 1) true (if (= k 3) true (if (= k 4) true (= k 5))))))
+;; rt-seqkind answers 0..5 (program_runtime.vs $seqkind: 0 none · 1 vector · 2 list · 3 builder · 4 tuple · 5 line view), so
+;; "1, 3, 4 or 5" is read by inline compares (taxes T5, 2026-12-02; -atom?'s note): a list's `next` asked four `=` here,
+;; every one a miss through the generic equality — MEASURED before, 9.8 % of list-walk
+(defn prog-h-lzchunked? [c] (let [k (rt-seqkind c)] (if (< 2 k) true (if (< k 2) (if (< 0 k) true false) false))))
 ;; a non-lazy source's items (rt-items), or the raise Clojure's `seq` makes for a value that is not seqable —
 ;; catchable, at the read that realizes the seq (before: $pitems' `unreachable`, a trap no `try` could see, so
 ;; `(try (doall (map inc 5)) (catch :default e …))` died). It admits exactly what $pitems reads.
@@ -11316,14 +11325,18 @@
 ;; f old x y, f old x), and the validator's region -- it exists only for an atom that has a validator -- is a second
 ;; closure over the atom and the candidate. An atom with no validator mints ONE closure per attempt, of at most four
 ;; captures, and no vector.
+;; n read by inline compares (taxes T5, 2026-12-02; -atom?'s note): each `(= n k)` that missed ran the generic equality's
+;; ladder — one miss a `(swap! a f x)`, MEASURED before 4.0 % of atom-swap. m is n with every count that is none of 0 1 2
+;; sent to the last arm, as the `=` chain sent it
 (defn prog-h-state-guarded-apply [f old x y n]
-  (if (= n 0)
-    (rt-try1 f old)
-    (if (= n 1)
-      (rt-try2 f old x)
-      (if (= n 2)
-        (rt-try3 f old x y)
-        (rt-try0 (fn [] (prog-h-hof-apply f old x true)))))))
+  (let [m (if (< n 0) 3 n)]
+    (if (< m 1)
+      (rt-try1 f old)
+      (if (< m 2)
+        (rt-try2 f old x)
+        (if (< m 3)
+          (rt-try3 f old x y)
+          (rt-try0 (fn [] (prog-h-hof-apply f old x true))))))))
 (defn prog-h-state-pinned-apply [e a f old x y n]
   (let [r (prog-h-state-guarded-apply f old x y n)
         v (if (rt-thrown? r)
@@ -14314,7 +14327,9 @@
 ;; a vector's transient after its persistent!: the builder marked spent, its element kind -1 (a Java array's kind is
 ;; positive, a live builder's 0). MEASURED before (UP1 finish, the b9 builder): (conj! t 1) and a second (persistent! t)
 ;; after (persistent! t) of a (transient []) answered [1] and [] (c3987, c3989 — Clojure's IllegalAccessError)
-(defn prog-h-tr-spent? [t] (= -1 (rt-arr-kind t)))
+;; the kind read by inline compares (taxes T5, 2026-12-02; -atom?'s note): `(= -1 kind)` of a LIVE builder is a miss,
+;; 0 against -1, through the generic equality on every conj! — MEASURED before, 17.2 % of vec-conj
+(defn prog-h-tr-spent? [t] (let [k (rt-arr-kind t)] (if (< k 0) (if (< -2 k) true false) false)))
 ;; L24: a transient's in-place writes hold what they store by the kernel's store rule — a container its scope's log noted
 ;; is published under that log at its first store (tally.vs tally_store, K6) and the trie's node writes take the rule
 ;; (hamt.vs) — so nothing here holds it (a hold here leaked a transient never handed to persistent!)
@@ -17777,7 +17792,10 @@
 ;; " vs-struct-print"), installed by prog-h-type-shape! where a program can come to hold a block: a program that defines no
 ;; fixed-layout type links none of the registry, the key reader, the printer or the rt-struct-* rows (the pattern of
 ;; " vs-pr-object": MEASURED there, +44 KB on `(println "hi")` when the printers were called directly — gate 10).
-(defn prog-h-struct? [x] (and (= (type-byte x) 26) (not (prog-h-tuple? x))))
+;; the type byte is a raw i32 the frame computes inline; `(= tb 26)` boxed it and the literal and called the generic
+;; equality, a miss for every value that is no struct (taxes T5, 2026-12-02; -atom?'s note) — MEASURED before, 12.5 % of
+;; vec-seq-walk and 6.2 % of list-walk (prog-h-iface-method asks it of every `first`), 6.3 % of map-get-int (line-view?)
+(defn prog-h-struct? [x] (if (< (type-byte x) 26) false (if (< 26 (type-byte x)) false (not (prog-h-tuple? x)))))
 ;; a tuple (c-speed U2.2 TUPc): the port's ONE tuple test (rt-tuple?: tag 26 + CID 0 + the +257 flags byte,
 ;; 0x40 typed / 0x80|n uniform), as prog-h-pred-vec?'s third test reads it
 (defn prog-h-tuple? [x] (rt-tuple? x))
@@ -21847,7 +21865,8 @@
 ;; struct arm, lane M struct-defect 2026-11-16). MEASURED before (valuescript e62199fce): `(get {p :hit} p)` of an
 ;; instance p trapped in -c2-get3, and with it find, update, select-keys, frequencies and a map called as a fn.
 (defn prog-h-ident-key? [k]
-  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (if (prog-h-struct? k) true (< 0 (rt-arr-kind k)))))))
+  ;; the last test in an `if` (taxes T5, 2026-12-02): a `<` in value position is a call by name answering a boxed boolean
+  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (if (prog-h-struct? k) true (if (< 0 (rt-arr-kind k)) true false))))))
 
 ;; ══ UP1 FINISH, unit 8 — SORTED COLLECTIONS WITH A COMPARATOR · subseq / rsubseq ═════════════════════════════════════
 ;; sorted-map-by / sorted-set-by: a sorted root carrying the program's comparator (program-runtime rt-sorted-by: an 'scmp'
