@@ -662,6 +662,16 @@ if [ -n "$srckey" ]; then
 else
   echo "build-and-pack: the tree had changes: no source key, and this pack is not one to pin" >&2
 fi
+# THIS TREE NOW HOLDS THE PACK IT BUILT (out/ and prebuilt/ are the tar's), so it is kept as fetch.sh keeps an unpacked
+# one: out/pin.unpacked names the raw tar's digest, so a pin.h naming another pack has bin/vs fetch it; and the packed
+# programs are seeded into this user's caches, so this machine's next `bin/vs` runs the packed REPL, editor and tools.
+# MEASURED before (John's Mac, 2026-12-02 after 11:12 PM ET, main 58360829bd3 over that machine's own pack of
+# 3743598b3e74c92a): out/vs carried no stamp, so bin/vs never ran fetch.sh and nothing was seeded; the REPL's engine
+# was compiled again (sha256 66fd81e8, the pack's 6c9b1d1a; 60 of its 1,339 C files, 148 s) and the fast start was
+# built again from it in the background.
+raw=$(sed -n 's/^SHA256=//p' "$dest/PIN-$host.txt")
+if [ -n "$raw" ]; then printf '%s\n' "$raw" > "$out/pin.unpacked"; fi
+bash "$tree/toolchain/engine-prebuilt/fetch.sh" "$tree" || echo "build-and-pack: the packed programs were not seeded into this user's caches" >&2
 # the run's scratch (~2 GB on linux-x86_64, MEASURED 2026-12-02: 1.9 GB at ee70017e020's gate) goes with a pack that
 # finished; a run that stopped keeps it, for its logs
 rm -rf "$packc"
