@@ -11459,29 +11459,33 @@
                                     (not (zh-mentions? x "recur")))))
     :else (sc-kids-ok? x 0 a j nb locals ns)))
 (declare sc-rw)
-(defn sc-rw-onto [acc x from a j g n i k locals ns]
+;; cx, the rewrite's context, is one vector [a j g n i k] (a the seq local's name, j its recur slot, g n i the value, count
+;; and index locals, k the list arm's kind local or nil): six values as one argument, so neither member passes the eight
+;; fixed parameters a compiler member may take (vs/scripts/check-member-arity), and no loop counter here is named k
+(defn sc-rw-onto [acc x from cx locals ns]
   (let [c (form-count x)]
-    (loop [k from acc acc] (if (< k c) (recur (+ k 1) (reader-accum-push acc (sc-rw (form-nth x k) a j g n i k locals ns))) acc))))
+    (loop [q from acc acc] (if (< q c) (recur (+ q 1) (reader-accum-push acc (sc-rw (form-nth x q) cx locals ns))) acc))))
 ;; x rewritten (sc-ok? holds of it): (first a) → (nth G I nil) (I only grows from 0, so past the count it is nil, as
 ;; (first nil) — a first outside the test reads past the end), a test of a → (< I N), (next a) in the recur slot → (inc I)
-(defn sc-rw [x a j g n i k locals ns]
-  (cond
-    (reader-symbol? x) x
-    (form-vector? x) (make-vector (sc-rw-onto (reader-accum-new) x 0 a j g n i k locals ns))
-    (not (form-list? x)) x
-    (= (form-count x) 0) x
-    (sc-recur? x) (let [c (form-count x)]
-                    (zh-l (loop [k 1 acc (accumulator-1 (form-nth x 0))]
-                            (if (< k c)
-                              (recur (+ k 1) (reader-accum-push acc (if (= k (+ j 1)) (zh-sp-l2 (zh-sym "inc") i) (sc-rw (form-nth x k) a j g n i k locals ns))))
-                              acc))))
-    (sc-first? x a locals ns) (if (nil? k)
-                                  (zh-sp-l4 (zh-sym "nth") g i nil)
-                                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") i n) (zh-sp-l4 (zh-sp-vsq "rt-seqat") g k i) nil))
-    (sc-test? x a locals ns) (zh-l (sc-rw-onto (accumulator-2 (form-nth x 0) (zh-sp-l3 (zh-sym "<") i n)) x 2 a j g n i k locals ns))
-    (sc-plain-head? x locals ns) (zh-l (sc-rw-onto (accumulator-1 (form-nth x 0)) x 1 a j g n i k locals ns))
-    (zh-capture-head? x ns) x
-    :else (zh-l (sc-rw-onto (reader-accum-new) x 0 a j g n i k locals ns))))
+(defn sc-rw [x cx locals ns]
+  (let [a (nth cx 0) j (nth cx 1) g (nth cx 2) n (nth cx 3) i (nth cx 4) k (nth cx 5)]
+    (cond
+      (reader-symbol? x) x
+      (form-vector? x) (make-vector (sc-rw-onto (reader-accum-new) x 0 cx locals ns))
+      (not (form-list? x)) x
+      (= (form-count x) 0) x
+      (sc-recur? x) (let [c (form-count x)]
+                      (zh-l (loop [q 1 acc (accumulator-1 (form-nth x 0))]
+                              (if (< q c)
+                                (recur (+ q 1) (reader-accum-push acc (if (= q (+ j 1)) (zh-sp-l2 (zh-sym "inc") i) (sc-rw (form-nth x q) cx locals ns))))
+                                acc))))
+      (sc-first? x a locals ns) (if (nil? k)
+                                    (zh-sp-l4 (zh-sym "nth") g i nil)
+                                    (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") i n) (zh-sp-l4 (zh-sp-vsq "rt-seqat") g k i) nil))
+      (sc-test? x a locals ns) (zh-l (sc-rw-onto (accumulator-2 (form-nth x 0) (zh-sp-l3 (zh-sym "<") i n)) x 2 cx locals ns))
+      (sc-plain-head? x locals ns) (zh-l (sc-rw-onto (accumulator-1 (form-nth x 0)) x 1 cx locals ns))
+      (zh-capture-head? x ns) x
+      :else (zh-l (sc-rw-onto (reader-accum-new) x 0 cx locals ns)))))
 ;; the inits before s's (at p): plain symbols bound to a symbol or a scalar, none of them named in X
 (defn sc-pre-ok? [bv p x]
   (loop [q 0]
@@ -11526,8 +11530,8 @@
                       j (zh-half p)
                       lb (zh-sp-u (str a "__scb"))
                       lk (zh-sp-u (str a "__sck"))
-                      fast (zh-l (sc-rw-onto (accumulator-2 (form-nth f 0) (sc-bv bv p i 0)) f 2 a j g n i nil l2 ns))
-                      lfast (zh-l (sc-rw-onto (accumulator-2 (form-nth f 0) (sc-bv bv p i 0)) f 2 a j lb n i lk l2 ns))
+                      fast (zh-l (sc-rw-onto (accumulator-2 (form-nth f 0) (sc-bv bv p i 0)) f 2 [a j g n i nil] l2 ns))
+                      lfast (zh-l (sc-rw-onto (accumulator-2 (form-nth f 0) (sc-bv bv p i 0)) f 2 [a j lb n i lk] l2 ns))
                       slow (zh-l (zh-onto (accumulator-2 (form-nth f 0) (sc-bv bv p b (zh-sp-seq g))) f 2))]
                   ;; a kernel LIST (rt-kroot? and rt-klist?, prog--first's own test): its node values walked ONCE into a
                   ;; builder (rt-lix, the walk $papply's arms take), then read by index (rt-seqat over the builder's
