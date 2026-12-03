@@ -5,4 +5,4 @@ span sha256:9466026cfc48924336c8f20ce3e38239e28a1aace9e8a16c08f1af65232dccf8 54
 module fn fn.wasm sha256:d249573a47917e8b295bca8282355487d0cc763cf7081eb12474d3cd4d83680b 361 kind=1
 leaf fn 0 "vs.core/prog--drop-last--2"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

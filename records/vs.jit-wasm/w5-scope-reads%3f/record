@@ -5,4 +5,4 @@ span sha256:6eb8499e7c0e919b65d4e3bec5135efc998c87af3f271fc9013873bd83322a01 57
 module fn fn.wasm sha256:de78c18e2a88cf9340196baa6f453011b4bb98defb60b1dbaf632f2da02f5758 372 kind=1
 leaf fn 0 "vs.jit-wasm/w5-holds?"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

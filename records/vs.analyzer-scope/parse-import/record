@@ -5,4 +5,4 @@ span sha256:c94bb091c0dbcf054ec0a98c9a7ce142c1730de4f2f0407a00ccbcecda14cdfb 63
 module fn fn.wasm sha256:dede3a6ac5325de3a64a9710d655f4558b30653a44114e14679ca8accec2f984 368 kind=1
 leaf fn 0 "vs.analyzer-scope/import-specs!"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

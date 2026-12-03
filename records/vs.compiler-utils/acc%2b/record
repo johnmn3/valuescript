@@ -5,4 +5,4 @@ span sha256:1ebd039542b733dde78bf446993a21ce85a746e9022822ed8bc742b03a72fb9d 100
 module fn fn.wasm sha256:333b8f1e25886732a6ac2e9c41f9bae5cbb59bea5e35901a5d5bd22e7fdc12bc 372 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_push"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

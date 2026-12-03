@@ -5,4 +5,4 @@ span sha256:28caad9c12053a25bee0b494accc13ee5126410c29c11c69e3012e5f95338d69 54
 module fn fn.wasm sha256:4110fc58d98adfde62de0a03facb0e4f60ae38c3e56bce95e19e2743d9079f1e 353 kind=1
 leaf fn 0 "vs.reader-host/makeMap"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

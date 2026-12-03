@@ -4,4 +4,4 @@ source src/vs/macros.vs
 span sha256:14b1f1b54a3e256333304206c1e7d56c692c2d8e1bcd3afb4e3dbe48f9afacb9 42
 module fn fn.wasm sha256:ad2a659d0f7e7f333272792a94172c0972c37c78ee92839ee033e26fe30457e3 456 kind=1
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

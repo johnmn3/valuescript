@@ -5,4 +5,4 @@ span sha256:359e941fbce7340a3e5905364b00eac3a8dfe901ea8340da613a41421da2fe63 47
 module fn fn.wasm sha256:544fda9154c4614b87d8ef1ca81f0c81e9b9f0a12f87ee09bdf5ced9c58dd363 363 kind=1
 leaf fn 0 "vs.jit-wasm/-u5-symref-name-slab"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

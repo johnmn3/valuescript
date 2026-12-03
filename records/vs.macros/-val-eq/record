@@ -5,4 +5,4 @@ span sha256:c6ae2de73de9ad21e089539d6c1c861a35caaae697cff0ea8ac8c03905cba0fc 79
 module fn fn.wasm sha256:5c588b9bf0cf8cfa343461791371b1595732a0041a3b93901e1e9e152d4880d0 659 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

@@ -5,4 +5,4 @@ span sha256:3c995904f1021d73e8c812b4c375d767bde183933a2401e230253dac3ee20931 247
 module fn fn.wasm sha256:285cc1c62c126e309ca0174ea95f7431bc87423efe17ac2bc4a2a00c4d128ba2 362 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-fn-child"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

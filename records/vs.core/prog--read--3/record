@@ -6,4 +6,4 @@ module fn fn.wasm sha256:f4403dd7d8de1ac2cf71990c40a1ee9ed8970844a7b26ed9ee44850
 leaf fn 0 "vs.core/prog-h-read2"
 leaf fn 1 "vs.core/rt-seqat"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

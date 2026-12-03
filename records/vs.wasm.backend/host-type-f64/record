@@ -4,4 +4,4 @@ source src/vs/wasm/backend.vs
 span sha256:8905aa1879e6ce73eb1c73da83050688442f7a844413ab5110a770e84c497dd8 24
 module value value.wasm sha256:1e0bf2b6ef792a8106ee2c6b6225cf5b09b6e195a739aabbae8ea971699ea94c 316 kind=2
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

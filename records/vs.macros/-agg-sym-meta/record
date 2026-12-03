@@ -5,4 +5,4 @@ span sha256:8c79f3cf49e3edd892a6332896c7ca589d0adb93cafd4db61f00a0e02c7e21fe 57
 module fn fn.wasm sha256:93eb7735c8914863ea5e0d9122cb913d31a8fa0dc82832585cba71e69d5004a5 358 kind=1
 leaf fn 0 "vs.core/rt-reader-meta-form"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

@@ -5,4 +5,4 @@ span sha256:c1af18869c94e0f01ad90c7a2fc671acd9249f417cb4606bd4ed6c827fbec265 62
 module fn fn.wasm sha256:78ad7eb950c364f11063cf39de93e32602c38118e627fb44a3ef83e40f2acdca 361 kind=1
 leaf fn 0 "vs.core/prog-h-agent-restart"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

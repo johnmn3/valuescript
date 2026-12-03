@@ -5,4 +5,4 @@ span sha256:8251ea51d2ec46a4379fae22350d963381a0de5033c16d62185c3f3d8b6c377d 65
 module fn fn.wasm sha256:cb8b2e8ebdc4d19da5a25351467f5708acdfa3457b3cb51fdf99ec41e104bbc8 364 kind=1
 leaf fn 0 "vs.jit-wasm/-body-has-reduce-slab"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

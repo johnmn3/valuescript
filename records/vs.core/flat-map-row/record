@@ -6,4 +6,4 @@ module fn fn.wasm sha256:45b5a38305a6fee2173b6b159e011987e3e029c90fc3a431949f5fb
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/flat-map-row-g"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

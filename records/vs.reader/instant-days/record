@@ -5,4 +5,4 @@ span sha256:994cb30bae40b4b8655fcdc802f3dfa804f8118454ade778a91531e3fe179fe0 498
 module fn fn.wasm sha256:f64cc99dd2b198c6e7d180e23096b1a4dd705a74321b56caac524533edd37e90 1149 kind=1
 leaf fn 0 "vs.reader/instant-divide"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

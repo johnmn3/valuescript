@@ -5,4 +5,4 @@ span sha256:b4ae33434b0fa1ffff768a92d648b48a4bd5e7d79d477560894b44781678bb85 23
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

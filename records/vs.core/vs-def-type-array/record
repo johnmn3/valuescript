@@ -5,4 +5,4 @@ span sha256:78877dd6cb19a669ca492c33f25a805d41d9f01cffa09ad524ac0b100093fede 216
 module fn fn.wasm sha256:b09753a63f0bcfab844f8072a269815a3b6a629dc125d52de48df5fc4d0fb0a8 355 kind=1
 leaf fn 0 "vs.core/def-type-array"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

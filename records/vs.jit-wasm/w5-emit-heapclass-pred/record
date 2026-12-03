@@ -5,4 +5,4 @@ span sha256:3189424f5da332cb63961fd178e930fa88ebdba85567ee9114f8fec0abee114e 90
 module fn fn.wasm sha256:e4d559a2d73135c27f6381aa8aef01cadbb3df7be36a2344a1649f2691e86d0e 389 kind=1
 leaf fn 0 "vs.jit-wasm/w5-emit-heapclass-pred-x"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

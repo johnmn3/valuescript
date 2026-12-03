@@ -5,4 +5,4 @@ span sha256:8dcf25aae86c5f0bd573b3b591d651fdd807556fc34dfd6936cb1fd7d7ea49d4 34
 module fn fn.wasm sha256:b69bbaf0e5d0c8bde959d9b39632705dd09bd4bffca9e6752e635be9c62c7552 370 kind=1
 leaf fn 0 "js-nth"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

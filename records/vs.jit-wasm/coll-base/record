@@ -5,4 +5,4 @@ span sha256:105dcb2707bd1f6689863c3a12d3620cbc3949eed630e8f9ffe00ac1d5ea3b74 62
 module fn fn.wasm sha256:c2c99481823d8cd56f78c0a669e020657177fdb4f4ce07d6fdfa7ad39f6bd43c 434 kind=1
 leaf fn 0 "_collBase"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

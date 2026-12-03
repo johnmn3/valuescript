@@ -5,4 +5,4 @@ span sha256:e3192bea683a68efa4213c4515c581bf1a5f2bb01e5d3c44721f15fe6440cfa6 73
 module fn fn.wasm sha256:368dfd6cfb0fb0dff4ff15b1e606ce0197a99e4d02acfda2ac321149d8c35231 464 kind=1
 leaf fn 0 "vs.macros/builtin-macro-name?"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

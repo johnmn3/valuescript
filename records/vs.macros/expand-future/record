@@ -5,4 +5,4 @@ span sha256:b98ac14491e2f67cccb33e65068d7410580e87fd036bded5aea01941e2f266a8 48
 module fn fn.wasm sha256:72da0d9ec7f7279d092b29f3fe883b59aaf6367a0e7e74654f9c90489cf887dd 352 kind=1
 leaf fn 0 "vs.macros/future-core"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

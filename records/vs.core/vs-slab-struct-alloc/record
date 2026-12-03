@@ -5,4 +5,4 @@ span sha256:c1ee124aa9048b4663628a5843c6d5c9bd3d80c7cae9573a5627295431a3535f 153
 module fn fn.wasm sha256:6e420d311b63416bce9f23cf77951da4d9d65d695912aa9b75d6f3701a6c3c85 358 kind=1
 leaf fn 0 "vs.core/slab-struct-alloc"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

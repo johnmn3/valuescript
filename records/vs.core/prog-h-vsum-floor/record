@@ -4,4 +4,4 @@ source src/vs/core.vs
 span sha256:20b48add92356bf5f571ca4d26955c0b2dc3bb777836ed5fda52879c66cd286d 29
 module value value.wasm sha256:d930513000d4f04538240c67ba9bd222910c736b7c6fd81bc9648e71c2c6269f 317 kind=2
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

@@ -6,4 +6,4 @@ module fn fn.wasm sha256:95f59f8947ad6c36b4baede2009b10f98f379347758974f433a78ef
 leaf fn 0 "conj"
 leaf fn 1 "vs.core/rt-supersede"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

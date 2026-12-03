@@ -5,4 +5,4 @@ span sha256:77df56f4d6067ff09465b693da8894b3d56ba36b798ccdb457a93de1bf37af26 44
 module fn fn.wasm sha256:823e3a1d1da68d5e9e82c823e93db6d11f226db3fc7d271579bf0feb7996e3c1 355 kind=1
 leaf fn 0 "vs.ir/__vs-irTypesRegistry"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

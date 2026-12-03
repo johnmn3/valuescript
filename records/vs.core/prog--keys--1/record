@@ -5,4 +5,4 @@ span sha256:ee214b911380cd0436cc60ef844ac962b04b0618371bfc41a24f91450f626121 40
 module fn fn.wasm sha256:144f3d1cd7b7f3fb7aa676ab4c11f82bc24fc5d79937f6ca2cb105610e00c4a2 352 kind=1
 leaf fn 0 "vs.core/prog-h-kv"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

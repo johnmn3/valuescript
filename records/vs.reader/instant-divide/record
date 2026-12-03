@@ -5,4 +5,4 @@ span sha256:c2876cc7770bbe54f04823df5bbc4aeaff85178f0deb97ab6ac9b1b30a4f2066 211
 module fn fn.wasm sha256:5ca46e66b774927108965381278a11e8e80f20b82a45939b25afd28d8666edde 910 kind=1
 inline vs.reader/instant-unsigned-divide
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

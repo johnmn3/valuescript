@@ -5,4 +5,4 @@ span sha256:4c554f6ea7c93d9bc942036e459dac35d1bb8cbc47901f77b35b4cb0ce669782 82
 module fn fn.wasm sha256:a444e21541af25b0f03b3fd2358641692fc93a50c709e6788dfe60676fc0cc86 363 kind=1
 leaf fn 0 "vs.macros/when-var-exists-core"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

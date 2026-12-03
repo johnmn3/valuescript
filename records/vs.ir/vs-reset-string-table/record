@@ -5,4 +5,4 @@ span sha256:5806b670231f9f5c727152877b9b85d3fa88425ac176ee85e1ba4b1346551530 55
 module fn fn.wasm sha256:b97fc8f86c11e624ed6da0f049e676bb8302b8a7b3c3c3b3b5f6111ef5f8a4c2 356 kind=1
 leaf fn 0 "vs.ir/__vs-stringTableReset"
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

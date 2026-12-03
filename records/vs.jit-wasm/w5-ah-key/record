@@ -4,4 +4,4 @@ source src/vs/jit_wasm.vs
 span sha256:376ea35bbafbc475c85e899ff44f08bce5d587d5cf0cfdb24dca63246ed76593 25
 module fn fn.wasm sha256:792ee8bc3d7608a56967fc2ee4ffb9c0664e42dfb1d6cc548baf0e8f9bc03e65 316 kind=1
 layout none
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
