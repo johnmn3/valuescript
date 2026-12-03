@@ -11274,7 +11274,17 @@
 ;; values-equal's call. Before, every such test called values-equal, whose collection ladder ran before any scalar test
 ;; (§4.1 T5: 13–35 % of six rows). MEASURED (2026-12-03, sixteen (= x j) tests of x = (nth v i) an iteration, native):
 ;; the raw-word arm alone missed every box — 3,110 ns an iteration on main, 3,350 on pair 108b46f9caca0f1a; the INT32
-;; arm is what reaches a value read from a collection. vs.wasm.backend's d-eqk-box-test is the DSL twin
+;; arm is what reaches a value read from a collection. vs.wasm.backend's d-eqk-box-test is the DSL twin.
+;; THE ROUTED NAME (2026-12-03): a user namespace's `=` / `not=` reaches the emitter as vs.core/num-equals /
+;; vs.core/num-not-equals (analyzer.vs num-cmpbit-name: Clojure's strict equality), so a gate on the core names "=" /
+;; "not=" alone missed every program test — MEASURED (pair 08eb915035051988, the lever rows): t5-eq16's sixteen compares
+;; emitted byte-equal to main's, each `call num-equals/2` over a box-i32 of K, 207 ns a compare against main's 195.
+;; w5-eqk-neg reads both spellings; num-equals is strict, and the two arms agree with it (an INT32 box is a long; any
+;; other box takes the call)
+(defn w5-eqk-neg [test]   ;; 0 for = (the core var or the routed num-equals), 1 for not=, -1 for any other callee
+  (let [cn (call-core-name test) fnm (uni-callee-name test)]
+    (if (or (= cn "=") (= fnm "vs.core/num-equals")) 0
+      (if (or (= cn "not=") (= fnm "vs.core/num-not-equals")) 1 -1))))
 (defn w5-eqk-k [test]   ;; the literal operand's index (0 / 1), or -1
   (let [a0 (call-arg test 0) a1 (call-arg test 1)
         k? (fn [a] (if (w5-lit-i32? a) (let [v (ir-lit-int a)] (and (>= v 1) (<= v 65535))) false))]
@@ -11282,7 +11292,7 @@
 (defn w5-eqk-box-test? [mb test env]
   (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 2)
        (w5-uni-env? env) (>= (numbox-scratch mb) 0)
-       (let [nm (call-core-name test)] (or (= nm "=") (= nm "not=")))
+       (>= (w5-eqk-neg test) 0)
        (let [ki (w5-eqk-k test)]
          (and (>= ki 0)
               (let [x (call-arg test (- 1 ki))]
@@ -11297,7 +11307,7 @@
     (vs.jit.wasm-builder/local-tee mb ts) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
     (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-const-int mb k)
-    (if (= (call-core-name test) "not=") (vs.jit.wasm-builder/i32-ne mb) (vs.jit.wasm-builder/i32-eq mb))
+    (if (= (w5-eqk-neg test) 1) (vs.jit.wasm-builder/i32-ne mb) (vs.jit.wasm-builder/i32-eq mb))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     ;; past the slab: the test as written; an INT32 box (w5-emit-int-edge-test's typekey) — the value of every integer
     ;; in i32 range (mk_lng's cbox_i32) — its @+16 payload compared with K; any other block the test as written
@@ -11311,7 +11321,7 @@
     (vs.jit.wasm-builder/i32-const mb -791621423) (vs.jit.wasm-builder/i32-eq mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
     (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-const-int mb k)
-    (if (= (call-core-name test) "not=") (vs.jit.wasm-builder/i32-ne mb) (vs.jit.wasm-builder/i32-eq mb))
+    (if (= (w5-eqk-neg test) 1) (vs.jit.wasm-builder/i32-ne mb) (vs.jit.wasm-builder/i32-eq mb))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)

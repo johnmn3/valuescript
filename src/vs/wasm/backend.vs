@@ -4441,13 +4441,13 @@
         k (jw/ir-lit-int (jw/call-arg test ki))
         a (cu/pair-form (d-emit-typed cx (jw/call-arg test (- 1 ki)) env))]
     (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a) (int-form 65536))
-                  (cu/dsl-list3 (if (= (jw/call-core-name test) "not=") 'wasm/not= 'wasm/=) ts (int-form k))
+                  (cu/dsl-list3 (if (= (jw/w5-eqk-neg test) 1) 'wasm/not= 'wasm/=) ts (int-form k))
                   ;; past the slab the test as written; an INT32 box its @+16 payload compared with K; else as written
                   (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u ts (slab-end))
                                 (d-emit-test-generic cx test env)
                                 (cu/dsl-list6 'wasm/if :- :i32
                                               (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load ts) -791621423)
-                                              (cu/dsl-list3 (if (= (jw/call-core-name test) "not=") 'wasm/not= 'wasm/=)
+                                              (cu/dsl-list3 (if (= (jw/w5-eqk-neg test) 1) 'wasm/not= 'wasm/=)
                                                             (cu/dsl-list4 'wasm/i32-load ts :offset 16) (int-form k))
                                               (d-emit-test-generic cx test env))))))
 
