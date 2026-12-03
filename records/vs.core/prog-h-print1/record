@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-print1
 source src/vs/core.vs
 span sha256:f75f68fe576d36efa11a8e7eaf7830220d81becc6611ccdc9bd918814960e591 467
-module fn fn.wasm sha256:74080b4bb89887d98733484b1b306d7e64217345b644b4d41cf6244f7e08b784 2154 kind=1
+module fn fn.wasm sha256:241be2bf6c5282f970f817871796a6dd5c193927ccbd68e0289c5e7207775da4 2480 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "nil"
 leaf fn 2 "vs.core/rt-str?"
@@ -14,20 +14,22 @@ leaf fn 7 "vs.core/prog-h-cpr-coll?"
 leaf fn 8 "vs.core/prog-h-print-text?"
 leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/prog-h-cpr"
-leaf fn 11 "vs.core/num-long"
-leaf fn 12 "#object[clojure.lang.Reduced 0x"
-leaf fn 13 "vs.core/rt-addr"
-leaf fn 14 "vs.core/prog-h-fmt-hex32"
-leaf fn 15 "vs.core/rt-scat"
-leaf fn 16 " {:status :ready, :val "
-leaf fn 17 "vs.core/prog-h-print1"
-leaf fn 18 "}]"
-leaf fn 19 "vs.core/rt-regex?"
-leaf fn 20 "#\""
-leaf fn 21 "\""
-leaf fn 22 "vs.core/vs-pr-str"
+leaf fn 11 "vs.core/rt-num?"
+leaf fn 12 "vs.core/rt-kroot?"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "#object[clojure.lang.Reduced 0x"
+leaf fn 15 "vs.core/rt-addr"
+leaf fn 16 "vs.core/prog-h-fmt-hex32"
+leaf fn 17 "vs.core/rt-scat"
+leaf fn 18 " {:status :ready, :val "
+leaf fn 19 "vs.core/prog-h-print1"
+leaf fn 20 "}]"
+leaf fn 21 "vs.core/rt-regex?"
+leaf fn 22 "#\""
+leaf fn 23 "\""
+leaf fn 24 "vs.core/vs-pr-str"
 inline vs.core/prog-h-pr1
 inline vs.core/prog-h-print-reduced
 inline vs.core/prog-h-reduced?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

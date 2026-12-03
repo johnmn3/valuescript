@@ -2,8 +2,11 @@ vs-record 1
 name vs.core/prog--reduced?--1
 source src/vs/core.vs
 span sha256:f45e414fb9371fff1c9862f1c43e077ed18ee1ce205ac745d0f013ea4b2a1aee 48
-module fn fn.wasm sha256:15e4cb7bb56ce98cd584a983a42c13f9e862b1a1e9c8cd5e082b383c151b8123 762 kind=1
-leaf fn 0 "vs.core/num-long"
+module fn fn.wasm sha256:317ee3614a6d283f824354268fca9597938059e9260021bb36e4eb9773f1d0ba 1109 kind=1
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-kroot?"
+leaf fn 3 "vs.core/num-long"
 inline vs.core/prog-h-reduced?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

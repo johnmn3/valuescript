@@ -2,15 +2,18 @@ vs-record 1
 name vs.core/prog-h-reductions
 source src/vs/core.vs
 span sha256:3c54aedc8d02a33bf5d4cb9a43c83ea7ee02bddf80dde325e0e81edd2cdb78f7 410
-module fn fn.wasm sha256:e084ab451ba83eff1584d4efb6f2f7d43b218d7dd6b8f907463d6aab2ea755ac 1846 kind=1
+module fn fn.wasm sha256:08912d46f2e51b51a0cba8b904582d66bc6d186a935e49b071150d7c62afb88d 2475 kind=1
 module clo-a63a4a09838df63e clo-a63a4a09838df63e.wasm sha256:677266609c8328926990b623e6266ec3f06ef3eb39adfb2e9476d0d93d7b9d9c 617 kind=1 cid=clo-a63a4a09838df63e capc=3 argc=0
-leaf fn 0 "vs.core/num-long"
-leaf fn 1 "vs.core/rt-accnew"
-leaf fn 2 "vs.core/rt-accpush"
-leaf fn 3 "vs.core/rt-acclist"
-leaf fn 4 "clo-a63a4a09838df63e"
-leaf fn 5 "vs.core/lazy-seq*"
-leaf fn 6 "vs.core/frame-create"
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-kroot?"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-accpush"
+leaf fn 6 "vs.core/rt-acclist"
+leaf fn 7 "clo-a63a4a09838df63e"
+leaf fn 8 "vs.core/lazy-seq*"
+leaf fn 9 "vs.core/frame-create"
 leaf clo-a63a4a09838df63e 0 "vs.core/prog--seq"
 leaf clo-a63a4a09838df63e 1 "vs.core/rt-nil?"
 leaf clo-a63a4a09838df63e 2 "vs.core/rt-nil"
@@ -23,4 +26,4 @@ inline vs.core/prog--list--1
 inline vs.core/prog--unreduced--1
 inline vs.core/prog-h-reduced?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

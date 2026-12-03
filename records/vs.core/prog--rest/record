@@ -1,31 +1,34 @@
 vs-record 1
 name vs.core/prog--rest
 source src/vs/core.vs
-span sha256:0f93c754985701ed0094396cd450c50abdfbc3d9dbc4b99b26437151014c4af4 559
-module fn fn.wasm sha256:e8f72886831466f7ff42ea2c8b9dac77d556246ef4f93c9a6aa1049f04074b1d 2349 kind=1
-leaf fn 0 "clojure.lang.Seqable"
-leaf fn 1 "seq"
-leaf fn 2 "vs.core/prog-h-iface-method"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/-c2-get3"
-leaf fn 8 " vs-jview"
-leaf fn 9 "vs.core/rt-var-find"
-leaf fn 10 "vs.core/rt-call1"
-leaf fn 11 "vs.core/rt-list0"
-leaf fn 12 "vs.core/rt-lazy?"
-leaf fn 13 "vs.core/rt-lzv"
-leaf fn 14 "vs.core/rt-cell?"
-leaf fn 15 "vs.core/rt-cell-rest"
-leaf fn 16 "vs.core/prog-h-lzchunked?"
-leaf fn 17 "vs.core/prog--seq"
-leaf fn 18 "vs.core/prog--rest"
-leaf fn 19 "vs.core/rt-seqkind"
-leaf fn 20 "values-equal"
-leaf fn 21 "vs.core/prog-h-lzitems"
-leaf fn 22 "vs.core/rt-seq-from"
+span sha256:8f14b8602d6b97a77cf42a666bda0e819c3e7fd003bab25536b3b049de350db8 898
+module fn fn.wasm sha256:2b1f49dc04f98a3671393a983fbe53857b4c1eb34d86b2288dfe290da0190984 2799 kind=1
+leaf fn 0 "vs.core/rt-kroot?"
+leaf fn 1 "vs.core/rt-klist?"
+leaf fn 2 "vs.core/rt-seq-from"
+leaf fn 3 "vs.core/rt-lazy?"
+leaf fn 4 "vs.core/rt-kvec?"
+leaf fn 5 "clojure.lang.Seqable"
+leaf fn 6 "seq"
+leaf fn 7 "vs.core/prog-h-iface-method"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-map?"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 " vs-jview"
+leaf fn 14 "vs.core/rt-var-find"
+leaf fn 15 "vs.core/rt-call1"
+leaf fn 16 "vs.core/rt-list0"
+leaf fn 17 "vs.core/rt-lzv"
+leaf fn 18 "vs.core/rt-cell?"
+leaf fn 19 "vs.core/rt-cell-rest"
+leaf fn 20 "vs.core/prog-h-lzchunked?"
+leaf fn 21 "vs.core/prog--seq"
+leaf fn 22 "vs.core/prog--rest"
+leaf fn 23 "vs.core/rt-seqkind"
+leaf fn 24 "values-equal"
+leaf fn 25 "vs.core/prog-h-lzitems"
 inline vs.core/prog-h-jview
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

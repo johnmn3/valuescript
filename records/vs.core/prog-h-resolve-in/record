@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-resolve-in
 source src/vs/core.vs
 span sha256:6e3893d2ae88b842cf4efc87e9c3f1ad6436ef15facf908cf57f71f65968a1b2 1121
-module fn fn.wasm sha256:c2541effd2865c31282fa0467d3e0b46ca69bc44fff5fafc21d43b66509275c1 3016 kind=1
+module fn fn.wasm sha256:13a87d5637c81b3b2547a7e097a5df9f88f0baad6620e29f39faa66a1a5871b7 3008 kind=1
 leaf fn 0 "vs.core/prog--namespace--1"
 leaf fn 1 "vs.core/prog--name--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -28,10 +28,10 @@ leaf fn 21 "vs.core/rt-var-named"
 leaf fn 22 "aliases"
 leaf fn 23 "vs.core/rt-mksym2"
 leaf fn 24 "vs.core/rt-ns-name"
-leaf fn 25 "vs.core/prog-h-ns-gone"
+leaf fn 25 "gone"
 leaf fn 26 "user"
 leaf fn 27 "vs.core/rt-ns-find"
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-ns-known?
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691

@@ -24,6 +24,10 @@ vs.core/list-count
 vs.core/list-peek-arm
 vs.core/prog-h-struct-call
 vs.core/prog-h-tuple?
+vs.core/rt-klist?
+vs.core/rt-kroot?
+vs.core/rt-kvec?
+vs.core/rt-nil
 vs.core/rt-seqat
 vs.core/rt-seqn
 vs.core/vector-count

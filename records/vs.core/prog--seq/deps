@@ -11,6 +11,9 @@ vs.core/prog-h-struct?
 vs.core/prog-h-throwable
 vs.core/prog-h-typed-cname
 vs.core/rt-cell?
+vs.core/rt-klist?
+vs.core/rt-kroot?
+vs.core/rt-kvec?
 vs.core/rt-lazy?
 vs.core/rt-lzv
 vs.core/rt-map?
