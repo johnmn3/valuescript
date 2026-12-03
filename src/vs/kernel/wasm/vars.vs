@@ -304,6 +304,24 @@
                 ;; one value lands and both answer it (L05 C13 / C16: a place made once, an atom, is never made twice)
                 (wasm/defn vr-put-absent [name val]
                   (vr_store name val 0))
+;; THE REPLACED ROOT IS PERMANENT (T8, GEOMEAN-LEVERS §4.1 T8's variant; John's ruling of 2026-12-02, OPTIMIZATION-
+                ;; IMPL-PLAN §1: "a def's value read without a hold (a redefined def's old value is permanent) — APPROVED: build
+                ;; it"). One commit of a Var's ROOT: the replaced value prev is held BEFORE the atom's commit (program/kcas: hold
+                ;; new, drop old) and, when the commit wins, made permanent (tally_permanent: its count all ones, never freed) —
+                ;; so no root a Var ever held reaches a zero count: held by the slot while it is the root, permanent once it is
+                ;; not. The hold comes first so the commit's drop never parks prev at zero (no window where a flush may claim
+                ;; it); a lost commit gives the hold back (a lost CAS frees what it took). The caller pins (prev's blocks). This
+                ;; is what lets vr-cached hand a root out with no pin and no keep. -> 1 won, 0 lost (kcas's INT32 box payload)
+                (wasm/defn- vr_commit_root [a prev val]
+                  (wasm/let [h 0
+                             r 0]
+                    (wasm/when prev (wasm/set! h (kernel/tally_hold prev)))
+                    (wasm/set! r (wasm/i32-load (program/kcas a prev val) :offset 16))
+                    (wasm/when h
+                      (wasm/if r
+                        (wasm/drop (kernel/tally_permanent prev))
+                        (wasm/drop (kernel/tally_drop prev))))
+                    r))
                 (wasm/defn- vr_store [name val overwrite]
                   (wasm/let [e 0
                              x 0
@@ -344,7 +362,7 @@
                                 (wasm/loop again
                                   (wasm/set! prev (vr_aval a))
                                   ;; kcas answers its cached INT32 0 / 1 box (payload @+16)
-                                  (wasm/br-if done (wasm/i32-load (program/kcas a prev val) :offset 16))
+                                  (wasm/br-if done (vr_commit_root a prev val))
                                   (wasm/br again)))
                     (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
                     val))
@@ -386,7 +404,7 @@
                                   (wasm/br out))
                                 (wasm/set! a (kernel/ks_atomic_load32 (wasm/+ x 16)))
                                 (wasm/when (wasm/not= (vr_aval a) exp) (wasm/br out))
-                                (wasm/set! r (wasm/i32-load (program/kcas a exp new) :offset 16)))
+                                (wasm/set! r (vr_commit_root a exp new)))
                     (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
                     r))
                 ;; THE READ (G1 Y7; D1-2: "Reads deref the atom"). A value read from a var and kept is the reader's own data
@@ -508,18 +526,21 @@
                     (kernel/ks_atomic_store64 e (wasm/i64-extend-i32-u s))))
                 ;; vr-cached (name) -> the root value the cache answers for this name leaf, 0 on a miss or when this thread has a
                 ;; binding in force (its reads take vr-find-str's binding pass): the read program_runtime's lookup-value tries
-                ;; first. The hit names the Var; its atom's value is read and kept under a pin (THE READ)
+                ;; first. The hit names the Var; its atom's value is read as ONE WORD with NO pin and NO keep (T8's read without a
+                ;; hold, 2026-12-03). THE PROOF: the Var and its atom are permanent (vr_intern), the cache block is permanent
+                ;; (vr_cache_blk), and the value word is a root the Var holds — the slot's hold while it is the root, and once a
+                ;; commit replaces it, permanent (vr_commit_root, the only root commit: vr_store and vr-cas, a kcas whose exp is
+                ;; the value the slot held). So the value read can reach no zero count, and no flush can free it under the reader
+                ;; or after; nothing is kept, so nothing is given back. MEASURED before (GEOMEAN-LEVERS §4.1 T8,
+                ;; prog:lookup-value): 14 % of protocol-mono, 13 % of protocol-bi (the protocol table's var, before P2's call-site
+                ;; cache), 9 % of atom-swap — each read a pin (retire_begin_read / retire_end_read: two atomic RMWs on the
+                ;; thread's epoch word) and a scope keep (a counted hold, and its release at the scope's close)
                 (wasm/defn vr-cached [s]
-                  (wasm/let [x 0
-                             e 0
-                             v 0]
+                  (wasm/let [x 0]
                     (wasm/when (kernel/bnd_n) (wasm/return 0))
                     (wasm/set! x (vr_cached s))
                     (wasm/when (wasm/zero? x) (wasm/return 0))
-                    (wasm/set! e (kernel/retire_begin_read))
-                    (wasm/set! v (vr_var_val x))
-                    (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
-                    v))
+                    (vr_root x)))
                 ;; vr-gen -> the registry's current VALUE (its map's 2-vector, the atom at cell 264's slot; 0 or 1 before it
                 ;; exists), read as ONE WORD with no pin: it is compared, never dereferenced. Every intern swaps the registry
                 ;; atom to a new value, so an unchanged word says no name was registered since it was read — program_runtime's
