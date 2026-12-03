@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-eqk-neg
+source src/vs/jit_wasm.vs
+span sha256:e885923fc3c0b3046361987eebd732ba839a79b1e026f57d07f96406fab67d5f 300
+module fn fn.wasm sha256:9727e8c29622732f2731eb38c04ea45c5041ff6579f50709a5f2c38f7cfbfd99 878 kind=1
+leaf fn 0 "vs.jit-wasm/-u5-core-name"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "="
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "not="
+leaf fn 6 "vs.core/num-not-equals"
+inline vs.jit-wasm/call-core-name
+layout value
+minter 08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660

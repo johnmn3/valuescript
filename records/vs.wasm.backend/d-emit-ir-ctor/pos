@@ -148,8 +148,7 @@ b0+33 0 0 0 0 0
 vs-pos 1 relative
 b0+11 2 7 49 7 56
 b0+17 2 7 35 7 66 vs.wasm.backend/d-emit-as
-b0+151 2 7 21 7 67
-b0+155 0 0 0 0 0
+b0+151 0 0 0 0 0
 == clo-a99100eb6f1dd3a5
 vs-pos 1 relative
 b0+11 2 8 41 8 48

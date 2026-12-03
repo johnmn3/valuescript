@@ -2,12 +2,12 @@
 -
 =
 vs.jit-wasm/call-arg
-vs.jit-wasm/call-core-name
 vs.jit-wasm/ir-lit-int
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-emit-test-generic
 vs.jit-wasm/w5-emit-typed
 vs.jit-wasm/w5-eqk-k
+vs.jit-wasm/w5-eqk-neg
 vs.jit.wasm-builder/i32-const
 vs.jit.wasm-builder/i32-const-int
 vs.jit.wasm-builder/i32-eq
