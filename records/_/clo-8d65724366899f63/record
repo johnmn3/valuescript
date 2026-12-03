@@ -1,0 +1,10 @@
+vs-record 1
+name clo-8d65724366899f63
+source src/java/util/zip/CRC32.vs
+span sha256:a1f0a2a2a6f6e3d6e15c3548c354e92c5b2b87686204bb0bc42727dcdd4f264c 484
+module clo-8d65724366899f63 clo-8d65724366899f63.wasm sha256:73d0e5a7f9d0d80157e87425b76784ea4e75e0794104ea59e671f7b09b407f12 462 kind=1 cid=clo-8d65724366899f63 capc=0 argc=1 arity=65
+leaf clo-8d65724366899f63 0 "\x02:state"
+leaf clo-8d65724366899f63 1 "get"
+leaf clo-8d65724366899f63 2 "deref"
+layout value
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

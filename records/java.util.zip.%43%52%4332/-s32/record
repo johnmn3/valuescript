@@ -1,0 +1,10 @@
+vs-record 1
+name java.util.zip.CRC32/-s32
+source src/java/util/zip/CRC32.vs
+span sha256:0d5f6f75f2c310509358a80334db9f7ad67c9423363999ad8b1debee8dcb4d3c 94
+order 1000000
+module fn fn.wasm sha256:04f7691aaeea6bdc3875cd189a6cb936085a524f1a6b55b9a1fa80fae3df0843 641 kind=1 arity=65
+leaf fn 0 "java.util.zip.CRC32/-p32"
+leaf fn 1 "lookup-value"
+layout value
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

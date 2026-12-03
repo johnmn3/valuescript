@@ -3,7 +3,7 @@ name eve.thread.pool/pmap-calls
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:b4e88ffe5234c5fb1dc2311231c653befaa028c17e247ffc0d360a4455afc312 861
 module meta meta.wasm sha256:30b0eb0705b2ade384fd03ffcb0d64e19fe33a0eceb868cc6e27d31afe9fe698 1348 kind=0
-module fn fn.wasm sha256:5c1d623961283068970c8114c2492f14274d92b91807d8a4c3696da39144f581 1228 kind=1 arity=66
+module fn fn.wasm sha256:84ed33e609b09c7e3e1942004d6f8e160bc2597ab4b22a1a91ee75568775ac37 1228 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/pmap-calls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,7 +37,7 @@ leaf fn 12 "\x02:futs"
 leaf fn 13 "\x02:more"
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "atom"
-leaf fn 16 "clo-79d210eb989f653d"
+leaf fn 16 "clo-42c97eb3e500e6c3"
 inline eve.thread.pool/lookahead
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

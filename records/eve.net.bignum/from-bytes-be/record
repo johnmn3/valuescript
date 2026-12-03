@@ -3,7 +3,7 @@ name eve.net.bignum/from-bytes-be
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:034066d41cd87618212e92ab8b3272e56e0ce9c7fd98a680e4bae79544e2fd4b 267
 module meta meta.wasm sha256:76b175775a7cadede646bfbe27ac97beb89ff7e62b017387d45b0adbe045be79 815 kind=0
-module fn fn.wasm sha256:0f4a14e2ab247b47f6ccc5aca1b6920c2aeca738e61b29ba1aa2470e4f494a9e 1114 kind=1 arity=65
+module fn fn.wasm sha256:b6bba0552590a58bb6050cb01cee3fab75b574c199c0fb793e1ed2e4f65ac9c9 1114 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/from-bytes-be"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/char-count"
-leaf fn 3 "clo-6c18477ad009a08d"
+leaf fn 3 "clo-13652c0fc40f4f34"
 leaf fn 4 "range"
 leaf fn 5 "vector?"
 leaf fn 6 "into"
@@ -33,4 +33,4 @@ leaf fn 9 "vs.core/num-zero?"
 leaf fn 10 "pop"
 inline eve.net.bignum/norm
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

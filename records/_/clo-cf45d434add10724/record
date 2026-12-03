@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cf45d434add10724
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
+module clo-cf45d434add10724 clo-cf45d434add10724.wasm sha256:856e2b6711c2f2b3b9303e6ddd313d7910203f86a1c77b08461bbd0d2f9860da 635 kind=1 cid=clo-cf45d434add10724 capc=2 argc=1 arity=67
+leaf clo-cf45d434add10724 0 "clo-e7e5214d7b26bc31"
+leaf clo-cf45d434add10724 1 "lazy-seq*"
+layout value collection
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

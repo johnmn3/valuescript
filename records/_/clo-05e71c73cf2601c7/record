@@ -1,0 +1,39 @@
+vs-record 1
+name clo-05e71c73cf2601c7
+source vendor/eve/src/eve/map.cljc
+span sha256:f1d196470416543425bae40fe4223b0fa6e2cf5a1ae631eedf631efca016bdb2 897
+module clo-05e71c73cf2601c7 clo-05e71c73cf2601c7.wasm sha256:acb5584d6f7731eac9048f3a343f0850c718e8440c5e36cf20d3c773c2902f39 13057 kind=1 cid=clo-05e71c73cf2601c7 capc=2 argc=1 arity=67
+leaf clo-05e71c73cf2601c7 0 "eve.map/NIL_OFFSET"
+leaf clo-05e71c73cf2601c7 1 "lookup-value"
+leaf clo-05e71c73cf2601c7 2 "vs.core/num-not-equals"
+leaf clo-05e71c73cf2601c7 3 "number?"
+leaf clo-05e71c73cf2601c7 4 "vs.core/rt-lng-bits"
+leaf clo-05e71c73cf2601c7 5 "vs.core/num-mul"
+leaf clo-05e71c73cf2601c7 6 "vs.core/num-add"
+leaf clo-05e71c73cf2601c7 7 "mmap/u8"
+leaf clo-05e71c73cf2601c7 8 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-05e71c73cf2601c7 9 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-05e71c73cf2601c7 10 "=="
+leaf clo-05e71c73cf2601c7 11 "eve.map/scan-node-value-sab-ptrs"
+leaf clo-05e71c73cf2601c7 12 "vs.core/rt-kvec?"
+leaf clo-05e71c73cf2601c7 13 "vs.core/char-count"
+leaf clo-05e71c73cf2601c7 14 "seq"
+leaf clo-05e71c73cf2601c7 15 "first"
+leaf clo-05e71c73cf2601c7 16 "nth"
+leaf clo-05e71c73cf2601c7 17 "deref"
+leaf clo-05e71c73cf2601c7 18 "conj!"
+leaf clo-05e71c73cf2601c7 19 "vreset!"
+leaf clo-05e71c73cf2601c7 20 "next"
+leaf clo-05e71c73cf2601c7 21 "mmap/load-i32"
+leaf clo-05e71c73cf2601c7 22 "mmap/i32"
+leaf clo-05e71c73cf2601c7 23 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-05e71c73cf2601c7 24 "vs.core/num-long"
+leaf clo-05e71c73cf2601c7 25 "vs.core/num-sub"
+leaf clo-05e71c73cf2601c7 26 "vs.core/num-ulong"
+leaf clo-05e71c73cf2601c7 27 "vs.core/num-lt"
+leaf clo-05e71c73cf2601c7 28 "eve.map/NODE_HEADER_SIZE"
+leaf clo-05e71c73cf2601c7 29 "vs.core/num-bnot"
+leaf clo-05e71c73cf2601c7 30 "clo-05e71c73cf2601c7"
+leaf clo-05e71c73cf2601c7 31 "vs.core/num-inc"
+layout value collection
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

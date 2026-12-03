@@ -46,4 +46,4 @@ leaf clo-a5e701b93e20df5a 39 "\x02:member"
 leaf clo-a5e701b93e20df5a 40 "assoc"
 leaf clo-a5e701b93e20df5a 41 "\x02:stop"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

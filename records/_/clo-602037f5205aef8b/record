@@ -1,0 +1,43 @@
+vs-record 1
+name clo-602037f5205aef8b
+source vendor/eve/src/eve/map.cljc
+span sha256:e392a4396295f13a9f91fb80cbe027640e46c1f6bbcda6605499db5ac55d2cec 2271
+module clo-602037f5205aef8b clo-602037f5205aef8b.wasm sha256:b3aa33b29f76057ad6c5efcd7e68109105417c43c6c8e0ce930cbbc435ae76a8 26174 kind=1 cid=clo-602037f5205aef8b capc=1 argc=2 arity=67
+leaf clo-602037f5205aef8b 0 "eve.map/NIL_OFFSET"
+leaf clo-602037f5205aef8b 1 "lookup-value"
+leaf clo-602037f5205aef8b 2 "vs.core/num-not-equals"
+leaf clo-602037f5205aef8b 3 "number?"
+leaf clo-602037f5205aef8b 4 "vs.core/rt-lng-bits"
+leaf clo-602037f5205aef8b 5 "vs.core/num-mul"
+leaf clo-602037f5205aef8b 6 "vs.core/num-add"
+leaf clo-602037f5205aef8b 7 "mmap/u8"
+leaf clo-602037f5205aef8b 8 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-602037f5205aef8b 9 "eve.map/NODE_TYPE_BITMAP"
+leaf clo-602037f5205aef8b 10 "=="
+leaf clo-602037f5205aef8b 11 "mmap/load-i32"
+leaf clo-602037f5205aef8b 12 "mmap/i32"
+leaf clo-602037f5205aef8b 13 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-602037f5205aef8b 14 "vs.core/num-bnot"
+leaf clo-602037f5205aef8b 15 "transient"
+leaf clo-602037f5205aef8b 16 "persistent!"
+leaf clo-602037f5205aef8b 17 "vs.core/num-sub"
+leaf clo-602037f5205aef8b 18 "eve.map/NODE_HEADER_SIZE"
+leaf clo-602037f5205aef8b 19 "vs.core/num-long"
+leaf clo-602037f5205aef8b 20 "vs.core/num-dec"
+leaf clo-602037f5205aef8b 21 "vs.core/num-ulong"
+leaf clo-602037f5205aef8b 22 "vs.core/num-inc"
+leaf clo-602037f5205aef8b 23 "conj!"
+leaf clo-602037f5205aef8b 24 "identity"
+leaf clo-602037f5205aef8b 25 "eve.slab-io/domains"
+leaf clo-602037f5205aef8b 26 "deref"
+leaf clo-602037f5205aef8b 27 "nth"
+leaf clo-602037f5205aef8b 28 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-602037f5205aef8b 29 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-602037f5205aef8b 30 "vs.core/rt-kvec?"
+leaf clo-602037f5205aef8b 31 "vs.core/char-count"
+leaf clo-602037f5205aef8b 32 "seq"
+leaf clo-602037f5205aef8b 33 "first"
+leaf clo-602037f5205aef8b 34 "clo-602037f5205aef8b"
+leaf clo-602037f5205aef8b 35 "next"
+layout value collection
+minter cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca

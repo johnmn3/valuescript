@@ -31,4 +31,4 @@ leaf fn 6 "clo-5c7290c135eea576"
 leaf fn 7 "clo-a3b207be2d515b33"
 leaf fn 8 "try-runtime"
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=cecd698a7bc1997cbba6be749cd3d41f6f5a089c74790cffb299a8f864caa9ca
