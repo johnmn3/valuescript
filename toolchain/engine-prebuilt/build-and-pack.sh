@@ -3,6 +3,11 @@
 # Usage: build-and-pack.sh <host> <tree-root> <dest-dir>
 # Env: CROSS=1 with host darwin-x86_64 on an arm64 Mac (clang -target), else host must match uname.
 set -euo pipefail
+# A pack reads no input. run_to starts each warm-up in a process group of its own, and a background group that reads a
+# terminal is stopped (SIGTTIN) until run_to's bound: `vs edit --no-open` sat its full 600 s on John's Mac (2026-12-03,
+# release 3d5610df643, the pack started from a terminal), where the lane box's run, stdin /dev/null, ended it at once
+# ("hello.vs: 176 bytes, 0 saves"). The REPL warm-ups pipe their own ':quit' into run_to and are unaffected.
+exec < /dev/null
 host=${1:?}; tree=${2:?}; dest=${3:?}
 tree=$(cd "$tree" && pwd)
 # Windows (Git Bash / MSYS2): the workflow's destination is D:\a\_temp/engine-prebuilt, and GNU tar reads an archive
