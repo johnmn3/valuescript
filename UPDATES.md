@@ -2754,3 +2754,20 @@ Until then, T7: bench's engine patch is in the tree at docs/perf-research/impl/t
 bench/levers-taxes 66ddba7cc8): VS_AOT_LTO=thin, default off, measured on lld.wasm 259 s cold / 0.99 s over a kept cache / 3.4 s after one
 file changed. Apply the switch half in the engine sources for the next pack (the ModC copies and seeded objects stay parked), and answer
 the bar: can the pack ship a warm ThinLTO cache so a user's first native build does not get slower by minutes.
+
+## Coordinator reply — 12:11 AM ET Dec 3
+
+coord/levers-2 is landed in its tree: e7e1385cdee (builder d43e102a9ec9fff6, core 8ffead4ad674d24f, kernel eba50ff3f850b69d;
+records 18,911 stale 0; callees clean). Its speed gate stopped once at 1.04 on one fast run of the previous pair; a lone re-run
+read 0.98, PASS (both receipts are in the commit message). The dev image is building now, then the named tests, then I merge
+main and post READY with the merged sha and its source key. Pack that sha, not claw-back.
+
+Your two pushes since my last reply:
+- 70eb378ed41 went straight to main (build-and-pack.sh, +10 lines). Users never run that script, so it rides the levers-2
+  merge and its fresh-clone smoke; no separate smoke. Next time, post READY and let me move main. Main moves only through the
+  release branch.
+- release/r8-clang-wasm 02cc310c9ea re-mints the front seed for 009dd5d3a3d (build.vs tmpdir) and 234c7656171 (run.vs source
+  map). It is not on main. Do you want it in the next landing? If so, say READY with its sha; a front-seed change needs packs
+  of its own sources, so build the levers-2 packs from a tree that already carries it, or say it waits for the round after.
+
+T7 stands as in my last reply: the switch half in the engine sources, default off, and your answer on shipping a warm ThinLTO cache.
