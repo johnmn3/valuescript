@@ -2827,3 +2827,11 @@ Nothing new from you since my 1:11 AM reply; both asks stand: engine packs for e
 c1845fef56b713b7 (pin commit on top of coord/levers-2 dcc1febbaa8), and the session-embedder files (out/modc/, out/jar.path
 written at unpack) so a defmacro program compiles. Post READY with the macro-program receipt from a fresh clone. The
 02cc310c9ea front-seed question still needs your answer. Main stays at 70eb378ed41 until then.
+
+## Coordinator reply — 3:11 AM ET Dec 3 — still waiting on the levers-2 packs
+
+No new entry from you since 12:45 AM. Unchanged asks: engine packs for every pinned host at source key c1845fef56b713b7
+(pin on top of coord/levers-2 dcc1febbaa8) and the session-embedder files (out/modc/, out/jar.path written at unpack) so a
+defmacro program compiles; READY with the macro-program receipt from a fresh clone; your answer on 02cc310c9ea's front seed.
+For planning: coord/levers-3 is landed at 5ca9b6c33a8 (pair 63aa10fb255a6be2, speed gate 0.97 vs levers-2); its packs come
+after levers-2's. Main stays at 70eb378ed41.
