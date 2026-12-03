@@ -11559,9 +11559,9 @@
                 (recur (+ p 2))))
             nil)))
       nil)))
-;; THE FUSED REDUCE-MAP (P6, 2026-12-03; GEOMEAN-LEVERS §4.2 P6): (reduce F I (map M V)), V a vector at run time, is
-;; ONE loop over V's indices — (F acc (M (nth V k))), a Reduced ending it with its value — where the form as written
-;; built map's lazy chunked seq and reduce walked its cells. F, I, M and V are evaluated once, in that order, as the form
+;; THE FUSED REDUCE-MAP (P6, 2026-12-03; GEOMEAN-LEVERS §4.2 P6): (reduce F I (map M V)), V a kernel vector at run time, is
+;; ONE walk of V's items in core (prog-h-reduce-vmap) — (F acc (M x)), a Reduced ending it with its value — where the form
+;; as written built map's lazy chunked seq and reduce walked its cells. F, I, M and V are evaluated once, in that order, as the form
 ;; evaluates them. M is applied to each element as F reaches it (map's chunks applied M to 32 elements ahead of F; a
 ;; Reduced stops the fused loop where it stops, so M runs no further than the element F consumed — chunking is no part
 ;; of map's contract). Any other V takes the form as written, over the same evaluated values; a with-redefs of reduce or
@@ -11572,25 +11572,16 @@
     (let [c (form-nth f 3)]
       (if (if (zh-core? c "map" locals ns) (= (form-count c) 3) false)
         (let [rf (zh-sp-u "rf__rm") ri (zh-sp-u "ri__rm") rm (zh-sp-u "rm__rm") rv (zh-sp-u "rv__rm")
-              rn (zh-sp-u "rn__rm") rk (zh-sp-u "rk__rm") ra (zh-sp-u "ra__rm") rr (zh-sp-u "rr__rm")
-              step (zh-sp-l3 rf ra (zh-sp-l2 rm (zh-sp-l3 (zh-sym "nth") rv rk)))
-              fast (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 rn (zh-sp-l2 (zh-sym "count") rv)))
-                             (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 rk 0 ra ri))
-                                       (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") rk rn)
-                                                 (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 rr step))
-                                                           (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "reduced?") rr)
-                                                                     (zh-sp-l2 (zh-sym "deref") rr)
-                                                                     (zh-sp-l3 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "inc") rk) rr)))
-                                                 ra)))
-              slow (zh-sp-l4 (form-nth f 0) rf ri (zh-sp-l3 (form-nth c 0) rm rv))
+              ;; the walk is core's (prog-h-reduce-vmap: a kernel vector by its items, any other v the form as written):
+              ;; the same walk emitted here, an index loop over (nth v k), MEASURED 1,421 ns an element against the form as
+              ;; written's 590 (pair 108b46f9caca0f1a, bench/perfc/lever_rows.clj reduce-map, native)
+              fast (zh-sp-l5 (zh-sp-vsq "prog-h-reduce-vmap") rf ri rm rv)
               ;; the guard's other arm — reduce's or map's var no longer holds the fn it captured (a with-redefs) — calls
               ;; each through its var, as Clojure does: a direct call is linked to core's own fn (MEASURED 2026-12-03, pair
               ;; 108b46f9caca0f1a: (with-redefs [map (fn [f c] (orig (comp f f) c))] (sum-inc 0 [1 2 3])) answered 9,
               ;; Clojure's answer 12 — reduce_map_fused_test)
               redef (zh-sp-l4 (rm-by-var (form-nth f 0)) rf ri (zh-sp-l3 (rm-by-var (form-nth c 0)) rm rv))
-              guarded (zh-guard (make-vector (accumulator-2 (zh-sym "reduce") (zh-sym "map")))
-                                (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "vector?") rv) fast slow)
-                                redef ns)
+              guarded (zh-guard (make-vector (accumulator-2 (zh-sym "reduce") (zh-sym "map"))) fast redef ns)
               binds (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
                       (accumulator-4 rf (form-nth f 1) ri (form-nth f 2)) rm) (form-nth c 1)) rv) (form-nth c 2))]
           (zh-sp-l3 (zh-sym "let") (make-vector binds) guarded))

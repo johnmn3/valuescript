@@ -7454,6 +7454,23 @@
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
               acc))))))))))))
+;; THE FUSED REDUCE-MAP's walk (P6; analyzer.vs rm-site calls it for (reduce f init (map m v))): a kernel VEC v by its
+;; items, (f acc (m x)) each, a Reduced ending it with its value — the walk prog--reduce--3 takes over a vector, with m
+;; applied to the item as f reaches it, and no lazy seq made. Any other v: the form as written. The walk stays in core: the
+;; same loop written in the program, an index loop over (nth v k), MEASURED 1,421 ns an element against the form as
+;; written's 590 (pair 108b46f9caca0f1a, bench/perfc/lever_rows.clj reduce-map, native)
+(defn prog-h-reduce-vmap [f init m v]
+  (if (rt-kvec? v)
+    (let [it (rt-lix (rt-items v))
+          n (rt-hof-len it)]
+      (loop [hi 0 lo 0 acc init]
+        (if (< (+ (* 4096 hi) lo) n)
+          (let [r (rt-call2 f acc (rt-call1 m (rt-hof-at it hi lo)))]
+            (if (prog-h-reduced? r)
+              (frame-slot-offset r 0)
+              (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
+          acc)))
+    (prog--reduce--3 f init (prog--map m v))))
 (defn prog--reduce--2 [f c]
   ;; a kernel VEC first (prog--reduce--3's note): `kv` sends it to the items loop with no other question asked
   (let [kv (rt-kvec? c)
