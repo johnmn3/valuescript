@@ -363,8 +363,12 @@
            raw
            (wasm/if (wasm/zero? (ks_class ptr)) raw (wasm/bit-xor raw (ks_byte ptr))))))
 
+     ;; T4 (GEOMEAN-LEVERS §4.1, 2026-12-03): the 16- and 64-bit shims test KS_ON_G ONCE and, off, do ONE load or store —
+     ;; before, each was two calls of the narrower shim, each with its own test
      (wasm/defn ks_load16 {:export true :raw-memory true} [ptr]
-       (wasm/bit-or (ks_load8 ptr) (wasm/shl (ks_load8 (wasm/+ ptr 1)) 8)))
+       (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
+         (wasm/i32-load16-u ptr :memory data)
+         (wasm/bit-or (ks_load8 ptr) (wasm/shl (ks_load8 (wasm/+ ptr 1)) 8))))
 
      (wasm/defn ks_load32 {:export true :raw-memory true} [ptr]
        (wasm/let [raw :- :i32 (wasm/i32-load ptr :memory data)]
@@ -375,8 +379,10 @@
              (wasm/bit-xor raw (ks_word_any ptr))))))
 
      (wasm/defn ks_load64 {:export true :return :i64 :raw-memory true} [ptr]
-       (wasm/bit-or (wasm/i64-extend-i32-u (ks_load32 ptr))
-                 (wasm/shl (wasm/i64-extend-i32-u (ks_load32 (wasm/+ ptr 4))) 32)))
+       (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
+         (wasm/i64-load ptr :memory data)
+         (wasm/bit-or (wasm/i64-extend-i32-u (ks_load32 ptr))
+                   (wasm/shl (wasm/i64-extend-i32-u (ks_load32 (wasm/+ ptr 4))) 32))))
 
      (wasm/defn ks_load_f64 {:export true :return :f64 :raw-memory true} [ptr]
        (wasm/f64-reinterpret-i64 (ks_load64 ptr)))
@@ -393,8 +399,10 @@
            (wasm/i32-store8 ptr (wasm/bit-xor v (ks_byte ptr)) :memory data))))
 
      (wasm/defn ks_store16 {:export true :return :none :raw-memory true} [ptr v]
-       (ks_store8 ptr v)
-       (ks_store8 (wasm/+ ptr 1) (wasm/shr-u v 8)))
+       (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
+         (wasm/i32-store16 ptr v :memory data)
+         (wasm/do (ks_store8 ptr v)
+                  (ks_store8 (wasm/+ ptr 1) (wasm/shr-u v 8)))))
 
      (wasm/defn ks_store32 {:export true :return :none :raw-memory true} [ptr v]
        (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
@@ -404,8 +412,10 @@
            (wasm/i32-store ptr (wasm/bit-xor v (ks_word_any ptr)) :memory data))))
 
      (wasm/defn ks_store64 {:export true :return :none :raw-memory true} [ptr :- :i32 v :- :i64]
-       (ks_store32 ptr (wasm/i32-wrap-i64 v))
-       (ks_store32 (wasm/+ ptr 4) (wasm/i32-wrap-i64 (wasm/shr-u v 32))))
+       (wasm/if (wasm/zero? (wasm/global-get KS_ON_G))
+         (wasm/i64-store ptr v :memory data)
+         (wasm/do (ks_store32 ptr (wasm/i32-wrap-i64 v))
+                  (ks_store32 (wasm/+ ptr 4) (wasm/i32-wrap-i64 (wasm/shr-u v 32))))))
 
      (wasm/defn ks_store_f64 {:export true :return :none :raw-memory true} [ptr :- :i32 v :- :f64]
        (ks_store64 ptr (wasm/i64-reinterpret-f64 v)))
