@@ -2028,7 +2028,7 @@
 ;; Still a map: a record (kind 1), a deftype with a ^:mutable field (its cell is a map entry's value, L11), and the CLJS
 ;; leg's deftype (its cells are vs.cljs's; `native` is false there)
 (defn- -leg-slab? [n mut kind native]
-  (if (= kind 2)
+  (if (or (= kind 2) (= kind 1))   ;; P1 record-struct (2026-12-03): a native record is a struct block too
     (if native (= (vs.form-runtime/formCount mut) 0) false)
     false))
 ;; the type codes of a fixed-layout type's fields, as a vector form
@@ -2067,7 +2067,7 @@
 ;; the fixed-layout constructor's body: (let [s__ (vs.core/rt-struct-alloc T--vs-shape)]
 ;;   (vs.core/rt-struct-set-mut s__ 0 <f0 coerced>) … s__) — rt-struct-alloc writes the block's header only (the kernel never
 ;; memsets, rule 12) and EVERY field is written here, one set per declared field, before the instance is answered
-(defn- -leg-slab-body [names hints tname tw lid]
+(defn- -leg-slab-body [names hints tname tw lid flags]
   (let [n (vs.form-runtime/formCount names)
         sv (-sym "s__")
         put (vs.reader-host/sym "rt-struct-set-mut" "vs.core")
@@ -2085,7 +2085,7 @@
                                                                                 "vs.core")
                                                             (-sym (str tname
                                                                        "--vs-shape"))
-                                                            tw lid 0))))
+                                                            tw lid flags))))
                            (-make-vector puts)))))
 (defn expand-deftype-leg-k* [qname tname form mut kind cellctor]
   (expand-deftype-leg-kh* qname tname form mut kind cellctor (-vec0)))
@@ -2115,18 +2115,42 @@
         ;; a fixed-layout type (L11 C12): its shape is registered once at definition — (def T--vs-shape
         ;; (vs.core/prog-h-type-shape! "<qname>" ["a" …] [1 …])), the shape id the constructor allocates over — and
         ;; T--vs-new builds ONE struct block; any other type builds the typed map
+        ;; P1 record-struct (2026-12-03): a record's block stands for the record MAP its constructor built before —
+        ;; T--vs-mat builds that map from the block's fields ({:vs-type "<qname>" :f (rt-struct-get s i) …} typed 1 with the
+        ;; type's word, the old constructor's form), and the shape is noted with it (vs.core/prog-h-rec-shape!), so the
+        ;; kernel and core answer the rest of the record contract as that map (core.vs P1 RECORD-STRUCT)
+        rmat  (if (if slab (= kind 1) false)
+                (let [sv (-sym "s__vsrec")
+                      mkvs (loop [i 0 acc (-acc2 (-kw "vs-type") qname)]
+                             (if (< i n)
+                               (recur (+ i 1) (-acc-push (-acc-push acc (-kw (-fnth names i)))
+                                                         (-list3 (vs.reader-host/sym "rt-struct-get" "vs.core") sv i)))
+                               acc))]
+                  (-list4 (-sym "defn") (-sym (str tname "--vs-mat")) (-vec1 sv)
+                          (-list4 (vs.reader-host/sym "rt-typed-t" "vs.core") (-make-map mkvs) kind tw)))
+                nil)
         forms (-acc-push (-acc-push (if slab
-                                      (-acc3 (-sym "do")
-                                             tdef
-                                             (-list3 (-sym "def") (-sym (str tname "--vs-shape"))
-                                                     (-list4 (vs.reader-host/sym "prog-h-type-shape!" "vs.core") qname
-                                                             (-make-vector (-acc-into (-acc0) names))
-                                                             (-leg-hint-codes hints n))))
+                                      (if (nil? rmat)
+                                        (-acc3 (-sym "do")
+                                               tdef
+                                               (-list3 (-sym "def") (-sym (str tname "--vs-shape"))
+                                                       (-list4 (vs.reader-host/sym "prog-h-type-shape!" "vs.core") qname
+                                                               (-make-vector (-acc-into (-acc0) names))
+                                                               (-leg-hint-codes hints n))))
+                                        (-acc4 (-sym "do")
+                                               tdef
+                                               rmat
+                                               (-list3 (-sym "def") (-sym (str tname "--vs-shape"))
+                                                       (-list5 (vs.reader-host/sym "prog-h-rec-shape!" "vs.core") qname
+                                                               (-make-vector (-acc-into (-acc0) names))
+                                                               (-leg-hint-codes hints n)
+                                                               (-sym (str tname "--vs-mat"))))))
                                       (-acc2 (-sym "do")
                                              tdef))
                                     (-list4 (-sym "defn") ctor (-make-vector (-leg-syms names))
                                             (if slab
-                                              (-leg-slab-body names hints tname tw (-fnth lay 0))
+                                              ;; P1: a record's block carries the flags byte 0x20 (program_runtime.vs $recp)
+                                              (-leg-slab-body names hints tname tw (-fnth lay 0) (if (= kind 1) 32 0))
                                               (-list4 (vs.reader-host/sym "rt-typed-t" "vs.core") (-make-map kvs) kind tw))))
                          (-list4 (-sym "defn") (-sym (str "->" tname)) (-make-vector (-leg-syms names))
                                  (-make-list (-acc-into (-acc1 ctor) (-make-vector (-leg-syms names))))))

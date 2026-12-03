@@ -8983,6 +8983,7 @@
        ;; "count not supported on this type: object" ($len_any's jstype)
        ;; a line view (a struct block, type byte 26) IS counted: its line count (the offsets scan)
       (wasm/when (tupp x) (wasm/return (cbox_i32 (seqn x 4))))
+      (wasm/when (recp x) (wasm/return (cbox_i32 (kernel/shape_count (kernel/struct_shape x)))))   ;; P1: a record struct, its fields
       (wasm/when (lvp x) (wasm/return (cbox_i32 (seqn x 5))))
       (wasm/when (fmp x) (wasm/return (cbox_i32 (fm_count x))))   ;; a flat map: its rows (RACE-NK FLAT U1)
        (wasm/when (wasm/= (k7tb0 x) 26) (wasm/return (cnt_iface x)))
@@ -10070,6 +10071,9 @@
          ;; `(get {(P. 1 2) :hit} (P. 1 2))` could not hit, and a collection holding it keyed blind to it
          ;; (race-nk U5 merge: not a flat map, a LineRange or a line view — struct blocks whose `=` is their own; they keep the
          ;; race lineage's path below)
+         ;; P1 (2026-12-03): a record struct keys as the record map it stands for (rec_mat), so it and an `=` record map
+         ;; are one key
+         (wasm/when (recp x) (wasm/return (k7tokey (rec_mat x))))
          (wasm/when (sst_p x)
            (wasm/when (wasm/zero? (wasm/bit-or (fmp x) (wasm/bit-or (lrp x) (lvp x))))
              (wasm/return (pg_tkr (sst_canon x)))))
@@ -13859,6 +13863,7 @@
          (wasm/when (lrp x) (wasm/return (wide_lr x out)))   ;; a LineRange: the seq of its lines (c-speed U2.1 K4p)
          ;; a flat map (RACE-NK FLAT U1): its HAMT's hash — $wide_map's fold equals $wide_items_unord's over the entries
          (wasm/when (fmp x) (wasm/set! buf (fm_items x)) (wasm/return (wide_items_unord buf (seqkind buf) out)))
+         (wasm/when (recp x) (wasm/return (wide_of (rec_mat x) out)))   ;; P1: a record struct, as the record map it stands for
          (wasm/when (sst_p x) (wasm/return (wide_struct x out)))   ;; a fixed-layout instance: its type and its fields
          (wide_ident x out)))
      ;; hash-ordered-coll of a sequential: the fold of its wide hash — a LineRange's over its lines, walked in place
@@ -23620,6 +23625,7 @@
            (wasm/return v))
          (wasm/when (lrp c) (wasm/return (lr_items c)))   ;; a LineRange: its lines (c-speed U2.1 K4p)
          (wasm/when (fmp c) (wasm/return (fm_items c)))   ;; a flat map: its entries in its order (RACE-NK FLAT U1)
+         (wasm/when (recp c) (wasm/return (pitems (rec_mat c))))   ;; P1: a record struct, the record map's entries in its order
          (pthrow_iseq c)   ;; (UP1 A3) a trap before
          (wasm/unreachable)))
      ;; the items of a kernel LIST as a builder of its node values, walked ONCE (list_head_off → list_node_next,
@@ -27175,7 +27181,7 @@
          (wasm/when (jdt_p x)
            (wasm/set! r (jhook1 (mklit (wasm/i64-const "0x70616d6a2d737620") (wasm/i64-const "0x3f") 9) x))   ;; " vs-jmap?"
            (wasm/when (wasm/zero? (nilp r)) (wasm/return r)))
-         (box_bool (wasm/bit-or (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2)) (fmp x)))))
+         (box_bool (wasm/bit-or (wasm/bit-or (wasm/bit-and (wasm/= (ktag x) 237) (wasm/not= (typed_kind x) 2)) (fmp x)) (recp x)))))
      (wasm/defn setq [x]
        (box_bool (wasm/= (ktag x) 238)))
      (wasm/defn collq [x]
@@ -27185,7 +27191,7 @@
          (wasm/when (arr_kind x) (wasm/return (box_bool 0)))   ;; a typed array (UP1 finish unit 7)
          (box_bool
            (wasm/bit-or (wasm/bit-or (wasm/= t 18) (wasm/= t 19))
-             (wasm/bit-or (wasm/bit-or (wasm/= t 237) (wasm/= t 238)) (wasm/bit-or (acc_is x) (fmp x)))))))   ;; a flat map (RACE-NK FLAT U1)
+             (wasm/bit-or (wasm/bit-or (wasm/= t 237) (wasm/= t 238)) (wasm/bit-or (acc_is x) (wasm/bit-or (fmp x) (recp x))))))))   ;; a flat map (RACE-NK FLAT U1) · P1 a record struct
      (wasm/defn someq [x]
        (box_bool (wasm/zero? (nilp x))))
      (wasm/defn trueq [x]
@@ -27316,6 +27322,43 @@
      (wasm/defn- fm_items [x] (pcall1 (fm_hook (fm_items_key)) x))
      (wasm/defn- fm_count [x] (uzp (pcall1 (fm_hook (fm_count_key)) x)))
      (wasm/defn- fm_eq [a b strict] (truthy1 (pcall3 (fm_hook (fm_eq_key)) a b (box_bool strict))))
+     ;; ── P1 RECORD-STRUCT (2026-12-03, GEOMEAN-LEVERS §4.2 P1; PLAN M5b): a defrecord instance built by its constructor
+     ;; is ONE struct block of its type's shape (macros.vs defrecord: one slot per declared field, the type's word @+4, its
+     ;; layout @+8), the flags byte @+257 0x20 (a tuple's 0x40 / 0x80 never with it). Its field read is the slot read
+     ;; (rt-field, struct-get-arm); every other part of the record contract answers as the record MAP it stands for
+     ;; ({:vs-type "<qname>" :f v …} typed 1 — what the constructor built before), which core's hook " vs-rec-mat"
+     ;; (core.vs prog-h-rec-mat, installed at the type's definition) builds on demand: its count (the fields), map? /
+     ;; coll?, its items ($pitems), its hash ($wide_of), its key ($k7tokey) and its `=` against anything but another
+     ;; record struct ($eqv_m) — so a record struct and a record map of the same entries are one value, one hash, one key
+     (wasm/defn- recp [x]
+       (wasm/when (wasm/<u x 65536) (wasm/return 0))
+       (wasm/when (k7_handlep x) (wasm/return 0))
+       (wasm/when (wasm/i32-load x) (wasm/return 0))
+       (wasm/when (wasm/not= (k7_tag x) 26) (wasm/return 0))
+       (wasm/= (wasm/bit-and (wasm/i32-load8-u (wasm/+ x 257)) 224) 32))
+     (wasm/defn- rec_mat_key [] (mklit (wasm/i64-const "0x2d6365722d737620") (wasm/i64-const "0x74616d") 11))   ;; " vs-rec-mat"
+     (wasm/defn- rec_mat [x] (pcall1 (fm_hook (rec_mat_key)) x))
+     (wasm/defn rt_recsp {:export "prog:vs.core/rt-rec-struct?"} [x] (box_bool (recp x)))
+     ;; (vs.core/rt-struct-with s i v) — a NEW struct of s's shape, flags, type word and layout with field i v and every
+     ;; other field s's (P1: assoc of a record struct's declared field). The header as struct_alloc writes it, the two
+     ;; stamped words copied, then every field written once through $sst_put (its codes, its holds) before the block is
+     ;; answered — the builder initialises every field it reads (rule 12; the kernel never memsets)
+     (wasm/defn sst_with {:export "prog:vs.core/rt-struct-with"} [s i v]
+       (wasm/let [r 0 sh 0 n 0 j 0 x 0]
+         (wasm/set! sh (kernel/struct_shape s))
+         (wasm/set! x (uzp i))
+         (wasm/set! r (kernel/struct_alloc sh (wasm/i32-load8-u s :offset 257)))
+         (wasm/when (wasm/< r 0) (oom_blk))
+         (wasm/i32-store r (wasm/i32-load s :offset 4) :offset 4)
+         (wasm/i32-store r (wasm/i32-load s :offset 8) :offset 8)
+         (wasm/set! n (kernel/shape_count sh))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u j n))
+             (wasm/drop (sst_put r (cbox_i32 j) (wasm/if (wasm/= j x) v (sst_get s (cbox_i32 j)))))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br l)))
+         r))
      ;; a view's line count: core's count hook (the offsets scan; no string materialised), else the native
      ;; walk of $lr_eol over [lo, lim)
      (wasm/defn- lv_count [x]
@@ -27643,6 +27686,11 @@
          ;; a delayed seq compares as its items, realized whole (Clojure's `=` walks both)
          (wasm/when (lzfam_p a) (wasm/set! a (lzall a)))
          (wasm/when (lzfam_p b) (wasm/set! b (lzall b)))
+         ;; P1 (2026-12-03): a record struct against anything but another record struct is the record map it stands for
+         ;; (rec_mat); two record structs compare field by field below ($sst_eq: one type, then each field)
+         (wasm/when (wasm/bit-xor (recp a) (recp b))
+           (wasm/when (recp a) (wasm/set! a (rec_mat a)))
+           (wasm/when (recp b) (wasm/set! b (rec_mat b))))
          ;; a Java array is `=` to itself only (UP1 finish unit 7, $arr_kind)
          (wasm/when (wasm/bit-or (arr_kind a) (arr_kind b)) (wasm/return 0))
          (wasm/set! ka (seqkind a))
