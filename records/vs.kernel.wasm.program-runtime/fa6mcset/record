@@ -6,4 +6,4 @@ module kbody k1.body sha256:5070cba89c2b6ffe9d4a64f4c0b717c6f887d064161b3d2d5658
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-mc-set/2"
 layout kernel
-minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter 752a4d890aa451ea13924bb03248b3f96c658138bd1342a6d63ba9dd6318e758
