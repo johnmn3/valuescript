@@ -27,6 +27,10 @@ seed_dir() { # seed_dir <prebuilt-subdir> <cache-subdir>
 }
 seed_tools() {
   seed_dir tools vs-tools
+  # build-and-pack's harvest keeps the keyed tools in prebuilt/vs-tools; its prebuilt/tools copy runs before the
+  # dist, detranspile and attach-names tools are compiled, so on a fresh runner only vs-tools holds them, and the
+  # gate's `vs dist` recompiled dist.vs cold (dist-tool: timed out after 45s, runs 46942541001 and 47061409771)
+  seed_dir vs-tools vs-tools
   seed_dir vs-edit vs-edit
   seed_dir vs-src vs-src
 }
