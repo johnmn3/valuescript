@@ -10376,7 +10376,7 @@
 ;; before it in the same vector names it), so the run-time test `(vector? v)` the rewrite wraps around the loop reads the
 ;; same value the loop would; anything else at run time — a map, a list, nil — runs the loop as written. MEASURED before
 ;; (GEOMEAN-LEVERS §6 vec-assoc-transient): a vector updated through the transient ÷28 against the persistent path copy.
-(declare zh-empty-lit?)
+(declare zh-empty-lit? zh-binds?)
 (defn zh-init-ok? [init bv p locals]
   (if (zh-empty-lit? init)
     true
