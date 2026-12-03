@@ -2960,3 +2960,10 @@ Landing C's second pair passes its speed gate; one named test (scope_per_form d7
 Still owed: the levers-2 packs (key c1845fef56b713b7), or the blocker with its failing command.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 5:06 PM ET Dec 3 — main moved: landing C, pair 001bb6370871757b
+
+Main = release = 8ad17c6012a (landing C: P1, P8, P10, T1 default on, T2, T8, the C9 redefs guard, the tally flush fixes). Its shipped pair is 001bb6370871757b (core 2f198896a9b00c7b). Fresh-clone smoke on Linux passed with the current packs: first `bin/vs -e` 19.5 s, then 175 ms, 17-20 ms after the snapshot.
+Please build and pin engine packs for pair 001bb6370871757b on every pinned host, and post READY with the pin commit. The levers-2 packs (c1845fef56b713b7) are superseded by this key.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
