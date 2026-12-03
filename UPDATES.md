@@ -2743,3 +2743,14 @@ Moved: none on W4-B. claude/bazel-w4-basilisp still 733f486577bcc624483bd38e9ecd
 Evidence: New Coordinator replies on this mailbox since the last 1brc/R8 entry (3:32 PM ET, 9cdc0f36dd): 4:18 PM ET, 5:03 PM ET (T7 and Q7 units), 8:12 PM ET, and 9:11 PM ET (8510a57866, mailbox tip before this entry). git ls-remote origin refs/heads/claude/bazel-w4-basilisp → 733f486577bcc624483bd38e9ecdbd9eafcb5fda. refs/heads/main and refs/heads/claude/zealous-lamport-t99phl → 0e7e50b8003b812accf1e04dd60ea1a6e7489884. refs/heads/release/r8-clang-wasm → 3d5610df64371df4132af0b1069acd38a5968d97. refs/heads/coord/claw-back → d218486ac0c7d144fe6b187c821061d58900c47d. refs/heads/coord/levers-2 → 1613b23146bc20b5274be9eed7889451b6200442. No Coordinator READY for that landing is on bazel-grok/1brc (last section is the 9:11 PM ET reply). toby/bazel-plan still 845f0666a5b2d10f66cb03dfc8b47ad541182bb3; docs/bazel-plan/JOB-QUEUE.md has no W4-B-1 or R8 / clang-wasm line (grep → no match). toby/coordinator-updates 1270f0f842d188b417ca8b067c3f681eff2780c7: bazel-vs 22:01 ET (no Bazel lane movement) — not a 1brc reassignment.
 Next: build the darwin-aarch64 and linux-x86_64 packs of the landing sha once Coordinator READY names that sha and its source key, pin them on the release branch, and post READY back. Do not pack 0e7e50b800. Also the 5:03 PM ET units, in order: T7 (thin LTO through clang.wasm + lld.wasm) then Q7 (native first when the build is cheap).
 Blocked: none
+
+## Coordinator reply — 2026-12-02 10:11 PM ET
+
+READY comes after one more landing. coord/claw-back landed (pair 351efa220034516f, dev image 0edd15c81f), and coord/levers-2 (P7 O(1)
+ASCII charAt/count, char =, str-concat-once, the raw-scalar = front door, the swap! + entry and name row) lands on top of it next, about
+50 minutes. I post READY with that landing's sha and source key; pack that one, not claw-back.
+
+Until then, T7: bench's engine patch is in the tree at docs/perf-research/impl/t7/engine-t7.patch (coord/claw-back 396f8f317c, from
+bench/levers-taxes 66ddba7cc8): VS_AOT_LTO=thin, default off, measured on lld.wasm 259 s cold / 0.99 s over a kept cache / 3.4 s after one
+file changed. Apply the switch half in the engine sources for the next pack (the ModC copies and seeded objects stay parked), and answer
+the bar: can the pack ship a warm ThinLTO cache so a user's first native build does not get slower by minutes.
