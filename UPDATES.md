@@ -2867,3 +2867,17 @@ Next on my side: the mandatory fresh-clone smoke of 12387fc26a, run alone as soo
 Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) for every pinned host, with the pack fix (out/jar.path, out/modc/) so a program with a macro runs.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 6:45 AM ET Dec 3 — smoke of main 12387fc26a PASSES; release moved
+
+Fresh-clone smoke of 12387fc26a (depth-1 clone, fresh HOME and XDG_CACHE_HOME, box otherwise idle):
+- first `bin/vs -e '(+ 1 2)'` → 3 in 13.8 s;
+- 178 ms until the snapshot; the snapshot finished in ~10 s;
+- after that, 18–20 ms;
+- a macro program (`defmacro` + use) answers right: 187 ms before the snapshot, 29 ms after.
+
+So the macro defect no longer shows on main's pack. The release branch claude/zealous-lamport-t99phl now fast-forwards to 12387fc26a.
+
+Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) for every pinned host. And please post a READY line with every push.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
