@@ -3520,8 +3520,16 @@
 (defn -host-method-call-5 [target method a0 a1 a2 a3 a4] (-host-method-miss method "5"))
 (defn -host-method-call-6 [target method a0 a1 a2 a3 a4 a5] (-host-method-miss method "6"))
 
-(defn -atom? [x] (= 1 (js/kr.runtime_atom_p x)))
-(defn -volatile? [x] (= 1 (js/kr.runtime_volatile_p x)))
+;; T5 (1) (docs/perf-research/GEOMEAN-LEVERS.md §4.1): a predicate over a small integer compares it as the tower's rows
+;; by name — (num-equals K (num-long e)), in a test — never as a bare `=`. In this file a bare `=` is the intrinsic,
+;; values-equal → $eqv_m, which runs the collection ladder (lzfam_p, arr_kind, seqkind, mapp) before any scalar test and
+;; boxes both operands; num-equals over num-long's door is the rung's inline i64 compare (jit_wasm.vs w5-rung-test?:
+;; op 15 over two rung longs, op 32 THE LONG BINDING EDGE) and the canonical boolean, with no row entered while e is an
+;; integer. e here is always an integer (program-runtime katomp / kvolp answer cbox_i32 0 or 1), so the boolean is the
+;; one `=` answered. Profile share of values-equal before (bench/research 3a213986aca, prof/): list-walk -atom? 4.0 %,
+;; map-get-int -atom? 6.25 % and -volatile? 6.2 %
+(defn -atom? [x] (if (num-equals 1 (num-long (js/kr.runtime_atom_p x))) true false))
+(defn -volatile? [x] (if (num-equals 1 (num-long (js/kr.runtime_volatile_p x))) true false))
 (defn -atom-or-volatile? [x] (if (-atom? x) true (-volatile? x)))
 
 (defn -atom-check!
@@ -5070,11 +5078,12 @@
           (prog--seq (rt-cell-rest c))
           (if (prog-h-lzchunked? c)
             (prog--next (prog--seq c))
+            ;; T5 (1) (above -atom?): k and n are cbox_i32 answers ($seqkind, $seqn), integers always
             (let [k (rt-seqkind c)]
-              (if (= k 0)
+              (if (num-equals (num-long k) 0)
                 (prog--next (prog-h-lzitems c))
                 (let [n (rt-seqn c k)]
-                  (if (< n 2) (rt-nil) (rt-seq-from c k 1))))))))))))
+                  (if (num-lt (num-long n) 2) (rt-nil) (rt-seq-from c k 1))))))))))))
 (defn prog--nnext [x] (prog--next (prog--next x)))
 ;; out += c's items, in order (a builder; nil adds nothing)
 (defn prog-h-cat [out c]
@@ -5306,13 +5315,16 @@
 (declare prog-h-iterate-nth? prog-h-iterate-nth)
 (defn prog--nth--2 [c i]
   ;; a kernel VEC at an INT32 index first: vector-nth2 checks the bounds itself (perf-1brc 2026-10-25: the index and
-  ;; string tests ahead of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold)
-  (if (if (= (type-byte c) 18) (rt-int32? i) false)
+  ;; string tests ahead of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold). T5 (1) (above -atom?): each door asks
+  ;; rt-int32? (a row answering a canonical boolean) BEFORE the type byte's bare `=` — the two tests are total and pure, so
+  ;; the order changes no answer, and an index that is no INT32 box (every index under 65,536) never enters values-equal
+  ;; (char-scan: 29.2 % in values-equal from here). This frame keeps its bare `<`, so a num-equals here would be a row
+  (if (if (rt-int32? i) (= (type-byte c) 18) false)
    (vector-nth2 c i)
   ;; a tuple at an INT32 index next (C11: a small vector as one block, prog-h-tuple-lit<n>): its field, no walk down the
   ;; text / view / lazy arms (MEASURED CP17 2026-11-23: 4 nth of a tuple 485-506 B and 17-32 us a row against a vector's
   ;; 229 B and 11-13 us, specs/fold-fix/probes/c11/door2.vs)
-  (if (if (= (type-byte c) 26) (if (rt-int32? i) (prog-h-tuple? c) false) false)
+  (if (if (rt-int32? i) (if (= (type-byte c) 26) (prog-h-tuple? c) false) false)
    (tuple-nth c i)
   (if (if (rt-num? i) (rt-bigint? i) true)
     (coll-nth-index-error i)
@@ -6386,8 +6398,11 @@
           (recur (- q 1) (if (= cname "clojure.lang.StringSeq")
                             (prog-h-lzccs (rt-hof-at it (bit-shift-right q 12) (bit-and q 4095)) tail (- e q) (- n q) cname)
                             (prog-h-lzcc (rt-hof-at it (bit-shift-right q 12) (bit-and q 4095)) tail (- e q) (- n q)))))))))
-;; a non-lazy seqable read in chunks: a vector or a builder (a list, a map, a set, a string are not)
-(defn prog-h-lzchunked? [c] (let [k (rt-seqkind c)] (if (= k 1) true (if (= k 3) true (if (= k 4) true (= k 5))))))
+;; a non-lazy seqable read in chunks: a vector or a builder (a list, a map, a set, a string are not). Its kind compares are
+;; T5 (1)'s (above -atom?): rt-seqkind answers cbox_i32 of $seqkind, an integer always (list-walk: 12.0 % in values-equal)
+(defn prog-h-lzchunked? [c]
+  (let [k (num-long (rt-seqkind c))]
+    (if (num-equals k 1) true (if (num-equals k 3) true (if (num-equals k 4) true (if (num-equals k 5) true false))))))
 ;; a non-lazy source's items (rt-items), or the raise Clojure's `seq` makes for a value that is not seqable —
 ;; catchable, at the read that realizes the seq (before: $pitems' `unreachable`, a trap no `try` could see, so
 ;; `(try (doall (map inc 5)) (catch :default e …))` died). It admits exactly what $pitems reads.
@@ -7393,8 +7408,10 @@
 ;; [1 2]) answered 9 where Clojure answers the map and (= (reduced 1) (reduced 1)) answered true; its per-step probe (a map,
 ;; not sorted, count 2, :vs-type) was MEASURED 5 % of the vanilla 1BRC fold before its count-2 short-circuit (perf-1brc
 ;; 2026-10-25) and 1-5 % after it (u2/U2.0-RESULT.md §1). No sorted accumulator is asked anything (L08's comparator throw
-;; cannot recur: the test reads the typekey, never (get x :vs-type))
-(defn prog-h-reduced? [x] (= (lazy-tag x) 1145259090))   ;; 'RDCD'
+;; cannot recur: the test reads the typekey, never (get x :vs-type)). The compare is T5 (1)'s (above -atom?): lazy-tag
+;; answers an integer always (0, or the block's i32 type key), and the 'RDCD' literal is an i32, so the rung's compare
+;; takes it raw — the bare `=` boxed it (past 65,535) on every test (vec-reduce: 12.9 % in values-equal)
+(defn prog-h-reduced? [x] (if (num-equals (num-long (lazy-tag x)) 1145259090) true false))   ;; 'RDCD'
 (defn prog--reduced--1 [x] (frame-set-slot-offset (frame-create 1145259090 1) 0 x))
 (defn prog--reduced?--1 [x] (prog-h-reduced? x))
 (defn prog--unreduced--1 [x] (if (prog-h-reduced? x) (frame-slot-offset x 0) x))
@@ -11316,14 +11333,17 @@
 ;; f old x y, f old x), and the validator's region -- it exists only for an atom that has a validator -- is a second
 ;; closure over the atom and the candidate. An atom with no validator mints ONE closure per attempt, of at most four
 ;; captures, and no vector.
+;; n's compares are T5 (1)'s (above -atom?): every caller passes n as an integer literal 0-3 (the swap!, alter-var-root and
+;; meta-swap entries), so the boolean is the one `=` answered (atom-swap: 3.7 % in values-equal)
 (defn prog-h-state-guarded-apply [f old x y n]
-  (if (= n 0)
-    (rt-try1 f old)
-    (if (= n 1)
-      (rt-try2 f old x)
-      (if (= n 2)
-        (rt-try3 f old x y)
-        (rt-try0 (fn [] (prog-h-hof-apply f old x true)))))))
+  (let [k (num-long n)]
+    (if (num-equals k 0)
+      (rt-try1 f old)
+      (if (num-equals k 1)
+        (rt-try2 f old x)
+        (if (num-equals k 2)
+          (rt-try3 f old x y)
+          (rt-try0 (fn [] (prog-h-hof-apply f old x true))))))))
 (defn prog-h-state-pinned-apply [e a f old x y n]
   (let [r (prog-h-state-guarded-apply f old x y n)
         v (if (rt-thrown? r)
@@ -14314,7 +14334,9 @@
 ;; a vector's transient after its persistent!: the builder marked spent, its element kind -1 (a Java array's kind is
 ;; positive, a live builder's 0). MEASURED before (UP1 finish, the b9 builder): (conj! t 1) and a second (persistent! t)
 ;; after (persistent! t) of a (transient []) answered [1] and [] (c3987, c3989 — Clojure's IllegalAccessError)
-(defn prog-h-tr-spent? [t] (= -1 (rt-arr-kind t)))
+;; T5 (1) (above -atom?): rt-arr-kind answers cbox_i32 of $arr_kind, an integer always (vec-conj: 15.5 % in values-equal,
+;; this test inlined into prog--conj!--2)
+(defn prog-h-tr-spent? [t] (if (num-equals -1 (num-long (rt-arr-kind t))) true false))
 ;; L24: a transient's in-place writes hold what they store by the kernel's store rule — a container its scope's log noted
 ;; is published under that log at its first store (tally.vs tally_store, K6) and the trie's node writes take the rule
 ;; (hamt.vs) — so nothing here holds it (a hold here leaked a transient never handed to persistent!)
@@ -17777,7 +17799,9 @@
 ;; " vs-struct-print"), installed by prog-h-type-shape! where a program can come to hold a block: a program that defines no
 ;; fixed-layout type links none of the registry, the key reader, the printer or the rt-struct-* rows (the pattern of
 ;; " vs-pr-object": MEASURED there, +44 KB on `(println "hi")` when the printers were called directly — gate 10).
-(defn prog-h-struct? [x] (and (= (type-byte x) 26) (not (prog-h-tuple? x))))
+;; T5 (1) (above -atom?): type-byte answers an integer always (the native arm's byte, or -1) (list-walk 6.4 %, vec-seq-walk
+;; 12.0 % in values-equal)
+(defn prog-h-struct? [x] (if (num-equals (num-long (type-byte x)) 26) (not (prog-h-tuple? x)) false))
 ;; a tuple (c-speed U2.2 TUPc): the port's ONE tuple test (rt-tuple?: tag 26 + CID 0 + the +257 flags byte,
 ;; 0x40 typed / 0x80|n uniform), as prog-h-pred-vec?'s third test reads it
 (defn prog-h-tuple? [x] (rt-tuple? x))
@@ -21846,8 +21870,11 @@
 ;; deftype instance (a kernel struct block), which a map keys by its CONTENT — its type and its fields ($k7tokey's
 ;; struct arm, lane M struct-defect 2026-11-16). MEASURED before (valuescript e62199fce): `(get {p :hit} p)` of an
 ;; instance p trapped in -c2-get3, and with it find, update, select-keys, frequencies and a map called as a fn.
+;; T5 (1) (above -atom?): the array-kind test is num-lt over num-long's door (rt-arr-kind answers an integer always), so no
+;; bare intrinsic keeps this frame off the rung that the inlined prog-h-struct? compares in (map-get-int: 6.7 % in
+;; values-equal here, the get's every key)
 (defn prog-h-ident-key? [k]
-  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (if (prog-h-struct? k) true (< 0 (rt-arr-kind k)))))))
+  (if (rt-fn? k) true (if (-atom? k) true (if (-volatile? k) true (if (prog-h-struct? k) true (if (num-lt 0 (num-long (rt-arr-kind k))) true false))))))
 
 ;; ══ UP1 FINISH, unit 8 — SORTED COLLECTIONS WITH A COMPARATOR · subseq / rsubseq ═════════════════════════════════════
 ;; sorted-map-by / sorted-set-by: a sorted root carrying the program's comparator (program-runtime rt-sorted-by: an 'scmp'

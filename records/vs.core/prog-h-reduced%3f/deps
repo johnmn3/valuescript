@@ -1,3 +1,4 @@
-=
 vs.core/lazy-tag
+vs.core/num-equals
+vs.core/num-long
 vs.macros/defn-core

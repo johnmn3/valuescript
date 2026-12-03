@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-struct?
 source src/vs/core.vs
-span sha256:7a6aa815b816f235fd12126bc848aaf3ad3ff78d881d4193c07bce526979851e 76
-module fn fn.wasm sha256:5722c42bac15c154a4e8b3abe8d40f9a02da96b77b52343e947f2261d3c3755f 743 kind=1
-leaf fn 0 "values-equal"
+span sha256:259993746f05f2dfc1280cc275825facd9037452f08351fd3b32f90ef3d0b9ed 101
+module fn fn.wasm sha256:a9ab8beb3a1921bd906acfa3cd8c208ac3997930fdf4ab4e84a857c5af77ad6a 836 kind=1
+leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-tuple?"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/prog-h-xv-walk
 source src/vs/core.vs
 span sha256:11621fd0a9374f80704f59ae0bfc342b92b16afa109907d295d1711456f87bb4 237
-module fn fn.wasm sha256:7e81583fd51c95eb5ed87ed1f4cf4117732f67b8105afbf7b9f324e66202c10b 978 kind=1
+module fn fn.wasm sha256:372e6e67d2c140b69e25b1013e6ac638c9f5b3c3d8d43bcd9cde4df3c7940c8c 1102 kind=1
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "vs.core/rt-call2"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/num-equals"
 inline vs.core/prog-h-reduced?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

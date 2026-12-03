@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-xfdone
 source src/vs/core.vs
 span sha256:3d0a8d27fb32f38273eaac543f105ff1585cd1d85dcab8a5f2d731cffcdbcd03 481
-module fn fn.wasm sha256:4d0e14b708dc26e9efef641eec4d3f4a86b0454062ee1a719cf75c1566a8ab82 1637 kind=1
+module fn fn.wasm sha256:07bfa78ccb50d9552e92d54885e7d5d6eb8b60c568cdc4f2199b944b34cf54ea 1779 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
@@ -11,6 +11,8 @@ leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/rt-accvec"
 leaf fn 6 "vs.core/rt-acc-set"
 leaf fn 7 "vs.core/prog-h-hof-xfstep"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/num-equals"
 inline vs.core/prog--unreduced--1
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

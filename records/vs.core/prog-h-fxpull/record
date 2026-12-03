@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-fxpull
 source src/vs/core.vs
 span sha256:8fe3a029ab50bf71b96b8bf8a9b38d82413c3d3ba2b65abb4e8f4fc48bac79a6 493
-module fn fn.wasm sha256:2fe9f8cf92724984b6f971f14276662b614814fbb9134b515d5ee2b850032686 1891 kind=1
+module fn fn.wasm sha256:d7f028b9e9cc4e7e0ece789841b93bd6b00fff9a5c39410ea8538f6e41e83c29 2111 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-lzv"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,15 +10,16 @@ leaf fn 3 "vs.core/rt-cell?"
 leaf fn 4 "vs.core/prog-h-lzitems"
 leaf fn 5 "vs.core/rt-lix"
 leaf fn 6 "vs.core/rt-seqkind"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-lzix"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/rt-call1"
-leaf fn 11 "vs.core/rt-cell-first"
-leaf fn 12 "vs.core/prog-h-hof-apply"
-leaf fn 13 "vs.core/rt-call2"
-leaf fn 14 "vs.core/rt-cell-rest"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/prog-h-lzix"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/rt-call1"
+leaf fn 12 "vs.core/rt-cell-first"
+leaf fn 13 "vs.core/prog-h-hof-apply"
+leaf fn 14 "vs.core/rt-call2"
+leaf fn 15 "vs.core/rt-cell-rest"
 inline vs.core/prog-h-lzstep
 inline vs.core/prog-h-reduced?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

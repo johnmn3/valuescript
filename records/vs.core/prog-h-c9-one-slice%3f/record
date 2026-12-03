@@ -2,27 +2,29 @@ vs-record 1
 name vs.core/prog-h-c9-one-slice?
 source src/vs/core.vs
 span sha256:b4c46980f03e022ee6cce4880a2986a9c5b6a8fd575d6a8361f7774c764e2db0 262
-module fn fn.wasm sha256:35a4aef2615a2067c091c4c1054e0e97790f992a8b5413ee8c94bb902d4b9773 2259 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/prog-h-tuple?"
-leaf fn 2 " vs-file-range?"
-leaf fn 3 "vs.core/rt-var-find"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/rt-call1"
-leaf fn 6 "vs.core/rt-truthy?"
-leaf fn 7 "vs.core/line-view?"
-leaf fn 8 "vs.core/rt-vec?"
-leaf fn 9 "vs.core/rt-vcount"
-leaf fn 10 "vs.core/prog--available-processors--0"
-leaf fn 11 "vs.core/prog-h-fold-floor"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.core/rt-num"
-leaf fn 14 "vs.core/prog-h-div0"
-leaf fn 15 "vs.core/rt-trunc-div"
-leaf fn 16 "vs.core/prog-h-quot-finite"
-leaf fn 17 "vs.core/rt-nan?"
-leaf fn 18 "less-than"
+module fn fn.wasm sha256:aa795f252e2470003686366d6251d4ce682e132163b57b15cb84406218c8c88d 2307 kind=1
+leaf fn 0 "vs.core/num-long"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 " vs-file-range?"
+leaf fn 4 "vs.core/rt-var-find"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-call1"
+leaf fn 7 "vs.core/rt-truthy?"
+leaf fn 8 "vs.core/line-view?"
+leaf fn 9 "vs.core/rt-vec?"
+leaf fn 10 "vs.core/rt-vcount"
+leaf fn 11 "vs.core/prog--available-processors--0"
+leaf fn 12 "vs.core/prog-h-fold-floor"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/rt-num"
+leaf fn 15 "values-equal"
+leaf fn 16 "vs.core/prog-h-div0"
+leaf fn 17 "vs.core/rt-trunc-div"
+leaf fn 18 "vs.core/prog-h-quot-finite"
+leaf fn 19 "vs.core/rt-nan?"
+leaf fn 20 "less-than"
 inline vs.core/file-range?
 inline vs.core/prog-h-fold-k
 layout value collection
-minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

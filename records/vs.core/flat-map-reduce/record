@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-reduce
 source src/vs/core.vs
 span sha256:859baa72df5cef4840f44fb1fc04d09cdce8956afafde084c7ea68ba6c44ac1e 456
-module fn fn.wasm sha256:16b2d5e102302eef2fc2c513235ed91c8231a4be73409999f022328f662ebeb1 3208 kind=1
+module fn fn.wasm sha256:39ef797427376dd131d2d1c1584dcada912954cb919cd254a9532addabb9f891 3332 kind=1
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-call0"
@@ -12,9 +12,10 @@ leaf fn 5 "vs.core/rt-ssub"
 leaf fn 6 "vs.core/flat-map-row-g"
 leaf fn 7 "vs.core/rt-map-entry"
 leaf fn 8 "vs.core/rt-call2"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "vs.core/num-equals"
 inline vs.core/flat-map-entry-g
 inline vs.core/flat-map-ord
 inline vs.core/prog-h-reduced?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

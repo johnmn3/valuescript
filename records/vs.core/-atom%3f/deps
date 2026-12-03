@@ -1,3 +1,4 @@
-=
 js/kr.runtime_atom_p
+vs.core/num-equals
+vs.core/num-long
 vs.macros/defn-core
