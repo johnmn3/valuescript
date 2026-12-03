@@ -644,6 +644,14 @@ for d in $progdirs pack-tools; do
 done
 
 bash "$tree/toolchain/engine-prebuilt/pack.sh" "$host" "$aot" "$dest"
+# the sources this pack is of: pin.h carries it as ENGINE_PREBUILT_SOURCE_KEY, and check-pin.sh refuses a main whose
+# key a pinned host's pack does not have. A tree with changes has no key, and its pack cannot be pinned.
+if [ -n "$srckey" ]; then
+  echo "SOURCE_KEY=$srckey" >> "$dest/PIN-$host.txt"
+  echo "SOURCE_KEY=$srckey"
+else
+  echo "build-and-pack: the tree had changes: no source key, and this pack is not one to pin" >&2
+fi
 # the run's scratch (~2 GB on linux-x86_64, MEASURED 2026-12-02: 1.9 GB at ee70017e020's gate) goes with a pack that
 # finished; a run that stopped keeps it, for its logs
 rm -rf "$packc"

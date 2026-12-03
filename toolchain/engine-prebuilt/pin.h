@@ -54,17 +54,19 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of ee70017e020 (r8-artifacts/engine-native 94c3a2ed29, lane box). The .zst is two parts, the .gz three. */
-#define ENGINE_PREBUILT_PIN_COMMIT "94c3a2ed290f90073ead232f3a6df33c0dd7aa2d"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/94c3a2ed290f90073ead232f3a6df33c0dd7aa2d"
+/* linux-x86_64: the pack of 092e1e85ec4 (r8-artifacts/engine-native 6dd0352038, lane box; main's T5 (1) shipped pair 0332e11c97bb).
+ * The .zst is two parts, the .gz three. */
+#define ENGINE_PREBUILT_PIN_COMMIT "6dd0352038b616f6e8c9f4fa31439dbc3d768e4b"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/6dd0352038b616f6e8c9f4fa31439dbc3d768e4b"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "68deea2635732d73a4a4b027a35fbd74a0548b8b181e38d6b32cd2bd7e4432fe"
+#define ENGINE_PREBUILT_ZST_SHA256 "e4548dcbd279e71aeaf11b882ab1a0ef1a53e125812e0d46e9a4e68d562f2886"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "5fed9233dde232998756e47f2ec8af538684240d5f8671219e543da40a559332"
+#define ENGINE_PREBUILT_GZ_SHA256 "d3c6a69ce81831724642dc4b5c5ad257571f491883d34d29fa2e7ec9d04da72f"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "092a6fdaa736c426888fd6a26de27c011d7c06588c2eca3a3366d41430e42735" /* raw tar 678,717,440 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SHA256 "01d3c429930ee220b5b42d159c63b6fa54d31baa0d00fb1e6c770e0f790719ca" /* raw tar 694,548,480 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "faddc595cf3cd53c"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
