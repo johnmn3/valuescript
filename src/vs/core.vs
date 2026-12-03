@@ -305,6 +305,7 @@
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
 (declare rt-scat-int)   ;; str-concat-once (P7, 2026-12-02)
 (declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
+(declare rt-swap-own-kind)   ;; prog-h-state-own? (2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-xxh3-128!)   ;; RACE-NK VSF (box 2026-11-16): the ROW helpers' key hash for the flat map's order (race-nk/r7)
@@ -11395,10 +11396,12 @@
       (if (prog-h-pred-vec? x) (rt-win-fresh? (rt-seqat x 1 1) q0 q1 q2) true))
     (rt-win-fresh? x q0 q1 q2)))
 (defn prog-h-state-own? [f old x y q0 q1 q2]
-  (let [nm (rt-clo-name f)]
-    (if (= nm "conj")
+  ;; the fn's name classified in one kernel row (rt-swap-own-kind: 1 conj, 2 assoc / assoc-in, 0 any other), not three
+  ;; generic `=` tests of a string (2026-12-03)
+  (let [k (num-long (rt-swap-own-kind f))]
+    (if (num-equals k 1)
       (if (prog-h-state-conj-own? old x q0 q1 q2) (prog-h-state-conj-own? old y q0 q1 q2) false)
-      (if (if (= nm "assoc") true (= nm "assoc-in"))
+      (if (num-equals k 2)
         (rt-win-fresh? y q0 q1 q2)
         true))))
 ;; THE CAS-RETRY DRIVERS (L07 C1 C2 C4 C6 C9) -- swap! is compare-and-swap with retry, not read-apply-blind-write

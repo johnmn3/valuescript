@@ -29868,6 +29868,22 @@
              (wasm/when (wasm/not= n 1) (wasm/return 0))
              (wasm/when (wasm/not= (wasm/bit-and (pg_string_byte_at nm 0) 255) 43) (wasm/return 0))))
          (n_arith old x 0 0)))
+     ;; (vs.core/rt-swap-own-kind f): 1 when f's name (rt-clo-name's) is "conj", 2 when it is "assoc" or "assoc-in", else
+     ;; 0 — core.vs prog-h-state-own?'s three `=` tests of a string, which a statement swap! asked every attempt through
+     ;; the generic equality's ladder. MEASURED before (TAXES.md, Unit T5 "not in this unit"): 11.7 % of atom-swap
+     ;; (2026-12-03)
+     (wasm/defn rk_swap_own {:export "prog:vs.core/rt-swap-own-kind"} [f]
+       (wasm/let [nm 0 n 0 w :- :i64 0]
+         (wasm/set! nm (f1136 f))
+         (wasm/when (wasm/zero? nm) (wasm/return (cbox_i32 0)))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return (cbox_i32 0)))
+         (wasm/set! n (kernel/string_length nm))
+         (wasm/when (wasm/bit-and (wasm/not= n 4) (wasm/bit-and (wasm/not= n 5) (wasm/not= n 8))) (wasm/return (cbox_i32 0)))
+         (wasm/set! w (ksw_word nm 0 n))
+         (wasm/when (wasm/= w (wasm/i64-const "0x000000006a6e6f63")) (wasm/return (cbox_i32 1)))
+         (wasm/when (wasm/bit-or (wasm/= w (wasm/i64-const "0x000000636f737361")) (wasm/= w (wasm/i64-const "0x6e692d636f737361")))
+           (wasm/return (cbox_i32 2)))
+         (cbox_i32 0)))
      (wasm/defn f1137 {:export "prog:vs.core/rt-str-all"} [it k n]
        (pstr_all it (uzp k) (uzp n)))
      ;; a fresh empty kernel map ($khm0) · (is x's canonical key in kernel map m — $k7kp: the key minted, tested, freed
