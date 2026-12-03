@@ -9741,7 +9741,7 @@
                                                                                           (vs.reader-host/keyword "rerun" "vs.fold")))
                                                                 ed rs)))))))
       ed)))
-(declare zh-guard zh-sp-fallback)
+(declare zh-guard zh-sp-fallback f6-c9-site*)
 ;; THE GUARD (coordinator 2026-12-03): the emission replaces core calls by name — the site's head and every stage of its
 ;; chain — so a with-redefs of one of them (Clojure's user code calls core through its vars) must take the form as
 ;; written through the vars. Guarded as the spine site is: each head's var checked against its value captured at load
