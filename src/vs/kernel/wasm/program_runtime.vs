@@ -25734,8 +25734,10 @@
      (wasm/defn- str_ccount [s]
        (wasm/let [p 0 n 0 i 0 c 0 w 0 cw 0]
          (wasm/set! n (kernel/string_length s))
-         ;; a STRING_LEAF past the largest bitmap class answers from its index word (THE INDEX WORD, below)
-         (wasm/when (wasm/bit-and (six_leafp s) (wasm/>u n 10216))
+         ;; a STRING_LEAF answers from its index word (THE INDEX WORD, below) — every leaf, not only one past the largest
+         ;; bitmap class (P7, 2026-12-02: string.vs's layout, the word is 0 from every builder): a leaf's count is one walk,
+         ;; kept, then a word read. MEASURED before (GEOMEAN-LEVERS §4.2 P7): count of a just-built string 14.6 % of str-concat
+         (wasm/when (six_leafp s)
            (wasm/set! w (six_class s (wasm/+ s 24) n))
            (wasm/when (wasm/= w 1) (wasm/return n))
            (wasm/when (wasm/= (wasm/bit-and w 3) 2) (wasm/return (wasm/shr-u w 2)))
@@ -93376,10 +93378,14 @@
      (wasm/defn- str_upos [s p n k]
        (wasm/let [w 0]
          (wasm/when (wasm/<u k 64) (wasm/return (str_uwalk p n 0 k)))
-         (wasm/when (wasm/<=u n 10216) (wasm/return (str_uwalk p n 0 k)))
          (wasm/when (wasm/zero? (six_leafp s)) (wasm/return (str_uwalk p n 0 k)))
+         ;; P7 (paths, 2026-12-02): the leaf's class word is read for EVERY leaf, not only past 10,216 bytes — an ASCII
+         ;; string (word 1, classified once by one walk and kept) answers unit k at byte k, O(1). Before, a string of
+         ;; 10,216 bytes or fewer walked from byte 0 on every call: MEASURED (GEOMEAN-LEVERS §4.2 P7) 0.6-0.7 ns a char of
+         ;; index, 23 % of char-scan, 34 % at index 999. A short non-ASCII leaf still walks (no table is built for it)
          (wasm/set! w (six_class s p n))
          (wasm/when (wasm/= w 1) (wasm/return (wasm/select (wasm/shl k 1) -1 (wasm/<=u k n))))
+         (wasm/when (wasm/<=u n 10216) (wasm/return (str_uwalk p n 0 k)))
          (wasm/when (wasm/= (wasm/bit-and w 3) 2)
            (wasm/when (wasm/>u k (wasm/shr-u w 2)) (wasm/return -1))
            (wasm/return (str_uwalk p n 0 k)))
