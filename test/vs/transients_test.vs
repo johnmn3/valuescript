@@ -127,12 +127,25 @@
 ;; to the entry on every write; a transient copies a node only the first time a write reaches it. MEASURED on the
 ;; builder that carries this (bake P1, 5809d3e7): 20,000 entries claimed 1,969 pages through a transient against 8,289
 ;; through assoc.
+;; THE INSTRUMENT (coordinator 2026-12-03): the linear memory is reserved whole at boot (js/kr.memory_pages reads 32,768
+;; before and after any build), so a page delta is 0 on both sides and the bar could never pass. The claim is now read
+;; from the allocator's own counters — the bytes of every block handed out during the build (allocs × block size, per
+;; class) — and the bar is unchanged: the transient build claims less than half the persistent build's bytes.
+;; The persistent side is the reduce called as a value (red, a local), so it is no compile-time site: the linearity
+;; rewrite (zh-lin-reduce, the "in-place assoc for a sole holder" ruling) would otherwise write a literal reduce's
+;; accumulator in place, and the row would compare the transient with an optimized build, not with persistent assoc.
+;; MEASURED (pair 63aa10fb255a6be2, n = 5,000, both builds called through a local): persistent 157,333,408 bytes,
+;; transient 30,673,952.
+(defn claimed-bytes [f]
+  (vs.core/start-alloc-tracking)
+  (let [r (f)]
+    [r (reduce + (map (fn [row] (* (:allocs row) (:blockSize row))) (vs.core/stop-alloc-tracking)))]))
+(defn persistent-map-build [n] (let [red reduce] (red (fn [m i] (assoc m i i)) {} (range n))))
+(defn transient-map-build [n] (let [red reduce] (persistent! (red (fn [t i] (assoc! t i i)) (transient {}) (range n)))))
+
 (deftest a-transient-map-build-claims-a-fraction-of-the-persistent-build
   (let [n 5000
-        p0 (js/kr.memory_pages)
-        a (reduce (fn [m i] (assoc m i i)) {} (range n))
-        p1 (js/kr.memory_pages)
-        b (persistent! (reduce (fn [t i] (assoc! t i i)) (transient {}) (range n)))
-        p2 (js/kr.memory_pages)]
+        [a pa] (claimed-bytes (fn [] (persistent-map-build n)))
+        [b tb] (claimed-bytes (fn [] (transient-map-build n)))]
     (is (= a b))
-    (is (< (* 2 (- p2 p1)) (- p1 p0)))))
+    (is (< (* 2 tb) pa))))
