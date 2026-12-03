@@ -9748,7 +9748,7 @@
 ;; (zh-guard), the fallback calling each guarded head through its var (zh-sp-fallback). MEASURED before (landing C pair
 ;; 97d1257895fb7b67, reduce_map_fused_test a-redefined-map-is-honoured): (with-redefs [map (fn [f c] (orig (comp f f) c))]
 ;; (reduce + 0 (map inc [1 2 3]))) answered 9, Clojure's 12
-(defn f6-c9-stage-head? [c]
+(defn f6-c9-guard-head? [c]
   (if (if (form-list? c) (> (form-count c) 1) false)
     (let [h (form-nth c 0)]
       (if (reader-symbol? h)
@@ -9759,7 +9759,7 @@
     false))
 (defn f6-c9-heads [x]
   (loop [c (form-nth x (- (form-count x) 1)) a (accumulator-1 (form-nth x 0))]
-    (if (f6-c9-stage-head? c)
+    (if (f6-c9-guard-head? c)
       (recur (form-nth c (- (form-count c) 1)) (reader-accum-push a (form-nth c 0)))
       (make-vector a))))
 (defn f6-c9-site [x cx]
