@@ -35,3 +35,23 @@
   (is (= :yes (not5 5.0)))
   (is (= :no (big 65535.0)))
   (is (= 1 (count5 [5 5.0 nil "5"]))))
+
+;; the INT32-box arm: a value read from a collection is a box, its @+16 payload compared with K; a long past i32 range
+;; (another typekey) whose low word is K, a double, a char take values-equal
+(deftest int32-boxes
+  (let [v [1 5 9 65535 4294967301 5.0 -5 \5 5N]]
+    (is (= :yes (is5 (nth v 1))))
+    (is (= :yes (is5r (nth v 1))))
+    (is (= :no (not5 (nth v 1))))
+    (is (= :no (is5 (nth v 0))))
+    (is (= :yes (not5 (nth v 2))))
+    (is (= :yes (big (nth v 3))))
+    (is (= :no (big (nth v 2))))
+    (is (= :no (is5 (nth v 4))))
+    (is (= :yes (not5 (nth v 4))))
+    (is (= :no (is5 (nth v 5))))
+    (is (= :no (is5 (nth v 6))))
+    (is (= :no (is5 (nth v 7))))
+    (is (= :yes (is5 (nth v 8))))
+    (is (= 2 (count5 v)))
+    (is (= 2 (count5 (vec (map inc [4 0 4 7])))))))

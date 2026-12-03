@@ -4434,7 +4434,7 @@
 
 (defn d-eqk-box-test
   "jw/w5-emit-eqk-box-test (T5 (3)): (= x K) of a boxed local and a literal K in [1, 65535] — a word below 65536 compared
-   raw with K (i32.ne for not=), any other word the test as written"
+   raw with K (i32.ne for not=), an INT32 box inside the slab its @+16 payload, any other word the test as written"
   [cx test env]
   (let [mb (cx-mb cx) ts (lsym (+ (jw/numbox-scratch mb) 1))
         ki (jw/w5-eqk-k test)
@@ -4442,7 +4442,14 @@
         a (cu/pair-form (d-emit-typed cx (jw/call-arg test (- 1 ki)) env))]
     (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a) (int-form 65536))
                   (cu/dsl-list3 (if (= (jw/call-core-name test) "not=") 'wasm/not= 'wasm/=) ts (int-form k))
-                  (d-emit-test-generic cx test env))))
+                  ;; past the slab the test as written; an INT32 box its @+16 payload compared with K; else as written
+                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u ts (slab-end))
+                                (d-emit-test-generic cx test env)
+                                (cu/dsl-list6 'wasm/if :- :i32
+                                              (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load ts) -791621423)
+                                              (cu/dsl-list3 (if (= (jw/call-core-name test) "not=") 'wasm/not= 'wasm/=)
+                                                            (cu/dsl-list4 'wasm/i32-load ts :offset 16) (int-form k))
+                                              (d-emit-test-generic cx test env))))))
 
 ;; jw/w5-emit-test — d-emit-test-node's form, carrying the test's source-location record (THE POSITION MARKS, above
 ;; d-emit-typed)

@@ -11268,10 +11268,13 @@
 ;; THE SMALL-INTEGER TEST (T5 (3), 2026-12-03; GEOMEAN-LEVERS §4.1 T5 way 3): (= x K) / (= K x) / (not= …) in test position,
 ;; K an integer literal in [1, 65535] and x a boxed local (a long local the rung types takes w5-rung-test? above), reads x
 ;; once: a word below 65536 is nil (0) or a raw small integer — the value it names, so it equals K exactly when it IS K
-;; (eqv_m's front door: two distinct raw scalars are unequal, and nil is no number) — and any other word (a box: an INT32,
-;; a FLOAT64, anything) takes the test as written, values-equal's call. Before, every such test called values-equal, whose
-;; collection ladder ran before any scalar test (§4.1 T5: 13–35 % of six rows). vs.wasm.backend's d-eqk-box-test is the
-;; DSL twin
+;; (eqv_m's front door: two distinct raw scalars are unequal, and nil is no number); an INT32 box inside the slab (the
+;; typekey w5-emit-int-edge-test reads: every integer in i32 range is one, mk_lng's cbox_i32) is K exactly when its @+16
+;; payload is; any other word (a FLOAT64 box, an i64 box, any block, a word past the slab) takes the test as written,
+;; values-equal's call. Before, every such test called values-equal, whose collection ladder ran before any scalar test
+;; (§4.1 T5: 13–35 % of six rows). MEASURED (2026-12-03, sixteen (= x j) tests of x = (nth v i) an iteration, native):
+;; the raw-word arm alone missed every box — 3,110 ns an iteration on main, 3,350 on pair 108b46f9caca0f1a; the INT32
+;; arm is what reaches a value read from a collection. vs.wasm.backend's d-eqk-box-test is the DSL twin
 (defn w5-eqk-k [test]   ;; the literal operand's index (0 / 1), or -1
   (let [a0 (call-arg test 0) a1 (call-arg test 1)
         k? (fn [a] (if (w5-lit-i32? a) (let [v (ir-lit-int a)] (and (>= v 1) (<= v 65535))) false))]
@@ -11296,7 +11299,23 @@
     (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-const-int mb k)
     (if (= (call-core-name test) "not=") (vs.jit.wasm-builder/i32-ne mb) (vs.jit.wasm-builder/i32-eq mb))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; past the slab: the test as written; an INT32 box (w5-emit-int-edge-test's typekey) — the value of every integer
+    ;; in i32 range (mk_lng's cbox_i32) — its @+16 payload compared with K; any other block the test as written
+    (vs.jit.wasm-builder/local-get mb ts)
+    (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+    (vs.jit.wasm-builder/i32-ge-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
     (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-load mb 2 0)
+    (vs.jit.wasm-builder/i32-const mb -791621423) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-const-int mb k)
+    (if (= (call-core-name test) "not=") (vs.jit.wasm-builder/i32-ne mb) (vs.jit.wasm-builder/i32-eq mb))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
 (defn w5-emit-test-generic [mb test env]
   (let [tmt (w5-emit-typed mb test env)]
