@@ -11391,6 +11391,145 @@
                   (recur (+ i 1) (reader-accum-push out (zh-l (accumulator-2 (vs.reader-host/sym "do" nil) x))) true true)
                 :else (recur (+ i 1) (reader-accum-push out x) true wrapped)))
         (if wrapped (make-list out) f)))))
+;; THE SEQ CURSOR (P5 seq-loop-cursor, 2026-12-03; GEOMEAN-LEVERS §4.2 P5): a loop that walks a seq of X by hand,
+;;   (loop [s (seq X) a init] (if s (recur (next s) (+ a (first s))) a))
+;; where the loop's s is read ONLY as an `if` / `when` test, as `(first s)` and as `(next s)` in its own recur slot,
+;; becomes, while X is a vector at run time, the same loop over an index:
+;;   (let [G X] (if (vector? G) (let [N (count G)] (loop [I 0 a init] (if (< I N) (recur (inc I) (+ a (nth G I nil))) a)))
+;;                  (loop [s (seq G) a init] …as written…)))
+;; A vector's seq is nil exactly when the index reaches its count, its first the element at the index, its next the
+;; seq from the index after — so each read answers what it answered. X is evaluated once, before the loop's inits:
+;; only when every init before s's is a symbol or a scalar literal no binding of the vector names in X (so nothing
+;; they evaluate moves). Any other read of s — bare, passed, captured, rebound, a recur slot that is not (next s), an
+;; init after s's that names it, a macro or a nested fn that names it or a recur — keeps the loop as written. MEASURED
+;; before (GEOMEAN-LEVERS §4.2 P5, main after the views, native): vec-seq-walk ×255, 4.3–5.6 µs an element — the seq's
+;; chunk of 4-slot cells, `first`'s dispatch and `next`'s fresh cell per step
+(defn sc-first? [x a locals ns]
+  (if (zh-core? x "first" locals ns) (if (= (form-count x) 2) (zh-is? (form-nth x 1) a) false) false))
+(defn sc-next? [x a locals ns]
+  (if (zh-core? x "next" locals ns) (if (= (form-count x) 2) (zh-is? (form-nth x 1) a) false) false))
+(defn sc-recur? [x]
+  (if (form-list? x) (if (> (form-count x) 0) (zh-is? (form-nth x 0) "recur") false) false))
+(defn sc-test? [x a locals ns]   ;; (if a …) · (when a …): the cursor's own test
+  (if (if (zh-core? x "if" locals ns) (or (= (form-count x) 3) (= (form-count x) 4)) false)
+    (zh-is? (form-nth x 1) a)
+    (if (if (zh-core? x "when" locals ns) (> (form-count x) 1) false) (zh-is? (form-nth x 1) a) false)))
+;; heads whose elements are walked as they stand: they keep a recur in tail position and bind nothing the walk does not
+;; see (a binding vector naming a, first, next or when ends the rewrite)
+(defn sc-plain-head? [x locals ns]
+  (or (zh-core? x "if" locals ns) (zh-core? x "do" locals ns) (zh-core? x "when" locals ns)
+      (zh-core? x "when-not" locals ns) (zh-core? x "cond" locals ns)
+      (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns)))
+(defn sc-binds-core? [x locals ns]
+  (if (or (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns))
+    (if (> (form-count x) 1)
+      (let [bv (form-nth x 1)]
+        (or (zh-mentions? bv "first") (zh-mentions? bv "next") (zh-mentions? bv "when") (zh-mentions? bv "if")
+            (zh-mentions? bv "recur")))
+      false)
+    false))
+(declare sc-ok?)
+(defn sc-kids-ok? [x from a j nb locals ns]
+  (let [n (form-count x)]
+    (loop [i from] (if (< i n) (if (sc-ok? (form-nth x i) a j nb locals ns) (recur (+ i 1)) false) true))))
+(defn sc-ok? [x a j nb locals ns]
+  (cond
+    (reader-symbol? x) (not (zh-is? x a))
+    (form-vector? x) (sc-kids-ok? x 0 a j nb locals ns)
+    (or (form-map? x) (form-set? x)) (not (zh-mentions? x a))
+    (not (form-list? x)) true
+    (= (form-count x) 0) true
+    (sc-recur? x) (if (= (form-count x) (+ nb 1))
+                    (let [n (form-count x)]
+                      (loop [i 1]
+                        (if (< i n)
+                          (if (if (= i (+ j 1)) (sc-next? (form-nth x i) a locals ns) (sc-ok? (form-nth x i) a j nb locals ns))
+                            (recur (+ i 1))
+                            false)
+                          true)))
+                    false)
+    (sc-first? x a locals ns) true
+    (sc-test? x a locals ns) (sc-kids-ok? x 2 a j nb locals ns)
+    (sc-plain-head? x locals ns) (if (sc-binds-core? x locals ns) false (sc-kids-ok? x 1 a j nb locals ns))
+    (zh-capture-head? x ns) (if (zh-mentions? x a)
+                              false
+                              (let [h0 (form-nth x 0) h (if (reader-symbol? h0) (reader-symbol-name h0) "")]
+                                (or (= h "loop") (= h "loop*") (= h "fn") (= h "fn*") (= h "letfn") (= h "quote")
+                                    (not (zh-mentions? x "recur")))))
+    :else (sc-kids-ok? x 0 a j nb locals ns)))
+(declare sc-rw)
+(defn sc-rw-onto [acc x from a j g n i locals ns]
+  (let [c (form-count x)]
+    (loop [k from acc acc] (if (< k c) (recur (+ k 1) (reader-accum-push acc (sc-rw (form-nth x k) a j g n i locals ns))) acc))))
+;; x rewritten (sc-ok? holds of it): (first a) → (nth G I nil) (I only grows from 0, so past the count it is nil, as
+;; (first nil) — a first outside the test reads past the end), a test of a → (< I N), (next a) in the recur slot → (inc I)
+(defn sc-rw [x a j g n i locals ns]
+  (cond
+    (reader-symbol? x) x
+    (form-vector? x) (make-vector (sc-rw-onto (reader-accum-new) x 0 a j g n i locals ns))
+    (not (form-list? x)) x
+    (= (form-count x) 0) x
+    (sc-recur? x) (let [c (form-count x)]
+                    (zh-l (loop [k 1 acc (accumulator-1 (form-nth x 0))]
+                            (if (< k c)
+                              (recur (+ k 1) (reader-accum-push acc (if (= k (+ j 1)) (zh-sp-l2 (zh-sym "inc") i) (sc-rw (form-nth x k) a j g n i locals ns))))
+                              acc))))
+    (sc-first? x a locals ns) (zh-sp-l4 (zh-sym "nth") g i nil)
+    (sc-test? x a locals ns) (zh-l (sc-rw-onto (accumulator-2 (form-nth x 0) (zh-sp-l3 (zh-sym "<") i n)) x 2 a j g n i locals ns))
+    (sc-plain-head? x locals ns) (zh-l (sc-rw-onto (accumulator-1 (form-nth x 0)) x 1 a j g n i locals ns))
+    (zh-capture-head? x ns) x
+    :else (zh-l (sc-rw-onto (reader-accum-new) x 0 a j g n i locals ns))))
+;; the inits before s's (at p): plain symbols bound to a symbol or a scalar, none of them named in X
+(defn sc-pre-ok? [bv p x]
+  (loop [q 0]
+    (if (< q p)
+      (let [b (form-nth bv q) v (form-nth bv (+ q 1))]
+        (if (if (if (reader-symbol? b) (nil? (reader-symbol-ns b)) false)
+              (if (or (form-list? v) (form-vector? v) (form-map? v) (form-set? v)) false (not (zh-mentions? x (reader-symbol-name b))))
+              false)
+          (recur (+ q 2))
+          false))
+      true)))
+(defn sc-post-ok? [bv p a]
+  (let [nv (form-count bv)]
+    (loop [q (+ p 2)] (if (< q nv) (if (zh-mentions? (form-nth bv q) a) false (if (zh-mentions? (form-nth bv (+ q 1)) a) false (recur (+ q 2)))) true))))
+(defn sc-bv [bv p nm init]
+  (let [nv (form-count bv)]
+    (loop [q 0 acc (reader-accum-new)]
+      (if (< q nv)
+        (recur (+ q 2) (reader-accum-push (reader-accum-push acc (if (= q p) nm (form-nth bv q))) (if (= q p) init (form-nth bv (+ q 1)))))
+        (make-vector acc)))))
+(defn sc-loop-site [f locals ns]
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
+    (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
+      (let [nv (form-count bv)
+            nb (zh-half nv)
+            l2 (vs.macros/add-binding-locals bv locals)]
+        (loop [p 0]
+          (if (< p nv)
+            (let [b (form-nth bv p)
+                  a (if (if (reader-symbol? b) (nil? (reader-symbol-ns b)) false) (reader-symbol-name b) nil)
+                  init (form-nth bv (+ p 1))
+                  x (if (nil? a) nil (if (if (zh-core? init "seq" locals ns) (= (form-count init) 2) false) (form-nth init 1) nil))
+                  ok (if (nil? x)
+                       false
+                       (if (sc-pre-ok? bv p x)
+                         (if (sc-post-ok? bv p a) (sc-kids-ok? f 2 a (zh-half p) nb l2 ns) false)
+                         false))]
+              (if ok
+                (let [g (zh-sp-u (str a "__scv"))
+                      n (zh-sp-u (str a "__scn"))
+                      i (zh-sp-u (str a "__sci"))
+                      j (zh-half p)
+                      fast (zh-l (sc-rw-onto (accumulator-2 (form-nth f 0) (sc-bv bv p i 0)) f 2 a j g n i l2 ns))
+                      slow (zh-l (zh-onto (accumulator-2 (form-nth f 0) (sc-bv bv p b (zh-sp-seq g))) f 2))]
+                  (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 g x))
+                            (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "vector?") g)
+                                      (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 n (zh-sp-l2 (zh-sym "count") g))) fast)
+                                      slow)))
+                (recur (+ p 2))))
+            nil)))
+      nil)))
 (defn zh-site-or-spine [f locals ns hn]
   (let [s (zh-site f locals ns)]
     (if (not (nil? s))
@@ -11407,7 +11546,7 @@
                 (if (nil? hn) false (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
                 (if (reader-symbol? h) (not (nil? (mx-macro-for-head h ns))) false))
           nil
-          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (zh-loop-site f locals ns) (zh-site-or-spine f locals ns hn))]
+          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (let [z (zh-loop-site f locals ns)] (if (nil? z) (sc-loop-site f locals ns) z)) (zh-site-or-spine f locals ns hn))]
             (if (nil? s)
               (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
               s))))
