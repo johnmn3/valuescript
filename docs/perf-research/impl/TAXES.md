@@ -227,3 +227,14 @@ call and the decode read in its emitted C.
 slow arms and their bounds errors, the keyword identity test with its misses), `p2_raw_array_test` (THE ARRAY EDGE's own pin,
 allocation counts included), `aget_inline_test`, `int_loop_door_test`; `VS_RUNG=why` must print no `SCOPE-OPEN` for the three
 loops; the two emitters' parity (`toolchain/dsl-backend-parity`) on the forms the change touches.
+
+**T7 as committed (2026-12-02 8:40 PM ET; operator order: the switch as it stands, the rest parked).**
+`docs/perf-research/impl/t7/engine-t7.patch` (applies to this tree: `git apply --check`) holds three things, none of them in
+the tree's engine (an engine edit makes `out/vs` exit 78 until a new engine pack is cut):
+1. `VS_AOT_LTO=thin` in `vs-aot.c` — DEFAULT OFF; when on it is part of the recipe (so of the object keys), objects are
+   bitcode, the link is lld's thin link with its cache dir beside the object cache, size pruning off (WASI has no disk_space).
+   Measured build cost (table above): the thin link of 563 objects 259 s cold on one core under lld.wasm, 0.99 s over a
+   kept cache, 3.4 s after one file changed. The bench seat's host figures give the row gain (thin ÷ -O2 geomean 0.775).
+   As a default it fails "a first native build must not get slower by minutes" unless the pack ships a warm cache.
+2. PARKED, written, untimed: ModC's small-callee `static inline` copies (cap 600, depth 3).
+3. PARKED, written, untested: the seeded-objects tier (`<store>/.objects/<host>.<recipe8>/<key>.o`).
