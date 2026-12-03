@@ -11320,6 +11320,24 @@
           false)
         false))
     false))
+;; THE FALLBACK THROUGH THE VARS (2026-12-03): the guard's fallback is the site as written, and a core head as written is
+;; direct-linked to core's fn — it ignores a with-redefs of its var, the very rebind the guard caught. So the fallback calls
+;; each head the guard checks through its var, (deref (var s)), descending only through calls whose head is a guarded var
+;; (the spine: the terminal, its stages, a multi-source stage's every source) — no binding form lies between the site and
+;; those calls, so the site's locals are theirs and no guarded name is a local there. MEASURED before (pair
+;; 08eb915035051988, reduce_map_fused_test): (with-redefs [map (fn [f c] (map (comp f f) c))] (reduce + 0 (map inc v)))
+;; answered 9 where 12 is meant; (vec (map inc v)), no site, honours the same rebind on that pair and on main.
+(defn zh-sp-guarded? [s vars]
+  (let [cn (zh-cap-sym-name s)]
+    (loop [i 0] (if (< i (form-count vars)) (if (= (zh-cap-sym-name (form-nth vars i)) cn) true (recur (+ i 1))) false))))
+(defn zh-sp-fallback [x vars]
+  (if (if (form-list? x) (> (form-count x) 0) false)
+    (let [h (form-nth x 0) n (form-count x)]
+      (if (if (reader-symbol? h) (zh-sp-guarded? h vars) false)
+        (zh-l (loop [i 1 acc (accumulator-1 (zh-l (accumulator-2 (zh-sym "deref") (zh-l (accumulator-2 (vs.reader-host/sym "var" nil) h)))))]
+                (if (< i n) (recur (+ i 1) (reader-accum-push acc (zh-sp-fallback (form-nth x i) vars))) acc)))
+        x))
+    x))
 ;; a terminal walk over a proven pipeline becomes the releasing walk, guarded on every var it substitutes
 (defn zh-sp-site [f locals ns]
   (if (if (nil? (deref zh-top)) true (zh-sp-f1-takes? f locals ns))
@@ -11364,7 +11382,7 @@
             (let [svars (deref zh-site-vars)]
               (zh-sp-use! term ns)
               (reset! zh-site-vars prev-vars)
-              (if (nil? svars) fast (zh-guard svars fast f ns)))))))))
+              (if (nil? svars) fast (zh-guard svars fast (zh-sp-fallback f svars) ns)))))))))
 ;; zh-has?'s cheap shape test for a possible spine site (a false positive only costs the walk)
 (defn zh-sp-shape? [form hn n]
   (and (> n 1)
