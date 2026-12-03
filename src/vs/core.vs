@@ -303,6 +303,7 @@
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
+(declare rt-scat-int)   ;; str-concat-once (P7, 2026-12-02)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-xxh3-128!)   ;; RACE-NK VSF (box 2026-11-16): the ROW helpers' key hash for the flat map's order (race-nk/r7)
@@ -13322,7 +13323,12 @@
 ;; 13.5 us on the pair-9 builder 9bbdffd5.
 (defn prog-h-str1n [x] (if (rt-num? x) (rt-str1 x) (prog-h-str1 x)))
 (defn prog--str--1 [a] (if (rt-text? a) a (if (rt-num? a) (rt-str1 a) (if (deferred-text? a) (materialise-text! a) (prog-h-str1 a)))))
-(defn prog--str--2 [a b] (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b))))
+;; a string and a number: one leaf, the number's digits written straight in (rt-scat-int: an integer's; any other number
+;; its text as before) — str-concat-once (P7, 2026-12-02)
+(defn prog--str--2 [a b]
+  (if (if (rt-text? a) (rt-num? b) false)
+    (rt-scat-int a b)
+    (rt-scat (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)))))
 ;; PAIR12-STRN (box 2026-11-16): str/3..8 are ONE rt-scatn (one staging buffer, one leaf); see pair12/apply_strn_core.py
 (defn prog--str--3 [a b c] (rt-scatn (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)) (if (rt-text? c) c (prog-h-str1n c)) "" "" "" "" ""))
 (defn prog--str--4 [a b c d] (rt-scatn (if (rt-text? a) a (prog-h-str1n a)) (if (rt-text? b) b (prog-h-str1n b)) (if (rt-text? c) c (prog-h-str1n c)) (if (rt-text? d) d (prog-h-str1n d)) "" "" "" ""))

@@ -32553,6 +32553,46 @@
      ;; anything else vs-pr-str; kept: the WASI print rows and the compiler reach it) · two strings joined ($scat, kept)
      (wasm/defn f1201 {:export "prog:vs.core/rt-str1"} [x] (pstr1 x))
      (wasm/defn f1202 {:export "prog:vs.core/rt-scat"} [a b] (scat a b))
+     ;; (vs.core/rt-scat-int a b): `(str a b)` of a string a and a number b (core.vs prog--str--2), an INTEGER b — a raw
+     ;; scalar or an INT32 box — written as its decimal digits straight into the one result leaf (str-concat-once, P7
+     ;; 2026-12-02). Before, b's text was a leaf of its own (pstr1) that scat copied and the scope then tossed: MEASURED
+     ;; (GEOMEAN-LEVERS §4.2 P7) `prog--str--2` 55 % of str-concat. Any other number (a Double, a BigInt, a ratio) and an
+     ;; empty a keep scat over pstr1's text, as before
+     (wasm/defn rk_scat_int {:export "prog:vs.core/rt-scat-int"} [a b]
+       (wasm/let [n 0 v 0 neg 0 d 0 stg 0 w 0 q 0 u :- :i64 0 t :- :i64 0]
+         (wasm/set! n (kernel/string_length a))
+         (wasm/set! q (wasm/bit-and (wasm/>u b 0) (wasm/<u b 65536)))
+         (wasm/when (wasm/zero? q)
+           (wasm/when (wasm/<u b (wasm/- (wasm/shl (wasm/memory-size) 16) 24))
+             (wasm/when (wasm/= (wasm/i32-load b) -791621423) (wasm/set! q 1))))   ;; an INT32 box
+         (wasm/when (wasm/bit-or (wasm/zero? q) (wasm/zero? n)) (wasm/return (scat a (pstr1 b))))
+         (wasm/set! v (uzp b))
+         (wasm/set! u (wasm/i64-extend-i32-s v))
+         (wasm/when (wasm/< v 0)
+           (wasm/set! neg 1)
+           (wasm/set! u (wasm/- (wasm/i64-const "0") u)))
+         (wasm/set! d 1)
+         (wasm/set! t u)
+         (wasm/block e
+           (wasm/loop l
+             (wasm/br-if e (wasm/<u t (wasm/i64-const "10")))
+             (wasm/set! t (wasm/div-u t (wasm/i64-const "10")))
+             (wasm/set! d (wasm/+ d 1))
+             (wasm/br l)))
+         (wasm/set! stg (leaf_new (wasm/+ (wasm/+ n neg) d)))
+         (wasm/set! w (put_str (wasm/+ stg 24) 0 a n))
+         (wasm/when neg
+           (wasm/i32-store8 (wasm/+ (wasm/+ stg 24) w) 45)   ;; "-"
+           (wasm/set! w (wasm/+ w 1)))
+         (wasm/set! w (wasm/+ (wasm/+ (wasm/+ stg 24) w) (wasm/- d 1)))
+         (wasm/block e
+           (wasm/loop l
+             (wasm/i32-store8 w (wasm/+ 48 (wasm/i32-wrap-i64 (wasm/rem-u u (wasm/i64-const "10")))))
+             (wasm/set! u (wasm/div-u u (wasm/i64-const "10")))
+             (wasm/br-if e (wasm/= u (wasm/i64-const "0")))
+             (wasm/set! w (wasm/- w 1))
+             (wasm/br l)))
+         (leaf_seal (txt1_as stg a))))
      ;; PAIR12-STRN (box 2026-11-16): `str` of 3..8 parts as ONE leaf (core.vs prog--str--3..8; pair12/apply_strn_core.py). The
      ;; parts as scat renders them (coerce_str); "" fills an unused slot. One staging buffer and one leaf for the whole
      ;; string, where the left-nested scat chain made N-1 of each plus N-2 intermediate leaves for the scope to toss.
