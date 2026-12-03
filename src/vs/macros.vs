@@ -2145,10 +2145,10 @@
                                                tdef
                                                rmat
                                                (-list3 (-sym "def") (-sym (str tname "--vs-shape"))
-                                                       (-list5 (vs.reader-host/sym "prog-h-rec-shape!" "vs.core") qname
+                                                       (-make-list (-acc5 (vs.reader-host/sym "prog-h-rec-shape!" "vs.core") qname
                                                                (-make-vector (-acc-into (-acc0) names))
                                                                (-leg-hint-codes lhints n)
-                                                               (-sym (str tname "--vs-mat"))))))
+                                                               (-sym (str tname "--vs-mat")))))))
                                       (-acc2 (-sym "do")
                                              tdef))
                                     (-list4 (-sym "defn") ctor (-make-vector (-leg-syms names))
