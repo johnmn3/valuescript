@@ -20,7 +20,15 @@ gz="$dest/engine-$host.tar.gz"
 [ -f "$zst" ] || [ -f "$gz" ] || ls "$dest/engine-$host"-p1of*.tar.* >/dev/null 2>&1 || { echo "gate-fresh-clone: no tarball for $host in $dest" >&2; exit 1; }
 
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/vs-fresh-clone.XXXXXX")
-cleanup() { rm -rf "$scratch"; }
+# Cleanup never decides the verdict. Under `set -e` a failing rm in the EXIT trap became the script's exit status:
+# run 47161789951's darwin-aarch64 gate passed (33 pass, 0 fail) and the step still failed on "rm: …/src/.git: Directory
+# not empty" (something under the scratch tree was still writing). Retry once after a pause, then leave the temp dir.
+cleanup() {
+  rm -rf "$scratch" 2>/dev/null && return 0
+  sleep 3
+  rm -rf "$scratch" 2>/dev/null || echo "gate-fresh-clone: left $scratch (still in use at exit)" >&2
+  return 0
+}
 trap cleanup EXIT
 
 # A clone's working tree: sources only, no packed engine.
