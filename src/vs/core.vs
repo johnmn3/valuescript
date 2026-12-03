@@ -5497,24 +5497,37 @@
 ;; written in the two bodies (no predicate of its own: a call is a scope). int-key-door (2026-12-03): the key test is
 ;; rt-int-key?, which also admits a raw sub-64K scalar (no identity key either: no fn, atom, volatile, struct or
 ;; array) — rt-int32? alone sent `(get m 5)` down the long path to the same rt-hm-get3
+;; THE RECORD-STRUCT DOOR (P1, landing C 2026-12-03): a record struct is no kernel map, so the keyword door missed it and
+;; (:a r) / (get r :a) walked the integer door, rt-text?, the ILookup method lookup (a record has no valAt of its own: the
+;; keyword door's note) and -c2-get3's map test before -c2-get3's rt-rec-kw-get read the slot. The door asks that one
+;; kernel read first (it answers nil for a non-record at its first test): a field holding nil, or a key no field names,
+;; takes the path below, whose answer is the same. MEASURED before (pair c63dec768bb25dfd against main 0332e11c97bb8992,
+;; bench/levers/p1.clj, 7 processes a side, ns an op native / wasmtime): record-field (:a r) 775 / 1,126 on main's record
+;; map against 1,008 / 1,497 on the struct; p1-get-field (get r :b) 699 / 897 against 989 / 1,093
 (defn prog--get--2 [c k]
   (if (prog-h-kw-door? c k)
     (rt-hm-get3 c k (rt-nil))
+  (let [rv (rt-rec-kw-get c k)]
+   (if (not (rt-nil? rv))
+    rv
   (if (if (rt-int-key? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
     (rt-hm-get3 c k (rt-nil))
   (if (rt-text? c)
     (rt-str-char-at c k (rt-nil))
     (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))))
+      (if (rt-nil? f) (-c2-get3 c k (rt-nil)) (rt-call2 f c k)))))))))
 (defn prog--get--3 [c k d]
   (if (prog-h-kw-door? c k)
     (rt-hm-get3 c k d)
+  (let [rv (rt-rec-kw-get c k)]
+   (if (not (rt-nil? rv))
+    rv
   (if (if (rt-int-key? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
     (rt-hm-get3 c k d)
   (if (rt-text? c)
     (rt-str-char-at c k d)
     (let [f (prog-h-iface-method c "clojure.lang.ILookup" "valAt")]
-      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))))
+      (if (rt-nil? f) (-c2-get3 c k d) (rt-call3 f c k d)))))))))
 (defn prog--last--1 [c]
   (if (rt-nil? c)
     (rt-nil)

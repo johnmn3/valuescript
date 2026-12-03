@@ -29958,10 +29958,28 @@
        (wasm/when (wasm/<u x 65536) (wasm/return 1))
        (wasm/when (wasm/>=u x (wasm/- (wasm/shl (wasm/memory-size) 16) 20)) (wasm/return 0))
        (wasm/= (wasm/i32-load x) -791621423))
+     ;; PAST 2^31 (coordinator 2026-12-03, landing C): a Long past i32 — the LONG cache's unmarked FLOAT64 or a LONG box
+     ;; ($nkind 0) — takes the add too: the i64 sum, and on a long overflow 0 (nil), so the caller applies f and `+`
+     ;; throws as Clojure's does; nothing here throws. MEASURED before (bench/levers/p8.clj atom-swap, (swap! a + i), n
+     ;; 100,000): the sum passes 2^31 at i ~ 65,536, so about a third of its swaps left this row for rt-try2's guarded
+     ;; apply of `+`
+     (wasm/defn- ksw_lv [x]
+       (wasm/when (wasm/<= x 0) (wasm/return 0))
+       (wasm/when (wasm/<u x 65536) (wasm/return 1))
+       (wasm/when (wasm/>=u x (wasm/- (wasm/shl (wasm/memory-size) 16) 32)) (wasm/return 0))
+       (wasm/when (wasm/= (wasm/i32-load x) -791621423) (wasm/return 1))
+       (wasm/= (nkind x) 0))
+     (wasm/defn- ksw_ladd [a b]
+       (wasm/let [p :- :i64 0 q :- :i64 0 r :- :i64 0]
+         (wasm/set! p (wasm/if (i32p a) (i32x a) (lng_v a)))
+         (wasm/set! q (wasm/if (i32p b) (i32x b) (lng_v b)))
+         (wasm/set! r (wasm/+ p q))
+         (wasm/when (wasm/< (wasm/bit-and (wasm/bit-xor p r) (wasm/bit-xor q r)) 0N) (wasm/return 0))
+         (mk_lng r)))
      (wasm/defn rk_swap_add2 {:export "prog:vs.core/rt-swap-add2"} [f old x]
        (wasm/let [nm 0 n 0]
-         (wasm/when (wasm/zero? (ksw_iv old)) (wasm/return 0))
-         (wasm/when (wasm/zero? (ksw_iv x)) (wasm/return 0))
+         (wasm/when (wasm/zero? (ksw_lv old)) (wasm/return 0))
+         (wasm/when (wasm/zero? (ksw_lv x)) (wasm/return 0))
          (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
          (wasm/when (wasm/i32-load f :offset 16) (wasm/return 0))
          (wasm/set! nm (wasm/i32-load f :offset 20))
@@ -29975,7 +29993,7 @@
            (wasm/do
              (wasm/when (wasm/not= n 1) (wasm/return 0))
              (wasm/when (wasm/not= (wasm/bit-and (pg_string_byte_at nm 0) 255) 43) (wasm/return 0))))
-         (n_arith old x 0 0)))
+         (wasm/if (wasm/bit-and (i32p old) (i32p x)) (n_arith old x 0 0) (ksw_ladd old x))))
      ;; (vs.core/rt-swap-own-kind f): 1 when f's name (rt-clo-name's) is "conj", 2 when it is "assoc" or "assoc-in", else
      ;; 0 — core.vs prog-h-state-own?'s three `=` tests of a string, which a statement swap! asked every attempt through
      ;; the generic equality's ladder. MEASURED before (TAXES.md, Unit T5 "not in this unit"): 11.7 % of atom-swap

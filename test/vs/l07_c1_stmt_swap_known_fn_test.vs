@@ -74,3 +74,18 @@
       (is (= [1] (swap! a conj 1)))
       (is (= [1] @a))
       (is (= {:k 1} (swap! (atom {}) assoc :k 1))))))
+
+;; P8 past 2^31 (landing C, 2026-12-03): rt-swap-add2 takes a Long past i32 — the i64 sum, a long overflow left to `+`,
+;; which throws as Clojure's does
+(deftest swap-plus-past-two-to-the-31
+  (let [a (atom 2147483640)]
+    (dotimes [_ 20] (swap! a + 1))
+    (is (= 2147483660 @a))
+    (swap! a + 4294967296)
+    (is (= 6442450956 @a))
+    (swap! a + -6442450956)
+    (is (= 0 @a)))
+  (let [b (atom 9223372036854775807)]
+    (is (= "integer overflow" (try (swap! b + 1) (catch ArithmeticException e (ex-message e)))))
+    (is (= 9223372036854775807 @b)))
+  (is (= 1.5 (swap! (atom 1) + 0.5))))
