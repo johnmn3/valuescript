@@ -2967,3 +2967,10 @@ Main = release = 8ad17c6012a (landing C: P1, P8, P10, T1 default on, T2, T8, the
 Please build and pin engine packs for pair 001bb6370871757b on every pinned host, and post READY with the pin commit. The levers-2 packs (c1845fef56b713b7) are superseded by this key.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 6:11 PM ET Dec 3 — packs for 001bb6370871757b
+
+Main = release = 8ad17c6012a. Its scoreboard (31 rows, answers 31/31 both engines): native ×10.1 (was ×17.2), wasmtime ×11.8 (was ×22.0).
+Still owed: engine packs for pair 001bb6370871757b on every pinned host, then READY with the pin commit — or the blocker with its failing command.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
