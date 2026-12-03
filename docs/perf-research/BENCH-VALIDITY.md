@@ -379,3 +379,32 @@ process an engine, VS at n = 1e5, JVM at n = 1e6, 3:21–3:22 PM ET, load 1.4–
   the row. On aget-long and aset-long it is one of three separate causes of the iteration's scope (the `aget`, the
   `aset`, the `rem`): with a mask in place of the `rem` the two loops still cost 8.8 and 8.6 ns. The rows are not
   changed; the lever is the emitter's (GEOMEAN-LEVERS.md §4.1 T2).
+
+## 9. The machine changed under the session (2026-12-02, 7:10 PM ET) — a before and its after share one boot
+
+The session's VM was restarted at 7:10 PM ET onto another host: `/proc/cpuinfo` read "Xeon @ 2.10 GHz" in every
+receipt above and reads "Intel(R) Xeon(R) Processor @ 2.30GHz" after. Same clone (`e5ec8b40eb4f`), same builder, same
+native pin, same rows, 3 processes a side, the box locked:
+
+| what | this afternoon (2.10 GHz, §7) | tonight (2.30 GHz) | tonight ÷ afternoon |
+|---|---|---|---|
+| VS native, 34 rows (31 + 3 stored), geomean of the row ratios | — | — | ×0.769 (every row 0.59–0.83) |
+| JVM, 34 rows | — | — | ×0.728 |
+| **GEOMEAN native, 31 rows** | ×17.9 | **×18.6** | |
+| **GEOMEAN wasmtime, 31 rows** | ×22.2 | **×23.9** | |
+| STORED GEOMEAN native / wasmtime | ×400 / ×453 | ×389 / ×456 | |
+
+- The JVM took more from the new CPU than VS did, so the ratio rose about 3 % with no code change. The headline of
+  record (×17.2 / ×22.0, the 1:53 PM run) is a number of the afternoon's machine; tonight's baseline for every
+  before → after is **×18.6 / ×23.9**.
+- A first reading tonight mixed the machines: tonight's VS column over the afternoon's JVM column (`--jvm-from`) printed
+  ×13.6. That number is not a result. **`--jvm-from` is valid only inside one boot.**
+- The two routes agree: on the same boot the candidate-pair route (`--route leg-compile`: the program compiled on the
+  leg, linked over the builder, run by `vs-aot`) and `bin/vs run` differ by ×0.989 geomean over 34 rows (0.94–1.02 a
+  row). A candidate pair is timed by that route against the shipped pair by the same route.
+- Rules from this: a before and its after come from one boot; a receipt records the CPU model and the boot time; no
+  number from before 7:10 PM ET stands beside one from after it.
+
+Receipts: `bench/perfc/runs-2026-12-02/boot-1910/` — `full-board.*` (both engines + JVM, 7:59–8:13 PM ET, load
+1.08 → 1.22), `route-a-native.*` (7:47–7:53 PM ET), `route-c-native.*` (7:18–7:25 PM ET); the last two carry the
+afternoon's JVM column and only their VS columns are used.

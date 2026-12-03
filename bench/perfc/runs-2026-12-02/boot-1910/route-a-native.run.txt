@@ -1,0 +1,53 @@
+== route-A (bin/vs run) on the same clone, queued 07:26:02 PM ET
+== start 07:47:18 PM ET load 1.35 1.44 1.48
+scoreboard: VS native primed
+scoreboard: VS native 1/3 · 31 rows + 3 stored
+scoreboard: VS native 2/3 · 31 rows + 3 stored
+scoreboard: VS native 3/3 · 31 rows + 3 stored
+scoreboard: JVM answers 1/1 · 31 rows + 3 stored
+scoreboard: prim_rows · 2026-12-02 07:47 PM ET
+  machine: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 cores · 16473296 kB · load 1.35 1.44 1.48 → 1.12 1.16 1.33
+  tree: e5ec8b40eb4f · builder ff7d2555465f66ff (the tree's shipped pair) · openjdk version "21.0.13.1" 2026-11-17
+  VS native:  native out/vs f38590be481c2b7d · pin.unpacked 34d051a1eba4 · -u VS_ENGINE VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 -u VS_WORKERS XDG_CACHE_HOME=/home/user/m/xdg6 /home/user/m/c6/bin/vs run bench/perfc/prim_rows.clj 100000 × 3 · load 1.32 1.43 1.48 → 1.05 1.15 1.33 · primed by one untimed run at n 1000 under VS_RUN_ENGINE=native 
+  JVM:  column read from /home/user/valuescript/bench/perfc/runs-2026-12-02/stored-table/rows.tsv (not re-run) · answers: one process at n 100000 · load 1.05 1.15 1.33 → 1.12 1.16 1.33
+row               VS native ns [lo–hi]              ÷JVM      JVM ns [lo–hi]              answers
+record-new        9278.5 [9191.6–9341.5]            ×1015.0   9.1 [8.7–15.5]              native:agree
+multimethod-call  12660.1 [12350.2–12746.0]         ×684.2    18.5 [17.9–20.2]            native:agree
+char-scan         929.1 [906.2–930.2]               ×682.8    1.4 [1.3–1.4]               native:agree
+list-walk         4441.0 [4436.3–4505.2]            ×492.9    9.0 [8.5–9.8]               native:agree
+alloc-map2        6454.7 [6306.7–6474.7]            ×479.1    13.5 [12.8–20.6]            native:agree
+vec-assoc         20284.9 [20244.8–20541.3]         ×286.6    70.8 [65.8–72.4]            native:agree
+vec-seq-walk      3309.5 [3210.3–3396.3]            ×199.8    16.6 [16.1–23.2]            native:agree
+protocol-mono     1155.7 [1096.0–1166.9]            ×194.4    5.9 [2.7–9.0]               native:agree
+atom-swap         4037.4 [4019.7–4088.9]            ×169.2    23.9 [22.9–25.9]            native:agree
+record-field      723.7 [712.7–732.0]               ×148.4    4.9 [4.6–5.2]               native:agree
+alloc-vec2        1722.6 [1702.4–1773.7]            ×145.5    11.8 [11.8–14.1]            native:agree
+protocol-bi       1131.3 [1130.8–1229.2]            ×121.0    9.3 [7.1–11.6]              native:agree
+map-get-int       2209.2 [2204.4–2211.7]            ×89.0     24.8 [24.4–24.9]            native:agree
+vec-nth           606.9 [601.5–607.7]               ×55.3     11.0 [10.8–11.0]            native:agree
+kw-lookup         610.0 [599.2–626.8]               ×46.6     13.1 [11.5–13.2]            native:agree
+vec-conj          866.8 [848.5–874.0]               ×27.9     31.1 [25.7–39.8]            native:agree
+str-concat        1074.7 [1053.1–1078.6]            ×20.6     52.1 [50.3–61.3]            native:agree
+map-assoc         1645.3 [1640.1–1711.7]            ×13.2     125.0 [117.0–152.7]         native:agree
+kw-eq             15.5 [15.4–15.8]                  ×13.1     1.2 [1.1–1.3]               native:agree
+aset-long         7.0 [7.0–7.2]                     ×6.9      1.0 [0.956–2.6]             native:agree
+aget-long         7.4 [7.3–7.5]                     ×6.0      1.2 [1.2–1.2]               native:agree
+vec-reduce        13.5 [13.5–13.6]                  ×2.6      5.3 [4.9–6.1]               native:agree
+double-add        0.507 [0.495–0.508]               ×0.813    0.624 [0.624–0.624]         native:agree
+double-mul-add    1.5 [1.5–1.5]                     ×0.804    1.9 [1.9–1.9]               native:agree
+double-cmp        1.5 [1.5–1.7]                     ×0.793    1.9 [1.9–2.1]               native:agree
+long-add          0.308 [0.300–0.308]               ×0.660    0.467 [0.451–0.654]         native:agree
+defn-call-double  1.5 [1.5–1.5]                     ×0.132    11.2 [5.0–13.1]             native:agree
+defn-call-long    0.333 [0.333–0.336]               ×0.068    4.9 [4.6–5.1]               native:agree
+lazy-map-reduce   1.2 [1.2–1.2]                     ×0.057    21.0 [20.8–26.9]            native:agree
+hof-call          0.341 [0.333–0.341]               ×0.032    10.8 [3.8–16.0]             native:agree
+closure-call      0.437 [0.435–0.444]               ×0.029    15.1 [13.2–21.3]            native:agree
+stored values — a value built and stored through an atom every iteration; beside the rows above, not in the headline
+row               VS native ns [lo–hi]              ÷JVM      JVM ns [lo–hi]              answers
+stored-record     10694.8 [10524.2–10955.5]         ×449.1    23.8 [22.2–24.8]            native:agree
+stored-map2       8132.5 [7904.8–8208.8]            ×298.0    27.3 [25.7–28.8]            native:agree
+stored-vec2       5799.3 [5668.4–5824.3]            ×219.7    26.4 [26.0–28.9]            native:agree
+scoreboard: STORED GEOMEAN VS÷JVM ×308.7 · engine native · 3 rows · 3 processes a side · answers 3/3
+scoreboard: GEOMEAN VS÷JVM ×13.8 · engine native · 31 rows · 3 processes a side · answers 31/31
+rc=0
+== end 07:52:51 PM ET load 1.12 1.16 1.33
