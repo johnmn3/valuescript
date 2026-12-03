@@ -3,7 +3,7 @@ name vs.core/prog-h-lzcat2
 source src/vs/core.vs
 span sha256:3122192a35656febd093925baacbdff774c8bc89bc93123dad8171fce2d02000 552
 module fn fn.wasm sha256:ece26e532ec405a6483df4e419c92ffdea02d0b1bcc4712c89c567ea975a8ec0 429 kind=1
-module clo-256ba50da72f6acc clo-256ba50da72f6acc.wasm sha256:9745f3b00cb5327c744a874fd36635c90d0db70d67ae22c38c94d0b72e3e8a7d 3341 kind=1 cid=clo-256ba50da72f6acc capc=2 argc=0
+module clo-256ba50da72f6acc clo-256ba50da72f6acc.wasm sha256:52c4d2f7607a5b53bb2bd32c0d6e7326976e2a3bc1635e96ccdd9f0e1ac77292 3551 kind=1 cid=clo-256ba50da72f6acc capc=2 argc=0
 leaf fn 0 "clo-256ba50da72f6acc"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-256ba50da72f6acc 0 "vs.core/rt-lzv"
@@ -20,19 +20,20 @@ leaf clo-256ba50da72f6acc 10 "clojure.lang.Seqable"
 leaf clo-256ba50da72f6acc 11 "seq"
 leaf clo-256ba50da72f6acc 12 "vs.core/prog-h-iface-method"
 leaf clo-256ba50da72f6acc 13 "vs.core/rt-map?"
-leaf clo-256ba50da72f6acc 14 "\x02:vs-type"
-leaf clo-256ba50da72f6acc 15 "vs.core/rt-nil"
-leaf clo-256ba50da72f6acc 16 "vs.core/-c2-get3"
-leaf clo-256ba50da72f6acc 17 " vs-jview"
-leaf clo-256ba50da72f6acc 18 "vs.core/rt-var-find"
-leaf clo-256ba50da72f6acc 19 "vs.core/rt-call1"
-leaf clo-256ba50da72f6acc 20 "vs.core/rt-cell-first"
-leaf clo-256ba50da72f6acc 21 "vs.core/rt-cell-rest"
-leaf clo-256ba50da72f6acc 22 "vs.core/prog-h-lzcat2"
-leaf clo-256ba50da72f6acc 23 "vs.core/frame-create"
-leaf clo-256ba50da72f6acc 24 "vs.core/rt-accnew"
-leaf clo-256ba50da72f6acc 25 "vs.core/rt-accpush"
-leaf clo-256ba50da72f6acc 26 "vs.core/rt-hof-at"
+leaf clo-256ba50da72f6acc 14 "vs.core/rt-sorted?"
+leaf clo-256ba50da72f6acc 15 "\x02:vs-type"
+leaf clo-256ba50da72f6acc 16 "vs.core/rt-nil"
+leaf clo-256ba50da72f6acc 17 "vs.core/-c2-get3"
+leaf clo-256ba50da72f6acc 18 " vs-jview"
+leaf clo-256ba50da72f6acc 19 "vs.core/rt-var-find"
+leaf clo-256ba50da72f6acc 20 "vs.core/rt-call1"
+leaf clo-256ba50da72f6acc 21 "vs.core/rt-cell-first"
+leaf clo-256ba50da72f6acc 22 "vs.core/rt-cell-rest"
+leaf clo-256ba50da72f6acc 23 "vs.core/prog-h-lzcat2"
+leaf clo-256ba50da72f6acc 24 "vs.core/frame-create"
+leaf clo-256ba50da72f6acc 25 "vs.core/rt-accnew"
+leaf clo-256ba50da72f6acc 26 "vs.core/rt-accpush"
+leaf clo-256ba50da72f6acc 27 "vs.core/rt-hof-at"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-jview
 inline vs.core/prog-h-lzchunk
@@ -40,4 +41,4 @@ inline vs.core/prog-h-lzcopy
 inline vs.core/prog-h-lzk
 inline vs.core/prog-h-lzstep
 layout value
-minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd cutoff=0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c
+minter 63aa10fb255a6be22d526d110ca5e8acdc6318b208ac2c144ec79f71a54aba41

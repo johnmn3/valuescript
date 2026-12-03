@@ -2,19 +2,20 @@ vs-record 1
 name vs.core/prog--keep--2
 source src/vs/core.vs
 span sha256:3208019777bcccd1ae28f3afa75e5b9b0146904b9d044aa9bf6e72bcedd8b92d 64
-module fn fn.wasm sha256:4d3f4c065eb252db855cb2e8629217801d5d13984cc2ff8e5c7c5703fb81afc7 1100 kind=1
+module fn fn.wasm sha256:4ef3213974edd440a47b736c3e5b998df879dae49ca02c8c61a6f06b72bb1f7e 1324 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/-c2-get3"
-leaf fn 8 " vs-jview"
-leaf fn 9 "vs.core/rt-var-find"
-leaf fn 10 "vs.core/rt-call1"
-leaf fn 11 "vs.core/prog-h-lzhof"
+leaf fn 5 "vs.core/rt-sorted?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 " vs-jview"
+leaf fn 10 "vs.core/rt-var-find"
+leaf fn 11 "vs.core/rt-call1"
+leaf fn 12 "vs.core/prog-h-lzhof"
 inline vs.core/prog-h-jview
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,d43e102a9ec9fff673685d2762c9a096f0deb0c704a17451f58822521353d32c
+minter 63aa10fb255a6be22d526d110ca5e8acdc6318b208ac2c144ec79f71a54aba41
