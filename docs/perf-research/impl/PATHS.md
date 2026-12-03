@@ -9,7 +9,9 @@ green; every number below has its receipt under `bench/perfc/runs-2026-12-02/imp
 How a number here was taken (the route, verified on the shipped pair before anything was built —
 `impl-paths/00-route-validate.txt`): the program is compiled on the wasmtime leg with the pair under test and linked
 over that pair's builder (`VS_LINK_CORE=0`), then run on the native engine with `vs-aot`, one op for 4 s, n 100000,
-under the box's exclusive lock. BEFORE and AFTER go through the same route.
+under the box's exclusive lock. BEFORE and AFTER go through the same route, on the same boot of the box: each receipt
+records the CPU model and the boot time (the route check itself, `00-route-validate.txt`, is from the afternoon's
+boot on the earlier host and is a route check only — none of its figures is a baseline).
 
 ## Status
 
@@ -41,12 +43,15 @@ under the box's exclusive lock. BEFORE and AFTER go through the same route.
 
 ## Unit A — Stage A, core.vs entries (ONE harvest, ONE probe pair)
 
-Written before building (2026-12-02 3:45 PM ET).
+Written before building (2026-12-02 3:45 PM ET). The expected column is relative: it was derived from profile shares
+and from timings taken that afternoon on another host (the VM was restarted at 7:10 PM ET onto a different CPU, Xeon
+2.10 GHz → 2.30 GHz, every row 17–41 % faster), so no absolute figure from before the restart is kept here. Every
+ns/op in the status table and in the results below is from the 7:10 PM ET boot, before and after alike.
 
 **What the entries pay today, read from the emitted native C** (`$XDG_CACHE_HOME/vs/aot/*/c/module.n.vs_2ecore.*.c`):
 a kernel tag test spelled `(= (type-byte c) 18)` is the tag inlined to a raw i32, then boxed, the literal boxed, and
 `prog:values-equal` called. A hit is a pointer compare; a MISS runs generic equality's whole ladder (the gate
-`eq-small-int`: 371 ns). Core's own helpers are built on such tests — `prog-h-struct?` (so `line-view?`,
+`eq-small-int`, a few hundred ns). Core's own helpers are built on such tests — `prog-h-struct?` (so `line-view?`,
 `file-range?`, `flat-map?`, `prog-h-iface-method`, `prog-h-jview`), `-atom?` / `-volatile?`, `prog-h-lzchunked?`,
 `prog-h-reduced?` — so an entry that asks them of a value that is none of those kinds pays one miss per question. The
 direct test available in core.vs today is a kernel row that answers a boolean box, tested inline: `rt-kvec?`,
@@ -57,20 +62,20 @@ lane owns is edited.
 
 | lever | forms changed | the direct arm | rows | expected | basis (share on main, `q.py`) |
 |---|---|---|---|---|---|
-| nth-direct-leaf (a) | `prog--nth--2`, `prog--nth--3` | INT32 index: `rt-kvec?` → `vector-nth2`; `rt-text?` → `rt-str-char-at`; `rt-tuple?` → `tuple-nth`; else the ladder as it was | char-at-0 | 772 → about 390 (−50 %) | values-equal 47.9 % of the row (two tag misses) + the skipped index and receiver tests 5.7 % |
-| | | | char-scan | 1,168 → about 820 (−30 %) | 29.2 % + about 3 %; the walk from byte 0 (23 %) stays until Stage B |
+| nth-direct-leaf (a) | `prog--nth--2`, `prog--nth--3` | INT32 index: `rt-kvec?` → `vector-nth2`; `rt-text?` → `rt-str-char-at`; `rt-tuple?` → `tuple-nth`; else the ladder as it was | char-at-0 | about −50 % | values-equal 47.9 % of the row (two tag misses) + the skipped index and receiver tests 5.7 % |
+| | | | char-scan | about −30 % | 29.2 % + about 3 %; the walk from byte 0 (23 %) stays until Stage B |
 | | | | vec-nth | about 0 | the vector arm was first and a hit already |
-| get-door (a) | `prog--get--2`, `prog--get--3`, `-c2-get3` | INT32 key over a kernel hash map that is no set and no deftype's map → `rt-hm-get3`; `-c2-get3`: a kernel map first, `prog-h-ident-key?` not asked of a keyword or an INT32 | map-get-int | 2,900 → about 1,750 (−40 %) | iface-method 4.1 + line-view? 8.6 + tuple? 3.5 + ident-key? 26.6 = 42.8 %, less the door's four rows |
+| get-door (a) | `prog--get--2`, `prog--get--3`, `-c2-get3` | INT32 key over a kernel hash map that is no set and no deftype's map → `rt-hm-get3`; `-c2-get3`: a kernel map first, `prog-h-ident-key?` not asked of a keyword or an INT32 | map-get-int | about −40 % | iface-method 4.1 + line-view? 8.6 + tuple? 3.5 + ident-key? 26.6 = 42.8 %, less the door's four rows |
 | | | | kw-lookup | about 0 | the keyword door is unchanged |
-| seq-entry-kind-first (a) | `prog--first`, `prog--next`, `prog--rest`, `prog--seq`, `vs-first` | a kernel LIST root → `list-peek-arm` / `rt-seq-from`; a kernel VEC root → its element 0; a delayed seq skips the java.util / Seqable probe | list-first-only | 1,714–2,001 → about 250–300 (−85 %) | `prog--first` 96.8 % of the gate; the arm keeps two rows, `lpeek` 3.5 % and its scope |
-| | | | list-next-only | 3,222–3,589 → about 2,100 (−39 %) | lzchunked? 25.2 + iface-method 9.1 + values-equal 5.1; `list_rest` and its seal (27 %) stay (P5 ruling) |
-| | | | list-walk | 5,767 → about 3,000 (−48 %) | first: 29.5 of its 31.8 points; next: 19.2 of its 46.1 |
+| seq-entry-kind-first (a) | `prog--first`, `prog--next`, `prog--rest`, `prog--seq`, `vs-first` | a kernel LIST root → `list-peek-arm` / `rt-seq-from`; a kernel VEC root → its element 0; a delayed seq skips the java.util / Seqable probe | list-first-only | about −85 % | `prog--first` 96.8 % of the gate; the arm keeps two rows, `lpeek` 3.5 % and its scope |
+| | | | list-next-only | about −39 % | lzchunked? 25.2 + iface-method 9.1 + values-equal 5.1; `list_rest` and its seal (27 %) stay (P5 ruling) |
+| | | | list-walk | about −48 % | first: 29.5 of its 31.8 points; next: 19.2 of its 46.1 |
 | | | | vec-seq-walk | −5 to −15 % | iface-method under first / next of a cell; unknown until measured |
 | seq-entry-kind-first (c) | `prog-h-lzixc` | the class-name compare once per chunk | vec-seq-walk | −4.9 % | values-equal on the class name under lzixc |
-| deref-atom-first | `deref` | the atom / volatile test before the future test | atom-deref | 875 → about 810 (−7.5 %) | `prog-h-vfuture?` 7.53 % |
+| deref-atom-first | `deref` | the atom / volatile test before the future test | atom-deref | about −7.5 % | `prog-h-vfuture?` 7.53 % |
 | | | | multimethod-call | −0.9 % | 0.87 % |
 | reset-direct-write | `prog--reset!--2` | an atom or volatile with no aux map: peek, write, retire, mark inline under the pin — no closure found by name, no guarded region | atom-reset, atom-reset-small (gates) | −17 to −25 % | GEOMEAN-LEVERS §4.2 P8 (the 82d7 profile): `rt-var-find` 12–17 % + the wrapper 5.6–7.6 points; no profile on main — unknown until measured |
-| vec-reduce-kernel (b) | `prog-h-reduced?`, `prog--reduce--3`, `prog--reduce--2` | a number, nil and a kernel root are no Reduced (three boolean rows before the boxed-constant compare); a kernel VEC root reaches the items loop without the struct-family probes | reduce-fn (gate) | 1,526 → about 1,050 (−30 %) | `prog-h-reduced?` 37.1 % of the generic path (82d7 profile) |
+| vec-reduce-kernel (b) | `prog-h-reduced?`, `prog--reduce--3`, `prog--reduce--2` | a number, nil and a kernel root are no Reduced (three boolean rows before the boxed-constant compare); a kernel VEC root reaches the items loop without the struct-family probes | reduce-fn (gate) | about −30 % | `prog-h-reduced?` 37.1 % of the generic path (82d7 profile) |
 
 **The behaviours each direct arm must keep** (pinned in `test/vs/paths_direct_entries_test.vs`, and checked before
 the build by `bench/perfc/paths_hand.clj check`, which runs each arm written by hand against the shipped entry over
