@@ -72,3 +72,8 @@ The end-to-end verdict for each lever that had a not-improved step (step-wise di
 | T5  | ×1.81 | ×1.90 | t5-eq-call-miss native ×0.75 |
 | T3/T6 | ×1.26 | ×1.29 | none |
 Open for a fix: P6 (whole lever) and P1's field-read rows; then map-assoc and t5-eq-call-miss if a 7-run re-measure on the landed pair still shows them.
+
+NOISE (same two pairs, same row, two 7-process settles in different rows files): vec-conj native ×0.96 vs ×1.68, map-assoc native
+×0.74 vs ×1.00, alloc-vec2 native ×0.91 vs ×1.01. A single row's verdict on this box is not evidence; act on a lever's geomean or a
+row that is slower at EVERY step and in every file that measures it. By that bar the open items are P6 (every step and the settle)
+and P1's field-read rows (record-field / p1-get-field at lv3→full and in the settle). map-assoc, t5-eq-call-miss, kw-lookup: noise.
