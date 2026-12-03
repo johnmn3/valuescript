@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/flat-map-shape
 source src/vs/core.vs
 span sha256:3c0b90796385aab8d8e3579ac58dabe26f373876c1f0a08908b136d5a4ec7948 597
-module fn fn.wasm sha256:730d8fcdb0253c17a3d1ede679e688ff1f5a7d1a8a06125cf09921cc04fe38cd 2692 kind=1
+module fn fn.wasm sha256:d8005209bdfe3931d04cd78d58f6761e74e4d034ea995594250cca0308161cd0 2909 kind=1
 module clo-1a5d0dd7e32281b0 clo-1a5d0dd7e32281b0.wasm sha256:3d053398bf3ec66ed2bcf3d801462862a35f9cd422ae008b6a2198e92f6f6806 378 kind=1 cid=clo-1a5d0dd7e32281b0 capc=1 argc=1
 leaf fn 0 " vs-flat-map-shape"
 leaf fn 1 "vs.core/rt-var-find"
@@ -29,16 +29,17 @@ leaf fn 21 "vs.core/materialise-text!"
 leaf fn 22 "vs.core/prog-h-str1"
 leaf fn 23 "vs.core/rt-str-hash32"
 leaf fn 24 "vs-lay-"
-leaf fn 25 "vs.core/rt-nil"
-leaf fn 26 "vs.core/rt-kw?"
-leaf fn 27 "vs.core/rt-sym?"
-leaf fn 28 "vs.core/prog--namespace--1"
-leaf fn 29 "vs.core/prog--name--1"
-leaf fn 30 "vs.core/prog--keyword--2"
-leaf fn 31 "vs.core/rt-str?"
-leaf fn 32 "vs.core/rt-kw-of"
-leaf fn 33 " vs-flat-map?"
-leaf fn 34 "clo-1a5d0dd7e32281b0"
+leaf fn 25 "vs.core/rt-scat-int"
+leaf fn 26 "vs.core/rt-nil"
+leaf fn 27 "vs.core/rt-kw?"
+leaf fn 28 "vs.core/rt-sym?"
+leaf fn 29 "vs.core/prog--namespace--1"
+leaf fn 30 "vs.core/prog--name--1"
+leaf fn 31 "vs.core/prog--keyword--2"
+leaf fn 32 "vs.core/rt-str?"
+leaf fn 33 "vs.core/rt-kw-of"
+leaf fn 34 " vs-flat-map?"
+leaf fn 35 "clo-1a5d0dd7e32281b0"
 leaf clo-1a5d0dd7e32281b0 0 "vs.core/rt-struct-shape"
 leaf clo-1a5d0dd7e32281b0 1 "values-equal"
 inline vs.core/flat-map-qname
@@ -46,4 +47,4 @@ inline vs.core/prog--keyword--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-shape-sig
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

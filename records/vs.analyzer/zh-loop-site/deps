@@ -14,6 +14,7 @@ reader-symbol-ns
 reader-symbol?
 reset!
 vs.analyzer/accumulator-2
+vs.analyzer/accumulator-4
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
@@ -21,6 +22,7 @@ vs.analyzer/zh-binds?
 vs.analyzer/zh-empty-lit?
 vs.analyzer/zh-guard
 vs.analyzer/zh-half
+vs.analyzer/zh-init-ok?
 vs.analyzer/zh-l
 vs.analyzer/zh-onto
 vs.analyzer/zh-read-ok?
@@ -29,3 +31,4 @@ vs.analyzer/zh-sym
 vs.analyzer/zh-tail-body
 vs.macros/add-binding-locals
 vs.macros/defn-core
+vs.reader-host/sym

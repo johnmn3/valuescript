@@ -1,13 +1,13 @@
 vs-record 1
 name vs.analyzer/zh-loop-site
 source src/vs/analyzer.vs
-span sha256:7291df89018787fa81d7228bd80ea5c217f4f5708f9e9717ff0019aa0462416e 2086
-module fn fn.wasm sha256:385675bb7351f82dd5a3e7beed2623fd1bb2d612abd0dcae6a78638d95a1e3f3 5755 kind=1
+span sha256:875092c602c23ac3208d304f596102f87af014147f145bd3e8d75c62594d274a 2515
+module fn fn.wasm sha256:1c6a16f2789920b936b64892dd6b8a3c9a6f2c6954a193408eb67abfd5125534 6115 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.macros/add-binding-locals"
-leaf fn 4 "vs.analyzer/form-set?"
+leaf fn 4 "vs.analyzer/zh-init-ok?"
 leaf fn 5 "vs.analyzer/reader-accum-new"
 leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "vs.analyzer/zh-read-ok?"
@@ -24,6 +24,10 @@ leaf fn 17 "vs.reader-host/sym"
 leaf fn 18 "vs.analyzer/accumulator-2"
 leaf fn 19 "vs.analyzer/make-list"
 leaf fn 20 "vs.analyzer/zh-guard"
+leaf fn 21 "vs.analyzer/form-set?"
+leaf fn 22 "if"
+leaf fn 23 "vector?"
+leaf fn 24 "vs.analyzer/accumulator-4"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-empty-lit?
 inline vs.analyzer/zh-half
@@ -31,4 +35,4 @@ inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 inline vs.analyzer/zh-sym
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

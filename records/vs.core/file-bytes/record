@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/file-bytes
 source src/vs/core.vs
 span sha256:3c48df51fa0c813172e4aa889ebc2a8e4cfff9a6186c22c1371a4677470ff150 825
-module fn fn.wasm sha256:f0390cdc16f29e36f674613df253482269b72644e1ce1a51993ca2c1cc21941d 2143 kind=1
+module fn fn.wasm sha256:5894e5e3ddb2e30df7d1062d36bc45b7b33532c4d62b425afed0e1fd2ef522d5 2360 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/rt-str1"
@@ -12,25 +12,26 @@ leaf fn 5 "vs.core/prog-h-str1"
 leaf fn 6 "wasi/path-read"
 leaf fn 7 "values-equal"
 leaf fn 8 " (No such file or directory)"
-leaf fn 9 "vs.core/rt-scat"
-leaf fn 10 "vs.core/rt-map0"
-leaf fn 11 "\x02:vs-type"
-leaf fn 12 "java.io.FileNotFoundException"
-leaf fn 13 "vs.core/rt-passoc"
-leaf fn 14 "\x02:message"
-leaf fn 15 "file-bytes: "
-leaf fn 16 ": errno "
-leaf fn 17 "vs.core/prog--str--4"
-leaf fn 18 "java.io.IOException"
-leaf fn 19 "throw-error"
-leaf fn 20 "vs.core/rt-strlen"
-leaf fn 21 "vs.core/rt-blob-off"
-leaf fn 22 "vs.core/rt-acc-sized"
-leaf fn 23 "mmap/u8"
-leaf fn 24 "vs.core/rt-accpush"
-leaf fn 25 "vs.core/rt-arr-kind!"
+leaf fn 9 "vs.core/rt-scat-int"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/rt-map0"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "java.io.FileNotFoundException"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "\x02:message"
+leaf fn 16 "file-bytes: "
+leaf fn 17 ": errno "
+leaf fn 18 "vs.core/prog--str--4"
+leaf fn 19 "java.io.IOException"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.core/rt-strlen"
+leaf fn 22 "vs.core/rt-blob-off"
+leaf fn 23 "vs.core/rt-acc-sized"
+leaf fn 24 "mmap/u8"
+leaf fn 25 "vs.core/rt-accpush"
+leaf fn 26 "vs.core/rt-arr-kind!"
 inline vs.core/prog--str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

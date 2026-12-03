@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
 span sha256:dafbaa0b01706d31e85551caa0393edaec98a2d6a4a65f122dbb54b3f8eee334 3969
+order 1000000
 module fn fn.wasm sha256:74a3e48a95f32fb4166ac64466131bc0a035a23255a6178bb36761b4b3e25c94 3947 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-set?"
@@ -29,4 +30,4 @@ leaf fn 22 "vs.core/struct-get-arm"
 leaf fn 23 "vs.core/rt-call3"
 leaf fn 24 "vs.core/coll-get-rest"
 layout value collection
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691 cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

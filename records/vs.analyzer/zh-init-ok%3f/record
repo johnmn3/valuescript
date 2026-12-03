@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/zh-init-ok?
+source src/vs/analyzer.vs
+span sha256:205653f7c2e91b579d3f390ed9fda211ffb6a1c8fdc8d9cdbbf3f8cbf39b266a 352
+module fn fn.wasm sha256:4a56bb0caf2a9a181de391efba629398f36498dd839445d8adadac4fb436f0ba 1550 kind=1
+leaf fn 0 "vs.analyzer/zh-empty-lit?"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/zh-binds?"
+inline vs.analyzer/f1-local?
+layout value
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

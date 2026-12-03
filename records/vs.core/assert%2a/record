@@ -2,23 +2,24 @@ vs-record 1
 name vs.core/assert*
 source src/vs/core.vs
 span sha256:a32681518d63e2e61ce886112dd3206bd208aef767b6c3a300a9b40555a03ffc 189
-module fn fn.wasm sha256:94948bf9f3a6e34c62ce976989bffc785df2d3c04423f2329a624ccf0c3fcf11 1249 kind=1
+module fn fn.wasm sha256:cfe606f9e2dc2f687eed760825def0ca9e9955f5ddf8b68f883f979244b7e44c 1466 kind=1
 leaf fn 0 "*assert*"
 leaf fn 1 "vs.core/rt-dyn"
 leaf fn 2 "Assert failed: "
 leaf fn 3 "vs.core/rt-text?"
 leaf fn 4 "vs.core/rt-num?"
-leaf fn 5 "vs.core/rt-str1"
-leaf fn 6 "vs.core/prog-h-str1"
-leaf fn 7 "vs.core/rt-scat"
-leaf fn 8 "vs.core/rt-map0"
-leaf fn 9 "\x02:vs-type"
-leaf fn 10 "java.lang.AssertionError"
-leaf fn 11 "vs.core/rt-passoc"
-leaf fn 12 "\x02:message"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.core/rt-nil"
+leaf fn 5 "vs.core/rt-scat-int"
+leaf fn 6 "vs.core/rt-str1"
+leaf fn 7 "vs.core/prog-h-str1"
+leaf fn 8 "vs.core/rt-scat"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.AssertionError"
+leaf fn 12 "vs.core/rt-passoc"
+leaf fn 13 "\x02:message"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-nil"
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1

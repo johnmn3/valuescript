@@ -1,13 +1,14 @@
 vs-record 1
 name vs.core/prog--str--2
 source src/vs/core.vs
-span sha256:67c357224ace085f7476fd3f427429ca73134988204a8389218ca79176ac134a 109
-module fn fn.wasm sha256:57839b2ab53cff97b10be42bef442a01994b426f7ebcb063ee04fbdfee087adf 823 kind=1
+span sha256:6c7de7283d6f73dc1b8cce6f4def42acfec2fbd51b7cab9c54e3d01b8979de3e 178
+module fn fn.wasm sha256:19ae94c8f84974b1aad64ec1ab2feefd3c6fbc7daa88ac93d89063b7e56a177b 1054 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"
-leaf fn 2 "vs.core/rt-str1"
-leaf fn 3 "vs.core/prog-h-str1"
-leaf fn 4 "vs.core/rt-scat"
+leaf fn 2 "vs.core/rt-scat-int"
+leaf fn 3 "vs.core/rt-str1"
+leaf fn 4 "vs.core/prog-h-str1"
+leaf fn 5 "vs.core/rt-scat"
 inline vs.core/prog-h-str1n
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691
+minter 351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
