@@ -1,18 +1,17 @@
 vs-record 1
 name vs.analyzer/zh-walk-top
 source src/vs/analyzer.vs
-span sha256:671d9e1f1de6d9f2e9eead963b22988d6f709446dea746632f28a6b68e70fd48 201
-module fn fn.wasm sha256:e79ed8b01bc91197326f8b537ba197c218f51f677c3e9a537ab0fe4e4274d43d 813 kind=1
-leaf fn 0 "vs.analyzer/zh-helpers"
+span sha256:df8a4c34b3f3ba8da3e02f11e9fba50bbf14facbcbab0ba6d4cc5e12603412cb 175
+module fn fn.wasm sha256:76f960e7686d5d892f3bde4fb2e785d391830a0e9d934d8b1c8582c98944be43 770 kind=1
+leaf fn 0 "vs.analyzer/zh-site-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
-leaf fn 3 "vs.analyzer/zh-site-vars"
-leaf fn 4 "vs.analyzer/zh-n"
-leaf fn 5 "vs.analyzer/zh-top"
-leaf fn 6 "vs.analyzer/f1-top-name"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/make-vector"
-leaf fn 9 "vs.analyzer/zh-walk"
+leaf fn 3 "vs.analyzer/zh-n"
+leaf fn 4 "vs.analyzer/zh-top"
+leaf fn 5 "vs.analyzer/f1-top-name"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/zh-walk"
 inline vs.analyzer/f1-locals0
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b cutoff=c440d10e96da65430f927ed8d69ce73f49d974b9a9e9a9b9352892c9a3b04b4f,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955

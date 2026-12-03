@@ -2,7 +2,6 @@ nil?
 reset!
 vs.analyzer/f1-locals0
 vs.analyzer/f1-top-name
-vs.analyzer/zh-helpers
 vs.analyzer/zh-n
 vs.analyzer/zh-site-vars
 vs.analyzer/zh-top

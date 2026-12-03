@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-leg-coerce
 source src/vs/macros.vs
-span sha256:3b2660fe28afff5a40b24e64bf18fd51d14366b5696eb22e013f914e269bd7a0 386
-module fn fn.wasm sha256:f49fd35718a2187109b5945dc7a4b879f4a2312cec1bdd0e50558aa60159a74a 3279 kind=1
+span sha256:e07fb7de721e3f6bfd93b5646b2cd2784e1d3674298a757eecb4d9826c606fe7 831
+module fn fn.wasm sha256:2ccc61e1a8312c290325871fe1ba41a8b56354972de42e3f3b1d11258c388ee1 4125 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 ""
@@ -20,9 +20,11 @@ leaf fn 13 "boolean"
 leaf fn 14 "int64"
 leaf fn 15 "num-long"
 leaf fn 16 "vs.core"
+leaf fn 17 "float64"
+leaf fn 18 "double"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,564b3c62b9507ea3ab24dfab091b9339a5f2ec9eb1c149aad28cc207b1893089,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1
+minter 97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955

@@ -1,35 +1,17 @@
 vs-record 1
 name vs.analyzer/f6-c9-site
 source src/vs/analyzer.vs
-span sha256:9a31e3bf932683dc793a7e79cee7be703258b334d240914ae29c7be8d2b3319b 1659
-module fn fn.wasm sha256:daca8c6806043b8ee4c42a30515d764a0a1a719ca6f8815931fe03d9c5397d1f 7303 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 " c9-off"
-leaf fn 3 "values-equal"
-leaf fn 4 "reduce"
-leaf fn 5 "vs.analyzer/f1-core-head?"
-leaf fn 6 "--vs-redef/"
-leaf fn 7 "str"
-leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 9 "vs.macros/f6-hint"
-leaf fn 10 "vs.analyzer/f6-c9-rf-code"
-leaf fn 11 "vs.macros/f6-reduced-scan"
-leaf fn 12 "vs.analyzer/f6-c9-chain"
-leaf fn 13 "vs.analyzer/f6-c9-eduction-form"
-leaf fn 14 "vs.analyzer/f6-c9-refused-stage?"
-leaf fn 15 "vs.analyzer/f6-c9-emit"
-leaf fn 16 "vs.analyzer/f6-c9-xsum-form"
-leaf fn 17 "frequencies"
-leaf fn 18 "group-by"
-leaf fn 19 "fn"
-leaf fn 20 "fn*"
-leaf fn 21 "vs.analyzer/f1-purity"
-leaf fn 22 "pure"
-leaf fn 23 "vs.analyzer/f1-arg-purity"
-leaf fn 24 "count"
-inline vs.analyzer/f1-local?
-inline vs.analyzer/f1-step-pure?
-inline vs.analyzer/f6-c9-core?
+span sha256:c04db45a3e8e8983c482bc659e77f763ef6552785bf10b14df1633a0a2c443a2 184
+module fn fn.wasm sha256:308d43c8eb2bac5af68d633844337ebb40f22c19b8a0e4ac5e6f48d1faeb93ac 1573 kind=1
+leaf fn 0 "vs.analyzer/f6-c9-site*"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/accumulator-1"
+leaf fn 4 "vs.analyzer/f6-c9-guard-head?"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/zh-sp-fallback"
+leaf fn 8 "vs.analyzer/zh-guard"
+inline vs.analyzer/f6-c9-heads
 layout value
-minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,73daa792ef1ee34aaeb792acb21eda8d55942deb8b4b2545558ae51b5db45db6,c63dec768bb25dfd0ff4ea98326266f58679ebf0e80252c079fb11b76fffb393,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955
