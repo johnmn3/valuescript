@@ -354,5 +354,10 @@
 ;; THE REPL SNAPSHOT's point (toolchain/eval-snap.vs, its point named): every namespace loaded; main runs in every start
 (defn host-snap-point [] (System/getenv "VS_EVAL_ANY_SNAP_POINT"))
 (host-snap-point)
+;; what the load read of the bridge, dropped: the image is dumped with no bridge (vs.c repl_snap_kick), and vs.host keeps
+;; the announced families (VS_HOST_OPS) in an atom once read. MEASURED before (box, a pty, 2026-12-02): the image kept
+;; the dump's "proc,net,fetch,timer,sql" — no tty — so the host ran its plain loop on a terminal: the prompt, then no
+;; key read and no C-c, until killed (the snapshot started from a pipe worked)
+(reset! host/-served nil)
 
 (main *command-line-args*)

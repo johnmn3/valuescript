@@ -1234,7 +1234,7 @@ static int snap_wasmtime(char *out, size_t n) {
 }
 static int snap_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
 /* what the image's initialisation may read: every VS_* / VALUESCRIPT_* / XDG_* variable, HOME, TMPDIR and
- * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM) left out */
+ * LIB_CHAIN_SKIP (bin/vs's -e key), sorted; vs.c's own (VS_FRONT, VS_MESH_PREOPEN, VS_E_FORM, VS_REPL_SNAP_SYNC) left out */
 static char *snap_env(void) {
   size_t n = 0, len = 1;
   for (char **e = environ; *e; e++) n++;
@@ -1242,7 +1242,8 @@ static char *snap_env(void) {
   size_t k = 0;
   for (char **e = environ; v && *e; e++) {
     const char *s = *e;
-    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10)) continue;
+    if (!strncmp(s, "VS_FRONT=", 9) || !strncmp(s, "VS_MESH_PREOPEN=", 16) || !strncmp(s, "VS_E_FORM=", 10) ||
+        !strncmp(s, "VS_REPL_SNAP_SYNC=", 18)) continue;   /* how a build runs, not what it reads */
     if (!strncmp(s, "VS_", 3) || !strncmp(s, "VALUESCRIPT_", 12) || !strncmp(s, "XDG_", 4) || !strncmp(s, "HOME=", 5) ||
         !strncmp(s, "TMPDIR=", 7) || !strncmp(s, "LIB_CHAIN_SKIP=", 15)) { v[k++] = *e; len += strlen(s) + 1; }
   }
@@ -1803,11 +1804,21 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   }
   fflush(stdout);
   fflush(stderr);
+  /* VS_REPL_SNAP_SYNC=1 (the engine pack, toolchain/engine-prebuilt/build-and-pack.sh): this start waits for the build
+   * and its four intermediate modules are kept, so the pack harvests their native objects and a user's first REPL start
+   * builds its images with no compile (John 2026-12-02: the REPL snapshot's objects belong in the pack) */
+  const char *sy = getenv("VS_REPL_SNAP_SYNC");
+  int sync = sy && !strcmp(sy, "1");
   pid_t pid = fork();
   if (pid < 0) { rmdir(lock); return; }
-  if (pid > 0) return;   /* this start goes on to the entry's host; the build is detached */
-  setsid();
-  if (fork() != 0) _exit(0);
+  if (pid > 0) {   /* this start goes on to the entry's host; the build is detached, or waited for when sync */
+    if (sync) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+    return;
+  }
+  if (!sync) {
+    setsid();
+    if (fork() != 0) _exit(0);
+  }
   { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
   if (nice(10) < 0) {}
   char lg[PATH_MAX + 200], aot[PATH_MAX + 16], ew[PATH_MAX + 220], tool[PATH_MAX + 64], vsb[PATH_MAX + 16];
@@ -1864,16 +1875,20 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     { char *bv[] = {aot, "--dir", "/::/", ew, "bake-image", w, nm, dump, bak, (char *) POINTS[k], 0}; ok = ok && snap_step(log, 0, bv); }
     { char *dv[] = {aot, "--build", bak, 0}; ok = ok && snap_step(log, sop, dv); }
     ok = ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img);
-    unlink(ins); unlink(dump); unlink(bak); unlink(sop);
+    if (!sync) { unlink(ins); unlink(bak); }   /* sync: kept for the pack's harvest */
+    unlink(dump); unlink(sop);
     dprintf(log, "%s: %s\n", NAMES[k], ok ? "imaged" : "FAILED");
   }
   unlink(ew);
   char now[41] = "";
   ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
+  /* `from` is written for a failure too: the kick above skips (commit, from) already tried, and without it a failed build
+   * started again at every REPL start, a clang compile beside each one (read from this code 2026-12-02 after John's Mac
+   * REPL start went 160 -> 330 ms) */
   { char want[2 * PATH_MAX + 8], fr[PATH_MAX + 192];
     snprintf(fr, sizeof fr, "%s/from", dir);
     snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
-    ok = ok && put_file(fr, want); }
+    if (!put_file(fr, want)) ok = 0; }
   { char fail[64];
     snprintf(f, sizeof f, "%s/commit", dir);
     snprintf(fail, sizeof fail, "%s%s\n", head, ok ? "" : " failed");

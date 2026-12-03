@@ -1,0 +1,9 @@
+# Build outputs never live in the source tree (John 2026-12-02: the repo was 751 MB, 406 MB of it compiler pairs and
+# module builds committed under specs/fold-fix by the November probe rounds, read by nothing). A probe's binaries go to
+# an artifacts branch (as r8-artifacts/* do), named in the probe's notes by commit and path.
+*.wasm
+*.cwasm
+*.names
+*.symtab
+*.modules
+*.so
