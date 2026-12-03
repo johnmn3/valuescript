@@ -2724,7 +2724,7 @@
           bail (if (>= (jw/w5-hold-fi env) 0) (d-hold-form cx env row) row)]
       (d-long-checked cx node op lc
                       (cu/dsl-list3 'wasm/do
-                                    (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 1) env host-type)))
+                                    (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node (jw/w5-t1-x-idx node (jw/w5-t1-slot env))) env host-type)))
                                     (cu/dsl-list6 'wasm/if :- :i64 (d-guard-test-one ti)
                                                   (d-unbox-q t)
                                                   (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! lbx bail) 0)))

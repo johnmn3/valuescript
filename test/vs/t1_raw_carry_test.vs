@@ -94,3 +94,19 @@
   (is (= 70000 (deref-sum (atom 7) 10000)))
   (is (= 1.5 (deref-sum (atom 0.5) 3)))
   (is (thrown? NullPointerException (deref-sum (atom nil) 1))))
+
+;; THE CALL EDGE, EITHER SIDE (jit_wasm.vs w5-t1-x-idx, 2026-12-03): `(+ x acc)` is admitted as `(+ acc x)` is — the same
+;; answers, Clojure's, whichever side the accumulator is written on
+(defn- vec-sum-flip [v n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ (nth v i) acc)) acc)))
+(defn- proto-flip [t n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ (pm t i) acc)) acc)))
+(defn- deref-flip [a n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ @a acc)) acc)))
+
+(deftest the-accumulator-on-either-side
+  (let [v (vec (range 100000))]
+    (is (= 4999950000 (vec-sum-flip v 100000)))
+    (is (= java.lang.Long (class (vec-sum-flip v 100000)))))
+  (is (= 2.5 (vec-sum-flip [1 0.5 1] 3)))
+  (is (= (+ 4950 300) (proto-flip (T1. 3) 100)))
+  (is (= 70000 (deref-flip (atom 7) 10000)))
+  (is (thrown? NullPointerException (deref-flip (atom nil) 1)))
+  (is (thrown? ArithmeticException (vec-sum-flip [9223372036854775807 1] 2))))
