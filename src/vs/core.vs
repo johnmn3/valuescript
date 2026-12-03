@@ -304,6 +304,7 @@
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
 (declare rt-scat-int)   ;; str-concat-once (P7, 2026-12-02)
+(declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-xxh3-128!)   ;; RACE-NK VSF (box 2026-11-16): the ROW helpers' key hash for the flat map's order (race-nk/r7)
@@ -11434,7 +11435,8 @@
     (if (num-equals k 0)
       (rt-try1 f old)
       (if (num-equals k 1)
-        (rt-try2 f old x)
+        ;; `+` of two int32s (rt-swap-add2: one kernel row, nothing that throws) — swap-known-arith-entry (P8, 2026-12-03)
+        (let [s (rt-swap-add2 f old x)] (if (rt-nil? s) (rt-try2 f old x) s))
         (if (num-equals k 2)
           (rt-try3 f old x y)
           (rt-try0 (fn [] (prog-h-hof-apply f old x true))))))))

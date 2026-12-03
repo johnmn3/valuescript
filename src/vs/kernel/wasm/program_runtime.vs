@@ -29840,6 +29840,34 @@
          (wasm/when (wasm/= n 6) (wasm/return (box_bool (wasm/= w (wasm/i64-const "0x0000636f73736964")))))
          (wasm/when (wasm/= n 8) (wasm/return (box_bool (wasm/= w (wasm/i64-const "0x6e692d636f737361")))))
          (box_bool 0)))
+     ;; (vs.core/rt-swap-add2 f old x): `(swap! a + x)`'s new value when f is `+` (named `+` or vs.core/num-add, f_ksw's
+     ;; two spellings) and old and x are each a raw sub-64K scalar or an INT32 box — their sum, which two int32s cannot
+     ;; overflow, so nothing here throws; else 0 (nil: the caller applies f as before). swap-known-arith-entry (P8,
+     ;; 2026-12-03): before, every such swap applied `+` through rt-try2's guarded call. MEASURED before (GEOMEAN-LEVERS
+     ;; §4.2 P8): applying `+` 13.5 % of atom-swap, `+` read by name 9 %
+     (wasm/defn- ksw_iv [x]
+       (wasm/when (wasm/<= x 0) (wasm/return 0))
+       (wasm/when (wasm/<u x 65536) (wasm/return 1))
+       (wasm/when (wasm/>=u x (wasm/- (wasm/shl (wasm/memory-size) 16) 20)) (wasm/return 0))
+       (wasm/= (wasm/i32-load x) -791621423))
+     (wasm/defn rk_swap_add2 {:export "prog:vs.core/rt-swap-add2"} [f old x]
+       (wasm/let [nm 0 n 0]
+         (wasm/when (wasm/zero? (ksw_iv old)) (wasm/return 0))
+         (wasm/when (wasm/zero? (ksw_iv x)) (wasm/return 0))
+         (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
+         (wasm/when (wasm/i32-load f :offset 16) (wasm/return 0))
+         (wasm/set! nm (wasm/i32-load f :offset 20))
+         (wasm/when (wasm/zero? nm) (wasm/return 0))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+         (wasm/set! n (kernel/string_length nm))
+         (wasm/if (wasm/= n 15)
+           (wasm/do
+             (wasm/when (wasm/not= (ksw_word nm 0 8) (wasm/i64-const "0x2f65726f632e7376")) (wasm/return 0))
+             (wasm/when (wasm/not= (ksw_word nm 8 7) (wasm/i64-const "0x006464612d6d756e")) (wasm/return 0)))
+           (wasm/do
+             (wasm/when (wasm/not= n 1) (wasm/return 0))
+             (wasm/when (wasm/not= (wasm/bit-and (pg_string_byte_at nm 0) 255) 43) (wasm/return 0))))
+         (n_arith old x 0 0)))
      (wasm/defn f1137 {:export "prog:vs.core/rt-str-all"} [it k n]
        (pstr_all it (uzp k) (uzp n)))
      ;; a fresh empty kernel map ($khm0) · (is x's canonical key in kernel map m — $k7kp: the key minted, tested, freed
