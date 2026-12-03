@@ -306,7 +306,7 @@
 (declare rt-scat-int)   ;; str-concat-once (P7, 2026-12-02)
 (declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
 (declare rt-int-key?)   ;; int-key-door (2026-12-03)
-(declare rt-rec-struct? rt-struct-with prog-h-rec-mat prog-h-rec-assoc)   ;; P1 record-struct (2026-12-03)
+(declare rt-rec-struct? rt-struct-with prog-h-rec-mat prog-h-rec-assoc prog-h-rec-key)   ;; P1 record-struct (2026-12-03)
 (declare rt-swap-own-kind)   ;; prog-h-state-own? (2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
@@ -18104,7 +18104,7 @@
 (defn prog-h-struct-get [s k not-found]
   (if (= k :vs-type)
     (prog-h-struct-type s)
-    (let [kn (prog-h-struct-key k)]
+    (let [kn (if (rt-rec-struct? s) (prog-h-rec-key k) (prog-h-struct-key k))]
       (if (rt-nil? kn)
         not-found
         (let [i (rt-struct-index s kn)]
@@ -18144,10 +18144,15 @@
 ;; record struct and the record map of the same entries are one value: `=`, one hash, one key.
 (defn prog-h-rec-mat [s]
   (let [e (prog-h-struct-entry s)] (rt-call1 (-c2-nth2 e 2) s)))
+;; the field a key names in a RECORD: only an unqualified keyword's text — the record map's keys are those keywords, so a
+;; string "x" or a qualified :n/x is no field there (nil), where a deftype's struct also answers a string's
+(defn prog-h-rec-key [k]
+  (if (rt-kw? k) (if (rt-nil? (prog--namespace--1 k)) (prog--name--1 k) (rt-nil)) (rt-nil)))
 ;; assoc of a record struct: a declared field (a keyword naming one) is a new struct with that field (rt-struct-with); any
 ;; other key the record map's assoc — a record with that key past its fields
 (defn prog-h-rec-assoc [s k v]
-  (let [i (if (rt-kw? k) (rt-struct-index s (prog--name--1 k)) -1)]
+  (let [kn (prog-h-rec-key k)
+        i (if (rt-nil? kn) -1 (rt-struct-index s kn))]
     (if (< i 0) (rt-passoc (prog-h-rec-mat s) k v) (rt-struct-with s i v))))
 (defn prog-h-rec-shape! [qname names types mk]
   (let [id (rt-shape-register (prog-h-shape-sig qname names types) names types)

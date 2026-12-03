@@ -63,3 +63,19 @@
     (is (= 55 (reduce + (vals b))))
     (is (= b (map->Big (into {} b))))
     (is (= 10 (:j b)))))
+
+(deftest only-its-keywords-name-its-fields
+  (let [p (->Pt 1 2)]
+    (is (nil? (get p "x")))
+    (is (nil? (get p :other/x)))
+    (is (= 1 (get (assoc p :other/x 5) :x)))
+    (is (= 5 (get (assoc p :other/x 5) :other/x)))
+    (is (= 3 (count (assoc p "x" 9))))))
+
+(defrecord Dbl [^double d ^long n])
+(deftest a-hinted-field-reads-back-as-written
+  (let [r (->Dbl 2 3)]
+    (is (= 2.0 (:d r)))
+    (is (double? (:d r)))
+    (is (= 3 (:n r)))
+    (is (= r (map->Dbl {:d 2.0 :n 3})))))
