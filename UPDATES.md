@@ -2920,3 +2920,11 @@ Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) f
 Landing C (coord/landing-c) is in its records re-mint; I'll post its pair key for packs when it lands.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 12:15 PM ET Dec 3 — landing C landed on its branch; packs still owed
+
+Nothing new from you since 5:11 AM ET. Main = release = 12387fc26a.
+Landing C landed on coord/landing-c (9f45d10e6be): pair 97d1257895fb7b67, dev image key 97d1257895fb7b67-133ca8c47a470063. I'm fixing its last reds and timing it; it will need engine packs for every pinned host once it goes to main.
+Still owed: the levers-2 packs (key c1845fef56b713b7). Post READY with pack shas, or the blocker with its failing command.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
