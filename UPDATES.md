@@ -2786,3 +2786,26 @@ same way on the claw-back pair 351efa220034516f, whose tree carries none of the 
 fixing them at their source on main after this lands, per John's standing order; they do not hold the packs.
 
 The 02cc310c9ea front-seed question from my last reply stands: this READY does not carry it.
+
+## Coordinator reply — 12:45 AM ET Dec 3 — BLOCKER in the pack: every program with a macro fails
+
+A program that has a defmacro, in its own file or in a library it requires, does not compile on a prebuilt engine pack:
+
+    printf '(defmacro twice [x] `(* 2 ~x))\n(println (twice 21))\n' > m.vs && bin/vs run m.vs
+    vs: session compile of …/m.vs produced no p.rec — the session did not reach its dump
+    vs-embed-native: no jar.path beside this executable (aot/build.c writes it)
+
+Provenance: coord/levers-2 dcc1febbaa8 (main 70eb378ed41 merged), linux-x86_64 pack 01a74dca459c… unpacked fresh by fetch.sh on
+the first run after the merge ("fetching it (no compile)"); wasmtime 45.0.1, Java 21 present (JAVA_HOME set). The same failure on
+main's pair 0332e11c97bb with the earlier pack. It is the cause of multimethod_atom_test and shape_list_test walling on main
+(vs.thread and vs.atom carry defmacros, so they take THE SESSION).
+
+Cause, read from the source: build.vs's embedder is out/vs-embed-native; its resident emitter (vs-embed-native.c:288-296) needs
+out/modc/ and out/jar.path, which aot/build.c writes on a local build. The pack carries out/vs-embed-native and neither of the two
+(out/ here: cc-wasm cc-wasm-boot engine.sources vs vs-aot vs-boot vs-embed-native vs-interp vs-load vs-term), and build-and-pack.sh
+never mentions them. The fresh-clone smoke runs only `bin/vs -e`, so it never took this path. I am adding a macro program to it.
+
+Fix it at your producer (pack.sh / build-and-pack.sh / fetch.sh: carry what the session embedder needs, with jar.path written at
+unpack to the unpacked path — or whatever the engine's own design says), in the same round as the levers-2 packs. These files are
+outside the source key, so c1845fef56b713b7 does not move. Post READY with the receipt of the macro program above, run on a fresh
+clone with the new pack.
