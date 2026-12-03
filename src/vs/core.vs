@@ -306,7 +306,7 @@
 (declare rt-scat-int)   ;; str-concat-once (P7, 2026-12-02)
 (declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
 (declare rt-int-key?)   ;; int-key-door (2026-12-03)
-(declare rt-rec-struct? rt-struct-with prog-h-rec-mat prog-h-rec-assoc prog-h-rec-key)   ;; P1 record-struct (2026-12-03)
+(declare rt-rec-struct? rt-struct-with prog-h-rec-mat prog-h-rec-assoc prog-h-rec-key rt-rec-kw-get)   ;; P1 record-struct (2026-12-03)
 (declare rt-swap-own-kind)   ;; prog-h-state-own? (2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
@@ -3412,6 +3412,12 @@
     (if (if (rt-kw? k) false (if (rt-int-key? k) false (if (prog-h-tuple? k) false (prog-h-ident-key? k))))
       (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
       (rt-hm-get3 coll k not-found))
+  ;; A RECORD STRUCT's field by an unqualified keyword (P1, validation 2026-12-03): one kernel read, the keyword's text in
+  ;; place (program_runtime rt-rec-kw-get); nil for anything else, which takes the arms below — the tb-26 arm answers a
+  ;; nil field, a key no field names and :vs-type as before. MEASURED before: (:a r) 4,042 ns (record-field, lever_rows)
+  (let [rv (rt-rec-kw-get coll k)]
+   (if (not (rt-nil? rv))
+    rv
   (if (line-view? coll)
     (line-view-get coll k not-found)
     (if (prog-h-tuple? coll)
@@ -3443,7 +3449,7 @@
              ;; before (2026-11-18, the matrix): (get-in {:x h} [:x :a]) nil and (update h :a inc) threw for a map deftype
              ;; whose (get h :a) answered 1. A field read never comes here: (.-f x) is prog-h-dot-get (analyzer.vs)
              (if (= tb 26) (if (rt-rec-struct? coll) (struct-get-arm coll k not-found) (if (flat-map? coll) (flat-map-get coll k not-found) (let [f (prog-h-iface-method coll "clojure.lang.ILookup" "valAt")] (if (rt-nil? f) (struct-get-arm coll k not-found) (rt-call3 f coll k not-found)))))   ;; P1: a record struct by its fields · RACE-NK FLAT U1
-               (coll-get-rest coll k not-found)))))))))))
+               (coll-get-rest coll k not-found)))))))))))))
 
 ;; a delayed carrier / cell walks its index: a linked program's 2-arg `nth` lands HERE (the link aliases the
 ;; bare `nth` to this member), and `coll-nth-total` does not read lazy carriers. The array reps (the compiler's

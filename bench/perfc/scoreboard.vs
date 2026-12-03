@@ -272,7 +272,7 @@
                                             (if (> unrated 0) (str " (" unrated " unrated: VS read 0 ns)") "")
                                             " · " k " processes a side · answers " agree "/" (count (:names t)))}))
                             engines))]
-      (println "scoreboard: prim_rows ·" at)
+      (println (str "scoreboard: " pns " (" prog ") ·") at)
       (println "  machine:" (machine) "· load" load0 "→" load1)
       (println "  tree:" commit "· builder" bsha (if pair "(probe pair)" "(the tree's shipped pair)") "·" jv)
       (doseq [e engines]

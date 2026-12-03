@@ -27339,6 +27339,29 @@
      (wasm/defn- rec_mat_key [] (mklit (wasm/i64-const "0x2d6365722d737620") (wasm/i64-const "0x74616d") 11))   ;; " vs-rec-mat"
      (wasm/defn- rec_mat [x] (pcall1 (fm_hook (rec_mat_key)) x))
      (wasm/defn rt_recsp {:export "prog:vs.core/rt-rec-struct?"} [x] (box_bool (recp x)))
+     ;; (vs.core/rt-rec-kw-get s k) — (get s k) of a RECORD struct s and an unqualified keyword k naming one of its fields:
+     ;; the field, its name read in place from k's text (":name" @+24, its length @+16) — no string minted, no hook. 0
+     ;; (nil) for anything else (s no record struct, k no keyword or a qualified one, no such field, a field holding nil):
+     ;; core's -c2-get3 then takes get's own path, whose answer is the same. MEASURED before (validation 2026-12-03, pair
+     ;; 108b46f9caca0f1a, bench/perfc/lever_rows.clj record-field): (:a r) 4,042 ns on native, against 705 ns when the
+     ;; record was a map — -c2-get3 reached the struct through five generic `=` of the type byte and the " vs-struct-get"
+     ;; hook, which minted the keyword's namespace and name as strings to find the field by name
+     (wasm/defn rt_rec_kw_get {:export "prog:vs.core/rt-rec-kw-get"} [s k]
+       (wasm/let [n 0 i 1 x 0]
+         (wasm/when (wasm/zero? (recp s)) (wasm/return 0))
+         (wasm/when (wasm/zero? (pkwp k)) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load k :offset 16))
+         (wasm/when (wasm/<u n 2) (wasm/return 0))
+         ;; ":ns/name" names no record field (the record map's keys are the unqualified keywords)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ k (wasm/+ 24 i))) 47) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/set! x (kernel/shape_index_of (kernel/struct_shape s) (wasm/+ k 25) (wasm/- n 1)))
+         (wasm/when (wasm/< x 0) (wasm/return 0))
+         (sst_at s x)))
      ;; (vs.core/rt-struct-with s i v) — a NEW struct of s's shape, flags, type word and layout with field i v and every
      ;; other field s's (P1: assoc of a record struct's declared field). The header as struct_alloc writes it, the two
      ;; stamped words copied, then every field written once through $sst_put (its codes, its holds) before the block is
@@ -90597,9 +90620,10 @@
        (cbox_i32 (kernel/struct_shape s)))
      (wasm/defn sst_index {:export "prog:vs.core/rt-struct-index"} [s nm]
        (cbox_i32 (kernel/shape_index_of (kernel/struct_shape s) (str_flat nm) (kernel/string_length nm))))
-     (wasm/defn sst_get {:export "prog:vs.core/rt-struct-get"} [s i]
-       (wasm/let [x 0 sh 0 t 0]
-         (wasm/set! x (uzp i))
+     (wasm/defn sst_get {:export "prog:vs.core/rt-struct-get"} [s i] (sst_at s (uzp i)))
+     ;; field x (a raw index) of struct s as the program's value; 0 past the shape's count
+     (wasm/defn- sst_at [s x]
+       (wasm/let [sh 0 t 0]
          (wasm/set! sh (kernel/struct_shape s))
          (wasm/when (wasm/>=u x (kernel/shape_count sh)) (wasm/return 0))
          (wasm/set! t (kernel/shape_field_type sh x))
