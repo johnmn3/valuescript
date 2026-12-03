@@ -2007,7 +2007,12 @@
         (-list2 (-sym "boolean") (-sym f))
         (if (-val-eq h "int64")
           (-list2 (vs.reader-host/sym "num-long" "vs.core") (-sym f))
-          (-sym f))))))
+          ;; a ^double field holds a double, as Clojure's primitive field does: (->Dbl 2 3) reads 2.0. A record's slots are
+          ;; ref slots (P1), so only this coercion makes it one. MEASURED before (landing C pair 97d1257895fb7b67,
+          ;; p1_record_struct_test a-hinted-field-reads-back-as-written): (:d r) answered 2, (double? (:d r)) false
+          (if (-val-eq h "float64")
+            (-list2 (-core-sym "double") (-sym f))
+            (-sym f)))))))
 ;; the sstruct.vs field type code of a layout hint (vs/src/vs/kernel/wasm/sstruct.vs: 1 int32 · 2 float64 · 3 boolean · 4 ref),
 ;; 0 for a field with none
 (defn- -leg-hint-code [h]
