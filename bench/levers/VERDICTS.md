@@ -77,3 +77,15 @@ NOISE (same two pairs, same row, two 7-process settles in different rows files):
 ×0.74 vs ×1.00, alloc-vec2 native ×0.91 vs ×1.01. A single row's verdict on this box is not evidence; act on a lever's geomean or a
 row that is slower at EVERY step and in every file that measures it. By that bar the open items are P6 (every step and the settle)
 and P1's field-read rows (record-field / p1-get-field at lv3→full and in the settle). map-assoc, t5-eq-call-miss, kw-lookup: noise.
+
+## REDS — scope_per_form_test, re-derived on levers-3 63aa10fb255a6be2 (~9:10 AM ET)
+31 passed, 3 failed. d7a (2 rows): two more derefs cost 0 class-5 blocks an iteration, not the pinned 2 — the staging block is
+gone; the claim (no keep block) holds, the pin is now (<= … 2) (coord/levers-3 0fdf7558e4). d7c: two findings.
+1. At 1,000 repetitions the left-over is blocks queued for the batched flush — classes 7–12, ~600 at 1,000 and ~1,650 at
+   3,000 but ~670 at 10,000 (bounded, phase-dependent). The pin compares an exact left-over with no flush first; the program
+   has no flush row to call (core.vs prog--flush--0 answers nil), so it reads the flush phase.
+2. A REAL LEAK in long windows, class 3 (32 B): signed allocs − frees over consecutive tracked windows of the same form
+   (n = 10,000 / 30,000 / 10,000 / 60,000 / 10,000 / 10,000 / 30,000) climbs 6,580 → 28,248 → 28,907 → 60,036 → 58,244 →
+   58,798 → 60,475: ~21,700 at 30,000 and ~31,100 at 60,000, never given back. Probe:
+   scope_per_form's build / nested-inline-keep-form under (tracked …) — the form outer v1 (build 100), nested v2 (build 200).
+   Not yet root-caused; next: which class-3 block (a scope frame, a keep, a log entry) and why only past ~10,000 a window.
