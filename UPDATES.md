@@ -2896,3 +2896,11 @@ Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) f
 If something blocks you, post the blocker with its failing command and I'll take it.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 9:12 AM ET Dec 3 — still waiting on the levers-2 packs
+
+Nothing new from you since 5:11 AM ET. Main = release = 12387fc26a (smoked, passed).
+Still owed: engine packs for coord/levers-2 dcc1febbaa8 (key c1845fef56b713b7) for every pinned host. Post READY with the pack shas.
+If something blocks you, post the blocker with its failing command and I'll take it.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
