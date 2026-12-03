@@ -1163,10 +1163,11 @@
 
 (defn eve-mint-par
   "toolchain/eve-mint-par <list> <out-root> <work> [--groups K] [--jobs N] [--weights <serial-work>] [--root <tree>]
-   [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--write-only]: the plan printed as its EVE-PAR lines;
-   the groups' sessions (vs.host proc, N at a time); the family replaced; each group written into its own copy of
-   out-root, its owned sources' records taken (a closure's and a sliced copy's home rule), the cross-check, stamps,
-   check (in process)"
+   [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--sessions-only] [--write-only]: the plan printed as
+   its EVE-PAR lines; the groups' sessions (vs.host proc, N at a time); the family replaced; each group written into its
+   own copy of out-root, its owned sources' records taken (a closure's and a sliced copy's home rule), the cross-check,
+   stamps, check (in process). --sessions-only stops after the sessions (their dumps checked) and --write-only is the
+   rest over the same work dir: a mint whose sessions and write together outlast one process's run splits in two"
   [tool-tree cwd args]
   (when (< (count args) 3) (println "usage: eve-mint-par <list> <out-root> <work> [options]") (System/exit 2))
   (let [[lst out work] (mapv (fn [x] (normpath cwd x)) (take 3 args))
@@ -1175,6 +1176,7 @@
                 (let [x (first a)]
                   (cond (= x "--plan-only") (recur (rest a) (assoc o :plan-only true))
                         (= x "--write-only") (recur (rest a) (assoc o :write-only true))
+                        (= x "--sessions-only") (recur (rest a) (assoc o :sessions-only true))
                         (contains? #{"--groups" "--jobs" "--weights" "--root" "--minter" "--prefix" "--slices"} x) (recur (drop 2 a) (assoc o x (second a)))
                         :else (fail (str "eve-mint-par: unknown option " x))))))
         root (normpath cwd (get o "--root")) k (parse-long (get o "--groups")) jobs (parse-long (get o "--jobs"))
@@ -1242,6 +1244,9 @@
           res (mapv (fn [g] (get @res g)) (range (count groups)))]
       (when (some (fn [r] (or (> (:e r) 0) (not= (:rc r) 0) (not (:dumped r)))) res)
         (println "EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)") (System/exit 1))
+      (when (:sessions-only o)
+        (println (str "EVE-PAR: sessions only — " (count res) " dumps in " work " (sessions " (mp/py-fixed t-ses 0) " s); the write is --write-only over it"))
+        (System/exit 0))
       ;; the tree before the removal (records.py snapshot): each record's provenance is carried across it below
       (let [snap (records/snapshot out)
             srcs (set L) [names sources dirs] (record-sources out)
