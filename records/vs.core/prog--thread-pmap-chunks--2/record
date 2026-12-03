@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--thread-pmap-chunks--2
 source src/vs/core.vs
 span sha256:ecb9e446d23fcdfcbcfdcad7830675e4ebd69223bcc72ecf9c13db2cffdaa62d 222
-module fn fn.wasm sha256:270cf216014033f5976e6af288c201339d08e7a27d83567d66ed229ef94058f2 1555 kind=1
+module fn fn.wasm sha256:e6ee71785f71850af2b7b1fe9e33bc0b43679235d639ee4a88fc1ce5f1106c14 1671 kind=1
 module clo-5c95c49276cb51de clo-5c95c49276cb51de.wasm sha256:74f939f8356dbe2200de350c36dccf1564091894183d4eae3e32380565c12d0f 392 kind=1 cid=clo-5c95c49276cb51de capc=1 argc=1
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-count"
@@ -14,15 +14,16 @@ leaf fn 6 "seq"
 leaf fn 7 "vs.core/prog-h-iface-method"
 leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/rt-map?"
-leaf fn 10 "\x02:vs-type"
-leaf fn 11 "vs.core/rt-nil"
-leaf fn 12 "vs.core/-c2-get3"
-leaf fn 13 " vs-jview"
-leaf fn 14 "vs.core/rt-var-find"
-leaf fn 15 "vs.core/rt-call1"
-leaf fn 16 "vs.core/prog-h-hof-each"
-leaf fn 17 "vs.core/rt-accvec"
-leaf fn 18 "vs.core/prog-h-par-dispatch"
+leaf fn 10 "vs.core/rt-sorted?"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "vs.core/rt-nil"
+leaf fn 13 "vs.core/-c2-get3"
+leaf fn 14 " vs-jview"
+leaf fn 15 "vs.core/rt-var-find"
+leaf fn 16 "vs.core/rt-call1"
+leaf fn 17 "vs.core/prog-h-hof-each"
+leaf fn 18 "vs.core/rt-accvec"
+leaf fn 19 "vs.core/prog-h-par-dispatch"
 leaf clo-5c95c49276cb51de 0 "vs.core/prog-h-par-stat!"
 inline vs.core/prog--mapv
 layout value
