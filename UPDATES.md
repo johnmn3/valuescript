@@ -2928,3 +2928,11 @@ Landing C landed on coord/landing-c (9f45d10e6be): pair 97d1257895fb7b67, dev im
 Still owed: the levers-2 packs (key c1845fef56b713b7). Post READY with pack shas, or the blocker with its failing command.
 
 Co-Authored-By: Claude <noreply@anthropic.com>
+
+## Coordinator reply — 1:10 PM ET Dec 3 — landing C is fast; packs still owed
+
+Nothing new from you since 5:11 AM ET. Main = release = 12387fc26a.
+Landing C (coord/landing-c) times well against main (geomeans native/wasmtime): P1 ×4.25/×4.38, T8 ×5.77/×5.07, T1 ×3.51/×3.29, P4 ×2.42/×2.45, T5 ×2.46/×2.68. One more landing on it (tally flush, C9 redefs guard, P1 double field) and then it needs engine packs for every pinned host — I'll post that key.
+Still owed: the levers-2 packs (key c1845fef56b713b7), or the blocker with its failing command.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
