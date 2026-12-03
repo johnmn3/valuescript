@@ -305,6 +305,7 @@
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
 (declare rt-scat-int)   ;; str-concat-once (P7, 2026-12-02)
 (declare rt-swap-add2)   ;; swap-known-arith-entry (P8, 2026-12-03)
+(declare rt-int-key?)   ;; int-key-door (2026-12-03)
 (declare rt-swap-own-kind)   ;; prog-h-state-own? (2026-12-03)
 (declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
@@ -3407,7 +3408,7 @@
   ;; native, prof_rows.clj map-get-int 2,971 ns): prog-h-ident-key? 26.6 %, line-view? 8.6 %, prog-h-tuple? 3.5 %
   ;; of the row — each a generic `=` of two small integers that differ, under a predicate of its own
   (if (if (rt-map? coll) (if (rt-set? coll) false true) false)
-    (if (if (rt-kw? k) false (if (rt-int32? k) false (if (prog-h-tuple? k) false (prog-h-ident-key? k))))
+    (if (if (rt-kw? k) false (if (rt-int-key? k) false (if (prog-h-tuple? k) false (prog-h-ident-key? k))))
       (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
       (rt-hm-get3 coll k not-found))
   (if (line-view? coll)
@@ -5479,11 +5480,13 @@
 ;; call — no ILookup method (prog-h-iface-method asks only a deftype's), no LineView, no tuple, type byte 237, and an
 ;; INT32 is no identity key — so the answer is the same and four predicates are not run. MEASURED before (main
 ;; 9f7d6d5672, native, prof_rows.clj map-get-int 2,971 ns): the four are 42.8 % of the row. The door's tests are
-;; written in the two bodies (no predicate of its own: a call is a scope)
+;; written in the two bodies (no predicate of its own: a call is a scope). int-key-door (2026-12-03): the key test is
+;; rt-int-key?, which also admits a raw sub-64K scalar (no identity key either: no fn, atom, volatile, struct or
+;; array) — rt-int32? alone sent `(get m 5)` down the long path to the same rt-hm-get3
 (defn prog--get--2 [c k]
   (if (prog-h-kw-door? c k)
     (rt-hm-get3 c k (rt-nil))
-  (if (if (rt-int32? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
+  (if (if (rt-int-key? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
     (rt-hm-get3 c k (rt-nil))
   (if (rt-text? c)
     (rt-str-char-at c k (rt-nil))
@@ -5492,7 +5495,7 @@
 (defn prog--get--3 [c k d]
   (if (prog-h-kw-door? c k)
     (rt-hm-get3 c k d)
-  (if (if (rt-int32? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
+  (if (if (rt-int-key? k) (if (rt-map? c) (if (rt-set? c) false (< (rt-typed-kind c) 2)) false) false)
     (rt-hm-get3 c k d)
   (if (rt-text? c)
     (rt-str-char-at c k d)

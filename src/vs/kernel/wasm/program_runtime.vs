@@ -29879,6 +29879,11 @@
      ;; 0 — core.vs prog-h-state-own?'s three `=` tests of a string, which a statement swap! asked every attempt through
      ;; the generic equality's ladder. MEASURED before (TAXES.md, Unit T5 "not in this unit"): 11.7 % of atom-swap
      ;; (2026-12-03)
+     ;; (vs.core/rt-int-key? x): true for an integer key the hash-map door serves — a raw sub-64K scalar or an INT32
+     ;; box (ksw_iv's two shapes). int-key-door (2026-12-03): rt-int32? alone is false for a raw scalar, so `(get m 5)`
+     ;; walked rt-text?, the ILookup method probe and -c2-get3 before reaching the same rt-hm-get3
+     (wasm/defn rk_int_key {:export "prog:vs.core/rt-int-key?"} [x]
+       (box_bool (ksw_iv x)))
      (wasm/defn rk_swap_own {:export "prog:vs.core/rt-swap-own-kind"} [f]
        (wasm/let [nm 0 n 0 w :- :i64 0]
          (wasm/set! nm (f1136 f))
