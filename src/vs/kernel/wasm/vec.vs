@@ -1640,23 +1640,34 @@
      ;; (alloc_vec_leaf: its slots copied in, as vec_copy_run copies a source leaf's, its digest made over them), each
      ;; interior node built after its children and sealed after its slots (vec_build_strict's order), the root by
      ;; write_vec_root. n ≤ 0: an empty vector. A negative answer is the allocator's failure.
-     ;; _vfs_leaf(src, cnt) → a leaf holding the cnt slots at src, its digest made (vec_strict_leaf's fresh arm)
-     (wasm/defn- _vfs_leaf [src cnt]
-       (wasm/let [lf :- :i32 (alloc_vec_leaf cnt)]
+     ;; _vfs_leaf(src, cnt, w) → a leaf holding the cnt elements at src, its digest made (vec_strict_leaf's fresh arm).
+     ;; w = 0: src holds 64-B SLOTS, copied in; w = 1: src holds 4-B element OFFSETS (vec_from_offs), each slot_store'd
+     ;; into its slot as vec_conj_lin stores an element
+     (wasm/defn- _vfs_leaf [src cnt w]
+       (wasm/let [lf :- :i32 (alloc_vec_leaf cnt)
+               i :- :i32 0]
          (wasm/when (wasm/< lf 0) (wasm/return lf))
-         (wasm/memory-copy (vec_slot_addr lf 0) src (wasm/* cnt (wasm/global-get EXTCID_CORE)) :memory data)
+         (wasm/when (wasm/zero? w)
+           (wasm/memory-copy (vec_slot_addr lf 0) src (wasm/* cnt (wasm/global-get EXTCID_CORE)) :memory data))
+         (wasm/when w
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>= i cnt))
+               (slot_store (vec_slot_addr lf i) (wasm/i32-load (wasm/+ src (wasm/shl i 2)) :memory data))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l))))
          (vec_leaf_hash lf 0 cnt)
          lf))
-     ;; _vfs_build(src, sh, cnt) → the strict subtree at shift sh of the cnt slots at src: a leaf at shift 0, else a fresh
-     ;; node whose children, packed from slot 0, hold 2^sh elements each (the last the rest) — vec_build_strict's walk
-     ;; over a flat source
-     (wasm/defn- _vfs_build [src sh cnt]
+     ;; _vfs_build(src, sh, cnt, w) → the strict subtree at shift sh of the cnt elements at src: a leaf at shift 0, else a
+     ;; fresh node whose children, packed from slot 0, hold 2^sh elements each (the last the rest) — vec_build_strict's
+     ;; walk over a flat source (w as _vfs_leaf: the source's stride is a slot's 64 B or an offset's 4)
+     (wasm/defn- _vfs_build [src sh cnt w]
        (wasm/let [node :- :i32 0
                per :- :i32 0
                i :- :i32 0
                c :- :i32 0
                child :- :i32 0]
-         (wasm/when (wasm/zero? sh) (wasm/return (_vfs_leaf src cnt)))
+         (wasm/when (wasm/zero? sh) (wasm/return (_vfs_leaf src cnt w)))
          (wasm/set! node (alloc_vec_node))
          (wasm/when (wasm/< node 0) (wasm/return node))
          (wasm/set! per (wasm/shl 1 sh))
@@ -1664,16 +1675,16 @@
            (wasm/loop l
              (wasm/br-if d (wasm/<= cnt 0))
              (wasm/set! c (wasm/if (wasm/< cnt per) cnt per))
-             (wasm/set! child (_vfs_build src (wasm/- sh 5) c))
+             (wasm/set! child (_vfs_build src (wasm/- sh 5) c w))
              (wasm/when (wasm/< child 0) (wasm/return child))
              (slot_store (vec_slot_addr node i) child)
-             (wasm/set! src (wasm/+ src (wasm/* c (wasm/global-get EXTCID_CORE))))
+             (wasm/set! src (wasm/+ src (wasm/* c (wasm/if w 4 (wasm/global-get EXTCID_CORE)))))
              (wasm/set! cnt (wasm/- cnt c))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (seal_block node (wasm/global-get VEC_NODE_PAYLOAD))
          node))
-     (wasm/defn vec_from_slots [slots n]
+     (wasm/defn- _vf_root [slots n w]
        (wasm/let [tl :- :i32 0
                t :- :i32 0
                sh :- :i32 0
@@ -1682,13 +1693,28 @@
          (wasm/when (wasm/<= n 0) (wasm/return (vec_create)))
          (wasm/set! tl (wasm/+ (wasm/bit-and (wasm/- n 1) 31) 1))
          (wasm/set! t (wasm/- n tl))
-         (wasm/set! tail (_vfs_leaf (wasm/+ slots (wasm/* t (wasm/global-get EXTCID_CORE))) tl))
+         (wasm/set! tail (_vfs_leaf (wasm/+ slots (wasm/* t (wasm/if w 4 (wasm/global-get EXTCID_CORE)))) tl w))
          (wasm/when (wasm/< tail 0) (wasm/return tail))
          (wasm/when (wasm/zero? t) (wasm/return (write_vec_root n 0 tl tail 0)))
          (wasm/set! sh (vec_strict_shift t))
-         (wasm/set! trie (_vfs_build slots sh t))
+         (wasm/set! trie (_vfs_build slots sh t w))
          (wasm/when (wasm/< trie 0) (wasm/return trie))
          (write_vec_root n sh tl tail trie)))
+     (wasm/defn vec_from_slots [slots n] (_vf_root slots n 0))
+     ;; vec_from_offs(offs, n) — a fresh vector of the n elements whose block offsets are the i32s at offs, offs + 4, …
+     ;; (a builder's value slots, program_runtime.vs accvec: persistent! of a transient) in vec_from_slots' strict shape,
+     ;; under this thread's defer flag as vec_conj_lin runs (THE PENDING VECTOR SEAL: every leaf, node and the root left
+     ;; pending), so the vector — its shape, its slots, its seals when asked — is the one n vec_conj_lin pushes onto a
+     ;; fresh root make. P9 vec-conj (2026-12-03; GEOMEAN-LEVERS §4.2: persistent! 30 % of the row): one call over the
+     ;; builder's array, not n linear conjs, each with its owner guard, count read and tail-slot test. Nothing is
+     ;; counted here (vec_conj_lin's uncounted root: its first holder's publish counts the whole tree); the root's
+     ;; linear-owner marker is write_vec_root's 0, so a later vec_conj_lin onto it frees nothing it clones (a leak, never
+     ;; a free). A negative answer is the allocator's failure.
+     (wasm/defn vec_from_offs [offs n]
+       (wasm/let [prev :- :i32 (eve_defer_seal_set 1)
+               r :- :i32 (_vf_root offs n 1)]
+         (wasm/drop (eve_defer_seal_set prev))
+         r))
 
    ])
 

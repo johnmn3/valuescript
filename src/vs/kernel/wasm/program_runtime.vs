@@ -446,6 +446,7 @@
      (wasm/import kernel/thw_pscr_winrows_set [:i32] :- :none)
      (wasm/import kernel/hm_build_entries [:i32 :i32])
      (wasm/import kernel/vec_from_slots [:i32 :i32])
+     (wasm/import kernel/vec_from_offs [:i32 :i32])   ;; P9 vec-conj: accvec_run's one-call build over a builder's value slots
      (wasm/import kernel/vec_concat [:i32 :i32])   ;; A-FIX (2026-11-13): cs_split_leaf's chunked staging folds each full staging chunk into the result with vec_concat
      (wasm/import kernel/list_head_off [:i32] :as k_list_head_off)   ;; $lix's walk
      (wasm/import kernel/list_node_next [:i32] :as k_list_node_next)
@@ -23655,9 +23656,19 @@
      ;; guard (accvec's own, as pg_vec_conj_lin guards one), not one guard — a pin test, a tick and a try-table — per
      ;; element. A fault a tier serves retries the whole build from a fresh root: the root and the leaves a lost attempt
      ;; made are this scope's fresh, uncounted allocations (no holder took them — the vector is answered only by the
-     ;; attempt that completes), so its toss frees them, as a lost CAS frees what it allocated
+     ;; attempt that completes), so its toss frees them, as a lost CAS frees what it allocated.
+     ;; A handle of value slots (acc_rawk 0: the i32 words $acc_get reads at its data block's +24) is built in ONE kernel
+     ;; call over those words (vec.vs vec_from_offs: the vector n linear conjs onto a fresh root make, its leaves filled
+     ;; straight from the array — MEASURED before, prim_rows vec-conj on pair 108b46f9caca0f1a: 709 ns an element native,
+     ;; persistent! 30 % of the row by the GEOMEAN-LEVERS profile); the read floor is marked once, as $acc_slot marks
+     ;; each read. A raw handle (its elements boxed by $acc_get) keeps the linear conj
      (wasm/defn- accvec_run [h]
        (wasm/let [v 0 i 0 n 0]
+         (wasm/when (wasm/zero? (acc_rawk h))
+           (wasm/drop (kernel/tally_floor_mark))
+           (wasm/set! v (kernel/vec_from_offs (wasm/+ (acc_data h) 24) (acc_len h)))
+           (wasm/when (wasm/< v 0) (oom_vec))
+           (wasm/return v))
          (wasm/set! v (vec_create))
          (wasm/set! n (acc_len h))
          (wasm/block d
