@@ -4169,8 +4169,52 @@
   (make-list (__vs-jsConcat (accumulator-1 (make-list (accumulator-2 (vs.reader-host/sym "var-get" "clojure.core")
                                                                      (make-list (accumulator-2 (reader-symbol "var") head)))))
                             (form-slice form 1))))
+;; THE RESOLVED CORE VAR'S ROOT (var_resolve_root): (resolve 'inc), (ns-resolve 'clojure.core 'inc), (find-var
+;; 'clojure.core/inc) answer the var a core name reads as, and its root IS the fn, as in Clojure. The resolution path
+;; (core.vs prog-h-ns-own / prog-h-resolve-in) makes the var by its name at run time (rt-var-named), which mints no fn
+;; value: the name arrives from a symbol, and THE LINK's mint rule takes a name only as a constant, a relocated leaf or a
+;; forwarded param, so the minimal core keeps no closure for it. MEASURED (main 12387fc26a8, pair 0332e11c97bb8992):
+;; var_resolve_root 0/6 — (var-get (resolve 'inc)) nil, ((var-get (resolve 'inc)) 2) throws. Each quoted operand that
+;; names a clojure.core var is pinned here by (var clojure.core/<name>) before the call — the analyzer's own lowering,
+;; rt-var-of "<name>" with the name a constant — so the link mints that one fn and the var's fn slot (+36, var_fn) holds it;
+;; the resolve's var_of_str reaches the same block, and var_get answers +36 on the registry's miss. A name a program never
+;; quotes into a resolve links nothing: the core stays minimal. The call itself is kept, its head qualified so it
+;; reaches this arm once: what it answers is still the run-time resolution (an exclude, a refer, an intern of the name).
+(declare rd-name-ok?)
+(defn rv-core-quoted [x]   ;; the name of a quoted symbol naming a clojure.core var (bare or clojure.core/), else nil
+  (if (if (form-list? x) (= (form-count x) 2) false)
+    (let [h (form-nth x 0) s (form-nth x 1)]
+      (if (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (if (= (reader-symbol-name h) "quote") (reader-symbol? s) false) false) false)
+        (let [q (reader-symbol-ns s) nm (reader-symbol-name s)]
+          (if (if (or (nil? q) (= q "clojure.core")) (core-var? nm) false) nm nil))
+        nil))
+    nil))
+(defn rv-pins [form]   ;; the (var clojure.core/<name>) pins of form's quoted core-name operands, nil when none
+  (let [n (form-count form)]
+    (loop [i 1 a (reader-accum-new) k 0]
+      (if (< i n)
+        (let [nm (rv-core-quoted (form-nth form i))]
+          (if (nil? nm)
+            (recur (+ i 1) a k)
+            (recur (+ i 1)
+                   (reader-accum-push a (make-list (accumulator-2 (reader-symbol "var") (vs.reader-host/sym nm "clojure.core"))))
+                   (+ k 1))))
+        (if (= k 0) nil a)))))
+(defn rv-head? [head scope ns]
+  (if (if (reader-symbol? head) (nil? (reader-symbol-ns head)) false)
+    (let [hn (reader-symbol-name head)]
+      (if (or (= hn "resolve") (= hn "ns-resolve") (= hn "find-var"))
+        (if (nil? (scope-local scope hn)) (if (nil? ns) false (rd-name-ok? ns hn)) false)
+        false))
+    false))
+(defn rv-pinned-form [head form pins]
+  (make-list (reader-accum-push (__vs-jsConcat (accumulator-1 (reader-symbol "do")) pins)
+                                (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (reader-symbol-name head) "clojure.core"))
+                                                          (form-slice form 1))))))
 (defn vs-analyze-list-tail [head form scope ns opts]
   (cond
+    (if (rv-head? head scope ns) (not (nil? (rv-pins form))) false)
+      (vs-analyze (rv-pinned-form head form (rv-pins form)) scope ns opts)
     (and (reader-symbol? head) (nil? (reader-symbol-ns head))
          (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name head)))
          (vs.analyzer-scope/nsc-defs-has? ns (reader-symbol-name head))
