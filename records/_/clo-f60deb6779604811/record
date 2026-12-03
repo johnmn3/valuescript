@@ -1,0 +1,19 @@
+vs-record 1
+name clo-f60deb6779604811
+source vendor/eve/src/eve/vec.cljc
+span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
+module clo-f60deb6779604811 clo-f60deb6779604811.wasm sha256:822456813068d3db79fbd1514c4b656b0b8ddd5ad6feccba6a7208b64527d5af 2746 kind=1 cid=clo-f60deb6779604811 capc=1 argc=2 arity=67
+leaf clo-f60deb6779604811 0 "nth"
+leaf clo-f60deb6779604811 1 "vs.core/num-zero?"
+leaf clo-f60deb6779604811 2 "vs.core/num-bnot"
+leaf clo-f60deb6779604811 3 "eve.vec/MASK"
+leaf clo-f60deb6779604811 4 "lookup-value"
+leaf clo-f60deb6779604811 5 "vs.core/rt-lng-bits"
+leaf clo-f60deb6779604811 6 "vs.core/num-mul"
+leaf clo-f60deb6779604811 7 "eve.deftype-proto.alloc/node-i32"
+leaf clo-f60deb6779604811 8 "eve.vec/SHIFT_STEP"
+leaf clo-f60deb6779604811 9 "vs.core/num-sub"
+leaf clo-f60deb6779604811 10 "eve.vec/NODE_SIZE"
+leaf clo-f60deb6779604811 11 "vs.core/num-min"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

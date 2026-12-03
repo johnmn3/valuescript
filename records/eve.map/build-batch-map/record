@@ -5,7 +5,7 @@ span sha256:25584fca8f9ae76f42ad5e5d3c9474b9f5578fae5208acd5cfa51cdba1accaec 143
 module meta meta.wasm sha256:7f65c49c6442a9645b3e855f605ad39df05ee654886bf886dd05b1624e55fffd 805 kind=0
 module value value.wasm sha256:5362b6e7e5748c46577fc7ff20fc0b3dc9264421a9b3562124819422641ad7c1 475 kind=2
 module meta.1 meta.1.wasm sha256:35ec7d413d04b902a88a37efc9150c29142088b22b49a7179a8b11be872c68de 698 kind=0
-module fn fn.wasm sha256:fe4cc5a026757933d0815140ab71eb86945268206185743f72d60d737a153684 943 kind=1 arity=66
+module fn fn.wasm sha256:522bce99ae8e933871be73f02e209ba16215e1c6967f16645023c0b85668b039 943 kind=1 arity=66
 leaf meta 0 "eve.map/build-batch-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,11 +40,11 @@ leaf fn 0 "eve.hamt-batch/unique-entries"
 leaf fn 1 "empty?"
 leaf fn 2 "eve.map/NIL_OFFSET"
 leaf fn 3 "lookup-value"
-leaf fn 4 "clo-66287106d877c7d6"
+leaf fn 4 "clo-1a9087aa753562a0"
 leaf fn 5 "clo-61a424cabb3fed7c"
 leaf fn 6 "eve.hamt-batch/build"
 leaf fn 7 "vs.core/char-count"
 leaf fn 8 "eve.map/write-map-header!"
 leaf fn 9 "eve.map/hash-map-from-header"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

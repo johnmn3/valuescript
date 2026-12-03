@@ -3,7 +3,7 @@ name eve.thread.task/fn-literal
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:53db15fc2faa6656e40ffbd28c96fd0c88f6371a79055e752a25e2dbc0ab9292 381
 module meta meta.wasm sha256:f2d2a00c723c1857d77466f86f6088f74aea9011067fd8496fc6c1c7fa48618c 1034 kind=0
-module fn fn.wasm sha256:b16c9945eb6d469e28f3dcb8b675768329b83bc998b34fda6a0e45f4014502f2 691 kind=1 arity=65
+module fn fn.wasm sha256:8606bb8a0f866b01db15cbd3cd4a6de4ecb9a7bfb45278a32fdfe53c25a2c1e1 691 kind=1 arity=65
 leaf meta 0 "eve.thread.task/fn-literal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,7 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "clo-2275653af3f04de7"
+leaf fn 1 "clo-8c53a0936435f820"
 leaf fn 2 "vector"
 leaf fn 3 "lookup-value"
 leaf fn 4 "second"
@@ -31,4 +31,4 @@ leaf fn 6 "keep"
 leaf fn 7 "into"
 leaf fn 8 "eve.thread.task/rename"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

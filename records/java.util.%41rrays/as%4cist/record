@@ -3,7 +3,7 @@ name java.util.Arrays/asList
 source src/java/util/Arrays.vs
 span sha256:b15bb0f957ab602fcdf0441feb8c775f72d8ad384f5e33ddb815bc815244863e 348
 order 1000000
-module fn fn.wasm sha256:84c4679689361e1ec879adf2ec6a524a1112011d8e5faa8448c723accf31d32a 1412 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:2cfbbb5666b278a0f3e44648d881fab015f6cc3f2cdb13740a250cbc5960f0fa 1888 kind=1 arity=65 rest=1
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
 leaf fn 2 "first"
@@ -14,15 +14,17 @@ leaf fn 6 "make-array"
 leaf fn 7 "vector"
 leaf fn 8 "lookup-value"
 leaf fn 9 "map-indexed"
-leaf fn 10 "seq"
-leaf fn 11 "second"
-leaf fn 12 "aset"
-leaf fn 13 "next"
-leaf fn 14 "vs.core/rt-drop-own"
-leaf fn 15 "\x02:array"
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "\x02:vs-type"
-leaf fn 18 "java.util.Arrays$ArrayList"
-leaf fn 19 "assoc"
+leaf fn 10 "vs.core/rt-kvec?"
+leaf fn 11 "seq"
+leaf fn 12 "nth"
+leaf fn 13 "second"
+leaf fn 14 "aset"
+leaf fn 15 "next"
+leaf fn 16 "vs.core/rt-drop-own"
+leaf fn 17 "\x02:array"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "\x02:vs-type"
+leaf fn 20 "java.util.Arrays$ArrayList"
+leaf fn 21 "assoc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

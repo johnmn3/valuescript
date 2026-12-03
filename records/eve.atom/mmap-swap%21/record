@@ -5,7 +5,7 @@ span sha256:8ce353ff1b370f021a12eeb7667a14b1562b8ad5357ef4c749b2bfa80e70f466 228
 module meta meta.wasm sha256:c25f0bbfd5357dccad77c81584638efc088f9d66cdb9f5f0158d1090886e9497 1715 kind=0
 module fn fn.wasm sha256:b653ff27e11879eb23fbae72442cdea6a96a93a42daf353a950c54c03f5ca37b 612 kind=1 arity=68
 module fn.1 fn.1.wasm sha256:a21990a2fc77a840756e5cbc7c6864e24d8030baa552b8f001cba72fefd49d54 635 kind=1 arity=69
-module fn.2 fn.2.wasm sha256:06e731bb8f41db29fc742291fc278e45ad9b1ac85b1b7626982884d022f4f2d7 4848 kind=1 arity=70
+module fn.2 fn.2.wasm sha256:1910ce3aeae2d72f3aaf4ad25d904acf854786e08ead11ca52c65898f56429a2 4998 kind=1 arity=70
 leaf meta 0 "eve.atom/mmap-swap!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,13 +47,13 @@ leaf fn.2 13 "throw-error"
 leaf fn.2 14 "vector"
 leaf fn.2 15 "conj"
 leaf fn.2 16 "identity"
-leaf fn.2 17 "clo-ef55a2cd1ebe8cf1"
+leaf fn.2 17 "clo-b95239b2328ed8e1"
 leaf fn.2 18 "eve.atom/with-domain-write"
 leaf fn.2 19 "nth"
 leaf fn.2 20 "\x02:ok"
 leaf fn.2 21 "vs.core/num-equals"
 leaf fn.2 22 "\x02:eve.atom/none"
-leaf fn.2 23 "vs.core/num-not-equals"
+leaf fn.2 23 "identical?"
 leaf fn.2 24 "\x02:watches"
 leaf fn.2 25 "get"
 leaf fn.2 26 "deref"
@@ -78,4 +78,4 @@ inline eve.atom/cas-backoff!
 inline eve.atom/watched?
 inline eve.deftype-proto.data/atom-slot-offset
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

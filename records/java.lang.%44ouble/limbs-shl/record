@@ -3,17 +3,20 @@ name java.lang.Double/limbs-shl
 source src/java/lang/Double.vs
 span sha256:83332cdf5f34e289efde7f3522364ab3c48b8b641db75b07c069b71b40878f6b 508
 order 1000000
-module fn fn.wasm sha256:6b43b384c60c0d6b6846d4a2fb348ff28c873b82a99b9a0ccf92d42bdaeb6b2d 2025 kind=1 arity=66
+module fn fn.wasm sha256:af8978c87917fd4f31c445453db1eb5f896c9f2d088d162b4f9e6fab7e699e97 2084 kind=1 arity=66
 leaf fn 0 "quot"
 leaf fn 1 "rem"
 leaf fn 2 "repeat"
 leaf fn 3 "vec"
 leaf fn 4 "into"
 leaf fn 5 "values-equal"
-leaf fn 6 "count"
-leaf fn 7 "nth"
-leaf fn 8 "less-than"
-leaf fn 9 "values-not-equal"
-leaf fn 10 "conj"
+leaf fn 6 "transient"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 "less-than"
+leaf fn 10 "values-not-equal"
+leaf fn 11 "conj!"
+leaf fn 12 "persistent!"
+leaf fn 13 "conj"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

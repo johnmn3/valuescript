@@ -2,7 +2,7 @@ vs-record 1
 name clo-d05fc61497d75ea8
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
-module clo-d05fc61497d75ea8 clo-d05fc61497d75ea8.wasm sha256:079f6541301e0463cae118b0046e5be199107f4b118ff677da58163bc9c43162 4253 kind=1 cid=clo-d05fc61497d75ea8 capc=0 argc=3 arity=67
+module clo-d05fc61497d75ea8 clo-d05fc61497d75ea8.wasm sha256:0c338bfffca16ff7fb389600f255dffd5aa58628825e05e9239ed41f0de06b8c 4241 kind=1 cid=clo-d05fc61497d75ea8 capc=0 argc=3 arity=67
 leaf clo-d05fc61497d75ea8 0 "\x02:vs-lay--1479808203"
 leaf clo-d05fc61497d75ea8 1 "vs.core/rt-slot-ref"
 leaf clo-d05fc61497d75ea8 2 "\x02:e"
@@ -48,7 +48,7 @@ leaf clo-d05fc61497d75ea8 41 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
 leaf clo-d05fc61497d75ea8 42 "vs.core/rt-ptab-call2"
 leaf clo-d05fc61497d75ea8 43 "eve.thread.cell/await-local!"
 leaf clo-d05fc61497d75ea8 44 "\x02:eve.thread.cell/timeout"
-leaf clo-d05fc61497d75ea8 45 "vs.core/num-equals"
+leaf clo-d05fc61497d75ea8 45 "identical?"
 leaf clo-d05fc61497d75ea8 46 "\x02:cancelled"
 leaf clo-d05fc61497d75ea8 47 "\x02:state"
 leaf clo-d05fc61497d75ea8 48 "get"
@@ -69,4 +69,4 @@ leaf clo-d05fc61497d75ea8 62 "\x02:message"
 leaf clo-d05fc61497d75ea8 63 "\x02:eve.thread/failed"
 leaf clo-d05fc61497d75ea8 64 "assoc"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

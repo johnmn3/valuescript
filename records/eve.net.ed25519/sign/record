@@ -2,25 +2,8 @@ vs-record 1
 name eve.net.ed25519/sign
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
-module meta meta.wasm sha256:421b99a3b33d5a9f75db9e131b8d3d2ee8b25b07dbb54ac79aed5125aaf11d23 881 kind=0
-module fn fn.wasm sha256:3138fed68b807061372ff3fd75343821b740d3796d68155993bd587bc9915646 2013 kind=1 arity=66
-leaf meta 0 "eve.net.ed25519/sign"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.ed25519"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sign"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the 64-byte signature R \xe2\x80\x96 S of the message under a 32-byte secret seed (RFC 8032 \xc2\xa75.1.6)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01seed"
-leaf meta 12 "\x01msg"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:e5e3672f3932557c5b9e33e93affb0660e6a163f58d5d72ac5bb46ff4633ef3f 2911 kind=1 arity=66
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "ed25519: a seed is 32 bytes, not "
@@ -49,13 +32,20 @@ leaf fn 24 "eve.net.ed25519/pack25519"
 leaf fn 25 "vs.core/num-mul"
 leaf fn 26 "into"
 leaf fn 27 "eve.net.ed25519/mod-l"
-leaf fn 28 "clo-316c6f851b2cb459"
-leaf fn 29 "repeat"
-leaf fn 30 "range"
-leaf fn 31 "reduce"
-inline eve.net.ed25519/pack
-inline eve.net.ed25519/scalarbase
-inline eve.net.ed25519/seed-hash
-inline eve.net.sha512/sha512
+leaf fn 28 "reduce"
+leaf fn 29 "vs.core/rt-var-of"
+leaf fn 30 "deref"
+leaf fn 31 "eve.net.ed25519/reduce__zhcap"
+leaf fn 32 "identical?"
+leaf fn 33 "clo-f0dbac1363fc027c"
+leaf fn 34 "repeat"
+leaf fn 35 "range"
+leaf fn 36 "seq"
+leaf fn 37 "first"
+leaf fn 38 "rest"
+leaf fn 39 "vs.core/lazy-seq?"
+leaf fn 40 "reset!"
+leaf fn 41 "reduced?"
+leaf fn 42 "clo-316c6f851b2cb459"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -2,24 +2,8 @@ vs-record 1
 name eve.atom/seal
 source vendor/eve/src/eve/atom.cljc
 span sha256:6232fd8c337062582df3a833b07f593266c5d28036d4a0d41ce39e3e967416d3 1568
-module meta meta.wasm sha256:d3a9468d45c7419759b37a04b0790c8a9818e45012216b83701300d5af89cc39 1194 kind=0
-module fn fn.wasm sha256:402a69a3864815f7dd9e6f63fb18f2f585d1b1163feb2796a5aa6102654553cf 4463 kind=1 arity=65
-leaf meta 0 "eve.atom/seal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.atom"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01seal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Atom a's current version as it is stored, read under a pin: its slot's two\x0a   words \xe2\x80\x94 the root pointer (every committed swap writes a new one) and its\x0a   name's hash \xe2\x80\x94 and every block its value owns, offset and bytes, folded in\x0a   offset order into one FNV-1a digest (a fixed-size class's whole block, an\x0a   overflow block's first 32 bytes). Equal seals are one version, byte for\x0a   byte: what a meta-atom's traffic leaves of its atom."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:4fa50c5f77881d19e23e279386353186c7bc37e1cb2086dd6fd68bc23cf938e5 4463 kind=1 arity=65
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
@@ -78,12 +62,8 @@ leaf fn 54 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 55 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 56 "vs.core/rt-ptab-call2"
 leaf fn 57 "eve.atom/pin-epoch!"
-leaf fn 58 "clo-5f696c3cbcd7d739"
+leaf fn 58 "clo-641a11c8da0031dc"
 leaf fn 59 "clo-2a8894969560a404"
 leaf fn 60 "try-runtime"
-inline eve.atom/-atom-slot-idx
-inline eve.atom/atom-domain-state
-inline eve.atom/refresh-slabs!
-inline eve.mem/-load-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

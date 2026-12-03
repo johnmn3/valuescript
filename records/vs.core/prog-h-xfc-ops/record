@@ -23,4 +23,4 @@ leaf fn 16 "vs.core/num-shl"
 leaf fn 17 "vs.core/num-bor"
 inline vs.core/prog--quot--2
 layout value
-minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

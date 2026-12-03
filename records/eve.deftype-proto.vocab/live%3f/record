@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/live?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:427fa3b26e70ffb50b442a5885be62bd512b739f1f1d00533f6d04e2bed94177 161
 module meta meta.wasm sha256:6950b4e2c957d57436b9ca88b60db1243dba4a27e987ac63d952b6622afa5fed 876 kind=0
-module fn fn.wasm sha256:54c5f4759eda1e96b1b2e70a52acb32330e5cd4f47d093f9ee08d3594a9d9b92 1150 kind=1 arity=65
+module fn fn.wasm sha256:29c17dceb79116d790dabb6a96cd054213ceb8dfacb78787757bfd829f5f168e 1191 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/live?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,12 +23,11 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:host"
 leaf fn 1 "\x02:type-class"
 leaf fn 2 "get"
-leaf fn 3 "vs.core/num-equals"
+leaf fn 3 "identical?"
 leaf fn 4 "\x02:immutable"
 leaf fn 5 "\x02:mutability"
 leaf fn 6 "\x02:eve-type"
-leaf fn 7 "vs.core/num-not-equals"
 inline eve.deftype-proto.vocab/cached?
 inline eve.deftype-proto.vocab/host-local?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

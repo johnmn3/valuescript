@@ -1,0 +1,17 @@
+vs-record 1
+name clo-922134bbab5fb832
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
+module clo-922134bbab5fb832 clo-922134bbab5fb832.wasm sha256:875a10f218324278201957f10f984c3146b3f0989339cbf28b173d1ad5ed41b4 2017 kind=1 cid=clo-922134bbab5fb832 capc=1 argc=2 arity=67
+leaf clo-922134bbab5fb832 0 "vec"
+leaf clo-922134bbab5fb832 1 "nth"
+leaf clo-922134bbab5fb832 2 "vs.core/num-mod"
+leaf clo-922134bbab5fb832 3 "vs.core/num-sub"
+leaf clo-922134bbab5fb832 4 "assoc"
+leaf clo-922134bbab5fb832 5 "vs.core/num-add"
+leaf clo-922134bbab5fb832 6 "rseq"
+leaf clo-922134bbab5fb832 7 "vs.core/num-equals"
+leaf clo-922134bbab5fb832 8 "vs.core/rt-lng-bits"
+leaf clo-922134bbab5fb832 9 "vs.core/num-dec"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

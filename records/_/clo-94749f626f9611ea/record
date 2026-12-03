@@ -1,0 +1,20 @@
+vs-record 1
+name clo-94749f626f9611ea
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:a948849d926a91f8adae5f24c77bfd67a6deac091f1c3a41363c60574974d217 757
+module clo-94749f626f9611ea clo-94749f626f9611ea.wasm sha256:28600ece2e577232937db73d75917fd227eb2f0dbc13979e8cfb85cbff952f5e 1142 kind=1 cid=clo-94749f626f9611ea capc=0 argc=2 arity=66
+leaf clo-94749f626f9611ea 0 "transient"
+leaf clo-94749f626f9611ea 1 "vs.core/rt-lng-bits"
+leaf clo-94749f626f9611ea 2 "nth"
+leaf clo-94749f626f9611ea 3 "eve.net.ed25519/P"
+leaf clo-94749f626f9611ea 4 "lookup-value"
+leaf clo-94749f626f9611ea 5 "vs.core/num-sub"
+leaf clo-94749f626f9611ea 6 "vs.core/num-mod"
+leaf clo-94749f626f9611ea 7 "vs.core/num-quot"
+leaf clo-94749f626f9611ea 8 "vs.core/num-inc"
+leaf clo-94749f626f9611ea 9 "conj!"
+leaf clo-94749f626f9611ea 10 "persistent!"
+leaf clo-94749f626f9611ea 11 "conj"
+leaf clo-94749f626f9611ea 12 "eve.net.ed25519/select"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

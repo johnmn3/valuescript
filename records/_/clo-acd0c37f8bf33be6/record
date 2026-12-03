@@ -1,0 +1,19 @@
+vs-record 1
+name clo-acd0c37f8bf33be6
+source vendor/eve/src/eve/jlog.cljc
+span sha256:24ca1caf98b77829697c092a889b3af4c53b31d848b15116b21f19fec83745e7 1120
+module clo-acd0c37f8bf33be6 clo-acd0c37f8bf33be6.wasm sha256:f0d9dc03ec676e8545095ef5878573d27cf14214176d1b9e62d365e02258a6ef 2456 kind=1 cid=clo-acd0c37f8bf33be6 capc=3 argc=1 arity=68
+leaf clo-acd0c37f8bf33be6 0 "nth"
+leaf clo-acd0c37f8bf33be6 1 "\x02:part"
+leaf clo-acd0c37f8bf33be6 2 "get"
+leaf clo-acd0c37f8bf33be6 3 "vs.core/num-bnot"
+leaf clo-acd0c37f8bf33be6 4 "vs.core/rt-lng-bits"
+leaf clo-acd0c37f8bf33be6 5 "=="
+leaf clo-acd0c37f8bf33be6 6 "\x02:kind"
+leaf clo-acd0c37f8bf33be6 7 "eve.jlog/K_ANCHOR"
+leaf clo-acd0c37f8bf33be6 8 "lookup-value"
+leaf clo-acd0c37f8bf33be6 9 "\x02:writer"
+leaf clo-acd0c37f8bf33be6 10 "\x02:label"
+leaf clo-acd0c37f8bf33be6 11 "vs.core/num-le"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

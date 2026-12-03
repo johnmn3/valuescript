@@ -3,7 +3,7 @@ name eve.retire/hamt-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:6fcac58a9eebb8bbc6302b347dec906d291d0d021d7356c0f32e0d5648cdb5d1 1996
 module meta meta.wasm sha256:5dca8528c1de61af06b65613f77798edd904d8d544ef67a8a5c050c77ba3d29a 1083 kind=0
-module fn fn.wasm sha256:f3b750a05ce95ec2c44200b79c1b9f2feacba5e82f93cf50d53b63f8664b3cfe 55279 kind=1 arity=67
+module fn fn.wasm sha256:a6cbe9f0b8186c076c341f0071d41cc50dc4346899a2bf5b013921cfaf49ae18 55026 kind=1 arity=67
 leaf meta 0 "eve.retire/hamt-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,16 +37,19 @@ leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/num-long"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-ulong"
-leaf fn 14 "vs.core/num-zero?"
-leaf fn 15 "vs.core/num-dec"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "eve.retire/NIL"
-leaf fn 18 "lookup-value"
-leaf fn 19 "identity"
-leaf fn 20 "\x02:map-node"
-leaf fn 21 "\x02:set-node"
-leaf fn 22 "conj"
-leaf fn 23 "\x02:val"
+leaf fn 14 "transient"
+leaf fn 15 "vs.core/num-zero?"
+leaf fn 16 "persistent!"
+leaf fn 17 "vs.core/num-dec"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "eve.retire/NIL"
+leaf fn 20 "lookup-value"
+leaf fn 21 "identity"
+leaf fn 22 "\x02:map-node"
+leaf fn 23 "\x02:set-node"
+leaf fn 24 "conj!"
+leaf fn 25 "\x02:val"
+leaf fn 26 "conj"
 inline eve.hamt-util/popcount32
 inline eve.retire/bit-pos
 inline eve.retire/inline-pointer
@@ -54,4 +57,4 @@ inline eve.retire/u32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

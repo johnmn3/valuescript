@@ -3,7 +3,7 @@ name eve.thread.descriptor/block
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:7a688f94a63d98161822b2acc7a17b8f0d06460da9872b22721efe96a96e8c9b 211
 module meta meta.wasm sha256:44f9cde5bb23a7e4324a338c50ef0241748fbc233687ad5f0ade1d77ed0f827c 909 kind=0
-module fn fn.wasm sha256:068f1a907c9cf4d825bd1dd96a424d23e4184f33b716b346fe07eb0783922fc0 1181 kind=1 arity=66
+module fn fn.wasm sha256:274186ee79b0ec827568980e87ed485a6f0b603f9047d3231fabaecbf99a439b 1155 kind=1 arity=66
 leaf meta 0 "eve.thread.descriptor/block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,7 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:running"
 leaf fn 1 "\x02:state"
 leaf fn 2 "get"
-leaf fn 3 "vs.core/num-equals"
+leaf fn 3 "identical?"
 leaf fn 4 "\x02:blocked-on"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "eve.thread.descriptor/transitions"
@@ -44,4 +44,4 @@ leaf fn 19 "ex-info"
 leaf fn 20 "throw-error"
 inline eve.thread.descriptor/step
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

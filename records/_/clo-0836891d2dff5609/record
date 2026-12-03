@@ -1,0 +1,28 @@
+vs-record 1
+name clo-0836891d2dff5609
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
+module clo-0836891d2dff5609 clo-0836891d2dff5609.wasm sha256:1c11a7096336b7950a8432ee829efd7422233aef29bb84e912166cc4e3a89b64 1507 kind=1 cid=clo-0836891d2dff5609 capc=0 argc=1 arity=65
+leaf clo-0836891d2dff5609 0 "\x02:name"
+leaf clo-0836891d2dff5609 1 "get"
+leaf clo-0836891d2dff5609 2 "symbol"
+leaf clo-0836891d2dff5609 3 "\x02:type-hint"
+leaf clo-0836891d2dff5609 4 "\x02:int32"
+leaf clo-0836891d2dff5609 5 "vs.core/num-equals"
+leaf clo-0836891d2dff5609 6 "\x02:uint32"
+leaf clo-0836891d2dff5609 7 "\x02:int16"
+leaf clo-0836891d2dff5609 8 "\x02:uint16"
+leaf clo-0836891d2dff5609 9 "\x02:int8"
+leaf clo-0836891d2dff5609 10 "\x02:uint8"
+leaf clo-0836891d2dff5609 11 "\x02:tag"
+leaf clo-0836891d2dff5609 12 "\x01long"
+leaf clo-0836891d2dff5609 13 "vs.core/rt-kvmap-own"
+leaf clo-0836891d2dff5609 14 "with-meta"
+leaf clo-0836891d2dff5609 15 "\x02:mutable"
+leaf clo-0836891d2dff5609 16 "\x02:mutability"
+leaf clo-0836891d2dff5609 17 "identical?"
+leaf clo-0836891d2dff5609 18 "meta"
+leaf clo-0836891d2dff5609 19 "\x02:unsynchronized-mutable"
+leaf clo-0836891d2dff5609 20 "assoc"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

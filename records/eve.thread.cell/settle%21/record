@@ -3,7 +3,7 @@ name eve.thread.cell/settle!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:4ba0790341046921d3d7023386b553a23d7a8f8dad9089fa8343ec51fafbc692 500
 module meta meta.wasm sha256:6257c145fee79c70ed038d0ed468fb77cafe48cc5913effea57bf42b822ad3bd 1045 kind=0
-module fn fn.wasm sha256:784e29d33b11441f932ea4d2bc605e0257c140c1ec40c3df4059e821399af076 3365 kind=1 arity=68
+module fn fn.wasm sha256:0bbd17f8d65b570c6b77d7f0f87798cc5dbf51ebe02c046e5a0a0dfa647b3357 4119 kind=1 arity=68
 leaf meta 0 "eve.thread.cell/settle!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-cf410ab74e12f6a4"
+leaf fn 0 "clo-d547c9cf5b8d1321"
 leaf fn 1 "deref"
 leaf fn 2 "compare-and-set!"
 leaf fn 3 "nth"
@@ -49,22 +49,24 @@ leaf fn 22 "atom"
 leaf fn 23 "\x02:starter"
 leaf fn 24 "vs.core/rt-kvmap-own"
 leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 26 "seq"
-leaf fn 27 "first"
-leaf fn 28 "vs.core/num-equals"
-leaf fn 29 "\x02:st"
-leaf fn 30 "update"
-leaf fn 31 "\x02:woken"
-leaf fn 32 "conj"
-leaf fn 33 "swap!"
-leaf fn 34 "\x02:eve.thread/op"
-leaf fn 35 "\x02:wake"
-leaf fn 36 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 37 "vs.core/num-mul"
-leaf fn 38 "vs.core/num-add"
-leaf fn 39 "mmap/notify!"
-leaf fn 40 "next"
+leaf fn 26 "vs.core/rt-kvec?"
+leaf fn 27 "vs.core/char-count"
+leaf fn 28 "seq"
+leaf fn 29 "first"
+leaf fn 30 "vs.core/num-equals"
+leaf fn 31 "\x02:st"
+leaf fn 32 "update"
+leaf fn 33 "\x02:woken"
+leaf fn 34 "conj"
+leaf fn 35 "swap!"
+leaf fn 36 "\x02:eve.thread/op"
+leaf fn 37 "\x02:wake"
+leaf fn 38 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 39 "vs.core/num-mul"
+leaf fn 40 "vs.core/num-add"
+leaf fn 41 "mmap/notify!"
+leaf fn 42 "next"
 inline eve.thread.cell/cas!
 inline eve.thread.cell/wake!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

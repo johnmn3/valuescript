@@ -2,31 +2,27 @@ vs-record 1
 name eve.net.sha256/compress
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:89a82c447c37a0a25fbb79887a706380d242ae8468039bb2eafe9f619d1bb87a 644
-module meta meta.wasm sha256:88a088e0ecda60b77c93e35ee8d2edfcc155fc7a39e78f83dc921ecf43177be6 797 kind=0
-module fn fn.wasm sha256:42a1e0ec09a1e1c2a8aa641c92656c84f284c563e12162b648ede32d350ce01e 859 kind=1 arity=66
-leaf meta 0 "eve.net.sha256/compress"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.sha256"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01compress"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01w"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-54b555a3a06567ab"
-leaf fn 1 "range"
-leaf fn 2 "reduce"
-leaf fn 3 "nth"
-leaf fn 4 "eve.net.sha256/add"
-leaf fn 5 "make-fn-value"
-leaf fn 6 "make-variadic-fn"
-leaf fn 7 "mapv"
+order 1000000
+module fn fn.wasm sha256:99923990a0fa005d64e437794f8da84447c1bdaf6b9713fdc1da77b932715b72 1741 kind=1 arity=66
+leaf fn 0 "reduce"
+leaf fn 1 "vs.core/rt-var-of"
+leaf fn 2 "deref"
+leaf fn 3 "eve.net.sha256/reduce__zhcap"
+leaf fn 4 "lookup-value"
+leaf fn 5 "identical?"
+leaf fn 6 "clo-54b555a3a06567ab"
+leaf fn 7 "range"
+leaf fn 8 "seq"
+leaf fn 9 "first"
+leaf fn 10 "rest"
+leaf fn 11 "vs.core/lazy-seq?"
+leaf fn 12 "reset!"
+leaf fn 13 "reduced?"
+leaf fn 14 "identity"
+leaf fn 15 "nth"
+leaf fn 16 "eve.net.sha256/add"
+leaf fn 17 "make-fn-value"
+leaf fn 18 "make-variadic-fn"
+leaf fn 19 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

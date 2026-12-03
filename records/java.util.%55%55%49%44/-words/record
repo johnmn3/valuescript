@@ -1,15 +1,49 @@
 vs-record 1
 name java.util.UUID/-words
 source src/java/util/UUID.vs
-span sha256:2b6934b24dcb06d7659ac59a1c1cdde8d24fd7da9268b1422b2739c3cf0b72ab 282
+span sha256:34a949966e2ec449f76f843268cfb1791fac0d4186c808680d966dc196081714 358
 order 1000000
-module fn fn.wasm sha256:1faff36b18a5b1124bf44cd5cf317aa83d87291e1ef64fcd7806c5b5e7df147e 681 kind=1 arity=65
+module meta meta.wasm sha256:e205795cbab31215d9ee00b39a38b528cab78f68a1a37a99aa1505b452a87f5d 1528 kind=0
+module fn fn.wasm sha256:a3f1ddc91d1c2cc85957d886a695ec839ae4cdc0ad9cd474f46e9bb76d2412b7 681 kind=1 arity=65
+leaf meta 0 "java.util.UUID"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.lang.Object"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "java.io.Serializable"
+leaf meta 5 "java.lang.Comparable"
+leaf meta 6 "\x02:ctor"
+leaf meta 7 "clo-faee6e6ab3e728f9"
+leaf meta 8 "\x02:methods"
+leaf meta 9 "toString"
+leaf meta 10 "clo-7207ed07c8f4b9fd"
+leaf meta 11 "equals"
+leaf meta 12 "clo-de81d94acfcf8bce"
+leaf meta 13 "hashCode"
+leaf meta 14 "clo-e66188112ca180fb"
+leaf meta 15 "compareTo"
+leaf meta 16 "clo-d39146c169d7f41e"
+leaf meta 17 "version"
+leaf meta 18 "clo-f49f60e796a60fa4"
+leaf meta 19 "variant"
+leaf meta 20 "clo-11ee60b78661424a"
+leaf meta 21 "getMostSignificantBits"
+leaf meta 22 "clo-2304b54bafa9a532"
+leaf meta 23 "getLeastSignificantBits"
+leaf meta 24 "clo-6ad720bcefeb10d2"
+leaf meta 25 "timestamp"
+leaf meta 26 "clo-bbe4ecf722dc4757"
+leaf meta 27 "clockSequence"
+leaf meta 28 "clo-0689a83743e63a68"
+leaf meta 29 "node"
+leaf meta 30 "clo-03a07ce15523d3d9"
+leaf meta 31 "vs.core/rt-kvmap-own"
+leaf meta 32 "vs.interop/register-class!"
 leaf fn 0 "\x02:uuid"
 leaf fn 1 "get"
 leaf fn 2 "-"
 leaf fn 3 ""
 leaf fn 4 "clojure.string/replace"
 leaf fn 5 "identity"
-leaf fn 6 "clo-7b072b20192f6776"
+leaf fn 6 "clo-6dc31a714b8244f6"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

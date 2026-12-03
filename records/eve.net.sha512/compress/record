@@ -2,30 +2,26 @@ vs-record 1
 name eve.net.sha512/compress
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:716434914d310ca9c24c12016596de5cbea261baff05f3d4ba0eaf3484710fa5 612
-module meta meta.wasm sha256:74a79a4d46b22806e4dfd37b5f90c4d415c09ad2985f0ac257e814e5f0c590ae 797 kind=0
-module fn fn.wasm sha256:236a08cc8d221059644b9d7cba129e83f8dd85aeb8e46e743e2430eed0f71ca1 826 kind=1 arity=66
-leaf meta 0 "eve.net.sha512/compress"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.sha512"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01compress"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01w"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-ff0a0837c7f08c22"
-leaf fn 1 "range"
-leaf fn 2 "reduce"
-leaf fn 3 "nth"
-leaf fn 4 "eve.net.u64/add"
-leaf fn 5 "make-fn-value"
-leaf fn 6 "mapv"
+order 1000000
+module fn fn.wasm sha256:122bf93bb07c6fefe471c59991ecb2b35af626888639ff35b51f6494295b9b62 1708 kind=1 arity=66
+leaf fn 0 "reduce"
+leaf fn 1 "vs.core/rt-var-of"
+leaf fn 2 "deref"
+leaf fn 3 "eve.net.sha512/reduce__zhcap"
+leaf fn 4 "lookup-value"
+leaf fn 5 "identical?"
+leaf fn 6 "clo-ff0a0837c7f08c22"
+leaf fn 7 "range"
+leaf fn 8 "seq"
+leaf fn 9 "first"
+leaf fn 10 "rest"
+leaf fn 11 "vs.core/lazy-seq?"
+leaf fn 12 "reset!"
+leaf fn 13 "reduced?"
+leaf fn 14 "identity"
+leaf fn 15 "nth"
+leaf fn 16 "eve.net.u64/add"
+leaf fn 17 "make-fn-value"
+leaf fn 18 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

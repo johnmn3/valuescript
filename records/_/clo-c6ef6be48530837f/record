@@ -1,0 +1,17 @@
+vs-record 1
+name clo-c6ef6be48530837f
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-c6ef6be48530837f clo-c6ef6be48530837f.wasm sha256:1400a2aa9466a7f7991459cb30f183f64c05b90ccf245a51a654375e05caae23 1057 kind=1 cid=clo-c6ef6be48530837f capc=0 argc=2 arity=66
+leaf clo-c6ef6be48530837f 0 "seq?"
+leaf clo-c6ef6be48530837f 1 "seq-to-map-for-destructuring"
+leaf clo-c6ef6be48530837f 2 "\x02:protocol"
+leaf clo-c6ef6be48530837f 3 "get"
+leaf clo-c6ef6be48530837f 4 "str"
+leaf clo-c6ef6be48530837f 5 "Object"
+leaf clo-c6ef6be48530837f 6 "vs.core/num-equals"
+leaf clo-c6ef6be48530837f 7 "clojure.lang."
+leaf clo-c6ef6be48530837f 8 "vs.core/char-starts-with?"
+leaf clo-c6ef6be48530837f 9 "java."
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

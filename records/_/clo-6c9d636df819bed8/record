@@ -1,0 +1,25 @@
+vs-record 1
+name clo-6c9d636df819bed8
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-6c9d636df819bed8 clo-6c9d636df819bed8.wasm sha256:fa907b104be252d650aba97cb39c6c278031008d90ad5d86baab8958a6f35f4d 1978 kind=1 cid=clo-6c9d636df819bed8 capc=0 argc=2 arity=66
+leaf clo-6c9d636df819bed8 0 "\x02:vs-lay-1936406032"
+leaf clo-6c9d636df819bed8 1 "vs.core/rt-slot-ref"
+leaf clo-6c9d636df819bed8 2 "\x02:sio__"
+leaf clo-6c9d636df819bed8 3 "vs.core/rt-field"
+leaf clo-6c9d636df819bed8 4 "\x02:offset__"
+leaf clo-6c9d636df819bed8 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-6c9d636df819bed8 6 "eve.set/eve-hash-set?"
+leaf clo-6c9d636df819bed8 7 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf clo-6c9d636df819bed8 8 "lookup-value"
+leaf clo-6c9d636df819bed8 9 "vs.core/rt-ptab-call1"
+leaf clo-6c9d636df819bed8 10 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf clo-6c9d636df819bed8 11 "eve.digest/root-digest"
+leaf clo-6c9d636df819bed8 12 "\x02:walk"
+leaf clo-6c9d636df819bed8 13 "vs.core/num-equals"
+leaf clo-6c9d636df819bed8 14 "\x02:equal"
+leaf clo-6c9d636df819bed8 15 "\x02:unequal"
+leaf clo-6c9d636df819bed8 16 "identical?"
+leaf clo-6c9d636df819bed8 17 "eve.set/set-equiv?"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

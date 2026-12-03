@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-known?
 source src/vs/core.vs
 span sha256:7d1ce89e688b4efde83ffccf579f024cbc33115d7341404b4587945fde81db8e 245
-order 1000000
 module fn fn.wasm sha256:1960f2aba5e158480383b2de576cb0b24e04adea9f889e44c566ddbd54b9ba42 1073 kind=1
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "gone"
@@ -16,5 +15,7 @@ leaf fn 8 "nss"
 leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/rt-nil?"
 leaf fn 11 "vs.core/rt-ns-find"
+inline vs.core/prog-h-ns-gone
+inline vs.core/prog-h-ns-row
 layout value
-minter 772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057 cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

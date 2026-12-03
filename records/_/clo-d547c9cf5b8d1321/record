@@ -1,0 +1,23 @@
+vs-record 1
+name clo-d547c9cf5b8d1321
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:4ba0790341046921d3d7023386b553a23d7a8f8dad9089fa8343ec51fafbc692 500
+module clo-d547c9cf5b8d1321 clo-d547c9cf5b8d1321.wasm sha256:add0602b622e0491fedc577ed737138c7a507038db86f6033949f6cb0a36f86b 1482 kind=1 cid=clo-d547c9cf5b8d1321 capc=3 argc=1 arity=68
+leaf clo-d547c9cf5b8d1321 0 "System/currentTimeMillis"
+leaf clo-d547c9cf5b8d1321 1 "\x02:claim"
+leaf clo-d547c9cf5b8d1321 2 "get"
+leaf clo-d547c9cf5b8d1321 3 "vs.core/num-equals"
+leaf clo-d547c9cf5b8d1321 4 "\x02:running"
+leaf clo-d547c9cf5b8d1321 5 "\x02:state"
+leaf clo-d547c9cf5b8d1321 6 "identical?"
+leaf clo-d547c9cf5b8d1321 7 "\x02:blocked"
+leaf clo-d547c9cf5b8d1321 8 "\x02:done"
+leaf clo-d547c9cf5b8d1321 9 "\x02:value"
+leaf clo-d547c9cf5b8d1321 10 "assoc"
+leaf clo-d547c9cf5b8d1321 11 "\x02:blocked-on"
+leaf clo-d547c9cf5b8d1321 12 "\x02:failed"
+leaf clo-d547c9cf5b8d1321 13 "\x02:error"
+leaf clo-d547c9cf5b8d1321 14 "\x02:waiters"
+leaf clo-d547c9cf5b8d1321 15 "vs.core/rt-setof-own"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

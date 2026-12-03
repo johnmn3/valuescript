@@ -3,7 +3,7 @@ name eve.flat-io/bytes=
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:466178efe0318e0e0f43552ba7cd9e622d3e9b39023428a5c1b87bedea8a58da 338
 module meta meta.wasm sha256:463713bd3379133f88ce5f53aebfd60668965484b5f4a280995fd368de07623d 952 kind=0
-module fn fn.wasm sha256:8c8929f87a820f34046f2d4aedf20d50adbdb15a2d6cb8e18fbf2061ae0776b5 3868 kind=1 arity=69
+module fn fn.wasm sha256:85714a249afe4119c96ee364a4a7418cfa99e6e48282f439ed90e676190db287 3655 kind=1 arity=69
 leaf meta 0 "eve.flat-io/bytes="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,12 +33,13 @@ leaf fn 5 "vs.core/rt-scope-open-mark"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "=="
 leaf fn 8 "binary-ubyte"
-leaf fn 9 "vs.core/num-double"
-leaf fn 10 "aget"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "vs.core/num-inc"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/rt-long-of"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "vs.core/num-double"
+leaf fn 13 "vs.core/num-bnot"
 inline eve.flat-io/hb
 inline eve.flat-io/hlen
 inline eve.flat-io/u8
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

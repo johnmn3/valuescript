@@ -3,7 +3,7 @@ name eve.thread.fold/fold-call
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:5e3493586fbcb34a07c7c16d79ab1a4c0b1befaae67fbe73452a22a804bbf03d 638
 module meta meta.wasm sha256:567e71f62690b13c4cbf4c13c1593b456b5a4e7a4bd095c7a69df2a3d40920fb 1148 kind=0
-module fn fn.wasm sha256:cdb2ff5a508269c435ba61b7ee104e4e99903cca102c8829204b7f3d74569e1b 2378 kind=1 arity=68
+module fn fn.wasm sha256:66e9491a2f71c37e44bb705d630c53192cc8acf4bce6146fc598375e23bca1dd 2366 kind=1 arity=68
 leaf meta 0 "eve.thread.fold/fold-call"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,7 +30,7 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/rt-ptab-call1"
 leaf fn 4 "\x02:form"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "symbol?"
 leaf fn 8 "eve.thread.task/task-names"
 leaf fn 9 "deref"
@@ -45,4 +45,4 @@ inline eve.thread.fold/a-fn
 inline eve.thread.fold/fn-ref
 inline eve.thread.fold/shares-heap?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

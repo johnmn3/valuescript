@@ -3,7 +3,7 @@ name eve.thread.fold/ref-fn
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:95748e2476bcc21c1138d805ebfd928995c4a23bb6e60dbcd7d8a992b6b29ba0 89
 module meta meta.wasm sha256:cdd8de2e5d05aefa774255e9662e8325cc1787fe23c0d72852705fb002ba2529 778 kind=0
-module fn fn.wasm sha256:fbae8e6410291833af0611e98c2ca1f7fb043f656e394906e2df5acec29d922a 1542 kind=1 arity=65
+module fn fn.wasm sha256:615ed8c0be80d810efb4892bd61e52543f6e239a0ab29b48bf5e378a597a5815 1534 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/ref-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,7 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:eve.thread.fold/task"
 leaf fn 1 "first"
-leaf fn 2 "vs.core/num-equals"
+leaf fn 2 "identical?"
 leaf fn 3 "nth"
 leaf fn 4 "eve.thread.task/tasks"
 leaf fn 5 "lookup-value"
@@ -47,4 +47,4 @@ leaf fn 24 "\x02:task-skew"
 leaf fn 25 "\x02:fn"
 inline eve.thread.task/task-fn
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

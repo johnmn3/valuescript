@@ -1,0 +1,18 @@
+vs-record 1
+name clo-1aa9b48398cfd172
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:82474213e8738896967077255a02f37c243c85ba69b2ecfd03b9b898371c2d37 446
+module clo-1aa9b48398cfd172 clo-1aa9b48398cfd172.wasm sha256:eed176677ffc0115737b5cf69c3110fe1620ae10d314ba60cfcc66c8c989497a 1022 kind=1 cid=clo-1aa9b48398cfd172 capc=1 argc=1 arity=66
+leaf clo-1aa9b48398cfd172 0 "\x02:running"
+leaf clo-1aa9b48398cfd172 1 "\x02:state"
+leaf clo-1aa9b48398cfd172 2 "get"
+leaf clo-1aa9b48398cfd172 3 "identical?"
+leaf clo-1aa9b48398cfd172 4 "\x02:live"
+leaf clo-1aa9b48398cfd172 5 "\x02:pending-grow"
+leaf clo-1aa9b48398cfd172 6 "vs.core/num-add"
+leaf clo-1aa9b48398cfd172 7 "vs.core/num-lt"
+leaf clo-1aa9b48398cfd172 8 "vs.core/num-inc"
+leaf clo-1aa9b48398cfd172 9 "lookup-value"
+leaf clo-1aa9b48398cfd172 10 "update"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

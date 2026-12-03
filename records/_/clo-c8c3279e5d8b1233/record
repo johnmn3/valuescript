@@ -1,0 +1,31 @@
+vs-record 1
+name clo-c8c3279e5d8b1233
+source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
+span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
+module clo-c8c3279e5d8b1233 clo-c8c3279e5d8b1233.wasm sha256:d088bb58eabd1568de6f47b5e18c00426823d617063f1daee8c188249bef32f2 2181 kind=1 cid=clo-c8c3279e5d8b1233 capc=4 argc=0 arity=68
+leaf clo-c8c3279e5d8b1233 0 "clo-bc24a9c1a008874a"
+leaf clo-c8c3279e5d8b1233 1 "clo-481cdd6c1c4c4747"
+leaf clo-c8c3279e5d8b1233 2 "try-runtime"
+leaf clo-c8c3279e5d8b1233 3 "some?"
+leaf clo-c8c3279e5d8b1233 4 "\x02:eve.thread/exit"
+leaf clo-c8c3279e5d8b1233 5 "\x02:reason"
+leaf clo-c8c3279e5d8b1233 6 "vs.core/rt-kvmap-own"
+leaf clo-c8c3279e5d8b1233 7 "eve.thread-host/registry"
+leaf clo-c8c3279e5d8b1233 8 "lookup-value"
+leaf clo-c8c3279e5d8b1233 9 "deref"
+leaf clo-c8c3279e5d8b1233 10 "get"
+leaf clo-c8c3279e5d8b1233 11 "vs.core/rt-win-open"
+leaf clo-c8c3279e5d8b1233 12 "vs.core/rt-win-q1"
+leaf clo-c8c3279e5d8b1233 13 "vs.core/rt-win-q2"
+leaf clo-c8c3279e5d8b1233 14 "\x02:queue"
+leaf clo-c8c3279e5d8b1233 15 "conj"
+leaf clo-c8c3279e5d8b1233 16 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-c8c3279e5d8b1233 17 "eve.thread-host/window"
+leaf clo-c8c3279e5d8b1233 18 "vs.core/rt-lng-bits"
+leaf clo-c8c3279e5d8b1233 19 "vs.core/num-mul"
+leaf clo-c8c3279e5d8b1233 20 "vs.core/num-add"
+leaf clo-c8c3279e5d8b1233 21 "mmap/add-i32!"
+leaf clo-c8c3279e5d8b1233 22 "mmap/notify!"
+leaf clo-c8c3279e5d8b1233 23 "dissoc"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-230078207e709044
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:ae1938b5a2d74ea01036f34a557a944c1941f98fab01a0627b4723b090ff7736 477
+module clo-230078207e709044 clo-230078207e709044.wasm sha256:96495f76eadb2e5ddb1a90496d889ca95b0c6670c0f8a030c33a93860fefd6ff 907 kind=1 cid=clo-230078207e709044 capc=0 argc=1 arity=65
+leaf clo-230078207e709044 0 "nth"
+leaf clo-230078207e709044 1 "\x02:keys"
+leaf clo-230078207e709044 2 "identical?"
+leaf clo-230078207e709044 3 "name"
+leaf clo-230078207e709044 4 "lookup-value"
+leaf clo-230078207e709044 5 "map"
+leaf clo-230078207e709044 6 "\x02:as"
+leaf clo-230078207e709044 7 "keyword?"
+leaf clo-230078207e709044 8 "eve.types/bind-names"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

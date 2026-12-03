@@ -5,7 +5,7 @@ span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
 module meta meta.wasm sha256:3577b8458909298bf8a973b31fcac91d6ebf0fef955a16687d371cab731cb62c 1085 kind=0
 module value value.wasm sha256:b8e16bb5bcc87d2ae0782dbe05087d08efc803a26272f1305471649f097c13a8 474 kind=2
 module meta.1 meta.1.wasm sha256:b5834643c612f369d8839c7e36fe696c5226243003e3578b49e96ab6c8493670 696 kind=0
-module fn fn.wasm sha256:aa5ca5f043d87bfce6c11a23003aa6067d513917cbff72b23d5a01c554f4640f 1037 kind=1 arity=64
+module fn fn.wasm sha256:48f4cbbc290ae75d3084ef3e28ca7b81035cf325961eddf1ecd7a3533dd2fae7 1025 kind=1 arity=64
 leaf meta 0 "eve.atom/deref-deliver"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,10 +41,10 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "fn?"
 leaf fn 4 "\x02:eve.atom/none"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 5 "identical?"
 leaf fn 6 "clo-15423b4d9df7b6b7"
 leaf fn 7 "clo-e05a8dec63968c1f"
 leaf fn 8 "try-runtime"
 leaf fn 9 "reset!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

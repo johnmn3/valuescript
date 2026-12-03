@@ -6,4 +6,4 @@ module fn fn.wasm sha256:066d6e683c227b877589b1704303362d58d5ffc7915ea9915b09618
 leaf fn 0 "vs.core/rt-regex?"
 leaf fn 1 "vs.core/rt-re-pattern"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

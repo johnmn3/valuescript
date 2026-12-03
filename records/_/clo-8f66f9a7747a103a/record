@@ -1,0 +1,17 @@
+vs-record 1
+name clo-8f66f9a7747a103a
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:411dc360aeb3236799b1622e423acef2ce478bf7da6e9ca73b51367df31824a8 2483
+module clo-8f66f9a7747a103a clo-8f66f9a7747a103a.wasm sha256:9a3f3c3051c69921a7f666ff38b87246a3d647893ce6cb6222d78a3344ea4150 1872 kind=1 cid=clo-8f66f9a7747a103a capc=3 argc=1 arity=68
+leaf clo-8f66f9a7747a103a 0 "nth"
+leaf clo-8f66f9a7747a103a 1 "vs.core/num-long"
+leaf clo-8f66f9a7747a103a 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-8f66f9a7747a103a 3 "lookup-value"
+leaf clo-8f66f9a7747a103a 4 "vs.core/num-bnot"
+leaf clo-8f66f9a7747a103a 5 "vs.core/rt-lng-bits"
+leaf clo-8f66f9a7747a103a 6 "vs.core/num-ulong"
+leaf clo-8f66f9a7747a103a 7 "vs.core/num-equals"
+leaf clo-8f66f9a7747a103a 8 "vs.core/num-add"
+leaf clo-8f66f9a7747a103a 9 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

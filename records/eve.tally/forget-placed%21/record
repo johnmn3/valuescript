@@ -3,7 +3,7 @@ name eve.tally/forget-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
 module meta meta.wasm sha256:8d899b7476d136f0cbe973b4b62db390598a98e7c68120fa0ce457ea4f452e32 946 kind=0
-module fn fn.wasm sha256:f37383bdb4c2b1613be144ae24c012b0533dfc62ddddccdb9e5d89185407f445 6531 kind=1 arity=66
+module fn fn.wasm sha256:133fe782f4252a3cde859287892a88601a4ef61b871d0f0c66320dc04c96142d 6531 kind=1 arity=66
 leaf meta 0 "eve.tally/forget-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -88,10 +88,10 @@ leaf fn 63 "mmap/i32"
 leaf fn 64 "mmap/i32!"
 leaf fn 65 "vs.core/num-zero?"
 leaf fn 66 "mmap/wait-i32"
-leaf fn 67 "clo-9fe413e97bab6ea7"
+leaf fn 67 "clo-e80856970e40a7ec"
 leaf fn 68 "clo-bc30b6322f0d979a"
 leaf fn 69 "try-runtime"
 inline eve.deftype-proto.alloc/domain-root
 inline eve.host/lock!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

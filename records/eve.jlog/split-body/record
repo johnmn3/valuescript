@@ -3,7 +3,7 @@ name eve.jlog/split-body
 source vendor/eve/src/eve/jlog.cljc
 span sha256:46ee224b94ef3d36cdb2399ba4bbe15622eeb7c8a2aa50bafc33ede1bd9af434 606
 module meta meta.wasm sha256:f58dce1901de9697d2dedf0cd4c43b2d090d199a9142a3eb8521b259011daddc 970 kind=0
-module fn fn.wasm sha256:212d3e8708b027229f8436cbe717a705c1c15fea0f17369532e4e9ec65d334cb 1259 kind=1 arity=66
+module fn fn.wasm sha256:cd9a24d1059e64d55f5a02638549a991d964ff4b878c903c449d4ec8ea9b39f0 1259 kind=1 arity=66
 leaf meta 0 "eve.jlog/split-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,8 +36,8 @@ leaf fn 8 "\x02:parts"
 leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "ex-info"
 leaf fn 11 "throw-error"
-leaf fn 12 "clo-c466490ce849a147"
+leaf fn 12 "clo-15df1dfecf3c7de6"
 leaf fn 13 "range"
 leaf fn 14 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -3,7 +3,7 @@ name eve.thread.cell/may-help?
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:d2778b99ce6baa2d7004cc439a92543031672f9796f0164d4c7ce67a3526bfe8 562
 module meta meta.wasm sha256:9e67dc93a281a33a36f0693debc3a226b1f881c07a99a08d6ae26bfcc3cec6c1 1107 kind=0
-module fn fn.wasm sha256:ca77d4cfff463dfd5eee08ef7e4eff7efe5205d8dc81a2c1f4c4c1ee32bba0f6 1850 kind=1 arity=66
+module fn fn.wasm sha256:f93cb4e4a85d6b1e2b4fbe92f1fbcba108195a37e7bd8c75ce1fa89963c94eb5 1866 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/may-help?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,13 +35,14 @@ leaf fn 9 "System/currentTimeMillis"
 leaf fn 10 "vs.core/num-ge"
 leaf fn 11 "\x02:any"
 leaf fn 12 "eve.thread.cell/IPoolEngine--vs-t--help"
-leaf fn 13 "vs.core/num-equals"
+leaf fn 13 "identical?"
 leaf fn 14 "eve.thread.cell/*loop*"
 leaf fn 15 "\x02:member"
+leaf fn 16 "vs.core/num-equals"
 inline eve.thread.cell/-help
 inline eve.thread.cell/-threadless?
 inline eve.thread.cell/find-pool
 inline eve.thread.cell/member-pool
 inline eve.thread.cell/now
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -3,7 +3,7 @@ name eve.atom/with-recovery-hold*
 source vendor/eve/src/eve/atom.cljc
 span sha256:0c2fc12da320e24b4715f73277d82284fe205065fdc245fa771ecc772df8f8b4 1402
 module meta meta.wasm sha256:fcb2aa30133740f11f09415432ff88d80682ceae7f9f3e6d74efa387c6a81b83 1313 kind=0
-module fn fn.wasm sha256:e7a169e39f2c55a83a9626276aac4ccefcf930a8c0d7bd8113ba428769916781 2958 kind=1 arity=66
+module fn fn.wasm sha256:ba4fc92267c9847d83b18ecfb669cecb13196d7bb7e6bbe981dbedc6ac3e33f2 2958 kind=1 arity=66
 leaf meta 0 "eve.atom/with-recovery-hold*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,7 +53,7 @@ leaf fn 27 "vs.core/rt-ptab-fn"
 leaf fn 28 "apply"
 leaf fn 29 "Thread/sleep"
 leaf fn 30 "vs.core/num-inc"
-leaf fn 31 "clo-0fc90dfccd1c536c"
+leaf fn 31 "clo-3f3a4828d11b8eab"
 leaf fn 32 "clo-3f9d2ddfc92dd254"
 leaf fn 33 "try-runtime"
 inline eve.atom/wait-hold-clear!
@@ -61,4 +61,4 @@ inline eve.mem/-atomic-rmw?
 inline eve.mem/-cas-i32!
 inline eve.mem/-with-file-lock
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

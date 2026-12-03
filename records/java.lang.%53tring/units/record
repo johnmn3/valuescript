@@ -4,7 +4,7 @@ source src/java/lang/String.vs
 span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
 order 1000000
 module meta meta.wasm sha256:3d65f6a8c5170af81df1ce831994a0eca5200d55c9fa9eed5ed6cae99f12193c 4538 kind=0
-module fn fn.wasm sha256:584f03c2e5f8f21b8d1178265b49c04b3c46cf4d76ae3aa3678d617410374df6 1509 kind=1 arity=65
+module fn fn.wasm sha256:afd5ad409c001d78beebc48d782e1b81b4e72f8d3283722ee23356be9bd46fdb 1547 kind=1 arity=65
 leaf meta 0 "java.lang.String"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -112,18 +112,20 @@ leaf meta 103 "clo-a4dd68f2b93405a1"
 leaf meta 104 "toString"
 leaf meta 105 "vs.core/rt-kvmap-own"
 leaf meta 106 "vs.interop/register-class!"
-leaf fn 0 "clo-2e924252fefc42c5"
+leaf fn 0 "clo-affab7b7379eda77"
 leaf fn 1 "identity"
-leaf fn 2 "clo-16bb07435944a385"
-leaf fn 3 "vs.core/prog-h-worker?"
-leaf fn 4 "vs.core/prog--available-processors--0"
-leaf fn 5 "vs.core/prog-h-fold-counted?"
-leaf fn 6 "count"
-leaf fn 7 "less-than"
-leaf fn 8 "clo-a153cdabb8dc40e6"
-leaf fn 9 "clo-d33b70f109c714b0"
-leaf fn 10 "quot"
-leaf fn 11 "vs.core/split"
-leaf fn 12 "vs.core/prog-h-fold-site"
+leaf fn 2 "transient"
+leaf fn 3 "clo-2c83233cb1b09510"
+leaf fn 4 "vs.core/prog-h-worker?"
+leaf fn 5 "vs.core/prog--available-processors--0"
+leaf fn 6 "vs.core/prog-h-fold-counted?"
+leaf fn 7 "count"
+leaf fn 8 "less-than"
+leaf fn 9 "clo-a153cdabb8dc40e6"
+leaf fn 10 "clo-db490958a6bb973c"
+leaf fn 11 "quot"
+leaf fn 12 "vs.core/split"
+leaf fn 13 "vs.core/prog-h-fold-site"
+leaf fn 14 "persistent!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name java.nio.charset.Charset/utf16-decode
 source src/java/nio/charset/Charset.vs
 span sha256:b0b7e68b3adbde22f0999c7eb8719bf461197aa69cd18219fe4740122c18b0f7 1364
 order 1000000
-module fn fn.wasm sha256:4f1ae4a7baf4b4847bba4757bf4f42a3bcf135283eca864b41442e6cb4b6d9d0 3408 kind=1 arity=67
+module fn fn.wasm sha256:fe002b36ff9dd59e70ae4c09b7f77387df15e25708a313edb7e18e7aea5d2711 4535 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "clo-5ef66ced1357cae0"
 leaf fn 2 "identity"
@@ -13,9 +13,12 @@ leaf fn 5 "greater-or-equal"
 leaf fn 6 "\x02:le"
 leaf fn 7 "values-not-equal"
 leaf fn 8 "nth"
-leaf fn 9 "clo-c1ac2abda23dc867"
-leaf fn 10 "java.nio.charset.Charset/-from-code-points"
-leaf fn 11 "conj"
-leaf fn 12 "less-or-equal"
+leaf fn 9 "clo-96dac6198f128c89"
+leaf fn 10 "transient"
+leaf fn 11 "persistent!"
+leaf fn 12 "java.nio.charset.Charset/-from-code-points"
+leaf fn 13 "conj"
+leaf fn 14 "less-or-equal"
+leaf fn 15 "conj!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

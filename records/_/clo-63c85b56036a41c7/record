@@ -2,12 +2,12 @@ vs-record 1
 name clo-63c85b56036a41c7
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:f8df096f21b8687831aca601f513729bc1e145beddd978f2c1b22cc243d66b6f 1659
-module clo-63c85b56036a41c7 clo-63c85b56036a41c7.wasm sha256:7e1350e0f7802dafb7e2e665b0172940ff100e1d62835f1e389a4d43b735c65d 1938 kind=1 cid=clo-63c85b56036a41c7 capc=0 argc=4 arity=68
+module clo-63c85b56036a41c7 clo-63c85b56036a41c7.wasm sha256:0d1f173ea535b33d6e350805b373743150c9159a1be8a1a2177a71982216b30b 1926 kind=1 cid=clo-63c85b56036a41c7 capc=0 argc=4 arity=68
 leaf clo-63c85b56036a41c7 0 "\x02:running"
 leaf clo-63c85b56036a41c7 1 "\x02:state"
 leaf clo-63c85b56036a41c7 2 "get"
 leaf clo-63c85b56036a41c7 3 "deref"
-leaf clo-63c85b56036a41c7 4 "vs.core/num-equals"
+leaf clo-63c85b56036a41c7 4 "identical?"
 leaf clo-63c85b56036a41c7 5 "eve.thread: pool "
 leaf clo-63c85b56036a41c7 6 "\x02:name"
 leaf clo-63c85b56036a41c7 7 " is shut down: submission refused"
@@ -34,4 +34,4 @@ leaf clo-63c85b56036a41c7 27 "\x02:vs-lay--1479808203"
 leaf clo-63c85b56036a41c7 28 "vs.core/rt-struct-alloc-t"
 leaf clo-63c85b56036a41c7 29 "vs.core/rt-struct-set-mut"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

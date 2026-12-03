@@ -1,7 +1,10 @@
 ==
+clojure.core/conj!
 clojure.core/list
 clojure.core/merge
 clojure.core/nth
+clojure.core/persistent!
+clojure.core/transient
 clojure.core/with-meta
 conj
 eve.flat-io/i64

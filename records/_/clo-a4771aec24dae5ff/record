@@ -1,0 +1,23 @@
+vs-record 1
+name clo-a4771aec24dae5ff
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-a4771aec24dae5ff clo-a4771aec24dae5ff.wasm sha256:811d83ccff121fd0c1510053ad6d9cd1f37d66d0c01a82a6ccde4bdd3d3a8cfd 1688 kind=1 cid=clo-a4771aec24dae5ff capc=0 argc=2 arity=66
+leaf clo-a4771aec24dae5ff 0 "\x02:sio__"
+leaf clo-a4771aec24dae5ff 1 "vs.core/prog-h-raw-get"
+leaf clo-a4771aec24dae5ff 2 "\x02:offset__"
+leaf clo-a4771aec24dae5ff 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-a4771aec24dae5ff 4 "eve.map/eve-hash-map?"
+leaf clo-a4771aec24dae5ff 5 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf clo-a4771aec24dae5ff 6 "lookup-value"
+leaf clo-a4771aec24dae5ff 7 "vs.core/rt-ptab-call1"
+leaf clo-a4771aec24dae5ff 8 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf clo-a4771aec24dae5ff 9 "eve.digest/root-digest"
+leaf clo-a4771aec24dae5ff 10 "\x02:walk"
+leaf clo-a4771aec24dae5ff 11 "vs.core/num-equals"
+leaf clo-a4771aec24dae5ff 12 "\x02:equal"
+leaf clo-a4771aec24dae5ff 13 "\x02:unequal"
+leaf clo-a4771aec24dae5ff 14 "identical?"
+leaf clo-a4771aec24dae5ff 15 "eve.map/map-equiv?"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

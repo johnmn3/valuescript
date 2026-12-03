@@ -1,0 +1,19 @@
+vs-record 1
+name clo-6f31963c73339579
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-6f31963c73339579 clo-6f31963c73339579.wasm sha256:4d3816f1975d5f2821adae5271fdc1b89462a8ab4df521220395c85aee30cb2f 1423 kind=1 cid=clo-6f31963c73339579 capc=0 argc=2 arity=66
+leaf clo-6f31963c73339579 0 "\x02:sio__"
+leaf clo-6f31963c73339579 1 "vs.core/prog-h-raw-get"
+leaf clo-6f31963c73339579 2 "\x02:offset__"
+leaf clo-6f31963c73339579 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-6f31963c73339579 4 "eve.core/ISeqable--vs-t--seq"
+leaf clo-6f31963c73339579 5 "lookup-value"
+leaf clo-6f31963c73339579 6 "vs.core/rt-ptab-call1"
+leaf clo-6f31963c73339579 7 "seq?"
+leaf clo-6f31963c73339579 8 "eve.core/host-seq"
+leaf clo-6f31963c73339579 9 "first"
+leaf clo-6f31963c73339579 10 "rest"
+leaf clo-6f31963c73339579 11 "eve.core/reduce"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

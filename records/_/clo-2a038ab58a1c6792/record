@@ -2,7 +2,7 @@ vs-record 1
 name clo-2a038ab58a1c6792
 source vendor/eve/src/eve/vec.cljc
 span sha256:bead465740c0af5a0092bcb235edcdd8237d414243ddd641ac0126c87e1c20d5 697
-module clo-2a038ab58a1c6792 clo-2a038ab58a1c6792.wasm sha256:fe87f0567f5e0ac2bedb1c0a07cb85ae1697a78f0eeafcc7177a9f23359a44f5 9260 kind=1 cid=clo-2a038ab58a1c6792 capc=0 argc=4 arity=68
+module clo-2a038ab58a1c6792 clo-2a038ab58a1c6792.wasm sha256:dcce77b71770f418bf81ff48aa937272273c8c0e7727d8840b005af53513d3ec 7690 kind=1 cid=clo-2a038ab58a1c6792 capc=0 argc=4 arity=68
 leaf clo-2a038ab58a1c6792 0 "\x02:vs-lay--163166450"
 leaf clo-2a038ab58a1c6792 1 "vs.core/rt-slot-ref"
 leaf clo-2a038ab58a1c6792 2 "\x02:sio__"
@@ -35,18 +35,6 @@ leaf clo-2a038ab58a1c6792 28 "eve.deftype-proto.alloc/node-i32"
 leaf clo-2a038ab58a1c6792 29 "=="
 leaf clo-2a038ab58a1c6792 30 "eve.vec/SHIFT_STEP"
 leaf clo-2a038ab58a1c6792 31 "vs.core/num-sub"
-leaf clo-2a038ab58a1c6792 32 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf clo-2a038ab58a1c6792 33 "eve.vec/vec-shape"
-leaf clo-2a038ab58a1c6792 34 "transient"
-leaf clo-2a038ab58a1c6792 35 "volatile!"
-leaf clo-2a038ab58a1c6792 36 "eve.vec/collect-trie-live!"
-leaf clo-2a038ab58a1c6792 37 "conj!"
-leaf clo-2a038ab58a1c6792 38 "vreset!"
-leaf clo-2a038ab58a1c6792 39 "vs.core/num-lt"
-leaf clo-2a038ab58a1c6792 40 "vs.core/num-inc"
-leaf clo-2a038ab58a1c6792 41 "persistent!"
-leaf clo-2a038ab58a1c6792 42 "seq"
-leaf clo-2a038ab58a1c6792 43 "first"
-leaf clo-2a038ab58a1c6792 44 "next"
+leaf clo-2a038ab58a1c6792 32 "eve.vec/dispose!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

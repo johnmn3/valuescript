@@ -4,7 +4,7 @@ source vendor/eve/src/eve/jlog.cljc
 span sha256:9cda57518bed123f9277927ed715dd115a8007790e8e91fbf2d491b1334b4a77 1000
 module meta meta.wasm sha256:c3cee133da6462646df7de81bce289d5df8a7ff8d69d727324ac8ed5a6c4da1b 1263 kind=0
 module fn fn.wasm sha256:ef5cf44cbb2aae20d19743a9f33042b87a6dbde8bf52d3b41eac242a23e9718a 540 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:2520bbafbcb4f321b6fb6cff3ca2911726349ca1481ad2c9de796c1f7ee9dc3c 2503 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:37ae5cfc498554337835480bf1ea709d9e4233ff215ec9f7d59b62b9d685ac16 3966 kind=1 arity=68
 leaf meta 0 "eve.jlog/encode-commit-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,14 +44,16 @@ leaf fn.1 10 "vs.core/num-add"
 leaf fn.1 11 "eve.jlog/body-writer"
 leaf fn.1 12 "nth"
 leaf fn.1 13 "vs.core/char-count"
-leaf fn.1 14 "seq"
-leaf fn.1 15 "first"
-leaf fn.1 16 "\x02:off"
-leaf fn.1 17 "\x02:flags"
-leaf fn.1 18 "\x02:pointer"
-leaf fn.1 19 "\x02:bytes"
-leaf fn.1 20 "alength"
-leaf fn.1 21 "next"
-leaf fn.1 22 "eve.jlog/RID_TAG"
+leaf fn.1 14 "vs.core/rt-kvec?"
+leaf fn.1 15 "seq"
+leaf fn.1 16 "first"
+leaf fn.1 17 "vs.core/rt-lng-bits"
+leaf fn.1 18 "\x02:off"
+leaf fn.1 19 "\x02:flags"
+leaf fn.1 20 "\x02:pointer"
+leaf fn.1 21 "\x02:bytes"
+leaf fn.1 22 "alength"
+leaf fn.1 23 "next"
+leaf fn.1 24 "eve.jlog/RID_TAG"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -1,6 +1,7 @@
 clojure.core/first
 clojure.core/merge
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
 eve.digest/FLAG_DIGEST
 eve.digest/F_DIGEST
@@ -13,10 +14,13 @@ list
 mapv
 nth
 range
+vs.core/char-count
 vs.core/num-add
 vs.core/num-equals
+vs.core/num-lt
 vs.core/num-mul
 vs.core/prog-h-def-meta!
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

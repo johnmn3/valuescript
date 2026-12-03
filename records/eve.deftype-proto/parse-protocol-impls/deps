@@ -1,4 +1,7 @@
+clojure.core/conj!
 clojure.core/merge
+clojure.core/persistent!
+clojure.core/transient
 conj
 empty?
 first

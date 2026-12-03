@@ -1,0 +1,41 @@
+vs-record 1
+name clo-46b5a6099541d353
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-46b5a6099541d353 clo-46b5a6099541d353.wasm sha256:cb55d49b68b721240356d317259c25ef0e249032c975624a6ba47c336f5e7a79 10690 kind=1 cid=clo-46b5a6099541d353 capc=0 argc=2 arity=66
+leaf clo-46b5a6099541d353 0 "\x02:vs-lay-466857137"
+leaf clo-46b5a6099541d353 1 "vs.core/rt-slot-ref"
+leaf clo-46b5a6099541d353 2 "\x02:sio__"
+leaf clo-46b5a6099541d353 3 "vs.core/rt-field"
+leaf clo-46b5a6099541d353 4 "\x02:offset__"
+leaf clo-46b5a6099541d353 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-46b5a6099541d353 6 "vs.core/num-zero?"
+leaf clo-46b5a6099541d353 7 "eve.list/NODE_NEXT_OFFSET"
+leaf clo-46b5a6099541d353 8 "lookup-value"
+leaf clo-46b5a6099541d353 9 "number?"
+leaf clo-46b5a6099541d353 10 "vs.core/num-bnot"
+leaf clo-46b5a6099541d353 11 "vs.core/rt-lng-bits"
+leaf clo-46b5a6099541d353 12 "vs.core/num-mul"
+leaf clo-46b5a6099541d353 13 "vs.core/num-add"
+leaf clo-46b5a6099541d353 14 "mmap/i32"
+leaf clo-46b5a6099541d353 15 "mmap/load-i32"
+leaf clo-46b5a6099541d353 16 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-46b5a6099541d353 17 "eve.list/NODE_VLEN_OFFSET"
+leaf clo-46b5a6099541d353 18 "eve.list/NODE_VDATA_OFFSET"
+leaf clo-46b5a6099541d353 19 "byte-array"
+leaf clo-46b5a6099541d353 20 "vs.core/num-lt"
+leaf clo-46b5a6099541d353 21 "mmap/u8"
+leaf clo-46b5a6099541d353 22 "vs.core/num-ubyte"
+leaf clo-46b5a6099541d353 23 "vs.core/rt-store!"
+leaf clo-46b5a6099541d353 24 "vs.core/rt-acc-set"
+leaf clo-46b5a6099541d353 25 "aset"
+leaf clo-46b5a6099541d353 26 "vs.core/num-inc"
+leaf clo-46b5a6099541d353 27 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-46b5a6099541d353 28 "eve.codec/eve-bytes->value"
+leaf clo-46b5a6099541d353 29 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-46b5a6099541d353 30 "=="
+leaf clo-46b5a6099541d353 31 "vs.core/num-ge"
+leaf clo-46b5a6099541d353 32 "reduced?"
+leaf clo-46b5a6099541d353 33 "deref"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

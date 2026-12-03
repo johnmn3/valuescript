@@ -1,4 +1,5 @@
 atom
+clojure.core/identical?
 clojure.core/merge
 eve.thread.cell/local-cell
 eve.thread.cell/register-pool!
@@ -8,7 +9,6 @@ eve.thread.pool/cap
 eve.thread.pool/pool-name
 eve.thread.pool/routed?
 list
-vs.core/num-equals
 vs.core/num-zero?
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

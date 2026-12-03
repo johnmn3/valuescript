@@ -3,7 +3,7 @@ name java.util.Arrays/setAll
 source src/java/util/Arrays.vs
 span sha256:2ad064f5a8da8e8477a85166b9c0e12cfac9605c4f6479563fa297b556ea5992 161
 order 1000000
-module fn fn.wasm sha256:49e17d0baa948d69ef1c08f104d81d11aa4bec1cb658304eae72aed37f1bb722 1708 kind=1 arity=66
+module fn fn.wasm sha256:9e501aff3487bc92a7b7009006b03c1c88b70ec4712455d040dec83c6de7fbce 2184 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -21,10 +21,12 @@ leaf fn 13 "map"
 leaf fn 14 "vector"
 leaf fn 15 "lookup-value"
 leaf fn 16 "map-indexed"
-leaf fn 17 "seq"
-leaf fn 18 "first"
-leaf fn 19 "second"
-leaf fn 20 "aset"
-leaf fn 21 "next"
+leaf fn 17 "vs.core/rt-kvec?"
+leaf fn 18 "seq"
+leaf fn 19 "first"
+leaf fn 20 "nth"
+leaf fn 21 "second"
+leaf fn 22 "aset"
+leaf fn 23 "next"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -9,6 +9,7 @@ chunk-rest
 chunked-seq?
 clojure.core/first
 clojure.core/get
+clojure.core/identical?
 clojure.core/merge
 clojure.core/next
 clojure.core/nth

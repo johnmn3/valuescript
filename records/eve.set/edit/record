@@ -3,7 +3,7 @@ name eve.set/edit
 source vendor/eve/src/eve/set.cljc
 span sha256:4ab0e2f04f687a55065734fea6a1e6038ae7633277cfd7872712a246f063d458 536
 module meta meta.wasm sha256:8ae90f777b74c0e7a0a0ea5c63662f1e1444916a893417beada1e36d0c7116d8 1133 kind=0
-module fn fn.wasm sha256:fb540ec4d3307b00c336cc3fc43b388cfc83f414023bfd32549689ecf577092e 4431 kind=1 arity=68
+module fn fn.wasm sha256:42f5d42181f34d453f8bd1b47a5dc6bc82f4c1cc89166791d83d00e1d2cfcce6 5893 kind=1 arity=68
 leaf meta 0 "eve.set/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,20 +39,22 @@ leaf fn 11 "\x02:keep"
 leaf fn 12 "vs.core/rt-field"
 leaf fn 13 "deref"
 leaf fn 14 "\x02:log"
-leaf fn 15 "seq"
-leaf fn 16 "first"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "contains?"
-leaf fn 20 "number?"
-leaf fn 21 "eve.slab-io/domains"
-leaf fn 22 "vs.core/num-add"
-leaf fn 23 "mmap/i32"
-leaf fn 24 "nth"
-leaf fn 25 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 26 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 27 "next"
+leaf fn 15 "vs.core/rt-kvec?"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "seq"
+leaf fn 18 "first"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "nth"
+leaf fn 21 "vs.core/num-long"
+leaf fn 22 "contains?"
+leaf fn 23 "number?"
+leaf fn 24 "eve.slab-io/domains"
+leaf fn 25 "vs.core/num-add"
+leaf fn 26 "mmap/i32"
+leaf fn 27 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 29 "next"
 inline eve.deftype-proto.alloc/free-owned!
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

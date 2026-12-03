@@ -21,11 +21,15 @@ not
 reduce
 rest
 vec
+vs.core/char-count
+vs.core/num-add
 vs.core/num-gt
 vs.core/num-inc
+vs.core/num-lt
 vs.core/num-max
 vs.core/num-not-equals
 vs.core/prog-h-def-meta!
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-setof-own

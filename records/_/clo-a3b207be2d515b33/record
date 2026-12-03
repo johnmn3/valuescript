@@ -1,0 +1,19 @@
+vs-record 1
+name clo-a3b207be2d515b33
+source vendor/eve/src/eve/read_region.cljc
+span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
+module clo-a3b207be2d515b33 clo-a3b207be2d515b33.wasm sha256:b970255ae99070eba75ea4f58dd201e6a08a3ed9121269fa41f353809f3bc48a 1588 kind=1 cid=clo-a3b207be2d515b33 capc=1 argc=0 arity=65
+leaf clo-a3b207be2d515b33 0 "\x02:held"
+leaf clo-a3b207be2d515b33 1 "get"
+leaf clo-a3b207be2d515b33 2 "deref"
+leaf clo-a3b207be2d515b33 3 "rseq"
+leaf clo-a3b207be2d515b33 4 "vs.core/rt-kvec?"
+leaf clo-a3b207be2d515b33 5 "vs.core/char-count"
+leaf clo-a3b207be2d515b33 6 "seq"
+leaf clo-a3b207be2d515b33 7 "first"
+leaf clo-a3b207be2d515b33 8 "vs.core/rt-lng-bits"
+leaf clo-a3b207be2d515b33 9 "nth"
+leaf clo-a3b207be2d515b33 10 "next"
+leaf clo-a3b207be2d515b33 11 "vs.core/num-add"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

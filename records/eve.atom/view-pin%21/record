@@ -3,7 +3,7 @@ name eve.atom/view-pin!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c9b1d8108c5aec658b1017cf3ec0fceaa9b632da06a5697f9cf205fa6f5cade9 880
 module meta meta.wasm sha256:ad47181187e3209ed5d94279761a2964887df8c79ef3c5cfc986bf733239ee61 983 kind=0
-module fn fn.wasm sha256:5ae92ea09c916f1c9f223440fd78e2d3583ac21339c621de4bc7bdbcab4359ca 4000 kind=1 arity=66
+module fn fn.wasm sha256:af97bae9ca77ba978fcc6644c3bcbfc4407b9538d2cfb87ed1ebe26566c190cf 4000 kind=1 arity=66
 leaf meta 0 "eve.atom/view-pin!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,9 +54,9 @@ leaf fn 28 "mmap/i32"
 leaf fn 29 "mmap/i32!"
 leaf fn 30 "vs.core/num-zero?"
 leaf fn 31 "mmap/wait-i32"
-leaf fn 32 "clo-785a3c143be152b1"
+leaf fn 32 "clo-8ad7b1b43eaa964e"
 leaf fn 33 "clo-7615c6d7b58ce65d"
 leaf fn 34 "try-runtime"
 inline eve.host/lock!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

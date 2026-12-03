@@ -4,21 +4,24 @@ source src/java/util/List.vs
 span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
 order 1000000
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:012ffe9f449e0c0df6a2afc2dcbf9643a5d482394033c8c82499e410fe1e7de7 1886 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:58cef65dab938c8e4a2fd06cd8668d4e549e7b81e704cf6b655ee933a29a1e49 2818 kind=1 arity=65
 leaf fn.1 0 "map?"
 leaf fn.1 1 "vector?"
 leaf fn.1 2 "seq?"
 leaf fn.1 3 "vs.core/rt-arr-kind"
 leaf fn.1 4 "less-than"
-leaf fn.1 5 "seq"
-leaf fn.1 6 "first"
-leaf fn.1 7 "\x02:vs-type"
-leaf fn.1 8 "java.lang.NullPointerException"
-leaf fn.1 9 "\x02:message"
-leaf fn.1 10 "\x02:cause"
-leaf fn.1 11 "vs.core/rt-kvmap-own"
-leaf fn.1 12 "throw-error"
-leaf fn.1 13 "next"
-leaf fn.1 14 "vec"
+leaf fn.1 5 "vs.core/rt-kvec?"
+leaf fn.1 6 "count"
+leaf fn.1 7 "seq"
+leaf fn.1 8 "first"
+leaf fn.1 9 "nth"
+leaf fn.1 10 "\x02:vs-type"
+leaf fn.1 11 "java.lang.NullPointerException"
+leaf fn.1 12 "\x02:message"
+leaf fn.1 13 "\x02:cause"
+leaf fn.1 14 "vs.core/rt-kvmap-own"
+leaf fn.1 15 "throw-error"
+leaf fn.1 16 "next"
+leaf fn.1 17 "vec"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

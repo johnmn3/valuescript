@@ -1,8 +1,10 @@
 ==
+clojure.core/conj!
 clojure.core/merge
 clojure.core/nth
+clojure.core/persistent!
+clojure.core/transient
 concat
-conj
 eve.deftype-proto.alloc/NIL_OFFSET
 eve.hamt-util/get-index
 eve.hamt-util/has-bit?

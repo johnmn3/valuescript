@@ -1,0 +1,10 @@
+vs-record 1
+name clo-295e6bc706aada0a
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:e41b7e5265418fd59645004116b42935deb2c98b0fce1970b21330e51e8dfb6d 3456
+module clo-295e6bc706aada0a clo-295e6bc706aada0a.wasm sha256:5da0958d6a004711f79328fad44b25432af4aaac259b68111c01805caa8f1c61 2061 kind=1 cid=clo-295e6bc706aada0a capc=4 argc=0 arity=68
+leaf clo-295e6bc706aada0a 0 "vs.core/rt-scope-open-mark"
+leaf clo-295e6bc706aada0a 1 "vs.core/num-double"
+leaf clo-295e6bc706aada0a 2 "aget"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

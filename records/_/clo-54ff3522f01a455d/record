@@ -1,0 +1,19 @@
+vs-record 1
+name clo-54ff3522f01a455d
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+module clo-54ff3522f01a455d clo-54ff3522f01a455d.wasm sha256:841c1752dc4d1c8784e47d9ed6f46a4ad03b8d8a73753f0394a2b1aadc6533b0 2337 kind=1 cid=clo-54ff3522f01a455d capc=0 argc=2 arity=66
+leaf clo-54ff3522f01a455d 0 "nth"
+leaf clo-54ff3522f01a455d 1 "vs.core/rt-lng-bits"
+leaf clo-54ff3522f01a455d 2 "vs.core/num-sub"
+leaf clo-54ff3522f01a455d 3 "eve.net.ed25519/L"
+leaf clo-54ff3522f01a455d 4 "lookup-value"
+leaf clo-54ff3522f01a455d 5 "vs.core/num-mul"
+leaf clo-54ff3522f01a455d 6 "vs.core/num-add"
+leaf clo-54ff3522f01a455d 7 "vs.core/num-mod"
+leaf clo-54ff3522f01a455d 8 "vs.core/num-quot"
+leaf clo-54ff3522f01a455d 9 "vs.core/num-inc"
+leaf clo-54ff3522f01a455d 10 "assoc"
+leaf clo-54ff3522f01a455d 11 "vs.core/num-lt"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

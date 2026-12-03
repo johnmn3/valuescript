@@ -2,6 +2,7 @@
 apply
 clojure.core/atom
 clojure.core/hash-map
+clojure.core/identical?
 clojure.core/merge
 deref
 eve.atom/answer-epoch
@@ -47,7 +48,6 @@ nth
 pop-thread-bindings
 push-thread-bindings
 vs.core/num-add
-vs.core/num-equals
 vs.core/num-inc
 vs.core/num-max
 vs.core/num-min

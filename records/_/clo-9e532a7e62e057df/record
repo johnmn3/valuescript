@@ -1,0 +1,12 @@
+vs-record 1
+name clo-9e532a7e62e057df
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:b6dfab3614b3499683b4a81ddfe7beaa6de3d107f8496ccf43918c14414c0781 488
+module clo-9e532a7e62e057df clo-9e532a7e62e057df.wasm sha256:63e8de61de55edc9e42056b8418e99c4ec74779f2402914d256f751adefc5b0f 918 kind=1 cid=clo-9e532a7e62e057df capc=1 argc=1 arity=66
+leaf clo-9e532a7e62e057df 0 "nth"
+leaf clo-9e532a7e62e057df 1 "\x02:host-type"
+leaf clo-9e532a7e62e057df 2 "get"
+leaf clo-9e532a7e62e057df 3 "vs.core/num-equals"
+leaf clo-9e532a7e62e057df 4 "\x02:type-key"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

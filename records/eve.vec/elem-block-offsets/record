@@ -2,24 +2,8 @@ vs-record 1
 name eve.vec/elem-block-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
-module meta meta.wasm sha256:7ddbb5d4053028e88dda08f0fc95ebf012e02e057ddc735e7af2edd8e25064fb 891 kind=0
-module fn fn.wasm sha256:eabfb0ed0a29745a41806df172bbdd0216a82b26dfd0529c0c256493f1748fee 1933 kind=1 arity=65
-leaf meta 0 "eve.vec/elem-block-offsets"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01elem-block-offsets"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The element value-block offsets of EveVector v, in order (a heap\x0a   vector of i32s): the block-level view of v."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01v"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+order 1000000
+module fn fn.wasm sha256:3c1ec79e68b6b9dc02dbbe3d505bba9ed235213901df10f53351cd1a1aa09885 3247 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
@@ -33,14 +17,25 @@ leaf fn 9 "vs.core/num-dec"
 leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "eve.vec/SHIFT_STEP"
 leaf fn 12 "clo-51849c5de1b10259"
-leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "vector"
-leaf fn 15 "clo-4c4ad29d29b50551"
-leaf fn 16 "range"
-leaf fn 17 "reduce"
-leaf fn 18 "vs.core/num-sub"
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
-inline eve.vec/tail-offset-calc
+leaf fn 13 "reduce"
+leaf fn 14 "vs.core/rt-var-of"
+leaf fn 15 "deref"
+leaf fn 16 "eve.vec/reduce__zhcap"
+leaf fn 17 "identical?"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vector"
+leaf fn 20 "clo-f60deb6779604811"
+leaf fn 21 "range"
+leaf fn 22 "seq"
+leaf fn 23 "first"
+leaf fn 24 "rest"
+leaf fn 25 "vs.core/lazy-seq?"
+leaf fn 26 "reset!"
+leaf fn 27 "reduced?"
+leaf fn 28 "clo-62c0309376cb3b2e"
+leaf fn 29 "vs.core/num-sub"
+leaf fn 30 "eve.vec/node-get"
+leaf fn 31 "conj"
+leaf fn 32 "vs.core/num-inc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 deref
 disj
@@ -14,7 +15,6 @@ list
 map?
 update
 vs.core/num-dec
-vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt4
 vs.core/rt-kvmap-own

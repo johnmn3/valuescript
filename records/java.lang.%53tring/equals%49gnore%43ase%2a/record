@@ -3,13 +3,13 @@ name java.lang.String/equalsIgnoreCase*
 source src/java/lang/String.vs
 span sha256:16ace8941233fe91e836f36712411357c327ffb5579df70e0112b4ceaf1e47ab 128
 order 1000000
-module fn fn.wasm sha256:341695ecd04affa98d266578e6bd922983e72b1d9f490163f4bf37c5d15eba89 1526 kind=1 arity=66
+module fn fn.wasm sha256:83a3589639a8025e7548d777cee3fa52ef9216e290c5388c593e972c8b65f119 1523 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "java.lang.String/units"
 leaf fn 2 "count"
 leaf fn 3 "values-equal"
-leaf fn 4 "java.lang.String/fold-case"
-leaf fn 5 "make-fn-value"
-leaf fn 6 "nth"
+leaf fn 4 "nth"
+leaf fn 5 "java.lang.Character/upper-cp"
+leaf fn 6 "java.lang.Character/lower-cp"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

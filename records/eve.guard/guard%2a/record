@@ -4,7 +4,7 @@ source vendor/eve/src/eve/guard.clj
 span sha256:6a550c752d173a7439d80d8dfc69c54b21a5bfe62f3fd027bb7f730aa9604776 795
 module meta meta.wasm sha256:5a86855d9113a4ff42c3175ca80c6c88b6f5bb2801c22f0d9f43fbd6e46c6e22 1136 kind=0
 module fn fn.wasm sha256:944bbb12a0beb31f31c190bb181758e6e3cf748106b0a2db0793a3409923c861 463 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:20d43b5aa5ad1228fffb4d73b8bc499485998ba48a6200984f3b4ca01920d98f 1494 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:ffc5c5ad8c22be731f5f163de369aada927e49bbb7e7ed8f4ec1462d3a1fb877 1494 kind=1 arity=66
 leaf meta 0 "eve.guard/guard*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,9 +38,9 @@ leaf fn.1 11 "\x02:domain"
 leaf fn.1 12 "\x02:held"
 leaf fn.1 13 "\x02:parent"
 leaf fn.1 14 "vs.core/rt-kvmap-own"
-leaf fn.1 15 "clo-b24c9be00564e6f3"
-leaf fn.1 16 "clo-5defdae7a9ff6deb"
+leaf fn.1 15 "clo-6872a7bffc8353a1"
+leaf fn.1 16 "clo-a4e81e8b1a4282fa"
 leaf fn.1 17 "try-runtime"
 inline eve.guard/Cell--vs-new
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

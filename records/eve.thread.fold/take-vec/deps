@@ -1,5 +1,7 @@
+clojure.core/conj!
 clojure.core/merge
-conj
+clojure.core/persistent!
+clojure.core/transient
 first
 list
 next

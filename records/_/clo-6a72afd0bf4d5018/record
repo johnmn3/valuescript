@@ -1,0 +1,19 @@
+vs-record 1
+name clo-6a72afd0bf4d5018
+source vendor/eve/src/eve/jlog.cljc
+span sha256:a840ead68de42782d9769d2dbd0acac408670bc4cc65037b936fefc21b7d69fd 656
+module clo-6a72afd0bf4d5018 clo-6a72afd0bf4d5018.wasm sha256:a987d731dd1d8df719f8069e9f9955e1d45f3d52a01d97b20031d44c55aeb969 13718 kind=1 cid=clo-6a72afd0bf4d5018 capc=2 argc=1 arity=67
+leaf clo-6a72afd0bf4d5018 0 "vs.core/rt-scope-open-mark"
+leaf clo-6a72afd0bf4d5018 1 "vs.core/rt-lng-bits"
+leaf clo-6a72afd0bf4d5018 2 "vs.core/num-add"
+leaf clo-6a72afd0bf4d5018 3 "vs.core/num-mul"
+leaf clo-6a72afd0bf4d5018 4 "aget"
+leaf clo-6a72afd0bf4d5018 5 "vs.core/rt-long-of"
+leaf clo-6a72afd0bf4d5018 6 "vs.core/num-bor"
+leaf clo-6a72afd0bf4d5018 7 "vs.core/num-uint"
+leaf clo-6a72afd0bf4d5018 8 "vs.core/num-long"
+leaf clo-6a72afd0bf4d5018 9 "identity"
+leaf clo-6a72afd0bf4d5018 10 "vs.core/num-double"
+leaf clo-6a72afd0bf4d5018 11 "vs.core/num-bnot"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

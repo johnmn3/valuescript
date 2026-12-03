@@ -1,0 +1,16 @@
+vs-record 1
+name clo-798ec980cf329323
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:2c26652787851ca541ac7346bde6a3050c0e56b01d34c03ddaaeb801630774ad 277
+module clo-798ec980cf329323 clo-798ec980cf329323.wasm sha256:baaba93f2cf6c5e0da4d5e2f9fd937e4a457849f0eff8240738bcd24ee445928 1039 kind=1 cid=clo-798ec980cf329323 capc=0 argc=2 arity=66
+leaf clo-798ec980cf329323 0 "nth"
+leaf clo-798ec980cf329323 1 "eve.thread.task/conveyed"
+leaf clo-798ec980cf329323 2 "lookup-value"
+leaf clo-798ec980cf329323 3 "deref"
+leaf clo-798ec980cf329323 4 "get"
+leaf clo-798ec980cf329323 5 "seq?"
+leaf clo-798ec980cf329323 6 "seq-to-map-for-destructuring"
+leaf clo-798ec980cf329323 7 "\x02:bind"
+leaf clo-798ec980cf329323 8 "eve.thread.task/bind-one"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

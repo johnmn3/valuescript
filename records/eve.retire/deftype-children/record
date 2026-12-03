@@ -3,7 +3,7 @@ name eve.retire/deftype-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:9f3d297b47f74851f5bd0f5ec42c367e561015a1fc6ff6d51653c9fa14f95f54 453
 module meta meta.wasm sha256:93fe567939118de467299c068e9f062f0488b68fc04cecceab4ea402ef9a4c76 978 kind=0
-module fn fn.wasm sha256:73ef9bb1701e0cb5218d70dec21dc0da7da5599a95bc6b0c2fb3a29075b4a9bb 1211 kind=1 arity=67
+module fn fn.wasm sha256:cea6d167f7ad6449ce2b4fd779a4fd365f981f3f71ff87b6579fe23a554db5a0 1251 kind=1 arity=67
 leaf meta 0 "eve.retire/deftype-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,8 +34,10 @@ leaf fn 7 "first"
 leaf fn 8 "val"
 leaf fn 9 "eve.deftype-proto.serialize/header-name-hash-reader"
 leaf fn 10 "vector?"
-leaf fn 11 "clo-add6fc8f5212535f"
-leaf fn 12 "reduce"
+leaf fn 11 "clo-12a65afac7d28720"
+leaf fn 12 "transient"
+leaf fn 13 "reduce"
+leaf fn 14 "persistent!"
 inline eve.deftype-proto.serialize/deftype-layout
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

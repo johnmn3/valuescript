@@ -1,0 +1,96 @@
+vs-record 1
+name eve.net.ed25519/sign__zhsp-rel
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
+module meta meta.wasm sha256:b0c26502cc48032806f1bca3c603514015e88411b9cf736bd6b19c976754ebce 736 kind=0
+module meta.1 meta.1.wasm sha256:d72189ba251c366a891c52d9c7c17d0e8c57b12aca5f167acd86af9b2b717ce6 776 kind=0
+module meta.2 meta.2.wasm sha256:b0c26502cc48032806f1bca3c603514015e88411b9cf736bd6b19c976754ebce 736 kind=0
+module meta.3 meta.3.wasm sha256:d72189ba251c366a891c52d9c7c17d0e8c57b12aca5f167acd86af9b2b717ce6 776 kind=0
+module meta.4 meta.4.wasm sha256:421b99a3b33d5a9f75db9e131b8d3d2ee8b25b07dbb54ac79aed5125aaf11d23 881 kind=0
+module fn fn.wasm sha256:542ff587cdf3881269a619ddada958e436c62b3bcaa86658ae7d51fec4eff4b0 642 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:542ff587cdf3881269a619ddada958e436c62b3bcaa86658ae7d51fec4eff4b0 642 kind=1 arity=65
+leaf meta 0 "eve.net.ed25519/sign__zhsp-rel"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.ed25519"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sign__zhsp-rel"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lz"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta.1 0 "eve.net.ed25519/sign__zhsp-reduce"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.net.ed25519"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01sign__zhsp-reduce"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01f"
+leaf meta.1 10 "\x01init"
+leaf meta.1 11 "\x01s"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.net.ed25519/sign__zhsp-rel"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.net.ed25519"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01sign__zhsp-rel"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01lz"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+leaf meta.3 0 "eve.net.ed25519/sign__zhsp-reduce"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.net.ed25519"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01sign__zhsp-reduce"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01f"
+leaf meta.3 10 "\x01init"
+leaf meta.3 11 "\x01s"
+leaf meta.3 12 "list"
+leaf meta.3 13 "merge"
+leaf meta.3 14 "vs.core/prog-h-def-meta!"
+leaf meta.4 0 "eve.net.ed25519/sign"
+leaf meta.4 1 "vs.core/rt-var-of-fn"
+leaf meta.4 2 "\x02:ns"
+leaf meta.4 3 "eve.net.ed25519"
+leaf meta.4 4 "vs.core/rt-ns-of"
+leaf meta.4 5 "\x02:name"
+leaf meta.4 6 "\x01sign"
+leaf meta.4 7 "vs.core/rt-kvmap-own"
+leaf meta.4 8 "\x02:doc"
+leaf meta.4 9 "the 64-byte signature R \xe2\x80\x96 S of the message under a 32-byte secret seed (RFC 8032 \xc2\xa75.1.6)"
+leaf meta.4 10 "\x02:arglists"
+leaf meta.4 11 "\x01seed"
+leaf meta.4 12 "\x01msg"
+leaf meta.4 13 "list"
+leaf meta.4 14 "zipmap"
+leaf meta.4 15 "merge"
+leaf meta.4 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/lazy-seq?"
+leaf fn 1 "reset!"
+leaf fn.1 0 "vs.core/lazy-seq?"
+leaf fn.1 1 "reset!"
+inline eve.net.ed25519/pack
+inline eve.net.ed25519/scalarbase
+inline eve.net.ed25519/seed-hash
+inline eve.net.ed25519/sign__zhsp-reduce
+inline eve.net.ed25519/sign__zhsp-rel
+inline eve.net.sha512/sha512
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

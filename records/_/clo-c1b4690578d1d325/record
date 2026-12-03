@@ -2,7 +2,7 @@ vs-record 1
 name clo-c1b4690578d1d325
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-module clo-c1b4690578d1d325 clo-c1b4690578d1d325.wasm sha256:738eec8d37e5e7184156aa9ebf70cfb9ee07c420b54389b9092b9dd30619ba06 3172 kind=1 cid=clo-c1b4690578d1d325 capc=0 argc=2 arity=66
+module clo-c1b4690578d1d325 clo-c1b4690578d1d325.wasm sha256:5cbadc0e1b3f416d1fbce00e77c63f84af99a658de20294e673b380caa90911f 3926 kind=1 cid=clo-c1b4690578d1d325 capc=0 argc=2 arity=66
 leaf clo-c1b4690578d1d325 0 "\x02:s"
 leaf clo-c1b4690578d1d325 1 "vs.core/prog-h-raw-get"
 leaf clo-c1b4690578d1d325 2 "\x02:sio"
@@ -29,18 +29,20 @@ leaf clo-c1b4690578d1d325 22 "\x02:keep"
 leaf clo-c1b4690578d1d325 23 "vs.core/rt-field"
 leaf clo-c1b4690578d1d325 24 "deref"
 leaf clo-c1b4690578d1d325 25 "\x02:log"
-leaf clo-c1b4690578d1d325 26 "seq"
-leaf clo-c1b4690578d1d325 27 "first"
-leaf clo-c1b4690578d1d325 28 "vs.core/num-long"
-leaf clo-c1b4690578d1d325 29 "vs.core/rt-lng-bits"
-leaf clo-c1b4690578d1d325 30 "contains?"
-leaf clo-c1b4690578d1d325 31 "number?"
-leaf clo-c1b4690578d1d325 32 "eve.slab-io/domains"
-leaf clo-c1b4690578d1d325 33 "vs.core/num-add"
-leaf clo-c1b4690578d1d325 34 "mmap/i32"
-leaf clo-c1b4690578d1d325 35 "nth"
-leaf clo-c1b4690578d1d325 36 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-c1b4690578d1d325 37 "eve.deftype-proto.alloc/-sio-free!"
-leaf clo-c1b4690578d1d325 38 "next"
+leaf clo-c1b4690578d1d325 26 "vs.core/rt-kvec?"
+leaf clo-c1b4690578d1d325 27 "vs.core/char-count"
+leaf clo-c1b4690578d1d325 28 "seq"
+leaf clo-c1b4690578d1d325 29 "first"
+leaf clo-c1b4690578d1d325 30 "vs.core/rt-lng-bits"
+leaf clo-c1b4690578d1d325 31 "nth"
+leaf clo-c1b4690578d1d325 32 "vs.core/num-long"
+leaf clo-c1b4690578d1d325 33 "contains?"
+leaf clo-c1b4690578d1d325 34 "number?"
+leaf clo-c1b4690578d1d325 35 "eve.slab-io/domains"
+leaf clo-c1b4690578d1d325 36 "vs.core/num-add"
+leaf clo-c1b4690578d1d325 37 "mmap/i32"
+leaf clo-c1b4690578d1d325 38 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-c1b4690578d1d325 39 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-c1b4690578d1d325 40 "next"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.tally/varray-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:981404c898bcf5d88ff8c58a5c4312e4b2905ce11a25565196d2c8e37e846fdc 763
 module meta meta.wasm sha256:63024d985c6c6527acf85fdb27ab2be046e94a53af13c6c616c96817377fdeed 1070 kind=0
-module fn fn.wasm sha256:1ef9b38612a040cc39575df23521cdb67c30175758c28e1879ec89e539ce02d0 16275 kind=1 arity=66
+module fn fn.wasm sha256:490378d8aaeb40abe33f89a6a84a36125e742cfe78b7c1e62d0504c44e64847c 16528 kind=1 arity=66
 leaf meta 0 "eve.tally/varray-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,31 +30,34 @@ leaf fn 4 "mmap/load-i32"
 leaf fn 5 "mmap/i32"
 leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "vs.core/num-ge"
-leaf fn 9 "mmap/u8"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 11 "=="
-leaf fn 12 "\x02:map"
-leaf fn 13 "\x02:set"
-leaf fn 14 "\x02:vec"
-leaf fn 15 "\x02:list"
-leaf fn 16 "vs.core/num-le"
-leaf fn 17 "\x02:leaf"
-leaf fn 18 "\x02:varray"
-leaf fn 19 "\x02:frozen"
-leaf fn 20 "\x02:deftype"
-leaf fn 21 "\x02:vval"
-leaf fn 22 "vs.core/num-inc"
-leaf fn 23 "vs.core/num-long"
-leaf fn 24 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 25 "lookup-value"
-leaf fn 26 "vs.core/num-ulong"
-leaf fn 27 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 28 "vs.core/num-lt"
-leaf fn 29 "conj"
+leaf fn 8 "transient"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "persistent!"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 13 "=="
+leaf fn 14 "\x02:map"
+leaf fn 15 "\x02:set"
+leaf fn 16 "\x02:vec"
+leaf fn 17 "\x02:list"
+leaf fn 18 "vs.core/num-le"
+leaf fn 19 "\x02:leaf"
+leaf fn 20 "\x02:varray"
+leaf fn 21 "\x02:frozen"
+leaf fn 22 "\x02:atom"
+leaf fn 23 "\x02:deftype"
+leaf fn 24 "\x02:vval"
+leaf fn 25 "vs.core/num-inc"
+leaf fn 26 "vs.core/num-long"
+leaf fn 27 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 28 "lookup-value"
+leaf fn 29 "vs.core/num-ulong"
+leaf fn 30 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 31 "vs.core/num-lt"
+leaf fn 32 "conj!"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/live?
 inline eve.tally/tag-kind
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

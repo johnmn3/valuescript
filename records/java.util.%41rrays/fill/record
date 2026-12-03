@@ -3,8 +3,8 @@ name java.util.Arrays/fill
 source src/java/util/Arrays.vs
 span sha256:0b873ba29ef18d60eb5e29461b87a361ad64c340d2688f27a66e28cee3264343 251
 order 1000000
-module fn fn.wasm sha256:4f1da59da4d5559dfa69354be4478b0c9093c85d1aebb402d038bc4c0b3ecb47 1599 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:4752bf2a200d359c3192711862310e015f5455c107bc54494effa5bfca2c2127 2327 kind=1 arity=68
+module fn fn.wasm sha256:aaf327cea21410578bb23e6570ca6d8be50c78decc6d2b3ef3579313d2a31ef6 2075 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:cec748b0c794f77ed447a9094edaa2e5d060ad5be62ea1ac68b436986f3e1fd8 2803 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -20,11 +20,13 @@ leaf fn 11 "repeat"
 leaf fn 12 "vector"
 leaf fn 13 "lookup-value"
 leaf fn 14 "map-indexed"
-leaf fn 15 "seq"
-leaf fn 16 "first"
-leaf fn 17 "second"
-leaf fn 18 "aset"
-leaf fn 19 "next"
+leaf fn 15 "vs.core/rt-kvec?"
+leaf fn 16 "seq"
+leaf fn 17 "first"
+leaf fn 18 "nth"
+leaf fn 19 "second"
+leaf fn 20 "aset"
+leaf fn 21 "next"
 leaf fn.1 0 "\x02:vs-type"
 leaf fn.1 1 "java.lang.NullPointerException"
 leaf fn.1 2 "\x02:message"
@@ -47,10 +49,12 @@ leaf fn.1 18 "repeat"
 leaf fn.1 19 "vector"
 leaf fn.1 20 "lookup-value"
 leaf fn.1 21 "map-indexed"
-leaf fn.1 22 "seq"
-leaf fn.1 23 "first"
-leaf fn.1 24 "second"
-leaf fn.1 25 "aset"
-leaf fn.1 26 "next"
+leaf fn.1 22 "vs.core/rt-kvec?"
+leaf fn.1 23 "seq"
+leaf fn.1 24 "first"
+leaf fn.1 25 "nth"
+leaf fn.1 26 "second"
+leaf fn.1 27 "aset"
+leaf fn.1 28 "next"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

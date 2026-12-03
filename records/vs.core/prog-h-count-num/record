@@ -2,10 +2,10 @@ vs-record 1
 name vs.core/prog-h-count-num
 source src/vs/core.vs
 span sha256:ea2ed034b05ce489b1ed48b8926c4d83a6a781de846843548a135424a68c6211 105
-module fn fn.wasm sha256:07e56b0e0ca1ce1da5b49112b75c986ce6c2b5383e1f8d54ac13a554d0419708 694 kind=1
+module fn fn.wasm sha256:c3ebdc8899a1657f08546a05b7abef3670eeab1bd5f86c68dcd9f43a368e893f 842 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
 leaf fn 3 "vs.core/num-double"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

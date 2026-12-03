@@ -1,0 +1,24 @@
+vs-record 1
+name clo-12a65afac7d28720
+source vendor/eve/src/eve/retire.cljc
+span sha256:9f3d297b47f74851f5bd0f5ec42c367e561015a1fc6ff6d51653c9fa14f95f54 453
+module clo-12a65afac7d28720 clo-12a65afac7d28720.wasm sha256:72b2ba97b364584a00d352dc94676ed3908b9646a70be364b795693401b38136 3910 kind=1 cid=clo-12a65afac7d28720 capc=2 argc=2 arity=68
+leaf clo-12a65afac7d28720 0 "nth"
+leaf clo-12a65afac7d28720 1 "number?"
+leaf clo-12a65afac7d28720 2 "vs.core/rt-lng-bits"
+leaf clo-12a65afac7d28720 3 "vs.core/num-mul"
+leaf clo-12a65afac7d28720 4 "vs.core/num-add"
+leaf clo-12a65afac7d28720 5 "mmap/i32"
+leaf clo-12a65afac7d28720 6 "vs.core/num-bnot"
+leaf clo-12a65afac7d28720 7 "mmap/load-i32"
+leaf clo-12a65afac7d28720 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-12a65afac7d28720 9 "eve.retire/NIL"
+leaf clo-12a65afac7d28720 10 "lookup-value"
+leaf clo-12a65afac7d28720 11 "=="
+leaf clo-12a65afac7d28720 12 "\x02:ref"
+leaf clo-12a65afac7d28720 13 "identical?"
+leaf clo-12a65afac7d28720 14 "\x02:val"
+leaf clo-12a65afac7d28720 15 "\x02:vblock"
+leaf clo-12a65afac7d28720 16 "conj!"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

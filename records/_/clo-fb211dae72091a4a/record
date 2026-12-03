@@ -2,7 +2,7 @@ vs-record 1
 name clo-fb211dae72091a4a
 source src/java/util/Arrays.vs
 span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
-module clo-fb211dae72091a4a clo-fb211dae72091a4a.wasm sha256:ca312b7545cc2ca8f20d7dbe3d45203ee89fad7f0c91dccd7077596796ede6d1 1661 kind=1 cid=clo-fb211dae72091a4a capc=0 argc=2 arity=66
+module clo-fb211dae72091a4a clo-fb211dae72091a4a.wasm sha256:b23f20d0c01e8e7dc4b0e465f2f7b2049ede4c4019b83a2bf6167699d03ac506 2148 kind=1 cid=clo-fb211dae72091a4a capc=0 argc=2 arity=66
 leaf clo-fb211dae72091a4a 0 "\x02:array"
 leaf clo-fb211dae72091a4a 1 "get"
 leaf clo-fb211dae72091a4a 2 "\x02:vs-type"
@@ -21,10 +21,13 @@ leaf clo-fb211dae72091a4a 14 "sort"
 leaf clo-fb211dae72091a4a 15 "vector"
 leaf clo-fb211dae72091a4a 16 "lookup-value"
 leaf clo-fb211dae72091a4a 17 "map-indexed"
-leaf clo-fb211dae72091a4a 18 "seq"
-leaf clo-fb211dae72091a4a 19 "first"
-leaf clo-fb211dae72091a4a 20 "second"
-leaf clo-fb211dae72091a4a 21 "aset"
-leaf clo-fb211dae72091a4a 22 "next"
+leaf clo-fb211dae72091a4a 18 "vs.core/rt-kvec?"
+leaf clo-fb211dae72091a4a 19 "count"
+leaf clo-fb211dae72091a4a 20 "seq"
+leaf clo-fb211dae72091a4a 21 "first"
+leaf clo-fb211dae72091a4a 22 "nth"
+leaf clo-fb211dae72091a4a 23 "second"
+leaf clo-fb211dae72091a4a 24 "aset"
+leaf clo-fb211dae72091a4a 25 "next"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

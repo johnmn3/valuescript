@@ -1,0 +1,13 @@
+vs-record 1
+name clo-c1839d1a8b7633c1
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-c1839d1a8b7633c1 clo-c1839d1a8b7633c1.wasm sha256:b4b44b15b6e2c4386cfd9e89f6b0daa2818b63db44444634fc5bdb56c852b5a9 677 kind=1 cid=clo-c1839d1a8b7633c1 capc=0 argc=2 arity=66
+leaf clo-c1839d1a8b7633c1 0 "\x02:ctx"
+leaf clo-c1839d1a8b7633c1 1 "vs.core/prog-h-raw-get"
+leaf clo-c1839d1a8b7633c1 2 "\x02:off"
+leaf clo-c1839d1a8b7633c1 3 "clo-479cddf294864594"
+leaf clo-c1839d1a8b7633c1 4 "eve.flat.chunk/set-elements"
+leaf clo-c1839d1a8b7633c1 5 "some"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

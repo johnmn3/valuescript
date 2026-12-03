@@ -1,0 +1,15 @@
+vs-record 1
+name clo-58cfc4ba7f8e765f
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:cff625412e803b356b5d12457eae3ba6c4513eaeb904202c187d6d70571395ef 303
+module clo-58cfc4ba7f8e765f clo-58cfc4ba7f8e765f.wasm sha256:6085329839212495dd34f3aabfde211849ae24113ac6c9f4dff7fd246cbbc9e8 1014 kind=1 cid=clo-58cfc4ba7f8e765f capc=1 argc=0 arity=65
+leaf clo-58cfc4ba7f8e765f 0 "seq"
+leaf clo-58cfc4ba7f8e765f 1 "identity"
+leaf clo-58cfc4ba7f8e765f 2 "first"
+leaf clo-58cfc4ba7f8e765f 3 "vector?"
+leaf clo-58cfc4ba7f8e765f 4 "vec"
+leaf clo-58cfc4ba7f8e765f 5 "clo-3be1fb22ec405e36"
+leaf clo-58cfc4ba7f8e765f 6 "eve.thread.fold/emit"
+leaf clo-58cfc4ba7f8e765f 7 "next"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

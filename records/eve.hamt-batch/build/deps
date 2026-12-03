@@ -1,5 +1,8 @@
 clojure.core/merge
 clojure.core/nth
+clojure.core/reduce
+clojure.core/vector
+clojure.core/vector?
 conj
 eve.hamt-util/bitpos
 eve.hamt-util/mask-hash
@@ -7,13 +10,14 @@ ffirst
 first
 group-by
 list
-reduce
 sort-by
 vs.core/char-count
 vs.core/num-add
 vs.core/num-bor
 vs.core/num-equals
 vs.core/num-gt
+vs.core/num-inc
+vs.core/num-lt
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

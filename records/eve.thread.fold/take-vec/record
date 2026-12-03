@@ -3,7 +3,7 @@ name eve.thread.fold/take-vec
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:adb73f63cf27856cdb0b1fac3671a7268e879834ac4da0dd65a6185abe403246 224
 module meta meta.wasm sha256:59e344017d3ee611fb2e169113bdf89300991b2357ca0bd4237b97e4fa779131 940 kind=0
-module fn fn.wasm sha256:2c0c1a94ef75a72be1ae9f92c39a94f0596320ed53e6073ad79bf1558fcff629 1284 kind=1 arity=66
+module fn fn.wasm sha256:7593fd75247b08c9f72b9a7aabef851794ebc74dd4e6492d00a920db92888697 1341 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/take-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,12 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "next"
-leaf fn 3 "first"
-leaf fn 4 "conj"
+leaf fn 0 "transient"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "next"
+leaf fn 4 "first"
+leaf fn 5 "conj!"
+leaf fn 6 "persistent!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

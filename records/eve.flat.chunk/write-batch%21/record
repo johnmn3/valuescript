@@ -3,7 +3,7 @@ name eve.flat.chunk/write-batch!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
 module meta meta.wasm sha256:dc81bf80451a7155093270bd82d704c3219cab72a5ab71a63c446dc49f4d686c 926 kind=0
-module fn fn.wasm sha256:193fe0cb94f27c1e4d32ce0da8375b4fd19440e73dc24bd6060fad498863f238 20001 kind=1 arity=68
+module fn fn.wasm sha256:a52916a48914da38064df803e682e46c6802e79068c265325384406eb1645046 21682 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-batch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,7 +32,7 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "nth"
 leaf fn 5 "\x02:ks"
 leaf fn 6 "vs.core/char-count"
-leaf fn 7 "clo-5ddd3e461235a7c5"
+leaf fn 7 "clo-5eb4269118d4049a"
 leaf fn 8 "mapv"
 leaf fn 9 "\x02:p"
 leaf fn 10 "deref"
@@ -52,18 +52,19 @@ leaf fn 23 "aset"
 leaf fn 24 "vs.core/rt-drop-own"
 leaf fn 25 "reset!"
 leaf fn 26 "vs.core/num-ubyte"
-leaf fn 27 "seq"
-leaf fn 28 "first"
-leaf fn 29 "vs.core/num-long"
-leaf fn 30 "\x02:width"
-leaf fn 31 "=="
-leaf fn 32 "eve.flat-io/buf-u32"
-leaf fn 33 "next"
-leaf fn 34 "vs.core/num-ulong"
-leaf fn 35 "vs.core/num-bnot"
+leaf fn 27 "vs.core/rt-kvec?"
+leaf fn 28 "seq"
+leaf fn 29 "first"
+leaf fn 30 "vs.core/num-long"
+leaf fn 31 "\x02:width"
+leaf fn 32 "=="
+leaf fn 33 "eve.flat-io/buf-u32"
+leaf fn 34 "next"
+leaf fn 35 "vs.core/num-ulong"
+leaf fn 36 "vs.core/num-bnot"
 inline eve.flat-io/buf-off
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

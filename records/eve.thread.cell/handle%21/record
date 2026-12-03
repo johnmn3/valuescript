@@ -5,7 +5,7 @@ span sha256:faf45bc121f0fa86df8c60986f07a6904810f96074acb98bc24e6844c84fd78d 633
 module meta meta.wasm sha256:cb86cb268075f198d77e7e1621b446a19c56b70c3beeb836aa407df43c17d002 879 kind=0
 module value value.wasm sha256:dd4c0cafadb8e3d30bc019092c152c66cd7f327ac30e6de237c453ef674c5991 475 kind=2
 module meta.1 meta.1.wasm sha256:8d6967caa8566bce1fdee3744e276380b0ab774a7dcb253e3455e1468419cb2e 698 kind=0
-module fn fn.wasm sha256:043a777021e12235f3ee564813cf2b0c69604432ba6d606434ec2417a768fe03 2823 kind=1 arity=65
+module fn fn.wasm sha256:b7eef97ffd3ab1ebd58d888dca767672ca36258628194ba4a16096c8b9d5f7da 2839 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/handle!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,9 +68,10 @@ leaf fn 28 "\x02:eve.thread/exit"
 leaf fn 29 "eve.thread.cell/thread-pools"
 leaf fn 30 "eve.thread.cell/IPoolEngine--vs-t--on-exit!"
 leaf fn 31 "\x02:eve.thread/stop"
-leaf fn 32 "\x02:member"
-leaf fn 33 "assoc"
-leaf fn 34 "\x02:stop"
+leaf fn 32 "identical?"
+leaf fn 33 "\x02:member"
+leaf fn 34 "assoc"
+leaf fn 35 "\x02:stop"
 inline eve.thread.cell/-on-member-update!
 inline eve.thread.cell/exit-notice!
 inline eve.thread.cell/find-pool
@@ -78,4 +79,4 @@ inline eve.thread.cell/foreign!
 inline eve.thread.cell/member-pool
 inline eve.thread.cell/st
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

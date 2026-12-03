@@ -3,7 +3,7 @@ name eve.hamt-util/node-bit
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:d2d9ac24a71df5a35b4234565f741acf12f25d7337b4a941930eadd7d3d750e6 824
 module meta meta.wasm sha256:01159f22ad71567a31ad83dcd9847485f044787c07679a99b63693c7ab6f7521 1571 kind=0
-module fn fn.wasm sha256:9d3994c5d99e60f4053bc364ebe52973cce7a18f164d144fa19d2264ac73de18 4618 kind=1 arity=68
+module fn fn.wasm sha256:02461c5d9dc6635c8bdcf9f8696a64f689418761e2b389a371c0f8d9efa8934b 4586 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/node-bit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 4 "vs.core/num-long"
 inline eve.hamt-util/bitpos
 inline eve.hamt-util/has-bit?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

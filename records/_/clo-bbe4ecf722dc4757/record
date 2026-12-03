@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bbe4ecf722dc4757
 source src/java/util/UUID.vs
-span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+span sha256:34a949966e2ec449f76f843268cfb1791fac0d4186c808680d966dc196081714 358
 module clo-bbe4ecf722dc4757 clo-bbe4ecf722dc4757.wasm sha256:0d17b3868c4c9e0e9c3099ee9b5a495e712373cba9a48f59846517a0b55f4f11 1283 kind=1 cid=clo-bbe4ecf722dc4757 capc=0 argc=1 arity=65
 leaf clo-bbe4ecf722dc4757 0 "\x02:uuid"
 leaf clo-bbe4ecf722dc4757 1 "get"
@@ -27,4 +27,4 @@ leaf clo-bbe4ecf722dc4757 20 "clo-c50f0ffc9e0427d7"
 leaf clo-bbe4ecf722dc4757 21 "range"
 leaf clo-bbe4ecf722dc4757 22 "reduce"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

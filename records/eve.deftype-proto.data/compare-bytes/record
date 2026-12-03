@@ -3,7 +3,7 @@ name eve.deftype-proto.data/compare-bytes
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:6fe380f234783310cb593c74764e4a56b2803794141ff4fce4c1d27a37e107fe 526
 module meta meta.wasm sha256:2902ea48962139fd77dffe71dd89b703393eaf3d2ba136d9a22f8b56e7327763 1147 kind=0
-module fn fn.wasm sha256:6491ea455bbf538dd0cc077692596e8ff2d3a54923988a1938f4fedd327e3189 2266 kind=1 arity=66
+module fn fn.wasm sha256:a52bd1a846343c20d5972c96f8377810c45fd986a1d35c3582e4ebcbd09fb423 3425 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/compare-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,11 +28,12 @@ leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-scope-open-mark"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-double"
-leaf fn 5 "aget"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "=="
-leaf fn 8 "vs.core/num-inc"
-leaf fn 9 "vs.core/num-sub"
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/rt-long-of"
+leaf fn 6 "=="
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "vs.core/num-bnot"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

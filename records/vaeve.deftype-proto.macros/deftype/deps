@@ -1,6 +1,8 @@
 apply
 clojure.core/get
+clojure.core/identical?
 clojure.core/merge
+clojure.core/not
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 concat
@@ -47,7 +49,6 @@ vec
 vs.core/char-count
 vs.core/num-band
 vs.core/num-inc
-vs.core/num-not-equals
 vs.core/num-shr
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own

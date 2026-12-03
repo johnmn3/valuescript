@@ -3,6 +3,8 @@ name eve.jlog/concat-bodies
 source vendor/eve/src/eve/jlog.cljc
 span sha256:0f7c23310f20423c4f8e6dafd49b18db4ec31fccd51e2adef7d6248f6ebaffbc 328
 module meta meta.wasm sha256:5f038fa2158ee30e49c468b180076cb3bf222a18f0dd082b717f207918d17ae6 783 kind=0
+module value value.wasm sha256:940da9d4cae2ae948867b2494f4f1566b38911508949d8dc935b76f4d2b6a044 474 kind=2
+module meta.1 meta.1.wasm sha256:5a7905ac5be7e2613db88631602f3ad15301a066ac9d21f1c3999cb1f9ce3c07 696 kind=0
 module fn fn.wasm sha256:cce01399e8b6a05e1385edb4aae0250242b4174c0c379a32bd24924c98ef9cd3 1772 kind=1 arity=65
 leaf meta 0 "eve.jlog/concat-bodies"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,6 +21,20 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.jlog/concat-bodies"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.jlog/concat-bodies"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.jlog"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01concat-bodies"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clo-beb580e9483f2a37"
@@ -39,4 +55,4 @@ leaf fn 16 "vs.core/rt-drop-own"
 leaf fn 17 "next"
 inline eve.encoding/arraycopy
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

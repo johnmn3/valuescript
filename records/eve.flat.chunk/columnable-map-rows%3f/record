@@ -3,7 +3,7 @@ name eve.flat.chunk/columnable-map-rows?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8cea453c144ba2a96c91384dcac04f908f2e8198b1f25af606888c16f11a49a0 570
 module meta meta.wasm sha256:37c7a5ee513ca960efcee404deb8c14787eed73dfdfa163ba0ea01a898c5844a 980 kind=0
-module fn fn.wasm sha256:c92b61bebed2b7942279972616659ce352f3d0d90acbe700a164e2fe3e1924af 1251 kind=1 arity=66
+module fn fn.wasm sha256:237d008aa6fb1b843798a4b6792e747581a75a9bab4d582f42af908ce2eb374f 1251 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/columnable-map-rows?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,11 +27,11 @@ leaf fn 1 "map?"
 leaf fn 2 "lookup-value"
 leaf fn 3 "every?"
 leaf fn 4 "clo-dd71d841d34cdfca"
-leaf fn 5 "clo-93c0051401cb0d26"
+leaf fn 5 "clo-fec891c1de66aa7f"
 leaf fn 6 "map"
 leaf fn 7 "some?"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "apply"
 leaf fn 10 "first"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

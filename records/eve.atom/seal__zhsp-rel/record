@@ -1,0 +1,71 @@
+vs-record 1
+name eve.atom/seal__zhsp-rel
+source vendor/eve/src/eve/atom.cljc
+span sha256:6232fd8c337062582df3a833b07f593266c5d28036d4a0d41ce39e3e967416d3 1568
+module meta meta.wasm sha256:0e098d8cad198935261488abe82f60ff53e9df0863b0c74bf6be89620d384146 722 kind=0
+module meta.1 meta.1.wasm sha256:ca6cc70fa04d685d40bfb51ca26334141c1843885048830d14722cfee16a57ea 762 kind=0
+module value value.wasm sha256:8a1f56de23f802f817ffa43accd86283b35f18e9bd88fa66dba1267e105f0734 512 kind=2 fname=eve.atom%2freduce__zhcap
+module meta.2 meta.2.wasm sha256:2b3b7923030d030e9a0cc0716f59b6e73938f91a6714af79e8046ecf89ba2c36 487 kind=0
+module meta.3 meta.3.wasm sha256:d3a9468d45c7419759b37a04b0790c8a9818e45012216b83701300d5af89cc39 1194 kind=0
+module fn fn.wasm sha256:542ff587cdf3881269a619ddada958e436c62b3bcaa86658ae7d51fec4eff4b0 642 kind=1 arity=65
+leaf meta 0 "eve.atom/seal__zhsp-rel"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seal__zhsp-rel"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lz"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf meta.1 0 "eve.atom/seal__zhsp-reduce"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.atom"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01seal__zhsp-reduce"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01f"
+leaf meta.1 10 "\x01init"
+leaf meta.1 11 "\x01s"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.atom/reduce__zhcap"
+leaf value 1 "reduce"
+leaf value 2 "vs.core/rt-var-of"
+leaf value 3 "deref"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta.2 0 "eve.atom/reduce__zhcap"
+leaf meta.2 1 "vs.core/rt-var-of"
+leaf meta.2 2 "vs.core/prog-h-def-var!"
+leaf meta.3 0 "eve.atom/seal"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.atom"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01seal"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:doc"
+leaf meta.3 9 "Atom a's current version as it is stored, read under a pin: its slot's two\x0a   words \xe2\x80\x94 the root pointer (every committed swap writes a new one) and its\x0a   name's hash \xe2\x80\x94 and every block its value owns, offset and bytes, folded in\x0a   offset order into one FNV-1a digest (a fixed-size class's whole block, an\x0a   overflow block's first 32 bytes). Equal seals are one version, byte for\x0a   byte: what a meta-atom's traffic leaves of its atom."
+leaf meta.3 10 "\x02:arglists"
+leaf meta.3 11 "\x01a"
+leaf meta.3 12 "list"
+leaf meta.3 13 "zipmap"
+leaf meta.3 14 "merge"
+leaf meta.3 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/lazy-seq?"
+leaf fn 1 "reset!"
+inline eve.atom/-atom-slot-idx
+inline eve.atom/atom-domain-state
+inline eve.atom/refresh-slabs!
+inline eve.atom/seal__zhsp-rel
+inline eve.mem/-load-i32
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

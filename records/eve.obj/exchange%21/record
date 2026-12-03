@@ -3,7 +3,7 @@ name eve.obj/exchange!
 source vendor/eve/src/eve/obj.cljc
 span sha256:ac648d1835724c1858e3a9199a1cd04682417e075f2c35e280c690397b9f09c8 196
 module meta meta.wasm sha256:2add2f61ad24e20ab723e91a20ae183b70c3d9cede75df409c9ea8b2c6bc7f62 875 kind=0
-module fn fn.wasm sha256:7faf731a6ccd5dcb18fafb3d1e90dd37db75a3ee1a9a375c3fd473cc43cb9fc7 4782 kind=1 arity=67
+module fn fn.wasm sha256:cd045e7dda3c986d7dbd24f4f23b791cb21d19183b6d0c543ab5db63d89b612e 4774 kind=1 arity=67
 leaf meta 0 "eve.obj/exchange!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,7 +56,7 @@ leaf fn 30 "vs.core/num-mul"
 leaf fn 31 "mmap/i32"
 leaf fn 32 "mmap/load-i32"
 leaf fn 33 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 34 "vs.core/num-equals"
+leaf fn 34 "identical?"
 leaf fn 35 "vs.core/num-neg?"
 leaf fn 36 "vs.core/num-long"
 leaf fn 37 "vs.core/num-uint"
@@ -65,4 +65,4 @@ leaf fn 39 "eve.deftype-proto.alloc/-sio-cas-i32!"
 leaf fn 40 "=="
 inline eve.obj/update-i32-field!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

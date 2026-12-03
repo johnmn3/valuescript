@@ -4,7 +4,7 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:30f77dffd37d752ff285c2c256e72f753d7c568fcc07e83d59f821879ba13e8a 879
 module meta meta.wasm sha256:2726d7aceb5c77b934e6a5a4a9fbc10514e17091b08e35a3006b228267f16a99 1149 kind=0
 module fn fn.wasm sha256:fc0eb0427a0beb2b86a8f55f17bb6604466f74ea4ca8d5312f4c401da8a43f98 484 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:32efd36e911b1b14c51d4ed3a5e56c3cc15e2f41603df944554b43301b196fb1 1708 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:cfd72a1983e0fac82c1f46538f88e3d9fd6a85ce33dfc9554b531c320b5747e3 1777 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-reserve!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,7 +41,7 @@ leaf fn.1 12 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn.1 13 "lookup-value"
 leaf fn.1 14 "eve.jlog/reserve-run!"
 leaf fn.1 15 "\x02:full"
-leaf fn.1 16 "vs.core/num-not-equals"
+leaf fn.1 16 "identical?"
 leaf fn.1 17 "\x02:seq"
 leaf fn.1 18 "Thread/sleep"
 leaf fn.1 19 "vs.core/rt-lng-bits"
@@ -49,4 +49,4 @@ leaf fn.1 20 "vs.core/num-inc"
 leaf fn.1 21 "eve.atom/jlog-checkpoint!"
 inline eve.process/sleep-ms!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

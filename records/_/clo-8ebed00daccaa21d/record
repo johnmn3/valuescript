@@ -2,7 +2,7 @@ vs-record 1
 name clo-8ebed00daccaa21d
 source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
-module clo-8ebed00daccaa21d clo-8ebed00daccaa21d.wasm sha256:cc49789001482d9a72e81ac38d64936865bd9526a91e1f1d1ebdec6abb7505ee 4504 kind=1 cid=clo-8ebed00daccaa21d capc=0 argc=3 arity=67
+module clo-8ebed00daccaa21d clo-8ebed00daccaa21d.wasm sha256:67eb83f33e90597966659d22cf98d373be18cd998547a3bbb83bba85d4d6ae4f 5258 kind=1 cid=clo-8ebed00daccaa21d capc=0 argc=3 arity=67
 leaf clo-8ebed00daccaa21d 0 "\x02:m"
 leaf clo-8ebed00daccaa21d 1 "vs.core/prog-h-raw-get"
 leaf clo-8ebed00daccaa21d 2 "\x02:sio"
@@ -45,16 +45,18 @@ leaf clo-8ebed00daccaa21d 38 "vs.core/rt-slot-ref"
 leaf clo-8ebed00daccaa21d 39 "\x02:keep"
 leaf clo-8ebed00daccaa21d 40 "vs.core/rt-field"
 leaf clo-8ebed00daccaa21d 41 "\x02:log"
-leaf clo-8ebed00daccaa21d 42 "seq"
-leaf clo-8ebed00daccaa21d 43 "first"
-leaf clo-8ebed00daccaa21d 44 "vs.core/num-long"
-leaf clo-8ebed00daccaa21d 45 "vs.core/rt-lng-bits"
-leaf clo-8ebed00daccaa21d 46 "contains?"
-leaf clo-8ebed00daccaa21d 47 "eve.slab-io/domains"
-leaf clo-8ebed00daccaa21d 48 "vs.core/num-add"
-leaf clo-8ebed00daccaa21d 49 "mmap/i32"
-leaf clo-8ebed00daccaa21d 50 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-8ebed00daccaa21d 51 "eve.deftype-proto.alloc/-sio-free!"
-leaf clo-8ebed00daccaa21d 52 "next"
+leaf clo-8ebed00daccaa21d 42 "vs.core/rt-kvec?"
+leaf clo-8ebed00daccaa21d 43 "vs.core/char-count"
+leaf clo-8ebed00daccaa21d 44 "seq"
+leaf clo-8ebed00daccaa21d 45 "first"
+leaf clo-8ebed00daccaa21d 46 "vs.core/rt-lng-bits"
+leaf clo-8ebed00daccaa21d 47 "vs.core/num-long"
+leaf clo-8ebed00daccaa21d 48 "contains?"
+leaf clo-8ebed00daccaa21d 49 "eve.slab-io/domains"
+leaf clo-8ebed00daccaa21d 50 "vs.core/num-add"
+leaf clo-8ebed00daccaa21d 51 "mmap/i32"
+leaf clo-8ebed00daccaa21d 52 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-8ebed00daccaa21d 53 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-8ebed00daccaa21d 54 "next"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

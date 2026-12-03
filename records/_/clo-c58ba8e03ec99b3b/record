@@ -1,0 +1,29 @@
+vs-record 1
+name clo-c58ba8e03ec99b3b
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
+module clo-c58ba8e03ec99b3b clo-c58ba8e03ec99b3b.wasm sha256:aa40c7ca2d07f6a29f5e5af6b8610796109cf5ebc430fdc9f6c61964dddda14c 1424 kind=1 cid=clo-c58ba8e03ec99b3b capc=0 argc=1 arity=65
+leaf clo-c58ba8e03ec99b3b 0 "seq?"
+leaf clo-c58ba8e03ec99b3b 1 "first"
+leaf clo-c58ba8e03ec99b3b 2 "\x01let"
+leaf clo-c58ba8e03ec99b3b 3 "\x01let*"
+leaf clo-c58ba8e03ec99b3b 4 "\x01loop"
+leaf clo-c58ba8e03ec99b3b 5 "\x01loop*"
+leaf clo-c58ba8e03ec99b3b 6 "\x01binding"
+leaf clo-c58ba8e03ec99b3b 7 "set"
+leaf clo-c58ba8e03ec99b3b 8 "contains?"
+leaf clo-c58ba8e03ec99b3b 9 "second"
+leaf clo-c58ba8e03ec99b3b 10 "vector?"
+leaf clo-c58ba8e03ec99b3b 11 "eve.types/bind-names"
+leaf clo-c58ba8e03ec99b3b 12 "make-fn-value"
+leaf clo-c58ba8e03ec99b3b 13 "take-nth"
+leaf clo-c58ba8e03ec99b3b 14 "mapcat"
+leaf clo-c58ba8e03ec99b3b 15 "\x01fn"
+leaf clo-c58ba8e03ec99b3b 16 "\x01fn*"
+leaf clo-c58ba8e03ec99b3b 17 "clo-19a3406962dc2fa3"
+leaf clo-c58ba8e03ec99b3b 18 "rest"
+leaf clo-c58ba8e03ec99b3b 19 "\x01letfn"
+leaf clo-c58ba8e03ec99b3b 20 "vs.core/num-equals"
+leaf clo-c58ba8e03ec99b3b 21 "clo-7c4a82809657e894"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

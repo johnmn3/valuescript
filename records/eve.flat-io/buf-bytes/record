@@ -3,7 +3,7 @@ name eve.flat-io/buf-bytes
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:06c2dbb1135f438c66280e6a261bc1bc4adc14c5c710c1c73a5a7fd548fddbf9 273
 module meta meta.wasm sha256:645ca72d73886d1cf95d740df303047378037b75a22e0fdcff7a26d444653fae 892 kind=0
-module fn fn.wasm sha256:de32acb4bd0ae072bc5bc20db2364f5223f999b10f16ceaa7603d033209aaaa5 5188 kind=1 arity=68
+module fn fn.wasm sha256:95c4ee6be1d84db6ee2c06d11081503f793b3502f0dbcc3dc0b27fb9834800aa 4975 kind=1 arity=68
 leaf meta 0 "eve.flat-io/buf-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,9 +44,10 @@ leaf fn 17 "vs.core/rt-drop-own"
 leaf fn 18 "reset!"
 leaf fn 19 "binary?"
 leaf fn 20 "binary-ubyte"
-leaf fn 21 "vs.core/num-bnot"
+leaf fn 21 "vs.core/rt-long-of"
 leaf fn 22 "vs.core/num-ubyte"
+leaf fn 23 "vs.core/num-bnot"
 inline eve.flat-io/grow!
 inline eve.flat-io/hb
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

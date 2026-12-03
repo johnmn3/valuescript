@@ -1,0 +1,16 @@
+vs-record 1
+name clo-0886bbdf0c76add4
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-0886bbdf0c76add4 clo-0886bbdf0c76add4.wasm sha256:cace3cdd0f7b3d0fdfa88a80e90167dd3b2fad01984271f37dd5530b2e193d40 1094 kind=1 cid=clo-0886bbdf0c76add4 capc=0 argc=3 arity=67
+leaf clo-0886bbdf0c76add4 0 "\x02:vs-lay-184380227"
+leaf clo-0886bbdf0c76add4 1 "vs.core/rt-slot-ref"
+leaf clo-0886bbdf0c76add4 2 "\x02:sio__"
+leaf clo-0886bbdf0c76add4 3 "vs.core/rt-field"
+leaf clo-0886bbdf0c76add4 4 "\x02:offset__"
+leaf clo-0886bbdf0c76add4 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-0886bbdf0c76add4 6 "clo-64ad43360f818840"
+leaf clo-0886bbdf0c76add4 7 "eve.map/hamt-kv-reduce"
+leaf clo-0886bbdf0c76add4 8 "unreduced"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -3,7 +3,7 @@ name eve.thread.cell/pump-local!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:e348a26ec91b7205e80695ae0eff56e74aa4a69dfbc798ff4af90246394ae72a 1260
 module meta meta.wasm sha256:5d9243d06746457b0c0b3ed176cc388a1180b3adc472a4097a6266e6db9af429 1380 kind=0
-module fn fn.wasm sha256:eae7b2e4d0268a79ae09f1cef7ba55d8c6255ef647f22eb7915fecbd77f91682 967 kind=1 arity=67
+module fn fn.wasm sha256:517bc86ff14ce57b902c669da233a3a8ccef3e86b7b338b165c170220373c814 967 kind=1 arity=67
 leaf meta 0 "eve.thread.cell/pump-local!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,7 +35,7 @@ leaf fn 5 "\x02:retire?"
 leaf fn 6 "\x02:on-running"
 leaf fn 7 "vector"
 leaf fn 8 "identity"
-leaf fn 9 "clo-449cd184e6efabd8"
+leaf fn 9 "clo-2f72671e0ce0e55b"
 leaf fn 10 "eve.thread.cell/call-in-loop"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

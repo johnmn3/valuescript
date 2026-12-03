@@ -2,28 +2,22 @@ vs-record 1
 name eve.net.xxh3/merge-accs
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:601fc6a644d34b46c19a4256dcf1e00419a9e2ad9a92d1e8c7ea0e1c2e74c892 275
-module meta meta.wasm sha256:3a289a010ac690fc14f0aba84d7863ceba7a352441655f223934b76e9afdbe13 820 kind=0
-module fn fn.wasm sha256:004f9895b55221b6eba987e444e59a4728d15ea8c62ca6ac4ada5d9138982271 641 kind=1 arity=67
-leaf meta 0 "eve.net.xxh3/merge-accs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.net.xxh3"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01merge-accs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01acc"
-leaf meta 10 "\x01so"
-leaf meta 11 "\x01start"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-5786cd34d3df6faa"
-leaf fn 1 "range"
-leaf fn 2 "reduce"
-leaf fn 3 "eve.net.xxh3/avalanche"
+order 1000000
+module fn fn.wasm sha256:1f75b0fe7f71653b37c0eef80cbd6ad13b26a7815cbdac3eeced967dc57d6e7e 1521 kind=1 arity=67
+leaf fn 0 "reduce"
+leaf fn 1 "vs.core/rt-var-of"
+leaf fn 2 "deref"
+leaf fn 3 "eve.net.xxh3/reduce__zhcap"
+leaf fn 4 "lookup-value"
+leaf fn 5 "identical?"
+leaf fn 6 "clo-5786cd34d3df6faa"
+leaf fn 7 "range"
+leaf fn 8 "seq"
+leaf fn 9 "first"
+leaf fn 10 "rest"
+leaf fn 11 "vs.core/lazy-seq?"
+leaf fn 12 "reset!"
+leaf fn 13 "reduced?"
+leaf fn 14 "eve.net.xxh3/avalanche"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

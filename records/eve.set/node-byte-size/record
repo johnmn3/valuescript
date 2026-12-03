@@ -3,7 +3,7 @@ name eve.set/node-byte-size
 source vendor/eve/src/eve/set.cljc
 span sha256:ba743f25e656c3fc0ffc9d5a7f13d1829e9c2c486c9f74804cace9749e5611fd 161
 module meta meta.wasm sha256:f8618accf465c59d6db2affd82edb80c7d20ada040df89efc894cb1968f27de6 848 kind=0
-module fn fn.wasm sha256:0ab8fc47559a9513fff5d54e4e655fa52af6fa723bc470ee7ce154bc2696042a 8059 kind=1 arity=68
+module fn fn.wasm sha256:957548be6253c84bba206a48772e85cf559d1be67a9939edbd4aba1e96a018c5 7858 kind=1 arity=68
 leaf meta 0 "eve.set/node-byte-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 14 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 inline eve.set/node-values-size
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

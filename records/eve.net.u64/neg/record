@@ -3,7 +3,7 @@ name eve.net.u64/neg
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:c7eafc44d161d202a73d14deed2aea0dff3c6ee79028bd511ef2736de9d2fde0 51
 module meta meta.wasm sha256:e2dec47bb61e0cd041967354e50f5ea27db94d850bf0c982f346fc54cf08f6fa 771 kind=0
-module fn fn.wasm sha256:7df82df5257192868f25e928eb59eaf06e3c6eb0cc4d9f7c9f3ab3648689a298 931 kind=1 arity=65
+module fn fn.wasm sha256:8f9f4c546f3205e997607573118a2f170c7fad41e52c1a6c5aee62beab5e3818 972 kind=1 arity=65
 leaf meta 0 "eve.net.u64/neg"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,11 +25,12 @@ leaf fn 1 "eve.net.u64/TWO32"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-dec"
 leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 "vs.core/num-ge"
-leaf fn 7 "vs.core/num-mod"
-leaf fn 8 "identity"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-mod"
+leaf fn 9 "identity"
 inline eve.net.u64/add
 inline eve.net.u64/not*
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

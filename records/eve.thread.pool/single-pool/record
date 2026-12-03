@@ -4,7 +4,7 @@ source vendor/eve/src/eve/thread/pool.cljc
 span sha256:55804b554e7bf20a17898ec633420d00ca36467ec67bc7ec2b9c3fed462ce757 220
 module meta meta.wasm sha256:8d31a6f6d8389c9c15146d062834f3745cc34c47d5f09653182e8cf2f01b5076 844 kind=0
 module fn fn.wasm sha256:b374bb4e56ebfd210cf9e839028d4f7df2a477bf00a24ea1531f8186aaae4ec2 482 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:7df27090d1766b32c7ac0d533cb27d3048e7313253d89867689c316f6e1f8157 6193 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:ced25e996cff17b14cc8880a88e1d6c13cf70db2eb5e96e634818b29f6d8850d 4274 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/single-pool"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,7 +56,7 @@ leaf fn.1 29 "vs.core/num-inc"
 leaf fn.1 30 "swap!"
 leaf fn.1 31 "str"
 leaf fn.1 32 "keyword"
-leaf fn.1 33 "vs.core/num-equals"
+leaf fn.1 33 "identical?"
 leaf fn.1 34 "\x02:vs-type"
 leaf fn.1 35 "eve.thread.pool/RoutedCell"
 leaf fn.1 36 "vs.core/rt-typed-t"
@@ -108,35 +108,8 @@ leaf fn.1 81 "vs.core/rt-lng-bits"
 leaf fn.1 82 "eve.thread-host/registry"
 leaf fn.1 83 "\x02:starter"
 leaf fn.1 84 "\x02:entry"
-leaf fn.1 85 "eve.thread.pool/routed-entry-name"
-leaf fn.1 86 "eve.thread.pool/local-entry-name"
-leaf fn.1 87 "update"
-leaf fn.1 88 "vs.core/num-add"
-leaf fn.1 89 "\x02:pool"
-leaf fn.1 90 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
-leaf fn.1 91 "eve-"
-leaf fn.1 92 "\x02:requires"
-leaf fn.1 93 "\x01eve.thread.pool"
-leaf fn.1 94 "eve.thread.pool/task-namespaces"
-leaf fn.1 95 "concat"
-leaf fn.1 96 "distinct"
-leaf fn.1 97 "vec"
-leaf fn.1 98 "eve.thread-host/start-threads!"
-leaf fn.1 99 "into"
-leaf fn.1 100 "eve.thread.cell/register-threads!"
-leaf fn.1 101 "vs.core/rt-drop-own"
-leaf fn.1 102 "seq"
-leaf fn.1 103 "first"
-leaf fn.1 104 "\x02:eve.thread/op"
-leaf fn.1 105 "\x02:desc"
-leaf fn.1 106 "conj"
-leaf fn.1 107 "vs.core/prog-h-state-swap-stmt3"
-leaf fn.1 108 "vs.core/num-mul"
-leaf fn.1 109 "mmap/notify!"
-leaf fn.1 110 "next"
-leaf fn.1 111 "\x02:told"
+leaf fn.1 85 "eve.thread.pool/start-threads!"
 inline eve.thread.pool/creator!
 inline eve.thread.pool/new-pool
-inline eve.thread.pool/start-threads!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

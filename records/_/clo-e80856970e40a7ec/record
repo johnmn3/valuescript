@@ -1,0 +1,14 @@
+vs-record 1
+name clo-e80856970e40a7ec
+source vendor/eve/src/eve/tally.cljc
+span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
+module clo-e80856970e40a7ec clo-e80856970e40a7ec.wasm sha256:cfaf19d9233276b0ddfd27f9cc55745f1e851839976373e653ae3318150b74af 885 kind=1 cid=clo-e80856970e40a7ec capc=2 argc=0 arity=66
+leaf clo-e80856970e40a7ec 0 "eve.tally/placed-registrations"
+leaf clo-e80856970e40a7ec 1 "lookup-value"
+leaf clo-e80856970e40a7ec 2 "deref"
+leaf clo-e80856970e40a7ec 3 "clo-dd54c3fa30826f4a"
+leaf clo-e80856970e40a7ec 4 "filterv"
+leaf clo-e80856970e40a7ec 5 "reset!"
+leaf clo-e80856970e40a7ec 6 "vs.core/char-count"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

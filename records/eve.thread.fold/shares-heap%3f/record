@@ -3,7 +3,7 @@ name eve.thread.fold/shares-heap?
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:840883919f0fe43059a6168898c1339c7e447cbd46f1857c656c421bb18338e6 68
 module meta meta.wasm sha256:2d1bf74f94eb72d54bffd8e15e24be59554338ce8be9bc38138bd31c6be06964 790 kind=0
-module fn fn.wasm sha256:487bb2ab116b5619a3072bddba590273f364f2e51c6bc22e2c54853eb227608a 622 kind=1 arity=65
+module fn fn.wasm sha256:d134479022aa8f639a306971e2ec03e355faedc5278cb0ab49f1c9a60263e69f 596 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/shares-heap?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/rt-ptab-call1"
 leaf fn 4 "\x02:form"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 inline eve.thread.pool/pool-descriptor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

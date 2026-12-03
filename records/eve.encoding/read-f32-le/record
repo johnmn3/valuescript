@@ -3,7 +3,7 @@ name eve.encoding/read-f32-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:27bdfb0b65a2384c30264cdd33527d854af10d0a9296cd601c8acc563d9a42e6 59
 module meta meta.wasm sha256:6ae95b4ba403fc510da1f86126395294b594ab0e9708c63ebe867675cc8cdba5 741 kind=0
-module fn fn.wasm sha256:f51b184fe3bd26d0df3c40ebba348a6bf8549b0bc2c0fa52674ceab8bb9b6ac0 2477 kind=1 arity=66
+module fn fn.wasm sha256:954dfb02452643bb8ac7ceb9c2fa74eb2beaa0c0df1cf9d4dc7dd960177ecd53 4278 kind=1 arity=66
 leaf meta 0 "eve.encoding/read-f32-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 12 "mmap/u8!"
 leaf fn 13 "mmap/f32"
 inline eve.encoding/bytes->cell
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

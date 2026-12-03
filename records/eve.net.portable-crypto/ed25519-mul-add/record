@@ -3,7 +3,7 @@ name eve.net.portable-crypto/ed25519-mul-add
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:f7fb454276157ba97af59560632ca065f377083c1d6fc3145d01329c95629728 83
 module meta meta.wasm sha256:386f825ce74bdfeb764c71048434f53088dc889953450fb62b8101bc665719a0 882 kind=0
-module fn fn.wasm sha256:99feacf2e7d68f998ae5e5d07f96268a34ea6a39b5f72e2c34504e0565b8dfe1 1620 kind=1 arity=68
+module fn fn.wasm sha256:94c104bf358ab53885996d7ce730d62a7248d596c4616d0ef64d691b47efed3c 1570 kind=1 arity=68
 leaf meta 0 "eve.net.portable-crypto/ed25519-mul-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 13 "vs.core/num-mul"
 leaf fn 14 "assoc"
 inline eve.net.ed25519/mul-add
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

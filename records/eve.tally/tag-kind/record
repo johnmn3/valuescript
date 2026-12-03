@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/tag-kind
 source vendor/eve/src/eve/tally.cljc
-span sha256:31fe3b68c95d4d501af65f16f658245aab1f450e0e39e1f76fc3d0a536636f41 411
+span sha256:1f123ab8061b27f57bc98ff0215ae4b219b33dbf0730e977a9ac07d27ed6f3a5 439
 module meta meta.wasm sha256:dc1b4e6b7f1e16a5cdd447b7a1064e2e2fdfcf24bd6b42a63f5f4c16f2a0296c 909 kind=0
-module fn fn.wasm sha256:c804dbb919df82fc637133c49602d01e7b73af67034fb1648eca921b4416bf21 1561 kind=1 arity=65
+module fn fn.wasm sha256:38ef21f65bac33e6d9643d2498408d13bc4e19658170d8a0d2aff2e044b7ca64 1669 kind=1 arity=65
 leaf meta 0 "eve.tally/tag-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,6 +31,7 @@ leaf fn 6 "vs.core/num-le"
 leaf fn 7 "\x02:leaf"
 leaf fn 8 "\x02:varray"
 leaf fn 9 "\x02:frozen"
-leaf fn 10 "\x02:deftype"
+leaf fn 10 "\x02:atom"
+leaf fn 11 "\x02:deftype"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

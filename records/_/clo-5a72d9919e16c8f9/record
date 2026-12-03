@@ -1,0 +1,13 @@
+vs-record 1
+name clo-5a72d9919e16c8f9
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-5a72d9919e16c8f9 clo-5a72d9919e16c8f9.wasm sha256:4669018a0351a35b33381c5434dc093aa33ad24edd2f3eee0a6430d825dfc007 731 kind=1 cid=clo-5a72d9919e16c8f9 capc=0 argc=1 arity=65
+leaf clo-5a72d9919e16c8f9 0 "\x02:sio__"
+leaf clo-5a72d9919e16c8f9 1 "vs.core/prog-h-raw-get"
+leaf clo-5a72d9919e16c8f9 2 "\x02:offset__"
+leaf clo-5a72d9919e16c8f9 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-5a72d9919e16c8f9 4 "vs.core/num-pos?"
+leaf clo-5a72d9919e16c8f9 5 "eve.list/list-seq"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

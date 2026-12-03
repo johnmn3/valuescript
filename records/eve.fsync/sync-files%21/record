@@ -3,7 +3,7 @@ name eve.fsync/sync-files!
 source vendor/eve/src/eve/fsync.cljc
 span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
 module meta meta.wasm sha256:d87f49fe8b8c80f601ea2ec70664d4d7b3d498066fc5ac734fd1ab63366332e7 1104 kind=0
-module fn fn.wasm sha256:071a5cc89a333f33b98c95fa98135ce71c59a6b7fa6ab4a7a0c81834aae10ce4 4902 kind=1 arity=65
+module fn fn.wasm sha256:d3858dbaa9881485d8f775385e4f016c0bd02808238b991c2bbacee649fe23c4 4902 kind=1 arity=65
 leaf meta 0 "eve.fsync/sync-files!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,9 +54,9 @@ leaf fn 30 "first"
 leaf fn 31 "next"
 leaf fn 32 "persistent!"
 leaf fn 33 "vector"
-leaf fn 34 "clo-0184025d5908605f"
-leaf fn 35 "clo-01f2c69132d6c44a"
+leaf fn 34 "clo-be0313230a21d40b"
+leaf fn 35 "clo-d5e8cf4f49a0a617"
 leaf fn 36 "try-runtime"
 inline eve.fsync/file-syscalls
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

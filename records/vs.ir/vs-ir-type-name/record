@@ -6,4 +6,4 @@ module fn fn.wasm sha256:c03825f8e4611a8a019cd7d68ec28d76c1d7c4fa2848e42ae173654
 leaf fn 0 "vs.ir/host-type-of"
 leaf fn 1 "vs.ir/__vs-irTypeNameByType"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

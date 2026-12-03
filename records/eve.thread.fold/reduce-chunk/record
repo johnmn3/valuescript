@@ -3,7 +3,7 @@ name eve.thread.fold/reduce-chunk
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:26b8d44ad5e10b1b1cf9bb5c533d7e505303044902812da93241b82a9bb7c073 215
 module meta meta.wasm sha256:d1848564424ad6dd163d8b6b47e181690ff3ea4ead4f03b0197b1146ed9df60f 955 kind=0
-module fn fn.wasm sha256:2b18e8d87d4f51526b3b7bde86c8ebc5e84743c89a71394cb42b8a3e3d9cce00 2334 kind=1 arity=68
+module fn fn.wasm sha256:499ce609ef96e011ededc00bdd03b0870a27b3d59b4d3e0f72a9648e424147e4 2326 kind=1 arity=68
 leaf meta 0 "eve.thread.fold/reduce-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:eve.thread.fold/task"
 leaf fn 1 "first"
-leaf fn 2 "vs.core/num-equals"
+leaf fn 2 "identical?"
 leaf fn 3 "nth"
 leaf fn 4 "eve.thread.task/tasks"
 leaf fn 5 "lookup-value"
@@ -52,4 +52,4 @@ leaf fn 25 "\x02:fn"
 leaf fn 26 "eve.thread.fold/reduce-items"
 inline eve.thread.fold/ref-fn
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

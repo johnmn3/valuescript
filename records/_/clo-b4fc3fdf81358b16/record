@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b4fc3fdf81358b16
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+module clo-b4fc3fdf81358b16 clo-b4fc3fdf81358b16.wasm sha256:1ea9db63ed0a85314ad998d489e99e0d8f293a850a30c3a349f43356c1284732 608 kind=1 cid=clo-b4fc3fdf81358b16 capc=0 argc=2 arity=66
+leaf clo-b4fc3fdf81358b16 0 "\x02:vs.fold/none"
+leaf clo-b4fc3fdf81358b16 1 "identical?"
+leaf clo-b4fc3fdf81358b16 2 "vs.core/num-min"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

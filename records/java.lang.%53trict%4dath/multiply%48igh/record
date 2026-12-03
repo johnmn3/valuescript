@@ -3,7 +3,7 @@ name java.lang.StrictMath/multiplyHigh
 source src/java/lang/StrictMath.vs
 span sha256:edf80ac839b1ff5b3a21b37c89bc24b19ea9d8274febabb0d01d8654dc15cee1 841
 order 1000000
-module fn fn.wasm sha256:f4833ff6784e868f8e3a8e121f79533514530fd34cafe220b0ac6784e5421f6c 4291 kind=1 arity=66
+module fn fn.wasm sha256:17b35b325d7592e908d583af8ac2e5c1043098bd61aa2b6ed9a5e61f291d2e66 3829 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -23,10 +23,10 @@ leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module
 leaf fn 16 "java.lang.ClassCastException"
 leaf fn 17 "quot"
 leaf fn 18 "nth"
-leaf fn 19 "vs.core/rt-drop-own"
-leaf fn 20 "NaN?"
-leaf fn 21 "values-equal"
-leaf fn 22 "greater-or-equal"
-leaf fn 23 "less-or-equal"
+leaf fn 19 "NaN?"
+leaf fn 20 "values-equal"
+leaf fn 21 "greater-or-equal"
+leaf fn 22 "less-or-equal"
+leaf fn 23 "vs.core/rt-drop-own"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

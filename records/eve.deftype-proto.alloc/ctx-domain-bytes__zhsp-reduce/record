@@ -1,0 +1,23 @@
+vs-record 1
+name eve.deftype-proto.alloc/ctx-domain-bytes__zhsp-reduce
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:b845699cf33b20dbe165aa394ca5b9e560b40a1d6ba2ec37354c25a8bec81af4 1597
+order 1000000
+module fn fn.wasm sha256:9707cae8ff2e17b4dbda93ff3478796ce6a0367f173e0916b9179d2337431765 1128 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:9707cae8ff2e17b4dbda93ff3478796ce6a0367f173e0916b9179d2337431765 1128 kind=1 arity=67
+leaf fn 0 "seq"
+leaf fn 1 "first"
+leaf fn 2 "rest"
+leaf fn 3 "vs.core/lazy-seq?"
+leaf fn 4 "reset!"
+leaf fn 5 "reduced?"
+leaf fn 6 "deref"
+leaf fn.1 0 "seq"
+leaf fn.1 1 "first"
+leaf fn.1 2 "rest"
+leaf fn.1 3 "vs.core/lazy-seq?"
+leaf fn.1 4 "reset!"
+leaf fn.1 5 "reduced?"
+leaf fn.1 6 "deref"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

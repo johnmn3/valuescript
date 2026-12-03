@@ -1,0 +1,13 @@
+vs-record 1
+name clo-99221c56d76a95e0
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:3fc32893d5494962fd37efdc120606194e4f24948b31e739e7a34012bcde26f2 114
+module clo-99221c56d76a95e0 clo-99221c56d76a95e0.wasm sha256:e91f43834be72fb8649f119cc06e46746a0b79b4b547770d0732af2439be86f4 655 kind=1 cid=clo-99221c56d76a95e0 capc=1 argc=1 arity=66
+leaf clo-99221c56d76a95e0 0 "\x02:woken"
+leaf clo-99221c56d76a95e0 1 "get"
+leaf clo-99221c56d76a95e0 2 "contains?"
+leaf clo-99221c56d76a95e0 3 "disj"
+leaf clo-99221c56d76a95e0 4 "lookup-value"
+leaf clo-99221c56d76a95e0 5 "update"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

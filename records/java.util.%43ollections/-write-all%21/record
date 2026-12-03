@@ -3,7 +3,7 @@ name java.util.Collections/-write-all!
 source src/java/util/Collections.vs
 span sha256:60bb49b55b92883da0f5c58f372a12e645dc092196ba3b56d065df7959bf06c5 206
 order 1000000
-module fn fn.wasm sha256:82b8b0a1bd33bfdd438c17b87743cd7045661e0753299cc633b59e504e06986d 2181 kind=1 arity=66
+module fn fn.wasm sha256:eda302cf5e1ebbf0a8694b9a992b7ef9f19592e1cc74b72f0a01925a10cef2b4 2668 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -30,10 +30,13 @@ leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 23 "java.lang.UnsupportedOperationException"
 leaf fn 24 "vector"
 leaf fn 25 "map-indexed"
-leaf fn 26 "seq"
-leaf fn 27 "first"
-leaf fn 28 "second"
-leaf fn 29 "vs.interop/invoke"
-leaf fn 30 "next"
+leaf fn 26 "vs.core/rt-kvec?"
+leaf fn 27 "count"
+leaf fn 28 "seq"
+leaf fn 29 "first"
+leaf fn 30 "nth"
+leaf fn 31 "second"
+leaf fn 32 "vs.interop/invoke"
+leaf fn 33 "next"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

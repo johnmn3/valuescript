@@ -3,14 +3,17 @@ name java.util.Arrays/-write!
 source src/java/util/Arrays.vs
 span sha256:69d390b53ff611113c8d48f3efc4e3fc8746bbcd7bda4956ace3cb8449a85e55 112
 order 1000000
-module fn fn.wasm sha256:4566cdc7e13d5918fec2ebb10cce919ff9aa8c35860e3edeb56080e1572c5d13 921 kind=1 arity=67
+module fn fn.wasm sha256:4bdd178344c47fdaae0311cec6a8eb87c98beeca6e490901fe5b365ad95c4c56 1408 kind=1 arity=67
 leaf fn 0 "vector"
 leaf fn 1 "lookup-value"
 leaf fn 2 "map-indexed"
-leaf fn 3 "seq"
-leaf fn 4 "first"
-leaf fn 5 "second"
-leaf fn 6 "aset"
-leaf fn 7 "next"
+leaf fn 3 "vs.core/rt-kvec?"
+leaf fn 4 "count"
+leaf fn 5 "seq"
+leaf fn 6 "first"
+leaf fn 7 "nth"
+leaf fn 8 "second"
+leaf fn 9 "aset"
+leaf fn 10 "next"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

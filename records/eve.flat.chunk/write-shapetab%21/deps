@@ -2,6 +2,7 @@ clojure.core/first
 clojure.core/get
 clojure.core/merge
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -21,6 +22,7 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/num-sub
 vs.core/prog-h-def-meta!
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

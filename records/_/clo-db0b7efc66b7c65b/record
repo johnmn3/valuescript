@@ -1,0 +1,37 @@
+vs-record 1
+name clo-db0b7efc66b7c65b
+source src/java/util/AbstractCollection.vs
+span sha256:99e4a4e7787e56ec92fecd9abe4d7b183df90c92af2bdba9e60dfd2dca94ed0a 638
+module clo-db0b7efc66b7c65b clo-db0b7efc66b7c65b.wasm sha256:917fd388569bbdeab05aabe47e85f7b9c7f2886476c10b82f88b18b5666e6ac5 3203 kind=1 cid=clo-db0b7efc66b7c65b capc=0 argc=2 arity=66
+leaf clo-db0b7efc66b7c65b 0 "map?"
+leaf clo-db0b7efc66b7c65b 1 "\x02:vs-type"
+leaf clo-db0b7efc66b7c65b 2 "get"
+leaf clo-db0b7efc66b7c65b 3 "string?"
+leaf clo-db0b7efc66b7c65b 4 "vs.interop/class-name-of"
+leaf clo-db0b7efc66b7c65b 5 "#"
+leaf clo-db0b7efc66b7c65b 6 "toArray"
+leaf clo-db0b7efc66b7c65b 7 "str"
+leaf clo-db0b7efc66b7c65b 8 "vs.interop/-methods"
+leaf clo-db0b7efc66b7c65b 9 "lookup-value"
+leaf clo-db0b7efc66b7c65b 10 "deref"
+leaf clo-db0b7efc66b7c65b 11 "contains?"
+leaf clo-db0b7efc66b7c65b 12 "vs.interop/find-method*"
+leaf clo-db0b7efc66b7c65b 13 "vs.core/rt-win-open"
+leaf clo-db0b7efc66b7c65b 14 "vs.core/rt-win-q1"
+leaf clo-db0b7efc66b7c65b 15 "vs.core/rt-win-q2"
+leaf clo-db0b7efc66b7c65b 16 "assoc"
+leaf clo-db0b7efc66b7c65b 17 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-db0b7efc66b7c65b 18 "vs.interop/invoke"
+leaf clo-db0b7efc66b7c65b 19 "vec"
+leaf clo-db0b7efc66b7c65b 20 "entrySet"
+leaf clo-db0b7efc66b7c65b 21 "vector?"
+leaf clo-db0b7efc66b7c65b 22 "seq"
+leaf clo-db0b7efc66b7c65b 23 "vs.core/rt-kvec?"
+leaf clo-db0b7efc66b7c65b 24 "count"
+leaf clo-db0b7efc66b7c65b 25 "first"
+leaf clo-db0b7efc66b7c65b 26 "nth"
+leaf clo-db0b7efc66b7c65b 27 "fn?"
+leaf clo-db0b7efc66b7c65b 28 "accept"
+leaf clo-db0b7efc66b7c65b 29 "next"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

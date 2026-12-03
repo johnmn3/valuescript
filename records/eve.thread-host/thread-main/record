@@ -3,7 +3,7 @@ name eve.thread-host/thread-main
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
 module meta meta.wasm sha256:ad9df5676cda4bee2a3702834f70cc2d75ae0983f850052e28e8b61305fb7865 873 kind=0
-module fn fn.wasm sha256:1cc6b1f94e8b336da97420767c48c622ab7c7963feece32c3ec26283818d69f2 743 kind=1 arity=69
+module fn fn.wasm sha256:4702aeecee1547f58ac71bd6f1614055e35698a0393ecbed89183f4049e52c6d 743 kind=1 arity=69
 leaf meta 0 "eve.thread-host/thread-main"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-d73434eb1bdd4bb4"
+leaf fn 0 "clo-c8c3279e5d8b1233"
 leaf fn 1 "with-bindings*"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

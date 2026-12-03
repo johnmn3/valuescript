@@ -3,7 +3,7 @@ name eve.flat.sister/own-type-instance?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3de258549b9af27bc3182d03c5c526c8e7505d5a3e0d795ed8f92908be90ac46 719
 module meta meta.wasm sha256:3a887ce98a0daff6e3629ea52312ca28c68f8226b9e7f8a8e63e17fd055ad361 1000 kind=0
-module fn fn.wasm sha256:8559a4bbc269a6f56296e6e80564113e3cf665d856a677f62a7be5cb1541cccd 5391 kind=1 arity=65
+module fn fn.wasm sha256:05b14ca59d13dde6ec60e48873cf74d524437d70cc007580ccd0d6b67e5e032b 5407 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/own-type-instance?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,7 +65,7 @@ leaf fn 41 "eve.flat.sister/descriptors"
 leaf fn 42 "deref"
 leaf fn 43 "\x02:eve-deftype"
 leaf fn 44 "\x02:generated-by"
-leaf fn 45 "vs.core/num-equals"
+leaf fn 45 "identical?"
 leaf fn 46 "\x02:record?"
 leaf fn 47 "contains?"
 leaf fn 48 "vs.core/rt-setof-own"
@@ -78,6 +78,7 @@ leaf fn 54 "\x02:record-meta__"
 leaf fn 55 "vs.interop/type-of"
 leaf fn 56 "eve.deftype.registry/registry"
 leaf fn 57 "\x02:host-type"
+leaf fn 58 "vs.core/num-equals"
 inline eve.deftype-proto.data/-sabp-type-key
 inline eve.deftype.registry/lookup-type
 inline eve.flat.sister/descriptor
@@ -85,4 +86,4 @@ inline eve.flat.sister/plain-value?
 inline eve.flat.sister/record-descriptor?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

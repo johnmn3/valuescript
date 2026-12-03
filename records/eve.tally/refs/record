@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/refs
 source vendor/eve/src/eve/tally.cljc
-span sha256:920918cd3f28f4d128559696e7b4d9b5c1abc2d41942caa4d35a5cb6a039a7fb 2436
+span sha256:59b1853b9b783a8b295a8ad839d5cbdb6f865fa6b0d225cfe589cf43ed3a34c8 2876
 module meta meta.wasm sha256:51d8180bff9ea635c9679fe6ad3f40979031fb633b52d4308c8b0bc21db96239 907 kind=0
-module fn fn.wasm sha256:9d0f5fb6e0a49d5b88464b749c234709ac4278dd180e488c2f345c272c7003a6 112431 kind=1 arity=67
+module fn fn.wasm sha256:7b9237927a042ab3eb9663ccac06bcb821545b8646fa5e01ed86bf41a5ae6d6d 125202 kind=1 arity=67
 leaf meta 0 "eve.tally/refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,7 +64,7 @@ leaf fn 37 "vs.core/num-le"
 leaf fn 38 "vs.core/num-quot"
 leaf fn 39 "vs.core/num-min"
 leaf fn 40 "clo-c87fe40e7fef5183"
-leaf fn 41 "clo-affdf0f45b871da3"
+leaf fn 41 "clo-841bda5c5612050b"
 leaf fn 42 "vs.core/num-ge"
 leaf fn 43 "vs.core/num-inc"
 leaf fn 44 "clo-ecad3d64d9981f81"
@@ -76,31 +76,34 @@ leaf fn 49 "\x02:varray"
 leaf fn 50 "eve.tally/varray-refs"
 leaf fn 51 "\x02:frozen"
 leaf fn 52 "\x02:frozen-seg"
-leaf fn 53 "\x02:deftype"
-leaf fn 54 "transient"
-leaf fn 55 "mmap/u8"
-leaf fn 56 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 57 "vs.core/num-bor"
-leaf fn 58 "eve.deftype-proto.serialize/type-refs-registry"
-leaf fn 59 "deref"
-leaf fn 60 "vs.core/num-int"
-leaf fn 61 "get"
-leaf fn 62 "vs.core/rt-indexed?"
-leaf fn 63 "vs.core/char-count"
-leaf fn 64 "conj!"
-leaf fn 65 "reduced?"
-leaf fn 66 "unreduced"
-leaf fn 67 "vs.core/rt-range-parts"
-leaf fn 68 "seq"
-leaf fn 69 "first"
-leaf fn 70 "next"
-leaf fn 71 "persistent!"
+leaf fn 53 "\x02:atom"
+leaf fn 54 "mmap/u8"
+leaf fn 55 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 56 "vs.core/num-int"
+leaf fn 57 "\x02:deftype"
+leaf fn 58 "\x02:opaque"
+leaf fn 59 "transient"
+leaf fn 60 "vs.core/num-bor"
+leaf fn 61 "eve.deftype-proto.serialize/type-refs-registry"
+leaf fn 62 "deref"
+leaf fn 63 "get"
+leaf fn 64 "vs.core/rt-indexed?"
+leaf fn 65 "vs.core/char-count"
+leaf fn 66 "conj!"
+leaf fn 67 "reduced?"
+leaf fn 68 "unreduced"
+leaf fn 69 "vs.core/rt-range-parts"
+leaf fn 70 "seq"
+leaf fn 71 "first"
+leaf fn 72 "next"
+leaf fn 73 "persistent!"
 inline eve.slab-io/read-i32
 inline eve.tally/cache+
 inline eve.tally/live-slots
 inline eve.tally/live?
+inline eve.tally/root-kind
 inline eve.tally/slot-refs
 inline eve.tally/tail-offset
 inline eve.tally/type-layout
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

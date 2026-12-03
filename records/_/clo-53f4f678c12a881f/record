@@ -1,0 +1,19 @@
+vs-record 1
+name clo-53f4f678c12a881f
+source src/java/util/AbstractList.vs
+span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
+module clo-53f4f678c12a881f clo-53f4f678c12a881f.wasm sha256:ac39626d522ad6e553d74fd98078e41ed7d03339f0110d14b9db05ddb0534b2b 1391 kind=1 cid=clo-53f4f678c12a881f capc=0 argc=2 arity=66
+leaf clo-53f4f678c12a881f 0 "\x02:state"
+leaf clo-53f4f678c12a881f 1 "get"
+leaf clo-53f4f678c12a881f 2 "deref"
+leaf clo-53f4f678c12a881f 3 "vs.core/rt-kvec?"
+leaf clo-53f4f678c12a881f 4 "count"
+leaf clo-53f4f678c12a881f 5 "seq"
+leaf clo-53f4f678c12a881f 6 "first"
+leaf clo-53f4f678c12a881f 7 "nth"
+leaf clo-53f4f678c12a881f 8 "fn?"
+leaf clo-53f4f678c12a881f 9 "accept"
+leaf clo-53f4f678c12a881f 10 "vs.interop/invoke"
+leaf clo-53f4f678c12a881f 11 "next"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

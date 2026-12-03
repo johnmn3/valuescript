@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/claim-run-at!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:3397cfa9c614678bd9305810a97c2b61449a3b8b97259e062b76415b01fc1c36 829
 module meta meta.wasm sha256:5dedec3669f427e4fe221e150f7233a18db3331c62e86691162f041edd069eb5 1284 kind=0
-module fn fn.wasm sha256:398a5c6d9d98fd00f513bf9edf5fe1c84a417bbdbd6e967855aceda51cb0f1eb 9949 kind=1 arity=68
+module fn fn.wasm sha256:6bd73b9fd04f40d43d9ae3a658272068b3ac3116abcc23081bb88285021ebae6 11486 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/claim-run-at!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,13 +42,16 @@ leaf fn 11 "vs.core/rt-ptab-fn"
 leaf fn 12 "apply"
 leaf fn 13 "vs.core/num-inc"
 leaf fn 14 "conj"
-leaf fn 15 "seq"
-leaf fn 16 "first"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "vs.core/rt-drop-own"
-leaf fn 19 "next"
+leaf fn 15 "vs.core/rt-kvec?"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "seq"
+leaf fn 18 "first"
+leaf fn 19 "nth"
+leaf fn 20 "vs.core/num-long"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 22 "next"
 inline eve.deftype-proto.alloc/claim-mask!
 inline eve.deftype-proto.alloc/release-mask!
 inline eve.deftype-proto.alloc/run-mask
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

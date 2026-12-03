@@ -15,6 +15,7 @@ eve.tally/cache+
 eve.tally/hamt-refs
 eve.tally/live-slots
 eve.tally/live?
+eve.tally/root-kind
 eve.tally/shamt-refs
 eve.tally/slot-refs
 eve.tally/tail-offset

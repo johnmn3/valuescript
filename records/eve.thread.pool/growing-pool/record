@@ -3,7 +3,7 @@ name eve.thread.pool/growing-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:c4c6e376bd909128b9c3310647f4a38dfba3764c58891ea4a21d8266eb92a0fc 890
 module meta meta.wasm sha256:65439415ae0dcd87441a8d8783a1abe266968b26608ee46559846cf136bd8253 813 kind=0
-module fn fn.wasm sha256:55ca8b2f19922f7ffcc6a29b8199ffb0e9c32f81a13aacfc0f4ace62182c9661 7143 kind=1 arity=66
+module fn fn.wasm sha256:e4ba9f205df24ed50be88072a805fa59997fe8d9e8692e64f57cf6e7289a3006 7135 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/growing-pool"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,7 +57,7 @@ leaf fn 33 "lookup-value"
 leaf fn 34 "swap!"
 leaf fn 35 "str"
 leaf fn 36 "keyword"
-leaf fn 37 "vs.core/num-equals"
+leaf fn 37 "identical?"
 leaf fn 38 "\x02:vs-type"
 leaf fn 39 "eve.thread.pool/RoutedCell"
 leaf fn 40 "vs.core/rt-typed-t"
@@ -129,4 +129,4 @@ inline eve.thread.pool/new-pool
 inline eve.thread.pool/thread-opts
 inline eve.thread.pool/warm-minimum
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -3,7 +3,7 @@ name eve.map/hamt-kv-reduce
 source vendor/eve/src/eve/map.cljc
 span sha256:508d35eaebcbb455c606c156b6fd5600f279ab059e4935c8de0b1f71293f210f 2321
 module meta meta.wasm sha256:701f74b0c93485577ac6cf98f54e750f6eaacee60d08f8b20fb5c52730f990ce 979 kind=0
-module fn fn.wasm sha256:f10aafe6d3df1bc4c0ef36329d343ca9ea169183db1ad4db0503b084fd86f410 47125 kind=1 arity=68
+module fn fn.wasm sha256:1d6c37786f47a0e403f680d7e6d7187e9ad68a479d82d3a5bd8736d97a8a0e7b 46797 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-kv-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

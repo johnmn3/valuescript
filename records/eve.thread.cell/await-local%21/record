@@ -5,7 +5,7 @@ span sha256:cfd3d38adf2f8a6515ec3f101502018b70f6ae9eedebc7ee383fc4c23519a246 180
 module meta meta.wasm sha256:579dc847e8632fe97edfa3aa8be5c2496e11f5129bbd9f6a1dba5d29cca60dad 808 kind=0
 module value value.wasm sha256:478a3d6f890762868ff24858ab87dfa28d00f9aa636f0d4789edd319733e5079 480 kind=2
 module meta.1 meta.1.wasm sha256:58be90e084d05827b0bc5d3270308251244c663f00c6e18b5dec4f8364f43f61 708 kind=0
-module fn fn.wasm sha256:a8bebdffc5fcb63ab0aa1962b874fc323b7dbabec47fff3d7766ccb0626a7a91 593 kind=1 arity=66
+module fn fn.wasm sha256:c33246f4979ef219ba4b8de74651ac499e58783578f34ff12a87263e31611e33 593 kind=1 arity=66
 leaf meta 0 "eve.thread.cell/await-local!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,7 +36,7 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-42ee500de48b6730"
+leaf fn 0 "clo-fcfa8803881dc128"
 leaf fn 1 "eve.thread.cell/call-in-loop"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

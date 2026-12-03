@@ -5,7 +5,7 @@ span sha256:08e9e40c5e6ccb36626e859c1d9757440a51b8869948a56eb23bcf7c45d60bd0 326
 module meta meta.wasm sha256:6d0aa67ec65f351c37fe723447e5520ecb371f410b540b3b6164118a3fe09dcc 987 kind=0
 module value value.wasm sha256:38d92b0ab4f355a4dc95d8feb7db654835ad6c31b3539151decfe80ebd7ce9dd 477 kind=2
 module meta.1 meta.1.wasm sha256:54f68a6b9e5617cb32b46a9f58d8a1993ee80a7687327b656fe9abbd58ebc878 702 kind=0
-module fn fn.wasm sha256:7d526105d6768a6e470d71b66a51099ff5796d8584fcbf7c4e6b3f853c99697b 13082 kind=1 arity=66
+module fn fn.wasm sha256:4d8acf7b7387288ae6af7ba9ce1d03f394ae5ee3be4e18c5149757b7ccc18748 13921 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/header-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,34 +75,36 @@ leaf fn 33 "symtab"
 leaf fn 34 "shapetab"
 leaf fn 35 "typetab"
 leaf fn 36 "root"
-leaf fn 37 "seq"
-leaf fn 38 "first"
-leaf fn 39 "nth"
-leaf fn 40 "vs.core/num-pos?"
-leaf fn 41 "vs.core/num-ge"
-leaf fn 42 "flat chunk: a table offset out of range"
-leaf fn 43 "\x02:eve.flat.chunk/bad-offset"
-leaf fn 44 "\x02:table"
-leaf fn 45 "\x02:offset"
-leaf fn 46 "next"
-leaf fn 47 "eve.flat.chunk/parse-symtab"
-leaf fn 48 "eve.flat.chunk/parse-shapetab"
-leaf fn 49 "eve.flat.chunk/parse-typetab"
-leaf fn 50 "vs.core/num-sub"
-leaf fn 51 "vs.core/num-int"
-leaf fn 52 "clo-d064c3b91d4e3aef"
-leaf fn 53 "range"
-leaf fn 54 "mapv"
-leaf fn 55 "lookup-value"
-leaf fn 56 "some"
-leaf fn 57 "atom"
-leaf fn 58 "cons"
-leaf fn 59 "seq-rest"
-leaf fn 60 "eve.flat.chunk/->Ctx"
+leaf fn 37 "vs.core/rt-kvec?"
+leaf fn 38 "seq"
+leaf fn 39 "first"
+leaf fn 40 "nth"
+leaf fn 41 "vs.core/num-pos?"
+leaf fn 42 "vs.core/num-ge"
+leaf fn 43 "flat chunk: a table offset out of range"
+leaf fn 44 "\x02:eve.flat.chunk/bad-offset"
+leaf fn 45 "\x02:table"
+leaf fn 46 "\x02:offset"
+leaf fn 47 "next"
+leaf fn 48 "vs.core/num-add"
+leaf fn 49 "eve.flat.chunk/parse-symtab"
+leaf fn 50 "eve.flat.chunk/parse-shapetab"
+leaf fn 51 "eve.flat.chunk/parse-typetab"
+leaf fn 52 "vs.core/num-sub"
+leaf fn 53 "vs.core/num-int"
+leaf fn 54 "clo-d064c3b91d4e3aef"
+leaf fn 55 "range"
+leaf fn 56 "mapv"
+leaf fn 57 "lookup-value"
+leaf fn 58 "some"
+leaf fn 59 "atom"
+leaf fn 60 "cons"
+leaf fn 61 "seq-rest"
+leaf fn 62 "eve.flat.chunk/->Ctx"
 inline eve.flat-io/chunk
 inline eve.flat-io/chunk-len
 inline eve.flat-io/u16
 inline eve.flat-io/u32
 inline eve.flat-io/u8
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -1,0 +1,27 @@
+vs-record 1
+name clo-641e349ff194a66c
+source vendor/eve/src/eve/set.cljc
+span sha256:2b56e126afa8f4e60328650ad777d7073a5a56c58208f17d7e61b4c8081927a1 3947
+module clo-641e349ff194a66c clo-641e349ff194a66c.wasm sha256:d73163646255dabf1bfcbebba9a412099401f283d0e84325b55e6225f9766bac 7314 kind=1 cid=clo-641e349ff194a66c capc=2 argc=2 arity=68
+leaf clo-641e349ff194a66c 0 "alength"
+leaf clo-641e349ff194a66c 1 "number?"
+leaf clo-641e349ff194a66c 2 "vs.core/rt-lng-bits"
+leaf clo-641e349ff194a66c 3 "vs.core/num-mul"
+leaf clo-641e349ff194a66c 4 "vs.core/num-add"
+leaf clo-641e349ff194a66c 5 "vs.core/num-uint"
+leaf clo-641e349ff194a66c 6 "mmap/store-i32!"
+leaf clo-641e349ff194a66c 7 "mmap/i32!"
+leaf clo-641e349ff194a66c 8 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-641e349ff194a66c 9 "vs.core/num-pos?"
+leaf clo-641e349ff194a66c 10 "vs.core/rt-scope-open-mark"
+leaf clo-641e349ff194a66c 11 "vs.core/num-lt"
+leaf clo-641e349ff194a66c 12 "aget"
+leaf clo-641e349ff194a66c 13 "vs.core/rt-long-of"
+leaf clo-641e349ff194a66c 14 "vs.core/num-inc"
+leaf clo-641e349ff194a66c 15 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-641e349ff194a66c 16 "vs.core/num-bnot"
+leaf clo-641e349ff194a66c 17 "mmap/i32"
+leaf clo-641e349ff194a66c 18 "vs.core/num-double"
+leaf clo-641e349ff194a66c 19 "mmap/u8!"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

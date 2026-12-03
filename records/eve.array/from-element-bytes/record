@@ -3,7 +3,7 @@ name eve.array/from-element-bytes
 source vendor/eve/src/eve/array.cljc
 span sha256:5295c6ee7d3f21863954acbfc3dab3a5dff75a78882273f151430721e21663fa 195
 module meta meta.wasm sha256:01952f70a12aa47bf750283bf78df8db78726215409a0862e1fd7b6d4161e191 830 kind=0
-module fn fn.wasm sha256:cf438a775eb4fd95da7a38d9f4a006b6da010712f5cfad3b36a8d00081434bac 5994 kind=1 arity=67
+module fn fn.wasm sha256:ada77ab6ec810c5d8b8940768f60baa7789466b430f66161ea5b549bd485e929 5482 kind=1 arity=67
 leaf meta 0 "eve.array/from-element-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,14 +36,15 @@ leaf fn 11 "mmap/i32"
 leaf fn 12 "alength"
 leaf fn 13 "vs.core/rt-scope-open-mark"
 leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "vs.core/num-double"
-leaf fn 16 "aget"
+leaf fn 15 "aget"
+leaf fn 16 "vs.core/rt-long-of"
 leaf fn 17 "mmap/u8!"
 leaf fn 18 "vs.core/num-inc"
 leaf fn 19 "eve.deftype-proto.alloc/-sio-write-bytes!"
 leaf fn 20 "vs.core/num-pos?"
+leaf fn 21 "vs.core/num-double"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/write-bytes!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

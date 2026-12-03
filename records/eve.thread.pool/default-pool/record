@@ -3,7 +3,7 @@ name eve.thread.pool/default-pool
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:2ee30a170ad3f5df691b6897e2d7331073ea3c96d10f3e4223ba0327b8e940ff 524
 module meta meta.wasm sha256:12d313ed33d3647412c5c9fee5829aa70b06843114e1da9d179c0aed1262f682 933 kind=0
-module fn fn.wasm sha256:4f5222de5b051316cb146dd464e598699fcc1f5632999b053a6f9300f859368c 2977 kind=1 arity=65
+module fn fn.wasm sha256:1a0dfaae04ac4d0de943939d27619a1298044119cd9190186147d08f95576357 2977 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/default-pool"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,7 +61,7 @@ leaf fn 37 "No matching clause: "
 leaf fn 38 "str"
 leaf fn 39 "vs.core/prog-h-throwable"
 leaf fn 40 "throw-error"
-leaf fn 41 "clo-ed8d19bfb543a10c"
+leaf fn 41 "clo-7155aa5b4cb06fcd"
 leaf fn 42 "compare-and-set!"
 leaf fn 43 "eve.thread.pool/IExecutor--vs-t--shutdown!"
 leaf fn 44 "vs.core/rt-ptab-call1"
@@ -70,4 +70,4 @@ inline eve.thread.cell/cas!
 inline eve.thread.pool/per-task-pool
 inline eve.thread.pool/shutdown!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

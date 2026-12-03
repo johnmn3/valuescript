@@ -3,7 +3,7 @@ name eve.atom/sweep-retired-blocks!
 source vendor/eve/src/eve/atom.cljc
 span sha256:66bac4362cd3afb407d9de87566887306e0e9bfab77ad79fc5dfba9f72196b0f 390
 module meta meta.wasm sha256:c87a763fcb227bbf9761c67cc91db276200d19d0744c514ad5b52ce9a4d281f7 737 kind=0
-module fn fn.wasm sha256:f5ba06daee7ccacbb3a34aeb44635023aeb4610690d07a256a41a29cea33394b 3343 kind=1 arity=65
+module fn fn.wasm sha256:5100ad69d5edff5a86b3c903dd8b66855d3ca325ca0e166271c0d59b7c527d28 4073 kind=1 arity=65
 leaf meta 0 "eve.atom/sweep-retired-blocks!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,16 +48,17 @@ leaf fn 27 "eve.atom/retired-blocks-registry"
 leaf fn 28 "deref"
 leaf fn 29 "clo-7658d5a0ed78d036"
 leaf fn 30 "filter"
-leaf fn 31 "seq"
-leaf fn 32 "first"
-leaf fn 33 "nth"
-leaf fn 34 "vs.core/rt-win-open"
-leaf fn 35 "vs.core/rt-win-q1"
-leaf fn 36 "vs.core/rt-win-q2"
-leaf fn 37 "dissoc"
-leaf fn 38 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 39 "next"
-leaf fn 40 "vs.core/char-count"
+leaf fn 31 "vs.core/rt-kvec?"
+leaf fn 32 "vs.core/char-count"
+leaf fn 33 "seq"
+leaf fn 34 "first"
+leaf fn 35 "nth"
+leaf fn 36 "vs.core/rt-win-open"
+leaf fn 37 "vs.core/rt-win-q1"
+leaf fn 38 "vs.core/rt-win-q2"
+leaf fn 39 "dissoc"
+leaf fn 40 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 41 "next"
 inline eve.atom/get-min-active-epoch
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

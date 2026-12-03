@@ -3,7 +3,7 @@ name eve.encoding/bytes->hex
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:44df5ecd4431a668acb2f1e61a73dfd5b0170855f3aa984e1f75bbc2970a479d 195
 module meta meta.wasm sha256:3ab6e08009bd2649488e33f33a3269f5f530f43ecfcf49709e01899fc15c03e2 721 kind=0
-module fn fn.wasm sha256:32c1cc3e2e2007576d808a3dc48f3822efc4c2961cd02e54b5d4b49e3ede1949 1561 kind=1 arity=65
+module fn fn.wasm sha256:a7b424a37091c44f1d69bea205dcf74d5c95ccab0ef1a69969725f081b910288 2193 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes->hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,13 +25,14 @@ leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-inc"
 leaf fn 6 "eve.encoding/HEX2"
 leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-double"
-leaf fn 9 "aget"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "nth"
-leaf fn 12 "conj!"
-leaf fn 13 "str"
-leaf fn 14 "persistent!"
-leaf fn 15 "apply"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/rt-long-of"
+leaf fn 10 "nth"
+leaf fn 11 "conj!"
+leaf fn 12 "str"
+leaf fn 13 "persistent!"
+leaf fn 14 "apply"
+leaf fn 15 "vs.core/num-double"
+leaf fn 16 "vs.core/num-bnot"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

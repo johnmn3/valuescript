@@ -3,7 +3,7 @@ name eve.set/collect-member-path-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:0be367365d735298b83790b3660f1fd3530fe388a7abf6e6af68360d25066ec5 1487
 module meta meta.wasm sha256:340225fb603e03986cd5f55ee9b44c08ffb5fa153c8ac49983600b85c89d2ee3 1304 kind=0
-module fn fn.wasm sha256:4dc5a52a3dfc378d4f795678cbbf4f49f964e6dd8706346105c8138c522765f9 1528 kind=1 arity=67
+module fn fn.wasm sha256:27e0506e5bc489f84a7c9d09ef15d45d0e0f660f5535e35ef46691c270c3ae1f 2614 kind=1 arity=67
 leaf meta 0 "eve.set/collect-member-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,16 +29,27 @@ leaf fn 3 "identity"
 leaf fn 4 "eve.codec/value->eve-bytes"
 leaf fn 5 "eve.hamt-util/portable-hash-bytes"
 leaf fn 6 "clo-657ce9f8a08cd04e"
-leaf fn 7 "clo-356b0743b804569a"
-leaf fn 8 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 9 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 10 "=="
-leaf fn 11 "eve.set/SHIFT_STEP"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "conj"
-leaf fn 14 "vs.core/rt-supersede"
+leaf fn 7 "clo-ab9ca41feb475096"
+leaf fn 8 "eve.deftype-proto.data/-root-header-off"
+leaf fn 9 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf fn 10 "eve.slab-io/read-i32"
+leaf fn 11 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 12 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 13 "=="
+leaf fn 14 "vs.core/num-not-equals"
+leaf fn 15 "eve.set/NODE_TYPE_BITMAP"
+leaf fn 16 "eve.slab-io/read-u8"
+leaf fn 17 "eve.hamt-util/node-bit"
+leaf fn 18 "eve.hamt-util/has-bit?"
+leaf fn 19 "eve.set/NODE_HEADER_SIZE"
+leaf fn 20 "eve.hamt-util/get-index"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "eve.set/SHIFT_STEP"
+leaf fn 24 "conj"
+leaf fn 25 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.set/serialize-val-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

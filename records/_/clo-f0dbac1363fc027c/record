@@ -1,0 +1,21 @@
+vs-record 1
+name clo-f0dbac1363fc027c
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
+module clo-f0dbac1363fc027c clo-f0dbac1363fc027c.wasm sha256:1ba21cf5064debf70aaabed77f78d6833945997c2c83e87b5d62c24b31d44a3f 1570 kind=1 cid=clo-f0dbac1363fc027c capc=2 argc=2 arity=68
+leaf clo-f0dbac1363fc027c 0 "reduce"
+leaf clo-f0dbac1363fc027c 1 "vs.core/rt-var-of"
+leaf clo-f0dbac1363fc027c 2 "deref"
+leaf clo-f0dbac1363fc027c 3 "eve.net.ed25519/reduce__zhcap"
+leaf clo-f0dbac1363fc027c 4 "lookup-value"
+leaf clo-f0dbac1363fc027c 5 "identical?"
+leaf clo-f0dbac1363fc027c 6 "clo-37e681aaa5789463"
+leaf clo-f0dbac1363fc027c 7 "range"
+leaf clo-f0dbac1363fc027c 8 "seq"
+leaf clo-f0dbac1363fc027c 9 "first"
+leaf clo-f0dbac1363fc027c 10 "rest"
+leaf clo-f0dbac1363fc027c 11 "vs.core/lazy-seq?"
+leaf clo-f0dbac1363fc027c 12 "reset!"
+leaf clo-f0dbac1363fc027c 13 "reduced?"
+layout value collection
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

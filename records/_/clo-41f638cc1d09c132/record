@@ -1,0 +1,23 @@
+vs-record 1
+name clo-41f638cc1d09c132
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
+module clo-41f638cc1d09c132 clo-41f638cc1d09c132.wasm sha256:cd57c0260d23ac4c18e6a5e8d186c41fd0071251e3fe1279016fa9c5ec7dd945 3139 kind=1 cid=clo-41f638cc1d09c132 capc=2 argc=0 arity=66
+leaf clo-41f638cc1d09c132 0 "clo-54ff3522f01a455d"
+leaf clo-41f638cc1d09c132 1 "vs.core/rt-indexed?"
+leaf clo-41f638cc1d09c132 2 "vs.core/char-count"
+leaf clo-41f638cc1d09c132 3 "vs.core/rt-lng-bits"
+leaf clo-41f638cc1d09c132 4 "nth"
+leaf clo-41f638cc1d09c132 5 "vs.core/num-sub"
+leaf clo-41f638cc1d09c132 6 "reduced?"
+leaf clo-41f638cc1d09c132 7 "unreduced"
+leaf clo-41f638cc1d09c132 8 "vs.core/num-inc"
+leaf clo-41f638cc1d09c132 9 "vs.core/rt-range-parts"
+leaf clo-41f638cc1d09c132 10 "vs.core/num-long"
+leaf clo-41f638cc1d09c132 11 "vs.core/num-mul"
+leaf clo-41f638cc1d09c132 12 "vs.core/num-add"
+leaf clo-41f638cc1d09c132 13 "seq"
+leaf clo-41f638cc1d09c132 14 "first"
+leaf clo-41f638cc1d09c132 15 "next"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -3,6 +3,7 @@ clojure.core/first
 clojure.core/list
 clojure.core/merge
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
 clojure.core/with-meta
 eve.flat-io/buf
@@ -36,6 +37,7 @@ vs.core/num-lt
 vs.core/num-pos?
 vs.core/prog-h-catch?
 vs.core/prog-h-def-meta!
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

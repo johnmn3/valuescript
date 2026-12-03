@@ -3,17 +3,17 @@ name eve.flat.chunk/col-max
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
 order 1000000
-module fn fn.wasm sha256:d0aaef8388d2744ba366afac8a62ec558bb97b12f9f769b7195d8798e54e1b48 2177 kind=1 arity=65
+module fn fn.wasm sha256:381c9a1ba5caca5eea19c26add35ac04f7b1c7f44255185b82fb9a3571c9da69 2177 kind=1 arity=65
 leaf fn 0 "vs.core/num-max"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs.fold/none"
-leaf fn 3 "clo-feeb712de42894e1"
+leaf fn 3 "clo-203875bab67169da"
 leaf fn 4 "vs.core/prog-h-c9-site-e"
 leaf fn 5 "\x02:vs.fold/rerun"
 leaf fn 6 "identical?"
 leaf fn 7 "vs.core/rt-accnew"
 leaf fn 8 "identity"
-leaf fn 9 "clo-9b3c98b4adcda8a5"
+leaf fn 9 "clo-edd6177b35845299"
 leaf fn 10 "clo-ed5f70846dd6e254"
 leaf fn 11 "vs.core/prog-h-worker?"
 leaf fn 12 "vs.core/prog--available-processors--0"
@@ -21,7 +21,7 @@ leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.core/prog-h-fold-counted?"
 leaf fn 15 "vs.core/char-count"
 leaf fn 16 "clo-5ab23b0c4397efe1"
-leaf fn 17 "clo-c668d128606a7dcb"
+leaf fn 17 "clo-4a27614e22558f1f"
 leaf fn 18 "vs.core/num-mul"
 leaf fn 19 "vs.core/rt-lng-bits"
 leaf fn 20 "vs.core/num-sub"
@@ -30,4 +30,4 @@ leaf fn 22 "vs.core/num-quot"
 leaf fn 23 "vs.core/split"
 leaf fn 24 "vs.core/prog-h-fold-site"
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b

@@ -3,7 +3,7 @@ name eve.hamt-util/mix16b
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:83a9f88d38867ff587fe4fc3d7d52cb58ea2be0b234f0bd70869a105bde6fc3e 243
 module meta meta.wasm sha256:cf1ed6e750423f1deb8f9b3ab4cb9d5adcc4a3c05520ee777fdbcf12160b3564 929 kind=0
-module fn fn.wasm sha256:d79c59e8f0f06f31e9976f232fb19a141922c1e6762cd4b4650633c59fce1f29 60888 kind=1 arity=67
+module fn fn.wasm sha256:cdefdb40032300a126e2f9800c72ef0767248a06111f48cded0759bf2ab8ae52 58744 kind=1 arity=67
 leaf meta 0 "eve.hamt-util/mix16b"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,16 +29,16 @@ leaf fn 2 "vs.core/rt-scope-open-mark"
 leaf fn 3 "aget"
 leaf fn 4 "vs.core/num-bnot"
 leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "identity"
-leaf fn 7 "eve.hamt-util/xxh3-secret"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-double"
-leaf fn 10 "nth"
-leaf fn 11 "eve.hamt-util/mul128"
+leaf fn 6 "eve.hamt-util/xxh3-secret"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-double"
+leaf fn 9 "identity"
+leaf fn 10 "eve.hamt-util/mul128"
+leaf fn 11 "nth"
 leaf fn 12 "vs.core/num-long"
 inline eve.hamt-util/mul128-fold64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -1,0 +1,25 @@
+vs-record 1
+name clo-ffa19866a4e00fba
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-ffa19866a4e00fba clo-ffa19866a4e00fba.wasm sha256:5660230a52f3949c0a068f1b1e4f3d33976c3b903dea0d03ce4c865ece61cb96 2348 kind=1 cid=clo-ffa19866a4e00fba capc=0 argc=1 arity=65
+leaf clo-ffa19866a4e00fba 0 "\x02:sio__"
+leaf clo-ffa19866a4e00fba 1 "vs.core/prog-h-raw-get"
+leaf clo-ffa19866a4e00fba 2 "\x02:offset__"
+leaf clo-ffa19866a4e00fba 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-ffa19866a4e00fba 4 "vs.core/num-le"
+leaf clo-ffa19866a4e00fba 5 "list"
+leaf clo-ffa19866a4e00fba 6 "eve.list/NODE_NEXT_OFFSET"
+leaf clo-ffa19866a4e00fba 7 "lookup-value"
+leaf clo-ffa19866a4e00fba 8 "number?"
+leaf clo-ffa19866a4e00fba 9 "vs.core/num-bnot"
+leaf clo-ffa19866a4e00fba 10 "vs.core/rt-lng-bits"
+leaf clo-ffa19866a4e00fba 11 "vs.core/num-mul"
+leaf clo-ffa19866a4e00fba 12 "vs.core/num-add"
+leaf clo-ffa19866a4e00fba 13 "mmap/i32"
+leaf clo-ffa19866a4e00fba 14 "mmap/load-i32"
+leaf clo-ffa19866a4e00fba 15 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-ffa19866a4e00fba 16 "vs.core/num-dec"
+leaf clo-ffa19866a4e00fba 17 "eve.list/list-seq"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

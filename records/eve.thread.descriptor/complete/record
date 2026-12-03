@@ -3,7 +3,7 @@ name eve.thread.descriptor/complete
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:9af124c0b7cbb5e556ae439cb987e18faee039ffc85a39cfcd30763ec158b415 540
 module meta meta.wasm sha256:30ac37b40599eb6fecb8a201a341f8899776c79cb94789664986bbe6fa47d1af 1124 kind=0
-module fn fn.wasm sha256:95425d03c8bf3d7b3838b336a0bb6352dbbfa61b8e7ce6dd7b53b52aefb90098 1219 kind=1 arity=69
+module fn fn.wasm sha256:741a7e73b283232e02ebc9a531620dfab5a04ca01d04ffa382860f270dd5624f 1235 kind=1 arity=69
 leaf meta 0 "eve.thread.descriptor/complete"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,12 +29,13 @@ leaf fn 1 "get"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x02:running"
 leaf fn 4 "\x02:state"
-leaf fn 5 "\x02:blocked"
-leaf fn 6 "\x02:done"
-leaf fn 7 "\x02:value"
-leaf fn 8 "assoc"
-leaf fn 9 "\x02:blocked-on"
-leaf fn 10 "\x02:failed"
-leaf fn 11 "\x02:error"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:blocked"
+leaf fn 7 "\x02:done"
+leaf fn 8 "\x02:value"
+leaf fn 9 "assoc"
+leaf fn 10 "\x02:blocked-on"
+leaf fn 11 "\x02:failed"
+leaf fn 12 "\x02:error"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -2,7 +2,7 @@ vs-record 1
 name clo-b8eddeface8b61eb
 source src/java/lang/String.vs
 span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
-module clo-b8eddeface8b61eb clo-b8eddeface8b61eb.wasm sha256:c2092151b34f8671ae0f6e2f7bac911d2a9a735df75c48e7e13207a5c09ff9a8 3231 kind=1 cid=clo-b8eddeface8b61eb capc=0 argc=1 arity=65
+module clo-b8eddeface8b61eb clo-b8eddeface8b61eb.wasm sha256:92401a9241cee44bc0cdd5f18abac043652962ea39d08cef32b96d2d7efeee47 3234 kind=1 cid=clo-b8eddeface8b61eb capc=0 argc=1 arity=65
 leaf clo-b8eddeface8b61eb 0 "java.lang.Character/whitespace-cp?"
 leaf clo-b8eddeface8b61eb 1 "make-fn-value"
 leaf clo-b8eddeface8b61eb 2 "java.lang.String/units"
@@ -17,11 +17,12 @@ leaf clo-b8eddeface8b61eb 10 "subvec"
 leaf clo-b8eddeface8b61eb 11 "str"
 leaf clo-b8eddeface8b61eb 12 "lookup-value"
 leaf clo-b8eddeface8b61eb 13 "char"
-leaf clo-b8eddeface8b61eb 14 "greater-or-equal"
-leaf clo-b8eddeface8b61eb 15 "less-or-equal"
-leaf clo-b8eddeface8b61eb 16 "conj"
-leaf clo-b8eddeface8b61eb 17 "vs.core/rt-supersede"
-leaf clo-b8eddeface8b61eb 18 "map"
-leaf clo-b8eddeface8b61eb 19 "apply"
+leaf clo-b8eddeface8b61eb 14 "transient"
+leaf clo-b8eddeface8b61eb 15 "persistent!"
+leaf clo-b8eddeface8b61eb 16 "greater-or-equal"
+leaf clo-b8eddeface8b61eb 17 "less-or-equal"
+leaf clo-b8eddeface8b61eb 18 "conj!"
+leaf clo-b8eddeface8b61eb 19 "map"
+leaf clo-b8eddeface8b61eb 20 "apply"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd diverged=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name eve.flat.chunk/equiv-any
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:dfdf11ad81261de53615350be69899db5e39fc369b2761a46137a79a576cb6a2 1051
 module meta meta.wasm sha256:f26865845df887d0ed4bf7dc674e9d5cd642332c019140ab932572d58ed369df 1111 kind=0
-module fn fn.wasm sha256:b45af2d8f64f67222170c1890640e2b91eda8f48518cee85658520abc0cedbc6 9410 kind=1 arity=66
+module fn fn.wasm sha256:f285c223a26d5baaab268529cc7fe5983029f00ae68de77b927cc7ed526e6a5e 18540 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/equiv-any"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,8 +58,9 @@ leaf fn 32 "aget"
 leaf fn 33 "vs.core/num-not-equals"
 leaf fn 34 "vs.core/num-inc"
 leaf fn 35 "identity"
+leaf fn 36 "vs.core/rt-long-of"
 inline eve.encoding/bytes=
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/sister-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

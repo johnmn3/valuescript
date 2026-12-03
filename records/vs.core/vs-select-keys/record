@@ -26,4 +26,4 @@ leaf fn 19 "vs.core/-c2-assoc3"
 leaf fn 20 "\x02:vs.core/vs-absent"
 leaf fn 21 "vs.core/-c2-get3"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

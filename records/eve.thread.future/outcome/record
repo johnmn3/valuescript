@@ -3,7 +3,7 @@ name eve.thread.future/outcome
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:5aed8969a4b77d719a09ac3288f97bc47878e2455c6888b7c84a5f64c1a67c40 545
 module meta meta.wasm sha256:e1f635590886ce5bebb1c0469c34ff0569668089158e5ead9ac9c9516d0f2276 983 kind=0
-module fn fn.wasm sha256:ce19844fe0eef95fcf9b699ffe642de46f163d1350d1d9d9de442e7e37aa8bd6 1183 kind=1 arity=65
+module fn fn.wasm sha256:aaadf73be274c00c0852e17e48e98c87e4a3306ae744ba0760293d31d1f4cfd6 1171 kind=1 arity=65
 leaf meta 0 "eve.thread.future/outcome"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cancelled"
 leaf fn 1 "\x02:state"
 leaf fn 2 "get"
-leaf fn 3 "vs.core/num-equals"
+leaf fn 3 "identical?"
 leaf fn 4 "\x02:cancel-requested"
 leaf fn 5 "true?"
 leaf fn 6 "eve.thread: cancelled: "
@@ -42,4 +42,4 @@ leaf fn 18 "\x02:eve.thread/failed"
 leaf fn 19 "assoc"
 inline eve.thread.descriptor/cancelled?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/force-grown!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:89b3975f81655b188e3dcb1c4362e40ceaf58c13dbee78444f99d76057d675cb 656
 module meta meta.wasm sha256:69b9b5e5302dfa04fd2f713c67117ebbaaefb647308e63f2edd23d2cefb0f56a 1195 kind=0
-module fn fn.wasm sha256:b8741c3781387347832f05cfa7a5c368c834dd9c017866e53b58cd874436c318 911 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:ff56a67f2773285b6f8efaba2973e2007d70c35e2cbbeaef6de1184af754a417 1720 kind=1 arity=65 rest=1
 leaf meta 0 "eve.deftype-proto.alloc/force-grown!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,14 +22,19 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "seq"
-leaf fn 1 "first"
-leaf fn 2 "eve.mem/IMemRegion--vs-t--byte-length"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/rt-ptab-call1"
-leaf fn 5 "vs.core/num-min"
-leaf fn 6 "eve.mem/sync-region!"
-leaf fn 7 "next"
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "seq"
+leaf fn 3 "first"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "eve.mem/IMemRegion--vs-t--byte-length"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/rt-ptab-call1"
+leaf fn 9 "vs.core/num-min"
+leaf fn 10 "eve.mem/sync-region!"
+leaf fn 11 "next"
+leaf fn 12 "vs.core/num-add"
 inline eve.mem/-byte-length
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

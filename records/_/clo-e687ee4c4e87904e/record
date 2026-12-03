@@ -1,0 +1,23 @@
+vs-record 1
+name clo-e687ee4c4e87904e
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
+module clo-e687ee4c4e87904e clo-e687ee4c4e87904e.wasm sha256:87755e2bfe4af1e352c09871c40b359456b5e587f90258c4213df7f3c6ea278a 1254 kind=1 cid=clo-e687ee4c4e87904e capc=0 argc=1 arity=65
+leaf clo-e687ee4c4e87904e 0 "transient"
+leaf clo-e687ee4c4e87904e 1 "\x02:queue"
+leaf clo-e687ee4c4e87904e 2 "get"
+leaf clo-e687ee4c4e87904e 3 "deref"
+leaf clo-e687ee4c4e87904e 4 "seq?"
+leaf clo-e687ee4c4e87904e 5 "seq-to-map-for-destructuring"
+leaf clo-e687ee4c4e87904e 6 "\x02:h"
+leaf clo-e687ee4c4e87904e 7 "\x02:t"
+leaf clo-e687ee4c4e87904e 8 "\x02:q"
+leaf clo-e687ee4c4e87904e 9 "vs.core/num-lt"
+leaf clo-e687ee4c4e87904e 10 "vs.core/num-inc"
+leaf clo-e687ee4c4e87904e 11 "dissoc"
+leaf clo-e687ee4c4e87904e 12 "assoc"
+leaf clo-e687ee4c4e87904e 13 "compare-and-set!"
+leaf clo-e687ee4c4e87904e 14 "conj!"
+leaf clo-e687ee4c4e87904e 15 "persistent!"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

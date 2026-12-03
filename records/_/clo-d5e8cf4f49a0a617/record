@@ -1,0 +1,15 @@
+vs-record 1
+name clo-d5e8cf4f49a0a617
+source vendor/eve/src/eve/fsync.cljc
+span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
+module clo-d5e8cf4f49a0a617 clo-d5e8cf4f49a0a617.wasm sha256:059c96d0c4b0a32a12ef0305887b8dcbd682f9bb03cd7d6431cff8c288f59953 1561 kind=1 cid=clo-d5e8cf4f49a0a617 capc=2 argc=0 arity=66
+leaf clo-d5e8cf4f49a0a617 0 "vs.core/rt-kvec?"
+leaf clo-d5e8cf4f49a0a617 1 "vs.core/char-count"
+leaf clo-d5e8cf4f49a0a617 2 "seq"
+leaf clo-d5e8cf4f49a0a617 3 "first"
+leaf clo-d5e8cf4f49a0a617 4 "vs.core/rt-lng-bits"
+leaf clo-d5e8cf4f49a0a617 5 "nth"
+leaf clo-d5e8cf4f49a0a617 6 "next"
+leaf clo-d5e8cf4f49a0a617 7 "vs.core/num-add"
+layout value
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
