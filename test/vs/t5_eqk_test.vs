@@ -30,7 +30,7 @@
   (is (= :no (is5 [5])))
   (is (= :yes (is5 (long 5))))
   (is (= :yes (is5 (+ 65530 (- 5 65530)))))
-  (is (= :no (is5 5N)))
+  (is (= :yes (is5 5N)))   ;; Clojure: (= 5N 5) is true (one integer category)
   (is (= :yes (not5 nil)))
   (is (= :yes (not5 5.0)))
   (is (= :no (big 65535.0)))
