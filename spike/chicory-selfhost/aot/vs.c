@@ -1788,7 +1788,11 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     snprintf(want, sizeof want, "%s\n%s\n", av[6], av[10]);
     int same = t && !strcmp(t, want);
     free(t);
-    if (same) return;
+    if (same) {   /* run did not take it, so the build failed at this commit for these modules: said, not retried */
+      if (strstr(c, "failed"))
+        fprintf(stderr, "vs: REPL: the fast start failed to build at this commit (log: %s/log); starting the slower way\n", dir);
+      return;
+    }
   }
   mkdirs(dir);
   snprintf(lock, sizeof lock, "%s/building", dir);
@@ -1797,7 +1801,15 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     long holder = 0;
     FILE *pf = fopen(lp, "r");
     if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
-    if (holder > 0 && !(kill((pid_t) holder, 0) != 0 && errno == ESRCH)) return;
+    if (holder > 0 && !(kill((pid_t) holder, 0) != 0 && errno == ESRCH)) {
+      /* a start while the build runs says so (John 2026-12-02: "I just had to keep trying, not knowing if or when the
+       * new thing would kick in") */
+      struct stat ls;
+      if (stat(lock, &ls) == 0)
+        fprintf(stderr, "vs: REPL: this commit's fast start is still building (started %ld s ago; log: %s/log); this start "
+                        "takes the slower path\n", (long) (time(0) - ls.st_mtime), dir);
+      return;
+    }
     unlink(lp);
     rmdir(lock);
     if (mkdir(lock, 0755) != 0) return;
@@ -1813,6 +1825,8 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   if (pid < 0) { rmdir(lock); return; }
   if (pid > 0) {   /* this start goes on to the entry's host; the build is detached, or waited for when sync */
     if (sync) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }
+    else fprintf(stderr, "vs: REPL: building this commit's fast start in the background (log: %s/log); starts take the "
+                         "slower path until it finishes\n", dir);
     return;
   }
   if (!sync) {
@@ -1836,9 +1850,18 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
   snprintf(ew, sizeof ew, "%s/eval-snap.wasm", dir);
   unsetenv("VS_AOT_NO_COMPILE");
   int ok = 1;
-  { char pre[PATH_MAX + 220];
+  /* the pack's eval-snap WITH its names file, as the -e build copies it (snap_build above): vs-aot keys an object by the
+   * module and the names beside it, so a copy without them missed the pack's object and compiled eval-snap from scratch
+   * — clang.wasm on a fresh machine, minutes, while every REPL start took the slower path (MEASURED 2026-12-02, a fresh
+   * checkout of main 9418a7e33ec on the box: "eval-snap.wasm: 9 C files for linux-x86_64: 0 from the object cache, 9 to
+   * compile", key 120aa82afce8, absent from the pack's 40 prebuilt keys; John's Mac waited on the same compile) */
+  char ewn[PATH_MAX + 220];
+  snprintf(ewn, sizeof ewn, "%s/eval-snap.names", dir);
+  { char pre[PATH_MAX + 220], pren[PATH_MAX + 220];
     snprintf(pre, sizeof pre, "%s/prebuilt/eval-any/eval-snap.wasm", self_aot);
-    if (!(exists(pre) && copy_file(pre, ew))) { char *cv[] = {vsb, "compile", tool, "-o", ew, 0}; ok = snap_step(log, 0, cv); } }
+    snprintf(pren, sizeof pren, "%s/prebuilt/eval-any/eval-snap.names", self_aot);
+    if (exists(pre) && copy_file(pre, ew)) { if (exists(pren)) copy_file(pren, ewn); dprintf(log, "eval-snap: prebuilt %s\n", pre); }
+    else { char *cv[] = {vsb, "compile", tool, "-o", ew, 0}; ok = snap_step(log, 0, cv); } }
   /* the engine's environment as the host gives it (repl/host.vs guest-env, the journal's two left out): what its load
    * reads is this, and the directory's key holds every VS_* / HOME of this one */
   char epwd[PATH_MAX + 8], epath[2 * PATH_MAX + 16], eroot[PATH_MAX + 16], ehist[PATH_MAX + 24], ehome[PATH_MAX + 8];
@@ -1880,6 +1903,7 @@ static void repl_snap_kick(char **av, int n, const char *head, const char *self_
     dprintf(log, "%s: %s\n", NAMES[k], ok ? "imaged" : "FAILED");
   }
   unlink(ew);
+  unlink(ewn);
   char now[41] = "";
   ok = ok && git_head(ROOT, now) && !strcmp(now, head) && tree_clean();
   /* `from` is written for a failure too: the kick above skips (commit, from) already tried, and without it a failed build
