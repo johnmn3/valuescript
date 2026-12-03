@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzxfpull
 source src/vs/core.vs
 span sha256:6a66c7c9bbf0cdd6863df77c006eeda1465cd340649239b0bbea56465ef009a1 586
-module fn fn.wasm sha256:5a14b5bcac3f317ae9c5ef6a92179fae1985f896a8ff517c430f855c367756cd 1799 kind=1
+module fn fn.wasm sha256:4b7c39176430bdc70a018bc182e9b024a36a9c5045bd6a7a88ea79199eecb56f 1625 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-lzv"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,13 +10,13 @@ leaf fn 3 "vs.core/rt-cell?"
 leaf fn 4 "vs.core/prog-h-lzitems"
 leaf fn 5 "vs.core/rt-lix"
 leaf fn 6 "vs.core/rt-seqkind"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-lzix"
-leaf fn 9 "vs.core/prog-h-hof-xfdone"
-leaf fn 10 "vs.core/rt-cell-first"
-leaf fn 11 "vs.core/prog-h-hof-xfstep"
+leaf fn 7 "vs.core/prog-h-lzix"
+leaf fn 8 "vs.core/prog-h-hof-xfdone"
+leaf fn 9 "vs.core/rt-cell-first"
+leaf fn 10 "vs.core/prog-h-hof-xfstep"
+leaf fn 11 "values-equal"
 leaf fn 12 "vs.core/rt-cell-rest"
 inline vs.core/prog-h-lzstep
 inline vs.core/prog-h-reduced?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

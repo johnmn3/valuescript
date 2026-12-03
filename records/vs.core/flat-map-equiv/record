@@ -2,17 +2,17 @@ vs-record 1
 name vs.core/flat-map-equiv
 source src/vs/core.vs
 span sha256:76802a59e85c548d50cd96a31ca2b427269238302fb2f012e227a58db541bd3c 581
-module fn fn.wasm sha256:29ddc1090c117d89e5d516948d315b5b4c4c991457aba05facb65202b2500175 3663 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/prog-h-tuple?"
-leaf fn 2 " vs-flat-map?"
-leaf fn 3 "vs.core/rt-var-find"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/rt-call1"
-leaf fn 6 "vs.core/rt-truthy?"
-leaf fn 7 "vs.core/rt-map?"
-leaf fn 8 "vs.core/rt-set?"
-leaf fn 9 "vs.core/rt-typed-kind"
+module fn fn.wasm sha256:fdfdc0e9197c3ced906440d8c5d0c3665ff8c1a76758b1e49848aa81c35c1f52 3855 kind=1
+leaf fn 0 "vs.core/prog-h-tuple?"
+leaf fn 1 " vs-flat-map?"
+leaf fn 2 "vs.core/rt-var-find"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-call1"
+leaf fn 5 "vs.core/rt-truthy?"
+leaf fn 6 "vs.core/rt-map?"
+leaf fn 7 "vs.core/rt-set?"
+leaf fn 8 "vs.core/rt-typed-kind"
+leaf fn 9 "values-equal"
 leaf fn 10 "vs.core/flat-map-geom"
 leaf fn 11 "vs.core/rt-seqat"
 leaf fn 12 "vs.core/flat-map-n"
@@ -28,4 +28,4 @@ inline vs.core/flat-map-key
 inline vs.core/flat-map?
 inline vs.core/prog-h-kv-map?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

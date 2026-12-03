@@ -3,7 +3,7 @@ name vs.core/fr-materialise-text
 source src/vs/core.vs
 span sha256:a93ea1154acddec5d633dc45d14cc90e8ec2cffff6b3312597247e2138646ecd 646
 module fn fn.wasm sha256:a9b37f99307e15791346e6b31a4ce714e8c3cad32e302d785b6e76605b7a96c6 516 kind=1
-module clo-2cae554c8d4f67cd clo-2cae554c8d4f67cd.wasm sha256:b1c9652837839b78e4efdc416d18ceeff30c697a8a6c829b17ca9864523ee81c 2388 kind=1 cid=clo-2cae554c8d4f67cd capc=2 argc=0
+module clo-2cae554c8d4f67cd clo-2cae554c8d4f67cd.wasm sha256:1bcafc86902f1efdab35a08e56756fb65757a184c383d474d0ab6295cd545508 2484 kind=1 cid=clo-2cae554c8d4f67cd capc=2 argc=0
 module clo-598455a52ce57f93 clo-598455a52ce57f93.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-598455a52ce57f93 capc=1 argc=0
 leaf fn 0 "vs.core/fr-open-stamped"
 leaf fn 1 "identity"
@@ -18,18 +18,18 @@ leaf clo-2cae554c8d4f67cd 4 "vs.core/fr-throw!"
 leaf clo-2cae554c8d4f67cd 5 "vs.core/rt-strlen"
 leaf clo-2cae554c8d4f67cd 6 "vs.core/rt-num"
 leaf clo-2cae554c8d4f67cd 7 "vs.core/rt-nan?"
-leaf clo-2cae554c8d4f67cd 8 "values-equal"
-leaf clo-2cae554c8d4f67cd 9 "vs.core/prog-h-tuple?"
-leaf clo-2cae554c8d4f67cd 10 " vs-line-range?"
-leaf clo-2cae554c8d4f67cd 11 "vs.core/rt-var-find"
-leaf clo-2cae554c8d4f67cd 12 "vs.core/rt-nil?"
-leaf clo-2cae554c8d4f67cd 13 "vs.core/rt-call1"
-leaf clo-2cae554c8d4f67cd 14 "vs.core/rt-truthy?"
-leaf clo-2cae554c8d4f67cd 15 "vs.core/rt-ssub"
-leaf clo-2cae554c8d4f67cd 16 "vs.core/file-stamp-of-fd"
+leaf clo-2cae554c8d4f67cd 8 "vs.core/prog-h-tuple?"
+leaf clo-2cae554c8d4f67cd 9 " vs-line-range?"
+leaf clo-2cae554c8d4f67cd 10 "vs.core/rt-var-find"
+leaf clo-2cae554c8d4f67cd 11 "vs.core/rt-nil?"
+leaf clo-2cae554c8d4f67cd 12 "vs.core/rt-call1"
+leaf clo-2cae554c8d4f67cd 13 "vs.core/rt-truthy?"
+leaf clo-2cae554c8d4f67cd 14 "vs.core/rt-ssub"
+leaf clo-2cae554c8d4f67cd 15 "vs.core/file-stamp-of-fd"
+leaf clo-2cae554c8d4f67cd 16 "values-equal"
 leaf clo-598455a52ce57f93 0 "wasi/close"
 inline vs.core/bw-view
 inline vs.core/fr-restamp!
 inline vs.core/prog--max--2
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

@@ -1,0 +1,116 @@
+after-a: 2026-12-02 07:47:25 PM ET · tree ff4eff3cabbf8678b4366923761f2bf3c4e2d910 + worktree · pair 2798d9fce427952a (19906357 B)
+== phase 1: prof_rows over the PAIR (VALUESCRIPT_PATH, VS_LINK_CORE=0)
+B 975 1674 65 42281
+L 2674271 424 5 415
+
+real	0m25.252s
+user	0m25.764s
+sys	0m0.450s
+-rw-r--r-- 1 root root  530459 Dec  3 00:53 /home/user/w/work-taxes/a/prof_rows.names
+-rw-r--r-- 1 root root 2674271 Dec  3 00:53 /home/user/w/work-taxes/a/prof_rows.wasm
+== phase 2: timing (exclusive)
+time-rows: 2026-12-02 07:56:08 PM ET · module /home/user/w/work-taxes/a/prof_rows.wasm sha f7ead311ccf1d2d3 · 2674271 B · n 100000 · 3 s a run · runs 3 · tree ff4eff3cabb · native (spike/chicory-selfhost/aot/out/vs-aot --host)
+time-rows: cpu Intel(R) Xeon(R) Processor @ 2.30GHz · 4 cores · boot 2026-12-02 07:10:14 PM ET · load 1.02 1.11 1.27
+time-rows: native object: /home/user/w/xdg-taxes/vs/aot/3ef322956bbf98dfb7ea9fd726bed95a3d83e807c6c25697a6ca0675ac9a534a/linux-x86_64.d79eac8d/module.so (13.801452340 s wall)
+ROW map-get-int run 1 ns/op 1582.921494736842 calls 19 answer 49950000 load 1.72 1.26 1.32
+ROW map-get-int run 2 ns/op 1556.355004 calls 20 answer 49950000 load 1.72 1.26 1.32
+ROW map-get-int run 3 ns/op 1572.75493 calls 20 answer 49950000 load 1.66 1.26 1.32
+MED map-get-int 1573 of 3 (min 1556 max 1583)
+ROW list-walk run 1 ns/op 3377.9662233333333 calls 9 answer 49950000 load 1.61 1.25 1.32
+ROW list-walk run 2 ns/op 3452.051317777778 calls 9 answer 49950000 load 1.61 1.25 1.32
+ROW list-walk run 3 ns/op 3432.46937 calls 9 answer 49950000 load 1.56 1.25 1.32
+MED list-walk 3432 of 3 (min 3378 max 3452)
+ROW vec-seq-walk run 1 ns/op 2737.3342554545457 calls 11 answer 49950000 load 1.51 1.25 1.32
+ROW vec-seq-walk run 2 ns/op 2798.1519154545454 calls 11 answer 49950000 load 1.51 1.25 1.32
+ROW vec-seq-walk run 3 ns/op 2827.145618181818 calls 11 answer 49950000 load 1.47 1.24 1.31
+MED vec-seq-walk 2798 of 3 (min 2737 max 2827)
+ROW vec-conj run 1 ns/op 697.709863255814 calls 43 answer 100000 load 1.43 1.24 1.31
+ROW vec-conj run 2 ns/op 683.7916963636363 calls 44 answer 100000 load 1.43 1.24 1.31
+ROW vec-conj run 3 ns/op 697.3161790909091 calls 44 answer 100000 load 1.40 1.23 1.31
+MED vec-conj 697.3 of 3 (min 683.8 max 697.7)
+ROW atom-swap run 1 ns/op 3816.687085 calls 8 answer 4999950000 load 1.37 1.23 1.31
+ROW atom-swap run 2 ns/op 3860.07674 calls 8 answer 4999950000 load 1.34 1.22 1.31
+ROW atom-swap run 3 ns/op 3984.046375 calls 8 answer 4999950000 load 1.34 1.22 1.31
+MED atom-swap 3860 of 3 (min 3817 max 3984)
+ROW multimethod-call run 1 ns/op 11708.538696666667 calls 3 answer 150000 load 1.31 1.22 1.30
+ROW multimethod-call run 2 ns/op 12287.57521 calls 3 answer 150000 load 1.29 1.22 1.30
+ROW multimethod-call run 3 ns/op 11382.74657 calls 3 answer 150000 load 1.26 1.21 1.30
+MED multimethod-call 1.171e+04 of 3 (min 1.138e+04 max 1.229e+04)
+ROW char-scan run 1 ns/op 916.4096875757576 calls 33 answer 14300 load 1.24 1.21 1.30
+ROW char-scan run 2 ns/op 890.0591252941176 calls 34 answer 14300 load 1.22 1.21 1.30
+ROW char-scan run 3 ns/op 899.0994485294118 calls 34 answer 14300 load 1.22 1.21 1.30
+MED char-scan 899.1 of 3 (min 890.1 max 916.4)
+ROW vec-nth run 1 ns/op 580.6863436538462 calls 52 answer 49950000 load 1.20 1.20 1.29
+ROW vec-nth run 2 ns/op 583.0758123076923 calls 52 answer 49950000 load 1.19 1.20 1.29
+ROW vec-nth run 3 ns/op 612.3066755102041 calls 49 answer 49950000 load 1.19 1.20 1.29
+MED vec-nth 583.1 of 3 (min 580.7 max 612.3)
+ROW kw-eq run 1 ns/op 16.772688960313022 calls 1789 answer 100000 load 1.17 1.20 1.29
+ROW kw-eq run 2 ns/op 16.630336507760532 calls 1804 answer 100000 load 1.17 1.20 1.29
+ROW kw-eq run 3 ns/op 16.890929735509285 calls 1777 answer 100000 load 1.16 1.19 1.29
+MED kw-eq 16.77 of 3 (min 16.63 max 16.89)
+ROW list-first-only run 1 ns/op 1133.5223262962963 calls 27 answer 0 load 1.14 1.19 1.29
+ROW list-first-only run 2 ns/op 1150.771917037037 calls 27 answer 0 load 1.14 1.19 1.29
+ROW list-first-only run 3 ns/op 1150.463721111111 calls 27 answer 0 load 1.13 1.18 1.28
+MED list-first-only 1150 of 3 (min 1134 max 1151)
+ROW list-next-only run 1 ns/op 1870.721174117647 calls 17 answer 100000 load 1.12 1.18 1.28
+ROW list-next-only run 2 ns/op 1831.8023894117648 calls 17 answer 100000 load 1.12 1.18 1.28
+ROW list-next-only run 3 ns/op 1933.8967325 calls 16 answer 100000 load 1.11 1.18 1.28
+MED list-next-only 1871 of 3 (min 1832 max 1934)
+ROW atom-deref run 1 ns/op 623.7732971428571 calls 49 answer 700000 load 1.10 1.17 1.28
+ROW atom-deref run 2 ns/op 660.6340828260869 calls 46 answer 700000 load 1.10 1.17 1.28
+ROW atom-deref run 3 ns/op 670.5917208888889 calls 45 answer 700000 load 1.09 1.17 1.28
+MED atom-deref 660.6 of 3 (min 623.8 max 670.6)
+ROW char-at-0 run 1 ns/op 571.2642662264151 calls 53 answer 100000 load 1.09 1.17 1.27
+ROW char-at-0 run 2 ns/op 572.4483164150944 calls 53 answer 100000 load 1.09 1.17 1.27
+ROW char-at-0 run 3 ns/op 545.4720361818182 calls 55 answer 100000 load 1.08 1.17 1.27
+MED char-at-0 571.3 of 3 (min 545.5 max 572.4)
+time-rows: done 2026-12-02 07:58:37 PM ET · load 1.07 1.16 1.27
+time-rows: 2026-12-02 07:58:37 PM ET · module /home/user/w/work-taxes/a/prof_rows.wasm sha f7ead311ccf1d2d3 · 2674271 B · n 100000 · 2 s a run · runs 1 · tree ff4eff3cabb · native (spike/chicory-selfhost/aot/out/vs-aot --host)
+time-rows: cpu Intel(R) Xeon(R) Processor @ 2.30GHz · 4 cores · boot 2026-12-02 07:10:14 PM ET · load 1.07 1.16 1.27
+time-rows: native object: /home/user/w/xdg-taxes/vs/aot/3ef322956bbf98dfb7ea9fd726bed95a3d83e807c6c25697a6ca0675ac9a534a/linux-x86_64.d79eac8d/module.so (.036270221 s wall)
+ROW long-add run 1 ns/op 0.3435843436061293 calls 58212 answer 4999950000 load 1.07 1.16 1.27
+MED long-add 0.3436 of 1 (min 0.3436 max 0.3436)
+ROW double-add run 1 ns/op 0.5563050308744993 calls 35952 answer 150000.0 load 1.07 1.16 1.27
+MED double-add 0.5563 of 1 (min 0.5563 max 0.5563)
+ROW double-mul-add run 1 ns/op 1.6259582416063734 calls 12301 answer 499.9999999999712 load 1.07 1.16 1.27
+MED double-mul-add 1.626 of 1 (min 1.626 max 1.626)
+ROW double-cmp run 1 ns/op 1.6082157546032 calls 12437 answer 99998 load 1.07 1.16 1.27
+MED double-cmp 1.608 of 1 (min 1.608 max 1.608)
+ROW defn-call-long run 1 ns/op 0.39240565127822796 calls 50969 answer 5000250000 load 1.07 1.16 1.27
+MED defn-call-long 0.3924 of 1 (min 0.3924 max 0.3924)
+ROW defn-call-double run 1 ns/op 1.6116358356164384 calls 12410 answer 499.9999999999712 load 1.06 1.16 1.27
+MED defn-call-double 1.612 of 1 (min 1.612 max 1.612)
+ROW closure-call run 1 ns/op 0.48004243447580647 calls 41664 answer 5000650000 load 1.06 1.16 1.27
+MED closure-call 0.48 of 1 (min 0.48 max 0.48)
+ROW hof-call run 1 ns/op 0.4070933924282516 calls 49130 answer 5000250000 load 1.06 1.16 1.27
+MED hof-call 0.4071 of 1 (min 0.4071 max 0.4071)
+ROW protocol-mono run 1 ns/op 1133.7801394444446 calls 18 answer 5000250000 load 1.14 1.17 1.27
+MED protocol-mono 1134 of 1 (min 1134 max 1134)
+ROW protocol-bi run 1 ns/op 1182.2446552941176 calls 17 answer 4999950000 load 1.14 1.17 1.27
+MED protocol-bi 1182 of 1 (min 1182 max 1182)
+ROW kw-lookup run 1 ns/op 641.1926803125 calls 32 answer 200000 load 1.13 1.17 1.27
+MED kw-lookup 641.2 of 1 (min 641.2 max 641.2)
+ROW map-assoc run 1 ns/op 1603.7752253846154 calls 13 answer 1000 load 1.13 1.17 1.27
+MED map-assoc 1604 of 1 (min 1604 max 1604)
+ROW vec-assoc run 1 ns/op 19909.451595 calls 2 answer 1000 load 1.12 1.17 1.27
+MED vec-assoc 1.991e+04 of 1 (min 1.991e+04 max 1.991e+04)
+ROW record-field run 1 ns/op 757.8787562962963 calls 27 answer 1000000 load 1.11 1.16 1.27
+MED record-field 757.9 of 1 (min 757.9 max 757.9)
+ROW record-new run 1 ns/op 9623.13857 calls 3 answer 199997 load 1.11 1.16 1.27
+MED record-new 9623 of 1 (min 9623 max 9623)
+ROW str-concat run 1 ns/op 1113.8826516666666 calls 18 answer 588890 load 1.10 1.16 1.27
+MED str-concat 1114 of 1 (min 1114 max 1114)
+ROW aget-long run 1 ns/op 7.538126330067822 calls 2654 answer 0 load 1.09 1.16 1.27
+MED aget-long 7.538 of 1 (min 7.538 max 7.538)
+ROW aset-long run 1 ns/op 7.349547461425423 calls 2722 answer 99999 load 1.09 1.16 1.27
+MED aset-long 7.35 of 1 (min 7.35 max 7.35)
+ROW vec-reduce run 1 ns/op 14.57797747084548 calls 1372 answer 49950000 load 1.09 1.16 1.27
+MED vec-reduce 14.58 of 1 (min 14.58 max 14.58)
+ROW lazy-map-reduce run 1 ns/op 1.2648982513281053 calls 15812 answer 5000250000 load 1.08 1.15 1.26
+MED lazy-map-reduce 1.265 of 1 (min 1.265 max 1.265)
+ROW alloc-vec2 run 1 ns/op 1797.1916925 calls 12 answer 199997 load 1.08 1.15 1.26
+MED alloc-vec2 1797 of 1 (min 1797 max 1797)
+ROW alloc-map2 run 1 ns/op 6901.344 calls 3 answer 199997 load 1.08 1.15 1.26
+MED alloc-map2 6901 of 1 (min 6901 max 6901)
+time-rows: done 2026-12-02 07:59:31 PM ET · load 1.08 1.15 1.26
+== phase 3: tests on the pair (exclusive, 4 jobs)

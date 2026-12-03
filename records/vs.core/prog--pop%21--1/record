@@ -2,29 +2,28 @@ vs-record 1
 name vs.core/prog--pop!--1
 source src/vs/core.vs
 span sha256:7683e5f2e6b91f8c7a2a021b83a71869fcaa289a63e8ab4fffc855f5aeec8b36 811
-module fn fn.wasm sha256:b837e501c7233306d6bc4eac7b2ff0ede4307a7441c35170f0f9265f3a4b19bf 1522 kind=1
+module fn fn.wasm sha256:52ce49446d4fd206c23d737b42ef08dfd4246734f32e326f1465be1978de2be4 1588 kind=1
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
-leaf fn 2 "values-equal"
-leaf fn 3 "java.lang.IllegalAccessError"
-leaf fn 4 "Transient used after persistent! call"
-leaf fn 5 "vs.core/prog-h-throwable"
-leaf fn 6 "throw-error"
-leaf fn 7 "vs.core/rt-seqn"
-leaf fn 8 "java.lang.IllegalStateException"
-leaf fn 9 "Can't pop empty vector"
-leaf fn 10 "vs.core/rt-store!"
-leaf fn 11 "vs.core/rt-acc-pop!"
-leaf fn 12 "vs.core/rt-persisted?"
-leaf fn 13 "vs.core/rt-nil?"
-leaf fn 14 "java.lang.NullPointerException"
-leaf fn 15 "vs.core/rt-nil"
-leaf fn 16 "java.lang.ClassCastException"
-leaf fn 17 "class "
-leaf fn 18 "vs.core/prog-h-class-name"
-leaf fn 19 "vs.core/rt-scat"
-leaf fn 20 " cannot be cast to class clojure.lang.ITransientVector"
+leaf fn 2 "java.lang.IllegalAccessError"
+leaf fn 3 "Transient used after persistent! call"
+leaf fn 4 "vs.core/prog-h-throwable"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/rt-seqn"
+leaf fn 7 "java.lang.IllegalStateException"
+leaf fn 8 "Can't pop empty vector"
+leaf fn 9 "vs.core/rt-store!"
+leaf fn 10 "vs.core/rt-acc-pop!"
+leaf fn 11 "vs.core/rt-persisted?"
+leaf fn 12 "vs.core/rt-nil?"
+leaf fn 13 "java.lang.NullPointerException"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "class "
+leaf fn 17 "vs.core/prog-h-class-name"
+leaf fn 18 "vs.core/rt-scat"
+leaf fn 19 " cannot be cast to class clojure.lang.ITransientVector"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

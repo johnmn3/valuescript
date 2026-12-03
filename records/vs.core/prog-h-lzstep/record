@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-lzstep
 source src/vs/core.vs
 span sha256:306310f82fb8cd2423689e92b14678d2596d71fab3edf6e90457e5f9e21ef6a3 224
-module fn fn.wasm sha256:21febe37bb553621c9449cc40073d6ab100ccff9e4c93104a0ca53b54fee4081 1071 kind=1
+module fn fn.wasm sha256:2c1fd5abb1a39f1562abf3cffd131cb774831af5b02b0a15d4a9fbd9a3df071b 879 kind=1
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-cell?"
@@ -10,8 +10,7 @@ leaf fn 3 "vs.core/prog-h-lzitems"
 leaf fn 4 "vs.core/rt-lix"
 leaf fn 5 "vs.core/rt-hof-len"
 leaf fn 6 "vs.core/rt-seqkind"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-lzix"
+leaf fn 7 "vs.core/prog-h-lzix"
 inline vs.core/prog-h-lzchunked?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

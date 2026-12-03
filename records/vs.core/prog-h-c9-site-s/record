@@ -5,7 +5,7 @@ span sha256:cfe4f1ec5fe406f7dc5c33e8919e52fc85c7110b7282ff7e40f680a79fe97ce6 103
 module fn fn.wasm sha256:9c5f53dc151de412b9d2a555c77f5801232c5a754c2c699a75ffba5df2c139e3 2908 kind=1
 module clo-0bd2d94a901c0933 clo-0bd2d94a901c0933.wasm sha256:cbae225c3e977ef8142ff4d591c07f7859ceb82e9b8eb1b2f6be177a429a73ba 359 kind=1 cid=clo-0bd2d94a901c0933 capc=2 argc=2
 module clo-f40913a41dc06f81 clo-f40913a41dc06f81.wasm sha256:d09db368f1d84f054a895d58d5134e50724dee2a8d4b49d7f0073d4ebf64fddf 360 kind=1 cid=clo-f40913a41dc06f81 capc=3 argc=1
-module clo-b2567b734658c0d3 clo-b2567b734658c0d3.wasm sha256:3fad4ae5f70073eae9185ea60dc1c9903ce6b5a4f3f732721cbe0982b7ac4111 1674 kind=1 cid=clo-b2567b734658c0d3 capc=4 argc=1
+module clo-b2567b734658c0d3 clo-b2567b734658c0d3.wasm sha256:3054157b38ab44cd719f1c887f5ff2657f84e6ffffd53a919791a4222073a801 1770 kind=1 cid=clo-b2567b734658c0d3 capc=4 argc=1
 leaf fn 0 "vs.core/prog-h-c9-one-slice?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-fold-slices-of"
@@ -49,4 +49,4 @@ inline vs.core/prog--vector--1
 inline vs.core/prog-h-c9-seed
 inline vs.core/prog-h-c9-small?
 layout value collection
-minter fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd

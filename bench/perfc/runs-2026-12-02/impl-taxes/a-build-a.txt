@@ -1,0 +1,12 @@
+build-pair[a]: 2026-12-02 07:21:32 PM ET · tree ff4eff3cabbf8678b4366923761f2bf3c4e2d910 + worktree · shipped builder ff7d2555465f66ff · df 44G free · load 1.42 1.01 0.45
+VS-BUILD stale set: 7 records in 1 files (07:27:01 PM ET)
+  corpus src/vs/core.vs 7
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (07:27:02 PM ET)
+HARVEST: src/vs/core.vs · minter ff7d2555465f66ff · stale 0
+VS-BUILD RECORDS-CHECK: definitions 18901 · stale 0 · doubled 0 · layout value 13243 c (07:37:33 PM ET)
+VS-BUILD linked /home/user/w/work-taxes/a/link/byform.wasm 2798d9fce427952a (07:47:18 PM ET)
+build-pair: 1545.673 s wall · 1866.438 s user · 44.651 s sys
+build-pair[a]: rc=0 · 2026-12-02 07:47:18 PM ET · load 1.35 1.44 1.48
+-rw-r--r-- 1 root root 19906357 Dec  3 00:46 /home/user/w/work-taxes/a/link/byform.wasm
+build-pair[a]: pair 2798d9fce427952a
+2212

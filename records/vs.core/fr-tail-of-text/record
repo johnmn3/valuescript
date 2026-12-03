@@ -2,22 +2,22 @@ vs-record 1
 name vs.core/fr-tail-of-text
 source src/vs/core.vs
 span sha256:e0f31461a20bb2a3f8f58e72ba4eedf5a34d817bc3b5e89ba8af59cefabfacc7 180
-module fn fn.wasm sha256:fa51b886ce088be440649bae734f4c59e1b0e9e263ea82f54fe638f133f21e61 2263 kind=1
+module fn fn.wasm sha256:03a2441948f244757c76148b7f80ee0389eb587a07555d8055ed832e132950d3 2359 kind=1
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "vs.core/rt-nan?"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/prog-h-tuple?"
-leaf fn 4 " vs-line-range?"
-leaf fn 5 "vs.core/rt-var-find"
-leaf fn 6 "vs.core/rt-nil?"
-leaf fn 7 "vs.core/rt-call1"
-leaf fn 8 "vs.core/rt-truthy?"
-leaf fn 9 "vs.core/rt-struct-get"
-leaf fn 10 "vs.core/rt-ssub"
-leaf fn 11 "vs.core/rt-strlen"
-leaf fn 12 "vs.core/rt-str-byte-at"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 " vs-line-range?"
+leaf fn 4 "vs.core/rt-var-find"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-call1"
+leaf fn 7 "vs.core/rt-truthy?"
+leaf fn 8 "vs.core/rt-struct-get"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "vs.core/rt-strlen"
+leaf fn 11 "vs.core/rt-str-byte-at"
+leaf fn 12 "values-equal"
 inline vs.core/bw-view
 inline vs.core/line-range-lim
 inline vs.core/prog--min--2
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd
