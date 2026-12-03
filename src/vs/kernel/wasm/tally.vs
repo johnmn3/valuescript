@@ -1301,15 +1301,30 @@
          (wasm/i32-store (wasm/+ (wasm/+ c 16) (wasm/shl n 2)) x :memory data)
          (wasm/i32-store (wasm/+ c 4) (wasm/+ n 1) :memory data)
          1))
+     ;; THE REFUSED PEND FLUSHES AND RETRIES (2026-12-03, coordinator): a pend whose chunk the allocator refuses was the
+     ;; one counted leak left on the zero path (TALLY_CNT_OVF_OFF, header-map.vs 151 — the queue-full refusal itself has
+     ;; been pended, not leaked, since D59). Outside a flush, the refusal now runs the GATED flush (tl_flush_run 0: one
+     ;; round of what is already 2 epochs behind the oldest pinned reader, the epoch never moved — the write path's own
+     ;; post-swap flush and the sweep row, run at any program point) and asks for the chunk once more: the blocks that round
+     ;; frees are the allocator's again. Inside a flush (ThreadUnsafe_TALLY_FLUSHING: a round's child drop, the drain) the
+     ;; flush cannot re-enter, so the refusal is counted as before. Nothing is scanned, nothing is kept aside: the flush is
+     ;; THE TALLY's own (docs/memory-model.md §THE TALLY), the push its own chunk. MEASURED before: not measured on a built
+     ;; pair (the coordinator's order, 2026-12-03 ~12:30 PM ET: edit only, a timing was running); read from tl_zp_pend_d /
+     ;; tl_zp_pend_u0, whose second refusal arm counted the leak with no retry
+     (wasm/defn- tl_zp_push_retry [x]
+       (wasm/when (tl_zp_push x) (wasm/return 1))
+       (wasm/when (wasm/global-get ThreadUnsafe_TALLY_FLUSHING) (wasm/return 0))
+       (wasm/drop (tl_flush_run 0))
+       (tl_zp_push x))
      ;; pend x's zero (D59): stamp first (the zero's own epoch), PENDED on, then the entry — a drain can only
      ;; ever see an entry whose stamp and claim bit are already written. 1 pended; 0 only when x has no
-     ;; descriptor to claim (no enqueue caller reaches it: every one holds d) or no chunk could be made — both
-     ;; counted here, as the refusal they replace was
+     ;; descriptor to claim (no enqueue caller reaches it: every one holds d) or no chunk could be made even after
+     ;; the gated flush (tl_zp_push_retry) — both counted here, as the refusal they replace was
      (wasm/defn- tl_zp_pend_d [x dd dn]
        (wasm/when (wasm/zero? dd) (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1) (wasm/return 0))
        (tl_park_stamp_d dd dn (retire_epoch_current))
        (wasm/drop (tl_set_flag_n dd dn (wasm/global-get TALLY_F_PENDED)))
-       (wasm/when (wasm/zero? (tl_zp_push x))
+       (wasm/when (wasm/zero? (tl_zp_push_retry x))
          (wasm/drop (tl_take_flag_n dd dn (wasm/global-get TALLY_F_PENDED)))
          (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1)
          (wasm/return 0))
@@ -1319,7 +1334,7 @@
          (wasm/when (wasm/zero? d) (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1) (wasm/return 0))
          (tl_park_stamp_u0 (wasm/bit-and x (wasm/global-get TALLY_LOW31)) (retire_epoch_current))
          (wasm/drop (tl_set_flag d (wasm/global-get TALLY_F_PENDED)))
-         (wasm/when (wasm/zero? (tl_zp_push x))
+         (wasm/when (wasm/zero? (tl_zp_push_retry x))
            (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_PENDED)))
            (tl_cnt (wasm/global-get TALLY_CNT_OVF_OFF) 1)
            (wasm/return 0))
@@ -1908,6 +1923,20 @@
          1))
 
      ;; ── the flush ──
+     ;; THE RE-QUEUE IS A ROUND'S WORK (2026-12-03): a round that queues an entry again at the epoch now — a TAKEN entry
+     ;; (taken back and dropped again since its stamp: judged by its last zero) or a newer stamp not yet 2 behind (THE GATE)
+     ;; — counts it in ThreadUnsafe_TALLY_REQ as it counts the children it parks, so an advancing flush with no reader
+     ;; pinned moves the epoch two and runs the round that frees it (the still-zero CAS, the park epoch and the gate decide
+     ;; there exactly as for a child). Before, only the children counted: a round whose listed entries were all TAKEN
+     ;; re-queued them and tl_flush_run stopped (REQ 0), so a depth-1 toss left every TAKEN zero — and the subtree it holds —
+     ;; for the NEXT toss. MEASURED before (landing C pair 97d1257895fb7b67, scope_per_form_test d7c: three top-level forms,
+     ;; each unit's toss depth 1 and advancing; nested-inline-keep-form keeps build's map in the caller after build's close
+     ;; parked it at 0, so the hold sets TAKEN and the caller's drop re-zeroes it): left by class after 1,000 repetitions
+     ;; [[4 12] [5 4] [7 271] [8 154] [9 78] [10 28] [11 49] [12 69]] against [[5 1]] after 0 — the HAMT nodes (classes 7-12)
+     ;; of the maps whose roots the last batch re-queued. Termination: a re-queued zero is freed by the next round or held
+     ;; (then it leaves the queue); the round cap (4096) and the pinned-reader exit stand
+     (wasm/defn- tl_req_bump {:return :none} []
+       (wasm/global-set ThreadUnsafe_TALLY_REQ (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_REQ) 1)))
      ;; one round. THE PARTITION (under the queue lock, which nothing it calls takes again): an entry whose block is no
      ;; longer QUEUED (freed by another path, or a duplicate an earlier entry served) or is claimed by another flush leaves;
      ;; one whose block is parked at 0, not TAKEN, and whose epoch is NOT yet 2 behind min_safe stays; every other one goes to
@@ -2048,10 +2077,13 @@
                      (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_TAKEN)))
                      ;; T1 item 2: d and the page in hand. THE SPIKE: U1_DERIVE set -> 22f1b1c132^ tally.vs:1392's
                      ;; tl_enqueue; one plain load on this re-queue path only
-                     (wasm/when (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
-                                                     (tl_enqueue_u0 x)
-                                                     (tl_enqueue_d x d (tl_dn_pg pg))))
-                       (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED))))
+                     ;; THE RE-QUEUE IS A ROUND'S WORK (tl_req_bump, below the round): the entry is queued again at the epoch
+                     ;; now, so an advancing flush runs one more round past it, as it does for the children it parks
+                     (wasm/if (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+                                                   (tl_enqueue_u0 x)
+                                                   (tl_enqueue_d x d (tl_dn_pg pg))))
+                       (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))
+                       (tl_req_bump))
                      (wasm/br got))
                    ;; THE CLAIM TAKES THE ZERO FIRST (W4, 2026-11-22). QUEUED goes by one CAS of the whole flags word this
                    ;; pass read (t): only the flusher whose CAS takes it owns this zero; any other re-reads, finds QUEUED
@@ -2069,10 +2101,11 @@
                      ;; not this round's — QUEUED goes back and the block is queued again at the epoch now
                      (wasm/when (wasm/< (wasm/- ms (wasm/atomic-load :i32 ea)) 2)
                        (wasm/when (wasm/zero? (tl_set_flag d (wasm/global-get TALLY_F_QUEUED)))
-                         (wasm/when (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
-                                                         (tl_enqueue_u0 x)
-                                                         (tl_enqueue_d x d (tl_dn_pg pg))))
-                           (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))))
+                         (wasm/if (wasm/zero? (wasm/if (wasm/bit-and (wasm/i32-load (wasm/global-get U1_OFF) :memory data) (wasm/global-get U1_DERIVE))
+                                                       (tl_enqueue_u0 x)
+                                                       (tl_enqueue_d x d (tl_dn_pg pg))))
+                           (wasm/drop (tl_take_flag d (wasm/global-get TALLY_F_QUEUED)))
+                           (tl_req_bump)))   ;; THE RE-QUEUE IS A ROUND'S WORK, as the TAKEN arm above
                        (wasm/br got))
                      ;; THE STILL-ZERO CHECK, one CAS of the count: 0 -> TALLY_CDEAD claims it (a hold racing in is refused)
                      (wasm/when (wasm/= (wasm/atomic-rmw-cas :i32 ca 0 (wasm/global-get TALLY_CDEAD)) 0)
@@ -2378,7 +2411,7 @@
          (wasm/when (wasm/bit-and advance (wasm/zero? freed)) (tl_cnt (wasm/global-get TALLY_CNT_FLUSH_EMPTY_OFF) 1))
          ;; THE TOSS'S FLUSH GATE (tl_toss_flush_due): an advancing flush served every zero this thread parked before it
          ;; (and the children its rounds parked: their own count is overwritten here). Entries still queued — a pinned
-         ;; reader's margin, the round cap, a TAKEN re-queue, another thread's — leave 1 pending, so the next toss flushes
+         ;; reader's margin, the round cap, another thread's (a TAKEN re-queue runs another round: tl_req_bump) — leave 1 pending, so the next toss flushes
          ;; again exactly as every toss did. The gated flush (advance 0) serves only what is already 2 behind: it leaves the
          ;; count as it is
          (wasm/when advance
