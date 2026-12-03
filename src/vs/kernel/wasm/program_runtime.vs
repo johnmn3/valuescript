@@ -31576,7 +31576,18 @@
              (wasm/set! tk (pm_serve_g p tk g))
              (wasm/br again)))
          (wasm/unreachable)))
+     ;; T9 guarded-byte-direct (2026-12-03): a resident STRING_LEAF (its CID, its 24-B header inside memory) at an index
+     ;; under its length, while no page tier is installed (PAGE_TABLE_ROOT_OFF 148 zero: pm_enter takes no pin and no
+     ;; fault has a tier to serve it) and no working-set policy (PR_TIER_POLICY_OFF 164 zero: pm_tick has nothing to
+     ;; run), answers its byte by one load — kernel string_byte_at's own leaf arm, without the guard's tick and
+     ;; try-table around every byte (leaf_addr reads the same bytes directly). GEOMEAN-LEVERS §4.1 T9: one guard per byte
      (wasm/defn- pg_string_byte_at [a0 a1]
+       (wasm/when (wasm/>=u a0 65536)
+         (wasm/when (wasm/<=u (wasm/+ a0 24) (wasm/shl (wasm/memory-size) 16))
+           (wasm/when (wasm/= (wasm/i64-load a0) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+             (wasm/when (wasm/<u a1 (wasm/i32-load a0 :offset 16))   ;; STRING_LEN_OFF
+               (wasm/when (wasm/zero? (wasm/bit-or (wasm/atomic-load :i32 148) (wasm/atomic-load :i32 164)))
+                 (wasm/return (wasm/i32-load8-u (wasm/+ (wasm/+ a0 24) a1))))))))   ;; STRING_BYTES_OFF
        (wasm/let [p 0 tk 0 g 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
