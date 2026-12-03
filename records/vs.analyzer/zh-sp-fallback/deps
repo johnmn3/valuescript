@@ -1,0 +1,15 @@
++
+<
+>
+form-count
+form-list?
+form-nth
+reader-symbol?
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-2
+vs.analyzer/reader-accum-push
+vs.analyzer/zh-l
+vs.analyzer/zh-sp-guarded?
+vs.analyzer/zh-sym
+vs.macros/defn-core
+vs.reader-host/sym

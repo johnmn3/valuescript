@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/zh-sp-guarded?
+source src/vs/analyzer.vs
+span sha256:25881f564de6711d892e36247d68ddd3bd21a01e381c14daa4d4378ba590c0e4 184
+module fn fn.wasm sha256:496c79217b83dff333c6ecfe73fc30251e6c106fd936f0c70f106121ce128365 1172 kind=1
+leaf fn 0 "__zhcap"
+leaf fn 1 "str"
+leaf fn 2 "zhcap_c_"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+inline vs.analyzer/zh-cap-sym-name
+layout value
+minter 08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660

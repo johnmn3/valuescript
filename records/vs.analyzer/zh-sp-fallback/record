@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/zh-sp-fallback
+source src/vs/analyzer.vs
+span sha256:6a30b445ab2d1d92d2e55871b729f702aa14c8fef1436dfb8f101f88aaab8bc9 465
+module fn fn.wasm sha256:98b680420cdb167993a2a47ea201ab35dd9db274548f817df5735b76ded18203 1541 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/zh-sp-guarded?"
+leaf fn 4 "deref"
+leaf fn 5 "clojure.core"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "var"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 11 "vs.analyzer/zh-sp-fallback"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sym
+layout value
+minter 08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660

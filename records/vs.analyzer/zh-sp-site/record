@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-sp-site
 source src/vs/analyzer.vs
-span sha256:cf46e07f55da3f1195b84fd72677c2a4f3eadf8b7bc89f612d0b62f3c15545b8 2990
-module fn fn.wasm sha256:46da154e233045a231173f629e1bfcb673556ce633831a0cbd999d33c50b4f94 5672 kind=1
+span sha256:d6dc366eb43e1f727b3ee7e268fbe972f560821558a0ff243b5a8631a1d1b50d 3013
+module fn fn.wasm sha256:11b087f4f1ff2f00bb536f262fba3e287adfff74022ae1be21ae163a9138ac60 5710 kind=1
 leaf fn 0 "vs.analyzer/zh-top"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -31,7 +31,8 @@ leaf fn 24 "vs.analyzer/accumulator-2"
 leaf fn 25 "rel"
 leaf fn 26 "vs.analyzer/zh-sp-emit!"
 leaf fn 27 "vs.core/rt-drop-own"
-leaf fn 28 "vs.analyzer/zh-guard"
+leaf fn 28 "vs.analyzer/zh-sp-fallback"
+leaf fn 29 "vs.analyzer/zh-guard"
 inline vs.analyzer/zh-sp-h
 inline vs.analyzer/zh-sp-l2
 inline vs.analyzer/zh-sp-l3
@@ -40,4 +41,4 @@ inline vs.analyzer/zh-sp-pipe-or-src
 inline vs.analyzer/zh-sp-use!
 inline vs.analyzer/zh-sp-walked
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734
+minter 08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660
