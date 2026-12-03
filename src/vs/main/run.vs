@@ -765,9 +765,19 @@
            (b/warm-natives! ctx)
            ;; .building.wasm is deterministic (not a timestamp): vs-aot's module name and the packed
            ;; prebuilt lookup must match the client's (John 2026-12-01: repl-<key>.<ts>-2.wasm compiled 1273 files).
+           ;; THE SOURCE MAP NAMES THE PROGRAM AS THE TREE DOES (repl/host.vs; its libraries' entries already read
+           ;; src/vs/…), not as the output's folder reaches it: that folder is this user's cache, so every machine's
+           ;; module differed. MEASURED before (2026-12-02 11:26-11:31 PM ET, 70eb378ed41, linux-x86_64, one tree):
+           ;; repl/host.vs compiled into a fresh cache was 4,504,161 B against the pack's 4,504,141 B and repl/repl.vs
+           ;; 15,435,465 B against 15,435,445 B, the first byte apart the map's "../../../home/user/wt-f28/repl/host.vs";
+           ;; another sha is another vs-aot key, so the pack's object missed (John's Mac: 60 of 1,339 C files, 148 s).
            (let [tmp (str cache "/" stem "-" key ".building.wasm")
                  tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
-                 r (b/compile-file ctx src {:out tmp :quiet true})]
+                 root (str (:vsroot ctx) "/")
+                 cctx (if (and (nil? (env ctx "VS_SOURCEMAP_SOURCE")) (str/starts-with? src root))
+                        (assoc-in ctx [:env "VS_SOURCEMAP_SOURCE"] (.slice src (.-length root) (.-length src)))
+                        ctx)
+                 r (b/compile-file cctx src {:out tmp :quiet true})]
              (if (and (= 0 (:exit r)) (fs/file? tmp))
                (do (fs/rename tmp out)
                    (when (fs/file? tn) (fs/rename tn (str (.slice out 0 (- (.-length out) 5)) ".names")))
