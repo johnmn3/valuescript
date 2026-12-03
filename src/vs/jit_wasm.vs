@@ -11181,7 +11181,8 @@
 ;; every number: its value is evaluated, dropped, and the flag is 1. Before, a raw
 ;; int test treated 0 as false (and an f64 one 0.0), diverging from Clojure.
 ;; the test's position marks around its code (THE POSITION MARKS, above w5-emit-typed)
-(declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic w5-eqk-box-test? w5-emit-eqk-box-test)
+(declare w5-int-edge-test? w5-emit-int-edge-test w5-emit-test-generic w5-eqk-box-test? w5-emit-eqk-box-test
+         w5-ident-test? w5-emit-ident-test)
 (defn w5-emit-test [mb test env]
   (let [pm (rt-pos-enter mb test)
         r (w5-emit-test-node mb test env)]
@@ -11233,6 +11234,9 @@
     ;; T5 (3): `=` / `not=` of a boxed local and a small integer literal (THE SMALL-INTEGER TEST, below)
     (w5-eqk-box-test? mb test env)
     (do (w5-emit-eqk-box-test mb test env) :ok)
+    ;; P10: (identical? a b) / (= x :kw) of two pure operands — the same word answers inline (THE SAME-WORD TEST, below)
+    (w5-ident-test? mb test env)
+    (do (w5-emit-ident-test mb test env) :ok)
     :else (w5-emit-test-generic mb test env)))
 ;; THE INT EDGE IN A TEST (P3, wave 8, 2026-11-30): (int? x) of a boxed local in test position reads the parameter edge's own
 ;; predicate inline ($i32p, w5-emit-guard-test-one): nil no · below 65536 a raw scalar, yes · an INT32 box inside the slab,
@@ -11336,6 +11340,62 @@
     (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; THE SAME-WORD TEST (P10's emitter arm, 2026-12-03; GEOMEAN-LEVERS §4.2 P10, §4.3 "identical? as an inline handle
+;; compare"): (identical? a b) in test position, and (= x K) / (= K x) with K a keyword literal, each operand a boxed local
+;; or a keyword literal (re-read freely: a local read and an interned constant have no effect), compares the two words
+;; inline. The same word is identical exactly where the kernel's ident_raw says so at once (P10's kernel hunk, b263fd4a08e):
+;; a word below 65536 (nil or a raw scalar), or a block inside the slab whose typekey is not FLOAT64's (a NaN box is never
+;; identical to itself, nor = to itself) — and = agrees there (a value is = to itself but for NaN). Any other case — two
+;; different words, a FLOAT64 box, a word past the slab — takes the test as written, the call. Before, every test called
+;; prog:identical? (box_bool over ident_raw, its result decoded back to a flag): MEASURED (2026-12-03, bench/levers/p10.clj,
+;; main's pair against claw 351efa220034516f) the kernel hunk alone moved P10's rows ×1.18 native, ×1.14 wasmtime, the call
+;; and its box left in every iteration.
+;; vs.wasm.backend's d-ident-test is the DSL twin
+(defn w5-ident-name? [test]   ;; :ident for identical?, :eq for = (core or the routed num-equals), else nil
+  (let [cn (call-core-name test) fnm (uni-callee-name test)]
+    (cond (or (= cn "identical?") (= fnm "clojure.core/identical?") (= fnm "vs.core/vs-identical?")) :ident
+          (or (= cn "=") (= fnm "vs.core/num-equals")) :eq
+          :else nil)))
+(defn w5-ident-kw-lit? [x] (and (= (ir-type-key x) 0x4e4c4954) (= (ir-lit-kind x) 5)))
+(defn w5-ident-operand? [x env]
+  (or (w5-ident-kw-lit? x)
+      (and (= (ir-type-key x) 0x4e4c4f43) (< (w5-rung-mt x env) 0) (= (w5-value-mt x env) (w6-mt-host)))))
+(defn w5-ident-test? [mb test env]
+  (and (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 2)
+       (w5-uni-env? env) (>= (numbox-scratch mb) 0)
+       (let [k (w5-ident-name? test) a (call-arg test 0) b (call-arg test 1)]
+         (and (not (nil? k))
+              (w5-ident-operand? a env) (w5-ident-operand? b env)
+              (or (= k :ident) (w5-ident-kw-lit? a) (w5-ident-kw-lit? b))))))
+(defn w5-emit-ident-test [mb test env]
+  (let [ts (+ (numbox-scratch mb) 1) a (call-arg test 0) b (call-arg test 1)]
+    (w5-emit-typed mb a env) (w5-emit-typed mb b env) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-typed mb a env)
+    (vs.jit.wasm-builder/local-tee mb ts) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 1)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; inside the slab (24 bytes short of its end, ident_raw's bound) and no FLOAT64 box: identical; else as written
+    (vs.jit.wasm-builder/local-get mb ts)
+    (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+    (vs.jit.wasm-builder/i32-const-int mb 24) (vs.jit.wasm-builder/i32-sub mb)
+    (vs.jit.wasm-builder/i32-lt-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/local-get mb ts) (vs.jit.wasm-builder/i32-load mb 2 0)
+    (vs.jit.wasm-builder/i32-const mb -151587082) (vs.jit.wasm-builder/i32-ne mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 1)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
 (defn w5-emit-test-generic [mb test env]
   (let [tmt (w5-emit-typed mb test env)]

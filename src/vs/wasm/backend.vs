@@ -4391,7 +4391,7 @@
                    (cu/form-conj (cu/form-range argc (fn [i] (d-host-operand cx (jw/call-arg node i) env))) noff)) host-type)))))
 
 ;; jw/w5-emit-test-node — a test's raw 0/1 i32 (the fused arms, else the generic decode)
-(declare d-int-edge-test d-eqk-box-test)
+(declare d-int-edge-test d-eqk-box-test d-ident-test)
 (defn d-emit-test-node
   [cx test env]
   (let [mb (cx-mb cx)]
@@ -4413,6 +4413,8 @@
         (d-int-edge-test cx test env)
       (jw/w5-eqk-box-test? mb test env)
         (d-eqk-box-test cx test env)
+      (jw/w5-ident-test? mb test env)
+        (d-ident-test cx test env)
       :else
         (d-emit-test-generic cx test env))))
 
@@ -4450,6 +4452,25 @@
                                               (cu/dsl-list3 (if (= (jw/w5-eqk-neg test) 1) 'wasm/not= 'wasm/=)
                                                             (cu/dsl-list4 'wasm/i32-load ts :offset 16) (int-form k))
                                               (d-emit-test-generic cx test env))))))
+
+(defn d-ident-test
+  "jw/w5-emit-ident-test (P10): (identical? a b) / (= x :kw) of two pure operands — the same word below 65536, or a non-
+   FLOAT64 block inside the slab, answers 1 inline; any other case the test as written"
+  [cx test env]
+  (let [mb (cx-mb cx) ts (lsym (+ (jw/numbox-scratch mb) 1))
+        a (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))
+        b (cu/pair-form (d-emit-typed cx (jw/call-arg test 1) env))
+        a2 (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))]
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b)
+                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a2) (int-form 65536))
+                                1
+                                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u ts (cu/dsl-list3 'wasm/- (slab-end) (int-form 24)))
+                                              (cu/dsl-list6 'wasm/if :- :i32
+                                                            (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load ts) -151587082)
+                                                            1
+                                                            (d-emit-test-generic cx test env))
+                                              (d-emit-test-generic cx test env)))
+                  (d-emit-test-generic cx test env))))
 
 ;; jw/w5-emit-test — d-emit-test-node's form, carrying the test's source-location record (THE POSITION MARKS, above
 ;; d-emit-typed)
