@@ -106,8 +106,14 @@ vs_fetch() { # vs_fetch [refresh] — 0 when out/vs is present after the call
   # unpacked (out/pin.unpacked); pin.h newer than the stamp — no fork to see it — has fetch.sh compare, and fetch the
   # host's new pack when its digest differs. An engine with no stamp (a developer's own build) is never touched.
   if [ -x "$n" ] && [ -f "${n%/vs}/pin.unpacked" ] && [ "$r/toolchain/engine-prebuilt/pin.h" -nt "${n%/vs}/pin.unpacked" ]; then
-    bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check
-    return $?
+    # UPGRADES ARE EXPLICIT (John, 2026-12-04): a moved pin no longer replaces the standing engine on its
+    # own. The launch says so and runs what is installed; `bin/vs upgrade` (VS_UPGRADE=1) fetches the pack.
+    if [ "${VS_UPGRADE:-}" = 1 ]; then
+      bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check
+      return $?
+    fi
+    echo "vs: a new engine pack is pinned for this tree; running the installed engine. \`bin/vs upgrade\` installs the new pack (a fetch, no compile)." >&2
+    return 0
   fi
   [ -x "$n" ] || [ -x "${n}.exe" ] && return 0
   bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r"
@@ -117,6 +123,15 @@ vs_refuse_compile() { # vs_refuse_compile <why>
   echo "vs: this checkout will not compile the native engine (a self-build can take hours). VS_ENGINE=wasmtime uses the interpreter; VS_PREBUILT=0 allows a clang.wasm self-build." >&2
   exit 69
 }
+# `bin/vs upgrade` (John, 2026-12-04): the one explicit upgrade — fetch the pinned pack (replacing a stale
+# engine, no compile) and let the native run below rebuild the front under VS_UPGRADE=1. Any further words
+# are the command to run on the upgraded front; with none, --version proves the upgrade and exits.
+case "${1:-}" in upgrade) shift; export VS_UPGRADE=1
+  vs_fetch refresh || vs_refuse_compile "could not fetch the pinned $(vs_host) engine pack"
+  [ -x "$n" ] || vs_refuse_compile "no pinned $(vs_host) prebuilt engine is available"
+  if [ $# = 0 ]; then "$n" --version; exit $?; fi
+  exec "$n" "$@" ;;
+esac
 vs_fetch
 if [ "${VS_PREBUILT:-1}" = 0 ]; then
   vs_boot
