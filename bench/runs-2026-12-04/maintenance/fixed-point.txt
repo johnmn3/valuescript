@@ -1,0 +1,475 @@
+# scripts/tier3 fixed-point over the landed pair ce42d7d8ed8610d0 at 85c2ecaca01, 2026-12-04, this box (4 cores, 16 GB): python3 toolchain/fixed-point run records src/vs/kernel/wasm/valuescript.wasm <work> — the shipped builder mints the universe (13 corpus files, serial) into a copy of records/. Wall 1527 s: FAIL.
+# The mint wrote no record (RECORDS-STALE 200, 'serial tree check failed', exit 1): its provenance check refuses an output that differs from the record it replaces when span and dependencies are the same. The compare reads its copy as the mint left it: defs 19,009 · equal 18,809 · disagree 200 · only-a 0 · only-b 0.
+# The 200, classified from the two trees' records (inline and leaf lines) and wasm-objdump -d of their modules:
+#   85 a cross-namespace inline the record has and the re-mint does not: 70 by the record's inline lines (154 lost: vs.compiler-utils, 11 vs.macros, 3 vs.reader), 15 in vs.wasm.encode by their leaves (the record's body expanded a vs.compiler-utils function the re-mint calls by name: body-start, form-nth-or)
+#   16 an inline inside the record's own namespace changed (vs.core/-c2-get3: the re-mint inlines vs.core/tuple-get)
+#   96 the same leaves, inlines and code; the module declares more locals (vs.core/-atom?: an i64 and an i32 the minter of record ff7d2555 did not declare)
+#    3 the same leaves and inlines, different code (vs.core/prog-h-count-num, prog-h-lzcount, prog-h-xfc-ops: a num-int? call and a bounds check, against the builder of record 4e1d8887)
+# Two runs before this one stopped before minting, each at a nested-layout path in toolchain/fixed-point (/home/user/vs/bin/vs, then mint's sets at /home/user/vs/src/vs/reader.vs); fixed in 03a2f1ca29f and 85c2ecaca01.
+start 05:22:22 AM ET at 85c2ecaca01
+tier3: logs in /tmp/claude-0/s/718550344996/scratchpad/meas/tier3-fp
+FAIL  fixed-point  FIXED-POINT: defs 19009 · equal 18809 · disagree 200 · only-a 0 · only-b 0 (001bb6370871757b,0332e11c97bb8992,08eb915035051988,108b46f9caca0f1a,351efa220034516f,3b8ce33cd5bf3e03,4ce95931a56eed7f,4e1d888718e303f1,564b3c62b9507ea3,6452f0b0b07e20c3,73daa792ef1ee34a,772121dabcafbc4d,7c781f158d7e89af,97d1257895fb7b67,b35b5bb0056b7b04,c440d10e96da6543,c63dec768bb25dfd,ce42d7d8ed86
+TIER3: RED
+EXIT 1 wall 1527s end 05:47:49 AM ET
+--- fixed-point.log, but the RECORDS-STALE lines (200, each: RECORDS-STALE <name>: minted by ce42d7d8ed8610d0, which diverged from the tree's builder of record 4e1d888718e303f1 (shown by vs.core/prog-h-c9-lim52: same span and dependencies, different output) — re-mint it with the builder of record) ---
+MINT-RECORDS: builder /home/user/valuescript/src/vs/kernel/wasm/valuescript.wasm sha256 ce42d7d8ed86… · 13 file(s) · jobs 4 · mode serial
+SERIAL src/vs/analyzer.vs: rc 0 · wall 268.9s · E rows 0
+SERIAL src/vs/analyzer_scope.vs: rc 0 · wall 14.1s · E rows 0
+SERIAL src/vs/compiler_utils.vs: rc 0 · wall 1.5s · E rows 0
+SERIAL src/vs/core.vs: rc 0 · wall 245.1s · E rows 0
+SERIAL src/vs/ir.vs: rc 0 · wall 19.4s · E rows 0
+SERIAL src/vs/jit/runtime_abi.vs: rc 0 · wall 10.3s · E rows 0
+SERIAL src/vs/jit/wasm_builder.vs: rc 0 · wall 10.2s · E rows 0
+SERIAL src/vs/jit/wasm_numtype.vs: rc 0 · wall 4.2s · E rows 0
+SERIAL src/vs/jit_wasm.vs: rc 0 · wall 175.9s · E rows 0
+SERIAL src/vs/macros.vs: rc 0 · wall 246.8s · E rows 0
+SERIAL src/vs/reader.vs: rc 0 · wall 12.7s · E rows 0
+SERIAL src/vs/wasm/backend.vs: rc 0 · wall 62.8s · E rows 0
+SERIAL src/vs/wasm/encode.vs: rc 0 · wall 30.8s · E rows 0
+RECORDS-WRITE: units 123 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/reader.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 103 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/ir.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 164 · records changed 1 · diverged 0
+RECORDS-CHANGED vs.analyzer-scope/nsc-lang?
+RECORDS-SKIPPED src/vs/analyzer_scope.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 629 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/macros.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 1450 · records changed 8 · diverged 0
+RECORDS-CHANGED vs.analyzer/vs-deftype
+RECORDS-CHANGED vs.analyzer/f1-emit
+RECORDS-CHANGED vs.analyzer/f6-s1-top
+RECORDS-CHANGED vs.analyzer/f6-pb-subst
+RECORDS-CHANGED vs.analyzer/rd-aprime-site?
+RECORDS-CHANGED vs.analyzer/f6-direct-top
+RECORDS-CHANGED vs.analyzer/auto-walk-analyze
+RECORDS-CHANGED vs.analyzer/mx-macroexpand1
+RECORDS-SKIPPED src/vs/analyzer.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 2830 · records changed 113 · diverged 14
+RECORDS-DIVERGED vs.core/-host-method-call-3: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/-host-method-call-4: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/-host-method-call-5: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/-host-method-call-6: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/prog-h-ns-known?: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/prog-h-ns-own: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/prog--namespace--1: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/char-index-of: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/char-last-index-of: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/prog-h-jindex-of: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/prog-h-jlast-index-of: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/prog-h-gensym-form!: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/char-replace: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-DIVERGED vs.core/prog-h-c9-lim52: span and dependencies unchanged, output changed — the emitters differ
+RECORDS-CHANGED vs.core/-c2-get3
+RECORDS-CHANGED vs.core/-host-method-call-3
+RECORDS-CHANGED vs.core/-host-method-call-4
+RECORDS-CHANGED vs.core/-host-method-call-5
+RECORDS-CHANGED vs.core/-host-method-call-6
+RECORDS-CHANGED vs.core/-atom?
+RECORDS-CHANGED vs.core/-volatile?
+RECORDS-CHANGED vs.core/prog--long--1
+RECORDS-CHANGED vs.core/prog-h-count-num
+RECORDS-CHANGED vs.core/prog-h-lzcount
+RECORDS-CHANGED vs.core/prog--vs-core--num-add--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-add--4
+RECORDS-CHANGED vs.core/prog--vs-core--num-sub--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-sub--4
+RECORDS-CHANGED vs.core/prog--vs-core--num-mul--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-mul--4
+RECORDS-CHANGED vs.core/prog--vs-core--num-max--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-max--4
+RECORDS-CHANGED vs.core/prog--vs-core--num-add--5
+RECORDS-CHANGED vs.core/prog--vs-core--num-add--6
+RECORDS-CHANGED vs.core/prog--vs-core--num-add--7
+RECORDS-CHANGED vs.core/prog--vs-core--num-add--8
+RECORDS-CHANGED vs.core/prog--vs-core--num-sub--5
+RECORDS-CHANGED vs.core/prog--vs-core--num-sub--6
+RECORDS-CHANGED vs.core/prog--vs-core--num-sub--7
+RECORDS-CHANGED vs.core/prog--vs-core--num-sub--8
+RECORDS-CHANGED vs.core/prog--vs-core--num-mul--5
+RECORDS-CHANGED vs.core/prog--vs-core--num-mul--6
+RECORDS-CHANGED vs.core/prog--vs-core--num-mul--7
+RECORDS-CHANGED vs.core/prog--vs-core--num-mul--8
+RECORDS-CHANGED vs.core/prog--vs-core--num-max--5
+RECORDS-CHANGED vs.core/prog--vs-core--num-max--6
+RECORDS-CHANGED vs.core/prog--vs-core--num-max--7
+RECORDS-CHANGED vs.core/prog--vs-core--num-max--8
+RECORDS-CHANGED vs.core/prog--vs-core--num-min--5
+RECORDS-CHANGED vs.core/prog--vs-core--num-min--6
+RECORDS-CHANGED vs.core/prog--vs-core--num-min--7
+RECORDS-CHANGED vs.core/prog--vs-core--num-min--8
+RECORDS-CHANGED vs.core/prog--vs-core--num-min--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-min--4
+RECORDS-CHANGED vs.core/prog--vs-core--num-band--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-band--4
+RECORDS-CHANGED vs.core/prog--vs-core--num-bor--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-bor--4
+RECORDS-CHANGED vs.core/prog--vs-core--num-bxor--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-bxor--4
+RECORDS-CHANGED vs.core/prog--vs-core--num-bandn--3
+RECORDS-CHANGED vs.core/prog--vs-core--num-bandn--4
+RECORDS-CHANGED vs.core/prog--rand--1
+RECORDS-CHANGED vs.core/prog--rand-int--1
+RECORDS-CHANGED vs.core/prog--rand-nth--1
+RECORDS-CHANGED vs.core/prog-h-lzchunked?
+RECORDS-CHANGED vs.core/prog-h-lzstep
+RECORDS-CHANGED vs.core/prog-h-reduced?
+RECORDS-CHANGED vs.core/prog--reduced?--1
+RECORDS-CHANGED vs.core/prog--unreduced--1
+RECORDS-CHANGED vs.core/prog--ensure-reduced--1
+RECORDS-CHANGED vs.core/prog-h-xv-full?
+RECORDS-CHANGED vs.core/prog-h-xv-cat-seq
+RECORDS-CHANGED vs.core/prog--range--3
+RECORDS-CHANGED vs.core/prog-h-state-own?
+RECORDS-CHANGED vs.core/prog-h-state-guarded-apply
+RECORDS-CHANGED vs.core/prog-h-reduce-lines
+RECORDS-CHANGED vs.core/prog-h-ns-known?
+RECORDS-CHANGED vs.core/prog-h-ns-own
+RECORDS-CHANGED vs.core/prog-h-str1
+RECORDS-CHANGED vs.core/prog--namespace--1
+RECORDS-CHANGED vs.core/char-index-of
+RECORDS-CHANGED vs.core/char-last-index-of
+RECORDS-CHANGED vs.core/prog-h-jindex-of
+RECORDS-CHANGED vs.core/prog-h-jlast-index-of
+RECORDS-CHANGED vs.core/prog-h-print1
+RECORDS-CHANGED vs.core/prog-h-gensym-form!
+RECORDS-CHANGED vs.core/prog-h-tr-spent?
+RECORDS-CHANGED vs.core/prog--persistent!--1
+RECORDS-CHANGED vs.core/prog--conj!--2
+RECORDS-CHANGED vs.core/prog-h-reductions
+RECORDS-CHANGED vs.core/prog--longs--1
+RECORDS-CHANGED vs.core/prog-h-fmt-long-hash
+RECORDS-CHANGED vs.core/char-replace
+RECORDS-CHANGED vs.core/prog-h-struct?
+RECORDS-CHANGED vs.core/prog-h-fieldable?
+RECORDS-CHANGED vs.core/line-range?
+RECORDS-CHANGED vs.core/bw-view
+RECORDS-CHANGED vs.core/prog-h-line-skip
+RECORDS-CHANGED vs.core/prog-h-line-chunks-of
+RECORDS-CHANGED vs.core/prog-h-fold-site
+RECORDS-CHANGED vs.core/file-range?
+RECORDS-CHANGED vs.core/deferred-text?
+RECORDS-CHANGED vs.core/flat-map?
+RECORDS-CHANGED vs.core/prog-h-var-get-forced
+RECORDS-CHANGED vs.core/flat-map-hooks!
+RECORDS-CHANGED vs.core/flat-promote
+RECORDS-CHANGED vs.core/file-slice-desc?
+RECORDS-CHANGED vs.core/prog-h-c9-lim52
+RECORDS-CHANGED vs.core/prog-h-c9-nlim52
+RECORDS-CHANGED vs.core/prog-h-c9-small?
+RECORDS-CHANGED vs.core/prog-h-c9-arith
+RECORDS-CHANGED vs.core/prog-h-c9-arith-c
+RECORDS-CHANGED vs.core/prog-h-vd-run
+RECORDS-CHANGED vs.core/prog-h-vd-sum-range
+RECORDS-CHANGED vs.core/prog-h-xfc-ops
+RECORDS-CHANGED vs.core/prog-h-xfc-sum
+RECORDS-CHANGED vs.core/prog-h-c9-site-s
+RECORDS-CHANGED vs.core/prog-h-c9-site-e
+RECORDS-CHANGED vs.core/line-view?
+RECORDS-CHANGED vs.core/prog-h-mm-best
+RECORDS-CHANGED vs.core/prog-h-mm-dispatch
+RECORDS-CHANGED vs.core/prog-h-vs-type
+RECORDS-CHANGED vs.core/prog-h-arr-coerce
+RECORDS-CHANGED vs.core/prog-h-ident-key?
+RECORDS-CHANGED vs.core/wasm-mem-bits64
+RECORDS-CHANGED vs.core/prog--count--1
+RECORDS-SKIPPED src/vs/core.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 49 · records changed 1 · diverged 0
+RECORDS-CHANGED vs.jit.wasm-numtype/infer-call
+RECORDS-SKIPPED src/vs/jit/wasm_numtype.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 134 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/jit/wasm_builder.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 1316 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/jit_wasm.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 177 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/jit/runtime_abi.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 32 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/compiler_utils.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 293 · records changed 0 · diverged 0
+RECORDS-SKIPPED src/vs/wasm/backend.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-WRITE: units 163 · records changed 77 · diverged 0
+RECORDS-CHANGED vs.wasm.encode/local-type
+RECORDS-CHANGED vs.wasm.encode/st-tags
+RECORDS-CHANGED vs.wasm.encode/st-tagps
+RECORDS-CHANGED vs.wasm.encode/st-ks?
+RECORDS-CHANGED vs.wasm.encode/st-mx
+RECORDS-CHANGED vs.wasm.encode/mx-row
+RECORDS-CHANGED vs.wasm.encode/fn-row
+RECORDS-CHANGED vs.wasm.encode/head?
+RECORDS-CHANGED vs.wasm.encode/number-form?
+RECORDS-CHANGED vs.wasm.encode/no-fall-through?
+RECORDS-CHANGED vs.wasm.encode/typed?
+RECORDS-CHANGED vs.wasm.encode/typed-type
+RECORDS-CHANGED vs.wasm.encode/body-start
+RECORDS-CHANGED vs.wasm.encode/fall-through-type
+RECORDS-CHANGED vs.wasm.encode/if-type
+RECORDS-CHANGED vs.wasm.encode/cond-if
+RECORDS-CHANGED vs.wasm.encode/tt-skip
+RECORDS-CHANGED vs.wasm.encode/void?
+RECORDS-CHANGED vs.wasm.encode/mem-opt
+RECORDS-CHANGED vs.wasm.encode/ftype
+RECORDS-CHANGED vs.wasm.encode/label-depth
+RECORDS-CHANGED vs.wasm.encode/f64-of-text
+RECORDS-CHANGED vs.wasm.encode/dec-limbs
+RECORDS-CHANGED vs.wasm.encode/limbs-divmod
+RECORDS-CHANGED vs.wasm.encode/limbs-zero?
+RECORDS-CHANGED vs.wasm.encode/limbs-one?
+RECORDS-CHANGED vs.wasm.encode/limbs-inc
+RECORDS-CHANGED vs.wasm.encode/sleb-dec!
+RECORDS-CHANGED vs.wasm.encode/seq!
+RECORDS-CHANGED vs.wasm.encode/do!
+RECORDS-CHANGED vs.wasm.encode/binop!
+RECORDS-CHANGED vs.wasm.encode/cmp!
+RECORDS-CHANGED vs.wasm.encode/call!
+RECORDS-CHANGED vs.wasm.encode/ks-call!
+RECORDS-CHANGED vs.wasm.encode/ks-ptr!
+RECORDS-CHANGED vs.wasm.encode/enc-form!
+RECORDS-CHANGED vs.wasm.encode/enc!
+RECORDS-CHANGED vs.wasm.encode/sig-typeidx
+RECORDS-CHANGED vs.wasm.encode/import-row
+RECORDS-CHANGED vs.wasm.encode/entry-pos
+RECORDS-CHANGED vs.wasm.encode/invoke-parts?
+RECORDS-CHANGED vs.wasm.encode/write-uni-module!
+RECORDS-CHANGED vs.wasm.encode/kparam-rows
+RECORDS-CHANGED vs.wasm.encode/klet-rows
+RECORDS-CHANGED vs.wasm.encode/klet-collect
+RECORDS-CHANGED vs.wasm.encode/klet-dedup
+RECORDS-CHANGED vs.wasm.encode/kernel-fn-ret
+RECORDS-CHANGED vs.wasm.encode/kernel-fn-params
+RECORDS-CHANGED vs.wasm.encode/kbody!
+RECORDS-CHANGED vs.wasm.encode/write-kernel-fn!
+RECORDS-CHANGED vs.wasm.encode/write-kernel-fn-mx!
+RECORDS-CHANGED vs.wasm.encode/fnth-or
+RECORDS-CHANGED vs.wasm.encode/fidx
+RECORDS-CHANGED vs.wasm.encode/head
+RECORDS-CHANGED vs.wasm.encode/defn?
+RECORDS-CHANGED vs.wasm.encode/mem-import?
+RECORDS-CHANGED vs.wasm.encode/vec-of
+RECORDS-CHANGED vs.wasm.encode/lst
+RECORDS-CHANGED vs.wasm.encode/vform
+RECORDS-CHANGED vs.wasm.encode/items-of
+RECORDS-CHANGED vs.wasm.encode/item
+RECORDS-CHANGED vs.wasm.encode/import-sig
+RECORDS-CHANGED vs.wasm.encode/import-sym
+RECORDS-CHANGED vs.wasm.encode/defn-sig
+RECORDS-CHANGED vs.wasm.encode/global-type
+RECORDS-CHANGED vs.wasm.encode/global-mut?
+RECORDS-CHANGED vs.wasm.encode/walk
+RECORDS-CHANGED vs.wasm.encode/ctx-info
+RECORDS-CHANGED vs.wasm.encode/reach-of
+RECORDS-CHANGED vs.wasm.encode/fn-rows
+RECORDS-CHANGED vs.wasm.encode/decls
+RECORDS-CHANGED vs.wasm.encode/tag-sigs
+RECORDS-CHANGED vs.wasm.encode/module-cx
+RECORDS-CHANGED vs.wasm.encode/table-imps
+RECORDS-CHANGED vs.wasm.encode/global-imps
+RECORDS-CHANGED vs.wasm.encode/onedefn
+RECORDS-CHANGED vs.wasm.encode/emit!
+RECORDS-SKIPPED src/vs/wasm/encode.vs: an unnamed unit of 1 records, kinds [0] — no directory (the layout's rule)
+RECORDS-STAMPS: 49435 stamps over 19009 definitions
+RECORDS-CHECK-KERNEL: 3803 kernel-port records · layout kernel · minter 001bb6370871757b 3173 3b8ce33cd5bf3e03 40 6452f0b0b07e20c3 486 7c781f158d7e89af 82 b35b5bb0056b7b04 20 e91d30315ce9f4b9 2
+RECORDS-CHECK: definitions 19009 · stale 200 · doubled 0 · layout value 13308 collection 2082 none 1898 · untagged 0 · unpriced 0 · minter 4e1d888718e303f1 15006 (shown equivalent per file: 001bb6370871757b 0332e11c97bb8992 08eb915035051988 108b46f9caca0f1a 351efa220034516f 3b8ce33cd5bf3e03 4ce95931a56eed7f 564b3c62b9507ea3 73daa792ef1ee34a 772121dabcafbc4d 97d1257895fb7b67 c440d10e96da6543 c63dec768bb25dfd f7a16406d0478f27 fa6ad04c38609363 ff7d2555465f66ff) · diverged 4e1d888718e303f1/ce42d7d8ed8610d0 772121dabcafbc4d/ce42d7d8ed8610d0
+serial tree check failed
+FIXED-POINT-MINT: vs build mint exit 1 (its own check reads the provenance rule: a divergence is red there too)
+FIXED-POINT-DISAGREE vs.analyzer-scope/nsc-lang?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.analyzer/auto-walk-analyze: 97d1257895fb7b67 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.analyzer/f1-emit: 97d1257895fb7b67 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.analyzer/f6-direct-top: 97d1257895fb7b67 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.analyzer/f6-pb-subst: 97d1257895fb7b67 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.analyzer/f6-s1-top: 97d1257895fb7b67 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.analyzer/mx-macroexpand1: 97d1257895fb7b67 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.analyzer/rd-aprime-site?: 97d1257895fb7b67 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.analyzer/vs-deftype: 97d1257895fb7b67 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/-atom?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/-c2-get3: 108b46f9caca0f1a vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/-host-method-call-3: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/-host-method-call-4: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/-host-method-call-5: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/-host-method-call-6: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/-volatile?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/bw-view: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/char-index-of: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/char-last-index-of: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/char-replace: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/deferred-text?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/file-range?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/file-slice-desc?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/flat-map-hooks!: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/flat-map?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/flat-promote: 351efa220034516f vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/line-range?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/line-view?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--conj!--2: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--count--1: 3b8ce33cd5bf3e03 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--ensure-reduced--1: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--long--1: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--longs--1: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--namespace--1: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/prog--persistent!--1: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--rand--1: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--rand-int--1: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--rand-nth--1: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--range--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--reduced?--1: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--unreduced--1: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-add--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-add--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-add--5: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-add--6: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-add--7: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-add--8: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-band--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-band--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-bandn--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-bandn--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-bor--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-bor--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-bxor--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-bxor--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-max--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-max--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-max--5: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-max--6: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-max--7: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-max--8: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-min--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-min--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-min--5: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-min--6: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-min--7: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-min--8: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-mul--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-mul--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-mul--5: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-mul--6: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-mul--7: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-mul--8: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-sub--3: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-sub--4: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-sub--5: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-sub--6: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-sub--7: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog--vs-core--num-sub--8: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-arr-coerce: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-c9-arith: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-c9-arith-c: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-c9-lim52: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ diverged
+FIXED-POINT-DISAGREE vs.core/prog-h-c9-nlim52: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-c9-site-e: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-c9-site-s: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-c9-small?: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-count-num: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-fieldable?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-fmt-long-hash: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-fold-site: 351efa220034516f vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-gensym-form!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/prog-h-ident-key?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-jindex-of: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/prog-h-jlast-index-of: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/prog-h-line-chunks-of: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-line-skip: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-lzchunked?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-lzcount: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-lzstep: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-mm-best: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-mm-dispatch: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-ns-known?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/prog-h-ns-own: 772121dabcafbc4d vs ce42d7d8ed8610d0 — record lines differ diverged
+FIXED-POINT-DISAGREE vs.core/prog-h-print1: 351efa220034516f vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-reduce-lines: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-reduced?: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-reductions: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-state-guarded-apply: 351efa220034516f vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-state-own?: 351efa220034516f vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-str1: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-struct?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-tr-spent?: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-var-get-forced: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-vd-run: fa6ad04c38609363 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-vd-sum-range: fa6ad04c38609363 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-vs-type: ff7d2555465f66ff vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-xfc-ops: fa6ad04c38609363 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-xfc-sum: fa6ad04c38609363 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-xv-cat-seq: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/prog-h-xv-full?: 0332e11c97bb8992 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.core/wasm-mem-bits64: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.jit.wasm-numtype/infer-call: 4e1d888718e303f1 vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/binop!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/body-start: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/call!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/cmp!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/cond-if: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/ctx-info: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/dec-limbs: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/decls: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/defn-sig: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/defn?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/do!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/emit!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/enc!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/enc-form!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/entry-pos: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/f64-of-text: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/fall-through-type: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/fidx: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/fn-row: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/fn-rows: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/fnth-or: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/ftype: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/global-imps: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/global-mut?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/global-type: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/head: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/head?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/if-type: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/import-row: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/import-sig: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/import-sym: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/invoke-parts?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/item: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/items-of: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/kbody!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/kernel-fn-params: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/kernel-fn-ret: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/klet-collect: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/klet-dedup: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/klet-rows: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/kparam-rows: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/ks-call!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/ks-ptr!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/label-depth: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/limbs-divmod: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/limbs-inc: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/limbs-one?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/limbs-zero?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/local-type: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/lst: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/mem-import?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/mem-opt: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/module-cx: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/mx-row: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/no-fall-through?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/number-form?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/onedefn: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/reach-of: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/seq!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/sig-typeidx: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/sleb-dec!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/st-ks?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/st-mx: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/st-tagps: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/st-tags: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/table-imps: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/tag-sigs: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/tt-skip: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/typed-type: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/typed?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/vec-of: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/vform: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/void?: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/walk: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/write-kernel-fn!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/write-kernel-fn-mx!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT-DISAGREE vs.wasm.encode/write-uni-module!: 772121dabcafbc4d vs ce42d7d8ed8610d0 — modules differ
+FIXED-POINT: defs 19009 · equal 18809 · disagree 200 · only-a 0 · only-b 0 (001bb6370871757b,0332e11c97bb8992,08eb915035051988,108b46f9caca0f1a,351efa220034516f,3b8ce33cd5bf3e03,4ce95931a56eed7f,4e1d888718e303f1,564b3c62b9507ea3,6452f0b0b07e20c3,73daa792ef1ee34a,772121dabcafbc4d,7c781f158d7e89af,97d1257895fb7b67,b35b5bb0056b7b04,c440d10e96da6543,c63dec768bb25dfd,ce42d7d8ed8610d0,e91d30315ce9f4b9,f7a16406d0478f27,fa6ad04c38609363,ff7d2555465f66ff vs 001bb6370871757b,0332e11c97bb8992,08eb915035051988,108b46f9caca0f1a,351efa220034516f,3b8ce33cd5bf3e03,4ce95931a56eed7f,4e1d888718e303f1,564b3c62b9507ea3,6452f0b0b07e20c3,73daa792ef1ee34a,772121dabcafbc4d,7c781f158d7e89af,97d1257895fb7b67,b35b5bb0056b7b04,c440d10e96da6543,c63dec768bb25dfd,e91d30315ce9f4b9,f7a16406d0478f27,fa6ad04c38609363,ff7d2555465f66ff)
+FIXED-POINT: NOT A FIXED POINT — the mint failed (exit 1); the compare above is not a verdict
