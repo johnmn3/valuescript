@@ -211,12 +211,17 @@
 ;; EACH WINDOW CLOSES DRAINED (2026-12-04). A unit's toss does not leave its window flushed: MEASURED on the shipped pair
 ;; (source c50888b67, fork-mem sp3/sp4/sp5, this form's three-form windows) 0 repetitions left [[5 1]], 1 left 401 blocks,
 ;; 100 left 1,862 and 1,000 left 665 — the suite's reading — and a settle of four epoch moves then three gated sweeps
-;; (rt-sweep is one round: it frees a level and parks the level under it) left 230 for 1 and 413 for 1,000. So each window
-;; drains before it closes: rounds of two epoch moves and a sweep, enough for every level a repetition's maps release.
+;; (rt-sweep is one round: it frees a level and parks the level under it) left 230 for 1 and 413 for 1,000. Eight rounds of
+;; two epoch moves and a sweep left [[5 1]] after 1,000, the 0-repetition base. So each window drains before it closes. A
+;; drain's epoch moves answer the epoch, and every epoch of 4096..65535 boxes once into a permanent class-3 slot (THE WIDE
+;; TABLE, CP15): MEASURED [[3 64] [5 1]] for 0, 1 and 1,000 repetitions alike under 32 rounds once the epoch was past 4096,
+;; none below it. So the epoch is moved past 4096 before the first window, and both windows box the same count.
 (defn- left-start [] (vs.core/rt-alloc-track-start) nil)
 (defn- left-stop [] (let [s (vs.core/rt-alloc-track-stop) r (left-by-class s)] (vs.core/rt-kstat-free s) r))
-(defn- drain! [] (dotimes [_ 32] (vs.core/rt-epoch-inc) (vs.core/rt-epoch-inc) (vs.core/rt-sweep)))
+(defn- drain! [] (dotimes [_ 16] (vs.core/rt-epoch-inc) (vs.core/rt-epoch-inc) (vs.core/rt-sweep)))
+(defn- past-wide! [] (loop [] (if (< (vs.core/rt-epoch-inc) 4096) (recur) nil)))
 (reps 10)
+(past-wide!)
 (drain!)
 (def ^:private d7c-drain-0 nil)
 (left-start)
