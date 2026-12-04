@@ -69,8 +69,8 @@ impl plan is judged against the 28-row column on both engines, measured on fixed
 
 ### 0.1 The scoreboard today
 
-Command (bench/perfc/scoreboard.vs header): VS on the wasmtime leg, one thread, n = 100,000; JVM Clojure 1.12 on
-openjdk 21, n = 1,000,000; three processes a side; 31 rows of `bench/perfc/prim_rows.clj`. Tree f9f7478b2d, builder
+Command (test/perf/scoreboard/scoreboard.vs header): VS on the wasmtime leg, one thread, n = 100,000; JVM Clojure 1.12 on
+openjdk 21, n = 1,000,000; three processes a side; 31 rows of `test/perf/scoreboard/prim_rows.clj`. Tree f9f7478b2d, builder
 fa6ad04c38609363.
 
 - **Geomean VS÷JVM ×17.7 over 30 rows.** The 31st row was lost: the tool crashed with "not a character" on its
@@ -95,7 +95,7 @@ allocation, and kw-lookup.
 
 ### 0.2 The engine users get is not the engine the scoreboard measures
 
-`bin/vs run bench/perfc/prim_rows.clj 100000`, one process each, on a fresh depth-1 clone of main 1609afb5d2. Times in
+`bin/vs run test/perf/scoreboard/prim_rows.clj 100000`, one process each, on a fresh depth-1 clone of main 1609afb5d2. Times in
 ns per operation:
 
 | row | wasmtime leg | native engine (prebuilt, the product path) | native ÷ wasmtime |
