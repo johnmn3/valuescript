@@ -1,22 +1,31 @@
 #!/usr/bin/env bash
-# valuescript pre-commit — the fleet syntax gate on staged Clojure files:
-# cljfmt check (fleet .cljfmt.edn) + clj-kondo (default fail level).
+# valuescript pre-commit — maintenance mode's every-commit tier (docs/maintenance.md):
+#   1. the fleet syntax gate on staged Clojure files: cljfmt check (fleet .cljfmt.edn) + clj-kondo (default fail level)
+#   2. scripts/check-tier1: the checks that compile nothing (links and paths, tree hygiene, pins, prices, the
+#      compiler's static invariants), seconds, python3 + bash + git
 #
-# Enable once per clone:   git config core.hooksPath .githooks
+# Enable once per clone: `bash scripts/install-git-hooks` (it sets core.hooksPath to .githooks; the agent's
+# SessionStart hook runs it on every fresh box).
 #
-# Notes: checks the working-tree content of staged paths (the usual
-# partial-staging caveat); kondo reads .clj-kondo/config.edn (the
-# defc hook and the eve-deftype :lint-as live there). Full gate
-# before pushing: bb lint. (.vs sources are not Clojure-reader text
-# and are not checked here — see AGENTS.md's .vs coverage law.)
-set -euo pipefail
+# Notes: both legs read the working-tree content (the usual partial-staging caveat); kondo reads .clj-kondo/config.edn
+# (the defc hook and the eve-deftype :lint-as live there). The full Clojure gate before pushing: `bb lint`. .vs sources
+# are not Clojure-reader text and are not linted here — AGENTS.md's .vs coverage law. A commit with staged Clojure needs
+# cljfmt and clj-kondo at their pins (toolchain/pins.tsv); without them the hook refuses rather than skips.
+set -uo pipefail
+TOP="$(git rev-parse --show-toplevel)"
+cd "$TOP" || exit 1
+
 files=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(clj|cljc|cljs)$' || true)
-if [ -z "$files" ]; then
-  exit 0
+if [ -n "$files" ]; then
+  for t in cljfmt clj-kondo; do
+    command -v "$t" > /dev/null || { echo "pre-commit: Clojure is staged and $t is not on PATH (pin: toolchain/pins.tsv)" >&2; exit 1; }
+  done
+  echo "pre-commit: cljfmt check (staged files)"
+  # shellcheck disable=SC2086
+  cljfmt check $files || exit 1
+  echo "pre-commit: clj-kondo (staged files)"
+  # shellcheck disable=SC2086
+  clj-kondo --lint $files || exit 1
 fi
-echo "pre-commit: cljfmt check (staged files)"
-# shellcheck disable=SC2086
-cljfmt check $files
-echo "pre-commit: clj-kondo (staged files)"
-# shellcheck disable=SC2086
-clj-kondo --lint $files
+
+bash "$TOP/scripts/check-tier1"

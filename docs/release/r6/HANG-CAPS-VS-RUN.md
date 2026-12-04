@@ -1,6 +1,6 @@
 # ex/caps `vs run` "hang": re-derived at main be02501046, a correction
 
-ds-lanes, 2026-11-30, 12:59–14:10 ET. Box clock ET. Logs: [hang-caps/](hang-caps/).
+ds-lanes, 2026-11-30, 12:59–14:10 ET. Box clock ET. Logs: `hang-caps/` (a run directory, not kept in the tree).
 
 **Names (2026-11-30 evening):** `VS_WORKERS` and `--workers` are gone. Integration a454d2f2ae and main refuse them (rc 2) and
 name the replacements: `VS_MAX_THREADS=N` and `--max-threads N`. The runs below were measured with the old spelling, so

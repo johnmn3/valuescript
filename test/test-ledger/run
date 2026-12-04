@@ -15,7 +15,7 @@ set -u
 . "$(dirname "$0")/lib.sh"
 
 # script tests in plan order
-scripts=(tl-01a tl-02a tl-03c tl-03d tl-03e tl-03f tl-03g tl-04f tl-05a tl-05b tl-05c tl-06a
+scripts=(tl-01a tl-02a tl-03c tl-03d tl-03e tl-03f tl-03g tl-05a tl-05b tl-05c tl-06a
          tl-07a tl-07b tl-07c tl-08a tl-09a tl-10a tl-11a tl-12a tl-12b tl-12c)
 # .vs tests: file prefix → test id → expected vs-test verdict
 # (WALLED here means BLOCKED-by-tl-01a/tl-02a, the ledger's honest state)
@@ -25,7 +25,7 @@ vs_tests=(tl_01b:tl-01b:PASS tl_01c:tl-01c:PASS tl_01d:tl-01d:PASS
           tl_04a:tl-04a:PASS tl_04b:tl-04b:PASS tl_04c:tl-04c:PASS
           tl_04d:tl-04d:PASS)
 # (tl_01e, tl_04e and crypto_kat_test / crypto_aead_kat_test / crypto_kat_million_a_test are red by design and live in
-# vs/test-xf*/tests-and-ledgers/ — never in the discovered suite; check-tl04-mapping and the red-first runs report them)
+# vs/test-xf*/tests-and-ledgers/ — never in the discovered suite; the red-first runs report them)
 
 want=("$@")
 wanted() { [ ${#want[@]} -eq 0 ] && return 0; for w in "${want[@]}"; do [ "$w" = "$1" ] && return 0; done; return 1; }

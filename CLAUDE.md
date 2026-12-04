@@ -1,8 +1,10 @@
-# CLAUDE.md — vs/ (the ValueScript language)
+# CLAUDE.md — the ValueScript language
 
-This directory is the ValueScript language, self-contained so it can stand as its own repository. While it is nested
-in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product documentation is `README.md` and
-`docs/` — read `docs/architecture.md` before changing the compiler or the kernel.
+This repository is the ValueScript language. Until 2026-11-17 it was nested in atom.broker as `vs/` (that
+repository's `CLAUDE.md` governed it then), so older documents spell its paths `vs/…`. The port is finished and the
+project is in maintenance mode (`docs/maintenance.md`): the checks guard what the language promises its users and the
+invariants the build cannot see. Product documentation is `README.md` and `docs/` — read `docs/architecture.md` before
+changing the compiler or the kernel.
 
 ## Working here
 
@@ -38,7 +40,8 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   `spike/chicory-selfhost/aot/out/vs`, the native launcher over the front program `src/vs/main` — when it is built;
   `VS_ENGINE=wasmtime` (or a tree whose native launcher is not built) runs it as before: `wasmtime …
   src/vs/kernel/wasm/valuescript.wasm <verb> …` through `scripts/vs-wasm-leg`. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
-  windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; write no JavaScript.
+  windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; JavaScript is only the
+  Node, browser and Cloudflare host wrappers (§Host capabilities).
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
   `compiler_utils.vs`, `wasm/backend.vs` and `wasm/encode.vs`) are what the committed builder was compiled from; its
   manifest names that commit. `scripts/check-artifact-freshness` reads them by definition, against the records the
@@ -64,7 +67,8 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   upcalls the kernel WATs keep into the corpus (`invoke.d0`–`d3`, `compiler.vs.core/-c2-get3`,
   `compiler.vs.core/vs--c1-nth-total`) are lines of `.import-dag-upcalls`, a plain allowlist where each line says why
   it is kept; a new upcall fails `scripts/check-import-dag` (`UPWARD`), as do a listed one the tree no longer makes
-  (`STALE`), a line without its reason (`KEPT`) and a module the pinned wabt 1.0.39 or wasmtime 45.0.1 refuses. A
+  (`STALE`), a line without its reason (`KEPT`) and a module the pinned wabt 1.0.39 or wasmtime 45.0.1
+  (`toolchain/pins.tsv`) refuses. A
   changed edge is one `--write-doc` away from `docs/import-dag.md`; a dropped upcall's line goes in the same commit.
 - **`vs.toolchain.bytes` is a copy.** `src/vs/toolchain/bytes.vs` must equal the `;; ── bytes` section of
   `src/vs/toolchain/bake.vs` byte for byte. Edit both together. (The check lived in the retired chain's cut stage, then
@@ -77,13 +81,19 @@ in atom.broker, the parent's `../CLAUDE.md` is the conduct authority. Product do
   pairs and modules under `specs/fold-fix`, read by nothing). A probe's `.wasm`, `.names`, `.symtab`, `.so` go to an
   artifacts branch, as `r8-artifacts/*` do, and its notes name them by commit and path; `specs/.gitignore` refuses
   them. The shipped pair and the committed seeds (`src/vs/kernel/wasm/`, `src/vs/main/front.wasm`) are the exception.
-- **Gates before a commit:** the pre-commit hook's fast gates (`scripts/install-git-hooks` wires the fastest three when
-  vs/ is its own repository; nested, the parent's installer does it). The whole battery is not a per-commit or
-  per-landing step (`docs/procedure.md` §3); it runs when asked, at its `battery` row.
-- **Gates are plain checks.** Every gate passes or fails on a fixed rule; none keeps a shrink-only baseline to lower.
-  `scripts/check-wasm-ratchet`: no JavaScript under `src/vs`, no `__vs_*` bridge. `scripts/check-js`: every
-  JavaScript file in the tree (extensionless node launchers included) lives under a directory the one plain rule
-  admits — no registry, no per-file allowlist (the js-census and its `.js-allowlist` were retired 2026-10-19).
+- **Checks run by tier** (`docs/maintenance.md`). Tier 1 runs on every commit: `.githooks/pre-commit` lints staged
+  Clojure and runs `scripts/check-tier1` (seconds, compiles nothing: links and paths, tree hygiene, tool pins, prices,
+  the compiler's static invariants). `scripts/install-git-hooks` wires it and the SessionStart hook runs that; the Stop
+  hook (`.claude/settings.json`) runs the same tier on a dirty tree before a turn ends. Tier 2 runs at a landing, on a
+  box with the pinned toolchain (the product contracts: WASI-only imports, the ABI, freshness, the import layers). The
+  whole battery is not a per-commit or per-landing step (`docs/procedure.md` §3); it runs when asked, at its `battery`
+  row.
+- **Gates are plain checks.** Every gate passes or fails on a fixed rule; none keeps a shrink-only baseline to lower. A
+  declared list (`.core-roster-unserved`, `.import-dag-upcalls`, `.unresolved-callees`, the homes in
+  `scripts/check-tree-hygiene`) names exactly what exists, each entry with its reason, and fails when an entry goes
+  stale. A red check is fixed at its producer, or the check is retired in a commit that says why — never weakened to
+  pass. The JS-elimination ratchets (`check-wasm-ratchet`, `check-js`, the retired-surfaces list) retired with the
+  port on 2026-12-04.
 
 ## Host capabilities: named import groups
 
@@ -109,7 +119,7 @@ it decides nothing a program means. The `u.d<n>` calling convention of a loaded 
 LAST — is the image's, never an embedder adapter: THE LINK writes the nine name-last `u.d0`–`u.d8` members into every pair,
 `:direct` included, and the embedder binds the import to the row's function index, nothing more (operator ruling
 2026-11-09 ~1:30 AM ET, quoted verbatim in `docs/dynamic-link-abi.md` §3; a measured embedder-side argument rotation was
-rejected with it). `docs/port-gap-analysis/hosts.md` (repository root) has the measurements.
+rejected with it). atom.broker's `atom.broker@399c0d854:docs/port-gap-analysis/hosts.md` has the measurements.
 
 Where a frame can carry the capability, it is an op of the **`vs.host` bridge** rather than an import group
 (`src/vs/host.vs`, `docs/architecture.md` §Host capabilities): sockets, HTTP in and out, KV, SQL, timers and Durable

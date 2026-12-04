@@ -5,7 +5,7 @@
 #   1. every import module is on the floor ({wasi_snapshot_preview1}); a module beyond it is a host surface the
 #      artifact cannot be run without;
 #   2. the manifest's `importSurface` names the same modules, with the same WASI import count;
-#   3. vs/docs/abi.md's `| imports |` row — the contract a program's author reads — states the same count ("<n> functions")
+#   3. docs/abi.md's `| imports |` row — the contract a program's author reads — states the same count ("<n> functions")
 #      and backquotes exactly the same WASI function names (L15 C17: it said 13 while the bytes carried 19).
 # The memory is defined in-module, never imported: an imported memory reads as a module beyond the floor.
 #
@@ -24,7 +24,7 @@ def abi_row():
     """(count, {names}) that abi.md's `| imports |` row states, or None when the row is missing."""
     import re
     for line in open(ABI, encoding='utf-8'):
-        if line.startswith('| imports |'):
+        if re.match(r'\|\s*imports\s*\|', line):   # a formatter pads the cell (dprint did, 2026-11); the row is the same row
             m = re.search(r'(\d+) functions', line)
             return (int(m.group(1)) if m else None), set(re.findall(r'`([a-z_]+)`', line)) - {'wasi_snapshot_preview1'}
     return None
@@ -69,12 +69,12 @@ def check(manifest_path):
         fail.append(f'the manifest claims {claimed["wasi_snapshot_preview1"]} WASI imports, the bytes carry {wasi}')
     row = abi_row(); names = {nm for mod, nm, _ in imps if mod == 'wasi_snapshot_preview1'}
     if row is None:
-        fail.append('vs/docs/abi.md has no `| imports |` row')
+        fail.append('docs/abi.md has no `| imports |` row')
     else:
         n, listed = row
-        if n != wasi: fail.append(f'vs/docs/abi.md states {n} WASI functions, the bytes import {wasi}')
+        if n != wasi: fail.append(f'docs/abi.md states {n} WASI functions, the bytes import {wasi}')
         if listed != names:
-            fail.append(f'vs/docs/abi.md lists [{" ".join(sorted(listed - names))}] the bytes do not import and omits '
+            fail.append(f'docs/abi.md lists [{" ".join(sorted(listed - names))}] the bytes do not import and omits '
                         f'[{" ".join(sorted(names - listed))}] they do')
     return name, fail, (mods, wasi, len(imps))
 

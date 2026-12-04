@@ -4,7 +4,7 @@ Read this before touching anything that frees memory: the allocator, retire, epo
 It exists because sessions kept re-deriving a memory model of their own and bolting it on.
 
 **The mechanism (reconciled 2026-10-30, model-migration U0.3; audit G1).** Inside the runtime domain memory is reclaimed
-by **THE TALLY** (§THE TALLY, ruled 2026-10-20; `kernel/wasm/tally.vs`, eve's `src/eve/tally.cljc`). The writer keeps
+by **THE TALLY** (§THE TALLY, ruled 2026-10-20; `kernel/wasm/tally.vs`, eve's `eve:src/eve/tally.cljc`). The writer keeps
 holder counts on every write: it holds what it stores and drops what it lets go. A block whose count reaches zero is
 only queued on the zero queue, under the epoch. The flush frees it once no pinned reader can reach it, and only if its
 count is still zero. A lost CAS frees what it allocated that no holder took (its allocation log). A free reclaims the
@@ -28,8 +28,8 @@ tally superseded the walk on 2026-10-20 ("you have to tally it", §THE TALLY):
 > behavior."
 
 The sources are eve's own documentation (eve's `doc/architecture.md` "Reclamation",
-eve's `doc/internals.md` "Reclamation (summary)") and VSv1's implementation — the JavaScript runtime, read at `1b37d45e`
-(`src/vs/core.js`) and `bb18e8e35^` (`vs/src/vs/eve/*.js`, the eve memory model as VSv1 last ran it). Every claim
+eve's `doc/internals.md` "Reclamation (summary)") and VSv1's implementation — the JavaScript runtime, read in atom.broker at
+`1b37d45e:src/vs/core.js` and `bb18e8e35^:vs/src/vs/eve/*.js` (the eve memory model as VSv1 last ran it). Every claim
 below cites the line it was read from; read them, do not paraphrase them.
 
 The frame this model sits inside — the atom as a contention domain, what may
@@ -51,7 +51,7 @@ divergence table below predates those rulings.
 3. **A committed write reclaims what it superseded, at the write — by the tally.** The atom's slot holds the new value
    before the CAS publishes it; a won CAS advances the epoch exactly once and drops the version it replaced, which
    queues whatever that drop brings to zero; the write's flush is gated (it frees what is two epochs behind and never
-   moves the epoch) — `kcas` / `kwrite` / `$aretire` (`program_runtime.vs`), eve's `swap-attempt!` (`src/eve/atom.cljc`).
+   moves the epoch) — `kcas` / `kwrite` / `$aretire` (`program_runtime.vs`), eve's `swap-attempt!` (`eve:src/eve/atom.cljc`).
    Nothing else decides what a write frees: no scan of the new value, no reachability question. _History:_ VSv1's `swap!`
    (`core.js:3931-4050@1b37d45e`) decided the same by THE WALK — pin, read, apply, validate, CAS; on success bump the
    epoch, then, **while still pinned, both trees live**, `collectRetireOffsets` over (old root, new root), queue
@@ -61,7 +61,7 @@ divergence table below predates those rulings.
    sweep tick runs every `SWEEP_INTERVAL` swaps (`core.js:3813-3822`). Under the tally the flush frees only a block whose
    count is still zero (§THE TALLY: the still-zero check), and only then drops its children.
 5. **A lost CAS frees what it allocated and no holder took — its allocation log.** "Freed when the CAS loses, forgotten
-   when it wins" (eve's `src/eve/deftype_proto/alloc.cljc` LoggingSlabIO; eve's `swap-attempt!` → `free-unheld!`). In the
+   when it wins" (eve's `eve:src/eve/deftype_proto/alloc.cljc` LoggingSlabIO; eve's `swap-attempt!` → `free-unheld!`). In the
    VS kernel the unit is the scope's log: `kcas` / `kwrite` release the lost candidate into the thread's innermost scope
    (`tally_release v 0`), whose toss frees it if no holder took it; nothing outside `tally.vs` opens a per-attempt log
    today. Never the walk with old and new exchanged, which names blocks another atom holds (audit G7). _History:_ VSv1

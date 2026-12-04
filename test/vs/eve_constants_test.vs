@@ -2,7 +2,7 @@
   "L14 C14 (G14) — a staged module is armed or deleted: vs.eve-constants (formerly eve/constants.js, VSv1
    1b37d45e:src/vs/eve/constants.js) is ARMED — it loads on the shipped CLI as native `.vs` values, and the two slab-header
    cells check-header-map reads from it as EXTERNAL rows (INTERN_REV_DIR_HDR_OFF 256, DTREG_HDR_OFF 260) are the values a
-   program sees. bootstrap.wat was the other staged module and is deleted (.vs-retired-surfaces); census.wat was retired
+   program sees. bootstrap.wat was the other staged module and is deleted; census.wat was retired
    by L03."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.eve-constants :as ec]))

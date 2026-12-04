@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Stop hook (.claude/settings.json) — before the agent ends a turn with uncommitted changes, the every-commit tier runs
+# over the working tree (scripts/check-tier1, seconds; docs/maintenance.md). RED keeps the turn going once (exit 2: the
+# table and the failing checks' output go back to the agent) so the failure is fixed, or named, while the change is
+# fresh. A clean tree runs nothing (the last commit's hook already ran it); a turn the hook already continued
+# (`stop_hook_active`) is let go, so it never loops.
+input="$(cat)"
+active="$(printf '%s' "$input" | python3 -I -c 'import json, sys; print(bool(json.load(sys.stdin).get("stop_hook_active")))' 2>/dev/null)"
+[ "$active" = True ] && exit 0
+cd "${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}" || exit 0
+[ -n "$(git status --porcelain 2>/dev/null)" ] || exit 0
+if ! out="$(bash scripts/check-tier1 2>&1)"; then
+  printf '%s\n' "$out" | tail -n 80 >&2
+  echo "Tier 1 is RED on the working tree (docs/maintenance.md). Fix the failing check, or say in your reply why it cannot be fixed here." >&2
+  exit 2
+fi
+exit 0

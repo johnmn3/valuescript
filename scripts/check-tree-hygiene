@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+# check-tree-hygiene — build outputs stay out of the source tree (CLAUDE.md "No build outputs in the source tree";
+# John 2026-12-02: the checkout was 751 MB, 406 MB of it probe-round compiler pairs under specs/fold-fix, read by
+# nothing). A tier-1 check (docs/maintenance.md): python3 and git only, compiles nothing, under a second.
+#
+# The rule: a TRACKED file with a build-output suffix (BINARY below) sits in one of the homes HOMES names — each a
+# directory or file with the reason it is committed — or is one of the dated run files RUNS names. Anything else fails:
+# a probe's .wasm / .names / .symtab / .so goes to an artifacts branch (as r8-artifacts/* do), and its notes name it by
+# commit and path. A RUNS entry that is gone fails as STALE (the list is plain: it names what exists, nothing more).
+# HOMES and RUNS are measured (2026-12-04: 21,454 tracked build outputs, 21,124 of them records); a new home is a
+# line here with its reason, in the commit that adds it.
+#
+# Prints one line per failure and `TREE-HYGIENE: OK (<n> tracked build outputs, all in their homes)` or
+# `TREE-HYGIENE: FAILED (<count>)`. Exit 0 / 1. Run as `python3 -I scripts/check-tree-hygiene`.
+import os, re, subprocess, sys
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BINARY = re.compile(r'\.(?:wasm|cwasm|names|symtab|modules|so|dylib|o|a)$')
+HOMES = {
+    'records/':               'the records tree: one record per definition, the input the pair is linked from (docs/procedure.md §1.3)',
+    'src/vs/kernel/wasm/':    'the shipped pair and the kernel seeds (CLAUDE.md "No build outputs": the exception)',
+    'src/vs/main/front.wasm': 'the native front\'s committed seed (CLAUDE.md "No build outputs": the exception)',
+    'src/vs/main/front.names': 'the front seed\'s name table, read with it',
+    'toolchain/eval-entry.wasm': 'the eval tool\'s committed seed, as src/vs/main/front.wasm is (bin/vs:159)',
+    'toolchain/cc-wasm.wasm': 'the cc-wasm driver toolchain/cc-wasm/cc-wasm.c execs (CC_WASM_DRIVER)',
+    'toolchain/fixtures/':    'fixtures the toolchain tests read',
+    'test-fixtures/':         'fixtures the build tests read',
+    'test/vs/wasm/':          'foreign and polyglot modules the interop tests load',
+    'bazel/rules_vs/tools/':  'the lpy rule\'s stub modules (lpy_action.sh, narrow_python_wasm.py ARGS_IMPL)',
+    'docs/chicory-selfhost/the-broker-cx-keep-i64.record.wasm': 'the failing record kept as evidence (build/proof.edn)',
+}
+# dated bench runs committed before the 2026-12-02 rule: the binaries their own reports measured and cite
+RUNS = '''
+bench/runs-2026-11-05/b1/arm/sp-new-pair.names
+bench/runs-2026-11-05/b1/vanilla-old-pair.names
+bench/runs-2026-11-05/u0/v-new-pair.names
+bench/runs-2026-11-06/u0/door_bench.names
+bench/runs-2026-11-06/u0/door_bench.wasm
+bench/runs-2026-11-06/u1/reds/gap_value_def/s1.probe.names
+bench/runs-2026-11-06/u1/reds/gap_value_def/s1.probe.wasm
+bench/runs-2026-11-06/u1/reds/gap_value_def/s1.shipped.names
+bench/runs-2026-11-06/u1/reds/gap_value_def/s1.shipped.wasm
+bench/runs-2026-11-06/u2/u2.1/core2/dead.names
+bench/runs-2026-11-06/u2/u2.1/runs/ab/new.names
+bench/runs-2026-11-06/u2/u2.1/runs/ab/new.wasm
+bench/runs-2026-11-06/u2/u2.1/runs/ab/old.names
+bench/runs-2026-11-06/u2/u2.1/runs/ab/old.wasm
+'''.split()
+
+
+def main():
+    tracked = [p for p in subprocess.run(['git', '-C', VS, 'ls-files'], capture_output=True, text=True).stdout.split('\n') if p]
+    outputs = [p for p in tracked if BINARY.search(p)]
+    homed = lambda p: any(p == h or (h.endswith('/') and p.startswith(h)) for h in HOMES)
+    runs = set(RUNS)
+    bad = ['STRAY   %s: a build output outside every home (a probe\'s binaries go to an artifacts branch)' % p
+           for p in outputs if not homed(p) and p not in runs]
+    present = set(outputs)
+    bad += ['STALE   %s: listed in RUNS, no longer tracked — remove its line' % p for p in RUNS if p not in present]
+    bad += ['STALE   %s: a home with nothing in it — remove its line' % h for h in HOMES
+            if not any(p == h or (h.endswith('/') and p.startswith(h)) for p in outputs)]
+    for b in bad:
+        print(b)
+    if bad:
+        print('TREE-HYGIENE: FAILED (%d)' % len(bad))
+        return 1
+    print('TREE-HYGIENE: OK (%d tracked build outputs, all in their homes)' % len(outputs))
+    return 0
+
+
+sys.exit(main())

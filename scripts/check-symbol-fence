@@ -8,6 +8,9 @@
 # Input objects — the frozen pair, the kernel's own modules, per-window record modules — are outside the fence; so is
 # the `memory` export, which is the ABI. A listed file that no longer exists fails too, so the list stays true; an
 # entry that matches no pattern today is reported, not failed.
+# The list is written as the nested layout spells it (vs/…); the layout is read from git, never guessed: P is the VS
+# tree's path inside its repository ("" standalone, "vs/" nested), and every vs/ name and scope is read under P
+# (2026-12-04: standalone, the vs/ spellings matched nothing — 21 entries read gone and no toolchain .vs was scanned).
 # Exit 0 OK · 1 FAILED.
 import os, subprocess, sys
 PATTERNS = ['func_exports(', 'func_names(', 'vs_calls(', '.exports', '.customs', '-j Export', '-j Custom', '-j name',
@@ -28,12 +31,6 @@ ALLOW = {
     'vs/src/vs/toolchain/bake.vs':                          'the bake: it reads the frozen pair and the WAT objects it assembles',
     'vs/toolchain/vs1-freeze.vs':                           'the freeze: it rewrites the frozen pair\'s Export section and reads its manifest — '
                                                             'vs1_node.wasm, an input object, never the shipped artifact, a cut or a generation',
-    'vs/toolchain/vs1-freeze-check.vs':                     'the freeze\'s check: it reads the frozen pair\'s and the re-frozen pair\'s Export '
-                                                            'sections (vs.toolchain.wasm) — vs1_node.wasm, an input object, never the shipped '
-                                                            'artifact, a cut or a generation',
-    'vs/scripts/the-link/mint-check.py':                    'the mint\'s check (vs/toolchain/mint): it reads the previous and the minted pair\'s '
-                                                            'Export sections (wasmlite.py) — vs1_node.wasm, an input object; the generation it '
-                                                            'reads only by its code bodies and its .names file, never a section of it',
     'vs/scripts/check-symbol-fence':                        'the fence: names its own patterns',
     'vs/toolchain/fixtures/linktools/repo-deleted/vs/src/vs/analyzer.vs':
                                                             'not a read: a fixture, a copy of the corpus analyzer.vs; `export-name` is its local',
@@ -55,17 +52,33 @@ ALLOW = {
     'vs/toolchain/dwarf.vs':                                'the DWARF derivation (vs dwarf): refuses a module that already carries '
                                                             '`.debug_info`; its rows are the program\'s `sourceMappingURL` section, read '
                                                             'through vs.toolchain.sourcemap — source positions, never a symbol fact',
+    'vs/scripts/dsl-port-gate':                             'the port gate: it reads the Export section of the kernel module it just assembled '
+                                                            'from a wasm-DSL port (the kernel\'s own module, an input object) to hold it to the '
+                                                            'port\'s declared {:export …} names',
+    'vs/toolchain/kernel-assemble.vs':                      'THE FOLD\'s assembler: its export-name WRITES a kernel port module\'s Export section; '
+                                                            'it reads no shipped surface',
+    'vs/toolchain/eval-snap.vs':                            'the -e evaluator\'s snapshot: it rewrites the module it compiled from '
+                                                            'toolchain/eval-any.vs (an input object) and finds that module\'s entry by its export '
+                                                            'name, as an embedder calls an export',
+    'vs/src/vs/toolchain/invs_runner.vs':                   'the in-VS runner: it instantiates a jar\'s leg in-guest and calls the leg\'s exports '
+                                                            'by name, as an embedder does — the leg is an input object, never the shipped artifact',
 }
 
+def git(*a):
+    vs_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return subprocess.run(['git', '-C', vs_dir] + list(a), capture_output=True, text=True).stdout.strip()
+
 def main():
-    root = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True, cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
-    args = ['git', '-C', root, 'grep', '-l', '--untracked', '-F'] + [x for p in PATTERNS for x in ('-e', p)] + ['--', 'vs/scripts/**', 'scripts/**']
+    root, P = git('rev-parse', '--show-toplevel'), git('rev-parse', '--show-prefix')
+    here = lambda n: P + n[len('vs/'):] if n.startswith('vs/') else n
+    allow = {here(k): v for k, v in ALLOW.items()}
+    args = ['git', '-C', root, 'grep', '-l', '--untracked', '-F'] + [x for p in PATTERNS for x in ('-e', p)] + ['--', here('vs/scripts/**'), 'scripts/**']
     hits = set(subprocess.run(args, capture_output=True, text=True).stdout.split())
-    vs_args = ['git', '-C', root, 'grep', '-l', '--untracked', '-F'] + [x for p in VS_PATTERNS for x in ('-e', p)] + ['--'] + VS_SCOPE
+    vs_args = ['git', '-C', root, 'grep', '-l', '--untracked', '-F'] + [x for p in VS_PATTERNS for x in ('-e', p)] + ['--'] + [here(s) for s in VS_SCOPE]
     hits |= {h for h in subprocess.run(vs_args, capture_output=True, text=True).stdout.split() if h.endswith('.vs')}
-    out = sorted(h for h in hits if h not in ALLOW)
-    gone = sorted(f for f in ALLOW if not os.path.exists(os.path.join(root, f)))
-    quiet = sorted(f for f in ALLOW if f not in hits and f not in gone)
+    out = sorted(h for h in hits if h not in allow)
+    gone = sorted(f for f in allow if not os.path.exists(os.path.join(root, f)))
+    quiet = sorted(f for f in allow if f not in hits and f not in gone)
     print(f'SYMBOL-FENCE: {len(hits)} files use a reader of the export / name / custom sections · allowlisted {len(hits) - len(out)} · '
           f'outside the list {len(out)} · listed but gone {len(gone)} -> {"FAILED" if out or gone else "OK"}')
     for f in out: print(f'  OUTSIDE THE LIST: {f} — a tool reads the shipped surfaces; read the sealed table (vs.toolchain.symtab, '

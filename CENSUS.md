@@ -216,7 +216,8 @@ the same way — its reason is in `.splint.edn`'s header.
 ## 7. Out-of-stack surfaces, counted not skipped
 
 - JS (.js/.mjs/.cjs): 75 files. No fleet checker reads JS; the
-  repo's own gate is `scripts/check-js` (admission rule). dprint
+  repo's admission gate (`scripts/check-js`) retired with maintenance mode, 2026-12-04
+  (`docs/maintenance.md`). dprint
   covers Markdown + JSON in this campaign's docs leg.
 - Python: 296 files; shell: 282 files. The pinned fleet stack
   has no Python/shell leg; counted here so the gap is explicit.

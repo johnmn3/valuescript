@@ -24,7 +24,7 @@ VS="$(cd "$(dirname "$0")/.." && pwd)"
 # and the procedure files are docs/procedure.md, toolchain/… Nested (the VS tree as <repo>/vs inside a parent
 # repository): the files are vs/docs/procedure.md, vs/toolchain/… and the parent's CLAUDE.md / AGENTS.md. The layout
 # is read from git, never guessed: P is the VS tree's path inside its repository ("" standalone, "vs/" nested) and
-# REPO that repository's top level — the same reading as scripts/check-js. Outside any repository (an export) both
+# REPO that repository's top level. Outside any repository (an export) both
 # git reads fail, REPO stays the VS tree, and the origin/main read below answers UNKNOWN, as before.
 # MEASURED before this (2026-11-15, the standalone repository at e62199fce): REPO was always "$VS/..", which is not a
 # git repository there, so every run printed "fatal: not a git repository" and read PROCEDURE UNKNOWN.

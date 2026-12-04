@@ -155,7 +155,7 @@ if [ "${1:-}" = "--self-test" ]; then
   else echo "check-suite-hygiene self-test: --literal refused without naming the pointer: $(cat "$t/err")" >&2; bad=1; fi
   exit "$bad"
 fi
-# --list [VSROOT]: the one discovery of the headed test files, for the scoreboard (vs/scripts/gap-scoreboard reads it, it keeps no
+# --list [VSROOT]: the one discovery of the headed test files, for the scoreboard (it keeps no
 # second discovery): one line per file under test/, test-xfail/ (the same TESTRE set as C1.3/C2) and wasm-threads/tests/progs/*.vs that
 # carries the C2 header within its first 15 lines -- path relative to VSROOT, TAB, the gap ids, TAB, the constraints. Exit 0.
 if [ "${1:-}" = "--list" ]; then

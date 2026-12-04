@@ -1,0 +1,19 @@
+# pins.tsv — the toolchain versions this tree is built and measured with: the one place a pin is written. scripts/check-pins
+# holds every tool on PATH to its row and every version literal in the tooling and the entry docs to the pin (docs/maintenance.md).
+# Moving a pin is one commit: this row, every literal check-pins names, and the measurement that justifies the move.
+# Columns, tab-separated:
+#   tool  rule  version  probe  probe-pattern  literal-pattern
+# rule `=` is exact (the toolchain's flags of record and its measurements depend on it); `>=` a floor on the leading
+# components given. probe is run with a 5 s bound; probe-pattern's group 1 is the version it reports. literal-pattern's
+# group 1 is a version written in the text (empty: the tool is probed, its literals are not held).
+# clj-kondo, cljfmt and bb are the fleet's pins (AGENTS.md, "Tool versions are pinned"): copied here so the probe
+# holds them; the fleet moves them, this file follows.
+tool	rule	version	probe	probe-pattern	literal-pattern
+wasmtime	=	45.0.1	wasmtime --version	wasmtime (\d+\.\d+\.\d+)	\bwasmtime[- ]v?(\d+\.\d+\.\d+)
+wabt	=	1.0.39	wat2wasm --version	^(\d+\.\d+\.\d+)	\bwabt[@ -]v?(\d+\.\d+\.\d+)
+node	>=	22	node --version	^v(\d+)	
+python3	>=	3	python3 --version	Python (\d+)	
+javac	>=	21	javac -version	javac (\d+)	
+clj-kondo	=	2026.10.26	clj-kondo --version	(\d+\.\d+\.\d+)	
+cljfmt	=	0.16.6	cljfmt --version	(\d+\.\d+\.\d+)	
+bb	>=	1.12.205	bb --version	(\d+\.\d+\.\d+)	

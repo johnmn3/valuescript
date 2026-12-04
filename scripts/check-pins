@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+# check-pins — the toolchain is the pinned one, and the tree says so in one voice. A tier-1 check (docs/maintenance.md):
+# python3 and git, plus one `--version` call per tool present (each bounded at 5 s); compiles nothing. The phantom-defect
+# rule's TOOLS step (re-derive a defect only after printing the versions the run used) made into a check: a run on an
+# unpinned engine is reported here, before it becomes a defect report. Two fixed rules over toolchain/pins.tsv:
+#
+#   PROBE    a pinned tool that is on PATH reports a version its row allows (`=` exact, `>=` a floor). wabt is looked
+#            for as wat2wasm on PATH, then in node_modules/.bin (docs/build.md, "What you need"). A tool that is absent
+#            is printed as ABSENT and does not fail: a box without wasmtime can still commit a doc edit; what runs the
+#            build on it is what the pin governs.
+#   LITERAL  every version literal of a row with a literal-pattern — in the tooling (scripts/, bin/, toolchain/,
+#            term/, hosts/, test-hosts/, .github/; a .md there only when it is a README.md; toolchain/fixtures/ is
+#            fixture data) and in the entry docs (CLAUDE.md, AGENTS.md, README.md, docs/build.md, docs/procedure.md) —
+#            equals the pin. A line that carries a YYYY-MM-DD date is a dated measurement and keeps the version it was
+#            measured on. MEASURED 2026-12-04: 22 wasmtime and 30 wabt literals held (dated lines aside), all on the pin.
+#
+# Prints one line per tool and per failure, then `CHECK-PINS: OK (…)` or `CHECK-PINS: FAILED (<count>)`. Exit 0 / 1.
+# Run as `python3 -I scripts/check-pins`.
+import os, re, shlex, shutil, subprocess, sys
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PINS = os.path.join(VS, 'toolchain', 'pins.tsv')
+TOOLING = ('scripts/', 'bin/', 'toolchain/', 'term/', 'hosts/', 'test-hosts/', '.github/')
+ENTRY = ('CLAUDE.md', 'AGENTS.md', 'README.md', 'docs/build.md', 'docs/procedure.md')
+DATED = re.compile(r'\b20\d\d-\d\d-\d\d\b')
+
+
+def allows(rule, pin, got):
+    want = [int(x) for x in pin.split('.')]
+    have = [int(x) for x in got.split('.')][:len(want)]
+    return have == want if rule == '=' else have >= want
+
+
+def read_pins(bad):
+    rows = []
+    for n, line in enumerate(open(PINS, encoding='utf-8'), 1):
+        if line.startswith('#') or not line.strip() or line.startswith('tool\t'):
+            continue
+        f = line.rstrip('\n').split('\t')
+        if len(f) != 6 or f[1] not in ('=', '>=') or not re.fullmatch(r'\d+(?:\.\d+)*', f[2]):
+            bad.append('pins.tsv:%d: want tool, rule (= or >=), a dotted version, probe, probe-pattern, literal-pattern' % n)
+            continue
+        rows.append(dict(zip(('tool', 'rule', 'version', 'probe', 'probe_re', 'literal_re'), f)))
+    return rows
+
+
+def probe(row):
+    argv = shlex.split(row['probe'])
+    exe = shutil.which(argv[0])
+    if exe is None and argv[0] == 'wat2wasm':
+        local = os.path.join(VS, 'node_modules', '.bin', 'wat2wasm')
+        exe = local if os.access(local, os.X_OK) else None
+    if exe is None:
+        return None, None
+    try:
+        r = subprocess.run([exe] + argv[1:], capture_output=True, text=True, timeout=5)
+        out = (r.stdout + r.stderr).strip()
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return exe, 'ERROR %s' % e
+    m = re.search(row['probe_re'], out, re.M)
+    return exe, (m.group(1) if m else 'UNREADABLE %r' % out[:80])
+
+
+def main():
+    bad = []
+    rows = read_pins(bad)
+    notes = []
+    for row in rows:
+        exe, got = probe(row)
+        pin = '%s%s' % (row['rule'], row['version'])
+        if exe is None:
+            print('PIN %-9s %-8s ABSENT (not on PATH)' % (row['tool'], pin)); notes.append('%s absent' % row['tool'])
+        elif not re.fullmatch(r'\d+(?:\.\d+)*', got):
+            bad.append('PROBE   %s: %s answered %s' % (row['tool'], exe, got))
+        elif not allows(row['rule'], row['version'], got):
+            bad.append('PROBE   %s: %s reports %s, the pin is %s (toolchain/pins.tsv)' % (row['tool'], exe, got, pin))
+        else:
+            print('PIN %-9s %-8s %s (%s)' % (row['tool'], pin, got, exe))
+
+    tracked = [p for p in subprocess.run(['git', '-C', VS, 'ls-files'], capture_output=True, text=True).stdout.split('\n') if p]
+    scope = [p for p in tracked if p in ENTRY or (p.startswith(TOOLING) and not p.startswith('toolchain/fixtures/')
+                                                   and p != 'toolchain/pins.tsv'
+                                                   and (not p.endswith('.md') or os.path.basename(p) == 'README.md'))]
+    held = [(row, re.compile(row['literal_re'], re.I)) for row in rows if row['literal_re']]
+    counts = {row['tool']: 0 for row, _ in held}
+    for p in scope:
+        try:
+            text = open(os.path.join(VS, p), encoding='utf-8').read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for n, line in enumerate(text.split('\n'), 1):
+            if DATED.search(line):
+                continue
+            for row, rx in held:
+                for m in rx.finditer(line):
+                    counts[row['tool']] += 1
+                    if m.group(1) != row['version']:
+                        bad.append('LITERAL %s:%d: %s %s, the pin is %s (toolchain/pins.tsv)' % (p, n, row['tool'], m.group(1), row['version']))
+
+    for b in bad:
+        print(b)
+    if bad:
+        print('CHECK-PINS: FAILED (%d)' % len(bad))
+        return 1
+    held_s = ', '.join('%d %s' % (c, t) for t, c in counts.items())
+    print('CHECK-PINS: OK (literals on the pin: %s%s)' % (held_s, '; ' + ', '.join(notes) if notes else ''))
+    return 0
+
+
+sys.exit(main())

@@ -49,8 +49,8 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
    stale set by file and family (`vs build --plan` prints it and stops), harvests every stale corpus file through
    `toolchain/session-start.vs` under the native host beside the kernel ports' re-encode, and checks again; it ends
    `stale 0 · doubled 0` or exits 1. The harvest writes the records a file mint would (model-migration FAST PATH step 4;
-   MEASURED 2026-11-18, `core.vs` with one form edited: 22.3 s, the edited record and its stamps byte-equal to a file
-   mint's 228.1 s; every caller built against an edited form recompiles with it — its closure over the `built/` stamps).
+   MEASURED 2026-11-18, `core.vs` with one form edited: [price:harvest-form], the edited record and its stamps
+   byte-equal to a file mint's [price:mint-file]; every caller built against an edited form recompiles with it — its closure over the `built/` stamps).
    The file mint is not a lane's harvest; it is the landing's re-mint (core / universe / a family) [price:mint-file]:
    `vs build mint <vs-tree> <cwd> <work> <out-root> [--builder <wasm>] [--into-existing] [--serial] core|universe|<path>=<logical>`
    (the default builder is the shipped pair), and the eve family's is `vs build eve-mint <vs-tree>
@@ -79,7 +79,7 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
      known, the records of one layout family (`toolchain/records.vs family <root> <value|collection>`) when the change
      is that family's.
    - A builder's records are sound only if the four witnesses read as expected on a pair linked from them
-     (`docs/build-system/09-build-recipes.md`, Recipe B); a clean records check says the tree is one lineage by
+     (`atom.broker@399c0d854:docs/build-system/09-build-recipes.md`, Recipe B); a clean records check says the tree is one lineage by
      rule, not that the lineage's builder emits sound code — that is the witnesses' question.
 6. **Push small.** The commit is the edited source files + the changed record files. Nothing else.
 7. **A lane does not build a pair.** No cut, no link, no land, no bake, no battery, no whole suite in a lane: a lane's

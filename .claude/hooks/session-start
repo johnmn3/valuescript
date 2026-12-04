@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# SessionStart hook (.claude/settings.json) — maintenance mode's session setup (docs/maintenance.md): wire the
+# every-commit tier into git (scripts/install-git-hooks: core.hooksPath = .githooks) and say whether this branch builds
+# by main's current procedure (scripts/check-procedure-current: CURRENT, STALE with the commits to merge, or UNKNOWN
+# offline). Its output is the session's first context. It never blocks a session: every step's failure is printed.
+cd "${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}" || exit 0
+bash scripts/install-git-hooks 2>&1 || echo "session-start: install-git-hooks failed (above); commits run no tier-1 checks until it is fixed"
+bash scripts/check-procedure-current 2>&1 || true
+exit 0

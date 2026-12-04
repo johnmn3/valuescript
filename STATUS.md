@@ -24,9 +24,9 @@ quota-truncated first checkout was restored with `git reset --hard`).
   test-xfail 17, test-kernels 8, specs 6, test-fixtures 5,
   hosts 3, test-browser 2, test-cljs-thread 1, ex 1, deps.edn 1).
 - JS (.js/.mjs/.cjs): 75 — bench references, admitted host wrappers,
-  the bench geomean harness. The repo's own JS gate is
-  scripts/check-js (admission rule); the fleet tool that applies is
-  dprint (JSON/Markdown legs). No kondo/Splint/cljfmt surface exists
+  the bench geomean harness. The repo's JS admission gate
+  (scripts/check-js) retired with maintenance mode, 2026-12-04
+  (docs/maintenance.md); the fleet tool that applies is dprint (JSON/Markdown legs). No kondo/Splint/cljfmt surface exists
   for JS — recorded honestly in CENSUS.md.
 - Python 296, shell 282: toolchain sources; no fleet checker applies
   (the pinned stack has no py/sh leg) — counted in CENSUS.md as

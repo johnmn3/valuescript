@@ -2,20 +2,27 @@
 # check-prices — a build price is a ledger row or it is nothing. Reads:
 #   - vs/toolchain/prices.tsv, the ledger: every row has five tab-separated fields, a number of seconds (whole, or
 #     decimal for a sub-second leg — a measurement is never rounded to fit this parser), a YYYY-MM-DD date and a source
-#     naming a file of this repository that exists (a receipt a reader can open)
+#     naming a file of this repository that exists (a receipt a reader can open), or a receipt pinned in the repository
+#     vs/ was split from — atom.broker@<commit>:<path>, 9 to 40 hex digits (opened there with git show; not fetched)
 #   - the procedure corpus — vs/docs/procedure.md whole, and the build-procedure pointer sections of root CLAUDE.md and
 #     root AGENTS.md: every duration written there ("~6 min", "45 s", "3.2 h", "8m13s") is a ledger reference
 #     `[price:<leg>]` instead, and every `[price:<leg>]` names a row
 # Prints one line per failure and `CHECK-PRICES: OK (<rows> rows, <refs> references)` or `CHECK-PRICES: FAILED`;
-# exit 0 / 1. A pre-commit gate (scripts/pre-commit-gates). Run as `python3 -I vs/scripts/check-prices`.
-import glob, os, re, sys
+# exit 0 / 1. A tier-1 check (.githooks/pre-commit, docs/maintenance.md). Run as `python3 -I scripts/check-prices`.
+import glob, os, re, subprocess, sys
 
 VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = os.path.dirname(VS)
+# The layout is read from git, never guessed (as scripts/check-procedure-current reads it): REPO is the repository's top
+# level and P the VS tree's path inside it ("" standalone, "vs/" nested). 2026-12-04: REPO was VS's parent, which is not a
+# repository when vs/ stands alone — the check died reading ../CLAUDE.md.
+_git = lambda *a: subprocess.run(['git', '-C', VS] + list(a), capture_output=True, text=True).stdout.strip()
+REPO = _git('rev-parse', '--show-toplevel') or VS
+P = _git('rev-parse', '--show-prefix')
 LEDGER = os.path.join(VS, 'toolchain', 'prices.tsv')
 DURATION = re.compile(r'(?<![\w.:/-])~?\d[\d,.]*\s*(?:ms|s|sec|secs|seconds?|min|mins|minutes?|h|hr|hrs|hours?)\b'
                       r'|\b\d+m\d+s\b|\b\d+h\d+m\b', re.I)
 REF = re.compile(r'\[price:([a-z0-9-]+)\]')
+PINNED = re.compile(r'\batom\.broker@[0-9a-f]{9,40}:[\w./*-]+\.(?:md|txt|tsv|log)')
 # the pointer sections: from the heading to the next heading of the same or a higher level
 SECTIONS = [('CLAUDE.md', '### The build procedure'), ('AGENTS.md', '## The build procedure'),
             ('AGENTS.md', '### The division, the collation flow, the landing')]
@@ -35,11 +42,13 @@ def ledger():
             bad.append('prices.tsv:%d: %s: seconds %r is not a number (whole or decimal)' % (n, leg, secs))
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
             bad.append('prices.tsv:%d: %s: measured %r is not a date' % (n, leg, date))
-        names = re.findall(r'[\w./*-]+\.(?:md|txt|tsv|log)', source)
-        found = False
+        pinned = PINNED.findall(source)
+        names = re.findall(r'[\w./*-]+\.(?:md|txt|tsv|log)', PINNED.sub('', source))
+        found = bool(pinned)
         for name in names:
+            spellings = [name] + ([P + name[len('vs/'):]] if name.startswith('vs/') else [])
             for base in ('', 'docs/port-gap-closure/coordination/reports/'):
-                found = found or bool(glob.glob(os.path.join(REPO, base + name)))
+                found = found or any(glob.glob(os.path.join(REPO, base + n)) for n in spellings)
         if not found:
             bad.append('prices.tsv:%d: %s: no receipt in this repository (source %r names no file that exists)' % (n, leg, source))
         if leg in rows:
@@ -50,7 +59,8 @@ def ledger():
 
 def corpus():
     yield 'vs/docs/procedure.md', open(os.path.join(VS, 'docs', 'procedure.md'), encoding='utf-8').read().split('\n'), 1
-    for name, head in SECTIONS:
+    # the pointer sections live in the parent repository's root files; a standalone VS tree has no parent to point from
+    for name, head in (SECTIONS if P else []):
         lines = open(os.path.join(REPO, name), encoding='utf-8').read().split('\n')
         starts = [i for i, l in enumerate(lines) if l.startswith(head)]
         if not starts:

@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+# check-refs — what an agent or a reader is told to open exists. A tier-1 check (docs/maintenance.md): python3 and git
+# only, compiles nothing, under a second. Three fixed rules, no baseline:
+#
+#   LINK    every relative markdown link — [text](path) or ![alt](path), outside fenced code — in every tracked .md file
+#           names a file or directory of this tree (the #anchor and ?query are dropped; a scheme URL, a bare #anchor and
+#           an <autolink> are not paths)
+#   ENTRY   in the entry documents (ENTRY below: the files CLAUDE.md sends an agent to before it works), every
+#           `backticked` token that is a path rooted at a top-level entry of this tree — spelled as is, or with the
+#           nested spelling's `vs/` prefix — exists, or is a build output git ignores (`spike/…/out/vs`)
+#   CONFIG  every root-anchored path in the agent and hook configuration (.claude/settings.json, .mcp.json,
+#           .githooks/*) exists — the class of rot that left a parent repository's .mcp.json pointing both servers at
+#           a deleted tree
+#
+# A path in another repository is written qualified and is not read here: `eve:src/eve/atom.cljc`,
+# `atom.broker@399c0d854:docs/…`, `1b37d45e:src/vs/core.js`. Dated reports outside ENTRY are history: only their
+# markdown links are held (MEASURED 2026-12-04: 153 backticked paths in docs/*.md name files later moved or deleted;
+# rewriting history to pass is not the rule's point).
+#
+# Prints one line per failure, then `CHECK-REFS: OK (<n> links, <m> entry paths, <k> config paths)` or
+# `CHECK-REFS: FAILED (<count>)`. Exit 0 / 1. Run as `python3 -I scripts/check-refs`.
+import json, os, re, subprocess, sys
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ENTRY = ['CLAUDE.md', 'AGENTS.md', 'README.md', 'docs/procedure.md', 'docs/architecture.md', 'docs/memory-model.md',
+         'docs/contention-domains.md', 'docs/maintenance.md']
+CONFIG = ['.claude/settings.json', '.mcp.json']
+LINK = re.compile(r'!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
+TICK = re.compile(r'`([^`\s]+)`')
+PATHISH = re.compile(r'[\w.\-/]+')
+CONFIG_PATH = re.compile(r'(?:\$\{?CLAUDE_PROJECT_DIR\}?/|\$TOP/|"\$TOP"/|\./)?((?:[\w.-]+/)+[\w.-]+/?)')
+
+
+def git(*a):
+    return subprocess.run(['git', '-C', VS] + list(a), capture_output=True, text=True).stdout
+
+
+def main():
+    tracked = [p for p in git('ls-files').split('\n') if p]
+    top = {p.split('/')[0] for p in tracked}
+    bad, unresolved = [], []
+    exists = lambda p: os.path.exists(os.path.join(VS, p.rstrip('/')))
+
+    def rooted(token):
+        t = token.rstrip('.,;:')
+        if not PATHISH.fullmatch(t) or '/' not in t:
+            return None
+        t = t[3:] if t.startswith('vs/') and t[3:].split('/')[0] in top else t
+        return t if t.split('/')[0] in top else None
+
+    n_links = 0
+    for f in (p for p in tracked if p.endswith('.md')):
+        try:
+            text = open(os.path.join(VS, f), encoding='utf-8').read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        fence = False
+        for n, line in enumerate(text.split('\n'), 1):
+            if line.lstrip().startswith(('```', '~~~')):
+                fence = not fence
+                continue
+            if fence:
+                continue
+            for m in LINK.finditer(line):
+                target = m.group(1)
+                if re.match(r'[a-z][a-z0-9+.-]*:', target, re.I) or target.startswith(('#', '<')):
+                    continue
+                path = target.split('#')[0].split('?')[0]
+                if not path:
+                    continue
+                n_links += 1
+                full = path.lstrip('/') if path.startswith('/') else os.path.normpath(os.path.join(os.path.dirname(f), path))
+                if not exists(full):
+                    bad.append('LINK    %s:%d: (%s) names nothing in this tree' % (f, n, target))
+
+    n_entry = 0
+    for f in ENTRY:
+        if not exists(f):
+            bad.append('ENTRY   %s: an entry document is missing' % f)
+            continue
+        fence = False
+        for n, line in enumerate(open(os.path.join(VS, f), encoding='utf-8').read().split('\n'), 1):
+            if line.lstrip().startswith(('```', '~~~')):
+                fence = not fence
+            for m in TICK.finditer(line):
+                p = rooted(m.group(1))
+                if p is None:
+                    continue
+                n_entry += 1
+                if not exists(p):
+                    unresolved.append(('ENTRY   %s:%d: `%s` names nothing in this tree' % (f, n, m.group(1)), p))
+
+    n_config = 0
+    hooks = sorted(p for p in tracked if p.startswith('.githooks/'))
+    for f in CONFIG + hooks:
+        if not exists(f):
+            continue
+        text = open(os.path.join(VS, f), encoding='utf-8').read()
+        if f.endswith('.json'):
+            try:
+                json.loads(text)
+            except ValueError as e:
+                bad.append('CONFIG  %s: not JSON (%s)' % (f, e))
+                continue
+        for n, line in enumerate(text.split('\n'), 1):
+            if f in hooks and line.lstrip().startswith('#'):
+                continue
+            for m in CONFIG_PATH.finditer(line):
+                p = rooted(m.group(1))
+                if p is None:
+                    continue
+                n_config += 1
+                if not exists(p):
+                    bad.append('CONFIG  %s:%d: %s names nothing in this tree' % (f, n, m.group(1)))
+
+    if unresolved:   # a build output the tree ignores is a product, named on purpose (one git call for all of them)
+        out = subprocess.run(['git', '-C', VS, 'check-ignore', '--no-index', '--stdin'], input='\n'.join(p for _, p in unresolved),
+                             capture_output=True, text=True).stdout.split('\n')
+        ignored = {p for p in out if p}
+        bad += [line for line, p in unresolved if p not in ignored]
+
+    for b in bad:
+        print(b)
+    if bad:
+        print('CHECK-REFS: FAILED (%d)' % len(bad))
+        return 1
+    print('CHECK-REFS: OK (%d links, %d entry paths, %d config paths)' % (n_links, n_entry, n_config))
+    return 0
+
+
+sys.exit(main())

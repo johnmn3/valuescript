@@ -16,10 +16,10 @@ ex/hello ex/lib ex/caps`, with each step under `timeout 180`.
 Run 1's failure is the cold-cache effect re-derived in [HANG-CAPS-VS-RUN.md](HANG-CAPS-VS-RUN.md). The relink left every
 compile cache cold, and a cold `vs run` of hello took longer than the 3-min cap. The cap is not raised. **This is open for
 the fresh-machine gate:** a machine with no ~/.cache/vs, or any machine right after a relink, can hit it on the first step.
-Owner: the compiler/toolchain seat (cold compile time). Logs: [walkthrough-3/](walkthrough-3/).
+Owner: the compiler/toolchain seat (cold compile time). Logs: `walkthrough-3/` (a run directory, not kept in the tree).
 
 ## Run 3: integration 6aff6fd6b5 merged (a7250dda8b), 14:34–14:35 ET, load 18 → 16
 
 check-build-gen-fresh PASS x2 (build-gen 550, build-starlark 55). The records tree b244186346 is the same as at be02501046
 (records 18747 · stale 0 · doubled 0 stands). check-examples **3/3 PASS** (hello 4/4, lib 6/6, caps 13/13), 79 s. Log:
-[walkthrough-3/run3-on-6aff6fd6b5.log](walkthrough-3/run3-on-6aff6fd6b5.log).
+`walkthrough-3/run3-on-6aff6fd6b5.log`.

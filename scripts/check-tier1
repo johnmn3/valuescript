@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# check-tier1 — maintenance mode's every-commit tier (docs/maintenance.md): the checks that compile nothing, need only
+# python3, bash and git, and finish in seconds. Run by .githooks/pre-commit (scripts/install-git-hooks wires it) and by
+# the agent's Stop hook on a dirty tree (.claude/settings.json); run it by hand the same way: `bash scripts/check-tier1`.
+#
+# Every check is a plain pass/fail rule over the working tree, no baseline. The checks run in parallel (each is light:
+# the slowest, check-compiler-lints, reads the corpus in ~4.5 s); one PASS / FAIL row per check, a failing check's own
+# output after the table, then `TIER1: GREEN` (exit 0) or `TIER1: RED` (exit 1).
+#
+#   check-refs               links and entry-doc paths name files that exist; agent and hook config names real scripts
+#   check-tree-hygiene       build outputs are tracked only in their homes (the records tree, the shipped pair, fixtures)
+#   check-pins               tools on PATH are the pinned versions; version literals agree with toolchain/pins.tsv
+#   check-prices             a build price is a ledger row: toolchain/prices.tsv is well formed, procedure.md cites it
+#   check-imports            the shipped builder and core import WASI and nothing else, as their manifests and
+#                            docs/abi.md say (read from the bytes; a product contract, and cheap enough to hold here)
+#   check-intern-table       the intern table and the core-var roster keep the shape the compiler reads
+#   check-core-roster        every core-var roster row has a server, or is declared in .core-roster-unserved
+#   check-member-arity       no corpus member takes more than eight fixed parameters (the calling convention's limit)
+#   check-compiler-lints     the compiler's own lint rules over the corpus (keyword identity, capture, arity)
+#   check-extcid-consts      extcid.vs's layout constants are defined once, with one value
+#   check-keep-list          the link's keep-list names exported kernel symbols with the right lengths
+#   check-dsl-one-definition the wasm DSL's surface is defined once
+#   check-symbol-fence       tools read symbol facts from the sealed table, never from a shipped module's surfaces
+#   check-js-roster          the js/ names a program may spell are exactly the names the runtime serves, in both legs
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$VS" || exit 2
+CHECKS=(check-refs check-tree-hygiene check-pins check-prices check-imports check-intern-table check-core-roster check-member-arity
+        check-compiler-lints check-extcid-consts check-keep-list check-dsl-one-definition check-symbol-fence
+        check-js-roster)
+out="$(mktemp -d "${TMPDIR:-/tmp}/vs-tier1.XXXXXX")" || exit 2
+trap 'rm -rf "$out"' EXIT
+
+for c in "${CHECKS[@]}"; do
+  case "$(head -1 "scripts/$c")" in
+    *python3*) run=(python3 -I "scripts/$c") ;;
+    *)         run=(bash "scripts/$c") ;;
+  esac
+  ( "${run[@]}" > "$out/$c.log" 2>&1; echo $? > "$out/$c.rc" ) &
+done
+wait
+
+fail=0
+for c in "${CHECKS[@]}"; do
+  rc="$(cat "$out/$c.rc" 2>/dev/null || echo 2)"
+  if [ "$rc" = 0 ]; then printf 'PASS  %s\n' "$c"; else printf 'FAIL  %s (exit=%s)\n' "$c" "$rc"; fail=1; fi
+done
+for c in "${CHECKS[@]}"; do
+  [ "$(cat "$out/$c.rc" 2>/dev/null || echo 2)" = 0 ] || { printf -- '--- %s ---\n' "$c"; tail -n 40 "$out/$c.log"; }
+done
+if [ "$fail" -ne 0 ]; then echo 'TIER1: RED'; exit 1; fi
+echo 'TIER1: GREEN'

@@ -1,20 +1,19 @@
 #!/usr/bin/env bash
 # gate-battery — the static gates over the vs/ tree, one exit code. Every gate is a plain pass/fail check over the
-# committed tree (no shrink-only baseline; gate 12's declared list is a plain list that fails when it goes stale). Gates 1-7 and 9 run in seconds and, but for gate 5, none compiles
+# committed tree (no shrink-only baseline; gate 12's declared list is a plain list that fails when it goes stale). Gates 2, 3, 5-7 and 9 run in
+# seconds and, but for gate 5, none compiles
 # ValueScript (check-abi compiles the symtab tool, vs/toolchain/symtab.vs, to read the table's flags — ~3 s;
 # check-import-dag assembles the six WATs and has wasmtime compile each module, to read them through the pinned
 # toolchain); gate 8 compiles one driver and emits the six kernel modules from their DSL ports (~45 s); gate 10
 # compiles its check (vs/toolchain/core-minimal.vs) and one one-form program with the shipped builder, and links the
 # program over the shipped core (seconds); gate 11 reads every tracked .vs/.cljc file's ns forms (~8 s, python3 only).
 # The battery
-# prints one PASS / FAIL row per gate, the artifact's freshness line and the JavaScript check, then `RESULT: GREEN`
-# (exit 0) or `RESULT: RED` (exit 1).
+# prints one PASS / FAIL row per gate and the artifact's freshness line, then `RESULT: GREEN` (exit 0) or `RESULT: RED`
+# (exit 1). Gate numbers are names: 1 (check-wasm-ratchet) and 4 (check-js), the JS-elimination ratchets, were
+# retired with maintenance mode (2026-12-04, docs/maintenance.md) and their numbers are not reused.
 #
-#   1 check-wasm-ratchet   no JavaScript under src/vs and no registered __vs_* bridge
 #   2 check-intern-table   the intern table and the core-var roster keep the shape the compiler reads
 #   3 check-imports        the shipped artifacts import WASI and nothing else, and their manifests agree
-#   4 check-js             every JavaScript file in the tree (extensionless node launchers included) lives under
-#                          a directory the rule in scripts/check-js admits (none under src/vs, none generated)
 #   5 check-abi            the shipped artifact exports memory + _start and carries no custom section, and its table
 #                          (read by the symtab tool) is not flagged probe
 #   6 check-symbol-fence   tools read symbol facts from the sealed table, never from the shipped surfaces
@@ -86,10 +85,8 @@ run_gate_if() {
   if [ -f "$script" ]; then run_gate "$@"; else RESULTS+=("SKIP  $1 (skipped: not in this export)"); fi
 }
 
-run_gate "1 check-wasm-ratchet"  bash scripts/check-wasm-ratchet
 run_gate "2 check-intern-table"  bash scripts/check-intern-table
 run_gate "3 check-imports"       python3 scripts/check-imports
-run_gate_if scripts/check-js "4 check-js"            bash scripts/check-js
 run_gate "5 check-abi"           python3 scripts/check-abi
 run_gate "6 check-symbol-fence"  python3 scripts/check-symbol-fence
 run_gate "7 check-import-dag"    python3 scripts/check-import-dag
@@ -108,12 +105,6 @@ printf "\n=== gate battery ===\n"
 printf '%s\n' "${RESULTS[@]}"
 bash scripts/check-artifact-freshness 2>/dev/null | grep '^ARTIFACT-FRESHNESS' \
   || printf 'ARTIFACT-FRESHNESS: (check-artifact-freshness did not produce its line)\n'
-if [ -f scripts/check-js ]; then
-  bash scripts/check-js 2>/dev/null | grep '^CHECK-JS' \
-    || printf 'CHECK-JS: (check-js did not produce its line)\n'
-else
-  printf 'CHECK-JS: skipped: not in this export\n'
-fi
 
 if [ "$fail" -ne 0 ]; then
   printf 'RESULT: RED\n'

@@ -35,7 +35,6 @@ clojure.lang.BigInt	resolves	class clojure.lang.BigInt
 *test-results*	resolves	class clojure.lang.AFunction
 use-fixtures	no-member	RUN-TRIP form 0 use-fixtures
 nthnext	resolves	RUN-TRIP form 0 throw {:vs-type "clojure.lang.ArityException", :message "Wrong number of args (1) passed to a fn"}
-nthrest	resolves	RUN-TRIP form 0 throw {:vs-type "clojure.lang.ArityException", :message "Wrong number of args (1) passed to a fn"}
 cljs.core.UUID	resolves	class cljs.core.UUID
 *print-length*	resolves	
 *print-level*	resolves	
