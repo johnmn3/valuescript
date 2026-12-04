@@ -1,0 +1,11 @@
+# scripts/tier3 soak (bin/vs run test/perf/soak.vs, on the mesh: the native front) over the landed pair ce42d7d8ed8610d0 at e28f4f4a3d3, 2026-12-04, this box (4 cores, 16 GB). Wall 160 s: FAIL, -> LEAKS.
+# The plateau holds (late 57,598 <= early 57,969 + 5%); emptying the atom leaves end - base = 25,012 blocks live (the bound is 2,000). The open defect 'The soak leaks' of docs/maintenance.md, measured before under plain wasmtime.
+start 05:13:01 AM ET at e28f4f4a3d3
+tier3: logs in /tmp/claude-0/s/718550344996/scratchpad/meas/tier3-soak
+FAIL  soak  SOAK: rounds=24 swaps=144000 base=31036 early=57969 late=57598 end=56048 -> LEAKS  (160s)
+TIER3: RED
+EXIT 1 wall 160s end 05:15:41 AM ET
+--- soak.log ---
+SOAK: rounds=24 swaps=144000 base=31036 early=57969 late=57598 end=56048 -> LEAKS
+SOAK-SAMPLES: [31112 36502 40290 41069 44235 45274 47392 49564 55118 55764 56382 54951 57969 57696 57598 55709 54753 56039 55679 54243 54224 55617 55004 54701 56165]
+RUN-TRIP form 59 throw #error {  :cause "soak LEAKS"  :data {:base 31036, :early 57969, :late 57598, :end 56048}  :via  [{:type clojure.lang.ExceptionInfo    :message "soak LEAK
