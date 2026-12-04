@@ -291,7 +291,8 @@ the atom itself each time) applies the fn 1,001 times and throws `IllegalStateEx
 exhausted" -- it never answers a number. A lost attempt's candidate is kept, not released: the fn may have built it from
 blocks held anywhere, and its caller may hold the value it answered. `swap-vals!` answers the winning attempt's
 `[old new]`; `reset-vals!` the version it replaced, read after the validator ran. `compare-and-set!` is one CAS, not a
-compare then a write: the compare is by value (`=`), the CAS is on the version it compared, so a validator that writes
+compare then a write: the compare is identity, as Clojure's (`identical?`; D75, decided inside the kernel CAS —
+core.vs `prog-h-state-cas-once`), so an equal-but-rebuilt expected value answers false, and a validator that writes
 the atom during validation makes it answer false. A won CAS advances the retire epoch exactly once; a lost attempt not
 at all. `set-validator!` refuses a validator the atom's current value fails (`IllegalStateException`, nothing
 installed) and a non-fn (`ClassCastException`); `nil` uninstalls. A watch value is any value: each committed write

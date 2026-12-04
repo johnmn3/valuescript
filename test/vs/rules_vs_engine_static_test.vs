@@ -81,7 +81,10 @@
     (testing d (is (not (str/includes? build-code d)))))
   (testing "the C finds its sources beside itself when none is compiled in"
     (is (str/includes? (slurp (str AOT "vs.c")) "self_locate(self_aot, self_root)"))
-    (is (str/includes? (slurp (str AOT "vs-aot.c")) "return *SELF_AOT ? SELF_AOT : \".\";"))
+    ;; vs-aot.c asks its own directory's parent first since 2665f33e8 (a digest-pinned vs-aot compiled with a builder's
+    ;; -DVS_AOT_DIR must not read the builder's tree); this pin read the older `return *SELF_AOT ? SELF_AOT : ".";`
+    ;; until 2026-12-04
+    (is (str/includes? (slurp (str AOT "vs-aot.c")) "if (*SELF_AOT) return SELF_AOT;"))
     (is (str/includes? (slurp (str AOT "vs-embed-native.c")) "if (*VSEN_AOT_DIR) snprintf(aot_dir"))))
 
 (defn- module-sha
