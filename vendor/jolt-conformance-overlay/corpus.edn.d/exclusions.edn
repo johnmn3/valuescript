@@ -273,6 +273,12 @@
    :status :re-expect
    :expected "[\"ffffffffffffffff\" \"FFFFFFFFFFFFFF01\" \"1777777777777777777777\" \"ffffffffffffff00\" \"fffffffffffffed4\"]"
    :reason "JVM Clojure's format follows the JDK: a negative long formats at full 64-bit width. The corpus expects jolt's narrowest-width renderings; VS follows the JDK, as JVM Clojure does (verified on current main 2026-10-26: VS answers exactly the vector re-expected here). Re-expect to the JDK answers per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c6010
+  {:suite "numbers / unsigned string conversions"
+   :label "past 64 bits it is a signed magnitude, not a wrap"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) refuses a BigInt under %x: clojure.core/format is String/format, and the JDK's Formatter takes a java.math.BigInteger, which clojure.lang.BigInt is not - IllegalFormatConversionException \"x != clojure.lang.BigInt\". The corpus's own comment above the row says so (\"Reference Clojure's format rejects a BigInt for %x outright, so this row is jolt-only\") while marking it :common. VS throws as the JVM does since 2026-12-04 (core.vs prog-h-fmt-print; test/vs/pkt_c1_format_test.vs). Re-expect :throws, the Oct 26 2026 disposition's rule (John's UP1 rulings: JVM Clojure 1.12.0 is the ground truth)."}
   ;; c6164
   {:suite "maps / array-map 1.13"
    :label "into {} promotes to hash at 9 entries even with keyword keys"

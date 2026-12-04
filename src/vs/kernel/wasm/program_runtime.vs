@@ -23600,7 +23600,11 @@
            ;; items of the hook " vs-jview" (java.util.AbstractCollection's -items) when the hook is set and answers other
            ;; than the shim itself. MEASURED before (the landed pair 39fe89e4f): sort, sort-by, frequencies, set, apply,
            ;; zipmap, reverse, last, concat, mapv, transduce of an ArrayList walked the shim's own [:state …] [:vs-type …]
-           (wasm/when (wasm/zero? (typed_kind c))
+           ;; A SORTED map is asked nothing (core.vs prog-h-uuid?'s F13 rule): its lookup runs the program's comparator on
+           ;; :vs-type and its keys. MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): (seq (sorted-map-by > 1 2 3 4))
+           ;; threw "class clojure.lang.Keyword cannot be cast to class java.lang.Number" (fin_u8_sorted_by_test,
+           ;; gap_coll_c1_comparator_rows_test, gap_coll_c4_sorted_enumeration_test)
+           (wasm/when (wasm/bit-and (wasm/zero? (typed_kind c)) (wasm/zero? (sortedp c)))
              (wasm/set! sk (k7_hmget c (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
              (wasm/when (wasm/zero? (nilp sk))
                (wasm/set! sk (vars/vr-find-str (mklit (wasm/i64-const "0x6569766a2d737620") (wasm/i64-const "0x77") 9)))   ;; " vs-jview"
@@ -25371,6 +25375,8 @@
      (wasm/defn- throwablep [x]
        (wasm/let [t 0]
          (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
+         ;; a sorted map is no throwable, and its lookup would run the program's comparator on :vs-type (pitems' rule)
+         (wasm/when (sortedp x) (wasm/return 0))
          (wasm/set! t (vs1_get3 x (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
          (wasm/bit-and (wasm/>u t 65535) (kernel/string_is_string t))))
      (wasm/defn f916 {:export "prog:ex-message/1"} [e]
@@ -26006,8 +26012,8 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))))
      ;; binding refuses a var no `^:dynamic` def made bindable — Clojure's IllegalStateException, thrown before anything
-     ;; is bound (UP1 A5): a var of a user namespace whose def's metadata had no :dynamic (flags bit 8, core.vs
-     ;; prog-h-def-meta!). clojure.core's vars (a bare name; MAIN-BOUND bit 4) bind as before; a name key (a string:
+     ;; is bound (UP1 A5): a var whose def's metadata had no :dynamic (flags bit 8, core.vs prog-h-def-meta!).
+     ;; clojure.core's dynamic vars (MAIN-BOUND bit 4) bind as before; a name key (a string:
      ;; Thread / ThreadPoolExecutor re-push) is no var. The language's own namespaces (vs. veil. java. clojure. js. goog.)
      ;; are refused like any other (integrator D4-79 (2), 2026-10-31: the exemption let a non-dynamic image fn bind
      ;; silently; MEASURED, U2.2 static count: 0 binding sites in the corpus or the tests name such a var)
@@ -26017,23 +26023,17 @@
      ;; (the :dynamic flag, bit 8, binds as before; MAIN-BOUND alone does not exempt it). The flags are the var block's
      ;; flags atom (G1 Y7, $var_flags), and the refusal is thrown as the IllegalStateException it is ($bthrow)
      (wasm/defn- bcheck {:return :none} [k]
-       (wasm/let [nm 0 n 0 i 0 slash 0]
+       (wasm/let [nm 0]
          (wasm/when (wasm/zero? (varp k)) (wasm/return))
          (wasm/when (wasm/bit-and (var_flags k) 8) (wasm/return))
          (wasm/set! nm (wasm/i32-load k :offset 24))
          (wasm/when (img_fnp nm) (bthrow nm))
+         ;; MAIN-BOUND: a core dynamic var (analyzer.vs vs-var: every (var *x*) of one is rt-var-of-root, which sets it)
          (wasm/when (wasm/bit-and (var_flags k) 4) (wasm/return))
-         (wasm/set! n (kernel/string_length nm))
-         (wasm/set! i 1)
-         (wasm/block d
-           (wasm/loop l
-             (wasm/br-if d (wasm/>= i (wasm/- n 1)))
-             (wasm/when (wasm/= (pg_string_byte_at nm i) 47)
-               (wasm/set! slash i)
-               (wasm/br d))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br l)))
-         (wasm/when (wasm/zero? slash) (wasm/return))
+         ;; anything else is refused — a bare name too: a clojure.core var no ^:dynamic def made bindable (D4-79 (2)).
+         ;; MEASURED before (2026-12-04, the suite at 35c8fc3e0f6, binding_lang_ns_refusal_test): a bare name bound as
+         ;; before, so (binding [clojure.core/inc dec] (inc 1)) answered 2 on the :direct pair, where fn-fi names no image
+         ;; member and $img_fnp reads 0
          (bthrow nm)))
      ;; "Can't dynamically bind non-dynamic var: <ns/name>" — Clojure's IllegalStateException, thrown as its class ($pthrow_cls;
      ;; G1 Y7 — MEASURED on pair c3b47e11: thrown as a bare string, `(catch IllegalStateException e …)` never caught it)
@@ -28573,6 +28573,11 @@
        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
        ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
        (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
+       ;; a vector called on one arg is its bounds-checked nth ($k7nthv, `nth`'s own leg), as Clojure's
+       ;; APersistentVector.invoke: an index past the end throws, where leg_W2's lookup answers its not-found. MEASURED
+       ;; before (2026-12-04, the shipped pair ce42d7d8): ([10 20 30] 9), (v 9) and (apply v [9]) answered nil
+       ;; (test/vs/vector_invoke_test.vs)
+       (wasm/when (kvecp f) (wasm/return (k7nthv f a)))
        (leg_W2 f a 0))
      (wasm/defn f1032 {:export "leg:utility.apply-value-3"} [f a b c]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke3 f a b c)))

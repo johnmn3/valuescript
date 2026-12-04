@@ -74,17 +74,17 @@
     (is (= 3 (count (take 3 (range 0 (bigint "99999999999999999999999"))))))))
 
 (deftest format-bigint
-  (testing "c6010: %x of BigInt is signed-magnitude, as the JDK's BigInteger reads it"
-    ;; the third value is spelled as a literal: (dec -9223372036854775808) throws ArithmeticException "integer
-    ;; overflow" in Clojure 1.12 and in VS alike (the auto-promoting dec is dec', not dec)
-    (is (= ["-400000000000000000" "400000000000000000" "-8000000000000001"]
-           [(format "%x" -1180591620717411303424N)
-            (format "%x" 1180591620717411303424N)
-            (format "%x" -9223372036854775809N)])))
-  (testing "the other integral conversions read a bigint too"
-    (is (= "42" (format "%d" (bigint 42))))
-    (is (= "10" (format "%o" (bigint 8))))
-    (is (= "-ff" (format "%x" (bigint -255))))))
+  ;; %d %o %x refuse a BigInt, as the JDK refuses one (Clojure 1.12.0: clojure.lang.BigInt is no BigInteger). Until
+  ;; 2026-12-04 this case pinned the jolt corpus's c6010 — a signed-magnitude spelling the corpus calls jolt-only — and
+  ;; the overlay re-expects that row to the JVM's throw (vendor/jolt-conformance-overlay)
+  (testing "c6010: %x of a BigInt throws IllegalFormatConversionException, as on the JVM"
+    (is (= ["x != clojure.lang.BigInt" "x != clojure.lang.BigInt" "x != clojure.lang.BigInt"]
+           (mapv (fn [n] (try (format "%x" n) (catch java.util.IllegalFormatConversionException e (ex-message e))))
+                 [-1180591620717411303424N 1180591620717411303424N -9223372036854775809N]))))
+  (testing "the other integral conversions refuse a bigint too"
+    (is (= ["d != clojure.lang.BigInt" "o != clojure.lang.BigInt" "x != clojure.lang.BigInt"]
+           (mapv (fn [[s n]] (try (format s n) (catch java.util.IllegalFormatConversionException e (ex-message e))))
+                 [["%d" (bigint 42)] ["%o" (bigint 8)] ["%x" (bigint -255)]])))))
 
 (deftest transducer-called-as-fn
   (testing "c5091 c5092: the descriptor applied to a reducing fn answers the step fn"

@@ -13937,6 +13937,11 @@
     (rt-klist? x) "list"
     (prog-h-pred-seq? x) "seq"
     (rt-regex? x) "regexp"
+    ;; a record is a fixed-layout struct (P1, rt-rec-struct?), no map: its key is its type's, as prog-h-vs-type reads it.
+    ;; MEASURED before (2026-12-04, the shipped pair ce42d7d8): a user record implementing vs.cap/IWallClock keyed
+    ;; "object", so (satisfies? cap/IWallClock c) of another namespace's protocol answered false while (cap/now c)
+    ;; dispatched (test/vs/cap_test.vs)
+    (prog-h-struct? x) (let [t (prog-h-vs-type x)] (if (prog--string?--1 t) t "object"))
     (-atom? x) "object"
     (-volatile? x) "object"
     (rt-set? x) "set"
@@ -15859,40 +15864,6 @@
               hq (rt-floor-div h b)
               hr (- h (* hq b))]
           (recur hq (+ lq (* hr (if (= k 4) 268435456.0 536870912.0))) (rt-scat (rt-ssub "0123456789abcdef" d (+ d 1)) out)))))))
-;; a BigInt's magnitude digits in radix b (8 or 16), the JDK's signed-magnitude spelling (UP1 wave-2
-;; value-model, c6010): the decimal digit text divided down one pass at a time — each pass exact small
-;; arithmetic over the digit string — the remainders collected last-first
-(defn prog-h-fmt-big-radix [mag b up]
-  (if (= mag "0")
-    "0"
-    (let [alpha (if up "0123456789ABCDEF" "0123456789abcdef")]
-      (loop [ds mag out ""]
-        (if (= ds "")
-          out
-          (let [qr (loop [i 0 q "" r 0]
-                     (if (< i (rt-strlen ds))
-                       (let [cur (+ (* r 10) (- (rt-char-code (rt-ssub ds i (+ i 1))) 48))
-                             dq (rt-floor-div cur b)]
-                         (recur (+ i 1)
-                                (if (if (= q "") (= dq 0) false) q (rt-scat q (rt-ssub "0123456789" dq (+ dq 1))))
-                                (- cur (* dq b))))
-                       (let [o (rt-accnew)] (rt-accpush o q) (rt-accpush o r) o)))]
-            (recur (rt-seqat qr 3 0) (rt-scat (rt-ssub alpha (rt-seqat qr 3 1) (+ (rt-seqat qr 3 1) 1)) out))))))))
-;; %d %o %x of a BigInt: the magnitude's digits in the conversion's radix under the conversion's flags —
-;; prog-h-fmt-integral's shape over the digit text, never a Long's two's-complement pattern. The sign byte is dropped
-;; with rt-ssub-r (the bytes from 1 to the end): rt-ssub's half-open [1,0) built a leaf of length -1 in the kernel — the
-;; trap of (format "%x" (bigint -255)) and of every negative BigInt conversion (UP1 C3 row 2)
-(defn prog-h-fmt-bigint [c x f w]
-  (let [s (rt-str1 x)
-        neg (rt-str-byte? s 0 45)
-        mag (if neg (rt-ssub-r s 1 0) s)
-        ds (if (= c 100) mag (prog-h-fmt-big-radix mag (if (= c 111) 8 16) (prog-h-fmt-has? f 256)))
-        alt (if (prog-h-fmt-has? f 4)
-              (if (= c 111) (if (= ds "0") "" "0") (if (= c 120) (if (prog-h-fmt-has? f 256) "0X" "0x") ""))
-              "")]
-    (prog-h-fmt-justify (rt-scat (prog-h-fmt-magnitude (rt-scat (prog-h-fmt-lead f neg) alt) ds f (prog-h-fmt-adjw w f neg))
-                                 (prog-h-fmt-trail f neg))
-                        f w)))
 ;; leadingSign / trailingSign
 (defn prog-h-fmt-lead [f neg]
   (if neg (if (prog-h-fmt-has? f 64) "(" "-") (if (prog-h-fmt-has? f 4) "+" (if (prog-h-fmt-has? f 8) " " ""))))
@@ -16182,12 +16153,14 @@
       (= c 104) (prog-h-fmt-text (if (rt-nil? x) "null" (prog-h-fmt-hex32 (prog-h-fmt-hashcode x))) f w p)
       (rt-nil? x) (prog-h-fmt-text "null" f w -1)
       (= c 99) (prog-h-fmt-char x f w)
+      ;; a BigInt is refused, as the JDK refuses it: clojure.lang.BigInt is no BigInteger, so (format "%x" 5N) throws
+      ;; IllegalFormatConversionException "x != clojure.lang.BigInt" on the JVM (Clojure 1.12.0). Until 2026-12-04 this
+      ;; arm spelled a BigInt's magnitude for the jolt corpus's c6010, a row its own comment calls jolt-only ("Reference
+      ;; Clojure's format rejects a BigInt for %x outright"); the overlay re-expects it to the JVM's throw
       (if (= c 100) true (if (= c 111) true (= c 120)))
         (if (num-int? x)
           (prog-h-fmt-integral c x f w)
-          (if (= (rt-nkind x) 2)
-            (prog-h-fmt-bigint c x f w)
-            (prog-h-fmt-conversion (if up (- c 32) c) x)))
+          (prog-h-fmt-conversion (if up (- c 32) c) x))
       :else
         (if (num-float? x)
           (prog-h-fmt-float c x f w p)
