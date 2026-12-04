@@ -551,7 +551,8 @@
          carried (vec (keep (fn [ns] (let [p (str v "/src/" (c/ns-rel ns) ".vs")]
                                         (when (and (c/file? ctx p) (c/art-has-ns? ctx ns)) p)))
                             (c/requires-of ctx file)))
-         host-dial (and (env ctx "VS_HOST_ROOTS") (cljs-supported? ctx)
+         ;; a host-root source (VS_HOST_ROOTS, or cohost's vendored roots: compose read-dialect) reads as "vs"
+         host-dial (and (cljs-supported? ctx)
                         (some (fn [l] (and (c/file? ctx l) (= "vs" (c/read-dialect ctx l)))) (conj libs file)))
          _ (tr "carried" nil)
          clibs (tr "cljs-libs" (j/cljs-libs ctx (into [file] libs)))

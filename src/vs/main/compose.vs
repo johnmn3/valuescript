@@ -186,16 +186,20 @@
                                (under-root? ctx f "VS_CLJS_ROOTS") "cljs"
                                :else "clj"))))))
 
+(declare cohost-vs-roots)
 (defn read-dialect
   "read_dialect: THE READ's dialect — \"vs\" for a file under a VS_HOST_ROOTS directory (a portable source written for
    many hosts: its :vs branches and :default), else file_dialect's answer."
   [ctx file]
-  (if (and (env ctx "VS_HOST_ROOTS")
-           (let [f (fs/abs-file (:pwd ctx) file)]
-             (some (fn [r] (when (directory? ctx r) (fs/under? f (fs/cd-pwd (:pwd ctx) r))))
-                   (fs/colon-fields (env ctx "VS_HOST_ROOTS")))))
-    "vs"
-    (file-dialect ctx file)))
+  (let [f (fs/abs-file (:pwd ctx) file)]
+    (if (or (and (env ctx "VS_HOST_ROOTS")
+                 (some (fn [r] (when (directory? ctx r) (fs/under? f (fs/cd-pwd (:pwd ctx) r))))
+                       (fs/colon-fields (env ctx "VS_HOST_ROOTS"))))
+            ;; cohost's vendored roots are host roots always (toolchain/vs-build.vs mint-dialect, the family's mint):
+            ;; MEASURED before (2026-12-04, the cohost family's mint), cohost.io read as clj took its :clj arms
+            (some (fn [r] (fs/under? f r)) (cohost-vs-roots ctx)))
+      "vs"
+      (file-dialect ctx file))))
 
 ;; THE REQUIRES KEPT: a file's ns_requires answer outlives the process in <cache>/vs/req/<the path, escaped>, reused
 ;; while the file's stat signature (dev:ino:size:mtime-ns, fs/stat-sig), its read dialect and the front that read it
@@ -325,9 +329,11 @@
    VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; specs/cohost-in-vs/PLAN.md K2);
    [] without them."
   [ctx]
-  (vec (for [d [(str (:vsroot ctx) "/vendor/cohost-core/src") (str (:vsroot ctx) "/vendor/cohost/src")]
-             :when (directory? ctx d)]
-         (fs/cd-pwd (:pwd ctx) d))))
+  ;; kept in the memo: read-dialect asks it of every library a compile reads (the key a vector, lib-roots* below)
+  (memo ctx [:cohost-vs-roots (:vsroot ctx) (:pwd ctx)]
+        (fn [] (vec (for [d [(str (:vsroot ctx) "/vendor/cohost-core/src") (str (:vsroot ctx) "/vendor/cohost/src")]
+                          :when (directory? ctx d)]
+                      (fs/cd-pwd (:pwd ctx) d))))))
 
 (defn- root-dirs
   "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."

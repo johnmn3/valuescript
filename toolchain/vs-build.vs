@@ -823,15 +823,41 @@
 
 (defn- count-tag [t tag] (count (filter (fn [l] (mp/starts-with? l tag)) (text-lines t))))
 
+(defn mint-dialect
+  "a list source's read dialect (vs.main.compose/read-dialect): \"vs\" under cohost's vendored roots, else \"clj\""
+  [src]
+  (if (or (mp/starts-with? src "vendor/cohost/") (mp/starts-with? src "vendor/cohost-core/")) "vs" "clj"))
+
+(defn mint-dialect-req!
+  "when source src's dialect d is not d0 (the one in force), its directive written as <ses>/<pre>_dialect_<base> and
+   sent as one `load` request (id+1), never entered in the write's map -> the last id used"
+  [ses pre src d d0 id req]
+  (if (= d d0)
+    id
+    (let [dn (str pre "_dialect_" (basename src))]
+      (file/write-file (str ses "/" dn) (str "#vs/dialect \"" d "\"\n"))
+      (req "load" (inc id) dn)
+      (inc id))))
+
 (defn eve-requests!
   "eve-mint's request stream: ONE SOURCE FORM A REQUEST (records.py split_forms), each form written into ses as
    e<i>_f<j>_<base>, `load <id> <len>\\n<name>` per form in the list's order, then `emit` and `dump` -> [the stream, the
    write's <id>=<source>:<file> map, the number of sources, the dump's id]"
   [tree srcs ses]
   (let [out (mp/buf) req (fn [op id p] (mp/buf-add! out (str op " " id " " (count p) "\n" p)))
-        [i id m] (reduce (fn [[i id m] src]
+        ;; THE READ'S DIALECT (vs.main.compose/read-dialect): a source under a host root — cohost's vendored roots,
+        ;; portable sources written for many hosts — reads its :vs branches and :default, never :clj. The reader's
+        ;; dialect is the session's (rc-dialect, set by `#vs/dialect`, kept across requests), so a source whose dialect
+        ;; differs from the one in force is preceded by ONE request holding the directive alone — no form of the source,
+        ;; and no entry of the write's map, so no record is written for it and every form's request stays its exact
+        ;; text (the writer's span is the sha of the request's bytes). MEASURED before (2026-12-04 12:35 PM ET, the
+        ;; cohost family's mint): cohost.io read its :clj arms — E rows `clojure.lang.RT/baseLoader`, `Unable to resolve
+        ;; symbol: frame-bindings`, REFUSED
+        [i id m _] (reduce (fn [[i id m d0] src]
                            (let [i (inc i) t (file/read-file (str tree "/" src)) [ss es] (mp/split-forms t)
-                                 pre (str "e" (let [s (str i)] (str (apply str (repeat (- 3 (count s)) "0")) s)))]
+                                 pre (str "e" (let [s (str i)] (str (apply str (repeat (- 3 (count s)) "0")) s)))
+                                 d (mint-dialect src)
+                                 id (mint-dialect-req! ses pre src d d0 id req)]
                              (loop [j 0 id id m m]
                                (if (< j (mp/buf-n ss))
                                  (let [js (str j) nm (str pre "_f" (apply str (repeat (- 4 (count js)) "0")) js "_" (basename src))
@@ -839,8 +865,8 @@
                                    (file/write-file (str ses "/" nm) (subs t (mp/buf-get ss j) (mp/buf-get es j)))
                                    (req "load" id nm)
                                    (recur (inc j) id (conj m (str id "=" src ":" nm))))
-                                 [i id m]))))
-                         [0 0 []] srcs)]
+                                 [i id m d]))))
+                         [0 0 [] "clj"] srcs)]
     (req "emit" (inc id) "")
     (req "dump" (+ id 2) "")
     [(mp/buf-str out) m i (+ id 2)]))
@@ -1096,17 +1122,19 @@
                       r (loop [j 0 rid 0] (if (< j (mp/buf-n ss)) (do (add "eval" (inc rid) (subs t (mp/buf-get ss j) (mp/buf-get es j))) (recur (inc j) (inc rid))) rid))]
                   (add "emit" (inc r) "") (inc r))
                 0)
-          rid (reduce (fn [rid j]
+          [rid _] (reduce (fn [[rid d0] j]
                         (let [src (nth lst j) t (file/read-file (str root "/" src)) [ss es] (mp/split-forms t)
-                              js (str (inc j)) pre (str "e" (apply str (repeat (- 3 (count js)) "0")) js)]
+                              js (str (inc j)) pre (str "e" (apply str (repeat (- 3 (count js)) "0")) js)
+                              d (mint-dialect src)
+                              rid (mint-dialect-req! ses pre src d d0 rid add)]   ;; THE READ'S DIALECT (eve-requests!)
                           (loop [fi 0 rid rid]
                             (if (< fi (mp/buf-n ss))
                               (let [fs (str fi) nm (str pre "_f" (apply str (repeat (- 4 (count fs)) "0")) fs "_" (basename src)) rid (inc rid)]
                                 (file/write-file (str ses "/" nm) (subs t (mp/buf-get ss fi) (mp/buf-get es fi)))
                                 (add "load" rid nm) (swap! mapping conj (str rid "=" src ":" nm))
                                 (recur (inc fi) rid))
-                              rid))))
-                      rid (second own-load))
+                              [rid d]))))
+                      [rid "clj"] (second own-load))
           rid (inc rid)
           _ (if (> slices 0) (add "emit" rid (str g " " slices)) (add "emit" rid "0 1"))
           rid (inc rid)]
