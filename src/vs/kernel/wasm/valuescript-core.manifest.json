@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript-core.wasm",
   "artifactKind": "core",
-  "bytes": 3601543,
-  "sha256": "679c0c1701dd8a2ce090c92193447a2a92fe79c2fe8a9c280c1214be9efe89a8",
+  "bytes": 3600943,
+  "sha256": "edd509e4ba39e24aac2930c1a9d54a0b826da70b4afa1e1493264b4cfa956d76",
   "memory": {
     "defined": true,
     "min": 263,
@@ -23,24 +23,24 @@
     "function": 8516,
     "global": 10890,
     "elem": 3877,
-    "code": 3103462,
-    "data": 472780
+    "code": 3102750,
+    "data": 472892
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript-core.symtab",
-    "sha256": "cb22b2e58c8887bec0bd4b7ca93db89de9ae28de019a972c43008280d801376c",
-    "rows": 4244,
-    "bytes": 199440
+    "sha256": "9d3d5b0022a424bad1d03c789260cec61b276a52d7591b4c24f11b73a050bcb6",
+    "rows": 4246,
+    "bytes": 199552
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript-core.names",
-    "sha256": "7a07e1b03aa509d39e4a038fab5d543e95ef7247e881dda1651c6ca5e4d5bc40"
+    "sha256": "8edfb7d21df0bb8c97d8d2db514d33b9b4b0244f440cb63681831c2427ff1315"
   },
-  "builderSha256": "cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25",
+  "builderSha256": "1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f",
   "builder": {
     "file": "src/vs/kernel/wasm/valuescript.wasm",
-    "bytes": 20182892,
-    "sourceCommit": "11392b275"
+    "bytes": 20180566,
+    "sourceCommit": "caf835dd2"
   },
   "maker": "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) \u2014 the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness",
   "functions": 7689,
@@ -702,7 +702,7 @@
   },
   "modules": {
     "file": "src/vs/kernel/wasm/valuescript-core.modules",
-    "sha256": "694160014ff9e32e31a1874ee811d0d56b5eda150d71d1abf065c17990da2e1a",
+    "sha256": "36a892afce02c9e1e56d68c2ecafb92f4cf36272404710895b6b2fad0d64d05a",
     "maker": "vs/toolchain/core-modules.vs over the builder and vs/toolchain/core-set.tsv (the core enactment)"
   }
 }
