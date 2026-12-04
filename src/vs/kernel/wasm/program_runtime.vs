@@ -14753,11 +14753,11 @@
      ;;     fn / fn* (their bodies are frames — a def there is a frame def,
      ;;     never the unit's, and takes the frame's own channel). One
      ;;     qualification: a defn / defmacro (or a def with a fn init) of
-     ;;     unsplit shape reached by the descent is not counted — its body
-     ;;     is installed under fn: evidence by the frame machinery, and
-     ;;     the rd: channel has no var to serve inside the frame
-     ;;     ($dfs_skip_def). Split shapes are counted: their dispatcher
-     ;;     materializes in the var, the channel rd: serves.
+     ;;     unsplit shape reached by the descent is counted (pass 1) but
+     ;;     takes no mark here (pass 2, $dfs_skip_def): its fn: evidence is
+     ;;     the frame machinery's, and a twice-defined one's rd: mark is
+     ;;     $lf_walk's, which lifts it through $hb_lift and keeps its
+     ;;     binding at its site.
      ;; A def's mark key is its qualified name, spelled as the analyzer's
      ;; vs-def-core spells it: the current ns name, "/", the def's name. That
      ;; spelling is the identity for every vs.* namespace (cljs-spelled's
@@ -14880,17 +14880,21 @@
              (wasm/br l)))
          0))
      ;; a def form the def-index descent (dfs_walk's vector and fallback
-     ;; walks) must not count: a defn / defn- / defmacro — or a def whose
-     ;; init is a fn form — of UNSPLIT shape, nested inside another form.
-     ;; Its body is installed under its fn: evidence by the frame
-     ;; machinery; counting it as a unit duplicate withholds that
-     ;; evidence for the rd: var channel, which has no var to serve
-     ;; inside the frame (MEASURED on the descent's first pair: the
-     ;; single-arity nested def's call read as an unresolved callee in
-     ;; a fn literal and trapped in a top-level let, while the
-     ;; multi-arity nested def flipped correctly). Split shapes are
-     ;; counted: their dispatcher materializes in the var, the channel
-     ;; rd: serves.
+     ;; walks) marks nothing for in pass 2: a defn / defn- / defmacro — or
+     ;; a def whose init is a fn form — of UNSPLIT shape, nested inside
+     ;; another form. Its body is installed under its fn: evidence by the
+     ;; frame machinery. Pass 1 counts it: a name the unit defines twice
+     ;; takes rp:, and $lf_walk then lifts each nested def's body through
+     ;; $hb_lift under a private name, keeps its binding at its site and
+     ;; rd:-marks its calls ($rd_mark), so the var is set where the def
+     ;; runs. History: until 2026-12-04 pass 1 skipped it too — the
+     ;; descent's first pair had hoisted a counted nested def under its
+     ;; public name, whose calls through a var nobody set read as an
+     ;; unresolved callee in a fn literal and trapped in a top-level let;
+     ;; skipping the count left `(let [] (defn s2 [x] [x]) (defn s2 [x]
+     ;; [x x x]) (s2 1))` answering [1] (jit_nested_redef_test). Split
+     ;; shapes are marked as well: their dispatcher materializes in the
+     ;; var, the channel rd: serves.
      (wasm/defn- dfs_skip_def [e]
        (wasm/let [hn 0 len 0 iidx 2 init 0]
          (wasm/when (wasm/zero? (is_form_blk e)) (wasm/return 0))
@@ -15005,7 +15009,7 @@
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/when (wasm/zero? (dfs_skip_def (fnthr form i)))
+               (wasm/when (wasm/bit-or (wasm/= pass 1) (wasm/zero? (dfs_skip_def (fnthr form i))))
                  (wasm/drop (dfs_walk (fnthr form i) nsname pass)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
@@ -15083,7 +15087,7 @@
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/when (wasm/zero? (dfs_skip_def (fnthr form i)))
+               (wasm/when (wasm/bit-or (wasm/= pass 1) (wasm/zero? (dfs_skip_def (fnthr form i))))
                  (wasm/drop (dfs_walk (fnthr form i) nsname pass)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l))))
