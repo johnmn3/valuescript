@@ -205,7 +205,7 @@
 (declare coll-rest-empty coll-tag coll-vals-heap coll-vector-nonstorable)
 (declare conj-fallback conj-slab-arm cons-cell cons-rest count-nonslab)
 (declare def-type-array def-type-nth deftype-array-count disj-fallback dissoc-fallback drop-async)
-(declare drop-while-async eve-hamt-empty eve-hash-set-raw eve-vector-raw)
+(declare drop-while-async eve-hash-set-raw eve-vector-raw)
 (declare filter-async hm-dissoc-arm host-chunk host-chunk-cons host-chunk-first)
 (declare host-chunk-rest host-chunked-seq? host-def-type host-defprotocol host-deftype-get-field host-doall)
 (declare host-extend-type host-instance host-lazy-realize host-seq? host-slab-struct?)
@@ -788,7 +788,7 @@
   ;; Builds the subset as a HAMT: the result is a 0xED HAMT
   ;; REGARDLESS of subset count. `ks` is normalized by
   ;; `as-host-array`; each key present in `coll` is read and assoc'd
-  ;; into an empty HAMT (`eve-hamt-empty` + `-c2-assoc3`). A key
+  ;; into an empty HAMT (`{}` (the empty-map literal: hm_create, a HAMT) + `-c2-assoc3`). A key
   ;; ABSENT from `coll` is skipped (the `::vs-absent` sentinel — a key
   ;; present with a stored nil is KEPT). An ArrayMap input (0x16) reads
   ;; via `__vs-amContains` / `__vs-amGetArm`; every other coll via
@@ -816,7 +816,7 @@
               n (vs-count p)                                  ;; the keyseq is read through vs-count / -c2-nth2
               am? (= (type-byte coll) 22)]
           (loop [i 0
-                 acc (eve-hamt-empty)]
+                 acc {}]
             (if (= i n)
               acc
               (let [k (-c2-nth2 p i)]
@@ -884,7 +884,7 @@
 (defn vs-merge [& maps]
   ;; The map-onto-map fold. When the first non-nil arg is a map and
   ;; ALL remaining args are maps/nil, every entry folds into an empty
-  ;; HAMT (`eve-hamt-empty` + `map-entries-into`) — HAMT-seeded so an
+  ;; HAMT (`{}` (the empty-map literal: hm_create, a HAMT) + `map-entries-into`) — HAMT-seeded so an
   ;; ArrayMap arg still yields 0xED. Empty / all-nil `maps` → nil. Any
   ;; arg that isn't a plain map (a 2-elt vector / map-entry conj-onto-
   ;; map, the typed throws for seqs / scalars / short vectors) goes to
@@ -899,7 +899,7 @@
             (if (and (map-arg? m0)
                      (all-map-or-nil? maps (+ fi 1) n))
               (loop [i fi
-                     acc (eve-hamt-empty)]
+                     acc {}]
                 (if (= i n)
                   acc
                   (let [m (aget maps i)]
@@ -922,7 +922,7 @@
 ;; ── merge-with / frequencies / group-by ──────────────────────
 ;;
 ;; Each folds into an accumulator seeded with an empty HAMT
-;; (`eve-hamt-empty`), NOT `(hash-map)`, which mints an ArrayMap:
+;; (`{}` (the empty-map literal: hm_create, a HAMT)), NOT `(hash-map)`, which mints an ArrayMap:
 ;; accumulating into a HAMT keeps every assoc on the HAMT write arm.
 ;; Every inner op is a `vs-` / `-c2-` member, never a bare public op.
 ;; Termination: `vs-seq` returns nil for an empty coll and a `Cons`
@@ -988,7 +988,7 @@
     (if (= n 0)
       (-c2-hash-map0)
       (loop [i 0
-             acc (eve-hamt-empty)]
+             acc {}]
         (if (= i n)
           acc
           (let [m (aget maps i)]
@@ -1002,7 +1002,7 @@
   ;; nil), `vs-first`/`vs-next` walk it, and the get/assoc take the
   ;; HAMT arm.
   ;;
-  (loop [acc (eve-hamt-empty)
+  (loop [acc {}
          remaining (vs-seq coll)]
     (if (nil? remaining)
       acc
@@ -1015,7 +1015,7 @@
   ;; `(-c2-conj2 existing x)`. Group values are always vectors (never
   ;; nil), so `nil?` is an exact absence test. Accumulates into an
   ;; empty HAMT; the group vectors take the vec conj arm.
-  (loop [acc (eve-hamt-empty)
+  (loop [acc {}
          remaining (vs-seq coll)]
     (if (nil? remaining)
       acc
@@ -3513,13 +3513,6 @@
 ;; as `(__vs-eveHashMapRawArr (js/Array.))` would cross a JS `new` (a trap stub in a hostless build) — and
 ;; `reset!` reaches this member through `-atom-meta`, so every atom write would wall.
 (defn -c2-hash-map0 [] {})
-;; the empty HAMT the map folds seed (vs-select-keys, vs-merge, vs-merge-with, vs-frequencies, vs-group-by,
-;; coll-merge-nonmap): the literal `{}`, as -c2-hash-map0. Declared at the top and defined nowhere, it was a HOST row of
-;; .unresolved-callees — the builder bound it to a stub that throws by name — so a fold that reached it threw
-;; `vs.core/eve-hamt-empty`. MEASURED before (2026-12-04, eve-mint on dev image 21d1e3af75ff95ee): every eve type
-;; macro form (rseq's RSeq, vec's EveVector, bin, map, set, list) answered `E … vs.core/eve-hamt-empty` and the types
-;; after them `Unable to resolve symbol` (docs/maintenance.md, "eve's records cannot be re-minted")
-(defn eve-hamt-empty [] {})
 
 (defn -c2-hash-set0 []
   (let [items (js/Array.)
@@ -4391,7 +4384,7 @@
 ;;       is the only arg and throws otherwise.
 ;;   (b) the first non-nil arg IS a map but a later arg is not map-or-nil
 ;;       -- that arg is conj'd onto the HAMT accumulator (seeded with
-;;       `eve-hamt-empty`, so an ArrayMap arg still yields 0xED). A 2+-
+;;       `{}` (the empty-map literal: hm_create, a HAMT), so an ArrayMap arg still yields 0xED). A 2+-
 ;;       element slab vector or a `map-entry`/`vector`-tagged JS array
 ;;       assocs its first two elements; a short vector, a seq and every
 ;;       other rep throw.
@@ -4402,7 +4395,7 @@
       nil
       (let [m0 (aget maps fi)]
         (if (map-arg? m0)
-          (loop [i fi acc (eve-hamt-empty)]
+          (loop [i fi acc {}]
             (if (= i n)
               acc
               (let [m (aget maps i)]
@@ -9966,7 +9959,7 @@
 
 ;; frequencies: each distinct item -> how many times it occurs · group-by: each (f x) -> the vector of the items it
 ;; answered, in order — maps built by the program's own assoc (the program's kernel maps, not the eve
-;; `eve-hamt-empty` seed core.vs's own merge family uses)
+;; `{}` (the empty-map literal: hm_create, a HAMT) seed core.vs's own merge family uses)
 (defn prog--frequencies--1 [c]
   (let [it (rt-lix (rt-items c))
         n (rt-hof-len it)]
