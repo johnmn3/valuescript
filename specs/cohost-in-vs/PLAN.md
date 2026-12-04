@@ -86,3 +86,12 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   faster (receipts/speed-gate-merge-landing.txt). The gate's workload went back to the ruled ~30 s (3283ed6436f) and
   passed at 1.03.
 - 12:3x PM ET — K3 mint started: `vs build eve-mint <tree> specs/cohost-in-vs/cohost-closure.txt records .work/cohost-mint`.
+- 2:33 PM ET — K3 done (f59b5941f64): the cohost family's records, stale 0 · doubled 0 (22,953 definitions, +3,944),
+  its 14 sources on toolchain/eve-closure.txt. Three defects found and fixed on the way: (1) cohost's .cljc read in the
+  clj dialect took cohost.io's :clj arms (fc55d9703dd: a #vs/dialect "vs" request per cohost source in the mint;
+  read-dialect answers "vs" for cohost's roots); (2) the shipped pair's mint read 3,999 records unverified — a fresh
+  file's records are valid only from the builder of record (4e1d888718e303f1), so the mint ran on its landed dev image
+  (worktree at 9fe724c4f9f); (3) a nested eval (stock definline's expansion-time eval) was recorded as eight bare
+  top-level fns whose closures no record carries (lib.repl quiet eval hook 2d7bebb67c5, re-emit 27f2aff40b0: exactly those 8
+  lines gone). Open, named: the prebuilt engine pack ships vs-embed-native without jar.path + modc/; a lone
+  `#vs/dialect` tag at a request's end traps the image.
