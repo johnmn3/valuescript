@@ -28,6 +28,7 @@ AOT = os.environ.get("VS_AOT") or os.path.join(hostlib.VSROOT, "spike", "chicory
 # one console message from dom.js in Chromium's log: `…:INFO:CONSOLE:<line>] "<text>", source: <url>/dom.js (<line>)`,
 # its text running over as many log lines as it holds
 CONSOLE = re.compile(r':INFO:CONSOLE:\d+\] "(.*?)", source: \S*/dom\.js \(\d+\)', re.S)
+EXITED = re.compile(r"\[exit -?\d+\]")
 
 
 def chromium():
@@ -38,10 +39,12 @@ def chromium():
 
 
 def console_lines(path):
-    """the lines dom.js printed to the page's console: its messages' texts joined in order, split at line ends (a chunk
-    of the program's stdout is one message, and a line may span two)"""
+    """the program's stdout as dom.js printed it to the page's console: its messages' texts joined in order, split at
+    line ends (a chunk of the program's stdout is one message, and a line may span two). The page's own `[exit <code>]`
+    (dom.js `exited`) is the host's report of the exit, not the program's output, and is left out"""
     text = open(path, "rb").read().decode("utf-8", "replace")
-    return [l for l in "".join(m.group(1) for m in CONSOLE.finditer(text)).split("\n") if l]
+    msgs = [m.group(1) for m in CONSOLE.finditer(text) if not EXITED.fullmatch(m.group(1))]
+    return [l for l in "".join(msgs).split("\n") if l]
 
 
 def main():
