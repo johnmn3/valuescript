@@ -72,6 +72,23 @@ The rig's program requires `cohost.core` from the served stream (no run-time boo
 cohost.bench's shape: each case compiled once in a namespace over the stock core and once over VS's core.
 Done bar: scoreboard 1, 2, 4 measured and written to cohost-boot/BENCH.md; the 13 checks answer from the linked core.
 
+
+### K6 — THE DEFAULT CORE: every program on cohost's core.clj
+(operator, 2026-12-04: "make cohost's core.clj semantic boot up the default for `bin/vs` and all its tools, so that
+they all run on core.clj"; "The parfuse design was driving towards making cohost's clojure the default load surface
+for vs".) The parfuse decision (specs/fold-fix/cohost-parfuse/LOG.md 11-16 4:20 PM ET): clojure.core is cohost.core;
+the analyzer reads cohost.core as clojure.core where it fuses (U1, analyzer.vs `f1-core-ns-name?`, landed CP1); VS
+keeps its macros and special forms, the compiler's vocabulary. Mechanism, in the front only (no corpus change): the
+read point (`vs.main.compose/read-source`) writes one `(:require [cohost.core :refer [<its public functions>]])` into
+the ns form of a source on the surface — a referred name wins over core in the analyzer's order (defs, refers, core) —
+and the family is served from its records (K2/K3). Names the source keeps for itself are left out (its
+`:refer-clojure :exclude`, its other refers, its own defs). Off the surface: the families and their closure, the
+compiler's tree, `.cljs`, and `VS_CORE=vs` (the opt-out).
+Stage 1: programs, their libraries and the root `toolchain/*.vs` tools. Stage 2: the front (`src/vs/main`,
+`src/vs/toolchain`) once a front compiled on the surface builds itself.
+Done bar: a program using bare core names answers from cohost.core (its module names `cohost.core/…` rows); the
+named tests pass on the surface; the cost of a program's first run and of the bench's cases measured and written here.
+
 ## 3. Out of scope (named)
 http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The map / frequencies native slowness
 (18 µs an assoc compiled) is measured, not part of these units.
@@ -101,3 +118,11 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   program module, which carries the whole family); the same program again 1.4 s; a changed program (`(c/+ 1 3)`) 3m09s,
   all of it the native build of the program module. The family is linked into each program, so each new program pays
   the family's native build. That is the cost K6 has to remove.
+- 5:4x PM ET — K6 stage 1 landed in the front (34d644a550c; VS_CORE forwarded 74624f1f016): a program's namespace
+  refers cohost.core's 450-odd public functions. First run on the surface tripped `RUN-TRIP form 6015
+  cohost.core/alter-var-root`: 13 cohost.core variadic fns (alter-var-root, array, bound?, check-valid-options,
+  merge-with, printf, sorted-map, sorted-map-by, sorted-set-by, thread-bound?, update-in, vary-meta, with-bindings*)
+  had their meta record and no fn record. Cause: the records writer matched a `\x01va` fn record to its var as
+  `<name>` or `<ns>/<name>`, never as the `va<ns>/<name>` the V rows print for these vars, so the record stayed in a
+  later request's form group under another unit's name. Fixed c1a358661ad; the family re-minted over the K3 session
+  (6a007aae650): definitions 23,003 (+50) · stale 0 · doubled 0.
