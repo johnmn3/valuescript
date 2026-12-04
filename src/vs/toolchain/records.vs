@@ -1592,6 +1592,7 @@
                 (and (named-kind? r) (not (clo? nm)))
                 (let [dr (get vdef nm)
                       dr (if (and (nil? dr) (va? nm)) (get vdef (subs nm 3)) dr)
+                      dr (if (and (nil? dr) (va? nm)) (get vdef (subs nm 1)) dr)
                       dr (if (and (nil? dr) (not (in-req? rid))) (get firstleaf nm) dr)
                       cur (when (and (some? dr) (in-req? dr)) nm)]
                   (when cur
@@ -1613,7 +1614,7 @@
           home (fn home [i depth]
                  (let [r (rec i) nm (:name r)
                        dr (when (and (named-kind? r) (not (clo? nm)) (> (count nm) 0))
-                            (py-or (get vdef nm) (when (va? nm) (get vdef (subs nm 3))) (get firstleaf nm)))]
+                            (py-or (get vdef nm) (when (va? nm) (get vdef (subs nm 3))) (when (va? nm) (get vdef (subs nm 1))) (get firstleaf nm)))]
                    (cond (and (some? dr) (in-req? dr)) dr
                          (and (clo? nm) (< depth 12) (contains? owner nm)) (home (get owner nm) (inc depth))
                          :else (let [w (win i)] (when (and (some? w) (in-req? w)) w)))))]
