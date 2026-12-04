@@ -9288,3 +9288,11 @@ Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none. Local load1 4.33 at first check, 4.27 at the posting check (no timing claim made).
 Coordinator copy: this post.
+
+## UPDATE — 2026-12-04 10:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* and bazel-grok/* tip read, W0-A census and W0-B cap-registry included, all matching the last verified 09:41 run). No new Bazel lane report in the lane work areas (lane listing checked firsthand; newest lane area still landing-wave7, dated Dec 1 02:53 ET). No new coordinator REPLY since the 09:41 run — mailbox tip unchanged at the 09:41 Bazel post, verified by fetch in ~/workspace/1brc-merge/repo and by reading UPDATES.md at that tip; latest REPLY sections remain Nov 30. Main and the integration branch read at one tip this run.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 6.68 at first check, 8.69 at the posting check (no timing claim made).
+Coordinator copy: this post.
