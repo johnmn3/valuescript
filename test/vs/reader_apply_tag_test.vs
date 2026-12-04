@@ -12,11 +12,17 @@
 ;; member is reader.vs's.
 ;; The #js / #uuid / unknown-tag rows already agree on both pairs (the leg's answers
 ;; were the contract the native arms keep).
+;; The #inst arm answers the reader's MAP FORM ({:vs-type "java.util.Date" :millis ms} as
+;; the reader builds it, __vs-makeMap's form), not a value: a list form reads as a seq (the
+;; #uuid rows), a map form does not. Its value is what the core's form->value step makes of
+;; it (prog-h-misc-form-val, the step read-string and a macro's arguments take). MEASURED on
+;; pair fedb195d8906a697 (2026-12-04): (get form :millis) nil and (vec form) throws; the
+;; converted value is inst? with inst-ms 1577934245000, = to read-string's #inst.
 
 (defn- rd [] (vs.reader/make-reader "" nil))
 
 (defn- inst-millis [s]
-  (try (get (vs.reader/vs-apply-tag (rd) "inst" s) :millis)
+  (try (inst-ms (vs.core/prog-h-misc-form-val (vs.reader/vs-apply-tag (rd) "inst" s)))
        (catch Exception e (str "THREW: " (ex-message e)))))
 
 (deftest apply-tag-inst-test
