@@ -1,13 +1,8 @@
 vs-record 1
 name vs.core/vs-frequencies
 source src/vs/core.vs
-span sha256:3c063dcf2ca1d1930de6c51f6e7bf77dc404888738b83e50b17f979cbb67c384 477
-module fn fn.wasm sha256:5bf4b270134f8d270e29236b12eef9728b5f9bca96daab7634be8cb848c2821c 853 kind=1
-leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "vs.core/vs-seq"
-leaf fn 2 "vs.core/vs-first"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/-c2-assoc3"
-leaf fn 5 "vs.core/vs-next"
-layout value
-minter 21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d
+span sha256:27fd8d8d937f78d1a00b952cc8d2d3b8499570367a96edcc6e8267d73ad081f4 138
+module fn fn.wasm sha256:506e08ea1cf56d3a7137d75631f4cda6d8a5531276633d043e5be60b4cb6bbdc 359 kind=1
+leaf fn 0 "vs.core/prog--frequencies--1"
+layout none
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

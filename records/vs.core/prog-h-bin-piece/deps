@@ -1,5 +1,7 @@
 =
+vs.core/prog--sequential?--1
 vs.core/prog-h-arr-bytes-str
+vs.core/prog-h-arr-from
 vs.core/rt-arr-kind
 vs.core/rt-bin-str
 vs.core/rt-bin?

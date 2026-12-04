@@ -1,15 +1,8 @@
 vs-record 1
 name vs.core/vs-group-by
 source src/vs/core.vs
-span sha256:0a83650bf619290f27ca8524114ff5c999e1a5b36aba1d7aa63aedc21cbe69c5 671
-module fn fn.wasm sha256:a5f66f1600d4c8390b5c8a7b966f2bd833ac90108a372b213b2db2bf92d45110 1013 kind=1
-leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "vs.core/vs-seq"
-leaf fn 2 "vs.core/vs-first"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/-c2-vector1"
-leaf fn 5 "vs.core/-c2-conj2"
-leaf fn 6 "vs.core/-c2-assoc3"
-leaf fn 7 "vs.core/vs-next"
-layout value
-minter 21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d
+span sha256:4f74ea6348d5de75628c5ff714ff3ec4c888cc492fb30422474a9b9710ca0fa2 136
+module fn fn.wasm sha256:448fd533b0e28012af797b574f38eda7878a058914064ebd50e6db1f4c782f94 358 kind=1
+leaf fn 0 "vs.core/prog--group-by--2"
+layout none
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
