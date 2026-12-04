@@ -2468,9 +2468,8 @@
              (wasm/set! v (wasm/atomic-rmw-xchg :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_SIDE)) 0))
              (wasm/when (wasm/not= v 0) (wasm/drop (tl_drop_child v)))))
          ;; a class-15 block's row lives in the side table (D11): removed here, in the one free funnel, so the row
-         ;; lives exactly as long as the block (tl_side_forget, in the SIDE ROWS section below). Only a block whose SIDE
-         ;; flag says it has one (B1): a row-less class-15 free touches no table -- no staging allocated inside the free
-         (wasm/when (wasm/bit-and c15 (wasm/not= (wasm/bit-and t (wasm/global-get TALLY_F_SIDE)) 0))
+         ;; lives exactly as long as the block (tl_side_forget, in the SIDE ROWS section below)
+         (wasm/when c15
            (tl_side_forget off))
          (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_PUB))
            (tl_cnt_ad (wasm/global-get TALLY_CNT_FORGOT_OFF) 1))))   ;; T1 item 7 (THE SPIKE: always counted under U1_DERIVE OFF)
@@ -3769,6 +3768,13 @@
            (tl_frame_pop_to low)
            (wasm/global-set ThreadUnsafe_TALLY_SCOPE p)
            (wasm/global-set ThreadUnsafe_TALLY_SDEPTH (wasm/if (wasm/zero? p) 0 (tl_scope_depth p)))
+           ;; THE DEPTH DROPS WITH THE POP, before the flush: the flush runs in the parent's scope. Lowered after it, every
+           ;; allocation inside the flush (a free that allocates: the side table's staging, tl_side_forget) met SDEPTH < DEPTH in
+           ;; tl_log_note and MATERIALIZED A SCOPE AT THE TOSSED DEPTH — an orphan whose open log took the parent's later
+           ;; allocations, closed LOST by the next scope opened at that depth: the parent's live uncounted blocks freed.
+           ;; MEASURED before (cohost boot, defect A, 2026-12-04): a load whose reader minted the side table (one vector
+           ;; literal of >= 1535 elements) died "vs-analyze: unsupported form ?" at java.lang.Double/toPrecision
+           (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
            ;; THE TOSS'S FLUSH GATE (1BRC Unit 1, PLANS.md Area 2 Option A): the flush when tl_toss_flush_due says so (the
            ;; default, strict: whenever this thread has a zero waiting); otherwise its zeros stay queued for a later one.
            ;; THE SPIKE: with U1_FLUSHGATE set in U1_OFF (VS_U1_OFF=flushgate) the gate is never asked and every
@@ -3990,15 +3996,14 @@
          1))
 
      ;; y's side row's value (0: none), kept by the open scope (the run's when none is open) before the read's pin ends;
-     ;; -1: y is no block. A class-15 block's row is read from the side table (D11, below), and only when its SIDE flag
-     ;; says it has one (B1): a row-less class-15 block answers 0 with no table read
+     ;; -1: y is no block. A class-15 block's row is read from the side table (D11, below)
      (wasm/defn tally_side_get {:export true} [y]
        (wasm/let [d :- :i32 (tl_desc y)
                e :- :i32 0
                v :- :i32 0]
          (wasm/when (wasm/zero? d) (wasm/return -1))
          (wasm/when (wasm/= (read_class_idx (page_of y)) (wasm/global-get OVERFLOW_CLASS))
-           (wasm/return (wasm/if (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_SIDE)) (tl_side_get15 y) 0)))
+           (wasm/return (tl_side_get15 y)))
          (wasm/set! e (retire_begin_read))
          (wasm/when (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_SIDE))
            (wasm/set! v (wasm/atomic-load :i32 (tl_col d (wasm/global-get TL_COL_SIDE)))))
