@@ -140,7 +140,9 @@
       (doseq [l (take-last 3 (str/split-lines (slurp (str w "/" tag ".err"))))] (println (str "[" tag "] stderr: " (subs l 0 (min 300 (count l)))))))
     ;; a boot that printed no BOOT: line did not boot: the checks then ask stock VS, not the booted core. MEASURED
     ;; (2026-12-04): cohost.boot failed to load, every CHECK still answered, and the rig reported exit 0 · 0 ERR
-    (if (and (= 0 (:exit r)) booted (every? (fn [d] (some (fn [l] (str/includes? l d)) keep)) done)) 0 1)))
+    ;; an Execution error or Syntax error line fails the session: MEASURED before (2026-12-04), every chunk's spit failed
+    ;; with `Execution error: … (No such file or directory)` and the session still exited 0 with its done lines printed
+    (if (and (= 0 (:exit r)) booted (= 0 errs) (every? (fn [d] (some (fn [l] (str/includes? l d)) keep)) done)) 0 1)))
 
 (defn- session!
   "the module run natively with the cohost-boot/ scripts `files` on stdin (session-start, session-end)"
@@ -161,7 +163,11 @@
    <w>/core.vs; every chunk must report 0 failures"
   [vs w k]
   (let [c (quot (+ 560 (dec k)) k)
-        chunk (fn [i] (let [lo (* i c) hi (if (= i (dec k)) 1000000000 (* (inc i) c)) f (str w "/emit-chunk-" i ".edn")]
+        ;; the scripts spell the tree /valuescript/ (session-start rewrites it to this tree's path): an absolute path
+        ;; written into them is rewritten too. MEASURED before (2026-12-04): <vs>/.work/… became /home/user/home/user/…,
+        ;; every chunk's spit and the assembly's slurp failed, and the assembly wrote a core of 0 forms
+        gw (str "/valuescript/" (subs w (inc (count vs))))
+        chunk (fn [i] (let [lo (* i c) hi (if (= i (dec k)) 1000000000 (* (inc i) c)) f (str gw "/emit-chunk-" i ".edn")]
                         (str "(def emit-only #{\"cohost.core\"})\n(def emit-range [" lo " " hi "])\n"
                              "(load-file \"/valuescript/cohost-boot/emitter.repl\")\n"
                              "(def chunk-out (mod-body \"cohost.core\"))\n"
@@ -171,7 +177,13 @@
         ss (mapv (fn [i] (session-start vs w (str "emit-" i) ["emit.repl"] (chunk i))) (range k))
         rcs (mapv (fn [i s] (session-end vs w s ["REPL: emit chunk done" "failures 0 ()"])) (range k) ss)
         _ (println "cohost-boot: emit chunks" (pr-str rcs))
-        files (mapv (fn [i] (str w "/emit-chunk-" i ".edn")) (range k))
+        files (mapv (fn [i] (str gw "/emit-chunk-" i ".edn")) (range k))
+        ;; the forms the chunks expanded, from their own lines: the assembly must read back exactly that many
+        expected (reduce + (map (fn [i] (let [l (some (fn [l] (when (str/starts-with? l "EMIT: chunk ") l))
+                                                      (str/split-lines (slurp (str w "/emit-" i ".log"))))
+                                              x (when l (second (str/split l #" forms ")))]
+                                          (or (when x (parse-long (first (str/split x #" ")))) 0)))
+                                (range k)))
         asm (str "(def emit-only #{\"cohost.core\"})\n(def emit-range nil)\n"
                  "(load-file \"/valuescript/cohost-boot/emitter.repl\")\n"
                  "(def bodies {\"cohost.core\" (vec (map second (sort-by first (mapcat (fn [f] (read-string (slurp f))) "
@@ -180,7 +192,8 @@
                  "(load-file \"/valuescript/cohost-boot/emitter-tail.repl\")\n"
                  "(println \"REPL: emit done s\" (quot (- (cohost.vs-boot/now-ns) emit-t0) 1000000000))\n")]
     (if (every? zero? rcs)
-      (session-end vs w (session-start vs w "emit" ["emit.repl"] asm) ["REPL: emit done" "EMIT: written"])
+      (session-end vs w (session-start vs w "emit" ["emit.repl"] asm)
+                   ["REPL: emit done" "EMIT: written" "EMIT: failures 0 ()" (str "EMIT: assembled " expected " forms")])
       (do (println "cohost-boot: emit failed in a chunk (" (str w "/emit-<i>.log") ")") 1))))
 
 (defn- vendor-core!
