@@ -115,3 +115,9 @@ compiled by that link, for `atoms/l07_c1_stmt_swap_known_fn_test.vs`).
 The edge reaches an artifact only through a chain that compiles `jit_wasm.vs` / `wasm/backend.vs` / `jit/runtime_abi.vs`.
 THE INLINER (program_runtime.vs) copies a small non-looping defn into its caller, so a direct call of `scale` runs the caller's copy: a
 shape whose own frame must run is a loop, a recursion, or called as a value (`map`).
+
+## Program-body SIMD (2026-12-04)
+
+| file                     | gap         | status on the landed builder (ce42d7d8ed8610d0)                                                                                                                                                                                 | gate                                                                                                                                                 |
+| ------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scan16_rung_test.vs`    | SIMD-LINK-1 | WALLS: `compile rc 81` (boot.vs `die 81`, an opcode the link's body scan does not know), on this builder and on 001bb6370871757b before it: `lk_scan` and `lk_kscan` decode no 0xfd prefix, and an `rt-scan16` in a rung is a 16-byte vector scan written into the program's body | `count-byte` and its rows answer the reference's counts with the scan in the vector loop, the overlap window and the scalar finish, and no match |

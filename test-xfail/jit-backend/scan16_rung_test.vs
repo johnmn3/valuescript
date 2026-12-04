@@ -10,6 +10,14 @@
 ;; below put a match in the vector loop, in the overlap window and in the scalar finish, and none at all, so a wrong
 ;; frame reads here.
 ;;
+;; gaps: SIMD-LINK-1 · constraints: a program body may carry the 0xfd prefix — boot.vs lk_scan and lk_kscan (THE HOIST's
+;; memory-0 count, whose keyed twin has no v128 leg) decode it, or neither emitter inlines the vector scan in a program's frame
+;;
+;; RED BY DESIGN (measured 2026-12-04): `bin/vs compile` exits 81 — `an opcode or section the rewriter does not know` —
+;; on the landed pair ce42d7d8ed8610d0 and on the pair before it, 001bb6370871757b: whichever frame writes the vector
+;; scan (the backend's d-rung-scan16 now, the byte emitter's twin before), the program's body carries it and the link
+;; refuses the prefix. It moves to test/vs/ with the landing that closes SIMD-LINK-1.
+;;
 ;; A string leaf's bytes start 24 bytes past its address (the leaf header; program_runtime.vs's fragment tests read
 ;; `:offset 24+k`). Every operand is a long by construction ((long …) at the let, the loop's own counters), so the call
 ;; sits in a rung.
