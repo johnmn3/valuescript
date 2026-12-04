@@ -1,0 +1,14 @@
+# scripts/tier3 build-twice over the landed pair ce42d7d8ed8610d0 at e457b8fca3a, 2026-12-04, this box (4 cores, 16 GB), the box's caches warm (the dev image's native object, eve's served stream, the attach-sourcemap tool). Wall 992 s: PASS, 5 of 5 programs byte-equal.
+# Each program is compiled by its own path, from $LOG/bt.a/<n> and $LOG/bt.b/<n>, into prog.wasm there. The run before the leg's fix (at eb4e142c62f, 792 s) compiled copies named prog.vs outside the tree: page_tier.vs read DIFFER (none / none B), X 2 … Could not locate eve/net/codec.vs … (required by prog.vs), rc 75 — an eve.* namespace is found only for a requirer in VS's own trees (compose.vs lib-path) — and the other four were EQUAL. fetch.vs's module differs between the two runs by its source map's sources[0] only (prog.vs then, the path from the output's directory now): build.vs names the program as the output's directory reaches it.
+start 04:55:56 AM ET at e457b8fca3a
+tier3: logs in /tmp/claude-0/s/718550344996/scratchpad/meas/tier3-bt2
+PASS  build-twice  BUILD-TWICE: programs=5 equal=5  (992s)
+TIER3: GREEN
+EXIT 0 wall 992s end 05:12:28 AM ET
+--- build-twice.log ---
+EQUAL   test-hosts/progs/blob_io.vs f02811fec9050cab
+EQUAL   test-hosts/progs/fetch.vs 57644487e67ed774
+EQUAL   test-hosts/progs/page_tier.vs 0d4a0ea9022d7835
+EQUAL   test-hosts/progs/ring_hello.vs ce570279e1833727
+EQUAL   test-hosts/progs/timers_core.vs 895ca42e80478295
+BUILD-TWICE: programs=5 equal=5
