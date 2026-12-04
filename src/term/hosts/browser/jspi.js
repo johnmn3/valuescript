@@ -11,6 +11,13 @@
   const EBADF = 8, ENOTCAPABLE = 76, enc = new TextEncoder();
   class Exit { constructor(c) { this.code = c; } }
   window.vsJspiSupported = typeof WebAssembly.Suspending === 'function' && typeof WebAssembly.promising === 'function';
+  // a staged module over the asset server's 25 MiB file cap is stored gzipped at the same path (scripts/stage-front-end in
+  // atom.broker); its first two bytes say so (1f 8b; a module starts 00 61 73 6d) and it is inflated on the way in
+  async function wasmSource(url) {
+    const r = await fetch(url), [peek, body] = r.body.tee(), rd = peek.getReader(), { value } = await rd.read(); rd.cancel();
+    const gz = value && value.length > 1 && value[0] === 0x1f && value[1] === 0x8b;
+    return new Response(gz ? body.pipeThrough(new DecompressionStream('gzip')) : body, { headers: { 'content-type': 'application/wasm' } });
+  }
   // vsJspiStart(url, env: ['NAME=value'…], { out(bytes), onExit(code) }) -> { feed(bytes), close() }
   window.vsJspiStart = async function (url, env, host) {
     const args = ['program.wasm'], inq = []; let mem, inBytes = 0, closed = false, waiters = [];
@@ -67,7 +74,7 @@
       }),
       proc_exit(c) { throw new Exit(c); },
     };
-    const mod = await WebAssembly.compileStreaming(fetch(url));
+    const mod = await WebAssembly.compileStreaming(wasmSource(url));
     const inst = await WebAssembly.instantiate(mod, { wasi_snapshot_preview1: wasi });
     mem = inst.exports.memory;
     WebAssembly.promising(inst.exports._start)().then(() => host.onExit(0),
