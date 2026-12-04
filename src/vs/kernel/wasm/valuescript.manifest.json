@@ -2,7 +2,7 @@
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
   "bytes": 20189188,
-  "sha256": "11b4b6636b6df15551e8dab2b56f32ba30a4e24ab55cb98533dab1942b27969f",
+  "sha256": "21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d",
   "memory": {
     "defined": true,
     "min": 263,
@@ -20,7 +20,7 @@
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "7cdc5b5db7ba27fe8dd6a10bc78019ed828e7ab8428606b3397b2b0dd431d7a6",
+    "sha256": "31242bd464387af6446bec307862aae1bbbdd7c366a7ef069a9c75d7245a5555",
     "rows": 10440,
     "bytes": 545376,
     "sigSourceDefault": 7085
@@ -7373,7 +7373,7 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "5a93d664e",
+    "sourceCommit": "94e4e6f79",
     "corpus": {
       "vs/src/vs/reader.vs": "1a509011c5b63182300df1468e869fab1c4d989c832ee5c7a2f3eec1fec53281",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
@@ -7390,10 +7390,10 @@
       "vs/src/vs/wasm/encode.vs": "73f8f06cbf7d0ba66193ec6d21e1c2fe9738665108248e2e4d9c72d06790d78b"
     },
     "template": {
-      "sha256": "097c90cbb4746d99242f9ac7904ea99f6b99980c31cca6f459267f67ce47bf35",
+      "sha256": "b9c30cfb95a1213f26fe3a4c5c4e94eec7c1a195b4adec6c92bf2ebf44ef94db",
       "bytes": 1893736,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf"
+      "wasSha256": "11b4b6636b6df15551e8dab2b56f32ba30a4e24ab55cb98533dab1942b27969f"
     },
     "method": "by-form",
     "records": 8019,
