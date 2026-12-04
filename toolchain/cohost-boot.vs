@@ -106,13 +106,17 @@
         secs (quot (- (System/currentTimeMillis) t0) 1000)
         text (slurp log)
         keep (filter (fn [l] (or (str/includes? l "VS-COHOST") (str/includes? l "BOOT:") (str/includes? l "CHECK:")
-                                 (str/includes? l "REPL:")))
-                     (str/split-lines text))]
+                                 (str/includes? l "REPL:") (str/includes? l "Execution error") (str/includes? l "Syntax error")))
+                     (str/split-lines text))
+        errs (count (filter (fn [l] (or (str/includes? l "Execution error") (str/includes? l "Syntax error"))) keep))
+        booted (some (fn [l] (and (str/starts-with? l "BOOT:") (str/includes? l "{:ok"))) keep)]
     (doseq [l keep] (println (subs l 0 (min 300 (count l)))))
     (println "cohost-boot: boot exit" (:exit r) "in" secs "s ·" (count (filter (fn [l] (str/includes? l "CHECK:")) keep))
              "CHECK lines ·" (count (filter (fn [l] (and (str/includes? l "CHECK:") (str/includes? l "=> ERR"))) keep))
-             "ERR")
-    (if (and (= 0 (:exit r)) (some (fn [l] (str/includes? l "REPL: whole core done")) keep)) 0 1)))
+             "ERR ·" errs "error lines ·" (if booted "booted" "NO BOOT: LINE"))
+    ;; a boot that printed no BOOT: line did not boot: the checks then ask stock VS, not the booted core. MEASURED
+    ;; (2026-12-04): cohost.boot failed to load, every CHECK still answered, and the rig reported exit 0 · 0 ERR
+    (if (and (= 0 (:exit r)) booted (some (fn [l] (str/includes? l "REPL: whole core done")) keep)) 0 1)))
 
 (defn- run [a]
   (let [vs (first a)

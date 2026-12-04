@@ -123,6 +123,16 @@ ANALYZER_EMITTED = {
     # expand-deftype-leg-k*). MEASURED without it (L15 round 2, the C3 control `(do (deftype T [a]) (.-a (T. 1)))` in
     # the REPL): `Unable to resolve symbol: vs.core/rt-typed in this context`.
     "rt-typed": [["m", "kind"]],
+    # P1 record-struct (macros.vs expand-deftype-leg-kh*, 2026-12-03): a type's binding is `(def T
+    # (vs.core/prog-h-type-def! "<qname>"))`, a record's block is built over its shape (prog-h-type-shape!,
+    # prog-h-rec-shape!, rt-typed-t, rt-struct-get / rt-struct-set-mut), its fields read through rt-field and its map
+    # view through prog-h-rec-ext, prog-h-type-key and prog-h-pr-install!. MEASURED without them (cohost boot,
+    # 2026-12-04, on the landed pair e81074905acf6c40): `(defrecord R [a b])` in the REPL answered `Unable to resolve
+    # symbol: vs.core/prog-h-type-def! in this context`, and loading cohost.io stopped there.
+    "prog-h-type-def!": [["qname"]], "prog-h-type-shape!": [["qname", "names", "types"]],
+    "prog-h-rec-shape!": [["qname", "names", "types", "mk"]], "rt-typed-t": [["m", "k", "w"]],
+    "rt-struct-get": [["s", "i"]], "rt-struct-set-mut": [["s", "i", "v"]], "rt-field": [["x", "lid", "ak", "kw"]],
+    "prog-h-rec-ext": [["r", "m", "e"]], "prog-h-type-key": [["t"]], "prog-h-pr-install!": [[]],
     # L15 C6/C8/C11/C14 (host interop): the Java model's lowerings (analyzer.vs java-core-name, java-invoke-node,
     # java-io-form, the `C.` constructor) call vs.interop by its qualified name; the REPL engine composes vs.interop
     # (vs.repl.embed requires it). MEASURED without them: `(.toUpperCase "abc")`, `(type 1)`, `(class "a")`,

@@ -73,9 +73,17 @@
     (loop [i 0 out []]
       (if (< i (count v)) (recur (inc i) (conj out (nth v i))) out))))
 
+(declare current-ns)
+
 (defn form-val
   "a reader datum as a runtime value (keywords from their reader block, collections from FORM blocks)"
   [f]
+  ;; the runtime's *ns* (core.vs prog-h-ns-current: the " vs-load-ns" var a compiled ns form sets) is the session's
+  ;; namespace first: the conversion reads ::k and ::alias/k against it (core.vs prog-h-rd-kw), as Clojure's reader
+  ;; reads them against *ns*, and the form evaluated next runs there. MEASURED before (cohost boot module on the landed
+  ;; pair e81074905acf6c40, 2026-12-04): after `(ns zz (:require [clojure.string :as s]))`, `(read-string "::k")`
+  ;; answered :cohost.vs-boot/k and `::s/k` refused "Invalid token: ::s/k" — the program's own load namespace
+  (vs.core/rt-var-set! " vs-load-ns" (current-ns))
   (vs.core/prog-h-misc-form-val f))
 
 (defn- slot? [s] (and (number? s) (>= s 0)))
@@ -476,6 +484,13 @@
       (let [c (c-var-row-mark a0) th (cnode (nth as 1))]
         (fn [env] (let [qn (var-mark-name (c env))]
                     (if (contains? @rooted qn) (get @globals qn) (invoke (th env) [])))))
+      ;; the analyzer's last-use drop (analyzer.vs L21 A1 / C2: `(vs.core/rt-drop-own x)` once a fresh value's reads are
+      ;; done) frees what x holds. The evaluator's values are not the compiled code's: a literal node answers the one
+      ;; value it captured (the "literal" arm of cnode), so a dropped "fresh" value may be one the session still holds.
+      ;; Here the drop evaluates x and frees nothing (the tally reclaims it); the answer is nil. MEASURED before (cohost
+      ;; boot, 2026-12-04): cohost.boot/boot! stopped with "Unable to resolve symbol: vs.core/rt-drop-own in this context"
+      (and (= "var" (.-op f)) (= (.-name f) "vs.core/rt-drop-own") a0)
+      (let [c (cnode a0)] (fn [env] (c env) nil))
       (not (and (= "var" (.-op f)) (string? nm))) nil
       (contains? -var-rows (.-name f)) (fn [_] (var-row-value nm))
       ;; a class token's value — `String`, `java.util.Date`, a deftype's `T` — is (vs.core/prog-h-type-object "<qname>")
