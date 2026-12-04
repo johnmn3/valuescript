@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript-core.wasm",
   "artifactKind": "core",
-  "bytes": 3601574,
-  "sha256": "364de70ce479e727149a41f642f9dea797112785c2a3ae5b4bd663a4613c42d4",
+  "bytes": 3601683,
+  "sha256": "f720211e51cec2291fc2478f7689771b4c318d756590657b567f68c8b3d72f47",
   "memory": {
     "defined": true,
     "min": 263,
@@ -20,30 +20,30 @@
   "sections": {
     "type": 1096,
     "import": 841,
-    "function": 8516,
-    "global": 10895,
+    "function": 8517,
+    "global": 10900,
     "elem": 3877,
-    "code": 3103464,
-    "data": 472804
+    "code": 3103537,
+    "data": 472834
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript-core.symtab",
-    "sha256": "cdfbba2df224d781fd2bd69f8e79a63f6f2bc34693152cf3538a0bcbf03dfb94",
+    "sha256": "b8fec43ee04a7037f8a2df01880c99d25123a0a1882ccfe7e41a1cb6bcfe45e5",
     "rows": 4244,
     "bytes": 199440
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript-core.names",
-    "sha256": "7a07e1b03aa509d39e4a038fab5d543e95ef7247e881dda1651c6ca5e4d5bc40"
+    "sha256": "3c5b042a17db98dd2d2f4406cd14fb9204cbde61053c72f47e6532439e0c66cc"
   },
-  "builderSha256": "ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf",
+  "builderSha256": "e81074905acf6c4025623310b259c8ddd6be1ab5b75bd85973b3ff656bf63cc0",
   "builder": {
     "file": "src/vs/kernel/wasm/valuescript.wasm",
-    "bytes": 20189192,
-    "sourceCommit": "c50888b675da182040b1ec4a20a0605647685b8d"
+    "bytes": 20263019,
+    "sourceCommit": "bae991b753f6b206bd4991035d6ee4f8be4efccf"
   },
   "maker": "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) \u2014 the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness",
-  "functions": 7689,
+  "functions": 7690,
   "namedFunctions": {
     "vs.core": 2573,
     "program": 1130,
@@ -694,8 +694,9 @@
     "form158": 1,
     "form30": 1,
     "form0": 1,
-    "form12": 1,
+    "form1": 1,
     "form13": 1,
+    "form14": 1,
     "form95": 1,
     "pl": 1,
     "_start": 1
