@@ -1,5 +1,7 @@
 (defn boot-root [root]
-  (let [r (cohost.boot/boot! {:root root})]
+  (let [t0 (cohost.vs-boot/now-ns)
+        r (cohost.boot/boot! {:root root})]
+    (println "BOOT-TIME:" (/ (double (- (cohost.vs-boot/now-ns) t0)) 1.0e9) "s")
     (println "BOOT:" root (pr-str (select-keys r [:ok :replaced :host :native :skipped :error])))
     (doseq [e (:entries r)] (when (= :error (:status e)) (println "BOOT: error" (:name e) (subs (str (:error e)) 0 (min 160 (count (str (:error e))))))))
     (println "BOOT: rewrite-misses" (pr-str (:rewrite-misses r)))

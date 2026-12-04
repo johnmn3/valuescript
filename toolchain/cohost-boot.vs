@@ -1,14 +1,16 @@
 (ns vs.tool.cohost-boot
-  "cohost-boot — cohost on the VS kernel, the rig (the port of cohost-boot/run.sh and cohost-boot/mkslice.py).
-     vs-aot --host --inherit-env --dir /::/ cohost-boot.wasm <vsroot> [slice|build|boot|all] [N…]   (scripts/cohost-boot)
+  "cohost-boot — cohost on the VS kernel, the rig (it replaced cohost-boot/run.sh and cohost-boot/mkslice.py, deleted).
+     vs-aot --host --inherit-env --dir /::/ cohost-boot.wasm <vsroot> [slice|build|boot|bench|all] [N…]   (scripts/cohost-boot)
    slice: stock clojure/core.clj (vendor/cohost/resources/cohost/clojure-1.12.0, or COHOST_CORE_CLJ) split into its
    top-level forms, the first N written to .work/cohost-boot/slices/<N>/clojure/core.clj (N >= 9999: slices/all, the
    whole file; default 9999) — mkslice.py's scan, char for char. build: cohost-boot/vs_cohost_boot.vs compiled by the
    FROZEN scripts/vs-wasm-leg as THE SESSION (VS_CLI_HOST=embed VS_CLI_COMPILE=session: eve.host/defcore reaches the
    program through the REPL prelude, vs.repl.embed → vs.http, and only the session expands it) into
    .work/cohost-boot/vs_cohost_boot.wasm, its log build.log. boot: the module run natively (vs-aot, the tree at
-   /valuescript, VS_REPL_ATTACH=1, VS_REPL_PATH the vendored cohost root) with cohost-boot/boot-all.repl on stdin, its
-   log boot.log; the VS-COHOST / BOOT: / CHECK: / REPL: lines printed. all (default): slice, build, boot.
+   its own absolute path, VS_REPL_ATTACH=1, VS_REPL_PATH the vendored cohost root) with cohost-boot/boot-all.repl on stdin, its
+   log boot.log; the VS-COHOST / BOOT: / CHECK: / REPL: lines printed. bench: the boot, then cohost-boot/bench.repl
+   (each workload native, over VS's core in the REPL, over the booted stock core; per-workload ratios and the geomean),
+   its log bench.log. all (default): slice, build, boot.
    Exit 0 · 1 a stage failed · 2 usage."
   {:vs/lang true}
   (:require [clojure.string :as str]
@@ -95,43 +97,50 @@
 ;; (program_runtime.vs $ppath): a guest name is never read. So the root is preopened as `/::/` and boot-all.repl's
 ;; /valuescript paths (the wasmtime remap run.sh used) are rewritten to this tree's own absolute paths.
 ;; MEASURED with `--dir <vs>::/valuescript` (2026-12-04): every load-file and require -> "No such file".
-(defn- boot! [vs w]
+(defn- boot! [vs w bench?]
   (let [wasm (str w "/vs_cohost_boot.wasm")
-        log (str w "/boot.log")
+        tag (if bench? "bench" "boot")
+        log (str w "/" tag ".log")
+        script (str/join "\n" (map (fn [f] (slurp (str vs "/cohost-boot/" f)))
+                                   (if bench? ["boot-all.repl" "bench.repl"] ["boot-all.repl"])))
         t0 (System/currentTimeMillis)
         r (host/proc-run [(str vs "/spike/chicory-selfhost/aot/out/vs-aot") "--dir" "/::/"
                           "--env" "VS_REPL_ATTACH=1" "--env" (str "VS_REPL_PATH=" vs "/vendor/cohost/src") wasm]
-                         {:in :text :in-text (str/replace (slurp (str vs "/cohost-boot/boot-all.repl")) "/valuescript/" (str vs "/"))
-                          :out :file :out-file log :err :file :err-file (str w "/boot.err")})
+                         {:in :text :in-text (str/replace script "/valuescript/" (str vs "/"))
+                          :out :file :out-file log :err :file :err-file (str w "/" tag ".err")})
         secs (quot (- (System/currentTimeMillis) t0) 1000)
         text (slurp log)
         keep (filter (fn [l] (or (str/includes? l "VS-COHOST") (str/includes? l "BOOT:") (str/includes? l "CHECK:")
-                                 (str/includes? l "REPL:") (str/includes? l "Execution error") (str/includes? l "Syntax error")))
+                                 (str/includes? l "REPL:") (str/includes? l "BENCH:") (str/includes? l "BOOT-TIME:")
+                                 (str/includes? l "Execution error") (str/includes? l "Syntax error")))
                      (str/split-lines text))
         errs (count (filter (fn [l] (or (str/includes? l "Execution error") (str/includes? l "Syntax error"))) keep))
         booted (some (fn [l] (and (str/starts-with? l "BOOT:") (str/includes? l "{:ok"))) keep)]
     (doseq [l keep] (println (subs l 0 (min 300 (count l)))))
-    (println "cohost-boot: boot exit" (:exit r) "in" secs "s ·" (count (filter (fn [l] (str/includes? l "CHECK:")) keep))
+    (println "cohost-boot:" tag "exit" (:exit r) "in" secs "s ·" (count (filter (fn [l] (str/includes? l "CHECK:")) keep))
              "CHECK lines ·" (count (filter (fn [l] (and (str/includes? l "CHECK:") (str/includes? l "=> ERR"))) keep))
              "ERR ·" errs "error lines ·" (if booted "booted" "NO BOOT: LINE"))
     ;; a boot that printed no BOOT: line did not boot: the checks then ask stock VS, not the booted core. MEASURED
     ;; (2026-12-04): cohost.boot failed to load, every CHECK still answered, and the rig reported exit 0 · 0 ERR
-    (if (and (= 0 (:exit r)) booted (some (fn [l] (str/includes? l "REPL: whole core done")) keep)) 0 1)))
+    (if (and (= 0 (:exit r)) booted (some (fn [l] (str/includes? l "REPL: whole core done")) keep)
+             (or (not bench?) (some (fn [l] (str/includes? l "REPL: bench done")) keep)))
+      0 1)))
 
 (defn- run [a]
   (let [vs (first a)
         what (or (second a) "all")
         ns (mapv parse-long (drop 2 a))
         ns (if (empty? ns) [9999] ns)]
-    (if (or (nil? vs) (not (contains? #{"slice" "build" "boot" "all"} what)))
-      (do (println "usage: cohost-boot <vsroot> [slice|build|boot|all] [N…]") 2)
+    (if (or (nil? vs) (not (contains? #{"slice" "build" "boot" "bench" "all"} what)))
+      (do (println "usage: cohost-boot <vsroot> [slice|build|boot|bench|all] [N…]") 2)
       (let [w (str vs "/.work/cohost-boot")]
         (mp/mkdir! (str vs "/.work"))
         (mp/mkdir! w)
         (or (some (fn [step] (let [rc (step)] (when (not= rc 0) rc)))
                   (concat (when (contains? #{"build" "all"} what) [(fn [] (build! vs w))])
-                          (when (contains? #{"slice" "boot" "all"} what) [(fn [] (slice! vs w ns))])
-                          (when (contains? #{"boot" "all"} what) [(fn [] (boot! vs w))])))
+                          (when (contains? #{"slice" "boot" "bench" "all"} what) [(fn [] (slice! vs w ns))])
+                          (when (contains? #{"boot" "all"} what) [(fn [] (boot! vs w false))])
+                          (when (= what "bench") [(fn [] (boot! vs w true))])))
             0)))))
 
 (System/exit
