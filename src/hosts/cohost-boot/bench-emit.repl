@@ -31,5 +31,8 @@
 (println "REPL: recorded" (count ev) "events" (pr-str (frequencies (map :op ev))))
 (def emit-out "/valuescript/.work/cohost-boot/bench_stock.vs")
 (def emit-only nil)
+(def emit-range nil)   ;; one session (the bench's program is small; chunk it as emit.repl does if it outgrows the slab)
 (load-file "/valuescript/cohost-boot/emitter.repl")
+(def bodies (into {} (map (fn [n] [n (mod-body n)]) mod-order)))
+(load-file "/valuescript/cohost-boot/emitter-tail.repl")
 (println "REPL: bench-emit done s" (quot (- (cohost.vs-boot/now-ns) emit-t0) 1000000000))

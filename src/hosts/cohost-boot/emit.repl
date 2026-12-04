@@ -4,8 +4,12 @@
 ;; codemod rewrote it, every macro call expanded through cohost.core's own macros and rewritten again, the host takes as
 ;; static defs, the shim dispatchers (dot$ / is$ / cast$) as cohost.core's own defs. The emitter is the parfuse lane's
 ;; (specs/fold-fix/cohost-parfuse/boot/emit-cp.repl, 657 forms, 0 failures on 2026-11-16) restricted to cohost.core: a
-;; boot records no library or program module. The rig writes `emit-out` into vendor/cohost-core/src/cohost/core.vs
-;; with a PIN. Tooling, not product code.
+;; boot records no library or program module. THE CHUNKED EMIT: the interpreter frees only what an atom's write replaces,
+;; and the whole core's expansion in one session ran out of the 2 GiB slab (MEASURED 2026-12-04, pair 40da2138, native:
+;; `out of memory: no memory left in the slab, building a map`, exit 134, in the bodies), so the rig runs this file
+;; once per range of forms (each session expanding its range, emitter.repl's mod-body over emit-range, written as EDN)
+;; and once more to assemble (the ranges read back as `bodies`, emitter-tail.repl), appending each run's own lines.
+;; The rig writes `emit-out` into vendor/cohost-core/src/cohost/core.vs with a PIN. Tooling, not product code.
 (reset! vs.reader/rc-dialect "vs")
 (require 'cohost.rewrite)
 (require 'cohost.shim)
@@ -18,6 +22,3 @@
 (doseq [e (:entries r)] (when (= :error (:status e)) (println "BOOT: error" (:name e) (subs (str (:error e)) 0 (min 160 (count (str (:error e))))))))
 (def ev (cohost.boot/snapshot-stop!))
 (println "REPL: recorded" (count ev) "events" (pr-str (frequencies (map :op ev))))
-(def emit-only #{"cohost.core"})   ;; a boot records the core only
-(load-file "/valuescript/cohost-boot/emitter.repl")
-(println "REPL: emit done s" (quot (- (cohost.vs-boot/now-ns) emit-t0) 1000000000))

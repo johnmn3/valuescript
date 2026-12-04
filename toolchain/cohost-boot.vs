@@ -11,7 +11,8 @@
    log boot.log; the VS-COHOST / BOOT: / CHECK: / REPL: lines printed. bench: the boot, then cohost-boot/bench.repl
    (each workload native, over VS's core in the REPL, over the booted stock core; per-workload ratios and the geomean),
    its log bench.log. emit: the whole core sliced, booted with the recorder on, cohost-boot/emit.repl over the events
-   (its log emit.log); cohost.core written to vendor/cohost-core/src/cohost/core.vs with vendor/cohost-core/PIN (the
+   (logs emit-<i>.log, one a chunk of forms side by side, then emit.log assembling them; `emit <k>`: k chunks, default
+   4); cohost.core written to vendor/cohost-core/src/cohost/core.vs with vendor/cohost-core/PIN (the
    cohost commit, the sha256 of every input and of the output). bench-emit: cohost.bench's cases recorded through
    cohost's loader over a recorded boot and emitted (cohost-boot/bench-emit.repl); its core must equal the vendored one;
    the program module kept as the stock side. bench-aot: the stock side, the same cases over VS's core and
@@ -105,33 +106,46 @@
 ;; (program_runtime.vs $ppath): a guest name is never read. So the root is preopened as `/::/` and the scripts'
 ;; /valuescript paths (the wasmtime remap run.sh used) are rewritten to this tree's own absolute paths.
 ;; MEASURED with `--dir <vs>::/valuescript` (2026-12-04): every load-file and require -> "No such file".
-(defn- session!
-  "the module run natively with the cohost-boot/ scripts `files` on stdin; its log <w>/<tag>.log, the kept lines
-   printed. 0 when it exited 0, printed a BOOT: line with the boot's map, and printed every line of `done`"
-  [vs w tag files done]
+(defn- session-start
+  "the module spawned natively with the cohost-boot/ scripts `files`, then the text `extra`, on stdin; its log
+   <w>/<tag>.log -> {:id :tag :t0}"
+  [vs w tag files extra]
   (let [wasm (str w "/vs_cohost_boot.wasm")
-        log (str w "/" tag ".log")
-        script (str/join "\n" (map (fn [f] (slurp (str vs "/cohost-boot/" f))) files))
-        t0 (System/currentTimeMillis)
-        r (host/proc-run [(str vs "/spike/chicory-selfhost/aot/out/vs-aot") "--dir" "/::/"
-                          "--env" "VS_REPL_ATTACH=1" "--env" (str "VS_REPL_PATH=" vs "/vendor/cohost/src") wasm]
-                         {:in :text :in-text (str/replace script "/valuescript/" (str vs "/"))
-                          :out :file :out-file log :err :file :err-file (str w "/" tag ".err")})
-        secs (quot (- (System/currentTimeMillis) t0) 1000)
-        text (slurp log)
+        script (str (str/join "\n" (map (fn [f] (slurp (str vs "/cohost-boot/" f))) files)) "\n" (or extra ""))]
+    {:tag tag :t0 (System/currentTimeMillis)
+     :id (host/proc-spawn [(str vs "/spike/chicory-selfhost/aot/out/vs-aot") "--dir" "/::/"
+                           "--env" "VS_REPL_ATTACH=1" "--env" (str "VS_REPL_PATH=" vs "/vendor/cohost/src") wasm]
+                          {:in :text :in-text (str/replace script "/valuescript/" (str vs "/"))
+                           :out :file :out-file (str w "/" tag ".log") :err :file :err-file (str w "/" tag ".err")})}))
+
+(defn- session-end
+  "waits for the session s; the kept lines of its log printed. 0 when it exited 0, printed a BOOT: line with the boot's
+   map, and printed every line of `done`"
+  [vs w s done]
+  (let [r (host/proc-wait (:id s))
+        tag (:tag s)
+        secs (quot (- (System/currentTimeMillis) (:t0 s)) 1000)
+        text (slurp (str w "/" tag ".log"))
         keep (filter (fn [l] (or (str/includes? l "VS-COHOST") (str/includes? l "BOOT:") (str/includes? l "CHECK:")
                                  (str/includes? l "REPL:") (str/includes? l "BENCH:") (str/includes? l "BOOT-TIME:")
                                  (str/includes? l "EMIT") (str/includes? l "Execution error") (str/includes? l "Syntax error")))
                      (str/split-lines text))
         errs (count (filter (fn [l] (or (str/includes? l "Execution error") (str/includes? l "Syntax error"))) keep))
         booted (some (fn [l] (and (str/starts-with? l "BOOT:") (str/includes? l "{:ok"))) keep)]
-    (doseq [l keep] (println (subs l 0 (min 300 (count l)))))
+    (doseq [l keep] (println (str "[" tag "] " (subs l 0 (min 300 (count l))))))
     (println "cohost-boot:" tag "exit" (:exit r) "in" secs "s ·" (count (filter (fn [l] (str/includes? l "CHECK:")) keep))
              "CHECK lines ·" (count (filter (fn [l] (and (str/includes? l "CHECK:") (str/includes? l "=> ERR"))) keep))
              "ERR ·" errs "error lines ·" (if booted "booted" "NO BOOT: LINE"))
+    (when (not= 0 (:exit r))
+      (doseq [l (take-last 3 (str/split-lines (slurp (str w "/" tag ".err"))))] (println (str "[" tag "] stderr: " (subs l 0 (min 300 (count l)))))))
     ;; a boot that printed no BOOT: line did not boot: the checks then ask stock VS, not the booted core. MEASURED
     ;; (2026-12-04): cohost.boot failed to load, every CHECK still answered, and the rig reported exit 0 · 0 ERR
     (if (and (= 0 (:exit r)) booted (every? (fn [d] (some (fn [l] (str/includes? l d)) keep)) done)) 0 1)))
+
+(defn- session!
+  "the module run natively with the cohost-boot/ scripts `files` on stdin (session-start, session-end)"
+  [vs w tag files done]
+  (session-end vs w (session-start vs w tag files nil) done))
 
 (defn- boot! [vs w bench?]
   (if bench?
@@ -141,17 +155,45 @@
 ;; ── emit: cohost.core as VS source, vendored (specs/cohost-in-vs/PLAN.md K1) ─────────────────────────────────────────
 (defn- pin-line [p] (str (sha/hex (file/read-file p)) " " p))
 
-(defn- emit! [vs w]
-  (let [rc (session! vs w "emit" ["emit.repl"] ["REPL: emit done" "EMIT: failures 0 "])
-        out (str w "/core.vs")]
-    (if (not= rc 0)
-      (do (println "cohost-boot: emit failed (" (str w "/emit.log") ")") 1)
+(defn- emit!
+  "THE CHUNKED EMIT (cohost-boot/emit.repl): k sessions side by side, the i-th expanding the core's emitting forms
+   [i·c, (i+1)·c) (the last open-ended) into <w>/emit-chunk-<i>.edn, then one session reading them back and assembling
+   <w>/core.vs; every chunk must report 0 failures"
+  [vs w k]
+  (let [c (quot (+ 560 (dec k)) k)
+        chunk (fn [i] (let [lo (* i c) hi (if (= i (dec k)) 1000000000 (* (inc i) c)) f (str w "/emit-chunk-" i ".edn")]
+                        (str "(def emit-only #{\"cohost.core\"})\n(def emit-range [" lo " " hi "])\n"
+                             "(load-file \"/valuescript/cohost-boot/emitter.repl\")\n"
+                             "(def chunk-out (mod-body \"cohost.core\"))\n"
+                             "(spit \"" f "\" (pr-str chunk-out))\n"
+                             "(println \"EMIT: chunk " i " [" lo " " hi ") forms\" (count chunk-out) \"failures\" (count @emit-failures) (pr-str (map def-name @emit-failures)))\n"
+                             "(println \"REPL: emit chunk done\")\n")))
+        ss (mapv (fn [i] (session-start vs w (str "emit-" i) ["emit.repl"] (chunk i))) (range k))
+        rcs (mapv (fn [i s] (session-end vs w s ["REPL: emit chunk done" "failures 0 ()"])) (range k) ss)
+        _ (println "cohost-boot: emit chunks" (pr-str rcs))
+        files (mapv (fn [i] (str w "/emit-chunk-" i ".edn")) (range k))
+        asm (str "(def emit-only #{\"cohost.core\"})\n(def emit-range nil)\n"
+                 "(load-file \"/valuescript/cohost-boot/emitter.repl\")\n"
+                 "(def bodies {\"cohost.core\" (vec (map second (sort-by first (mapcat (fn [f] (read-string (slurp f))) "
+                 (pr-str files) "))))})\n"
+                 "(println \"EMIT: assembled\" (count (get bodies \"cohost.core\")) \"forms from " k " chunks\")\n"
+                 "(load-file \"/valuescript/cohost-boot/emitter-tail.repl\")\n"
+                 "(println \"REPL: emit done s\" (quot (- (cohost.vs-boot/now-ns) emit-t0) 1000000000))\n")]
+    (if (every? zero? rcs)
+      (session-end vs w (session-start vs w "emit" ["emit.repl"] asm) ["REPL: emit done" "EMIT: written"])
+      (do (println "cohost-boot: emit failed in a chunk (" (str w "/emit-<i>.log") ")") 1))))
+
+(defn- vendor-core!
+  "<w>/core.vs (emit!) written to vendor/cohost-core/src/cohost/core.vs with vendor/cohost-core/PIN"
+  [vs w]
+  (let [out (str w "/core.vs")]
       (let [d (str vs "/vendor/cohost-core")
             core (slurp out)
             cpin (some (fn [l] (when (str/starts-with? l "commit ") (subs l 7))) (str/split-lines (slurp (str vs "/vendor/cohost/PIN"))))
             rel (fn [p] (subs p (inc (count vs))))
             inputs ["vendor/cohost/resources/cohost/clojure-1.12.0/clojure/core.clj" "cohost-boot/emit.repl"
-                    "cohost-boot/emitter.repl" "cohost-boot/lib.repl" "cohost-boot/vs_cohost_boot.vs" "src/vs/kernel/wasm/valuescript.wasm"]]
+                    "cohost-boot/emitter.repl" "cohost-boot/emitter-tail.repl" "cohost-boot/lib.repl"
+                    "cohost-boot/vs_cohost_boot.vs" "toolchain/cohost-boot.vs" "src/vs/kernel/wasm/valuescript.wasm"]]
         (mp/mkdir! d) (mp/mkdir! (str d "/src")) (mp/mkdir! (str d "/src/cohost"))
         (spit (str d "/src/cohost/core.vs") core)
         (spit (str d "/PIN")
@@ -163,7 +205,7 @@
                    (str/join "\n" (map (fn [p] (let [l (pin-line (str vs "/" p))] (str (subs l 0 64) " " p))) inputs)) "\n"
                    (subs (pin-line (str d "/src/cohost/core.vs")) 0 64) " vendor/cohost-core/src/cohost/core.vs (output)\n"))
         (println "cohost-boot: emitted" (count core) "chars ->" (rel (str d "/src/cohost/core.vs")) "· PIN written")
-        0))))
+        0)))
 
 ;; ── bench-emit / bench-aot: the bench with both sides compiled (specs/cohost-in-vs/PLAN.md K5) ──────────────────────
 (def ^:private prog-mark "\n\n;; ── cohost-bench.cases (recorded) ──\n")
@@ -223,7 +265,8 @@
                             [(fn [] (slice! vs w (if (contains? #{"emit" "bench-emit"} what) [9999] ns)))])
                           (when (contains? #{"boot" "all"} what) [(fn [] (boot! vs w false))])
                           (when (= what "bench") [(fn [] (boot! vs w true))])
-                          (when (= what "emit") [(fn [] (emit! vs w))])
+                          (when (= what "emit") [(fn [] (emit! vs w (if (and (seq (drop 2 a)) (< (first ns) 9999)) (first ns) 4)))
+                                                 (fn [] (vendor-core! vs w))])
                           (when (= what "bench-emit") [(fn [] (bench-emit! vs w))])
                           (when (= what "bench-aot") [(fn [] (bench-aot! vs w))])))
             0)))))
