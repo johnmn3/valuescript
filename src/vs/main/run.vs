@@ -873,7 +873,7 @@
     (let [argv (cond
                  (:dom options)
                  (let [wasm (edit-page ctx)
-                       _ (b/errln! ctx "vs edit --dom: Veil's page runs out of memory within a few dozen keystrokes on a real file — measured 2026-10-13: the 40th on the 141-line src/edit/src/veil/app/page.vs, none in the 80 tried on a 5-line file (a compiled program has no collector: vs/term/SCOPE-DECISIONS.md, decision 9); Ctrl+S saves, and what is unsaved is lost then")
+                       _ (b/errln! ctx "vs edit --dom: Veil's page runs out of memory within a few dozen keystrokes on a real file — measured 2026-10-13: the 40th on the 141-line src/edit/src/veil/app/page.vs, none in the 80 tried on a 5-line file (a compiled program has no collector: src/term/SCOPE-DECISIONS.md, decision 9); Ctrl+S saves, and what is unsaved is lost then")
                        srv (serve-program ctx)]
                    (edit-host-argv ctx {:edit wasm :serve srv :file abs :options options}))
                  (:browser options)

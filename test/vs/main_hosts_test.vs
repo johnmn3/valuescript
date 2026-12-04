@@ -19,18 +19,18 @@
          (main/edit-host-argv ctx {:edit "/c/edit-k.debug.wasm" :file "/w/d/f.txt" :options {:debug true}}))))
 
 (deftest edit-in-the-browser
-  (is (= [aot "--host" "--inherit-env" "--dir" "/::/" "/c/serve-k.wasm" "/vs/term/hosts/browser" "/c/edit-k.wasm" "0"
+  (is (= [aot "--host" "--inherit-env" "--dir" "/::/" "/c/serve-k.wasm" "/vs/src/term/hosts/browser" "/c/edit-k.wasm" "0"
           "--file" "/w/d/f.txt" "--open"]
          (main/edit-host-argv ctx {:edit "/c/edit-k.wasm" :serve "/c/serve-k.wasm" :file "/w/d/f.txt"
                                    :options {:browser true}})))
-  (is (= [aot "--host" "--inherit-env" "--dir" "/::/" "/c/serve-k.wasm" "/vs/term/hosts/browser" "/c/edit-k.wasm" "8000"
+  (is (= [aot "--host" "--inherit-env" "--dir" "/::/" "/c/serve-k.wasm" "/vs/src/term/hosts/browser" "/c/edit-k.wasm" "8000"
           "--file" "/w/d/f.txt"]
          (main/edit-host-argv ctx {:edit "/c/edit-k.wasm" :serve "/c/serve-k.wasm" :file "/w/d/f.txt"
                                    :options {:browser true :port "8000" :no-open true}}))))
 
 (deftest edit-veils-page
-  (is (= [aot "--host" "--inherit-env" "--dir" "/::/" "/c/serve-k.wasm" "/vs/term/hosts/browser" "/c/veil-page-k.wasm"
-          "0" "--project" "/w/d/f.vs" "--css" "/vs/veil/src/veil/app/veil.css" "--open"]
+  (is (= [aot "--host" "--inherit-env" "--dir" "/::/" "/c/serve-k.wasm" "/vs/src/term/hosts/browser" "/c/veil-page-k.wasm"
+          "0" "--project" "/w/d/f.vs" "--css" "/vs/src/edit/src/veil/app/veil.css" "--open"]
          (main/edit-host-argv ctx {:edit "/c/veil-page-k.wasm" :serve "/c/serve-k.wasm" :file "/w/d/f.vs"
                                    :options {:dom true}}))))
 
@@ -42,7 +42,7 @@
 (deftest the-mesh
   (is (= ["/vs/src/engine/aot/out/vs-embed-native" "mesh" "/t/p.threads.wasm" "--workers" "4"]
          (main/mesh-host-argv ctx "embed" "/t/p.threads.wasm" 4 [])))
-  (is (= ["/vs/term/hosts/c/vs-embed" "mesh" "/t/p.threads.wasm" "--workers" "2" "--" "a" "--"]
+  (is (= ["/vs/src/term/hosts/c/vs-embed" "mesh" "/t/p.threads.wasm" "--workers" "2" "--" "a" "--"]
          (main/mesh-host-argv ctx "wasmtime" "/t/p.threads.wasm" 2 ["a" "--"])))
-  (is (= ["node" "/vs/wasm-threads/mesh.mjs" "/t/p.threads.wasm" "--workers" "1"]
+  (is (= ["node" "/vs/toolchain/wasm-threads/mesh.mjs" "/t/p.threads.wasm" "--workers" "1"]
          (main/mesh-host-argv ctx "node" "/t/p.threads.wasm" 1 []))))
