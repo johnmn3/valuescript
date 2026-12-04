@@ -32,22 +32,22 @@ boolean? A fix that boxes such a value canonically changes exactly those sites' 
 ## Method
 
 1. **Emit.** One `compile pair <file>` process per corpus file on the committed builder — the chain's posture, the
-   argv `vs/scripts/corpus-emit` runs — keeping every `m<k>.wasm`; `W <form> <module> <bytes>` rows map modules to
+   argv `scripts/corpus-emit` runs — keeping every `m<k>.wasm`; `W <form> <module> <bytes>` rows map modules to
    forms. All ten `rc 0`, 0 gaps:
 
-   | file                |     forms |   modules |
-   | ------------------- | --------: | --------: |
-   | reader.vs           |        79 |        80 |
-   | ir.vs               |       113 |       121 |
-   | analyzer_scope.vs   |       111 |       111 |
-   | macros.vs           |       285 |       288 |
-   | analyzer.vs         |       291 |       325 |
-   | core.vs             |       971 |     1,071 |
-   | jit/wasm_numtype.vs |        50 |        50 |
-   | jit/wasm_builder.vs |       135 |       135 |
-   | jit_wasm.vs         |       829 |       956 |
-   | jit/runtime_abi.vs  |       157 |       157 |
-   | **total**           | **3,021** | **3,294** |
+   | file                       |     forms |   modules |
+   | -------------------------- | --------: | --------: |
+   | reader.vs                  |        79 |        80 |
+   | ir.vs                      |       113 |       121 |
+   | analyzer_scope.vs          |       111 |       111 |
+   | macros.vs                  |       285 |       288 |
+   | analyzer.vs                |       291 |       325 |
+   | core.vs                    |       971 |     1,071 |
+   | src/vs/jit/wasm_numtype.vs |        50 |        50 |
+   | src/vs/jit/wasm_builder.vs |       135 |       135 |
+   | jit_wasm.vs                |       829 |       956 |
+   | src/vs/jit/runtime_abi.vs  |       157 |       157 |
+   | **total**                  | **3,021** | **3,294** |
 
 2. **Frame.** Each module's frame read from its import section: UNI (`u.tr` imported) 3,257 — 1,702 of them with the
    bool boxes (`r.bn` / `r.bb`, the frame's `nb?`); wext (`h.E`, no collection ABI) 19 — 3 with the boxes; wxc
@@ -104,7 +104,7 @@ byte-identical in every UNI and wext module.
 
 ## Beyond the corpus: the toolchain and the DSL transpiler
 
-The 42 `.vs` programs the chain and the gates compile (`vs/toolchain`, `vs/src/vs/toolchain`, `vs/src/vs/wasm`,
+The 42 `.vs` programs the chain and the gates compile (`toolchain`, `src/vs/toolchain`, `src/vs/wasm`,
 `wat-port.vs`, `scripts/eval-render.vs`), emitted and read back the same way: all `rc 0`, 0 gaps, 2,777 modules (UNI
 2,735, wext 1 without the boxes, import-free 41, no wxc). 13,564 `box_i32` calls: **0 raw booleans**; 4,511 UNI 0/1
 constants (numbers, as above); 1 wext 0/1 constant in a frame without the boxes (unchanged: `code.vs` `same-instr?`);
@@ -113,7 +113,7 @@ lowering changes.
 
 ## The suite (what else the bake changes)
 
-`vs test` compiles every `.vs` under vs/test with the builder; read back the same way (06:57–07:10 PM ET, committed
+`vs test` compiles every `.vs` under test with the builder; read back the same way (06:57–07:10 PM ET, committed
 builder, `compile pair`, 128 files — this lane's `bool_box_test.vs` included — all `rc 0`, 0 gaps, 5,723 modules; one
 invalid: `bool_box_test.vs` `eight-not`, the wxc `(not <host>)` defect itself). 11,124 `box_i32` calls: **20 raw
 booleans, all in `bool_box_test.vs`**; the 10 non-UNI 0/1 sites are 8 in `bool_box_test.vs` and the two number literals

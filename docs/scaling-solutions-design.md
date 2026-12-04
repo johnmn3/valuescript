@@ -3,7 +3,7 @@
 **Status:** design only (no implementation). Branch `claude/scaling-solutions-design`, base `ad75944fb`
 (origin/main). Written 2026-10-11 (US Eastern).
 
-**Problem.** `vs/bench/1brc/bench_parallel_wasm.vs` at 500k rows is correct under 1, 2 and 4 workers
+**Problem.** `toolchain/wasm-threads/tests/progs/bench_parallel_wasm.vs` at 500k rows is correct under 1, 2 and 4 workers
 (byte-identical 407-station output) but scales _negatively_: 1 worker 4 s, 2 workers 14 s, 4 workers 35 s.
 The April JavaScript runtime ("VSv1") scaled a sibling 1BRC program 4.1× on 4 cores at 100k rows; this
 program's own April ancestor never produced a parallel result (§0). This document designs one solution
@@ -14,17 +14,17 @@ per identified bottleneck, each anchored to what VSv1 actually did and why it wo
 ## 0. Provenance — what was read, what could not be verified here
 
 **Vocabulary.** Throughout, _VSv1_ is the April 2026 JavaScript-hosted runtime — trunk commit `1b37d45e`
-(2026-04-27), the reference `vs/bench/VS-PERF-HISTORY-2026-10.md` uses for the same name — plus the three
+(2026-04-27), the reference `valuescript@ebbdac9e7:bench/VS-PERF-HISTORY-2026-10.md` uses for the same name — plus the three
 2026-04-30 commits that produced its 1BRC parallel result (`fe8d1afda`, `0cc11c980`, `67a2cd0d4`).
-_VSv2_ is the current wasm runtime (`vs/src/vs/kernel/wasm/*`, `vs/src/vs/*.vs`, `vs/wasm-threads/*`).
+_VSv2_ is the current wasm runtime (`src/vs/kernel/wasm/*`, `src/vs/*.vs`, `toolchain/wasm-threads/*`).
 All five commits are reachable in this clone and every VSv1 citation below is of the form
 `<commit>:<path>:<lines>`, read with `git show`.
 
 **What "VSv1 scaled ~4×" actually refers to (verified, two independent readers).** The only recorded
-figure is commit `67a2cd0d4`'s message: `bench/1brc/idiomatic_1brc_fold.vs` (the auto-par-fuse fold bench,
+figure is commit `67a2cd0d4`'s message: `valuescript@ebbdac9e7:bench/1brc/idiomatic_1brc_fold.vs` (the auto-par-fuse fold bench,
 `pmap-sync` over pool-sized partitions) at **100k rows, 6 warmed workers on a 4-core sandbox: pipe 5.9 s
 against 24.4 s serial = 4.1×** (`--no-cache`; 3.5× in mmap mode; 2.0× at 10k rows; 0.6× — slower — at 1k).
-The thread-future bench the current wasm bench descends from (`bench/1brc/bench_parallel.vs`) has **no
+The thread-future bench the current wasm bench descends from (`valuescript@ebbdac9e7:bench/1brc/bench_parallel.vs`) has **no
 recorded VSv1 scaling number**: `1b37d45e:bench/INVENTORY.md:124-143` marks every 1brc lane "needs-data",
 and the April round-5 close-out lists it as "BROKEN_OUTPUT — empty result … returns `{}` — script broken"
 (`docs/perf-2026-04-27-round-5-close.md:40, 58`). So the precedent is a 100k-row result on a differently
@@ -59,7 +59,7 @@ to a version by whoever holds the measurement log, or re-run (§7).
 **Measured on this box (2026-10-11, after the toolchain install; the commands, logs and the compiled
 modules are in the session scratchpad, reproducible from the commands named here):**
 
-- `vs compile vs/bench/1brc/bench_parallel_wasm.vs` takes 4 s and links over **`valuescript-core.wasm`**
+- `vs compile toolchain/wasm-threads/tests/progs/bench_parallel_wasm.vs` takes 4 s and links over **`valuescript-core.wasm`**
   (the compile receipt's `LINK-TEMPLATE` line), not over the builder `valuescript.wasm`. The core template
   carries 1,580 globals — 395 immutable i32, 68 immutable i64, **1,117 mutable i32** — and exports exactly
   `memory` and `_start`; the builder carries 8,384 (7,235 mutable). Where §3.5 and §4.2 quote the builder's
@@ -80,7 +80,7 @@ modules are in the session scratchpad, reproducible from the commands named here
   Option A is therefore the legacy path as it stands, and its first gate is a worker run under either host.
 - `transform.py` on the compiled bench: TCB at 17,027,664 (max data end 17,011,268), "worker init globals:
   625", a 697,329-byte threaded module.
-- **Bench timings on this box** (500k rows from `bench/1brc/generate.js`; the mesh host is `mesh.mjs` under
+- **Bench timings on this box** (500k rows from `valuescript@ebbdac9e7:bench/1brc/generate.js`; the mesh host is `mesh.mjs` under
   Node 24; the gap-analysis agents were running concurrently, load average 7.7–11 on 4 cores, so absolute
   times are inflated against the brief's quiet-box 4 s / 14 s / 35 s): serial under `wasmtime` **14.5 s**;
   mesh 1 worker **9.5 s**; 2 workers **23.8 s and 17.0 s** (two runs); 4 workers: the first run **blocked for
@@ -136,9 +136,9 @@ VSv2 inverted every one of those properties without intending to:
 The five designs below restore each property in the current substrate, in the order that moves the
 scoreboard fastest (§5). None of them adds JavaScript: every runtime change is `.vs` or WAT in the
 kernel, the transform change is Python, and the host change is in the Rust host (`main.rs`). The Node
-host `vs/wasm-threads/mesh.mjs` is JavaScript the tree's own policy does not admit — run here,
-`bash vs/scripts/js-census --check` prints `NOT-ADMITTED other vs/wasm-threads/mesh.mjs … FAILED`, and
-`vs/CLAUDE.md` says "write no JavaScript" — so this design only _deletes_ from it (§4.5) and adds nothing.
+host `toolchain/wasm-threads/mesh.mjs` is JavaScript the tree's own policy does not admit — run here,
+`bash vs/scripts/js-census --check` prints `NOT-ADMITTED other toolchain/wasm-threads/mesh.mjs … FAILED`, and
+`CLAUDE.md` says "write no JavaScript" — so this design only _deletes_ from it (§4.5) and adds nothing.
 
 ---
 
@@ -299,7 +299,7 @@ epoch (incremented per successful atom swap) and the per-epoch reader-count ring
 
 ### 3.1 The bench and its inner loop
 
-`vs/bench/1brc/bench_parallel_wasm.vs`: main does `(def buf (slurp file))` once (line 140), defines
+`toolchain/wasm-threads/tests/progs/bench_parallel_wasm.vs`: main does `(def buf (slurp file))` once (line 140), defines
 `byte-at` as `(fn [i] (bit-and (.charCodeAt buf i) 255))` (line 143), spawns one `thread-future` per
 chunk whose closure calls `(process-chunk s e)` (lines 146-156), joins and merges (159-173). The name
 loop per byte is
@@ -314,7 +314,7 @@ and a row ends with 2–4 `aset`s into `make-array` slots and an `int-array` (li
 ### 3.2 Numeric routing and boxing
 
 - The analyzer routes every `+ - * inc dec … bit-and bit-or bit-xor … unsigned-bit-shift-right` in a
-  user namespace to `vs.core/num-*` (`vs/src/vs/analyzer.vs:6752-6806`, applied through
+  user namespace to `vs.core/num-*` (`src/vs/analyzer.vs:6752-6806`, applied through
   `num-core-name` at 6818-6823; landed as `b1973a4`, 2026-10-06). "User namespace" means any whose name
   does not start with `vs.`, `veil.`, `java.`, `clojure.`, `js.` or `goog.` (`text-chars-ns?`,
   `:6687-6691`); the bench has no `ns` form at all, so it is routed.
@@ -329,10 +329,10 @@ and a row ends with 2–4 `aset`s into `make-array` slots and an `int-array` (li
   races benignly across threads", `:15021-15033`).
 - Raw scalars below 65536 are themselves the value (`i32p`, `:3640-3646`); everything else is a block.
 - Measured cost of a cache-missing box: ~161 ns and 32.3 B retained, never reclaimed in a run
-  (`vs/bench/VS-PERF-HISTORY-2026-10.md` §"nqueen's memory growth", items 2–4: the `box_big` probe runs
+  (`valuescript@ebbdac9e7:bench/VS-PERF-HISTORY-2026-10.md` §"nqueen's memory growth", items 2–4: the `box_big` probe runs
   700 ms / 146 MB on the routed builder against 50 ms / 23.5 MB on the pre-routing builder
   `f87257fc`, whose emitted code kept "the arithmetic inline").
-- `.charCodeAt` is a _host-served_ method name (`vs/src/vs/analyzer_scope.vs:535-541`): the call keeps the
+- `.charCodeAt` is a _host-served_ method name (`src/vs/analyzer_scope.vs:535-541`): the call keeps the
   bake's `h.c1` ground row — `ground.json` row 415 `{"leg":"h.c1","name":"charCodeAt","target":"cca"}`.
   The arm is `cca`: `(runtime/runtime_box_i32 (kernel/string_byte_at s (uzp i)))`
   (`program_runtime.vs:7953-7954`; WAT twin `program-runtime.wat:8841-8842`, where `$box_i32` is the raw
@@ -342,14 +342,14 @@ and a row ends with 2–4 `aset`s into `make-array` slots and an `int-array` (li
   `h.g` `length` table arm, not an `h.c1` ground row, and are not on this bench's path (it uses `count`).
 - **The backend still has inline arithmetic — it just cannot see routed names.** Its operand machine
   types are exactly four: raw i32 (`0x7f`), raw f64 (`0x7c`), a boxed slab value (`HOST`) and a float box
-  (`HOST-F64`) (`vs/src/vs/wasm/backend.vs:34-35, 101-102`); `0x7e` (i64) is spelled by the valtype decoder
+  (`HOST-F64`) (`src/vs/wasm/backend.vs:34-35, 101-102`); `0x7e` (i64) is spelled by the valtype decoder
   (`:85`) but has no coercion arm (`d-coerce`, `:365-391`), no local type and no emission. The inline arms
   that preceded the routing are present and still serve the language's own namespaces:
-  `d-emit-call-arith` (`:1840-1871`, `wasm/+`/`wasm/*` at the operands' type), `d-emit-bitwise`
+  `d-emit-call-arith` (`:1840-1871`, `wasm/+`/`src/vs/wasm/*` at the operands' type), `d-emit-bitwise`
   (`:1807-1812`, raw-i32 `bit-xor`/`bit-and`), `d-emit-call-cmp` (`:1008-1032`). They key on
   `call-core-name` = the callee's full name filtered by `core-name?` (`jit_wasm.vs:57, 12237-12245`), an
   exact match against the roster at header cell 508 (`program_runtime.vs:7930-7948`), which holds bare
-  names — `"+"`, `"="`, `"bit-xor"` (`vs/src/vs/core_vars.vs:99, 106, 137`) — and no `vs.core/num-*`. A routed
+  names — `"+"`, `"="`, `"bit-xor"` (`src/vs/core_vars.vs:99, 106, 137`) — and no `vs.core/num-*`. A routed
   callee therefore has core name `""`, every arm misses, and the call lowers to the generic by-name
   crossing `u.d<n>(boxed args…, name)` (`backend.vs:2489-2493`) whose result is `HOST`. Each crossing
   boxes every argument through `d-host-operand` (`:410-421`): an f64 by `box-num-runtime-form`
@@ -410,7 +410,7 @@ rows the static count is ≈ 48M blocks, ≈ 1.5 GB.
 
 ### 3.3 Allocation path
 
-`alloc_block(class)` (`vs/src/vs/kernel/wasm/alloc.vs:928-980`): atomic-load the class's **shared**
+`alloc_block(class)` (`src/vs/kernel/wasm/alloc.vs:928-980`): atomic-load the class's **shared**
 current page from the slab header's `CUR_PAGE_TABLE` (`:46-48, 366-373`), then `bitmap_alloc(page)`
 (`:596-660`): atomic-load the page's `PHV2_NEXT_FIT` word cursor (`:615`), scan words, and claim one bit
 with `atomic-rmw-cas` on the 32-block word (`:645-648`); on success atomic-store the cursor (`:648`).
@@ -436,18 +436,18 @@ compare-and-swap loop — despite its "owner-only (no atomics)" comment (`:994-9
 add before plain-storing the entry with no per-slot ready flag (`:1128-1146`). `free_block_off` has no
 owner check: every free is an atomic read-modify-write on the target page's word plus an atomic cursor
 store, whoever owns the page (`:1662-1672`). The comment's "host side: kernel_thread_alloc.vs"
-(`:1012-1013`) names a file that is not in the tree. Nothing in `vs/src`, `vs/test` or `vs/wasm-threads`
+(`:1012-1013`) names a file that is not in the tree. Nothing in `src`, `test` or `toolchain/wasm-threads`
 calls `alloc_page_for_thread`, `read_page_owner`, `rq_push` or `release_page_ownership` (grep, this
 session and a verifier's).
 
 Reclamation: commit `87de85192` (2026-10-10) added epoch-based retirement, but the same day
 `3c67b0483` reduced `rt_retire_block` to an immediate `(free_block_off off)` — "Simplified to immediate
 free; the retire_min_safe_epoch call was trapping. TODO: Re-implement deferred retirement"
-(`vs/src/vs/kernel/wasm/retire.vs:293-298`) — and `11815fa87` disabled `retire_sweep`, which now has no
+(`src/vs/kernel/wasm/retire.vs:293-298`) — and `11815fa87` disabled `retire_sweep`, which now has no
 caller; the only callers of the `rt-epoch-*` rows in `core.vs` are the `prog--js--kr-retire_*` interop
 shims (`core.vs:8707-8713`), which no program path on this bench reaches, and `thread.vs` has none. So a
 committed swap frees replaced nodes at once on the committing thread. Otherwise "every value a program builds … stays allocated until the process exits"
-(`vs/docs/architecture.md:72-80`). The bench's hot loop does no swaps, so no worker frees anything
+(`docs/architecture.md:72-80`). The bench's hot loop does no swaps, so no worker frees anything
 during the parallel phase; `bitmap_free_in_page`'s atomics are immaterial to this bench.
 
 ### 3.4 The write-window clock
@@ -457,7 +457,7 @@ window, `+65536` at "each store a program makes into a place that outlives the c
 (`program_runtime.vs:14918-14929`). `store_bump` is `atomic-rmw-add :i64 53320 65536` (`:14926`); the
 rows' `rt-store!` is `store_row` (`:21177-21179`); `vr-set` bumps it the same way (`vars.wat:69-73`).
 The bench's `aset` goes through `prog--aset--3`, which calls `(rt-store!)` before every element write
-(`vs/src/vs/core.vs:8667-8668`); `apop` (`:8669-8670`) and transient push/pop do too (`:11222-11251`).
+(`src/vs/core.vs:8667-8668`); `apop` (`:8669-8670`) and transient push/pop do too (`:11222-11251`).
 The kernel rows `rt-acc-set`/`rt-accpush` themselves do not bump; the bump lives in these `core.vs`
 wrappers. Bump profile of the bench (verifier count): 2 unconditional `aset`s per row (the running sum
 and the slot count) plus up to 2 conditional ones (a new min or max) — 2–4 read-modify-writes per row,
@@ -516,12 +516,12 @@ row; the window is implicit between `rt-win-open` and the statement's commit.
   the "Expected string, got nil" of `923011fcc`. Program `def` **values** are _not_ per-instance: `_start`
   stores each through `leg:def.set` → `vars/vr-set` into the slab var registry rooted at header cell 264
   (`program_runtime.vs:20102-20111`; `vars.wat:24-33, 67-70`) — the emitter side is `emit-wat-def`'s
-  `def_store` import (`jit_wasm.vs:1253-1282`, `jit/runtime_abi.vs:118-128, 375`), which the link binds to
+  `def_store` import (`jit_wasm.vs:1253-1282`, `src/vs/jit/runtime_abi.vs:118-128, 375`), which the link binds to
   `vr-set` (`boot.vs:186, 9349`) — and reads resolve by name through `h.V` → `vr-get`, a linear scan of
   the registry (`vars.wat:3-4, 129-158`; `jit_wasm.vs:3899-3925`), or through `vr_find_user` /
   `vr-get-tail` for the fn-value rows (`:20214-20231`); the emitter's "var → module global" representation
   is a probe a production build never arms (`jit_wasm.vs:484-495`). The five hand-written kernel WATs are
-  global-free by bake rule (`vs/src/vs/toolchain/bake.vs:563`); the kernel's other mutable globals —
+  global-free by bake rule (`src/vs/toolchain/bake.vs:563`); the kernel's other mutable globals —
   thread-id stamps, keystream flags, regex bands — are set by their own exports or lazy latches, never by
   `_start` (verifier census; the 26 are in `ks.vs`, `regex.vs`, `runtime.vs`, `sarr.vs`, `vec.vs` and
   `vec_transient.vs`, counted here). One of them depends on main's state: `KS_ON_G` (`ks.vs:77`) is a
@@ -582,7 +582,7 @@ builder from before the routing (`f87257fc`) ran the same counting loop 14× fas
 
 1. _Add an i64 "Long" operand rung to the backend._ The backend already carries typed rungs — `0x7f`
    i32, `0x7c` f64, `HOST` (boxed) — with coercion forms `unbox-int-form`, `canon-box-form`,
-   `wh-fi-box-i32` (`vs/src/vs/wasm/backend.vs:85, 101-102, 271-386`) and it decodes `0x7e` as i64
+   `wh-fi-box-i32` (`src/vs/wasm/backend.vs:85, 101-102, 271-386`) and it decodes `0x7e` as i64
    (`:85`). The f64 rung the emitter already has was chosen to reproduce the JS arm's double semantics —
    `w5-arith-rt`'s "JS-fidelity widen" (`jit_wasm.vs:4256-4267`) and the f64 parameters of
    self-recursive fns (`:1425-1432`) — VSv1's number model, not VSv2's: a Clojure long past 2^53 loses
@@ -629,9 +629,9 @@ builder from before the routing (`f87257fc`) ran the same counting loop 14× fas
    (b) With (1)–(3), `(.charCodeAt s i)` in a long context is emitted as a direct call to
    the kernel's `string_byte_at` (a kernel export the kernel WATs already import, `vars.wat:48`,
    `program-runtime.wat:77`; the _user module's_ frame does not import it today, so the import is added
-   where the frame declares its runtime imports — `jit/runtime_abi.vs:315-362`, the `wext-frame-open-ex`
+   where the frame declares its runtime imports — `src/vs/jit/runtime_abi.vs:315-362`, the `wext-frame-open-ex`
    pattern) returning a raw i32 widened to i64, with the index passed unboxed — the analyzer's own precedent
-   is the reader's "native byte load" `cursor-peek-byte` (`vs/src/vs/analyzer.vs:4924-4930`). That
+   is the reader's "native byte load" `cursor-peek-byte` (`src/vs/analyzer.vs:4924-4930`). That
    also removes the seam boxing of the index `p`.
 
 **Semantic alignment.** VSv2's contract (exact longs, `ArithmeticException` on overflow, the numeric
@@ -666,12 +666,12 @@ measured here; the rung plumbing exists (`w5-arith-rt`, `w5-counter-step?`, `w5-
 `jit_wasm.vs:4267-4332`), the long-typing rule does not. Where the decisions live (implementability
 reviewer's map): the per-node type read `w5-value-mt` (`jit_wasm.vs:2533`) and the `w5-call-mt` chain
 (`:2630-2870`; a routed name falls through to the uni link's host default), the native numeric
-projection `w13-expr-mt` (`:13734`, `jit/wasm_numtype.vs`), the loop join `w5-loop-mts` / `w5-join-skip`
+projection `w13-expr-mt` (`:13734`, `src/vs/jit/wasm_numtype.vs`), the loop join `w5-loop-mts` / `w5-join-skip`
 (`:3014`, `:2182`), and the backend coercion `d-coerce` (`backend.vs:365-391`, no i64 arm today). Name
 recognition: `core-name?` is the kernel row `$u5corep` over the cell-508 roster (`jit_wasm.vs:12204-12207`),
 so the new arm keys on the callee's short name after the `/` (`-wcnm`, `:12239-12241`) through one table
 `num-add → +`, `num-mul → *`, `num-band → bit-and`, …. (b) `int-array` stores whatever word it is
-handed: element coercion runs only at construction (`prog-h-arr-coerce`, `vs/src/vs/core.vs:15801-15812`)
+handed: element coercion runs only at construction (`prog-h-arr-coerce`, `src/vs/core.vs:15801-15812`)
 and `aset` → `rt-acc-set` stores the pointer (`program_runtime.vs:20842-20856`), so the running sum
 still boxes once per row after this change; a kind-aware raw-i32 store for kind-3 arrays is a
 follow-up, not a blocker. (c) The sweep of raw-import boxers includes `slen` and `$flen`
@@ -825,7 +825,7 @@ silent. (b) wasm globals of type f64 or externref: the transform
 must size table slots by declared type (the relocated leaves are all `(mut i32)`, `boot.wat:9038-9043`;
 the shipped module's 7,235 mutable globals are all i32, §3.5). A program that `(:require ["wasm:…"])`s a
 foreign module (`boot.wat:3574-3586`) brings that module's globals too, including a clang
-`__stack_pointer` (`vs/src/vs/wasm/parse.vs:5457`) whose per-instance init expression gives every worker
+`__stack_pointer` (`src/vs/wasm/parse.vs:5457`) whose per-instance init expression gives every worker
 the same shadow-stack base in shared memory; such programs need a per-worker stack base before this
 design applies. The bench links none (`bench_parallel_wasm.vs:16-17` requires only `vs.thread`). (c) Keyword and string literals interned on main
 before publish are reachable by offset from workers. A _string_ a worker task interns at run time (e.g. a
@@ -967,7 +967,7 @@ state is the thread id global, so no `ThreadUnsafe…` name is needed. Rule 12's
 `thread_alloc.js`" — VSv1's thread-owned-page allocator — as an allocator it governs and cites its
 `_myFreeLists[cls]` as the exemplar (CLAUDE.md rule 12, free-list clause), so thread-owned pages in
 shared memory are a governed design, not a banned one. The stronger "no thread-locality" reading exists
-only as paraphrase. `vs/wasm-threads/DESIGN.md:177-178, 194-196` reads: "must avoid thread-local arenas
+only as paraphrase. `toolchain/wasm-threads/DESIGN.md:177-178, 194-196` reads: "must avoid thread-local arenas
 (per John's constraint) and fit the non-thread-local allocation model … compatible with the
 non-thread-local model because the nursery is SHARED, not per-thread. The bump pointer is global
 (atomic), not thread-local." That note describes a bump-and-reset _nursery_ whose region is rewound per
@@ -1153,7 +1153,7 @@ example `(swap! a conj (thread-join f))` in statement position) re-creates today
 duration. The bench has no such form. (e) The clock's introducing commit is beyond this clone's shallow
 boundary (the clock is already present at `ab186bc4d`, 2026-10-04); the invariant's readable authority
 is the in-tree comments (`program_runtime.vs:14918-14925`, `retire.vs:79-97`, `alloc.vs:225-230`) and
-`vs/docs/semantics.md:72-76`.
+`docs/semantics.md:72-76`.
 
 ### 4.5 Bottleneck 5 — share one compiled module; initialise workers in parallel
 
@@ -1194,7 +1194,7 @@ and init; the Rust host shares the module but serialises init under a mutex beca
 contract is preserved by the existing ready/go barriers.
 
 **Expected impact.** Startup only: per-worker compile of a ~4 MB module and N serialised inits. Not a
-500k-row term; it dominates small inputs and the "latency" mode of `vs/wasm-threads/bench-canon.vs`.
+500k-row term; it dominates small inputs and the "latency" mode of `toolchain/wasm-threads/bench-canon.vs`.
 Magnitude unmeasured here.
 
 **Risks.** The Rust host's `instantiate` writes active data segments into shared memory per instance
@@ -1245,7 +1245,7 @@ should itself fall well below 4 s. These are expectations with the bases named a
 
 **Build and landing path** (so no lane rediscovers it): `jit_wasm.vs`, `backend.vs`, `analyzer.vs` and
 `core.vs` are corpus files — any byte change makes `check-artifact-freshness` read STALE until a landing.
-A landing is the by-form build over the merged tree (`vs/docs/build.md` §The per-form flow and §A landing:
+A landing is the by-form build over the merged tree (`docs/build.md` §The per-form flow and §A landing:
 session-start from the records, mint the edited files' records, `records.py linkstream` →
 `toolchain/byform-link` → `toolchain/byform-land`; the generation chain is retired and proves nothing) —
 one build per unit with
@@ -1273,7 +1273,7 @@ are the executable ones:
   one header word) shows the number of clock read-modify-writes equals the statement swaps plus the
   stores made inside windows (0 for this bench).
 - §4.2 — the transform prints |G| and zero unmatched `global.set`s, and the workers print nothing.
-- `vs/wasm-threads/bench-canon.vs` `bench` and `latency` modes as the host-side regression check for
+- `toolchain/wasm-threads/bench-canon.vs` `bench` and `latency` modes as the host-side regression check for
   §4.5.
 
 ---
@@ -1303,9 +1303,9 @@ are the executable ones:
    host and confirm every worker resolves every name (§4.2 Option A's first gate).
    1a. **Which `vars` source is assembled** — `vars.wat` (no lock, plain root load, `vars.wat:40-41, 61,
    95-97`) or its `.vs` twin (`VARS_LOCK` on cell 580 and an atomic root, `vars.vs:77-99`): they diverge
-   at this tip although the port gate claims identity (`vs/scripts/dsl-port-gate:26, 42-43`), and the
-   answer decides whether §4.2 risk (d) is a real race today. `vs/CLAUDE.md` names `bake-cut` as the
-   assembler; no such script exists under `vs/scripts/` here.
+   at this tip although the port gate claims identity (`scripts/dsl-port-gate:26, 42-43`), and the
+   answer decides whether §4.2 risk (d) is a real race today. `CLAUDE.md` names `bake-cut` as the
+   assembler; no such script exists under `scripts/` here.
 2. **Measure the 1-worker split** of time and block count between the numeric rows, `cca`,
    `alloc_block` and `store_bump` (a `--profile` run or the W7DBG ring, `alloc.vs:240-262`) to replace
    the §3.2 estimate with a count.
@@ -1316,7 +1316,7 @@ are the executable ones:
    §4.1 risk (a). Size the change there.
 4. **The ring shrink for the two header words** (§4.4 step 1, §4.3 step 2): confirm `W7DBG_CAP` 760 → 759
    frees 65472..65487 cleanly (`alloc.vs:275-289`) and that no other module addresses those bytes.
-5. **The operator's verbatim words behind "per John's constraint"** (`vs/wasm-threads/DESIGN.md:177-178`):
+5. **The operator's verbatim words behind "per John's constraint"** (`toolchain/wasm-threads/DESIGN.md:177-178`):
    whether the ruling forbids thread-local _backing stores and arenas_ (rule 12's text, which §4.3
    satisfies) or thread _affinity_ of shared-slab pages (which would rule §4.3 out). Not in the tree;
    needs the operator.
@@ -1407,34 +1407,34 @@ VSv1 (`1b37d45e` unless noted): `src/vs/thread.js:1-20, 405-500, 507-621, 647-66
 1637-1700, 1711-1760, 2185-2260`; `src/vs/thread-worker.js:1-78`; `src/vs/core.js:606-640, 829`;
 `src/vs/runtime.js:5732-5775, 6190-6205`; `src/vs/jit.js:885-975, 2115-2125`;
 `src/vs/eve/thread_alloc.js:1-60, 120-160, 166-300, 306-420`; `src/vs/eve/bitmap.js:26-64`;
-`bench/1brc/bench_parallel.vs`, `bench/1brc/solution_parallel.vs`; commits `fe8d1afda`, `0cc11c980`,
+`valuescript@ebbdac9e7:bench/1brc/bench_parallel.vs`, `valuescript@ebbdac9e7:bench/1brc/solution_parallel.vs`; commits `fe8d1afda`, `0cc11c980`,
 `67a2cd0d4` (messages and stats); `docs/thread-owned-pages-plan.md:1-170`;
 `docs/cross-thread-state-plan.md:1-40`.
 
-VSv2 (`ad75944fb`): `vs/bench/1brc/bench_parallel_wasm.vs`; `vs/wasm-threads/transform.py:1-63, 65-136,
+VSv2 (`ad75944fb`): `toolchain/wasm-threads/tests/progs/bench_parallel_wasm.vs`; `toolchain/wasm-threads/transform.py:1-63, 65-136,
 156-231, 233-370, 424-451, 447-542`; `vs/src/vs/kernel/wasm/boot.wat:55-65, 576-580, 1673, 2137-2140,
-8741-8849, 9023-9043`; `vs/src/vs/kernel/wasm/interpreter.wat:349-371`; `vs/src/vs/toolchain/bake.vs:563`;
-`vs/scripts/dsl-port-gate:26, 42-43`; `vs/scripts/js-census`; `vs/.js-allowlist:34-35`; `vs/wasm-threads/mesh.mjs`; `vs/wasm-threads/wasmtime-host/src/main.rs:90-141,
-195-260`; `vs/wasm-threads/DESIGN.md`; `vs/src/vs/thread.vs:95-120`; `vs/src/vs/kernel/wasm/alloc.vs:40-80,
-195-270, 355-375, 440-540, 560-760, 920-1200, 1271-1280, 1662`; `vs/src/vs/kernel/wasm/program_runtime.vs:
+8741-8849, 9023-9043`; `vs/src/vs/kernel/wasm/interpreter.wat:349-371`; `src/vs/toolchain/bake.vs:563`;
+`scripts/dsl-port-gate:26, 42-43`; `vs/scripts/js-census`; `vs/.js-allowlist:34-35`; `toolchain/wasm-threads/mesh.mjs`; `vs/wasm-threads/wasmtime-host/src/main.rs:90-141,
+195-260`; `toolchain/wasm-threads/DESIGN.md`; `src/vs/thread.vs:95-120`; `src/vs/kernel/wasm/alloc.vs:40-80,
+195-270, 355-375, 440-540, 560-760, 920-1200, 1271-1280, 1662`; `src/vs/kernel/wasm/program_runtime.vs:
 2480-2515, 2861, 3640-3660, 3690-3780, 4041-4045, 4260-4300, 7946-7956, 14910-14945, 15021-15140,
 17454-17615, 20838-20856, 21150-21180`; `vs/src/vs/kernel/wasm/program-runtime.wat:30-45, 77, 107,
-440-462, 8839-8842, 12663`; `vs/src/vs/kernel/wasm/ground.json` row 415; `vs/src/vs/jit_wasm.vs:57, 1425-1440, 2545-2553,
-3004-3047, 4258-4332, 7880-7893, 10217-10226, 12237-12245`; `vs/src/vs/wasm/backend.vs:34-35, 85, 101-102,
-288-349, 365-391, 405-425, 842-880, 598-604, 1000-1032, 1801-1871, 2420-2493`; `vs/src/vs/core_vars.vs:99,
-106, 137`; `vs/src/vs/kernel/wasm/program_runtime.vs:482-495, 3636-3639, 7930-7948, 17364-17374`;
-`vs/src/vs/kernel/wasm/retire.vs:293-298, 1233-1268`; `vs/src/vs/kernel/wasm/alloc.vs:102-120, 141,
-1052-1053, 1128-1146, 1662-1672`; `vs/src/vs/kernel/wasm/ir.vs:2744-2745`; `vs/src/vs/kernel/wasm/vars.vs:92`;
-`vs/src/vs/kernel/wasm/runtime.vs` (`runtime_box_i32`); `vs/src/vs/kernel/wasm/vars.wat:1-95`;
-`vs/src/vs/kernel/wasm/vec.vs:84-90`, `sarr.vs:40-46`, `vec_transient.vs:101-141`;
-`vs/src/vs/core.vs:8655-8672, 9000-9040, 11222-11251, 15812-15820`; `vs/src/vs/analyzer.vs:4915-4940,
-6740-6830`; `vs/src/vs/analyzer_scope.vs:530-545`; `vs/src/vs/jit_wasm.vs:480-495, 3899-3925`;
-`vs/src/vs/wasm/backend.vs:85, 101-102, 271-450`; `vs/bench/VS-PERF-HISTORY-2026-10.md`;
-`vs/bench/1brc/PERF_INVESTIGATION.md`; `vs/docs/architecture.md:72-80`; `vs/src/vs/toolchain/bake.vs:2355`;
+440-462, 8839-8842, 12663`; `vs/src/vs/kernel/wasm/ground.json` row 415; `src/vs/jit_wasm.vs:57, 1425-1440, 2545-2553,
+3004-3047, 4258-4332, 7880-7893, 10217-10226, 12237-12245`; `src/vs/wasm/backend.vs:34-35, 85, 101-102,
+288-349, 365-391, 405-425, 842-880, 598-604, 1000-1032, 1801-1871, 2420-2493`; `src/vs/core_vars.vs:99,
+106, 137`; `src/vs/kernel/wasm/program_runtime.vs:482-495, 3636-3639, 7930-7948, 17364-17374`;
+`src/vs/kernel/wasm/retire.vs:293-298, 1233-1268`; `src/vs/kernel/wasm/alloc.vs:102-120, 141,
+1052-1053, 1128-1146, 1662-1672`; `vs/src/vs/kernel/wasm/ir.vs:2744-2745`; `src/vs/kernel/wasm/vars.vs:92`;
+`src/vs/kernel/wasm/runtime.vs` (`runtime_box_i32`); `vs/src/vs/kernel/wasm/vars.wat:1-95`;
+`src/vs/kernel/wasm/vec.vs:84-90`, `sarr.vs:40-46`, `vec_transient.vs:101-141`;
+`src/vs/core.vs:8655-8672, 9000-9040, 11222-11251, 15812-15820`; `src/vs/analyzer.vs:4915-4940,
+6740-6830`; `src/vs/analyzer_scope.vs:530-545`; `src/vs/jit_wasm.vs:480-495, 3899-3925`;
+`src/vs/wasm/backend.vs:85, 101-102, 271-450`; `valuescript@ebbdac9e7:bench/VS-PERF-HISTORY-2026-10.md`;
+`valuescript@ebbdac9e7:bench/1brc/PERF_INVESTIGATION.md`; `docs/architecture.md:72-80`; `src/vs/toolchain/bake.vs:2355`;
 `vs/src/vs/kernel/wasm/boot.wat:579-580, 1985, 3574-3586, 7724-7794, 8710, 8779-8783, 9046-9048`;
-`vs/src/vs/kernel/wasm/valuescript.manifest.json` (`generation.maker`) and `valuescript.wasm` (global and
-export sections, parsed); `vs/src/vs/kernel/wasm/program_runtime.vs:15024-15033, 15073-15080, 18374-18400,
-20197-20231, 20413-20433`; `vs/src/vs/kernel/wasm/ks.vs:70-98`; `vs/src/vs/kernel/wasm/string.vs:142-150,
-169-213`; `vs/src/vs/kernel/wasm/vars.wat:38-41, 68-126`; `vs/src/vs/wasm/parse.vs:5426-5457`;
-`vs/wasm-threads/transform.py:162-173`; commits `b1973a4`,
+`src/vs/kernel/wasm/valuescript.manifest.json` (`generation.maker`) and `valuescript.wasm` (global and
+export sections, parsed); `src/vs/kernel/wasm/program_runtime.vs:15024-15033, 15073-15080, 18374-18400,
+20197-20231, 20413-20433`; `src/vs/kernel/wasm/ks.vs:70-98`; `src/vs/kernel/wasm/string.vs:142-150,
+169-213`; `vs/src/vs/kernel/wasm/vars.wat:38-41, 68-126`; `src/vs/wasm/parse.vs:5426-5457`;
+`toolchain/wasm-threads/transform.py:162-173`; commits `b1973a4`,
 `87de85192`, `923011fcc`, `283ab6a90`.

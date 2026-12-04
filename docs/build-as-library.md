@@ -270,7 +270,7 @@ fixture above): the session is the same `wasmtime` process on both sides, and th
 and the parent tree).** No mode is unported. It is run by `toolchain/vs-build` (bash) only — whose `.vs` successor,
 `toolchain/vs-build.vs`, already spawns `session-start.vs harvest` (the driver's lane) — and named in text by
 `toolchain/mint-records` (Python; retires with it), `toolchain/vs-build.vs`'s decommissioned-mint hint (SWITCHED,
-6e8b9a9b65), `docs/procedure.md` §1 step 5 and `vs/CLAUDE.md` (THE FAST LOOP's harvest command), `toolchain/README.md`,
+6e8b9a9b65), `docs/procedure.md` §1 step 5 and `CLAUDE.md` (THE FAST LOOP's harvest command), `toolchain/README.md`,
 `toolchain/byform-link`'s help, comments in `eve-mint`, `pmint2.py`, `records.py`, and the parent's docs
 (`CLAUDE.md`, `AGENTS.md`, `docs/build-system/`). It is deleted when `toolchain/vs-build` is, and the fast loop's
 documented command moves to the `.vs` tool. scripts/wasm-image: `scripts/vs-wasm-leg` sources it for every run of the

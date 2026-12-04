@@ -143,7 +143,7 @@ the mesh link.
 
 - **The port, before any build (12):** the same program transformed twice — `prims()` and `VS_MESH_PRIMS=<the port's
   WAT>` — run on `vs-embed mesh`: answer-identical at 1 and 4 workers, rc 0, the `rewired …` lines identical.
-  MEASURED (L3, 2026-11-22, tree 19c244dc19 + this lane, load ~6 on 4 cores): `specs/fold-fix/probes/vanilla_main.vs`
+  MEASURED (L3, 2026-11-22, tree 19c244dc19 + this lane, load ~6 on 4 cores): `valuescript@ebbdac9e7:specs/fold-fix/probes/vanilla_main.vs`
   over 200,000 rows (60 stations, chunks of 20,000): stock w1 / w4 and port w1 / w4 all rc 0, one output
   (sha256 a81dbcd1672531ad…), 15 `rewired` lines each and identical; the port resolved 11 rows (one absent in this
   program, `prog-h-future-cancelled-throw`, whose only use is a dropped call) and carried 33 `mesh:` hooks. Run twice:

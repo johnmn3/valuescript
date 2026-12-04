@@ -1,25 +1,25 @@
 # The build procedure — lane, collation, landing
 
 This file is the one copy of the build procedure. Root `CLAUDE.md` and root `AGENTS.md` point here and carry none of it;
-`vs/scripts/check-procedure-current` tracks this file, `vs/toolchain/prices.tsv`, both root files and the build tools, so
+`scripts/check-procedure-current` tracks this file, `toolchain/prices.tsv`, both root files and the build tools, so
 a branch that has not merged main's latest change to any of them reads STALE and the by-form drivers refuse to build on
 it. Where any other text — an older branch, a nested doc, a brief, a landing commit's message — disagrees with this
 file, this file governs.
 
-A price in this file is a row of `vs/toolchain/prices.tsv`, written `[price:<leg>]`, and nothing else:
-`vs/scripts/check-prices` fails a duration here that is not one. Every row carries its date and the receipt it was read
-from. The by-form drivers stop a run at twice their row (`vs/toolchain/price-guard`, THE TWO-TIMES STOP): past that a
+A price in this file is a row of `toolchain/prices.tsv`, written `[price:<leg>]`, and nothing else:
+`scripts/check-prices` fails a duration here that is not one. Every row carries its date and the receipt it was read
+from. The by-form drivers stop a run at twice their row (`toolchain/price-guard`, THE TWO-TIMES STOP): past that a
 leg is a diagnosis to make, not a run to repeat or a bound to raise.
 
 ## 1. The lane — the normal way to work: THE FAST LOOP
 
 Edit a form → THE SESSION compiles it → the loader puts it into the RUNNING dev image → the form's own tests → commit its
 records. No mint-file, no probe pair, no cut, link or land for a change the dev image serves. One edit, compile + load +
-a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its receipt).
+a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt).
 
 1. **Start from records.** A worktree off current main; an existing branch merges origin/main first.
-   `bash vs/scripts/check-procedure-current` must read CURRENT (the session-start hook prints it). Never compile the
-   corpus from source to begin work. Once per box: build the C embedder (`vs/term/hosts/c/build`: wasmtime 45.0.1's
+   `bash scripts/check-procedure-current` must read CURRENT (the session-start hook prints it). Never compile the
+   corpus from source to begin work. Once per box: build the C embedder (`src/term/hosts/c/build`: wasmtime 45.0.1's
    prebuilt C API, no Rust build) and the native launcher (`src/engine/aot/out/vs-aot`, which `vs build`
    runs the build's tools under: the `vs.host` proc family). **Every build step is a `vs build` verb**
    (`toolchain/vs-build.vs`, run by `bin/vs build`); no Python or bash records tool is a step of this procedure. Take
@@ -28,17 +28,17 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
    records tree), and `vs build --dev-image <work>` links it for the installed pair over the committed records. Every
    cross-form call goes through the callee's Var, so a redefinition reaches every caller. It is made once per landing and
    shared by every lane on the box, never per change. The shipped pair stays `:direct`.
-2. **Start THE SESSION in the dev image, once:** `vs/term/hosts/c/vs-embed --exec-load abi --dir <w>::/ <dev-image.wasm>
+2. **Start THE SESSION in the dev image, once:** `src/term/hosts/c/vs-embed --exec-load abi --dir <w>::/ <dev-image.wasm>
    session exec lazy session.vs` — `exec`: THE INLINER off and every fn definition's module exports `invoke.d0–d3`;
    `lazy`: the loaded-record registry names each definition's record; `--exec-load abi`: each request's records are loaded
-   record by record into the running image (`vs/docs/dynamic-link-abi.md` §3–§4: a row from `vr-row-alloc`, recorded by
+   record by record into the running image (`docs/dynamic-link-abi.md` §3–§4: a row from `vr-row-alloc`, recorded by
    `vr-row-record`, the def published through its Var) — no link. Requests are the session's own seam
    (`<op> <id> <n>\n` + n bytes; `R` / `E` rows answer).
 3. **Work per form.** Edit the form in its file with file-scoped `vs src!`, then send it to the session as ONE `eval`:
    `(in-ns '<ns>)` once per namespace; the edited form; a call of it — the `R` row answers the new body. THE SESSION
    resolves only what it compiled: a sibling definition the form names and the session has not compiled is declared first,
    `(declare <sibling> …)`, and the image's own member answers the call by name at run time. Callers are never recompiled:
-   their calls reach the new definition through its Var. `vs/toolchain/fast-loop <dev-image.wasm>` is the loop's receipt
+   their calls reach the new definition through its Var. `toolchain/fast-loop <dev-image.wasm>` is the loop's receipt
    (a compiler form, a leg-needing compiler form, a leg-needing core form; every answer checked, each edit timed); run it
    when the dev image or the embedder changes. **Not on the fast loop** — take the harvest in step 5 and a probe pair if
    the change needs a pair: a macro or anything other code is compiled _from_ (an inlined fn, a constant, an emitter
@@ -55,9 +55,9 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
    `vs build mint <vs-tree> <cwd> <work> <out-root> [--builder <wasm>] [--into-existing] [--serial] core|universe|<path>=<logical>`
    (the default builder is the shipped pair), and the eve family's is `vs build eve-mint <vs-tree>
    toolchain/eve-closure.txt <out-root> [<work>]` on the dev image. The records tree is the shipped pair's own lineage:
-   every record in `vs/records/` names its minter (its `minter` line); the tree's builder of record is the one the records
-   check prints, and the pair in `vs/src/vs/kernel/wasm/` was linked from those records. A mint into a copy is diffed
-   against `vs/records/` and exactly what changed is copied: the edited def's record, the record of any def that inlines
+   every record in `records/` names its minter (its `minter` line); the tree's builder of record is the one the records
+   check prints, and the pair in `src/vs/kernel/wasm/` was linked from those records. A mint into a copy is diffed
+   against `records/` and exactly what changed is copied: the edited def's record, the record of any def that inlines
    it, the `built/` stamp renames in dependent defs' directories (add new-named stamps, delete old-named ones, replace
    changed payloads), and the records whose only change is a `minter … cutoff=` line (the evidence that the new pair
    reproduces the tree's output). The records check must then read `stale 0 · doubled 0`. When the session writes the
@@ -117,7 +117,7 @@ these steps in order, stops at the first red with its log named, and nothing els
 | the linkstream of the records (`vs.toolchain.records`)                                                                        | always                                                                     | [price:linkstream]     |
 | THE LINK (`byform-link`; it builds the template it links over from records first: U4.4 (i), no cut step)                     | always                                                                     | [price:link]           |
 | the land (`byform-land`: its checks and THE SPEED GATE)                                                                       | always                                                                     | [price:land]           |
-| the nine landed files installed into `vs/src/vs/kernel/wasm/`; `vs/.unresolved-callees` read                                  | always                                                                     | —                      |
+| the nine landed files installed into `src/vs/kernel/wasm/`; `.unresolved-callees` read                                  | always                                                                     | —                      |
 | the dev image (§1 step 1) linked over the same stream and shipped beside the pair                                             | always (refused while the records tree has uncommitted changes)            | [price:link-redef]     |
 | `vs test <the change's own test files>`                                                                                       | `--tests`                                                                  | —                      |
 
@@ -127,13 +127,13 @@ A landing whose change is records only costs [price:landing-records]; one that c
 **The kernel's build mode — three legs, one flag name, one census each.** `KERNEL_KEYSTREAM` is not one setting.
 It is read in three places, by three separate invocations, and each decides a different artifact's mode:
 
-- **The kernel leg** — `vs/scripts/kernel-rebuild` reads it when the kernel is rebuilt. Set (=1) there, the
+- **The kernel leg** — `scripts/kernel-rebuild` reads it when the kernel is rebuilt. Set (=1) there, the
   transpiler lowers the kernel's plain data-memory accesses to `ks.vs` shim calls and the built kernel carries
   the `ks_lowered` export. Unset or =0 there, the kernel is plaintext. No later step can change a built
   kernel's mode: the link's template consumes `kernel.wasm` as a committed input, exactly as it stands.
-- **The template leg** — `vs/toolchain/byform-link` exports it (default 1) when it builds its template, and `bake-cut`
+- **The template leg** — `toolchain/byform-link` exports it (default 1) when it builds its template, and `bake-cut`
   assembles the port modules from their K1 records. It says nothing about `kernel.wasm`.
-- **The runtime leg** (2026-10-30) — `vs/scripts/kernel-module-build runtime` reads it (default 1) when
+- **The runtime leg** (2026-10-30) — `scripts/kernel-module-build runtime` reads it (default 1) when
   `runtime.wasm` is rebuilt; set, the module is lowered and carries `ks_lowered`. `runtime.wasm` is the template's
   third committed input (bake.vs `load-inputs`), its bodies run in the pair, and `bake-cut` refuses a K1 template over a
   `runtime.wasm` without `ks_lowered`. MEASURED before this leg: the plaintext `runtime.wasm` in BUILD 1's K1 pair
@@ -153,7 +153,7 @@ header).
 export present in `kernel.wasm` (`wasm-objdump -x`) reads K1; absent reads plaintext, and a plaintext kernel
 does not proceed to a landing link. The census result is recorded with the landing.
 
-**Provenance.** The landing writes `vs/src/vs/kernel/wasm/kernel-provenance.json` with the two flags and the
+**Provenance.** The landing writes `src/vs/kernel/wasm/kernel-provenance.json` with the two flags and the
 census as three separate fields — the kernel leg's `KERNEL_KEYSTREAM`, the template leg's `KERNEL_KEYSTREAM`, and
 the census result — beside the kernel's sha. A single flag field describing "the build" is the defect that
 shipped the mixed pair of 2026-10-28 (the then cut leg 1, kernel leg unset, kernel plaintext under a provenance that
@@ -182,7 +182,7 @@ from source is never a debugging tool: find and fix in the per-form loop.
 The records check over the records tree (`toolchain/records.vs check <root>`) reads `stale 0 · doubled 0` under the
 provenance rule (§1.3); `toolchain/records.vs verify` binds a sealed artifact to the tree's current records; `toolchain/symtab.vs verify <module> <sidecar> <image> <sha256>` verifies both
 sealed sidecars; pair identity is checked against the landed commit's git blobs, never against printed figures. A
-rebuild from the same records tree reproduces the pair byte for byte. **The fixed-point check** (`vs/toolchain/fixed-point
+rebuild from the same records tree reproduces the pair byte for byte. **The fixed-point check** (`toolchain/fixed-point
 run <records-root> <builder> <work> [--link <cut-work>]`) reads both at once: the universe minted by the builder into a
 copy of the tree, compared per definition with the tree (`FIXED-POINT: defs … · equal … · disagree …`, each disagreeing
 record named with both producers), and optionally the relink over the same cut against the installed pair. These are

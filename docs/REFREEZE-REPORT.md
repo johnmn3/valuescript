@@ -15,11 +15,11 @@ kept-changed=0 orphans-changed=0`).
 
 What this branch changes:
 
-| commit      | change                                                                                                                                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `85ef44e`   | `leg-names.json`'s `about`: two inaccuracies corrected (below); `legs`, `byname` and `direct` byte for byte as before                                  |
-| `b4b8fb5`   | `vs/toolchain/vs1-freeze.vs`: the freeze's corpus is the pair's own ten modules. The re-prove `build.md` names had stopped working at the base (below) |
-| this commit | `docs/land38-closeout-plan.md` item 8 (the re-freeze checklist) recorded as done; this report                                                          |
+| commit      | change                                                                                                                                              |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `85ef44e`   | `leg-names.json`'s `about`: two inaccuracies corrected (below); `legs`, `byname` and `direct` byte for byte as before                               |
+| `b4b8fb5`   | `toolchain/vs1-freeze.vs`: the freeze's corpus is the pair's own ten modules. The re-prove `build.md` names had stopped working at the base (below) |
+| this commit | `docs/land38-closeout-plan.md` item 8 (the re-freeze checklist) recorded as done; this report                                                       |
 
 No baked artifact is committed. The bake's eight landed files and the rebuilt `kernel.wasm` were installed in the
 worktree for every measurement and are not in any commit, as in the UP1 final collation.
@@ -31,7 +31,7 @@ worktree for every measurement and are not in any commit, as in the UP1 final co
 | `vs1_node.wasm` still carries the old symbol names                                            | re-frozen: sha `576f280e761f…`, 1,419,741 B — `2034bf86`'s; its 2,601 export names are its manifest's `memberNames`                                                                                                                                                                                                                                      | `sha256sum`; `wasm-objdump -j Export -x`                                   |
 | `ground.json` has a `renamed` table (427 entries)                                             | no `renamed` key: the file is `about`, `guards` and 429 `rows`; `2034bf86` deleted the table (−428 lines) with the 83 rows only the old spellings reached                                                                                                                                                                                                | `python3 -c 'json.load(…).keys()'`; `git show --stat 2034bf86`             |
 | `leg-names.json`'s `about` names files that no longer exist                                   | every file and symbol it names exists (`bake.vs`, `vs1_node.wasm`, `boot.wat` `$lk_prog`, `program-runtime.wat`'s `leg:` exports, the `HOST-LEG!` / `LEG!` / `CALL/` names). Two statements were wrong: it said every key is a pair import, and it called `h.E` "heq"                                                                                    | `wasm-objdump -j Import -x vs1_node.wasm` against the three tables; `grep` |
-| `vs.core` holds four call-by-name trampoline defns, live through `utility.call-by-name-0/2/3` | none is defined anywhere under `vs/src`; the freeze dropped their four exports                                                                                                                                                                                                                                                                           | `grep -rnE '\(defn-? (enable-swap-log\|…)'`                                |
+| `vs.core` holds four call-by-name trampoline defns, live through `utility.call-by-name-0/2/3` | none is defined anywhere under `src`; the freeze dropped their four exports                                                                                                                                                                                                                                                                              | `grep -rnE '\(defn-? (enable-swap-log\|…)'`                                |
 | the `js/$` host-bridge family is already out of `core.vs`                                     | it is in `core.vs`: the 13 transient defns and `vs-set-default-cmp` (`:700`–`750`), `vs-sorted-map` / `vs-sorted-set` (`:752`–`761`), `vs-json-escape-str` (`:3008`). 15 of them are `generation.kept` members of the landing below, so their source must stay the pair's; the two sorted ones stay for their link keys. It stays (closeout plan item 8) | the landing's `valuescript.manifest.json` `generation.kept`                |
 | wasmtime 45.0.1 is at `/usr/local/bin`                                                        | absent; installed from the v45.0.1 release tarball. wabt from `npm i wabt@1.0.39`                                                                                                                                                                                                                                                                        | `wasmtime --version`                                                       |
 
@@ -63,12 +63,12 @@ entries whose file is one of the pair manifest's `modules` (`reader` … `runtim
 ## The bake
 
 Inputs: `85ef44e` (the base plus the `about` correction) and `kernel.wasm` rebuilt from the base's kernel sources
-(`vs/scripts/kernel-rebuild`, 10:42:41–10:45:04 PM: 1,022 bodies, 26 windows, 1,331,565 B of WAT; `wat2wasm
+(`scripts/kernel-rebuild`, 10:42:41–10:45:04 PM: 1,022 bodies, 26 windows, 1,331,565 B of WAT; `wat2wasm
 --enable-threads --enable-exceptions --enable-multi-memory` → 157,197 → 157,210 B, valid). The change list was frozen
 before the cut.
 
 ```
-CHAIN_SOURCE_COMMIT=HEAD CHAIN_REPLACED_REV=HEAD bash vs/toolchain/chain <work> cut gen1 gen2 gen3 land compare
+CHAIN_SOURCE_COMMIT=HEAD CHAIN_REPLACED_REV=HEAD bash toolchain/chain <work> cut gen1 gen2 gen3 land compare
 ```
 
 Alone on the box, 10:45:19–11:02:24 PM (17:05):
@@ -108,12 +108,12 @@ On the worktree with the landing installed (the bake's eight files and `kernel.w
 
 | gate                 | result                                                                                                                                                                                                                                                                                               | command                                                                                                          |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| suite                | **`VS-TEST: files=267 pass=266 fail=0 walled=1`** (11:06:31–11:41:10 PM, 34:39). The one wall is the known `vs/epoch_large_scale_test.vs` (`WALLED(run trap)`); UP1 read the same on these bytes. The runner exits 1 whenever a file walls                                                           | `VS_TEST_TIMEOUT=60 vs/bin/vs test -v`                                                                           |
-| gate battery         | **10 PASS, `RESULT: GREEN`** — at `85ef44e` (11:03:41–11:06:15 PM) and again at `b4b8fb5` (11:45:40–11:48:15 PM)                                                                                                                                                                                     | `bash vs/scripts/gate-battery`                                                                                   |
+| suite                | **`VS-TEST: files=267 pass=266 fail=0 walled=1`** (11:06:31–11:41:10 PM, 34:39). The one wall is the known `vs/epoch_large_scale_test.vs` (`WALLED(run trap)`); UP1 read the same on these bytes. The runner exits 1 whenever a file walls                                                           | `VS_TEST_TIMEOUT=60 bin/vs test -v`                                                                              |
+| gate battery         | **10 PASS, `RESULT: GREEN`** — at `85ef44e` (11:03:41–11:06:15 PM) and again at `b4b8fb5` (11:45:40–11:48:15 PM)                                                                                                                                                                                     | `bash scripts/gate-battery`                                                                                      |
 | UP1 smoke            | **`UP1: cases=23 pass=23 fail=0`**; `UP1: every verdict matches test/up1-conformance/receipts/collate-final-570ba338.tsv` (11:41:19–11:42:07 PM)                                                                                                                                                     | `bash test/up1-conformance/run --smoke --check-receipt test/up1-conformance/receipts/collate-final-570ba338.tsv` |
 | `js-census --check`  | `JS-CENSUS-CHECK: generated=0 lang-src=0 other=0 policy-files=41 js-refs-files=19 listed-but-gone=0 refusals=0 -> OK` (also battery gate 4)                                                                                                                                                          | `bash vs/scripts/js-census --check`                                                                              |
 | `check-wasm-ratchet` | `check-wasm-ratchet OK: 0 JavaScript files and 0 __vs_* bridges under src/vs` (also battery gate 1)                                                                                                                                                                                                  | `bash vs/scripts/check-wasm-ratchet`                                                                             |
-| freshness            | **FRESH** at `04bb3fd6` (`85ef44e` plus the eight landed files, written through a temporary index; no branch moved) and at `c00b34bc` (`b4b8fb5` plus the same eight): `gen=570ba3383 source=85ef44e96 … corpus-drift files=0 kept=82 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> FRESH` | `bash vs/scripts/check-artifact-freshness --rev=<commit>`                                                        |
+| freshness            | **FRESH** at `04bb3fd6` (`85ef44e` plus the eight landed files, written through a temporary index; no branch moved) and at `c00b34bc` (`b4b8fb5` plus the same eight): `gen=570ba3383 source=85ef44e96 … corpus-drift files=0 kept=82 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> FRESH` | `bash scripts/check-artifact-freshness --rev=<commit>`                                                           |
 
 The battery's own freshness line reads the committed builder at HEAD and so prints STALE, as it did at the base:
 the branch commits no baked artifact.
@@ -129,5 +129,5 @@ the branch commits no baked artifact.
 - **`vs1-freeze` runs only at `5405283e`.** The driver refuses any commit without `renames.py`, so it can re-prove the
   committed pair but cannot freeze from a later tree. It is the last rename-wave tool in the tree. It stays as long as
   the pair's provenance is meant to be re-provable from the tree.
-- **`jit/runtime_abi.vs:285`** still glosses `ra-E` as "heq" in a comment. It is a corpus file, so the comment changes
+- **`src/vs/jit/runtime_abi.vs:285`** still glosses `ra-E` as "heq" in a comment. It is a corpus file, so the comment changes
   at the next landing, not here.

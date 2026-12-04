@@ -8,7 +8,7 @@ module, `valuescript.wasm`. It needs nothing but `wasmtime` and the 20 WASI func
 
 | piece                | where                                                                                                                                                                           | what it is                                                                                                                                                                                                                                                                                                                                       |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **the corpus**       | `src/vs/{reader,ir,analyzer_scope,macros,analyzer,core,jit_wasm,compiler_utils}.vs`, `src/vs/jit/{wasm_numtype,wasm_builder,runtime_abi}.vs`, `src/vs/wasm/{backend,encode}.vs` | the compiler and `vs.core`, in ValueScript; the thirteen files the builder is compiled from (the UNI frame frames through the IR → DSL backend, `wasm/backend.vs`, and writes its module with `wasm/encode.vs`; both are compiler members, built with `compiler_utils.vs`: `docs/compiler-members.md`)                                           |
+| **the corpus**       | `src/vs/{reader,ir,analyzer_scope,macros,analyzer,core,jit_wasm,compiler_utils}.vs`, `src/vs/jit/{wasm_numtype,wasm_builder,runtime_abi}.vs`, `src/vs/wasm/{backend,encode}.vs` | the compiler and `vs.core`, in ValueScript; the thirteen files the builder is compiled from (the UNI frame frames through the IR → DSL backend, `src/vs/wasm/backend.vs`, and writes its module with `src/vs/wasm/encode.vs`; both are compiler members, built with `compiler_utils.vs`: `docs/compiler-members.md`)                                           |
 | **the kernel**       | `src/vs/kernel/wasm/*.vs` (the wasm-DSL ports `bake-cut` assembles; the `*.wat` beside them are their mirrors), `kernel.wasm`, `runtime.wasm`                                   | the runtime under every program: the slab allocator, collections, atoms, strings, the interner, the boot sequence, the program runtime's WASI arms, the boot interpreter, closures. Six hand-written WAT modules (`boot`, `slab-io`, `vars`, `program-runtime`, `interpreter`, `closures`) and two modules built from the kernel's `.vs` sources |
 | **the frozen pair**  | retired 2026-10-31 with (A)(ii): `vs1_node.wasm`, its manifest and its records are gone from the tree | the link builds its template from the records (`docs/procedure.md` §3, U4.4 (i)); do not reintroduce them |
 | **the template cut** | baked by `toolchain/bake-cut`                                                                                                                                                   | the kernel WAT and the frozen pair joined into one module with its symbol table: the template every link starts from                                                                                                                                                                                                                             |
@@ -37,14 +37,14 @@ scope, resolution), **ir**, **emit** (one wasm module per top-level form) — an
 The output exports `memory` and `_start`; `_start` runs the core's boot, interns the program's leaves, and runs each
 top-level form in order. A program that names a compiler namespace links over the builder instead of the core.
 
-A source that names `clojure.test` is compiled behind its prelude (`kernel/wasm/vs1_clojure_test.vs`); a source that
+A source that names `clojure.test` is compiled behind its prelude (`src/vs/kernel/wasm/vs1_clojure_test.vs`); a source that
 requires a library under `src/vs/` (say `vs.file`) is compiled behind that library's source.
 
 ## How the builder is built: the by-form build and THE LINK
 
 The builder is made by compiling the corpus per form and linking the records over the template cut: a resident
 session compiles each form on its own and writes the definition's record into the checked-in records tree
-(`vs/records/`); `records.py linkstream` lays the records out as the link stream, and the link step
+(`records/`); `records.py linkstream` lays the records out as the link stream, and the link step
 (`toolchain/byform-link`) is deterministic: `merge2` orders the records in corpus order; `drophc` keeps the
 template's body for members whose record would call a host leg; `dropdel` drops template members whose defining
 form no longer exists; `pairlink` links; the result is sealed and `dropdel --verify` proves no dropped member is
@@ -53,7 +53,7 @@ by-form build's check; there is no generation ceremony and no fixed-point compar
 chain is retired, and `toolchain/chain` is a closed stub). `toolchain/byform-land` lands the builder as
 `valuescript.wasm`, and `valuescript.wasm core valuescript.wasm` writes the core from it.
 
-`vs/toolchain/chain` runs all of it; `docs/build.md` has the commands.
+`toolchain/chain` runs all of it; `docs/build.md` has the commands.
 
 ## Memory: the slab
 
@@ -85,7 +85,7 @@ VSv1's `collectRetireOffsets` walk is the history the model came from. What surv
 positional diff (`retire.vs`): a frame's own last-use frees, only of blocks no holder counts, and its census. No
 reachability scan, visit budget, journal reclaim or collector is part of it.
 
-A compiled program frees through the tally (`kernel/wasm/tally.vs`), in three ways:
+A compiled program frees through the tally (`src/vs/kernel/wasm/tally.vs`), in three ways:
 
 - **A scope's toss.** Every fn body and loop iteration of the compiled frame opens a scope and closes it with its value
   (L24). A let opens none, nor does a form the analyzer proves allocates nothing. The close keeps the value into the

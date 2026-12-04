@@ -76,7 +76,7 @@ differs from it; after an edge changes, `--write-doc` rewrites the block.
 | 5 | `boot.wat` | `wasi_snapshot_preview1` | WASI | host |
 | 5 | `boot.wat` | `bake` | bake-time constants: interned names' offsets | const |
 
-The upward imports (0): none — no kernel WAT imports from the corpus, and `vs/.import-dag-upcalls` keeps no line.
+The upward imports (0): none — no kernel WAT imports from the corpus, and `.import-dag-upcalls` keeps no line.
 
 Inside layer 3: `vars` → `closures`, `program-runtime` · `program-runtime` → `closures`, `vars` · `mesh` → `program-runtime` — both ways: `program-runtime` ↔ `vars` · imported by none: `slab-io`, `mesh`.
 <!-- check-import-dag --table: end -->
@@ -88,10 +88,10 @@ reading them needs a compile, which this gate does not run.
 
 ## The upward imports
 
-None: no kernel WAT imports from the corpus, and `vs/.import-dag-upcalls` keeps no line. The six the tree kept last
+None: no kernel WAT imports from the corpus, and `.import-dag-upcalls` keeps no line. The six the tree kept last
 went in the defect sweep of 2026-10-04 (below, "What was removed").
 
-The list stays the gate's mechanism. An upcall the kernel must make is one line of `vs/.import-dag-upcalls` —
+The list stays the gate's mechanism. An upcall the kernel must make is one line of `.import-dag-upcalls` —
 `<module> <namespace>.<name>` and the reason. The gate holds the list to the tree:
 
 - an upward import not on the list fails (`UPWARD`): a new name, a new namespace, or a module that made none starting to;
@@ -162,26 +162,26 @@ the floor is one change to the gate and to those files together.
 ## Running the gate
 
 ```
-python3 vs/scripts/check-import-dag               # every check; gate 7 of scripts/gate-battery
-python3 vs/scripts/check-import-dag --table       # the measured block, printed
-python3 vs/scripts/check-import-dag --write-doc   # rewrite this page's block from the tree
-python3 vs/scripts/check-import-dag --self-test   # the negative controls: each must read red
+python3 scripts/check-import-dag               # every check; gate 7 of scripts/gate-battery
+python3 scripts/check-import-dag --table       # the measured block, printed
+python3 scripts/check-import-dag --write-doc   # rewrite this page's block from the tree
+python3 scripts/check-import-dag --self-test   # the negative controls: each must read red
 ```
 
-It needs python3, wabt 1.0.39 on `PATH` or in `vs/node_modules/.bin` (`npm install wabt@1.0.39` in `vs/`), and
+It needs python3, wabt 1.0.39 on `PATH` or in `node_modules/.bin` (`npm install wabt@1.0.39` at the top level), and
 wasmtime 45.0.1 (`WASMTIME_BIN`, else `PATH`). Another version is not the pinned toolchain: the gate exits 2 without
 judging. It prints one line per module — its imports by direction — and a summary ending `-> OK` or
 `-> FAILED (<tags>)`, then each failure on its own line:
 
-| tag          | what failed                                                                                                                   |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `UPWARD`     | an import resolves above its importer's layer (or, below layer 3, into its own) and is not a line of `vs/.import-dag-upcalls` |
-| `UNRESOLVED` | an import that no provider exports, or a namespace the bake does not resolve: the bake would refuse the cut                   |
-| `STALE`      | a line of `vs/.import-dag-upcalls` the tree no longer makes, or no list at all                                                |
-| `KEPT`       | a line of `vs/.import-dag-upcalls` that does not say why the upcall is kept                                                   |
-| `DOC`        | this page's measured block differs from the tree                                                                              |
-| `FEATURE`    | the pinned wabt or wasmtime refuses a module under the flags of record                                                        |
-| `FLAGS`      | bake-cut, the chain or the launcher passes other flags than the floor's, or bake-cut assembles other modules                  |
+| tag          | what failed                                                                                                                |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `UPWARD`     | an import resolves above its importer's layer (or, below layer 3, into its own) and is not a line of `.import-dag-upcalls` |
+| `UNRESOLVED` | an import that no provider exports, or a namespace the bake does not resolve: the bake would refuse the cut                |
+| `STALE`      | a line of `.import-dag-upcalls` the tree no longer makes, or no list at all                                                |
+| `KEPT`       | a line of `.import-dag-upcalls` that does not say why the upcall is kept                                                   |
+| `DOC`        | this page's measured block differs from the tree                                                                           |
+| `FEATURE`    | the pinned wabt or wasmtime refuses a module under the flags of record                                                     |
+| `FLAGS`      | bake-cut, the chain or the launcher passes other flags than the floor's, or bake-cut assembles other modules               |
 
 The self-test runs the tree, which must pass, and then one mutation per check, each of which must fail with the tag it
 targets: an upcall added to `slab-io.wat`; a function import in a stand-in `kernel.wasm`, and in a stand-in

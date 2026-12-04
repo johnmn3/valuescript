@@ -9,7 +9,7 @@ landing), corpus at `6da1a353`.
 `(cond 0 :c :else :e)` → `:e`; `(if (- 1 1) :yes :no)` → `:no`; `(if (bit-and 2 1) :y :n)` → `:n`; `(if 0.0 :yes :no)`
 → `:no`; `(if-let [x 0] x :none)` → `:none`; `(when-let [x 0] [:got x])` → nil (all verified here). A host-typed
 (runtime) 0 is already right: `(if (first [0]) :y :n)` → `:y`, `(if (get {:a 0} :a) :y :n)` → `:y`. The producer is
-`vs/src/vs/jit_wasm.vs` `w5-emit-test-generic`: a test typed f64 lowers as `x ≠ 0.0` (`f64.const 0; f64.ne`), a test
+`src/vs/jit_wasm.vs` `w5-emit-test-generic`: a test typed f64 lowers as `x ≠ 0.0` (`f64.const 0; f64.ne`), a test
 typed i32 is used raw (nonzero ⇒ then), so an i32 or f64 _number_ 0 tests false. An i32 is also how this emitter
 carries a boolean (a compare's 0/1) and, outside the uni frame, nil and false (0): the raw use is right for those and
 wrong only for a number.
@@ -23,22 +23,22 @@ fix that makes a numeric test always truthy changes the behaviour of exactly tho
 ## Method
 
 1. **Emit.** One `compile pair <file>` process per corpus file on the committed builder — the chain's posture and the
-   argv `vs/scripts/corpus-emit` runs — keeping every `m<k>.wasm` the process writes (corpus-emit deletes them).
+   argv `scripts/corpus-emit` runs — keeping every `m<k>.wasm` the process writes (corpus-emit deletes them).
    `W <form> <module> <bytes>` rows on stderr map modules to forms. All ten files `rc 0`, 0 gaps:
 
-   | file                |     forms |   modules | conditions |
-   | ------------------- | --------: | --------: | ---------: |
-   | reader.vs           |        79 |        80 |      1,633 |
-   | ir.vs               |       113 |       121 |      1,284 |
-   | analyzer_scope.vs   |       111 |       111 |      2,272 |
-   | macros.vs           |       285 |       288 |     11,629 |
-   | analyzer.vs         |       291 |       325 |      6,489 |
-   | core.vs             |       971 |     1,071 |      9,113 |
-   | jit/wasm_numtype.vs |        50 |        50 |        699 |
-   | jit/wasm_builder.vs |       135 |       135 |        938 |
-   | jit_wasm.vs         |       825 |       952 |     24,835 |
-   | jit/runtime_abi.vs  |       157 |       157 |      1,263 |
-   | **total**           | **3,017** | **3,290** | **60,155** |
+   | file                       |     forms |   modules | conditions |
+   | -------------------------- | --------: | --------: | ---------: |
+   | reader.vs                  |        79 |        80 |      1,633 |
+   | ir.vs                      |       113 |       121 |      1,284 |
+   | analyzer_scope.vs          |       111 |       111 |      2,272 |
+   | macros.vs                  |       285 |       288 |     11,629 |
+   | analyzer.vs                |       291 |       325 |      6,489 |
+   | core.vs                    |       971 |     1,071 |      9,113 |
+   | src/vs/jit/wasm_numtype.vs |        50 |        50 |        699 |
+   | src/vs/jit/wasm_builder.vs |       135 |       135 |        938 |
+   | jit_wasm.vs                |       825 |       952 |     24,835 |
+   | src/vs/jit/runtime_abi.vs  |       157 |       157 |      1,263 |
+   | **total**                  | **3,017** | **3,290** | **60,155** |
 
 2. **Read back.** Every module disassembled (wabt 1.0.39 `wasm2wat`); every `if` (60,146) and `br_if` (9) — the
    `conditions` column — classified by the instructions that compute its condition. An i32 test leaves the test
@@ -81,18 +81,18 @@ test on a numeric call.
 
 ## Beyond the corpus: the toolchain and the DSL transpiler
 
-The builder also compiles the .vs programs the chain and the gates run — `vs/toolchain/*.vs` (20), `vs/src/vs/toolchain/*.vs`
-(14), the wasm DSL (`vs/src/vs/wasm/*.vs`, 6), `wat-port.vs`, `scripts/eval-render.vs`: 42 files. A later chain compiles
+The builder also compiles the .vs programs the chain and the gates run — `toolchain/*.vs` (20), `src/vs/toolchain/*.vs`
+(14), the wasm DSL (`src/vs/wasm/*.vs`, 6), `wat-port.vs`, `scripts/eval-render.vs`: 42 files. A later chain compiles
 them with the new builder, so they were read back the same way (05:51–05:53 PM ET, committed builder, `compile pair`,
 all 42 `rc 0`, 0 gaps): 37,256 `if` conditions — 25,116 compares, 3,473 and/or of compares, 8,631 inline truthiness
-decodes, 35 `h.T` — and 1 raw local test, `vs/src/vs/toolchain/code.vs` `same-instr?` (line 162): an `and` temp holding
+decodes, 35 `h.T` — and 1 raw local test, `src/vs/toolchain/code.vs` `same-instr?` (line 162): an `and` temp holding
 `(same-named? …)`'s unboxed host result, not a number node, so the change leaves it as it is. 0 `f64.const 0; f64.ne`,
 0 numbers. Their 357 `not` / `when-not` / `if-not` sites: none with a number literal, an arithmetic or bitwise
 operand, or a symbol let-bound to one. (a) 0 · (b) 0.
 
 ## The suite (what else the bake changes)
 
-`vs test` compiles every `.vs` under vs/test with the builder; read back the same way (06:00–06:04 PM ET, committed
+`vs test` compiles every `.vs` under test with the builder; read back the same way (06:00–06:04 PM ET, committed
 builder, `compile pair`, 125 files — all but this lane's new test — all `rc 0`, 0 gaps): 15,603 `if` conditions, 15,598
 boolean by their leaves; 5 raw tests of a local bound to the literal `1` (`macros_by_name_test.vs` `m9-conditionals`:
 the `if-let` / `when-let` temps) — number nodes, so the bake lowers them as `drop; i32.const 1` and they take the same
@@ -123,5 +123,5 @@ a loop local, a param — their raw i32 may be any rep the frame carries, and th
 | check                        | now (measured)                                                                                                      | after the bake                                         |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
 | `vs test numeric_truthiness` | FAIL 15 passed, 25 failed (05:42 PM ET) — every number assertion                                                    | 40 passed, 0 failed                                    |
-| `vs/test/host-exception/run` | 29/31 (05:48 PM ET) — case 10's two `(throw nil)` rows                                                              | 31/31                                                  |
-| `vs/test/eval-parity/run`    | rows 334 same 256 listed 74 diff 4 (05:55–06:00 PM ET) — `if-zero` and `throw-nil`, eval and -e, their pins dropped | diff 0 (those 4 SAME, the bank's `:yes` / `throw nil`) |
+| `test/host-exception/run`    | 29/31 (05:48 PM ET) — case 10's two `(throw nil)` rows                                                              | 31/31                                                  |
+| `test/eval-parity/run`       | rows 334 same 256 listed 74 diff 4 (05:55–06:00 PM ET) — `if-zero` and `throw-nil`, eval and -e, their pins dropped | diff 0 (those 4 SAME, the bank's `:yes` / `throw nil`) |

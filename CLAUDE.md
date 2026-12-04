@@ -21,7 +21,7 @@ changing the compiler or the kernel.
   the shipped pair's source commit. Not on the fast loop (§1 step 3): kernel ports, macros other code is compiled from,
   forms the session refuses — those take a probe pair. A program that defines macros runs through THE SESSION too
   (`vs run`): probe it there, never by relinking.
-- **Memory is reclaimed by THE TALLY** (ruled 2026-10-20; `docs/memory-model.md` §THE TALLY, `kernel/wasm/tally.vs`).
+- **Memory is reclaimed by THE TALLY** (ruled 2026-10-20; `docs/memory-model.md` §THE TALLY, `src/vs/kernel/wasm/tally.vs`).
   Inside the runtime domain counts decide:
   - the writer holds what it stores and drops what it lets go;
   - a block reaching zero is queued under the epoch, and the flush frees it only while its count is still zero;
@@ -43,10 +43,10 @@ changing the compiler or the kernel.
   windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; JavaScript is only the
   Node, browser and Cloudflare host wrappers (§Host capabilities).
 - **The corpus is pinned to the landing.** The thirteen corpus files (`docs/build.md`; the DSL-backend flip added
-  `compiler_utils.vs`, `wasm/backend.vs` and `wasm/encode.vs`) are what the committed builder was compiled from; its
+  `compiler_utils.vs`, `src/vs/wasm/backend.vs` and `src/vs/wasm/encode.vs`) are what the committed builder was compiled from; its
   manifest names that commit. `scripts/check-artifact-freshness` reads them by definition, against the records the
   pair was linked from: an edit inside a form names its definition and reads STALE until a new landing (the by-form
-  build over the merged tree: recompile the affected forms in a session, write their records into `vs/records/`, link
+  build over the merged tree: recompile the affected forms in a session, write their records into `records/`, link
   the pair from the records tree, copy the nine landed files; `toolchain/core-set.tsv` is landed the same way); a
   comment or whitespace edit outside every form changes no definition and is no drift. The records tree itself is held
   by the provenance rule (`docs/procedure.md` §1.3; the records check `vs build` runs): each record is valid while its source span,

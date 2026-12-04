@@ -3,10 +3,11 @@
 ValueScript ships as one committed WebAssembly module, `src/vs/kernel/wasm/valuescript.wasm` (the **builder**), and the
 **core** it derives, `src/vs/kernel/wasm/valuescript-core.wasm`. The builder compiles programs; the core is the template
 a compiled program is linked over. Both are produced **by form**: the corpus's definitions are compiled one form at a
-time into per-def records checked in at `vs/records/`, and the pair is linked from that records tree (the by-form build,
+time into per-def records checked in at `records/`, and the pair is linked from that records tree (the by-form build,
 below), which reproduces the committed bytes exactly.
 
-Commands are run from the repository root; paths in the prose are relative to `vs/`.
+Commands are run from the repository root, and paths in the prose are relative to it (a command recorded before
+2026-11-17 ran in atom.broker, where this tree was `vs/`, and keeps that spelling).
 
 ## What you need
 
@@ -20,7 +21,7 @@ Commands are run from the repository root; paths in the prose are relative to `v
 | a C compiler    | `cc` (gcc or clang)                                                    | the C embedder `src/term/hosts/c/vs-embed`, built on the first `vs run`; the native front (`cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`) |
 | Java            | 21 (`javac`)                                                           | the native front's build only (its module compiler)                                    |
 
-`npm install` installs the dependencies; it does not put `vs` on `PATH` or in `node_modules/.bin` (measured 2026-11-30, `lanes/r1-cli/walkthrough-today.txt`). Put `bin/` on `PATH`, or `npm link` (which writes the global npm prefix).
+`npm install` installs the dependencies; it does not put `vs` on `PATH` or in `node_modules/.bin` (measured 2026-11-30, `valuescript@ebbdac9e7:lanes/r1-cli/walkthrough-today.txt`). Put `bin/` on `PATH`, or `npm link` (which writes the global npm prefix).
 
 ## Using the CLI
 
@@ -50,7 +51,7 @@ strings raw, floats to six decimals, `{:a 1 :b 2}`); `-e` drops a final `nil`.
 `vs compile` writes `<stem>.wasm` beside the source, or the `-o <out>.wasm` path, and its function names beside it
 (`<stem>.names` / `<out>.names`; `--debug` attaches them as a `name` section). It writes no other file: the compile
 runs on a scratch copy. Every module it writes is VALIDATED before the compile reports success (the ruling of
-2026-10-14: validation on by default; the cost is attributed in `vs/bench/HIGH_WATER.json`): wasmtime's own validation
+2026-10-14: validation on by default; the cost is attributed in `valuescript@ebbdac9e7:bench/HIGH_WATER.json`): wasmtime's own validation
 of the linked module, the cheapest codegen (`scripts/vs-wasm-leg` `validate_module`). A module the engine refuses is a
 compile error, rc 66, stderr `vs: compile: the linked module does not validate: function[<n>] <name>: <reason>`, the
 module left in place; `VS_COMPILE_VALIDATE=0` turns the check off, `--validate` is accepted and is the default.
@@ -71,7 +72,7 @@ call of one no def of the program and no member of the template serves — `unre
 stderr, a row per site, a warning (`vs run` / `vs eval` / `vs test`, which keep their compile output, print one count line `unresolved callees: <n> …` on stderr; `VS_UNRESOLVED=strict`, on every compile path including the in-process one under `VS_LINK_CORE=0`: each row `X 5 0 0 <ns>/<name>: cannot link: unresolved callee, called
 in <caller>`, no module, exit 75; `js/<name>` and `vs.interop/<name>` are absent by design and never named; a pair link (the
 windowed program compile) is not checked: `scripts/check-unresolved-callees` measures the shipped builder against
-`vs/.unresolved-callees`), and an emitter intrinsic (a callee tail the emitter lowers in place — the slab-frame family and the like,
+`.unresolved-callees`), and an emitter intrinsic (a callee tail the emitter lowers in place — the slab-frame family and the like,
 `vs.jit-wasm/w5-intrinsic-callee?`) is bound in any namespace as a call head; used as a value it is refused, `Unable to
 resolve symbol: <name> (a compiler intrinsic: it can only be called, not used as a value — wrap it: #(<name> %)) in
 this context`. A compiled program that throws past its top level prints `RUN-TRIP form <k> …` and exits 1.
@@ -110,16 +111,16 @@ native front runs). `vs --help` points here.
 ## Rebuilding the artifact: the by-form build
 
 The artifact is produced **by form**. The compiler's resident session compiles a source file's forms one by one;
-each definition's compiled output is a **record**, and the records are checked into the tree at `vs/records/` — they
+each definition's compiled output is a **record**, and the records are checked into the tree at `records/` — they
 are the compiled state of the corpus, the way object files would be if object files merged cleanly. The shipped
 pair is then linked **from the records tree alone**. There is no generation ceremony: no gen-0/1/2/3, no windowed
 compile of the corpus, no fixed-point comparison between generations. (The chain that used to produce the pair
-this way is retired as a producing path — `vs/toolchain/chain` is a closed stub that refuses to run; the template is
-built by `vs/toolchain/byform-link` itself from records every link (U4.4 (i): no cut step), the link's steps live in `vs/toolchain/byform-link` and `vs/toolchain/byform-land`. `vs/toolchain/mint-records` mints the
-records of the files a change touches, serially with the tree's lineage builder (`vs/docs/procedure.md` §1 step 3);
+this way is retired as a producing path — `toolchain/chain` is a closed stub that refuses to run; the template is
+built by `toolchain/byform-link` itself from records every link (U4.4 (i): no cut step), the link's steps live in `toolchain/byform-link` and `toolchain/byform-land`. `vs/toolchain/mint-records` mints the
+records of the files a change touches, serially with the tree's lineage builder (`docs/procedure.md` §1 step 3);
 there are no universe mints.)
 
-**The records.** `vs/records/<ns>/<def>/`, one directory per definition, percent-escaped names, no file shared by
+**The records.** `records/<ns>/<def>/`, one directory per definition, percent-escaped names, no file shared by
 two definitions, no index file anywhere — the index is derived by walking the tree:
 
 | file                     | what                                                                                                                                                                                                                                                                                                   |
@@ -130,21 +131,21 @@ two definitions, no index file anywhere — the index is derived by walking the 
 | `<role>.wasm`            | the definition's modules in canonical form (every leaf address an imported global named by the leaf's name bytes), so the bytes are the same whichever session compiled the def and wherever it sits in its file. **No `.cwasm` is ever written to the tree** — a `.cwasm` is a per-host install cache |
 | `pos`                    | text: the module's `vs.pos` marks, relative to the form's first line (debug only)                                                                                                                                                                                                                      |
 
-`vs/toolchain/records.py` is the bridge between the tree and the link: `write` (a session's records into the
+`toolchain/records.py` is the bridge between the tree and the link: `write` (a session's records into the
 layout; a def the session no longer produces from a given source is removed), `stamps` (the final pass), `check`
 (stamps vs the current records: stale / doubled), `stream` / `linkstream` (a link stream from the tree — for the
 builder link: one run per corpus file in corpus order, the file's definitions in source order, every record
 carried; the link's own drophc pass zeroes the drop-hc records there), `bundle` (an install's input), `closure`
 (what a program's records reach), `seal` / `verify` (an artifact bound to its records), `stats`.
 
-**The build.** From the records tree, the builder link (`vs/toolchain/byform-link`) runs the link's own passes,
+**The build.** From the records tree, the builder link (`toolchain/byform-link`) runs the link's own passes,
 unchanged: `records.py linkstream` → merge2 → drophc → dropdel → pairlink over the **template cut** → seal →
 dropdel --verify, then the
 smoke. The template is built by `toolchain/byform-link` every link (U4.4 (i)), which runs `toolchain/bake-cut` with `KERNEL_KEYSTREAM=1`
 (the K1 build) by default — that flag is the cut leg's: it keys the port modules `bake-cut` emits, and does
 not set the mode of `kernel.wasm`, which the cut consumes as a committed input in whatever mode
 `scripts/kernel-rebuild`'s own flag built it (the kernel leg; a shipped kernel is K1, read off the binary's
-`ks_lowered` export — `vs/docs/procedure.md`, "The kernel's build mode"). `byform-link` places `template.*` in `<work>`, seals its sidecar and records its sha in `template.built`; it is rebuilt every
+`ks_lowered` export — `docs/procedure.md`, "The kernel's build mode"). `byform-link` places `template.*` in `<work>`, seals its sidecar and records its sha in `template.built`; it is rebuilt every
 link and never reused (below). `bake-cut` itself: the kernel's WAT (assembled by wabt) plus the frozen pair
 `vs1_node.wasm` — the members the cut takes its kept bodies from — sealed as one module; template members the
 stream covers are dropped at link time, the rest kept as real bodies. The land step derives the core from the
@@ -152,8 +153,8 @@ builder (the core enactment, below), writes the nine landed files into `src/vs/k
 manifest `method=by-form`.
 
 The corpus — the compiler and `vs.core`, the thirteen files the artifact is compiled from — is `reader.vs`, `ir.vs`,
-`analyzer_scope.vs`, `macros.vs`, `analyzer.vs`, `core.vs`, `jit/wasm_numtype.vs`, `jit/wasm_builder.vs`,
-`jit_wasm.vs`, `jit/runtime_abi.vs`, `compiler_utils.vs`, `wasm/backend.vs` and `wasm/encode.vs` under `src/vs/`
+`analyzer_scope.vs`, `macros.vs`, `analyzer.vs`, `core.vs`, `src/vs/jit/wasm_numtype.vs`, `src/vs/jit/wasm_builder.vs`,
+`jit_wasm.vs`, `src/vs/jit/runtime_abi.vs`, `compiler_utils.vs`, `src/vs/wasm/backend.vs` and `src/vs/wasm/encode.vs` under `src/vs/`
 (the last three since the UNI frame frames through the IR → DSL backend; a landing before it was compiled from the
 first ten). The manifest records the commit they were compiled from, and the manifest writer refuses to land a
 working tree whose corpus differs from that commit.
@@ -207,10 +208,10 @@ plain git and runs it (cohost.cljc `VENDORING.md`).
   runs a program against an unvendored eve first, for eve work.
 - **Any change under `vendor/eve/`** (edit or bump) re-mints eve's records in the same commit
   (`toolchain/eve-mint toolchain/eve-closure.txt records`). THE SERVED STREAM (below) is built from them and refuses a
-  stale one. Run the eve probes the change names (`bin/vs run specs/eve-surface/probes/{mxp,at}.vs`,
-  `specs/macro/probes/flat1.vs`).
+  stale one. Run the eve probes the change names (`bin/vs run valuescript@ebbdac9e7:specs/eve-surface/probes/{mxp,at}.vs`,
+  `valuescript@ebbdac9e7:specs/macro/probes/flat1.vs`).
 
-**eve vendored as records: THE SERVED STREAM (specs/eve-surface/EVE-IN-LANDING-PLAN.md E3/E4; `scripts/vs-wasm-leg`,
+**eve vendored as records: THE SERVED STREAM (valuescript@ebbdac9e7:specs/eve-surface/EVE-IN-LANDING-PLAN.md E3/E4; `scripts/vs-wasm-leg`,
 THE SERVED STREAM).** eve's closure — `toolchain/eve-closure.txt`, 128 sources: eve's sources and adapters,
 `vs.interop`, the class files their Java spellings load — is vendored in `records/` beside the compiler's thirteen,
 minted once by `toolchain/eve-mint` (one source form a request through THE SESSION over the macro image, so each
@@ -234,15 +235,15 @@ files.
 
 **Landing a new artifact.** A corpus edit is planned as a landing: the by-form build run once over the merged tree.
 The steps, their prices and the landing's validation — the build's own checks plus the tests the change names, nothing
-appended — are `vs/docs/procedure.md` §3; this section only says what the tools do. There is no cut step (U4.4 (i)):
+appended — are `docs/procedure.md` §3; this section only says what the tools do. There is no cut step (U4.4 (i)):
 `records.py linkstream` lays
-out the link stream; `vs/toolchain/byform-link <work> <stream>` builds its template from records, then runs the link's passes over it
-(dropdel → pairlink over that template → seal → dropdel --verify); `vs/toolchain/byform-land` derives the core from
+out the link stream; `toolchain/byform-link <work> <stream>` builds its template from records, then runs the link's passes over it
+(dropdel → pairlink over that template → seal → dropdel --verify); `toolchain/byform-land` derives the core from
 the builder as the core enactment describes (below) and writes the pair, its symtabs, names and manifests with
 `method=by-form` in the manifest — a by-form build does not claim the retired chain's generation freshness. The same
-commit settles `vs/.unresolved-callees` against the committed builder (`bash vs/scripts/check-unresolved-callees`).
+commit settles `.unresolved-callees` against the committed builder (`bash scripts/check-unresolved-callees`).
 
-**Independent checks of a landing** (reads of an existing landing, not landing steps): `vs/docs/procedure.md` §4.
+**Independent checks of a landing** (reads of an existing landing, not landing steps): `docs/procedure.md` §4.
 The Python twins of the manifest, seal and digest tools (`write-manifest.py`, `symtab.py`, `member-src.py`,
 `kept.py`) were retired once each `.vs` port was byte-identical to it — the last run on the Phases 1–4 landing
 (`613a3c58`): both manifests and both seals identical.
@@ -263,7 +264,7 @@ its own commit; their measured history (the mint of 2026-10-19 from landing A's 
 ## Measuring the emit stage
 
 ```
-vs/scripts/corpus-emit [--out <dir>] [--window N] [--posture plain] [-j N] [file …]
+scripts/corpus-emit [--out <dir>] [--window N] [--posture plain] [-j N] [file …]
 ```
 
 One wasmtime process per corpus file runs the builder's `compile pair <file>` — the pair-compile posture —
@@ -283,7 +284,7 @@ the largest file `jit_wasm.vs` peaking at 8,401 of the slab's 32,768 pages; all 
 ## Sizes
 
 Measured on the committed landing (source `8d158a2e`,: main's corpus at `8f4ab6c4b`
-plus the program runtime's catch-all arms in its DSL port and two producer fixes — vs/repl/OUTPUT-CONTROL.md §9–10;
+plus the program runtime's catch-all arms in its DSL port and two producer fixes — src/repl/OUTPUT-CONTROL.md §9–10;
 `wasm-objdump -h`):
 
 | module                                                             |     bytes |      code |    data | functions |
@@ -326,16 +327,16 @@ land directory, its stream and the `core` verb's receipts, it also checks the cl
 ## Rebuilding the kernel
 
 `kernel.wasm`, an input of the template cut, is rebuilt from its `.vs` sources by `scripts/kernel-rebuild <out.wat>`,
-which compiles `kernel/wasm/vs-to-wat.vs` with the builder and runs it fragment by fragment into the module's WAT
+which compiles `src/vs/kernel/wasm/vs-to-wat.vs` with the builder and runs it fragment by fragment into the module's WAT
 (about two minutes on a 4-core machine; it writes the WAT only). The WAT names its memory in loads and stores, so wabt
 assembles it with multi-memory on: `wat2wasm --enable-threads --enable-exceptions --enable-multi-memory <out.wat> -o
 src/vs/kernel/wasm/kernel.wasm` — over unchanged sources that reproduces the committed `kernel.wasm` byte for byte
-(measured 2026-10-04, sim-fixes-3 F13: 1011 bodies, 26 windows, 129 s). The standalone kernel module `field_bn254.wasm` (committed) is built from its wasm-DSL wrapper (`kernel/wasm/<name>_module.vs`) by
+(measured 2026-10-04, sim-fixes-3 F13: 1011 bodies, 26 windows, 129 s). The standalone kernel module `field_bn254.wasm` (committed) is built from its wasm-DSL wrapper (`src/vs/kernel/wasm/<name>_module.vs`) by
 `scripts/kernel-module-build <name>`; `--check` rebuilds and compares with the committed module. `runtime.wasm`, the other kernel input, is committed.
 A kernel change reaches a pair through the cut: rebuild `kernel.wasm` (with `KERNEL_KEYSTREAM=1` set on
 `kernel-rebuild` itself — the kernel leg's own flag, the only one that decides the kernel binary's mode; the
 cut's flag of the same name keys the cut's port modules and cannot change a kernel already built; census the
-result before cutting: a shipped kernel carries the `ks_lowered` export), then `vs/toolchain/byform-link <work> <stream>` (it builds its template from records) over the unchanged
+result before cutting: a shipped kernel carries the `ks_lowered` export), then `toolchain/byform-link <work> <stream>` (it builds its template from records) over the unchanged
 records — the same two steps carry a change to a kernel module's `.vs` port (re-mirror its hand WAT first: the port gate).
 
 The six other kernel modules — `boot`, `slab-io`, `vars`, `program-runtime`, `interpreter`, `closures` — are written in
@@ -374,21 +375,21 @@ The wasm DSL has two directions: `vs.wasm.transpile` (`src/vs/wasm/transpile.vs`
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 1         | `(wasm/loop L :- T body…)` — a loop's result type written out: the backend's emitter writes `loop (result T)` for every loop                                                                                                                                                          | `parse-loop` takes `:- T` as the loop's result (without it, T is the body's last value-producing form's) and emits `loop $L (result T)`                                                                                                                                                                                                                                                                     | `parse-block-or-loop-wat` writes `:- T` when the body never falls through (it leaves by `br` / `return` only, so there is no value form to read T off)                                                                                                                                                                                                                 | `g-p5-loop-declared-result`                                                                     |
 | 2         | `(wasm/set-all! [x…] e…)` — every value pushed, then the locals set last first: a multi-arg recur's stacked sets (`w5-emit-recur`)                                                                                                                                                    | `parse-set-all!` (as many exprs as locals, each at its local's type) / `emit :set-all` → `e1 … ek (local.set xk) … (local.set x1)`                                                                                                                                                                                                                                                                          | `seq->vs` folds a run of k operand-less `(local.set $x)` after k pushed values into one `wasm/set-all!`; the head is in `void-heads`                                                                                                                                                                                                                                   | `g-p5-set-all`                                                                                  |
-| 3         | the hardened reader's surface (vs/docs/sourcemap.md, `vs detranspile` of a module that embeds no source): `(wasm/data name? {:memory m :offset e}? "…"…)` · `(wasm/start f)` · multi-value results `{:return [T…]}` / `:- [T…]` with `(wasm/values e…)` · `(wasm/unknown-op "<WAT>")` | `parse-data-form` / `emit :data`, `parse-start-form` / `emit :start` (printed after the exports, also by `emit-exports-str`), `result-types?` / `result-paren` in the func, import, type and block parsers and printers, `parse-values` / `emit :values` (no drops), `parse-unknown-op` / `emit :unknown-op` (the text; never dropped) and `parse-unknown-field` (a module field's, printed among its kind) | `data-decl->vs`, `start->vs`, `result-type` / `values-group`; in the best-effort reading only (`wat->vs` given `{:best-effort? true}`, and `wat->vs-window`), a form it does not lift kept as `wasm/unknown-op` — `wat->vs` without it and the faithful ingest refuse as before; `wat->vs-window` reads a module too large for one process a window of funcs at a time | `g-dt-*` in `phase_w4_roundtrip_test.vs`; `detranspile_foreign_test.vs` (clang 18's `fib.wasm`) |
+| 3         | the hardened reader's surface (docs/sourcemap.md, `vs detranspile` of a module that embeds no source): `(wasm/data name? {:memory m :offset e}? "…"…)` · `(wasm/start f)` · multi-value results `{:return [T…]}` / `:- [T…]` with `(wasm/values e…)` · `(wasm/unknown-op "<WAT>")` | `parse-data-form` / `emit :data`, `parse-start-form` / `emit :start` (printed after the exports, also by `emit-exports-str`), `result-types?` / `result-paren` in the func, import, type and block parsers and printers, `parse-values` / `emit :values` (no drops), `parse-unknown-op` / `emit :unknown-op` (the text; never dropped) and `parse-unknown-field` (a module field's, printed among its kind) | `data-decl->vs`, `start->vs`, `result-type` / `values-group`; in the best-effort reading only (`wat->vs` given `{:best-effort? true}`, and `wat->vs-window`), a form it does not lift kept as `wasm/unknown-op` — `wat->vs` without it and the faithful ingest refuse as before; `wat->vs-window` reads a module too large for one process a window of funcs at a time | `g-dt-*` in `phase_w4_roundtrip_test.vs`; `detranspile_foreign_test.vs` (clang 18's `fib.wasm`) |
 
 The commands that pinned both increments, and their verdict lines:
 
 ```
-VS_TEST_TIMEOUT=20 vs/bin/vs test -v 'vs/wasm/'     # PASS vs/wasm/phase_w4_roundtrip_test.vs (150 passed, 0 failed);
+VS_TEST_TIMEOUT=20 bin/vs test -v 'vs/wasm/'     # PASS vs/wasm/phase_w4_roundtrip_test.vs (150 passed, 0 failed);
                                                      # VS-TEST: files=16 pass=16 fail=0 walled=0
 wat2wasm --enable-threads --enable-exceptions <X>   # each g-p5 fixture assembles; under wasmtime countdown(3) = 7,
                                                      # swap-sub(10, 3) = -7
-WAT_RT_JOBS=2 bash vs/toolchain/wat-roundtrip       # WAT-ROUNDTRIP: 6/6 (BYTES identical, text at its FIXPOINT)
-python3 vs/scripts/check-dsl-one-definition         # DSL-ONE-DEFINITION: dispatched heads=123 table rows=63
+WAT_RT_JOBS=2 bash toolchain/wat-roundtrip       # WAT-ROUNDTRIP: 6/6 (BYTES identical, text at its FIXPOINT)
+python3 scripts/check-dsl-one-definition         # DSL-ONE-DEFINITION: dispatched heads=123 table rows=63
                                                      # emit methods=69 heads parse.vs builds=138 -> OK
-python3 vs/scripts/check-dsl-one-definition --self-test   # five SELF-TEST PASS rows (each rule read red), then
+python3 scripts/check-dsl-one-definition --self-test   # five SELF-TEST PASS rows (each rule read red), then
                                                      # check-dsl-one-definition --self-test: PASS
-bash vs/scripts/gate-battery                        # PASS  9 check-dsl-one-definition
+bash scripts/gate-battery                        # PASS  9 check-dsl-one-definition
 ```
 
 At the commit these landed on (ec8aa961), the battery reads `RESULT: RED` for two gates outside this phase: the
@@ -419,8 +420,8 @@ gate reads the backend the UNI frame runs. Before a landing, `toolchain/member-c
 copy of the builder, and the gate runs over them as members:
 
 ```
-bash vs/toolchain/member-check <dir> vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs
-VALUESCRIPT_PATH=<dir>/link/all.wasm bash vs/toolchain/dsl-backend-parity [<source.vs>…]
+bash toolchain/member-check <dir> src/vs/compiler_utils.vs src/vs/wasm/backend.vs src/vs/wasm/encode.vs
+VALUESCRIPT_PATH=<dir>/link/all.wasm bash toolchain/dsl-backend-parity [<source.vs>…]
 ```
 
 MEASURED on the landed builder (`a50672e3`, the work, 2026-10-05: the members the UNI frame
@@ -439,7 +440,7 @@ as it did before the port. The ASM-CRASH is `float_read_test.vs` root 30 (above)
 
 ### The L3b leg: the reader over the backend's twins
 
-`DSL_PARITY_L3B=1 bash vs/toolchain/dsl-backend-parity` takes every PARITY root's twin — the current framer's module
+`DSL_PARITY_L3B=1 bash toolchain/dsl-backend-parity` takes every PARITY root's twin — the current framer's module
 `o<k>.wasm`, written out by `wasm2wat --enable-threads --enable-exceptions --generate-names --fold-exprs` — through the
 reader (`vs.wasm.parse/wat->vs`), re-emits it with `vs2wat`, assembles it and compares it with the backend's module
 (`toolchain/dsl-parity.py compare`): `L3B-PARITY` when the lifted program is the backend's, the two one program. The
@@ -532,21 +533,21 @@ The commands, and the checks run once at the end on 55042f04 under the heavy loc
 after it):
 
 ```
-DSL_PARITY_L3B=1 bash vs/toolchain/dsl-backend-parity     # the leg, the 88 default sources, one process; the runs
+DSL_PARITY_L3B=1 bash toolchain/dsl-backend-parity     # the leg, the 88 default sources, one process; the runs
                                                           # above split them over four, each with its own
                                                           # DSL_PARITY_WORK=vs/.work/l3b-<tag>-<s>, and sum the rows
-# the fast loop, per PARITY root k of a kept work dir <w> (paths under vs/; lift.wasm is `vs/bin/vs compile` of the
+# the fast loop, per PARITY root k of a kept work dir <w> (paths under vs/; lift.wasm is `bin/vs compile` of the
 # driver's lift.vs, the reader under test), four roots at a time:
 wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir vs::/ lift.wasm <w>/o<k>.wat <w>/x<k>.wat
 wat2wasm --enable-threads --enable-exceptions <w>/x<k>.wat -o <w>/x<k>.wasm
-python3 vs/toolchain/dsl-parity.py compare <w>/d<k>.wasm <w>/x<k>.wasm
-python3 vs/scripts/check-dsl-one-definition               # DSL-ONE-DEFINITION: dispatched heads=123 table rows=63
+python3 toolchain/dsl-parity.py compare <w>/d<k>.wasm <w>/x<k>.wasm
+python3 scripts/check-dsl-one-definition               # DSL-ONE-DEFINITION: dispatched heads=123 table rows=63
                                                           # emit methods=69 heads parse.vs builds=138 -> OK
-python3 vs/scripts/check-dsl-one-definition --self-test   # five SELF-TEST PASS rows, then
+python3 scripts/check-dsl-one-definition --self-test   # five SELF-TEST PASS rows, then
                                                           # check-dsl-one-definition --self-test: PASS
-WAT_RT_JOBS=2 bash vs/toolchain/wat-roundtrip             # WAT-ROUNDTRIP: 6/6 (bytes identical and text at its
+WAT_RT_JOBS=2 bash toolchain/wat-roundtrip             # WAT-ROUNDTRIP: 6/6 (bytes identical and text at its
                                                           # fixpoint) — 212 s
-VS_TEST_TIMEOUT=20 vs/bin/vs test -v 'vs/wasm/'           # PASS vs/wasm/phase_w4_roundtrip_test.vs (159 passed,
+VS_TEST_TIMEOUT=20 bin/vs test -v 'vs/wasm/'           # PASS vs/wasm/phase_w4_roundtrip_test.vs (159 passed,
                                                           # 0 failed); VS-TEST: files=16 pass=16 fail=0 walled=0
                                                           # — 121 s
 ```

@@ -199,5 +199,5 @@ normative ledger._
   shape): `'FRGN'` at +0 (1313296966), the run count at +4, `'PSCR'` at +8 (1380143952). A run not in exactly
   this shape is not a run the backstop and the tally agree on.
 - **The line-view typekey is a slab struct, not a frame**: the view is a struct of the type-byte 26 genus with its
-  own shape (LV-0 decided, `vs/bench/runs-2026-11-06/u2/u2.2-plan/LV0-DECISION.md`); the census's typekey-frame
+  own shape (LV-0 decided, `valuescript@ebbdac9e7:bench/runs-2026-11-06/u2/u2.2-plan/LV0-DECISION.md`); the census's typekey-frame
   assumption (type-byte −1) is superseded. seqkind kind 5 stands.

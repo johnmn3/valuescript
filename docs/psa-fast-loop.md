@@ -19,7 +19,7 @@ One session in the landing's dev image, for the whole lane:
    (2026-11-18, after midnight): the first version left a caller that INLINES an edited form with its old body and
    re-stamped it, so the check read clean (prog--seq after a prog-h-jview edit); the harvest now recompiles every
    caller built against an edited form (its closure, over the session's namespaces) and adds any file one lives in.
-   `records.py check vs/records` must read `stale 0 · doubled 0`.
+   `records.py check records` must read `stale 0 · doubled 0`.
 5. **Commit** the edited source and its changed records together. Push small.
 
 ## What it costs — measured

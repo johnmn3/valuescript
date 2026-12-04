@@ -33,7 +33,7 @@ Two tiers, as ruled:
 - **the text** — `vs compile --sourcemap`: the compiled file's text as `sourcesContent`, so `vs detranspile` gives the
   source back. The text is the file as it was compiled, byte for byte (below, _Gaps_, on the canonical form).
 
-The builder, the core and every generation carry no custom section (vs/docs/abi.md, I2); only a program does.
+The builder, the core and every generation carry no custom section (docs/abi.md, I2); only a program does.
 
 ## How a position reaches the map
 
@@ -50,7 +50,7 @@ The builder, the core and every generation carry no custom section (vs/docs/abi.
 The table is an identity hash over block offsets — a form, an analyzed node and an IR node are distinct blocks — rooted
 at slab-header cell 144 (`alloc.vs` and `eve.vs` leave 132..191 free). Recording is on only inside a compile verb
 (`$srcbegin`, boot.vs, before the read), or after `vs.reader/rt-loc-begin` in a program that compiles in-process
-(vs/test/vs/source_loc_test.vs); otherwise `read-string` places nothing and allocates nothing for it.
+(test/vs/source_loc_test.vs); otherwise `read-string` places nothing and allocates nothing for it.
 
 **Recording never moves an emitted byte.** Nothing in the table interns a string, and the marks read the module's
 byte length only. The chain holds it: gen 2 is compiled by gen 1, whose reader places nothing (the cut's emitter
@@ -169,8 +169,8 @@ was hardened for it:
 | a module past one process's slab (tree-sitter.wasm, 205 KB → 3.7 MB of WAT) ran out of memory                                             | past `VS_DETRANSPILE_WINDOW` bytes it is read in windows, one process each: the fields once, then the funcs — lifted, else read without the lift's post-passes, else kept as their WAT                                                                                                                                              |
 | a module without a name section (`call 1`, `global.set 0`) did not read                                                                   | `--generate-names` names every function, global, type, label and local; the lifted reading renames the synthesized `p<N>` / `l<N>` / `B<N>` to short names                                                                                                                                                                          |
 
-Pinned by `vs/test/vs/wasm/phase_w4_roundtrip_test.vs` (`g-dt-*`: both directions, the four checks of P1's fixtures)
-and `vs/test/vs/wasm/detranspile_foreign_test.vs` (clang 18's `fib.wasm`, `vs/test/vs/wasm/foreign/`).
+Pinned by `test/vs/wasm/phase_w4_roundtrip_test.vs` (`g-dt-*`: both directions, the four checks of P1's fixtures)
+and `test/vs/wasm/detranspile_foreign_test.vs` (clang 18's `fib.wasm`, `test/vs/wasm/foreign/`).
 
 ## Gaps
 

@@ -2,17 +2,17 @@
 
 THE LINK's resolver at run time (model-migration scope §12.4 item 1): instantiate a record module against THE SESSION's
 memory and table, resolve its imports by name, publish its defs. Defined once here; implemented per release embedder —
-C (the dev-loop host, `vs/term/hosts/c/`), JS (Node and the browser, `vs/term/hosts/node/vs-load-node.mjs`), Clojure /
+C (the dev-loop host, `src/term/hosts/c/`), JS (Node and the browser, `src/term/hosts/node/vs-load-node.mjs`), Clojure /
 CLJC after U2.2c's measurement, eventually a statically compiled VS program. Not Python: the Python hosts (`vs-mesh`,
 `vs-term`, `session-start.py`, `vs-nrepl`) are read as precedents and never grown.
 
 An embedder supplies imports, instantiates, spawns threads, fills tables and moves bytes. It decides nothing a program
-means (vs/CLAUDE.md "Host capabilities"): every name below is resolved by an exact-name rule, every word it passes it
+means (CLAUDE.md "Host capabilities"): every name below is resolved by an exact-name rule, every word it passes it
 was handed, and the only things it reads out of a program's memory are the bytes and words a request names.
 
 ## 1. The group
 
-`load-module` is a named import group of the **second kind** (vs/CLAUDE.md "Host capabilities": a capability wasm
+`load-module` is a named import group of the **second kind** (CLAUDE.md "Host capabilities": a capability wasm
 cannot express inside a module — a module cannot instantiate a module). Module name `vs.load`:
 
 | import            | type                       | what the embedder does                                                                                                                                                                                                                                             |
@@ -39,7 +39,7 @@ place `vs.load.module` will run (the caller's thread and store); only who asks d
 
 - **The module bytes** of one record: a session-emitted module (the session writes each module stage 4 emits into its
   preopen as `m<k>.wasm`, boot.vs `write_mb`; its V row's fifth field is the request's first module index `k`, its D
-  row's sixth the record count after it), or a minted record's `vs/records/<ns>/<name>/fn.wasm`. Each exports one
+  row's sixth the record count after it), or a minted record's `records/<ns>/<name>/fn.wasm`. Each exports one
   function, `$entry`.
 - **Its kind** — a fn (its `$entry` is the fn; held, never run at load) or a form (a def's publication or a top-level
   form; its zero-parameter `$entry` runs at load: THE LINK's `_start` order, boot.vs THE LINK). The `record` line of a
@@ -50,7 +50,7 @@ place `vs.load.module` will run (the caller's thread and store); only who asks d
   modules: `env.memory` (shared, max 32768 pages) and 27 functions — `r.bi r.bf r.hs r.ls r.so r.sc r.ss r.cy`,
   `h.c0-2 h.g h.n0-2`, `u.d0-6 u.tr u.m1 u.mp`, `k.vc k.vj` — and **no globals**: its compile-heap constants are
   raw `i32.const` addresses of leaves the session interned, valid as they stand in THE SESSION's memory. A minted
-  record (`vs/records/vs.core/-atom%3f/fn.wasm`) adds `l.*` leaf globals (`l.js/kr.runtime_atom_p`,
+  record (`records/vs.core/-atom%3f/fn.wasm`) adds `l.*` leaf globals (`l.js/kr.runtime_atom_p`,
   `l.values-equal`): THE LEAF RELOCATION moved its constants out for a link into a different memory.
 
 ## 3. How each import resolves
@@ -123,7 +123,7 @@ The wasm threads proposal shares memory, not tables or code: every thread is its
 its own funcref table. The embedder owns thread spawn, per-thread instantiation, each table's fill and futex
 wait/notify.
 
-- **Memory (U2.1):** the image is the **session copy** (`vs/toolchain/session-copy.vs`: the builder with its memory
+- **Memory (U2.1):** the image is the **session copy** (`toolchain/session-copy.vs`: the builder with its memory
   turned into the import `env.memory`; the stock `wasmtime run` cannot supply one — U2.1 measured `unknown import:
   env::memory has not been defined`). The embedder creates one `SharedMemory` with the import's own limits (266 …
   32,768 pages, shared) and instantiates every image instance over it — the first included. An image that defines and
@@ -144,11 +144,11 @@ wait/notify.
 
 ## 6. The embedders and their dev protocol
 
-| embedder       | engine                                                                                                         | where                                                                                      | state                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| -------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| C              | wasmtime 45.0.1 C API, the prebuilt `libwasmtime.a` (release c-api tarball, sha256 `641417c7…`; no Rust build) | `vs/term/hosts/c/vs-embed.c` (+ `bench.c`, `build`, `t-edit`)                              | runs the builder's `session` under WASI with threads, shared memory and exceptions; serves loads at the read point; spawns threads                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| JS             | V8 (Node 24.22.1)                                                                                              | `vs/term/hosts/node/vs-load-node.mjs` (+ `--bench <dir>` over the C bench's fixture bytes) | the image in a Worker under `node:wasi`; its `fd_read(0)` the read point (requests and jobs through a `SharedArrayBuffer` ring and job words — a Worker blocked in `Atomics.wait` reads no message); `spawn` = a Worker given the image's shared `WebAssembly.Memory` and every compiled `WebAssembly.Module`, instantiating each at start and on each load (a `WebAssembly.Table` cannot cross Workers). Same requests, rows, §3 rule and §4 fill as the C embedder; an image that imports `env.memory` needs `--memory <initial>:<maximum>` (JS reflection gives no limits), and a spawned Worker then instantiates the image itself, unstarted (its WASI unserved: a leg reaching WASI there throws). The browser (the page's Workers, a WASI shim in place of `node:wasi`, `vs/term/hosts/browser/worker.js`'s precedent): not built — §10 |
-| Clojure / CLJC | chosen on U2.2c's measurement                                                                                  | —                                                                                          | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| embedder       | engine                                                                                                         | where                                                                                       | state                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C              | wasmtime 45.0.1 C API, the prebuilt `libwasmtime.a` (release c-api tarball, sha256 `641417c7…`; no Rust build) | `src/term/hosts/c/vs-embed.c` (+ `bench.c`, `build`, `t-edit`)                              | runs the builder's `session` under WASI with threads, shared memory and exceptions; serves loads at the read point; spawns threads                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| JS             | V8 (Node 24.22.1)                                                                                              | `src/term/hosts/node/vs-load-node.mjs` (+ `--bench <dir>` over the C bench's fixture bytes) | the image in a Worker under `node:wasi`; its `fd_read(0)` the read point (requests and jobs through a `SharedArrayBuffer` ring and job words — a Worker blocked in `Atomics.wait` reads no message); `spawn` = a Worker given the image's shared `WebAssembly.Memory` and every compiled `WebAssembly.Module`, instantiating each at start and on each load (a `WebAssembly.Table` cannot cross Workers). Same requests, rows, §3 rule and §4 fill as the C embedder; an image that imports `env.memory` needs `--memory <initial>:<maximum>` (JS reflection gives no limits), and a spawned Worker then instantiates the image itself, unstarted (its WASI unserved: a leg reaching WASI there throws). The browser (the page's Workers, a WASI shim in place of `node:wasi`, `src/term/hosts/browser/worker.js`'s precedent): not built — §10 |
+| Clojure / CLJC | chosen on U2.2c's measurement                                                                                  | —                                                                                           | —                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 The dev protocol (the session's own seam, boot.vs THE SEAM: a request is `<op> <id> <n>\n` + n bytes; rows
 `<tag> <id> <f> <a> <b> <c> <d> <text>`). `eval load inst stat dump quit` are moved to the image unchanged and its rows
@@ -192,7 +192,7 @@ Rows: `L <id> <thread> <k> <compile µs> <instantiate µs> <stubs> <arity>:<held
 - A trap in a form record's `$entry` at load is reported on the L row (`ran-trapped <trap>`) and leaves the record
   loaded; a trap in a call is an X row. Neither ends the session.
 
-## 8. Measurements (verified here, 2026-10-30, this 4-core box, no cut running; `vs/term/hosts/c/build`)
+## 8. Measurements (verified here, 2026-10-30, this 4-core box, no cut running; `src/term/hosts/c/build`)
 
 `vs-embed bench` (Cranelift, the C API; 20 M calls, best of 3): direct call **0.75 ns**, `call_indirect` **1.47 ns**,
 cross-instance (an imported function of another instance) **1.27 ns**; host→wasm call 234 ns; a 200-function module
@@ -202,18 +202,18 @@ the image**: wasmtime 45.0.1 refuses the exceptions proposal under Winch ("the w
 on this compiler configuration"), and the image needs it — so the engine that ships, and the one T-edit is measured on,
 is Cranelift.
 
-**V8** (`node vs/term/hosts/node/vs-load-node.mjs --bench <dir>` over the same fixture bytes, `VS_BENCH_EMIT=<dir>
+**V8** (`node src/term/hosts/node/vs-load-node.mjs --bench <dir>` over the same fixture bytes, `VS_BENCH_EMIT=<dir>
 vs-embed bench`): direct **0.32 ns** (inlined), `call_indirect` **1.52 ns**, cross-instance **1.34 ns**; host→wasm
 16.7 ns; the 200-function module: `new WebAssembly.Module` 0.01 ms — V8 compiles lazily, so the cost moves to each
 function's first call — instantiate 148 µs; futex across two Workers' instances 293 µs including the message's latency.
 So on both engines a cross-instance call costs what an in-image indirect call costs: the loader is per load, never on
 the call path.
 
-**T-edit** (`vs/term/hosts/c/t-edit`, `date`-timed around one `ecall` per edit, warm session): **121–175 ms** end to
+**T-edit** (`src/term/hosts/c/t-edit`, `date`-timed around one `ecall` per edit, warm session): **121–175 ms** end to
 end over five edits of one def — compile in THE SESSION 110–164 ms (the session's own D row), load 3.0–3.5 ms (two
 modules: compile 1.0–1.6 ms each, instantiate 59–139 µs each), first call 3–4 µs. Against the 1 s bar: under it by
 ~6×. The first request of a session also pays the image's own start (~650 ms).
-Under the JS embedder (`VS_EMBED_HOST=node vs/term/hosts/c/t-edit`, same five edits): **56–95 ms** — compile in THE
+Under the JS embedder (`VS_EMBED_HOST=node src/term/hosts/c/t-edit`, same five edits): **56–95 ms** — compile in THE
 SESSION 55–72 ms (the builder under V8), load 1.1–4.8 ms (module 24–142 µs, instantiate 33–88 µs each), first call
 7–64 µs (V8's lazy tier-in).
 
@@ -229,7 +229,7 @@ The loader is a door; this is what stands at it.
   write — no isolation between records, as between forms of one program), the members the image exports, and the
   table. No WASI: the embedder never hands a record a WASI import; the file system and clocks are reachable only
   through the image's own preopen and its own legs.
-- **The shipped link is `:direct`.** Shipped artifacts import `wasi_snapshot_preview1` only (vs/CLAUDE.md); they import
+- **The shipped link is `:direct`.** Shipped artifacts import `wasi_snapshot_preview1` only (CLAUDE.md); they import
   no `vs.load` group, so no embedder serves a load to them, and an image without the group cannot be made to load.
   The dev image (`:redef`, U2.3) is local.
 

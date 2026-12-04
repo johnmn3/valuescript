@@ -9,7 +9,7 @@ re-measured here, and a verdict. A number without its receipt is not on this boa
   Already in integration: `bazel-w4-landing-preview`, `bazel-w4-drift-tree`, `bazel-linker-latency`, `bazel-cap-p1`.
 - **Machine:** session box `vm`, 4 cores Intel Xeon 2.10 GHz, 15 GB; wasmtime 45.0.1. Load 0.2–1.0 during every run
   below (the `uptime` line heads each log).
-- **Receipts:** `bench/perfc/runs-2026-11-30/*.txt`, probes `bench/perfc/fuse_rows.vs`, `bench/perfc/source_rows.vs`.
+- **Receipts:** `valuescript@ebbdac9e7:bench/perfc/runs-2026-11-30/*.txt`, probes `valuescript@ebbdac9e7:bench/perfc/fuse_rows.vs`, `valuescript@ebbdac9e7:bench/perfc/source_rows.vs`.
 - **Run count:** each ROW is 5 timed repetitions in one process (median, min–max), allocations from a sixth; one
   process per arm so far. The three-process receipt is owed on every row a unit moves (before and after).
 - **Execution point of the rows below:** the wasmtime leg, one thread (`VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run
@@ -44,7 +44,7 @@ CP33). PAR is on unless `VS_PAR=0` (`analyzer.vs` `par-on?`) and wraps every F1 
 sequential arm hands F1 the site with the seed bound to a let temp (`par-emit`: `seq-init` = `pi`), and a let temp
 is no rung value (macros.vs THE LITERAL SEED IN PLACE): the accumulator is boxed on every update. Perf-B fixed the
 same defect in C9's rerun (analyzer.vs THE LITERAL SEED IN THE RERUN, 706 → 13.8 ns); `par-emit` never got it.
-The committed museum never saw it: `bench/museum/results.tsv` holds only builder `a1e26109` (CP18, 2026-11-24).
+The committed museum never saw it: `test/perf/museum/results.tsv` holds only builder `a1e26109` (CP18, 2026-11-24).
 
 ns an element, median (allocations an element), n = 100,000:
 
@@ -126,14 +126,14 @@ In integration already: `grok/transducers-z` (Profile A, the analyzer route), `l
 
 - TATWD: `docs/transducers-from-the-ground-up.md` (§5 the design, §7 units U0–U6, the D3 bars, the 2026-11-22
   rulings: the new chunk chain, the hook retired, auto-parallel by the analyzer's proof and a run-time split).
-- Laziness as a view (U2.2): `bench/runs-2026-11-06/u2/u2.2-plan/PLAN.md`; `perfb/line-view`.
-- Zero-heap, the Goose method: `specs/fold-fix/zeroheap/README.md` (built: the owned seed; not built: data stacks,
+- Laziness as a view (U2.2): `valuescript@ebbdac9e7:bench/runs-2026-11-06/u2/u2.2-plan/PLAN.md`; `perfb/line-view`.
+- Zero-heap, the Goose method: `valuescript@ebbdac9e7:specs/fold-fix/zeroheap/README.md` (built: the owned seed; not built: data stacks,
   which need a ruling under memory-model rule 12).
 - THE VIEW, deftype's third construction: `docs/binary-native.md` §5.2, phase B2; bar (ii) on `binary-finish`.
-- Parfuse: `specs/par/PROGRESS.md` (PAR), analyzer.vs F6 C9; both profiles in `specs/transducers/PROGRESS.md`
+- Parfuse: `valuescript@ebbdac9e7:specs/par/PROGRESS.md` (PAR), analyzer.vs F6 C9; both profiles in `valuescript@ebbdac9e7:specs/transducers/PROGRESS.md`
   (operator, 2026-11-26: maintain both, marry later).
-- The museum: `specs/museum/README.md`, `bench/museum/` (67 probes, 22 categories).
-- 1BRC: `docs/handoff/streams-2026-11-23.md` streams 2, 3, 7; `specs/fold-fix/`; `bench/1brc/`.
+- The museum: `test/perf/museum/README.md`, `valuescript@ebbdac9e7:bench/museum/` (67 probes, 22 categories).
+- 1BRC: `docs/handoff/streams-2026-11-23.md` streams 2, 3, 7; `valuescript@ebbdac9e7:specs/fold-fix/`; `valuescript@ebbdac9e7:bench/1brc/`.
 - The linker: `docs/linker-latency/REPORT.md`, `toolchain/check-link-latency.vs`.
 
 ## 5. The first three units, by expected delta
@@ -168,7 +168,7 @@ as written (`par-fn-lit?`); the engine keeps its temps. Records harvested by `bi
 `060084b14f60f464`, 13 m 18 s wall on this box. Pin: `test/vs/par_seed_in_place_test.vs`, 20 passed, 0 failed on the
 pair.
 
-Shipped default switches (PAR on, F6 on), `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run bench/perfc/fuse_rows.vs
+Shipped default switches (PAR on, F6 on), `VS_ENGINE=wasmtime VS_WORKERS=1 bin/vs run valuescript@ebbdac9e7:bench/perfc/fuse_rows.vs
 100000 5`, three processes a side, load 0.75–1.1. ns an element: the median of the three process medians (their
 min–max); allocations an element, the same in every process. BEFORE: the shipped pair of `perfc/base`
 (`fuse-on-{1,2,3}.txt`); AFTER: the probe pair (`pp1-after-on-{1,2,3}.txt`).
@@ -208,7 +208,7 @@ sequential arm is the one that changed); the relink bar on a dev image that carr
 
 ## 7. Unit 2 step 1 — the vector source, attributed (2026-11-30, 2:57 AM ET)
 
-`VS_ENGINE=wasmtime VS_WORKERS=1 VS_PAR=0 VS_F6=0 bin/vs run bench/perfc/vec_rows.vs 100000 5` on the shipped pair
+`VS_ENGINE=wasmtime VS_WORKERS=1 VS_PAR=0 VS_F6=0 bin/vs run valuescript@ebbdac9e7:bench/perfc/vec_rows.vs 100000 5` on the shipped pair
 f7a16406d0478f27 (F1 alone), box `vm` load 0.7; one process, 5 timed runs a row; `vec-par0-f6off-1.txt`. v is
 `(vec (range n))`; ns and allocations an element, median.
 
@@ -239,7 +239,7 @@ So a fused chain over a vector (1,159 ns, 1.69 allocations: §1 FINDING 2) is tw
 
 ### 7.1 The read, split (3:00 AM ET)
 
-`… bin/vs run bench/perfc/vec_read_rows.vs 5`, same arm and pair, load 0.1; 30,000 reads a row, one process;
+`… bin/vs run valuescript@ebbdac9e7:bench/perfc/vec_read_rows.vs 5`, same arm and pair, load 0.1; 30,000 reads a row, one process;
 `vread-par0-f6off-1.txt`. ns · allocations a read:
 
 | read                                               | ns · allocs   |
@@ -280,7 +280,7 @@ src/term/hosts/c/vs-embed --work <w>` on the dev image of `perfc/base` (f7a16406
 8-CPU box that set the bar — the machine (4 cores, 2.10 GHz), one tree. 18 ms of margin here.
 
 **Rows 5, 8, 9, the 4-worker rows — do not reproduce on this box; cause not yet isolated.**
-`bin/vs run --workers N bench/perfc/par_rows.vs 2000000 3` on the shipped pair, ns an element, median
+`bin/vs run --workers N valuescript@ebbdac9e7:bench/perfc/par_rows.vs 2000000 3` on the shipped pair, ns an element, median
 (`par-shipped-w{1,4}.txt`; one process a cell): 
 
 | row                              | wasmtime leg, 1 worker | wasmtime leg, 4 workers | native front, 4 workers (1 run) |
@@ -315,7 +315,7 @@ for its owner; every multi-worker A/B here runs with `VS_MESH_RUN_CACHE_SKIP=1`.
 ### 8.1 Four workers, the valid comparison (3:26–3:28 AM ET)
 
 `VS_ENGINE=wasmtime VS_MESH_RUN_CACHE_SKIP=1 [VALUESCRIPT_PATH=<probe pair>] bin/vs run --workers 4
-bench/perfc/par_rows.vs 2000000 3`, load 0.5–1.0, one process a side (`nc-shipped-w4.txt`, `nc-pp1-w4.txt`; the
+valuescript@ebbdac9e7:bench/perfc/par_rows.vs 2000000 3`, load 0.5–1.0, one process a side (`nc-shipped-w4.txt`, `nc-pp1-w4.txt`; the
 entry's `paths` names `byform.wasm` for the second). ns an element, median (min–max):
 
 | row                              | shipped pair, 4 workers | unit 1's probe pair, 4 workers |
