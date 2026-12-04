@@ -5,7 +5,9 @@
 # and the net crypto rows) passes on babashka (eve/bb.edn's test:bb-smoke). A forged claim
 # accepted, a ring signature verifying for a non-signer, a removed member reading a region, or a
 # Merkle opening that does not bind its value must never land. The set is seeded and deterministic
-# (counter-stream randomness, published vectors) and runs in well under a minute on bb.
+# (counter-stream randomness, published vectors). MEASURED 2026-12-04 (bb 1.13.226): the ten namespaces other than
+# eve.aegis.rsabssa-test pass in 277 s; that one's two portable-bignum client rows each run past 120 s on bb
+# (docs/maintenance.md, open defects).
 #
 #   scripts/check-crypto-smoke    run eve's bb smoke from this tree (needs bb on PATH)
 set -uo pipefail
