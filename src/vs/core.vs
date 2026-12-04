@@ -269,7 +269,7 @@
 (declare rt-array-map? rt-array-zipmap rt-atom-mark! rt-atom-meta rt-atom-meta-get rt-atom-meta-set! rt-atom-cas-meta! rt-atom-cas-id!)
 (declare rt-atom-new rt-atom-peek rt-atom-retire! rt-atom-write! rt-bfn-new rt-bigdec?)
 (declare rt-hm-get3)
-(declare rt-bigint? rt-bind-fid rt-bind-pop rt-bind-push rt-bind-stack rt-blob-off rt-bool?)
+(declare rt-bigf-bign rt-bigint? rt-bind-fid rt-bind-pop rt-bind-push rt-bind-stack rt-blob-off rt-bool?)
 (declare rt-byte rt-bytes rt-bytes-all rt-call0 rt-call1 rt-call2)
 (declare rt-bin? rt-bin-of rt-bin-str rt-bin-len rt-bin-ubyte prog-h-bin-nth prog-h-bin-in?)   ;; B1: the binary value
 (declare rt-call3 rt-calln rt-cell-first rt-cell-rest rt-cell? rt-ch-code)
@@ -289,7 +289,7 @@
 (declare rt-kstat-my-pages rt-kstat-owners rt-kstat-page rt-kstat-reader-units rt-kstat-retire rt-kstat-retire-count rt-kstat-retire-free)
 (declare rt-kstat-slot rt-kstat-tally rt-kstat-unit-reclaimed rt-kstat-unit-scan-visits rt-ktag rt-kvec? rt-kw-find)
 (declare rt-kw-of rt-kw-str rt-kw-text rt-kw? rt-kwblk? rt-lazy?)
-(declare rt-lconj rt-lconj-carry rt-list0 rt-lix rt-lzv rt-map-assoc)
+(declare rt-lconj rt-lconj-carry rt-list0 rt-litkind rt-lix rt-lzv rt-map-assoc)
 (declare rt-map-dissoc rt-map-entry rt-map-entry? rt-map-find rt-map-has? rt-map-keys)
 (declare rt-map-vals rt-map0 rt-map? rt-memory-pages rt-meta-carry rt-meta-idkey)
 (declare rt-mfn-methods rt-mfn-new rt-mfn? rt-mix-coll-hash rt-mksym2)
