@@ -241,7 +241,14 @@
   [qn]
   (if (= :fn (get @program-vars qn))
     (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
-    (let [pv (or (program-var qn) (program-var-any qn))] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/prog-h-var-get-forced pv)))))
+    ;; the namespace table's Var (program-var-any) only when it holds a value: a core fn's Var there can be empty while
+    ;; the registry holds the fn. MEASURED (session_test, 2026-12-04, against 96c33a9d1's sources): taking it whole,
+    ;; `(binding [*a5d* 2] [(thread-bound? #'*a5d*) *a5d*])` answered "nil cannot be called as a function"
+    (let [pv (program-var qn)]
+      (if (some? pv)
+        (vs.core/prog-h-var-get-forced pv)
+        (let [pa (program-var-any qn) av (if (nil? pa) nil (vs.core/prog-h-var-get-forced pa))]
+          (if (some? av) av (vs.core/rt-var-find qn)))))))
 
 (defn- lookup-key
   "where a namespace-qualified name lives: [:g key] a REPL var, [:v value key] a runtime function, [:p key] a compiled
