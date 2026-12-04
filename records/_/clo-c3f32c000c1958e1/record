@@ -1,0 +1,21 @@
+vs-record 1
+name clo-c3f32c000c1958e1
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+module clo-c3f32c000c1958e1 clo-c3f32c000c1958e1.wasm sha256:f0a30ca68fa70cf51a9e21274606b2c88889018b3fce564532281f3bee49d16b 1463 kind=1 cid=clo-c3f32c000c1958e1 capc=0 argc=2 arity=66
+leaf clo-c3f32c000c1958e1 0 "\x02:state"
+leaf clo-c3f32c000c1958e1 1 "get"
+leaf clo-c3f32c000c1958e1 2 "deref"
+leaf clo-c3f32c000c1958e1 3 "java.util.AbstractMap/-entries"
+leaf clo-c3f32c000c1958e1 4 "vs.core/rt-kvec?"
+leaf clo-c3f32c000c1958e1 5 "count"
+leaf clo-c3f32c000c1958e1 6 "seq"
+leaf clo-c3f32c000c1958e1 7 "first"
+leaf clo-c3f32c000c1958e1 8 "nth"
+leaf clo-c3f32c000c1958e1 9 "second"
+leaf clo-c3f32c000c1958e1 10 "fn?"
+leaf clo-c3f32c000c1958e1 11 "accept"
+leaf clo-c3f32c000c1958e1 12 "vs.interop/invoke"
+leaf clo-c3f32c000c1958e1 13 "next"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

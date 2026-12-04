@@ -3,7 +3,7 @@ name eve.core/IAssociative--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:68c0a415b3ea7d1c299fd0a2051bb0e9010c0c9b3e14ca9248bec9ab34140e6f 72
 order 1000000
-module fn fn.wasm sha256:360eab435302813c87cd876d64efd6e9d8185905afb22d9daf1fb433a3248472 5507 kind=1 arity=66
+module fn fn.wasm sha256:8859c2edb13feff3ef21967eb728015f441f491374abdc7d2387508f7e8635d6 5511 kind=1 arity=66
 leaf fn 0 "eve.core/IAssociative"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

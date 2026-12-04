@@ -3,7 +3,7 @@ name eve.net.sha256/schedule
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:388aafa63f199fdf08020eb1a56063fe53fa1e42eeacc2cb34df154c1fe5315c 330
 module meta meta.wasm sha256:43a14afffdcfcca5c71ee77469c5b559be4262a5f5cbf56c747317b0a9f0149f 782 kind=0
-module fn fn.wasm sha256:72ee5b978b7b8926163b12af115019bf51875ebde9995ebaf422d2c7ca9dd62d 8263 kind=1 arity=65
+module fn fn.wasm sha256:407670e3630e6ebe7ddc4649085fd3abe1c73a1d75a296552ff764504a638192 17883 kind=1 arity=65
 leaf meta 0 "eve.net.sha256/schedule"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,24 +19,28 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-sub"
-leaf fn 3 "nth"
-leaf fn 4 "eve.net.u64/POW2"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.core/num-mod"
-leaf fn 7 "vs.core/num-mul"
-leaf fn 8 "vs.core/num-quot"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "eve.net.u64/TWO32"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "cons"
-leaf fn 13 "seq-rest"
-leaf fn 14 "eve.net.sha256/add"
-leaf fn 15 "conj"
+leaf fn 0 "vector?"
+leaf fn 1 "transient"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "persistent!"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "nth"
+leaf fn 7 "eve.net.u64/POW2"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-mod"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-quot"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "eve.net.u64/TWO32"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "cons"
+leaf fn 16 "seq-rest"
+leaf fn 17 "eve.net.sha256/add"
+leaf fn 18 "conj!"
+leaf fn 19 "conj"
 inline eve.net.sha256/rotr
 inline eve.net.sha256/shr
 inline eve.net.sha256/xor3
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

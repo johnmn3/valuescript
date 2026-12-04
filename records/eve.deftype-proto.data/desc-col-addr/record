@@ -3,7 +3,7 @@ name eve.deftype-proto.data/desc-col-addr
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:b9ebdf6353cc84aaf91e94006067c88466115ed2a5743898bfa55c33b3e1e80d 401
 module meta meta.wasm sha256:85578d4b817fc423de00e3886038cc3eea88bda00f6eaf67ec532becd239933c 1163 kind=0
-module fn fn.wasm sha256:29460be0b2e863adaff98d391d0cba789b056a515dbeb7e30ed12ece7662b4a6 627 kind=1 arity=68
+module fn fn.wasm sha256:8ec642bbb53a19a1e42f6232b7dbcbb7c8ed35247bf4d97c754735d2fec91891 631 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.data/desc-col-addr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-mul"
 leaf fn 1 "vs.core/num-add"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

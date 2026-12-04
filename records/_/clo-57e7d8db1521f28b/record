@@ -2,7 +2,7 @@ vs-record 1
 name clo-57e7d8db1521f28b
 source src/java/util/AbstractCollection.vs
 span sha256:510ceb9299d1b3271d12ed101e9dd8303979b608ef87bf8ecfe6c95b22318ff0 233
-module clo-57e7d8db1521f28b clo-57e7d8db1521f28b.wasm sha256:a7c18ba93ee6468174a1853de7f8e0f88201e8b9be07eb6fcb51db9d06f67374 1683 kind=1 cid=clo-57e7d8db1521f28b capc=1 argc=1 arity=66
+module clo-57e7d8db1521f28b clo-57e7d8db1521f28b.wasm sha256:0172a92f378abdd597163db9d976d2fe5818a2b4e4495d49d53482cbf7041543 1924 kind=1 cid=clo-57e7d8db1521f28b capc=1 argc=1 arity=66
 leaf clo-57e7d8db1521f28b 0 "identical?"
 leaf clo-57e7d8db1521f28b 1 "(this Collection)"
 leaf clo-57e7d8db1521f28b 2 "null"
@@ -23,4 +23,4 @@ leaf clo-57e7d8db1521f28b 16 "vs.core/rt-win-q2"
 leaf clo-57e7d8db1521f28b 17 "assoc"
 leaf clo-57e7d8db1521f28b 18 "vs.core/prog-h-state-swap-stmt4"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

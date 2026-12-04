@@ -1,0 +1,22 @@
+vs-record 1
+name clo-21a674a103d664ec
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+module clo-21a674a103d664ec clo-21a674a103d664ec.wasm sha256:5497680f37cf536896001dc929af12d0c4c1883d13ac88fdfaddd76e26c85210 1469 kind=1 cid=clo-21a674a103d664ec capc=0 argc=2 arity=66
+leaf clo-21a674a103d664ec 0 "first"
+leaf clo-21a674a103d664ec 1 "lookup-value"
+leaf clo-21a674a103d664ec 2 "\x02:state"
+leaf clo-21a674a103d664ec 3 "get"
+leaf clo-21a674a103d664ec 4 "deref"
+leaf clo-21a674a103d664ec 5 "java.util.AbstractMap/-entries"
+leaf clo-21a674a103d664ec 6 "mapv"
+leaf clo-21a674a103d664ec 7 "vs.core/rt-kvec?"
+leaf clo-21a674a103d664ec 8 "count"
+leaf clo-21a674a103d664ec 9 "seq"
+leaf clo-21a674a103d664ec 10 "nth"
+leaf clo-21a674a103d664ec 11 "fn?"
+leaf clo-21a674a103d664ec 12 "accept"
+leaf clo-21a674a103d664ec 13 "vs.interop/invoke"
+leaf clo-21a674a103d664ec 14 "next"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

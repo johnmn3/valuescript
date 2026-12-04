@@ -1,0 +1,15 @@
+vs-record 1
+name clo-672facf2259a4561
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:2a0da2bbe624b44d82c9680146cddfc7d09e2b251974653e60412c50616de97f 281
+module clo-672facf2259a4561 clo-672facf2259a4561.wasm sha256:28e9820fe5945b89402d872e4caf622c41accc738060a49d0a98cf4ecb9095d2 989 kind=1 cid=clo-672facf2259a4561 capc=0 argc=1 arity=65
+leaf clo-672facf2259a4561 0 "record?"
+leaf clo-672facf2259a4561 1 "hash"
+leaf clo-672facf2259a4561 2 "map?"
+leaf clo-672facf2259a4561 3 "set?"
+leaf clo-672facf2259a4561 4 "eve.core/seq-hash-unordered"
+leaf clo-672facf2259a4561 5 "lookup-value"
+leaf clo-672facf2259a4561 6 "sequential?"
+leaf clo-672facf2259a4561 7 "eve.core/seq-hash-ordered"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

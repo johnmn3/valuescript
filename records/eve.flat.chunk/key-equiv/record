@@ -3,7 +3,7 @@ name eve.flat.chunk/key-equiv
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:478c1a0c2b370b8ce764072e73d3d6ede8a8f8739d94283c691ab9d57847caac 176
 module meta meta.wasm sha256:bce184e9fb97ccba5c89a1c0b6959212c4964fdb55dd63b21d8ecb6e4c83ccba 977 kind=0
-module fn fn.wasm sha256:0ef24b440e63108fbe86d30649e7beee0f9237932f9c5bef53c149b2118e77f3 494 kind=1 arity=66
+module fn fn.wasm sha256:85364b0f48e91926c2fd74eccb63c9c621a5258f0ac88208b687c3aedc28a5a3 498 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/key-equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-equals"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

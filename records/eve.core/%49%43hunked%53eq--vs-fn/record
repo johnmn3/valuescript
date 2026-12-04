@@ -3,7 +3,7 @@ name eve.core/IChunkedSeq--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:943d31e525b42509b305b880b1ccc71e0a93dc2acbc4512ca4fcc75994eae59b 72
 order 1000000
-module fn fn.wasm sha256:01825a26f8c90aa8df2380e0b415530ddcf73ab846ac4ac1f1e40d7fa53b7cb0 5504 kind=1 arity=66
+module fn fn.wasm sha256:d13874e52966b49b1ad1e95a86e2fecf08ff11180e46a6b28eb421de1af9e126 5508 kind=1 arity=66
 leaf fn 0 "eve.core/IChunkedSeq"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

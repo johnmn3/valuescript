@@ -3,9 +3,9 @@ name eve.core/hash-unordered-coll
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e6b6b51a6ff499955a76346f4f768bcab23dcad144d2332e773abd2ac102b36b 59
 module meta meta.wasm sha256:e30a7b5352e52687775f1d61c791e4cfa2fa653290a5b3d9421fbf59a592e80f 731 kind=0
-module value value.wasm sha256:4f4b7424158cf1ae909be3349a49d2cf691370e6ec8a3467088e94512d693c09 480 kind=2
+module value value.wasm sha256:d49fe29cb0a4dedcba61526ff9fcd5ed7e5b9f4b980fc5875b87863ecfd27e6f 520 kind=2
 module meta.1 meta.1.wasm sha256:c3bdbb506d0ac6138e479ea50891004872c2f5de6c81cbd209c34d1a30b436ab 705 kind=0
-module fn fn.wasm sha256:958e4b1b706ab0e642cc50d9867cdc42cbfaa3b45f619dac8f56408ca6133480 456 kind=1 arity=65
+module fn fn.wasm sha256:47f29a3049bca585ff83cd1a35bab9ed0a7eadef5163d3079f7ce1315c980801 506 kind=1 arity=65
 leaf meta 0 "eve.core/hash-unordered-coll"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,9 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/hash-unordered-coll"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/hash-unordered-coll"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -34,5 +36,6 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/seq-hash-unordered"
+leaf fn 1 "lookup-value"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

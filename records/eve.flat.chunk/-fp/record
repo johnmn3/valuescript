@@ -3,9 +3,8 @@ name eve.flat.chunk/-fp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
 order 1000000
-module fn fn.wasm sha256:10da77279154f9339a99a063b57b6387089ffb300fbf5e336ccec1efa8ec71b6 516 kind=1 arity=65
+module fn fn.wasm sha256:372dbe12cdc40d34554f1bfc0d030609ee280af75ce2996ce5a911d3ffbdc838 493 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IRecordInfo--vs-t--fp"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

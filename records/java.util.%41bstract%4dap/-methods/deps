@@ -2,8 +2,12 @@
 =
 atom
 bit-xor
+clojure.core/+
+clojure.core/<
+clojure.core/count
 clojure.core/first
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
 first
 get
@@ -34,6 +38,7 @@ reduce
 second
 some
 true?
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.interop/new-object
 vs.interop/throw!

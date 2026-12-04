@@ -3,7 +3,7 @@ name eve.deftype-proto.data/atom-slot-offset
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:2a1a22f7b212fb9950e1509217b1b6e91d77db2686cf391c5cc41daf5de9e672 186
 module meta meta.wasm sha256:d290bc792eba00503a3fe6eb8a1451f7b7d1aa2eca4a44b36c14e2e753a687a0 909 kind=0
-module fn fn.wasm sha256:28ce7893f1b968992a6593709abcc435c8c683c79e97296670029d7f6a3d6483 620 kind=1 arity=66
+module fn fn.wasm sha256:eefe9eb2d14b517ac99eed5dcfd2f6aac7c6bbd7d00aa0c78ceaa9913a6802ae 624 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/atom-slot-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 2 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

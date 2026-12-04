@@ -3,22 +3,24 @@ name java.nio.charset.cjk/sjis-decode
 source src/java/nio/charset/cjk.vs
 span sha256:c3899fc7d5365e67a7bc61a69abaa6ac05ef2d3dde74afa220cb8d6aa8ba0956 1061
 order 1000000
-module fn fn.wasm sha256:7555eb62f5b9e82571473d5faaec9dd324071ff77f63737a49acef18c8593a01 4750 kind=1 arity=66
+module fn fn.wasm sha256:8d2fe46e89750ba11ff56d1ecabce26f0f511f40cdf5f6df199b0c781113dca4 4803 kind=1 arity=66
 leaf fn 0 "count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "java.nio.charset.cjk/from-code-points"
-leaf fn 3 "vs.core/rt-map?"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "get"
-leaf fn 6 "charCodeAt"
-leaf fn 7 "vs.interop/invoke"
-leaf fn 8 "conj"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-or-equal"
-leaf fn 11 "less-than"
-leaf fn 12 "values-equal"
-leaf fn 13 "greater-than"
-leaf fn 14 "zipmap"
+leaf fn 2 "transient"
+leaf fn 3 "persistent!"
+leaf fn 4 "java.nio.charset.cjk/from-code-points"
+leaf fn 5 "vs.core/rt-map?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "get"
+leaf fn 8 "charCodeAt"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 "conj!"
+leaf fn 11 "greater-or-equal"
+leaf fn 12 "less-or-equal"
+leaf fn 13 "less-than"
+leaf fn 14 "values-equal"
+leaf fn 15 "greater-than"
+leaf fn 16 "zipmap"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

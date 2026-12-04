@@ -1,5 +1,8 @@
+clojure.core/conj!
 clojure.core/merge
 clojure.core/nth
+clojure.core/persistent!
+clojure.core/transient
 conj
 eve.net.ed25519/P
 eve.net.ed25519/car

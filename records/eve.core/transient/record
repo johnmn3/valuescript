@@ -3,9 +3,9 @@ name eve.core/transient
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:21d6ee6edc76f671e3ee4fb3cb2d11ffd9ee05f137313a127c3ddecd8b458b52 44
 module meta meta.wasm sha256:8c23fbf4926309853cb02a92d2e7ec0092197ba568d6c5c17a14d58bde147a69 711 kind=0
-module value value.wasm sha256:45d2425b01f89a4d99e559dfdc02e0a412a397d4081ae23e7d81e419c2478930 470 kind=2
+module value value.wasm sha256:23880699dbd34b795cb7b6f900c83be4f1b877c872941f28da7bea6d582abca6 510 kind=2
 module meta.1 meta.1.wasm sha256:5bcd5249cc44693c1f25b56912ded8766cc4b8725cf7c8a0f3fe125a26f99759 685 kind=0
-module fn fn.wasm sha256:ea41c53d5169ac814396c67cde85aa4a1bea47ba216e322271245a7969f3abee 528 kind=1 arity=65
+module fn fn.wasm sha256:2fee8ab775a74d03b1893c7fefe1df8704e75e2f440f744e4f279ab40ef52ba5 505 kind=1 arity=65
 leaf meta 0 "eve.core/transient"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,9 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/transient"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/transient"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -34,8 +36,7 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/IEditableCollection--vs-t--as-transient"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.core/-as-transient
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

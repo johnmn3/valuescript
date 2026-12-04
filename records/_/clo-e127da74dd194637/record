@@ -2,10 +2,10 @@ vs-record 1
 name clo-e127da74dd194637
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:4ea8bc0284dbba5ab84940677802a493920044e399f5f4ca429eabbd59475fc3 221
-module clo-e127da74dd194637 clo-e127da74dd194637.wasm sha256:6d0b56c21f9802c4fa528d6711663d69b08857bb9f9c2cd2ffdf08776e2d034f 570 kind=1 cid=clo-e127da74dd194637 capc=1 argc=1 arity=66
+module clo-e127da74dd194637 clo-e127da74dd194637.wasm sha256:c1360eb1a5d2eec62d53d9a355a4fa9e716f053977b6b27857de75ff2b2d8f26 574 kind=1 cid=clo-e127da74dd194637 capc=1 argc=1 arity=66
 leaf clo-e127da74dd194637 0 "vs.core/num-mul"
 leaf clo-e127da74dd194637 1 "nth"
 leaf clo-e127da74dd194637 2 "vs.core/num-inc"
 leaf clo-e127da74dd194637 3 "vs.core/num-add"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

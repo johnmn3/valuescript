@@ -3,7 +3,7 @@ name eve.deftype-proto.data/default-capacity-for-class
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:7dc28dea53521244fa2c3fa1426394e7a6185851a90acffb14686691073c8383 274
 module meta meta.wasm sha256:6a3e9bf125bb495c1ab48030a4f12591bd9c76fb704e5cde2521b1a21567d755 888 kind=0
-module fn fn.wasm sha256:512977747d381af2dc7daa9116b0546d602147ceaaeff3aa3675587e87c08b22 994 kind=1 arity=65
+module fn fn.wasm sha256:c111074c772dbc4c6150afbc94e8e22025869f7a58e6ea9acbe88760740e6588 998 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/default-capacity-for-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "nth"
 leaf fn 7 "eve.deftype-proto.data/DEFAULT_SLAB_CAPACITY"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

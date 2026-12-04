@@ -3,7 +3,7 @@ name eve.net.bignum/half-mod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:179fda2f028ab099d50ebfdb7f5ca796759cd1352611b1cfb309d89d056771be 87
 module meta meta.wasm sha256:92a2809fc30ff09c98749e58f6911f3fa373d6260c0a77334c134a6607c820ee 857 kind=0
-module fn fn.wasm sha256:260fb1817b36a07a1b70eddf7641103e3e4be09ca7a5c10f8583e66da562f556 2252 kind=1 arity=66
+module fn fn.wasm sha256:26f309e90c0bd6d0d713a0e63a735a0c7601d0163ea75d735a6accc380f5a39d 2256 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/half-mod"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 21 "eve.net.bignum/shr1"
 inline eve.net.bignum/add
 inline eve.net.bignum/odd?*
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

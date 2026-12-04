@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d6df2a167619f7b9
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-d6df2a167619f7b9 clo-d6df2a167619f7b9.wasm sha256:5af5a6b58f4c154a6a9a4d1d36e353ae1fce0b918758aa543a22ce24e5fee418 502 kind=1 cid=clo-d6df2a167619f7b9 capc=0 argc=1 arity=65
+leaf clo-d6df2a167619f7b9 0 "eve.flat.chunk/pop-flat"
+leaf clo-d6df2a167619f7b9 1 "lookup-value"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

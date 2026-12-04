@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2b9a7e4443be0ea6
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
+module clo-2b9a7e4443be0ea6 clo-2b9a7e4443be0ea6.wasm sha256:f7d3908b6357f1eb9b02715265c40ad57ec4c462921674fc3eb35936cef946b4 730 kind=1 cid=clo-2b9a7e4443be0ea6 capc=2 argc=1 arity=67
+leaf clo-2b9a7e4443be0ea6 0 "eve.flat.chunk/elem-at"
+leaf clo-2b9a7e4443be0ea6 1 "eve.flat.chunk/flat-handle?"
+leaf clo-2b9a7e4443be0ea6 2 "eve.flat.chunk/unpack"
+leaf clo-2b9a7e4443be0ea6 3 "lookup-value"
+layout value collection
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/WORKER_REGISTRY_SIZE
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:f34f8cc148f24e049cdb7a9cfd460109aa13a7c45947b4559baecb094301deca 67
-module value value.wasm sha256:6ebda0b3ae0888e045ebf2f097507a05dbf09965df023bb050083694b17e52ff 621 kind=2
+module value value.wasm sha256:379b62b40a5f934262b8d89a48acbee78a44361283175bb65fbf1f25a0904034 625 kind=2
 module meta meta.wasm sha256:9762bc4bf364f65661126ad9d53f9a42226a6055e5b2405cc4e1972d8930ff31 732 kind=0
 leaf value 0 "eve.deftype-proto.data/WORKER_REGISTRY_SIZE"
 leaf value 1 "eve.deftype-proto.data/MAX_WORKERS"
@@ -23,4 +23,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

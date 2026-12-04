@@ -3,7 +3,7 @@ name eve.net.portable-crypto/modmul
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:ae0abc94421eb96358c632a7bf4f2a84b5c7fd3896dba4e7357c2d4ddf66ddef 120
 module meta meta.wasm sha256:1490ea0e148ce292abdb2fe42aee3331522d5be9fc067689100858d525673ebd 881 kind=0
-module fn fn.wasm sha256:91f87d854a2989899949f0e2f4459d00904596b105094898f9bb17fc751c77ed 2325 kind=1 arity=67
+module fn fn.wasm sha256:6ebe9660a67b0a55a97c784f9f77f068c3d13b41ac1c63e005b809da0eb5042e 2329 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/modmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 13 "eve.net.bignum/modmul-limbs"
 leaf fn 14 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/modmul
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

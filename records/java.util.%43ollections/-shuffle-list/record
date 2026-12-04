@@ -3,7 +3,7 @@ name java.util.Collections/-shuffle-list
 source src/java/util/Collections.vs
 span sha256:285448b9acfdeafa0257cfa83ad5e9153b9dbf06526179a78240fa754f164288 401
 order 1000000
-module fn fn.wasm sha256:6d7b4df06ddc765b7a370d2c718ca12bb89f899f6d84b28a0c9ba1999b02948b 6436 kind=1 arity=66
+module fn fn.wasm sha256:4da18e0b79859d94e8cc140dbde3c4902e546d6cf177bdf29823d9f7c43e3e30 6903 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -39,8 +39,9 @@ leaf fn 31 "nextInt"
 leaf fn 32 "nth"
 leaf fn 33 "vector"
 leaf fn 34 "map-indexed"
-leaf fn 35 "first"
-leaf fn 36 "second"
-leaf fn 37 "next"
+leaf fn 35 "vs.core/rt-kvec?"
+leaf fn 36 "first"
+leaf fn 37 "second"
+leaf fn 38 "next"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

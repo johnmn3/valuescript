@@ -3,7 +3,7 @@ name eve.flat.chunk/IMapSource--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
 order 1000000
-module fn fn.wasm sha256:dcfba7c8689fb62b3c40d6545e384def1182b1a2b77526988099c563f854f8ad 5519 kind=1 arity=66
+module fn fn.wasm sha256:8cd6f08b8c5b90cdb19bd547244d6fdaefcca263118f5161cb54610493da5e5d 5523 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IMapSource"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

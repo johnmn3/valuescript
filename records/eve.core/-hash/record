@@ -3,9 +3,8 @@ name eve.core/-hash
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:1b5a57c5305d6c01e74408d18086063c5adba0e2244085987892c6c2633255c9 31
 order 1000000
-module fn fn.wasm sha256:9c4f9dbc74a37055b8243835948d76d2d269c57fb6d8fde0178bd17aa3f48b0e 506 kind=1 arity=65
+module fn fn.wasm sha256:ef7f98a96e87c8a7040d99c119c1cce51c35e2803ed1b24ce42cc1e8212a18bb 483 kind=1 arity=65
 leaf fn 0 "eve.core/IHash--vs-t--hash"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

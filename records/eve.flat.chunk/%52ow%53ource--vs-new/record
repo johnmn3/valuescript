@@ -3,7 +3,7 @@ name eve.flat.chunk/RowSource--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
 order 1000000
-module fn fn.wasm sha256:368ef158ea2504defea0f4bbdd7c918bf47a7aa8337f8a908af4e39b592cfe41 815 kind=1 arity=68
+module fn fn.wasm sha256:e214f6574203a5a9838d105229b788e0b3d5dc353106db7838b22ad39918019e 819 kind=1 arity=68
 leaf fn 0 "eve.flat.chunk/RowSource--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1724047067"
@@ -11,4 +11,4 @@ leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/num-long"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

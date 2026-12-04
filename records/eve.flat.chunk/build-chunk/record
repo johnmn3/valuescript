@@ -3,7 +3,7 @@ name eve.flat.chunk/build-chunk
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0d977d241b6a24936279a6301b5663c0bb278b361c93cff81855e449305c14fd 3659
 module meta meta.wasm sha256:32b74366b8d101ef7e0dccde6a7a7615ebe6853743a20a1861948c77e45228bd 1832 kind=0
-module fn fn.wasm sha256:a30c26e5ee1461ba0b83a251921b71622dc777499ec3e3cda43abaea97d80415 25378 kind=1 arity=67
+module fn fn.wasm sha256:7422875c7ed54c52294d272c30be68b0609b30836424e0d23c4c6b5084b89d68 26253 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/build-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,16 +68,18 @@ leaf fn 38 "vs.core/char-count"
 leaf fn 39 "\x02:shape-list"
 leaf fn 40 "binary"
 leaf fn 41 "eve.flat.chunk/header-ctx"
-leaf fn 42 "clo-9f8769e480e7216c"
+leaf fn 42 "clo-3616c4735b811e7b"
 leaf fn 43 "clo-a99b9f18b319b19a"
 leaf fn 44 "try-runtime"
 leaf fn 45 "vs.core/num-int"
-leaf fn 46 "clo-051228324dc6d121"
-leaf fn 47 "clo-dc8d30bc9d016ca5"
+leaf fn 46 "clo-67ff2cb908e3988c"
+leaf fn 47 "clo-227051878934e377"
 leaf fn 48 "vs.core/rt-store!"
 leaf fn 49 "vs.core/rt-acc-set"
-leaf fn 50 "first"
-leaf fn 51 "next"
+leaf fn 50 "vs.core/rt-kvec?"
+leaf fn 51 "first"
+leaf fn 52 "nth"
+leaf fn 53 "next"
 inline eve.flat-io/buf
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-patch-u32
@@ -87,4 +89,4 @@ inline eve.flat-io/buf-u16
 inline eve.flat-io/buf-u8
 inline eve.flat-io/chunk-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

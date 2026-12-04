@@ -2,7 +2,7 @@ vs-record 1
 name clo-d52848e8dde67389
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
-module clo-d52848e8dde67389 clo-d52848e8dde67389.wasm sha256:53a26f865bd0ad1c11d9019e9dcb3f370246a115080032d732c3eb09ac7489e0 5538 kind=1 cid=clo-d52848e8dde67389 capc=0 argc=1 arity=65
+module clo-d52848e8dde67389 clo-d52848e8dde67389.wasm sha256:7ffeec2f283184889541b3e7ec8c6cf97b8619eefcee1bf631ceb6632479752d 5542 kind=1 cid=clo-d52848e8dde67389 capc=0 argc=1 arity=65
 leaf clo-d52848e8dde67389 0 "vs.core/rt-scope-open-mark"
 leaf clo-d52848e8dde67389 1 "eve.core/IStack"
 leaf clo-d52848e8dde67389 2 "lookup-value"
@@ -74,4 +74,4 @@ leaf clo-d52848e8dde67389 67 "vs.core/prog-h-throwable"
 leaf clo-d52848e8dde67389 68 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

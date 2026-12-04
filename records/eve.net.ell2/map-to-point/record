@@ -3,7 +3,7 @@ name eve.net.ell2/map-to-point
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:5f3a4db29c1ce9cab8ca498ccdcd0ff3584051d3071e0732c1b4676fd49aeae7 518
 module meta meta.wasm sha256:87e609475fa84d296e5f3d2376584c5b04152d1784185cc1ed04348b8e0957ab 1006 kind=0
-module fn fn.wasm sha256:114d76477f6c29c54795995a08abe0fb38448d37cd30d713e3d90afcde6ea346 2047 kind=1 arity=67
+module fn fn.wasm sha256:f73f49a76a4d4f584df793daf575e0276b554946cad93c84b8e0c81ffcf967c2 1923 kind=1 arity=67
 leaf meta 0 "eve.net.ell2/map-to-point"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ inline eve.net.ed25519/parity
 inline eve.net.ell2/map-to-curve
 inline eve.net.ell2/point->affine
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

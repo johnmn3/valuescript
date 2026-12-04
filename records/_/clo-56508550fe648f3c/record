@@ -1,0 +1,9 @@
+vs-record 1
+name clo-56508550fe648f3c
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-56508550fe648f3c clo-56508550fe648f3c.wasm sha256:9fbaeecaad1b8959f26622157d0a9de18cf0d73a56f473f51850adc70ff9f778 571 kind=1 cid=clo-56508550fe648f3c capc=0 argc=3 arity=67
+leaf clo-56508550fe648f3c 0 "eve.flat.chunk/assocN-flat"
+leaf clo-56508550fe648f3c 1 "lookup-value"
+layout value collection
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

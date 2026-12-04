@@ -3,9 +3,8 @@ name eve.deftype-proto.data/-backing-subtype
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:5bfd885b4f580a33dc1332760c58df4c59a9f440a308ef9488c0b27e2934e021 381
 order 1000000
-module fn fn.wasm sha256:7e1bc75d60e0c235dc7fe4b22b677bf53e7473ea65686aaf9b944fe5e708452f 539 kind=1 arity=65
+module fn fn.wasm sha256:d8dc61e77e2709c754191b3d6f6260d5d9eda4ccf6771404831e096784ef64df 516 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IBackingArray--vs-t--backing-subtype"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

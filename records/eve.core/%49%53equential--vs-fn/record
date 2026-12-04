@@ -3,7 +3,7 @@ name eve.core/ISequential--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:813cca143b414e33895aa156ae74f36457002b53eec45601820f348bb979a75c 25
 order 1000000
-module fn fn.wasm sha256:b5de5e36af21e14d879eb91a0f81a7149f5a496b30c98e4548d13ffced09457c 5504 kind=1 arity=66
+module fn fn.wasm sha256:77bfee39480f1c656190f7f5b2aaa7467910cc6bfdc5f01b87d1f9c7d31ab625 5508 kind=1 arity=66
 leaf fn 0 "eve.core/ISequential"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

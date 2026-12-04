@@ -2,11 +2,13 @@ vs-record 1
 name eve.flat.chunk/-entries
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:34872eeffa3139cf4aa4e495756cc67507e3d25c072ede45d0d9cc810f16c211 41
-module value value.wasm sha256:54f17390f7a3a47c0bc941b2425f6c2390d192c3eebf6e09bb894e9e44741050 475 kind=2
+module value value.wasm sha256:e3dd5cb211f67642bf86459fc81bf57823effd1070e238c96e4788bf96e59713 518 kind=2
 module meta meta.wasm sha256:936ec7e738829ce0136d5245b007187df504ad0e65df77c94426fc038bbc9446 698 kind=0
-module fn fn.wasm sha256:d37e44f1c484c5bb676e87fd2fbe58da99664189e03d29dfb05f0f36b3aaf10f 520 kind=1 arity=65
+module fn fn.wasm sha256:ebd3ae806e2357ad196b921db882b27411c21e67d3362f9c83a5fa34a6cc5e07 497 kind=1 arity=65
 leaf value 0 "eve.flat.chunk/-entries"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/-entries"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +22,6 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--entries"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

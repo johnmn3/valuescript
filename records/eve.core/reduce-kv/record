@@ -3,9 +3,9 @@ name eve.core/reduce-kv
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:22045cc2ec8494a8a98b6fce12468d65e21fe329db2c49c7278c34a12018d276 55
 module meta meta.wasm sha256:bc132192b00422eb4cc29d1156b727e367b53980e4a25fd6541464fe6f48d09a 746 kind=0
-module value value.wasm sha256:dd5505e795b2357fd4c3c153f20430f219999e801aa73972bb229e1af41ff921 470 kind=2
+module value value.wasm sha256:6e9090c81dc411d557b1e864d9d187b6ffcd352764dd3e4f9c1ea62912f965ce 510 kind=2
 module meta.1 meta.1.wasm sha256:3c45cbe6d881c32e4ef96c241e7802132c8855bef7fd3a7215938be0d401f74c 685 kind=0
-module fn fn.wasm sha256:57eee3f2b8166eed744e4d114e7c34786e5c25f9bac1842b1f91ef32f322154a 581 kind=1 arity=67
+module fn fn.wasm sha256:2bb23249f63f88b6bdf9f080f89b7fd23859e3bcfd4262a6aab0f390e7060140 558 kind=1 arity=67
 leaf meta 0 "eve.core/reduce-kv"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,9 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/reduce-kv"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/reduce-kv"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -36,8 +38,7 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/IKVReduce--vs-t--kv-reduce"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.core/-kv-reduce
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

@@ -3,7 +3,7 @@ name eve.net.xxh3/len1to3
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:7df552de5761ec696754351c4d5d37ebf5789703fa3cf2c3afee97b6e6b9efc1 335
 module meta meta.wasm sha256:f3014fbc0b3db1f8980839d95bba49c4714cea1b90f323b7ac73155ffad07c1e 792 kind=0
-module fn fn.wasm sha256:21a0633008f8902a66a7563d6d24f41db72ebe482b6190bce1d6f8223955a207 11971 kind=1 arity=66
+module fn fn.wasm sha256:095abbaf85a1a23d14b932071389534a4554967a2018789e2e71a6e1f74d61b4 9209 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/len1to3"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,8 +31,8 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "eve.net.u64/POW2"
 leaf fn 10 "eve.net.xxh3/SECRET"
-leaf fn 11 "identity"
-leaf fn 12 "vs.core/num-bnot"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "identity"
 leaf fn 13 "eve.net.xxh3/avalanche64"
 inline eve.net.u64/bswap32
 inline eve.net.u64/rotl32
@@ -40,4 +40,4 @@ inline eve.net.u64/u32
 inline eve.net.u64/xor
 inline eve.net.xxh3/s32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

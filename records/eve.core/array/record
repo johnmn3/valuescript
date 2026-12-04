@@ -3,7 +3,7 @@ name eve.core/array
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:15f2ff383417b62fee9ee4f2a532ce0dc48ffa6b27891f57f781031eeb7bb004 37
 module meta meta.wasm sha256:d1766b182c3013d9e75620092fb6fb7eed5e0c05516fdea198d3e72f3d999be1 717 kind=0
-module value value.wasm sha256:ac1abe36319ef0a7330f7288631fc1965281f130d502cc30253b91fc4136ea7d 466 kind=2
+module value value.wasm sha256:198d13f76e4e793d39ab21717f8f411b8bcf2e1abe2d8b76021953f9cbef4b27 506 kind=2
 module meta.1 meta.1.wasm sha256:86c29165639ca4c8beef9525d6a5516493e19924f402d356db7a6fa93ca4da48 677 kind=0
 module fn fn.wasm sha256:154669451e73029545d323d98a6db3dd0981fa5902fc48b175625557d78c6b9c 441 kind=1 arity=65 rest=1
 leaf meta 0 "eve.core/array"
@@ -21,7 +21,9 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/array"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/array"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -36,4 +38,4 @@ leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "object-array"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

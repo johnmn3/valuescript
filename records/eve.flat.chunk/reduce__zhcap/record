@@ -1,0 +1,16 @@
+vs-record 1
+name eve.flat.chunk/reduce__zhcap
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+module value value.wasm sha256:65dfeae5d9f2c0dbbb0e1f621b9cce49c045cefbf7789bd0f890719e7ecd1772 518 kind=2
+module meta meta.wasm sha256:cbe2079d63482e09aea7132514f50b9c5d86b565d1241afc5efbae14210d2107 493 kind=0
+leaf value 0 "eve.flat.chunk/reduce__zhcap"
+leaf value 1 "reduce"
+leaf value 2 "vs.core/rt-var-of"
+leaf value 3 "deref"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/reduce__zhcap"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

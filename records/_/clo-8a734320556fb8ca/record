@@ -1,0 +1,9 @@
+vs-record 1
+name clo-8a734320556fb8ca
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
+module clo-8a734320556fb8ca clo-8a734320556fb8ca.wasm sha256:c9c3435dacd0e2a9b0c6a52b970b94d56d8845fa1cc82a6dbcd5daa818263530 575 kind=1 cid=clo-8a734320556fb8ca capc=2 argc=1 arity=67
+leaf clo-8a734320556fb8ca 0 "eve.flat.chunk/materialize-row"
+leaf clo-8a734320556fb8ca 1 "lookup-value"
+layout value collection
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

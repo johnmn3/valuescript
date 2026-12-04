@@ -1,0 +1,27 @@
+vs-record 1
+name clo-1480607778008e0e
+source src/java/util/UUID.vs
+span sha256:045f4cd640d48d27812a56d4d92c717284017303305af8fec11c161d40225d12 1816
+module clo-1480607778008e0e clo-1480607778008e0e.wasm sha256:73294bfb812c5d9b500398f925d55e20e299e0418a2041516c2bf0367b13bdc2 3236 kind=1 cid=clo-1480607778008e0e capc=1 argc=1 arity=66
+leaf clo-1480607778008e0e 0 "transient"
+leaf clo-1480607778008e0e 1 "vs.core/rt-indexed?"
+leaf clo-1480607778008e0e 2 "count"
+leaf clo-1480607778008e0e 3 "nth"
+leaf clo-1480607778008e0e 4 "subs"
+leaf clo-1480607778008e0e 5 "java.util.UUID/-hex-digits"
+leaf clo-1480607778008e0e 6 "lookup-value"
+leaf clo-1480607778008e0e 7 "clojure.string/lower-case"
+leaf clo-1480607778008e0e 8 "clojure.string/index-of"
+leaf clo-1480607778008e0e 9 "conj!"
+leaf clo-1480607778008e0e 10 "reduced?"
+leaf clo-1480607778008e0e 11 "unreduced"
+leaf clo-1480607778008e0e 12 "vs.core/rt-range-parts"
+leaf clo-1480607778008e0e 13 "long"
+leaf clo-1480607778008e0e 14 "less-than"
+leaf clo-1480607778008e0e 15 "greater-than"
+leaf clo-1480607778008e0e 16 "seq"
+leaf clo-1480607778008e0e 17 "first"
+leaf clo-1480607778008e0e 18 "next"
+leaf clo-1480607778008e0e 19 "persistent!"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

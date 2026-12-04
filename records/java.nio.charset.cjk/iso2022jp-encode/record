@@ -3,22 +3,25 @@ name java.nio.charset.cjk/iso2022jp-encode
 source src/java/nio/charset/cjk.vs
 span sha256:cefb2bb1b3452b4b1a715d8909b9311895a0c8dc47afdbfb4960ffc44783d385 704
 order 1000000
-module fn fn.wasm sha256:10907b539273fa8e029f716e522112bc06bdebfecec6736db6c20a4a3a4a31ff 2509 kind=1 arity=65
+module fn fn.wasm sha256:60e748878c4e776ef65e165bc1dc0c6e1f0f29d699d240affa44eb544a19da96 2564 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "seq"
 leaf fn 3 "mapv"
-leaf fn 4 "empty?"
-leaf fn 5 "bytes"
-leaf fn 6 "byte"
-leaf fn 7 "conj"
-leaf fn 8 "apply"
-leaf fn 9 "first"
-leaf fn 10 "greater-or-equal"
-leaf fn 11 "less-or-equal"
-leaf fn 12 "zipmap"
-leaf fn 13 "get"
-leaf fn 14 "rest"
-leaf fn 15 "second"
+leaf fn 4 "transient"
+leaf fn 5 "empty?"
+leaf fn 6 "persistent!"
+leaf fn 7 "bytes"
+leaf fn 8 "byte"
+leaf fn 9 "conj"
+leaf fn 10 "apply"
+leaf fn 11 "first"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "less-or-equal"
+leaf fn 14 "zipmap"
+leaf fn 15 "get"
+leaf fn 16 "rest"
+leaf fn 17 "conj!"
+leaf fn 18 "second"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

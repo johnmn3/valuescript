@@ -3,12 +3,12 @@ name eve.core/into
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:16d6e7a2aeecd1a6b3d98e8a232a25a446644d8add8e20cf83f266726636fec1 757
 module meta meta.wasm sha256:e3fc1ec6515a4c40952fa7b0d2abde2745a05c2ae88b2f79f382602aa95892d7 994 kind=0
-module value value.wasm sha256:63993da57f34db5ed94873be86c735764150cfa600b72067928da5250b07bbba 465 kind=2
+module value value.wasm sha256:b2072128dcdc5fbbd326358dc1dc8f93540c2193b5e7ec90d425505c03342a38 505 kind=2
 module meta.1 meta.1.wasm sha256:5236121a445223dc35fd83b32f0ab71ea8ad6ab933bd72ef154bbb770d9d4fc2 675 kind=0
 module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:86e6f1789051e791b7bdb1316c87e1210004f67746decb64c36be1a909ad5dda 1312 kind=1 arity=66
-module fn.3 fn.3.wasm sha256:44986ed98ebfcc3fc4010a6fd9964c84a21d20decaa1b743f692bb196e6295b0 1951 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:c3fbcc77762a6c9bf5d6f28fb5c0c4cd51197e3794b606960573b925eb05f3b2 1280 kind=1 arity=66
+module fn.3 fn.3.wasm sha256:4583986bb553a45d31965ac752b8c82770867ed8fdca4e860ffc79848debf939 1911 kind=1 arity=67
 leaf meta 0 "eve.core/into"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,9 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/into"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/into"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -49,12 +51,11 @@ leaf fn.2 4 "eve.core/-conj!"
 leaf fn.2 5 "make-fn-value"
 leaf fn.2 6 "eve.core/reduce"
 leaf fn.2 7 "eve.core/ITransientCollection--vs-t--persistent!"
-leaf fn.2 8 "lookup-value"
-leaf fn.2 9 "vs.core/rt-ptab-call1"
-leaf fn.2 10 "eve.core/IMeta--vs-t--meta"
-leaf fn.2 11 "eve.core/IWithMeta--vs-t--with-meta"
-leaf fn.2 12 "vs.core/rt-ptab-call2"
-leaf fn.2 13 "eve.core/-conj"
+leaf fn.2 8 "vs.core/rt-ptc-call1"
+leaf fn.2 9 "eve.core/IMeta--vs-t--meta"
+leaf fn.2 10 "eve.core/IWithMeta--vs-t--with-meta"
+leaf fn.2 11 "vs.core/rt-ptc-call2"
+leaf fn.2 12 "eve.core/-conj"
 leaf fn.3 0 "coll?"
 leaf fn.3 1 "into"
 leaf fn.3 2 "eve.core/transient-of"
@@ -63,20 +64,19 @@ leaf fn.3 4 "eve.core/-conj!"
 leaf fn.3 5 "make-fn-value"
 leaf fn.3 6 "completing"
 leaf fn.3 7 "eve.core/ISeqable--vs-t--seq"
-leaf fn.3 8 "lookup-value"
-leaf fn.3 9 "vs.core/rt-ptab-call1"
-leaf fn.3 10 "seq?"
-leaf fn.3 11 "eve.core/host-seq"
-leaf fn.3 12 "transduce"
-leaf fn.3 13 "eve.core/ITransientCollection--vs-t--persistent!"
-leaf fn.3 14 "eve.core/IMeta--vs-t--meta"
-leaf fn.3 15 "eve.core/IWithMeta--vs-t--with-meta"
-leaf fn.3 16 "vs.core/rt-ptab-call2"
-leaf fn.3 17 "eve.core/-conj"
+leaf fn.3 8 "vs.core/rt-ptc-call1"
+leaf fn.3 9 "seq?"
+leaf fn.3 10 "eve.core/host-seq"
+leaf fn.3 11 "transduce"
+leaf fn.3 12 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf fn.3 13 "eve.core/IMeta--vs-t--meta"
+leaf fn.3 14 "eve.core/IWithMeta--vs-t--with-meta"
+leaf fn.3 15 "vs.core/rt-ptc-call2"
+leaf fn.3 16 "eve.core/-conj"
 inline eve.core/-persistent!
 inline eve.core/host-coll?
 inline eve.core/meta
 inline eve.core/seq
 inline eve.core/with-meta
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

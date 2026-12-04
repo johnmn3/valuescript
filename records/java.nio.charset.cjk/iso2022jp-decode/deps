@@ -4,8 +4,10 @@
 =
 >
 >=
+clojure.core/conj!
 clojure.core/get
-conj
+clojure.core/persistent!
+clojure.core/transient
 count
 inc
 java.nio.charset.cjk/from-code-points

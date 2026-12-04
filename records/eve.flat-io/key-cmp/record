@@ -3,7 +3,7 @@ name eve.flat-io/key-cmp
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:a2863e8bdbe3d501f1ee65f4f4f36771928dd5dd1bb711710633d7c4fdcd075a 524
 module meta meta.wasm sha256:b89e036246e1447e7c0756dff26510db8066facb767a457ced1fd5479e048c28 1039 kind=0
-module fn fn.wasm sha256:a5affef92347be948538f35a26485e32898165f7bd0a221aaefb2be7bf4a36b8 8664 kind=1 arity=68
+module fn fn.wasm sha256:442667e0b7417e1a5b6c8c2e167165f286ea44604d2873b39f06f693738e82f1 8668 kind=1 arity=68
 leaf meta 0 "eve.flat-io/key-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ inline eve.encoding/utf8-bytes
 inline eve.flat-io/bytes-cmp
 inline eve.flat-io/len-cmp
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

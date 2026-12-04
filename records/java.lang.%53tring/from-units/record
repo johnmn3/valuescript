@@ -3,18 +3,19 @@ name java.lang.String/from-units
 source src/java/lang/String.vs
 span sha256:1f123bf5eac0e5335be33e3152b79c3c15bf18a791be8933615461230b03a56d 109
 order 1000000
-module fn fn.wasm sha256:638a47cf4c9bccfb0afdfe437cca827e308726ededd9dddc538e2ee1761ccf88 1741 kind=1 arity=65
+module fn fn.wasm sha256:fcc099fe4329a9040cc31e4fb1807f916d32ae77fa059d2b21a0cd2179b22bd1 1744 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "char"
 leaf fn 3 "count"
-leaf fn 4 "nth"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "less-or-equal"
-leaf fn 7 "less-than"
-leaf fn 8 "conj"
-leaf fn 9 "vs.core/rt-supersede"
-leaf fn 10 "map"
-leaf fn 11 "apply"
+leaf fn 4 "transient"
+leaf fn 5 "persistent!"
+leaf fn 6 "nth"
+leaf fn 7 "greater-or-equal"
+leaf fn 8 "less-or-equal"
+leaf fn 9 "less-than"
+leaf fn 10 "conj!"
+leaf fn 11 "map"
+leaf fn 12 "apply"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

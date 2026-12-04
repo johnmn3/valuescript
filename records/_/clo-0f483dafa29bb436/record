@@ -1,0 +1,40 @@
+vs-record 1
+name clo-0f483dafa29bb436
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+module clo-0f483dafa29bb436 clo-0f483dafa29bb436.wasm sha256:cc8aa2b7f74603d94c43a42b198e2dc4b552ffb977f5a44292de6abc687a1da3 2955 kind=1 cid=clo-0f483dafa29bb436 capc=0 argc=2 arity=66
+leaf clo-0f483dafa29bb436 0 "map?"
+leaf clo-0f483dafa29bb436 1 "\x02:vs-type"
+leaf clo-0f483dafa29bb436 2 "get"
+leaf clo-0f483dafa29bb436 3 "string?"
+leaf clo-0f483dafa29bb436 4 "vs.interop/class-name-of"
+leaf clo-0f483dafa29bb436 5 "#"
+leaf clo-0f483dafa29bb436 6 "entrySet"
+leaf clo-0f483dafa29bb436 7 "str"
+leaf clo-0f483dafa29bb436 8 "vs.interop/-methods"
+leaf clo-0f483dafa29bb436 9 "lookup-value"
+leaf clo-0f483dafa29bb436 10 "deref"
+leaf clo-0f483dafa29bb436 11 "contains?"
+leaf clo-0f483dafa29bb436 12 "vs.interop/find-method*"
+leaf clo-0f483dafa29bb436 13 "vs.core/rt-win-open"
+leaf clo-0f483dafa29bb436 14 "vs.core/rt-win-q1"
+leaf clo-0f483dafa29bb436 15 "vs.core/rt-win-q2"
+leaf clo-0f483dafa29bb436 16 "assoc"
+leaf clo-0f483dafa29bb436 17 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-0f483dafa29bb436 18 "vs.interop/invoke"
+leaf clo-0f483dafa29bb436 19 "vec"
+leaf clo-0f483dafa29bb436 20 "seq"
+leaf clo-0f483dafa29bb436 21 "java.lang.NullPointerException"
+leaf clo-0f483dafa29bb436 22 "\x02:message"
+leaf clo-0f483dafa29bb436 23 "\x02:cause"
+leaf clo-0f483dafa29bb436 24 "vs.core/rt-kvmap-own"
+leaf clo-0f483dafa29bb436 25 "throw-error"
+leaf clo-0f483dafa29bb436 26 "vs.core/rt-kvec?"
+leaf clo-0f483dafa29bb436 27 "count"
+leaf clo-0f483dafa29bb436 28 "first"
+leaf clo-0f483dafa29bb436 29 "nth"
+leaf clo-0f483dafa29bb436 30 "second"
+leaf clo-0f483dafa29bb436 31 "java.util.AbstractMap/-put!"
+leaf clo-0f483dafa29bb436 32 "next"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

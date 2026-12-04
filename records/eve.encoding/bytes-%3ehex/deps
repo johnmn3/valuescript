@@ -2,6 +2,7 @@ apply
 clojure.core/aget
 clojure.core/alength
 clojure.core/merge
+clojure.core/str
 conj!
 eve.encoding/HEX2
 eve.host/aget
@@ -9,7 +10,6 @@ eve.host/alength
 list
 nth
 persistent!
-str
 transient
 vs.core/num-band
 vs.core/num-inc

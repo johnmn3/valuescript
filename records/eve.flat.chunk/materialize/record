@@ -3,9 +3,9 @@ name eve.flat.chunk/materialize
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
 module meta meta.wasm sha256:6bec689ffd7e72454600c4784ff6f980c7849d53532a32e3999f6b7e9fe9a24f 1156 kind=0
-module value value.wasm sha256:5a6f8812462c9528aa53ed84baef4093fd03ef1c5d79f2b492c2be95ea0e93f4 478 kind=2
+module value value.wasm sha256:6a80ce037936f44b202ecb3f7f048a84efb5c1d7b30c217b47365e28f469f2d0 521 kind=2
 module meta.1 meta.1.wasm sha256:48c3a19d9ba0980a3a5fd31b87a37d17061910e5815cab5e9e52ed7a90840811 704 kind=0
-module fn fn.wasm sha256:0d2fb2a065cd7307b592b517839de83b6042548cffa3bbf183eacdf16af3ec0b 21356 kind=1 arity=66
+module fn fn.wasm sha256:75594cd0c254ca62b9724ddbd64b1c3ad5d1bb6246edda29d83469594a88e31a 21392 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/materialize"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,7 +29,9 @@ leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/materialize"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/materialize"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -68,7 +70,7 @@ leaf fn 22 "\x02:wide?"
 leaf fn 23 "eve.flat.chunk/parse-column"
 leaf fn 24 "\x02:n"
 leaf fn 25 "get"
-leaf fn 26 "clo-36dae823354a3f8f"
+leaf fn 26 "clo-012469f396c20910"
 leaf fn 27 "\x02:plans"
 leaf fn 28 "deref"
 leaf fn 29 "eve.flat.chunk/batch-parts*"
@@ -77,14 +79,14 @@ leaf fn 31 "vs.core/rt-win-q1"
 leaf fn 32 "vs.core/rt-win-q2"
 leaf fn 33 "assoc"
 leaf fn 34 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 35 "clo-03d071074605c2ab"
+leaf fn 35 "clo-8a734320556fb8ca"
 leaf fn 36 "vs.core/rt-kvmap-own"
-leaf fn 37 "clo-efad3a51ff929149"
+leaf fn 37 "clo-fd7dacbe812854ce"
 leaf fn 38 "map"
 leaf fn 39 "eve.flat.chunk/entries-of-node"
 leaf fn 40 "into"
 leaf fn 41 "vs.core/rt-setof-own"
-leaf fn 42 "clo-ad5e09d0f5e8e629"
+leaf fn 42 "clo-2b9a7e4443be0ea6"
 leaf fn 43 "eve.flat.chunk/materialize"
 leaf fn 44 "clojure.lang/IObj"
 leaf fn 45 "vs.core/prog-h-type-object"
@@ -111,4 +113,4 @@ inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 inline vs.interop/instance-of?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

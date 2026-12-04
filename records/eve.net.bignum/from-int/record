@@ -3,7 +3,7 @@ name eve.net.bignum/from-int
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:16e558c22ddb85a0c0b96062968a87b31012aeb7a7f70bc4d73b8a59c46eda30 149
 module meta meta.wasm sha256:5b2c2de908974bdca3145f5bccfbda6427e29834597fe5f91b8ee75dc190b68a 807 kind=0
-module fn fn.wasm sha256:b8ab0b0f6543bcab9e7890d4cb159f266213d2f3f36aad2139006c000284d7e2 1967 kind=1 arity=65
+module fn fn.wasm sha256:8d942fbe089791a1f48c7d5a99059954819c8c174f3b88fc947b9cfd01d4d08c 1982 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/from-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,19 +20,20 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-zero?"
-leaf fn 1 "eve.net.bignum/BASE"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/num-quot"
-leaf fn 4 "vs.core/num-mod"
-leaf fn 5 "conj"
-leaf fn 6 "vs.core/rt-supersede"
-leaf fn 7 "vector?"
-leaf fn 8 "into"
-leaf fn 9 "vec"
-leaf fn 10 "seq"
-leaf fn 11 "peek"
-leaf fn 12 "pop"
+leaf fn 0 "transient"
+leaf fn 1 "vs.core/num-zero?"
+leaf fn 2 "persistent!"
+leaf fn 3 "eve.net.bignum/BASE"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mod"
+leaf fn 7 "conj!"
+leaf fn 8 "vector?"
+leaf fn 9 "into"
+leaf fn 10 "vec"
+leaf fn 11 "seq"
+leaf fn 12 "peek"
+leaf fn 13 "pop"
 inline eve.net.bignum/norm
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

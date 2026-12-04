@@ -1,0 +1,19 @@
+vs-record 1
+name clo-4b58711138ebc10f
+source src/java/util/Arrays.vs
+span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
+module clo-4b58711138ebc10f clo-4b58711138ebc10f.wasm sha256:645db705d66e9881019460171bdfac4b83cff4d4b842c5dca6e82a43f578abdb 1389 kind=1 cid=clo-4b58711138ebc10f capc=0 argc=2 arity=66
+leaf clo-4b58711138ebc10f 0 "\x02:array"
+leaf clo-4b58711138ebc10f 1 "get"
+leaf clo-4b58711138ebc10f 2 "vec"
+leaf clo-4b58711138ebc10f 3 "vs.core/rt-kvec?"
+leaf clo-4b58711138ebc10f 4 "count"
+leaf clo-4b58711138ebc10f 5 "seq"
+leaf clo-4b58711138ebc10f 6 "first"
+leaf clo-4b58711138ebc10f 7 "nth"
+leaf clo-4b58711138ebc10f 8 "fn?"
+leaf clo-4b58711138ebc10f 9 "accept"
+leaf clo-4b58711138ebc10f 10 "vs.interop/invoke"
+leaf clo-4b58711138ebc10f 11 "next"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

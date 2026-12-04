@@ -1,0 +1,10 @@
+vs-record 1
+name clo-52ac3417b23fe4c2
+source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
+span sha256:7c89ccf8057fc372505d296c310e089b791fa8c880621ed38513951be1eec1e3 819
+module clo-52ac3417b23fe4c2 clo-52ac3417b23fe4c2.wasm sha256:da494bb73f144aed8acea4d16c8a4db50df7b5c1b2f831e6eb499ec78eaa8128 541 kind=1 cid=clo-52ac3417b23fe4c2 capc=1 argc=1 arity=66
+leaf clo-52ac3417b23fe4c2 0 "vs.core/num-mul"
+leaf clo-52ac3417b23fe4c2 1 "vs.core/num-add"
+leaf clo-52ac3417b23fe4c2 2 "subvec"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

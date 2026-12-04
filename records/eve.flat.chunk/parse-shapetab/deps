@@ -1,6 +1,9 @@
 ==
+clojure.core/conj!
 clojure.core/merge
 clojure.core/nth
+clojure.core/persistent!
+clojure.core/transient
 conj
 eve.flat-io/varint
 eve.flat.chunk/off-at

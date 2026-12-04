@@ -3,7 +3,7 @@ name eve.flat-io/buf-i64
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:2223425a7cefa488aa47bfc31591f9c37f61f770440e2dc29731ab7efb991e1c 69
 module meta meta.wasm sha256:a36f03928ccfa1c019deedef63c5a0bab5672571602cd4eed6f4370ac923ef54 729 kind=0
-module fn fn.wasm sha256:2797ab69af3a727e2759fd054c807033ab8982de48370372feb6c6e5ed13ce92 754 kind=1 arity=66
+module fn fn.wasm sha256:62a501a0c751cf145279764f96c5ca8bebd0533e820375a363c0a29956803727 758 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-i64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,4 +22,4 @@ leaf fn 0 "eve.flat-io/buf-u32"
 leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

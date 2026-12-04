@@ -3,7 +3,7 @@ name eve.net.ed25519/pack25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:a948849d926a91f8adae5f24c77bfd67a6deac091f1c3a41363c60574974d217 757
 module meta meta.wasm sha256:105845010eecd3d3a48f87b74eaa7153373047157ebebd439dc6731b9f1b8e00 839 kind=0
-module fn fn.wasm sha256:6274cd876a2678cb3d4e8f3925b694cb379256a3c07823912c47ed030f5fd00b 1909 kind=1 arity=65
+module fn fn.wasm sha256:cd42a15d1282dcd937121e515ab39a3094932ecc3ea264de3bbd477e90294963 1982 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/pack25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,21 +20,23 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-d84c2899c1a0d447"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "nth"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "vs.core/num-mod"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "vs.core/num-quot"
-leaf fn 8 "conj"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "assoc"
-leaf fn 11 "reduce"
-leaf fn 12 "clo-c029e6c802b21abf"
-leaf fn 13 "mapcat"
-leaf fn 14 "vec"
+leaf fn 0 "clo-fcf1b4d4272402f2"
+leaf fn 1 "transient"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-mod"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-quot"
+leaf fn 9 "conj!"
+leaf fn 10 "persistent!"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "assoc"
+leaf fn 13 "reduce"
+leaf fn 14 "clo-c029e6c802b21abf"
+leaf fn 15 "mapcat"
+leaf fn 16 "vec"
 inline eve.net.ed25519/car
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

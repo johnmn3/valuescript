@@ -3,9 +3,9 @@ name eve.flat.chunk/dissoc-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:097732a3fc7a1ebac47082a2d019eddfde9cafe10a4c7b0269778fb487e028e5 226
 module meta meta.wasm sha256:48be51887f1aafff4d3ff0ea74012d862a799e4ab632855ddb34b4f13743dec6 743 kind=0
-module value value.wasm sha256:2862cd7ed288b69cc2d92afc2708bd112567b5593173349bc8e15d7c119e6ca8 478 kind=2
+module value value.wasm sha256:ddecf661ab499668778001d906d4c0c618e57b1ed41b846dfaac48a1e17c4442 521 kind=2
 module meta.1 meta.1.wasm sha256:b1cb55c35337de64f62bca37dda116bff057a2610764c594df9c568f5a9a9c33 704 kind=0
-module fn fn.wasm sha256:cb44dc5f09ae3363c7738d5c1091006e7a0efa8ab7f66bb31daa21e454d4d61a 790 kind=1 arity=66
+module fn fn.wasm sha256:802a61123c60f460cf91ec3bb745a945dc6e3500c3b61cac9cc395f406edd07e 789 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/dissoc-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,9 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/dissoc-flat"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/dissoc-flat"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -35,12 +37,12 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-ab54f57acfb6aae1"
-leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf fn 1 "eve.flat.chunk/open"
 leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-ptab-call1"
-leaf fn 4 "eve.flat.chunk/scan"
-leaf fn 5 "eve.flat.chunk/build-chunk"
-leaf fn 6 "eve.flat.chunk/open"
+leaf fn 3 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf fn 4 "vs.core/rt-ptc-call1"
+leaf fn 5 "eve.flat.chunk/scan"
+leaf fn 6 "eve.flat.chunk/build-chunk"
 inline eve.flat.chunk/repack
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

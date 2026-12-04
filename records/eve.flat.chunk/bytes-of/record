@@ -3,9 +3,9 @@ name eve.flat.chunk/bytes-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:33eda3e8a06d7fcd6d4c2e6251fcd207f709a39c7b1f9831eadf3a00a7fad427 112
 module meta meta.wasm sha256:4b8557c43531059fc8a873aa4634a5b78a4f851fde35ae261570318a12b13ee0 914 kind=0
-module value value.wasm sha256:50add48cadc3176e24678c79a851dc79b1f2c8f83d29c3da491006685a4faaa3 475 kind=2
+module value value.wasm sha256:8e9656967f82133295084c723bf73624bdd1498b7efae064b6dcb4f669d7e014 518 kind=2
 module meta.1 meta.1.wasm sha256:08bf19845c3da20abcf450c18654dd89410e97752841abb0a62a4900b6845867 698 kind=0
-module fn fn.wasm sha256:8822eb83d535b758b7c3713d08bccc7db9838d8fb75b5f6829079b7b74f66944 1897 kind=1 arity=65
+module fn fn.wasm sha256:ef0953ad4a05667cfaf37b48ea284c4bd289b26d4a2eec8b5b58d2a342c1e71d 1892 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/bytes-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,9 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/bytes-of"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/bytes-of"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -41,9 +43,9 @@ leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/flat-handle?"
 leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-ptab-call1"
-leaf fn 4 "eve.flat.chunk/byte-array-class"
+leaf fn 2 "vs.core/rt-ptc-call1"
+leaf fn 3 "eve.flat.chunk/byte-array-class"
+leaf fn 4 "lookup-value"
 leaf fn 5 "map?"
 leaf fn 6 "\x02:vs-type"
 leaf fn 7 "get"
@@ -64,4 +66,4 @@ leaf fn 21 "ex-info"
 leaf fn 22 "throw-error"
 inline eve.flat.chunk/chunk-bytes
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

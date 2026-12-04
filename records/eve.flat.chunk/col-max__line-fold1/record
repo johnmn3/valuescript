@@ -3,7 +3,7 @@ name eve.flat.chunk/col-max__line-fold1
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5edf2a7b82db2b6bc331385763a6f323b1fd1b2cdbc90b14ab7c50e206cbeacb 411
 order 1000000
-module fn fn.wasm sha256:a2706b3a0a9be78f685740024fee0d75dd532b86ba4c1a9b0b936a9b3a16b855 4505 kind=1 arity=67
+module fn fn.wasm sha256:8f1a17f75f4cfc86f72021fa0b2acb1f4aac304e7d665bc87a441aa76b952360 4509 kind=1 arity=67
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-long"
 leaf fn 2 "vs.core/rt-addr"
@@ -15,4 +15,4 @@ leaf fn 7 "vs.core/bw-view"
 leaf fn 8 "reduced?"
 leaf fn 9 "unreduced"
 layout value collection
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

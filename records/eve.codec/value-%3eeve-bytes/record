@@ -3,9 +3,9 @@ name eve.codec/value->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:2c9422be621db4822cab2abcb277e014991586d564fcd01258f4ad9e73332fc6 6708
 module meta meta.wasm sha256:ac6090b578a9f432e5215e89e79ee401588eae09f6436e156aa4f406f913fef6 1407 kind=0
-module value value.wasm sha256:7375efb40c6c7a3881dc80a06e3cb1b1ec628cae1e21386afac14023edbd168a 478 kind=2
+module value value.wasm sha256:f3acc63d47a66c8f845a5adc9649d7034fec0ec481197afc3e7da0536078bbe7 521 kind=2
 module meta.1 meta.1.wasm sha256:44cfc67fb456c1bf341a389c1ee97cbf27c50eb6c0d5c36fd73657e1976fa212 704 kind=0
-module fn fn.wasm sha256:cbc727e4615967151e2535387a4bf6d7c783b2cc23a949d0108902afe6493bc6 114005 kind=1 arity=65
+module fn fn.wasm sha256:07011cdfc8a8a10001e8bae98345dca323e442e928b6e9fe5ca856155f842b6d 114113 kind=1 arity=65
 leaf meta 0 "eve.codec/value->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,9 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.codec/value->eve-bytes"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.codec/value->eve-bytes"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -186,4 +188,4 @@ inline eve.encoding/ratio?
 inline eve.encoding/utf8-bytes
 inline eve.encoding/uuid->bytes!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

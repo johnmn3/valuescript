@@ -3,7 +3,7 @@ name eve.net.portable-crypto/modpow
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:407d6d2631c465c61454ea870956408f2e9952130e5dd3db3c7263a6774fb15d 134
 module meta meta.wasm sha256:7bf05314c1e273bf1c2b133ed9f81dfe73aa8e61dca67688346c513e2bcedc98 890 kind=0
-module fn fn.wasm sha256:eb4997f900fe6e97cf57bdaa1f00c8925c510241f35b4c0dadffb708e1b67210 1603 kind=1 arity=67
+module fn fn.wasm sha256:26396c8c77874edbc2e1d81b7a5ccf62868885d8824c781ccb6df2ec12d6f9f5 1607 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/modpow"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 13 "eve.net.bignum/modpow-limbs"
 leaf fn 14 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/modpow
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

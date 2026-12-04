@@ -1,0 +1,13 @@
+vs-record 1
+name clo-395e60bdad8d8bad
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
+module clo-395e60bdad8d8bad clo-395e60bdad8d8bad.wasm sha256:878a27d7fc743f27749d9fb1e7309b2afdf1b975719976f7334f83932273422d 684 kind=1 cid=clo-395e60bdad8d8bad capc=0 argc=1 arity=65
+leaf clo-395e60bdad8d8bad 0 "nth"
+leaf clo-395e60bdad8d8bad 1 "\x02:t"
+leaf clo-395e60bdad8d8bad 2 "first"
+leaf clo-395e60bdad8d8bad 3 "\x02:ks"
+leaf clo-395e60bdad8d8bad 4 "second"
+leaf clo-395e60bdad8d8bad 5 "vs.core/rt-kvmap-own"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

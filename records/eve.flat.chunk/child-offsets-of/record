@@ -3,7 +3,7 @@ name eve.flat.chunk/child-offsets-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b150851fc4552188b0a9cd34a918982652051f598302438f83227a981901d1fc 223
 module meta meta.wasm sha256:648ccafbdf29e1f513b8ecc162d1b3a90bc522eabd94a161dc5a0f1d7826a6a7 1026 kind=0
-module fn fn.wasm sha256:56294fa8a20050032cd764f78af0858268ae02308db9e440c0c14ef9755afc44 4424 kind=1 arity=66
+module fn fn.wasm sha256:f83b59338b7fe841ed6f76342b9b7f083df63a38f0e855492f71770308d7e1f2 4428 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/child-offsets-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 17 "vs.core/num-long"
 inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/width-of
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

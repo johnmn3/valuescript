@@ -3,9 +3,9 @@ name eve.core/persistent!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d2a9ff7139c242f963b9ac77be3242a9d63f4cf5f8964141f718721cd9f940b0 47
 module meta meta.wasm sha256:c6b422177aff9480700404a6a817afc513ead29602baa5eb1b1dabc18a28bff3 716 kind=0
-module value value.wasm sha256:3a34e85d48a3b930e5460934a674cfac639fda79f0f70ba25b6d7d566f80919c 472 kind=2
+module value value.wasm sha256:520bb4632091ee71e7934bebe486e306c7dee018827a4b1d35e0f643c4aab8d8 512 kind=2
 module meta.1 meta.1.wasm sha256:ecf35219e3f6a98219f6a27552abece26b4bb67bb575529e4e56abe4a0431828 689 kind=0
-module fn fn.wasm sha256:c16355875b14d9a11a1970d31825331381e999b364f290d68057335603a75eee 528 kind=1 arity=65
+module fn fn.wasm sha256:af949fff1cee8315f2597bd7fdb23750507f59569e259fa89b39b74de32210af 505 kind=1 arity=65
 leaf meta 0 "eve.core/persistent!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,9 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/persistent!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/persistent!"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -34,8 +36,7 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ITransientCollection--vs-t--persistent!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.core/-persistent!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

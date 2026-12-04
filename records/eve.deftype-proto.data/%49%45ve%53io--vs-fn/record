@@ -3,7 +3,7 @@ name eve.deftype-proto.data/IEveSio--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1fef8481871623f941a73134e2e4542e19a173a347cf2f1c1b4cd7c5ecf6cab1 223
 order 1000000
-module fn fn.wasm sha256:7bbb450e3aa087e3d043da2da818e7826fee8b6367355f79f4dd77c2993faa30 5534 kind=1 arity=66
+module fn fn.wasm sha256:272cbabf7adfb8faea1518d06bc284b11ec5c12842b0b53a0f853af8b71c856d 5538 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/IEveSio"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

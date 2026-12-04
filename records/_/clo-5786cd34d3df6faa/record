@@ -2,7 +2,7 @@ vs-record 1
 name clo-5786cd34d3df6faa
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:601fc6a644d34b46c19a4256dcf1e00419a9e2ad9a92d1e8c7ea0e1c2e74c892 275
-module clo-5786cd34d3df6faa clo-5786cd34d3df6faa.wasm sha256:e27550eef4f01b8bb7913e034b6f330d3b2afe5c195b42df74bd345df52761ff 8266 kind=1 cid=clo-5786cd34d3df6faa capc=2 argc=2 arity=68
+module clo-5786cd34d3df6faa clo-5786cd34d3df6faa.wasm sha256:17afe98256dabcba30a18cc58fade74d66bf606798473cb59b316e13a61de4ea 8186 kind=1 cid=clo-5786cd34d3df6faa capc=2 argc=2 arity=68
 leaf clo-5786cd34d3df6faa 0 "vs.core/rt-lng-bits"
 leaf clo-5786cd34d3df6faa 1 "vs.core/num-mul"
 leaf clo-5786cd34d3df6faa 2 "nth"
@@ -18,4 +18,4 @@ leaf clo-5786cd34d3df6faa 11 "vs.core/num-inc"
 leaf clo-5786cd34d3df6faa 12 "eve.net.u64/mul128"
 leaf clo-5786cd34d3df6faa 13 "vs.core/num-ge"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

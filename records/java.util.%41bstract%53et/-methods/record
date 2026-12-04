@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractSet/-methods
 source src/java/util/AbstractSet.vs
 span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
-module value value.wasm sha256:6046c7791b0878f17af419d5db84f387bebf98215a445dc178ef1109fa6047ab 1867 kind=2
+module value value.wasm sha256:808eb4284f9d0c467ab1afce610dcfe764ed27dcdfd70c2e1d8545b7dd82ae31 1867 kind=2
 leaf value 0 "java.util.AbstractSet/-methods"
 leaf value 1 "size"
 leaf value 2 "clo-9edba304f110ed78"
@@ -34,7 +34,7 @@ leaf value 27 "clo-b83e2fe9080710fa"
 leaf value 28 "cons"
 leaf value 29 "make-arity-fn"
 leaf value 30 "forEach"
-leaf value 31 "clo-ef98d229be5b2e12"
+leaf value 31 "clo-21a674a103d664ec"
 leaf value 32 "equals"
 leaf value 33 "clo-07139cdd6048bd91"
 leaf value 34 "hashCode"
@@ -54,4 +54,4 @@ inline java.util.AbstractSet/-st
 inline java.util.Iterator/-over
 inline vs.interop/new-object
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

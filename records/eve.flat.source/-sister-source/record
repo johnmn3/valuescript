@@ -3,9 +3,8 @@ name eve.flat.source/-sister-source
 source vendor/eve/src/eve/flat/source.cljc
 span sha256:54efdb97e6c0864a4f13c718c60c8faeec213adf96eb5530c73ab7e5b88c4e50 234
 order 1000000
-module fn fn.wasm sha256:83d0410ca92fc7704253decc60a8787b4ac2f9ba9163510a9e2ab12dce8269c6 524 kind=1 arity=65
+module fn fn.wasm sha256:e9a0e6acd9d9644ec2c1690ff26ef936c971b74e8cd43659abf6e72301aadef4 501 kind=1 arity=65
 leaf fn 0 "eve.flat.source/ISister--vs-t--sister-source"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

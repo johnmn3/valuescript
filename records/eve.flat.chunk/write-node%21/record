@@ -3,9 +3,9 @@ name eve.flat.chunk/write-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6d041100829c3a3455f568658cece5bac7ada4c592eb441f4cd30ba2830295fe 3523
 module meta meta.wasm sha256:a08d7bbd291a55d009654e64efeb854561fad15f07a9431929e7fa81432c8bc8 899 kind=0
-module value value.wasm sha256:f7585382ff87d09c9e5a06640c368e271a16eff818e5283f95968e0f2e74860e 478 kind=2
+module value value.wasm sha256:1d48bda795b29f2ded4e164a0fb71cd0c3c45063530bd51f52581bc77bc3381a 521 kind=2
 module meta.1 meta.1.wasm sha256:d96000d716e2079f048992f0a38c185ba02b20475e8188092f43bba7a3f2a37f 704 kind=0
-module fn fn.wasm sha256:ea6d83b61b73e38ff31e202aa1b098adf08a300b8069ade1161ef3a1863bd7ea 45946 kind=1 arity=67
+module fn fn.wasm sha256:eb2cfb65311fa2eed91352efb73ed8a1bb156f30f4b5e2887dd6a3035180fe88 45950 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,9 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/write-node!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/write-node!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -136,4 +138,4 @@ inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/typed-index
 inline eve.flat.chunk/typed-shape
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

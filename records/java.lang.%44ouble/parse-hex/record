@@ -3,21 +3,21 @@ name java.lang.Double/parse-hex
 source src/java/lang/Double.vs
 span sha256:dc835fe2885673304f9a4b610c32de41b4c74bba65d226ea8025aa45e5366dd4 1848
 order 1000000
-module fn fn.wasm sha256:8e096bffb340bcb36b2a909a300b9a28f976808a2f1e291534120eec73be0977 10684 kind=1 arity=65
+module fn fn.wasm sha256:d27c12b87390686a06a9b9cc90d7f0c24542ec1b6d28bf2a179bee5060a9b090 12261 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
 leaf fn 3 "identity"
 leaf fn 4 "count"
 leaf fn 5 "clo-c2e89f429b7376c1"
-leaf fn 6 "values-equal"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "less-or-equal"
-leaf fn 9 "java.lang.Character/digit-zeros"
-leaf fn 10 "nth"
+leaf fn 6 "nth"
+leaf fn 7 "values-equal"
+leaf fn 8 "greater-or-equal"
+leaf fn 9 "less-or-equal"
+leaf fn 10 "java.lang.Character/digit-zeros"
 leaf fn 11 "less-than"
 leaf fn 12 "values-not-equal"
 leaf fn 13 "vs.core/rt-dbl"
 leaf fn 14 "vs--neg-zero"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

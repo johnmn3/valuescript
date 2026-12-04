@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/ATOM_TABLE_START
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:0539313bd050520d914a16e5d0f9b2a7d7ebdb42d86738c7f03e4ee93525f051 81
-module value value.wasm sha256:0c188c857f1dea3c09ed7501dd56b9ff87a3c6982776e819061d1aff345b5406 635 kind=2
+module value value.wasm sha256:3a8a320b2636ac132cb8fd1a9aeb106d34df615c12920ff4f497059623daa053 639 kind=2
 module meta meta.wasm sha256:3c71d24f24eb03c1eac13cf7175428730b1709c38b0d7081eee2a2d6f052b55b 724 kind=0
 leaf value 0 "eve.deftype-proto.data/ATOM_TABLE_START"
 leaf value 1 "eve.deftype-proto.data/ATOM_TABLE_HEADER_START"
@@ -23,4 +23,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

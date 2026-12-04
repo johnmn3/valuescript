@@ -3,9 +3,8 @@ name eve.core/-chunked-first
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:943d31e525b42509b305b880b1ccc71e0a93dc2acbc4512ca4fcc75994eae59b 72
 order 1000000
-module fn fn.wasm sha256:25f27c244f91b980aacfa1e0d479737011ac26cb9880500f1671975c17a68c1f 521 kind=1 arity=65
+module fn fn.wasm sha256:0c9d09f9aac9dc18d16e97e0da96b630d561aead719b5288db3b4eb8ad95dbb8 498 kind=1 arity=65
 leaf fn 0 "eve.core/IChunkedSeq--vs-t--chunked-first"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

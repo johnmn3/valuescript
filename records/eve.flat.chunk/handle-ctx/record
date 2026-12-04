@@ -3,11 +3,11 @@ name eve.flat.chunk/handle-ctx
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:416f681651b8f505ef546fc3d7a4ceff40f855b1ef16c799194091048b11ee33 31
 module meta meta.wasm sha256:2c9ca33ff3ce10cdb9d382fe1207e4b6d7e360272b282d1e50725aaed2228928 725 kind=0
-module value value.wasm sha256:84e12597befde7ff6fc48faebd0b9250285a48bc0117f6dda7e4c50f41ee1951 477 kind=2
+module value value.wasm sha256:64d90a478f794e7aab263effe2cb5c39d1054ec9bbbf1545a51a15ebbe8d6c72 520 kind=2
 module meta.1 meta.1.wasm sha256:601006f5dafe7912890a9e6175b53f0a6b9798eaa78b22b31e480372c3dd319a 702 kind=0
-module value.1 value.1.wasm sha256:84e12597befde7ff6fc48faebd0b9250285a48bc0117f6dda7e4c50f41ee1951 477 kind=2
+module value.1 value.1.wasm sha256:64d90a478f794e7aab263effe2cb5c39d1054ec9bbbf1545a51a15ebbe8d6c72 520 kind=2
 module meta.2 meta.2.wasm sha256:601006f5dafe7912890a9e6175b53f0a6b9798eaa78b22b31e480372c3dd319a 702 kind=0
-module fn fn.wasm sha256:eeb80a2adf33b47498d2af67afa5175f22757c83b6d091f82b9f076430cbe6ce 517 kind=1 arity=65
+module fn fn.wasm sha256:d332b4a42fbb430b6071f9d7c707213afa21f1f7068df3d98fdb41d1e69787a1 494 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/handle-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,9 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/handle-ctx"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/handle-ctx"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -36,7 +38,9 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.flat.chunk/handle-ctx"
-leaf value.1 1 "vs.core/rt-def-set!"
+leaf value.1 1 "vs.core/rt-var-of-fn"
+leaf value.1 2 "vs.core/rt-var-root"
+leaf value.1 3 "vs.core/rt-def-set!"
 leaf meta.2 0 "eve.flat.chunk/handle-ctx"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -50,8 +54,7 @@ leaf meta.2 9 "zipmap"
 leaf meta.2 10 "merge"
 leaf meta.2 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.flat.chunk/-hctx
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

@@ -3,9 +3,8 @@ name eve.deftype-proto.data/-as-double-array
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:27cb080b7682cfea79b31260a7d61d14e968e136a6b0abd8e0a9ad5fc54ddf8e 435
 order 1000000
-module fn fn.wasm sha256:b994169863f448e4ac1e388569e131e745c3f52957219f5eff2696916a1ef474 537 kind=1 arity=65
+module fn fn.wasm sha256:150f35b232fc9cf5ea8cfa193503481b3ecbef9dbb90349b474da990aa21463b 514 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IBulkAccess--vs-t--as-double-array"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

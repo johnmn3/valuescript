@@ -3,7 +3,7 @@ name java.util.Arrays/copyOfRange
 source src/java/util/Arrays.vs
 span sha256:06d27e60c950bae0c794651c3196a59f094212d631b78be2bc7991dcf4cd489e 491
 order 1000000
-module fn fn.wasm sha256:413c8e24cfc08ec9e723cdb1cd481b3755f37fdf1cc8358cf280c2d4381efe22 2111 kind=1 arity=67
+module fn fn.wasm sha256:ad27d8c528352f5ba9834529ded0b4d4339fd951696b547042a2cb5ecf42a45e 2587 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -22,17 +22,19 @@ leaf fn 14 " > "
 leaf fn 15 "java.lang.IllegalArgumentException"
 leaf fn 16 "java.util.Arrays/-default-of"
 leaf fn 17 "make-array"
-leaf fn 18 "clo-4346e6e9fefe0816"
+leaf fn 18 "clo-856fe42167d75eb8"
 leaf fn 19 "range"
 leaf fn 20 "map"
 leaf fn 21 "vector"
 leaf fn 22 "lookup-value"
 leaf fn 23 "map-indexed"
-leaf fn 24 "seq"
-leaf fn 25 "first"
-leaf fn 26 "second"
-leaf fn 27 "aset"
-leaf fn 28 "next"
-leaf fn 29 "vs.core/rt-drop-own"
+leaf fn 24 "vs.core/rt-kvec?"
+leaf fn 25 "seq"
+leaf fn 26 "first"
+leaf fn 27 "nth"
+leaf fn 28 "second"
+leaf fn 29 "aset"
+leaf fn 30 "next"
+leaf fn 31 "vs.core/rt-drop-own"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

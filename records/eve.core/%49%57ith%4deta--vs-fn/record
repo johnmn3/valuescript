@@ -3,7 +3,7 @@ name eve.core/IWithMeta--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:61678c47509d39d2c959378c8a2b2cfda7d1acb5bb8169a601bdd72b21cbb5d1 45
 order 1000000
-module fn fn.wasm sha256:bbc9abdfe2d7110d95e0dbf5c2c4f152f69d5bc3724e67a1d78312ac54175613 5498 kind=1 arity=66
+module fn fn.wasm sha256:6717459220e4f65a739cccc3904c9b64a210d7a757c9ec75db909e16d79776f2 5502 kind=1 arity=66
 leaf fn 0 "eve.core/IWithMeta"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

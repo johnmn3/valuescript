@@ -3,7 +3,7 @@ name eve.encoding/i32s->bytes-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:5d93fcfd1735d09ca85e1727844420551a2b54ea7c0cf5200fd41adf9e561ed0 235
 module meta meta.wasm sha256:ae846371095fb91c5429f775816f0c64499628816a2cdd8a44c1c65e53b02c9e 730 kind=0
-module fn fn.wasm sha256:3127c7e194f79f5ac04973d5304d0865e05d3f1688e0f800de5bbe52e8a82639 2042 kind=1 arity=65
+module fn fn.wasm sha256:4c3cb01c3d3e8e451f58829d9b2f1ba264acfe8e21ab63e4a3a756540b0c6dc8 2046 kind=1 arity=65
 leaf meta 0 "eve.encoding/i32s->bytes-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 10 "vs.core/num-ubyte"
 leaf fn 11 "aset"
 leaf fn 12 "vs.core/num-inc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

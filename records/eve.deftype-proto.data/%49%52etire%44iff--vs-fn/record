@@ -3,7 +3,7 @@ name eve.deftype-proto.data/IRetireDiff--vs-fn
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:d8cbb014155aaa45b05be2c2ce3a8d9507f18e75f9613595a10d6be2d1167ca2 642
 order 1000000
-module fn fn.wasm sha256:eedfff6365568e64ec805fc58cc96a8e0d5a09513d069bc7457d007de0c7d093 5546 kind=1 arity=66
+module fn fn.wasm sha256:bf8e555bfacafe2aa4b8289ed5a62e8af432df169b901b98b4b1fa363b0a34f9 5550 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/IRetireDiff"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

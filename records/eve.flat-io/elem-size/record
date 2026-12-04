@@ -3,7 +3,7 @@ name eve.flat-io/elem-size
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:65d3f144f55721c4998c244a45028c0a4197995f81676026632a9e4088765fee 167
 module meta meta.wasm sha256:49afca085c0c5d20c3de3a31f943c4db144f309d43ba4a2fc42e4112d2e302fe 776 kind=0
-module fn fn.wasm sha256:27ccddda67212308e25fc3552828a1b4423a0901738a31e11b24abb64018da42 1767 kind=1 arity=65
+module fn fn.wasm sha256:230cfdc2f2e21a2faea8393ebb488e6f04fea0eecacc3467c550436ce063ba83 1771 kind=1 arity=65
 leaf meta 0 "eve.flat-io/elem-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 6 "vs.core/rt-kvmap-own"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

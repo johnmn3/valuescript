@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractCollection/__form18
 source src/java/util/AbstractCollection.vs
 span sha256:99e4a4e7787e56ec92fecd9abe4d7b183df90c92af2bdba9e60dfd2dca94ed0a 638
-module meta meta.wasm sha256:d1c692d935e3838e2bb45e4fe48320f0ca21132751ba5ddb1cb2f776ae2f2d21 1199 kind=0
+module meta meta.wasm sha256:ec85af8f3818866b1ae05db39f41cf7050c6ce85e21f6103e964ee5817e39cf3 1199 kind=0
 leaf meta 0 "java.util.AbstractCollection"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -21,7 +21,7 @@ leaf meta 14 "clo-d153fe10e30ad68c"
 leaf meta 15 "iterator"
 leaf meta 16 "clo-9c0b0fdefaa55179"
 leaf meta 17 "forEach"
-leaf meta 18 "clo-24125b9b4bc21f13"
+leaf meta 18 "clo-db0b7efc66b7c65b"
 leaf meta 19 "toString"
 leaf meta 20 "clo-f1b25657f878f24c"
 leaf meta 21 "vs.core/rt-kvmap-own"
@@ -32,4 +32,4 @@ inline java.util.AbstractCollection/-fn1
 inline java.util.AbstractCollection/-items
 inline java.util.Iterator/-over
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

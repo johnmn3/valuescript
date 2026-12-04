@@ -3,7 +3,7 @@ name eve.flat-io/grow!
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:fa17ae5c5a958b2b1dd3d2788ecb5ffd4b578b37dcbecf151abd4b60f6f97966 189
 module meta meta.wasm sha256:b0b21839511ed56dcd4cc27e602944d0e4c8966b3ab3c507e1d2bbc23f7acfc9 788 kind=0
-module fn fn.wasm sha256:7b40b3c89111cbd7cc4d90c5aea941f3cb02ae99170db483552ecb2d5b6b34f7 2755 kind=1 arity=66
+module fn fn.wasm sha256:d96e80d5fe29ad0d4d0a7148d82eb534c7949a77f089cf5b175d1bb059545021 2759 kind=1 arity=66
 leaf meta 0 "eve.flat-io/grow!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 16 "vs.core/rt-drop-own"
 leaf fn 17 "reset!"
 inline eve.encoding/arraycopy
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

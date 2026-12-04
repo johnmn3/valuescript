@@ -3,7 +3,7 @@ name eve.deftype-proto.data/heap-class-growth-total
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:5f6ad3c21bad8d3a0e18fa91d2d31180b0b9e8e578d94668c82cfaad4df9a6a4 910
 module meta meta.wasm sha256:a3e12c68e089149617ab804ef294b56a159c48d1afa58c0c3a16384b58878638 1285 kind=0
-module fn fn.wasm sha256:2279c927d0cc1e6a6184245b7e2682fe84032bbcaadcc66932102272dcc49a62 4881 kind=1 arity=67
+module fn fn.wasm sha256:b200c64fb2dd9e151a179f5036ddb39a1609655e68429e4a4acb8da3773c05c8 4611 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.data/heap-class-growth-total"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,17 +30,9 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.deftype-proto.data/BITMAP_ALIGNMENT"
 leaf fn 7 "vs.core/num-dec"
-leaf fn 8 "\x02:total-bytes"
-leaf fn 9 "\x02:bitmap-offset"
-leaf fn 10 "\x02:bitmap-size"
-leaf fn 11 "\x02:desc-offset"
-leaf fn 12 "\x02:data-offset"
-leaf fn 13 "\x02:total-blocks"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "get"
-leaf fn 16 "vs.core/num-long"
-leaf fn 17 "eve.deftype-proto.data/MAX_HEAP_CLASS_BYTES"
-leaf fn 18 "vs.core/num-le"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "eve.deftype-proto.data/MAX_HEAP_CLASS_BYTES"
+leaf fn 10 "vs.core/num-le"
 inline eve.deftype-proto.data/slab-layout
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

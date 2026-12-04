@@ -4,7 +4,7 @@ source src/java/lang/String.vs
 span sha256:bdf3ad24dd14a42541ba0f961e73692630613fa0e5a5b119cf985c8a59bbd91b 393
 order 1000000
 module fn fn.wasm sha256:a09604b60a897870d69e0896932ea17752428c55105842d7754ef60300bd3e8a 534 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:b3a48379753ac55a96ec7dcda5177c86b2541418999293c77cf81a17ca604d01 2542 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:349a961cbfdaa1659f5408f266b84b634f2885dba2d36d4c2c6f6b30d077afcd 2545 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "java.lang.String/substring*"
@@ -27,12 +27,13 @@ leaf fn.1 15 "subs"
 leaf fn.1 16 "subvec"
 leaf fn.1 17 "lookup-value"
 leaf fn.1 18 "char"
-leaf fn.1 19 "nth"
-leaf fn.1 20 "greater-or-equal"
-leaf fn.1 21 "less-or-equal"
-leaf fn.1 22 "conj"
-leaf fn.1 23 "vs.core/rt-supersede"
-leaf fn.1 24 "map"
-leaf fn.1 25 "apply"
+leaf fn.1 19 "transient"
+leaf fn.1 20 "persistent!"
+leaf fn.1 21 "nth"
+leaf fn.1 22 "greater-or-equal"
+leaf fn.1 23 "less-or-equal"
+leaf fn.1 24 "conj!"
+leaf fn.1 25 "map"
+leaf fn.1 26 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

@@ -3,11 +3,10 @@ name eve.flat.chunk/node-digest-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 order 1000000
-module fn fn.wasm sha256:9dfb07e30e177d0e32759f097ff3c6d3490925824f850e4030fc1c901ba71ea4 610 kind=1 arity=65
+module fn fn.wasm sha256:46b5135df5370b6151d3e8738c202938365727e8bff5d233b25f24319d163b1a 583 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IHandlePos--vs-t--hctx"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.flat.chunk/IHandlePos--vs-t--hoff"
-leaf fn 4 "eve.flat.chunk/handle-digest"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf fn 3 "eve.flat.chunk/handle-digest"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

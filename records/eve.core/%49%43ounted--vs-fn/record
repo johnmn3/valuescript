@@ -3,7 +3,7 @@ name eve.core/ICounted--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:829e7989c3da5ee70d699aa6e5c483f6e877d69d517c0214ffb90811f8b0e473 38
 order 1000000
-module fn fn.wasm sha256:7f87345fed3717c98500bad652e48fd2bdfecf53af80371ef1666d6e670e5594 5495 kind=1 arity=66
+module fn fn.wasm sha256:446f7a043a404ef2de16842cf5a963db7a74a577fe279a68ef4b5548f54549ec 5499 kind=1 arity=66
 leaf fn 0 "eve.core/ICounted"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

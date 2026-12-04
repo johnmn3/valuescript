@@ -3,7 +3,7 @@ name eve.net.xxh3/len129to240
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:75f3bbc08b160997c86fb603ef1b7dadaa05ba61e1896a61e06ce5be021cbd54 499
 module meta meta.wasm sha256:0cb299ec8effe6f9e6c26df7b7943bedd9e5044f6369070b0c7ba19d7d1c6885 800 kind=0
-module fn fn.wasm sha256:b6e31a5cbf2e4e362445d79f625271fbaf7948a00b95c5a7a334de168197b95c 2420 kind=1 arity=66
+module fn fn.wasm sha256:1056c0c744cb80fc63ff9bba2e0c385a7b23fc066f1d69048a3e76d33c2e016c 2387 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/len129to240"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,8 +44,9 @@ leaf fn 20 "identity"
 leaf fn 21 "eve.net.xxh3/P64-4"
 leaf fn 22 "eve.net.xxh3/P64-2"
 leaf fn 23 "vs.core/num-dec"
+leaf fn 24 "vs.core/rt-lng-bits"
 inline eve.net.u64/from-int
 inline eve.net.u64/neg
 inline eve.net.xxh3/finish-mid
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

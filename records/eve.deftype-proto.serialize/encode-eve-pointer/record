@@ -2,10 +2,12 @@ vs-record 1
 name eve.deftype-proto.serialize/encode-eve-pointer
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:b428aa11a69ad535f4f61dbe91fe22ed29739297401f0ac944f40eb5b0cfc121 28
-module value value.wasm sha256:30ed3d22bba14d0e258d2cd4b4ea9c7f8c973c38af17e7ee5b88670436887600 498 kind=2
+module value value.wasm sha256:102ac8b5915a25cc08005aa25638974f8cf01a4adf212500243385fe1ed3f5e1 541 kind=2
 module meta meta.wasm sha256:09f344841b6ba4f5f4bb9da967d7b85493bc7f2f7eb8f6604af35f795da352ca 744 kind=0
 leaf value 0 "eve.deftype-proto.serialize/encode-eve-pointer"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.serialize/encode-eve-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,4 +21,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

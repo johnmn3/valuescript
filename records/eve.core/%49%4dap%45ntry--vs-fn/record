@@ -3,7 +3,7 @@ name eve.core/IMapEntry--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:70b7cfdd201d23b95f2fec9c9d1c9b2eb0acf65b162b8904f55a0ce6b7c073e9 51
 order 1000000
-module fn fn.wasm sha256:63100f9e9fc5c0750229f25efc0957bb7b41117625ca67ce7c9cfbbd50385137 5498 kind=1 arity=66
+module fn fn.wasm sha256:faf299729c16320136c0f40aec5449b6a3351e4aca4bfbf602e39982955a925d 5502 kind=1 arity=66
 leaf fn 0 "eve.core/IMapEntry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

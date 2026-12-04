@@ -3,7 +3,7 @@ name eve.flat.chunk/IFlatDigest--vs-fn
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1bd6736410b8c7db3ff6c64838306061b66fffd012a5dcf1f59d3e6e33a2bb4d 39
 order 1000000
-module fn fn.wasm sha256:4fa40c31ce92e45ab22817bfdad288a06ce5fd61cb6437d86fd19708547ff7a1 5522 kind=1 arity=66
+module fn fn.wasm sha256:f6ab93dd38113f920aedb6e60fda2a67a71e1afc54b9c11ca0a9c7a30b5e4cb1 5526 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IFlatDigest"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

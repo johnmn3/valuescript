@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c27fd07e030ec890
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-c27fd07e030ec890 clo-c27fd07e030ec890.wasm sha256:0b2dec9d644b4fa00b2c480cf9405d93e7be3936ad8124f6bf72bd983a2bb77e 605 kind=1 cid=clo-c27fd07e030ec890 capc=0 argc=3 arity=67
+leaf clo-c27fd07e030ec890 0 "eve.flat.chunk/assocN-flat"
+leaf clo-c27fd07e030ec890 1 "lookup-value"
+leaf clo-c27fd07e030ec890 2 "vs.core/num-long"
+layout value collection
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

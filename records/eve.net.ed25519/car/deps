@@ -1,6 +1,8 @@
 assoc
+clojure.core/conj!
 clojure.core/merge
-conj
+clojure.core/persistent!
+clojure.core/transient
 eve.net.ed25519/fdiv
 list
 nth

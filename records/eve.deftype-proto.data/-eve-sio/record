@@ -3,9 +3,8 @@ name eve.deftype-proto.data/-eve-sio
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1fef8481871623f941a73134e2e4542e19a173a347cf2f1c1b4cd7c5ecf6cab1 223
 order 1000000
-module fn fn.wasm sha256:7bb109e486d5c7de010e29da48e1e70070cb0ab42c4ec78c36f0adcf48db65dd 525 kind=1 arity=65
+module fn fn.wasm sha256:43a622c55be5461f497620e566600a4623792b0449a8e98478210ab6be948eeb 502 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

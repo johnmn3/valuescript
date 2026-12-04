@@ -3,9 +3,8 @@ name eve.core/-assoc
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:68c0a415b3ea7d1c299fd0a2051bb0e9010c0c9b3e14ca9248bec9ab34140e6f 72
 order 1000000
-module fn fn.wasm sha256:1f5c8ec7b8f37af96f585f65624d3b7377a3addadc561921dd2a1867a9b804c8 580 kind=1 arity=67
+module fn fn.wasm sha256:be7340a270d9ac2bb6d7e749b58e6a1de33a16f8122c6c3f9c866411cc8fa741 557 kind=1 arity=67
 leaf fn 0 "eve.core/IAssociative--vs-t--assoc"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

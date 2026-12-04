@@ -3,9 +3,8 @@ name eve.core/-dissoc!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
 order 1000000
-module fn fn.wasm sha256:6c470d02c53a0ca0384b699d40fa32f329730297636fc228c47a818a71c15eae 546 kind=1 arity=66
+module fn fn.wasm sha256:23a2853952eebeb93b033e8de34f31e45ee62a3d8f47436a5bd08f1d172c225e 523 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientMap--vs-t--dissoc!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

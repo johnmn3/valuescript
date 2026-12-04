@@ -3,7 +3,7 @@ name eve.core/ITransientSet--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:ca2695e72bcadf35e5b6045ad67ecc8bbd0a8b17a0f913bd0b0cb5c687de2019 49
 order 1000000
-module fn fn.wasm sha256:411c655ed6e439e172ead8f85b562a66b2f3c71e6109818101acc34ee87c9994 5510 kind=1 arity=66
+module fn fn.wasm sha256:a4339c9388b06e4a61652b1550bfe4dacdee964b3b48016ffa02e5cf5b08cca1 5514 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientSet"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

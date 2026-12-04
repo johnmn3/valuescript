@@ -3,7 +3,7 @@ name eve.codec/check-symbol-len!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:3994448332ea1959463e26f1f17ac892bf22cecd7182f6c2cd6b9be855912dd5 396
 module meta meta.wasm sha256:2486f51993e73570a7da7294d5bc35931f0d940c2a8f9cad271108699e3c22bf 1044 kind=0
-module fn fn.wasm sha256:8a8407fbecfb791a48dfd0c045ee8bc68d023f3383c79a477a9eaf955fa1fa4f 1046 kind=1 arity=66
+module fn fn.wasm sha256:a741c5a7718873e7f59203c66326049d5c67aa4e844706759490109e22c079ff 1050 kind=1 arity=66
 leaf meta 0 "eve.codec/check-symbol-len!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 5 "throw-error"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-long"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

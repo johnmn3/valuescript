@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.data/ROOT_FILE_SIZE_V2
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:18e91d752817ae29529bff8ecfa35c28a2340c2eb8dd9b69de0c981303922bbd 88
-module value value.wasm sha256:8755dd41abfba9f84fe1a8966274adc785c3422ecab6e65fe6fe3b757df3fba9 695 kind=2
+module value value.wasm sha256:eb81a9b57e140b0f621a482f247dd2b4597d86685dee6b6c8405c644892cc46a 699 kind=2
 module meta meta.wasm sha256:377a9b2d6a98e7b23ccaa657c679616fb03451387d1c392cb6ddcdd755f5517d 726 kind=0
 leaf value 0 "eve.deftype-proto.data/ROOT_FILE_SIZE_V2"
 leaf value 1 "eve.deftype-proto.data/ATOM_TABLE_START"
@@ -25,4 +25,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

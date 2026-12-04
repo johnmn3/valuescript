@@ -3,7 +3,7 @@ name java.lang.String/trim-by
 source src/java/lang/String.vs
 span sha256:62562f3552774d8ad04384ea81d48b1378f7c802b170f735f0105030d541f904 482
 order 1000000
-module fn fn.wasm sha256:ff16b37311487d751ef91454ce5611304fe9c1fabc25ff33dbbab18f8c788e3f 3295 kind=1 arity=68
+module fn fn.wasm sha256:5d17ddc27e4d0fba54996b569fd1173297ade523e5842e91a606b08f975f670d 3298 kind=1 arity=68
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "less-than"
@@ -16,11 +16,12 @@ leaf fn 8 "subvec"
 leaf fn 9 "str"
 leaf fn 10 "lookup-value"
 leaf fn 11 "char"
-leaf fn 12 "greater-or-equal"
-leaf fn 13 "less-or-equal"
-leaf fn 14 "conj"
-leaf fn 15 "vs.core/rt-supersede"
-leaf fn 16 "map"
-leaf fn 17 "apply"
+leaf fn 12 "transient"
+leaf fn 13 "persistent!"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "less-or-equal"
+leaf fn 16 "conj!"
+leaf fn 17 "map"
+leaf fn 18 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

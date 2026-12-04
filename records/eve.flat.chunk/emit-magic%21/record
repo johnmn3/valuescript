@@ -3,7 +3,7 @@ name eve.flat.chunk/emit-magic!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a0d2f6fb47a26d0eb9f32a464f35f87e55fcab78f6fa542479116a9a42017251 57
 module meta meta.wasm sha256:8e1cdbe54f735756916e6f887580cc72ae08bdf87f4a33b5c8aa798343e7a40d 788 kind=0
-module fn fn.wasm sha256:8f97208f42e1fb20851a25add43feb5e318b5e783d832a52a694dc418b6996d5 2825 kind=1 arity=65
+module fn fn.wasm sha256:500b122a22353c333029502c93539186eb769c210e1a553e7fae466413ea0298 2829 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/emit-magic!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 23 "vs.core/num-bnot"
 leaf fn 24 "vs.core/num-ubyte"
 inline eve.flat-io/buf-bytes
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

@@ -3,7 +3,7 @@ name eve.net.bytes/hex
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:5149a3227c9ac956c80018afb7eac03e37aa30411a80aad95455e4dad9e2cac0 173
 module meta meta.wasm sha256:e99c1163342040f0697c18d977c945ee9055b04d089cccc314db5ff284eb7706 862 kind=0
-module fn fn.wasm sha256:f3d969ca11fc62940195ee0e85beaf7b7981dcb094849540edbd9e93c5403b99 1737 kind=1 arity=65
+module fn fn.wasm sha256:ea867d1b9b8e78a4e70ac684d20c56b23d7f7adc37136dc0173c3c644a1dd3ed 2477 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,22 +23,23 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/bytes->hex"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "alength"
-leaf fn 3 "vs.core/rt-scope-open-mark"
-leaf fn 4 "transient"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "eve.encoding/HEX2"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.core/num-double"
+leaf fn 3 "str"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "transient"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "eve.encoding/HEX2"
 leaf fn 11 "aget"
-leaf fn 12 "vs.core/num-bnot"
+leaf fn 12 "vs.core/rt-long-of"
 leaf fn 13 "nth"
 leaf fn 14 "conj!"
-leaf fn 15 "str"
-leaf fn 16 "persistent!"
-leaf fn 17 "apply"
-leaf fn 18 "eve.net.bytes/hex-portable"
+leaf fn 15 "persistent!"
+leaf fn 16 "apply"
+leaf fn 17 "eve.net.bytes/hex-portable"
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "vs.core/num-bnot"
 inline eve.encoding/bytes->hex
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

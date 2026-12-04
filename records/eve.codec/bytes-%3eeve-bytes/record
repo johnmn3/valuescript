@@ -3,7 +3,7 @@ name eve.codec/bytes->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:2802c4d0c6e3289e88166ec40661bd3d4f3ef499963791b53f973ac7c3544194 498
 module meta meta.wasm sha256:629f30efa14b40fc1d60c14e6a5092149c31f1691835becfbee0709c115aabdb 979 kind=0
-module fn fn.wasm sha256:a10686c5e52e6731aaa71df9b17fb5c35f1a1930f7fd0511086509b241624115 3565 kind=1 arity=65
+module fn fn.wasm sha256:843cc1e631fbd13da875af7a1f0f3338170bbab657c2a43e986e665b144126ed 3569 kind=1 arity=65
 leaf meta 0 "eve.codec/bytes->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 19 "vs.core/rt-drop-own"
 inline eve.codec/varint-len
 inline eve.encoding/arraycopy
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
