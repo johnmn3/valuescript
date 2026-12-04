@@ -124,6 +124,9 @@ these steps in order, stops at the first red with its log named, and nothing els
 A landing whose change is records only costs [price:landing-records]; one that changes a kernel input costs
 [price:landing-kernel].
 
+Tier 2 (`docs/maintenance.md`) then reads the installed pair before it is pushed: `scripts/gate-battery`
+[price:battery], then `scripts/host-smoke` [price:host-smoke]. A red gate stops the push and is fixed at its producer.
+
 **The kernel's build mode — three legs, one flag name, one census each.** `KERNEL_KEYSTREAM` is not one setting.
 It is read in three places, by three separate invocations, and each decides a different artifact's mode:
 
