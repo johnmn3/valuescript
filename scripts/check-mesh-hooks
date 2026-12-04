@@ -13,6 +13,12 @@
 #   no `prog-h-*` helper row is named as a fn VALUE (L06 round 3, N-nil2): such a row has no public name, and used as a value
 #   it is a nil fn through a link (MEASURED 2026-10-14 on chain15's gen2: `(mapv prog-h-future-join [1 2])` NullPointerException).
 #   A value use is an occurrence of the symbol whose previous non-blank character is not `(` and which is no defn/declare name.
+#   The rule reads fn rows only (a `defn`/`defn-` of the name): a `def` row is a value (an atom, a number), its symbol is
+#   read, not called, and the read works through a link (MEASURED 2026-12-04 over the shipped pair 001bb637, a program
+#   compiled by `vs compile` and linked over the core: prog-h-lin-none (`(merge-with vector {:a nil} {:a 2})` → {:a [nil 2]}),
+#   prog-h-fold-cache (`(fold-cache-arm!)` then `(fold + (vec (range 1000)))` → 499500), prog-h-c9-lim52 / -nlim52
+#   (`(* 4503599627370496 2)` → 9007199254740992, its negation likewise), prog-h-vsum-floor (`(reduce + (vec (range
+#   40000)))` → 799980000), prog-h-fold-floor (`(fold + (vec (range 100000)))` → 4999950000)).
 # Prints `CHECK-MESH-HOOKS: <file> hooks=<n> callers=<k> -> OK|FAILED` per file; exit 0 OK, 1 a rule failed, 2 usage.
 # python3 only; reads transform.py's tables and corpus-emit's top-level form reader.
 import importlib.machinery, importlib.util, os, re, sys
@@ -121,14 +127,15 @@ for ns, rel in FILES.items():
             ncallers += 1
             if not re.search(SYM.format(re.escape(h)), cf[0]):
                 errs.append(f'HOOK_CALLERS names {cq} as a caller of {h}, but its body does not name {h}')
-    # no prog-h-* helper row as a fn value
+    # no prog-h-* helper FN row as a fn value (a def row is a value, read through a link like any def)
+    fnrows = {m.group(1) for _, f in forms for m in [re.match(r"\(defn-?\s+(prog-h-[\w\-?!*<>=+&%$]*)", f)] if m}
     nvalue = 0
     for off, f in forms:
         if f.startswith('(declare'):
             continue
         for m in re.finditer(r'(?<![\w\-?!*<>=/.+&%$])prog-h-[\w\-?!*<>=+&%$]*', f):
             before = f[:m.start()].rstrip()
-            if before.endswith('(') or re.search(r'\((defn-?|defmacro|def)$', before):
+            if before.endswith('(') or re.search(r'\((defn-?|defmacro|def)$', before) or m.group(0) not in fnrows:
                 continue
             nvalue += 1
             errs.append(f'{m.group(0)} is named as a fn VALUE at line {line(off) + f[:m.start()].count(chr(10))}: a prog-h-* row '

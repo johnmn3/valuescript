@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""known-gaps — maintenance mode's known-gap report (docs/maintenance.md, tier 3): what the language declares it does not
+do yet, read from the three lists that declare it, each entry with its reason. A report to burn down, not a gate: it
+exits 0 whatever it reads, and 2 only when a list is missing or unreadable. The gates that hold each list exact are
+elsewhere (check-unresolved-callees, check-core-roster); this prints what they hold.
+
+  .unresolved-callees     the call sites the shipped builder binds to a name-throwing stub, by class (HOST, TREE, …)
+  .core-roster-unserved   the core-var roster rows no static layer serves: `no-member` rows are open defects (a call
+                          RUN-TRIPs), `resolves` rows are served by a table the static layers do not read
+  test-xfail/             the red-by-design test files, by area, with the gap ids each names on its `;; gaps:` line
+
+  scripts/known-gaps            the report
+  scripts/known-gaps --counts   one line per list: its totals only
+python3 only; reads the working tree."""
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def die(msg):
+    print('known-gaps: ' + msg, file=sys.stderr)
+    sys.exit(2)
+
+
+def read(rel):
+    p = os.path.join(VS, rel)
+    if not os.path.isfile(p):
+        die('%s is missing' % rel)
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+def unresolved():
+    rows = []
+    for line in read('.unresolved-callees').split('\n'):
+        if not line.strip() or line.startswith(';;'):
+            continue
+        name, _, why = line.partition('#')
+        cls = (why.strip().split() or ['?'])[0]
+        rows.append((name.strip(), cls, why.strip()[len(cls):].strip()))
+    return rows
+
+
+def roster():
+    rows = []
+    for line in read('.core-roster-unserved').split('\n'):
+        if not line.strip() or line.startswith('#'):
+            continue
+        parts = line.split('\t')
+        rows.append((parts[0], parts[1] if len(parts) > 1 else '?', parts[2] if len(parts) > 2 else ''))
+    return rows
+
+
+GAPS = re.compile(r';;\s*gaps:\s*([^·\n]*)')
+
+
+def xfail():
+    root = os.path.join(VS, 'test-xfail')
+    if not os.path.isdir(root):
+        die('test-xfail/ is missing')
+    areas = defaultdict(list)
+    for area in sorted(os.listdir(root)):
+        d = os.path.join(root, area)
+        if not os.path.isdir(d):
+            continue
+        for dirpath, _dirs, files in os.walk(d):
+            for fn in sorted(files):
+                if not re.search(r'_test\.(vs|cljs|clj|cljc)$', fn):
+                    continue
+                with open(os.path.join(dirpath, fn), encoding='utf-8', errors='replace') as f:
+                    head = ''.join(f.readline() for _ in range(15))
+                m = GAPS.search(head)
+                ids = m.group(1).split() if m else []
+                areas[area].append((os.path.relpath(os.path.join(dirpath, fn), VS), ids))
+    return areas
+
+
+def main(argv):
+    counts_only = argv[1:] == ['--counts']
+    if argv[1:] and not counts_only:
+        print('usage: known-gaps [--counts]', file=sys.stderr)
+        return 2
+    u, r, x = unresolved(), roster(), xfail()
+    ucls = Counter(c for _, c, _ in u)
+    rver = Counter(v for _, v, _ in r)
+    nx = sum(len(v) for v in x.values())
+    gap_ids = Counter(i for files in x.values() for _, ids in files for i in ids)
+    print('KNOWN-GAPS unresolved-callees=%d (%s) · core-roster-unserved=%d (%s) · test-xfail=%d files in %d areas, %d gap ids'
+          % (len(u), ' '.join('%s %d' % kv for kv in sorted(ucls.items())), len(r),
+             ' '.join('%s %d' % kv for kv in sorted(rver.items())), nx, len(x), len(gap_ids)))
+    if counts_only:
+        return 0
+    print('\n== .unresolved-callees — call sites bound to a name-throwing stub, by class')
+    for cls in sorted(ucls):
+        print('  %s (%d)' % (cls, ucls[cls]))
+        for name, c, why in u:
+            if c == cls:
+                print('    %s%s' % (name, ('  — ' + why) if why else ''))
+    print('\n== .core-roster-unserved — roster rows no static layer serves')
+    for v in sorted(rver):
+        print('  %s (%d)%s' % (v, rver[v], '  — open: a call RUN-TRIPs' if v == 'no-member' else ''))
+        for name, vv, out in r:
+            if vv == v:
+                print('    %-28s %s' % (name, out[:110]))
+    print('\n== test-xfail/ — red-by-design tests, by area (the ids on each file\'s `;; gaps:` line)')
+    for area in sorted(x):
+        files = x[area]
+        ids = Counter(i for _, fids in files for i in fids)
+        print('  %s (%d file%s)%s' % (area, len(files), '' if len(files) == 1 else 's',
+                                       ('  gaps: ' + ' '.join(sorted(ids))) if ids else ''))
+    unnamed = [p for files in x.values() for p, ids in files if not ids]
+    if unnamed:
+        print('  %d file(s) carry no `;; gaps:` line:' % len(unnamed))
+        for p in unnamed[:20]:
+            print('    ' + p)
+        if len(unnamed) > 20:
+            print('    … %d more' % (len(unnamed) - 20))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

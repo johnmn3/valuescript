@@ -70,14 +70,18 @@
 set -uo pipefail
 VSROOT="$(cd "$(dirname "$0")/.." && pwd)"          # …/vs
 REPO="$(git -C "$VSROOT" rev-parse --show-toplevel)"
-WASM_REL="vs/src/vs/kernel/wasm/valuescript.wasm"
-MANIFEST_REL="vs/src/vs/kernel/wasm/valuescript.manifest.json"
+# P — where the language tree sits in its repository: "" in its own repository (since 2026-11-17), "vs/" nested; every
+# git path below is P-relative, read from git rather than assumed
+P="$(git -C "$VSROOT" rev-parse --show-prefix)"
+export ARTIFACT_FRESHNESS_PREFIX="$P"
+WASM_REL="${P}src/vs/kernel/wasm/valuescript.wasm"
+MANIFEST_REL="${P}src/vs/kernel/wasm/valuescript.manifest.json"
 # A rev from before the rename wave holds these bytes under their pre-rename names (vs1.wasm, vs1.manifest.json):
 # --rev measures them there, and the self-test finds the landing commit across the rename (a pure rename lands nothing).
-PRE_RENAME_WASM_REL="vs/src/vs/kernel/wasm/vs1.wasm"
-PRE_RENAME_MANIFEST_REL="vs/src/vs/kernel/wasm/vs1.manifest.json"
+PRE_RENAME_WASM_REL="${P}src/vs/kernel/wasm/vs1.wasm"
+PRE_RENAME_MANIFEST_REL="${P}src/vs/kernel/wasm/vs1.manifest.json"
 # the thirteen corpus files (vs/docs/build.md): `manifest digests` reads the members' forms from them, extracted at <rev>
-CORPUS="vs/src/vs/reader.vs vs/src/vs/ir.vs vs/src/vs/analyzer_scope.vs vs/src/vs/macros.vs vs/src/vs/analyzer.vs vs/src/vs/core.vs vs/src/vs/jit/wasm_numtype.vs vs/src/vs/jit/wasm_builder.vs vs/src/vs/jit_wasm.vs vs/src/vs/jit/runtime_abi.vs vs/src/vs/compiler_utils.vs vs/src/vs/wasm/backend.vs vs/src/vs/wasm/encode.vs"
+CORPUS="${P}src/vs/reader.vs ${P}src/vs/ir.vs ${P}src/vs/analyzer_scope.vs ${P}src/vs/macros.vs ${P}src/vs/analyzer.vs ${P}src/vs/core.vs ${P}src/vs/jit/wasm_numtype.vs ${P}src/vs/jit/wasm_builder.vs ${P}src/vs/jit_wasm.vs ${P}src/vs/jit/runtime_abi.vs ${P}src/vs/compiler_utils.vs ${P}src/vs/wasm/backend.vs ${P}src/vs/wasm/encode.vs"
 WASMTIME=("${WASMTIME_BIN:-wasmtime}" run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
 REV="HEAD"; REQUIRE=0; SELF_TEST=0
 for a in "$@"; do
@@ -120,14 +124,14 @@ if [ "$SELF_TEST" = "1" ]; then
   if printf '%s' "$l1" | grep -q ' -> FRESH$'; then echo "SELF-TEST 1 PASS: FRESH at the landing commit ${land:0:9}"
   elif [ "$KEPT_ONLY" = 1 ]; then echo "SELF-TEST 1 PASS: at the landing commit ${land:0:9} every clause but the kept one is clean (${r1#ARTIFACT-FRESHNESS-RED: })"
   else echo "SELF-TEST 1 FAIL: $l1 / $r1"; fail=1; fi
-  l2="$(ARTIFACT_FRESHNESS_PERTURB_CORPUS=vs/src/vs/reader.vs "$0" --rev="$land" | grep '^ARTIFACT-FRESHNESS:')"
+  l2="$(ARTIFACT_FRESHNESS_PERTURB_CORPUS=${P}src/vs/reader.vs "$0" --rev="$land" | grep '^ARTIFACT-FRESHNESS:')"
   if printf '%s' "$l2" | grep -q 'corpus-drift files=1 .* -> STALE$'; then echo "SELF-TEST 2 PASS: a new form appended to a corpus file reads STALE"
   else echo "SELF-TEST 2 FAIL: $l2"; fail=1; fi
-  if g cat-file -e "$land:vs/records" 2>/dev/null; then   # records mode (a by-form landing): clause 3 reads definitions
-    l8="$(ARTIFACT_FRESHNESS_PERTURB_COMMENT=vs/src/vs/reader.vs "$0" --rev="$land" | grep '^ARTIFACT-FRESHNESS:')"
+  if g cat-file -e "$land:${P}records" 2>/dev/null; then   # records mode (a by-form landing): clause 3 reads definitions
+    l8="$(ARTIFACT_FRESHNESS_PERTURB_COMMENT=${P}src/vs/reader.vs "$0" --rev="$land" | grep '^ARTIFACT-FRESHNESS:')"
     if printf '%s' "$l8" | grep -q 'corpus-drift files=0 defs=0 '; then echo "SELF-TEST 8 PASS: a comment outside every form is no drift"
     else echo "SELF-TEST 8 FAIL: $l8"; fail=1; fi
-    o9="$(ARTIFACT_FRESHNESS_PERTURB_FORM=vs/src/vs/reader.vs "$0" --rev="$land")"
+    o9="$(ARTIFACT_FRESHNESS_PERTURB_FORM=${P}src/vs/reader.vs "$0" --rev="$land")"
     if grep -q 'corpus-drift files=1 defs=1 .* -> STALE$' <<< "$o9" && grep -q '^    CHANGED-DEF vs.reader/' <<< "$o9"; then
       echo "SELF-TEST 9 PASS: an edit inside a form names its definition ($(grep -m1 -o 'CHANGED-DEF [^ ]*' <<< "$o9"))"
     else echo "SELF-TEST 9 FAIL: $(grep '^ARTIFACT-FRESHNESS:\|CHANGED-DEF' <<< "$o9")"; fail=1; fi
@@ -236,7 +240,7 @@ else: print("ok")' "$TMP/core" "$WSHA")"
     drop=()
     if [ "$CORE" = ok ] && python3 -c 'import json, sys; sys.exit(0 if "modules" in json.load(open(sys.argv[1])) else 1)' "$TMP/core/c.manifest.json"; then
       g show "$REV_SHA:${CORE_REL%.wasm}.modules" > "$TMP/core/c.modules" 2>/dev/null \
-        && g show "$REV_SHA:vs/toolchain/core-set.tsv" > "$TMP/derive/core-set.tsv" 2>/dev/null || CORE=missing
+        && g show "$REV_SHA:${P}toolchain/core-set.tsv" > "$TMP/derive/core-set.tsv" 2>/dev/null || CORE=missing
       if [ "$CORE" = ok ]; then
         [ "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["modules"]["sha256"])' "$TMP/core/c.manifest.json")" = "$(sha "$TMP/core/c.modules")" ] || CORE=sidecars
       fi
@@ -277,11 +281,11 @@ fi
 # span of the form it was compiled from against the forms of its source at <rev> (records.py's own scanner)
 LAND="$(g log -1 --format=%H -M100% --diff-filter=AM "$REV_SHA" -- "$MANIFEST_REL" "$PRE_RENAME_MANIFEST_REL")"
 DRIFTMODE=files; : > "$TMP/defdrift"
-if [ -n "$LAND" ] && g cat-file -e "$LAND:vs/records" 2>/dev/null; then
+if [ -n "$LAND" ] && g cat-file -e "$LAND:${P}records" 2>/dev/null; then
   DRIFTMODE=records; mkdir -p "$TMP/rt" "$TMP/landtree"
-  g archive "$LAND" vs/records | tar -x -C "$TMP/rt"
+  g archive "$LAND" ${P}records | tar -x -C "$TMP/rt"
   for f in $CORPUS; do mkdir -p "$TMP/landtree/$(dirname "$f")"; g show "$LAND:$f" > "$TMP/landtree/$f" 2>/dev/null || rm -f "$TMP/landtree/$f"; done
-  python3 - "$VSROOT/toolchain/records.py" "$TMP/rt/vs/records" "$TMP/tree" "$TMP/landtree" $CORPUS > "$TMP/defdrift" <<'EOF' \
+  python3 - "$VSROOT/toolchain/records.py" "$TMP/rt/${P}records" "$TMP/tree" "$TMP/landtree" $CORPUS > "$TMP/defdrift" <<'EOF' \
     || { echo "check-artifact-freshness: the records clause failed" >&2; exit 2; }
 import importlib.util, os, sys
 s = importlib.util.spec_from_file_location('records', sys.argv[1]); R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
@@ -292,7 +296,7 @@ def forms(base, f):
 spans = {}
 for _, _, d in R.all_defs(root):
     r = R.read_record(d)
-    if r['span']: spans.setdefault('vs/' + r['source'], []).append((r['span'].split(':', 1)[1], r['name']))
+    if r['span']: spans.setdefault(os.environ.get('ARTIFACT_FRESHNESS_PREFIX', 'vs/') + r['source'], []).append((r['span'].split(':', 1)[1], r['name']))
 for f in corpus:
     fn, fl = forms(now, f), forms(land, f) or {}
     if fn is None: print(f'FILE {f} absent 0 0'); continue

@@ -18,8 +18,8 @@ says why. It is never weakened to pass.
 | tier | when | what it may need | how it runs |
 | --- | --- | --- | --- |
 | 1 | every commit, and before an agent ends a turn with uncommitted changes | python3, bash, git; seconds; compiles nothing | `.githooks/pre-commit` → `scripts/check-tier1`; the Stop hook in `.claude/settings.json` |
-| 2 | every landing (the shipped pair changes) | the pinned toolchain (`toolchain/pins.tsv`: wasmtime 45.0.1, wabt 1.0.39) | by hand today; `scripts/gate-battery` runs a subset |
-| 3 | periodically, on the box | the toolchain, and minutes to hours | not wired yet (see [Next](#next)) |
+| 2 | after a landing installs the new pair, before it is pushed | the pinned toolchain (`toolchain/pins.tsv`: wasmtime 45.0.1, wabt 1.0.39), Node 24, workerd, Playwright's Chromium | `scripts/gate-battery`, then `scripts/host-smoke` |
+| 3 | periodically, on the box | the toolchain, and about an hour and a half | `scripts/tier3` |
 
 ### Wiring
 
@@ -36,8 +36,7 @@ says why. It is never weakened to pass.
 
 ## Tier 1 — `scripts/check-tier1`
 
-The checks run in parallel. The tier takes 6.7 s on this box; the slowest check is `check-compiler-lints`, at about
-4.5 s.
+The checks run in parallel. The tier takes [price:tier1] on this box; the slowest check is `check-compiler-lints`.
 
 | check | the rule |
 | --- | --- |
@@ -46,62 +45,130 @@ The checks run in parallel. The tier takes 6.7 s on this box; the slowest check 
 | `check-pins` | A pinned tool on PATH reports its pin. An absent tool is printed, not failed. Every version literal in the tooling and the entry docs equals the pin. A line that carries a date is a measurement and keeps its version. |
 | `check-prices` | `toolchain/prices.tsv` is well formed and every row has a receipt. A receipt left in atom.broker at the split is cited pinned: `atom.broker@<commit>:<path>`. `docs/procedure.md` writes durations only as `[price:<leg>]`. |
 | `check-imports` | The shipped builder and core import `wasi_snapshot_preview1` and nothing else. The bytes, the manifests and `docs/abi.md` agree. |
+| `check-header-map` | Every region-0 header word the kernel and the mesh use is registered in `header-map.vs`, with no overlap; a word THE MESH LINK writes (`mesh-global:` in `bake.vs`) is read from the link and is not region 0. Tier 2 runs it `--strict`. |
+| `check-lowering-surface` | Every runtime row a compiler lowering can emit exists at the arity it is emitted at; an emitter intrinsic (`w5-intrinsic-callee?`) is its own provider. |
+| `check-mesh-hooks` | The hooks the mesh's thread transform rewires by name are defined after every caller, and no `prog-h-*` fn row is named as a value. A `def` row is a value and is read through a link like any def. |
+| `check-packed-literals` | Every name the kernel ports build from integers spells a name that exists, including the core vars a corpus file sets with `rt-var-set!`. |
+| `check-dsl-backend-reuse` | The IR → wasm-DSL backend reuses the emitter's analysis by qualified name and copies none of it. |
 | `check-intern-table`, `check-core-roster`, `check-member-arity`, `check-compiler-lints`, `check-extcid-consts`, `check-keep-list`, `check-dsl-one-definition`, `check-symbol-fence`, `check-js-roster` | The compiler's static invariants. Each script's header states its rule. |
 
-## Tier 2 — at a landing
+## Tier 2 — after a landing
 
-These checks need wasmtime or wabt, or they compile with the shipped builder.
+A landing (`docs/procedure.md` §3) installs the new pair and runs its own checks: the records check, the land's checks
+and THE SPEED GATE, and the change's tests. Tier 2 then reads the installed pair before it is pushed, with two
+runners, one after the other: `scripts/gate-battery` ([price:battery]), then `scripts/host-smoke`
+([price:host-smoke]).
 
-| check | the promise or invariant |
+### `scripts/gate-battery`
+
+One row per gate, then `RESULT: GREEN` or `RESULT: RED`, and the freshness line. Gate numbers are names; 1, 4 and 11
+are retired and not reused.
+
+| gate | the promise or invariant |
 | --- | --- |
-| `check-abi` | The shipped artifact exports `memory` and `_start` and carries no custom section. Its table is not a probe's. |
-| `check-artifact-freshness` | The shipped wasm is the build of the current sources. |
-| `check-import-dag`, `dsl-port-gate` | The kernel's imports keep their layers. Each module stays inside the pinned wabt and wasmtime. `dsl-port-gate` produces the modules that `check-import-dag` reads. |
-| `kernel-module-build --check` | Each standalone kernel module with a committed artifact is byte-identical to a fresh build from its source. |
-| `check-core-minimal`, `check-unresolved-callees`, `check-alloc-surface`, `scan-reserved-names` | The shipped core and builder: no compiler members in the core; only the declared stub-bound callees; the allocation surface; reserved names. |
-| `check-header-map`, `check-lowering-surface`, `check-mesh-hooks`, `check-packed-literals`, `check-dsl-backend-reuse` | Python only, but each is RED today (see [Open reds](#open-reds)). Each one moves to tier 1 when it is green. |
-| `toolchain/fixed-point`, `toolchain/speed-gate`, `check-scaling`, `toolchain/check-link-latency.vs` | The compiler rebuilds itself to the same pair, and there is no speed, scaling or link-latency regression. |
-| `toolchain/check-examples.vs`, `toolchain/check-project-paths.vs`, `check-crypto-smoke` | Every example README runs as written, and `deps.edn :paths` work. The claim evaluator, ring signatures and blind ballots refuse forgeries. |
-| `toolchain/check-build-twice.vs`, `check-build-lock.vs`, `check-build-gen-fresh.vs`, `check-caps-drift.vs`, `check-action-key-determinism.vs` | `vs build` for user projects is deterministic. |
-| `check-suite-hygiene` | The suite's hygiene. It needs history back to its base commit (`f3ce8ab3c`), which a shallow clone lacks. |
+| 2 `check-intern-table`, 3 `check-imports`, 6 `check-symbol-fence`, 9 `check-dsl-one-definition`, 14 `check-mesh-hooks`, 15 `check-js-roster` | Shared with tier 1, and read again over the installed pair. |
+| 5 `check-abi` | The shipped artifact exports `memory` and `_start` and carries no custom section. Its table is not a probe's. |
+| 8 `dsl-port-gate`, 7 `check-import-dag` | Each kernel module is emitted from its DSL port and assembled by bake-cut's own wabt call (gate 8, which writes what gate 7 reads). The kernel's imports keep their layers, and each module stays inside the pinned wabt and wasmtime. |
+| 10 `check-core-minimal` | The shipped core carries no member of the compiler's namespaces, and a one-form program links over it within its bound. |
+| 12 `check-unresolved-callees` | The call sites the builder binds to a name-throwing stub are exactly `.unresolved-callees`. |
+| 13 `kernel-module-build --check runtime field_bn254` | Each standalone kernel module with a committed artifact is byte-identical to a fresh build from its source. |
+| 16 `check-scaling` | The mesh's scaling ratio holds (INVALID, not a verdict, when the box is loaded). |
+| 17 `check-crypto-smoke` | The claim evaluator, ring signatures and blind ballots refuse forgeries (eve's smoke set, on babashka). |
+| 18 `check-alloc-surface` | The allocator's free-list and retire bodies are the ones the memory model names. |
+| 19 `scan-reserved-names` | No tracked `.vs` file defines a name the language reserves, asked of the builder's own analyzer. |
+| 20 `check-header-map --strict` | Tier 1's rule, and no RESERVED header row is left without its def. |
 
-Build steps, not drift checks, so they stay where they are:
+The freshness line (`scripts/check-artifact-freshness`) is printed, not gated: the installed pair is the build of the
+tree's records, by definition. Run the script with `--require-fresh` to gate on it.
 
-- `toolchain/kernel-census` and `toolchain/kernel-encode-parity`: `vs build` calls both itself.
-- `toolchain/price-guard`: stops a build leg that runs past 2× its ledger price.
-- The records check: `vs build` ends `stale 0 · doubled 0`.
+### `scripts/host-smoke`
 
-## Open reds
+The shared host programs (`test-hosts/progs/*.vs`) run under the installed pair on every host that runs them, each
+through its host's own acceptance driver, one at a time. The hosts agree when every driver of a program passes,
+because the drivers of one program check the same cases against the same answers.
 
-Measured 2026-12-04 on `claude/admiring-bohr-x0n6ql` (base `8ad17c601`), with python3 3.13 and no wasmtime on the
-box. All five are corpus or tool edits, so each one reaches the shipped pair through a landing (`docs/procedure.md`
-§3). None was fixed in the change that wrote this file.
-
-| check (command) | finding |
+| program | hosts |
 | --- | --- |
-| `bash scripts/check-header-map` | R5: `vs_tcb_base` is a region-0 address used unregistered at `mesh.vs:134` … `:459` (12 sites). |
-| `python3 -I scripts/check-lowering-surface` | 1 failing name. `vs.ThreadUnsafePscr/deopt` and `/promote` are dead sites with no export, reported for when a lowering reaches them. |
-| `python3 -I scripts/check-mesh-hooks` | `core.vs` names `prog-h-*` rows as fn values: `prog-h-fold-deopt-mark`, `prog-h-fold-cache`, `prog-h-c9-lim52`, `prog-h-c9-nlim52` and `prog-h-vsum-floor` (lines 18551-19650). Through a link, each is a nil fn. |
-| `python3 -I scripts/check-dsl-backend-reuse` | NO-COPY: `gap-why?` is a copy of `uni-frame-bytes?`. QUALIFIED: `d-rung-scan16` names `jw/call-arg` without its namespace. |
-| `python3 -I scripts/check-packed-literals` | REFUSED: `vs-wasm-leg` no longer has the `GUEST_SWITCHES=( … )` array the check reads. This is tool drift; the check needs its reader re-pointed. |
+| `timers_core.vs` | wasmtime, Node, workerd, the browser |
+| `blob_io.vs`, `fetch.vs`, `page_tier.vs` | wasmtime, Node |
+| `ring_hello.vs` | Node, workerd |
 
-Also measured, and fixed in the same change:
+A host whose runtime is missing is a FAIL that names it, never a skip.
 
-- `check-imports` read no `| imports |` row, because a formatter had padded the cell. Fixing the reader showed that
-  the shipped pair imports 22 WASI functions (`fd_pwrite`, from THE MESH LINK's TCB patch) while `docs/abi.md` said
-  21. The contract row now says 22.
-- `check-prices` died standalone, reading `../CLAUDE.md`. Running again, it found 10 receipts left in atom.broker and
-  2 bare durations in `docs/procedure.md`.
-- `check-symbol-fence` assumed the nested layout.
-- `check-core-roster` carried a stale `nthrest` row.
+## Tier 3 — `scripts/tier3`
 
-`build/census.edn` (the Wave 0 build-step census) still names files deleted since it was written. It is
-digest-locked by `bazel.lock.edn`, so it is regenerated with `toolchain/build-lock.vs` on a box with the toolchain,
-never edited by hand.
+One leg at a time, each judged by its own line. The tier's price is [price:tier3], the sum of its legs.
+
+| leg | passes when |
+| --- | --- |
+| `suite` | `bin/vs test --rebank` ends `fail=0 walled=0` ([price:suite]). A green run rewrites `.vs-test-receipt.json`; commit it. |
+| `fixed-point` | The shipped builder mints the universe into a copy of the records tree, and every definition compares equal: `FIXED-POINT: … disagree 0 · only-a 0 · only-b 0` ([price:mint-universe]). |
+| `build-twice` | Each `test-hosts/progs/*.vs`, compiled twice from two scratch directories, gives byte-equal modules ([price:build-twice]). |
+| `soak` | `bin/vs run test/perf/soak.vs` prints `SOAK: … -> PASS` ([price:soak]). |
+| `known-gaps` | Always: `scripts/known-gaps` is a report, not a verdict. |
+
+**The soak.** Four futures swap one atom holding a map of at most 512 keys, 6,000 swaps a round, for 24 rounds.
+Every swap supersedes a root and its path, and a lost CAS rebuilds. Live blocks (`vs.memstat`) are read between
+top-level forms, so a form's own garbage is gone by then. The slab plateaus when the highest reading over rounds 14–23
+is at most the highest over rounds 4–13 plus 5% (or 2,000 blocks). Nothing leaks when, after the atom is emptied, live
+blocks are within 2,000 of the reading taken before the atom existed. The program's header holds the design.
+
+**The known-gap report.** `scripts/known-gaps` prints `.unresolved-callees` by class, `.core-roster-unserved` by
+verdict and `test-xfail/` by area, each entry with its reason, and `--counts` prints the totals. MEASURED 2026-12-04:
+`unresolved-callees=48 (GAP 1 HOST 45 INTRINSIC 2) · core-roster-unserved=59 (no-member 23 resolves 36) ·
+test-xfail=129 files in 20 areas, 29 gap ids`.
+
+**Kept outside the tiers, run when their leg changes.** Each checks a leg the tiers do not build:
+
+- `toolchain/cc-wasm-gate.vs`: R8's native front, built by clang.wasm and lld.wasm, for Linux and Windows. Run it when
+  the cc-wasm toolchain or the launcher's C changes.
+- `toolchain/check-go-caps.vs` and `toolchain/check-lpy-determinism.vs`: the Go and lpy sister legs. Run them when those
+  legs change.
+- The `vs build` project gates: `toolchain/check-examples.vs`, `check-project-paths.vs`, `check-link-latency.vs`,
+  `check-build-lock.vs`, `check-build-gen-fresh.vs`, `check-caps-drift.vs`, `check-action-key-determinism.vs`. Run
+  them when `vs build` for user projects or an example changes.
+
+## Fixed 2026-12-04
+
+The five reds measured when maintenance mode began, each fixed at its producer:
+
+| check | the red | the fix |
+| --- | --- | --- |
+| `check-header-map` | R5: `vs_tcb_base` read as a region-0 address used unregistered at 12 sites of `mesh.vs`. | The three words are written by THE MESH LINK (`bake.vs`'s `mesh-global:` list), not region 0. The check now reads that list (R13): each name must be a link-written global of value 0, and it leaves the region-0 rules. |
+| `check-lowering-surface` | `frame-slot-offset`/2 and `frame-count`/1 read as calls with no provider. | Both are emitter intrinsics (`jit_wasm.vs` `w5-intrinsic-callee?`), which provide themselves. The check reads that predicate, gated arities included (rule 3). |
+| `check-mesh-hooks` | 20 value uses of `prog-h-*` rows in `core.vs`. | All 20 were `def` rows: values, read correctly through a link (MEASURED: the script's header names each row with its program and answer). The rule now reads fn rows only, and still refuses a planted fn row used as a value. |
+| `check-dsl-backend-reuse` | NO-COPY: `gap-why?` copied `uni-frame-bytes?`'s read of `VS_UNI_FRAME`. QUALIFIED: `d-rung-scan16` named `call-arg` unqualified, and put its operands' IR nodes where their emitted forms belong. | `runtime_abi.vs` reads `VS_UNI_FRAME` once (`uni-frame-env-mode`, 3 = why) and `backend.vs`'s `gap-why?` asks it. `d-rung-scan16` emits each operand as a proven long, as its twin `w5-emit-rung-scan16` does. `test/vs/scan16_rung_test.vs` pins it. Landed (see below). |
+| `check-packed-literals` | REFUSED: it read `GUEST_SWITCHES` from `vs-wasm-leg`, which no longer holds it. | It reads `scripts/mesh-fast`, and the core vars a corpus file sets with `rt-var-set!`. Re-pointed, it found three wrong words in `program_runtime.vs` (`nth`, `get` and `rt-supersede` spelled "hti", "log" and "rt-supersude") and a dead `char-subs` arm in `bw_is_subs`. Fixed in the port. Landed (see below). |
+
+Also measured, and fixed:
+
+- `scan-reserved-names` could not compile its checker: requiring `vs.analyzer` compiles `analyzer.vs` from source, whose
+  host-bound declares (`make-vector`) a user program cannot resolve. The checker now names
+  `vs.analyzer/reserved-name-message` by its qualified name, and the call links to the builder's own analyzer. The
+  scan then read 6 false refusals: four in a file that opens `(in-ns 'vs.core)`, and two special names a namespace
+  excludes with `:refer-clojure :exclude`. The lister now reads both, as the analyzer does. CLEAN: 2,912 files, 68,871
+  definitions, 0 refused.
+- `check-artifact-freshness` assumed the nested `vs/` layout. It reads the layout from `git rev-parse --show-prefix`.
+- `gate-battery` ran `check-import-dag` before `dsl-port-gate`, which writes the modules it reads. Gate 8 now runs
+  first.
+- The front's committed seed (`src/vs/main/front.wasm`, `.names`, `.sources`) was stale against `main.vs` and
+  `build.vs`, so every fresh box rebuilt it (8 min 12 s). Re-minted.
+
+## Open defects
+
+Measured and not fixed in this change, each with the reason:
+
+| defect | measured | why it is open |
+| --- | --- | --- |
+| `(fold-cache-arm! false)`, the 1-arity, RUN-TRIPs through a link | `RUN-TRIP form 1 fold-cache-arm!` for both `false` and `nil`; the 0-arity answers `{}`. First recorded 2026-12-01 in `test/vs/xf_chunk_test.vs`. | The 1-arity is not linked. Finding why is a link investigation, outside these checks. |
+| The soak leaks | Under plain wasmtime, 24 rounds: live blocks climb about 1,530 a round for 9 rounds, then about 35 a round; emptying the atom gives back almost nothing (12,343 → 25,166). Five variants give the same curve: serial instead of futures, no vector or string, boxed longs, unboxed longs, a constant keyword. So it is the `swap!`/`assoc`/`dissoc` path, not the values. | Whether these are retained blocks or blocks an allocator cache holds and `vs.memstat` counts as live is not determined. It needs a memory-model investigation (`docs/memory-model.md`) with its own landing. The soak's thresholds stay as designed, so tier 3 reads RED until it is fixed. |
+
+`build/census.edn` (the Wave 0 build-step census) named 9 files deleted since it was written. It is regenerated by
+`toolchain/build-census.vs` and digest-locked by `bazel.lock.edn` (`toolchain/build-lock.vs write`).
 
 ## Retired 2026-12-04
 
-Each is cited at the last commit that has it; `git show 8ad17c601:<path>` reads it.
+Each is cited at the last commit that has it; `git show <commit>:<path>` reads it.
 
 | retired | what it held | why it is gone |
 | --- | --- | --- |
@@ -114,19 +181,5 @@ Each is cited at the last commit that has it; `git show 8ad17c601:<path>` reads 
 | `8ad17c601:scripts/check-mesh-link` | one landing's verification | it says it runs once |
 | `8ad17c601:toolchain/vs1-freeze-check.vs` | the VS1 frozen pair | the pair was deleted 2026-10-31 |
 | `8ad17c601:toolchain/w6-gate.vs`, `8ad17c601:toolchain/check-key-table.vs` | Wave 6's gate filing; Wave 3's key-equality proof | campaign one-shots |
-
-Kept until someone decides whether the feature still ships: `toolchain/check-go-caps.vs`,
-`toolchain/check-lpy-determinism.vs` (the Go and lpy legs), `toolchain/cc-wasm-gate.vs`, `scripts/check-lang-marker`.
-
-## Next
-
-1. **Fix the open reds.** Then move the five python-only checks from tier 2 into `scripts/check-tier1`.
-2. **Tier 2 runner.** Write one script, run at a landing, covering the tier 2 table. Price it into
-   `toolchain/prices.tsv` as a ledger row before it becomes a landing step.
-3. **Host smoke (tier 2).** Run `test-hosts/progs` under the new pair on every host, with outputs compared. The
-   price is not measured yet.
-4. **Tier 3, on the box.** A scheduled session runs the whole suite, the fixed point, build-twice determinism, and a
-   soak under the shipped pair. The soak passes when the slab plateaus under churn and no block leaks at the end. It
-   needs a measurement design first.
-5. **Known-gap report (tier 3).** Report `.unresolved-callees`, `.core-roster-unserved` and `test-xfail/`, each entry
-   with its reason. This is a report to burn down, not a gate.
+| `bdf6185b5:scripts/check-lang-marker` | every `vs.`/`clojure.`/`js.`/… namespace carries `{:vs/lang true}` | the marker's migration census (L10 C4). The marker is the whole rule and the name decides nothing (`docs/semantics.md`), so a `clojure.*` namespace without it is a user namespace by design: the census read 173 such files, and 43 marked files outside the prefixes, as defects |
+| `bdf6185b5:scripts/check-suite-hygiene` | no red-by-design marker under `test/`; a green receipt; a `;; gaps:` header on every test-xfail file and every test file added since the L16 audit | the header clauses fed the gap scoreboard, retired above, and their base is an atom.broker commit (`f3ce8ab3c`) this repository does not hold (978 of 1,083 test files carry no header). The marker clause grepped prose: 20 comment lines, path arguments and JS tests. The promise it guarded, a green discovered suite, is the suite run itself: `vs test --rebank` writes the receipt only from a green run (tier 3) |

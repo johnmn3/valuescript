@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# host-smoke — tier 2 (docs/maintenance.md): the shared host programs (test-hosts/progs/*.vs) run under the shipped
+# pair on every host that runs them, each through its host's own acceptance driver, one driver at a time (four cores,
+# and workerd is heavy: test-hosts/README.md). The hosts agree when every driver of a program passes: the drivers of
+# one program check the same cases against the same expected answers (timers_core's nine order cases, blob_io's
+# round trips, fetch's answers, page_tier's fetch-on-miss, ring_hello's responses), so a host that answers differently
+# fails its driver.
+#
+#   scripts/host-smoke              every row below
+#   scripts/host-smoke <host>…      only the rows of these hosts (wasmtime node workerd browser)
+#
+#   program            hosts
+#   timers_core.vs     wasmtime node workerd browser
+#   blob_io.vs         wasmtime node
+#   fetch.vs           wasmtime node
+#   page_tier.vs       wasmtime node             (the fetch_on_miss drivers)
+#   ring_hello.vs      node workerd              (node/serve_test.py, workerd/worker_test.py)
+#
+# Each driver prints `HOST-TEST: <host> checks=N pass=P fail=F` and exits 0 only at F = 0 and N > 0. This prints one
+# PASS / FAIL row per driver, a failing driver's tail after the table, then `HOST-SMOKE: GREEN` (exit 0) or
+# `HOST-SMOKE: RED` (exit 1). A host whose runtime is absent is a FAIL naming it, never a skip: Node 24
+# (/opt/node24/bin or NODE24), wasmtime 45.0.1 and python3 on the PATH; workerd installs itself into
+# ~/.cache/vs-hosts on first use (test-hosts/hostlib.py workerd_bin, needs npm); the browser driver needs Playwright's
+# Chromium. The price is the `host-smoke` row of toolchain/prices.tsv.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$VS" || exit 2
+NODE24="${NODE24:-/opt/node24/bin}"
+[ -x "$NODE24/node" ] && export PATH="$NODE24:$PATH"
+
+ROWS=(
+  "wasmtime timers_core_test.py"
+  "wasmtime blob_io_test.py"
+  "wasmtime fetch_test.py"
+  "wasmtime fetch_on_miss_test.py"
+  "node timers_core_test.py"
+  "node blob_io_test.py"
+  "node fetch_test.py"
+  "node fetch_on_miss_test.py"
+  "node serve_test.py"
+  "workerd timers_core_test.py"
+  "workerd worker_test.py"
+  "browser timers_core_test.py"
+)
+want=" $* "
+out="$(mktemp -d "${TMPDIR:-/tmp}/vs-host-smoke.XXXXXX")" || exit 2
+trap 'rm -rf "$out"' EXIT
+
+fail=0; n=0; declare -a RESULTS=() FAILED=()
+for row in "${ROWS[@]}"; do
+  read -r host drv <<< "$row"
+  [ $# -eq 0 ] || [[ "$want" == *" $host "* ]] || continue
+  n=$((n + 1)); log="$out/$host-$drv.log"; t0=$(date +%s)
+  python3 "test-hosts/$host/$drv" > "$log" 2>&1; rc=$?
+  line="$(grep -m1 '^HOST-TEST:' "$log" || true)"; dt=$(( $(date +%s) - t0 ))
+  if [ "$rc" = 0 ] && [ -n "$line" ]; then RESULTS+=("PASS  $host/$drv  ${line#HOST-TEST: }  (${dt}s)")
+  else RESULTS+=("FAIL  $host/$drv  exit=$rc ${line:-(no HOST-TEST line)}  (${dt}s)"); FAILED+=("$log"); fail=1; fi
+done
+[ "$n" -gt 0 ] || { echo "host-smoke: no row matches: $*" >&2; exit 2; }
+printf '%s\n' "${RESULTS[@]}"
+for log in "${FAILED[@]}"; do printf -- '--- %s ---\n' "$(basename "$log" .log)"; tail -n 25 "$log"; done
+if [ "$fail" -ne 0 ]; then echo "HOST-SMOKE: RED"; exit 1; fi
+echo "HOST-SMOKE: GREEN ($n drivers)"

@@ -22,12 +22,19 @@
 #   check-dsl-one-definition the wasm DSL's surface is defined once
 #   check-symbol-fence       tools read symbol facts from the sealed table, never from a shipped module's surfaces
 #   check-js-roster          the js/ names a program may spell are exactly the names the runtime serves, in both legs
+#   check-header-map         every region-0 header word the kernel and mesh use is registered, with no overlap
+#                            (the landing runs it --strict, tier 2)
+#   check-lowering-surface   every runtime row a compiler lowering can emit exists, at the arity it is emitted at
+#   check-mesh-hooks         the mesh hooks stay rewirable: defined after their callers; no prog-h-* fn row as a value
+#   check-packed-literals    every name the kernel ports build from integers names something that exists
+#   check-dsl-backend-reuse  the IR -> wasm-DSL backend reuses the emitter's analysis by qualified name and copies none
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$VS" || exit 2
 CHECKS=(check-refs check-tree-hygiene check-pins check-prices check-imports check-intern-table check-core-roster check-member-arity
         check-compiler-lints check-extcid-consts check-keep-list check-dsl-one-definition check-symbol-fence
-        check-js-roster)
+        check-js-roster check-header-map check-lowering-surface check-mesh-hooks check-packed-literals
+        check-dsl-backend-reuse)
 out="$(mktemp -d "${TMPDIR:-/tmp}/vs-tier1.XXXXXX")" || exit 2
 trap 'rm -rf "$out"' EXIT
 

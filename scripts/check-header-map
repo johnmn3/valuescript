@@ -31,6 +31,11 @@
 #                   held in an adopted file-backed slab, and the next run spins on it without bound —
 #                   model-migration D1), or a RUN-SCOPED: row that is retired, not 4-aligned or not a multiple
 #                   of 4 wide (vs-eve-host clears it a 32-bit word at a time).
+#   R13 link-written a global THE LINK writes the init of (the bake's mesh-global list, src/vs/toolchain/bake.vs:
+#                   vs_tcb_base, vs_tcb_bump, vs_image_n) that is not a (wasm/global NAME 0) def in the kernel
+#                   sources, or a list the gate cannot read. Its 0 is a placeholder the link overwrites in place
+#                   ($lk_mesh_patch), so once proved a placeholder it is no plain-int def for R5: vs_tcb_base is the
+#                   TCB base above the last data segment, not a region-0 cell.
 #
 # LITERAL REGION-0 ACCESS (R6), precisely. A memory operation is any of
 #   wasm/{i32,i64,f32,f64}-{load,store} (+ 8 16 32, -s -u), wasm/atomic-{load,store,rmw-*,wait,notify},
@@ -310,6 +315,17 @@ def parse_rows(path_or_text, is_text=False):
                          "owner": m.group(5), "note": m.group(6), "line": ln})
     return rows
 
+LINK_LIST_AT = "src/vs/toolchain/bake.vs, the mesh-global list"
+LINK_LIST = re.compile(r'\(str "mesh-global:" nm\)[^\n]*\n\s*\[((?:"[A-Za-z_0-9]+"\s*)+)\]')
+def read_link_written():
+    """the names of the globals THE LINK writes the init of, read from the bake's own list (its mesh-global rows,
+    the $lk_mesh_patch targets), so the gate and the link never keep two lists: (names, None), or (None, why)"""
+    p = os.path.join(vsroot, "src/vs/toolchain/bake.vs")
+    if not os.path.isfile(p): return None, "cannot read the link-written globals: %s is missing" % p
+    m = LINK_LIST.search(open(p).read())
+    if not m: return None, "cannot read the link-written globals: no mesh-global list in %s" % LINK_LIST_AT
+    return re.findall(r'"([A-Za-z_0-9]+)"', m.group(1)), None
+
 def sources(kdir, extra):
     out = []
     for fn in sorted(os.listdir(kdir)):
@@ -338,6 +354,23 @@ def check(reg_text, kdir, extra=(), strict_reserved=False):
     sc = Scan()
     for fname, text in sources(kdir, extra): scan_source(text, fname, sc)
     defs = sc.defs
+    # R13: the globals THE LINK writes the init of carry a placeholder 0, not their value (a region-0 address only by
+    # coincidence of the placeholder), so they leave `defs` before R5 reads it — once each is proved to be that
+    # placeholder: a (wasm/global NAME 0) def in the kernel sources, as the bake requires
+    link_written, why = read_link_written()
+    if link_written is None:
+        fails.append("R13 " + why)
+        link_written = []
+    for name in link_written:
+        if name not in defs:
+            fails.append("R13 link-written global %s (%s) has no (wasm/global %s 0) def in the kernel sources" % (
+                name, LINK_LIST_AT, name))
+        elif defs[name][0] != 0:
+            fails.append("R13 link-written global %s is defined %d at %s:%d; THE LINK writes its init over a 0 "
+                         "placeholder (%s)" % (name, defs[name][0], defs[name][1], defs[name][2], LINK_LIST_AT))
+        else:
+            notes.append("link-written (not region 0): %s at %s:%d" % (name, defs[name][1], defs[name][2]))
+            del defs[name]
     # R2
     for r in rows:
         if r["kind"] == "retired": continue

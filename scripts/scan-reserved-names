@@ -8,8 +8,10 @@
 #   scan-reserved-names --self-test  a scratch tree with one colliding and one free definition must read exactly
 #                                    one hit, or the scan proves nothing
 #
-# 1. python3 lists every definition — (namespace, form, name, file:line) — after blanking comments, strings and
-#    character literals. The namespace is the file's latest `(ns …)` above the form, else `user`. The forms: def,
+# 1. python3 lists every definition — (namespace, form, name, file:line, excluded) — after blanking comments, strings
+#    and character literals. The namespace is the file's latest `(ns …)` or `(in-ns '…)` above the form, else `user`;
+#    `excluded` says the ns form's `(:refer-clojure :exclude […])` names it, the analyzer's check-reserved-name
+#    exception (a special name a namespace excludes from core is free there). The forms: def,
 #    defn, defn-, defmacro, defonce, declare (every name), deftype, defrecord, defprotocol (its name and its
 #    methods), defmulti, deftest.
 # 2. A .vs checker, compiled by the builder `vs` uses (VALUESCRIPT_PATH honoured) and linked over it, asks
@@ -61,7 +63,12 @@ rows = []
 for f in files:
     src = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
     s = blank(src)
-    ev = [(m.start(), 'ns', m.group(2)) for m in re.finditer(r'\(\s*ns\s+(\^\S+\s+)*(' + SYM + ')', s)]
+    ev = []
+    for m in re.finditer(r'\(\s*ns\s+(\^\S+\s+)*(' + SYM + ')', s):   # the ns form, and the names it excludes from core
+        body = s[m.start():form_end(s, m.start())]
+        rc = re.search(r'\(\s*:refer-clojure\b[^()]*?:exclude\s+[\[(]([^\])]*)[\])]', body)
+        ev.append((m.start(), 'ns', (m.group(2), set(re.findall(SYM, rc.group(1))) if rc else set())))
+    ev += [(m.start(), 'ns', (m.group(1), set())) for m in re.finditer(r"\(\s*in-ns\s+'(" + SYM + ')', s)]
     for m in re.finditer(r'\(\s*(' + HEADS + r')\s+((?:\^(?:\{[^{}]*\}|' + SYM + r')\s+)*)(' + SYM + ')', s):
         kind = m.group(1)
         ev.append((m.start(), kind, m.group(3)))
@@ -70,29 +77,40 @@ for f in files:
             ev += [(m.start(), kind, x) for x in re.findall(SYM, body)]
         elif kind == 'defprotocol':   # its methods: (name [this …] …) at the protocol's top level
             ev += [(m.start(), kind, x.group(1)) for x in re.finditer(r'\(\s*(' + SYM + r')\s+\[', body)]
-    ns = 'user'
+    ns, excl = 'user', set()
     for pos, kind, name in sorted(ev, key=lambda e: e[0]):
-        if kind == 'ns': ns = name; continue
-        rows.append('\t'.join([ns, kind, name, '%s:%d' % (f, src.count('\n', 0, pos) + 1)]))
+        if kind == 'ns': ns, excl = name; continue
+        rows.append('\t'.join([ns, kind, name, '%s:%d' % (f, src.count('\n', 0, pos) + 1), '1' if name in excl else '0']))
 open(os.path.join(out, 'defs.tsv'), 'w').write('\n'.join(rows) + '\n')
 open(os.path.join(out, 'files'), 'w').write('%d\n' % len(files))
 PY
 }
 
 check_defs() {   # <T>/defs.tsv -> one RESERVED line per refusal on stdout; rc of the checker
+  # The checker names vs.analyzer/reserved-name-message by its qualified name and does NOT require vs.analyzer: the
+  # call links to the builder's own analyzer (the link template is valuescript.wasm), while a require compiles
+  # analyzer.vs from source, whose host-bound declares (make-vector, …) a user program cannot resolve
+  # (MEASURED 2026-12-04: `X 2 0 1617 Unable to resolve symbol: make-vector in this context`, rc 75).
   cat > "$T/scan.vs" <<'VS'
-(ns reserved-scan (:require [clojure.string :as str] [vs.file :as file] [vs.analyzer :as an]))
+(ns reserved-scan (:require [clojure.string :as str] [vs.file :as file]))
 (def rows (str/split-lines (file/read-file "defs.tsv")))
 (def refused
   (reduce (fn [n l]
-            (let [[nsn form nm loc] (str/split l #"\t")
-                  m (an/reserved-name-message nsn nm)]
+            (let [[nsn form nm loc excl] (str/split l #"\t")
+                  m (vs.analyzer/reserved-name-message nsn nm)
+                  ;; check-reserved-name's exception: a special name the ns excludes from core is free there, unless
+                  ;; the runtime or the emitter reads it by its tail
+                  m (if (and m (= excl "1") (vs.analyzer/special-form-name? nm)
+                             (not (vs.analyzer/head-never-shadowed? nm))
+                             (nil? (vs.analyzer/reserved-runtime-name nm))
+                             (not (vs.jit-wasm/w5-intrinsic-callee? nm)))
+                      nil m)]
               (if m (do (println (str "RESERVED " loc " " nsn " " form " " nm ": " m)) (inc n)) n)))
           0 rows))
 (println (str "CHECKED " (count rows) " " refused))
 VS
   (cd "$T" && "$VS" compile scan.vs -o scan.wasm > scan.out 2> scan.err) \
-    || { echo "FATAL: compiling the checker: $(grep -m1 -E '^X |^V ' "$T/scan.err")" >&2; return 2; }
+    || { echo "FATAL: compiling the checker: $(grep -m1 -E '^X ' "$T/scan.err" || tail -n 1 "$T/scan.err")" >&2; return 2; }
   (cd "$T" && "${W[@]}" --dir .::/ scan.wasm > checked.out 2> checked.err) \
     || { echo "FATAL: the checker: $(head -c 200 "$T/checked.err")" >&2; return 2; }
 }
@@ -113,12 +131,14 @@ if [ "${1:-}" = --self-test ]; then
   R="$T/tree"; mkdir -p "$R"; git -C "$R" init -q
   printf '(ns my.app)\n;; (defn less-than [a b] 0) in a comment is no def\n(def note "(defn values-equal [a b])")\n(defn less-than [a b] :captured)\n(defn less-than? [a b] (< a b))\n' > "$R/a.vs"
   printf '(ns vs.lib)\n(defn less-than [a b] 0)\n' > "$R/b.vs"
-  git -C "$R" add a.vs b.vs
+  printf '(ns my.lib\n  (:refer-clojure :exclude [deftype]))\n(defmacro deftype [n] n)\n' > "$R/c.vs"
+  printf "(in-ns 'vs.lib2)\n(defn less-than [a b] 0)\n" > "$R/d.vs"
+  git -C "$R" add a.vs b.vs c.vs d.vs
   out="$(scan "$R")"; rc=$?
   echo "$out"
   if [ "$rc" = 1 ] && [ "$(grep -c '^RESERVED a.vs:4 my.app defn less-than: ' <<< "$out")" = 1 ] \
-     && grep -q 'definitions=4 refused=1 -> COLLISIONS' <<< "$out"; then
-    echo "SCAN-RESERVED-NAMES --self-test: the one colliding def found, the comment, the string, the near miss and the vs. namespace not -> OK"; exit 0
+     && grep -q 'definitions=6 refused=1 -> COLLISIONS' <<< "$out"; then
+    echo "SCAN-RESERVED-NAMES --self-test: the one colliding def found; the comment, the string, the near miss, the vs. namespace, the in-ns'd vs. namespace and the excluded special name not -> OK"; exit 0
   fi
   echo "SCAN-RESERVED-NAMES --self-test: FAIL"; exit 1
 fi

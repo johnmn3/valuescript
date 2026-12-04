@@ -1,37 +1,36 @@
 #!/usr/bin/env bash
-# gate-battery — the static gates over the vs/ tree, one exit code. Every gate is a plain pass/fail check over the
-# committed tree (no shrink-only baseline; gate 12's declared list is a plain list that fails when it goes stale). Gates 2, 3, 5-7 and 9 run in
-# seconds and, but for gate 5, none compiles
-# ValueScript (check-abi compiles the symtab tool, vs/toolchain/symtab.vs, to read the table's flags — ~3 s;
-# check-import-dag assembles the six WATs and has wasmtime compile each module, to read them through the pinned
-# toolchain); gate 8 compiles one driver and emits the six kernel modules from their DSL ports (~45 s); gate 10
-# compiles its check (vs/toolchain/core-minimal.vs) and one one-form program with the shipped builder, and links the
-# program over the shipped core (seconds); gate 11 reads every tracked .vs/.cljc file's ns forms (~8 s, python3 only).
-# The battery
+# gate-battery — tier 2 (docs/maintenance.md): the gates run at a landing, on a box with the pinned toolchain
+# (toolchain/pins.tsv), one exit code. Every gate is a plain pass/fail check over the committed tree (no shrink-only
+# baseline; gate 12's declared list fails when an entry goes stale). Tier 1 (scripts/check-tier1) ran at
+# every commit and is not repeated here, but for the gates below that it shares. Gates 2, 3, 6, 9, 14, 15, 18 and 20
+# compile nothing and take seconds; gate 5 compiles the symtab tool (vs/toolchain/symtab.vs) to read the table's
+# flags; gate 8 compiles one driver and emits the kernel modules from their DSL ports, and gate 7 assembles what gate 8
+# emitted and has wasmtime compile each module, so gate 8 runs first; gate 10 compiles its check
+# (vs/toolchain/core-minimal.vs) and one one-form program with the shipped builder and links the program over the
+# shipped core; gates 12 and 19 compile one checker each with the shipped builder. The battery's price is the
+# `battery` row of toolchain/prices.tsv. It
 # prints one PASS / FAIL row per gate and the artifact's freshness line, then `RESULT: GREEN` (exit 0) or `RESULT: RED`
-# (exit 1). Gate numbers are names: 1 (check-wasm-ratchet) and 4 (check-js), the JS-elimination ratchets, were
-# retired with maintenance mode (2026-12-04, docs/maintenance.md) and their numbers are not reused.
+# (exit 1). Gate numbers are names: 1 (check-wasm-ratchet) and 4 (check-js), the JS-elimination ratchets, and 11
+# (check-lang-marker, the marker's migration census) were retired with maintenance mode (2026-12-04,
+# docs/maintenance.md) and their numbers are not reused.
 #
 #   2 check-intern-table   the intern table and the core-var roster keep the shape the compiler reads
 #   3 check-imports        the shipped artifacts import WASI and nothing else, and their manifests agree
 #   5 check-abi            the shipped artifact exports memory + _start and carries no custom section, and its table
 #                          (read by the symtab tool) is not flagged probe
 #   6 check-symbol-fence   tools read symbol facts from the sealed table, never from the shipped surfaces
-#   7 check-import-dag     the kernel's imports keep their layers (memory <- kernel.wasm <- runtime.wasm <- the six WATs
-#                          <- the corpus) and every module stays inside wabt 1.0.39 and wasmtime 45.0.1 under the flags
-#                          of record (docs/import-dag.md) — it needs wabt on PATH or in vs/node_modules/.bin
-#   8 dsl-port-gate        the six kernel modules bake-cut assembles from their wasm-DSL ports are byte-identical to
-#                          the hand-written WATs gate 7 reads (6/6) — it needs wabt too
+#   8 dsl-port-gate        each kernel module bake-cut assembles is emitted from its wasm-DSL port (toolchain/dsl-emit),
+#                          assembled by bake-cut's own wabt call, and exports at least the port's declared names; it
+#                          writes the emitted WATs gate 7 reads — it needs wabt
+#   7 check-import-dag     the kernel's imports keep their layers (memory <- kernel.wasm <- runtime.wasm <- the kernel
+#                          modules <- the corpus) and every module stays inside wabt 1.0.39 and wasmtime 45.0.1 under
+#                          the flags of record (docs/import-dag.md) — it needs wabt, and gate 8's emitted WATs
 #   9 check-dsl-one-definition  the wasm DSL's surface is defined once: each head dispatched once by vs.wasm.transpile,
 #                          by a table row or by hand (not both), one emit method per node, every hand head in
 #                          known-w-bare-names, and every head vs.wasm.parse builds one the transpiler parses
 #  10 check-core-minimal   the shipped core carries no member of the compiler's namespaces, and `(ns hello) (println "hi")`
 #                          (D6: a real program, a user ns form) compiled by the shipped builder and linked over it prints `hi` within the bound (the
 #                          script's header: its rules, the bound and why) — it needs wasmtime (seconds)
-#  11 check-lang-marker    every language namespace (a name under vs. veil. java. clojure. js. goog.) carries the
-#                          `{:vs/lang true}` marker the analyzer reads, and no other file carries it by accident
-#                          (L10 C4; vendor/jolt-conformance, vs/vendor and vs/toolchain/fixtures are exempt) —
-#                          python3 only (~8 s)
 #  12 check-unresolved-callees  the call sites the shipped builder binds to a name-throwing stub (a callee no module
 #                          defines — vs.cf.kv/-page for page) are exactly the declared ones, vs/.unresolved-callees; a
 #                          new one fails, a declared name no site is bound to any more fails as STALE (post-silent-link;
@@ -57,6 +56,12 @@
 #                          signatures, RSA blind-ballot vectors, hash-to-curve, HPKE, Merkle openings, region
 #                          lockboxes, the keyring, the net crypto rows) passes on babashka (eve/bb.edn's
 #                          test:bb-smoke) — it needs bb on PATH
+#  18 check-alloc-surface  the allocator's free-list and retire surface keeps the bodies the memory model names
+#                          (docs/memory-model.md; python3, a second)
+#  19 scan-reserved-names  no tracked .vs file DEFINES a name the language reserves, asked of the analyzer's own
+#                          refusal (docs/reserved-words.md; compiles one checker, ~20 s)
+#  20 check-header-map --strict  every region-0 header word is registered, and no RESERVED row is left without its
+#                          def (the landing's reading; tier 1 runs it without --strict)
 #
 # The freshness line (check-artifact-freshness) is printed, not gated: it is the provenance of the committed
 # artifact, and a STALE reading is a landing to make, not a broken tree. Run it with --require-fresh to gate on it.
@@ -79,27 +84,23 @@ run_gate() {
   fi
 }
 
-# a gate whose script an export leaves out (release/vs/exclude) is skipped, not failed: run_gate_if <script> <name> <cmd…>
-run_gate_if() {
-  local script="$1"; shift
-  if [ -f "$script" ]; then run_gate "$@"; else RESULTS+=("SKIP  $1 (skipped: not in this export)"); fi
-}
-
 run_gate "2 check-intern-table"  bash scripts/check-intern-table
 run_gate "3 check-imports"       python3 scripts/check-imports
 run_gate "5 check-abi"           python3 scripts/check-abi
 run_gate "6 check-symbol-fence"  python3 scripts/check-symbol-fence
-run_gate "7 check-import-dag"    python3 scripts/check-import-dag
 run_gate "8 dsl-port-gate"       bash scripts/dsl-port-gate
+run_gate "7 check-import-dag"    python3 scripts/check-import-dag
 run_gate "9 check-dsl-one-definition" python3 scripts/check-dsl-one-definition
 run_gate "10 check-core-minimal"   bash scripts/check-core-minimal src/vs/kernel/wasm
-run_gate_if scripts/check-lang-marker "11 check-lang-marker"    python3 scripts/check-lang-marker
 run_gate "12 check-unresolved-callees" bash scripts/check-unresolved-callees
 run_gate "13 check-kernel-modules" bash scripts/kernel-module-build --check runtime field_bn254
 run_gate "14 check-mesh-hooks"     python3 scripts/check-mesh-hooks
 run_gate "15 check-js-roster"      python3 scripts/check-js-roster
 run_gate "16 check-scaling"        bash scripts/check-scaling
 run_gate "17 check-crypto-smoke"   bash scripts/check-crypto-smoke
+run_gate "18 check-alloc-surface"  bash scripts/check-alloc-surface
+run_gate "19 scan-reserved-names"  bash scripts/scan-reserved-names
+run_gate "20 check-header-map --strict" bash scripts/check-header-map --strict
 
 printf "\n=== gate battery ===\n"
 printf '%s\n' "${RESULTS[@]}"

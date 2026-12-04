@@ -74,18 +74,12 @@
 ;; The link's frame bundle keeps only the LAST frame's trip, so a defn the UNI frame gaps on and wext frames reads as
 ;; framed. MEASURED (L20, unit 3's gen-2): a memory arm in a rung loop's recur feed links 857 B under this frame and
 ;; 1,588 B under VS_UNI_FRAME=bytes, and neither the link nor dsl-backend-parity's driver (which frames the loop
-;; without its recur feeds) names why. Read once a process, as runtime_abi.vs uni-frame-bytes? reads the mode.
+;; without its recur feeds) names why.
 ;; What it found (unit 6, with vs.wasm.encode refuse! and runtime_abi wuni-module-for printing too): no line at all —
 ;; the gap was a retired primitive's throw stub, which raises the same tag (d-mmap-vals-raw says which). A trip with no
 ;; UNI-GAP line between `UNI-TRACE frame` and `framed` is that kind: call the members from a program to name it.
-(def gap-why-mode (atom 0))
-(defn gap-why? []
-  (let [m (deref gap-why-mode)]
-    (if (= m 0)
-      (let [b (= (System/getenv "VS_UNI_FRAME") "why")]
-        (reset! gap-why-mode (if b 2 1))
-        b)
-      (= m 2))))
+;; The mode is runtime_abi's one read of VS_UNI_FRAME (ra/uni-frame-env-mode: 3 = why).
+(defn gap-why? [] (= (ra/uni-frame-env-mode) 3))
 
 (defn gap!
   "a gap: the node is one this backend does not frame (the current frame gaps on it, or the arm is not ported yet) —
@@ -1787,7 +1781,10 @@
   ;; (extend / shr-u / wrap around m32) rather than the type-polymorphic i32 form.
   (let [mb (cx-mb cx) s0 (rung-s cx 0) s1 (rung-s cx 1) s2 (rung-s cx 2)
         m32 (lsym (+ (jw/numbox-scratch mb) 1)) vl (lsym (jw/w5-v128-local mb env))
-        arg0 (call-arg node 0) arg1 (call-arg node 1) arg2 (call-arg node 2) arg3 (call-arg node 3)]
+        ;; each operand emitted as a proven long (0xF2), as the twin's w5-emit-rung does; ws, we and C are used again in
+        ;; the tail — the twin re-emits them there ("recompute, pure"), and a DSL form used twice is emitted twice
+        arg0 (d-emit-rung cx (jw/call-arg node 0) env 0xF2) arg1 (d-emit-rung cx (jw/call-arg node 1) env 0xF2)
+        arg2 (d-emit-rung cx (jw/call-arg node 2) env 0xF2) arg3 (d-emit-rung cx (jw/call-arg node 3) env 0xF2)]
     (cu/dsl-list* 'wasm/do
       [(cu/dsl-list5 'wasm/set-all! (cu/vec-form (cu/dsl-list3 s2 s0 s1)) arg0 arg1 arg2)
        (cu/dsl-list3 'wasm/set! vl (cu/dsl-list2 'wasm/i8x16-splat (cu/dsl-list2 'wasm/i32-wrap-i64 arg3)))

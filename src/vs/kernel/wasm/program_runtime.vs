@@ -16797,8 +16797,9 @@
   (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
   (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
   (wasm/= nm (intern_leaf (mklit lo hi len))))
-;; PROBE-PENDING spelling words (lo hi len per name) — to be fixed from the
-;; IR dump before this pass is declared:
+;; The words spell nth, get (3 bytes) and rt-supersede (12) little-endian (fixed 2026-12-04: they read "hti", "log"
+;; and "rt-supersude" — check-packed-literals D1). The pass has no entry yet (sr_walk is called only by itself), and
+;; still PROBE-PENDING before it is declared:
 ;;   nth / get / count / first / second: analyzer-resolved callee names
 ;;   rt-drop-own (11 bytes) · rt-supersede (12 bytes): the analyzer's inserts
 ;;     spell (vs.reader-host/sym "rt-drop-own" "vs.core") pre-analysis; the
@@ -16895,7 +16896,7 @@
           (wasm/set! a0 (wasm/i32-load (wasm/+ args 24))))
         ;; nth / get with a constant index
         (wasm/when (wasm/bit-and (sr_isloc a0 s)
-                      (wasm/bit-or (sr_name nm (wasm/i64-const "0x697468") 0 3) (sr_name nm (wasm/i64-const "0x676f6c") 0 3)))
+                      (wasm/bit-or (sr_name nm (wasm/i64-const "0x68746e") 0 3) (sr_name nm (wasm/i64-const "0x746567") 0 3)))
           (wasm/when (wasm/bit-or (wasm/= ac 2) (wasm/= ac 3))
             (wasm/set! lit (wasm/i32-load (wasm/+ args 28)))
             (wasm/if (wasm/bit-and (irnode_p lit)
@@ -16933,7 +16934,7 @@
               (wasm/set! sites (sr_bad sites)))
             (wasm/return sites)))
         ;; rt-supersede: answers its second argument; the tuple is freed
-        (wasm/when (wasm/bit-and (sr_isloc a0 s) (sr_name nm (wasm/i64-const "0x72657075732d7472") (wasm/i64-const "0x65647573") 12))
+        (wasm/when (wasm/bit-and (sr_isloc a0 s) (sr_name nm (wasm/i64-const "0x72657075732d7472") (wasm/i64-const "0x65646573") 12))
           (wasm/when (wasm/= ac 2)
             (wasm/set! sites (sr_site sites a 6 0))
             (wasm/set! sites (sr_scan (wasm/+ args 28) s 0 n sites))
@@ -17335,8 +17336,7 @@
                  (bw_name4 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x2d747865742d7472") (wasm/i64-const "0x3373627573") 0 21))
     (wasm/bit-or (bw_name4 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x6275732d72616863") (wasm/i64-const "0x73") 0 17)
       (wasm/bit-or (bw_name nm (wasm/i64-const "0x2d747865742d7472") (wasm/i64-const "0x3273627573") 13)
-        (wasm/bit-or (bw_name nm (wasm/i64-const "0x2d747865742d7472") (wasm/i64-const "0x3373627573") 13)
-                     (bw_name nm (wasm/i64-const "0x6275732d72616863") (wasm/i64-const "0x73") 9))))))
+                   (bw_name nm (wasm/i64-const "0x2d747865742d7472") (wasm/i64-const "0x3373627573") 13)))))
 (wasm/defn- bw_is_indexof [nm]
   (wasm/bit-or (bw_name4 nm (wasm/i64-const "0x2f65726f632e7376") (wasm/i64-const "0x646e692d72616863") (wasm/i64-const "0x666f2d7865") 0 21)
                (bw_name nm (wasm/i64-const "0x646e692d72616863") (wasm/i64-const "0x666f2d7865") 13)))

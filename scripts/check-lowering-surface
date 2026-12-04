@@ -14,7 +14,10 @@ and resolves the name as THE LINK resolves a program leaf (boot.vs $st_resolve),
   (0b) a retired row's core.vs body prog--<S'> / prog--<S'>--<n> (S' = S with '/' -> '--', '.' -> '-'); its spread row
        prog--<S'>--& is taken as serving any count (the declared arity set it is checked against is not read);
   (2)  for vs.core/*, core.vs's own member: a defn with an arity taking n (fixed, or a rest arm at or below n), or a def /
-       defmacro (a value: any count).
+       defmacro (a value: any count);
+  (3)  for vs.core/*, a name the emitter compiles inline, read from jit_wasm.vs's one list of them (w5-intrinsic-callee?;
+       the frame-slot family core.vs calls everywhere and no module defines), at the counts its emit arm gates on
+       (`(and (= argc N) (or (= cname "X") …))`), any count when no arm gates it.
 FAIL: a name with no row and no member (NO EXPORT); a count no row or member takes (ARITY); a lowering helper called with
 a count none of its arities take while it carries such a name, at any depth of its arguments (BUILDER: the lowering throws
 and the compile falls back with no trace — the class 356f07ac fixed).
@@ -443,9 +446,29 @@ class Provider:
     def takes_ge(self, k):
         return self.any or self.rest_min is not None or any(e >= k for e in self.exact)
 
+def intrinsic_names(text):
+    """the names the emitter compiles inline, read from jit_wasm.vs's ONE LIST (w5-intrinsic-callee?: a bare name the
+    emitter serves needs no row and no member — core.vs's own frame-slot-* calls rely on it): name -> (the argument
+    counts its emit arm gates on, `(and (= argc N) (or (= cname "X") …))`, empty = not gated; the list's line)"""
+    i = text.find('(defn w5-intrinsic-callee?')
+    if i < 0:
+        return None
+    j = text.find('\n(', i + 1)
+    body = text[i:j if j > 0 else len(text)]
+    base = text.count('\n', 0, i) + 1
+    out = {}
+    for m in re.finditer(r'\(= nm "([^"]+)"\)', body):
+        out.setdefault(m.group(1), (set(), base + body.count('\n', 0, m.start())))
+    for m in re.finditer(r'\(and \(= argc (\d+)\)\s+\(or ((?:\(= cname "[^"]+"\)\s*)+)\)', text):
+        for nm in re.findall(r'"([^"]+)"', m.group(2)):
+            if nm in out:
+                out[nm][0].add(int(m.group(1)))
+    return out
+
 class Surface:
-    def __init__(self, rows, core):
+    def __init__(self, rows, core, intrinsics=None):
         self.rows, self.core = rows, core
+        self.intrinsics = intrinsics or {}
         self.arity_rows = {}
         for k, lst in rows.items():
             m = re.match(r'^(.+/.+)/(\d+)$', k)
@@ -491,6 +514,11 @@ class Surface:
                 elif name in core.defs:
                     out.append(Provider('core def vs.core/%s (a value)' % name, set(), None, True,
                                         '%s:%d' % (core.path, core.deflines.get(name, 0))))
+        if ns == 'vs.core' and name in self.intrinsics:
+            counts, line = self.intrinsics[name]
+            out.append(Provider('emitter intrinsic (w5-intrinsic-callee?; compiled inline, no row)%s' % (
+                                    ', its arm takes %s' % '/'.join(str(c) for c in sorted(counts)) if counts else ''),
+                                set(counts), None, not counts, 'jit_wasm.vs:%d' % line))
         self._cache[key] = out
         return out
 
@@ -2192,7 +2220,12 @@ def analyze(tree, out, quiet=False, verbose=False):
     rows = {}
     for p in kpaths:
         kernel_rows(p, texts[p], rows)
-    surface = Surface(rows, core)
+    jw = texts.get('jit_wasm.vs') or (tree.read('jit_wasm.vs') if 'jit_wasm.vs' in corpus else '')
+    intrinsics = intrinsic_names(jw)
+    if intrinsics is None:
+        print('check-lowering-surface: jit_wasm.vs has no (defn w5-intrinsic-callee? ...)', file=sys.stderr)
+        return 2
+    surface = Surface(rows, core, intrinsics)
     # the corpus's other files: which emitter defns they name
     other_toks = set()
     for p in others + emit_paths:
@@ -2371,7 +2404,16 @@ ST_MACROS = '''(ns vs.macros)
   (-list2 (vs.reader-host/sym "rt-int32?" "vs.core") t)
   (-list2 (vs.reader-host/sym "rt-indexed?" "vs.core") t)
   (-list3 (vs.reader-host/sym "prog-h-two" "vs.core") t t)
-  (-list3 (-p "legacy") t t))
+  (-list3 (-p "legacy") t t)
+  (-list3 (vs.reader-host/sym "frame-slot-offset" "vs.core") t t)
+  (-list2 (vs.reader-host/sym "frame-count" "vs.core") t))
+'''
+ST_JW = '''(ns vs.jit-wasm)
+(defn w5-intrinsic-callee? [nm]
+  (or (= nm "frame-slot-offset") (= nm "frame-count")))
+(defn w5-emit-uni-call [mb node cname argc]
+  (cond (and (= argc 2) (or (= cname "frame-slot-offset"))) 1
+        :else 0))
 '''
 ST_ANALYZER = '''(ns vs.analyzer)
 (defn accumulator-2 [a b] (reader-accum-push (reader-accum-push (reader-accum-new) a) b))
@@ -2397,12 +2439,14 @@ ST_PLANTS = [
      '(form-vec (reader-accum-push (reader-accum-push (reader-accum-new) t) t)))', 'vs.core/rt-int32?', 'ARITY'),
     ('a constant-built name that does not exist', '(-list2 (vs.reader-host/sym (str "rt-" "nope") "vs.core") t)',
      'vs.core/rt-nope', 'NO EXPORT'),
+    ('an emitter intrinsic at a count its arm does not gate', '(-list2 (vs.reader-host/sym "frame-slot-offset" "vs.core") t)',
+     'vs.core/frame-slot-offset', 'ARITY'),
 ]
 
 def self_test():
     import io
     base = {'kernel/wasm/program_runtime.vs': ST_KERNEL, 'core.vs': ST_CORE, 'macros.vs': ST_MACROS,
-            'analyzer.vs': ST_ANALYZER}
+            'analyzer.vs': ST_ANALYZER, 'jit_wasm.vs': ST_JW}
     ok = True
 
     def run(files):
@@ -2413,7 +2457,8 @@ def self_test():
     rc, text = run(base)
     clean = rc == 0 and 'SURFACE-DEAD vs.ThreadUnsafePscr/dead-tier!' in text and \
         'SURFACE-DEAD vs.ThreadUnsafePscr/dead-merge!' in text and 'SURFACE ok   vs.ThreadUnsafePscr/legacy' in text \
-        and 'SURFACE ok   vs.core/prog-h-two' in text and 'SURFACE ok   vs.ThreadUnsafePscr/box' in text
+        and 'SURFACE ok   vs.core/prog-h-two' in text and 'SURFACE ok   vs.ThreadUnsafePscr/box' in text \
+        and 'SURFACE ok   vs.core/frame-slot-offset' in text and 'SURFACE ok   vs.core/frame-count' in text
     print('self-test %s the clean fixture passes; its tier-2 and merge sites read DEAD' % ('ok  ' if clean else 'FAIL'))
     if not clean:
         ok = False

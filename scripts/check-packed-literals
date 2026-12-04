@@ -39,7 +39,7 @@ THE IDIOMS (each decoded at every site; found by reading the ports, 2026-11-10):
 
 THE VERDICT, by the literal's class — decided by what consumes it, never by what it looks like:
   env      getenv's argument; an enc_env_eq name: an env var a launcher or host passes to the guest by name —
-           vs/scripts/vs-wasm-leg (GUEST_SWITCHES, every `--env NAME=`), vs/hosts/eve-mmap/vs-eve-host.c ("NAME=..."),
+           vs/scripts/vs-wasm-leg (GUEST_SWITCHES, kept in scripts/mesh-fast; every `--env NAME=`), vs/hosts/eve-mmap/vs-eve-host.c ("NAME=..."),
            term/hosts/wasmtime/vs-mesh (os.environ["NAME"] = ...) — or a row of INHERITED_ENV below;
   callee   a name called, tested as a callee or looked up by the link (mkcallv, intern_leaf, sr_name, bw_name,
            ksw_is16, str_is8, cb_sym, lk_bytes16, vars/vr-find-str, a store key read by st_find / st_pfind / lk_legfi):
@@ -250,11 +250,13 @@ def universes(vsroot, kfiles):
     # env: the launcher and the hosts
     u.env = {}
     leg = slurp(os.path.join(vsroot, 'scripts', 'vs-wasm-leg'))
-    m = re.search(r'^GUEST_SWITCHES=\(([^)]*)\)', leg, re.M)
+    # GUEST_SWITCHES lives in scripts/mesh-fast, the one copy bin/vs and vs-wasm-leg both source (vs-wasm-leg's
+    # header, THE COMPILER'S SWITCHES)
+    m = re.search(r'^GUEST_SWITCHES=\(([^)]*)\)', slurp(os.path.join(vsroot, 'scripts', 'mesh-fast')), re.M)
     if not m:
-        raise Refused('vs-wasm-leg: no GUEST_SWITCHES=( ... ) array')
+        raise Refused('scripts/mesh-fast: no GUEST_SWITCHES=( ... ) array (the switches vs-wasm-leg forwards)')
     for nm in m.group(1).split():
-        u.env[nm] = 'vs-wasm-leg GUEST_SWITCHES'
+        u.env[nm] = 'GUEST_SWITCHES (scripts/mesh-fast)'
     for nm in re.findall(r'--env "?([A-Za-z_][A-Za-z0-9_]*)=', leg):
         u.env.setdefault(nm, 'vs-wasm-leg --env')
     for rel, pat, label in (('hosts/eve-mmap/vs-eve-host.c', r'"([A-Z_][A-Z0-9_]*)=%', 'vs-eve-host.c sets it'),
@@ -283,6 +285,14 @@ def universes(vsroot, kfiles):
             u.core.setdefault(nm, 'core.vs member')
     for nm in re.findall(r'\bprog--([^\s()\[\]{}"]+?)--(?:\d+|&)(?![\w-])', core):
         u.core.setdefault(nm, 'core.vs program row prog--%s--<n>' % nm)
+    # a hook var set by its name — (vs.core/rt-var-set! "<name>" f) in a library a program loads (interop.vs's
+    # " vs-jcount", cljs.vs's " vs-jview": names no program can spell, which the kernel finds with vr-find-str)
+    for dirpath, _dirs, files in os.walk(src):
+        for fn in files:
+            if fn.endswith('.vs') and 'kernel' not in dirpath.split(os.sep):
+                rel = os.path.relpath(os.path.join(dirpath, fn), src)
+                for nm in re.findall(r'\((?:vs\.core/)?rt-var-set!\s+"((?:[^"\\]|\\.)+)"', slurp(os.path.join(dirpath, fn))):
+                    u.core.setdefault(nm, 'a hook var set by name (rt-var-set!, %s)' % rel)
     # special forms: jit_wasm.vs w5-special-form-consts, decoded (len pat0 mask0 pat1 mask1 pat2 mask2 per form)
     u.special, u.special_lits = set(), []
     jw = slurp(os.path.join(src, 'jit_wasm.vs'))

@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# tier3 — maintenance mode's periodic tier (docs/maintenance.md): the checks that take minutes to hours, run on a box
+# with the pinned toolchain, one leg at a time (each loads every core: CLAUDE.md "Heavy jobs run alone"), each judged
+# by its own line, never by an exit code alone.
+#
+#   scripts/tier3 [--log <dir>] [leg…]       the legs, in this order (default: all of them)
+#
+#   suite        `bin/vs test --rebank -j $VS_TEST_JOBS` (default 3): the whole suite and its two legs; a green run
+#                rewrites .vs-test-receipt.json, a red one leaves it as it was. Its line: `VS-TEST: … fail=0 walled=0`.
+#   fixed-point  `toolchain/fixed-point run records <shipped builder> <work>`: the builder mints the universe into a copy
+#                of the records tree and every definition compares equal (`FIXED-POINT: … disagree 0 · only-a 0 · only-b 0`).
+#   build-twice  every shared host program (test-hosts/progs/*.vs) compiled twice, from two scratch directories, by the
+#                shipped builder: the two modules are byte-equal (`BUILD-TWICE: programs=<n> equal=<n>`).
+#   soak         `bin/vs run test/perf/soak.vs` on the mesh: under churn the slab plateaus and nothing leaks
+#                (`SOAK: … -> PASS`; the design is the program's header).
+#   known-gaps   `scripts/known-gaps`: the report of what the language declares it does not do yet. A report, never a
+#                verdict: it is printed and does not turn the tier red.
+#
+# Each leg's output goes to <dir>/<leg>.log (default: a fresh directory under $TMPDIR, printed). One row per leg, then
+# `TIER3: GREEN` (exit 0) or `TIER3: RED` (exit 1). The price is the `tier3` row of toolchain/prices.tsv (the sum of
+# its legs' rows); a commit that banks a green run commits the rewritten receipt with it.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$VS" || exit 2
+LOG=""
+if [ "${1:-}" = --log ]; then LOG="$2"; shift 2; fi
+[ -n "$LOG" ] || LOG="$(mktemp -d "${TMPDIR:-/tmp}/vs-tier3.XXXXXX")" || exit 2
+mkdir -p "$LOG" || exit 2
+LEGS=(suite fixed-point build-twice soak known-gaps)
+[ $# -eq 0 ] || LEGS=("$@")
+echo "tier3: logs in $LOG"
+
+leg_suite() { bin/vs test --rebank -j "${VS_TEST_JOBS:-3}"; }
+leg_fixed_point() {
+  local w="$LOG/fixed-point.work"; rm -rf "$w"
+  python3 toolchain/fixed-point run records src/vs/kernel/wasm/valuescript.wasm "$w"
+}
+leg_build_twice() {
+  local n=0 eq=0 p a b
+  for p in test-hosts/progs/*.vs; do
+    n=$((n + 1)); a="$LOG/bt.a/$n"; b="$LOG/bt.b/$n"; mkdir -p "$a" "$b"
+    cp "$p" "$a/prog.vs"; cp "$p" "$b/prog.vs"
+    (cd "$a" && "$VS/bin/vs" compile prog.vs -o prog.wasm > /dev/null 2>&1)
+    (cd "$b" && "$VS/bin/vs" compile prog.vs -o prog.wasm > /dev/null 2>&1)
+    if [ -s "$a/prog.wasm" ] && cmp -s "$a/prog.wasm" "$b/prog.wasm"; then eq=$((eq + 1)); echo "EQUAL   $p $(sha256sum < "$a/prog.wasm" | cut -c1-16)"
+    else echo "DIFFER  $p ($(stat -c %s "$a/prog.wasm" 2>/dev/null || echo none) / $(stat -c %s "$b/prog.wasm" 2>/dev/null || echo none) B)"; fi
+  done
+  echo "BUILD-TWICE: programs=$n equal=$eq"
+  [ "$n" -gt 0 ] && [ "$eq" = "$n" ]
+}
+leg_soak() { bin/vs run test/perf/soak.vs; }
+leg_known_gaps() { python3 -I scripts/known-gaps; return 0; }
+
+fail=0; declare -a RESULTS=()
+for leg in "${LEGS[@]}"; do
+  fn="leg_${leg//-/_}"
+  declare -F "$fn" > /dev/null || { echo "tier3: no leg named $leg (legs: suite fixed-point build-twice soak known-gaps)" >&2; exit 2; }
+  log="$LOG/$leg.log"; t0=$(date +%s)
+  "$fn" > "$log" 2>&1; rc=$?
+  # a leg passes on its exit code AND its own line (rule: judge each by its own lines, never by an exit code alone)
+  case "$leg" in
+    suite)       grep -q '^VS-TEST: .* fail=0 walled=0' "$log" || rc=1 ;;
+    fixed-point) grep -q '^FIXED-POINT: defs .* · disagree 0 · only-a 0 · only-b 0' "$log" || rc=1 ;;
+    soak)        grep -q '^SOAK: .* -> PASS$' "$log" || rc=1 ;;
+  esac
+  line="$(grep -m1 -E '^(VS-TEST|FIXED-POINT|BUILD-TWICE|SOAK|KNOWN-GAPS):' "$log" || true)"
+  dt=$(( $(date +%s) - t0 ))
+  if [ "$rc" = 0 ]; then RESULTS+=("PASS  $leg  ${line:-}  (${dt}s)")
+  else RESULTS+=("FAIL  $leg  ${line:-(no verdict line; see $log)}  (${dt}s)"); fail=1; fi
+done
+printf '%s\n' "${RESULTS[@]}"
+if [ "$fail" -ne 0 ]; then echo "TIER3: RED"; exit 1; fi
+echo "TIER3: GREEN"

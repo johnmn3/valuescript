@@ -1208,17 +1208,21 @@
 ;; not frame is this frame's gap: its gap! is vs.jit-wasm/emit-gap in the builder, the trip boot.wat $e4_emit catches,
 ;; so the root falls to the frames after UNI as when the byte emitter gaps. VS_UNI_FRAME=bytes in the compile's
 ;; environment (scripts/vs-wasm-leg forwards it to wasmtime) frames every root through the byte emitter instead — the
-;; A/B, and every compile by gen-1 in the chain. The mode is read once a process: 0 not read · 1 the backend · 2 the
-;; byte emitter.
+;; A/B, and every compile by gen-1 in the chain. VS_UNI_FRAME is read once a process, here and only here
+;; (vs.wasm.backend gap-why? asks the same mode): 0 not read · 1 unset (the backend frames) · 2 bytes (the byte
+;; emitter frames) · 3 why (the backend frames and names its gaps).
 (def uni-frame-mode (atom 0))
 
-(defn uni-frame-bytes? []
+(defn uni-frame-env-mode []
   (let [m (deref uni-frame-mode)]
     (if (= m 0)
-      (let [b (= (System/getenv "VS_UNI_FRAME") "bytes")]
-        (reset! uni-frame-mode (if b 2 1))
-        b)
-      (= m 2))))
+      (let [v (System/getenv "VS_UNI_FRAME")
+            r (if (= v "bytes") 2 (if (= v "why") 3 1))]
+        (reset! uni-frame-mode r)
+        r)
+      m)))
+
+(defn uni-frame-bytes? [] (= (uni-frame-env-mode) 2))
 
 ;; VS_UNI_FRAME=why (vs.wasm.backend gap-why?) also prints `UNI-TRACE frame`, `framed` and `encoded` around the two
 ;; calls, so the last line before a gap places it: in the backend's walk, between them, or in the encoder.

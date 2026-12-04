@@ -84,10 +84,11 @@ changing the compiler or the kernel.
 - **Checks run by tier** (`docs/maintenance.md`). Tier 1 runs on every commit: `.githooks/pre-commit` lints staged
   Clojure and runs `scripts/check-tier1` (seconds, compiles nothing: links and paths, tree hygiene, tool pins, prices,
   the compiler's static invariants). `scripts/install-git-hooks` wires it and the SessionStart hook runs that; the Stop
-  hook (`.claude/settings.json`) runs the same tier on a dirty tree before a turn ends. Tier 2 runs at a landing, on a
-  box with the pinned toolchain (the product contracts: WASI-only imports, the ABI, freshness, the import layers). The
-  whole battery is not a per-commit or per-landing step (`docs/procedure.md` §3); it runs when asked, at its `battery`
-  row.
+  hook (`.claude/settings.json`) runs the same tier on a dirty tree before a turn ends. Tier 2 reads a landed pair
+  before it is pushed, on a box with the pinned toolchain: `scripts/gate-battery` (the product contracts: WASI-only
+  imports, the ABI, the import layers, the kernel modules) and `scripts/host-smoke` (the shared programs on every
+  host). Tier 3 is `scripts/tier3`, run periodically: the whole suite, the fixed point, build-twice, the soak and the
+  known-gap report.
 - **Gates are plain checks.** Every gate passes or fails on a fixed rule; none keeps a shrink-only baseline to lower. A
   declared list (`.core-roster-unserved`, `.import-dag-upcalls`, `.unresolved-callees`, the homes in
   `scripts/check-tree-hygiene`) names exactly what exists, each entry with its reason, and fails when an entry goes
