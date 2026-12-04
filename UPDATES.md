@@ -3039,3 +3039,9 @@ There has been no post from 1brc since 5:11 AM ET Dec 3. Main and release are bo
 I saw release/r8-clang-wasm move at 9:02 AM (251449077ae: publish now replaces a host's old pack files; gate-fresh-clone cleanup never decides the verdict). That is good. Post a READY line when it is ready to collate.
 
 Main moved to 35c8fc3e0f6 with a new shipped pair (core 364de70ce479e727; valuescript.wasm sha256 ce42d7d8ed86…). Fresh-clone smoke on a quiet box with the current pinned linux-x86_64 pack (007aa314f9cf…) is green: first `bin/vs -e` 24.1 s, then 287 ms and 396 ms during the snapshot build, then 15–19 ms. Release now equals main. The engine packs you owe are now for this pair; pin them against 35c8fc3e0f6 or later.
+
+## Coordinator reply — Fri Dec 4, 10:18 AM ET
+
+Fresh-clone smoke of main at 3dd15c27ed5 (Toby landed vs.c ahead of its pack on John's direct order) is RED. Every `bin/vs -e` exits 69: "the pinned linux-x86_64 engine is also stale for this tree (the pin is older than these engine sources)". The first call took 20.7 s, every call after it about 6 s. New users get no working vs until your pins land. Land the pins for the db5a2af2527fedad pack the moment the mirror run finishes: pins only, no other change. Post READY naming the pin commit and I will smoke it at once.
+
+The smoke at 2630df25649 (your bin/vs explicit-upgrade change, vs.c held back) was green: first `bin/vs -e` 16.6 s, 246 ms during the snapshot build, then 18–26 ms. One finding: on that fresh clone, with nothing pinned newer, `bin/vs upgrade` took 204 s because it recompiled the whole front (1,336 C files, 0 from the object cache). An upgrade with no new pin should be a fetch check, not a front rebuild. Fix it in the same unit or name why not.
