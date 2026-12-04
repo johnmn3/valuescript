@@ -3183,7 +3183,7 @@
      ;; a program fn def: [name leaf, funcidx, arity] — and its per-var opt-out bit $r (D9-16, $lk_defbit)
      (wasm/defn- lk_defadd {:return :none :raw-memory true} [L name fi n r]
        (wasm/let [a 0 m 0]
-         (wasm/when (wasm/>=u (wasm/i32-load L :offset 352) 8192) (die 115))
+         (wasm/when (wasm/>=u (wasm/i32-load L :offset 352) 32768) (die 115))
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* (wasm/i32-load L :offset 352) 12)))
          (wasm/i32-store a name)
          (wasm/i32-store a fi :offset 4)
@@ -3380,7 +3380,7 @@
                    (wasm/loop al
                      (wasm/br-if ad (wasm/>u (wasm/+ a 24) (wasm/+ off sz)))
                      (wasm/when (lk_leafp L a)
-                       (wasm/when (wasm/>=u (wasm/i32-load L :offset 360) 8192) (die 116))
+                       (wasm/when (wasm/>=u (wasm/i32-load L :offset 360) 32768) (die 116))
                        (wasm/i32-store
                          (wasm/+ (wasm/i32-load L :offset 356) (wasm/shl (wasm/i32-load L :offset 360) 2)) a)
                        (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 360) 1) :offset 360))
@@ -12967,11 +12967,11 @@
          (wasm/i32-store L (lk_alloc L 1024) :offset 100)   ;; the leg-name buffer
          (wasm/i32-store L (lk_alloc L 131072) :offset 304)   ;; leaf constants (the K-list): 32768 x 4
          (wasm/i32-store L (lk_alloc L 131072) :offset 396)   ;; each one's relocation global, or -1
-         (wasm/i32-store L (lk_alloc L 98304) :offset 348)   ;; fn defs: 8192 x 12 (the corpus links ~4,100 since the compiler + WAT collation; past 4,096 since the A5+A2 collation + the UP1 bodies lane, and with UP1 C6 + D1)
-         (wasm/i32-store L (lk_alloc L 8192) :offset 1016)   ;; D9-16 / D10-59: their per-var opt-out BYTES, 8192 x 1 B (each written as its def is added, $lk_defbit)
+         (wasm/i32-store L (lk_alloc L 393216) :offset 348)   ;; fn defs: 32768 x 12 (2026-12-04, MEASURED: a program link — atom.broker's clojurians.mirror.core-worker over vs.atom and eve's stream — passed 8,192 and exited 115; the corpus links ~4,100 since the compiler + WAT collation; past 4,096 since the A5+A2 collation + the UP1 bodies lane, and with UP1 C6 + D1)
+         (wasm/i32-store L (lk_alloc L 32768) :offset 1016)   ;; D9-16 / D10-59: their per-var opt-out BYTES, 32768 x 1 B (each written as its def is added, $lk_defbit)
          (wasm/i32-store L 0 :offset 1020)   ;; D9-16: opted sites left `:direct` ($lk_optdirect's count)
-         (wasm/i32-store L (lk_alloc L 32768) :offset 1000)   ;; their members, resolved once: 8192 x 4 ($lk_defmember; each slot written as its def is added)
-         (wasm/i32-store L (lk_alloc L 32768) :offset 356)   ;; canonical leaves: 8192 x 4
+         (wasm/i32-store L (lk_alloc L 131072) :offset 1000)   ;; their members, resolved once: 32768 x 4 ($lk_defmember; each slot written as its def is added)
+         (wasm/i32-store L (lk_alloc L 131072) :offset 356)   ;; canonical leaves: 32768 x 4 (die 116 at the count; sized with the defs)
          (wasm/i32-store L (lk_alloc L 512) :offset 600)   ;; measurement: 64 x (typeid, count) of the non-leaf heap constants
          (wasm/i32-store L (lk_alloc L 1024) :offset 104)   ;; §5.9 the walk's block X
          (wasm/memory-fill (wasm/i32-load L :offset 104) 0 1024)
