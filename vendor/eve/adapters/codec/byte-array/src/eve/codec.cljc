@@ -540,7 +540,7 @@
    canonical order every host writes (FORMAT-DECISIONS.md §2)."
    [s]
   (let [items   (seq s)
-        encoded (sort d/compare-bytes (mapv value->eve-bytes items))
+        encoded (sort d/compare-bytes (mapv (fn [x] (value->eve-bytes x)) items))
         cnt     (count encoded)
         body    (reduce + (map (fn [^bytes eb] (+ 4 (alength eb))) encoded))
         b       (byte-array (+ 7 body))]
@@ -554,7 +554,9 @@
    Format: [0xEE][0xDB][0xEF][count:i32LE]([e-len:i32LE][e-bytes])*"
    [coll]
   (let [items   (seq coll)
-        encoded (mapv value->eve-bytes items)
+        ;; a call, not the declared Var's value: on VS a value read of a declared-then-defined fn answers nil
+        ;; (MEASURED 2026-12-04, valuescript test/diag_codec4.vs C: (nil? ec/value->eve-bytes) => true)
+        encoded (mapv (fn [x] (value->eve-bytes x)) items)
         ;; counted from the encoded host vector, never the collection:
         ;; on bb an Eve vector is sequential? (presented) yet
         ;; clojure.core/count cannot see a SciType
