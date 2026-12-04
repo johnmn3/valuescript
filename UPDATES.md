@@ -9207,3 +9207,15 @@ Moved: none — no new landing since the B2 view probe (Nov 30 ~20:5x ET); binar
 Running: nothing
 Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
 Blocked: row-read re-price and landing as above; bar (ii) stands 6.01×, NOT MET
+## UPDATE — 2026-12-04 08:05 ET — toby (cohost-on-VS)
+## cohost on the VS kernel
+Moved: landed — the cohost boot is green on the native route. Branch claude/beautiful-euler-4a2vht at 9f160dd70 (git ls-remote verified), main 8ad17c601 merged.
+- aab7d9f14 analyzer mx-expand: the arity check runs only over an arity list, never a host's stamp (cohost mark-macro! registers a stamp; every call of such a macro compiled to "Wrong number of args"; all 115 BOOT errors of the previous run). Records 0234dd213 (stale 0 · doubled 0); landed pair 40da2138f0218288 cf54c3c83 (SPEED-GATE 10.21 s vs 10.86 s, ratio 0.94 PASS; callees CLEAN); dev image 38950aa81.
+- repl (b9bb2c232, 4ff3ce802, db00cfe35, aea61f475, 4c615ff5a, bee40163c): ns-form aliases reach the runtime namespace, *ns* follows the session, ::alias/k reads, binding reaches compiled readers, record ctors resolve, emitted rows in the vocabulary, delay*. db00cfe35 regressed session_test 182/2 -> 178/6 (clojure.core/hash-map resolved nil); fixed bee40163c -> 182/2, the two left predate this work (byte view; "at user/outer").
+- rig: toolchain/cohost-boot.vs is the rig; cohost-boot/run.sh and mkslice.py deleted (5a6730698).
+- BOOT (native vs-aot, 9f160dd70's tree): {:ok 498 :replaced 61 :host 111 :native 0 :skipped 140 :error 0}, 13/13 CHECK, boot 144.9 s. Baseline Nov 17: 490 ok, 8 errors, 13/13 (wasmtime).
+- Bench (cohost-boot/BENCH.md; ~/workspace/httpkit-vs is not on this box): 7 workloads, all three answers agreeing; geomean booted-stock/native 404, REPL-over-VS-core/native 77.7; boot reported separately (144.9 s).
+Running: nothing.
+Next: none on this lane.
+Blocked: none. Not done: reader_analyzer_own_dir_test (needs vs/test/reader-analyzer/run's fixture sandbox); the native map/freq workloads are slow in compiled code (18 µs per assoc), measured, not investigated.
+Provenance: valuescript 9f160dd70, pair 40da2138f0218288, vs-aot native launcher, fresh .work/cohost-boot build this run.
