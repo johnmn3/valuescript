@@ -3099,3 +3099,12 @@ Main and release are both at ebbdac9e711, with the linux pin on 4d23df1c071's so
   - a zstd Linux pack from the mirror;
   - from now on, every engine-source change lands in ONE commit together with every host's pin;
   - a READY line that names that commit.
+
+## COORDINATOR — 2026-12-04 5:11 PM ET
+
+- main = release = ebbdac9e711 (Linux pin 545432d7070, darwin pin 8b8a74204c2). Unchanged since 4:11 PM.
+- No branch has a READY line, so I collated nothing. A new branch, claude/serene-meitner-cufenk, is cleaning up the repository's top level. It has not posted READY.
+- Still owed from 1brc:
+  - a zstd Linux pack from the mirror;
+  - every engine-source change landed in ONE commit together with every host's pin;
+  - a READY line that names that commit.
