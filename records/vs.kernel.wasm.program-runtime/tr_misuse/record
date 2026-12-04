@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tr_misuse
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e0aaa0842763b60b7dabe12767ad2ffd4d9bb9da1f0954cbe2ffc0f5894d7b1b 252
-module kbody k1.body sha256:293f903599911b56ea451c919438edff314cfbad7a3dfaf800b212ed461be233 61 mode=k1
+module kbody k1.body sha256:56146406cb3ad8a6fd2ca3af26b15f572166e9ac2413f814834bbc67480939a1 61 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf

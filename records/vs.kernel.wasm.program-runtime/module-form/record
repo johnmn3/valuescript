@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/module-form
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:c216bcf2c764a5b2708293ed77002cedafed352c2477a359d7118a6074ecc3a3 189706
-module kcontext context sha256:c216bcf2c764a5b2708293ed77002cedafed352c2477a359d7118a6074ecc3a3 189706
-port sha256:ff2a3551d5a16f249d0d7fc3a204f6e2806e686467516cad3c8da95b5358feec
+span sha256:3a5479088bb39fda6ad14c8a1c1fb0cdd56926b3d767a2625de4b3e0bc9d6956 189620
+module kcontext context sha256:3a5479088bb39fda6ad14c8a1c1fb0cdd56926b3d767a2625de4b3e0bc9d6956 189620
+port sha256:e8bd6fce3e57d54b9a0a896f16420c7641a0702b4bc122c865e761b2d87e6215
 link kernel-context   # the module items every defn body of this port is written against
 link ground u.f0 vs.analyzer/js-obj mobj0  # Act 1 closing batch class 2 (2026-09-12): the analyzer's opts record + host-nil ctors
 link ground u.f0 vs.analyzer/host-js-obj nil0
@@ -286,7 +286,6 @@ link ground u.f3 + add3  # bug pass unit 3: the three-operand `+`
 link ground u.f3 subs sub2  # bug pass unit 2 (2026-09-18): the three-operand `(subs s start end)` sites of the emitter (`(subs nm 0 2)` / `(subs nm 0 1)` in the interop-name arm, `(subs s 0 (-vcount p))` in its starts-with helper) = JS substring(start, end): $sub2, the same clamped twin.
 link ground u.f3 vs.reader/cursor-slice csl CUR
 link ground u.f3 vs.reader/attach-loc al
-link ground u.f3 vs.reader/vs-apply-tag vat  # vs-apply-tag ($vat): custom readers ≡ none by the opts invariant; uuid + default (tagged-literal) answer in-module; #inst and #js trap IN-ARM (NEEDS-NEW-BLOCK: no slab inst rep, no slab meta rep — the wat header carries the measurements). Cursor-CID + string-tag guarded in-arm.
 link ground u.f3 vs.ir/type-def-get tdget
 link ground u.f3 vs.ir/__vs-irFnCreate irfncreate
 link ground u.f3 vs.jit-wasm/mb-set-remap wbsrm

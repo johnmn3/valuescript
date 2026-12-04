@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_dvcache
 source src/vs/kernel/wasm/boot.vs
 span sha256:23efffbb9f8f73ec93dbbf76a2b3af57ce6880539331884d79a9ca1db79246c1 250
-module kbody k1.body sha256:b0bb10cced636a7ccef1f4d6207a721b81993256254131058a7f98c6e43558f4 42 mode=k1
+module kbody k1.body sha256:c598bdd308105cc2d673b075b9ca1b3a53a99d95d75c6933f7d9a8fa5bb00f42 42 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 6452f0b0b07e20c3c308471ec59718da7ccbde10ead7392d56b084e43da18e2f
+minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf

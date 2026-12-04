@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_tuplep
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f39118d70e2b081525ffb5695d2219b936dc8bccd324f7be2841e8d2416acad0 80
-module kbody k1.body sha256:9292b5089316f36aeed5a1e5187039c9b03c3bca80c8d26cf5375b840cb8ae4f 10 mode=k1
+module kbody k1.body sha256:c271fc177afaf63f78968a2d7e88bb2db8c01e6d8b59a2f7b30f88f22803aa96 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-tuple?"
 layout kernel

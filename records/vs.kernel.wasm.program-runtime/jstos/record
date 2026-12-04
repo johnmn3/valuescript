@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/jstos
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3ba02061607a6648248c3c2b536d327928c4e9ffc07311c2741be3d6c795e230 43
-module kbody k1.body sha256:6f07657e8a841b62700c9c09b4491a0cd437c4ec572c80dfc7420eb93e7b54b0 7 mode=k1
+module kbody k1.body sha256:dbb8b60fcd9ec58849dfbe84d1d37070f74c85bc40a69e27a32458b1ae3e04f8 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf
