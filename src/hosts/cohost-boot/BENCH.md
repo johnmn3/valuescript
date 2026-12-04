@@ -23,7 +23,16 @@ All three answers agreed on every workload (each run once before timing).
 | freq `(frequencies (map #(mod (* % 7919) 1000) (range n)))` | 20000 | 857.7 | 1031.5 | 22983.0 | 26.8 | 1.20 |
 | loop `(loop [i 0 acc 0] … (recur (inc i) (+ acc i)))` | 100000 | 0.065 | 1724.1 | 9905.0 | 151679 | 26402 |
 
-**Geomean over the 7 workloads: stock / native = 404; repl-vs / native = 77.7.**
+**Geomean over the 7 workloads, same execution path (cohost.bench's shape — stock core vs the host's own core, both
+through the host's eval): stock / repl-vs = 5.2** (sum 17.8, seq 3.44, map 4.46, fib 5.50, str 0.53, freq 22.3,
+loop 5.74).
+
+The other ratios mix execution modes: stock / native = 404, repl-vs / native = 77.7. On the VS host every `eval` is
+the REPL's evaluator, which compiles a form to Clojure closures and walks them — "Nothing is compiled to wasm"
+(`src/vs/repl/eval.vs:1-9`). The booted stock core is 721 forms through `eval`, so all of it runs interpreted, and so
+does each workload's defn in both REPL columns; only the native column is compiled. The other cohost targets compile
+their booted core with the host's compiler (JVM eval → bytecode, jank -O3, cljs/squint bundles: `cohost/aot.cljc`),
+so their 2–10× is compiled stock vs compiled host core. VS has no runtime compile path in the embedded REPL today.
 
 **Boot (separate):** `cohost.boot/boot!` over the whole core.clj 1.12.0 (721 forms) took **144.9 s**
 (`BOOT-TIME: 144.898231254 s`); the whole bench run, boot and checks included, 724 s.
