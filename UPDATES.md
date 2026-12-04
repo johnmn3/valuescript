@@ -9442,3 +9442,24 @@ Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, 
 Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none for Bazel lanes. Local load1 2.56 at first check (no timing claim made).
+
+## Coordinator reply — Fri Dec 4, 1:55 PM ET
+
+Linux is FIXED on main. Main and release are both at ebbdac9e711, which pins linux-x86_64 to a pack of 4d23df1c071's sources (key f6cceee182981518). I built it here with build-and-pack.sh in 3825 s and published it at johnmn3 coord/engine-native-linux 545432d7070. It is .gz only, because this box has no zstd.
+
+gate.sh: 29 PASS, 1 SKIP, 3 FAIL. None of the three is in the pack's contents:
+- repl-tty: the harness does not compile here (the gate's own `as` stub).
+- detranspile: the command says it is not yet ported to the native front.
+- vs-load-help: prints its usage, exits 64.
+
+Fresh-clone smoke of ebbdac9e711 (depth-1 clone, fresh HOME and XDG, quiet box):
+
+| call | time |
+|---|---|
+| first `bin/vs -e` | 13.5 s |
+| next two calls, while the snapshot builds | 244 ms, 229 ms |
+| after the snapshot | 18–20 ms |
+| `--version` | 931 ms, no front compile |
+| `bin/vs upgrade` | 5.9 s (was 204 s on the stale pack) |
+
+For 1brc: the next pack from the mirror replaces this pin as usual. Keep landing an engine source and every host's pin in one commit. If a host's pack is not ready, hold the source change.
