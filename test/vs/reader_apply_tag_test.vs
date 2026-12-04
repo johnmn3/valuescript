@@ -6,9 +6,10 @@
 ;; own surface, and #js refuses in-arm with NO __vs-markJs bridge. These rows call
 ;; vs-apply-tag DIRECTLY (a program's read-string routes #inst to vs-read-inst and
 ;; run-time unknown tags to *data-readers* at core level, neither of which is this
-;; member). On the shipped pair ee761ffa vs-apply-tag is still the u.f3 leg, whose
-;; #inst arm throws "#inst is not supported" — the #inst rows below are the
-;; discriminating rows and ride the (A) pair, where the member compiles from source.
+;; member). The kernel's u.f3 leg row for vs-apply-tag outlived (A) and bound ahead of the
+;; member's record, so through the pair of source c50888b67 the #inst rows threw "#inst is not
+;; supported"; the row is gone since 2026-12-04 (program_runtime.vs, #tag application) and the
+;; member is reader.vs's.
 ;; The #js / #uuid / unknown-tag rows already agree on both pairs (the leg's answers
 ;; were the contract the native arms keep).
 

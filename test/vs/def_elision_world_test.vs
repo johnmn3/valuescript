@@ -19,7 +19,7 @@
 ;; F6a/F6c serving the fold from the view): re-running the fold adds at most one live
 ;; block — the def is not re-materialised — and the fold does not re-pay the split
 ;; (split-ms ≤ 1).
-(ns def-elision-world-test
+(ns ^{:vs/repl true} def-elision-world-test
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.memstat :as m]))

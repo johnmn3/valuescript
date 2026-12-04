@@ -75,8 +75,13 @@
       (reset! sw-a (if (= m :equal) (vector (nth v 0) (nth v 1)) (vector (nth v 0) (+ 2 (nth v 0)))))))
   (conj v 9))
 
+;; sw-runs restarts every round (2026-12-04): a run-long count crosses 4,096 during the :equal row (2,050 rounds of two
+;; runs each, after the :differ row's 4,100), and since THE WIDE TABLE (2026-11-22, program_runtime.vs $bc_wide) every
+;; integer of 4096..65535 boxes once into a permanent slot — MEASURED on the shipped pair (source c50888b67): the :equal
+;; row grew 4,004 class-3 blocks with the count and 2 without it, the other rows 6 to 11 either way
 (defn- sw-round [mode i]
   (let [x (vector i (inc i))]
+    (reset! sw-runs 0)
     (reset! sw-a x)
     (reset! sw-arm mode)
     [(swap! sw-a sw-f) x]))

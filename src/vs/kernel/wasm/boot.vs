@@ -198,6 +198,7 @@
      ;; the def-index's marks to the same values). The whole-file $premark is uncalled
      ;; since the per-form compile arm (Branch A): the marks come from the def-index.
      (wasm/import program/premark1 [:i32] :- :none)
+     (wasm/import program/rdroot [:i32])   ;; THE MACROS POSTURE: does a root define a name read through its Var (rd:)?
      (wasm/import program/defindex [:i32])   ;; Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
      (wasm/import program/unitnext [])
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
@@ -15125,7 +15126,23 @@
              (wasm/when (wasm/i32-load ss :offset 1500)
                ;; the request's last form included (THE MACRO LOAD below: a load request runs nothing at its end)
                (wasm/when (wasm/i32-load ss :offset 1504)
-                 (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf)))))
+                 (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf)))
+                 ;; … and a form that defines a name read through its Var (program-runtime $rdroot: a name the unit defines
+                 ;; as a fn twice, rd:-marked by $premark1 above) loads too: no lazy install reaches such a def — its Var is
+                 ;; set only when its own records run — so a macro's later expansion read the Var with no root. MEASURED
+                 ;; before (test/vs/macro_parity_test.vs, 2026-12-04): (defn mp-ver … "-v1") (defmacro mp-ver-call [s]
+                 ;; (mp-ver s)) (defn mp-ver … "-v2") (mp-ver-call "x") stopped `E 1 36 2 147 1809 25175
+                 ;; macro-parity-test/mp-ver`; Clojure, which has loaded every earlier form, expands it to "x-v2"
+                 (wasm/when (wasm/zero? ldn)
+                   (wasm/set! prj 0)
+                   (wasm/block rdd
+                     (wasm/loop rdl
+                       (wasm/br-if rdd (wasm/>= prj prn))
+                       (wasm/when (program/rdroot (program/fnth pir prj))
+                         (wasm/set! ldn 1)
+                         (wasm/br rdd))
+                       (wasm/set! prj (wasm/+ prj 1))
+                       (wasm/br rdl))))))
              (wasm/when (wasm/bit-or ldn (wasm/i32-load ss :offset 1512)) (ses_exm stg ss 1))   ;; THE LIBRARY MINT: every form
              (wasm/when ck (ses_deps pir deps))
              ;; THE TEMPLATE EDGE: the templates this form's roots inline, named by THE INLINER as it inlines them

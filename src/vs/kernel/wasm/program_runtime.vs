@@ -5279,32 +5279,14 @@
      (wasm/defn aresc [r]
        (wasm/when (wasm/zero? (cursorp r)) (wasm/unreachable))
        0)
-     ;; ── #tag application (cluster C): vs-apply-tag, the u.f3 leg ────────────
-     ;; JS leg = reader.vs vs-apply-tag's dispatch + the runtime host leg
-     ;; c5_tagReader. `custom` ≡ nil by the opts invariant (readers ≡ {} on
-     ;; every mintable cursor — the reader host leg; c5_tagReader is
-     ;; idx(readers, tag) -> undefined), so the custom arm never fires and the
-     ;; dispatch is on the tag's CONTENT:
-     ;;   "inst" -> a READER EXCEPTION ($rdr_throw: "#inst is not supported (no instant type on this runtime)").
-     ;;      NEEDS-NEW-BLOCK, the ratio/bigdec verdict class: the
-     ;;      JS leg mints {_type:'inst', ms} (the runtime host leg c5_instLiteral)
-     ;;      and kernel_collections.vs carries no inst type-key (measured: 0 hits) — a slab
-     ;;      inst rep must be designed before this arm can answer.
-     ;;   "js"   -> a READER EXCEPTION ("#js is not supported (no JavaScript host on this runtime)"): #js builds a
-     ;;      JavaScript object (the JS leg's markJs mutated form._meta for its emitter), and this runtime has none —
-     ;;      JVM Clojure's reader answers the same tag with "No reader function for tag js". A compiled source that
-     ;;      spells #js stops at its read, named (boot.wat stage 1: `X 1 … #js is not supported …`, rc 75).
-     ;;   Both were in-arm `unreachable`s (rc 134, uncatchable, in a program's read-string and in the compiler's own
-     ;;   read) until sim-fixes-2 d2c.
-     ;;   "uuid" -> a string form wraps as the 2-slot list `(uuid form)`; a
-     ;;      non-string form passes through (reader.vs:924-930 — note the JS
-     ;;      leg's isString is `typeof === 'string'`, which is TRUE for a
-     ;;      marker-string SYMBOL too, and $str_is reproduces exactly that,
-     ;;      quirk included).
-     ;;   default -> the 3-slot list `(tagged-literal :tag form)`
-     ;;      (reader.vs:932-939: marker sym + keyword(tag) + form).
-     ;; The receiver checks (a cursor, a string tag) still trap IN-ARM: a reader that hands them anything else is a
-     ;; compiler defect, not malformed input.
+     ;; ── #tag application: no leg (2026-12-04) ─────────────────────────────────────────────────────────────────────
+     ;; vs.reader/vs-apply-tag is reader.vs's own defn, compiled with the corpus (records/vs.reader/vs-apply-tag). Its
+     ;; u.f3 leg here ($vat) answered uuid and the tagged-literal default in-module and refused #inst ("#inst is not
+     ;; supported (no instant type on this runtime)") from before the reader had an instant; the leg row outlived that,
+     ;; and since it binds ahead of the record a direct (vs-apply-tag rdr "inst" s) still threw while read-string and a
+     ;; source literal (reader.vs's dispatch to vs-read-inst) answered the java.util.Date map. MEASURED on the shipped
+     ;; pair (source c50888b67): reader_apply_tag_test 9 passed, 4 failed (the four #inst rows). The source's arms are
+     ;; the leg's for uuid, #js and the default; its #inst arm builds the instant (inst-literal).
      ;; $tag_is — tag content == an ASCII literal of n <= 8 bytes packed LE.
      (wasm/defn- tag_is [s :- :i32 n :- :i32 lit :- :i64]
        (wasm/let [i 0]
@@ -5477,22 +5459,6 @@
      ;;
      (wasm/defn vq [form]
        (list2 (mklit 1918989825 0 4) form))
-     (wasm/defn vat [rdr tag form]
-       (wasm/when (wasm/zero? (cursorp rdr)) (wasm/unreachable))
-       (wasm/when (wasm/zero? (kernel/string_is_string tag)) (wasm/unreachable))
-       ;; "inst" / "js" — reader exceptions, catchable (see the header)
-       (wasm/when (tag_is tag 4 1953721961)
-         (wasm/return (rdr_throw rdr (rdr_msg_inst))))
-       (wasm/when (tag_is tag 2 29546)
-         (wasm/return (rdr_throw rdr (rdr_msg_js))))
-       ;; "uuid"
-       (wasm/when (tag_is tag 4 1684632949)
-         (wasm/when (wasm/zero? (kernel/string_is_string form))
-           (wasm/return form))
-         (wasm/return (list2 (mklit 431266034945 0 5) form)))
-       ;; default: (tagged-literal :tag form)
-       (list3 (mklit (wasm/i64-const "0x2d64656767617401") (wasm/i64-const "0x6c61726574696c") 15)
-         (kw_of_str tag) form))
      ;; char(code) -> 1-codepoint string, UTF-8 encoded (JS String.fromCharCode
      ;; over the reader's \uXXXX / \oNNN escape domain).
      ;; charAt: the one-byte string of byte i — vs/docs/abi.md §Bytes, "one character per byte (0–255)", the string
@@ -15250,6 +15216,33 @@
              (premark1 (wasm/i32-load (wasm/+ (wasm/+ l 24) (wasm/shl i 2))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br lp)))))
+     ;; THE MACROS POSTURE LOADS A DEF READ THROUGH ITS VAR (boot.vs, the form's load-now decision): does root $x — an
+     ;; IRDef, or one inside a top-level IRDo, as $premark1 walks it — define a name $premark1 rd:-marked (a name the unit
+     ;; defines as a fn twice)? No def of such a name links by name: every read of it is its Var's value ($rd_has), and
+     ;; only the def's own records, run, set that Var — the lazy install, which reaches a by-name fn definition from a
+     ;; macro's records, never runs them. MEASURED before (test/vs/macro_parity_test.vs through THE SESSION on the shipped
+     ;; records' macro image ce42d7d8ed8610d0, 2026-12-04): (defn mp-ver … "-v1") (defmacro mp-ver-call [s] (mp-ver s))
+     ;; (defn mp-ver … "-v2") then (mp-ver-call "x") stopped `E 1 36 2 147 1809 25175 macro-parity-test/mp-ver` — vars.vs
+     ;; vr-get's miss: neither def's records had run, so the Var had no root. Clojure has loaded both by then: "x-v2"
+     (wasm/defn rdroot [x]
+       (wasm/let [l 0 n 0 i 0 nm 0]
+         (wasm/when (wasm/zero? (pw_ok x)) (wasm/return 0))
+         (wasm/when (wasm/= (wasm/i32-load x) 1313097030)
+           (wasm/set! nm (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+           (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+           (wasm/return (wasm/not= (vars/vr-find-str (rd_key nm)) 0)))
+         (wasm/when (wasm/not= (wasm/i32-load x) 1313099552) (wasm/return 0))
+         (wasm/set! l (wasm/i32-load (wasm/+ x 24)))
+         (wasm/when (wasm/zero? (irlist_p l)) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load (wasm/+ l 16)))
+         (wasm/block d
+           (wasm/loop lp
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (rdroot (wasm/i32-load (wasm/+ (wasm/+ l 24) (wasm/shl i 2)))) (wasm/return 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br lp)))
+         0))
      (wasm/defn premark {:return :none} [forms]
        (wasm/let [n 0 i 0]
          (wasm/set! n (fcr forms))
@@ -19850,8 +19843,14 @@
              (wasm/when (wasm/= (wasm/i32-load (wasm/i32-load (wasm/+ x 28))) 1313230368)
                (wasm/set! dk 1)))
            (wasm/set! d 0)
-           ;; a fn def below a branch or a fn body stays in its frame; every other def is lifted when it can leave
-           (wasm/when (wasm/bit-or (wasm/zero? cd) (wasm/zero? dk))
+           ;; a fn def below a branch or a fn body stays in its frame; every other def is lifted when it can leave — but
+           ;; an rp: fn def (its name defined twice in the unit) never under its public name: two hoisted program defs of
+           ;; one name link to the first, so `(let [] (defn s2 [x] [x]) (defn s2 [x] [x x x]) (s2 1))` at top level (a
+           ;; deftest's body) answered [1]. MEASURED on the shipped pair (source c50888b67): jit_nested_redef_test 3
+           ;; passed, 1 failed, the single-arity row; its multi-arity row passed only because $def_hoist cannot take a
+           ;; multi-arity def whole. It takes $hb_lift's road below (body lifted, the binding kept at its site)
+           (wasm/when (wasm/bit-and (wasm/bit-or (wasm/zero? cd) (wasm/zero? dk))
+                        (wasm/zero? (wasm/bit-and dk (wasm/not= (rp_dup x) 0))))
              (wasm/set! d (def_hoist x)))
            (wasm/when (wasm/zero? d)   ;; a fn def that stays: calls of its name go through its var ($rd_mark)
              (wasm/when dk
@@ -90296,26 +90295,12 @@
        (rdr_throw rdr
          (scat (mklit (wasm/i64-const "0x7463657078656e55") (wasm/i64-const "0x6120464f45206465") 16)
            (mklit 38622265177190 0 6))))   ;; "Unexpected EOF after #"
-     ;; $mm's and $vat's texts: "Map literal must contain an even number of forms" (the JS reader's own) ·
-     ;; "#inst is not supported (no instant type on this runtime)" · "#js is not supported (no JavaScript host on this
-     ;; runtime)"
+     ;; $mm's text: "Map literal must contain an even number of forms" (the JS reader's own)
      (wasm/defn- rdr_msg_oddmap []
        (scat
          (scat (mklit (wasm/i64-const "0x6574696c2070614d") (wasm/i64-const "0x7473756d206c6172") 16)
            (mklit (wasm/i64-const "0x6e6961746e6f6320") (wasm/i64-const "0x6e657665206e6120") 16))
          (mklit (wasm/i64-const "0x207265626d756e20") (wasm/i64-const "0x736d726f6620666f") 16)))
-     (wasm/defn- rdr_msg_inst []
-       (scat
-         (scat (mklit (wasm/i64-const "0x73692074736e6923") (wasm/i64-const "0x70757320746f6e20") 16)
-           (mklit (wasm/i64-const "0x2820646574726f70") (wasm/i64-const "0x6174736e69206f6e") 16))
-         (scat (mklit (wasm/i64-const "0x206570797420746e") (wasm/i64-const "0x2073696874206e6f") 16)
-           (mklit (wasm/i64-const "0x29656d69746e7572") 0 8))))
-     (wasm/defn- rdr_msg_js []
-       (scat
-         (scat (mklit (wasm/i64-const "0x6e20736920736a23") (wasm/i64-const "0x6f7070757320746f") 16)
-           (mklit (wasm/i64-const "0x6f6e282064657472") (wasm/i64-const "0x7263536176614a20") 16))
-         (scat (mklit (wasm/i64-const "0x74736f6820747069") (wasm/i64-const "0x73696874206e6f20") 16)
-           (mklit (wasm/i64-const "0x656d69746e757220") 41 9))))
      ;; THE WHY OF A STAGE'S CATCH (boot.wat's `X <stage> …` rows; the reader's errors above reach stage 1's): a PROGRAM
      ;; exception (a 'vsx ' marker) reads as its value's message — an ex-info map's string :message, then " (line L, col
      ;; C)" when its :data carries both as integers — else as its value's `str`; any other payload (a trip's name, a def
@@ -94843,7 +94828,6 @@
     ["u.f3" "subs" "sub2" nil "bug pass unit 2 (2026-09-18): the three-operand `(subs s start end)` sites of the emitter (`(subs nm 0 2)` / `(subs nm 0 1)` in the interop-name arm, `(subs s 0 (-vcount p))` in its starts-with helper) = JS substring(start, end): $sub2, the same clamped twin."]
     ["u.f3" "vs.reader/cursor-slice" "csl" "CUR"]
     ["u.f3" "vs.reader/attach-loc" "al"]
-    ["u.f3" "vs.reader/vs-apply-tag" "vat" nil "vs-apply-tag ($vat): custom readers ≡ none by the opts invariant; uuid + default (tagged-literal) answer in-module; #inst and #js trap IN-ARM (NEEDS-NEW-BLOCK: no slab inst rep, no slab meta rep — the wat header carries the measurements). Cursor-CID + string-tag guarded in-arm."]
     ["u.f3" "vs.ir/type-def-get" "tdget"]
     ["u.f3" "vs.ir/__vs-irFnCreate" "irfncreate"]
     ["u.f3" "vs.jit-wasm/mb-set-remap" "wbsrm"]

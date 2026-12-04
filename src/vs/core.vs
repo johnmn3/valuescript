@@ -9695,19 +9695,27 @@
 ;; step keeps the generator's rule. MEASURED before (the board at main 3c0c9d39): (range 1/2 3) and (range "a")
 ;; trapped in rt-num; (range 0 1 0.25)'s 0.25-steps read through JS numbers.
 (defn num-long3? [a b s] (if (= 0 (rt-nkind a)) (if (= 0 (rt-nkind b)) (= 0 (rt-nkind s)) false) false))
+;; LAZY, 32 numbers a chunk (2026-12-04), as clojure.lang.Range reads: the chunk from x as chunk cells (prog-h-lzchunk) in
+;; front of a Range-named carrier of the rest. A range that is not empty rides that carrier (UP1 seq-class unit): the
+;; class reads the stamp, and chunked-seq? answers from it (board row c4151: (chunked-seq? (range 0 1.0 0.1)), green on
+;; main). An empty range is the empty list, as Clojure's Range.create answers (), an EmptyList (board row c4155:
+;; (class (range 0.0 0.0))). MEASURED before (the shipped pair, source c50888b67): the range was built WHOLE before its
+;; first read, so `(take 3 (range 0 (bigint "99999999999999999999999")))` — a bound past a long, which
+;; prog-h-range-long passes through to here — counted toward 10^23 until the slab ran out: a trap in num-lt under
+;; wasmtime, no answer in 120 s on the interpreter (up1_value_model_test range-bigint-class, Clojure: 3)
+(defn prog-h-num-lzrange [x b s up]
+  (let [o (rt-accnew)]
+    (loop [y x n 0]
+      (if (if up (num-lt y b) (num-gt y b))
+        (if (< n 32)
+          (do (rt-accpush o y) (recur (num-addp y s) (+ n 1)))
+          (prog-h-lzchunk o n (lazy-seq-named (fn [] (prog-h-num-lzrange y b s up)) "clojure.lang.Range")))
+        (prog-h-lzchunk o n (rt-nil))))))
 (defn num-range [a b s]
-  (let [up (num-pos? s)
-        o (rt-accnew)]
-    (loop [x a n 0]
-      (if (if up (num-lt x b) (num-gt x b))
-        (do (rt-accpush o x) (recur (num-addp x s) (+ n 1)))
-        ;; the builder marked a SEQ in place, as prog-h-coll-range's Long generator answers (A4: a range is a chunked
-        ;; seq, Clojure's Range) — the A5+A2+source-map collation; MEASURED before: (chunked-seq? (range 0 1.0 0.1))
-        ;; false over a list (board row c4151, green on main). An empty range is the empty list, as Clojure's
-        ;; Range.create answers (), an EmptyList (board row c4155: (class (range 0.0 0.0))). The marked builder
-        ;; rides a Range-named carrier (UP1 seq-class unit): the class reads the stamp, and chunked-seq?
-        ;; answers from it, so c4151's truth is kept by the new mechanism.
-        (if (= n 0) (rt-acclist o) (lazy-seq-named (fn [] (rt-seq-mark o)) "clojure.lang.Range"))))))
+  (let [up (num-pos? s)]
+    (if (if up (num-lt a b) (num-gt a b))
+      (lazy-seq-named (fn [] (prog-h-num-lzrange a b s up)) "clojure.lang.Range")
+      (rt-acclist (rt-accnew)))))
 ;; a BigInt that fits in a long ranges as the long does (UP1 wave-2 value-model, c4156): (range 0 (bigint 5))
 ;; is Clojure's LongRange, where the generic path's class is LazySeq; the seq's values are the same either
 ;; path — only the dispatch differs. The fit test reads the digit text against the long bounds, as
@@ -13802,7 +13810,11 @@
         (if (rt-form-tag? f 109)
           (prog-h-misc-form-map f)
           (if (rt-form-tag? f 115) (prog-h-misc-form-set f) (prog-h-misc-form-seq f)))
-        f))))
+        ;; an integer token past a long is the compiler's BIGF (program_runtime.vs int_tok: its nearest double, the BigInt
+        ;; at +24); the value Clojure's reader gives is that BigInt. MEASURED before (2026-12-04, the shipped pair, source
+        ;; c50888b67): a macro handed 9223372036854775808 (analyzer.vs mx-call-loaded, which prints the macro's answer and
+        ;; reads it back) gave 9223372036854776000N — dec_bigint_test's macro-passed row; its 40 other rows answer
+        (if (= 3 (rt-litkind f)) (rt-bigf-bign f) f)))))
 ;; a read form's metadata rides on its value (UP1 A5 slice 5, as Clojure's reader gives it): the meta FORM the reader
 ;; attached (rt-reader-meta-form: a symbol's, a collection's), read as a value — `(meta (read-string "^:foo x"))` is
 ;; {:foo true}

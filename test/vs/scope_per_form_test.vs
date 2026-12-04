@@ -208,16 +208,25 @@
 ;; closes in a third: every unit's toss is depth 1 and runs the advancing flush (tl_toss_flush_due's first arm), so the
 ;; counters read what the units left after their flushes — the claim, without the batch's phase. A form before each
 ;; window drains what came before it; both windows have the same three-form shape
+;; EACH WINDOW CLOSES DRAINED (2026-12-04). A unit's toss does not leave its window flushed: MEASURED on the shipped pair
+;; (source c50888b67, fork-mem sp3/sp4/sp5, this form's three-form windows) 0 repetitions left [[5 1]], 1 left 401 blocks,
+;; 100 left 1,862 and 1,000 left 665 — the suite's reading — and a settle of four epoch moves then three gated sweeps
+;; (rt-sweep is one round: it frees a level and parks the level under it) left 230 for 1 and 413 for 1,000. So each window
+;; drains before it closes: rounds of two epoch moves and a sweep, enough for every level a repetition's maps release.
 (defn- left-start [] (vs.core/rt-alloc-track-start) nil)
 (defn- left-stop [] (let [s (vs.core/rt-alloc-track-stop) r (left-by-class s)] (vs.core/rt-kstat-free s) r))
+(defn- drain! [] (dotimes [_ 32] (vs.core/rt-epoch-inc) (vs.core/rt-epoch-inc) (vs.core/rt-sweep)))
 (reps 10)
+(drain!)
 (def ^:private d7c-drain-0 nil)
 (left-start)
 (reps 0)
+(drain!)
 (def ^:private d7c-base (left-stop))
 (def ^:private d7c-drain-1 nil)
 (left-start)
 (reps 1000)
+(drain!)
 (def ^:private d7c-l (left-stop))
 
 (deftest d7c-nested-inline-keeps-leak-nothing

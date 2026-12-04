@@ -84,8 +84,13 @@
                          (s/op-key 0xfe 0x10) (s/op-key 0xfe 0x11) (s/op-key 0xfe 0x17) (s/op-key 0xfe 0x18)
                          (s/op-key 0xfe 0x48) (s/op-key 0xfe 0x1e)                ; the atomics' sub-opcodes
                          0x41 0x44])))
+    ;; This case asserted 0x40 absent (as the empty block type) until 2026-12-04: the encoder writes memory.grow itself
+    ;; since its kernel arms (encode.vs wasm/memory-grow, "0x40 0x00"), at an instruction's head after its operand's enc!,
+    ;; so 0x40 is an opcode it emits and S0 has its row. The block-type guard is held on the reader directly.
+    (testing "memory.grow is the encoder's own write"
+      (is (contains? found 0x40)))
     (testing "no immediate read as an opcode: a block type, a memory index, a raw sub-opcode"
-      (is (not (contains? found 0x40)))
+      (is (= [0x02] (writes '((b! st 0x02) (b! st 0x40)))) "a block type: the b! right after an opcode's b! is its immediate")
       (is (not (contains? found 0xff)))
       (is (not (contains? found 0x17)) "0xfe 0x17's sub-opcode is not an operator of its own"))
     ;; This case asserted 0x11 absent ("0xfe 0x11's sub-opcode is not call_indirect") until 2026-12-04: the encoder

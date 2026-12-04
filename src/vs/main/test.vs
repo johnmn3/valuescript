@@ -203,6 +203,13 @@
   [ctx f dir tmo core]
   (let [text (or (fs/read-text f) "")
         ftmo (let [m (marker-timeout text)] (if (and m (> m tmo)) m tmo))
+        ;; THE COMPILE'S BOUND, apart from the run's: VS_TEST_COMPILE_TIMEOUT (default 600 s), raised by the file's marker
+        ;; as the run's is. A compile's time follows the source it composes, not the test: MEASURED (2026-12-04, alone on
+        ;; 4 CPUs, load 2-3) binary_abi_test.vs composes 36 sources of java.io / java.net / java.nio shims, 653,612 B,
+        ;; compiled in 104 windows in 100.9 s; bidi_test.cljs 132.1 s. Under --jobs 3 each compile has one CPU for its
+        ;; windows (compile-jobs-share), and at the run's 60 s bound 180 of the suite's 860 files walled at their compile
+        ;; (the suite at 35c8fc3e0f6), so no verdict was read for them
+        ctmo (let [c (or (when-let [v (env ctx "VS_TEST_COMPILE_TIMEOUT")] (parse-long v)) 600)] (if (> ftmo c) ftmo c))
         t (or (fs/temp-dir (b/tmpdir ctx) "tmp") (b/die "test: no scratch directory" 1))
         base (fs/basename f)
         stem (fs/stem base)
@@ -233,12 +240,12 @@
                 (cond
                   missing [75 (strip-nl @sink)]
                   (or (> bytes wb) core)
-                  (let [r (bounded ctx ftmo (front-argv ctx [(if (> bytes wb) "--compile-windowed" "--compile-core") src])
+                  (let [r (bounded ctx ctmo (front-argv ctx [(if (> bytes wb) "--compile-windowed" "--compile-core") src])
                                    {:env (child-env ctx)})]
                     [(:exit r) (strip-nl (str (:out r) (:err r)))])
                   :else
                   (let [_ (b/native-build! ctx (b/artifact ctx))
-                        r (bounded ctx ftmo (concat [(b/aot ctx)] (b/builder-argv ctx t "compile" nil (:dirs comp) base)
+                        r (bounded ctx ctmo (concat [(b/aot ctx)] (b/builder-argv ctx t "compile" nil (:dirs comp) base)
                                                     [(b/artifact ctx) "compile"] (:toks comp) [base])
                                    {})
                         pol (atom "")
@@ -250,13 +257,28 @@
                 out (symbolize out (str (.slice (b/artifact ctx) 0 (- (.-length (b/artifact ctx)) 5)) ".names"))
                 module (str t "/" stem ".wasm")]
             (if (or (not= rc 0) (not (fs/file? module)))
-              (let [why (or (if (= rc 124) (str "timeout " ftmo "s") (first-line #"^(L 0 |X |V [0-9]+ 0 )" out))
+              ;; a compile that took THE SESSION (build.vs compile-session) failed on its own rows, which it prints first: its
+              ;; E row, else its missing p.rec. Its V rows (`V <id> <form> <len> …`, boot.vs ses_row) are no gap rows: the
+              ;; prelude's load is request 5, form 0, so `^V [0-9]+ 0 ` read every session failure as `V 5 0 … #'user/-vs-test-pass`
+              ;; (MEASURED 2026-12-04, the suite at 35c8fc3e0f6: macro_parity, ptab_concurrent_extend, protocol_extend_concurrent,
+              ;; cc_auto_03, r19_anode_aux_table)
+              (let [why (or (if (= rc 124) (str "timeout " ctmo "s")
+                              (or (first-line #"^vs: compile: session: E row fails the compile: " out)
+                                  (first-line #"^vs: session compile of " out)
+                                  (first-line #"^(L 0 |X |V [0-9]+ 0 )" out)))
                             (when-let [l (first-line #"^ +[0-9]+: 0x[0-9a-f]+ - " out)] (str "trap in " (str/replace l #".* - " ""))))]
                 {:kind "WALLED" :nrow nrow :line (line (str "WALLED(compile rc " rc (if why (str ": " why) "") ")") nil)})
               (let [names (str t "/" stem ".names")
                     opts (vec (concat (b/repl-source-args ctx f) ["--dir" (str (:pwd ctx) "::/")]))
                     argv (b/program-argv ctx opts module [] (or (marker-tier text) "interp"))
                     native (fn [] (vec (concat [(b/aot ctx)] (if (fs/file? names) ["--names" names] []) opts [module])))
+                    ;; THE MODULE'S NATIVE OBJECT IS BUILT UNDER THE COMPILE'S BOUND, not the run's: a run on the native
+                    ;; engine (a REPL-mode file's --env, a `vs-test-tier: native` file) built it on its first run, inside
+                    ;; the run's bound. MEASURED (2026-12-04, load ~14, the shipped pair): def_elision_world_test.vs under
+                    ;; ^{:vs/repl true} links a 16,888,437 B module (the REPL engine in it); its `vs-aot --build` took
+                    ;; ~154 s, its run then 1 s — where the suite (35c8fc3e0f6) read threading_qualified_heads, tl_04a and
+                    ;; up1_ns_reflection FAIL(timeout 60s) and pkt_c2_eval_repl's 240 s bound run out
+                    _ (when (= (first argv) (b/aot ctx)) (bounded ctx ctmo [(b/aot ctx) "--build" module] {}))
                     r (bounded ctx ftmo (if (= (first argv) (b/aot ctx)) (native) argv) {})
                     ;; an uninterpretable module (rc 70) or a trap (rc 134) on the interpreter tier falls back to native
                     r (if (and (not= (first argv) (b/aot ctx))
@@ -273,7 +295,9 @@
                     (cond
                       (= rc 0) (let [m (when summary (second (re-find #".*[^0-9]([0-9]+) failed" summary)))]
                                  (if (or (nil? m) (= "0" m)) "PASS" "FAIL"))
-                      (= rc 124) (str "FAIL(timeout " tmo "s)")
+                      ;; the bound the run had, the file's marker raising the suite's: scope_threads_test.vs (marker 300) read
+                      ;; `FAIL(timeout 60s)` in the suite at 35c8fc3e0f6 (2026-12-04), bounded at 300 s
+                      (= rc 124) (str "FAIL(timeout " ftmo "s)")
                       (str/includes? out "WebAssembly translation error")
                       (let [fnm (when-let [m (re-find #"function\[[0-9]+\]::[^ ]+" out)] (str/replace m #".*::" ""))
                             why (when-let [m (re-find #"Invalid input WebAssembly code at offset [0-9]+: .*" out)]

@@ -387,7 +387,8 @@
 #   VS_SOURCEMAP=0            attach no source map (THE SOURCE MAP)
 #   VS_DETRANSPILE_WINDOW     `vs detranspile --dsl`'s window, in bytes of WAT (default 65536)
 #   VS_TEST_DIR               the suite's root (default <vsroot>/test)
-#   VS_TEST_TIMEOUT           seconds per compile and per run in `vs test` (default 60)
+#   VS_TEST_TIMEOUT           seconds per run in `vs test` (default 60)
+#   VS_TEST_COMPILE_TIMEOUT   seconds per compile in `vs test` (default 600); a file's marker raises both bounds
 #   VS_TEST_JOBS / VS_TEST_LEGS=0 / VS_TEST_RECEIPT / VS_TEST_UP1_CMD / VS_TEST_EVAL_PARITY_CMD / VS_TEST_UP1_RECEIPT
 #                             `vs test`'s jobs default, legs off, receipt path, and the two legs' commands (TEST CONTRACT)
 #   VS_UNI_FRAME              `bytes`: the compile frames its UNI-frame roots through the byte emitter
@@ -3917,6 +3918,9 @@ test_one() {
   # bounded the compile at 180 s and walled it on a loaded box; the contract line above says "raise").
   ftmo="$tmo"; marker="$(sed -n '1,20p' "$f" | grep -m1 -oE 'vs-test-timeout: [0-9]+' | grep -oE '[0-9]+$')"
   [ -n "$marker" ] && [ "$marker" -gt "$ftmo" ] && ftmo="$marker"
+  # the compile's own bound (VS_TEST_COMPILE_TIMEOUT, default 600 s; the marker raises it too): a compile's time
+  # follows the source it composes (src/vs/main/test.vs test-one, THE COMPILE'S BOUND)
+  local ctmo="${VS_TEST_COMPILE_TIMEOUT:-600}"; [ "$ftmo" -gt "$ctmo" ] && ctmo="$ftmo"
   cp "$f" "$t/$base"
   export VS_PROGRAM_COPY="$(cd "$t" && pwd)/$base" VS_PROGRAM_SOURCE="$(cd "$(dirname "$f")" && pwd)/$base"
   export VS_SOURCE_DIR="$(cd "$(dirname "$f")" && pwd)"   # foreign_dirs: the test file's own directory
@@ -3935,13 +3939,13 @@ test_one() {
     rc=75                                      # THE ABSENT NAMESPACE: the compile's refusal row, no module
   elif [ "$(compile_bytes "$t/$base" "${argv[@]}")" -gt "$WINDOW_BYTES" ]; then
     # THE WINDOWED COMPILE, the windows and the link together ONE step under the same bound
-    out="$(VALUESCRIPT_PATH="$ARTIFACT" timeout "$ftmo" bash "$0" --compile-windowed "$t/$base" 2>&1)"; rc=$?
+    out="$(VALUESCRIPT_PATH="$ARTIFACT" timeout "$ctmo" bash "$0" --compile-windowed "$t/$base" 2>&1)"; rc=$?
   elif [ "$core" = 1 ]; then
     # THE MINIMAL CORE: the compile and its link over the core (the builder on `U`), one step under the same bound
-    out="$(VALUESCRIPT_PATH="$ARTIFACT" timeout "$ftmo" bash "$0" --compile-core "$t/$base" 2>&1)"; rc=$?
+    out="$(VALUESCRIPT_PATH="$ARTIFACT" timeout "$ctmo" bash "$0" --compile-core "$t/$base" 2>&1)"; rc=$?
   else
     # in-process: the kernel's rows come straight from the compile; the policy applies here as on every compile path
-    out="$(timeout "$ftmo" "${argv[@]}" 2> "$t/inproc.err")"; rc=$?
+    out="$(timeout "$ctmo" "${argv[@]}" 2> "$t/inproc.err")"; rc=$?
     unres_policy "$t/inproc.err" "$rc" "$t/$stem.wasm" "$t/$stem.names" 2> "$t/inproc.pol"; rc=$?
     out="${out:+$out$'\n'}$(cat "$t/inproc.pol")"
   fi
@@ -3949,8 +3953,12 @@ test_one() {
   out="$(printf '%s\n' "$out" | symbolize "${ARTIFACT%.wasm}.names")"   # the compile's frames are the artifact's
   summary=""
   if [ "$rc" != 0 ] || [ ! -f "$t/$stem.wasm" ]; then
-    why="$(printf '%s\n' "$out" | grep -E '^(L 0 |X |V [0-9]+ 0 )' | head -1)"
-    [ "$rc" = 124 ] && why="timeout ${ftmo}s"
+    # a compile that took THE SESSION failed on its own rows (compile_session prints them first): its E row, else its
+    # missing p.rec — its V rows (`V <id> <form> …`) are no gap rows (src/vs/main/test.vs test-one, the same rule)
+    why="$(printf '%s\n' "$out" | grep -m1 -E '^vs: compile: session: E row fails the compile: ')"
+    [ -n "$why" ] || why="$(printf '%s\n' "$out" | grep -m1 -E '^vs: session compile of ')"
+    [ -n "$why" ] || why="$(printf '%s\n' "$out" | grep -E '^(L 0 |X |V [0-9]+ 0 )' | head -1)"
+    [ "$rc" = 124 ] && why="timeout ${ctmo}s"
     [ -n "$why" ] || why="$(printf '%s\n' "$out" | grep -m1 -E '^ +[0-9]+: 0x[0-9a-f]+ - ' | sed -E 's/.* - /trap in /')"
     verdict="WALLED(compile rc $rc${why:+: $why})"
   else
@@ -3963,7 +3971,7 @@ test_one() {
       [ -z "$summary" ] || m="$(printf '%s' "$summary" | sed -E 's/.*[^0-9]([0-9]+) failed.*/\1/')"
       if [ "${m:-0}" = 0 ]; then verdict=PASS; else verdict=FAIL; fi
     elif [ "$rc" = 124 ]; then
-      verdict="FAIL(timeout ${tmo}s)"
+      verdict="FAIL(timeout ${ftmo}s)"   # the bound the run had: the marker raises the suite's
     elif printf '%s' "$out" | grep -q 'WebAssembly translation error'; then
       # the linked module does not validate: stage 4 wrote an invalid module for a form and the link
       # carried it — the compiled path's wall, named by function
