@@ -1,0 +1,22 @@
+vs-record 1
+name clo-2dc468a192e0f7a0
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:3f6db120ae792f7e099bc26354973783bddb78eccea2b38a6e9592a2764d47ca 857
+module clo-2dc468a192e0f7a0 clo-2dc468a192e0f7a0.wasm sha256:60276057c1658af550a42654d53cb8fec38649ed22a3ebad82dadc7ee7a6c0d1 1248 kind=1 cid=clo-2dc468a192e0f7a0 capc=1 argc=0 arity=65
+leaf clo-2dc468a192e0f7a0 0 "cohost.adapter/installed"
+leaf clo-2dc468a192e0f7a0 1 "lookup-value"
+leaf clo-2dc468a192e0f7a0 2 "deref"
+leaf clo-2dc468a192e0f7a0 3 "\x02:ns-interns"
+leaf clo-2dc468a192e0f7a0 4 "\x02:cohost.adapter/absent"
+leaf clo-2dc468a192e0f7a0 5 "get"
+leaf clo-2dc468a192e0f7a0 6 "vs.core/num-equals"
+leaf clo-2dc468a192e0f7a0 7 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-2dc468a192e0f7a0 8 "vs.core/rt-kvmap-own"
+leaf clo-2dc468a192e0f7a0 9 "ex-info"
+leaf clo-2dc468a192e0f7a0 10 "throw-error"
+leaf clo-2dc468a192e0f7a0 11 "contains?"
+leaf clo-2dc468a192e0f7a0 12 "cohost: adapter provides no "
+leaf clo-2dc468a192e0f7a0 13 "str"
+leaf clo-2dc468a192e0f7a0 14 "\x02:capability"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

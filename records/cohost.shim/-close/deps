@@ -1,0 +1,17 @@
+cohost.adapter/close!
+cohost.http/value?
+cohost.io/close-input!
+cohost.io/close-output!
+cohost.io/close-reader!
+cohost.io/close-writer!
+cohost.io/input-stream-value?
+cohost.io/output-stream-value?
+cohost.io/reader-value?
+cohost.io/server-close!
+cohost.io/server-socket-value?
+cohost.io/socket-close!
+cohost.io/socket-value?
+cohost.io/writer-value?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/cond-core

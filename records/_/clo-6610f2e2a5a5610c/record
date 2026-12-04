@@ -1,0 +1,36 @@
+vs-record 1
+name clo-6610f2e2a5a5610c
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:da4cb8d036a404a0d86b6b039262949b6d6f5f110ad33c3dc8c69d35631e0561 480
+module clo-6610f2e2a5a5610c clo-6610f2e2a5a5610c.wasm sha256:77b39de745166ccbe735db793bcc03081cec1bd110514af01f97a4606c13b4f4 2930 kind=1 cid=clo-6610f2e2a5a5610c capc=1 argc=1 arity=66
+leaf clo-6610f2e2a5a5610c 0 "\x01java.lang.NullPointerException"
+leaf clo-6610f2e2a5a5610c 1 "Cannot invoke \""
+leaf clo-6610f2e2a5a5610c 2 "flush"
+leaf clo-6610f2e2a5a5610c 3 "()\" because the target is null"
+leaf clo-6610f2e2a5a5610c 4 "str"
+leaf clo-6610f2e2a5a5610c 5 "cohost.adapter/ex*"
+leaf clo-6610f2e2a5a5610c 6 "throw-error"
+leaf clo-6610f2e2a5a5610c 7 "cohost.io/writer-kinds"
+leaf clo-6610f2e2a5a5610c 8 "lookup-value"
+leaf clo-6610f2e2a5a5610c 9 "vs.core/prog-h-vs-type"
+leaf clo-6610f2e2a5a5610c 10 "cohost.io/FileValue"
+leaf clo-6610f2e2a5a5610c 11 "vs.core/prog-h-type-key"
+leaf clo-6610f2e2a5a5610c 12 "vs.core/num-equals"
+leaf clo-6610f2e2a5a5610c 13 "\x02:cohost.io/file"
+leaf clo-6610f2e2a5a5610c 14 "cohost.io/InputStreamValue"
+leaf clo-6610f2e2a5a5610c 15 "cohost.io/BufferedInputStreamValue"
+leaf clo-6610f2e2a5a5610c 16 "cohost.io/OutputStreamValue"
+leaf clo-6610f2e2a5a5610c 17 "cohost.io/BufferedOutputStreamValue"
+leaf clo-6610f2e2a5a5610c 18 "cohost.io/ReaderValue"
+leaf clo-6610f2e2a5a5610c 19 "cohost.io/BufferedReaderValue"
+leaf clo-6610f2e2a5a5610c 20 "cohost.io/WriterValue"
+leaf clo-6610f2e2a5a5610c 21 "cohost.io/BufferedWriterValue"
+leaf clo-6610f2e2a5a5610c 22 "cohost.io/ServerSocketValue"
+leaf clo-6610f2e2a5a5610c 23 "cohost.io/SocketValue"
+leaf clo-6610f2e2a5a5610c 24 "\x02:cohost/kind"
+leaf clo-6610f2e2a5a5610c 25 "get"
+leaf clo-6610f2e2a5a5610c 26 "\x02:kind"
+leaf clo-6610f2e2a5a5610c 27 "contains?"
+leaf clo-6610f2e2a5a5610c 28 "cohost.io/flush-writer!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

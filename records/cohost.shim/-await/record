@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/-await
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1f4ca839658a716f7f38c3f10ec743bd33bfc35a8f14ef7871bb66a3ce8dd615 577
+module meta meta.wasm sha256:1e9976c0c04163348715b2fd30a87918b930361c8e5f5032a023816ce14fcc96 486 kind=0
+module fn fn.wasm sha256:cd80cfe8538d8831ebd7e7cca1c1ca1a937ce8e42dcd018b469a6a2eef10f56f 972 kind=1 arity=65
+leaf meta 0 "cohost.shim/-await"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/latch"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "get"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "cohost.thread/await-latch"
+leaf fn 6 "\x01java.lang.ClassCastException"
+leaf fn 7 "class "
+leaf fn 8 "cohost.shim/class-of"
+leaf fn 9 " cannot be cast to class java.util.concurrent.CountDownLatch"
+leaf fn 10 "str"
+leaf fn 11 "cohost.adapter/ex*"
+leaf fn 12 "throw-error"
+inline cohost.thread/await-latch
+inline cohost.thread/latch-value?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

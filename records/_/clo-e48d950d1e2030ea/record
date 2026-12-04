@@ -1,0 +1,11 @@
+vs-record 1
+name clo-e48d950d1e2030ea
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:b9b9a8e4c9d9d22e7622efa285e92eec896905346d79cbd1a0478a82f9a9efe4 99
+module clo-e48d950d1e2030ea clo-e48d950d1e2030ea.wasm sha256:cc0614509bea964ade72f9834bef99289878e74e01c6c4c27a92d772bc0508a1 514 kind=1 cid=clo-e48d950d1e2030ea capc=2 argc=0 arity=66
+leaf clo-e48d950d1e2030ea 0 "\x01alias"
+leaf clo-e48d950d1e2030ea 1 "\x01quote"
+leaf clo-e48d950d1e2030ea 2 "list"
+leaf clo-e48d950d1e2030ea 3 "eval"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

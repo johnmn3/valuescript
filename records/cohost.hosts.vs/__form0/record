@@ -1,0 +1,12 @@
+vs-record 1
+name cohost.hosts.vs/__form0
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:a2bebc8878d90019685e22a7dd9bd08bb8afb063898145488678ead9e882be6b 1121
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:849a04e0a30373ba0fc5cc3909b1c0a24072d0e87e699c07817fed986b2423f1 565 kind=0
+leaf meta.1 0 "cohost.hosts.vs"
+leaf meta.1 1 "adapter cohost.adapter core-fns cohost.hosts.vs-core-fns string clojure.string rdr vs.reader"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

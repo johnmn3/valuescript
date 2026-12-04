@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.hosts.vs/root-core-vars!
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:69c9572cbaa8408ac76e9d9eb26b99f7d7dd5c603722c015839ca71bf257a1b1 180
+module meta meta.wasm sha256:39e7354b5fc38b649d52b6777ee6869d0534b334f927d973b4b2e70ab72f4dbf 780 kind=0
+module fn fn.wasm sha256:1d21093c21900d7c9e87c226a3c7f5649c72b808bd7c4271ba2d5031c1cdcdab 1089 kind=1 arity=64
+leaf meta 0 "cohost.hosts.vs/root-core-vars!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.hosts.vs"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01root-core-vars!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.hosts.vs-core-fns/fns"
+leaf fn 1 "lookup-value"
+leaf fn 2 "seq"
+leaf fn 3 "first"
+leaf fn 4 "nth"
+leaf fn 5 "\x01clojure.core"
+leaf fn 6 "symbol"
+leaf fn 7 "ns-resolve"
+leaf fn 8 "var-get"
+leaf fn 9 "constantly"
+leaf fn 10 "alter-var-root"
+leaf fn 11 "next"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-08fe2c5eeee83601
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-08fe2c5eeee83601 clo-08fe2c5eeee83601.wasm sha256:7a5dfa283bed1c5743a7548d1fbedd3e9c57ea49b4af8995adecdea976a85d8d 444 kind=1 cid=clo-08fe2c5eeee83601 capc=0 argc=1 arity=65
+leaf clo-08fe2c5eeee83601 0 "vs.core/num-int"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

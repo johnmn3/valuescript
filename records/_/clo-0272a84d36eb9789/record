@@ -1,0 +1,8 @@
+vs-record 1
+name clo-0272a84d36eb9789
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:cff27de174edc28baac387eb54161e9399b9a62be39fcea24dcc63720af6a407 179
+module clo-0272a84d36eb9789 clo-0272a84d36eb9789.wasm sha256:6c0899f36fe9457591370e69559a635789f5b3dafaf936cf24018b8d3ff7971e 465 kind=1 cid=clo-0272a84d36eb9789 capc=1 argc=0 arity=65
+leaf clo-0272a84d36eb9789 0 "cohost.adapter/ex*"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

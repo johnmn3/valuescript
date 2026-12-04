@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/quot
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:14fa7f2f74d33d9209cff11b54f9f96311e0d5cae65b9aa6ffad8d53053736eb 341
+module meta meta.wasm sha256:080acc883cf83998078ec22df67827c75be2bc01a597b682fabce5d2bd578017 945 kind=0
+module fn fn.wasm sha256:ce2230b71b3b6c9d48449fd4c8dd771f72a97023f02c68dd3aca1e935a5f09f1 536 kind=1 arity=66
+leaf meta 0 "cohost.core/quot"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01quot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01num"
+leaf meta 10 "\x01div"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "quot[ient] of dividing numerator by denominator."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "\x02:static"
+leaf meta 17 "\x02:inline"
+leaf meta 18 "clo-f3bc789134c218de"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Numbers-quotient"
+leaf fn 1 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.core/unchecked-add-int
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7c38effdf583cba978eee11376944bbc8eb75da31abb90719890cac1fc2aa089 406
+module meta meta.wasm sha256:62c40fed67765956509deb2b7fbb6e51eadc0f60f23d1328a82d8d0c8fd6cbdd 976 kind=0
+module fn fn.wasm sha256:3cf83933c4da9d84e428511455a2591213cf656018106d6dff80ce68d608cbf4 2348 kind=1 arity=66
+leaf meta 0 "cohost.core/unchecked-add-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unchecked-add-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the sum of x and y, both int.\x0a  Note - uses a primitive operator subject to overflow."
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-dddea9b14b055890"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-bnot"
+inline cohost.shim/Numbers-unchecked_int_add
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

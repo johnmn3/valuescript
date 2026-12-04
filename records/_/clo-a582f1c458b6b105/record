@@ -1,0 +1,15 @@
+vs-record 1
+name clo-a582f1c458b6b105
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:619c2351792085851b52d31ae7004ce53ec98cd0c0ea5aa9f26c9772fb500405 464
+module clo-a582f1c458b6b105 clo-a582f1c458b6b105.wasm sha256:46f30d8d423de5f0d280ea4cb752624b229d846430bae6f200ddbf3b7e26fe79 1026 kind=1 cid=clo-a582f1c458b6b105 capc=1 argc=1 arity=66
+leaf clo-a582f1c458b6b105 0 "nth"
+leaf clo-a582f1c458b6b105 1 "apply"
+leaf clo-a582f1c458b6b105 2 "cohost.atom/check-tier-value!"
+leaf clo-a582f1c458b6b105 3 "\x01java.lang.IllegalStateException"
+leaf clo-a582f1c458b6b105 4 "Invalid reference state"
+leaf clo-a582f1c458b6b105 5 "cohost.adapter/ex*"
+leaf clo-a582f1c458b6b105 6 "throw-error"
+leaf clo-a582f1c458b6b105 7 "vreset!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

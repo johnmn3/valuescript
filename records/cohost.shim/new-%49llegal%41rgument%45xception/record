@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/new-IllegalArgumentException
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b84983d0ce398f00115bfc75b6687be7c8ee0eadbdcf9959f5c72abf65c872b0 80
+module value value.wasm sha256:41f764e19bd25925f172cc097c0cc78caf4c782655517a7b56d5afbc46244083 546 kind=2
+module meta meta.wasm sha256:67481f10f1953e401b0a8e9ece9cbf16b86905bc593d8a63c2533259d9755a08 505 kind=0
+leaf value 0 "cohost.shim/new-IllegalArgumentException"
+leaf value 1 "\x01java.lang.IllegalArgumentException"
+leaf value 2 "cohost.shim/ex-ctor"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/new-IllegalArgumentException"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

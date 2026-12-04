@@ -1,0 +1,16 @@
+vs-record 1
+name clo-95110b457161636c
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2f8d6f49538ff6476219fa1d6f47b8be7b6480503f583c057758347b83e879c4 323
+module clo-95110b457161636c clo-95110b457161636c.wasm sha256:36214e797e9a9ea8617829cc54c4777ed57c68c4fb45517eaad0b541ba06bdf5 715 kind=1 cid=clo-95110b457161636c capc=0 argc=1 arity=65
+leaf clo-95110b457161636c 0 "\x02:count"
+leaf clo-95110b457161636c 1 "get"
+leaf clo-95110b457161636c 2 "vs.core/num-le"
+leaf clo-95110b457161636c 3 "\x02:owner"
+leaf clo-95110b457161636c 4 "zipmap"
+leaf clo-95110b457161636c 5 "identity"
+leaf clo-95110b457161636c 6 "vs.core/num-dec"
+leaf clo-95110b457161636c 7 "lookup-value"
+leaf clo-95110b457161636c 8 "update"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

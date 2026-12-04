@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.io/map->BufferedWriterValue
+source vendor/cohost/src/cohost/io.cljc
+span sha256:25532cabdc4e2bfaa2c57b46a211ee585bd79681b325431e2d67e8950813fdf2 153
+order 1000000
+module fn fn.wasm sha256:96fb2247f31e3c860b3b63932f81a99bf3bfc4cba5b969284263c4f8d31e425d 690 kind=1 arity=65
+leaf fn 0 "\x02:kind"
+leaf fn 1 "get"
+leaf fn 2 "\x02:state"
+leaf fn 3 "\x02:under"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "cohost.io/BufferedWriterValue"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.core/rt-typed-t"
+leaf fn 8 "dissoc"
+leaf fn 9 "merge"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

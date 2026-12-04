@@ -1,0 +1,58 @@
+vs-record 1
+name cohost.shim/assoc*
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:c4f3033d62e1240c256815ef478e6b4b4fd5a1082d638b41465292aed0b3b1d7 1183
+module meta meta.wasm sha256:6530a19e0127be1264af956f2787409f2e6834c1eddeaa8ebe2f67b76ac0ef42 687 kind=0
+module fn fn.wasm sha256:94d1e4fe89d2ce4bd2a9963976b759805dead4ac6250c4da62165747f47f8216 2476 kind=1 arity=67
+leaf meta 0 "cohost.shim/assoc*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01assoc*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "get"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x01java.lang.ClassCastException"
+leaf fn 8 "class "
+leaf fn 9 "\x02:memory/kind"
+leaf fn 10 "\x02:vector"
+leaf fn 11 "\x01clojure.lang.PersistentVector$TransientVector"
+leaf fn 12 "\x02:map"
+leaf fn 13 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
+leaf fn 14 "\x02:set"
+leaf fn 15 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
+leaf fn 16 "\x01clojure.lang.ITransientCollection"
+leaf fn 17 " cannot be cast to class clojure.lang.Associative"
+leaf fn 18 "str"
+leaf fn 19 "cohost.adapter/ex*"
+leaf fn 20 "throw-error"
+leaf fn 21 "cohost.memory/hosting"
+leaf fn 22 "deref"
+leaf fn 23 "\x02:value?"
+leaf fn 24 "boolean"
+leaf fn 25 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 26 "\x02:type"
+leaf fn 27 "\x02:cohost.memory/no-hosting"
+leaf fn 28 "\x02:op"
+leaf fn 29 "\x02:ops"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "ex-info"
+leaf fn 32 "\x02:assoc"
+leaf fn 33 "assoc"
+inline cohost.memory/assoc-checked
+inline cohost.memory/eve-backed?
+inline cohost.memory/transient-class-token
+inline cohost.shim/transient-value?
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

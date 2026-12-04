@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.adapter/generic-sb?
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:2135b5ea77b12e2d4037518e24a61bad5089769f37d38570c64f6b99a57cda88 117
+module meta meta.wasm sha256:3b3110c3f6bd3e3f6988af5f19c31b4c9677dd3759bd09b4966489c9abe15562 786 kind=0
+module fn fn.wasm sha256:83f67f830656e6d09e1e1d01f69bb085ba0cf486cfaffbd5d046b212589085a2 577 kind=1 arity=65
+leaf meta 0 "cohost.adapter/generic-sb?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.adapter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01generic-sb?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "cohost.adapter/SB"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,7 @@
+vs-record 1
+name clo-6a328aa1db054c6a
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:0985cea58c5e8acf73e169ecd9d71d27a35848d9b7733c42207ef5fa65eccf6f 167
+module clo-6a328aa1db054c6a clo-6a328aa1db054c6a.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 cid=clo-6a328aa1db054c6a capc=1 argc=1 arity=66
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

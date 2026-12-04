@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/Numbers-isPos
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1c55612a3275bb5b5cd1b9e4d7473e77661161df207739de451c5224c96452b1 24
+module value value.wasm sha256:9b907eec7ff38b4ce4ef64c975a1dad69b20ba3def97fd83b7f26ac5db7cdc4f 505 kind=2
+module meta meta.wasm sha256:d8a650110a36ad94aceb0048047147435f5659dcc3fa2a3e81a8c3f9ba9ab4cb 490 kind=0
+leaf value 0 "cohost.shim/Numbers-isPos"
+leaf value 1 "vs.core/num-pos?"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Numbers-isPos"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

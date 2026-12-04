@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.shim/Numbers-shiftRight
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:34e971ae7c2475a0a34e39fd89fd4cb331c37d9d21f5b45caffb302705a7bdac 57
+module meta meta.wasm sha256:9a504b91592095ae60886e9db0003374c24b71a32b1f18761947392bc73fc837 498 kind=0
+module fn fn.wasm sha256:9000932eb99345412e568ccd605c8d6a39ddaa45b17156dfad04805ae94c5ce0 881 kind=1 arity=66
+leaf meta 0 "cohost.shim/Numbers-shiftRight"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-955351b7f97ca994
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8f79831b92cef5b5a758f603ea68f56f20013e41a12ee4c4b1854c45b4934d4c 341
+module clo-955351b7f97ca994 clo-955351b7f97ca994.wasm sha256:a3941b7c50a580afdbf7a000c34f60cefd4a8b8064a94bb62581bab040cc55f3 1349 kind=1 cid=clo-955351b7f97ca994 capc=0 argc=1 arity=65
+leaf clo-955351b7f97ca994 0 "number?"
+leaf clo-955351b7f97ca994 1 "cohost.shim/long-kind?"
+leaf clo-955351b7f97ca994 2 "lookup-value"
+leaf clo-955351b7f97ca994 3 "cohost.shim/h-bigint?"
+leaf clo-955351b7f97ca994 4 "cohost.shim/h-decimal?"
+leaf clo-955351b7f97ca994 5 "cohost.shim/h-ratio?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

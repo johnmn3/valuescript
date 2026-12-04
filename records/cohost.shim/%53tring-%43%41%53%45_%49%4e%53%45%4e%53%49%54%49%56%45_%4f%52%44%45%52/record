@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.shim/String-CASE_INSENSITIVE_ORDER
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7cb0926eb2fe7fb1e08557c5de0fa93969c3b2e43be28622c4b21fa990f57a15 127
+module meta meta.wasm sha256:2d8d85ac882c4a37cc17da9aa0fb094d62ee63235e6568d071850d9b3ca222fd 509 kind=0
+module fn fn.wasm sha256:af078344a808e6a98d862819f3720cb89bc3506b4d8afcd0068789e875d502e9 595 kind=1 arity=66
+leaf meta 0 "cohost.shim/String-CASE_INSENSITIVE_ORDER"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "clo-c7817b9967261484"
+leaf fn 1 "compare"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

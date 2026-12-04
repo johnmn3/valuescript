@@ -1,0 +1,27 @@
+vs-record 1
+name vacohost.core/hash-map
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:caeeea162501b226818caa4995bf34af193b20981954cadb5684498817b96cc5 263
+order 1000000
+module fn fn.wasm sha256:dbf72a23d0d68e61f51c5acea789c4ea62561153d244d3fd21776987429a2600 1194 kind=1 arity=65
+leaf fn 0 "\x02:on"
+leaf fn 1 "cohost.memory/fill-state"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "seq"
+leaf fn 6 "cohost.memory/hosting"
+leaf fn 7 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 8 "\x02:type"
+leaf fn 9 "\x02:cohost.memory/no-hosting"
+leaf fn 10 "\x02:op"
+leaf fn 11 "\x02:constructors"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "get"
+leaf fn 16 "\x02:map"
+leaf fn 17 "hash-map"
+leaf fn 18 "apply"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

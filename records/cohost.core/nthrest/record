@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.core/nthrest
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:747b3d40b8a3d18f6a9efc7a34ef099e07b59bac207aaa063bb014a923acdf77 589
+module meta meta.wasm sha256:29f29164fcc5e6eb5b97d2e63b6c8a0e34844d1bc1042f772676fe8e78c7fc77 839 kind=0
+module fn fn.wasm sha256:978d3fd3c7e41b17e32b270f7fbbdd8f651cfb34dd5a83e7d914c28460e66647 1871 kind=1 arity=66
+leaf meta 0 "cohost.core/nthrest"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nthrest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01n"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the nth rest of coll, coll when n is 0."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.3"
+leaf meta 16 "\x02:static"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/pos?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x01clojure.lang.IDrop"
+leaf fn 3 "cohost.shim/instance-of?"
+leaf fn 4 "cohost.core/dot$drop"
+leaf fn 5 "\x01java.lang.Long"
+leaf fn 6 "\x01java.lang.Integer"
+leaf fn 7 "\x01java.lang.Short"
+leaf fn 8 "\x01java.lang.Byte"
+leaf fn 9 "cohost.shim/Math-ceil"
+leaf fn 10 "cohost.core/seq"
+leaf fn 11 "cohost.shim/Numbers-dec"
+leaf fn 12 "cohost.core/rest"
+leaf fn 13 "identity"
+leaf fn 14 "list"
+inline cohost.core/dec
+inline cohost.core/int?
+inline cohost.core/is$clojure_lang_IDrop
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

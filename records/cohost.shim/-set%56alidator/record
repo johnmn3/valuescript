@@ -1,0 +1,47 @@
+vs-record 1
+name cohost.shim/-setValidator
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:74edf4bf7c36451ee36d64e9a91d3e106c9b307cf0677a9f0eb2e37b4905f8fb 212
+module meta meta.wasm sha256:e4c72832ead14473a9ffe43cff34444d79818128123f3bd12e6faf3de9928fcb 493 kind=0
+module fn fn.wasm sha256:43c47a1516d220ef7c68c7a7fc21bb635190bf0f8b387d23dc9410c202d931c6 2402 kind=1 arity=66
+leaf meta 0 "cohost.shim/-setValidator"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "get"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:state"
+leaf fn 6 "deref"
+leaf fn 7 "\x02:gate"
+leaf fn 8 "\x02:host"
+leaf fn 9 "\x02:root"
+leaf fn 10 "\x02:open"
+leaf fn 11 "\x02:eve"
+leaf fn 12 "\x01java.lang.IllegalStateException"
+leaf fn 13 "Invalid reference state"
+leaf fn 14 "cohost.adapter/ex*"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/rt-win-open"
+leaf fn 17 "vs.core/rt-win-q1"
+leaf fn 18 "vs.core/rt-win-q2"
+leaf fn 19 "assoc"
+leaf fn 20 "lookup-value"
+leaf fn 21 "\x02:validator"
+leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 23 "cohost.shim/host-set-validator"
+leaf fn 24 "cohost.memory/hosting"
+leaf fn 25 "some?"
+leaf fn 26 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 27 "\x02:type"
+leaf fn 28 "\x02:cohost.memory/no-hosting"
+leaf fn 29 "\x02:op"
+leaf fn 30 "\x02:resolve"
+leaf fn 31 "vs.core/rt-kvmap-own"
+leaf fn 32 "ex-info"
+inline cohost.atom/atom-value?
+inline cohost.atom/set-validator-atom!
+inline cohost.memory/resolve-resident
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

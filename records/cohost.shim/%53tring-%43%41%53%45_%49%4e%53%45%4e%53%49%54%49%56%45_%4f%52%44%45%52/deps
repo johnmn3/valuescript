@@ -1,0 +1,6 @@
+cohost.shim/h-lower-case
+cohost.shim/h-upper-case
+compare
+str
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

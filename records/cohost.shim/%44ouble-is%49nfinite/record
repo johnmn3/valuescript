@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/Double-isInfinite
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:80beece204301b75111bdd3182c8c1a7f6026064ee01f1f8d05866dc5c20e477 53
+module meta meta.wasm sha256:d5e27866b93b873074a52fb1b6429a7a67f5e8f04fd6421619e57906639c5c7a 497 kind=0
+module fn fn.wasm sha256:9eaf76330b47fd674b3f983e9daccee8c0691479fbda06e298314d34ecdc5281 532 kind=1 arity=65
+leaf meta 0 "cohost.shim/Double-isInfinite"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-infinite?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/nn"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

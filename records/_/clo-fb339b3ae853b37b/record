@@ -1,0 +1,11 @@
+vs-record 1
+name clo-fb339b3ae853b37b
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:2a2981e9cffd0c2e184df742b0af318269025ac2b650f7e0cf6cb26a5652431c 578
+module clo-fb339b3ae853b37b clo-fb339b3ae853b37b.wasm sha256:dff7143bd61d22da44dd0d8a90766012d6bb08060095c8beb660fc6cac534f8d 635 kind=1 cid=clo-fb339b3ae853b37b capc=1 argc=1 arity=66
+leaf clo-fb339b3ae853b37b 0 "map?"
+leaf clo-fb339b3ae853b37b 1 "vs.core/rt-kvmap-own"
+leaf clo-fb339b3ae853b37b 2 "into"
+leaf clo-fb339b3ae853b37b 3 "merge"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

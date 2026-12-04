@@ -1,0 +1,9 @@
+vs-record 1
+name clo-991a6568ea6d4c32
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-991a6568ea6d4c32 clo-991a6568ea6d4c32.wasm sha256:4d95537945e2aed9997dc6364e38047a21a01a05136d8e45af5950cf8dfdc3b2 621 kind=1 cid=clo-991a6568ea6d4c32 capc=0 argc=1 arity=65
+leaf clo-991a6568ea6d4c32 0 "cohost.shim/h-indexed?"
+leaf clo-991a6568ea6d4c32 1 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

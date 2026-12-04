@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.io/->ReaderValue
+source vendor/cohost/src/cohost/io.cljc
+span sha256:f4d70d61d9f88e6f111822710d54137d93ae674b569d4608a1dc36892fbe47b6 129
+order 1000000
+module fn fn.wasm sha256:f6b843d175e0cd54dc53d384dff547c4de3cf92032fa08d83aba50847ef8d055 663 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.io/ReaderValue"
+leaf fn 2 "\x02:kind"
+leaf fn 3 "\x02:state"
+leaf fn 4 "\x02:under"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,12 @@
+vs-record 1
+name cohost.shim/-drop
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5e7616a14d4dab506fb0de19326ba4a833197200828752e516218e00bdc1daf9 39
+module meta meta.wasm sha256:a0a89bc67790b7f55d379b443cc3ca6b3d6afbc2feffe50fee730035d4082a7a 485 kind=0
+module fn fn.wasm sha256:97ddf5b36621c9ea9bc2875e42fbb671f23371e6a09fefa45506d6e5903f2492 462 kind=1 arity=66
+leaf meta 0 "cohost.shim/-drop"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "drop"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

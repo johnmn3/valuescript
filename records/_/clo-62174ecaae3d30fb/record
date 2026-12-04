@@ -1,0 +1,11 @@
+vs-record 1
+name clo-62174ecaae3d30fb
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-62174ecaae3d30fb clo-62174ecaae3d30fb.wasm sha256:975889b9f5baa4953a7d050d9756f1ced81d0b7696398d57819f9bd361c485fc 478 kind=1 cid=clo-62174ecaae3d30fb capc=0 argc=1 arity=65
+leaf clo-62174ecaae3d30fb 0 "meta"
+leaf clo-62174ecaae3d30fb 1 "\x02:dynamic"
+leaf clo-62174ecaae3d30fb 2 "get"
+leaf clo-62174ecaae3d30fb 3 "true?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

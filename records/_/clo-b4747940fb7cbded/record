@@ -1,0 +1,23 @@
+vs-record 1
+name clo-b4747940fb7cbded
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
+module clo-b4747940fb7cbded clo-b4747940fb7cbded.wasm sha256:6a3de4c4379eee251ca1e162c149707fdf071b6362c3570240341bf3acfb3eb0 1151 kind=1 cid=clo-b4747940fb7cbded capc=3 argc=0 arity=67
+leaf clo-b4747940fb7cbded 0 "cohost.core/map"
+leaf clo-b4747940fb7cbded 1 "lookup-value"
+leaf clo-b4747940fb7cbded 2 "cohost.core/seq"
+leaf clo-b4747940fb7cbded 3 "cohost.core/conj"
+leaf clo-b4747940fb7cbded 4 "cohost.core/identity"
+leaf clo-b4747940fb7cbded 5 "make-fn-value"
+leaf clo-b4747940fb7cbded 6 "cohost.core/every?"
+leaf clo-b4747940fb7cbded 7 "cohost.core/first"
+leaf clo-b4747940fb7cbded 8 "cohost.core/interleave"
+leaf clo-b4747940fb7cbded 9 "\x01vacohost.core/interleave"
+leaf clo-b4747940fb7cbded 10 "make-variadic-fn"
+leaf clo-b4747940fb7cbded 11 "cons"
+leaf clo-b4747940fb7cbded 12 "make-arity-fn"
+leaf clo-b4747940fb7cbded 13 "cohost.core/rest"
+leaf clo-b4747940fb7cbded 14 "cohost.core/apply"
+leaf clo-b4747940fb7cbded 15 "cohost.core/concat"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

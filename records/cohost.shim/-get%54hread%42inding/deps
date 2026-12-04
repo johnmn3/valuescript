@@ -1,0 +1,5 @@
+cohost.adapter/var-root
+cohost.adapter/var-thread-bound?
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn
+vs.macros/when-core

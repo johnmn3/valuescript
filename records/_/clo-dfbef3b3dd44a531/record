@@ -1,0 +1,9 @@
+vs-record 1
+name clo-dfbef3b3dd44a531
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7a20a162fd54d61b02d6b78e304f24ed40e09288535ebd0fab7ffc465c53c757 155
+module clo-dfbef3b3dd44a531 clo-dfbef3b3dd44a531.wasm sha256:812b136701cc81b26f2b997803b1bc8e44f97651026117bbecefd6cf2ad9b4e1 446 kind=1 cid=clo-dfbef3b3dd44a531 capc=0 argc=1 arity=65
+leaf clo-dfbef3b3dd44a531 0 "\x02:path"
+leaf clo-dfbef3b3dd44a531 1 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

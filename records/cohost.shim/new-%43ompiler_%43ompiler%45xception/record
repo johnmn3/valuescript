@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/new-Compiler_CompilerException
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:76f1f37a3db3ce245669231652c18fe328d7195bf5138756d4ef1a3269bec22d 87
+module value value.wasm sha256:997e6db327dc5fb81d33dddcb98624699fff96475eb8f1237db23e35205de126 553 kind=2
+module meta meta.wasm sha256:9d51cf2a3a2c382c5776859a99f6132aca9c0d7394743b3945acff9fb78fd3a4 507 kind=0
+leaf value 0 "cohost.shim/new-Compiler_CompilerException"
+leaf value 1 "\x01clojure.lang.Compiler$CompilerException"
+leaf value 2 "cohost.shim/ex-ctor"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/new-Compiler_CompilerException"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

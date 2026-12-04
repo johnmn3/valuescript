@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/munge
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2b94125b34a4c87c4fae8b87bad21d171120ca5c4fc98ddbd1a316adf65c493c 30
+module value value.wasm sha256:1d8ac4aa2c8d7ad87a6ad7ea4921f02807dfb089de844d600cff82206685d77a 486 kind=2
+module meta meta.wasm sha256:900e7078bb51b33c65324bb6144bdb5bd11cab440e32856cde4e5f22ccf4945d 482 kind=0
+leaf value 0 "cohost.core/munge"
+leaf value 1 "munge"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/munge"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

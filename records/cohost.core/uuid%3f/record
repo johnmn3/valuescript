@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/uuid?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:eeaba49782907233ab9481258de9f747676f3b647d6df106740bc03d56f1e64c 30
+module value value.wasm sha256:96ebc4fada183b758af8f7049a2ebb9aac2613257c8337058f46d74ced27de4c 486 kind=2
+module meta meta.wasm sha256:f7abf45ae0d8f6e728a615b0a7f9fe825760bfbf6db2401b44cae6d136f35ec4 482 kind=0
+leaf value 0 "cohost.core/uuid?"
+leaf value 1 "uuid?"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/uuid?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

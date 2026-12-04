@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.shim/digit
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e043f2807b46101f0f52df4f286797f4d2e0dbd1956cfde85c043748b742084c 85
+module meta meta.wasm sha256:6e58fc1cca5e837dc37b46b090c9d62e5dfc031e905a8fbf65cc2503c6108acb 768 kind=0
+module fn fn.wasm sha256:ce7fc99060efbf08ba8f8620f4eebc6b21f01c90b403767c5c421af292302610 763 kind=1 arity=65
+leaf meta 0 "cohost.shim/digit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01digit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-index-of"
+leaf fn 1 "lookup-value"
+leaf fn 2 "0123456789"
+leaf fn 3 "str"
+leaf fn 4 "vs.core/num-neg?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

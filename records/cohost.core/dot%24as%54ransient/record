@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$asTransient
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:bf258df1f85bea6642d5c55111dbb8090b9d3ebcea6932c8f6010793dbe6b09a 78
+module value value.wasm sha256:95a5c91c46a0e3b324a059212db4efb4951968841e86871abeab4f617c2f3fba 559 kind=2
+module meta meta.wasm sha256:ff5ceffc5eb53edc936bf71f7962f95128f8cb3e8d87f876e234d53a0c8bd950 492 kind=0
+leaf value 0 "cohost.core/dot$asTransient"
+leaf value 1 "asTransient"
+leaf value 2 "cohost.shim/-asTransient"
+leaf value 3 "lookup-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$asTransient"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

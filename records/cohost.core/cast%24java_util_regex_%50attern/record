@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.core/cast$java_util_regex_Pattern
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3c776260bdfeacf59b863d7524083106cb07b49c49cb38c237412b06f4612375 102
+module meta meta.wasm sha256:99ae06863fe87a1693cb1597f9c97eb0cca2307ff9f853b0cee64f3d3444d694 508 kind=0
+module fn fn.wasm sha256:8067194e370144eb2782352cb9d44d4adfc3e880ee5924d2307d10ff41e1aa4f 2428 kind=1 arity=65
+leaf meta 0 "cohost.core/cast$java_util_regex_Pattern"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.util.regex.Pattern"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "\x01java.lang.ClassCastException"
+leaf fn 3 "class "
+leaf fn 4 "cohost.shim/class-of"
+leaf fn 5 " cannot be cast to class "
+leaf fn 6 "symbol?"
+leaf fn 7 "cohost.shim/canon-cache"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "cohost.shim/absent"
+leaf fn 11 "get"
+leaf fn 12 "identical?"
+leaf fn 13 "cohost.shim/short-name"
+leaf fn 14 "contains?"
+leaf fn 15 "cohost.shim/short-name-extra"
+leaf fn 16 "name"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-dec"
+leaf fn 20 "."
+leaf fn 21 "nth"
+leaf fn 22 "str"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "java.lang."
+leaf fn 25 "symbol"
+leaf fn 26 "vs.core/rt-win-open"
+leaf fn 27 "vs.core/rt-win-q1"
+leaf fn 28 "vs.core/rt-win-q2"
+leaf fn 29 "assoc"
+leaf fn 30 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 31 "cohost.adapter/ex*"
+leaf fn 32 "throw-error"
+inline cohost.shim/check-cast
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

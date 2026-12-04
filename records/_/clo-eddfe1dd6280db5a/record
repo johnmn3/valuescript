@@ -1,0 +1,10 @@
+vs-record 1
+name clo-eddfe1dd6280db5a
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d8027543d1cb24675c4f31bd406029ba3347201acc6ed85a347afa69978744d1 73
+module clo-eddfe1dd6280db5a clo-eddfe1dd6280db5a.wasm sha256:7debfeb2c52a1e2a0947ca5dbedbbd8471fd57b9685aa84426fb6c2f21312225 609 kind=1 cid=clo-eddfe1dd6280db5a capc=0 argc=1 arity=65
+leaf clo-eddfe1dd6280db5a 0 "cohost.shim/h-delay?"
+leaf clo-eddfe1dd6280db5a 1 "lookup-value"
+leaf clo-eddfe1dd6280db5a 2 "deref"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

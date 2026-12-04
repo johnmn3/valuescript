@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.shim/Math-toIntExact
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:71e4043e93d87f7a2c40a632811097ce235df0fa42fe475b7a220e241ae14167 208
+module meta meta.wasm sha256:c82864e023b7faa0c17783df0e9f4c5b3256563b72fa4a0129c05e4bf01c3cf0 495 kind=0
+module fn fn.wasm sha256:6be67e16bdda47d48cbea1d9ae9a49294061d5a2df45ef5f2e741762ac36ee36 794 kind=1 arity=65
+leaf meta 0 "cohost.shim/Math-toIntExact"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "\x01java.lang.ArithmeticException"
+leaf fn 3 "integer overflow"
+leaf fn 4 "cohost.adapter/ex*"
+leaf fn 5 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

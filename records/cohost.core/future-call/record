@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/future-call
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:fa1d04654634ce9ffacf8f7ad830b23dc17c9942f63c6aa87a90f1ecfead896b 42
+module value value.wasm sha256:205da32c196356d9711db9078f8ec3f776afc12445ed9e2bade69279dc78277b 498 kind=2
+module meta meta.wasm sha256:5f9fa5347f652467e6f33711531ff0f0422230855cdf28e920d96d1e7d228143 488 kind=0
+leaf value 0 "cohost.core/future-call"
+leaf value 1 "future-call"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/future-call"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

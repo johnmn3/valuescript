@@ -1,0 +1,13 @@
+vs-record 1
+name clo-b6733450740d5f7c
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7c0e5f891c4b61383413b527940f436bbbd6e9e7d459f012e695cbcdceff3102 83
+module clo-b6733450740d5f7c clo-b6733450740d5f7c.wasm sha256:997997eb467d9f4fddefeebd3458166baae1e89097b37c731b44dd21f12bc0ed 582 kind=1 cid=clo-b6733450740d5f7c capc=0 argc=1 arity=65
+leaf clo-b6733450740d5f7c 0 "double"
+leaf clo-b6733450740d5f7c 1 "vs.core/rt-dbl-bits"
+leaf clo-b6733450740d5f7c 2 "cohost.shim/Math-PI"
+leaf clo-b6733450740d5f7c 3 "lookup-value"
+leaf clo-b6733450740d5f7c 4 "vs.core/num-div"
+leaf clo-b6733450740d5f7c 5 "vs.core/num-mul"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

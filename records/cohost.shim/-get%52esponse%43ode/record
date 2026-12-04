@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/-getResponseCode
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ed7e0ff9ae12960e8fe52540b26142b811fb6d4c772140cb3895e20940813922 122
+module value value.wasm sha256:c27fa3562d893bb2a14174527ff0ef1768318daa4f7098b7384bb18f35cc2cb0 675 kind=2
+module meta meta.wasm sha256:bffef814b3b86a30b239c46a0e9d6bd1cc4d46eefceadcbb70222feb2e21c203 493 kind=0
+leaf value 0 "cohost.shim/-getResponseCode"
+leaf value 1 "getResponseCode"
+leaf value 2 "\x02:cohost.http/connection"
+leaf value 3 "clo-fe1212844d0dfab8"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "cohost.shim/http-member"
+leaf value 6 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getResponseCode"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

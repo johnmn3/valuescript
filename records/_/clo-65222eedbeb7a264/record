@@ -1,0 +1,14 @@
+vs-record 1
+name clo-65222eedbeb7a264
+source vendor/cohost/src/cohost/http.cljc
+span sha256:d260def18e0e722d3fc56aa5a258967b242fa6d5ec81cdce4f98a58d824608ed 503
+module clo-65222eedbeb7a264 clo-65222eedbeb7a264.wasm sha256:c336d284d19ad8dced66a2a48091b0a8b7b3ea854b4fb47d32b85eade6223d3b 676 kind=1 cid=clo-65222eedbeb7a264 capc=1 argc=1 arity=66
+leaf clo-65222eedbeb7a264 0 "\x02:out"
+leaf clo-65222eedbeb7a264 1 "assoc"
+leaf clo-65222eedbeb7a264 2 "GET"
+leaf clo-65222eedbeb7a264 3 "\x02:method"
+leaf clo-65222eedbeb7a264 4 "get"
+leaf clo-65222eedbeb7a264 5 "vs.core/num-equals"
+leaf clo-65222eedbeb7a264 6 "POST"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

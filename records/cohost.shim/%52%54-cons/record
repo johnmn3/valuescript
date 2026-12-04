@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/RT-cons
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:faffdf8028b02bfe295a36d79795901c4978e479629095d8627381acb02c4958 146
+module value value.wasm sha256:6b0a6049082604cd29a5402b3c2cc3281b75be3fcc20443f4b516d7124a9aa4c 487 kind=2
+module meta meta.wasm sha256:aaba2fb865fe549d31ea11b04d09548ef66b8acaeb5058a19aff1dbc9727d6bd 484 kind=0
+leaf value 0 "cohost.shim/RT-cons"
+leaf value 1 "cons"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/RT-cons"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

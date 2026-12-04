@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a189ef6743ce2423
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-a189ef6743ce2423 clo-a189ef6743ce2423.wasm sha256:6ab6ba18f6b595b392b521f6c4125f2918bab3656d64ba8fd6fdc98593836e24 433 kind=1 cid=clo-a189ef6743ce2423 capc=0 argc=1 arity=65
+leaf clo-a189ef6743ce2423 0 "eval"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-bc46c4236ccb243b
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c8f6949fb90bfc80c406c4e9fc500e68fb9020679fe1faac567e9368eb69e87a 118
+module clo-bc46c4236ccb243b clo-bc46c4236ccb243b.wasm sha256:6475608b9ce008fc634f663625e9b9f0ae9d8adcc68b266cafea2942b2721ca5 514 kind=1 cid=clo-bc46c4236ccb243b capc=1 argc=1 arity=66
+leaf clo-bc46c4236ccb243b 0 "\x02:gate"
+leaf clo-bc46c4236ccb243b 1 "get"
+leaf clo-bc46c4236ccb243b 2 "\x02:root"
+leaf clo-bc46c4236ccb243b 3 "assoc"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

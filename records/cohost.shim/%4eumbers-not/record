@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.shim/Numbers-not
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:92c25921fae413f345f5b0a368a6330eb5ad9e63c772b996c740f607236b2e57 38
+module meta meta.wasm sha256:3fe3a2bfeab089e3341e2353300d817b98f3f3f26c574570b9addc685ca0b8cc 491 kind=0
+module fn fn.wasm sha256:ce85b442e038b2f32110ede6b34ed5fa04058883cce35f5e9550e76d8849f98e 678 kind=1 arity=65
+leaf meta 0 "cohost.shim/Numbers-not"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.shim/Numbers-shiftLeft
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ed91864ec4b882a0843e66a43550b21d192e63bc72bb988cb50a83471a52f656 55
+module meta meta.wasm sha256:a4c11002eb51f0d1c6795febf2a31eb973d508cd6be5821acb1446f2aa14c097 497 kind=0
+module fn fn.wasm sha256:dde8f356b22fab1955bad4a18074d43277d3c9a17b32eefc50aa919ab14dedcf 881 kind=1 arity=66
+leaf meta 0 "cohost.shim/Numbers-shiftLeft"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

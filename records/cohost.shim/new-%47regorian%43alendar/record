@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.shim/new-GregorianCalendar
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e173acc8e36ff81a2b4274bb28d956def7d2bb9b14d9e1b8bb147a3e64a36acf 331
+module meta meta.wasm sha256:e9dadbecfe4adbe46d3fec8dd5f5a819622287557659deea72c29e7addcf65e4 501 kind=0
+module fn fn.wasm sha256:aedaec9fbf2ed9badbb041474cd2809cc628d038eeb2348cb5bcda64238a3c45 566 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:aae166b1ac0144c80412e2407e2a1821c829fac01df6c1bd2386953b1f90a288 540 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:d43990404dc5336b0774c51cdd2aad05d6e70876fedead916f3005bc616b3573 635 kind=1 arity=69
+module fn.3 fn.3.wasm sha256:aac0508ba6f0fae5301d0338f5b816bb7fe5d654eb28dbdbfca6399e51b403a4 931 kind=1 arity=70
+leaf meta 0 "cohost.shim/new-GregorianCalendar"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/System-currentTimeMillis"
+leaf fn 1 "lookup-value"
+leaf fn 2 "cohost.shim/utc-tz"
+leaf fn 3 "cohost.shim/cal-from-millis"
+leaf fn.1 0 "cohost.shim/new-GregorianCalendar"
+leaf fn.2 0 "cohost.shim/new-GregorianCalendar"
+leaf fn.3 0 "\x02:fields"
+leaf fn.3 1 "vs.core/rt-kvmap-own"
+leaf fn.3 2 "\x02:tz"
+leaf fn.3 3 "cohost.shim/utc-tz"
+leaf fn.3 4 "lookup-value"
+leaf fn.3 5 "atom"
+leaf fn.3 6 "\x02:vs-type"
+leaf fn.3 7 "cohost.shim/GregCal"
+leaf fn.3 8 "\x02:state"
+leaf fn.3 9 "vs.core/rt-typed-t"
+inline cohost.shim/->GregCal
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

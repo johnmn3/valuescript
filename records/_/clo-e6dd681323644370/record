@@ -1,0 +1,39 @@
+vs-record 1
+name clo-e6dd681323644370
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6fd9be0323f4fae19ad07aa4bef478826165f15d219851f70d21a3be7c69ccd2 1262
+module clo-e6dd681323644370 clo-e6dd681323644370.wasm sha256:49f513a7be607d9d852d2305310d5472295f24779261cde87c74f4950367bc1b 2786 kind=1 cid=clo-e6dd681323644370 capc=4 argc=2 arity=70
+leaf clo-e6dd681323644370 0 "\x01clojure.lang.IDeref"
+leaf clo-e6dd681323644370 1 "cohost.shim/instance-of?"
+leaf clo-e6dd681323644370 2 "cohost.core/dot$deref"
+leaf clo-e6dd681323644370 3 "lookup-value"
+leaf clo-e6dd681323644370 4 "cohost.core/dot$get"
+leaf clo-e6dd681323644370 5 "cohost.core/dot$reset"
+leaf clo-e6dd681323644370 6 "cohost.shim/Util-identical"
+leaf clo-e6dd681323644370 7 "\x02:clojure.core/none"
+leaf clo-e6dd681323644370 8 "cohost.core/="
+leaf clo-e6dd681323644370 9 "cohost.core/dot$add"
+leaf clo-e6dd681323644370 10 "cohost.core/dot$toArray"
+leaf clo-e6dd681323644370 11 "\x01clojure.lang.IPersistentVector"
+leaf clo-e6dd681323644370 12 "\x01clojure.lang.IObj"
+leaf clo-e6dd681323644370 13 "cohost.core/dot$withMeta"
+leaf clo-e6dd681323644370 14 "\x02:on"
+leaf clo-e6dd681323644370 15 "cohost.memory/fill-state"
+leaf clo-e6dd681323644370 16 "deref"
+leaf clo-e6dd681323644370 17 "vs.core/num-equals"
+leaf clo-e6dd681323644370 18 "cohost.memory/hosting"
+leaf clo-e6dd681323644370 19 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-e6dd681323644370 20 "\x02:type"
+leaf clo-e6dd681323644370 21 "\x02:cohost.memory/no-hosting"
+leaf clo-e6dd681323644370 22 "\x02:op"
+leaf clo-e6dd681323644370 23 "\x02:constructors"
+leaf clo-e6dd681323644370 24 "vs.core/rt-kvmap-own"
+leaf clo-e6dd681323644370 25 "ex-info"
+leaf clo-e6dd681323644370 26 "throw-error"
+leaf clo-e6dd681323644370 27 "get"
+leaf clo-e6dd681323644370 28 "\x02:vector"
+leaf clo-e6dd681323644370 29 "vec"
+leaf clo-e6dd681323644370 30 "cohost.core/dot$clear"
+leaf clo-e6dd681323644370 31 "reduced?"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

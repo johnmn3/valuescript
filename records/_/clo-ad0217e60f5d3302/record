@@ -1,0 +1,8 @@
+vs-record 1
+name clo-ad0217e60f5d3302
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-ad0217e60f5d3302 clo-ad0217e60f5d3302.wasm sha256:81f79241c1e237b48c2e7ef56c3ca105818b6e5648ad279e888612212e1ec89c 442 kind=1 cid=clo-ad0217e60f5d3302 capc=0 argc=1 arity=65
+leaf clo-ad0217e60f5d3302 0 "macroexpand-1"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

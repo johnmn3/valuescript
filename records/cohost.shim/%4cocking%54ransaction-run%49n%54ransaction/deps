@@ -1,0 +1,14 @@
+clojure.core/first
+clojure.core/next
+clojure.core/nth
+clojure.core/seq
+cohost.adapter/try-all
+cohost.shim/tx
+deref
+reset!
+some?
+vs.core/prog-h-def-var!
+vs.core/rt-kvmap-own
+vs.core/rt-var-of-fn
+vs.macros/doseq-core
+vs.macros/when-core

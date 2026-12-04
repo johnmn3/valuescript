@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2b4bd813cdf51bab
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-2b4bd813cdf51bab clo-2b4bd813cdf51bab.wasm sha256:200e063f57027b7210c641b0587df0487abe6a13ad59a777d4b5559c0c4128ad 454 kind=1 cid=clo-2b4bd813cdf51bab capc=0 argc=1 arity=65
+leaf clo-2b4bd813cdf51bab 0 "compare"
+leaf clo-2b4bd813cdf51bab 1 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

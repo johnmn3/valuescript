@@ -1,0 +1,29 @@
+vs-record 1
+name cohost.http/authority
+source vendor/cohost/src/cohost/http.cljc
+span sha256:a932251ad0b9c20ae52719dd20abf3e15061ac91d2057e33bdccf8ed3c9f1ee9 162
+module meta meta.wasm sha256:f16b93ce3ba8da45d03141c2739d3dcfd3f7ba843fb3d2d0f0e0345226b818ea 717 kind=0
+module fn fn.wasm sha256:273de3a4d5bf5445777f79ed2278cd502516fb6e75b5d3a05557273c6884cc32 874 kind=1 arity=65
+leaf meta 0 "cohost.http/authority"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.http"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01authority"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01u"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:host"
+leaf fn 1 "get"
+leaf fn 2 "\x02:user-info"
+leaf fn 3 "@"
+leaf fn 4 "str"
+leaf fn 5 "\x02:port"
+leaf fn 6 "vs.core/num-not-equals"
+leaf fn 7 ":"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

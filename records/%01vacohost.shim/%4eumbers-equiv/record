@@ -1,0 +1,16 @@
+vs-record 1
+name vacohost.shim/Numbers-equiv
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:ad663326b0997c5b8f769a231768264a5b6182f377e95e52b4b98d445e3b3327 141
+order 1000000
+module fn fn.wasm sha256:491950e040acd88caa7a2f97f49df529ad7952a940da620733ea9083892a9973 844 kind=1 arity=67
+leaf fn 0 "=="
+leaf fn 1 "cohost.shim/Numbers-equiv"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "\x01vacohost.shim/Numbers-equiv"
+leaf fn 4 "make-variadic-fn"
+leaf fn 5 "cons"
+leaf fn 6 "make-arity-fn"
+leaf fn 7 "apply"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-6ef9ae315d99e578
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-6ef9ae315d99e578 clo-6ef9ae315d99e578.wasm sha256:221034427ff43c99ef1ccad84242b7e29669bbc3004f66049b45ad4ac27b9cb9 1079 kind=1 cid=clo-6ef9ae315d99e578 capc=0 argc=1 arity=65
+leaf clo-6ef9ae315d99e578 0 "cohost.shim/h-var?"
+leaf clo-6ef9ae315d99e578 1 "lookup-value"
+leaf clo-6ef9ae315d99e578 2 "cohost.shim/h-namespace?"
+leaf clo-6ef9ae315d99e578 3 "map?"
+leaf clo-6ef9ae315d99e578 4 "\x02:cohost.atom/atom"
+leaf clo-6ef9ae315d99e578 5 "\x02:cohost/kind"
+leaf clo-6ef9ae315d99e578 6 "get"
+leaf clo-6ef9ae315d99e578 7 "vs.core/num-equals"
+leaf clo-6ef9ae315d99e578 8 "cohost.shim/host-atom?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

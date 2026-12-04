@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/unquote-splicing
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:1832a5daf43fba3d184b88d438f229d445d07f039ffe57f3e2faee506200358f 22
+module value value.wasm sha256:8008f0a6672c92aa2d3f7b2f18c139e52a0a65d03c773c38daff8e9522989bf5 530 kind=2
+module meta meta.wasm sha256:ee4669beb7ba6367aca22126b8583cffbb113a473e86cc3bbad4c0a2aeab32aa 496 kind=0
+leaf value 0 "cohost.core/unquote-splicing"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/prog-h-def-unbound"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/unquote-splicing"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

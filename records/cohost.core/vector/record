@@ -1,0 +1,40 @@
+vs-record 1
+name cohost.core/vector
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5de1de65ecb90b1439a6c2d3d8cad8e75b84a4391f305f5703149a9eb3d01932 460
+module meta meta.wasm sha256:e1086b301eb934016a04cff5cc7959e168d342c562fa3b40897cdd11117eb6e6 1025 kind=0
+module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:6279e09d163d038072e63d86b96816e1987582c267f20c7dd85be4821c14a8d4 423 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:a1e357dcce37abb0a385d61b0202bf35ed6b4ead6b2102e4941700d4687e44ee 454 kind=1 arity=66
+module fn.3 fn.3.wasm sha256:134c197a8a093b71a6f1bab68a8b939194a719e0a01ff99a8761250abded3dfd 493 kind=1 arity=67
+module fn.4 fn.4.wasm sha256:939eed65153668f7d694ed37ea965731e3b703ec7018556db53fcce74e88b4be 571 kind=1 arity=68
+module fn.5 fn.5.wasm sha256:7165bccde56ddc80c39d1d008036d452259bf54d6c1cbd2a710cf9549ca95374 600 kind=1 arity=69
+module fn.6 fn.6.wasm sha256:27ff600f0f4a828664f60c17fe3f6d58b83100a349611c9dfb7880230f81843d 629 kind=1 arity=70
+leaf meta 0 "cohost.core/vector"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vector"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "\x01f"
+leaf meta 15 "\x01&"
+leaf meta 16 "\x01args"
+leaf meta 17 "vs--listv"
+leaf meta 18 "\x02:doc"
+leaf meta 19 "Creates a new vector containing the args."
+leaf meta 20 "\x02:added"
+leaf meta 21 "1.0"
+leaf meta 22 "\x02:static"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
+inline cohost.shim/LazilyPersistentVector-create
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
