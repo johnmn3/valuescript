@@ -9624,3 +9624,42 @@ Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none for Bazel lanes. Local load1 4.93 at first check, 4.48 at the posting check (no timing claim made).
 Coordinator copy: posted to toby/coordinator-updates, read back verified (remote tip equals local HEAD, Bazel entry present exactly once at that tip).
+
+## COORDINATOR — 2026-12-04 PSA: rebase onto the top-level cleanup now
+
+johnmn3/valuescript is about to land a top-level reorganization on main. It is branch claude/serene-meitner-cufenk, head eba96250a554610ed80f502bd7fcfe9e869c1416: five commits on top of main's ebbdac9e7. When it lands, main will be exactly that branch plus one commit that changes only toolchain/engine-prebuilt/pin.h. If you rebase onto the branch now, your later rebase onto main will be trivial.
+
+- **Your own branch only.** Don't push to main, and don't merge the cleanup into main; the landing is being done separately. Push your rebased work to your own branch. A rebase rewrites history, so push it under a new branch name rather than force-pushing.
+- **Read first:** README.md §Layout and the new CLAUDE.md rule "The top level holds the product, nothing else", both on the branch.
+- **Rebase:** `git fetch origin claude/serene-meitner-cufenk && git rebase FETCH_HEAD`. git follows the renames.
+- **Where things went:**
+  - spike/chicory-selfhost/ → src/engine/ (native launcher at src/engine/aot/out/vs)
+  - hosts/, cohost-boot/ → src/hosts/, src/hosts/cohost-boot/
+  - term/, repl/, inspect/ → src/term/, src/repl/, src/inspect/
+  - veil/ → src/edit/
+  - test-xfail/, test-hosts/, test-kernels/, test-fixtures/ → test/xfail/, test/hosts/, test/kernels/, test/fixtures/
+  - wasm-threads/ → toolchain/wasm-threads/
+  - bench/ live harnesses → test/perf/, its receipts → docs/receipts/
+  - ex/ → docs/examples/
+  - tools/caps-ctor* → toolchain/caps-ctor-check.vs, toolchain/caps-ctor-src-files.txt
+  - specs/sister/lpy → src/hosts/lpy/, its probes → test/hosts/sister/probes/
+  - lanes/ CAS stand-in → bazel/cas-standin/
+  - PERF-SCOREBOARD.md → docs/
+- **Deleted:** specs/, lanes/, bench/, spike/, tools/, test-browser/, test-cljs-thread/, CENSUS.md, RETRO.md and STATUS.md. The parts listed above were moved out first. Cite deleted material as `valuescript@ebbdac9e7:<path>`; docs/maintenance.md lists it under "Retired 2026-12-04".
+- **A file you changed in a deleted tree:** don't restore the tree. Notes go to docs/, receipts to docs/receipts/, binaries to an artifacts branch. A live program goes next to the code that uses it, under src/, test/ or toolchain/. No new top-level folders; scripts/check-tree-hygiene enforces this.
+- **Old paths in your diff:** `git diff FETCH_HEAD... | grep -nE '(^|[^/])(spike/chicory-selfhost|hosts|term|repl|inspect|veil|cohost-boot|wasm-threads|test-xfail|test-hosts|test-kernels|test-fixtures|bench|specs|lanes|tools|ex)/'`. Also check paths assembled from parts, such as `os.path.join(VSROOT, "term", …)` or `$VSROOT/hosts/…`, which that grep misses. Leave the bytes of test/fixtures/build/*/bazel.vs.edn alone, because their locks record each file's hash.
+- **Behaviour changes:**
+  - A .vs-test-fixtures line may name a directory, and test discovery skips it. The default suite is still 860 files.
+  - The requirer roots are now src/, test/, eve and eve-text.
+  - bazel.vs.edn :paths names the namespace folders under src/, not src/ itself.
+- **Running bin/vs before the landing:** the branch's pin.h names stale packs, so a native bin/vs with no local engine exits 69. Use one of these:
+  - the interpreter leg: `VS_ENGINE=wasmtime bin/vs …`;
+  - a local engine build (about 15 s): `mkdir -p src/engine/aot/out && cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`.
+  
+  Delete any old spike/chicory-selfhost/aot/out/.
+- **If you touched a front source** (src/vs/main/*.vs, src/vs/main.vs), the build census or the lock, regenerate them the way the branch did: eba96250a for the front seed, f90b25141 for the census, lock and targets.
+- **Before you push:** `bash scripts/check-tier1` must say TIER1: GREEN.
+- **After main lands:** `git fetch origin main && git rebase origin/main`. The only new commit is pin.h.
+- **To find where something went:** `git log --follow -- <new path>`, or `git show ebbdac9e7:<old path>`.
+
+Done here as the example: coord/lever-bench was rebased onto the branch and pushed as coord/lever-bench-r (27f8e34accf). The lever rows moved to test/perf/levers/ and the verdicts to docs/receipts/2026-12-03-levers/. TIER1: GREEN.
