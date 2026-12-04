@@ -95,3 +95,9 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   top-level fns whose closures no record carries (lib.repl quiet eval hook 2d7bebb67c5, re-emit 27f2aff40b0: exactly those 8
   lines gone). Open, named: the prebuilt engine pack ships vs-embed-native without jar.path + modc/; a lone
   `#vs/dialect` tag at a request's end traps the image.
+- 3:xx PM ET — K2 checked: a program requiring `cohost.core` (`(c/+ 1 2) (c/str …) (c/reduce + (c/range 10))
+  (c/assoc {} :a 1)`) answered `K2: 3 ab 45 {:a 1}` from the served family on the native route (VS_UPGRADE=1 front).
+  Cost, measured on this box: cold 22m14s (the family's stream minted, then ~18 min of vs-aot building the 23 MB
+  program module, which carries the whole family); the same program again 1.4 s; a changed program (`(c/+ 1 3)`) 3m09s,
+  all of it the native build of the program module. The family is linked into each program, so each new program pays
+  the family's native build. That is the cost K6 has to remove.
