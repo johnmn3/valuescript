@@ -74,11 +74,18 @@ def run(root, builder, work, cut=None):
     tree = os.path.join(work, 'tree')
     if os.path.exists(tree): shutil.rmtree(tree)
     shutil.copytree(root, tree)
-    # the universe mint through `vs build mint` (toolchain/vs-build.vs: mint-records' run in the language; its tree is
-    # the language's tree, as records.py finds it: <repo>/vs when nested, else this tool's parent (its own repository
-    # since 2026-11-17))
+    # the universe mint through `vs build mint` (toolchain/vs-build.vs: mint-records' run in the language). The
+    # language's tree is records.py's VSDIR: <repo>/vs when nested, else this tool's parent (its own repository since
+    # 2026-11-17). mint reads its sets at <its tree's parent>/vs/<logical>, so a tree that is not nested is passed as
+    # the layout link `vs build` makes for itself (vs-build.vs build: <tree>/.work/layout/vs -> ../..)
     vs = R.VSDIR
-    rc = subprocess.call([os.path.join(vs, 'bin', 'vs'), 'build', 'mint', vs, os.getcwd(), os.path.join(work, 'mint'), tree,
+    arg = vs
+    if not os.path.isfile(os.path.join(os.path.dirname(vs), 'vs', 'toolchain', 'records.py')):
+        layout = os.path.join(vs, '.work', 'layout')
+        os.makedirs(layout, exist_ok=True)
+        arg = os.path.join(layout, 'vs')
+        if not os.path.islink(arg): os.symlink('../..', arg)
+    rc = subprocess.call([os.path.join(vs, 'bin', 'vs'), 'build', 'mint', arg, os.getcwd(), os.path.join(work, 'mint'), tree,
                           '--builder', builder, '--into-existing', '--serial', 'universe'])
     print(f'FIXED-POINT-MINT: vs build mint exit {rc} (its own check reads the provenance rule: a divergence is red there too)')
     res = compare(root, tree)
