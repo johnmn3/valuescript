@@ -229,18 +229,24 @@
 ;; lookup a byte here. MEASURED before (U1b-BYTE-STRINGS-INVENTORY.md): every slot nil, so eve.net.bytes ran its
 ;; portable reference over vectors one byte at a time on VS.
 (def ^:private HEX2 (vec (for [b (range 256)] (str (nth "0123456789abcdef" (quot b 16)) (nth "0123456789abcdef" (mod b 16))))))
-(defn- run-bytes [b] (vs.core/rt-bin-str (binary b)))   ; the byte array's bytes, as the kernel rows read them
+(defn- run-bytes [b] (vs.core/rt-bin-str (binary b)))   ; a byte piece's bytes (array or vector), as the kernel rows read them
 (defn bytes->b64 [b] (vs.core/rt-b64-encode (run-bytes b)))
 (defn b64->bytes [s]
-  (let [bs (vs.core/rt-b64-decode s) n (.-length bs) out (byte-array n)]
-    (loop [i 0] (when (< i n) (aset out i (unchecked-byte (.charCodeAt bs i))) (recur (inc i))))
-    out))
+  ;; the bytes as eve.net.bytes holds them: a vector of 0-255, the portable reference's answer (from-b64-portable).
+  ;; MEASURED before (2026-12-04): this slot answered a byte ARRAY, and eve.net.atom's canonical-form check
+  ;; (not= img (trunk-bytes v)) compares the fetched image with a vector, so every image a VS reader fetched was refused
+  (let [bs (vs.core/rt-b64-decode s) n (.-length bs)]
+    (loop [i 0 acc (transient [])] (if (< i n) (recur (inc i) (conj! acc (.charCodeAt bs i))) (persistent! acc)))))
 (defn bytes->hex [b]
-  (let [n (alength b)]
+  ;; any byte piece `binary` takes (a byte array, a vector of byte values), as bytes->b64 reads it
+  (let [bs (run-bytes b) n (.-length bs)]
     (loop [i 0 acc (transient [])]
-      (if (< i n) (recur (inc i) (conj! acc (nth HEX2 (bit-and (aget b i) 0xFF)))) (apply str (persistent! acc))))))
+      (if (< i n) (recur (inc i) (conj! acc (nth HEX2 (.charCodeAt bs i)))) (apply str (persistent! acc))))))
 (defn hex->bytes [h]
+  ;; a vector of 0-255, as unhex-portable answers
   (let [v (fn [c] (cond (and (>= c 48) (<= c 57)) (- c 48) (and (>= c 97) (<= c 102)) (- c 87) (and (>= c 65) (<= c 70)) (- c 55) :else 0))
-        n (quot (.-length h) 2) out (byte-array n)]
-    (loop [i 0] (when (< i n) (aset out i (unchecked-byte (+ (* 16 (v (.charCodeAt h (* 2 i)))) (v (.charCodeAt h (inc (* 2 i))))))) (recur (inc i))))
-    out))
+        n (quot (.-length h) 2)]
+    (loop [i 0 acc (transient [])]
+      (if (< i n)
+        (recur (inc i) (conj! acc (+ (* 16 (v (.charCodeAt h (* 2 i)))) (v (.charCodeAt h (inc (* 2 i)))))))
+        (persistent! acc)))))

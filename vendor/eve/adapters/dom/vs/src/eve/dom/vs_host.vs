@@ -31,7 +31,7 @@
 ;; a byte at a time): a frame's chunk is a binary, whose bytes rt-bin-str hands the row; the answer is eve.encoding's
 ;; byte array, as before
 (defn- bytes->b64 [b] (vs.core/rt-b64-encode (vs.core/rt-bin-str (fio/chunk b))))
-(defn- b64->bytes [s] (enc/b64->bytes s))
+(defn- b64->bytes [s] (byte-array (map unchecked-byte (enc/b64->bytes s))))   ; the plug answers eve.net.bytes' vector
 
 ;; ---------------------------------------------------------------------------------------------------------------
 ;; proxies
