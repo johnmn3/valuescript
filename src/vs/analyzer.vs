@@ -20228,7 +20228,7 @@
       ;; Clojure's ArityException for a macro call, the two implicit arguments not counted (Compiler.macroexpand1,
       ;; 1.12.0 :7527-7534): `Wrong number of args (1) passed to: ns/name`. MEASURED before (sem/arity1.vs): the fn's
       ;; own error, `Wrong number of args (3) passed to a fn`
-      (and (not (nil? ar)) (not (mx-arity-ok? ar n)))
+      (and (not (nil? ar)) (not (number? ar)) (not (mx-arity-ok? ar n)))  ;; a host registers a stamp, not arities: no check
         (vs-compile-error! (str "Wrong number of args (" n ") passed to: " q))
       :else (mx-call-loaded lf f (mx-env-map scope)))))
 ;; mx-var-fn: the fn the var of qname holds, else nil (Clojure: `v.applyTo(…)`, the Var's CURRENT root). The lookup
