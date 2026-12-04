@@ -1,0 +1,11 @@
++
+<
+vs.core/lazy-seq-named
+vs.core/num-addp
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-lzchunk
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-nil
+vs.macros/defn-core
