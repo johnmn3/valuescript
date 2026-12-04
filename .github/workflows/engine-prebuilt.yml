@@ -39,7 +39,7 @@ on:
 # workflow_dispatch `hosts`; a newer push on the branch cancels the run it supersedes.
 concurrency:
   group: engine-prebuilt-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false  # a new push QUEUES behind the running build, never cancels it (John, 2026-12-04)
 jobs:
   plan:
     runs-on: ubuntu-24.04
