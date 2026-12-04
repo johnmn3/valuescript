@@ -847,7 +847,7 @@
 
 (defn eve-mint
   "toolchain/eve-mint <list> <out-root> [<work>]: eve's closure minted through THE SESSION on the macro image
-   (vs-embed --exec-load abi … session lazy macros library), one form a request, the family's records replaced in
+   (vs-embed-native --exec-load abi … session lazy macros library; VS_EMBED another embedder), one form a request, the family's records replaced in
    out-root, then write --forms, stamps, check (in process) -> exits with the check's code"
   [tree list out w]
   (let [srcs (vec (remove (fn [l] (= l "")) (text-lines (file/read-file list))))
@@ -859,11 +859,20 @@
               (when (seq (:err g)) (binding [*out* *err*] (print (:err g)) (flush)))   ;; git's complaint, where bash lets it through
               (subs o 0 (min 16 (count o))))
         home (or (System/getenv "HOME") "")
-        img (let [v (System/getenv "VS_CLI_SESSION_IMAGE")] (if (and v (not= v "")) v (str home "/.cache/vs-hosts/dev-image/" (subs minter0 0 16) "-" r16 "/byform.wasm")))
+        ;; THE IMAGE, as the native front's session-image picks it (vs.main.build/session-image): VS_CLI_SESSION_IMAGE,
+        ;; else the dev image landed beside the pair when its key names this pair and records tree, else this box's
+        key16 (str (subs minter0 0 16) "-" r16)
+        landed (str tree "/src/vs/kernel/wasm/valuescript-dev.wasm")
+        landed? (and (exists? landed) (exists? (str tree "/src/vs/kernel/wasm/valuescript-dev.key"))
+                     (= (first (text-lines (file/read-file (str tree "/src/vs/kernel/wasm/valuescript-dev.key")))) key16))
+        img (let [v (System/getenv "VS_CLI_SESSION_IMAGE")]
+              (cond (and v (not= v "")) v
+                    landed? landed
+                    :else (str home "/.cache/vs-hosts/dev-image/" key16 "/byform.wasm")))
         _ (when (not (exists? img))
             (eprint "eve-mint: no macro image at " img " (run any `vs run` of a macro-defining file once, or set VS_CLI_SESSION_IMAGE)")
             (System/exit 2))
-        id16 (let [d (subs img 0 (.lastIndexOf img "/")) b (basename d)] (subs b 0 (min 16 (count b))))
+        id16 (if (= img landed) (subs minter0 0 16) (let [d (subs img 0 (.lastIndexOf img "/")) b (basename d)] (subs b 0 (min 16 (count b)))))
         minter (if (= id16 (subs minter0 0 16))
                  minter0
                  (let [e (or (System/getenv "EVE_MINT_MINTER") "")]
@@ -871,8 +880,11 @@
                      (eprint "eve-mint: the image " img " is pair " id16 "'s, not the shipped pair's: set EVE_MINT_MINTER to its full sha256")
                      (System/exit 2))
                    e))
+        ;; THE EMBEDDER: VS_EMBED, else the native one beside the native launcher (vs.main.build/embedder) — the
+        ;; same argv as vs-embed's; only the C embedder (wasmtime) takes a --cwasm
+        embed (let [e (System/getenv "VS_EMBED")] (if (and e (not= e "")) e (str tree "/src/engine/aot/out/vs-embed-native")))
         cw (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm")
-        cwa (if (exists? cw) ["--cwasm" cw] [])
+        cwa (if (and (= embed (str tree "/src/term/hosts/c/vs-embed")) (exists? cw)) ["--cwasm" cw] [])
         ses (str w "/r0")
         _ (mkdirs! ses)
         [reqs m nsrc dump] (eve-requests! tree srcs ses)
@@ -892,7 +904,7 @@
         t0 (System/currentTimeMillis)
         r (if resume?
             {:exit 0}
-            (host/proc-run (-> [(str tree "/src/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
+            (host/proc-run (-> [embed "--exec-load" "abi"] (into cwa)
                                (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
                            {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]

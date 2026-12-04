@@ -319,6 +319,16 @@
                   :when (and (not= r "") (directory? ctx (str eve "/" r)))]
               (fs/cd-pwd (:pwd ctx) (str eve "/" r)))))))
 
+(defn cohost-vs-roots
+  "cohost's roots, absolute, in order: the emitted core's src (<vsroot>/vendor/cohost-core/src: cohost.core as cohost's
+   codemod rewrote stock core.clj on VS, cohost-boot's emit) and the vendored cohost's (<vsroot>/vendor/cohost/src, the
+   VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; specs/cohost-in-vs/PLAN.md K2);
+   [] without them."
+  [ctx]
+  (vec (for [d [(str (:vsroot ctx) "/vendor/cohost-core/src") (str (:vsroot ctx) "/vendor/cohost/src")]
+             :when (directory? ctx d)]
+         (fs/cd-pwd (:pwd ctx) d))))
+
 (defn- root-dirs
   "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."
   [ctx k]
@@ -358,7 +368,8 @@
 (defn lib-roots
   "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
    the project's deps.edn :paths (project-paths), VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
-   vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots)."
+   vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots), then cohost's
+   (cohost-vs-roots)."
   [ctx]
   ;; the key's variables are a VECTOR. MEASURED before (2026-12-02 12:20 AM ET, 0e7d1e1c37, linux-x86_64): written
   ;; `(map …)`, a lazy seq, the key was never found again — `(get {[:k "a" (map inc [1 2])] 1} [:k "a" (map inc [1 2])]
@@ -381,7 +392,8 @@
                  (fs/glob-dirs (:pwd ctx) (str (:vsroot ctx) "/vendor/cljs") "")
                  (root-dirs ctx "VS_CLJS_ROOTS")
                  (root-dirs ctx "VS_LIB_ROOTS")
-                 (eve-vs-roots ctx)))))
+                 (eve-vs-roots ctx)
+                 (cohost-vs-roots ctx)))))
 
 (defn with-roots
   "The context with lib_roots computed once (lib-path reads it)."

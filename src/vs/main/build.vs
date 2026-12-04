@@ -424,11 +424,13 @@
   (reduce (fn [v l] (if (some (fn [x] (= x l)) v) v (conj v l))) libs more))
 
 (defn- served-stream-reached?
-  "Does the file's chain compose a source of the vendored eve tree (eve_stream_decide's test before a mint)."
+  "Does the file's chain compose a source of a vendored family the served stream carries — eve's tree, cohost's or
+   cohost's emitted core (eve_stream_decide's test before a mint; specs/cohost-in-vs/PLAN.md K2)."
   [ctx file]
-  (let [eve (str (:vsroot ctx) "/vendor/eve/")]
+  (let [v (:vsroot ctx)
+        fams [(str v "/vendor/eve/") (str v "/vendor/cohost/") (str v "/vendor/cohost-core/")]]
     (boolean (and (not (env ctx "VS_EVE_ROOT"))
-                  (some (fn [p] (str/starts-with? p eve)) (c/lib-chain ctx file))))))
+                  (some (fn [p] (some (fn [f] (str/starts-with? p f)) fams)) (c/lib-chain ctx file))))))
 
 (defn macro-live?
   "macro_live: does the text hold a `(defmacro` form its read keeps — not in a `;` comment, a string or a regex
@@ -1349,7 +1351,7 @@
         ;; or off"): a program that reaches eve links eve compiled from its records, always — no off switch, and no
         ;; fallback to eve's sources (MEASURED, that fallback: 54 eve namespaces through THE SESSION, 35+ min a program)
         (let [e (or (eve-stream-decide ctx file)
-                    (die (str "compile: " file " reaches eve, and eve's records make no stream here"
+                    (die (str "compile: " file " reaches a vendored family (eve, cohost), and its records make no stream here"
                               (if (eve-stream-posture? ctx) "" " (the tree lacks toolchain/eve-closure.txt, records/, vendor/eve/PIN or the artifact)")
                               " — eve links from its records (" (eve-stream-dir ctx) ".log names a failed mint)") 70))]
           (-> ctx

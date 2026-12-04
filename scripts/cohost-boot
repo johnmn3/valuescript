@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # cohost-boot — the cohost-on-VS boot rig: toolchain/cohost-boot.vs compiled once per (tool source, shipped pair) key into
 # .work/cohost-boot/tool/, then run on the native launcher with the bridge on (vs.host's :proc family) and `/` preopened.
-#   scripts/cohost-boot [slice|build|boot|bench|all] [N…]      (default all; see the tool's ns docstring)
+#   scripts/cohost-boot [slice|build|boot|bench|emit|bench-emit|bench-aot|all] [N…]      (default all; see the tool's ns docstring)
 set -euo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
 AOT="$VS/spike/chicory-selfhost/aot/out/vs-aot"

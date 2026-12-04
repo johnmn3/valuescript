@@ -1,0 +1,23 @@
+;; cohost-boot/emit.repl — cohost.core as VS source (specs/cohost-in-vs/PLAN.md K1), run by `scripts/cohost-boot <vs> emit`
+;; after lib.repl: stock clojure/core.clj (vendor/cohost/resources, sliced whole by the rig) booted by cohost on the VS
+;; kernel with the boot recorder on ({:record? true}), then THE EMITTER over the recorded events: cohost.core as cohost's
+;; codemod rewrote it, every macro call expanded through cohost.core's own macros and rewritten again, the host takes as
+;; static defs, the shim dispatchers (dot$ / is$ / cast$) as cohost.core's own defs. The emitter is the parfuse lane's
+;; (specs/fold-fix/cohost-parfuse/boot/emit-cp.repl, 657 forms, 0 failures on 2026-11-16) restricted to cohost.core: a
+;; boot records no library or program module. The rig writes `emit-out` into vendor/cohost-core/src/cohost/core.vs
+;; with a PIN. Tooling, not product code.
+(reset! vs.reader/rc-dialect "vs")
+(require 'cohost.rewrite)
+(require 'cohost.shim)
+(require 'cohost.boot)
+(load-file "/valuescript/cohost-boot/lib.repl")
+(def emit-out "/valuescript/.work/cohost-boot/core.vs")
+(def emit-t0 (cohost.vs-boot/now-ns))
+(def r (cohost.boot/boot! {:root "/valuescript/.work/cohost-boot/slices/all" :record? true}))
+(println "BOOT:" "recorded" (pr-str (select-keys r [:ok :replaced :host :native :skipped :error])))
+(doseq [e (:entries r)] (when (= :error (:status e)) (println "BOOT: error" (:name e) (subs (str (:error e)) 0 (min 160 (count (str (:error e))))))))
+(def ev (cohost.boot/snapshot-stop!))
+(println "REPL: recorded" (count ev) "events" (pr-str (frequencies (map :op ev))))
+(def emit-only #{"cohost.core"})   ;; a boot records the core only
+(load-file "/valuescript/cohost-boot/emitter.repl")
+(println "REPL: emit done s" (quot (- (cohost.vs-boot/now-ns) emit-t0) 1000000000))
