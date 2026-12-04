@@ -16,8 +16,8 @@
 ;;   t4-dbl-nth      a Double accumulator over a vector of Doubles: each element read is a FLOAT64 box's f64 payload
 ;;                   (ks_load_f64 → ks_load64) and each new sum a fresh box (mk_dbl: its f64 and its i64 mark, ks_store64).
 ;;                   Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/t4.clj 100000
-;;   JVM:  clojure -M -i bench/levers/t4.clj -e '(perfc.lever-t4/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/t4.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/t4.clj -e '(perfc.lever-t4/-main "100000")'
 (ns perfc.lever-t4)
 
 (defn kw-lookup [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (:b m))) acc)))

@@ -23,8 +23,8 @@
 ;;                   arm and nothing else. Expected: much faster.
 ;;   p9-conj-1000    1000 conjs onto an empty seed, then persistent!, n/1000 times — persistent! of a 1000-element
 ;;                   builder per pass, so the per-element guard 2a8468f6de6 removed is a large share. Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p9.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p9.clj -e '(perfc.lever-p9/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p9.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p9.clj -e '(perfc.lever-p9/-main "100000")'
 (ns perfc.lever-p9)
 
 (defn map-assoc [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m (rem i 1000) i)) (count m))))

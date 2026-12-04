@@ -12,8 +12,8 @@
 ;;                       path and says nothing about this lever). Expected: faster.
 ;;   p10-identical-coll  (identical? v w) with v and w the same vector passed twice — a block word, the same on both
 ;;                       sides: the memory-bound arm. Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p10.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p10.clj -e '(perfc.lever-p10/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p10.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p10.clj -e '(perfc.lever-p10/-main "100000")'
 (ns perfc.lever-p10)
 
 (defn kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))

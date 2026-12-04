@@ -18,8 +18,8 @@
 ;;   p7-count-ascii  (count s) of the 1000-char ASCII leaf — str_ccount's word read for a leaf <= 10,216 bytes (a walk
 ;;                   of 1000 bytes on the base). Expected: much faster.
 ;;   p7-char-eq      (= c \b), c alternating \a / \b made at run time — chr_eq with no .charAt at all. Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p7.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p7.clj -e '(perfc.lever-p7/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p7.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p7.clj -e '(perfc.lever-p7/-main "100000")'
 (ns perfc.lever-p7)
 
 (defn str-concat [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (count (str "k" i)))) acc)))

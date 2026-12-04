@@ -19,8 +19,8 @@
 ;;                   record map was copied. Expected: faster.
 ;;   p1-arrow-new    (->R i (:a r)) carried — the factory fn ->R, T--vs-new's struct alloc + field writes (16b3dffbcb1),
 ;;                   rather than the (R. ...) constructor form record-new uses. Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p1.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p1.clj -e '(perfc.lever-p1/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p1.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p1.clj -e '(perfc.lever-p1/-main "100000")'
 (ns perfc.lever-p1)
 
 (defrecord R [a b])

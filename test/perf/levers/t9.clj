@@ -12,8 +12,8 @@
 ;;                    does, so it is NOT used here). Expected: faster.
 ;;   t9-swap-fnlit    (swap! a (fn [x] (+ x 1))): an anonymous fn has no name leaf, so f_ksw returns before ksw_word —
 ;;                    the same swap! machinery with no byte read. The control for atom-swap: expected flat.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/t9.clj 100000
-;;   JVM:  clojure -M -i bench/levers/t9.clj -e '(perfc.lever-t9/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/t9.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/t9.clj -e '(perfc.lever-t9/-main "100000")'
 (ns perfc.lever-t9)
 
 (defn atom-swap [n] (let [a (atom 0)] (loop [i 0] (if (< i n) (do (swap! a + i) (recur (inc i))) @a))))

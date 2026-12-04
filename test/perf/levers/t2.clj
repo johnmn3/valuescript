@@ -1,5 +1,5 @@
 ;; lever T2 — a scope that holds nothing costs nothing (docs/perf-research/GEOMEAN-LEVERS.md §4.1 T2; §6 "(rem i 1000)
-;; costs a scope, not a divide"; probe bench/perfc/rem_gates.clj). Commit: b263fd4a08e, its two T2 hunks:
+;; costs a scope, not a divide"; probe valuescript@ebbdac9e7:bench/perfc/rem_gates.clj). Commit: b263fd4a08e, its two T2 hunks:
 ;;   jit_wasm.vs   w5-sc-div-const-call?: rem / quot / mod (rung ops 62-64) of two longs whose divisor is an i32 literal
 ;;                 other than 0 and -1 is a numeric call for the scope-purity proof (w5-sc-numeric-call?) — it can
 ;;                 neither throw nor trap, allocates and holds nothing. Before, `(+ acc (rem i 1000))` opened and closed
@@ -18,8 +18,8 @@
 ;;                   admits the rem, so the iteration opens no scope. Expected: much faster (toward t2-bitand-loop).
 ;;   t2-quot-loop    (+ acc (quot i 1000)) — quot-const (7.92 ns before), op 63 of the same arm. Expected: much faster.
 ;;   t2-bitand-loop  (+ acc (bit-and i 1023)) — and-const: never opened a scope; the control. Expected: flat.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/t2.clj 100000
-;;   JVM:  clojure -M -i bench/levers/t2.clj -e '(perfc.lever-t2/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/t2.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/t2.clj -e '(perfc.lever-t2/-main "100000")'
 (ns perfc.lever-t2)
 
 (defn f1 [x] (+ x 3))

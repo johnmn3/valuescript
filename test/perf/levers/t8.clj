@@ -16,8 +16,8 @@
 ;;                  Expected: much faster.
 ;;   t8-fnval-pass  (t8-app2 + i 1) — a core fn passed as a value to a user fn each iteration: the read the hoist lifts,
 ;;                  with one ordinary call left. Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/t8.clj 100000
-;;   JVM:  clojure -M -i bench/levers/t8.clj -e '(perfc.lever-t8/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/t8.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/t8.clj -e '(perfc.lever-t8/-main "100000")'
 (ns perfc.lever-t8)
 
 (defprotocol P (pm [this x]))

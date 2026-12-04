@@ -12,8 +12,8 @@
 ;;                      chunked seq of map and reduce's walk over its cells replaced by one index loop. Expected: much faster.
 ;;   p6-reduce-fn-map   (reduce (fn [a x] (+ a x)) acc (map inc v)) — a fn literal for F (the range kernel takes `+`
 ;;                      alone; this F would take prog--reduce--3, prog-h-reduced? per step, as written). Expected: much faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p6.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p6.clj -e '(perfc.lever-p6/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p6.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p6.clj -e '(perfc.lever-p6/-main "100000")'
 (ns perfc.lever-p6)
 
 (defn f1 [x] (+ x 3))

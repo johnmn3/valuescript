@@ -15,8 +15,8 @@
 ;;   p3-mm-default  a dispatch value with no method (:z) that falls to :default — not an exact key, so prog-h-mm-best runs
 ;;                  the hierarchy and the [found? key] vector as before. NOT a pure control: its dispatch fn is still
 ;;                  called directly (rt-call1). Expected: faster by the direct call only, much less than p3-mm-1arg.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p3.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p3.clj -e '(perfc.lever-p3/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p3.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p3.clj -e '(perfc.lever-p3/-main "100000")'
 (ns perfc.lever-p3)
 
 (defmulti mm (fn [x] (:kind x)))

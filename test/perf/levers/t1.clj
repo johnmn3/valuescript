@@ -17,8 +17,8 @@
 ;;   t1-nth-bail   vec-nth over a vector whose element 0 is a Double: the door sees a non-Long at the first iteration
 ;;                 and leaves to the boxed copy for the rest (THE BAIL ENTRY, w5-emit-loop-at2). The control: expected
 ;;                 flat (no raw iterations), a slowdown here is the bail machinery's cost.
-;;   VS:   VS_T1=1 VS_MAX_THREADS=1 bin/vs run bench/levers/t1.clj 100000
-;;   JVM:  clojure -M -i bench/levers/t1.clj -e '(perfc.lever-t1/-main "100000")'
+;;   VS:   VS_T1=1 VS_MAX_THREADS=1 bin/vs run test/perf/levers/t1.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/t1.clj -e '(perfc.lever-t1/-main "100000")'
 (ns perfc.lever-t1)
 
 (defprotocol P (pm [this x]))

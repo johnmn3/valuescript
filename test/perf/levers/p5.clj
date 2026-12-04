@@ -20,8 +20,8 @@
 ;;   p5-rest-list  (recur (seq (rest s)) ...) on the list — a read of s the cursor refuses (walk-rest), so it runs as
 ;;                 written: every step a list_rest, now a PENDING root with no SHA seal. Isolates debc03671d3 from the
 ;;                 cursor. Expected: faster (the seal's share), much less than p5-hand-list.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p5.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p5.clj -e '(perfc.lever-p5/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p5.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p5.clj -e '(perfc.lever-p5/-main "100000")'
 (ns perfc.lever-p5)
 
 (defn list-walk [n l] (loop [k 0 acc 0] (if (< k (quot n 1000)) (recur (inc k) (loop [s (seq l) a acc] (if s (recur (next s) (+ a (first s))) a))) acc)))
