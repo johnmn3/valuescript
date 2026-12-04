@@ -7,7 +7,11 @@
 # components given. probe is run with a 5 s bound; probe-pattern's group 1 is the version it reports. literal-pattern's
 # group 1 is a version written in the text (empty: the tool is probed, its literals are not held).
 # clj-kondo, cljfmt and bb are the fleet's pins (AGENTS.md, "Tool versions are pinned"): copied here so the probe
-# holds them; the fleet moves them, this file follows.
+# holds them; the fleet moves them, this file follows. bb's floor here is higher than the fleet's Splint floor
+# (1.12.205, AGENTS.md): gate 17 (scripts/check-crypto-smoke) runs eve's bb seat, MEASURED 2026-12-04 — on 1.12.205 it
+# refuses to load (`:eve/babashka-too-old`, its own floor 1.12.214); on 1.12.214 it stops at
+# `ClassNotFoundException: babashka.impl.SciMap` (eve adapters/completion/bb/src/eve/host_completion.clj); on 1.13.226,
+# the version eve's own receipts name (eve doc/flat/H3-STATUS.md), it loads.
 tool	rule	version	probe	probe-pattern	literal-pattern
 wasmtime	=	45.0.1	wasmtime --version	wasmtime (\d+\.\d+\.\d+)	\bwasmtime[- ]v?(\d+\.\d+\.\d+)
 wabt	=	1.0.39	wat2wasm --version	^(\d+\.\d+\.\d+)	\bwabt[@ -]v?(\d+\.\d+\.\d+)
@@ -16,4 +20,4 @@ python3	>=	3	python3 --version	Python (\d+)
 javac	>=	21	javac -version	javac (\d+)	
 clj-kondo	=	2026.10.26	clj-kondo --version	(\d+\.\d+\.\d+)	
 cljfmt	=	0.16.6	cljfmt --version	(\d+\.\d+\.\d+)	
-bb	>=	1.12.205	bb --version	(\d+\.\d+\.\d+)	
+bb	>=	1.13.226	bb --version	(\d+\.\d+\.\d+)	
