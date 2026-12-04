@@ -25,7 +25,6 @@ A producer is a record's minter as its `minter` line names it (records.py); `unk
 import hashlib, importlib.util, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.dont_write_bytecode = True
 _s = importlib.util.spec_from_file_location('records', os.path.join(HERE, 'records.py'))
 R = importlib.util.module_from_spec(_s); _s.loader.exec_module(R)
@@ -76,8 +75,9 @@ def run(root, builder, work, cut=None):
     if os.path.exists(tree): shutil.rmtree(tree)
     shutil.copytree(root, tree)
     # the universe mint through `vs build mint` (toolchain/vs-build.vs: mint-records' run in the language; its tree is
-    # <REPO>/vs, the layout this tool already reads the installed pair from)
-    vs = os.path.join(REPO, 'vs')
+    # the language's tree, as records.py finds it: <repo>/vs when nested, else this tool's parent (its own repository
+    # since 2026-11-17))
+    vs = R.VSDIR
     rc = subprocess.call([os.path.join(vs, 'bin', 'vs'), 'build', 'mint', vs, os.getcwd(), os.path.join(work, 'mint'), tree,
                           '--builder', builder, '--into-existing', '--serial', 'universe'])
     print(f'FIXED-POINT-MINT: vs build mint exit {rc} (its own check reads the provenance rule: a divergence is red there too)')
@@ -92,7 +92,7 @@ def run(root, builder, work, cut=None):
         subprocess.check_call([sys.executable, os.path.join(HERE, 'records.py'), 'linkstream', tree, stream])
         subprocess.check_call(['bash', os.path.join(HERE, 'byform-link'), cut, stream])
         got = sha_file(os.path.join(cut, 'byform.wasm'))
-        want = sha_file(os.path.join(REPO, 'vs', 'src', 'vs', 'kernel', 'wasm', 'valuescript.wasm'))
+        want = sha_file(os.path.join(R.VSDIR, 'src', 'vs', 'kernel', 'wasm', 'valuescript.wasm'))
         same = got == want
         print(f'FIXED-POINT-REBUILD: byform.wasm {short(got)} · installed {short(want)} -> '
               f'{"IDENTICAL" if same else "DIFFERENT"}')
