@@ -1,0 +1,79 @@
+# cohost compiled into VS, as eve is — and eval that compiles
+
+Written 2026-12-04, ~9:30 AM ET. Repo `johnmn3/valuescript`, branch `claude/beautiful-euler-4a2vht`. Operator, this
+morning: "cohost needs to be fully vendored in, like eve, and be a compiled in part of VS, at the source level, so that
+core.clj on cohost on vs is a fully embedded part of vs" · "'interpreted mode' is a breakage … It is a fallback mode for
+other situations. You need to fix this so that these tests don't even have to think about 'interpreted mode'." The
+model is eve's (`specs/eve-surface/EVE-IN-LANDING-PLAN.md`, E3–E4 as landed): vendored sources minted ONCE into records
+through THE SESSION, a program that requires them links them as its served stream, nothing compiled per program.
+
+## 0. Where it stands (measured this session, valuescript 9f160dd70, pair 40da2138f0218288, native vs-aot)
+
+- cohost is vendored as sources only (`vendor/cohost`, cohost.cljc). The boot rig (`scripts/cohost-boot`) compiles
+  cohost's VS adapter and policy into a program (~45 min build) and loads `cohost.rewrite`, `cohost.shim`, `cohost.boot`
+  and all 721 forms of stock `core.clj` at RUN time through `eval`.
+- `eval` in a running program has one provider: the REPL's closure evaluator (`src/vs/repl/session.vs:437` installs it
+  as core's `" vs-repl"` hook; `src/vs/repl/eval.vs:1-9`: "Nothing is compiled to wasm"). So the booted core, and every
+  form cohost evaluates, runs interpreted: boot 144.9 s; a `loop` defined through eval 17 µs an iteration against
+  0.65 ns compiled (cohost-boot/BENCH.md).
+- What compiles to native at run time today is THE SESSION over the dev image on the native embedder (dynamic-link ABI;
+  `docs/chicory-selfhost/STATUS.md` C4/C8). Nothing inside a running program can reach it: the ABI's `vs.load` import
+  group (`docs/dynamic-link-abi.md` §1) is called by nothing in the tree, and the embedder loads only at the image's
+  read point, between requests. `docs/release/DEV-LOOP.md` §6 item 1 names the same gap for the REPL/IDE path.
+- cohost's own compiled route on VS existed as tooling in the parfuse lane: boot once, record, emit stock core.clj as
+  cohost rewrote it as a VS program (`specs/fold-fix/cohost-parfuse/boot/emit-cp.repl`; 657 forms, 128 dispatchers,
+  0 failures on 2026-11-16), `vs compile` it. Never vendored, never minted, never served.
+
+## 1. The scoreboard
+
+1. the booted core's execution mode: interpreted → compiled records (no `vs.repl.eval` frame under a stock core call);
+2. cohost's bench in cohost.bench's shape (stock core vs VS core, both compiled): same-path geomean today 5.2 over 7
+   workloads with BOTH sides interpreted; target: both sides compiled, the number reported whatever it is;
+3. a program's runtime `eval`: interpreted → compiled and loaded natively where the host loads modules (the
+   interpreter only where it cannot), measured by the same loop's per-iteration time;
+4. boot: 144.9 s interpreted → no boot at run time (the core is linked), and the time to first stock call reported;
+5. regressions: the speed gate (tolerance 1.034) and a program not requiring cohost unchanged.
+
+## 2. Units, in order
+
+### K1 — THE CORE, emitted as source: `vendor/cohost-core/`
+The emitter becomes a stage of the rig (`toolchain/cohost-boot.vs emit`): boot with `:record? true`, emit
+`cohost.core` (and the shim dispatchers) as a `.vs` source, written to `vendor/cohost-core/src/cohost/core.vs` with a
+`PIN` naming cohost's commit, core.clj's sha256 and the builder that emitted it. The emitted file is vendored source,
+regenerated only when one of those three moves (eve's PIN rule). The emit runs once per pin, at build time.
+Done bar: the file compiles with `vs compile` as a program prelude and `(cohost.core/reduce + (cohost.core/range 10))`
+answers 45 compiled.
+
+### K2 — THE FAMILY: the served stream takes families, eve and cohost
+`toolchain/eve-closure.txt` and the `eve-stream-*` code in `src/vs/main/build.vs` generalized to a list of vendored
+families (eve, cohost), each a closure list + a PIN + its records, one mechanism. cohost's closure: the runtime closure
+of `cohost.core` (adapter, hosts/vs, vs_core_fns, policy, shim and its requires) plus rewrite and boot (a program that
+loads a further stock library through cohost needs them), in dependency order.
+Done bar: eve's probes (at.vs) unchanged; the family list read by both mint and serve.
+
+### K3 — THE MINT: cohost's closure and the emitted core minted into records
+`vs build eve-mint` generalized to `vs build family-mint <family>` (one source form a request over the macro image,
+the tool eve's records came from). Records check `stale 0 · doubled 0`.
+Done bar: records for every file of the cohost family; a program requiring `cohost.core` links them as its served
+stream with no cohost source compiled (no session V rows for cohost's files).
+
+### K4 — COMPILED EVAL: the runtime compiler compiles
+(a) the native embedder serves `vs.load.module` (§1 of the ABI: compile the bytes, resolve by §3, instantiate, publish
+by §4, run a form record) on the calling thread, at any time — not only at the read point; (b) the image declares the
+group with a loud `.vs` fallback; (c) the `" vs-repl"` hook's `:eval` / `:load-string` / `:load-file` analyze and emit
+through THE SESSION's compile in the running image and load each emitted record through `vs.load.module`; the REPL's
+evaluator only where the group is absent (hosts that cannot load modules). Kernel / corpus changes land per
+procedure §3, one landing carrying every change (rule 22).
+Done bar: in a program on vs-embed-native, `(eval '(defn f [n] (loop …)))` then `(f 100000)` runs at the compiled
+loop's speed (scoreboard 3); the REPL tests pass on both routes.
+
+### K5 — THE RIG AND THE BENCH on the compiled core
+The rig's program requires `cohost.core` from the served stream (no run-time boot of core.clj); the bench runs
+cohost.bench's shape: each case compiled once in a namespace over the stock core and once over VS's core.
+Done bar: scoreboard 1, 2, 4 measured and written to cohost-boot/BENCH.md; the 13 checks answer from the linked core.
+
+## 3. Out of scope (named)
+http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The map / frequencies native slowness
+(18 µs an assoc compiled) is measured, not part of these units.
+
+## 4. Results (newest last)
