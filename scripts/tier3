@@ -66,7 +66,7 @@ for leg in "${LEGS[@]}"; do
     fixed-point) grep -q '^FIXED-POINT: defs .* · disagree 0 · only-a 0 · only-b 0' "$log" || rc=1 ;;
     soak)        grep -q '^SOAK: .* -> PASS$' "$log" || rc=1 ;;
   esac
-  line="$(grep -m1 -E '^(VS-TEST|FIXED-POINT|BUILD-TWICE|SOAK|KNOWN-GAPS):' "$log" || true)"
+  line="$(grep -m1 -E '^(VS-TEST|FIXED-POINT|BUILD-TWICE|SOAK):|^KNOWN-GAPS ' "$log" || true)"
   dt=$(( $(date +%s) - t0 ))
   if [ "$rc" = 0 ]; then RESULTS+=("PASS  $leg  ${line:-}  (${dt}s)")
   else RESULTS+=("FAIL  $leg  ${line:-(no verdict line; see $log)}  (${dt}s)"); fail=1; fi
