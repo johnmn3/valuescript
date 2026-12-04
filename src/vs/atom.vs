@@ -80,6 +80,24 @@
   [a]
   (try (net/release! a) (catch :default _ nil)))   ; a NetAtom's lease; any other atom has none to drop
 
+;; a broker-rooted atom's writes. clojure.core's reset! / swap! take the kernel's atoms only (core.vs -atom-check!:
+;; "reset!: not an atom" for an eve NetAtom, whose IAtom they do not dispatch to — MEASURED 2026-12-04, the mirror's
+;; zulip_ingest.vs); these call eve.net.atom's own, the broker's CAS with its retries
+(defn net-reset!
+  "sets broker-rooted atom `a` (vs.atom/at's :net rung) to v: eve.net.atom/reset!, the broker's CAS. Answers v"
+  [a v]
+  (net/reset! a v))
+
+(defn net-swap!
+  "the value after (apply f value args), committed on broker-rooted atom `a`: eve.net.atom/swap!"
+  [a f & args]
+  (apply net/swap! a f args))
+
+(defn net-root-key
+  "the root key broker-rooted atom `a` last read or wrote (its handle's state), nil before either"
+  [a]
+  (get (deref (.-state a)) :root-key))
+
 ;; close!: a vs.base.atom domain or an eve atom
 (defn close! [x] (if (and (map? x) (contains? x :slot)) (b/close! x) (e/close! x)))
 
