@@ -226,9 +226,10 @@ the tower routes. `(bytes & pieces)` joins strings unchanged (up to eight pieces
 `apply`). Invalid UTF-8, NUL and a `0x01` lead are bytes like any other, so a file read
 and written back is the same file. The printers copy every byte they do not escape: `pr-str` escapes `"`, `\` and the C0
 controls (`\n` `\t` `\r` `\b` `\f`, `\u00XX` for the rest) and nothing else, so a string that is not a symbol's carrier
-reads back as itself. A `0x01`-led string is the symbol carrier: `(symbol? s)` answers true, and `str` and the printers
-render one with a name after its `0x01` as the symbol (the lone byte `0x01` renders as itself); `bytes`, `spit`,
-`.-length`, `.charCodeAt`, `.substring` and `=` never interpret it.
+reads back as itself. A string led by `0x01` (U+0001) is text, as Clojure reads it (B1, `test/vs/b1_text_u0001_test.vs`,
+Clojure 1.12.0's answers): `(symbol? (str (char 1) "foo"))` is false, and `str`, `clojure.string/join`, `apply str`, `print` and
+`println` keep its bytes (`test/vs/str_bytes_test.vs`, the-shared-carrier; until B1 such a string was the symbol
+carrier).
 
 ## The binding-site holds (`r.h`, `r.l`)
 
