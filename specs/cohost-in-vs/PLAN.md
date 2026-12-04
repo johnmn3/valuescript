@@ -77,3 +77,12 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
 (18 µs an assoc compiled) is measured, not part of these units.
 
 ## 4. Results (newest last)
+- 2026-12-04 10:5x AM ET — K1: vendor/cohost tracked (f8a6d9ab741); cohost.core emitted by THE CHUNKED EMIT (4 sessions
+  over form ranges + an assembly; one session ran the slab out, exit 134) and vendored with its PIN (49c9072cf49): 544
+  forms, 126 dispatchers, failures 0.
+- 12:30 PM ET — the merge landing (main 482a9350e43 into the lane): pair 59bc8b7942692947 / core 12feee9753e6905c,
+  kernel K1 1c35d363, runtime cba89232, dev image aeed13d3cbc78b6c, named tests 4/0 (7033047eeae). Two land runs
+  stopped at the speed gate on noise (1.06, 1.08 — the probe had shrunk to ~10 s); timed alone the new pair was the
+  faster (receipts/speed-gate-merge-landing.txt). The gate's workload went back to the ruled ~30 s (3283ed6436f) and
+  passed at 1.03.
+- 12:3x PM ET — K3 mint started: `vs build eve-mint <tree> specs/cohost-in-vs/cohost-closure.txt records .work/cohost-mint`.
