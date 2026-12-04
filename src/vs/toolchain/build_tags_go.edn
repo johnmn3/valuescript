@@ -18,7 +18,7 @@
 ;; the import site — it is never silently tagged with nothing.
 {:table/version 1
  :leg :glojure
- :measured "go1.27.3 linux/amd64, GOOS=wasip1 GOARCH=wasm go build -trimpath, imports read by build_proof's preview1 table (2026-11-29 13:55 ET, box): empty main = :runtime; fmt-only, os-only, os/exec+fmt and the miniature Go leg program test-fixtures/build/mini/go/cmd/miniprobe (net/http via minihttp; sha256 ac048643…, 28 imports) give the per-package rows below"
+ :measured "go1.27.3 linux/amd64, GOOS=wasip1 GOARCH=wasm go build -trimpath, imports read by build_proof's preview1 table (2026-11-29 13:55 ET, box): empty main = :runtime; fmt-only, os-only, os/exec+fmt and the miniature Go leg program test/fixtures/build/mini/go/cmd/miniprobe (net/http via minihttp; sha256 ac048643…, 28 imports) give the per-package rows below"
  :runtime #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stdout" "wasi:cli/stderr"
             "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"
             "wasi:io/streams" "wasi:io/poll" "wasi:filesystem/types" "wasi:random/random"}

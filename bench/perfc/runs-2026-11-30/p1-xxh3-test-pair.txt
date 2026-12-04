@@ -1,4 +1,0 @@
-# xxh3_thread_workspace_test + p1_generic_paths_test on kernel probe pair 47f3e3cf84e23964, box vm, 2026-11-30T19:53:21Z UTC, load: 5.99 6.98 6.42
-  PASS    vs/p1_generic_paths_test.vs  (66 passed, 0 failed)
-  PASS    vs/xxh3_thread_workspace_test.vs  (9 passed, 0 failed)
-VS-TEST: files=2 pass=2 fail=0 walled=0

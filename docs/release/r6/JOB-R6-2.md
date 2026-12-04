@@ -2,7 +2,7 @@
 
 # Lane: R6 example projects (ds-lanes seat), batch C: the R4/R5 examples
 
-# Job id: R6-2 — ex/app-static, ex/app-repl, ex/app-jvm, ex/installer: cold builds, then check-examples, receipts
+# Job id: R6-2 — docs/examples/app-static, docs/examples/app-repl, docs/examples/app-jvm, docs/examples/installer: cold builds, then check-examples, receipts
 
 # STATUS: FILED 2026-11-30 (see the ds-lanes mailbox entry). This is a receipt request; R6 does not wait on it.
 
@@ -38,28 +38,28 @@ mkdir -p $A/out && cc -o $A/out/build $A/build.c && $A/out/build          # nati
 export PATH=$R/bin:$PATH
 t(){ local s=$(date +%s) rc=0; "$@" || rc=$?; echo "TIME $(( $(date +%s)-s ))s rc=$rc :: $*"; return $rc; }
 # 1. cold warm-ups, one heavy leg at a time (no cap: these are the long legs)
-(cd ex/app-static && t vs dist static src/app/main.vs -o hello && ./hello)
-(cd ex/app-repl   && t vs dist dynamic src/app/main.vs -o hello-repl && ./hello-repl)
-(cd ex/app-jvm    && t vs dist jvm src/app/main.vs -o hello.jar && java -jar hello.jar)
-(cd ex/installer  && mkdir -p build inst \
+(cd docs/examples/app-static && t vs dist static src/app/main.vs -o hello && ./hello)
+(cd docs/examples/app-repl   && t vs dist dynamic src/app/main.vs -o hello-repl && ./hello-repl)
+(cd docs/examples/app-jvm    && t vs dist jvm src/app/main.vs -o hello.jar && java -jar hello.jar)
+(cd docs/examples/installer  && mkdir -p build inst \
    && t env VS_ENGINE=wasmtime vs compile ../../toolchain/vs-install.vs -o build/vs-install.wasm \
    && t $A/out/vs-aot --host --inherit-env --dir /::/ build/vs-install.wasm build $R src/app/main.vs $PWD/hello-app)
 # 2. clean the outputs (vs-install build refuses an existing installer), keep the caches
-git clean -fdxq ex/app-static ex/app-repl ex/app-jvm ex/installer && git status --short ex/
+git clean -fdxq docs/examples/app-static docs/examples/app-repl docs/examples/app-jvm docs/examples/installer && git status --short docs/examples/
 # 3. the proof: every README console step as written, each under timeout 180
 VS_ENGINE=wasmtime bin/vs compile toolchain/check-examples.vs -o "$VA/check-examples.wasm"
 t $A/out/vs-aot --host --inherit-env --dir /::/ "$VA/check-examples.wasm" "$R" \
-   ex/app-static ex/app-repl ex/app-jvm ex/installer
+   docs/examples/app-static docs/examples/app-repl docs/examples/app-jvm docs/examples/installer
 # 4. the shipped-artifact facts
-file ex/app-static/hello ex/app-repl/hello-repl; ldd ex/app-static/hello || true
-sha256sum ex/app-static/hello ex/app-repl/hello-repl ex/app-jvm/hello.jar ex/installer/hello-app.tar.gz
+file docs/examples/app-static/hello docs/examples/app-repl/hello-repl; ldd docs/examples/app-static/hello || true
+sha256sum docs/examples/app-static/hello docs/examples/app-repl/hello-repl docs/examples/app-jvm/hello.jar docs/examples/installer/hello-app.tar.gz
 ```
 
 ## Expected
 
 - `TREE` is the release/r6-examples tip, and it contains 4217bc6601.
-- Step 1 prints `hello from ex/app-static 499500`, `hello from ex/app-repl 499500` / `eval at run time: 3`,
-  `hello from ex/app-jvm 499500`, with a TIME line for each cold build.
+- Step 1 prints `hello from docs/examples/app-static 499500`, `hello from docs/examples/app-repl 499500` / `eval at run time: 3`,
+  `hello from docs/examples/app-jvm 499500`, with a TIME line for each cold build.
 - Step 3: check-examples reports every step of the four READMEs passing and exits 0 (each step < 180 s, warm).
 - Step 4: `hello` is a static ELF (`ldd`: not a dynamic executable); `hello-repl` is dynamic.
 

@@ -7,8 +7,8 @@
             [vs.cap :as cap]
             [vs.toolchain.build-tags-py :as tags]))
 
-(def mini-path "test-fixtures/build/mini/py/mini_paths.py")
-(def finding-path "test-fixtures/build/findings/subprocess_finding.py")
+(def mini-path "test/fixtures/build/mini/py/mini_paths.py")
+(def finding-path "test/fixtures/build/findings/subprocess_finding.py")
 
 (def mini-caps
   "inferred :lpy set for mini_paths.py: pathlib (fs + streams) + time (both clocks,

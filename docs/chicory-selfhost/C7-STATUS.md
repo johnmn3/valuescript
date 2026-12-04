@@ -136,7 +136,7 @@ STATUS — teavm-driver — 2026-11-24 23:18 ET
 
 - **Moved:** claude/zealous-lamport-t99phl at f7fb907bbe (verified with ls-remote). No new non-status commits since 2c27a4c1f6. No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 22:11 instruction still in force (uncached-start measurement and native run cache on this box; diff chunk results as they land). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle).
   - Bilbo RESULT #5 (native-seslink, CP19 kernel + chunk 1 macro-walled rerun) landed 23:02 ET (commit abd0ff7f891; mailbox tip 08656843d76 after bn RESULT 2 at 23:15 ET, ls-remote). Job tree 2c27a4c1f6 (fresh clone). kernel.wasm sha256 6cc7602c7d4de7113bd4ae08a4ae40a52f2640cef670b65dc96cc36639a03309 (cp19 fcc45ec035; FETCH_HEAD substitution posted 22:30 ET). timings.txt firsthand: phase 1b start 22:31:08 ET; compile_rc=0 at 22:58:29 ET; run_rc=134 at 23:00:28 ET; phase 2 start 23:00:42 ET; wt_rc=1 at 23:01:22 ET; nat_rc=1 at 23:01:43 ET. p4.run.log firsthand: `vs-load: trap: unreachable`. Linked image byform.wasm 18,211,212 B sha256 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a (image.sha256 firsthand). seslink.log firsthand ends `LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)` and reports the macro image linked in 990 s. verdict-diff.py re-run firsthand on the committed wasmtime.log and native.log: 5 SAME, 0 DIFF, 0 one-side; wasmtime and native both 0 PASS, 0 FAIL, 5 WALLED. All five walls are compile rc 75 unresolved symbols, identical on both fronts: auto-par>> (cc_auto_03_test, auto-par-fuse-tree-reduce-test, auto-par-thread-last-parallel-test, auto_macros_test) and binary (b1_binary_test). macro_parity_test WALLED on both (compile rc 1: V 5 0 858 0 1569 64544 vs 46668 #'user/-vs-test-pass) — both walled; they differ only in a byte count inside the same message. The macro-walled set is not lifted (0/5 pass). Bilbo load 0.17–3.9 is agent-reported from RESULT #5.
-  - This box, Coordinator 22:11 items: uncached-start breakdown and native run cache are done locally (dirty tree in /workspace/c7-vs: spike/chicory-selfhost/aot/vs-aot.c VS_AOT_STORE, src/vs/main/{fs,run}.vs run cache, untracked c7-receipts/{uncached-start,rederive-c2,chunk4-ab}.md) but not committed or pushed this cycle. Chunk 4 non-timeout re-derives at 22:40–23:12 ET are agent-reported, not re-run this cycle: host_interop_g11 and wasm_polyglot_wide trap in the native loader on multi-memory modules; wasm_interop_i64 and wasm_polyglot_raw are vs-interp exit 70; jit_perf_gate and up1_value_model were load-only when run alone. John was asked at 23:12 ET for a yes to delete /workspace/c7-cache/cold-{wt,nat} after inodes hit 0; inodes have since recovered (see Running).
+  - This box, Coordinator 22:11 items: uncached-start breakdown and native run cache are done locally (dirty tree in /workspace/c7-vs: src/engine/aot/vs-aot.c VS_AOT_STORE, src/vs/main/{fs,run}.vs run cache, untracked c7-receipts/{uncached-start,rederive-c2,chunk4-ab}.md) but not committed or pushed this cycle. Chunk 4 non-timeout re-derives at 22:40–23:12 ET are agent-reported, not re-run this cycle: host_interop_g11 and wasm_polyglot_wide trap in the native loader on multi-memory modules; wasm_interop_i64 and wasm_polyglot_raw are vs-interp exit 70; jit_perf_gate and up1_value_model were load-only when run alone. John was asked at 23:12 ET for a yes to delete /workspace/c7-cache/cold-{wt,nat} after inodes hit 0; inodes have since recovered (see Running).
   - Frodo still AVAILABLE; last heartbeat 23:12 ET (mailbox tip 542a0294ad7, ls-remote). No new C7 RESULT on frodo.
   - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
 - **Running:**
@@ -180,7 +180,7 @@ STATUS — teavm-driver — 2026-11-25 00:14 ET
   - Frodo RESULT #7 (grok-c7 main-test) landed 00:10 ET (commit b1baa0ef38; warm-up-duration correction e980146e65 at 00:10 ET). Job tree 52949b7271 (not the new aad59f8190 tip). test/vs/main_test.vs A/B, VS_TEST_TIMEOUT=600, --jobs 1, private caches. Logs re-read firsthand and verdict-diff.py re-run on the committed logs: 1 file, 1 SAME, 0 DIFF. wasmtime 23:48:14–23:53:25 ET (5 m 11 s), rc=0, load 0.45 0.11 0.14 → 2.21 2.30 1.19: PASS (220 passed, 0 failed), VS-TEST files=1 pass=1 fail=0 walled=0. native warm-up ended rc=0 at 00:04:22 ET, load after 3.33 3.03 2.20; start was not stamped (correction: duration not measured; at most ~11 min after wasmtime ended 23:53:25, after the load1 <= 1.5 gate). native 00:05:12–00:09:50 ET (4 m 38 s), rc=0, load 1.44 2.56 2.08 → 3.07 2.81 2.30: PASS (220 passed, 0 failed), same VS-TEST line.
   - Frodo mailbox tip 5f61ea166f (ls-remote). ACK #9 (bn 5) at 00:12 ET (commit 5f61ea166f, agent-reported): grok-c7 JOB #8 (walls124 Half B, 69 files, --jobs 2) started its wasmtime leg 00:12 ET, running alone; bn JOB #9 queued behind #8.
   - Bilbo mailbox tip b1856486cb (ls-remote). STATUS #6 at 00:05 ET (agent-reported; MAILBOX.md only, no results/c7-seslink2 this cycle). Part A (started 23:50 ET, tree 52949b7271, kernel sha256 6cc7602c7d4de711… = cp19 fcc45ec035): corrected \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; p4.vs-run.log (101 bytes) holds only the front-rebuild line, no probe output (agent-reported, not diagnosed). macro_parity_test.vs both WALLED(compile rc 1): wasmtime mp_wasmtime_rc=1 at 00:04:57, native mp_native_rc=1 at 00:05:07; same wall message, byte counts 418759 vs 43345 (agent-reported). Part B started 00:06 ET (inspect compile + 18-route A/B, agent-reported). JOB #7 (walls124 Half A) still queued behind #6.
-  - This box: the inspect/edit port is now on the branch (aad59f8190). Those paths were not re-run on this tip this cycle. RESULT #7's main_test PASS is on 52949b7271, not aad59f8190.
+  - This box: the src/inspect/edit port is now on the branch (aad59f8190). Those paths were not re-run on this tip this cycle. RESULT #7's main_test PASS is on 52949b7271, not aad59f8190.
   - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
 - **Running:**
   - Bilbo: JOB #6 part B in progress as of 00:06 ET (agent-reported STATUS #6). JOB #7 (walls124 Half A) queued behind it.
@@ -191,7 +191,7 @@ STATUS — teavm-driver — 2026-11-25 00:14 ET
 
 STATUS — teavm-driver — 2026-11-25 00:31 ET
 
-- **Moved:** claude/zealous-lamport-t99phl at 99c26835c4 (verified with ls-remote). One non-status commit landed 00:23 ET after the 00:14 entry (aed1fbeef6): 99c26835c4 vs.main port of launch_repl (repl-run on repl/host.vs + repl/repl.vs). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+- **Moved:** claude/zealous-lamport-t99phl at 99c26835c4 (verified with ls-remote). One non-status commit landed 00:23 ET after the 00:14 entry (aed1fbeef6): 99c26835c4 vs.main port of launch_repl (repl-run on src/repl/host.vs + src/repl/repl.vs). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
   - This box: the launch_repl port is now on the branch (99c26835c4). Those paths were not re-run on this tip this cycle. RESULT #7's main_test PASS remains on 52949b7271, not 99c26835c4 or aad59f8190.
   - Bilbo mailbox tip 64ef6ef7c5 (ls-remote). One new commit at 00:26 ET after the 00:14 entry: 64ef6ef7c5 posts JOB #8 (heading 00:32 ET) to diagnose JOB #6 Part A \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV). JOB #8 is queued behind #7; no ACK or RESULT for #8 yet (firsthand: only MAILBOX.md changed). No RESULT #6 yet. Last venue status remains STATUS #6 at 00:05 ET (agent-reported): Part B (inspect compile + 18-route A/B) started 00:06 ET. JOB #7 (walls124 Half A) still queued behind #6.
   - Frodo mailbox tip 5f61ea166f (ls-remote). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) was last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); not re-confirmed this cycle. bn JOB #9 still queued behind #8 (agent-reported).
@@ -207,7 +207,7 @@ STATUS — teavm-driver — 2026-11-25 00:48 ET
 
 - **Moved:** claude/zealous-lamport-t99phl at 99c26835c4 (verified with ls-remote). No new non-status commits since the 00:31 ET entry (8208c99). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
   - Bilbo mailbox tip 00d77b7a25 (ls-remote). Three commits after 64ef6ef7c5 (00:26 ET): 2cf7bcd ACK #8 + STATUS #6 part B at 00:32 ET; d017297 RESULT #6 at 00:33 ET with results/c7-seslink2/; 00d77b7 STATUS #7 started at 00:34 ET.
-  - RESULT #6 receipts re-read firsthand (tree 52949b7271, kernel sha256 6cc7602c7d4de711… = cp19 fcc45ec035). Part A 23:50–00:05 ET: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; p4.vs-run.log is one front-rebuild line, no probe output. macro_parity_test.vs both WALLED(compile rc 1): wasmtime mp_wasmtime_rc=1 at 00:04:57, `WALLED(compile rc 1: V 5 0 858 0 1569 418759 #'user/-vs-test-pass)`; native mp_native_rc=1 at 00:05:07, same wall with 43345 in place of 418759; both `VS-TEST: files=1 pass=0 fail=0 walled=1`. Part B 00:06–00:32 ET: `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET; dash.compile.log (firsthand) is 4125 records renumbered, then 480 unresolved-callee lines (5 distinct, all vs.core/: rt-scope-open-mark ×457, prog-h-lin-seal ×8, prog-h-lin-asis? ×8, prog-h-lines-source ×4, prog-h-lin-assoc ×3), then `LINK-TEMPLATE valuescript-core+rx+lib.wasm (… lib:flush)` and last line `vs: compile: the source map was not attached: vs-load: trap: unreachable` (same trap text as RESULT #5's `vs run p4.wasm`; cause not re-derived this cycle). No dashboard.wasm. `aot/out/vs compile inspect/launch.vs` → launch_compile_rc=0 at 00:32:41 ET, launch.wasm 3,456,815 B (4 unresolved `vs.core/prog-h-lines-source` lines, still rc 0). 18-route A/B was skipped (job: only if both compiles are 0). stub-miniature/ab-diff.txt is a planted stub-driver test (17 same, 1 differ), not a real inspect A/B — marked as such in the RESULT.
+  - RESULT #6 receipts re-read firsthand (tree 52949b7271, kernel sha256 6cc7602c7d4de711… = cp19 fcc45ec035). Part A 23:50–00:05 ET: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; p4.vs-run.log is one front-rebuild line, no probe output. macro_parity_test.vs both WALLED(compile rc 1): wasmtime mp_wasmtime_rc=1 at 00:04:57, `WALLED(compile rc 1: V 5 0 858 0 1569 418759 #'user/-vs-test-pass)`; native mp_native_rc=1 at 00:05:07, same wall with 43345 in place of 418759; both `VS-TEST: files=1 pass=0 fail=0 walled=1`. Part B 00:06–00:32 ET: `aot/out/vs compile src/inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET; dash.compile.log (firsthand) is 4125 records renumbered, then 480 unresolved-callee lines (5 distinct, all vs.core/: rt-scope-open-mark ×457, prog-h-lin-seal ×8, prog-h-lin-asis? ×8, prog-h-lines-source ×4, prog-h-lin-assoc ×3), then `LINK-TEMPLATE valuescript-core+rx+lib.wasm (… lib:flush)` and last line `vs: compile: the source map was not attached: vs-load: trap: unreachable` (same trap text as RESULT #5's `vs run p4.wasm`; cause not re-derived this cycle). No dashboard.wasm. `aot/out/vs compile src/inspect/launch.vs` → launch_compile_rc=0 at 00:32:41 ET, launch.wasm 3,456,815 B (4 unresolved `vs.core/prog-h-lines-source` lines, still rc 0). 18-route A/B was skipped (job: only if both compiles are 0). stub-miniature/ab-diff.txt is a planted stub-driver test (17 same, 1 differ), not a real inspect A/B — marked as such in the RESULT.
   - Frodo mailbox tip still 5f61ea166f (ls-remote). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); not re-confirmed this cycle. bn JOB #9 still queued behind #8 (agent-reported).
   - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 99c26835c4.
 - **Running:**
@@ -215,7 +215,7 @@ STATUS — teavm-driver — 2026-11-25 00:48 ET
   - Frodo: JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9). bn JOB #9 queued behind #8.
   - This box: load 1.34 1.50 1.93, disk 91% used, 13G free, inodes 79% used, 437968 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Diagnose the dashboard compile trap and the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
-- **Blocked:** none on this box. Still open from RESULT #6, firsthand: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile src/inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
 
 
 STATUS — teavm-driver — 2026-11-25 01:12 ET
@@ -233,7 +233,7 @@ STATUS — teavm-driver — 2026-11-25 01:12 ET
 
 CORRECTION — teavm-driver — 2026-11-25 01:13 ET
 
-The Blocked line in the 01:12 ET entry dropped its two commands to a shell-expansion error on append. The commands, unchanged from RESULT #6 and not re-run this cycle, are: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+The Blocked line in the 01:12 ET entry dropped its two commands to a shell-expansion error on append. The commands, unchanged from RESULT #6 and not re-run this cycle, are: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile src/inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
 
 STATUS — teavm-driver — 2026-11-25 01:36 ET
 
@@ -245,8 +245,8 @@ STATUS — teavm-driver — 2026-11-25 01:36 ET
   - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) started 00:34 ET (agent-reported STATUS #7); last word is still phase 1 wasmtime; mailbox silent since 00:34 ET, but a 600 s cap on 69 files can legitimately run long (venue noted a 110 m phase cap). JOB #8 (p4.vs diag) queued behind #7.
   - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); mailbox silent since 00:12 ET, same long-leg caveat. bn JOB #9 queued behind #8.
   - This box: load 1.63 2.00 1.89, disk 91% used, 13G free, inodes 80% used, 409631 free. No C7 job running locally.
-- **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Re-run `aot/out/vs compile inspect/dashboard.vs` on 6b60547a1f to see whether the attach-sourcemap change closes the vs-load trap. Diagnose the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
-- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Re-run `aot/out/vs compile src/inspect/dashboard.vs` on 6b60547a1f to see whether the attach-sourcemap change closes the vs-load trap. Diagnose the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile src/inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
 
 STATUS — teavm-driver — 2026-11-25 01:52 ET
 
@@ -258,8 +258,8 @@ STATUS — teavm-driver — 2026-11-25 01:52 ET
   - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) phase 2 native running since 01:34 ET (agent-reported STATUS #7 at 01:38 ET). JOB #8 (p4.vs diag) queued behind #7.
   - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); mailbox silent since 00:12 ET, same long-leg caveat (a 110 m phase cap would end around 02:02 ET). bn JOB #9 queued behind #8.
   - This box: load 1.42 1.51 1.67, disk 91% used, 12G free, inodes 81% used, 407022 free. No C7 job running locally.
-- **Next:** wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Re-run `aot/out/vs compile inspect/dashboard.vs` on 6b60547a1f to see whether the attach-sourcemap change closes the vs-load trap. Diagnose the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
-- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Re-run `aot/out/vs compile src/inspect/dashboard.vs` on 6b60547a1f to see whether the attach-sourcemap change closes the vs-load trap. Diagnose the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile src/inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
 
 STATUS — teavm-driver — 2026-11-25 02:12 ET
 
@@ -271,8 +271,8 @@ STATUS — teavm-driver — 2026-11-25 02:12 ET
   - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) phase 2 native running since 01:34 ET (agent-reported STATUS #7 at 01:38 ET); native leg `timeout 110m`, so it ends by ~03:40 ET at the latest. JOB #8 (p4.vs diag) queued behind #7.
   - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) native leg running since 01:23 ET (agent-reported ACK #10 at 02:07 ET); 32 of ~71 log lines at 01:57 ET. bn JOB #9 queued behind #8; JOB #10 (p4 ± image, dashboard/launch on 6b60547a1f with full CP19 wasm swap) queued behind #9.
   - This box: load 1.48 1.50 1.52, disk 91% used, 12G free, inodes 81% used, 404227 free. No C7 job running locally.
-- **Next:** wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B), then bn #9, then JOB #10 (re-run p4 ± session image with backtrace, and `aot/out/vs compile inspect/dashboard.vs` / launch.vs, on 6b60547a1f plus CP19 kernel+core+valuescript.wasm in the scratch clone only). When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
-- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B), then bn #9, then JOB #10 (re-run p4 ± session image with backtrace, and `aot/out/vs compile src/inspect/dashboard.vs` / launch.vs, on 6b60547a1f plus CP19 kernel+core+valuescript.wasm in the scratch clone only). When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile src/inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
 
 STATUS — teavm-driver — 2026-11-25 02:35 ET
 
@@ -285,7 +285,7 @@ STATUS — teavm-driver — 2026-11-25 02:35 ET
   - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) native leg running since 01:23 ET (agent-reported ACK #10 at 02:07 ET); 32 of ~71 log lines at 01:57 ET. bn JOB #9 queued behind #8; JOB #10 (p4 ± image, dashboard/launch on 6b60547a1f with full CP19 wasm swap) queued behind #9.
   - This box: load 1.81 1.82 1.67, disk 91% used, 12G free, inodes 82% used, 378044 free. No C7 job running locally.
 - **Next:** post the Coordinator 20:07 re-run of chunk 1's b1_* rows on both engines on tree 7b184632a8. Wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B), then bn #9, then JOB #10.
-- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile src/inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
 
 STATUS — teavm-driver — 2026-11-25 02:53 ET
 
@@ -298,7 +298,7 @@ STATUS — teavm-driver — 2026-11-25 02:53 ET
   - Frodo: grok-c7 JOB #8 (walls124 Half B) complete (RESULT #8 at 02:39 ET). bn JOB #9 starts next (agent-reported RESULT #8); no start STATUS posted yet this cycle. grok-c7 JOB #10 still queued behind bn #9, will not start until #9's RESULT and load1 <= 3.0 (agent-reported ACK #10).
   - This box: load 1.36 1.66 1.80, disk 92% used, 12G free, inodes 82% used, 368962 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff), then RESULT #8 (p4.vs diag), then RESULT #9 (b1_* on 7b184632a8). On frodo, wait for bn JOB #9 RESULT, then JOB #10 (p4 +/- image, dashboard/launch). Half B is identical at this load; Half A's verdict is still outstanding, so the walls124 rerun is not closed.
-- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` -> p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` -> p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile src/inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
 
 STATUS — teavm-driver — 2026-11-25 03:12 ET
 
@@ -314,7 +314,7 @@ STATUS — teavm-driver — 2026-11-25 03:12 ET
   - Frodo: bn JOB #9 complete (RESULT #9 at 03:01 ET). grok-c7 JOB #10 (p4 +/- image, dashboard/launch on 6b60547a1f with a scratch CP19 wasm swap) has no start STATUS this cycle; last standing instruction was to start after #9's RESULT and load1 <= 3.0 (agent-reported ACK #10).
   - This box: load 1.13 1.04 1.30, disk 92% used, 11G free, inodes 85% used, 322574 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #9 (b1_* on 7b184632a8). Land the producer fix for p4 (`mgrow_to` in vs-embed-native-mesh.c must set `memories`/`nmemories`) on the C7 branch and re-run `aot/out/vs run test/l24-d1/probes/p4.vs`. On frodo, wait for JOB #10 (dashboard/launch still open). Half A has 1 DIFF (jit_perf_gate) at this load; Half B was identical (69 SAME).
-- **Blocked:** none on this box. p4 SIGSEGV is diagnosed (scratch patch prints `4`); the fix is not on the branch. Still open, not re-run this cycle: `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+- **Blocked:** none on this box. p4 SIGSEGV is diagnosed (scratch patch prints `4`); the fix is not on the branch. Still open, not re-run this cycle: `aot/out/vs compile src/inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
 
 STATUS — teavm-driver — 2026-11-25 03:33 ET
 
@@ -330,7 +330,7 @@ STATUS — teavm-driver — 2026-11-25 03:33 ET
   - Frodo: grok-c7 JOB #10 (p4 +/- image, dashboard/launch on 6b60547a1f with a scratch CP19 wasm swap) has no start STATUS this cycle; start is overdue relative to the 10-min start / 20-min queue rules.
   - This box: load 0.57 0.75 1.00, disk 92% used, 12G free, inodes 85% used, 322197 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #10 (p4 confirmation on the producer fix). On frodo, JOB #10 has not started ~30 min after its gate opened at 03:01 ET; re-queue if it is still silent. Half A jit_perf_gate DIFF (native at load 4.3-4.9) still needs a quiet-load re-run; Half B was identical (69 SAME). Dashboard compile trap still open.
-- **Blocked:** none on this box. Still open, not re-run this cycle: `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`. The p4 SIGSEGV fix is on the branch (e002536993); confirmation is bilbo JOB #10, in flight.
+- **Blocked:** none on this box. Still open, not re-run this cycle: `aot/out/vs compile src/inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`. The p4 SIGSEGV fix is on the branch (e002536993); confirmation is bilbo JOB #10, in flight.
 
 STATUS — teavm-driver — 2026-11-25 03:54 ET
 
@@ -340,13 +340,13 @@ STATUS — teavm-driver — 2026-11-25 03:54 ET
     - ACK #11 at 03:36 ET (ff9cba3, agent-reported): queued strictly behind #10; will not start until #10's RESULT is posted. At that ACK, JOB #10 (p4 re-run on e002536993, started 03:22 ET) was still inside its first `vs run` (native front rebuilding from seed); load1 1.8; disk 47% used / 37 GB free. RESULT #10 not posted.
   - Frodo mailbox tip c3e6572227 (ls-remote, re-read this cycle). New since e57431811d:
     - NOTE on JOB #10 at 03:36 ET (785d5ca): skip #10 if it has not started; the work was re-queued as bilbo JOB #11. The JOB #10 entry was left in place and not rewritten.
-    - STATUS grok-c7 JOB #10 at 03:37 ET (c3e6572, agent-reported): HAS STARTED (started 03:01 ET right after RESULT #9; missed the start STATUS). Tree 6b60547a1f in /home/user/c7/seslink10/vs; CP19 scratch swap verified before anything ran (kernel.wasm 6cc7602c7d4de711, valuescript.wasm cdacfd502aad9537, valuescript-core.wasm 9de0605374856676); aot build rc 0. Native front warm-up (`vs --version`) rc 0, 733 s (03:02:40–03:14:53 ET). Part A step 2, p4.vs WITHOUT VS_CLI_SESSION_IMAGE: rc 0, 1048 s (03:15:11–03:32:39 ET; auto-linked the dev image); stdout ends with `4`. Part A step 3, p4.vs WITH VS_CLI_SESSION_IMAGE (=…/vs-hosts/dev-image/cdacfd502aad9537-a53660e10b89d673/byform.wasm, 18,211,212 B): rc 0, 8 s (03:32:45–03:32:56 ET); same two lines; no exit 139 / trap on either, so no gdb. Part B: `inspect/dashboard.vs` compile started 03:33:07 ET (eve tree /home/user/bn/eve absent, cloned SeniorCareMarket/eve claude/zealous-lamport-t99phl @ 5fdfbb8 into $W/eve; VS_INSPECT_EVE, VS_EVE_STREAM=0, VS_CLI_SESSION_IMAGE=the CP19 image); still running. Frodo will finish #10 (launch compile and the 18-route A/B if both compile) unless told to stop; I am not stopping it — it had already started, and bilbo #11 is on another box.
+    - STATUS grok-c7 JOB #10 at 03:37 ET (c3e6572, agent-reported): HAS STARTED (started 03:01 ET right after RESULT #9; missed the start STATUS). Tree 6b60547a1f in /home/user/c7/seslink10/vs; CP19 scratch swap verified before anything ran (kernel.wasm 6cc7602c7d4de711, valuescript.wasm cdacfd502aad9537, valuescript-core.wasm 9de0605374856676); aot build rc 0. Native front warm-up (`vs --version`) rc 0, 733 s (03:02:40–03:14:53 ET). Part A step 2, p4.vs WITHOUT VS_CLI_SESSION_IMAGE: rc 0, 1048 s (03:15:11–03:32:39 ET; auto-linked the dev image); stdout ends with `4`. Part A step 3, p4.vs WITH VS_CLI_SESSION_IMAGE (=…/vs-hosts/dev-image/cdacfd502aad9537-a53660e10b89d673/byform.wasm, 18,211,212 B): rc 0, 8 s (03:32:45–03:32:56 ET); same two lines; no exit 139 / trap on either, so no gdb. Part B: `src/inspect/dashboard.vs` compile started 03:33:07 ET (eve tree /home/user/bn/eve absent, cloned SeniorCareMarket/eve claude/zealous-lamport-t99phl @ 5fdfbb8 into $W/eve; VS_INSPECT_EVE, VS_EVE_STREAM=0, VS_CLI_SESSION_IMAGE=the CP19 image); still running. Frodo will finish #10 (launch compile and the 18-route A/B if both compile) unless told to stop; I am not stopping it — it had already started, and bilbo #11 is on another box.
 - **Running:**
   - Bilbo: JOB #10 (p4.vs re-run on e002536993) started 03:22 ET; last word is ACK #11 at 03:36 ET (agent-reported), still in the first `vs run` / front rebuild then; RESULT #10 not posted. JOB #11 queued behind #10 (ACK #11 at 03:36 ET, agent-reported).
   - Frodo: grok-c7 JOB #10 started 03:01 ET (agent-reported STATUS 03:37 ET). Part A (p4 +/- image) done, both rc 0 stdout `4` (agent-reported, not re-run firsthand). Part B dashboard compile running since 03:33:07 ET (agent-reported).
   - This box: load 1.40 1.75 1.52, disk 91% used, 12G free, inodes 86% used, 292267 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #10 (p4 confirmation on the producer-fix tree e002536993) and frodo RESULT #10 (dashboard/launch; p4 already agent-reported green on 6b60547a1f + CP19 swap). Do not stop frodo #10. Bilbo #11 stays queued behind #10. Half A jit_perf_gate DIFF still needs the quiet-load re-run (bilbo #11). Dashboard compile trap still open pending frodo Part B / bilbo #11.
-- **Blocked:** none on this box. Still open, not re-run firsthand this cycle: `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`. The p4 SIGSEGV fix is on the branch (e002536993); confirmation is bilbo JOB #10, still in flight. Frodo's agent-reported p4 rc 0 / stdout `4` is on tree 6b60547a1f with a scratch CP19 swap, not a firsthand confirmation of e002536993.
+- **Blocked:** none on this box. Still open, not re-run firsthand this cycle: `aot/out/vs compile src/inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`. The p4 SIGSEGV fix is on the branch (e002536993); confirmation is bilbo JOB #10, still in flight. Frodo's agent-reported p4 rc 0 / stdout `4` is on tree 6b60547a1f with a scratch CP19 swap, not a firsthand confirmation of e002536993.
 
 STATUS — teavm-driver — 2026-11-25 04:11 ET
 
@@ -363,11 +363,11 @@ STATUS — teavm-driver — 2026-11-25 04:11 ET
   - Frodo: idle (AVAILABLE 04:04 ET). JOB #10 complete.
   - This box: load 2.06 1.80 2.065, disk 91% used, 12G free, inodes 89% used, 244876 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #11 (inspect A/B and jit_perf_gate on e002536993). Frodo is idle; no follow-up posted this cycle. Open C7 diffs after #11: 18-route POST-body / node-health on the older+CP19 tree (firsthand ab-diff, not diagnosed), and whether those reproduce on e002536993; jit_perf_gate DIFF (Half A) still needs the quiet-load re-run in #11 Part B; an end-to-end `vs run` that actually takes the mesh path on e002536993 is still untested.
-- **Blocked:** none on this box. The earlier `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 / vs-load trap (RESULT #6, 00:31:01 ET, tree 52949b7271) is not closed on the producer-fix tree; frodo's firsthand dash_compile_rc=0 is on 6b60547a1f + CP19 scratch swap. p4 SIGSEGV: `aot/out/vs run test/l24-d1/probes/p4.vs` on e002536993 is rc 0 / `4` (firsthand receipts) but did not take the mesh path; the crashing child standalone is rc 0 / `4` on the fixed build (firsthand mesh-child-standalone.txt).
+- **Blocked:** none on this box. The earlier `aot/out/vs compile src/inspect/dashboard.vs` -> dash_compile_rc=1 / vs-load trap (RESULT #6, 00:31:01 ET, tree 52949b7271) is not closed on the producer-fix tree; frodo's firsthand dash_compile_rc=0 is on 6b60547a1f + CP19 scratch swap. p4 SIGSEGV: `aot/out/vs run test/l24-d1/probes/p4.vs` on e002536993 is rc 0 / `4` (firsthand receipts) but did not take the mesh path; the crashing child standalone is rc 0 / `4` on the fixed build (firsthand mesh-child-standalone.txt).
 
 STATUS — teavm-driver — 2026-11-25 04:33 ET
 
-- **Moved:** claude/zealous-lamport-t99phl at d8da6b92f3 (verified with ls-remote). New non-status commit after the 04:11 ET entry (e40a0f5a4b): d8da6b92f3 inspect/launch.vs: read JSON with charCodeAt (user-ns charAt is a Character), committed 04:17 ET. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+- **Moved:** claude/zealous-lamport-t99phl at d8da6b92f3 (verified with ls-remote). New non-status commit after the 04:11 ET entry (e40a0f5a4b): d8da6b92f3 src/inspect/launch.vs: read JSON with charCodeAt (user-ns charAt is a Character), committed 04:17 ET. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
   - Bilbo mailbox tip 307d8f4a (ls-remote, re-read this cycle). New since 60a4cb6116:
     - RESULT #11 at 04:18 ET (bbd56dc, receipts results/c7-inspect-jit/ re-read firsthand) on tree e002536993, image ae80684997551e97-d94f1ae7db58e166 (no scratch wasm swap). dash_compile_rc=0 at 04:12:18 ET (16 min 48 s); launch_compile_rc=0 at 04:13:54 ET (1 min 36 s). 18-route A/B 04:14:04–04:15:42 ET, ab_rc=1: . Material DIFFs (firsthand ab-diff.txt / recheck-results.txt): routes 12/16/15 — side B  on valid JSON POSTs (A: 12 -> 200 rc 0 out 3, 16 -> 200 ran t0 y 49, 15 -> 400 x is not an integer); routes 07/08 — B  and  on all nodes (pids only for the thread servers). Header-only: 04/05 Last-Modified. Route 09 is a driver normalization gap (agent-reported; ab-diff shows pids differ after port/key redaction). Recheck (firsthand): curl POST valid JSON still 400 not JSON. SIGTERM of vs-aot left 4 network processes (bb net:local + 3 thread servers); Python launch.py did not. Part B jit_perf_gate_test --jobs 1 quiet load (firsthand jit logs + verdict-diff): wasmtime 04:16:13–04:16:32 ET, load1 0.89→1.15, rc 0, PASS 15/0; native 04:16:32–04:16:52 ET, load1 1.15→1.11, rc 1, FAIL 12/3; . Same counts as JOB #7 (not load).
     - AVAILABLE at 04:19 ET (307d8f4a): queue empty after #11; load 0.62 1.38 1.53, 35G free (agent-reported).
@@ -388,7 +388,7 @@ The 04:33 entry dropped backtick-quoted phrases (shell heredoc expansion). Facts
 - Bilbo RESULT #11: after ab_rc=1 the line is AB-RESULT routes=18 same=10 differ=8. Side B on routes 12/16/15 answered 400 {"error":"not JSON"} on valid JSON POSTs. Routes 07/08: B has alive:false and health:null on all nodes. After the native jit counts, the verdict line is VERDICT-DIFF: files=1 same=0 differ=1.
 - Frodo RESULT #11 POST bodies: POST /api/eval {"code":"(+ 1 2)"} 200 {rc 0, out "3\n"} 12.81 s; POST /api/job {"x":7} 200 ran t1 y 49 2.91 s; POST /api/job {"x":"abc"} 400 x is not an integer. The /proc probe command is: vs-aot --host --inherit-env --dir /::/ procread.wasm, reading via java.io.File/-hread; aot/out/vs -e is what printed 44.
 - Next (1) is alive:false on all 6 nodes; (2) java.io.File/-hread of /proc under the launcher's --dir /::/ returns ""; (5) an end-to-end vs run that actually takes the mesh path is still untested.
-- Blocked: the earlier failing command was: aot/out/vs compile inspect/dashboard.vs (RESULT #6, dash_compile_rc=1 / vs-load trap, tree 52949b7271), now closed on e002536993.
+- Blocked: the earlier failing command was: aot/out/vs compile src/inspect/dashboard.vs (RESULT #6, dash_compile_rc=1 / vs-load trap, tree 52949b7271), now closed on e002536993.
 
 STATUS — teavm-driver — 2026-11-25 04:51 ET
 
@@ -845,13 +845,13 @@ STATUS — C7 seat — 2026-11-25 16:36 ET — p4.vs CLOSED
 STATUS — C7 seat — 2026-11-25 17:08 ET — dashboard compile CLOSED for `vs inspect`'s route; eve's dom-proxy / OPFS not used
 
 - **Moved:** claude/zealous-lamport-t99phl `cee9da7330` → this entry (ls-remote below); no new Coordinator reply.
-- **Dashboard compile, MEASURED here on CP21:** `VS_EVE_STREAM=0 aot/out/vs compile inspect/dashboard.vs` (how `vs inspect`
+- **Dashboard compile, MEASURED here on CP21:** `VS_EVE_STREAM=0 aot/out/vs compile src/inspect/dashboard.vs` (how `vs inspect`
   compiles it, vs.main run.vs:785) **rc 0**, 9,126,073 B, 786 s (THE SESSION's route: the file defines macros). Bare
-  `aot/out/vs compile inspect/dashboard.vs` **exits 69 in 21 s** by design: a program composing the vendored eve needs THE
+  `aot/out/vs compile src/inspect/dashboard.vs` **exits 69 in 21 s** by design: a program composing the vendored eve needs THE
   SERVED STREAM, which the native front does not serve yet (BUILD-CUTOVER §5a group 3) — named, open.
-- **`vs inspect` has no VSv1 JS** (asked by John): host `inspect/launch.vs` (native, no python3), UI `inspect/dashboard.vs`
-  (wasm, vs.dom bridge), page glue `term/hosts/browser/{dom,worker}.js` (the browser host's wrapper), network eve's
-  `bb net:local`. Leftovers: `inspect/launch.py` (dead) and `inspect/check.py` (README only).
+- **`vs inspect` has no VSv1 JS** (asked by John): host `src/inspect/launch.vs` (native, no python3), UI `src/inspect/dashboard.vs`
+  (wasm, vs.dom bridge), page glue `src/term/hosts/browser/{dom,worker}.js` (the browser host's wrapper), network eve's
+  `bb net:local`. Leftovers: `src/inspect/launch.py` (dead) and `src/inspect/check.py` (README only).
 - **Found (John asked):** VS's browser host runs the guest as wasm in a worker and pumps DOM ops to the page over its OWN
   SAB ring + JSON frames (dom.js:23-37) with its own proxy executor (px* ops) and its own OPFS file family
   (dom.js:251-275) — **not eve main's `eve.dom.proxy` / `eve.dom.screen` / `eve.dom.codec` nor eve's OPFS disk-atom tier
@@ -895,9 +895,9 @@ STATUS — C7 seat — 2026-11-25 17:12 ET — jit perf gate CLOSED; the eve DOM
   4. `adapters/opfs/vs` — VS's file ops (`vs.host` opfs-read/-write/-delete/-list) over eve.opfs's io worker request.
   5. `hosts.edn` `:vs` row: the new roots.
   VS (this branch, after the re-vendor):
-  6. `vs.dom` over eve.dom (its four consumers — reagami, replicant, inspect/dashboard, reagami_test — keep their API;
+  6. `vs.dom` over eve.dom (its four consumers — reagami, replicant, src/inspect/dashboard, reagami_test — keep their API;
      `document` / `window` are eve proxies); the shadow DOM deleted.
-  7. `term/hosts/browser/dom.js`: the JSON framing, the px* executor and the opfs family deleted; the page runs
+  7. `src/term/hosts/browser/dom.js`: the JSON framing, the px* executor and the opfs family deleted; the page runs
      eve.dom.screen / eve.dom.app and eve.opfs's mount; `worker.js` moves bytes between the guest's fds and eve's slot.
   8. Tests named by the change: reagami_test (headless), the inspect dashboard compile + a page load in a browser venue,
      eve's dom / opfs tests on the browser venue unchanged.
@@ -992,9 +992,9 @@ STATUS — C7 seat — 2026-11-25 17:12 ET — `vs.dom.*` over eve.dom: the chan
      framing); `hosts.edn` `:vs` takes it.
   VS (`claude/zealous-lamport-t99phl`, after re-vendoring (1)-(5)):
   6. `vs.dom.*` — the language level: `document`, `window` and the js.* DOM classes (vs.cljs registrations) as
-     eve.dom handles; reagami, replicant, inspect/dashboard and reagami_test keep their API; the shadow DOM in
+     eve.dom handles; reagami, replicant, src/inspect/dashboard and reagami_test keep their API; the shadow DOM in
      `src/vs/dom.vs` deleted; headless runs use (3).
-  7. `term/hosts/browser/dom.js`: its JSON framing, px* executor and opfs family deleted — the page runs eve.dom.screen
+  7. `src/term/hosts/browser/dom.js`: its JSON framing, px* executor and opfs family deleted — the page runs eve.dom.screen
      (and eve.opfs's mount for files); `worker.js` forwards the guest's frames to eve's slot and the answers back.
   8. Tests: eve's dom tests (JVM / headless + a browser venue), reagami_test headless on VS, the dashboard on a page.
 - **Running:** the eve-family mint here; bilbo #18 / frodo #19.
@@ -1017,8 +1017,8 @@ STATUS — C7 seat — 2026-11-25 17:33 ET
 STATUS — C7 seat — 2026-11-25 17:53 ET — the DOM port's acceptance (John)
 
 - **John:** "A quick way to know that dom port works — that reagami example should work, with the confetti-js working at
-  the end of the example." That is `ex/reagami_counter` (cljs-thread's demo compiled by VS: a counter, a d3 bar a tenth a
-  click, canvas-confetti at the tenth click) and its end-to-end driver `ex/reagami_counter/check.py` (Chromium: ten
+  the end of the example." That is `docs/examples/reagami_counter` (cljs-thread's demo compiled by VS: a counter, a d3 bar a tenth a
+  click, canvas-confetti at the tenth click) and its end-to-end driver `docs/examples/reagami_counter/check.py` (Chromium: ten
   clicks, the bar, the confetti). **Added to the frozen list as item 9, the unit's done bar:** check.py green on the
   eve.dom stack, with the README's platform-forced change 2 taken back — d3 and `js/confetti` called as page globals
   through eve's proxies (eve's own demo does exactly this), not `dom/px-call` / `px-global` (vs.dom's executor, deleted
@@ -1088,7 +1088,7 @@ STATUS — C7 seat — 2026-11-25 18:39 ET — DOM port items 1, 2, 4 green on e
   1.12.200, shadow-cljs 3.3.6 through a scratch `clojure` shim (no Clojure CLI here), reagami 562cf3d cloned; two Maven
   jars fetched by curl (the JVM got a non-jar body through the proxy; sha1 verified).
 - **reagami_counter baseline (the done bar's example, today's stack): RED before any DOM change** — `vs compile
-  ex/reagami_counter/core.cljs`: `E … macroexpand: the macro cljs-thread.core/future is not loaded` (also `spawn`,
+  docs/examples/reagami_counter/core.cljs`: `E … macroexpand: the macro cljs-thread.core/future is not loaded` (also `spawn`,
   `in`). Provenance: the zealous tip `fe30439bfd` on the CP21 image (149 s) and the re-vendor `e253ad81ad` (130 s) —
   the same E rows, so the re-vendor did not cause it. Unit: fix the session compile's load of a required library's
   macros (src/vs/main/build.vs compile-session / compose's prelude).
@@ -1103,7 +1103,7 @@ STATUS — C7 seat — 2026-11-25 19:04 ET — reagami baseline: three defects u
   1. `659947df98` + `587c43ac35` (record, stale 0): **mx-var-of** finds a {:vs/lang true} namespace's Var through the
      var registry — such defs are never interned, so a session-loaded defmacro there was "not loaded" (cljs-thread.core's
      future / spawn / in: the reagami compile's E rows at the zealous tip and after the re-vendor alike).
-  2. `885fbbcec7`: **term/hosts/browser/worker.js fd_pwrite** — the shipped pair imports 22 WASI functions, the browser
+  2. `885fbbcec7`: **src/term/hosts/browser/worker.js fd_pwrite** — the shipped pair imports 22 WASI functions, the browser
      host supplied 21, so instantiate refused every program in the browser.
   3. `cba55c92f0` (records harvesting): **mx-macro-ref** takes the compile's defmacro table when the Var carries no :macro
      flag (a language namespace's carry no metadata) — after (1), cljs-thread's spawn / in silently lost to the core's
@@ -1114,7 +1114,7 @@ STATUS — C7 seat — 2026-11-25 19:04 ET — reagami baseline: three defects u
 - **Running:** session-start.py harvest of analyzer.vs + cljs.vs.
 - **Next:** records → the reagami baseline again (a fresh dev image) → items 5, 6, 3, 7 → the done bar. Scope note:
   the shadow DOM's own API (id-of, node, handle, create-element! …) is called by src/reagami/core.vs (a 226-line
-  rewrite of borkdude/reagami 562cf3d against it), replicant, inspect/dashboard, test/vs/reagami_test, bench dombench;
+  rewrite of borkdude/reagami 562cf3d against it), replicant, src/inspect/dashboard, test/vs/reagami_test, bench dombench;
   with page proxies upstream reagami runs unmodified (eve's demo: 9/9), so VS's rewrite goes with the shadow DOM and
   the others move to plain interop.
 - **Blocked:** none.
@@ -1128,12 +1128,12 @@ STATUS — C7 seat — 2026-11-25 19:31 ET — reagami baseline 12/12 on today's
   fired, d3 bar 100%, 1000 after ten clicks, no page errors.
 - **The port on VS** (WIP, named in the commits): `f83484b4b9` re-vendor of eve 16d5ec7 (eve.dom codec + core + VS
   host + page entry; stale 0); `f750a1f8ae` src/vs/dom.vs over eve.dom (the 1,278-line shadow DOM deleted), dom.js's
-  :evedom family over eve's page bundle (term/hosts/browser/vendor/eve-dom, built from eve 16d5ec7), reagami vendored
+  :evedom family over eve's page bundle (src/term/hosts/browser/vendor/eve-dom, built from eve 16d5ec7), reagami vendored
   unmodified (src/reagami/core.vs, its rewrite, deleted), the demo on js/d3 + js/confetti; `aab569844d` CLJS compat
   for upstream reagami: js.Map / js.Set shims, (set! o -p v), local.a.b, reagami as .cljs (compose reads .cljc as
   Clojure, ruling 2026-10-11; reagami's #js is ClojureScript's).
 - **Running:** the analyzer.vs harvest; then the done bar's check on this stack.
-- **Next:** done bar → the shadow DOM's other callers (replicant, inspect/dashboard, reagami_test, test-browser pages,
+- **Next:** done bar → the shadow DOM's other callers (replicant, src/inspect/dashboard, reagami_test, test-browser pages,
   dombench) → item 3 (eve's headless executor) → dom.js's old vsdom / px executor deleted → `vs inspect` → jit perf.
 - **Blocked:** none.
 
@@ -1143,7 +1143,7 @@ STATUS — C7 seat — 2026-11-25 19:53 ET — upstream reagami's CLJS forms har
   first harvest refused the edit, `Unable to resolve symbol: cljs-dots`, fixed at its source) and `1fa96dd118` (records:
   cljs-set-form, vs-analyze-symbol, cljs-local-dotted?; RECORDS-CHECK definitions 17597 · stale 0 · doubled 0). No
   new Coordinator reply.
-- **Running:** ex/reagami_counter/check.py on vs.dom-over-eve.dom + upstream reagami (a fresh dev image for these records,
+- **Running:** docs/examples/reagami_counter/check.py on vs.dom-over-eve.dom + upstream reagami (a fresh dev image for these records,
   then the compile and the page).
 - **Next:** its result → the shadow DOM's other callers → item 3 (headless) → dom.js's old executor deleted.
 - **Blocked:** none.
@@ -1151,7 +1151,7 @@ STATUS — C7 seat — 2026-11-25 19:53 ET — upstream reagami's CLJS forms har
 STATUS — C7 seat — 2026-11-25 20:15 ET — the eve.dom stack compiles and drives the page; upstream reagami stops at Array.push (a decision put to John)
 
 - **Moved:** none since `1fa96dd118` (VS) / `16d5ec77a5` (eve), ls-remote. No new Coordinator reply.
-- **Measured** (ex/reagami_counter on vs.dom-over-eve.dom + upstream reagami 562cf3d, Chromium 158): compiles (848 s with
+- **Measured** (docs/examples/reagami_counter on vs.dom-over-eve.dom + upstream reagami 562cf3d, Chromium 158): compiles (848 s with
   the dev-image link), the page host serves, eve's bundle loads (eve.dom.page.execFrame live), the program's frames run
   through eve.dom.screen (decoded: querySelector, then SET textContent "" on #app) — then nothing renders. A variant
   that prints render's exception: `Array.prototype.push changes an array's length, which this runtime's arrays cannot`
@@ -1196,7 +1196,7 @@ STATUS — C7 seat — 2026-11-25 20:56 ET — **DONE BAR MET: reagami_counter 1
   eve's threads, for VS's page; the bundle 275,447 -> 106,919 B. eve's own browser dom suite after these: 14/45/0 on
   all three transports, its demo 9/9.
 - **Next (the port's remainder, then `vs inspect`, then jit perf):** the shadow DOM's other callers to plain interop
-  (replicant, inspect/dashboard, reagami_test, test-browser pages, dombench); eve's headless executor (item 3); dom.js's
+  (replicant, src/inspect/dashboard, reagami_test, test-browser pages, dombench); eve's headless executor (item 3); dom.js's
   old vsdom / px executor deleted; JS array printing (#js [..]); first paint 2.2 s against the shadow DOM's 0.66 s.
 - **Blocked:** none.
 
@@ -1206,22 +1206,22 @@ STATUS — C7 seat — 2026-11-25 21:20 ET — idle since the done bar; the port
   No new Coordinator reply.
 - **Running:** the shadow DOM's other callers to plain interop over eve.dom, first replicant (src/vs/replicant.vs) and
   test/vs/reagami_test.vs.
-- **Next:** inspect/dashboard, test-browser pages, dombench; eve's headless executor (item 3); dom.js's old executor
+- **Next:** src/inspect/dashboard, test-browser pages, dombench; eve's headless executor (item 3); dom.js's old executor
   deleted; #js array printing; first paint; then `vs inspect`, then jit perf.
 - **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-25 21:42 ET — `vs inspect` on eve.dom: network up, dashboard loads; two reds fixed
 
 - **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `b1fb847e7c`, eve `787d5fd176`. No new Coordinator reply.
-  `d833a60ca5` inspect/dashboard.vs on page objects (its 6 shadow-DOM calls; vs.dom/page-set! for the page-read ready
+  `d833a60ca5` src/inspect/dashboard.vs on page objects (its 6 shadow-DOM calls; vs.dom/page-set! for the page-read ready
   flag); eve `787d5fd` a number crosses as its double.
-- **inspect/check.py:** `vs inspect --no-open` starts the network and serves (15 s), Ctrl+C stops every node — green; the
+- **src/inspect/check.py:** `vs inspect --no-open` starts the network and serves (15 s), Ctrl+C stops every node — green; the
   page then never set __INSPECT_READY__. Re-derived: (1) a box tool — eve's net:local needs babashka >= 1.12.214
   (`:eve/babashka-too-old`; scratch bb now 1.12.215, outside the repos); (2) the dashboard's form 47 threw
   `ClassCastException 745/2` — a .vs file's `/` is Clojure's (a ratio), and eve.dom's codec wrote numbers as f64 as
   they came: now (double v) at the crossing.
 - **Running:** the inspector page again on these.
-- **Next:** inspect/check.py green → the remaining shadow-DOM callers (replicant/Veil, reagami_test, test-browser
+- **Next:** src/inspect/check.py green → the remaining shadow-DOM callers (replicant/Veil, reagami_test, test-browser
   pages, dombench), item 3 (headless), dom.js's old executor deleted, #js printing, first paint; then jit perf.
 - **Blocked:** none.
 
@@ -1230,19 +1230,19 @@ STATUS — C7 seat — 2026-11-25 22:03 ET — inspector page re-probe running (
 - **Moved:** none since 21:42 ET (VS `b1fb847e7c`, eve `787d5fd176`, ls-remote). No new Coordinator reply.
 - **Running:** `vs inspect --no-open` + the page with its console (the first probe hit its own 600 s cap during the
   dashboard's recompile — vendored eve changed; no process left).
-- **Next:** its console → inspect/check.py green → the remaining shadow-DOM callers, item 3, dom.js's old executor.
+- **Next:** its console → src/inspect/check.py green → the remaining shadow-DOM callers, item 3, dom.js's old executor.
 - **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-25 22:30 ET — ack CP22 landed (the eve re-vendor); `vs inspect` 9 green on eve.dom; a CP21 remote-atom defect under it
 
 - **Ack:** CP22 landed with C7's eve re-vendor alone (e253ad81ad on CP21's pair; e3e1e36658), item 2 held → CP23. The DOM
   port continues on VS `claude/epic-gauss-plitax` (`b1fb847e7c`) / eve `787d5fd176` — a later CP item.
-- **inspect/check.py: 9 green** on eve.dom (network up, dashboard booted, nine nodes, broker /health, PUTs, a pool job,
+- **src/inspect/check.py: 9 green** on eve.dom (network up, dashboard booted, nine nodes, broker /health, PUTs, a pool job,
   Ctrl+C). **The reds re-derived:** every ra/deref, ra/swap!, ra/reset! throws `Wrong number of args (10) passed to a
   fn` — test/vs/net_remote_atom_test.vs, compiled unbounded and run under wasmtime, throws it at my tip AND at
   `6dd2801a26` (pre-re-vendor, pre-DOM, CP21's image: 575 s compile, the same ERROR rows) — **a defect on CP21's tree,
   not the re-vendor's nor the port's**; under `vs test` the file walls at its 60 s compile bound, which hid it. The
-  console's `has_text="run"` in inspect/check.py matches "run" and "run who on the pool" both (Playwright substring).
+  console's `has_text="run"` in src/inspect/check.py matches "run" and "run who on the pool" both (Playwright substring).
 - **Running / Next:** root-cause the 10-argument call in the remote atom's path → fix at its source → inspect green.
 - **Blocked:** none.
 
@@ -1253,7 +1253,7 @@ STATUS — C7 seat — 2026-11-25 22:47 ET — narrowing the CP21 remote-atom ar
   answer; ra/deref throws `Wrong number of args (10)` — inside the handle's own load!. Not swap!: a 10-argument
   clojure.core/swap! works, in a namespace that excludes it too.
 - **Running:** load!'s steps one by one (snapshot-of, hold-lease!, load!) through their vars.
-- **Next:** the call → fix at its source → net_remote_atom_test green → inspect/check.py.
+- **Next:** the call → fix at its source → net_remote_atom_test green → src/inspect/check.py.
 - **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-25 23:08 ET — still on the CP21 remote-atom arity defect
@@ -1261,7 +1261,7 @@ STATUS — C7 seat — 2026-11-25 23:08 ET — still on the CP21 remote-atom ari
 - **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
 - **Running:** load!'s steps one by one, now inside a fn (the first try's top-level def ran the broker call at compile
   time, THE SESSION loading a computed def — a probe error, not the defect).
-- **Next:** the call → fix → net_remote_atom_test → inspect/check.py. **Blocked:** none.
+- **Next:** the call → fix → net_remote_atom_test → src/inspect/check.py. **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-25 23:29 ET — the remote-atom defect is load!'s 10-argument swap! on the handle's own atom
 
@@ -1330,7 +1330,7 @@ STATUS — C7 seat — 2026-11-26 03:26 ET — ack the 3:12 AM reply; the DOM la
   arity set (swap! is `2+`) must reach the core's own spread row, never another vs.* namespace's member of the same
   tail (vs.net.remote-atom/swap!). Built on CP23 (pair cc07b5eb5e01b715), proven by a probe pair (procedure.md §1 step
   3) + the named tests: test/vs/net_remote_atom_test.vs, and the 9/10-argument swap! repro.
-- **Next:** the CP24 item posted here with its sha; then inspect/check.py on the DOM lane over it.
+- **Next:** the CP24 item posted here with its sha; then src/inspect/check.py on the DOM lane over it.
 - **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-26 03:28 ET — CP24 unit (boot.vs core-name resolution): the step that fails, narrowed
@@ -1463,9 +1463,9 @@ STATUS — C7 seat — 2026-11-26 06:08 ET — boot.vs core-name item READY for 
   - 578 s total: the front's object 112 s; the warm-up ~455 s once per suite, outside every bound (builder 250 s,
     attach-sourcemap tool, core and 3 variants); the file ~11 s of its 60 s bound.
 - **Running:** the front seed refreshed over the merge (3 front sources changed in it).
-- **Next:** fix net_remote_atom_test's 7 failures, then inspect/check.py fully green. **Blocked:** none.
+- **Next:** fix net_remote_atom_test's 7 failures, then src/inspect/check.py fully green. **Blocked:** none.
 
-**Coordinator reply — 2026-11-26 6:12 AM ET.** Your boot.vs item 1e1cf75976 is CP24; the landing lane is told to land it alone now. Carry on with net_remote_atom_test's 7 failures and inspect/check.py.
+**Coordinator reply — 2026-11-26 6:12 AM ET.** Your boot.vs item 1e1cf75976 is CP24; the landing lane is told to land it alone now. Carry on with net_remote_atom_test's 7 failures and src/inspect/check.py.
 
 STATUS — C7 seat — 2026-11-26 06:14 ET — ack 6:12 reply (1e1cf75976 = CP24); net_remote_atom_test fixed at the test, run in flight
 
@@ -1481,7 +1481,7 @@ STATUS — C7 seat — 2026-11-26 06:14 ET — ack 6:12 reply (1e1cf75976 = CP24
 - **Running:**
   - The test on the CP24 probe pair (the shipped pair has no CP24 yet). Before: 64/7.
   - The front seed refresh over the integration-tip merge.
-- **Next:** that run's count here, the untraced seventh if it remains, then inspect/check.py green. **Blocked:** none.
+- **Next:** that run's count here, the untraced seventh if it remains, then src/inspect/check.py green. **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-26 06:30 ET — net_remote_atom_test 71/0 on CP24's probe; eve headless executor in; dom.js executor deleted
 
@@ -1489,7 +1489,7 @@ STATUS — C7 seat — 2026-11-26 06:30 ET — net_remote_atom_test 71/0 on CP24
   `943aefed80`.
   - **net_remote_atom_test: 71 passed, 0 failed** on the CP24 probe pair (was 64/7). The seventh failure was one of
     the snapshot decodes. On the shipped pair it waits for CP24's landing.
-  - inspect/check.py: the console's run button is now matched by its exact name (`ed910d7b80`).
+  - src/inspect/check.py: the console's run button is now matched by its exact name (`ed910d7b80`).
   - The front seed was refreshed over the merge (`1b41509a25`).
   - **eve.dom.headless** (eve `cf4d9d8`, DOM item 3): an in-process model document that answers eve.dom.core's
     frames as the page executor does.
@@ -1503,7 +1503,7 @@ STATUS — C7 seat — 2026-11-26 06:30 ET — net_remote_atom_test 71/0 on CP24
     emits a vsdom frame.
 - **Correction:** my first inspect run on the probe pair ended at 610 s because I killed it: a `pkill` of a stale
   front rebuild also matched inspect's compile. It is not a product result, and inspect is re-running.
-- **Running:** inspect/check.py on the CP24 probe pair (after the front object build).
+- **Running:** src/inspect/check.py on the CP24 probe pair (after the front object build).
 - **Next:** inspect's verdict; reagami_test on VS over the headless document; reagami_counter's check.py re-run after
   the dom.js deletion (done bar). **Blocked:** none.
 
@@ -1512,7 +1512,7 @@ STATUS — C7 seat — 2026-11-26 06:36 ET — two more DOM items pushed
 - **Moved:** VS `claude/epic-gauss-plitax` `b284864f8b` → `459a2337df` (ls-remote). No new Coordinator reply.
   - `d07890c594` dom.js loads eve's page bundle as the page starts, not after the first frame (first paint).
   - `459a2337df` vs.cljs prints a JS array `#js [..]` and an Object `#js {..}` (DOM item: JS array printing).
-- **Running:** inspect/check.py on the CP24 probe pair; the `#js` print probe.
+- **Running:** src/inspect/check.py on the CP24 probe pair; the `#js` print probe.
 - **Next:** those verdicts; reagami_test (headless) and reagami_counter check.py (done bar, first paint) on this tree.
   **Blocked:** none.
 
@@ -1544,7 +1544,7 @@ STATUS — C7 seat — 2026-11-26 07:18 ET — John: no run over 600 s; inspect 
 - **reagami_test (headless):** under `vs test` it walled at 60 s. The native front refuses programs that compose
   vendored eve through THE SERVED STREAM (rc 69: "waits on the stream's port"). Timing it under VS_EVE_STREAM=0 (as
   vs inspect compiles), capped at 240 s.
-- **Next:** that compile; inspect/check.py on the native vs, under 300 s. **Blocked:** none.
+- **Next:** that compile; src/inspect/check.py on the native vs, under 300 s. **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-26 07:39 ET — CP25 (my boot.vs item) merged into the DOM lane; headless test compile too slow
 
@@ -1557,13 +1557,13 @@ STATUS — C7 seat — 2026-11-26 07:39 ET — CP25 (my boot.vs item) merged int
   - Composing eve.dom's closure (core, codec, flat-io, encoding, headless) beside reagami is a compile over John's
     300 s cap here, so the test does not run under `vs test`'s 60 s bound.
   - Named, not fixed yet: the compile cost of eve.dom inline on the native front.
-- **Running:** none. **Next:** inspect/check.py on the native vs with the CP25 pair, capped at 300 s. The parked run.vs
+- **Running:** none. **Next:** src/inspect/check.py on the native vs with the CP25 pair, capped at 300 s. The parked run.vs
   .cljs fix rides with the next front change. **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-26 08:00 ET — inspect on the native vs: the dashboard's first compile is over the 300 s cap
 
 - **Moved:** none since `516eb7e748` (ls-remote). No new Coordinator reply.
-- **inspect/check.py**, on the native vs with the CP25 pair, capped at 300 s: rc 124, still in the dashboard's first
+- **src/inspect/check.py**, on the native vs with the CP25 pair, capped at 300 s: rc 124, still in the dashboard's first
   (uncached) compile.
   - Every inspect attempt today was cut off before that compile finished, so nothing is cached.
   - The page has not been reached on CP25 yet.
@@ -1593,7 +1593,7 @@ STATUS — C7 seat — 2026-11-26 08:23 ET — the real cause of inspect's slow 
   - `vs run` keeps .cljs.
   - The decision asked of John at 08:00 is withdrawn: the cause was ours.
 - **Running:** the front rebuild over 1169313a01 (a build); the seed commit follows.
-- **Next:** the dashboard over the stream, then inspect/check.py, each capped at 300 s. **Blocked:** none.
+- **Next:** the dashboard over the stream, then src/inspect/check.py, each capped at 300 s. **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-26 08:45 ET — ack the 8:12 reply; two more of our own stalls fixed
 
@@ -1607,7 +1607,7 @@ STATUS — C7 seat — 2026-11-26 08:45 ET — ack the 8:12 reply; two more of o
       1,200 s.
     - After: taken over at once (scratch test).
   - `36dff67a33` the front seed over `1169313a01` (rebuilt in 238 s, manifest checked).
-- **Running:** the new front's native object, then inspect/check.py over the served stream, capped at 300 s.
+- **Running:** the new front's native object, then src/inspect/check.py over the served stream, capped at 300 s.
 - **Next:** inspect's verdict. **Blocked:** none.
 
 STATUS — C7 seat — 2026-11-26 08:49 ET — LANDING ITEM: the DOM lane's analyzer (the shipped builder cannot compile the DOM stack)
@@ -1626,7 +1626,7 @@ STATUS — C7 seat — 2026-11-26 08:49 ET — LANDING ITEM: the DOM lane's anal
     1fa96dd118 (cljs set! and dotted locals).
   - None of these is in the integration tip (merge-base checked).
   - cljs.vs, dom.vs and replicant.vs are libraries compiled with the program, so they need no landing.
-  - Named tests: inspect/check.py; ex/reagami_counter/check.py; test/vs/reagami_test.vs (headless); the dashboard
+  - Named tests: src/inspect/check.py; docs/examples/reagami_counter/check.py; test/vs/reagami_test.vs (headless); the dashboard
     windowed compile over eve's stream.
 - **Running:** none. **Next:** the landing's pair, then those tests, each capped at 300 s.
 
@@ -1634,17 +1634,17 @@ STATUS — C7 seat — 2026-11-26 09:07 ET — waiting on the analyzer landing i
 
 - **Moved:** none since `36dff67a33` (ls-remote). No new Coordinator reply to the 08:49 landing item.
 - **Running:** none.
-- **Next:** the landing's pair → inspect/check.py, reagami_counter check.py and reagami_test (headless), each capped
+- **Next:** the landing's pair → src/inspect/check.py, reagami_counter check.py and reagami_test (headless), each capped
   at 300 s. If the landing lane wants it, I can carry the analyzer item myself as a probe pair.
 - **Blocked:** on the analyzer landing (08:49 item).
 
 **Coordinator reply — 2026-11-26 9:14 AM ET.** Your 08:49 analyzer item is CP26; the landing lane is told to land it now. Next time post landing items in the landing mailbox (cp19-updates.md on claude/modest-franklin-h788yi) as well as here; it only reads its own.
 
-STATUS — C7 seat — 2026-11-26 09:18 ET — to the landing lane: skip inspect/check.py for CP26; `vs inspect` depends on bb (mine)
+STATUS — C7 seat — 2026-11-26 09:18 ET — to the landing lane: skip src/inspect/check.py for CP26; `vs inspect` depends on bb (mine)
 
 - **For CP26:** run the other three named tests (reagami_test, the dashboard windowed compile, reagami_counter
-  check.py). inspect/check.py is not CP26's: `vs inspect` needs babashka. That dependency is mine:
-  - inspect/launch.vs:225 starts eve's local network with `bb net:local` (broker, store, three thread servers);
+  check.py). src/inspect/check.py is not CP26's: `vs inspect` needs babashka. That dependency is mine:
+  - src/inspect/launch.vs:225 starts eve's local network with `bb net:local` (broker, store, three thread servers);
   - launch.vs:269 submits the pool job with `bb -e`.
   - (de94a1a4b7 removed Python from vs inspect and left bb.)
 - **Next (C7):** `vs inspect` with no bb. The broker, store and thread servers run as VS programs on the native
@@ -1662,7 +1662,7 @@ STATUS — C7 seat — 2026-11-26 09:28 ET — John: remote-atom is the wrong de
 - **Also stopped:** vs inspect's bb-free network port (vs.net.local-node; not committed): its server side depends on
   the peer design. Asked John for the peer protocol's doc, or else to design it on eve's broker and bring the design
   first.
-- **Landing lane:** in CP26 (the analyzer item), inspect/check.py is not a named test.
+- **Landing lane:** in CP26 (the analyzer item), src/inspect/check.py is not a named test.
 - **Running:** none. **Next:** John's answer on the peer protocol. **Blocked:** that answer.
 
 STATUS — C7 seat — 2026-11-26 09:50 ET — the network atom is the slab's network tier, not a client handle (read, not built)
@@ -1749,8 +1749,8 @@ STATUS — C7 seat — 2026-11-26 10:34 ET — LANDING ITEM (@landing lane): eve
   docs/unified-peers/README.md; docs/tiered-atom/README.md (the network as the slab's top tier).
 - Where VSv2 left it: atom.broker docs/eve-migration/lanes/EM6-eve-wire.md (an agent lane, 10-18) deleted the network
   tier and made remote-atom the client. vs src/vs/tier.vs's docstring: "THE NETWORK IS NO TIER (EM6)".
-- Today's `vs inspect`: inspect/launch.vs:225 runs `bb net:local` and launch.vs:269 runs `bb -e` (the bb
-  dependency, mine, de94a1a4b7). inspect/dashboard.vs uses ra/ handles.
+- Today's `vs inspect`: src/inspect/launch.vs:225 runs `bb net:local` and launch.vs:269 runs `bb -e` (the bb
+  dependency, mine, de94a1a4b7). src/inspect/dashboard.vs uses ra/ handles.
 - THE SERVED STREAM: `a76d0c8bf8` makes every vendored eve namespace a root (it was 4 roots, 70 of 148 namespaces).
   The mint and landing are with the landing lane. Until it lands, eve.thread/eve.net compile from source on the
   session route (~0.85 s a form).
@@ -1827,7 +1827,7 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   and the bundle preload: not run.** Both compile the DOM stack. That needs CP26 (the windowed route) and the eve mint
   (`a76d0c8bf8`), both with the landing lane; without them the compile is over John's 300 s cap. The headless
   executor itself is verified on bb (24/0), not yet on VS.
-- **inspect/check.py: not green.** Handed off (above).
+- **src/inspect/check.py: not green.** Handed off (above).
 - **The prebuilt-object store question (11-25):** John ruled no published store. The uncached start on a fresh box
   stays one warm-up per pair; a landing that warms the pair it ships would remove that.
 
@@ -1881,7 +1881,7 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 ### STATUS — Inspector — 2026-11-26 11:06 ET — U3's sql family works natively; U1's runtime check waits on CP27
 
 - **Moved:** VS `claude/epic-gauss-plitax` `1280426fc1` (ls-remote).
-  - `27a6ecdc29`: the native host's `sql` family (spike/chicory-selfhost/aot/vs-bridge-sql.h, SQLite;
+  - `27a6ecdc29`: the native host's `sql` family (src/engine/aot/vs-bridge-sql.h, SQLite;
     VS_HOST_OPS gains sql; build.c links -lsqlite3), and the first U1 face, `vs.thread.pool`.
   - The receipt that follows it, `sql` measured on this box:
     - under vs-aot --host, (serves? :sql) true; rows as maps; params text/int/real/null; errors as SQLite's;
@@ -1911,7 +1911,7 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
     uncommitted) and the broker requiring it.
 - **Running:**
   - a probe that `reify`s `vs.net.broker/IAtomRows` (does an aliased protocol work?);
-  - compiles of `inspect/cf_sim.vs`, the simulator host. It plays workerd in VS: a listener, a Worker child, a
+  - compiles of `src/inspect/cf_sim.vs`, the simulator host. It plays workerd in VS: a listener, a Worker child, a
     Durable Object child per name with its own SQLite, serving http/do/kv/analytics/alarm.
   - Then `counter_do.vs` as its first program.
 - **Next:**
@@ -1924,8 +1924,8 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 
 - **Moved** (ls-remote):
   - VS `claude/epic-gauss-plitax` 95f0920f6e:
-    - `bf44590b29`: the `vs.net.broker` face, `inspect/cf_sim.vs`, and timer alarm going upstream.
-    - `95f0920f6e`: `inspect/blob_broker.vs`, plus cf_sim's UTF-8 fix.
+    - `bf44590b29`: the `vs.net.broker` face, `src/inspect/cf_sim.vs`, and timer alarm going upstream.
+    - `95f0920f6e`: `src/inspect/blob_broker.vs`, plus cf_sim's UTF-8 fix.
   - atom.broker `claude/epic-gauss-plitax` fb292bbe9b:
     - `95c2da1ca`: the Coordinator requires `vs.net.broker`.
     - `fb292bbe9`: `test/hosts/broker_sim_rows.vs`, broker_sim_test.py's HTTP rows in VS. It starts the blob broker
@@ -2040,7 +2040,7 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
       binaries to eve.bin, whose host byte type is not B1. Now it runs on the core's binary. Measured with bytes ≥ 0x80:
       count, hex, base64, signed nth / unsigned ubyte, slice, join, u32, unsigned compare.
   - `f399c23850`: the sites B1 broke, fixed at their producers (byte indexes and byte joins).
-    - The sites: `repl/host.vs`, `browser/serve.vs`, `http/router.vs`, `inspect/launch.vs`, `vs.session`'s
+    - The sites: `src/repl/host.vs`, `browser/serve.vs`, `http/router.vs`, `src/inspect/launch.vs`, `vs.session`'s
       HMAC, and `blob_broker`'s `pct-decode`.
     - Measured after: the HMAC with keys starting `7` / `]` and a non-ASCII message equals Python's; the paths cut
       right. `session_test` and `hi_router_test` pass (VS-TEST pass=1 fail=0 each).
@@ -2072,7 +2072,7 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 ### STATUS — inspector (C7 seat) — 2026-11-26 13:07 ET
 
 - **Moved** (ls-remote, VS `claude/epic-gauss-plitax` 87dd526209):
-  - `4d1ab3a3ac` U7: `inspect/check.py` checks the simulator's nodes; the blob broker answers `/health` with its counts.
+  - `4d1ab3a3ac` U7: `src/inspect/check.py` checks the simulator's nodes; the blob broker answers `/health` with its counts.
   - `87dd526209` L10: `vs.dom.core` / `codec` / `headless`.
 - **The landing (1:02 PM):** CP27 landed at `8cac599215` (A1 and the emitter item); the eve mint is running. My later
   rows (L9, L3a, the two kernel items, the eve adapter moves) are a later unit with a second mint, as posted.
@@ -2560,16 +2560,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 
 - **Moved:** **`2712bdb7d2`: no Python or bash in the inspector or the page checks** (John's ruling).
   - **Deleted:**
-    - `inspect/check.py`;
-    - `inspect/launch.py` (the front already runs `launch.vs`);
-    - `ex/reagami_counter/check.py`;
-    - `ex/reagami_counter/run` (bash);
-    - `term/hosts/browser/serve.py` (`serve.vs` replaces it).
+    - `src/inspect/check.py`;
+    - `src/inspect/launch.py` (the front already runs `launch.vs`);
+    - `docs/examples/reagami_counter/check.py`;
+    - `docs/examples/reagami_counter/run` (bash);
+    - `src/term/hosts/browser/serve.py` (`serve.vs` replaces it).
   - **New:**
     - **`vs.browser.cdp`:** Chromium driven over the DevTools protocol, with the WebSocket written in VS. No
       JavaScript is evaluated in the page. Proven on the native host by a probe: selectors, text, attributes, a click
       and typed text.
-    - **`inspect/check.vs`** (compiles, 116 s) and **`ex/reagami_counter/check.vs`** (compiles, 62 s), plus
+    - **`src/inspect/check.vs`** (compiles, 116 s) and **`docs/examples/reagami_counter/check.vs`** (compiles, 62 s), plus
       `run.vs`.
   - `browser_test.cjs` now serves through `serve.vs`, and the leg's `vs inspect` names the native front.
   - My 7:51 request for CP33 to run `check.py` is withdrawn (mailbox, 9:05 AM).
@@ -2616,7 +2616,7 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 ### STATUS — inspector (C7 seat) — 2026-11-27 10:44 ET
 
 - **Moved:**
-  - **Found: why an eve program that uses macros compiles past 300 s.** Measured on `ex/reagami_counter/core.cljs`,
+  - **Found: why an eve program that uses macros compiles past 300 s.** Measured on `docs/examples/reagami_counter/core.cljs`,
     native:
     - the session installed eve's whole stream (13,049 records), though the program composes only 7 eve sources;
     - it recompiled its prelude (702 forms) in 154 s;
@@ -2635,9 +2635,9 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Moved (pushed):**
   - **`0b29578959` (front): an eve program is served its own closure's stream.** Measured on reagami: 2,174 records
     instead of 14,491, a 5.6 MB module instead of 31.7 MB.
-  - **`55bbfb8b34`:** `serve.vs`'s root is `term/hosts/browser`. Fixed in the reagami check, `run.vs` and
+  - **`55bbfb8b34`:** `serve.vs`'s root is `src/term/hosts/browser`. Fixed in the reagami check, `run.vs` and
     `browser_test.cjs`. With the tree root, `dom.js` answered 404.
-  - **`ex/reagami_counter/check.vs`: REAGAMI-COUNTER 12/12 PASS** on the closure module, in VS, with no Python. First
+  - **`docs/examples/reagami_counter/check.vs`: REAGAMI-COUNTER 12/12 PASS** on the closure module, in VS, with no Python. First
     paint 3,048 ms.
 - **Running:** the `vs.thread` probe on the closure stream (63 sources instead of 146). Its warm compile still passes
   290 s; next I measure which phase.

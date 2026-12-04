@@ -36,10 +36,10 @@ jank declared caps + proof · c4582926f5 14:10 build-twice checker + Go drift to
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Go package-import table (data)     | `src/vs/toolchain/build_tags_go.edn` — :leg :glojure, :runtime baseline (10), 24 capability rows, 5 finding rows                                                                                                                 |
 | Go Layer-1 tagger                  | `src/vs/toolchain/build_tags_go.vs` — import scanner, table validation vs `vs.cap/capabilities` (unknown name and export-direction name refused), tag-target, tag-leg                                                            |
-| os/exec finding fixture            | `test-fixtures/build/w4c/go/execer/execer.go`                                                                                                                                                                                    |
-| Miniature Go leg                   | `test-fixtures/build/mini/go/{go.mod,minihttp/,cmd/miniprobe/}`                                                                                                                                                                  |
+| os/exec finding fixture            | `test/fixtures/build/w4c/go/execer/execer.go`                                                                                                                                                                                    |
+| Miniature Go leg                   | `test/fixtures/build/mini/go/{go.mod,minihttp/,cmd/miniprobe/}`                                                                                                                                                                  |
 | jank declared caps + Layer-2 proof | `src/vs/toolchain/build_jank.vs`                                                                                                                                                                                                 |
-| jank fixtures                      | C++ route `test-fixtures/build/w4c/jank/{declared_ok,over_import}.{cpp,wasm}`; jank-source route `src/w4c/{hello,over_import}.jank` + `{hello,over_import}_src.wasm`                                                             |
+| jank fixtures                      | C++ route `test/fixtures/build/w4c/jank/{declared_ok,over_import}.{cpp,wasm}`; jank-source route `src/w4c/{hello,over_import}.jank` + `{hello,over_import}_src.wasm`                                                             |
 | Build-twice                        | `src/vs/toolchain/build_twice.vs`, `toolchain/check-build-twice.vs`                                                                                                                                                              |
 | Rule action tools                  | `toolchain/build-tags-go.vs`, `toolchain/build-proof-leg.vs`, `toolchain/check-go-caps.vs`                                                                                                                                       |
 | Starlark                           | `bazel/rules_vs/go/defs.bzl` (glojure_library/program), `jank/defs.bzl` (jank_library: cc_srcs + jank-source routes), `sister/` (sister_runtime made real, digest fetch, CAS first), `caps/`, `examples/w4c/`, MODULE.bazel pins |
@@ -55,7 +55,7 @@ New namespaces carry no records (D11). No analyzer/core/kernel/records-format ch
   build (`GOTOOLCHAIN=go1.27.3 GOOS=wasip1 GOARCH=wasm go build -trimpath -buildvcs=false`) gives miniprobe.wasm
   ac048643… and minihttp.a eb541b98… (17:31 re-run = 14:27). Not a blocker.
 - **(b)** os/exec finding fires, no tag minted — `check-go-caps` execer (7400a345…): `FINDING process-spawn os/exec at
-  test-fixtures/build/w4c/go/execer/execer.go:8`; inferred 11 = runtime ∪ fmt (no exec/process capability); proven 12
+  test/fixtures/build/w4c/go/execer/execer.go:8`; inferred 11 = runtime ∪ fmt (no exec/process capability); proven 12
   (fd_read → wasi:cli/stdin via os's reach) → `FAIL proven ⊆ inferred 11/12 · findings 1`, exit 1. Evidence
   `gate-b-execer.txt`.
 - **(c)** Go inferred ⊇ proven — miniprobe (ac048643…, 28 imports): `PASS proven ⊆ inferred 14/14 · findings 0`,
@@ -131,7 +131,7 @@ proof. Open: the core C++ embeds its generation path (archive pinned by bytes); 
 
 `bazel/rules_vs/jank/wasm/blobs/jank-wasm-runtime-0.1-f3d82d65-wasm32-wasip1.tar.gz` (8.2 MB; the only route to the
 exact pinned bytes for the venue CAS, since a rebuild elsewhere has a different digest) and
-`test-fixtures/build/w4c/jank/{hello,over_import}_src.wasm` (9.3 MB each, ~1.5 MB each in git). Remove or move to a
+`test/fixtures/build/w4c/jank/{hello,over_import}_src.wasm` (9.3 MB each, ~1.5 MB each in git). Remove or move to a
 CAS host if repo size matters more; the MODULE pin and JOB W4C-E2 staging step say where the archive must come from.
 
 ## Venue receipts

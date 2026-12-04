@@ -4,6 +4,8 @@
 #     decimal for a sub-second leg — a measurement is never rounded to fit this parser), a YYYY-MM-DD date and a source
 #     naming a file of this repository that exists (a receipt a reader can open), or a receipt pinned in the repository
 #     vs/ was split from — atom.broker@<commit>:<path>, 9 to 40 hex digits (opened there with git show; not fetched)
+#     or a receipt of this repository's own history, valuescript@<commit>:<path> (its folder left the tree; the path
+#     must exist at that commit when the commit is in the clone — a shallow clone without it reads the pin as written)
 #   - the procedure corpus — vs/docs/procedure.md whole, and the build-procedure pointer sections of root CLAUDE.md and
 #     root AGENTS.md: every duration written there ("~6 min", "45 s", "3.2 h", "8m13s") is a ledger reference
 #     `[price:<leg>]` instead, and every `[price:<leg>]` names a row
@@ -23,6 +25,14 @@ DURATION = re.compile(r'(?<![\w.:/-])~?\d[\d,.]*\s*(?:ms|s|sec|secs|seconds?|min
                       r'|\b\d+m\d+s\b|\b\d+h\d+m\b', re.I)
 REF = re.compile(r'\[price:([a-z0-9-]+)\]')
 PINNED = re.compile(r'\batom\.broker@[0-9a-f]{9,40}:[\w./*-]+\.(?:md|txt|tsv|log)')
+SELF = re.compile(r'\bvaluescript@([0-9a-f]{9,40}):([\w./*-]+\.(?:md|txt|tsv|log))')
+
+
+def self_pin_ok(commit, path):
+    """A valuescript@<commit>:<path> pin holds when the path exists at the commit, or the commit is not in this clone."""
+    if subprocess.run(['git', '-C', VS, 'cat-file', '-e', commit + '^{commit}'], capture_output=True).returncode:
+        return True
+    return not subprocess.run(['git', '-C', VS, 'cat-file', '-e', commit + ':' + path], capture_output=True).returncode
 # the pointer sections: from the heading to the next heading of the same or a higher level
 SECTIONS = [('CLAUDE.md', '### The build procedure'), ('AGENTS.md', '## The build procedure'),
             ('AGENTS.md', '### The division, the collation flow, the landing')]
@@ -43,8 +53,12 @@ def ledger():
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
             bad.append('prices.tsv:%d: %s: measured %r is not a date' % (n, leg, date))
         pinned = PINNED.findall(source)
-        names = re.findall(r'[\w./*-]+\.(?:md|txt|tsv|log)', PINNED.sub('', source))
-        found = bool(pinned)
+        selfs = SELF.findall(source)
+        for commit, path in selfs:
+            if not self_pin_ok(commit, path):
+                bad.append('prices.tsv:%d: %s: valuescript@%s:%s does not exist at that commit' % (n, leg, commit, path))
+        names = re.findall(r'[\w./*-]+\.(?:md|txt|tsv|log)', SELF.sub('', PINNED.sub('', source)))
+        found = bool(pinned) or bool(selfs)
         for name in names:
             spellings = [name] + ([P + name[len('vs/'):]] if name.startswith('vs/') else [])
             for base in ('', 'docs/port-gap-closure/coordination/reports/'):

@@ -5,7 +5,7 @@
    write or method call of a page object is an eve.dom op; writes and calls the core knows answer nothing are queued and
    cross in one frame with the next op that needs an answer, or when the queue is flushed. A frame is one request of the
    vs.host bridge's :evedom family; the page runs it with eve.dom.screen, the executor every eve guest uses
-   (term/hosts/browser: dom.js and eve's page bundle).
+   (src/term/hosts/browser: dom.js and eve's page bundle).
 
    A program function crosses where the page calls it later — an on* property, a listener, a timer, an animation frame,
    a promise reaction — and the page's call of it arrives as an :evedom event, run by run!'s loop.

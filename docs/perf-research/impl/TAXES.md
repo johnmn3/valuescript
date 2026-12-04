@@ -144,7 +144,7 @@ builder-linked module, 20,767 functions): every function is a `VS_HIDDEN` extern
 **Where the engine can be changed without changing this tree's default** (read, `aot/engine-sources.h` and `bin/vs`
 128–146): an edit of `vs-aot.c` or `vsmod.h` makes `out/vs` exit 78 and `bin/vs` then refuses ("the pinned engine is
 also stale for this tree"); an edit of `ModC.java` moves the toolchain id, so every module (the front included) is
-re-emitted and rebuilt by the tree's own engine. So the modified engine is a COPY of `spike/chicory-selfhost/{aot,emit-c}`
+re-emitted and rebuilt by the tree's own engine. So the modified engine is a COPY of `src/engine/{aot,emit-c}`
 at `/home/user/w/engine-t7`, built there by its own `build.c`, run through `VS_AOT=` with its own cache dir; the change
 is committed as a patch under `docs/perf-research/impl/t7/` and applied in place only when a new engine pack is cut
 (a landing step this lane cannot do: the pack is fetched by digest).

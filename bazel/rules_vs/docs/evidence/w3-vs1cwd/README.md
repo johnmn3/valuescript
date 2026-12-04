@@ -1,7 +1,7 @@
 # J "src/mini/core.cljc (No such file or directory)": repro and fix (box, 2026-11-29 ~13:03 ET)
 
 The execroot is box scratch, laid out the way Bazel stages it, with the cwd at the execroot:
-- `src/mini` is a symlink to an absolute path (test-fixtures/build/mini/src/mini).
+- `src/mini` is a symlink to an absolute path (test/fixtures/build/mini/src/mini).
 - `external/rules_vs+/tools/worker.vs` is a symlink; `tools/rvs/` is copied; `external/+vs+vs/tree_sha.txt` is a symlink.
 - Under `bazel-out/k8-fastbuild/bin/bazel/gen/src/mini/<name>.vs_inputs/...` are real-file copies, standing in
   for defs.bzl `_guest_copy` (expand_template). Those were made with cp on the box, since there's no Bazel here.

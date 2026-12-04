@@ -7,7 +7,7 @@
 ;; written out by hand does not). Clojure's reduce never reads the accumulator's keys. A throw inside a deftest walls
 ;; the whole file, so this contract has a file of its own.
 ;;
-;; Run: VS_TEST_DIR=test-xfail/collections vs test gap_coll_c1b
+;; Run: VS_TEST_DIR=test/xfail/collections vs test gap_coll_c1b
 (ns gap-coll-c1b-reduce-comparator-test
   (:require [clojure.test :refer [deftest is testing]]))
 

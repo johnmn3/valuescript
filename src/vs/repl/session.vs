@@ -447,11 +447,11 @@
    "read-string" r-read-string "require" r-require "in-ns" r-in-ns "load-file" r-load-file
    "resolve" (fn ([s] (r-resolve nil s)) ([env s] (r-resolve env s)))
    ;; the analyzer's String .indexOf / .lastIndexOf arm (IDXOF, analyzer.vs, 2026-11-15) tests its receiver with the
-   ;; string? ROW, vs.core/prog--string?--1, which repl/gen-vocab.py's tables do not list. MEASURED before (CP17,
+   ;; string? ROW, vs.core/prog--string?--1, which src/repl/gen-vocab.py's tables do not list. MEASURED before (CP17,
    ;; hi_repl_methods_test): `(.indexOf "abc" "b")` threw `Unable to resolve symbol: vs.core/prog--string?--1`
    "prog--string?--1" (fn [x] (string? x))
    ;; ONE REGISTRY (vs-cohost unit 1): the program's own namespace reads and interns, now that the session's namespaces
-   ;; and defs are in the program's table — names repl/gen-vocab.py leaves out as "the REPL provides its own"
+   ;; and defs are in the program's table — names src/repl/gen-vocab.py leaves out as "the REPL provides its own"
    "find-ns" (fn [a] (find-ns a)) "intern" (fn ([a b] (intern a b)) ([a b c] (intern a b c)))
    "ns-publics" (fn [a] (ns-publics a)) "all-ns" (fn [] (all-ns))
    "refer" r-refer "use" r-use "alias" r-alias "clojure.core/refer" r-refer "clojure.core/use" r-use

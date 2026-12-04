@@ -3,7 +3,7 @@
   "vs.main's UI hosts (src/vs/main.vs, THE UI HOSTS; BUILD-CUTOVER §5a group 6): the argv each verb's host launch
    answers. The expected command lines are the ones the A/B ran against the Python hosts (wip/ui-hosts): `vs edit`'s
    three hosts as scripts/vs-wasm-leg's cli_edit execs them (6492f5bec4, 48c88443e4), the REPL's host as
-   repl/test/pty_repl_test.py drove it, the mesh's C embedder as the mesh receipts ran it."
+   src/repl/test/pty_repl_test.py drove it, the mesh's C embedder as the mesh receipts ran it."
   (:require [clojure.test :refer [deftest is]]
             [vs.main :as main]))
 

@@ -6,7 +6,7 @@
 ;; the artifact's rows by the roster gate in the work's done bar). Replaces HI-G1-02/03: a 38-name inventory of named
 ;; traps and a `(not (contains? ... "js/process.exit"))` tautology. js/process.exit cannot run under `vs test`; the
 ;; harness pins it (vs/test/host-exception/run). js/Number.isNaN, js/Number.isFinite and js/Object.is are
-;; test-xfail/host-interop/hi_js_number_rows_test.vs (a raw 0/1 answer a program cannot decode); js/Array.isArray's
+;; test/xfail/host-interop/hi_js_number_rows_test.vs (a raw 0/1 answer a program cannot decode); js/Array.isArray's
 ;; class-code answer is documented in abi.md §The js/ names, not asserted here.
 (ns hi-js-arms-test
   "L15 C2: the js/ names the artifact serves answer their JS values."

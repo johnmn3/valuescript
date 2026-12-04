@@ -21,7 +21,7 @@
 
    On the user's machine `<I>/bin/<name> [args]` is the whole run: the first compiles cache/<key>/c with the host's cc
    (vs-aot tier 2, no JVM) into cache/<key>/<host>.<recipe8>/module.so, every later run execs it (tier 1).
-   Provenance: the steps are vs-aot's (spike/chicory-selfhost/aot/vs-aot.c, its cache law), vs compile, build-proof/
+   Provenance: the steps are vs-aot's (src/engine/aot/vs-aot.c, its cache law), vs compile, build-proof/
    prove-module!, build-jar/jar-caps, sha256/hex, unchanged; the shape is toolchain/dist.vs's (R4). Exit 0 · 1 · 2."
   {:vs/lang true}
   (:require [clojure.string :as str]
@@ -59,7 +59,7 @@
     (println (str "vs-install: " what " " (secs t0)))
     r))
 
-(defn- aot-dir [vs] (str vs "/spike/chicory-selfhost/aot"))
+(defn- aot-dir [vs] (str vs "/src/engine/aot"))
 
 ;; the toolchain id's inputs (vs-aot.c toolchain_id, pin_of, encoding_patch), relative to the spike directory: the
 ;; installer keeps the same layout under toolchain/, so VS_AOT_DIR=<I>/toolchain/aot gives the same id
@@ -111,7 +111,7 @@
           _ (run! "copy loader" ["cp" "-p" (str aot "/out/vs-load") (str out "/bin/vs-load")] {})
           _ (doseq [f tc-inputs]
               (run! "mkdir" ["mkdir" "-p" (parent (str out "/toolchain/" f))] {})
-              (run! (str "copy " f) ["cp" (str vs "/spike/chicory-selfhost/" f) (str out "/toolchain/" f)] {}))
+              (run! (str "copy " f) ["cp" (str vs "/src/engine/" f) (str out "/toolchain/" f)] {}))
           _ (when-not (= tid (toolchain-id vs (str out "/toolchain/aot"))) (fail! "the shipped toolchain inputs give another toolchain id"))
           ;; 4. caps and libraries
           pr (proof/prove-module! wb)
@@ -140,7 +140,7 @@
                    " :caps " (edn-set proven) "\n"
                    " :libs [" (str/join "\n        " (map (fn [l] (str "{:jar " (pr-str (:jar l)) " :sha256 " (pr-str (:sha256 l))
                                                                      " :caps " (edn-set (:caps l)) "}")) lrows)) "]\n"
-                   " :launcher {:program \"vs-aot\" :source \"spike/chicory-selfhost/aot/vs-aot.c\" :mode :installed-app\n"
+                   " :launcher {:program \"vs-aot\" :source \"src/engine/aot/vs-aot.c\" :mode :installed-app\n"
                    "            :loader \"bin/vs-load\" :sources \"toolchain/aot\" :cache \"cache\"}\n"
                    " :toolchain-id " (pr-str tid) "\n"
                    " :key " (pr-str key) "\n"

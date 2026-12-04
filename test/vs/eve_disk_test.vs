@@ -70,7 +70,7 @@
 
 ;; THE ONE BINARY ENCODING (docs/binary-native.md §7.1): a binary (B1) is eve's bytes scalar [EE DB 28][len varint][bytes]
 ;; both ways — eve's JVM codec (af8fd4e) writes a byte[] so, MEASURED 2026-11-24 2:24 AM ET
-;; (test-hosts/eve-mmap/progs/binary_disk_jvm.clj chunk): value->eve-bytes of 01 00 ff c3 28 80 is eedb28060100ffc32880,
+;; (test/hosts/eve-mmap/progs/binary_disk_jvm.clj chunk): value->eve-bytes of 01 00 ff c3 28 80 is eedb28060100ffc32880,
 ;; of 200 bytes eedb28c801…, and eve.hamt-util/portable-hash-bytes of the first 67316247
 (deftest binary-is-eves-bytes-scalar
   (let [b (binary 1 0 255 195 40 128)]

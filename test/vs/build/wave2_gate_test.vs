@@ -1,6 +1,6 @@
 (ns wave2-gate-test
   "Wave-2 gate harness for W2-C: a scripted REPL session over the miniature
-   fixture (test-fixtures/build/mini, plan §4.2) produces an exact expected
+   fixture (test/fixtures/build/mini, plan §4.2) produces an exact expected
    action log, and a second identical session is all cache hits — proven by
    parsing the log, not by inspecting engine or CAS state.
 

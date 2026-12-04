@@ -8,7 +8,7 @@
 
      [endive run <jar> <leg> <capmap> <cache>]   (paths as this program sees them)
 
-   served by the JVM host (hosts/jvm: clojure -M:run-endive --serve endive …), which runs the leg on endive 1.2.0's JIT
+   served by the JVM host (src/hosts/jvm: clojure -M:run-endive --serve endive …), which runs the leg on endive 1.2.0's JIT
    with endive's own WASI (vs.host.endive-point/run-point: its grant check against the map, its tier-2 JIT cache) and
    answers {exit stdout stderr cache machine module_digest key}. No wasm is executed in-guest: the engine is endive.
    A host that does not serve the endive family refuses at request! (`no host serves op family :endive`)."

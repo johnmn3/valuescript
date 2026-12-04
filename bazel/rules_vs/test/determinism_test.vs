@@ -9,7 +9,7 @@
             [rvs.rule :as rule]))
 
 (def targets (rule/vs-targets "bazel/rules_vs/test/fixtures/miniature-targets.edn"))
-(def opts {:prefix "test-fixtures/build/mini" :tool "bazel/rules_vs/tools/worker.vs" :pin "bazel/rules_vs/test/fixtures/tree_sha.txt"})
+(def opts {:prefix "test/fixtures/build/mini" :tool "bazel/rules_vs/tools/worker.vs" :pin "bazel/rules_vs/test/fixtures/tree_sha.txt"})
 
 (deftest orders
   (let [os (d/valid-orders targets)]

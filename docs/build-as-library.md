@@ -186,13 +186,13 @@ with that edit; with the union in place, which slice frames a rest arm no longer
 `docs/chicory-selfhost/BUILD-CUTOVER.md` §5 is the joint cutover order; this file's change list maps onto it:
 items 4-7 are its **C1** (done bar: `toolchain/vs-build --land` makes the same nine files as linkstream + link + land
 on one tree, byte-equal), **C2** (the image as a module set on `vs-embed`'s loader — no dev-image link, no landing
-link) is owned jointly, and item 8 is its **C9**. main's `spike/chicory-selfhost/` is merged into this branch
+link) is owned jointly, and item 8 is its **C9**. main's `src/engine/` is merged into this branch
 (e486259671).
 
 **The ruling that widens item 8 (operator, 2026-11-23 ~6:00 PM ET, verbatim, recorded in BUILD-CUTOVER.md §1):** "I don't
 want any bash or python in our pipeline". Item 8 is therefore every build tool, not only the four Python ones: the
 `.vs` driver replaces `toolchain/vs-build` (bash, written for C1) as well, and where a tool must spawn a process (a
-session, the compiler) the capability is the native launcher's (`spike/chicory-selfhost/aot/`, C), never a bash or
+session, the compiler) the capability is the native launcher's (`src/engine/aot/`, C), never a bash or
 Python spawner. The split with the native lane (BUILD-CUTOVER.md §3): stream 5 ports the mint, its key (`records.py`),
 the scheduler and the driver (`pmint2.py`, `mint-records`, `vs-build`) and the harvest side of `session-start.py`; the
 native lane owns the session's boot from records (C2), `vs.cli` and `vs.main` (which retire `scripts/vs-wasm-leg`). The
@@ -266,7 +266,7 @@ elapsed µs, a T row's analyze / ir / emit µs). Not exercised: the work dir's r
 `.vs` wall's excess is the in-process records verbs (write, stamps, check; stamps + check alone took 236 s on the
 fixture above): the session is the same `wasmtime` process on both sides, and the partition took 4.7 s.
 
-**What is left of session-start.py, and its callers (2026-11-24, `grep` of toolchain/ scripts/ bin/ test-hosts/ docs/
+**What is left of session-start.py, and its callers (2026-11-24, `grep` of toolchain/ scripts/ bin/ test/hosts/ docs/
 and the parent tree).** No mode is unported. It is run by `toolchain/vs-build` (bash) only — whose `.vs` successor,
 `toolchain/vs-build.vs`, already spawns `session-start.vs harvest` (the driver's lane) — and named in text by
 `toolchain/mint-records` (Python; retires with it), `toolchain/vs-build.vs`'s decommissioned-mint hint (SWITCHED,
@@ -417,7 +417,7 @@ key), `toolchain/vs-build` (bash: check, linkstream, kernel-records), `scripts/c
 `.vs` tools (`vs-build.vs`, `session-start.vs`, `mintplan.vs`, `kernel-assemble.vs`) name records.py in comments only.
 `toolchain/kernel-records` and `toolchain/served-stream` stay for the same reason: their callers are `toolchain/vs-build`
 (bash) and `scripts/vs-wasm-leg` (FROZEN). Where a caller spawns a process (a session, the compiler) the gap is the
-native launcher's (`spike/chicory-selfhost/aot/`, vs.host `proc-run`), not this file's.
+native launcher's (`src/engine/aot/`, vs.host `proc-run`), not this file's.
 
 **The spawn and the front (operator, 2026-11-23 evening).** `scripts/vs-wasm-leg` is FROZEN: a change to the CLI's front
 goes to the native lane's `vs.main`, never the bash. A `.vs` build tool spawns through `vs.host`'s proc family
@@ -550,7 +550,7 @@ native host (`partition!` takes a map since).
 
 **The eve mints, run (2026-11-23, 10:22-10:39 PM ET).** Probe 3's `:redef` image (`/home/user/R/probe3/link/byform.wasm`
 and its `.symtab`, linked under a `<pair16>-probe3/` directory so eve-mint's minter rule reads the shipped pair,
-a1e26109de831770), a copy of this tree (with `term/hosts/c/vs-embed`), the first 10 eve-closure files, each mint into
+a1e26109de831770), a copy of this tree (with `src/term/hosts/c/vs-embed`), the first 10 eve-closure files, each mint into
 its own `cp -a` of `records/` (`e3.sh` in the scratchpad), one at a time:
 
 | mint (10 files)                                  | Python / bash         | `.vs` under `vs-aot --host --inherit-env` | records                                   | stdout                                  |

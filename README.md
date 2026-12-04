@@ -25,15 +25,26 @@ vs test                        # the .vs suite
 ## Layout
 
 ```
-vs/
+valuescript/
   bin/vs                          the CLI (bash): the run cache's hand-off, else the native front when built, else scripts/vs-wasm-leg (docs/release/CLI.md)
   src/vs/*.vs                     the compiler and vs.core (the corpus files, docs/build.md), and the language's libraries
-  src/vs/kernel/wasm/             the runtime: hand-written WAT, kernel .vs sources, and the committed artifacts
+  src/vs/kernel/wasm/             the runtime: kernel .vs sources and the committed artifacts
                                   (valuescript.wasm, valuescript-core.wasm, their .symtab / .names / .manifest.json)
+  src/vs/main/                    the front program the native launcher runs, and its committed seed front.wasm
   src/vs/toolchain/               the toolchain's libraries (wasm reader, bake, manifest, seal, sha256, …)
-  toolchain/                      the toolchain's programs: byform-link, byform-land, bake-cut, the records drivers, their fixtures
-  scripts/                        the launcher, the gates, the independent checkers (scripts/the-link/)
-  test/                           the .vs suite (test/vs/, test/src-editing/) and its fixtures
+  src/engine/                     the native engine: aot/ builds bin/vs's launcher (out/vs), the self-host runner, its patches
+  src/term/ src/repl/ src/edit/   the terminal and its hosts (wasmtime, Node, browser, C), the REPL and nREPL, the editor page
+  src/inspect/                    vs inspect's programs
+  src/hosts/                      the host embedders (Cloudflare, JVM, eve-mmap, lpy, TeaVM sister, cohost-boot)
+  toolchain/                      the toolchain's programs: byform-link, byform-land, bake-cut, the records drivers, the
+                                  engine prebuilts, the mesh transform (wasm-threads/), their fixtures
+  scripts/                        the launcher, the checks by tier, the independent checkers (scripts/the-link/)
+  test/                           the .vs suite (test/vs/, …) and, outside the default suite (test/.vs-test-fixtures):
+                                  test/xfail/ (the known gaps), test/hosts/ (host acceptance), test/kernels/, test/fixtures/
+  records/                        the records tree the pair is linked from, one record per definition
+  vendor/                         vendored Eve, eve-text and libraries (deps.edn :cohost/vendor)
+  build/ bazel/ bazel.*.edn       the build census and Bazel's rules_vs (bazel/rules_vs/) with their generated files
+  docs/                           the documentation, docs/examples/ (programs check-examples runs), docs/receipts/
 ```
 
 ## The numbers

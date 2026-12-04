@@ -9,7 +9,7 @@
 #   check-scaling [--rows N] [--workers W] [--min-ratio R] [--runs K] [--max-load L]
 # Prints one line: `SCALING: serial <ms> mesh<W>w <ms> ratio <r> (min <R>) -> PASS | FAIL | INVALID (load <l> > <L>)`.
 # INVALID (exit 0, with the line) when the 1-minute load average is above --max-load before the run: a timing row judged
-# on a busy box is a false alarm, never a verdict (the mesh suite's rule, wasm-threads/tests/run.py --max-load).
+# on a busy box is a false alarm, never a verdict (the mesh suite's rule, toolchain/wasm-threads/tests/run.py --max-load).
 # Exit 1 on FAIL (the ratio below the invariant, a checksum mismatch, a trap); 2 on a usage or a missing tool.
 # THE INVARIANT (MEASURED 2026-10-25 on the chainL pair, this 4-core box, load 1.3-1.5, best-of-5 walls): ratios 1.91,
 # 2.06, 2.07 (serial ~3.2 s, 4 workers ~1.5-1.7 s; 100k rows). MIN_RATIO 1.6 sits ~0.3 under the lowest: a real loss of
@@ -29,14 +29,14 @@ LOAD=$(cut -d' ' -f1 /proc/loadavg)
 if python3 -c "import sys; sys.exit(0 if float('$LOAD') > float('$MAX_LOAD') else 1)"; then
   echo "SCALING: INVALID (load $LOAD > $MAX_LOAD): not judged"; exit 0; fi
 vs compile "$VS/test/perf/scaling_fold.vs" -o "$W/sf.wasm" > "$W/compile.log" 2>&1 || { echo "SCALING: FAIL compile ($(grep -m1 -E '^X ' "$W/compile.log" | cut -c1-120))"; exit 1; }
-python3 "$VS/wasm-threads/transform.py" "$W/sf.wasm" "$W/sf.names" "$W/sf.threads.wasm" > "$W/transform.log" 2>&1 || { echo "SCALING: FAIL transform"; exit 1; }
+python3 "$VS/toolchain/wasm-threads/transform.py" "$W/sf.wasm" "$W/sf.names" "$W/sf.threads.wasm" > "$W/transform.log" 2>&1 || { echo "SCALING: FAIL transform"; exit 1; }
 ms() { python3 -c "import time; print(int(time.time()*1000))"; }
 best() { python3 -c "import sys; print(min(int(x) for x in sys.argv[1:]))" "$@"; }
 S=(); M=(); CS=""; CM=""
 for i in $(seq "$RUNS"); do
   a=$(ms); out=$(timeout 300 wasmtime run -W exceptions=y -W shared-memory=y "$W/sf.wasm" "$ROWS" 2>"$W/s.err") || { echo "SCALING: FAIL serial trap ($(grep -m1 -E 'TRIP|trap|memory' "$W/s.err" | cut -c1-100))"; exit 1; }
   S+=($(( $(ms) - a ))); CS=$(echo "$out" | grep -oE 'checksum -?[0-9]+')
-  a=$(ms); out=$(timeout 300 python3 "$VS/term/hosts/wasmtime/vs-mesh" "$W/sf.threads.wasm" --workers "$WORKERS" -- "$ROWS" 2>"$W/m.err") || { echo "SCALING: FAIL mesh trap ($(grep -m1 -E 'TRIP|trap|memory' "$W/m.err" | cut -c1-100))"; exit 1; }
+  a=$(ms); out=$(timeout 300 python3 "$VS/src/term/hosts/wasmtime/vs-mesh" "$W/sf.threads.wasm" --workers "$WORKERS" -- "$ROWS" 2>"$W/m.err") || { echo "SCALING: FAIL mesh trap ($(grep -m1 -E 'TRIP|trap|memory' "$W/m.err" | cut -c1-100))"; exit 1; }
   M+=($(( $(ms) - a ))); CM=$(echo "$out" | grep -oE 'checksum -?[0-9]+')
   [ "$CS" = "$CM" ] && [ -n "$CS" ] || { echo "SCALING: FAIL checksum serial '$CS' mesh '$CM'"; exit 1; }
 done

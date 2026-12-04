@@ -36,7 +36,7 @@ macOS ARM64, llvm-mingw's Windows-hosted `llvm-mingw-20261117-ucrt-x86_64.zip` (
 
 | piece | where |
 |---|---|
-| The engine as Bazel cc targets, one `cc_binary` per `aot/build.c` output plus `term/hosts/c` vs-embed | `bazel/rules_vs/engine/BUILD.bazel` |
+| The engine as Bazel cc targets, one `cc_binary` per `aot/build.c` output plus `src/term/hosts/c` vs-embed | `bazel/rules_vs/engine/BUILD.bazel` |
 | Platforms linux_x86_64, darwin_arm64, windows_x86_64 | `bazel/rules_vs/engine/platforms/BUILD.bazel` |
 | LLVM clang + lld for all three (toolchains_llvm 1.13.0 / LLVM 23.1.5; llvm-mingw 20261117 for Windows), sqlite3 from source, wasmtime c-api pinned per platform | `bazel/rules_vs/MODULE.bazel` (the reason is written there), `bazel/rules_vs/engine/extensions.bzl`, `bazel/rules_vs/engine/llvm_mingw/` |
 | `vs-up`: build.c with `-DVS_UP`, fetches pinned LLVM by digest, builds vs-load, vs-aot, vs-term, vs, vs-interp, vs-embed-native, vs-boot and `engine.sources` (needs a JDK, as build.c does); no checkout path in any output (`-ffile-prefix-map`, `-g0`). Its landing waits on R8's llvm.wasm (coordinator 9:57 PM ET) | `bazel/rules_vs/engine/BUILD.bazel` `:vs-up`, `aot/build.c` |
@@ -153,7 +153,7 @@ What the tree says this design must deal with (re-derived on bfb0021880):
 3. **Staleness of a prebuilt.** A pull that changes an engine source makes a pinned prebuilt stale. That path is the
    clang.wasm rebuild, which landed on main (above).
 4. **How the clone gets it, and how it is verified.** Two ways:
-   - (a) **Committed.** `spike/chicory-selfhost/aot/prebuilt/<platform>/{vs,vs-aot,vs-load}` (+x in git), with
+   - (a) **Committed.** `src/engine/aot/prebuilt/<platform>/{vs,vs-aot,vs-load}` (+x in git), with
      `prebuilt/PINS.sha256` (`<sha256>  <platform>/<file>`). A `.vs` check (to be `toolchain/check-prebuilt-pins.vs`,
      run beside check-build-gen-fresh and the records check) recomputes every digest and fails on any mismatch. The
      first run copies `prebuilt/<platform>/*` to `out/` (copy keeps +x) after re-checking the digests. No network, no

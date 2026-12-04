@@ -7,7 +7,7 @@
 ;; are vs.interop's, `(.. x (m a) n)` is Clojure's expansion.
 ;; REPL mode. The REPL's method table is vs.repl.vocab/served-methods, generated from analyzer_scope.vs's HOST-ARITIES block
 ;; (one table for both legs; scripts/check-js-roster holds them equal). The C24 REPL deftest (the core's task loop through
-;; an evaluated form) is test-xfail/host-interop/hi_repl_timers_test.vs until a builder carries the loop.
+;; an evaluated form) is test/xfail/host-interop/hi_repl_timers_test.vs until a builder carries the loop.
 (ns ^{:vs/repl true} hi-repl-methods-test
   "L15: the REPL path answers the compiled path's string methods, arity errors, interop, type/class, collection methods."
   (:require [clojure.test :refer [deftest is testing]]))

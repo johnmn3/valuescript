@@ -10,7 +10,7 @@
             [rvs.tagger :as tg]
             [rvs.tags-vs :as tv]))
 
-(def fixture "test-fixtures/build/mini/src/mini/")
+(def fixture "test/fixtures/build/mini/src/mini/")
 
 (deftest table-names-are-capabilities
   (testing "every table value expands to registry names, every registry name is in vs.cap"

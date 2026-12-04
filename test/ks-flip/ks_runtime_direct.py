@@ -24,7 +24,7 @@ import wasmtime as w
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VS = os.path.abspath(os.path.join(HERE, "..", ".."))
-_spec = importlib.util.spec_from_file_location("kd", os.path.join(VS, "test-xfail", "retirement-epochs", "kernel_direct.py"))
+_spec = importlib.util.spec_from_file_location("kd", os.path.join(VS, "test", "xfail", "retirement-epochs", "kernel_direct.py"))
 kd = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(kd)
 

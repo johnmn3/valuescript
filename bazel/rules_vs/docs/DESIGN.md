@@ -133,7 +133,7 @@ Inputs the proof needs, by owner:
 - **W3-B** (`claude/bazel-w3-starlark`) with W1-B: the generator's checked-in key table (§3.3 "via a checked-in key
   table the generator emits"), same format, `:source :generator`.
 - **W3-A** (venue): `bazel build //src/... --output_groups=+vs_keys` on the venue; engine-A column = that bazel-bin.
-- The miniature itself (§4.2, `test-fixtures/build/`): prep uses W3-B's starlark-mini fixture (5 VS targets); the
+- The miniature itself (§4.2, `test/fixtures/build/`): prep uses W3-B's starlark-mini fixture (5 VS targets); the
   gate runs on the plan's miniature once it exists in the tree.
 
 ## 5. What runs where

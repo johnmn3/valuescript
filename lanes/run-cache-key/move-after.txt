@@ -1,6 +1,0 @@
-== AFTER (this tree's front, fs/move-file), TMPDIR unset (/tmp = /dev/vdc) → -o .work (/dev/vdb), 09:57:15 ET
-MESH tcb_base=16966224 tcb_size=1685016 max_data_end=16949840 region_ctr_target=18 mem_initial=263 mem_maximum=32768 image_globals=9107 setters=vec_set_current_thread_id,vec_transient_set_current_thread_id,sarr_set_current_thread_id,alloc_set_current_thread_id queue_capacity=1024 max_workers=64 ks_sync=1 snap_globals=9265 snap_area=18576608 header_size=65536 region_size=1048576 hooks=15
-rc=0
--rw-r--r-- 1 box box 1830847 Nov 30 09:57 .work/mv-out.wasm
-
-moved 3

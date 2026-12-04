@@ -15,9 +15,9 @@ allow compiling new wasm at runtime (Cloudflare Workers: no `WebAssembly.compile
 
 | what | where |
 | --- | --- |
-| endive (Chicory under its current name, `run.endive` 1.2.0, Maven Central) | pinned by `spike/chicory-selfhost/pins.sha256`; JVM uses in `hosts/jvm/deps.edn` aliases `:endive-jit`, `:endive-bench`, `:endive-point` (on `claude/bazel-w7-invs-runner`, commit `08d8abb9d3`, `hosts/jvm/src/vs/host/endive_point.clj`) |
-| endive built by TeaVM | `spike/chicory-selfhost/build-runner.sh` over the TeaVM sister fork (atom.broker `multi-bodied/teavm` @ `8023e82ae`), endive patches in `spike/chicory-selfhost/endive-patches*`; `TARGET=c` = TeaVM's C backend; status in `docs/chicory-selfhost/STATUS.md` |
-| TeaVM fork fixes (C backend reflection intrinsics, string pool, SecureRandom, Runtime.exit) | `spike/chicory-selfhost/sister-patches/fork/**` |
+| endive (Chicory under its current name, `run.endive` 1.2.0, Maven Central) | pinned by `src/engine/pins.sha256`; JVM uses in `src/hosts/jvm/deps.edn` aliases `:endive-jit`, `:endive-bench`, `:endive-point` (on `claude/bazel-w7-invs-runner`, commit `08d8abb9d3`, `src/hosts/jvm/src/vs/host/endive_point.clj`) |
+| endive built by TeaVM | `src/engine/build-runner.sh` over the TeaVM sister fork (atom.broker `multi-bodied/teavm` @ `8023e82ae`), endive patches in `src/engine/endive-patches*`; `TARGET=c` = TeaVM's C backend; status in `docs/chicory-selfhost/STATUS.md` |
+| TeaVM fork fixes (C backend reflection intrinsics, string pool, SecureRandom, Runtime.exit) | `src/engine/sister-patches/fork/**` |
 | TeaVM Bazel rule | `bazel/rules_vs/teavm/`, lane notes `lanes/teavm-rule/`, `docs/bazel-plan/w6b-teavm/` |
 | teavm-driver's mailbox | `bazel-grok/teavm-driver` |
 | upstream TeaVM used here | 0.14.1 from Maven Central (`~/.m2/repository/org/teavm/*/0.14.1`) |
@@ -250,7 +250,7 @@ never calls `TeaVM.build`.
   *inside* the slice module, under `-W max-memory-size=134217728`. **19 / 19 are byte-identical** to the JVM compile.
   One fix was needed first (2f4d1ea831): scratch locals were named from `WasmType.toString()`, which TeaVM's classlib
   renders differently from the JVM.
-- **Second runner.** VS's own runner (`vs-aot`: Endive → C, `spike/chicory-selfhost/aot`) runs the same `slice.wasm`.
+- **Second runner.** VS's own runner (`vs-aot`: Endive → C, `src/engine/aot`) runs the same `slice.wasm`.
   fib, loops, dcmp, lcm, sw, casts and mix are byte-identical to the JVM compile.
 - **Peak memory.** `-Dejt.bisectMemory=true` gives 727 pages = 47,644,672 B for every one of the 19 methods.
 
@@ -524,7 +524,7 @@ because nothing is instantiated at run time.
 **Gaps (not faked):**
 
 - **Runtime instantiate.** Compiling in the same process and then instantiating the result needs an embedder with an
-  instantiate call, such as the C host on the wasmtime C API (`term/hosts/c/vs-embed.c`). A wasm module cannot
+  instantiate call, such as the C host on the wasmtime C API (`src/term/hosts/c/vs-embed.c`). A wasm module cannot
   instantiate a module, and `vs-load` does not link several modules. No such host exists yet, so the runtime flow is
   not demonstrated.
 - **Endive at run time.** Endive's compiler (JVM classes, about 200 reflection sites) is not in wasm, so class
@@ -606,10 +606,10 @@ fails and 2 when an input is missing. Name checks on the command line to run onl
   slice with a 5-byte custom section appended misses under a new key and gives the same bytes. The stat memo holds
   the slice's sha.
 
-**Run it.** From the repository root, in any clone (vs-aot built by `spike/chicory-selfhost/aot/build.c`):
+**Run it.** From the repository root, in any clone (vs-aot built by `src/engine/aot/build.c`):
 
     bin/vs compile spike/endive-jit-teavm/test/track_b_test.vs -o T.wasm
-    VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ T.wasm [check …]
+    VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900 src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ T.wasm [check …]
 
 **Fixtures (portable).** The test reads nothing outside the tree and its own cache. It first compiles and runs
 `test/fixtures.vs`. That step builds or fetches every input into a content-addressed cache

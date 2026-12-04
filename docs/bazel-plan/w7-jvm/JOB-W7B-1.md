@@ -4,8 +4,8 @@ Lane: Wave 7 PREP (W7-B JIT cache + JVM runner), seat teavm-driver. PREP evidenc
 
 1. **What runs** (from the repo root of the staged checkout; nothing from any seat's box):
 
-       cp -r test-fixtures/build/jit/endive-gate/cache /tmp/w7b1-cache
-       cd hosts/jvm
+       cp -r test/fixtures/build/jit/endive-gate/cache /tmp/w7b1-cache
+       cd src/hosts/jvm
        clojure -M:endive-jit ../../test-fixtures/build/jit/mini.core.jar --cache /tmp/w7b1-cache \
          --input argv --receipt /tmp/w7b1-run.edn > /tmp/w7b1-out.txt 2> /tmp/w7b1-err.txt; echo "exit $?" >> /tmp/w7b1-err.txt
        cmp /tmp/w7b1-out.txt ../../test-fixtures/build/jit/endive-gate/out1.txt && echo OUTPUT-IDENTICAL
@@ -23,7 +23,7 @@ Lane: Wave 7 PREP (W7-B JIT cache + JVM runner), seat teavm-driver. PREP evidenc
 
 4. **Outputs**: /tmp/w7b1-run.edn, /tmp/w7b1-out.txt, /tmp/w7b1-err.txt and the cmp line — returned as the job
    log to the bazel-grok/teavm-driver channel; teavm-driver commits them under
-   test-fixtures/build/jit/never-built/ on this branch.
+   test/fixtures/build/jit/never-built/ on this branch.
 
 ## Filing (2026-11-29 23:49 ET)
 

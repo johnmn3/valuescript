@@ -1,7 +1,0 @@
-e5ec8b40eb4fd5cf9e8f4ef300c12f2baefefeee
-N 1 5
-LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:ex-info)
-compile rc=0
-scoreboard --self-test: 17/17 pass
-selftest rc=0
-== compiled 02:52:00 PM ET load 2.62 1.46 1.28

@@ -11,7 +11,7 @@
 ;;
 ;; `eval` is not available in the language, so the plan's `(eval '(1 2))` assertion has no form here.
 ;;
-;; MEASURED on the landed builder (integration 49be59d30, 2026-10-13 8:20 PM ET): `VS_TEST_DIR=test-xfail/jit-backend vs test
+;; MEASURED on the landed builder (integration 49be59d30, 2026-10-13 8:20 PM ET): `VS_TEST_DIR=test/xfail/jit-backend vs test
 ;; call_head` -> `VS-TEST: files=1 pass=1 fail=0 walled=0`; the `-e` leg `vs -e '(1 2)'` -> `RUN-TRIP form 0 throw
 ;; {:vs-type "java.lang.ClassCastException", :message "1"}` rc=1. The audit's file probe (`(try (1 2) ...)` answered `1`) does
 ;; not reproduce, so the literal and computed halves of C3 are a regression guard here, in vs/test/vs (not red by design);

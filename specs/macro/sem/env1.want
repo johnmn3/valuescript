@@ -1,6 +1,0 @@
-SEM [] 0 false
-SEM [a b] 2 true
-SEM true false true false
-SEM [p q r]
-SEM 2
-EXIT 0

@@ -6,7 +6,7 @@
 
   HI-G5-03 (js/Promise.resolve ordering) is retired with host_interop_g5_promise_test.vs
   (L15): js/Promise.resolve is no arm of the artifact, refused at analysis in a user
-  namespace (L15 C1, test-xfail/host-interop/hi_js_name_refused_test.vs).
+  namespace (L15 C1, test/xfail/host-interop/hi_js_name_refused_test.vs).
 
   NOTE on HI-G5-02: the plan claims @@(future 42) gaps at w6-emit-typed's
   :else. Measured 2026-10-11: it compiles, links, and answers 42 (the future

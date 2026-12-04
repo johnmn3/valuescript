@@ -6,8 +6,8 @@ To: Toby (JOB-QUEUE.md format, toby/bazel-plan docs/bazel-plan/JOB-QUEUE.md). Re
 
    ```
    git clone https://github.com/johnmn3/valuescript.git fs && cd fs && git checkout "$SHA"
-   (cd spike/chicory-selfhost/aot && mkdir -p out && cc -o out/build build.c && out/build)
-   A=spike/chicory-selfhost/aot/out
+   (cd src/engine/aot && mkdir -p out && cc -o out/build build.c && out/build)
+   A=src/engine/aot/out
    $A/vs-aot --law > ../fs-law.txt                                     # tid, cache, darwin-aarch64.<recipe8>
    # PRODUCE (java on PATH): a fresh cache; the first `vs -e` builds every object a fresh clone's first run needs
    VS_AOT_CACHE=$PWD/../fs-produce bin/vs -e "(+ 1 2 3)" > ../fs-produce.out 2> ../fs-produce.err

@@ -14,8 +14,8 @@
 (def labels (keys expected))
 
 (deftest spec-keys-are-the-converged-ones
-  (is (= expected (h/spec-table targets "test-fixtures/build/mini")))
-  (is (= expected (h/spec-table (reverse targets) "test-fixtures/build/mini")) "insertion order does not matter"))
+  (is (= expected (h/spec-table targets "test/fixtures/build/mini")))
+  (is (= expected (h/spec-table (reverse targets) "test/fixtures/build/mini")) "insertion order does not matter"))
 
 (deftest verdicts
   (is (= :equal (h/verdict ["a" "a" "a"])))

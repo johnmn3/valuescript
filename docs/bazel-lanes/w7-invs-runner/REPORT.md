@@ -37,7 +37,7 @@ ungranted import is refused again at call time (`:via :call`). A refused instant
 (2 m 14 s wall, mostly the compile; header `;; vs-test-timeout: 600`).
 
 - The miniature jar: `//src/mini:mini.core` packed by `build-jar/pack-jar` from
-  `test-fixtures/build/mini/bazel.lock.edn` with one `:vs` leg (a fixture module importing
+  `test/fixtures/build/mini/bazel.lock.edn` with one `:vs` leg (a fixture module importing
   `wasi:clocks/wall-clock` `now` and `wasi:cli/stdout`). Instantiated in-guest, grant = the
   lockfile's proven `:vs` set exactly; Roots carry wall-clock + stdout, network and http nil.
   `run` with the clock frozen at 41 → `[42]`, stdout `"42"`; frozen at 7 → `[8]`.
@@ -94,8 +94,8 @@ refuses (no map on file = fail, via `prove-module!`). Nothing is narrowed silent
 | admission | `src/vs/toolchain/invs_runner.vs` `admit` | the one grant check both points run (above) |
 | wasmtime point | same, `wasmtime-plan` / `wasmtime-flags` | wasmtime 45 argv whose WASI flags grant exactly the caps.edn families (`-S tcp=n udp=n inherit-network=n allow-ip-name-lookup=n http=n keyvalue=n inherit-env=n`, stdio per cli/std*, `--dir` only with filesystem/preopens); a refused leg gets no argv |
 | CLI | `toolchain/invs-wasmtime.vs` | `--jar <j> --leg vs -o <leg.wasm>`: admit, write the jar's leg bytes, print the argv · REFUSED `<cap>` exit 1 · `--fixtures` writes the jars |
-| fixtures | `src/vs/toolchain/invs_fixture.vs`, `test-fixtures/build/w7-invs/` | preview1 legs both points run as-is: `print-42` (fd_write "42\n"), `sockets` (also imports `sock_send` → wasi:sockets/tcp+udp); mini.core jars via `pack-jar` |
-| receipt | `test-fixtures/build/w7-invs/RECEIPT.edn` | the wasmtime runs, below |
+| fixtures | `src/vs/toolchain/invs_fixture.vs`, `test/fixtures/build/w7-invs/` | preview1 legs both points run as-is: `print-42` (fd_write "42\n"), `sockets` (also imports `sock_send` → wasi:sockets/tcp+udp); mini.core jars via `pack-jar` |
+| receipt | `test/fixtures/build/w7-invs/RECEIPT.edn` | the wasmtime runs, below |
 | test | `test/vs/invs_wasmtime_test.vs` | the gate |
 
 The stand-in engine gained linear memory (active data segments), i32.load/load8_u/store/store8,
@@ -155,7 +155,7 @@ nothing landed in integration). Their branch tip has since moved to 2148d134b7
 - `invs-runner/jvm-plan`: VS admission first (refusal before any JVM starts);
   an admitted leg becomes `clojure -M:endive-point <jar> --cache <dir> --leg vs --capmap <file>`.
   `toolchain/invs-wasmtime.vs --point jvm --capmap <file>` drives it.
-- `hosts/jvm/src/vs/host/endive_point.clj` (alias `:endive-point`): reuses
+- `src/hosts/jvm/src/vs/host/endive_point.clj` (alias `:endive-point`): reuses
   teavm-driver's `vs.host.endive-jit` (jar-leg, grant-shape, JIT action key,
   build-cas tier-2 store) rather than editing it. Their runner maps an import's
   module name directly to a capability and never calls exports, so it cannot run a
@@ -163,7 +163,7 @@ nothing landed in integration). Their branch tip has since moved to 2148d134b7
   map (digest mismatch → "no capability map on file"; unmapped import or any cap
   outside the grant → `REFUSED <cap>`, exit 3, every extra named), binds endive
   WASI preview1 host functions only for granted imports, and calls `_start`.
-- Receipt `test-fixtures/build/w7-invs/RECEIPT-JVM.edn` (OpenJDK 21.0.13.1,
+- Receipt `test/fixtures/build/w7-invs/RECEIPT-JVM.edn` (OpenJDK 21.0.13.1,
   run.endive 1.2.0): print-42 → stdout `"42\n"`, exit 0, run 1 JIT cache `:miss`,
   run 2 `:hit` on key adc471f1…, bound = `[wasi_snapshot_preview1/fd_write]` only;
   sockets → VS planner REFUSED `wasi:sockets/tcp` (no argv), and endive-point's own
@@ -179,7 +179,7 @@ nothing landed in integration). Their branch tip has since moved to 2148d134b7
 | invs_runner_test | 39 passed, 0 failed |
 | build_jit_test (teavm-driver, on merged tree) | 35 passed, 0 failed |
 | build_jar_test (1brc, on merged tree) | 40 passed, 0 failed |
-| hosts/jvm `clojure -M:endive-jit-test` (teavm-driver) | 3 tests, 15 assertions, 0 failures |
+| src/hosts/jvm `clojure -M:endive-jit-test` (teavm-driver) | 3 tests, 15 assertions, 0 failures |
 
 `invs_three_point_test`: the receipts ran exactly these jars/legs; the JVM argv,
 capability map and JIT key are recomputed in VS and equal the receipt; in-VS
@@ -204,24 +204,24 @@ Ask: cut `claude/bazel-w7-invs-runner-b` from `claude/bazel-w7-invs-runner` @ 18
 
 This lane was cut at 18c49d1f5a and fast-forwarded to 640ee37fc1 (the already-green wasmtime point and `invs_wasmtime_test` 41/0 + `invs_runner_test` 39/0). `claude/bazel-w7-jvm-runner` @ d5b6daf7b7 was then merged (consumed, not rebuilt). Those two steps were pushed as `claude/bazel-w7-invs-runner-b` and verified with `git ls-remote` (old branch left at 640ee37fc1, not pushed).
 
-`admit` is now the one grant check all three points run. `jvm-plan` prints the `clojure -M:endive-jit` argv (cwd `hosts/jvm`) with `--run-export _start`; a refused leg gets no argv and the JVM is never started. `toolchain/invs-jvm.vs` is the admission CLI (ADMITTED / `REFUSED <capability>`, same shape as `invs-wasmtime`). The folded runner (`vs.host.endive-jit`) maps `wasi_snapshot_preview1` names with the same Layer-2 `preview1-caps` table as `vs.toolchain.build-proof`, and `--run-export` runs that export under endive's `WasiPreview1` with auto-`_start` disabled so program stdout is produced once. Default (no `--run-export`) is unchanged, so the W7-B gate fixture still holds.
+`admit` is now the one grant check all three points run. `jvm-plan` prints the `clojure -M:endive-jit` argv (cwd `src/hosts/jvm`) with `--run-export _start`; a refused leg gets no argv and the JVM is never started. `toolchain/invs-jvm.vs` is the admission CLI (ADMITTED / `REFUSED <capability>`, same shape as `invs-wasmtime`). The folded runner (`vs.host.endive-jit`) maps `wasi_snapshot_preview1` names with the same Layer-2 `preview1-caps` table as `vs.toolchain.build-proof`, and `--run-export` runs that export under endive's `WasiPreview1` with auto-`_start` disabled so program stdout is produced once. Default (no `--run-export`) is unchanged, so the W7-B gate fixture still holds.
 
 | Item | Where | What |
 |---|---|---|
 | admission | `src/vs/toolchain/invs_runner.vs` `admit` | the one grant check all three points run |
-| JVM point | same, `jvm-plan` | argv `clojure -M:endive-jit <jar> --cache … --leg vs --run-export _start` from `hosts/jvm`; refused leg gets no argv |
+| JVM point | same, `jvm-plan` | argv `clojure -M:endive-jit <jar> --cache … --leg vs --run-export _start` from `src/hosts/jvm`; refused leg gets no argv |
 | CLI | `toolchain/invs-jvm.vs` | `--jar <j> --leg vs`: admit, print the argv · `REFUSED <cap>` exit 1 |
-| runner | `hosts/jvm/src/vs/host/endive_jit.clj` | Layer-2 preview1 map; `--run-export` + `WasiPreview1` stdout; exit 3 names the capability |
-| receipt | `test-fixtures/build/w7-invs/RECEIPT-invs-jvm.edn` | the JVM runs, below |
+| runner | `src/hosts/jvm/src/vs/host/endive_jit.clj` | Layer-2 preview1 map; `--run-export` + `WasiPreview1` stdout; exit 3 names the capability |
+| receipt | `test/fixtures/build/w7-invs/RECEIPT-invs-jvm.edn` | the JVM runs, below |
 | test | `test/vs/invs_jvm_test.vs` | the three-point gate |
 
-### JVM runs (box, 9:40 PM ET, endive 1.2.0, OpenJDK 21.0.13.1; cwd `hosts/jvm`)
+### JVM runs (box, 9:40 PM ET, endive 1.2.0, OpenJDK 21.0.13.1; cwd `src/hosts/jvm`)
 
 - `invs-jvm --jar mini-core-print-42.jar --leg vs` → ADMITTED, jar sha256
   `b9e5326c18e79b82ef4cece4be16b19a63bb4aad69e7ae7d8b45c8bcd71b1fe4`, leg sha256
   `5169e7baff81fd5c2664789bc748d6d238d389c1bd3b2766de1585f78a406086`; the printed argv
   `clojure -M:endive-jit ../../test-fixtures/build/w7-invs/mini-core-print-42.jar --cache jit-cache --leg vs --run-export _start`
-  run as printed from `hosts/jvm` → stdout `42\n`, exit 0.
+  run as printed from `src/hosts/jvm` → stdout `42\n`, exit 0.
 - `invs-jvm --jar mini-core-sockets.jar --leg vs` (jar `9ae72b668b40354dad1b0995cd32acb499d87178d171760fae33bf1ebb19fd0e`)
   → `REFUSED wasi:sockets/tcp :invs-runner/refused: … program requires :net (wasi:sockets/tcp) …`,
   exit 1, no argv, the JVM never started.
@@ -271,8 +271,8 @@ cold cache on the merged runner: `42`, miss then hit on adc471f1…, sockets REF
 
 ## Update — 2026-11-30 ~12:50 AM ET: a COMPILED VS leg at all three points (coordinator 11:02 PM ET, 1131308ed3)
 
-The leg is the miniature's mini.core (`test-fixtures/build/mini/src/mini/core.cljc`, unchanged), compiled by
-`VS_LIB_ROOTS=test-fixtures/build/mini/src bin/vs compile test-fixtures/build/w7-invs/mini_core_leg.vs` — a
+The leg is the miniature's mini.core (`test/fixtures/build/mini/src/mini/core.cljc`, unchanged), compiled by
+`VS_LIB_ROOTS=test/fixtures/build/mini/src bin/vs compile test/fixtures/build/w7-invs/mini_core_leg.vs` — a
 1,842,479-byte core module (sha256 `45d2534d…1eee41`) with a shared memory, exception tags and 22
 `wasi_snapshot_preview1` imports — packed as `//src/mini:mini.core`'s `:vs` leg (jar sha256 `c5a680ca…1e8cae`).
 Under wasmtime it runs ~100–104 M fuel units (≈ wasm instructions) to print `:mini.core/ok`.
@@ -281,7 +281,7 @@ Under wasmtime it runs ~100–104 M fuel units (≈ wasm instructions) to print 
 |---|---|---|---|
 | in-VS | `invs-runner/run-compiled!` on `vs.toolchain.invs-engine` (in-VS wasm interpreter), run inside the test | `:mini.core/ok\n` | 0 |
 | wasmtime | the argv `invs-wasmtime` printed (`-W threads/shared-memory/exceptions` derived from the module), receipt `RECEIPT-COMPILED.edn` | `:mini.core/ok\n` | 0 |
-| JVM + endive | `hosts/jvm :endive-point`, grant from VS's capability map, receipt `RECEIPT-COMPILED-JVM.edn` (miss then hit) | `:mini.core/ok\n` | 0 |
+| JVM + endive | `src/hosts/jvm :endive-point`, grant from VS's capability map, receipt `RECEIPT-COMPILED-JVM.edn` (miss then hit) | `:mini.core/ok\n` | 0 |
 
 Refusal by name: under a local policy = caps.edn's `:vs` set minus `wasi:random/random` (the leg imports
 `random_get`), all three refuse `wasi:random/random` by name — in-VS at admission (nothing bound, nothing run)

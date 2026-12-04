@@ -2,7 +2,7 @@
 
 # Lane: R6 example projects (ds-lanes seat; Coordinator 2026-11-30 9:19 AM ET, NEW CAMPAIGN: RELEASE)
 
-# Job id: R6-BAZEL-1 — ex/hello and ex/lib under host Bazel 8: generate, build, run, receipts
+# Job id: R6-BAZEL-1 — docs/examples/hello and docs/examples/lib under host Bazel 8: generate, build, run, receipts
 
 # STATUS: FILED 2026-11-30 (see the ds-lanes mailbox entry). This is a receipt request; R6 does not wait on it.
 
@@ -39,8 +39,8 @@ for P in hello lib; do
       -e '^)' -e 'use_repo(deps' > MODULE.bazel
   printf ')\n' >> MODULE.bazel   # closes module(); the @deps bridge is not used by these examples
   touch BUILD.bazel
-  echo "== ex/$P build"; bazel build --build_event_json_file="$VA/$P.bep.json" //... ; echo "BUILD-EXIT-$P $?"
-  echo "== ex/$P build again (expect every action cached)"; bazel build //... ; echo "BUILD2-EXIT-$P $?"
+  echo "== docs/examples/$P build"; bazel build --build_event_json_file="$VA/$P.bep.json" //... ; echo "BUILD-EXIT-$P $?"
+  echo "== docs/examples/$P build again (expect every action cached)"; bazel build //... ; echo "BUILD2-EXIT-$P $?"
   cd "$VA"
 done
 ```
@@ -49,6 +49,6 @@ done
 
 1. The log; `BUILD-EXIT-hello`, `BUILD-EXIT-lib` and the two re-builds, with the cached-action counts.
 2. `$VA/hello.bep.json` and `$VA/lib.bep.json` (or their target and action summaries).
-3. For ex/lib: the `:caps` budget enforced by rules_vs at analysis — the library target builds green with its budget.
+3. For docs/examples/lib: the `:caps` budget enforced by rules_vs at analysis — the library target builds green with its budget.
 4. If the MODULE.bazel edit above does not parse on the venue (the template is the mini fixture's), the exact error.
    That is a finding for the R6 lane, not a reason to improvise a different build.

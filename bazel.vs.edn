@@ -2,7 +2,7 @@
 ;; schema: IMPL-PLAN §3.1, validated by vs.toolchain.build-model).
 ;;
 ;; Authored from W0-A's census (build/census.edn): the module is package.json's
-;; name/version; the sisters are the five hosts actually present under hosts/,
+;; name/version; the sisters are the five hosts actually present under src/hosts/,
 ;; plus :vs itself (added Wave 3): the generator keys a target per applicable
 ;; sister, and without a :vs entry every :vs-featured namespace resolves to no
 ;; sister and VS's own key table is empty. :runtime values are descriptive
@@ -12,13 +12,18 @@
 ;; the team/local tier-2 instance; remote (tier 3) is Wave 5's to name.
 ;; No :targets overrides (the census motivates none) and no :deps (VS is
 ;; consumed as toolchain + sources; deps.edn stays deliberately empty).
+;; :paths names src/'s namespace roots, not src/ itself (2026-12-04): src/ also holds
+;; the programs and hosts (src/engine, src/term, src/repl, src/edit, src/inspect,
+;; src/hosts), which are no library namespaces of this module — src/edit/src/veil/
+;; repeats src/veil/'s namespace names, so walking them would rebind those targets.
 {:bazel/version 1
  :module {:name "valuescript" :version "0.0.1"}
  :sisters {:vs {:runtime "ValueScript itself — .vs sources compiled to wasm by the shipped pair"}
-           :cloudflare {:runtime "hosts/cloudflare — workerd worker host (do.mjs/wasi.mjs)"}
-           :eve-mmap {:runtime "hosts/eve-mmap — native C host over the eve mmap store"}
-           :jvm {:runtime "hosts/jvm — JVM host"}
-           :lpy {:runtime "hosts/lpy — Basilisp (lpy) host, lpy_host.py"}
-           :teavm-sister {:runtime "hosts/teavm-sister — TeaVM sister runtime"}}
+           :cloudflare {:runtime "src/hosts/cloudflare — workerd worker host (do.mjs/wasi.mjs)"}
+           :eve-mmap {:runtime "src/hosts/eve-mmap — native C host over the eve mmap store"}
+           :jvm {:runtime "src/hosts/jvm — JVM host"}
+           :lpy {:runtime "src/hosts/lpy — Basilisp (lpy) host, lpy_host.py"}
+           :teavm-sister {:runtime "src/hosts/teavm-sister — TeaVM sister runtime"}}
  :cache {:instance "team/local"}
- :paths ["src"]}
+ :paths ["src/cljs_thread" "src/clojure" "src/cohost" "src/collections_bench_harness.vs" "src/goog"
+         "src/java" "src/js" "src/reitit" "src/veil" "src/vs"]}

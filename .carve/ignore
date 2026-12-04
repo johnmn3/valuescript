@@ -33,7 +33,7 @@ em4.differential/suite
 em4.differential-eve-sorted/impl-eve
 ;; 4. Reader-analyzer fixtures: a/f, my.prog.util/hello and
 ;;    ra.fixture.deep/twice are the analyzer tests' input data,
-;;    loaded by path from test-xfail/reader-analyzer/*.vs.
+;;    loaded by path from test/xfail/reader-analyzer/*.vs.
 a/f
 my.prog.util/hello
 ra.fixture.deep/twice

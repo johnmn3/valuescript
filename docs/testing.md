@@ -34,7 +34,7 @@ line — `VS-TEST: files=N pass=P fail=F walled=W up1-smoke=PASS eval-parity=PAS
 | `up1-smoke`   | `test/up1-conformance/run --smoke --check-receipt test/up1-conformance/receipts/finish-11a577fe.tsv` | the harness exits 0: every selected row's verdict is the pinned receipt's |
 | `eval-parity` | `vs/test/eval-parity/run`                                                                            | it exits 0: `EVAL-PARITY: … diff=0 -> PASS`                               |
 
-The legs belong to the default suite: a run with a pattern, or over another suite (`VS_TEST_DIR` set: a scratch copy, `toolchain/test`, `repl/test`), has none (its summary is unchanged). `VS_TEST_LEGS=0` skips them; `VS_TEST_LEGS=1` asks for them over a `VS_TEST_DIR` suite; `VS_TEST_UP1_CMD` and
+The legs belong to the default suite: a run with a pattern, or over another suite (`VS_TEST_DIR` set: a scratch copy, `toolchain/test`, `src/repl/test`), has none (its summary is unchanged). `VS_TEST_LEGS=0` skips them; `VS_TEST_LEGS=1` asks for them over a `VS_TEST_DIR` suite; `VS_TEST_UP1_CMD` and
 `VS_TEST_EVAL_PARITY_CMD` replace a leg's command (the hermetic pins `tl-07c` and `tl-12c` stub them). The UP1 harness
 and the bank are the repository's own — there is no CI leg: nothing waits on a hosted run.
 

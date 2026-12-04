@@ -2,7 +2,7 @@
   "W2-B gate suite for vs.build-engine (IMPL-PLAN §3.4 steps 1–3): the graph atom, dirty-set and pruning, the
    action plan and the Bazel-shaped action log. The pruning test is exact: edit a leaf form, the plan contains
    only its unit + true dependents. Synthetic graphs live here. The miniature fixture's VS leg lives under
-   test-fixtures/build/ (plan §4.2) and is asserted in deftest miniature-vs-leg."
+   test/fixtures/build/ (plan §4.2) and is asserted in deftest miniature-vs-leg."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
             [vs.toolchain.build-keys :as bk]
@@ -176,7 +176,7 @@
 (deftest miniature-vs-leg
   (testing "edit the leaf form in mini.core: the plan is exactly mini.core plus mini.app, not mini.unused"
     (let [g  (miniature-graph)
-          r  (eng/edit g #{'mini.core} {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+          r  (eng/edit g #{'mini.core} {"test/fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
                        {'mini.core "core-1" 'mini.app "app-1"})
           ids (set (get-in r [:plan :units]))]
       (is (= #{'mini.core 'mini.app} ids))
@@ -184,7 +184,7 @@
       (is (not (contains? ids 'mini.unused)))))
   (testing "edit mini.core with an unchanged digest: only that unit is planned"
     (let [g  (miniature-graph)
-          r  (eng/edit g #{'mini.core} {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-0"}
+          r  (eng/edit g #{'mini.core} {"test/fixtures/build/mini/src/mini/core.cljc" "core-src-0"}
                        {'mini.core "core-0"})
           ids (set (get-in r [:plan :units]))]
       (is (= #{'mini.core} ids))
@@ -198,7 +198,7 @@
 
 (deftest scripted-session-action-log
   (testing "session 1: edit the miniature leaf; the action log equals the exact expected :built log"
-    (let [src  {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+    (let [src  {"test/fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
           digs {'mini.core "core-1" 'mini.app "app-1"}
           r1   (eng/edit (miniature-graph) #{'mini.core} src digs)
           g1   (eng/settle-plan (:graph r1) (:plan r1) 0)
@@ -216,7 +216,7 @@
       (is (= 64 (count (:key (nth log1 0)))))
       (is (= 64 (count (:key (nth log1 1)))))))
   (testing "session 2: the identical edit, with session 1's :actions; the log proves every action is a hit"
-    (let [src  {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+    (let [src  {"test/fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
           digs {'mini.core "core-1" 'mini.app "app-1"}
           r1   (eng/edit (miniature-graph) #{'mini.core} src digs)
           g1   (eng/settle-plan (:graph r1) (:plan r1) 0)
@@ -252,7 +252,7 @@
 
 (deftest scripted-session-cas-hits
   (testing "session 1 records outcomes to a W2-A disk CAS; session 2 is a fresh graph atom (no :actions)"
-    (let [src  {"test-fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
+    (let [src  {"test/fixtures/build/mini/src/mini/core.cljc" "core-src-1"}
           digs {'mini.core "core-1" 'mini.app "app-1"}
           t    (fresh-cas)
           r1   (eng/edit (assoc (miniature-graph) :cas t) #{'mini.core} src digs)
@@ -287,7 +287,7 @@
   (testing "SYNTHETIC placeholders core-1/app-1 (nil :rule/:tool/:cmd), not the real-fixture keys: two different leaf digests give different keys for the leaf and for each dependent"
     (let [plan-keys (fn [core-d app-d]
                       (let [r (eng/edit (miniature-graph) #{'mini.core}
-                                        {"test-fixtures/build/mini/src/mini/core.cljc" "core-src"}
+                                        {"test/fixtures/build/mini/src/mini/core.cljc" "core-src"}
                                         {'mini.core core-d 'mini.app app-d})]
                         (mapv (fn [a] [(:label a) (:key a)]) (get-in r [:plan :actions]))))
           k1 (plan-keys "core-1" "app-1")

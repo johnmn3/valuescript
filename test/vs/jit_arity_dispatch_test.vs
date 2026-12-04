@@ -1,5 +1,5 @@
 (ns kl-c2-arity-dispatch-test
-  "JIT-01 - C1/C4 over the arity sets Clojure accepts: a call at a fixed arm's parameter count runs that fixed arm whichever order the arms are written in (R1); the rest arm takes every count at or above its required count (R2); a count below every arm is an ArityException. The sets Clojure refuses (a fixed arm above the rest arm's required count) are compile-refusal rows, not dispatch rows: test-xfail/jit-backend/compile_refusals_test.vs and probe-arity-refusal.sh."
+  "JIT-01 - C1/C4 over the arity sets Clojure accepts: a call at a fixed arm's parameter count runs that fixed arm whichever order the arms are written in (R1); the rest arm takes every count at or above its required count (R2); a count below every arm is an ArityException. The sets Clojure refuses (a fixed arm above the rest arm's required count) are compile-refusal rows, not dispatch rows: test/xfail/jit-backend/compile_refusals_test.vs and probe-arity-refusal.sh."
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 C8 CONTRACT CORRECTION (2026-10-14; the decision on C8: a user namespace gets Clojure's semantics,

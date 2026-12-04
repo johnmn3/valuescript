@@ -48,7 +48,7 @@ Unknown policy names refuse with the allowed set. Changing DP-3's answer is a on
   bazel_parse_check 39, build_proof 19, build_starlark 61, build_starlark_fresh 23. All passed, 0 failed.
 - Freshness PASS on both halves, key table 527/527, records check (compiled wasm) 18634 · stale 0 · doubled 0.
 
-## Latency (item-10 harness, case `reload`, fixture `test-fixtures/build/reload`, n = 40 per case)
+## Latency (item-10 harness, case `reload`, fixture `test/fixtures/build/reload`, n = 40 per case)
 
 Box: 8 CPUs, shared, load average 8–11 during the runs. Harness wasm sha256 96eb3720e302…, dev image key
 f7a16406d0478f27-b5ccd216bf310933. Bar (John, 2026-11-29 5:32 PM ET): p95 ≤ 250 ms, every edit < 1000 ms, all answers right.

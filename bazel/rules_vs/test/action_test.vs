@@ -13,7 +13,7 @@
 
 (def targets (rule/vs-targets "bazel/rules_vs/test/fixtures/miniature-targets.edn"))
 (def by (into {} (map (fn [x] [(:label x) x]) targets)))
-(def opts {:prefix "test-fixtures/build/mini" :tool "bazel/rules_vs/tools/worker.vs"
+(def opts {:prefix "test/fixtures/build/mini" :tool "bazel/rules_vs/tools/worker.vs"
            :pin "bazel/rules_vs/test/fixtures/tree_sha.txt" :bin "scratch-w3c/rvs-test/bin"})
 (def expected {"//src/mini:mini.app" "4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970"
                "//src/mini:mini.core" "685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379"
@@ -24,7 +24,7 @@
 (deftest the-rule-args
   (let [a (rule/args opts (get by "//src/mini:mini.app"))]
     (is (= ["--label" "//src/mini:mini.app" "--ns" "mini.app" "--unit" "ns"
-            "--src" "test-fixtures/build/mini/src/mini/app.vs" "--src-path" "src/mini/app.vs"
+            "--src" "test/fixtures/build/mini/src/mini/app.vs" "--src-path" "src/mini/app.vs"
             "--dep-unit" "scratch-w3c/rvs-test/bin/src/mini/mini.core.vs.unit"
             "--dep-caps" "scratch-w3c/rvs-test/bin/src/mini/mini.core.vsjar/META-INF/vs/caps.edn"]
            (subvec a 0 14)))
@@ -62,10 +62,10 @@
 
 (deftest sandbox-dir
   (testing "a request's sandboxDir re-roots reads and writes; the key and manifests keep exec-root paths"
-    (let [o (assoc opts :bin "bin" :prefix "test-fixtures/build/mini")
+    (let [o (assoc opts :bin "bin" :prefix "test/fixtures/build/mini")
           sb "scratch-w3c/rvs-test/sandbox"]
       ;; the sandbox holds the inputs at their exec-root paths (Bazel would stage them there)
-      (doseq [[from to] [["test-fixtures/build/mini/src/mini/core.cljc" "test-fixtures/build/mini/src/mini/core.cljc"]
+      (doseq [[from to] [["test/fixtures/build/mini/src/mini/core.cljc" "test/fixtures/build/mini/src/mini/core.cljc"]
                          ["bazel/rules_vs/tools/worker.vs" "bazel/rules_vs/tools/worker.vs"]
                          ["bazel/rules_vs/test/fixtures/tree_sha.txt" "bazel/rules_vs/test/fixtures/tree_sha.txt"]]]
         (act/write! (str sb "/" to) (slurp from)))

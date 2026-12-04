@@ -8,7 +8,7 @@
 ;;   nil: the row is `(opts) => import('./thread.js').then(thread => thread.configurePool(opts))`
 ;;   (1b37d45e:src/vs/runtime.js:5815-5817) and `configurePool` is an async function with no
 ;;   return statement, so the value it settles to is undefined -> nil. VSv2's vs.thread and the
-;;   mesh harness (wasm-threads/tests/run.py m1) agree. L09 C5 (VSv1 read with `git show
+;;   mesh harness (toolchain/wasm-threads/tests/run.py m1) agree. L09 C5 (VSv1 read with `git show
 ;;   1b37d45e:src/vs/runtime.js`, round 5: :5815-5817; no ledger ruling is cited).
 ;; Corrected 2026-10-13 (L09 round 2, master plan §2 rule 5): this file asserted `(some? ...)`,
 ;;   i.e. a non-nil value VSv1 never answered -- it pinned the first-round row's divergence (the

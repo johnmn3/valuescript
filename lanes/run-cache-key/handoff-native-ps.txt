@@ -1,3 +1,0 @@
-1012170  998892 /workspace/museum-vs-runner/spike/chicory-selfhost/aot/out/vs-embed-native mesh /workspace/museum-vs-runner-scratch/tmp/vs-run.1796050719071-1-0/log_status.threads.wasm --workers 8 -- log-20000.txt
-1012520 1012498 /workspace/perf-native/spike/chicory-selfhost/aot/out/vs-embed-native mesh /home/box/.cache/vs/run-mesh/%workspace%perf-native@@%workspace%perf-native%bench%museum%c12-strings%str_join_build.vs/prog.threa
-1012706      54 /workspace/fix-run-cache-key/spike/chicory-selfhost/aot/out/vs-embed-native mesh /home/box/.cache/vs/run-mesh/%workspace%fix-run-cache-key@@%workspace%fix-run-cache-key%test%perf%scaling_fold.vs@@bf7a1640

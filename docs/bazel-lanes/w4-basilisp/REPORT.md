@@ -33,7 +33,7 @@ ERROR: .../examples/lpy-mini/BUILD.bazel:7:17: Label '//:py/mini_paths.py' is in
 ERROR: .../examples/lpy-mini/BUILD.bazel:7:17: Label '//:py/mini_util.py' is invalid because 'py' is a subpackage; perhaps you meant to put the colon here: '//py:mini_util.py'?
 ```
 
-Cause: `srcs = ["py/mini_paths.py", "py/mini_util.py"]` is `//:py/…`. The example workspace symlinks `py/` to `test-fixtures/build/mini/py`, which has a `BUILD.bazel`, so `py` is a subpackage. Fix (not a generator): `368ea1a40d` — `srcs = ["//py:mini_paths.py", "//py:mini_util.py"]` and `exports_files` in `py/BUILD.bazel`.
+Cause: `srcs = ["py/mini_paths.py", "py/mini_util.py"]` is `//:py/…`. The example workspace symlinks `py/` to `test/fixtures/build/mini/py`, which has a `BUILD.bazel`, so `py` is a subpackage. Fix (not a generator): `368ea1a40d` — `srcs = ["//py:mini_paths.py", "//py:mini_util.py"]` and `exports_files` in `py/BUILD.bazel`.
 
 After the label fix, analysis passed; the compile action then failed once with `missing source: bazel-out/.../mini_paths.lpy_inputs/py/mini_paths.py` (the files existed on the host; the WASI guest had not preopened the execroot). Fix: `6cb0f580e6` — `lpy_action.sh` maps the execroot at `/execroot` and rewrites host-relative path flags. Absolute guest paths (`/work`, `/out`) used by the determinism harness are unchanged.
 
@@ -41,7 +41,7 @@ After the label fix, analysis passed; the compile action then failed once with `
 
 On this box, never John's Mac. Bazelisk + Bazel 8.9.0, `LPY_PREFIX` = the box rehearsal tree (digest `739110bc…`), `VS` / wasmtime 45.0.1. `bazel build //:mini_paths` twice from `bazel/rules_vs/examples/lpy-mini` with the venue-script action env and `--strategy=BasilispLibrary=standalone`.
 
-- Build 1: PASS, 2.677s. Unit digest `0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6` (logical paths `py/mini_paths.py` + `py/mini_util.py`; file digests `116a2be9…` and `d39d5650…`). This unit digest differs from the harness proof `d4283cbc…` because the logical paths differ (`test-fixtures/build/mini/py/…` vs `py/…`); two-build equality is what the Bazel leg requires.
+- Build 1: PASS, 2.677s. Unit digest `0b9603ff826219f40852ec4e55ab5fac6ba4a0bbecc10f9b8a394e0076b92da6` (logical paths `py/mini_paths.py` + `py/mini_util.py`; file digests `116a2be9…` and `d39d5650…`). This unit digest differs from the harness proof `d4283cbc…` because the logical paths differ (`test/fixtures/build/mini/py/…` vs `py/…`); two-build equality is what the Bazel leg requires.
 - Build 2: PASS, 0.134s, all hits (`3 action cache hit, 1 internal`).
 
 ## W4-B-1 re-file receipt (J, 5:27 PM ET) — RAN / PASS
@@ -67,7 +67,7 @@ The box/venue `python.wasm` digest discrepancy (box rehearsal `739110bc…`, siz
 Reading of IMPL-PLAN §3.6 (proposal for W4-D, measured here): Layer-2 extracts imports from the built module and requires `proven ⊆ inferred`. An lpy compile product is a hash-based `.pyc` running on the shared `python.wasm`, not a per-target wasm, so the built unit's Layer-2 proof is *what it can actually reach on that runtime*:
 
 - **Ceiling** — `prove-module` over `python.wasm` (42 `wasi_snapshot_preview1` imports, 0 unknown, 14 caps): `#{"wasi:io/poll" "wasi:clocks/monotonic-clock" "wasi:cli/stderr" "wasi:sockets/tcp" "wasi:io/streams" "wasi:cli/environment" "wasi:filesystem/types" "wasi:cli/stdout" "wasi:filesystem/preopens" "wasi:sockets/udp" "wasi:cli/exit" "wasi:clocks/wall-clock" "wasi:cli/stdin" "wasi:random/random"}`.
-- **Unit proven** — WASI calls logged by wasmtime (`WASMTIME_LOG=wasi=trace`) while executing `test-fixtures/build/mini/py/run_stamp.py` (imports `mini_paths` and calls `stamp` on a file), minus the interpreter-startup baseline (`python.wasm -c pass`), with clock-id and fd-class refinement (a `Realtime` `clock_time_get` proves only wall-clock; a file fd ≥ 3 does not prove cli stdio).
+- **Unit proven** — WASI calls logged by wasmtime (`WASMTIME_LOG=wasi=trace`) while executing `test/fixtures/build/mini/py/run_stamp.py` (imports `mini_paths` and calls `stamp` on a file), minus the interpreter-startup baseline (`python.wasm -c pass`), with clock-id and fd-class refinement (a `Realtime` `clock_time_get` proves only wall-clock; a file fd ≥ 3 does not prove cli stdio).
 
 Measured sets:
 
@@ -130,7 +130,7 @@ A **diagnostic** run that also allowed `cli/environment` (still trapping random/
 
 W4-D's tip at this run was `bazel-grok/jolt-clj-body-w4d` @ `dba46001c2` (reworked after `da466a6b369a` to the 6:24 PM ET shape: shipped proven = ceiling ∩ spawn grant ⊆ budget; UNPROVEN / OVER-GRANT / UNMAPPED are red). This lane does not patch W4-D's branch.
 
-Re-ran `toolchain/build-proof.vs --package` on the box against a one-target `//:mini_paths` root whose `:lpy` entry used this branch's grant (`:caps` = the 5-name budget, `:enforced true`, `:enforcer lpy_action.sh`) and the checked-in import-trace fixture `test-fixtures/lpy-grant/python-imports.wasm` (the same 42 preview1 imports / 14-interface reach as rehearsal `python.wasm` 739110bc…; fixture digest `8b99c75d…`).
+Re-ran `toolchain/build-proof.vs --package` on the box against a one-target `//:mini_paths` root whose `:lpy` entry used this branch's grant (`:caps` = the 5-name budget, `:enforced true`, `:enforcer lpy_action.sh`) and the checked-in import-trace fixture `test/fixtures/lpy-grant/python-imports.wasm` (the same 42 preview1 imports / 14-interface reach as rehearsal `python.wasm` 739110bc…; fixture digest `8b99c75d…`).
 
 Result: **PASS** — `PACKAGED 1 legs of 1 targets`; `//:mini_paths :lpy` proven = the 5-name grant, `ceiling 14 caps`, `:enforced true`, observed (3) information only, status **PROVEN**. Evidence: `docs/bazel-lanes/w4-basilisp/evidence/grant/w4d-package-proof.txt` and `w4d-caps.proof.edn`.
 

@@ -80,8 +80,8 @@ compile_one() {
     --digests-out /out/digests.txt $src_args $path_args
   cp "$dir/out/digests.txt" "$dir/digests.txt"
 }
-compile_one A test-fixtures/build/mini/py/mini_paths.py test-fixtures/build/mini/py/mini_util.py
-compile_one B test-fixtures/build/mini/py/mini_util.py test-fixtures/build/mini/py/mini_paths.py
+compile_one A test/fixtures/build/mini/py/mini_paths.py test/fixtures/build/mini/py/mini_util.py
+compile_one B test/fixtures/build/mini/py/mini_util.py test/fixtures/build/mini/py/mini_paths.py
 VS_ENGINE=wasmtime bin/vs run toolchain/check-lpy-determinism.vs --tables "$E/det-work/A/digests.txt" "$E/det-work/B/digests.txt" \
   2>&1 | tee "$E/determinism.log"
 

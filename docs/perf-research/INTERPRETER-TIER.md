@@ -16,7 +16,7 @@ are the engine analyst's, each re-read by a skeptic (`docs/perf-research/GEOMEAN
 - Kernel + core + the program are linked into one module, so every new or edited program is a new module and starts
   interpreted. Only a program run before, unchanged, on the same cache, starts native.
 
-## 2. What "promotion" does today (`spike/chicory-selfhost/aot/vs-interp.c`)
+## 2. What "promotion" does today (`src/engine/aot/vs-interp.c`)
 
 - A function counts its calls and its loop back-edges; at 1,000 it is hot (453, 467, 570).
 - The FIRST hot function starts ONE background `vs-aot --build` of the WHOLE module (421–446, 332–394). Nothing is

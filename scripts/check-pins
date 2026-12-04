@@ -9,7 +9,7 @@
 #            is printed as ABSENT and does not fail: a box without wasmtime can still commit a doc edit; what runs the
 #            build on it is what the pin governs.
 #   LITERAL  every version literal of a row with a literal-pattern — in the tooling (scripts/, bin/, toolchain/,
-#            term/, hosts/, test-hosts/, .github/; a .md there only when it is a README.md; toolchain/fixtures/ is
+#            src/term/, src/hosts/, test/hosts/, .github/; a .md there only when it is a README.md; toolchain/fixtures/ is
 #            fixture data) and in the entry docs (CLAUDE.md, AGENTS.md, README.md, docs/build.md, docs/procedure.md) —
 #            equals the pin. A line that carries a YYYY-MM-DD date is a dated measurement and keeps the version it was
 #            measured on. MEASURED 2026-12-04: 22 wasmtime and 30 wabt literals held (dated lines aside), all on the pin.
@@ -20,7 +20,7 @@ import os, re, shlex, shutil, subprocess, sys
 
 VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PINS = os.path.join(VS, 'toolchain', 'pins.tsv')
-TOOLING = ('scripts/', 'bin/', 'toolchain/', 'term/', 'hosts/', 'test-hosts/', '.github/')
+TOOLING = ('scripts/', 'bin/', 'toolchain/', 'src/term/', 'src/hosts/', 'test/hosts/', '.github/')
 ENTRY = ('CLAUDE.md', 'AGENTS.md', 'README.md', 'docs/build.md', 'docs/procedure.md')
 DATED = re.compile(r'\b20\d\d-\d\d-\d\d\b')
 

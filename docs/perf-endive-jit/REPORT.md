@@ -7,18 +7,18 @@ bootstraps; long-term target is a wasm-emitting JIT backend for endive).
 
 - Maven Central `run.endive:{wasm,runtime,compiler,wasi,log}` 1.2.0 (pinned; 1.3.0 is the latest release).
   The POM's scm is `github.com/bytecodealliance/endive` (Apache-2.0), "a fork of Chicory by Dylibso".
-- In this repo: patch overlays of endive sources already exist under `spike/chicory-selfhost/endive-patches*`
+- In this repo: patch overlays of endive sources already exist under `src/engine/endive-patches*`
   (runtime Instance/OpcodeImpl/MemoryDefaults, wasm Parser/WasmModule/Encoding, compiler Shaded) — the W0-C
   spike's. No endive fork branch exists in johnmn3/valuescript. This lane changes NO endive code: the
   speedup below is a host-side choice of endive's own public API.
-- The JVM point code (`hosts/jvm/src/vs/host/endive_{jit,point,bench}.clj`) was not on integration; 54e4c7dee0
+- The JVM point code (`src/hosts/jvm/src/vs/host/endive_{jit,point,bench}.clj`) was not on integration; 54e4c7dee0
   carries it unchanged from claude/bazel-w7-invs-runner @ a6b4f236b5.
 
 ## Machine / posture
 
 Box `grok-bot-vm-524857728`, 8 vCPU Intel Xeon, OpenJDK 21.0.13.1, Clojure 1.12.0, endive 1.2.0. The bench
 alias pins `-XX:ActiveProcessorCount=1 -XX:+UseSerialGC -Xss64m`. Box load was 15–60 from other lanes
-throughout (each receipt line logs it). Command (cwd `hosts/jvm`):
+throughout (each receipt line logs it). Command (cwd `src/hosts/jvm`):
 `clojure -M:endive-bench <leg.wasm> --mode jit --reps N --memory bytebuffer|bytearray --out <f>.edn`, three
 processes per variant, run interleaved; summary `clojure -M:endive-bench summary <f>…`.
 Rep 0 = COLD (parse + endive compile + instantiate + `_start`); reps 1.. = WARM (instantiate + `_start`).
@@ -85,7 +85,7 @@ Checks: `clojure -M:endive-jit-test` 3 tests / 15 assertions / 0 failures; endiv
 
 ## Track A — first working wasm-emitting backend (John 10:09 AM ET)
 
-`hosts/jvm/src/vs/host/endive_wasm.clj` (alias `:endive-wasm`): endive's frontend (`run.endive.wasm.Parser`)
+`src/hosts/jvm/src/vs/host/endive_wasm.clj` (alias `:endive-wasm`): endive's frontend (`run.endive.wasm.Parser`)
 parses the leg; the backend emits a wasm module from endive's model — non-code sections pass through, the CODE
 section is re-encoded function by function from `FunctionBody.localTypes` and each instruction's `OpCode` +
 operands (per `OpCode/signature`: VARUINT, VARSINT32/64, FLOAT32/64, BYTE, BLOCK_TYPE, MEMARG, VEC_VARUINT,
@@ -149,11 +149,11 @@ checks; on a shared memory wasmtime reloads the size from the shared definition 
 constant index; the module never mutates its table), so caching the memory size per function/loop is the candidate
 with leverage; devirtualising call_indirect is not.
 
-## The in-VS point on endive (John 10:18 AM ET: "Yes, add the hosts/jvm endive op"), commit 46cdb8745d
+## The in-VS point on endive (John 10:18 AM ET: "Yes, add the src/hosts/jvm endive op"), commit 46cdb8745d
 
 - JDK: Temurin 25.0.5.1+2 at `~/.jdks/jdk-25.0.5.1+2` (user-writable; the system OpenJDK 21.0.13.1 is untouched).
   Only these runs use it: `export JAVA_HOME=~/.jdks/jdk-25.0.5.1+2 PATH=~/.jdks/jdk-25.0.5.1+2/bin:$PATH`.
-  `clojure -M:run test-fixtures/build/jit/bench/fib.wasm` → `196418`, exit 0 (it failed on JDK 21: `Arena.allocateFrom`).
+  `clojure -M:run test/fixtures/build/jit/bench/fib.wasm` → `196418`, exit 0 (it failed on JDK 21: `Arena.allocateFrom`).
 - Host op: `clojure -M:run-endive --serve endive --dir <root>::/ <program.wasm>`. vs.host.jvm's plain posture gains the
   vs.host bridge (fd_write / fd_read / poll_oneoff shadowed by host functions: fd 1 cut into frames, fd 0 answers ahead of
   stdin, every other descriptor WASI's own through `bridge_shim.wat`) and serves
@@ -162,7 +162,7 @@ with leverage; devirtualising call_indirect is not.
 - In-VS point: `src/vs/toolchain/invs_endive.vs` (`run-jar!`): the jar is read and admitted in VS (build-jar's reader;
   build-proof's reach must sit inside the caps.edn grant, else refused naming the capability; the capability map is
   written to the cache) and the leg is handed to endive over the bridge. No wasm executes in-guest.
-- Test: `cd hosts/jvm && clojure -M:invs-endive-test` (compiles `test-hosts/jvm/invs_endive_point.vs` with `bin/vs
+- Test: `cd src/hosts/jvm && clojure -M:invs-endive-test` (compiles `test/hosts/jvm/invs_endive_point.vs` with `bin/vs
   compile`, or takes INVS_ENDIVE_WASM). 10:37 AM ET, load 27: 1 test, 8 assertions, 0 failures; fib `196418\n` exit 0
   (miss 9,724 ms, hit 3,653 ms), mini.core `:mini.core/ok\n` exit 0 (miss 4,941 ms, hit 2,335 ms), both
   `run.endive.$gen.CompiledMachine`; a narrow grant refused in VS. Receipt: receipts/invs-endive/invs-endive-test.txt.
@@ -203,7 +203,7 @@ John, 11:04 AM ET: "We're supposed to be precompiling and pre caching endive for
 What regressed on this branch, with evidence:
 - **54e4c7dee0** (the carry of the endive point from claude/bazel-w7-invs-runner @ a6b4f236b5): a6b4f236b5 predates **f619db71d9** (normalize-artifact: the endive JIT artifact made byte-deterministic before it is stored), so the carry dropped it; `git merge-base --is-ancestor f619db71d9 b9b93df0b1` is false and `normalize-artifact` is absent at b9b93df0b1. The tier-2 cache itself (miss compiles + records, hit loads) was intact: W7 42bd003124 hits 2109/1658 ms, b9b93df0b1 hits 1556/1780 ms (mini.core, same box, 11:10 AM ET). Restored in 538b6f8efe: two misses into separate caches give cas digest 1be9ca46…, the digest f619db71d9 recorded.
 - **a94585e6ba** (Track A backend): introduced the wasm path with no cache at all — every run re-parsed, re-emitted and re-compiled (~4-14 s). Restored in 95e3ae11ac: vs.host.endive-wasm-run keys `<sha256>.wasm`/`.cwasm` by input sha256 + backend-version + level + wasmtime version/flags, default-on ($VS_ENDIVE_WASM_CACHE, else XDG cache); the first run populates, later runs deserialize.
-- Every host alias also compiled its Clojure namespaces from source at every start (2.1-3.1 s for the Track A runner). Now each launches through vs.host.boot: the first run compiles them into hosts/jvm/.work/classes (the pre-cache event), later runs load the class files.
+- Every host alias also compiled its Clojure namespaces from source at every start (2.1-3.1 s for the Track A runner). Now each launches through vs.host.boot: the first run compiles them into src/hosts/jvm/.work/classes (the pre-cache event), later runs load the class files.
 
 | fib -O, wall median per run, n=9 alternating | round 1 (load 13.7-15.7) | round 2 (load ~15-17) | round 3, final code |
 |---|---|---|---|
@@ -283,7 +283,7 @@ Receipts: receipts/track-a/startup-gap.txt.
 Three changes on the cached path. (1) Each alias gets a launch file, .work/host/<alias>.args: the JVM's own command
 (options, classpath, `clojure.main -m vs.host.boot <target>`) written by any run through the clojure script that
 finds it missing or stale, stamped with deps.edn's and src/deps.edn's size and time. `java @.work/host/<alias>.args
-[args]` (from hosts/jvm) starts the alias without the script. A run launched from a stale file goes back through the
+[args]` (from src/hosts/jvm) starts the alias without the script. A run launched from a stale file goes back through the
 clojure script, which writes a new one. (2) AOT training runs the target's `aot-train` workload when it has one;
 endive-wasm-run's does a miss and then a hit over a minimal module in a temporary directory. Classes loaded outside
 the cache on a fib hit drop from 740 to ~300, ~200 of them FFM's generated downcall classes. (3) :endive-wasm-run runs
@@ -445,7 +445,7 @@ The custom libwasmtime build (Cranelift incremental cache) was declined and neve
 
 This answers the QUESTION above. John (2:52 PM): "Patch endive in our own build".
 
-**The build.** `hosts/jvm/endive-patch/` holds a one-patch series over endive's `compiler` module at tag 1.2.0
+**The build.** `src/hosts/jvm/endive-patch/` holds a one-patch series over endive's `compiler` module at tag 1.2.0
 (9e7aee0e). It also holds the built `compiler-1.2.0-vs-fncache.1.jar` and a README on how to rebuild it.
 
 - `clojure -M:endive-patch prepare|build|check <dir>` (`vs.host.endive-patch`) does the build. It uses git, plus javac
@@ -473,7 +473,7 @@ the other functions are compiled and stored.
 - `-Dendive.functionCache.verify=true` rebuilds everything and fails on any byte difference. It passed on fib, on
   fib's one-function edit and on mini-core after fib.
 
-**Wiring.** `hosts/jvm/deps.edn` uses the patched jar for every endive alias. `vs.host.endive-jit/compile-factory`
+**Wiring.** `src/hosts/jvm/deps.edn` uses the patched jar for every endive alias. `vs.host.endive-jit/compile-factory`
 keeps endive's whole-module Cache in front and puts the function cache (`vs.host.endive-fncache`) under it. That
 cache is `~/.cache/vs-hosts/endive-fn` by default, `-Dvs.endive.fncache=<dir>|off` to change it, and writes on a
 background thread. `:endive-jit`, `:endive-point` and `:run-endive` all use `compile-factory`.

@@ -8,7 +8,7 @@ Gate: with java off PATH and the store populated, the first `vs -e "(+ 1 2 3)"` 
 
 ## 1. Why a first native run needs a JDK today (re-derived on 77056c3806)
 
-- `bin/vs` execs `spike/chicory-selfhost/aot/out/vs` when built (bin/vs, line `n="$d/../spike/chicory-selfhost/aot/out/vs"`).
+- `bin/vs` execs `src/engine/aot/out/vs` when built (bin/vs, line `n="$d/../spike/chicory-selfhost/aot/out/vs"`).
 - `aot/vs.c` runs the front native: `exec <aot>/out/vs-aot --host --inherit-env --env VSROOT=<tree> … <front.wasm>`
   (vs.c:10–11, execv at vs.c:593). The front it runs is `<cache>/front/<key>/front.wasm`; a fresh cache adopts the
   committed seed `src/vs/main/front.wasm` (with `front.names`) when the committed `front.sources` still holds
@@ -48,7 +48,7 @@ Re-derived values at 77056c3806 (box, linux-x86_64, CC unset):
 
 ## 3. eve-release's key (claude/vs-first-run-native @ adbdaedd91c)
 
-`git diff 77056c3806 origin/claude/vs-first-run-native -- spike/chicory-selfhost/aot/vs-aot.c` touches only
+`git diff 77056c3806 origin/claude/vs-first-run-native -- src/engine/aot/vs-aot.c` touches only
 `aot_dir()` (no checkout path compiled in: `VS_AOT_DIR` defaults to `""` and the sources are found as the executable's
 directory's parent) — `toolchain_id`, `recipe_hash`, `native_object` and `fetch_one_store` are unchanged. Their
 `docs/release/vs-first-run-native.md` ("The JDK question") names exactly this path: "the front's object (or its

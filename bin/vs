@@ -10,23 +10,23 @@ while [ -L "$src" ]; do d="$(cd -P "$(dirname "$src")" && pwd)"; src="$(readlink
 case "$src" in */*) d="${src%/*}" ;; *) d=. ;; esac
 # THE RUN CACHE's bash fast path is RETIRED (John, 2026-11-30 8:24 AM ET): bin/vs no longer sources scripts/mesh-fast.
 # That cache keyed an entry by tree and program, so a run naming another builder (VALUESCRIPT_PATH) or session image
-# (VS_CLI_SESSION_IMAGE) was served the first one's module — MEASURED (PERF-SCOREBOARD.md §8, Perf-C 2026-11-30;
+# (VS_CLI_SESSION_IMAGE) was served the first one's module — MEASURED (docs/PERF-SCOREBOARD.md §8, Perf-C 2026-11-30;
 # lanes/run-cache-key/ab-before.txt): builder B ran A's 3,090,475-byte threads module in 0.14 s, then A ran B's. There
 # is no mesh verb (operator, 2026-11-27: "There's just no such thing as a \"mesh\" verb in clojure world").
 # THE RUN CACHE's hand-off (John, 2026-11-30 8:48 AM ET): `vs run [--workers N] <file>` and `vs <file.vs>` go first to
-# `vs-embed mesh --run-cache` (term/hosts/c/mesh.c), which keys the entry by tree, program, the builder's digest and the
+# `vs-embed mesh --run-cache` (src/term/hosts/c/mesh.c), which keys the entry by tree, program, the builder's digest and the
 # named session image's digest — the name scripts/vs-wasm-leg cli_mesh writes — and runs it with no compile. A miss
 # execs this file again with VS_RUN_CACHE_MISSED=1 (cleared here, so neither the program nor the leg sees it): the
 # front's run below (the native front's run cache, src/vs/main/run.vs run-cache-key, or the leg's cli_mesh). MEASURED
 # (lanes/run-cache-key/latency-*.txt): 143 ms warm with the old fast path (wrong: keyed by tree and program alone),
 # 652 ms with none.
-case "${1:-}" in run|*.vs) if [ -n "${VS_RUN_CACHE_MISSED:-}" ]; then unset VS_RUN_CACHE_MISSED; elif [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] && [ -x "$d/../term/hosts/c/vs-embed" ]; then exec "$d/../term/hosts/c/vs-embed" mesh --run-cache "$src" "$@"; fi ;; esac
-# THE FLIP (BUILD-CUTOVER §5 C7): every verb runs on the native front — the `vs` command (spike/chicory-selfhost/aot/vs.c)
+case "${1:-}" in run|*.vs) if [ -n "${VS_RUN_CACHE_MISSED:-}" ]; then unset VS_RUN_CACHE_MISSED; elif [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] && [ -x "$d/../src/term/hosts/c/vs-embed" ]; then exec "$d/../src/term/hosts/c/vs-embed" mesh --run-cache "$src" "$@"; fi ;; esac
+# THE FLIP (BUILD-CUTOVER §5 C7): every verb runs on the native front — the `vs` command (src/engine/aot/vs.c)
 # over the native launcher, its front a ValueScript program (src/vs/main) — when it is built. VS_ENGINE=wasmtime keeps the
 # leg (scripts/vs-wasm-leg on wasmtime), as does a tree whose native launcher is not built. C7's gates (STATUS "C7's
 # gates"): the speed gate PASS (native 4.335 s, wasmtime 5.699 s), the fresh start cached at par (0.760 s, 0.766 s),
 # the suite's native half re-derived (2026-11-25: 84 of 84 DIFFs the same verdict alone and warm).
-n="$d/../spike/chicory-selfhost/aot/out/vs"
+n="$d/../src/engine/aot/out/vs"
 # THE FIRST RUN BUILDS THE ENGINE (John 2026-12-01 9:06 AM ET: "We're not going to have our users run cc"): a clone with
 # no out/vs builds it here, once, with no host C compiler — clang.wasm + lld.wasm (R8, toolchain/cc-wasm/PIN.md) on
 # wasmtime, the module fetched by digest (toolchain/cc-wasm/pin.h: gh api / $GH_TOKEN / curl; zstd, else gzip). This

@@ -149,7 +149,7 @@
          " :install-dir " (edn-str v) "\n :cache-dir " (edn-str cache) "\n"
          " :artifact " (edn-str art) "\n :artifact-present " (if (fs/file? (path ctx art)) "true" "false") "\n"
          " :core " (edn-str (core-path ctx)) "\n :wasmtime " (edn-str wm) "\n"
-         " :sister :unloaded\n :repl " (edn-str (str v "/repl/vs-repl")) "}\n")))
+         " :sister :unloaded\n :repl " (edn-str (str v "/src/repl/vs-repl")) "}\n")))
 
 ;; ── answers ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -171,7 +171,7 @@
            "\n"))))
 
 (defn- repl
-  "launch_repl: the REPL's host (repl/host.vs) and engine (repl/repl.vs)."
+  "launch_repl: the REPL's host (src/repl/host.vs) and engine (src/repl/repl.vs)."
   [_ctx]
   {:do :repl :verb "repl"})
 
@@ -418,14 +418,14 @@
 
 ;; ── THE UI HOSTS (BUILD-CUTOVER §5a group 6): what edit, the REPL and a run's workers launch, natively ──────────────────────────
 ;; Each function answers the argv of the host process a verb execs once its programs are compiled (§5a group 3) — the
-;; native hosts, no python3: the terminal host spike/chicory-selfhost/aot/out/vs-term (vs-load --term), the browser
-;; host's server term/hosts/browser/serve.vs and the REPL's host repl/host.vs, each run by the native launcher vs-aot
+;; native hosts, no python3: the terminal host src/engine/aot/out/vs-term (vs-load --term), the browser
+;; host's server src/term/hosts/browser/serve.vs and the REPL's host src/repl/host.vs, each run by the native launcher vs-aot
 ;; with the vs.host bridge on, and the mesh's C embedder. Edit and the REPL run through these; every program run's workers are vs.main.run/mesh-run's. Measured against the Python hosts they replace: the commits of wip/ui-hosts, e543c274c3 on.
 
 (defn native-tool
   "<vsroot>/spike/chicory-selfhost/aot/out/<name>: the native tools aot/build.c builds (vs-aot, vs-load, vs-term)."
   [ctx name]
-  (str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/" name))
+  (str (:vsroot ctx) "/src/engine/aot/out/" name))
 
 (defn edit-host-argv
   "cli_edit's exec: `vs edit`'s host (vs.main.run/edit-host-argv)."

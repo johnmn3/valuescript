@@ -1,1 +1,0 @@
-sitting rc=0 wall=1539s

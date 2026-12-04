@@ -1,3 +1,0 @@
-preflight: bytes layer EQUAL
-KERNEL_KEYSTREAM=1 · kernel.wasm sha 1a625b5a39bc7401
-FATAL the template (logs/template.log)

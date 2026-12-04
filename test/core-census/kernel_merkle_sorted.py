@@ -75,7 +75,7 @@ def rb_rows(path):
 
 
 def sorted_rows(path, rtpath, prpath):
-    sys.path.insert(0, os.path.join(VS, "wasm-threads", "tests"))
+    sys.path.insert(0, os.path.join(VS, "toolchain", "wasm-threads", "tests"))
     import kernel_direct_pin_retire_threads as H
     W = H.World(path, rtpath, prpath, 1); t = W.t[0]; K, R, P = t.K, t.R, t.P
     TRUE = -1414812757

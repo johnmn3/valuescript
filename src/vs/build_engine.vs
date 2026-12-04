@@ -69,7 +69,7 @@
    PRUNING GATE. Edit a leaf form: the plan contains exactly that leaf's unit plus its true dependents — nothing
    else. True dependents are the units whose inputs actually change. An unrelated unit, even in the same graph,
    is not planned. Asserted exactly in test/vs/build_engine_test.vs, on a synthetic graph now; on the miniature
-   fixture's VS leg (test-fixtures/build/, plan §4.2) when that fixture lands (it is not in the tree at db4f8f98).
+   fixture's VS leg (test/fixtures/build/, plan §4.2) when that fixture lands (it is not in the tree at db4f8f98).
 
    RECORDS. New namespace, no records (W0-B ruling; source + test only).
 

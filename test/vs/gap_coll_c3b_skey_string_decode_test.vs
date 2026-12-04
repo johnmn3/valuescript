@@ -20,7 +20,7 @@
 ;; signal; each loop is run once warm before it is measured, so first-touch interning is not either.
 ;; Live blocks are (reduce + (subvec (js/kr.alloc_class_audit) 0 15)), the plan §1 observable.
 ;;
-;; Run: VS_TEST_DIR=test-xfail/collections vs test gap_coll_c3b
+;; Run: VS_TEST_DIR=test/xfail/collections vs test gap_coll_c3b
 (ns gap-coll-c3b-skey-string-decode-test
   (:require [clojure.test :refer [deftest is testing]]))
 

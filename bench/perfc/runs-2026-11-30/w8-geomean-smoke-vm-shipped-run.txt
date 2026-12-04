@@ -1,8 +1,0 @@
-== arm A: shipped pair f7a16406, wasmtime leg, default workers, run cache skipped · 07:57:38 ET · load 0.07 0.02 0.00 · tree c5f6bec8e1 · node v24.22.3 · wasmtime 45.0.1 (83166ba31 2026-06-05)
-sitting rc=0 wall=466s · end 08:05:25 ET · load 1.17 0.87 0.44
-**Suite geomean: ×7.16** over 11 benches (4 same-sitting refs, 7 published refs).
-**Coverage: 11 of 12 benches in the geomean.**
-- plb2/auto_bench — no reference: self-comparison bench (->> vs x>> vs auto>>); no external reference exists
-- plb2: ×346.27 over 4 benches
-- kostya: ×0.68 over 6 benches
-- languages: ×1.78 over 1 benches

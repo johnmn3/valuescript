@@ -4,12 +4,12 @@
 # required path passes with zero compiles.
 #
 # Usage: gate.sh <tree-root>
-# The tree must already have the unpacked engine at spike/chicory-selfhost/aot/out/vs
-# and its AOT objects under spike/chicory-selfhost/aot/prebuilt/.
+# The tree must already have the unpacked engine at src/engine/aot/out/vs
+# and its AOT objects under src/engine/aot/prebuilt/.
 set -u
 tree=${1:?usage: gate.sh <tree-root>}
 tree=$(cd "$tree" && pwd)
-aot="$tree/spike/chicory-selfhost/aot"
+aot="$tree/src/engine/aot"
 vs="$tree/bin/vs"
 [ -x "$aot/out/vs" ] || [ -x "$aot/out/vs.exe" ] || { echo "gate: no packed engine at $aot/out/vs" >&2; exit 1; }
 [ -x "$vs" ] || { echo "gate: no $vs" >&2; exit 1; }
@@ -288,15 +288,15 @@ else
 fi
 
 # ── nREPL host (Python; --help must not compile; a start would compile nrepl.vs unless packed)
-if [ -x "$tree/repl/vs-nrepl" ]; then
-  run_path nrepl-help 0 20 python3 "$tree/repl/vs-nrepl" --help
+if [ -x "$tree/src/repl/vs-nrepl" ]; then
+  run_path nrepl-help 0 20 python3 "$tree/src/repl/vs-nrepl" --help
 else
-  record SKIP nrepl-help "no repl/vs-nrepl"
+  record SKIP nrepl-help "no src/repl/vs-nrepl"
 fi
-if [ -x "$tree/repl/vs-repl" ]; then
-  run_path vs-repl-help 0 20 python3 "$tree/repl/vs-repl" --help
+if [ -x "$tree/src/repl/vs-repl" ]; then
+  run_path vs-repl-help 0 20 python3 "$tree/src/repl/vs-repl" --help
 else
-  record SKIP vs-repl-help "no repl/vs-repl"
+  record SKIP vs-repl-help "no src/repl/vs-repl"
 fi
 
 # ── vs-aot / vs-load identity ─────────────────────────────────────────────────

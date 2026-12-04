@@ -20,7 +20,7 @@ on:
   push:
     branches: [release/r8-clang-wasm]
     paths:
-      - 'spike/chicory-selfhost/aot/**'
+      - 'src/engine/aot/**'
       - 'src/vs/main/front.wasm'
       - 'src/vs/main/front.names'
       - 'src/vs/kernel/wasm/valuescript.wasm'
@@ -154,7 +154,7 @@ jobs:
           if [ "${{ matrix.host }}" = windows-x86_64 ]; then
             # as far as the port goes: MSYS2 gcc, WINDOWS-GATE flags, then try the pack script
             export PATH="/mingw64/bin:$PATH"
-            A=spike/chicory-selfhost/aot
+            A=src/engine/aot
             mkdir -p $A/out
             C="-O2 -I$A -I$A/win32 -include vs_platform.h"
             L="$A/win32/vs_platform_win32.c -Wl,--export-all-symbols -static -lws2_32 -lbcrypt -lm"

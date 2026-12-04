@@ -194,7 +194,7 @@
       [(rebuild m {5 mem 10 (code-section m st entry) 11 data 12 dcount}) (count runs) n]))))
 
 ;; the snap point: the qualified name of the top-level fn called at it, eval-any's unless given (the REPL's host and engine
-;; name their own: repl/repl.vs, repl/host.vs)
+;; name their own: src/repl/repl.vs, src/repl/host.vs)
 (defn- snap-point [args i] (or (get args i) "eval-any/eval-any-snap-point"))
 
 (let [args (vec *command-line-args*) mode (get args 0)]

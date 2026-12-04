@@ -20,7 +20,7 @@
   {:bazel/version 1
    :module {:name "valuescript" :version "0.0.1"}
    :deps {:maven ["a/b 1.0"] :pip ["requests==2.32"]}
-   :sisters {:lpy {:runtime "hosts/lpy"} :jvm {:runtime "hosts/jvm" :version "21"}}
+   :sisters {:lpy {:runtime "src/hosts/lpy"} :jvm {:runtime "src/hosts/jvm" :version "21"}}
    :targets [{:label "//src/vs:vs.net" :unit :ns
               :caps #{"wasi:sockets/network" "wasi:sockets/tcp"}
               :deps ["//src/vs:vs.host"]}

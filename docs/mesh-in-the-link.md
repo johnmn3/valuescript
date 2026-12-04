@@ -1,8 +1,8 @@
 # The mesh in the link
 
 **Status: design, 2026-11-22 (L3 wave 1).** Today a program's first meshed run compiles it, then runs
-`wasm-threads/transform.py` (Python, ~3.5 s for hello, measured 3.56 s at load ~6) to rewrite the linked module for
-threads, then `term/hosts/c/vs-embed mesh` runs it. This page moves the rewrite into THE LINK (`src/vs/kernel/wasm/boot.vs`
+`toolchain/wasm-threads/transform.py` (Python, ~3.5 s for hello, measured 3.56 s at load ~6) to rewrite the linked module for
+threads, then `src/term/hosts/c/vs-embed mesh` runs it. This page moves the rewrite into THE LINK (`src/vs/kernel/wasm/boot.vs`
 `$link`, the program flavor a `compile link` runs) so a compiled program is already a mesh module: no Python and no per-run
 step. It names what the link can do, what it cannot, every edit (rule 22: enumerated before any build), and the check.
 
@@ -76,7 +76,7 @@ globals and `_start` (2, 9), the memory section (4), and it resolves names to ro
 10. `boot.vs` — the `MESH …` receipt.
 11. `scripts/vs-wasm-leg` `cli_mesh` — `compile --mesh` writes `<stem>.threads.wasm` + `.tcb.json` from the receipt;
     transform.py only behind `VS_MESH_TRANSFORM=1` (kept for old builders; not deleted).
-12. `wasm-threads/transform.py` — `VS_MESH_PRIMS=<wat>`: append the port's emitted WAT (its three globals' inits and
+12. `toolchain/wasm-threads/transform.py` — `VS_MESH_PRIMS=<wat>`: append the port's emitted WAT (its three globals' inits and
     the two image functions written by the transform) instead of `prims()` — the port's parity check before the link
     absorbs it (below). Tooling, kept. (**This lane: written.**)
 13. The one kernel build + landing that carries 2–10 (procedure.md §3), then the tests below.
@@ -149,11 +149,11 @@ the mesh link.
   program, `prog-h-future-cancelled-throw`, whose only use is a dropped call) and carried 33 `mesh:` hooks. Run twice:
   on the standalone WAT the port was converted from, and on THE PORT ITSELF as `scripts/dsl-port-gate mesh` emits it
   (`DSL-PORT mesh EMITTED 4826 B sha256=f8812118…, exports=38 declared=33`, K1 on; every defn `:raw-memory`, so no
-  TCB access takes the keystream lowering — the host writes TCB words). Still to run: `wasm-threads/tests/` rows.
+  TCB access takes the keystream lowering — the host writes TCB words). Still to run: `toolchain/wasm-threads/tests/` rows.
 - **The port is the source from here.** It was converted once (transform.py's `prims()` text under sentinels → a
   standalone WAT → `toolchain/wat-port-gen`), with three changes of shape the DSL needs (its ns docstring names
   them); a change to the primitives is an edit of `mesh.vs`, and `prims()` stays transform.py's own until (11).
-- **The link (after 13):** for each program of the mesh rows (hello, vanilla_main, the `wasm-threads/tests/` programs,
+- **The link (after 13):** for each program of the mesh rows (hello, vanilla_main, the `toolchain/wasm-threads/tests/` programs,
   `test/vs/*thread*`): the transformed module and the linked mesh module run the same programs answer-identical at 1 and
   4 workers; the re-point's per-name site counts equal transform.py's `rewired …` lines (27 hooks + 6 by-shape, each
   with its call-site note); the `MESH` receipt's tcb base/size and image count equal the transform's sidecar; `vs run`

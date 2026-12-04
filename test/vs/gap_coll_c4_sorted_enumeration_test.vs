@@ -10,7 +10,7 @@
 ;; PersistentTreeMap.seq() / rseq() -> Seq.create (a stack walk, no comparator calls), KeySeq / ValSeq over it;
 ;; seqFrom(key, ascending) descends by doCompare (O(height)); clojure.core/subseq = seqFrom + one include test.
 ;;
-;; Run: VS_TEST_DIR=test-xfail/collections vs test gap_coll_c4
+;; Run: VS_TEST_DIR=test/xfail/collections vs test gap_coll_c4
 (ns gap-coll-c4-sorted-enumeration-test
   (:require [clojure.test :refer [deftest is testing]]
             [collections-bench-harness :as bh]))

@@ -11,7 +11,7 @@
                                                      prove by vs.toolchain.build-proof, and the module as its `vs`
                                                      leg; kept beside it as <stem>.leg.jar for `clojure
                                                      -M:endive-jit`) with the W7 runner AOT-compiled, Clojure and
-                                                     Endive inside (hosts/jvm: clojure -M:endive-uber). It runs on
+                                                     Endive inside (src/hosts/jvm: clojure -M:endive-uber). It runs on
                                                      Endive's JIT with the tier-2 cache at $VS_JIT_CACHE, else
                                                      ~/.cache/vs/jit
    A .vs source compiles first (`vs compile`, beside <out>: <out>.wasm and its .names; for jvm <stem>.wasm); a
@@ -68,7 +68,7 @@
 (defn- link!
   "the linked executable: the module's objects with the linked loader, static or dynamic"
   [root wasm out static?]
-  (let [aot (str root "/spike/chicory-selfhost/aot")
+  (let [aot (str root "/src/engine/aot")
         objs (vec (remove str/blank? (str/split-lines (:out (run! "vs-aot --objects" [(str aot "/out/vs-aot") "--objects" wasm]
                                                                  {:out :capture})))))
         cc (or (System/getenv "CC") "cc")
@@ -108,7 +108,7 @@
               wasm (module! root src (str (dirname out) "/" stem ".wasm") false)
               leg (str (dirname out) "/" stem ".leg.jar")]
           (pack-jar! wasm leg stem)
-          (run! "the app jar (clojure -M:endive-uber)" ["clojure" "-M:endive-uber" leg out] {:cwd (str root "/hosts/jvm")}))
+          (run! "the app jar (clojure -M:endive-uber)" ["clojure" "-M:endive-uber" leg out] {:cwd (str root "/src/hosts/jvm")}))
         (let [wasm (module! root src (str out ".wasm") (= shape "dynamic"))]
           (link! root wasm out (= shape "static"))))
       0)))

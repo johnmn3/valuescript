@@ -329,7 +329,7 @@
   (is (= 2 (:exit (main/plan ctx ["-M" "-r" "a"]))))
   (let [d (:out (main/plan ctx ["-Sdescribe"]))]
     (is (str/starts-with? d "{:version \"0.0.1\"\n :config-files [\"/deps.edn\" \"/.config/clojure/deps.edn\" \"//deps.edn\"]\n"))
-    (is (str/ends-with? d " :sister :unloaded\n :repl \"/repl/vs-repl\"}\n")))
+    (is (str/ends-with? d " :sister :unloaded\n :repl \"/src/repl/vs-repl\"}\n")))
   ;; R1 G19: run in the tree (the vs dir and the cwd one) the project deps.edn is listed once, not twice
   (is (str/includes? (:out (main/plan (main/context "/w" "/w" {"HOME" "/h"}) ["-Sdescribe"]))
                      ":config-files [\"/w/deps.edn\" \"/h/.config/clojure/deps.edn\"]\n")))

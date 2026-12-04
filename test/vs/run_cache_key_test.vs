@@ -2,7 +2,7 @@
 (ns run-cache-key-test
   "THE KEY NAMES THE BUILDER (src/vs/main/run.vs run-cache-key, 2026-11-30): the front's run cache (vs/run-fast,
    vs/run-mesh) names an entry by the tree, the program, the builder's digest and, when VS_CLI_SESSION_IMAGE names one,
-   the session image's digest. MEASURED before (PERF-SCOREBOARD.md §8, Perf-C 2026-11-30 3:24–3:28 AM ET): a run cache
+   the session image's digest. MEASURED before (docs/PERF-SCOREBOARD.md §8, Perf-C 2026-11-30 3:24–3:28 AM ET): a run cache
    keyed by tree and program served the first compile to every later run naming another builder or image. Builders and
    images here are scratch files under the tree's ignored .work/ (vs test preopens the tree at `/`); the digests are
    of their bytes, so two builders are two contents, whatever their paths."
@@ -96,7 +96,7 @@
 
 ;; THE KEPT DIGEST, SHARED (2026-11-30, John 8:48 AM ET): <cache>/vs/sha/<path, each / as %> holds one line
 ;; `<dev>:<ino>:<size>:<mtime ns> <hex>` — written here (b/file-sha), by scripts/vs-wasm-leg's file_sha, and read by
-;; term/hosts/c/mesh.c (`vs-embed mesh --run-cache`, bin/vs's hand-off) for the builder's and the image's part of the key.
+;; src/term/hosts/c/mesh.c (`vs-embed mesh --run-cache`, bin/vs's hand-off) for the builder's and the image's part of the key.
 ;; A line is believed only for the signature it names: a relinked builder is hashed again, never answered by the old line.
 (defn- kept-file [p] (str scratch "/cache/vs/sha/" (str/replace p #"/" "%")))
 

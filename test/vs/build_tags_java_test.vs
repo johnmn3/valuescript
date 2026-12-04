@@ -100,7 +100,7 @@
     (is (= [:caps #{"wasi:filesystem/types" "wasi:filesystem/preopens"}] (tags/api-caps table "java.nio.file.Files#readString")))))
 
 (deftest real-fixture-timefiles
-  ;; the §4.2 fixture itself: test-fixtures/build/mini/java/mini/TimeFiles.java on the TeaVM leg, built by the fork at
+  ;; the §4.2 fixture itself: test/fixtures/build/mini/java/mini/TimeFiles.java on the TeaVM leg, built by the fork at
   ;; atom.broker lane-m/teavm-c1-j6-transferto @ 0068983c (TReader.transferTo; before it the fixture did not compile).
   ;; toolchain/fixtures/teavm-timefiles.wasm: 122,848 bytes, sha256 da4e62f8de42aca49fd49aec2aa7e484f3e1e979ba196dbbac082f9a9270f822.
   (let [m (fixture-bin "teavm-timefiles.wasm")

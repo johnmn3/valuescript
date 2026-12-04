@@ -146,11 +146,11 @@
          (try (model/validate (assoc lib-config :targets [{:label "//fx:x" :kind :binary}])) nil
               (catch Exception e (:type (ex-data e)))))))
 
-;; ── the checked-in negative fixtures themselves (test-fixtures/caps-drift/, §4.1) ──────────────────
+;; ── the checked-in negative fixtures themselves (test/fixtures/caps-drift/, §4.1) ──────────────────
 
 (defn- tf [rel]
-  (try (slurp (str "test-fixtures/caps-drift/" rel))
-       (catch Exception e (slurp (str "../test-fixtures/caps-drift/" rel)))))
+  (try (slurp (str "test/fixtures/caps-drift/" rel))
+       (catch Exception e (slurp (str "../test/fixtures/caps-drift/" rel)))))
 
 (deftest checked-in-fixture-shapes
   (testing "(a) doctored-build: the packaging step fails naming the capability and its import"

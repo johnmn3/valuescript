@@ -1,5 +1,0 @@
-# xxh3_ws_allocs on kernel probe pair 47f3e3cf84e23964 (perfc/p1-generic-paths @ 719a2263377, kernel K1 ac491c560ff18859), box vm, 2026-11-30T19:53:21Z UTC, load: 5.99 6.98 6.42
-ALLOCS :a class-5 over 1000 lookups: 1
-ALLOCS :bb class-5 over 1000 lookups: 1
-ALLOCS :name class-5 over 1000 lookups: 1
-ALLOCS :a-longer-keyword-name class-5 over 1000 lookups: 1

@@ -26,7 +26,7 @@ One traced run (an LD_PRELOAD exec/spawn logger, trace-shim.c; strace/perf are n
 THE -e ENTRY, `<cache home>/vs/run-e/<sha256("vs-e-v1\n" vsroot "\n" pwd "\n" form)>`:
 
 - `src/vs/main/run.vs` (vs.main.run): `eval-form-run` looks the entry up before any compile (hit: run the threads module, no compose/key/copy); on a miss `mesh-run` keeps the entry (`run-e-put!`) instead of a dead run-mesh one. The entry holds prog.threads.wasm (+ .tcb.json, .names), `paths`/`stats` (builder, core, core index, loader, the front, the form's library chain, scripts/eval-render.vs, by stat signature — the run cache's rule), `env` (every switch the compile reads, NAME=VALUE) and `embedder`. Output printing factored into `eval-bb-out!` (unchanged behaviour).
-- `spike/chicory-selfhost/aot/vs.c`: after the front-current check, `vs -e '<form>' [-q] [-- args]` with a standing entry runs the module on the embedder directly (same argv, VS_MESH_PREOPEN, same bb-style printing, same exit code) — the front never boots. Anything else (miss, VS_WORKERS=1, a cache off, an unknown option) goes to the front unchanged.
+- `src/engine/aot/vs.c`: after the front-current check, `vs -e '<form>' [-q] [-- args]` with a standing entry runs the module on the embedder directly (same argv, VS_MESH_PREOPEN, same bb-style printing, same exit code) — the front never boots. Anything else (miss, VS_WORKERS=1, a cache off, an unknown option) goes to the front unchanged.
 - `src/vs/main/front.{wasm,names,sources}`: the seed refreshed (rebuilt by the new front: byte-identical fixed point; a fresh cache adopts it).
 - `bazel/gen/{keys.edn,gen.manifest}`: regenerated with build-starlark (the vs.main.run key).
 

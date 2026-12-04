@@ -10,7 +10,7 @@
    run by d/dispatch-action's :guest case under the action's compile grant (read inputs / write outputs, §3.6).
 
    DIRECT RUN. `bin/vs run bazel/rules_vs/tools/teavm_shim.vs toolchain/fixtures/teavm-timefiles.wasm
-   //:mini_java_teavm src/vs/toolchain/build_tags_java.edn <shim> <caps>` wrote test-fixtures/build/w6b/direct/
+   //:mini_java_teavm src/vs/toolchain/build_tags_java.edn <shim> <caps>` wrote test/fixtures/build/w6b/direct/
    (run.log): byte-equal to cohost's expected/ (shim 46f3087f…, caps 7ea8a0ac…). The dispatched outputs must equal
    those bytes.
 
@@ -48,8 +48,8 @@
              :label label})
 
 ;; the direct run's outputs (teavm_shim.vs, a separate process) and cohost's checked-in expected/
-(def direct {shim-out (repo-text (str "test-fixtures/build/w6b/direct/" shim-out))
-             caps-out (repo-text (str "test-fixtures/build/w6b/direct/" caps-out))})
+(def direct {shim-out (repo-text (str "test/fixtures/build/w6b/direct/" shim-out))
+             caps-out (repo-text (str "test/fixtures/build/w6b/direct/" caps-out))})
 (def expected {shim-out (repo-text (str "bazel/rules_vs/examples/miniature/expected/" shim-out))
                caps-out (repo-text (str "bazel/rules_vs/examples/miniature/expected/" caps-out))})
 

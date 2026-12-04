@@ -107,7 +107,7 @@ allowed, and the difference is shown as `:headroom`.
 **Today the VS leg's capabilities are the runtime baseline.** Every `vs compile` module links the same runtime and
 imports the same 12 capabilities, whatever the library's code does. So the proven set is those 12, and a budget
 narrower than that is refused. Per-function VS capability tagging (a Layer-1 VS analyzer tagger) is not on
-integration. Until it lands, `caps.inferred.edn` states the baseline, as `test-fixtures/build/mini` does.
+integration. Until it lands, `caps.inferred.edn` states the baseline, as `test/fixtures/build/mini` does.
 
 ## Private repositories
 

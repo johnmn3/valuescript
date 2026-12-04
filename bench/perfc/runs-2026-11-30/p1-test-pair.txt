@@ -1,6 +1,0 @@
-# p1_generic_paths_test (no interop) on probe pair 492e8014ec04ddf1 (perfc/p1-generic-paths, pair from records @ 2a5c21ecc5), box vm, 2026-11-30T16:34:47Z UTC, load: 4.17 3.75 3.33
-  PASS    vs/p1_generic_paths_test.vs  (66 passed, 0 failed)
-VS-TEST: files=1 pass=1 fail=0 walled=0
-# p1_generic_paths_interop_test on the SHIPPED pair f7a16406 (interop shims linked), 2026-11-30T16:35:35Z UTC, load: 5.93 4.33 3.55
-  PASS    vs/p1_generic_paths_interop_test.vs  (8 passed, 0 failed)
-VS-TEST: files=1 pass=1 fail=0 walled=0

@@ -71,7 +71,7 @@
 ;; platform-only trip ("served by the host js/V export; ^:platform-only"). C30 is the contract now: "`(get-slab-census)`
 ;; resolves in a program and answers 16 rows `[{:cls :blockSize :totalBlocks :freeBlocks :usedBlocks :pages} …]`
 ;; consistent with `(js/kr.alloc_class_audit)`" -- core.vs get-slab-census "loses `^:platform-only`" (L03 ports,
-;; 7090b7597). The full contract is test-xfail/allocator/alloc_census_api_test.vs; this file keeps the rename lock-in.
+;; 7090b7597). The full contract is test/xfail/allocator/alloc_census_api_test.vs; this file keeps the rename lock-in.
 
 (deftest cc-ren-03-get-slab-census
   (testing "the qualified name resolves to a fn"
@@ -102,7 +102,7 @@
 ;; per-class alloc/free counters for this instance and `stop-alloc-tracking` answers them as `[{:cls c :blockSize b
 ;; :allocs a :frees f :leaked (- a f)} …]` for the 16 classes, then disarms" (core.vs start/stop-alloc-tracking over
 ;; rt-alloc-track-start/stop, L03 ports 7090b7597). So the bare names resolve (the "stays dead" half is withdrawn
-;; for these two names only) and the calls answer. The counting contract is test-xfail/allocator/alloc_stats_test.vs.
+;; for these two names only) and the calls answer. The counting contract is test/xfail/allocator/alloc_stats_test.vs.
 
 (deftest cc-ren-05-start-alloc-tracking
   (testing "the qualified name resolves to a fn"
@@ -144,7 +144,7 @@
 ;; ── CC-REN-08/09 -- `wasm-memory-read/write-f32` ──────────────────────────────
 ;; The compiler maps :f32 fields to the two names. The user-callable rows are L09 C8's (VSv1's
 ;; _wasmMemoryReadF32 / _wasmMemoryWriteF32, 1b37d45e:src/vs/runtime.js:2556, :2583): their contract --
-;; the names resolve and round-trip a binary32 -- is test-xfail/core-census/mem_ops_test.vs
+;; the names resolve and round-trip a binary32 -- is test/xfail/core-census/mem_ops_test.vs
 ;; (mem-f32-roundtrip, mem-wide-ops-are-functions), which moves here when green. The two "bare name does NOT
 ;; resolve (documented gap)" assertions this file carried pinned the gap itself (master plan section 2 rule 5)
 ;; and are carried by those deftests, inverted to the contract.

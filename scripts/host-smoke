@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# host-smoke — tier 2 (docs/maintenance.md): the shared host programs (test-hosts/progs/*.vs) run under the shipped
+# host-smoke — tier 2 (docs/maintenance.md): the shared host programs (test/hosts/progs/*.vs) run under the shipped
 # pair on every host that runs them, each through its host's own acceptance driver, one driver at a time (four cores,
-# and workerd is heavy: test-hosts/README.md). The hosts agree when every driver of a program passes: the drivers of
+# and workerd is heavy: test/hosts/README.md). The hosts agree when every driver of a program passes: the drivers of
 # one program check the same cases against the same expected answers (timers_core's nine order cases, blob_io's
 # round trips, fetch's answers, page_tier's fetch-on-miss, ring_hello's responses), so a host that answers differently
 # fails its driver.
@@ -20,7 +20,7 @@
 # PASS / FAIL row per driver, a failing driver's tail after the table, then `HOST-SMOKE: GREEN` (exit 0) or
 # `HOST-SMOKE: RED` (exit 1). A host whose runtime is absent is a FAIL naming it, never a skip: Node 24
 # (/opt/node24/bin or NODE24), wasmtime 45.0.1 and python3 on the PATH; workerd installs itself into
-# ~/.cache/vs-hosts on first use (test-hosts/hostlib.py workerd_bin, needs npm); the browser driver needs Playwright's
+# ~/.cache/vs-hosts on first use (test/hosts/hostlib.py workerd_bin, needs npm); the browser driver needs Playwright's
 # Chromium. The price is the `host-smoke` row of toolchain/prices.tsv.
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
@@ -51,7 +51,7 @@ for row in "${ROWS[@]}"; do
   read -r host drv <<< "$row"
   [ $# -eq 0 ] || [[ "$want" == *" $host "* ]] || continue
   n=$((n + 1)); log="$out/$host-$drv.log"; t0=$(date +%s)
-  python3 "test-hosts/$host/$drv" > "$log" 2>&1; rc=$?
+  python3 "test/hosts/$host/$drv" > "$log" 2>&1; rc=$?
   line="$(grep -m1 '^HOST-TEST:' "$log" || true)"; dt=$(( $(date +%s) - t0 ))
   if [ "$rc" = 0 ] && [ -n "$line" ]; then RESULTS+=("PASS  $host/$drv  ${line#HOST-TEST: }  (${dt}s)")
   else RESULTS+=("FAIL  $host/$drv  exit=$rc ${line:-(no HOST-TEST line)}  (${dt}s)"); FAILED+=("$log"); fail=1; fi

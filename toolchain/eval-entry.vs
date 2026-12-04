@@ -1,5 +1,5 @@
 ;; eval-entry.vs — THE -e ENTRY ON THE LEG, its build tooling: what bin/vs runs on a miss of a warm `vs -e '<form>'` on a
-;; tree whose native front is not built (a fresh clone: no spike/chicory-selfhost/aot/out), where every other `vs` is
+;; tree whose native front is not built (a fresh clone: no src/engine/aot/out), where every other `vs` is
 ;; scripts/vs-wasm-leg --cli.
 ;;
 ;;   eval-entry <tooldir> <slot> <form>   (on wasmtime: -S inherit-env=y --dir /::/; VSROOT and PWD in the environment)

@@ -9,7 +9,7 @@
 ;; (This file also pinned "the first def of a name": `(defn first-def [] 1) (defn uses-first [] (first-def)) (defn first-def [] 2)`
 ;; answered 1 and 1. Clojure answers 2 and 2 — a later def REPLACES the earlier one for every call after it — and the inliner
 ;; keys a body by a name's FIRST def only because the link did; L12 round 6 retired that pin (a redefined name is never inlined
-;; now): the Clojure rows are test-xfail/jit-backend/redef_test.vs, JVM-measured.)
+;; now): the Clojure rows are test/xfail/jit-backend/redef_test.vs, JVM-measured.)
 
 ;; 32-bit wrapping add and rotate over a user namespace's longs: Clojure's arithmetic and bit ops are 64-bit (UP1 A2),
 ;; so the helpers mask and fold to the int range themselves, as Clojure's own SHA-256 code must (every value below is

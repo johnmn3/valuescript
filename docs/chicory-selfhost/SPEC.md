@@ -1,6 +1,6 @@
 # Chicory self-hosting spike — Stage 2: SPEC
 
-Lane: `spike/chicory-selfhost` (valuescript). Banked 2026-11-23. Builds on `SCOPE.md` (commit `c6c21b639`): every
+Lane: `src/engine` (valuescript). Banked 2026-11-23. Builds on `SCOPE.md` (commit `c6c21b639`): every
 "R<n>" below is a row of SCOPE §1(c), and every "§0.4" is the contract program.
 
 Each decision below is made from evidence. A choice the evidence cannot settle goes to **Forks for the operator** at
@@ -99,7 +99,7 @@ This avoids a filesystem path whose existence inside a WasmGC body is unproven. 
 
 ## D6 — Build route: a Java entry through the sister's TeaVM steps, unchanged
 
-**The runner entry is Java.** `spike/chicory-selfhost/src/spike/chicory/Runner.java`, a `main(String[])` over
+**The runner entry is Java.** `src/engine/src/spike/chicory/Runner.java`, a `main(String[])` over
 Chicory's API. It is not Clojure:
 
 - The sister's `build.sh` wraps its TeaVM step in Clojure-only steps (AOT-compile a Clojure main, `:118-121`; record its
@@ -113,7 +113,7 @@ Chicory's API. It is not Clojure:
 
 Java is the sister's input language. It is not JavaScript, and it is spike code, not VS product code.
 
-**The build script.** `spike/chicory-selfhost/build-runner.sh` (bash) runs the sister's steps verbatim, reading the
+**The build script.** `src/engine/build-runner.sh` (bash) runs the sister's steps verbatim, reading the
 sister from an atom.broker checkout at `8023e82ae`:
 
 - 1b: the fork jars, the same `relocateJar` task list (`build.sh:84-95`) and `fork-classpath.sh`;
@@ -128,7 +128,7 @@ desync, fast dependency analysis. GenNsTable's inits list is the runner's own `_
 set); if GenNsTable refuses that, the refusal is banked as a step-1 finding.
 
 **Chicory is fetched, never vendored.** Maven Central `com/dylibso/chicory/{runtime,wasm}/1.7.5/*.jar`, checked
-against sha256 values recorded on first fetch in `spike/chicory-selfhost/chicory.sha256`.
+against sha256 values recorded on first fetch in `src/engine/chicory.sha256`.
 
 **Where it runs (level 0).** `node run-gc.js classes.wasm <mode>`, the sister's own run path (`run/run-gc.js:30,36`).
 This is not the stock `wasmtime` CLI: per SCOPE §1(a) the sister's output cannot run there. That gap is fork F2, not a
@@ -140,7 +140,7 @@ Artifacts:
 
 - **R** — the runner image: `classes.wasm` (WasmGC) built by D6, plus the sister glue (`wasm-gc-runtime.js`,
   `run-gc.js`).
-- **A** — `add.wasm`, assembled from `spike/chicory-selfhost/add.wat`:
+- **A** — `add.wasm`, assembled from `src/engine/add.wat`:
   `(func (export "add") (param i32 i32) (result i32) local.get 0 local.get 1 i32.add)`.
 - **P** — `p.wasm`, the §0.4 program, rebuilt from the source in SCOPE §0.4 by `bin/vs compile`.
 
@@ -210,4 +210,4 @@ These cannot be decided from evidence, and the spike does not build past them.
 - **F5 — WASI beyond the minimum.** Preopens, file I/O, clocks and polling are bound-but-refusing (D3). A production
   runner needs them, backed by something a WasmGC body can reach — a filesystem the sister does not provide today, or
   more imports.
-- **F6 — Threads.** VS programs that spawn wasm threads (`wasm-threads/`) cannot run in a one-thread TeaVM body (D4).
+- **F6 — Threads.** VS programs that spawn wasm threads (`toolchain/wasm-threads/`) cannot run in a one-thread TeaVM body (D4).

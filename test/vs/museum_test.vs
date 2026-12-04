@@ -1,5 +1,5 @@
 (ns museum-test
-  "Suite for vs.toolchain.museum, the pure half of toolchain/museum.vs (bench/museum's runner in the language): gen.py's
+  "Suite for vs.toolchain.museum, the pure half of toolchain/museum.vs (test/perf/museum's runner in the language): gen.py's
    LCG and words against the exact sequence (x_{i+1} = (x_i * 1103515245 + 12345) mod 2^31, from seed 1, worked in
    64-bit integers), the inputs' bytes pinned once their probes' hashes matched refs.tsv (the JVM reference over
    gen.py's files), harness.sh's hash and #museum meta, run.sh's row (a CP18 row of results.tsv rebuilt), the ET stamp

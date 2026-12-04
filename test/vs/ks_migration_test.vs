@@ -14,7 +14,7 @@
    ks_disable decrypts back, a re-key decrypts under the old key first.
    These deftests pin the DATA semantics, not just the flag: values
    written before the enable must read back identical after it and
-   again after the disable. slab_enc_test.vs (test-xfail/persistence-tiers)
+   again after the disable. slab_enc_test.vs (test/xfail/persistence-tiers)
    pins the flag surface itself.
 
    THE ENABLE IS ITS OWN TOP-LEVEL FORM (U5.1 S3, ruling D5-16, 2026-10-30 17:36 ET: \"in-RAM encryption stays a

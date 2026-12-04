@@ -56,7 +56,7 @@
          (hook/output-bytes ["V 2 1 2 3 4 10446 -" "D 2 1 0 9 74839 3 -"]))))
 
 (def miniature
-  "the VS leg of IMPL-PLAN §4.2's miniature (test-fixtures/build/mini): mini.core, then mini.app requiring it, then an
+  "the VS leg of IMPL-PLAN §4.2's miniature (test/fixtures/build/mini): mini.core, then mini.app requiring it, then an
    edit to mini.core's stamp and the call through mini.app"
   [["eval" "(ns mini.core)"] ["eval" "(defn stamp [] :mini.core/ok)"]
    ["eval" "(ns mini.app (:require [mini.core :as core]))"] ["eval" "(defn go [] (core/stamp))"]
@@ -88,7 +88,7 @@
     (is (not= (hook/unit-digest ["a" "b"]) (hook/unit-digest ["b" "a"])))
     (is (= (hook/unit-digest ["a" "b"]) (hook/unit-digest ["a" "b"]))))
   (testing "labels: the build-gen label of the namespace in the handoff's project, else its name"
-    (let [labels (hook/project-labels "/test-fixtures/build/mini")
+    (let [labels (hook/project-labels "/test/fixtures/build/mini")
           h (hook/open {:on true :cas-root (str root "-l") :builder-digest "b" :labels labels})]
       (is (= "//src/mini:mini.core" (get labels 'mini.core)))
       (is (= "//src/mini:mini.core" (:label (first (hook/plan! h "eval" "(ns mini.core)")))))

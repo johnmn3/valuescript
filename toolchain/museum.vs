@@ -1,5 +1,5 @@
 (ns vs.tool.museum
-  "museum — bench/museum's runner in the language (run.sh, lib/harness.sh, lib/gen.py, lib/peer.py, lib/render.py):
+  "museum — test/perf/museum's runner in the language (run.sh, lib/harness.sh, lib/gen.py, lib/peer.py, lib/render.py):
      vs-aot --host --inherit-env --dir /::/ museum.wasm run <vs-tree> [--sizes \"s m\"] [--sets base|lanes]
             [--only ID-REGEX] [--workers \"1 4\"] [--museum <dir>] [--results <file>] [--data <dir>] [--work <dir>]
      vs-aot --host --inherit-env --dir /::/ museum.wasm gen <brc|sales|log|words> <n> <out>

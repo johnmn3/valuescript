@@ -2,7 +2,7 @@
   "W1-C gate suite for vs.toolchain.build-gen (IMPL-PLAN §5 W1-C): ns-form walk (require lists,
    prefix lists, #? features), per-sister applicability, deps resolved to labels, overrides
    merging with the unknown-label error, and byte-stable regeneration — all over a local fixture
-   (in-test file data; no fixture tree exists under test-fixtures/build/ yet)."
+   (in-test file data; no fixture tree exists under test/fixtures/build/ yet)."
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.toolchain.build-gen :as gen]))

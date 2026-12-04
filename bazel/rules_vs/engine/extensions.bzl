@@ -7,7 +7,7 @@ use_repo(engine, "endive_wasm_jar", "llvm_mingw", "wasmtime_c_api_darwin_arm64",
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive", "http_jar")
 
-# vs-embed's prebuilt wasmtime 45.0.1 c-api, one per target platform. linux: term/hosts/c/build's pin (measured
+# vs-embed's prebuilt wasmtime 45.0.1 c-api, one per target platform. linux: src/term/hosts/c/build's pin (measured
 # 2026-10-30); darwin arm64 and windows x86_64 (mingw): sha256 of the release assets, measured on the box 2026-11-30
 # 7:30 and 7:40 PM ET.
 _WASMTIME_C_API_BUILD = """
@@ -64,7 +64,7 @@ toolchain(
 _WASMTIME = "https://github.com/bytecodealliance/wasmtime/releases/download/v45.0.1/wasmtime-v45.0.1-"
 
 def _engine_impl(_mctx):
-    # The module compiler's pinned Endive jar (spike/chicory-selfhost/pins.sha256; vs-aot --jar's mirrors).
+    # The module compiler's pinned Endive jar (src/engine/pins.sha256; vs-aot --jar's mirrors).
     http_jar(
         name = "endive_wasm_jar",
         sha256 = "3ec07534781714da4ae1e3703b04c552a3f943a31de15fcb58222929a800bfe6",

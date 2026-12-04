@@ -16,7 +16,7 @@ Merging integration into release/r6-examples conflicts only in generated files, 
 producer (`toolchain/build-starlark.vs`, `toolchain/build-gen.vs`) compiled from the merged tree. On the box that tool
 build is a cold compile (the caches were emptied by the 3:57 PM ET restore, and records changed in batch B). It hit
 rc 124 at 600 s three times under the box's load (17:29, 17:39, 18:27 ET; see the ds-lanes mailbox). So the whole re-walk
-runs here: tool builds, regeneration, gen-fresh x2, records, check-examples on ex/hello, ex/lib, ex/caps. The merge result
+runs here: tool builds, regeneration, gen-fresh x2, records, check-examples on docs/examples/hello, docs/examples/lib, docs/examples/caps. The merge result
 goes to a NEW branch of ours. It never pushes main, integration (`claude/zealous-lamport-t99phl`) or
 `bazel-grok/jolt-clj-body-release-2-dx`.
 
@@ -63,9 +63,9 @@ M=$(git rev-parse HEAD); echo "MERGE $M"
 # 6. check-examples on hello/lib/caps (vs-aot + vs-load from the native build; each step under timeout 180)
 A=$R/spike/chicory-selfhost/aot
 mkdir -p $A/out && cc -o $A/out/build $A/build.c && t $A/out/build
-CE(){ t nice $A/out/vs-aot --host --inherit-env --dir /::/ "$VA/check-examples.wasm" "$R" ex/hello ex/lib ex/caps; }
+CE(){ t nice $A/out/vs-aot --host --inherit-env --dir /::/ "$VA/check-examples.wasm" "$R" docs/examples/hello docs/examples/lib docs/examples/caps; }
 CE || { echo "RUN 1 RED (a cold first vs run can exceed 180 s; see HANG-CAPS-VS-RUN.md); RUN 2:"; CE; }
-git status --short ex/ ; git clean -fdxq ex/hello ex/lib ex/caps
+git status --short docs/examples/ ; git clean -fdxq docs/examples/hello docs/examples/lib docs/examples/caps
 # 7. publish the merge on OUR new branch (never main, integration or -dx); else a bundle
 B=release/r6-examples-rewalk-$(git rev-parse --short=10 "$M")
 case "$B" in release/r6-examples-rewalk-*) ;; *) exit 5 ;; esac

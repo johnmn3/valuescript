@@ -13,7 +13,7 @@
 ;; stands, so this file asserts only what Clojure fixes — the persisted value, its order, its comparator, the
 ;; refusal of incomparable keys — and does NOT assert whether (transient sm) is sm (master plan §2 rule 5).
 ;;
-;; Run: VS_TEST_DIR=test-xfail/collections vs test gap_coll_c6
+;; Run: VS_TEST_DIR=test/xfail/collections vs test gap_coll_c6
 (ns gap-coll-c6-sorted-transients-test
   (:require [clojure.test :refer [deftest is testing]]))
 

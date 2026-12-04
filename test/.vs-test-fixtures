@@ -1,0 +1,5 @@
+;; directories of test/ that are other drivers' inputs, not the default suite (vs test walks past them):
+;; test/xfail (scripts/known-gaps), test/hosts (scripts/host-smoke), test/kernels (the eve kernel drivers)
+xfail
+hosts
+kernels

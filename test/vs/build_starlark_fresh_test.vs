@@ -1,6 +1,6 @@
 (ns build-starlark-fresh-test
   "W3-B Wave 3 gate, item 4 — THE FRESHNESS GATE (IMPL-PLAN §4.3): on a scratch copy of the shared miniature
-   (test-fixtures/build/mini, §4.2), the checked-in generated tree goes STALE when a GENERATED file is
+   (test/fixtures/build/mini, §4.2), the checked-in generated tree goes STALE when a GENERATED file is
    hand-edited (a BUILD.bazel line, a keys.edn key), deleted, or joined by a hand-added file under bazel/gen/,
    the stale set names exactly that file, and regeneration (sync-tree!, what build-starlark writes) makes it
    fresh again. vs.toolchain.build-starlark/stale-paths is the Starlark half check-build-gen-fresh prints."
@@ -9,7 +9,7 @@
             [vs.toolchain.build-starlark :as sl]
             [vs.toolchain.session :as session]))
 
-(def mini "test-fixtures/build/mini")
+(def mini "test/fixtures/build/mini")
 (def root (str (or (System/getenv "TMPDIR") "/tmp") "/w3b-fresh-test-" (System/currentTimeMillis)))
 (def build-path "bazel/gen/src/mini/BUILD.bazel")
 

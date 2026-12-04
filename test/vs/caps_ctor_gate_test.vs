@@ -1,7 +1,7 @@
 (ns caps-ctor-gate-test
   "Phase 1 minting gate (IMPL-PLAN section 2): constructor census over
    src/ outside vs.host.* must be clean. The operator tool is
-   tools/caps-ctor-check.vs; this test calls the same library."
+   toolchain/caps-ctor-check.vs; this test calls the same library."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.caps-ctor-check :as cc]))
 
@@ -37,7 +37,7 @@
 
 (deftest src-outside-vs-host-is-clean
   (testing "every listed src/ .vs file is grepped; hits outside vs.host.* fail the gate"
-    (let [paths (cc/read-path-list "tools/caps-ctor-src-files.txt")
+    (let [paths (cc/read-path-list "toolchain/caps-ctor-src-files.txt")
           r (cc/scan-files paths)]
       (is (>= (count paths) 100) (str "expected a src/ list, got " (count paths)))
       (is (= (count paths) (:files r)))

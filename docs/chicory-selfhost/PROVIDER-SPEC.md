@@ -1,6 +1,6 @@
 # Build provider — Stage 4: PROVIDER-SPEC
 
-Lane: `spike/chicory-selfhost` (valuescript). Banked 2026-11-23. Every "§n" below without a file name is
+Lane: `src/engine` (valuescript). Banked 2026-11-23. Every "§n" below without a file name is
 `PROVIDER-SCOPE.md` §n.
 
 A **build dep** is a coordinate that names source plus a build. The tool fetches the source, runs the build through a
@@ -231,9 +231,9 @@ stretch (STATUS.md).
 - **Project.** `emscripten-core/emsdk` @ `a7c80883`, its `bazel/` module, target `//hello-world:hello-world-wasm`,
   flag `--features=wasm_standalone` (§8). That is a real open-source Bazel build, whose CI runs the module under Bazel
   8.x and 9.x.
-- **Declaration.** The P1 example above, in `spike/chicory-selfhost/provider/deps.edn`, beside an ordinary git
+- **Declaration.** The P1 example above, in `src/engine/provider/deps.edn`, beside an ordinary git
   coordinate.
-- **Provider.** `spike/chicory-selfhost/provider/vs-build`, written in Python (tooling is bash or Python, valuescript
+- **Provider.** `src/engine/provider/vs-build`, written in Python (tooling is bash or Python, valuescript
   `CLAUDE.md`). It implements P1's typing, P2's stamp, publication and cache law, and P3's `:bazel` algorithm. It is
   not wired into `vs` (FP1).
 - **Done when:**

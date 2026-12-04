@@ -1,4 +1,4 @@
-# generated from bazel.vs.edn 31e48e2bea0aabbb9bfbc051222845ff8821f180d295c1887be08d657c0d9313 — do not edit
+# generated from bazel.vs.edn 787cb03a6d47ad1e9db408cdb623b9cb870da325352ab42dcb408be80496eb95 — do not edit
 load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
 
 vs_library(

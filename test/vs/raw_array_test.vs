@@ -63,7 +63,7 @@
     (is (= 2.5 (last d)))))
 
 ;; (a seq taken before a store reads the store on the JVM; VS answers the array as it was, on the shipped pair too — a
-;; row of core's seq, not of the array's representation: test-xfail/collections/array_seq_live_test.vs holds it)
+;; row of core's seq, not of the array's representation: test/xfail/collections/array_seq_live_test.vs holds it)
 
 (deftest stores
   (testing "aset answers the value and writes the slot"

@@ -40,7 +40,7 @@ THE IDIOMS (each decoded at every site; found by reading the ports, 2026-11-10):
 THE VERDICT, by the literal's class — decided by what consumes it, never by what it looks like:
   env      getenv's argument; an enc_env_eq name: an env var a launcher or host passes to the guest by name —
            vs/scripts/vs-wasm-leg (GUEST_SWITCHES, kept in scripts/mesh-fast; every `--env NAME=`), vs/hosts/eve-mmap/vs-eve-host.c ("NAME=..."),
-           term/hosts/wasmtime/vs-mesh (os.environ["NAME"] = ...) — or a row of INHERITED_ENV below;
+           src/term/hosts/wasmtime/vs-mesh (os.environ["NAME"] = ...) — or a row of INHERITED_ENV below;
   callee   a name called, tested as a callee or looked up by the link (mkcallv, intern_leaf, sr_name, bw_name,
            ksw_is16, str_is8, cb_sym, lk_bytes16, vars/vr-find-str, a store key read by st_find / st_pfind / lk_legfi):
            a core var (core_vars.vs core-var-table), a core.vs member or program row (prog--<name>[--<n>]), a special
@@ -119,7 +119,7 @@ ALLOW = {
 }
 
 # Kernel switches no launcher forwards by name: the guest reads them only from an INHERITED environment — vs-mesh
-# builds every instance's WASI with inherit_env() (term/hosts/wasmtime/vs-mesh), and a plain `wasmtime --env` caller
+# builds every instance's WASI with inherit_env() (src/term/hosts/wasmtime/vs-mesh), and a plain `wasmtime --env` caller
 # passes them itself. Each row names its reader. (Under `vs run` they never reach the guest: vs-wasm-leg passes only
 # GUEST_SWITCHES and its own --env pairs.)
 INHERITED_ENV = {
@@ -259,8 +259,8 @@ def universes(vsroot, kfiles):
         u.env[nm] = 'GUEST_SWITCHES (scripts/mesh-fast)'
     for nm in re.findall(r'--env "?([A-Za-z_][A-Za-z0-9_]*)=', leg):
         u.env.setdefault(nm, 'vs-wasm-leg --env')
-    for rel, pat, label in (('hosts/eve-mmap/vs-eve-host.c', r'"([A-Z_][A-Z0-9_]*)=%', 'vs-eve-host.c sets it'),
-                            ('term/hosts/wasmtime/vs-mesh', r'os\.environ\["([A-Z_][A-Z0-9_]*)"\]\s*=(?!=)', 'vs-mesh sets it')):
+    for rel, pat, label in (('src/hosts/eve-mmap/vs-eve-host.c', r'"([A-Z_][A-Z0-9_]*)=%', 'vs-eve-host.c sets it'),
+                            ('src/term/hosts/wasmtime/vs-mesh', r'os\.environ\["([A-Z_][A-Z0-9_]*)"\]\s*=(?!=)', 'vs-mesh sets it')):
         p = os.path.join(vsroot, rel)
         if os.path.exists(p):
             for nm in re.findall(pat, slurp(p)):

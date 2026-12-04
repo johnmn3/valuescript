@@ -9,7 +9,7 @@
 // Allocator identity exists in every real instance before the first
 // allocation: boot.vs _start calls alloc_set_current_thread_id(1) for
 // main ("L03 C2: main id at _start"), and the threading hosts pass
-// host id + 1 per worker instance (wasm-threads/mesh.mjs). This
+// host id + 1 per worker instance (toolchain/wasm-threads/mesh.mjs). This
 // harness instantiates kernel.wasm raw (no boot runs), so it performs
 // boot's step itself, exactly as the tree's kernel-direct harnesses
 // do. (An earlier version of this test never established identity, so

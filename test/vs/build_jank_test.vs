@@ -1,6 +1,6 @@
 (ns build-jank-test
   "vs.toolchain.build-jank (Bazel build-out W4-C): the jank leg — declared caps only, Layer-2 proof only.
-   Fixtures: test-fixtures/build/w4c/jank/declared_ok.wasm and over_import.wasm, real wasm32-wasip1 modules
+   Fixtures: test/fixtures/build/w4c/jank/declared_ok.wasm and over_import.wasm, real wasm32-wasip1 modules
    from their .cpp sources (wasi-sdk 24 clang++, the rules_cc shape jank_library uses); over_import adds
    getentropy(), whose random_get import proves wasi:random/random, which the target does not declare.
    Pins: declarations validate through build-model (an unregistered name refuses); the ok module proves inside
@@ -14,7 +14,7 @@
 
 (b/init-bytes!)
 
-(def dir "test-fixtures/build/w4c/jank/")
+(def dir "test/fixtures/build/w4c/jank/")
 (defn- module [f] (slurp-bytes (str dir f)))
 (defn- thrown [f] (try (f) ::none (catch Exception e e)))
 
@@ -69,7 +69,7 @@
 
 ;; ── the jank SOURCE route (W4-C, John t206u 2026-11-29): jank namespaces linked to wasm32-wasip1 against jank's
 ;; AOT runtime built from source (bazel/rules_vs/jank/wasm/README.md). hello_src.wasm = w4c.hello
-;; (test-fixtures/build/w4c/jank/src/w4c/hello.jank), sha256 61a367e9…fe890, prints "jank on wasm: 42" under
+;; (test/fixtures/build/w4c/jank/src/w4c/hello.jank), sha256 61a367e9…fe890, prints "jank on wasm: 42" under
 ;; wasmtime -W exceptions=y; over_import_src.wasm = w4c.over-import, whose one C++ interop call accept(2) lowers to
 ;; sock_accept. The runtime alone proves the 12-capability baseline below.
 

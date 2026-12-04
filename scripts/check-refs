@@ -7,7 +7,7 @@
 #           an <autolink> are not paths)
 #   ENTRY   in the entry documents (ENTRY below: the files CLAUDE.md sends an agent to before it works), every
 #           `backticked` token that is a path rooted at a top-level entry of this tree — spelled as is, or with the
-#           nested spelling's `vs/` prefix — exists, or is a build output git ignores (`spike/…/out/vs`)
+#           nested spelling's `vs/` prefix — exists, or is a build output git ignores (`src/engine/aot/out/vs`)
 #   CONFIG  every root-anchored path in the agent and hook configuration (.claude/settings.json, .mcp.json,
 #           .githooks/*) exists — the class of rot that left a parent repository's .mcp.json pointing both servers at
 #           a deleted tree

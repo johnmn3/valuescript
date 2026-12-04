@@ -1,6 +1,6 @@
 # Chicory self-hosting spike — Stage 1: SCOPE
 
-Lane: `spike/chicory-selfhost` (valuescript). Banked 2026-11-23, written 11:40 AM ET.
+Lane: `src/engine` (valuescript). Banked 2026-11-23, written 11:40 AM ET.
 
 Question this spike answers: can Chicory (pure-Java Wasm runtime) be compiled through ValueScript's TeaVM
 sister into a Wasm module that loads and runs linked VS programs, and in principle runs itself?
@@ -11,7 +11,7 @@ Citation form: `<repo>@<sha>:<path>:<line>`. The four trees cited are pinned in 
 
 | # | gate                                            | result                              | evidence                                                                                                                                                        |
 | - | ----------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | fresh clone, HEAD = base tip                    | **PASS**                            | `git ls-remote origin main` → `6b3cda03e7d2bc451b248bdede1f92b09e81dd3b`; local HEAD the same; branch `spike/chicory-selfhost` cut from it. main has not moved. |
+| 1 | fresh clone, HEAD = base tip                    | **PASS**                            | `git ls-remote origin main` → `6b3cda03e7d2bc451b248bdede1f92b09e81dd3b`; local HEAD the same; branch `src/engine` cut from it. main has not moved. |
 | 2 | TeaVM sister located, from the tree             | **PASS, with a correction** (below) | directory `multi-bodied/teavm/`, build entry `multi-bodied/teavm/build.sh`, carries Clojure 1.12.0 and jzlib 1.1.3 — §1(a)                                      |
 | 3 | Chicory pinned from its own sources             | **PASS, with a correction** (below) | `com.dylibso.chicory:runtime:1.7.5`, `com.dylibso.chicory:wasm:1.7.5`; git tag `1.7.5` = `181f6175ec08d3a08de1bbad8db09b8f20ef271c`                             |
 | 4 | one linked VS program + its wasmtime invocation | **PASS**                            | §0.4                                                                                                                                                            |
@@ -226,7 +226,7 @@ Measured on `p.wasm` (§0.4) with wasm-tools 1.263.0 (`wasm-tools print`) and `W
 
 ## Provenance
 
-- valuescript `spike/chicory-selfhost` @ base `6b3cda03`.
+- valuescript `src/engine` @ base `6b3cda03`.
 - Sister: atom.broker `lane-m/teavm-c1-j6` @ `8023e82ae`.
 - cohost.cljc @ `1db42b2`.
 - Chicory tag `1.7.5` @ `181f6175`.

@@ -6,7 +6,8 @@
 #                             none and is not checked). Once per clone; the hook lives in the repository's hooks
 #                             directory, which every worktree shares.
 #
-# THE SOURCE KEY of a commit: its tracked files outside docs/, bench/, specs/, spike/, toolchain/engine-prebuilt/ and the
+# THE SOURCE KEY of a commit: its tracked files outside docs/, bench/, specs/, spike/, src/engine/ (spike/chicory-selfhost/
+# until the 2026-12-04 cleanup moved it; both stay listed so an older commit keeps its key), toolchain/engine-prebuilt/ and the
 # top level's *.md, hashed (git ls-tree -r <rev> | sha256, 16 hex). build-and-pack.sh keys its tool memo by it and
 # writes it into PIN-<host>.txt, and pin.h carries it per host as ENGINE_PREBUILT_SOURCE_KEY: the sources that host's
 # pack was built from.
@@ -22,7 +23,7 @@
 # a pinned host's pack is of other sources (or names none); the message names the host and both keys. Exit 2: usage.
 set -euo pipefail
 sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
-src_key() { git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' | sha16; }
+src_key() { git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' | sha16; }
 
 if [ "${1:-}" = --key ]; then
   src_key "${2:-HEAD}"

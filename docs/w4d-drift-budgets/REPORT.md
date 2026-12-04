@@ -10,7 +10,7 @@ copy of this report and the gate logs are on the branch under `docs/w4d-drift-bu
 `git ls-remote https://github.com/johnmn3/valuescript.git refs/heads/claude/zealous-lamport-t99phl`
 (13:53 ET) → **9f2bdd2a267590bb09e562c0b310baa91ca47ce8**. Branch `bazel-grok/jolt-clj-body-w4d` was cut
 from that exact sha and pushed first (ls-remote read-back 9f2bdd2a26…). The Wave 3 landing was not yet on
-integration, so the W3 fixture's `test-fixtures/build/mini/bazel.vs.edn` (claude/bazel-w3-fixture
+integration, so the W3 fixture's `test/fixtures/build/mini/bazel.vs.edn` (claude/bazel-w3-fixture
 @ 737114bf78) is not in the base. W4-D adds its own copy of that file, with `:caps`/`:kind`, so expect an
 add/add merge at landing. The content is the W3 file plus additions.
 
@@ -24,17 +24,17 @@ add/add merge at landing. The content is the W3 file plus additions.
 | 2 D2 program | `build_model.vs` `lock-caps-problems`, `caps-diff`, `verify-lock` | A program is never a compile or packaging error. Its gate is the lockfile: `:caps` in `bazel.lock.edn` widening past the budget fails, naming the capability. Target `:kind :library\|:program` (validated, `:build-model/bad-kind`). |
 | 3 gates | `toolchain/check-caps-drift.vs`, `toolchain/check-build-lock.vs` | Tree mode and `--root` mode. Dirs with an `EXPECT-RED` marker (the negative fixtures) are skipped in tree mode and run with `--root`. |
 | 4 lockfile `:caps` | `toolchain/build-lock.vs caps\|verify\|caps-diff` | `caps` is the tool's own write path. It rewrites only a canonical, tool-written lock and REFUSES a hand-edited one. `write` still refuses any existing lock. Headroom is recorded in the lock census `:targets <label> :headroom`. `verify` checks the canonical text, `:generated-digest` against census or bazel.vs.edn, `:caps` = manifest proven sets, module digests, registry names, and the D2 program gate. |
-| 5 fixtures | `test-fixtures/caps-drift/{doctored-build,budget-lib,program-lock}`, `make-fixtures.vs` | Their shapes are asserted in suite: `test/vs/build_drift_test.vs` (43 assertions). |
+| 5 fixtures | `test/fixtures/caps-drift/{doctored-build,budget-lib,program-lock}`, `make-fixtures.vs` | Their shapes are asserted in suite: `test/vs/build_drift_test.vs` (43 assertions). |
 
 ## Gate (measured on the grok box at 14:29–14:33 ET, wasmtime 45.0.1; logs/gate-run.txt)
 
-- **(a) done.** Doctored module = `toolchain/fixtures/hello.wasm` plus one spliced import. `build-proof --package test-fixtures/caps-drift/doctored-build` → exit 1:
+- **(a) done.** Doctored module = `toolchain/fixtures/hello.wasm` plus one spliced import. `build-proof --package test/fixtures/caps-drift/doctored-build` → exit 1:
   `build-proof: FAIL drift: //fx:doctored leg :vs proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set — proven ⊄ inferred`
 - **(b) done, both D2 shapes, distinctly.**
-  - Library: `build-proof --package test-fixtures/caps-drift/budget-lib` → exit 1 at analysis, before any module is read:
+  - Library: `build-proof --package test/fixtures/caps-drift/budget-lib` → exit 1 at analysis, before any module is read:
     `build-proof: FAIL build-model: compile error: library //fx:lib leg :vs infers wasi:sockets/tcp outside its declared :caps budget ["wasi:cli/stdout"] — D2: a library over budget is a hard compile error`
   - Program: `build-proof --package …/program-lock` → exit 0 (not a compile error). `build-lock caps` → exit 0. `build-lock verify` → exit 1:
-    `build-lock: FAIL test-fixtures/caps-drift/program-lock/bazel.lock.edn: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp`
+    `build-lock: FAIL test/fixtures/caps-drift/program-lock/bazel.lock.edn: D2 program gate: //fx:prog leg :vs :caps widens past its declared budget with wasi:sockets/tcp`
     `caps-diff` against the budget-only lock prints `caps + //fx:prog :vs wasi:sockets/tcp`, then the same FAIL.
 - **(c) done.**
   - Green over the tree:
@@ -42,7 +42,7 @@ add/add merge at landing. The content is the W3 file plus additions.
     `check-build-lock: GREEN .: 2 lockfiles verify · 3 EXPECT-RED fixture dirs skipped`
   - On a checkout without the miniature's built :vs modules, the drift check reads 358 artifacts with 3 legs manifest-only, still GREEN.
   - Red on fixtures: `check-caps-drift --root …/doctored-build` → exit 1, `RED … //fx:doctored :vs: drift — proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set` (plus `no proven set on file`). `check-build-lock --root …/program-lock` → exit 1, with the D2 line above. A hand-edited lock (scratch copy) gives `build-lock caps` REFUSED and `check-build-lock` RED `not the canonical text of its data`.
-- **(d) done for the legs as they stand. Every leg except :vs is FIXTURE-STATED; see below.** `test-fixtures/build/mini/bazel.lock.edn` `:caps`:
+- **(d) done for the legs as they stand. Every leg except :vs is FIXTURE-STATED; see below.** `test/fixtures/build/mini/bazel.lock.edn` `:caps`:
 
 | Target | Leg | Proven (shipped) | Headroom | Source of the set |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ Plans read without changes from `toby/bazel-plan` @ bd9325cd0ae0a4053fcd3e3d6dd1
 | C9 | Capability naming | §1.1 registry: 35 names (30 standard + 3 provisional + 3 `vsx:`), unversioned strings. Version pin only at WIT emission (§5.2). | Every name is checked against `src/vs/cap.vs`. The proof strips `@version`. | **Conforms.** The §1.1 registry and the base's `vs.cap` registry are identical (scripted diff: 35 = 35, no differences). |
 | C10 | Bazel IMPL-PLAN changes 5334ddf6b9 → bd9325cd0a | Objective paragraph (VS linker, link-latency gate open), rules_vs as a directory in valuescript, W5-A bazel-remote HELD. | None of these touch W4-D. | **No action.** W4-D builds no remote-cache or tier-3 dependency. |
 
-Fixes: `src/vs/toolchain/build_model.vs` (C2, C3), `test-fixtures/caps-drift/doctored-build/bazel.vs.edn` (budget declared), `test-fixtures/build/mini/bazel.vs.edn` (`:rule :glojure_program` / `:rule :jank_library`), and `test/vs/build_drift_test.vs` (new `library-without-budget-is-a-compile-error`). The miniature lock's `:caps` is unchanged; only `:generated-digest` was re-stamped (config edit).
+Fixes: `src/vs/toolchain/build_model.vs` (C2, C3), `test/fixtures/caps-drift/doctored-build/bazel.vs.edn` (budget declared), `test/fixtures/build/mini/bazel.vs.edn` (`:rule :glojure_program` / `:rule :jank_library`), and `test/vs/build_drift_test.vs` (new `library-without-budget-is-a-compile-error`). The miniature lock's `:caps` is unchanged; only `:generated-digest` was re-stamped (config edit).
 
 Re-run after the fixes (VS_ENGINE=wasmtime, wasmtime 45.0.1):
 - Suites: build_drift 51/0, build_model 51/0, build_proof 19/0, build_engine 135/0, wave2_gate 19/0 (logs/suites-conformance.txt).
@@ -209,7 +209,7 @@ I read all three branches without changing them, through detached worktrees.
 - Decision needed: either (i) accept "observed" for shared-runtime legs, or (ii) require ceiling ⊆ budget. (ii) needs a narrower runtime or a grant-restricted runtime world (capability plan §5/§6).
 
 ### Notes (provenance; no lane defect claimed)
-- **W4-B `lpy-prove --mini`** finds its source only with a cwd preopen. Under `--dir /::/` it fails with `build-tags-py: missing source test-fixtures/build/mini/py/mini_paths.py`; it passes with `--dir .::. --dir /::/`. Provenance: w4b-ro @ 733f486577, wasmtime 45.0.1, compiled with `bin/vs compile`.
+- **W4-B `lpy-prove --mini`** finds its source only with a cwd preopen. Under `--dir /::/` it fails with `build-tags-py: missing source test/fixtures/build/mini/py/mini_paths.py`; it passes with `--dir .::. --dir /::/`. Provenance: w4b-ro @ 733f486577, wasmtime 45.0.1, compiled with `bin/vs compile`.
 - **W4-A `teavm_gate.vs`** gives FileNotFound for an absolute module path outside its tree under the same flags. A relative path inside the tree passes.
 - Both match W4-D's own errno 44 seen at 14:10 ET with `--dir /::/`. That points at the guest's path resolution in the runner rather than either lane. Not reproduced further.
 
@@ -226,7 +226,7 @@ Implemented on `bazel-grok/jolt-clj-body-w4d`:
 - **check-caps-drift:** on a shared-runtime leg it prints the same red line, which includes the leg, the extra capabilities and the runtime digest.
   - If a checkout has no runtime module, and the record on file is an observed-set (`:proof :observed`) row, the gate is red instead of trusting it.
 - **verify-lock** (`build-lock verify`, `check-build-lock`): red on any manifest row that stands on an observed set.
-- **Negative fixture `test-fixtures/caps-drift/shared-runtime/` (EXPECT-RED):** W4-B's //:mini_paths with its 5-name budget and inferred set, on `python-imports.wasm`. That module is python.wasm's import section extracted by `make-fixtures.vs`: the 42 preview1 functions, which prove the same 14 interfaces.
+- **Negative fixture `test/fixtures/caps-drift/shared-runtime/` (EXPECT-RED):** W4-B's //:mini_paths with its 5-name budget and inferred set, on `python-imports.wasm`. That module is python.wasm's import section extracted by `make-fixtures.vs`: the 42 preview1 functions, which prove the same 14 interfaces.
 - **Tests:** `shared-runtime-leg-is-proven-on-the-runtimes-full-reach`, `mini-paths-fails-on-pythons-full-reach` (asserts the shape: `:build-proof/drift`, label, leg, the 9 extras exactly, the message with digest 739110bc…, and the first import `args_get`), and `lock-verify-refuses-an-observed-set-record`.
 
 **Result: //:mini_paths fails, as expected.** There is no fake green.
@@ -235,10 +235,10 @@ Implemented on `bazel-grok/jolt-clj-body-w4d`:
 ```
 build-proof: FAIL drift: //:mini_paths leg :lpy on shared runtime sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00 reaches 9 capabilities outside its inferred set: wasi:cli/environment (import wasi_snapshot_preview1/args_get, wasi_snapshot_preview1/args_sizes_get, wasi_snapshot_preview1/environ_get, wasi_snapshot_preview1/environ_sizes_get); wasi:cli/exit (import wasi_snapshot_preview1/proc_exit); wasi:cli/stderr (import wasi_snapshot_preview1/fd_write); wasi:cli/stdin (import wasi_snapshot_preview1/fd_read); wasi:cli/stdout (import wasi_snapshot_preview1/fd_write); wasi:io/poll (import wasi_snapshot_preview1/poll_oneoff, wasi_snapshot_preview1/sched_yield); wasi:random/random (import wasi_snapshot_preview1/random_get); wasi:sockets/tcp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown); wasi:sockets/udp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown) — proven (the runtime's full import reach) ⊄ inferred
 build-lock: FAIL …/test-fixtures/build/mini/bazel.lock.edn: caps //:mini_paths :lpy recorded on its OBSERVED set on shared runtime sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00 — superseded: proven is the runtime's full import reach (ruling 2026-11-29 6:04 PM ET); re-run build-proof --package
-check-caps-drift: RED test-fixtures/build/mini //:mini_paths :lpy: drift: //:mini_paths leg :lpy on shared runtime sha256 739110bc…(same 9 capabilities and imports as above) — proven (the runtime's full import reach) ⊄ inferred
-check-caps-drift: RED test-fixtures/build/mini //:mini_paths :lpy: the proven set on file ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] is not the module's fresh proof [14 names]
+check-caps-drift: RED test/fixtures/build/mini //:mini_paths :lpy: drift: //:mini_paths leg :lpy on shared runtime sha256 739110bc…(same 9 capabilities and imports as above) — proven (the runtime's full import reach) ⊄ inferred
+check-caps-drift: RED test/fixtures/build/mini //:mini_paths :lpy: the proven set on file ["wasi:clocks/wall-clock" "wasi:filesystem/types" "wasi:io/streams"] is not the module's fresh proof [14 names]
 check-caps-drift: RED .: 363 wasm artifacts · 1 caps roots, 8 legs (0 manifest-only) · 4 EXPECT-RED fixture dirs skipped (2 finding(s))
-check-build-lock: RED test-fixtures/build/mini: caps //:mini_paths :lpy recorded on its OBSERVED set on shared runtime sha256 739110bc… — superseded …
+check-build-lock: RED test/fixtures/build/mini: caps //:mini_paths :lpy recorded on its OBSERVED set on shared runtime sha256 739110bc… — superseded …
 check-build-lock: RED .: 1 of 2 lockfiles fail
 ```
 - **Other legs:** the remaining 7 legs are unchanged and have no drift. Packaging stops at the first failing leg, so none of them were re-packaged in this run; their 17:43 ET results stand, and `check-caps-drift` re-proved all 8 legs fresh with only `:lpy` red.
@@ -297,7 +297,7 @@ What this means for the gates: a runtime or leg that is unmapped (it has no prov
   - It is red with **UNMAPPED** for any target in bazel.vs.edn, or any leg in caps.inferred.edn, that has no module or runtime.
   - It also fixes `norm` for a `../` runtime path at a root.
 - **`verify-lock`** (`build-lock verify`, `check-build-lock`): any manifest row whose `:status` is not `:proven` is a problem, reported with the same UNPROVEN/OVER-GRANT line.
-- **Fixtures** (`test-fixtures/caps-drift/`):
+- **Fixtures** (`test/fixtures/caps-drift/`):
   - `shared-runtime` (EXPECT-RED): unenforced default grant, UNPROVEN.
   - `shared-runtime-enforced` (GREEN): ceiling 14 > budget 5, enforced grant = budget, proven = the 5.
   - `shared-runtime-wide-grant` (EXPECT-RED): grant adds `wasi:sockets/tcp`, OVER-GRANT.
@@ -326,9 +326,9 @@ What this means for the gates: a runtime or leg that is unmapped (it has no prov
 ```
 build-proof: UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 739110bcce69adef1cfb2f8776ca98284848ba58b3a208d21140daaa87dcfa00: its ceiling (full import reach) exceeds its budget by 9 capabilities: wasi:cli/environment (import wasi_snapshot_preview1/args_get, wasi_snapshot_preview1/args_sizes_get, wasi_snapshot_preview1/environ_get, wasi_snapshot_preview1/environ_sizes_get); wasi:cli/exit (import wasi_snapshot_preview1/proc_exit); wasi:cli/stderr (import wasi_snapshot_preview1/fd_write); wasi:cli/stdin (import wasi_snapshot_preview1/fd_read); wasi:cli/stdout (import wasi_snapshot_preview1/fd_write); wasi:io/poll (import wasi_snapshot_preview1/poll_oneoff, wasi_snapshot_preview1/sched_yield); wasi:random/random (import wasi_snapshot_preview1/random_get); wasi:sockets/tcp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown); wasi:sockets/udp (import wasi_snapshot_preview1/sock_accept, wasi_snapshot_preview1/sock_recv, wasi_snapshot_preview1/sock_send, wasi_snapshot_preview1/sock_shutdown) — spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams"] not enforced (:enforced false): not a passing leg until the cohost harness (or W6 check-world!/Roots) enforces ceiling ∩ grant ⊆ budget (John 6:04/6:24 PM ET + Coordinator 6:15 PM ET)
 build-lock: FAIL …/test-fixtures/build/mini/bazel.lock.edn: UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 739110bc…(same line)
-check-caps-drift: RED test-fixtures/build/mini //:mini_paths :lpy: UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 739110bc…(same line)
+check-caps-drift: RED test/fixtures/build/mini //:mini_paths :lpy: UNPROVEN //:mini_paths leg :lpy on shared runtime sha256 739110bc…(same line)
 check-caps-drift: RED /workspace/bazel-vs-impl/lanes/drift-budgets/vs/.: 363 wasm artifacts · 2 caps roots, 9 legs (0 manifest-only) · 5 EXPECT-RED fixture dirs skipped (1 finding(s))
-check-build-lock: RED test-fixtures/build/mini: UNPROVEN //:mini_paths leg :lpy …(same line)
+check-build-lock: RED test/fixtures/build/mini: UNPROVEN //:mini_paths leg :lpy …(same line)
 check-build-lock: RED .: 1 of 2 lockfiles fail
 build-proof: OVER-GRANT //:mini_paths leg :lpy on shared runtime sha256 a372cabcef7fa355f451e9032f3b5eac5f585f62280927096cb55e968b0a5d7c: its spawn grant ["wasi:clocks/monotonic-clock" "wasi:clocks/wall-clock" "wasi:filesystem/preopens" "wasi:filesystem/types" "wasi:io/streams" "wasi:sockets/tcp"] is wider than its budget by ["wasi:sockets/tcp"] — red: the harness may only grant a lib its declared needs (John 6:24 PM ET)
 build-proof: FAIL UNMAPPED //:unmapped_lib: no module or runtime for its full-reach proof in caps.modules.edn (nothing runs in VS without its capabilities mapped)
@@ -383,10 +383,10 @@ So the earlier note "Toby's ruling pending through the Coordinator" no longer ap
 - No W4-D source changed.
 - Sibling-side files touched by the merge: `.gitignore`, `bazel.vs.edn`, `build/targets.edn` and `toolchain/check-build-gen-fresh.vs`, plus W4-B's lpy-grant/lpy-narrow tools, fixtures, evidence and `test/vs/lpy_narrow_test.vs`.
 
-**Flip:** `b660be3485` changes //:mini_paths :lpy in `test-fixtures/build/mini/caps.modules.edn`.
+**Flip:** `b660be3485` changes //:mini_paths :lpy in `test/fixtures/build/mini/caps.modules.edn`.
 - `:runtime "out/lpy/python.narrowed.wasm"` (aa68165b…).
 - `:grant {:caps <the 5-name budget> :enforced true :enforcer "W4-B claude/bazel-w4-basilisp-grant @ 3ce74e7d8d: lpy-narrow … narrowed python.wasm aa68165b… — ungranted preview1 imports internalized as in-module stubs, absent from the import section — run by lpy_action.sh under the 5-name spawn grant"}`.
-- `.gitignore` keeps `test-fixtures/build/mini/out/` ignored, because the merge re-included `test-fixtures/build/`.
+- `.gitignore` keeps `test/fixtures/build/mini/out/` ignored, because the merge re-included `test/fixtures/build/`.
 - The rehearsal python.wasm (739110bc…) was moved out of `mini/out/`. Its 14-interface ceiling stays on file in W4-B's evidence.
 - The census commit adds `caps.proof.edn`, `bazel.lock.edn` and the regenerated `build/proof.edn`. The tree census gains the 7 W4-B wasm files from the merge and `caps-drift/shared-runtime/python-imports.wasm`, with 0 unknown imports.
 
@@ -397,11 +397,11 @@ build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library
   (exit 0)
 build-lock: :caps <- caps.proof.edn (8 targets, 8 legs) -> …/mini/bazel.lock.edn   (exit 0)
 build-lock: PASS …/mini/bazel.lock.edn   (exit 0)
-check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file   (exit 0)
+check-caps-drift: GREEN test/fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file   (exit 0)
 check-caps-drift: GREEN …/vs/.: 370 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped   (exit 0, after the census)
-check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file   (clean checkout, exit 0)
-check-build-lock: PASS test-fixtures/build/mini (8 targets with :caps, 8 legs) · GREEN test-fixtures/build/mini   (exit 0)
-check-build-lock: PASS . (0 targets with :caps, 0 legs) · PASS test-fixtures/build/mini (8 targets with :caps, 8 legs) · GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped   (exit 0)
+check-caps-drift: GREEN test/fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file   (clean checkout, exit 0)
+check-build-lock: PASS test/fixtures/build/mini (8 targets with :caps, 8 legs) · GREEN test/fixtures/build/mini   (exit 0)
+check-build-lock: PASS . (0 targets with :caps, 0 legs) · PASS test/fixtures/build/mini (8 targets with :caps, 8 legs) · GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped   (exit 0)
 ```
 - Before the census, the tree gate was red on the 7 new W4-B wasm files: "wasm artifact with no proven set on file". That is W4-D's census, and it was fixed at the producer.
 - Fixtures behave as before: shared-runtime is UNPROVEN, shared-runtime-enforced is GREEN, wide-grant is OVER-GRANT, and unmapped is UNMAPPED.
@@ -432,7 +432,7 @@ John, 8:58 PM ET: "Clean up after yourself. Then finish your work."
 - **Kept:**
   - `lanes/drift-budgets/tools` (24 MB), the compiled gate tools the runs use.
   - `vs/` (the work worktree).
-  - `test-fixtures/build/mini/out/` (gitignored): the built legs and the narrowed runtime copy, 7 MB.
+  - `test/fixtures/build/mini/out/` (gitignored): the built legs and the narrowed runtime copy, 7 MB.
 - **None found:** W4-D bazel output bases, caches, or processes. W4-D never ran Bazel.
 - **Not touched, outside W4-D:** `/var/tmp/w3a-venue-bazel` (4.2 GB) belongs to this seat's earlier W3-A lane. Its bazel-out is 1.3 GB, under the 2 GB budget; the rest is three read-only trees.
 - Both `git status` results are clean: the work branch and the mailbox clone.
@@ -457,10 +457,10 @@ The narrowed python.wasm stays out of git, as W4-B decided. The //:mini_paths en
 ```
 build-proof: PACKAGED 8 legs of 8 targets · drift holds on every leg · library budgets hold (program legs: lockfile gate)   (exit 0; :lpy ceiling 4 ∩ grant 5 = 4, :enforced true, PROVEN)
 build-lock: :caps <- caps.proof.edn (8 targets, 8 legs) · build-lock: PASS …/mini/bazel.lock.edn
-check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file
+check-caps-drift: GREEN test/fixtures/build/mini: 8 legs (0 manifest-only), drift holds, every proven set on file
 check-caps-drift: GREEN …/vs/.: 370 wasm artifacts, all with a proven set on file · 2 caps roots, 9 legs (0 manifest-only), drift holds · 6 EXPECT-RED fixture dirs skipped
-check-caps-drift: GREEN test-fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file   (clean checkout)
-check-build-lock: GREEN test-fixtures/build/mini · check-build-lock: GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
+check-caps-drift: GREEN test/fixtures/build/mini: 8 legs (8 manifest-only), drift holds, every proven set on file   (clean checkout)
+check-build-lock: GREEN test/fixtures/build/mini · check-build-lock: GREEN .: 2 lockfiles verify · 6 EXPECT-RED fixture dirs skipped
 build-proof: FAIL missing runtime out/lpy/python.narrowed.wasm of //:mini_paths leg :lpy (not in git) — produce it with W4-B lpy-narrow (…3ce74e7d8d…) from input sha256 739110bc…; expected sha256 aa68165b…   (runtime removed on purpose)
 (a) build-proof: FAIL drift: //fx:doctored leg :vs proves wasi:http/outgoing-handler (import wasi:http/outgoing-handler@0.2.0/handle) outside its inferred set — proven ⊄ inferred
 (b) build-proof: FAIL build-model: compile error: library //fx:lib leg :vs infers wasi:sockets/tcp outside its declared :caps budget ["wasi:cli/stdout"] — D2: a library over budget is a hard compile error

@@ -65,7 +65,7 @@
 ;; module and keeps both warm. The digests are b/file-sha's, kept by stat signature (THE DIGEST KEPT): a warm lookup
 ;; stats the builder and reads one small file, it does not hash 19 MB. The implicit images (landed beside the pair, or
 ;; this box's dev image) are named by the builder's digest already, and the `session-image=` switch carries the rest.
-;; MEASURED before (PERF-SCOREBOARD.md §8, Perf-C 2026-11-30 3:24–3:28 AM ET): scripts/mesh-fast's run cache, keyed by
+;; MEASURED before (docs/PERF-SCOREBOARD.md §8, Perf-C 2026-11-30 3:24–3:28 AM ET): scripts/mesh-fast's run cache, keyed by
 ;; tree and program, served the first compile to every later run that named another builder (VALUESCRIPT_PATH) or
 ;; session image (VS_CLI_SESSION_IMAGE): runs meant for a probe pair measured the shipped pair's module.
 (defn run-cache-key
@@ -477,11 +477,11 @@
 ;; ── THE RUN'S WORKERS (the multi-threaded run every program run of `vs` is; see mesh-run) ─────────────────────────
 ;; The program compiled with THE MESH LINK's threads module beside it (VS_LINK_MESH=1: the link writes
 ;; <stem>.threads.wasm and its .tcb.json) and run by the native embedder, vs-embed-native (aot/build.c builds it beside
-;; the launcher), on one shared memory, a worker a core. wasm-threads/transform.py (Python) is not run: a build whose link
+;; the launcher), on one shared memory, a worker a core. toolchain/wasm-threads/transform.py (Python) is not run: a build whose link
 ;; writes no threads module is an error. mesh-host-argv's other hosts (the C embedder over wasmtime, node) are the
 ;; embedders' interfaces for the wasmtime leg and the tests, not a choice the CLI offers.
 
-(defn- embed-dir [ctx] (str (:vsroot ctx) "/term/hosts/c"))
+(defn- embed-dir [ctx] (str (:vsroot ctx) "/src/term/hosts/c"))
 
 (defn- native-embedder
   "vs-embed-native, beside the native launcher (aot/build.c builds both)."
@@ -490,19 +490,19 @@
 
 (defn mesh-host-argv
   "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
-   `--`. embed (the default) is the native embedder, vs-embed-native mesh (spike/chicory-selfhost/aot: vs-embed mesh's
-   protocol over the module's native object); wasmtime is the C embedder over wasmtime's C library, term/hosts/c/vs-embed
-   mesh (the bash's embed host; the Python host vs-mesh that named it is retired); node is wasm-threads/mesh.mjs."
+   `--`. embed (the default) is the native embedder, vs-embed-native mesh (src/engine/aot: vs-embed mesh's
+   protocol over the module's native object); wasmtime is the C embedder over wasmtime's C library, src/term/hosts/c/vs-embed
+   mesh (the bash's embed host; the Python host vs-mesh that named it is retired); node is toolchain/wasm-threads/mesh.mjs."
   [ctx host threads workers args]
   (let [tail (if (seq args) (into ["--"] args) [])
         w (str workers)]
     (case host
-      "node" (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
+      "node" (into ["node" (str (:vsroot ctx) "/toolchain/wasm-threads/mesh.mjs") threads "--workers" w] tail)
       "wasmtime" (into [(str (embed-dir ctx) "/vs-embed") "mesh" threads "--workers" w] tail)
       (into [(native-embedder ctx) "mesh" threads "--workers" w] tail))))
 
 (defn embed-build!
-  "term/hosts/c/build --if-stale: true when vs-embed exists and no source beside it (a .c file, `build`) is newer, else
+  "src/term/hosts/c/build --if-stale: true when vs-embed exists and no source beside it (a .c file, `build`) is newer, else
    when it is built now — cc against the wasmtime C API (WASMTIME_C_API, else ~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-
    linux-c-api), written beside and renamed into place, `built …` on stderr as the bash's build says it. false, the
    reason on stderr, when it cannot be."
@@ -516,7 +516,7 @@
       (let [api (or (env ctx "WASMTIME_C_API") (str (env ctx "HOME") "/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api"))
             lib (str api "/lib/libwasmtime.a")]
         (if-not (fs/file? lib)
-          (do (b/errln! ctx (str "vs: the wasmtime C API is absent (" lib "): term/hosts/c/build fetches its release once; the native front does not"))
+          (do (b/errln! ctx (str "vs: the wasmtime C API is absent (" lib "): src/term/hosts/c/build fetches its release once; the native front does not"))
               false)
           (let [tmp (str e "." (fs/unique))
                 r (h/proc-run ["cc" "-O2" "-Wall" "-Wextra" "-Wno-unused-parameter" (str "-I" api "/include") "-o" tmp
@@ -704,7 +704,7 @@
   [ctx file workers args capture]
   (let [no-mt (fn [why] (die (str "vs: cannot run " file " multi-threaded: " why) 70))]
     (when-not (fs/file? (native-embedder ctx))
-      (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): spike/chicory-selfhost/aot/out/build")))
+      (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): src/engine/aot/out/build")))
     (let [abs (fs/abs-file (:pwd ctx) file)
           base (fs/basename file)
           stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)]
@@ -728,7 +728,7 @@
 
 ;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
 ;; edit_compile caches each compiled UI/host program once per key in <cache>/vs-edit. For `inspect`, inspect-program
-;; compiles inspect/dashboard.vs (over THE SERVED STREAM) and inspect-run launches inspect/launch.vs natively (no python3);
+;; compiles src/inspect/dashboard.vs (over THE SERVED STREAM) and inspect-run launches src/inspect/launch.vs natively (no python3);
 ;; eve's network itself is bb's (`bb net:local`), started by the host. For `edit`, edit-run launches vs-term, or serve.vs
 ;; on vs-aot --host (`--browser` / `--dom`).
 
@@ -765,10 +765,10 @@
            (b/warm-natives! ctx)
            ;; .building.wasm is deterministic (not a timestamp): vs-aot's module name and the packed
            ;; prebuilt lookup must match the client's (John 2026-12-01: repl-<key>.<ts>-2.wasm compiled 1273 files).
-           ;; THE SOURCE MAP NAMES THE PROGRAM AS THE TREE DOES (repl/host.vs; its libraries' entries already read
+           ;; THE SOURCE MAP NAMES THE PROGRAM AS THE TREE DOES (src/repl/host.vs; its libraries' entries already read
            ;; src/vs/…), not as the output's folder reaches it: that folder is this user's cache, so every machine's
            ;; module differed. MEASURED before (2026-12-02 11:26-11:31 PM ET, 70eb378ed41, linux-x86_64, one tree):
-           ;; repl/host.vs compiled into a fresh cache was 4,504,161 B against the pack's 4,504,141 B and repl/repl.vs
+           ;; src/repl/host.vs compiled into a fresh cache was 4,504,161 B against the pack's 4,504,141 B and src/repl/repl.vs
            ;; 15,435,465 B against 15,435,445 B, the first byte apart the map's "../../../home/user/wt-f28/repl/host.vs";
            ;; another sha is another vs-aot key, so the pack's object missed (John's Mac: 60 of 1,339 C files, 148 s).
            (let [tmp (str cache "/" stem "-" key ".building.wasm")
@@ -793,29 +793,29 @@
   (let [port (or (:port options) "0")
         open (if (:no-open options) [] ["--open"])
         served [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" serve
-                (str (:vsroot ctx) "/term/hosts/browser") edit port]
+                (str (:vsroot ctx) "/src/term/hosts/browser") edit port]
         names (str (if (str/ends-with? edit ".debug.wasm")
                      (.slice edit 0 (- (.-length edit) (.-length ".debug.wasm")))
                      (.slice edit 0 (- (.-length edit) (.-length ".wasm"))))
                    ".names")]
     (cond
-      (:dom options) (into served (concat ["--project" file "--css" (str (:vsroot ctx) "/veil/src/veil/app/veil.css")] open))
+      (:dom options) (into served (concat ["--project" file "--css" (str (:vsroot ctx) "/src/edit/src/veil/app/veil.css")] open))
       (:browser options) (into served (concat ["--file" file] open))
-      :else [(str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/vs-term")
+      :else [(str (:vsroot ctx) "/src/engine/aot/out/vs-term")
              "--names" names "--dir" (str (fs/dirname file) "::/") edit (fs/basename file)])))
 
 (defn repl-host-argv
-  "launch_repl's exec: the REPL's host (repl/host.vs compiled: `host`) on vs-aot with the bridge and the terminal on,
-   over the engine (repl/repl.vs compiled, or VS_REPL_ENGINE: `engine`), VS's library sources its classpath's tail."
+  "launch_repl's exec: the REPL's host (src/repl/host.vs compiled: `host`) on vs-aot with the bridge and the terminal on,
+   over the engine (src/repl/repl.vs compiled, or VS_REPL_ENGINE: `engine`), VS's library sources its classpath's tail."
   [ctx host engine]
   [(b/aot ctx) "--host" "--term" "--inherit-env" "--dir" "/::/" host (b/aot ctx)
    (str (:vsroot ctx) "/src") "--engine" engine])
 
 (defn edit-program
-  "edit_program: veil/edit.vs linked once per key into <cache>/vs-edit; with `debug?` true, its .names attached as
+  "edit_program: src/edit/edit.vs linked once per key into <cache>/vs-edit; with `debug?` true, its .names attached as
    <stem>.debug.wasm. Its path."
   [ctx debug?]
-  (let [src (str (:vsroot ctx) "/veil/edit.vs")]
+  (let [src (str (:vsroot ctx) "/src/edit/edit.vs")]
     (when-not (fs/file? src)
       (die (str "edit: the editor's program is absent: " src) 3))
     (let [out (edit-compile ctx src "edit" "vs edit: compiling the editor"
@@ -833,10 +833,10 @@
         out))))
 
 (defn edit-page
-  "edit_page: THE VEIL PAGE (veil/src/veil/app/page.vs over the CLJS shims) linked once per key into <cache>/vs-edit;
+  "edit_page: THE VEIL PAGE (src/edit/src/veil/app/page.vs over the CLJS shims) linked once per key into <cache>/vs-edit;
    its path."
   [ctx]
-  (let [veil-src (str (:vsroot ctx) "/veil/src")
+  (let [veil-src (str (:vsroot ctx) "/src/edit/src")
         src (str veil-src "/veil/app/page.vs")]
     (when-not (fs/file? src)
       (die (str "edit: Veil's page is absent: " src " (`vs edit --browser` serves the text editor)") 3))
@@ -848,10 +848,10 @@
                     [(:pre-text comp)]))))
 
 (defn serve-program
-  "serve_program: the browser host's server (term/hosts/browser/serve.vs) linked once per key into <cache>/vs-edit;
+  "serve_program: the browser host's server (src/term/hosts/browser/serve.vs) linked once per key into <cache>/vs-edit;
    its path."
   [ctx]
-  (let [src (str (:vsroot ctx) "/term/hosts/browser/serve.vs")]
+  (let [src (str (:vsroot ctx) "/src/term/hosts/browser/serve.vs")]
     (when-not (fs/file? src)
       (die (str "edit: the browser host's server is absent: " src) 3))
     (edit-compile ctx src "serve" "vs edit: compiling the browser host's server"
@@ -862,18 +862,18 @@
    and serve.vs (`--browser` / `--dom`), then run the host with stdio inherited; its exit code."
   [ctx file options]
   (let [root (:vsroot ctx)
-        nterm (str root "/spike/chicory-selfhost/aot/out/vs-term")
+        nterm (str root "/src/engine/aot/out/vs-term")
         naot (b/aot ctx)
         abs (fs/abs-file (:pwd ctx) file)]
     (b/check-env* ctx)
     (when-not (and (fs/file? nterm) (fs/file? naot))
       (die (str "edit: the native hosts are not built (" nterm ", " naot "): cc -o "
-                root "/spike/chicory-selfhost/aot/out/build " root "/spike/chicory-selfhost/aot/build.c && "
-                root "/spike/chicory-selfhost/aot/out/build") 4))
+                root "/src/engine/aot/out/build " root "/src/engine/aot/build.c && "
+                root "/src/engine/aot/out/build") 4))
     (let [argv (cond
                  (:dom options)
                  (let [wasm (edit-page ctx)
-                       _ (b/errln! ctx "vs edit --dom: Veil's page runs out of memory within a few dozen keystrokes on a real file — measured 2026-10-13: the 40th on the 141-line veil/src/veil/app/page.vs, none in the 80 tried on a 5-line file (a compiled program has no collector: vs/term/SCOPE-DECISIONS.md, decision 9); Ctrl+S saves, and what is unsaved is lost then")
+                       _ (b/errln! ctx "vs edit --dom: Veil's page runs out of memory within a few dozen keystrokes on a real file — measured 2026-10-13: the 40th on the 141-line src/edit/src/veil/app/page.vs, none in the 80 tried on a 5-line file (a compiled program has no collector: vs/term/SCOPE-DECISIONS.md, decision 9); Ctrl+S saves, and what is unsaved is lost then")
                        srv (serve-program ctx)]
                    (edit-host-argv ctx {:edit wasm :serve srv :file abs :options options}))
                  (:browser options)
@@ -886,9 +886,9 @@
       (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
 
 (defn inspect-program
-  "inspect_program: the dashboard (inspect/dashboard.vs) linked, once per key, into the edit cache; its path."
+  "inspect_program: the dashboard (src/inspect/dashboard.vs) linked, once per key, into the edit cache; its path."
   [ctx]
-  (let [src (str (:vsroot ctx) "/inspect/dashboard.vs")]
+  (let [src (str (:vsroot ctx) "/src/inspect/dashboard.vs")]
     (when-not (fs/file? src)
       (die (str "inspect: the dashboard's program is absent: " src) 3))
     ;; the dashboard composes the vendored eve: THE SERVED STREAM serves it (build.vs eve-stream-decide) — eve's records,
@@ -908,8 +908,8 @@
 (defn inspect-run
   "cli_inspect: `vs inspect` — the SIMULATOR (INSPECT-SIMULATOR-PLAN U6, John 2026-11-26: \"vs inspect is a simulator
    launcher … pure vs … an atom broker, a blob broker, and one or more runtimes hosting threads\"; no bb, no Python):
-   check env; compile the dashboard, its host (inspect/launch.vs) and the simulator's programs — inspect/cf_sim.vs (the
-   Cloudflare side: Worker and Durable Objects), inspect/blob_broker.vs (the object store), inspect/thread_runtime.vs
+   check env; compile the dashboard, its host (src/inspect/launch.vs) and the simulator's programs — src/inspect/cf_sim.vs (the
+   Cloudflare side: Worker and Durable Objects), src/inspect/blob_broker.vs (the object store), src/inspect/thread_runtime.vs
    (a thread runtime), and atom.broker's broker program (inspect-broker) with its source root on the library roots —
    each once per key (edit-compile); then the host on the native launcher with the bridge on, `/` preopened:
    <vsroot> <dashboard.wasm> <port> [--open], the simulator's programs in its environment (VS_INSPECT_CF_SIM,
@@ -917,9 +917,9 @@
    exit code."
   [ctx options]
   (let [root (:vsroot ctx)
-        dash (str root "/inspect/dashboard.vs")
-        hsrc (str root "/inspect/launch.vs")
-        sim (fn [n] (str root "/inspect/" n ".vs"))
+        dash (str root "/src/inspect/dashboard.vs")
+        hsrc (str root "/src/inspect/launch.vs")
+        sim (fn [n] (str root "/src/inspect/" n ".vs"))
         brk (inspect-broker ctx)]
     (b/check-env* ctx)
     (cond
@@ -990,14 +990,14 @@
             (fs/rm-rf tmp)))))))
 
 (defn repl-run
-  "launch_repl: compile repl/host.vs and repl/repl.vs (or VS_REPL_ENGINE) into <cache>/vs-edit and exec the REPL host
+  "launch_repl: compile src/repl/host.vs and src/repl/repl.vs (or VS_REPL_ENGINE) into <cache>/vs-edit and exec the REPL host
    (repl-host-argv) on vs-aot --host --term; its exit code. What it decided is kept (THE REPL ENTRY) for the next
    start."
   [ctx]
   (let [root (:vsroot ctx)
-        hsrc (str root "/repl/host.vs")
+        hsrc (str root "/src/repl/host.vs")
         eng-env (env ctx "VS_REPL_ENGINE")
-        esrc (or eng-env (str root "/repl/repl.vs"))]
+        esrc (or eng-env (str root "/src/repl/repl.vs"))]
     (b/check-env* ctx)
     (when-not (fs/file? hsrc)
       (die (str "repl: the REPL's host is absent: " hsrc) 3))
@@ -1037,7 +1037,7 @@
                     (into ["build" root] words)
                     words)]
         ;; VS_HOST_CMD: the build spawns its own sessions (session-start, the eve mint's) on the native launcher; it is
-        ;; named by path here, so a box whose PATH lacks spike/chicory-selfhost/aot/out builds as well (MEASURED before,
+        ;; named by path here, so a box whose PATH lacks src/engine/aot/out builds as well (MEASURED before,
         ;; 2026-11-27: `proc: vs-aot: No such file or directory` at the harvest's spawn)
         (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" wasm] words)
                            {:in :inherit :out :inherit :err :inherit

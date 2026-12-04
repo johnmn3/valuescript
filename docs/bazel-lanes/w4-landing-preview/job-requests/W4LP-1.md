@@ -51,7 +51,7 @@ Expected (box, 2026-11-29 evening ET, America/New_York, at this sha):
 | `records.vs check /` | exit 0 · `stale 0 · doubled 0` (box: `definitions 0 · stale 0 · doubled 0 · layout value 0 collection 0 none 0 · untagged 0 · unpriced 0 · minter None 0`) | GREEN |
 | `check-build-gen-fresh.vs /` | exit 0 · PASS targets.edn byte-identical · PASS Starlark tree byte-identical | GREEN |
 | `check-caps-drift.vs /` | exit 1 · `364 wasm artifacts · 2 caps roots, 9 legs (8 manifest-only) · 6 EXPECT-RED fixture dirs skipped (10 finding(s))` | RED, all lane-own (not merge-introduced). 1× `//:mini_paths` `:lpy` UNPROVEN (jolt-w4d pin; grant not enforced until W6 check-world!/Roots). 8× w4c/jank `*.wasm` with no proven set on file (go-jank fixtures; not in `build/proof.edn` on that pin). 1× `toolchain/fixtures/teavm-timefiles.wasm` with no proven set (teavm-b fixture; not in `build/proof.edn` on that pin). |
-| `check-build-lock.vs /` | exit 1 · `PASS . (0 targets with :caps, 0 legs)` · RED `test-fixtures/build/mini` same `:lpy` UNPROVEN line · `RED /: 1 of 2 lockfiles fail` | RED, lane-own (jolt-w4d), same `:lpy` finding |
+| `check-build-lock.vs /` | exit 1 · `PASS . (0 targets with :caps, 0 legs)` · RED `test/fixtures/build/mini` same `:lpy` UNPROVEN line · `RED /: 1 of 2 lockfiles fail` | RED, lane-own (jolt-w4d), same `:lpy` finding |
 
 A new finding, a missing expected finding, or a change in those counts is merge-introduced until proven otherwise against integration `ae99ee3df7` or the lane pin.
 
@@ -171,8 +171,8 @@ Toby's stream-1 Wave 4 ready-set landing battery (9:41 PM ET) reported `check-bu
 | --- | --- | --- |
 | `check-build-gen-fresh.vs /` | FAIL, five stale generated lines | GREEN — PASS targets.edn · PASS Starlark (generator refresh is this sha) |
 | `build_proof_test` | FAIL, missing fixture / EOF | GREEN 27/0. `toolchain/fixtures/hello.wasm` (148,599 B) and `teavm-timefiles.wasm` are in the tree. |
-| `repl_build_test` | FAIL, missing fixture / EOF | GREEN 24/0. `test-fixtures/build/mini/src/mini/core.cljc` (and `app.vs`, `unused.vs`) are in the tree. The suite slurps `/test-fixtures/build/mini/src/mini/…`. |
-| `wave2_gate_test` | FAIL, missing fixture / EOF | GREEN 19/0. Fixture `test-fixtures/build/mini`. |
+| `repl_build_test` | FAIL, missing fixture / EOF | GREEN 24/0. `test/fixtures/build/mini/src/mini/core.cljc` (and `app.vs`, `unused.vs`) are in the tree. The suite slurps `/test-fixtures/build/mini/src/mini/…`. |
+| `wave2_gate_test` | FAIL, missing fixture / EOF | GREEN 19/0. Fixture `test/fixtures/build/mini`. |
 
 No producer source fix was required on this tree: freshness was already regenerated in `171dac67b1e`, and the three fixtures are present. The same three suites failed on the Wave 3 merged-tree battery under a host-root mount and passed under the tree-at-guest-root invocation (coordinator, 2:14 PM ET, 2026-11-29): they read tree-relative fixture paths (`toolchain/fixtures/…`, `/test-fixtures/…`). A host-root mount fails them spuriously even when the files exist. Run this job from the tree root with `/` as the tool root, as in the commands above.
 

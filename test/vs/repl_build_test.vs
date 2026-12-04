@@ -21,7 +21,7 @@
   (rm-rf! root)
   (cas/mkdirs! (str proj "/src/mini"))
   (doseq [f ["core.cljc" "app.vs" "unused.vs"]]
-    (spit (str proj "/src/mini/" f) (slurp (str "/test-fixtures/build/mini/src/mini/" f)))))
+    (spit (str proj "/src/mini/" f) (slurp (str "/test/fixtures/build/mini/src/mini/" f)))))
 
 (def edited "(ns mini.core\n  \"edited\")\n\n(defn stamp [] :mini.core/edited)\n")
 
@@ -61,7 +61,7 @@
       (rb/open! proj {:cas c2 :remote c1})
       (is (= {:actions 3 :built 0 :hit 3 :t1 0 :t2 0 :t3 3} (:summary (rb/build!)))))
     (testing "THE SESSION script through the toolchain-side hook: 7 built, then 7 tier-2 hits, then 7 tier-3 hits, same keys"
-      (spit (str proj "/src/mini/core.cljc") (slurp "/test-fixtures/build/mini/src/mini/core.cljc"))
+      (spit (str proj "/src/mini/core.cljc") (slurp "/test/fixtures/build/mini/src/mini/core.cljc"))
       (let [script [[:forms (str proj "/src/mini/core.cljc")] [:forms (str proj "/src/mini/app.vs")]
                     [:eval "(ns mini.core)"] [:eval "(defn stamp [] :mini.core/edited)"] [:eval "(ns mini.app)"] [:eval "(go)"]]
             ex (fn [op payload] [(str "R " (count payload))])

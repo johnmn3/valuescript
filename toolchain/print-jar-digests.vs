@@ -10,8 +10,8 @@
 
 (def mini-lock
   (model/read-lock
-   (slurp-try "test-fixtures/build/mini/bazel.lock.edn"
-              "/test-fixtures/build/mini/bazel.lock.edn")))
+   (slurp-try "test/fixtures/build/mini/bazel.lock.edn"
+              "/test/fixtures/build/mini/bazel.lock.edn")))
 
 (defn- report [label ns-name legs]
   (let [a (jar/pack-jar mini-lock label ns-name legs)

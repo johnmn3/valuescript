@@ -45,7 +45,7 @@ ROOTS="$HR:$E/src"
 #   its 28-namespace closure: the compiler's slab ran out at form 1,573)
 # The shipped set leaves eve.hamt-util's Murmur3 out (portable-hash-bytes, and ubyte, its byte read): the kernel's maps
 # key on XXH3-128 (kernel/wasm/hamt.vs, xxhash.vs xxh3_128), as eve writes them for the kernel (eve.net.codec,
-# eve.net.xxh3). The xxh3 set is a TEST set (test-kernels/xxh3; its check, test/eve-kernel/run-xxh3): the kernel has its own XXH3-128, and the shipped
+# eve.net.xxh3). The xxh3 set is a TEST set (test/kernels/xxh3; its check, test/eve-kernel/run-xxh3): the kernel has its own XXH3-128, and the shipped
 # kernel carries one definition of a function; it leaves the hex printers out (the digest is the bytes). The codec set
 # (Phase 2, a TEST set) is what eve.net.codec/encode reaches — eve's writer of the kernel's own block images — and what
 # eve.net.xxh3/xxh3-128 reaches, so the one test kernel re-checks Phase 1's digest on Phase 2's eve-core — and (KE-1) what
@@ -54,13 +54,13 @@ ROOTS="$HR:$E/src"
 # so the same test kernel runs those cases through eve's encode.
 SETS=(
   "shipped eve.hamt-util eve.hamt-util/portable-hash-bytes,eve.hamt-util/ubyte - vs.kernel.wasm.eve-hamt-util src/vs/kernel/wasm/eve_hamt_util.vs"
-  "xxh3 eve.net.u64,eve.net.xxh3 eve.net.u64/hex32,eve.net.u64/hex,eve.net.xxh3/xxh3-128-hex - vs.eve-kernel-test.eve-net test-kernels/xxh3/vs/eve_kernel_test/eve_net.vs"
-  "codec eve.net.codec,eve.net.bytes,eve.net.u64,eve.net.xxh3,eve-kernel-test.lazy,eve-kernel-test.numbers,eve-kernel-test.preds,eve-kernel-test.strings,eve-kernel-test.arrays,eve-kernel-test.colls,eve-kernel-test.throwables - eve.net.codec/encode,eve.net.xxh3/xxh3-128,eve-kernel-test.lazy/run,eve-kernel-test.numbers/run,eve-kernel-test.preds/run,eve-kernel-test.strings/run,eve-kernel-test.arrays/run,eve-kernel-test.colls/run,eve-kernel-test.throwables/run vs.eve-kernel-test.eve-codec test-kernels/codec/vs/eve_kernel_test/eve_codec.vs test-kernels/codec/cljc"
-  "coll eve.map,eve.set - - vs.eve-kernel-test.eve-coll test-kernels/coll/vs/eve_kernel_test/eve_coll.vs"
-  "atom eve.atom - - vs.eve-kernel-test.eve-atom test-kernels/atom/vs/eve_kernel_test/eve_atom.vs"
+  "xxh3 eve.net.u64,eve.net.xxh3 eve.net.u64/hex32,eve.net.u64/hex,eve.net.xxh3/xxh3-128-hex - vs.eve-kernel-test.eve-net test/kernels/xxh3/vs/eve_kernel_test/eve_net.vs"
+  "codec eve.net.codec,eve.net.bytes,eve.net.u64,eve.net.xxh3,eve-kernel-test.lazy,eve-kernel-test.numbers,eve-kernel-test.preds,eve-kernel-test.strings,eve-kernel-test.arrays,eve-kernel-test.colls,eve-kernel-test.throwables - eve.net.codec/encode,eve.net.xxh3/xxh3-128,eve-kernel-test.lazy/run,eve-kernel-test.numbers/run,eve-kernel-test.preds/run,eve-kernel-test.strings/run,eve-kernel-test.arrays/run,eve-kernel-test.colls/run,eve-kernel-test.throwables/run vs.eve-kernel-test.eve-codec test/kernels/codec/vs/eve_kernel_test/eve_codec.vs test/kernels/codec/cljc"
+  "coll eve.map,eve.set - - vs.eve-kernel-test.eve-coll test/kernels/coll/vs/eve_kernel_test/eve_coll.vs"
+  "atom eve.atom - - vs.eve-kernel-test.eve-atom test/kernels/atom/vs/eve_kernel_test/eve_atom.vs"
   # KE-3 (lanes/KE3-protocols-types.md §1): the type layer as eve-deftype reaches it, from a probe defining one type — every eve
   # namespace the probe's pair compiles (eve.int32 left to the kernel host's rows, as in the shipped set), kept by reach from run
-  "types eve-kernel-test.types,eve,eve.atom,eve.codec,eve.core,eve.deftype,eve.deftype-proto,eve.deftype-proto.alloc,eve.deftype-proto.coalesc,eve.deftype-proto.data,eve.deftype-proto.macros,eve.deftype-proto.proto-map,eve.deftype-proto.serialize,eve.deftype-proto.sio,eve.deftype-proto.vocab,eve.deftype.macros,eve.deftype.registry,eve.deftype.slab-runtime,eve.encoding,eve.hamt-util,eve.host,eve.mem,eve.platform,eve.process,eve.region,eve.slab-io,eve.tally,eve.types - eve-kernel-test.types/run vs.eve-kernel-test.eve-types test-kernels/types/vs/eve_kernel_test/eve_types.vs test-kernels/types/cljc eve-kernel-test.types"
+  "types eve-kernel-test.types,eve,eve.atom,eve.codec,eve.core,eve.deftype,eve.deftype-proto,eve.deftype-proto.alloc,eve.deftype-proto.coalesc,eve.deftype-proto.data,eve.deftype-proto.macros,eve.deftype-proto.proto-map,eve.deftype-proto.serialize,eve.deftype-proto.sio,eve.deftype-proto.vocab,eve.deftype.macros,eve.deftype.registry,eve.deftype.slab-runtime,eve.encoding,eve.hamt-util,eve.host,eve.mem,eve.platform,eve.process,eve.region,eve.slab-io,eve.tally,eve.types - eve-kernel-test.types/run vs.eve-kernel-test.eve-types test/kernels/types/vs/eve_kernel_test/eve_types.vs test/kernels/types/cljc eve-kernel-test.types"
 )
 cp "$VS/toolchain/eve-kernel.vs" "$work/drv.vs"
 if ! "$VS/bin/vs" compile "$work/drv.vs" -o "$work/drv.wasm" > "$work/compile.log" 2>&1; then

@@ -1,6 +1,6 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
-Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
+Lane: `src/engine` (valuescript). Verdicts are recorded here as they land; the newest is first.
 Last updated 2026-11-24, 3:00 PM ET (the session image linked natively: the section below); before it, 11:00 AM ET (the
 native front's remainder),
 Last updated 2026-11-24, 3:11 PM ET (`vs inspect` without Python: the host written, the A/B handed off); before it, 12:52 PM ET (`vs mesh` on the native embedder), 11:00 AM ET (the native front's remainder: the sections below it, newest first),
@@ -169,14 +169,14 @@ then 1:03–1:06 PM as `bake-<key>.wasm`). The
 names now move with the module. Read from vs-aot's key code (vs-aot.c native_object); not yet run (the front's
 rebuild is the next launch's).
 
-## `vs inspect` without Python: the host in VS (`inspect/launch.vs`) — written, compiled; the A/B against launch.py NOT run (handoff) (12:54 PM–3:11 PM ET, 2026-11-24)
+## `vs inspect` without Python: the host in VS (`src/inspect/launch.vs`) — written, compiled; the A/B against launch.py NOT run (handoff) (12:54 PM–3:11 PM ET, 2026-11-24)
 
 Branch `native-mesh`. This unit was stopped at the coordinator's wind-down. What is done is measured below; the bar (the
 HTTP answers diffed against launch.py's) is **not met**, and the steps that remain are at the end.
 
 **Written:**
 
-- **`inspect/launch.vs`** (`vs-inspect-launch`): launch.py's host in VS, on `vs-aot --host --inherit-env --dir /::/
+- **`src/inspect/launch.vs`** (`vs-inspect-launch`): launch.py's host in VS, on `vs-aot --host --inherit-env --dir /::/
   launch.wasm <vsroot> <dashboard.wasm> [port] [--open]`. It does what launch.py does, in the same order:
   - starts `bb net:local --no-open --no-build --port P --threads 3` in eve's tree (VS_INSPECT_EVE, else `<vsroot>/../eve`)
     through the bridge's proc family, P being the first of five consecutive free ports (net-listen probes);
@@ -202,14 +202,14 @@ HTTP answers diffed against launch.py's) is **not met**, and the steps that rema
   the suspect for the compile failure below, which turned out to be the library order.
 - **`src/vs/browser/serve.vs`** (`vs.browser.serve`): serve.vs as a library, so launch.vs composes its `handler` the
   way launch.py subclassed serve.py's Handler. `with-isolation` and `open-page!` are now public.
-  `term/hosts/browser/serve.vs` is its three-line program, with the same command line.
+  `src/term/hosts/browser/serve.vs` is its three-line program, with the same command line.
   **Defect found and fixed:** as a library it is composed _before_ THE JAVA PRELUDE's `java/lang/System.vs` (it
   followed it as a program). Its `System/getenv` then failed the compile: `X 2 0 2257 No such namespace: System`, 3 runs,
   1:26–1:33 PM ET; `vs compile --print-sources` shows the order. It now requires `[java.lang.System :as System]`.
 - **vs.main**: `vs inspect` is planned as work (`{:do :inspect}`), no longer THE WAIT, and `test/vs/main_test.vs` moves
   it to the-work. `vs.main.run/inspect-run` does what cli_inspect does:
   - checks bb on PATH (exit 4, the bash's text);
-  - compiles `inspect/dashboard.vs` and `inspect/launch.vs` into `<XDG cache>/vs-edit` (`edit-compile`: keyed by the
+  - compiles `src/inspect/dashboard.vs` and `src/inspect/launch.vs` into `<XDG cache>/vs-edit` (`edit-compile`: keyed by the
     source, the builder, the core, VS_FRONT and the lib_chain sources);
   - runs the host on the native launcher with VS_BIN set to the native `vs` unless already set.
 
@@ -220,7 +220,7 @@ HTTP answers diffed against launch.py's) is **not met**, and the steps that rema
 
 | step                                                                                      | result                                                                                                                                                                                                                                                       | ET, 2026-11-24                      |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| `aot/out/vs compile inspect/launch.vs`                                                    | rc 0, 443 s, then 220 s after the fixes; the link names one unresolved callee, `vs.core/prog-h-lines-source` in `vs.interop/line-source`, which launch.vs does not call (its own `str/split-lines` call, which also reached it, was replaced)                | 1:33:39–1:41:02, 1:41:35–1:45:15 PM |
+| `aot/out/vs compile src/inspect/launch.vs`                                                    | rc 0, 443 s, then 220 s after the fixes; the link names one unresolved callee, `vs.core/prog-h-lines-source` in `vs.interop/line-source`, which launch.vs does not call (its own `str/split-lines` call, which also reached it, was replaced)                | 1:33:39–1:41:02, 1:41:35–1:45:15 PM |
 | native `vs inspect`, the dashboard with the stream off, no session image                  | refused: `no macro image for THE SESSION … the native front does not link one` (the session-image gap recorded below)                                                                                                                                        | 12:55:25–12:57:10 PM                |
 | the same with VS_CLI_SESSION_IMAGE = the C4 `:redef` dev image (726e80500e27dbad, copied) | the image's native object (1,121 C files) failed in cc: **ENOSPC**, the box's disk at 99 % (907 MB free) from other jobs; my failed build was deleted                                                                                                        | 12:59:25–1:25:36 PM                 |
 | `bin/vs inspect` (the reference), cold cache                                              | also fails: eve's records make no stream (`4762 link-flavored fn modules … re-mint with toolchain/eve-mint`), and the macro image's link fails in bake-cut's template: `bake: kernel.hm_cur_init not a kernel export` — a defect at this pin, not fixed here | 1:45:28–1:58:53 PM                  |
@@ -231,7 +231,7 @@ HTTP answers diffed against launch.py's) is **not met**, and the steps that rema
 1. A dashboard.wasm: `bin/vs inspect` with `VS_CLI_SESSION_IMAGE=<a :redef dev image>` (its compile is over 86 min at
    load 15+), or fix one of the two pin defects above (the eve stream's link-flavored records, or bake's missing
    `kernel.hm_cur_init` export) so the reference compiles from a cold cache.
-2. The A/B on the same input: start `python3 inspect/launch.py <dashboard.wasm> P1` and
+2. The A/B on the same input: start `python3 src/inspect/launch.py <dashboard.wasm> P1` and
    `vs-aot --host --inherit-env --dir /::/ <launch.wasm> <vsroot> <dashboard.wasm> P2` in turn (VS_INSPECT_EVE=/home/user/eve,
    the same VS_BIN), probe each route launch.py serves (`.work/ab/probe2.sh` in this worktree: 18 requests — the page,
    /index.html, /program.wasm, dom.js, worker.js, a missing file, the three GET /api routes, an unknown /api route, a
@@ -247,11 +247,11 @@ launch.py and serve.py are not deleted: launch.py is the bash's `vs inspect` hos
 ## `vs mesh` on the native embedder: `vs-embed-native mesh`, and vs.main's mesh host points at it (11:21 AM–12:52 PM ET, 2026-11-24)
 
 Branch `native-mesh` (from `7de190a6ca`). The `vs mesh` section further down left the mesh host on wasmtime: `vs mesh` and THE DEFAULT MESH
-ran `term/hosts/c/vs-embed mesh`, because vs-embed-native had no mesh mode. Now it has one, and vs.main runs it:
+ran `src/term/hosts/c/vs-embed mesh`, because vs-embed-native had no mesh mode. Now it has one, and vs.main runs it:
 
 - **`vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- args…]`**
-  (`spike/chicory-selfhost/aot/vs-embed-native-mesh.c`, included by vs-embed-native.c; `main` dispatches on the verb).
-  It follows term/hosts/c/mesh.c step for step, with wasmtime replaced by the module runtime the embedder's session
+  (`src/engine/aot/vs-embed-native-mesh.c`, included by vs-embed-native.c; `main` dispatches on the verb).
+  It follows src/term/hosts/c/mesh.c step for step, with wasmtime replaced by the module runtime the embedder's session
   already runs on. There is one shared memory, sized from the sidecar's `mem_initial`/`mem_maximum` and grown to hold
   the TCB. There is one native object, `vs-aot --build <module>`: the launcher's cache law, with the `.threads.names`
   beside it joining the key. Its build lines are shown only if it fails. There are N+1 OS threads. Each thread
@@ -267,7 +267,7 @@ ran `term/hosts/c/vs-embed mesh`, because vs-embed-native had no mesh mode. Now 
   CACHE's hit test, which execs the bash leg on a miss) is refused with its name, and VS_MESH_PROFILER is wasmtime's
   JIT perf map.
 - **vs.main** (`src/vs/main/run.vs`): `mesh-host-argv`'s default host `embed` is now
-  `<aot>/out/vs-embed-native mesh …`. `--host wasmtime` is term/hosts/c/vs-embed, the old default, still built by
+  `<aot>/out/vs-embed-native mesh …`. `--host wasmtime` is src/term/hosts/c/vs-embed, the old default, still built by
   `embed-build!` when it is stale. `--host node` is unchanged. If the native embedder is absent, `vs mesh` exits 4 with
   its name, and THE DEFAULT MESH runs on one thread and says so. `test/vs/main_hosts_test.vs`'s embed pin is updated to
   the new argv.
@@ -308,7 +308,7 @@ the launcher compiles the tree's sources; the mesh code it runs is this commit's
 
 | argv                              | bash                                           | native                                        | compared                                                                                                                                   | ended (ET), load |
 | --------------------------------- | ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| `mesh mh.vs --workers 2 -- a --b` | rc 0, 215.7 s (first: the bash built vs-embed) | rc 0, 259.1 s (first: builder, core, program) | stdout and rc **equal**; stderr equal except the bash's 5 lines building `term/hosts/c/vs-embed` (its first use in this worktree)          | 12:30:20, 21.1   |
+| `mesh mh.vs --workers 2 -- a --b` | rc 0, 215.7 s (first: the bash built vs-embed) | rc 0, 259.1 s (first: builder, core, program) | stdout and rc **equal**; stderr equal except the bash's 5 lines building `src/term/hosts/c/vs-embed` (its first use in this worktree)          | 12:30:20, 21.1   |
 | `run mh.vs a --b` (default mesh)  | rc **1**, 8.6 s                                | rc 0, 6.5 s                                   | stdout equal; stderr equal except the bash's two lines after the program: `line 4466: $!: unbound variable`, `line 1: t: unbound variable` | 12:30:35, 22.4   |
 | `run mt.vs` (default mesh)        | rc **1**, 10.0 s                               | rc 134, 112.7 s (first: its objects built)    | stdout (`before`) equal; stderr: the trap text as above (the native line against wasmtime's backtrace), then the bash's same two lines     | 12:32:38, 22.4   |
 
@@ -501,7 +501,7 @@ each read:
 | `edit_compile`, `edit_page`, `edit_program`, `serve_program` | none yet: `vs edit` is THE WAIT (group 6); its hosts' argv is `edit-host-argv`                                     |
 | `inspect_program`                                            | none yet: `vs inspect` (the unit above)                                                                            |
 
-Named but still a stub: `launch_repl` (THE WAIT: repl/vs-repl is Python), `cli_edit`, `cli_inspect`.
+Named but still a stub: `launch_repl` (THE WAIT: src/repl/vs-repl is Python), `cli_edit`, `cli_inspect`.
 
 ## `vs inspect` re-derived: the named block (bb, eve's tree) is not real at this pin; the host is Python (10:31 AM ET, 2026-11-24)
 
@@ -511,13 +511,13 @@ for the main checkout; a worktree under `.claude/worktrees/` names it with `VS_I
 **CORRECTION**: it does not hold here.
 
 What `vs inspect` runs (scripts/vs-wasm-leg cli_inspect): check_env, `command -v python3` and `bb`, the dashboard
-compiled (`inspect/dashboard.vs` with its lib_chain, `edit_compile` into the edit cache), then
-`exec python3 inspect/launch.py <dashboard.wasm> <port> [--open]`. launch.py (Python, 330 lines) is the host: it starts
+compiled (`src/inspect/dashboard.vs` with its lib_chain, `edit_compile` into the edit cache), then
+`exec python3 src/inspect/launch.py <dashboard.wasm> <port> [--open]`. launch.py (Python, 330 lines) is the host: it starts
 `bb net:local --no-open --no-build --port P --threads 3` in eve's tree as a process group, reads its ready line (the
 broker, the store, the domain, the API key), and serves on one origin: `/` (page.html with `window.__INSPECT__`),
 `/api/topology` (each node's pid, url, alive, uptime and its `/health`), `/api/store`, `/api/broker-log`, `POST /api/eval`
 (a fresh `vs -e`), `POST /api/job` (`bb -e` submitting eve.thread.probe/who to the pool) — and imports
-term/hosts/browser/serve.py (Python) for `/program.wasm`, dom.js and worker.js.
+src/term/hosts/browser/serve.py (Python) for `/program.wasm`, dom.js and worker.js.
 
 **What a port needs, exactly:** launch.py as a .vs host on vs-aot `--host` (the bridge's proc family for `bb net:local`,
 `bb -e` and `vs -e`; its net family for the server and the `/health` fetches), with serve.vs's routes (the browser host's
@@ -586,17 +586,17 @@ one thread; the compile half of THE MESH LINK (VS_LINK_MESH=1) was ported by str
 
 - **the verb** (cli_mesh): the program compiled by vs.main's compile with VS_LINK_MESH=1 and VS_SOURCEMAP_SOURCE its
   name (the compile's output kept, shown only on a failure, its rc the verb's), the link's `<stem>.threads.wasm` and
-  `.tcb.json` taken, then the host — `term/hosts/c/vs-embed mesh <threads> --workers N [-- args]` (the bash's default
-  host, C over wasmtime's prebuilt C library; `--host node`: wasm-threads/mesh.mjs, as the bash);
+  `.tcb.json` taken, then the host — `src/term/hosts/c/vs-embed mesh <threads> --workers N [-- args]` (the bash's default
+  host, C over wasmtime's prebuilt C library; `--host node`: toolchain/wasm-threads/mesh.mjs, as the bash);
 - **THE DEFAULT MESH** (run_default_mesh): `vs run` with more than one worker (`--workers`, VS_WORKERS, the online
   CPUs), no VS_INLINING and no WASMTIME_BIN runs there, under VS_MESH_FALLBACK=1 and VS_MESH_PREOPEN=<cwd>, its stderr
   streamed and kept; on a nonzero exit with a wasm backtrace the frames are read through the threads module's own map
   (trap_frames: toolchain/detranspile.vs `--trace`); a mesh that cannot be had runs one thread, said on stderr;
-- **the embedder kept current** (`term/hosts/c/build --if-stale`, 697279a14f's port): rebuilt when absent or older
+- **the embedder kept current** (`src/term/hosts/c/build --if-stale`, 697279a14f's port): rebuilt when absent or older
   than a `.c` or `build` beside it — one `cc` with the build script's flags, written beside and renamed, `built …` on
   stderr.
 
-**Differences, named** (not run natively — no bash or Python on the path): wasm-threads/transform.py — VS_MESH_LINK=0,
+**Differences, named** (not run natively — no bash or Python on the path): toolchain/wasm-threads/transform.py — VS_MESH_LINK=0,
 VS_MESH_TRANSFORM=1, or a builder whose link writes no threads module: `vs mesh` refuses naming it (exit 1), the default
 mesh runs one thread; so `mesh_trace_rebase` (Python, the transform's module only) has no case; `--host wasmtime` is the
 C embedder (vs-mesh, Python, retired: mesh-host-argv); THE MESH RUN CACHE is neither read nor written (`vs-embed mesh
@@ -691,7 +691,7 @@ object with no restart. Nothing is written twice:
 | of which the load (Q row), per edit                                                    | 2–15 ms (median 6)                                                                       | **1–12 ms (median 4)**                                                                            | 0–128 ms (median 46)                                                                            |                          |
 | of which THE SESSION's compile (D row), per edit                                       | 95–510 ms (median 168)                                                                   | 68–337 ms (median 123)                                                                            |                                                                                                 |                          |
 | the kernel-file edit (`kecall`, D row: eval · load · call µs)                          | 111,433 · 1,929 · 85                                                                     | 63,716 · 1,362 · 63                                                                               | 106,098 · 40,834 · 48                                                                           |                          |
-| `test-hosts/session/rest_flavor.vs` (5 scenarios, probe3's lib75 bundle)               | (C4: 40/40, 132.7 s)                                                                     | **40/40**, 11.9 s — no record object made: every record ran interpreted                           | (C4: 40/40, 18.7 s)                                                                             | 4:55:26–4:55:37, 0.4–1.0 |
+| `test/hosts/session/rest_flavor.vs` (5 scenarios, probe3's lib75 bundle)               | (C4: 40/40, 132.7 s)                                                                     | **40/40**, 11.9 s — no record object made: every record ran interpreted                           | (C4: 40/40, 18.7 s)                                                                             | 4:55:26–4:55:37, 0.4–1.0 |
 | `builder-ab --mode ecall` (T-edit's 12 edits on the builder, a call, `spawn`, `xcall`) | 252 rows; a record's compile + instantiate 0.82–1.84 ms (median 1.24)                    | 252 rows — **ROWS MATCH**; 0.69–3.34 ms (median 1.20); 24 records re-instantiated on the worker   |                                                                                                 | 4:49:25–4:49:47, 0.9     |
 | the same, the final build, beside rest_flavor's two runs                               | 252 rows; 0.73–1.35 ms (median 1.04)                                                     | 252 rows — **ROWS MATCH**; 0.85–2.53 ms (median 1.51)                                             |                                                                                                 | 4:55:32–4:55:55, 0.5–1.2 |
 | harvest of one core.vs edit (`session-start … --aot harvest`)                          | (C4: 151.9 s)                                                                            | 154.3 s; records **byte-identical** to C4's wasmtime harvest (`diff -r`: none; the same 35 paths) |                                                                                                 | 4:49:53–4:52:27, 1.0–1.4 |
@@ -736,7 +736,7 @@ embed-ab's `spawn`/`xcall`.
 Branch `native-c4` (spike `0e169e6928` + `claude/zealous-lamport-t99phl` rows 1–7, then `e2327a65b3` merged). This
 box: 4 cores shared with two other building agents (one-minute load 2.3–11.9 across the runs; each row gives its
 window). Private caches throughout (`VS_AOT_CACHE`, `XDG_CACHE_HOME` in the scratchpad); wasmtime 45.0.1 and
-`term/hosts/c/vs-embed` for the wasmtime side, `aot/out/vs-embed-native` (built by `aot/build`, 15.7 s) for the native.
+`src/term/hosts/c/vs-embed` for the wasmtime side, `aot/out/vs-embed-native` (built by `aot/build`, 15.7 s) for the native.
 
 **The one dev image** (rule 22): `:redef` link of this tree's records (`VS_DECOMMISSIONED_FLOW=1
 BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 toolchain/byform-link`, the kernel leg `/home/user/w/kleg/kernel.wasm`
@@ -758,7 +758,7 @@ fast-loop could only spawn wasmtime's embedder.
 
 | measured (the same image, the same driver)                                               | wasmtime (vs-embed)                                     | native (vs-embed-native)                                                                       | when (ET)              |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------- |
-| `test-hosts/session/rest_flavor.vs` (5 scenarios, probe3's lib75 bundle for `installed`) | **40/40**, 132.7 s                                      | **40/40**, 18.7 s (records built); 10.9 s (records cached)                                     | 3:59–4:04 AM, load 6–8 |
+| `test/hosts/session/rest_flavor.vs` (5 scenarios, probe3's lib75 bundle for `installed`) | **40/40**, 132.7 s                                      | **40/40**, 18.7 s (records built); 10.9 s (records cached)                                     | 3:59–4:04 AM, load 6–8 |
 | `builder-ab --mode exec` over the dev image (`session exec lazy print`, 10 evals)        | 101 rows, 25.4 s (its image compiled in the run)        | 101 rows, 1.6 s — **ROWS MATCH**, 0 differ                                                     | 4:04 AM, load 6        |
 | `toolchain/fast-loop` (THE FAST LOOP's receipt, 30 edits over 13 cases)                  | **GREEN** 30/30, T-edit 140–753 ms (median 245), 38.3 s | **GREEN** 30/30, T-edit 103–628 ms (median 267), 22.8 s                                        | 4:05–4:06 AM, load 5–7 |
 | of which THE SESSION's compile (its D row), per edit                                     | 93–408 ms (median 152)                                  | 73–458 ms (median 139)                                                                         |                        |
@@ -860,11 +860,11 @@ records tree whose eve family mints (not measured; no estimate). `vs test -v mai
 
 **Not ported, with the reason:**
 
-- **`697279a14f`** (vs-embed rebuilt when stale, `term/hosts/c/build --if-stale`): its callers are the bash's
+- **`697279a14f`** (vs-embed rebuilt when stale, `src/term/hosts/c/build --if-stale`): its callers are the bash's
   cli_embed (VS_CLI_HOST=embed, the builder under the C embedder instead of `wasmtime run`) and cli_mesh. vs.main
   runs every module on vs-aot, so VS_CLI_HOST has no meaning there, and `vs mesh` is THE WAIT (§5a group 6);
-  `mesh-host-argv` only forms the host's argv. The port lands with the mesh verb's run. (`term/hosts/c/build` is bash
-  as well; on this box there is no vs-embed built: `ls term/hosts/c`, this session.)
+  `mesh-host-argv` only forms the host's argv. The port lands with the mesh verb's run. (`src/term/hosts/c/build` is bash
+  as well; on this box there is no vs-embed built: `ls src/term/hosts/c`, this session.)
 - **`3314983067`** (the session compile attaches its source map): the change is inside compile_session, and vs.main
   has no session compile — a program that defines a macro exits 69 ("waits on C4, records loaded natively"). Its dev
   image is linked by `records.py linkstream` + `byform-link` (Python) and run under vs-embed; this box has neither
@@ -1125,7 +1125,7 @@ the interpreter tier), dispatched before 12:35 AM ET to the vs.main agent.
 Branch `wip/vs-main-3` (from `127152f247`; stream 5's collation `3ad13fb268` merged at `f6dfe01263`, so the bash,
 `bin/vs` and the pair A/B'd against are that tree's: CP18, builder `a1e26109`). This box, 2026-11-23/24: 4 cores shared
 with other sessions (the one-minute load ran 1.1–13 across the runs; each row gives its own), wasmtime 45.0.1 for the
-bash side, the native engine `spike/chicory-selfhost/aot/out/vs-aot` for the front.
+bash side, the native engine `src/engine/aot/out/vs-aot` for the front.
 
 **Files.** `src/vs/main/build.vs` (`vs.main.build`: the compile — compose_argv, compile_here, compile_windowed,
 form_starts, window_cuts, link_stream, scripts/core-modules' need and drop, core_variant, unres_policy, vs_tool,
@@ -1616,7 +1616,7 @@ docstring example) still trips. The other three sit beside vs.cli. Repro is `vs 
 | `str` of a throwable whose class shim the Java prelude loaded | `(def named "java.util.MissingFormatArgumentException") (println (try (format "%s") (catch Throwable e (str e))))` | `#error {…}`; without the string, `java.util.MissingFormatArgumentException: Format specifier '%s'`              |
 | `vs run` drops every `--` after the file                      | `(println (pr-str *command-line-args*))`, run `… a -- -- b`                                                        | `("a" "b")` (the JVM passes `("a" "--" "--" "b")`): tools.cli's `--` cannot reach a `vs run` program             |
 
-**Re-derived at the merge** (spike/chicory-selfhost + wip/vs-cli, wasmtime 45.0.1, `bin/vs`, fresh repro files):
+**Re-derived at the merge** (src/engine + wip/vs-cli, wasmtime 45.0.1, `bin/vs`, fresh repro files):
 `vs test 'cli_test'` → `VS-TEST: files=1 pass=1 fail=0 walled=0`, 29 s. Each of the five gaps above reproduces as
 reported: `(def f not)` → `RUN-TRIP form 2 not` rc 1; `(apply distinct? [1 2 3 4])` and `(apply format "%s%s%s" [1 2 3])`
 → ArityException (4) rc 1; `(pr-str 1 … 9)` → `RUN-TRIP form 1 pr-str &9` rc 1; the exception's `str` with the
@@ -1658,7 +1658,7 @@ this merge (before 6:32 PM ET, its commit):
 
 ## Interpreter tier (M6) — a module runs at once, interpreted; its hot functions are swapped to native code
 
-Lane `wip/m6-interp` (from `spike/chicory-selfhost` `6937fee02d`; commits `e156af7291`, `ca1837573a` and this one).
+Lane `wip/m6-interp` (from `src/engine` `6937fee02d`; commits `e156af7291`, `ca1837573a` and this one).
 Measured on this box 2026-11-23, 5:20–6:05 PM ET: gcc 13.3.0, OpenJDK 21.0.13, wasmtime 45.0.1, Endive 1.2.0, four
 cores shared with other lanes (cc jobs capped at 2, `VS_ENGINE_JOBS=2`). Every output below was `cmp`'d against
 wasmtime's and every exit code compared; times are wall clock unless marked `--stats` (the interpreter's own clock).
@@ -1973,7 +1973,7 @@ named.
 
 ## Native modules — M1 green: one module, its own object, run by the native loader (operator: "Proceed with those impls")
 
-MODULES-SCOPE M1's done bar holds. The pieces, all new (`spike/chicory-selfhost/`):
+MODULES-SCOPE M1's done bar holds. The pieces, all new (`src/engine/`):
 
 - `aot/vsmod.h`: the C interface. A compiled module exports one `vsmod_describe` giving its imports by
   (module, name, signature), its exports, its memory limits, its init and start functions; every compiled function
@@ -2282,7 +2282,7 @@ V8 flags did not help: lower tier-up budgets cost more compile than they save; `
 
 - `PROVIDER-SCOPE.md` (`4f9abccfe`).
 - `PROVIDER-SPEC.md` (`2c367534c`).
-- The provider tool `spike/chicory-selfhost/provider/vs-build`, its `deps.edn`, and the runner's `:runner` door
+- The provider tool `src/engine/provider/vs-build`, its `deps.edn`, and the runner's `:runner` door
   (`EXTRA_RES`, `wasi` mode) (`ad09eb6c6`).
 
 **Miniature (PROVIDER-SPEC P6), measured on this box 2026-11-23:**
@@ -2317,7 +2317,7 @@ Routing around an access policy is the operator's decision. The miniature stops 
 resume with:
 
 ```bash
-python3 -I spike/chicory-selfhost/provider/vs-build resolve spike/chicory-selfhost/provider/deps.edn
+python3 -I src/engine/provider/vs-build resolve src/engine/provider/deps.edn
 ```
 
 and the runner build with `EXTRA_RES="emsdk/hello-world/wasm=<the printed path>"`, then
@@ -2339,7 +2339,7 @@ Maven coordinates `com.dylibso.chicory` → `run.endive`, packages likewise." Re
 - **Latest stable is 1.2.0, not 1.0.** Tag `1.2.0` = `9e7aee0e`, "Release version update 1.2.0", 2026-10-30. Maven
   Central `run/endive/runtime/maven-metadata.xml` reads `<release>1.2.0`, versions `0.0.1 1.0.0 1.0.1 1.1.0 1.2.0`.
 - **What the artifacts use:** `run.endive:runtime:1.2.0` and `run.endive:wasm:1.2.0`; packages `run.endive.runtime` /
-  `run.endive.wasm`. SHA-1s match Central's published `.sha1`; sha256 in `spike/chicory-selfhost/pins.sha256`.
+  `run.endive.wasm`. SHA-1s match Central's published `.sha1`; sha256 in `src/engine/pins.sha256`.
   The runner's API use is unchanged (same builder, host-function, memory and parser calls); only the package moved.
 - The Chicory 1.7.5 measurements below stand as history (code at `17c8c9fdf`).
 
@@ -2366,7 +2366,7 @@ R′, the runner's own image, is not a WASI program. Its imports (wasm-tools 1.2
 Its entry point `main` is an exported **global** holding an `externref` to a JS function object the guest builds
 through that model (`host/wasmtime_host.c:1525-1545`).
 
-`spike/chicory-selfhost/probe/spike/chicory/NestProbe.java` runs on HotSpot and binds every import to a stub that
+`src/engine/probe/spike/chicory/NestProbe.java` runs on HotSpot and binds every import to a stub that
 refuses by name:
 
 - **parse + validate pass.** Chicory 1.7.5 over its runner: 3,888,777 B, 8,210 functions, 2,725 types, 703 ms. Endive
@@ -2402,7 +2402,7 @@ The faster arm of each fork was taken:
 | F2    | Node, the sister's own `run-gc.js`                                            | needs no build at all (the C host needs a cargo-built wasmtime v50 C API)    |
 | F3–F6 | SPEC's choices stand: Java entry, `_start`'s output, minimum WASI, one thread | already built                                                                |
 
-**The patch.** `spike/chicory-selfhost/sister-patches/` holds files at their sister paths, so they port to atom.broker's
+**The patch.** `src/engine/sister-patches/` holds files at their sister paths, so they port to atom.broker's
 `multi-bodied/teavm/` unchanged. `build-runner.sh` compiles them with the sister's own `stubs/`. `SISTER_PATCHES=0`
 rebuilds the pinned sister, i.e. the kill below.
 
@@ -2461,14 +2461,14 @@ memory included. What is missing is two JDK classes in the sister, not a capabil
 ## Step 1 — the runner build (the kill)
 
 - **Inputs:**
-  - valuescript `spike/chicory-selfhost` @ `6926cca0b` (`spike/chicory-selfhost/build-runner.sh`, `src/spike/chicory/Runner.java`);
+  - valuescript `src/engine` @ `6926cca0b` (`src/engine/build-runner.sh`, `src/spike/chicory/Runner.java`);
   - the sister at atom.broker `8023e82ae:multi-bodied/teavm` with its fork jars built;
-  - Chicory `runtime` and `wasm` 1.7.5 (sha256 in `spike/chicory-selfhost/chicory.sha256`);
+  - Chicory `runtime` and `wasm` 1.7.5 (sha256 in `src/engine/chicory.sha256`);
   - `p.wasm` from SCOPE §0.4.
 - **Command:**
 
   ```bash
-  bash spike/chicory-selfhost/build-runner.sh <sister> <work> <out> <p.wasm>
+  bash src/engine/build-runner.sh <sister> <work> <out> <p.wasm>
   ```
 
 - **Result:** `BUILD-MS 5723 classes 776 severe 3`, then `ASYNC-CLOSURE roots 2 async 77 reachable 4924`, then
@@ -2501,8 +2501,8 @@ out directories.
 
 | miniature                                                    | what it holds                                                                                                                           | result                                                                                                                                                                                                                             |
 | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `spike/chicory-selfhost/mini/gaps` (`spike.mini.Gaps`)       | the two gaps only, each in its own method on its own branch                                                                             | `BUILD-MS 1078 classes 74 severe 2`: `Class java.security.DigestInputStream was not found` at `Gaps.java:27`; `Class java.lang.invoke.VarHandle was not found` at `Gaps.java:21`. rc 2, 9 s.                                       |
-| `spike/chicory-selfhost/mini/control` (`spike.mini.Control`) | the facilities the census passed: SHA-256 `MessageDigest`, LE `ByteBuffer`, `ConcurrentHashMap`, `synchronized`, `Thread.isInterrupted` | `BUILD-MS 1703 classes 119 severe 0`, `classes.wasm` 63,389 B, 10 s. `node run-gc.js classes.wasm` prints `control sha256[0]=3 le-byte0=4 interrupted=false` — identical to the stock JVM — with `load 47.5ms main 2.0ms`, exit 0. |
+| `src/engine/mini/gaps` (`spike.mini.Gaps`)       | the two gaps only, each in its own method on its own branch                                                                             | `BUILD-MS 1078 classes 74 severe 2`: `Class java.security.DigestInputStream was not found` at `Gaps.java:27`; `Class java.lang.invoke.VarHandle was not found` at `Gaps.java:21`. rc 2, 9 s.                                       |
+| `src/engine/mini/control` (`spike.mini.Control`) | the facilities the census passed: SHA-256 `MessageDigest`, LE `ByteBuffer`, `ConcurrentHashMap`, `synchronized`, `Thread.isInterrupted` | `BUILD-MS 1703 classes 119 severe 0`, `classes.wasm` 63,389 B, 10 s. `node run-gc.js classes.wasm` prints `control sha256[0]=3 le-byte0=4 interrupted=false` — identical to the stock JVM — with `load 47.5ms main 2.0ms`, exit 0. |
 
 The control shows that the Java-entry composition of the sister's pipeline (SPEC D6) builds and runs. The kill is
 therefore not an artefact of skipping the Clojure steps.
@@ -2514,7 +2514,7 @@ runner census has a "shadowed" line.
 
 **Provenance line:**
 
-- Tree: valuescript `spike/chicory-selfhost` @ `6926cca0b` plus the miniature sources in this commit; sister
+- Tree: valuescript `src/engine` @ `6926cca0b` plus the miniature sources in this commit; sister
   atom.broker `lane-m/teavm-c1-j6` @ `8023e82ae`; Chicory 1.7.5 (`181f6175`).
 - Tools: openjdk 21.0.13; the fork built by its wrapper's Gradle 9.3.1; node v22.23.5.
 - Fresh-repro result: the fork jars were built fresh in this session. All three builds were then rerun into new,
@@ -2548,7 +2548,7 @@ against the real program. Found along the way: Chicory's `Instance.build()` call
 - **Maven Central answers bursts from this box's egress with HTTP 429.** The fork's first Gradle build failed at
   dependency resolution with "Received status code 429 from server: Too Many Requests" (64 identical failures, 79 s).
   The sister's `build.sh:52-53` notes the same at its venue.
-  Fix, artifact source only: `spike/chicory-selfhost/maven-mirror.init.gradle` puts Google's Central mirror first,
+  Fix, artifact source only: `src/engine/maven-mirror.init.gradle` puts Google's Central mirror first,
   run with `-Dorg.gradle.internal.repository.max.retries=10 -Dorg.gradle.internal.repository.initial.backoff=3000`.
   `build-runner.sh` fetches through the mirror too; every jar is sha256-checked.
 - **Fork jars, the exact line run** (from `multi-bodied/teavm/fork`, after `fetch-fork-upstream.sh` restored the

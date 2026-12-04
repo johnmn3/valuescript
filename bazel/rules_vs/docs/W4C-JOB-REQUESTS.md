@@ -25,7 +25,7 @@ runtime digest 3150d5b9… is go1.27.3's reproducible linux/amd64 static build, 
    file /tmp/w4c-glj/glj >> $E/glj.file   # expect: ELF 64-bit LSB executable, x86-64, statically linked
    D=$(sha256sum /tmp/w4c-glj/glj | cut -d' ' -f1); echo "$D" > $E/glj.sha256; GOTOOLCHAIN=go1.27.3 go version >> $E/glj.sha256; GOTOOLCHAIN=go1.27.3 go env GOOS GOARCH GOAMD64 CGO_ENABLED GOFLAGS >> $E/glj.sha256
    cp /tmp/w4c-glj/glj $CAS/cas/$D
-   bin/vs run bazel/rules_vs/tools/key_harness.vs --check      # warm-up: builds term/hosts/c/vs-embed BEFORE Bazel hashes the tree
+   bin/vs run bazel/rules_vs/tools/key_harness.vs --check      # warm-up: builds src/term/hosts/c/vs-embed BEFORE Bazel hashes the tree
    cd bazel/rules_vs/examples/w4c
    F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+native_records,+modules"
    bazel build $F --execution_log_json_file=$E/exec-a.json //:minihttp //:miniprobe //:execer 2>&1 | tee $E/build-a.log
@@ -80,7 +80,7 @@ runtime digest 3150d5b9… is go1.27.3's reproducible linux/amd64 static build, 
    # W4C-E receipt fixes: (1) jank_declared_ok is a cc_srcs target and, since jank_library became a macro, fetches only
    # llvm (wasi-sdk 24) — no jank deb, jank wasm runtime or binaryen; (2) the jank deb is committed in the CAS stand-in
    # (absent on J; the PPA URL now serves other bytes) — staged here too so E and E2 run in either order
-   J=lanes/sister-runtimes/cas-standin/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   J=bazel/cas-standin/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
    test "$(sha256sum $J | cut -d' ' -f1)" = ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df && mkdir -p $CAS/cas && cp $J $CAS/cas/
    cd bazel/rules_vs/examples/w4c
    F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+modules"
@@ -119,7 +119,7 @@ sha256 61a367e9127021db8561ef214b8bb1ee70b2d5db42fadd4917b2f976d1bfe890, `wasmti
    test "$(sha256sum $B | cut -d' ' -f1)" = 0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725
    cp $B $CAS/cas/0a48220297ae93bf4ed6de91ae0b52f1bc32ec14c0221099d26ba02aba7da725
    # the jank 0.1-alpha deb (jank_0.1-noble_amd64.deb), committed in the CAS stand-in at <R> — sha256 must be ca6bf453…a0df
-   J=lanes/sister-runtimes/cas-standin/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
+   J=bazel/cas-standin/cas/ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df
    test "$(sha256sum $J | cut -d' ' -f1)" = ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df && cp $J $CAS/cas/
    cd bazel/rules_vs/examples/w4c
    F="--repo_env=VS_CAS_ROOT=$CAS --action_env=HOME --action_env=PATH --output_groups=+caps,+modules"
@@ -132,7 +132,7 @@ sha256 61a367e9127021db8561ef214b8bb1ee70b2d5db42fadd4917b2f976d1bfe890, `wasmti
    ```
 2. **Staged from**: johnmn3/valuescript, `claude/bazel-w4c-go-jank` @ `5339c11556b579b51f22bae0cf4d005b1c2d3647`.
 3. **Needs**: the common needs + binaryen version_120 tarball (fetched by sha256 ddb097af…, ~96 MB) + the jank deb
-   (72.6 MB, committed at lanes/sister-runtimes/cas-standin/cas/, CAS-staged) + host libstdc++ dev headers for jank's bundled clang (Ubuntu: libstdc++-14-dev); ~10 min.
+   (72.6 MB, committed at bazel/cas-standin/cas/, CAS-staged) + host libstdc++ dev headers for jank's bundled clang (Ubuntu: libstdc++-14-dev); ~10 min.
 4. **Outputs** under `bazel/rules_vs/docs/evidence/venue-w4c/jank-src-venue/`. Expected: run-hello.log "jank on wasm: 42"
    exit 0; proof `:over []` proven 12 ⊆ declared 12 `:tagger :none`; bazel-bin/jank_src_hello.jank_home/.cache/jank/…/incremental.pch exists (the PCH, ~54 MB); build-e2-over FAILS (exit 1) with
    `build-proof-leg: DRIFT //:jank_src_over_import jank wasi:sockets/tcp not declared — proved by

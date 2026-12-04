@@ -26,9 +26,9 @@ rm -rf valuescript && git clone -q --filter=blob:none https://github.com/johnmn3
 git -C valuescript checkout -q "$SHA" && test "$(git -C valuescript rev-parse HEAD)" = "$SHA" || { echo "STAGE-FAIL"; exit 8; }
 R=$VA/valuescript; E=$VA/evidence; rm -rf "$E"; mkdir -p "$E"; cd "$R"
 export VS_ENGINE=wasmtime VS_TEST_TIMEOUT=900
-F=test-fixtures/build/w7-invs
+F=test/fixtures/build/w7-invs
 (sha256sum $F/mini-core-compiled.wasm $F/mini-core-compiled.jar $F/mini-core-compiled.capmap.edn \
-           $F/mini-core-print-42.jar $F/mini-core-sockets.jar test-fixtures/build/jit/mini.core.jar) | tee "$E/inputs.sha256"
+           $F/mini-core-print-42.jar $F/mini-core-sockets.jar test/fixtures/build/jit/mini.core.jar) | tee "$E/inputs.sha256"
 POL="wasi:cli/environment,wasi:cli/exit,wasi:cli/stderr,wasi:cli/stdin,wasi:cli/stdout,wasi:clocks/monotonic-clock,wasi:clocks/wall-clock,wasi:filesystem/preopens,wasi:filesystem/types,wasi:io/poll,wasi:io/streams"
 #   POL = caps.edn's :vs grant for //src/mini:mini.core minus wasi:random/random (the leg imports random_get)
 
@@ -93,7 +93,7 @@ echo "LOAD-END $(cat /proc/loadavg) $(TZ=America/New_York date '+%Y-%m-%d %I:%M:
        PASS both halves with no regeneration. Every jar sha256 below is unchanged by it.
 
 3. Needs: 4 cores, 8 GB, about 25–35 min (the in-VS run of the compiled leg alone is ~16 min at load ~6 on a 10-core
-   box). On PATH: git, gcc (bin/vs builds term/hosts/c/vs-embed on first use), wasmtime 45.0.1, JDK 21, Clojure CLI.
+   box). On PATH: git, gcc (bin/vs builds src/term/hosts/c/vs-embed on first use), wasmtime 45.0.1, JDK 21, Clojure CLI.
    Network: github.com (clone), Maven Central (run.endive 1.2.0 compiler/runtime/wasm/wasi + ASM on first resolve).
    No Bazel. If the venue's JVM prints `Picked up JAVA_TOOL_OPTIONS` (bilbo does), the TOOLS line already filters it.
 

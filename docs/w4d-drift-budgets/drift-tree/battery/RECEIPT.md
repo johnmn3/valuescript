@@ -11,7 +11,7 @@ Pin: bazel-grok/jolt-clj-body-w4d @ a2bedc00dc537e887b3af02b46371db153c99c79, a 
 | git status after | clean | n/a |
 
 Gate 11 delta: 6 new STRAY files, i.e. a {:vs/lang true} marker on a non-language ns that is not on the OPT_IN list.
-- W4-D: test-fixtures/caps-drift/make-fixtures.vs (added in 68e9cdfeeb9). Defect, W4-D's own. Not fixed on the a2bedc00dc pin.
+- W4-D: test/fixtures/caps-drift/make-fixtures.vs (added in 68e9cdfeeb9). Defect, W4-D's own. Not fixed on the a2bedc00dc pin.
 - W4-B (basilisp lanes): test/vs/build_tags_py_test.vs (4a390eb194), lpy_determinism_test.vs, lpy_prove_test.vs, lpy_grant_test.vs (44d5965177), lpy_narrow_test.vs (3ce74e7d8d). Defect for W4-B to resolve.
 
 Gate 11 already FAILs on integration, so this delta does not turn the battery from green to red. It does make the existing red bigger.

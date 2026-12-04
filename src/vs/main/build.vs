@@ -4,7 +4,7 @@
 ;;
 ;; THE ENGINE. Every `wasmtime run <flags> --dir H::G [--env K=V] <module> <args>` the bash makes is here a run of
 ;; `<aot> --dir H::G [--env K=V] <module> <args>` through the vs.host bridge's proc family — <aot> the native launcher
-;; (spike/chicory-selfhost/aot/out/vs-aot, VS_AOT overrides), which builds a module's native object once (its cache law:
+;; (src/engine/aot/out/vs-aot, VS_AOT overrides), which builds a module's native object once (its cache law:
 ;; the module's bytes, its names) and runs it. The -W flags drop (the native engine needs none), and so does THE IMAGE
 ;; (wasmtime's precompiled .cwasm: the native object is the image). A module is built first by `<aot> --build`, its
 ;; output captured, so a first run's build messages never reach the compile's receipts; a build that fails is named.
@@ -96,7 +96,7 @@
 (defn aot
   "The native launcher: VS_AOT, else <vsroot>/spike/chicory-selfhost/aot/out/vs-aot."
   [ctx]
-  (or (env ctx "VS_AOT") (str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/vs-aot")))
+  (or (env ctx "VS_AOT") (str (:vsroot ctx) "/src/engine/aot/out/vs-aot")))
 
 (defn memo [ctx k f] (c/memo ctx k f))
 
@@ -166,7 +166,7 @@
   (when-not (fs/file? (path ctx (artifact ctx)))
     (die (str "artifact absent: " (artifact ctx) " (VALUESCRIPT_PATH overrides)") 3))
   (when-not (fs/file? (path ctx (aot ctx)))
-    (die (str "the native engine is absent: " (aot ctx) " (VS_AOT overrides; spike/chicory-selfhost/aot/build.c builds it)") 4)))
+    (die (str "the native engine is absent: " (aot ctx) " (VS_AOT overrides; src/engine/aot/build.c builds it)") 4)))
 
 (defn aot-build
   "`<aot> --build m`, its output captured ({:exit :out :err}). Another process building the same module holds vs-aot's
@@ -1293,7 +1293,7 @@
     (let [full (eve-stream-dir ctx)
           ;; THE PROGRAM'S CLOSURE: the stream sources the program composes with the stream off (its eve sources, by
           ;; require), served as a stream of their own — java-stream-mint!'s, keyed by them — not eve's whole stream.
-          ;; MEASURED (2026-11-27, ex/reagami_counter/core.cljs on CP32's pair, native): it composes 31 sources, 7 of
+          ;; MEASURED (2026-11-27, docs/examples/reagami_counter/core.cljs on CP32's pair, native): it composes 31 sources, 7 of
           ;; them eve's, yet its session installed the whole stream (13,049 records) and its link wrote all of it
           ;; (31.7 MB, 241 s). A closure mint that fails falls back to the whole stream; VS_EVE_CLOSURE_STREAM=0 opts out.
           v (:vsroot ctx)
@@ -1390,7 +1390,7 @@
 ;; MACROS POSTURE (boot.vs `session lazy macros <name>`: each defmacro loaded into the running image before the forms
 ;; after it, every other form emitted as a compile emits it), `load` → `emit` → `dump`, and the dump linked by the
 ;; compile's own link (link-stream). The bash runs it on vs-embed (wasmtime); here on the native embedder,
-;; vs-embed-native (spike/chicory-selfhost/aot: the same protocol, the image and each loaded record native objects —
+;; vs-embed-native (src/engine/aot: the same protocol, the image and each loaded record native objects —
 ;; BUILD-CUTOVER §5 C4). VS_EMBED names another embedder of the same argv (vs-embed itself, for an A/B).
 
 (defn records-tree-id
@@ -1452,7 +1452,7 @@
    landed:<sha16>, or dev:<artifact sha16>-<records tree id16>. THE IMAGE BY ITS BYTES (2026-11-30): a named image
    (VS_CLI_SESSION_IMAGE) carries its content's sha16 beside its path — named by path alone, an image linked again at
    that path kept its key (the run cache's stats do not list the image), the hazard Perf-C measured on the bash fast
-   path (PERF-SCOREBOARD.md §8, 2026-11-30 3:24–3:28 AM ET: the standing module answered another image's run)."
+   path (docs/PERF-SCOREBOARD.md §8, 2026-11-30 3:24–3:28 AM ET: the standing module answered another image's run)."
   [ctx]
   (if-let [v (env ctx "VS_CLI_SESSION_IMAGE")]
     (str "image:" v ":" (.slice (file-sha ctx v) 0 16))
@@ -1806,7 +1806,7 @@
 
    ONE PROGRAM, ONE MODULE, whatever the cache holds. A compile that MINTS its library stream links the libraries from
    its own windows; every later compile is SERVED from the stream and links them from its runs, and the two modules
-   differ: MEASURED 2026-12-03 9:25 PM ET (092e1e85ec4, linux-x86_64): repl/repl.vs minting, 15,687,728 B (sha256
+   differ: MEASURED 2026-12-03 9:25 PM ET (092e1e85ec4, linux-x86_64): src/repl/repl.vs minting, 15,687,728 B (sha256
    86717ddb, vs-repl/complete and vs-repl/prompt defined twice, its anonymous forms numbered from form464); served at 1,
    2 and 4 threads, 15,435,457 B every time (eb5bb4f6, each once, from form479). A module of other bytes is other C:
    John's Mac compiled 1,080 of the REPL's 1,339 C files after the T5 (1) landing where this box's served REPL differed

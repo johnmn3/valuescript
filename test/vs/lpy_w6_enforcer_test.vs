@@ -15,7 +15,7 @@
 (defn- has-sub [s sub]
   (let [i (str/index-of (str s) sub)] (and (not (nil? i)) (>= i 0))))
 
-(def modules (read-string (slurp-try "test-fixtures/build/mini/caps.modules.edn")))
+(def modules (read-string (slurp-try "test/fixtures/build/mini/caps.modules.edn")))
 (def lpy-row (get-in modules ["//:mini_paths" :lpy]))
 (def budget (get-in lpy-row [:grant :caps]))
 (def narrowed (:proven (read-string (slurp-try "docs/bazel-lanes/w4-basilisp/evidence/python.wasm-narrowed-ceiling.edn"))))

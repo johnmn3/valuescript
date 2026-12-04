@@ -84,7 +84,7 @@ The front of this report now carries those numbers. Formal declaration: the WAVE
 
 **W3C-2 passed on J** at d8df138f (Toby's commit: worker reuse across builds, build2 0 actions, three-way PROVEN
 across 5 sources). This change sits on top of it and doesn't touch rules_vs or the worker.
-- **Re-copied:** `examples/miniature/bazel/gen/` is now `claude/bazel-w3-starlark @65f0138a` `test-fixtures/build/mini/bazel/gen/`
+- **Re-copied:** `examples/miniature/bazel/gen/` is now `claude/bazel-w3-starlark @65f0138a` `test/fixtures/build/mini/bazel/gen/`
   verbatim, including `keys.edn` (the key table that was missing before). The diff against the generator's tree is 0 bytes,
   and gen.manifest checks 3 × OK (`evidence/w3-miniature-shape/gen-diff.txt`). The only content change from our old copy
   is the load line: `@rules_vs//vs:defs.bzl` became `//bazel/rules_vs/vs:defs.bzl`.
@@ -92,8 +92,8 @@ across 5 sources). This change sits on top of it and doesn't touch rules_vs or t
   valuescript checkout root. `//bazel/rules_vs` resolves inside that module.
   - **Why not the checkout root:** the generated BUILD names its sources `//:src/mini/{app.vs,core.cljc,unused.vs}`,
     and the generator's labels (keys.edn, the harness) are `//src/mini:*`. Both mean that `//:` is the generator's
-    project root, test-fixtures/build/mini. At the valuescript root, `//:src/mini/*` doesn't exist (the files are at
-    `test-fixtures/build/mini/src/mini/`), and the package would be `//test-fixtures/build/mini/bazel/gen/src/mini`.
+    project root, test/fixtures/build/mini. At the valuescript root, `//:src/mini/*` doesn't exist (the files are at
+    `test/fixtures/build/mini/src/mini/`), and the package would be `//test-fixtures/build/mini/bazel/gen/src/mini`.
     Making that work means editing generator output, which the freshness gate forbids. It would also need a root
     MODULE.bazel; integration (9f2bdd2a) has none, and adding one makes the whole repo a Bazel workspace, which is a
     cross-lane decision this item doesn't need.
@@ -184,7 +184,7 @@ emulation); Q6 :tool = the leg definition, not the executor's bytes (worker.vs's
 
 **The three columns** (box, VS_ENGINE=wasmtime, wasmtime 45.0.1, tree = lane branch on 9f2bdd2a; evidence/w3/):
 - engine B — `tools/engine_b_keys.vs`: runs vs.toolchain.repl-build open!/build! (:exec :read, fresh tier-2 CAS) over
-  test-fixtures/build/mini and reads the engine's own action-log keys. 3 units, 3 built, 100 s. (engine-b-run.log)
+  test/fixtures/build/mini and reads the engine's own action-log keys. 3 units, 3 built, 100 s. (engine-b-run.log)
 - generator — `tools/gen_keys.vs`: W1-C build-gen's model of the miniature (the targets W3-B's build-starlark renders)
   keyed directly with build-keys, no engine graph. 3 VS targets, 64 s. SEAM: W3-B emits no key table at 332cde5f.
 - engine A — worker.vs fed the 3 requests vs_library sends (emulate_rule.vs over build/targets.edn), then the same 3 again:
@@ -257,7 +257,7 @@ path relative to the Bazel workspace root (`--repo_env=VS_TREE=<abs>` still over
   "db4f8f98"): `e26387fb2e9c…`. One-shot (non-worker) mode returns exit 1 + ERROR line on any throw.
 - Fixture: `//:deps_probe` filegroup over the 4 `@deps` java_imports, so W3C-1 exercises the http_jar fetch and its
   sha256 pins; `.gitignore` for the fixture's `bazel-*` symlinks.
-- W3C-1 adds a warm-up (`bin/vs run … key_harness.vs --check`) before Bazel: bin/vs builds `term/hosts/c/vs-embed`
+- W3C-1 adds a warm-up (`bin/vs run … key_harness.vs --check`) before Bazel: bin/vs builds `src/term/hosts/c/vs-embed`
   inside the tree on first use, and that path is in the `@vs//:vs_tree` input glob — building it mid-build would
   change an input under Bazel.
 
@@ -416,7 +416,7 @@ no session restart); key-equality proof: engine A, engine B, and the generator's
 action keys for every miniature target"):
 1. W1-B lands → swap in build-keys (delete rvs.spec-keys), answer Q1–Q8 in its code, re-run the harness.
 2. Session backend: worker.vs `run-action` → the W2-C session seam (`session-start.vs serve`); JOB REQUEST W3C-2.
-3. Miniature (§4.2 `test-fixtures/build/`) replaces the starlark-mini fixture; W3-B generates its BUILD tree.
+3. Miniature (§4.2 `test/fixtures/build/`) replaces the starlark-mini fixture; W3-B generates its BUILD tree.
 4. Proof inputs, all for the same miniature, same tree pin, same tool digest:
    engine-a = venue `bazel build //… --output_groups=+vs_keys` bazel-bin (`<pkg>/<name>.vs.key.edn`);
    engine-b = W2-B's `{:source :engine-b :keys {…}}`; generator = W3-B's checked-in key table `{:source :generator …}`.

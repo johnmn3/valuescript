@@ -48,7 +48,7 @@ prior compile of the same tree, against the live W4-D lock at ff6c7ec1ad.
   `//src/mini:mini.core` (`:vs` only, as the live lock has it), for
   `//:mini_paths` (live W4-B `:lpy`), for `//src/mini:mini.app`, for
   `//src/mini:mini.unused`, and for every other label in
-  `test-fixtures/build/mini/bazel.lock.edn`.
+  `test/fixtures/build/mini/bazel.lock.edn`.
 - Two packs of the same inputs are byte-identical (same sha256):
 
   | Target | sha256 (both packs) | bytes |

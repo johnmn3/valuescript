@@ -10,7 +10,7 @@
    MEASURED 2026-10-13 on the committed builder (chain10, the loops with a per-call closure and a per-win [old nv]
    vector): the plan's B1 program answers [2010 4013 8013] -- 1,000 reset!s of (f @a) grow the live-block census by
    4,013 blocks, 1,000 statement swap!s of the same f by 8,013 -- so this file is red there and lives in
-   test-xfail/ until the fixed builder passes it. (The plan's B1 baseline, [2010 2095 1066], was taken on the
+   test/xfail/ until the fixed builder passes it. (The plan's B1 baseline, [2010 2095 1066], was taken on the
    pre-CAS builder.)
    Plan: the L07 plan C4 (gap ATOM-01, the re-check's residue 4)."
   (:require [clojure.test :refer [deftest testing is]]))

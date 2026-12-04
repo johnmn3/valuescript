@@ -44,7 +44,7 @@ scratch core: 3419114 B sha256 4d3753a3b62db1f32ea13dea45cbae961b546e4128f38a8de
 Compiled probe `(prn (select-keys {:a 1 :b 2} #{:a}) (select-keys {:a 1 :b 2} [:a]))`:
 - VALUESCRIPT_PATH=<scratch>/pair/valuescript.wasm (core beside it): `{:a 1} {:a 1}`
 - shipped pair (src/vs/kernel/wasm): `{} {:a 1}`
-test-xfail/collections/select_keys_keyseq_test.vs (copied into test/vs for the run only, then removed; VS_ENGINE=wasmtime bin/vs test):
+test/xfail/collections/select_keys_keyseq_test.vs (copied into test/vs for the run only, then removed; VS_ENGINE=wasmtime bin/vs test):
 - scratch pair: PASS (9 passed, 0 failed)
 - shipped pair: FAIL (6 passed, 3 failed)
 Nothing from the scratch pair is committed or installed; the test move to test/vs and the repl_build.vs workaround revert are
@@ -55,7 +55,7 @@ claude/bazel-w2-gate @ d7c55e8104 merged (3 conflict hunks: build_engine.vs docs
 outcomes / diverged code; wave2_gate_test.vs requires + driver, driver stays repl-build-driver; D2 block theirs).
 Producer fix (repl-build): script-run! reads a :from-file step's units' :source files and keys them as open! does;
 script-graph applies each unit's :action. Keys re-derived (provenance: tree d9432b1872, VS_ENGINE=wasmtime, build-repl
-compiled from toolchain/build-repl.vs, script-run! over test-fixtures/build/mini with the VS-leg fields, fresh CAS):
+compiled from toolchain/build-repl.vs, script-run! over test/fixtures/build/mini with the VS-leg fields, fresh CAS):
 mini.core 685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379 · mini.app
 4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970 · mini.unused
 afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b — equal to ENGINE-B-key-table.edn

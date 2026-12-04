@@ -20,7 +20,7 @@ as `rk_kvmap_chain` and still builds:
 
 - **The tree.** `hm_build_entries` builds the `hm_assoc_off` chain's map node for node, with the same root SHA and
   `hm_check_canonical` = 0. That is hamt.vs THE ONE-PASS BUILD, pinned by
-  `wasm-threads/tests/kernel_direct_hm_build.py` `canonical` for 413 and 10,000 keys. A key given twice keeps its last
+  `toolchain/wasm-threads/tests/kernel_direct_hm_build.py` `canonical` for 413 and 10,000 keys. A key given twice keeps its last
   value. PSCR promotion already relies on this (`pscr_promote_core`).
 - **The order bytes** (`+325` bit 4, `+336` the count, `+337` three fingerprint bytes a key) are replayed as the
   chain's `aord_w` leaves them:

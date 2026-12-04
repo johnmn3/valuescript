@@ -1,7 +1,0 @@
-pin test on the SHIPPED pair (wasmtime leg) · 2026-12-02 03:59:49 PM ET · tree 33ba6f44a5e + worktree edits · builder ff7d2555465f66ff · load 3.96 6.90 5.74
-  PASS    vs/taxes_pred_test.vs  (112 passed, 0 failed)
-VS-TEST: files=1 pass=1 fail=0 walled=0
-
-real	0m19.208s
-user	0m19.675s
-sys	0m1.887s

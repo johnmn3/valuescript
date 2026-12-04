@@ -1,1 +1,0 @@
-vs: `vs run` takes one program file and no program arguments

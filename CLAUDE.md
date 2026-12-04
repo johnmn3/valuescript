@@ -37,7 +37,7 @@ changing the compiler or the kernel.
   `docs/contention-domains.md` holds the frame the model sits in — atoms as contention domains, deref and swap as the
   only crossings — read it before designing anything that holds a value across atoms.
 - **The CLI is the artifact.** Since C7's flip (2026-11-26) `bin/vs` runs every verb on the native front —
-  `spike/chicory-selfhost/aot/out/vs`, the native launcher over the front program `src/vs/main` — when it is built;
+  `src/engine/aot/out/vs`, the native launcher over the front program `src/vs/main` — when it is built;
   `VS_ENGINE=wasmtime` (or a tree whose native launcher is not built) runs it as before: `wasmtime …
   src/vs/kernel/wasm/valuescript.wasm <verb> …` through `scripts/vs-wasm-leg`. `scripts/vs-wasm-leg --help` is the full contract (compile, link,
   windowed compile, test, exit codes). Product code is `.vs` or WAT; tooling is bash or Python; JavaScript is only the
@@ -78,9 +78,18 @@ changing the compiler or the kernel.
   `VS-TEST:`), never by an exit code alone. `toolchain_bake_test.vs` sits near its 20 s compile bound and walls under
   load.
 - **No build outputs in the source tree** (John 2026-12-02: the checkout was 751 MB, 406 MB of it probe-round compiler
-  pairs and modules under `specs/fold-fix`, read by nothing). A probe's `.wasm`, `.names`, `.symtab`, `.so` go to an
-  artifacts branch, as `r8-artifacts/*` do, and its notes name them by commit and path; `specs/.gitignore` refuses
-  them. The shipped pair and the committed seeds (`src/vs/kernel/wasm/`, `src/vs/main/front.wasm`) are the exception.
+  pairs and modules under specs/fold-fix, read by nothing). A probe's `.wasm`, `.names`, `.symtab`, `.so` go to an
+  artifacts branch, as `r8-artifacts/*` do, and its notes name them by commit and path; `scripts/check-tree-hygiene`
+  (tier 1) fails a tracked build output outside its homes. The shipped pair and the committed seeds
+  (`src/vs/kernel/wasm/`, `src/vs/main/front.wasm`) are the exception.
+- **The top level holds the product, nothing else** (the 2026-12-04 cleanup; `README.md` §Layout is the map): `bin/`,
+  `src/` (the language and everything that runs it: `src/vs`, `src/engine`, `src/term`, `src/repl`, `src/edit`,
+  `src/inspect`, `src/hosts`), `test/` (every suite and fixture; `test/.vs-test-fixtures` keeps `test/xfail`,
+  `test/hosts` and `test/kernels` out of the default suite), `toolchain/`, `scripts/`, `docs/`, `records/`,
+  `vendor/`, and the build tools' own conventions `build/`, `bazel/`, `bazel.vs.edn`, `bazel.lock.edn`. A lane's
+  plans, probes, spikes and bench runs get no top-level folder: notes go under `docs/`, receipts under
+  `docs/receipts/`, binaries to an artifacts branch. specs/, lanes/, bench/, spike/ and tools/ were deleted on
+  2026-12-04; their history is at `ebbdac9e7`.
 - **Checks run by tier** (`docs/maintenance.md`). Tier 1 runs on every commit: `.githooks/pre-commit` lints staged
   Clojure and runs `scripts/check-tier1` (seconds, compiles nothing: links and paths, tree hygiene, tool pins, prices,
   the compiler's static invariants). `scripts/install-git-hooks` wires it and the SessionStart hook runs that; the Stop
@@ -113,7 +122,7 @@ Two populations look alike and go opposite ways:
 
 **No Rust host** (operator, 2026-10-12, verbatim: "We have a wasmtime host. And we have a node host. For node, we can
 use JS. For wastime, we don't want to pay the rust build/confusion cost."). On wasmtime the embedder is Python — the
-stock CLI wrapped (`term/hosts/wasmtime/vs-term`, `repl/vs-nrepl`) or the published `wasmtime` package, which embeds
+stock CLI wrapped (`src/term/hosts/wasmtime/vs-term`, `src/repl/vs-nrepl`) or the published `wasmtime` package, which embeds
 the same engine's C library with no Rust build; on Node, the browser and Cloudflare Workers and Durable Objects it is
 a JavaScript wrapper ("we need a JS wrapper for the Worker and DO hosts"). A wrapper supplies imports and moves bytes;
 it decides nothing a program means. The `u.d<n>` calling convention of a loaded record's call-direct import — the name
@@ -125,9 +134,9 @@ rejected with it). atom.broker's `atom.broker@399c0d854:docs/port-gap-analysis/h
 Where a frame can carry the capability, it is an op of the **`vs.host` bridge** rather than an import group
 (`src/vs/host.vs`, `docs/architecture.md` §Host capabilities): sockets, HTTP in and out, KV, SQL, timers and Durable
 Object / service-binding fetches are frames on the program's stdout and answers on its stdin, so one program runs under
-the stock `wasmtime` CLI (`term/hosts/wasmtime/vs-term --bridge`), Node (`term/hosts/node/vs-serve-node.mjs`), a Cloudflare
-Worker or Durable Object (`hosts/cloudflare/`, built by `scripts/build-cf-worker`) and the browser page. The host
-acceptance drivers are `test-hosts/`.
+the stock `wasmtime` CLI (`src/term/hosts/wasmtime/vs-term --bridge`), Node (`src/term/hosts/node/vs-serve-node.mjs`), a Cloudflare
+Worker or Durable Object (`src/hosts/cloudflare/`, built by `scripts/build-cf-worker`) and the browser page. The host
+acceptance drivers are `test/hosts/`.
 
 The file-backed, cross-process mmap tier (atomic CAS and futex wait over a mapped file) is the second kind and cannot
 be expressed inside wasm at all — its shared state lives outside the module's memory. It is declared as an import

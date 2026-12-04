@@ -1,10 +1,10 @@
 ;; front.vs — vs.main as a program, the `vs` command's entry: `vs <argv…>` answered by vs.main/main, its exit code the
-;; program's. Built once into front.wasm beside it (the C launcher spike/chicory-selfhost/aot/vs.c runs
+;; program's. Built once into front.wasm beside it (the C launcher src/engine/aot/vs.c runs
 ;; <tree>/src/vs/main/front.wasm; `vs compile src/vs/main/front.vs --print-sources` lists the sources it is built
 ;; from), then run natively with `/` preopened, the vs.host bridge on and the front's environment inherited:
 ;;
 ;;   vs compile src/vs/main/front.vs -o src/vs/main/front.wasm
-;;   spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --env VSROOT=<vsroot> --env PWD=<pwd> --dir /::/ \
+;;   src/engine/aot/out/vs-aot --host --inherit-env --env VSROOT=<vsroot> --env PWD=<pwd> --dir /::/ \
 ;;     src/vs/main/front.wasm <argv…>
 ;;
 ;; The WASI argv reaches *command-line-args* verbatim, `--` included. VSROOT and PWD name the tree and the working

@@ -1,13 +1,13 @@
 ;; vs-test-timeout: 300
 (ns build-jit-test
   "W7 PREP (item 12; IMPL-PLAN §3.7, §5 W7-B): the JVM runner on endive's JIT. The gate run is two separate JVM
-   processes of hosts/jvm `clojure -M:endive-jit` (endive 1.2.0, run.endive.compiler) over the miniature jar and one
-   tier-2 cache; its receipts, outputs and the cache it wrote are test-fixtures/build/jit/endive-gate/. This file
+   processes of src/hosts/jvm `clojure -M:endive-jit` (endive 1.2.0, run.endive.compiler) over the miniature jar and one
+   tier-2 cache; its receipts, outputs and the cache it wrote are test/fixtures/build/jit/endive-gate/. This file
    checks them from the VS side: run 1 a miss, run 2 a hit with byte-identical output; the runner's key equals the
    key vs.toolchain.build-jit computes here; the cache the runner wrote is a build-cas tier-2 store whose manifest
    re-keys under build-cas's own reader and whose artifact verifies; the jar is the one 1brc's packer makes from the
    miniature lock; a narrower grant is refused naming the capability. The live JVM test is
-   hosts/jvm/test/vs/host/endive_jit_test.clj (clojure -M:endive-jit-test)."
+   src/hosts/jvm/test/vs/host/endive_jit_test.clj (clojure -M:endive-jit-test)."
   (:require [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [vs.toolchain.bytes :as b]
@@ -25,13 +25,13 @@
 (defn- type-of [f]
   (try (f) :no-throw (catch Exception e (or (:type (ex-data e)) [:other (ex-message e)]))))
 
-(def gate "test-fixtures/build/jit/endive-gate")
+(def gate "test/fixtures/build/jit/endive-gate")
 (def gate-root (if (cas/read-file (str "/" gate "/cache/VERSION")) (str "/" gate "/cache") (str gate "/cache")))
 (def gate-tier {:tier 2 :root gate-root})   ;; read only: no disk-tier call, so nothing is created under the fixture
 
-(def mini-lock (model/read-lock (fixture "test-fixtures/build/mini/bazel.lock.edn")))
-(def core-wasm (fixture "test-fixtures/build/mini/legs/mini.core.clj.wasm"))
-(def mini-jar (fixture "test-fixtures/build/jit/mini.core.jar"))
+(def mini-lock (model/read-lock (fixture "test/fixtures/build/mini/bazel.lock.edn")))
+(def core-wasm (fixture "test/fixtures/build/mini/legs/mini.core.clj.wasm"))
+(def mini-jar (fixture "test/fixtures/build/jit/mini.core.jar"))
 
 (def run1 (read-string (fixture (str gate "/run1.edn"))))
 (def run2 (read-string (fixture (str gate "/run2.edn"))))

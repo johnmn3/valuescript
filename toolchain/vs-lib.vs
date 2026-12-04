@@ -76,7 +76,7 @@
 (defn- label-ns [label] (let [i (str/last-index-of label ":")] (subs label (inc i))))
 
 ;; The VS leg's capability baseline: every `vs compile` module links the same runtime and so imports the same
-;; preview-1 functions; this is the set build-proof proves them to (test-fixtures/build/mini caps.proof.edn,
+;; preview-1 functions; this is the set build-proof proves them to (test/fixtures/build/mini caps.proof.edn,
 ;; mini.core / mini.app / mini.unused). It is the Layer-1 set until a VS analyzer tagger is on integration.
 (def ^:private vs-baseline
   #{"wasi:cli/environment" "wasi:cli/exit" "wasi:cli/stderr" "wasi:cli/stdin" "wasi:cli/stdout"
@@ -112,7 +112,7 @@
                  "            :caps {:vs " (edn-set-lines vs-baseline "                       ") "}}]}\n"))
     (write! "caps.inferred.edn"
             (str ";; caps.inferred.edn — Layer-1 inferred sets {label {sister #{…}}}. :vs is the VS runtime's import\n"
-                 ";; baseline (every `vs compile` module imports it), as test-fixtures/build/mini states it, until a VS\n"
+                 ";; baseline (every `vs compile` module imports it), as test/fixtures/build/mini states it, until a VS\n"
                  ";; analyzer tagger is on integration. build holds the proven set to it (drift: proven ⊆ inferred).\n"
                  (model/render-edn {label {:vs vs-baseline}}) "\n"))
     (write! "caps.modules.edn"

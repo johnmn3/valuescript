@@ -1,4 +1,4 @@
-# ex/caps `vs run` "hang": re-derived at main be02501046, a correction
+# docs/examples/caps `vs run` "hang": re-derived at main be02501046, a correction
 
 ds-lanes, 2026-11-30, 12:59–14:10 ET. Box clock ET. Logs: `hang-caps/` (a run directory, not kept in the tree).
 
@@ -23,8 +23,8 @@ key: after run D, runs E1 and E2 were still cold. The run cache is keyed by the 
 (scripts/mesh-fast), so a fresh clone at a new path always starts cold.
 
 Provenance: tree = release/r6-examples e03865bcd5 with main be02501046 merged (runs A–H; the merge was in progress and its
-VS sources equal main's), then 3e3a07bd0c (runs I1, I2, J). The native front (spike/chicory-selfhost/aot/out/vs) was not
-built, so every run went through bin/vs → scripts/vs-wasm-leg. Each run: `cd ex/caps && nice timeout 180 ../../bin/vs run
+VS sources equal main's), then 3e3a07bd0c (runs I1, I2, J). The native front (src/engine/aot/out/vs) was not
+built, so every run went through bin/vs → scripts/vs-wasm-leg. Each run: `cd docs/examples/caps && nice timeout 180 ../../bin/vs run
 src/caps/main.vs` (H used timeout 900 for diagnosis only). The load figure is the 1-minute load average at the start
 (8 CPUs).
 

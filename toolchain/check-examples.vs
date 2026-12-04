@@ -3,11 +3,11 @@
    <vsroot>/<example>/README.md (read by vs.toolchain.readme-cmds) is run here, word for word, and its exit code
    and stdout are checked against the README.
 
-       vs-aot --host --inherit-env --dir /::/ check-examples.wasm <vsroot> <example>…     (example: ex/hello)
+       vs-aot --host --inherit-env --dir /::/ check-examples.wasm <vsroot> <example>…     (example: docs/examples/hello)
 
    Each README starts at <vsroot> — the root of a fresh clone, as a reader starts — with the host's environment and
    nothing added (no VS_ENGINE: a reader's `vs` is the native front when it is built, and only the native front has
-   `vs dist`; with VS_ENGINE=wasmtime forced, ex/app-static's `vs dist static` answered `unknown verb 'dist'`, exit 2 —
+   `vs dist`; with VS_ENGINE=wasmtime forced, docs/examples/app-static's `vs dist static` answered `unknown verb 'dist'`, exit 2 —
    MEASURED 2026-12-01 02:54 AM ET on main 14ce15ef8e); `cd` and `export` steps move the directory and the environment
    for the steps after them. Every
    command runs under `timeout 180` (John's ~3 min rule): a step that runs longer FAILS, naming the cap. A README with

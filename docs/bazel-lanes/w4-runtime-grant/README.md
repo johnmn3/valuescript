@@ -13,7 +13,7 @@ instantiation grant (aeaa075888) and vs.host.roots.
   checker: (1) the capabilities of imports the grant does not supply are checked against the spawn grant, which
   refuses by name and adds the import; (2) ceiling ∩ grant is checked against the budget. It answers the
   supplied imports, the shipped proven set and the wasmtime world (--dir / --env / --tcplisten only as granted).
-- `test-fixtures/glj-grant/`: hello (prints) and tcp (sock_accept on fd 3), go1.27.3 GOOS=wasip1, with their
+- `test/fixtures/glj-grant/`: hello (prints) and tcp (sock_accept on fd 3), go1.27.3 GOOS=wasip1, with their
   grants in spawn-grant.edn. Sources are in src/.
 - `test/vs/glj_grant_test.vs`: 31 assertions.
 - Evidence: `evidence/hello-under-grant.log` (wasmtime run with the planned args prints "glj unit under its

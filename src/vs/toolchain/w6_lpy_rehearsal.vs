@@ -1,6 +1,6 @@
 (ns vs.toolchain.w6-lpy-rehearsal
   "W6-A gate rehearsal on the miniature :lpy leg (Coordinator 2026-11-29 10:00 PM ET;
-   IMPL-PLAN §5 W6-A). Install + reload of test-fixtures/build/mini/py/mini_paths.py's unit
+   IMPL-PLAN §5 W6-A). Install + reload of test/fixtures/build/mini/py/mini_paths.py's unit
    into a session graph under the official 5-name spawn grant, with the :wait-crossing default
    (John's DP-3, vs.build-install/default-policy). An out-of-grant import is refused by name.
    Timings use the item-10 harness arithmetic (vs.toolchain.link-latency). The narrowed

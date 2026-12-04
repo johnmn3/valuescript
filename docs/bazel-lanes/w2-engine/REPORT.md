@@ -6,11 +6,11 @@
 - Files (lane):
   - `src/vs/build_engine.vs` — engine B core, IMPL-PLAN §3.4 steps 1–3, incremental `apply-var-edit` / `index-unit-graph`, W1-B key seams, and `settle-plan` (record planned actions into the graph's `:actions`, the Bazel-shaped log, and an optional W2-A `:cas` disk-tier). No action execution or install (W2-C).
   - `test/vs/build_engine_test.vs` — synthetic graphs, exact pruning, miniature VS-leg, incremental-equals-full, key-inputs shape/stability, the in-process two-session action-log test (tier 1), and the CAS two-session test (tier 2 hits on a fresh graph atom).
-  - `test-fixtures/build/mini/` — plan §4.2 miniature.
+  - `test/fixtures/build/mini/` — plan §4.2 miniature.
   - `toolchain/build-engine-dp1.vs` — DP-1 harness (records var graph, read-only).
   - `docs/bazel-lanes/w2-engine/REPORT.md` — this report.
 - Path: plan §2.1 `src/vs/build_engine.vs` / `vs.build-engine`.
-- Key seams: `plan-entry` calls `vs.toolchain.build-keys/action-key`; `unit-kinds` is `vs.toolchain.build-model/units`. `:key-seam` is `:build-keys`. `key-inputs` `:inputs` is the dependency units' digest strings in unit-id sort order, then the unit's own digest. A dep-free leaf edit must re-key (D2): without the own digest, a dep-free unit hashed to `04ffeab2…` at any digest (a stale hit). After the fix, the SYNTHETIC placeholder digests `"core-1"` / `"app-1"` with nil `:rule`/`:tool`/`:cmd` hash to `54dd4395…` / `82f95ed6…`. Those are not the real-fixture keys. Over the REAL `test-fixtures/build/mini` file bytes (unit-digest of bytes-digest, plus the VS-leg `set-action` fields `:rule :vs.build/vs-leg-1`, `:tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"}`, `:cmd ["vs-leg" "src/mini/…"]`, `:env {}`, `:grant nil`), engine B's keys are mini.core `685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379`, mini.app `4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970`, mini.unused `afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b`. W1-B `action-key` was not at fault — it hashes the `:inputs` (and the other action fields) it is given.
+- Key seams: `plan-entry` calls `vs.toolchain.build-keys/action-key`; `unit-kinds` is `vs.toolchain.build-model/units`. `:key-seam` is `:build-keys`. `key-inputs` `:inputs` is the dependency units' digest strings in unit-id sort order, then the unit's own digest. A dep-free leaf edit must re-key (D2): without the own digest, a dep-free unit hashed to `04ffeab2…` at any digest (a stale hit). After the fix, the SYNTHETIC placeholder digests `"core-1"` / `"app-1"` with nil `:rule`/`:tool`/`:cmd` hash to `54dd4395…` / `82f95ed6…`. Those are not the real-fixture keys. Over the REAL `test/fixtures/build/mini` file bytes (unit-digest of bytes-digest, plus the VS-leg `set-action` fields `:rule :vs.build/vs-leg-1`, `:tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"}`, `:cmd ["vs-leg" "src/mini/…"]`, `:env {}`, `:grant nil`), engine B's keys are mini.core `685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379`, mini.app `4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970`, mini.unused `afce5592e8478535124ccb5354025f298a39754f2bd05295861d8f607022ec2b`. W1-B `action-key` was not at fault — it hashes the `:inputs` (and the other action fields) it is given.
 - CAS seam: optional `(:cas g)` is a W2-A `disk-tier`. `settle-action` looks up `:actions` first (tier 1), then `cas/get-manifest` (tier 2), else records `:built` and `cas/put-manifest!` of `cas/manifest` on the entry's `:key-inputs` (re-keys to the same action key). W2-A sources were not edited.
 
 ## Merges (Wave 1 green, hold lifted; W2-A consumed)
@@ -54,12 +54,12 @@ Pruning is exact: edit a leaf form, the plan is only that unit plus its true dep
 
 Fixture paths (plan §4.2), present and force-added:
 
-    test-fixtures/build/mini/src/mini/core.cljc
-    test-fixtures/build/mini/src/mini/app.vs
-    test-fixtures/build/mini/src/mini/unused.vs
-    test-fixtures/build/mini/java/mini/TimeFiles.java
-    test-fixtures/build/mini/py/mini_paths.py
-    test-fixtures/build/mini/go/minihttp/minihttp.go
+    test/fixtures/build/mini/src/mini/core.cljc
+    test/fixtures/build/mini/src/mini/app.vs
+    test/fixtures/build/mini/src/mini/unused.vs
+    test/fixtures/build/mini/java/mini/TimeFiles.java
+    test/fixtures/build/mini/py/mini_paths.py
+    test/fixtures/build/mini/go/minihttp/minihttp.go
 
 The VS-leg plan uses `mini.core` and `mini.app` (`mini.app` depends on `mini.core`). `mini.unused` is an unrelated VS unit. Java/Python/Go legs are in the tree and are not units of this VS-leg plan.
 
@@ -111,7 +111,7 @@ W2-B's own brief/plan gate (suite on synthetic + miniature, exact pruning, DP-1 
 
 ## Real-fixture keys (Coordinator 12:20 ET)
 
-The logs above are the SYNTHETIC unit-test keys. Over the real `test-fixtures/build/mini` files, with the VS-leg `set-action` fields and project-relative `src/mini/…` paths in `:cmd`, engine B's keys (matching the published table) are:
+The logs above are the SYNTHETIC unit-test keys. Over the real `test/fixtures/build/mini` files, with the VS-leg `set-action` fields and project-relative `src/mini/…` paths in `:cmd`, engine B's keys (matching the published table) are:
 
     mini.core    685f3ee93e39c5afc1dd612a283eaa9e1f8b16b269cb95e91090050a88f75379
     mini.app     4df24fa7c05c115bfcbe2e4c43bee7045960d3eaed3804dc088b3adde813d970
@@ -139,7 +139,7 @@ Lane namespace `vs.build-engine`: source + test only, no records (W0-B ruling). 
 - Base: brief step zero expected `f739af1e`; work started on `db4f8f98`, now merged with integration `e26387fb` once Wave 1 landed there. Discriminator: `db4f8f98` was the docs-only C7-STATUS change, parent `f739af1e`; `e26387fb` is the Wave 1 integration merge.
 - Path: brief `src/vs/toolchain/build_engine.vs` vs plan §2.1 `src/vs/build_engine.vs`.
 - Test path: gate line `test/vs/build_engine_test.vs` vs plan §4.1 `test/vs/build/build_engine_test.vs`. Test follows the gate line.
-- `test-fixtures/build/` is ignored by the repo's `build/` gitignore entry; the fixture is force-added.
+- `test/fixtures/build/` is ignored by the repo's `build/` gitignore entry; the fixture is force-added.
 - Report path: brief names `~/workspace/bazel-vs-impl/lanes/engine/REPORT.md`; plan README does not name an in-repo path. This report is at `docs/bazel-lanes/w2-engine/REPORT.md`, with a copy at the workspace lane path.
 - After Wave 1 landed on the integration branch, W1 is consumed by merging that tip, not by merging the four W1 branches separately. Tips already on this lane from the earlier compose/W1-C/W1-D merges were the same shas integration has; they were not ahead.
 - W2-A is a listed W2-B upstream; it is merged from its then-current tip (`5a9bd1e3c1`, not the earlier `6c4a205964`) and its files are not edited on this lane.

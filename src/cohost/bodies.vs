@@ -66,7 +66,7 @@
 
 ;; ── the one-thread binding's pump (TOPOLOGY D-T1): the embedder's co-hosted bodies take one turn ─────────────────────
 ;; A request on the doorbell page the eve-mmap hosts announce (VS_EVE_DOORBELL; vs.mmap's protocol: claim the page 0 -> 3,
-;; write the op, state 1, wait for 2, release 0), op 14 PUMP, which hosts/teavm-sister/vs_host.py serves by running one
+;; write the op, state 1, wait for 2, release 0), op 14 PUMP, which src/hosts/teavm-sister/vs_host.py serves by running one
 ;; turn of the sister it instantiated in this program's process. Under a host that serves no PUMP (vs-eve-host answers
 ;; ENOSYS) the turn is a sleep — the process binding, where the sister runs on its own.
 

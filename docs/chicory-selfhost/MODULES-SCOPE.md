@@ -1,6 +1,6 @@
 # VS as a library of itself — native modules: SCOPE (Stage 5)
 
-Lane `spike/chicory-selfhost` (valuescript). Stage 5 follows the native runner and the universal launcher
+Lane `src/engine` (valuescript). Stage 5 follows the native runner and the universal launcher
 (STATUS.md, "Native runner"). This document is the scope; `MODULES-SPEC.md` follows it, then the spike.
 
 ## 0. The ask
@@ -28,7 +28,7 @@ while its source span, dependencies, layout family and minter are unchanged (`do
 
 **Loading a module is already specified.** `docs/dynamic-link-abi.md` defines `vs.load.module` (instantiate a record
 against THE SESSION's memory and table, resolve its imports by exact name, publish its defs through the Var
-registry), `vs.load.sync` and `vs.thread.spawn`, with C (`term/hosts/c/vs-embed.c`) and JS embedders. Its implementer
+registry), `vs.load.sync` and `vs.thread.spawn`, with C (`src/term/hosts/c/vs-embed.c`) and JS embedders. Its implementer
 list ends "eventually a statically compiled VS program".
 
 **What is slow is shipping, not editing** (`toolchain/prices.tsv`, the one citable source of a build price):

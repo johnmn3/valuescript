@@ -1,6 +1,6 @@
 (ns vs.browser.serve
   "vs.browser.serve — the browser host's server, in VS (it replaces serve.py), as a library: its program is
-   term/hosts/browser/serve.vs (`main` over the command line), and `vs inspect`'s host (inspect/launch.vs) composes
+   src/term/hosts/browser/serve.vs (`main` over the command line), and `vs inspect`'s host (src/inspect/launch.vs) composes
    `handler` under its own routes, as launch.py subclassed serve.py's Handler. It serves the page with the cross-origin isolation
    a SharedArrayBuffer and the program's shared memory need (Cross-Origin-Opener-Policy: same-origin,
    Cross-Origin-Embedder-Policy: require-corp), over the host bridge's net family (vs.http.net) — the HTTP meaning, the
@@ -9,7 +9,7 @@
        vs-aot --host --inherit-env --dir /::/ serve.wasm <root> <program.wasm> [port]
               [--file PATH | --project FILE [--css CSS] | --page FILE] [--open]
 
-   <root> is the browser host's directory (term/hosts/browser: its pages and scripts are served from it); the paths
+   <root> is the browser host's directory (src/term/hosts/browser: its pages and scripts are served from it); the paths
    are absolute host paths (the host preopens `/`). /program.wasm is the program given; port 0 is any free port
    (default 8765).
 

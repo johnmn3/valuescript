@@ -93,22 +93,23 @@
 
 ;; ── the suite's files ────────────────────────────────────────────────────────────────────────────────────────────────
 
-(defn- walk
-  "`find <dir> -type f \\( -name '*.vs' -o -name '*.cljs' \\)`: every such file under `dir`, at any depth (directories
-   entered as stat reads them)."
-  [dir]
-  (mapcat (fn [nm]
-            (let [p (str dir "/" nm)]
-              (cond (fs/directory? p) (walk p)
-                    (and (fs/file? p) (or (str/ends-with? nm ".vs") (str/ends-with? nm ".cljs"))) [p]
-                    :else [])))
-          (or (fs/list-names dir) [])))
-
 (defn- fixture?
-  "A file whose name is a line of the `.vs-test-fixtures` file in its own directory (grep -Fx)."
+  "A file or directory whose name is a line of the `.vs-test-fixtures` file in its own directory (grep -Fx)."
   [f]
   (let [fx (str (fs/dirname f) "/.vs-test-fixtures")]
     (boolean (when (fs/file? fx) (some (fn [l] (= l (fs/basename f))) (lines (fs/read-text fx)))))))
+
+(defn- walk
+  "`find <dir> -type f \\( -name '*.vs' -o -name '*.cljs' \\)`: every such file under `dir`, at any depth (directories
+   entered as stat reads them), less the directories a `.vs-test-fixtures` beside them names (other drivers' inputs:
+   test/xfail, test/hosts, test/kernels, the trees under test/fixtures)."
+  [dir]
+  (mapcat (fn [nm]
+            (let [p (str dir "/" nm)]
+              (cond (fs/directory? p) (if (fixture? p) [] (walk p))
+                    (and (fs/file? p) (or (str/ends-with? nm ".vs") (str/ends-with? nm ".cljs"))) [p]
+                    :else [])))
+          (or (fs/list-names dir) [])))
 
 (defn- matches?
   "grep -E: does the pattern match anywhere in `s` (a pattern the dialect refuses matches nothing)."

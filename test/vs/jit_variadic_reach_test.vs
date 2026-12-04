@@ -19,7 +19,7 @@
      [L12 C8: that f2 is refused by JVM Clojure; the probe below uses ([] :none) ([x & xs] xs)]
    These probes PASS today and pin the reachability: a future change that
    breaks call-site packing must turn them red. (The (f2 1 2)->(2) case is the
-   C2 same-count misdispatch, covered by test-xfail/kernel-layers/kl_c2_arity_dispatch_test.vs, which L01 relocated from jit_arity_dispatch_test.vs.)"
+   C2 same-count misdispatch, covered by test/xfail/kernel-layers/kl_c2_arity_dispatch_test.vs, which L01 relocated from jit_arity_dispatch_test.vs.)"
   (:require [clojure.test :refer [deftest is testing]]))
 
 (defn nf1-vf ([x & xs] (count xs)))

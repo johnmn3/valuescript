@@ -107,7 +107,7 @@ slab, building <what>` on stderr before the trap.
 
 A running program reads these banks itself with `vs.memstat` (`src/vs/memstat.vs`): the regions claimed, each size
 class's live blocks and pages, class 15, the epoch counters, the allocator's counters, and per-class alloc/free laps.
-`bench/memcost/` prices single operations with it.
+`ebbdac9e7:bench/memcost/` prices single operations with it.
 
 ## Host capabilities
 
@@ -133,14 +133,14 @@ the Worker and DO hosts … That's part of the port."):
 
 | host                               | language                                                                                              | where                                                                                             | serves                                                       |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| wasmtime                           | Python over the stock CLI (the published `wasmtime` package where more is needed)                     | `term/hosts/wasmtime/vs-term` (`--bridge`), `repl/vs-nrepl`                                       | `net`, `fetch`, `timer`                                      |
-| Node                               | JavaScript                                                                                            | `term/hosts/node/vs-serve-node.mjs` (+ `worker.mjs`), `vs-term-node.mjs`, `wasm-threads/mesh.mjs` | `http`, `fetch`, `timer`                                     |
-| browser                            | JavaScript                                                                                            | `term/hosts/browser/` (`dom.js` the page bridge)                                                  | the `vs.dom` ops, `fetch`                                    |
-| Cloudflare Worker / Durable Object | JavaScript (JSPI: `fd_read` and `poll_oneoff` are suspending imports, `_start` is a promising export) | `hosts/cloudflare/{wasi,worker,do}.mjs`, built by `scripts/build-cf-worker`                       | `http`, `fetch`, `timer`, `kv`, `do`, and in an object `sql` |
+| wasmtime                           | Python over the stock CLI (the published `wasmtime` package where more is needed)                     | `src/term/hosts/wasmtime/vs-term` (`--bridge`), `src/repl/vs-nrepl`                                       | `net`, `fetch`, `timer`                                      |
+| Node                               | JavaScript                                                                                            | `src/term/hosts/node/vs-serve-node.mjs` (+ `worker.mjs`), `vs-term-node.mjs`, `toolchain/wasm-threads/mesh.mjs` | `http`, `fetch`, `timer`                                     |
+| browser                            | JavaScript                                                                                            | `src/term/hosts/browser/` (`dom.js` the page bridge)                                                  | the `vs.dom` ops, `fetch`                                    |
+| Cloudflare Worker / Durable Object | JavaScript (JSPI: `fd_read` and `poll_oneoff` are suspending imports, `_start` is a promising export) | `src/hosts/cloudflare/{wasi,worker,do}.mjs`, built by `scripts/build-cf-worker`                       | `http`, `fetch`, `timer`, `kv`, `do`, and in an object `sql` |
 
 No host is written in Rust. A wrapper decides nothing a program means: it supplies the imports, moves bytes and makes
 the platform call an op names; what a request means, how a handler answers it and what a response is are `.vs`
-(`src/vs/http_server.vs`, over `src/vs/base/http_server.vs`). Its acceptance drivers are `test-hosts/`.
+(`src/vs/http_server.vs`, over `src/vs/base/http_server.vs`). Its acceptance drivers are `test/hosts/`.
 
 ## What is not here
 

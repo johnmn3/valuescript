@@ -1,8 +1,8 @@
 (ns rules-vs-w4c-static-test
   "Static checks of W4-C's rules_vs Starlark (no Bazel: Bazel is venue-only) and the sister-leg target rendering.
    · the gate workspace bazel/rules_vs/examples/w4c/BUILD.bazel: every capability string it declares is a vs.cap
-     registry name; every source it names exists in the tree through its symlinks (go → test-fixtures/build/mini/go,
-     fx → test-fixtures/build/w4c); the glojure targets equal vs.toolchain.build-starlark-legs' rendering of their
+     registry name; every source it names exists in the tree through its symlinks (go → test/fixtures/build/mini/go,
+     fx → test/fixtures/build/w4c); the glojure targets equal vs.toolchain.build-starlark-legs' rendering of their
      bazel.vs.edn override form, byte for byte.
    · rules_vs MODULE.bazel: every sister.runtime pin is a 64-hex sha256; the glojure pin is the measured
      reproducible linux/amd64 static digest (3150d5b9…; re-pinned from c1ba8325…, a wasip1/wasm build), not W3-D's
@@ -25,7 +25,7 @@
 (def glj-pin "3150d5b90430aef5387bddeb43abf9cd2932698eb3e4fa99ca82319803640c1e")
 (def jank-deb-pin "ca6bf45367dfa3dfef0c65ef88f78f9e22d078235f9187c14e8911d25c47a0df")
 (def jobs (slurp (str R "docs/W4C-JOB-REQUESTS.md")))
-(def standin "lanes/sister-runtimes/cas-standin/")
+(def standin "bazel/cas-standin/")
 
 (defn- quoted-strings [s]
   (loop [i 0 acc []]
@@ -44,8 +44,8 @@
 (deftest gate-workspace-sources-exist
   (let [srcs (filterv (fn [s] (or (str/starts-with? s "go/") (str/starts-with? s "fx/"))) (quoted-strings build))
         tree (fn [s] (if (str/starts-with? s "go/")
-                       (str "test-fixtures/build/mini/go/" (subs s 3))
-                       (str "test-fixtures/build/w4c/" (subs s 3))))]
+                       (str "test/fixtures/build/mini/go/" (subs s 3))
+                       (str "test/fixtures/build/w4c/" (subs s 3))))]
     (is (= 7 (count srcs)))
     (is (every? (fn [s] (string? (slurp (tree s)))) srcs))))
 

@@ -1,5 +1,5 @@
 (ns vs.toolchain.museum-run
-  "vs.toolchain.museum-run — the host side of toolchain/museum.vs (bench/museum's runner in the language): harness.sh's
+  "vs.toolchain.museum-run — the host side of toolchain/museum.vs (test/perf/museum's runner in the language): harness.sh's
    exec_probe and run.sh's loop over the manifest, lib/gen.py's files, lib/peer.py's loopback peer and the bridge host
    the socket probes run on. The arithmetic, the hash, the row and the board are vs.toolchain.museum's (pure,
    suite-tested). Run under a host that serves vs.host's :proc and :net families, `/` preopened as `/`:
@@ -147,7 +147,7 @@
           (let [l (when peer (host/net-listen 0))
                 out (m/out-name mode tag)
                 args (m/probe-args mode n in out (:port l))
-                cmd (cond peer [(str tree "/spike/chicory-selfhost/aot/out/vs-term") "--bridge" wasm]
+                cmd (cond peer [(str tree "/src/engine/aot/out/vs-term") "--bridge" wasm]
                           (> w 1) [(str tree "/bin/vs") "run" "--workers" (str w) (str museum "/" file)]
                           :else [(str tree "/bin/vs") "run" (str museum "/" file)])
                 argv (into (into ["timeout" (:timeout st)] cmd) args)
@@ -198,7 +198,7 @@
   (let [o (parse-run-args a)
         tree (or (:tree o) (usage))
         tree (if (str/starts-with? tree "/") tree (str (env-or "PWD" "/") "/" tree))
-        museum (or (:museum o) (str tree "/bench/museum"))
+        museum (or (:museum o) (str tree "/test/perf/museum"))
         results (or (:results o) (str museum "/results.tsv"))
         data (or (:data o) (env-or "MUSEUM_DATA" "/workspace/jobs/vol/1brc/museum-data"))
         work (or (:work o) (env-or "MUSEUM_WORK" "/workspace/jobs/vol/1brc/museum-work"))

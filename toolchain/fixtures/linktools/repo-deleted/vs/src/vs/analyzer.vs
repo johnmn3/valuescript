@@ -4827,7 +4827,7 @@
 ;; left a negative handle where the IR walk expects a FORM_VEC, and
 ;; `anodeChildCountX` → `formCount` read out of bounds (wasm trap, kernel fn 944).
 ;; MEASURED: every `(try … (catch :default e A B))` failed — sqlite.vs make-driver,
-;; veil/app/boot.vs, script/broker/server.vs, the three generator targets that
+;; src/edit/app/boot.vs, script/broker/server.vs, the three generator targets that
 ;; returned null — while single-form, `let`, and explicit-`do` bodies passed
 ;; (nine-variant bisect, .work/status.md 2026-09-09). The six corpus files carry
 ;; only two catch clauses, both single-form, so the bake never saw it. The fix is

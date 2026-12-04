@@ -14,7 +14,7 @@
 
 6360ca7b32 (core: `select-keys` walks any seqable keyseq, so a set selects its keys) is in integration since batch A
 (087cff5c24). claude/bazel-w2-session @ 0e4eb3d9df fast-forwards to 087cff5c24 and does the two after-landing steps:
-`test-xfail/collections/select_keys_keyseq_test.vs` → `test/vs/`, and `vs.toolchain.repl-build`'s `edit-of` goes back to
+`test/xfail/collections/select_keys_keyseq_test.vs` → `test/vs/`, and `vs.toolchain.repl-build`'s `edit-of` goes back to
 `(select-keys ds seeds)` (the workaround built that map by hand because a set keyseq selected nothing). Nothing was
 compiled on the box (load).
 

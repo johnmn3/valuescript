@@ -892,7 +892,7 @@
         t0 (System/currentTimeMillis)
         r (if resume?
             {:exit 0}
-            (host/proc-run (-> [(str tree "/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
+            (host/proc-run (-> [(str tree "/src/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
                                (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
                            {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
@@ -1143,7 +1143,7 @@
           _ (when (and (not (:write-only o)) (or (nil? img) (= img "") (not (exists? img)) (dir? img)))
               (fail "eve-mint-par: set VS_CLI_SESSION_IMAGE to the macro image (as eve-mint)"))
           minter (or (get o "--minter") (sha-file (str root "/src/vs/kernel/wasm/valuescript.wasm")))
-          embed (str tool-tree "/term/hosts/c/vs-embed")
+          embed (str tool-tree "/src/term/hosts/c/vs-embed")
           home (or (System/getenv "HOME") "")
           cw (if (:write-only o) "" (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm"))
           cwa (if (and (not= cw "") (exists? cw)) ["--cwasm" cw] [])

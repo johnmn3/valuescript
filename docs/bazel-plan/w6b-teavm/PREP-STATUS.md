@@ -16,7 +16,7 @@ src/vs/toolchain/build_tags_java.edn <shim> <caps>`. It printed `crossing 24 una
 and exited 0. Its outputs are shim `46f3087f5c8c130ea255b23eb66cbf00be25bb645ea1d6ef073306453e6efb99` and caps
 `7ea8a0ac1d4feace99ac106e30000947f649f5ce82e26f03df406735729465cd`, byte-equal to cohost's
 `examples/miniature/expected/`. The input wasm sha256 is `da4e62f8…` (cohost's fixture, fetched, not rebuilt).
-Files are in `test-fixtures/build/w6b/direct/`.
+Files are in `test/fixtures/build/w6b/direct/`.
 
 The in-guest run is `test/vs/w6b_teavm_rehearsal_test.vs`, **29 passed / 0 failed**. It covers:
 - **Dispatch.** The same tool code dispatched by `vs.build-dispatch/dispatch-action`'s `:guest` case, under the

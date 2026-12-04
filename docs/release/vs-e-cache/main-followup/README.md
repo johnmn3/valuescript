@@ -7,7 +7,7 @@ do not edit scripts/vs-wasm-leg; a needed leg line is stopped and named, not app
 
 ## What a fresh clone runs (configuration a: no native front)
 
-`bin/vs` execs `spike/chicory-selfhost/aot/out/vs` only when it is built; a fresh clone has no `aot/out`, so every
+`bin/vs` execs `src/engine/aot/out/vs` only when it is built; a fresh clone has no `aot/out`, so every
 `bin/vs -e` is `bash scripts/vs-wasm-leg --cli -e …`: `cli_eval_form` → `run_eval_file_bb` → `run_program … eval`,
 which writes eval_source's text into a fresh `mktemp -d` scratch, runs `compile_here` on it (the in-process link through
 valuescript.wasm), runs the linked module on wasmtime, and removes the scratch on exit. Nothing on that path reads or
@@ -70,7 +70,7 @@ alone — bin/vs would store only forms with no ns/require/use/import/load (the 
 ## Checks (checks.txt, this tree)
 
 records: definitions 18819 · stale 0 · doubled 0 · check-build-gen-fresh PASS · check-build-lock GREEN (3 lockfiles) ·
-check-caps-drift RED 2 findings (ex/lib greet.wasm, ex/caps caps.wasm: the R6 example modules a fresh clone has not
+check-caps-drift RED 2 findings (docs/examples/lib greet.wasm, docs/examples/caps caps.wasm: the R6 example modules a fresh clone has not
 built) — the same RED on the untouched 20bed3a361 (caps-drift-base.txt), not this branch's. main_test on the native
 front and -e parity were not run: no -e code changed here, and the native front needs a cc build the 7:06 PM ET
 correction rules out.

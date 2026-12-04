@@ -235,7 +235,8 @@
 # TEST CONTRACT
 #   `vs test [-v] [pattern…]` discovers every *.vs under <vsroot>/test (VS_TEST_DIR overrides) but the FIXTURES — a
 #   file whose name is a line of a `.vs-test-fixtures` file in its own directory is another test's input, not a test
-#   (vs/test/src-editing: `vs src`'s editing fixtures, which no wasm leg compiles) — keeps the files whose
+#   (vs/test/src-editing: `vs src`'s editing fixtures, which no wasm leg compiles), and a line naming a directory
+#   keeps the whole directory out (test/.vs-test-fixtures: xfail, hosts, kernels) — keeps the files whose
 #   path matches any pattern (ERE), and for each one COMPILES it (`vs compile`'s argv and link — over the core when
 #   it links, past the threshold THE WINDOWED COMPILE — in a scratch copy, as one step: the test tree is never
 #   written) and RUNS the linked `<stem>.wasm` under wasmtime, each step bounded by `timeout ${VS_TEST_TIMEOUT:-60}`.
@@ -269,23 +270,23 @@
 #   of that compile (the program, the sources lib_chain compiles in front of it, the builder, the core, this launcher)
 #   — and run with <file>'s directory preopened as `/` and its name as the program's one argument, so the editor
 #   reads it with `slurp` and saves it with `spit` (a new file is created at the first edit). The host is the native
-#   terminal host, spike/chicory-selfhost/aot/out/vs-term (aot/vs-term.c over vs-load --term, aot/vs-term.h; built by
+#   terminal host, src/engine/aot/out/vs-term (aot/vs-term.c over vs-load --term, aot/vs-term.h; built by
 #   aot/build.c; the module runs as native code, its object built by vs-aot once per module): on a terminal it keeps
 #   the terminal layer's byte-pump contract and the editor draws itself on the alternate screen; anywhere else the
 #   guest's stdio are left as they are, the editor draws nothing and stdin's bytes are its keys (`vs edit f < keys`).
-#   `--browser` serves the same module through the browser host instead — its server term/hosts/browser/serve.vs (VS over
+#   `--browser` serves the same module through the browser host instead — its server src/term/hosts/browser/serve.vs (VS over
 #   vs.http.net, compiled once into the same cache, run natively: vs-aot --host) — on xterm.js; the browser worker
 #   preopens <file> alone, and a save reaches the disk through the server's PUT /file.
-#   `--dom` serves THE VEIL PAGE instead, the editor Veil's app was written as: veil/src/veil/app.vs as written, booted by
-#   veil/src/veil/app/page.vs and rendered by vs.replicant into the page's DOM through the vs.dom bridge (the CLJS shims;
-#   docs/cljs-compat/design.md §9). The page is compiled once by `vs compile`, veil/src (VEIL_SRC) a
+#   `--dom` serves THE VEIL PAGE instead, the editor Veil's app was written as: src/edit/src/veil/app.vs as written, booted by
+#   src/edit/src/veil/app/page.vs and rendered by vs.replicant into the page's DOM through the vs.dom bridge (the CLJS shims;
+#   docs/cljs-compat/design.md §9). The page is compiled once by `vs compile`, src/edit/src (VEIL_SRC) a
 #   VS_CLJS_ROOTS directory, into the same cache as veil-page-<key>.wasm — the key the sha256 of the page, the prelude
 #   compose_argv composes in front of it (every library and shim, each with its dialect), the builder, the core, this
-#   launcher — and served by serve.vs --project <file> --css veil/src/veil/app/veil.css: `/` is the vs.dom host page
+#   launcher — and served by serve.vs --project <file> --css src/edit/src/veil/app/veil.css: `/` is the vs.dom host page
 #   (dom.html), the program runs in its worker, and <file>'s directory is the project — the page opens <file> (empty
 #   while it does not exist), lists the project, and opens and saves its files through serve.vs's /api routes; a save
 #   (Ctrl+S) writes the file (vs/term/SCOPE-DECISIONS.md, decision 9: the routes and their threat model). The page runs
-#   out of memory within a few dozen keystrokes on a real file — the 40th on the 141-line veil/src/veil/app/page.vs, none in
+#   out of memory within a few dozen keystrokes on a real file — the 40th on the 141-line src/edit/src/veil/app/page.vs, none in
 #   the 80 tried on a 5-line file (measured 2026-10-13, vs/test-hosts/README.md) — because a compiled
 #   program has no collector and the page renders the whole app on every change of its state (decision 9, measured):
 #   so `--browser` stays the text editor, and `--dom` says so on stderr when it starts.
@@ -300,7 +301,7 @@
 #
 # INSPECT CONTRACT
 #   `vs inspect` is the simulator (vs/inspect/launch.vs: the blob broker, atom.broker's broker program under
-#   inspect/cf_sim.vs, three thread runtimes, and the dashboard page). It runs on the native launcher's host and is
+#   src/inspect/cf_sim.vs, three thread runtimes, and the dashboard page). It runs on the native launcher's host and is
 #   started by the native front (src/vs/main/run.vs inspect-run); this leg has no such host and exits 4, naming the
 #   native front. Usage errors exit 2.
 
@@ -366,7 +367,7 @@
 #   VS_IMAGE=0                never run THE IMAGE (scripts/wasm-image): the builder and core run as .wasm
 #   VS_IMAGE_CACHE            THE IMAGE's cache (default ${XDG_CACHE_HOME:-~/.cache}/vs-session/images)
 #   VS_CORE_MODULES_CACHE     THE CORE'S MODULES' derived templates (default ${XDG_CACHE_HOME:-~/.cache}/vs/core-modules)
-#   VS_MESH_LINK=0            the default mesh (`vs run`, `vs mesh`) takes wasm-threads/transform.py's module instead of
+#   VS_MESH_LINK=0            the default mesh (`vs run`, `vs mesh`) takes toolchain/wasm-threads/transform.py's module instead of
 #                             THE MESH LINK's threads module — the default whenever the pair writes one (no python3 in the
 #                             run); a pair without the mesh link takes the transform either way (docs/mesh-in-the-link.md)
 #   VS_NS_READER=py           read ns forms (requires, guarded requires, git coordinates) and a stream's module needs with
@@ -434,7 +435,7 @@ set -uo pipefail
 # MESH RUN CACHE) and THE MESH RUN CACHE's FAST PATH (_mesh_fast) live in scripts/mesh-fast — one copy, sourced by bin/vs
 # before any second bash and here. THE MESH RUN CACHE (2026-11-16, race-nk): `vs mesh <file.vs> [--workers N] [--host
 # embed] [-- args…]` whose entry stands runs the cached thread-transformed module on the C embedder (`vs-embed mesh`,
-# term/hosts/c/mesh.c) with no compile, no transform and no parse of the rest of this file. cli_mesh (the slow path,
+# src/term/hosts/c/mesh.c) with no compile, no transform and no parse of the rest of this file. cli_mesh (the slow path,
 # below) writes the entry after a compile and a transform: <cache>/vs/mesh-run/<key>/ holds prog.threads.wasm (+ its
 # .tcb.json), `paths` (the program, every library its lib_chain read, the builder, the core and its module index, this
 # launcher, the thread transform and the embedder, one a line), `stats` (their `stat -c '%n %d %i %s %y'` at write
@@ -480,7 +481,7 @@ art_sha_prime() { [ "$_ART_SHA_OF" = "$ARTIFACT" ] && [ -n "$_ART_SHA" ] && retu
   _ART_SHA="$(file_sha "$ARTIFACT")"; _ART_SHA_OF="$ARTIFACT"; }
 # file_sha <path> — the file's sha256, KEPT by its stat signature (2026-11-30, John: the run cache keyed by the builder's
 # identity, the 19 MB builder not hashed per run): <cache>/vs/sha/<its realpath, each / as %> holds
-# `<dev>:<ino>:<size>:<mtime ns> <hex>` — the .vs front's THE DIGEST KEPT line, and what term/hosts/c/mesh.c reads for the
+# `<dev>:<ino>:<size>:<mtime ns> <hex>` — the .vs front's THE DIGEST KEPT line, and what src/term/hosts/c/mesh.c reads for the
 # run cache's key. The kept hex answers while the signature is the same; a rewritten file is hashed again.
 file_sha() {
   local r s k a="" h=""
@@ -864,7 +865,7 @@ eve_vs_roots() {   # eve's src and its hosts.edn :vs adapter roots, absolute, on
 }
 # THE INTERNAL EVE (specs/eve-surface/IMPL-PLAN.md S0; operator 2026-11-18: "I wanted eve vendor'd in, but not the
 # surface api for VS users. And not as a dep."): an eve.* namespace is VS's internal system, resolved only for a requirer
-# inside VS's own trees — its source (src/), its tests and probes (test/, test-hosts/, specs/) — or inside eve's own tree
+# inside VS's own trees — its source (src/), its tests and probes (test/, test/hosts/, specs/) — or inside eve's own tree
 # (the vendored vendor/eve/, or VS_EVE_ROOT). Any other requirer (a user's program; a caller that names none) gets the
 # ordinary absent-namespace refusal (missing_ns_row: X 2 0 0 Could not locate …). MEASURED before: a user program
 # outside the tree composed eve.map off the eve tree's roots.
@@ -876,7 +877,7 @@ eve_internal_requirer() {   # <file> -> rc 0 when it may require eve.*
   # `vs run`'s own copy of the program (run_mode: RUN_TMP) is read where the program lives — VS_SOURCE_DIR, its directory
   [ -n "${VS_RUN_COPY:-}" ] && [ -n "${VS_SOURCE_DIR:-}" ] && [ "$f" = "$VS_RUN_COPY" ] && f="$VS_SOURCE_DIR/$(basename "$f")"
   f="$(realpath -m "$f" 2>/dev/null || printf '%s' "$f")"
-  for d in "$VSROOT/src" "$VSROOT/test" "$VSROOT/test-hosts" "$VSROOT/specs" "$e" "$VSROOT/vendor/eve-text"; do
+  for d in "$VSROOT/src" "$VSROOT/test" "$e" "$VSROOT/vendor/eve-text"; do
     [ -d "$d" ] || continue
     d="$(cd "$d" && pwd -P)"
     case "$f" in "$d"/*) return 0 ;; esac
@@ -1150,7 +1151,7 @@ file_dialect() {   # <file> -> cljs | clj
   case "$1" in *.cljc) echo clj; return 0 ;; esac
   local d f; f="$(cd "$(dirname "$1")" 2>/dev/null && pwd)/$(basename "$1")"
   # the program's scratch copy (`vs compile` and `vs test` compile a copy) is read where it came from: a .vs program
-  # under a VS_CLJS_ROOTS directory is cljs there (MEASURED before: veil/src/veil/app/page.vs compiled as clj — its
+  # under a VS_CLJS_ROOTS directory is cljs there (MEASURED before: src/edit/src/veil/app/page.vs compiled as clj — its
   # (.getElementById js/document id) took the Java lowering — because its copy lies outside the roots)
   [ -n "${VS_PROGRAM_COPY:-}" ] && [ "$f" = "$VS_PROGRAM_COPY" ] && f="${VS_PROGRAM_SOURCE:-$f}"
   local IFS=:
@@ -2164,8 +2165,8 @@ compose_argv() {
 # wasmtime-CLI-serialized). Built by vs/term/hosts/c/build when absent or older than its source (--if-stale). Unset (the
 # default): `wasmtime run`, unchanged.
 cli_embed() {
-  local e="$VSROOT/term/hosts/c/vs-embed"
-  bash "$VSROOT/term/hosts/c/build" --if-stale >&2 || die "VS_CLI_HOST=embed: vs-embed did not build" 4
+  local e="$VSROOT/src/term/hosts/c/vs-embed"
+  bash "$VSROOT/src/term/hosts/c/build" --if-stale >&2 || die "VS_CLI_HOST=embed: vs-embed did not build" 4
   printf '%s\n' "$e"
 }
 cli_embed_cwasm() {
@@ -2425,7 +2426,7 @@ link_stream() {
 # (the core's derivation drops the mesh module's functions; the builder's link roots them by their rows) — into
 # <dir>/<stem>.threads.wasm (+ .threads.names) and, from its `MESH` receipt, the sidecar (mesh_link_outputs). The plain
 # module and its names are kept aside and put back. A builder that predates the mesh link ignores the word and prints
-# no receipt (or `MESH-NONE`): no threads module, and cli_mesh runs wasm-threads/transform.py as before. Never changes rc.
+# no receipt (or `MESH-NONE`): no threads module, and cli_mesh runs toolchain/wasm-threads/transform.py as before. Never changes rc.
 mesh_link() {
   local lk="$1" stem="$2" l mod=() fdirs=() rc
   [ "${VS_LINK_MESH:-0}" = 1 ] || return 0
@@ -2455,7 +2456,7 @@ mesh_link() {
 # mesh_link_outputs <dir> <stem> — THE MESH LINK's sidecar: when the link wrote <dir>/<stem>.threads.wasm and its `MESH`
 # receipt, <dir>/<stem>.threads.wasm.tcb.json is written from the receipt (bash: the hosts read the file unchanged); a
 # threads module without a receipt, or a receipt that lacks a field, is removed with its sidecar — cli_mesh then runs the
-# transform. The receipt is one line of key=value words, the sidecar's keys (wasm-threads/transform.py's json.dump, in its
+# transform. The receipt is one line of key=value words, the sidecar's keys (toolchain/wasm-threads/transform.py's json.dump, in its
 # order): MESH tcb_base= tcb_size= max_data_end= region_ctr_target= mem_initial= mem_maximum= image_globals= setters=<a,b,…>
 # queue_capacity= max_workers= ks_sync=<0|1> snap_globals=<n|-> snap_area=<n|-> header_size= region_size=
 mesh_link_outputs() {
@@ -4007,7 +4008,7 @@ test_mode() {   # [-v] [--jobs N] [--rebank] [--list] [pattern…]
   [ -d "$dir" ] || die "test: no test directory at $dir (VS_TEST_DIR overrides)" 2
   local receipt="${VS_TEST_RECEIPT:-$VSROOT/.vs-test-receipt.json}" legs=1
   # THE LEGS belong to the default suite: a run with no pattern over the tree's own vs/test (VS_TEST_DIR unset). A pattern, a
-  # VS_TEST_DIR (another suite: a scratch copy, toolchain/test, repl/test) or VS_TEST_LEGS=0 has none; VS_TEST_LEGS=1 asks for
+  # VS_TEST_DIR (another suite: a scratch copy, toolchain/test, src/repl/test) or VS_TEST_LEGS=0 has none; VS_TEST_LEGS=1 asks for
   # them over another suite (the hermetic pins tl-07c / tl-12c, with the legs stubbed).
   if [ ${#pats[@]} -gt 0 ] || [ "${VS_TEST_LEGS:-}" = 0 ]; then legs=0
   elif [ -n "${VS_TEST_DIR:-}" ] && [ "${VS_TEST_LEGS:-}" != 1 ]; then legs=0; fi
@@ -4018,8 +4019,16 @@ test_mode() {   # [-v] [--jobs N] [--rebank] [--list] [pattern…]
       || die "test: --rebank with VS_TEST_DIR set needs VS_TEST_RECEIPT (a receipt of another tree is never banked as this one's)" 2
   fi
   check_env
-  local files=() f keep p fx
+  local files=() f keep p fx prune=() pr l
+  # a line of a .vs-test-fixtures that names a DIRECTORY beside it keeps that whole directory out (test/xfail, test/hosts,
+  # test/kernels, the fixture trees under test/fixtures: other drivers' inputs, never the default suite's)
+  while IFS= read -r fx; do
+    while IFS= read -r l || [ -n "$l" ]; do
+      [ -n "$l" ] && [ -d "${fx%/*}/$l" ] && prune+=("${fx%/*}/$l/")
+    done < "$fx"
+  done < <(find "$dir" -type f -name .vs-test-fixtures)
   while IFS= read -r f; do
+    for pr in ${prune[@]+"${prune[@]}"}; do case "$f" in "$pr"*) continue 2 ;; esac; done
     fx="${f%/*}/.vs-test-fixtures"
     if [ -f "$fx" ] && grep -Fxq -- "${f##*/}" "$fx"; then continue; fi
     if [ ${#pats[@]} -gt 0 ]; then
@@ -4142,9 +4151,9 @@ PY
 }
 
 # ── vs edit (EDIT CONTRACT) ──────────────────────────────────────────────────────────────────────────────────────────
-# VEIL_SRC — THE VEIL PAGE's sources: veil/src (veil/src/veil/app.vs as written, its boot
-# veil/src/veil/app/page.vs, its stylesheet veil/src/veil/app/veil.css)
-VEIL_SRC="$VSROOT/veil/src"                          # VSROOT is absolute and normalized (cd … && pwd)
+# VEIL_SRC — THE VEIL PAGE's sources: src/edit/src (src/edit/src/veil/app.vs as written, its boot
+# src/edit/src/veil/app/page.vs, its stylesheet src/edit/src/veil/app/veil.css)
+VEIL_SRC="$VSROOT/src/edit/src"                          # VSROOT is absolute and normalized (cd … && pwd)
 # edit_compile <src> <stem> [<input>…] — <src> linked by `vs compile`, once per key, into the cache as
 # <stem>-<key>.wasm; its path on stdout. The key is the sha256 of every input of that compile: <src>, the builder, the
 # core, this launcher and each <input> (the sources compiled in front of <src>)
@@ -4169,7 +4178,7 @@ edit_compile() {
 # lib_chain compiles in front of it. With debug 1 the debug copy edit-<key>.debug.wasm, made once from that module
 # and its names (attach_names), so wasmtime itself prints VS names.
 edit_program() {
-  local debug="${1:-0}" src="$VSROOT/veil/edit.vs" libs=() l out dbg
+  local debug="${1:-0}" src="$VSROOT/src/edit/edit.vs" libs=() l out dbg
   [ -f "$src" ] || die "edit: the editor's program is absent: $src" 3
   while IFS= read -r l; do [ -n "$l" ] && libs+=("$l"); done < <(lib_chain "$src")
   out="$(edit_compile "$src" edit "${libs[@]}")" || exit $?
@@ -4184,7 +4193,7 @@ edit_program() {
   fi
   printf '%s\n' "$out"
 }
-# edit_page — THE VEIL PAGE (veil/src/veil/app/page.vs, booting veil/src/veil/app.vs over the CLJS shims) linked; its path on
+# edit_page — THE VEIL PAGE (src/edit/src/veil/app/page.vs, booting src/edit/src/veil/app.vs over the CLJS shims) linked; its path on
 # stdout. VEIL_SRC is a VS_CLJS_ROOTS directory (the page and the app are ClojureScript-dialect sources there, as in
 # vs/test-browser/cljs/veil_test.cjs); its inputs: the prelude compose_argv composes in front of the page — every
 # library and shim it compiles there, each with its dialect
@@ -4196,10 +4205,10 @@ edit_page() {
   edit_compile "$src" veil-page "$(prelude_of "${argv[@]}")"
 }
 
-# serve_program — the browser host's server (term/hosts/browser/serve.vs over vs.http.net: the HTTP, the routes and the
+# serve_program — the browser host's server (src/term/hosts/browser/serve.vs over vs.http.net: the HTTP, the routes and the
 # checks in VS, the sockets the native host's) linked, once per key, into the edit cache; its path on stdout
 serve_program() {
-  local src="$VSROOT/term/hosts/browser/serve.vs" libs=() l
+  local src="$VSROOT/src/term/hosts/browser/serve.vs" libs=() l
   [ -f "$src" ] || die "edit: the browser host's server is absent: $src" 3
   while IFS= read -r l; do [ -n "$l" ] && libs+=("$l"); done < <(lib_chain "$src")
   EDIT_COMPILE_SAY="vs edit: compiling the browser host's server" edit_compile "$src" serve "${libs[@]}"
@@ -4207,8 +4216,8 @@ serve_program() {
 
 cli_edit() {   # [--debug] [--browser | --dom] [--port <n>] [--no-open] [--] <file>
   local browser=0 dom=0 port=0 open=1 debug=0 file="" a dir base wasm names opt=()
-  local nterm="$VSROOT/spike/chicory-selfhost/aot/out/vs-term"   # the native terminal host (aot/vs-term.c, vs-term.h)
-  local naot="$VSROOT/spike/chicory-selfhost/aot/out/vs-aot" srv  # the native launcher: the browser host's server
+  local nterm="$VSROOT/src/engine/aot/out/vs-term"   # the native terminal host (aot/vs-term.c, vs-term.h)
+  local naot="$VSROOT/src/engine/aot/out/vs-aot" srv  # the native launcher: the browser host's server
   while [ $# -gt 0 ]; do
     a="$1"; shift
     case "$a" in
@@ -4231,19 +4240,19 @@ cli_edit() {   # [--debug] [--browser | --dom] [--port <n>] [--no-open] [--] <fi
   dir="$(cd "$(dirname "$file")" 2>/dev/null && pwd)" || die "edit: no such directory: $(dirname "$file")" 2
   base="$(basename "$file")"
   check_env
-  { [ -x "$nterm" ] && [ -x "$naot" ]; } || die "edit: the native hosts are not built ($nterm, $naot): cc -o $VSROOT/spike/chicory-selfhost/aot/out/build $VSROOT/spike/chicory-selfhost/aot/build.c && $VSROOT/spike/chicory-selfhost/aot/out/build" 4
+  { [ -x "$nterm" ] && [ -x "$naot" ]; } || die "edit: the native hosts are not built ($nterm, $naot): cc -o $VSROOT/src/engine/aot/out/build $VSROOT/src/engine/aot/build.c && $VSROOT/src/engine/aot/out/build" 4
   [ "$open" = 1 ] && opt+=(--open)
   if [ "$dom" = 1 ]; then          # THE VEIL PAGE in the vs.dom host: <file>'s directory the project, through serve.vs's /api
     wasm="$(edit_page)" || exit $?
-    echo "vs edit --dom: Veil's page runs out of memory within a few dozen keystrokes on a real file — measured 2026-10-13: the 40th on the 141-line veil/src/veil/app/page.vs, none in the 80 tried on a 5-line file (a compiled program has no collector: vs/term/SCOPE-DECISIONS.md, decision 9); Ctrl+S saves, and what is unsaved is lost then" >&2
+    echo "vs edit --dom: Veil's page runs out of memory within a few dozen keystrokes on a real file — measured 2026-10-13: the 40th on the 141-line src/edit/src/veil/app/page.vs, none in the 80 tried on a 5-line file (a compiled program has no collector: vs/term/SCOPE-DECISIONS.md, decision 9); Ctrl+S saves, and what is unsaved is lost then" >&2
     srv="$(serve_program)" || exit $?
-    exec "$naot" --host --inherit-env --dir /::/ "$srv" "$VSROOT/term/hosts/browser" "$wasm" "$port" \
+    exec "$naot" --host --inherit-env --dir /::/ "$srv" "$VSROOT/src/term/hosts/browser" "$wasm" "$port" \
       --project "$dir/$base" --css "$VEIL_SRC/veil/app/veil.css" "${opt[@]}"
   fi
   wasm="$(edit_program "$debug")" || exit $?
   if [ "$browser" = 1 ]; then
     srv="$(serve_program)" || exit $?
-    exec "$naot" --host --inherit-env --dir /::/ "$srv" "$VSROOT/term/hosts/browser" "$wasm" "$port" --file "$dir/$base" \
+    exec "$naot" --host --inherit-env --dir /::/ "$srv" "$VSROOT/src/term/hosts/browser" "$wasm" "$port" --file "$dir/$base" \
       "${opt[@]}"
   fi
   case "$wasm" in   # the debug copy's names are its module's
@@ -4267,10 +4276,10 @@ cli_inspect() {   # [--port <n>] [--no-open]
     esac
   done
   case "$port" in ''|*[!0-9]*) die "inspect: --port takes a number, not '$port'" 2 ;; esac
-  # The simulator (inspect/launch.vs and the nodes it starts) runs on the native launcher's host (`vs-aot --host`: proc,
+  # The simulator (src/inspect/launch.vs and the nodes it starts) runs on the native launcher's host (`vs-aot --host`: proc,
   # net, sql, timer); the native front's `vs inspect` compiles and starts it (src/vs/main/run.vs inspect-run). This leg
-  # has no such host, and the Python launcher it ran (inspect/launch.py) is deleted (John: no Python in the pipeline).
-  die "inspect: \`vs inspect\` runs on the native front (spike/chicory-selfhost/aot/out/vs); this tree's is not built" 4
+  # has no such host, and the Python launcher it ran (src/inspect/launch.py) is deleted (John: no Python in the pipeline).
+  die "inspect: \`vs inspect\` runs on the native front (src/engine/aot/out/vs); this tree's is not built" 4
 }
 
 # ── vs src / vs src! (SRC CONTRACT) ──────────────────────────────────────────────────────────────────────────────────
@@ -4392,8 +4401,8 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   case "$host" in embed|wasmtime|node) ;; *) die "mesh: --host is embed, wasmtime or node, not '$host'" 2 ;; esac
   # THE MESH RUN CACHE's entry: <cache>/vs/mesh-run/<the tree>@@<the program>@@b<the builder's sha16>[@@s<the named
   # session image's sha16>] — THE KEY NAMES THE BUILDER (2026-11-30, John): keyed by tree and program alone, a run naming
-  # another builder or image was served the first one's module (PERF-SCOREBOARD.md §8; lanes/run-cache-key/
-  # ab-before.txt). term/hosts/c/mesh.c (`vs-embed mesh --run-cache`, bin/vs's hand-off) computes the same name. A hit
+  # another builder or image was served the first one's module (docs/PERF-SCOREBOARD.md §8; lanes/run-cache-key/
+  # ab-before.txt). src/term/hosts/c/mesh.c (`vs-embed mesh --run-cache`, bin/vs's hand-off) computes the same name. A hit
   # here (switches equal, then the stat signature, which `vs-embed mesh --cache-entry` checks) runs the entry with no
   # compile; MEASURED before (2026-11-30, lanes/run-cache-key/profile-warm-leg.txt): every leg run compiled, 594-766 ms
   # warm for a trivial program, 329-356 of it the compile cache's key.
@@ -4406,20 +4415,20 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   for n in "${GUEST_SWITCHES[@]}"; do sw="$sw ${n}=${!n:-}"; done
   sw="$sw mesh-link=$mlink"   # the module this entry holds: the link's (1) or the transform's (0)
   if [ "$host" = embed ] && [ "${VS_MESH_RUN_CACHE:-1}" != 0 ] && [ "${VS_MESH_RUN_CACHE_SKIP:-0}" != 1 ] \
-     && [ -x "$VSROOT/term/hosts/c/vs-embed" ] && [ -f "$md/switches" ] && [ -f "$md/prog.threads.wasm" ]; then
+     && [ -x "$VSROOT/src/term/hosts/c/vs-embed" ] && [ -f "$md/switches" ] && [ -f "$md/prog.threads.wasm" ]; then
     ms="$(< "$md/switches")"
     case "$ms" in *" session-image="*) ms="${ms% session-image=*}"; [ "$(< "$md/switches")" = "$sw session-image=$(_session_image_id "$VSROOT" "$ARTIFACT")" ] || ms="" ;; esac
-    [ "$ms" = "$sw" ] && exec "$VSROOT/term/hosts/c/vs-embed" mesh --cache-entry "$md" --leg "$0" --file "$file" \
+    [ "$ms" = "$sw" ] && exec "$VSROOT/src/term/hosts/c/vs-embed" mesh --cache-entry "$md" --leg "$0" --file "$file" \
       --workers "${workers:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)}" ${args[@]+-- "${args[@]}"}
   fi
-  # THE C EMBEDDER is the default host (2026-11-16): vs-embed mesh (term/hosts/c/mesh.c) over the prebuilt wasmtime C
+  # THE C EMBEDDER is the default host (2026-11-16): vs-embed mesh (src/term/hosts/c/mesh.c) over the prebuilt wasmtime C
   # library — no interpreter in the run. Built on first use, and again when its source is newer (--if-stale), as
   # VS_CLI_HOST=embed builds it.
   if [ "$host" = embed ]; then
-    if ! bash "$VSROOT/term/hosts/c/build" --if-stale >&2; then
-      [ "${VS_MESH_FALLBACK:-0}" = 1 ] && { echo "vs: no mesh host here (term/hosts/c/build failed): running on one thread" >&2
+    if ! bash "$VSROOT/src/term/hosts/c/build" --if-stale >&2; then
+      [ "${VS_MESH_FALLBACK:-0}" = 1 ] && { echo "vs: no mesh host here (src/term/hosts/c/build failed): running on one thread" >&2
                                              FILE="$file"; PROG_ARGS=(${args[@]+"${args[@]}"}); return 0; }
-      die "mesh: vs-embed did not build (term/hosts/c/build)" 4
+      die "mesh: vs-embed did not build (src/term/hosts/c/build)" 4
     fi
   fi
   # THE INLINER's mesh row: the wasmtime host cannot take the flag, so a VS_INLINING=1 that asks for it is answered
@@ -4434,7 +4443,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   # THE MESH LINK (docs/mesh-in-the-link.md, item 11): the compile asks the link for the threads module beside the
   # program (VS_LINK_MESH=1, link_stream); a pair whose link writes it leaves <stem>.threads.wasm and its .tcb.json in
   # the scratch directory, and the transform is not run — no python3 in the run. A pair that predates the mesh link
-  # writes neither, and wasm-threads/transform.py runs as before (kept for old builders; VS_MESH_TRANSFORM=1 forces it)
+  # writes neither, and toolchain/wasm-threads/transform.py runs as before (kept for old builders; VS_MESH_TRANSFORM=1 forces it)
   # THE DEFAULT (coordinator, 2026-11-22, the bar met): the link's threads module whenever the pair writes one;
   # VS_MESH_LINK=0 (or VS_MESH_TRANSFORM=1) takes the transform. It was opt-in until scripts/check-mesh-link read answers /
   # repoint / no-python ok on every program (probe pair 5, 7d7968d3: hello, vanilla_main, burndown, scope_threads_test,
@@ -4446,7 +4455,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   if [ "$mlink" = 1 ] && [ -s "$t/$stem.threads.wasm" ] && [ -s "$t/$stem.threads.wasm.tcb.json" ]; then
     echo "mesh-link: $t/$stem.threads.wasm (the link's threads output; no transform)" > "$t/transform.log"
   elif ! { rm -f "$t/$stem.threads.wasm" "$t/$stem.threads.wasm.tcb.json"
-           python3 "$VSROOT/wasm-threads/transform.py" "$t/$stem.wasm" "$t/$stem.names" "$t/$stem.threads.wasm" \
+           python3 "$VSROOT/toolchain/wasm-threads/transform.py" "$t/$stem.wasm" "$t/$stem.names" "$t/$stem.threads.wasm" \
              > "$t/transform.log" 2>&1; }; then
     if [ "${VS_MESH_FALLBACK:-0}" = 1 ]; then
       echo "vs: the thread transform refused $file ($(tail -1 "$t/transform.log" | cut -c1-160)): running on one thread" >&2
@@ -4461,7 +4470,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
     session_route "$file" && sw="$sw session-image=$(_session_image_id "$VSROOT" "$ARTIFACT")"
     paths=("$(realpath "$file")")
     while IFS= read -r n; do [ -n "$n" ] && [ -f "$n" ] && paths+=("$(realpath "$n")"); done < <(lib_chain "$file")
-    for n in "$ARTIFACT" "$CORE" "$CORE_MODULES" "$0" "$VSROOT/wasm-threads/transform.py" "$VSROOT/term/hosts/c/vs-embed"; do
+    for n in "$ARTIFACT" "$CORE" "$CORE_MODULES" "$0" "$VSROOT/toolchain/wasm-threads/transform.py" "$VSROOT/src/term/hosts/c/vs-embed"; do
       [ -f "$n" ] && paths+=("$(realpath "$n")")
     done
     if mkdir -p "$md.tmp.$$" && cp -f "$t/$stem.threads.wasm" "$md.tmp.$$/prog.threads.wasm" \
@@ -4474,7 +4483,7 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   # THE DEFAULT MESH keeps the run contract's trap frames (RUN CONTRACT, THE SOURCE MAP): stderr streams as the program
   # writes it and, when the run traps, the backtrace is read again through the program's map, as run_program does
   if [ "$host" = embed ] && [ "${VS_MESH_FALLBACK:-0}" = 1 ]; then
-    "$VSROOT/term/hosts/c/vs-embed" mesh "$t/$stem.threads.wasm" --workers "$workers" \
+    "$VSROOT/src/term/hosts/c/vs-embed" mesh "$t/$stem.threads.wasm" --workers "$workers" \
       ${args[@]+-- "${args[@]}"} 2> >(tee "$t/run.err" >&2)
     rc=$?
     wait $! 2>/dev/null
@@ -4492,11 +4501,11 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
     exit "$rc"
   fi
   case "$host" in
-    embed)    "$VSROOT/term/hosts/c/vs-embed" mesh "$t/$stem.threads.wasm" --workers "$workers" \
+    embed)    "$VSROOT/src/term/hosts/c/vs-embed" mesh "$t/$stem.threads.wasm" --workers "$workers" \
                 ${args[@]+-- "${args[@]}"} ;;
-    wasmtime) python3 "$VSROOT/term/hosts/wasmtime/vs-mesh" "$t/$stem.threads.wasm" --workers "$workers" \
+    wasmtime) python3 "$VSROOT/src/term/hosts/wasmtime/vs-mesh" "$t/$stem.threads.wasm" --workers "$workers" \
                 ${args[@]+-- "${args[@]}"} ;;
-    node)     node "$VSROOT/wasm-threads/mesh.mjs" "$t/$stem.threads.wasm" --workers "$workers" \
+    node)     node "$VSROOT/toolchain/wasm-threads/mesh.mjs" "$t/$stem.threads.wasm" --workers "$workers" \
                 ${args[@]+-- "${args[@]}"} ;;
   esac
   exit $?
@@ -4539,12 +4548,12 @@ describe_edn() {   # P7: the shell's describe — stock's key shape first (:vers
   printf ' :install-dir %s\n :cache-dir %s\n' "$(edn_str "$VSROOT")" "$(edn_str "$(compile_cache_root)")"
   printf ' :artifact %s\n :artifact-present %s\n :core %s\n :wasmtime %s\n' \
     "$(edn_str "$ARTIFACT")" "$art" "$(edn_str "$CORE")" "$(edn_str "$wm")"
-  printf ' :sister :unloaded\n :repl %s}\n' "$(edn_str "$VSROOT/repl/vs-repl")"
+  printf ' :sister :unloaded\n :repl %s}\n' "$(edn_str "$VSROOT/src/repl/vs-repl")"
 }
 
 launch_repl() {   # P1/P23: the REPL engine is vs/repl/vs-repl (its pipe mode is stock's stdin REPL shape)
-  [ -x "$VSROOT/repl/vs-repl" ] || die "the REPL launcher is absent: $VSROOT/repl/vs-repl" 1
-  exec "$VSROOT/repl/vs-repl"
+  [ -x "$VSROOT/src/repl/vs-repl" ] || die "the REPL launcher is absent: $VSROOT/src/repl/vs-repl" 1
+  exec "$VSROOT/src/repl/vs-repl"
 }
 
 run_eval_file_bb() {   # <file> — the native eval path's run of an already-written file, with -e's
@@ -4939,9 +4948,10 @@ self_test() {
     && ok "test --list: the five discovered files" || no "test --list did not list five files"
   # a fixture named in its directory's .vs-test-fixtures is not discovered; a neighbour the list does not name still is
   mkdir -p "$t/fxsuite/fx"; cp "$t/suite/a_test.vs" "$t/fxsuite/fx/a_test.vs"; printf '(println (no-such-fn 1))\n' > "$t/fxsuite/fx/app.vs"
-  printf ';; fixtures, not tests\napp.vs\n' > "$t/fxsuite/fx/.vs-test-fixtures"
+  printf ';; fixtures, not tests\napp.vs\ninputs\n' > "$t/fxsuite/fx/.vs-test-fixtures"
+  mkdir -p "$t/fxsuite/fx/inputs/deep"; cp "$t/suite/a_test.vs" "$t/fxsuite/fx/inputs/deep/b_test.vs"
   got="$(VS_TEST_DIR="$t/fxsuite" "$0" --cli test --list 2>/dev/null)"
-  [ "$got" = "$t/fxsuite/fx/a_test.vs" ] && ok "test --list: a file .vs-test-fixtures names is not discovered, its neighbour is" \
+  [ "$got" = "$t/fxsuite/fx/a_test.vs" ] && ok "test --list: a file or directory .vs-test-fixtures names is not discovered, its neighbour is" \
     || no "test --list with a fixture list: [$(printf '%s' "$got" | tr '\n' ' ')]"
   out3="$(VS_TEST_UP1_CMD=false VS_TEST_EVAL_PARITY_CMD=false VS_TEST_DIR="$t/suite" VS_TEST_TIMEOUT=20 "$0" --cli test 2>/dev/null)"
   printf '%s\n' "$out3" | grep -q '^VS-TEST: files=5 pass=1 fail=1 walled=3$' \

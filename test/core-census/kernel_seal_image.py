@@ -31,7 +31,7 @@ import ctypes, gc, glob, hashlib, importlib.util, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VS = os.path.abspath(os.path.join(HERE, "..", ".."))
-spec = importlib.util.spec_from_file_location("kd", os.path.join(VS, "test-xfail", "retirement-epochs", "kernel_direct.py"))
+spec = importlib.util.spec_from_file_location("kd", os.path.join(VS, "test", "xfail", "retirement-epochs", "kernel_direct.py"))
 kd = importlib.util.module_from_spec(spec); spec.loader.exec_module(kd)
 _ls = importlib.util.spec_from_file_location("v3_layout", os.path.join(HERE, "v3_layout.py"))
 L = importlib.util.module_from_spec(_ls); _ls.loader.exec_module(L)

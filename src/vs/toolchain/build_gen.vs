@@ -266,9 +266,10 @@
 
 (defn- files-under
   "Every source file under the root-relative dir, as root-relative paths, sorted — through
-   vs.toolchain.session's WASI arms, as the census walk does."
+   vs.toolchain.session's WASI arms, as the census walk does. A :paths entry naming a source file is that file."
   [root dir]
-  (when (session/dir? (str root "/" dir))
+  (if-not (session/dir? (str root "/" dir))
+    (when (and (session/exists? (str root "/" dir)) (contains? source-extensions (extension dir))) [dir])
     (loop [entries (sort (session/list-dir (str root "/" dir))) acc []]
       (if (empty? entries)
         acc

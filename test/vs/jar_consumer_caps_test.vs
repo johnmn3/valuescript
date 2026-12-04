@@ -19,8 +19,8 @@
 
 (def mini-lock
   (model/read-lock
-   (slurp-try "test-fixtures/build/mini/bazel.lock.edn"
-              "/test-fixtures/build/mini/bazel.lock.edn")))
+   (slurp-try "test/fixtures/build/mini/bazel.lock.edn"
+              "/test/fixtures/build/mini/bazel.lock.edn")))
 
 (def dep "//src/mini:mini.core")
 (def app "//app:main")

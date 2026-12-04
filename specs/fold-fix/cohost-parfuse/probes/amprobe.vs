@@ -1,7 +1,0 @@
-(ns amprobe)
-(def a (atom 1))
-(alter-meta! a assoc :direct 4)
-(println "AM-DIRECT" (meta a))
-(def f alter-meta!)
-(f a assoc :value 4)
-(println "AM-VALUE" (meta a))

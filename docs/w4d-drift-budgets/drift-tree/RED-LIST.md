@@ -9,10 +9,10 @@ check-caps-drift tree: RED, 364 wasm artifacts, 10 findings. check-build-lock tr
 
 | # | Check | Leg / target | Finding | Producing lane | Disposition |
 |---|---|---|---|---|---|
-| 1 | check-caps-drift | test-fixtures/build/mini //:mini_paths :lpy | UNPROVEN on shared runtime 739110bc…: ceiling exceeds budget by 9 caps | W4-B grant (733f486577 pin, no enforcer) + W4-D miniature (dba46001c2) | (a) stale pins. Fixed by merging bazel-grok/jolt-clj-body-w4d @ a2bedc00dc, which carries W4-B's enforcer claude/bazel-w4-basilisp-grant @ 3ce74e7d8d (narrowed python.wasm aa68165b…, 5-name grant) and W4-D's re-proven miniature (:enforced true). Merge b1ea52a50d, clean. |
-| 2 | check-build-lock | test-fixtures/build/mini //:mini_paths :lpy | same UNPROVEN finding | same | (a) same fix, same merge |
+| 1 | check-caps-drift | test/fixtures/build/mini //:mini_paths :lpy | UNPROVEN on shared runtime 739110bc…: ceiling exceeds budget by 9 caps | W4-B grant (733f486577 pin, no enforcer) + W4-D miniature (dba46001c2) | (a) stale pins. Fixed by merging bazel-grok/jolt-clj-body-w4d @ a2bedc00dc, which carries W4-B's enforcer claude/bazel-w4-basilisp-grant @ 3ce74e7d8d (narrowed python.wasm aa68165b…, 5-name grant) and W4-D's re-proven miniature (:enforced true). Merge b1ea52a50d, clean. |
+| 2 | check-build-lock | test/fixtures/build/mini //:mini_paths :lpy | same UNPROVEN finding | same | (a) same fix, same merge |
 | 3–6 | check-caps-drift | bazel/rules_vs/examples/w4c/fx/jank/{declared_ok,hello_src,over_import,over_import_src}.wasm | no proven set on file | artifacts: W4-C go-jank (4a657d15e7); census build/proof.edn: W4-D | (b) W4-D's set is wrong (census at dba46001c2 predates W4-C's fixtures). Fixed here: build-proof --tree |
-| 7–10 | check-caps-drift | test-fixtures/build/w4c/jank/{declared_ok,hello_src,over_import,over_import_src}.wasm | no proven set on file | same | (b) same fix |
+| 7–10 | check-caps-drift | test/fixtures/build/w4c/jank/{declared_ok,hello_src,over_import,over_import_src}.wasm | no proven set on file | same | (b) same fix |
 | 11 | check-caps-drift | toolchain/fixtures/teavm-timefiles.wasm | no proven set on file | artifact: W4-A teavm-b (1128747c21); census: W4-D | (b) same fix |
 
 Nothing waits on W6: the :lpy grant is enforced at analysis by W4-B's 3ce74e7d8d enforcer. Runtime enforcement through W6 check-world!/Roots is still future work, but no red depends on it.

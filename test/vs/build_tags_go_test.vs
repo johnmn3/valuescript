@@ -1,8 +1,8 @@
 (ns build-tags-go-test
   "vs.toolchain.build-tags-go (Bazel build-out W4-C): the Go Layer-1 tagger over the package-import table
    src/vs/toolchain/build_tags_go.edn. Pins: the table names only frozen-registry capabilities; the miniature's
-   Go dep (test-fixtures/build/mini/go/minihttp, net/http) tags to runtime ∪ net/http in the §3.1 budget-map
-   shape and validates through build-model; the os/exec FINDING fixture (test-fixtures/build/w4c/go/execer)
+   Go dep (test/fixtures/build/mini/go/minihttp, net/http) tags to runtime ∪ net/http in the §3.1 budget-map
+   shape and validates through build-model; the os/exec FINDING fixture (test/fixtures/build/w4c/go/execer)
    reports os/exec as a finding naming the package and its import site AND mints no tag from it (both
    directions); an unknown package is a table-gap finding, never tagged nothing; an in-graph dep is not a gap;
    the jank leg has no tagger. Fixtures are read relative to the working directory (the tree root)."
@@ -18,8 +18,8 @@
 
 (defn- thrown-type [f] (try (f) ::none (catch Exception e (:type (ex-data e)))))
 
-(def mini-path "test-fixtures/build/mini/go/minihttp/minihttp.go")
-(def execer-path "test-fixtures/build/w4c/go/execer/execer.go")
+(def mini-path "test/fixtures/build/mini/go/minihttp/minihttp.go")
+(def execer-path "test/fixtures/build/w4c/go/execer/execer.go")
 
 (deftest table-is-registry-vocabulary
   (testing "the leg is W3-D's glojure sister keyword"

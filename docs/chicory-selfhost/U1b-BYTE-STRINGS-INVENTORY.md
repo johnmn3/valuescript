@@ -180,8 +180,8 @@ I've finished the inventory. Nothing was edited. Paths below are absolute under 
 |---|---|
 | Source text | `src_api.vs` 52, `cst.vs` 43, `main/read.vs` 41, `main/java.vs` 19, `main/run.vs` 15, `jit_wasm.vs` 18, `cljs.vs` 17, `cljs/json.vs` 17, `main/build.vs` ~9, `reader.vs` 9, `wasm/recognize.vs` 9, `analyzer.vs` 8, `wasm/parse.vs` 7, `macros.vs` 6, `main/compose.vs` ~4, `vsfmt.vs` 5, `ir.vs` 5, `analyzer_scope.vs` 4 |
 | Toolchain text | `toolchain/corpus.vs` 20 (source), `toolchain/manifest.vs` 24 and `mintplan.vs` 25 (mostly JSON/text) |
-| REPL, term, HTTP | `repl/session.vs` 4, `repl/eval.vs` 4, `term/io.vs` 3, `http/url.vs` 3, `watcher.vs` 2, `nrepl/bencode.vs` 1 (byte lengths, lang namespace) |
-| One each | `intern.vs`, `file.vs`, `browser_loader.vs`, `src_cmd.vs`, `repl/vocab.vs`, `repl/read.vs`, `repl/print.vs`, `term/lineedit.vs`, `main.vs`, `main/test.vs` |
+| REPL, term, HTTP | `src/repl/session.vs` 4, `src/repl/eval.vs` 4, `src/term/io.vs` 3, `http/url.vs` 3, `watcher.vs` 2, `nrepl/bencode.vs` 1 (byte lengths, lang namespace) |
+| One each | `intern.vs`, `file.vs`, `browser_loader.vs`, `src_cmd.vs`, `src/repl/vocab.vs`, `src/repl/read.vs`, `src/repl/print.vs`, `src/term/lineedit.vs`, `main.vs`, `main/test.vs` |
 
 ## Summary
 
@@ -196,7 +196,7 @@ Counts are the entries in this report.
 | Toolchain | 21 | ~20 | 2 | 0 |
 | Tier / merkle / disk / meter / aegis | 5 | ~12 | ~6 | 0 |
 | Tests | ~25 | ~23 | 1 | 1 (latent) |
-| test-hosts / inspect / repl / scripts / hosts | ~14 | ~8 | ~12 | 3 (repl/host, blob_broker, launch) |
+| test-hosts / inspect / repl / scripts / hosts | ~14 | ~8 | ~12 | 3 (src/repl/host, blob_broker, launch) |
 | Eve | ~20 | ~18 | ~8 | 0 (vs.bin's cause is eve.bin's type) |
 
 **Recommended order:**
@@ -204,7 +204,7 @@ Counts are the entries in this report.
 2. **Kernel rows.** Give `rt-crypto-*`, `rt-b64-*`, `rt-block-adopt!`, `rt-attest!` / `rt-root-stamp!` and `rt-slot-value` binary arms; add binary twins of `rt-block-text` / `rt-block-image` / `rt-child-image` / `rt-header-ext` / `rt-slot-text`; and stop `binary` building through byte strings. Everything else depends on this.
 3. **The two libraries.** Make eve.bin's VS host bytes the B1 binary, fill eve.encoding's codec slots, and bring `vs.bin` up to `vs.net.bytes`'s surface. Add binary arms to `vs.crypto`.
 4. **Leaf codecs.** `s3_sign`, `blob_crypto` (which should switch to the kernel AES row), `snapshot`, `eve_wire`, `graft`, `walk`, `meter/input`, `aegis/header`, `merkle`, `tier`, `eve_disk`'s mmap copies.
-5. **Wire consumers.** `coordinator`, `blob_io`, `remote_atom`, `http/net`, `browser/serve`, `cf_sim`, `repl/host`, with one base64 → binary decode at the bridge edge (`vs.host` `:as :binary`). Then the eve adapters (`crypto`, `dom`, `http`, `http_server`) and network-atoms on eve's side.
+5. **Wire consumers.** `coordinator`, `blob_io`, `remote_atom`, `http/net`, `browser/serve`, `cf_sim`, `src/repl/host`, with one base64 → binary decode at the bridge edge (`vs.host` `:as :binary`). Then the eve adapters (`crypto`, `dom`, `http`, `http_server`) and network-atoms on eve's side.
 6. **Tests move with each library.** Retire `vs.net.bytes` once it has no callers.
 7. **Last: the toolchain and `byte`/`bytes` (B6).** These are lang namespaces and still correct. The corpus is pinned and the `bytes.vs`/`bake.vs` copy rule applies.
 8. **Separately:** JSON frames keep base64. Removing it needs a binary payload in the frame format, which is a host-protocol decision across five wrappers.
@@ -224,7 +224,7 @@ roots' closure, so those tests wait on B.
 | eve.dom bridge base64 (eve) | the kernel's rows | `a98b28983b` (eve `a5de6e24`) | binary base64 probe vs Python |
 | vs.base.net.crypto AES | the kernel's row; byte join off `str` | `a6e4914f0d` | blob_enc_test: after the mint |
 | vs.bin | covers vs.base.net.bytes's operations | `49709b0b53` | probe vs Python |
-| inspect/launch.vs JSON | vs.cljs.json; the rt-byte reader deleted | `0f7ede74a0` | reader probe |
+| src/inspect/launch.vs JSON | vs.cljs.json; the rt-byte reader deleted | `0f7ede74a0` | reader probe |
 | vs.base.net.wire skeleton codec | in place (at, read-u32le, hex-at) | `b757a54ea4` | tl_02b, net_wire_dialect PASS |
 | set-root XOR-0xEE key (walk, blobs, meter) | a digit-for-digit hex map | `ba7ce64574` | meter_input PASS; walk / blobs after the mint |
 | **vs.base.net.blobs `(apply str (map byte v))`** (category 4: a text join dropped a leading 0x01) | `of-ints`; slots decoded in place | `6b707c5b18`, `d3831f7ede` | u1b_blobs_bytes_test: after the mint |
@@ -277,8 +277,8 @@ scratchpad/pages-rederive/out.txt). The cause in the old code is not pinned (the
 suspect.
 
 **Left on byte strings, with the reason:**
-- `inspect/cf_sim.vs`, `inspect/blob_broker.vs`: the host bridge's request and response bodies, which cross as text
+- `src/inspect/cf_sim.vs`, `src/inspect/blob_broker.vs`: the host bridge's request and response bodies, which cross as text
   and base64 by design (category 2, a real boundary).
-- The test-host programs (`test-hosts/progs/blob_io.vs`, `page_tier.vs`, `test-hosts/workerd/progs/blob_io_worker.vs`)
+- The test-host programs (`test/hosts/progs/blob_io.vs`, `page_tier.vs`, `test/hosts/workerd/progs/blob_io_worker.vs`)
   and `scripts/gen-net-fixtures.vs`: they call group B's blob API, so they follow it once it is in.
 - vs.base.net.bytes itself (an eve-closure source): it rides the next full eve mint.

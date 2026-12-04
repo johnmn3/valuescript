@@ -46,9 +46,9 @@ jobs:
       - name: vs-aot, the pinned jars, and the translators' classes
         run: |
           set -eux
-          A=spike/chicory-selfhost/aot; T=spike/endive-jit-teavm; N=spike/no-java-modc; SP=spike/chicory-selfhost/sister-patches
+          A=src/engine/aot; T=spike/endive-jit-teavm; N=spike/no-java-modc; SP=src/engine/sister-patches
           SC=$SP/fork/core/src/main/java/org/teavm/backend/c
-          ENC=spike/chicory-selfhost/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java
+          ENC=src/engine/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java
           W=$PWD/nj; mkdir -p $W/cls $W/m2 $A/out
           if [ "$RUNNER_OS" = Windows ]; then
             X=.exe; S=';'; m() { cygpath -m "$1"; }; CC=gcc; SHA="sha256sum"
@@ -78,8 +78,8 @@ jobs:
             $SP/fork/classlib/src/main/java/org/teavm/classlib/java/lang/TObject.java $SP/stubs/org/teavm/classlib/java/security/TDigestInputStream.java
           jc njplug $(find $N/teavm-patches/plugin -name '*.java' | sort)
           mkdir -p $W/cls/njplug/META-INF/services && cp $N/teavm-patches/plugin/META-INF/services/org.teavm.vm.spi.TeaVMPlugin $W/cls/njplug/META-INF/services/
-          javac -nowarn -encoding UTF-8 -d $W/cls/modc -cp "$JAR" spike/chicory-selfhost/emit-c/spike/modc/ModC.java $ENC
-          javac -nowarn -encoding UTF-8 -d $W/cls/modall -cp "$JAR" spike/chicory-selfhost/emit-c/spike/modc/*.java $ENC
+          javac -nowarn -encoding UTF-8 -d $W/cls/modc -cp "$JAR" src/engine/emit-c/spike/modc/ModC.java $ENC
+          javac -nowarn -encoding UTF-8 -d $W/cls/modall -cp "$JAR" src/engine/emit-c/spike/modc/*.java $ENC
       - name: TeaVM C and cc — modc and modi
         run: |
           set -eux
@@ -132,7 +132,7 @@ jobs:
       - name: no JDK — a never-seen module through the native modc and modi
         run: |
           set -eux
-          W=$PWD/nj; . $W/env; A=spike/chicory-selfhost/aot; R=$W/receipts.txt
+          W=$PWD/nj; . $W/env; A=src/engine/aot; R=$W/receipts.txt
           TID=$(sed -n 1p $W/law); HOST=$(sed -n 3p $W/law); HOST=${HOST%.*}; TRID=$(cat $W/trid)
           # java off PATH: every PATH entry holding java/java.exe dropped; JAVA and JAVA_HOME unset
           # (macOS: /usr/bin/java is a stub that stays; the JDKs it would find are moved away, so it fails — vs-aot.c

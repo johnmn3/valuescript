@@ -48,7 +48,7 @@ rows file was checked to compile and run with the new rows stubbed (the epoch ri
 
 **Round 6 (L04 watch-write, 2026-10-13 ET).** The BASE verdicts above predate C10: a watched write retires since L04 round 4, and
 the integrated builder read the watch rows wrong (held versions freed) and `retire_oracle_seeds_watch_test.vs` trapped (seed 200,
-op 20 first wrong, op 73 the trap) — the mark moved past the version being retired (`test-xfail/retirement-epochs/
+op 20 first wrong, op 73 the trap) — the mark moved past the version being retired (`test/xfail/retirement-epochs/
 l04_watch_write_keeps_held_versions_test.vs`). Two oracle retargets follow from the model: a version a watch keeps goes into an
 atom too (`log!`, ctx `:wlog`: a watch log is another atom, so the ledger holds it), and `:fn :nested` is not played under a watch
 (L07's 1,001 CAS retries each call the watches: 144 MB to 1 GB of slab an op). On the micro-linked builder: test 27/0, probes 34/0,

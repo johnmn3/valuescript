@@ -1,5 +1,5 @@
 (ns readme-cmds-test
-  "R6 (ex/ example projects): vs.toolchain.readme-cmds, the reader that turns a README's ```console blocks into the
+  "R6 (docs/examples/ example projects): vs.toolchain.readme-cmds, the reader that turns a README's ```console blocks into the
    steps toolchain/check-examples.vs runs — so the README's commands are the test's commands, word for word."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.readme-cmds :as rc]))
@@ -17,7 +17,7 @@
     (is (= {:words ["vs" "a#b"] :comment "exit 1"} (rc/tokenize "vs a#b   # exit 1" look)))))
 
 (deftest steps
-  (is (= {:cd "ex/hello"} (rc/step "cd ex/hello" look)))
+  (is (= {:cd "docs/examples/hello"} (rc/step "cd docs/examples/hello" look)))
   (is (= {:export ["PATH" "/r/bin:/usr/bin"]} (rc/step "export PATH=$PWD/bin:$PATH" look)))
   (is (= {:argv ["vs" "run" "app/main.vs"] :env {"VS_CLJ_ROOTS" "src"} :exit 0}
          (rc/step "VS_CLJ_ROOTS=src vs run app/main.vs" look)))
@@ -27,12 +27,12 @@
   (is (nil? (rc/step "   " look))))
 
 (def readme
-  "# hello\n\nText.\n\n```console\n$ cd ex/hello\n$ vs run src/hello/core.vs\nHello, world!\n\n```\n\n```clojure\n$ not a step\n```\n\n```console\n$ vs run src/hello/core.vs Ada   # the name\nHello, Ada!\n```\n")
+  "# hello\n\nText.\n\n```console\n$ cd docs/examples/hello\n$ vs run src/hello/core.vs\nHello, world!\n\n```\n\n```clojure\n$ not a step\n```\n\n```console\n$ vs run src/hello/core.vs Ada   # the name\nHello, Ada!\n```\n")
 
 (deftest blocks-read
   (let [bs (rc/blocks readme)]
     (is (= 3 (count bs)))
-    (is (= {:line 6 :cmd "cd ex/hello" :out []} (nth bs 0)))
+    (is (= {:line 6 :cmd "cd docs/examples/hello" :out []} (nth bs 0)))
     (is (= {:line 7 :cmd "vs run src/hello/core.vs" :out ["Hello, world!"]} (nth bs 1)))
     (is (= ["Hello, Ada!"] (:out (nth bs 2))) "a non-console block is not read")))
 

@@ -16,7 +16,7 @@
 #      carries the fixture roots (RA_FIXTURE_ROOT / VS_REPL_ROOT,
 #      guest-relative). (T6.2, the npm dep named in `unfetched`, was a
 #      fetch-shaped contract the RAM-07 ruling retires: the REPL's refusal is
-#      test-xfail/reader-analyzer/js_module_require_refused_test.vs.)
+#      test/xfail/reader-analyzer/js_module_require_refused_test.vs.)
 #   3. CLI conformance: `vs run` over fixture programs in the sandbox —
 #      T2.5 (guard), T4.1/T4.3 (own directory), T5.1/T5.3/T5.4 (git
 #      coordinates), T6.1/T6.3 (JavaScript modules are refused), E1/E2 (`-e`
@@ -102,7 +102,7 @@ printf '(ns my.prog.util)\n(defn hello [] "hi")\n' > "$FX/with-vs/my/prog/util.v
 printf '(ns my.prog.util)\n(defn hello [] "hi")\n' > "$FX/with-cljs/my/prog/util.cljs"
 printf '{:deps {acme/lib {:git/url "https://github.com/acme/lib" :git/sha "deadbee"}}}\n' > "$FX/git-proj/deps.edn"
 
-(cd "$T" && VS_TEST_DIR="$VSROOT/repl/test" VS_TEST_TIMEOUT=240 \
+(cd "$T" && VS_TEST_DIR="$VSROOT/src/repl/test" VS_TEST_TIMEOUT=240 \
   "$VS" test -v 'reader_analyzer_own_dir_test' > "$T/l2a.out" 2>&1)
 check_ledger "$T/l2a.out" \
   "reader_analyzer_own_dir_test.vs|PASS|G4: find-source reads .vs .clj .cljc .cljs (T4.2 steps 1 and 2)"
@@ -144,7 +144,7 @@ check_run_out() {
   fi
 }
 
-compile_run "$VSROOT/repl/test/reader_analyzer_git_dep_test.vs" "$T/l2b.out" \
+compile_run "$VSROOT/src/repl/test/reader_analyzer_git_dep_test.vs" "$T/l2b.out" \
   "HOME=fakehome" "VS_REPL_ROOT=ra-fixtures/git-proj"
 check_run_out "$T/l2b.out" "$RC" \
   "reader_analyzer_git_dep_test.vs|PASS|T5.2 guard: the unfetched git dep is named"
@@ -194,10 +194,10 @@ else
 fi
 
 # T5.3: git coordinate require, :sha opt spelling, over the bare-repository
-# fixture of test-xfail/reader-analyzer (moved to test/vs with its tests):
+# fixture of test/xfail/reader-analyzer (moved to test/vs with its tests):
 # fetched, composed, run.
 GITFX="$VSROOT/test/vs/ra/fixture/gitlib.git"
-[ -d "$GITFX" ] || GITFX="$VSROOT/test-xfail/reader-analyzer/ra/fixture/gitlib.git"
+[ -d "$GITFX" ] || GITFX="$VSROOT/test/xfail/reader-analyzer/ra/fixture/gitlib.git"
 GITSHA="$(git --git-dir="$GITFX" rev-parse HEAD 2>/dev/null)"
 printf '(ns my.prog.gmain2 (:require [my.git.lib :as gl :sha "%s" :git/repo "%s"]))\n(println (gl/f))\n' "$GITSHA" "$GITFX" > "$T/t51/gmain2.vs"
 VS_HOME="$GITHOME" indir "$T/t51" "$VS" run gmain2.vs

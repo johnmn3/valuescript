@@ -14,7 +14,7 @@
 ; actionable as printed in this repo — in 155 of 160 findings it emits
 ; a literal CLASS placeholder ((CLASS/.append ...) etc.), because the
 ; receiver's class is not known to it. The receivers are Panama FFM
-; MemorySegments (hosts/jvm: .get/.set/.reinterpret are heavily
+; MemorySegments (src/hosts/jvm: .get/.set/.reinterpret are heavily
 ; overloaded, and method-value resolution is by static type, which
 ; the Object-typed FFI callback arguments do not have), JS-host
 ; values (.toFixed on JS numbers in the bench harness output — no
@@ -56,10 +56,10 @@
    "bench/membench/workloads/kostya-brainfuck/clojure/kostya_brainfuck\\.clj$"
    "bench/membench/workloads/regex-redux/clojure/regex_redux\\.clj$"
    "bench/membench/workloads/reverse-complement/clojure/reverse_complement\\.clj$"
-   "hosts/jvm/src/vs/host/jvm\\.clj$"
-   "hosts/jvm/src/vs/host/wasmtime\\.clj$"
-   "test-xfail/eve-migration/tools/expand_types\\.clj$"
-   "test-xfail/eve-migration/tools/macro_time_census\\.clj$"
+   "src/hosts/jvm/src/vs/host/jvm\\.clj$"
+   "src/hosts/jvm/src/vs/host/wasmtime\\.clj$"
+   "test/xfail/eve-migration/tools/expand_types\\.clj$"
+   "test/xfail/eve-migration/tools/macro_time_census\\.clj$"
    "test/eve-kernel/jvm_codec\\.clj$"
    "test/eve-kernel/jvm_values\\.clj$"]}
  naming/single-segment-namespace {:excludes [
@@ -87,11 +87,11 @@
    "test-browser/cljs/bridge_page\\.cljs$"
    "test-browser/cljs/prevent_page\\.cljs$"
    "test-cljs-thread/p3_cljs_shapes\\.cljs$"
-   "test-xfail/eve-migration/tools/expand_types\\.clj$"
-   "test-xfail/eve-migration/tools/macro_time_census\\.clj$"
-   "test-xfail/reader-analyzer/a\\.clj$"
-   "test-xfail/reader-analyzer/deftype_type_object_cljs_test\\.cljs$"
-   "test-xfail/reader-analyzer/mutable_fields_cljs_test\\.cljs$"
+   "test/xfail/eve-migration/tools/expand_types\\.clj$"
+   "test/xfail/eve-migration/tools/macro_time_census\\.clj$"
+   "test/xfail/reader-analyzer/a\\.clj$"
+   "test/xfail/reader-analyzer/deftype_type_object_cljs_test\\.cljs$"
+   "test/xfail/reader-analyzer/mutable_fields_cljs_test\\.cljs$"
    "test/cljs/bidi_test\\.cljs$"
    "test/cljs/cljs_struct_fields_test\\.cljs$"
    "test/cljs/core_async_test\\.cljs$"

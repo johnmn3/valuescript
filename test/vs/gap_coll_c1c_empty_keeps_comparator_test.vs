@@ -6,7 +6,7 @@
 ;; answers [7 9] — core.vs `empty` carries the metadata through program-runtime `rt-meta-carry`, whose last line is
 ;; root_with_meta: it writes the metadata over the root's slot, and the slot IS the comparator box.
 ;;
-;; Run: VS_TEST_DIR=test-xfail/collections vs test gap_coll_c1c
+;; Run: VS_TEST_DIR=test/xfail/collections vs test gap_coll_c1c
 (ns gap-coll-c1c-empty-keeps-comparator-test
   (:require [clojure.test :refer [deftest is testing]]))
 

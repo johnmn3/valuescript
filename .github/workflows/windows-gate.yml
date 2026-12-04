@@ -35,7 +35,7 @@ jobs:
         shell: msys2 {0}
         run: |
           set -eux
-          A=spike/chicory-selfhost/aot
+          A=src/engine/aot
           WA=$(cygpath -m "$PWD/$A"); WR=$(cygpath -m "$PWD"); JH=$(cygpath -u "$JAVA_HOME")
           mkdir -p $A/out
           C="-O2 -I$A -I$A/win32 -include vs_platform.h"
@@ -72,18 +72,18 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ~/.cache/vs
-          key: vs-cache-${{ runner.os }}-${{ hashFiles('src/**', 'toolchain/**', 'bin/**', 'spike/chicory-selfhost/aot/**') }}
+          key: vs-cache-${{ runner.os }}-${{ hashFiles('src/**', 'toolchain/**', 'bin/**', 'src/engine/aot/**') }}
           restore-keys: vs-cache-${{ runner.os }}-
       - name: the gate
         shell: pwsh
         run: |
-          $out = "spike\chicory-selfhost\aot\out"
+          $out = "src\engine\aot\out"
           $r = "windows-gate-actions.txt"
           "run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID  commit $env:GITHUB_SHA" | Tee-Object $r
           "gcc: $((Get-Command gcc).Source)  java: $((Get-Command java).Source)" | Tee-Object -Append $r
           "cache: $(if ('${{ inputs.fresh }}' -eq 'true') { 'FRESH (none restored)' } elseif ('${{ steps.vscache.outputs.cache-matched-key }}') { 'restored ${{ steps.vscache.outputs.cache-matched-key }} (exact: ${{ steps.vscache.outputs.cache-hit }})' } else { 'none (a miss: fresh)' })" | Tee-Object -Append $r
           # the stack-overflow trap first (minutes, not the self-build's tens): Linux "vs-load: trap: call stack exhausted (or a native fault)", exit 134
-          & "$out\wabt\bin\wat2wasm.exe" --enable-threads --enable-exceptions spike/chicory-selfhost/aot/test/traps.wat -o traps.wasm
+          & "$out\wabt\bin\wat2wasm.exe" --enable-threads --enable-exceptions src/engine/aot/test/traps.wat -o traps.wasm
           $tp = & "$out\vs-aot.exe" traps.wasm p 2>&1 | Out-String; $cp = $LASTEXITCODE
           "trap p: exit $cp (Linux 134): [$($tp.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r
           foreach ($m in 'g','a','q','s') { $x = & "$out\vs-aot.exe" traps.wasm $m 2>&1 | Out-String; "trap ${m}: exit $LASTEXITCODE [$($x.Trim() -replace '\s+', ' ')]" | Tee-Object -Append $r }
@@ -152,7 +152,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/vs
-          key: vs-cache-${{ runner.os }}-${{ hashFiles('src/**', 'toolchain/**', 'bin/**', 'spike/chicory-selfhost/aot/**') }}
+          key: vs-cache-${{ runner.os }}-${{ hashFiles('src/**', 'toolchain/**', 'bin/**', 'src/engine/aot/**') }}
       - name: the build logs (on failure)
         if: failure() || cancelled()
         shell: pwsh

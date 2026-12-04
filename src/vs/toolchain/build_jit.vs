@@ -1,6 +1,6 @@
 (ns vs.toolchain.build-jit
   "vs.toolchain.build-jit — Wave 7 PREP (close-out item 12; IMPL-PLAN §3.7, §5 W7-B): the JIT cache contract that
-   the JVM runner on endive (hosts/jvm/src/vs/host/endive_jit.clj, vs.host.endive-jit) writes and this tree reads.
+   the JVM runner on endive (src/hosts/jvm/src/vs/host/endive_jit.clj, vs.host.endive-jit) writes and this tree reads.
 
    KEY (§3.7). (module digest, runtime+version, target platform, grant shape) → native artifact, stored in the tier-2
    basis cache layout (vs.toolchain.build-cas). The key is the §3.3 action key (bk/action-key) of
@@ -10,7 +10,7 @@
    Grant shape is IN the key (many-body §10.5). The JVM runner computes the same key with its own port of
    canonical EDN; the test asserts the two agree on the miniature jar.
 
-   RUNTIME. endive (run.endive, the Chicory successor) 1.2.0, its compiler our build (hosts/jvm/endive-patch) — the compiler
+   RUNTIME. endive (run.endive, the Chicory successor) 1.2.0, its compiler our build (src/hosts/jvm/endive-patch) — the compiler
    (run.endive.compiler.MachineFactoryCompiler) JIT-compiles the module to JVM bytecode on first use and takes a
    run.endive.compiler.Cache; the runner's Cache stores the compiled machine under the key above. This namespace
    does not run wasm; it holds the key, the jar/leg reading over 1brc's vs.toolchain.build-jar (META-INF/vs/caps.edn
@@ -25,10 +25,10 @@
 (def endive-version-file
   "our endive build's version, its one source: vs.host.endive-patch stamps it into the compiler jar's manifest and
    the JVM runner reads it back from the jar it loaded (vs.host.endive-jit/runtime)"
-  "hosts/jvm/endive-patch/VERSION")
+  "src/hosts/jvm/endive-patch/VERSION")
 
 (defn endive-runtime
-  "the runtime the JVM runner uses (hosts/jvm deps.edn :endive-jit): endive at our build's version, read from
+  "the runtime the JVM runner uses (src/hosts/jvm deps.edn :endive-jit): endive at our build's version, read from
    endive-version-file (tried at the root preopen, then relative)"
   []
   (let [f endive-version-file

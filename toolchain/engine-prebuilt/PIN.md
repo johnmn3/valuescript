@@ -16,7 +16,7 @@ Each tarball holds, for one `HOST` (`linux-x86_64`, `linux-aarch64`, `darwin-aar
 - `prebuilt/tools/attach-sourcemap*.wasm` (and the keyed `vs-tools` copies `fetch.sh` seeds into `$XDG_CACHE_HOME/vs-tools`)
 
 `bin/vs` on a clone with no `out/vs` fetches the host's tarball, checks the compressed digest, decompresses, checks
-the raw tar digest, and unpacks into `spike/chicory-selfhost/aot/`. The first `-e` runs the packed `eval-any` module
+the raw tar digest, and unpacks into `src/engine/aot/`. The first `-e` runs the packed `eval-any` module
 (no compile of the form, no `attach-sourcemap`, no clang.wasm). `vs-aot` finds the objects at
 `<aot>/prebuilt/<key>/<HOST>/module.so` (host-only; no cc recipe).
 A stale engine (`out/vs` exits 78 because a pull changed engine sources) is also replaced by fetching the pin — never
@@ -34,7 +34,7 @@ r8-native-snap; this supersedes the wasmtime dense-image path). Windows keeps wa
 
 A platform is pinned only after `toolchain/engine-prebuilt/gate.sh` passes on that host: every `bin/vs` path
 (REPL, `-e`, file run, compile, eval, count, src, dwarf, detranspile, dist, test, build, edit, inspect,
-`--help` / `--version` / `-Sdescribe`, plus `vs-aot` and `repl/vs-nrepl --help`) is run on a fresh cache with
+`--help` / `--version` / `-Sdescribe`, plus `vs-aot` and `src/repl/vs-nrepl --help`) is run on a fresh cache with
 `VS_AOT_NO_COMPILE=1` and `cc` / clang.wasm hidden. The pack must include each module those paths look up
 (`vs-edit/repl-<key>.wasm` and `repl-host-<key>.wasm`, the gate fixture's AOT object, `vs-src`, `vs-tools`,
 …) under the exact key the client computes. The workflow runs this gate as a step on every non-Windows

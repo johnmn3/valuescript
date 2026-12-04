@@ -6,7 +6,7 @@ vs/test-kernels/codec/cljc/eve_kernel_test/<set>.cljc from <set>.cases: each cas
    gen-probes [--check]   (--check: exit 1 when a committed file differs)"""
 import os, sys
 here = os.path.dirname(os.path.abspath(__file__))
-outdir = os.path.join(here, "../../test-kernels/codec/cljc/eve_kernel_test")
+outdir = os.path.join(here, "../../test/kernels/codec/cljc/eve_kernel_test")
 # set -> (what its cases exercise, its ns form's requires, the helpers before its cases)
 SETS = {
     "lazy": ("lazy seqs: Clojure's sequence fns over lazy and infinite seqs", "",

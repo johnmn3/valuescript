@@ -2,12 +2,12 @@
 ;; This file is the exact input the Wave-2 gate harness runs twice.
 ;;
 ;; Fixture paths (present on this branch, force-added):
-;;   test-fixtures/build/mini/src/mini/core.cljc
-;;   test-fixtures/build/mini/src/mini/app.vs
-;;   test-fixtures/build/mini/src/mini/unused.vs
-;;   test-fixtures/build/mini/java/mini/TimeFiles.java
-;;   test-fixtures/build/mini/py/mini_paths.py
-;;   test-fixtures/build/mini/go/minihttp/minihttp.go
+;;   test/fixtures/build/mini/src/mini/core.cljc
+;;   test/fixtures/build/mini/src/mini/app.vs
+;;   test/fixtures/build/mini/src/mini/unused.vs
+;;   test/fixtures/build/mini/java/mini/TimeFiles.java
+;;   test/fixtures/build/mini/py/mini_paths.py
+;;   test/fixtures/build/mini/go/minihttp/minihttp.go
 ;;
 ;; The :steps below produce the contracted EXPECTED action log
 ;; (test/vs/build/EXPECTED-action-log.txt): plan [mini.core mini.app],
@@ -34,10 +34,10 @@
 ;; over the real fixture already sets these action fields and digests).
 ;; The EXPECTED file is the contract for run 1; run 2 must parse as all
 ;; :hit, same keys, no mini.unused.
-{:fixture "test-fixtures/build/mini"
+{:fixture "test/fixtures/build/mini"
  :units [{:id mini.core
           :kind :ns
-          :source "test-fixtures/build/mini/src/mini/core.cljc"
+          :source "test/fixtures/build/mini/src/mini/core.cljc"
           :action {:rule :vs.build/vs-leg-1
                    :tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"}
                    :cmd ["vs-leg" "src/mini/core.cljc"]
@@ -45,7 +45,7 @@
                    :grant nil}}
          {:id mini.app
           :kind :ns
-          :source "test-fixtures/build/mini/src/mini/app.vs"
+          :source "test/fixtures/build/mini/src/mini/app.vs"
           :action {:rule :vs.build/vs-leg-1
                    :tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"}
                    :cmd ["vs-leg" "src/mini/app.vs"]
@@ -54,7 +54,7 @@
           :deps [mini.core]}
          {:id mini.unused
           :kind :ns
-          :source "test-fixtures/build/mini/src/mini/unused.vs"
+          :source "test/fixtures/build/mini/src/mini/unused.vs"
           :action {:rule :vs.build/vs-leg-1
                    :tool {:id "vs.toolchain.repl-build" :digest "vs-leg-1"}
                    :cmd ["vs-leg" "src/mini/unused.vs"]

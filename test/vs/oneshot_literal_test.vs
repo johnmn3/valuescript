@@ -4,7 +4,7 @@
 
 ;; Wave 8, P1 — THE ONE-SHOT LITERAL (program_runtime.vs rk_kvmapown): a map literal of k pairs is one
 ;; kernel/hm_build_entries call, where it was k persistent assocs from {}. The map must be the chain's byte for byte:
-;;  - the root's SHA (its digest, @+32 of the root block — EXTCID_SHA_OFF; the pin of wasm-threads/tests/
+;;  - the root's SHA (its digest, @+32 of the root block — EXTCID_SHA_OFF; the pin of toolchain/wasm-threads/tests/
 ;;    kernel_direct_hm_build.py `canonical`) equal to the same map built by `assoc` one key at a time;
 ;;  - the root's ORDER bytes equal: +325's bit 4 (ordered), +336 the count, +337 three fingerprint bytes a key — as the
 ;;    chain's aord_w leaves them (ordered over at most 8 keys, a hash map past 8);

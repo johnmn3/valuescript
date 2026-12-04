@@ -20,7 +20,7 @@ if command -v cygpath >/dev/null 2>&1; then
 else
   winpath() { printf '%s\n' "$1"; }
 fi
-aot="$tree/spike/chicory-selfhost/aot"
+aot="$tree/src/engine/aot"
 out="$aot/out"
 self_host() {
   case "$(uname -s)-$(uname -m)" in
@@ -112,7 +112,7 @@ sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -
 pack_src_key() {
   [ -z "$(git -C "$tree" status --porcelain 2>/dev/null)" ] && git -C "$tree" rev-parse -q --verify HEAD >/dev/null 2>&1 || return 0
   git -C "$tree" ls-tree -r HEAD \
-    | grep -Ev $'\t(docs|bench|specs|spike|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' \
+    | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' \
     | sha16
 }
 srckey=$(pack_src_key)
@@ -552,11 +552,11 @@ VS_TEST_DIR="$tree/toolchain/engine-prebuilt/gate" "$tree/bin/vs" test --list >/
 # vs-build (edit-compile of toolchain/vs-build.vs). `vs build usage` compiles it and runs it to its usage line (exit 2);
 # `--plan`, the warm-up before, then computed the records' stale set: 74 s of the 76bf9f9ebb5 pack (MEASURED 2026-12-03)
 run_to 600 -- "$tree/bin/vs" build usage
-# editor (veil/edit.vs); kill once compile finishes / vs-term starts
+# editor (src/edit/edit.vs); kill once compile finishes / vs-term starts
 if [ -x "$out/vs-term" ] || [ -x "$out/vs-term.exe" ]; then
   run_to 600 -- "$tree/bin/vs" edit --no-open "$hello"
   # serve.vs (edit-compile stem "serve")
-  if [ -f "$tree/term/hosts/browser/serve.vs" ]; then
+  if [ -f "$tree/src/term/hosts/browser/serve.vs" ]; then
     echo "build-and-pack: compiling serve.vs via vs edit --browser --no-open"
     run_to 600 --ready 'browser host: http' -- "$tree/bin/vs" edit --browser --no-open "$hello" ||
       gap "serve.vs: vs edit --browser did not reach its host (exit $?)"
@@ -564,7 +564,7 @@ if [ -x "$out/vs-term" ] || [ -x "$out/vs-term.exe" ]; then
   # veil-page (edit-compile stem "veil-page"). Its failure is a GAP: no darwin pack carried the page (88e851f011c,
   # f540ea6c196, 0e3b7c316db) and no pack log said so — the page did not compile on macOS (TMPDIR's trailing slash,
   # vs.main.build/tmpdir), and run_to's exit went unread.
-  if [ -f "$tree/veil/src/veil/app/page.vs" ]; then
+  if [ -f "$tree/src/edit/src/veil/app/page.vs" ]; then
     echo "build-and-pack: compiling veil-page via vs edit --dom --no-open"
     run_to 900 --ready 'browser host: http' -- "$tree/bin/vs" edit --dom --no-open "$hello" ||
       gap "veil-page: vs edit --dom did not reach its host (exit $?)"
@@ -582,7 +582,7 @@ fi
 # with no full pack finished yet). It is its own unit: measure it on one host, then turn it on.
 if [ "${ENGINE_PREBUILT_INSPECT:-0}" != 1 ]; then
   gap "the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)"
-elif [ -f "$tree/inspect/dashboard.vs" ]; then
+elif [ -f "$tree/src/inspect/dashboard.vs" ]; then
   stub="$packc/inspect-broker-stub.vs"
   printf '%s\n' '(defn -main [& _args] nil)' > "$stub"
   echo "build-and-pack: compiling inspect programs via vs inspect --no-open (stub broker)"
@@ -593,9 +593,9 @@ elif [ -f "$tree/inspect/dashboard.vs" ]; then
     fi
   done
 fi
-# nREPL engine wasm (also used by repl/vs-nrepl)
-if [ -f "$tree/repl/nrepl.vs" ]; then
-  compile_tool "$tree/repl/nrepl.vs" "$aot/prebuilt/eval-any/nrepl.wasm" nrepl || gap "nrepl compile failed"
+# nREPL engine wasm (also used by src/repl/vs-nrepl)
+if [ -f "$tree/src/repl/nrepl.vs" ]; then
+  compile_tool "$tree/src/repl/nrepl.vs" "$aot/prebuilt/eval-any/nrepl.wasm" nrepl || gap "nrepl compile failed"
 fi
 set -e
 fi

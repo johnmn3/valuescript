@@ -9,7 +9,7 @@
             [vs.toolchain.lpy-grant :as g]
             [vs.toolchain.build-proof :as proof]))
 
-(def fixture-path "test-fixtures/lpy-narrow/python-imports.narrowed.wasm")
+(def fixture-path "test/fixtures/lpy-narrow/python-imports.narrowed.wasm")
 (def ceiling-path "docs/bazel-lanes/w4-basilisp/evidence/python.wasm-narrowed-ceiling.edn")
 (def grant-path "docs/bazel-lanes/w4-basilisp/spawn-grant.edn")
 (def det-path "docs/bazel-lanes/w4-basilisp/evidence/grant/narrow/tool-determinism.txt")

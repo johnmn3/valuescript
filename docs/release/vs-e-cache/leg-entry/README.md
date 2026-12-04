@@ -25,7 +25,7 @@ Receipts:
   - The leg's own -e (VS_RUN_CACHE=0) takes 5.6-6.6 s.
 - 03-correctness-leg.txt: 7/7 forms give the same out, err and rc with the cache off (the leg), on a miss and on a hit. This was taken at 6f2b42afe2, before the kernel-next merge, at load 30-75.
 - checks.txt (6f2b42afe2): records 18819 stale 0 doubled 0, check-build-gen-fresh PASS, check-build-lock GREEN (3).
-  - check-caps-drift is RED with 2 findings (ex/lib greet.wasm, ex/caps caps.wasm unbuilt on a fresh clone). Main gives the same RED.
+  - check-caps-drift is RED with 2 findings (docs/examples/lib greet.wasm, docs/examples/caps caps.wasm unbuilt on a fresh clone). Main gives the same RED.
   - After the merge, check-build-gen-fresh is PASS again (both halves).
 
 Open: the coordinator's 9:11 PM ET condition (no new bash logic in bin/vs). See the mailbox STATUS of 21:2x ET.

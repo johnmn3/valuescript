@@ -11,7 +11,7 @@
 ;;
 ;; A retire while a reader is pinned (js/kr.retire_begin_read ... js/kr.retire_epoch_inc, then
 ;; js/kr.retire_diff_stats old new nil = rt_run mode 0 = rt_retire_enqueue; the shape of
-;; test-xfail/retirement-epochs/re_m1a) claims the list region through RT_RETIRED_BASE_OFF and counts through
+;; test/xfail/retirement-epochs/re_m1a) claims the list region through RT_RETIRED_BASE_OFF and counts through
 ;; RT_RETIRED_N_OFF instead of freeing at once. With a live struct (492) and a live kmap (496) a retire on a
 ;; kernel whose list cells are those cells corrupts them: the list's "base" is the sstruct registry root, its
 ;; count increments the kmap root. The five cells read here are every cell the retired list has ever sat on or

@@ -57,21 +57,21 @@ There are two waits, both now in the landing lane's order of 1:30 PM: CP29 (the 
 | U1b steps 4–7 | inventory `U1b-BYTE-STRINGS-INVENTORY.md`; `vs.net.bytes` → base (42 callers); blob crypto's AES on the kernel row (`a6e4914f0d`) | blob_enc_test (the AES change) | CP30's binary arms for the leaf codecs, the wire consumers and the tests; then the toolchain |
 | U2 | `vs.atom/at`; `vs.net.remote-atom` deleted; dashboard, shape tests on `at` | — | CP27; landing (emitter) for the broker |
 | U3 | sql family, the upstream pass-through, `cf_sim`, `blob_broker`, `vs.net.broker`, `broker_sim_rows.vs` | counter_do under cf_sim; blob broker's signature checks and `/health`; cf_sim (245 s) and broker_sim_rows (39 s) compile on CP27's pair | the broker's compile needs this builder's `:redef` macro image (`link-redef`, 524 s, past the 300 s cap): the eve mint's image on CP30's pair |
-| U4 | `inspect/thread_runtime.vs` under cf_sim | — | CP27 |
+| U4 | `src/inspect/thread_runtime.vs` under cf_sim | — | CP27 |
 | U5 | the dashboard is the page host's worker thread and a peer on `vs.atom/at` | reagami_counter (earlier) | CP27; its metadata reads still on `vs.base.net.wire` |
 | U6 | `vs inspect` starts the simulator (no bb): blob broker, broker under cf_sim, thread runtimes; job as a peer | — | the two above |
-| U7 | `inspect/check.vs` (was check.py; no Python, John) checks the simulator's nodes (blob broker, broker, thread runtimes) | blob broker `/health` | U6 |
+| U7 | `src/inspect/check.vs` (was check.py; no Python, John) checks the simulator's nodes (blob broker, broker, thread runtimes) | blob broker `/health` | U6 |
 
 ## 2. Where it stands (measured or read, with sources)
 
 | piece | today | source |
 |---|---|---|
-| the network `vs inspect` starts | eve's `bb net:local` (broker, store, 3 thread servers on babashka) | `inspect/launch.vs:225` |
-| the pool job | `timeout 120 bb -e JOB-CLJ …` | `inspect/launch.vs:269` |
-| the dashboard's atoms | `ra/` handles of `vs.net.remote-atom` (`ra/deref`, `ra/swap!`) | `inspect/dashboard.vs:24, 92–126` |
-| the dashboard's network view (nodes, health, latency, atoms, store, console) | exists; keep | `inspect/dashboard.vs` |
+| the network `vs inspect` starts | eve's `bb net:local` (broker, store, 3 thread servers on babashka) | `src/inspect/launch.vs:225` |
+| the pool job | `timeout 120 bb -e JOB-CLJ …` | `src/inspect/launch.vs:269` |
+| the dashboard's atoms | `ra/` handles of `vs.net.remote-atom` (`ra/deref`, `ra/swap!`) | `src/inspect/dashboard.vs:24, 92–126` |
+| the dashboard's network view (nodes, health, latency, atoms, store, console) | exists; keep | `src/inspect/dashboard.vs` |
 | the app | none launched | `src/vs/main/run.vs` `inspect-run` |
-| the browser runtime | the page host runs the program in `worker.js`, the page executes eve.dom frames (`term/hosts/browser/dom.js` `hostOps.evedom`) | DOM lane, reagami_counter 12/12 |
+| the browser runtime | the page host runs the program in `worker.js`, the page executes eve.dom frames (`src/term/hosts/browser/dom.js` `hostOps.evedom`) | DOM lane, reagami_counter 12/12 |
 | the network tier | deleted by EM6 ("THE NETWORK IS NO TIER") | `src/vs/tier.vs` docstring; atom.broker `docs/eve-migration/lanes/EM6-eve-wire.md` (an agent lane) |
 | eve in THE SERVED STREAM | 70 of 148 vendored namespaces until `a76d0c8bf8` (all 148 roots); the mint and landing are the landing lane's | `src/vs/eve_stream.vs` |
 | the native front and eve programs | served natively since `1169313a01` | `src/vs/main/build.vs` `eve-stream-decide` |
@@ -182,7 +182,7 @@ require `vs.*`.
 | L7 | **crypto**: eve.crypto, eve.net.{sha256,sha512,aes,gcm,ed25519,edwards,ell2,bignum,bigops,u64,xxh3,portable-crypto} | kernel `sha256.vs`, `sha512.vs`, `aes.vs`, `gcm.vs`, `ed25519.vs`, `hkdf.vs`, `xxhash.vs`; `vs.crypto` → `vs.base.crypto` | eve.crypto | `vs.crypto`, `vs.net.<eve name>` | **written** `df116b3e91`: `vs.base.crypto`; `vs.crypto` = eve.crypto + old names, `sha256` by representation; eve.crypto's AES-CTR / GCM on the kernel rows (eve `747b22ec`) |
 | L8 | **network atoms**: eve.net.{atom,wire,blobs,snapshot,graft,pages,codec,crypto,store,presign,broker,broker-disk,gateway,run,platform,json,bytes} | `vs.net.coordinator` → `vs.base.net.wire`; `vs.net.blob-io` + `vs.net.walk` → `vs.base.net.blobs`; `vs.net.snapshot`, `vs.net.graft` → `vs.base.net.*`; `vs.net.blob-crypto` → `vs.base.net.crypto`; `vs.tier` → `vs.base.net.pages`; `vs.net.bytes` → `vs.base.net.bytes`; `vs.cljs.json` (json); `vs.net.remote-atom` **deleted** (U2) | eve.http (on vs.host) | `vs.net.<eve name>` (written: broker, store, presign, wire, run, blobs); the atom is `vs.atom/at` | **written** `89a58244de`, `052864fdb1`: `vs.base.net.{wire,blobs,walk,snapshot,graft,crypto,pages,bytes}`, `vs.base.wire`; facades `vs.net.*`, `vs.wire`; clashing callers stay on the bases |
 | L9 | **http**: eve.http, eve.http-server | `vs.fetch` → `vs.base.http`; `vs.http.server` → `vs.base.http-server` (+ `vs.http.net`, the net-family server) | eve.http, eve.http-server | `vs.http`, `vs.http-server` | **written** `f2f8c71fd9`; measured 12:15 PM (counter_do under cf_sim: 1, 2, sql row); analyzer_scope harvested `1998f8eb7c`; eve.http / http-server base64 on the kernel (eve `ce3a4b95`) |
-| L10 | **dom**: eve.dom.{core,codec,headless,vs-host} | the page bridge (vs.host's dom family; `term/hosts/browser`) | eve.dom.vs-host | `vs.dom` (and `vs.dom.<eve sub-ns>`) | **written** `87dd526209`: `vs.dom.core` / `codec` / `headless`; the bridge's base64 on the kernel (eve `a5de6e24`) |
+| L10 | **dom**: eve.dom.{core,codec,headless,vs-host} | the page bridge (vs.host's dom family; `src/term/hosts/browser`) | eve.dom.vs-host | `vs.dom` (and `vs.dom.<eve sub-ns>`) | **written** `87dd526209`: `vs.dom.core` / `codec` / `headless`; the bridge's base64 on the kernel (eve `a5de6e24`) |
 | L11 | **datasets**: eve.dataset, eve.dataset.{argops,batch,functional}, eve.alpha, eve.alpha.{col,ds,tensor}, eve.tensor | none (eve only) | — | `vs.dataset.*`, `vs.alpha.*`, `vs.tensor` | **written** `00350e421d`: `vs.dataset.*`, `vs.alpha.*`, `vs.tensor` |
 
 **Bytes: one value, the binary (CORRECTION, 2026-11-26 ~12:08 PM ET).** At 12:08 PM, and again in a
@@ -206,7 +206,7 @@ eve's `eve.bin`), and this tree already holds the answer.
   - `vs.net.bytes` goes to `vs.base.net.bytes` only while its internal callers still hold byte strings, and is
     deleted when the last one moves.
   - The callers are the vs.net stack, `vs.http.net`, `vs.tier`, `vs.merkle`, `vs.aegis.header`,
-    `vs.meter.input`, the tests, and this lane's own `inspect/cf_sim.vs` and `inspect/blob_broker.vs`.
+    `vs.meter.input`, the tests, and this lane's own `src/inspect/cf_sim.vs` and `src/inspect/blob_broker.vs`.
 - **No question remains for John here.** The question I put to John is withdrawn.
 
 **`vs.mmap`** (12:08 PM: "not the same API as eve.region") is under the 12:10 ruling all the same. It moved to
@@ -347,7 +347,7 @@ VS inside the simulator and writes no mechanism of its own:
    crosses as data: a registered task's name with its form's hash (`deftask`). `eve.thread.probe/who` is always served
    and answers which runtime and rung ran it.
 3. **The simulator starts N of them** with the `proc` family, as it starts the broker's roles. Each is a VS program,
-   `inspect/thread_runtime.vs`, under `vs-aot --host` (net, fetch and timer are native). Each gets its own rid
+   `src/inspect/thread_runtime.vs`, under `vs-aot --host` (net, fetch and timer are native). Each gets its own rid
    (`t0`…), the broker's endpoint and domain, and the pool `:work`.
 4. **A submission is `(t/submit (dom/pool dh :work …) 'eve.thread.probe/who [x])`** from any peer: the app, the
    dashboard's browser thread (U5) or a check. Whichever runtime claims it runs it.
@@ -360,16 +360,16 @@ VS inside the simulator and writes no mechanism of its own:
   `/health`'s jobs count moves.
 
 **U5 — the browser thread.** The simulator opens the inspector page; the page spawns the browser thread (eve's browser
-thread host, `:runtime :browser`, on VS's page host: `term/hosts/browser/{dom.js,worker.js}`), and the dashboard's
+thread host, `:runtime :browser`, on VS's page host: `src/term/hosts/browser/{dom.js,worker.js}`), and the dashboard's
 code is instantiated in that thread (eve.dom.app's model; VS already runs the program in `worker.js` with eve.dom
 frames). Done: the dashboard renders, and its counter is a broker-rooted atom it `swap!`s.
 
-**U6 — `vs inspect app.vs`.** `inspect/launch.vs` becomes the simulator launcher: U3's broker and blob broker, U4's
+**U6 — `vs inspect app.vs`.** `src/inspect/launch.vs` becomes the simulator launcher: U3's broker and blob broker, U4's
 runtimes, the app as a peer, U5's page. `bb` and the `net:local` ready-line parsing go. The dashboard's network view
-reads the simulator's nodes (its existing view, re-pointed). `inspect/dashboard.vs`'s `ra/` calls become `@` /
+reads the simulator's nodes (its existing view, re-pointed). `src/inspect/dashboard.vs`'s `ra/` calls become `@` /
 `swap!` on broker-rooted atoms.
 
-**U7 — the check.** `inspect/check.vs` (a VS program on the native host, Chromium over the DevTools protocol by
+**U7 — the check.** `src/inspect/check.vs` (a VS program on the native host, Chromium over the DevTools protocol by
 `vs.browser.cdp`; it replaced check.py, Python Playwright, 2026-11-27: no Python or bash in the pipeline) against the
 simulator: start, the nine
 nodes (browser, server, broker, blob broker, three thread runtimes, the app, two atoms — re-count from U6), health,
@@ -387,7 +387,7 @@ builder, core, variants, the source map's tool — 71 s on this box for the CP25
 ## 6. Traps measured today (avoid them)
 
 - `bin/vs` is the bash leg (wasmtime). A check that runs it compiles the dashboard past any bound. Use the native `vs`
-  (`spike/chicory-selfhost/aot/out/vs`).
+  (`src/engine/aot/out/vs`).
 - A new pair arrives cold: its builder object (~266 MB of C) and core variants are built by whatever compiles first.
   Warm the pair as its own step after every landing.
 - A killed front rebuild used to leave `<cache>/front/lock` and block every launch (fixed, `35eedc1288`); killing a

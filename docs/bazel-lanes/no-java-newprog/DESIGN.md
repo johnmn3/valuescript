@@ -7,13 +7,13 @@ java, through Track B's TeaVM slice (`spike/endive-jit-teavm`), or say exactly w
 
 ## 1. How a new program reaches native today (file:line at 756ea93552)
 
-1. `bin/vs` execs the native front (`spike/chicory-selfhost/aot/out/vs`, bin/vs:29), which runs `src/vs/main/front.wasm`.
+1. `bin/vs` execs the native front (`src/engine/aot/out/vs`, bin/vs:29), which runs `src/vs/main/front.wasm`.
    With the front-store objects in `VS_AOT_STORE`, the front, builder, core and tools are fetched: no java (front-store
    MANIFEST, docs/release/front-store/MANIFEST-linux-x86_64.md:32–44).
 2. The program is compiled and linked to one wasm module (`compile-here`, src/vs/main/build.vs:1848), then validated by
    the native engine: `validate-module` (build.vs:1882) → `aot-build` (build.vs:163) → `vs-aot --build <m>`
    (build.vs:172). A non-zero exit becomes `the native engine's build exited N` (build.vs:1900).
-3. `vs-aot --build` (spike/chicory-selfhost/aot/vs-aot.c:1100) looks for, cheapest first (vs-aot.c:33–39):
+3. `vs-aot --build` (src/engine/aot/vs-aot.c:1100) looks for, cheapest first (vs-aot.c:33–39):
    `<key>/<host>.<recipe>/module.so` → `<key>/c/BUILD` (universal C, compiled by cc) → **emit**.
 4. Emit (vs-aot.c:476–525) is Java twice:
    - vs-aot.c:491–498 — `javac -cp <endive jar> -d … emit-c/spike/modc/ModC.java <Encoding patch>` (once per source);
@@ -102,7 +102,7 @@ Track B's `prog.wasm` fixture (10 files, 21,048,779 B of C; 3.1 / 3.1 s), the tr
 The `(* 6 7)` program's two modules emitted with no JVM gave the same C **and the same module.so** as a run with java
 on PATH (57774ad9…: 530 files; 04ddbf72…: 1,014 files).
 
-**The hook.** `spike/chicory-selfhost/aot/vs-aot.c` (+58/−4): `native_translator()` before `emit_c()`; `emit_c` skips
+**The hook.** `src/engine/aot/vs-aot.c` (+58/−4): `native_translator()` before `emit_c()`; `emit_c` skips
 the jar, javac and java when it returns a translator and spawns it with ModC's argv. The toolchain id does not change
 (`83cce6880719…ccd2e`, as before: it hashes ModC.java, vsmod.h, the Endive patch, the jar pin, the split; vs-aot.c is
 not an input), so every existing store object and cache key is unchanged. With a JVM on PATH nothing changes.

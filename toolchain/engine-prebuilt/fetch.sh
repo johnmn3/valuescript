@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch the pinned per-host engine tarball into this clone's spike/chicory-selfhost/aot/ (out/ + prebuilt/).
+# Fetch the pinned per-host engine tarball into this clone's src/engine/aot/ (out/ + prebuilt/).
 # Usage: fetch.sh <tree-root> [check]
 # Exit 0: out/vs is present (already, or unpacked here). Exit 1: no pin or fetch failed (caller falls back).
 # check: the engine is present and pin.h is newer than out/pin.unpacked (bin/vs saw that); fetch the host's pack
@@ -8,7 +8,7 @@ set -eu
 set -o pipefail
 tree="${1:?usage: fetch.sh <tree-root>}"
 pin="$tree/toolchain/engine-prebuilt/pin.h"
-aot="$tree/spike/chicory-selfhost/aot"
+aot="$tree/src/engine/aot"
 out="$aot/out"
 # Seed packed first-run caches (vs-tools, vs-edit, vs-src) so a fresh `bin/vs` never
 # recompiles the REPL, attach-sourcemap, src, etc. Harmless when a directory is absent.

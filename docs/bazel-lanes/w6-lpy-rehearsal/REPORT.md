@@ -6,7 +6,7 @@ This is the VS-side admit + `vs.build-install` install + `:wait-crossing` reload
 
 ## Scope
 
-- Install and reload `test-fixtures/build/mini/py/mini_paths.py`'s unit (`mini.paths`, sister `:lpy`) into a session graph under the official 5-name spawn grant, with the `:wait-crossing` default (John's DP-3, `vs.build-install/default-policy`).
+- Install and reload `test/fixtures/build/mini/py/mini_paths.py`'s unit (`mini.paths`, sister `:lpy`) into a session graph under the official 5-name spawn grant, with the `:wait-crossing` default (John's DP-3, `vs.build-install/default-policy`).
 - Action-log proof: the dependent `mini.app` is the only reload; the unrelated namespace `mini.unused` is never touched.
 - An out-of-grant import is refused by name.
 - Measure n = 40 with `System/nanoTime`, folded through `ll/verdict` against the accepted item-10 bar (John, 2026-11-29 5:32 PM ET): p95 ≤ 250 ms, every edit < 1000 ms, all answers right.

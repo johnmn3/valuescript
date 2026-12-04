@@ -27,7 +27,7 @@
 ;; candidates where it read a release (rewritten 2026-10-21, atom-domain Unit F, rule 13). MEASURED on the interim builder
 ;; 9ef6a5ed: the hash baseline 2, `sorted-map-by compare` 5, conclusive.
 ;;
-;; Run: VS_TEST_DIR=test-xfail/collections vs test gap_coll_k2
+;; Run: VS_TEST_DIR=test/xfail/collections vs test gap_coll_k2
 (ns gap-coll-k2-retire-sorted-index-test
   (:require [clojure.test :refer [deftest is testing]]))
 

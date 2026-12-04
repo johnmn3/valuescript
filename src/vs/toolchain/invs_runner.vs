@@ -22,7 +22,7 @@
      wasmtime  wasmtime-plan — the wasmtime 45 CLI argv whose WASI flags grant exactly the caps.edn
                families (wasmtime-flags); a refused leg gets no argv. VS cannot spawn a process, so the
                argv is run by the host and its receipt is checked by test/vs/invs_wasmtime_test.vs.
-     JVM       jvm-plan — the clojure -M:endive-jit argv (hosts/jvm, endive 1.2.0, folded from
+     JVM       jvm-plan — the clojure -M:endive-jit argv (src/hosts/jvm, endive 1.2.0, folded from
                claude/bazel-w7-jvm-runner @ d5b6daf7b7) that runs the same jar's leg with --run-export
                so program stdout is the same value the other two points print; a refused leg gets no
                argv. VS cannot spawn a JVM, so the argv is run by the host and its receipt is checked
@@ -261,11 +261,11 @@
 
 (defn jvm-plan
   "Execution point 1 (JVM+endive JIT, IMPL-PLAN §3.7 / §5 W7-C): the same admission, then the argv
-   that runs the jar's leg with clojure -M:endive-jit (hosts/jvm, endive 1.2.0) under the caps.edn
+   that runs the jar's leg with clojure -M:endive-jit (src/hosts/jvm, endive 1.2.0) under the caps.edn
    grant. --run-export names the export whose program stdout is compared to the other two points
    (default \"_start\"). A refused leg gets no argv — the JVM is never started for it. opts :cache
    (default \"jit-cache\"), :run-export, :platform, :policy (already applied by admit; forwarded so
-   the runner applies the same narrowing). The argv is run from hosts/jvm (the runner's deps.edn)."
+   the runner applies the same narrowing). The argv is run from src/hosts/jvm (the runner's deps.edn)."
   ([jar-bytes leg jar-path] (jvm-plan jar-bytes leg jar-path {}))
   ([jar-bytes leg jar-path opts]
    (let [a (admit jar-bytes leg opts)
@@ -513,7 +513,7 @@
   (str (pr-str {:leg-sha256 (:digest a) :label (:label a) :leg (:leg a) :imports (:capmap a)}) "\n"))
 
 (defn endive-point-plan
-  "Execution point 1, strict form (folded with 1brc jvm-plan above, 6ac949290c): the same admission, then the JVM argv (hosts/jvm alias :endive-point, which runs the
+  "Execution point 1, strict form (folded with 1brc jvm-plan above, 6ac949290c): the same admission, then the JVM argv (src/hosts/jvm alias :endive-point, which runs the
    leg on endive's JIT through teavm-driver's tier-2 JIT cache and enforces the grant itself from the
    capability map). opts :jar-path :cache :capmap-path (strings) plus admit's. A refused leg gets no argv."
   [jar-bytes leg opts]

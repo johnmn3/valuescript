@@ -13,7 +13,7 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg.
 
 1. **What runs** (`<R>` = the venue checkout of the staged sha):
    ```
-   cd <R> && VS_ENGINE=wasmtime bin/vs run bazel/rules_vs/tools/key_harness.vs --check   # warm-up: builds term/hosts/c/vs-embed once, BEFORE Bazel hashes the tree
+   cd <R> && VS_ENGINE=wasmtime bin/vs run bazel/rules_vs/tools/key_harness.vs --check   # warm-up: builds src/term/hosts/c/vs-embed once, BEFORE Bazel hashes the tree
    cd <R>/bazel/rules_vs/examples/mini && mkdir -p ../../docs/evidence/venue
    bazel build --action_env=HOME --action_env=PATH --strategy=VsLibrary=worker \
      --worker_verbose --worker_max_instances=VsLibrary=1 --worker_max_multiplex_instances=VsLibrary=1 \
@@ -46,7 +46,7 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg. Needs W3-A's venue Bazel in
 1. **What runs** (`<R>` = the venue checkout of the staged sha; every path below is inside `<R>`):
    ```
    cd <R> && export VS_ENGINE=wasmtime && E=bazel/rules_vs/docs/evidence/venue-w3 && mkdir -p $E
-   bin/vs run bazel/rules_vs/tools/key_harness.vs --check            # warm-up: builds term/hosts/c/vs-embed BEFORE Bazel hashes the tree
+   bin/vs run bazel/rules_vs/tools/key_harness.vs --check            # warm-up: builds src/term/hosts/c/vs-embed BEFORE Bazel hashes the tree
    cd bazel/rules_vs/examples/miniature
    F="--action_env=HOME --action_env=PATH --strategy=VsLibrary=worker --output_groups=+vs_keys,+vs_units"
    bazel build $F --worker_verbose --worker_max_instances=VsLibrary=1 --worker_max_multiplex_instances=VsLibrary=1 \
@@ -57,14 +57,14 @@ To: Toby. Lane: W3-C (rules_vs core). One heavy leg. Needs W3-A's venue Bazel in
    ls -la "$(bazel info output_base)/bazel-workers/" > ../../docs/evidence/venue-w3/workers.txt
    cp -rL bazel-bin/bazel/gen ../../docs/evidence/venue-w3/bin
    cd <R>
-   bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test-fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
+   bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test/fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
    mkdir -p bazel/rules_vs/examples/miniature/build   # targets.edn's home is gitignored (build/) — absent in a clean checkout
-   bin/vs run bazel/rules_vs/tools/gen_keys.vs test-fixtures/build/mini $E/generator.edn \
+   bin/vs run bazel/rules_vs/tools/gen_keys.vs test/fixtures/build/mini $E/generator.edn \
      bazel/rules_vs/examples/miniature/build/targets.edn 2>&1 | tee $E/generator.log   # 3rd arg: emit build-gen's targets model where the harness step below reads it
    D=bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn   # ds-lanes' engine-B table, committed copy of
    #   claude/bazel-w3-engineb-keys @ 7848c9431a (comment-only change over de882756; :keys unchanged) : test/vs/build/ENGINE-B-key-table.edn
    echo "15825d868e5aae9b883d79b3a188858082b67005dc8cd9095205d647bfd7fd1b  $D" | sha256sum -c - 2>&1 | tee $E/ds-table-sha.txt
-   bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test-fixtures/build/mini \
+   bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test/fixtures/build/mini \
      bazel/rules_vs/tools/worker.vs engine-a=$E/bin engine-b=$D engine-b-own=$E/engine-b.edn generator=$E/generator.edn \
      2>&1 | tee $E/harness.log   # engine-b = ds-lanes' published table; engine-b-own = rules_vs's engine_b_keys.vs, a cross-check
    ```
@@ -98,7 +98,7 @@ docs/REPORT.md, 2026-11-29 ~14:00 ET.
 1. **What runs** (`<R>` = the venue checkout of the staged sha; all paths are inside `<R>`):
    ```
    cd <R> && export VS_ENGINE=wasmtime && E=bazel/rules_vs/docs/evidence/venue-w3c3 && mkdir -p $E
-   bin/vs run bazel/rules_vs/tools/key_harness.vs --check            # warm-up: builds term/hosts/c/vs-embed BEFORE Bazel hashes the tree
+   bin/vs run bazel/rules_vs/tools/key_harness.vs --check            # warm-up: builds src/term/hosts/c/vs-embed BEFORE Bazel hashes the tree
    cd bazel/rules_vs/examples/miniature
    (tail -n +2 bazel/gen/gen.manifest | sha256sum -c -) 2>&1 | tee ../../docs/evidence/venue-w3c3/gen-manifest.txt   # generator output unedited
    bazel query --output=label_kind //bazel/gen/... 2>&1 | tee ../../docs/evidence/venue-w3c3/query.txt              # the generated load resolves
@@ -111,13 +111,13 @@ docs/REPORT.md, 2026-11-29 ~14:00 ET.
    ls -la "$(bazel info output_base)/bazel-workers/" > ../../docs/evidence/venue-w3c3/workers.txt
    cp -rL bazel-bin/bazel/gen ../../docs/evidence/venue-w3c3/bin
    cd <R>
-   bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test-fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
+   bin/vs run bazel/rules_vs/tools/engine_b_keys.vs test/fixtures/build/mini w3c-cas $E/engine-b.edn 2>&1 | tee $E/engine-b.log
    mkdir -p bazel/rules_vs/examples/miniature/build   # targets.edn's home is gitignored (build/), so it is absent in a clean checkout (Toby's W3C-2 fix)
-   bin/vs run bazel/rules_vs/tools/gen_keys.vs test-fixtures/build/mini $E/generator.edn \
+   bin/vs run bazel/rules_vs/tools/gen_keys.vs test/fixtures/build/mini $E/generator.edn \
      bazel/rules_vs/examples/miniature/build/targets.edn 2>&1 | tee $E/generator.log   # 3rd arg: build-gen's targets model, read by the harness below
    D=bazel/rules_vs/docs/evidence/w3/ds-lanes-ENGINE-B-key-table.edn   # ds-lanes claude/bazel-w3-engineb-keys @ 7848c9431a : test/vs/build/ENGINE-B-key-table.edn
    echo "15825d868e5aae9b883d79b3a188858082b67005dc8cd9095205d647bfd7fd1b  $D" | sha256sum -c - 2>&1 | tee $E/ds-table-sha.txt
-   bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test-fixtures/build/mini \
+   bin/vs run bazel/rules_vs/tools/key_harness.vs bazel/rules_vs/examples/miniature/build/targets.edn test/fixtures/build/mini \
      bazel/rules_vs/tools/worker.vs engine-a=$E/bin engine-b=$D engine-b-own=$E/engine-b.edn generator=$E/generator.edn \
      generator-table=bazel/rules_vs/examples/miniature/bazel/gen/keys.edn 2>&1 | tee $E/harness.log
    ```

@@ -20,13 +20,13 @@
    THE SESSION's own D row (µs); load — the embedder's Q row (µs, the records installed into the running image).
 
    Cases (each: a warm request first, not measured, then N edits, every body distinct so the per-definition cache misses):
-     mini      the miniature's pair (test-fixtures/build/mini: mini.core/stamp, its caller mini.app/go). The edit
+     mini      the miniature's pair (test/fixtures/build/mini: mini.core/stamp, its caller mini.app/go). The edit
                redefines mini.core/stamp; the call is (mini.app/go) — a caller compiled ONCE, reaching the new body
                through the Var (the relink): answers :mini.core/e<k>.
      pathlast  a leg-needing core form, core.vs prog-h-coll-pathlast? (toolchain/fast-loop's case), its `(+ i <k>)`
                edited; the call answers true for odd k, false for even k.
 
-     reload    (item 11, W6-A prep; not in the gate set) install + reload: test-fixtures/build/reload, rl.app capturing
+     reload    (item 11, W6-A prep; not in the gate set) install + reload: test/fixtures/build/reload, rl.app capturing
                rl.base/base at load time. Each edit redefines rl.base/base (k); vs.build-install plans it from engine B
                (rl.app pending, rl.other untouched) and --reload <policy> decides the crossing eval (str (rl.app/go)):
                wait-crossing (the default) one request, install + reload + call, answers 10k; proceed-stale the install +
@@ -181,7 +181,7 @@
         (if (:eof r) (conj out e) (recur (inc k) (conj out e)))))))
 
 ;; ── reload: install + reload on the fast loop (item 11, W6-A prep; vs.build-install plans, this side sends) ──────────
-(def reload-fixture "test-fixtures/build/reload")
+(def reload-fixture "test/fixtures/build/reload")
 
 (defn- reload-ok? [r want] (and (= (:ans r) want) (empty? (:bad r)) (not (:eof r))))
 

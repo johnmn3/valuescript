@@ -2,7 +2,7 @@
 
 To: Toby. Receipt request; the lane does not wait.
 
-Re-derived on main 77056c3806: `spike/chicory-selfhost/aot/vs-aot.c` has no Windows branch — HOST is
+Re-derived on main 77056c3806: `src/engine/aot/vs-aot.c` has no Windows branch — HOST is
 `VS_OS "-" VS_ARCH` with VS_OS `darwin`/`linux`/else `unix` (vs-aot.c:69–84), the loader is POSIX (mmap windows,
 pthreads; vs-aot.c:52), children are fork/exec. The Windows engine is teavm-driver's port (coordinator 7:53 PM ET plan:
 "port them behind a platform header, and add a native vs.exe launcher"). So there is no Windows vs-aot to produce or

@@ -74,7 +74,7 @@
 (defn- product [p ms] (println (str/join "\t" [p (size-of p) ms])))
 
 (defn- linux [t w]
-  (let [a (str t "/spike/chicory-selfhost/aot")
+  (let [a (str t "/src/engine/aot")
         bin (str w "/bin")
         launcher (str bin "/cc-wasm")]
     (sh! "mkdir" ["mkdir" "-p" bin (str a "/out")] {})
@@ -103,7 +103,7 @@
       (if (and (= 0 (:exit r)) (= out "6")) (do (println "GATE-LINUX: PASS") 0) (do (println "GATE-LINUX: FAIL") 1)))))
 
 (defn- windows [t w]
-  (let [a (str t "/spike/chicory-selfhost/aot")
+  (let [a (str t "/src/engine/aot")
         o (str w "/windows")
         c ["--target=x86_64-w64-windows-gnu" "-O2" (str "-I" a) (str "-I" a "/win32") "-include" "vs_platform.h"]
         l [(str a "/win32/vs_platform_win32.c") (str "-L" (env "VS_CC_WASM_LIBGCC" "/usr/lib/gcc/x86_64-w64-mingw32/14-posix"))

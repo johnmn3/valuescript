@@ -25,7 +25,7 @@ import ctypes, importlib.util, math, os, struct, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VS = os.path.abspath(os.path.join(HERE, "..", ".."))
-spec = importlib.util.spec_from_file_location("kd", os.path.join(VS, "test-xfail", "retirement-epochs", "kernel_direct.py"))
+spec = importlib.util.spec_from_file_location("kd", os.path.join(VS, "test", "xfail", "retirement-epochs", "kernel_direct.py"))
 kd = importlib.util.module_from_spec(spec); spec.loader.exec_module(kd)
 import wasmtime as w
 # ExtCID v3: every header offset, width and flag from A5's v3_layout.py (extcid.vs); every body position its owner's global
@@ -219,7 +219,7 @@ def c4_rows(path):
 
 
 def eqv_rows(path, rtpath, prpath):
-    sys.path.insert(0, os.path.join(VS, "wasm-threads", "tests"))
+    sys.path.insert(0, os.path.join(VS, "toolchain", "wasm-threads", "tests"))
     import kernel_direct_pin_retire_threads as H
     W = H.World(path, rtpath, prpath, 1); t = W.t[0]; K, R, P = t.K, t.R, t.P
     TRUE = -1414812757

@@ -1,7 +1,7 @@
 """sister_runtime — a sister runtime as a build target, fetched by digest (IMPL-PLAN §3.5; W3-D's target, made real).
 
 PROVENANCE (W4-C, 2026-11-29 ET): at the merged tip of claude/bazel-w4c-go-jank (claude/bazel-w3-sisters @1e0439b6a8)
-the only sister_runtime was lanes/sister-runtimes/cas-standin/stubs/sister_runtime.bzl, whose implementation is
+the only sister_runtime was bazel/cas-standin/stubs/sister_runtime.bzl, whose implementation is
 fail("sister_runtime is a naming stub; do not run Bazel on this box") with every artifact_digest None. W4-C's rules
 consume the glojure runtime by digest, so the rule is made real here, in rules_vs where §3.5 places it. The stub and
 its manifests are left untouched (W3-D's record); the pins below carry over its repo/ref/sha.

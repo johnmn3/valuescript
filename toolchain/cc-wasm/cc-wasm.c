@@ -36,7 +36,7 @@
 #include <sys/file.h>
 #include <sys/wait.h>
 #include <stdint.h>
-#include "../../spike/chicory-selfhost/aot/sha256.h"
+#include "../../src/engine/aot/sha256.h"
 #include "pin.h"
 #if defined(__APPLE__)
 #include <mach-o/dyld.h>

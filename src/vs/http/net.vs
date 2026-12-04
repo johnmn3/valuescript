@@ -1,7 +1,7 @@
 (ns vs.http.net
   "vs.http.net — an HTTP/1.x server written in VS over the host bridge's net family (vs.host: listen, accept, read,
    write, close), for a host that owns sockets and nothing of HTTP: the native host (vs-load --host,
-   spike/chicory-selfhost/aot/vs-bridge-net.h) and the Python host's --bridge alike. What a request MEANS — its head,
+   src/engine/aot/vs-bridge-net.h) and the Python host's --bridge alike. What a request MEANS — its head,
    its body, the answer's bytes — is this namespace's; a socket call is the host's (vs/docs/architecture.md §Host
    capabilities). vs.http-server serves the same Ring handlers over the http family, where a host owns HTTP itself.
 

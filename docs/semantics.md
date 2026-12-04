@@ -161,7 +161,7 @@ A `deftype` field may carry a layout hint, `^:int32`, `^:float64`, `^:boolean` o
   hook vars (`" vs-struct-get"`, `" vs-struct-type"`, `" vs-struct-print"`) that `prog-h-type-shape!` installs, so a program
   that defines no fixed-layout type links none of it. `(class inst)` is C13's and unchanged.
 
-Pinned by `test-xfail/reader-analyzer/fixed_layout_deftype_test.vs` (C11, C12; C13 is not implemented).
+Pinned by `test/xfail/reader-analyzer/fixed_layout_deftype_test.vs` (C11, C12; C13 is not implemented).
 
 ## Bit operations
 

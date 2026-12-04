@@ -1,5 +1,5 @@
 (ns kl-c2-reader-probes-test
-  "JIT-01 - C1/C3/C4: the reader's arity probes over the sets Clojure accepts. A call at a fixed arm's count runs the fixed arm (R1); extra args reach the rest arm packed as a seq (R2/C3); N = F = 0 runs the fixed 0-arity (C4). The probes whose set Clojure refuses (a fixed arm above the rest arm's count, the wide 9-param shape of C2) are compile-refusal rows now (test-xfail/jit-backend/compile_refusals_test.vs); the legal wide shapes are kl_c2_wide_arms_test.vs."
+  "JIT-01 - C1/C3/C4: the reader's arity probes over the sets Clojure accepts. A call at a fixed arm's count runs the fixed arm (R1); extra args reach the rest arm packed as a seq (R2/C3); N = F = 0 runs the fixed 0-arity (C4). The probes whose set Clojure refuses (a fixed arm above the rest arm's count, the wide 9-param shape of C2) are compile-refusal rows now (test/xfail/jit-backend/compile_refusals_test.vs); the legal wide shapes are kl_c2_wide_arms_test.vs."
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 C8 CONTRACT CORRECTION (2026-10-14; the decision on C8: a user namespace gets Clojure's semantics,

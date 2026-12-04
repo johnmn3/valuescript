@@ -38,7 +38,7 @@ The box was shared with other builds, so load1 is given with each figure.
   2. `vs-aot --objects <wasm>` builds the native objects, or finds them in the object cache. It prints them in link
      order; for hello.vs that is 527 objects.
   3. They are linked with `cc -O2 -DVS_GUARD -DVS_LOAD_LINKED -static`, together with
-     `spike/chicory-selfhost/aot/vs-load.c`.
+     `src/engine/aot/vs-load.c`.
 
   `-DVS_LOAD_LINKED` builds the loader without dlopen: `vsmod_describe` is resolved at link time. Its options are
   fixed: the process's environment, `/` preopened as `/` (the grant `vs run` gives a program), and the vs.host
@@ -53,7 +53,7 @@ The box was shared with other builds, so load1 is given with each figure.
      that is 12 `wasi:*` capabilities.
   3. `vs.toolchain.build-jar` packs a deterministic STORE zip, `META-INF/vs/caps.edn` plus the module as the `vs`
      leg. It is kept beside the output as `<stem>.leg.jar`.
-  4. `clojure -M:endive-uber <stem>.leg.jar <out.jar>` (in `hosts/jvm`) writes the runnable jar: the leg jar's
+  4. `clojure -M:endive-uber <stem>.leg.jar <out.jar>` (in `src/hosts/jvm`) writes the runnable jar: the leg jar's
      entries, `vs.host.endive-app` and the W7 runner AOT-compiled with direct linking, and every jar on the runner's
      classpath. The manifest's `Main-Class` is `vs.host.endive_app`.
   5. `java -jar <out.jar>` runs the jar's own leg through `vs.host.endive-jit/run-jar`. It grants world ∩ policy,
@@ -62,14 +62,14 @@ The box was shared with other builds, so load1 is given with each figure.
      run is a miss, later runs are a hit. `VS_JIT_TRACE=1` prints which.
 
   The input can also be `app.wasm` instead of a `.vs` source. The leg jar still runs the old way:
-  `clojure -M:endive-jit <abs>/hello.leg.jar --cache <dir> --run-export _start` from `hosts/jvm`.
+  `clojure -M:endive-jit <abs>/hello.leg.jar --cache <dir> --run-export _start` from `src/hosts/jvm`.
 
 ## Requirements (fresh machine)
 
 1. A C compiler with static libc and sqlite. On Debian, `libc6-dev` and `libsqlite3-dev`.
 2. A JDK 21 or later, `javac` included, for the module compiler. Linux x86_64 or aarch64.
 3. For building the JVM shape, the Clojure CLI. Running the jar needs only `java`.
-4. Build the native front and its tools. A fresh checkout has no `out/` directory, so make it first: `mkdir -p spike/chicory-selfhost/aot/out && cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`.
+4. Build the native front and its tools. A fresh checkout has no `out/` directory, so make it first: `mkdir -p src/engine/aot/out && cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`.
    This takes about 13 s. The Endive jar is fetched once and checked against its pin.
 
 Without `out/vs`, `bin/vs` falls back to the wasmtime leg, which has no `dist` verb. Walkthrough 1 (11:52 ET, `walk-1-failed.txt`) found this: the `cc` step had no `out/`, and every `vs dist` then said `unknown verb 'dist'`.
@@ -87,8 +87,8 @@ vs.c). A tree with no front adopts a sibling tree's when every front source, tak
 sources never runs another tree's front. Batch C's content-digest `front_key()` (`vs-front-key-v1`) was left unused by
 the batch C merge and is removed (coordinator 7:04 PM ET follow-up, 2026-11-30); sibling adoption, which never fired
 before (an adopted front's manifest was absolute, a rebuilt one's relative, and each failed one check), now does.
-`front.sources` is written relative to the tree. The test is `spike/chicory-selfhost/aot/test/front-key.c`:
-`cc -Wno-format-truncation -o out/front-key-test test/front-key.c && out/front-key-test` in `spike/chicory-selfhost/aot`
+`front.sources` is written relative to the tree. The test is `src/engine/aot/test/front-key.c`:
+`cc -Wno-format-truncation -o out/front-key-test test/front-key.c && out/front-key-test` in `src/engine/aot`
 (5/5 pass; 4/5 before, on 20bed3a361).
 
 ## Memory: a build the kernel kills
@@ -104,7 +104,7 @@ killer can take one (walks 4 and 5). Since fdc0270c51, `vs-aot` handles this:
 * An error, or a second kill of the same file, still fails.
 * `VS_AOT_JOBS=2` lowers the parallelism up front.
 
-The test is `spike/chicory-selfhost/aot/test/aot-retry.c`:
+The test is `src/engine/aot/test/aot-retry.c`:
 `cc -Wno-format-truncation -o out/aot-retry-test test/aot-retry.c && out/aot-retry-test` (9/9 pass).
 
 ## The records check

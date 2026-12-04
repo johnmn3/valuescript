@@ -19,7 +19,7 @@
 ;; kernel source outside this work's files (plan §7), named in the work report with the four-line patch. Until then this
 ;; file's arms read +1000 each in class 4 even with every row freeing its mint.
 ;;
-;; Run: VS_TEST_DIR=test-xfail/collections vs test gap_coll_c7
+;; Run: VS_TEST_DIR=test/xfail/collections vs test gap_coll_c7
 (ns gap-coll-c7-row-mints-freed-test
   (:require [clojure.test :refer [deftest is testing]]))
 

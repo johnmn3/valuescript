@@ -1,4 +1,4 @@
-# R6 box walkthrough 1 — fresh clone of release/r6-examples, ex/README.md 'Running the proof' commands as written
+# R6 box walkthrough 1 — fresh clone of release/r6-examples, docs/examples/README.md 'Running the proof' commands as written
 
 Box: the shared grok box (load 25–30 on 8 cores during the run), wasmtime 45.0.1, VS_ENGINE=wasmtime. The clone path
 is new, so every run-cache entry is cold; the box-wide compile and library caches (~/.cache/vs, ~/.cache/vs-hosts) were
@@ -9,9 +9,9 @@ warm, which a new machine would not have. A Bazel walkthrough is filed separatel
  10:30:13 up 2 days,  9:18,  0 users,  load average: 22.03, 16.76, 18.87
 + date +%T
 10:30:13
-+ mkdir -p spike/chicory-selfhost/aot/out
-+ cc -O2 -Wall -Ispike/chicory-selfhost/aot -rdynamic -o spike/chicory-selfhost/aot/out/vs-load spike/chicory-selfhost/aot/vs-load.c -ldl -lpthread -lm -lsqlite3
-+ cc -O2 -Wall -Ispike/chicory-selfhost/aot '-DVS_AOT_DIR="/workspace/scratch-r6/fresh/spike/chicory-selfhost/aot"' -Wno-format-truncation -o spike/chicory-selfhost/aot/out/vs-aot spike/chicory-selfhost/aot/vs-aot.c -ldl -lpthread -lm -lsqlite3
++ mkdir -p src/engine/aot/out
++ cc -O2 -Wall -Ispike/chicory-selfhost/aot -rdynamic -o src/engine/aot/out/vs-load src/engine/aot/vs-load.c -ldl -lpthread -lm -lsqlite3
++ cc -O2 -Wall -Ispike/chicory-selfhost/aot '-DVS_AOT_DIR="/workspace/scratch-r6/fresh/spike/chicory-selfhost/aot"' -Wno-format-truncation -o src/engine/aot/out/vs-aot src/engine/aot/vs-aot.c -ldl -lpthread -lm -lsqlite3
 + date +%T
 10:30:18
 + VS_ENGINE=wasmtime
@@ -32,21 +32,21 @@ LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves ou
 15692
 + date +%T
 10:36:56
-+ nice spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ /tmp/check-examples.wasm /workspace/scratch-r6/fresh ex/hello ex/lib
-EXAMPLE ex/hello — 4 step(s) from ex/hello/README.md
++ nice src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ /tmp/check-examples.wasm /workspace/scratch-r6/fresh docs/examples/hello docs/examples/lib
+EXAMPLE docs/examples/hello — 4 step(s) from docs/examples/hello/README.md
   PASS  README:18  $ export PATH=$PWD/bin:$PATH
-  PASS  README:19  $ cd ex/hello  (cwd /workspace/scratch-r6/fresh/ex/hello)
+  PASS  README:19  $ cd docs/examples/hello  (cwd /workspace/scratch-r6/fresh/ex/hello)
   PASS  README:20  $ vs run src/hello/core.vs  (125 s, exit 0)
   PASS  README:22  $ vs run src/hello/core.vs Ada  (0 s, exit 0)
-EXAMPLE ex/hello: 4/4 -> PASS
-EXAMPLE ex/lib — 6 step(s) from ex/lib/README.md
+EXAMPLE docs/examples/hello: 4/4 -> PASS
+EXAMPLE docs/examples/lib — 6 step(s) from docs/examples/lib/README.md
   PASS  README:22  $ export PATH=$PWD/bin:$PATH
-  PASS  README:23  $ cd ex/lib  (cwd /workspace/scratch-r6/fresh/ex/lib)
+  PASS  README:23  $ cd docs/examples/lib  (cwd /workspace/scratch-r6/fresh/ex/lib)
   PASS  README:24  $ vs compile src/greet/core.vs -o greet.wasm  (7 s, exit 0)
   PASS  README:25  $ VS_CLJ_ROOTS=src vs run app/main.vs Ada  (15 s, exit 0)
   PASS  README:29  $ vs compile ../../toolchain/build-proof.vs -o build-proof.wasm  (15 s, exit 0)
   PASS  README:30  $ wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ build-proof.wasm --package .  (4 s, exit 0)
-EXAMPLE ex/lib: 6/6 -> PASS
+EXAMPLE docs/examples/lib: 6/6 -> PASS
 CHECK-EXAMPLES: 2/2 -> PASS
 + echo exit=0
 exit=0

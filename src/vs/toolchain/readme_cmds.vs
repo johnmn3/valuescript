@@ -1,5 +1,5 @@
 (ns vs.toolchain.readme-cmds
-  "The README command reader for the example projects (R6, ex/): every ```console block of a README is a list of
+  "The README command reader for the example projects (R6, docs/examples/): every ```console block of a README is a list of
    steps, read here and run by toolchain/check-examples.vs, so a README's commands are the test's commands.
 
    A block's step is a `$ ` line — the command — then the lines up to the next `$ ` line or the fence — its expected

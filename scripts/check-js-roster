@@ -157,13 +157,13 @@ def main():
     code, strs = lex(open(os.path.join(SRC, 'repl', 'eval.vs')).read())
     for t in ('js-arms', 'served-methods', 'coll-methods', 'js-aliases'):
         if 'vs.repl.vocab/' + t not in code:
-            bad.append('repl/eval.vs does not read vs.repl.vocab/%s' % t)
+            bad.append('src/repl/eval.vs does not read vs.repl.vocab/%s' % t)
     for d in re.findall(r'\(def-?\s+(-js-arms|-methods|-coll-methods|-js-aliases)\b', code):
-        bad.append('repl/eval.vs defines its own table %s (the generated vs.repl.vocab one is the REPL\'s)' % d)
+        bad.append('src/repl/eval.vs defines its own table %s (the generated vs.repl.vocab one is the REPL\'s)' % d)
     for n in sorted(set(strs) & ((set(sv) - {'undefined'}) | set(ar or {}))):
-        bad.append('repl/eval.vs spells the served name "%s" itself (a hand table): read it from vs.repl.vocab' % n)
+        bad.append('src/repl/eval.vs spells the served name "%s" itself (a hand table): read it from vs.repl.vocab' % n)
     for n in sorted(set(re.findall(r'(?<![A-Za-z0-9_.$-])js/([A-Za-z_$][A-Za-z0-9_$.]*)', code))):
-        bad.append('repl/eval.vs spells js/%s in its code: the REPL\'s js/ names are vs.repl.vocab/js-arms' % n)
+        bad.append('src/repl/eval.vs spells js/%s in its code: the REPL\'s js/ names are vs.repl.vocab/js-arms' % n)
     for b in bad:
         print('JS-ROSTER: FAILED — ' + b)
     if bad:

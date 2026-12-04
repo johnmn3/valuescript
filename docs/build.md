@@ -16,8 +16,8 @@ Commands are run from the repository root; paths in the prose are relative to `v
 | Node            | 22 or later                                                            | `npm install` (its postinstall runs `scripts/vendor.py`) and Veil's browser host; `bin/vs` itself is bash and starts no Node |
 | bash, coreutils | —                                                                      | the launcher, the build and the gates                                                  |
 | wabt            | 1.0.39 (`npm install wabt@1.0.39`, its `bin/` on `PATH` as `wat2wasm`) | the template cut assembles the kernel's WAT                                            |
-| python3         | 3.x                                                                    | the REPL and nREPL hosts (`repl/vs-repl`, `repl/vs-nrepl`: bare `vs` on the leg), `npm install`'s postinstall, the static gates and `scripts/the-link/` |
-| a C compiler    | `cc` (gcc or clang)                                                    | the C embedder `term/hosts/c/vs-embed`, built on the first `vs run`; the native front (`cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build`) |
+| python3         | 3.x                                                                    | the REPL and nREPL hosts (`src/repl/vs-repl`, `src/repl/vs-nrepl`: bare `vs` on the leg), `npm install`'s postinstall, the static gates and `scripts/the-link/` |
+| a C compiler    | `cc` (gcc or clang)                                                    | the C embedder `src/term/hosts/c/vs-embed`, built on the first `vs run`; the native front (`cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`) |
 | Java            | 21 (`javac`)                                                           | the native front's build only (its module compiler)                                    |
 
 `npm install` installs the dependencies; it does not put `vs` on `PATH` or in `node_modules/.bin` (measured 2026-11-30, `lanes/r1-cli/walkthrough-today.txt`). Put `bin/` on `PATH`, or `npm link` (which writes the global npm prefix).
@@ -32,7 +32,7 @@ vs run hello.vs                      # run a program (also: vs hello.vs)
 vs count hello.vs                    # count its top-level forms
 vs compile hello.vs [-o hello.wasm]  # compile and link a program into a standalone module
 vs test [-v] [pattern…]              # the .vs suite (docs/testing.md)
-vs edit [--browser] notes.txt        # edit a file in Veil, the code editor, on this terminal or in a browser (veil/README.md)
+vs edit [--browser] notes.txt        # edit a file in Veil, the code editor, on this terminal or in a browser (src/edit/README.md)
 ```
 
 The full verb list is `vs --help`; `eval`, `detranspile`, `dwarf`, `src`, `src!`, `inspect`, `build`, `-M` and the REPL
@@ -587,6 +587,6 @@ What the census shows, beyond the count:
 - `toolchain/README.md` is partly stale at this base: it documents `mint-records`,
   `pmint.py` and `session-start.py`, none of which exist here — their roles are carried by
   `toolchain/vs-build.vs` and `toolchain/session-start.vs`.
-- `hosts/teavm-sister/` exists at this base (a Python/wasmtime embedder for a TeaVM wasm-gc
+- `src/hosts/teavm-sister/` exists at this base (a Python/wasmtime embedder for a TeaVM wasm-gc
   image). It is a host runtime, so it is out-of-scope as a build step; the sister's own
   build story belongs to the TeaVM reconciliation lane.

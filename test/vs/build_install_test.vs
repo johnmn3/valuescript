@@ -1,7 +1,7 @@
 (ns build-install-test
   "Item 11 (W6-A prep) suite for vs.build-install: the :reload switch (DP-3) and its resolution, the dependents an edit
    leaves pending, both behaviours on a crossing eval, the action-log proof that an unrelated namespace is untouched,
-   and the reload text. The graph is the reload fixture's shape (test-fixtures/build/reload: rl.app requires rl.base;
+   and the reload text. The graph is the reload fixture's shape (test/fixtures/build/reload: rl.app requires rl.base;
    rl.other unrelated), built here so the suite needs no host."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]

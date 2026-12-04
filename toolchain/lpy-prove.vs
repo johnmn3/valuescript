@@ -8,7 +8,7 @@
   (:require [vs.toolchain.lpy-prove :as prove]
             [vs.toolchain.build-tags-py :as tags]))
 
-(def mini-path "test-fixtures/build/mini/py/mini_paths.py")
+(def mini-path "test/fixtures/build/mini/py/mini_paths.py")
 (def mini-caps
   #{"wasi:filesystem/types" "wasi:filesystem/preopens" "wasi:io/streams"
     "wasi:clocks/wall-clock" "wasi:clocks/monotonic-clock"})

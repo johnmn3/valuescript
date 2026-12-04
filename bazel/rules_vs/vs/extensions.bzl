@@ -28,7 +28,7 @@ exports_files([
     "tree/src/vs/toolchain/build_tags_go.edn",
 ])
 
-# The native engine's sources (bazel/rules_vs/engine: one cc_binary per aot/build.c output, plus term/hosts/c's
+# The native engine's sources (bazel/rules_vs/engine: one cc_binary per aot/build.c output, plus src/term/hosts/c's
 # vs-embed). Exported file by file so //engine names each source; the aot directory's headers and its #include'd .c
 # files are one header set there.
 exports_files(glob([

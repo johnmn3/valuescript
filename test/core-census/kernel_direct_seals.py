@@ -18,8 +18,8 @@ usage: kernel_direct_seals.py <kernel.wasm> [s1 s2 s3 s4 ...]   (default: all)""
 import ctypes, importlib.util, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# the harness stays in test-xfail/retirement-epochs (this probe moved to test/core-census with the graduation sweep)
-spec = importlib.util.spec_from_file_location("kd", os.path.join(HERE, "..", "..", "test-xfail", "retirement-epochs",
+# the harness stays in test/xfail/retirement-epochs (this probe moved to test/core-census with the graduation sweep)
+spec = importlib.util.spec_from_file_location("kd", os.path.join(HERE, "..", "..", "test", "xfail", "retirement-epochs",
                                                                   "kernel_direct.py"))
 kd = importlib.util.module_from_spec(spec); spec.loader.exec_module(kd)
 

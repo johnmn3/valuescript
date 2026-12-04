@@ -24,13 +24,13 @@ compile can be told from a warm run; they are not benchmarks.
 
 | entry point | what it is | how a user reaches it | receipt |
 | --- | --- | --- | --- |
-| `bin/vs` (also the npm `bin` names `vs` and `valuescript`) | a bash launcher with three routes, in this order: (1) THE RUN CACHE's hand-off (`scripts/mesh-fast`): `vs run <file>` and `vs <file.vs>` start the cached program directly; (2) the **native front** (`spike/chicory-selfhost/aot/out/vs`, a C launcher over `src/vs/main/front.wasm`), when it is built and `VS_ENGINE` is not `wasmtime`; (3) otherwise the **leg**, `scripts/vs-wasm-leg --cli` (5,307 lines of bash on wasmtime) | `npm install` / `npm link`, or the path | `bin/vs` |
+| `bin/vs` (also the npm `bin` names `vs` and `valuescript`) | a bash launcher with three routes, in this order: (1) THE RUN CACHE's hand-off (`scripts/mesh-fast`): `vs run <file>` and `vs <file.vs>` start the cached program directly; (2) the **native front** (`src/engine/aot/out/vs`, a C launcher over `src/vs/main/front.wasm`), when it is built and `VS_ENGINE` is not `wasmtime`; (3) otherwise the **leg**, `scripts/vs-wasm-leg --cli` (5,307 lines of bash on wasmtime) | `npm install` / `npm link`, or the path | `bin/vs` |
 | `scripts/vs-wasm-leg` | the bash CLI; `--help` is a 429-line contract (verbs, the compile / run / eval / test contracts, exit codes, 28 environment variables) | directly, or as route (3) | `scripts_vs-wasm-leg_--help.txt` |
-| `spike/chicory-selfhost/aot/out/vs` | the native front: `vs.main` (`src/vs/main.vs`), a ValueScript program, run by `vs-aot` | built by `cc -o aot/out/build aot/build.c && aot/out/build`, which is documented only in `docs/binary-native-STATUS.md` and `docs/chicory-selfhost/STATUS.md` | `native_help.txt` |
-| `aot/out/vs-aot` | the universal native launcher: `vs-aot <module.wasm> [args]`, `--build`, `--built`, `--jar`, `--law`, `--toolchain-id`, plus `--host`, `--term`, `--inherit-env`, `--dir`, `--env` (used by `ex/` and the REPL host) | the examples tell users to type it (`ex/reagami_counter/README.md`) | `vs-aot_help.txt` |
+| `src/engine/aot/out/vs` | the native front: `vs.main` (`src/vs/main.vs`), a ValueScript program, run by `vs-aot` | built by `cc -o aot/out/build aot/build.c && aot/out/build`, which is documented only in `docs/binary-native-STATUS.md` and `docs/chicory-selfhost/STATUS.md` | `native_help.txt` |
+| `aot/out/vs-aot` | the universal native launcher: `vs-aot <module.wasm> [args]`, `--build`, `--built`, `--jar`, `--law`, `--toolchain-id`, plus `--host`, `--term`, `--inherit-env`, `--dir`, `--env` (used by `docs/examples/` and the REPL host) | the examples tell users to type it (`docs/examples/reagami_counter/README.md`) | `vs-aot_help.txt` |
 | `aot/out/vs-load`, `vs-term`, `vs-interp`, `vs-embed-native`, `vs-boot` | internal hosts that the front spawns | not meant to be typed | `aot/build.c` header |
-| `repl/vs-repl` | the terminal REPL (Python 3 host over a wasmtime engine) | bare `vs` on the leg; README tells users to type `vs/repl/vs-repl` | `repl_vs-repl_--help.txt` |
-| `repl/vs-nrepl` | the nREPL server for Calva (Python 3) | `vs/repl/vs-nrepl [--port N]` (repl/README.md, repl/CALVA.md) | `repl_vs-nrepl_--help.txt` |
+| `src/repl/vs-repl` | the terminal REPL (Python 3 host over a wasmtime engine) | bare `vs` on the leg; README tells users to type `vs/repl/vs-repl` | `repl_vs-repl_--help.txt` |
+| `src/repl/vs-nrepl` | the nREPL server for Calva (Python 3) | `vs/repl/vs-nrepl [--port N]` (src/repl/README.md, src/repl/CALVA.md) | `repl_vs-nrepl_--help.txt` |
 | `toolchain/vs-build.vs` | the compiler's self-build (records mint, link, land) | `vs build …` on the native front only | `native_build_help.txt` |
 | `package.json` scripts | `npm test` = `bin/vs test`; `postinstall` and `vendor` = `python3 scripts/vendor.py` | `npm install` | `package.json` |
 | `bazel.vs.edn` + `bazel/rules_vs` | the Bazel build description and rules; since Wave 7 a `.vsjar` carries `META-INF/vs/caps.edn` (its proven caps) | Bazel, not `vs` (never run locally by the lanes) | `bazel/rules_vs/docs/DESIGN.md`, `test/vs/build_jar_test.vs` |
@@ -57,7 +57,7 @@ Columns: **leg** = a fresh checkout (no native build); **native** = the native f
 | `vs edit <file>` | `--debug`, `--browser`, `--dom`, `--port`, `--no-open` | Veil, the editor | the same | 0, 2 | |
 | `vs inspect` | `--port`, `--no-open` | the local network dashboard; in `vs --help` since G20 (2026-11-30) | the same | 0, 2 | |
 | `vs src …` / `vs src! …` | 16 subverbs (`find`, `refs`, `callers`, `overview`, `history`, `rename!`, …) | structural source editing; native: `vs src --help` prints without compiling (G5, fixed); the frozen leg still compiles first (over 60 s) | the same | | `bin_vs_src_--help.txt` (timed out at 60 s) |
-| `vs` (no arguments), `vs --repl`, `vs -M -r` | none | the REPL: `repl/vs-repl` (needs **Python 3**) | the REPL: `repl/host.vs` on `vs-aot --term` | | 1brc: **the REPL leaves `*command-line-args*` unbound** |
+| `vs` (no arguments), `vs --repl`, `vs -M -r` | none | the REPL: `src/repl/vs-repl` (needs **Python 3**) | the REPL: `src/repl/host.vs` on `vs-aot --term` | | 1brc: **the REPL leaves `*command-line-args*` unbound** |
 | `vs repl` | | `unknown verb 'repl'` rc 2 | the same | 2 | the REPL has no verb of its own |
 | `vs -M [-e …] [-i …] [file \| -] [args]` | the clj grammar | runs | runs | the clj table (the program's code, 1 a throw, 2 usage) | |
 | `vs -Sdeps`, `-Spath`, `-X`, `-T`, `-m`, `--report`, `-J…` | | **refused by name**, rc 2 ("parity row P8 / P22 / P31 …") | the same | 2 | the deps resolver is missing |
@@ -70,7 +70,7 @@ Columns: **leg** = a fresh checkout (no native build); **native** = the native f
 
 - `vs run dep/app.vs`, where `dep/deps.edn` is `{:paths ["src"]}` and the library is `dep/src/my/lib.vs`: see
   `probes-*.txt`, last row. 1brc reported the gap: **`vs run` ignores `deps.edn :paths`**.
-- The REPL and nREPL do read `deps.edn :paths`, `:local/root` and fetched git deps (repl/CALVA.md).
+- The REPL and nREPL do read `deps.edn :paths`, `:local/root` and fetched git deps (src/repl/CALVA.md).
 - So `vs run` and `vs repl` resolve a project differently.
 
 ### Exit codes today
@@ -115,8 +115,8 @@ The leg's `--help` is the only place the table is written. `vs --help` names onl
 | `vs --help` (leg) | lists `vs mesh` | the native front refuses `mesh` |
 | `vs --help` (native) | lists `vs build` | the leg refuses `build` |
 | `vs --help` (both) | no `inspect`, no `compile --aot`, no `--print-sources` | the verbs exist (`--print-sources` on the native front only) |
-| repl/README.md | "until then bare `vs` still execs `vs-repl`" | true on the leg only; on the native front bare `vs` runs `repl/host.vs` |
-| ex/reagami_counter/README.md | the user types `vs-aot --host --inherit-env --dir /::/ run.wasm <vsroot>` | the example's run needs an internal launcher and its flags; it has no `vs run` spelling |
+| src/repl/README.md | "until then bare `vs` still execs `vs-repl`" | true on the leg only; on the native front bare `vs` runs `src/repl/host.vs` |
+| docs/examples/reagami_counter/README.md | the user types `vs-aot --host --inherit-env --dir /::/ run.wasm <vsroot>` | the example's run needs an internal launcher and its flags; it has no `vs run` spelling |
 
 ## 4. The six pre-existing main_test FAILs
 
@@ -162,7 +162,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 
 | verb | what it does | today | owner of the work |
 | --- | --- | --- | --- |
-| `vs new <name> [--template app\|lib]` | create a project: `deps.edn`, `bazel.vs.edn`, `caps.edn`, `src/<name>/core.vs`, `test/<name>/core_test.vs` | missing | R1 (verb); R6 (templates = `ex/`) |
+| `vs new <name> [--template app\|lib]` | create a project: `deps.edn`, `bazel.vs.edn`, `caps.edn`, `src/<name>/core.vs`, `test/<name>/core_test.vs` | missing | R1 (verb); R6 (templates = `docs/examples/`) |
 | `vs run [<file.vs> \| -m <ns>] [args…]` | run from source on the project's classpath (`deps.edn :paths` + deps); `-w N` | exists; ignores `deps.edn`; no `-m` | R1 (surface); R2 (classpath, IDE fast loop) |
 | `vs eval <file>`, `vs -e '<form>'` | as today | exists | R1 |
 | `vs repl [--nrepl [--port N]]` | the REPL, or the nREPL server for editors; `*command-line-args*` bound | bare `vs` / `vs-repl` / `vs-nrepl`; no verb; unbound args | R1 (verb); R2 (IDE) |
@@ -193,7 +193,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | G5 | `vs build --help` and `vs src --help` compile a program before helping (>60 s) | exists, wrong | `native_build_help.txt`, `bin_vs_src_--help.txt` (rc 124) | R1 |
 | G6 | `vs run` ignores `deps.edn :paths`; the REPL honors it | exists, inconsistent | 1brc; `probes-*.txt` `dep/app.vs` | R2 |
 | G7 | The REPL leaves `*command-line-args*` unbound, and `vs -M -r args` is refused | exists, wrong | 1brc; `src/vs/main.vs` clj-main | R1 / R2 |
-| G8 | No `vs repl` verb; nREPL only as `repl/vs-nrepl` (Python) | missing | `probes-*.txt` | R1 / R2 |
+| G8 | No `vs repl` verb; nREPL only as `src/repl/vs-nrepl` (Python) | missing | `probes-*.txt` | R1 / R2 |
 | G9 | No `vs new` | missing | `probes-*.txt` | R1 / R6 |
 | G10 | No `vs deps`; `-Sdeps`, `-Spath` refused | missing | `probes-*.txt` | R3 |
 | G11 | No `vs lib publish` | missing | | R3 |
@@ -210,7 +210,7 @@ R1 does not fix these until the surface is accepted. Rows 1–2 disappear with t
 | G22 | docs/build.md's requirements are wrong: it says Node is needed for `bin/vs` and omits Python 3, cc and Java | doc wrong — **doc repaired on release/r1-cli** (§8) | §3 | R1 |
 | G23 | README Layout says `bin/vs` spawns vs-wasm-leg | doc wrong — **doc repaired on release/r1-cli** (§8) | §3 | R1 |
 | G24 | 86 environment names, with no documented user set | undocumented | §2 | R1 |
-| G25 | The examples tell the user to type `vs-aot --host …` | missing spelling (`vs run`) | `ex/reagami_counter/README.md` | R6 (with R1's `vs run`) |
+| G25 | The examples tell the user to type `vs-aot --host …` | missing spelling (`vs run`) | `docs/examples/reagami_counter/README.md` | R6 (with R1's `vs run`) |
 | G26 | The `--workers` flag is accepted only before the file and has no short form; `eval --workers` is in the native help only | inconsistent | `src/vs/main.vs` split-file-args | R1 |
 | G27 | The REPL on the leg and the nREPL need Python 3 (the rules: no new Python) | exists | `repl_vs-repl_--help.txt` | R2 / R7 |
 | G28 | `npm install` does not put `vs` in `node_modules/.bin` (docs/build.md says it does) and dirties `package-lock.json` in a fresh clone | doc wrong — **doc repaired on release/r1-cli** (§8) | `walkthrough-today.txt` | R1 (doc) / R5 (install) |
@@ -289,7 +289,7 @@ FAILs 1–2 (help drift) are gone; 3–6 are the composition FAILs (lib-chain, R
 | G2 | `vs mesh` refuses, rc 2: "there is no `vs mesh`: every `vs run` is multi-threaded, a thread a core — run it with `vs run <file.vs>`", on the front (vs.main/plan) and on the leg (`cli_entry`, edited for this change only per John 11:20), and leaves both helps | main_test `the-run-threads` (the front's plan; the leg's `mesh)` line and help, read from the file); receipts on both routes |
 | G5 | `vs build --help` and `vs src --help` / `vs src` / `vs src! --help` answer from vs.main.help without compiling (0.4–0.7 s, was over 60 s) on the native front. **Leg: skipped** (frozen; its `vs src --help` still compiles) | main_test `help-without-a-compile` |
 | G15 | 69 is reachable (`detranspile --dsl` with wasm2wat on PATH), so it stays documented; THE WAIT's dead stub (`wait-exit`, `waits-on`, `wait`) is removed and the header says what 69 means today; build.vs's stale "not served, exit 69" comment says 70. Every exit code is in docs/build.md "Exit codes", which `vs --help`'s last line names | main_test: the help names `docs/build.md, 'Exit codes'` |
-| G16 | **Skipped.** The first run's gcc warnings come from `term/hosts/c/build` (bash), run by the frozen leg and the hand-off; no .vs path builds the embedder (`vs.main.run/embed-build!` has no caller) | — |
+| G16 | **Skipped.** The first run's gcc warnings come from `src/term/hosts/c/build` (bash), run by the frozen leg and the hand-off; no .vs path builds the embedder (`vs.main.run/embed-build!` has no caller) | — |
 | G17 | a compile cache entry keeps the compile's receipts (stdout, stderr); a hit prints them (native front). The leg prints none on a hit (frozen) | main_test `the-compile-cache-keeps-receipts`; receipt: the second `vs compile g17.vs` prints `1 1 1 353` and the `V…L` rows |
 | G18 | `compile-file :quiet` captured stdout and stderr into one log, so a failed `vs run` printed the forms-read receipt `2` on stderr above its `X 2 …` row; stdout is now kept apart (`:receipts`). `vs compile` still prints `2` on **stdout** — the documented receipt. Leg: unchanged (frozen) | receipt: `vs run unres.vs` → only the `X 2` row |
 | G19 | `-Sdescribe` `:config-files` deduplicated (`distinct`) | main_test: `/w` run in `/w` lists `/w/deps.edn` once |
@@ -304,7 +304,7 @@ FAILs 1–2 (help drift) are gone; 3–6 are the composition FAILs (lib-chain, R
 | `vs mesh` verb | front dispatch, leg `cli_entry`, both helps, CLI.md, bench/1brc comments (3), bench/museum comment | refused with a pointer to `vs run`; removed from helps and docs; bench comments now say `vs run …` |
 | `--workers N` | front (run, eval), bin/vs hand-off, CLI.md, docs/semantics.md (§ pmap, `available-processors`) | front refuses it; bin/vs case removed; docs/semantics.md still describes the mesh host's `--workers N` (an internal host flag) — left, listed |
 | `VS_WORKERS` | front env-names, run.vs `run-workers`, bin/vs hand-off guard | refused on the front; the hand-off skips when it is set so the front refuses it |
-| "a worker a core" wording | ex/reagami_counter/README.md | "a thread a core" |
+| "a worker a core" wording | docs/examples/reagami_counter/README.md | "a thread a core" |
 | leg `--workers`, `VS_WORKERS` | scripts/vs-wasm-leg (`split_file_args`, `run_default_mesh`, its help) | **removed** (John 1:15 PM ET, same way as mesh): refused with the front's words; `--max-threads N` / `VS_MAX_THREADS` cap a thread-a-core run; the leg's `vs run` help block is now the front's. Receipt: leg `run cores.vs` 8, `--max-threads 2` 2, `VS_MAX_THREADS=1` 1 |
 | plumbing that keeps the name | `vs-embed mesh --cache-entry`/`--run-cache` (C), `--cli mesh` with `VS_MESH_RUN_CACHE_SKIP=1` (mesh.c → leg), `cli_mesh`, `run_default_mesh`, `VS_MESH_*`, `vs.main.run/mesh-run`, `mesh-host-argv`, the kernel's `mesh` port | internal, not user-facing; renaming is risky (C, the cache keys, the kernel) — listed, not renamed |
 | `docs/mesh-in-the-link.md` | `--workers 1`, `VS_WORKERS=1` as the single-threaded contract | a design record, left as history |

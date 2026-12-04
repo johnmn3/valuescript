@@ -27,7 +27,7 @@ target); SeniorCareMarket/eve `claude/zealous-lamport-t99phl` (eve changes). Int
   through the muse seat's dispatch (atom.broker `lane-m/coord-mailbox`) or to bilbo / frodo by their mailboxes. The
   previous seat's J dev-image link (`~/bn/build4.sh`, over `59282ef4e5`'s records) is _agent-reported_ and predates
   this merge; its image is not this tree's.
-- Next: the A/B of the vs.main port through `spike/chicory-selfhost/aot/out/vs` on an overflow box: native
+- Next: the A/B of the vs.main port through `src/engine/aot/out/vs` on an overflow box: native
   `vs compile` before/after the port on unserved programs (byte-equal), and on a served compile with no usable core
   (the after-port module byte-equal to the bash leg's windowed route, `VS_COMPILE_WINDOW_BYTES=1 bin/vs compile`). Then
   the re-derivation of the stale set on CP19 (program_runtime K1 re-encode, the session harvest of jit_wasm / core,
@@ -52,7 +52,7 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
 
 1. Two sparse clones of johnmn3/valuescript `binary-finish` (as `docs/chicory-selfhost/c7-tools/suite-ab.sh` does:
    `--filter=blob:none`, sparse `'/*' '!/bench/' '!/specs/'` — records/ KEPT, the served stream is minted from them):
-   A at `45fe644753` (before the port), B at `fa9646bd4f` (after). In each: `cd spike/chicory-selfhost && mkdir -p
+   A at `45fe644753` (before the port), B at `fa9646bd4f` (after). In each: `cd src/engine && mkdir -p
    aot/out && cc -o aot/out/build aot/build.c && aot/out/build`. Private caches per tree (`XDG_CACHE_HOME`,
    `VS_AOT_CACHE`, `TMPDIR`), `VSROOT` unset; warm each front with `timeout 75m aot/out/vs --help` (the front rebuilds
    from the seed; report its wall time).
@@ -107,7 +107,7 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
   11:02 ET, `KERNEL_CENSUS_CHUNK=40`, log `/home/user/bn-logs/vsb1.log` — the program_runtime K1 re-encode (census ·
   dsl-emit · wat2wasm · parity · kernel-records; the merged tail + `$cl_pos`, minted by the shipped builder
   `ae80684997551e97`) beside the session harvest of core.vs and jit_wasm.vs. Tools installed here for it: wasmtime
-  45.0.1, wabt 1.0.39, `term/hosts/c/vs-embed` (built against the 45.0.1 C API). Expected after it: stale = the eve
+  45.0.1, wabt 1.0.39, `src/term/hosts/c/vs-embed` (built against the 45.0.1 C API). Expected after it: stale = the eve
   family only.
 - Next: the eve family — `toolchain/eve-mint` on THE SESSION's `:redef` dev image of the re-encoded tree (one
   `BYFORM_LINK_POLICY=redef` link here, `VS_DECOMMISSIONED_FLOW=1` with §7.5's reason), to `records.py check` stale 0;

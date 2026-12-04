@@ -32,7 +32,7 @@
 (defn take-nth-k-sum [v k] (reduce + 0 (take-nth k (map sq v))))
 (defn plain-sum [v] (reduce + 0 (map sq v)))
 
-;; the museum's spectral_norm (bench/museum/c13-rosetta-numeric/spectral_norm.vs): the ratio its answer is the root of
+;; the museum's spectral_norm (test/perf/museum/c13-rosetta-numeric/spectral_norm.vs): the ratio its answer is the root of
 (defn mul-av [v n] (mapv (fn [i] (reduce + (map-indexed (fn [j x] (* (a i j) x)) v))) (range n)))
 (defn mul-atv [v n] (mapv (fn [i] (reduce + (map-indexed (fn [j x] (* (a j i) x)) v))) (range n)))
 (defn mul-atav [v n] (mul-atv (mul-av v n) n))

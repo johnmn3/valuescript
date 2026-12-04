@@ -8,7 +8,7 @@ Branch `claude/bazel-linker-latency`, cut from `claude/bazel-w3-starlark` @ c362
 This is the **dynamic** linker: THE FAST LOOP as procedure.md §1 defines it (steps 2 and 3). Each edit is ONE `eval`
 request to THE SESSION, which runs in the **dev image** (`src/vs/kernel/wasm/valuescript-dev.wasm`, key
 `f7a16406d0478f27-b5ccd216bf310933`, the landed `:redef` link) under the C embedder
-(`term/hosts/c/vs-embed --exec-load abi`). For each edit:
+(`src/term/hosts/c/vs-embed --exec-load abi`). For each edit:
 
 1. The session compiles the edited defn to records.
 2. The embedder installs those records into the **running** image, record by record (dynamic-link-abi.md §3–§4). There
@@ -36,7 +36,7 @@ Each case sends one warm request that is not measured, then N edits. Every edit 
 - Machine: the box `grok-bot-vm-524857728`, 8 CPUs (Intel Xeon), 16 GB RAM. Load average was 6.1 to 7.7 during the
   runs because other lanes were working (the `LL-MACHINE` row in each run).
 - Tool build: `bin/vs compile toolchain/link-latency.vs -o <lane>/tools/link-latency.wasm` (~35 s).
-- Embedder (corrected provenance): **not built from this branch**. `term/hosts/c/vs-embed` here is a byte copy of
+- Embedder (corrected provenance): **not built from this branch**. `src/term/hosts/c/vs-embed` here is a byte copy of
   `/workspace/bazel-vs-impl/lanes/starlark-gen/work/term/hosts/c/vs-embed`; both copies have sha256
   `a07b7a2488263819910ee1f563cbc4fca1afc2a2fde96037afc26ad82cb81ed1`. That binary's mtime is 2026-11-28 9:13:35 PM ET.
   At that moment its worktree was at fd0e3e4a80d2695175abbbf15d74a0355552c666 (reflog: 9:11:39 PM, before the next
@@ -49,11 +49,11 @@ Each case sends one warm request that is not measured, then N edits. Every edit 
   Their worktree files have mtime 9:05:28 PM ET, before the binary. So the binary comes from the same source text,
   linked against the wasmtime 45.0.1 C API in `~/.cache/vs-hosts`. Rebuilding it here was not attempted. There is no
   .vs build route for vs-embed: `toolchain/build-census.vs` lists it as an input/output only, and the one build route
-  is the bash script `term/hosts/c/build`, which this lane does not run.
-- Launcher: `spike/chicory-selfhost/aot/out/vs-aot`, built by `aot/build.c` (~12 s).
+  is the bash script `src/term/hosts/c/build`, which this lane does not run.
+- Launcher: `src/engine/aot/out/vs-aot`, built by `aot/build.c` (~12 s).
 
 ```
-flock /workspace/bigjob.lock spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ <tools>/link-latency.wasm \
+flock /workspace/bigjob.lock src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ <tools>/link-latency.wasm \
   --root <tree> --embed <tree>/term/hosts/c/vs-embed --work <scratch>/ll --n 40 [--tsv <file>]
 ```
 
@@ -181,7 +181,7 @@ Both thresholds are flags (`--p95-ms`, `--max-ms`) if a quieter machine warrants
 
 - The dev image must already be present. Here it is the committed landing's image. `vs build --dev-image` (~618 s)
   makes it when it is missing.
-- The embedder is built by `term/hosts/c/build`, which is outside this harness (see the corrected provenance above).
+- The embedder is built by `src/term/hosts/c/build`, which is outside this harness (see the corrected provenance above).
 - The gate measures the dynamic path only. The static pair is seconds-scale and has no millisecond gate.
 - The pure helpers now live in `src/vs/toolchain/link_latency.vs` (`vs.toolchain.link-latency`): `ms`, `rank`,
   `summary`, `stat-line`, `row-event`, `fold-event`, `read-request` and `verdict`.

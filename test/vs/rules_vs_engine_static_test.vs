@@ -1,12 +1,12 @@
 (ns rules-vs-engine-static-test
   "Static checks of the native engine's Bazel targets, bazel/rules_vs/engine (no Bazel: Bazel is venue-only).
-   · every executable spike/chicory-selfhost/aot/build.c compiles (each cc(\"<name>\" …) / cc_as(\"<name>\" …)) is a
-     cc_binary of engine/BUILD.bazel, and so is term/hosts/c's vs-embed;
+   · every executable src/engine/aot/build.c compiles (each cc(\"<name>\" …) / cc_as(\"<name>\" …)) is a
+     cc_binary of engine/BUILD.bazel, and so is src/term/hosts/c's vs-embed;
    · every tree source the targets name exists in the tree, and the @vs repo exports it (vs/extensions.bzl);
    · no target compiles a checkout path in (no -DVS_ROOT, -DVS_AOT_DIR, -DVSEN_AOT_DIR), so the outputs cache by
      content; the C finds its sources beside itself instead (vs.c self_locate, vs-aot.c SELF_AOT);
-   · the engine extension's pins (engine/extensions.bzl, used by MODULE.bazel) equal the tree's: the Endive jar = spike/chicory-selfhost/pins.sha256's wasm-1.2.0.jar, the
-     linux wasmtime c-api = term/hosts/c/build's SHA; the darwin one is a 64-hex sha256;
+   · the engine extension's pins (engine/extensions.bzl, used by MODULE.bazel) equal the tree's: the Endive jar = src/engine/pins.sha256's wasm-1.2.0.jar, the
+     linux wasmtime c-api = src/term/hosts/c/build's SHA; the darwin one is a 64-hex sha256;
    · the three platforms, linux_x86_64, darwin_arm64 and windows_x86_64, are declared;
    · the C toolchain is LLVM, clang + lld (John, 2026-11-30 9:51 PM ET): toolchains_llvm's pinned LLVM for linux and
      darwin, llvm-mingw for windows (no MSVC), and vs-up fetches pinned LLVM by digest; nothing names zig."
@@ -14,7 +14,7 @@
             [clojure.string :as str]))
 
 (def R "bazel/rules_vs/")
-(def AOT "spike/chicory-selfhost/aot/")
+(def AOT "src/engine/aot/")
 (def build (slurp (str R "engine/BUILD.bazel")))
 (def module (slurp (str R "MODULE.bazel")))
 (def engine-ext (slurp (str R "engine/extensions.bzl")))
@@ -45,7 +45,7 @@
            outs))
     (doseq [o outs]
       (testing o (is (contains? bins o))))
-    (testing "vs-embed (term/hosts/c)" (is (contains? bins "vs-embed")))))
+    (testing "vs-embed (src/term/hosts/c)" (is (contains? bins "vs-embed")))))
 
 (defn- tree-sources
   "Every @vs//:tree/… path the engine's BUILD names, expanded from its AOT / MODC prefixes."
@@ -56,12 +56,12 @@
                    (str AOT f))
         modc (for [[_ body] (re-seq #"\[MODC \+ f for f in \[([^\]]+)\]\]" build)
                    [_ f] (re-seq #"\"([^\"]+)\"" body)]
-               (str "spike/chicory-selfhost/emit-c/spike/modc/" f))
+               (str "src/engine/emit-c/spike/modc/" f))
         rows (map #(str AOT (second %)) (re-seq #"\"[a-z-]+\", \"(test/[^\"]+\.c)\"" build))
         direct (map second (re-seq #"\"@vs//:tree/([^\"]+\.[a-z]+)\"" build))
         term (for [[_ body] (re-seq #"\"@vs//:tree/term/hosts/c/\" \+ f for f in \[([^\]]+)\]" build)
                    [_ f] (re-seq #"\"([^\"]+)\"" body)]
-               (str "term/hosts/c/" f))]
+               (str "src/term/hosts/c/" f))]
     (vec (distinct (concat aot aot-list modc rows direct term)))))
 
 (defn- exists? [p] (try (slurp p) true (catch :default _ false)))
@@ -98,10 +98,10 @@
 
 (deftest the-pins-are-the-trees
   (testing "the Endive jar = pins.sha256"
-    (is (= (line-field (slurp "spike/chicory-selfhost/pins.sha256") #(str/ends-with? % "  wasm-1.2.0.jar") #(subs % 0 64))
+    (is (= (line-field (slurp "src/engine/pins.sha256") #(str/ends-with? % "  wasm-1.2.0.jar") #(subs % 0 64))
            (module-sha "endive_wasm_jar"))))
-  (testing "the linux wasmtime c-api = term/hosts/c/build's SHA"
-    (is (= (line-field (slurp "term/hosts/c/build") #(str/starts-with? % "SHA=") #(subs % 4))
+  (testing "the linux wasmtime c-api = src/term/hosts/c/build's SHA"
+    (is (= (line-field (slurp "src/term/hosts/c/build") #(str/starts-with? % "SHA=") #(subs % 4))
            (module-sha "wasmtime_c_api_linux_x86_64")))))
 
 (deftest the-three-platforms-are-declared

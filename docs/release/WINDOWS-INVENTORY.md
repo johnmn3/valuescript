@@ -5,8 +5,8 @@ Goal: `vs` runs natively on Windows x86-64 and self-nativizes (wasm → C → th
 Linux and macOS. Branch `release/r4-windows`, cut from integration 4287de4ebc. Bazel's `windows_x86_64` cc targets
 are eve-release's; this unit is the C itself, the launcher, and the gate.
 
-Scope scanned (24 files): `spike/chicory-selfhost/aot/*.c *.h`, `aot/test/*.c`, `aot/test/*/*.c`, `term/hosts/c/*.c`,
-`term/hosts/c/build`. Counts are source lines matching each category's pattern (a line can count in two categories);
+Scope scanned (24 files): `src/engine/aot/*.c *.h`, `aot/test/*.c`, `aot/test/*/*.c`, `src/term/hosts/c/*.c`,
+`src/term/hosts/c/build`. Counts are source lines matching each category's pattern (a line can count in two categories);
 the per-file line numbers are in the appendix. Measured at 4287de4ebc, 2026-11-30 ~7:50 PM ET.
 
 ## Toolchain decision: mingw-w64 (gcc 14, posix threads), not MSVC, not clang-cl
@@ -19,7 +19,7 @@ the per-file line numbers are in the appendix. Measured at 4287de4ebc, 2026-11-3
   nanosleep, opendir/readdir, getcwd, access, unistd basics, `__atomic_*`. Those stay on their POSIX code path, byte
   for byte.
 * **wasmtime ships a mingw C API** (`wasmtime-v45.0.1-x86_64-mingw-c-api.zip`, sha256 5d4a18aa…ff547, 30 MB) for
-  term/hosts/c's vs-embed — released, not patched. The MSVC one (`x86_64-windows`, 4ac6ee9e…cc12) is the fallback.
+  src/term/hosts/c's vs-embed — released, not patched. The MSVC one (`x86_64-windows`, 4ac6ee9e…cc12) is the fallback.
 * Cross-compile on the box: Debian `gcc-mingw-w64-x86-64-posix` 14 (`x86_64-w64-mingw32-gcc`); smoke under wine64 10.0
   (evidence only, never the gate).
 
@@ -59,7 +59,7 @@ existing code, unchanged; Windows: `vs_platform_win32.c`).
 | 27 | path separators, PATH lists | 132 | 19 | `'/'` joins and `strrchr('/')`, PATH split on `':'`, classpath `a:b` | Win32 accepts `/` everywhere we pass paths, so joins stay `/`; *parsing* must accept `\` too (GetModuleFileName returns `\`), PATH and classpath split on `';'`, drive letters (`C:`) must not split | port |
 | 28 | GNU/glibc extensions | 65 | 19 | `_GNU_SOURCE`, `__attribute__`, MAP_POPULATE, strndup, getline, memmem | gcc attributes fine on mingw; strndup/getline/memmem need tiny shims | mingw + port |
 | — | sqlite3 | 1 | 1 | `-lsqlite3` for the sql bridge | the sqlite amalgamation compiled in, or LoadLibrary(sqlite3.dll) | port (build) |
-| — | the bash builders | 1 | 1 | term/hosts/c/build is bash; bin/vs is bash | aot/build.c already builds with no shell; Windows gets `vs.exe` (aot/vs.c) and no bash anywhere | launcher |
+| — | the bash builders | 1 | 1 | src/term/hosts/c/build is bash; bin/vs is bash | aot/build.c already builds with no shell; Windows gets `vs.exe` (aot/vs.c) and no bash anywhere | launcher |
 
 Totals: 28 categories, ~1,690 matching lines (with overlap). **Free on mingw-w64 (no code change): 7 categories
 (pthreads, atomics wait, clock, unistd misc, setjmp, most of readdir/stat/environ) — ~520 lines. Behind the platform

@@ -10,11 +10,11 @@ build/
 !/src/vs/build/
 # Re-include the Wave-2 gate harness (plan §4.1: new suites land in test/vs/build/).
 !/test/vs/build/
-# Re-include the miniature / finding fixtures (the `build/` rule would mask test-fixtures/build/).
-!/test-fixtures/build/
+# Re-include the miniature / finding fixtures (the `build/` rule would mask test/fixtures/build/).
+!/test/fixtures/build/
 # Re-include CAS action-log fixtures (*.log would hide them; build_jit_test counts the file).
-!/test-fixtures/**/cache/log/
-!/test-fixtures/**/cache/log/*.log
+!/test/fixtures/**/cache/log/
+!/test/fixtures/**/cache/log/*.log
 # … and a record directory named `build` (a definition named build: eve.hamt-batch/build) — records/ is a tree of
 # definitions, never build output. MEASURED: release/vs checked out fresh read 2 stale records against its missing dir
 !/records/**/build/
@@ -41,7 +41,7 @@ k7-ref/
 # vs src tests (test/vs/src_*_test.vs, watcher_test.vs): their scratch projects, when `vs test` runs here.
 /.vs-src-test/
 
-# python bytecode (the mesh harness, vs/wasm-threads/tests/run.py, imports async_futures.py)
+# python bytecode (the mesh harness, toolchain/wasm-threads/tests/run.py, imports async_futures.py)
 __pycache__/
 .gen-row
 
@@ -63,4 +63,4 @@ __pycache__/
 !/docs/bazel-lanes/w4-basilisp/evidence/**/*.log
 
 # W4-D miniature build outputs (python.wasm copies, wasm legs) — never committed; digests live in caps.proof.edn
-/test-fixtures/build/mini/out/
+/test/fixtures/build/mini/out/

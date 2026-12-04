@@ -1,6 +1,0 @@
-(defrecord R [a b])
-(defn mk [i] (R. i 2))
-(defn sum-vec [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (let [r [i 2]] (+ acc (+ (nth r 0) (nth r 1))))) acc)))
-(defn sum-let [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (let [r {:a i :b 2}] (+ acc (+ (:a r) (:b r))))) acc)))
-(defn sum-mk-let [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (let [r (mk i)] (+ acc (+ (:a r) (:b r))))) acc)))
-(println (sum-vec 10) (sum-let 10) (sum-mk-let 10))

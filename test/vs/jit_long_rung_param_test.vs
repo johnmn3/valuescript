@@ -11,7 +11,7 @@
    Two halves, as jit_long_rung_test.vs: (1) ALLOCATION (load-independent): a loop bounded by a long parameter allocates under 1,000
    slab blocks over 200,000 iterations (a fresh box per `inc` through the tower otherwise: hundreds of thousands); (2) VALUES, the
    guard the change is held to: every row below is JVM Clojure 1.12.0's answer (JDK 21, measured 2026-10-15 by
-   test-xfail/jit-backend/probe-long-rung-param.sh --jvm over the same shapes, the same file), a long, a Double, a BigInt, a Ratio,
+   test/xfail/jit-backend/probe-long-rung-param.sh --jvm over the same shapes, the same file), a long, a Double, a BigInt, a Ratio,
    a Long past i32, a non-number, nil. The overflow MESSAGE is the tower's (\"integer overflow\"; the JVM's is \"long overflow\"):
    the class matches, as in jit_long_rung_test.vs.
 

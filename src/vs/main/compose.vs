@@ -203,7 +203,7 @@
 ;; KEPT, for the requires. MEASURED before (2026-12-02 12:38 AM ET, 0e7d1e1c37, linux-x86_64, 4 cores, load 0.2): `vs`
 ;; with no arguments — the REPL, John 2026-12-01 11:21 PM ET "Starting the repl is still super slow" — took 2.50-2.69 s
 ;; to its prompt: 0.29 s the front's boot, 0.27-0.31 s the REPL's own host and engine, and the rest lib_chain's walk
-;; of the 22 sources of repl/repl.vs and repl/host.vs for edit_compile's two keys — each source read whole and scanned
+;; of the 22 sources of src/repl/repl.vs and src/repl/host.vs for edit_compile's two keys — each source read whole and scanned
 ;; three times here (src/vs/repl/vocab.vs, 144,675 B: 459 ms under strace) on every start, nothing compiled.
 ;; Kept as vs.main.build keeps a digest — only for an absolute path and a cache home the environment names
 ;; (XDG_CACHE_HOME or HOME) — and only for a source of the vs tree itself, read by a front the launcher named
@@ -389,7 +389,7 @@
   (assoc ctx :roots (lib-roots ctx)))
 
 (defn eve-internal-requirer?
-  "eve_internal_requirer: may the file `file` require eve.* — it lies in VS's own trees (src, test, test-hosts, specs
+  "eve_internal_requirer: may the file `file` require eve.* — it lies in VS's own trees (src, test
    under <vsroot>), in eve's (VS_EVE_ROOT, else the vendored tree) or in eve.text's (<vsroot>/vendor/eve-text). A scratch copy is read where it came from
    (VS_PROGRAM_COPY → VS_PROGRAM_SOURCE; `vs run`'s VS_RUN_COPY → VS_SOURCE_DIR)."
   [ctx file]
@@ -403,7 +403,7 @@
           f (fs/absolute (:pwd ctx) f)
           v (:vsroot ctx)]
       (boolean (some (fn [d] (when (directory? ctx d) (fs/under? f (fs/cd-pwd (:pwd ctx) d))))
-                     [(str v "/src") (str v "/test") (str v "/test-hosts") (str v "/specs") eve (str v "/vendor/eve-text")])))))
+                     [(str v "/src") (str v "/test") eve (str v "/vendor/eve-text")])))))
 
 (defn- eve-ns? [ns] (or (= ns "eve") (str/starts-with? ns "eve.")))
 

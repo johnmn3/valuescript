@@ -6,7 +6,7 @@ tip after Toby lands A and B. **C3 has not started**: it waits on that tip.
 
 The box was restored at about 3:57 PM ET, and the local merge of the -e cache was lost (nothing had been pushed past
 87cb312c43). The work was redone from a fresh clone. The restored box had no JDK and no sqlite3.h at first. Both were
-installed (JDK 21; `libsqlite3-dev`), and the native launcher was built from this tree (`spike/chicory-selfhost/aot/out`).
+installed (JDK 21; `libsqlite3-dev`), and the native launcher was built from this tree (`src/engine/aot/out`).
 Every receipt below is from the native front, with `XDG_CACHE_HOME=/var/tmp/batch-c/seed1` (fresh at 16:21 ET) and
 `TMPDIR=/var/tmp/batch-c/tmp`.
 
@@ -27,8 +27,8 @@ The -e cache under the R1 thread model: `eval-form-run` reads `run-workers` (a t
 VS_MAX_THREADS; VS_WORKERS refused), and it no longer sets VS_WORKERS. `aot/vs.c eval_fast` counts threads the same way.
 It leaves VS_WORKERS and a malformed cap to the front, which refuses them with the documented words.
 
-Not merged: R7 (not in Release 2). Also not merged: R6's later commits ce496ff69e and 049f7f7766 (ex/app-*,
-ex/installer, JOB-R6-2). ds-lanes is walking those separately on a remote venue, so they are **pending** and not part
+Not merged: R7 (not in Release 2). Also not merged: R6's later commits ce496ff69e and 049f7f7766 (docs/examples/app-*,
+docs/examples/installer, JOB-R6-2). ds-lanes is walking those separately on a remote venue, so they are **pending** and not part
 of this gate.
 
 ## The -e cache's test on this tree (e-parity.txt, e-timing*.txt)
@@ -57,8 +57,8 @@ the FAIL lines. The vs-e-cache branch's own suites (07-suites) are being re-run 
 
 - check-build-gen-fresh: PASS x2, both halves.
 - records (`bin/vs dist static toolchain/records.vs` then `check records`): definitions 18747 · stale 0 · doubled 0.
-- check-examples (ex/README.md: compile toolchain/check-examples.vs, then run it on vs-aot --host for ex/hello,
-  ex/lib and ex/caps), first run on a cold compile cache at load 30–70: hello 4/4 PASS. lib got 4/6 and caps got 3/13,
+- check-examples (docs/examples/README.md: compile toolchain/check-examples.vs, then run it on vs-aot --host for docs/examples/hello,
+  docs/examples/lib and docs/examples/caps), first run on a cold compile cache at load 30–70: hello 4/4 PASS. lib got 4/6 and caps got 3/13,
   and **every FAIL is one of the README's cold `vs compile` steps (build-proof.vs, caps main.vs) hitting the 180 s
   cap** (exit 124), plus the steps that need what those compiles would have written. That is the cold-cache cap that
   R6's WALKTHROUGH-3 already names as open for the fresh-machine gate. Next: warm those compiles with no cap, then

@@ -1,6 +1,6 @@
 # The W4-C gate workspace (Go + jank legs of the miniature, IMPL-PLAN §4.2 / Wave 4 row) under host Bazel through
-# rules_vs. Layout: go -> ../../../../test-fixtures/build/mini/go (the miniature's Go dep + its program, one copy in
-# the tree); fx -> ../../../../test-fixtures/build/w4c (the os/exec finding fixture and the jank proof fixtures).
+# rules_vs. Layout: go -> ../../../../test/fixtures/build/mini/go (the miniature's Go dep + its program, one copy in
+# the tree); fx -> ../../../../test/fixtures/build/w4c (the os/exec finding fixture and the jank proof fixtures).
 # Venue only — Bazel never runs on the prep box or hatch (JOB-QUEUE.md).
 module(
     name = "w4c",

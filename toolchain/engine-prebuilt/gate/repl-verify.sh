@@ -13,7 +13,7 @@ set -u
 tree=$(cd "${1:?usage: repl-verify.sh <tree-root> [summary]}" && pwd)
 summary=${2:-}
 vs="$tree/bin/vs"
-aot="$tree/spike/chicory-selfhost/aot"
+aot="$tree/src/engine/aot"
 [ -x "$vs" ] || { echo "repl-verify: no $vs" >&2; exit 1; }
 cache="${XDG_CACHE_HOME:-$HOME/.cache}"
 work=$(mktemp -d "${TMPDIR:-/tmp}/vs-repl-verify.XXXXXX")
@@ -94,16 +94,16 @@ else flunk "VS_REPL_ENTRY=0: exit $rc, entry inode $i0 -> $i1 (expected the fron
 wall_front=$wall
 
 # a source of the REPL touched (its bytes the same: nothing to compile): the front once, then the entry again
-if [ -f "$tree/repl/host.vs" ]; then
-  touch "$tree/repl/host.vs"
+if [ -f "$tree/src/repl/host.vs" ]; then
+  touch "$tree/src/repl/host.vs"
   start touched
   i2=$(inode "${argvf:-/nonexistent}")
   start after
   i3=$(inode "${argvf:-/nonexistent}")
   if [ "$rc" = 0 ] && [ -n "$i2" ] && [ "$i2" != "$i1" ] && [ "$i3" = "$i2" ] && ! compiled "$work/touched.err"; then
-    pass "repl/host.vs touched: the front once (entry rewritten), then the entry again"
+    pass "src/repl/host.vs touched: the front once (entry rewritten), then the entry again"
   else
-    flunk "repl/host.vs touched: entry inode $i1 -> $i2 -> $i3, exit $rc"; sed 's/^/    /' "$work/touched.err" | tail -10
+    flunk "src/repl/host.vs touched: entry inode $i1 -> $i2 -> $i3, exit $rc"; sed 's/^/    /' "$work/touched.err" | tail -10
   fi
 fi
 

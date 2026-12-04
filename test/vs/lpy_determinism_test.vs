@@ -32,9 +32,9 @@
       (is (= "3.13.18" (get-in p [:runtime :version])))
       (is (= "wasm32-wasip1" (get-in p [:runtime :platform])))
       (is (= "wasmtime" (:engine p)))
-      (is (= ["test-fixtures/build/mini/py/mini_paths.py"
-              "test-fixtures/build/mini/py/mini_util.py"]
+      (is (= ["test/fixtures/build/mini/py/mini_paths.py"
+              "test/fixtures/build/mini/py/mini_util.py"]
              (:order-a p)))
-      (is (= ["test-fixtures/build/mini/py/mini_util.py"
-              "test-fixtures/build/mini/py/mini_paths.py"]
+      (is (= ["test/fixtures/build/mini/py/mini_util.py"
+              "test/fixtures/build/mini/py/mini_paths.py"]
              (:order-b p))))))

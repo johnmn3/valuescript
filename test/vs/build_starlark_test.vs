@@ -3,7 +3,7 @@
    generated labels under bazel/gen/, the canonical BUILD file (golden), the resolver bridges'
    MODULE.bazel inputs, the §3.5 digest header, byte-stable generation (two runs), and hand-edits
    to the fixture EDN changing exactly the expected bodies. The fixture mirrors
-   test-fixtures/build/starlark-mini/ (in-test file data, as W1-C's suite does)."
+   test/fixtures/build/starlark-mini/ (in-test file data, as W1-C's suite does)."
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.toolchain.build-cas :as cas]

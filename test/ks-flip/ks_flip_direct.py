@@ -2,7 +2,7 @@
 """ks_flip_direct.py <kernel.wasm> — ks_enable over LIVE data, driven on kernel.wasm alone (U5.1, 2026-10-30).
 
 The kernel-direct proof of the ks_enable fix (tooling, not product code; the python `wasmtime` package over one shared
-memory, test-xfail/retirement-epochs/kernel_direct.py's harness). Before the flip the slab holds data a program would
+memory, test/xfail/retirement-epochs/kernel_direct.py's harness). Before the flip the slab holds data a program would
 hold: an ATOM committed three times (atom.vs version_seq 6), a block word published by CAS the way program_runtime.vs's
 box table publishes its tables (+32776 / +32784 / +32788 / +32804) and rand's i64 state (+32808), and a 64-entry map.
 Then `ks_enable` migrates every class-(d) span in place (ks.vs ks_migrate) and every value must read back identical —
@@ -19,7 +19,7 @@ import ctypes, os, sys, importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VS = os.path.abspath(os.path.join(HERE, "..", ".."))
-_spec = importlib.util.spec_from_file_location("kd", os.path.join(VS, "test-xfail", "retirement-epochs", "kernel_direct.py"))
+_spec = importlib.util.spec_from_file_location("kd", os.path.join(VS, "test", "xfail", "retirement-epochs", "kernel_direct.py"))
 kd = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(kd)
 

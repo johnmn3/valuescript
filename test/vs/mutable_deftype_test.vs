@@ -13,7 +13,7 @@
    analyzer reads a bare field through it and writes `(set! f v)` into it
    (`native-cell-local`, `native-cell-set-form`), so the write persists on the
    instance. The three spellings, `(.-f inst)`, `(set! (.-f inst) v)`, keyword
-   lookup and printing are test-xfail/reader-analyzer's (vs/docs/semantics.md,
+   lookup and printing are test/xfail/reader-analyzer's (vs/docs/semantics.md,
    \"Deftype fields: mutability and visibility\").
 
    T3.1 and T3.3 assert VSv1's contract; T3.2 is the guard (construction and

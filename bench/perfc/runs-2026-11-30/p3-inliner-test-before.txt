@@ -1,5 +1,0 @@
- 20:40:59 up  6:39,  0 user,  load average: 3.79, 3.80, 4.10
-BEFORE: shipped pair of 842e88c8bce5
-  FAIL    vs/inliner_callee_test.vs  (11 passed, 2 failed)
-VS-TEST: files=1 pass=0 fail=1 walled=0
-exit=1

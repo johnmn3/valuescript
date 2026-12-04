@@ -20,7 +20,7 @@ a call of the new body, is [price:t-edit] (`vs/toolchain/fast-loop` is its recei
 1. **Start from records.** A worktree off current main; an existing branch merges origin/main first.
    `bash vs/scripts/check-procedure-current` must read CURRENT (the session-start hook prints it). Never compile the
    corpus from source to begin work. Once per box: build the C embedder (`vs/term/hosts/c/build`: wasmtime 45.0.1's
-   prebuilt C API, no Rust build) and the native launcher (`spike/chicory-selfhost/aot/out/vs-aot`, which `vs build`
+   prebuilt C API, no Rust build) and the native launcher (`src/engine/aot/out/vs-aot`, which `vs build`
    runs the build's tools under: the `vs.host` proc family). **Every build step is a `vs build` verb**
    (`toolchain/vs-build.vs`, run by `bin/vs build`); no Python or bash records tool is a step of this procedure. Take
    **the dev image** — the `:redef` link of the tree's records, its `.symtab` beside it — from the landing:

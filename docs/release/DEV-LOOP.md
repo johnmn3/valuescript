@@ -11,14 +11,14 @@ dynamic-linking measurement (`toolchain/link-latency.vs`) went to Perf-C (Coordi
 
 ## 0. Requirements
 
-`wasmtime` 45+ on PATH, `cc`, Java (vs-aot's native build), Python 3 (for the existing `repl/vs-repl` and
-`repl/vs-nrepl` hosts). Build the native launcher once per checkout; its `out/` is not committed, and without it
+`wasmtime` 45+ on PATH, `cc`, Java (vs-aot's native build), Python 3 (for the existing `src/repl/vs-repl` and
+`src/repl/vs-nrepl` hosts). Build the native launcher once per checkout; its `out/` is not committed, and without it
 `bin/vs` runs the `VS_ENGINE=wasmtime` fallback leg (step 2's extra step):
 
 ```sh
-$ export VS_CHECKOUT=$PWD             # the checkout (not `VS`: repl/vs-repl and vs-nrepl read $VS as the vs command)
-$ mkdir -p spike/chicory-selfhost/aot/out
-$ cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c && spike/chicory-selfhost/aot/out/build
+$ export VS_CHECKOUT=$PWD             # the checkout (not `VS`: src/repl/vs-repl and vs-nrepl read $VS as the vs command)
+$ mkdir -p src/engine/aot/out
+$ cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build
 ```
 
 Walked on a clean checkout of 02e91f6689 (11:39–11:41 AM ET, load 8–9), with `hello/` from step 1:
@@ -32,7 +32,7 @@ Walked on a clean checkout of 02e91f6689 (11:39–11:41 AM ET, load 8–9), with
 - (`cc -o out/build` without the `mkdir` fails: `out/` is not in a clean checkout.)
 
 The first `bin/vs` after that builds this checkout's front (`<cache>/front/<tree key>`, from the committed seed
-`src/vs/main/front.wasm`), and the C embedder `term/hosts/c/vs-embed` against wasmtime's C API (~7 s).
+`src/vs/main/front.wasm`), and the C embedder `src/term/hosts/c/vs-embed` against wasmtime's C API (~7 s).
 
 ## 1. A project
 
@@ -45,7 +45,7 @@ hello/
   src/hello/main.vs      (ns hello.main (:require [hello.app :as app])) (app/-main (first *command-line-args*))
 ```
 
-**Gap 2 — FIXED** (`vs.repl.eval`, test `repl/test/session_test.vs` `command-line-args-at-the-repl`). The REPL
+**Gap 2 — FIXED** (`vs.repl.eval`, test `src/repl/test/session_test.vs` `command-line-args-at-the-repl`). The REPL
 now binds `*command-line-args*`: it is nil, as clojure.main's REPL binds it. Before the fix (3bfc095ecd), a namespace that
 calls `(-main (first *command-line-args*))` at load time could not be required at the REPL:
 `Unable to resolve symbol: hello.app/*command-line-args*`. After the fix, verified over nREPL, `(require 'hello.app)`
@@ -69,7 +69,7 @@ directory, as the REPL does. Clojure's default `["src"]` applies when the file n
 (exit 75). After the fix, on the native front, `bin/vs run src/hello/main.vs dev` with no `VS_LIB_ROOTS` printed the
 answer, exit 0.
 
-- This is the front's path (`spike/chicory-selfhost/aot/out/vs`, built by `cc -o …/out/build …/build.c && …/out/build`).
+- This is the front's path (`src/engine/aot/out/vs`, built by `cc -o …/out/build …/build.c && …/out/build`).
   `toolchain/check-project-paths.vs` checks it from `test/vs/main/fixtures-proj`, whose `app/main.vs` reaches `src`
   and `extra` only through the `deps.edn`: `PASS native · exit 0 · out "project-paths 42 1"` (11:24 AM ET, load 18).
 - **The `VS_ENGINE=wasmtime` fallback leg takes one extra step** (Coordinator, 11:34 AM ET: `scripts/vs-wasm-leg` stays
@@ -86,7 +86,7 @@ answer, exit 0.
 - `vs compile -o` moves its module out of the scratch directory with a copy when a rename crosses file systems
   (`vs.main.fs/move-file`, c488e3f4bc; `test/vs/main_fs_move_test.vs` 10 passed, 0 failed). Before, with `TMPDIR` and
   `~/.cache` on different mounts, the REPL's and nREPL's engine compile ended `compile: cannot write
-  ~/.cache/vs-term/repl-….wasm` (rc 1) on the native front. After, on this tree's front, `repl/vs-repl` started and
+  ~/.cache/vs-term/repl-….wasm` (rc 1) on the native front. After, on this tree's front, `src/repl/vs-repl` started and
   answered (11:18 AM ET). The front's own rebuild compiles with its scratch in its build directory for the same reason:
   the committed seed predates move-file.
 - The first `vs` after a front-source change rebuilds the front: 984 s at load 9–37 here. The committed seed
@@ -109,7 +109,7 @@ nil
 ```
 
 The project root is the classpath root (`deps.edn` `:paths`). The first run compiles the engine into `~/.cache/vs-term`
-(121 s at load ~20 here; repl/README.md quotes ~8 s on an idle machine). After that, the pipe above took 0.59 s end to end.
+(121 s at load ~20 here; src/repl/README.md quotes ~8 s on an idle machine). After that, the pipe above took 0.59 s end to end.
 In a terminal, run `$VS_CHECKOUT/repl/vs-repl` with no input to get the prompt.
 
 ## 4. The IDE: nREPL with reload on save
@@ -123,9 +123,9 @@ nREPL server started on port 7991 on host 127.0.0.1 - nrepl://127.0.0.1:7991
 [watch] watching /…/hello/src
 ```
 
-The first start compiles `repl/nrepl.vs` (about 4.5 min at load ~16–19; cached after that). The server writes
+The first start compiles `src/repl/nrepl.vs` (about 4.5 min at load ~16–19; cached after that). The server writes
 `.nrepl-port`. Editor setup for VS Code + Calva (`.vscode/settings.json`, the jack-in command line pointing at
-`$VS_CHECKOUT/repl/vs-nrepl`) is in [`repl/CALVA.md`](../../repl/CALVA.md). VS Code itself does not run on the box, so the
+`$VS_CHECKOUT/repl/vs-nrepl`) is in [`src/repl/CALVA.md`](../../src/repl/CALVA.md). VS Code itself does not run on the box, so the
 client here was raw bencode over TCP, carrying the same `eval` op Calva sends:
 
 ```
@@ -186,5 +186,5 @@ see Open items.
    - The 6 failures are expectations out of date with integration, not R2. They are posted to the mailbox as findings:
      help parity with the frozen leg (`vs build`, `vs edit`), alias-libs, and default-libs (U1 L2 renamed the default
      modules).
-   - `repl/test/session_test.vs` has 2 failures that predate this branch: the `.indexOf` byte-view pin (abi.md vs the
+   - `src/repl/test/session_test.vs` has 2 failures that predate this branch: the `.indexOf` byte-view pin (abi.md vs the
      runtime: needs a ruling) and mangled frame names.

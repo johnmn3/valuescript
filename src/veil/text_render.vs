@@ -169,7 +169,7 @@
 ;; What a frame needs of a line — a column, a width, a clip — walked over the line's bytes: line-cells builds a vector
 ;; per character, ~12 KiB of slab each, and a compiled program never frees what it builds (vs/docs/architecture.md,
 ;; Memory), so a frame drawn from cells cost megabytes and a few hundred keys filled the slab. Each walk answers
-;; exactly what its cells counterpart answers (veil/text_render_test.vs, the-streamed-cells-are-the-cells).
+;; exactly what its cells counterpart answers (src/edit/text_render_test.vs, the-streamed-cells-are-the-cells).
 
 (defn text-col
   "the cell column of byte offset off in a line of text: (offset->col (line-cells text tab-width) off), walked"

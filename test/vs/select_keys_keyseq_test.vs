@@ -6,7 +6,7 @@
    The fix is 6360ca7b32 (src/vs/core.vs and its harvested records records/vs.core/prog-h-coll-select-keys,
    prog--select-keys--2), in integration since batch A (087cff5c24). A compiled program links over the shipped template
    (src/vs/kernel/wasm/valuescript-core.wasm), so this test is green only on a pair linked from those records: 9/0 on
-   the W2-C probe relink (58230764d733f3bd), 6/3 on a pre-fix pair (the three set rows). Moved from test-xfail/collections
+   the W2-C probe relink (58230764d733f3bd), 6/3 on a pre-fix pair (the three set rows). Moved from test/xfail/collections
    (JOB-W2C-1 proves it on the venue)."
   (:require [clojure.test :refer [deftest is testing]]))
 

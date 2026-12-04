@@ -1,6 +1,6 @@
 ;; vs-test-timeout: 180
 (ns build-engine-real-keys-test
-  "Engine B keys over the REAL test-fixtures/build/mini files (not the
+  "Engine B keys over the REAL test/fixtures/build/mini files (not the
    SYNTHETIC placeholder digests \"core-1\"/\"app-1\" used in
    build_engine_test.vs). unit-digest of each file's bytes, then
    vs.build-engine key-inputs with the VS-leg set-action fields, hashed
@@ -35,9 +35,9 @@
   {:rule rule :tool tool :cmd ["vs-leg" rel] :env {} :grant nil})
 
 (defn- real-mini-graph []
-  (let [core-d (unit-digest-of "test-fixtures/build/mini/src/mini/core.cljc")
-        app-d  (unit-digest-of "test-fixtures/build/mini/src/mini/app.vs")
-        unused-d (unit-digest-of "test-fixtures/build/mini/src/mini/unused.vs")]
+  (let [core-d (unit-digest-of "test/fixtures/build/mini/src/mini/core.cljc")
+        app-d  (unit-digest-of "test/fixtures/build/mini/src/mini/app.vs")
+        unused-d (unit-digest-of "test/fixtures/build/mini/src/mini/unused.vs")]
     (-> (eng/empty-graph)
         (eng/add-unit 'mini.core :ns)
         (eng/add-unit 'mini.app :ns)

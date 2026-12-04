@@ -1,5 +1,0 @@
-vs: compiling the build (toolchain/vs-build.vs) (once per build) ...
-VS-BUILD stale set: 7 records in 1 files (03:59:49 PM ET)
-  corpus src/vs/core.vs 7
-plan: 880.221 s wall · 1170.159 s user · 49.062 s sys
-rc=0

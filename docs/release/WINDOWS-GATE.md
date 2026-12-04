@@ -5,7 +5,7 @@ Unit R4-Windows (John via the coordinator, 2026-11-30 7:21 PM ET). Inventory: WI
 
 ## What the port is
 
-* **One platform layer, Windows only**: `spike/chicory-selfhost/aot/win32/` — `vs_platform.h` (force-included with
+* **One platform layer, Windows only**: `src/engine/aot/win32/` — `vs_platform.h` (force-included with
   `-include vs_platform.h`, its directory first on the include path, so `<dlfcn.h>`, `<sys/mman.h>`, `<spawn.h>`,
   `<sys/wait.h>`, `<poll.h>`, `<termios.h>`, `<sqlite3.h>`… resolve to one-line shims) and `vs_platform_win32.c`
   (CreateProcess for posix_spawn/waitpid/kill, spawn-wait-exit for execv, LoadLibrary for dlopen, VirtualAlloc
@@ -29,7 +29,7 @@ Chosen: mingw-w64 gcc 14 (posix threads), cross from Linux (`apt-get install gcc
 and clock_gettime, the mingw CRT for dirent/unistd. No MSVC. R8 (release/r8-clang-wasm) builds the same sources with
 clang targeting `x86_64-w64-windows-gnu` and mingw-w64 headers; the flags below are the whole contract.
 
-### Exact flags (A = spike/chicory-selfhost/aot; CC = x86_64-w64-mingw32-gcc, or `clang --target=x86_64-w64-windows-gnu`
+### Exact flags (A = src/engine/aot; CC = x86_64-w64-mingw32-gcc, or `clang --target=x86_64-w64-windows-gnu`
 with mingw-w64 headers and lld)
 
     common : -O2 -I$A -I$A/win32 -include vs_platform.h
@@ -39,7 +39,7 @@ with mingw-w64 headers and lld)
     vs.exe      : $CC common -I$A/out -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/win32" -DVS_AOT_DIR="\"<A>\"" -DVSEN_AOT_DIR="\"<A>\""
                   -DVS_ROOT="\"<tree>\"" -Wno-unused-function -o $A/out/vs.exe $A/vs.c $A/win32/vs_inproc_mesh.c link -lwinmm
                   (after the adapters: vs.exe runs a warm -e's mesh in-process, win32/vs_inproc_mesh.c)
-    vs-embed.exe (term/hosts/c, wasmtime 45.0.1 x86_64-mingw C API, released zip sha256 5d4a18aa9fc216f1…ff547):
+    vs-embed.exe (src/term/hosts/c, wasmtime 45.0.1 x86_64-mingw C API, released zip sha256 5d4a18aa9fc216f1…ff547):
                   $CC -O2 -I$A/win32 -include vs_platform.h -I<c-api>/include -DWASM_API_EXTERN= -DWASI_API_EXTERN=
                   -o vs-embed.exe vs-embed.c bench.c mesh.c $A/win32/vs_platform_win32.c <c-api>/lib/libwasmtime.a
                   -static -lws2_32 -lbcrypt -luserenv -lntdll -lole32 -lshell32 -ladvapi32 -lm

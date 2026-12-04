@@ -1,7 +1,0 @@
-(ns sem.priv1a)
-(defmacro ^:private pm [] 42)
-(defmacro pub [] (pm))
-(println "SEM" (pub))
-(ns sem.priv1b)
-(println "SEM" (sem.priv1a/pub))
-(println "SEM" (sem.priv1a/pm))

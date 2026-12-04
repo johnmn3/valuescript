@@ -1,4 +1,0 @@
-== warm-run latency BEFORE (fast path) tree ed7d568633 08:28:55 ET  08:28:55 up 2 days,  7:16,  0 users,  load average: 4.41, 4.47, 4.50; VS_ENGINE=wasmtime VS_SOURCEMAP=0 bin/vs run --workers 4 .work/ab.vs, builder A, entry warm; 3 rounds x 5 runs, ms
-round 1: 152 156 143 142 167
-round 2: 171 135 143 140 180
-round 3: 128 131 135 130 204

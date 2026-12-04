@@ -2,7 +2,7 @@
 ;; The date model is Java's: java.util.Date, #inst, java.text.SimpleDateFormat, java.util.GregorianCalendar (the shims
 ;; vs/src/java/util/Date.vs, java/text/SimpleDateFormat.vs, java/util/GregorianCalendar.vs). 2026-10-11T00:00:00Z is
 ;; 1791676800000 (the first-round plan's 1760140800000 is 2025-10-11). The #inst-only half is
-;; test-xfail/host-interop/hi_inst_literal_test.vs (it needs the launcher's java_scan change).
+;; test/xfail/host-interop/hi_inst_literal_test.vs (it needs the launcher's java_scan change).
 (ns hi-date-model-test
   "L15 C14: the Java date classes."
   (:require [clojure.test :refer [deftest is testing]]))

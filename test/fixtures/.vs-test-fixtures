@@ -1,0 +1,7 @@
+;; the fixture trees the build, caps and migration tests read — inputs, not tests (w2c-mini stays a test)
+build
+caps-drift
+eve-migration
+glj-grant
+lpy-grant
+lpy-narrow

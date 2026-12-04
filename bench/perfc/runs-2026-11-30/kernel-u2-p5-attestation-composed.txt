@@ -1,5 +1,0 @@
-FAIL: (= "0000000000000000000000000000000000000000000000000000000000000000" "802944916201dd81f28d300d3a22c69ad969193ce33fde468a28b0ce4eb236e8")
-the record's identity reaches its parent through its SHA
-  form: (not= (sha pa) (sha pu))
-80 passed, 2 failed
-rc 0

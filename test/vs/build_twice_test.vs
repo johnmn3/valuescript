@@ -1,14 +1,14 @@
 (ns build-twice-test
   "vs.toolchain.build-twice (Bazel build-out W4-C): the build-twice checker. Equal outputs admit tier 3;
    one differing pair answers :tier-2-only (§7), naming the pair; an empty comparison never reads as a pass.
-   Fixtures: the jank-leg modules under test-fixtures/build/w4c/jank (two distinct real modules)."
+   Fixtures: the jank-leg modules under test/fixtures/build/w4c/jank (two distinct real modules)."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-twice :as tw]))
 
 (b/init-bytes!)
 
-(def dir "test-fixtures/build/w4c/jank/")
+(def dir "test/fixtures/build/w4c/jank/")
 (def ok (slurp-bytes (str dir "declared_ok.wasm")))
 (def over (slurp-bytes (str dir "over_import.wasm")))
 

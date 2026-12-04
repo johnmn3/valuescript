@@ -4,8 +4,8 @@
    fragment at <out-file>; print the row count. A row is {:step <kw> :file <path> :kind :script | :vs-tool |
    :doc-procedure | :host-build :does <one line> :inputs [...] :outputs [...] :tool <what runs it>}.
 
-   The enumeration is the tree's own: the walk lists toolchain/, scripts/, src/vs/toolchain/, hosts/,
-   cohost-boot/, term/hosts/c/, wasm-threads/ and spike/chicory-selfhost/ through vs.toolchain.session's
+   The enumeration is the tree's own: the walk lists toolchain/, scripts/, src/vs/toolchain/, src/hosts/,
+   src/hosts/cohost-boot/, src/term/hosts/c/, toolchain/wasm-threads/ and src/engine/ through vs.toolchain.session's
    list-dir (the WASI arms directly — (java.io.File. p) compiled in a tool's closure is an unreachable,
    measured and noted in vs.toolchain.session itself, so File is never touched here);
    each candidate file is read and classified by its name and its own head — a .vs file's ns docstring, a
@@ -159,25 +159,28 @@
    "scripts/kernel-module-build"
    {:inputs  ["the module sources" "KERNEL_KEYSTREAM"]
     :outputs ["runtime.wasm and the other kernel modules, per argument"]}
-   "hosts/eve-mmap/build"
-   {:inputs  ["hosts/eve-mmap/vs-eve-host.c" "the wasmtime 45.0.1 C API (fetched once into .work/)"]
+   "src/hosts/eve-mmap/build"
+   {:inputs  ["src/hosts/eve-mmap/vs-eve-host.c" "the wasmtime 45.0.1 C API (fetched once into .work/)"]
     :outputs [".work/eve-mmap/vs-eve-host"]}
-   "term/hosts/c/build"
-   {:inputs  ["term/hosts/c/vs-embed.c" "the wasmtime 45.0.1 C API"]
-    :outputs ["term/hosts/c/vs-embed (the C embedder)"]}})
+   "src/term/hosts/c/build"
+   {:inputs  ["src/term/hosts/c/vs-embed.c" "the wasmtime 45.0.1 C API"]
+    :outputs ["src/term/hosts/c/vs-embed (the C embedder)"]}})
 
 ;; ── the walk ───────────────────────────────────────────────────────────────────────────────────────────────
 
 (def ^:private areas
-  "The walked areas: a directory, the :step prefix for its files (\"\" = the bare stem), and the walk depth."
+  "The walked areas: a directory, the :step prefix for its files (\"\" = the bare stem), the walk depth, and the
+   subdirectories another area walks (:skip). The prefixes are the step names' and outlive the 2026-12-04 moves
+   (hosts/ -> src/hosts/, cohost-boot/ -> src/hosts/cohost-boot/, wasm-threads/ -> toolchain/wasm-threads/,
+   spike/chicory-selfhost/ -> src/engine/)."
   [{:dir "toolchain" :prefix "" :depth 1}
    {:dir "scripts" :prefix "scripts-" :depth 1}
    {:dir "src/vs/toolchain" :prefix "lib-" :depth 1}
-   {:dir "hosts" :prefix "hosts-" :depth 2}
-   {:dir "cohost-boot" :prefix "cohost-boot-" :depth 1}
-   {:dir "term/hosts/c" :prefix "term-c-" :depth 1}
-   {:dir "wasm-threads" :prefix "wasm-threads-" :depth 1}
-   {:dir "spike/chicory-selfhost" :prefix "spike-selfhost-" :depth 1}])
+   {:dir "src/hosts" :prefix "hosts-" :depth 2 :skip ["src/hosts/cohost-boot/"]}
+   {:dir "src/hosts/cohost-boot" :prefix "cohost-boot-" :depth 1}
+   {:dir "src/term/hosts/c" :prefix "term-c-" :depth 1}
+   {:dir "toolchain/wasm-threads" :prefix "wasm-threads-" :depth 1}
+   {:dir "src/engine" :prefix "spike-selfhost-" :depth 1}])
 
 (defn- files-under
   "Every file under dir at most depth levels down, as root-relative paths, sorted. The stat and the listing
@@ -222,10 +225,10 @@
                    "the shipped pair (a library the .vs tools require)"
                    "vs compile + wasmtime (the shipped pair)")}))
       (contains? #{"py" "awk" "sh"} ext)
-      ;; under hosts/, only shell entry points are build steps; the .py files there are host runtimes
-      (when (or (not (str/starts-with? path "hosts/")) (= ext "sh"))
+      ;; under src/hosts/, only shell entry points are build steps; the .py files there are host runtimes
+      (when (or (not (str/starts-with? path "src/hosts/")) (= ext "sh"))
         (let [text (read-head (str root "/" path))]
-          {:step step :file path :kind (if (str/starts-with? path "hosts/") :host-build :script)
+          {:step step :file path :kind (if (str/starts-with? path "src/hosts/") :host-build :script)
            :does (first-line (or (comment-does text) ""))
            :inputs (vec (get (get facts path) :inputs []))
            :outputs (vec (get (get facts path) :outputs []))
@@ -233,7 +236,7 @@
       (nil? ext)
       (let [text (read-head (str root "/" path))]
         (when (and text (str/starts-with? (or (first (lines-of text)) "") "#"))
-          {:step step :file path :kind (if (str/starts-with? path "hosts/") :host-build :script)
+          {:step step :file path :kind (if (str/starts-with? path "src/hosts/") :host-build :script)
            :does (first-line (or (comment-does text) ""))
            :inputs (vec (get (get facts path) :inputs []))
            :outputs (vec (get (get facts path) :outputs []))
@@ -337,9 +340,10 @@
   [[root out-file]]
   (let [rows (vec (sort-by (fn [r] [(:file r) (name (:step r))])
                            (disambiguate
-                            (concat (mapcat (fn [{:keys [dir prefix depth]}]
+                            (concat (mapcat (fn [{:keys [dir prefix depth skip]}]
                                               (keep (fn [path] (row-for-file root path prefix))
-                                                    (files-under root dir depth)))
+                                                    (remove (fn [path] (some #(str/starts-with? path %) skip))
+                                                            (files-under root dir depth))))
                                             areas)
                                     (package-rows root)
                                     (bb-rows root)

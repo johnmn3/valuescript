@@ -12,7 +12,7 @@
 
 (defn fixture-path [name]
   ;; the fixtures directory, found by its text marker present.txt (vs test runs from vs/ or the repo root)
-  (let [dirs ["test-xfail/core-census/fixtures/" "test/vs/core-census/fixtures/"
+  (let [dirs ["test/xfail/core-census/fixtures/" "test/vs/core-census/fixtures/"
               "vs/test-xfail/core-census/fixtures/" "vs/test/vs/core-census/fixtures/"]
         d (some (fn [d] (try (slurp (str d "present.txt")) d (catch Exception _ nil))) dirs)]
     (if d (str d name) (throw (ex-info "fixture not found" {:name name})))))

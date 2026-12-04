@@ -21,7 +21,7 @@ for a in "$@"; do
       bash "$VS/toolchain/eve-kernel" --set xxh3 || exit 1
       # a fresh work dir: kernel-rebuild resumes from the fragments a kept KERNEL_REBUILD_DIR holds (run-codec, MEASURED)
       rm -rf "$OUT/work"; mkdir -p "$OUT"
-      KERNEL_COLLATOR=vs.eve-kernel-test.collator VS_LIB_ROOTS="$VS/test-kernels/xxh3" KERNEL_REBUILD_DIR="$OUT/work" \
+      KERNEL_COLLATOR=vs.eve-kernel-test.collator VS_LIB_ROOTS="$VS/test/kernels/xxh3" KERNEL_REBUILD_DIR="$OUT/work" \
         bash "$VS/scripts/kernel-rebuild" "$OUT/kernel.wat" || exit 1
       wat2wasm --enable-threads --enable-exceptions --enable-multi-memory "$OUT/kernel.wat" -o "$OUT/kernel.wasm" || exit 1 ;;
     --jvm) (cd "$VS/../eve" && clojure -Sdeps '{:paths ["src"]}' -M "$HERE/jvm_xxh3.clj" < "$HERE/xxh3.cases" 2>/dev/null \

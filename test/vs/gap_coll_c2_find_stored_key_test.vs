@@ -8,7 +8,7 @@
 ;;: core.vs prog--find--2 built the entry from the
 ;; PROBE (rt-stored-key canonicalises the probe, it never consults the collection).
 ;;
-;; Run: VS_TEST_DIR=test-xfail/collections vs test gap_coll_c2
+;; Run: VS_TEST_DIR=test/xfail/collections vs test gap_coll_c2
 (ns gap-coll-c2-find-stored-key-test
   (:require [clojure.test :refer [deftest is testing]]))
 

@@ -1,7 +1,7 @@
 (ns vs.browser.cdp
   "vs.browser.cdp — Chromium driven from VS over the DevTools protocol: the browser a child process (the host's `proc`
    family), its protocol a WebSocket over a socket (the `net` family), the frames and the messages written here. It
-   replaces the Python Playwright drivers of the page checks (inspect/check.py, ex/reagami_counter/check.py: John,
+   replaces the Python Playwright drivers of the page checks (src/inspect/check.py, docs/examples/reagami_counter/check.py: John,
    no Python or bash in our pipeline). Only the protocol's DOM, Input, Page, Runtime-event and Emulation domains are
    used — the page is queried by CSS selectors and clicked at its elements' boxes; nothing is evaluated in it.
 

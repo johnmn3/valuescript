@@ -1,6 +1,6 @@
 # Build provider — Stage 4: PROVIDER-SCOPE
 
-Lane: `spike/chicory-selfhost` (valuescript). Banked 2026-11-23. Stage 4 extends the `vs` tool's dependency resolution
+Lane: `src/engine` (valuescript). Banked 2026-11-23. Stage 4 extends the `vs` tool's dependency resolution
 with a **build provider**: a coordinate naming source plus a build, materialized as the dep.
 
 This document answers from the trees what exists to build on. The decisions are in `PROVIDER-SPEC.md`.

@@ -1,8 +1,0 @@
-== par_seed_in_place (shipped pair f7a16406d0478f27, VS_ENGINE=wasmtime bin/vs test -v par_seed_in_place) 07:28:07 ET  07:28:07 up 2 days,  6:16,  0 users,  load average: 4.15, 5.27, 5.24
-  FAIL    vs/par_seed_in_place_test.vs  (14 passed, 6 failed)
-VS-TEST: files=1 pass=0 fail=1 walled=0
-
-real	0m40.018s
-user	0m41.165s
-sys	0m1.349s
-rc=1

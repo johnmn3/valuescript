@@ -21,12 +21,12 @@ The no-java gate (below) fetched the first six rows and built nothing.
 ## Producing (java on PATH — this box: OpenJDK 21.0.13.1)
 
 ```
-cd spike/chicory-selfhost/aot && mkdir -p out && cc -o out/build build.c && out/build && cd ../../..
+cd src/engine/aot && mkdir -p out && cc -o out/build build.c && out/build && cd ../../..
 VS_AOT_CACHE=<produce> bin/vs -e "(+ 1 2 3)"     # every object a fresh clone's first run needs, 1315 s on this box (load 17–30)
 (cd <produce> && for o in */linux-x86_64.*/module.so; do mkdir -p <store>/$(dirname $o) && cp $o <store>/$o; done)
 ```
 
-The front alone: `VS_AOT_CACHE=<c> spike/chicory-selfhost/aot/out/vs-aot --build src/vs/main/front.wasm` — 133.8 s
+The front alone: `VS_AOT_CACHE=<c> src/engine/aot/out/vs-aot --build src/vs/main/front.wasm` — 133.8 s
 (emit 18.5 s, 1319 C files compiled 113.9 s at 8 jobs, link 1.4 s) for main's seed.
 
 ## The gate (2026-11-30 9:08 PM ET, box, load ~20)
@@ -68,7 +68,7 @@ java from the front, the builder, the core variant and the tools; it cannot pre-
 
 Tree: merge 4fd43c6b009 (main `7895821ccc81dd9be2d313cbc238db3c63dfe049` into this branch, merge base `77056c3806`,
 clean, no conflicts). main moved 31 commits but touched none of the key's inputs: no change under
-`spike/chicory-selfhost/aot`, `emit-c`, `endive-patches`, `pins.sha256` or `src/vs/kernel/wasm/valuescript.wasm`;
+`src/engine/aot`, `emit-c`, `endive-patches`, `pins.sha256` or `src/vs/kernel/wasm/valuescript.wasm`;
 `vs-aot --toolchain-id` is still `83cce688…ccd2e`; the re-minted seed is still current (every `front.sources` line
 re-hashed, bad=0), so no re-mint was needed.
 

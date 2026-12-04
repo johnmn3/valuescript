@@ -13,7 +13,7 @@ set -u
 tree=$(cd "${1:?usage: snap-verify.sh <tree-root> [summary]}" && pwd)
 summary=${2:-}
 vs="$tree/bin/vs"
-aot="$tree/spike/chicory-selfhost/aot"
+aot="$tree/src/engine/aot"
 [ -x "$vs" ] || { echo "snap-verify: no $vs" >&2; exit 1; }
 cache="${XDG_CACHE_HOME:-$HOME/.cache}"
 work=$(mktemp -d "${TMPDIR:-/tmp}/vs-snap-verify.XXXXXX")

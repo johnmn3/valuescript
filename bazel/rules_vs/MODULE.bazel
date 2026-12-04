@@ -110,7 +110,7 @@ sister.runtime(
 # jank-lang/jank f3d82d65). sha256 measured on the box 2026-11-29 (the deb staged 2026-11-28). No URL pinned:
 # the PPA URL is mutable — measured 2026-11-29 21:15 ET it serves 8cfa7d99… (Last-Modified 2026-11-27 18:35 GMT), a
 # different jank tree (26 files differ, the jank binary and headers among them), so re-pinning is not a drop-in.
-# The blob is COMMITTED in the CAS stand-in lanes/sister-runtimes/cas-standin/cas/<sha256> (manifests/jank.edn);
+# The blob is COMMITTED in the CAS stand-in bazel/cas-standin/cas/<sha256> (manifests/jank.edn);
 # the venue copies it into
 # $VS_CAS_ROOT/cas/<sha256> (JOB W4C-E step 1, W4C-E2). Its resource dir is relative to the binary, so the
 # extracted deb runs in place; it needs host libstdc++ dev headers (box: libstdc++-14-dev) for its bundled clang.

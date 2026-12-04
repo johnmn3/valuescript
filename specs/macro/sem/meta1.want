@@ -1,6 +1,0 @@
-SEM 2
-SEM 3
-SEM {:k 1} {:k true}
-SEM {:foo true}
-SEM true 7
-EXIT 0

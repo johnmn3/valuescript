@@ -1,5 +1,5 @@
 ;; gaps: none · constraints: L17/C5
-;; The refusal side of nth over a deftype (the unit that made `nth` answer an Indexed deftype's own nth, test-xfail/collections/
+;; The refusal side of nth over a deftype (the unit that made `nth` answer an Indexed deftype's own nth, test/xfail/collections/
 ;; nth-indexed-deftype-test.vs): a deftype that does NOT implement clojure.lang.Indexed keeps nth's refusal — Clojure's
 ;; RT.nthFrom throws UnsupportedOperationException for it, with or without a not-found, and destructuring it as a vector is
 ;; the same refusal. A class that registers a method named `nth` for another interface is no Indexed: the same refusal.

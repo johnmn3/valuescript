@@ -1,6 +1,6 @@
 # //engine — the native engine as Bazel cc targets (coordinator, 2026-11-30 7:12 PM ET, John's design: "We run bazel
 # in teavm in wasm. We have to the power to target/cross-compile/native-compile anything, via bazel's cc rules").
-# One cc_binary per output of spike/chicory-selfhost/aot/build.c, the same flags, plus term/hosts/c's vs-embed; the
+# One cc_binary per output of src/engine/aot/build.c, the same flags, plus src/term/hosts/c's vs-embed; the
 # sources come from the @vs tree repo (vs/extensions.bzl). `bazel build //engine:engine --repo_env=VS_TREE=<checkout>
 # --platforms=//engine/platforms:<platform>` builds what bin/vs runs (vs, vs-aot, vs-load) and the rest of aot/out;
 # `//engine:all` adds the test drivers.
@@ -112,7 +112,7 @@ NOT_WINDOWS = select({
 })
 
 # pin.h, and cc-wasm.c as cc-wasm-boot.c's #include; cc-wasm.c reaches the aot sha256.h as
-# "../../spike/chicory-selfhost/aot/sha256.h" (in :aot_headers)
+# "../../src/engine/aot/sha256.h" (in :aot_headers)
 cc_library(
     name = "cc_wasm_headers",
     textual_hdrs = [
@@ -238,7 +238,7 @@ cc_binary(
     ("builder-ab", "test/embed/builder-ab.c"),
 ]]
 
-# ── term/hosts/c: vs-embed, the C embedder over the prebuilt wasmtime 45.0.1 c-api (term/hosts/c/build's pin) ───────
+# ── src/term/hosts/c: vs-embed, the C embedder over the prebuilt wasmtime 45.0.1 c-api (src/term/hosts/c/build's pin) ───────
 cc_binary(
     name = "vs-embed",
     srcs = ["@vs//:tree/term/hosts/c/" + f for f in [

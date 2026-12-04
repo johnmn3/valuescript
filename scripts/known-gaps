@@ -7,7 +7,7 @@ elsewhere (check-unresolved-callees, check-core-roster); this prints what they h
   .unresolved-callees     the call sites the shipped builder binds to a name-throwing stub, by class (HOST, TREE, …)
   .core-roster-unserved   the core-var roster rows no static layer serves: `no-member` rows are open defects (a call
                           RUN-TRIPs), `resolves` rows are served by a table the static layers do not read
-  test-xfail/             the red-by-design test files, by area, with the gap ids each names on its `;; gaps:` line
+  test/xfail/             the red-by-design test files, by area, with the gap ids each names on its `;; gaps:` line
 
   scripts/known-gaps            the report
   scripts/known-gaps --counts   one line per list: its totals only
@@ -58,9 +58,9 @@ GAPS = re.compile(r';;\s*gaps:\s*([^·\n]*)')
 
 
 def xfail():
-    root = os.path.join(VS, 'test-xfail')
+    root = os.path.join(VS, 'test', 'xfail')
     if not os.path.isdir(root):
-        die('test-xfail/ is missing')
+        die('test/xfail/ is missing')
     areas = defaultdict(list)
     for area in sorted(os.listdir(root)):
         d = os.path.join(root, area)
@@ -88,7 +88,7 @@ def main(argv):
     rver = Counter(v for _, v, _ in r)
     nx = sum(len(v) for v in x.values())
     gap_ids = Counter(i for files in x.values() for _, ids in files for i in ids)
-    print('KNOWN-GAPS unresolved-callees=%d (%s) · core-roster-unserved=%d (%s) · test-xfail=%d files in %d areas, %d gap ids'
+    print('KNOWN-GAPS unresolved-callees=%d (%s) · core-roster-unserved=%d (%s) · test/xfail=%d files in %d areas, %d gap ids'
           % (len(u), ' '.join('%s %d' % kv for kv in sorted(ucls.items())), len(r),
              ' '.join('%s %d' % kv for kv in sorted(rver.items())), nx, len(x), len(gap_ids)))
     if counts_only:
@@ -105,7 +105,7 @@ def main(argv):
         for name, vv, out in r:
             if vv == v:
                 print('    %-28s %s' % (name, out[:110]))
-    print('\n== test-xfail/ — red-by-design tests, by area (the ids on each file\'s `;; gaps:` line)')
+    print('\n== test/xfail/ — red-by-design tests, by area (the ids on each file\'s `;; gaps:` line)')
     for area in sorted(x):
         files = x[area]
         ids = Counter(i for _, fids in files for i in fids)

@@ -1,7 +1,7 @@
 (ns glj-grant-test
   "Grant-restricted instantiation for the glj leg: vs.toolchain.glj-grant over vs.host/check-world! (cap-p1).
    Coordinator 6:25 PM ET NEW WORK, glj only per the 7:15 PM ET re-prioritize, shaped by John's 6:24 PM ET ruling.
-   Fixtures are in test-fixtures/glj-grant/: two GOOS=wasip1 units (go1.27.3) and their grants in spawn-grant.edn.
+   Fixtures are in test/fixtures/glj-grant/: two GOOS=wasip1 units (go1.27.3) and their grants in spawn-grant.edn.
    · the mini glj unit (hello) runs under its spawn grant. The box run is in
      docs/bazel-lanes/w4-runtime-grant/evidence/hello-under-grant.log.
    · a unit touching sockets/tcp (tcp, sock_accept) is refused at instantiation, naming wasi:sockets/tcp and the
@@ -12,7 +12,7 @@
             [clojure.string :as str]
             [vs.toolchain.glj-grant :as gg]))
 
-(def units (:units (read-string (slurp "test-fixtures/glj-grant/spawn-grant.edn"))))
+(def units (:units (read-string (slurp "test/fixtures/glj-grant/spawn-grant.edn"))))
 (defn- unit [k] (get units k))
 (defn- bytes-of [k] (slurp-bytes (:module (unit k))))
 (defn- thrown [f] (try (f) :no-throw (catch :default e (assoc (ex-data e) :message (ex-message e)))))

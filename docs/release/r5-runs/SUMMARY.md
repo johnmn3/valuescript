@@ -16,6 +16,6 @@ its exit code and its wall. Box load average 14 to 167 on 8 cores during these r
 | 06b-vs-aot-warm-objects.txt | vs-aot with 521/528 objects already cached (dev tree) | first 16.1 s, second 0.038 s | `Hello, VS!` |
 | link-latency-emit-c.txt | 1brc's report: vs-aot emit-c of toolchain/link-latency.vs | compile 114.9 s, --build 8.5 s | rc 0: does not reproduce on 0345be93d3 + R3 |
 
-Caveats: the clone built term/hosts/c/vs-embed against the box's cached wasmtime C API (~/.cache/vs-hosts), and the
+Caveats: the clone built src/term/hosts/c/vs-embed against the box's cached wasmtime C API (~/.cache/vs-hosts), and the
 Clojure CLI used the box's ~/.m2 jars; both are build-side tools, not in the installer. The vs-aot rows use the
-native toolchain built in the dev tree (spike/chicory-selfhost/aot/out, `cc -o out/build build.c && out/build`).
+native toolchain built in the dev tree (src/engine/aot/out, `cc -o out/build build.c && out/build`).

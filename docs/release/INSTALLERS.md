@@ -11,7 +11,7 @@ v0.1.0 from the private repo `johnmn3/vs-lib-demo` through a `deps.edn` git coor
 
 ## The launcher: vs-aot, the universal C launcher
 
-- **Where:** `spike/chicory-selfhost/aot/vs-aot.c` (one portable C file, POSIX and Windows branches), with its loader
+- **Where:** `src/engine/aot/vs-aot.c` (one portable C file, POSIX and Windows branches), with its loader
   `vs-load.c`. It is documented in docs/chicory-selfhost/STATUS.md, "The shape: one universal launcher, a build system
   that outputs universal AOT". It came in at e5030fd514 and bea248eec7. The operator's words on 2026-11-23 were "One
   universal launcher with a build system that outputs universal aot. That runs at native speed."

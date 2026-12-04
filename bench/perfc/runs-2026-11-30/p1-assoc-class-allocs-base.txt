@@ -1,3 +1,0 @@
-# assoc_class_allocs on the base: release-2-perf @ d1d430745fdc via pair ae0d1731ee8d6a6f + its core, box vm, 2026-11-30T21:41:30Z UTC, load: 7.39 7.76 6.98
-ASSOC 1000 single-key assocs, claims by class: {3 5000, 4 2001, 5 4002, 7 1001, 8 1000}
-LIT2 1000 2-key literals, claims by class: {3 6000, 4 8001, 5 7002, 7 7001}

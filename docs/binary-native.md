@@ -78,7 +78,7 @@ None of these was a real choice: each follows from "default to Clojure" and the 
 6. **SIMD is two unfinished parts of our own tools, not a limit of wasm or C.** Verified at 4e0f32e3d0: VS's linker
    walks instructions in `lk_inext` (src/vs/kernel/wasm/boot.vs), which reads the `0xfc` and `0xfe` opcode prefixes
    and not `0xfd`, SIMD's, so a module using SIMD stops the link (`die 81`); the native lane's wasm-to-C translator
-   (spike/chicory-selfhost/emit-c/spike/modc/ModC.java) lists SIMD among the instructions it does not translate yet.
+   (src/engine/emit-c/spike/modc/ModC.java) lists SIMD among the instructions it does not translate yet.
    Both are work items. Word-at-a-time scanning needs neither and comes first.
 7. **i64 in a JS host** (operator: "A cljs or similar consumer can let it ride their runtime as a `#eve/i64` or
    something. Like we do with the rest of our types that don't have host representations. Then we give it a 2^64 impl
@@ -630,7 +630,7 @@ compile per test and move no record):
    (`enc-bin`: tag 40, the varint, the bytes by `mmap/bytes!`), `dec-value`'s tag 40 (`dec-bin`: a fresh binary of the
    run), `eve-coll?` refuses a binary.
 3. Item 11, tests: `test/vs/eve_disk_test.vs` `binary-is-eves-bytes-scalar` (the codec bytes, a two-byte varint, read
-   back, and the HAMT key hash — each value eve's JVM's, measured); `test-hosts/eve-mmap/progs/binary_disk.vs` (under
+   back, and the HAMT key hash — each value eve's JVM's, measured); `test/hosts/eve-mmap/progs/binary_disk.vs` (under
    vs-eve-host: binary → atom → value → the chunk's bytes node → spit → slurp-bytes, and the JVM's write read back) with
    its JVM half `binary_disk_jvm.clj` (run from an eve checkout); `b1_binary_test` unchanged.
 4. Item 10, the re-vendor (`python3 scripts/vendor.py sync` with `deps.edn` at eve `8e46085`): committed after the probe
@@ -757,7 +757,7 @@ refused: `Unable to resolve symbol: prog--binary--&`, 1 E row).
    jlog, fsync, crc32 and `eve.bin` in; the VS flat-io root in portable's place).
 6. The eve family minted loader-flavored (`toolchain/eve-mint`, `library`, the family replaced) by the probe image into
    a SCRATCH copy of `records/` — not a landing.
-7. Tests on the probe image, with the scratch records: (a) `test-hosts/eve-mmap/progs/binary_disk.vs` under
+7. Tests on the probe image, with the scratch records: (a) `test/hosts/eve-mmap/progs/binary_disk.vs` under
    vs-eve-host and `binary_disk_jvm.clj` both ways (VS writes, the JVM reads; the JVM writes, VS reads), `cmp` and `=`
    at every hop; `eve_disk_test`; `b1_binary`; `b1_text_utf16` 64/64; the (c) rows; `b1_text_u0001` (generation 1:
    not expected at 31/31 until round B's generation 2).

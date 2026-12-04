@@ -8,7 +8,7 @@
 ;; is specifically needed (1b37d45e:src/vs/runtime.js:5423).
 ;; Actual (VSv2, verified 2026-10-11): SIG-UNRESOLVED for `array`.
 ;;
-;; Where this file lives: test-xfail/core-census (L09's home for its red files) since 2026-10-13 (L15 round 3, the
+;; Where this file lives: test/xfail/core-census (L09's home for its red files) since 2026-10-13 (L15 round 3, the
 ;; coordinator's must-fix 5: it is L09 C11's contract file; round 2 had respelled it to alength/aget, which retired an
 ;; assertion of another work's file, master plan §2 rule 8).
 ;;

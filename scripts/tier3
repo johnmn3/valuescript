@@ -9,7 +9,7 @@
 #                rewrites .vs-test-receipt.json, a red one leaves it as it was. Its line: `VS-TEST: … fail=0 walled=0`.
 #   fixed-point  `toolchain/fixed-point run records <shipped builder> <work>`: the builder mints the universe into a copy
 #                of the records tree and every definition compares equal (`FIXED-POINT: … disagree 0 · only-a 0 · only-b 0`).
-#   build-twice  every shared host program (test-hosts/progs/*.vs) compiled twice by the shipped builder, by its own path,
+#   build-twice  every shared host program (test/hosts/progs/*.vs) compiled twice by the shipped builder, by its own path,
 #                from two scratch working directories into two scratch outputs: the two modules are byte-equal
 #                (`BUILD-TWICE: programs=<n> equal=<n>`). The source is never copied out of the tree: a program's place
 #                decides what it may require (an eve.* namespace only from VS's own trees, compose.vs lib-path). The
@@ -41,7 +41,7 @@ leg_fixed_point() {
 }
 leg_build_twice() {
   local n=0 eq=0 p a b
-  for p in test-hosts/progs/*.vs; do
+  for p in test/hosts/progs/*.vs; do
     n=$((n + 1)); a="$LOG/bt.a/$n"; b="$LOG/bt.b/$n"; mkdir -p "$a" "$b"
     (cd "$a" && "$VS/bin/vs" compile "$VS/$p" -o prog.wasm > compile.log 2>&1)
     (cd "$b" && "$VS/bin/vs" compile "$VS/$p" -o prog.wasm > compile.log 2>&1)

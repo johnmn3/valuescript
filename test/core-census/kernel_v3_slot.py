@@ -488,7 +488,7 @@ def world(paths):
             subprocess.check_call(["wat2wasm", "--enable-threads", "--enable-exceptions",
                                    os.path.join(KDIR, "program-runtime.wat"), "-o", _PR["pp"]])
         pp = _PR["pp"]
-    sys.path.insert(0, os.path.join(L.VS, "wasm-threads", "tests"))
+    sys.path.insert(0, os.path.join(L.VS, "toolchain", "wasm-threads", "tests"))
     import kernel_direct_pin_retire_threads as H
     W = H.World(kp, rp, pp, 1)
     return W, W.t[0]
