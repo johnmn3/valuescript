@@ -1,0 +1,27 @@
+;; The UP1 smoke subset: [suite label] ids of :common corpus rows covering the core language basics -
+;; arithmetic, comparison, let/loop, if/cond, fn/defn/multi-arity, apply, destructuring, list/seq access,
+;; maps, for, threading - plus two :throws rows so both verdict paths run. `run --smoke` runs only these;
+;; extract.vs reports `smoke=` (found) against `smoke-listed=` and the driver refuses a mismatch.
+[["numbers / arithmetic" "add"]
+ ["numbers / arithmetic" "subtract"]
+ ["numbers / arithmetic" "multiply"]
+ ["numbers / arithmetic" "quot"]
+ ["numbers / arithmetic" "mod"]
+ ["numbers / comparison" "less than"]
+ ["control / let & loop" "let"]
+ ["control / let & loop" "loop/recur"]
+ ["control / conditionals" "if true"]
+ ["control / conditionals" "cond"]
+ ["functions / definition" "fn literal"]
+ ["functions / definition" "defn"]
+ ["functions / definition" "multi-arity"]
+ ["functions / application" "apply"]
+ ["destructure / sequential" "basic vector"]
+ ["list / construct & predicate" "list"]
+ ["seq / access" "first of vector"]
+ ["seq / access" "rest of vector"]
+ ["seq / access" "nth out of range"]
+ ["map / assoc on nil" "assoc nil is a map"]
+ ["control / iteration" "for"]
+ ["control / threading" "->>"]
+ ["functions / arity enforcement" "fixed extra args"]]

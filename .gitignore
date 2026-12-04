@@ -64,3 +64,6 @@ __pycache__/
 
 # W4-D miniature build outputs (python.wasm copies, wasm legs) — never committed; digests live in caps.proof.edn
 /test/fixtures/build/mini/out/
+
+# the UP1 harness's default output directory (test/up1-conformance/run, BASE): its scratch and results, never committed
+/test/up1-conformance/out/

@@ -1,0 +1,297 @@
+;; UP1 conformance overlay - dispositions from John's Oct 26 2026 UP1 rulings, executed by the
+;; up1-bookkeeping lane (report: docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md).
+;; JVM answers cited per row are recorded in test/up1-conformance/receipts/finish-jvm-rows.txt
+;; (JVM Clojure 1.12.0, the ground truth for the jvm-agrees class).
+[
+  ;; c0457
+  {:suite "reader / nested syntax-quote"
+   :label "the inner template is jolt's construction code, not the JVM's seq/concat"
+   :status :excluded
+   :reason "Syntax-quote expansion text is implementation-defined. The corpus expects jolt's __sqcat/__sq1 construction code; JVM Clojure 1.12.0 answers its seq/concat/list expansion; VS's syntax-quote emits its own list-based expansion (\"(user/a (clojure.core/list (quote user/b) (clojure.core/+ 1 2)))\", measured on current main 2026-10-26), agreeing with neither. The row asserts one specific expansion text; excluded as a corpus disposition for an implementation-defined surface, per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md) (the same pattern as the HAMT iteration-order rows)."}
+  ;; c0458
+  {:suite "reader / nested syntax-quote"
+   :label "a quoted template is that same construction code"
+   :status :excluded
+   :reason "Syntax-quote expansion text is implementation-defined. The corpus expects jolt's __sqcat/__sq1 construction code; JVM Clojure 1.12.0 answers its seq/concat/list expansion; VS's syntax-quote emits its own list-based expansion (\"(list (quote user/a) b)\", measured on current main 2026-10-26), agreeing with neither. The row asserts one specific expansion text; excluded as a corpus disposition for an implementation-defined surface, per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md) (the same pattern as the HAMT iteration-order rows)."}
+  ;; c0814
+  {:suite "destructure / primitives reject patterns"
+   :label "loop* pattern"
+   :status :excluded
+   :reason "Clojure refuses this form at compile time: loop* does not accept a destructuring binding vector. VS refuses the same form at compile time with its generic unsupported-form diagnostic (the analyzer has no loop* rule for that binding shape). The harness refusal registry deliberately excludes generic diagnostics - they also fire when VS fails a form for its own reasons - so the row is dispositioned here: the compile-time refusal the row tests is the behavior VS has. Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c0939
+  {:suite "forms / fn"
+   :label "no param vector"
+   :status :excluded
+   :reason "Clojure refuses (fn* foo) at compile time: fn* requires a parameter vector. VS refuses the same form at compile time with its generic unsupported-form diagnostic. The harness refusal registry deliberately excludes generic diagnostics - they also fire when VS fails a form for its own reasons - so the row is dispositioned here: the compile-time refusal the row tests is the behavior VS has. Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c1469
+  {:suite "host-interop / reader-feature toggle"
+   :label "features default to jolt+default"
+   :status :excluded
+   :reason "The row's form references __reader-features, a symbol that resolves in no Clojure runtime: JVM Clojure 1.12.0 throws RuntimeException \"Unable to resolve symbol: __reader-features in this context\" at run time, and VS refuses the same symbol at compile time with the same diagnostic (measured on current main, 2026-10-26). The :throws outcome agrees; only the refusal stage differs. The harness refusal registry excludes the symbol-resolution diagnostic because it also fires for unported core names (see c2738), so the row is dispositioned here. Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c1470
+  {:suite "host-interop / reader-feature toggle"
+   :label "set + read back"
+   :status :excluded
+   :reason "The row's form references __reader-features, a symbol that resolves in no Clojure runtime: JVM Clojure 1.12.0 throws RuntimeException \"Unable to resolve symbol: __reader-features in this context\" at run time, and VS refuses the same symbol at compile time with the same diagnostic (measured on current main, 2026-10-26). The :throws outcome agrees; only the refusal stage differs. The harness refusal registry excludes the symbol-resolution diagnostic because it also fires for unported core names (see c2738), so the row is dispositioned here. Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c1471
+  {:suite "host-interop / reader-feature toggle"
+   :label "restore returns to default"
+   :status :excluded
+   :reason "The row's form references __reader-features, a symbol that resolves in no Clojure runtime: JVM Clojure 1.12.0 throws RuntimeException \"Unable to resolve symbol: __reader-features in this context\" at run time, and VS refuses the same symbol at compile time with the same diagnostic (measured on current main, 2026-10-26). The :throws outcome agrees; only the refusal stage differs. The harness refusal registry excludes the symbol-resolution diagnostic because it also fires for unported core names (see c2738), so the row is dispositioned here. Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c1560
+  {:suite "reader / digit separators"
+   :label "underscores group a long decimal"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 1_000_000\"); the corpus expects \"1000000\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1561
+  {:suite "reader / digit separators"
+   :label "a run of underscores is one separator"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 5_______2\"); the corpus expects \"52\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1562
+  {:suite "reader / digit separators"
+   :label "a separator survives a leading sign"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: -1_000\"); the corpus expects \"[-1000 1000]\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1563
+  {:suite "reader / digit separators"
+   :label "hex groups by nibble"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 0xFF_FF\"); the corpus expects \"65535\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1564
+  {:suite "reader / digit separators"
+   :label "octal keeps its leading zero"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 0_52\"); the corpus expects \"42\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1565
+  {:suite "reader / digit separators"
+   :label "a radix literal groups its digits"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 36rR_Z\"); the corpus expects \"1007\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1566
+  {:suite "reader / digit separators"
+   :label "both sides of a decimal point group"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 1_0.5_5\"); the corpus expects \"10.55\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1567
+  {:suite "reader / digit separators"
+   :label "mantissa and exponent group independently"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 1_0e1_0\"); the corpus expects \"1.0E11\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1568
+  {:suite "reader / digit separators"
+   :label "a bigint suffix follows a grouped literal"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 3_000N\"); the corpus expects \"3000N\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1569
+  {:suite "reader / digit separators"
+   :label "a ratio groups either side"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"Invalid number: 1_0/3\"); the corpus expects \"10/3\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1681
+  {:suite "io / cold tagged types via print-method"
+   :label "transient vector"
+   :status :excluded
+   :reason "The compared value is a #object[clojure.lang.PersistentVector$TransientVector ...] rendering embedding a per-process identity hash - the JVM receipt's own reading of this row carries a different address than the corpus expectation, so no stable expectation exists on any runtime. Excluded per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); readings recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c1682
+  {:suite "io / cold tagged types via print-method"
+   :label "transient map"
+   :status :excluded
+   :reason "The compared value is a #object[clojure.lang.PersistentArrayMap$TransientArrayMap ...] rendering embedding a per-process identity hash - the JVM receipt's own reading of this row carries a different address than the corpus expectation, so no stable expectation exists on any runtime. Excluded per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); readings recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2261
+  {:suite "core / with-open"
+   :label "body result"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.IllegalArgumentException (\"No matching field found: close for class clojure.lang.PersistentArrayMap\"); the corpus expects \":r\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2262
+  {:suite "core / with-open"
+   :label "close runs"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.IllegalArgumentException (\"No matching field found: close for class clojure.lang.PersistentArrayMap\"); the corpus expects \"[:closed]\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2264
+  {:suite "core / with-open"
+   :label "nested close order"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.IllegalArgumentException (\"No matching field found: close for class clojure.lang.PersistentArrayMap\"); the corpus expects \"[:inner :outer]\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2266
+  {:suite "core / with-open"
+   :label "binding visible"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.IllegalArgumentException (\"No matching field found: close for class clojure.lang.PersistentArrayMap\"); the corpus expects \"5\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2269
+  {:suite "core / with-precision"
+   :label "rounding arg accepted"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.IllegalArgumentException (\"Malformed member expression\"); the corpus expects \"1.5\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2299
+  {:suite "multimethods / hierarchies"
+   :label "explicit :hierarchy"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.ClassCastException (\"class clojure.lang.PersistentArrayMap cannot be cast to class clojure.lang.IRef (clojure.lang.PersistentArrayMap and clojure.lang.IRef ar...\"); the corpus expects \"\\\"a\\\"\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2359
+  {:suite "namespaces / unified alias store"
+   :label "require :as registers the alias"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws clojure.lang.ArityException (\"Wrong number of args (0) passed to: clojure.core/ns-aliases\"); the corpus expects \"1\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2362
+  {:suite "namespaces / unified alias store"
+   :label "alias fn visible to ns-aliases"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws clojure.lang.ArityException (\"Wrong number of args (0) passed to: clojure.core/ns-aliases\"); the corpus expects \"true\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2363
+  {:suite "namespaces / unified alias store"
+   :label "ns-unalias removes both views"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws clojure.lang.ArityException (\"Wrong number of args (0) passed to: clojure.core/ns-aliases\"); the corpus expects \"[0 false]\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c2738
+  {:suite "vars / cached reference stays correct"
+   :label "unknown symbol nested in a let body throws"
+   :status :excluded
+   :reason "The row tests Clojure's compile-time refusal of an unresolvable symbol inside a let body. VS refuses the same form at compile time (Unable to resolve symbol: bogus-head in this context). The harness refusal registry excludes the symbol-resolution diagnostic because it also fires for unported core names, where an unresolved name is a VS gap rather than a deliberate refusal - so the row is dispositioned here: the refusal is the behavior the row tests. Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c3694
+  {:suite "io / slurp, spit, printf, flush (host-classified)"
+   :label "slurp content"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.io.FileNotFoundException (\"README.md (No such file or directory)\"); the corpus expects \"true\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c4103
+  {:suite "untested / typed coercion views"
+   :label "bytes view"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.ClassCastException (\"class clojure.lang.PersistentVector cannot be cast to class [B (clojure.lang.PersistentVector is in unnamed module of loader 'app'; [B is...\"); the corpus expects \"true\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c4378
+  {:suite "integer-box-model / narrow int class collapses to Long"
+   :label "bigint of a small value collapses"
+   :status :excluded
+   :reason "The row asserts JVM integer box classes: (class (bigint 21)) must be java.lang.Long and (bigint 21) must not be a BigInt. VS's number tower has one integer class by design; there is no Long/BigInt class distinction to assert. Excluded per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c4390
+  {:suite "untested / JVM-shape stubs (documented jolt behavior)"
+   :label "construct-proxy throws"
+   :status :excluded
+   :reason "JVM-shape proxy stub: in Clojure, construct-proxy resolves and the call throws at run time; VS has no proxy machinery and refuses the unresolvable name at compile time. The :throws outcome the row tests agrees; the mechanism differs by design (no JVM proxy surface in VS), and the harness refusal registry excludes the resolution diagnostic (see c2738). Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c4391
+  {:suite "untested / JVM-shape stubs (documented jolt behavior)"
+   :label "get-proxy-class throws"
+   :status :excluded
+   :reason "JVM-shape proxy stub: in Clojure, get-proxy-class resolves and the call throws at run time; VS has no proxy machinery and refuses the unresolvable name at compile time. The :throws outcome the row tests agrees; the mechanism differs by design (no JVM proxy surface in VS), and the harness refusal registry excludes the resolution diagnostic (see c2738). Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c4392
+  {:suite "untested / JVM-shape stubs (documented jolt behavior)"
+   :label "init-proxy"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NullPointerException (\"Cannot invoke \\\"clojure.lang.IProxy.__initClojureFnMappings(clojure.lang.IPersistentMap)\\\" because \\\"proxy\\\" is null\"); the corpus expects \"nil\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c4393
+  {:suite "untested / JVM-shape stubs (documented jolt behavior)"
+   :label "update-proxy"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NullPointerException (\"Cannot invoke \\\"clojure.lang.IProxy.__updateClojureFnMappings(clojure.lang.IPersistentMap)\\\" because \\\"proxy\\\" is null\"); the corpus expects \"nil\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c4410
+  {:suite "untested / JVM-shape stubs (documented jolt behavior)"
+   :label "iterator-seq"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.ClassCastException (\"class clojure.lang.PersistentVector cannot be cast to class java.util.Iterator (clojure.lang.PersistentVector is in unnamed module of loa...\"); the corpus expects \"(quote (1 2))\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c4418
+  {:suite "untested / protocols: extend + extends?"
+   :label "extend registers"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.ClassCastException (\"class clojure.lang.Symbol cannot be cast to class java.lang.Class (clojure.lang.Symbol is in unnamed module of loader 'app'; java.lang.Cl...\"); the corpus expects \":str\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c4419
+  {:suite "untested / protocols: extend + extends?"
+   :label "extend two methods"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.ClassCastException (\"class clojure.lang.Symbol cannot be cast to class java.lang.Class (clojure.lang.Symbol is in unnamed module of loader 'app'; java.lang.Cl...\"); the corpus expects \"[1 2]\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c5652
+  {:suite "conformance / hamt-order"
+   :label "zipmap 12 entries hash-iteration order"
+   :status :excluded
+   :reason "The row asserts one exact iteration order for a hash collection. Iteration order of hash maps and sets is implementation-defined - it follows the runtime's hash placement - and VS's HAMT order differs from JVM Clojure's hash order. Corpus disposition, not a product bug, per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c5653
+  {:suite "conformance / stage3"
+   :label "all sets hash-ordered: (seq (conj #{} 3 1 2))"
+   :status :excluded
+   :reason "The row asserts one exact iteration order for a hash collection. Iteration order of hash maps and sets is implementation-defined - it follows the runtime's hash placement - and VS's HAMT order differs from JVM Clojure's hash order. Corpus disposition, not a product bug, per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c5654
+  {:suite "conformance / stage3"
+   :label "hash-map always hash-ordered"
+   :status :excluded
+   :reason "The row asserts one exact iteration order for a hash collection. Iteration order of hash maps and sets is implementation-defined - it follows the runtime's hash placement - and VS's HAMT order differs from JVM Clojure's hash order. Corpus disposition, not a product bug, per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c5729
+  {:suite "reader / radix N suffix"
+   :label "2r1010N reads as integer 10"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NumberFormatException (\"For input string: \\\"1010N\\\" under radix 2\"); the corpus expects \"10\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c5797
+  {:suite "macros / vswap! divergence"
+   :label "vswap! is a macro on JVM, fn on jolt"
+   :status :re-expect
+   :expected "true"
+   :reason "JVM Clojure 1.12.0 answers true; the corpus expects false (hardcoded in classify-reds.py as a JVM3 row). VS agrees with the JVM. Re-expect to the JVM answer per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c5891
+  {:suite "concurrency-model / compare-and-set!"
+   :label "identity mismatch on equal values fails"
+   :status :excluded
+   :reason "The row asserts CAS by identity: compare-and-set! with an equal-but-not-identical expected value must fail. VS compares by value under strong equality (the kernel CAS compares the value's digest band), so the swap succeeds. The test forbids the value semantics VS is built on; excluded per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c5893
+  {:suite "reader-model / read-eval"
+   :label "#= evaluates under read-string"
+   :status :excluded
+   :reason "The row asserts JVM read-time eval: read-string of \"#=(+ 1 2)\" evaluates the form. VS refuses read-time eval by design, as ClojureScript does - there is no *read-eval* eval surface. The test requires a JVM-only reader feature VS deliberately does not provide; excluded per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c5902
+  {:suite "permissive / keys on pair vector"
+   :label "keys works on vector of pairs"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.ClassCastException (\"class clojure.lang.PersistentVector cannot be cast to class java.util.Map$Entry (clojure.lang.PersistentVector is in unnamed module of lo...\"); the corpus expects \"[:a :b]\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+  ;; c6008
+  {:suite "numbers / unsigned string conversions"
+   :label "a negative long takes the narrowest width holding it"
+   :status :re-expect
+   :expected "[\"ffffffffffffffff\" \"FFFFFFFFFFFFFF01\" \"1777777777777777777777\" \"ffffffffffffff00\" \"fffffffffffffed4\"]"
+   :reason "JVM Clojure's format follows the JDK: a negative long formats at full 64-bit width. The corpus expects jolt's narrowest-width renderings; VS follows the JDK, as JVM Clojure does (verified on current main 2026-10-26: VS answers exactly the vector re-expected here). Re-expect to the JDK answers per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c6164
+  {:suite "maps / array-map 1.13"
+   :label "into {} promotes to hash at 9 entries even with keyword keys"
+   :status :excluded
+   :reason "The row asserts one exact iteration order for a hash collection. Iteration order of hash maps and sets is implementation-defined - it follows the runtime's hash placement - and VS's HAMT order differs from JVM Clojure's hash order. Corpus disposition, not a product bug, per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c6165
+  {:suite "maps / array-map 1.13"
+   :label "zipmap promotes to hash at 9 entries"
+   :status :excluded
+   :reason "The row asserts one exact iteration order for a hash collection. Iteration order of hash maps and sets is implementation-defined - it follows the runtime's hash placement - and VS's HAMT order differs from JVM Clojure's hash order. Corpus disposition, not a product bug, per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c6167
+  {:suite "maps / array-map 1.13"
+   :label "transient assoc! promotes at capacity regardless of key type"
+   :status :excluded
+   :reason "The row asserts one exact iteration order for a hash collection. Iteration order of hash maps and sets is implementation-defined - it follows the runtime's hash placement - and VS's HAMT order differs from JVM Clojure's hash order. Corpus disposition, not a product bug, per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md)."}
+  ;; c6304
+  {:suite "protocols / satisfies?"
+   :label "satisfies? on a class or interface answers instance?"
+   :status :re-expect
+   :expected :throws
+   :reason "JVM Clojure 1.12.0 (ground truth) throws java.lang.NullPointerException (\"Cannot invoke \\\"java.lang.Class.isInstance(Object)\\\" because \\\"c\\\" is null\"); the corpus expects \"[true false true false]\" instead. VS throws as the JVM does. Re-expect :throws per the Oct 26 2026 disposition (John's UP1 rulings; lane report docs/port-gap-closure/coordination/reports/up1-bookkeeping-2026-10-26.md); JVM answer recorded in test/up1-conformance/receipts/finish-jvm-rows.txt."}
+]

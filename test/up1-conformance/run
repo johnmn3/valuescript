@@ -1,0 +1,405 @@
+#!/usr/bin/env bash
+# run - the UP1 conformance harness: Jolt's corpus (vendor/jolt-conformance/corpus.edn) against ValueScript.
+#
+#   test/up1-conformance/run [--smoke | --all | --selftest] [--match <ERE>] [--ids <ids>] [--jobs <n>] [--out <dir>]
+#                            [--keep] [--receipt <file>] [--check-receipt <file>]
+#
+#   --match <ERE> selects rows whose "suite :: label" matches; --ids selects rows by case id (c0083 …), given as a file
+#   (each line's first tab-separated column: a receipt or a triage table works) or as the ids themselves, comma- or
+#   space-separated.
+#
+# THE FLOW, one row from edn to verdict:
+#   1. SELF-TEST. Unless the mode is --selftest itself, selftest.edn (synthetic rows that each name the verdict the
+#      harness must give) runs first through steps 2-4; any disagreement stops the run before a corpus number is
+#      printed (exit 3).
+#   2. EXTRACT. extract.vs - compiled with `vs compile`, run under wasmtime with a work directory preopened at `/`
+#      - reads the corpus with VS's own reader, applies the overlay
+#      (vendor/jolt-conformance-overlay/corpus.edn.d/exclusions.edn: :excluded rows skip, :re-expect rows take the
+#      overlay's :expected), keeps :portability :common, splits each :actual at its top-level forms (hoisting a
+#      top-level `do`), and writes one program per case: case-helpers.vs, the hoisted forms verbatim, the value
+#      form and the :expected form each evaluated inside try, and a call to user/up1-report. Every row also gets a
+#      manifest.tsv line; :jvm rows and rows with no :portability are recorded as skipped and never compiled.
+#   3. COMPILE + RUN, per case, in a scratch directory of its own: `vs compile` (scripts/vs-wasm-leg --cli
+#      compile - bin/vs's own entry; over the minimal core, windowed past the threshold, exactly as `vs test`
+#      compiles), then the linked module under `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y
+#      -W max-wasm-stack=67108864 --dir <scratch>::/`, each bounded by timeout. Cases run --jobs at a time; every
+#      case is its own process, so a trap or trip in one cannot touch another.
+#   4. VERDICT, from the case's own output. The program prints `UP1-VERDICT <kind>`: value-equality `=` between
+#      :actual and :expected (the corpus contract, SPEC.md "Row schema" - never printed form), or for an :expected
+#      of :throws, whether evaluating :actual raised. When the program cannot print a verdict the driver names
+#      why: an uncaught top-level `throw` (RUN-TRIP form <k> throw: a raise, so a pass on a :throws row), a
+#      named trip (RUN-TRIP form <k> <name>: a crash, never a raise), a wasm trap, a timeout, a compile that
+#      gapped (V <form> 0 ...) or tripped (X <stage> ...). A :throws pass's detail names what was raised.
+#
+# VERDICTS (results.tsv column 2):
+#   pass
+#   fail-value  fail-threw  fail-nothrow  compare-threw  expected-threw        (the program ran and printed it)
+#   compile-gap  compile-trip  compile-trap  compile-timeout  compile-nooutput  (no program to run)
+#   run-trip  run-trap  run-invalid  run-timeout  run-noverdict              (the program died before a verdict)
+#   skip:jvm  skip:no-portability  skip:overlay-excluded  harness:unscannable-actual  harness:unscannable-expected
+#
+# OUTPUT (--out, default test/up1-conformance/out/<mode>; out/ is git-ignored):
+#   results.tsv   id verdict detail suite label features - one line per corpus row, in corpus order (features:
+#                 upstream profile.edn's non-portable features for the row, or -; such :common rows still run)
+#   summary.txt   the counts; its last line is the `UP1:` summary line also printed on stdout
+#   timing.tsv    id verdict compile_ms run_ms suite - every row that ran: each step's wall time (the perf gate's input)
+#   timing-summary.txt  the run's timing by top-level suite and in total, and its wall clock (`UP1-TIMING:` line)
+#   report.txt    the counts by verdict and by detail (the reds, grouped; a lifted closure's cid clo-<16 hex>
+#                 reads clo-* so one trap family groups as one row)
+#   run/<id>/     each case's program, compile and run logs (binaries removed unless --keep)
+#
+# RECEIPTS: --receipt <file> writes `id verdict suite label` per row (the comparable record); --check-receipt
+#   <file> compares this run's verdicts with one, row by row, and exits 1 on any difference.
+#
+# ENVIRONMENT: UP1_COMPILE_TIMEOUT (s, default 60), UP1_RUN_TIMEOUT (s, default 30), WASMTIME_BIN. VS_REPL=1 compiles
+#   every case (and extract.vs) in THE REPL MODE (scripts/vs-wasm-leg: the REPL's engine carried, so eval,
+#   load-string, macroexpand run) — how UP1 C2 measures the eval rows, which a static artifact answers with
+#   UnsupportedOperationException by the operator's ruling of 2026-10-06; the default is the static artifact.
+#
+# EXIT: 0 the run completed (whatever its reds) · 1 a receipt check differed · 2 usage · 3 the self-test
+#   disagreed · 4 the extractor refused (an overlay problem) or could not run.
+set -uo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+SELF="$HERE/run"
+LEG="$ROOT/scripts/vs-wasm-leg"
+WASMTIME="${WASMTIME_BIN:-wasmtime}"
+CORPUS="$ROOT/vendor/jolt-conformance/corpus.edn"
+OVERLAY="$ROOT/vendor/jolt-conformance-overlay/corpus.edn.d/exclusions.edn"
+PROFILE="$ROOT/vendor/jolt-conformance/test-conformance/profile.edn"
+CT="${UP1_COMPILE_TIMEOUT:-60}"
+RT="${UP1_RUN_TIMEOUT:-30}"
+WFLAGS=(-W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864)
+# the forms case-helpers.vs puts in front of a case's own: a gap's form index is read against them
+HELPER_FORMS="$(grep -c '^(defn ' "$HERE/case-helpers.vs")"
+
+die() { echo "up1: $1" >&2; exit "${2:-2}"; }
+one_line() { tr '\t\n\r' '   ' | sed -E 's/ +/ /g; s/^ //; s/ $//' | cut -c1-300; }
+
+# refusal_credit <compile-trip detail>: the deliberate-refusal registry. A compile-time refusal is
+# credited as a raise on an :expected :throws row ONLY when the trip's diagnostic is one of these
+# messages — each is emitted at exactly one compiler site, and only as the refusal of the condition
+# it names, mirroring Clojure's own compile-time refusal of the same form:
+#   "Cannot recur across try"            analyzer.vs — recur legality: a recur crossing a try
+#   "Can only recur from tail position"  analyzer.vs — recur legality: a recur outside a tail position
+#   "Duplicate case test constant:"      macros.vs — case expansion: a constant named by two clauses
+#   "Unrecognized date/time syntax:"     reader.vs — an #inst literal off the timestamp grammar
+#   "Invalid number:"                    core.vs (num-read-string) — a numeral token off Clojure's
+#                                        number grammar; the JVM's LispReader throws
+#                                        NumberFormatException with this same message at read time
+# Generic compiler failures are never credited: "unsupported form ..." and "Unable to resolve
+# symbol: ..." also fire when VS fails a form for its own reasons (an unported form, an unported
+# core name), which is the confusion the credit must not make. Rows they strand are dispositioned
+# in the overlay instead, with the reason recorded (README, "Known limits").
+refusal_credit() {
+  case "$1" in
+    "Cannot recur across try"* | "Can only recur from tail position"* | \
+    "Duplicate case test constant:"* | "Unrecognized date/time syntax:"* | \
+    "Invalid number:"*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# ── one case (internal: xargs calls `run --one <id>` with UP1_OUT exported) ──────────────────────────────────
+# writes $UP1_OUT/res/<id>.tsv: id verdict detail
+one_case() {
+  local id="$1" out="$UP1_OUT" d crc rrc verdict="" detail="" line expect hoisted f where t0 cms=- rms=- pre=0 total
+  d="$out/run/$id"; rm -rf "$d"; mkdir -p "$d/tmp"
+  cp "$out/work/cases/$id.vs" "$d/case.vs"
+  line="$(grep -m1 "^$id"$'\t' "$out/work/manifest.tsv")"
+  expect="$(printf '%s' "$line" | cut -f4)"; hoisted="$(printf '%s' "$line" | cut -f5)"
+  # each step's wall time in ms ($EPOCHREALTIME has six decimals; the dot dropped is microseconds)
+  t0=$EPOCHREALTIME
+  ( cd "$d" && timeout "$CT" bash "$LEG" --cli compile case.vs ) > "$d/compile.log" 2>&1; crc=$?
+  cms=$(( (${EPOCHREALTIME/./} - ${t0/./}) / 1000 ))
+  # the forms a composed prelude puts in front of the case — a library a top-level require composes, THE REPL MODE's
+  # engine (VS_REPL=1; UP1 C2): the compile's read receipt (its first line: the composed source's form count) less the
+  # case's own forms (case-helpers.vs, the hoisted forms, the value / expected / report trailer). The form indexes the
+  # compile and the run name count from the prelude's first form; 0 when nothing is composed, so they read as before
+  total="$(head -1 "$d/compile.log" 2>/dev/null)"
+  case "$total" in ''|*[!0-9]*) ;; *) pre=$(( total - (HELPER_FORMS + hoisted + 3) )); [ "$pre" -ge 0 ] || pre=0 ;; esac
+  if [ "$crc" != 0 ] || [ ! -f "$d/case.wasm" ]; then
+    if [ "$crc" = 124 ]; then
+      verdict=compile-timeout; detail="${CT}s"
+    elif [ "$crc" = 77 ]; then
+      verdict=compile-gap
+      line="$(grep -m1 -E '^V [0-9]+ 0 ' "$d/compile.log")"
+      f="$(printf '%s' "$line" | cut -d' ' -f2)"
+      where=trailer
+      if [ -n "$f" ]; then
+        f=$((f - pre))
+        if [ "$f" -lt "$HELPER_FORMS" ]; then where=helpers
+        elif [ "$f" -lt $((HELPER_FORMS + hoisted)) ]; then where=actual
+        elif [ "$f" = $((HELPER_FORMS + hoisted)) ]; then where=actual
+        elif [ "$f" = $((HELPER_FORMS + hoisted + 1)) ]; then where=expected
+        fi
+      fi
+      detail="$where: $(printf '%s' "$line" | cut -d' ' -f5-)"
+    elif [ "$crc" = 75 ]; then
+      verdict=compile-trip
+      detail="$(grep -m1 -E '^X ' "$d/compile.log" | cut -d' ' -f5-)"
+      # an :expected :throws row whose :actual the compiler refuses with a registered deliberate
+      # refusal diagnostic is credited as the raise the JVM oracle counts (its CompilerException)
+      if [ "$expect" = throws ] && refusal_credit "$detail"; then
+        verdict=pass
+        detail="raised (compile refusal): $detail"
+      fi
+    elif [ "$crc" = 0 ]; then
+      verdict=compile-nooutput
+    else
+      verdict=compile-trap
+      detail="rc $crc: $(grep -m1 -oE 'wasm trap: .*|Error: .*' "$d/compile.log")"
+    fi
+    # attribution: does the :expected form compile alone? (value rows; gaps already carry their form)
+    if [ "$verdict" != compile-gap ] && [ -f "$out/work/cases/$id.exp.vs" ]; then
+      mkdir -p "$d/exp"; cp "$out/work/cases/$id.exp.vs" "$d/exp/exp.vs"
+      if ( cd "$d/exp" && timeout "$CT" bash "$LEG" --cli compile exp.vs ) > "$d/exp/compile.log" 2>&1 \
+          && [ -f "$d/exp/exp.wasm" ]; then
+        detail="actual: $detail"
+      else
+        detail="expected: $detail"
+      fi
+      rm -f "$d/exp/exp.wasm" "$d/exp/exp.names"
+    fi
+  else
+    t0=$EPOCHREALTIME
+    ( cd "$d" && ulimit -f 8192 && timeout "$RT" "$WASMTIME" run "${WFLAGS[@]}" --dir "$d::/" case.wasm ) \
+      > "$d/run.out" 2> "$d/run.err"; rrc=$?
+    rms=$(( (${EPOCHREALTIME/./} - ${t0/./}) / 1000 ))
+    line="$(grep -m1 '^UP1-VERDICT ' "$d/run.out")"
+    if [ -n "$line" ]; then
+      verdict="${line#UP1-VERDICT }"
+      if [ "$verdict" = pass ]; then
+        # a :throws pass names what was raised (case-helpers.vs UP1-RAISED), so the green can be audited
+        detail="$(grep -m1 '^UP1-RAISED ' "$d/run.out" | sed 's/^UP1-RAISED /raised: /')"
+      else
+        detail="$(grep -m1 '^UP1-ACTUAL ' "$d/run.out" | sed 's/^UP1-ACTUAL //') vs $(grep -m1 '^UP1-EXPECTED ' "$d/run.out" | sed 's/^UP1-EXPECTED //')"
+      fi
+      [ "$rrc" = 0 ] || detail="${detail:+$detail; }rc $rrc after the verdict"
+    elif line="$(grep -m1 -E '^RUN-TRIP form [0-9]+ throw( |$)' "$d/run.err")"; [ -n "$line" ]; then
+      # an uncaught `throw` reached the top level. It is the row's raise only from one of the row's own hoisted
+      # forms ([HELPER_FORMS, HELPER_FORMS + hoisted)); from anywhere else it is the harness's, and named so
+      f=$(( $(printf '%s' "$line" | cut -d' ' -f3) - pre ))
+      if [ "$f" -ge "$HELPER_FORMS" ] && [ "$f" -lt $((HELPER_FORMS + hoisted)) ]; then
+        if [ "$expect" = throws ]; then verdict=pass; detail="raised (uncaught): ${line#RUN-TRIP }"
+        else verdict=fail-threw; detail="uncaught: ${line#RUN-TRIP }"; fi
+      else
+        verdict=run-trip; detail="throw outside the row's forms: ${line#RUN-TRIP }"
+      fi
+    elif line="$(grep -m1 '^RUN-TRIP ' "$d/run.err")"; [ -n "$line" ]; then
+      verdict=run-trip; detail="$(printf '%s' "$line" | sed -E 's/^RUN-TRIP form [0-9]+ //')"
+    elif [ "$rrc" = 124 ]; then
+      verdict=run-timeout; detail="${RT}s"
+    elif grep -q 'WebAssembly translation error' "$d/run.err"; then
+      verdict=run-invalid; detail="$(grep -m1 -oE 'Invalid input WebAssembly code at offset [0-9]+: .*' "$d/run.err")"
+    elif [ "$rrc" = 134 ] || grep -q 'wasm trap' "$d/run.err"; then
+      verdict=run-trap
+      # the trap and its innermost frames, named through the program's own names file
+      local msg frames
+      msg="$(grep -m1 -oE 'wasm trap: .*' "$d/run.err" | sed 's/^wasm trap: //')"
+      frames="$(grep -E '^ +[0-9]+: +0x[0-9a-f]+ - ' "$d/run.err" | head -3 | grep -oE 'wasm function [0-9]+' \
+        | grep -oE '[0-9]+' | while read -r k; do awk -F'\t' -v k="$k" '$1==k{print $2; f=1; exit} END{if(!f) print "fn" k}' "$d/case.names"; done | paste -sd'<')"
+      detail="$msg${frames:+ @ $frames}"
+    else
+      verdict=run-noverdict; detail="rc $rrc"
+    fi
+  fi
+  [ "${UP1_KEEP:-0}" = 1 ] || rm -f "$d/case.wasm" "$d/case.names"
+  printf '%s\t%s\t%s\t%s\t%s\n' "$id" "$verdict" "$(printf '%s' "$detail" | one_line)" "$cms" "$rms" > "$out/res/$id.tsv"
+}
+
+if [ "${1:-}" = --one ]; then shift; one_case "$1"; exit 0; fi
+
+# ── the run ───────────────────────────────────────────────────────────────────────────────────────────────
+MODE=all; MATCH=""; IDS=""; JOBS="$(nproc 2>/dev/null || echo 2)"; OUT=""; KEEP=0; RECEIPT=""; CHECK=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --smoke)         MODE=smoke ;;
+    --all)           MODE=all ;;
+    --selftest)      MODE=selftest ;;
+    --match)         shift; MATCH="${1:?--match needs an ERE}" ;;
+    --ids)           shift; IDS="${1:?--ids needs a file or a list of case ids}" ;;
+    --jobs)          shift; JOBS="${1:?--jobs needs a number}" ;;
+    --out)           shift; OUT="${1:?--out needs a directory}" ;;
+    --keep)          KEEP=1 ;;
+    --receipt)       shift; RECEIPT="${1:?--receipt needs a file}" ;;
+    --check-receipt) shift; CHECK="${1:?--check-receipt needs a file}" ;;
+    -h|--help)       sed -n '2,/^set -uo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 0 ;;
+    *)               die "unknown argument '$1' (see --help)" 2 ;;
+  esac
+  shift
+done
+command -v "$WASMTIME" >/dev/null 2>&1 || die "wasmtime absent ($WASMTIME)" 4
+[ -f "$CORPUS" ] || die "no corpus at $CORPUS" 4
+
+# extract <out> <corpus-file> [overlay-file|-]: the work directory, the extractor's run, its tally line on stdout.
+# The overlay dispositions belong to the vendored corpus; the self-test's synthetic corpus contains none of
+# its rows, so the self-test extract passes "-" (an empty overlay) - with the production overlay in place
+# every entry is stale against selftest.edn and the extractor refuses the run before any corpus number.
+extract() {
+  local out="$1" corpus="$2" ovl="${3:-$OVERLAY}" w line
+  w="$out/work"; rm -rf "$out"; mkdir -p "$w/cases" "$out/res" "$out/run"
+  cp "$corpus" "$w/corpus.edn"
+  if [ "$ovl" != "-" ] && [ -f "$ovl" ]; then cp "$ovl" "$w/exclusions.edn"; else printf '[]\n' > "$w/exclusions.edn"; fi
+  cp "$HERE/smoke.edn" "$w/smoke.edn"; cp "$HERE/case-helpers.vs" "$w/case-helpers.vs"
+  cp "$PROFILE" "$w/profile.edn"
+  cp "$HERE/extract.vs" "$out/extract.vs"
+  ( cd "$out" && timeout "$CT" bash "$LEG" --cli compile extract.vs ) > "$out/extract.compile.log" 2>&1 \
+    && [ -f "$out/extract.wasm" ] || { cat "$out/extract.compile.log" >&2; die "extract.vs did not compile" 4; }
+  ( cd "$w" && timeout 300 "$WASMTIME" run "${WFLAGS[@]}" --dir "$w::/" "$out/extract.wasm" ) \
+    > "$out/extract.log" 2>&1
+  if grep -q '^UP1-EXTRACT-ERROR' "$out/extract.log"; then
+    grep '^UP1-EXTRACT-ERROR' "$out/extract.log" >&2; die "the extractor refused the overlay" 4
+  fi
+  line="$(grep -m1 '^UP1-EXTRACT ' "$out/extract.log")"
+  [ -n "$line" ] || { tail -20 "$out/extract.log" >&2; die "the extractor printed no tally" 4; }
+  printf '%s\n' "$line"
+}
+
+# run_cases <out> <id…on stdin>
+run_cases() {
+  local out="$1"
+  UP1_OUT="$out" UP1_KEEP="$KEEP" UP1_COMPILE_TIMEOUT="$CT" UP1_RUN_TIMEOUT="$RT" WASMTIME_BIN="$WASMTIME" \
+    xargs -P "$JOBS" -n 1 bash "$SELF" --one
+}
+
+# collate <out>: results.tsv in corpus order - every manifest row, run or not: id verdict detail suite label features;
+# timing.tsv - every row that ran: id verdict compile_ms run_ms suite (run_ms - when nothing linked to run)
+collate() {
+  local out="$1"
+  awk -F'\t' -v res="$out/res" -v tim="$out/timing.tsv" 'BEGIN{OFS="\t"; print "id", "verdict", "compile_ms", "run_ms", "suite" > tim}
+    { id=$1; disp=$2; v=disp; det=$10
+      if (disp ~ /^run/) { f=res "/" id ".tsv"; v="missing"; det="no result"
+        if ((getline l < f) > 0) { split(l, a, "\t"); v=a[2]; det=a[3]
+          if (a[4] != "") print id, v, a[4], a[5], $7 > tim } close(f) }
+      print id, v, det, $7, $8, $9 }' "$out/work/manifest.tsv" > "$out/results.tsv"
+}
+
+# ── 1. the self-test ────────────────────────────────────────────────────────────────────────────────────────
+selftest() {
+  local out="$1" t bad
+  t="$(extract "$out" "$HERE/selftest.edn" -)" || exit $?
+  awk -F'\t' '$2 ~ /^run/ {print $1}' "$out/work/manifest.tsv" | run_cases "$out"
+  collate "$out"
+  # want (manifest col 6) against the verdict (results col 2), joined by id; a skipped row's want is `skip`
+  bad="$(awk -F'\t' 'NR==FNR {want[$1]=$6; next}
+    { got=$2; if (got ~ /^skip:/) got="skip"; if (want[$1] != got) print "  " $1 " want " want[$1] " got " got ": " $5
+      # the diagnostics must not crash the program after its verdict either
+      else if ($3 ~ /after the verdict/) print "  " $1 " " $3 ": " $5 }' "$out/work/manifest.tsv" "$out/results.tsv")"
+  if [ -n "$bad" ]; then
+    printf 'UP1-SELFTEST: FAIL\n%s\n' "$bad" >&2
+    return 1
+  fi
+  echo "UP1-SELFTEST: ok ($(awk -F'\t' 'END{print NR}' "$out/results.tsv") rows, every verdict as wanted)"
+}
+
+BASE="$HERE/out"
+if [ "$MODE" = selftest ]; then
+  selftest "${OUT:-$BASE/selftest}" || exit 3
+  exit 0
+fi
+selftest "$BASE/selftest" || die "the harness self-test disagreed: no corpus numbers are reported" 3
+
+# ── 2-4. the corpus ─────────────────────────────────────────────────────────────────────────────────────────
+OUT="${OUT:-$BASE/$MODE}"
+TALLY="$(extract "$OUT" "$CORPUS")" || exit $?
+echo "$TALLY"
+if [ "$MODE" = smoke ]; then
+  found="$(printf '%s' "$TALLY" | grep -oE ' smoke=[0-9]+' | cut -d= -f2)"
+  listed="$(printf '%s' "$TALLY" | grep -oE ' smoke-listed=[0-9]+' | cut -d= -f2)"
+  [ "$found" = "$listed" ] || die "smoke.edn lists $listed cases but $found match a runnable :common row" 2
+fi
+# --ids: a file of case ids (one or more a line) or the ids themselves, comma- or space-separated (c0083,c2105 …)
+if [ -n "$IDS" ]; then
+  if [ -f "$IDS" ]; then cut -f1 "$IDS" | tr -s ' ,' '\n\n'; else printf '%s\n' "$IDS" | tr -s ' ,' '\n\n'; fi \
+    | grep -E '^c[0-9]+$' > "$OUT/ids.txt"
+  [ -s "$OUT/ids.txt" ] || die "--ids names no case id (c0000 …)" 2
+fi
+awk -F'\t' -v mode="$MODE" -v re="$MATCH" -v idf="${IDS:+$OUT/ids.txt}" \
+  'BEGIN { if (idf != "") while ((getline l < idf) > 0) want[l]=1 }
+   $2 ~ /^run/ && (mode != "smoke" || $3 == "smoke") && (re == "" || ($7 " :: " $8) ~ re) && (idf == "" || ($1 in want)) {print $1}' \
+  "$OUT/work/manifest.tsv" > "$OUT/selected.txt"
+N="$(wc -l < "$OUT/selected.txt")"
+[ "$N" -gt 0 ] || die "no case selected" 2
+echo "UP1: running $N case(s), $JOBS at a time -> $OUT"
+RUN_T0=$EPOCHREALTIME
+run_cases "$OUT" < "$OUT/selected.txt"
+RUN_WALL_MS=$(( (${EPOCHREALTIME/./} - ${RUN_T0/./}) / 1000 ))
+collate "$OUT"
+
+# the conformance run's own timing: per top-level suite and in total (sums of the rows' compile / run wall times,
+# medians per row), and the whole run's wall clock at --jobs. The perf gate (perf/perf-check) compares the rows
+# whose verdict is unchanged against receipts/timing.tsv; this table is for reading.
+awk -F'\t' -v wall="$RUN_WALL_MS" -v jobs="$JOBS" 'NR==FNR {sel[$1]=1; next} FNR==1 || !($1 in sel) {next}
+  { s=$5; sub(/ \/.*/, "", s); n[s]++; c[s]+=$3; N++; C+=$3; cl[s, n[s]]=$3; ca[N]=$3
+    if ($4 != "-") { r[s]+=$4; nr[s]++; R+=$4; NR2++; rl[s, nr[s]]=$4; ra[NR2]=$4 } }
+  function med(arr, k, i, j, t, m) { m = 0; for (i = 1; i <= k; i++) m++
+    for (i = 1; i <= k; i++) for (j = i + 1; j <= k; j++) if (arr[j] < arr[i]) { t = arr[i]; arr[i] = arr[j]; arr[j] = t }
+    return k ? arr[int((k + 1) / 2)] : 0 }
+  END {
+    printf "UP1-TIMING: rows=%d compile_s=%.1f run_s=%.1f (rows that linked: %d) wall_s=%.1f jobs=%d\n", N, C/1000, R/1000, NR2, wall/1000, jobs
+    print "by top-level suite (rows, compile_s, run_s, median compile_ms, median run_ms):"
+    for (k in n) { delete tc; delete tr; for (i = 1; i <= n[k]; i++) tc[i] = cl[k, i]; for (i = 1; i <= nr[k]; i++) tr[i] = rl[k, i]
+      printf "  %5d %8.1f %8.1f %6d %6d  %s\n", n[k], c[k]/1000, r[k]/1000, med(tc, n[k]), med(tr, nr[k]), k | "sort -k2 -rn" }
+    close("sort -k2 -rn") }' "$OUT/selected.txt" "$OUT/timing.tsv" > "$OUT/timing-summary.txt"
+head -1 "$OUT/timing-summary.txt"
+
+# the selected rows' verdicts; the skipped rows are counted over the whole corpus
+awk -F'\t' 'NR==FNR {sel[$1]=1; next}
+  { v=$2
+    if ($1 in sel) { n++; c[v]++; if (v=="pass") p++; else f++
+                     if ($6 != "-") { if (v=="pass") pp++; else pf++ } }
+    else if (v ~ /^skip:/) { s++; sk[v]++ } }
+  END {
+    line = sprintf("UP1: cases=%d pass=%d fail=%d skip=%d", n, p, f, s)
+    printf "selected rows upstream profile.edn lists as non-portable (run anyway): %d (pass %d, fail %d)\n", pp + pf, pp, pf
+    for (k in c) if (k != "pass") fl = fl sprintf(" %s=%d", k, c[k])
+    for (k in sk) sl = sl sprintf(" %s=%d", substr(k, 6), sk[k])
+    print "verdicts over the selected cases:"
+    for (k in c) printf "  %-28s %5d\n", k, c[k] | "sort -k2 -rn"
+    close("sort -k2 -rn")
+    print "skipped (whole corpus):"
+    for (k in sk) printf "  %-28s %5d\n", k, sk[k]
+    print line " |" fl " | skipped:" sl }' "$OUT/selected.txt" "$OUT/results.tsv" > "$OUT/summary.txt"
+
+# the reds grouped by verdict and detail (details with their quoted values cut, so like failures group)
+{
+  cat "$OUT/summary.txt"; echo
+  echo "reds by verdict and detail (count, verdict, detail head):"
+  awk -F'\t' 'NR==FNR {sel[$1]=1; next} ($1 in sel) && $2 != "pass" {
+      d=$3; if ($2 ~ /^(fail-value|fail-threw|fail-nothrow|compare-threw|expected-threw)$/) d="";
+      sub(/ vs .*/, "", d); gsub(/clo-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/, "clo-*", d)
+      print $2 "\t" substr(d, 1, 120) }' "$OUT/selected.txt" "$OUT/results.tsv" \
+    | sort | uniq -c | sort -rn | head -150
+  echo
+  echo "by top-level suite (pass/cases):"
+  awk -F'\t' 'NR==FNR {sel[$1]=1; next} ($1 in sel) { s=$4; sub(/ \/.*/, "", s); n[s]++; if ($2=="pass") p[s]++ }
+    END { for (k in n) printf "  %5d/%-5d %5.1f%%  %s\n", p[k], n[k], 100*p[k]/n[k], k }' "$OUT/selected.txt" "$OUT/results.tsv" \
+    | sort -t/ -k2 -rn
+  echo
+  echo "reds on rows upstream profile.edn lists as non-portable (count, features):"
+  awk -F'\t' 'NR==FNR {sel[$1]=1; next} ($1 in sel) && $2 != "pass" && $6 != "-" {print $6}' \
+    "$OUT/selected.txt" "$OUT/results.tsv" | sort | uniq -c | sort -rn
+} > "$OUT/report.txt"
+tail -1 "$OUT/summary.txt"
+
+if [ -n "$RECEIPT" ]; then
+  awk -F'\t' 'NR==FNR {sel[$1]=1; next} ($1 in sel) || $2 ~ /^skip:/ {print $1 "\t" $2 "\t" $4 "\t" $5}' \
+    "$OUT/selected.txt" "$OUT/results.tsv" > "$RECEIPT"
+  echo "UP1: receipt written to $RECEIPT"
+fi
+if [ -n "$CHECK" ]; then
+  [ -f "$CHECK" ] || die "no receipt at $CHECK" 2
+  # only this run's selected rows (and the skips) are compared: a --smoke / --match run collates its unselected
+  # rows as `missing`, which a full receipt must not read as a difference
+  diffs="$(awk -F'\t' 'FILENAME==ARGV[1] {sel[$1]=1; next} FILENAME==ARGV[2] {want[$1]=$2; next}
+    (($1 in sel) || $2 ~ /^skip:/) && ($1 in want) && want[$1] != $2 {print "  " $1 " receipt " want[$1] " now " $2 ": " $4 " :: " $5}' \
+    "$OUT/selected.txt" "$CHECK" "$OUT/results.tsv")"
+  if [ -n "$diffs" ]; then
+    printf 'UP1: verdicts differ from %s:\n%s\n' "$CHECK" "$diffs"
+    exit 1
+  fi
+  echo "UP1: every verdict matches $CHECK"
+fi
+exit 0
