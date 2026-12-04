@@ -26023,13 +26023,32 @@
      ;; (the :dynamic flag, bit 8, binds as before; MAIN-BOUND alone does not exempt it). The flags are the var block's
      ;; flags atom (G1 Y7, $var_flags), and the refusal is thrown as the IllegalStateException it is ($bthrow)
      (wasm/defn- bcheck {:return :none} [k]
-       (wasm/let [nm 0]
+       (wasm/let [nm 0 n 0 i 0 c 0]
          (wasm/when (wasm/zero? (varp k)) (wasm/return))
          (wasm/when (wasm/bit-and (var_flags k) 8) (wasm/return))
          (wasm/set! nm (wasm/i32-load k :offset 24))
          (wasm/when (img_fnp nm) (bthrow nm))
          ;; MAIN-BOUND: a core dynamic var (analyzer.vs vs-var: every (var *x*) of one is rt-var-of-root, which sets it)
          (wasm/when (wasm/bit-and (var_flags k) 4) (wasm/return))
+         ;; … and one the language binds by its bare name without that (core.vs with-out-str* / with-in-str* / pprint's
+         ;; writer bind *out* / *in* through rt-var-named, the agent action *agent*, write's options *print-…*): a bare
+         ;; clojure.core name with earmuffs, or *1 *2 *3 *e — every such var of clojure.core is ^:dynamic (analyzer.vs
+         ;; core-dyn-kind's list is earmuffed or *1 *2 *3 *e). MEASURED before (2026-12-04, the probe pair 4dfcf9af):
+         ;; (with-out-str (println "hi")) threw "Can't dynamically bind non-dynamic var: *out*" (mm_g1_box_table_test)
+         (wasm/set! n (kernel/string_length nm))
+         (wasm/when (wasm/bit-and (wasm/>= n 2) (wasm/= (pg_string_byte_at nm 0) 42))   ;; '*'
+           (wasm/when (wasm/= n 2)
+             (wasm/set! c (pg_string_byte_at nm 1))
+             (wasm/when (wasm/bit-or (wasm/bit-and (wasm/>= c 49) (wasm/<= c 51)) (wasm/= c 101)) (wasm/return)))   ;; 1 2 3 e
+           (wasm/when (wasm/bit-and (wasm/>= n 3) (wasm/= (pg_string_byte_at nm (wasm/- n 1)) 42))
+             (wasm/set! i 1)
+             (wasm/block d
+               (wasm/loop l
+                 (wasm/br-if d (wasm/>= i n))
+                 (wasm/br-if d (wasm/= (pg_string_byte_at nm i) 47))   ;; '/': a qualified name is no bare core var
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l)))
+             (wasm/when (wasm/>= i n) (wasm/return))))
          ;; anything else is refused — a bare name too: a clojure.core var no ^:dynamic def made bindable (D4-79 (2)).
          ;; MEASURED before (2026-12-04, the suite at 35c8fc3e0f6, binding_lang_ns_refusal_test): a bare name bound as
          ;; before, so (binding [clojure.core/inc dec] (inc 1)) answered 2 on the :direct pair, where fn-fi names no image
