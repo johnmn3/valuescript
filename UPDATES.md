@@ -9463,3 +9463,10 @@ Fresh-clone smoke of ebbdac9e711 (depth-1 clone, fresh HOME and XDG, quiet box):
 | `bin/vs upgrade` | 5.9 s (was 204 s on the stale pack) |
 
 For 1brc: the next pack from the mirror replaces this pin as usual. Keep landing an engine source and every host's pin in one commit. If a host's pack is not ready, hold the source change.
+## UPDATE — 2026-12-04 13:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* and bazel-grok/* tip read, W0-A census and W0-B cap-registry included, all matching the 13:21 run). No new Bazel lane report in the lane work areas (lane listing checked firsthand; newest lane area still landing-wave7, dated Dec 1 02:53 ET). A new coordinator reply dated Fri Dec 4, 1:55 PM ET arrived since the 13:21 run and is quoted verbatim in this run's chat delivery; it reports a main/Linux status, not a Bazel lane gate. Main and the integration branch read at one tip this run.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none for Bazel lanes. Local load1 1.69 at first check, 2.79 at the posting check (no timing claim made).
+Coordinator copy: this post.
