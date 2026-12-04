@@ -3,7 +3,7 @@ vs.core/-c2-assoc3
 vs.core/-c2-conj2
 vs.core/-c2-get3
 vs.core/-c2-vector1
-vs.core/eve-hamt-empty
+vs.core/rt-kvmap-own
 vs.core/vs-first
 vs.core/vs-next
 vs.core/vs-seq

@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/vs-group-by
 source src/vs/core.vs
-span sha256:7ec02f9e7fc22760b6221304550330b61b6c8b837d2f08366d54f5f473fdc1b5 685
-module fn fn.wasm sha256:379f66c2c9125f4824fe89acf7da80c9ebeae89b49c5360c099f911b4c72e447 1011 kind=1
-leaf fn 0 "vs.core/eve-hamt-empty"
+span sha256:0a83650bf619290f27ca8524114ff5c999e1a5b36aba1d7aa63aedc21cbe69c5 671
+module fn fn.wasm sha256:a5f66f1600d4c8390b5c8a7b966f2bd833ac90108a372b213b2db2bf92d45110 1013 kind=1
+leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "vs.core/vs-seq"
 leaf fn 2 "vs.core/vs-first"
 leaf fn 3 "vs.core/-c2-get3"
@@ -12,4 +12,4 @@ leaf fn 5 "vs.core/-c2-conj2"
 leaf fn 6 "vs.core/-c2-assoc3"
 leaf fn 7 "vs.core/vs-next"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d

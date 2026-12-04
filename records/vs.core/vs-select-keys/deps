@@ -10,9 +10,9 @@ vs.core/__vs-amContains
 vs.core/__vs-amGetArm
 vs.core/__vs-strConcat
 vs.core/as-host-array
-vs.core/eve-hamt-empty
 vs.core/js-typeof
 vs.core/prog-h-throwable
+vs.core/rt-kvmap-own
 vs.core/strict-equal?
 vs.core/vs-count
 vs.macros/defn-core

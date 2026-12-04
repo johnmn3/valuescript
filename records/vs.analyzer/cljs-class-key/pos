@@ -2,8 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 7 2 26 vs.analyzer/cljs-lowering?
 b0+282 2 2 3 10 9
-b0+284 2 4 7 4 21
-b0+372 2 3 5 9 39 cond
+b0+284 2 3 5 9 39 cond
 b0+374 2 4 26 4 46
 b0+462 2 4 22 4 60
 b0+472 2 3 5 9 39 cond
