@@ -103,7 +103,7 @@ One leg at a time, each judged by its own line. The tier's price is [price:tier3
 | --- | --- |
 | `suite` | `bin/vs test --rebank` ends `fail=0 walled=0` ([price:suite]). A green run rewrites `.vs-test-receipt.json`; commit it. |
 | `fixed-point` | The shipped builder mints the universe into a copy of the records tree, and every definition compares equal: `FIXED-POINT: … disagree 0 · only-a 0 · only-b 0` ([price:mint-universe]). |
-| `build-twice` | Each `test-hosts/progs/*.vs`, compiled twice from two scratch directories, gives byte-equal modules ([price:build-twice]). |
+| `build-twice` | Each `test-hosts/progs/*.vs`, compiled twice by its own path from two scratch working directories, gives byte-equal modules ([price:build-twice]). |
 | `soak` | `bin/vs run test/perf/soak.vs` prints `SOAK: … -> PASS` ([price:soak]). |
 | `known-gaps` | Always: `scripts/known-gaps` is a report, not a verdict. |
 

@@ -9,8 +9,10 @@
 #                rewrites .vs-test-receipt.json, a red one leaves it as it was. Its line: `VS-TEST: … fail=0 walled=0`.
 #   fixed-point  `toolchain/fixed-point run records <shipped builder> <work>`: the builder mints the universe into a copy
 #                of the records tree and every definition compares equal (`FIXED-POINT: … disagree 0 · only-a 0 · only-b 0`).
-#   build-twice  every shared host program (test-hosts/progs/*.vs) compiled twice, from two scratch directories, by the
-#                shipped builder: the two modules are byte-equal (`BUILD-TWICE: programs=<n> equal=<n>`).
+#   build-twice  every shared host program (test-hosts/progs/*.vs) compiled twice by the shipped builder, by its own path,
+#                from two scratch working directories into two scratch outputs: the two modules are byte-equal
+#                (`BUILD-TWICE: programs=<n> equal=<n>`). The source is never copied out of the tree: a program's place
+#                decides what it may require (an eve.* namespace only from VS's own trees, compose.vs lib-path).
 #   soak         `bin/vs run test/perf/soak.vs` on the mesh: under churn the slab plateaus and nothing leaks
 #                (`SOAK: … -> PASS`; the design is the program's header).
 #   known-gaps   `scripts/known-gaps`: the report of what the language declares it does not do yet. A report, never a
@@ -39,11 +41,10 @@ leg_build_twice() {
   local n=0 eq=0 p a b
   for p in test-hosts/progs/*.vs; do
     n=$((n + 1)); a="$LOG/bt.a/$n"; b="$LOG/bt.b/$n"; mkdir -p "$a" "$b"
-    cp "$p" "$a/prog.vs"; cp "$p" "$b/prog.vs"
-    (cd "$a" && "$VS/bin/vs" compile prog.vs -o prog.wasm > /dev/null 2>&1)
-    (cd "$b" && "$VS/bin/vs" compile prog.vs -o prog.wasm > /dev/null 2>&1)
+    (cd "$a" && "$VS/bin/vs" compile "$VS/$p" -o prog.wasm > compile.log 2>&1)
+    (cd "$b" && "$VS/bin/vs" compile "$VS/$p" -o prog.wasm > compile.log 2>&1)
     if [ -s "$a/prog.wasm" ] && cmp -s "$a/prog.wasm" "$b/prog.wasm"; then eq=$((eq + 1)); echo "EQUAL   $p $(sha256sum < "$a/prog.wasm" | cut -c1-16)"
-    else echo "DIFFER  $p ($(stat -c %s "$a/prog.wasm" 2>/dev/null || echo none) / $(stat -c %s "$b/prog.wasm" 2>/dev/null || echo none) B)"; fi
+    else echo "DIFFER  $p ($(stat -c %s "$a/prog.wasm" 2>/dev/null || echo none) / $(stat -c %s "$b/prog.wasm" 2>/dev/null || echo none) B; logs $a/compile.log, $b/compile.log)"; fi
   done
   echo "BUILD-TWICE: programs=$n equal=$eq"
   [ "$n" -gt 0 ] && [ "$eq" = "$n" ]
