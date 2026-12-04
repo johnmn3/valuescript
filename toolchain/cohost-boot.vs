@@ -91,13 +91,17 @@
         1))))
 
 ;; ── boot: the module on the native runtime, boot-all.repl on stdin ─────────────────────────────────────────────────
+;; The program runtime resolves every file path against the FIRST preopened directory, its leading / stripped
+;; (program_runtime.vs $ppath): a guest name is never read. So the root is preopened as `/::/` and boot-all.repl's
+;; /valuescript paths (the wasmtime remap run.sh used) are rewritten to this tree's own absolute paths.
+;; MEASURED with `--dir <vs>::/valuescript` (2026-12-04): every load-file and require -> "No such file".
 (defn- boot! [vs w]
   (let [wasm (str w "/vs_cohost_boot.wasm")
         log (str w "/boot.log")
         t0 (System/currentTimeMillis)
-        r (host/proc-run [(str vs "/spike/chicory-selfhost/aot/out/vs-aot") "--dir" (str vs "::/valuescript")
-                          "--env" "VS_REPL_ATTACH=1" "--env" "VS_REPL_PATH=/valuescript/vendor/cohost/src" wasm]
-                         {:in :text :in-text (slurp (str vs "/cohost-boot/boot-all.repl"))
+        r (host/proc-run [(str vs "/spike/chicory-selfhost/aot/out/vs-aot") "--dir" "/::/"
+                          "--env" "VS_REPL_ATTACH=1" "--env" (str "VS_REPL_PATH=" vs "/vendor/cohost/src") wasm]
+                         {:in :text :in-text (str/replace (slurp (str vs "/cohost-boot/boot-all.repl")) "/valuescript/" (str vs "/"))
                           :out :file :out-file log :err :file :err-file (str w "/boot.err")})
         secs (quot (- (System/currentTimeMillis) t0) 1000)
         text (slurp log)
