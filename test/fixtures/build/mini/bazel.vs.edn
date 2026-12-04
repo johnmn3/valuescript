@@ -1,4 +1,4 @@
-;; bazel.vs.edn for the plan §4.2 miniature (test/fixtures/build/mini).
+;; bazel.vs.edn for the plan §4.2 miniature (test-fixtures/build/mini).
 ;; Base: the W3 fixture's file (claude/bazel-w3-fixture @ 737114bf78, not yet on
 ;; integration at this lane's base 9f2bdd2a26) plus W4-D's additions:
 ;;   · per-sister :caps budgets (§3.1) on every target — D2 is enforced on them;
