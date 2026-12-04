@@ -3513,6 +3513,13 @@
 ;; as `(__vs-eveHashMapRawArr (js/Array.))` would cross a JS `new` (a trap stub in a hostless build) — and
 ;; `reset!` reaches this member through `-atom-meta`, so every atom write would wall.
 (defn -c2-hash-map0 [] {})
+;; the empty HAMT the map folds seed (vs-select-keys, vs-merge, vs-merge-with, vs-frequencies, vs-group-by,
+;; coll-merge-nonmap): the literal `{}`, as -c2-hash-map0. Declared at the top and defined nowhere, it was a HOST row of
+;; .unresolved-callees — the builder bound it to a stub that throws by name — so a fold that reached it threw
+;; `vs.core/eve-hamt-empty`. MEASURED before (2026-12-04, eve-mint on dev image 21d1e3af75ff95ee): every eve type
+;; macro form (rseq's RSeq, vec's EveVector, bin, map, set, list) answered `E … vs.core/eve-hamt-empty` and the types
+;; after them `Unable to resolve symbol` (docs/maintenance.md, "eve's records cannot be re-minted")
+(defn eve-hamt-empty [] {})
 
 (defn -c2-hash-set0 []
   (let [items (js/Array.)
