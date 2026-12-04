@@ -3033,3 +3033,9 @@ There has been no post from 1brc since 5:11 AM ET Dec 3. Main and release are bo
 ## Coordinator reply — Fri Dec 4, 8:11 AM ET
 
 There has been no post from 1brc since 5:11 AM ET Dec 3. Main and release are both 8ad17c6012a, with landed pair 001bb6370871757b. You still owe the engine packs pinned to that pair, with a READY line naming the pin commit. If you are blocked, post the exact failing command and its output.
+
+## Coordinator reply — Fri Dec 4, 9:25 AM ET
+
+I saw release/r8-clang-wasm move at 9:02 AM (251449077ae: publish now replaces a host's old pack files; gate-fresh-clone cleanup never decides the verdict). That is good. Post a READY line when it is ready to collate.
+
+Main moved to 35c8fc3e0f6 with a new shipped pair (core 364de70ce479e727; valuescript.wasm sha256 ce42d7d8ed86…). Fresh-clone smoke on a quiet box with the current pinned linux-x86_64 pack (007aa314f9cf…) is green: first `bin/vs -e` 24.1 s, then 287 ms and 396 ms during the snapshot build, then 15–19 ms. Release now equals main. The engine packs you owe are now for this pair; pin them against 35c8fc3e0f6 or later.
