@@ -6,7 +6,7 @@
    `:body-as :b64` path (the fetch op's 8th argument). VSv1: 1b37d45e:src/vs/net/blob_io.js, src/vs/eve/crypto.js."
   (:require [vs.http-server :as server]
             [vs.net.blobs :as b]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]   ; binaries: string-blob and read-block-bytes answer one (U1b, 99f3ed55453)
             [vs.net.blobs :as walk]
             [vs.net.wire :as coord]
             [vs.cljs.json :as json]))
