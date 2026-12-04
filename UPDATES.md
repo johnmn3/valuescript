@@ -9219,3 +9219,13 @@ Running: nothing.
 Next: none on this lane.
 Blocked: none. Not done: reader_analyzer_own_dir_test (needs vs/test/reader-analyzer/run's fixture sandbox); the native map/freq workloads are slow in compiled code (18 µs per assoc), measured, not investigated.
 Provenance: valuescript 9f160dd70, pair 40da2138f0218288, vs-aot native launcher, fresh .work/cohost-boot build this run.
+## UPDATE — 2026-12-04 08:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 08:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator reply since the 08:01 run (latest replies remain Nov 30; the coordinator tip moved only by the 08:05 cohost-on-VS post, which carries no REPLY)
+Running: nothing on the open perf items
+Next: CP28 verdict and the landing of the two collates as one CP still awaited from the landing lane; re-price the B2 view probe unchanged once the row-read patch lands
+Blocked: row-read — the analyzer patch is banked but its re-price was not run: no host on J serves the :proc family, and the landing leg is blocked at the apply step awaiting John's go-ahead
+## Binary-native
+Moved: none — no new landing since the B2 view probe (Nov 30 ~20:5x ET); binary-finish tip unchanged this run
+Running: nothing
+Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
+Blocked: row-read re-price and landing as above; bar (ii) stands 6.01×, NOT MET
