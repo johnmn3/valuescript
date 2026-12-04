@@ -911,7 +911,10 @@
         [kn vs] (loop [i 0 kn {} vs []]
                   (if (< i (count es))
                     (let [e (nth es i) k (nth e 0) v (nth e 1)
-                          nm (if (var-mark? k) (var-mark-name k) (str k))
+                          ;; a program Var (`(var x)` of a mirrored def answers the program's own Var: var-row-value) is named as its
+                          ;; mark is. MEASURED before (cohost REPL, 2026-12-04): `(def ^:dynamic *q* 0) (binding [*q* 1] *q*)` in a
+                          ;; loaded file refused "Unable to resolve var: #'c1/*q* in this context"
+                          nm (cond (var-mark? k) (var-mark-name k) (var? k) (subs (str k) 2) :else (str k))
                           base (nth (split-name nm) 1)]
                       (if (contains? knobs base)
                         (recur (inc i) (assoc kn (get knobs base) (knob-value base v)) vs)

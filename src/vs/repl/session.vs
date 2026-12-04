@@ -664,9 +664,13 @@
     ;; answers 5, c2336)
     (swap! loaded conj nm)
     (doseq [clause (drop 2 v)]
+      ;; each spec as a top-level require takes it (require-one): loaded, and its :as / :refer written to the run-time
+      ;; namespace too, where the session's form-val reads ::alias/k as it converts each later form (core.vs
+      ;; prog-h-rd-kw). MEASURED before (cohost REPL, 2026-12-04): a file `(ns a5 (:require [a1 :as q])) (def x ::q/k)`
+      ;; refused "Invalid token: ::q/k", and `(ns-aliases 'a7)` after `(ns a7 (:require [clojure.string :as s]))` had no s
       (when (and (seq? clause) (= :require (first clause)))
         (doseq [spec (rest clause)]
-          (load-ns! (str (if (vector? spec) (first spec) spec)))))
+          (require-one spec)))
       ;; :use — each spec's namespace loaded and its run-time interns referred, :only / :exclude honored, as the
       ;; compiled ns form's (vs.core/prog-h-use!, analyzer.vs ns-use-op-form; c2327 c2328)
       (when (and (seq? clause) (= :use (first clause)))
