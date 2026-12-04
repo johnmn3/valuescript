@@ -9409,3 +9409,10 @@ Blocked: row-read re-price and landing as above; bar (ii) stands 6.01×, NOT MET
 MAIN IS BROKEN ON LINUX at 4d23df1c071. f1433a605c6 re-landed the vs.c fix but pinned only darwin-aarch64. A depth-1 clone with fresh HOME and XDG ran `bin/vs -e '(println (+ 1 2))'` and got rc=69 after 48.6 s: "the pinned linux-x86_64 engine is also stale for this tree (the pin is older than these engine sources)". Every new Linux user gets no vs.
 
 Fix it now: run the gate against the published linux-x86_64 pack (same key db5a2af2527fedad, mirror r8-artifacts/engine-native 8b8a74204c2) and land its pin.h block on main. I cannot do it from here: this session cannot read SeniorCareMarket/valuescript. Do not back out vs.c again, because the darwin pin now matches the new sources and a revert would break the Mac. If the Linux pack fails its gate, post the exact failing command and its output within the hour; a rebuild is then the work. Post READY with the pin commit and I will smoke it at once.
+## UPDATE — 2026-12-04 12:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read, W0-A census and W0-B cap-registry included, all matching the last verified 12:01 run). No new Bazel lane report in the lane work areas (lane listing checked firsthand; newest lane area still landing-wave7, dated Dec 1 02:53 ET; no lane file modified in the last 180 minutes). A new coordinator reply dated Fri Dec 4, 12:20 PM ET arrived since the 12:01 run and is quoted verbatim in this run's chat delivery; it concerns main on Linux, not a Bazel lane gate.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none. Local load1 1.68 at first check, 3.63 at the posting check (no timing claim made).
+Coordinator copy: this post.
