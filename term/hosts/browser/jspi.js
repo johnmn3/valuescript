@@ -24,7 +24,7 @@
     const wasi = {
       args_sizes_get: (c, s) => sizes(args, c, s), args_get: (p, b) => strings(args, p, b),
       environ_sizes_get: (c, s) => sizes(env, c, s), environ_get: (p, b) => strings(env, p, b),
-      fd_prestat_get: () => EBADF, fd_readdir: () => EBADF, fd_pread: () => EBADF, path_open: () => EBADF, path_filestat_get: () => EBADF,
+      fd_prestat_get: () => EBADF, fd_readdir: () => EBADF, fd_pread: () => EBADF, fd_pwrite: () => EBADF, path_open: () => EBADF, path_filestat_get: () => EBADF,
       path_create_directory: () => ENOTCAPABLE, path_unlink_file: () => ENOTCAPABLE,
       path_remove_directory: () => ENOTCAPABLE, path_rename: () => ENOTCAPABLE, fd_close: () => 0,
       fd_filestat_get(fd, buf) { if (fd > 2) return EBADF; u8().fill(0, buf, buf + 64); dv().setUint8(buf + 16, fd === 0 ? 0 : 2); return 0; },

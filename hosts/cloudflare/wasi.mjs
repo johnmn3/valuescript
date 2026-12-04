@@ -55,6 +55,7 @@ export class Program {
       fd_prestat_get: () => BADF,                 // no preopened directory: the program has no file system
       fd_readdir: () => BADF,
       fd_pread: () => BADF,                       // the runtime's wasi/pread! import (main's b600a11660): no file to read
+      fd_pwrite: () => BADF,                      // its pair, imported by boot.vs since 3314983067f (the mesh link's TCB patch): no file to write
       path_create_directory: () => NOSYS, path_filestat_get: () => NOENT, path_open: () => NOENT,
       path_remove_directory: () => NOSYS, path_rename: () => NOSYS, path_unlink_file: () => NOENT,
       fd_write: (fd, iovs, n, nwritten) => {

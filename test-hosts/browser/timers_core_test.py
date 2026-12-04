@@ -24,7 +24,7 @@ SERVE = os.path.join(hostlib.VSROOT, "term", "hosts", "browser", "serve.py")
 
 
 def chromium():
-    c = os.environ.get("CHROMIUM") or next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux/chrome"))), None)
+    c = os.environ.get("CHROMIUM") or next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))), None)
     if not c or not os.path.exists(c):
         raise RuntimeError("no Chromium: set CHROMIUM")
     return c

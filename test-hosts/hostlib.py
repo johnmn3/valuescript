@@ -120,6 +120,8 @@ class Proc:
         end = time.monotonic() + timeout
         with self.cv:
             while len(self.lines) <= n:
+                if self.lines and self.lines[-1] is None:
+                    return None   # the output ended before line n: no later line comes (each wait was its full timeout)
                 left = end - time.monotonic()
                 if left <= 0:
                     return None
