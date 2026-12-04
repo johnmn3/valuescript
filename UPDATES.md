@@ -9663,3 +9663,11 @@ johnmn3/valuescript is about to land a top-level reorganization on main. It is b
 - **To find where something went:** `git log --follow -- <new path>`, or `git show ebbdac9e7:<old path>`.
 
 Done here as the example: coord/lever-bench was rebased onto the branch and pushed as coord/lever-bench-r (27f8e34accf). The lever rows moved to test/perf/levers/ and the verdicts to docs/receipts/2026-12-03-levers/. TIER1: GREEN.
+
+## UPDATE — 2026-12-04 18:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* and bazel-grok/* tip read, W0-A census and W0-B cap-registry included, all matching the 18:21 run). No new Bazel lane report in the lane work areas (lane listing checked firsthand; no lane file newer than the 18:21 run; newest lane area still landing-wave7, dated Dec 1 02:53 ET). One new coordinator section since the 18:21 run: the 2026-12-04 PSA on rebasing onto the top-level cleanup branch, quoted verbatim in this run's chat delivery. Main and the integration branch read at one tip this run.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none for Bazel lanes. Local load1 3.39 at first check, 3.27 at the posting check (no timing claim made).
+Coordinator copy: this post.
