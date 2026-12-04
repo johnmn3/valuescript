@@ -23,11 +23,22 @@
 
 ;; ── small text helpers ─────────────────────────────────────────────────────────────────────────────────────
 
+(defn- utf8-cut
+  "n, moved back to the start of the UTF-8 sequence it falls inside: a :vs/lang string counts bytes, and a cut
+   inside a multibyte char wrote invalid UTF-8 into the census — MEASURED 2026-12-04, build_jit.vs's row cut at
+   \"KEY (\" + 0xc2 (the first byte of §) once its path grew by src/."
+  [s n]
+  (loop [n n]
+    (if (and (> n 0) (< n (count s)) (let [c (.charCodeAt s n)] (and (>= c 128) (< c 192))))
+      (recur (dec n))
+      n)))
+
 (defn- first-line
-  "The first line of s with runs of whitespace collapsed to one space, trimmed, capped at 240 chars."
+  "The first line of s with runs of whitespace collapsed to one space, trimmed, capped at 240 bytes (never inside
+   a UTF-8 sequence)."
   [s]
   (let [s (str/trim (str/replace (or s "") #"\s+" " "))]
-    (if (> (count s) 240) (str (subs s 0 237) "...") s)))
+    (if (> (count s) 240) (str (subs s 0 (utf8-cut s 237)) "...") s)))
 
 (defn- lines-of [s] (str/split (or s "") #"\n"))
 
@@ -201,6 +212,11 @@
             (session/exists? full) (recur (rest entries) d (conj acc path))
             :else (recur (rest entries) d acc)))))))
 
+(defn- host-build-path?
+  "A host's own build (src/hosts/<host>/…, hosts/ until 2026-12-04); cohost-boot moved in beside them and stays a script."
+  [path]
+  (and (str/starts-with? path "src/hosts/") (not (str/starts-with? path "src/hosts/cohost-boot/"))))
+
 (defn- extension [name] (let [i (str/last-index-of name ".")] (when i (subs name (inc i)))))
 
 (defn- stem [name] (let [i (str/last-index-of name ".")] (if i (subs name 0 i) name)))
@@ -225,10 +241,10 @@
                    "the shipped pair (a library the .vs tools require)"
                    "vs compile + wasmtime (the shipped pair)")}))
       (contains? #{"py" "awk" "sh"} ext)
-      ;; under src/hosts/, only shell entry points are build steps; the .py files there are host runtimes
-      (when (or (not (str/starts-with? path "src/hosts/")) (= ext "sh"))
+      ;; under a host's own build (host-build-path?), only shell entry points are build steps; its .py files are host runtimes
+      (when (or (not (host-build-path? path)) (= ext "sh"))
         (let [text (read-head (str root "/" path))]
-          {:step step :file path :kind (if (str/starts-with? path "src/hosts/") :host-build :script)
+          {:step step :file path :kind (if (host-build-path? path) :host-build :script)
            :does (first-line (or (comment-does text) ""))
            :inputs (vec (get (get facts path) :inputs []))
            :outputs (vec (get (get facts path) :outputs []))
@@ -236,7 +252,7 @@
       (nil? ext)
       (let [text (read-head (str root "/" path))]
         (when (and text (str/starts-with? (or (first (lines-of text)) "") "#"))
-          {:step step :file path :kind (if (str/starts-with? path "src/hosts/") :host-build :script)
+          {:step step :file path :kind (if (host-build-path? path) :host-build :script)
            :does (first-line (or (comment-does text) ""))
            :inputs (vec (get (get facts path) :inputs []))
            :outputs (vec (get (get facts path) :outputs []))
