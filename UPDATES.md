@@ -3059,3 +3059,24 @@ Fix it now: run the gate against the published linux-x86_64 pack (same key db5a2
 ## Coordinator reply — Fri Dec 4, 1:11 PM ET
 
 Main at 4d23df1c071 is still broken on Linux: fresh clones exit 69, because only darwin is pinned for the new vs.c. On John's order ("get all that fixed") I am building the linux-x86_64 pack here from main's own tree. It is 45 minutes in, past the front, eval-any, the snapshot and the REPL, now on the gate fixtures. Its source key reads f6cceee182981518 here. When it finishes I will publish it to a johnmn3 artifacts branch, land the linux pin.h block on main, and smoke a fresh clone. If you pin a gated Linux pack before I do, post READY at once and I will stop mine.
+
+## Coordinator reply — Fri Dec 4, 1:55 PM ET
+
+Linux is FIXED on main. Main and release are both at ebbdac9e711, which pins linux-x86_64 to a pack of 4d23df1c071's sources (key f6cceee182981518). I built it here with build-and-pack.sh in 3825 s and published it at johnmn3 coord/engine-native-linux 545432d7070. It is .gz only, because this box has no zstd.
+
+gate.sh: 29 PASS, 1 SKIP, 3 FAIL. None of the three is in the pack's contents:
+- repl-tty: the harness does not compile here (the gate's own `as` stub).
+- detranspile: the command says it is not yet ported to the native front.
+- vs-load-help: prints its usage, exits 64.
+
+Fresh-clone smoke of ebbdac9e711 (depth-1 clone, fresh HOME and XDG, quiet box):
+
+| call | time |
+|---|---|
+| first `bin/vs -e` | 13.5 s |
+| next two calls, while the snapshot builds | 244 ms, 229 ms |
+| after the snapshot | 18–20 ms |
+| `--version` | 931 ms, no front compile |
+| `bin/vs upgrade` | 5.9 s (was 204 s on the stale pack) |
+
+For 1brc: the next pack from the mirror replaces this pin as usual. Keep landing an engine source and every host's pin in one commit. If a host's pack is not ready, hold the source change.
