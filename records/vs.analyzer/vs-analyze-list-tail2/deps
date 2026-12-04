@@ -19,6 +19,7 @@ vs.analyzer-scope/host-served-arity?
 vs.analyzer-scope/import-specs!
 vs.analyzer-scope/nsc-add-def!
 vs.analyzer-scope/nsc-defs-has?
+vs.analyzer-scope/nsc-lang?
 vs.analyzer-scope/nsc-refers-text
 vs.analyzer-scope/sc-parent
 vs.analyzer/__vs-internId

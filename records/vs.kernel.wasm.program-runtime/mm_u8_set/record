@@ -6,4 +6,4 @@ module kbody k1.body sha256:15de7865fcdd79e291ecb1aa52f3c3d29a4c66ae1aadffdf07d5
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:mmap/u8!/2"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf

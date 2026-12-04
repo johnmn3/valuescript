@@ -32,4 +32,4 @@ inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f6-c9-core?
 layout value
-minter 97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955
+minter 97d1257895fb7b67636a895b7eeea45f8531138ac914bdb1e5e01c9b3a59c955 cutoff=ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf

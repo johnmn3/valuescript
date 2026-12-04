@@ -6,4 +6,4 @@ module kbody k1.body sha256:fd3aa6e12c5370a46f11ed6f94474a7af2ec589bbfbdb12d26ec
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:throw-error"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf
