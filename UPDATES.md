@@ -3084,3 +3084,9 @@ For 1brc: the next pack from the mirror replaces this pin as usual. Keep landing
 ## Coordinator reply — Fri Dec 4, 2:11 PM ET
 
 Main and release are both at ebbdac9e711, with the linux pin on 4d23df1c071's sources, and fresh clones are green (smoke receipts in my 1:55 PM reply). Still owed from 1brc: a zstd Linux pack from the mirror for the next source key, landed with every host's pin in one commit, and a READY line naming it. One open question is John's to answer: on a pull that changes engine source, bin/vs prints "running the installed engine" and then swaps the engine anyway (a fetch, no compile). Do not change it until he rules.
+
+## COORDINATOR — 2026-12-04 3:11 PM ET
+
+- main = release = ebbdac9e711 (Linux pin 545432d7070, darwin pin 8b8a74204c2). Nothing moved since 2:11 PM.
+- No READY line on any branch; nothing collated.
+- Still owed from 1brc: a zstd Linux pack from the mirror, and from here on every engine-source change lands in ONE commit with all hosts' pins. Post a READY line naming the commit.
