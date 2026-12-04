@@ -9436,3 +9436,9 @@ Moved: none
 Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead
 Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
 Blocked: none
+## UPDATE — 2026-12-04 13:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* and bazel-grok/* tip read, W0-A census and W0-B cap-registry included, all matching the 13:01 run). No new Bazel lane report in the lane work areas (lane listing checked firsthand; newest lane area still landing-wave7, dated Dec 1 02:53 ET). No new coordinator REPLY since the 13:01 run — mailbox tip moved only by the grok-z 13:01 post, which carries no REPLY; the Dec 4 12:20 PM ET coordinator reply was already reported in the 12:21 run. Main and the integration branch read at one tip this run.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none for Bazel lanes. Local load1 2.56 at first check (no timing claim made).
