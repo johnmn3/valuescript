@@ -242,8 +242,7 @@
   (if (= :fn (get @program-vars qn))
     (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
     ;; the namespace table's Var (program-var-any) only when it holds a value: a core fn's Var there can be empty while
-    ;; the registry holds the fn. MEASURED (session_test, 2026-12-04, against 96c33a9d1's sources): taking it whole,
-    ;; `(binding [*a5d* 2] [(thread-bound? #'*a5d*) *a5d*])` answered "nil cannot be called as a function"
+    ;; the registry holds the fn (lookup-key's last arm, below, has the measurement)
     (let [pv (program-var qn)]
       (if (some? pv)
         (vs.core/prog-h-var-get-forced pv)
@@ -264,7 +263,11 @@
         ;; P1 record expansion's ->T / map->T defns). MEASURED before (cohost boot, 2026-12-04, pair e81074905acf6c40):
         ;; `(cohost.adapter/->SB 1)` refused "Unable to resolve symbol: cohost.adapter/->SB" while `(find-var
         ;; (quote cohost.adapter/->SB))` answered #'cohost.adapter/->SB
-        (some? (program-var-any qn)) [:p qn]
+        ;; only a Var that holds a value: clojure.core's Vars sit in the table empty, and claiming one here hid the
+        ;; core-name fallback (resolve-key). MEASURED (probe over session.vs, 2026-12-04, pair 40da2138f0218288):
+        ;; `clojure.core/hash-map` answered nil, so every `binding` (its expansion's hash-map) and every map destructure
+        ;; failed "nil cannot be called as a function" — session_test 4 assertions
+        (let [pa (program-var-any qn)] (and (some? pa) (some? (vs.core/prog-h-var-get-forced pa)))) [:p qn]
         :else nil))
 
 (defn resolve-key
