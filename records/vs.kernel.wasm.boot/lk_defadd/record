@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.boot/lk_defadd
 source src/vs/kernel/wasm/boot.vs
-span sha256:d4b75e0ae15f2cd1d74950b6adf0d291c266aee5941a6d80d8134db311b11ffe 1423
-module kbody k1.body sha256:ef3a01c80b7cbc11ad00a835a54049592aaa761ca82a836cf1233198cbc04f93 198 mode=k1
+span sha256:1b4348a278afb20cf96c837c5a779f582399e899f8f2c3591c9170aeabc67bd5 1424
+module kbody k1.body sha256:8ca6c0daf1c607dc81629ff13cce8528c52b9a52fff633234e89a853c364fc1c 198 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 11b4b6636b6df15551e8dab2b56f32ba30a4e24ab55cb98533dab1942b27969f
