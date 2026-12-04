@@ -53,7 +53,7 @@
   (is (= 4 (t-computed)))
   (is (= [1 2 3] @eval-log) "the literal's elements evaluate once each, left to right, replaced or not"))
 
-;; ── out-of-range constant index: the call is KEPT, IndexOutOfBoundsException identical ────────────────
+;; ── out-of-range constant index: the call is KEPT, nth's IndexOutOfBoundsException and get's nil identical ─
 (defn t-oob [a b] (let [v [a b]] (nth v 5)))
 (defn t-oob-get [a b] (let [v [a b]] (get v 9)))
 (defn t-oob-neg [a b] (let [v [a b]] (nth v -1)))
@@ -61,7 +61,8 @@
 
 (deftest out-of-range-keeps-the-call
   (is (thrown? IndexOutOfBoundsException (t-oob 1 2)))
-  (is (thrown? IndexOutOfBoundsException (t-oob-get 1 2)))
+  ;; get is not nth: past the end it answers nil (Clojure's APersistentVector.valAt(key, notFound)), replaced or not
+  (is (nil? (t-oob-get 1 2)))
   (is (thrown? IndexOutOfBoundsException (t-oob-neg 1 2)))
   (is (= nil (t-oob-first)) "first of the empty vector is nil, replaced or not"))
 

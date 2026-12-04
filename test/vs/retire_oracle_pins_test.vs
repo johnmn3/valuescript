@@ -47,7 +47,8 @@
 ;;   [:reset-held i] [:reset-fresh] [:reset-val v]   reset! to held version i (RE-ENTRY) / a fresh value / v
 ;;   [:cas-won fk …] [:cas-fresh]             compare-and-set! from @a to (fk @a …) / to a fresh value: wins
 ;;   [:cas-reentry i]                         compare-and-set! from @a to held version i: wins (a RE-ENTRY)
-;;   [:cas-stale i]                           compare-and-set! from a value the atom never held: loses, writes nothing
+;;   [:cas-stale i]                           compare-and-set! from a value the atom never held to held version i:
+;;                                            loses (throws where the validator rejects version i), writes nothing
 ;;   [:cas-race fk …]                         @a, a write lands, then compare-and-set! from the @a read: loses
 ;;   [:watch kind] [:unwatch kind]            :keep (holds old and new) · :write (writes the atom again while its
 ;;                                            domain test holds) · :keep-throw (holds new, throws) · :once-keep (a
@@ -538,9 +539,14 @@
         m-cur @(:model ctx)]
     (case k
       :cas-stale
-      (let [h (nth (held-at ctx (nth op 1)) 2)
+      ;; Clojure's Atom.compareAndSet validates newv BEFORE the compare (core.vs prog-h-state-cas-once): a held
+      ;; version the validator in force rejects throws, though the compare would lose; one it accepts loses
+      (let [e (held-at ctx (nth op 1))
+            h (nth e 2)
             r (attempt (fn [] (compare-and-set! a [:stale h] h)))]
-        (if (if r (false? (nth r 0)) false) 0 (note! ctx "a compare-and-set! from a value never held did not lose")))
+        (if (model-ok? ctx (held-model ctx e))
+          (if (if r (false? (nth r 0)) false) 0 (note! ctx "a compare-and-set! from a value never held did not lose"))
+          (if (nil? r) 0 (note! ctx "a compare-and-set! of a value the validator rejects did not throw"))))
       :cas-reentry
       (let [cur (hold-as! ctx :cas-cur @a m-cur)
             _ (check-now! ctx cur m-cur "a CAS's @a")
