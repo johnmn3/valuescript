@@ -62,6 +62,18 @@
   (-> (into {} (map (fn [[k v]] [k (if (or (nil? v) (= v "")) nil v)]) (:env ctx)))
       (assoc "VSROOT" (:vsroot ctx) "PWD" (:pwd ctx) "VS_FRONT" (front-module ctx))))
 
+(defn- compile-jobs-share
+  "VS_COMPILE_JOBS for each of `jobs` files run at once: the context's own when it sets one, else the online CPUs
+   divided among the files (at least 1). A compile runs its windows VS_COMPILE_JOBS at a time, the online CPUs when
+   unset (build.vs jobs), so N files at once ran N x CPUs window processes. MEASURED before (2026-12-04, the suite at
+   35c8fc3e0f6, --jobs 3 on 4 CPUs): up to twelve window processes at once, and 126 of 687 files walled at the compile's
+   60 s bound."
+  [ctx jobs]
+  (or (when-let [v (env ctx "VS_COMPILE_JOBS")] (when (re-matches #"[0-9]+" v) v))
+      (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})
+            n (when (= 0 (:exit r)) (parse-long (str/trim (or (:out r) ""))))]
+        (str (max 1 (quot (if (and n (pos? n)) n 2) jobs))))))
+
 ;; ── symbolize ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (declare symbolize-names)
@@ -466,24 +478,25 @@
             (doseq [i (range n)]
               (swap! results assoc i (try (test-one ctx (nth files i) dir tmo core) (catch :default _ (no-verdict i))))
               (emit! results))
-            (loop [i 0 running {}]
+            (loop [i 0 running {} cenv nil]
               (cond
                 (and (< i n) (< (count running) jobs))
-                (let [res (str rd "/" i ".res")
+                (let [cenv (or cenv (assoc (child-env ctx) "VS_COMPILE_JOBS" (compile-jobs-share ctx jobs)))
+                      res (str rd "/" i ".res")
                       id (h/proc-spawn (front-argv ctx ["--test-one" (nth files i) res dir (str tmo) (if core "1" "0")])
-                                       {:env (child-env ctx) :in :null :out :null :err :null})]
-                  (recur (inc i) (assoc running id [i res])))
+                                       {:env cenv :in :null :out :null :err :null})]
+                  (recur (inc i) (assoc running id [i res]) cenv))
                 (seq running)
                 (let [w (h/proc-wait nil) [j res] (get running (:id w))]
                   (swap! results assoc j (or (read-result res) (no-verdict j)))
                   (emit! results)
-                  (recur i (dissoc running (:id w))))
+                  (recur i (dissoc running (:id w)) cenv))
                 :else nil)))
           (emit! results)
           (let [{:keys [pass fail walled urows ufiles rows]} @st]
             (when (pos? urows)
               (b/errln! ctx (str "unresolved callees: " urows " in " ufiles " file(s) (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)")))
-            (let [root (fs/dirname (:vsroot ctx))
+            (let [root (:vsroot ctx)   ; the UP1 harness is this tree's test/up1-conformance (moved from atom.broker 2026-12-04)
                   words (fn [v] (vec (remove (fn [w] (= w "")) (str/split (str/trim v) #"[ \t\n]+"))))
                   [up1 ep] (if legs
                              [(test-leg ctx "up1-smoke" (str rd "/up1.log")
