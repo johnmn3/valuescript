@@ -264,9 +264,6 @@ static int manifest_current_at(const char *manifest, const char *root) {
 }
 /* the same for THIS tree */
 static int manifest_current(const char *manifest) { return manifest_current_at(manifest, ROOT); }
-/* UPGRADES ARE EXPLICIT (John, 2026-12-04): a standing front is never replaced because the tree moved — see
- * the front refresh in main. VS_UPGRADE=1 (or `bin/vs upgrade`) asks for the replacement. */
-static int upgrade_requested(void) { const char *u = getenv("VS_UPGRADE"); return u && !strcmp(u, "1"); }
 
 /* the manifest of the sources listed one per line in `list` (the front's --print-sources answer) */
 static int manifest_write(const char *list, const char *manifest) {
@@ -2041,18 +2038,7 @@ int main(int argc, char **argv) {
       clean = 1;
     }
     mkdirs(dir);
-    /* UPGRADES ARE EXPLICIT (John, 2026-12-04: "It should not go into full compile mode unless I ask for a
-     * full compile… make upgrades explicit"): a cached front whose sources no longer match a CLEAN tree is
-     * the installed front — a pull never rebuilds it, and the committed seed is not adopted over it. The
-     * launch runs the standing front and says an upgrade is available; VS_UPGRADE=1 (bin/vs upgrade) takes
-     * the rebuild path below. A dirty tree keeps the old behavior: the edit is the developer's own, and the
-     * front rebuilds for it. No commit stamp is written on a fallback launch, so the state stays honest. */
-    int front_fallback = 0;
-    if (!clean && exists(cur) && !manifest_current(man) && !upgrade_requested() && tree_clean_now()) {
-      fprintf(stderr, "vs: this tree's front sources are newer than the installed front; running the installed front (no compile). `bin/vs upgrade` rebuilds it.\n");
-      front_fallback = 1;
-    }
-    if (!clean && !front_fallback && !(exists(cur) && manifest_current(man))) {
+    if (!clean && !(exists(cur) && manifest_current(man))) {
       /* one rebuild at a time: a launch that finds the lock waits for it, then reads the manifest again. The lock names
        * its holder (<lock>/pid); a lock whose holder is gone — a rebuild killed, a box restarted — is taken over, not
        * waited on. MEASURED before (2026-11-26 8:25 AM ET): a rebuild killed at 6:28 AM left <cache>/front/lock, and
@@ -2110,7 +2096,7 @@ int main(int argc, char **argv) {
       rmdir(lock);
     }
     if (stamped) clean = !strcmp(sv, head);   /* this commit's stamp stands (a front rebuilt under it is current again) */
-    else if (*head && !front_fallback) {   /* the stamp for this commit, once: the front is current now */
+    else if (*head) {   /* the stamp for this commit, once: the front is current now */
       clean = tree_clean();
       char t[96];
       snprintf(t, sizeof t, "%s%s\n", head, clean ? "" : " dirty");
