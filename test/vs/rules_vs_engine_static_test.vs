@@ -59,7 +59,7 @@
                (str "src/engine/emit-c/spike/modc/" f))
         rows (map #(str AOT (second %)) (re-seq #"\"[a-z-]+\", \"(test/[^\"]+\.c)\"" build))
         direct (map second (re-seq #"\"@vs//:tree/([^\"]+\.[a-z]+)\"" build))
-        term (for [[_ body] (re-seq #"\"@vs//:tree/term/hosts/c/\" \+ f for f in \[([^\]]+)\]" build)
+        term (for [[_ body] (re-seq #"\"@vs//:tree/src/term/hosts/c/\" \+ f for f in \[([^\]]+)\]" build)
                    [_ f] (re-seq #"\"([^\"]+)\"" body)]
                (str "src/term/hosts/c/" f))]
     (vec (distinct (concat aot aot-list modc rows direct term)))))

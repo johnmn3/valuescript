@@ -39,9 +39,9 @@ if git -C "$tree" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 else
   # fallback: copy, then strip
   cp -a "$tree/." "$scratch/src/"
-  rm -rf "$scratch/src/spike/chicory-selfhost/aot/out" "$scratch/src/spike/chicory-selfhost/aot/prebuilt"
+  rm -rf "$scratch/src/src/engine/aot/out" "$scratch/src/src/engine/aot/prebuilt"
 fi
-rm -rf "$scratch/src/spike/chicory-selfhost/aot/out" "$scratch/src/spike/chicory-selfhost/aot/prebuilt"
+rm -rf "$scratch/src/src/engine/aot/out" "$scratch/src/src/engine/aot/prebuilt"
 
 # Temporary pin.h for this host, filled from the pack's PIN-*.txt (COMMIT empty: the local directory). Plain shell:
 # KEY=VALUE lines, values of hex digits and decimals only.
@@ -84,7 +84,7 @@ if ! bash "$scratch/src/toolchain/engine-prebuilt/fetch.sh" "$scratch/src"; then
   echo "gate-fresh-clone: fetch.sh failed" >&2
   exit 1
 fi
-[ -x "$scratch/src/spike/chicory-selfhost/aot/out/vs" ] || [ -x "$scratch/src/spike/chicory-selfhost/aot/out/vs.exe" ] || {
+[ -x "$scratch/src/src/engine/aot/out/vs" ] || [ -x "$scratch/src/src/engine/aot/out/vs.exe" ] || {
   echo "gate-fresh-clone: fetch left no out/vs" >&2; exit 1
 }
 

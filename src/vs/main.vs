@@ -423,7 +423,7 @@
 ;; with the vs.host bridge on, and the mesh's C embedder. Edit and the REPL run through these; every program run's workers are vs.main.run/mesh-run's. Measured against the Python hosts they replace: the commits of wip/ui-hosts, e543c274c3 on.
 
 (defn native-tool
-  "<vsroot>/spike/chicory-selfhost/aot/out/<name>: the native tools aot/build.c builds (vs-aot, vs-load, vs-term)."
+  "<vsroot>/src/engine/aot/out/<name>: the native tools aot/build.c builds (vs-aot, vs-load, vs-term)."
   [ctx name]
   (str (:vsroot ctx) "/src/engine/aot/out/" name))
 

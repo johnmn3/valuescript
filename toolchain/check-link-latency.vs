@@ -1,6 +1,6 @@
 (ns vs.tool.check-link-latency
   "check-link-latency — item 10's LINKER GATE as a named check (docs/linker-latency/REPORT.md), its bar a parameter:
-     vs-aot --host --inherit-env --dir /::/ check-link-latency.wasm --root <tree> --embed <tree>/term/hosts/c/vs-embed \
+     vs-aot --host --inherit-env --dir /::/ check-link-latency.wasm --root <tree> --embed <tree>/src/term/hosts/c/vs-embed \
        --work <scratch> [--n 40] [--p95-ms <ms>] [--max-ms <ms>]
    It runs link-latency's measurement over the gate's own cases (mini, pathlast; --cases is refused), N edits each
    (default 40), and PASSES (exit 0) iff every answer is right, no E / X / ran-trapped row, the p95 of the per-edit total

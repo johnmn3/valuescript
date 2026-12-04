@@ -20,10 +20,9 @@
  {:init
   (do
    (def lint-paths
-        ["test/cljs" "test/eve-kernel" "test/vs" "bench" "specs"
-         "test-xfail" "test-kernels" "test-fixtures" "hosts"
-         "test-browser" "test-cljs-thread"
-         "ex" "deps.edn" "bb.edn"])
+        ["test/cljs" "test/eve-kernel" "test/vs" "test/perf"
+         "test/xfail" "test/kernels" "test/fixtures" "src/hosts"
+         "docs/examples" "deps.edn" "bb.edn"])
    (def lint-paths-str (clojure.string/join " " lint-paths)))
 
   splint

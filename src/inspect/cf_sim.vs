@@ -26,7 +26,7 @@
    this namespace's atoms.
 
    ENVIRONMENT. SIM_PORT (default 9988) · SIM_PROGRAM the program's .wasm · SIM_DIR the objects' databases (default
-   .) · VS_AOT the native launcher (default <this tree>/spike/chicory-selfhost/aot/out/vs-aot, from VS_AOT_DIR). The
+   .) · VS_AOT the native launcher (default <this tree>/src/engine/aot/out/vs-aot, from VS_AOT_DIR). The
    children inherit this program's environment (--inherit-env): the program's bindings (EVE_API_KEY, TIGRIS_* …) are
    environment variables, as `System/getenv` reads them under workerd."
   (:require [vs.host :as host]

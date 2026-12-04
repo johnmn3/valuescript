@@ -108,7 +108,7 @@
         c ["--target=x86_64-w64-windows-gnu" "-O2" (str "-I" a) (str "-I" a "/win32") "-include" "vs_platform.h"]
         l [(str a "/win32/vs_platform_win32.c") (str "-L" (env "VS_CC_WASM_LIBGCC" "/usr/lib/gcc/x86_64-w64-mingw32/14-posix"))
            "-Wl,--export-all-symbols" "-static" "-lws2_32" "-lbcrypt" "-lpthread" "-lm"]
-        def-aot "-DVS_AOT_DIR=\"C:/vs/spike/chicory-selfhost/aot\""]
+        def-aot "-DVS_AOT_DIR=\"C:/vs/src/engine/aot\""]
     (sh! "mkdir" ["mkdir" "-p" o] {})
     (warm! w)
     (product (str o "/vs-load.exe") (cc! w "vs-load.exe" (concat c ["-o" (str o "/vs-load.exe") (str a "/vs-load.c")] l)))
@@ -120,7 +120,7 @@
     (let [jdk (env "VS_CC_WASM_JDK" "/usr/lib/jvm/default-java")]
       (product (str o "/vs.exe")
                (cc! w "vs.exe" (concat c [(str "-I" a "/out") (str "-I" jdk "/include") (str "-I" jdk "/include/linux")
-                                          def-aot "-DVSEN_AOT_DIR=\"C:/vs/spike/chicory-selfhost/aot\"" "-DVS_ROOT=\"C:/vs\""
+                                          def-aot "-DVSEN_AOT_DIR=\"C:/vs/src/engine/aot\"" "-DVS_ROOT=\"C:/vs\""
                                           "-Wno-unused-function" "-o" (str o "/vs.exe") (str a "/vs.c")
                                           (str a "/win32/vs_inproc_mesh.c")]
                                        l ["-lwinmm"]))))

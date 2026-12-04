@@ -11,7 +11,7 @@
    - modes run, disk, d2d: `<tree>/bin/vs run <museum>/<file> <args>` (more than one worker: `vs run --workers N`;
      run.sh's `vs mesh` verb is gone, bin/vs: \"There is no mesh verb\");
    - modes d2s, s2d, a2s: the probe compiled once a run by the tree's `vs compile`, then run on the tree's native bridge
-     host `<tree>/spike/chicory-selfhost/aot/out/vs-term --bridge <probe.wasm> <args>` (aot/vs-term.c: the Python
+     host `<tree>/src/engine/aot/out/vs-term --bridge <probe.wasm> <args>` (aot/vs-term.c: the Python
      host's command line, its bridge vs-load --host's: net, fetch, timer, proc). The Python host compiled the .vs itself
      with the same `vs compile`; the native one runs linked modules only, so the compile is here.
    - the peer is this program: a listener on 127.0.0.1 port 0 (vs.host :net), one connection accepted; a sink keeps

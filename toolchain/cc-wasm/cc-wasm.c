@@ -242,7 +242,7 @@ int main(int argc, char **argv) {
   } else
     unsetenv("CC");
 #ifdef CC_WASM_SELF_RELATIVE
-  /* built by aot/build.c as <tree>/spike/chicory-selfhost/aot/out/cc-wasm: the host is vs-aot beside it, the driver
+  /* built by aot/build.c as <tree>/src/engine/aot/out/cc-wasm: the host is vs-aot beside it, the driver
    * <tree>/toolchain/cc-wasm.wasm (no path compiled in) */
   static char sh[PATH_MAX + 16], sd[PATH_MAX + 64];
   {

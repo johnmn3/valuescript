@@ -23,9 +23,9 @@ load("@rules_java//java:defs.bzl", "java_binary", "java_library")
 
 package(default_visibility = ["//visibility:public"])
 
-AOT = "@vs//:tree/spike/chicory-selfhost/aot/"
+AOT = "@vs//:tree/src/engine/aot/"
 
-MODC = "@vs//:tree/spike/chicory-selfhost/emit-c/spike/modc/"
+MODC = "@vs//:tree/src/engine/emit-c/spike/modc/"
 
 COPTS = [
     "-O2",
@@ -155,7 +155,7 @@ java_library(
         "ModI.java",
     ]] + [
         # the module compiler's Endive patch (strict UTF-8 name decoding), shadowing the jar's class
-        "@vs//:tree/spike/chicory-selfhost/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java",
+        "@vs//:tree/src/engine/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java",
     ],
     javacopts = ["-nowarn"],
     deps = ["@endive_wasm_jar//jar"],
@@ -241,7 +241,7 @@ cc_binary(
 # ── src/term/hosts/c: vs-embed, the C embedder over the prebuilt wasmtime 45.0.1 c-api (src/term/hosts/c/build's pin) ───────
 cc_binary(
     name = "vs-embed",
-    srcs = ["@vs//:tree/term/hosts/c/" + f for f in [
+    srcs = ["@vs//:tree/src/term/hosts/c/" + f for f in [
         "vs-embed.c",
         "bench.c",
         "mesh.c",

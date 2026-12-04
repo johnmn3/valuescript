@@ -32,14 +32,14 @@ exports_files([
 # vs-embed). Exported file by file so //engine names each source; the aot directory's headers and its #include'd .c
 # files are one header set there.
 exports_files(glob([
-    "tree/spike/chicory-selfhost/aot/*.c",
-    "tree/spike/chicory-selfhost/aot/*.h",
-    "tree/spike/chicory-selfhost/aot/vs-interp.sigs",
-    "tree/spike/chicory-selfhost/aot/test/*.c",
-    "tree/spike/chicory-selfhost/aot/test/embed/*.c",
-    "tree/spike/chicory-selfhost/emit-c/spike/modc/*.java",
-    "tree/spike/chicory-selfhost/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java",
-    "tree/term/hosts/c/*.c",
+    "tree/src/engine/aot/*.c",
+    "tree/src/engine/aot/*.h",
+    "tree/src/engine/aot/vs-interp.sigs",
+    "tree/src/engine/aot/test/*.c",
+    "tree/src/engine/aot/test/embed/*.c",
+    "tree/src/engine/emit-c/spike/modc/*.java",
+    "tree/src/engine/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java",
+    "tree/src/term/hosts/c/*.c",
     # lane R8's cc-wasm and cc-wasm-boot (//engine:cc-wasm, //engine:cc-wasm-boot)
     "tree/toolchain/cc-wasm/*.c",
     "tree/toolchain/cc-wasm/*.h",
@@ -51,7 +51,7 @@ exports_files(glob([
 filegroup(
     name = "vs_tree",
     srcs = glob(
-        ["tree/bin/**", "tree/scripts/**", "tree/src/**", "tree/vendor/**", "tree/term/hosts/c/**", "tree/toolchain/**"],
+        ["tree/bin/**", "tree/scripts/**", "tree/src/**", "tree/vendor/**", "tree/toolchain/**"],
         exclude = ["tree/**/.work/**", "tree/**/bazel-*/**"],
     ),
 )

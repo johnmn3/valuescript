@@ -8,13 +8,13 @@
             [vs.main :as main]))
 
 (def ctx (main/context "/vs" "/w" {}))
-(def aot "/vs/spike/chicory-selfhost/aot/out/vs-aot")
+(def aot "/vs/src/engine/aot/out/vs-aot")
 
 (deftest edit-on-the-terminal
-  (is (= ["/vs/spike/chicory-selfhost/aot/out/vs-term" "--names" "/c/edit-k.names" "--dir" "/w/d::/" "/c/edit-k.wasm"
+  (is (= ["/vs/src/engine/aot/out/vs-term" "--names" "/c/edit-k.names" "--dir" "/w/d::/" "/c/edit-k.wasm"
           "f.txt"]
          (main/edit-host-argv ctx {:edit "/c/edit-k.wasm" :file "/w/d/f.txt" :options {}})))
-  (is (= ["/vs/spike/chicory-selfhost/aot/out/vs-term" "--names" "/c/edit-k.names" "--dir" "/w/d::/"
+  (is (= ["/vs/src/engine/aot/out/vs-term" "--names" "/c/edit-k.names" "--dir" "/w/d::/"
           "/c/edit-k.debug.wasm" "f.txt"]
          (main/edit-host-argv ctx {:edit "/c/edit-k.debug.wasm" :file "/w/d/f.txt" :options {:debug true}}))))
 
@@ -40,7 +40,7 @@
          (main/repl-host-argv ctx "/c/repl-host-k.wasm" "/c/repl-k.wasm"))))
 
 (deftest the-mesh
-  (is (= ["/vs/spike/chicory-selfhost/aot/out/vs-embed-native" "mesh" "/t/p.threads.wasm" "--workers" "4"]
+  (is (= ["/vs/src/engine/aot/out/vs-embed-native" "mesh" "/t/p.threads.wasm" "--workers" "4"]
          (main/mesh-host-argv ctx "embed" "/t/p.threads.wasm" 4 [])))
   (is (= ["/vs/term/hosts/c/vs-embed" "mesh" "/t/p.threads.wasm" "--workers" "2" "--" "a" "--"]
          (main/mesh-host-argv ctx "wasmtime" "/t/p.threads.wasm" 2 ["a" "--"])))

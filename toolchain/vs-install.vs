@@ -4,7 +4,7 @@
    preopened, as `vs build` runs toolchain/vs-build.vs and R4's `vs dist` runs toolchain/dist.vs — the build spawns
    `vs compile`, `vs-aot --build`, `cp` and `tar` through vs.host's proc family:
 
-     <vs>/spike/chicory-selfhost/aot/out/vs-aot --host --inherit-env --dir /::/ <vs-install.wasm> \\
+     <vs>/src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ <vs-install.wasm> \\
          build <vs> <app.vs> <out-dir> [--lib <lib.jar>]…
          the app's directory is the working directory (its deps.edn, when present, resolved by `clojure -Spath` into
          VS_CLJ_ROOTS); <out-dir> absent or empty. Writes <out-dir>/app/<name>.wasm and .names (vs compile), the

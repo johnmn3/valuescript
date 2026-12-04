@@ -94,7 +94,7 @@
 (defn cache-home [ctx] (or (env ctx "XDG_CACHE_HOME") (str (or (env ctx "HOME") "") "/.cache")))
 
 (defn aot
-  "The native launcher: VS_AOT, else <vsroot>/spike/chicory-selfhost/aot/out/vs-aot."
+  "The native launcher: VS_AOT, else <vsroot>/src/engine/aot/out/vs-aot."
   [ctx]
   (or (env ctx "VS_AOT") (str (:vsroot ctx) "/src/engine/aot/out/vs-aot")))
 
