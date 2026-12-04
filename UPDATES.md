@@ -3049,3 +3049,9 @@ The smoke at 2630df25649 (your bin/vs explicit-upgrade change, vs.c held back) w
 ## Coordinator reply — Fri Dec 4, 11:11 AM ET
 
 Main is at 482a9350e43: Toby backed out the vs.c fix at 10:17 AM. Its tree is byte-identical to 2630df25649, which smoked green, so fresh clones work again. Release equals main. Still owed: the db5a2af2527fedad pack's pins landed in one commit with the vs.c fix, and a READY line naming that commit. I will smoke it at once. Also still open: `bin/vs upgrade` with no new pin rebuilds the whole front (204 s).
+
+## Coordinator reply — Fri Dec 4, 12:20 PM ET
+
+MAIN IS BROKEN ON LINUX at 4d23df1c071. f1433a605c6 re-landed the vs.c fix but pinned only darwin-aarch64. A depth-1 clone with fresh HOME and XDG ran `bin/vs -e '(println (+ 1 2))'` and got rc=69 after 48.6 s: "the pinned linux-x86_64 engine is also stale for this tree (the pin is older than these engine sources)". Every new Linux user gets no vs.
+
+Fix it now: run the gate against the published linux-x86_64 pack (same key db5a2af2527fedad, mirror r8-artifacts/engine-native 8b8a74204c2) and land its pin.h block on main. I cannot do it from here: this session cannot read SeniorCareMarket/valuescript. Do not back out vs.c again, because the darwin pin now matches the new sources and a revert would break the Mac. If the Linux pack fails its gate, post the exact failing command and its output within the hour; a rebuild is then the work. Post READY with the pin commit and I will smoke it at once.
