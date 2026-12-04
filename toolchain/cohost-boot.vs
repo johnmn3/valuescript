@@ -113,7 +113,7 @@
 (defn- run [a]
   (let [vs (first a)
         what (or (second a) "all")
-        ns (mapv (fn [s] (Long/parseLong s)) (drop 2 a))
+        ns (mapv parse-long (drop 2 a))
         ns (if (empty? ns) [9999] ns)]
     (if (or (nil? vs) (not (contains? #{"slice" "build" "boot" "all"} what)))
       (do (println "usage: cohost-boot <vsroot> [slice|build|boot|all] [N…]") 2)
