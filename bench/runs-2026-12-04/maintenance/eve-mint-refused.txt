@@ -1,0 +1,58 @@
+# vs build eve-mint on the shipped pair's dev image, 2026-12-04, carrying one edit: the codec fix of
+# vendor/eve/adapters/encoding/vs/src/eve/encoding.vs (docs/maintenance.md, open defects). Command:
+#   bin/vs build eve-mint /home/user/valuescript toolchain/eve-closure.txt records <work>
+# The tree: valuescript 92790327fcf. Every E row below is in a source the edit does not touch.
+start 03:27:57 AM ET at 92790327fcf + encoding.vs
+vs: compiling the build (toolchain/vs-build.vs) (once per build) ...
+eve-mint: 146 sources, 4324 requests · image /root/.cache/vs-hosts/dev-image/ce42d7d8ed8610d0-6077a9dac771f92d/byform.wasm · work <work> · start 03:31:08 ET
+eve-mint: session rc 134 · 4045 s · V 4358 · E 43
+eve-mint: REFUSED (E rows)
+EXIT 1 wall 4243s end 04:38:40 AM ET
+# the session's E rows (request, form, …, message), all 43:
+E 2978 0 2 6210 17857 99136 vs.core/eve-hamt-empty
+E 3074 0 2 6337 18337 319623 vs.core/eve-hamt-empty
+E 3079 0 2 6343 18353 74959 vs.core/eve-hamt-empty
+E 3079 0 2 6343 18353 63619 Unable to resolve symbol: ->TransientEveVector in this context
+E 3087 0 2 6418 18753 50880 Unable to resolve symbol: EveVector in this context
+E 3100 2 2 6438 18769 29772 Unable to resolve symbol: EveVector in this context
+E 3104 0 2 6449 18785 86692 vs.core/eve-hamt-empty
+E 3105 0 2 6449 18801 51394 Unable to resolve symbol: Bin in this context
+E 3134 0 2 6478 18945 106783 vs.core/eve-hamt-empty
+E 3203 0 2 6560 19761 238073 vs.core/eve-hamt-empty
+E 3204 0 2 6560 19761 60963 Unable to resolve symbol: EveHashMap-type-key in this context
+E 3212 0 2 6576 19841 137708 vs.core/eve-hamt-empty
+E 3212 0 2 6576 19841 99022 Unable to resolve symbol: ->TransientEveHashMap in this context
+E 3413 0 2 6981 21729 264915 vs.core/eve-hamt-empty
+E 3423 0 2 6993 21809 127336 vs.core/eve-hamt-empty
+E 3423 0 2 6993 21809 112810 Unable to resolve symbol: ->TransientEveHashSet in this context
+E 3424 0 2 6993 21809 59256 Unable to resolve symbol: EveHashSet in this context
+E 3454 0 2 7040 21985 290622 vs.core/eve-hamt-empty
+E 3456 1 2 7041 21985 127290 Unable to resolve symbol: EveList in this context
+E 3456 2 2 7042 21985 84173 Unable to resolve symbol: EveList in this context
+E 3459 0 2 7056 22017 72767 Unable to resolve symbol: EveList in this context
+E 3463 2 2 7067 22065 43444 Unable to resolve symbol: EveList in this context
+E 3510 0 2 7232 22753 259171 vs.core/eve-hamt-empty
+E 3512 0 2 7233 22753 89350 Unable to resolve symbol: ->EveArray in this context
+E 3541 0 2 7261 22913 100338 Unable to resolve symbol: EveArray in this context
+E 3543 0 2 7262 22913 21124 Unable to resolve symbol: EveArray in this context
+E 3549 0 2 7267 22913 115752 Unable to resolve symbol: ->EveArray in this context
+E 3571 0 2 7303 23121 187355 vs.core/eve-hamt-empty
+E 3574 0 2 7305 23137 135865 Unable to resolve symbol: ->Obj in this context
+E 3578 0 2 7308 23137 108986 Unable to resolve symbol: ->Obj in this context
+E 3583 0 2 7321 23185 79831 vs.core/eve-hamt-empty
+E 3584 0 2 7321 23185 86442 vs.core/eve-hamt-empty
+E 3585 0 2 7321 23185 105457 Unable to resolve symbol: ->ObjArray in this context
+E 3759 0 2 7561 24369 107540 vs.core/eve-hamt-empty
+E 3762 0 2 7563 24369 34123 Unable to resolve symbol: MmapAtom in this context
+E 3763 0 2 7563 24385 113644 vs.core/eve-hamt-empty
+E 3801 0 2 7608 24561 74737 Unable to resolve symbol: MmapAtom in this context
+E 3900 0 2 8068 26641 88070 vs.core/eve-hamt-empty
+E 3901 0 2 8068 26641 72286 Unable to resolve symbol: ->RemoteEntry in this context
+E 3944 0 2 8200 27089 99244 vs.core/eve-hamt-empty
+E 3945 0 2 8200 27089 100630 vs.core/eve-hamt-empty
+E 3946 0 2 8200 27089 125355 Unable to resolve symbol: ->Future in this context
+E 3947 0 2 8200 27089 105043 Unable to resolve symbol: ->Promise in this context
+# the requests of the first three (source, form):
+e118_f0000_rseq.cljcload 2978 20
+e121_f0042_vec.cljcload 3074 19
+e121_f0047_vec.cljcload 3079 19
