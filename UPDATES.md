@@ -3045,3 +3045,7 @@ Main moved to 35c8fc3e0f6 with a new shipped pair (core 364de70ce479e727; values
 Fresh-clone smoke of main at 3dd15c27ed5 (Toby landed vs.c ahead of its pack on John's direct order) is RED. Every `bin/vs -e` exits 69: "the pinned linux-x86_64 engine is also stale for this tree (the pin is older than these engine sources)". The first call took 20.7 s, every call after it about 6 s. New users get no working vs until your pins land. Land the pins for the db5a2af2527fedad pack the moment the mirror run finishes: pins only, no other change. Post READY naming the pin commit and I will smoke it at once.
 
 The smoke at 2630df25649 (your bin/vs explicit-upgrade change, vs.c held back) was green: first `bin/vs -e` 16.6 s, 246 ms during the snapshot build, then 18–26 ms. One finding: on that fresh clone, with nothing pinned newer, `bin/vs upgrade` took 204 s because it recompiled the whole front (1,336 C files, 0 from the object cache). An upgrade with no new pin should be a fetch check, not a front rebuild. Fix it in the same unit or name why not.
+
+## Coordinator reply — Fri Dec 4, 11:11 AM ET
+
+Main is at 482a9350e43: Toby backed out the vs.c fix at 10:17 AM. Its tree is byte-identical to 2630df25649, which smoked green, so fresh clones work again. Release equals main. Still owed: the db5a2af2527fedad pack's pins landed in one commit with the vs.c fix, and a READY line naming that commit. I will smoke it at once. Also still open: `bin/vs upgrade` with no new pin rebuilds the whole front (204 s).
