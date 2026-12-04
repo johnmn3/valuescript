@@ -32,14 +32,14 @@
           installed (build)
           rebuilt (build)
           a (atom installed)
-          alloc0 (rt-kstat-alloc-bytes)
+          alloc0 (vs.core/rt-kstat-alloc-bytes)
           t0 (now-ms)
           oks (loop [i 0 ok 0]
                 (if (< i 10000)
                   (recur (+ i 1) (if (compare-and-set! a rebuilt installed) (+ ok 1) ok))
                   ok))
           dt (- (now-ms) t0)
-          alloc1 (rt-kstat-alloc-bytes)]
+          alloc1 (vs.core/rt-kstat-alloc-bytes)]
       (println "merkle-phase5 CAS probe: 10000 attempts over" n
                "entries in" dt "ms; answers true:" oks
                "; alloc-bytes delta:" (- alloc1 alloc0))

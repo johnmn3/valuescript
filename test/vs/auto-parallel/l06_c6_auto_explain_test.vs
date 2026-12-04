@@ -6,8 +6,9 @@
 ;; vs/test/vs/macros_by_name_test.vs:148-149 `(= 5 (auto-explain 5))`): a list form answers a sequential? form, a scalar
 ;; answers itself. The diagnostic rides the quoted form's METADATA, not a map that replaces the value: :vs/dispatch in
 ;; #{:parallel :split-merge :sequential :serial :unknown} and :vs/warning naming every serial fallback the expander
-;; can see at compile time (multi-coll pmap; a seed below m-auto-par-min-size; a stateful transducer refused from the
-;; parallel path). The host it cannot see is the dispatch counters' job (C4).
+;; can see at compile time (multi-coll pmap; a stateful transducer refused from the parallel path). The host it cannot
+;; see is the dispatch counters' job (C4). auto-par>> and its seed-size gate (m-auto-par-min-size) were deleted with the
+;; ->> parallel hook (lane U2.2 HOOK, CF-D5 (iii)), and their two cases with them.
 ;;
 ;; RED BY DESIGN on the committed builder (chain10, measured 2026-10-13 7:00 PM ET): (auto-explain (pmap inc (range
 ;; 10))) answers the first round's MAP {:form … :expansion … :dispatch :parallel :warning nil} (R8e) and (meta …) of it
@@ -31,6 +32,4 @@
   (is (re-find #"multiple collections" (:vs/warning (meta (auto-explain (pmap + [1 2 3] [4 5 6]))))))
   (is (= :parallel (:vs/dispatch (meta (auto-explain (pmap inc (range 10)))))))
   (is (nil? (:vs/warning (meta (auto-explain (pmap inc (range 10)))))))
-  (is (= :sequential (:vs/dispatch (meta (auto-explain (auto-par>> [1 2 3] (map inc)))))))
-  (is (re-find #"auto-par-min-size" (:vs/warning (meta (auto-explain (auto-par>> [1 2 3] (map inc)))))))
   (is (= :unknown (:vs/dispatch (meta (auto-explain (+ 1 2)))))))

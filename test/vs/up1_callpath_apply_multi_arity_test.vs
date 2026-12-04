@@ -17,7 +17,9 @@
   (testing "the same through a defn's fn value"
     (is (= [0 1 [2 3]] (apply maf (range)))))
   (testing "a variadic arity with no fixed params, over (range)"
-    (is (= [0 1 2] (apply (fn ([a] :f1) ([& xs] (vec (take 3 xs)))) (range))))))
+    ;; beside a 0-param arity: a fixed arity with more params than the variadic one requires is Clojure's compile error
+    ;; ("Can't have fixed arity function with more params than variadic function"), which the analyzer refuses as Clojure does
+    (is (= [0 1 2] (apply (fn ([] :f0) ([& xs] (vec (take 3 xs)))) (range))))))
 
 (deftest apply-multi-arity-over-finite-lazy-seq
   (testing "an exact fixed count wins over the variadic arity"

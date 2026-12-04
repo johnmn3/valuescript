@@ -553,7 +553,7 @@ is handed out again only once no reader pinned on an epoch that could see it.
   installed the policy. A program that must not see it there runs the policy itself (`vs.tier/bound!` +
   `vs.tier/run-policy!`, no hook) and catches around that call.
 
-## Parallel dispatch: `pmap`, `pmap-sync`, `=>>`, `auto-par>>`
+## Parallel dispatch: `pmap`, `pmap-sync`, `=>>`
 
 **The work unit.** `pmap-sync` (and `thread-pmap-sync`, the same engine) applies `f` to the ELEMENTS of its collection,
 one future per contiguous slice of `min(n, 4·max(1, W))` slices (`W` = `available-processors`; VSv1's "4× as many chunks
@@ -563,7 +563,7 @@ fold engages the fold engine (below): a `reduce` written over `pmap-sync`'s resu
 fold site supplies its combiner to the engine's ordered combine, and a standalone `pmap-sync` call's result is the
 same vector whatever combiner was passed. (This re-pins the U2.1 text, which said the combiner "rides the outer
 reduce the caller writes": it does, and the engine is where it lands when the outer form is a fold.) An already-chunked input — the `(partition-all 1024 …)` that
-`=>>` / `=>` and `auto-par>>` emit — is not re-chunked: its chunks are the elements, so a two-chunk pipeline is two
+`=>>` / `=>` emit — is not re-chunked: its chunks are the elements, so a two-chunk pipeline is two
 futures and a one-chunk pipeline takes the serial branch once. `pmap`'s work unit is one 1024-chunk (`m-auto-par-chunk-size`).
 The dispatch predicate is a two-arm form: fewer than two units, or a worker thread (a nested dispatch would wait on its
 own mailbox), run the serial branch; `available-processors` is never consulted for the branch, so the dispatch
@@ -587,16 +587,9 @@ VSv1 parity, deliberately kept (the user typed the parallel form; a stateful tra
 contract). `=>` places the collection last in every pipeline head (`thread-last-head?`), so it never swaps a head's
 arguments.
 
-**`auto-par>>` classifies.** A transducible group whose steps are all stateless (map, filter, remove, keep, mapcat, cat,
-random-sample, replace) dispatches per chunk; a group holding `distinct`, `dedupe` or `take` after a stateless prefix
-emits VSv1's split-merge — the prefix and the stateful step per chunk, then ONE sequential merger over the
-concatenation (`(distinct …)`, `(sequence (dedupe) …)`, `(take n …)`), then the followups — and every other stateful
-transducer (`take-while`, `halt-when`, `drop`, `drop-while`, `take-nth`, `partition-all`, `partition-by`,
-`map-indexed`, `keep-indexed`) fuses the group sequentially; in every case the value equals the sequential reference.
-The cost gate: a seed whose compile-time size estimate (a vector / set / map literal, `(range n)`, `(range a b)`,
-`(repeat n …)`, `(take n …)`, `(vec …)`, `(set …)`, `(vector …)`, `(list …)`) is below `vs.macros/m-auto-par-min-size`
-(1024; `m-auto-par-min-size-set` validates: a negative, non-numeric or non-finite n throws) expands to the sequential
-shape; an unknown size keeps the parallel shape.
+**`auto-par>>` is deleted** (lane U2.2 HOOK, CF-D5 (iii)), with its seed-size gate (`m-auto-par-min-size`) and the
+`->>` parallel hook that emitted it: a `->>` chain fuses sequentially (`auto>>`), and parallel work goes through the
+fold engine (below). The deleted expander is kept for reference at `docs/reference/auto-par-hook.vs`.
 
 **`available-processors`** answers the threads that will run work: 1 on one thread, the mesh host's `--workers N` under
 the mesh (the thread transform rewires the row). `@(thread-warm-pool!)` is that count (a realized delay).
@@ -615,8 +608,8 @@ var-table row `" vs-pool-closed"`, core.vs `prog-h-pool-closed?`): `thread-shutd
 
 **`auto-explain`** answers its form's one-step rewrite, quoted, without evaluating it (a scalar answers itself); the
 dispatch decision is the quoted form's metadata: `:vs/dispatch` ∈ `#{:parallel :split-merge :sequential :serial :unknown}`
-and `:vs/warning`, a string naming the serial fallback the expander can see — a multi-collection `pmap`, a seed under
-the cost gate, a stateful transducer with no split-merge recipe — or nil.
+and `:vs/warning`, a string naming the serial fallback the expander can see — a multi-collection `pmap`, a stateful
+transducer with no split-merge recipe — or nil.
 
 **`fold` and the fold engine.** `fold` is the parallel fold over a splittable source, with Eve's three arities:
 `(fold reducef coll)`, `(fold combinef reducef coll)`, `(fold n combinef reducef coll)` — `n` elements per slice,

@@ -1465,9 +1465,6 @@ def t_l09_c11(fx):
 # names its row. cc_misc_03's worker half is l06-c1-par-equals-serial-mesh's `on-worker=` (above).
 L09_CC_ROWS = [
     # name, program, workers, line key, what
-    ("l09-cc-auto-03-mesh", "l09_cc_auto_03", 2, "cc-auto-03",
-     "auto-par>>: the value matches the sequential computation and a map body ran on a worker (XFAIL: no chunk reaches a worker "
-     "over chain18's gen2; chain19's gen2 traps a worker at n=4096 -- L06's engine)"),
     ("l09-cc-pool-02-mesh", "l09_cc_pool_02", 2, "cc-pool-02",
      "the CORE thread-pcalls spelling: ordered [1 2 3], every body on a worker, the caller not one"),
     ("l09-cc-pool-03-mesh", "l09_cc_pool_03", 2, "cc-pool-03",
