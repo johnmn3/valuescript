@@ -2327,8 +2327,15 @@
 (declare d-emit-loop-at1 d-emit-loop-at2 d-emit-t1-loop)
 (defn d-idoor-test
   "w5-emit-idoor-test: one candidate's guard — L a raw array of kind 2 or 3 whose length bounds the literal k"
-  [cx init env]
-  (let [lw (lsym (jw/local-windex (cx-mb cx) (jw/call-arg init 0))) ix (jw/call-arg init 1)]
+  [cx init0 env]
+  ;; init0 is a `jw/-vnth` of w5-idoor-inits, and -acc-nth answers the node's offset as an INT32 box. jw/call-arg's
+  ;; by-name arm (w5-emit-call-node-idx) trusts a flat node — IRCall.args @+28, no box normalization — so the box is
+  ;; opened here, before either read. MEASURED 2026-12-04 (the harvest 1b87bb71d34): this form, minted by 001bb6370871757b
+  ;; in a session that did not load jit_wasm.vs, called call-arg instead of inlining its ir-get (which reads through a
+  ;; box), the arm read the box's +28 — the next block's text — and the builder trapped `out of bounds memory access`
+  ;; compiling toolchain/speed-probe.vs's SHA-256 rounds loop (test/vs/int_loop_door_test.vs pins the door).
+  (let [init (jw/-ir-slab-unbox-node init0)
+        lw (lsym (jw/local-windex (cx-mb cx) (jw/call-arg init 0))) ix (jw/call-arg init 1)]
     (cu/dsl-list6 'wasm/if :- :i32 (d-raw-test lw)
                   (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env 1 -1 lw) (d-raw-kind2 lw 2) 0)
                   0)))
