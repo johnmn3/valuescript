@@ -119,7 +119,7 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   all of it the native build of the program module. The family is linked into each program, so each new program pays
   the family's native build. That is the cost K6 has to remove.
 - 5:4x PM ET — K6 stage 1 landed in the front (34d644a550c; VS_CORE forwarded 74624f1f016): a program's namespace
-  refers cohost.core's 450-odd public functions. First run on the surface tripped `RUN-TRIP form 6015
+  refers cohost.core's public functions (646, measured by the probe: `vs.main.read/core-publics`). First run on the surface tripped `RUN-TRIP form 6015
   cohost.core/alter-var-root`: 13 cohost.core variadic fns (alter-var-root, array, bound?, check-valid-options,
   merge-with, printf, sorted-map, sorted-map-by, sorted-set-by, thread-bound?, update-in, vary-meta, with-bindings*)
   had their meta record and no fn record. Cause: the records writer matched a `\x01va` fn record to its var as
