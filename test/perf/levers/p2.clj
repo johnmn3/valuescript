@@ -16,8 +16,8 @@
 ;;                   other type-worded receiver). Expected: faster.
 ;;   p2-multi-arity  a method with two arities (qm [this a] [this a b]) — the rt-ptc-fn arm: the cached impl fetched, then
 ;;                   applied. Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p2.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p2.clj -e '(perfc.lever-p2/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p2.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p2.clj -e '(perfc.lever-p2/-main "100000")'
 (ns perfc.lever-p2)
 
 (defprotocol P (pm [this x]))

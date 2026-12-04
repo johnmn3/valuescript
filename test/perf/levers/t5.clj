@@ -19,8 +19,8 @@
 ;;                    it also avoids). Expected: faster.
 ;;   t5-char-eq       (= c \b) with c alternating \a / \b (made at run time; the h_gates char-eq shape): a miss climbs
 ;;                    the ladder on the base, chr_eq answers it on the lever. Isolates e8f4a5e4f79. Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/t5.clj 100000
-;;   JVM:  clojure -M -i bench/levers/t5.clj -e '(perfc.lever-t5/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/t5.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/t5.clj -e '(perfc.lever-t5/-main "100000")'
 (ns perfc.lever-t5)
 
 (defn map-get-int [n m] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc (get m (rem i 1000)))) acc)))

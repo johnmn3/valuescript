@@ -4,14 +4,14 @@
    valuescript.wasm and valuescript-core.wasm, as byform-land's land/ or a tree's src/vs/kernel/wasm) and/or extra
    environment (a lever behind a switch, e.g. VS_T1=1). The engine is the tree's (its pinned native pack, or wasmtime),
    the same for both sides, so only the pair or the switch differs.
-     bin/vs compile bench/levers/ab.vs -o <w>/ab.wasm
+     bin/vs compile test/perf/levers/ab.vs -o <w>/ab.wasm
      vs-aot --host --inherit-env --dir /::/ <w>/ab.wasm --root <tree, absolute> --prog <rows file, absolute>
             [--base <pair dir>] [--new <pair dir>] [--base-env K=V,K=V] [--new-env K=V,K=V]
             [--engine native|wasmtime|both] [--runs 5] [--n 100000] [--cache <dir>] [--out <rows.tsv>]
    Each side is primed by one untimed process (VS_RUN_ENGINE=native on native, so its program is native from the first
    timed process); then RUNS processes a side, ALTERNATING base and new, so a drift of the box falls on both. A row's
    time is the median of its processes' medians (the rows file prints each row's median of 5 timed runs after 5
-   warm-ups, as bench/perfc/prim_rows.clj). Per row: base and new [lo–hi], the speedup base ÷ new, and a verdict:
+   warm-ups, as valuescript@ebbdac9e7:bench/perfc/prim_rows.clj). Per row: base and new [lo–hi], the speedup base ÷ new, and a verdict:
      IMPROVED   speedup ≥ 1.05 and the two sides' ranges do not overlap (new hi < base lo)
      likely     speedup ≥ 1.05 but the ranges overlap (re-run with more --runs before believing it)
      same       0.95 < speedup < 1.05
@@ -56,7 +56,7 @@
 
 (defn median [xs] (let [s (vec (sort xs))] (nth s (quot (count s) 2))))
 
-;; fixed-point decimals without `format` (bench/perfc/scoreboard.vs `fixed`: VS's format throws under 0.1)
+;; fixed-point decimals without `format` (valuescript@ebbdac9e7:bench/perfc/scoreboard.vs `fixed`: VS's format throws under 0.1)
 (defn fixed [x places]
   (let [d (double x)
         neg (< d 0.0)

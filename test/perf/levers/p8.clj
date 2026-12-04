@@ -19,8 +19,8 @@
 ;;                  (f_ksw's word compare) and the own-kind row. Isolates b263fd4a08e + 1613b23146b. Expected: faster.
 ;;   p8-swap-fnlit  (swap! a (fn [x] (+ x 1))) — no name: f_ksw returns before ksw_word and add2 never applies; only
 ;;                  rt-swap-own-kind's one row is new. The control: expected flat or slightly faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/p8.clj 100000
-;;   JVM:  clojure -M -i bench/levers/p8.clj -e '(perfc.lever-p8/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/p8.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/p8.clj -e '(perfc.lever-p8/-main "100000")'
 (ns perfc.lever-p8)
 
 (defn atom-swap [n] (let [a (atom 0)] (loop [i 0] (if (< i n) (do (swap! a + i) (recur (inc i))) @a))))

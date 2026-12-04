@@ -18,8 +18,8 @@
 ;;                     old one released and flushed each iteration, with one nth of other work. Expected: faster.
 ;;   t3t6-stored-vec1  (reset! a [i]) through an atom argument: one block a store, tally_store_rel holding the new and
 ;;                     dropping the old (one derivation each now). Expected: faster.
-;;   VS:   VS_MAX_THREADS=1 bin/vs run bench/levers/t3t6.clj 100000
-;;   JVM:  clojure -M -i bench/levers/t3t6.clj -e '(perfc.lever-t3t6/-main "100000")'
+;;   VS:   VS_MAX_THREADS=1 bin/vs run test/perf/levers/t3t6.clj 100000
+;;   JVM:  clojure -M -i test/perf/levers/t3t6.clj -e '(perfc.lever-t3t6/-main "100000")'
 (ns perfc.lever-t3t6)
 
 (defprotocol P (pm [this x]))
