@@ -30,7 +30,7 @@ native build, and what it then swaps is the next call.
 
 ## 3. Measured
 
-**E1** — `bin/vs run bench/perfc/prim_rows.clj 100000`, a fresh cache, four sequential processes (ns an operation):
+**E1** — `bin/vs run test/perf/scoreboard/prim_rows.clj 100000`, a fresh cache, four sequential processes (ns an operation):
 
 | row (in run order) | process 1, fresh cache | process 2 | cold ÷ warm |
 |---|---|---|---|

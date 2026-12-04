@@ -1,7 +1,7 @@
 # test/perf/levers — one rows file per performance lever
 
 Each file times the rows one lever changed, so an A/B of two VS builds (base pair, lever pair) attributes a speedup to
-that lever. A file holds (1) the scoreboard rows of `valuescript@ebbdac9e7:bench/perfc/prim_rows.clj` the lever targets, copied verbatim with
+that lever. A file holds (1) the scoreboard rows of `test/perf/scoreboard/prim_rows.clj` the lever targets, copied verbatim with
 their names and run-time-built inputs, and (2) one to three micro rows named `<id>-<what>` that run the exact code shape
 the lever's commit recognises (its test's shape, or its hunk's), plus a control where one tells the lever's mechanism
 apart. The harness (`med`, `row*`, `row`) is `prim_rows.clj`'s, verbatim; output lines are
