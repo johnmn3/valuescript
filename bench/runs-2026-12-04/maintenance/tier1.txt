@@ -1,0 +1,25 @@
+# scripts/check-tier1 alone (no other job on the box), three runs back to back, 2026-12-04, this box (4 cores, 16 GB), at 69bb4ca5b16. wall = the run's own clock (date +%s%N before and after), in seconds.
+run 1 start 05:18:40 AM ET load1 1.25 rc=0 wall 11.2s TIER1: GREEN
+run 2 start 05:18:51 AM ET load1 1.59 rc=0 wall 10.3s TIER1: GREEN
+run 3 start 05:19:02 AM ET load1 2.25 rc=0 wall 10.4s TIER1: GREEN
+--- run 3's rows ---
+PASS  check-refs
+PASS  check-tree-hygiene
+PASS  check-pins
+PASS  check-prices
+PASS  check-imports
+PASS  check-intern-table
+PASS  check-core-roster
+PASS  check-member-arity
+PASS  check-compiler-lints
+PASS  check-extcid-consts
+PASS  check-keep-list
+PASS  check-dsl-one-definition
+PASS  check-symbol-fence
+PASS  check-js-roster
+PASS  check-header-map
+PASS  check-lowering-surface
+PASS  check-mesh-hooks
+PASS  check-packed-literals
+PASS  check-dsl-backend-reuse
+TIER1: GREEN

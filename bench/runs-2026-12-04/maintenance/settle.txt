@@ -1,0 +1,93 @@
+# The soak's re-derivation probe, 2026-12-04, over the landed pair ce42d7d8ed8610d0 at 69bb4ca5b16: `bin/vs run settle.vs` (on the mesh) from the scratch directory holding it. Its source is below the output.
+# The soak's churn for 6 rounds; then the atom emptied (reset! to {}); then 10 settle forms, each 64 swaps of a scratch atom (the epoch advances, the tally's flush runs: flush-calls 743 -> 749), live blocks (vs.memstat) read between every top-level form.
+# Read: emptying the atom gives back 60 blocks (46,655 -> 46,595, against a base of 31,035), and six flushes after it give back none (46,595 -> 46,654: +6 a form, the series vector's own conj). The soak's end reading is not reclamation in flight.
+--- output ---
+SETTLE: base=31035 end=46658
+  [:round 0 31122]
+  [:round 1 38084]
+  [:round 2 41212]
+  [:round 3 41186]
+  [:round 4 44520]
+  [:round 5 44585]
+  [:full 46655 410]
+  [:settle 0 46595 0]
+  [:settle 1 46605 0]
+  [:settle 2 46612 0]
+  [:settle 3 46618 0]
+  [:settle 4 46624 0]
+  [:settle 5 46630 0]
+  [:settle 6 46636 0]
+  [:settle 7 46642 0]
+  [:settle 8 46648 0]
+  [:settle 9 46654 0]
+TALLY-BEFORE-RESET: {:eek-mode 1, :counters [0 0 0 0 692155 0 0 548158 267 0 0 0 0 0], :eek-pool-fill 0, :eek-issue 90428, :u1-off 0, :flush-empty 155, :eek-no-key 0, :flush-mode 1, :flush-calls 743, :flush-t 1024, :eek-ring-busy 0, :eek-skipped 90428}
+TALLY-END: {:eek-mode 1, :counters [0 0 0 0 697179 0 0 548210 269 0 0 0 0 0], :eek-pool-fill 0, :eek-issue 91083, :u1-off 0, :flush-empty 157, :eek-no-key 0, :flush-mode 1, :flush-calls 749, :flush-t 1024, :eek-ring-busy 0, :eek-skipped 91083}
+EPOCH-END: [0 0 0 0 0 0 262305 0 57706 0]
+rc=0 wall 139s end 05:18:08 AM ET
+--- settle.vs ---
+;; settle.vs — re-derivation probe for maintenance.md's "the soak leaks": the soak's churn for 6 rounds, then the atom
+;; emptied, then 10 settle forms (each a few swaps of a scratch atom, which advance the epoch and run the tally's
+;; flushes), with live blocks read between every form. If the reading after the reset returns to base over the settle
+;; forms, the soak's `end` read reclamation in flight, not a leak.
+(ns settle
+  (:require [vs.memstat :as m]))
+
+(defn- live-blocks [] (reduce + (:live (:classes (m/snapshot)))))
+
+(def per-worker 1500)
+(def workers 4)
+(def keyspace 512)
+
+(def base (live-blocks))
+(def state (atom {}))
+(def scratch (atom 0))
+(def series (atom []))
+
+(defn- churn! [r w]
+  (loop [i 0]
+    (when (< i per-worker)
+      (let [k (rem (+ (* r 7919) (* w 104729) i) keyspace)]
+        (if (zero? (rem i 5))
+          (swap! state dissoc k)
+          (swap! state assoc k {:r r :w w :v (vec (range (rem i 17))) :s (str "v" r "-" i) :n (+ 100000 i)})))
+      (recur (inc i))))
+  per-worker)
+
+(defn round! [r]
+  (swap! series conj [:round r (live-blocks)])
+  (let [fs (mapv (fn [w] (future (churn! r w))) (range workers))]
+    (reduce + (map deref fs))
+    nil))
+
+(defn settle! [k]
+  (swap! series conj [:settle k (live-blocks) (count @state)])
+  (dotimes [_ 64] (swap! scratch inc))
+  nil)
+
+(round! 0)
+(round! 1)
+(round! 2)
+(round! 3)
+(round! 4)
+(round! 5)
+(swap! series conj [:full (live-blocks) (count @state)])
+(def t-before (m/tally))
+(reset! state {})
+(settle! 0)
+(settle! 1)
+(settle! 2)
+(settle! 3)
+(settle! 4)
+(settle! 5)
+(settle! 6)
+(settle! 7)
+(settle! 8)
+(settle! 9)
+(def end (live-blocks))
+(def t-after (m/tally))
+
+(println (str "SETTLE: base=" base " end=" end))
+(doseq [row @series] (println (str "  " (pr-str row))))
+(println (str "TALLY-BEFORE-RESET: " (pr-str t-before)))
+(println (str "TALLY-END: " (pr-str t-after)))
+(println (str "EPOCH-END: " (pr-str (m/epoch))))
