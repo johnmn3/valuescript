@@ -62,6 +62,10 @@ VS_ARGLISTS = {"bytes": [["&", "parts"]], "find-keyword": [["name"], ["ns", "nam
                # the function `with-precision` expands to (macros.vs with-precision-core): the body as a thunk under
                # a MathContext (UP1 A2; a pass-through before it, left out of the vocabulary then)
                "with-precision*": [["precision", "rounding", "f"]],
+               # the function `delay` expands to (macros.vs, 2026-12-03): `(delay* (fn* [] body…))`, core.vs prog--delay*.
+               # MEASURED without it (cohost boot, 2026-12-04, pair e81074905acf6c40): loading cohost.shim stopped with
+               # `Unable to resolve symbol: delay* in this context`
+               "delay*": [["thunk"]],
                # L15 C24: the core's task loop (core.vs THE TASK LOOP), VS's own names
                "set-timer!": [["f", "ms", "repeat?"]], "clear-timer!": [["id"]], "queue-microtask!": [["f"]],
                "run-loop!": [[]]}
@@ -242,7 +246,7 @@ EXCLUDED = {
     # — the kernel's key service (L04 C19, the per-epoch key ring: ks_enable / ks_disable / ks_enabled / ks_sync), rows of
     # the 2026-10-25 builder's table (5a97a72a80) the generator read as override names: no Clojure arglists, not vocabulary
     "ks_enable", "ks_disable", "ks_enabled", "ks_sync",
-    "array-push", "bound-fn", "cljs.core.UUID", "delay*", "frame-create", "greater-or-equal", "greater-than",
+    "array-push", "bound-fn", "cljs.core.UUID", "frame-create", "greater-or-equal", "greater-than",
     "less-or-equal", "less-than", "lookup-value", "make-arity-fn", "make-fn-value", "make-variadic-fn",
     "object-assign", "parse-number", "seq-rest", "throw-error", "values-equal", "values-not-equal",
     "vs--neg-zero",
