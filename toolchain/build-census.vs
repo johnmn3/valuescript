@@ -251,7 +251,9 @@
            :tool (shebang-tool text)}))
       (nil? ext)
       (let [text (read-head (str root "/" path))]
-        (when (and text (str/starts-with? (or (first (lines-of text)) "") "#"))
+        ;; under a host's own build only an entry point (#!) is a step: src/hosts/lpy/SOURCES is a fetch manifest
+        (when (and text (str/starts-with? (or (first (lines-of text)) "")
+                                          (if (host-build-path? path) "#!" "#")))
           {:step step :file path :kind (if (host-build-path? path) :host-build :script)
            :does (first-line (or (comment-does text) ""))
            :inputs (vec (get (get facts path) :inputs []))
