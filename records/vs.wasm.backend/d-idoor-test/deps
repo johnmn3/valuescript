@@ -1,4 +1,5 @@
 vs.compiler-utils/dsl-list6
+vs.jit-wasm/-ir-slab-unbox-node
 vs.jit-wasm/call-arg
 vs.jit-wasm/local-windex
 vs.macros/defn-core

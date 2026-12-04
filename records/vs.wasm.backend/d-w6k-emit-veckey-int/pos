@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 4 11 4 21 vs.wasm.backend/w6k-s
-b0+43 0 0 0 0 0
+b0+43 2 4 3 10 29
 b0+45 2 5 5 10 28
 b0+47 2 5 28 5 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 b0+99 2 6 11 10 27
