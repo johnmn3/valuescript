@@ -1,0 +1,28 @@
+# bin/vs compile test-hosts/progs/blob_io.vs on the native front (pinned linux-x86_64 prebuilt, pin.unpacked adaeff28…), 2026-12-04, this box, tree dc740b55436.
+## 1. as unpacked (no out/jar.path, no out/modc/), 02:23 AM ET:
+vs: session compile of /tmp/vs-compile.1796369025616-1-0/blob_io.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)
+vs-embed-native: no jar.path beside this executable (aot/build.c writes it)
+vs: compile: session: kept /tmp/vs-session-compile.1796369025616-2-0
+EXIT 1 wall 13s
+
+## the kept session dir held eve.vsrb, vs-session-pre.vs and blob_io.vs; its err:
+vs-embed-native: no jar.path beside this executable (aot/build.c writes it)
+
+## 2. after build.c's two JVM steps by hand (02:25 AM ET): out/vs-aot --jar > out/jar.path (/root/.cache/vs/aot/.toolchain/lib/wasm-1.2.0.jar, already cached), then javac -nowarn -encoding UTF-8 -cp <jar> -d out/modc emit-c/spike/modc/*.java endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java (16 classes).
+## the same compile, 02:26:39 AM ET start, cold box: the dev image's native object built first (vs-aot --build valuescript-dev.wasm: emit-c 224,714,699 B of C in 12 files, then clang.wasm under wasmtime, 4 jobs), then THE SESSION installed eve's served stream (13,107 records; the interpreter IR cached per box as it went), then the link and the program's own native build:
+vs-session-renumber: 4391 records renumbered (base 0)
+S 0 0 0 0
+O 20653 0 2 0
+P 2798 0 0 0
+P 4092 0 1 0
+P 4089 0 2 0
+E 571 9424 34215329 0
+Z 26784 2266512 12961 39745
+I 1260 1578 1701 6609
+B 985 1513 61 34631
+L 7847871 29166 5 5033
+L 0 0 0 51
+N 1 51
+LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:inc)
+vs: compile: session: kept /tmp/vs-session-compile.1796369199263-2-0
+EXIT 0 wall 667s

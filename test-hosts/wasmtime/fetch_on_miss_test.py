@@ -54,8 +54,8 @@ def keyed(k, body):
 
 
 def main():
-    srv, port = blobstore.start()
     wasm = hostlib.compile_vs(os.path.join(hostlib.progs("shared"), "page_tier.vs"))
+    srv, port = blobstore.start()
     try:
         out, err = run(wasm, {"STORE_PORT": port, "PT_MODE": "write"})
         root = next((l[5:] for l in out if l.startswith("root:")), None)

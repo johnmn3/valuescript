@@ -1,0 +1,54 @@
+# scripts/check-crypto-smoke's set on bb 1.13.226 over eve claude/admiring-bohr-x0n6ql (apps/aegis/src on the bb-smoke classpath), 2026-12-04.
+## the whole set under timeout 600 (walled):
+
+Testing eve.aegis.clsag-test
+clsag verify ring 8: 536 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 16: 1105 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 32: 2117 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 64: 4474 ms (through eve.crypto's ed25519-mul-add rows)
+
+Testing eve.aegis.rsabssa-test
+EXIT 124 wall 600s end 01:38:32 AM ET
+
+## the ten namespaces other than eve.aegis.rsabssa-test:
+
+Testing eve.aegis.clsag-test
+clsag verify ring 8: 543 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 16: 1079 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 32: 2204 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 64: 4309 ms (through eve.crypto's ed25519-mul-add rows)
+
+Testing eve.aegis.h2c-test
+
+Testing eve.aegis.hpke-test
+
+Testing eve.aegis.merkle-test
+
+Testing eve.aegis.regions-test
+
+Testing eve.aegis.regions-claims-test
+
+Testing eve.keyring-test
+eve.region: bb native CAS unavailable (clojure.lang.ExceptionInfo: babashka.ffi: cannot load library: libatomic.so.1, libatomic.so (bare names also searched in ["/usr/local/lib" "/usr/lib64" "/usr/lib" "/usr/lib/x86_64-linux-gnu" "/lib64" "/lib" "/lib/x86_64-linux-gnu"]) {:library ["libatomic.so.1" "libatomic.so"]}) — regions are lock-only (BbMmapRegion, file-lock hold protocol)
+
+Testing eve.net.crypto-test
+
+Testing eve.net.crypto-fast-path-test
+x25519: adapter 12 ms, portable 644 ms
+ed25519-mul-add: adapter 30.2 ms
+ed25519-mul-add: portable 2403 ms
+aes256-gcm 1000 B: adapter 0 ms, portable 202 ms
+
+Testing eve.net.ed25519-test
+
+Ran 49 tests containing 687 assertions.
+0 failures, 0 errors.
+:summary {:test 49, :pass 687, :fail 0, :error 0}
+EXIT 0 wall 277s
+
+## eve.aegis.rsabssa-test, one test a run (timeout 120 each; an empty log is a walled run):
+rsa-hkdf-and-hmac: :done 
+rsa-pbrsa-vector-portable-client: 
+rsa-pbrsa-vectors-adapter: :done 
+rsa-rfc9474-vector-portable-client: 
+rsa-rfc9474-vectors-adapter: :done 

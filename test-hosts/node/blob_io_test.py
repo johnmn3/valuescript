@@ -19,6 +19,7 @@ SERVE = os.path.join(hostlib.VSROOT, "term", "hosts", "node", "vs-serve-node.mjs
 
 
 def main():
+    wasm = hostlib.compile_vs(os.path.join(hostlib.progs("shared"), "blob_io.vs"))
     srv, port = blobstore.start()
     tamper = hashlib.sha256(b"the original bytes").hexdigest()
     blobstore.Store.objects["bkt/" + tamper] = b"tampered bytes"
@@ -27,7 +28,6 @@ def main():
     rdata = hostlib.value_blob(raw[::-1])
     sha = hashlib.sha256(data).hexdigest()
     esha = hashlib.sha256(rdata).hexdigest()
-    wasm = hostlib.compile_vs(os.path.join(hostlib.progs("shared"), "blob_io.vs"))
     h = hostlib.Proc(["node", "--no-warnings", SERVE, "--env", "STORE_PORT=%d" % port, "--env", "TAMPER_SHA=%s" % tamper, wasm])
     try:
         lines = [h.wait_line(180, i) for i in range(8)]

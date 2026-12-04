@@ -1,0 +1,31 @@
+# scripts/gate-battery over the landed pair ce42d7d8ed8610d0 (tree 642c9e2a983 lineage), 2026-12-04, this box (4 cores, 16 GB; session memory limit 14,338,465,792 B), wasmtime 45.0.1, wabt 1.0.39. Gate 17 here ran before bb was installed (bb 1.13.226 came after: toolchain/pins.tsv); its status on bb is crypto-smoke.txt.
+start 01:05:59 AM ET
+--- 10 check-core-minimal output ---
+CORE-MINIMAL NAMES OK: 0 of the core's 5157 named functions are members of the compiler's namespaces
+CORE-MINIMAL LINK FAIL: (ns hello) (println "hi") linked over the core — 2,028,345 B (bound 797,000 B); 2,028,345 B is over the bound 797,000 B
+CORE-MINIMAL: /home/user/valuescript/src/vs/kernel/wasm core 3,601,574 B · 7,711 functions · hello 2,028,345 B -> FAILED (LINK)
+--- 17 check-crypto-smoke output ---
+check-crypto-smoke FAILED: bb (babashka) is not on PATH
+
+=== gate battery ===
+PASS  2 check-intern-table
+PASS  3 check-imports
+PASS  5 check-abi
+PASS  6 check-symbol-fence
+PASS  8 dsl-port-gate
+PASS  7 check-import-dag
+PASS  9 check-dsl-one-definition
+FAIL  10 check-core-minimal (exit=1)
+PASS  12 check-unresolved-callees
+PASS  13 check-kernel-modules
+PASS  14 check-mesh-hooks
+PASS  15 check-js-roster
+PASS  16 check-scaling
+FAIL  17 check-crypto-smoke (exit=1)
+PASS  18 check-alloc-surface
+PASS  19 scan-reserved-names
+PASS  20 check-header-map --strict
+ARTIFACT-FRESHNESS-RED: none
+ARTIFACT-FRESHNESS: gen=ce42d7d8e source=c50888b67 2026-12-04 12:39 AM ET corpus-drift files=0 defs=0 kept=0 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> FRESH
+RESULT: RED
+EXIT 1 wall 670s end 01:17:09 AM ET

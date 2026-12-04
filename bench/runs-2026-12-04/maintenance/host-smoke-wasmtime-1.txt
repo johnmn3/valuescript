@@ -1,0 +1,59 @@
+# scripts/host-smoke wasmtime over the landed pair ce42d7d8ed8610d0, 2026-12-04, this box (4 cores, 16 GB; session memory limit 14,338,465,792 B), the pinned linux-x86_64 prebuilt engine (pin.unpacked adaeff28…) as unpacked: no out/jar.path, no out/modc/.
+# timers_core's bridge run: wasmtime run … -C inlining=y on the 32,159,899 B timers_core module (108,756 functions: vs.http-server -> eve.http-server keeps eve) was killed by the kernel's OOM killer, anon-rss 13,774,584 kB (dmesg: Memory cgroup out of memory: Killed process … (wasmtime)); exit 137, no output. Its stock-CLI run (no inlining) passes 14 of 14. The tail below hides the bridge run's first four FAIL rows (host-smoke prints a driver's last 25 lines).
+start 02:21:39 AM ET
+FAIL  wasmtime/timers_core_test.py  exit=1 HOST-TEST: wasmtime checks=28 pass=14 fail=14  (40s)
+FAIL  wasmtime/blob_io_test.py  exit=1 (no HOST-TEST line)  (15s)
+PASS  wasmtime/fetch_test.py  wasmtime checks=4 pass=4 fail=0  (1s)
+FAIL  wasmtime/fetch_on_miss_test.py  exit=1 (no HOST-TEST line)  (14s)
+--- wasmtime-timers_core_test.py ---
+  FAIL  a timer a callback sets fires in the same loop  -- ('nested', None, [], '')
+  FAIL  a microtask queued by a timer runs before the next timer  -- ('micro-from-timer', None, [], '')
+  FAIL  an interval fires until clearInterval stops it  -- ('interval', None, [], '')
+  FAIL  a 50 ms timeout's callback runs no earlier than 50 ms  -- ('waited', None, [], '')
+  FAIL  a throwing callback does not end the loop  -- ('after-throw', None, [], '')
+  FAIL  the program saw the host it ran under  -- (None, '')
+  FAIL  the loop waited through the host's `timer` op (vs.host/timer-wait)  -- (None, '')
+  FAIL  the HOST answered the waits: its `timer count` is at least 8  -- (None, '')
+  FAIL  the throwing callback is reported `Uncaught (timer): boom`  -- ('', '')
+  FAIL  the exit drains a timer the program never ran the loop for (`exit-hook:drained` after `done`)  -- ([], '')
+  PASS  two timeouts fire in due order, not set order
+  PASS  two timeouts at the same delay fire in the order they were set
+  PASS  a cleared timeout never fires
+  PASS  the arguments after the delay reach the callback
+  PASS  a timer a callback sets fires in the same loop
+  PASS  a microtask queued by a timer runs before the next timer
+  PASS  an interval fires until clearInterval stops it
+  PASS  a 50 ms timeout's callback runs no earlier than 50 ms
+  PASS  a throwing callback does not end the loop
+  PASS  the program saw the host it ran under
+  PASS  the loop waited through WASI poll_oneoff
+  PASS  no host counts a wait (none serves the `timer` op)
+  PASS  the throwing callback is reported `Uncaught (timer): boom`
+  PASS  the exit drains a timer the program never ran the loop for (`exit-hook:drained` after `done`)
+HOST-TEST: wasmtime checks=28 pass=14 fail=14
+--- wasmtime-blob_io_test.py ---
+Traceback (most recent call last):
+  File "/home/user/valuescript/test-hosts/wasmtime/blob_io_test.py", line 62, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/valuescript/test-hosts/wasmtime/blob_io_test.py", line 30, in main
+    wasm = hostlib.compile_vs(os.path.join(hostlib.progs("shared"), "blob_io.vs"))
+  File "/home/user/valuescript/test-hosts/wasmtime/../hostlib.py", line 89, in compile_vs
+    raise RuntimeError("vs compile %s failed (rc %d): %s" % (src, r.returncode, (r.stdout + r.stderr).decode("utf-8", "replace")[-600:]))
+RuntimeError: vs compile /home/user/valuescript/test-hosts/progs/blob_io.vs failed (rc 1): vs: session compile of /tmp/vs-compile.1796368939881-1-0/blob_io.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)
+vs-embed-native: no jar.path beside this executable (aot/build.c writes it)
+
+--- wasmtime-fetch_on_miss_test.py ---
+Traceback (most recent call last):
+  File "/home/user/valuescript/test-hosts/wasmtime/fetch_on_miss_test.py", line 94, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/valuescript/test-hosts/wasmtime/fetch_on_miss_test.py", line 58, in main
+    wasm = hostlib.compile_vs(os.path.join(hostlib.progs("shared"), "page_tier.vs"))
+  File "/home/user/valuescript/test-hosts/wasmtime/../hostlib.py", line 89, in compile_vs
+    raise RuntimeError("vs compile %s failed (rc %d): %s" % (src, r.returncode, (r.stdout + r.stderr).decode("utf-8", "replace")[-600:]))
+RuntimeError: vs compile /home/user/valuescript/test-hosts/progs/page_tier.vs failed (rc 1): vs: session compile of /tmp/vs-compile.1796368956087-1-0/page_tier.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)
+vs-embed-native: no jar.path beside this executable (aot/build.c writes it)
+
+HOST-SMOKE: RED
+EXIT 1 wall 70s end 02:22:49 AM ET
