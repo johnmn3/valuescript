@@ -2468,8 +2468,9 @@
              (wasm/set! v (wasm/atomic-rmw-xchg :i32 (tl_col_pg d pg tn (wasm/global-get TL_COL_SIDE)) 0))
              (wasm/when (wasm/not= v 0) (wasm/drop (tl_drop_child v)))))
          ;; a class-15 block's row lives in the side table (D11): removed here, in the one free funnel, so the row
-         ;; lives exactly as long as the block (tl_side_forget, in the SIDE ROWS section below)
-         (wasm/when c15
+         ;; lives exactly as long as the block (tl_side_forget, in the SIDE ROWS section below). Only a block whose SIDE
+         ;; flag says it has one (B1): a row-less class-15 free touches no table -- no staging allocated inside the free
+         (wasm/when (wasm/bit-and c15 (wasm/not= (wasm/bit-and t (wasm/global-get TALLY_F_SIDE)) 0))
            (tl_side_forget off))
          (wasm/when (wasm/bit-and t (wasm/global-get TALLY_F_PUB))
            (tl_cnt_ad (wasm/global-get TALLY_CNT_FORGOT_OFF) 1))))   ;; T1 item 7 (THE SPIKE: always counted under U1_DERIVE OFF)
@@ -3989,14 +3990,15 @@
          1))
 
      ;; y's side row's value (0: none), kept by the open scope (the run's when none is open) before the read's pin ends;
-     ;; -1: y is no block. A class-15 block's row is read from the side table (D11, below)
+     ;; -1: y is no block. A class-15 block's row is read from the side table (D11, below), and only when its SIDE flag
+     ;; says it has one (B1): a row-less class-15 block answers 0 with no table read
      (wasm/defn tally_side_get {:export true} [y]
        (wasm/let [d :- :i32 (tl_desc y)
                e :- :i32 0
                v :- :i32 0]
          (wasm/when (wasm/zero? d) (wasm/return -1))
          (wasm/when (wasm/= (read_class_idx (page_of y)) (wasm/global-get OVERFLOW_CLASS))
-           (wasm/return (tl_side_get15 y)))
+           (wasm/return (wasm/if (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_SIDE)) (tl_side_get15 y) 0)))
          (wasm/set! e (retire_begin_read))
          (wasm/when (wasm/bit-and (tl_word d) (wasm/global-get TALLY_F_SIDE))
            (wasm/set! v (wasm/atomic-load :i32 (tl_col d (wasm/global-get TL_COL_SIDE)))))
