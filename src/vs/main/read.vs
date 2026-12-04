@@ -774,7 +774,7 @@
       (str text "\n(println (\n" rend "\n " (if (= :value (:kind r)) (:name r) "nil") "))\n"))))
 
 
-;; ── THE DEFAULT CORE (specs/cohost-in-vs/PLAN.md K6) ─────────────────────────────────────────────────────────────────
+;; ── THE DEFAULT CORE (docs/cohost-in-vs/PLAN.md K6) ─────────────────────────────────────────────────────────────────
 ;; A program's namespace refers cohost.core's public functions — stock clojure/core.clj, emitted as VS source
 ;; (vendor/cohost-core) — in place of VS's: compose.vs core-surface-text writes the refer into the ns form. These are
 ;; its readers: cohost.core's publics read from the emitted file, and a source's ns form found by byte offset.

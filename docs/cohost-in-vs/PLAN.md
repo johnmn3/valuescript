@@ -1,10 +1,13 @@
 # cohost compiled into VS, as eve is — and eval that compiles
 
+Moved here from specs/cohost-in-vs/PLAN.md in the 2026-12-04 top-level cleanup (its history: `git log --follow`); its paths
+are rewritten to the new layout, deleted material is cited as valuescript@ebbdac9e7:<path>.
+
 Written 2026-12-04, ~9:30 AM ET. Repo `johnmn3/valuescript`, branch `claude/beautiful-euler-4a2vht`. Operator, this
 morning: "cohost needs to be fully vendored in, like eve, and be a compiled in part of VS, at the source level, so that
 core.clj on cohost on vs is a fully embedded part of vs" · "'interpreted mode' is a breakage … It is a fallback mode for
 other situations. You need to fix this so that these tests don't even have to think about 'interpreted mode'." The
-model is eve's (`specs/eve-surface/EVE-IN-LANDING-PLAN.md`, E3–E4 as landed): vendored sources minted ONCE into records
+model is eve's (`valuescript@ebbdac9e7:specs/eve-surface/EVE-IN-LANDING-PLAN.md`, E3–E4 as landed): vendored sources minted ONCE into records
 through THE SESSION, a program that requires them links them as its served stream, nothing compiled per program.
 
 ## 0. Where it stands (measured this session, valuescript 9f160dd70, pair 40da2138f0218288, native vs-aot)
@@ -15,13 +18,13 @@ through THE SESSION, a program that requires them links them as its served strea
 - `eval` in a running program has one provider: the REPL's closure evaluator (`src/vs/repl/session.vs:437` installs it
   as core's `" vs-repl"` hook; `src/vs/repl/eval.vs:1-9`: "Nothing is compiled to wasm"). So the booted core, and every
   form cohost evaluates, runs interpreted: boot 144.9 s; a `loop` defined through eval 17 µs an iteration against
-  0.65 ns compiled (cohost-boot/BENCH.md).
+  0.65 ns compiled (src/hosts/cohost-boot/BENCH.md).
 - What compiles to native at run time today is THE SESSION over the dev image on the native embedder (dynamic-link ABI;
   `docs/chicory-selfhost/STATUS.md` C4/C8). Nothing inside a running program can reach it: the ABI's `vs.load` import
   group (`docs/dynamic-link-abi.md` §1) is called by nothing in the tree, and the embedder loads only at the image's
   read point, between requests. `docs/release/DEV-LOOP.md` §6 item 1 names the same gap for the REPL/IDE path.
 - cohost's own compiled route on VS existed as tooling in the parfuse lane: boot once, record, emit stock core.clj as
-  cohost rewrote it as a VS program (`specs/fold-fix/cohost-parfuse/boot/emit-cp.repl`; 657 forms, 128 dispatchers,
+  cohost rewrote it as a VS program (`valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/boot/emit-cp.repl`; 657 forms, 128 dispatchers,
   0 failures on 2026-11-16), `vs compile` it. Never vendored, never minted, never served.
 
 ## 1. The scoreboard
@@ -70,13 +73,13 @@ loop's speed (scoreboard 3); the REPL tests pass on both routes.
 ### K5 — THE RIG AND THE BENCH on the compiled core
 The rig's program requires `cohost.core` from the served stream (no run-time boot of core.clj); the bench runs
 cohost.bench's shape: each case compiled once in a namespace over the stock core and once over VS's core.
-Done bar: scoreboard 1, 2, 4 measured and written to cohost-boot/BENCH.md; the 13 checks answer from the linked core.
+Done bar: scoreboard 1, 2, 4 measured and written to src/hosts/cohost-boot/BENCH.md; the 13 checks answer from the linked core.
 
 
 ### K6 — THE DEFAULT CORE: every program on cohost's core.clj
 (operator, 2026-12-04: "make cohost's core.clj semantic boot up the default for `bin/vs` and all its tools, so that
 they all run on core.clj"; "The parfuse design was driving towards making cohost's clojure the default load surface
-for vs".) The parfuse decision (specs/fold-fix/cohost-parfuse/LOG.md 11-16 4:20 PM ET): clojure.core is cohost.core;
+for vs".) The parfuse decision (valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/LOG.md 11-16 4:20 PM ET): clojure.core is cohost.core;
 the analyzer reads cohost.core as clojure.core where it fuses (U1, analyzer.vs `f1-core-ns-name?`, landed CP1); VS
 keeps its macros and special forms, the compiler's vocabulary. Mechanism, in the front only (no corpus change): the
 read point (`vs.main.compose/read-source`) writes one `(:require [cohost.core :refer [<its public functions>]])` into
@@ -102,7 +105,7 @@ http-kit / cohost separation and SHIM-CENSUS.md stay untouched (operator). The m
   stopped at the speed gate on noise (1.06, 1.08 — the probe had shrunk to ~10 s); timed alone the new pair was the
   faster (receipts/speed-gate-merge-landing.txt). The gate's workload went back to the ruled ~30 s (3283ed6436f) and
   passed at 1.03.
-- 12:3x PM ET — K3 mint started: `vs build eve-mint <tree> specs/cohost-in-vs/cohost-closure.txt records .work/cohost-mint`.
+- 12:3x PM ET — K3 mint started: `vs build eve-mint <tree> toolchain/cohost-closure.txt records .work/cohost-mint`.
 - 2:33 PM ET — K3 done (f59b5941f64): the cohost family's records, stale 0 · doubled 0 (22,953 definitions, +3,944),
   its 14 sources on toolchain/eve-closure.txt. Three defects found and fixed on the way: (1) cohost's .cljc read in the
   clj dialect took cohost.io's :clj arms (fc55d9703dd: a #vs/dialect "vs" request per cohost source in the mint;

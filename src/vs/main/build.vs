@@ -425,7 +425,7 @@
 
 (defn- served-stream-reached?
   "Does the file's chain compose a source of a vendored family the served stream carries — eve's tree, cohost's or
-   cohost's emitted core (eve_stream_decide's test before a mint; specs/cohost-in-vs/PLAN.md K2)."
+   cohost's emitted core (eve_stream_decide's test before a mint; docs/cohost-in-vs/PLAN.md K2)."
   [ctx file]
   (let [v (:vsroot ctx)
         fams [(str v "/vendor/eve/") (str v "/vendor/cohost/") (str v "/vendor/cohost-core/")]]

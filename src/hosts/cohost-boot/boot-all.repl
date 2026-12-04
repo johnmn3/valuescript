@@ -2,7 +2,7 @@
 (require 'cohost.rewrite)
 (require 'cohost.shim)
 (require 'cohost.boot)
-(load-file "/valuescript/cohost-boot/lib.repl")
+(load-file "/valuescript/src/hosts/cohost-boot/lib.repl")
 (boot-root "/valuescript/.work/cohost-boot/slices/all")
 (check "list" (quote (list 1 2 3)))
 (check "assoc" (quote (assoc {:a 1} :b 2)))

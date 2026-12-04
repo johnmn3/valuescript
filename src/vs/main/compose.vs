@@ -330,7 +330,7 @@
 (defn cohost-vs-roots
   "cohost's roots, absolute, in order: the emitted core's src (<vsroot>/vendor/cohost-core/src: cohost.core as cohost's
    codemod rewrote stock core.clj on VS, cohost-boot's emit) and the vendored cohost's (<vsroot>/vendor/cohost/src, the
-   VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; specs/cohost-in-vs/PLAN.md K2);
+   VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; docs/cohost-in-vs/PLAN.md K2);
    [] without them."
   [ctx]
   ;; kept in the memo: read-dialect asks it of every library a compile reads (the key a vector, lib-roots* below)
@@ -340,12 +340,12 @@
                       (fs/cd-pwd (:pwd ctx) d))))))
 
 
-;; ── THE DEFAULT CORE (specs/cohost-in-vs/PLAN.md K6) ─────────────────────────────────────────────────────────────────
+;; ── THE DEFAULT CORE (docs/cohost-in-vs/PLAN.md K6) ─────────────────────────────────────────────────────────────────
 ;; Every program, its libraries and the tools `vs` compiles run on cohost's core.clj: a source on the surface has
 ;; cohost.core's public functions referred into its namespace, so a bare `map`, `reduce`, `str` is stock core.clj's
 ;; (vendor/cohost-core, compiled from its records: the served stream). VS keeps its macros and special forms (the
 ;; compiler's vocabulary; their expansions spell clojure.core/…) and the analyzer reads cohost.core as clojure.core
-;; where it fuses (analyzer.vs f1-core-ns-name?: specs/fold-fix/cohost-parfuse/LOG.md, "clojure.core is cohost.core").
+;; where it fuses (analyzer.vs f1-core-ns-name?: valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/LOG.md, "clojure.core is cohost.core").
 ;; Off the surface: the families and what they are built from (vendor/eve, vendor/cohost, vendor/cohost-core, the
 ;; served closure list), the compiler's tree and the front (<vsroot>/src: the front src/vs/main and its src/vs/toolchain
 ;; libraries join once a front compiled on the surface is proven to build itself), ClojureScript files, and every
