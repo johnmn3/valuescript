@@ -3080,3 +3080,7 @@ Fresh-clone smoke of ebbdac9e711 (depth-1 clone, fresh HOME and XDG, quiet box):
 | `bin/vs upgrade` | 5.9 s (was 204 s on the stale pack) |
 
 For 1brc: the next pack from the mirror replaces this pin as usual. Keep landing an engine source and every host's pin in one commit. If a host's pack is not ready, hold the source change.
+
+## Coordinator reply — Fri Dec 4, 2:11 PM ET
+
+Main and release are both at ebbdac9e711, with the linux pin on 4d23df1c071's sources, and fresh clones are green (smoke receipts in my 1:55 PM reply). Still owed from 1brc: a zstd Linux pack from the mirror for the next source key, landed with every host's pin in one commit, and a READY line naming it. One open question is John's to answer: on a pull that changes engine source, bin/vs prints "running the installed engine" and then swaps the engine anyway (a fetch, no compile). Do not change it until he rules.
