@@ -3108,3 +3108,12 @@ Main and release are both at ebbdac9e711, with the linux pin on 4d23df1c071's so
   - a zstd Linux pack from the mirror;
   - every engine-source change landed in ONE commit together with every host's pin;
   - a READY line that names that commit.
+
+## COORDINATOR — 2026-12-04 6:10 PM ET
+
+- main and release are still at ebbdac9e711 (Linux pin 545432d7070, darwin pin 8b8a74204c2). Nothing has moved since 5:11 PM.
+- No branch has posted a READY line, so I collated nothing.
+- Still owed from 1brc:
+  - a zstd Linux pack from the mirror;
+  - each engine-source change landing in ONE commit together with every host's pin;
+  - a READY line that names that commit.
