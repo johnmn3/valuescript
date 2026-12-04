@@ -241,7 +241,7 @@
   [qn]
   (if (= :fn (get @program-vars qn))
     (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
-    (let [pv (program-var qn)] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/prog-h-var-get-forced pv)))))
+    (let [pv (or (program-var qn) (program-var-any qn))] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/prog-h-var-get-forced pv)))))
 
 (defn- lookup-key
   "where a namespace-qualified name lives: [:g key] a REPL var, [:v value key] a runtime function, [:p key] a compiled
@@ -253,6 +253,11 @@
         ;; ONE REGISTRY (vs-cohost unit 1): a var the program interned at run time (clojure.core/intern, a host
         ;; adapter's intern!) lives in the var registry only; the session reads it there as a program var
         (not (vs.core/rt-nil? (vs.core/rt-var-find qn))) [:p qn]
+        ;; a compiled def the registry does not hold: the program namespace table's own Var, which find-var reads (the
+        ;; P1 record expansion's ->T / map->T defns). MEASURED before (cohost boot, 2026-12-04, pair e81074905acf6c40):
+        ;; `(cohost.adapter/->SB 1)` refused "Unable to resolve symbol: cohost.adapter/->SB" while `(find-var
+        ;; (quote cohost.adapter/->SB))` answered #'cohost.adapter/->SB
+        (some? (program-var-any qn)) [:p qn]
         :else nil))
 
 (defn resolve-key
@@ -923,7 +928,7 @@
    anything is bound."
   [m]
   (let [es (vec (seq m))
-        [kn vs] (loop [i 0 kn {} vs []]
+        [kn vs rt] (loop [i 0 kn {} vs [] rt {}]
                   (if (< i (count es))
                     (let [e (nth es i) k (nth e 0) v (nth e 1)
                           ;; a program Var (`(var x)` of a mirrored def answers the program's own Var: var-row-value) is named as its
@@ -932,18 +937,29 @@
                           nm (cond (var-mark? k) (var-mark-name k) (var? k) (subs (str k) 2) :else (str k))
                           base (nth (split-name nm) 1)]
                       (if (contains? knobs base)
-                        (recur (inc i) (assoc kn (get knobs base) (knob-value base v)) vs)
-                        (let [r (resolve-key nm)]
-                          (if (and r (= :g (nth r 0)))
-                            (recur (inc i) kn (conj vs [(nth r 1) v]))
-                            (throw (ex-info (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm}))))))
-                    [kn vs]))
+                        (recur (inc i) (assoc kn (get knobs base) (knob-value base v)) vs rt)
+                        (let [r (resolve-key nm)
+                              pv (if (and r (= :g (nth r 0))) nil (if (var? k) k (program-var-any nm)))]
+                          (cond
+                            (and r (= :g (nth r 0))) (recur (inc i) kn (conj vs [(nth r 1) v]) rt)
+                            ;; a var the program holds and the session does not define (a compiled library's, or
+                            ;; clojure.core's *ns*): a thread binding of the program's own Var, which its compiled
+                            ;; readers see, popped with the frame. MEASURED before (cohost.shim, 2026-12-04):
+                            ;; `(binding [host/*raw-macro-output* true] …)` refused "Unable to resolve var"
+                            pv (recur (inc i) kn vs (assoc rt pv v))
+                            :else (throw (ex-info (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm}))))))
+                    [kn vs rt]))
         saved (mapv (fn [qv] (let [qn (nth qv 0) old [qn (get @globals qn) (get @fn-cells qn)]]
                                (swap! globals assoc qn (nth qv 1))
+                               ;; a mirrored def is read from the registry row and the program's Var (c-var), so the
+                               ;; binding is set there too, and put back at the pop. MEASURED before (cohost boot module,
+                               ;; 2026-12-04): `(def ^:dynamic *z* 0) (binding [*z* 1] *z*)` answered 0
+                               (when @mirror-defs? (mirror-def! qn (nth qv 1)))
                                (swap! fn-cells dissoc qn)
                                old))
                     vs)]
-    (swap! bind-frames conj {:knobs kn :vars saved})
+    (when (seq rt) (push-thread-bindings rt))
+    (swap! bind-frames conj {:knobs kn :vars saved :rt (boolean (seq rt))})
     nil))
 
 (defn pop-bindings!
@@ -951,11 +967,13 @@
   []
   (let [fs @bind-frames n (count fs)]
     (when (> n 0)
+      (when (get (nth fs (dec n)) :rt) (pop-thread-bindings))
       (let [vs (get (nth fs (dec n)) :vars)]
         (loop [i (dec (count vs))]
           (when (>= i 0)
             (let [o (nth vs i) qn (nth o 0) cell (nth o 2)]
               (swap! globals assoc qn (nth o 1))
+              (when @mirror-defs? (mirror-def! qn (nth o 1)))
               (if cell (swap! fn-cells assoc qn cell) (swap! fn-cells dissoc qn))
               (recur (dec i)))))
         (reset! bind-frames (subvec fs 0 (dec n))))))

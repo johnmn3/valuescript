@@ -133,7 +133,26 @@ ANALYZER_EMITTED = {
     "prog-h-rec-shape!": [["qname", "names", "types", "mk"]], "rt-typed-t": [["m", "k", "w"]],
     "rt-struct-get": [["s", "i"]], "rt-struct-set-mut": [["s", "i", "v"]], "rt-field": [["x", "lid", "ak", "kw"]],
     "prog-h-rec-ext": [["r", "m", "e"]], "prog-h-type-key": [["t"]], "prog-h-pr-install!": [[]],
-    # L15 C6/C8/C11/C14 (host interop): the Java model's lowerings (analyzer.vs java-core-name, java-invoke-node,
+    # The rest of the rows analyzer.vs / macros.vs emit (the set difference above, re-taken 2026-12-04): the fold and
+    # c9 sites, the protocol table, the line and window views, the field reads, the tuple shapes, the predicates. The
+    # namespace rows (prog-h-in-ns, prog-h-ns-load!, prog-h-ns-load-libs!, prog-h-use!, prog-h-load-ns, rt-ns-cur) are
+    # the session's own (vs.repl.session's ns form, in-ns, require), and rt-drop-own is the evaluator's (vs.repl.eval:
+    # it frees nothing there). MEASURED without them (cohost boot, 2026-12-04): loading cohost.boot stopped with
+    # `Unable to resolve symbol: vs.core/rt-kvec? in this context`.
+    "prog-h-c9-loop-src?": [["b"]], "prog-h-c9-site": [["code", "rf", "xf", "init", "coll", "rerun"]],
+    "prog-h-c9-site-e": [["code", "rf", "xf", "init", "coll", "sl", "env"]], "prog-h-c9-vsum": [["init", "v"]],
+    "prog-h-c9-xsum": [["init", "v", "ops", "ns"]], "prog-h-dot-get": [["x", "k"]], "prog-h-fold-deopt!": [[]],
+    "prog-h-fold-site": [["rf", "slice-fn", "slices", "init", "rerun"]], "prog-h-fold-slices-of": [["n", "coll"]],
+    "prog-h-force-tuple": [["v"]], "prog-h-iface-method": [["c", "iface", "mn"]], "prog-h-lift-install!": [[]],
+    "prog-h-line-chunk": [["leaf", "lo", "end"]], "prog-h-line-parts": [["s"]], "prog-h-lzpvcells": [["v", "j",
+    "e"]], "prog-h-pp-formatter": [["fmt"]], "prog-h-pp-formatter-out": [["fmt"]], "prog-h-proto-find": [["t",
+    "x"]], "prog-h-proto-type!": [["p", "tk", "inline"]], "prog-h-ptab-put!": [["p", "mn", "tk", "f"]],
+    "prog-h-ptab-reg!": [["p", "mn", "tab"]], "prog-h-rec-extmap": [["r"]], "prog-h-set-prop!": [["o", "k", "v"]],
+    "prog-h-sr-nokv": [["k"]], "prog-h-tuple-shape": [["n", "c"]], "rt-accnew": [[]], "rt-addr": [["x"]],
+    "rt-field2": [["x", "l1", "a1", "l2", "a2", "kw"]], "rt-hof-at": [["it", "hi", "lo"]], "rt-indexed?": [["x"]],
+    "rt-int32?": [["x"]], "rt-kvec?": [["x"]], "rt-ns-of": [["s"]], "rt-ptc-fn": [["name", "x"]], "rt-range-parts":
+    [["c"]], "rt-stream-std": [["k"]], "rt-struct-alloc-t": [["shape", "w", "lay", "flags"]], "rt-window-parts":
+    [["c"]],    # L15 C6/C8/C11/C14 (host interop): the Java model's lowerings (analyzer.vs java-core-name, java-invoke-node,
     # java-io-form, the `C.` constructor) call vs.interop by its qualified name; the REPL engine composes vs.interop
     # (vs.repl.embed requires it). MEASURED without them: `(.toUpperCase "abc")`, `(type 1)`, `(class "a")`,
     # `(slurp f :encoding "UTF-8")` in the REPL answered `Unable to resolve symbol: vs.interop/invoke` (type-of,
