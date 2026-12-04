@@ -2,17 +2,30 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-operand
 source src/vs/wasm/backend.vs
 span sha256:7477802f63a0f7a3500738302f18242067fc5be9657d508f633cc1ce6f11f625 225
-module fn fn.wasm sha256:a1ae91d81baf4e4c342799f1487ee267646e28c6edd8e638440bd08b9df4a08b 1167 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "kind"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-interned"
-leaf fn 4 "vs.jit-wasm/w5-rung-type?"
-leaf fn 5 "vs.wasm.backend/d-emit-rung"
-leaf fn 6 "vs.compiler-utils/pair"
-leaf fn 7 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 8 "vs.compiler-utils/pair-form"
-inline vs.jit-wasm/w2-str-lit?
+module fn fn.wasm sha256:9626e3bdb07b13b18866788422fd11ba651d8c8005f117354fe302ab220ef328 1508 kind=1
+leaf fn 0 "vs.jit-wasm/w2-str-lit?"
+leaf fn 1 "vs.jit-wasm/-w1istr"
+leaf fn 2 "vs.wasm.backend/gap-mode"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 7 "UNI-GAP"
+leaf fn 8 "w1-emit-interned: no slab leaf"
+leaf fn 9 "println"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "\x02:dsl-gap"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 15 "true?"
+leaf fn 16 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 17 "vs.jit-wasm/w5-rung-type?"
+leaf fn 18 "vs.wasm.backend/d-emit-rung"
+leaf fn 19 "vs.compiler-utils/pair"
+leaf fn 20 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 21 "vs.compiler-utils/pair-form"
 inline vs.wasm.backend/d-emit-as
+inline vs.wasm.backend/d-interned
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

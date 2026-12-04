@@ -2,51 +2,42 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-new
 source src/vs/wasm/backend.vs
 span sha256:71a69fb8545188c164ec7ff52a194207770f5b3f27104890ffa2ca8cf3837f68 789
-module fn fn.wasm sha256:3810d11a3aa8361f2eb97038c99ede210c4628a38d974d5ceff0a04715cec5cd 2879 kind=1
-module clo-f85ba899f9e87c1b clo-f85ba899f9e87c1b.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-f85ba899f9e87c1b capc=3 argc=1
+module fn fn.wasm sha256:5234dfa08c298497298d2395b78f85a1682f824398b178751dc1c1a5d240b810 2195 kind=1
+module clo-f85ba899f9e87c1b clo-f85ba899f9e87c1b.wasm sha256:8a7ffc95097346ac3f6c23e3b57e9a5a2e70e391469a9b2f1a55a7f47edff49f 422 kind=1 cid=clo-f85ba899f9e87c1b capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/host-abi"
 leaf fn 2 "vs.wasm.backend/gap-mode"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
 leaf fn 5 "values-equal"
-leaf fn 6 "vs.wasm.backend/gap-why-mode"
-leaf fn 7 "VS_UNI_FRAME"
-leaf fn 8 "System/getenv"
-leaf fn 9 "why"
-leaf fn 10 "reset!"
-leaf fn 11 "UNI-GAP"
-leaf fn 12 "w6-emit-new: not a host-ABI frame (the current frame gaps)"
-leaf fn 13 "println"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "\x02:dsl-gap"
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.jit-wasm/-w6co"
-leaf fn 19 "args"
-leaf fn 20 "vs.jit-wasm/ir-get"
-leaf fn 21 "vs.jit-wasm/ir-count"
-leaf fn 22 "\x01wasm\x00unreachable"
-leaf fn 23 "vs.compiler-utils/dsl-list1"
-leaf fn 24 "vs.wasm.backend/host-type"
-leaf fn 25 "vs.compiler-utils/pair"
-leaf fn 26 "w6-emit-new: past 2 ctor args (the current frame gaps)"
-leaf fn 27 "vs.jit-wasm/wh-fi-in0"
-leaf fn 28 "vs.jit-wasm/wh-fi-in1"
-leaf fn 29 "vs.jit-wasm/wh-fi-in2"
-leaf fn 30 "clo-f85ba899f9e87c1b"
-leaf fn 31 "vs.compiler-utils/form-range"
-leaf fn 32 "vs.compiler-utils/form-concat"
-leaf fn 33 "vs.wasm.backend/callee"
-leaf fn 34 "vs.compiler-utils/dsl-list*"
-leaf clo-f85ba899f9e87c1b 0 "args"
-leaf clo-f85ba899f9e87c1b 1 "vs.jit-wasm/ir-get"
-leaf clo-f85ba899f9e87c1b 2 "vs.wasm.backend/d-host-operand-c"
-inline vs.jit-wasm/new-arg
-inline vs.jit-wasm/new-argc
+leaf fn 6 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 7 "UNI-GAP"
+leaf fn 8 "w6-emit-new: not a host-ABI frame (the current frame gaps)"
+leaf fn 9 "println"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "\x02:dsl-gap"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.jit-wasm/-w6co"
+leaf fn 15 "vs.jit-wasm/new-argc"
+leaf fn 16 "\x01wasm\x00unreachable"
+leaf fn 17 "vs.compiler-utils/dsl-list1"
+leaf fn 18 "vs.wasm.backend/host-type"
+leaf fn 19 "vs.compiler-utils/pair"
+leaf fn 20 "w6-emit-new: past 2 ctor args (the current frame gaps)"
+leaf fn 21 "vs.jit-wasm/wh-fi-in0"
+leaf fn 22 "vs.jit-wasm/wh-fi-in1"
+leaf fn 23 "vs.jit-wasm/wh-fi-in2"
+leaf fn 24 "clo-f85ba899f9e87c1b"
+leaf fn 25 "vs.compiler-utils/form-range"
+leaf fn 26 "vs.compiler-utils/form-concat"
+leaf fn 27 "vs.wasm.backend/callee"
+leaf fn 28 "vs.compiler-utils/dsl-list*"
+leaf clo-f85ba899f9e87c1b 0 "vs.jit-wasm/new-arg"
+leaf clo-f85ba899f9e87c1b 1 "vs.wasm.backend/d-host-operand-c"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

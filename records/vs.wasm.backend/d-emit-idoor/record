@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-idoor
 source src/vs/wasm/backend.vs
 span sha256:9e83fe3df8d568fb5c107e76485550712cdf15558222901a2fcfbe2e0743c6b9 829
-module fn fn.wasm sha256:882592ef0a50af232d62acd631fb9899ea72112976cdb71607a518dbbad3f367 1179 kind=1
+module fn fn.wasm sha256:de724d80235a9cce55ebd9652d0a228fe509668e3363a8d799fdfc694d263349 2074 kind=1
 leaf fn 0 "vs.jit-wasm/w5-idoor-rmt"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "vs.jit-wasm/w5-idoor-inits"
@@ -14,13 +14,30 @@ leaf fn 7 "vs.compiler-utils/dsl-list3"
 leaf fn 8 "\x01wasm\x00if"
 leaf fn 9 "\x02:-"
 leaf fn 10 "vs.jit-wasm/w6-valtype"
-leaf fn 11 "vs.wasm.backend/vt-kw"
-leaf fn 12 "vs.jit-wasm/w5-idoor-env"
-leaf fn 13 "vs.wasm.backend/d-emit-loop-at1"
-leaf fn 14 "vs.compiler-utils/pair-form"
-leaf fn 15 "vs.jit-wasm/-vempty"
-leaf fn 16 "vs.compiler-utils/dsl-list6"
-leaf fn 17 "vs.compiler-utils/pair"
+leaf fn 11 "values-equal"
+leaf fn 12 "\x02:i32"
+leaf fn 13 "\x02:f64"
+leaf fn 14 "\x02:i64"
+leaf fn 15 "\x02:f32"
+leaf fn 16 "valtype "
+leaf fn 17 "str"
+leaf fn 18 "vs.wasm.backend/gap-mode"
+leaf fn 19 "lookup-value"
+leaf fn 20 "deref"
+leaf fn 21 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 22 "UNI-GAP"
+leaf fn 23 "println"
+leaf fn 24 "vs.jit-wasm/emit-gap"
+leaf fn 25 "\x02:dsl-gap"
+leaf fn 26 "vs.core/rt-kvmap-own"
+leaf fn 27 "throw-error"
+leaf fn 28 "vs.jit-wasm/w5-idoor-env"
+leaf fn 29 "vs.wasm.backend/d-emit-loop-at1"
+leaf fn 30 "vs.compiler-utils/pair-form"
+leaf fn 31 "vs.jit-wasm/-vempty"
+leaf fn 32 "vs.compiler-utils/dsl-list6"
+leaf fn 33 "vs.compiler-utils/pair"
 inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/vt-kw
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

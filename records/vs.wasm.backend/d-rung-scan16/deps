@@ -6,10 +6,11 @@ vs.compiler-utils/dsl-list4
 vs.compiler-utils/dsl-list5
 vs.compiler-utils/dsl-list6
 vs.compiler-utils/vec-form
+vs.jit-wasm/call-arg
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-v128-local
 vs.macros/defn-core
-vs.wasm.backend/call-arg
 vs.wasm.backend/cx-mb
+vs.wasm.backend/d-emit-rung
 vs.wasm.backend/lsym
 vs.wasm.backend/rung-s

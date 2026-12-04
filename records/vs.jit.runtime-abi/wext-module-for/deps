@@ -1,7 +1,6 @@
 +
 <
 not
-vs.core/rt-drop-own
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty
 vs.jit-wasm/code-end-wide

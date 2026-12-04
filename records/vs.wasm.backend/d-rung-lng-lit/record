@@ -2,21 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-rung-lng-lit
 source src/vs/wasm/backend.vs
 span sha256:3623623e7320a96abf933c7ec5987ee747b18d3672422253e94ef1c92dcad12a 377
-module fn fn.wasm sha256:53a6efacfb884aec73268e12c88ca060ee72e3fa02628c86223ddd3ef7a6ce3f 1725 kind=1
+module fn fn.wasm sha256:9aaec7dd26011ac115a68c61df06676a5e8fc60b3cc9dd8f3ba8258efd32e37a 1502 kind=1
 leaf fn 0 "\x01wasm\x00bit-or"
 leaf fn 1 "\x01wasm\x00shl"
 leaf fn 2 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "value"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "less-than"
-leaf fn 8 "values-equal"
-leaf fn 9 "\x01wasm\x00bit-xor"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "vs.compiler-utils/dsl-list2"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-lit-int
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01wasm\x00bit-xor"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.backend/int-form
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

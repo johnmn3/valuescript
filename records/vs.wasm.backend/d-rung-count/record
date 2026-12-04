@@ -2,15 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-rung-count
 source src/vs/wasm/backend.vs
 span sha256:432e09fb5261f694b5c75a26c9ee08cb4181ce72c33e366f2d7b5301b210a2ac 337
-module fn fn.wasm sha256:e19eac2785b7e49ffe11c38284d5aea7a1fb0a77aecd603f7db793bfaa814be5 755 kind=1
+module fn fn.wasm sha256:b40d225233775ce4260106f49354e9d809b9a8bd5820625cc0c136c60c917986 712 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01wasm\x00i64-ctz"
 leaf fn 2 "\x01wasm\x00i64-popcnt"
 leaf fn 3 "\x01wasm\x00i64-clz"
-leaf fn 4 "args"
-leaf fn 5 "vs.jit-wasm/ir-get"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
-inline vs.jit-wasm/call-arg
+leaf fn 4 "vs.wasm.backend/d-emit-rung"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

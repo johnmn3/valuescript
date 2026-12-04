@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-symref
 source src/vs/wasm/backend.vs
 span sha256:cf6f3fe300170abf9fab8f535a14091522a29a4c7be23f8ad08696a0c1ee9b11 961
-module fn fn.wasm sha256:306d7e4357209c710a51d847ec27dfc9818a11d6ea4a756e7284ef0ee03ac9da 3162 kind=1
+module fn fn.wasm sha256:37b4ae7566eb49d3ede14494b9a6c21e0ead7debc16f0a30b4b688c3a1b000e1 2444 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/symref-const-machine-type"
 leaf fn 2 "values-equal"
@@ -16,27 +16,23 @@ leaf fn 9 "vs.jit-wasm/callee-off-sym"
 leaf fn 10 "vs.wasm.backend/gap-mode"
 leaf fn 11 "lookup-value"
 leaf fn 12 "deref"
-leaf fn 13 "vs.wasm.backend/gap-why-mode"
-leaf fn 14 "VS_UNI_FRAME"
-leaf fn 15 "System/getenv"
-leaf fn 16 "why"
-leaf fn 17 "reset!"
-leaf fn 18 "UNI-GAP"
-leaf fn 19 "w5-emit-typed: symref without an interned name (the current frame gaps)"
-leaf fn 20 "println"
-leaf fn 21 "vs.jit-wasm/emit-gap"
-leaf fn 22 "\x02:dsl-gap"
-leaf fn 23 "vs.core/rt-kvmap-own"
-leaf fn 24 "throw-error"
-leaf fn 25 "vs.compiler-utils/dsl-list1"
-leaf fn 26 "vs.wasm.backend/callee"
-leaf fn 27 "vs.compiler-utils/dsl-list*"
-leaf fn 28 "vs.wasm.backend/host-type"
-leaf fn 29 "vs.jit-wasm/host-call-abi"
-leaf fn 30 "w5-emit-typed: symref in a host-call frame"
-leaf fn 31 "w5-emit-typed: symref without h.V (the current frame gaps)"
+leaf fn 13 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 14 "UNI-GAP"
+leaf fn 15 "w5-emit-typed: symref without an interned name (the current frame gaps)"
+leaf fn 16 "println"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "\x02:dsl-gap"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.compiler-utils/dsl-list1"
+leaf fn 22 "vs.wasm.backend/callee"
+leaf fn 23 "vs.compiler-utils/dsl-list*"
+leaf fn 24 "vs.wasm.backend/host-type"
+leaf fn 25 "vs.jit-wasm/host-call-abi"
+leaf fn 26 "w5-emit-typed: symref in a host-call frame"
+leaf fn 27 "w5-emit-typed: symref without h.V (the current frame gaps)"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

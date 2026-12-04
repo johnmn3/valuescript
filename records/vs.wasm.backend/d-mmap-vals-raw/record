@@ -2,17 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-mmap-vals-raw
 source src/vs/wasm/backend.vs
 span sha256:54c696daf37317a807eeb7c52d88fce1e52bba34e9d3ae3b3f15e8d787b28213 1097
-module fn fn.wasm sha256:d4a26e692678943782965e4b421d92984a48af5fa39a50d0bedf9548e7165fb7 1135 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.compiler-utils/acc"
-leaf fn 4 "vs.wasm.backend/d-emit-rung"
-leaf fn 5 "\x01wasm\x00i32-wrap-i64"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
-leaf fn 7 "vs.compiler-utils/acc+"
-leaf fn 8 "vs.compiler-utils/acc-list"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+module fn fn.wasm sha256:73544f2270d837a364070967aaf6162e0963269a8758902ab6b95700f44f902a 905 kind=1
+leaf fn 0 "vs.compiler-utils/acc"
+leaf fn 1 "vs.wasm.backend/d-emit-rung"
+leaf fn 2 "\x01wasm\x00i32-wrap-i64"
+leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 4 "vs.compiler-utils/acc+"
+leaf fn 5 "vs.compiler-utils/acc-list"
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

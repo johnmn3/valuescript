@@ -1,6 +1,3 @@
 =
-System/getenv
-deref
-reset!
+vs.jit.runtime-abi/uni-frame-env-mode
 vs.macros/defn-core
-vs.wasm.backend/gap-why-mode

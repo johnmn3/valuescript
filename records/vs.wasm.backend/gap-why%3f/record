@@ -1,15 +1,9 @@
 vs-record 1
 name vs.wasm.backend/gap-why?
 source src/vs/wasm/backend.vs
-span sha256:6b0d80c4944e614a18d493e5d5f9ec7f7d1e43d966c08b3381924aa1811120ba 190
-module fn fn.wasm sha256:5df657420f8d99462e05ee8061588341c9bd8e6c3826328f3f54972c51f70381 697 kind=1
-leaf fn 0 "vs.wasm.backend/gap-why-mode"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_UNI_FRAME"
-leaf fn 5 "System/getenv"
-leaf fn 6 "why"
-leaf fn 7 "reset!"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+span sha256:c7c6912d20a5a09adb0a4f0736d4ba19113f4096f9c1ad7099468aa514652704 48
+module fn fn.wasm sha256:f1f9896f9d93947760ea5acc4fa12a93a54e4a384e4cbaad8266321733abe16f 392 kind=1
+leaf fn 0 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 1 "values-equal"
+layout none
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

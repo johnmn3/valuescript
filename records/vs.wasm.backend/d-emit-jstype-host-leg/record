@@ -2,18 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-emit-jstype-host-leg
 source src/vs/wasm/backend.vs
 span sha256:0c41191b1d908fc11a0adfc34884c706d3d65768fb14feb1c6aa0017c82f8847 255
-module fn fn.wasm sha256:d066607bd2b4918a03d32110d18fc413abeab11d7c35eab4de539bbe719343e2 689 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.compiler-utils/dsl-list1"
-leaf fn 4 "vs.jit-wasm/-wcoff"
-leaf fn 5 "vs.jit-wasm/wu-fi-d1"
-leaf fn 6 "vs.compiler-utils/form-conj"
-leaf fn 7 "vs.wasm.backend/callee"
-leaf fn 8 "vs.compiler-utils/dsl-list*"
-inline vs.jit-wasm/call-arg
+module fn fn.wasm sha256:c13e0d5a403597cbece8ff1fc3663fe2bb0003ebe59ac6f87a5f0ecd97bc80e9 646 kind=1
+leaf fn 0 "vs.wasm.backend/d-host-operand-c"
+leaf fn 1 "vs.compiler-utils/dsl-list1"
+leaf fn 2 "vs.jit-wasm/-wcoff"
+leaf fn 3 "vs.jit-wasm/wu-fi-d1"
+leaf fn 4 "vs.compiler-utils/form-conj"
+leaf fn 5 "vs.wasm.backend/callee"
+leaf fn 6 "vs.compiler-utils/dsl-list*"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 layout value
-minter 4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-self-name
 source src/vs/wasm/backend.vs
 span sha256:0ae2119dc59dcf4d35edad75e3f727968c71e0edd3c2ba77eeb396c9ff391edf 401
-module fn fn.wasm sha256:4808880ddc3d2f5f1635015bfc7006520be7669eb1abda51cdbabf713390321c 1632 kind=1
+module fn fn.wasm sha256:3dfb7ccaa4e3bfd2dda730a302d7f10b50b382cb73c30777b31641f7ceecf87e 1360 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-self-name-off"
 leaf fn 2 "less-than"
@@ -12,18 +12,14 @@ leaf fn 5 "values-equal"
 leaf fn 6 "vs.wasm.backend/gap-mode"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
-leaf fn 9 "vs.wasm.backend/gap-why-mode"
-leaf fn 10 "VS_UNI_FRAME"
-leaf fn 11 "System/getenv"
-leaf fn 12 "why"
-leaf fn 13 "reset!"
-leaf fn 14 "UNI-GAP"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:dsl-gap"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "throw-error"
+leaf fn 9 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 10 "UNI-GAP"
+leaf fn 11 "println"
+leaf fn 12 "vs.jit-wasm/emit-gap"
+leaf fn 13 "\x02:dsl-gap"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,4ce95931a56eed7f7f69769b2bf5590ad064fce9da5c4fc918c5d396431b664b,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,08eb915035051988f5907848067792e8097f6267d02f73df532363c775b57660,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
