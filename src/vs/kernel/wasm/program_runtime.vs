@@ -93435,30 +93435,37 @@
      ;; and zero-filled on first use and CAS-published at +32776 of the box table ($bc_build zero-fills that word; a lost
      ;; publish frees its table). A slot is filled once: the box is made quiet (no open log notes it, so no toss frees it)
      ;; and CAS-published, the winner's made permanent exactly as $bc_each's are, a loser's freed (no one saw it). Two
-     ;; threads read one box per value; a box is never written after it is made
+     ;; threads read one box per value; a box is never written after it is made.
+     ;; THE KEYSTREAM: the publish word and the slots are atomic words inside class-(d) spans (the box table's block, the
+     ;; table's own block), so every atomic on them goes through ks_atomic_load32 / ks_atomic_cas32 (ks.vs: "a raw atomic
+     ;; there reads ciphertext after ks_migrate") — the zero-fill is the ks_fill shim's, which those read back as 0.
+     ;; MEASURED before (shipped pair at 35c8fc3e0f6, 2026-12-04): ks_enable_flip, ks_enable_fresh_box and ks_migration
+     ;; trapped on the first wide box after ks_enable — unaligned atomic in this fn (wasmtime), the raw load of +32776
+     ;; answering the migrated ciphertext as the table's address (frames: bc_wide <- leg:runtime.box-i32 <-
+     ;; prog-h-ident-key? <- -c2-get3 <- prog-h-def-var!); the 12-02 and 12-03 pairs alike
      (wasm/defn- bc_wide [v]
        (wasm/let [tb 0 t 0 w 0 i 0 b 0 o 0]
          (wasm/set! tb (bcache))
-         (wasm/set! t (wasm/atomic-load :i32 (wasm/+ tb 32776)))
+         (wasm/set! t (kernel/ks_atomic_load32 (wasm/+ tb 32776)))
          (wasm/when (wasm/zero? t)
            (wasm/drop (kernel/tally_quiet_begin))
            (wasm/set! t (alloc_sized 249856))
            (wasm/drop (kernel/tally_quiet_end))
            (wasm/when (wasm/<= t 0) (oom_blk))
            (wasm/memory-fill t 0 249856)
-           (wasm/set! w (wasm/atomic-rmw-cas :i32 (wasm/+ tb 32776) 0 t))
+           (wasm/set! w (kernel/ks_atomic_cas32 (wasm/+ tb 32776) 0 t))
            (wasm/when (wasm/not= w 0)
              (free_sized t 249856)
              (wasm/set! t w)))
          (wasm/set! i (wasm/if (wasm/< v 0) (wasm/+ v 1024) (wasm/- v 3072)))
          (wasm/set! o (wasm/+ t (wasm/shl i 2)))
-         (wasm/set! b (wasm/atomic-load :i32 o))
+         (wasm/set! b (kernel/ks_atomic_load32 o))
          (wasm/when (wasm/not= b 0) (wasm/return b))
          (wasm/drop (kernel/tally_quiet_begin))
          (wasm/set! b (runtime/runtime_box_i32 v))
          (wasm/drop (kernel/tally_quiet_end))
          (wasm/when (wasm/<= b 0) (oom_blk))
-         (wasm/set! w (wasm/atomic-rmw-cas :i32 o 0 b))
+         (wasm/set! w (kernel/ks_atomic_cas32 o 0 b))
          (wasm/if (wasm/zero? w)
            (wasm/do (wasm/drop (kernel/tally_permanent b)) b)
            (wasm/do (wasm/drop (kernel/free_block_off b)) w))))
