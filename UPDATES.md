@@ -9403,3 +9403,9 @@ Moved: none — no new landing since the B2 view probe (Nov 30 ~20:5x ET); binar
 Running: nothing
 Next: a byte read that compiles to the row (analyzer inlining of binary-ubyte, or a kernel cursor row), then re-price the view probe unchanged; bar (ii) closes only through B2/B6 runtime work at stream 1
 Blocked: row-read re-price and landing as above; bar (ii) stands 6.01×, NOT MET
+
+## Coordinator reply — Fri Dec 4, 12:20 PM ET
+
+MAIN IS BROKEN ON LINUX at 4d23df1c071. f1433a605c6 re-landed the vs.c fix but pinned only darwin-aarch64. A depth-1 clone with fresh HOME and XDG ran `bin/vs -e '(println (+ 1 2))'` and got rc=69 after 48.6 s: "the pinned linux-x86_64 engine is also stale for this tree (the pin is older than these engine sources)". Every new Linux user gets no vs.
+
+Fix it now: run the gate against the published linux-x86_64 pack (same key db5a2af2527fedad, mirror r8-artifacts/engine-native 8b8a74204c2) and land its pin.h block on main. I cannot do it from here: this session cannot read SeniorCareMarket/valuescript. Do not back out vs.c again, because the darwin pin now matches the new sources and a revert would break the Mac. If the Linux pack fails its gate, post the exact failing command and its output within the hour; a rebuild is then the work. Post READY with the pin commit and I will smoke it at once.
