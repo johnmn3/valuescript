@@ -886,20 +886,3 @@
   [src]
   (when-let [f (ns-form-of (strip-noise src) true)]
     (let [nm (unmeta (second (nth f 2)))] (when (and (token? nm) (name-token? nm)) nm))))
-
-(defn lang-ns?
-  "Does the first `(ns …)` form of `src` carry {:vs/lang true} in Clojure's attr-map position — after the name and the
-   optional docstring (docs/semantics.md §Two models). Such a namespace is a language namespace: it keeps the model the
-   compiler, the toolchain and the front are written against (count and subs in bytes, JavaScript's numbers), so it
-   keeps VS's own core; THE DEFAULT CORE is core.clj's model, the user namespace's."
-  [src]
-  (if-let [f (ns-form-of (strip-noise src) true)]
-    (let [items (drop 2 (nth f 2))
-          items (if (and (token? (first items)) (str/starts-with? (first items) "\"")) (rest items) items)
-          m (first items)]
-      (boolean (and (coll-form? m "{")
-                    (loop [xs (nth m 2)]
-                      (cond (< (count xs) 2) false
-                            (and (= ":vs/lang" (first xs)) (= "true" (second xs))) true
-                            :else (recur (drop 2 xs)))))))
-    false))

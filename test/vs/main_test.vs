@@ -421,11 +421,7 @@
   (is (= ["(ns a)"] (rd/ns-form-src t3)))
   (is (= [false true false] (mapv rd/first-form-is-ns? [t1 t2 t3])))
   (is (= ["c"] (rd/requires t2 "clj")))
-  ;; THE DEFAULT CORE (PLAN.md K6): the marker is the whole rule (docs/semantics.md), and the emitter's `$` helpers
-  ;; are not core.clj's
-  (is (= [true true false false false]
-         (mapv rd/lang-ns? ["(ns vs.core {:vs/lang true})" "(ns veil.app \"doc ) {\" {:vs/lang true} (:require [a]))"
-                            "(ns a {:vs/lang false})" "(ns a (:require [b]))" "(def x {:vs/lang true})"])))
+  ;; THE DEFAULT CORE (PLAN.md K6): the emitter's `$` helpers are not core.clj's
   (is (= ["map" "x"] (rd/core-publics "(def map (fn [f] f)) (def is$clojure_lang_ISeq (fn [x] x)) (def x 1)"))))
 
 (deftest the-compile-cache-keeps-receipts

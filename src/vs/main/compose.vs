@@ -346,12 +346,10 @@
 ;; (vendor/cohost-core, compiled from its records: the served stream). VS keeps its macros and special forms (the
 ;; compiler's vocabulary; their expansions spell clojure.core/…) and the analyzer reads cohost.core as clojure.core
 ;; where it fuses (analyzer.vs f1-core-ns-name?: valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/LOG.md, "clojure.core is cohost.core").
-;; Off the surface: a language namespace (its ns form carries {:vs/lang true}: vs.main.read/lang-ns?) — the compiler,
-;; the kernel ports, most of the front and the toolchain, which keep the model they are written against (docs/semantics.md
-;; §Which namespaces get the language's model: the marker is the whole rule, the path decides nothing); the families and
-;; what they are built from (vendor/eve, vendor/cohost, vendor/cohost-core, the served closure list); ClojureScript
-;; files; and every source under VS_CORE=vs (VS's own core, the opt-out). The front's unmarked files (compose, build,
-;; run, test …) are on it: a front compiled on the surface builds itself (PLAN.md K6, stage 2).
+;; All of vs is on it (operator, 2026-12-05: "All of `vs` will use the core.clj surface"): every program, library and
+;; tool the front composes, the front itself and `vs -e`. Off it: the families and what they are built from (vendor/eve,
+;; vendor/cohost, vendor/cohost-core, the served closure list) — cohost.core cannot refer itself — ClojureScript files,
+;; and every source under VS_CORE=vs (VS's own core, the opt-out).
 
 (def core-surface-marker "#_:vs/default-core")
 
@@ -401,7 +399,7 @@
    closing bracket, or, with no ns form, by a top-level require ahead of the first line's text; no newline is added,
    so every line keeps its number. A text that carries the clause already, or a source off the surface, is `t`."
   [ctx p t]
-  (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p)) (rd/lang-ns? t))
+  (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p)))
     t
     (let [{:keys [own only]} (rd/own-names t)
           names (remove (fn [n] (or (contains? own n) (and only (not (contains? only n))))) (core-surface-names ctx))
