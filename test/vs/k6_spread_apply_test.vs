@@ -28,7 +28,9 @@
     (is (= 1 (apply min [4 3 1 2])))
     (is (= 1 (apply min [5 4 3 1 2])))
     (is (= 1 (apply min [9 8 7 6 5 4 3 1 2])))
-    (is (= 9 (apply max [1 2 3 4 5 6 7 8 9]))))
+    (is (= 9 (apply max [1 2 3 4 5 6 7 8 9])))
+    (is (= "012345678910111213141516171819" (apply str (range 20))))
+    (is (= 20 (count (apply vector (range 20))))))
   (testing "apply of a program's split variadic past three args"
     (is (= 1 (apply mv [1 2 3])))
     (is (= 2 (apply mv [1 2 3 4])))

@@ -3818,7 +3818,7 @@
                  ;; the packed passes' room (k = 1 only): one $lk_pkarm a value leaf, its arm-table row
                  (wasm/set! pkb
                    (wasm/if (wasm/= k 1)
-                     (wasm/* (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 512) 0))
+                     (wasm/* (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 768) 0))
                  (wasm/set! pka
                    (wasm/if (wasm/= k 1)
                      (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 0))
@@ -4971,7 +4971,38 @@
                  (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end
                  (wasm/set! d (wasm/+ d 2)))
                (wasm/set! m (wasm/+ m 1))
-               (wasm/br sl))))
+               (wasm/br sl)))
+           ;; K6: a pack of NINE OR MORE args ($calln packs any count for a program fn value by name — `(apply str xs)` on
+           ;; THE DEFAULT CORE, where `str` is cohost.core/str): the name's rest arm ($lk_restdef, else a rest-param def
+           ;; $st_resolve answers at nine, kind 1), whose answer does not depend on the count — its p-1 fixed args read
+           ;; from the pack, its rest the pack's tail from p-1, which fnth answers for the negative index -(p) ($fnthr's
+           ;; pack arm, program_runtime.vs). One arm, any count past eight
+           (wasm/set! fi (lk_restdef L k 9))
+           (wasm/when (wasm/< fi 0)
+             (wasm/set! fi (st_resolve L k 9))
+             (wasm/when (wasm/>= fi 0)
+               (wasm/when (wasm/not= (wasm/i32-load L :offset 372) 1) (wasm/set! fi -1))))
+           (wasm/when (wasm/>= fi 0)
+             (wasm/set! d (lk_packcount_put d vc))
+             (wasm/i32-store8 d 65)   ;; i32.const 8
+             (wasm/i32-store8 (wasm/+ d 1) 8)
+             (wasm/i32-store8 (wasm/+ d 2) 74)   ;; i32.gt_s
+             (wasm/i32-store16 (wasm/+ d 3) 16388)   ;; if: the pack's count is past eight
+             (wasm/set! d (wasm/+ d 5))
+             (wasm/set! m (wasm/i32-load L :offset 376))   ;; p
+             (wasm/set! j 0)
+             (wasm/block xd
+               (wasm/loop xl
+                 (wasm/br-if xd (wasm/>= j (wasm/- m 1)))
+                 (wasm/set! d (lk_spnth2 d j fth))
+                 (wasm/set! j (wasm/+ j 1))
+                 (wasm/br xl)))
+             (wasm/set! d (lk_spnth2 d (wasm/- 0 m) fth))   ;; the rest: the pack's tail from p-1
+             (wasm/i32-store8 d 16)   ;; call $fi
+             (wasm/set! d (put_u (wasm/+ d 1) fi))
+             (wasm/i32-store8 d 15)   ;; return
+             (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end
+             (wasm/set! d (wasm/+ d 2))))
          ;; the arity error at the pack's own count
          (wasm/if (wasm/>= fa 0)
            (wasm/do

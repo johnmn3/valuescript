@@ -1835,6 +1835,20 @@
      ;; stamp, its +0 is the page-CID and its count is at +257 (vec.vs)
      (wasm/defn- pak_new [n]
        (mkblk 543908208 n))
+     ;; the args of the call pack v from index k on, as a seq ($vfn_acc's rest: a builder, then seq_from), nil when none trail
+     (wasm/defn- pak_tail [v k]
+       (wasm/let [n 0 r 0 i 0]
+         (wasm/set! n (wasm/i32-load (wasm/+ v 16)))
+         (wasm/when (wasm/>= k n) (wasm/return 0))
+         (wasm/set! r (accnew))
+         (wasm/set! i k)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/drop (accpush r (wasm/i32-load (wasm/+ (wasm/+ v 24) (wasm/shl i 2)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (seq_from r 3 0)))
      (wasm/defn- pakp [x]
        (wasm/when (wasm/<u x 65536) (wasm/return 0))
        (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
@@ -1848,6 +1862,11 @@
        (wasm/when (acc_is v)   ;; a builder handle's element, RAW (traps outside len)
          (wasm/return (acc_nth v j)))
        ;; a call pack ('pak ', $pak_new) is read as a form: the closure row's packed entry reads its args with fnth
+       ;; K6: a NEGATIVE index -(k+1) of a call pack is its TAIL from k, as a seq — the rest arg of the packed arm
+       ;; boot.vs $lk_pkarm emits for a pack past eight args (a rest arm whose p-1 fixed args it reads first); the
+       ;; builder and seq $vfn_acc makes a variadic value's rest with. No pack holds 2^31 args, so the index is free
+       (wasm/when (wasm/bit-and (pakp v) (wasm/< j 0))
+         (wasm/return (pak_tail v (wasm/- -1 j))))
        (wasm/when (wasm/bit-or (is_form v) (pakp v))
          (wasm/when (wasm/>=u j (wasm/i32-load (wasm/+ v 16)))
            (wasm/unreachable))
@@ -26317,7 +26336,12 @@
            (wasm/return (pcall2 f (acc_get o 0) (acc_get o 1))))
          (wasm/when (wasm/= n 3)
            (wasm/return (pcall3 f (acc_get o 0) (acc_get o 1) (acc_get o 2))))
-         (wasm/when (wasm/bit-and (closures/clo-is f) (wasm/<= n 8))
+         ;; K6: past eight args, a PROGRAM fn value by name (a capture-free clo0 whose cid is a name qualified by a
+         ;; program namespace — `cohost.core/str` on THE DEFAULT CORE, so `(apply str xs)`) packs too: the chain's packed
+         ;; arm serves any count past eight through the name's rest arm ($lk_pkarm), else the arity error at the pack's
+         ;; count. A lifted closure past eight args, and a core fn value, answer at the tail as before
+         (wasm/when (wasm/bit-and (closures/clo-is f)
+                      (wasm/bit-or (wasm/<= n 8) (clo_pname f)))
            (wasm/when (wasm/zero? (clo_core f))
              ;; register #59: the pack carries 'pak ' in its typekey word, so the invoke.d1 row
              ;; entry (boot.vs $lk_rowfill) can tell a packed 4-8-arg call from a genuine call whose
@@ -26424,6 +26448,12 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          1))
+     ;; a PROGRAM fn value by name: capture-free, its cid a name leaf, not the core's ($clo_core)
+     (wasm/defn- clo_pname [f]
+       (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
+       (wasm/when (wasm/i32-load f :offset 16) (wasm/return 0))
+       (wasm/when (wasm/zero? (kernel/string_is_string (wasm/i32-load f :offset 20))) (wasm/return 0))
+       (wasm/zero? (clo_core f)))
      (wasm/defn- afnp [x]
        (wasm/when (wasm/<=u x 65535) (wasm/return 0))
        (wasm/when (wasm/>u (wasm/+ x 32) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
