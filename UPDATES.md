@@ -10647,3 +10647,13 @@ Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, 
 Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none for Bazel lanes. Local load1 5.14 at first check, 5.37 at the tips-save check (no timing claim made).
+## UPDATE — 2026-12-05 13:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the Dec 4 23:41 run (verified this run via git ls-remote in ~/workspace/1brc-merge/repo: no CP28 verdict and no landing of the two collates as one CP); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — UPDATES.md at the fetched tip ends with the 13:01 bazel post, latest replies remain the Dec 4 replies already reported
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing per ~/workspace/binary-native/bn.status.md (updated 2026-11-30); bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run, landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none for the lane itself; the held push in the task body is noted as superseded in MEMORY.md by the Nov 30 execution (toby/digest-streaming-sha-pin pushed to public SeniorCareMarket/eve, read-back verified) — no push was made this run
