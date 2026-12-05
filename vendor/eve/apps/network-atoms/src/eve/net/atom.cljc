@@ -433,7 +433,41 @@
                                        {:type :policy-denied :reason (:reason res) :detail (:detail res) :by (:by res)}))
         :else (throw (ex-info (str "swap!: unexpected CAS result " (pr-str s)) {:result res}))))))
 
-(defn reset! "sets the value" [ra v] (swap! ra (fn [_] v)))
+(defn- reset-over-unreadable!
+  "reset!'s write when the atom's current root cannot be read (a snapshot reference of an older version,
+   :legacy-band-root): v is written over the root key the broker answers, with nothing held — every image is
+   new, the old root is retired by its key and its images are left and forgotten. Retries conflicts as swap!."
+  [ra v]
+  (release! ra)
+  (st! ra assoc :entries nil :blocks nil :value nil :root-key nil)
+  (loop [attempt 0]
+    (when (>= attempt MAX-RETRIES)
+      (throw (ex-info (str "reset! failed after " MAX-RETRIES " retries") {:type :retries-exhausted :attempts attempt})))
+    (let [dr (run ra (wire/deref-atom (.-cfg ra)))
+          _ (st! ra assoc :lease-id (:lease-id dr) :lease-at (now ra) :epoch (:epoch dr))
+          res (write-attempt! ra dr v)
+          s (:status res)]
+      (cond
+        (= s "ok") v
+        (= s "conflict") (do ((:sleep (.-platform ra)) (jitter-ms ra attempt)) (recur (inc attempt)))
+        (= s "denied") (throw (ex-info (str "reset! denied: " (or (:reason res) "policy rejected"))
+                                       {:type :policy-denied :reason (:reason res) :detail (:detail res) :by (:by res)}))
+        :else (throw (ex-info (str "reset!: unexpected CAS result " (pr-str s)) {:result res}))))))
+
+(defn reset!
+  "sets the value. The value it replaces is read first (swap!'s path: unchanged entries keep their images, the
+   ones left are retired); when that root cannot be read — a reference of an older snapshot version, which this
+   reader refuses rather than misdecodes — the value is written over it all the same (reset-over-unreadable!):
+   a reset! answers nothing about the old value, so a root written by an older codec is replaced in place.
+   MEASURED (2026-12-04, eve-db2): script-broker's demo atoms, written before the trunk-image codec, refused every
+   reset! with \"a version-2 reference names a codec band root\", and the broker has no delete."
+  [ra v]
+  (try
+    (swap! ra (fn [_] v))
+    (catch :default e
+      (if (= :legacy-band-root (:type (ex-data e)))
+        (reset-over-unreadable! ra v)
+        (throw e)))))
 
 (defn compare-and-set!
   "one CAS attempt, the atom contract's: true when the atom's current value is `old` and the write of `new`
