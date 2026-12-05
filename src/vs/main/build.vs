@@ -1548,20 +1548,25 @@
   "THE SESSION run once over the request stream: stdin the stream, stdout read as it comes, stderr into `errf`. THE
    FIRST E ROW ENDS THE SESSION, as the bash's watch ends it (an E row of any stage fails the compile; MEASURED before in
    the bash, CP18 2026-11-23: an eve `inst` E row left the prelude's `load` unanswered and every eve test walled at its
-   bound). {:exit rc :rows the stdout text}"
+   bound). {:exit rc :rows the stdout text}
+   The chunks are kept and joined once at the end, and each is scanned for an E row with only the two characters before
+   it (`tail`): MEASURED before (2026-12-04, script.broker.page, a 1.32 MB stdout of ~40,000 rows arriving in small
+   reads): `(str buf chunk)` per read copied the whole buffer every chunk, a compiled program keeps every copy, and the
+   front ran out of its 2 GiB slab (vs-load trap) while the session it was reading compiled cleanly on its own."
   [argv stream errf]
   (let [ph (h/proc-open argv {:in :pipe :out :pipe :err :file :err-file errf})]
     (h/net-write (:in ph) stream :text)
     (h/net-close (:in ph))
-    (loop [buf "" killed false]
+    (loop [parts [] n 0 tail "" killed false]
       (let [chunk (h/net-read (:out ph) 65536 :text)]
         (if (nil? chunk)
           (do (h/net-close (:out ph))
-              {:exit (:exit (h/proc-wait (:id ph))) :rows buf})
-          (let [buf (str buf chunk)
-                e? (and (not killed) (or (str/starts-with? buf "E ") (str/includes? buf "\nE ")))]
+              {:exit (:exit (h/proc-wait (:id ph))) :rows (str/join parts)})
+          (let [s (str tail chunk)
+                e? (and (not killed) (or (and (<= n 2) (str/starts-with? s "E ")) (str/includes? s "\nE ")))
+                m (.-length s)]
             (when e? (h/proc-kill (:id ph) nil))
-            (recur buf (or killed e?))))))))
+            (recur (conj parts chunk) (+ n (.-length chunk)) (.slice s (max 0 (- m 2)) m) (or killed e?))))))))
 
 (defn compile-session
   "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
