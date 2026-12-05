@@ -3,7 +3,7 @@ name eve.core/equiv
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:b211bd5dbee8879e23d5c3d5efa761327d4f446df87ed4c802e3b943cbc27e15 187
 module meta meta.wasm sha256:57e94039e298fcfd599aa0d5ce9c9ca8891589e80d4d592de722ca14ee3b4bdf 903 kind=0
-module fn fn.wasm sha256:166497adc32ee6e9265e11e34aef6d7b0ce5f3e94db2e82ee4a17e21f58b0f3b 645 kind=1 arity=66
+module fn fn.wasm sha256:9f2dc6cd7d8b8eebbfa4afd3d34964866bd89230fe5cae6435cd691bbdaf28e1 617 kind=1 arity=66
 leaf meta 0 "eve.core/equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +22,7 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/IEquiv--vs-t--equiv"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 inline eve.core/-equiv
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

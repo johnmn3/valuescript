@@ -1870,8 +1870,13 @@
                                (vs-child-opts def-opts init-idx))
                    ;; UP1 D1: a def with no init that no declare made gives a var with no root Clojure's Var$Unbound
                    ;; and keeps the root a var has (core.vs prog-h-def-unbound) — in a namespace whose defs carry metadata
-                   (if (and (user-def-meta? ns) (not declared?))
-                     (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-def-unbound" "vs.core")
+                   ;; a declare's def keeps the root its var has too, and reads nil where there is none (A5): Clojure's
+                   ;; declare never unbinds. MEASURED before (2026-12-04, eve's records): eve.codec's
+                   ;; `(declare value->eve-bytes)` published nil over the fn the loader had published, so
+                   ;; `(nil? ec/value->eve-bytes)` answered true while a call of it answered (vs.core/rt-var-root: the
+                   ;; var's row, else its fn value, else nil)
+                   (if (user-def-meta? ns)
+                     (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym (if declared? "rt-var-root" "prog-h-def-unbound") "vs.core")
                                                            (make-list (accumulator-2 (reader-symbol "var") name-sym))))
                                  scope ns (vs-child-opts def-opts init-idx))
                      (make-literal-node nil)))

@@ -2,9 +2,8 @@ vs-record 1
 name clo-3190e29082464ca3
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-module clo-3190e29082464ca3 clo-3190e29082464ca3.wasm sha256:9f0fa9ab07d6c3d8c4e20dd7a3ee55275a41b382b8e87c46f35a0b4e706d3c5c 543 kind=1 cid=clo-3190e29082464ca3 capc=1 argc=1 arity=66
+module clo-3190e29082464ca3 clo-3190e29082464ca3.wasm sha256:a855e641ddf35a956e0d62c5fd74407f9ded40e8fe94255e5b66efbbd6cf85b3 520 kind=1 cid=clo-3190e29082464ca3 capc=1 argc=1 arity=66
 leaf clo-3190e29082464ca3 0 "eve.core/ISet--vs-t--disjoin"
-leaf clo-3190e29082464ca3 1 "lookup-value"
-leaf clo-3190e29082464ca3 2 "vs.core/rt-ptab-call2"
+leaf clo-3190e29082464ca3 1 "vs.core/rt-ptc-call2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,9 +3,8 @@ name eve.mem/-atomic-rmw?
 source vendor/eve/src/eve/mem.cljc
 span sha256:fe8c20b794987afce6e6b725d6238d9067921685ef15c6486b5092e8ba39acf4 666
 order 1000000
-module fn fn.wasm sha256:b2379a70214836929258ced557083c427d4ba1a093faaf49c09b18a1a3e7df8a 519 kind=1 arity=65
+module fn fn.wasm sha256:9caf6c6241278426bbe186ca9063fbc424178a2e240f56e33691bd345ab42fa2 496 kind=1 arity=65
 leaf fn 0 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

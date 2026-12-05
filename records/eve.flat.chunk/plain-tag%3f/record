@@ -3,7 +3,7 @@ name eve.flat.chunk/plain-tag?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f43e0fdde2293050f7db37122b94e7694021987cb0bdc139523fc820d89a6ff3 194
 module meta meta.wasm sha256:dc7d39b5290453605e40f7721414ce8634a911344b8362c7b5613779c8bec27e 1014 kind=0
-module fn fn.wasm sha256:c0a5d3feafec94541d6bb014b5451645e2fa7ed5ae93ea4521e79269a4f7fd51 1216 kind=1 arity=65
+module fn fn.wasm sha256:f2b0f91288c749ed713c6548e8b0bc3efb11b98ca21550a3629ca26726a4e5d6 1220 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/plain-tag?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "=="
 leaf fn 2 "vs.core/num-long"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

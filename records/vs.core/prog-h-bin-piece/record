@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-bin-piece
 source src/vs/core.vs
-span sha256:b0740002369429d9f1f6710161e8c17ac1d24cdf7ca5984912b58b99b119577c 178
-module fn fn.wasm sha256:a497576b324f013a8e00705659c44b8d62204e926df01582dd0c1e8ef81f9b30 817 kind=1
+span sha256:4f2e21130b1a34be9b48b3f8ff119bf7af451122f9cf724e12c9f6bc98f90a43 610
+module fn fn.wasm sha256:7fb598054d8806b04660d2fae35043617ffba3b88973df0bad45f037a27c4478 984 kind=1
 leaf fn 0 "vs.core/rt-bin?"
 leaf fn 1 "vs.core/rt-bin-str"
 leaf fn 2 "vs.core/rt-num?"
@@ -10,7 +10,9 @@ leaf fn 3 "vs.core/rt-byte"
 leaf fn 4 "vs.core/rt-arr-kind"
 leaf fn 5 "values-equal"
 leaf fn 6 "vs.core/prog-h-arr-bytes-str"
-leaf fn 7 ""
-leaf fn 8 "vs.core/rt-bytes"
+leaf fn 7 "vs.core/prog--sequential?--1"
+leaf fn 8 "vs.core/prog-h-arr-from"
+leaf fn 9 ""
+leaf fn 10 "vs.core/rt-bytes"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

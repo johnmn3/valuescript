@@ -3184,7 +3184,7 @@
      ;; a program fn def: [name leaf, funcidx, arity] — and its per-var opt-out bit $r (D9-16, $lk_defbit)
      (wasm/defn- lk_defadd {:return :none :raw-memory true} [L name fi n r]
        (wasm/let [a 0 m 0]
-         (wasm/when (wasm/>=u (wasm/i32-load L :offset 352) 8192) (die 115))
+         (wasm/when (wasm/>=u (wasm/i32-load L :offset 352) 32768) (die 115))
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* (wasm/i32-load L :offset 352) 12)))
          (wasm/i32-store a name)
          (wasm/i32-store a fi :offset 4)
@@ -3381,7 +3381,7 @@
                    (wasm/loop al
                      (wasm/br-if ad (wasm/>u (wasm/+ a 24) (wasm/+ off sz)))
                      (wasm/when (lk_leafp L a)
-                       (wasm/when (wasm/>=u (wasm/i32-load L :offset 360) 8192) (die 116))
+                       (wasm/when (wasm/>=u (wasm/i32-load L :offset 360) 32768) (die 116))
                        (wasm/i32-store
                          (wasm/+ (wasm/i32-load L :offset 356) (wasm/shl (wasm/i32-load L :offset 360) 2)) a)
                        (wasm/i32-store L (wasm/+ (wasm/i32-load L :offset 360) 1) :offset 360))
@@ -7959,7 +7959,7 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (wasm/i32-store stg m :offset 4108)
-         (wasm/set! t (kernel/coalesc_alloc_in_page (kernel/alloc_coalesc_page 0) 262144))
+         (wasm/set! t (kernel/coalesc_alloc_in_page (kernel/alloc_coalesc_page 0) 524272))
          (wasm/when (wasm/< t 0) (die 70))
          (wasm/i32-store t 0)
          (wasm/i32-store stg t :offset 4104)))
@@ -8098,7 +8098,7 @@
                    (wasm/return 1))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         (wasm/when (wasm/>=u (wasm/i32-load t) 16382) (die 123))
+         (wasm/when (wasm/>=u (wasm/i32-load t) 32766) (die 123))
          (wasm/set! e (wasm/+ t (wasm/+ 16 (wasm/shl (wasm/i32-load t) 4))))
          (wasm/i32-store e form)
          (wasm/i32-store e def :offset 4)
@@ -11947,16 +11947,18 @@
          (wasm/when (wasm/zero? r)
            (wasm/set! pg (kernel/alloc_coalesc_page 0))
            (wasm/when (wasm/< pg 0) (die 70))
-           ;; 256 KB of the 1 MB coalescing page: 16,382 records (the A4+A3+DSL collation's corpus links 4,128
+           ;; 524,272 B of the 1 MB coalescing page: 32,766 records (the A4+A3+DSL collation's corpus links 4,128
            ;; modules, past the 64 KB block's 4,094 — gen-1's pairlink exited 123; the P2.4 corpus links 8,773
-           ;; modules, past the 128 KB block's 8,190 — gen-1's pairlink exited 123 again)
-           (wasm/set! r (kernel/coalesc_alloc_in_page pg 262144))
+           ;; modules, past the 128 KB block's 8,190 — gen-1's pairlink exited 123 again; 2026-12-04, MEASURED: a session
+           ;; compile of clojurians.mirror.core-worker (vs.atom over eve's stream) emits past the 256 KB block's 16,382 —
+           ;; the session exited 123 after m16382.wasm, no E row; the name index six_* widened with it)
+           (wasm/set! r (kernel/coalesc_alloc_in_page pg 524272))
            (wasm/when (wasm/< r 0) (die 70))
            (wasm/i32-store r 0)
            (tx_open r)
            (wasm/i32-store stg r :offset 4024))
          (tx_own r)   ;; THE SESSION'S TRANSIENT TABLES: only the owner writes, never after the freeze
-         (wasm/when (wasm/>=u (wasm/i32-load r) 16382) (die 123))
+         (wasm/when (wasm/>=u (wasm/i32-load r) 32766) (die 123))
          (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl (wasm/i32-load r) 4))))
          (wasm/i32-store e form)
          (wasm/i32-store e mb :offset 4)
@@ -13050,11 +13052,11 @@
          (wasm/i32-store L (lk_alloc L 1024) :offset 100)   ;; the leg-name buffer
          (wasm/i32-store L (lk_alloc L 131072) :offset 304)   ;; leaf constants (the K-list): 32768 x 4
          (wasm/i32-store L (lk_alloc L 131072) :offset 396)   ;; each one's relocation global, or -1
-         (wasm/i32-store L (lk_alloc L 98304) :offset 348)   ;; fn defs: 8192 x 12 (the corpus links ~4,100 since the compiler + WAT collation; past 4,096 since the A5+A2 collation + the UP1 bodies lane, and with UP1 C6 + D1)
-         (wasm/i32-store L (lk_alloc L 8192) :offset 1016)   ;; D9-16 / D10-59: their per-var opt-out BYTES, 8192 x 1 B (each written as its def is added, $lk_defbit)
+         (wasm/i32-store L (lk_alloc L 393216) :offset 348)   ;; fn defs: 32768 x 12 (2026-12-04, MEASURED: a program link — atom.broker's clojurians.mirror.core-worker over vs.atom and eve's stream — passed 8,192 and exited 115; the corpus links ~4,100 since the compiler + WAT collation; past 4,096 since the A5+A2 collation + the UP1 bodies lane, and with UP1 C6 + D1)
+         (wasm/i32-store L (lk_alloc L 32768) :offset 1016)   ;; D9-16 / D10-59: their per-var opt-out BYTES, 32768 x 1 B (each written as its def is added, $lk_defbit)
          (wasm/i32-store L 0 :offset 1020)   ;; D9-16: opted sites left `:direct` ($lk_optdirect's count)
-         (wasm/i32-store L (lk_alloc L 32768) :offset 1000)   ;; their members, resolved once: 8192 x 4 ($lk_defmember; each slot written as its def is added)
-         (wasm/i32-store L (lk_alloc L 32768) :offset 356)   ;; canonical leaves: 8192 x 4
+         (wasm/i32-store L (lk_alloc L 131072) :offset 1000)   ;; their members, resolved once: 32768 x 4 ($lk_defmember; each slot written as its def is added)
+         (wasm/i32-store L (lk_alloc L 131072) :offset 356)   ;; canonical leaves: 32768 x 4 (die 116 at the count; sized with the defs)
          (wasm/i32-store L (lk_alloc L 512) :offset 600)   ;; measurement: 64 x (typeid, count) of the non-leaf heap constants
          (wasm/i32-store L (lk_alloc L 1024) :offset 104)   ;; §5.9 the walk's block X
          (wasm/memory-fill (wasm/i32-load L :offset 104) 0 1024)
@@ -15607,7 +15609,7 @@
                  (wasm/when (lk_leq (wasm/i32-load e :offset 8) nm) (wasm/i32-store e 0)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br kl))))
-         (wasm/when (wasm/>=u (wasm/i32-load t) 16382) (die 123))
+         (wasm/when (wasm/>=u (wasm/i32-load t) 32766) (die 123))
          (wasm/set! e (wasm/+ t (wasm/+ 16 (wasm/shl (wasm/i32-load t) 4))))
          (wasm/i32-store e nd)
          (wasm/i32-store e (wasm/i32-load stg :offset 4012) :offset 4)
@@ -16581,7 +16583,7 @@
          (wasm/when lazy
            (wasm/set! pg (kernel/alloc_coalesc_page 0))
            (wasm/when (wasm/< pg 0) (die 70))
-           (wasm/set! r (kernel/coalesc_alloc_in_page pg 262144))
+           (wasm/set! r (kernel/coalesc_alloc_in_page pg 524272))   ;; 32,766 roots, the records table's count
            (wasm/when (wasm/< r 0) (die 70))
            (wasm/i32-store r 0)
            (wasm/i32-store r exec :offset 4)   ;; ses_defer: a pending redefinition replaces the pending prep only under `exec`
@@ -16590,10 +16592,10 @@
            (wasm/i32-store stg 1 :offset 4140))
          (wasm/when units
            ;; the records' table and the closure rows' table, made before the unit state (rec_add / clo_add would make
-           ;; them at the first record, inside the first unit)
+           ;; them at the first record, inside the first unit; rec_add's size)
            (wasm/set! pg (kernel/alloc_coalesc_page 0))
            (wasm/when (wasm/< pg 0) (die 70))
-           (wasm/set! r (kernel/coalesc_alloc_in_page pg 262144))
+           (wasm/set! r (kernel/coalesc_alloc_in_page pg 524272))
            (wasm/when (wasm/< r 0) (die 70))
            (wasm/i32-store r 0)
            (tx_open r)
@@ -17428,8 +17430,8 @@
      ;; `--&` / `--<digits>` (ses_pm's rule). The index follows the table it was built from (X+0) and its count (X+4): a
      ;; question first adds the records appended since (rec_add only appends; a new table rebuilds it). Two blocks, made at
      ;; the session's first question and written by it alone: X (ss+1508) — +0 table · +4 records indexed · +8 entries ·
-     ;; +12 the entry block · from +16 32,768 bucket heads (entry + 1; 0 none) — and the entry block, 8 B an entry: +0 the
-     ;; hash · +4 record | kind << 14 | next entry + 1 << 16. Every bucket is written when the index is (re)built, every
+     ;; +12 the entry block · from +16 32,768 bucket heads (entry + 1; 0 none) — and the entry block, 12 B an entry: +0 the
+     ;; hash · +4 the record · +8 kind | next entry + 1 << 2 (2026-12-04: the record had 14 bits, past 16,383 it aliased). Every bucket is written when the index is (re)built, every
      ;; entry when it is put (rule 12: the builder initialises what it reads).
      (wasm/defn- six_h [h b]
        (wasm/* (wasm/bit-xor h b) 16777619))
@@ -17461,10 +17463,11 @@
        (wasm/let [n 0 e 0 b 0]
          (wasm/set! n (wasm/i32-load X :offset 8))
          (wasm/when (wasm/>=u n 65535) (die 123))
-         (wasm/set! e (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl n 3)))
+         (wasm/set! e (wasm/+ (wasm/i32-load X :offset 12) (wasm/* n 12)))
          (wasm/set! b (wasm/+ (wasm/+ X 16) (wasm/shl (wasm/bit-and h 32767) 2)))
          (wasm/i32-store e h)
-         (wasm/i32-store e (wasm/bit-or (wasm/bit-or i (wasm/shl k 14)) (wasm/shl (wasm/i32-load b) 16)) :offset 4)
+         (wasm/i32-store e i :offset 4)   ;; the record, a whole word (it was 14 bits: past 16,383 records it aliased)
+         (wasm/i32-store e (wasm/bit-or k (wasm/shl (wasm/i32-load b) 2)) :offset 8)
          (wasm/i32-store b (wasm/+ n 1))
          (wasm/i32-store X (wasm/+ n 1) :offset 8)))
      ;; record $i's keys, its name leaf $d
@@ -17512,7 +17515,7 @@
            (wasm/when (wasm/< X 0) (die 70))
            (wasm/set! pg (kernel/alloc_coalesc_page 0))
            (wasm/when (wasm/< pg 0) (die 70))
-           (wasm/set! b (kernel/coalesc_alloc_in_page pg 524280))
+           (wasm/set! b (kernel/coalesc_alloc_in_page pg 786420))   ;; 65,535 entries x 12 B
            (wasm/when (wasm/< b 0) (die 70))
            (wasm/i32-store X 0)
            (wasm/i32-store X b :offset 12)
@@ -17542,17 +17545,17 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/zero? c))
-             (wasm/set! e (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)))
-             (wasm/set! w (wasm/i32-load e :offset 4))
-             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) h) (wasm/= (wasm/bit-and (wasm/shr-u w 14) 3) k))
+             (wasm/set! e (wasm/+ (wasm/i32-load X :offset 12) (wasm/* (wasm/- c 1) 12)))
+             (wasm/set! w (wasm/i32-load e :offset 8))
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load e) h) (wasm/= (wasm/bit-and w 3) k))
                (wasm/return c))
-             (wasm/set! c (wasm/shr-u w 16))
+             (wasm/set! c (wasm/shr-u w 2))
              (wasm/br l)))
          0))
      (wasm/defn- six_rec [X c]
-       (wasm/bit-and (wasm/i32-load (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)) :offset 4) 16383))
+       (wasm/i32-load (wasm/+ (wasm/i32-load X :offset 12) (wasm/* (wasm/- c 1) 12)) :offset 4))
      (wasm/defn- six_succ [X c]
-       (wasm/shr-u (wasm/i32-load (wasm/+ (wasm/i32-load X :offset 12) (wasm/shl (wasm/- c 1) 3)) :offset 4) 16))
+       (wasm/shr-u (wasm/i32-load (wasm/+ (wasm/i32-load X :offset 12) (wasm/* (wasm/- c 1) 12)) :offset 8) 2))
      ;; ses_inc's walk for one key (hash $h, kind $k): every candidate record the walk's own test admits joins the request
      (wasm/defn- six_inc {:return :none} [stg ss X h k v exact]
        (wasm/let [r 0 c 0 i 0 d 0]

@@ -3,7 +3,7 @@ name eve.array/subtype->elem-shift
 source vendor/eve/src/eve/array.cljc
 span sha256:3a38731221d6dd72a1875c694beca6f2f916b2f2444cc1f1a29b7ac41b719749 240
 module meta meta.wasm sha256:9dab485f81c6ac1771e213542f239afbb45dcbd668a1b45a986296b50b6782c6 830 kind=0
-module fn fn.wasm sha256:c5bd8f9bb09e86ca513094e14899f1e016388d461812ae0c839f499316407845 1524 kind=1 arity=65
+module fn fn.wasm sha256:0b72b67d57663e7735286755789007c6fcedd757e1931696fca9baa0925a13ef 1680 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->elem-shift"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 4 "str"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -2,7 +2,7 @@ vs-record 1
 name clo-591ef5fb8b274f62
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-module clo-591ef5fb8b274f62 clo-591ef5fb8b274f62.wasm sha256:944f3dc10ae6efb11abf435e1f2aa1d0837aa2707628d235b9e2b13f1a1a03b8 1751 kind=1 cid=clo-591ef5fb8b274f62 capc=0 argc=1 arity=65
+module clo-591ef5fb8b274f62 clo-591ef5fb8b274f62.wasm sha256:83b8504f2b24b87199e353872828bf9b7cbbae03ca1394124f20e009c5f82c81 1755 kind=1 cid=clo-591ef5fb8b274f62 capc=0 argc=1 arity=65
 leaf clo-591ef5fb8b274f62 0 "transient"
 leaf clo-591ef5fb8b274f62 1 "identity"
 leaf clo-591ef5fb8b274f62 2 "eve.flat.chunk/-entries"
@@ -24,4 +24,4 @@ leaf clo-591ef5fb8b274f62 17 "vs.core/prog-h-fold-site"
 leaf clo-591ef5fb8b274f62 18 "conj!"
 leaf clo-591ef5fb8b274f62 19 "persistent!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

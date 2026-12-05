@@ -3,7 +3,7 @@ name eve.core/IKVReduce--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8d9c788dd5d7d8c360e0a388f2af32cf39ecb53c4084b4f64c36bf6f73d2d52e 50
 order 1000000
-module fn fn.wasm sha256:4c49a9b8b836e571b787b7cc10849ddd12a62ccebbcd06c697c59a0b6c930cf7 5498 kind=1 arity=66
+module fn fn.wasm sha256:ba05b584d3123a4009c2e1b80407ebba24ad01bc90108fbcbc91fa7c5d721343 5502 kind=1 arity=66
 leaf fn 0 "eve.core/IKVReduce"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

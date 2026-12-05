@@ -3,7 +3,7 @@ name eve.mem/copy-region!
 source vendor/eve/src/eve/mem.cljc
 span sha256:967a955adeb7d2727963f21c35b39d41502c8820af9e97d507dfd215e0e2ba51 332
 module meta meta.wasm sha256:24e3c47d0a4f5315a521143ebcfe81f6a701c641441fbfb9f8acd1293442bb2c 1005 kind=0
-module fn fn.wasm sha256:ba1e72b7307fc625f0e5570f2912aec81ce3e37642227fd6651171ebca099edf 1823 kind=1 arity=69
+module fn fn.wasm sha256:12852ab5d9cbdd0c416b86a3fe4141b5360c3b7cec059e5a4785b0f4f1e30cb6 1792 kind=1 arity=69
 leaf meta 0 "eve.mem/copy-region!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,12 +25,11 @@ leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/rt-ptab-call3"
-leaf fn 4 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf fn 5 "vs.core/num-long"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-ptc-call3"
+leaf fn 3 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 4 "vs.core/num-long"
 inline eve.mem/-read-bytes
 inline eve.mem/-write-bytes!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.alloc/BLOCK_IDX_MASK
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:08c70815eff716bb5c2ec8cbcd7f6adbb8f03a01564eb1aff80b5d971d9363d5 68
-module value value.wasm sha256:2d1636c29e7267b0478237daf9a4295ab49152275107a78d36641bbcdb3e7fc7 901 kind=2
+module value value.wasm sha256:e3b463f2872be94a555ef1d3a36b41270a2f2128ad47d663a50cf591b176e14d 905 kind=2
 module meta meta.wasm sha256:ad16f0faca6f55baed0aa060522945bc7099aeda0b22e56f3cd391ab259da1bd 722 kind=0
 leaf value 0 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
 leaf value 1 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
@@ -24,4 +24,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

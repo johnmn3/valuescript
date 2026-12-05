@@ -3,7 +3,7 @@ name eve.atom/sync!
 source vendor/eve/src/eve/atom.cljc
 span sha256:05e3295107d3e5f4b913877e0aa9addea554ab8b81356bfc05bc6d92586ffd38 533
 module meta meta.wasm sha256:0791cf1212850a2d70ff9bc104b3194aa9bbe82b4ed3d902a9cd5bc2be80881d 1217 kind=0
-module fn fn.wasm sha256:d35f89e541fc98a5c9a47514e8541d730bf8938d250d98c3ece6ac47d520898a 558 kind=1 arity=65
+module fn fn.wasm sha256:3faa4ebe7b14e333ad5e1fe52eab775c35d55432d258e59a34df8678de5b75b9 535 kind=1 arity=65
 leaf meta 0 "eve.atom/sync!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.atom/journal-checkpoint!"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.atom/journal-checkpoint!"
 inline eve.atom/atom-domain-state
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

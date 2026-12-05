@@ -3,7 +3,7 @@ name eve.slab-io/alloc!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:09b96c546ca16c566de56378327143175aa61993eac5f9756d8b9b5eb3d84983 165
 module meta meta.wasm sha256:5a044a03252e25d34cb837d2fefde50815dcccad2f3d2687b96a8037215efc7e 736 kind=0
-module fn fn.wasm sha256:199cc103d4ab789b32a33912befd65465489f58e2a3e81c445dec3f506bd9f49 1333 kind=1 arity=66
+module fn fn.wasm sha256:835840095c189c3fde3cd38ede73ae61660b5bed86a51e817dc77db3504b1a0e 1337 kind=1 arity=66
 leaf meta 0 "eve.slab-io/alloc!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 8 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 9 "eve.deftype-proto.alloc/-sio-alloc!"
 inline eve.slab-io/ctx-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

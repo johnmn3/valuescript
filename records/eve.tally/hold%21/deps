@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
 eve.tally/hold-one!
@@ -10,7 +11,6 @@ not
 peek
 pop
 seq
-vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

@@ -3,9 +3,9 @@ name eve.array/afill!
 source vendor/eve/src/eve/array.cljc
 span sha256:d69df5bc3f6a9b2e355a494647d5f7b243df4bd496b9dd98c6faeb6aaec078d2 423
 module meta meta.wasm sha256:f2a606aef1d3f8358fd39c80eca00d4513c2bc4a3432851b34e89f95d4b535e7 1110 kind=0
-module fn fn.wasm sha256:97c6c149bd74537df05944f4c9a51ac4e41caf24d1214afa7daf076fff5c75a2 571 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:95ea7ef352e3765f08e3d616eb1361eadc81d068eb23e6ee23d0ed33c94a9a0d 604 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:300dc75eecff1a18e07614f7c46a9285dd200c152b026780f3b36cc754931e3d 2179 kind=1 arity=68
+module fn fn.wasm sha256:abce669660b1914994797e9cd714713705903e2dcc4b2ce52c461e1d36ca9a7f 548 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:73fbe67f2edfd911406f94c4c3b84adb48e60ee5a108905b33d3081c091dd58c 581 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:4d5525ca956f03d1664724c4d75c984fefaa215827cc5013fedbb7a1b5a21053 2139 kind=1 arity=68
 leaf meta 0 "eve.array/afill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,32 +29,29 @@ leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ICounted--vs-t--count"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.array/afill!"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.array/afill!"
 leaf fn.1 0 "eve.core/ICounted--vs-t--count"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.core/rt-ptab-call1"
-leaf fn.1 3 "eve.array/afill!"
+leaf fn.1 1 "vs.core/rt-ptc-call1"
+leaf fn.1 2 "eve.array/afill!"
 leaf fn.2 0 "eve.core/ICounted--vs-t--count"
-leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "vs.core/rt-ptab-call1"
-leaf fn.2 3 "vs.core/num-min"
-leaf fn.2 4 "vs.core/rt-lng-bits"
-leaf fn.2 5 "vs.core/num-lt"
-leaf fn.2 6 "vs.core/num-ge"
-leaf fn.2 7 "Index out of bounds: "
-leaf fn.2 8 "cons"
-leaf fn.2 9 "seq-rest"
-leaf fn.2 10 "vs.interop/java-str"
-leaf fn.2 11 "\x02:eve/index-out-of-bounds"
-leaf fn.2 12 "zipmap"
-leaf fn.2 13 "ex-info"
-leaf fn.2 14 "throw-error"
-leaf fn.2 15 "eve.array/IEveArray--vs-t--aset!"
-leaf fn.2 16 "vs.core/rt-ptab-call3"
-leaf fn.2 17 "vs.core/num-inc"
+leaf fn.2 1 "vs.core/rt-ptc-call1"
+leaf fn.2 2 "vs.core/num-min"
+leaf fn.2 3 "vs.core/rt-lng-bits"
+leaf fn.2 4 "vs.core/num-lt"
+leaf fn.2 5 "vs.core/num-ge"
+leaf fn.2 6 "Index out of bounds: "
+leaf fn.2 7 "cons"
+leaf fn.2 8 "seq-rest"
+leaf fn.2 9 "vs.interop/java-str"
+leaf fn.2 10 "\x02:eve/index-out-of-bounds"
+leaf fn.2 11 "zipmap"
+leaf fn.2 12 "ex-info"
+leaf fn.2 13 "throw-error"
+leaf fn.2 14 "eve.array/IEveArray--vs-t--aset!"
+leaf fn.2 15 "vs.core/rt-ptc-call3"
+leaf fn.2 16 "vs.core/num-inc"
 inline eve.array/aset!
 inline eve.core/count
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

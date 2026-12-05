@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/alloc-run!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:97d6276e7decb7882d8c7da0b3155821225bc899c55a868b5ba956e00e86430a 932
 module meta meta.wasm sha256:d3f167c63832ad992ad55dbec4775cf3592880c45e0b6b388cd35a1039dad937 1236 kind=0
-module fn fn.wasm sha256:16eb8bc47b502b7424da284341fb4cc240a2db6ff31db8ac5d1cf8d665098742 7491 kind=1 arity=67
+module fn fn.wasm sha256:dec9c436414e7f4dc556d94f1965cd3c2d390023ce92d231eebcd3f2ee85be80 7486 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/alloc-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,7 +68,7 @@ leaf fn 42 "some?"
 leaf fn 43 "default"
 leaf fn 44 "rest"
 leaf fn 45 "eve.deftype-proto.alloc/ISlabRunAlloc--vs-t--sio-alloc-run!"
-leaf fn 46 "vs.core/rt-ptab-call3"
+leaf fn 46 "vs.core/rt-ptc-call3"
 leaf fn 47 "vs.core/num-long"
 leaf fn 48 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
 leaf fn 49 "vs.core/num-bnot"
@@ -84,4 +84,4 @@ inline eve.deftype-proto.alloc/-sio-alloc-run!
 inline eve.deftype-proto.alloc/ISlabRunAlloc--vs-sat?
 inline eve.deftype-proto.alloc/decode-block-idx
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name java.lang.String/CASE_INSENSITIVE_ORDER
 source src/java/lang/String.vs
 span sha256:c1335f508816c915a21880758897ccc24a7e0a7ad93854f19a23f7de806da6d1 66
 order 1000000
-module fn fn.wasm sha256:32a9b73554937ae48cefe6b3482dccbc1249e1f2628a48f0fd72179b950b80e7 1948 kind=1 arity=66
+module fn fn.wasm sha256:f439e3137bbb95b15da24b1b0569287e233d9577f52ea4a9421730ede0de73b0 1945 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -17,11 +17,11 @@ leaf fn 9 "vs.interop/class-name-of"
 leaf fn 10 " cannot be cast to class java.lang.String"
 leaf fn 11 "str"
 leaf fn 12 "java.lang.ClassCastException"
-leaf fn 13 "java.lang.String/fold-case"
-leaf fn 14 "make-fn-value"
-leaf fn 15 "java.lang.String/units"
-leaf fn 16 "count"
-leaf fn 17 "values-equal"
-leaf fn 18 "nth"
+leaf fn 13 "java.lang.String/units"
+leaf fn 14 "count"
+leaf fn 15 "values-equal"
+leaf fn 16 "nth"
+leaf fn 17 "java.lang.Character/upper-cp"
+leaf fn 18 "java.lang.Character/lower-cp"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

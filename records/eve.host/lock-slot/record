@@ -3,7 +3,7 @@ name eve.host/lock-slot
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:5b328871d985e7937f9fbc4903451eb5cb074b6af3b851205d97beb56333c4d5 578
 module meta meta.wasm sha256:05d44487d49b014cdba908b22146e993e9705277b6756638f4a6618a0195ebac 857 kind=0
-module fn fn.wasm sha256:c9b24e6100acaee8d793bacbac9eefba921c191aecd5380cff02113e4047bd95 2280 kind=1 arity=65
+module fn fn.wasm sha256:f506a82a49331d2a30e460f9d6b1ea9c2f760ca03cbe4d549f0b0f8008bfb56c 2284 kind=1 arity=65
 leaf meta 0 "eve.host/lock-slot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 15 "vs.core/num-inc"
 leaf fn 16 "vs.core/num-dec"
 leaf fn 17 "vs.core/num-bnot"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

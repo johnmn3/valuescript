@@ -3,9 +3,8 @@ name eve.mem/-plain-load-i32
 source vendor/eve/src/eve/mem.cljc
 span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
 order 1000000
-module fn fn.wasm sha256:700b03b780ed1d0a8dfff998f366f9c0b2454be6ce62b18427c3903a22a8778d 549 kind=1 arity=66
+module fn fn.wasm sha256:a0c03ee97d1d8dcac82c6b4aa74c4c0cb7f53f3c807fcc6104ebfa3a45279fc3 526 kind=1 arity=66
 leaf fn 0 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

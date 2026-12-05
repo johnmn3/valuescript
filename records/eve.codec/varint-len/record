@@ -3,7 +3,7 @@ name eve.codec/varint-len
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:bef309ada6d8b0ad1953bd73c06246f405e9d56a9b8271721d48a11d061a778d 112
 module meta meta.wasm sha256:734f619545cada5c7a4a194b2d3453a1fe3557647834f6e654930241d74db4e8 852 kind=0
-module fn fn.wasm sha256:994ec06a912a09a1aa6a08cb39d1c1147669a9ab31d5bc933878a0b2ef8dcf32 1055 kind=1 arity=65
+module fn fn.wasm sha256:ef8012fbd6e96d84da4938564f409d700beec5807ae0787547f6b709a103f9c4 1059 kind=1 arity=65
 leaf meta 0 "eve.codec/varint-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-inc"
 leaf fn 2 "vs.core/num-long"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

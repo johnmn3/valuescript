@@ -1,14 +1,14 @@
 vs-record 1
 name vs.core/vs-merge
 source src/vs/core.vs
-span sha256:e6d05537ddb0215ab16314782be5c96879e316ca173aa109a2cd5028d04e3fb9 1867
-module fn fn.wasm sha256:d0c89fcef42c8dbebdb83053ee10deca8ef30263bfcf6d77291e87bea3d19e0c 4323 kind=1
+span sha256:2fdc93448d280bc722c1a988658de210b064f8c3d95da9612fa0696d6460403a 1884
+module fn fn.wasm sha256:ea73855e12eeab0e197c3f888954b1e825e5c82bb55e5230835359aaab821d40 4325 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/num-double"
 leaf fn 4 "aget"
-leaf fn 5 "vs.core/eve-hamt-empty"
+leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "identical?"
 leaf fn 7 "vs.core/rt-seal-eq"
 leaf fn 8 "vs.core/map-entries-into"
@@ -16,4 +16,4 @@ leaf fn 9 "vs.core/coll-merge-nonmap"
 inline vs.core/all-map-or-nil?
 inline vs.core/map-arg?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d

@@ -3,7 +3,7 @@ name eve.vec/assemble-vec!
 source vendor/eve/src/eve/vec.cljc
 span sha256:3e2c5d98dcb1277db92b37ccefe19fdf671a3f58254bf85416b8f0d50873657e 1198
 module meta meta.wasm sha256:34f8a9d579e1eaa27c04d988b0c08f8e5227dce823e45fd191b1a2688dcfa1d3 1008 kind=0
-module fn fn.wasm sha256:fe09e65fd263fd77b1ee39c9f9d9d65aaee5ea7c6373d40a74dab8e5a1871a5c 32864 kind=1 arity=66
+module fn fn.wasm sha256:7e28ccb0d889e221ea7cd25529494ce1a34e67b7ea2149714e821b1b95b0a13a 32868 kind=1 arity=66
 leaf meta 0 "eve.vec/assemble-vec!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ leaf fn 41 "mmap/u8!"
 inline eve.vec/tail-offset-calc
 inline eve.vec/write-node!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

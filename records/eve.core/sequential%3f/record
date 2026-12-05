@@ -3,7 +3,7 @@ name eve.core/sequential?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c8af6bd06d749fbaeab55b274ff0d94f5878930c19554a07a04760c9622094ca 83
 module meta meta.wasm sha256:7bbc65a792da183b556bf3b18bd6c000aa166ad6ef3fafef3a0d67c416468f00 712 kind=0
-module value value.wasm sha256:f070df0540275bea95b2e3ee4e892e800619c3d5052b1f12c71629985d32094a 472 kind=2
+module value value.wasm sha256:45b56422c370a76ea733cdef8129f0cbe9f2fad8f878c0c0f44ab6ceb5264352 512 kind=2
 module meta.1 meta.1.wasm sha256:819eb823c935e5944f3a6969cabe64f395ca1b9bfc3556414383abb7832d9b6c 689 kind=0
 module fn fn.wasm sha256:326812cc271372ddc98462bd254c9a3999185c27b5dc1d72669e7a41d56352c9 2986 kind=1 arity=65
 leaf meta 0 "eve.core/sequential?"
@@ -20,7 +20,9 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/sequential?"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/sequential?"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -73,4 +75,4 @@ leaf fn 36 "default"
 leaf fn 37 "rest"
 inline eve.core/ISequential--vs-sat?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

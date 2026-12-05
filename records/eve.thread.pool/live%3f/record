@@ -3,7 +3,7 @@ name eve.thread.pool/live?
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:c75d7ef188c0efd16d993db1ba6638863367d03efc787fc13bceb132e54ac960 189
 module meta meta.wasm sha256:25774fdc585445151d39f99d305ea9257fc53694aa5d3ebcb425ebffcb4c41fb 776 kind=0
-module fn fn.wasm sha256:80ad80157a418cb82fe0eafb4dfc84ec6a43ec8823ad437c212c2d8b8881c859 1190 kind=1 arity=65
+module fn fn.wasm sha256:a3aecd306f68027da57402deca857740132b18543289049cb2a9e4876aeb6b38 1653 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/live?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,11 +27,10 @@ leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "\x02:shutdown"
 leaf fn 6 "\x02:cell"
 leaf fn 7 "eve.thread.cell/ICell--vs-t--claimable?"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/rt-ptab-call1"
-leaf fn 10 "\x02:timer"
-leaf fn 11 "some?"
-leaf fn 12 "\x02:timer-done"
+leaf fn 8 "vs.core/rt-ptc-call1"
+leaf fn 9 "\x02:timer"
+leaf fn 10 "some?"
+leaf fn 11 "\x02:timer-done"
 inline eve.thread.cell/-claimable?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.thread.task/data-work
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:432a75d2ed575cccdb49e45a428ea3179b87221cdfc180cc34c73a4ea49ac087 1601
 module meta meta.wasm sha256:963951ed0ba8aaf6881012d647c8613b6598870cb0480e7a43ddd5572627fb47 1073 kind=0
-module fn fn.wasm sha256:8f78f79438e6a8bae9aab4b8b1ae67d52e624ce11f4cd4cc14c1c4bc0de079b9 3539 kind=1 arity=68
+module fn fn.wasm sha256:f18f004890f4beff6586b28c2f6eb004d5436a15e2cab71c29bb3bda27640067 3543 kind=1 arity=68
 leaf meta 0 "eve.thread.task/data-work"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ inline eve.thread.task/refuse-closure
 inline eve.thread.task/task-of
 inline eve.thread.task/tfn?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.array/read-element
 source vendor/eve/src/eve/array.cljc
 span sha256:2755ddb3072c24734cfbc1698b5dbd5621b4cb51b26fb2afa90213eee3fac522 845
 module meta meta.wasm sha256:f4186f2c96483edd64ef0f640c2c6f0976150632bd3855acb59051933b5b9292 935 kind=0
-module fn fn.wasm sha256:3933e34d8569d76b5f9df43df26fbeaf7ca904df76834c3c8fe78e92ede23258 32121 kind=1 arity=68
+module fn fn.wasm sha256:c6246c70cde5972906343ba29becbdb3d3121b9961152f2d7493a0dd34a34e93 34733 kind=1 arity=68
 leaf meta 0 "eve.array/read-element"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -74,4 +74,4 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/read-u16
 inline eve.slab-io/read-u8
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

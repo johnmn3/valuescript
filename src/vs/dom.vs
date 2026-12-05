@@ -76,6 +76,13 @@
   [o k v]
   (core/op-set! (core/meta-of o) k v))
 
+(defn page-get
+  "property `k` of page object `o` read ON THE PAGE, whatever the key — page-set!'s reader: a plain (.-k o) of a key the
+   program's own (\"__…\", a namespaced key) answers the program's side, nil when the program never set it, so a page
+   global the page itself wrote there (a config the server injects as window.__…__) is read here"
+  [o k]
+  (core/op-get (core/meta-of o) k))
+
 (defn request-animation-frame!
   "calls `f` with the timestamp of the page's next animation frame"
   [f]

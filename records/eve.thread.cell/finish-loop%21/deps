@@ -1,7 +1,9 @@
 assoc
 clojure.core/first
+clojure.core/identical?
 clojure.core/merge
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
 deref
 eve.thread-host/receive!
@@ -13,10 +15,13 @@ get
 list
 not
 seq
-vs.core/num-equals
+vs.core/char-count
+vs.core/num-add
+vs.core/num-lt
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt4
 vs.core/rt-drop-own
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

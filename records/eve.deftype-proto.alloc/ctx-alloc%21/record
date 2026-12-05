@@ -3,9 +3,9 @@ name eve.deftype-proto.alloc/ctx-alloc!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:ca91ef213a337ad5c00c0bb1ac1b548e5759ff199c2f5856a73db670667d89cf 12104
 module meta meta.wasm sha256:bf01182b7243a0f9db8d53749f742c1525d6edac7e22a3559591cf6c3bf346f7 1244 kind=0
-module value value.wasm sha256:f7ded09ff0c459b4864db0c10bd951ce00001d94222596e8bcb3cb84016ec104 486 kind=2
+module value value.wasm sha256:70eaf5b00e196c966c53c9612a9db08f0413c9772094077cd9615f90d5481d36 529 kind=2
 module meta.1 meta.1.wasm sha256:22944a9046c91870215724ad1dc9680c1c616eb9a7ade375b118dbd1b4b7d05b 720 kind=0
-module fn fn.wasm sha256:35b6bc1c2cff5ac4a24af02ce06425233d942b5fcb5bbe466ee179c93e7ea19f 9035 kind=1 arity=66
+module fn fn.wasm sha256:f924bc86cb323a9cdef8cb8f2c6d0e1d7583bb8d5866b7c675b8fe089fd6674b 9039 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,9 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -72,11 +74,11 @@ leaf fn 28 "make-variadic-fn"
 leaf fn 29 "clo-ce0069c8fb11b99a"
 leaf fn 30 "clo-878764a4eb0ad805"
 leaf fn 31 "vector"
-leaf fn 32 "clo-e326c71dbebd6390"
+leaf fn 32 "clo-fa39b799112a9c2d"
 leaf fn 33 "vreset!"
 leaf fn 34 "conj"
-leaf fn 35 "clo-3a5650097b9e50d1"
-leaf fn 36 "clo-507aea8d3a531bdf"
+leaf fn 35 "clo-9b04104d39d012ca"
+leaf fn 36 "clo-44d104c9ce84195c"
 leaf fn 37 "vs.core/num-inc"
 leaf fn 38 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
 leaf fn 39 "vs.core/num-double"
@@ -88,4 +90,4 @@ leaf fn 44 "ex-info"
 leaf fn 45 "throw-error"
 inline eve.deftype-proto.data/size->class-idx
 layout value collection
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

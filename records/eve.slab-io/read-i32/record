@@ -3,7 +3,7 @@ name eve.slab-io/read-i32
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:81e9e3705ae4fb18b3f5ce9528b929e890880223c6379b28d31b7d700dd18def 183
 module meta meta.wasm sha256:6404c6c876b0b27c0fcb06ec14f42fb883b918436e47cec4bc7c376d39f7482a 749 kind=0
-module fn fn.wasm sha256:3ddcf14d2f0f3be6772d2b0872a6972f23bf9c247b76e6afee011890fcd04e32 3243 kind=1 arity=67
+module fn fn.wasm sha256:0bb0880562dd99a1092e8e278eba2331ab0ead226016044956e9d3b8e8885f48 3247 kind=1 arity=67
 leaf meta 0 "eve.slab-io/read-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 7 "vs.core/num-bnot"
 inline eve.slab-io/addr
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

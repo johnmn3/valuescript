@@ -1,0 +1,20 @@
+vs-record 1
+name clo-bf016727358d06ca
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-bf016727358d06ca clo-bf016727358d06ca.wasm sha256:a8175224c049b5b208af1c481a3280f33e57c1a88f69d0924ec360bd1b62ef22 1682 kind=1 cid=clo-bf016727358d06ca capc=0 argc=2 arity=66
+leaf clo-bf016727358d06ca 0 "\x02:vs-lay-1936406032"
+leaf clo-bf016727358d06ca 1 "vs.core/rt-slot-ref"
+leaf clo-bf016727358d06ca 2 "\x02:sio__"
+leaf clo-bf016727358d06ca 3 "vs.core/rt-field"
+leaf clo-bf016727358d06ca 4 "\x02:offset__"
+leaf clo-bf016727358d06ca 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-bf016727358d06ca 6 "eve.core/ISeqable--vs-t--seq"
+leaf clo-bf016727358d06ca 7 "vs.core/rt-ptc-call1"
+leaf clo-bf016727358d06ca 8 "seq?"
+leaf clo-bf016727358d06ca 9 "eve.core/host-seq"
+leaf clo-bf016727358d06ca 10 "first"
+leaf clo-bf016727358d06ca 11 "rest"
+leaf clo-bf016727358d06ca 12 "eve.core/reduce"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

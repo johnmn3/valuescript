@@ -3,9 +3,9 @@ name eve.core/disj
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:f7c560219e8e764351047b06fdc7f2fc692c6eaab076482272db87204db8fdf5 32
 module meta meta.wasm sha256:cb04f03e4a3379cffc266cd7293b4d159c8fcdc3038d2b199b4844b3fa81c404 714 kind=0
-module value value.wasm sha256:933795a00545bb2ef95ce2ca9b04495eedaad0fe75be2c5769493ba40ed32953 465 kind=2
+module value value.wasm sha256:eee1a13d73ef97a3b9535ea4244439346ed6a5af781d20735fe356c8d5d96d6c 505 kind=2
 module meta.1 meta.1.wasm sha256:265a14c95c2c5d5fc181242bb96bb3bfb54eb72392555d39cc51a99016166861 675 kind=0
-module fn fn.wasm sha256:d8e2587e6493d7b5f4908b5c7d5f7e25622e78ab207515a3dc7d1cb3cbf8855c 537 kind=1 arity=66
+module fn fn.wasm sha256:d5a89aee6df232b72b6c54dc92d40cf5163372aecec7d9c84fff44ad167477c8 514 kind=1 arity=66
 leaf meta 0 "eve.core/disj"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,9 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/disj"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/disj"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -35,8 +37,7 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ISet--vs-t--disjoin"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 inline eve.core/-disjoin
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-8b161fa304b00940
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-8b161fa304b00940 clo-8b161fa304b00940.wasm sha256:a73e3d64b595f1edd1a0b21dab1003024188013f4beb8486c21f0559d56b935c 925 kind=1 cid=clo-8b161fa304b00940 capc=0 argc=2 arity=66
+leaf clo-8b161fa304b00940 0 "\x02:vs-lay--163166450"
+leaf clo-8b161fa304b00940 1 "vs.core/rt-slot-ref"
+leaf clo-8b161fa304b00940 2 "\x02:sio__"
+leaf clo-8b161fa304b00940 3 "vs.core/rt-field"
+leaf clo-8b161fa304b00940 4 "\x02:offset__"
+leaf clo-8b161fa304b00940 5 "eve.deftype-proto.alloc/node-i32"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

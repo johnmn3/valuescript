@@ -3,7 +3,7 @@ name eve.thread.pool/pool-descriptor
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:64700836ed9f189ae76fae53da86d6d7903a263c680d5f3253859dc8664fe244 248
 module meta meta.wasm sha256:4c1d7bfb8f54716492c25dc29d9f466be2402c4605ccd50f41240875709f205c 983 kind=0
-module fn fn.wasm sha256:ff36e562add681728e6e649d692aa52296f117ff5f8280b474606c1b2ca02e7f 534 kind=1 arity=65
+module fn fn.wasm sha256:1369dd45b3b85c19917e5673ff3c7ca3afeee53ebf98b69b902ad27c90d32ed6 511 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/pool-descriptor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +21,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.thread.pool/-pool-descriptor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

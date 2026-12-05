@@ -3,7 +3,7 @@ name eve.jlog/decode-at
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d8e0ad439fd006b6edcb2db08b52174cd272386f8e638e5135a8b126df169004 925
 module meta meta.wasm sha256:7b447acc8362bf746ccdd2ee3d3aebfe29043d65b9bf65e9b6117030f04982d8 920 kind=0
-module fn fn.wasm sha256:98fbc675770bfc0adecbf267a5327a089d992485b22c4051ac2ed55068348b24 27865 kind=1 arity=67
+module fn fn.wasm sha256:6a2f62fa0d8b746262620cc6678124d1764316d75becf431120f3b0fe35f280e 27852 kind=1 arity=67
 leaf meta 0 "eve.jlog/decode-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,7 +35,7 @@ leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "eve.jlog/REC_HEADER"
 leaf fn 11 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 12 "vs.core/rt-ptab-call3"
+leaf fn 12 "vs.core/rt-ptc-call3"
 leaf fn 13 "aget"
 leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "vs.core/rt-lng-bits"
@@ -76,4 +76,4 @@ inline eve.jlog/get-i32
 inline eve.jlog/slot-off
 inline eve.mem/-read-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

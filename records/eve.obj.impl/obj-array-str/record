@@ -3,7 +3,7 @@ name eve.obj.impl/obj-array-str
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:c5eda652abed74b504a55324290854a01615a804fd2f7cd0209f689053b4a7ac 162
 module meta meta.wasm sha256:24a0432556b572b31f6d58cc500ee3b7525b90eda5ebb6be968bfd25c52b5f0f 786 kind=0
-module fn fn.wasm sha256:60a18ac10c75b81b84daf5c4e75c7305a456c33afbf94836c59db217e25d3a69 781 kind=1 arity=65
+module fn fn.wasm sha256:8d1e1b4256e634070d803139cca9ba25ecc5293575cc3db246d8c62a80f2721a 758 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/obj-array-str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,19 +20,18 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "nth"
-leaf fn 4 "#eve/obj-array [schema="
-leaf fn 5 "\x02:field-map"
-leaf fn 6 "get"
-leaf fn 7 "pr-str"
-leaf fn 8 " length="
-leaf fn 9 "]"
-leaf fn 10 "cons"
-leaf fn 11 "seq-rest"
-leaf fn 12 "vs.interop/java-str"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "nth"
+leaf fn 3 "#eve/obj-array [schema="
+leaf fn 4 "\x02:field-map"
+leaf fn 5 "get"
+leaf fn 6 "pr-str"
+leaf fn 7 " length="
+leaf fn 8 "]"
+leaf fn 9 "cons"
+leaf fn 10 "seq-rest"
+leaf fn 11 "vs.interop/java-str"
 inline eve.core/pr-str*
 inline eve.obj.impl/-obj-array-parts
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

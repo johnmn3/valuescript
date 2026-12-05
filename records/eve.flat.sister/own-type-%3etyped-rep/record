@@ -3,7 +3,7 @@ name eve.flat.sister/own-type->typed-rep
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:1b1508593509c29baf4c45d5ecb496fd25aef9beed551f583c6ae1e4961aa0f6 481
 module meta meta.wasm sha256:32ca1e2946b20d9d926fc64e6f6865140af12ba47c1895b1ebd6f77646eef1cc 993 kind=0
-module fn fn.wasm sha256:ae33d6d0c53a75c2273310b37f1114bdbcc96f366da4ebb14c48af97bcaea932 1026 kind=1 arity=65
+module fn fn.wasm sha256:b9a52970a3552f3741f055aed98e0d80e7c95e2fc082a7f9e35162444f06766c 1021 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/own-type->typed-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf fn 1 "eve.flat.sister/*own-type-seen*"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vreset!"
 leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
-leaf fn 5 "vs.core/rt-ptab-call1"
+leaf fn 5 "vs.core/rt-ptc-call1"
 leaf fn 6 "eve.flat.sister/descriptors"
 leaf fn 7 "deref"
 leaf fn 8 "get"
@@ -35,4 +35,4 @@ leaf fn 11 "eve.flat.sister/typed-rep-of"
 inline eve.deftype-proto.data/-sabp-type-key
 inline eve.flat.sister/descriptor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

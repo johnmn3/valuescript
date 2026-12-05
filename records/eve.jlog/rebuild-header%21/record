@@ -3,7 +3,7 @@ name eve.jlog/rebuild-header!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:df8c9de30503478d9b22f2552258ef12a1f0f981ef9fa2482a279e7fd7ab559f 694
 module meta meta.wasm sha256:28549556d89ffc68a954734228cb945be0d832f56a38e112924af833d2058349 1087 kind=0
-module fn fn.wasm sha256:cb25a5d2e0e4b2881e977a424c1a6d976e5f20fbda5203abdd0684d99f6fadbb 4017 kind=1 arity=66
+module fn fn.wasm sha256:9a8f535b296431ae238f1761f3f6d1cca329a19287b7558f91a59dc1faf17b2d 3988 kind=1 arity=66
 leaf meta 0 "eve.jlog/rebuild-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,7 +36,7 @@ leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 15 "vs.core/rt-ptab-call3"
+leaf fn 15 "vs.core/rt-ptc-call3"
 leaf fn 16 "\x02:s"
 leaf fn 17 "vs.core/num-inc"
 leaf fn 18 "eve.jlog/STRIPE_BASE"
@@ -52,4 +52,4 @@ inline eve.jlog/sstate-off
 inline eve.jlog/tail-off
 inline eve.mem/-store-i32!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

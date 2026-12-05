@@ -522,7 +522,13 @@
 (defn lib-path
   "lib_path: the first file that defines the namespace `ns` over the roots (lib_roots) and the extensions — .vs, .clj,
    .cljc, .cljs; for a ClojureScript requirer (`dialect` \"cljs\") .vs, .cljs, .clj, .cljc — or nil. An eve.*
-   namespace is found only for an internal requirer (eve-internal-requirer?)."
+   namespace is found only for an internal requirer (eve-internal-requirer?), and under eve's own roots
+   (eve-vs-roots) before the others: a project that carries its own copy of eve's sources on its :paths (atom.broker's
+   src/eve, beside its deps.edn) would otherwise shadow the vendored tree, and the copy — outside eve's tree, so no
+   internal requirer — could then require nothing of eve (MEASURED 2026-12-04, 8ad17c601: `build-cf-worker` of
+   atom.broker's broker/main.vs from atom.broker's root, `Could not locate eve/net/json… (required by broker.cljc)`,
+   the requirer atom.broker/src/eve/net/broker.cljc, byte-identical to the vendored one). A namespace eve's tree does
+   not carry is still found on the other roots, in their order."
   ([ctx ns] (lib-path ctx ns nil nil))
   ([ctx ns dialect requirer]
    (when (or (not (eve-ns? ns)) (eve-internal-requirer? ctx requirer))
@@ -531,7 +537,12 @@
        (memo ctx [:lib-path ns cljs roots]
              (fn []
                (let [rel (ns-rel ns)
-                     exts (if cljs ["vs" "cljs" "clj" "cljc"] ["vs" "clj" "cljc" "cljs"])]
+                     exts (if cljs ["vs" "cljs" "clj" "cljc"] ["vs" "clj" "cljc" "cljs"])
+                     roots (if (eve-ns? ns)
+                             (let [e (memo ctx [:eve-roots (:vsroot ctx) (:pwd ctx) (env ctx "VS_EVE_ROOT")]
+                                           (fn [] (eve-vs-roots ctx)))]
+                               (into e (remove (set e) roots)))
+                             roots)]
                  (some (fn [root]
                          (some (fn [ext] (let [p (str root "/" rel "." ext)] (when (file? ctx p) p))) exts))
                        roots))))))))

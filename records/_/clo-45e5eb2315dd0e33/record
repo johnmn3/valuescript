@@ -1,0 +1,22 @@
+vs-record 1
+name clo-45e5eb2315dd0e33
+source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
+span sha256:664fed13c2099422030bd3c25739841efb2a2da6543177fb0f1b428fca63cd9d 95
+module clo-45e5eb2315dd0e33 clo-45e5eb2315dd0e33.wasm sha256:7808b365d41b973e02103dc104d4e82ebd26124e1bfb3a9cf6ea8799fa84f40d 1455 kind=1 cid=clo-45e5eb2315dd0e33 capc=1 argc=1 arity=66
+leaf clo-45e5eb2315dd0e33 0 "reduce"
+leaf clo-45e5eb2315dd0e33 1 "vs.core/rt-var-of"
+leaf clo-45e5eb2315dd0e33 2 "deref"
+leaf clo-45e5eb2315dd0e33 3 "eve.net.gcm/reduce__zhcap"
+leaf clo-45e5eb2315dd0e33 4 "lookup-value"
+leaf clo-45e5eb2315dd0e33 5 "identical?"
+leaf clo-45e5eb2315dd0e33 6 "vs.core/num-sub"
+leaf clo-45e5eb2315dd0e33 7 "repeat"
+leaf clo-45e5eb2315dd0e33 8 "vs.core/num-mul"
+leaf clo-45e5eb2315dd0e33 9 "\x02:vs.fold/none"
+leaf clo-45e5eb2315dd0e33 10 "clo-c9f2c1fd1eb6ab47"
+leaf clo-45e5eb2315dd0e33 11 "vs.core/prog-h-c9-site-e"
+leaf clo-45e5eb2315dd0e33 12 "\x02:vs.fold/rerun"
+leaf clo-45e5eb2315dd0e33 13 "vs.core/num-quot"
+leaf clo-45e5eb2315dd0e33 14 "vs.core/num-mod"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

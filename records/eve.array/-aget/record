@@ -3,9 +3,8 @@ name eve.array/-aget
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
 order 1000000
-module fn fn.wasm sha256:ddad52ad541128281e63d81e76b29c231e6214bc9bc209733ebd82aa4ac0053c 540 kind=1 arity=66
+module fn fn.wasm sha256:5cdc53e7ee12446a9211d047c48688be105fd1169dc560e063a7b9c3b0852c62 517 kind=1 arity=66
 leaf fn 0 "eve.array/IEveArray--vs-t--aget"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

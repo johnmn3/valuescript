@@ -3,7 +3,7 @@ name eve.slab-io/ctx-of
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:2c16e2f083140daed5cb21fc27033743d533b2f52d58f012b1a342dd51a2a369 61
 module meta meta.wasm sha256:acac873d78b7f83a54b52b73776c3c6cd5765eb10a2d885de0cb6242a5d09099 770 kind=0
-module fn fn.wasm sha256:281c378c242854aa2db94dcdf230a2e50315092200ed76b063c00713bc8a6fbb 1004 kind=1 arity=65
+module fn fn.wasm sha256:68254dfc81117020193abb211d18ac6cfd9a1818a37c719d678bab1a876d707c 1008 kind=1 arity=65
 leaf meta 0 "eve.slab-io/ctx-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "mmap/i32"
 leaf fn 6 "nth"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

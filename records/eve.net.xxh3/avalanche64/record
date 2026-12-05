@@ -3,7 +3,7 @@ name eve.net.xxh3/avalanche64
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:30dc9e31858158bfa807a438686e8d3c37a58d9caa8f459b12be49dbf2973677 190
 module meta meta.wasm sha256:f9d112b5d3bb04909c7fdecda2f19da3dc0e72c857bee1989f13c726a545f61f 841 kind=0
-module fn fn.wasm sha256:69ca55a6d53a8f4c54b651f0ff02a41bfcbfb07ce3cf5801bd86c641703de7f0 4787 kind=1 arity=65
+module fn fn.wasm sha256:9ef6f56e075fb7c48963aa468873e572e4ba08e56532832ab46574e85c65dfc4 4791 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/avalanche64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 14 "eve.net.xxh3/P64-3"
 inline eve.net.u64/shr
 inline eve.net.u64/xor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

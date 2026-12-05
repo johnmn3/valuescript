@@ -15,7 +15,7 @@
 ;; eve.encoding's codec slots are the kernel's base64 rows (one call over the run's bytes; ValueScript's layering U1b —
 ;; these went through a vector a byte at a time)
 (defn- array->b64 "base64 text of a byte array's bytes" [a] (enc/bytes->b64 a))
-(defn- b64->array "the byte array of base64 text" [s] (enc/b64->bytes s))
+(defn- b64->array "the byte array of base64 text" [s] (byte-array (map unchecked-byte (enc/b64->bytes s))))
 
 (defn- init
   "vs.host/fetch's init of an eve.net request: a byte-array body goes as base64, a :bytes answer is asked as base64"

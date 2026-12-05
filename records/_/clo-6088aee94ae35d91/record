@@ -1,0 +1,32 @@
+vs-record 1
+name clo-6088aee94ae35d91
+source src/java/util/AbstractMap.vs
+span sha256:942aa4d542e2e5bfc80665b19bbd25887ec142ad0ae1f58dfc619b4d8d09c9df 372
+module clo-6088aee94ae35d91 clo-6088aee94ae35d91.wasm sha256:80f74c61cb26d047736a4b1661d9902e3f466dd7d27eff734a359cd213cd5a0d 2340 kind=1 cid=clo-6088aee94ae35d91 capc=1 argc=1 arity=66
+leaf clo-6088aee94ae35d91 0 "first"
+leaf clo-6088aee94ae35d91 1 "map?"
+leaf clo-6088aee94ae35d91 2 "\x02:vs-type"
+leaf clo-6088aee94ae35d91 3 "get"
+leaf clo-6088aee94ae35d91 4 "string?"
+leaf clo-6088aee94ae35d91 5 "containsKey"
+leaf clo-6088aee94ae35d91 6 "vs.interop/invoke"
+leaf clo-6088aee94ae35d91 7 "true?"
+leaf clo-6088aee94ae35d91 8 "contains?"
+leaf clo-6088aee94ae35d91 9 "second"
+leaf clo-6088aee94ae35d91 10 "vs.interop/class-name-of"
+leaf clo-6088aee94ae35d91 11 "#"
+leaf clo-6088aee94ae35d91 12 "equals"
+leaf clo-6088aee94ae35d91 13 "str"
+leaf clo-6088aee94ae35d91 14 "vs.interop/-methods"
+leaf clo-6088aee94ae35d91 15 "lookup-value"
+leaf clo-6088aee94ae35d91 16 "deref"
+leaf clo-6088aee94ae35d91 17 "vs.interop/find-method*"
+leaf clo-6088aee94ae35d91 18 "vs.core/rt-win-open"
+leaf clo-6088aee94ae35d91 19 "vs.core/rt-win-q1"
+leaf clo-6088aee94ae35d91 20 "vs.core/rt-win-q2"
+leaf clo-6088aee94ae35d91 21 "assoc"
+leaf clo-6088aee94ae35d91 22 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-6088aee94ae35d91 23 "values-equal"
+leaf clo-6088aee94ae35d91 24 "vs.core/rt-drop-own"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

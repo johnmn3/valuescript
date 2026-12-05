@@ -3,7 +3,7 @@ name eve.jlog/fold-rids
 source vendor/eve/src/eve/jlog.cljc
 span sha256:a93213a3dff13ef92d3b0948a46da1e1b39bea140e17a3f06ff790c7f241f518 443
 module meta meta.wasm sha256:5d0432fbcc034c80a26c74dc96b58b5d3b781ed1913fd404921ae8ad19fb6469 948 kind=0
-module fn fn.wasm sha256:b62127cdec050e397b8ba13476aec34d50e4587dd9590be2ace0f3f26c670f07 820 kind=1 arity=66
+module fn fn.wasm sha256:353fca0285130cf01cf41bed5da2aff89d389f057deedb1564fed8ea69fb6ca7 820 kind=1 arity=66
 leaf meta 0 "eve.jlog/fold-rids"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,9 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/anchor-rids"
 leaf fn 1 "vs.core/prog-h-lin-asis?"
-leaf fn 2 "clo-2f5e7be45a6a7c9d"
+leaf fn 2 "clo-90d576f656f39e8e"
 leaf fn 3 "reduce"
-leaf fn 4 "clo-698c1be73d0a339e"
+leaf fn 4 "clo-6bb55dbca1ad31df"
 leaf fn 5 "vs.core/prog-h-lin-seal"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

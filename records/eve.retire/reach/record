@@ -3,7 +3,7 @@ name eve.retire/reach
 source vendor/eve/src/eve/retire.cljc
 span sha256:f2fa776bcd81da7379e66d7d72ebbe336d6ab83c0a984962918202c232c78293 516
 module meta meta.wasm sha256:4114af4f16f5e0aa9ba959fd2521722877753de52bfe2bfba916e08b60372710 843 kind=0
-module fn fn.wasm sha256:17a48a9330e7527990e1c894a82532880c19a2fe25beb6f1590f745dd5265bb4 1631 kind=1 arity=66
+module fn fn.wasm sha256:8d211ee8ef778f07afe1b1a9dbb011df052fa0e353466bf0bd38bb07457a54de 1686 kind=1 arity=66
 leaf meta 0 "eve.retire/reach"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,18 +26,21 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "=="
 leaf fn 3 "\x02:val"
 leaf fn 4 "vs.core/rt-setof-own"
-leaf fn 5 "empty?"
-leaf fn 6 "peek"
-leaf fn 7 "nth"
-leaf fn 8 "pop"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "contains?"
-leaf fn 12 "clo-245d7836964a7560"
-leaf fn 13 "map"
-leaf fn 14 "eve.retire/children"
-leaf fn 15 "into"
-leaf fn 16 "conj"
+leaf fn 5 "transient"
+leaf fn 6 "empty?"
+leaf fn 7 "persistent!"
+leaf fn 8 "peek"
+leaf fn 9 "nth"
+leaf fn 10 "pop"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "contains?"
+leaf fn 14 "clo-245d7836964a7560"
+leaf fn 15 "map"
+leaf fn 16 "eve.retire/children"
+leaf fn 17 "into"
+leaf fn 18 "conj"
+leaf fn 19 "conj!"
 inline eve.retire/u32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

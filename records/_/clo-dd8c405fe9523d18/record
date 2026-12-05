@@ -2,7 +2,7 @@ vs-record 1
 name clo-dd8c405fe9523d18
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
-module clo-dd8c405fe9523d18 clo-dd8c405fe9523d18.wasm sha256:7b1fe923f8915d123ecfcafa6360219bfc699dee9b004f30b1735987d8a04bd8 942 kind=1 cid=clo-dd8c405fe9523d18 capc=1 argc=1 arity=66
+module clo-dd8c405fe9523d18 clo-dd8c405fe9523d18.wasm sha256:f88e61bbe4ea3de710858ae20b2361a63208324125cf432b32ab9365323bd215 946 kind=1 cid=clo-dd8c405fe9523d18 capc=1 argc=1 arity=66
 leaf clo-dd8c405fe9523d18 0 "vs.core/rt-scope-open-mark"
 leaf clo-dd8c405fe9523d18 1 "vs.core/prog-h-vs-type"
 leaf clo-dd8c405fe9523d18 2 "eve.flat.chunk/TypedVal"
@@ -15,4 +15,4 @@ leaf clo-dd8c405fe9523d18 8 "vs.core/prog-h-dot-get"
 leaf clo-dd8c405fe9523d18 9 "fields"
 leaf clo-dd8c405fe9523d18 10 "get"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

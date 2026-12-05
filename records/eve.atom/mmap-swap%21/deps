@@ -1,4 +1,6 @@
+clojure.core/identical?
 clojure.core/merge
+clojure.core/not
 clojure.core/nth
 eve.atom/cas-backoff!
 eve.atom/notify-watchers!
@@ -18,7 +20,6 @@ nth
 vs.core/num-equals
 vs.core/num-ge
 vs.core/num-inc
-vs.core/num-not-equals
 vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-kvmap-own

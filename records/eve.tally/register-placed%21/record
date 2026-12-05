@@ -3,7 +3,7 @@ name eve.tally/register-placed!
 source vendor/eve/src/eve/tally.cljc
 span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
 module meta meta.wasm sha256:47fefe00fd4fa3a33f46a2f7406cdcfbef960d44bc2660e7092994cb656a7d93 1664 kind=0
-module fn fn.wasm sha256:3e8b5b339e856774b3554e1411caeb186be5ead0195f1f9bab530ca0cf3c3402 3955 kind=1 arity=68
+module fn fn.wasm sha256:bc40da74791c830b040ae6c537cb7b98306f105a5edc42323ba256874369c235 3954 kind=1 arity=68
 leaf meta 0 "eve.tally/register-placed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,7 +66,7 @@ leaf fn 39 "some?"
 leaf fn 40 "default"
 leaf fn 41 "rest"
 leaf fn 42 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
-leaf fn 43 "vs.core/rt-ptab-call1"
+leaf fn 43 "vs.core/rt-ptc-call1"
 leaf fn 44 "identity"
 leaf fn 45 "vs.core/rt-win-open"
 leaf fn 46 "vs.core/rt-win-q1"
@@ -76,4 +76,4 @@ leaf fn 49 "clo-f71affa6c6a6e7c2"
 leaf fn 50 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

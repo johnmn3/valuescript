@@ -3,7 +3,7 @@ name eve.codec/encode-sab-pointer
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:fb67b9e970a5727fce59fd93cc7fe1f76b110312314b83b6d81fa65df3e5299e 597
 module meta meta.wasm sha256:f485709b9635a28207a8650c57e196d73ca1601157a4362700576d32cb0cd5c2 890 kind=0
-module fn fn.wasm sha256:196bf6ce078cb691d534078f69f44a2abaeac48226e43350db40b252fd89e7b7 3207 kind=1 arity=66
+module fn fn.wasm sha256:660bb9d80de16f2f635b10c264bab09a882df72eeab6bd69fb1a1714b193b6a5 3211 kind=1 arity=66
 leaf meta 0 "eve.codec/encode-sab-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 4 "aset"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-long"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.array/make-eve-array-from
 source vendor/eve/src/eve/array.cljc
 span sha256:798d1b60d470b8e949102afc0d16d27f89e077ce39f64913f4cdd5f9ef0c1645 681
 module meta meta.wasm sha256:993b0ebc6da8e0e7d7481734f0aff6e876b2977edc17b18cdcc5d67983326e18 836 kind=0
-module fn fn.wasm sha256:f87eb82bc5f89e798003a62fb34bf3d2eb0e3f15ca98edab5b11d066354e3941 29634 kind=1 arity=67
+module fn fn.wasm sha256:ea6ab8cfe2fb044f485784e85c58be93adaa00fcb8368feb4ca144bac4bb412a 35217 kind=1 arity=67
 leaf meta 0 "eve.array/make-eve-array-from"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,16 +22,16 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ISeqable--vs-t--seq"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "seq?"
-leaf fn 4 "eve.core/host-seq"
-leaf fn 5 "vec"
-leaf fn 6 "vs.core/char-count"
-leaf fn 7 "eve.array/make-eve-array"
-leaf fn 8 "\x02:uint8"
-leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "eve.deftype-proto.serialize/TYPED_ARRAY_UINT8"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "seq?"
+leaf fn 3 "eve.core/host-seq"
+leaf fn 4 "vec"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "eve.array/make-eve-array"
+leaf fn 7 "\x02:uint8"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "eve.deftype-proto.serialize/TYPED_ARRAY_UINT8"
+leaf fn 10 "lookup-value"
 leaf fn 11 "\x02:int8"
 leaf fn 12 "eve.deftype-proto.serialize/TYPED_ARRAY_INT8"
 leaf fn 13 "\x02:uint8-clamped"
@@ -113,4 +113,4 @@ inline eve.encoding/f64s->bytes-le
 inline eve.encoding/i32s->bytes-le
 inline eve.slab-io/write-bytes!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.thread.cell/await-any!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:883b858d1e6af62ad649910a397bf7cb0eccc6caec4adfc9b3ac5be801eb1418 323
 module meta meta.wasm sha256:c72aa7d603d281f453c5273be15c7da2744e042a71e4f8fd51cf129e89476844 998 kind=0
-module fn fn.wasm sha256:1c9da2f73a368df49e16c419675fcaf21ae7411a2ca63b11a9b8bcbca5c5d60c 661 kind=1 arity=65
+module fn fn.wasm sha256:d2716aed5927f7cb6fe428672bb6d1ed26dce41781fbadb970922ec9bcde2bb1 711 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/await-any!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,6 @@ leaf fn 1 "make-fn-value"
 leaf fn 2 "some"
 leaf fn 3 "eve.thread.cell/await-any-remote!"
 leaf fn 4 "eve.thread.cell/await-any-local!"
+leaf fn 5 "lookup-value"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

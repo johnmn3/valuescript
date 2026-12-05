@@ -3,7 +3,7 @@ name eve.deftype.registry/name-hash-of
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:8d40fb541759194a5296c93d9d0ef3216b2aff6e84554dc4ef9cf5a3755dbc77 136
 module meta meta.wasm sha256:fd5dfab96f181e1a6df5e74ff712c05d0bd604f147a875e73ef01fcc212e06e6 856 kind=0
-module fn fn.wasm sha256:bda22e0c66d91e8dff6a6fba71fc644932d41bf061df17e065c6291d855b2d96 1015 kind=1 arity=65
+module fn fn.wasm sha256:bf0be586193d66b91916f227355ab784650f2b09eaf1849bb01cb49d1c5eb767 1019 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/name-hash-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/rt-lng-bits"
 inline eve.deftype.registry/string-hash
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

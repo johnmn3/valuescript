@@ -3,7 +3,7 @@ name eve.mem/bitmap-bits-in-region
 source vendor/eve/src/eve/mem.cljc
 span sha256:a15794f0760482175690fcf70b8c72c04e624b7aea37fcd306dd3a503cf44f14 504
 module meta meta.wasm sha256:0423656663f30db3cd1d6059538f68db74670ef2e0fe3dc37cd6c443a86ace3d 1210 kind=0
-module fn fn.wasm sha256:19da59ccde9f5aa46309f951cd7618cc861ea72adc3d3362a865c08eab07ec92 989 kind=1 arity=66
+module fn fn.wasm sha256:68f3b9053301dffe314fcbcc7e963bfd11047b74dc66f288304e4da84fa87f44 966 kind=1 arity=66
 leaf meta 0 "eve.mem/bitmap-bits-in-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,12 +23,11 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--byte-length"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "vs.core/num-pos?"
-leaf fn 5 "vs.core/num-quot"
-leaf fn 6 "vs.core/num-mul"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-pos?"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-mul"
 inline eve.mem/-byte-length
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

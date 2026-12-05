@@ -3,7 +3,7 @@ name eve.tally/slot-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:0b76ca6baaa9810d41c17deaf2a0ece4dfe590d8629e9a4ff76f2fa036868d10 322
 module meta meta.wasm sha256:27b8b48e66b17bcab5f3093dee85983a43b0533263a3816c6794c3ebbc3d1832 995 kind=0
-module fn fn.wasm sha256:75ef97d9356ee8265016c2d65d37aef49d777ad8119c4e0b07aa997cfb37eb05 6007 kind=1 arity=69
+module fn fn.wasm sha256:d388ed19b63ab32ef6ee9e41f00ff651becd5d8a44e1a946650d58ec3de3f51b 10910 kind=1 arity=69
 leaf meta 0 "eve.tally/slot-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,24 +25,28 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "number?"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "mmap/load-i32"
-leaf fn 5 "mmap/i32"
-leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "vs.core/num-long"
-leaf fn 9 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.core/num-bnot"
-leaf fn 12 "vs.core/num-ulong"
-leaf fn 13 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "conj"
-leaf fn 16 "vs.core/num-ge"
+leaf fn 0 "vector?"
+leaf fn 1 "transient"
+leaf fn 2 "persistent!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "number?"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 10 "vs.core/num-inc"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "vs.core/num-ulong"
+leaf fn 16 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "conj!"
+leaf fn 19 "conj"
+leaf fn 20 "vs.core/num-ge"
 inline eve.slab-io/read-i32
 inline eve.tally/live?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

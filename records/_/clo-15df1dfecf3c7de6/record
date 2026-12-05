@@ -1,0 +1,22 @@
+vs-record 1
+name clo-15df1dfecf3c7de6
+source vendor/eve/src/eve/jlog.cljc
+span sha256:46ee224b94ef3d36cdb2399ba4bbe15622eeb7c8a2aa50bafc33ede1bd9af434 606
+module clo-15df1dfecf3c7de6 clo-15df1dfecf3c7de6.wasm sha256:e01fc8b040f067e00d79ba318f6409cdbfcbba5c6e8a50e2462b4c68d5918991 3211 kind=1 cid=clo-15df1dfecf3c7de6 capc=2 argc=1 arity=67
+leaf clo-15df1dfecf3c7de6 0 "eve.jlog/REC_MAX_BODY"
+leaf clo-15df1dfecf3c7de6 1 "lookup-value"
+leaf clo-15df1dfecf3c7de6 2 "vs.core/num-mul"
+leaf clo-15df1dfecf3c7de6 3 "vs.core/num-min"
+leaf clo-15df1dfecf3c7de6 4 "vs.core/rt-lng-bits"
+leaf clo-15df1dfecf3c7de6 5 "vs.core/num-inc"
+leaf clo-15df1dfecf3c7de6 6 "vs.core/num-sub"
+leaf clo-15df1dfecf3c7de6 7 "byte-array"
+leaf clo-15df1dfecf3c7de6 8 "vs.core/num-pos?"
+leaf clo-15df1dfecf3c7de6 9 "vs.core/rt-scope-open-mark"
+leaf clo-15df1dfecf3c7de6 10 "vs.core/num-lt"
+leaf clo-15df1dfecf3c7de6 11 "vs.core/num-add"
+leaf clo-15df1dfecf3c7de6 12 "vs.core/num-double"
+leaf clo-15df1dfecf3c7de6 13 "aget"
+leaf clo-15df1dfecf3c7de6 14 "aset"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.read-region/run
 source vendor/eve/src/eve/read_region.cljc
 span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
 module meta meta.wasm sha256:7f549176b558aa9d5090d1a2bb052ec5fd04ecd980d0a0f2cce16095bb240f72 1022 kind=0
-module fn fn.wasm sha256:c8ae48fce5393c0dd4ec9fc9fcf0e8d53ebeb7b1b2ed5aba1bd6c0b3877c14c9 888 kind=1 arity=66
+module fn fn.wasm sha256:840e367e837149b0f6d5cdae7be6e55b9fd4d27c2b62f19769f43e12402c7b23 888 kind=1 arity=66
 leaf meta 0 "eve.read-region/run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,7 @@ leaf fn 3 "atom"
 leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "identity"
 leaf fn 6 "clo-5c7290c135eea576"
-leaf fn 7 "clo-cc71aaed46f6f4d9"
+leaf fn 7 "clo-a3b207be2d515b33"
 leaf fn 8 "try-runtime"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.obj/get-offset
 source vendor/eve/src/eve/obj.cljc
 span sha256:162e29f84645fcf522f88541827c1e839af50c3e85c52895a0dd4c5008bcda91 131
 module meta meta.wasm sha256:01a82da26b6599bf98ab068a5b382dc022012548794474e8aa4e24cb00d24720 837 kind=0
-module fn fn.wasm sha256:5ddc20e374065a32fc1af4d96a224da52a20d1f2a4b17cc10dd2ec594ace7ccb 534 kind=1 arity=65
+module fn fn.wasm sha256:75211b70dbf249edaaa1aa1254ce0ff2501a975c492b3f9eba4c242c9d1f398c 511 kind=1 arity=65
 leaf meta 0 "eve.obj/get-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "nth"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "nth"
 inline eve.obj.impl/-obj-parts
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

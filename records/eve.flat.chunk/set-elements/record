@@ -3,7 +3,7 @@ name eve.flat.chunk/set-elements
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9f2bf16261207d3a5f00900669fd9e7f5c95e76cd36157ed3c243a26edc924b4 127
 module meta meta.wasm sha256:7f8218164aa867f3f5e348e520a3a46886d24cd257e3f068bfcb2475ce8df8bb 936 kind=0
-module fn fn.wasm sha256:38950c217e6a0cb89c3ee90e71a088cbad34af19926d68a617ab0f17c433374c 8474 kind=1 arity=66
+module fn fn.wasm sha256:0d0e8f56f65efc42e71988d5c50631207b1ecd7a1a56f31357ba57a050f6f53a 8478 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/set-elements"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 16 "range"
 leaf fn 17 "mapv"
 inline eve.flat.chunk/set-parts
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

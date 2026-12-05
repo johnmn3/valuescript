@@ -1551,20 +1551,25 @@
   "THE SESSION run once over the request stream: stdin the stream, stdout read as it comes, stderr into `errf`. THE
    FIRST E ROW ENDS THE SESSION, as the bash's watch ends it (an E row of any stage fails the compile; MEASURED before in
    the bash, CP18 2026-11-23: an eve `inst` E row left the prelude's `load` unanswered and every eve test walled at its
-   bound). {:exit rc :rows the stdout text}"
+   bound). {:exit rc :rows the stdout text}
+   The chunks are kept and joined once at the end, and each is scanned for an E row with only the two characters before
+   it (`tail`): MEASURED before (2026-12-04, script.broker.page, a 1.32 MB stdout of ~40,000 rows arriving in small
+   reads): `(str buf chunk)` per read copied the whole buffer every chunk, a compiled program keeps every copy, and the
+   front ran out of its 2 GiB slab (vs-load trap) while the session it was reading compiled cleanly on its own."
   [argv stream errf]
   (let [ph (h/proc-open argv {:in :pipe :out :pipe :err :file :err-file errf})]
     (h/net-write (:in ph) stream :text)
     (h/net-close (:in ph))
-    (loop [buf "" killed false]
+    (loop [parts [] n 0 tail "" killed false]
       (let [chunk (h/net-read (:out ph) 65536 :text)]
         (if (nil? chunk)
           (do (h/net-close (:out ph))
-              {:exit (:exit (h/proc-wait (:id ph))) :rows buf})
-          (let [buf (str buf chunk)
-                e? (and (not killed) (or (str/starts-with? buf "E ") (str/includes? buf "\nE ")))]
+              {:exit (:exit (h/proc-wait (:id ph))) :rows (str/join parts)})
+          (let [s (str tail chunk)
+                e? (and (not killed) (or (and (<= n 2) (str/starts-with? s "E ")) (str/includes? s "\nE ")))
+                m (.-length s)]
             (when e? (h/proc-kill (:id ph) nil))
-            (recur buf (or killed e?))))))))
+            (recur (conj parts chunk) (+ n (.-length chunk)) (.slice s (max 0 (- m 2)) m) (or killed e?))))))))
 
 (defn compile-session
   "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
@@ -1575,7 +1580,10 @@
    `unreachable`, rc 134, the teardown's); its dump renumbered (session-renumber), linked over the core (link-stream),
    its source map attached (r0's marks, the prelude's piece map), <stem>.wasm and <stem>.names beside `src`. The rc;
    VS_SESSION_KEEP=1 keeps the scratch dir and names it, VS_SESSION_DUMP_TO moves the session dir there instead of
-   linking (THE SERVED STREAM's mint). Named, as the bash's: a compile's foreign --dirs are not preopened here."
+   linking (THE SERVED STREAM's mint). The compile's foreign --dirs (compose foreign-dirs: the requiring file's own
+   directory at /vs1-src, the working directory at /vs1-cwd) are preopened beside r0, so a :require-wasm module beside
+   the source (aegis's aead.wasm) is read as the bash compile reads it — before 2026-12-05 they were not, and every
+   :require-wasm program failed here: `E … cannot read \"aead.wasm\"`."
   [ctx src]
   (let [base (fs/basename src)
         stem (fs/stem base)
@@ -1604,7 +1612,8 @@
         stream (str (if ib (rq "inst" 6 ib) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
                     (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
         errf (str lk "/err")
-        r (session-rows! [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/") (path ctx img) "session" "lazy" "macros" (str stem ".vs")]
+        r (session-rows! (vec (concat [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
+                                      [(path ctx img) "session" "lazy" "macros" (str stem ".vs")]))
                          stream errf)
         rows (lines-of (:rows r))
         erows (lines-of (or (fs/read-text errf) ""))

@@ -3,7 +3,7 @@ name eve.thread.fold/par-run
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:a11483e2ea97b4bdfdfe93701eee85406efbd12a45f048861556c38a25d512ff 1699
 module meta meta.wasm sha256:785803684167147ed861eafbc823050440d29ee5a65fc8c32c5b928afe76d0ac 1189 kind=0
-module fn fn.wasm sha256:49450bd12a81197fa5f8398855a33e15f61c16ec720dc934a525a131e47b0c07 1675 kind=1 arity=66
+module fn fn.wasm sha256:9526ad3097cd135cf8b47759ab52ec472c630ea0e54ca15d837db12284ff5730 1675 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/par-run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,10 +57,10 @@ leaf fn 29 "mapv"
 leaf fn 30 "vector"
 leaf fn 31 "conj"
 leaf fn 32 "identity"
-leaf fn 33 "clo-9ee2f4c3d6decf12"
+leaf fn 33 "clo-4ac6f4d6646bdcde"
 leaf fn 34 "lazy-seq*"
 inline eve.thread.fold/call-bindings
 inline eve.thread.pool/pool-for
 inline eve.thread.pool/pool-name-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

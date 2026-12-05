@@ -3,7 +3,7 @@ name eve.jlog/tail-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9ebd4175f0e25420b27ae784e682ac130be7b7f407beceb5f84d76b23c1d7109 56
 module meta meta.wasm sha256:ace9fff14eae43c21293b53f91b08653263539d3b6ae9bcfd7a4c66284f3c1d7 768 kind=0
-module fn fn.wasm sha256:bfb16279f98735d5f621f59987e41e8170ceea232dca9e43e06b5380fe86141f 557 kind=1 arity=65
+module fn fn.wasm sha256:f698451e64b2864a0996ce603e56f4c6f4aa3f112d07634f8d4b3436430fb1df 561 kind=1 arity=65
 leaf meta 0 "eve.jlog/tail-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 2 "eve.jlog/STRIPE_STRIDE"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

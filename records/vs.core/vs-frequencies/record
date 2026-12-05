@@ -1,13 +1,8 @@
 vs-record 1
 name vs.core/vs-frequencies
 source src/vs/core.vs
-span sha256:6a5ab4e7b945b28867cf3ff8bf9b486d3f435a3551a7b0eb3a8f57985d5e7432 491
-module fn fn.wasm sha256:8798d554569ba698bf14106c0329114d69dbcad7b2e320ab799377ba7cc0b94f 851 kind=1
-leaf fn 0 "vs.core/eve-hamt-empty"
-leaf fn 1 "vs.core/vs-seq"
-leaf fn 2 "vs.core/vs-first"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/-c2-assoc3"
-leaf fn 5 "vs.core/vs-next"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+span sha256:27fd8d8d937f78d1a00b952cc8d2d3b8499570367a96edcc6e8267d73ad081f4 138
+module fn fn.wasm sha256:506e08ea1cf56d3a7137d75631f4cda6d8a5531276633d043e5be60b4cb6bbdc 359 kind=1
+leaf fn 0 "vs.core/prog--frequencies--1"
+layout none
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

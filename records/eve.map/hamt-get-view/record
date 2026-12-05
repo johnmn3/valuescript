@@ -3,7 +3,7 @@ name eve.map/hamt-get-view
 source vendor/eve/src/eve/map.cljc
 span sha256:e00dae16219d8fa6784fc2e7ae166c1fe49c83b03ce4a7a488ce08eb9047db17 3604
 module meta meta.wasm sha256:aca106c16c0774a21686adf93efbead99bddaa6472cd2eba52a64dbf44e692cf 1229 kind=0
-module fn fn.wasm sha256:ded959c8f7a7dae97bb8a1baf48ed5b0f6f8757ce9638e82bed72bb0824853a1 166652 kind=1 arity=68
+module fn fn.wasm sha256:77fb4a337db418137e7755393b59e0de6878cc05a7671eab32c6d745b945c7e1 166901 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-view"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,7 +50,7 @@ leaf fn 19 "\x02:regions"
 leaf fn 20 "vs.core/num-int"
 leaf fn 21 "aget"
 leaf fn 22 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 23 "vs.core/rt-ptab-call1"
+leaf fn 23 "vs.core/rt-ptc-call1"
 leaf fn 24 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
 leaf fn 25 "\x02:data-offsets"
 leaf fn 26 "\x02:block-sizes"
@@ -60,7 +60,7 @@ leaf fn 29 "vs.core/num-ulong"
 leaf fn 30 "eve.map/hamt-get-words"
 leaf fn 31 "vs.core/rt-scope-open-mark"
 leaf fn 32 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
-leaf fn 33 "vs.core/rt-ptab-call2"
+leaf fn 33 "vs.core/rt-ptc-call2"
 leaf fn 34 "vs.core/num-double"
 leaf fn 35 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
 leaf fn 36 "vs.core/num-uadd-int"
@@ -81,7 +81,7 @@ leaf fn 50 "\x02:vs-lay-1414753326"
 leaf fn 51 "vs.core/rt-struct-alloc-t"
 leaf fn 52 "vs.core/rt-struct-set-mut"
 leaf fn 53 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 54 "vs.core/rt-ptab-call3"
+leaf fn 54 "vs.core/rt-ptc-call3"
 leaf fn 55 "eve.codec/eve-bytes->value"
 leaf fn 56 "eve.map/COLLISION_HEADER_SIZE"
 inline eve.deftype-proto.alloc/node-view
@@ -98,4 +98,4 @@ inline eve.map/deserialize-value-bytes
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

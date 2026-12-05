@@ -3,7 +3,7 @@ name eve.net.ed25519/verify
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:07caebfbaecd4d27906a27132a815773810cc183f9e7b40523a61dac9a3eec35 538
 module meta meta.wasm sha256:7938badcd71f4f0b7b8afecd08d26a1d119203f0748f2ba768725fb84343639c 987 kind=0
-module fn fn.wasm sha256:e8e49b167bc003ab17ff3d90fd787e2030ad94e6b3c6e919981fd97ed2f11090 4321 kind=1 arity=67
+module fn fn.wasm sha256:bc16b159597b08fd20c1b80edffcf3e9d569d6c6d18b557974a5368eb8fd913d 4275 kind=1 arity=67
 leaf meta 0 "eve.net.ed25519/verify"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,4 +68,4 @@ inline eve.net.ed25519/unpack-neg
 inline eve.net.ed25519/well-formed?
 inline eve.net.sha512/sha512
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

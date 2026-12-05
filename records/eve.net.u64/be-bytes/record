@@ -3,7 +3,7 @@ name eve.net.u64/be-bytes
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:dad50927fc6a81444fd7b7946f6e23b00134140a089eaa46159930f48038e3d7 183
 module meta meta.wasm sha256:8acad6fefb0f7b1f9ee81fcc3571dc21e39dbfb82e0ce2d73a1d398d2f8c0059 826 kind=0
-module fn fn.wasm sha256:06865bf28265cd06a201d7095cf5b9d7a7697e0a83212802eaf8517d5c652a3e 624 kind=1 arity=65
+module fn fn.wasm sha256:333204498c94a270afaa090c39755aa5a3aa11b866b56b46d5dd8ed0fa25cfac 790 kind=1 arity=65
 leaf meta 0 "eve.net.u64/be-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,6 +23,8 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "clo-f449eb1797833c11"
-leaf fn 2 "into"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-mod"
+leaf fn 4 "into"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

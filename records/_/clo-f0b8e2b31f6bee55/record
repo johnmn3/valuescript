@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f0b8e2b31f6bee55
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b7573624ca83b0802f7930dd6c42ba7f019addc58a770a4268bc3087e8d739be 2571
+module clo-f0b8e2b31f6bee55 clo-f0b8e2b31f6bee55.wasm sha256:07fc6b1a167c0be0882c83366aeef34550768bc2136e0581e8600b27a165fa33 696 kind=1 cid=clo-f0b8e2b31f6bee55 capc=0 argc=1 arity=65
+leaf clo-f0b8e2b31f6bee55 0 "nth"
+leaf clo-f0b8e2b31f6bee55 1 "\x02:protocol"
+leaf clo-f0b8e2b31f6bee55 2 "\x02:methods"
+leaf clo-f0b8e2b31f6bee55 3 "mapcat"
+leaf clo-f0b8e2b31f6bee55 4 "vec"
+leaf clo-f0b8e2b31f6bee55 5 "vs.core/rt-kvmap-own"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

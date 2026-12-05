@@ -3,7 +3,7 @@ name eve.atom/retire-block!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2e04856cf01c4bbf95109b6302df2a61fc6461dd50cc25a521cade6159161934 244
 module meta meta.wasm sha256:ebeac32233d45e7bbf04ea21703bfcd1ee8c13d6e4979252f218ffd1e843f3b1 750 kind=0
-module fn fn.wasm sha256:29b56f05b76cf08ed83ed14f356851a6aaf57150148792c9f6bf71f7a74e3bdf 1005 kind=1 arity=66
+module fn fn.wasm sha256:f1f2e65ee255cb322e3f328ae4bb0c8294091ebaee7e19ca410d61f2c7bd52fd 1000 kind=1 arity=66
 leaf meta 0 "eve.atom/retire-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf fn 1 "get"
 leaf fn 2 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 3 "lookup-value"
 leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 5 "vs.core/rt-ptab-call2"
+leaf fn 5 "vs.core/rt-ptc-call2"
 leaf fn 6 "vs.core/rt-win-open"
 leaf fn 7 "vs.core/rt-win-q1"
 leaf fn 8 "vs.core/rt-win-q2"
@@ -37,4 +37,4 @@ leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
 inline eve.atom/get-current-epoch
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

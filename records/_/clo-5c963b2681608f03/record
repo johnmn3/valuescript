@@ -1,0 +1,12 @@
+vs-record 1
+name clo-5c963b2681608f03
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-5c963b2681608f03 clo-5c963b2681608f03.wasm sha256:4c34a5c314bf8c2ffbedbe0fb8596ae594b70837a0074746841ba0e755c447b8 716 kind=1 cid=clo-5c963b2681608f03 capc=0 argc=2 arity=66
+leaf clo-5c963b2681608f03 0 "\x02:sio__"
+leaf clo-5c963b2681608f03 1 "vs.core/prog-h-raw-get"
+leaf clo-5c963b2681608f03 2 "\x02:offset__"
+leaf clo-5c963b2681608f03 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-5c963b2681608f03 4 "eve.vec/vec-conj-impl"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

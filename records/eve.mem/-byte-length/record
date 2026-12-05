@@ -3,9 +3,8 @@ name eve.mem/-byte-length
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
 order 1000000
-module fn fn.wasm sha256:f995b52d2fb3aa65e0bbee02001cc499e6660cb87b43f20b67e8862410cbebf2 517 kind=1 arity=65
+module fn fn.wasm sha256:ff09a44202795e805c0b7bc5dc4bd9ab595f89a944d1639423546017d9e01a70 494 kind=1 arity=65
 leaf fn 0 "eve.mem/IMemRegion--vs-t--byte-length"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-799ec86ecd316c62
+source vendor/eve/src/eve/map.cljc
+span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
+module clo-799ec86ecd316c62 clo-799ec86ecd316c62.wasm sha256:17cf6dbb0134e17cf933844e99ac57c259d7d630efbd5722d51d8fcc34663633 595 kind=1 cid=clo-799ec86ecd316c62 capc=1 argc=1 arity=66
+leaf clo-799ec86ecd316c62 0 "nth"
+leaf clo-799ec86ecd316c62 1 "eve.map/batch-map-entry"
+leaf clo-799ec86ecd316c62 2 "lookup-value"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

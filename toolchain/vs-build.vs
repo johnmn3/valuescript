@@ -947,20 +947,30 @@
     (when (not (and (> (count-tag rows (str "D " dump " ")) 0) (> (mp/file-size (str ses "/p.rec")) 0)))
       (eprint "eve-mint: the dump did not answer (no D " dump " / p.rec)") (System/exit 1))
     ;; THE FAMILY IS REPLACED, NOT OVERLAID: every record of a list source leaves out-root before the write
+    ;; THE EVIDENCE IS CARRIED ACROSS THE REMOVAL: each removed record's text is kept, and a definition the write puts
+    ;; back with the same digest keeps its old minter and adds this builder as a cutoff (records/carry-provenance!, the
+    ;; parallel mint's merge step). MEASURED before (2026-12-04, closure files 1-92 on builder cdf9c759): every record
+    ;; came back byte-equal under `minter cdf9c759…` alone, and the check read all 3,904 of them STALE (unverified:
+    ;; no record of the source showed the new builder reproducing the builder of record's output).
     (let [[names sources dirs] (record-sources out) srcset (set srcs)
-          gone (loop [k 0 gone 0]
-                 (if (< k (mp/buf-n names))
-                   (if (contains? srcset (mp/buf-get sources k))
-                     (do (delete-tree! (mp/buf-get dirs k)) (recur (inc k) (inc gone)))
-                     (recur (inc k) gone))
-                   gone))]
-      (eprint "eve-mint: " gone " records of the list's sources removed from " out " before the write"))
-    (let [v (System/getenv "RECORDS_VANAMES")
-          args (conj m "--forms" (str "--minter=" minter))]
-      ;; the write's own arguments beside the dump (<work>/write-args, one a line), so another writer can be run over
-      ;; the same session and its tree compared with this one's (the writers' comparison proof)
-      (file/write-file (str w "/write-args") (apply str (map (fn [a] (str a "\n")) args)))
-      (records/write tree ses (str w "/rows") out args (when (and v (not= v "")) v)))
+          [gone olds] (loop [k 0 gone 0 olds []]
+                        (if (< k (mp/buf-n names))
+                          (if (contains? srcset (mp/buf-get sources k))
+                            (let [d (mp/buf-get dirs k) rp (str d "/record")
+                                  old (when (exists? rp) (file/read-file rp))]
+                              (delete-tree! d)
+                              (recur (inc k) (inc gone) (if (some? old) (conj olds [d old]) olds)))
+                            (recur (inc k) gone olds))
+                          [gone olds]))]
+      (eprint "eve-mint: " gone " records of the list's sources removed from " out " before the write")
+      (let [v (System/getenv "RECORDS_VANAMES")
+            args (conj m "--forms" (str "--minter=" minter))]
+        ;; the write's own arguments beside the dump (<work>/write-args, one a line), so another writer can be run over
+        ;; the same session and its tree compared with this one's (the writers' comparison proof)
+        (file/write-file (str w "/write-args") (apply str (map (fn [a] (str a "\n")) args)))
+        (records/write tree ses (str w "/rows") out args (when (and v (not= v "")) v)))
+      (let [kept (reduce (fn [n [d old]] (if (exists? (str d "/record")) (do (records/carry-provenance! d old) (inc n)) n)) 0 olds)]
+        (eprint "eve-mint: provenance carried over " kept " re-written records")))
     (records/stamps tree out)
     (System/exit (records/check tree out nil))))
 

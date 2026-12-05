@@ -2,7 +2,7 @@ vs-record 1
 name clo-066084e66cebd3a7
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:471fbc31afb72b73bc1212607adf8e8f24209a88ff6abf7bc7d4a9c06d256b44 99
-module clo-066084e66cebd3a7 clo-066084e66cebd3a7.wasm sha256:01f6674da26c7f5df33766be1a8e0408f280668ad547e10569794289cd3d2631 5048 kind=1 cid=clo-066084e66cebd3a7 capc=2 argc=1 arity=67
+module clo-066084e66cebd3a7 clo-066084e66cebd3a7.wasm sha256:a9eb4cc4cb88b7d3a1a3c83055abde67c9fc8f5894bed656d5b950ce359a7fda 5143 kind=1 cid=clo-066084e66cebd3a7 capc=2 argc=1 arity=67
 leaf clo-066084e66cebd3a7 0 "vs.core/rt-lng-bits"
 leaf clo-066084e66cebd3a7 1 "\x02:vs-lay--1363630886"
 leaf clo-066084e66cebd3a7 2 "vs.core/rt-slot-ref"
@@ -31,6 +31,7 @@ leaf clo-066084e66cebd3a7 24 "\x02:vs-lay--1724047067"
 leaf clo-066084e66cebd3a7 25 "vs.core/rt-struct-alloc-t"
 leaf clo-066084e66cebd3a7 26 "vs.core/rt-struct-set-mut"
 leaf clo-066084e66cebd3a7 27 "eve.flat.chunk/->FlatRow"
-leaf clo-066084e66cebd3a7 28 "vs.core/num-long"
+leaf clo-066084e66cebd3a7 28 "apply"
+leaf clo-066084e66cebd3a7 29 "vs.core/num-long"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

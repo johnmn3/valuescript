@@ -3,7 +3,7 @@ name eve.map/validate-from-header-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:148dfeb56a2b23436d98c60f3c9a8ec0358ae8d6b68badc8a3310a9662615c9c 492
 module meta meta.wasm sha256:8c2c5ccfe32694b4743d284a7a32b13c8fe29af8a0bd83477b089ee6a358b417 1097 kind=0
-module fn fn.wasm sha256:c558dccd18243b22e301401be55ae2ceddfd9b45ab72e229c884a59be7600be4 3361 kind=1 arity=66
+module fn fn.wasm sha256:441da188604e8c2cc32b676fb78acebe89ae564c61007cf98a25f5ee44599507 3365 kind=1 arity=66
 leaf meta 0 "eve.map/validate-from-header-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 11 "\x02:root-off"
 leaf fn 12 "assoc"
 inline eve.slab-io/read-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

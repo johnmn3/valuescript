@@ -3,9 +3,8 @@ name eve.deftype-proto.data/-direct-serialize
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:9008303b9a64ce61dba41b19e9b8ce9e4aa90a825fc375c22e03ac3c75e757ec 59
 order 1000000
-module fn fn.wasm sha256:f81895064efa00dc73b3b6fded15bfaf343cca9a6531e1d12d1046fa6fc91e73 543 kind=1 arity=65
+module fn fn.wasm sha256:a1ccd301303c63a543d27d9b28a6d8497f95ee1111e949a306fab75539ce0a46 520 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

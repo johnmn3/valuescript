@@ -2,7 +2,7 @@ vs-record 1
 name clo-3ac5cd8ac48c16c0
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
-module clo-3ac5cd8ac48c16c0 clo-3ac5cd8ac48c16c0.wasm sha256:de8952a89d3135246ed3e59248a2f319e7403ed93f99b48b8d14d4b24f32c1f4 673 kind=1 cid=clo-3ac5cd8ac48c16c0 capc=0 argc=1 arity=65
+module clo-3ac5cd8ac48c16c0 clo-3ac5cd8ac48c16c0.wasm sha256:ab53b078ca349b87bf9f0aef73365e409b39664b1cf5f338a9ddf685412c7860 677 kind=1 cid=clo-3ac5cd8ac48c16c0 capc=0 argc=1 arity=65
 leaf clo-3ac5cd8ac48c16c0 0 "\x01toString"
 leaf clo-3ac5cd8ac48c16c0 1 "\x02:name"
 leaf clo-3ac5cd8ac48c16c0 2 "get"
@@ -12,4 +12,4 @@ leaf clo-3ac5cd8ac48c16c0 5 "\x01this"
 leaf clo-3ac5cd8ac48c16c0 6 "list"
 leaf clo-3ac5cd8ac48c16c0 7 "\x02:body"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

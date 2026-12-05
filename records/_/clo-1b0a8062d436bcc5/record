@@ -2,10 +2,9 @@ vs-record 1
 name clo-1b0a8062d436bcc5
 source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
-module clo-1b0a8062d436bcc5 clo-1b0a8062d436bcc5.wasm sha256:8f28a8d9e4257ff21e1355a530efe70a62f4601fff9fe9b527d1388dde223c19 621 kind=1 cid=clo-1b0a8062d436bcc5 capc=1 argc=1 arity=66
+module clo-1b0a8062d436bcc5 clo-1b0a8062d436bcc5.wasm sha256:1cbcc0dd1f76f4100c886934e1b53593202948f0539ebfa4a417a0fbf976f936 594 kind=1 cid=clo-1b0a8062d436bcc5 capc=1 argc=1 arity=66
 leaf clo-1b0a8062d436bcc5 0 "eve.core/IIndexed--vs-t--nth"
-leaf clo-1b0a8062d436bcc5 1 "lookup-value"
-leaf clo-1b0a8062d436bcc5 2 "vs.core/rt-ptab-fn"
-leaf clo-1b0a8062d436bcc5 3 "eve.core/assoc"
+leaf clo-1b0a8062d436bcc5 1 "vs.core/rt-ptc-fn"
+leaf clo-1b0a8062d436bcc5 2 "eve.core/assoc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

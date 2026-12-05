@@ -1,4 +1,4 @@
-assoc
+clojure.core/assoc
 clojure.core/get
 clojure.core/merge
 clojure.core/nth

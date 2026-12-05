@@ -3,9 +3,9 @@ name eve.deftype-proto.alloc/ctx-alloc-run!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:e41b7e5265418fd59645004116b42935deb2c98b0fce1970b21330e51e8dfb6d 3456
 module meta meta.wasm sha256:fcedb728e1d4a1a029c84ec8e82e4b4a00b0f1375871155c42778b4550eff4c8 1856 kind=0
-module value value.wasm sha256:25cec4e53c8c1a02dc814075ac0632d553eeba73680223e88f3295d2ca3920dd 490 kind=2
+module value value.wasm sha256:dd27be242cc6b99ba3dccb5789eeeb4c65cfe3929e6c5d0ef4829094d99f14be 533 kind=2
 module meta.1 meta.1.wasm sha256:c1bd308b4b1f6356640433f606943516a8e9c32bc9dfe9a2e0c9241504812110 728 kind=0
-module fn fn.wasm sha256:406f97e89aecaefaef62c764ce76d1a061aae86e807a9906776ca736de8581d8 28233 kind=1 arity=67
+module fn fn.wasm sha256:61088e30a50e1be14b4811f67c4f0dcac715dd8021cba9f7fc685529cfea16bf 28237 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,9 @@ leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -82,7 +84,7 @@ leaf fn 37 "mmap/i32"
 leaf fn 38 "mmap/i32!"
 leaf fn 39 "vs.core/num-zero?"
 leaf fn 40 "mmap/wait-i32"
-leaf fn 41 "clo-3e71e710a4c3cbd1"
+leaf fn 41 "clo-295e6bc706aada0a"
 leaf fn 42 "clo-6ba45f1c2b45b09c"
 leaf fn 43 "try-runtime"
 leaf fn 44 "nth"
@@ -103,7 +105,7 @@ leaf fn 58 "mmap/store-i32!"
 leaf fn 59 "eve.mem/-store-i32!"
 leaf fn 60 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 61 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 62 "clo-4de55c62ef30b7ad"
+leaf fn 62 "clo-91f1437e04283a4e"
 leaf fn 63 "clo-1feb87435354dee3"
 inline eve.deftype-proto.alloc/encode-slab-offset
 inline eve.host/lock!
@@ -111,4 +113,4 @@ inline eve.slab-io/region-load-i32
 inline eve.slab-io/region-store-i32!
 inline eve.slab-io/region-sub-i32!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

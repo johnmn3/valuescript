@@ -3,23 +3,19 @@ name eve.core/-swap!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
 order 1000000
-module fn fn.wasm sha256:70291c3ae89e1254f7ef947b02f903d1a06a359a21e78b4ce8e42be11056922c 565 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:55d05936a93a95b2ccab4cf6e997429a5b11232d36f5449705377942ab097643 602 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:56d903fd0880b38dd91070b70df7459edf26c75d9d5fb569fa586d7e0e87dcc7 673 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:d380fa014a3ef4827f81047132536acfac84ed86d4416b558b104a5cdd8aee69 702 kind=1 arity=69
+module fn fn.wasm sha256:3bf5a0815b9bae9a8fba945e288f4fad12b98c6c869931d8e48823172df02d1d 542 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:eb94d41ad50c6f1f58ae30899b4e87a211476ffa0597033ac88832f88ab10c37 579 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:d7bed7973de708f038f8318d87c85b415cb893ac84c4afd3ba4b0d495c284817 650 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:924426461aa33570862f9257aac997eb8b5b2b1d65b363edb85ccbc7aa8ac4ed 679 kind=1 arity=69
 leaf fn 0 "eve.core/ISwap--vs-t--swap!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn.1 0 "eve.core/ISwap--vs-t--swap!"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.core/rt-ptab-fn"
+leaf fn.1 1 "vs.core/rt-ptc-fn"
 leaf fn.2 0 "eve.core/ISwap--vs-t--swap!"
-leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "vs.core/rt-ptab-fn"
-leaf fn.2 3 "apply"
+leaf fn.2 1 "vs.core/rt-ptc-fn"
+leaf fn.2 2 "apply"
 leaf fn.3 0 "eve.core/ISwap--vs-t--swap!"
-leaf fn.3 1 "lookup-value"
-leaf fn.3 2 "vs.core/rt-ptab-fn"
-leaf fn.3 3 "apply"
+leaf fn.3 1 "vs.core/rt-ptc-fn"
+leaf fn.3 2 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

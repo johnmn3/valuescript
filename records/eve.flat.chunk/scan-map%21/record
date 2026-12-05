@@ -3,16 +3,22 @@ name eve.flat.chunk/scan-map!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 order 1000000
-module fn fn.wasm sha256:6d7109cbff9f5330bbe4d5abc06667b96ba891527838debc531e9073783781a3 1296 kind=1 arity=68
-leaf fn 0 "seq"
-leaf fn 1 "first"
-leaf fn 2 "nth"
-leaf fn 3 "eve.flat.chunk/scan!"
-leaf fn 4 "next"
-leaf fn 5 "eve.flat.chunk/shaped-keys"
-leaf fn 6 "containsKey"
-leaf fn 7 "vs.interop/invoke"
-leaf fn 8 "put"
-leaf fn 9 "size"
+module fn fn.wasm sha256:fe18d094a859b487c3fb2d9cfc8f74d5ecc8d962da2a5e23279f552633b9b70b 2169 kind=1 arity=68
+leaf fn 0 "vs.core/rt-kvec?"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "seq"
+leaf fn 3 "first"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "eve.flat.chunk/scan!"
+leaf fn 7 "lookup-value"
+leaf fn 8 "apply"
+leaf fn 9 "next"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "eve.flat.chunk/shaped-keys"
+leaf fn 12 "containsKey"
+leaf fn 13 "vs.interop/invoke"
+leaf fn 14 "put"
+leaf fn 15 "size"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

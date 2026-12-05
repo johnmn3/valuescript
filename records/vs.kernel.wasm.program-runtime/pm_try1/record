@@ -7,6 +7,7 @@ module kbody k1.body sha256:6f42141c76f78d2e8462a4a9b1a6b06dd891f74d26ca663d93ce
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-try1"
 layout kernel
+<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
 =======
 module kbody k1.body sha256:81a6bd8e648343c84f78841ea853a8a3efe483b04cf0ba409c62ca109c8d2231 38 mode=k1
@@ -15,3 +16,6 @@ link export "prog:vs.core/rt-try1"
 layout kernel
 minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
 >>>>>>> origin/claude/beautiful-euler-4a2vht
+=======
+minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
+>>>>>>> origin/claude/amazing-dijkstra-uj6ahi

@@ -99,6 +99,7 @@
 ;;   tally_store_rel [c a old new] -> tally_store's answer; when 1, new written at a, then old released with bottom 2 (THE
 ;;                                READ FLOOR: pstore's path)
 ;;   tally_unit_enter [] / tally_unit_leave [] -> 0 (a unit opens / closes on this thread: THE READ FLOOR's gate)
+;;   tally_units_open []       -> the units open now on every thread (the working-set policy's AT REST gate)
 ;;   tally_floor_main []       -> 0 (this thread began the program's run: THE READ FLOOR's gate)
 ;;   tally_mt_spawn []         -> 0 (a task is about to be posted to another thread: the spawner raises TALLY_MT_OFF)
 ;;   tally_floor_mark []        -> 0 (a store-ruled slot was handed out uncounted at this thread's open depth: THE READ FLOOR)
@@ -241,6 +242,22 @@
      (wasm/global TALLY_SKIP_CID_HI   :- :i64 6727636073941130589N)
      (wasm/global TALLY_SPLICE_CID_LO :- :i64 6582955728264977243N)   ;; a SPLICE wrap [form@+16]
      (wasm/global TALLY_SPLICE_CID_HI :- :i64 6510615555426900570N)
+     ;; THE BINARY VALUE (program_runtime.vs bin_new, docs/binary-native.md §2): STRING_LEAF's layout under its own type-CID
+     ;; — LO 0xC1C2C3C462797465 (its low i32 the typekey 'byte'), HI 0xC8C8C8C8C8C8C8C8 — a count @16 and the bytes @24, no
+     ;; reference. A leaf, freeable as a string leaf is (tl_freeable, tl_edges). MEASURED before (2026-12-05, a unit loop of
+     ;; vs.base.wire encode / decode): every binary a unit made was refused by tl_freeable and, once held, noted as an
+     ;; unknown kind (tl_unknown_note) — 29,102 binaries and ~2.5 regions a turn kept for the run, never reused
+     (wasm/global TALLY_BIN_CID_LO :- :i64 -4484807030674459547N)   ;; 0xC1C2C3C462797465
+     ;; THE EXACT NUMBERS (numtower.vs nt_lit): a BIGINT 'bign', a RATIO 'rato', a BIGDEC 'bdec' — the typekey @+0, a count
+     ;; @16, the canonical digits @24, no reference: leaves, freeable as a string leaf is. Read by the typekey word ALONE:
+     ;; nt_lit writes +0 and +16 and leaves +4..15 as the block's last owner left them, so the 8-byte CID compare the other
+     ;; leaves take cannot name them. MEASURED before (2026-12-05, chat01's recorded Durable Object turns replayed through
+     ;; aegis.broker.main/handle, each turn a unit): the claim gate's signature arithmetic left ~85,000 class-5 / class-6
+     ;; blocks a committed cas-root, never freed — a second pass of the same turns over an emptied store claimed 43 more
+     ;; regions (185 against 142); with these arms the same two passes end at 100 regions, the second adding 1
+     (wasm/global TALLY_TK_BIGN 1651074926)   ;; 'bign' (bytes 6e 67 69 62)
+     (wasm/global TALLY_TK_RATO 1918989423)   ;; 'rato'
+     (wasm/global TALLY_TK_BDEC 1650746723)   ;; 'bdec'
      (wasm/global TALLY_HOLD                 1)
      (wasm/global TALLY_DROP                 2)
      ;; THE SPIKE (U1_DERIVE OFF): a HOLD walk with 22f1b1c132^'s push filter — tl_push_ref / tl_push_leaf test
@@ -864,22 +881,28 @@
        (wasm/bit-and (wasm/= (wasm/i64-load b :memory data) lo) (wasm/= (wasm/i64-load (wasm/+ b 8) :memory data) hi)))
 
      ;; THE TOSS'S GATE: a block a closing log may free is of a kind whose every reference the tally reads — a collection
-     ;; root or node, a FORM, a closure, a builder, a lazy seq, a lazy seq's state ('LZST': its one edge, slot 0, read), a cons, a sorted shape, a slab struct, a string, a number
-     ;; box, a record's type box ('rtyp': its one reference, the meta @+24, is read — Unit D; MEASURED before on the Unit C
+     ;; root or node, a FORM, a closure, a builder, a lazy seq, a lazy seq's state ('LZST': its one edge, slot 0, read), a cons, a sorted shape, a slab struct, a string, a binary, a number
+     ;; box, an exact number (BIGINT / RATIO / BIGDEC), a record's type box ('rtyp': its one reference, the meta @+24, is read — Unit D; MEASURED before on the Unit C
      ;; builder: one 64-B block a `(->R …)` instance stayed), a regex value ('rgxp': its source bytes inline, no reference — Unit E;
      ;; MEASURED before on the Unit D builder: one 64-B block a `re-pattern`, and a regex literal's evaluation). Never a raw table, an atom or a volatile (its creator's scope
      ;; keeps it), a keyword, a char, a var, a namespace, an intern holder: those live for the run or are
      ;; kept, and a kind the tally does not read may hold what it names. Leak over use-after-free (rule 12)
+     ;; is lo (a block's first word) the typekey of an exact number — BIGINT, RATIO, BIGDEC (numtower.vs nt_lit)?
+     (wasm/defn- tl_exact_num [lo :- :i32]
+       (wasm/bit-or (wasm/= lo (wasm/global-get TALLY_TK_BIGN))
+                    (wasm/bit-or (wasm/= lo (wasm/global-get TALLY_TK_RATO)) (wasm/= lo (wasm/global-get TALLY_TK_BDEC)))))
      (wasm/defn- tl_freeable [b]
        (wasm/let [lo :- :i32 (wasm/i32-load b :memory data)
                c64 :- :i64 (wasm/i64-load b :memory data)
                tag :- :i32 0]
          (wasm/when (wasm/bit-or (wasm/= c64 (wasm/global-get RT_ATOM_CID_LO)) (wasm/= c64 (wasm/global-get RT_VOL_CID_LO)))
            (wasm/return 0))
-         (wasm/when (wasm/bit-or (wasm/= c64 (wasm/global-get STRING_LEAF_CID_LO))
+         (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c64 (wasm/global-get STRING_LEAF_CID_LO))
+                                              (wasm/= c64 (wasm/global-get TALLY_BIN_CID_LO)))   ;; a binary: a string leaf's layout
                                  (wasm/bit-or (wasm/= c64 (wasm/global-get INT32_TYPE_CID_LO))
                                               (wasm/= c64 (wasm/global-get EVE_FLOAT64_CID_LO))))
            (wasm/return 1))
+         (wasm/when (tl_exact_num lo) (wasm/return 1))   ;; a BIGINT, RATIO or BIGDEC: a leaf (TALLY_TK_BIGN)
          (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= lo (wasm/global-get RT_SCMP_TAG)) (wasm/= lo (wasm/global-get RT_SIDX_TAG)))
                                  (wasm/bit-or (wasm/bit-or (wasm/= lo (wasm/global-get RT_TK_CLO)) (wasm/= lo (wasm/global-get RT_TK_VEC_FORM)))
                                               (wasm/bit-or (wasm/bit-or (wasm/= lo (wasm/global-get RT_TK_ACCB))
@@ -1136,7 +1159,9 @@
          ;; scope's close under the kept root, and the reused block closed a cycle — every compile exhausted the stack
          (wasm/when (tl_rawformp b lo)
            (wasm/return (tl_slots mode w b 0 (wasm/i32-load (wasm/+ b 16) :memory data))))
-         (wasm/when (wasm/zero? (rt_leaf_scalar b))
+         ;; a binary (TALLY_BIN_CID_LO) and an exact number (tl_exact_num) are leaves with no edge, as a string leaf is
+         (wasm/when (wasm/zero? (wasm/bit-or (wasm/bit-or (rt_leaf_scalar b) (wasm/= c64 (wasm/global-get TALLY_BIN_CID_LO)))
+                                             (tl_exact_num lo)))
            (tl_unknown_note b))
          w))
      ;; DIAGNOSTIC (perf-1brc 2026-10-25: name the kinds the walk holds as leaves — a block of an unknown kind is held
@@ -3579,6 +3604,10 @@
          (wasm/drop (wasm/atomic-rmw-sub :i32 (wasm/global-get TALLY_UNITS_OFF) 1))
          (wasm/global-set ThreadUnsafe_TALLY_OWNU (wasm/- (wasm/global-get ThreadUnsafe_TALLY_OWNU) 1)))
        0)
+     ;; the units open now on every thread (TALLY_UNITS_OFF): program_runtime.vs's working-set policy runs only when none is
+     ;; (rt-unit-end's AT REST, pm_tick), so no unit's frame holds a value in a page the policy releases
+     (wasm/defn tally_units_open {:export true} []
+       (wasm/atomic-load :i32 (wasm/global-get TALLY_UNITS_OFF)))
      ;; THE SPAWNER RAISES THE GATE (program_runtime.vs rt-mesh-hold, on the spawn path before the task is published): an
      ;; atomic RMW on TALLY_MT_OFF, so every store this thread makes after it takes the handshake's CAS, and every store
      ;; before it is ordered before the task's publish, which the worker synchronizes with before it can read anything —

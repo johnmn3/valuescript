@@ -3,7 +3,7 @@ name eve.flat-io/buf-chunk
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:5f4c07608d16d5a96360dfd6655323952c73a75dd20864c247e27a9e5652d701 192
 module meta meta.wasm sha256:76a6fcda8a651ef73259dec750015652374aded9ce32ea53a6b3f2d4aa56cf10 862 kind=0
-module fn fn.wasm sha256:a80003d9694d31e7092459dff72f351e179013371d232aab345ac6d2f76d936a 2314 kind=1 arity=66
+module fn fn.wasm sha256:b07f51cb9dc5861c605162d7e7f8b1e0cb4291a1ba2c34098f99bbb8bd5d94d1 2318 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 12 "binary"
 leaf fn 13 "vs.core/num-lt"
 inline eve.encoding/arraycopy
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.encoding/bytes->hex
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
-span sha256:44df5ecd4431a668acb2f1e61a73dfd5b0170855f3aa984e1f75bbc2970a479d 195
+span sha256:560bc570a363fb536af83b15a2e12fa28ef460a02c723c0813a8558229f83450 306
 module meta meta.wasm sha256:3ab6e08009bd2649488e33f33a3269f5f530f43ecfcf49709e01899fc15c03e2 721 kind=0
-module fn fn.wasm sha256:32c1cc3e2e2007576d808a3dc48f3822efc4c2961cd02e54b5d4b49e3ede1949 1561 kind=1 arity=65
+module fn fn.wasm sha256:dbc780e0101e7694ec2dfa470985a118b58d2adb6cea6abe1f283dddffbe3b46 1400 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes->hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,21 +17,27 @@ leaf meta 9 "\x01b"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-leaf fn 0 "alength"
-leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "transient"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-inc"
-leaf fn 6 "eve.encoding/HEX2"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/num-double"
-leaf fn 9 "aget"
-leaf fn 10 "vs.core/num-bnot"
-leaf fn 11 "nth"
-leaf fn 12 "conj!"
-leaf fn 13 "str"
-leaf fn 14 "persistent!"
-leaf fn 15 "apply"
+leaf fn 0 "binary"
+leaf fn 1 "vs.core/rt-bin-str"
+leaf fn 2 "length"
+leaf fn 3 "str"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "transient"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "eve.encoding/HEX2"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "\x02:vs-type"
+leaf fn 13 "get"
+leaf fn 14 "charCodeAt"
+leaf fn 15 "vs.interop/invoke"
+leaf fn 16 "nth"
+leaf fn 17 "conj!"
+leaf fn 18 "persistent!"
+leaf fn 19 "apply"
+inline eve.encoding/run-bytes
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

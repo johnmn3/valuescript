@@ -3,9 +3,9 @@ name eve.map/eve-hash-map?
 source vendor/eve/src/eve/map.cljc
 span sha256:94ba74beb312490f1f79ceb93b3a31109019db1e9a66b1f72361ea8cf84e41b6 402
 module meta meta.wasm sha256:7bae99b7d4aaea550120b5c4d995cf2f25831a579080fd24554ea1f316ed521c 915 kind=0
-module value value.wasm sha256:70e8680161e966c181839fcbf7da4290c59dfcbef19f557ac08b33be216b2056 473 kind=2
+module value value.wasm sha256:b52c8e78facaff9bb0b4b40b61bb41c61dbfe41dc4acb12a24770ed6cbe1c97c 516 kind=2
 module meta.1 meta.1.wasm sha256:e918b245f64aa069cb9adc01e1ea7381894048124bc2444024d18ff2993c5cf5 694 kind=0
-module fn fn.wasm sha256:efec54768fc8e801653830a4b5a53d468bc2385b5cf6f36e6770c11ccb7c494d 778 kind=1 arity=65
+module fn fn.wasm sha256:94f37132965448604964029318b05f0481370c7ede1fe8a43e19531759144523 777 kind=1 arity=65
 leaf meta 0 "eve.map/eve-hash-map?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,9 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.map/eve-hash-map?"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.map/eve-hash-map?"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -41,8 +43,8 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "satisfies?"
 leaf fn 3 "eve.map/EveHashMap-type-key"
 leaf fn 4 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
-leaf fn 5 "vs.core/rt-ptab-call1"
+leaf fn 5 "vs.core/rt-ptc-call1"
 leaf fn 6 "vs.core/num-equals"
 inline eve.deftype-proto.data/-sabp-type-key
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-d1c64e4391b84532
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+module clo-d1c64e4391b84532 clo-d1c64e4391b84532.wasm sha256:48dadffc6febf2ca87f2e3a5b5cefd3b3f90e22e7a8456ad617ff3ffc90e4bb0 1216 kind=1 cid=clo-d1c64e4391b84532 capc=0 argc=1 arity=65
+leaf clo-d1c64e4391b84532 0 "\x02:vs-lay--885134282"
+leaf clo-d1c64e4391b84532 1 "vs.core/rt-slot-ref"
+leaf clo-d1c64e4391b84532 2 "\x02:v"
+leaf clo-d1c64e4391b84532 3 "vs.core/rt-field"
+leaf clo-d1c64e4391b84532 4 "identity"
+leaf clo-d1c64e4391b84532 5 "\x02:start"
+leaf clo-d1c64e4391b84532 6 "\x02:end"
+leaf clo-d1c64e4391b84532 7 "vs.core/num-lt"
+leaf clo-d1c64e4391b84532 8 "clo-32d9fbf9aa5ffb04"
+leaf clo-d1c64e4391b84532 9 "range"
+leaf clo-d1c64e4391b84532 10 "map"
+layout value collection
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,5 +1,6 @@
 clojure.core/merge
-eve.net.portable-crypto/ed25519-public-key
+eve.crypto/ROWS
+get
 list
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

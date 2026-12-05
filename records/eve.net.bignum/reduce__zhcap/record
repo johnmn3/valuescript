@@ -1,0 +1,38 @@
+vs-record 1
+name eve.net.bignum/reduce__zhcap
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:276d9631413d590d9a9bb0a8856053b24378af1da0749c47bdaff5288463b48e 581
+module value value.wasm sha256:18df7b7565ec4fbaee3bc7f75061f77fd32fcc2349e61ca1f121fba111fe6465 518 kind=2
+module meta meta.wasm sha256:987051fba0911bedd50b043f5d70e808ec18f72da528d3944e831a44df59675a 493 kind=0
+module meta.1 meta.1.wasm sha256:52a8e2a6142a62904ea0d2ab16c11ad8bf69f750c1060127800875973cca006d 842 kind=0
+leaf value 0 "eve.net.bignum/reduce__zhcap"
+leaf value 1 "reduce"
+leaf value 2 "vs.core/rt-var-of"
+leaf value 3 "deref"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.net.bignum/reduce__zhcap"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.net.bignum/mont-ctx"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.net.bignum"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01mont-ctx"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:doc"
+leaf meta.1 9 "the Montgomery context of an odd modulus (bytes big-endian or limbs)"
+leaf meta.1 10 "\x02:arglists"
+leaf meta.1 11 "\x01n"
+leaf meta.1 12 "list"
+leaf meta.1 13 "zipmap"
+leaf meta.1 14 "merge"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
+inline eve.net.bignum/cmp
+inline eve.net.bignum/inv16
+inline eve.net.bignum/odd?*
+inline eve.net.bignum/shl1
+inline eve.net.bignum/sub
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,22 +3,18 @@ name eve.core/-invoke
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e2a52e8ccbc6810d7113a5b2173654126cca8e4e04487b168fbaf8cbd7089ade 55
 order 1000000
-module fn fn.wasm sha256:f9da1fa4c28c0fa41480f665e1b2510c26c71cd31153347821a448760f8b111d 535 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:175035ccf742ba8f833817e3551bb219cba5d1532c51df64ce79e7ea6e82301c 564 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:70ddeee7bd755f7f4fc07ff49af5691a85bc000040613c204cfa33e29baaf23c 601 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:86c456bc475f59f11b3a2b519f16baea4c44b32935865b9bd3319a012cc19783 672 kind=1 arity=68
+module fn fn.wasm sha256:5d3c6204cf9ca3e5ee042670e3187c9ff8854f51cccdfb6d1de992721d2cc4d3 512 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7dba23863865d298e1170166c080bd7162b586f850b7c5c4dc8ee512188fab73 541 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:24921b78ddef6ca4af9b6a48c85bb40969d401ebe5ff4339f9345c466692b280 578 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:6766c8569d699a62f0a14749bce184a66ff78f53ed7c8476a8e42ed8bc1d1c83 649 kind=1 arity=68
 leaf fn 0 "eve.core/IFn--vs-t--invoke"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn.1 0 "eve.core/IFn--vs-t--invoke"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.core/rt-ptab-fn"
+leaf fn.1 1 "vs.core/rt-ptc-fn"
 leaf fn.2 0 "eve.core/IFn--vs-t--invoke"
-leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "vs.core/rt-ptab-fn"
+leaf fn.2 1 "vs.core/rt-ptc-fn"
 leaf fn.3 0 "eve.core/IFn--vs-t--invoke"
-leaf fn.3 1 "lookup-value"
-leaf fn.3 2 "vs.core/rt-ptab-fn"
-leaf fn.3 3 "apply"
+leaf fn.3 1 "vs.core/rt-ptc-fn"
+leaf fn.3 2 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

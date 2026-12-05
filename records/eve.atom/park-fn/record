@@ -3,7 +3,7 @@ name eve.atom/park-fn
 source vendor/eve/src/eve/atom.cljc
 span sha256:617866177770f5a087cf58a1d07e2871b2b4734c708d7dd69327c4db312200a3 293
 module meta meta.wasm sha256:9a413209455e3f3134e7d6af78c8a0a34d8248c79ef90374b56d4b931f4a1f1e 901 kind=0
-module value value.wasm sha256:3bbba0f2b99d5b401ab30b72c6f3e966ac2b963b5622c57a75c9430f4d8827c5 468 kind=2
+module value value.wasm sha256:8bd5511490842b3665a46aa66d1bb2fefaa8eb97b9961aa79ad27abc2f2ed8f3 511 kind=2
 module meta.1 meta.1.wasm sha256:024281eedf82dd02c55c2b7889b46b64ab1a2285f0aef06caf60a646ca8e3dd2 684 kind=0
 module fn fn.wasm sha256:1382df8724a8bb66af3fab43ebc2f63ff127642389c9f2d245ccab614ea7d8a0 593 kind=1 arity=65
 leaf meta 0 "eve.atom/park-fn"
@@ -24,7 +24,9 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.atom/park-fn"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.atom/park-fn"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -43,4 +45,4 @@ leaf fn 2 "identity"
 leaf fn 3 "\x02:retire-q"
 leaf fn 4 "clo-61b21bdda7b8cc83"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

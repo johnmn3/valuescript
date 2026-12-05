@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 eve.atom/scalar-leaf?
 eve.atom/transfer-fn

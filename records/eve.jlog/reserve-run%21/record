@@ -3,7 +3,7 @@ name eve.jlog/reserve-run!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:f2d38b1dcdbb92456d6684d39930fe668e439918d58aded088cda89cc1a96199 2230
 module meta meta.wasm sha256:50e150f870be5340d175361dd2bf17b6515e9e7402c30ec253382b5b771997c2 1274 kind=0
-module fn fn.wasm sha256:a4f1bc3e41c3e19cf8331b8ba4f6e7233b358f004a054e49e0644791bec0b7e7 12886 kind=1 arity=70
+module fn fn.wasm sha256:cf4e538baa355cf51a91954fab8f168345f83b477c9c0d243b5ba687b6e0838a 13343 kind=1 arity=70
 leaf meta 0 "eve.jlog/reserve-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.jlog/reserve!"
 leaf fn 1 "\x02:full"
-leaf fn 2 "vs.core/num-equals"
+leaf fn 2 "identical?"
 leaf fn 3 "\x02:n"
 leaf fn 4 "assoc"
 leaf fn 5 "\x02:r"
@@ -39,7 +39,7 @@ leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "\x02:mask"
 leaf fn 13 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 14 "vs.core/rt-ptab-call2"
+leaf fn 14 "vs.core/rt-ptc-call2"
 leaf fn 15 "vs.core/rt-lng-bits"
 leaf fn 16 "vs.core/num-dec"
 leaf fn 17 "vs.core/num-uint"
@@ -51,11 +51,11 @@ leaf fn 22 "eve.jlog/STATE_BASE"
 leaf fn 23 "=="
 leaf fn 24 "vs.core/num-inc"
 leaf fn 25 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 26 "vs.core/rt-ptab-fn"
+leaf fn 26 "vs.core/rt-ptc-fn"
 leaf fn 27 "apply"
 leaf fn 28 "\x02:s"
 leaf fn 29 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 30 "vs.core/rt-ptab-call3"
+leaf fn 30 "vs.core/rt-ptc-call3"
 leaf fn 31 "\x02:seq"
 leaf fn 32 "\x02:waits"
 leaf fn 33 "vs.core/rt-kvmap-own"
@@ -80,4 +80,4 @@ inline eve.mem/-store-i32!
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

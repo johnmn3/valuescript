@@ -3,7 +3,7 @@ name eve.hamt-util/fold-hash-int
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:0ad4ebff123b543729778035ede21a648dda95b0ffd8b4e8202e8c1b575d6f1e 342
 module meta meta.wasm sha256:ac400b8911d992324a19f93aa787d0a56d427ed0c8bb404705b15ac54971e4d0 967 kind=0
-module fn fn.wasm sha256:271c60c7a597efc3108a0ebd902d5c6f6a639e0342063a2c0b0f9534589f5211 22776 kind=1 arity=65
+module fn fn.wasm sha256:c038a9a7375982c2a5a4674fac2c5730e5aa7835e3e3bc491c0fa3c0c454fbe8 22780 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/fold-hash-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ inline eve.hamt-util/read-u32be
 inline eve.hamt-util/xor32
 inline eve.int32/i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

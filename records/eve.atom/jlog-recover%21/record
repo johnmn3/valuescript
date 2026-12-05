@@ -3,7 +3,7 @@ name eve.atom/jlog-recover!
 source vendor/eve/src/eve/atom.cljc
 span sha256:86eda67395db71017b2840a9335174bb0dcaaed7ca02f3a30acacebe7bbebf47 806
 module meta meta.wasm sha256:2b3ef5e250965b3ce38a91a640e3ff55f67b22bfb201a4d07d7030f8ae6e32e4 1212 kind=0
-module fn fn.wasm sha256:88cc52f671f1f1c11d713fd38a5244437bbd5e5a34057ac2f5f784213e79b12c 2461 kind=1 arity=68
+module fn fn.wasm sha256:6c0a5415aa54eec8f73c44ccf3d045b4dea854a99d61b13c2d4752d452e0970c 2455 kind=1 arity=68
 leaf meta 0 "eve.atom/jlog-recover!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 3 "vs.core/rt-ptab-call3"
+leaf fn 3 "vs.core/rt-ptc-call3"
 leaf fn 4 ".jlog"
 leaf fn 5 "str"
 leaf fn 6 ".journal"
@@ -36,7 +36,7 @@ leaf fn 8 "number?"
 leaf fn 9 "eve.region/open-mmap-region"
 leaf fn 10 "eve.jlog/H_MAGIC"
 leaf fn 11 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 12 "vs.core/rt-ptab-call2"
+leaf fn 12 "vs.core/rt-ptc-call2"
 leaf fn 13 "vs.core/num-zero?"
 leaf fn 14 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 15 "\x02:lustre?"
@@ -65,4 +65,4 @@ inline eve.mem/-store-i32!
 inline eve.process/file-exists?
 inline eve.process/rename-file!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

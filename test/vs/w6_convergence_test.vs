@@ -25,11 +25,12 @@
 ;; ── vs.host convergence ──────────────────────────────────────────────────────────────────────────────────────────
 (deftest grant-derived-announcement
   (let [r (roots/roots-from-grant session-grant :wasi)]
-    (testing "the families a grant serves, sorted; the wire format unchanged"
-      (is (= ["fs" "timer"] (host/grant-ops r)))
-      (is (= "fs,timer" (host/announce r)))
-      (is (= {"VS_HOST_OPS" "fs,timer"} (host/launch-env session-grant)))
-      (is (= {"VS_HOST_OPS" "fs,timer" "VS_HOST" "wasmtime"} (host/launch-env session-grant :wasi "wasmtime"))))
+    (testing "the families a grant serves, sorted; the wire format unchanged. `fs` is never announced (H5): a grant's
+              :dirs are WASI preopens, and no host serves file ops as frames"
+      (is (= ["timer"] (host/grant-ops r)))
+      (is (= "timer" (host/announce r)))
+      (is (= {"VS_HOST_OPS" "timer"} (host/launch-env session-grant)))
+      (is (= {"VS_HOST_OPS" "timer" "VS_HOST" "wasmtime"} (host/launch-env session-grant :wasi "wasmtime"))))
     (testing "an empty grant announces nothing"
       (is (= "" (host/announce (roots/roots-from-grant {} :wasi)))))
     (testing "the in-guest route's host-ops (vs.build-dispatch) IS vs.host/grant-ops (one derivation)"
@@ -50,8 +51,8 @@
     (let [prev cap/*roots*]
       (roots/bind-roots! (roots/roots-from-grant session-grant :wasi))
       (try
-        (is (contains? (host/check-world! #{:fs} cap/*roots* #{:fs :timer :random}) "wasi:filesystem/types"))
-        (let [t (thrown (fn [] (host/check-world! #{:net} cap/*roots* #{:fs :timer :random})))]
+        (is (contains? (host/check-world! #{:fs} cap/*roots* #{:opfs :timer :random}) "wasi:filesystem/types"))
+        (let [t (thrown (fn [] (host/check-world! #{:net} cap/*roots* #{:opfs :timer :random})))]
           (is (= "missing-grant" (:code (:data t))))
           (is (str/starts-with? (:msg t) "program requires :net (wasi:sockets/network) — host serves")))
         (finally (roots/bind-roots! prev))))))

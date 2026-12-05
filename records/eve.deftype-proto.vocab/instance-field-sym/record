@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/instance-field-sym
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:0c96ffb47b4e3fef1fdbe612d71b4b4c96bf377efc8954b73511df5b5d31af99 359
 module meta meta.wasm sha256:c762ca1a4d71a5a6e6d7dc34dccf3a268fee79356715a20cadf2b74a86a2225a 1019 kind=0
-module fn fn.wasm sha256:358001413c6f4d410cacdf7740132f6c54b7dc2ec6d348e70b6e14389c837ea8 827 kind=1 arity=66
+module fn fn.wasm sha256:89f0f8cc14169989ddf00eb9bdf5c58aca82b0622a875a004ea5f717f39c3f27 801 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/instance-field-sym"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,10 +26,10 @@ leaf fn 1 "get"
 leaf fn 2 "symbol"
 leaf fn 3 "\x02:host"
 leaf fn 4 "\x02:type-class"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 5 "identical?"
 leaf fn 6 "\x02:mutable"
 leaf fn 7 "\x02:mutability"
 leaf fn 8 "with-meta"
 inline eve.deftype-proto.vocab/host-local?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

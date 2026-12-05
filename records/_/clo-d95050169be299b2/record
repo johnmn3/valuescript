@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d95050169be299b2
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-d95050169be299b2 clo-d95050169be299b2.wasm sha256:d54915c8c688391a8ba68245e39438680e845485d2843afb17ccd40ddc4bb81f 832 kind=1 cid=clo-d95050169be299b2 capc=0 argc=2 arity=66
+leaf clo-d95050169be299b2 0 "eve.flat.chunk/IMapSource--vs-t--lookup"
+leaf clo-d95050169be299b2 1 "\x02:eve.flat.chunk/absent"
+leaf clo-d95050169be299b2 2 "vs.core/rt-ptc-call3"
+leaf clo-d95050169be299b2 3 "identical?"
+leaf clo-d95050169be299b2 4 "clojure.lang.MapEntry"
+leaf clo-d95050169be299b2 5 "vs.interop/construct"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.net.bignum/modinv-odd
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:d3e77b14b17d5011d2528ae4a09074255747e570f86815d328e851c1dc282d19 594
 module meta meta.wasm sha256:54af66122f8cdc1801c88955c4867467679a3cbab74725e3b8451c14fb8970f8 855 kind=0
-module fn fn.wasm sha256:9db70bfa5f3d60a5a7a62478b8128d356aa610060cba0964a5dfb0541066d1d3 17647 kind=1 arity=66
+module fn fn.wasm sha256:c01051ec50850f4b3c69e9b00a10e7df205000ae03c95d56fd5c29531dd709c4 17651 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/modinv-odd"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,4 +63,4 @@ inline eve.net.bignum/mod-limbs
 inline eve.net.bignum/odd?*
 inline eve.net.bignum/sub
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

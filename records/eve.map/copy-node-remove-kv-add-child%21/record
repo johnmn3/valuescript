@@ -3,7 +3,7 @@ name eve.map/copy-node-remove-kv-add-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:36cf530203d642368c73e87dcce0b5f88ce49ad83597fdd25c218ce0bf615413 2502
 module meta meta.wasm sha256:cfbc6af18642146b9bb32cd84278bc746a9a52c0ee44d7c629c50f762f30dba5 1131 kind=0
-module fn fn.wasm sha256:8108bd37f956453a2540be406db64d71572595df600a957160689357f217985f 65437 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:3094cc146590ae79d967b129afa87436f54342d884123aa91bbedf3d82d89613 64801 kind=1 arity=71 rest=1
 leaf meta 0 "eve.map/copy-node-remove-kv-add-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,4 +76,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.jlog/sstate-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:22f91a5b7b96c0434abe3626f5a5a356b1257227b0d56d7c5a676bc44d68f944 71
 module meta meta.wasm sha256:92a4222733bd4648c87fc8190abd1ff5583e74a35391591c40e97a7930d95815 853 kind=0
-module fn fn.wasm sha256:24f00c6ba3ad3bd60a3dc95f5f339246bea3233429a56e82ac3e21202ba75798 779 kind=1 arity=67
+module fn fn.wasm sha256:c2704c140111e60f6fc90cd4272ded9d266216c3f7bb3298e151d660f6148e0f 783 kind=1 arity=67
 leaf meta 0 "eve.jlog/sstate-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "vs.core/num-mul"
 leaf fn 7 "vs.core/num-add"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

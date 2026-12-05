@@ -2,10 +2,122 @@
 load("//bazel/rules_vs/vs:defs.bzl", "vs_library")
 
 vs_library(
+    name = "vs.aegis.ballot",
+    ns = "vs.aegis.ballot",
+    srcs = ["//:src/vs/aegis/ballot.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.aegis.claims",
+    ns = "vs.aegis.claims",
+    srcs = ["//:src/vs/aegis/claims.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.aegis.clsag",
+    ns = "vs.aegis.clsag",
+    srcs = ["//:src/vs/aegis/clsag.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.aegis.commit",
+    ns = "vs.aegis.commit",
+    srcs = ["//:src/vs/aegis/commit.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
     name = "vs.aegis.header",
     ns = "vs.aegis.header",
     srcs = ["//:src/vs/aegis/header.vs"],
     deps = ["//bazel/gen/src/vs/base:vs.base.bin"],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.aegis.merkle",
+    ns = "vs.aegis.merkle",
+    srcs = ["//:src/vs/aegis/merkle.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.aegis.regions",
+    ns = "vs.aegis.regions",
+    srcs = ["//:src/vs/aegis/regions.vs"],
+    deps = [],
+    sisters = [
+        "cloudflare",
+        "eve-mmap",
+        "jvm",
+        "lpy",
+        "teavm-sister",
+        "vs",
+    ],
+    unit = "ns",
+)
+
+vs_library(
+    name = "vs.aegis.session",
+    ns = "vs.aegis.session",
+    srcs = ["//:src/vs/aegis/session.vs"],
+    deps = [],
     sisters = [
         "cloudflare",
         "eve-mmap",

@@ -3,7 +3,7 @@ name eve.thread.fold/fold-in
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:d49070ebda1c286a2b3551e581e728559fe521051d317c729aa58209cb5e91c9 2642
 module meta meta.wasm sha256:ecfab72eeead1de456af1bbdb294c9fef17393bbb071bd0192bd11613f2002e1 1450 kind=0
-module fn fn.wasm sha256:a9ec409fe1c5bf7703cbfe2add9d31b59d2546cabf6f30856d78d6971d01b2a2 7099 kind=1 arity=69
+module fn fn.wasm sha256:d67ded1ad33ce79d148cfaa16094008fc532645098d381529d6c39c5fdfc24c5 7922 kind=1 arity=69
 leaf meta 0 "eve.thread.fold/fold-in"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,7 +47,7 @@ leaf fn 19 "\x02:fold"
 leaf fn 20 "\x02:pool"
 leaf fn 21 "\x02:name"
 leaf fn 22 "get"
-leaf fn 23 "clo-dc0cfd736216c5d5"
+leaf fn 23 "clo-f6c2a399afcf76a1"
 leaf fn 24 "System/currentTimeMillis"
 leaf fn 25 "vs.core/rt-lng-bits"
 leaf fn 26 "vs.core/char-count"
@@ -70,7 +70,7 @@ leaf fn 42 "\x02:n"
 leaf fn 43 "\x02:chunks"
 leaf fn 44 "eve.thread.fold/swap-costs"
 leaf fn 45 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
-leaf fn 46 "vs.core/rt-ptab-call1"
+leaf fn 46 "vs.core/rt-ptc-call1"
 leaf fn 47 "\x02:form"
 leaf fn 48 "\x02:state"
 leaf fn 49 "\x02:eve.thread.fold/swap-cost"
@@ -105,9 +105,11 @@ leaf fn 77 "\x02:here"
 leaf fn 78 "eve.thread.fold/fold-call"
 leaf fn 79 "map"
 leaf fn 80 "eve.thread.fold/results"
-leaf fn 81 "clo-9ba0d119ca99f00e"
-leaf fn 82 "some?"
-leaf fn 83 "vs.core/num-zero?"
+leaf fn 81 "vector?"
+leaf fn 82 "clo-53081dbc378cd05a"
+leaf fn 83 "vector"
+leaf fn 84 "some?"
+leaf fn 85 "vs.core/num-zero?"
 inline eve.thread.fold/a-fn
 inline eve.thread.fold/call-bindings
 inline eve.thread.fold/chunk-size
@@ -116,4 +118,4 @@ inline eve.thread.fold/probe!
 inline eve.thread.fold/swap-cost
 inline eve.thread.pool/pool-name-of
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

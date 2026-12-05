@@ -3,7 +3,7 @@ name eve.hamt-util/bswap64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:b24f79971c22ea1c88b80b5c4ef9790a85b7556f4cce71a511c458225559ca48 55
 module meta meta.wasm sha256:db867490d2945e54ee34e79010c98237436437c51e3ea8632ed11c676c1af9e6 803 kind=0
-module fn fn.wasm sha256:e5ed89959ea0c0dc3ea8eff7776d535634d8e6dd6d1b55518dfd56bfea6a16ea 797 kind=1 arity=65
+module fn fn.wasm sha256:53bf5d99929b2d6f4b93d568ec3e77de09e31c2133b0bef52e6320b1a7e64c81 801 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/bswap64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 3 "vs.core/num-quot"
 leaf fn 4 "vs.core/num-add"
 inline eve.hamt-util/bswap32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

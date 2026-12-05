@@ -3,9 +3,9 @@ name eve.array/array-subtype-code
 source vendor/eve/src/eve/array.cljc
 span sha256:c84c5995a814e2e903d3ab0b3678edb785924c7316115af5a088d148abbb9573 175
 module meta meta.wasm sha256:474795d8881ed61652f51618eda73aabb2e3c9b3b93089436e4e2b6b71c8253b 906 kind=0
-module value value.wasm sha256:e079f48de44da1d15aece16da2fdef50ac108757322487a0a64e9cfe5eab2f40 480 kind=2
+module value value.wasm sha256:eb0c4960268200eadbfc368274b65b3da1918f8737fd022598295632c92efe25 523 kind=2
 module meta.1 meta.1.wasm sha256:e8a1de72c7913a5f33d32e90b1b0dd59d977124843dbc74e5ce526fbb9521801 708 kind=0
-module fn fn.wasm sha256:c9b8e010a875780fcf999a0f13d131f30d607484f6265a0c2ba32b5cbb099125 514 kind=1 arity=65
+module fn fn.wasm sha256:3f7c692ecbc88f16e946526e4f7b9017adea411fcddbfdd2d228341559177e09 491 kind=1 arity=65
 leaf meta 0 "eve.array/array-subtype-code"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,9 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.array/array-subtype-code"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.array/array-subtype-code"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -37,8 +39,7 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.array/-subtype
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

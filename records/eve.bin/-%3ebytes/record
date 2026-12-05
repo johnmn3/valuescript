@@ -3,7 +3,7 @@ name eve.bin/->bytes
 source vendor/eve/src/eve/bin.cljc
 span sha256:8d3cd5d04506367446da7e89bf9dd6a3f99d34ff99ca339b0d933b9978abc024 652
 module meta meta.wasm sha256:000849167da81a3b594cdbbdcc3bb64fb7b094b82f141ff2d9e4f7db7fe0b6fe 1034 kind=0
-module fn fn.wasm sha256:6073e03662dd508a516eb2fd3b55299e23bce67f3f572b6ddd30b5d1d770fd15 6686 kind=1 arity=65
+module fn fn.wasm sha256:f7ae1dccd2892f26994438c80e34324f9c6d1ccc58af311022a88d489c9a7be7 6680 kind=1 arity=65
 leaf meta 0 "eve.bin/->bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,7 +60,7 @@ leaf fn 33 "\x02:vs-lay--1679067756"
 leaf fn 34 "\x02:inner"
 leaf fn 35 "identity"
 leaf fn 36 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
-leaf fn 37 "vs.core/rt-ptab-fn"
+leaf fn 37 "vs.core/rt-ptc-fn"
 leaf fn 38 "apply"
 leaf fn 39 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 40 "vs.core/num-bnot"
@@ -73,7 +73,7 @@ leaf fn 46 "\x02:block-sizes"
 leaf fn 47 "vs.core/num-mul"
 leaf fn 48 "vs.core/num-ulong"
 leaf fn 49 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 50 "vs.core/rt-ptab-call3"
+leaf fn 50 "vs.core/rt-ptc-call3"
 inline eve.bin/copy-run
 inline eve.bin/host-bytes?
 inline eve.deftype-proto.alloc/node-bytes
@@ -81,4 +81,4 @@ inline eve.encoding/make-bytes
 inline eve.flat-io/chunk-bytes
 inline eve.flat-io/u8
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

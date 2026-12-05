@@ -3,14 +3,14 @@ name eve.set/EveHashSet-type-id--dispose
 source vendor/eve/src/eve/set.cljc
 span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
 order 1000000
-module fn fn.wasm sha256:32624b720f2e73a4731acefaec6b8ef2855c5f6e422ac5d9ce25138d193ae868 3052 kind=1 arity=66
+module fn fn.wasm sha256:d5796cf9c90641617a25d3bcb9b50417185fcd21b57b68a32aced09c8ddadde6 3047 kind=1 arity=66
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1936406032"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 6 "vs.core/rt-ptab-call1"
+leaf fn 6 "vs.core/rt-ptc-call1"
 leaf fn 7 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 8 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
 leaf fn 9 "number?"
@@ -30,4 +30,4 @@ leaf fn 22 "nth"
 leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

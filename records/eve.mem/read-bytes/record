@@ -3,7 +3,7 @@ name eve.mem/read-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:4b37a139fd5e32839b29c5ab979e76786e1e05972afc4fbec54aacd7fcba4059 77
 module meta meta.wasm sha256:fe3d0286644057ebae5153213e633c5b29ce7e24451ebba50be9dbb98d40c76b 752 kind=0
-module fn fn.wasm sha256:e9d97b583571a5962b1853fc80da5dfd9b74b1387e2b32112a150b6982569c5f 582 kind=1 arity=67
+module fn fn.wasm sha256:1cf8c2adb8cbaee138297aa88bd62d2a38e7158e817e60c98fcde43f0ede279e 559 kind=1 arity=67
 leaf meta 0 "eve.mem/read-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.mem/-read-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

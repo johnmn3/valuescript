@@ -4,7 +4,7 @@ source vendor/eve/src/eve/jlog.cljc
 span sha256:0a978c7ef4160216b1d4e6e01eccd732cb6b2f013ce8da2244796c3217bf85be 1993
 module meta meta.wasm sha256:e3a64ee7714b1ce8b058958a1fd85a57fab9111131b0a84ecfad5a2fc70fcefe 1590 kind=0
 module fn fn.wasm sha256:389631311e8bea45db9bdf9e71dce695b4a7733e5fe0fa6b65ca88ee67eef888 463 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:3f7ce63b03f0e67b1296b3c92b75987922b7befca7680bd4ded4dfef67393043 5607 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:c948ea11ce0c6f6b257ae44422ff02dcdbc0f55dccac4c970deae18fc9ea9f1b 5566 kind=1 arity=66
 leaf meta 0 "eve.jlog/create!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -79,7 +79,7 @@ leaf fn.1 47 "vs.core/num-sub"
 leaf fn.1 48 "vs.core/num-min"
 leaf fn.1 49 "=="
 leaf fn.1 50 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf fn.1 51 "vs.core/rt-ptab-call3"
+leaf fn.1 51 "vs.core/rt-ptc-call3"
 leaf fn.1 52 "eve.jlog/H_VERSION"
 leaf fn.1 53 "eve.jlog/LOG_VERSION"
 leaf fn.1 54 "eve.mem/IMemRegion--vs-t--store-i32!"
@@ -111,4 +111,4 @@ inline eve.mem/-store-i32!
 inline eve.mem/-write-bytes!
 inline eve.region/open-mmap-region
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

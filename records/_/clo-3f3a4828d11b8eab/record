@@ -1,0 +1,19 @@
+vs-record 1
+name clo-3f3a4828d11b8eab
+source vendor/eve/src/eve/atom.cljc
+span sha256:0c2fc12da320e24b4715f73277d82284fe205065fdc245fa771ecc772df8f8b4 1402
+module clo-3f3a4828d11b8eab clo-3f3a4828d11b8eab.wasm sha256:37c30bbb6f4875283d5859fe5c183c297ee24060bbacac97bb09c6c24e4945ec 1176 kind=1 cid=clo-3f3a4828d11b8eab capc=2 argc=0 arity=66
+leaf clo-3f3a4828d11b8eab 0 "System/currentTimeMillis"
+leaf clo-3f3a4828d11b8eab 1 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
+leaf clo-3f3a4828d11b8eab 2 "lookup-value"
+leaf clo-3f3a4828d11b8eab 3 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-3f3a4828d11b8eab 4 "vs.core/rt-ptc-call2"
+leaf clo-3f3a4828d11b8eab 5 "vs.core/num-pos?"
+leaf clo-3f3a4828d11b8eab 6 "vs.core/num-sub"
+leaf clo-3f3a4828d11b8eab 7 "eve.atom/RECOVERY_DRAIN_MS"
+leaf clo-3f3a4828d11b8eab 8 "vs.core/num-lt"
+leaf clo-3f3a4828d11b8eab 9 "Thread/sleep"
+leaf clo-3f3a4828d11b8eab 10 "vs.core/rt-lng-bits"
+leaf clo-3f3a4828d11b8eab 11 "vs.core/num-inc"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

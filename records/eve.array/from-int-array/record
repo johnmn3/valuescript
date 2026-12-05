@@ -3,7 +3,7 @@ name eve.array/from-int-array
 source vendor/eve/src/eve/array.cljc
 span sha256:d0777c9a970351dd2458e754ee75331c2c8e99c589174339408772ccf51a12ae 304
 module meta meta.wasm sha256:139cf1f164bb68d253608cae88f1ec552590de941f8b61f6ecc70ffaee960fd3 932 kind=0
-module fn fn.wasm sha256:57fddda532c17510c5c826e9bdac0987ea852690bb319922d4eac1b34cc3f59c 5167 kind=1 arity=65
+module fn fn.wasm sha256:010ece57862223e1b5c3dfd11a22eb66b90842c9b36f5323c40b94665fd2bfe9 5162 kind=1 arity=65
 leaf meta 0 "eve.array/from-int-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,7 +42,7 @@ leaf fn 15 "\x02:int32"
 leaf fn 16 "eve.array/eve-array-uninit"
 leaf fn 17 "vs.core/num-pos?"
 leaf fn 18 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 19 "vs.core/rt-ptab-call1"
+leaf fn 19 "vs.core/rt-ptc-call1"
 leaf fn 20 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 21 "eve.array/HEADER_SIZE"
 leaf fn 22 "number?"
@@ -56,4 +56,4 @@ leaf fn 29 "eve.array/flat-eve-array"
 inline eve.array/from-element-bytes
 inline eve.encoding/i32s->bytes-le
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

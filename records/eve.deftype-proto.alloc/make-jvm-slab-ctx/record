@@ -7,7 +7,7 @@ module fn fn.wasm sha256:dc1f6488be3b660f40dba8ba210d206d13aaf237ad52d75766e5842
 module fn.1 fn.1.wasm sha256:28400ee2c057bfeda00c783764a2446635b025229141355b80270cef4d3529c9 657 kind=1 arity=69
 module fn.2 fn.2.wasm sha256:421516bfdf5a2fd6977c31f7a96c3f933899d771c43ab9d9e27da7c477f62a5f 709 kind=1 arity=70
 module fn.3 fn.3.wasm sha256:1218315f114b1e0961b633c4342dd04821939352ac7e37c8929c84f40c9fa048 736 kind=1 arity=71
-module fn.4 fn.4.wasm sha256:6c3d173866592bec5feaf64205617fc0c5163dfa1db97f0d9eb212e3d601ba70 11253 kind=1 arity=72
+module fn.4 fn.4.wasm sha256:a4efded25233558af5b1ce4863d421d19b466a1d0abb7be0c0d49f7cd6ffbcf7 11240 kind=1 arity=72
 leaf meta 0 "eve.deftype-proto.alloc/make-jvm-slab-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,7 +44,7 @@ leaf fn.4 5 "nth"
 leaf fn.4 6 "eve.deftype-proto.data/SLAB_HDR_DATA_OFFSET"
 leaf fn.4 7 "lookup-value"
 leaf fn.4 8 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn.4 9 "vs.core/rt-ptab-call2"
+leaf fn.4 9 "vs.core/rt-ptc-call2"
 leaf fn.4 10 "vs.core/num-int"
 leaf fn.4 11 "vs.core/rt-store!"
 leaf fn.4 12 "vs.core/rt-acc-set"
@@ -99,4 +99,4 @@ inline eve.deftype-proto.data/slab-desc-offset
 inline eve.mem/-load-i32
 inline eve.slab-io/domain
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

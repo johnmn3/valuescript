@@ -3,7 +3,7 @@ name eve.thread.task/canonical
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:8f702c6f46e77e5468bec308dd90441775e75ff1cc2bda24f1291551d64f0e7d 876
 module meta meta.wasm sha256:df93ac82258a381db301cbef5117165bcf4266724b6d7dcb980725102f6cd033 1157 kind=0
-module fn fn.wasm sha256:803ae77c1e817f6009a77118cecad271c25966b4b43d0b0441b09e25e0e792ad 1862 kind=1 arity=65
+module fn fn.wasm sha256:6d69cfffe35dfd1b03d0a16b9985c9e3c97fd963200c761cb427b97cfd70875f 1866 kind=1 arity=65
 leaf meta 0 "eve.thread.task/canonical"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ leaf fn 29 "contains?"
 leaf fn 30 "name"
 leaf fn 31 "pr-str"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

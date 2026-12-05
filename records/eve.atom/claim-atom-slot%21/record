@@ -3,7 +3,7 @@ name eve.atom/claim-atom-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:1b5e13480d29ee2c9e0cdb980986111ca122793d3465fd77108bfb53ec8d57dd 1757
 module meta meta.wasm sha256:73d082b7dc78263550214169abc7d20f07dd5810afeb6d990fa3844a63b807f3 987 kind=0
-module fn fn.wasm sha256:13a0fea94b6f1538921bedb864697673e2a87840e7442459342b010dad03118d 2473 kind=1 arity=66
+module fn fn.wasm sha256:4246200db7a29dd8433d83063280210a96c6f750fdb11ba2b7aaded759ba9c46 2450 kind=1 arity=66
 leaf meta 0 "eve.atom/claim-atom-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/ROOT_ATOM_TABLE_CAPACITY"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 3 "vs.core/rt-ptab-call2"
+leaf fn 3 "vs.core/rt-ptc-call2"
 leaf fn 4 "vs.core/num-pos?"
 leaf fn 5 "eve.deftype-proto.data/MAX_ATOM_SLOTS"
 leaf fn 6 "vs.core/num-min"
@@ -49,15 +49,15 @@ leaf fn 23 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 24 "=="
 leaf fn 25 "eve.atom/CLAIMED_SENTINEL"
 leaf fn 26 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 27 "vs.core/rt-ptab-fn"
+leaf fn 27 "vs.core/rt-ptc-fn"
 leaf fn 28 "apply"
 leaf fn 29 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
 leaf fn 30 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 31 "vs.core/rt-ptab-call3"
+leaf fn 31 "vs.core/rt-ptc-call3"
 leaf fn 32 "vs.core/num-inc"
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-store-i32!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

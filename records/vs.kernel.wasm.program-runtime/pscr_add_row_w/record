@@ -7,6 +7,7 @@ module kbody k1.body sha256:28eb1287c8d3b37056e8bb928fea5afca07dad7156f0dfaf0bcd
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.ThreadUnsafePscr/add-row-w!"
 layout kernel
+<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
 =======
 module kbody k1.body sha256:2bb22f27c2b4ad63b7b287d7283766528ff4aa96534d2a92b018ea35e58edb9c 256 mode=k1
@@ -15,3 +16,6 @@ link export "prog:vs.ThreadUnsafePscr/add-row-w!"
 layout kernel
 minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
 >>>>>>> origin/claude/beautiful-euler-4a2vht
+=======
+minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
+>>>>>>> origin/claude/amazing-dijkstra-uj6ahi

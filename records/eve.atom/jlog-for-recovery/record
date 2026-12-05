@@ -3,7 +3,7 @@ name eve.atom/jlog-for-recovery
 source vendor/eve/src/eve/atom.cljc
 span sha256:2c39e000f4aa2e7abb09477e0ff2e12c1a19a979d8e4095d073a199b45981dad 726
 module meta meta.wasm sha256:31a082cef6f6a12447c26e32b245f5421ed7dab210a9362d1bc630b9bf4f87b3 1195 kind=0
-module fn fn.wasm sha256:1c1f3dbe61bd9422db5ab3fe9c429cf773f200f7b7c993c9c8f87b048b4ebc3b 1768 kind=1 arity=67
+module fn fn.wasm sha256:42e7364e467776e7b89235f61d0a1700fd95336bb19b5ddcdcd80cd6f301e3c9 1767 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-for-recovery"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,7 +32,7 @@ leaf fn 5 "eve.region/open-mmap-region"
 leaf fn 6 "eve.jlog/H_MAGIC"
 leaf fn 7 "lookup-value"
 leaf fn 8 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 9 "vs.core/rt-ptab-call2"
+leaf fn 9 "vs.core/rt-ptc-call2"
 leaf fn 10 "vs.core/num-zero?"
 leaf fn 11 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 12 "\x02:lustre?"
@@ -52,4 +52,4 @@ inline eve.atom/jlog-region-opts
 inline eve.jlog/magic
 inline eve.process/file-exists?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,9 +3,9 @@ name eve.core/rest
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:443a5052563ebb3c4f8e0875ded3b0b5b7d8f1301d2d8987ad610bc312232ee0 49
 module meta meta.wasm sha256:204df089512e346e686f1799dc7277b97048ae81e8e6eb7d976fc9900970fec6 701 kind=0
-module value value.wasm sha256:f65207b5d4f67bee43ff610e9f1ef0a8a75daad1d5655a928478afdc22c1d4c0 465 kind=2
+module value value.wasm sha256:7431888305bc8d2c191f9554b8a9d6e6b5f3885478fa0ec3d0be0249eeb1f524 505 kind=2
 module meta.1 meta.1.wasm sha256:b1828195e7b4a9c12ca6f592ef55989a5b09511ac3df013f5947cb918d513d67 675 kind=0
-module fn fn.wasm sha256:d96f063404d239e2920e15165c182bae967fad0c2960ed895e92017f0f17c092 820 kind=1 arity=65
+module fn fn.wasm sha256:2046d97dfc0b7863e33414a095229fd2d25f70be63d841fb5a02cc1699572a58 797 kind=1 arity=65
 leaf meta 0 "eve.core/rest"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,9 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/rest"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/rest"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -34,11 +36,10 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ISeqable--vs-t--seq"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "seq?"
-leaf fn 4 "eve.core/host-seq"
-leaf fn 5 "rest"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "seq?"
+leaf fn 3 "eve.core/host-seq"
+leaf fn 4 "rest"
 inline eve.core/seq
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

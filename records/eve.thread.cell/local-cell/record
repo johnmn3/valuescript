@@ -3,7 +3,7 @@ name eve.thread.cell/local-cell
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:0223a33108fe6d6613806efb71de1f93ad12401852ed7293e8716d071ba2f300 69
 module meta meta.wasm sha256:2f6476453a0183db0de723f097451702efd159e805e020257d0b40101335cea8 710 kind=0
-module fn fn.wasm sha256:9084ff376a7729b44204baec813dd3a9d78cf910196bd34897ede5f87d0df0ea 686 kind=1 arity=64
+module fn fn.wasm sha256:9e9f87afbf8d58b014debbbe09c5cf46b742c7eab55fa5afda63f266cf2df53c 744 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/local-cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,11 +22,11 @@ leaf fn 2 "\x02:q"
 leaf fn 3 "vs.core/rt-kvmap-own"
 leaf fn 4 "zipmap"
 leaf fn 5 "atom"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "eve.thread.cell/LocalCell"
-leaf fn 8 "\x02:queue"
-leaf fn 9 "\x02:idle"
-leaf fn 10 "vs.core/rt-typed-t"
+leaf fn 6 "eve.thread.cell/LocalCell--vs-shape"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:vs-lay-873057009"
+leaf fn 9 "vs.core/rt-struct-alloc-t"
+leaf fn 10 "vs.core/rt-struct-set-mut"
 inline eve.thread.cell/->LocalCell
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -4,7 +4,7 @@ source vendor/eve/src/eve/thread/pool.cljc
 span sha256:92e3bd5831286b41ff5feebc882af77c3bc5443a235f6fb0c9ac552344661cdc 434
 module meta meta.wasm sha256:5ee119ce9d4d3c62adb510135884699ae3cd97f7ff82383361bce8529ccc0064 1148 kind=0
 module fn fn.wasm sha256:672f1a516212008c14f3bdedbcc667a6fa5f7560524ce8e02347ac9c605309f6 612 kind=1 arity=68
-module fn.1 fn.1.wasm sha256:4a1b901fe4ad4a6d605ab210c8baa059d6d4ea82f63a758b4a746e9c95532198 942 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:9bcb78eacde84d5d9d84e3975020f9d52452801fc69959d7fe01bc2c14add825 919 kind=1 arity=69
 leaf meta 0 "eve.thread.pool/schedule-at-fixed-rate!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,11 +29,10 @@ leaf fn 0 "eve.thread.pool/schedule-at-fixed-rate!"
 leaf fn.1 0 "System/currentTimeMillis"
 leaf fn.1 1 "vs.core/num-add"
 leaf fn.1 2 "eve.thread.pool/IScheduled--vs-t--schedule"
-leaf fn.1 3 "lookup-value"
-leaf fn.1 4 "vs.core/rt-ptab-fn"
-leaf fn.1 5 "\x02:rate"
-leaf fn.1 6 "apply"
+leaf fn.1 3 "vs.core/rt-ptc-fn"
+leaf fn.1 4 "\x02:rate"
+leaf fn.1 5 "apply"
 inline eve.thread.cell/now
 inline eve.thread.pool/-schedule
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

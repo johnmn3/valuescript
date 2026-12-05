@@ -1,0 +1,17 @@
+vs-record 1
+name clo-79606dba8f7bc4e9
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-79606dba8f7bc4e9 clo-79606dba8f7bc4e9.wasm sha256:bde9be602ad85205f4dbb82fc53f859ff504205465d5881d93425fcd48722268 857 kind=1 cid=clo-79606dba8f7bc4e9 capc=0 argc=1 arity=65
+leaf clo-79606dba8f7bc4e9 0 "\x02:ci"
+leaf clo-79606dba8f7bc4e9 1 "vs.core/prog-h-raw-get"
+leaf clo-79606dba8f7bc4e9 2 "\x02:i"
+leaf clo-79606dba8f7bc4e9 3 "vs.core/num-pos?"
+leaf clo-79606dba8f7bc4e9 4 "vs.core/num-dec"
+leaf clo-79606dba8f7bc4e9 5 "eve.rseq/RSeq--vs-shape"
+leaf clo-79606dba8f7bc4e9 6 "lookup-value"
+leaf clo-79606dba8f7bc4e9 7 "\x02:vs-lay-955158652"
+leaf clo-79606dba8f7bc4e9 8 "vs.core/rt-struct-alloc-t"
+leaf clo-79606dba8f7bc4e9 9 "vs.core/rt-struct-set-mut"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

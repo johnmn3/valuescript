@@ -1,0 +1,22 @@
+vs-record 1
+name clo-514818a8c67776db
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-514818a8c67776db clo-514818a8c67776db.wasm sha256:9e4648b3e12904e30da4a18f5480c8232e97002e0482b2b75c4293816177cefc 1460 kind=1 cid=clo-514818a8c67776db capc=0 argc=3 arity=67
+leaf clo-514818a8c67776db 0 "\x02:vs-lay-184380227"
+leaf clo-514818a8c67776db 1 "vs.core/rt-slot-ref"
+leaf clo-514818a8c67776db 2 "\x02:sio__"
+leaf clo-514818a8c67776db 3 "vs.core/rt-field"
+leaf clo-514818a8c67776db 4 "\x02:offset__"
+leaf clo-514818a8c67776db 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-514818a8c67776db 6 "eve.codec/value->eve-bytes"
+leaf clo-514818a8c67776db 7 "eve.codec/value+sio->eve-bytes"
+leaf clo-514818a8c67776db 8 "eve.hamt-util/portable-hash-bytes"
+leaf clo-514818a8c67776db 9 "eve.map/hamt-assoc"
+leaf clo-514818a8c67776db 10 "nth"
+leaf clo-514818a8c67776db 11 "=="
+leaf clo-514818a8c67776db 12 "eve.map/make-hash-map"
+leaf clo-514818a8c67776db 13 "lookup-value"
+leaf clo-514818a8c67776db 14 "vs.core/num-inc"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

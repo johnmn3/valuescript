@@ -3,7 +3,7 @@ name eve.tally/hold!
 source vendor/eve/src/eve/tally.cljc
 span sha256:700b6575076cbe15a74677c32441eacf69b776d0f7bf995c0c7fbd0ace957aff 1110
 module meta meta.wasm sha256:02f833db61caadec0de329d69a6f1b4d91f3098aa0f1076883135e872eff0579 985 kind=0
-module fn fn.wasm sha256:741a82b3abcf7a3541eaf3896ffad9b30f684a86fb546bbf9728f7d099c3707b 15427 kind=1 arity=67
+module fn fn.wasm sha256:ce5844cc74bd17613a4a0d3dacca946c7f500081f76d0dd1c23e48fb5bb137fb 16411 kind=1 arity=67
 leaf meta 0 "eve.tally/hold!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,12 +49,13 @@ leaf fn 23 "get"
 leaf fn 24 "some?"
 leaf fn 25 "eve.tally/hold-one!"
 leaf fn 26 "\x02:new"
-leaf fn 27 "\x02:norow"
-leaf fn 28 "eve.tally/refs"
-leaf fn 29 "into"
-leaf fn 30 "vs.core/num-long"
-leaf fn 31 "mmap/i32"
+leaf fn 27 "identical?"
+leaf fn 28 "\x02:norow"
+leaf fn 29 "eve.tally/refs"
+leaf fn 30 "into"
+leaf fn 31 "vs.core/num-long"
+leaf fn 32 "mmap/i32"
 inline eve.tally/live?
 inline eve.tally/readable?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

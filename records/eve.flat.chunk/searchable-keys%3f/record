@@ -3,7 +3,7 @@ name eve.flat.chunk/searchable-keys?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c7ff8c1a984699e68e3e52b06e803c3ca2966571f656bf79cb2dbfaa3cf5556f 1291
 module meta meta.wasm sha256:8ae53a6c525cdd63da8393fe878f903105ec21f4e387dff9d995194f4c5fb271 1278 kind=0
-module fn fn.wasm sha256:730ad453718ac870cdfee6223bef74f38eeabcc0f81abba97075ab659b76b673 17622 kind=1 arity=66
+module fn fn.wasm sha256:4b7a940096e93229e76e9d948493ad67782b1d8a1541456adf764a786e1526b0 17626 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/searchable-keys?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

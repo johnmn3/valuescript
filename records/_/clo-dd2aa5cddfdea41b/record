@@ -1,0 +1,40 @@
+vs-record 1
+name clo-dd2aa5cddfdea41b
+source vendor/eve/src/eve/vec.cljc
+span sha256:bead465740c0af5a0092bcb235edcdd8237d414243ddd641ac0126c87e1c20d5 697
+module clo-dd2aa5cddfdea41b clo-dd2aa5cddfdea41b.wasm sha256:17320ff67e6df2bc977a4ffe37867053c7cfc8fe1a657c48f64614210af0da25 7721 kind=1 cid=clo-dd2aa5cddfdea41b capc=0 argc=4 arity=68
+leaf clo-dd2aa5cddfdea41b 0 "\x02:vs-lay--163166450"
+leaf clo-dd2aa5cddfdea41b 1 "vs.core/rt-slot-ref"
+leaf clo-dd2aa5cddfdea41b 2 "\x02:sio__"
+leaf clo-dd2aa5cddfdea41b 3 "vs.core/rt-field"
+leaf clo-dd2aa5cddfdea41b 4 "\x02:offset__"
+leaf clo-dd2aa5cddfdea41b 5 "eve.vec/SABVECROOT_ROOT_OFFSET"
+leaf clo-dd2aa5cddfdea41b 6 "lookup-value"
+leaf clo-dd2aa5cddfdea41b 7 "number?"
+leaf clo-dd2aa5cddfdea41b 8 "vs.core/num-bnot"
+leaf clo-dd2aa5cddfdea41b 9 "vs.core/rt-lng-bits"
+leaf clo-dd2aa5cddfdea41b 10 "vs.core/num-mul"
+leaf clo-dd2aa5cddfdea41b 11 "vs.core/num-add"
+leaf clo-dd2aa5cddfdea41b 12 "mmap/i32"
+leaf clo-dd2aa5cddfdea41b 13 "mmap/load-i32"
+leaf clo-dd2aa5cddfdea41b 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-dd2aa5cddfdea41b 15 "eve.vec/SABVECROOT_SHIFT_OFFSET"
+leaf clo-dd2aa5cddfdea41b 16 "eve.vec/eve-vector?"
+leaf clo-dd2aa5cddfdea41b 17 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf clo-dd2aa5cddfdea41b 18 "vs.core/rt-ptc-call1"
+leaf clo-dd2aa5cddfdea41b 19 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-dd2aa5cddfdea41b 20 "vs.core/num-not-equals"
+leaf clo-dd2aa5cddfdea41b 21 "eve.slab-io/domains"
+leaf clo-dd2aa5cddfdea41b 22 "deref"
+leaf clo-dd2aa5cddfdea41b 23 "nth"
+leaf clo-dd2aa5cddfdea41b 24 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-dd2aa5cddfdea41b 25 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-dd2aa5cddfdea41b 26 "vs.core/num-pos?"
+leaf clo-dd2aa5cddfdea41b 27 "eve.vec/MASK"
+leaf clo-dd2aa5cddfdea41b 28 "eve.deftype-proto.alloc/node-i32"
+leaf clo-dd2aa5cddfdea41b 29 "=="
+leaf clo-dd2aa5cddfdea41b 30 "eve.vec/SHIFT_STEP"
+leaf clo-dd2aa5cddfdea41b 31 "vs.core/num-sub"
+leaf clo-dd2aa5cddfdea41b 32 "eve.vec/dispose!"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

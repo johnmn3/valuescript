@@ -3,7 +3,7 @@ name eve.retire/val-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:ce707fb33aa85160c585dcc5dcb3c7a8228f2aa783e8dbe19de29ac5b81c93ad 543
 module meta meta.wasm sha256:a3a0993c127531f5e4a9ee7d751fd6fe6d564b727531ec057f8daf80eda4b30e 891 kind=0
-module fn fn.wasm sha256:e8399b19aa462ee096df1efb36c860e8b482d2ee431a8e98eefccdd4b453237d 13421 kind=1 arity=66
+module fn fn.wasm sha256:4b93fae7ffe26404793e5286b16e0ad69d1b99e8cf6c23f5f105bd65987818c7 15869 kind=1 arity=66
 leaf meta 0 "eve.retire/val-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 20 "vs.core/num-bnot"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

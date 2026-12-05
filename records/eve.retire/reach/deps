@@ -1,6 +1,9 @@
 ==
+clojure.core/conj!
 clojure.core/merge
 clojure.core/nth
+clojure.core/persistent!
+clojure.core/transient
 conj
 contains?
 empty?

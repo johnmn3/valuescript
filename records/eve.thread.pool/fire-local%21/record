@@ -3,7 +3,7 @@ name eve.thread.pool/fire-local!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:9fcf83ad7d36b1de97b158c960ec9ffaa634f302abceba7154215df58008b3b7 1135
 module meta meta.wasm sha256:11713093dc8833f45eb9a837eb79e95429f9f150f334c2c781ffe72183f6a0f8 1036 kind=0
-module fn fn.wasm sha256:8b560ca5d971f8039e741cf07a57500684571508d5e1d70629c1e3942d4bdcc5 3002 kind=1 arity=66
+module fn fn.wasm sha256:8b62528c05fc0ce2ff2cd4b8667fc39999a22347b2f0c6fa3599f915f89b0c91 2984 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/fire-local!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf fn 1 "get"
 leaf fn 2 "identity"
 leaf fn 3 "\x02:once"
 leaf fn 4 "\x02:mode"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 5 "identical?"
 leaf fn 6 "\x02:queued"
 leaf fn 7 "deref"
 leaf fn 8 "\x02:state"
@@ -35,9 +35,9 @@ leaf fn 9 "\x02:pool"
 leaf fn 10 "eve.thread.cell/pools"
 leaf fn 11 "lookup-value"
 leaf fn 12 "eve.thread.cell/IPoolEngine--vs-t--cell"
-leaf fn 13 "vs.core/rt-ptab-call1"
+leaf fn 13 "vs.core/rt-ptc-call1"
 leaf fn 14 "eve.thread.cell/ICell--vs-t--submit!"
-leaf fn 15 "vs.core/rt-ptab-call2"
+leaf fn 15 "vs.core/rt-ptc-call2"
 leaf fn 16 "eve.thread.descriptor/settled-states"
 leaf fn 17 "contains?"
 leaf fn 18 "\x02:cancel-requested"
@@ -62,7 +62,7 @@ leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 37 "\x02:work"
 leaf fn 38 "\x02:fn"
 leaf fn 39 "\x02:id"
-leaf fn 40 "clo-83bd8b50cd725325"
+leaf fn 40 "clo-782bfefb2552e080"
 leaf fn 41 "\x02:cell"
 leaf fn 42 "\x02:frame"
 leaf fn 43 "eve.thread.pool/new-entry"
@@ -71,4 +71,4 @@ inline eve.thread.cell/-submit!
 inline eve.thread.cell/enqueue!
 inline eve.thread.descriptor/done?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

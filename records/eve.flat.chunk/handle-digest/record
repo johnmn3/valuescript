@@ -3,11 +3,11 @@ name eve.flat.chunk/handle-digest
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d1e2141c983dd9aff6a916e352742f8167757065ee2c51e92c9b80bf9940d9e1 752
 module meta meta.wasm sha256:4a162e096fd661b8179b827033445641f5969c8834ea8a990c880a7bf8cfca90 1064 kind=0
-module value value.wasm sha256:7b00434869a220ae895705ff70e4bfdf1567f03fffa06c3f5e6ff1e28364dc1c 480 kind=2
+module value value.wasm sha256:137d1bbc57630c0138a6a596655c0ee4461144c995d32e0acb0e3c2aab975034 523 kind=2
 module meta.1 meta.1.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0
-module value.1 value.1.wasm sha256:7b00434869a220ae895705ff70e4bfdf1567f03fffa06c3f5e6ff1e28364dc1c 480 kind=2
+module value.1 value.1.wasm sha256:137d1bbc57630c0138a6a596655c0ee4461144c995d32e0acb0e3c2aab975034 523 kind=2
 module meta.2 meta.2.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0
-module fn fn.wasm sha256:5629f72c0e837976239161c5268999ec52dd5fd5b5c39d6e77e1005074db9565 1302 kind=1 arity=66
+module fn fn.wasm sha256:8be4348c690ed59ae521705a2c4b9c327f5de86dc3137b75a5f108bdbe0bf299 1330 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/handle-digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,7 +30,9 @@ leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/handle-digest"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/handle-digest"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -44,7 +46,9 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf value.1 0 "eve.flat.chunk/handle-digest"
-leaf value.1 1 "vs.core/rt-def-set!"
+leaf value.1 1 "vs.core/rt-var-of-fn"
+leaf value.1 2 "vs.core/rt-var-root"
+leaf value.1 3 "vs.core/rt-def-set!"
 leaf meta.2 0 "eve.flat.chunk/handle-digest"
 leaf meta.2 1 "vs.core/rt-var-of-fn"
 leaf meta.2 2 "\x02:ns"
@@ -64,8 +68,8 @@ leaf fn 3 "=="
 leaf fn 4 "vs.core/rt-slot-ref"
 leaf fn 5 "\x02:rdigest"
 leaf fn 6 "some?"
-leaf fn 7 "clo-6479bb7013a888ba"
+leaf fn 7 "clo-1387e450bbd9af0b"
 leaf fn 8 "clo-279dcd4409f53d93"
 leaf fn 9 "try-runtime"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

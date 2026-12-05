@@ -1,0 +1,20 @@
+vs-record 1
+name clo-b67f8715f2f2cf88
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-b67f8715f2f2cf88 clo-b67f8715f2f2cf88.wasm sha256:f28c6668a3d27e51262f0a1ae76d66e09cd723160a4896cdc8dd7471ec9fb60d 2155 kind=1 cid=clo-b67f8715f2f2cf88 capc=0 argc=2 arity=66
+leaf clo-b67f8715f2f2cf88 0 "\x02:sio__"
+leaf clo-b67f8715f2f2cf88 1 "vs.core/prog-h-raw-get"
+leaf clo-b67f8715f2f2cf88 2 "\x02:offset__"
+leaf clo-b67f8715f2f2cf88 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-b67f8715f2f2cf88 4 "eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY"
+leaf clo-b67f8715f2f2cf88 5 "lookup-value"
+leaf clo-b67f8715f2f2cf88 6 "byte-array"
+leaf clo-b67f8715f2f2cf88 7 "vs.core/num-long"
+leaf clo-b67f8715f2f2cf88 8 "vs.core/num-ubyte"
+leaf clo-b67f8715f2f2cf88 9 "vs.core/rt-store!"
+leaf clo-b67f8715f2f2cf88 10 "vs.core/rt-acc-set"
+leaf clo-b67f8715f2f2cf88 11 "aset"
+leaf clo-b67f8715f2f2cf88 12 "vs.core/rt-lng-bits"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,9 +3,9 @@ name eve.bin/bin=
 source vendor/eve/src/eve/bin.cljc
 span sha256:007279409f61f31b33f45aee9e8628458244a840d1162c2bedf46e4e14745deb 476
 module meta meta.wasm sha256:68c2a939a802c9849ad454e6cac53afc753ab6b17e9cbecb65a11228c810255a 851 kind=0
-module value value.wasm sha256:d7c01134b594bd9d7c1fb2a507de9fec3d9e11438ce1441ccb38016b2bad2e6c 464 kind=2
+module value value.wasm sha256:a97504731a83c42058fa7ae395f7dfc1d98a2be34a63d31345a3b9bb0907c297 507 kind=2
 module meta.1 meta.1.wasm sha256:8ec82fd755597cc80608a60a30ceb75c154b206c7ae4558c9a037e4866c66e61 676 kind=0
-module fn fn.wasm sha256:c79b92d1d9e1772fd0a8a5e536f2f3c6c70f74498e40d56a8e90933fd2fb9047 5437 kind=1 arity=66
+module fn fn.wasm sha256:3e39eed82c05b5f5f37ace24763dbb32c19769006f5677c461378f7be64b8f70 5441 kind=1 arity=66
 leaf meta 0 "eve.bin/bin="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,9 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.bin/bin="
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.bin/bin="
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -74,4 +76,4 @@ inline eve.bin/run-u8
 inline eve.flat-io/bytes=
 inline eve.flat-io/chunk-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

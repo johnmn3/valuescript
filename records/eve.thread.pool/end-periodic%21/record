@@ -3,7 +3,7 @@ name eve.thread.pool/end-periodic!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:d6cd9afb7a78a6a2a2b125af2fb44d56f5a72d2301753ce62ae8208faa1ad848 297
 module meta meta.wasm sha256:6b5e49da9caee4ba2b70ef6b872121cd80d66e9bd399459865dbf7d9f1460af8 955 kind=0
-module fn fn.wasm sha256:719b975c9e7ed389a3fef86a0d2d8d968f073525793fe9f9dd0e94054df9142e 4099 kind=1 arity=66
+module fn fn.wasm sha256:87f7f3d884e233081d5560f5dcb488896902e6424053fb280ccef32a780483e8 4098 kind=1 arity=66
 leaf meta 0 "eve.thread.pool/end-periodic!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,7 +62,7 @@ leaf fn 36 "some?"
 leaf fn 37 "default"
 leaf fn 38 "rest"
 leaf fn 39 "eve.thread.cell/IRemoteEntry--vs-t--cancel-remote!"
-leaf fn 40 "vs.core/rt-ptab-call1"
+leaf fn 40 "vs.core/rt-ptc-call1"
 leaf fn 41 "eve.thread.cell/cancel-local!"
 leaf fn 42 "\x02:ok"
 leaf fn 43 "\x02:cancelled"
@@ -96,4 +96,4 @@ leaf fn 70 "mmap/notify!"
 inline eve.thread.cell/cancel!
 inline eve.thread.pool/tell-home!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

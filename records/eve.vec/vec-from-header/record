@@ -3,11 +3,13 @@ name eve.vec/vec-from-header
 source vendor/eve/src/eve/vec.cljc
 span sha256:ef34e157b3c34bb82851687043764946f460c2b410eaba52dd7b9a8b2711bb28 785
 order 1000000
-module value value.wasm sha256:d954d0b0875062c28f5f27d16e318c12f01475223bd4e638b0b2c468b51a5b1f 475 kind=2
+module value value.wasm sha256:39cf89402ae847f7c3743a5a513a5d40c75a44d400df6203bb5ae580dbe27830 518 kind=2
 module meta meta.wasm sha256:761ce706ecd0276dbccf031a192b5bd30ca5dc74ccacd91f4d537473766620af 698 kind=0
 module fn fn.wasm sha256:103125268038eafba0928305502f1303e667047034dca1fd6ddefc6b67ebd6c5 639 kind=1 arity=66
 leaf value 0 "eve.vec/vec-from-header"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.vec/vec-from-header"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +28,4 @@ leaf fn 2 "\x02:vs-lay--163166450"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,9 +3,9 @@ name java.util.Random/-next-long!
 source src/java/util/Random.vs
 span sha256:352cb2eaee3756a961f5c98a680448d5c108c7a74814f0e3de9613c1578e11f9 132
 order 1000000
-module fn fn.wasm sha256:bbc153caf235816b5ac53e88b8de979c4791c57f43e511514151f16c5e6ee881 587 kind=1 arity=65
+module fn fn.wasm sha256:b71d08fea47183cc4e545e2f4010c8ebabcecf80b1be01582e3029fbd998f468 591 kind=1 arity=65
 leaf fn 0 "java.util.Random/-next!"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-add"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

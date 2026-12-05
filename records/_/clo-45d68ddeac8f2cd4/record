@@ -1,0 +1,8 @@
+vs-record 1
+name clo-45d68ddeac8f2cd4
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
+module clo-45d68ddeac8f2cd4 clo-45d68ddeac8f2cd4.wasm sha256:60406483e3b8fe80f5a9dfbed667b8a2cf2b56de111f28db225b733dd89e8098 750 kind=1 cid=clo-45d68ddeac8f2cd4 capc=3 argc=2 arity=69
+leaf clo-45d68ddeac8f2cd4 0 "vec"
+layout value collection
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

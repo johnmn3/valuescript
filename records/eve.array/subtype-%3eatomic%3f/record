@@ -3,7 +3,7 @@ name eve.array/subtype->atomic?
 source vendor/eve/src/eve/array.cljc
 span sha256:a9828a89ae9cef6fb7ea21149c44eb6d537c882b3fb03e16cd78dc9b092e2cbb 164
 module meta meta.wasm sha256:6ede935b84580f9d6446235b5e2f692726f8edc7f2e9b5d0831dd45fbaed685e 864 kind=0
-module fn fn.wasm sha256:856b4fc8d6f07394e9c46e059d88bbe0eb64f767628aead9b63230eca3bfb20d 626 kind=1 arity=65
+module fn fn.wasm sha256:00ae5a909874bd9bcd3a43feb38399bd1051d214af6bc2b5104139ad7851e6d6 630 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->atomic?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 0 "vs.core/num-int"
 leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-not-equals"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

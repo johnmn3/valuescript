@@ -2,7 +2,7 @@ vs-record 1
 name clo-b1db1de84008c46c
 source vendor/eve/src/eve/vec.cljc
 span sha256:3e2c5d98dcb1277db92b37ccefe19fdf671a3f58254bf85416b8f0d50873657e 1198
-module clo-b1db1de84008c46c clo-b1db1de84008c46c.wasm sha256:68a99de12ee491636982a4a34d2216c3297bbff696129afb5e9875d403b76651 9646 kind=1 cid=clo-b1db1de84008c46c capc=1 argc=1 arity=66
+module clo-b1db1de84008c46c clo-b1db1de84008c46c.wasm sha256:53997f1d6781380f1d69eb94bb2d241675c19a69a8fc53655db72f85c26a2fab 9650 kind=1 cid=clo-b1db1de84008c46c capc=1 argc=1 arity=66
 leaf clo-b1db1de84008c46c 0 "eve.vec/NODE_SIZE"
 leaf clo-b1db1de84008c46c 1 "lookup-value"
 leaf clo-b1db1de84008c46c 2 "vs.core/num-mul"
@@ -35,4 +35,4 @@ leaf clo-b1db1de84008c46c 28 "vs.core/num-inc"
 leaf clo-b1db1de84008c46c 29 "eve.deftype-proto.alloc/-sio-write-bytes!"
 leaf clo-b1db1de84008c46c 30 "mmap/u8!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

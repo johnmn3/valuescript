@@ -101,7 +101,7 @@
         res (d/run-action session-grant act inputs)]
     (is (= :guest (:route res)))
     (is (= #{"wasi:filesystem/types" "wasi:filesystem/preopens"} @seen))
-    (is (= ["fs"] (:host-ops res)))
+    (is (= [] (:host-ops res)))
     (is (= direct (:outputs res)))
     (is (identical? prev cap/*roots*))))
 

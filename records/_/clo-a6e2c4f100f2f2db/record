@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a6e2c4f100f2f2db
+source vendor/eve/src/eve/guard.clj
+span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
+module clo-a6e2c4f100f2f2db clo-a6e2c4f100f2f2db.wasm sha256:31b1acd2edae49814198a3ba4dbcbb755c0d193455331824464624f5142f153b 637 kind=1 cid=clo-a6e2c4f100f2f2db capc=2 argc=2 arity=68
+leaf clo-a6e2c4f100f2f2db 0 "eve.guard/wrap"
+leaf clo-a6e2c4f100f2f2db 1 "lookup-value"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

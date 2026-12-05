@@ -2,7 +2,7 @@ vs-record 1
 name clo-da0925d1ece15aad
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
-module clo-da0925d1ece15aad clo-da0925d1ece15aad.wasm sha256:e2acadd4c037698815660518fbe272260b8ed3ba1ba5fa35ae3cc23588f08da0 5573 kind=1 cid=clo-da0925d1ece15aad capc=0 argc=1 arity=65
+module clo-da0925d1ece15aad clo-da0925d1ece15aad.wasm sha256:396c6ddba158a4326672ea6ddf7d818c46ece7f6c2c7b539154999cd7627a553 5577 kind=1 cid=clo-da0925d1ece15aad capc=0 argc=1 arity=65
 leaf clo-da0925d1ece15aad 0 "vs.core/rt-scope-open-mark"
 leaf clo-da0925d1ece15aad 1 "eve.flat.chunk/IAttachMeta"
 leaf clo-da0925d1ece15aad 2 "lookup-value"
@@ -74,4 +74,4 @@ leaf clo-da0925d1ece15aad 67 "vs.core/prog-h-throwable"
 leaf clo-da0925d1ece15aad 68 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

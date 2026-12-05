@@ -1,0 +1,13 @@
+vs-record 1
+name clo-397a1304b0fdcb8d
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:7aa0630a95fd136c462b46f029e4ba4d8cbbc417b4f89450bfa0c4235153568f 1831
+module clo-397a1304b0fdcb8d clo-397a1304b0fdcb8d.wasm sha256:733b65039264c48e6cde56c52753a625c897410a1bc4755ef4f65c37e9808549 768 kind=1 cid=clo-397a1304b0fdcb8d capc=0 argc=1 arity=65
+leaf clo-397a1304b0fdcb8d 0 "nth"
+leaf clo-397a1304b0fdcb8d 1 "\x02:protocol"
+leaf clo-397a1304b0fdcb8d 2 "\x02:methods"
+leaf clo-397a1304b0fdcb8d 3 "clo-7742371a8c286e19"
+leaf clo-397a1304b0fdcb8d 4 "mapv"
+leaf clo-397a1304b0fdcb8d 5 "vs.core/rt-kvmap-own"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

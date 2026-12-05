@@ -862,7 +862,12 @@
      :on-transition-end (fn [el f] (j/invoke el "addEventListener" "transitionend" (fn [_] (f)) (j/to-js {:once true})))
      :replace-child (fn [el insert-child replace-child] (j/invoke el "replaceChild" insert-child replace-child))
      :remove-all-children (fn [el] (set-prop! el "textContent" ""))
-     :get-child (fn [el idx] (j/invoke (j/get-prop el "childNodes") "item" idx))
+     ;; childNodes crosses eve.dom as an array of node proxies, not a live NodeList: MEASURED 2026-12-04 on the
+     ;; script.broker page (dev.script.broker, a re-render of #app): (j/invoke childNodes "item" idx) threw
+     ;; `#js [{:vs-type "js.EveProxy" …}] ….item is not a function`; a NodeList (another host's) is still read by .item
+     :get-child (fn [el idx]
+                  (let [cs (j/get-prop el "childNodes")]
+                    (if (j/js-array? cs) (nth (j/arr-items cs) idx nil) (j/invoke cs "item" idx))))
      :next-frame (fn [f] (dom/request-animation-frame! (fn [_] (dom/request-animation-frame! (fn [_] (f))))))
      :remember (fn [node memory] (swap! memories assoc [:memory (node-key node)] memory))
      :recall (fn [node] (get (deref memories) [:memory (node-key node)]))}))

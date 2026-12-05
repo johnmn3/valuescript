@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Arrays/__form29
 source src/java/util/Arrays.vs
 span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
-module meta meta.wasm sha256:7d6345f3030e3e871209bee64ad2503754acda3285897ed3325aed9cc8cc150c 2033 kind=0
+module meta meta.wasm sha256:9af9c3613ebd694fa3e90f6da589f2d772656207f0c84759f8a8699f063089f0 2033 kind=0
 leaf meta 0 "java.util.Arrays$ArrayList"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -33,7 +33,7 @@ leaf meta 26 "make-arity-fn"
 leaf meta 27 "iterator"
 leaf meta 28 "clo-636800ed95001c3b"
 leaf meta 29 "forEach"
-leaf meta 30 "clo-835bf284768d901d"
+leaf meta 30 "clo-4b58711138ebc10f"
 leaf meta 31 "sort"
 leaf meta 32 "clo-fb211dae72091a4a"
 leaf meta 33 "equals"
@@ -63,4 +63,4 @@ inline java.util.Arrays/-writable!
 inline java.util.Iterator/-over
 inline vs.interop/throw!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

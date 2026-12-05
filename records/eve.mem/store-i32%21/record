@@ -3,7 +3,7 @@ name eve.mem/store-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:3884f94bde192e0ffa6a672082c1b0e80fb202252cdcae13caf0c99903f67d95 77
 module meta meta.wasm sha256:d4fc5660394735dd7fac66ffab1ddf904b259fabe2aeea84a89f26eef8a722a5 752 kind=0
-module fn fn.wasm sha256:a610b7691d0dad848ffbf51b6dca93ec1f09d45e9a9609d7e996c19592b2ea94 582 kind=1 arity=67
+module fn fn.wasm sha256:d6e10609ea51b10e64bac66794bdd5ab0e356509e46eb072098c941d85a15429 559 kind=1 arity=67
 leaf meta 0 "eve.mem/store-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.mem/-store-i32!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

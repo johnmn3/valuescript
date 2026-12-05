@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/sio-read-expr
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:b7e435f6f6076665e63b1dd1cf8fa0343c36245b26b9c7801a8155988d2f0474 2683
 module meta meta.wasm sha256:14baf4c1ae181fea5fb8d3382a31f342b045089f41ef1ba9b2f7957eae7ecb53 1489 kind=0
-module fn fn.wasm sha256:e7d179d69fb9cd5acd93a9304e1cd5586834f353fd5557acba37f960fe38c544 2679 kind=1 arity=67
+module fn fn.wasm sha256:1d03541a41deec58baa619b6b7f0d3eeb90fe6f0292f0741005e7a8fc6191c8f 4852 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.vocab/sio-read-expr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,4 +68,4 @@ leaf fn 39 "\x01Double\x00longBitsToDouble"
 leaf fn 40 "\x01bit-or"
 leaf fn 41 "\x01bit-shift-left"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

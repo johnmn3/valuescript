@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/jvm-read-header-type-byte
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:d2c6487c019adfc3857165dbaf5099ad1615dba5c3d74df06706bdfd19d08eb9 212
 module meta meta.wasm sha256:53230412cc5222eb3d11a598aa0ae5e5d1e13317129d5b991a6a72be96045a76 960 kind=0
-module fn fn.wasm sha256:41858ed21ce2d584e6ca7915e01ff17c958cda330abb411af71682654cea17fb 2976 kind=1 arity=66
+module fn fn.wasm sha256:650684db67be3d2dd0e5c56b80b536d8334445b7c9cf8ab6204834137851a010 2980 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/jvm-read-header-type-byte"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "mmap/i32"
 inline eve.slab-io/read-u8
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

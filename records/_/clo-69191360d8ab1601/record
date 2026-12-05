@@ -1,0 +1,17 @@
+vs-record 1
+name clo-69191360d8ab1601
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-69191360d8ab1601 clo-69191360d8ab1601.wasm sha256:9de0ec1f5c3ba02af568d7447fb422eb440b588d6d4d816c77cb6e1e301607c2 1282 kind=1 cid=clo-69191360d8ab1601 capc=0 argc=3 arity=67
+leaf clo-69191360d8ab1601 0 "\x02:vs-lay-1414753326"
+leaf clo-69191360d8ab1601 1 "vs.core/rt-slot-ref"
+leaf clo-69191360d8ab1601 2 "\x02:n"
+leaf clo-69191360d8ab1601 3 "vs.core/rt-field"
+leaf clo-69191360d8ab1601 4 "vs.core/num-integer?"
+leaf clo-69191360d8ab1601 5 "vs.core/num-le"
+leaf clo-69191360d8ab1601 6 "vs.core/num-lt"
+leaf clo-69191360d8ab1601 7 "eve.bin/ubyte"
+leaf clo-69191360d8ab1601 8 "lookup-value"
+leaf clo-69191360d8ab1601 9 "vs.core/num-sub"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

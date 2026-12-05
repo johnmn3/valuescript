@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Date/__form10
 source src/java/util/Date.vs
 span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
-module meta meta.wasm sha256:e82bc8ac3018d7318fb920d75f5515c598dd8067363364650889ad41a576cdbc 2564 kind=0
+module meta meta.wasm sha256:6e6e2352b4ee4633ca78fede95c5d8a6ebdfb3e1c48b202682f95e512416f181 2564 kind=0
 leaf meta 0 "java.util.Date"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -52,7 +52,7 @@ leaf meta 45 "clo-8a93e8dc2bb4ad89"
 leaf meta 46 "getTimezoneOffset"
 leaf meta 47 "clo-d8b2424477f606c4"
 leaf meta 48 "toGMTString"
-leaf meta 49 "clo-f3da662c2ff5b710"
+leaf meta 49 "clo-78bb6a68aa1bf27d"
 leaf meta 50 "toInstant"
 leaf meta 51 "clo-11c5c321f5085aea"
 leaf meta 52 "setTime"
@@ -77,4 +77,4 @@ inline java.util.TimeZone/-utc-of-local
 inline java.util.TimeZone/getDefault
 inline vs.interop/throw!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

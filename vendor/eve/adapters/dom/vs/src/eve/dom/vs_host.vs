@@ -22,6 +22,7 @@
             [eve.encoding :as enc]
             [vs.cljs :as j]
             [vs.host :as host]
+            [vs.base.thread :as th]
             [clojure.string :as str]))
 
 ;; ---------------------------------------------------------------------------------------------------------------
@@ -31,7 +32,7 @@
 ;; a byte at a time): a frame's chunk is a binary, whose bytes rt-bin-str hands the row; the answer is eve.encoding's
 ;; byte array, as before
 (defn- bytes->b64 [b] (vs.core/rt-b64-encode (vs.core/rt-bin-str (fio/chunk b))))
-(defn- b64->bytes [s] (enc/b64->bytes s))
+(defn- b64->bytes [s] (byte-array (map unchecked-byte (enc/b64->bytes s))))   ; the plug answers eve.net.bytes' vector
 
 ;; ---------------------------------------------------------------------------------------------------------------
 ;; proxies
@@ -101,7 +102,13 @@
 
 (def host
   {:send (fn [frame] (b64->bytes (host/value! [:evedom :frame (bytes->b64 frame)])))
-   :defer (fn [f] (j/queue-microtask! f))
+   ;; the flush soon after the current task, ON THIS THREAD (eve.dom.core's :defer): VS's task loop — microtasks,
+   ;; timers, the page's events — runs on the main thread, so a mesh worker (a future, a cljs-thread loop) has no task
+   ;; of its own to follow and flushes at once; its frames carry its own ops (THE GUESTS)
+   :defer (fn [f] (if (zero? (th/worker-id)) (j/queue-microtask! f) (f)))
+   ;; THE GUESTS (eve.dom.core): a thread's ops go in frames of its own, keyed by its mesh worker id (0 on the main
+   ;; thread, and on every host without a mesh)
+   :thread (fn [] (th/worker-id))
    :proxy proxy-for
    :meta-of meta-of
    :undefined (fn [] nil)

@@ -3,7 +3,7 @@ name eve.thread.fold/emit
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:3e6e0be75f6378de024318dd463acfd8c2d86687568c727a27bc5bbc2a9b5add 233
 module meta meta.wasm sha256:9c2f8858fd73ae1d24c5f0f839332bf642d11ef9898385dc29bfbef3e65b635d 966 kind=0
-module fn fn.wasm sha256:80c2fa3af4d5cbeda2032f62c2662cfd5e8032f6c860ced40d933c7b81ebf03d 1043 kind=1 arity=67
+module fn fn.wasm sha256:a17948877df86738a201a5dba711f5e5a45c984c7dd41dca68abf9d33c615a10 1047 kind=1 arity=67
 leaf meta 0 "eve.thread.fold/emit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 3 "lazy-seq*"
 leaf fn 4 "cons"
 leaf fn 5 "vs.core/num-lt"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

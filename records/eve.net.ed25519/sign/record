@@ -3,7 +3,7 @@ name eve.net.ed25519/sign
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3955bdf95338e100c982a1a4c7aa35dc10d30d175e956d7b08ee64e7626a210c 618
 module meta meta.wasm sha256:421b99a3b33d5a9f75db9e131b8d3d2ee8b25b07dbb54ac79aed5125aaf11d23 881 kind=0
-module fn fn.wasm sha256:3138fed68b807061372ff3fd75343821b740d3796d68155993bd587bc9915646 2013 kind=1 arity=66
+module fn fn.wasm sha256:95d57ef54c8f8fe4f489c59e5329096be9690086ed7f0b19900863dac1966421 2017 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/sign"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ inline eve.net.ed25519/scalarbase
 inline eve.net.ed25519/seed-hash
 inline eve.net.sha512/sha512
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

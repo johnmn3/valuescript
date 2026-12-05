@@ -3,7 +3,7 @@ name eve.net.u64/from-le
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:a5f19c90677b1544453c1112cbbfe9a71dcd68f994fc31360ce9e41803a9da24 274
 module meta meta.wasm sha256:ec12fd05f3b1dc5cdc7066698481d3538ae0e231d429bf0c28f59cef047f2e19 863 kind=0
-module fn fn.wasm sha256:53876c922c69d89013c9d6d68e990a4d960eace35ab3a91cb8c9857eb848de75 767 kind=1 arity=66
+module fn fn.wasm sha256:3a2df7c102322ee6538d86010c79c673d740991affb57f90fe82f52c7163e913 816 kind=1 arity=66
 leaf meta 0 "eve.net.u64/from-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,8 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-27014b1a3319ae5d"
-leaf fn 1 "vs.core/num-mul"
-leaf fn 2 "vs.core/num-add"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "nth"
+leaf fn 3 "vs.core/num-mul"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

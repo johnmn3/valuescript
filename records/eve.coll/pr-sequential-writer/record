@@ -3,7 +3,7 @@ name eve.coll/pr-sequential-writer
 source vendor/eve/src/eve/coll.cljc
 span sha256:f5c2275e5968e242d1d8bb929235350b66b9440ea5117900e4da9133e772db2b 577
 module meta meta.wasm sha256:ef604ddbd67a919130c062a888fcef6aa61ef0a9042b84d216c797839bc07882 1044 kind=0
-module fn fn.wasm sha256:00a4aaaf908018d3d48d7baf14441813d97a321e313b984d6005ba5abff10d15 2686 kind=1 arity=71
+module fn fn.wasm sha256:3e4ea5169d216f82bba40feb141654a27abda8d4fba613e75452c93f9fb56242 2659 kind=1 arity=71
 leaf meta 0 "eve.coll/pr-sequential-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,20 +30,19 @@ leaf fn 0 "write"
 leaf fn 1 "str"
 leaf fn 2 "vs.interop/invoke"
 leaf fn 3 "eve.core/ISeqable--vs-t--seq"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.core/rt-ptab-call1"
-leaf fn 6 "seq?"
-leaf fn 7 "eve.core/host-seq"
-leaf fn 8 "*print-length*"
-leaf fn 9 "vs.core/rt-dyn"
-leaf fn 10 "vs.core/num-zero?"
-leaf fn 11 "..."
-leaf fn 12 "first"
-leaf fn 13 "next"
-leaf fn 14 "vs.core/num-dec"
+leaf fn 4 "vs.core/rt-ptc-call1"
+leaf fn 5 "seq?"
+leaf fn 6 "eve.core/host-seq"
+leaf fn 7 "*print-length*"
+leaf fn 8 "vs.core/rt-dyn"
+leaf fn 9 "vs.core/num-zero?"
+leaf fn 10 "..."
+leaf fn 11 "first"
+leaf fn 12 "next"
+leaf fn 13 "vs.core/num-dec"
 inline eve.core/-write
 inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

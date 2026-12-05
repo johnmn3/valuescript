@@ -3,7 +3,7 @@ name java.util.Collections/rotate
 source src/java/util/Collections.vs
 span sha256:0ef5908ad9b6255f354fceb7ea3f0c45412f42cef57a1d1d29b875c20bf360a9 282
 order 1000000
-module fn fn.wasm sha256:296397425192016fc2262990268aaf2c52ce58b0293f83418c1f04c6ea096d5a 3932 kind=1 arity=66
+module fn fn.wasm sha256:959ce95a10f6c95e4e73bea91dc5102e04a8606d7f5ad916fed73cd1ae5c47ec 4408 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -42,8 +42,10 @@ leaf fn 34 "set"
 leaf fn 35 "java.lang.UnsupportedOperationException"
 leaf fn 36 "vector"
 leaf fn 37 "map-indexed"
-leaf fn 38 "first"
-leaf fn 39 "second"
-leaf fn 40 "next"
+leaf fn 38 "vs.core/rt-kvec?"
+leaf fn 39 "first"
+leaf fn 40 "nth"
+leaf fn 41 "second"
+leaf fn 42 "next"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

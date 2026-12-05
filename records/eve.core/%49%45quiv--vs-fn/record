@@ -3,7 +3,7 @@ name eve.core/IEquiv--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d29d8d3f20d127dc53806348bb9ee5860bd7e05180109487f5a0cee19132046a 39
 order 1000000
-module fn fn.wasm sha256:6aaae1a4847c090594c8d919c324f10241eb232075e695eb9de7c04551340f46 5489 kind=1 arity=66
+module fn fn.wasm sha256:2972efd08ffd9d63c8b3143cdea39f6ff54481eab859ac921151f8937fb74cd9 5493 kind=1 arity=66
 leaf fn 0 "eve.core/IEquiv"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

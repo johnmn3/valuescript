@@ -3,7 +3,7 @@ name eve.atom/unregister-worker!
 source vendor/eve/src/eve/atom.cljc
 span sha256:97e324d47f87c9268bc30e4006989d326c8989407b90d66c55d45113734800a1 86
 module meta meta.wasm sha256:b523a327a2bb9eaa4749dc409655265780a779bd2ffc5273294e817c0d266cd3 754 kind=0
-module fn fn.wasm sha256:e248fd5785dcf85e21a38c58690065efe0c0c37d1964ec823a4b501a49fb2877 1179 kind=1 arity=66
+module fn fn.wasm sha256:ca0d0a10b2ea55c0fc3d9261dd48e86d6b74d7e01500dd6b75706e3b22f6c71a 1166 kind=1 arity=66
 leaf meta 0 "eve.atom/unregister-worker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,9 +27,9 @@ leaf fn 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 6 "vs.core/num-mul"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 9 "vs.core/rt-ptab-call3"
+leaf fn 9 "vs.core/rt-ptc-call3"
 leaf fn 10 "eve.deftype-proto.data/OFFSET_WS_STATUS"
 leaf fn 11 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 inline eve.atom/mmap-release-slot!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,7 +1,9 @@
-clojure.core/assoc
+clojure.core/assoc!
 clojure.core/get
 clojure.core/merge
 clojure.core/nth
+clojure.core/persistent!
+clojure.core/transient
 eve.obj.impl/align-offset
 eve.obj.impl/type-alignments
 eve.obj.impl/type-sizes

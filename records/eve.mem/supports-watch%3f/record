@@ -3,7 +3,7 @@ name eve.mem/supports-watch?
 source vendor/eve/src/eve/mem.cljc
 span sha256:8e33a6d627653971c5b8332b2007b7e515588ae17e3880337faa912a2022f862 65
 module meta meta.wasm sha256:a84a0f9ee8616221ce0b0675db8cd251afd5e988456c482360248add9b384057 721 kind=0
-module fn fn.wasm sha256:50617a953a9c685ae99ae28887c4fbd8ea19b1c860f0a20dfa858a9a88986aa0 521 kind=1 arity=65
+module fn fn.wasm sha256:cef63fde0e496811fe6b6f8ce48cbc977b7fdf46a6e7358b5087c35f9aec92a0 498 kind=1 arity=65
 leaf meta 0 "eve.mem/supports-watch?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,8 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--supports-watch?"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.mem/-supports-watch?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

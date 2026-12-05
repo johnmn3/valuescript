@@ -1,0 +1,9 @@
+vs-record 1
+name clo-1125f66a474769e6
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-1125f66a474769e6 clo-1125f66a474769e6.wasm sha256:ca808e9ebec92e9327086c93407599b5685d05c527b06a6b3c41ad61a3dc02cb 583 kind=1 cid=clo-1125f66a474769e6 capc=0 argc=3 arity=67
+leaf clo-1125f66a474769e6 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
+leaf clo-1125f66a474769e6 1 "lookup-value"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

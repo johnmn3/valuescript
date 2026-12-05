@@ -3,7 +3,7 @@ name eve.atom/jlog-note-claim!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8b61d0dbcba5f07821eb32fc880140d08199ae8f47c9d55b8c626f27b245e6d2 659
 module meta meta.wasm sha256:efebbcf260f55a9072d1db023a34cbf2930eb54f5842e3a24488f7701799a240 1069 kind=0
-module fn fn.wasm sha256:c36e343a2032f999294d29bdadde8637fc1288a94bf86ce51cf206a26eb508c3 1576 kind=1 arity=66
+module fn fn.wasm sha256:7242e51253037eb03ea4707310791f1652163c2b1d7f2a1266761484c470d5c1 1563 kind=1 arity=66
 leaf meta 0 "eve.atom/jlog-note-claim!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,7 +35,7 @@ leaf fn 9 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 13 "vs.core/rt-ptab-call2"
+leaf fn 13 "vs.core/rt-ptc-call2"
 leaf fn 14 "\x02:slot"
 leaf fn 15 "\x02:old"
 leaf fn 16 "\x02:new"
@@ -49,4 +49,4 @@ leaf fn 23 "eve.atom/jlog-await!"
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

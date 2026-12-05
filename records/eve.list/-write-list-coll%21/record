@@ -3,7 +3,7 @@ name eve.list/-write-list-coll!
 source vendor/eve/src/eve/list.cljc
 span sha256:3db75624c4f0326b1e311c465f23f07a63b54f0612b479afa779207bcef4094c 792
 module meta meta.wasm sha256:2a9b482463de90f54b3a73a99329a07144ecada0377cb2043112ae307b5308b6 999 kind=0
-module fn fn.wasm sha256:f9c4b9076eb39c0317f68d828049e0398cf02ed99ec2894cc73ad3945217283a 22370 kind=1 arity=67
+module fn fn.wasm sha256:4c394e45b2fbb08ce7352ab32fc1b33a4a8bdd66d9e0475dc6ceca2cc2f170ec 22374 kind=1 arity=67
 leaf meta 0 "eve.list/-write-list-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ leaf fn 27 "mmap/u8!"
 inline eve.codec/encode-value
 inline eve.list/write-list-header!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

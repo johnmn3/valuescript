@@ -3,7 +3,7 @@ name eve.atom/mark-stale-workers!
 source vendor/eve/src/eve/atom.cljc
 span sha256:a4ac1c7ef83a4d460cc0a441f266af59b65988e51df6a1602a9310def844a417 401
 module meta meta.wasm sha256:c84256fba5bce3ee87f5c5cee5669ddcac656629194b7878288842d2a9679f2b 733 kind=0
-module fn fn.wasm sha256:0acc5da555bcd99103524aae2471c02a7bfc464fbc5356ff63a926434d103ed4 2173 kind=1 arity=65
+module fn fn.wasm sha256:e9479e7155a9ccb74f84917ee246ced5c12d559ef343cec90fa9c4dd299d0b71 2164 kind=1 arity=65
 leaf meta 0 "eve.atom/mark-stale-workers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,7 +29,7 @@ leaf fn 8 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 9 "vs.core/num-mul"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 12 "vs.core/rt-ptab-call2"
+leaf fn 12 "vs.core/rt-ptc-call2"
 leaf fn 13 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
 leaf fn 14 "=="
 leaf fn 15 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
@@ -44,4 +44,4 @@ inline eve.atom/heartbeat-stale?
 inline eve.atom/worker-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

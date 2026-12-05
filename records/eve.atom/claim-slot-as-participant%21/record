@@ -3,7 +3,7 @@ name eve.atom/claim-slot-as-participant!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ca044ec175d72c06a693ab837378566a39b5fe798388c41119e8adc9c6705e08 333
 module meta meta.wasm sha256:342bdcaeac87319ffd4dd3b3f1146a20105c18624119ed1a1b6c40582ec0f8b0 988 kind=0
-module fn fn.wasm sha256:42d913e9da5f98259f83745f1e63a746bebdc2bbb0b2c437a027b2246020b125 783 kind=1 arity=65
+module fn fn.wasm sha256:5f82b25ca5cf06fbde83802178289635680753d295bc3754bb4306f93a170552 778 kind=1 arity=65
 leaf meta 0 "eve.atom/claim-slot-as-participant!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,11 +22,11 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.atom/HOLD_JOINING"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.atom/HOLD_JOINING"
+leaf fn 3 "lookup-value"
 leaf fn 4 "clo-1698b8d9df930f9c"
 leaf fn 5 "eve.atom/with-root-write*"
 inline eve.mem/-atomic-rmw?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

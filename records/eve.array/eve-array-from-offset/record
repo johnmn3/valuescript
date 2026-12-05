@@ -3,7 +3,7 @@ name eve.array/eve-array-from-offset
 source vendor/eve/src/eve/array.cljc
 span sha256:f6b2500014e30057fbccf46b8f964631aa780682e80733734045d271a64fcf0f 131
 module meta meta.wasm sha256:86800b083107a3219a3abf780a968865087f06ff89e2da65bae6a653fb46fead 856 kind=0
-module fn fn.wasm sha256:cd975c67a81040c5963b027e325cd488883ec9ddf3a9e8e26d632a4837408a7a 5682 kind=1 arity=66
+module fn fn.wasm sha256:c5b5fedf0f64b7f722fb9dc1f47840c11fcf3ad3212fceedbf987649706762ac 5990 kind=1 arity=66
 leaf meta 0 "eve.array/eve-array-from-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 26 "vs.core/num-bnot"
 leaf fn 27 "mmap/i32"
 inline eve.array/make-eve-array-instance
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

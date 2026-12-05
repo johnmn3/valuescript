@@ -3,9 +3,8 @@ name eve.flat.chunk/-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
 order 1000000
-module fn fn.wasm sha256:c7620bcd3b9f73da722cb4bb6f592c4bf40464913b600ad1e3c28c96515d4e13 517 kind=1 arity=65
+module fn fn.wasm sha256:0b1ee6eb058a47df7aeb6d822c6fc268b0850ee3308746f2d91003408b95f12a 494 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IFlatHandle--vs-t--rep"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

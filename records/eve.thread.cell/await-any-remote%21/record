@@ -3,7 +3,7 @@ name eve.thread.cell/await-any-remote!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:baac5283e6c3f6dc1575f5c41feee4b353578564f685ec0ec77c12defeab832a 449
 module meta meta.wasm sha256:114398811fb999780e08183479ab3017cf8599f74e7ccbe09c468f5f7736e61a 1000 kind=0
-module fn fn.wasm sha256:148f94a30586c3d188dbab3991bebf14026b99d194d14bdfb1233def13b52b58 564 kind=1 arity=65
+module fn fn.wasm sha256:53b27fe914409e18cd375cf3ea0b1d4365aadc17b41a8d8f9e8c215cda310e4b 564 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/await-any-remote!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-2faab641d37a8e3c"
+leaf fn 0 "clo-a5e701b93e20df5a"
 leaf fn 1 "eve.thread.cell/call-in-loop"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

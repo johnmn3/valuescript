@@ -3,7 +3,7 @@ name eve.net.bignum/odd?*
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:1d422b3e5240b8c2b12266fe437eff6c410ee594b85e85662ee72c3a608d06cd 47
 module meta meta.wasm sha256:8b9df6327ca7dedf9d6eac6446fcd4697b13a5439da6b12d920f5b1c175ba0ba 715 kind=0
-module fn fn.wasm sha256:0a954b92ab31b204eb812607af5df32e1e867ab0ca4ed6f9c71587066bb7066b 589 kind=1 arity=65
+module fn fn.wasm sha256:4e60f8b66cf17db95dea2709bae2a84d80afcb3c389b8fa6c41467d4baddd2f9 593 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/odd?*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,4 +21,4 @@ leaf fn 0 "seq"
 leaf fn 1 "nth"
 leaf fn 2 "vs.core/num-odd?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

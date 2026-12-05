@@ -3,7 +3,7 @@ name eve.array/band!
 source vendor/eve/src/eve/array.cljc
 span sha256:2439cd6ca3efed4c860b0857548ac8c6887a24c65a39868fc39671dfceb46b97 241
 module meta meta.wasm sha256:d00519413faf80a3b656af3a294c62cd79a05a562564045e323b2bc588910bce 884 kind=0
-module fn fn.wasm sha256:f9be585c657c9a7659468abe0162a8f543479722865e84a83df5708ae49fcd24 1600 kind=1 arity=67
+module fn fn.wasm sha256:ccee2c9c0563c0858c978e2b5454df8470904c4d812dbfb1879de2ed5c37ebcf 1590 kind=1 arity=67
 leaf meta 0 "eve.array/band!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,9 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-not-equals"
 leaf fn 5 "band!"
 leaf fn 6 " only supported on :int32 arrays"
@@ -45,9 +45,9 @@ leaf fn 19 "vs.interop/java-str"
 leaf fn 20 "\x02:eve/index-out-of-bounds"
 leaf fn 21 "clo-3e3e5a864d127882"
 leaf fn 22 "eve.array/IEveArray--vs-t--update-elem!"
-leaf fn 23 "vs.core/rt-ptab-call3"
+leaf fn 23 "vs.core/rt-ptc-call3"
 inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-int32!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

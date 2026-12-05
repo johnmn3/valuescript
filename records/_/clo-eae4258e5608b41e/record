@@ -2,7 +2,7 @@ vs-record 1
 name clo-eae4258e5608b41e
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4a1209be67a4cf71841e4280d6dad8208ef6b4795da02da4ce8ac72e8eab6eb9 252
-module clo-eae4258e5608b41e clo-eae4258e5608b41e.wasm sha256:5b28637c0a66f1188bf8a4113451af7ff06356f924c268893f9719d7fb782c50 1704 kind=1 cid=clo-eae4258e5608b41e capc=1 argc=0 arity=65
+module clo-eae4258e5608b41e clo-eae4258e5608b41e.wasm sha256:aaadeed05cbf47aa44d6270f57ac777e4e2081f01599aabe3b82bbf8a24d1074 1708 kind=1 cid=clo-eae4258e5608b41e capc=1 argc=0 arity=65
 leaf clo-eae4258e5608b41e 0 "\x02:b"
 leaf clo-eae4258e5608b41e 1 "byte-array"
 leaf clo-eae4258e5608b41e 2 "atom"
@@ -24,4 +24,4 @@ leaf clo-eae4258e5608b41e 17 "vs.core/rt-drop-own"
 leaf clo-eae4258e5608b41e 18 "binary"
 leaf clo-eae4258e5608b41e 19 "eve.flat.chunk/sha-vec"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

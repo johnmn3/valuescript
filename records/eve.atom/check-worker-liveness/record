@@ -3,7 +3,7 @@ name eve.atom/check-worker-liveness
 source vendor/eve/src/eve/atom.cljc
 span sha256:b42f4feca815e6cd28fae00e3953e7adff89bc7b8a87888f066520a49f637de9 93
 module meta meta.wasm sha256:68d3fee7a827d3ff062063fd7db433df514b82f6d4876f6b546fc891262edc8e 760 kind=0
-module fn fn.wasm sha256:e52168fa7f1423ac95932cb3d73ea8ec7c6c6efa305692af8262b95ae9c88d74 1768 kind=1 arity=66
+module fn fn.wasm sha256:552bb8b0ebabb7593e144c59e4df6a38944c32e9096bc2c2ed79d093fc72dd35 1755 kind=1 arity=66
 leaf meta 0 "eve.atom/check-worker-liveness"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf fn 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 6 "vs.core/num-mul"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 9 "vs.core/rt-ptab-call2"
+leaf fn 9 "vs.core/rt-ptc-call2"
 leaf fn 10 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
 leaf fn 11 "vs.core/num-neg?"
 leaf fn 12 "vs.core/rt-lng-bits"
@@ -37,4 +37,4 @@ leaf fn 15 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 16 "vs.core/num-gt"
 inline eve.atom/heartbeat-stale?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name java.util.Arrays/-compare-arrays
 source src/java/util/Arrays.vs
 span sha256:beeb1740b9c3e672ee9136dbead52b795d2dea46f69fa55164fe4c538748ad88 455
 order 1000000
-module fn fn.wasm sha256:4a5e8ccf5ed69c2c4a0bdeb0bc86e08ebb0b2e0173f4665bc79ddbca561b4baf 2016 kind=1 arity=67
+module fn fn.wasm sha256:b4689176694065c3b0648c1465567e48f09ae3871ce0846063335f554ec98cbf 2257 kind=1 arity=67
 leaf fn 0 "identical?"
 leaf fn 1 "java.util.Arrays/mismatch"
 leaf fn 2 "count"
@@ -16,4 +16,4 @@ leaf fn 8 "true?"
 leaf fn 9 "false?"
 leaf fn 10 "vs.interop/invoke"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

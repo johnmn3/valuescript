@@ -1,0 +1,22 @@
+vs-record 1
+name clo-592e7b6f95b67bd1
+source src/java/util/AbstractMap.vs
+span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
+module clo-592e7b6f95b67bd1 clo-592e7b6f95b67bd1.wasm sha256:dc3fa6ce632caef56c4f64fee165c70282f9957ea71cf367a3f41dae07a408d7 1506 kind=1 cid=clo-592e7b6f95b67bd1 capc=0 argc=2 arity=66
+leaf clo-592e7b6f95b67bd1 0 "\x02:state"
+leaf clo-592e7b6f95b67bd1 1 "get"
+leaf clo-592e7b6f95b67bd1 2 "deref"
+leaf clo-592e7b6f95b67bd1 3 "java.util.AbstractMap/-entries"
+leaf clo-592e7b6f95b67bd1 4 "vs.core/rt-kvec?"
+leaf clo-592e7b6f95b67bd1 5 "count"
+leaf clo-592e7b6f95b67bd1 6 "seq"
+leaf clo-592e7b6f95b67bd1 7 "first"
+leaf clo-592e7b6f95b67bd1 8 "nth"
+leaf clo-592e7b6f95b67bd1 9 "second"
+leaf clo-592e7b6f95b67bd1 10 "fn?"
+leaf clo-592e7b6f95b67bd1 11 "apply"
+leaf clo-592e7b6f95b67bd1 12 "vs.interop/invoke"
+leaf clo-592e7b6f95b67bd1 13 "java.util.AbstractMap/-put!"
+leaf clo-592e7b6f95b67bd1 14 "next"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.atom/journal-checkpoint!
 source vendor/eve/src/eve/atom.cljc
 span sha256:39e6a8cebd4b0b5a2e918e9681910591fefc1d6371cdb9b54e96ab34fc3ed9f3 544
 module meta meta.wasm sha256:e9a6bc2fe14fd287d23a8bbb392bec16e98e75597112b7aa04ac7285768ca54e 1109 kind=0
-module fn fn.wasm sha256:527084c9cdfba0180594c6aae515632853ae3bf5ddd309a5939a9f9b12e7deae 5552 kind=1 arity=65
+module fn fn.wasm sha256:db5242e7873d1b6a0a65b7bbef2e6c61715236a24a05a40057ae39ae7c84e2c5 5543 kind=1 arity=65
 leaf meta 0 "eve.atom/journal-checkpoint!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,9 +65,9 @@ leaf fn 40 "some?"
 leaf fn 41 "default"
 leaf fn 42 "rest"
 leaf fn 43 "eve.mem/ISyncableRegion--vs-t--sync!"
-leaf fn 44 "vs.core/rt-ptab-call1"
+leaf fn 44 "vs.core/rt-ptc-call1"
 leaf fn 45 "\x02:root-r"
 leaf fn 46 "eve.atom/sync-domain!"
 inline eve.mem/sync-region!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
