@@ -36,6 +36,14 @@ fi
 # harness, not a path of the pack, and compiled with the stubbed cc it always failed (repl-tty: "the test did not
 # compile", its log `gate: cc is forbidden`, run 47061409771 on both hosts).
 host_cc=$(command -v cc 2>/dev/null || true)
+# Built here, before the stubs: gcc finds its assembler and linker on PATH, so with the stubs in front a found host cc
+# still died on "gate: as is forbidden" (the linux-x86_64 fresh-clone gate of 510514984, 2026-12-04, a gcc box; a clang
+# cc with its integrated assembler passed). The run below is the gate's check; this compile is not a path of the pack.
+repl_tty_built=
+if [ -n "$host_cc" ] && { [ "$(uname -s)" = Darwin ] || [ "$(uname -s)" = Linux ]; }; then
+  "$host_cc" -O1 -o "$GATEDIR/repl-tty" "$aot/test/repl-tty.c" $([ "$(uname -s)" = Linux ] && echo -lutil) \
+    >"$GATEDIR/logs/repl-tty-cc.log" 2>&1 && repl_tty_built=1
+fi
 
 # Stubs first on PATH: any compile driver dies 69. Keep the rest of PATH for bash, timeout, python, …
 for c in cc gcc clang clang++ c++ g++ as ld ld.lld lld wasm-ld; do
@@ -200,7 +208,7 @@ sys.stdout.write(out or ""); sys.stderr.write(err or ""); sys.exit(p.returncode)
 if [ "$(uname -s)" = Darwin ] || [ "$(uname -s)" = Linux ]; then
   if [ -z "$host_cc" ]; then
     record SKIP repl-tty "no cc on this host to build the test"
-  elif "$host_cc" -O1 -o "$GATEDIR/repl-tty" "$aot/test/repl-tty.c" $([ "$(uname -s)" = Linux ] && echo -lutil) >"$GATEDIR/logs/repl-tty-cc.log" 2>&1; then
+  elif [ -n "$repl_tty_built" ]; then
     run_path repl-tty 0 120 "$GATEDIR/repl-tty" "$vs"
   else
     record FAIL repl-tty "the test did not compile; see $GATEDIR/logs/repl-tty-cc.log"
