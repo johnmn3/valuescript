@@ -21,7 +21,13 @@
    The ns form is read by the small reader below, not by read-string: it must survive #?/#?@,
    metadata and prefix lists without evaluating anything, and a source tree is not trusted input
    for the full reader. Rendering is canonical — targets sorted by label, deps and sisters sorted,
-   one target a line — so regeneration over an unchanged tree is byte-stable."
+   one target a line — so regeneration over an unchanged tree is byte-stable.
+
+   read-string here is the language's (excluded from THE DEFAULT CORE's refer): the small reader hands it one token or
+   one string literal's slice, and a char literal's token can be empty and a literal at the end of a text unclosed —
+   the language's reader answers those, cohost.core's throws (MEASURED 2026-12-05 on the default core: `build-gen /`
+   -> 'EOF while reading string'; an empty token -> 'EOF while reading')."
+  (:refer-clojure :exclude [read-string])
   (:require [clojure.string :as str]
             [vs.toolchain.session :as session]
             [vs.toolchain.sha256 :as sha]))
