@@ -16,4 +16,4 @@ const live = new Live((env, own) => {
   return p;
 });
 
-export default { fetch: (request, env) => live.fetch(request, env) };
+export default { fetch: (request, env, ctx) => live.fetch(request, env, ctx) };   // ctx: the turn's waitUntil (wasi.mjs THE TURN'S LIFE)

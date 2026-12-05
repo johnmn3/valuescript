@@ -51,5 +51,5 @@ export class ProgramDO {
     }
     await this.arm();
   }
-  fetch(request) { return this.live.fetch(request, this.env); }
+  fetch(request) { return this.live.fetch(request, this.env, this.ctx); }   // the object's state: the turn's waitUntil
 }

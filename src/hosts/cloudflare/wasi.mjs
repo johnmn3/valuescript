@@ -145,6 +145,7 @@ export class Program {
     }
   }
   dispatch([rid, family, verb, ...args]) {
+    if (this.retired) return;                                       // a retired program makes no platform call (Live.retire)
     const f = this.ops[family] && this.ops[family][verb];
     if (!f) { this.fail(rid, `no op ${family}/${verb}`); return; }
     try { const r = f(rid, ...args); if (r && typeof r.catch === 'function') r.catch((e) => this.fail(rid, e)); }
@@ -200,8 +201,23 @@ export async function toEvent(id, request) {
 // next request starts a fresh one. `make(env, ops)` builds a Program (not started) whose op table includes `ops`.
 // With the binding VS_HOST_DEBUG=1 every response carries `x-instantiations` (programs started) and `x-memory-bytes` (the
 // live program's memory), and a 500 from a trapped program names the trap — the drivers' check surface, off by default.
+// THE TURN'S LIFE. A request's turn is the platform's work only while the request lives: when its client goes away, workerd
+// cancels what the request started — the program's platform call in flight with it — unless the work is the request's
+// ctx.waitUntil. MEASURED live on chat01 (2026-12-05 2:56 AM ET, wrangler tail): a page closed during its /deref; the
+// Worker logged the request `canceled` (the Durable Object answered it), the program never got the answer of the call the
+// turn had started, never answered, and the turn never ended — the next request in that isolate, a GET /, waited behind
+// it with 0 ms of CPU until its client gave up 120 s later, as would every request after it. So the whole turn, its wait
+// in line included, is the request's waitUntil (`ctx`, the Worker's third argument; the object's state). And should a turn
+// still never end, a request waiting behind it retires the program once the RUNNING turn is older than TURN_LIMIT_MS —
+// never by its own wait, which a long line makes long: the running turn's request answers 503, the program makes no
+// platform call from then on (a Durable Object never has two writers), and the next turn starts a fresh instance, as after
+// a trap. MEASURED: the longest turn chat01 runs is a cas-root, 12-14 s of wall clock in its Durable Object.
+const TURN_LIMIT_MS = 60000;
+const TURN_POLL_MS = 5000;
+
 export class Live {
-  constructor(make) { this.make = make; this.program = null; this.instantiations = 0; this.nextId = 0; this.turn = Promise.resolve(); }
+  constructor(make) { this.make = make; this.program = null; this.instantiations = 0; this.nextId = 0; this.turn = Promise.resolve();
+                      this.running = null; }
   start(env) {
     const pending = new Map();                                     // this program's requests: id -> the resolver of its Response
     const p = this.make(env, { http: { respond(rid, id, status, headers, body, b64) {
@@ -221,11 +237,39 @@ export class Live {
   // answers one event after another, so with two requests in flight the second's call was started in the first's turn and
   // cancelled with it — MEASURED in local workerd: the chat page's parallel jspi.js / dom.js, one 200, the other "the
   // Worker's code had hung" 500. The order of delivery is all this changes: the program decides every answer.
-  async fetch(request, env) {
+  fetch(request, env, ctx) {
+    const turn = this.take(request, env);
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(turn.catch(() => {}));   // THE TURN'S LIFE, above
+    return turn;
+  }
+  async take(request, env) {
     const id = ++this.nextId, event = await toEvent(id, request);
     const before = this.turn; let done; this.turn = new Promise((r) => { done = r; });
-    await before;
-    try { return await this.deliverOne(id, event, env); } finally { done(); }
+    await this.inLine(before);
+    const running = { id, since: Date.now(), done };
+    this.running = running;
+    try { return await this.deliverOne(id, event, env); }
+    finally { if (this.running === running) this.running = null; done(); }
+  }
+  // wait for the turn ahead; retire the program when the running turn is older than TURN_LIMIT_MS
+  async inLine(before) {
+    let over = false; before.then(() => { over = true; });
+    while (!over) {
+      let t; await Promise.race([before, new Promise((r) => { t = setTimeout(r, TURN_POLL_MS); })]); clearTimeout(t);
+      const r = this.running;
+      if (!over && r && Date.now() - r.since > TURN_LIMIT_MS) this.retire(r);
+    }
+  }
+  retire(running) {
+    const p = this.program;
+    console.error(`vs program retired: turn ${running.id} did not end in ${Date.now() - running.since} ms`);
+    if (p) {
+      p.retired = true; this.program = null;
+      for (const r of p.pending.values()) r(new Response('vs program retired: a turn did not end\n', { status: 503, headers: { 'content-type': 'text/plain' } }));
+      p.pending.clear();
+    }
+    if (this.running === running) this.running = null;
+    running.done();
   }
   async deliverOne(id, event, env) {
     this.program ??= this.start(env);                              // after the await: nothing between choosing the program and delivering to it
