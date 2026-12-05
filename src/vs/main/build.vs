@@ -533,7 +533,7 @@
          ;; nil and an absent one alike — not the whole environment (MEASURED: two composes of one compile differ in
          ;; route variables these never read, and the whole-environment key missed)
          ek (mapv (fn [k] (let [x (env ctx k)] (if (= x "") nil x)))
-                  ["VS_EVE_STREAM_USE" "VS_EVE_STREAM" "VS_EVE_ROOT" "VS_JAVA_SRC" "VS_JAVA_QUOTED" "VS_LIB_ROOTS"
+                  ["VS_EVE_STREAM_USE" "VS_EVE_STREAM" "VS_EVE_ROOT" "VS_JAVA_SRC" "VS_JAVA_ROOTS" "VS_JAVA_QUOTED" "VS_LIB_ROOTS"
                    "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_HOST_ROOTS" "VS_GIT_ROOTS" "VS_SOURCE_DIR" "LIB_CHAIN_SKIP"])
          jl (fn [f] (c/memo ctx [:java-libs f ek] (fn [] (j/java-libs ctx f))))
          ljlibs (reduce (fn [acc lf]

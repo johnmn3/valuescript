@@ -397,8 +397,13 @@
               (when (or (:interop st) (seq meth)) [["F" (str (:vsroot ctx) "/src/vs/interop.vs")]])
               (mapcat (fn [[k x]]
                         (if (= k "C")
-                          (let [p (str root "/" (str/replace x "." "/") ".vs")]
-                            (if (c/file? ctx p) [["L" x] ["F" p]] [["L" x]]))
+                          ;; the class's file under the Java root, else under a VS_JAVA_ROOTS directory (colon-separated:
+                          ;; a TeaVM sister seat's generated namespaces, src/engine/sister-c/seat.sh's <seat>.vs-src), so
+                          ;; a library that only imports a class the seat serves loads it as it loads a java.* class
+                          (let [rel (str "/" (str/replace x "." "/") ".vs")
+                                p (some (fn [r] (let [p (str r rel)] (when (c/file? ctx p) p)))
+                                        (cons root (fs/colon-fields (or (c/env ctx "VS_JAVA_ROOTS") ""))))]
+                            (if p [["L" x] ["F" p]] [["L" x]]))
                           (let [p (str root "/" (c/ns-rel x) ".vs")]
                             (when (c/file? ctx p) [["F" p]]))))
                       (:order st))
