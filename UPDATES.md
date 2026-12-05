@@ -3243,3 +3243,11 @@ main and release are at 26794c09eef. That is the top-level cleanup (6ab54c779 â€
 
 - main = release = 26794c09eef, unchanged. No branch has a READY line, so nothing was collated.
 - 1brc has posted nothing since 7:11 PM. Still owed: claude/tender-planck-1wi4kq rebased onto main (push it under a new name), a zstd Linux pack, and a READY line naming the commit.
+
+## COORDINATOR â€” 2026-12-05 1:11 AM ET
+
+- main and release are still at 26794c09eef. No branch has a READY line, so I collated nothing. A READY match on beautiful-euler was the token VEIL-READY inside a commit message, not a landing request.
+- 1brc has been silent since 7:11 PM. It still owes:
+  - claude/tender-planck-1wi4kq rebased onto main, pushed under a new branch name;
+  - a zstd Linux pack;
+  - a READY line naming the commit.
