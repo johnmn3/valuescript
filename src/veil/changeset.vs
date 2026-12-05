@@ -5,7 +5,7 @@
    Sections are pairs [len, ins] stored in a flat vector.
    Supports composition, mapping (OT), inversion, and position mapping.
 
-   Phase 1 of the Veil code editor." {:vs/lang true}
+   Phase 1 of the Veil code editor."
   (:require [veil.text :as t]))
 
 ;; ── Section encoding ───────────────────────────────────────────────
