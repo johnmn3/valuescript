@@ -26,7 +26,8 @@
    Classes are registered here (register-class!): a class's :methods are receiver-first fns, its :getters /
    :setters read and write properties that live elsewhere (a string's length, a DOM node's value), its :super the
    prototype chain. This file is a library, compiled in front of a program that needs it (the launcher's CLJS
-   prelude), so changing it needs no bake.")
+   prelude), so changing it needs no bake."
+  (:require [System :as System]))
 
 ;; ── the registries (atoms: one value for every thread) ──────────────────────────────────────────
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a

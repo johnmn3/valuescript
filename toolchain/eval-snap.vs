@@ -17,7 +17,7 @@
    minimum covers the dump and the globals block. Refuses (exit 1) a module without the snap point, a mutable global
    that is not i32 / i64, or a dump of the wrong length. Exit 2: usage. Provenance: John 3:07 AM ET (an unseen
    expression took 3.5 s on his Mac), 3:20 AM ET (SNAPSHOT); jolt-clj-body."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 

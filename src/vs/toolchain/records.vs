@@ -16,7 +16,7 @@
    (records.py's VSDIR). Names are byte strings and are only ever joined by vs.toolchain.bytes/join-bytes: a record's
    name may begin with the byte 0x01 (a rest arm's `\\x01va<ns>/<name>`), which `str` does not carry as a piece
    (merge2.vs stream-bytes)."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as h]
             [vs.toolchain.wasm :as wasm]))

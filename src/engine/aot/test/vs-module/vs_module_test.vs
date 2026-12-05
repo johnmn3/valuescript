@@ -24,7 +24,7 @@
 
    INPUTS: fixtures.vs nojdk (wasi-sdk 27, endive-compile.wasm, slice.wasm, ejt-link.wasm, the fib program).
    EJT_FIXTURE_CACHE as there; VSM_WORK scratch (default <cache>/work-vs-module); WASMTIME, VS_AOT."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.session :as s]
             [vs.host :as host]))
 

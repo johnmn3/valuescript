@@ -15,7 +15,8 @@
    mode (no echo, no line discipline, no signals, output post-processing kept: \\n renders as \\r\\n) and pumps
    bytes, it sets VS_TERM=raw, and COLUMNS / LINES to the size at spawn; later sizes arrive IN-BAND on stdin as
    ESC [ 8 ; rows ; cols t, interrupts as the byte 0x03. Without VS_TERM=raw the guest edits nothing: it reads
-   plain lines and writes no escape sequence.")
+   plain lines and writes no escape sequence."
+  (:require [System :as System]))
 
 (defn getenv
   "the environment variable `k` as a string, nil when unset"

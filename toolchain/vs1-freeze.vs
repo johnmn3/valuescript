@@ -40,7 +40,7 @@
    another string (the bake's dispatch arms compare a name by its offset); a dropped name the pair does not export; a
    faithful member whose form the corpus tree lacks. One receipt line on success: `VS1-FREEZE: …`. Solution code
    (rule 16): every computation here is the language's own."
-  (:require [vs.toolchain.bytes :as b]
+  (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.manifest :as mf]
             [vs.toolchain.sha256 :as sha]

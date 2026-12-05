@@ -8,7 +8,7 @@
        --env PWD=$PWD --dir /::/ build-jar.wasm <args>
    Exit 0 on a written jar · 1 a missing or unproven lockfile entry (or a
    missing input) · 2 usage."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.sha256 :as sha]))

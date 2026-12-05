@@ -2,7 +2,7 @@
   "lpy-grant --check [--map <edn>] | --map-wasm <wasm> --digest HEX --out <edn>
    | --prepare --wasm PATH --out-dir DIR
    The :lpy spawn-grant tool (W4-B). Exit 0 when the world checks. Does not widen the grant."
-  (:require [vs.toolchain.lpy-grant :as g]))
+  (:require [System :as System] [vs.toolchain.lpy-grant :as g]))
 
 (def grant-path "docs/bazel-lanes/w4-basilisp/spawn-grant.edn")
 (def map-path "docs/bazel-lanes/w4-basilisp/evidence/python.wasm-ceiling.edn")

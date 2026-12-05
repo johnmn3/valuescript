@@ -11,7 +11,7 @@
    given as an argument, not found through git; run compiled, with a directory holding
    the stream and the repo preopened as `/`. Exit 0 · 1 an input cannot be read (the stream, or not one corpus file)
    · 2 usage."
-  (:require [vs.toolchain.wasm :as wasm]
+  (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.code :as code]
             [vs.toolchain.corpus :as corpus]

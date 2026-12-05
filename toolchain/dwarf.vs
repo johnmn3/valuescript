@@ -9,7 +9,7 @@
    (default `.`). Default out: <module stem>.dwarf.wasm. Refused (exit 1, nothing written): a module without an
    embedded map, and one that already carries a `.debug_info` section. One receipt line:
    `DWARF: <out> (<rows> rows, <functions> subprograms, <files> files, <module bytes> -> <out bytes> B)`."
-  (:require [vs.toolchain.wasm :as wasm]
+  (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sourcemap :as sm]
             [vs.file :as file]))

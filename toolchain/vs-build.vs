@@ -32,7 +32,7 @@
    probes, run2's tasks, merge2 and the verify the same way. `probes` and `tasks` only write their inputs and print the
    sessions as SPAWN lines (the partitioned mint runs them). Exit 0 · 1 a refusal · 2 usage.
    Solution code (rule 16): every computation here is the language's own."
-  (:require [vs.toolchain.bytes :as b]
+  (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
             [vs.toolchain.records :as records]
             [vs.host :as host]

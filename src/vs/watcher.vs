@@ -22,7 +22,7 @@
 ;; tick — 100 paths at the default 1 s interval, ~180 MB an hour. The nREPL host rebuilds an engine whose slab runs
 ;; out (vs/repl/REPL-DECISIONS.md ruling 2); a standalone loop is bounded by :interval-ms and its roots.
 (ns vs.watcher
-  (:require [clojure.string :as str]
+  (:require [System :as System] [Thread :as Thread] [clojure.string :as str]
             [vs.src-api :as api]))
 
 (defn source-file?

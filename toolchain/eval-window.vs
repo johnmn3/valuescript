@@ -9,7 +9,7 @@
    namelen · name · nleaves · (address · len · bytes)* · modlen; tag 2 · n · (cidlen · cid · capc · argc)*; tag 0),
    as served-stream join writes a run. Paths absolute (run with `/` preopened as `/`). Exit 0; 1 when a file cannot be
    read or written or a form would fall below 0; 2 usage. No bash, no python."
-  (:require [vs.toolchain.bytes :as b]
+  (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.records :as r]))
 
 (defn- fail [msg] (binding [*out* *err*] (println (str "eval-window: " msg))) 1)

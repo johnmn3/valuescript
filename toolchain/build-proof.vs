@@ -22,7 +22,7 @@
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ build-proof.wasm <args>
    Exit 0 · 1 as above · 2 usage."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.sha256 :as sha]

@@ -28,7 +28,7 @@
    compile-noir, execute, prove, verify, vk, chonk — L18-ops); random (bytes of the host's CSPRNG); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
    including the order of a listing and the page a limit cuts (vs.cf.kv)."
-  (:require [vs.cljs.json :as json]
+  (:require [System :as System] [vs.cljs.json :as json]
             [vs.cap :as cap]
             [vs.host.roots :as roots]))
 

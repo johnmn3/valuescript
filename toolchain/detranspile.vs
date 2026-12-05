@@ -14,7 +14,7 @@
      <names>' name for the frame's `<wasm function N>`, else what wasmtime printed. A log with no frame prints nothing.
    Refused (exit 1, nothing written): a module with no embedded map, and (by default) a map that embeds no source text
    — `vs detranspile` then reads the module as wasm DSL instead (vs/scripts/vs-wasm-leg)."
-  (:require [vs.toolchain.wasm :as wasm]
+  (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.sourcemap :as sm]

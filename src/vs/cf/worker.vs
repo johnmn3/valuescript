@@ -16,7 +16,7 @@
    vs.cf.kv. A response is {:status :headers :body}: a string goes out as text, a map / vector / seq / set as JSON.
 
    No route of this module serves blobs: blobs go direct to object storage, never via a /blob/<sha> endpoint."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.host :as host]
             [vs.base.http-server :as server]
             [vs.cljs.json :as json]))

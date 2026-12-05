@@ -17,7 +17,7 @@
                                                                 module's (§4.5)
    A <symtab> is a sealed sidecar, or a module (`<stem>.wasm`) for the sidecar beside it (`<stem>.symtab`).
    Exit 0 OK · 1 a disagreement (each printed) · 2 usage / unreadable input."
-  (:require [vs.toolchain.seal :as st]
+  (:require [System :as System] [vs.toolchain.seal :as st]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b]
             [vs.file :as file]))

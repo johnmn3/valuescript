@@ -50,7 +50,7 @@
    2,074,658-byte template: ~1.1 GB of the proof's 2 GiB, which it then exceeds).
    Exit 0 OK · 3 the only failures are dropped members the link still reaches (appended to dropdel-keep.txt) · 1
    otherwise · 2 usage. Run compiled, with a directory holding every path preopened as `/`."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph]
             [vs.toolchain.stream :as stream]

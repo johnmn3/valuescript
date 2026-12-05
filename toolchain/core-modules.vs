@@ -26,7 +26,7 @@
    `valuescript.wasm core drop <the drop rows' funcidx and name> valuescript.wasm`. Prints `CORE-MODULES: …` with the
    counts. The table is the builder's sealed sidecar (`<stem>.symtab`), the names its `<stem>.names`. Exit 0 · 1 an
    input unreadable · 2 usage. Run compiled, with `/` preopened as `/`."
-  (:require [vs.toolchain.wasm :as wasm]
+  (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph]
             [vs.toolchain.symtab :as symtab]
             [vs.toolchain.corpus :as corpus]))

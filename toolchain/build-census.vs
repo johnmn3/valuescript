@@ -17,7 +17,7 @@
    Data and source files are not steps and are not emitted: *.md, *.tsv, *.txt, *.json (but for
    package.json's scripts), *.edn (but for bb.edn's tasks), *.wasm, *.facts, *.wat, *.c and directories.
    The caller's sweep reconciles what this walk skips (build/census.edn's :out-of-scope names them)."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.session :as session]))
 
 ;; ── small text helpers ─────────────────────────────────────────────────────────────────────────────────────

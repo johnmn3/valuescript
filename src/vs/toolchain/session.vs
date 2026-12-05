@@ -18,7 +18,7 @@
    Bytes are strings of one character per byte (vs.file). A source's text forms (split-forms-text, ses.py's splitter)
    read code points: Python's str.isspace / str.isalnum decide there, both exact through Latin-1; past U+00FF a
    character counts as alphanumeric (it matters only to a character literal followed directly by such a character)."
-  (:require [vs.toolchain.bytes :as b]
+  (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as sha]))
 
 (def format-tag "session-start 1")

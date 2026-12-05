@@ -18,7 +18,7 @@
    .wasm is used as given (static and dynamic need its .names beside it: a named build). Run by the front
    (`vs dist …`) on the native launcher, the bridge on and `/` preopened: its first word the tree, then the
    words above. Exit 0 built · 1 a step failed (named) · 2 usage."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.host :as h]
             [vs.toolchain.build-jar :as jar]
             [vs.toolchain.build-proof :as proof]

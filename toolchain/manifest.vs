@@ -20,7 +20,7 @@
    commit sha and --source-tree holds the corpus files at it and their `.members`; --pair-manifest is the frozen pair's
    manifest (vs1_node.manifest.json), whose sourceDigests give the kept members' digests. Exit 0 · 1 REFUSED (the
    reason printed) · 2 usage."
-  (:require [vs.toolchain.manifest :as man]
+  (:require [System :as System] [vs.toolchain.manifest :as man]
             [vs.file :as file]))
 
 (defn- usage []

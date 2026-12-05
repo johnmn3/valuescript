@@ -4,7 +4,7 @@
    (the inferred set for mini_paths is the published tagger result if --mini is
    passed). Live prove-module of python.wasm is a separate, slow path (29MB slurp)
    and is not this command."
-  (:require [vs.toolchain.lpy-prove :as prove]
+  (:require [System :as System] [vs.toolchain.lpy-prove :as prove]
             [vs.toolchain.build-tags-py :as tags]))
 
 (def mini-path "test/fixtures/build/mini/py/mini_paths.py")

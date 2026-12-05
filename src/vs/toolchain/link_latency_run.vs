@@ -50,7 +50,7 @@
 
    link-latency time --runs <k> --label <l> [--cwd <dir>] [--log <prefix>] -- <argv…> times a leg that is not a session
    request — the static link (`bin/vs build --link <work>`), a harvest — whole, k runs: LL-TIME rows, LL-TIME-STAT."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
             [vs.toolchain.link-latency :as ll]

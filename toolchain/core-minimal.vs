@@ -15,7 +15,7 @@
    its digits spell (any length). Exit 0 OK · 1 a rule failed · 2 usage / unreadable input (and 1 where the Python
    raised: `--stream` or `--receipts` last, a bad stream tag, a core that is not a module). Run compiled, with `/`
    preopened as `/`."
-  (:require [vs.toolchain.wasm :as wasm]
+  (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.corpus :as corpus]
             [vs.toolchain.text :as text]))

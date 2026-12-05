@@ -23,7 +23,7 @@
    A window is tried lifted (funcs), then plain, then raw; the windowed text is the head, each window's defns in
    order, then the tail. Refused (exit 1): text that is not a
    module."
-  (:require [vs.wasm.parse :as p]
+  (:require [System :as System] [vs.wasm.parse :as p]
             [vs.toolchain.bytes :as b]
             [clojure.string :as str]
             [vs.file :as file]))

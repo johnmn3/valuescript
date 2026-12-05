@@ -8,7 +8,7 @@
    already carries a `name` section (the copy would hold two), a names file with no names, one that names a function
    the module does not have (another module's names file). One receipt line:
    `ATTACH-NAMES: <out> (<names> names, <module bytes> -> <copy bytes> B)`."
-  (:require [vs.toolchain.wasm :as wasm]
+  (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b]
             [vs.file :as file]))

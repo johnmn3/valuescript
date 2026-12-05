@@ -5,7 +5,7 @@
    nearest preceding named record (its enclosing defn). Last line: `KEPT <n> of <records>`. Same output as
    vs/scripts/the-link/kept.py; run compiled, with the stream's parent preopened as `/`. Exit 0 · 1 the stream cannot
    be read · 2 usage."
-  (:require [vs.toolchain.stream :as stream]))
+  (:require [System :as System] [vs.toolchain.stream :as stream]))
 
 (defn- fail [msg] (println msg) (System/exit 1))
 

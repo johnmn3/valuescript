@@ -43,7 +43,7 @@
 
    Exit 0 · 1 refused (the reason on stderr), the records check stale or the session's exit not 0 (serve: the session's
    own exit code) · 2 usage or an unknown exec command."
-  (:require [vs.toolchain.bytes :as b]
+  (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
             [vs.toolchain.records :as records]
             [vs.toolchain.image :as image]

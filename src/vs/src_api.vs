@@ -51,7 +51,7 @@
 ;; alength, conj!). Thread-safety: no module-level mutable state; a registry is a value made by make-registry and
 ;; passed to every function.
 (ns vs.src-api
-  (:require [clojure.string :as str]
+  (:require [System :as System] [Thread :as Thread] [clojure.string :as str]
             [vs.cst :as cst]
             [vs.vsfmt :as fmt]
             [eve.text :as text]

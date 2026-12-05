@@ -70,7 +70,7 @@
    through a remapped window; `window-tier` serves VALUES from them: a fault for a page the index places in a page file
    (past slot 2046 included) maps that file PRIVATE over a window slot and answers the slot (pm_serve registers it); a
    slot is remapped only once no pinned reader can see the page it held (rt-region-evict!, then rt-region-reusable?)."
-  (:require [vs.host :as host]
+  (:require [System :as System] [vs.host :as host]
             [vs.base.region :as mmap]
             [vs.base.bin :as bytes]   ; the binary (U1b: was vs.base.net.bytes, byte strings)
             [vs.base.crypto :as crypto]))

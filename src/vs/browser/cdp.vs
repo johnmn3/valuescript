@@ -19,7 +19,7 @@
      (type! pg id s)              the element focused, its contents selected, s inserted in their place
      (wait-until pg ms f)         f's value once it is truthy, polling every 250 ms, else nil after ms
      (close! b)                   the browser stopped"
-  (:require [vs.base.bin :as bin]
+  (:require [System :as System] [vs.base.bin :as bin]
             [vs.cljs.json :as json]
             [vs.host :as host]
             [java.io.File :as f]

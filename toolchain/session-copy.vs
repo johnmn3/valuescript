@@ -20,7 +20,7 @@
    generation exports, model-migration U2.1) keeps its exports and table: the copy moves the memory and the data. Run
    compiled, with the directory holding both files preopened as `/`. Prints `session-copy: <functions> functions
    <globals> globals <tags> tags · table <min> · <bytes> B`. Exit 0 · 1 not a module of that shape · 2 usage."
-  (:require [vs.toolchain.bytes :as b]
+  (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 
 (defn- fail [msg] (println (str "session-copy: " msg)) (System/exit 1))

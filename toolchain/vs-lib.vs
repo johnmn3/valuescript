@@ -23,7 +23,7 @@
    Provenance: the packaging glue below is toolchain/build-proof.vs package-root's module-leg branch and
    toolchain/build-lock.vs caps!, called in one process (a WASI tool spawns no other tool); the decisions are the
    libraries' (vs.toolchain.build-model, build-proof, build-jar), unchanged. Exit 0 · 1 refused/failed · 2 usage."
-  (:require [clojure.string :as str]
+  (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.build-jar :as jar]

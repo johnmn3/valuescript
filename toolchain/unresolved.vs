@@ -15,7 +15,7 @@
    `UNRESOLVED-CALLEES: sites=<s> names=<n> allowed=<a> stale=<t> -> CLEAN|<u> UNRESOLVED, <t> STALE`. Exit 0 CLEAN ·
    1 a name outside the list or a stale one · 2 usage · 3 the module is refused. With no allow file every name is
    outside the list and the exit is 1 when there is any."
-  (:require [vs.toolchain.wasm :as wasm]
+  (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as symtab]
             [vs.toolchain.bytes :as b]))
 
