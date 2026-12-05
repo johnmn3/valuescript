@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pparse_hex
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0046263770eab27561ddb04e441ed1755a642d8aed305c6d3cbc0f0574c7d316 2759
-module kbody k1.body sha256:2c8d8c85a19acb3c2faa2085f3809c38a612b95af8182d7e329b2e9fea453cda 453 mode=k1
+module kbody k1.body sha256:e7bcd4f67d37e97a6ae8ab9a56f9a97b4cd8eb4ad2dc1e231a9cc93ccf9d3401 453 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710

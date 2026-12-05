@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/vectorq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d9781b84a88473971eef9e27638e45caeaa387bf40addb46cbc4b494daf4df75 191
-module kbody k1.body sha256:6e3c6f14ff7d8c26ebdd7f0fbd7952c2d2dd48049e37c032f0fd61a255abfa19 26 mode=k1
+module kbody k1.body sha256:4388a92040dfd5da089508f96b31f080e2eae441b6b62c9faee3181b0f3b1cdc 26 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710

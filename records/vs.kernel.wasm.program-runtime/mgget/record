@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mgget
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b28c9a32087ca01af60b5a77816f53b8a219946dae4a58e076bb01d653d71e3f 178
-module kbody k1.body sha256:0d8419bdb738f56cf60b28327c40265df42c5d764ececea20711fb9e2e8f0d05 29 mode=k1
+module kbody k1.body sha256:039b84de96c2994d2b3899277ae045dc0280ceec3f4e1dc8f3b4a3c776bccb9b 29 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710

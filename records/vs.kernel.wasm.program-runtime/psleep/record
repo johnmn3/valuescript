@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/psleep
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0ed4d50e251c6a8517143a83a76c5b6b5e1f53176074eb64560524e4f143e47b 882
-module kbody k1.body sha256:a408042d61524cc4b370ee6f3c46a9fa712def0e5ef2dc577a313ccfeb5a0add 118 mode=k1
+module kbody k1.body sha256:5482bf9deb48fb2630b3698eddce160de896ac6e4bbf1bdf6c6f190c71e576d5 118 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:sleep/1"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710

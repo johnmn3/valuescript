@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lit-closedover
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:567daf37a91bf372d0d5c4424976137759b72e522768d6b466f65fd9dd3dafc7 86
-module kbody k1.body sha256:53d3a176ced8bb31224ded25b9bd699f5c1c1b54c125cc5d8010aefc81fcf7b5 22 mode=k1
+module kbody k1.body sha256:608523ee38d2a5fe7dffabcb88f1187c622a728a311c3fa8cc8c37be0caf8b15 22 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710

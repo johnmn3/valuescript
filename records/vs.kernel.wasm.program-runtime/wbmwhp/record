@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wbmwhp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:039b7f4aa77d3833477f88545cbfe2f264ccf37f2db832944d1cc958ad012d51 86
-module kbody k1.body sha256:6e3812c2eab5df04c116558f3cffd72fa963615e0b7f02dff3a5c67d40ec8d99 21 mode=k1
+module kbody k1.body sha256:be9faf17d73401465779eca77980f54bc0f5e9efda54a6e3074f91fe5db396e6 21 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710

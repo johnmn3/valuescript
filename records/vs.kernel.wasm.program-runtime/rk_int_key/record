@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_int_key
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0170bcd12aeba34a0daf9d501ffbc9b96b8afcac8416f4b974468441ebd5a89e 92
-module kbody k1.body sha256:efc2c508500238de38ac0d519556c2637957af1be1b2502320a9119a9102de86 10 mode=k1
+module kbody k1.body sha256:1c8daf6f2870f487f453ee6ec7e2465f1d251d1a4793b6069b88d75ea4e5c057 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-int-key?"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710

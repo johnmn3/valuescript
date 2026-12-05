@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/aresc
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0638014b54e4fa76f1f0fd4421ec7bbcf02224f668fdcee8d4a9fe0216953407 93
-module kbody k1.body sha256:230557101088dc53a44baa613794e7dab0620ba285280fb4a9693bf3648ccfc9 14 mode=k1
+module kbody k1.body sha256:818c396c1260b05e5c69905c539e2c917d80f307b609fc1813c52b0998bbb5d0 14 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710
