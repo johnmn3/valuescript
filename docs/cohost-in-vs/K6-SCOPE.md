@@ -1,0 +1,93 @@
+# K6 scope — how far "cohost.core instead of clojure.core" went (2026-12-05, ~9 AM ET)
+
+Asked by the operator: "We need a full understanding of how far you took this 'cohost will no longer serve clojure'
+thing." Every line below is a measurement on this box at `5be3c8f986d` (branch `claude/beautiful-euler-4a2vht`), a
+file read this session, or marked UNMEASURED. Receipts: `docs/receipts/2026-12-05-k6/`.
+
+## 1. The defect, in one paragraph
+K6's surface writes `(:require [cohost.core :refer [<646 names>]])` into every source the front composes
+(`src/vs/main/compose.vs` `core-surface-text`, :395-413) and does nothing else. The behavior a program gets is core.clj's
+(through cohost), but the NAMES it sees are cohost's internal namespace: `#'map` is `#'cohost.core/map`, while
+`clojure.core` still names VS's own core. The plan of record says the opposite (PLAN.md K6, citing the parfuse decision:
+"clojure.core is cohost.core"), and cohost's own design serves `clojure.core` to the code it boots: its codemod rewrites a
+`clojure.core/x` in user code to `cohost.core/x` (boot.cljc `stock-ns`/`stock-sym`, :652-664) and interns every core fn
+that takes a namespace or a qualified name (`find-ns`, `ns-publics`, `ns-resolve`, `resolve`, …) wrapped so `'clojure.core`
+reaches cohost.core (`ns-arg-wrap`, :666-681); only printing shows `cohost.*` (cohost.cljc
+`doc/guide/10-limitations-and-faq.md:12`, a documented limitation). The K6 front runs user source through none of that.
+Claude chose the refer-only mechanism at K6 stage 1 (`2e6a100448`, 12-04 3:16 PM ET) and wrote `#'cohost.core/map` into
+the handoff's done bar (K6-HANDOFF.md:82); this session verified against that bar without checking it against the plan.
+
+## 2. Where it lives
+- **Only on this branch.** `main` (`26794c09ee`) holds none of it: 85 branch-only commits, 0 main-only (`git rev-list`).
+  Of the 290 remote branches (all fetched), only `claude/beautiful-euler-4a2vht` contains K1's vendored cohost
+  (`801b803fd9`) or K6 stage 1 (`2e6a100448`). No branch of this lane exists in atom.broker, cohost.cljc or eve
+  (`git ls-remote`). The cohost adapter edit (`049eba10a2`, vendor/cohost/src/cohost/hosts/vs.vs) is a vendor edit on
+  this branch only.
+- **Product docs untouched**: README.md, docs/semantics.md, CLAUDE.md have no diff against main. Changed docs: this
+  lane's PLAN.md, K6-HANDOFF.md, k6-probes/, receipts.
+- **Files that carry the visible name** (lines adding `cohost.core`, outside vendor/ and records/): the front seed's
+  `src/vs/main/front.names` (5,828 rows), `src/vs/main/compose.vs` (10), `toolchain/cohost-boot.vs` (9, K1's rig),
+  `src/hosts/cohost-boot/*.repl` (36, K1's emitter), `src/vs/main/read.vs` (3), `toolchain/eval-any.vs` (2),
+  `src/vs/main/build.vs` (1), two kernel ports (comments, 9), PLAN.md (13), K6-HANDOFF.md (7), two tests (6).
+  `toolchain/eval-entry.wasm` names 671 `cohost.core/` strings.
+- **The 463-file port added no `cohost.core` anywhere.** It moved files to core.clj's semantics (chars, ratios, 64-bit,
+  `:refer-clojure :exclude` for the language's arrays/bytes/hash/read-string) and removed the marker; that work is
+  name-neutral.
+
+## 3. What a program sees today (default core, measured: `clojure-core-split-probes.log`, a.vs/b.vs)
+| form | result | Clojure |
+|---|---|---|
+| `(str #'map)` | `#'cohost.core/map` | `#'clojure.core/map` |
+| `(:ns (meta #'map))` | `cohost.core` | `clojure.core` |
+| `(resolve 'map)` | `#'cohost.core/map` | `#'clojure.core/map` |
+| `(resolve 'clojure.core/map)` | `#'clojure.core/map` — a DIFFERENT var | the same var |
+| `` `map `` | `cohost.core/map` | `clojure.core/map` |
+| `(identical? map clojure.core/map)` | `true` | `true` |
+| `(count "é")`, `(clojure.core/count "é")` | `1`, `1` | `1`, `1` |
+| `(= 1 1.0)`, `(clojure.core/= 1 1.0)` | `false`, `false` | `false`, `false` |
+| `(/ 1 2)` | `1/2` | `1/2` |
+
+So: the VARS split (two vars per name: names, `resolve`, syntax-quote, printing); the FUNCTIONS do not split for names
+cohost takes from VS. Of the emitted cohost.core's 546 public fns, 410 are VS's own (cohost.hosts.vs-core-fns: taken from
+the host, the same fn under either spelling, as measured); 136 are booted from stock core.clj, where a `clojure.core/`
+spelling can reach VS's different implementation or none — UNMEASURED per name.
+
+Not yet measured, running at this writing (`.work/k6/cc/run4.log`): a program that defines a macro. The first probe with a
+`defmacro` whose body syntax-quotes a core name never finished compiling (25 + 10 + 15 min, three runs, zero output;
+its run directory stayed empty while b.vs's held its module at the same point). If a macro-defining program does not
+compile on the default core, every real app (compojure, selmer, instaparse define macros) is blocked there.
+
+## 4. Tests that pin `clojure.core` as the contract (not yet run on the default core)
+14 files in test/vs assert `clojure.core` names — `pkt_d1_var_surface_test` (`(= 'clojure.core/inc (.toSymbol #'inc))`),
+`pkt_d3_syntax_quote_test` (`` (= 'clojure.core/str `str) ``), `ns_refers_runtime_test`, `var_resolve_root_test`,
+`pkt_d1_ns_test`, `pkt_a5_vars_test`, `pkt_a5_defmeta_test`, `pkt_a5_dynamic_test`, `pkt_b3_bodies_test`,
+`pkt_d5_literals_inst_test`, `fin_u4_reader_test`, `mm_g1_registry_atoms_test`, `collate_a5a2smap_test`,
+`jit_missing_emit_test`. Section 3 predicts the var/syntax-quote assertions fail; the run is owed.
+
+## 5. Java calls (the operator's routing: Clojure's Java calls → cohost's shims → VS; other Java → the TeaVM sister)
+- **Shims**: cohost's rewriter routes `java.*`, `javax.*`, `clojure.lang.*` references to `cohost.shim/<Class>-<member>`
+  when the shim has it, else to `missing-static` (rewrite.cljc :674, :1095-1098; shim.cljc :115). The K6 front does not
+  run user source through the rewriter, so a program's own interop never reaches the shims.
+- **TeaVM sister**: the design is on record — "VS is the primary at all times, and the seat is the fallback for Java
+  calls outside the embedding's shimmed space" (cohost.cljc `src/cohost/hosts/teavm.clj`, John 2026-11-13). The parts exist
+  (`src/hosts/teavm-sister/` embedder, `vs_host.py`'s PUMP doorbell, cohost's `runtime-executor`/`submit-form`), but the
+  route is NOT wired on VS: cohost's VS adapter leaves `:native-ctor`/`:native-static` nil (adapter.cljc :397-398, no
+  entry in hosts/vs.vs), so a Java call outside the shims ends at "not available on this host" (shim.cljc :2660-2687).
+
+## 6. usermanager-example, the proving app (inventory measured on the JVM: `receipts/…/usermanager/`)
+- seancorfield/usermanager-example `HEAD` (3554bd6) needs Clojure 1.13.0-alpha10 (`:excess` destructuring,
+  user_manager.clj:126 fails on 1.12); cohost boots 1.12's core.clj. The port target is `d85f20d`, the last 1.12 revision.
+- On the JVM it loads 109 namespaces from 61 jars (`jvm-loaded-libs.txt`). Its closure references 159 foreign classes
+  (`class-coverage.txt`): 29 `java.*`/`clojure.lang` classes the shim has members for; 66 `java.*`/`javax.*` classes with
+  no class-named shim member (a coarse count — instance methods ride generic `-member` vars); 64 classes outside
+  `java.*` that the rewriter never touches — Jetty (ring.adapter.jetty), jakarta.servlet, commons-fileupload/codec/io,
+  joda-time, and JDBC driver names next.jdbc only mentions. Those 64 are the sister's.
+- Two of them cannot be met by "run the Java on TeaVM" as stated, UNMEASURED but readable: sqlite-jdbc is JNI over a
+  native SQLite library; Jetty needs server sockets and threads, and the fork's thread surface is "desync'd"
+  (teavm.clj's header).
+
+## 7. Time (from commit times, ET)
+K6 from stage 1 (12-04 3:16 PM) to this report: ~17.5 h wall clock. Bound to the naming and to be rebuilt after the fix:
+landing 2 → seeds (3:49 → 6:12 AM, ~2.5 h: gen2/gen3, the five same-bytes programs, the front and eval-entry seeds,
+the `vs -e` checks). Not bound to the naming: the 463-file port, the three kernel defects with their landings, the regex
+adapter, the build_gen read-string fix.

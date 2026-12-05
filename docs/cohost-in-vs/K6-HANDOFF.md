@@ -79,7 +79,10 @@ its closure: records, mint, session-start, byform-link/land tools); (d) the rest
    --host --inherit-env --env VSROOT=$PWD --env PWD=$PWD --env VS_FRONT=gen2.wasm --dir /::/ gen2.wasm compile
    src/vs/main/front.vs -o gen3.wasm`); `cmp gen2 gen3` (wasm and names) must be equal. Needs defect 1 landed.
 2. Same output both ways: gen1 (VS core) and gen2 (core.clj) compile the same programs to byte-identical wasm.
-3. `vs -e "(str #'map)"` → `#'cohost.core/map`; `(map inc [1 2 3])` → `(2 3 4)`.
+3. `vs -e "(str #'map)"` → `#'clojure.core/map` (CORRECTED 2026-12-05: this line said `#'cohost.core/map`, which
+   contradicts PLAN.md K6's "clojure.core is cohost.core" and is what the refer-only surface produces; K6-SCOPE.md);
+   `(resolve 'clojure.core/map)` is the same var as `(resolve 'map)`; `` `map `` → `clojure.core/map`;
+   `(map inc [1 2 3])` → `(2 3 4)`.
 4. Named tests on the surface: `vs test main_test` (readers rows incl. the `$` exclusion), the spread/apply deftests,
    `ns_marker_*`, `vs test` of the touched tools' tests.
 5. Install gen2 as the front + re-mint the seed (`src/vs/main/front.{wasm,names,sources}` — as `31d4cffe8`), and
