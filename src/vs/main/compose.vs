@@ -399,7 +399,7 @@
    closing bracket, or, with no ns form, by an (ns user (:require …)) ahead of the first line's text: the form
    vs.main.build writes ahead of a no-ns file (nsuser) and, unlike a top-level require, one the analyzer's ns-loaded?
    gate does not meet (cohost.core is served from its family's records, so a top-level (require 'cohost.core) raised
-   "Could not locate cohost/core__init.class": MEASURED K6, `vs -e`). No newline is added, so every line keeps its
+   'Could not locate cohost/core__init.class': MEASURED K6, `vs -e`). No newline is added, so every line keeps its
    number. A text that carries the clause already, or a source off the surface, is `t`."
   [ctx p t]
   (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p)))
