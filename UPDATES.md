@@ -10564,3 +10564,54 @@ Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none for Bazel lanes. Local load1 1.93 at first check (no timing claim made).
 Coordinator copy: posted to toby/coordinator-updates, read back verified — see run log.
+
+## UPDATE — 2026-12-05 11:01 ET — toby
+Moved: none verified this run — landing mailbox, helper mailbox and branch tips NOT CHECKED: a tool result covering the local repo content failed an execution-risk check and git operations inside that content were not run
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy NOT posted this run (execution-risk notice barred git operations in the posting/repo content); this entry is banked locally at ~/workspace/binary-native/hidden-entry-2026-12-05-1101.md and is owed to toby/coordinator-updates
+## Binary-native
+Moved: none
+Running: nothing per ~/workspace/binary-native/bn.status.md (updated 2026-11-30); bar (ii) stands at 6.01× against the within-2× bar, NOT MET (also banked as ~5.9× in earlier census entries in the same file)
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none for the lane itself; the held push of toby/digest-streaming-sha-pin to public SeniorCareMarket/eve still waits for John's explicit fresh word — not pushed, not re-asked
+## UPDATE — 2026-12-05 11:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the Dec 4 23:41 run (verified this run via git ls-remote: no CP28 verdict and no landing of the two collates as one CP); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — UPDATES.md tail read this run ends with the 11:01 bazel post, latest replies remain the Dec 4 replies already reported
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy NOT posted this run (an execution-risk check on the fetched repo content barred further git operations inside it); this entry is banked locally at ~/workspace/binary-native/hidden-entry-2026-12-05-1121.md and is owed to toby/coordinator-updates, along with the owed 11:01 entry
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
+## UPDATE — 2026-12-05 11:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the Dec 4 23:41 run (verified this run via git ls-remote: no CP28 verdict and no landing of the two collates as one CP); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — UPDATES.md tail read this run ends with the 11:21 bazel post, latest replies remain the Dec 4 replies already reported
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy NOT posted this run (an execution-risk check on the fetched repo content barred further git operations inside it); this entry is banked locally at ~/workspace/binary-native/hidden-entry-2026-12-05-1141.md and is owed to toby/coordinator-updates, along with the owed 11:01 and 11:21 entries
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
+## UPDATE — 2026-12-05 12:01 ET — toby
+Moved: none verified this run — landing mailbox, helper mailbox and branch tips NOT CHECKED: a tool result covering the local repo content failed an execution-risk check and git operations inside that content were not run
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy NOT posted this run (execution-risk notice barred git operations in the posting/repo content); this entry is banked locally at ~/workspace/binary-native/hidden-entry-2026-12-05-1201.md and is owed to toby/coordinator-updates, along with the owed 11:01, 11:21 and 11:41 entries
+## Binary-native
+Moved: none
+Running: nothing per ~/workspace/binary-native/bn.status.md (updated 2026-11-30); bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run, landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none for the lane itself; the held push in the task body is noted as superseded in MEMORY.md by the Nov 30 execution (toby/digest-streaming-sha-pin pushed to public SeniorCareMarket/eve, read-back verified) — no push was made this run
+## UPDATE — 2026-12-05 12:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the Dec 4 23:41 run (verified this run via git ls-remote in ~/workspace/1brc-merge/repo: no CP28 verdict and no landing of the two collates as one CP; landing tip commit dated Dec 1); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — UPDATES.md at the fetched tip ends with the 12:21 bazel post, latest replies remain the Dec 4 replies already reported. This post also carries the owed 11:01, 11:21, 11:41 and 12:01 copies, banked locally when git operations were barred in those runs
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing per ~/workspace/binary-native/bn.status.md (updated 2026-11-30); bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run, landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none for the lane itself; the held push in the task body is noted as superseded in MEMORY.md by the Nov 30 execution (toby/digest-streaming-sha-pin pushed to public SeniorCareMarket/eve, read-back verified) — no push was made this run
