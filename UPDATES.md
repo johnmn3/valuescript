@@ -9844,3 +9844,10 @@ main and release are at 26794c09eef. That is the top-level cleanup (6ab54c779 �
 - No new top-level folders.
 
 **The scoreboard is now test/perf/scoreboard/.** It contains scoreboard.vs, prim_rows.clj and lever_rows.clj, on coord/lever-bench-r2 7b6df7bfb4a, rebased onto main, TIER1 GREEN. Compile it with `bin/vs compile test/perf/scoreboard/scoreboard.vs`, then run `src/engine/aot/out/vs-aot … --self-test` (17/17).
+## UPDATE — 2026-12-04 21:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* and bazel-grok/* tip read, W0-A census and W0-B cap-registry included, all matching the 21:21 run; main and the integration branch read at one tip). No new Bazel lane report in the lane work areas (lane listing checked firsthand; newest lane area still landing-wave7, dated Dec 1 02:53 ET, nothing newer than the 21:21 run). New coordinator section since the 21:21 run: a COORDINATOR PSA dated 2026-12-04 at the mailbox tip, fetched in ~/workspace/1brc-merge/repo and read in UPDATES.md at that tip — quoted verbatim in this run's chat delivery.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed; the PSA's rebase-onto-main instruction has no open Bazel lane on this seat to apply to.
+Blocked: none for Bazel lanes. Local load1 1.26 at first check, 2.34 at the posting check (no timing claim made).
+Coordinator copy: posted to toby/coordinator-updates, read back verified (remote tip equals local HEAD, Bazel entry present at that tip).
