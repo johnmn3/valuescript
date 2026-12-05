@@ -53,8 +53,12 @@ SPREAD=1.085
 # 4-core box (alone, 5 alternating runs: 9.82-10.62 s), a third of the ruled ~30 s; there two land runs STOPPED on noise (1.06,
 # 1.08 — single runs 9.36-12.11 s), the new pair the faster alone (median 10.03 s vs 10.20). Back to the ruled ~30 s: 3x the
 # bytes. Receipt: docs/receipts/2026-12-04-cohost-in-vs/speed-gate-merge-landing.txt.
-BYTES=162000000
-KNOWN=d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
+# RESCALED (2026-12-05, K6): the probe was ported to the Clojure model (a user namespace: 64-bit bit ops, its 32-bit words
+# made explicit — toolchain/speed-probe.vs), the same digest at ~7.4 s a MB, ~55x the old body's 0.136 s; the 162 MB ran
+# past ~12 min a run and the land step stopped at 2x its price. Back to the ruled ~30 s: 4 MB ran 30.09-30.53 s on both pairs
+# (alone, 2 alternating rounds). Receipt: docs/receipts/2026-12-05-k6/speed-gate-calibration.txt.
+BYTES=4000000
+KNOWN=0e9d5b664cf3a70cdda94cd19d399c7333e122473c6621373b98f2f639455416
 BOOT_COMMIT=3319e0a86; BOOT_SHA=3967497266143636
 say() { echo "$*"; }
 unmeasured() { say "SPEED-GATE: UNMEASURED — $*"; exit 3; }
