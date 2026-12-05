@@ -78,5 +78,5 @@
 
 (let [r (deref *test-results*)]
   (println (str "\njit-backend-closure-width-test: "
-               (aget r ":pass") " passed, "
-               (aget r ":fail") " failed")))
+               (vs.core/aget r ":pass") " passed, "
+               (vs.core/aget r ":fail") " failed")))
