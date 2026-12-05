@@ -35,10 +35,13 @@ main `26794c09eef`. Plan of record: `docs/cohost-in-vs/PLAN.md` K6.
    with defect 1 in ONE landing (rule 22).
 
 ## The port (the remaining work)
-File list (463): every `{:vs/lang true}` file minus `toolchain/eve-closure.txt`, `src/vs/kernel/`, `bazel/`,
+File list (463 by the 4,000-byte scan this command used before; 485 with the marker read anywhere in the first 20,000
+bytes — 22 files carry it deep in a long ns docstring, five of them the tools in `src/vs/kernel/wasm` (`wat-port`,
+`node_shapes`, `vs-to-wat`, `vs-to-wat-big`, `wat-to-vs`), which are tools, not DSL ports, and are ported): every
+`{:vs/lang true}` file minus `toolchain/eve-closure.txt`, the kernel DSL ports in `src/vs/kernel/`, `bazel/`,
 `test/kernels`, `src/engine/endive*`, fixtures, vendor, records, docs. Regenerate:
 ```bash
-for f in $(git ls-files '*.vs' '*.clj' '*.cljc' | grep -v "^vendor/\|^records/\|fixtures/\|^test/xfail\|^docs/"); do head -c 4000 "$f" | tr '\n' ' ' | grep -q ':vs/lang  *true' && echo "$f"; done | grep -vxFf <(grep -v '^#' toolchain/eve-closure.txt) | grep -v '^src/vs/kernel/\|^bazel/\|^test/kernels\|^src/engine/endive'
+for f in $(git ls-files '*.vs' '*.clj' '*.cljc' | grep -v "^vendor/\|^records/\|fixtures/\|^test/xfail\|^docs/"); do head -c 20000 "$f" | tr '\n' ' ' | grep -q ':vs/lang  *true' && echo "$f"; done | grep -vxFf <(grep -v '^#' toolchain/eve-closure.txt) | grep -v '^src/vs/kernel/\|^bazel/\|^test/kernels\|^src/engine/endive'
 ```
 Sites that change meaning (measured over the 463, 186,399 lines): `(count ` 3,411 · `(subs ` 1,520 · bit ops 1,242 ·
 `(/ ` 110 · `str/index-of|last-index-of` 78. Under core.clj (docs/semantics.md, the Clojure model): count/subs/index-of
