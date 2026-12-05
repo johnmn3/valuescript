@@ -47,9 +47,12 @@
    no block is written, nothing is freed (rule 12 — the
    retire walk stays positional; a seal prunes a diff, never a reclamation).
 
-   (opening r0 r1 paths), (opening* r0 r1 paths), (verify-opening r0-key r1-image paths opening [graft]) — THE REGION
-   OPENING (FORMAT.md §2.9): the images of the blocks a walk from each root enters down a write's claimed paths, cut by
-   the client from its slab, and the broker's check of them over the images alone (the section at the end of this file).
+   (opening r0 r1 paths [opts]), (opening* r0 r1 paths [opts]), (verify-opening r0-key r1-image paths opening [graft
+   [opts]]) — THE REGION OPENING (FORMAT.md §2.9): the images of the blocks a walk from each root enters down a write's
+   claimed paths, cut by the client from its slab, and the broker's check of them over the images alone (the section at
+   the end of this file). opts {:reads [path …] :whole [path …]}: paths read and never claimed (a change below one is
+   claim/extra-change), and paths whose values are read whole (every block beneath opened, so the value decodes) — the
+   evaluator's reads beside the write's changes; a read-only atom is opened with r0 = r1 and no claimed path.
    (value-band v) — the 32-byte image a parent's slot carries for v."
   (:require [vs.base.bin :as bytes]   ; the binary (U1b: was vs.base.net.bytes, byte strings)
             [eve.net.xxh3 :as xxh]))  ; the HAMT's key hash (the kernel's xxhash.vs, ported path for path)
@@ -772,6 +775,10 @@
 ;;   claim/opening-path        {:path p} a path key whose kernel key leaf this namespace does not encode (a collection,
 ;;                             a double, a string that leads with ':' or 0x01..0x08 or passes 1,950 bytes)
 (def ^:private IMG SHA-SIZE)
+;; an attested record's band (FORMAT.md §2.6: digest = SHA-256(image ‖ hdr[64..191]) when ATTESTED is set): its root's
+;; image in an opening is followed by the band, EPOCH ‖ SPEC_ID ‖ GROUP_ROOT ‖ PRINCIPAL_COMMIT ‖ EVALUATOR
+(def ^:private ATT 128)
+(def ^:private ATT-OFF 64)
 (def ^:private ZERO-BAND (apply str (repeat 64 "0")))
 ;; the 16-byte CIDs (hex, as the bytes lie) of the scalars a slot images INLINE ([CID][payload][zeros], eve.vs
 ;; _tier2_span; the same table as vs.base.net.walk/TIER2-SPAN): payload span and kind
@@ -881,12 +888,14 @@
             :else
             (let [tag (bytes/at img 0)]
               (cond
-                (= tag T-MAP) (do (when (not= n 37) (bad! band :map-root))
-                                  {:t :map :count (u32 img 1) :child (band-or-nil img 5) :slots [[261 5]]})
+                (= tag T-MAP) (do (when-not (or (= n 37) (= n (+ 37 ATT))) (bad! band :map-root))
+                                  (cond-> {:t :map :count (u32 img 1) :child (band-or-nil img 5) :slots [[261 5]]}
+                                    (= n (+ 37 ATT)) (assoc :attested (bytes/slice img 37 n))))
                 (= tag T-VEC)
-                (if (= n 81)
-                  {:t :vec :count (u32 img 1) :shift (u32 img 5) :tl (u32 img 9) :tail (band-or-nil img 17)
-                   :trie (band-or-nil img 49) :slots [[VEC-TAIL 17] [(+ VEC-TAIL CPS) 49]]}
+                (if (or (= n 81) (= n (+ 81 ATT)))
+                  (cond-> {:t :vec :count (u32 img 1) :shift (u32 img 5) :tl (u32 img 9) :tail (band-or-nil img 17)
+                           :trie (band-or-nil img 49) :slots [[VEC-TAIL 17] [(+ VEC-TAIL CPS) 49]]}
+                    (= n (+ 81 ATT)) (assoc :attested (bytes/slice img 81 n)))
                   (do (when (or (< n 9) (not (zero? (mod (- n 9) IMG)))) (bad! band :vector-node))
                       (let [k (quot (- n 9) IMG)]
                         {:t :vnode :relaxed (bit? (u32 img 1) 0)
@@ -1285,23 +1294,26 @@
     {:kind (:t p)}))
 
 (defn- value-info
-  "the value at a path's end (its band), on side: its block entered; decoded where its every block is entered"
-  [ox side band path]
+  "the value at a path's end (its band), on side: its block entered; decoded where its every block is entered — and
+   with whole? every block beneath it entered first, so it decodes (a block the opening lacks: claim/opening-incomplete)"
+  [ox side band path whole?]
   (cond
     (raw? band) {:present true :band band}
     (not (block? band)) {:present true :band band :value (if (= band ZERO-BAND) nil (tier2-value band))}
     :else
-    (let [p (node! ox side band path)
+    (let [_ (when whole? (enter-all! ox side band path))
+          p (node! ox side band path)
           base (cond-> {:present true :band band}
-                 (contains? #{:map :vec} (:t p)) (assoc :coll (container p)))]
+                 (contains? #{:map :vec} (:t p)) (assoc :coll (container p))
+                 (some? (:attested p)) (assoc :attested (:attested p)))]
       (try (assoc base :value (decode-band [ox side] band))
            (catch Exception e (if (contains? (ex-data e) :vs.merkle/miss) base (throw e)))))))
 
 (defn- read-path
-  "the evaluator's read of the path from the root band, on side"
-  [ox side root path]
+  "the evaluator's read of the path from the root band, on side (whole?: the value at its end read whole)"
+  [ox side root path whole?]
   (if (empty? path)
-    (value-info ox side root [])
+    (value-info ox side root [] whole?)
     (loop [band root i 0]
       (let [k (nth path i) at (subvec (vec path) 0 (inc i))
             p (node! ox side band at)
@@ -1317,17 +1329,22 @@
             in (container p)]
         (cond
           (not (:present r)) (assoc r :in in)
-          (= i (dec (count path))) (assoc (value-info ox side (:v r) at) :in in)
+          (= i (dec (count path))) (assoc (value-info ox side (:v r) at whole?) :in in)
           (block? (:v r)) (recur (:v r) (inc i))
           :else {:present false :at :not-a-collection :path at :in in})))))
 
 (defn- run-walk
   "the walk over images (the section's notes) from the root keys r0 r1 down the paths, through fetch: {:values {path
-   [side-0 side-1]} :reads n :ent [#{…} #{…}]} — or a refusal thrown"
-  [fetch r0 r1 paths]
-  (let [ox (ox-new fetch)]
+   [side-0 side-1]} :reads n :ent [#{…} #{…}]} — or a refusal thrown. opts: :reads, paths read and never claimed (a
+   change below one is claim/extra-change like any other); :whole, paths (claimed or read) whose values are read whole"
+  [fetch r0 r1 paths opts]
+  (let [ox (ox-new fetch)
+        whole (set (map vec (:whole opts)))
+        read (distinct (map vec (concat paths (:reads opts) (:whole opts))))]
     (diff-val! ox r0 r1 (ptrie paths) [])
-    (let [values (into {} (map (fn [p] [(vec p) [(read-path ox 0 r0 (vec p)) (read-path ox 1 r1 (vec p))]]) paths))]
+    (let [values (into {} (map (fn [p] (let [w (contains? whole p)]
+                                         [p [(read-path ox 0 r0 p w) (read-path ox 1 r1 p w)]]))
+                               read))]
       {:values values :reads (deref (:reads ox))
        :ent [(deref (nth (:ent ox) 0)) (deref (nth (:ent ox) 1))]})))
 
@@ -1351,6 +1368,9 @@
   (let [h (rd off (+ (vs.core/rt-extcid-flags-off) 4))]
     (and (= off (u32 h (vs.core/rt-extcid-inner-off))) (= (vs.core/rt-extcid-version) (bytes/at h (vs.core/rt-extcid-version-off)))
          (= 1 (bit-and (bytes/at h (vs.core/rt-extcid-flags-off)) (vs.core/rt-extcid-f-active))))))
+
+(defn- attested? "does the headed block at off carry FLAGS.ATTESTED (FORMAT.md §2.3)" [off]
+  (not (zero? (bit-and (u32 (rd off (+ (vs.core/rt-extcid-flags-off) 4)) (vs.core/rt-extcid-flags-off)) 2048))))
 
 (defn- value-canon
   "the canonical bytes of the value block at off ([CID or typekey 16][count][0, a char's code point][bytes]: eve.vs
@@ -1380,7 +1400,12 @@
   (fn [band]
     (let [off (get (deref offs) band)]
       (when (and (number? off) (>= off BASE))
-        (let [img (if (headed? off) (vs.core/rt-block-image-bin off) (value-canon off))]
+        (let [img (if (headed? off) (vs.core/rt-block-image-bin off) (value-canon off))
+              ;; an attested record: its digest covers the band too (§2.6) — cut beside the image when the kernel's
+              ;; image does not carry it, so the key the parent's slot names is the SHA of what is sent
+              img (if (and (some? img) (headed? off) (attested? off) (not= band (sha-hex img)))
+                    (bytes/join [img (rd (+ off ATT-OFF) ATT)])
+                    img)]
           (when (nil? img) (throw (ex-info (str "vs.merkle/opening: the kernel cuts no image of block " off) {:off off})))
           (when (headed? off)
             (doseq [s (:slots (parse* band img))]
@@ -1394,13 +1419,14 @@
    {:opening {sha → image} :branch [sha …] :retired [sha …] :shared [sha …] :values … :reads n} — :branch and :retired
    the swap's graft lists for this region (GRFT V3's branch, side 1 only; retired, side 0 only); throws the refusal the
    broker would answer (a change off the claimed paths: claim/extra-change)"
-  [r0 r1 paths]
+  ([r0 r1 paths] (opening* r0 r1 paths nil))
+  ([r0 r1 paths opts]
   (let [b0 (value-band r0) b1 (value-band r1)
         offs (volatile! {b0 (vs.core/rt-addr r0) b1 (vs.core/rt-addr r1)})
         imgs (volatile! {})
         f (client-fetch offs)
         fetch (fn [band] (or (get (deref imgs) band) (let [i (f band)] (when i (vswap! imgs assoc band i)) i)))
-        res (try (run-walk fetch b0 b1 paths)
+        res (try (run-walk fetch b0 b1 paths opts)
                  (catch Exception e
                    (if-let [r (refusal e)]
                      (throw (ex-info (str "vs.merkle/opening: " (:reason r) " " (pr-str (:detail r))) r))
@@ -1409,14 +1435,14 @@
         keep (into (nth ent 0) (nth ent 1))]
     (merge {:opening (into {} (filter (fn [kv] (contains? keep (nth kv 0)))) (deref imgs))
             :old-key b0 :new-key b1 :values (:values res) :reads (:reads res)}
-           (lists ent))))
+           (lists ent)))))
 
 (defn opening
   "the region opening of a write from r0 to r1 at the claimed paths: {sha (64 hex) → image (a binary)}, the images of
    the blocks the walk from r0 and from r1 enters down the paths (the section's notes) — the swap's graft branch ∪
-   retired with their images, root blocks included"
-  [r0 r1 paths]
-  (:opening (opening* r0 r1 paths)))
+   retired with their images, root blocks included (opts: opening*'s)"
+  ([r0 r1 paths] (opening r0 r1 paths nil))
+  ([r0 r1 paths opts] (:opening (opening* r0 r1 paths opts))))
 
 (defn opening-bytes "the bytes an opening carries: each image and its 32-byte key" [op]
   (reduce (fn [n kv] (+ n IMG (bytes/len (nth kv 1)))) 0 op))
@@ -1447,15 +1473,16 @@
    {:ok true :old-key :new-key :values {path [side-0 side-1]} :reads n :blocks {:branch :retired :shared} :unused [sha …]
    :bytes n}, or {:ok false :reason r :detail d}: claim/opening-hash · claim/opening-incomplete {:path :sha} ·
    claim/extra-change {:path} · claim/graft-mismatch · claim/opening-malformed · claim/opening-path"
-  ([r0-key r1-image paths opening] (verify-opening r0-key r1-image paths opening nil))
-  ([r0-key r1-image paths opening graft]
+  ([r0-key r1-image paths opening] (verify-opening r0-key r1-image paths opening nil nil))
+  ([r0-key r1-image paths opening graft] (verify-opening r0-key r1-image paths opening graft nil))
+  ([r0-key r1-image paths opening graft opts]
    (try
      (let [r1-image (bytes/bin r1-image)
            r1-key (sha-hex r1-image)
            op (into {} (map (fn [kv] [(nth kv 0) (bytes/bin (nth kv 1))])) opening)
            _ (hash-check! op)
            op (assoc op r1-key r1-image)
-           res (run-walk (fn [band] (get op band)) r0-key r1-key paths)
+           res (run-walk (fn [band] (get op band)) r0-key r1-key paths opts)
            ls (lists (:ent res))
            _ (graft-check! ls graft)
            used (into (nth (:ent res) 0) (nth (:ent res) 1))]
