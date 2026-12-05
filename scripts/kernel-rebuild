@@ -65,7 +65,10 @@ echo "kernel-rebuild: KERNEL_KEYSTREAM=$KERNEL_KEYSTREAM (kernel leg — $([ "$K
 # subshell, so art_has_ns saw no symbol table and lib_chain skipped no carried namespace (the kernel still built, from
 # more source). Sourced once, below the function list.
 source <(sed -n '/^ns_read()/,/^}/p;/^read_dialect()/,/^}/p;/^eve_stream_has_ns()/,/^}/p;/^eve_stream_has_file()/,/^}/p;/^ns_requires()/,/^}/p;/^ns_requires_raw()/,/^}/p;/^lib_roots()/,/^}/p;/^lib_path()/,/^}/p;/^file_dialect()/,/^}/p;/^requires_of()/,/^}/p;/^lib_chain()/,/^}/p;/^art_table()/,/^}/p;/^art_has_ns()/,/^}/p;/^code_text()/,/^}/p;/^eve_vs_roots()/,/^}/p' "$VS/scripts/vs-wasm-leg")
-source <(sed -n '/^_ART_SHA=""; _ART_SHA_OF=""$/,/_ART_SHA_OF="$ARTIFACT"; }$/p' "$VS/scripts/vs-wasm-leg")
+# file_sha (2026-11-30: art_sha_prime keeps the artifact's digest by stat signature through it) comes with them.
+# MEASURED without it: the kmem landing's kernel leg (2026-12-05, docs/receipts/2026-12-05-kmem-landing/land.txt)
+# printed `/dev/fd/63: line 3: file_sha: command not found`, _ART_SHA stayed empty and art_table re-hashed per call.
+source <(sed -n '/^_ART_SHA=""; _ART_SHA_OF=""$/,/_ART_SHA_OF="$ARTIFACT"; }$/p;/^file_sha()/,/^}/p' "$VS/scripts/vs-wasm-leg")
 # LIBS_DIR is lib_roots' (the launcher sets it at vs-wasm-leg:345). MEASURED without it (2026-10-18): `LIBS_DIR: unbound
 # variable` under set -u at every lib_roots call of the prelude walk — harmless here (every kernel require resolves under
 # $VSROOT/src, the root before the libraries), but the walk's root list was cut short.
