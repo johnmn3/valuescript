@@ -1,4 +1,4 @@
-# jit_nested_redef's second half: the def-index counts a nested unsplit fn def (bebed52913a, records 05bd8e7cf0e).
+# jit_nested_redef's second half: the def-index counts a nested unsplit fn def (77ef3b890cb, records a0ccf31d707).
 # Probe pair c912e9b881515bc4 (vs build --link over those records) against the landed pair fedb195d8906a697,
 # 2026-12-04 ET. Both: VS_ENGINE=wasmtime VS_LINK_CORE=0 VS_MESH_RUN_CACHE_SKIP=1 VS_EVE_STREAM=0, VALUESCRIPT_PATH = the pair.
 

@@ -1482,7 +1482,7 @@ L09_CC_ROWS = [
     ("l09-cc-wait-04-mesh", "l09_cc_wait_04", 4, "cc-wait-04",
      "wait-all blocks until the last member settles and answers the values in member order"),
 ]
-L09_CC_EXPECT = {"l09-cc-auto-03-mesh": "fail"}     # L06's engine, measured 2026-10-14 (the row's note)
+L09_CC_EXPECT = {}     # every row passes; l09-cc-auto-03, the one expected red, retired with auto-par>>
 for _n, _p, _w, _k, _what in L09_CC_ROWS:
     test(_n, "L", L09_CC_EXPECT.get(_n, "pass"))(want_line(_p, _w, r"%s:\s*(.*)$" % _k, "PASS", _what, needs=("core-hooks",), timeout=240))
 

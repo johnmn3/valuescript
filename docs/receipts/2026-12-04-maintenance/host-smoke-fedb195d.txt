@@ -1,8 +1,8 @@
-# scripts/host-smoke (every host) over the landed pair fedb195d8906a697 at ec30272ad34, 2026-12-04, this box (4 cores, 16 GB; session memory limit 14,338,465,792 B).
+# scripts/host-smoke (every host) over the landed pair fedb195d8906a697 at 5151dd1887d, 2026-12-04, this box (4 cores, 16 GB; session memory limit 14,338,465,792 B).
 # VS_CLI_SESSION_IMAGE = the landed dev image. A cold run: the pair changed, so each program compiled first (the host-smoke price row is the warm run's).
 # RED on the same three drivers as host-smoke.txt, each an Open row of docs/maintenance.md: wasmtime timers_core's bridge half (wasmtime killed by the OOM killer,
 # dmesg: Killed process 13170 (wasmtime) anon-rss:13347936kB) and fetch_on_miss on wasmtime and Node (eve's codec: Blob fetch failed: d1d0d0d0d0d0d0d0... -> 404). 9 drivers pass.
-start 05:36:20 PM ET at ec30272ad34 pair fedb195d8906a697 load1 0.80
+start 05:36:20 PM ET at 5151dd1887d pair fedb195d8906a697 load1 0.80
 FAIL  wasmtime/timers_core_test.py  exit=1 HOST-TEST: wasmtime checks=28 pass=14 fail=14  (770s)
 PASS  wasmtime/blob_io_test.py  wasmtime checks=11 pass=11 fail=0  (489s)
 PASS  wasmtime/fetch_test.py  wasmtime checks=4 pass=4 fail=0  (92s)

@@ -1,7 +1,7 @@
-# scripts/gate-battery over the landed pair fedb195d8906a697 (e9a3192a880) at a5b1604fc65, 2026-12-04, this box (4 cores, 16 GB), wasmtime 45.0.1, wabt 1.0.39, bb 1.13.226.
+# scripts/gate-battery over the landed pair fedb195d8906a697 (320033857d2) at 7a01a736b60, 2026-12-04, this box (4 cores, 16 GB), wasmtime 45.0.1, wabt 1.0.39, bb 1.13.226.
 # VS_CLI_SESSION_IMAGE = the landed dev image (src/vs/kernel/wasm/valuescript-dev.wasm), so no session ran in an image of the newer records.
-# Gate 17 bounded by CRYPTO_SMOKE_BOUND (default 900, a5b1604fc65): the run before it held the battery past its harness's limit with no row printed.
-start 05:16:28 PM ET at a5b1604fc65 pair fedb195d8906a697 load1 1.12
+# Gate 17 bounded by CRYPTO_SMOKE_BOUND (default 900, 7a01a736b60): the run before it held the battery past its harness's limit with no row printed.
+start 05:16:28 PM ET at 7a01a736b60 pair fedb195d8906a697 load1 1.12
 
 === gate battery ===
 PASS  2 check-intern-table
@@ -22,7 +22,7 @@ PASS  18 check-alloc-surface
 PASS  19 scan-reserved-names
 PASS  20 check-header-map --strict
 ARTIFACT-FRESHNESS-RED: none
-ARTIFACT-FRESHNESS: gen=fedb195d8 source=d19ba7316 2026-12-04 03:50 PM ET corpus-drift files=0 defs=0 kept=0 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> FRESH
+ARTIFACT-FRESHNESS: gen=fedb195d8 source=1a087f20d 2026-12-04 03:50 PM ET corpus-drift files=0 defs=0 kept=0 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> FRESH
 RESULT: RED
 EXIT 1 wall 1143s end 05:35:31 PM ET
 

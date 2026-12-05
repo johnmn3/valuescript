@@ -1,6 +1,6 @@
-# The landing's named tests, on pair fedb195d8906a697 (e9a3192a880; dev image 949e45e874b), 2026-12-04 ET.
+# The landing's named tests, on pair fedb195d8906a697 (320033857d2; dev image c372b977df6), 2026-12-04 ET.
 # bin/vs test -v --jobs 2 over the 23 files the landing's fixes name (vs build --land ... --tests), then
-# reader_apply_tag (its test fixed, b2deaaf0f91) and dec_bigint run again on the same pair.
+# reader_apply_tag (its test fixed, a71eeb3605d) and dec_bigint run again on the same pair.
 
 ## the landing's run (ended 4:05 PM ET)
   PASS    cljs/js_string_test.cljs  (12 passed, 0 failed)
