@@ -160,13 +160,17 @@ browser it runs in, with nothing served beside it: DevTools resolves a map's `so
 `wasm://wasm/<hash>` URL, which nothing serves, so a source without text in the map shows "Could not load content".
 MEASURED before (2026-12-05, aegis's client.wasm, 43,226 functions, 8,997,600 B linked): it carried no map at all —
 the link over the served eve stream ran with `VS_SOURCEMAP=0` — and the tool as it was, run over the same link, mapped
-74 functions (a 750,773 B map, no text): only the program's own windows were walked. A page build is `vs compile --debug` with two switches (atom.broker's `build_client.py` and `deploy-app` set
-both; `VS_SOURCEMAP_EMBED=0` / `VS_SOURCEMAP_HYDRATE=0` turn either off), and plain `vs compile` keeps its default:
+74 functions (a 750,773 B map, no text): only the program's own windows were walked.
+
+A page build is `vs compile --debug --sourcemap` with two switches (atom.broker's `build_client.py` and `deploy-app`
+set both; `VS_SOURCEMAP_EMBED=0` / `VS_SOURCEMAP_HYDRATE=0` turn either off), and plain `vs compile`
+keeps its default:
 
 | switch                  | what the map gains                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--debug`               | the module's `name` section: DevTools' call stack names every frame (`vs.core/mapv`, `devtools-sm/tick`)                                                                                                                                                                                                                                                                                                                     |
-| `VS_SOURCEMAP_EMBED=1`  | `--embed`: every source's text (a prelude piece as the prelude holds it, a library or core file by its path under the tree), and `--records`: the functions no window's marks cover — the template's (vs.core, the reader, the kernel ports) and THE SERVED STREAM's (eve's) — walked against the records tree they were linked from (`records/<ns>/<def>/`), a record with no `pos` mapped at its function's entry |
+| `--sourcemap`           | the compiled file's own text (the switch's ordinary meaning, above) |
+| `VS_SOURCEMAP_EMBED=1`  | `--embed`: every other source's text (a prelude piece as the prelude holds it, a library or core file by its path under the tree), and `--records`: the functions no window's marks cover — the template's (vs.core, the reader, the kernel ports) and THE SERVED STREAM's (eve's) — walked against the records tree they were linked from (`records/<ns>/<def>/`), a record with no `pos` mapped at its function's entry |
 | `VS_SOURCEMAP_HYDRATE=1` | the functions still with no source read back from the module itself as wasm DSL (below): one more source, `wasm-dsl/<file>`                                                                                                                                                                                                                                                                                                 |
 
 `VS_SOURCEMAP_RECORDS=1` / `=0` turns the records pass on or off by itself.
@@ -281,8 +285,8 @@ and `test/vs/wasm/detranspile_foreign_test.vs` (clang 18's `fib.wasm`, `test/vs/
   DevTools reads the map.
 - **The default tier's text in DevTools.** A map without `sourcesContent` names `p.vs`, which DevTools resolves
   against the module's `wasm://wasm/` URL: it lists the file, sets a breakpoint by line and shows a pause at its line,
-  and has no text to show ("Could not load content"). `--sourcemap` embeds the compiled file's text, a page build
-  every source's (§"A page build in DevTools").
+  and has no text to show ("Could not load content"). `--sourcemap` embeds the compiled file's text; a page build
+  (`--sourcemap` with `VS_SOURCEMAP_EMBED=1`) every source's (§"A page build in DevTools").
 - **A page build's price.** Hydration reads every window back in a process of its own (on aegis's client: 25 windows,
   12 s to 170 s each, 754 s two at a time on a shared box) and runs the tool a second time (140 s; its JSON writer
   alone 41 s over the 13.7 MB of read-back text), which repeats the first pass's walks; the module grows 3.7 times

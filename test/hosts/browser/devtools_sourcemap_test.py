@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A page build debugged in Chromium's DevTools (docs/sourcemap.md §"A page build in DevTools"): progs/devtools_sm.vs
-compiled as a page is (`vs compile --debug`, VS_SOURCEMAP_EMBED=1, VS_SOURCEMAP_HYDRATE=1), served by
+compiled as a page is (`vs compile --debug --sourcemap`, VS_SOURCEMAP_EMBED=1, VS_SOURCEMAP_HYDRATE=1), served by
 src/term/hosts/browser/serve.vs on the native launcher's host and run on the page's thread (dom.html, jspi.js), then
 driven over the DevTools protocol (Playwright's CDP session on the page, headless Chromium) as the Sources panel drives
 it:
@@ -53,10 +53,10 @@ def compile_page():
     out = os.path.join(hostlib._cache_dir(), "devtools_sm-page-%s.wasm" % key[:16])
     if not os.path.exists(out):
         env = dict(os.environ, VS_SOURCEMAP_EMBED="1", VS_SOURCEMAP_HYDRATE="1")
-        r = subprocess.run([os.path.join(hostlib.VSROOT, "bin", "vs"), "compile", "--debug", PROG, "-o", out],
+        r = subprocess.run([os.path.join(hostlib.VSROOT, "bin", "vs"), "compile", "--debug", "--sourcemap", PROG, "-o", out],
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
         if r.returncode != 0 or not os.path.exists(out):
-            raise RuntimeError("vs compile --debug %s failed (rc %d): %s" % (PROG, r.returncode, r.stdout.decode("utf-8", "replace")[-800:]))
+            raise RuntimeError("vs compile --debug --sourcemap %s failed (rc %d): %s" % (PROG, r.returncode, r.stdout.decode("utf-8", "replace")[-800:]))
     return out
 
 
