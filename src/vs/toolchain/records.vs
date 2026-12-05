@@ -1944,7 +1944,7 @@
                                         k [(:name r) (sha canon) (mapv (fn [a] (get lb a)) order)]]
                                     (if (contains? seen k) [keep seen] [(conj keep [i raw c]) (conj seen k)]))
                                   [(conj keep [i raw c]) seen])))
-                            [[] #{}] (map vector idxs raws cans)))
+                            [[] #{}] (mapv vector idxs raws cans)))
         _ (pm :w-raws+dedupe)
         idxs (mapv first keep) raws (mapv second keep) cans (mapv (fn [x] (nth x 2)) keep)
         name (or (:name m0) (cat* "_top/" (.slice (sha (b/join-bytes raws)) 0 12)))
@@ -1972,7 +1972,7 @@
                             m (if (and (contains? #{1 2 3 4} (:kind r)) (not (:cid m)) (> (.-length (:name r)) 0) (not= (:name r) name))
                                 (assoc m :fname (esc (:name r))) m)]
                         [(conj mods m) (conj poss [role (when (and (some? pos) (not (forms-quiet? ctx))) (rel-pos pos form-line (pos-map raw (:leaves r))))])]))))
-                [[] []] (map vector (roles recs idxs) idxs raws cans))
+                [[] []] (mapv vector (roles recs idxs) idxs raws cans))
         d (join-path root (def-rel name))
         _ (pm :w-canonical+pos)
         role-set (set (map :role mods))]
