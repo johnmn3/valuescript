@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_wbchfree
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:644adf0e0104e849ff5a100efe8ddce9a7afc09fa3266f67abd22a19636e9364 328
-<<<<<<< HEAD
 module kbody k1.body sha256:f0c5bb8e49fcbc7def8b67131d6360fd357474720b70f84eca84bf11fdf9587a 54 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-wb-chunk-free"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:426444632a01021a429c2c1b49e5b8e7a4bceb7a8d98dad6a3a6e2103fa9aa7b 54 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.core/rt-wb-chunk-free"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

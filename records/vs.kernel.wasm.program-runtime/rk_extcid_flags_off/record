@@ -2,12 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_extcid_flags_off
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:53880251d823bcdcea8d62583f16a599638efaf278f33e8c8114ee1ab01d4bcb 93
-module kbody k1.body sha256:f40ac9d7f890c78df53ea046bcc8903613a7fb49293f89194c0956a3d09852fa 7 mode=k1
+module kbody k1.body sha256:5de4351b01d293bffee5eefaa584b9d395cf6ba0dcae9aa1f2244d95c08ccd41 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-extcid-flags-off"
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

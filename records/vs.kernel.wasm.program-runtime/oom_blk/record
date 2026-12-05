@@ -2,18 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/oom_blk
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f6366ef2299040bd1166af1b7fee1b6d8c6e645298883419af1bb3da665d0109 137
-<<<<<<< HEAD
 module kbody k1.body sha256:91625a57280b1e76a083c33f5c61eff314ace2e2d7dd929b388c7b3968b3fda7 27 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:64c3bbae3eb37de2f4a5f64c1bf109b14ed47f361dc3e43981693f48639434a1 27 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

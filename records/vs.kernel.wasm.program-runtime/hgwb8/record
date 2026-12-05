@@ -2,18 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/hgwb8
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5382314ae1b6e9d49b2fd91de7d9f5f874f46320ab0392235d84ea06f96ae3f1 76
-<<<<<<< HEAD
 module kbody k1.body sha256:a9ac2480ab0838bfe3f28895b7981ce06ef45a8730c14ac1c66c6c83e78a94d2 15 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:27946721e2960f23d1e02d682ec7a3848ef329acba5707254208d490d9c8e167 15 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

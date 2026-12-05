@@ -1,26 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/pscr_probe_window
 source src/vs/kernel/wasm/program_runtime.vs
-<<<<<<< HEAD
 span sha256:8966e0e9dc5078334fff96b3c92b64724cc39a66b6dc0858f4397e5fe1df188b 812
-<<<<<<< HEAD
 module kbody k1.body sha256:9174cd5b83a2b84bdde9a940d5ffcb7329f7018fdd975fd34f6aaeaa23c69f6e 130 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.ThreadUnsafePscr/probe"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:6151210a9e00274731a1bc48a3fdcf9cf85e42f7f328bf103ba6057227eaa2e1 130 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.ThreadUnsafePscr/probe"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-span sha256:919167b45b064f2c0ce24f7602287d934cb888f10e1ea46bc5bf3290901cdbd4 839
-module kbody k1.body sha256:98c33d49aa196796f8a4f5345a2ea02fb96f53731d78ddd1c3cc2a1cc9db3145 136 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.ThreadUnsafePscr/probe"
-layout kernel
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

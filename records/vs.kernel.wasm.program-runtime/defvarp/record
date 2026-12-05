@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/defvarp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b779a6ef2a32150bffc8ee1e3b54612567948e5b8faa5176262afddd858c1af5 1718
-<<<<<<< HEAD
 module kbody k1.body sha256:3046077289f096e5085616ca2a8b338a08fc8a70763e2614547cdb5c140703c5 297 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:e7bd3dd1e1e60fe0e83aee10c634719c902598cd666d34aa617e8bf1d372597b 297 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

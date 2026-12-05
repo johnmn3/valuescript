@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_str_fill_arr
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:94084079d52b4c118a97686b5418bc192441b71d4fb46d7e7c09936d2d08204a 1126
-<<<<<<< HEAD
 module kbody k1.body sha256:d54ecb30a8ee836e2baf59b2008023e90ea4bd8df995cd326e74ad66c01e1949 176 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-rt-str-fill-arr"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:9be076a3d235cfd151d40e6fe223bcb7d864682cf6bfa96e72567583055c008c 176 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:__vs-rt-str-fill-arr"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

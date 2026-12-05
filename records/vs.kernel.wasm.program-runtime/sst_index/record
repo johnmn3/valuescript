@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sst_index
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3f23c33beb969853dae9a7c2b4aa8741398651e616dc695646956c96e660c2f8 175
-module kbody k1.body sha256:aa25c7973d6bf12f14f6999bf90b2b0777a14c83fc60565ca6bcfb6cd664ffa6 22 mode=k1
+module kbody k1.body sha256:8443e5da3c5b1271e87d743e3ac1a9a2df947f200e28cce152a5fe81c2bd0538 22 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-struct-index"
 layout kernel
-<<<<<<< HEAD
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

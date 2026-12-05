@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ablocks
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:06a2c4c0bf72dfdc64fa2c9c1d6a4dcddc12e5879e0136dccff670e55a6f6423 721
-<<<<<<< HEAD
 module kbody k1.body sha256:b46517b7fb652186ab99e28348917fc88b38f354a9eba2e6ad1bbef9860827c5 108 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-blocks"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:9ba64ce56fd3c0a0d9f90cf767e29c61ceb7bb3f07715984bcd0d794d2596ea2 108 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.core/rt-alloc-blocks"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

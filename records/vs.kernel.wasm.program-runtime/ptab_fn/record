@@ -2,20 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ptab_fn
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:50e183fdb91eb4ce3c679abb139bfaa52a16a76e6b2f58a5d1ad146b863d069c 421
-<<<<<<< HEAD
 module kbody k1.body sha256:288c3a9e1c4af4d84ae841ccfdda0c15e1133ac84506fabf95d57a9a999502e4 70 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ptab-fn"
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:28a24c669219b888a66fb57ff05860bbdb7a71e5ee98141a75a7153fe37934c2 70 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.core/rt-ptab-fn"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

@@ -2,12 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3ushort
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:56af75d133d177e39bc98cfa031a87b7f265df49d4e770886275d00b5cb76520 78
-module kbody k1.body sha256:321b46869f3b8c65236ccc84bd6092e23a6ee9c5be21c639069cae032fbf1fe3 9 mode=k1
+module kbody k1.body sha256:7571efea477b2f684dab26d17044619e2756d4f2074d3a9c7c31cb22a10abc80 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-ushort/1"
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

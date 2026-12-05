@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_map_reduce_kv
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6d51e100e82799eef3bbd3a89a77c41279074e7e43a0070346f20738785d2757 2093
-<<<<<<< HEAD
 module kbody k1.body sha256:4584a26aa2eb373ada2d21d3e93a4df00fa15fa7feb50ece84129ab8c64813c7 328 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-map-reduce-kv"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:c99ea5c4b05902497372b33b390b1faa8d82a46a1df830935830a83715781c57 328 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.core/rt-map-reduce-kv"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

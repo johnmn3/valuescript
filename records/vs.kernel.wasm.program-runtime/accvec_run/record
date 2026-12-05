@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/accvec_run
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9997709d404f46077145315803d5b985f8420cc445ffbd8641d59ef5e251d686 659
-<<<<<<< HEAD
 module kbody k1.body sha256:3a495a1827b25ea05e9921b8ba4273283740f2d5ed44eaa4ee9710701e23bf68 108 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:7224cf73b2e506066ce531034d648931683677fbe30e586a0c3c73d029f4bc6c 108 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

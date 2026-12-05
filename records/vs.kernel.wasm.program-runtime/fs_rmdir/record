@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fs_rmdir
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b3bda631e7c81de4d010652c0350f8e71fcc83095365237db594c32a8ebd53ba 487
-<<<<<<< HEAD
 module kbody k1.body sha256:7aa3021452f21042b308532a4ca3f032b633118662ad815d8daf64204852419b 57 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/path-remove-directory/1"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:7f109a4e9bf30902b8903fc55c21423dd74c9afc729b3cca1fc047706fe598e5 57 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:wasi/path-remove-directory/1"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

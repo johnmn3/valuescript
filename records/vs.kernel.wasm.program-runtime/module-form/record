@@ -1,21 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/module-form
 source src/vs/kernel/wasm/program_runtime.vs
-<<<<<<< HEAD
-<<<<<<< HEAD
 span sha256:3a5479088bb39fda6ad14c8a1c1fb0cdd56926b3d767a2625de4b3e0bc9d6956 189620
 module kcontext context sha256:3a5479088bb39fda6ad14c8a1c1fb0cdd56926b3d767a2625de4b3e0bc9d6956 189620
 port sha256:026074a7ff676dfa508ead57e8d3320dde273fdb3aceb685acb6bf898189c4a4
-=======
-span sha256:ffce383736fe8551c0e5be259094a845ea9fccb17f37864cacfe6e8232d503a6 189831
-module kcontext context sha256:ffce383736fe8551c0e5be259094a845ea9fccb17f37864cacfe6e8232d503a6 189831
-port sha256:32cd796ee80e7922a105fc3b76ea740cd391295d1a4424ba0a23ba387944837e
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-span sha256:d3374372025a8932937437fcbd0d450e95044f3b1feb26a0e0893fc63eb55304 189783
-module kcontext context sha256:d3374372025a8932937437fcbd0d450e95044f3b1feb26a0e0893fc63eb55304 189783
-port sha256:9b374bee18fe6e3a04b5fa4bbc1d38e700eeab87a039b133a7e7c3b49fe4e228
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi
 link kernel-context   # the module items every defn body of this port is written against
 link ground u.f0 vs.analyzer/js-obj mobj0  # Act 1 closing batch class 2 (2026-09-12): the analyzer's opts record + host-nil ctors
 link ground u.f0 vs.analyzer/host-js-obj nil0
@@ -536,12 +524,4 @@ link leg u.d6 6 direct
 link leg u.d7 7 direct
 link leg u.d8 8 direct
 layout kernel
-<<<<<<< HEAD
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

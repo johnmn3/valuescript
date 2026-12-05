@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cs_split_leaf
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5dfdff9c13a66dd181ca0a7874ad5c6a0a188074b33d900b09f360bac78dfe48 1784
-<<<<<<< HEAD
 module kbody k1.body sha256:711bdab89416b2a29959dc5cabacd668278a5b38d9a5102271dc853177a85069 307 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:51f8139198a4b5158a3e60878d8978840689a940fc0ec9548078b004c85e03c1 307 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

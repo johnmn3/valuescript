@@ -2,20 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sst_get
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:eb68bbd02aa84ce2d45595e5392a8c2fc900e17569353de2cf7179eecbbe5864 83
-<<<<<<< HEAD
 module kbody k1.body sha256:c5954c3f6aaadc2499e4c1a5bf343cbf85c5f6e2d319a9f000a44376fb13796a 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-struct-get"
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:668af0bd225676130d51a9a799b671e95997433676f8781c40aa5bb2806df255 12 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.core/rt-struct-get"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

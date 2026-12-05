@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtposleave_st
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:64676c9790bdf26479e8725b0be83cc4a853f31eaa35d3a8f5942b552c43f837 618
-<<<<<<< HEAD
 module kbody k1.body sha256:a18d58f58ce3e9451eac18a8d3fc35cbd3e75bbaf55e7fd29b5b480ca65fde28 112 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:b9e0375e0e9723c30f8db367b4353b8995f08f401012eb63ab566478d75ffbe3 112 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

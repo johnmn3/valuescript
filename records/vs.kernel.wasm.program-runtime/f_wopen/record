@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f_wopen
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6a6a45a072a9ed927dcfaf3982f069dbbff9c6bc0fa28e18d14775aa45fef39a 383
-<<<<<<< HEAD
 module kbody k1.body sha256:d15df582174177725060c883e62684e2d0397b40619ff4a93ed6a9c640c1e5ed 50 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/open/1"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:b08cdec91dd905de9a55aba02f2f3ec9e0d70f20438c1f8f445b59e923e534a2 50 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:wasi/open/1"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

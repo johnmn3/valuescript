@@ -2,11 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bw_weq_call
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:638594c4e67fe1912548978ea448f9e3242247dd22b999efebb699e5eab382a8 164
-module kbody k1.body sha256:db4e4d8ee6e821523a39f7b824218167ab2a8cb76a014f1446e4ebc219924c0e 40 mode=k1
+module kbody k1.body sha256:78f9b86ad610806fc20155c331f92057cc26d90a44f1703299d1d838fd62fb95 40 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

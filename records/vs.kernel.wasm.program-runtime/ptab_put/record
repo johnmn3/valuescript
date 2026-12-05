@@ -2,20 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ptab_put
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:74ca176946e30f45263ecc12988e3331159232352766ea4b01505a886024a8a8 1779
-<<<<<<< HEAD
 module kbody k1.body sha256:736d3a2c5ea834b4b215f047862f2f82cde381f365aa7529e56508ace892f9f3 219 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ptab-put!"
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:d4e0b27b017ad633d47831218eb04206a17cd422ac560ca8535e65d998df5c6b 219 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-link export "prog:vs.core/rt-ptab-put!"
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

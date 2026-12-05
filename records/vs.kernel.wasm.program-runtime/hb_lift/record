@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/hb_lift
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:77d16488d6b7b3d70f08c2f9f5933b366eb4a11623da61472541f8d4caf502e7 2829
-<<<<<<< HEAD
 module kbody k1.body sha256:4fb320be4f501686dbd700e79545a8dc8b5b5b800f17dedda31bc88b6b7e514f 377 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:6f901aee2899f75722c91ea7a65622329947841137215f79c96e9e6e1d9ee2f4 377 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

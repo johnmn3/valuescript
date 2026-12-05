@@ -2,16 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ks_rt_enable_top
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:dcaf6fffcd567994d3f574d97c1073a5fbac537faa86495306ed32d152c70964 121
-module kbody k1.body sha256:0291bf90cfd04de142da9e665a5aa3b17ff001a87484b2548449e0751e7bd18c 9 mode=k1
+module kbody k1.body sha256:750907c545cc5ddb2cb99c840b26635750c9bfba2f04336105fb485e117468b3 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:runtime.ks-enable-top"
 layout kernel
-<<<<<<< HEAD
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi

@@ -2,14 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rowarity_get
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:da6ebb851e43fb6302dc6056bfa544ab79830b152c1ae33bc89774dad0e0f700 542
-<<<<<<< HEAD
 module kbody k1.body sha256:6a9df0356edbdea36211b5faee0de4a6b2c04b66ac1afb4891ae20542fcc63ed 96 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:024df65c1307f025f4b5e8c8103ea1442480da5774ac16dcd293c4fe481651a7 96 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht

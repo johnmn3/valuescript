@@ -2,18 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/irfncreate
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b4304c7524888aa34848aab2d39044526f1dfca48425e833294a5f9ada128e07 686
-<<<<<<< HEAD
 module kbody k1.body sha256:30abbda8fa6d864db8c286771ce9d1d20dfb189f146b754d9bfdc0c3fc55fe03 132 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
-=======
-module kbody k1.body sha256:e8c625c698f03e2a98605b04ab1b76fa11e46fbc1360047ed168262351a22940 132 mode=k1
-link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
-layout kernel
-minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
->>>>>>> origin/claude/beautiful-euler-4a2vht
-=======
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
->>>>>>> origin/claude/amazing-dijkstra-uj6ahi
