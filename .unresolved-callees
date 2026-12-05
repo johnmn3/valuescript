@@ -56,8 +56,6 @@ vs.core/cons-rest                            # HOST
 vs.core/def-type-array                       # HOST
 vs.core/def-type-nth                         # HOST
 vs.core/deftype-array-count                  # HOST
-vs.core/eve-hash-set-raw                     # HOST
-vs.core/eve-vector-raw                       # HOST
 vs.core/host-defprotocol                     # HOST
 vs.core/host-deftype-get-field               # HOST
 vs.core/host-extend-type                     # HOST

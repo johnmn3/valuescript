@@ -205,7 +205,7 @@
 (declare coll-rest-empty coll-tag coll-vals-heap coll-vector-nonstorable)
 (declare conj-fallback conj-slab-arm cons-cell cons-rest count-nonslab)
 (declare def-type-array def-type-nth deftype-array-count disj-fallback dissoc-fallback drop-async)
-(declare drop-while-async eve-hash-set-raw eve-vector-raw prog-h-coll-merge-with)
+(declare drop-while-async prog-h-coll-merge-with)
 (declare filter-async hm-dissoc-arm host-chunk host-chunk-cons host-chunk-first)
 (declare host-chunk-rest host-chunked-seq? host-def-type host-defprotocol host-deftype-get-field host-doall)
 (declare host-extend-type host-instance host-lazy-realize host-seq? host-slab-struct?)
@@ -583,9 +583,12 @@
 
 (defn vs-vector [& items]
   ;; `conj-slab-arm` conjes the whole items array onto an empty eve
-  ;; vec seed. It answers nil iff some element is not eve-storable;
+  ;; vec seed: the literal `[]`, which lowers to the vec_create the
+  ;; arm expects (the retired HOST row `eve-vector-raw` threw by name
+  ;; in a program; the CF lane's `{}` seed for `eve-hamt-empty` is the
+  ;; same move). It answers nil iff some element is not eve-storable;
   ;; only then does `coll-vector-nonstorable` build the vector.
-  (let [res (conj-slab-arm (eve-vector-raw) items)]
+  (let [res (conj-slab-arm [] items)]
     (if (nil? res)
       (coll-vector-nonstorable items)
       res)))
@@ -594,7 +597,7 @@
   ;; Same shape as `vs-vector`: `conj-slab-arm` folds the dedup'ing
   ;; set-conj over an empty eve set seed; a non-storable element sends
   ;; the items to `coll-hash-set-nonstorable`.
-  (let [res (conj-slab-arm (eve-hash-set-raw) items)]
+  (let [res (conj-slab-arm #{} items)]
     (if (nil? res)
       (coll-hash-set-nonstorable items)
       res)))
@@ -610,7 +613,7 @@
 ;; dropping every member `vs-equal` to it. A set has UNIQUE members, so
 ;; "drop first deep-equal" ≡ "drop all deep-equal": `.filter` out every
 ;; `vs-equal` member, then rebuild via `conj-slab-arm` onto a fresh
-;; `eve-hash-set-raw` seed (the same builder `vs-hash-set` uses). The
+;; `#{}`, the empty-set literal (the same seed `vs-hash-set` uses). The
 ;; members walk `__vs-setSeqArm` in order, so insertion order is kept.
 ;; Pure, no module state, `vs-equal` is the only comparison. The filter is a loop over a fresh accumulator (it was a
 ;; `.filter`, a host method call no ground row serves — A-RECORDS, the 75's records)
@@ -623,7 +626,7 @@
         (let [m (aget members i)]
           (when (not (vs-equal m v)) (rt-accpush kept m))
           (recur (+ i 1)))))
-    (conj-slab-arm (eve-hash-set-raw) kept)))
+    (conj-slab-arm #{} kept)))
 
 (defn set-disj-deep [st ks i]
   (if (>= i (alength ks))
@@ -3456,12 +3459,12 @@
 ;; items array built explicitly.
 (defn -c2-vector0 []
   (let [items (js/Array.)
-        res (conj-slab-arm (eve-vector-raw) items)]
+        res (conj-slab-arm [] items)]
     (if (nil? res) (coll-vector-nonstorable items) res)))
 
 (defn -c2-vector2 [a b]
   (let [items (js/Array.of a b)
-        res (conj-slab-arm (eve-vector-raw) items)]
+        res (conj-slab-arm [] items)]
     (if (nil? res) (coll-vector-nonstorable items) res)))
 
 ;; the empty map is the LITERAL `{}`, which lowers to hm_create in a frame that carries the coll ABI. Building it
@@ -3471,7 +3474,7 @@
 
 (defn -c2-hash-set0 []
   (let [items (js/Array.)
-        res (conj-slab-arm (eve-hash-set-raw) items)]
+        res (conj-slab-arm #{} items)]
     (if (nil? res) (coll-hash-set-nonstorable items) res)))
 ;; ── atom / volatile helpers ─────────────────────────────────────────────
 ;; The helpers of the ATOM family (atom / deref / reset! / swap! / the
@@ -4048,13 +4051,13 @@
 ;; the one-item vector ctor: `-c2-vector0`/`-c2-vector2`'s body at arity 1.
 (defn -c2-vector1 [a]
   (let [items (js/Array.of a)
-        res (conj-slab-arm (eve-vector-raw) items)]
+        res (conj-slab-arm [] items)]
     (if (nil? res) (coll-vector-nonstorable items) res)))
 
 ;; the four-item vector ctor: same body at arity 4 (the watch-notify tuple).
 (defn -c2-vector4 [a b c d]
   (let [items (js/Array.of a b c d)
-        res (conj-slab-arm (eve-vector-raw) items)]
+        res (conj-slab-arm [] items)]
     (if (nil? res) (coll-vector-nonstorable items) res)))
 
 ;; the two-pair hash-map ctor: `vs-hash-map`'s even-kvs eve arm at arity 4.
