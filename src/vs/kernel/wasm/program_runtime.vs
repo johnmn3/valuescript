@@ -25612,6 +25612,16 @@
              (wasm/when (wasm/< r 0) (wasm/unreachable))
              (wasm/br swap)))
          (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
+         ;; THE WRITE'S FLUSH (2026-12-05): a won commit dropped the superseded root (tally_atom_cas), and what it no longer
+         ;; shares with the new one is freed by the write path's post-swap flush — the GATED one $aretire runs after every
+         ;; program atom write (two epochs behind the oldest pinned reader; it never moves the epoch). This swap had none, so
+         ;; its zeros waited for a toss, and a linked `_start` makes no toss: THE LEAF RELOCATION's keyword leaves
+         ;; (leg!intern → kw_intern) and its defs' vars (var_of) each kept a superseded path. MEASURED (cap bisection of
+         ;; booting program.wasm with a lowered memory max, the failing frame named by program.names): the clojurians
+         ;; mirror's 5 MB program grew 16 → 57 MB before its first event, 15 MB of it under vars/vr-set and 23 MB under
+         ;; leg!intern; chat01's 18 MB program booted at 81 MB, and its Durable Object passed Cloudflare's 128 MB isolate
+         ;; limit on the eighth chat write ("Durable Object's isolate exceeded its memory limit and was reset").
+         (wasm/when (wasm/zero? x) (wasm/drop (kernel/tally_flush_gated)))
          (free_sized v 8)
          (free_sized w 32)
          (wasm/if x x k)))
