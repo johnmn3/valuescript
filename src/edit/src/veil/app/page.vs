@@ -25,7 +25,8 @@
   (:require [veil.app :as app]
             [vs.replicant :as r]
             [vs.nexus :as nx]
-            [vs.memstat :as mem]))
+            [vs.memstat :as mem])
+  (:refer-clojure :exclude [aget]))
 
 (ns veil.app)
 
@@ -107,7 +108,7 @@
   (let [e (:replicant/dom-event event-data)
         t (when e (.-target e))
         ds (when t (.-dataset t))
-        v (when ds (vs.core/aget ds attr))]
+        v (when ds (aget ds attr))]
     (if v (long (js/parseInt v 10)) nil)))
 
 (defn substitute

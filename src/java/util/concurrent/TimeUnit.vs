@@ -5,7 +5,8 @@
    as the JDK's do (a whole-number result past 2^53 is the nearest double: VS has no 64-bit long, packet A2).
    sleep waits through the Thread/sleep program-runtime arm."
   (:require [vs.interop :as i]
-            [Thread :as arm]))
+            [Thread :as arm])
+  (:refer-clojure :exclude [hash]))
 
 (defn -unit [nm ordinal nanos]
   (i/new-object "java.util.concurrent.TimeUnit" {:name nm :ordinal ordinal :nanos nanos}))
@@ -65,4 +66,4 @@
     "toString"  (fn [this] (get this :name))
     "compareTo" (fn [this o] (- (get this :ordinal) (get o :ordinal)))
     "equals"    (fn [this o] (= this o))
-    "hashCode"  (fn [this] (vs.core/hash (get this :name)))}})
+    "hashCode"  (fn [this] (hash (get this :name)))}})

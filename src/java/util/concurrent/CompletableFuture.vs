@@ -21,7 +21,8 @@
             [java.util.concurrent.ExecutionException]
             [java.util.concurrent.CompletionException]
             [java.util.concurrent.CancellationException]
-            [java.util.concurrent.TimeoutException]))
+            [java.util.concurrent.TimeoutException])
+  (:refer-clojure :exclude [hash]))
 
 ;; ── states ────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn -st [cf] (deref (get cf :state)))
@@ -261,7 +262,7 @@
 
 (defn -to-string [cf]
   (let [st (-st cf) n (count (get st :deps))]
-    (str "java.util.concurrent.CompletableFuture@" (vs.core/hash (get cf :state))
+    (str "java.util.concurrent.CompletableFuture@" (hash (get cf :state))
          (cond (= (get st :status) :done) "[Completed normally]"
                (= (get st :status) :pending) (if (= n 0) "[Incomplete]" (str "[Not completed, " n " dependents]"))
                :else (str "[Completed exceptionally: " (ft/-throwable-text (get st :error)) "]")))))

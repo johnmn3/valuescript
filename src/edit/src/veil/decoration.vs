@@ -11,7 +11,8 @@
    decorate-line pipeline that turns text + decorations into hiccup.
 
    Phase 7 of the Veil code editor."
-  (:require [veil.rangeset :as rs]))
+  (:require [veil.rangeset :as rs])
+  (:refer-clojure :exclude [aget]))
 
 ;; ── Decoration constructors ───────────────────────────────────────
 
@@ -283,7 +284,7 @@
         (if (nil? m)
           acc
           (let [idx (.-index m)
-                mlen (.-length (vs.core/aget m 0))]
+                mlen (.-length (aget m 0))]
             (recur (conj acc {:from idx :to (+ idx mlen)}))))))))
 
 (defn inside-any-range?

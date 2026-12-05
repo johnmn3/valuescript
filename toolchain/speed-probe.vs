@@ -6,7 +6,8 @@
    two landings' gates compare the same program. MEASURED (U4.1, f581bf023): over 1,000,000 B, compiled by
    84f500c18547ac32 35.23 s, by the lineage builder 3a88fb7b77 4.63 s. K6 (2026-12-05): the body was ported to the Clojure
    model (a user namespace: 64-bit bit ops, overflow-checked longs) with its 32-bit words made explicit (`rotr`, `u32`,
-   `unchecked-int`) and the same digest, so a baseline recorded before the port timed a different program.")
+   `unchecked-int`) and the same digest, so a baseline recorded before the port timed a different program."
+  (:refer-clojure :exclude [aget aset int-array make-array]))
 
 (defn- u32 "x as an unsigned 32-bit word" [x] (bit-and x 0xffffffff))
 
@@ -22,8 +23,8 @@
             -1564481375 -1474664885 -1035236496 -949202525 -778901479 -694614492 -200395387 275423344
             430227734 506948616 659060556 883997877 958139571 1322822218 1537002063 1747873779
             1955562222 2024104815 -2067236844 -1933114872 -1866530822 -1538233109 -1090935817 -965641998]
-        a (vs.core/int-array 64)]
-    (loop [i 0] (when (< i 64) (vs.core/aset a i (nth ks i)) (recur (+ i 1))))
+        a (int-array 64)]
+    (loop [i 0] (when (< i 64) (aset a i (nth ks i)) (recur (+ i 1))))
     a))
 
 (def ^:private hex-digits "0123456789abcdef")
@@ -42,50 +43,50 @@
   "the sha256 of the bytes of s, lowercase hex (FIPS 180-4 6.2.2): per 64-byte block the schedule W in an int array,
    the eight working words in one loop's bindings"
   [s]
-  (let [n (.-length s) len (* 64 (quot (+ n 72) 64)) w (vs.core/int-array 64) h (vs.core/int-array 8)]
-    (vs.core/aset h 0 1779033703) (vs.core/aset h 1 -1150833019) (vs.core/aset h 2 1013904242) (vs.core/aset h 3 -1521486534)
-    (vs.core/aset h 4 1359893119) (vs.core/aset h 5 -1694144372) (vs.core/aset h 6 528734635) (vs.core/aset h 7 1541459225)
+  (let [n (.-length s) len (* 64 (quot (+ n 72) 64)) w (int-array 64) h (int-array 8)]
+    (aset h 0 1779033703) (aset h 1 -1150833019) (aset h 2 1013904242) (aset h 3 -1521486534)
+    (aset h 4 1359893119) (aset h 5 -1694144372) (aset h 6 528734635) (aset h 7 1541459225)
     (loop [base 0]
       (when (< base len)
         (if (<= (+ base 64) n)                                ; a block of the message: its bytes read inline
           (loop [t 0]
             (when (< t 16)
               (let [p (+ base (* 4 t))]
-                (vs.core/aset w t (unchecked-int (bit-or (bit-or (bit-shift-left (.charCodeAt s p) 24) (bit-shift-left (.charCodeAt s (+ p 1)) 16))
+                (aset w t (unchecked-int (bit-or (bit-or (bit-shift-left (.charCodeAt s p) 24) (bit-shift-left (.charCodeAt s (+ p 1)) 16))
                                                  (bit-or (bit-shift-left (.charCodeAt s (+ p 2)) 8) (.charCodeAt s (+ p 3)))))))
               (recur (+ t 1))))
           (loop [t 0]                                         ; a block of the padding
             (when (< t 16)
               (let [p (+ base (* 4 t))]
-                (vs.core/aset w t (unchecked-int (bit-or (bit-or (bit-shift-left (msg-byte s n len p) 24) (bit-shift-left (msg-byte s n len (+ p 1)) 16))
+                (aset w t (unchecked-int (bit-or (bit-or (bit-shift-left (msg-byte s n len p) 24) (bit-shift-left (msg-byte s n len (+ p 1)) 16))
                                                  (bit-or (bit-shift-left (msg-byte s n len (+ p 2)) 8) (msg-byte s n len (+ p 3)))))))
               (recur (+ t 1)))))
         (loop [t 16]
           (when (< t 64)
-            (let [x (vs.core/aget w (- t 15)) y (vs.core/aget w (- t 2))
+            (let [x (aget w (- t 15)) y (aget w (- t 2))
                   s0 (bit-xor (bit-xor (rotr x 7) (rotr x 18)) (unsigned-bit-shift-right (u32 x) 3))
                   s1 (bit-xor (bit-xor (rotr y 17) (rotr y 19)) (unsigned-bit-shift-right (u32 y) 10))]
-              (vs.core/aset w t (unchecked-int (+ (+ (vs.core/aget w (- t 16)) s0) (+ (vs.core/aget w (- t 7)) s1)))))
+              (aset w t (unchecked-int (+ (+ (aget w (- t 16)) s0) (+ (aget w (- t 7)) s1)))))
             (recur (+ t 1))))
-        (loop [t 0 a (vs.core/aget h 0) b (vs.core/aget h 1) c (vs.core/aget h 2) d (vs.core/aget h 3) e (vs.core/aget h 4) f (vs.core/aget h 5) g (vs.core/aget h 6) hh (vs.core/aget h 7)]
+        (loop [t 0 a (aget h 0) b (aget h 1) c (aget h 2) d (aget h 3) e (aget h 4) f (aget h 5) g (aget h 6) hh (aget h 7)]
           (if (< t 64)
             (let [s1 (bit-xor (bit-xor (rotr e 6) (rotr e 11)) (rotr e 25))
                   ch (bit-xor (bit-and e f) (bit-and (bit-xor e -1) g))
-                  t1 (unchecked-int (+ (+ (+ hh s1) (+ ch (vs.core/aget k-table t))) (vs.core/aget w t)))
+                  t1 (unchecked-int (+ (+ (+ hh s1) (+ ch (aget k-table t))) (aget w t)))
                   s0 (bit-xor (bit-xor (rotr a 2) (rotr a 13)) (rotr a 22))
                   mj (bit-xor (bit-xor (bit-and a b) (bit-and a c)) (bit-and b c))
                   t2 (unchecked-int (+ s0 mj))]
               (recur (+ t 1) (unchecked-int (+ t1 t2)) a b c (unchecked-int (+ d t1)) e f g))
-            (do (vs.core/aset h 0 (unchecked-int (+ (vs.core/aget h 0) a))) (vs.core/aset h 1 (unchecked-int (+ (vs.core/aget h 1) b)))
-                (vs.core/aset h 2 (unchecked-int (+ (vs.core/aget h 2) c))) (vs.core/aset h 3 (unchecked-int (+ (vs.core/aget h 3) d)))
-                (vs.core/aset h 4 (unchecked-int (+ (vs.core/aget h 4) e))) (vs.core/aset h 5 (unchecked-int (+ (vs.core/aget h 5) f)))
-                (vs.core/aset h 6 (unchecked-int (+ (vs.core/aget h 6) g))) (vs.core/aset h 7 (unchecked-int (+ (vs.core/aget h 7) hh))))))
+            (do (aset h 0 (unchecked-int (+ (aget h 0) a))) (aset h 1 (unchecked-int (+ (aget h 1) b)))
+                (aset h 2 (unchecked-int (+ (aget h 2) c))) (aset h 3 (unchecked-int (+ (aget h 3) d)))
+                (aset h 4 (unchecked-int (+ (aget h 4) e))) (aset h 5 (unchecked-int (+ (aget h 5) f)))
+                (aset h 6 (unchecked-int (+ (aget h 6) g))) (aset h 7 (unchecked-int (+ (aget h 7) hh))))))
         (recur (+ base 64))))
-    (let [out (vs.core/make-array 64)]
+    (let [out (make-array 64)]
       (loop [i 0]
         (when (< i 64)
-          (let [x (unsigned-bit-shift-right (u32 (vs.core/aget h (quot i 8))) (* 4 (- 7 (rem i 8))))]
-            (vs.core/aset out i (subs hex-digits (bit-and x 15) (+ (bit-and x 15) 1))))
+          (let [x (unsigned-bit-shift-right (u32 (aget h (quot i 8))) (* 4 (- 7 (rem i 8))))]
+            (aset out i (subs hex-digits (bit-and x 15) (+ (bit-and x 15) 1))))
           (recur (+ i 1))))
       (apply str out))))
 

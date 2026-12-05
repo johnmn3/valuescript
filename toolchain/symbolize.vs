@@ -6,7 +6,8 @@
    when the module carried one; a `function[N]::` is left as it is. An index the file does not name stays as it was.
    The log is stdin, the result stdout. The launcher's wall reasons do the same in awk (vs-wasm-leg `symbolize`)."
   (:require [System :as System] [vs.toolchain.symtab :as tab]
-            [vs.toolchain.bytes :as b]))
+            [vs.toolchain.bytes :as b])
+  (:refer-clojure :exclude [aget alength int-array]))
 
 (defn- read-stdin
   "every byte of stdin, one read of up to 64 KiB at a time"
@@ -28,8 +29,8 @@
   "the name the names give function f, or nil when no line names it"
   [names f]
   (let [last (:last names)]
-    (when (and (>= f 0) (< f (vs.core/alength last)) (>= (vs.core/aget last f) 0))
-      (let [k (vs.core/aget last f)] (.slice (:bytes names) (vs.core/aget (:at names) k) (vs.core/aget (:end names) k))))))
+    (when (and (>= f 0) (< f (alength last)) (>= (aget last f) 0))
+      (let [k (aget last f)] (.slice (:bytes names) (aget (:at names) k) (aget (:end names) k))))))
 
 (defn- match-end
   "at p: [the end of a `<wasm function N>` or a `function[N]` (with its `::`, when one follows), N's start and end,
@@ -63,6 +64,6 @@
 (let [args (vec *command-line-args*)]
   (if (not= (count args) 1)
     (do (println "usage: symbolize <names> < log") (System/exit 1))
-    (let [names (or (tab/read-names (first args)) {:last (vs.core/int-array 0)})]
+    (let [names (or (tab/read-names (first args)) {:last (int-array 0)})]
       (b/init-bytes!)
       (print (symbolize (read-stdin) names)))))

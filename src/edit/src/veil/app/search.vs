@@ -5,7 +5,8 @@
    slab-backed veil.text). Produces match ranges and a tiny set of
    pure transitions (next/prev/replace-one/replace-all).
 
-   Phase 22 of the Veil code editor.")
+   Phase 22 of the Veil code editor."
+  (:refer-clojure :exclude [aget]))
 
 ;; ── Match finding ────────────────────────────────────────────────
 
@@ -75,7 +76,7 @@
               out
               ;; Avoid infinite loops on zero-width matches.
               (let [from (.-index m)
-                    matched (vs.core/aget m 0)
+                    matched (aget m 0)
                     to (+ from (.-length matched))]
                 (when (= from to) (set! (.-lastIndex re) (inc from)))
                 (recur (conj out {:from from :to to}))))))))))

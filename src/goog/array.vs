@@ -2,14 +2,15 @@
   "goog.array — the Closure Library's array helpers CLJS libraries call (CLJSJ; docs/cljs-compat/design.md §5):
    shuffle (in place, Fisher-Yates over Math.random's generator), contains, indexOf, clone, isEmpty."
   (:require [vs.cljs :as j]
-            [js.Math :as m]))
+            [js.Math :as m])
+  (:refer-clojure :exclude [aset]))
 
 (defn shuffle [arr & _]
   (loop [i (dec (count arr))]
     (when (> i 0)
       (let [k (int (j/js-floor (* (m/random) (inc i)))) t (nth arr i)]
-        (vs.core/aset arr i (nth arr k))
-        (vs.core/aset arr k t)
+        (aset arr i (nth arr k))
+        (aset arr k t)
         (recur (dec i)))))
   nil)
 (defn- js-eq

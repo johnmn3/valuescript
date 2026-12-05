@@ -41,7 +41,8 @@
 ;; forms are active whenever the flag is on and a kernel ctx with a knc
 ;; is wired via setSlabFormsCtx (jit ctx setup); see slabFormsActive.
 ;;
-(ns vs.form-runtime)
+(ns vs.form-runtime
+  (:refer-clojure :exclude [aget aset]))
 
 ;; ── state (host objects; main-thread only) ────────────────────────────
 (def frState (let [o (js/Object.)]
@@ -54,7 +55,7 @@
 ;; Reflect.construct: this file's emit refuses the js/globalThis.Set.
 ;; ctor spelling (measured), and a plain call over an aget carries no
 ;; ctor lowering to mangle.
-(def frOffsets (js/Reflect.construct (vs.core/aget js/globalThis "Set") (js/Array.)))
+(def frOffsets (js/Reflect.construct (aget js/globalThis "Set") (js/Array.)))
 ;; frRawOffsets — the subset of frOffsets whose SLOTS hold RAW child values
 ;; (an AST-node offset, a slot int) instead of offsets to encoded knc blocks.
 ;; `build-slab-form` below encodes every slot (it gates on `encodable?`
@@ -69,7 +70,7 @@
 ;; slot INT, which is indistinguishable from an encoded block's offset by any
 ;; probe of the pointee. registerSlabForm (below) is this Set's writer; see
 ;; raw-slab-form? for the reader.
-(def frRawOffsets (js/Reflect.construct (vs.core/aget js/globalThis "Set") (js/Array.)))
+(def frRawOffsets (js/Reflect.construct (aget js/globalThis "Set") (js/Array.)))
 
 (defn setSlabFormsEnabled [b] (set! (.-enabled frState) (if b true false)) nil)
 (defn setSlabFormsCtx [c] (set! (.-ctx frState) c) nil)
@@ -214,7 +215,7 @@
   (let [x (vs.kernel-collections/resolve-accumulator x0)]
     (if (slab-form? x)
       (if (if (>= i 0) (< i (form-count x)) false) (nth-slab x i) js/undefined)
-      (vs.core/aget x i))))
+      (aget x i))))
 
 ;; The analyzer's polymorphic FORM vocabulary, exported under the names the
 ;; bridges install (installFormBridges below), so a qualified call such as
@@ -338,48 +339,48 @@
 ;; arg for array-reading fns; analyzeFnArity decodes each body form; and
 ;; applyMacro decodes both the macro's input and its output.
 (defn installFormBridges [runtime]
-  (vs.core/aset runtime "makeList" (fn [items] (produceList items)))
-  (vs.core/aset runtime "makeVector" (fn [items] (produceVector items)))
-  (vs.core/aset runtime "isList" (fn [x] (list-form? x)))
-  (vs.core/aset runtime "isVector" (fn [x] (vector-form? x)))
-  (vs.core/aset runtime "formCount" (fn [x] (form-count x)))
+  (aset runtime "makeList" (fn [items] (produceList items)))
+  (aset runtime "makeVector" (fn [items] (produceVector items)))
+  (aset runtime "isList" (fn [x] (list-form? x)))
+  (aset runtime "isVector" (fn [x] (vector-form? x)))
+  (aset runtime "formCount" (fn [x] (form-count x)))
   ;; NO bare `nth` mirror (banked trio __vs_formNth/polymorphic-nth/polymorphic-count maps
   ;; to jsNth/jsLen in _uniResolve; a `nth` row here shadowed core nth).
-  (vs.core/aset runtime "formNth" (fn [x i] (form-nth x i)))
-  (vs.core/aset runtime "len" (fn [x] (form-count x)))
+  (aset runtime "formNth" (fn [x i] (form-nth x i)))
+  (aset runtime "len" (fn [x] (form-count x)))
   ;; form CLASSIFICATION: a slab form is a BARE INTEGER offset — the scalar
   ;; classifiers must exclude it (else vs-analyze-literal reads the whole
   ;; form as an int literal == the offset), and the collection classifiers
   ;; must include it.
-  (vs.core/aset runtime "isNumberForm" (fn [f] (number-form? f)))
-  (vs.core/aset runtime "isNumber"
+  (aset runtime "isNumberForm" (fn [f] (number-form? f)))
+  (aset runtime "isNumber"
         (fn [x] (if (js/Boolean (vs.kernel-collections/js-number? x)) (if (slab-form? x) false true) false)))
-  (vs.core/aset runtime "isJsArray"
+  (aset runtime "isJsArray"
         (fn [x] (if (js/Array.isArray x) true (slab-form? x))))
-  (vs.core/aset runtime "isObject"
+  (aset runtime "isObject"
         (fn [x] (if (js/Boolean (js-typeof-object? x)) true (slab-form? x))))
-  (vs.core/aset runtime "macroHeadName"
+  (aset runtime "macroHeadName"
         (fn [f]
           (let [h (form-nth f 0)]
             (if (js/Boolean (reader-symbol? h))
               (if (js/Boolean (reader-symbol-ns h)) nil (reader-symbol-name h))
               nil))))
-  (vs.core/aset runtime "jsNth" (fn [x i] (form-nth x i)))
-  (vs.core/aset runtime "jsLen" (fn [x] (form-count x)))
-  (vs.core/aset runtime "agetSlab"
+  (aset runtime "jsNth" (fn [x i] (form-nth x i)))
+  (aset runtime "jsLen" (fn [x] (form-count x)))
+  (aset runtime "agetSlab"
         (fn [x0 k]
           (let [x (vs.kernel-collections/resolve-accumulator x0)]
-            (if (if (js/Boolean (vs.kernel-collections/js-number? k)) (slab-form? x) false) (form-nth x k) (vs.core/aget x k)))))
-  (vs.core/aset runtime "arrSome" (fn [x p] (form-some? x p)))
-  (vs.core/aset runtime "arrEvery" (fn [x p] (form-every? x p)))
-  (vs.core/aset runtime "arrFind" (fn [x p] (form-find x p)))
-  (vs.core/aset runtime "arrMap" (fn [x f] (form-map x f)))
+            (if (if (js/Boolean (vs.kernel-collections/js-number? k)) (slab-form? x) false) (form-nth x k) (aget x k)))))
+  (aset runtime "arrSome" (fn [x p] (form-some? x p)))
+  (aset runtime "arrEvery" (fn [x p] (form-every? x p)))
+  (aset runtime "arrFind" (fn [x p] (form-find x p)))
+  (aset runtime "arrMap" (fn [x f] (form-map x f)))
   ;; array-reading fns: decode the form arg at each call boundary
   ;; (from-form recurses; a non-slab arg passes through ⇒ flag-off inert).
   (let [wrap0 (fn [key]
-                (let [o (vs.core/aget runtime key)]
+                (let [o (aget runtime key)]
                   (if (js/Boolean (js-function? o))
-                    (vs.core/aset runtime key
+                    (aset runtime key
                           (fn [f & rest]
                             (let [a (js/Array.)]
                               (.push a (to-js-form f))
@@ -394,7 +395,7 @@
   ;; is an ARRAY of forms (decode each element).
   (let [afa (.-analyzeFnArity runtime)]
     (if (js/Boolean (js-function? afa))
-      (vs.core/aset runtime "analyzeFnArity"
+      (aset runtime "analyzeFnArity"
             (fn [paramVec bodyForms & rest]
               (let [a (js/Array.)]
                 (.push a (to-js-form paramVec))
@@ -408,7 +409,7 @@
   ;; a slab form built by makeList→produceList).
   (let [orig (.-applyMacro runtime)]
     (if (js/Boolean (js-function? orig))
-      (vs.core/aset runtime "applyMacro"
+      (aset runtime "applyMacro"
             (fn [macroFn f] (to-js-form (orig macroFn (to-js-form f)))))
       nil))
   nil)

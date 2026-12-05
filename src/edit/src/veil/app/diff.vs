@@ -13,7 +13,8 @@
    The renderer then lays rows out in two columns — the :del side
    shows on the left with its old line number, the :add side on
    the right with its new line number, and :ctx rows span both
-   columns.")
+   columns."
+  (:refer-clojure :exclude [aget]))
 
 (defn parse
   "Parse a unified-diff string into a sequence of hunks. Each hunk
@@ -26,7 +27,7 @@
       (loop [i 0 hunks [] cur nil old-ln 0 new-ln 0]
         (if (>= i n)
           (if cur (conj hunks cur) hunks)
-          (let [ln (vs.core/aget lines i)]
+          (let [ln (aget lines i)]
             (cond
               ;; @@ header: parse out old/new starts.
               (.startsWith ln "@@")
@@ -36,8 +37,8 @@
                     ;; Match "-OS,OL +NS,NL" — fall back to 0,0 on
                     ;; parse miss.
                     m (.match header (js/RegExp. "-(\\d+)(?:,\\d+)? \\+(\\d+)(?:,\\d+)?"))
-                    os (if m (long (js/parseInt (vs.core/aget m 1) 10)) 1)
-                    ns (if m (long (js/parseInt (vs.core/aget m 2) 10)) 1)
+                    os (if m (long (js/parseInt (aget m 1) 10)) 1)
+                    ns (if m (long (js/parseInt (aget m 2) 10)) 1)
                     out (if cur (conj hunks cur) hunks)
                     nxt {:header header
                          :section text

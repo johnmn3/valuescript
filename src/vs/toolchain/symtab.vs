@@ -13,7 +13,8 @@
 
    A sidecar and a names file are read as binaries (`slurp-bytes`, the core's value), each through ONE string view
    (`view`): the core has no binary sub-range row yet, and a row's key is a cut of the pool, so the accessors read the
-   view in place (`.charCodeAt` one byte, `.slice` a key), as vs.base.wire's decode does.")
+   view in place (`.charCodeAt` one byte, `.slice` a key), as vs.base.wire's decode does."
+  (:refer-clojure :exclude [aget alength aset int-array make-array]))
 
 (defn- view "a binary's one string view (rt-bin-str, one copy); a byte string as it is" [b]
   (if (binary? b) (vs.core/rt-bin-str b) b))
@@ -35,12 +36,12 @@
 (def ^:private hex-digits "0123456789abcdef")
 
 (defn- hex-range [s a b]
-  (let [out (vs.core/make-array (* 2 (- b a)))]
+  (let [out (make-array (* 2 (- b a)))]
     (loop [i a]
       (when (< i b)
         (let [c (.charCodeAt s i) o (* 2 (- i a))]
-          (vs.core/aset out o (.slice hex-digits (quot c 16) (+ (quot c 16) 1)))
-          (vs.core/aset out (+ o 1) (.slice hex-digits (rem c 16) (+ (rem c 16) 1))))
+          (aset out o (.slice hex-digits (quot c 16) (+ (quot c 16) 1)))
+          (aset out (+ o 1) (.slice hex-digits (rem c 16) (+ (rem c 16) 1))))
         (recur (+ i 1))))
     (apply str out)))
 
@@ -59,9 +60,9 @@
       (when (or (< n 192) (not= (.slice b o (+ o 4)) "VSYM")) (refuse "not a vs-symtab image (no VSYM magic)"))
       (when (not= 1 (u32 b (+ o 4))) (refuse (str "vs-symtab version " (u32 b (+ o 4)) " is not 1")))
       (when (not= n (u32 b (+ o 12))) (refuse (str "the image is " n " B, its header says " (u32 b (+ o 12)))))
-      (let [slots (vs.core/int-array 19) tramps (vs.core/int-array 9)]
-        (loop [i 0] (when (< i 19) (vs.core/aset slots i (i32 b (+ o (if (< i 15) 64 108) (* 4 i)))) (recur (+ i 1))))
-        (loop [i 0] (when (< i 9) (vs.core/aset tramps i (i32 b (+ o 128 (* 4 i)))) (recur (+ i 1))))
+      (let [slots (int-array 19) tramps (int-array 9)]
+        (loop [i 0] (when (< i 19) (aset slots i (i32 b (+ o (if (< i 15) 64 108) (* 4 i)))) (recur (+ i 1))))
+        (loop [i 0] (when (< i 9) (aset tramps i (i32 b (+ o 128 (* 4 i)))) (recur (+ i 1))))
         {:bytes b :sha (hex-range b 16 48) :msize (u32 b 12) :nrows (u32 b (+ o 16)) :rows (+ o (u32 b (+ o 20)))
          :pool (+ o (u32 b (+ o 32))) :nfunc (u32 b (+ o 40)) :nimp (u32 b (+ o 44)) :slots slots :tramps tramps}))))
 
@@ -92,17 +93,17 @@
 (defn trampolines
   "the trampolines' function indices the table names (its nine fields, -1 none) -> a set"
   [t]
-  (loop [i 0 out #{}] (if (< i 9) (recur (+ i 1) (if (>= (vs.core/aget (:tramps t) i) 0) (conj out (vs.core/aget (:tramps t) i)) out)) out)))
+  (loop [i 0 out #{}] (if (< i 9) (recur (+ i 1) (if (>= (aget (:tramps t) i) 0) (conj out (aget (:tramps t) i)) out)) out)))
 
 ;; ── a names file (`<stem>.names`: `<funcidx>\t<name>` lines), read for messages only (I9) ─────────────────
 
 (defn- last-lines
   "over the indices the first n lines of idx hold: each index's last line, -1 none"
   [idx n]
-  (let [mx (loop [k 0 m -1] (if (< k n) (recur (+ k 1) (max m (vs.core/aget idx k))) m))
-        last (vs.core/int-array (max (+ mx 1) 1))]
-    (loop [f 0] (when (< f (vs.core/alength last)) (vs.core/aset last f -1) (recur (+ f 1))))
-    (loop [k 0] (when (< k n) (when (>= (vs.core/aget idx k) 0) (vs.core/aset last (vs.core/aget idx k) k)) (recur (+ k 1))))
+  (let [mx (loop [k 0 m -1] (if (< k n) (recur (+ k 1) (max m (aget idx k))) m))
+        last (int-array (max (+ mx 1) 1))]
+    (loop [f 0] (when (< f (alength last)) (aset last f -1) (recur (+ f 1))))
+    (loop [k 0] (when (< k n) (when (>= (aget idx k) 0) (aset last (aget idx k) k)) (recur (+ k 1))))
     last))
 
 (defn read-names
@@ -113,7 +114,7 @@
     (when b
       (let [n (.-length b)
             lines (loop [i 0 k 0] (if (< i n) (recur (+ i 1) (if (= 10 (.charCodeAt b i)) (+ k 1) k)) (+ k 1)))
-            idx (vs.core/int-array lines) at (vs.core/int-array lines) end (vs.core/int-array lines)]
+            idx (int-array lines) at (int-array lines) end (int-array lines)]
         (loop [i 0 k 0]
           (if (>= i n)
             {:bytes b :n k :idx idx :at at :end end :last (last-lines idx k)}
@@ -121,8 +122,8 @@
                   t (loop [j i] (if (and (< j e) (not= 9 (.charCodeAt b j))) (recur (+ j 1)) j))
                   digits (and (> t i) (loop [j i] (cond (= j t) true (and (>= (.charCodeAt b j) 48) (<= (.charCodeAt b j) 57)) (recur (+ j 1)) :else false)))]
               (if digits
-                (do (vs.core/aset idx k (loop [j i v 0] (if (< j t) (recur (+ j 1) (+ (* v 10) (- (.charCodeAt b j) 48))) v)))
-                    (vs.core/aset at k (min e (+ t 1))) (vs.core/aset end k e)
+                (do (aset idx k (loop [j i v 0] (if (< j t) (recur (+ j 1) (+ (* v 10) (- (.charCodeAt b j) 48))) v)))
+                    (aset at k (min e (+ t 1))) (aset end k e)
                     (recur (+ e 1) (+ k 1)))
                 (recur (+ e 1) k)))))))))
 
@@ -133,10 +134,10 @@
   (if (nil? names)
     "?"
     (let [last (:last names)]
-      (if (or (< f 0) (>= f (vs.core/alength last)))
+      (if (or (< f 0) (>= f (alength last)))
         "?"
-        (let [k (vs.core/aget last f)]
-          (if (< k 0) "?" (.slice (:bytes names) (vs.core/aget (:at names) k) (vs.core/aget (:end names) k))))))))
+        (let [k (aget last f)]
+          (if (< k 0) "?" (.slice (:bytes names) (aget (:at names) k) (aget (:end names) k))))))))
 
 (defn lazy-names
   "the names file at path, read on its first `name-of` (a names file is for messages, most runs print none)"

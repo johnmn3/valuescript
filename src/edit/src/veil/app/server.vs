@@ -41,7 +41,8 @@
      termWrite       (id, str) -> boolean      raw stdin write (resize)
      termClose       (id) -> nil
      readBodyText    (req) -> Promise<string>
-     origHandler     (req, res) -> any         PeerServer fallback")
+     origHandler     (req, res) -> any         PeerServer fallback"
+  (:refer-clojure :exclude [aget aset]))
 
 ;; ── response helpers ───────────────────────────────────────────
 
@@ -137,7 +138,7 @@
         lines (.split output "\n")]
     (loop [i 0]
       (when (< i (.-length lines))
-        (let [line (vs.core/aget lines i)]
+        (let [line (aget lines i)]
           (when (and line (>= (.-length line) 3))
             (let [xy   (.slice line 0 2)
                   file (.trim (.slice line 3))
@@ -160,7 +161,7 @@
         lines (.split output "\n")]
     (loop [i 0]
       (when (< i (.-length lines))
-        (let [line (vs.core/aget lines i)]
+        (let [line (aget lines i)]
           (when (not= (.trim line) "")
             (let [space-idx (__vs-rt-str-find line " " 0)]
               (if (and (some? space-idx) (> space-idx 0))
@@ -178,13 +179,13 @@
         lines (.split output "\n")]
     (loop [i 0]
       (when (< i (.-length lines))
-        (let [line (vs.core/aget lines i)]
+        (let [line (aget lines i)]
           (when (not= line "")
             (let [parts (.split line US)]
-              (.push commits (js-obj "hash"    (or (vs.core/aget parts 0) "")
-                                     "when"    (or (vs.core/aget parts 1) "")
-                                     "author"  (or (vs.core/aget parts 2) "")
-                                     "subject" (or (vs.core/aget parts 3) ""))))))
+              (.push commits (js-obj "hash"    (or (aget parts 0) "")
+                                     "when"    (or (aget parts 1) "")
+                                     "author"  (or (aget parts 2) "")
+                                     "subject" (or (aget parts 3) ""))))))
         (recur (inc i))))
     commits))
 
@@ -197,7 +198,7 @@
     (loop [i 0 current ""]
       (if (>= i (.-length lines))
         (js-obj "current" current "all" all)
-        (let [line (vs.core/aget lines i)]
+        (let [line (aget lines i)]
           (if (= (.trim line) "")
             (recur (inc i) current)
             (let [marked (.startsWith line "* ")
@@ -222,11 +223,11 @@
   "Shape for the git mutation routes: 200 {ok true, output} on
    success, 200 {ok false, error} on failure (stderr preferred)."
   [res r]
-  (if (vs.core/aget r "ok")
-    (send-json res 200 (js-obj "ok" true "output" (vs.core/aget r "output")))
+  (if (aget r "ok")
+    (send-json res 200 (js-obj "ok" true "output" (aget r "output")))
     (send-json res 200 (js-obj "ok" false
-                               "error" (or (vs.core/aget r "stderr")
-                                           (vs.core/aget r "error"))))))
+                               "error" (or (aget r "stderr")
+                                           (aget r "error"))))))
 
 (defn- with-json-body*
   "Collect the request body, JSON-parse it, and hand it to `f`.
@@ -234,7 +235,7 @@
    `empty-default` (a JSON string or nil): substitute for an empty
    body — the term routes' `JSON.parse(body || '{}')` shape."
   [platform req res err-status empty-default f]
-  (-> ((vs.core/aget platform "readBodyText") req)
+  (-> ((aget platform "readBodyText") req)
       (.then (fn [body]
                (try
                  (f (js/JSON.parse
@@ -273,11 +274,11 @@
    PeerServer._handleRequest. Returns a function of [req res]."
   [platform]
   (fn [req res]
-    (let [host     (or (vs.core/aget (.-headers req) "host") "localhost")
+    (let [host     (or (aget (.-headers req) "host") "localhost")
           url      (js/URL. (.-url req) (str "http://" host))
           pathname (.-pathname url)
           method   (.-method req)
-          root     (vs.core/aget platform "rootDir")]
+          root     (aget platform "rootDir")]
       ;; CORS headers required for SharedArrayBuffer in browsers
       (.setHeader res "Cross-Origin-Opener-Policy"   "same-origin")
       (.setHeader res "Cross-Origin-Embedder-Policy" "credentialless")
@@ -287,15 +288,15 @@
         (do (.writeHead res 200
               (js-obj "Content-Type" "text/html; charset=utf-8"
                       "Cache-Control" "no-cache, no-store"))
-            (.end res (html-shell (vs.core/aget platform "title")
-                                  (vs.core/aget platform "initState"))))
+            (.end res (html-shell (aget platform "title")
+                                  (aget platform "initState"))))
 
         (= pathname "/veil.css")
-        (send-body res 200 "text/css; charset=utf-8" (vs.core/aget platform "css"))
+        (send-body res 200 "text/css; charset=utf-8" (aget platform "css"))
 
         (= pathname "/boot.js")
         (send-body res 200 "application/javascript; charset=utf-8"
-                   (vs.core/aget platform "bootJS"))
+                   (aget platform "bootJS"))
 
         ;; AOT-compiled vs namespace as an ES module: the browser
         ;; imports it and calls install($, $ns) to skip the
@@ -304,11 +305,11 @@
         (and (.startsWith pathname "/compiled/") (.endsWith pathname ".vs.js"))
         (let [rel  (.slice pathname (.-length "/compiled/")
                            (- (.-length pathname) (.-length ".js")))
-              file ((vs.core/aget platform "resolveVeil") rel)]
-          (if (or (nil? file) (not ((vs.core/aget platform "fileExists") file)))
+              file ((aget platform "resolveVeil") rel)]
+          (if (or (nil? file) (not ((aget platform "fileExists") file)))
             (send-text res 404 "Not found")
             (try
-              (let [out ((vs.core/aget platform "compileVs") file rel)]
+              (let [out ((aget platform "compileVs") file rel)]
                 (.writeHead res 200
                   (js-obj "Content-Type" "application/javascript; charset=utf-8"
                           "Cache-Control" "no-cache"
@@ -324,10 +325,10 @@
         ;; browser refuses to import them.
         (.startsWith pathname "/veil/")
         (let [rel  (.slice pathname 1)
-              file ((vs.core/aget platform "resolveVeil") rel)]
-          (if (and file ((vs.core/aget platform "fileExists") file))
+              file ((aget platform "resolveVeil") rel)]
+          (if (and file ((aget platform "fileExists") file))
             (try
-              (let [src  ((vs.core/aget platform "readFile") file)
+              (let [src  ((aget platform "readFile") file)
                     mime (if (or (.endsWith pathname ".js")
                                  (.endsWith pathname ".mjs"))
                            "application/javascript; charset=utf-8"
@@ -348,12 +349,12 @@
         ;;
         (.startsWith pathname "/vs/")
         (let [rel  (.slice pathname (.-length "/vs/"))
-              file ((vs.core/aget platform "resolveLang") rel)]
-          (if (and file ((vs.core/aget platform "fileExists") file))
+              file ((aget platform "resolveLang") rel)]
+          (if (and file ((aget platform "fileExists") file))
             ;; bytes first, headers after — a directory / unreadable file 404s
             ;; before anything is sent (a throw after writeHead cannot be answered)
             (try
-              (let [bytes ((vs.core/aget platform "readFileBytes") file)]
+              (let [bytes ((aget platform "readFileBytes") file)]
                 (.writeHead res 200
                   (js-obj "Content-Type" (mime-for pathname)
                           "Cache-Control" "no-cache"
@@ -366,217 +367,217 @@
         (and (= pathname "/api/save") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [rel  (or (vs.core/aget body "path") (vs.core/aget platform "initialFile") "untitled.vs")
-                  abs  ((vs.core/aget platform "resolveRoot") rel)]
+            (let [rel  (or (aget body "path") (aget platform "initialFile") "untitled.vs")
+                  abs  ((aget platform "resolveRoot") rel)]
               (if (nil? abs)
                 (send-json res 500 (js-obj "ok" false "error" "path outside root"))
-                (do ((vs.core/aget platform "writeFile") abs (vs.core/aget body "text"))
+                (do ((aget platform "writeFile") abs (aget body "text"))
                     (send-json res 200 (js-obj "ok" true)))))))
 
         (and (= pathname "/api/open") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [rel (vs.core/aget body "path")
-                  abs ((vs.core/aget platform "resolveRoot") rel)]
+            (let [rel (aget body "path")
+                  abs ((aget platform "resolveRoot") rel)]
               (if (nil? abs)
                 (send-json res 500 (js-obj "ok" false "error" "path outside root"))
-                (let [text ((vs.core/aget platform "readFile") abs)]
+                (let [text ((aget platform "readFile") abs)]
                   (send-json res 200
                     (js-obj "ok" true "text" text "path" rel)))))))
 
         (and (= pathname "/api/exec") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [r ((vs.core/aget platform "execShell") (vs.core/aget body "command") 10000)]
+            (let [r ((aget platform "execShell") (aget body "command") 10000)]
               ;; original replies ok:true with stderr/stdout text even
               ;; on failure — the terminal shows whatever came back
               (send-json res 200
                 (js-obj "ok" true
-                        "output" (if (vs.core/aget r "ok")
-                                   (vs.core/aget r "output")
-                                   (or (vs.core/aget r "stderr") (vs.core/aget r "stdout")
-                                       (vs.core/aget r "error"))))))))
+                        "output" (if (aget r "ok")
+                                   (aget r "output")
+                                   (or (aget r "stderr") (aget r "stdout")
+                                       (aget r "error"))))))))
 
         ;; ── git reads ───────────────────────────────────────────
         (and (= pathname "/api/git/status") (= method "POST"))
-        (let [r ((vs.core/aget platform "execShell") "git status --porcelain" 5000)]
-          (if (vs.core/aget r "ok")
+        (let [r ((aget platform "execShell") "git status --porcelain" 5000)]
+          (if (aget r "ok")
             (send-json res 200 (js-obj "ok" true
-                                       "files" (parse-git-status (vs.core/aget r "output"))))
+                                       "files" (parse-git-status (aget r "output"))))
             (send-json res 200 (js-obj "ok" false "files" (js/Array.of)
-                                       "error" (vs.core/aget r "error")))))
+                                       "error" (aget r "error")))))
 
         (and (= pathname "/api/git/diff") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [file (vs.core/aget body "file")
-                  r ((vs.core/aget platform "execShell")
+            (let [file (aget body "file")
+                  r ((aget platform "execShell")
                      (str "git diff -- " (js/JSON.stringify file)) 5000)]
               ;; failure still answers ok:true with whatever stdout came back
               (send-json res 200
-                (js-obj "ok" true "diff" (if (vs.core/aget r "ok")
-                                           (vs.core/aget r "output")
-                                           (or (vs.core/aget r "stdout") "")))))))
+                (js-obj "ok" true "diff" (if (aget r "ok")
+                                           (aget r "output")
+                                           (or (aget r "stdout") "")))))))
 
         (and (= pathname "/api/git/log") (= method "GET"))
-        (let [r ((vs.core/aget platform "execShell") "git log --oneline -20" 5000)]
-          (if (vs.core/aget r "ok")
+        (let [r ((aget platform "execShell") "git log --oneline -20" 5000)]
+          (if (aget r "ok")
             (send-json res 200 (js-obj "ok" true
-                                       "commits" (parse-git-log (vs.core/aget r "output"))))
+                                       "commits" (parse-git-log (aget r "output"))))
             (send-json res 200 (js-obj "ok" false "commits" (js/Array.of)
-                                       "error" (vs.core/aget r "error")))))
+                                       "error" (aget r "error")))))
 
         (and (= pathname "/api/git/file-log") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [file (vs.core/aget body "file")]
+            (let [file (aget body "file")]
               (if (or (nil? file) (= file ""))
                 (send-json res 400 (js-obj "ok" false "error" "no file"))
                 ;; Clamp; fetch one extra to detect "has more".
-                (let [n (long (js/Math.max 1 (js/Math.min 500 (js-num-or (vs.core/aget body "limit") 20))))
-                      s (long (js/Math.max 0 (js-num-or (vs.core/aget body "skip") 0)))
+                (let [n (long (js/Math.max 1 (js/Math.min 500 (js-num-or (aget body "limit") 20))))
+                      s (long (js/Math.max 0 (js-num-or (aget body "skip") 0)))
                       fetched (inc n)
-                      r ((vs.core/aget platform "execShell")
+                      r ((aget platform "execShell")
                          (str "git log --no-color --skip=" s " -" fetched
                               " --pretty=format:'%h" US "%cr" US "%an" US "%s' -- "
                               (js/JSON.stringify file))
                          8000)]
-                  (if (vs.core/aget r "ok")
-                    (let [commits (parse-git-file-log (vs.core/aget r "output"))
+                  (if (aget r "ok")
+                    (let [commits (parse-git-file-log (aget r "output"))
                           has-more (> (.-length commits) n)
                           pruned (if has-more (.slice commits 0 n) commits)]
                       (send-json res 200
                         (js-obj "ok" true "commits" pruned "hasMore" has-more
                                 "skip" s "limit" n)))
                     (send-json res 200 (js-obj "ok" false "commits" (js/Array.of)
-                                               "error" (vs.core/aget r "error")))))))))
+                                               "error" (aget r "error")))))))))
 
         (and (= pathname "/api/git/show") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [hash (vs.core/aget body "hash")
-                  file (vs.core/aget body "file")]
+            (let [hash (aget body "hash")
+                  file (aget body "file")]
               (if (or (nil? hash) (= hash "") (nil? file) (= file ""))
                 (send-json res 400 (js-obj "ok" false "error" "need hash+file"))
-                (let [r ((vs.core/aget platform "execShell")
+                (let [r ((aget platform "execShell")
                          (str "git show --no-color " (js/JSON.stringify hash)
                               " -- " (js/JSON.stringify file))
                          10000)]
                   (send-json res 200
-                    (js-obj "ok" true "diff" (if (vs.core/aget r "ok")
-                                               (vs.core/aget r "output")
-                                               (or (vs.core/aget r "stdout") "")))))))))
+                    (js-obj "ok" true "diff" (if (aget r "ok")
+                                               (aget r "output")
+                                               (or (aget r "stdout") "")))))))))
 
         (and (= pathname "/api/git/branch") (= method "GET"))
-        (let [r ((vs.core/aget platform "execShell") "git rev-parse --abbrev-ref HEAD" 5000)]
-          (if (vs.core/aget r "ok")
-            (send-json res 200 (js-obj "ok" true "branch" (.trim (vs.core/aget r "output"))))
+        (let [r ((aget platform "execShell") "git rev-parse --abbrev-ref HEAD" 5000)]
+          (if (aget r "ok")
+            (send-json res 200 (js-obj "ok" true "branch" (.trim (aget r "output"))))
             (send-json res 200 (js-obj "ok" false "branch" ""
-                                       "error" (vs.core/aget r "error")))))
+                                       "error" (aget r "error")))))
 
         (and (= pathname "/api/git/branches") (= method "GET"))
-        (let [r ((vs.core/aget platform "execShell") "git branch --all --no-color" 5000)]
-          (if (vs.core/aget r "ok")
-            (let [parsed (parse-git-branches (vs.core/aget r "output"))]
+        (let [r ((aget platform "execShell") "git branch --all --no-color" 5000)]
+          (if (aget r "ok")
+            (let [parsed (parse-git-branches (aget r "output"))]
               (send-json res 200 (js-obj "ok" true
-                                         "current" (vs.core/aget parsed "current")
-                                         "all" (vs.core/aget parsed "all"))))
-            (send-json res 200 (js-obj "ok" false "error" (vs.core/aget r "error")
+                                         "current" (aget parsed "current")
+                                         "all" (aget parsed "all"))))
+            (send-json res 200 (js-obj "ok" false "error" (aget r "error")
                                        "all" (js/Array.of)))))
 
         ;; ── git mutations ───────────────────────────────────────
         (and (= pathname "/api/git/stage") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [r ((vs.core/aget platform "execShell")
-                     (str "git add -- " (js/JSON.stringify (vs.core/aget body "file"))) 10000)]
-              (if (vs.core/aget r "ok")
+            (let [r ((aget platform "execShell")
+                     (str "git add -- " (js/JSON.stringify (aget body "file"))) 10000)]
+              (if (aget r "ok")
                 (send-json res 200 (js-obj "ok" true))
-                (send-json res 200 (js-obj "ok" false "error" (vs.core/aget r "error")))))))
+                (send-json res 200 (js-obj "ok" false "error" (aget r "error")))))))
 
         (and (= pathname "/api/git/unstage") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [r ((vs.core/aget platform "execShell")
-                     (str "git reset HEAD -- " (js/JSON.stringify (vs.core/aget body "file"))) 10000)]
-              (if (vs.core/aget r "ok")
+            (let [r ((aget platform "execShell")
+                     (str "git reset HEAD -- " (js/JSON.stringify (aget body "file"))) 10000)]
+              (if (aget r "ok")
                 (send-json res 200 (js-obj "ok" true))
-                (send-json res 200 (js-obj "ok" false "error" (vs.core/aget r "error")))))))
+                (send-json res 200 (js-obj "ok" false "error" (aget r "error")))))))
 
         (and (= pathname "/api/git/commit") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [message (vs.core/aget body "message")]
+            (let [message (aget body "message")]
               (if (or (nil? message) (= (.trim (str message)) ""))
                 (send-json res 400 (js-obj "ok" false "error" "empty message"))
-                (exec-ok-or-error res ((vs.core/aget platform "gitCommit") (str message)))))))
+                (exec-ok-or-error res ((aget platform "gitCommit") (str message)))))))
 
         (and (= pathname "/api/git/discard") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [r ((vs.core/aget platform "execShell")
-                     (str "git checkout -- " (js/JSON.stringify (vs.core/aget body "file"))) 10000)]
-              (if (vs.core/aget r "ok")
+            (let [r ((aget platform "execShell")
+                     (str "git checkout -- " (js/JSON.stringify (aget body "file"))) 10000)]
+              (if (aget r "ok")
                 (send-json res 200 (js-obj "ok" true))
-                (send-json res 200 (js-obj "ok" false "error" (vs.core/aget r "error")))))))
+                (send-json res 200 (js-obj "ok" false "error" (aget r "error")))))))
 
         (and (= pathname "/api/git/checkout") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [branch (vs.core/aget body "branch")]
+            (let [branch (aget body "branch")]
               (if (or (nil? branch) (= branch ""))
                 (send-json res 400 (js-obj "ok" false "error" "no branch"))
                 ;; Strip the remotes/ prefix (git tracks the remote
                 ;; automatically on first checkout of a remote name).
                 (let [bare (.replace (str branch)
                                      (js/RegExp. "^remotes/[^/]+/") "")
-                      cmd (if (vs.core/aget body "create")
+                      cmd (if (aget body "create")
                             (str "git checkout -b " (js/JSON.stringify bare))
                             (str "git checkout " (js/JSON.stringify bare)))]
-                  (exec-ok-or-error res ((vs.core/aget platform "execShell") cmd 15000)))))))
+                  (exec-ok-or-error res ((aget platform "execShell") cmd 15000)))))))
 
         (and (= pathname "/api/git/pull") (= method "POST"))
-        (exec-ok-or-error res ((vs.core/aget platform "execShell") "git pull --ff-only" 60000))
+        (exec-ok-or-error res ((aget platform "execShell") "git pull --ff-only" 60000))
 
         (and (= pathname "/api/git/push") (= method "POST"))
-        (exec-ok-or-error res ((vs.core/aget platform "execShell") "git push" 60000))
+        (exec-ok-or-error res ((aget platform "execShell") "git push" 60000))
 
         ;; ── terminal sessions ───────────────────────────────────
         (and (= pathname "/api/term/new") (= method "POST"))
-        (let [r ((vs.core/aget platform "termNew"))]
-          (if (vs.core/aget r "ok")
-            (send-json res 200 (js-obj "ok" true "id" (vs.core/aget r "id")))
-            (send-json res 500 (js-obj "ok" false "error" (vs.core/aget r "error")))))
+        (let [r ((aget platform "termNew"))]
+          (if (aget r "ok")
+            (send-json res 200 (js-obj "ok" true "id" (aget r "id")))
+            (send-json res 500 (js-obj "ok" false "error" (aget r "error")))))
 
         (and (= method "GET")
              (.match pathname (js/RegExp. "^/api/term/([^/]+)/stream$")))
         (let [m  (.match pathname (js/RegExp. "^/api/term/([^/]+)/stream$"))
-              id (vs.core/aget m 1)]
-          (if-not ((vs.core/aget platform "termExists") id)
+              id (aget m 1)]
+          (if-not ((aget platform "termExists") id)
             (do (.writeHead res 404) (.end res "no session"))
             ;; SSE mechanics (headers, buffer replay, client tracking,
             ;; close hook) are stream plumbing — platform-side.
-            ((vs.core/aget platform "termAttach") id req res)))
+            ((aget platform "termAttach") id req res)))
 
         (and (= method "POST")
              (.match pathname (js/RegExp. "^/api/term/([^/]+)/input$")))
         (let [m  (.match pathname (js/RegExp. "^/api/term/([^/]+)/input$"))
-              id (vs.core/aget m 1)]
-          (if-not ((vs.core/aget platform "termExists") id)
+              id (aget m 1)]
+          (if-not ((aget platform "termExists") id)
             (do (.writeHead res 404) (.end res "no session"))
             ;; bad JSON answers 400; empty body reads as {} — original shape
             (with-json-body* platform req res 400 "{}"
               (fn [body]
-                (let [text (vs.core/aget body "text")]
+                (let [text (aget body "text")]
                   (when (string? text)
-                    ((vs.core/aget platform "termInput") id text))
+                    ((aget platform "termInput") id text))
                   (send-json res 200 (js-obj "ok" true)))))))
 
         (and (= method "POST")
              (.match pathname (js/RegExp. "^/api/term/([^/]+)/close$")))
         (let [m  (.match pathname (js/RegExp. "^/api/term/([^/]+)/close$"))
-              id (vs.core/aget m 1)]
-          ((vs.core/aget platform "termClose") id)
+              id (aget m 1)]
+          ((aget platform "termClose") id)
           (send-json res 200 (js-obj "ok" true)))
 
         ;; No PTY ioctl without node-pty — `stty` inside the bash
@@ -585,85 +586,85 @@
         (and (= method "POST")
              (.match pathname (js/RegExp. "^/api/term/([^/]+)/resize$")))
         (let [m  (.match pathname (js/RegExp. "^/api/term/([^/]+)/resize$"))
-              id (vs.core/aget m 1)]
-          (if-not ((vs.core/aget platform "termExists") id)
+              id (aget m 1)]
+          (if-not ((aget platform "termExists") id)
             (do (.writeHead res 404) (.end res "no session"))
             (with-json-body* platform req res 400 "{}"
               (fn [body]
-                (let [c (long (js/Math.max 10 (js/Math.min 1000 (js-num-or (vs.core/aget body "cols") 80))))
-                      r (long (js/Math.max 5  (js/Math.min 500  (js-num-or (vs.core/aget body "rows") 24))))]
+                (let [c (long (js/Math.max 10 (js/Math.min 1000 (js-num-or (aget body "cols") 80))))
+                      r (long (js/Math.max 5  (js/Math.min 500  (js-num-or (aget body "rows") 24))))]
                   ;; NAK (Ctrl-U) clears any in-progress
                   ;; prompt before the stty write.
-                  ((vs.core/aget platform "termWrite") id
+                  ((aget platform "termWrite") id
                    (str NAK "stty cols " c " rows " r "\n"))
                   (send-json res 200 (js-obj "ok" true)))))))
 
         ;; ── file tree ───────────────────────────────────────────
         (and (= pathname "/api/files") (= method "GET"))
-        (send-json res 200 (js-obj "tree" ((vs.core/aget platform "scanTree"))))
+        (send-json res 200 (js-obj "tree" ((aget platform "scanTree"))))
 
         (and (= pathname "/api/file/create") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [rel  (vs.core/aget body "path")
-                  kind (vs.core/aget body "kind")]
+            (let [rel  (aget body "path")
+                  kind (aget body "kind")]
               (if (bad-rel-path? rel)
                 (send-json res 400 (js-obj "ok" false "error" "bad path"))
-                (let [abs ((vs.core/aget platform "resolveRoot") rel)]
+                (let [abs ((aget platform "resolveRoot") rel)]
                   (cond
                     (nil? abs)
                     (send-json res 400 (js-obj "ok" false "error" "path outside root"))
-                    ((vs.core/aget platform "fileExists") abs)
+                    ((aget platform "fileExists") abs)
                     (send-json res 409 (js-obj "ok" false "error" "exists"))
                     :else
                     (do (if (= kind "dir")
-                          ((vs.core/aget platform "mkdirp") abs)
-                          (do ((vs.core/aget platform "mkdirpParent") abs)
-                              ((vs.core/aget platform "writeFile") abs "")))
+                          ((aget platform "mkdirp") abs)
+                          (do ((aget platform "mkdirpParent") abs)
+                              ((aget platform "writeFile") abs "")))
                         (send-json res 200
-                          (js-obj "ok" true "tree" ((vs.core/aget platform "scanTree")))))))))))
+                          (js-obj "ok" true "tree" ((aget platform "scanTree")))))))))))
 
         (and (= pathname "/api/file/rename") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [from (vs.core/aget body "from")
-                  to   (vs.core/aget body "to")]
+            (let [from (aget body "from")
+                  to   (aget body "to")]
               (if (or (bad-rel-path? from) (bad-rel-path? to))
                 (send-json res 400 (js-obj "ok" false "error" "bad path"))
-                (let [abs-from ((vs.core/aget platform "resolveRoot") from)
-                      abs-to   ((vs.core/aget platform "resolveRoot") to)]
+                (let [abs-from ((aget platform "resolveRoot") from)
+                      abs-to   ((aget platform "resolveRoot") to)]
                   (cond
                     (or (nil? abs-from) (nil? abs-to))
                     (send-json res 400 (js-obj "ok" false "error" "path outside root"))
-                    (not ((vs.core/aget platform "fileExists") abs-from))
+                    (not ((aget platform "fileExists") abs-from))
                     (send-json res 404 (js-obj "ok" false "error" "not found"))
-                    ((vs.core/aget platform "fileExists") abs-to)
+                    ((aget platform "fileExists") abs-to)
                     (send-json res 409 (js-obj "ok" false "error" "target exists"))
                     :else
-                    (do ((vs.core/aget platform "mkdirpParent") abs-to)
-                        ((vs.core/aget platform "rename") abs-from abs-to)
+                    (do ((aget platform "mkdirpParent") abs-to)
+                        ((aget platform "rename") abs-from abs-to)
                         (send-json res 200
-                          (js-obj "ok" true "tree" ((vs.core/aget platform "scanTree")))))))))))
+                          (js-obj "ok" true "tree" ((aget platform "scanTree")))))))))))
 
         (and (= pathname "/api/file/delete") (= method "POST"))
         (with-json-body platform req res
           (fn [body]
-            (let [rel (vs.core/aget body "path")]
+            (let [rel (aget body "path")]
               (if (bad-rel-path? rel)
                 (send-json res 400 (js-obj "ok" false "error" "bad path"))
-                (let [abs ((vs.core/aget platform "resolveRoot") rel)]
+                (let [abs ((aget platform "resolveRoot") rel)]
                   (cond
                     (or (nil? abs) (= abs root))
                     (send-json res 400 (js-obj "ok" false "error" "path outside root"))
-                    (not ((vs.core/aget platform "fileExists") abs))
+                    (not ((aget platform "fileExists") abs))
                     (send-json res 404 (js-obj "ok" false "error" "not found"))
                     :else
-                    (do ((vs.core/aget platform "rmrf") abs)
+                    (do ((aget platform "rmrf") abs)
                         (send-json res 200
-                          (js-obj "ok" true "tree" ((vs.core/aget platform "scanTree")))))))))))
+                          (js-obj "ok" true "tree" ((aget platform "scanTree")))))))))))
 
         :else
-        ((vs.core/aget platform "origHandler") req res)))))
+        ((aget platform "origHandler") req res)))))
 
 ;; ═══════════════════════════════════════════════════════════════════
 ;; The Node plumbing: host interop written from .vs — node:fs /
@@ -713,24 +714,24 @@
            "\n\n"))
 
 (defn- -term-broadcast! [session text]
-  (vs.core/aset session "buffer" (.slice (.concat (vs.core/aget session "buffer") text) (- 0 TERM_BUFFER_MAX)))
+  (aset session "buffer" (.slice (.concat (aget session "buffer") text) (- 0 TERM_BUFFER_MAX)))
   (let [payload (-sse-frame text)]
-    (.forEach (vs.core/aget session "clients")
+    (.forEach (aget session "clients")
               (fn [res] (try (.write res payload) (catch :default _ nil))))))
 
 (defn- -term-exit! [session id code]
-  (vs.core/aset session "buffer"
-        (.concat (vs.core/aget session "buffer") "\n[session " id " exited (" (js/String code) ")]\n"))
-  (.forEach (vs.core/aget session "clients")
+  (aset session "buffer"
+        (.concat (aget session "buffer") "\n[session " id " exited (" (js/String code) ")]\n"))
+  (.forEach (aget session "clients")
             (fn [res] (try (do (.write res (.concat "event: end\ndata: " (js/String code) "\n\n"))
                                (.end res))
                            (catch :default _ nil))))
-  (.clear (vs.core/aget session "clients"))
-  (.delete (vs.core/aget -state "termSessions") id))
+  (.clear (aget session "clients"))
+  (.delete (aget -state "termSessions") id))
 
 (defn- -term-spawn [cwd]
-  (let [n (+ (vs.core/aget -state "nextTermId") 1)]
-    (vs.core/aset -state "nextTermId" n)
+  (let [n (+ (aget -state "nextTermId") 1)]
+    (aset -state "nextTermId" n)
     (let [id      (js/String n)
           env     (js/Object.assign (js-obj) js/process.env (js-obj "TERM" "xterm-256color"))
           proc    (.spawn -cp "script"
@@ -743,41 +744,41 @@
       (.on (.-stdout proc) "data" on-data)
       (.on (.-stderr proc) "data" on-data)
       (.on proc "exit" (fn [code] (-term-exit! session id code)))
-      (.set (vs.core/aget -state "termSessions") id session)
+      (.set (aget -state "termSessions") id session)
       session)))
 
 (defn- -term-close! [id]
-  (let [s (.get (vs.core/aget -state "termSessions") id)]
+  (let [s (.get (aget -state "termSessions") id)]
     (when (not (nil? s))
       (try (.end (.-stdin (.-proc s))) (catch :default _ nil))
       (try (.kill (.-proc s) "SIGHUP") (catch :default _ nil))
-      (.forEach (vs.core/aget s "clients") (fn [res] (try (.end res) (catch :default _ nil))))
-      (.clear (vs.core/aget s "clients"))
-      (.delete (vs.core/aget -state "termSessions") id))))
+      (.forEach (aget s "clients") (fn [res] (try (.end res) (catch :default _ nil))))
+      (.clear (aget s "clients"))
+      (.delete (aget -state "termSessions") id))))
 
 (defn- -term-attach!
   "SSE attach: headers, buffer replay (so a reconnecting client does not see a
    blank screen), client tracking, close hook."
   [id req res]
-  (let [s (.get (vs.core/aget -state "termSessions") id)]
+  (let [s (.get (aget -state "termSessions") id)]
     (if (nil? s)
       (do (.writeHead res 404) (.end res "no session"))
       (do (.writeHead res 200 (js-obj "Content-Type" "text/event-stream; charset=utf-8"
                                       "Cache-Control" "no-cache, no-transform"
                                       "Connection" "keep-alive"
                                       "X-Accel-Buffering" "no"))
-          (when (not (js/Object.is (vs.core/aget s "buffer") ""))
-            (try (.write res (-sse-frame (vs.core/aget s "buffer"))) (catch :default _ nil)))
-          (.add (vs.core/aget s "clients") res)
-          (.on req "close" (fn [] (.delete (vs.core/aget s "clients") res)))
+          (when (not (js/Object.is (aget s "buffer") ""))
+            (try (.write res (-sse-frame (aget s "buffer"))) (catch :default _ nil)))
+          (.add (aget s "clients") res)
+          (.on req "close" (fn [] (.delete (aget s "clients") res)))
           nil))))
 
 (defn- -term-new [rootDir]
-  (try (js-obj "ok" true "id" (vs.core/aget (-term-spawn rootDir) "id"))
+  (try (js-obj "ok" true "id" (aget (-term-spawn rootDir) "id"))
        (catch :default e (js-obj "ok" false "error" (.-message e)))))
 
 (defn- -term-input! [id text]
-  (let [s (.get (vs.core/aget -state "termSessions") id)]
+  (let [s (.get (aget -state "termSessions") id)]
     (if (nil? s)
       false
       (do (.write (.-stdin (.-proc s)) text) true))))
@@ -793,20 +794,20 @@
    eve page pools are deleted, so useTieredPool is gone) + initIR, and the
    emitter the /compiled/ route and the cache use."
   [core jit]
-  (vs.core/aset -state "core" core)
-  (vs.core/aset -state "compileNs" (.-compileNamespaceToJsModule jit))
+  (aset -state "core" core)
+  (aset -state "compileNs" (.-compileNamespaceToJsModule jit))
   (.then ((.-init core) (if (nil? ((.-_runtimeForJit core))) (js-obj "encrypt" false) (js-obj)))
          (fn [_] ((.-initIR core)) nil)))
 
 (defn- -ensure-init []
-  (let [p (vs.core/aget -state "initPromise")]
+  (let [p (aget -state "initPromise")]
     (if (not (nil? p))
       p
       (let [p2 (.then (js/Promise.all
                         (js/Array.of (js/import "../../../../../src/vs/core_surface_boot_artifact.mjs")
                                      (js/import "../../../../../src/vs/jit_host_boot_artifact.mjs")))
-                      (fn [ms] (-boot! (vs.core/aget ms 0) (vs.core/aget ms 1))))]
-        (vs.core/aset -state "initPromise" p2)
+                      (fn [ms] (-boot! (aget ms 0) (aget ms 1))))]
+        (aset -state "initPromise" p2)
         p2))))
 
 (defn- -cache-dir
@@ -824,8 +825,8 @@
   (.digest (.update (.update (.update (.createHash -crypto "sha256") tag) -NUL) src) "hex"))
 
 (defn- -compile-fresh [src logicalPath cacheFile]
-  (when (nil? (vs.core/aget -state "initPromise")) (throw (js/Error. "vs runtime not initialized yet")))
-  (let [result ((vs.core/aget -state "compileNs") src logicalPath)]
+  (when (nil? (aget -state "initPromise")) (throw (js/Error. "vs runtime not initialized yet")))
+  (let [result ((aget -state "compileNs") src logicalPath)]
     (when (nil? result) (throw (js/Error. "precompile returned null (unsupported form?)")))
     (let [out (.-module result)]
       (try (.writeFileSync -fs cacheFile out "utf-8") (catch :default _ nil))
@@ -837,7 +838,7 @@
   [filePath logicalPath]
   (let [src (.readFileSync -fs filePath "utf-8")
         sha (-sha256-tagged -PRECOMPILE-VERSION src)
-        mem (vs.core/aget -state "inMemCache")
+        mem (aget -state "inMemCache")
         hit (.get mem sha)]
     (if (not (nil? hit))
       hit
@@ -889,7 +890,7 @@
           n       (.-length items)]
       (loop [i 0]
         (when (< i n)
-          (let [name (vs.core/aget items i)]
+          (let [name (aget items i)]
             (when (not (-skip-name? name))
               (-scan-entry! entries dirPath rootPath name depth maxDepth)))
           (recur (+ i 1))))
@@ -941,8 +942,8 @@
 (defn- -read-body-text [req]
   (js/Promise. (fn [ok fail]
                  (let [cell (js-obj "body" "")]
-                   (.on req "data" (fn [c] (vs.core/aset cell "body" (.concat (vs.core/aget cell "body") c))))
-                   (.on req "end" (fn [] (ok (vs.core/aget cell "body"))))
+                   (.on req "data" (fn [c] (aset cell "body" (.concat (aget cell "body") c))))
+                   (.on req "end" (fn [] (ok (aget cell "body"))))
                    (.on req "error" fail)))))
 
 (defn- -platform [rootDir title veilCSS bootJS initState initialFile veilBase langBase origHandler]
@@ -968,7 +969,7 @@
           "execShell"    (-exec-shell rootDir)
           "gitCommit"    (fn [message] (-git-commit rootDir message))
           "termNew"      (fn [] (-term-new rootDir))
-          "termExists"   (fn [id] (.has (vs.core/aget -state "termSessions") id))
+          "termExists"   (fn [id] (.has (aget -state "termSessions") id))
           "termAttach"   (fn [id req res] (-term-attach! id req res))
           "termInput"    (fn [id text] (-term-input! id text))
           "termWrite"    (fn [id s] (-term-input! id s))
@@ -981,10 +982,10 @@
 (defn- -opt
   "opts.k ?? opts[':k'] ?? dflt"
   [opts k kk dflt]
-  (let [v (vs.core/aget opts k)]
+  (let [v (aget opts k)]
     (if (not (nil? v))
       v
-      (let [v2 (vs.core/aget opts kk)] (if (not (nil? v2)) v2 dflt)))))
+      (let [v2 (aget opts kk)] (if (not (nil? v2)) v2 dflt)))))
 
 (defn- -is-dir? [absPath]
   (try (js/Boolean (.isDirectory (.statSync -fs absPath))) (catch :default _ (js/Boolean false))))
@@ -1004,22 +1005,22 @@
                         (js/import "../../vs/provider/extensions.vs.js")
                         (js/import "../../vs/net/peer_server.vs.js")))
          (fn [ms]
-           (let [ns (vs.core/aget rt "$ns")]
-             (when (nil? (vs.core/aget ns "vs.provider/protocols")) (.install (vs.core/aget ms 0) rt ns))
-             (when (nil? (vs.core/aget ns "vs.provider.atom-native/nativeAtomProvider")) (.install (vs.core/aget ms 1) rt ns))
-             (when (nil? (vs.core/aget ns "vs.provider.blob-native/nativeBlobProvider")) (.install (vs.core/aget ms 2) rt ns))
-             (when (nil? (vs.core/aget ns "vs.provider.system/createSystem")) (.install (vs.core/aget ms 3) rt ns))
-             (when (nil? (vs.core/aget ns "vs.provider.extensions/memoryVaultProvider")) (.install (vs.core/aget ms 4) rt ns))
-             (when (nil? (vs.core/aget ns "vs.net.peer-server/PeerServer")) (.install (vs.core/aget ms 5) rt ns))
+           (let [ns (aget rt "$ns")]
+             (when (nil? (aget ns "vs.provider/protocols")) (.install (aget ms 0) rt ns))
+             (when (nil? (aget ns "vs.provider.atom-native/nativeAtomProvider")) (.install (aget ms 1) rt ns))
+             (when (nil? (aget ns "vs.provider.blob-native/nativeBlobProvider")) (.install (aget ms 2) rt ns))
+             (when (nil? (aget ns "vs.provider.system/createSystem")) (.install (aget ms 3) rt ns))
+             (when (nil? (aget ns "vs.provider.extensions/memoryVaultProvider")) (.install (aget ms 4) rt ns))
+             (when (nil? (aget ns "vs.net.peer-server/PeerServer")) (.install (aget ms 5) rt ns))
              ns))))
 
 (defn- -make-system [ns]
-  ((vs.core/aget ns "vs.provider.system/createSystem") "veil-editor"
-    (js-obj "atom"  ((vs.core/aget ns "vs.provider.atom-native/nativeAtomProvider") (js-obj "port" -1 "gcInterval" 0))
-            "blob"  ((vs.core/aget ns "vs.provider.blob-native/nativeBlobProvider") (js-obj "port" 0))
-            "vault" ((vs.core/aget ns "vs.provider.extensions/memoryVaultProvider"))
-            "sql"   ((vs.core/aget ns "vs.provider.extensions/memorySqlProvider"))
-            "kv"    ((vs.core/aget ns "vs.provider.extensions/memoryKvProvider")))))
+  ((aget ns "vs.provider.system/createSystem") "veil-editor"
+    (js-obj "atom"  ((aget ns "vs.provider.atom-native/nativeAtomProvider") (js-obj "port" -1 "gcInterval" 0))
+            "blob"  ((aget ns "vs.provider.blob-native/nativeBlobProvider") (js-obj "port" 0))
+            "vault" ((aget ns "vs.provider.extensions/memoryVaultProvider"))
+            "sql"   ((aget ns "vs.provider.extensions/memorySqlProvider"))
+            "kv"    ((aget ns "vs.provider.extensions/memoryKvProvider")))))
 
 (defn- -open-cmd [url]
   (let [plat js/process.platform]
@@ -1061,14 +1062,14 @@
         veilBase    (.resolve -path -dirname "../..")
         langBase    (.resolve -path -dirname "../../../vs")
         platform    (-platform rootDir title veilCSS bootJS initState initialFile veilBase langBase origHandler)]
-    (vs.core/aset server "vsRuntime" js/$)
-    (vs.core/aset server "_handleRequest" (make-request-handler platform))
-    (.set (vs.core/aget -state "editors") (.-port server) (js-obj "server" server "rootDir" rootDir))
+    (aset server "vsRuntime" js/$)
+    (aset server "_handleRequest" (make-request-handler platform))
+    (.set (aget -state "editors") (.-port server) (js-obj "server" server "rootDir" rootDir))
     nil))
 
 (defn- -launch! [ns port title rootDir content initialFile fileTree shouldOpen]
   (let [system (-make-system ns)
-        server (js/Reflect.construct (vs.core/aget ns "vs.net.peer-server/PeerServer")
+        server (js/Reflect.construct (aget ns "vs.net.peer-server/PeerServer")
                  (js/Array.of (js-obj "port" port "title" title "appCode" "" "system" system)))]
     (.then (.start server)
            (fn [_]
@@ -1095,7 +1096,7 @@
          fileTree    (-scan-tree rootDir)]
      (.then (-ensure-init)
             (fn [_]
-              (let [rt ((.-_runtimeForJit (vs.core/aget -state "core")))]
+              (let [rt ((.-_runtimeForJit (aget -state "core")))]
                 (.then (-install-twins! rt)
                        (fn [ns] (-launch! ns port title rootDir content initialFile fileTree shouldOpen)))))))))
 
@@ -1103,9 +1104,9 @@
   "Stop the editor on `port`: every live PTY session is killed (they are not
    tracked per editor), then the peer server. Resolves when stopped."
   [port]
-  (let [entry (.get (vs.core/aget -state "editors") port)]
+  (let [entry (.get (aget -state "editors") port)]
     (if (nil? entry)
       (js/Promise.resolve nil)
-      (do (.forEach (js/Array.from (.keys (vs.core/aget -state "termSessions"))) (fn [id] (-term-close! id)))
-          (.then (.stop (vs.core/aget entry "server"))
-                 (fn [_] (.delete (vs.core/aget -state "editors") port) nil))))))
+      (do (.forEach (js/Array.from (.keys (aget -state "termSessions"))) (fn [id] (-term-close! id)))
+          (.then (.stop (aget entry "server"))
+                 (fn [_] (.delete (aget -state "editors") port) nil))))))

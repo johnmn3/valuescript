@@ -54,9 +54,14 @@ Rules per site:
 - core.clj names whose contract is NOT the language's (MEASURED during the port; THE DEFAULT CORE refers them into
   every source): `make-array` (wants a class), `aget`/`aset`/`alength`/`aclone` (reflective), `bytes` (a cast),
   `byte`/`char`/`int`/`long`/`double` (checked casts), `hash` (hasheq), `read-string`, `format`, `into-array`,
-  `object-array`, `int-array`, `double-array`. Where the language's behavior is meant, call it qualified:
-  `vs.core/make-array`, `vs.core/aget`, `vs.core/aset`, `vs.core/bytes`, `vs.core/byte`, `vs.core/hash`,
-  `vs.core/read-string`.
+  `object-array`, `int-array`, `double-array`. Where the language's behavior is meant, keep the name for the source:
+  `(:refer-clojure :exclude [aget aset make-array …])` in the ns form, the call bare (vs.main.read/own-names: an
+  excluded name is not referred, so the language's fn answers). NOT `vs.core/aget`: a qualified `vs.core/<name>`
+  resolves only for the names analyzer.vs num-full-name routes (the arithmetic and casts — `vs.core/byte`, `vs.core/long`
+  — the number predicates, `read-string`, `parse-double`); `vs.core/aget` is an unresolved callee (MEASURED: the
+  front's link, 358 sites). And a `vs.*` namespace gets no Java prelude (analyzer.vs java-lowering?): `System/…`,
+  `Thread/…` go through an alias of the bare arm namespace, `(:require [System :as System])`, as java.lang.System's
+  shim reaches them; `Math/` has no arm — `js/Math.floor`, or `(== x (double (long x)))` for an integral test.
 - `/` meaning a double: `(/ (double a) b)`; meaning floor: `quot`.
 - 32-bit wraparound arithmetic (hashes: FNV, sha256, xxh): `unchecked-*` + `(bit-and … 0xffffffff)`; a shift whose
   32-bit meaning matters: mask explicitly.

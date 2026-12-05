@@ -13,7 +13,8 @@
    for direct hiccup rendering.
 
    Scans BYTES (`.-length`, `.slice`): escapes are ASCII and the text
-   runs are byte slices joined back together.")
+   runs are byte slices joined back together."
+  (:refer-clojure :exclude [aget]))
 
 ;; ── SGR state ────────────────────────────────────────────────────
 
@@ -79,7 +80,7 @@
     (loop [i 0]
       (if (>= i (.-length parts))
         (vec out)
-        (let [p (vs.core/aget parts i)]
+        (let [p (aget parts i)]
           (.push out (if (= "" p) 0 (long (js/parseInt p 10))))
           (recur (inc i)))))))
 

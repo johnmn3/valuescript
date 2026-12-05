@@ -18,7 +18,8 @@
             [vs.toolchain.bytes :as b]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.sourcemap :as sm]
-            [vs.file :as file]))
+            [vs.file :as file])
+  (:refer-clojure :exclude [aget alength]))
 
 (defn- refuse [msg] (println (str "detranspile: " msg)) (System/exit 1))
 
@@ -30,21 +31,21 @@
 (defn- position
   "mapping i of mp as `<source>:<line>:<col>` (from 1), or `-` when it maps no source"
   [mp i]
-  (let [s (if (< i 0) -1 (vs.core/aget (:src mp) i))]
+  (let [s (if (< i 0) -1 (aget (:src mp) i))]
     (if (< s 0)
       "-"
-      (str (vs.core/aget (:sources mp) s) ":" (inc (vs.core/aget (:line mp) i)) ":" (inc (vs.core/aget (:col mp) i))))))
+      (str (aget (:sources mp) s) ":" (inc (aget (:line mp) i)) ":" (inc (aget (:col mp) i))))))
 
 (defn- macro-of "the macro mapping i's code expanded from, or nil" [mp i]
-  (let [nm (if (< i 0) -1 (vs.core/aget (:name mp) i))] (if (< nm 0) nil (vs.core/aget (:names mp) nm))))
+  (let [nm (if (< i 0) -1 (aget (:name mp) i))] (if (< nm 0) nil (aget (:names mp) nm))))
 
 (defn- mappings-text
   "the mappings one a line (see the ns doc)"
   [mp]
   (b/join-bytes
     (map (fn [i]
-           (let [g (vs.core/aget (:gen mp) i) fi (sm/func-at mp g)
-                 fpart (if (< fi 0) "-" (str (vs.core/aget (:fidx mp) fi) "+" (- g (vs.core/aget (:fstart mp) fi))))
+           (let [g (aget (:gen mp) i) fi (sm/func-at mp g)
+                 fpart (if (< fi 0) "-" (str (aget (:fidx mp) fi) "+" (- g (aget (:fstart mp) fi))))
                  mac (macro-of mp i)]
              (str g " " fpart " " (position mp i) (if mac (str " " mac) "") "\n")))
          (range (:n mp)))))
@@ -101,8 +102,8 @@
                         ;; a program function holds off when off is before the next one's code; past the last one's
                         ;; end the map's last segment (its function's end, no source) holds it
                         si (sm/segment-at mp off)
-                        prog? (and (>= fi 0) (>= si 0) (>= (vs.core/aget (:src mp) si) 0))
-                        fname (cond prog? (vs.core/aget (:fname mp) fi)
+                        prog? (and (>= fi 0) (>= si 0) (>= (aget (:src mp) si) 0))
+                        fname (cond prog? (aget (:fname mp) fi)
                                     :else (let [w (wasm-function-index text)
                                                 nm (when (and names (>= w 0)) (tab/name-of names w))]
                                             (if (and nm (not= nm "?")) nm text)))
@@ -124,9 +125,9 @@
         (emit out (trace-text (sm/read-map j) t (when npath (tab/read-names npath)))))
       :else
       (let [mp (sm/read-map j) cs (:contents mp)]
-        (when (or (nil? cs) (= (vs.core/alength cs) 0) (nil? (vs.core/aget cs 0)))
+        (when (or (nil? cs) (= (alength cs) 0) (nil? (aget cs 0)))
           (refuse (str path "'s source map embeds no source text (compile with --sourcemap to embed it)")))
-        (emit out (vs.core/aget cs 0))))))
+        (emit out (aget cs 0))))))
 
 (let [args (vec *command-line-args*)
       opt (fn [flag] (loop [i 0] (cond (>= i (dec (count args))) nil (= (nth args i) flag) (nth args (inc i)) :else (recur (inc i)))))

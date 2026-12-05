@@ -13,7 +13,8 @@
 
    Everything else passes through as plain text.
    No escaping of literal HTML — we emit hiccup, Replicant handles
-   text-node safety.")
+   text-node safety."
+  (:refer-clojure :exclude [aget into-array]))
 
 ;; ── Inline helpers ────────────────────────────────────────────────
 
@@ -22,7 +23,7 @@
     (loop [i 0 out []]
       (if (>= i (.-length parts))
         out
-        (recur (inc i) (conj out (vs.core/aget parts i)))))))
+        (recur (inc i) (conj out (aget parts i)))))))
 
 (defn- render-inline
   "Very small inline renderer. Consumes `text` and returns a vector
@@ -41,7 +42,7 @@
               (conj out (.slice text pos))
               out)
             (let [start (.-index m)
-                  matched (vs.core/aget m 0)
+                  matched (aget m 0)
                   before (if (< pos start) (.slice text pos start) nil)
                   tok (cond
                         (.startsWith matched "`")
@@ -93,7 +94,7 @@
       (loop [i 0 out []]
         (if (>= i n)
           out
-          (let [line (vs.core/aget lines i)]
+          (let [line (aget lines i)]
             (cond
               ;; Fenced code block
               (is-fence? line)
@@ -102,18 +103,18 @@
                     block-end (loop [j (inc i)]
                                 (cond
                                   (>= j n) j
-                                  (is-fence? (vs.core/aget lines j)) j
+                                  (is-fence? (aget lines j)) j
                                   :else (recur (inc j))))
                     body (loop [k (inc i) bs []]
                            (if (>= k block-end)
                              bs
-                             (recur (inc k) (conj bs (vs.core/aget lines k)))))]
+                             (recur (inc k) (conj bs (aget lines k)))))]
                 (recur (inc block-end)
                        (conj out
                          [:pre {:class (str "md-pre"
                                             (when (not= "" lang)
                                               (str " md-lang-" lang)))}
-                           [:code (.join (vs.core/into-array body) "\n")]])))
+                           [:code (.join (into-array body) "\n")]])))
 
               ;; Horizontal rule
               (is-rule? line)
@@ -137,7 +138,7 @@
               (let [list-end (loop [j i]
                                (cond
                                  (>= j n) j
-                                 (is-bullet? (vs.core/aget lines j)) (recur (inc j))
+                                 (is-bullet? (aget lines j)) (recur (inc j))
                                  :else j))
                     items (loop [k i bs []]
                             (if (>= k list-end)
@@ -145,7 +146,7 @@
                               (recur (inc k)
                                      (conj bs
                                        (vec (cons :li
-                                              (render-inline (bullet-text (vs.core/aget lines k)))))))))]
+                                              (render-inline (bullet-text (aget lines k)))))))))]
                 (recur list-end (conj out (vec (cons :ul items)))))
 
               ;; Blank line — skip
@@ -157,15 +158,15 @@
               (let [para-end (loop [j i]
                                (cond
                                  (>= j n) j
-                                 (= "" (.trim (vs.core/aget lines j))) j
-                                 (is-bullet? (vs.core/aget lines j)) j
-                                 (is-fence? (vs.core/aget lines j)) j
-                                 (> (heading-level (vs.core/aget lines j)) 0) j
+                                 (= "" (.trim (aget lines j))) j
+                                 (is-bullet? (aget lines j)) j
+                                 (is-fence? (aget lines j)) j
+                                 (> (heading-level (aget lines j)) 0) j
                                  :else (recur (inc j))))
                     body-lines (loop [k i bs []]
                                  (if (>= k para-end)
                                    bs
-                                   (recur (inc k) (conj bs (vs.core/aget lines k)))))
-                    joined (.join (vs.core/into-array body-lines) " ")]
+                                   (recur (inc k) (conj bs (aget lines k)))))
+                    joined (.join (into-array body-lines) " ")]
                 (recur para-end
                        (conj out (vec (cons :p (render-inline joined)))))))))))))

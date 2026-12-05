@@ -16,7 +16,8 @@
   (:require [vs.interop :as i]
             [System :as arm]
             [java.util.TimeZone :as tz]
-            [java.util.Date]))
+            [java.util.Date])
+  (:refer-clojure :exclude [hash]))
 
 (def -field-names ["ERA" "YEAR" "MONTH" "WEEK_OF_YEAR" "WEEK_OF_MONTH" "DAY_OF_MONTH" "DAY_OF_YEAR" "DAY_OF_WEEK"
                    "DAY_OF_WEEK_IN_MONTH" "AM_PM" "HOUR" "HOUR_OF_DAY" "MINUTE" "SECOND" "MILLISECOND"
@@ -383,7 +384,7 @@
     "compareTo"        (fn [this o] (let [a (-millis this) b (i/invoke o "getTimeInMillis")]
                                       (cond (< a b) -1 (> a b) 1 :else 0)))
     "equals"           (fn [this o] (-equals this o))
-    "hashCode"         (fn [this] (let [st (-complete this)] (vs.core/hash [(get st :millis) (get st :zone)])))
+    "hashCode"         (fn [this] (let [st (-complete this)] (hash [(get st :millis) (get st :zone)])))
     "clone"            (fn [this] (i/new-object "java.util.GregorianCalendar" {:state (atom (-complete this))}))
     "toString"         (fn [this] (-to-string this))
     "toInstant"        (fn [this] (i/throw! "java.lang.UnsupportedOperationException" "Calendar.toInstant (java.time is not carried)"))

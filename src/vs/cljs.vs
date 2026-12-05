@@ -27,7 +27,8 @@
    :setters read and write properties that live elsewhere (a string's length, a DOM node's value), its :super the
    prototype chain. This file is a library, compiled in front of a program that needs it (the launcher's CLJS
    prelude), so changing it needs no bake."
-  (:require [System :as System]))
+  (:require [System :as System])
+  (:refer-clojure :exclude [aset]))
 
 ;; ── the registries (atoms: one value for every thread) ──────────────────────────────────────────
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
@@ -595,7 +596,7 @@
             v)
         (and (-js-arr? o) (-index? k))
         (if (< k (count o))
-          (do (vs.core/aset o k v) v)
+          (do (aset o k v) v)
           (throw-type-error! (str "Cannot grow an array past its length (" (count o) ") on this runtime: index " k)))
         :else (set-prop! o (if (string? k) k (str k)) v)))
 

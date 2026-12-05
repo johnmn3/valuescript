@@ -29,7 +29,8 @@
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph]
             [vs.toolchain.symtab :as symtab]
-            [vs.toolchain.corpus :as corpus]))
+            [vs.toolchain.corpus :as corpus])
+  (:refer-clojure :exclude [aget aset int-array make-array]))
 
 (defn- fail [msg] (println (str "CORE-MODULES: " msg)) (System/exit 1))
 
@@ -110,23 +111,23 @@
         t (try (symtab/read-table (str stem ".symtab")) (catch Exception e (fail (ex-message e))))
         nf (:nfunc t)
         ;; the functions a leg, an arm or a slot names (never left out), the dispatchers (the arm rows')
-        guard (vs.core/int-array (+ nf 1)) disp (vs.core/int-array (+ nf 1))
+        guard (int-array (+ nf 1)) disp (int-array (+ nf 1))
         _ (loop [r 0]
             (when (< r (:nrows t))
               (let [k (symtab/row-kind t r) f (symtab/row-fi t r)]
-                (when (and (>= f 0) (< f nf) (or (= k 5) (= k 6))) (vs.core/aset guard f 1))
-                (when (and (>= f 0) (< f nf) (= k 6)) (vs.core/aset disp f 1)))
+                (when (and (>= f 0) (< f nf) (or (= k 5) (= k 6))) (aset guard f 1))
+                (when (and (>= f 0) (< f nf) (= k 6)) (aset disp f 1)))
               (recur (+ r 1))))
-        _ (loop [i 0] (when (< i 19) (let [f (vs.core/aget (:slots t) i)] (when (and (>= f 0) (< f nf)) (vs.core/aset guard f 1))) (recur (+ i 1))))
+        _ (loop [i 0] (when (< i 19) (let [f (aget (:slots t) i)] (when (and (>= f 0) (< f nf)) (aset guard f 1))) (recur (+ i 1))))
         ;; every named function: its name and module (0 kept · 1 lib · 2 rx)
-        nm-of (vs.core/make-array nf) mod (vs.core/int-array nf)
+        nm-of (make-array nf) mod (int-array nf)
         _ (loop [k 0]
             (when (< k (:n names))
-              (let [f (vs.core/aget (:idx names) k)]
+              (let [f (aget (:idx names) k)]
                 (when (and (>= f 0) (< f nf))
-                  (let [nm (.slice (:bytes names) (vs.core/aget (:at names) k) (vs.core/aget (:end names) k)) m (module-of nm keep)]
-                    (vs.core/aset nm-of f nm)
-                    (vs.core/aset mod f (cond (= 1 (vs.core/aget guard f)) 0 (= m "lib") 1 (= m "rx") 2 :else 0)))))
+                  (let [nm (.slice (:bytes names) (aget (:at names) k) (aget (:end names) k)) m (module-of nm keep)]
+                    (aset nm-of f nm)
+                    (aset mod f (cond (= 1 (aget guard f)) 0 (= m "lib") 1 (= m "rx") 2 :else 0)))))
               (recur (+ k 1))))
         ;; the program-facing names: S' -> S
         facing (loop [r 0 m {}]
@@ -150,24 +151,24 @@
         _ (when (not= (wasm/func-count m) nf) (fail (str stem ".symtab names " nf " functions, the module has " (wasm/func-count m))))
         g (graph/call-graph m (symtab/trampolines t))
         offs (:offsets g) edges (:edges g)
-        ne (vs.core/aget offs nf)
+        ne (aget offs nf)
         ;; A NAME TRAVELS WHOLE: THE LINK binds a Clojure name by name (a direct call at any arity, a value use through the
         ;; dispatcher, `apply` through the spread row), so a name the roster keeps at some arity keeps every `prog--S'` row,
         ;; and what those rows reach of lib comes back with them (the walk ending at the dispatchers)
         kept-s (loop [f 0 out #{}]
                  (if (< f nf)
-                   (recur (+ f 1) (let [nm (vs.core/aget nm-of f) sp (when (and nm (= 0 (vs.core/aget mod f))) (member-name nm))] (if sp (conj out sp) out)))
+                   (recur (+ f 1) (let [nm (aget nm-of f) sp (when (and nm (= 0 (aget mod f))) (member-name nm))] (if sp (conj out sp) out)))
                    out))
         ;; … and a name the core serves through a program-runtime override or ground row (resident, D4) is kept whole too
         kept-s (loop [r 0 out kept-s]
                  (if (< r (:nrows t))
                    (recur (+ r 1)
                           (let [k (symtab/row-kind t r) f (symtab/row-fi t r)]
-                            (if (and (or (= k 3) (= k 4)) (>= f 0) (< f nf) (= 0 (vs.core/aget mod f)))
+                            (if (and (or (= k 3) (= k 4)) (>= f 0) (< f nf) (= 0 (aget mod f)))
                               (conj out (mangle (if (= k 3) (strip-arity (symtab/row-key t r)) (symtab/row-key t r))))
                               out)))
                    out))
-        wq (vs.core/int-array (+ nf 1))
+        wq (int-array (+ nf 1))
         ;; THE TEMPLATE'S OWN CALLS: every function the template keeps from the start (a roster row, the kernel, the
         ;; program runtime, the link layer, closures) seeds the walk as well — a lib definition one of them calls is
         ;; reached by the template itself, and a program spells no name that would link it back: the kept row's name
@@ -177,36 +178,36 @@
         ;; seed nothing, and a dispatcher's callees are names a program spells (the walk below skips them).
         ns0 (loop [f 0 n 0]
               (if (< f nf)
-                (if (and (= 0 (vs.core/aget mod f)) (= 0 (vs.core/aget disp f)) (not (compiler-member? (vs.core/aget nm-of f))))
-                  (do (vs.core/aset wq n f) (recur (+ f 1) (+ n 1)))
+                (if (and (= 0 (aget mod f)) (= 0 (aget disp f)) (not (compiler-member? (aget nm-of f))))
+                  (do (aset wq n f) (recur (+ f 1) (+ n 1)))
                   (recur (+ f 1) n))
                 n))
         nw (loop [f 0 n ns0]
              (if (< f nf)
-               (let [nm (vs.core/aget nm-of f) sp (when (and nm (= 1 (vs.core/aget mod f))) (member-name nm))]
-                 (if (and sp (contains? kept-s sp)) (do (vs.core/aset mod f 0) (vs.core/aset wq n f) (recur (+ f 1) (+ n 1))) (recur (+ f 1) n)))
+               (let [nm (aget nm-of f) sp (when (and nm (= 1 (aget mod f))) (member-name nm))]
+                 (if (and sp (contains? kept-s sp)) (do (aset mod f 0) (aset wq n f) (recur (+ f 1) (+ n 1))) (recur (+ f 1) n)))
                n))
         nwc (loop [i 0 n nw]
               (if (< i n)
-                (let [f (vs.core/aget wq i)]
+                (let [f (aget wq i)]
                   (recur (+ i 1)
-                         (if (= 1 (vs.core/aget disp f))
+                         (if (= 1 (aget disp f))
                            n
-                           (loop [j (vs.core/aget offs f) n n]
-                             (if (< j (vs.core/aget offs (+ f 1)))
-                               (let [x (wasm/edge-target (vs.core/aget edges j))]
-                                 (if (= 1 (vs.core/aget mod x)) (do (vs.core/aset mod x 0) (vs.core/aset wq n x) (recur (+ j 1) (+ n 1))) (recur (+ j 1) n)))
+                           (loop [j (aget offs f) n n]
+                             (if (< j (aget offs (+ f 1)))
+                               (let [x (wasm/edge-target (aget edges j))]
+                                 (if (= 1 (aget mod x)) (do (aset mod x 0) (aset wq n x) (recur (+ j 1) (+ n 1))) (recur (+ j 1) n)))
                                n)))))
                 n))
-        wbytes (loop [i ns0 b 0] (if (< i nwc) (recur (+ i 1) (let [f (vs.core/aget wq i)] (+ b (- (wasm/body-end m f) (wasm/body-start m f))))) b))
-        indeg (vs.core/int-array (+ nf 1)) roff (vs.core/int-array (+ nf 1)) redge (vs.core/int-array (+ ne 1)) fill (vs.core/int-array (+ nf 1))
-        _ (loop [j 0] (when (< j ne) (let [x (wasm/edge-target (vs.core/aget edges j))] (vs.core/aset indeg x (+ 1 (vs.core/aget indeg x)))) (recur (+ j 1))))
-        _ (loop [f 0 a 0] (when (<= f nf) (vs.core/aset roff f a) (vs.core/aset fill f a) (recur (+ f 1) (if (< f nf) (+ a (vs.core/aget indeg f)) a))))
+        wbytes (loop [i ns0 b 0] (if (< i nwc) (recur (+ i 1) (let [f (aget wq i)] (+ b (- (wasm/body-end m f) (wasm/body-start m f))))) b))
+        indeg (int-array (+ nf 1)) roff (int-array (+ nf 1)) redge (int-array (+ ne 1)) fill (int-array (+ nf 1))
+        _ (loop [j 0] (when (< j ne) (let [x (wasm/edge-target (aget edges j))] (aset indeg x (+ 1 (aget indeg x)))) (recur (+ j 1))))
+        _ (loop [f 0 a 0] (when (<= f nf) (aset roff f a) (aset fill f a) (recur (+ f 1) (if (< f nf) (+ a (aget indeg f)) a))))
         _ (loop [f 0]
             (when (< f nf)
-              (loop [j (vs.core/aget offs f)]
-                (when (< j (vs.core/aget offs (+ f 1)))
-                  (let [x (wasm/edge-target (vs.core/aget edges j))] (vs.core/aset redge (vs.core/aget fill x) f) (vs.core/aset fill x (+ 1 (vs.core/aget fill x))))
+              (loop [j (aget offs f)]
+                (when (< j (aget offs (+ f 1)))
+                  (let [x (wasm/edge-target (aget edges j))] (aset redge (aget fill x) f) (aset fill x (+ 1 (aget fill x))))
                   (recur (+ j 1))))
               (recur (+ f 1))))
         ;; THE STRING ROWS THAT TAKE A PATTERN TOO — clojure.string/replace, replace-first, split, split/3: each reaches the
@@ -223,50 +224,50 @@
                      "vs.core/prog--clojure-edn--read-string--&" "vs.core/prog--clojure-edn--read--&"
                      "vs.core/prog--load-string--1"}
         lit-names #{"vs.core/prog--vs--regex--1" "program/prog:vs.core/rt-rgxl"}
-        poly (vs.core/int-array (+ nf 1))
-        _ (loop [f 0] (when (< f nf) (when (contains? text-names (vs.core/aget nm-of f)) (vs.core/aset poly f 1)) (recur (+ f 1))))
-        seen (vs.core/int-array (+ nf 1)) q (vs.core/int-array (+ nf 1))
-        n0 (loop [f 0 n 0] (if (< f nf) (if (= 2 (vs.core/aget mod f)) (do (vs.core/aset seen f 1) (vs.core/aset q n f) (recur (+ f 1) (+ n 1))) (recur (+ f 1) n)) n))
+        poly (int-array (+ nf 1))
+        _ (loop [f 0] (when (< f nf) (when (contains? text-names (aget nm-of f)) (aset poly f 1)) (recur (+ f 1))))
+        seen (int-array (+ nf 1)) q (int-array (+ nf 1))
+        n0 (loop [f 0 n 0] (if (< f nf) (if (= 2 (aget mod f)) (do (aset seen f 1) (aset q n f) (recur (+ f 1) (+ n 1))) (recur (+ f 1) n)) n))
         nq (loop [i 0 n n0]
              (if (< i n)
-               (let [f (vs.core/aget q i)]
-                 (if (and (or (= 1 (vs.core/aget disp f)) (= 1 (vs.core/aget poly f))) (>= i n0))
+               (let [f (aget q i)]
+                 (if (and (or (= 1 (aget disp f)) (= 1 (aget poly f))) (>= i n0))
                    (recur (+ i 1) n)
                    (recur (+ i 1)
-                          (loop [j (vs.core/aget roff f) n n]
-                            (if (< j (vs.core/aget roff (+ f 1)))
-                              (let [c (vs.core/aget redge j)]
-                                (if (= 0 (vs.core/aget seen c)) (do (vs.core/aset seen c 1) (vs.core/aset q n c) (recur (+ j 1) (+ n 1))) (recur (+ j 1) n)))
+                          (loop [j (aget roff f) n n]
+                            (if (< j (aget roff (+ f 1)))
+                              (let [c (aget redge j)]
+                                (if (= 0 (aget seen c)) (do (aset seen c 1) (aset q n c) (recur (+ j 1) (+ n 1))) (recur (+ j 1) n)))
                               n)))))
                n))
-        rx-reach (loop [i n0 out []] (if (< i nq) (recur (+ i 1) (let [f (vs.core/aget q i) nm (vs.core/aget nm-of f)] (if (and nm (not= 1 (vs.core/aget disp f)) (not= 1 (vs.core/aget poly f))) (conj out nm) out))) out))
-        named (fn [s] (loop [f 0 out []] (if (< f nf) (recur (+ f 1) (if (contains? s (vs.core/aget nm-of f)) (conj out (vs.core/aget nm-of f)) out)) out)))
+        rx-reach (loop [i n0 out []] (if (< i nq) (recur (+ i 1) (let [f (aget q i) nm (aget nm-of f)] (if (and nm (not= 1 (aget disp f)) (not= 1 (aget poly f))) (conj out nm) out))) out))
+        named (fn [s] (loop [f 0 out []] (if (< f nf) (recur (+ f 1) (if (contains? s (aget nm-of f)) (conj out (aget nm-of f)) out)) out)))
         ;; the named functions that reach one named in `s` (themselves included), the walk ending at the dispatchers — the
         ;; rx walk's rule: a user namespace's call reaches these rows through the analyzer's rewrites (`clojure.string/replace`
         ;; -> vs.core/char-replace, `read-string` -> vs.core/num-read-string, MEASURED in the records of `compile pair`)
         rev-named (fn [s]
-                    (let [sn (vs.core/int-array (+ nf 1)) qq (vs.core/int-array (+ nf 1))
+                    (let [sn (int-array (+ nf 1)) qq (int-array (+ nf 1))
                           m0 (loop [f 0 n 0]
                                (if (< f nf)
-                                 (if (contains? s (vs.core/aget nm-of f)) (do (vs.core/aset sn f 1) (vs.core/aset qq n f) (recur (+ f 1) (+ n 1))) (recur (+ f 1) n))
+                                 (if (contains? s (aget nm-of f)) (do (aset sn f 1) (aset qq n f) (recur (+ f 1) (+ n 1))) (recur (+ f 1) n))
                                  n))
                           mq (loop [i 0 n m0]
                                (if (< i n)
-                                 (let [f (vs.core/aget qq i)]
-                                   (if (and (= 1 (vs.core/aget disp f)) (>= i m0))
+                                 (let [f (aget qq i)]
+                                   (if (and (= 1 (aget disp f)) (>= i m0))
                                      (recur (+ i 1) n)
                                      (recur (+ i 1)
-                                            (loop [j (vs.core/aget roff f) n n]
-                                              (if (< j (vs.core/aget roff (+ f 1)))
-                                                (let [c (vs.core/aget redge j)]
-                                                  (if (= 0 (vs.core/aget sn c)) (do (vs.core/aset sn c 1) (vs.core/aset qq n c) (recur (+ j 1) (+ n 1))) (recur (+ j 1) n)))
+                                            (loop [j (aget roff f) n n]
+                                              (if (< j (aget roff (+ f 1)))
+                                                (let [c (aget redge j)]
+                                                  (if (= 0 (aget sn c)) (do (aset sn c 1) (aset qq n c) (recur (+ j 1) (+ n 1))) (recur (+ j 1) n)))
                                                 n)))))
                                  n))]
                       (loop [i 0 out []]
-                        (if (< i mq) (recur (+ i 1) (let [f (vs.core/aget qq i) nm (vs.core/aget nm-of f)] (if (and nm (not= 1 (vs.core/aget disp f))) (conj out nm) out))) out))))
+                        (if (< i mq) (recur (+ i 1) (let [f (aget qq i) nm (aget nm-of f)] (if (and nm (not= 1 (aget disp f))) (conj out nm) out))) out))))
         text-rows (rev-named text-names) read-rows (rev-named read-names) lit-rows (named lit-names)
         rx-legs (filter (fn [nm] (or (.startsWith nm "leg:") (.startsWith nm "program/leg:"))) rx-reach)
-        drops (loop [f 0 out []] (if (< f nf) (recur (+ f 1) (if (> (vs.core/aget mod f) 0) (conj out [(if (= 1 (vs.core/aget mod f)) "lib" "rx") f (vs.core/aget nm-of f)]) out)) out))
+        drops (loop [f 0 out []] (if (< f nf) (recur (+ f 1) (if (> (aget mod f) 0) (conj out [(if (= 1 (aget mod f)) "lib" "rx") f (aget nm-of f)]) out)) out))
         leaf-rows (concat (mapcat (fn [[md f nm]] (when (= md "lib") (map (fn [l] (str "leaf\tlib\t" l)) (leaves-of nm)))) drops)
                           (mapcat (fn [nm] (map (fn [l] (str "leaf\trx\t" l)) (leaves-of nm))) rx-reach)
                           ;; a regex literal: its lowering's leaf (`vs--regex`, analyzer.vs) and the rows it calls

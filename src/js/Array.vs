@@ -6,7 +6,8 @@
    answers a new array answers a fresh one. The core's own fixed arrays (make-array, int-array …) answer the same reads
    and their in-place writes; growing one is still the TypeError naming the method. A callback is called with the
    element, its index and the array, as JavaScript calls it; its answer is read with JavaScript's truthiness."
-  (:require [vs.cljs :as j]))
+  (:require [vs.cljs :as j])
+  (:refer-clojure :exclude [aset]))
 
 (defn- arg [args k] (nth args k nil))
 (defn- js-eq
@@ -19,7 +20,7 @@
 (defn- put-all!
   "array a holds the elements of vector v in place (the same length, for a fixed array); a"
   [a v]
-  (if (grows? a) (j/arr-reset! a v) (do (doseq [i (range (count v))] (vs.core/aset a i (nth v i))) a)))
+  (if (grows? a) (j/arr-reset! a v) (do (doseq [i (range (count v))] (aset a i (nth v i))) a)))
 
 (defn- rel [v n dflt]
   (let [k (cond (nil? v) dflt (j/nan? (j/to-number v)) 0 :else (int (j/to-number v)))
@@ -99,7 +100,7 @@
                               v (vec (items a))
                               removed (j/array-of (subvec v b (+ b del)))]
                           (cond (grows? a) (do (j/arr-reset! a (into (into (subvec v 0 b) ins) (subvec v (+ b del) n))) removed)
-                                (= del (count ins)) (do (doseq [i (range del)] (vs.core/aset a (+ b i) (nth ins i))) removed)
+                                (= del (count ins)) (do (doseq [i (range del)] (aset a (+ b i) (nth ins i))) removed)
                                 :else (growth! "splice"))))})
 
 (j/register-class! "js.Array"

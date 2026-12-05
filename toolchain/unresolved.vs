@@ -17,7 +17,8 @@
    outside the list and the exit is 1 when there is any."
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as symtab]
-            [vs.toolchain.bytes :as b]))
+            [vs.toolchain.bytes :as b])
+  (:refer-clojure :exclude [aget alength aset int-array]))
 
 (b/init-bytes!)   ;; `needles` builds its byte strings with vs.toolchain.bytes
 
@@ -30,7 +31,7 @@
   (let [s (:bytes m) sec (wasm/section m 11)]
     (if (nil? sec)
       [nil nil nil]
-      (let [n (wasm/uleb s (first sec)) starts (vs.core/int-array n) lens (vs.core/int-array n) addrs (vs.core/int-array n)]
+      (let [n (wasm/uleb s (first sec)) starts (int-array n) lens (int-array n) addrs (int-array n)]
         (loop [i 0 p (wasm/leb-end s (first sec))]
           (when (< i n)
             (let [fl (wasm/uleb s p)
@@ -40,7 +41,7 @@
                   p (if (= fl 1) p (loop [q p] (if (= (.charCodeAt s q) 0x0b) (+ q 1) (recur (+ q 1)))))
                   ln (wasm/uleb s p)
                   q (wasm/leb-end s p)]
-              (vs.core/aset starts i q) (vs.core/aset lens i ln) (vs.core/aset addrs i addr)
+              (aset starts i q) (aset lens i ln) (aset addrs i addr)
               (recur (+ i 1) (+ q ln)))))
         [starts lens addrs]))))
 
@@ -52,14 +53,14 @@
   "an int array over the function indices: 1 + n where the names file calls the function <prefix><n> (DIRECT/throw-<n>,
    DIRECT/dispatch-<n>: THE LINK's direct-call adapters, boot.vs $lk_dadapt), 0 elsewhere"
   [names nf prefix]
-  (let [out (vs.core/int-array nf) b (:bytes names) pl (.-length prefix)]
+  (let [out (int-array nf) b (:bytes names) pl (.-length prefix)]
     (loop [k 0]
-      (when (< k nf) (vs.core/aset out k 0) (recur (+ k 1))))
+      (when (< k nf) (aset out k 0) (recur (+ k 1))))
     (loop [k 0]
       (when (< k (:n names))
-        (let [a (vs.core/aget (:at names) k) e (vs.core/aget (:end names) k) f (vs.core/aget (:idx names) k)]
+        (let [a (aget (:at names) k) e (aget (:end names) k) f (aget (:idx names) k)]
           (when (and (> (- e a) pl) (< f nf) (= (.slice b a (+ a pl)) prefix))
-            (vs.core/aset out f (+ 1 (digits-value (.slice b (+ a pl) e))))))
+            (aset out f (+ 1 (digits-value (.slice b (+ a pl) e))))))
         (recur (+ k 1))))
     out))
 
@@ -68,8 +69,8 @@
    adapter"
   [throw]
   (loop [t 0 out [(b/bytes-of-ints [0xfc 8])]]
-    (if (< t (vs.core/alength throw))
-      (recur (+ t 1) (if (> (vs.core/aget throw t) 0) (conj out (b/bytes-of-ints (cons 0x10 (wasm/enc-u t)))) out))
+    (if (< t (alength throw))
+      (recur (+ t 1) (if (> (aget throw t) 0) (conj out (b/bytes-of-ints (cons 0x10 (wasm/enc-u t)))) out))
       out)))
 
 (defn- may-matter?
@@ -87,7 +88,7 @@
    triples into sites -> [the site count, the number of bodies the walk could not
    finish]"
   [m throw leaf sites const?]
-  (let [s (:bytes m) nimp (:nimp m) nf (+ nimp (:ndef m)) ns (vs.core/alength sites) ndl (needles throw)]
+  (let [s (:bytes m) nimp (:nimp m) nf (+ nimp (:ndef m)) ns (alength sites) ndl (needles throw)]
     (loop [f nimp n 0 bad 0]
       (if (and (< f nf) (not (may-matter? s (wasm/code-start m f) (wasm/body-end m f) ndl)))
         (recur (+ f 1) n bad)
@@ -100,14 +101,14 @@
                             (= op 0xfc) (recur q 0xfc 0 (if (= (wasm/uleb s (+ p 1)) 8)
                                                           (wasm/uleb s (wasm/leb-end s (+ p 1)))
                                                           seg) n)
-                            (= op 0x24) (do (when (>= seg 0) (vs.core/aset leaf (wasm/uleb s (+ p 1)) seg))
+                            (= op 0x24) (do (when (>= seg 0) (aset leaf (wasm/uleb s (+ p 1)) seg))
                                             (recur q 0x24 0 -1 n))
                             (= op 0x23) (recur q 0x23 (wasm/uleb s (+ p 1)) seg n)
                             (= op 0x41) (recur q 0x41 (wasm/sleb s (+ p 1)) seg n)
                             (= op 0x10) (let [t (wasm/uleb s (+ p 1))]
-                                          (if (and (= prev (if const? 0x41 0x23)) (< t nf) (> (vs.core/aget throw t) 0) (< (* 3 n) ns))
-                                            (do (vs.core/aset sites (* 3 n) imm) (vs.core/aset sites (+ (* 3 n) 1) f)
-                                                (vs.core/aset sites (+ (* 3 n) 2) (- (vs.core/aget throw t) 1))
+                                          (if (and (= prev (if const? 0x41 0x23)) (< t nf) (> (aget throw t) 0) (< (* 3 n) ns))
+                                            (do (aset sites (* 3 n) imm) (aset sites (+ (* 3 n) 1) f)
+                                                (aset sites (+ (* 3 n) 2) (- (aget throw t) 1))
                                                 (recur q 0x10 0 seg (+ n 1)))
                                             (recur q 0x10 0 seg n)))
                             :else (recur q op 0 seg n)))
@@ -150,35 +151,35 @@
       (println (str tag ": no names file " names-path))
       (System/exit 3))
     (let [marks (adapter-functions names nf prefix)
-          leaf (vs.core/int-array (max 1 (:nglobals m)))
-          sites (vs.core/int-array 98304)
+          leaf (int-array (max 1 (:nglobals m)))
+          sites (int-array 98304)
           [starts lens addrs] (data-segments m)]
-      (loop [g 0] (when (< g (vs.core/alength leaf)) (vs.core/aset leaf g -1) (recur (+ g 1))))
+      (loop [g 0] (when (< g (alength leaf)) (aset leaf g -1) (recur (+ g 1))))
       (let [[nsites bad] (scan-bodies m marks leaf sites const?)
             text-of (fn [g]
-                      (let [sg (vs.core/aget leaf g)]
-                        (if (and (>= sg 0) (some? starts) (< sg (vs.core/alength starts)))
-                          (.slice s (vs.core/aget starts sg) (+ (vs.core/aget starts sg) (vs.core/aget lens sg)))
+                      (let [sg (aget leaf g)]
+                        (if (and (>= sg 0) (some? starts) (< sg (alength starts)))
+                          (.slice s (aget starts sg) (+ (aget starts sg) (aget lens sg)))
                           (str "<global " g ">"))))
             ;; a STRING_LEAF at memory address a: its length at a+16, its bytes from a+24, read from the active segment
             ;; that holds them
             leaf-at (fn [a]
                       (let [k (if (nil? addrs) -1
-                                  (loop [i 0] (cond (>= i (vs.core/alength addrs)) -1
-                                                    (and (>= (vs.core/aget addrs i) 0) (>= a (vs.core/aget addrs i))
-                                                         (<= (+ a 24) (+ (vs.core/aget addrs i) (vs.core/aget lens i)))) i
+                                  (loop [i 0] (cond (>= i (alength addrs)) -1
+                                                    (and (>= (aget addrs i) 0) (>= a (aget addrs i))
+                                                         (<= (+ a 24) (+ (aget addrs i) (aget lens i)))) i
                                                     :else (recur (+ i 1)))))]
                         (if (< k 0)
                           (str "<address " a ">")
-                          (let [o (+ (vs.core/aget starts k) (- a (vs.core/aget addrs k)))
+                          (let [o (+ (aget starts k) (- a (aget addrs k)))
                                 ln (+ (.charCodeAt s (+ o 16)) (* 256 (.charCodeAt s (+ o 17))) (* 65536 (.charCodeAt s (+ o 18))))]
-                            (if (<= (+ a 24 ln) (+ (vs.core/aget addrs k) (vs.core/aget lens k)))
+                            (if (<= (+ a 24 ln) (+ (aget addrs k) (aget lens k)))
                               (.slice s (+ o 24) (+ o 24 ln))
                               (str "<address " a ">"))))))]
         {:nsites nsites :bad bad
-         :name-of (fn [i] (if const? (leaf-at (vs.core/aget sites (* 3 i))) (text-of (vs.core/aget sites (* 3 i)))))
-         :caller-of (fn [i] (symtab/name-of names (vs.core/aget sites (+ (* 3 i) 1))))
-         :n-of (fn [i] (vs.core/aget sites (+ (* 3 i) 2)))}))))
+         :name-of (fn [i] (if const? (leaf-at (aget sites (* 3 i))) (text-of (aget sites (* 3 i)))))
+         :caller-of (fn [i] (symtab/name-of names (aget sites (+ (* 3 i) 1))))
+         :n-of (fn [i] (aget sites (+ (* 3 i) 2)))}))))
 
 (defn- callees-main
   "the unresolved-callees read (the default verb)"

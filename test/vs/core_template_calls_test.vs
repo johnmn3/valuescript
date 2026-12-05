@@ -10,7 +10,8 @@
    namespace: the names file is read by its byte offsets (vs.toolchain.symtab), so a name is cut out by `.slice`."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.toolchain.wasm :as wasm]
-            [vs.toolchain.symtab :as symtab]))
+            [vs.toolchain.symtab :as symtab])
+  (:refer-clojure :exclude [aget]))
 
 (defn- kernel-file [f]
   (try (slurp (str "src/vs/kernel/wasm/" f)) (catch :default e (slurp (str "vs/src/vs/kernel/wasm/" f)))))
@@ -25,7 +26,7 @@
         nimp (:nimp m) nf (wasm/func-count m)]
     (loop [k 0 out []]
       (if (< k (:n names))
-        (let [f (vs.core/aget (:idx names) k) nm (.slice (:bytes names) (vs.core/aget (:at names) k) (vs.core/aget (:end names) k))]
+        (let [f (aget (:idx names) k) nm (.slice (:bytes names) (aget (:at names) k) (aget (:end names) k))]
           (recur (+ k 1)
                  (if (and (>= f nimp) (< f nf) (.startsWith nm "vs.core/")
                           (= 3 (- (wasm/body-end m f) (wasm/body-start m f)))

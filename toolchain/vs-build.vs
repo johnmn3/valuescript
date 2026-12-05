@@ -39,7 +39,8 @@
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.text :as text]
             [vs.file :as file]
-            [vs.main.help :as help]))
+            [vs.main.help :as help])
+  (:refer-clojure :exclude [aget]))
 
 (defn- fail [msg] (binding [*out* *err*] (println msg)) (System/exit 1))
 
@@ -169,7 +170,7 @@
   "the stale set by file: [[kind source count] …] sorted by source (a record no tree record names: source `None`)"
   [tree check-text py?]
   (let [[names srcs] (record-sources (str tree "/records"))
-        tab (mp/name-table (vs.core/aget names 0) (mp/buf-n names))
+        tab (mp/name-table (aget names 0) (mp/buf-n names))
         eve (let [t (file/read-file (str tree "/toolchain/eve-closure.txt"))]
               (lines-of t))
         stale (stale-names check-text py?)
@@ -439,7 +440,7 @@
                                           wa (get prev (second a) 0.0) wc (get prev (second c) 0.0)]
                                       (or (> wa wc) (and (not (< wa wc)) (> (mp/file-size (first a)) (mp/file-size (first c)))))))
                           (count files))
-        order (mapv (fn [k] (nth files (vs.core/aget o k))) (range (count files)))
+        order (mapv (fn [k] (nth files (aget o k))) (range (count files)))
         rows (atom [])]
     (mp/mkdir! sroot)
     (doseq [[srcpath logical base] order] (prepare-dump! (str sroot "/" (stem-of base)) srcpath logical base))
@@ -1487,7 +1488,7 @@
         walls (probe-walls! work)
         per (mp/plan2 work jobs (str work "/plan2.json") rf (fn [stem] (get walls stem)))
         plan-s (secs t)
-        names (vec (mapcat (fn [p] (let [fi (:fi p)] (map (fn [q] (vs.core/aget (:names fi) q)) (range (:n fi))))) per))
+        names (vec (mapcat (fn [p] (let [fi (:fi p)] (map (fn [q] (aget (:names fi) q)) (range (:n fi))))) per))
         t (now-s)
         results (run2! vsdir work (str work "/plan2.json") builder jobs minter)
         _ (merge2! vsdir out-root names results minter)

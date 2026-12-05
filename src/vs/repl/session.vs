@@ -17,7 +17,8 @@
             [vs.repl.eval :as ev]
             [vs.repl.print :as pr]
             [vs.repl.read :as rd]
-            [vs.repl.vocab :as vocab]))
+            [vs.repl.vocab :as vocab])
+  (:refer-clojure :exclude [bytes]))
 
 ;; ── the instance's namespaces, journal, classpath ───────────────────────────────────────────────────────────
 
@@ -148,14 +149,14 @@
   (let [[len lvl _] (print-opts)]
     (loop [xs (seq xs) parts [] used 0]
       (if (nil? xs)
-        [(apply vs.core/bytes parts) false]
+        [(apply bytes parts) false]
         (let [sep (if (= 0 (count parts)) "" " ")
               left (if (nil? room) nil (- room used (.-length sep)))]
           (if (and left (< left 0))
-            [(apply vs.core/bytes parts) true]
+            [(apply bytes parts) true]
             (let [[t cut] (pr/render* (first xs) len lvl left readably?)]
               (if cut
-                [(apply vs.core/bytes (conj parts sep t)) true]
+                [(apply bytes (conj parts sep t)) true]
                 (recur (next xs) (conj parts sep t) (+ used (.-length sep) (.-length t)))))))))))
 
 (defn- out-values!

@@ -20,7 +20,8 @@
   (:require [System :as System] [vs.toolchain.seal :as st]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b]
-            [vs.file :as file]))
+            [vs.file :as file])
+  (:refer-clojure :exclude [aget aset int-array]))
 
 (defn- die [msg] (println (str "symtab: " msg)) (System/exit 2))
 
@@ -65,9 +66,9 @@
    dispatcher · none · program-leg (a code past 4 has no name, and prints as its number after them)"
   [[3 "call-by-name"] [4 "call-direct"] [2 "dispatcher"] [0 "none"] [1 "program-leg"]])
 
-(defn- zeroed [n] (let [a (vs.core/int-array n)] (loop [i 0] (when (< i n) (vs.core/aset a i 0) (recur (+ i 1)))) a))
+(defn- zeroed [n] (let [a (int-array n)] (loop [i 0] (when (< i n) (aset a i 0) (recur (+ i 1)))) a))
 
-(defn- bump [a i] (vs.core/aset a i (+ (vs.core/aget a i) 1)))
+(defn- bump [a i] (aset a i (+ (aget a i) 1)))
 
 (defn stats [path]
   (let [t (table-or-die path) n (:nrows t)
@@ -81,12 +82,12 @@
             (when (= 2 (rem (quot f 2) 4)) (bump member 0))
             (when (= 0 (rem (quot f 8) 2)) (bump member 1))))
         (recur (+ r 1))))
-    (let [named (map (fn [e] (str (second e) " " (vs.core/aget binds (first e)))) (filter (fn [e] (> (vs.core/aget binds (first e)) 0)) bind-order))
-          other (map (fn [c] (str c " " (vs.core/aget binds c))) (filter (fn [c] (> (vs.core/aget binds c) 0)) (range 5 256)))]
+    (let [named (map (fn [e] (str (second e) " " (aget binds (first e)))) (filter (fn [e] (> (aget binds (first e)) 0)) bind-order))
+          other (map (fn [c] (str c " " (aget binds c))) (filter (fn [c] (> (aget binds c) 0)) (range 5 256)))]
       (println (str "SYMTAB-STATS: rows " n " ("
-                    (apply str (interpose " · " (map (fn [k] (str (tab/kind-name k) " " (vs.core/aget kinds k))) (range 1 9))))
+                    (apply str (interpose " · " (map (fn [k] (str (tab/kind-name k) " " (aget kinds k))) (range 1 9))))
                     ") · alias " (image-u32 t 24) " · legs " (apply str (interpose " · " (concat named other)))
-                    " · sig-source=default " (vs.core/aget member 0) " (I8) · origin=pair " (vs.core/aget member 1)
+                    " · sig-source=default " (aget member 0) " (I8) · origin=pair " (aget member 1)
                     " · flags " (st/flag-names (image-u32 t 8)) " · " (image-u32 t 12) " B")))))
 
 (defn flags

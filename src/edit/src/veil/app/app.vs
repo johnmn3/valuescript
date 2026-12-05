@@ -9,7 +9,8 @@
             [vs.nexus :as nx]
             [veil.app.tabs :as tabs]
             [veil.app.highlight :as highlight]
-            [veil.app.theme :as theme]))
+            [veil.app.theme :as theme])
+  (:refer-clojure :exclude [aget]))
 
 ;; ── Nexus Actions (pure: state → effects) ──────────────────────
 
@@ -405,7 +406,7 @@
         cursor-line (loop [i 0 pos 0]
                       (if (>= i (.-length lines))
                         (.-length lines)
-                        (let [line-len (.-length (vs.core/aget lines i))]
+                        (let [line-len (.-length (aget lines i))]
                           (if (>= (+ pos line-len) cursor-pos)
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
@@ -428,7 +429,7 @@
                :data-testid "content"}
           (for [i (range viewport-start viewport-end)]
             [:div {:replicant/key i}
-              (editor-line (vs.core/aget lines i) (inc i) cursor-line lang file-path)])]]]))
+              (editor-line (aget lines i) (inc i) cursor-line lang file-path)])]]]))
 
 ;; ── Tab bar view ──────────────────────────────────────────────
 
@@ -514,14 +515,14 @@
         cursor-line (loop [i 0 pos 0]
                       (if (>= i (.-length lines))
                         (.-length lines)
-                        (let [line-len (.-length (vs.core/aget lines i))]
+                        (let [line-len (.-length (aget lines i))]
                           (if (>= (+ pos line-len) cursor-pos)
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
         cursor-col (loop [i 0 pos 0]
                      (if (>= i (.-length lines))
                        1
-                       (let [line-len (.-length (vs.core/aget lines i))]
+                       (let [line-len (.-length (aget lines i))]
                          (if (>= (+ pos line-len) cursor-pos)
                            (inc (- cursor-pos pos))
                            (recur (inc i) (+ pos line-len 1))))))

@@ -10,7 +10,8 @@
    0x01). Loops over bytes carry integers only: a persistent collection costs kilobytes an operation on this runtime.
    The modules are read by vs.toolchain.wasm, the files by vs.file."
   (:require [vs.toolchain.wasm :as wasm]
-            [vs.file :as file]))
+            [vs.file :as file])
+  (:refer-clojure :exclude [aget alength aset int-array make-array]))
 
 ;; ── bytes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -25,7 +26,7 @@
     t))
 
 (def byte-state (atom nil))   ;; [the byte table, 4,096 zero bytes], set once by `init-bytes!`
-(def byte-strs (vs.core/make-array 256))   ;; the 256 one-byte strings, filled once by `init-bytes!` (an `aget` where a `subs` costs ~126 B)
+(def byte-strs (make-array 256))   ;; the 256 one-byte strings, filled once by `init-bytes!` (an `aget` where a `subs` costs ~126 B)
 
 (defn init-bytes!
   "builds the byte table, the one-byte strings and a block of zeros"
@@ -33,11 +34,11 @@
   (let [t (byte-table)
         z (__vs-rt-strleaf 4096)
         zb (.slice t 0 1)]
-    (loop [b 0] (when (< b 256) (vs.core/aset byte-strs b (.slice t b (inc b))) (recur (inc b))))
+    (loop [b 0] (when (< b 256) (aset byte-strs b (.slice t b (inc b))) (recur (inc b))))
     (loop [p 0] (when (< p 4096) (__vs-rt-strput z p zb) (recur (inc p))))
     (reset! byte-state [t z])))
 
-(defn byte-str [b] (vs.core/aget byte-strs b))
+(defn byte-str [b] (aget byte-strs b))
 
 (defn put8
   "writes byte b at p of the leaf buf; the next position"
@@ -149,8 +150,8 @@
 (defn sort-indices
   "the indices 0..n-1 in the order (before? i j) puts them (a stable merge sort over two int-arrays) -> an int-array"
   [before? n]
-  (let [a (vs.core/int-array n) b (vs.core/int-array n)]
-    (loop [i 0] (when (< i n) (vs.core/aset a i i) (recur (inc i))))
+  (let [a (int-array n) b (int-array n)]
+    (loop [i 0] (when (< i n) (aset a i i) (recur (inc i))))
     (loop [src a dst b w 1]
       (if (>= w n)
         src
@@ -159,9 +160,9 @@
                 (let [mid (lesser (+ lo w) n) hi (lesser (+ lo (* 2 w)) n)]
                   (loop [i lo j mid k lo]
                     (when (< k hi)
-                      (if (and (< j hi) (or (>= i mid) (before? (vs.core/aget src j) (vs.core/aget src i))))
-                        (do (vs.core/aset dst k (vs.core/aget src j)) (recur i (inc j) (inc k)))
-                        (do (vs.core/aset dst k (vs.core/aget src i)) (recur (inc i) j (inc k))))))
+                      (if (and (< j hi) (or (>= i mid) (before? (aget src j) (aget src i))))
+                        (do (aset dst k (aget src j)) (recur i (inc j) (inc k)))
+                        (do (aset dst k (aget src i)) (recur (inc i) j (inc k))))))
                   (recur hi))))
             (recur dst src (* 2 w)))))))
 
@@ -171,7 +172,7 @@
   (let [n (count v)]
     (if (< n 2)
       v
-      (let [o (sort-indices (fn [i j] (before? (nth v i) (nth v j))) n)] (mapv (fn [k] (nth v (vs.core/aget o k))) (range n))))))
+      (let [o (sort-indices (fn [i j] (before? (nth v i) (nth v j))) n)] (mapv (fn [k] (nth v (aget o k))) (range n))))))
 
 (defn sort-strings [v] (sort-by-index (fn [x y] (< (cmp-bytes x y) 0)) v))
 
@@ -191,15 +192,15 @@
   [ks]
   (let [n (count ks)
         size (loop [z 16] (if (< z (* 2 n)) (recur (* 2 z)) z))
-        slots (vs.core/int-array size)
-        prev (vs.core/int-array (+ n 1))]
+        slots (int-array size)
+        prev (int-array (+ n 1))]
     (loop [i 0]
       (when (< i n)
         (let [k (nth ks i)]
           (loop [j (mod (str-hash k) size)]
-            (let [v (vs.core/aget slots j)]
-              (cond (= v 0) (vs.core/aset slots j (inc i))
-                    (= (nth ks (dec v)) k) (do (vs.core/aset prev i v) (vs.core/aset slots j (inc i)))
+            (let [v (aget slots j)]
+              (cond (= v 0) (aset slots j (inc i))
+                    (= (nth ks (dec v)) k) (do (aset prev i v) (aset slots j (inc i)))
                     :else (recur (mod (inc j) size)))))
           (recur (inc i)))))
     {:keys ks :slots slots :size size :prev prev}))
@@ -209,7 +210,7 @@
   [ix k]
   (let [size (:size ix) slots (:slots ix) ks (:keys ix)]
     (loop [j (mod (str-hash k) size)]
-      (let [v (vs.core/aget slots j)]
+      (let [v (aget slots j)]
         (cond (= v 0) -1
               (= (nth ks (dec v)) k) (dec v)
               :else (recur (mod (inc j) size)))))))
@@ -219,7 +220,7 @@
   [ix k]
   (let [prev (:prev ix)]
     (loop [pos (str-pos ix k) out ()]
-      (if (< pos 0) out (recur (dec (vs.core/aget prev pos)) (cons pos out))))))
+      (if (< pos 0) out (recur (dec (aget prev pos)) (cons pos out))))))
 
 ;; ── JSON: read the inputs, write the manifest ─────────────────────────────────────────────────────────────────────
 
@@ -431,14 +432,14 @@
        :mem (some (fn [x] (when (= 2 (:kind x)) [(range-text s (:module x)) (range-text s (:name x)) 2 (:flags x) (:min x) (:max x)])) imports)
        :globals (mapv (fn [g] (let [r (wasm/global-range m g)] [(range-text s r) (global-refs? s (first r) (second r))])) (range (:nglobals m)))
        ;; the export table's six slots an export: name start, name end, kind, index, entry start, entry end
-       :exports (mapv (fn [i] [(wasm/export-name m i) (vs.core/aget xs (+ (* 6 i) 2)) (vs.core/aget xs (+ (* 6 i) 3))]) (range (:nexports m)))
+       :exports (mapv (fn [i] [(wasm/export-name m i) (aget xs (+ (* 6 i) 2)) (aget xs (+ (* 6 i) 3))]) (range (:nexports m)))
        :tags (if tags (read-tags s (first tags)) [])})))
 
 (defn n-imports [m] (count (:imports m)))
-(defn n-bodies [m] (quot (vs.core/alength (:bodies m)) 3))
-(defn func-type "the type of body d" [m d] (vs.core/aget (:ftypes m) (+ (n-imports m) d)))
-(defn body-start "past body d's size: its locals" [m d] (vs.core/aget (:bodies m) (+ (* 3 d) 1)))
-(defn body-end [m d] (vs.core/aget (:bodies m) (+ (* 3 d) 2)))
+(defn n-bodies [m] (quot (alength (:bodies m)) 3))
+(defn func-type "the type of body d" [m d] (aget (:ftypes m) (+ (n-imports m) d)))
+(defn body-start "past body d's size: its locals" [m d] (aget (:bodies m) (+ (* 3 d) 1)))
+(defn body-end [m d] (aget (:bodies m) (+ (* 3 d) 2)))
 (defn body "body d's bytes, its locals first" [m d] (.slice (:bytes m) (body-start m d) (body-end m d)))
 (defn code-start "past body d's locals, in the module" [m d] (wasm/code-start (:wasm m) (+ (n-imports m) d)))
 
@@ -485,8 +486,8 @@
   [m d f]
   (let [s (:bytes m) a (body-start m d) b (body-end m d)
         out (leaf (+ 16 (* 3 (- b a))))
-        at (vs.core/int-array 2)]   ; [the next byte of s to copy, the next position of out]
-    (vs.core/aset at 0 a)
+        at (int-array 2)]   ; [the next byte of s to copy, the next position of out]
+    (aset at 0 a)
     (when (nil? (wasm/reduce-sites (:wasm m) (+ (n-imports m) d)
                                 (fn [at kind p]
                                   (let [v (wasm/site-value (:wasm m) kind p) r (f kind v)]
@@ -494,16 +495,16 @@
                                       (or (nil? r) (= r v)) at
                                       (string? r)
                                       (if (= (.charCodeAt s (dec p)) 35)
-                                        (do (vs.core/aset at 1 (put-str out (span out (vs.core/aget at 1) s (vs.core/aget at 0) (dec p)) r)) (vs.core/aset at 0 (wasm/leb-end s p)) at)
+                                        (do (aset at 1 (put-str out (span out (aget at 1) s (aget at 0) (dec p)) r)) (aset at 0 (wasm/leb-end s p)) at)
                                         (throw (ex-info (str "bake: global.set " v " cannot be const-inlined") {})))
                                       :else
-                                      (let [o (span out (vs.core/aget at 1) s (vs.core/aget at 0) p)]
-                                        (vs.core/aset at 1 (if (or (= kind :i32) (= kind :blocktype)) (put-sleb out o r) (put-uleb out o r)))
-                                        (vs.core/aset at 0 (wasm/leb-end s p))
+                                      (let [o (span out (aget at 1) s (aget at 0) p)]
+                                        (aset at 1 (if (or (= kind :i32) (= kind :blocktype)) (put-sleb out o r) (put-uleb out o r)))
+                                        (aset at 0 (wasm/leb-end s p))
                                         at))))
                                 at))
       (throw (ex-info (str "bake: " (:label m) " body " d " does not walk to its end") {})))
-    (.slice out 0 (span out (vs.core/aget at 1) s (vs.core/aget at 0) b))))
+    (.slice out 0 (span out (aget at 1) s (aget at 0) b))))
 
 ;; ── the inputs, and THE INTERN LAYOUT REPAIR ──────────────────────────────────────────────────────────────────────
 
@@ -1933,16 +1934,16 @@
                                   (some (fn [e] (when (= (first e) b) (second e))) near-blanks)))
                         (range nb))
             near-twins (set (filter (fn [d] (let [k (nth twins d)] (and (some? k) (contains? near k)))) (range nb)))
-            indeg (let [a (vs.core/int-array nb) seen (vs.core/int-array nb)]
+            indeg (let [a (int-array nb) seen (int-array nb)]
                     (loop [d 0]
                       (when (< d nb)
                         (doseq [v (calls-in vs1 d)]
                           (let [t (- v nimp)]
-                            (when (and (>= t 0) (not= (vs.core/aget seen t) (inc d)))
-                              (vs.core/aset seen t (inc d)) (vs.core/aset a t (inc (vs.core/aget a t))))))
+                            (when (and (>= t 0) (not= (aget seen t) (inc d)))
+                              (aset seen t (inc d)) (aset a t (inc (aget a t))))))
                         (recur (inc d))))
                     a)
-            scans (vec (filter (fn [s] (and (= (member-params c (+ nimp s)) 1) (= (vs.core/aget indeg s) 1) (nil? (nth twins s))
+            scans (vec (filter (fn [s] (and (= (member-params c (+ nimp s)) 1) (= (aget indeg s) 1) (nil? (nth twins s))
                                             (some (fn [v] (contains? near-twins (- v nimp))) (calls-in vs1 s))))
                                (range nb)))]
         (when (= (count scans) 1)
@@ -2002,7 +2003,7 @@
   (loop [p p scale 1 v 0]
     (let [b (.charCodeAt s p)]
       (if (< b 128)
-        (do (vs.core/aset a k (+ v (* b scale))) (inc p))
+        (do (aset a k (+ v (* b scale))) (inc p))
         (recur (inc p) (* scale 128) (+ v (* (- b 128) scale)))))))
 
 (defn- scan-into
@@ -2017,31 +2018,31 @@
         :else
         (let [op (.charCodeAt s p)
               e (cond (or (= op 16) (= op 210) (and (>= op 32) (<= op 36))) (uleb-into imms k s (inc p))
-                      (= op 65) (do (vs.core/aset imms k (wasm/sleb s (inc p))) (wasm/leb-end s (inc p)))
-                      (and (>= op 69) (<= op 196)) (do (vs.core/aset imms k 0) (inc p))
-                      :else (do (vs.core/aset imms k 0) (step s p)))]
-          (vs.core/aset ops k op)
-          (vs.core/aset ends k e)
+                      (= op 65) (do (aset imms k (wasm/sleb s (inc p))) (wasm/leb-end s (inc p)))
+                      (and (>= op 69) (<= op 196)) (do (aset imms k 0) (inc p))
+                      :else (do (aset imms k 0) (step s p)))]
+          (aset ops k op)
+          (aset ends k e)
           (recur e (inc k) (cond (or (= op 2) (= op 3) (= op 4) (= op 31)) (inc depth) (= op 11) (dec depth) :else depth)))))))
 
 (defn scan-pair
-  "every pair body scanned once into three flat arrays — body d's instructions at slots [(vs.core/aget at d), (vs.core/aget at (inc
+  "every pair body scanned once into three flat arrays — body d's instructions at slots [(aget at d), (aget at (inc
    d))) — with the per-body flags the passes over them share -> {:op :imm :end :at :bad (1: the body does not decode)
    :prod :cut :mark :frames :cand}"
   [vs1]
   (let [nb (n-bodies vs1) cap (- (body-end vs1 (dec nb)) (body-start vs1 0))
-        ops (vs.core/int-array cap) imms (vs.core/int-array cap) ends (vs.core/int-array cap) at (vs.core/int-array (inc nb)) bad (vs.core/int-array nb)
+        ops (int-array cap) imms (int-array cap) ends (int-array cap) at (int-array (inc nb)) bad (int-array nb)
         longest (loop [d 0 k 0 top 0]
-                  (vs.core/aset at d k)
+                  (aset at d k)
                   (if (= d nb)
                     top
                     (let [k2 (try (scan-into ops imms ends k (body vs1 d) (- (code-start vs1 d) (body-start vs1 d))) (catch :default e -1))]
                       (if (< k2 0)
-                        (do (vs.core/aset bad d 1) (recur (inc d) k top))
+                        (do (aset bad d 1) (recur (inc d) k top))
                         (recur (inc d) k2 (if (> (- k2 k) top) (- k2 k) top))))))]
     {:op ops :imm imms :end ends :at at :bad bad
-     :prod (vs.core/int-array longest) :cut (vs.core/int-array longest) :mark (vs.core/int-array longest) :frames (vs.core/int-array (inc longest))
-     :cand (vs.core/int-array 65536)}))
+     :prod (int-array longest) :cut (int-array longest) :mark (int-array longest) :frames (int-array (inc longest))
+     :cand (int-array 65536)}))
 
 (defn plan-scan
   "the pair's bodies scanned (the walk: each instruction's op, immediate and end; a body that does not decode is :bad)
@@ -2052,7 +2053,7 @@
 (defn- start-of
   "where instruction k of the body scanned from slot base starts (cs: past its locals)"
   [ends base cs k]
-  (if (= k 0) cs (vs.core/aget ends (+ base (dec k)))))
+  (if (= k 0) cs (aget ends (+ base (dec k)))))
 
 ;; ── every body of the cut, in function-index order past the imports ───────────────────────────────────────────────
 
@@ -2062,8 +2063,8 @@
 (defn- vs1-import-targets
   "each pair import's index in the cut, or -2 where the index map refuses it (the refusal is raised at a call site)"
   [c]
-  (let [nimp (n-imports (:vs1 c)) out (vs.core/int-array nimp)]
-    (loop [i 0] (when (< i nimp) (vs.core/aset out i (try (map-vs1-func c i) (catch :default e -2))) (recur (inc i))))
+  (let [nimp (n-imports (:vs1 c)) out (int-array nimp)]
+    (loop [i 0] (when (< i nimp) (aset out i (try (map-vs1-func c i) (catch :default e -2))) (recur (inc i))))
     out))
 
 (defn- emit-vs1-body
@@ -2075,25 +2076,25 @@
   (let [w (:scan c) ops (:op w) imms (:imm w) ends (:end w)
         targets (:targets x) remap (:remap x) lo (:lo x) hi (:hi x)
         nimp (n-imports (:vs1 c)) off (+ (:n-kept c) (:w c))
-        base (vs.core/aget (:at w) d) n (- (vs.core/aget (:at w) (inc d)) base) cs (- (code-start (:vs1 c) d) (body-start (:vs1 c) d)) len (.-length s)
+        base (aget (:at w) d) n (- (aget (:at w) (inc d)) base) cs (- (code-start (:vs1 c) d) (body-start (:vs1 c) d)) len (.-length s)
         out (leaf (+ 16 (* 5 len)))]
     ;; cur: the first byte of s not yet copied to out (at o)
     (loop [k 0 cur 0 o 0]
       (if (= k n)
         (.slice out 0 (if (< cur len) (span out o s cur len) o))
-        (let [b (+ base k) op (vs.core/aget ops b)]
+        (let [b (+ base k) op (aget ops b)]
           (cond
             (or (= op 16) (= op 210))
-            (let [v (vs.core/aget imms b)
-                  t (if (>= v nimp) (+ (- v nimp) off) (let [t (vs.core/aget targets v)] (if (= t -2) (map-vs1-func c v) t)))]
+            (let [v (aget imms b)
+                  t (if (>= v nimp) (+ (- v nimp) off) (let [t (aget targets v)] (if (= t -2) (map-vs1-func c v) t)))]
               (if (= t v)
                 (recur (inc k) cur o)
-                (recur (inc k) (vs.core/aget ends b) (put-uleb out (span out o s cur (inc (start-of ends base cs k))) t))))
+                (recur (inc k) (aget ends b) (put-uleb out (span out o s cur (inc (start-of ends base cs k))) t))))
             (= op 65)
-            (let [v (vs.core/aget imms b) t (if (and (>= v lo) (<= v hi)) (get remap v) nil)]
+            (let [v (aget imms b) t (if (and (>= v lo) (<= v hi)) (get remap v) nil)]
               (if (or (nil? t) (= t v))
                 (recur (inc k) cur o)
-                (recur (inc k) (vs.core/aget ends b) (put-sleb out (span out o s cur (inc (start-of ends base cs k))) t))))
+                (recur (inc k) (aget ends b) (put-sleb out (span out o s cur (inc (start-of ends base cs k))) t))))
             :else (recur (inc k) cur o)))))))
 
 (defn- rewrite-vs1
@@ -2104,43 +2105,43 @@
         targets (vs1-import-targets c)
         remap (:remap c) lo (if (empty? remap) 0 (reduce min (keys remap))) hi (if (empty? remap) -1 (reduce max (keys remap)))
         x {:targets targets :remap remap :lo lo :hi hi}
-        redirect-of (let [m (vs.core/int-array nb)]
+        redirect-of (let [m (int-array nb)]
                       (loop [k 0] (when (< k (count (:redirects c)))
-                                    (let [d (first (nth (:redirects c) k))] (when (= (vs.core/aget m d) 0) (vs.core/aset m d (inc k))))
+                                    (let [d (first (nth (:redirects c) k))] (when (= (aget m d) 0) (aset m d (inc k))))
                                     (recur (inc k))))
                       m)]
-    (let [out (vs.core/make-array nb) bad (:bad (:scan c))]
+    (let [out (make-array nb) bad (:bad (:scan c))]
       (loop [d 0]
         (if (= d nb)
           [out 0 0 0]
-          (let [r (vs.core/aget redirect-of d)]
+          (let [r (aget redirect-of d)]
             (if (> r 0)
-              (do (vs.core/aset out d (redirect-body (nth (:redirects c) (dec r)))) (recur (inc d)))
+              (do (aset out d (redirect-body (nth (:redirects c) (dec r)))) (recur (inc d)))
               (let [s (body vs1 d)]
-                (when (= (vs.core/aget bad d) 1) (fail (str "pair body " d " does not decode — the walk refuses it")))
-                (vs.core/aset out d (emit-vs1-body c x d s))
+                (when (= (aget bad d) 1) (fail (str "pair body " d " does not decode — the walk refuses it")))
+                (aset out d (emit-vs1-body c x d s))
                 (recur (inc d))))))))))
 
 (defn array-of
   "the items of arrays, one after another, in one array (a string a list or vector holds is sealed by a sha256 of its
    bytes, and one past 8,192 B is refused: bodies ride arrays)"
   [parts]
-  (let [a (vs.core/make-array (reduce + 0 (map vs.core/alength parts)))]
+  (let [a (make-array (reduce + 0 (map alength parts)))]
     (loop [k 0 ps (seq parts)]
       (if ps
-        (let [x (first ps) n (vs.core/alength x)]
-          (loop [i 0] (when (< i n) (vs.core/aset a (+ k i) (vs.core/aget x i)) (recur (inc i))))
+        (let [x (first ps) n (alength x)]
+          (loop [i 0] (when (< i n) (aset a (+ k i) (aget x i)) (recur (inc i))))
           (recur (+ k n) (next ps)))
         a))))
 
 (defn- rewrite-module
   "the bodies of module m at body indices ds (a seq) through f -> an array"
   [m ds f]
-  (let [out (vs.core/make-array (count ds))]
-    (loop [ds (seq ds) k 0] (when ds (vs.core/aset out k (rewrite-body m (first ds) f)) (recur (next ds) (inc k))))
+  (let [out (make-array (count ds))]
+    (loop [ds (seq ds) k 0] (when ds (aset out k (rewrite-body m (first ds) f)) (recur (next ds) (inc k))))
     out))
 
-(defn- array-of-seq [xs] (let [a (vs.core/make-array (count xs))] (loop [xs (seq xs) k 0] (when xs (vs.core/aset a k (first xs)) (recur (next xs) (inc k)))) a))
+(defn- array-of-seq [xs] (let [a (make-array (count xs))] (loop [xs (seq xs) k 0] (when xs (aset a k (first xs)) (recur (next xs) (inc k)))) a))
 
 (defn- rewrite-closures
   "the kernel closure's bodies, then the runtime closure's -> [kernel runtime] (lists)"
@@ -2183,7 +2184,7 @@
    stub per surviving host leg, the synthesized ones -> :out-bodies (an array) :raw-use {:sites :bodies :unboxes}"
   [c vs1 closures wats]
   (let [trap (join-bytes [no-locals unreachable-op end-op])
-        traps (let [a (vs.core/make-array (count (:trap-legs c)))] (loop [k 0] (when (< k (vs.core/alength a)) (vs.core/aset a k trap) (recur (inc k)))) a)]
+        traps (let [a (make-array (count (:trap-legs c)))] (loop [k 0] (when (< k (alength a)) (aset a k trap) (recur (inc k)))) a)]
     (assoc c :out-bodies (array-of (concat [(first vs1)] closures wats
                                            [traps (array-of-seq (map first (:dispatch-bodies c)))
                                             (array-of-seq (map first (:const-bodies c)))]))
@@ -2210,13 +2211,13 @@
    TRIP!<name> keeps its index"
   [trips]
   (let [n (loop [i 0 t 6]
-            (if (= i (vs.core/alength trips)) t
-                (let [r (vs.core/aget trips i)] (recur (inc i) (+ t 8 (sleb-len (first r)) (uleb-len (nth r 2)))))))
+            (if (= i (alength trips)) t
+                (let [r (aget trips i)] (recur (inc i) (+ t 8 (sleb-len (first r)) (uleb-len (nth r 2)))))))
         b (leaf n)
         p (loop [i 0 p (put8 b 0 0)]
-            (if (= i (vs.core/alength trips))
+            (if (= i (alength trips))
               p
-              (let [r (vs.core/aget trips i)
+              (let [r (aget trips i)
                     p (put-sleb b (put8 b (put8 b (put8 b p 32) 0) 65) (first r))
                     p (put-uleb b (put8 b (put8 b (put8 b (put8 b p 70) 4) 64) 16) (nth r 2))]
                 (recur (inc i) (put8 b p 11)))))]
@@ -2233,10 +2234,10 @@
   (let [vs1 (:vs1 c) off (+ (:n-kept c) (:w c)) ob (:out-bodies c)
         types (vec (mapcat (fn [k] (:types (get c k))) [:vs1 :kn :rt :bt :slab-io :vars :program-runtime :closures :mesh]))
         ty-void (count types)
-        rep (+ off (vs.core/alength ob))
+        rep (+ off (alength ob))
         named (vec (filter (fn [r] (> (.-length (second r)) 0)) (:interned c)))
-        trips (let [a (vs.core/make-array (count named))]
-                (loop [k 0] (when (< k (vs.core/alength a)) (let [r (nth named k)] (vs.core/aset a k [(first r) (second r) (+ rep 2 k)])) (recur (inc k))))
+        trips (let [a (make-array (count named))]
+                (loop [k 0] (when (< k (alength a)) (let [r (nth named k)] (aset a k [(first r) (second r) (+ rep 2 k)])) (recur (inc k))))
                 a)
         trap-at (- (:trap-base c) off)
         throws (loop [r 0 legs (seq (:trap-legs c)) out []]
@@ -2245,17 +2246,17 @@
                          ni (if (and (= mod "h") (not= nm "V") (not= nm "Y")) 1 0)
                          np (.charCodeAt (nth (:types vs1) (nth im 3)) 1)]
                      (if (> np ni)
-                       (do (vs.core/aset ob (+ trap-at r) (join-bytes [no-locals (local-get ni) (call-op rep) unreachable-op end-op]))
+                       (do (aset ob (+ trap-at r) (join-bytes [no-locals (local-get ni) (call-op rep) unreachable-op end-op]))
                            (recur (inc r) (next legs) out))
-                       (do (vs.core/aset ob (+ trap-at r) (throw-body 0))
+                       (do (aset ob (+ trap-at r) (throw-body 0))
                            (recur (inc r) (next legs) (conj out [(+ trap-at r) (let [code (str mod "." nm)] (get (:legs c) code code))])))))
                    out))
         etl nil ;; :interpreter module retired (convergence step 2); its TRIP export is gone
         throws (if etl (conj throws [(- (map-wat-func c "interpreter" etl) off) "vs.jit/emit-top-level"]) throws)
-        bodies (let [a (vs.core/make-array (+ 2 (vs.core/alength trips)))]
-                 (vs.core/aset a 0 [(name-dispatcher trips) (inc ty-void)])
-                 (vs.core/aset a 1 [(throw-body 0) ty-void])
-                 (loop [k 0] (when (< k (vs.core/alength trips)) (vs.core/aset a (+ k 2) [(throw-body (first (vs.core/aget trips k))) ty-void]) (recur (inc k))))
+        bodies (let [a (make-array (+ 2 (alength trips)))]
+                 (aset a 0 [(name-dispatcher trips) (inc ty-void)])
+                 (aset a 1 [(throw-body 0) ty-void])
+                 (loop [k 0] (when (< k (alength trips)) (aset a (+ k 2) [(throw-body (first (aget trips k))) ty-void]) (recur (inc k))))
                  a)]
     (assoc c :types (conj (conj types (bytes-of-ints [96 0 0])) (bytes-of-ints [96 1 127 0]))
              :ty-void ty-void :named-rep rep :named-trips trips :named-bodies bodies :leaf-throws throws)))
@@ -2278,21 +2279,21 @@
    :func-types (an int-array) :n-imported"
   [c]
   (let [vs1 (:vs1 c) imps (:imports vs1) kn (:kn c) rt (:rt c) rt-nimp (n-imports rt)
-        nfun (+ (:n-kept c) (:w c) (vs.core/alength (:out-bodies c)) (vs.core/alength (:named-bodies c)))
-        out (vs.core/int-array nfun)
-        k (reduce (fn [k i] (vs.core/aset out k (nth (nth imps i) 3)) (inc k)) 0 (:kept c))
-        k (reduce (fn [k x] (vs.core/aset out k (map-type c (nth x 3) (nth x 2))) (inc k)) k (:wasi c))
-        k (loop [d 0 k k] (if (= d (n-bodies vs1)) k (do (vs.core/aset out k (func-type vs1 d)) (recur (inc d) (inc k)))))
-        k (reduce (fn [k f] (vs.core/aset out k (map-type c "kernel" (func-type kn f))) (inc k)) k (:kn-included c))
-        k (reduce (fn [k f] (vs.core/aset out k (map-type c "runtime" (func-type rt (- f rt-nimp)))) (inc k)) k (:rt-included c))
+        nfun (+ (:n-kept c) (:w c) (alength (:out-bodies c)) (alength (:named-bodies c)))
+        out (int-array nfun)
+        k (reduce (fn [k i] (aset out k (nth (nth imps i) 3)) (inc k)) 0 (:kept c))
+        k (reduce (fn [k x] (aset out k (map-type c (nth x 3) (nth x 2))) (inc k)) k (:wasi c))
+        k (loop [d 0 k k] (if (= d (n-bodies vs1)) k (do (aset out k (func-type vs1 d)) (recur (inc d) (inc k)))))
+        k (reduce (fn [k f] (aset out k (map-type c "kernel" (func-type kn f))) (inc k)) k (:kn-included c))
+        k (reduce (fn [k f] (aset out k (map-type c "runtime" (func-type rt (- f rt-nimp)))) (inc k)) k (:rt-included c))
         k (reduce (fn [k wat]
                     (let [m (get c (first wat)) lab (second wat)]
-                      (loop [d 0 k k] (if (= d (n-bodies m)) k (do (vs.core/aset out k (map-type c lab (func-type m d))) (recur (inc d) (inc k)))))))
+                      (loop [d 0 k k] (if (= d (n-bodies m)) k (do (aset out k (map-type c lab (func-type m d))) (recur (inc d) (inc k)))))))
                   k [[:bt "boot"] [:slab-io "slab-io"] [:vars "vars"] [:program-runtime "program-runtime"] [:closures "closures"] [:mesh "mesh"]])
-        k (reduce (fn [k i] (vs.core/aset out k (nth (nth imps i) 3)) (inc k)) k (:trap-legs c))
-        k (reduce (fn [k b] (vs.core/aset out k (second b)) (inc k)) k (:dispatch-bodies c))
-        k (reduce (fn [k b] (vs.core/aset out k (second b)) (inc k)) k (:const-bodies c))
-        k (loop [i 0 k k] (if (= i (vs.core/alength (:named-bodies c))) k (do (vs.core/aset out k (second (vs.core/aget (:named-bodies c) i))) (recur (inc i) (inc k)))))]
+        k (reduce (fn [k i] (aset out k (nth (nth imps i) 3)) (inc k)) k (:trap-legs c))
+        k (reduce (fn [k b] (aset out k (second b)) (inc k)) k (:dispatch-bodies c))
+        k (reduce (fn [k b] (aset out k (second b)) (inc k)) k (:const-bodies c))
+        k (loop [i 0 k k] (if (= i (alength (:named-bodies c))) k (do (aset out k (second (aget (:named-bodies c) i))) (recur (inc i) (inc k)))))]
     (when (not= k nfun) (fail (str "function types: " k " of " nfun " functions typed")))
     (assoc c :func-types out :n-imported (+ (:n-kept c) (:w c)))))
 
@@ -2483,14 +2484,14 @@
    :sym-count; the header's binding fields (the digest, the counts, the segment index) are written at emit"
   [c]
   (let [rows0 (:sym-rows c) n (count rows0)
-        keys (vs.core/make-array n) kinds (vs.core/int-array n) ns (vs.core/int-array n)
-        _ (loop [i 0] (when (< i n) (let [r (nth rows0 i)] (vs.core/aset keys i (nth r 0)) (vs.core/aset kinds i (nth r 1)) (vs.core/aset ns i (nth r 2))) (recur (inc i))))
-        order (sort-indices (fn [i j] (let [d (cmp-bytes (vs.core/aget keys i) (vs.core/aget keys j))]
+        keys (make-array n) kinds (int-array n) ns (int-array n)
+        _ (loop [i 0] (when (< i n) (let [r (nth rows0 i)] (aset keys i (nth r 0)) (aset kinds i (nth r 1)) (aset ns i (nth r 2))) (recur (inc i))))
+        order (sort-indices (fn [i j] (let [d (cmp-bytes (aget keys i) (aget keys j))]
                                         (cond (< d 0) true (> d 0) false
-                                              (not= (vs.core/aget kinds i) (vs.core/aget kinds j)) (< (vs.core/aget kinds i) (vs.core/aget kinds j))
-                                              :else (< (vs.core/aget ns i) (vs.core/aget ns j)))))
+                                              (not= (aget kinds i) (aget kinds j)) (< (aget kinds i) (aget kinds j))
+                                              :else (< (aget ns i) (aget ns j)))))
                             n)
-        rows (mapv (fn [k] (nth rows0 (vs.core/aget order k))) (range n))
+        rows (mapv (fn [k] (nth rows0 (aget order k))) (range n))
         _ (loop [i 1]
             (when (< i n)
               (let [a (nth rows (dec i)) b (nth rows i)]
@@ -2501,35 +2502,35 @@
         ;; the pool: each row's key, then its leg name, the first occurrence of a text stored once
         strs (vec (mapcat (fn [r] (if (nth r 7) [(nth r 0) (nth r 7)] [(nth r 0)])) rows))
         prev (:prev (str-index strs))
-        at (vs.core/int-array (count strs))
+        at (int-array (count strs))
         plen (loop [i 0 plen 0]
                (if (= i (count strs))
                  plen
-                 (let [p (vs.core/aget prev i)]
+                 (let [p (aget prev i)]
                    (if (= p 0)
-                     (do (vs.core/aset at i plen) (recur (inc i) (+ plen (.-length (nth strs i)))))
-                     (do (vs.core/aset at i (vs.core/aget at (dec p))) (recur (inc i) plen))))))
-        key-at (vs.core/int-array n) leg-at (vs.core/int-array n)
+                     (do (aset at i plen) (recur (inc i) (+ plen (.-length (nth strs i)))))
+                     (do (aset at i (aget at (dec p))) (recur (inc i) plen))))))
+        key-at (int-array n) leg-at (int-array n)
         _ (loop [ri 0 q 0]
             (when (< ri n)
-              (vs.core/aset key-at ri (vs.core/aget at q))
+              (aset key-at ri (aget at q))
               (if (nth (nth rows ri) 7)
-                (do (vs.core/aset leg-at ri (vs.core/aget at (inc q))) (recur (inc ri) (+ q 2)))
+                (do (aset leg-at ri (aget at (inc q))) (recur (inc ri) (+ q 2)))
                 (recur (inc ri) (inc q)))))
         ;; the alias entries: at most a key's length of them per row
         cap (loop [ri 0 t 0] (if (= ri n) t (recur (inc ri) (+ t 2 (.-length (nth (nth rows ri) 0))))))
-        a-bytes (vs.core/make-array cap) a-ri (vs.core/int-array cap) a-o (vs.core/int-array cap) a-l (vs.core/int-array cap)
+        a-bytes (make-array cap) a-ri (int-array cap) a-o (int-array cap) a-l (int-array cap)
         na (loop [ri 0 k 0]
              (if (= ri n)
                k
                (let [r (nth rows ri) key (nth r 0)]
                  (if (and (or (= (nth r 1) 1) (= (nth r 1) 2)) (starts-with? key "vs."))
-                   (recur (inc ri) (reduce (fn [k sp] (vs.core/aset a-o k (nth sp 0)) (vs.core/aset a-l k (nth sp 1)) (vs.core/aset a-ri k ri)
-                                             (vs.core/aset a-bytes k (.slice key (nth sp 0) (+ (nth sp 0) (nth sp 1)))) (inc k))
+                   (recur (inc ri) (reduce (fn [k sp] (aset a-o k (nth sp 0)) (aset a-l k (nth sp 1)) (aset a-ri k ri)
+                                             (aset a-bytes k (.slice key (nth sp 0) (+ (nth sp 0) (nth sp 1)))) (inc k))
                                            k (alias-spans key)))
                    (recur (inc ri) k)))))
-        a-order (sort-indices (fn [i j] (let [d (cmp-bytes (vs.core/aget a-bytes i) (vs.core/aget a-bytes j))]
-                                          (if (not= d 0) (< d 0) (< (vs.core/aget a-ri i) (vs.core/aget a-ri j)))))
+        a-order (sort-indices (fn [i j] (let [d (cmp-bytes (aget a-bytes i) (aget a-bytes j))]
+                                          (if (not= d 0) (< d 0) (< (aget a-ri i) (aget a-ri j)))))
                               na)
         rows-off 192 alias-off (+ 192 (* 24 n)) pool-off (+ alias-off (* 8 na))
         size (* 16 (quot (+ pool-off plen 15) 16))
@@ -2543,18 +2544,18 @@
     (loop [i 0]
       (when (< i n)
         (let [r (nth rows i) o (+ rows-off (* 24 i)) fi (nth r 3) leg (nth r 7)
-              ti (if (>= fi 0) (vs.core/aget ftypes fi) 65535)]
-          (put-i32 img o (vs.core/aget key-at i)) (put-u16 img (+ o 4) (.-length (nth r 0))) (put8 img (+ o 6) (nth r 1))
+              ti (if (>= fi 0) (aget ftypes fi) 65535)]
+          (put-i32 img o (aget key-at i)) (put-u16 img (+ o 4) (.-length (nth r 0))) (put8 img (+ o 6) (nth r 1))
           (put8 img (+ o 7) (bit-and (nth r 2) 255)) (put-i32 img (+ o 8) fi) (put-u16 img (+ o 12) ti)
           (put8 img (+ o 14) (bit-and (if leg (.-length leg) (if (= ti 65535) 0 (type-params (nth types ti)))) 255))
-          (put8 img (+ o 15) (nth r 4)) (put-i32 img (+ o 16) (nth r 5)) (put-i32 img (+ o 20) (if leg (vs.core/aget leg-at i) (nth r 6))))
+          (put8 img (+ o 15) (nth r 4)) (put-i32 img (+ o 16) (nth r 5)) (put-i32 img (+ o 20) (if leg (aget leg-at i) (nth r 6))))
         (recur (inc i))))
     (loop [p 0]
       (when (< p na)
-        (let [k (vs.core/aget a-order p) o (+ alias-off (* 8 p))]
-          (put-i32 img o (+ (vs.core/aget key-at (vs.core/aget a-ri k)) (vs.core/aget a-o k))) (put-u16 img (+ o 4) (vs.core/aget a-l k)) (put-u16 img (+ o 6) (vs.core/aget a-ri k)))
+        (let [k (aget a-order p) o (+ alias-off (* 8 p))]
+          (put-i32 img o (+ (aget key-at (aget a-ri k)) (aget a-o k))) (put-u16 img (+ o 4) (aget a-l k)) (put-u16 img (+ o 6) (aget a-ri k)))
         (recur (inc p))))
-    (loop [i 0] (when (< i (count strs)) (when (= (vs.core/aget prev i) 0) (put-str img (+ pool-off (vs.core/aget at i)) (nth strs i))) (recur (inc i))))
+    (loop [i 0] (when (< i (count strs)) (when (= (aget prev i) 0) (put-str img (+ pool-off (aget at i)) (nth strs i))) (recur (inc i))))
     (loop [o 0] (when (< o size) (when (= (u32-at img o) 2610732338) (fail (str "vs-symtab: the image holds the STRING_LEAF magic at +" o))) (recur (+ o 16))))
     (assoc c :sym-image img :sym-count n)))
 
@@ -2675,7 +2676,7 @@
    -> {:texts :addrs (arrays, in scan order) :ix (the texts' string table over the first n)}"
   [segs]
   (let [cap (reduce + 0 (map (fn [s] (inc (quot (.-length (second s)) 16))) segs))
-        texts (vs.core/make-array cap) addrs (vs.core/int-array cap)
+        texts (make-array cap) addrs (int-array cap)
         n (loop [si 0 k 0]
             (if (= si (count segs))
               k
@@ -2686,15 +2687,15 @@
                            k
                            (let [o (- a off) l (i32-at buf (+ o 16))]
                              (if (and (= (u32-at buf o) string-leaf-magic) (>= l 0) (<= l 4096) (<= (+ o 24 l) len))
-                               (do (vs.core/aset texts k (.slice buf (+ o 24) (+ o 24 l))) (vs.core/aset addrs k a) (recur (+ a 16) (inc k)))
+                               (do (aset texts k (.slice buf (+ o 24) (+ o 24 l))) (aset addrs k a) (recur (+ a 16) (inc k)))
                                (recur (+ a 16) k)))))))))]
-    {:texts texts :addrs addrs :ix (str-index (mapv (fn [i] (vs.core/aget texts i)) (range n)))}))
+    {:texts texts :addrs addrs :ix (str-index (mapv (fn [i] (aget texts i)) (range n)))}))
 
 (defn- first-of
   "the address of the first canonical leaf with text t, or -1"
   [canon t]
   (let [ix (:ix canon) p (str-pos ix t)]
-    (if (< p 0) -1 (loop [p p] (let [q (vs.core/aget (:prev ix) p)] (if (= q 0) (vs.core/aget (:addrs canon) p) (recur (dec q))))))))
+    (if (< p 0) -1 (loop [p p] (let [q (aget (:prev ix) p)] (if (= q 0) (aget (:addrs canon) p) (recur (dec q))))))))
 
 (defn data-segments
   "the data the cut carries, in section order: the region seed, every interned string's leaf (the kernel values' own
@@ -2733,7 +2734,7 @@
         _ (when (seq missing) (fail (str "vs-symtab: no baked leaf for " (apply str (interpose " " missing)) " — the bake refuses (§8.3)")))
         stale (filter (fn [a] (not= (first-of canon (:nm a)) (:off a))) (:sym-arms c))
         _ (when (seq stale) (fail (str "vs-symtab: " (count stale) " dispatcher arm(s) compare a leaf that is not the canonical one — the bake refuses (§5.5)")))
-        _ (doseq [t (:leaf-throws c)] (vs.core/aset (:out-bodies c) (first t) (throw-body (first-of canon (second t)))))
+        _ (doseq [t (:leaf-throws c)] (aset (:out-bodies c) (first t) (throw-body (first-of canon (second t)))))
         sym-off (+ (align16 frontier-names) 16)
         img (:sym-image c)
         segs (conj (conj segs [sym-off img]) [65508 (i32-bytes sym-off)])
@@ -2770,15 +2771,15 @@
 (defn- code-payload
   "the code section's payload: the body count, then each body behind its length"
   [bodies named]
-  (let [nb (vs.core/alength bodies) nn (vs.core/alength named)
+  (let [nb (alength bodies) nn (alength named)
         size (loop [i 0 t (uleb-len (+ nb nn))]
-               (cond (< i nb) (recur (inc i) (let [l (.-length (vs.core/aget bodies i))] (+ t (uleb-len l) l)))
-                     (< i (+ nb nn)) (recur (inc i) (let [l (.-length (first (vs.core/aget named (- i nb))))] (+ t (uleb-len l) l)))
+               (cond (< i nb) (recur (inc i) (let [l (.-length (aget bodies i))] (+ t (uleb-len l) l)))
+                     (< i (+ nb nn)) (recur (inc i) (let [l (.-length (first (aget named (- i nb))))] (+ t (uleb-len l) l)))
                      :else t))
         out (leaf size)]
     (loop [i 0 p (put-uleb out 0 (+ nb nn))]
-      (cond (< i nb) (let [b (vs.core/aget bodies i)] (recur (inc i) (put-str out (put-uleb out p (.-length b)) b)))
-            (< i (+ nb nn)) (let [b (first (vs.core/aget named (- i nb)))] (recur (inc i) (put-str out (put-uleb out p (.-length b)) b)))
+      (cond (< i nb) (let [b (aget bodies i)] (recur (inc i) (put-str out (put-uleb out p (.-length b)) b)))
+            (< i (+ nb nn)) (let [b (first (aget named (- i nb)))] (recur (inc i) (put-str out (put-uleb out p (.-length b)) b)))
             :else out))))
 
 (defn- dispatch-sections
@@ -2805,9 +2806,9 @@
                              (:wasi c)))
         import-pay (vec-bytes (vec imports))
         ft (:func-types c) nimp (:n-imported c)
-        func-pay (let [n (- (vs.core/alength ft) nimp) size (loop [i 0 t (uleb-len n)] (if (= i n) t (recur (inc i) (+ t (uleb-len (vs.core/aget ft (+ nimp i)))))))
+        func-pay (let [n (- (alength ft) nimp) size (loop [i 0 t (uleb-len n)] (if (= i n) t (recur (inc i) (+ t (uleb-len (aget ft (+ nimp i)))))))
                        out (leaf size)]
-                   (loop [i 0 p (put-uleb out 0 n)] (if (= i n) out (recur (inc i) (put-uleb out p (vs.core/aget ft (+ nimp i)))))))
+                   (loop [i 0 p (put-uleb out 0 n)] (if (= i n) out (recur (inc i) (put-uleb out p (aget ft (+ nimp i)))))))
         code-pay (code-payload (:out-bodies c) (:named-bodies c))
         mn (nth mem 4) mx (nth mem 5) fl (nth mem 3)
         mem-min (max mn (+ 2 (quot (+ (:frontier-end c) 65535) 65536)))
@@ -2832,7 +2833,7 @@
                  (join-bytes [(name-bytes "_start") (byte-str 0) (uleb (map-wat-func c "boot" start))])]
         digest (fnv64 [type-pay import-pay func-pay code-pay])
         img (:sym-image c)]
-    (put-i32 img 40 (vs.core/alength ft)) (put-i32 img 44 nimp) (put-i32 img 48 (count (:types c)))
+    (put-i32 img 40 (alength ft)) (put-i32 img 44 nimp) (put-i32 img 48 (count (:types c)))
     (put-i32 img 52 (:sym-segment c)) (put-i32 img 56 (first digest)) (put-i32 img 60 (second digest))
     (let [data-pay (vec-bytes (mapv (fn [s] (join-bytes [(uleb 0) (byte-str 65) (sleb (first s)) end-op (uleb (.-length (second s))) (second s)]))
                                     (:segments c)))
@@ -2867,8 +2868,8 @@
    _start, slab-io/tr, the var registry's, program-runtime's, the interpreter's, closures.wat's, the invoke chains,
    the leg dispatchers — then the TRIP bodies and the trap legs by their own names, by index"
   [c]
-  (let [nfun (vs.core/alength (:func-types c)) names (vs.core/make-array nfun)
-        first! (fn [idx nm] (when (nil? (vs.core/aget names idx)) (vs.core/aset names idx nm)))
+  (let [nfun (alength (:func-types c)) names (make-array nfun)
+        first! (fn [idx nm] (when (nil? (aget names idx)) (aset names idx nm)))
         wat-names (fn [k lab prefix] (doseq [e (func-exports (get c k))] (first! (map-wat-func c lab (second e)) (str prefix (first e)))))
         legs (:legs c) imps (:imports (:vs1 c))]
     (doseq [e (:vs1-fe c)] (first! (map-vs1-func c (second e)) (first e)))
@@ -2886,15 +2887,15 @@
     (doseq [e (sort-by-index (fn [a b] (< (second a) (second b))) (vec (:dispatch c)))]
       (let [im (nth imps (first e)) code (str (first im) "." (second im))]
         (first! (+ (:dispatch-base c) (second e)) (str "leg:" (get legs code code)))))
-    (vs.core/aset names (:named-rep c) "TRIP-DISPATCH")
-    (vs.core/aset names (inc (:named-rep c)) "TRIP!__UNKNOWN_NAME_OFFSET__")
-    (let [trips (:named-trips c)] (loop [i 0] (when (< i (vs.core/alength trips)) (let [t (vs.core/aget trips i)] (vs.core/aset names (nth t 2) (str "TRIP!" (name-line (nth t 1))))) (recur (inc i)))))
+    (aset names (:named-rep c) "TRIP-DISPATCH")
+    (aset names (inc (:named-rep c)) "TRIP!__UNKNOWN_NAME_OFFSET__")
+    (let [trips (:named-trips c)] (loop [i 0] (when (< i (alength trips)) (let [t (aget trips i)] (aset names (nth t 2) (str "TRIP!" (name-line (nth t 1))))) (recur (inc i)))))
     (loop [r 0 ls (seq (:trap-legs c))]
       (when ls
         (let [im (nth imps (first ls)) code (str (first im) "." (second im))]
-          (vs.core/aset names (+ (:trap-base c) r) (str "HOST-LEG!" (get legs code code))))
+          (aset names (+ (:trap-base c) r) (str "HOST-LEG!" (get legs code code))))
         (recur (inc r) (next ls))))
-    (join-bytes (keep (fn [i] (let [nm (vs.core/aget names i)] (when nm (str i "\t" nm "\n")))) (range nfun)))))
+    (join-bytes (keep (fn [i] (let [nm (aget names i)] (when nm (str i "\t" nm "\n")))) (range nfun)))))
 
 ;; ── THE CENSUS: where each closure the pair mints goes, and the RESULT-ABI disposition gate ───────────────────────
 ;; An abstract-stack walk of every pair body (the call-site census).

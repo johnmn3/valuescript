@@ -1,5 +1,6 @@
 (ns vs.jit-backend-closure-width-test
-  (:require [clojure.test :refer [deftest is testing]]))
+  (:require [clojure.test :refer [deftest is testing]])
+  (:refer-clojure :exclude [aget]))
 
 ;; L12 C7 (NF2 / JIT-03 family) — every closure shape compiles to a module `wasm-validate` accepts, and answers.
 ;;
@@ -78,5 +79,5 @@
 
 (let [r (deref *test-results*)]
   (println (str "\njit-backend-closure-width-test: "
-               (vs.core/aget r ":pass") " passed, "
-               (vs.core/aget r ":fail") " failed")))
+               (aget r ":pass") " passed, "
+               (aget r ":fail") " failed")))

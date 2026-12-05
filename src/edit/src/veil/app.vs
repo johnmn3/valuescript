@@ -17,7 +17,8 @@
             [veil.app.intelligence :as intel]
             [veil.app.markdown :as md]
             [veil.app.diff :as diff]
-            [veil.app.ansi :as ansi]))
+            [veil.app.ansi :as ansi])
+  (:refer-clojure :exclude [aget]))
 
 ;; the defs the effects and the root view name before they are defined (Clojure refuses an unbound symbol at its form),
 ;; and get-cst-line-tokens, the host lookup a booting page binds in this namespace (src/veil/app/page.vs)
@@ -532,7 +533,7 @@
             result (loop [i 0 out []]
                      (if (>= i n)
                        out
-                       (let [ln (vs.core/aget lines i)
+                       (let [ln (aget lines i)
                              trimmed (.trim ln)
                              defn? (.startsWith trimmed "(defn ")
                              def? (and (.startsWith trimmed "(def ") (not defn?))
@@ -1637,8 +1638,8 @@
              (-> (js/fetch "/api/git/branch")
                  (.then (fn [r] (.json r))))))
          (.then (fn [results]
-                  (let [status-res (vs.core/aget results 0)
-                        branch-res (vs.core/aget results 1)
+                  (let [status-res (aget results 0)
+                        branch-res (aget results 1)
                         files (if (.-ok status-res)
                                 (js->clj (.-files status-res))
                                 [])
@@ -2172,7 +2173,7 @@
         cursor-line (loop [i 0 pos 0]
                       (if (>= i (.-length lines))
                         (.-length lines)
-                        (let [line-len (.-length (vs.core/aget lines i))]
+                        (let [line-len (.-length (aget lines i))]
                           (if (>= (+ pos line-len) cursor-pos)
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
@@ -2232,7 +2233,7 @@
                                     ;; Same-line clip only; multi-line
                                     ;; matches are rare for in-file
                                     ;; search — clip to line end via tc.
-                                    line-len (.-length (vs.core/aget lines (dec fl)))
+                                    line-len (.-length (aget lines (dec fl)))
                                     end-col (if (= fl tl) tc line-len)
                                     range-entry {:from fc :to end-col
                                                  :current (= i cur-idx)}
@@ -2255,7 +2256,7 @@
                :data-testid "content"}
           (mapv (fn [i]
             [:div {:replicant/key i}
-              (editor-line (vs.core/aget lines i) (inc i) cursor-line lang file-path
+              (editor-line (aget lines i) (inc i) cursor-line lang file-path
                            (and bracket-lines (get bracket-lines (inc i)))
                            (and search-ranges (get search-ranges (inc i)))
                            (and extra-carets-per-line
@@ -2490,14 +2491,14 @@
         cursor-line (loop [i 0 pos 0]
                       (if (>= i (.-length lines))
                         (.-length lines)
-                        (let [line-len (.-length (vs.core/aget lines i))]
+                        (let [line-len (.-length (aget lines i))]
                           (if (>= (+ pos line-len) cursor-pos)
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
         cursor-col (loop [i 0 pos 0]
                      (if (>= i (.-length lines))
                        1
-                       (let [line-len (.-length (vs.core/aget lines i))]
+                       (let [line-len (.-length (aget lines i))]
                          (if (>= (+ pos line-len) cursor-pos)
                            (inc (- cursor-pos pos))
                            (recur (inc i) (+ pos line-len 1))))))
@@ -2573,7 +2574,7 @@
         cursor-line (loop [i 0 pos 0]
                       (if (>= i total)
                         total
-                        (let [line-len (.-length (vs.core/aget lines i))]
+                        (let [line-len (.-length (aget lines i))]
                           (if (>= (+ pos line-len) cursor-pos)
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
@@ -2582,7 +2583,7 @@
         view-end   (min total (+ view-start viewport-size))
         ;; Per-line kind: :empty :paren :ws :text
         kind-at (fn [i]
-                  (let [ln (vs.core/aget lines i)
+                  (let [ln (aget lines i)
                         t  (.trim ln)]
                     (cond
                       (= "" t) "empty"
@@ -3033,7 +3034,7 @@
       (loop [i t]
         (if (< i 0)
           nil
-          (let [ln (vs.core/aget lines i)
+          (let [ln (aget lines i)
                 trimmed (.trim ln)]
             ;; Match (defn <name> or (def <name> at the very start of
             ;; the trimmed line, stopping at the first whitespace.

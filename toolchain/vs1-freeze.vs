@@ -44,7 +44,8 @@
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.manifest :as mf]
             [vs.toolchain.sha256 :as sha]
-            [vs.file :as file]))
+            [vs.file :as file])
+  (:refer-clojure :exclude [aget]))
 
 (defn- fail [msg] (println (str "vs1-freeze: " msg)) (System/exit 1))
 
@@ -95,7 +96,7 @@
     (loop [k 0 out ()]
       (if (= k nf)
         (table (vec out))                               ; newest first: the first of a key wins
-        (let [t (.slice text (vs.core/aget bounds (* 2 k)) (vs.core/aget bounds (inc (* 2 k)))) nm (mf/form-name t)]
+        (let [t (.slice text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))) nm (mf/form-name t)]
           (recur (inc k) (if nm (cons [nm (.slice (sha/hex (mf/undoc t)) 0 16)] out) out)))))))
 
 (defn- symbol-char? [c]

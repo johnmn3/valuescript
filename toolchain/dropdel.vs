@@ -56,7 +56,8 @@
             [vs.toolchain.stream :as stream]
             [vs.toolchain.symtab :as symtab]
             [vs.toolchain.corpus :as corpus]
-            [vs.toolchain.sha256 :as sha256]))
+            [vs.toolchain.sha256 :as sha256])
+  (:refer-clojure :exclude [aget alength aset int-array make-array]))
 
 (defn- fail [msg] (println msg) (System/exit 1))
 
@@ -89,42 +90,42 @@
   "the rows of the kinds kind? per function -> [head (an int array over the functions: its first row, -1 none), next
    (an int array over the rows: the next row of the same function, -1 none)], rows in table order"
   [t nf kind?]
-  (let [head (vs.core/int-array (max nf 1)) tail (vs.core/int-array (max nf 1)) next (vs.core/int-array (max (:nrows t) 1))]
-    (loop [f 0] (when (< f nf) (vs.core/aset head f -1) (recur (+ f 1))))
+  (let [head (int-array (max nf 1)) tail (int-array (max nf 1)) next (int-array (max (:nrows t) 1))]
+    (loop [f 0] (when (< f nf) (aset head f -1) (recur (+ f 1))))
     (loop [r 0]
       (when (< r (:nrows t))
-        (vs.core/aset next r -1)
+        (aset next r -1)
         (let [f (symtab/row-fi t r)]
           (when (and (>= f 0) (< f nf) (kind? (symtab/row-kind t r)))
-            (if (< (vs.core/aget head f) 0) (vs.core/aset head f r) (vs.core/aset next (vs.core/aget tail f) r))
-            (vs.core/aset tail f r)))
+            (if (< (aget head f) 0) (aset head f r) (aset next (aget tail f) r))
+            (aset tail f r)))
         (recur (+ r 1))))
     [head next]))
 
 (defn- keys-of "the keys of function f's rows in an index from `by-function`" [t [head next] f]
-  (if (or (< f 0) (>= f (vs.core/alength head)))
+  (if (or (< f 0) (>= f (alength head)))
     []
-    (loop [r (vs.core/aget head f) out []] (if (< r 0) out (recur (vs.core/aget next r) (conj out (symtab/row-key t r)))))))
+    (loop [r (aget head f) out []] (if (< r 0) out (recur (aget next r) (conj out (symtab/row-key t r)))))))
 
 (defn- row-index
   "the rows of kind k whose key passes keep?, indexed by key (each key's LAST row: a dict's last write) ->
    {:ix (vs.toolchain.corpus/index over their keys) :rows (an int array: the row at each position)}"
   [t k keep?]
-  (let [keys (vs.core/make-array (max (:nrows t) 1)) rows (vs.core/int-array (max (:nrows t) 1))
+  (let [keys (make-array (max (:nrows t) 1)) rows (int-array (max (:nrows t) 1))
         n (loop [r 0 n 0]
             (if (< r (:nrows t))
               (if (= k (symtab/row-kind t r))
                 (let [key (symtab/row-key t r)]
-                  (if (keep? key) (do (vs.core/aset keys n key) (vs.core/aset rows n r) (recur (+ r 1) (+ n 1))) (recur (+ r 1) n)))
+                  (if (keep? key) (do (aset keys n key) (aset rows n r) (recur (+ r 1) (+ n 1))) (recur (+ r 1) n)))
                 (recur (+ r 1) n))
               n))]
     {:ix (corpus/index keys n) :rows rows}))
 
 (defn- row-for "the row a `row-index` holds for key, or -1" [ri key]
-  (let [i (corpus/find-str (:ix ri) key)] (if (< i 0) -1 (vs.core/aget (:rows ri) i))))
+  (let [i (corpus/find-str (:ix ri) key)] (if (< i 0) -1 (aget (:rows ri) i))))
 
 (defn- index-keys "the distinct keys of a `row-index`" [ri]
-  (map (fn [i] (vs.core/aget (:keys (:ix ri)) i)) (corpus/positions (:ix ri))))
+  (map (fn [i] (aget (:keys (:ix ri)) i)) (corpus/positions (:ix ri))))
 
 ;; ── the stream ──────────────────────────────────────────────────────────────────────────────────────────
 
@@ -204,8 +205,8 @@
 (defn- type-index
   "module m's types by their bytes -> an index whose position for a type's bytes is the FIRST type with them"
   [m]
-  (let [n (:ntypes m) a (vs.core/make-array (max n 1))]
-    (loop [i 0] (when (< i n) (let [[x y] (wasm/type-range m (- n 1 i))] (vs.core/aset a i (.slice (:bytes m) x y))) (recur (+ i 1))))
+  (let [n (:ntypes m) a (make-array (max n 1))]
+    (loop [i 0] (when (< i n) (let [[x y] (wasm/type-range m (- n 1 i))] (aset a i (.slice (:bytes m) x y))) (recur (+ i 1))))
     {:ix (corpus/index a n) :n n}))
 
 (defn- first-type
@@ -240,30 +241,30 @@
   "link keys -> {:ix (an index over them) :n :sigs (an int array: 1 at every key's `signature`)}. A text whose
    signature no key has is not hashed: reading a byte costs ~60 B of slab, and the corpus has ~110,000 tokens"
   [ks]
-  (let [v (vec (distinct ks)) n (count v) a (vs.core/make-array (max n 1)) sigs (vs.core/int-array 65536)]
+  (let [v (vec (distinct ks)) n (count v) a (make-array (max n 1)) sigs (int-array 65536)]
     (loop [i 0]
       (when (< i n)
         (let [k (nth v i) l (.-length k)]
-          (vs.core/aset a i k)
-          (when (> l 0) (vs.core/aset sigs (signature l (.charCodeAt k 0) (.charCodeAt k (- l 1))) 1)))
+          (aset a i k)
+          (when (> l 0) (aset sigs (signature l (.charCodeAt k 0) (.charCodeAt k (- l 1))) 1)))
         (recur (+ i 1))))
     {:ix (corpus/index a n) :n n :sigs sigs}))
 
 (defn- key-at
   "the position of the key spelled by bytes [a, b) of s, or -1"
   [kx s a b]
-  (if (and (< a b) (= 1 (vs.core/aget (:sigs kx) (signature (- b a) (.charCodeAt s a) (.charCodeAt s (- b 1))))))
+  (if (and (< a b) (= 1 (aget (:sigs kx) (signature (- b a) (.charCodeAt s a) (.charCodeAt s (- b 1))))))
     (corpus/find-range (:ix kx) s a b)
     -1))
 
 (defn- mark-token!
   "the key a corpus code token [a, b) of src names — the token itself, or its text after any `/` — marked in named"
   [kx src a b named]
-  (let [i (key-at kx src a b)] (when (>= i 0) (vs.core/aset named i 1)))
+  (let [i (key-at kx src a b)] (when (>= i 0) (aset named i 1)))
   (loop [j a]
     (when (< j b)
       (when (= 47 (.charCodeAt src j))
-        (let [i (key-at kx src (+ j 1) b)] (when (>= i 0) (vs.core/aset named i 1))))
+        (let [i (key-at kx src (+ j 1) b)] (when (>= i 0) (aset named i 1))))
       (recur (+ j 1)))))
 
 (defn- mark-texts!
@@ -271,10 +272,10 @@
   [st kx carried]
   (let [b (:bytes st)]
     (loop [k 0] (when (< k (:records st))
-                  (let [i (key-at kx b (vs.core/aget (:name-at st) k) (vs.core/aget (:name-end st) k))] (when (>= i 0) (vs.core/aset carried i 1)))
+                  (let [i (key-at kx b (aget (:name-at st) k) (aget (:name-end st) k))] (when (>= i 0) (aset carried i 1)))
                   (recur (+ k 1))))
     (loop [j 0] (when (< j (:leaves st))
-                  (let [i (key-at kx b (vs.core/aget (:leaf-at st) j) (vs.core/aget (:leaf-end st) j))] (when (>= i 0) (vs.core/aset carried i 1)))
+                  (let [i (key-at kx b (aget (:leaf-at st) j) (aget (:leaf-end st) j))] (when (>= i 0) (aset carried i 1)))
                   (recur (+ j 1))))))
 
 ;; ── the drop list ───────────────────────────────────────────────────────────────────────────────────────
@@ -284,13 +285,13 @@
    n, indexed by oix): 1 defined, 0 absent, -1 its file cannot be read; and every key of kx a code token names marked
    in named"
   [repo orphans n oix kx named]
-  (let [out (vs.core/int-array (max n 1))]
+  (let [out (int-array (max n 1))]
     (doseq [[ns path] corpus/files]
       (let [src (corpus/read-file repo path) prefix (str ns "/")]
-        (loop [i 0] (when (< i n) (when (.startsWith (vs.core/aget orphans i) prefix) (vs.core/aset out i (if (nil? src) -1 0))) (recur (+ i 1))))
+        (loop [i 0] (when (< i n) (when (.startsWith (aget orphans i) prefix) (aset out i (if (nil? src) -1 0))) (recur (+ i 1))))
         (when src
           (doseq [nm (second (corpus/scan-forms src (if (> (:n kx) 0) (fn [acc a b] (mark-token! kx src a b named) acc) nil) 0))]
-            (let [i (corpus/find-str oix (str prefix nm))] (when (>= i 0) (vs.core/aset out i 1)))))))
+            (let [i (corpus/find-str oix (str prefix nm))] (when (>= i 0) (aset out i 1)))))))
     out))
 
 (defn- def-entry
@@ -345,7 +346,7 @@
    arity. ctx: {:T :S :named-rows :roles :defs :overridden? :types :etypes}"
   [ctx c]
   (let [nms (keys-of (:S ctx) (:named-rows ctx) c)]
-    (and (seq nms) (= 0 (vs.core/aget (:roles ctx) c))
+    (and (seq nms) (= 0 (aget (:roles ctx) c))
          (loop [xs (seq nms)] (cond (nil? xs) true (name-superseded? ctx c (first xs)) (recur (next xs)) :else false)))))
 
 ;; ── the fixpoint ────────────────────────────────────────────────────────────────────────────────────────
@@ -361,31 +362,31 @@
 (defn- superseded-at?
   "`superseded?` of template function c, kept in the int array sup (0 not yet judged, 1 superseded, 2 not)"
   [ctx sup c]
-  (let [v (vs.core/aget sup c)]
+  (let [v (aget sup c)]
     (if (= v 0)
-      (let [ok (superseded? ctx c) w (if ok 1 2)] (vs.core/aset sup c w) ok)
+      (let [ok (superseded? ctx c) w (if ok 1 2)] (aset sup c w) ok)
       (= v 1))))
 
 (defn- names-stay?
   "a name of candidate i's function other than its own is outside D: a name no candidate has, or a candidate's that left"
   [fs i]
-  (if (= 1 (vs.core/aget (:sfail fs) i))
+  (if (= 1 (aget (:sfail fs) i))
     true
-    (let [off (:noff fs) at (:npos fs) inD (:inD fs) e (vs.core/aget off (+ i 1))]
-      (loop [k (vs.core/aget off i)]
+    (let [off (:noff fs) at (:npos fs) inD (:inD fs) e (aget off (+ i 1))]
+      (loop [k (aget off i)]
         (cond (>= k e) false
-              (= 0 (vs.core/aget inD (vs.core/aget at k))) true
+              (= 0 (aget inD (aget at k))) true
               :else (recur (+ k 1)))))))
 
 (defn- callers-fail?
   "a caller of candidate i's function that is not dropped (its count 0) takes a reference to it or is not superseded"
   [fs i]
-  (let [cs (:callers fs) at (:at cs) x (vs.core/aget (:fx fs) i) a (vs.core/aget (:off cs) x) e (+ a (vs.core/aget (:len cs) x)) cnt (:cnt fs)]
+  (let [cs (:callers fs) at (:at cs) x (aget (:fx fs) i) a (aget (:off cs) x) e (+ a (aget (:len cs) x)) cnt (:cnt fs)]
     (loop [k a]
       (if (>= k e)
         false
-        (let [v (vs.core/aget at k) c (bit-shift-right v 8)]
-          (cond (> (vs.core/aget cnt c) 0) (recur (+ k 1))
+        (let [v (aget at k) c (bit-shift-right v 8)]
+          (cond (> (aget cnt c) 0) (recur (+ k 1))
                 (= (bit-and v 255) 0xd2) true
                 (superseded-at? (:ctx fs) (:sup fs) c) (recur (+ k 1))
                 :else true))))))
@@ -396,17 +397,17 @@
   "candidate i's reason, as a pass gives it in the state fs: the first name of its function, in table order, that stays,
    else the first caller, in the callers' order, that is not dropped and takes a reference to it or is not superseded"
   [fs i]
-  (let [ctx (:ctx fs) n (vs.core/aget (:cand fs) i) x (vs.core/aget (:fx fs) i) oix (:oix fs) inD (:inD fs) cnt (:cnt fs) tn (:names ctx)
-        stays (filter (fn [e] (and (not= e n) (let [p (corpus/find-str oix e)] (or (< p 0) (= 0 (vs.core/aget inD p))))))
+  (let [ctx (:ctx fs) n (aget (:cand fs) i) x (aget (:fx fs) i) oix (:oix fs) inD (:inD fs) cnt (:cnt fs) tn (:names ctx)
+        stays (filter (fn [e] (and (not= e n) (let [p (corpus/find-str oix e)] (or (< p 0) (= 0 (aget inD p))))))
                       (keys-of (:S ctx) (:named-rows ctx) x))]
     (if (seq stays)
       (str "its function " x " is also named by " (first stays) ", which stays")
-      (let [cs (:callers ctx) at (:at cs) a (vs.core/aget (:off cs) x) e (+ a (vs.core/aget (:len cs) x))]
+      (let [cs (:callers ctx) at (:at cs) a (aget (:off cs) x) e (+ a (aget (:len cs) x))]
         (loop [k a]
           (if (>= k e)
             (fail (str "DROPDEL: the fixpoint judged " n " failing and found no reason"))
-            (let [v (vs.core/aget at k) c (bit-shift-right v 8)]
-              (cond (> (vs.core/aget cnt c) 0) (recur (+ k 1))
+            (let [v (aget at k) c (bit-shift-right v 8)]
+              (cond (> (aget cnt c) 0) (recur (+ k 1))
                     (= (bit-and v 255) 0xd2) (str "func " c " \"" (symtab/name-of tn c) "\" takes a reference to it (ref.func)")
                     (superseded-at? ctx (:sup fs) c) (recur (+ k 1))
                     :else (str "called by func " c " \"" (symtab/name-of tn c) "\", which the link does not supersede")))))))))
@@ -417,26 +418,26 @@
   (let [inD (:inD fs) F (:F fs)]
     (loop [k a]
       (when (< k b)
-        (let [j (vs.core/aget at k)]
-          (when (and (= 1 (vs.core/aget inD j)) (= 0 (vs.core/aget F j)) (fails? fs j)) (vs.core/aset F j 1)))
+        (let [j (aget at k)]
+          (when (and (= 1 (aget inD j)) (= 0 (aget F j)) (fails? fs j)) (aset F j 1)))
         (recur (+ k 1))))))
 
 (defn- leave!
   "candidate i leaves D: its function's count drops; the candidates whose function a name of it names are judged again,
    and, when no candidate of its function is left in D, the candidates its function calls"
   [fs i]
-  (let [cnt (:cnt fs) x (vs.core/aget (:fx fs) i) ndoff (:ndoff fs) cdoff (:cdoff fs)]
-    (vs.core/aset (:inD fs) i 0)
-    (vs.core/aset cnt x (- (vs.core/aget cnt x) 1))
-    (rejudge! fs (:ndep fs) (vs.core/aget ndoff i) (vs.core/aget ndoff (+ i 1)))
-    (when (= 0 (vs.core/aget cnt x)) (rejudge! fs (:cdep fs) (vs.core/aget cdoff x) (vs.core/aget cdoff (+ x 1))))))
+  (let [cnt (:cnt fs) x (aget (:fx fs) i) ndoff (:ndoff fs) cdoff (:cdoff fs)]
+    (aset (:inD fs) i 0)
+    (aset cnt x (- (aget cnt x) 1))
+    (rejudge! fs (:ndep fs) (aget ndoff i) (aget ndoff (+ i 1)))
+    (when (= 0 (aget cnt x)) (rejudge! fs (:cdep fs) (aget cdoff x) (aget cdoff (+ x 1))))))
 
-(defn- first-failing [F inD n] (loop [i 0] (cond (>= i n) -1 (and (= 1 (vs.core/aget inD i)) (= 1 (vs.core/aget F i))) i :else (recur (+ i 1)))))
+(defn- first-failing [F inD n] (loop [i 0] (cond (>= i n) -1 (and (= 1 (aget inD i)) (= 1 (aget F i))) i :else (recur (+ i 1)))))
 
 (defn- prefix!
   "counts in off[1..n] -> offsets: off[i] is the sum of the counts before i"
   [off n]
-  (loop [i 0] (when (< i n) (vs.core/aset off (+ i 1) (+ (vs.core/aget off i) (vs.core/aget off (+ i 1)))) (recur (+ i 1)))))
+  (loop [i 0] (when (< i n) (aset off (+ i 1) (+ (aget off i) (aget off (+ i 1)))) (recur (+ i 1)))))
 
 (defn- sort-unique!
   "the ints at [a, b) of array v sorted ascending (by insertion: a target's callers arrive nearly sorted, by caller),
@@ -444,19 +445,19 @@
   [v a b]
   (loop [i (+ a 1)]
     (when (< i b)
-      (let [x (vs.core/aget v i)]
+      (let [x (aget v i)]
         (loop [j i]
-          (if (and (> j a) (> (vs.core/aget v (- j 1)) x))
-            (do (vs.core/aset v j (vs.core/aget v (- j 1))) (recur (- j 1)))
-            (vs.core/aset v j x))))
+          (if (and (> j a) (> (aget v (- j 1)) x))
+            (do (aset v j (aget v (- j 1))) (recur (- j 1)))
+            (aset v j x))))
       (recur (+ i 1))))
   (if (>= a b)
     0
     (loop [i (+ a 1) w (+ a 1)]
       (if (< i b)
-        (if (= (vs.core/aget v i) (vs.core/aget v (- w 1)))
+        (if (= (aget v i) (aget v (- w 1)))
           (recur (+ i 1) w)
-          (do (vs.core/aset v w (vs.core/aget v i)) (recur (+ i 1) (+ w 1))))
+          (do (aset v w (aget v i)) (recur (+ i 1) (+ w 1))))
         (- w a)))))
 
 (defn- caller-index
@@ -465,42 +466,42 @@
    (`sort-by` over a set of [caller opcode]) -> {:off :at :len}. As a map of sets it cost ~190 MB of slab on the rename
    wave's gen-1"
   [g T nf targets]
-  (let [mark (vs.core/int-array (max nf 1)) edges (:edges g) offs (:offsets g) nimp (:nimp T) off (vs.core/int-array (+ nf 1))]
-    (doseq [x targets] (vs.core/aset mark x 1))
+  (let [mark (int-array (max nf 1)) edges (:edges g) offs (:offsets g) nimp (:nimp T) off (int-array (+ nf 1))]
+    (doseq [x targets] (aset mark x 1))
     (loop [f nimp]
       (when (< f nf)
-        (loop [j (vs.core/aget offs f)]
-          (when (< j (vs.core/aget offs (+ f 1)))
-            (let [x (wasm/edge-target (vs.core/aget edges j))]
-              (when (= 1 (vs.core/aget mark x)) (vs.core/aset off (+ x 1) (+ (vs.core/aget off (+ x 1)) 1))))
+        (loop [j (aget offs f)]
+          (when (< j (aget offs (+ f 1)))
+            (let [x (wasm/edge-target (aget edges j))]
+              (when (= 1 (aget mark x)) (aset off (+ x 1) (+ (aget off (+ x 1)) 1))))
             (recur (+ j 1))))
         (recur (+ f 1))))
     (prefix! off nf)
-    (let [at (vs.core/int-array (max (vs.core/aget off nf) 1)) fill (vs.core/int-array (max nf 1)) len (vs.core/int-array (max nf 1))]
+    (let [at (int-array (max (aget off nf) 1)) fill (int-array (max nf 1)) len (int-array (max nf 1))]
       (loop [f nimp]
         (when (< f nf)
-          (loop [j (vs.core/aget offs f)]
-            (when (< j (vs.core/aget offs (+ f 1)))
-              (let [e (vs.core/aget edges j) x (wasm/edge-target e)]
-                (when (= 1 (vs.core/aget mark x))
-                  (vs.core/aset at (+ (vs.core/aget off x) (vs.core/aget fill x)) (+ (* f 256) (wasm/edge-op e)))
-                  (vs.core/aset fill x (+ (vs.core/aget fill x) 1))))
+          (loop [j (aget offs f)]
+            (when (< j (aget offs (+ f 1)))
+              (let [e (aget edges j) x (wasm/edge-target e)]
+                (when (= 1 (aget mark x))
+                  (aset at (+ (aget off x) (aget fill x)) (+ (* f 256) (wasm/edge-op e)))
+                  (aset fill x (+ (aget fill x) 1))))
               (recur (+ j 1))))
           (recur (+ f 1))))
       (loop [x 0]
         (when (< x nf)
-          (when (= 1 (vs.core/aget mark x)) (vs.core/aset len x (sort-unique! at (vs.core/aget off x) (vs.core/aget off (+ x 1)))))
+          (when (= 1 (aget mark x)) (aset len x (sort-unique! at (aget off x) (aget off (+ x 1)))))
           (recur (+ x 1))))
       {:off off :at at :len len})))
 
 (defn- caller-functions
   "the functions that call x, ascending, each once: x's `caller-index` entries less their opcodes"
   [cs x]
-  (let [at (:at cs) a (vs.core/aget (:off cs) x) e (+ a (vs.core/aget (:len cs) x))]
+  (let [at (:at cs) a (aget (:off cs) x) e (+ a (aget (:len cs) x))]
     (loop [k a prev -1 out []]
       (if (>= k e)
         out
-        (let [c (bit-shift-right (vs.core/aget at k) 8) out2 (if (= c prev) out (conj out c))]
+        (let [c (bit-shift-right (aget at k) 8) out2 (if (= c prev) out (conj out c))]
           (recur (+ k 1) c out2))))))
 
 (defn- fixpoint
@@ -509,53 +510,53 @@
   [ctx order keep nf]
   (let [n (count order) S (:S ctx) named-rows (:named-rows ctx) member-fi (:member-fi ctx)
         csx (:callers ctx) cat (:at csx) coff (:off csx) clen (:len csx)
-        cand (let [a (vs.core/make-array (max n 1))] (loop [i 0] (when (< i n) (vs.core/aset a i (nth order i)) (recur (+ i 1)))) a)
+        cand (let [a (make-array (max n 1))] (loop [i 0] (when (< i n) (aset a i (nth order i)) (recur (+ i 1)))) a)
         oix (corpus/index cand n)
-        fx (vs.core/int-array (max n 1)) inD (vs.core/int-array (max n 1)) F (vs.core/int-array (max n 1)) sfail (vs.core/int-array (max n 1))
-        cnt (vs.core/int-array (max nf 1)) sup (vs.core/int-array (max nf 1)) ks (vs.core/make-array (max n 1))
-        noff (vs.core/int-array (+ n 1)) ndoff (vs.core/int-array (+ n 1)) cdoff (vs.core/int-array (+ nf 1))
+        fx (int-array (max n 1)) inD (int-array (max n 1)) F (int-array (max n 1)) sfail (int-array (max n 1))
+        cnt (int-array (max nf 1)) sup (int-array (max nf 1)) ks (make-array (max n 1))
+        noff (int-array (+ n 1)) ndoff (int-array (+ n 1)) cdoff (int-array (+ nf 1))
         _ (loop [i 0]
             (when (< i n)
-              (let [x (member-fi (vs.core/aget cand i)) row (keys-of S named-rows x)]
-                (vs.core/aset fx i x) (vs.core/aset inD i 1) (vs.core/aset cnt x (+ (vs.core/aget cnt x) 1)) (vs.core/aset ks i row)
+              (let [x (member-fi (aget cand i)) row (keys-of S named-rows x)]
+                (aset fx i x) (aset inD i 1) (aset cnt x (+ (aget cnt x) 1)) (aset ks i row)
                 ;; the other names of its function: one no candidate has fails it for good; a candidate's is counted
                 (doseq [e row]
                   (let [p (corpus/find-str oix e)]
-                    (when (< p 0) (vs.core/aset sfail i 1))
+                    (when (< p 0) (aset sfail i 1))
                     (when (and (>= p 0) (not= p i))
-                      (vs.core/aset noff (+ i 1) (+ (vs.core/aget noff (+ i 1)) 1)) (vs.core/aset ndoff (+ p 1) (+ (vs.core/aget ndoff (+ p 1)) 1)))))
+                      (aset noff (+ i 1) (+ (aget noff (+ i 1)) 1)) (aset ndoff (+ p 1) (+ (aget ndoff (+ p 1)) 1)))))
                 ;; its function's callers: each counted for the candidates it judges
-                (loop [k (vs.core/aget coff x)]
-                  (when (< k (+ (vs.core/aget coff x) (vs.core/aget clen x)))
-                    (let [c (bit-shift-right (vs.core/aget cat k) 8)] (vs.core/aset cdoff (+ c 1) (+ (vs.core/aget cdoff (+ c 1)) 1)))
+                (loop [k (aget coff x)]
+                  (when (< k (+ (aget coff x) (aget clen x)))
+                    (let [c (bit-shift-right (aget cat k) 8)] (aset cdoff (+ c 1) (+ (aget cdoff (+ c 1)) 1)))
                     (recur (+ k 1)))))
               (recur (+ i 1))))
         _ (do (prefix! noff n) (prefix! ndoff n) (prefix! cdoff nf))
-        npos (vs.core/int-array (max (vs.core/aget noff n) 1)) ndep (vs.core/int-array (max (vs.core/aget ndoff n) 1))
-        cdep (vs.core/int-array (max (vs.core/aget cdoff nf) 1))
-        nfill (vs.core/int-array (max n 1)) ndfill (vs.core/int-array (max n 1)) cdfill (vs.core/int-array (max nf 1))
+        npos (int-array (max (aget noff n) 1)) ndep (int-array (max (aget ndoff n) 1))
+        cdep (int-array (max (aget cdoff nf) 1))
+        nfill (int-array (max n 1)) ndfill (int-array (max n 1)) cdfill (int-array (max nf 1))
         _ (loop [i 0]
             (when (< i n)
-              (doseq [e (vs.core/aget ks i)]
+              (doseq [e (aget ks i)]
                 (let [p (corpus/find-str oix e)]
                   (when (and (>= p 0) (not= p i))
-                    (vs.core/aset npos (+ (vs.core/aget noff i) (vs.core/aget nfill i)) p) (vs.core/aset nfill i (+ (vs.core/aget nfill i) 1))
-                    (vs.core/aset ndep (+ (vs.core/aget ndoff p) (vs.core/aget ndfill p)) i) (vs.core/aset ndfill p (+ (vs.core/aget ndfill p) 1)))))
-              (let [x (vs.core/aget fx i)]
-                (loop [k (vs.core/aget coff x)]
-                  (when (< k (+ (vs.core/aget coff x) (vs.core/aget clen x)))
-                    (let [c (bit-shift-right (vs.core/aget cat k) 8)]
-                      (vs.core/aset cdep (+ (vs.core/aget cdoff c) (vs.core/aget cdfill c)) i) (vs.core/aset cdfill c (+ (vs.core/aget cdfill c) 1)))
+                    (aset npos (+ (aget noff i) (aget nfill i)) p) (aset nfill i (+ (aget nfill i) 1))
+                    (aset ndep (+ (aget ndoff p) (aget ndfill p)) i) (aset ndfill p (+ (aget ndfill p) 1)))))
+              (let [x (aget fx i)]
+                (loop [k (aget coff x)]
+                  (when (< k (+ (aget coff x) (aget clen x)))
+                    (let [c (bit-shift-right (aget cat k) 8)]
+                      (aset cdep (+ (aget cdoff c) (aget cdfill c)) i) (aset cdfill c (+ (aget cdfill c) 1)))
                     (recur (+ k 1)))))
               (recur (+ i 1))))
         fs {:ctx ctx :cand cand :oix oix :fx fx :inD inD :F F :sfail sfail :cnt cnt :sup sup :noff noff :npos npos
             :ndoff ndoff :ndep ndep :callers csx :cdoff cdoff :cdep cdep}]
-    (loop [i 0] (when (< i n) (when (fails? fs i) (vs.core/aset F i 1)) (recur (+ i 1))))
+    (loop [i 0] (when (< i n) (when (fails? fs i) (aset F i 1)) (recur (+ i 1))))
     (loop [keep keep]
       (let [i (first-failing F inD n)]
         (if (< i 0)
-          [(loop [i 0 D #{}] (if (< i n) (let [D2 (if (= 1 (vs.core/aget inD i)) (conj D (vs.core/aget cand i)) D)] (recur (+ i 1) D2)) D)) keep]
-          (let [nm (vs.core/aget cand i) why (fail-reason fs i)]
+          [(loop [i 0 D #{}] (if (< i n) (let [D2 (if (= 1 (aget inD i)) (conj D (aget cand i)) D)] (recur (+ i 1) D2)) D)) keep]
+          (let [nm (aget cand i) why (fail-reason fs i)]
             (leave! fs i)
             (recur (assoc keep nm why))))))))
 
@@ -567,36 +568,36 @@
         nf (wasm/func-count T)
         named-rows (by-function S nf (fn [k] (or (= k 1) (= k 2))))
         ground-rows (by-function S nf (fn [k] (= k 4)))
-        roles (let [a (vs.core/int-array (max nf 1))]
+        roles (let [a (int-array (max nf 1))]
                 (loop [r 0] (when (< r (:nrows S))
                               (let [f (symtab/row-fi S r) k (symtab/row-kind S r)]
-                                (when (and (>= f 0) (< f nf) (not= k 1) (not= k 2)) (vs.core/aset a f 1)))
+                                (when (and (>= f 0) (< f nf) (not= k 1) (not= k 2)) (aset a f 1)))
                               (recur (+ r 1))))
-                (loop [i 0] (when (< i 19) (let [x (vs.core/aget (:slots S) i)] (when (and (>= x 0) (< x nf)) (vs.core/aset a x 1))) (recur (+ i 1))))
+                (loop [i 0] (when (< i 19) (let [x (aget (:slots S) i)] (when (and (>= x 0) (< x nf)) (aset a x 1))) (recur (+ i 1))))
                 a)
         corpus-ns (map (fn [[ns _]] (str ns "/")) corpus/files)
         members (row-index S 1 (fn [key] (some (fn [p] (.startsWith key p)) corpus-ns)))
         member-keys (vec (index-keys members))
         member-fi (fn [n] (symtab/row-fi S (row-for members n)))
         st (read-records d)
-        have (let [n (:records st) a (vs.core/make-array (max n 1))]
-               (loop [k 0] (when (< k n) (vs.core/aset a k (stream/record-name st k)) (recur (+ k 1))))
+        have (let [n (:records st) a (make-array (max n 1))]
+               (loop [k 0] (when (< k n) (aset a k (stream/record-name st k)) (recur (+ k 1))))
                (corpus/index a n))
         orphan-list (filterv (fn [key] (< (corpus/find-str have key) 0)) member-keys)
         norph (count orphan-list)
-        orphans (let [a (vs.core/make-array (max norph 1))] (loop [i 0] (when (< i norph) (vs.core/aset a i (nth orphan-list i)) (recur (+ i 1)))) a)
+        orphans (let [a (make-array (max norph 1))] (loop [i 0] (when (< i norph) (aset a i (nth orphan-list i)) (recur (+ i 1)))) a)
         ;; every orphan's link keys (the candidates' are among them), marked in the one pass over the corpus that
         ;; also finds which orphans' defining forms it has
         kx (key-index (mapcat (fn [n] (link-keys n (keys-of S ground-rows (member-fi n)))) orphan-list))
-        named (vs.core/int-array (max (:n kx) 1)) carried (vs.core/int-array (max (:n kx) 1))
+        named (int-array (max (:n kx) 1)) carried (int-array (max (:n kx) 1))
         defined (read-corpus repo orphans norph (corpus/index orphans norph) kx named)
-        cand-names (corpus/sorted-vec (map (fn [i] (vs.core/aget orphans i)) (filter (fn [i] (= 0 (vs.core/aget defined i))) (range norph))))
+        cand-names (corpus/sorted-vec (map (fn [i] (aget orphans i)) (filter (fn [i] (= 0 (aget defined i))) (range norph))))
         cand-set (into #{} cand-names)
         in-cand? (fn [nm] (contains? cand-set nm))
         ;; supersession: a name's fn-def records whose module is not empty, in stream order
         def-records (loop [k 0 m {}]                       ; every fn-def record by name, in stream order
                       (if (< k (:records st))
-                        (recur (+ k 1) (if (= 1 (vs.core/aget (:kind st) k))
+                        (recur (+ k 1) (if (= 1 (aget (:kind st) k))
                                          (let [nm (stream/record-name st k)] (assoc m nm (conj (get m nm []) k)))
                                          m))
                         m))
@@ -610,13 +611,13 @@
         ;; the keys of every candidate, named by a corpus token or carried by the stream
         cand-keys (mapv (fn [n] (link-keys n (keys-of S ground-rows (member-fi n)))) cand-names)
         _ (when (> (:n kx) 0) (mark-texts! st kx carried))
-        flagged (fn [marks ks] (first (corpus/sorted-vec (filter (fn [k] (= 1 (vs.core/aget marks (corpus/find-str (:ix kx) k)))) ks))))
+        flagged (fn [marks ks] (first (corpus/sorted-vec (filter (fn [k] (= 1 (aget marks (corpus/find-str (:ix kx) k)))) ks))))
         prior (read-keep d)
         declared (read-declared repo)
         [D keep] (reduce (fn [[D keep] [n ks]]
                            (let [x (member-fi n)
                                  other (concat (remove in-cand? (keys-of S named-rows x))
-                                               (if (= 1 (vs.core/aget roles x)) ["a row of another kind, or a slot"] []))
+                                               (if (= 1 (aget roles x)) ["a row of another kind, or a slot"] []))
                                  tok (let [t (flagged named ks)] (if (contains? declared n) nil t)) hit (let [h (flagged carried ks)] (if (contains? declared n) nil h))]
                              (cond (contains? prior n) [D (assoc keep n (str "an earlier link reached it (" (let [w (get prior n)] (.slice w 0 (min 160 (.-length w)))) ")"))]
                                    tok [D (assoc keep n (str "a corpus token names it (" tok ")"))]
@@ -652,7 +653,7 @@
         [D keep] (reduce (fn [[D keep] n]
                            (let [x (member-fi n)
                                  other (concat (remove in-D? (keys-of S named-rows x))
-                                               (if (= 1 (vs.core/aget roles x)) ["a row of another kind, or a slot"] []))]
+                                               (if (= 1 (aget roles x)) ["a row of another kind, or a slot"] []))]
                              (cond (contains? prior n) [D (assoc keep n (str "an earlier link reached it (" (let [w (get prior n)] (.slice w 0 (min 160 (.-length w)))) ")"))]
                                    (seq other) [D (assoc keep n (str "its function " x " is also named by " (first other)))]
                                    (= x (:start T)) [D (assoc keep n "it is the start function")]
@@ -717,16 +718,16 @@
    reasons over the functions: a row's index, or -1 `_start` · -2 start · -3 element segment · -4 global init · -100 - i
    slot i]"
   [L S]
-  (let [nf (wasm/func-count L) why (vs.core/int-array (max nf 1))]
-    (loop [f 0] (when (< f nf) (vs.core/aset why f -5) (recur (+ f 1))))
-    (let [add (fn [fs f r] (if (or (< f 0) (>= f nf) (not= -5 (vs.core/aget why f))) fs (do (vs.core/aset why f r) (conj fs f))))
+  (let [nf (wasm/func-count L) why (int-array (max nf 1))]
+    (loop [f 0] (when (< f nf) (aset why f -5) (recur (+ f 1))))
+    (let [add (fn [fs f r] (if (or (< f 0) (>= f nf) (not= -5 (aget why f))) fs (do (aset why f r) (conj fs f))))
           fs (loop [i 0 fs []]
                (if (< i (:nexports L))
                  (let [x (wasm/export L i)]
                    (recur (+ i 1) (if (and (= 0 (:kind x)) (= "_start" (wasm/export-name L i))) (add fs (:index x) -1) fs)))
                  fs))
           fs (loop [r 0 fs fs] (if (< r (:nrows S)) (recur (+ r 1) (add fs (symtab/row-fi S r) r)) fs))
-          fs (loop [i 0 fs fs] (if (< i 19) (recur (+ i 1) (add fs (vs.core/aget (:slots S) i) (- -100 i))) fs))
+          fs (loop [i 0 fs fs] (if (< i 19) (recur (+ i 1) (add fs (aget (:slots S) i) (- -100 i))) fs))
           fs (if (some? (:start L)) (add fs (:start L) -2) fs)
           fs (reduce (fn [fs x] (add fs x -3)) fs (:elem-funcs L))
           fs (reduce (fn [fs x] (add fs x -4)) fs (:global-funcs L))]
@@ -776,11 +777,11 @@
         [rs why] (roots L S)
         par (graph/reach g rs)
         reached (reduce (fn [out [x n]]
-                          (if (= -2 (vs.core/aget par x))
+                          (if (= -2 (aget par x))
                             out
-                            (let [ch (loop [y x ch []] (if (= y -1) ch (recur (vs.core/aget par y) (conj ch y))))]
+                            (let [ch (loop [y x ch []] (if (= y -1) ch (recur (aget par y) (conj ch y))))]
                               (conj out [n (str (str/join " <- " (map (fn [c] (str c ":" (symtab/name-of names c))) ch))
-                                                " [" (reason S (vs.core/aget why (peek ch))) "]")]))))
+                                                " [" (reason S (aget why (peek ch))) "]")]))))
                         [] xs)
         bad (or (seq fails) (seq reached))]
     (println (str "DROPDEL-VERIFY: " (count xs) " dropped · rows naming them " nrow " · stubs " nstub "/" (count xs)

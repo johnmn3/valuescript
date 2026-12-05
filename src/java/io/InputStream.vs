@@ -10,7 +10,8 @@
             [java.io.IOException]
             [java.io.EOFException]
             [java.io.Reader :as r]
-            [java.nio.charset.Charset :as cs]))
+            [java.nio.charset.Charset :as cs])
+  (:refer-clojure :exclude [aset]))
 
 (defn -st "the instance's state atom" [this] (get this :st))
 
@@ -28,7 +29,7 @@
     (i/throw! "java.lang.UnsupportedOperationException" "not a mutable byte array"))
   (loop [k 0]
     (if (< k (.-length bs))
-      (do (vs.core/aset b (+ off k) (-signed (.charCodeAt bs k))) (recur (inc k)))
+      (do (aset b (+ off k) (-signed (.charCodeAt bs k))) (recur (inc k)))
       (.-length bs))))
 
 (defn -read

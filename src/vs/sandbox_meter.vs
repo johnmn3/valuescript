@@ -34,7 +34,8 @@
 ;;   - emitMeterSnapshot returns a Promise exactly as the JS async fn
 ;;     did, built as a .then chain (facade targets refuse hasAwait).
 
-(ns vs.sandbox-meter)
+(ns vs.sandbox-meter
+  (:refer-clojure :exclude [aget aset]))
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used
@@ -54,7 +55,7 @@
         n (.-length kvs)]
     (do (loop [i 0]
           (if (< i n)
-            (do (vs.core/aset o (vs.core/aget kvs i) (vs.core/aget kvs (+ i 1)))
+            (do (aset o (aget kvs i) (aget kvs (+ i 1)))
                 (recur (+ i 2)))))
         o)))
 
@@ -127,13 +128,13 @@
   (do (set! (.-bridgeGas m) (+ (.-bridgeGas m) cost))
       (set! (.-bridgeCalls m) (+ (.-bridgeCalls m) 1))
       (let [bf (.-byFunction m)
-            prev (vs.core/aget bf fnName)]
-        (vs.core/aset bf fnName (+ (if (nil? prev) 0 prev) cost)))
+            prev (aget bf fnName)]
+        (aset bf fnName (+ (if (nil? prev) 0 prev) cost)))
       (let [ac (.-_activeCid m)]
         (if (if (nil? ac) false (js/Boolean ac))
           (let [bc (.-byCid m)
-                prev (vs.core/aget bc ac)]
-            (vs.core/aset bc ac (+ (if (nil? prev) 0 prev) cost)))))
+                prev (aget bc ac)]
+            (aset bc ac (+ (if (nil? prev) 0 prev) cost)))))
       (if (.-exhausted m) (-throwGasExhausted m))
       nil))
 
@@ -142,7 +143,7 @@
 ;; can't be plumbed (CF Workers — L-6).
 (defn- -gasCharge [m op times]
   (let [t (if (js/Object.is times js/undefined) 1 times)
-        base (vs.core/aget gas-costs op)
+        base (aget gas-costs op)
         cost (* (if (nil? base) 0 base) t)]
     (if (> cost 0) (-gasChargeBridge m op cost))))
 
@@ -199,8 +200,8 @@
       (set! (.-allocCount m) (+ (.-allocCount m) 1))
       (if (if (nil? cid) false (js/Boolean cid))
         (let [bc (.-byCid m)
-              prev (vs.core/aget bc cid)]
-          (vs.core/aset bc cid (+ (if (nil? prev) 0 prev) bytes))))
+              prev (aget bc cid)]
+          (aset bc cid (+ (if (nil? prev) 0 prev) bytes))))
       (if (> (.-liveBytes m) (.-peakLiveBytes m))
         (set! (.-peakLiveBytes m) (.-liveBytes m)))
       (if (if (> (.-limit m) 0) (> (.-liveBytes m) (.-limit m)) false)
@@ -246,17 +247,17 @@
   (if (if (nil? cid) true (not (js/Boolean cid)))
     nil
     (let [bc (.-byCid m)]
-      (do (if (nil? (vs.core/aget bc cid))
-            (vs.core/aset bc cid (-obj "in" 0 "out" 0 "reqIn" 0 "reqOut" 0)))
-          (vs.core/aget bc cid)))))
+      (do (if (nil? (aget bc cid))
+            (aset bc cid (-obj "in" 0 "out" 0 "reqIn" 0 "reqOut" 0)))
+          (aget bc cid)))))
 
 (defn- -netEnsurePeer [m peer]
   (if (if (nil? peer) true (not (js/Boolean peer)))
     nil
     (let [bp (.-byPeer m)]
-      (do (if (nil? (vs.core/aget bp peer))
-            (vs.core/aset bp peer (-obj "in" 0 "out" 0)))
-          (vs.core/aget bp peer)))))
+      (do (if (nil? (aget bp peer))
+            (aset bp peer (-obj "in" 0 "out" 0)))
+          (aget bp peer)))))
 
 (defn- -netRecordIn [m bytes opts]
   (let [o (-optsOr opts)
@@ -337,9 +338,9 @@
   (if (if (nil? cid) true (not (js/Boolean cid)))
     nil
     (let [bc (.-byCid m)]
-      (do (if (nil? (vs.core/aget bc cid))
-            (vs.core/aset bc cid (-obj "L1" 0 "L2" 0 "L3" 0 "L4" 0 "reads" 0 "writes" 0)))
-          (vs.core/aget bc cid)))))
+      (do (if (nil? (aget bc cid))
+            (aset bc cid (-obj "L1" 0 "L2" 0 "L3" 0 "L4" 0 "reads" 0 "writes" 0)))
+          (aget bc cid)))))
 
 (defn- -stoRecordWrite [m tier bytes opts]
   (if (not (-stoValidTier tier))
@@ -348,10 +349,10 @@
           n (-numOr0 bytes)
           tb (.-tierBytes m)
           tw (.-tierWrites m)]
-      (do (vs.core/aset tb tier (+ (vs.core/aget tb tier) n))
-          (vs.core/aset tw tier (+ (vs.core/aget tw tier) 1))
+      (do (aset tb tier (+ (aget tb tier) n))
+          (aset tw tier (+ (aget tw tier) 1))
           (let [c (-stoEnsureCid m (-orNullish (.-cid o) (.-_activeCid m)))]
-            (if c (do (vs.core/aset c tier (+ (vs.core/aget c tier) n))
+            (if c (do (aset c tier (+ (aget c tier) n))
                       (set! (.-writes c) (+ (.-writes c) 1)))))
           nil))))
 
@@ -361,7 +362,7 @@
     (let [o (-optsOr opts)
           tr (.-tierReads m)]
       ;; bytes tracked on write; reads count events (the JS discarded n).
-      (do (vs.core/aset tr tier (+ (vs.core/aget tr tier) 1))
+      (do (aset tr tier (+ (aget tr tier) 1))
           (let [c (-stoEnsureCid m (-orNullish (.-cid o) (.-_activeCid m)))]
             (if c (set! (.-reads c) (+ (.-reads c) 1))))
           nil))))
@@ -388,7 +389,7 @@
                   "byCid" (js/Object.)
                   "_activeCid" nil)]
     (do (-defGetter m "persistedBytes"
-                    (fn [] (+ (vs.core/aget (.-tierBytes m) "L3") (vs.core/aget (.-tierBytes m) "L4"))))
+                    (fn [] (+ (aget (.-tierBytes m) "L3") (aget (.-tierBytes m) "L4"))))
         (set! (.-setActiveCid m)
               (fn [cid] (set! (.-_activeCid m)
                               (if (if (nil? cid) false (js/Boolean cid)) cid nil))))
@@ -445,18 +446,18 @@
           n (.-length ks)]
       (do (loop [i 0]
             (if (< i n)
-              (do (let [k (vs.core/aget ks i)
-                        a (vs.core/aget curr k)
-                        b (vs.core/aget prev k)]
+              (do (let [k (aget ks i)
+                        a (aget curr k)
+                        b (aget prev k)]
                     (if (.includes preserveKeys k)
-                      (vs.core/aset out k a)
+                      (aset out k a)
                       (if (if (js-number? a) (js-number? b) false)
-                        (vs.core/aset out k (- a b))
+                        (aset out k (- a b))
                         (if (if (nil? a)
                               false
                               (if (-hostObj? a) (not (js/Array.isArray a)) false))
-                          (vs.core/aset out k (-diffByKey (if (nil? b) (js/Object.) b) a preserveKeys))
-                          (vs.core/aset out k a)))))
+                          (aset out k (-diffByKey (if (nil? b) (js/Object.) b) a preserveKeys))
+                          (aset out k a)))))
                   (recur (+ i 1)))))
           out))))
 
@@ -508,7 +509,7 @@
         snap (-snapshotNow meters o)
         prev (.-prev o)
         body (if (js/Boolean prev) (-snapshotDelta prev snap) snap)]
-    (do (vs.core/aset body ":period" period)
+    (do (aset body ":period" period)
         (if (if (nil? sink) false (js-fn? (.-emit sink)))
           (.then (js/Promise.resolve (.emit sink ":events" ":vs.infra.meter/snapshot" body))
                  (.bind -emitSnapReturn nil snap))

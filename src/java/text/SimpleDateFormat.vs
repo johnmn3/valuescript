@@ -18,7 +18,8 @@
             [java.util.TimeZone :as tz]
             [java.util.Date]
             [java.util.GregorianCalendar :as gc]
-            [java.text.ParseException]))
+            [java.text.ParseException])
+  (:refer-clojure :exclude [hash]))
 
 ;; ── the pattern ───────────────────────────────────────────────────────────────────────────────────────────────
 (def -letters "GyMdkHmsSEDFwWahKzZYuXL")
@@ -347,4 +348,4 @@
     "equals"          (fn [this o]
                         (and (map? o) (= (get o :vs-type) "java.text.SimpleDateFormat")
                              (= (get (-st this) :pattern) (get (-st o) :pattern))))
-    "hashCode"        (fn [this] (vs.core/hash (get (-st this) :pattern)))}})
+    "hashCode"        (fn [this] (hash (get (-st this) :pattern)))}})

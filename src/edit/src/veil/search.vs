@@ -6,7 +6,8 @@
 
    Phase 10 of the Veil code editor."
   (:require [veil.text :as t]
-            [veil.rangeset :as rs]))
+            [veil.rangeset :as rs])
+  (:refer-clojure :exclude [aget]))
 
 ;; ── Search cursor ──────────────────────────────────────────────────
 
@@ -38,7 +39,7 @@
         (let [m (.exec re text)]
           (if (nil? m)
             matches
-            (let [match-str (vs.core/aget m 0)
+            (let [match-str (aget m 0)
                   idx (.-index m)]
               ;; Prevent infinite loop on zero-length matches
               (when (= (.-lastIndex re) idx)

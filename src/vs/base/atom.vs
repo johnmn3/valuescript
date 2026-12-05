@@ -48,7 +48,8 @@
   (:require [System :as System] [Thread :as Thread] [vs.base.region :as vm]
             [eve.tally :as tally]
             [eve.deftype-proto.alloc :as alloc]
-            [eve.slab-io :as slab]))
+            [eve.slab-io :as slab])
+  (:refer-clojure :exclude [aset]))
 
 ;; ── layout constants (eve deftype_proto/data.cljc, alloc.cljc, coalesc.cljc, atom.cljc) ──────────────────────
 
@@ -266,7 +267,7 @@
     (doseq [w (nth (:desc d) ci)] (vm/extend-file! w (desc-col-bytes total)))
     (swap! (:totals d) assoc ci total)
     ;; eve's slab context over the same files reads the class's blocks up to its total (alloc ctx-allocated?)
-    (when-let [s (:sio d)] (vs.core/aset (.-total-blocks (slab/domain-ctx s)) ci total))))
+    (when-let [s (:sio d)] (aset (.-total-blocks (slab/domain-ctx s)) ci total))))
 
 (defn- c6-addr [d off] (+ (:addr (:c6 d)) off))
 

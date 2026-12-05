@@ -6,7 +6,8 @@
    layer is 52 forms of bake's 329.
 
    Everything below the ns form is bake.vs's `;; ── bytes` section through `jget`, byte for byte; vs/toolchain/chain's
-   cut stage refuses a tree where the two differ. Change it there first, then copy it here.")
+   cut stage refuses a tree where the two differ. Change it there first, then copy it here."
+  (:refer-clojure :exclude [aget aset int-array make-array]))
 
 ;; ── bytes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -21,7 +22,7 @@
     t))
 
 (def byte-state (atom nil))   ;; [the byte table, 4,096 zero bytes], set once by `init-bytes!`
-(def byte-strs (vs.core/make-array 256))   ;; the 256 one-byte strings, filled once by `init-bytes!` (an `aget` where a `subs` costs ~126 B)
+(def byte-strs (make-array 256))   ;; the 256 one-byte strings, filled once by `init-bytes!` (an `aget` where a `subs` costs ~126 B)
 
 (defn init-bytes!
   "builds the byte table, the one-byte strings and a block of zeros"
@@ -29,11 +30,11 @@
   (let [t (byte-table)
         z (__vs-rt-strleaf 4096)
         zb (.slice t 0 1)]
-    (loop [b 0] (when (< b 256) (vs.core/aset byte-strs b (.slice t b (inc b))) (recur (inc b))))
+    (loop [b 0] (when (< b 256) (aset byte-strs b (.slice t b (inc b))) (recur (inc b))))
     (loop [p 0] (when (< p 4096) (__vs-rt-strput z p zb) (recur (inc p))))
     (reset! byte-state [t z])))
 
-(defn byte-str [b] (vs.core/aget byte-strs b))
+(defn byte-str [b] (aget byte-strs b))
 
 (defn put8
   "writes byte b at p of the leaf buf; the next position"
@@ -145,8 +146,8 @@
 (defn sort-indices
   "the indices 0..n-1 in the order (before? i j) puts them (a stable merge sort over two int-arrays) -> an int-array"
   [before? n]
-  (let [a (vs.core/int-array n) b (vs.core/int-array n)]
-    (loop [i 0] (when (< i n) (vs.core/aset a i i) (recur (inc i))))
+  (let [a (int-array n) b (int-array n)]
+    (loop [i 0] (when (< i n) (aset a i i) (recur (inc i))))
     (loop [src a dst b w 1]
       (if (>= w n)
         src
@@ -155,9 +156,9 @@
                 (let [mid (lesser (+ lo w) n) hi (lesser (+ lo (* 2 w)) n)]
                   (loop [i lo j mid k lo]
                     (when (< k hi)
-                      (if (and (< j hi) (or (>= i mid) (before? (vs.core/aget src j) (vs.core/aget src i))))
-                        (do (vs.core/aset dst k (vs.core/aget src j)) (recur i (inc j) (inc k)))
-                        (do (vs.core/aset dst k (vs.core/aget src i)) (recur (inc i) j (inc k))))))
+                      (if (and (< j hi) (or (>= i mid) (before? (aget src j) (aget src i))))
+                        (do (aset dst k (aget src j)) (recur i (inc j) (inc k)))
+                        (do (aset dst k (aget src i)) (recur (inc i) j (inc k))))))
                   (recur hi))))
             (recur dst src (* 2 w)))))))
 
@@ -167,7 +168,7 @@
   (let [n (count v)]
     (if (< n 2)
       v
-      (let [o (sort-indices (fn [i j] (before? (nth v i) (nth v j))) n)] (mapv (fn [k] (nth v (vs.core/aget o k))) (range n))))))
+      (let [o (sort-indices (fn [i j] (before? (nth v i) (nth v j))) n)] (mapv (fn [k] (nth v (aget o k))) (range n))))))
 
 (defn sort-strings [v] (sort-by-index (fn [x y] (< (cmp-bytes x y) 0)) v))
 
@@ -187,15 +188,15 @@
   [ks]
   (let [n (count ks)
         size (loop [z 16] (if (< z (* 2 n)) (recur (* 2 z)) z))
-        slots (vs.core/int-array size)
-        prev (vs.core/int-array (+ n 1))]
+        slots (int-array size)
+        prev (int-array (+ n 1))]
     (loop [i 0]
       (when (< i n)
         (let [k (nth ks i)]
           (loop [j (mod (str-hash k) size)]
-            (let [v (vs.core/aget slots j)]
-              (cond (= v 0) (vs.core/aset slots j (inc i))
-                    (= (nth ks (dec v)) k) (do (vs.core/aset prev i v) (vs.core/aset slots j (inc i)))
+            (let [v (aget slots j)]
+              (cond (= v 0) (aset slots j (inc i))
+                    (= (nth ks (dec v)) k) (do (aset prev i v) (aset slots j (inc i)))
                     :else (recur (mod (inc j) size)))))
           (recur (inc i)))))
     {:keys ks :slots slots :size size :prev prev}))
@@ -205,7 +206,7 @@
   [ix k]
   (let [size (:size ix) slots (:slots ix) ks (:keys ix)]
     (loop [j (mod (str-hash k) size)]
-      (let [v (vs.core/aget slots j)]
+      (let [v (aget slots j)]
         (cond (= v 0) -1
               (= (nth ks (dec v)) k) (dec v)
               :else (recur (mod (inc j) size)))))))
@@ -215,7 +216,7 @@
   [ix k]
   (let [prev (:prev ix)]
     (loop [pos (str-pos ix k) out ()]
-      (if (< pos 0) out (recur (dec (vs.core/aget prev pos)) (cons pos out))))))
+      (if (< pos 0) out (recur (dec (aget prev pos)) (cons pos out))))))
 
 ;; ── JSON: read the inputs, write the manifest ─────────────────────────────────────────────────────────────────────
 

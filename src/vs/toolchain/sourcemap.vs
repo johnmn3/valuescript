@@ -14,7 +14,8 @@
    Every table a tool builds per mark or per mapping is an int array: on the compiled path a vector conj costs ~6-11 KB
    and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")."
   (:require [vs.toolchain.wasm :as wasm]
-            [vs.toolchain.bytes :as b]))
+            [vs.toolchain.bytes :as b])
+  (:refer-clojure :exclude [aget alength aset int-array make-array]))
 
 ;; ── base64 (RFC 4648, padded) ───────────────────────────────────────────────────────────────────────────────────
 
@@ -77,13 +78,13 @@
       (recur (quot u 32) (b/put8 buf p (b64-digit (+ 32 (mod u 32))))))))
 
 (defn read-vlq
-  "the VLQ at p of s; the position after it is written to (vs.core/aget at 0)"
+  "the VLQ at p of s; the position after it is written to (aget at 0)"
   [s p at]
   (loop [q p shift 1 u 0]
     (let [d (b64-value (.charCodeAt s q)) u (+ u (* (bit-and d 31) shift))]
       (if (>= d 32)
         (recur (inc q) (* shift 32) u)
-        (do (vs.core/aset at 0 (inc q))
+        (do (aset at 0 (inc q))
             (if (= (bit-and u 1) 1) (- 0 (quot u 2)) (quot u 2)))))))
 
 ;; ── JSON strings ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -122,11 +123,11 @@
 
 ;; ── a compile's position marks: the `vs.pos` section ─────────────────────────────────────────────────────────────
 
-(defn- rd-uleb "the ULEB at (vs.core/aget at 0) of s; the position moves past it" [s at]
-  (let [p (vs.core/aget at 0)] (vs.core/aset at 0 (wasm/leb-end s p)) (wasm/uleb s p)))
+(defn- rd-uleb "the ULEB at (aget at 0) of s; the position moves past it" [s at]
+  (let [p (aget at 0)] (aset at 0 (wasm/leb-end s p)) (wasm/uleb s p)))
 
-(defn- rd-name "the name (ULEB length, bytes) at (vs.core/aget at 0) of s; the position moves past it" [s at]
-  (let [n (rd-uleb s at) p (vs.core/aget at 0)] (vs.core/aset at 0 (+ p n)) (.slice s p (+ p n))))
+(defn- rd-name "the name (ULEB length, bytes) at (aget at 0) of s; the position moves past it" [s at]
+  (let [n (rd-uleb s at) p (aget at 0)] (aset at 0 (+ p n)) (.slice s p (+ p n))))
 
 (defn pos-marks
   "the position marks module bytes s (parsed: m) carry in their `vs.pos` section, or nil when they carry none:
@@ -136,8 +137,8 @@
   [s m]
   (let [c (get (:customs m) "vs.pos")]
     (when c
-      (let [at (vs.core/int-array 1)
-            _ (vs.core/aset at 0 (first c))
+      (let [at (int-array 1)
+            _ (aset at 0 (first c))
             version (rd-uleb s at)]
         (when (not= version 1) (wasm/refuse (str "vs.pos version " version " (this reader reads 1)") {}))
         (let [nf (rd-uleb s at)
@@ -145,17 +146,17 @@
               source (rd-name s at)
               _ (loop [k 2] (when (< k nf) (rd-name s at) (recur (inc k))))
               n (rd-uleb s at)
-              off (vs.core/int-array n) file (vs.core/int-array n) line (vs.core/int-array n) col (vs.core/int-array n)
-              eline (vs.core/int-array n) ecol (vs.core/int-array n) macro (vs.core/make-array n)]
+              off (int-array n) file (int-array n) line (int-array n) col (int-array n)
+              eline (int-array n) ecol (int-array n) macro (make-array n)]
           (loop [i 0]
             (when (< i n)
-              (vs.core/aset off i (rd-uleb s at))
-              (vs.core/aset file i (rd-uleb s at))
-              (vs.core/aset line i (rd-uleb s at))
-              (vs.core/aset col i (rd-uleb s at))
-              (vs.core/aset eline i (rd-uleb s at))
-              (vs.core/aset ecol i (rd-uleb s at))
-              (let [nm (rd-name s at)] (vs.core/aset macro i (if (= (.-length nm) 0) nil nm)))
+              (aset off i (rd-uleb s at))
+              (aset file i (rd-uleb s at))
+              (aset line i (rd-uleb s at))
+              (aset col i (rd-uleb s at))
+              (aset eline i (rd-uleb s at))
+              (aset ecol i (rd-uleb s at))
+              (let [nm (rd-name s at)] (aset macro i (if (= (.-length nm) 0) nil nm)))
               (recur (inc i))))
           {:prelude prelude :source source :n n :off off :file file :line line :col col :eline eline :ecol ecol
            :macro macro})))))
@@ -170,27 +171,27 @@
   (let [size (loop [i 0 g 0 s 0 l 0 c 0 nm 0 k 0]
                (if (>= i n)
                  k
-                 (let [k (+ k (if (> i 0) 1 0) (vlq-len (- (vs.core/aget gen i) g)))]
-                   (if (< (vs.core/aget src i) 0)
-                     (recur (inc i) (vs.core/aget gen i) s l c nm k)
-                     (let [k (+ k (vlq-len (- (vs.core/aget src i) s)) (vlq-len (- (vs.core/aget line i) l)) (vlq-len (- (vs.core/aget col i) c)))
-                           k (if (>= (vs.core/aget name i) 0) (+ k (vlq-len (- (vs.core/aget name i) nm))) k)]
-                       (recur (inc i) (vs.core/aget gen i) (vs.core/aget src i) (vs.core/aget line i) (vs.core/aget col i)
-                              (if (>= (vs.core/aget name i) 0) (vs.core/aget name i) nm) k))))))
+                 (let [k (+ k (if (> i 0) 1 0) (vlq-len (- (aget gen i) g)))]
+                   (if (< (aget src i) 0)
+                     (recur (inc i) (aget gen i) s l c nm k)
+                     (let [k (+ k (vlq-len (- (aget src i) s)) (vlq-len (- (aget line i) l)) (vlq-len (- (aget col i) c)))
+                           k (if (>= (aget name i) 0) (+ k (vlq-len (- (aget name i) nm))) k)]
+                       (recur (inc i) (aget gen i) (aget src i) (aget line i) (aget col i)
+                              (if (>= (aget name i) 0) (aget name i) nm) k))))))
         out (b/leaf size)]
     (loop [i 0 g 0 s 0 l 0 c 0 nm 0 p 0]
       (if (>= i n)
         out
         (let [p (if (> i 0) (b/put8 out p 44) p)
-              p (put-vlq out p (- (vs.core/aget gen i) g))]
-          (if (< (vs.core/aget src i) 0)
-            (recur (inc i) (vs.core/aget gen i) s l c nm p)
-            (let [p (put-vlq out p (- (vs.core/aget src i) s))
-                  p (put-vlq out p (- (vs.core/aget line i) l))
-                  p (put-vlq out p (- (vs.core/aget col i) c))
-                  p (if (>= (vs.core/aget name i) 0) (put-vlq out p (- (vs.core/aget name i) nm)) p)]
-              (recur (inc i) (vs.core/aget gen i) (vs.core/aget src i) (vs.core/aget line i) (vs.core/aget col i)
-                     (if (>= (vs.core/aget name i) 0) (vs.core/aget name i) nm) p))))))))
+              p (put-vlq out p (- (aget gen i) g))]
+          (if (< (aget src i) 0)
+            (recur (inc i) (aget gen i) s l c nm p)
+            (let [p (put-vlq out p (- (aget src i) s))
+                  p (put-vlq out p (- (aget line i) l))
+                  p (put-vlq out p (- (aget col i) c))
+                  p (if (>= (aget name i) 0) (put-vlq out p (- (aget name i) nm)) p)]
+              (recur (inc i) (aget gen i) (aget src i) (aget line i) (aget col i)
+                     (if (>= (aget name i) 0) (aget name i) nm) p))))))))
 
 (defn json-array "a JSON array of already written items" [items] (str "[" (apply str (interpose "," items)) "]"))
 
@@ -218,14 +219,14 @@
   [s m]
   (let [c (get (:customs m) "sourceMappingURL")]
     (when c
-      (let [at (vs.core/int-array 1) _ (vs.core/aset at 0 (first c)) url (rd-name s at) k (.-length url-prefix)]
+      (let [at (int-array 1) _ (aset at 0 (first c)) url (rd-name s at) k (.-length url-prefix)]
         (when (and (>= (.-length url) k) (= (.slice url 0 k) url-prefix))
           (b64-decode url k (.-length url)))))))
 
 (defn- str-array "the JSON array of strings (or nulls) at p of j, as an array" [j p]
-  (let [ps (b/json-array-positions j p) a (vs.core/make-array (count ps))]
+  (let [ps (b/json-array-positions j p) a (make-array (count ps))]
     (loop [i 0] (when (< i (count ps))
-                  (let [q (nth ps i)] (vs.core/aset a i (if (= (.charCodeAt j q) 34) (b/json-str j q) nil)))
+                  (let [q (nth ps i)] (aset a i (if (= (.charCodeAt j q) 34) (b/json-str j q) nil)))
                   (recur (inc i))))
     a))
 
@@ -237,22 +238,22 @@
   (let [mp (b/json-field-at j 0 "mappings")
         mt (if mp (b/json-str j mp) "")
         n (if (= (.-length mt) 0) 0 (inc (loop [i 0 k 0] (if (< i (.-length mt)) (recur (inc i) (if (= (.charCodeAt mt i) 44) (inc k) k)) k))))
-        gen (vs.core/int-array n) src (vs.core/int-array n) line (vs.core/int-array n) col (vs.core/int-array n) name (vs.core/int-array n)
-        at (vs.core/int-array 1)]
+        gen (int-array n) src (int-array n) line (int-array n) col (int-array n) name (int-array n)
+        at (int-array 1)]
     (loop [i 0 p 0 g 0 s 0 l 0 c 0 nm 0]
       (when (< i n)
-        (let [g (+ g (read-vlq mt p at)) p (vs.core/aget at 0)]
-          (vs.core/aset gen i g)
+        (let [g (+ g (read-vlq mt p at)) p (aget at 0)]
+          (aset gen i g)
           (if (or (>= p (.-length mt)) (= (.charCodeAt mt p) 44))
-            (do (vs.core/aset src i -1) (vs.core/aset name i -1) (recur (inc i) (inc p) g s l c nm))
-            (let [s (+ s (read-vlq mt p at)) p (vs.core/aget at 0)
-                  l (+ l (read-vlq mt p at)) p (vs.core/aget at 0)
-                  c (+ c (read-vlq mt p at)) p (vs.core/aget at 0)]
-              (vs.core/aset src i s) (vs.core/aset line i l) (vs.core/aset col i c)
+            (do (aset src i -1) (aset name i -1) (recur (inc i) (inc p) g s l c nm))
+            (let [s (+ s (read-vlq mt p at)) p (aget at 0)
+                  l (+ l (read-vlq mt p at)) p (aget at 0)
+                  c (+ c (read-vlq mt p at)) p (aget at 0)]
+              (aset src i s) (aset line i l) (aset col i c)
               (if (or (>= p (.-length mt)) (= (.charCodeAt mt p) 44))
-                (do (vs.core/aset name i -1) (recur (inc i) (inc p) g s l c nm))
-                (let [nm (+ nm (read-vlq mt p at)) p (vs.core/aget at 0)]
-                  (vs.core/aset name i nm)
+                (do (aset name i -1) (recur (inc i) (inc p) g s l c nm))
+                (let [nm (+ nm (read-vlq mt p at)) p (aget at 0)]
+                  (aset name i nm)
                   (recur (inc i) (inc p) g s l c nm))))))))
     (let [sp (b/json-field-at j 0 "sources")
           cp (b/json-field-at j 0 "sourcesContent")
@@ -260,15 +261,15 @@
           fp (b/json-field-at j 0 "x_vs_funcs")
           ip (b/json-field-at j 0 "file")
           fs (if fp (b/json-array-positions j fp) [])
-          fidx (vs.core/int-array (count fs)) fstart (vs.core/int-array (count fs)) fname (vs.core/make-array (count fs))]
+          fidx (int-array (count fs)) fstart (int-array (count fs)) fname (make-array (count fs))]
       (loop [i 0]
         (when (< i (count fs))
           (let [e (b/json-read j (nth fs i))]
-            (vs.core/aset fidx i (nth e 0)) (vs.core/aset fstart i (nth e 1)) (vs.core/aset fname i (nth e 2)))
+            (aset fidx i (nth e 0)) (aset fstart i (nth e 1)) (aset fname i (nth e 2)))
           (recur (inc i))))
-      {:sources (if sp (str-array j sp) (vs.core/make-array 0))
+      {:sources (if sp (str-array j sp) (make-array 0))
        :contents (if (and cp (= (.charCodeAt j cp) 91)) (str-array j cp) nil)
-       :names (if np (str-array j np) (vs.core/make-array 0))
+       :names (if np (str-array j np) (make-array 0))
        :n n :gen gen :src src :line line :col col :name name
        :fidx fidx :fstart fstart :fname fname
        :file (if ip (b/json-str j ip) nil)})))
@@ -281,15 +282,15 @@
       (if (>= lo hi)
         (dec lo)
         (let [mid (quot (+ lo hi) 2)]
-          (if (<= (vs.core/aget gen mid) off) (recur (inc mid) hi) (recur lo mid)))))))
+          (if (<= (aget gen mid) off) (recur (inc mid) hi) (recur lo mid)))))))
 
 (defn func-at
   "the index into :fidx / :fstart / :fname of the program function whose code holds module offset off, or -1 (the
    functions are listed in module order; one holds off when its code starts at or before it)"
   [mp off]
   (let [st (:fstart mp)]
-    (loop [lo 0 hi (vs.core/alength st)]
+    (loop [lo 0 hi (alength st)]
       (if (>= lo hi)
         (dec lo)
         (let [mid (quot (+ lo hi) 2)]
-          (if (<= (vs.core/aget st mid) off) (recur (inc mid) hi) (recur lo mid)))))))
+          (if (<= (aget st mid) off) (recur (inc mid) hi) (recur lo mid)))))))

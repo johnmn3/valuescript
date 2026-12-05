@@ -33,7 +33,8 @@
   (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.manifest :as mf]
-            [vs.file :as file]))
+            [vs.file :as file])
+  (:refer-clojure :exclude [aget aset int-array make-array]))
 
 (defn- fail [msg] (println (str "mint: " msg)) (System/exit 1))
 
@@ -145,12 +146,12 @@
 (defn- names-array
   "a .names file's `index TAB name` lines as an array over n functions (nil where a function has no name)"
   [text n]
-  (let [out (vs.core/make-array n)]
+  (let [out (make-array n)]
     (doseq [l (mf/lines text)]
       (let [t (.indexOf l "\t")]
         (when (> t 0)
           (let [i (loop [q 0 v 0] (if (< q t) (recur (inc q) (+ (* v 10) (- (.charCodeAt l q) 48))) v))]
-            (when (< i n) (vs.core/aset out i (subs l (inc t))))))))
+            (when (< i n) (aset out i (subs l (inc t))))))))
     out))
 
 (defn- gen-stub? "the generation carries function f as the stub" [g f]
@@ -189,19 +190,19 @@
         ;; the exported bodies, checked against the generation's names: the pair's body d is its function base + d
         _ (doseq [[nm kind idx] exports]
             (when (and (= kind 0) (>= idx nimp))
-              (let [have (vs.core/aget gnames (+ base (- idx nimp)))]
+              (let [have (aget gnames (+ base (- idx nimp)))]
                 (when (not= have nm) (fail (str "the generation's function " (+ base (- idx nimp)) " is " (pr-str have) ", not the pair's " nm))))))
         export-ix (b/str-index (mapv first exports))
         body-of (fn [nm] (let [p (b/str-pos export-ix nm)] (if (< p 0) -1 (- (nth (nth exports p) 2) nimp))))
         orphans (mapv (fn [o] (obj-get o "name")) (obj-get gen "orphans"))
         _ (doseq [o orphans] (when (< (body-of o) 0) (fail (str "orphan " o " is not a member the pair exports"))))
         orphan-ix (b/str-index orphans)
-        stub? (vs.core/int-array nd)
-        _ (loop [d 0] (when (< d nd) (when (gen-stub? g (+ base d)) (vs.core/aset stub? d 1)) (recur (inc d))))
+        stub? (int-array nd)
+        _ (loop [d 0] (when (< d nd) (when (gen-stub? g (+ base d)) (aset stub? d 1)) (recur (inc d))))
         _ (doseq [k (obj-get gen "kept")]
             (let [d (body-of (obj-get k "name"))]
-              (when (and (>= d 0) (= 1 (vs.core/aget stub? d))) (fail (str "kept member " (obj-get k "name") " is a stub in the generation")))))
-        stubs (reduce + 0 (map (fn [d] (vs.core/aget stub? d)) (range nd)))
+              (when (and (>= d 0) (= 1 (aget stub? d))) (fail (str "kept member " (obj-get k "name") " is a stub in the generation")))))
+        stubs (reduce + 0 (map (fn [d] (aget stub? d)) (range nd)))
         out-exports (vec (remove (fn [[nm kind _]] (and (= kind 0) (in? orphan-ix nm))) exports))
         bytes (rebuild-module m out-exports)
         keep-at (vec (keep (fn [i] (when (not (in? orphan-ix (nth member-names i))) i)) (range (count member-names))))

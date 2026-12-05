@@ -31,7 +31,8 @@
             [veil.peer-editor :as pe]
             [veil.text-render :as tr]
             [vs.term.io :as io]
-            [vs.term.lineedit :as le]))
+            [vs.term.lineedit :as le])
+  (:refer-clojure :exclude [bytes]))
 
 (def hint "C-q quit · C-s save · C-z undo · C-y redo")
 
@@ -161,7 +162,7 @@
   (let [n (.-length s)]
     (loop [i 0 start 0 out []]
       (if (>= i n)
-        (apply vs.core/bytes "" (conj out (.slice s start n)))
+        (apply bytes "" (conj out (.slice s start n)))
         (let [b (.charCodeAt s i)]
           (cond
             (or (>= b 32) (= b 9) (= b 10)) (recur (inc i) start out)
@@ -231,7 +232,7 @@
                 :else (do (swap! editor (fn [ed] (edit-key ed key session)))
                           session))))]
     (if (failed? r)
-      (assoc session :message (vs.core/bytes "that key failed: " (pr-str (vs.core/rt-thrown-value r))))
+      (assoc session :message (bytes "that key failed: " (pr-str (vs.core/rt-thrown-value r))))
       r)))
 
 (defn- find-bytes
@@ -270,8 +271,8 @@
   (let [text (t/text->string (doc-of ed) sep)
         r (vs.core/rt-try-any (fn [] (write path text)))]
     (if (failed? r)
-      [false (vs.core/bytes "NOT SAVED: " path " cannot be written")]
-      [true (vs.core/bytes "saved " (str (.-length text)) (if (= 1 (.-length text)) " byte" " bytes"))])))
+      [false (bytes "NOT SAVED: " path " cannot be written")]
+      [true (bytes "saved " (str (.-length text)) (if (= 1 (.-length text)) " byte" " bytes"))])))
 
 (defn saver
   "a save: (fn [ed] message) writing ed's text through (write path text), the outcome kept in the atom `saves`
@@ -335,7 +336,7 @@
       (let [chunk ((:read io))]
         (if (nil? chunk)
           (assoc session :quit true)
-          (let [session (feed! editor session (vs.core/bytes (:pending session) chunk))]
+          (let [session (feed! editor session (bytes (:pending session) chunk))]
             (recur (if (:draw? session) (render! editor saves session io) session))))))))
 
 (defn open
@@ -362,7 +363,7 @@
             saves (atom {:count 0 :ok true :message nil})
             save-fn (saver (fn [p text] (spit p text)) path sep saves)
             session (session-for editor save-fn path
-                                 {:rows rows :cols cols :draw? draw? :message (when new? (vs.core/bytes "new file · " hint))})
+                                 {:rows rows :cols cols :draw? draw? :message (when new? (bytes "new file · " hint))})
             iomap {:read (fn [] (io/read-chunk)) :write io/write!}]
         (watch-saves! editor save-fn)
         (when draw? (io/write! tr/enter-screen))
@@ -371,7 +372,7 @@
           (let [s @saves
                 n (.-length (t/text->string (doc-of @editor) sep))]
             ;; eight parts at most: a call of nine takes the spread path, which `bytes` does not serve
-            (io/write! (vs.core/bytes path ": " (str n) (if (= 1 n) " byte, " " bytes, ")
+            (io/write! (bytes path ": " (str n) (if (= 1 n) " byte, " " bytes, ")
                               (str (:count s)) (if (= 1 (:count s)) " save" " saves")
-                              (if (:ok s) "" (vs.core/bytes " — " (:message s)))
+                              (if (:ok s) "" (bytes " — " (:message s)))
                               (if (:memory-full end) " — the session ended: memory nearly full\n" "\n")))))))))

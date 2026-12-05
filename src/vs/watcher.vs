@@ -23,7 +23,8 @@
 ;; out (vs/repl/REPL-DECISIONS.md ruling 2); a standalone loop is bounded by :interval-ms and its roots.
 (ns vs.watcher
   (:require [System :as System] [Thread :as Thread] [clojure.string :as str]
-            [vs.src-api :as api]))
+            [vs.src-api :as api])
+  (:refer-clojure :exclude [aget alength aset conj! make-array]))
 
 (defn source-file?
   "is the path one the watcher watches — watcher.js's SOURCE_EXTENSIONS: a Clojure-family file
@@ -57,18 +58,18 @@
     (cond
       (nil? st) nil
       (-dir-stat? st)
-      (do (vs.core/conj! dirs p)
+      (do (conj! dirs p)
           (doseq [nm (or (api/list-dir p) [])]
             (if (or (= (.indexOf nm ".") 0) (= nm "node_modules"))
               nil
               (-scan-into! (if (= p "/") (str "/" nm) (str p "/" nm)) files dirs))))
-      (source-file? p) (vs.core/conj! files p)
+      (source-file? p) (conj! files p)
       :else nil)))
 
 (defn -scan-roots
   "[files dirs] under the roots (arrays)"
   [roots]
-  (let [files (vs.core/make-array 0) dirs (vs.core/make-array 0)]
+  (let [files (make-array 0) dirs (make-array 0)]
     (doseq [r roots] (-scan-into! r files dirs))
     [files dirs]))
 
@@ -78,10 +79,10 @@
    are its baseline: only a later change is a change"
   [roots opts]
   (let [[files dirs] (-scan-roots roots)
-        stats (vs.core/make-array (vs.core/alength files))
-        dstats (vs.core/make-array (vs.core/alength dirs))]
-    (loop [i 0] (if (< i (vs.core/alength files)) (do (vs.core/aset stats i (-fstat (vs.core/aget files i))) (recur (inc i))) nil))
-    (loop [i 0] (if (< i (vs.core/alength dirs)) (do (vs.core/aset dstats i (-fstat (vs.core/aget dirs i))) (recur (inc i))) nil))
+        stats (make-array (alength files))
+        dstats (make-array (alength dirs))]
+    (loop [i 0] (if (< i (alength files)) (do (aset stats i (-fstat (aget files i))) (recur (inc i))) nil))
+    (loop [i 0] (if (< i (alength dirs)) (do (aset dstats i (-fstat (aget dirs i))) (recur (inc i))) nil))
     {:roots roots
      :registry (or (:registry opts) (api/make-registry {}))
      :on-change (:on-change opts)
@@ -138,20 +139,20 @@
   (let [[files dirs] (-scan-roots (:roots w))
         old-files @(:files w)
         old-stats @(:stats w)
-        stats (vs.core/make-array (vs.core/alength files))
-        dstats (vs.core/make-array (vs.core/alength dirs))
+        stats (make-array (alength files))
+        dstats (make-array (alength dirs))
         known (atom {})]
-    (loop [i 0] (if (< i (vs.core/alength old-files)) (do (swap! known assoc (vs.core/aget old-files i) (vs.core/aget old-stats i)) (recur (inc i))) nil))
+    (loop [i 0] (if (< i (alength old-files)) (do (swap! known assoc (aget old-files i) (aget old-stats i)) (recur (inc i))) nil))
     (loop [i 0]
-      (if (< i (vs.core/alength files))
-        (let [f (vs.core/aget files i)]
+      (if (< i (alength files))
+        (let [f (aget files i)]
           (if (contains? @known f)
-            (vs.core/aset stats i (get @known f))
-            (do (vs.core/aset stats i nil)
+            (aset stats i (get @known f))
+            (do (aset stats i nil)
                 (swap! (:pending w) assoc f [(-fstat f) now])))
           (recur (inc i)))
         nil))
-    (loop [i 0] (if (< i (vs.core/alength dirs)) (do (vs.core/aset dstats i (-fstat (vs.core/aget dirs i))) (recur (inc i))) nil))
+    (loop [i 0] (if (< i (alength dirs)) (do (aset dstats i (-fstat (aget dirs i))) (recur (inc i))) nil))
     (reset! (:files w) files) (reset! (:stats w) stats)
     (reset! (:dirs w) dirs) (reset! (:dstats w) dstats)
     nil))
@@ -163,18 +164,18 @@
   (let [now (System/currentTimeMillis)
         dirs @(:dirs w) dstats @(:dstats w)
         dir-changed (loop [i 0]
-                      (if (< i (vs.core/alength dirs))
-                        (if (-same? (-fstat (vs.core/aget dirs i)) (vs.core/aget dstats i)) (recur (inc i)) true)
+                      (if (< i (alength dirs))
+                        (if (-same? (-fstat (aget dirs i)) (aget dstats i)) (recur (inc i)) true)
                         false))]
     (if dir-changed (-rescan! w now) nil)
     (let [files @(:files w) stats @(:stats w)]
       (loop [i 0]
-        (if (< i (vs.core/alength files))
-          (let [st (-fstat (vs.core/aget files i))]
-            (if (-same? st (vs.core/aget stats i))
+        (if (< i (alength files))
+          (let [st (-fstat (aget files i))]
+            (if (-same? st (aget stats i))
               nil
-              (do (vs.core/aset stats i st)
-                  (swap! (:pending w) assoc (vs.core/aget files i) [st now])))
+              (do (aset stats i st)
+                  (swap! (:pending w) assoc (aget files i) [st now])))
             (recur (inc i)))
           nil)))
     (let [due (if (empty? @(:pending w))
@@ -182,10 +183,10 @@
                 (vec (keep (fn [[p [st t]]]
                              (if (and (>= (- now t) (:debounce-ms w)) (-same? st (-fstat p))) p nil))
                            @(:pending w))))
-          done (vs.core/make-array 0)]
+          done (make-array 0)]
       (doseq [p due]
         (swap! (:pending w) dissoc p)
-        (if (and (some? (-fstat p)) (some? (reload! w p))) (vs.core/conj! done p) nil))
+        (if (and (some? (-fstat p)) (some? (reload! w p))) (conj! done p) nil))
       (vec done))))
 
 (defn next-wait-ms

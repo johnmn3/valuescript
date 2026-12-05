@@ -19,7 +19,8 @@
   (:require [System :as System] [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sha256 :as h]
-            [vs.toolchain.wasm :as wasm]))
+            [vs.toolchain.wasm :as wasm])
+  (:refer-clojure :exclude [aget aset int-array make-array]))
 
 (b/init-bytes!)
 
@@ -140,8 +141,8 @@
 
 (def ^:private pct
   ;; "%xx" of each byte, built once (an escape is one aget, not three subs and a join)
-  (let [a (vs.core/make-array 256)]
-    (dotimes [c 256] (vs.core/aset a c (cat* "%" (.slice hexd (quot c 16) (inc (quot c 16))) (.slice hexd (rem c 16) (inc (rem c 16))))))
+  (let [a (make-array 256)]
+    (dotimes [c 256] (aset a c (cat* "%" (.slice hexd (quot c 16) (inc (quot c 16))) (.slice hexd (rem c 16) (inc (rem c 16))))))
     a))
 
 (defn esc
@@ -158,8 +159,8 @@
             (recur (inc i) st parts)
             ;; a byte >= 0x80 is a Latin-1 code point to records.py, which escapes its UTF-8 encoding (two bytes)
             (recur (inc i) (inc i) (if (< c 128)
-                                     (conj (conj (or parts []) (.slice s st i)) (vs.core/aget pct c))
-                                     (conj (conj (conj (or parts []) (.slice s st i)) (vs.core/aget pct (+ 0xc0 (quot c 64)))) (vs.core/aget pct (+ 0x80 (rem c 64))))))))))))
+                                     (conj (conj (or parts []) (.slice s st i)) (aget pct c))
+                                     (conj (conj (conj (or parts []) (.slice s st i)) (aget pct (+ 0xc0 (quot c 64)))) (aget pct (+ 0x80 (rem c 64))))))))))))
 
 (defn- hexv [c] (cond (<= 48 c 57) (- c 48) (<= 97 c 102) (- c 87) :else -1))
 
@@ -384,8 +385,8 @@
   "the next position at or after i of specials[k] (n for none), by the cache nxt: each entry the answer to the last ask,
    reused while it is at or after i (positions only move forward)"
   [t n nxt k i]
-  (let [c (vs.core/aget nxt k)]
-    (if (>= c i) c (let [v (find-bytes t (nth specials k) i) v (if (< v 0) n v)] (vs.core/aset nxt k v) v))))
+  (let [c (aget nxt k)]
+    (if (>= c i) c (let [v (find-bytes t (nth specials k) i) v (if (< v 0) n v)] (aset nxt k v) v))))
 
 (defn- next-special
   "inside a form (depth not 0, a start set) only the bytes in `specials` change the scan: the first at or after i"
@@ -419,8 +420,8 @@
   "the top-level form spans of a source as [[start end] …] (records.py split_forms, byte for byte: inside a form the
    scan jumps from one special byte to the next)"
   [t]
-  (let [n (.-length t) nxt (vs.core/int-array 9)]
-    (loop [k 0] (when (< k 9) (vs.core/aset nxt k -1) (recur (inc k))))
+  (let [n (.-length t) nxt (int-array 9)]
+    (loop [k 0] (when (< k 9) (aset nxt k -1) (recur (inc k))))
     (loop [i 0 depth 0 start -1 out []]
       (let [i (if (and (not= depth 0) (>= start 0) (< i n)) (next-special t n nxt i) i)]
         (if (>= i n)
@@ -471,9 +472,9 @@
 (def ^:private op-class
   ;; each opcode's immediates for the walk, looked up once: 0 none, 1 one LEB, 2 two LEBs (a memarg, as wasmlite's
   ;; _step reads it; call_indirect), 9 the general rule (wasm/instr-end)
-  (let [a (vs.core/int-array 256)]
+  (let [a (int-array 256)]
     (dotimes [i 256]
-      (vs.core/aset a i (cond (or (<= i 0x01) (= i 0x05) (= i 0x0b) (= i 0x0f) (= i 0x1a) (= i 0x1b) (= i 0xd1) (= i 0x0a) (= i 0x19) (<= 0x45 i 0xc4)) 0
+      (aset a i (cond (or (<= i 0x01) (= i 0x05) (= i 0x0b) (= i 0x0f) (= i 0x1a) (= i 0x1b) (= i 0xd1) (= i 0x0a) (= i 0x19) (<= 0x45 i 0xc4)) 0
                       (or (= i 0x0c) (= i 0x0d) (= i 0x07) (= i 0x18) (= i 0x08) (= i 0x09) (<= 0x20 i 0x26) (= i 0x41) (= i 0x42)
                           (= i 0x10) (= i 0x12) (= i 0xd2)) 1
                       (or (<= 0x28 i 0x3e) (= i 0x11) (= i 0x13)) 2
@@ -481,7 +482,7 @@
     a))
 
 (defn- step [s p]
-  (let [op (.charCodeAt s p) c (vs.core/aget op-class op)]
+  (let [op (.charCodeAt s p) c (aget op-class op)]
     (cond (= c 0) (inc p)
           (= c 1) (wasm/leb-end s (inc p))
           (= c 2) (wasm/leb-end s (wasm/leb-end s (inc p)))
@@ -517,7 +518,7 @@
   ;; offset below 512 is seen once through a local mark array; the set is asked only on a first sight
   (if (= (.-length s) 0)
     acc
-    (let [oc op-class seen (vs.core/int-array 512)]
+    (let [oc op-class seen (int-array 512)]
       (reduce (fn [acc [id a e]]
                 (if (not= id 10) acc
                     (each-body s a e
@@ -530,14 +531,14 @@
                                                      o (loop [q q r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (unchecked-add r (unchecked-multiply c m)) (recur (inc q) (unchecked-add r (unchecked-multiply (- c 128) m)) (unchecked-multiply m 128)))))
                                                      q (loop [q q] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))]
                                                  (recur q (if (< o 512)
-                                                            (if (= (vs.core/aget seen o) 1) acc (do (vs.core/aset seen o 1) (if (contains? acc o) acc (conj acc o))))
+                                                            (if (= (aget seen o) 1) acc (do (aset seen o 1) (if (contains? acc o) acc (conj acc o))))
                                                             (if (contains? acc o) acc (conj acc o)))))
                                                (= op 0xfe)
                                                (let [q (step s p) sub (wasm/uleb s (inc p)) r (wasm/leb-end s (inc p))]
                                                  (if (= sub 3) (recur q acc)
                                                      (let [o (wasm/uleb s (wasm/leb-end s r))] (recur q (if (contains? acc o) acc (conj acc o))))))
                                                :else
-                                               (let [c (vs.core/aget oc op)]
+                                               (let [c (aget oc op)]
                                                  (recur (cond (= c 0) (inc p)
                                                               (= c 1) (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))
                                                               (= c 2) (let [q (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))]

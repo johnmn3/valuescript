@@ -20,7 +20,8 @@
    into the page runtime after V.init + createRuntime; veil.app.boot requires
    it as `tb`) and test/veil_text_buffer_test.js (boots the runtime itself).
 
-   The host Math calls answer whole offsets as longs (`long`), as the indices they are.")
+   The host Math calls answer whole offsets as longs (`long`), as the indices they are."
+  (:refer-clojure :exclude [aget]))
 
 ;; ── line geometry ────────────────────────────────────────────────
 
@@ -39,14 +40,14 @@
 (defn- -line-end
   "Offset of the end of 1-based `line` (before its newline); doc.length on the last line."
   [doc offs line]
-  (if (< line (.-length offs)) (- (vs.core/aget offs line) 1) (.-length doc)))
+  (if (< line (.-length offs)) (- (aget offs line) 1) (.-length doc)))
 
 (defn docOffsetFromLineCol
   "1-based (line, col) → doc char offset, clamped to the line's end and the doc's last line."
   [doc line1 col]
   (let [offs    (lineOffsets doc)
         line    (long (js/Math.max 1 (js/Math.min line1 (.-length offs))))
-        base    (vs.core/aget offs (- line 1))
+        base    (aget offs (- line 1))
         lineEnd (-line-end doc offs line)]
     (long (js/Math.min (+ base (js/Math.max 0 col)) lineEnd))))
 
@@ -57,9 +58,9 @@
         lo   (loop [lo 0 hi (- (.-length offs) 1)]
                (if (< lo hi)
                  (let [m (quot (+ (+ lo hi) 1) 2)]
-                   (if (<= (vs.core/aget offs m) pos) (recur m hi) (recur lo (- m 1))))
+                   (if (<= (aget offs m) pos) (recur m hi) (recur lo (- m 1))))
                  lo))]
-    (js-obj "line" (+ lo 1) "col" (- pos (vs.core/aget offs lo)))))
+    (js-obj "line" (+ lo 1) "col" (- pos (aget offs lo)))))
 
 ;; ── words ────────────────────────────────────────────────────────
 
@@ -120,7 +121,7 @@
   [doc pos]
   (let [offs (lineOffsets doc)
         line (.-line (lineColFromDocOffset doc pos))]
-    (js-obj "from" (vs.core/aget offs (- line 1)) "to" (-line-end doc offs line))))
+    (js-obj "from" (aget offs (- line 1)) "to" (-line-end doc offs line))))
 
 (defn moveCursorVertical
   "Vertical cursor motion; dir is -1 for up, +1 for down. Preserves the column
@@ -133,7 +134,7 @@
         newLine (+ line dir)]
     (if (< newLine 1) 0
       (if (> newLine (.-length offs)) (.-length doc)
-        (long (js/Math.min (+ (vs.core/aget offs (- newLine 1)) col) (-line-end doc offs newLine)))))))
+        (long (js/Math.min (+ (aget offs (- newLine 1)) col) (-line-end doc offs newLine)))))))
 
 ;; ── high-level state transitions ─────────────────────────────────
 ;; Each returns {doc cursor anchor}; anchor is null once the selection collapses.
@@ -192,7 +193,7 @@
 (defn- -opt
   "A boolean option off a plain opts object (absent / nil opts → false)."
   [opts k]
-  (if (nil? opts) false (js/Boolean (vs.core/aget opts k))))
+  (if (nil? opts) false (js/Boolean (aget opts k))))
 
 (defn- -target
   "The cursor a direction lands on; the cursor itself for an unknown direction (no-op)."
@@ -205,7 +206,7 @@
         (if (js/Object.is direction "down") (moveCursorVertical doc cursor 1)
           (if (js/Object.is direction "home-line")
             (let [offs (lineOffsets doc) line (.-line (lineColFromDocOffset doc cursor))]
-              (vs.core/aget offs (- line 1)))
+              (aget offs (- line 1)))
             (if (js/Object.is direction "end-line")
               (let [offs (lineOffsets doc) line (.-line (lineColFromDocOffset doc cursor))]
                 (-line-end doc offs line))

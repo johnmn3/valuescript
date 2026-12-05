@@ -14,7 +14,8 @@
             [vs.toolchain.seal :as st]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.stream :as stream]
-            [vs.file :as file]))
+            [vs.file :as file])
+  (:refer-clojure :exclude [aget aset int-array]))
 
 (defn- owned-records
   "the stream's records in order as [name owner zeroed?]: owner is the record's own name, or for a closure record
@@ -285,7 +286,7 @@
    each form's start and end in it, the form count]"
   [src]
   (b/init-bytes!)
-  (let [n (.-length src) out (b/leaf (+ n 1)) bounds (vs.core/int-array (+ 2 (* 2 (quot n 2))))
+  (let [n (.-length src) out (b/leaf (+ n 1)) bounds (int-array (+ 2 (* 2 (quot n 2))))
         put (fn [q s] (b/put-str out q s))]
     (loop [i 0 q 0 depth 0 ws false last 0 start 0 nf 0]
       (if (>= i n)
@@ -313,7 +314,7 @@
             (or (= c 41) (= c 93) (= c 125))
             (let [q (b/put8 out q c) depth (dec depth)]
               (if (= depth 0)
-                (do (vs.core/aset bounds (* 2 nf) start) (vs.core/aset bounds (inc (* 2 nf)) q)
+                (do (aset bounds (* 2 nf) start) (aset bounds (inc (* 2 nf)) q)
                     (recur (inc i) q depth false c start (inc nf)))
                 (recur (inc i) q depth false c start nf)))
             :else
@@ -376,12 +377,12 @@
         named (loop [k 0 names [] at []]
                 (if (= k nf)
                   [names at]
-                  (let [t (.slice text (vs.core/aget bounds (* 2 k)) (vs.core/aget bounds (inc (* 2 k)))) nm (form-name t)]
+                  (let [t (.slice text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))) nm (form-name t)]
                     (if nm (recur (inc k) (conj names nm) (conj at k)) (recur (inc k) names at)))))
         names (first named) at (second named)
         ix (b/str-index names)]
     (apply str (keep (fn [i] (when (= (b/str-pos ix (nth names i)) i)
-                               (let [k (nth at i) t (.slice text (vs.core/aget bounds (* 2 k)) (vs.core/aget bounds (inc (* 2 k))))]
+                               (let [k (nth at i) t (.slice text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k))))]
                                  (str (nth names i) " " (.slice (sha/hex t) 0 16) "\n"))))
                      (range (count names))))))
 
@@ -393,7 +394,7 @@
     (loop [k 0 names [] at []]
       (if (= k nf)
         {:text text :bounds bounds :ix (b/str-index names) :at at}
-        (let [nm (form-name (.slice text (vs.core/aget bounds (* 2 k)) (vs.core/aget bounds (inc (* 2 k)))))]
+        (let [nm (form-name (.slice text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))))]
           (if nm (recur (inc k) (conj names nm) (conj at k)) (recur (inc k) names at)))))))
 
 (defn- form-text
@@ -402,7 +403,7 @@
   (let [p (b/str-pos (:ix t) nm)]
     (when (>= p 0)
       (let [k (nth (:at t) p) bounds (:bounds t)]
-        (.slice (:text t) (vs.core/aget bounds (* 2 k)) (vs.core/aget bounds (inc (* 2 k))))))))
+        (.slice (:text t) (aget bounds (* 2 k)) (aget bounds (inc (* 2 k))))))))
 
 (defn- trimmed
   "s without its leading and trailing whitespace (Python's str.strip() over ASCII: tab through carriage return, the
@@ -485,10 +486,10 @@
                  (lines names-text))
         order (vec (distinct ks))
         ix (b/str-index order)
-        counts (vs.core/int-array (count order))]
-    (doseq [k ks] (let [p (b/str-pos ix k)] (vs.core/aset counts p (inc (vs.core/aget counts p)))))
-    (let [sorted (b/sort-by-index (fn [x y] (> (vs.core/aget counts x) (vs.core/aget counts y))) (vec (range (count order))))]
-      (vec (concat [:object] (mapcat (fn [p] [(nth order p) (vs.core/aget counts p)]) sorted))))))
+        counts (int-array (count order))]
+    (doseq [k ks] (let [p (b/str-pos ix k)] (aset counts p (inc (aget counts p)))))
+    (let [sorted (b/sort-by-index (fn [x y] (> (aget counts x) (aget counts y))) (vec (range (count order))))]
+      (vec (concat [:object] (mapcat (fn [p] [(nth order p) (aget counts p)]) sorted))))))
 
 (defn core-manifest
   "the core's manifest text and its summary line: core and builder are module paths, ds the digests"

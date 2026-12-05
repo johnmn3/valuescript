@@ -18,7 +18,8 @@
    New namespace: no records."
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-proof :as proof]
-            [vs.toolchain.wasm :as wasm]))
+            [vs.toolchain.wasm :as wasm])
+  (:refer-clojure :exclude [aget]))
 
 (b/init-bytes!)
 
@@ -263,7 +264,7 @@
   "type index t of a parsed module m -> [params-valtypes results-valtypes]"
   [m t]
   (let [s (:bytes m)
-        start (vs.core/aget (:types m) (* 2 t))
+        start (aget (:types m) (* 2 t))
         p (+ start 1)
         np (wasm/uleb s p)
         qp (wasm/leb-end s p)

@@ -28,7 +28,8 @@
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sourcemap :as sm]
             [vs.file :as file]
-            [System :as System]))
+            [System :as System])
+  (:refer-clojure :exclude [aget alength aset int-array make-array]))
 
 (defn- refuse [msg] (println (str "attach-sourcemap: " msg)) (System/exit 1))
 
@@ -38,9 +39,9 @@
   "the records of window dir d's p.rec, in order: [form kind name] (name the fn def's, \"\" none)"
   [d]
   (let [s (try (file/read-file (str d "/p.rec")) (catch Exception e (refuse (str d "/p.rec: " (ex-message e)))))
-        at (vs.core/int-array 1)
-        u (fn [] (let [p (vs.core/aget at 0)] (vs.core/aset at 0 (wasm/leb-end s p)) (wasm/uleb s p)))
-        bytes (fn [n] (let [p (vs.core/aget at 0)] (vs.core/aset at 0 (+ p n)) (.slice s p (+ p n))))]
+        at (int-array 1)
+        u (fn [] (let [p (aget at 0)] (aset at 0 (wasm/leb-end s p)) (wasm/uleb s p)))
+        bytes (fn [n] (let [p (aget at 0)] (aset at 0 (+ p n)) (.slice s p (+ p n))))]
     (loop [out []]
       (let [tag (u)]
         (cond
@@ -60,18 +61,18 @@
    (-1 where the walk lost step, e1 for a mark at the body's end)"
   [ms p0 e0 ls q0 e1 offs i0 n out]
   (let [hi (+ i0 n)
-        take! (fn [i lim q] (loop [i i] (if (and (< i hi) (<= (vs.core/aget offs i) lim)) (do (vs.core/aset out i q) (recur (inc i))) i)))]
+        take! (fn [i lim q] (loop [i i] (if (and (< i hi) (<= (aget offs i) lim)) (do (aset out i q) (recur (inc i))) i)))]
     (loop [p p0 q q0 i i0]
       (let [i (take! i p q)]
         (cond
           (>= i hi) nil
           (or (>= p e0) (>= q e1))
-          (loop [i i] (when (< i hi) (vs.core/aset out i (if (>= (vs.core/aget offs i) e0) e1 -1)) (recur (inc i))))
+          (loop [i i] (when (< i hi) (aset out i (if (>= (aget offs i) e0) e1 -1)) (recur (inc i))))
           :else
           (let [a (.charCodeAt ms p) c (.charCodeAt ls q) pe (wasm/instr-end ms p) qe (wasm/instr-end ls q)]
             (cond
               (or (< pe 0) (< qe 0))
-              (loop [i i] (when (< i hi) (vs.core/aset out i -1) (recur (inc i))))
+              (loop [i i] (when (< i hi) (aset out i -1) (recur (inc i))))
               ;; the same instruction (its immediate re-encoded or not), or a leaf constant relocated to its global
               (or (= a c) (and (= a 65) (= c 35)))
               (recur pe qe i)
@@ -79,10 +80,10 @@
               (and (= a 65) (= c 16) (< pe e0) (= (.charCodeAt ms pe) 16))
               (let [i (take! i pe q) pe2 (wasm/instr-end ms pe)]
                 (if (< pe2 0)
-                  (loop [i i] (when (< i hi) (vs.core/aset out i -1) (recur (inc i))))
+                  (loop [i i] (when (< i hi) (aset out i -1) (recur (inc i))))
                   (recur pe2 qe i)))
               :else
-              (loop [i i] (when (< i hi) (vs.core/aset out i -1) (recur (inc i)))))))))))
+              (loop [i i] (when (< i hi) (aset out i -1) (recur (inc i)))))))))))
 
 ;; ── the prelude's pieces ─────────────────────────────────────────────────────────────────────────────────────────
 
@@ -93,7 +94,7 @@
         n (.-length t)]
     (loop [p 0 fs [] ls []]
       (if (>= p n)
-        [(let [a (vs.core/int-array (count fs))] (loop [k 0] (when (< k (count fs)) (vs.core/aset a k (nth fs k)) (recur (inc k)))) a) ls]
+        [(let [a (int-array (count fs))] (loop [k 0] (when (< k (count fs)) (aset a k (nth fs k)) (recur (inc k)))) a) ls]
         (let [e (loop [e p] (if (and (< e n) (not= (.charCodeAt t e) 10)) (recur (inc e)) e))
               tab (loop [q p] (cond (>= q e) -1 (= (.charCodeAt t q) 9) q :else (recur (inc q))))]
           (if (< tab 0)
@@ -102,7 +103,7 @@
                    (conj ls (.slice t (inc tab) e)))))))))
 
 (defn- piece-of "the index of the last piece whose first line is <= line, or -1" [firsts line]
-  (loop [k (dec (vs.core/alength firsts))] (cond (< k 0) -1 (<= (vs.core/aget firsts k) line) k :else (recur (dec k)))))
+  (loop [k (dec (alength firsts))] (cond (< k 0) -1 (<= (aget firsts k) line) k :else (recur (dec k)))))
 
 ;; ── the tool ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -137,12 +138,12 @@
    name equals lab, or -1."
   [b nf]
   (let [n (.-length b)
-        nm-a (vs.core/int-array nf)
-        nm-e (vs.core/int-array nf)
-        prev (vs.core/int-array nf)
-        head (vs.core/int-array 65536)]
-    (loop [i 0] (when (< i nf) (vs.core/aset nm-a i -1) (vs.core/aset prev i -1) (recur (inc i))))
-    (loop [i 0] (when (< i 65536) (vs.core/aset head i -1) (recur (inc i))))
+        nm-a (int-array nf)
+        nm-e (int-array nf)
+        prev (int-array nf)
+        head (int-array 65536)]
+    (loop [i 0] (when (< i nf) (aset nm-a i -1) (aset prev i -1) (recur (inc i))))
+    (loop [i 0] (when (< i 65536) (aset head i -1) (recur (inc i))))
     (loop [p 0]
       (when (< p n)
         (let [e (loop [i p] (if (and (< i n) (not= (.charCodeAt b i) 10)) (recur (inc i)) i))
@@ -154,39 +155,39 @@
           (when ok
             (let [f (loop [i p v 0] (if (< i t) (recur (inc i) (+ (* v 10) (- (.charCodeAt b i) 48))) v))]
               (when (and (>= f 0) (< f nf))
-                (vs.core/aset nm-a f (inc t))
-                (vs.core/aset nm-e f e))))
+                (aset nm-a f (inc t))
+                (aset nm-e f e))))
           (recur (inc e)))))
     (loop [g 0]
       (when (< g nf)
-        (let [a (vs.core/aget nm-a g)]
+        (let [a (aget nm-a g)]
           (when (>= a 0)
-            (let [h (name-hash b a (vs.core/aget nm-e g))]
-              (vs.core/aset prev g (vs.core/aget head h))
-              (vs.core/aset head h g))))
+            (let [h (name-hash b a (aget nm-e g))]
+              (aset prev g (aget head h))
+              (aset head h g))))
         (recur (inc g))))
     (fn [lab max-f]
       (let [h (name-hash lab 0 (.-length lab))]
-        (loop [g (vs.core/aget head h)]
+        (loop [g (aget head h)]
           (cond (< g 0) -1
-                (and (<= g max-f) (name-eq? b (vs.core/aget nm-a g) (vs.core/aget nm-e g) lab)) g
-                :else (recur (vs.core/aget prev g))))))))
+                (and (<= g max-f) (name-eq? b (aget nm-a g) (aget nm-e g) lab)) g
+                :else (recur (aget prev g))))))))
 
 (defn- funcs-json
   "serializes fc function entries [f-idx, f-off, f-lab] as a JSON array into one byte leaf"
   [fc f-idx f-off f-lab]
-  (let [s-idx (vs.core/make-array fc)
-        s-off (vs.core/make-array fc)
-        s-lab (vs.core/make-array fc)
+  (let [s-idx (make-array fc)
+        s-off (make-array fc)
+        s-lab (make-array fc)
         total (loop [i 0 tot 2]
                 (if (>= i fc)
                   tot
-                  (let [si (str (vs.core/aget f-idx i))
-                        so (str (vs.core/aget f-off i))
-                        sl (sm/json-quote (vs.core/aget f-lab i))]
-                    (vs.core/aset s-idx i si)
-                    (vs.core/aset s-off i so)
-                    (vs.core/aset s-lab i sl)
+                  (let [si (str (aget f-idx i))
+                        so (str (aget f-off i))
+                        sl (sm/json-quote (aget f-lab i))]
+                    (aset s-idx i si)
+                    (aset s-off i so)
+                    (aset s-lab i sl)
                     (recur (inc i) (+ tot (if (> i 0) 1 0) 4 (.-length si) (.-length so) (.-length sl))))))
         out (b/leaf total)
         p (b/put8 out 0 91)
@@ -195,11 +196,11 @@
               p
               (let [p (if (> i 0) (b/put8 out p 44) p)
                     p (b/put8 out p 91)
-                    p (b/put-str out p (vs.core/aget s-idx i))
+                    p (b/put-str out p (aget s-idx i))
                     p (b/put8 out p 44)
-                    p (b/put-str out p (vs.core/aget s-off i))
+                    p (b/put-str out p (aget s-off i))
                     p (b/put8 out p 44)
-                    p (b/put-str out p (vs.core/aget s-lab i))
+                    p (b/put-str out p (aget s-lab i))
                     p (b/put8 out p 93)]
                 (recur (inc i) p))))]
     (b/put8 out p 93)
@@ -211,7 +212,7 @@
         ;; THE LINK starts, so with --wait this part runs beside it
         recs (vec (mapcat (fn [d] (map-indexed (fn [k r] (into [d k] r)) (records d))) windows))
         R (count recs)
-        mods (vs.core/make-array R)   ;; each record's module bytes and parse, when it carries marks: [ms M marks]
+        mods (make-array R)   ;; each record's module bytes and parse, when it carries marks: [ms M marks]
         _ (loop [r 0]
             (when (< r R)
               (let [rec (nth recs r)
@@ -219,7 +220,7 @@
                 (when (and ms (> (.-length ms) 8))
                   (let [M (try (wasm/parse-code ms) (catch Exception e nil))
                         mk (when M (sm/pos-marks ms M))]
-                    (vs.core/aset mods r [ms M mk]))))
+                    (aset mods r [ms M mk]))))
               (recur (inc r))))
         ;; --wait: the linked module and its names exist once stdin says `go`; end of input or anything else ends it
         _ (when wait?
@@ -235,89 +236,89 @@
         ;; each record's program functions: the run of its module's ndef functions ending at the last function of the
         ;; program labelled as THE LINK labels it, matched from the program's end backward (the template's functions
         ;; precede every appended one; a module's functions share its label)
-        first-f (vs.core/int-array R)
-        nfun (vs.core/int-array R)
+        first-f (int-array R)
+        nfun (int-array R)
         _ (loop [r (dec R) f (dec nf)]
             (when (>= r 0)
               (let [rec (nth recs r)
                     lab (if (or (= (nth rec 3) 1) (= (nth rec 3) 3) (= (nth rec 3) 4)) (nth rec 4) (str "form" (+ fbase (nth rec 2))))
-                    md (vs.core/aget mods r)
+                    md (aget mods r)
                     ndef (if (and md (nth md 1)) (:ndef (nth md 1)) 1)]
                 (if (<= ndef 0)
-                  (do (vs.core/aset first-f r -1) (recur (dec r) f))
+                  (do (aset first-f r -1) (recur (dec r) f))
                   (let [g (find-name-le lab f)
                         f0 (if (>= g 0) (inc (- g ndef)) -1)]
                     (if (or (< g 0) (< f0 nimp-l) (> (+ f0 ndef) nf))
-                      (do (vs.core/aset first-f r -1) (recur (dec r) f))
-                      (do (vs.core/aset first-f r f0) (vs.core/aset nfun r ndef) (recur (dec r) (- g ndef)))))))))
+                      (do (aset first-f r -1) (recur (dec r) f))
+                      (do (aset first-f r f0) (aset nfun r ndef) (recur (dec r) (- g ndef)))))))))
         ;; every function of record r's module: [funcidx, its code's offset, the record's label]
         fcap (max 1 nf)
-        f-idx (vs.core/int-array fcap)
-        f-off (vs.core/int-array fcap)
-        f-lab (vs.core/make-array fcap)
+        f-idx (int-array fcap)
+        f-off (int-array fcap)
+        f-lab (make-array fcap)
         add-funcs (fn [fc f0 nd lab]
                     (loop [j 0 fc fc]
                       (if (or (>= j nd) (< (+ f0 j) nimp-l) (>= (+ f0 j) nf) (>= fc fcap))
                         fc
-                        (do (vs.core/aset f-idx fc (+ f0 j))
-                            (vs.core/aset f-off fc (wasm/code-start L (+ f0 j)))
-                            (vs.core/aset f-lab fc lab)
+                        (do (aset f-idx fc (+ f0 j))
+                            (aset f-off fc (wasm/code-start L (+ f0 j)))
+                            (aset f-lab fc lab)
                             (recur (inc j) (inc fc))))))
-        total (loop [r 0 t 0] (if (< r R) (recur (inc r) (let [md (vs.core/aget mods r) mk (when md (nth md 2))] (+ t (if mk (:n mk) 0) 2)))
+        total (loop [r 0 t 0] (if (< r R) (recur (inc r) (let [md (aget mods r) mk (when md (nth md 2))] (+ t (if mk (:n mk) 0) 2)))
                                    t))
-        gen (vs.core/int-array total) src (vs.core/int-array total) line (vs.core/int-array total) col (vs.core/int-array total) nmi (vs.core/int-array total)
-        [firsts plabels] (if pmap (prelude-pieces pmap) [(vs.core/int-array 0) []])
+        gen (int-array total) src (int-array total) line (int-array total) col (int-array total) nmi (int-array total)
+        [firsts plabels] (if pmap (prelude-pieces pmap) [(int-array 0) []])
         ;; the walk, every record with marks: the segments in program order (records ascend in the program)
         state (loop [r 0 k 0 srcs [source] macros [] fc 0]
                 (if (>= r R)
                   [k srcs macros fc]
-                  (let [md (vs.core/aget mods r) f0 (vs.core/aget first-f r) rec (nth recs r)
+                  (let [md (aget mods r) f0 (aget first-f r) rec (nth recs r)
                         lab (if (or (= (nth rec 3) 1) (= (nth rec 3) 3) (= (nth rec 3) 4)) (nth rec 4) (str "form" (+ fbase (nth rec 2))))]
                     (if (or (nil? md) (< f0 nimp-l) (nil? (nth md 2)) (<= (:ndef (nth md 1)) 0) (> (+ f0 (:ndef (nth md 1))) nf))
                       (recur (inc r) k srcs macros
-                             (if (>= f0 nimp-l) (add-funcs fc f0 (vs.core/aget nfun r) lab) fc))
-                      (let [[ms M mk] md n (:n mk) off (:off mk) outp (vs.core/int-array n) nimp (:nimp M) ndef (:ndef M)]
+                             (if (>= f0 nimp-l) (add-funcs fc f0 (aget nfun r) lab) fc))
+                      (let [[ms M mk] md n (:n mk) off (:off mk) outp (int-array n) nimp (:nimp M) ndef (:ndef M)]
                         ;; each defined function j of the module: its marks walked against the program's f0 + j
                         (loop [j 0 i 0]
                           (when (and (< j ndef) (< i n))
                             (let [fm (+ nimp j) p0 (wasm/code-start M fm) e0 (wasm/body-end M fm)
-                                  i1 (loop [i1 i] (if (and (< i1 n) (< (vs.core/aget off i1) e0)) (recur (inc i1)) i1))
+                                  i1 (loop [i1 i] (if (and (< i1 n) (< (aget off i1) e0)) (recur (inc i1)) i1))
                                   lf (+ f0 j)]
                               (when (> i1 i)
                                 (if (and (>= lf nimp-l) (< lf nf))
                                   (walk-marks ms p0 e0 lm (wasm/code-start L lf) (wasm/body-end L lf) off i (- i1 i) outp)
-                                  (loop [x i] (when (< x i1) (vs.core/aset outp x -1) (recur (inc x))))))
+                                  (loop [x i] (when (< x i1) (aset outp x -1) (recur (inc x))))))
                               (recur (inc j) i1))))
                         ;; the function's code start: no source until its first mark; its end: none after it
                         (let [cs (wasm/code-start L f0) ce (wasm/body-end L (+ f0 (dec ndef)))]
-                          (vs.core/aset gen k cs) (vs.core/aset src k -1) (vs.core/aset nmi k -1)
+                          (aset gen k cs) (aset src k -1) (aset nmi k -1)
                           (let [[k srcs macros]
                                 (loop [i 0 k (inc k) srcs srcs macros macros]
                                   (if (>= i n)
                                     [k srcs macros]
-                                    (let [g (vs.core/aget outp i) fl (vs.core/aget (:file mk) i)]
+                                    (let [g (aget outp i) fl (aget (:file mk) i)]
                                       (if (< g 0)
                                         (recur (inc i) k srcs macros)
                                         (let [;; a later mark at the same offset replaces the earlier one
-                                              k (if (and (> k 0) (= (vs.core/aget gen (dec k)) g)) (dec k) k)]
-                                          (vs.core/aset gen k g)
+                                              k (if (and (> k 0) (= (aget gen (dec k)) g)) (dec k) k)]
+                                          (aset gen k g)
                                           (if (= fl 0)
-                                            (do (vs.core/aset src k -1) (vs.core/aset nmi k -1) (recur (inc i) (inc k) srcs macros))
-                                            (let [ln (vs.core/aget (:line mk) i)
+                                            (do (aset src k -1) (aset nmi k -1) (recur (inc i) (inc k) srcs macros))
+                                            (let [ln (aget (:line mk) i)
                                                   [si ln srcs] (if (= fl 2)
                                                                  [0 ln srcs]
                                                                  (let [pc (piece-of firsts ln)]
                                                                    (if (< pc 0)
                                                                      (let [[si srcs] (index-of-name srcs (:prelude mk))] [si ln srcs])
                                                                      (let [[si srcs] (index-of-name srcs (nth plabels pc))]
-                                                                       [si (inc (- ln (vs.core/aget firsts pc))) srcs]))))
-                                                  mac (vs.core/aget (:macro mk) i)
+                                                                       [si (inc (- ln (aget firsts pc))) srcs]))))
+                                                  mac (aget (:macro mk) i)
                                                   [mi macros] (if mac (index-of-name macros mac) [-1 macros])]
-                                              (vs.core/aset src k si) (vs.core/aset line k (dec ln)) (vs.core/aset col k (dec (vs.core/aget (:col mk) i)))
-                                              (vs.core/aset nmi k mi)
+                                              (aset src k si) (aset line k (dec ln)) (aset col k (dec (aget (:col mk) i)))
+                                              (aset nmi k mi)
                                               (recur (inc i) (inc k) srcs macros))))))))]
-                            (let [k (if (and (> k 0) (= (vs.core/aget gen (dec k)) ce)) (dec k) k)]
-                              (vs.core/aset gen k ce) (vs.core/aset src k -1) (vs.core/aset nmi k -1)
+                            (let [k (if (and (> k 0) (= (aget gen (dec k)) ce)) (dec k) k)]
+                              (aset gen k ce) (aset src k -1) (aset nmi k -1)
                               (recur (inc r) (inc k) srcs macros (add-funcs fc f0 ndef lab))))))))))
         [k srcs macros fc] state
         mappings (sm/mappings-text k gen src line col nmi)

@@ -5,7 +5,8 @@
    nearest preceding named record (its enclosing defn). Last line: `KEPT <n> of <records>`. Same output as
    vs/scripts/the-link/kept.py; run compiled, with the stream's parent preopened as `/`. Exit 0 · 1 the stream cannot
    be read · 2 usage."
-  (:require [System :as System] [vs.toolchain.stream :as stream]))
+  (:require [System :as System] [vs.toolchain.stream :as stream])
+  (:refer-clojure :exclude [aget]))
 
 (defn- fail [msg] (println msg) (System/exit 1))
 
@@ -20,7 +21,7 @@
                (if (< k n)
                  (let [nm (stream/record-name st k) clo (.startsWith nm "clo-") owner (if clo owner nm)]
                    (recur (+ k 1) owner (if (< (stream/file-size (str d "/m" k ".wasm")) 1)
-                                          (conj out (str k " " (vs.core/aget (:form st) k) " " (vs.core/aget (:kind st) k) " " nm " " owner))
+                                          (conj out (str k " " (aget (:form st) k) " " (aget (:kind st) k) " " nm " " owner))
                                           out)))
                  out))]
     (doseq [line kept] (println line))

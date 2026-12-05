@@ -5,7 +5,8 @@
    go-to-definition support (searching the current document for
    defn/def forms).
 
-   Phase 27 of the Veil code editor.")
+   Phase 27 of the Veil code editor."
+  (:refer-clojure :exclude [aget]))
 
 ;; ── Clojure/VS documentation database (mock) ──────────────────
 
@@ -80,7 +81,7 @@
       (loop [i 0]
         (if (>= i (.-length lines))
           nil
-          (let [line (vs.core/aget lines i)
+          (let [line (aget lines i)
                 trimmed (.trim line)]
             (if (or (word-break? trimmed defn-prefix)
                     (word-break? trimmed def-prefix))
@@ -195,7 +196,7 @@
                              (if (>= i idx)
                                off
                                (recur (inc i)
-                                      (+ off (.-length (vs.core/aget lines i)) 1))))]
+                                      (+ off (.-length (aget lines i)) 1))))]
           ;; Walk forward tracking paren balance. Skip strings,
           ;; ; line-comments, and #_<form> form-comments.
           (loop [i start-offset

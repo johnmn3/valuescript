@@ -4,7 +4,8 @@
    `\\t` `\\n` `\\r` escaped, any other control byte as `\\xNN`; a byte string `b'…'` with every byte past 0x7e as
    `\\xNN` too), tuples `(a, b)` and lists `[x, y]`. A string is its bytes: a byte past 0x7e prints as itself
    (the names these tools print are ASCII)."
-  (:require [clojure.string :as str]))
+  (:require [clojure.string :as str])
+  (:refer-clojure :exclude [aset make-array]))
 
 (def ^:private hex-digits "0123456789abcdef")
 
@@ -16,11 +17,11 @@
             (if (< i n)
               (let [c (.charCodeAt s i)] (recur (+ i 1) (or sq (= c 39)) (or dq (= c 34))))
               (if (and sq (not dq)) 34 39)))
-        out (vs.core/make-array n)]
+        out (make-array n)]
     (loop [i 0]
       (when (< i n)
         (let [c (.charCodeAt s i)]
-          (vs.core/aset out i (cond (= c 92) "\\\\"
+          (aset out i (cond (= c 92) "\\\\"
                             (= c q) (if (= q 39) "\\'" "\\\"")
                             (= c 9) "\\t"
                             (= c 10) "\\n"

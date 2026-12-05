@@ -18,7 +18,8 @@
   (:require [System :as System] [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.corpus :as corpus]
-            [vs.toolchain.text :as text]))
+            [vs.toolchain.text :as text])
+  (:refer-clojure :exclude [aget aset bytes int-array make-array]))
 
 ;; ── hello-max history (newest first) ───────────────────────────────────────────────────────────────────────────────
 ;; hello-max 797,000 B (2026-10-27, build #3 landing, cloud coordinator): measured 788,973 B — `(ns hello) (println "hi")` linked the gate's
@@ -236,7 +237,7 @@
         (let [k (utf8-at s i n)] (if (> k 0) (recur (+ i k)) false))
         true))))
 
-(def ^:private replacement (vs.core/bytes (vs.core/byte 0xef) (vs.core/byte 0xbf) (vs.core/byte 0xbd)))
+(def ^:private replacement (bytes (vs.core/byte 0xef) (vs.core/byte 0xbf) (vs.core/byte 0xbd)))
 
 (defn- join-bytes
   "the strings of v joined by sep, every byte as it is (`str` reads a 0x01-led piece as a symbol)"
@@ -245,7 +246,7 @@
     (loop [i 0 out []]
       (if (< i n)
         (let [out2 (if (> i 0) (conj out sep) out)] (recur (+ i 1) (conj out2 (nth v i))))
-        (apply vs.core/bytes out)))))
+        (apply bytes out)))))
 
 (defn- py-text
   "the bytes s as Python's decode('utf-8', 'replace') reads them, written back as UTF-8: s itself when it is valid,
@@ -385,14 +386,14 @@
                       (recur (+ i 1) (+ i 1) out2))
                     (recur (+ i 1) a out))
                   out))]
-    (vs.core/bytes lead (join-bytes parts "/"))))
+    (bytes lead (join-bytes parts "/"))))
 
 (defn- under
   "path p as the process at cwd names it: itself when absolute, else beneath cwd (os.path.join)"
   [cwd p]
   (cond (.startsWith p "/") p
-        (.endsWith cwd "/") (vs.core/bytes cwd p)
-        :else (vs.core/bytes cwd "/" p)))
+        (.endsWith cwd "/") (bytes cwd p)
+        :else (bytes cwd "/" p)))
 
 (defn- read-or-nil [path] (try (slurp path) (catch Exception e nil)))
 
@@ -403,24 +404,24 @@
    as an array of n strings"
   [s]
   (let [cap (+ 1 (reduce-lines s (fn [acc a b] (+ acc 1)) 0))
-        ks (vs.core/make-array cap) nms (vs.core/make-array cap)
+        ks (make-array cap) nms (make-array cap)
         n (reduce-lines s (fn [acc a b]
                             (let [t (loop [i a] (cond (= i b) b (= (.charCodeAt s i) 9) i :else (recur (+ i 1))))
                                   k (.slice s a t)]
                               (if (digits? k)
-                                (do (vs.core/aset ks acc (canon k)) (vs.core/aset nms acc (if (< t b) (.slice s (+ t 1) b) "")) (+ acc 1))
+                                (do (aset ks acc (canon k)) (aset nms acc (if (< t b) (.slice s (+ t 1) b) "")) (+ acc 1))
                                 acc)))
                         0)
         last-at (corpus/index ks n)
-        rev (vs.core/make-array cap)
-        _ (loop [i 0] (when (< i n) (vs.core/aset rev i (vs.core/aget ks (- n 1 i))) (recur (+ i 1))))
+        rev (make-array cap)
+        _ (loop [i 0] (when (< i n) (aset rev i (aget ks (- n 1 i))) (recur (+ i 1))))
         first-at (corpus/index rev n)
-        out (vs.core/make-array cap)
+        out (make-array cap)
         m (loop [i 0 m 0]
             (if (< i n)
-              (let [k (vs.core/aget ks i)
+              (let [k (aget ks i)
                     first? (= (- n 1 (corpus/find-str first-at k)) i)
-                    m2 (if first? (do (vs.core/aset out m (vs.core/aget nms (corpus/find-str last-at k))) (+ m 1)) m)]
+                    m2 (if first? (do (aset out m (aget nms (corpus/find-str last-at k))) (+ m 1)) m)]
                 (recur (+ i 1) m2))
               m))]
     [out m]))
@@ -443,44 +444,44 @@
   "collections.Counter(...).most_common() over namespace indices xs (an int array, n of them) printed as the check
    printed it: `<ns> <count>` by count, ties in first-seen order, joined by ` · `"
   [xs n]
-  (let [counts (vs.core/int-array 8) order (vs.core/int-array 8)
+  (let [counts (int-array 8) order (int-array 8)
         k (loop [i 0 k 0]
             (if (< i n)
-              (let [j (vs.core/aget xs i) new? (= 0 (vs.core/aget counts j))]
-                (vs.core/aset counts j (+ 1 (vs.core/aget counts j)))
-                (if new? (do (vs.core/aset order k j) (recur (+ i 1) (+ k 1))) (recur (+ i 1) k)))
+              (let [j (aget xs i) new? (= 0 (aget counts j))]
+                (aset counts j (+ 1 (aget counts j)))
+                (if new? (do (aset order k j) (recur (+ i 1) (+ k 1))) (recur (+ i 1) k)))
               k))]
     (loop [i 1]                                                ; a stable insertion sort, the greater count first
       (when (< i k)
-        (let [x (vs.core/aget order i)]
+        (let [x (aget order i)]
           (loop [j (- i 1)]
-            (if (and (>= j 0) (< (vs.core/aget counts (vs.core/aget order j)) (vs.core/aget counts x)))
-              (do (vs.core/aset order (+ j 1) (vs.core/aget order j)) (recur (- j 1)))
-              (vs.core/aset order (+ j 1) x))))
+            (if (and (>= j 0) (< (aget counts (aget order j)) (aget counts x)))
+              (do (aset order (+ j 1) (aget order j)) (recur (- j 1)))
+              (aset order (+ j 1) x))))
         (recur (+ i 1))))
     (join-bytes (loop [i 0 out []]
                   (if (< i k)
-                    (let [j (vs.core/aget order i)] (recur (+ i 1) (conj out (str (nth compiler-namespaces j) " " (vs.core/aget counts j)))))
+                    (let [j (aget order i)] (recur (+ i 1) (conj out (str (nth compiler-namespaces j) " " (aget counts j)))))
                     out))
                 " · ")))
 
 (defn- least
   "the (up to) k least strings of array a [0, n) by bytes, a duplicate as often as it occurs: sorted(a)[:k]"
   [a n k]
-  (let [best (vs.core/make-array k)
+  (let [best (make-array k)
         m (loop [i 0 m 0]
             (if (< i n)
-              (let [x (vs.core/aget a i)]
-                (if (or (< m k) (corpus/str< x (vs.core/aget best (- k 1))))
+              (let [x (aget a i)]
+                (if (or (< m k) (corpus/str< x (aget best (- k 1))))
                   (let [m2 (if (< m k) (+ m 1) m)]
                     (loop [j (- m2 1)]
-                      (if (and (> j 0) (corpus/str< x (vs.core/aget best (- j 1))))
-                        (do (vs.core/aset best j (vs.core/aget best (- j 1))) (recur (- j 1)))
-                        (vs.core/aset best j x)))
+                      (if (and (> j 0) (corpus/str< x (aget best (- j 1))))
+                        (do (aset best j (aget best (- j 1))) (recur (- j 1)))
+                        (aset best j x)))
                     (recur (+ i 1) m2))
                   (recur (+ i 1) m)))
               m))]
-    (loop [i 0 out []] (if (< i m) (recur (+ i 1) (conj out (vs.core/aget best i))) out))))
+    (loop [i 0 out []] (if (< i m) (recur (+ i 1) (conj out (aget best i))) out))))
 
 ;; ── OWNERS ──────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -488,12 +489,12 @@
   "the stream's closure records -> [names owners n]: every `clo-` record's name and its owner, the nearest preceding
    named record's name (nil before any), in stream order"
   [st]
-  (let [nr (:records st) names (vs.core/make-array (max nr 1)) owners (vs.core/make-array (max nr 1))
+  (let [nr (:records st) names (make-array (max nr 1)) owners (make-array (max nr 1))
         n (loop [k 0 owner nil n 0]
             (if (< k nr)
               (let [nm (stream/record-name st k)]
                 (if (.startsWith nm "clo-")
-                  (do (vs.core/aset names n nm) (vs.core/aset owners n owner) (recur (+ k 1) owner (+ n 1)))
+                  (do (aset names n nm) (aset owners n owner) (recur (+ k 1) owner (+ n 1)))
                   (recur (+ k 1) nm n)))
               n))]
     [names owners n]))
@@ -507,23 +508,23 @@
   (let [fact (fn [nm] (read-or-nil (str f "/" nm)))
         rc1 (fact "compile.rc")]
     (if (or (not= rc1 "0") (not= (fact "rec") "1"))
-      [0 "" (vs.core/bytes "the builder's `compile pair` failed (rc " rc1 "): "
+      [0 "" (bytes "the builder's `compile pair` failed (rc " rc1 "): "
                    (if (= rc1 "None") "None" (tail-chars (py-text (fact "compile.err")) 300)))]
       (let [rc2 (fact "link.rc") err (if (= rc2 "None") "" (py-text (fact "link.err")))]
         (if (or (not= rc2 "0") (not= (fact "hello") "1"))
-          [0 "" (vs.core/bytes "the core's link failed (rc " rc2 "): " (tail-chars err 300))]
+          [0 "" (bytes "the core's link failed (rc " rc2 "): " (tail-chars err 300))]
           (let [u (first-line-with err "U ")]
             (if (nil? u)
               (let [size (int-of (fact "hello.size")) rc3 (fact "run.rc")]
-                (if (= rc3 "0") [size (py-text (fact "run.out")) ""] [size "" (vs.core/bytes "hello.wasm exited " rc3)]))
-              [0 "" (vs.core/bytes "the core does not serve every name hello names: " u)])))))))
+                (if (= rc3 "0") [size (py-text (fact "run.out")) ""] [size "" (bytes "hello.wasm exited " rc3)]))
+              [0 "" (bytes "the core does not serve every name hello names: " u)])))))))
 
 ;; ── the check ───────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- refuse
   "writes `check-core-minimal: <msg>` for the script's stderr and exits code"
   [facts msg code]
-  (spit (str facts "/stderr") (vs.core/bytes "check-core-minimal: " msg "\n"))
+  (spit (str facts "/stderr") (bytes "check-core-minimal: " msg "\n"))
   (System/exit code))
 
 (defn- opt-value
@@ -545,60 +546,60 @@
         _ (when (= stream-dir :missing) (refuse facts "--stream is the last argument: no stream directory follows it" 1))
         receipts (opt-value opts "--receipts")
         _ (when (= receipts :missing) (refuse facts "--receipts is the last argument: no receipts file follows it" 1))
-        builder (vs.core/bytes d "/valuescript.wasm") core (vs.core/bytes d "/valuescript-core.wasm") cnames (vs.core/bytes d "/valuescript-core.names")
+        builder (bytes d "/valuescript.wasm") core (bytes d "/valuescript-core.wasm") cnames (bytes d "/valuescript-core.names")
         core-bytes (read-or-nil core)
-        _ (when (nil? core-bytes) (refuse facts (vs.core/bytes "no " core) 2))
+        _ (when (nil? core-bytes) (refuse facts (bytes "no " core) 2))
         names-text (read-or-nil cnames)
-        _ (when (nil? names-text) (refuse facts (vs.core/bytes "no " cnames) 2))
+        _ (when (nil? names-text) (refuse facts (bytes "no " cnames) 2))
         ;; NAMES
         [nm nnm] (names-dict (py-text names-text))
-        bad (vs.core/make-array (max nnm 1)) bad-ns (vs.core/int-array (max nnm 1))
+        bad (make-array (max nnm 1)) bad-ns (int-array (max nnm 1))
         nbad (loop [i 0 b 0]
                (if (< i nnm)
-                 (let [x (vs.core/aget nm i) j (compiler-ns x)]
-                   (if (< j 0) (recur (+ i 1) b) (do (vs.core/aset bad b x) (vs.core/aset bad-ns b j) (recur (+ i 1) (+ b 1)))))
+                 (let [x (aget nm i) j (compiler-ns x)]
+                   (if (< j 0) (recur (+ i 1) b) (do (aset bad b x) (aset bad-ns b j) (recur (+ i 1) (+ b 1)))))
                  b))
         _ (println (str "CORE-MINIMAL NAMES " (if (> nbad 0) "FAIL" "OK") ": " nbad " of the core's " nnm
                         " named functions are members of the compiler's namespaces"
                         (if (> nbad 0)
-                          (vs.core/bytes ": " (most-common bad-ns nbad) " (e.g. " (join-bytes (least bad nbad 4) ", ") ")")
+                          (bytes ": " (most-common bad-ns nbad) " (e.g. " (join-bytes (least bad nbad 4) ", ") ")")
                           "")))
         fail-names (> nbad 0)
         ;; OWNERS
         fail-owners
         (if (= stream-dir :none)
           false
-          (let [rec (read-or-nil (vs.core/bytes (under cwd stream-dir) "/all.rec"))
-                _ (when (nil? rec) (refuse facts (vs.core/bytes "no " stream-dir "/all.rec") 2))
+          (let [rec (read-or-nil (bytes (under cwd stream-dir) "/all.rec"))
+                _ (when (nil? rec) (refuse facts (bytes "no " stream-dir "/all.rec") 2))
                 st (stream/read-stream rec)
                 _ (when (:bad-tag st)
                     (spit (str facts "/stderr") (str "bad tag " (:bad-tag st) " at " (wasm/leb-end rec (:at st)) "\n"))
                     (System/exit 1))
                 [cn co nc] (closure-owners st)
                 ix (corpus/index cn nc)
-                nowner (loop [i 0 u 0] (if (< i nc) (recur (+ i 1) (if (= (corpus/find-str ix (vs.core/aget cn i)) i) (+ u 1) u)) u))
-                mine (vs.core/make-array (max nnm 1))
+                nowner (loop [i 0 u 0] (if (< i nc) (recur (+ i 1) (if (= (corpus/find-str ix (aget cn i)) i) (+ u 1) u)) u))
+                mine (make-array (max nnm 1))
                 nmine0 (loop [i 0 m 0]
                          (if (< i nnm)
-                           (let [x (vs.core/aget nm i)]
-                             (if (< (corpus/find-str ix x) 0) (recur (+ i 1) m) (do (vs.core/aset mine m x) (recur (+ i 1) (+ m 1)))))
+                           (let [x (aget nm i)]
+                             (if (< (corpus/find-str ix x) 0) (recur (+ i 1) m) (do (aset mine m x) (recur (+ i 1) (+ m 1)))))
                            m))
                 _ (corpus/sort! mine nmine0 corpus/str<)
                 nmine (loop [j 0 u 0]
                         (cond (= j nmine0) u
-                              (and (> u 0) (= (vs.core/aget mine j) (vs.core/aget mine (- u 1)))) (recur (+ j 1) u)
-                              :else (do (vs.core/aset mine u (vs.core/aget mine j)) (recur (+ j 1) (+ u 1)))))
-                owner-of (fn [x] (vs.core/aget co (corpus/find-str ix x)))
-                badc (vs.core/make-array (max nmine 1)) badc-ns (vs.core/int-array (max nmine 1))
+                              (and (> u 0) (= (aget mine j) (aget mine (- u 1)))) (recur (+ j 1) u)
+                              :else (do (aset mine u (aget mine j)) (recur (+ j 1) (+ u 1)))))
+                owner-of (fn [x] (aget co (corpus/find-str ix x)))
+                badc (make-array (max nmine 1)) badc-ns (int-array (max nmine 1))
                 nbadc (loop [i 0 b 0]
                         (if (< i nmine)
-                          (let [x (vs.core/aget mine i) o (owner-of x) j (if (nil? o) -1 (compiler-ns o))]
-                            (if (< j 0) (recur (+ i 1) b) (do (vs.core/aset badc b x) (vs.core/aset badc-ns b j) (recur (+ i 1) (+ b 1)))))
+                          (let [x (aget mine i) o (owner-of x) j (if (nil? o) -1 (compiler-ns o))]
+                            (if (< j 0) (recur (+ i 1) b) (do (aset badc b x) (aset badc-ns b j) (recur (+ i 1) (+ b 1)))))
                           b))]
             (println (str "CORE-MINIMAL OWNERS " (if (> nbadc 0) "FAIL" "OK") ": " nbadc " of the core's " nmine
                           " generation closures are owned by the compiler's namespaces"
                           (if (> nbadc 0)
-                            (vs.core/bytes ": " (most-common badc-ns nbadc) " (e.g. " (vs.core/aget badc 0) " of " (owner-of (vs.core/aget badc 0)) ")")
+                            (bytes ": " (most-common badc-ns nbadc) " (e.g. " (aget badc 0) " of " (owner-of (aget badc 0)) ")")
                             "")
                           " (" nowner " closure records in the stream)"))
             (> nbadc 0)))
@@ -607,7 +608,7 @@
         (if (= receipts :none)
           false
           (let [raw (read-or-nil (under cwd receipts))
-                _ (when (nil? raw) (refuse facts (vs.core/bytes "no " receipts) 2))
+                _ (when (nil? raw) (refuse facts (bytes "no " receipts) 2))
                 s (py-text raw)
                 e (reduce-lines s (fn [acc a b]
                                     (if (and (>= (- b a) 2) (= (.charCodeAt s a) 69) (= (.charCodeAt s (+ a 1)) 32)) [a b] acc))
@@ -615,7 +616,7 @@
                 w (if (nil? e) [] (split-words s (nth e 0) (nth e 1)))]
             (if (or (nil? e) (not= (count w) 5)
                     (not (and (digits? (nth w 1)) (digits? (nth w 2)) (digits? (nth w 3)) (digits? (nth w 4)))))
-              (do (println (vs.core/bytes "CORE-MINIMAL RULE FAIL: no `E <arms> <bytes> <mint rule off> <entries rooted>` receipt in "
+              (do (println (bytes "CORE-MINIMAL RULE FAIL: no `E <arms> <bytes> <mint rule off> <entries rooted>` receipt in "
                                   receipts))
                   true)
               (let [off (not= (canon (nth w 3)) "0") rooted (not= (canon (nth w 4)) "0")
@@ -632,20 +633,20 @@
                [0 false]
                (let [_ (when (nil? (read-or-nil (str facts "/ran")))
                          (refuse facts "LINK's facts are missing: run the check as vs/scripts/check-core-minimal" 2))
-                     _ (when (not= (read-or-nil (str facts "/builder")) "1") (refuse facts (vs.core/bytes "no " builder) 2))
+                     _ (when (not= (read-or-nil (str facts "/builder")) "1") (refuse facts (bytes "no " builder) 2))
                      [size out why0] (link-facts facts)
                      why (cond (not= why0 "") why0
-                               (not= out "hi\n") (vs.core/bytes "it printed " (text/quote-str out) ", not 'hi\\n'")
+                               (not= out "hi\n") (bytes "it printed " (text/quote-str out) ", not 'hi\\n'")
                                (> size hello-max) (str (commas size) " B is over the bound " (commas hello-max) " B")
                                :else "")]
                  (println (str "CORE-MINIMAL LINK " (if (= why "") "OK" "FAIL") ": (ns hello) (println \"hi\") linked over the core — "
                                (commas size) " B (bound " (commas hello-max) " B)"
-                               (if (= why "") ", prints hi" (vs.core/bytes "; " why))))
+                               (if (= why "") ", prints hi" (bytes "; " why))))
                  [size (not= why "")]))
         size (nth link 0)
         fail-link (nth link 1)
         m (try (wasm/parse core-bytes)
-               (catch Exception ex (refuse facts (vs.core/bytes core ": " (ex-message ex)) 1)))
+               (catch Exception ex (refuse facts (bytes core ": " (ex-message ex)) 1)))
         fails (loop [i 0 out []]
                 (if (< i 4)
                   (let [hit (nth [fail-names fail-owners fail-rule fail-link] i)

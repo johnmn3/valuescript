@@ -32,7 +32,8 @@
    Message protocol:
      init     { slabConfig, threadId, appStateOff }   → ready
      parse    { id, path, text, newPages? }           → parse-result | error
-     render   { id, stateLoc?, newPages? }            → render-result | error")
+     render   { id, stateLoc?, newPages? }            → render-result | error"
+  (:refer-clojure :exclude [aget aset]))
 
 ;; ── early-message queue ────────────────────────────────────────────
 ;; Messages that arrive before the runtime is up are queued and replayed
@@ -40,15 +41,15 @@
 
 (def -early-queue (js/Array.of))
 (def -cell (js-obj "handle" nil "onParse" nil "onRender" nil "appStateRef" nil))
-(vs.core/aset -cell "handle" (fn [msg] (.push -early-queue msg)))
-(.addEventListener js/self "message" (fn [ev] ((vs.core/aget -cell "handle") (.-data ev))))
+(aset -cell "handle" (fn [msg] (.push -early-queue msg)))
+(.addEventListener js/self "message" (fn [ev] ((aget -cell "handle") (.-data ev))))
 
 ;; Veil's compiled app.vs references a handful of `window` globals the
 ;; main-thread boot installs (__VS_DISPATCH, __veilTokenCacheGet, …). They
 ;; are all guarded behind `if (window.X)`, so aliasing `window` to `self`
 ;; (which has none of them) lets the guards fall through to no-op branches.
 (when (js/Object.is (js/typeof js/self.window) "undefined")
-  (vs.core/aset js/self "window" js/self))
+  (aset js/self "window" js/self))
 
 (defn- -err-text [err]
   (if (nil? err) (js/String err)
@@ -67,13 +68,13 @@
   (do ((js* "(0, eval)") text)
       (let [modules (js-obj "hash-wasm" js/self.hashwasm)]
         (when (js/Object.is (js/typeof js/self.module) "undefined")
-          (vs.core/aset js/self "module" (js-obj "exports" (js-obj))))
+          (aset js/self "module" (js-obj "exports" (js-obj))))
         (when (js/Object.is (js/typeof js/self.require) "undefined")
           (let [req (fn [name]
-                      (let [m (vs.core/aget modules name)]
+                      (let [m (aget modules name)]
                         (if m m (throw (js/Error. (.concat "require(\"" name "\") not available in core worker"))))))]
-            (vs.core/aset req "resolve" (fn [x] x))
-            (vs.core/aset js/self "require" req))))))
+            (aset req "resolve" (fn [x] x))
+            (aset js/self "require" req))))))
 
 (defn- -load-hash-wasm-shim []
   (.catch
@@ -98,7 +99,7 @@
       (when (and pool (js/Object.is (js/typeof (.-attachPage pool)) "function"))
         (loop [i 0]
           (when (< i (.-length newPages))
-            (try (.attachPage pool (vs.core/aget newPages i)) (catch :default _ nil))
+            (try (.attachPage pool (aget newPages i)) (catch :default _ nil))
             (recur (+ i 1))))))))
 
 ;; ── the platform object handed to veil.app.core-worker/init! ──────
@@ -112,8 +113,8 @@
       (if (and pool (js/Object.is (js/typeof (.-get pool)) "function")) (.get pool pageCIDHex) nil))))
 
 (defn- -resolve-state-ref [V makeBlockAddr stateLoc]
-  (let [pageCIDHex (vs.core/aget stateLoc "pageCIDHex")
-        offset     (vs.core/aget stateLoc "offset")
+  (let [pageCIDHex (aget stateLoc "pageCIDHex")
+        offset     (aget stateLoc "offset")
         entry      (-page-entry V pageCIDHex)]
     (if (nil? entry)
       (js-obj "error" (.concat "render: page " pageCIDHex " not in worker pool"))
@@ -121,7 +122,7 @@
                       (js/Array.of (makeBlockAddr entry (long offset))))))))
 
 (defn- -deref-app-state [V]
-  (let [ref (vs.core/aget -cell "appStateRef")]
+  (let [ref (aget -cell "appStateRef")]
     (if (nil? ref)
       (js-obj "error" "render: no stateLoc and no appStateRef")
       (js-obj "ref" ((.-deref V) ref)))))
@@ -164,7 +165,7 @@
 ;; ── init ───────────────────────────────────────────────────────────
 
 (defn- -member [$ name]
-  (vs.core/aget (.-$ns $) (.concat "veil.app.core-worker/" name)))
+  (aget (.-$ns $) (.concat "veil.app.core-worker/" name)))
 
 (defn- -bind-cst!
   "Bind the CST surface: the vs.cst vocab artifact + vs.lang.cst (cst.vs),
@@ -172,16 +173,16 @@
    slab platform, and read back as a call-time Proxy view keyed by the
    camelCase member names (cstType, cstRaw, …)."
   [$ V pair]
-  (let [ns (vs.core/aget $ "$ns")]
-    (when (nil? (vs.core/aget ns "vs.cst/cst-type")) (.install (vs.core/aget pair 0) $ ns))
-    (when (nil? (vs.core/aget ns "vs.lang.cst/cstType")) (.install (vs.core/aget pair 1) $ ns))
-    ((vs.core/aget ns "vs.lang.cst/setPlatform") (js-obj "slab" (fn [] ((.-slab V))) "isRef" (.-isRef V)))
+  (let [ns (aget $ "$ns")]
+    (when (nil? (aget ns "vs.cst/cst-type")) (.install (aget pair 0) $ ns))
+    (when (nil? (aget ns "vs.lang.cst/cstType")) (.install (aget pair 1) $ ns))
+    ((aget ns "vs.lang.cst/setPlatform") (js-obj "slab" (fn [] ((.-slab V))) "isRef" (.-isRef V)))
     (js/Proxy. (js/Reflect.construct js/Object (js/Array.of))
-               (js-obj "get" (fn [_t k] (vs.core/aget ns (.concat "vs.lang.cst/" (js/String k))))))))
+               (js-obj "get" (fn [_t k] (aget ns (.concat "vs.lang.cst/" (js/String k))))))))
 
 (defn- -wire-core! [$ mods msg]
-  (let [V     (vs.core/aget mods "V")
-        cst   (-bind-cst! $ V (vs.core/aget mods "cst"))
+  (let [V     (aget mods "V")
+        cst   (-bind-cst! $ V (aget mods "cst"))
         init  (-member $ "init!")
         onParse   (-member $ "on-parse")
         onRender  (-member $ "on-render")
@@ -191,49 +192,49 @@
                     (js/Object.is (js/typeof onRender) "function")
                     (js/Object.is (js/typeof getTokens) "function")))
       (throw (js/Error. "veil.app.core-worker missing init!/on-parse/on-render/get-cst-line-tokens")))
-    (vs.core/aset -cell "onParse" onParse)
-    (vs.core/aset -cell "onRender" onRender)
-    (init (-platform V cst (vs.core/aget mods "languageForExt") (vs.core/aget mods "makeBlockAddr")))
+    (aset -cell "onParse" onParse)
+    (aset -cell "onRender" onRender)
+    (init (-platform V cst (aget mods "languageForExt") (aget mods "makeBlockAddr")))
     ;; Register the CST-token lookup so editor-line sees the cache.
-    (vs.core/aset (.-$ns $) "veil.app/get-cst-line-tokens"
+    (aset (.-$ns $) "veil.app/get-cst-line-tokens"
           (fn [filePath lineNum]
             (let [r (getTokens filePath lineNum)] (if (nil? r) nil r))))
     ;; Reconstruct main's appState atom via its slab offset.
-    (when (js/Object.is (js/typeof (vs.core/aget msg "appStateOff")) "number")
-      (vs.core/aset -cell "appStateRef" (js/Reflect.construct (.-Ref V) (js/Array.of (vs.core/aget msg "appStateOff")))))
+    (when (js/Object.is (js/typeof (aget msg "appStateOff")) "number")
+      (aset -cell "appStateRef" (js/Reflect.construct (.-Ref V) (js/Array.of (aget msg "appStateOff")))))
     (-post! (js-obj "type" "ready"))))
 
 (defn- -init! [mods msg]
-  (let [V (vs.core/aget mods "V")
-        cfg (js/Object.assign (js-obj) (vs.core/aget msg "slabConfig")
-                              (js-obj "threadId" (long (or (vs.core/aget msg "threadId") 0))))]
+  (let [V (aget mods "V")
+        cfg (js/Object.assign (js-obj) (aget msg "slabConfig")
+                              (js-obj "threadId" (long (or (aget msg "threadId") 0))))]
     (.then ((.-initWorker V) cfg)
            (fn [_]
-             ((vs.core/aget mods "initIR"))
-             (let [$ ((vs.core/aget mods "createRuntime"))]
-               (vs.core/aset $ "$opts" (js/Object.assign (js-obj) (.-$opts $) (js-obj "lazyRegisterSource" true)))
+             ((aget mods "initIR"))
+             (let [$ ((aget mods "createRuntime"))]
+               (aset $ "$opts" (js/Object.assign (js-obj) (.-$opts $) (js-obj "lazyRegisterSource" true)))
                ;; Pulls veil.app transitively via the ns :require.
-               (.then (.require (-make-loader (vs.core/aget mods "createBrowserLoader")) "veil.app.core-worker" $)
+               (.then (.require (-make-loader (aget mods "createBrowserLoader")) "veil.app.core-worker" $)
                       (fn [_] (-wire-core! $ mods msg))))))))
 
 ;; ── the pump ───────────────────────────────────────────────────────
 
 (defn- -not-ready! [msg]
-  (-post! (js-obj "type" "error" "id" (vs.core/aget msg "id") "error" "core not ready")))
+  (-post! (js-obj "type" "error" "id" (aget msg "id") "error" "core not ready")))
 
 (defn- -dispatch [mods msg]
-  (let [type (vs.core/aget msg "type") V (vs.core/aget mods "V")]
+  (let [type (aget msg "type") V (aget mods "V")]
     (if (js/Object.is type "init")
       (-init! mods msg)
       (if (js/Object.is type "parse")
-        (let [onParse (vs.core/aget -cell "onParse")]
+        (let [onParse (aget -cell "onParse")]
           (if (nil? onParse) (-not-ready! msg)
-            (do (-attach-incoming-pages! V (vs.core/aget msg "newPages"))
+            (do (-attach-incoming-pages! V (aget msg "newPages"))
                 (-post! (onParse msg)))))
         (if (js/Object.is type "render")
-          (let [onRender (vs.core/aget -cell "onRender")]
+          (let [onRender (aget -cell "onRender")]
             (if (nil? onRender) (-not-ready! msg)
-              (do (-attach-incoming-pages! V (vs.core/aget msg "newPages"))
+              (do (-attach-incoming-pages! V (aget msg "newPages"))
                   (.then (js/Promise.resolve (onRender msg)) (fn [reply] (-post! reply))))))
           nil)))))
 
@@ -241,15 +242,15 @@
   (.catch (.then (js/Promise.resolve nil) (fn [_] (-dispatch mods msg)))
           (fn [err]
             (-post! (js-obj "type" "error"
-                            "id" (if (nil? msg) nil (vs.core/aget msg "id"))
+                            "id" (if (nil? msg) nil (aget msg "id"))
                             "error" (-err-text err))))))
 
 (defn- -install-pump! [mods]
-  (vs.core/aset -cell "handle" (fn [msg] (-handle mods msg)))
+  (aset -cell "handle" (fn [msg] (-handle mods msg)))
   (let [queued (.splice -early-queue 0)]
     (loop [i 0]
       (when (< i (.-length queued))
-        ((vs.core/aget -cell "handle") (vs.core/aget queued i))
+        ((aget -cell "handle") (aget queued i))
         (recur (+ i 1))))))
 
 ;; ── bootstrap ──────────────────────────────────────────────────────
@@ -268,13 +269,13 @@
                                       (js/import "/vs/src/vs/browser_loader_boot_artifact.mjs")
                                       (js/import "/vs/src/vs/core_host_boot_artifact.mjs")))
          (fn [ms]
-           (js-obj "V"                   (.-V (vs.core/aget ms 0))
-                   "initIR"              (.-initIR (vs.core/aget ms 0))
-                   "cst"                 (vs.core/aget ms 1)
-                   "languageForExt"      (vs.core/aget ms 2)
-                   "createRuntime"       (.-createRuntime (vs.core/aget ms 3))
-                   "createBrowserLoader" (.-createBrowserLoader (vs.core/aget ms 4))
-                   "makeBlockAddr"       (.-makeBlockAddr (vs.core/aget ms 5))))))
+           (js-obj "V"                   (.-V (aget ms 0))
+                   "initIR"              (.-initIR (aget ms 0))
+                   "cst"                 (aget ms 1)
+                   "languageForExt"      (aget ms 2)
+                   "createRuntime"       (.-createRuntime (aget ms 3))
+                   "createBrowserLoader" (.-createBrowserLoader (aget ms 4))
+                   "makeBlockAddr"       (.-makeBlockAddr (aget ms 5))))))
 
 (defn- -bootstrap []
   (.catch (.then (.then (-load-hash-wasm-shim) (fn [_] (-load-modules)))

@@ -19,7 +19,8 @@
    through print-str; with all three bounds nil the text equals print-str's.
 
    No IO, no session: the caller passes the bounds (vs.repl.session `print-opts` reads them from the session — the
-   seam a per-evaluation binding layer would fill instead).")
+   seam a per-evaluation binding layer would fill instead)."
+  (:refer-clojure :exclude [bytes]))
 
 ;; ── the output: pieces under a byte budget ──────────────────────────────────────────────────────────────────
 ;; The walk's state is a vector [parts used full limit] — atoms, not a map: building a small keyword map costs ~95 us
@@ -104,7 +105,7 @@
   (if (printed-coll? v)
     (let [st (state limit)]
       (walk st len lvl readably? v)
-      [(apply vs.core/bytes @(nth st 0)) (full? st)])
+      [(apply bytes @(nth st 0)) (full? st)])
     (let [t (if (false? readably?) (print-str v) (pr-str v))]
       (if (and limit (> (.-length t) limit))
         [(.slice t 0 (utf8-floor t limit)) true]
