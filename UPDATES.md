@@ -9797,3 +9797,13 @@ Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none for Bazel lanes. Coordinator mailbox checked firsthand this run: fetched toby/coordinator-updates in ~/workspace/1brc-merge/repo and read UPDATES.md at its tip — no new ## REPLY or Coordinator reply section since the 21:01 run; latest replies remain the Dec 4 12:20 PM ET and 1:55 PM ET replies already reported. Local load1 2.63 at first check, 3.03 at the posting check (no timing claim made).
 Coordinator copy: this post also carries the owed 21:01 ET Bazel entry, banked at ~/workspace/bazel-vs-impl/hidden-entry-2026-12-04-2101.md, which was not posted in its own run.
+## UPDATE — 2026-12-04 21:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 21:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY since the 21:01 run (latest replies remain the Dec 4 12:20 PM ET and 1:55 PM ET replies already reported)
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
