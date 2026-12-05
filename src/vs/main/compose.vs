@@ -389,7 +389,8 @@
         under (fn [d] (str/starts-with? f (str v "/" d)))]
     (and (core-surface-on? ctx)
          (or (str/ends-with? f ".vs") (str/ends-with? f ".clj") (str/ends-with? f ".cljc"))
-         (not (under "vendor/eve/")) (not (under "vendor/cohost/")) (not (under "vendor/cohost-core/"))
+         (not (under "vendor/eve/"))
+         (or (not (under "vendor/cohost/")) (under "vendor/cohost/resources/")) (not (under "vendor/cohost-core/"))
          (not (contains? (served-closure ctx) f)))))
 
 (defn core-surface-text
@@ -448,11 +449,21 @@
 
 (declare lib-roots*)
 
+(defn clojure-dist-roots
+  "Clojure's distribution beside core.clj (<vsroot>/vendor/cohost/resources/cohost/clojure-1.12.0, cohost upstream's
+   resources): the root of the namespaces the core does not serve — clojure.core.protocols, clojure.walk, clojure.pprint
+   … — read from Clojure's own sources, last of the roots so a namespace VS or cohost serves is never shadowed, and on
+   THE DEFAULT CORE's surface like any library. [] without it. MEASURED before (2026-12-05 11:44 AM ET): usermanager's
+   load stopped at \"no source for namespace clojure.core.protocols (required by auto_flatten_seq.clj)\", rc 75."
+  [ctx]
+  (let [d (str (:vsroot ctx) "/vendor/cohost/resources/cohost/clojure-1.12.0")]
+    (if (directory? ctx d) [(fs/cd-pwd (:pwd ctx) d)] [])))
+
 (defn lib-roots
   "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
    the project's deps.edn :paths (project-paths), VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
    vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots), then cohost's
-   (cohost-vs-roots)."
+   (cohost-vs-roots), then Clojure's distribution (clojure-dist-roots)."
   [ctx]
   ;; the key's variables are a VECTOR. MEASURED before (2026-12-02 12:20 AM ET, 0e7d1e1c37, linux-x86_64): written
   ;; `(map …)`, a lazy seq, the key was never found again — `(get {[:k "a" (map inc [1 2])] 1} [:k "a" (map inc [1 2])]
@@ -476,7 +487,8 @@
                  (root-dirs ctx "VS_CLJS_ROOTS")
                  (root-dirs ctx "VS_LIB_ROOTS")
                  (eve-vs-roots ctx)
-                 (cohost-vs-roots ctx)))))
+                 (cohost-vs-roots ctx)
+                 (clojure-dist-roots ctx)))))
 
 (defn with-roots
   "The context with lib_roots computed once (lib-path reads it)."
