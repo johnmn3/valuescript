@@ -47,13 +47,12 @@ the page (`test/hosts/browser/threads_test.py`, 2026-12-05: the counter renders,
 `?workers=3`; `progs/dom_future.cljs`, the same shape with the threads named in the DOM: the future on worker 2, the
 render on worker 1, main 0, and a click counts to 100).
 
-**A click does not count on the mesh yet.** The click handler runs on main (thread 0, whose run loop takes the page's
-events) and drives d3 while the renderer re-renders on its worker; eve.dom's guest state
-(`vendor/eve/src/eve/dom/core.cljc`, `st`: the op queue, its count, the handle ranges, the callback table) is one set of
-volatiles in the shared memory, so the two threads write one queue and send it twice (MEASURED 2026-12-05: thread 1's
-and thread 0's frames byte-identical, then `eve.dom: a callback threw: transition not found`). The counter stays at
-`Counted: 0`. eve.dom is single-threaded by design; on the mesh its ops need one owner at a time (a lock around an op's
-queue-and-send) or a guest per thread.
+**Clicks count on the mesh.** The click handler runs on main (thread 0, whose run loop takes the page's events) and
+drives d3 while the renderer re-renders on its worker; each thread is a guest of eve.dom's own (eve's
+`src/eve/dom/core.cljc`, THE GUESTS: its queue, frames and handle range), so their ops never share a frame. Before
+that (MEASURED 2026-12-05) the two threads wrote one queue and sent it twice — `eve.dom: a callback threw: transition
+not found`, `Counted: 0`. Now ten clicks count to 1000, d3's bar reaches 100% and the confetti fires
+(`threads_test.py`'s `dom reagami` checks).
 
 The P3 battery (`ebbdac9e7:test-cljs-thread/`, the programs under `git archive ebbdac9e7 test-cljs-thread`) on the
 browser mesh at 3 workers, 2026-12-05: `p3-core-watch`, `p3-demo-shapes`, `p3-identity` and `p3_cljs_shapes` equal their
