@@ -14,6 +14,7 @@
   (:require [cohost.adapter :as adapter]
             [cohost.hosts.vs-core-fns :as core-fns]
             [clojure.string :as string]
+            [vs.host :as vshost]
             [vs.reader :as rdr]))
 
 ;; ---------------------------------------------------------------------------
@@ -319,7 +320,9 @@
    :re-group-count re-group-count
    :edn-read-string (fn [opts s] (clojure.edn/read-string opts s))
    :slurp (fn [path] (slurp path))
-   :spit (fn [path s] (spit path s))})
+   :spit (fn [path s] (spit path s))
+   ;; java.sql (cohost.sql) over the host's SQL leaf: the native host's SQLite (VS_HOST_SQL), a Durable Object's storage
+   :sql-exec (fn [text params] (vshost/sql-exec text (vec params)))})
 
 (root-core-vars!)
 (adapter/install! adapter)
