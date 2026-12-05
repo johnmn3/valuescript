@@ -16,7 +16,7 @@
    (module (func … (param …) (result …) <body>)) where the body
    contains i32.add / i32.sub / i32.mul / local.get / local.set /
    i32.const / call. Subsequent slices extend coverage to W2
-   (control flow + I/O), W3 (memory, SIMD, atomics, GC)." {:vs/lang true}
+   (control flow + I/O), W3 (memory, SIMD, atomics, GC)."
   (:require [clojure.string :as str]
             [vs.wasm.types :as t]))
 
@@ -24,8 +24,11 @@
 ;; W4.a — Tokenizer
 ;; ============================================================================
 
-;; The scan reads CHARACTER CODES (`.charCodeAt`), never one-character
-;; strings, and cuts each atom / string with one `subs`; tokens and list
+;; The scan reads BYTE CODES (`.charCodeAt`), never one-character
+;; strings, and cuts each atom / string with one `.slice` — byte offsets
+;; over the text's byte length (`.-length`), byte-exact in every namespace
+;; (a user namespace's `count` / `subs` read characters: a UTF-8 byte in a
+;; comment or a string would shift every later offset); tokens and list
 ;; children accumulate in transients. A persistent `conj` clones the
 ;; vector's tail on this runtime, and nothing allocated is freed before
 ;; the process exits — MEASURED (2026-10-03, interpreter.wat, 105 KB):
@@ -85,7 +88,7 @@
     (let [c (code-at s n i)]
       (cond
         (< c 0)                       (throw (ex-info "unterminated string" {:pos pos}))
-        (= c 34)                      [(inc i) (subs s (inc pos) i)]           ;; "
+        (= c 34)                      [(inc i) (.slice s (inc pos) i)]         ;; "
         (and (= c 92) (< (inc i) n))  (recur (+ i 2))                          ;; \x
         :else                         (recur (inc i))))))
 
@@ -96,7 +99,7 @@
   [s n pos]
   (loop [i pos]
     (if (or (>= i n) (atom-terminator-code? (.charCodeAt s i)))
-      [i (subs s pos i)]
+      [i (.slice s pos i)]
       (recur (inc i)))))
 
 (def ^:private lparen-token [:lparen])
@@ -109,7 +112,7 @@
      [:atom \"module\"]  ;; or any non-paren / non-string identifier
      [:string \"hello\"]"
   [s]
-  (let [n (count s)]
+  (let [n (.-length s)]                                ;; bytes: the scan's offsets are byte offsets
     (loop [pos 0, out (transient [])]
       (let [c (code-at s n pos)
             d (code-at s n (inc pos))]
@@ -366,7 +369,12 @@
                     :else (throw (ex-info (str "wat->vs: bad integer literal " s) {:literal s})))))
         ;; Exact while the running value stays at most 2^53 - 1; once
         ;; past it, the value only grows, so the range check stays right.
-        mag   (reduce (fn [acc c] (+ (* acc radix) (digit c))) 0 (seq digits))]
+        ;; Past it the value stops growing (every digit still checked): a long
+        ;; overflows by throwing, and a 64-bit literal (`0xffffffffffffffff`)
+        ;; would carry the running value past 2^63.
+        mag   (reduce (fn [acc c] (let [d (digit c)]
+                                    (if (> acc max-safe-integer) acc (+ (* acc radix) d))))
+                      0 (seq digits))]
     (when (<= mag max-safe-integer)
       (if neg? (- 0 mag) mag))))
 
@@ -1748,9 +1756,12 @@
                       {:form form})))))
 
 (defn- local-default
-  "The zero a local of `ty` starts with, as a let init the emitter elides."
+  "The zero a local of `ty` starts with, as a let init the emitter elides: the integer 0 for every type (a float
+   local's zero reads back through its `:- :f64` annotation, emit-let-binding's float? false — as the language
+   namespace's 0.0 literal answered, an integral value boxed as an integer; a user namespace's 0.0 is a Double, which
+   would write the binding unannotated and print `0.0`)."
   [ty]
-  (case ty :i32 0  :i64 0  :f32 0.0  :f64 0.0  0))
+  (case ty :i32 0  :i64 0  :f32 0  :f64 0  0))
 
 (declare form-some?)
 
