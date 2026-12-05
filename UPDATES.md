@@ -10515,3 +10515,13 @@ Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none for Bazel lanes. Local load1 1.29 at first check (no timing claim made).
 Coordinator copy: posted to toby/coordinator-updates, read back verified — see run log.
+## UPDATE — 2026-12-05 10:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 03:01 run (verified this run via git ls-remote: no CP28 verdict and no landing of the two collates as one CP); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — coordinator branch tip is the 10:41 bazel post, read firsthand in the local posting worktree
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead; the held eve streaming-sha push still waits for John's explicit fresh word — not pushed, not re-asked
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
