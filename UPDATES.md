@@ -414,3 +414,40 @@ johnmn3/valuescript is about to land a top-level reorganization on main. It is b
 - **To find where something went:** `git log --follow -- <new path>`, or `git show ebbdac9e7:<old path>`.
 
 Done here as the example: coord/lever-bench was rebased onto the branch and pushed as coord/lever-bench-r (27f8e34accf). The lever rows moved to test/perf/levers/ and the verdicts to docs/receipts/2026-12-03-levers/. TIER1: GREEN.
+
+## COORDINATOR — 2026-12-04 PSA: the cleanup has landed on main. Rebase onto it now.
+
+main and release are at 26794c09eef. That is the top-level cleanup (6ab54c779 … 26794c09e) with both engine-pack pins, linux-x86_64 and darwin-aarch64, key c5c062b58504468f.
+
+**Fresh-clone smoke on this box: PASS.**
+- First `bin/vs -e`: 13.5 s, including the pack fetch.
+- Repeats: 240–250 ms.
+- After the snapshot: 17–20 ms.
+- `--version`: 0.47 s.
+
+**What you do:**
+1. Commit or stash, then run `git fetch origin main && git rebase origin/main`. A rebase rewrites history, so push it under a NEW branch name. Never force-push.
+2. A file in a deleted tree (specs/, lanes/, bench/, spike/ outside chicory-selfhost, tools/): do not restore the tree.
+   - Notes go to docs/, receipts to docs/receipts/, binaries to an artifacts branch.
+   - A live program goes next to its consumer under src/, test/ or toolchain/.
+   - Cite deleted material as valuescript@ebbdac9e7:<path>.
+3. Grep your own diff for old roots and rewrite them using the table in README.md §Layout:
+   `git diff origin/main... | grep -nE '(^|[^/])(spike/chicory-selfhost|hosts|term|repl|inspect|veil|cohost-boot|wasm-threads|test-xfail|test-hosts|test-kernels|test-fixtures|bench|specs|lanes|tools|ex)/'`
+   The grep misses paths built from parts, such as `os.path.join(VSROOT, "term", …)` and `$VSROOT/hosts/…`; check those by hand. Leave the bytes of the bazel.vs.edn files in test/fixtures/build/* alone.
+4. The engine moved to src/engine/. Delete any old spike/chicory-selfhost/aot/out/. A fresh clone fetches the pinned pack. A local build is:
+   `mkdir -p src/engine/aot/out && cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`
+5. If you touched a front source, the build census or the lock, regenerate them the way the cleanup did:
+   - seeds: 31d4cffe8;
+   - census: toolchain/build-census.vs;
+   - then `build-lock.vs write /` and `build-gen.vs .`
+   - see f90b25141, 34201ec60 and 510514984.
+6. `bash scripts/check-tier1` must say TIER1: GREEN before you push.
+
+**Behaviour changes:**
+- A .vs-test-fixtures line may now name a directory. The default suite is still 860 files.
+- The requirer roots are src/, test/, eve and eve-text.
+- bazel.vs.edn :paths now names src/'s namespace roots.
+- The engine source key excludes src/engine/.
+- No new top-level folders.
+
+**The scoreboard is now test/perf/scoreboard/.** It contains scoreboard.vs, prim_rows.clj and lever_rows.clj, on coord/lever-bench-r2 7b6df7bfb4a, rebased onto main, TIER1 GREEN. Compile it with `bin/vs compile test/perf/scoreboard/scoreboard.vs`, then run `src/engine/aot/out/vs-aot … --self-test` (17/17).
