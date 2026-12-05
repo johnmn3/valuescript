@@ -64,7 +64,10 @@ def main():
         if line.startswith(b"VS-POSTED"):
             break
     body = '{:dir "mb" :body :teavm :peer :vs :role "sister" :tag 42 :expect 1}'
-    sis = subprocess.Popen([sys.executable, "-I", SISTER, img, "--file-root", root, "--body", body,
+    # --held-offers: the route2 body's Eve hosting layer starts a poll fiber that spins when run (jobs/p3-sister
+    # VERDICT (b): eve.thread's domain watcher polls a region word with no park); the slice holds its events, as the
+    # sister did for every image before it ran them (sched.py), until Eve's poll path parks
+    sis = subprocess.Popen([sys.executable, "-I", SISTER, img, "--held-offers", "--file-root", root, "--body", body,
                             "--turns", os.environ.get("SISTER_TURNS", "2400"), "--pause-ms", "50"],
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:

@@ -10,7 +10,7 @@ GC-typed imports cannot be C-API host functions; gcwasm builds the adapter modul
 float a number, list an array. A JSO import that would need a JavaScript engine (createFunction<n> with a @JSBody's
 source text) answers only for the bodies listed in JS_BODIES; any other refuses BY NAME, printing the body.
 
-  python3 sister.py <classes.wasm> [--region-mb N] [--snap DIR] [--body EDN] [--turns N] [-- main args...]
+  python3 sister.py <classes.wasm> [--region-mb N] [--snap DIR] [--body EDN] [--turns N] [--held-offers] [-- main args...]
 
 Prints SISTER-HOST lines (phases, times) and relays the image's stdout/stderr."""
 
@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gcwasm  # noqa: E402
 import region as eveheap  # noqa: E402
 import late as latehost  # noqa: E402
+import sched as schedmod  # noqa: E402
 
 
 class Undefined:
@@ -159,7 +160,8 @@ class Sister:
         self.snap = snap
         self.body_text = body_text
         self.stdout_buf, self.stderr_buf = bytearray(), bytearray()
-        self.offers = []
+        self.sch = schedmod.Scheduler()   # teavmAsync: the image's event queue, run in time order (sched.py)
+        self.net = schedmod.Net()          # vs.net: the image's sockets
         self.lines = []
         self.sb = []
         self.boxes = {}
@@ -265,7 +267,8 @@ class Sister:
             # no stack addresses here (no deobfuscator): an empty trace, as the JS runtime gives when it finds none
             "takeStackTrace": lambda name: {"getStack": lambda: []},
         }
-        cons["teavmAsync"] = {"kill": lambda i: None}
+        cons["teavmAsync"] = {"kill": self.sch.kill}
+        cons["vs.net"] = self.net.imports(self.sch)
         cons["teavmJso"] = self.jso()
         cons["eve.process"] = eveheap.process_imports()["eve.process"]
         if self.file_root:
@@ -376,7 +379,7 @@ class Sister:
             # strong refs (the image's string weak refs never clear here: named, one-turn sister)
             "teavm.createStringWeakRef": lambda s, held: ("strref", s),
             "teavm.stringDeref": lambda r: r[1],
-            "teavmAsync.offer": lambda inst, fn, t: (st.offers.append((inst, fn, t)), len(st.offers))[1],
+            "teavmAsync.offer": st.sch.offer,
             "teavmJso.javaObjectToJS": lambda h, cls: JSObject(cls, h),
             "teavmJso.unwrapJavaObject": lambda o: o.java if isinstance(o, JSObject) else 0,
             "teavmJso.wrapObject": lambda o: refuse("teavmJso.wrapObject (needs teavm.jso.createWrapper)"),
@@ -482,14 +485,12 @@ class Sister:
         r = ex[name](self.store, fn, *xs)
         return r
 
-    def pump(self, limit=100000):
-        """run queued teavmAsync offers (the image's scheduler) until none is left"""
-        n = 0
-        while self.offers and n < limit:
-            inst, fn, t = self.offers.pop(0)
-            self.adapter.exports(self.store)["run_offer"](self.store, inst, fn)
-            n += 1
-        return n
+    def run_offer(self, inst, fn):
+        self.adapter.exports(self.store)["run_offer"](self.store, inst, fn)
+
+    def pump(self, until=None):
+        """run the image's events in time order (sched.Scheduler) until none can run; -> events left parked"""
+        return self.sch.run(self.run_offer, self.net, until)
 
 
 # The JavaScript globals an image reads (teavmJso.global): each the host's own meaning, added as an image asks.
@@ -541,6 +542,10 @@ def main(argv):
         if argv[i] == "--":
             rest = argv[i + 1:]
             break
+        if argv[i] == "--held-offers":
+            opts["--held-offers"] = "1"
+            i += 1
+            continue
         if argv[i] == "--precompile":
             opts["--precompile"] = "1"
             i += 1
@@ -574,9 +579,19 @@ def main(argv):
         except w.WasmtimeError as e:
             say("TURN %d TRAP %s" % (t, str(e)[:3000]))
             return 134
-        # offers are HELD, never resumed (one-pump3.mjs's discipline: the hosting layer's poll fiber parks once at boot
-        # and spins if resumed on this thread — Phase 3 VERDICT (b)); the count is reported
-        say("turn %d done in %.2fs (%d offers held)" % (t, time.time() - t1, len(s.offers)))
+        if opts.get("--held-offers"):
+            # the one-pump harness's discipline (jobs/p3-sister VERDICT (b)): the body's events are held, never run
+            say("turn %d done in %.2fs (%d events held: --held-offers)" % (t, time.time() - t1, s.sch.pending()))
+            continue
+        try:
+            left = s.pump()
+        except Refusal as e:
+            say("TURN %d REFUSED %s" % (t, e))
+            return 3
+        except w.WasmtimeError as e:
+            say("TURN %d TRAP %s" % (t, str(e)[:3000]))
+            return 134
+        say("turn %d done in %.2fs (%d events run, %d parked)" % (t, time.time() - t1, s.sch.ran, left))
     return 0
 
 
