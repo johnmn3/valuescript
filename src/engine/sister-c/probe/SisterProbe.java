@@ -246,7 +246,7 @@ public final class SisterProbe {
                         java.nio.channels.SelectionKey k = it.next();
                         it.remove();
                         if (k.isAcceptable()) {
-                            java.nio.channels.SocketChannel c = ((java.nio.channels.ServerSocketChannel) k.channel()).accept();
+                            java.nio.channels.SocketChannel c = ssc.accept();   // the captured channel, live across the loop: K6-SCOPE §5 defect (1)
                             if (c != null) {
                                 c.configureBlocking(false);
                                 c.register(sel, java.nio.channels.SelectionKey.OP_READ);

@@ -82,13 +82,19 @@ compile on the default core, every real app (compojure, selmer, instaparse defin
   sister's too, over the net family: a select parks its fiber on the pending accept/read rids and the selector's wakeup
   rid (TVsBridge.awaitAny, one local rid through the await every socket wait takes). The probe passes 18/18 with it
   (MEASURED 2026-12-05 1:35–1:37 PM ET, `.work/sis/probe/nio7.log`: a selector serves two channel clients; wakeup ends a
-  parked select in 20 ms). Two TeaVM C-target defects met on the way, neither fixed in TeaVM yet: (1) the register
-  allocator gave a lambda's captured ServerSocketChannel and the channel its accept returned one C local
-  (`teavm_local_4 = teavm_local_9` before configureBlocking), so the loop's next accept ran on a SocketChannel —
-  traps "uninitialized element" / "indirect call type mismatch" at the resume; the probe accepts through
-  `k.channel()` (as Jetty's own selector code does), which keeps the capture out of the loop; (2) after inlining, a
-  coroutine split merged an int loop variable with an object one (Selector.c: int assigned to `void*`, a clang error),
-  so awaitAny keeps no local across its park. Jetty on the sister meets both shapes: (1) is the producer fix it needs.
+  parked select in 20 ms). Two TeaVM C-target defects met on the way: (1) a lambda's captured ServerSocketChannel
+  and the channel its accept returned shared one C local (`teavm_local_4 = accept(teavm_local_9)` overwrote the
+  capture), so the loop's next accept ran on a SocketChannel — traps "uninitialized element" / "indirect call type
+  mismatch". FIXED at the producer 2026-12-05: not the register allocator but its input — CoroutineTransformation's
+  irreducible-graph split (0.14.1) dropped a copied block's phi incomings from the other copied blocks, leaving the
+  copied loop header's `@537 := phi` (the capture) and `@536 := phi` (the key iterator) with no incomings, so nothing
+  tied them to the value they carry. The sister patches the class with TeaVM master's fix (the copies keep their
+  incomings from copies; and master's entry-block liveness index), `patches/core/org/teavm/backend/lowlevel/transform/`;
+  the probe accepts on the capture itself (`ssc.accept()` in the loop) and passes 18/18 (MEASURED 2026-12-05,
+  `.work/sis/probe/nio10.log`; the lambda's IR holds 0 empty phis, `nio9.log`). (2) after inlining, a coroutine split
+  merged an int loop variable with an object one (Selector.c: int assigned to `void*`, a clang error), so awaitAny
+  keeps no local across its park; TeaVM master's coroutine pass also carries a precise type inference for the
+  variables a split saves, not backported (it needs master's BaseTypeInference), so (2) stays sidestepped.
   The route from a VS program
 
   to the sister is NOT wired yet: cohost's VS adapter leaves `:native-ctor`/`:native-static` nil, so a Java call
