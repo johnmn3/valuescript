@@ -12,3 +12,6 @@
       fast (host/request! [:timer :wait 100])
       first-in (first (host/await-any! [slow fast]))]
   (println (str "first:" (if (= first-in fast) "fast" "slow"))))
+
+;; H4: the host's `random bytes` (os.urandom): two draws of 16 bytes as hex
+(println (str "random:" (host/random-hex 16) " " (host/random-hex 16)))
