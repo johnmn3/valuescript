@@ -614,8 +614,12 @@
                      (when (seq ms)
                        (let [trees (fs/glob-dirs (:pwd ctx) root "")
                              trees (remove (fn [d] (= "vs" (fs/basename d))) trees)
-                             pat (re-pattern (str "\"(" (str/join "|" (map (fn [m] (str/replace m "$" "\\$")) ms)) ")\""))
-                             cands (sort (filter (fn [f] (and (not (seen? f)) (re-find pat (text ctx f))))
+                             ;; a file naming one of `ms` as a string literal: the regex "(m1|m2|…)" was this, a
+                             ;; substring test per name (the names are Java identifiers), which needs no regex walk of
+                             ;; every class file at every library's java-libs
+                             quoted (mapv (fn [m] (str "\"" m "\"")) ms)
+                             cands (sort (filter (fn [f] (and (not (seen? f))
+                                                              (let [t (text ctx f)] (some (fn [q] (not (neg? (.indexOf t q)))) quoted))))
                                                  (mapcat (fn [d] (vs-files-under ctx d)) trees)))
                              regf (vec (sort (distinct (map second (java-regs ctx ms cands)))))]
                          (when (seq regf)
