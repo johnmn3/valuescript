@@ -69,10 +69,17 @@ compile on the default core, every real app (compojure, selmer, instaparse defin
   when the shim has it, else to `missing-static` (rewrite.cljc :674, :1095-1098; shim.cljc :115). The K6 front does not
   run user source through the rewriter, so a program's own interop never reaches the shims.
 - **TeaVM sister**: the design is on record — "VS is the primary at all times, and the seat is the fallback for Java
-  calls outside the embedding's shimmed space" (cohost.cljc `src/cohost/hosts/teavm.clj`, John 2026-11-13). The parts exist
-  (`src/hosts/teavm-sister/` embedder, `vs_host.py`'s PUMP doorbell, cohost's `runtime-executor`/`submit-form`), but the
-  route is NOT wired on VS: cohost's VS adapter leaves `:native-ctor`/`:native-static` nil (adapter.cljc :397-398, no
-  entry in hosts/vs.vs), so a Java call outside the shims ends at "not available on this host" (shim.cljc :2660-2687).
+  calls outside the embedding's shimmed space" (cohost.cljc `src/cohost/hosts/teavm.clj`, John 2026-11-13). Since
+  2026-12-05 the sister runs on VS's native engine (`src/engine/sister-c/`: TeaVM 0.14.1's C target → wasi-sdk →
+  `vs-aot --host`, which serves the vs.host bridge); the Python embedder (`src/hosts/teavm-sister/`) is deleted. Its
+  threads and sockets are real: `probe/SisterProbe.java` passes 15/15 on the native host (MEASURED 2026-12-05, commit
+  `5b4ba6dff5c`) after nine TeaVM C-target defects were fixed in the sister's patches — pointer spills not volatile
+  across the setjmp try (CodeGenerator), synchronized methods without their monitor (`driver/sister/SyncMethods`), an
+  interrupted wait not retaking its monitor and timed-out waiters swallowing a later notify (TObject), a stale
+  `Fiber.exception` rethrown on the next resume, null `getenv`, missing `System.exit`, empty `Runtime.exit`, null
+  thread names. These patches are the sister's own; Track B's overlay does not carry them. The route from a VS program
+  to the sister is NOT wired yet: cohost's VS adapter leaves `:native-ctor`/`:native-static` nil, so a Java call
+  outside the shims ends at "not available on this host" (shim.cljc).
 
 ## 6. usermanager-example, the proving app (inventory measured on the JVM: `receipts/…/usermanager/`)
 - seancorfield/usermanager-example `HEAD` (3554bd6) needs Clojure 1.13.0-alpha10 (`:excess` destructuring,
