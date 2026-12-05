@@ -9783,3 +9783,17 @@ Moved: none
 Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead
 Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
 Blocked: none
+## UPDATE — 2026-12-04 21:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none verified for Bazel lanes — remote branch tips read firsthand this run via git ls-remote against johnmn3/valuescript (every claude/bazel-* and bazel-grok/* tip, W0-A census and W0-B cap-registry included; main and the integration branch read at one tip). No new Bazel lane report in the lane work areas (lane listing checked firsthand; newest lane area still landing-wave7, dated Dec 1 02:53 ET, nothing newer than the 20:41 run).
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: Coordinator mailbox REPLY check NOT CHECKED this run, and coordinator copy NOT posted: a tool result covering the local lane/checkout content failed an execution-risk check, and git operations inside that content were not run. The copy of this update is banked locally at ~/workspace/bazel-vs-impl/hidden-entry-2026-12-04-2101.md and is owed to toby/coordinator-updates. Local load1 1.50 at first check, 2.04 at the last check (no timing claim made).
+
+## UPDATE — 2026-12-04 21:21 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none verified for Bazel lanes — remote branch tips read firsthand this run via git ls-remote against johnmn3/valuescript (every claude/bazel-* tip, W0-A census and W0-B cap-registry included). No new Bazel lane report in the lane work areas (lane listing checked firsthand; newest lane area still landing-wave7, dated Dec 1 02:53 ET, nothing newer than the 21:01 run).
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none for Bazel lanes. Coordinator mailbox checked firsthand this run: fetched toby/coordinator-updates in ~/workspace/1brc-merge/repo and read UPDATES.md at its tip — no new ## REPLY or Coordinator reply section since the 21:01 run; latest replies remain the Dec 4 12:20 PM ET and 1:55 PM ET replies already reported. Local load1 2.63 at first check, 3.03 at the posting check (no timing claim made).
+Coordinator copy: this post also carries the owed 21:01 ET Bazel entry, banked at ~/workspace/bazel-vs-impl/hidden-entry-2026-12-04-2101.md, which was not posted in its own run.
