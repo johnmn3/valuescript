@@ -2,7 +2,7 @@ vs-record 1
 name clo-e9333b765a605237
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:4735828cd916be4fc64e853b4493569aa26f15861f11873169b9796e7ff47e45 1666
-module clo-e9333b765a605237 clo-e9333b765a605237.wasm sha256:599df205b965a2fe9ebf7f0d48959a979ccff70aad0b0214d5fd2ea04aa8cc4c 3218 kind=1 cid=clo-e9333b765a605237 capc=2 argc=1 arity=67
+module clo-e9333b765a605237 clo-e9333b765a605237.wasm sha256:17b1fc66fd0adc54809e77784cd74f298683fcd0e50ce00a9cab929155dda3a6 3206 kind=1 cid=clo-e9333b765a605237 capc=2 argc=1 arity=67
 leaf clo-e9333b765a605237 0 "\x02:ancestors"
 leaf clo-e9333b765a605237 1 "get"
 leaf clo-e9333b765a605237 2 "cohost.shim/h-sorted?"
@@ -10,7 +10,7 @@ leaf clo-e9333b765a605237 3 "lookup-value"
 leaf clo-e9333b765a605237 4 "map?"
 leaf clo-e9333b765a605237 5 "\x02:cohost.memory/transient"
 leaf clo-e9333b765a605237 6 "\x02:cohost/kind"
-leaf clo-e9333b765a605237 7 "vs.core/num-equals"
+leaf clo-e9333b765a605237 7 "identical?"
 leaf clo-e9333b765a605237 8 "\x02:memory/state"
 leaf clo-e9333b765a605237 9 "deref"
 leaf clo-e9333b765a605237 10 "\x02:sealed"
@@ -39,4 +39,4 @@ leaf clo-e9333b765a605237 32 "\x02:kind"
 leaf clo-e9333b765a605237 33 "vs.core/num-integer?"
 leaf clo-e9333b765a605237 34 "contains?"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

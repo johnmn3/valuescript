@@ -2,7 +2,7 @@ vs-record 1
 name clo-a1e3d99717aed3d6
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ef79bcdfbba0a9ea0978fe69de4904c560eea96c31d9b2111eb9aba578eabce6 83
-module clo-a1e3d99717aed3d6 clo-a1e3d99717aed3d6.wasm sha256:175f5192d2c39955df2ff3355eb430ee2f398af7bf851ba24f3df988b59672ab 582 kind=1 cid=clo-a1e3d99717aed3d6 capc=0 argc=1 arity=65
+module clo-a1e3d99717aed3d6 clo-a1e3d99717aed3d6.wasm sha256:fe3a226b271423e1df7066d19bfaeedb54b99fa993a1b1ee213c60eabf768aff 586 kind=1 cid=clo-a1e3d99717aed3d6 capc=0 argc=1 arity=65
 leaf clo-a1e3d99717aed3d6 0 "double"
 leaf clo-a1e3d99717aed3d6 1 "cohost.shim/Math-PI"
 leaf clo-a1e3d99717aed3d6 2 "lookup-value"
@@ -10,4 +10,4 @@ leaf clo-a1e3d99717aed3d6 3 "vs.core/rt-dbl-bits"
 leaf clo-a1e3d99717aed3d6 4 "vs.core/num-div"
 leaf clo-a1e3d99717aed3d6 5 "vs.core/num-mul"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

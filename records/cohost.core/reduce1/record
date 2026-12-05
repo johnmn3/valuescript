@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:c561610f2afbc07812a9790d5c756f9a8f10348b746eae879cd298488d24f059 357
 module meta meta.wasm sha256:db572746161ecdc386438382264a77bbb9c2c3834c23f62b4792efc22b17a537 789 kind=0
 module fn fn.wasm sha256:75ceb384bcd6d0010b7a7d9dae3a2e5732179556a88f8dceb774b0ea5f0b59aa 725 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:46990104850423b9335997266da7847c09afbb31410e24b5e74ae5a139ca8b84 1595 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:2a584fc39cbb62457bde629c41bd85d6408487ba0fd80d26a5bc0297e3d0bedf 1599 kind=1 arity=67
 leaf meta 0 "cohost.core/reduce1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn.1 10 "cohost.core/first"
 leaf fn.1 11 "cohost.core/next"
 inline cohost.shim/chunk-reduce
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

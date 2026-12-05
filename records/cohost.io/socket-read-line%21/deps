@@ -1,4 +1,4 @@
-assoc
+clojure.core/assoc
 clojure.core/merge
 cohost.io/lb-append!
 cohost.io/lb-length

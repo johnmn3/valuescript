@@ -2,15 +2,15 @@ vs-record 1
 name cohost.shim/absent
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2355808d8c4855c596745ea971acd7ca5346e3dfd9ca9b84077bce5f9c18a844 54
-module value value.wasm sha256:74e94be19e0888f78122b2a660636a3e4795fe1b15e40c05f76efc0b19565bc0 617 kind=2
+module value value.wasm sha256:6a55e981f34350c53fed844f6dd95da7a8623a655197768fdd2e6fa3b3c223da 660 kind=2
 module meta meta.wasm sha256:2e110b06c9c0d2d5a42246b38307f80666f6142cc0a310d1d8ef7597ef253242 684 kind=0
 leaf value 0 "cohost.shim/absent"
-leaf value 1 "\x02:vs-type"
-leaf value 2 "cohost.adapter/SB"
-leaf value 3 "\x02:state"
-leaf value 4 "\x02:cohost.shim/absent"
-leaf value 5 "vs.core/rt-kvmap-own"
-leaf value 6 "vs.core/rt-typed-t"
+leaf value 1 "cohost.adapter/SB--vs-shape"
+leaf value 2 "lookup-value"
+leaf value 3 "\x02:vs-lay--1908327289"
+leaf value 4 "vs.core/rt-struct-alloc-t"
+leaf value 5 "\x02:cohost.shim/absent"
+leaf value 6 "vs.core/rt-struct-set-mut"
 leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/absent"
 leaf meta 1 "vs.core/rt-var-of"
@@ -26,4 +26,4 @@ leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 inline cohost.adapter/->SB
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

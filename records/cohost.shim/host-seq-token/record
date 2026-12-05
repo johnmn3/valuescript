@@ -3,7 +3,7 @@ name cohost.shim/host-seq-token
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c7f24d4e11d690fbee4e6c15a2305cb350006498b8c1b49bb70f8b9483fcf997 587
 module meta meta.wasm sha256:406b38016eba029cb7edcb596daf1322b88d8f50795ba1b5b1b4e334d1cd54f1 1179 kind=0
-module fn fn.wasm sha256:23c439014fa0d53cbfb40f32732ecd462798a7748d864129e7251f96b3164225 1012 kind=1 arity=65
+module fn fn.wasm sha256:5cd03ac9e83f7f7777e6685313c548b8e4b778083c1dda58f2741db87e31a18b 1016 kind=1 arity=65
 leaf meta 0 "cohost.shim/host-seq-token"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 9 "symbol"
 leaf fn 10 "contains?"
 inline cohost.shim/type-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

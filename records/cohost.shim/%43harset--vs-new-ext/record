@@ -3,12 +3,12 @@ name cohost.shim/Charset--vs-new-ext
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4b2ab6e94703b39f0996a10ef5390a4f24c4fa4f62c032171a1160db710f4e63 103
 order 1000000
-module fn fn.wasm sha256:7b07111ef7a17a3f978566cfeb9e6a5c71c8e9efa4db1fe0e687f69c0e61549d 655 kind=1 arity=67
-leaf fn 0 "\x02:vs-type"
-leaf fn 1 "cohost.shim/Charset"
-leaf fn 2 "\x02:name"
-leaf fn 3 "vs.core/rt-kvmap-own"
-leaf fn 4 "vs.core/rt-typed-t"
+module fn fn.wasm sha256:e57dff321149d9a544330aa0845f246738d823293b4c663c874f3e570acf1d5a 697 kind=1 arity=67
+leaf fn 0 "cohost.shim/Charset--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-924302300"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/prog-h-rec-ext"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

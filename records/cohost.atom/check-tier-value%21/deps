@@ -1,4 +1,6 @@
+clojure.core/identical?
 clojure.core/merge
+clojure.core/not
 cohost.adapter/try-all
 cohost.atom/first-unrepresentable
 cohost.atom/kind-error
@@ -8,7 +10,6 @@ name
 not
 pr-str
 str
-vs.core/num-not-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

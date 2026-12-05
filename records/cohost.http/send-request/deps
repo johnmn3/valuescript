@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 cohost.http/b64->byte-array
 cohost.http/body-args

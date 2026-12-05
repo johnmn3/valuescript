@@ -2,7 +2,7 @@ vs-record 1
 name clo-228c09f1b78022b5
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d80972f569e0fb8e894149f1781f54f1b399a2d74cf4140289675d3c11b0a627 268
-module clo-228c09f1b78022b5 clo-228c09f1b78022b5.wasm sha256:1acccf4c6979a9666077474863fd111aeed6d14d0c377379570f3cbf1a5f83b1 839 kind=1 cid=clo-228c09f1b78022b5 capc=0 argc=2 arity=66
+module clo-228c09f1b78022b5 clo-228c09f1b78022b5.wasm sha256:97e64669bb8f5df300b679ddad995719a04f95de75eb349a5692448b91244fdd 843 kind=1 cid=clo-228c09f1b78022b5 capc=0 argc=2 arity=66
 leaf clo-228c09f1b78022b5 0 "vs.core/num-equals"
 leaf clo-228c09f1b78022b5 1 "cohost.shim/h-char-code"
 leaf clo-228c09f1b78022b5 2 "lookup-value"
@@ -11,4 +11,4 @@ leaf clo-228c09f1b78022b5 4 "cohost.shim/h-upper-case"
 leaf clo-228c09f1b78022b5 5 "str"
 leaf clo-228c09f1b78022b5 6 "first"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

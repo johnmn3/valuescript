@@ -3,7 +3,7 @@ name cohost.atom/convey-target
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:c45fe977d287eea70a0bc432b21d2790cc2313ba90d34664a1516e41d5a74468 129
 module meta meta.wasm sha256:5bfea356b28988721990b5921cfc52804b10f3e720babfdb9a9cd009b669cdd4 784 kind=0
-module fn fn.wasm sha256:bc74ba806dea9c239485c0d4ab8e9fe26d2dbba40f8841f2b10722d9e864204e 922 kind=1 arity=65
+module fn fn.wasm sha256:000037aa95be6946740ebd0d3f0deee09880b685313127fc543e0d8ac207f4f6 910 kind=1 arity=65
 leaf meta 0 "cohost.atom/convey-target"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf fn 4 "get"
 leaf fn 5 "map?"
 leaf fn 6 "\x02:cohost.atom/atom"
 leaf fn 7 "\x02:cohost/kind"
-leaf fn 8 "vs.core/num-equals"
+leaf fn 8 "identical?"
 inline cohost.atom/atom-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -2,7 +2,7 @@ vs-record 1
 name clo-e05a377abdee234e
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:83b83387ec44b63a056d3b8e1e87f27016519afcd70c831cedaf8126b23215dd 371
-module clo-e05a377abdee234e clo-e05a377abdee234e.wasm sha256:f7507867d3852530cee5df32744dbd0f8c71c91ca6c1b8438dc34312793e0894 840 kind=1 cid=clo-e05a377abdee234e capc=1 argc=1 arity=66
+module clo-e05a377abdee234e clo-e05a377abdee234e.wasm sha256:55d38c0932bf4c14411da11b8557c2bd762f4e27c3d7b88c4b526acd724ad298 844 kind=1 cid=clo-e05a377abdee234e capc=1 argc=1 arity=66
 leaf clo-e05a377abdee234e 0 "vs.core/num-equals"
 leaf clo-e05a377abdee234e 1 "\x01java.lang.Object"
 leaf clo-e05a377abdee234e 2 "cohost.shim/token-ancestors"
@@ -11,4 +11,4 @@ leaf clo-e05a377abdee234e 4 "vs.core/rt-setof-own"
 leaf clo-e05a377abdee234e 5 "get"
 leaf clo-e05a377abdee234e 6 "contains?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

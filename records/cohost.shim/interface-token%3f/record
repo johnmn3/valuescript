@@ -3,7 +3,7 @@ name cohost.shim/interface-token?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:343622debb7d59521089fda1dc9c7b46095b89b26bf4fdfbca2238d26896fa25 229
 module meta meta.wasm sha256:9c9401fe369c0a5cf0ca2975c3aa18cb20e2a005210debee75b0a2186d525848 790 kind=0
-module fn fn.wasm sha256:992ad6b4b4420154664346e4f32305241066d99139b9626382716dc5af56f7e2 1090 kind=1 arity=65
+module fn fn.wasm sha256:7afad6368f083cabbd6bcb276f498d74346b5a1dbe79bb15e3bc376ed6d95b8c 1094 kind=1 arity=65
 leaf meta 0 "cohost.shim/interface-token?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "cohost.shim/interface-class-tokens"
 leaf fn 10 "contains?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

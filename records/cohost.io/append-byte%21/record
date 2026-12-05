@@ -3,7 +3,7 @@ name cohost.io/append-byte!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:d5af3073d863c007848a8df2523cad414e2a5cac9c078ecbdc7743cd00592777 214
 module meta meta.wasm sha256:27017e24a53e46c5cf8742ffd7e4815e6fcbfbd6b70c89db4829f89280585040 737 kind=0
-module fn fn.wasm sha256:d48b9be77eaafaf8572978d2b4d32bd9a52d04a305eb73c3fc099ad04e9e16f6 1079 kind=1 arity=66
+module fn fn.wasm sha256:093059d2fddc9775b1ae5fa4c3e96265f20d1a8642f65fda1809d495a930d02c 1083 kind=1 arity=66
 leaf meta 0 "cohost.io/append-byte!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn 14 "swap!"
 inline cohost.io/state-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

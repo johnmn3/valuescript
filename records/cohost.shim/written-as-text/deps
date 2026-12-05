@@ -1,4 +1,5 @@
 apply
+clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
 cohost.shim/Numbers-byte_array
@@ -18,7 +19,6 @@ vec
 vs.core/char-count
 vs.core/num-add
 vs.core/num-band
-vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

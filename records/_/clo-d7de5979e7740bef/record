@@ -1,9 +1,9 @@
 vs-record 1
 name clo-d7de5979e7740bef
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
 module clo-d7de5979e7740bef clo-d7de5979e7740bef.wasm sha256:6cac08644f43a8cce5ddc03db5e6f4b7a47643f3bf8b252090800c0f49d9a95e 476 kind=1 cid=clo-d7de5979e7740bef capc=0 argc=2 arity=66
 leaf clo-d7de5979e7740bef 0 "\x02:meta"
 leaf clo-d7de5979e7740bef 1 "atom"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

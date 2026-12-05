@@ -3,7 +3,7 @@ name cohost.atom/swap-tiered!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:619c2351792085851b52d31ae7004ce53ec98cd0c0ea5aa9f26c9772fb500405 464
 module meta meta.wasm sha256:e97a706bf854b3a2b7248e7bb21f818370603551eb4693adf42d80b44865f9fb 818 kind=0
-module fn fn.wasm sha256:3bd18d9ee05184cb94f63bdf3d35e03df88ba4d27790851e68d92f71d4544ba7 1185 kind=1 arity=67
+module fn fn.wasm sha256:08fd4235e6eeb002b6a1fdcc1186d4810454ea710717f2bba13ddcf937658caa 1993 kind=1 arity=67
 leaf meta 0 "cohost.atom/swap-tiered!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,15 +30,19 @@ leaf fn 5 "volatile!"
 leaf fn 6 "\x02:eve"
 leaf fn 7 "vector"
 leaf fn 8 "identity"
-leaf fn 9 "clo-a582f1c458b6b105"
+leaf fn 9 "clo-a4f03d7d4d98bc5c"
 leaf fn 10 "seq-rest"
 leaf fn 11 "cohost.atom/handle-swap!"
 leaf fn 12 "nth"
 leaf fn 13 "\x02:watches"
-leaf fn 14 "seq"
-leaf fn 15 "first"
-leaf fn 16 "apply"
-leaf fn 17 "next"
+leaf fn 14 "vs.core/rt-kvec?"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "seq"
+leaf fn 17 "first"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "apply"
+leaf fn 20 "next"
+leaf fn 21 "vs.core/num-add"
 inline cohost.atom/fire-watches!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

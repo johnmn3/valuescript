@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.io/UrlDispatch--vs-mat
+source vendor/cohost/src/cohost/io.cljc
+span sha256:a92e4f45379bf52ee19dd1562154ffc29070d21e1058853aecc4b2924e14cf87 65
+order 1000000
+module fn fn.wasm sha256:9ca1575e9dcd7d4c91f3e9d72a1937cd0e9f2172a72495674c40ed761850da7b 653 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.io/UrlDispatch"
+leaf fn 2 "\x02:kind"
+leaf fn 3 "vs.core/rt-struct-get"
+leaf fn 4 "\x02:state"
+leaf fn 5 "\x02:under"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.core/rt-typed-t"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

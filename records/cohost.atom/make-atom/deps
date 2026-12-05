@@ -1,5 +1,6 @@
 atom
 clojure.core/get
+clojure.core/identical?
 clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -19,7 +20,6 @@ get
 list
 not
 str
-vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

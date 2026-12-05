@@ -3,7 +3,7 @@ name cohost.shim/hash-map-kind?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f4a382a799fdd92169f813cc01b0dcb61165f5155588ac0000f41f29366289c2 473
 module meta meta.wasm sha256:da1197c906223332c9e5a77e39a3079bc77b68c7d0d7d229eebbb8ef0c22dbf1 982 kind=0
-module fn fn.wasm sha256:7f2b7dfc6f550da99bd052888190d1ee801d2ec1bcb60c144de02b4eb04de338 1336 kind=1 arity=65
+module fn fn.wasm sha256:f78d457634d9bd3de9ee59f5c81c7834943036eac9a13daa3fa38bdf377a5f5a 1340 kind=1 arity=65
 leaf meta 0 "cohost.shim/hash-map-kind?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 6 "vs.core/num-neg?"
 leaf fn 7 "PersistentArrayMap"
 leaf fn 8 "vs.core/char-count"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

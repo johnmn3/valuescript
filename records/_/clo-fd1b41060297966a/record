@@ -2,7 +2,7 @@ vs-record 1
 name clo-fd1b41060297966a
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8edd69de6a7bc4d4417e5c50340c9cc11161866107e20fcff0abe0e4ae87b53d 256
-module clo-fd1b41060297966a clo-fd1b41060297966a.wasm sha256:26453277905ce5190c315e5c6fdb2142a22421ba41ebefbbd3ac5abfe671ecc9 3340 kind=1 cid=clo-fd1b41060297966a capc=1 argc=2 arity=67
+module clo-fd1b41060297966a clo-fd1b41060297966a.wasm sha256:06a4fe406bb48b254386773cf8a0a7d477b86e0f9cd9800c7b5423347e11200f 3585 kind=1 cid=clo-fd1b41060297966a capc=1 argc=2 arity=67
 leaf clo-fd1b41060297966a 0 "apply"
 leaf clo-fd1b41060297966a 1 "map?"
 leaf clo-fd1b41060297966a 2 "\x01java.lang.ClassCastException"
@@ -50,4 +50,4 @@ leaf clo-fd1b41060297966a 43 "\x02:inline"
 leaf clo-fd1b41060297966a 44 "dissoc"
 leaf clo-fd1b41060297966a 45 "\x02:inline-arities"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

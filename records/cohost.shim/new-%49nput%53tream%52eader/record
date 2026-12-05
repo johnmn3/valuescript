@@ -3,8 +3,8 @@ name cohost.shim/new-InputStreamReader
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:925e11934f8c92a5bc07e9c57d90038c45601c081da167ef72ffbb61be8e23ac 308
 module meta meta.wasm sha256:eb3c2dce02149e85660c0ba94ed84de229aceb2d136dc4c328b1500a4099559b 501 kind=0
-module fn fn.wasm sha256:798038a3696086225111853de58b1305f41920e36c6c06329766868f90974990 4568 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:1dbf41a99622525ded56cbf40a616002742e052a1f9295775bc67b5b22975ce2 5236 kind=1 arity=66
+module fn fn.wasm sha256:59e08a1eb963b85442e530828b498f7f5f66a9b27ecaf6d986f0afd53e4c9f05 4572 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:6cce5453da5668575fa50c4fa1eb57dd58fc469661db60463c9394307a2d28b3 5240 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-InputStreamReader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -101,4 +101,4 @@ inline cohost.io/is?
 inline cohost.io/socket-reader
 inline cohost.shim/utf8-only!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

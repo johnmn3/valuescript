@@ -3,7 +3,7 @@ name cohost.shim/cont-byte?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b2289e812bd11c211e520fa4add04034275990c605fc109e384822680c310d42 39
 module meta meta.wasm sha256:69010bb3a1399dcfad89586345ac926e33a487b29f0a410858ed62aaad9d438b 778 kind=0
-module fn fn.wasm sha256:a204cf2335078cd003d1ed6d8fadd691898a6aa6970ccb3cc65babf49ec21e1f 571 kind=1 arity=65
+module fn fn.wasm sha256:738d6e15907dd15b1ba990b9f784c6c8e71fd5e811b4869ac600bca968e0f1b5 575 kind=1 arity=65
 leaf meta 0 "cohost.shim/cont-byte?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,4 +21,4 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-le"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

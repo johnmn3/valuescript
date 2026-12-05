@@ -2,7 +2,7 @@ vs-record 1
 name clo-f2ad436f8deca90f
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:307660653d7905eaafa2a981b011986698a9ca215f6a78b115bc4b6a440a07af 76
-module clo-f2ad436f8deca90f clo-f2ad436f8deca90f.wasm sha256:8a6db30bcc36e6dc75f49f5dcd7d297a225a9aae70d4b5063ba2dd052bf117cd 1419 kind=1 cid=clo-f2ad436f8deca90f capc=0 argc=1 arity=65
+module clo-f2ad436f8deca90f clo-f2ad436f8deca90f.wasm sha256:04a04336d369a2e57436fa78a9b3b27fc735befed41027b0f2ab1a36bfb03bfc 1423 kind=1 cid=clo-f2ad436f8deca90f capc=0 argc=1 arity=65
 leaf clo-f2ad436f8deca90f 0 "vs.core/rt-lng-bits"
 leaf clo-f2ad436f8deca90f 1 "vs.core/num-sub"
 leaf clo-f2ad436f8deca90f 2 "cohost.shim/long-min"
@@ -15,4 +15,4 @@ leaf clo-f2ad436f8deca90f 8 "long overflow"
 leaf clo-f2ad436f8deca90f 9 "cohost.adapter/ex*"
 leaf clo-f2ad436f8deca90f 10 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

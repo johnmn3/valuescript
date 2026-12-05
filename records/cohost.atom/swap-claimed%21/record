@@ -3,7 +3,7 @@ name cohost.atom/swap-claimed!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:6c74dba6e5e811db251fc4df1858991cdf0a5aa7011c6c9e4597d8baf7de0270 570
 module meta meta.wasm sha256:979bd8e49022bdc32fe16087e270ba3b39661aadbd7180ea277b07dc92273e8d 820 kind=0
-module fn fn.wasm sha256:67508f051839f6b281909579adbf824cec66432cc963ff191f3fef482fbd2bdd 2426 kind=1 arity=67
+module fn fn.wasm sha256:3068cec68e7b54df158fb6828956bf4f6cb720b05c11fc361b444e707040fdd2 3463 kind=1 arity=67
 leaf meta 0 "cohost.atom/swap-claimed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 1 "get"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:open"
 leaf fn 4 "\x02:gate"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 5 "identical?"
 leaf fn 6 "\x02:readers"
 leaf fn 7 "vs.core/num-zero?"
 leaf fn 8 "\x02:busy"
@@ -43,16 +43,20 @@ leaf fn 18 "Invalid reference state"
 leaf fn 19 "cohost.adapter/ex*"
 leaf fn 20 "throw-error"
 leaf fn 21 "\x02:watches"
-leaf fn 22 "seq"
-leaf fn 23 "first"
-leaf fn 24 "nth"
-leaf fn 25 "next"
-leaf fn 26 "volatile!"
-leaf fn 27 "vector"
-leaf fn 28 "clo-cfd6aed791448b39"
-leaf fn 29 "clo-aa09972aeebaae2d"
-leaf fn 30 "try-runtime"
+leaf fn 22 "vs.core/rt-kvec?"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "seq"
+leaf fn 25 "first"
+leaf fn 26 "vs.core/rt-lng-bits"
+leaf fn 27 "nth"
+leaf fn 28 "next"
+leaf fn 29 "vs.core/num-add"
+leaf fn 30 "volatile!"
+leaf fn 31 "vector"
+leaf fn 32 "clo-461edb8f6bb31b90"
+leaf fn 33 "clo-70e939f886c53304"
+leaf fn 34 "try-runtime"
 inline cohost.atom/claim!
 inline cohost.atom/swap-host!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

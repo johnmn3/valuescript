@@ -3,8 +3,8 @@ name cohost.shim/-start
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4448ce4c2497c673ab0e008fa383475aa88000de6742c895da7ae57874dc50c6 137
 module meta meta.wasm sha256:0429e220603730539c6070371629bef8ee217f9bd471b223f75924756ad9870d 486 kind=0
-module fn fn.wasm sha256:813c215273c0e295e8c1a30bf0a63308c2baba3ce784b2a7e636647721c13a26 1031 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:0f0fad0d9bd7be41816e8fb6b52336dc4a2cc998b55e474c1ba6e77d7df77afd 2139 kind=1 arity=66
+module fn fn.wasm sha256:7494812edfa2e8c86e20d8e803397b7f0319a74240b47f1c51ba9b4f691602d3 1005 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:b219315e8a469c5210c24a97ac543b3198663461ef6ed0f3687cb03747c0cdba 2143 kind=1 arity=66
 leaf meta 0 "cohost.shim/-start"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -12,7 +12,7 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.thread/thread"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 4 "identical?"
 leaf fn 5 "cohost.thread/start-thread!"
 leaf fn 6 "\x02:state"
 leaf fn 7 "deref"
@@ -51,4 +51,4 @@ inline cohost.shim/m-match
 inline cohost.shim/m-span
 inline cohost.thread/thread-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

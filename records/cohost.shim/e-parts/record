@@ -3,7 +3,7 @@ name cohost.shim/e-parts
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:bcc0f161dda49ae23f6660a1805a16c300c50f820c74f02ac2a30878842bf4c7 324
 module meta meta.wasm sha256:17617aa6a3dc0fe50afd8cd02797213737abb16ea8c20dfe1b684fa3ec0bf3cf 894 kind=0
-module fn fn.wasm sha256:8ca3ad4aa9123410d9f1d44cd1a9403a807a82771082b019f810dd98fe8f10ee 4231 kind=1 arity=66
+module fn fn.wasm sha256:de0ab54f407f3f62ce013c8ba9fe469dcc1214ee1755a38f6d1401ede87c09fe 4235 kind=1 arity=66
 leaf meta 0 "cohost.shim/e-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 20 "vs.core/num-gt"
 inline cohost.shim/round-half-up
 inline cohost.shim/zeros
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.shim/class-of
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:77e8d8281a96701888d63017200881f91dde5cb05b2d591b6067be8c6296ff67 3510
 order 1000000
-module fn fn.wasm sha256:ebae573c4d2bab345253cc0915b66b47623662697d9d6201e772ed9756c6641e 19714 kind=1 arity=65
+module fn fn.wasm sha256:cfa8277e1a8d492f036aede5368ac47ad57de841555ca3dfd965d3e550bd9be0 20496 kind=1 arity=65
 leaf fn 0 "cohost.shim/Charset?"
 leaf fn 1 "\x01java.nio.charset.Charset"
 leaf fn 2 "cohost.shim/gregcal?"
@@ -57,22 +57,22 @@ leaf fn 49 "\x01java.util.concurrent.locks.ReentrantLock"
 leaf fn 50 "\x02:cohost.shim/classloader"
 leaf fn 51 "\x01clojure.lang.DynamicClassLoader"
 leaf fn 52 "\x02:cohost.io/inet-address"
-leaf fn 53 "vs.core/num-equals"
-leaf fn 54 "\x01java.net.InetAddress"
-leaf fn 55 "vs.core/prog-h-vs-type"
-leaf fn 56 "cohost.shim/ProxyValue"
-leaf fn 57 "vs.core/prog-h-type-key"
+leaf fn 53 "\x01java.net.InetAddress"
+leaf fn 54 "vs.core/prog-h-vs-type"
+leaf fn 55 "cohost.shim/ProxyValue"
+leaf fn 56 "vs.core/prog-h-type-key"
+leaf fn 57 "vs.core/num-equals"
 leaf fn 58 "clo-e05defe8498ea847"
 leaf fn 59 "identity"
 leaf fn 60 "\x02:supers"
-leaf fn 61 "clo-a0bdd79af8f4579c"
+leaf fn 61 "clo-4d924b3061b0463f"
 leaf fn 62 "vs.core/prog-h-worker?"
 leaf fn 63 "vs.core/prog--available-processors--0"
 leaf fn 64 "vs.core/num-lt"
 leaf fn 65 "vs.core/prog-h-fold-counted?"
 leaf fn 66 "vs.core/char-count"
 leaf fn 67 "clo-1c6b989dfe3a2b21"
-leaf fn 68 "clo-9150263c1c1592e2"
+leaf fn 68 "clo-9039c36fcb621019"
 leaf fn 69 "vs.core/num-mul"
 leaf fn 70 "vs.core/rt-lng-bits"
 leaf fn 71 "vs.core/num-sub"
@@ -180,4 +180,4 @@ leaf fn 172 "cohost.adapter/Iter"
 leaf fn 173 "\x02:iterator?"
 leaf fn 174 "\x01java.util.Iterator"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

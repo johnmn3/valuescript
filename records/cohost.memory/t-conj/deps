@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
 cohost.memory/host-fn*

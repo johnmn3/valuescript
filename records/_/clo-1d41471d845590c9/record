@@ -1,9 +1,0 @@
-vs-record 1
-name clo-1d41471d845590c9
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:21b00cdc784a695c47a9bae3faec4893d70fe18814709dd1cd3eb40ef77f3fe5 359
-module clo-1d41471d845590c9 clo-1d41471d845590c9.wasm sha256:c1592da60d44858ea40c3d88f66f7284ea019ee09f704d66f46b01f9c02e4576 604 kind=1 cid=clo-1d41471d845590c9 capc=0 argc=1 arity=65
-leaf clo-1d41471d845590c9 0 "nth"
-leaf clo-1d41471d845590c9 1 "vs.core/num-gt"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

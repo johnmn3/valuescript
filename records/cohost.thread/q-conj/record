@@ -3,7 +3,7 @@ name cohost.thread/q-conj
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:9886589f06db8469f7081c7f8e65295aabf0af5ab66df10bd342cc646c1dc5d9 116
 module meta meta.wasm sha256:691c7d9b67267ee5720eb493b08f2eded72eac4982a47e5d74f2d6d07a6f62ef 794 kind=0
-module fn fn.wasm sha256:2070b3b112162683a773c6229f39ce4a4e550427474a4fbfb6ddec0d18e7ae24 1097 kind=1 arity=66
+module fn fn.wasm sha256:b9cdc64275364c1615c3e30956b184cba0be08e42de27fce876b2b4073d94829 1071 kind=1 arity=66
 leaf meta 0 "cohost.thread/q-conj"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,7 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.thread/queue"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 4 "identical?"
 leaf fn 5 "\x02:back"
 leaf fn 6 "conj"
 leaf fn 7 "assoc"
@@ -36,4 +36,4 @@ leaf fn 12 "list"
 inline cohost.thread/q-norm
 inline cohost.thread/queue-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

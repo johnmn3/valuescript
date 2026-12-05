@@ -1,10 +1,10 @@
 vs-record 1
 name clo-5d68f71701e392ea
 source vendor/cohost/src/cohost/adapter.cljc
-span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
 module clo-5d68f71701e392ea clo-5d68f71701e392ea.wasm sha256:3020c6650e42d377d2ac1e7c3f7332440203e8657b0a06ac0d73536aff5d7f10 721 kind=1 cid=clo-5d68f71701e392ea capc=0 argc=3 arity=67
 leaf clo-5d68f71701e392ea 0 "ex-info"
 leaf clo-5d68f71701e392ea 1 "lookup-value"
 leaf clo-5d68f71701e392ea 2 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

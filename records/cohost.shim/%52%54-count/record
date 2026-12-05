@@ -3,7 +3,7 @@ name cohost.shim/RT-count
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:819c35f044719ede1870194a70ca00dbad29128bf84a2529fdd7b4ab1cf3f0dc 705
 module meta meta.wasm sha256:d95c5e1e647863d0778336af5848f0f5bea7bf47327f9688c8decf94baa03668 488 kind=0
-module fn fn.wasm sha256:35f8d8dbe4204c2cad3e5c51c10c37ea25240426e0905b45af48db7b8afa6657 2021 kind=1 arity=65
+module fn fn.wasm sha256:bb78fb1e3d542648e4ce71083a69771c4732cbc8e96ea9406a5fa82d97e1b46f 2009 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -13,7 +13,7 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "\x02:memory/state"
 leaf fn 8 "deref"
 leaf fn 9 "\x02:sealed"
@@ -39,4 +39,4 @@ leaf fn 28 "vs.core/char-count"
 inline cohost.memory/t-count
 inline cohost.shim/transient-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

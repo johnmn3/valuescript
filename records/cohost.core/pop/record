@@ -3,7 +3,7 @@ name cohost.core/pop
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:cbee22d5a43ecce98d590363cb6dec0f9dc4a23f06daacb882eb44c39115b08c 349
 module meta meta.wasm sha256:e96abf5bdf3694c47fabcbf1d3b0820dce1b75cdce9a1e6d5c71ca4734206a77 993 kind=0
-module fn fn.wasm sha256:a48275aabab499b8a0e2260d270d8f9f3b8ed9634cf02b3224fce091b5b95838 1728 kind=1 arity=65
+module fn fn.wasm sha256:c4e983a9c68978ee658dfe2f617411122b1dceed3c51ebd34c71648fdad05cf9 2471 kind=1 arity=65
 leaf meta 0 "cohost.core/pop"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,22 +28,23 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "\x01java.lang.ClassCastException"
 leaf fn 8 "class "
 leaf fn 9 "\x02:memory/kind"
 leaf fn 10 "\x02:vector"
-leaf fn 11 "\x01clojure.lang.PersistentVector$TransientVector"
-leaf fn 12 "\x02:map"
-leaf fn 13 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
-leaf fn 14 "\x02:set"
-leaf fn 15 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
-leaf fn 16 "\x01clojure.lang.ITransientCollection"
-leaf fn 17 " cannot be cast to class clojure.lang.IPersistentCollection"
-leaf fn 18 "str"
-leaf fn 19 "cohost.adapter/ex*"
-leaf fn 20 "throw-error"
-leaf fn 21 "pop"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "\x01clojure.lang.PersistentVector$TransientVector"
+leaf fn 13 "\x02:map"
+leaf fn 14 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
+leaf fn 15 "\x02:set"
+leaf fn 16 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
+leaf fn 17 "\x01clojure.lang.ITransientCollection"
+leaf fn 18 " cannot be cast to class clojure.lang.IPersistentCollection"
+leaf fn 19 "str"
+leaf fn 20 "cohost.adapter/ex*"
+leaf fn 21 "throw-error"
+leaf fn 22 "pop"
 inline cohost.shim/RT-pop
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

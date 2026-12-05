@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a558a350dc5044f6
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2ac1dbf9dc305ee481ed0a83e23844c7187e986f73d91ab0e977d8c3d934c969 344
+module clo-a558a350dc5044f6 clo-a558a350dc5044f6.wasm sha256:8d0ea738fb5e4038e3a71775e14fc5faf7d24ea112db57b528cc89c6d4bfb186 806 kind=1 cid=clo-a558a350dc5044f6 capc=1 argc=2 arity=67
+leaf clo-a558a350dc5044f6 0 "vs.core/num-equals"
+layout value collection
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

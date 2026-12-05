@@ -2,14 +2,14 @@ vs-record 1
 name clo-0263e55533e96755
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f1a5f1f2d577aaa874a8bc001df2ec7c8aefa14021c88bb5c932de4599f851ad 872
-module clo-0263e55533e96755 clo-0263e55533e96755.wasm sha256:87e883fd7c2b68f2131f252fed8c5171784e616bd25a7ff6df3ae0d23555bc58 3272 kind=1 cid=clo-0263e55533e96755 capc=1 argc=1 arity=66
+module clo-0263e55533e96755 clo-0263e55533e96755.wasm sha256:dd2a47db4992e278d7c79e3f464bbfe4146c32d5184b46ded26c16abf1e7d9c9 3260 kind=1 cid=clo-0263e55533e96755 capc=1 argc=1 arity=66
 leaf clo-0263e55533e96755 0 "cohost.shim/h-sorted?"
 leaf clo-0263e55533e96755 1 "lookup-value"
 leaf clo-0263e55533e96755 2 "map?"
 leaf clo-0263e55533e96755 3 "\x02:cohost.memory/transient"
 leaf clo-0263e55533e96755 4 "\x02:cohost/kind"
 leaf clo-0263e55533e96755 5 "get"
-leaf clo-0263e55533e96755 6 "vs.core/num-equals"
+leaf clo-0263e55533e96755 6 "identical?"
 leaf clo-0263e55533e96755 7 "\x02:memory/state"
 leaf clo-0263e55533e96755 8 "deref"
 leaf clo-0263e55533e96755 9 "\x02:sealed"
@@ -39,4 +39,4 @@ leaf clo-0263e55533e96755 32 "vs.core/num-integer?"
 leaf clo-0263e55533e96755 33 "find"
 leaf clo-0263e55533e96755 34 "cohost.core/dot$getValue"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

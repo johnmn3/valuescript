@@ -3,7 +3,7 @@ name cohost.atom/apply-meta!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:e8ff17b163fde9207cf079c4770b37a8c514fa3af379d61b27bd0a70dc2bc60a 870
 module meta meta.wasm sha256:f6853ec95bbe99251882f3d2bb8b8860967350c70604a72591e4c824dfd9d40e 798 kind=0
-module fn fn.wasm sha256:aee9b821c0918a58477b31a14d1193ddd3efde4223feeef2656b9538ec05a14c 4844 kind=1 arity=66
+module fn fn.wasm sha256:dbcb91d3e5485248d3b6f084d6591a672b5d109b32bdc1aadd28432b03450b9b 6690 kind=1 arity=66
 leaf meta 0 "cohost.atom/apply-meta!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,7 @@ leaf fn 4 "\x02:mem"
 leaf fn 5 "cohost.atom/kind-key"
 leaf fn 6 "lookup-value"
 leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "vs.core/num-not-equals"
+leaf fn 8 "identical?"
 leaf fn 9 "\x02:meta"
 leaf fn 10 "cohost.atom/same-place?"
 leaf fn 11 "cohost.atom: a "
@@ -59,23 +59,28 @@ leaf fn 35 "pr-str"
 leaf fn 36 " (the kinds are :mem :disk :net)"
 leaf fn 37 "\x02:unknown-kind"
 leaf fn 38 "cohost.atom/place-keys"
-leaf fn 39 "seq"
-leaf fn 40 "first"
-leaf fn 41 " atom needs "
-leaf fn 42 " in its meta"
-leaf fn 43 "\x02:missing-place"
-leaf fn 44 "\x02:key"
-leaf fn 45 "next"
-leaf fn 46 "vs.core/num-lt"
-leaf fn 47 "cohost.atom: downgrading a "
-leaf fn 48 " atom to "
-leaf fn 49 " is not supported"
-leaf fn 50 "\x02:downgrade"
-leaf fn 51 "\x02:from"
-leaf fn 52 "\x02:to"
-leaf fn 53 "cohost.atom/promote!"
+leaf fn 39 "vs.core/rt-kvec?"
+leaf fn 40 "vs.core/char-count"
+leaf fn 41 "seq"
+leaf fn 42 "first"
+leaf fn 43 "vs.core/rt-lng-bits"
+leaf fn 44 "nth"
+leaf fn 45 " atom needs "
+leaf fn 46 " in its meta"
+leaf fn 47 "\x02:missing-place"
+leaf fn 48 "\x02:key"
+leaf fn 49 "next"
+leaf fn 50 "vs.core/num-add"
+leaf fn 51 "vs.core/num-lt"
+leaf fn 52 "cohost.atom: downgrading a "
+leaf fn 53 " atom to "
+leaf fn 54 " is not supported"
+leaf fn 55 "\x02:downgrade"
+leaf fn 56 "\x02:from"
+leaf fn 57 "\x02:to"
+leaf fn 58 "cohost.atom/promote!"
 inline cohost.atom/check-kind-spec!
 inline cohost.atom/kind-error
 inline cohost.atom/kind-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

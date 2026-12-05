@@ -5,7 +5,7 @@ span sha256:9c54778ef454e983fba976785f36452a87cfa15c5f53d8186d4ab7f48d220474 455
 module meta meta.wasm sha256:1024432599e2061db22a5a55d13a67a1be8ec11680361168f262c67700b62af4 892 kind=0
 module value value.wasm sha256:e952fc5b0f2af03e5651a1ba6c532a0a58f9d9a791faa2992a3c9ef4ac3e1338 475 kind=2
 module meta.1 meta.1.wasm sha256:01993017dc67f21fecafd3030ff9d8dd918e25f8f8d826db8ef378539441788b 698 kind=0
-module fn fn.wasm sha256:82a4f44bb932e5a405ca18e9dea5bcd9f730040408702428fee84fe426e5b62a 5790 kind=1 arity=65
+module fn fn.wasm sha256:45db2af11d6c6adb9026a15e2a712dc672ab7b535d82a057588ebb8e436b9e33 5794 kind=1 arity=65
 leaf meta 0 "cohost.io/writer-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,4 +76,4 @@ inline cohost.io/string-builder-under
 inline cohost.io/text-buf-str
 inline cohost.io/written-text
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

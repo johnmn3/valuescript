@@ -3,8 +3,8 @@ name cohost.shim/new-File
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2490cd21c52a77e3282471bbcd92c35ffea8dd9e32761bf8a7eb712814e2e81e 399
 module meta meta.wasm sha256:c397dec37e0a725700fac830c97f44bb7075aa2da258e46c0e626bb4e8cc62e9 488 kind=0
-module fn fn.wasm sha256:8f6ce7507a6658bb8122a850db7c9bf56ff53c0b24b2e47bc499031ce62b6065 3016 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:a0c761bc883e3bc37420929e14c4171cffc48c13b31e67e90441c2b28fdae9fa 2718 kind=1 arity=66
+module fn fn.wasm sha256:9463daab30198d0772525eb247b1b7c545f75c14dfc94c3f2bdebf77be68e71a 3079 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:69d655c5ce96f310a439b283228a181ba4a9e4fee91751a4fbb67d269a4e0bff 2773 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-File"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -34,10 +34,10 @@ leaf fn 22 "set"
 leaf fn 23 "contains?"
 leaf fn 24 "\x02:path"
 leaf fn 25 "vs.interop/java-str"
-leaf fn 26 "\x02:vs-type"
-leaf fn 27 "\x02:parent"
-leaf fn 28 "vs.core/rt-kvmap-own"
-leaf fn 29 "vs.core/rt-typed-t"
+leaf fn 26 "cohost.io/FileValue--vs-shape"
+leaf fn 27 "\x02:vs-lay-1908471581"
+leaf fn 28 "vs.core/rt-struct-alloc-t"
+leaf fn 29 "vs.core/rt-struct-set-mut"
 leaf fn 30 "assoc"
 leaf fn.1 0 "\x02:cohost.io/file"
 leaf fn.1 1 "vs.core/prog-h-vs-type"
@@ -62,13 +62,13 @@ leaf fn.1 19 "\x02:path"
 leaf fn.1 20 "/"
 leaf fn.1 21 "str"
 leaf fn.1 22 "vs.interop/java-str"
-leaf fn.1 23 "\x02:vs-type"
-leaf fn.1 24 "\x02:parent"
-leaf fn.1 25 "vs.core/rt-kvmap-own"
-leaf fn.1 26 "vs.core/rt-typed-t"
+leaf fn.1 23 "cohost.io/FileValue--vs-shape"
+leaf fn.1 24 "\x02:vs-lay-1908471581"
+leaf fn.1 25 "vs.core/rt-struct-alloc-t"
+leaf fn.1 26 "vs.core/rt-struct-set-mut"
 leaf fn.1 27 "assoc"
 inline cohost.io/file
 inline cohost.io/file-path
 inline cohost.io/is?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -6,4 +6,4 @@ module clo-abd5ac5007da7539 clo-abd5ac5007da7539.wasm sha256:b1a37fb7a8e3af01aae
 leaf clo-abd5ac5007da7539 0 "\x02:query"
 leaf clo-abd5ac5007da7539 1 "get"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,8 +3,8 @@ name cohost.shim/m-find
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:08d29c7a7b1d91e9d8df51c8d978b76c9411e5d5fddfd0c1486d106d72dd83b3 592
 module meta meta.wasm sha256:9e3dce9645c7b96e91722d3988b9a5a4819bbd865dcba02e9e9c6d5e608b10a9 805 kind=0
-module fn fn.wasm sha256:a9a74d218081317f71bd05052a07b9691793bea96e3f64c31cb0e9659df5c9e2 1682 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:0d9f14fc6d84a53bd5eb300f3acd86d53649d4335758cb83488ec2cda2880c18 2109 kind=1 arity=66
+module fn fn.wasm sha256:797a71193b682663b38e0f7c608f27cab9c5181d3b5516de9cac84ff498ee028 1686 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:02cb184c79ef16b0ec7020ae600db27abf76ffa40adf6e46cf063cc90914ee8d 2113 kind=1 arity=66
 leaf meta 0 "cohost.shim/m-find"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,4 +77,4 @@ leaf fn.1 28 "vs.core/rt-lng-bits"
 leaf fn.1 29 "boolean"
 inline cohost.shim/m-find
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

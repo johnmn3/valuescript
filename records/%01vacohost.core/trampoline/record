@@ -7,4 +7,4 @@ module fn fn.wasm sha256:4abc5733a5dd1c2ccd0edd51c13fb9b7330a55379bb983ebc6b752f
 leaf fn 0 "clo-fc060e484e7c8c05"
 leaf fn 1 "cohost.core/trampoline"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

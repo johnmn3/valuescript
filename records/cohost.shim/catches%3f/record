@@ -3,7 +3,7 @@ name cohost.shim/catches?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5dc8bba95e75742df6a74bf76e269d1deb74bb541213440ddeeb5aff7f756ad9 747
 module meta meta.wasm sha256:5a4bec07d2952eabad25aba9629bab8fb49e5514f0b3a9b21d2af71f883e1066 863 kind=0
-module fn fn.wasm sha256:b7ee1174a140c129ac6c5f182c94c9898e533011ebc97b65b56d34fd5aa03971 7488 kind=1 arity=66
+module fn fn.wasm sha256:583e3e792887d312539d9827267ae1c33d9629843dc2fefdd040a6de6daaf81f 8215 kind=1 arity=66
 leaf meta 0 "cohost.shim/catches?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ inline cohost.adapter/exception-class
 inline cohost.shim/canon
 inline cohost.shim/token-isa?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.shim/inc-digits
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:81594759587268c799d651972f68c5070c44c8de21f0f9fd482a1fa37048fdf0 236
 module meta meta.wasm sha256:78790962655929fcae2a3c72912b4a40c32eb2112d1812105e11962c1ec1b7cc 779 kind=0
-module fn fn.wasm sha256:ee971d72e26f70b25b6813274146c4a4456db0ea71c2345489eefd1bf4d5db73 1335 kind=1 arity=65
+module fn fn.wasm sha256:6b76dbc53254bd0fe19e4e886188642191e5b22af350fa3aad316e09a58e03be 1339 kind=1 arity=65
 leaf meta 0 "cohost.shim/inc-digits"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 12 "vs.core/rt-text-subs3"
 leaf fn 13 "vs.core/num-inc"
 inline cohost.shim/digit-val
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

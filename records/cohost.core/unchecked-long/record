@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-long
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:12d3485463b59078c663ee653232f8daac0b2801f1346a7e3ac006cd314e5404 313
-module meta meta.wasm sha256:fb23c6e5c975c5b71cd63c23d074c485919a4f0e15e0394a8ac3b4becbf6a72b 915 kind=0
-module fn fn.wasm sha256:61202ad4de945334bd276847ca9a2e3f0a9b486a4a04f43c69a43cc4d19ebfee 1477 kind=1 arity=65
+module meta meta.wasm sha256:bd87e4bd0c9126adc0fe32d8e9b98bfdada3c77d552af4ffce0b86dd251ac291 915 kind=0
+module fn fn.wasm sha256:47c13dc067f10dd4678e3ec80532ff7f2dbf952629e15e6a2358ce62dd640556 1481 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Coerce to long. Subject to rounding or truncation."
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-207a8c3e2198c7e2"
+leaf meta 14 "clo-6727bb9aa3df19c9"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.3"
 leaf meta 17 "merge"
@@ -39,4 +39,4 @@ leaf fn 12 "vs.core/num-le"
 leaf fn 13 "cohost.shim/RT-longCast"
 inline cohost.shim/RT-uncheckedLongCast
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

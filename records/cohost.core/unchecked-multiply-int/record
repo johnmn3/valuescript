@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/unchecked-multiply-int
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:73c9e1d789954797cdba071d4722129197bfdbe20d4dd9d9cee0298aea2e957a 430
-module meta meta.wasm sha256:5f7f43b6d41d2451b419dea64f4c9ef05586de6f87b880d274fdf59ed6c6906a 990 kind=0
-module fn fn.wasm sha256:df4cebfb7b264f54ead86b5b0e01840b32c9528ce4ea038a4710b71677bccf41 2442 kind=1 arity=66
+module meta meta.wasm sha256:15c7b3eb4f308a0e1cbf8bca3d595e6793f67ed1df6d74cc9c7ead603289ac45 990 kind=0
+module fn fn.wasm sha256:c3483346076305250b753bc69faa0cbbc1eec48b3bf01d166e6c1648dec5ce0a 2438 kind=1 arity=66
 leaf meta 0 "cohost.core/unchecked-multiply-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the product of x and y, both int.\x0a  Note - uses a primitive operator subject to overflow."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-43476fe60308783a"
+leaf meta 15 "clo-1c621d318f6fe161"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"
@@ -30,4 +30,4 @@ leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-bnot"
 inline cohost.shim/Numbers-unchecked_int_multiply
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

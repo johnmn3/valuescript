@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:2ac1dbf9dc305ee481ed0a83e23844c7187e986f73d91ab0e977d8c3d934c969 344
 module meta meta.wasm sha256:afe3a7a8f8f5da289888fef749f39bd8fdfc20820a5c3f53a19ce067f2787c70 488 kind=0
 module fn fn.wasm sha256:14954bc7569dfc88ff294909bba5c9fdb4d28c737ac2d122bb80e96c4a2f01c9 482 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:389190d76c8a43f9bf863ec1067a057d7e514034111edf54bf071755731bbecc 2493 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:3c987a0269ddc45e8a1e1ca55c2461a4dd1d18b39f66e623cf51209d8a92553a 2497 kind=1 arity=67
 leaf meta 0 "cohost.shim/-indexOf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -22,7 +22,7 @@ leaf fn.1 9 "vs.core/char-count"
 leaf fn.1 10 "vs.core/num-equals"
 leaf fn.1 11 "cohost.shim/h-index-of"
 leaf fn.1 12 "vs.core/rt-lng-bits"
-leaf fn.1 13 "clo-2ef25531440bfbe9"
+leaf fn.1 13 "clo-a558a350dc5044f6"
 leaf fn.1 14 "keep-indexed"
 leaf fn.1 15 "first"
 leaf fn.1 16 "vs.core/num-max"
@@ -30,4 +30,4 @@ leaf fn.1 17 "vs.core/num-gt"
 inline cohost.shim/needle
 inline cohost.shim/nn
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,10 +1,10 @@
 assoc
+clojure.core/identical?
 clojure.core/merge
 compare-and-set!
 deref
 get
 list
-vs.core/num-equals
 vs.core/num-zero?
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

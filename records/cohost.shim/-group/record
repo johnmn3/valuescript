@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:1bd12cf4865227211ff60e69c1fe9a3eb4b6e695bfccbfc0579b3bfef5ca59d8 61
 module meta meta.wasm sha256:fe56236a5c38a28475ae59fff37bf859bfebfe56992ad346d1ec2145fb4611df 486 kind=0
 module fn fn.wasm sha256:51ed8df07f51c1e40c912d22601cef65a208968b21fe7d5af13e979495658a97 448 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:70a7627b5ff77ddf20304191a2b9688f31c9193fb926521ba57293a67cb9a180 1587 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:a62110485dda007bb022c59d79efd4703147093b0db40742337e1ccfebcbded1 1591 kind=1 arity=66
 leaf meta 0 "cohost.shim/-group"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -33,4 +33,4 @@ leaf fn.1 20 "\x01java.lang.IndexOutOfBoundsException"
 leaf fn.1 21 "No group "
 inline cohost.shim/m-group
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

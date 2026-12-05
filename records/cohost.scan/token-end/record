@@ -3,7 +3,7 @@ name cohost.scan/token-end
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:80ff92d8f7156ab82f1700706377b0fc226dfefbf53c44463affbf2ffb7cc122 162
 module meta meta.wasm sha256:4f622b58cccdd10de81b95af318bc4200f1e264be4784e4f9da1e92b6d867d2a 794 kind=0
-module fn fn.wasm sha256:023293fec86232403a7e2c5f6915adb0063d60ddf41699539a2a253fcd2394f4 2747 kind=1 arity=66
+module fn fn.wasm sha256:e2ad655a4cf8d6780a55bf3d9b712ae12214684b02b2945029593a5888b48141 2751 kind=1 arity=66
 leaf meta 0 "cohost.scan/token-end"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 13 "vs.core/num-inc"
 leaf fn 14 "vs.core/num-ge"
 inline cohost.scan/ws?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

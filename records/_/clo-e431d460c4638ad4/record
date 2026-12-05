@@ -1,0 +1,13 @@
+vs-record 1
+name clo-e431d460c4638ad4
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6230d1aa31ad8fe7e039233cc38abe0db4eccd617c25dd1e974cfe6fccd3951a 424
+module clo-e431d460c4638ad4 clo-e431d460c4638ad4.wasm sha256:3af67f2cc063b592036987721a86c6f8cfcdca40cca2fa9662595ad52e1508c1 616 kind=1 cid=clo-e431d460c4638ad4 capc=0 argc=2 arity=66
+leaf clo-e431d460c4638ad4 0 "\x01."
+leaf clo-e431d460c4638ad4 1 "list"
+leaf clo-e431d460c4638ad4 2 "\x01clojure.lang.Numbers"
+leaf clo-e431d460c4638ad4 3 "\x01cohost.core\x00unchecked_int_divide"
+leaf clo-e431d460c4638ad4 4 "concat"
+leaf clo-e431d460c4638ad4 5 "seq"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

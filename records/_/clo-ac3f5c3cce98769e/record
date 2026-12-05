@@ -2,7 +2,7 @@ vs-record 1
 name clo-ac3f5c3cce98769e
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
-module clo-ac3f5c3cce98769e clo-ac3f5c3cce98769e.wasm sha256:74120d0e30a6c189426ecf47ccdddde7ded1e7b285a7f33fe7ef1e9cecf31458 2860 kind=1 cid=clo-ac3f5c3cce98769e capc=0 argc=3 arity=67
+module clo-ac3f5c3cce98769e clo-ac3f5c3cce98769e.wasm sha256:6104a6cf9e6921fc2e7436f941d47eb99ecda5f538bc73f5b64e8dcfeda039fc 3579 kind=1 cid=clo-ac3f5c3cce98769e capc=0 argc=3 arity=67
 leaf clo-ac3f5c3cce98769e 0 "cohost.thread/registry"
 leaf clo-ac3f5c3cce98769e 1 "lookup-value"
 leaf clo-ac3f5c3cce98769e 2 "deref"
@@ -13,7 +13,7 @@ leaf clo-ac3f5c3cce98769e 6 "\x02:cohost.thread/executor"
 leaf clo-ac3f5c3cce98769e 7 "\x02:kind"
 leaf clo-ac3f5c3cce98769e 8 "\x02:solo"
 leaf clo-ac3f5c3cce98769e 9 "\x02:size"
-leaf clo-ac3f5c3cce98769e 10 "vs.core/num-equals"
+leaf clo-ac3f5c3cce98769e 10 "identical?"
 leaf clo-ac3f5c3cce98769e 11 "vs.core/rt-lng-bits"
 leaf clo-ac3f5c3cce98769e 12 "\x02:queue"
 leaf clo-ac3f5c3cce98769e 13 "cohost.adapter/installed"
@@ -45,4 +45,4 @@ leaf clo-ac3f5c3cce98769e 38 "assoc"
 leaf clo-ac3f5c3cce98769e 39 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-ac3f5c3cce98769e 40 "cohost.thread/dispatch!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

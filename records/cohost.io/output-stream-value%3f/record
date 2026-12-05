@@ -3,7 +3,7 @@ name cohost.io/output-stream-value?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:956a9620c6ffe713e1bb2a5bb6e65fab63c4e036a1c81cb0cb0a08460f051de8 75
 module meta meta.wasm sha256:e8bf96fdfa73a43899cb4f38de3aad8532fba6c6323f7156e964490f2dfab5f6 735 kind=0
-module fn fn.wasm sha256:c629b8dcbe8501f990c57e18a723b46ba9509d9b0a9209a3057503991eb86c4c 2435 kind=1 arity=65
+module fn fn.wasm sha256:8d9a19ff972eb9b7a92620da028744605108e0702bd7c2d9e11e337554794361 2439 kind=1 arity=65
 leaf meta 0 "cohost.io/output-stream-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 19 "\x02:kind"
 leaf fn 20 "contains?"
 inline cohost.io/kind-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

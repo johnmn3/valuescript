@@ -3,7 +3,7 @@ name cohost.scan/line-starts
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:3c76931e59793310e956fb60aed22351387437cecb6bb7c64d3a1bec98b0a5c0 170
 module meta meta.wasm sha256:a622fe18fa0ebdd9c553d9e8613efcb94d1a95d6ec9621fcc711dcd2a900be65 783 kind=0
-module fn fn.wasm sha256:4a53de9c0e0c9cf3b1eb4d48c03f737723b07d6a93f7b95f83de513a664bcdd4 1072 kind=1 arity=65
+module fn fn.wasm sha256:ac228e682727c7b2582846a1b5ff69373c2b96fc207901be005d531644357650 1076 kind=1 arity=65
 leaf meta 0 "cohost.scan/line-starts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "nth"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "conj"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

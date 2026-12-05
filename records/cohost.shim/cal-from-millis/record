@@ -3,7 +3,7 @@ name cohost.shim/cal-from-millis
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ba41db5ec57d1d31e47344b138162e6dd7659378418a3461e593303ac5f3de47 526
 module meta meta.wasm sha256:d2821b3f876d3d289e62154900aaefb163aed1079eb2e09eecf59a43be660846 807 kind=0
-module fn fn.wasm sha256:de031a3ace281d16bb203fa7e696b58499a16eccdc0a030a1463ff86fabd519c 3381 kind=1 arity=66
+module fn fn.wasm sha256:d89542120c3ecf229f882828ca65e9b47b4d9da8f02aa56ba6a20311d06b0dd0 3348 kind=1 arity=66
 leaf meta 0 "cohost.shim/cal-from-millis"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,19 +38,18 @@ leaf fn 14 "vs.core/num-sub"
 leaf fn 15 "vs.core/num-lt"
 leaf fn 16 "vs.core/num-le"
 leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "nth"
-leaf fn 19 "\x02:fields"
-leaf fn 20 "vs.core/num-mod"
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "\x02:tz"
-leaf fn 23 "atom"
-leaf fn 24 "\x02:vs-type"
-leaf fn 25 "cohost.shim/GregCal"
-leaf fn 26 "\x02:state"
-leaf fn 27 "vs.core/rt-typed-t"
+leaf fn 18 "\x02:fields"
+leaf fn 19 "vs.core/num-mod"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "\x02:tz"
+leaf fn 22 "atom"
+leaf fn 23 "cohost.shim/GregCal--vs-shape"
+leaf fn 24 "\x02:vs-lay--2057571048"
+leaf fn 25 "vs.core/rt-struct-alloc-t"
+leaf fn 26 "vs.core/rt-struct-set-mut"
 inline cohost.shim/->GregCal
 inline cohost.shim/cal-civil-from-days
 inline cohost.shim/cal-fdiv
 inline cohost.shim/tz-offset-minutes
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

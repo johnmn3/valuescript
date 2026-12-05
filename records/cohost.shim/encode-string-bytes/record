@@ -3,7 +3,7 @@ name cohost.shim/encode-string-bytes
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:21e743c0faa30249b912b5c4acce057dc20dd5a133ae4ba641004aff449a3a5f 706
 module meta meta.wasm sha256:a652bf8bb54136a9a67c7234db13b6cf2ebcce91c2cc7176d6906288e20b726a 917 kind=0
-module fn fn.wasm sha256:148a0c4987d6ec0936d55656447777a89c3d79743b0755b1925c897c463525fe 11470 kind=1 arity=66
+module fn fn.wasm sha256:b8140e5a8a9669655d686567df65d3489621cd7fe2b198bfb0cbcdcab296f47c 11474 kind=1 arity=66
 leaf meta 0 "cohost.shim/encode-string-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ leaf fn 35 "vs.core/prog-h-throwable"
 leaf fn 36 "throw-error"
 inline cohost.shim/encode-utf8-bytes
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

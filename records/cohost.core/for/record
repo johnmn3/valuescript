@@ -3,7 +3,7 @@ name cohost.core/for
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
 order 1000000
-module fn fn.wasm sha256:7e9a265527e6d0ea448cbd72c2763ec24377545d09ee2771f60fdabb635a48d7 2103 kind=1 arity=68
+module fn fn.wasm sha256:2e3e591ece47a780de611828c0c88e9f4a5a58a3c526c1201a4a8c6e22815700 2103 kind=1 arity=68
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.shim/new-IllegalArgumentException"
@@ -28,7 +28,7 @@ leaf fn 20 "clo-346920f869f60879"
 leaf fn 21 "clo-2aa34307f867545e"
 leaf fn 22 "make-variadic-fn"
 leaf fn 23 "identity"
-leaf fn 24 "clo-8c219e3fbd694c82"
+leaf fn 24 "clo-fbbd4f5f2f22ddd0"
 leaf fn 25 "\x01clojure.core\x00let"
 leaf fn 26 "list"
 leaf fn 27 "vector"
@@ -37,4 +37,4 @@ leaf fn 29 "concat"
 leaf fn 30 "seq"
 leaf fn 31 "cohost.core/next"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

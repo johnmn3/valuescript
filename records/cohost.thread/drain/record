@@ -5,7 +5,7 @@ span sha256:b861afe9a4a3e774746b501b32bc07641fb97b09fe78060c75e0a8d0ed7f9ea9 178
 module meta meta.wasm sha256:cc0240f5b3e7d1a3d8463c0cb8afdd4111279e690203adbf7366ed654f596574 791 kind=0
 module value value.wasm sha256:a922dae951da643969dedf6d1654b2ea99d97defb7ff68a7dbbfaa1c5f416c68 471 kind=2
 module meta.1 meta.1.wasm sha256:ededf9b476d3d6a39026f699f594e0fd0efe21875a475d3c6eb6c1aa1729feec 690 kind=0
-module fn fn.wasm sha256:03a5c6d546b0ecbb9e22a78d484d61f9f258e51615513ec825c53efb169134df 5188 kind=1 arity=66
+module fn fn.wasm sha256:c66cea74be7ee2e8ea8515624e5d4a035088d7f78aaab140a149813976455dde 5879 kind=1 arity=66
 leaf meta 0 "cohost.thread/drain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,22 +36,22 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x02:queue"
-leaf fn 1 "get"
-leaf fn 2 "cohost.thread/claim!"
-leaf fn 3 "vs.core/rt-win-open"
-leaf fn 4 "vs.core/rt-win-q1"
-leaf fn 5 "vs.core/rt-win-q2"
-leaf fn 6 "\x02:ctl"
-leaf fn 7 "assoc"
-leaf fn 8 "lookup-value"
+leaf fn 0 "assoc"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:queue"
+leaf fn 3 "get"
+leaf fn 4 "cohost.thread/claim!"
+leaf fn 5 "vs.core/rt-win-open"
+leaf fn 6 "vs.core/rt-win-q1"
+leaf fn 7 "vs.core/rt-win-q2"
+leaf fn 8 "\x02:ctl"
 leaf fn 9 "\x02:queued"
 leaf fn 10 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 11 "deref"
 leaf fn 12 "map?"
 leaf fn 13 "\x02:cohost.thread/queue"
 leaf fn 14 "\x02:cohost/kind"
-leaf fn 15 "vs.core/num-equals"
+leaf fn 15 "identical?"
 leaf fn 16 "\x02:front"
 leaf fn 17 "empty?"
 leaf fn 18 "\x02:back"
@@ -66,8 +66,8 @@ leaf fn 26 "identity"
 leaf fn 27 "\x02:error"
 leaf fn 28 "vs.core/rt-kvmap-own"
 leaf fn 29 "\x02:validator"
-leaf fn 30 "clo-cb788390d4595ba8"
-leaf fn 31 "clo-ddce2a76abceb98d"
+leaf fn 30 "clo-0e39c1d5f89216c8"
+leaf fn 31 "clo-1f11e6fe64e37b91"
 leaf fn 32 "cohost.adapter/try-all"
 leaf fn 33 "\x02:ok"
 leaf fn 34 "\x02:invalid"
@@ -96,9 +96,8 @@ leaf fn 56 "list"
 leaf fn 57 "first"
 leaf fn 58 "peek"
 leaf fn 59 "\x02:executor"
-leaf fn 60 "identical?"
 inline cohost.adapter/ex*
 inline cohost.thread/q-empty?
 inline cohost.thread/q-peek
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

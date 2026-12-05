@@ -3,7 +3,7 @@ name cohost.thread/pmap*
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
 module meta meta.wasm sha256:b2c799b926c4e54b6d7b8e84ce5ce3c2ad6342fa1b02a5402794a7a0a7138538 1001 kind=0
-module fn fn.wasm sha256:703dd8c19e6dc10be76160f09e499440fe6603270286fc8ef30e0a096a4d0ddc 3063 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:4cf51b39047da5905ee0c827f3f212c30132e5e629557c92158a033f2e739c6b 3782 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.thread/pmap*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,7 +33,7 @@ leaf fn 7 "\x02:kind"
 leaf fn 8 "\x02:pooled"
 leaf fn 9 "\x02:size"
 leaf fn 10 "\x02:solo"
-leaf fn 11 "vs.core/num-equals"
+leaf fn 11 "identical?"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "\x02:queue"
 leaf fn 14 "cohost.adapter/installed"
@@ -68,8 +68,8 @@ leaf fn 42 "map"
 leaf fn 43 "clo-a972c3ff2cb66b50"
 leaf fn 44 "make-variadic-fn"
 leaf fn 45 "apply"
-leaf fn 46 "clo-736731a0e6801122"
+leaf fn 46 "clo-6c057a52498cf65a"
 leaf fn 47 "drop"
 inline cohost.thread/send-executor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

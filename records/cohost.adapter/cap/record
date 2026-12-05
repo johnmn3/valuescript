@@ -5,7 +5,7 @@ span sha256:9baf7ea24c73f11c0dce8a188e34bb627f6869eaa75fd24d02ab80cf06f4ba79 446
 module meta meta.wasm sha256:705a1907296d2b9028ca34538fd03c37dfe8729e4cc521dd8b8f550b9be56d4b 770 kind=0
 module value value.wasm sha256:a32706e8088e5802a3f940e4ffbb33122aec13749b0f2122cd1eac83cdf7ad19 470 kind=2
 module meta.1 meta.1.wasm sha256:999fcdb0f54e688072ba9d92046b28c4ecbbd779a86b0832e5359efb0ea33945 688 kind=0
-module fn fn.wasm sha256:63ec79c2e35303aeb16f6bbb127dbf5306217e237fa9f0aa9691c036da1413ab 1198 kind=1 arity=65
+module fn fn.wasm sha256:94a0ea32487522c4f6999920509e8292b4886577fa454d354df6fa9cf02d764a 1427 kind=1 arity=65
 leaf meta 0 "cohost.adapter/cap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,7 +40,7 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:cohost.adapter/absent"
 leaf fn 4 "get"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 5 "identical?"
 leaf fn 6 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf fn 7 "vs.core/rt-kvmap-own"
 leaf fn 8 "ex-info"
@@ -50,4 +50,4 @@ leaf fn 11 "cohost: adapter provides no "
 leaf fn 12 "str"
 leaf fn 13 "\x02:capability"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

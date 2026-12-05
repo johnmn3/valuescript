@@ -3,7 +3,7 @@ name cohost.io/utf8-encode
 source vendor/cohost/src/cohost/io.cljc
 span sha256:1983ee974e387cd2510df7a7f4d2b9fb6d3dc9a59791f1d1de840351e2ca5522 1506
 module meta meta.wasm sha256:52696ba017f63633bec7afb3bd052638f8fc0a9b4be023002a234892f738dbe3 981 kind=0
-module fn fn.wasm sha256:6f0dc51af7e41373b00e140f4f6801b6da124c4b1218494f0893abb8bc9a0f8d 4574 kind=1 arity=65
+module fn fn.wasm sha256:70758fa5d36e82a8a5a51fa0f7a305e887566f1f792fee5ebe4fb0772e112365 4578 kind=1 arity=65
 leaf meta 0 "cohost.io/utf8-encode"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 11 "vs.core/num-le"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/num-add"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

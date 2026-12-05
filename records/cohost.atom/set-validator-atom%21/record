@@ -3,7 +3,7 @@ name cohost.atom/set-validator-atom!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:59be324afa2b7c098398fdc644721d8ccf0e7ef1e915a725f37bda118b1306dc 126
 module meta meta.wasm sha256:741d27a59b52273fd87dca44d6d649b106a18c8fe172ebf6412de8b91befb789 754 kind=0
-module fn fn.wasm sha256:caf5b28b4a83d0c0f50b9bc79699f79cb5c797e49b2114d112a2e4f634e352da 1566 kind=1 arity=66
+module fn fn.wasm sha256:ace5f108075f4b6d56d2f2ba42fe6f2474c285cf0113a243ce96c373b8f406fb 2052 kind=1 arity=66
 leaf meta 0 "cohost.atom/set-validator-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.atom/deref-atom
 inline cohost.atom/validate!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

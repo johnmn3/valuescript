@@ -3,7 +3,7 @@ name cohost.atom/swap-host!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:260bb7de853763afb984294874a529755d6759bedeb50a2a6f954ba90fe36e4f 323
 module meta meta.wasm sha256:7613cf9cfa4c1cbb2cd62d93efb439ce03a182e1a9ea06d82fdc4217fe1e8c4f 814 kind=0
-module fn fn.wasm sha256:bc218b27237b776be8ca65b65ded573380022e89fbd2525588e917b581a54916 1490 kind=1 arity=67
+module fn fn.wasm sha256:af125edb4bf1f0b2e842ae0898e2542f357ce06c4f3e3a01f627107a1899ace1 2298 kind=1 arity=67
 leaf meta 0 "cohost.atom/swap-host!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,11 +34,15 @@ leaf fn 9 "throw-error"
 leaf fn 10 "assoc"
 leaf fn 11 "compare-and-set!"
 leaf fn 12 "\x02:watches"
-leaf fn 13 "seq"
-leaf fn 14 "first"
-leaf fn 15 "nth"
-leaf fn 16 "next"
+leaf fn 13 "vs.core/rt-kvec?"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "seq"
+leaf fn 16 "first"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "nth"
+leaf fn 19 "next"
+leaf fn 20 "vs.core/num-add"
 inline cohost.atom/fire-watches!
 inline cohost.atom/validate!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

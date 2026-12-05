@@ -5,7 +5,7 @@ span sha256:c83ef23cd1b82719c59edf95d68482c5a0bad54fd1dfcac54ba8dc033b482079 334
 module meta meta.wasm sha256:fa1c2a46a35fb85e25a4fe457983867dadb0f6eef5d1ca4bfdc7c8799196cad4 773 kind=0
 module value value.wasm sha256:7c75aa846a313edb00c6ae2ba902a9ee0a4f93e6e0e931a96f840a739ca5a60f 471 kind=2
 module meta.1 meta.1.wasm sha256:aeefeb4d13ab26e1b8ee4c4f215623b03281fbf2c42cd845728f502a8592f897 690 kind=0
-module fn fn.wasm sha256:f04c3a82e179f7dd5858ba44fc4c83fb7cf47b67013a6a4547a77fbc9d3266b5 3749 kind=1 arity=65
+module fn fn.wasm sha256:0d53d0d152e79fe0f4c2a676ee173ed4c2f5c4b45fa16d02b4765df31c2aafdc 4468 kind=1 arity=65
 leaf meta 0 "cohost.thread/kick!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,7 +49,7 @@ leaf fn 10 "\x02:queue"
 leaf fn 11 "map?"
 leaf fn 12 "\x02:cohost.thread/queue"
 leaf fn 13 "\x02:cohost/kind"
-leaf fn 14 "vs.core/num-equals"
+leaf fn 14 "identical?"
 leaf fn 15 "\x02:front"
 leaf fn 16 "empty?"
 leaf fn 17 "\x02:back"
@@ -90,4 +90,4 @@ leaf fn 51 "cohost.thread/submit!"
 inline cohost.thread/q-peek
 inline cohost.thread/send-executor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

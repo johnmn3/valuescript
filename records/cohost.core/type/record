@@ -3,7 +3,7 @@ name cohost.core/type
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:cda7884dd6c44ddebdcc2a22f44aa667601981b41deebe83b4a6c514fce10581 250
 module meta meta.wasm sha256:04bccb631d044eba01dcec191772b70cc69a1eda4552c320cfddb6812f3ef789 824 kind=0
-module fn fn.wasm sha256:2d7821d4ee70d324d0da433661cee337211cab321c6984eb5df173de86012b79 2739 kind=1 arity=65
+module fn fn.wasm sha256:f5a41abf5bc3ca10cdb41cec36d67ef9f0df1fb612923670016a4c0a9d5ed7c4 2727 kind=1 arity=65
 leaf meta 0 "cohost.core/type"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -31,7 +31,7 @@ leaf fn 5 "map?"
 leaf fn 6 "\x02:cohost.memory/transient"
 leaf fn 7 "\x02:cohost/kind"
 leaf fn 8 "get"
-leaf fn 9 "vs.core/num-equals"
+leaf fn 9 "identical?"
 leaf fn 10 "\x02:type"
 leaf fn 11 "cohost.memory/t-get"
 leaf fn 12 "cohost.memory/hosting"
@@ -55,4 +55,4 @@ inline cohost.core/class
 inline cohost.core/get
 inline cohost.core/meta
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

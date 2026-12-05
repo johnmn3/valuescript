@@ -3,7 +3,7 @@ name cohost.thread/shutdown-agents
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:e91584cc6efc2a733c0f334b50eb2df54aef5700315a6f936297251334469ea9 183
 module meta meta.wasm sha256:3c821925714f5e8dfc220591e77fb3a1b4cbe8909818de36945fe66beb2818a1 713 kind=0
-module fn fn.wasm sha256:e1a5082d8f3dc573e8761b7030fb5d29595d83f3ba2f85f1337b2c54467f74d1 1170 kind=1 arity=64
+module fn fn.wasm sha256:50827a0264f0aeaf08c553e9425c726bb7176d9777089831f8b03111ab6f1b56 1987 kind=1 arity=64
 leaf meta 0 "cohost.thread/shutdown-agents"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,11 +28,16 @@ leaf fn 8 "deref"
 leaf fn 9 "\x02:send-executor"
 leaf fn 10 "get"
 leaf fn 11 "\x02:send-off-executor"
-leaf fn 12 "seq"
-leaf fn 13 "first"
-leaf fn 14 "\x02:ctl"
-leaf fn 15 "cohost.thread/signal-workers!"
-leaf fn 16 "next"
+leaf fn 12 "vs.core/rt-kvec?"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "seq"
+leaf fn 15 "first"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "nth"
+leaf fn 18 "\x02:ctl"
+leaf fn 19 "cohost.thread/signal-workers!"
+leaf fn 20 "next"
+leaf fn 21 "vs.core/num-add"
 inline cohost.thread/shutdown-executor!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.shim/String-format
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c2975446ed7b0a9e4577cd0e5f055e00834375beffa068506dc2fe978cea557f 236
 module meta meta.wasm sha256:3a7bb1537eb6dfc1a3e20e529c284fbbca9b14698a1976a359248b49ee249c7f 493 kind=0
-module fn fn.wasm sha256:32a82c48937497a09a3a960eb7f816b88275e6f484aab7c950e23545931e8991 1024 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:c47b9e4963034d232e123074a8f389a8a6f20fe617a8054ff6208c3bc8adc2a7 1028 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.shim/String-format"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -20,4 +20,4 @@ leaf fn 9 "apply"
 leaf fn 10 "cohost.shim/jformat"
 inline cohost.adapter/format-fn
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

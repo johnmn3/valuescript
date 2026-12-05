@@ -3,7 +3,7 @@ name cohost.shim/-startsWith
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:55f79a76feed563afa1d36870fc0acbcc4a31794ac8b1f9547fb900567126c2c 112
 module meta meta.wasm sha256:7b279e82822310c280530fb9b104d8071ed07fcbb7eb376edad51d40a3ef2618 491 kind=0
-module fn fn.wasm sha256:cf3f0a4aa482a3faa2e6ace08969a28611b450c5d297063fa7dac05d210b7d07 1150 kind=1 arity=66
+module fn fn.wasm sha256:833d129fa32e77b306c2c37c01cc900633664771d3a5b25883a4aafc812f5f58 1154 kind=1 arity=66
 leaf meta 0 "cohost.shim/-startsWith"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -16,4 +16,4 @@ leaf fn 5 "vs.core/rt-text-subs3"
 leaf fn 6 "vs.core/num-equals"
 inline cohost.shim/nn
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

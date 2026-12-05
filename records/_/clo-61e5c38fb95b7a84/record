@@ -1,0 +1,9 @@
+vs-record 1
+name clo-61e5c38fb95b7a84
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0dc01803adac0d2c2cb80528e43105704aff63624479078850b40d102c9a174b 194
+module clo-61e5c38fb95b7a84 clo-61e5c38fb95b7a84.wasm sha256:d367871b2921b6265caf1a17782e2f0bf8753fd1076a55ecb1c3f4c665fbcf22 452 kind=1 cid=clo-61e5c38fb95b7a84 capc=0 argc=1 arity=65
+leaf clo-61e5c38fb95b7a84 0 "\x02:connection"
+leaf clo-61e5c38fb95b7a84 1 "get"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

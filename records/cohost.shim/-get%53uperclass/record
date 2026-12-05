@@ -3,7 +3,7 @@ name cohost.shim/-getSuperclass
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:83b83387ec44b63a056d3b8e1e87f27016519afcd70c831cedaf8126b23215dd 371
 module meta meta.wasm sha256:64851d7749ae29fa67a1a1dcbd608e2314f20ab9b1a9e711db0a0caea6949220 494 kind=0
-module fn fn.wasm sha256:dae7ba230d4a13af56aa4f0dbbf4952ba8a3fc6628784a6fbe4ed71ec315922e 2219 kind=1 arity=65
+module fn fn.wasm sha256:e68be2260899adbf7bb56e5ba1b70df3d78ec4e57056e26fa7e350aaffdee736 2223 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getSuperclass"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -41,4 +41,4 @@ leaf fn 30 "filter"
 leaf fn 31 "first"
 inline cohost.shim/canon
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

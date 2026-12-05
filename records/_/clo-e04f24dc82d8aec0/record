@@ -2,13 +2,11 @@ vs-record 1
 name clo-e04f24dc82d8aec0
 source vendor/cohost/src/cohost/io.cljc
 span sha256:533a193332ba6e2b526e389d652adf1b76f7530f73ae5698fcbe062edffbbcef 1860
-module clo-e04f24dc82d8aec0 clo-e04f24dc82d8aec0.wasm sha256:8df55174ba634786009cf7b87ae6c3b3d1449af90c29c5ef9896aba70d3a2ff5 663 kind=1 cid=clo-e04f24dc82d8aec0 capc=0 argc=3 arity=67
-leaf clo-e04f24dc82d8aec0 0 "\x02:vs-type"
-leaf clo-e04f24dc82d8aec0 1 "cohost.io/WriterValue"
-leaf clo-e04f24dc82d8aec0 2 "\x02:kind"
-leaf clo-e04f24dc82d8aec0 3 "\x02:state"
-leaf clo-e04f24dc82d8aec0 4 "\x02:under"
-leaf clo-e04f24dc82d8aec0 5 "vs.core/rt-kvmap-own"
-leaf clo-e04f24dc82d8aec0 6 "vs.core/rt-typed-t"
+module clo-e04f24dc82d8aec0 clo-e04f24dc82d8aec0.wasm sha256:5192d85a1bcb5cf53cd9e50c49d995102d60d5b6415a7f7e27e6f116175900c2 691 kind=1 cid=clo-e04f24dc82d8aec0 capc=0 argc=3 arity=67
+leaf clo-e04f24dc82d8aec0 0 "cohost.io/WriterValue--vs-shape"
+leaf clo-e04f24dc82d8aec0 1 "lookup-value"
+leaf clo-e04f24dc82d8aec0 2 "\x02:vs-lay--1807307768"
+leaf clo-e04f24dc82d8aec0 3 "vs.core/rt-struct-alloc-t"
+leaf clo-e04f24dc82d8aec0 4 "vs.core/rt-struct-set-mut"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

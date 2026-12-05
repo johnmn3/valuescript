@@ -3,7 +3,7 @@ name cohost.atom/reset-vals-atom!
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:a2a47649b2bab6bc9d2b4adc8159a21428d6a631a4d03ebdad4d90a514fad2a1 147
 module meta meta.wasm sha256:70fd7cb8cd87f8ae3ba70c3be7f312ebe190f967af838ae40b3b84ede3aa6eaf 747 kind=0
-module fn fn.wasm sha256:cdd9c5e665b4bf2c15a097be617ba8b33a793ac20d025f0b44a1b8a500af6bc1 999 kind=1 arity=66
+module fn fn.wasm sha256:e91e2ee721cd33d1dc5a6654d7662202a86e2edff68d336f9a66286ef007a195 1485 kind=1 arity=66
 leaf meta 0 "cohost.atom/reset-vals-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 8 "\x02:eve"
 leaf fn 9 "cohost.atom/compare-and-set-atom!"
 inline cohost.atom/deref-atom
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -5,7 +5,7 @@ span sha256:fb7df12f4b40c94bb540a49dc5b44a8ff5175c5572946663a9f31d922dec827c 113
 module meta meta.wasm sha256:a00f1e43bec147870bceb4a8a25700b89db11fb833f753fed21837e21983a024 721 kind=0
 module value value.wasm sha256:1232eda85660a17221677ca7233020a8f63522e7ebd84998b5fc2c91cbff48f9 467 kind=2
 module meta.1 meta.1.wasm sha256:68bad134272b59014ea4b1e9396bc2bd8cc4e33436346c4d17b2f702c404ca8d 682 kind=0
-module fn fn.wasm sha256:0da350e5fd43e6585ce1a9e06ff81e3bbf9a59ac4f371f1295b3c3243b856796 1206 kind=1 arity=66
+module fn fn.wasm sha256:d5cd447583b131e02321e9bc5d990980f5f14a9df611d9e27abccb651a86d2f5 1206 kind=1 arity=66
 leaf meta 0 "cohost.shim/dot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,13 +41,13 @@ leaf fn 3 "cohost.shim/non-record-object?"
 leaf fn 4 "make-fn-value"
 leaf fn 5 "cohost.shim/host-object?"
 leaf fn 6 "identity"
-leaf fn 7 "clo-e9988d8a3a3ed7db"
-leaf fn 8 "clo-4441755c65c1f399"
-leaf fn 9 "clo-b52c47b03a334f8e"
-leaf fn 10 "clo-4e524c9b3eaeadc6"
-leaf fn 11 "clo-c2c02eaca0ff274b"
+leaf fn 7 "clo-501f88d03885886a"
+leaf fn 8 "clo-330bfbfd66766570"
+leaf fn 9 "clo-cce74bc9a8d699ef"
+leaf fn 10 "clo-41245d4078cb8849"
+leaf fn 11 "clo-f2c231be3cbb7b90"
 leaf fn 12 "make-variadic-fn"
 leaf fn 13 "cons"
 leaf fn 14 "make-arity-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 cohost.adapter/ex*
 cohost.adapter/invoke-member

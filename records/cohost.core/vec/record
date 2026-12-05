@@ -3,7 +3,7 @@ name cohost.core/vec
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:632ba5a098078247e76b2bd5fb36c91c9227a7104db1ab15cfeb6f598bd8c1d0 384
 module meta meta.wasm sha256:349b5d0d00fe700e6998cf16bb2365989eb0191123b030406977d5b6d8283577 883 kind=0
-module fn fn.wasm sha256:2ede1092fbe03c484cc3b69f7a26d814601500c9896e1dfde96cb8210d5016f5 1813 kind=1 arity=65
+module fn fn.wasm sha256:7bcd9546c25b52adeae99318a61e227556c21f9c4dfa6bd2f02330ff638357a1 1801 kind=1 arity=65
 leaf meta 0 "cohost.core/vec"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -30,7 +30,7 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "\x02:on"
 leaf fn 6 "cohost.memory/fill-state"
 leaf fn 7 "deref"
-leaf fn 8 "vs.core/num-equals"
+leaf fn 8 "identical?"
 leaf fn 9 "cohost.memory/hosting"
 leaf fn 10 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
 leaf fn 11 "\x02:type"
@@ -48,4 +48,4 @@ inline cohost.core/vector?
 inline cohost.core/with-meta
 inline cohost.shim/LazilyPersistentVector-create
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

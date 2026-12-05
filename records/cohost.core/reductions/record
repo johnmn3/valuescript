@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:2424d33073dffc0e4e75a59f90f84eea324825966469e21d1a66dbf72e18b97d 709
 module meta meta.wasm sha256:be37ed44d8af8922c9487c7e72ac2bd5661ad2909fcb5673c2c8c23086c6bd88 899 kind=0
 module fn fn.wasm sha256:a2104aae380d0f7d8c5dd55abaed1d3cc394a49e4f1b5a9126efc3131e08904d 620 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:947e8f1c4cb2df40417ce6ddd19ee9675381911595d67740ecd7cf915e231f1f 1076 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:599142eca42a7934967edf365aae1cb4888bd26f467223e1defa08866142ae98 1076 kind=1 arity=67
 leaf meta 0 "cohost.core/reductions"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -36,8 +36,8 @@ leaf fn.1 5 "cohost.core/dot$deref"
 leaf fn.1 6 "cohost.core/dot$get"
 leaf fn.1 7 "cohost.core/cons"
 leaf fn.1 8 "cohost.shim/new-LazySeq"
-leaf fn.1 9 "clo-80b2af81cf9fff7a"
+leaf fn.1 9 "clo-ab1f9a450a547a33"
 inline cohost.core/deref
 inline cohost.core/reduced?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

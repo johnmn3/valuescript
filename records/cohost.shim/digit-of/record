@@ -3,7 +3,7 @@ name cohost.shim/digit-of
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f9b5bad73faa828acaae183125475d4ab62a7fab82b74a7c3d4ea7b48000d3d4 247
 module meta meta.wasm sha256:49a41cc9c4c3e2ccf2c75f4dac7872c53a56b1161093fc82363db181cfb9f824 904 kind=0
-module fn fn.wasm sha256:bc3d593a4616a2ec55c289b9c7917d7bfc58723bbd0bf82372e5da72fda74f17 2163 kind=1 arity=66
+module fn fn.wasm sha256:b1cafead47ba1f7131fbbe6d0699440fc59ed682f9334fa3243929fdaadb0b99 2167 kind=1 arity=66
 leaf meta 0 "cohost.shim/digit-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 2 "vs.core/num-le"
 leaf fn 3 "vs.core/num-sub"
 leaf fn 4 "vs.core/num-lt"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.memory/lookup-absent?
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:a3a688f4f2fd98e0867e2c26a39e9e634f71b84183600a08434234088fe19faa 360
 module meta meta.wasm sha256:b573dd92d6c2bffdeaea5cf45b4deccea26bb10a8ffd3cc4f005b9d3e66a06fa 1119 kind=0
-module fn fn.wasm sha256:de8a2dec73e50b20280ab1e9b01f42aef813985bdd42198b8c883708d06cc6c7 1221 kind=1 arity=66
+module fn fn.wasm sha256:21867e5d79ed9bc09bd6f9693256ec48b959cca25ec5848a93ed68634eeb8604 1209 kind=1 arity=66
 leaf meta 0 "cohost.memory/lookup-absent?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,8 +35,8 @@ leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "ex-info"
 leaf fn 11 "throw-error"
 leaf fn 12 "get"
-leaf fn 13 "vs.core/num-equals"
+leaf fn 13 "identical?"
 leaf fn 14 "vs.core/num-integer?"
 inline cohost.memory/eve-kind
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

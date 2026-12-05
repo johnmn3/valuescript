@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Repeat-create
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:874005a10b753fae6e15fec65b513ecc0b697698c8844e8eeed267afaf48d9cc 169
-module value value.wasm sha256:4aa787787aa78b9a1142594ae08bd2fa377ddb2e1a94c39ca3a8e8041332bfe1 2045 kind=2
+module value value.wasm sha256:63ea8d9bc62d376bfe781312846d2268fe24d41a414774c87af2146e08f1adc5 2515 kind=2
 module meta meta.wasm sha256:d4b10625d300e166eb01aa23cdd1029f7b6620eb51bffb883f50709c7513ae5c 490 kind=0
 leaf value 0 "cohost.shim/Repeat-create"
 leaf value 1 "cohost.adapter/installed"
@@ -11,7 +11,7 @@ leaf value 3 "deref"
 leaf value 4 "\x02:resolve-core"
 leaf value 5 "\x02:cohost.adapter/absent"
 leaf value 6 "get"
-leaf value 7 "vs.core/num-equals"
+leaf value 7 "identical?"
 leaf value 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf value 9 "vs.core/rt-kvmap-own"
 leaf value 10 "ex-info"
@@ -33,4 +33,4 @@ leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.shim/host-fn
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

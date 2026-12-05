@@ -3,7 +3,7 @@ name cohost.thread/release-pending-sends
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:bcf230ffd7061ee5a80d883d5bfb66f84f26ae632930ba2409cecc3f443a0b4d 345
 module meta meta.wasm sha256:0a4f644786539f624d43d4c34e68756d13b69d2f80bbe7e2b14b3b57f3482d61 944 kind=0
-module fn fn.wasm sha256:f81427fb76838c48a3f0ddbb39aae403c8df7f44c8737c97824bd021dc9460c9 1115 kind=1 arity=64
+module fn fn.wasm sha256:55f9c9d4854c7eb01070e9257a0903773f669ad0cde8f33ec5a6d004e3817489 1908 kind=1 arity=64
 leaf meta 0 "cohost.thread/release-pending-sends"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -23,20 +23,24 @@ leaf fn 0 "cohost.thread/*pending-sends*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
-leaf fn 4 "seq"
-leaf fn 5 "first"
-leaf fn 6 "\x02:ag"
-leaf fn 7 "get"
-leaf fn 8 "vs.core/rt-win-open"
-leaf fn 9 "vs.core/rt-win-q1"
-leaf fn 10 "vs.core/rt-win-q2"
-leaf fn 11 "\x02:queue"
-leaf fn 12 "cohost.thread/q-conj"
-leaf fn 13 "make-fn-value"
-leaf fn 14 "vs.core/prog-h-state-swap-stmt3"
-leaf fn 15 "cohost.thread/kick!"
-leaf fn 16 "next"
-leaf fn 17 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-kvec?"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "seq"
+leaf fn 7 "first"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "nth"
+leaf fn 10 "\x02:ag"
+leaf fn 11 "get"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "\x02:queue"
+leaf fn 16 "cohost.thread/q-conj"
+leaf fn 17 "make-fn-value"
+leaf fn 18 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 19 "cohost.thread/kick!"
+leaf fn 20 "next"
+leaf fn 21 "vs.core/num-add"
 inline cohost.thread/release-held!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

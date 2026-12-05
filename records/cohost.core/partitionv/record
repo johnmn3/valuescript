@@ -4,8 +4,8 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:76c1d348e7caea787e974515f5e4ce1384be91e37c9a8a94cba19f3f02191159 1121
 module meta meta.wasm sha256:be45b2be95b58dc1b3a2a7ce88be42ede33adfff82e6881002db1f911c1cdd75 1168 kind=0
 module fn fn.wasm sha256:563b6f5bfdbf84b3de6ba305ee6408e640145ac1633e9c8004e22ad24e366c63 482 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:32af9d899b1ca8e435bee58ea9468256f2ed4d8e7ed8437161b86eeb716beee0 671 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:f3fd24206d40d024b0be6f1fcbd6aa1b465c0c073ca7e6a8be539944e6c6ab63 747 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:332fa94f4277d1e94c055a692a0024f87df2b9448f7237ae9bed666b36028d95 671 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:5d4071c9143c9f4bc9c0d03a609d57bda7020e4549b5042a59f45c44520b3b40 747 kind=1 arity=68
 leaf meta 0 "cohost.core/partitionv"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,9 +29,9 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.core/partitionv"
 leaf fn.1 0 "cohost.shim/new-LazySeq"
 leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "clo-831d6f3a41c56bc2"
+leaf fn.1 2 "clo-4f1be816a8f9af82"
 leaf fn.2 0 "cohost.shim/new-LazySeq"
 leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "clo-aca18d401fc47401"
+leaf fn.2 2 "clo-f21e2b5346ade1ac"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

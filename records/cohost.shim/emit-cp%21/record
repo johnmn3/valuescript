@@ -3,7 +3,7 @@ name cohost.shim/emit-cp!
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:cf3a2da0445cd54ffc5c435129ef1ca5db5615c7748853d98cb922fc99b104c0 230
 module meta meta.wasm sha256:c5bdfe4faaf5134db7040e33c97af3247e17edf2d60b5fe5ffff24ec22cee29a 794 kind=0
-module fn fn.wasm sha256:749eb8ddf877acb331d9f4899d04ac26f0f967f57a8bc20e0c4042fbf4cc779d 2706 kind=1 arity=66
+module fn fn.wasm sha256:2a561cb51e1758b1056ce95effdd897669eac1a455e59edbd35758f89d241944 2710 kind=1 arity=66
 leaf meta 0 "cohost.shim/emit-cp!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 8 "vs.core/num-le"
 leaf fn 9 "vs.core/num-bnot"
 inline cohost.shim/char-str
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

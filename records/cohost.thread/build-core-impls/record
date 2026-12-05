@@ -3,7 +3,7 @@ name cohost.thread/build-core-impls
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
 module meta meta.wasm sha256:e9394213246ccc8cac4afc81cfc4129d3739a8578e32824d03572778fca699c5 1037 kind=0
-module fn fn.wasm sha256:03abe27ae62ab735a53322e9c35b604b0982591732fdbf8d6f8d3ff882caeb62 2459 kind=1 arity=64
+module fn fn.wasm sha256:d8f5a4eefc1a98d2b922abf14245213857353d1caa14293ad82354b49756687c 2459 kind=1 arity=64
 leaf meta 0 "cohost.thread/build-core-impls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,7 +68,7 @@ leaf fn 45 "cohost.thread/clear-agent-errors"
 leaf fn 46 "\x01shutdown-agents"
 leaf fn 47 "cohost.thread/shutdown-agents"
 leaf fn 48 "\x01await"
-leaf fn 49 "clo-c5fa59b6f26857d4"
+leaf fn 49 "clo-daa5ab7c2f5e87e2"
 leaf fn 50 "\x01await-for"
 leaf fn 51 "clo-4b0434509580d0b7"
 leaf fn 52 "\x01await1"
@@ -79,4 +79,4 @@ leaf fn 56 "\x01pcalls"
 leaf fn 57 "cohost.thread/pcalls*"
 leaf fn 58 "vs.core/rt-kvmap-own"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

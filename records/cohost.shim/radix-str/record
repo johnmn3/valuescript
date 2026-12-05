@@ -3,7 +3,7 @@ name cohost.shim/radix-str
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:acd7b1d8a8ad8f334267df4b41335de4e616a159406308e780cf4e9f90288237 316
 module meta meta.wasm sha256:3b9c952b0dc1dfa5740ad9aa70e9f86825ab6f98ca4221b757c6e8b95c33d438 797 kind=0
-module fn fn.wasm sha256:de979c55d9c29f8b3ed5ca3661322c9971c0e92589507a791bf7a959c6b5c067 2075 kind=1 arity=66
+module fn fn.wasm sha256:c6a3956cc0ce289e0ab0554e2c7b5dbba3bad19a2e8527652d0577f2adbdca96 2087 kind=1 arity=66
 leaf meta 0 "cohost.shim/radix-str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,11 +22,11 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-le"
 leaf fn 1 "0"
-leaf fn 2 "cohost.shim/Numbers-minusP"
+leaf fn 2 "str"
 leaf fn 3 "lookup-value"
-leaf fn 4 "list"
-leaf fn 5 "vs.core/num-zero?"
-leaf fn 6 "str"
+leaf fn 4 "cohost.shim/Numbers-minusP"
+leaf fn 5 "list"
+leaf fn 6 "vs.core/num-zero?"
 leaf fn 7 "-"
 leaf fn 8 "cons"
 leaf fn 9 "apply"
@@ -36,4 +36,4 @@ leaf fn 12 "vs.core/num-rem"
 leaf fn 13 "nth"
 leaf fn 14 "vs.core/num-neg?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

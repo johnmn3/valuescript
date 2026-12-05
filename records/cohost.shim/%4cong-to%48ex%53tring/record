@@ -3,7 +3,7 @@ name cohost.shim/Long-toHexString
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:de01390aded18a0633765d5080b6f3d7d29ec8082c038535f3bd19e177a438f8 62
 module meta meta.wasm sha256:aa248b3741f49c8850f77164cb66dd623c55d01b6f8ed27ad203bfb5704d9a39 496 kind=0
-module fn fn.wasm sha256:cd4a108861c76171f0df92dd89b5165ef256b82f616a52b6ab2f93decd29af46 2365 kind=1 arity=65
+module fn fn.wasm sha256:51e01abd28b10cc7edcb6a254f6ae5bbd7b672f2264140604e2679e3ea8f8c0a 2377 kind=1 arity=65
 leaf meta 0 "cohost.shim/Long-toHexString"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -14,10 +14,10 @@ leaf fn 3 "18446744073709551616"
 leaf fn 4 "vs--bigint"
 leaf fn 5 "vs.core/num-zero?"
 leaf fn 6 "0"
-leaf fn 7 "vs.core/num-neg?"
-leaf fn 8 "cohost.shim/Numbers-minusP"
-leaf fn 9 "list"
-leaf fn 10 "str"
+leaf fn 7 "str"
+leaf fn 8 "vs.core/num-neg?"
+leaf fn 9 "cohost.shim/Numbers-minusP"
+leaf fn 10 "list"
 leaf fn 11 "-"
 leaf fn 12 "cons"
 leaf fn 13 "apply"
@@ -28,4 +28,4 @@ leaf fn 17 "nth"
 inline cohost.shim/radix-str
 inline cohost.shim/unsigned
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

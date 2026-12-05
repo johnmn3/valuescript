@@ -3,7 +3,7 @@ name cohost.core/prep-hashes
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e5be4656da6baa6c52d257640abf806a8db21d6e682aa3d75627d5fc036703d2 1406
 module meta meta.wasm sha256:57d35e47b801443ce650d4c94677e2429ee3d461489ad393c79b2e025741cbe8 1212 kind=0
-module fn fn.wasm sha256:3bfdd59897999ab2400a3f4494ffa5d3e0dac6a36b6baab851d3cd447ee2e4fb 6203 kind=1 arity=68
+module fn fn.wasm sha256:77d92a5f8cc57ac382eb30a8de3eaaa64c2321e8a2b187c06f97aeccba2ac0dd 6207 kind=1 arity=68
 leaf meta 0 "cohost.core/prep-hashes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -94,4 +94,4 @@ leaf fn 67 "clo-31eb0060e375edf1"
 inline cohost.core/fits-table?
 inline cohost.core/into1
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

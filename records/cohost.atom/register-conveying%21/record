@@ -5,7 +5,7 @@ span sha256:c80df26024aa8bbb7657d51eb2ea039a32c7c6e5f8941ab9e8a3c9883f7c07dc 343
 module meta meta.wasm sha256:9fff5486c8f02dee33c05bcec29d5ed83289e087dfd1384b8de81c513ae99608 909 kind=0
 module value value.wasm sha256:46ab9d288cc7e4ccb15751e617b8cf66e091f8d2559f918ce40d9d219b5c224c 483 kind=2
 module meta.1 meta.1.wasm sha256:38456eee0b8aa29d849d395fbf1d210737542d8d34e1b8d6f94c15a8c8facaaf 714 kind=0
-module fn fn.wasm sha256:1cf467787d7c0e71296f7eba8d306d6b0242b9ccbee7ae2e44b9e113d23b43b7 2512 kind=1 arity=65
+module fn fn.wasm sha256:a626d7d1c7caf2c1430f0fbecaf1843db6c67652e9cd987e45f4d18f035d125b 2741 kind=1 arity=65
 leaf meta 0 "cohost.atom/register-conveying!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,7 +47,7 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "\x02:frame-atom"
 leaf fn 9 "\x02:disk"
 leaf fn 10 "\x02:kind"
-leaf fn 11 "vs.core/num-equals"
+leaf fn 11 "identical?"
 leaf fn 12 "cohost.atom: binding conveyance rides a :disk atom (this one is "
 leaf fn 13 "\x02:mem"
 leaf fn 14 "name"
@@ -81,4 +81,4 @@ leaf fn 41 "cohost.thread/set-capture-hook!"
 inline cohost.atom/conveying?
 inline cohost.atom/frame-handle
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

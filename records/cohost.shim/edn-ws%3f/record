@@ -3,7 +3,7 @@ name cohost.shim/edn-ws?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b04431601988f63d5dcf6bb58bb0154bbde335b1d41c8b12605175991cb05c14 110
 module meta meta.wasm sha256:ba1f36dd421dfb1b1c145416eff8f33b13373a7fc0ad55c6a39d9f7d50e6531a 772 kind=0
-module fn fn.wasm sha256:44143919b1f25100b100604f0d048083743a8159dece5aa10f6412846ffbcd36 1009 kind=1 arity=65
+module fn fn.wasm sha256:64936d020cb7e516b7d9886e076b8181c9acb005262826e9ab496add71cf3b80 1013 kind=1 arity=65
 leaf meta 0 "cohost.shim/edn-ws?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "\x04\x0d"
 leaf fn 5 "\x04\x0c"
 leaf fn 6 "\x04,"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 cohost.memory/host-fn*
 cohost.memory/t-check!
@@ -8,7 +9,6 @@ list
 name
 nth
 str
-vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

@@ -3,7 +3,7 @@ name cohost.http/uri-resolve
 source vendor/cohost/src/cohost/http.cljc
 span sha256:8ff7104927ab96eb3aecd2b3e45d8eba68b1d659a5066c3e70b144d9c9612df7 568
 module meta meta.wasm sha256:e679a8cca01f0070bb1b0d2896113ca9b639e784004f43b11e0546bf31d390fe 925 kind=0
-module fn fn.wasm sha256:5f165d249aa630f8b787586adc2169eaa11fbf6fbf3b46020c35ae1c1e861e13 2885 kind=1 arity=66
+module fn fn.wasm sha256:90e5e93a25233befeab1cd1c2d0e00b3c23d172415d769560ff68110fb035918 2889 kind=1 arity=66
 leaf meta 0 "cohost.http/uri-resolve"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ inline cohost.http/authority
 inline cohost.http/last-slash
 inline cohost.http/starts-with?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

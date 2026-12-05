@@ -3,7 +3,7 @@ name cohost.shim/-getTimeInMillis
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b4173a43e0accbeef256778d99728004fd3f215bd16fcb7c32fb53bdd1c6a3c9 208
 module meta meta.wasm sha256:c4f0549cbab0c3bbcfd4da2c67e4042dc391bde78328db2acddb6e656f7dcb4b 496 kind=0
-module fn fn.wasm sha256:266495d85d598c418d1276673a1bb094c6d1a3d1359fa5a5b36a1396a84bf760 2618 kind=1 arity=65
+module fn fn.wasm sha256:876c1dda3069851ba0587fd13bfc461493b69cb224a2e9ce1a4b3d0be90deda4 2622 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getTimeInMillis"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -57,4 +57,4 @@ inline cohost.shim/gregcal?
 inline cohost.shim/miss!
 inline cohost.shim/timestampval?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

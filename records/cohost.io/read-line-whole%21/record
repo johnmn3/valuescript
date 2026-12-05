@@ -5,7 +5,7 @@ span sha256:87018438df4de36ab50230d3ee44b60b6e447c22376c2e746f21d2305dd022be 649
 module meta meta.wasm sha256:3b4935226a170e1a2fe1d63db30d8797b82cbd3d269383d921b93da7f3746473 786 kind=0
 module value value.wasm sha256:957ed16d39dbe890229267213320bdf56d3b0802703e0f93ee61afd1988380ea 478 kind=2
 module meta.1 meta.1.wasm sha256:0680d71dcbe77e23282e57a7159e6d61af81d1678b4163178663b697677f48bd 704 kind=0
-module fn fn.wasm sha256:86f60e96494efffa64f585f5c3beb693ceb9840674de94aeacca57442a6ca8f7 7823 kind=1 arity=65
+module fn fn.wasm sha256:7a438dbf8cf61c32fdfdbfa44e8b03bf37295f9d29756359117290ec290759dc 7827 kind=1 arity=65
 leaf meta 0 "cohost.io/read-line-whole!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -94,4 +94,4 @@ inline cohost.io/reader-advance!
 inline cohost.io/reader-closed?
 inline cohost.io/reader-text+pos
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

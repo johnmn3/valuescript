@@ -3,7 +3,7 @@ name cohost.shim/core-get-field
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:757de208588f6612c63d82bc3c82b585261a2ba0d96c4d209ce787042c540520 225
 module meta meta.wasm sha256:c90770f425137f12beb9799e8613871b47299fa88cb12b8ed737369288d07487 808 kind=0
-module fn fn.wasm sha256:46db16632dfa5fff07bc1156c8834949e35f64c9e6959e81f0c17beb71ec1bfa 1022 kind=1 arity=66
+module fn fn.wasm sha256:7e0cc5e15d6c12afe4fe5b5e37cdaf04658b73e4fa3dbfda2b2dfd7faa490f17 1026 kind=1 arity=66
 leaf meta 0 "cohost.shim/core-get-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 12 "deref"
 inline cohost.shim/proxy-deref
 inline cohost.shim/proxy-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

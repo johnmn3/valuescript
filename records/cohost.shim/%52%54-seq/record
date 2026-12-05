@@ -3,7 +3,7 @@ name cohost.shim/RT-seq
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:aa6eb8ca905b09759adc1a749373fce45eee99af79ca8412ac5f91ff6139e302 327
 module meta meta.wasm sha256:e56f9be8fc5cbcad33a2369b3a98b06edaf445ca74fd21b0067533ee079755c2 486 kind=0
-module fn fn.wasm sha256:4b522ff3e102d30c79bc883e0097c55baf516dba0d72f2710f09dcb1309e3a7c 1714 kind=1 arity=65
+module fn fn.wasm sha256:57994ac2401ec9c12a2469022345f3e8a9ee0e87ef8782f35b255cfdf369ac51 2457 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -13,23 +13,24 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "\x01java.lang.ClassCastException"
 leaf fn 8 "class "
 leaf fn 9 "\x02:memory/kind"
 leaf fn 10 "\x02:vector"
-leaf fn 11 "\x01clojure.lang.PersistentVector$TransientVector"
-leaf fn 12 "\x02:map"
-leaf fn 13 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
-leaf fn 14 "\x02:set"
-leaf fn 15 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
-leaf fn 16 "\x01clojure.lang.ITransientCollection"
-leaf fn 17 " cannot be cast to class clojure.lang.Seqable"
-leaf fn 18 "str"
-leaf fn 19 "cohost.adapter/ex*"
-leaf fn 20 "throw-error"
-leaf fn 21 "seq"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "\x01clojure.lang.PersistentVector$TransientVector"
+leaf fn 13 "\x02:map"
+leaf fn 14 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
+leaf fn 15 "\x02:set"
+leaf fn 16 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
+leaf fn 17 "\x01clojure.lang.ITransientCollection"
+leaf fn 18 " cannot be cast to class clojure.lang.Seqable"
+leaf fn 19 "str"
+leaf fn 20 "cohost.adapter/ex*"
+leaf fn 21 "throw-error"
+leaf fn 22 "seq"
 inline cohost.memory/transient-class-token
 inline cohost.shim/transient-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

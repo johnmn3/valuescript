@@ -2,7 +2,9 @@
 apply
 clojure.core/first
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
+clojure.core/str
 cohost.shim/URLEncoder-encode
 cohost.shim/char-str
 cohost.shim/code-of
@@ -21,11 +23,15 @@ second
 seq
 str
 transient
+vs.core/char-count
+vs.core/num-add
 vs.core/num-band
 vs.core/num-inc
 vs.core/num-le
+vs.core/num-lt
 vs.core/num-shr
 vs.core/prog-h-def-var!
+vs.core/rt-kvec?
 vs.core/rt-text-subs3
 vs.core/rt-var-of-fn
 vs.macros/and-core

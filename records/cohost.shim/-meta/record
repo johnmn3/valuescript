@@ -3,7 +3,7 @@ name cohost.shim/-meta
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2f24bfe1fb351a8213275e7b4101a978e4ff95fd48390ed6c31a77e01e9a7424 187
 module meta meta.wasm sha256:1aba621592b9166d4efa7a24d4fb116a17a3b56feece0be32b340dae729b2294 485 kind=0
-module fn fn.wasm sha256:ddfe27ffbe93baa05d8243220c3b35d06528c4662ff320b31497a505e66698a9 1995 kind=1 arity=65
+module fn fn.wasm sha256:dabf70b70f29ee8db7859225c7791c7d6dfc27bf7bfb52790ea68d17dbba0675 2224 kind=1 arity=65
 leaf meta 0 "cohost.shim/-meta"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -11,7 +11,7 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.atom/atom"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 4 "identical?"
 leaf fn 5 "\x02:state"
 leaf fn 6 "deref"
 leaf fn 7 "\x02:meta"
@@ -35,4 +35,4 @@ inline cohost.atom/meta-of
 inline cohost.memory/t-meta
 inline cohost.shim/transient-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

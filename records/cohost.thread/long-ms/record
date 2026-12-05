@@ -3,7 +3,7 @@ name cohost.thread/long-ms
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:c9bf27ca0c3c4c1326eb1c497d99ff7bc1cc59403b4d644b64e4236423f83014 332
 module meta meta.wasm sha256:b122d575ff80f18e5bf2cf230b2e877f6ef86b90e8a9cdc0672e95a57032e9af 1095 kind=0
-module fn fn.wasm sha256:e32614767f7c09de4c692037bed1a5906bdf29fa4ea9cde2b063b6d247ece87f 441 kind=1 arity=65
+module fn fn.wasm sha256:48d73d3e2a97d2bfeb8eb45872a9ff892e30b0f33eacea29897edd4b3cabbce7 445 kind=1 arity=65
 leaf meta 0 "cohost.thread/long-ms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-long"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

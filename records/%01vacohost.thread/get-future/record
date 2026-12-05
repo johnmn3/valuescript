@@ -3,10 +3,10 @@ name vacohost.thread/get-future
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:19379e701e265a9d494a2b6aa0596f4148856c88427c482975bf7e60b0744f92 1574
 order 1000000
-module fn fn.wasm sha256:d0f0179a22bed735b0cfe88d4864d958e49873bd4b27d226e072cfaefc609737 1876 kind=1 arity=67
+module fn fn.wasm sha256:b4824668e6586d37106aefa9b1a8388b7d49510b4b17dcbc616865be1637ea1d 2346 kind=1 arity=67
 leaf fn 0 "\x02:cohost.thread/timed-out"
 leaf fn 1 "cohost.thread/deref-future"
-leaf fn 2 "vs.core/num-equals"
+leaf fn 2 "identical?"
 leaf fn 3 "\x01java.util.concurrent.TimeoutException"
 leaf fn 4 "cohost.adapter/full-class"
 leaf fn 5 "future get timed out"
@@ -28,4 +28,4 @@ leaf fn 20 "\x02:capability"
 leaf fn 21 "\x02:cohost/class"
 leaf fn 22 "cohost.adapter/ex-info*"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af
