@@ -40,7 +40,7 @@
     (roots/bind-roots! nil)
     (let [have (host/check-world! #{:fs :timer :random :fetch :net}
                                   sample-grant
-                                  #{:fs :timer :random :fetch :net})]
+                                  #{:opfs :timer :random :fetch :net})]
       (is (contains? have "wasi:filesystem/types"))
       (is (contains? have "wasi:clocks/wall-clock"))
       (is (contains? have "wasi:http/outgoing-handler"))
@@ -73,7 +73,11 @@
       (is (= #{:fetch} (:served-ops data)))))
   (testing ":opfs on the host satisfies a required :fs"
     (let [have (host/check-world! #{:fs} sample-grant #{:opfs})]
-      (is (contains? have "wasi:filesystem/types")))))
+      (is (contains? have "wasi:filesystem/types"))))
+  (testing "H5: an announcement of `fs` serves nothing (no host serves file ops as frames; none announces it)"
+    (is (= "not-served" (:code (thrown-data (fn [] (host/check-world! #{:fs} sample-grant #{:fs :timer})))))))
+  (testing "H5: a grant's :dirs are never announced as `fs`"
+    (is (not (contains? (set (host/grant-ops (roots/roots-from-grant sample-grant :wasi))) "fs")))))
 
 (deftest check-world-one-arity-uses-bound-roots
   (roots/bind-roots! (roots/roots-from-grant {:clock :system} :wasi))

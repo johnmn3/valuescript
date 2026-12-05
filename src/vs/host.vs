@@ -14,7 +14,8 @@
    under :dom, \"ans\" under its rid, any other under its family.
 
    THE ANNOUNCEMENT. A host sets WASI env VS_HOST=<name> and VS_HOST_OPS=<family,family…> (net, http, fetch, kv, sql,
-   timer, opfs, idb, worker, prove, random). With no host (the stock `wasmtime` CLI, `vs test`) nothing is served and every request fails loudly:
+   timer, opfs, idb, worker, prove, random, ws). No host serves file ops as frames, so `fs` is never announced: a
+   program's files are WASI's (a launcher's --dir preopens, the grant's :dirs), and a page's are opfs (H5). With no host (the stock `wasmtime` CLI, `vs test`) nothing is served and every request fails loudly:
    `no host serves op family :fetch`. op! is the raw writer — it checks nothing — so a host's own tests and a program
    that fires and forgets can write a frame anywhere. CONVERGENCE (Bazel IMPL-PLAN §2.3, capability plan §8.2): the
    VS_HOST_OPS value is grant-derived at launch (launch-env, announce), and a program checks its required-families
@@ -25,7 +26,10 @@
    delete, list) and idb (get, put, delete, keys) — the browser's storage (L14 C16); worker (the messages of the
    page that started this program as a Web Worker, and its posts back; and the parent's side — worker-spawn!, worker-send!,
    worker-next!, worker-close! — a page starting a wasm program in a Web Worker) and prove (the page's Noir prover:
-   compile-noir, execute, prove, verify, vk, chonk — L18-ops); random (bytes of the host's CSPRNG); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
+   compile-noir, execute, prove, verify, vk, chonk — L18-ops); random (bytes of the host's CSPRNG); ws (WebSockets: an
+   http event's upgrade accepted with tags, send by socket or by tag, close; the sockets' messages and closes come back
+   as `ws-message` / `ws-close` events in the program's request loop — next-request hands them to on-ws-event!'s
+   handler, so a program serving Ring requests serves its sockets in the same loop); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
    including the order of a listing and the page a limit cuts (vs.cf.kv)." {:vs/lang true}
   (:require [vs.cljs.json :as json]
@@ -88,12 +92,20 @@
 ;; launch (grant-ops / launch-env), and a program checks its required families once at startup (check-world!) instead
 ;; of discovering a missing family per op. require-family! above stays the backstop.
 
+(def -unannounced
+  "families a grant can name that no host serves as frames, so no announcement carries them: `fs` — a program's files
+   are WASI's (the grant's :dirs, a launcher's --dir preopens) or, on a page, opfs; no wrapper has an `fs` op table, and
+   announcing it told a program a host serves file ops none does (H5)"
+  #{:fs})
+
 (defn grant-ops
   "the vs.host families a Roots record r serves, as VS_HOST_OPS names, sorted: a family is served iff every capability
-   vs.host.roots/family-aliases names for it is granted (vs.host.roots/granted-caps)"
+   vs.host.roots/family-aliases names for it is granted (vs.host.roots/granted-caps) and some host serves it as frames
+   (-unannounced)"
   [r]
   (let [have (roots/granted-caps r)]
-    (vec (sort (map name (filter (fn [fam] (every? (fn [c] (contains? have c)) (get roots/family-aliases fam)))
+    (vec (sort (map name (filter (fn [fam] (and (not (contains? -unannounced fam))
+                                                (every? (fn [c] (contains? have c)) (get roots/family-aliases fam))))
                                  (keys roots/family-aliases)))))))
 
 (defn announce
@@ -111,10 +123,11 @@
        (some? host) (assoc "VS_HOST" host)))))
 
 ;; Host-op families that satisfy a required vs.host family (VS_HOST_OPS).
-;; :fs is served as :opfs on some frame hosts.
+;; :fs is served as :opfs on a frame host (the browser page's files); no host announces an `fs` family (H5:
+;; -unannounced), so an announcement of `fs` satisfies nothing.
 (def -served-aliases
-  {:fs #{:fs :opfs}
-   :opfs #{:fs :opfs}
+  {:fs #{:opfs}
+   :opfs #{:opfs}
    :net #{:net}
    :fetch #{:fetch}
    :http #{:http}
@@ -124,7 +137,8 @@
    :idb #{:idb}
    :sql #{:sql}
    :worker #{:worker}
-   :prove #{:prove}})
+   :prove #{:prove}
+   :ws #{:ws}})
 
 (defn- cap->host-family
   "Map a required name (keyword family or registry string) to a VS_HOST_OPS family, or nil."
@@ -265,6 +279,7 @@
 (def -next-rid (atom 0))
 
 (def -dom-types #{"ev" "pop" "a" "fetch" "xhr" "es" "wk" "hello" "raf" "obs"})
+(def -ws-types #{"ws-message" "ws-close"})   ; a socket's events: filed with the http requests, in arrival order
 
 (defn open?
   "has the host not closed fd 0 (end of input) yet?"
@@ -277,6 +292,7 @@
     (cond
       (= t "ans") (swap! -answers assoc (long (get m "r")) m)
       (contains? -dom-types t) (swap! -events update :dom (fn [v] (conj (or v []) m)))
+      (contains? -ws-types t) (swap! -events update :http (fn [v] (conj (or v []) m)))
       (string? t) (swap! -events update (keyword t) (fn [v] (conj (or v []) m)))
       :else nil)
     nil))
@@ -445,33 +461,108 @@
   (value! [:net :close h]))
 
 ;; ── http: the requests a host took ───────────────────────────────────────────────────────────────────────────────
+(def -taken (atom #{}))      ; ids of http requests answered by ws-accept! or forward!: their respond! is nothing
+(def -ws-handler (atom nil)) ; the program's handler of socket events (on-ws-event!); nil: they are dropped
+
+(defn on-ws-event!
+  "makes `f`, a fn of one socket event, the program's handler of its sockets' events — {:ws/event :message :ws/id sid
+   :ws/text text} (:ws/b64 base64 text instead for a binary message) or {:ws/event :close :ws/id sid :ws/code n
+   :ws/reason s}. One per program: a later call replaces it; with none an event is dropped. next-request calls it, in
+   the request loop, as each event arrives; a throw is printed and dropped (the loop goes on). nil"
+  [f]
+  (reset! -ws-handler f)
+  nil)
+
+(defn- ws-event [m]
+  (if (= "ws-message" (get m "t"))
+    {:ws/event :message :ws/id (get m "socket") :ws/text (get m "text") :ws/b64 (get m "b64")}
+    {:ws/event :close :ws/id (get m "socket") :ws/code (get m "code") :ws/reason (get m "reason")}))
+
+(defn- ws-dispatch!
+  "one socket event: the handler called, then — on a host that delivers it as a turn (a Durable Object: the event's
+   \"id\") — the turn ended by a respond of that id, which the host answers no one with"
+  [m]
+  (let [f (deref -ws-handler)]
+    (when (some? f)
+      (try (f (ws-event m))
+           (catch Exception e (println (str "vs.host: the ws event handler threw: " (ex-message e))))))
+    (when (some? (get m "id")) (op! [:http :respond (get m "id") 204 {} "" nil]))
+    nil))
+
 (defn next-request
   "the next HTTP request the host took, as a Ring request map {:request-method :uri :query-string :headers :body
    :host/id} (headers' names lower case; :body the UTF-8 text of the body; :body-b64 present, base64 text of the
    bytes, only when the body is not UTF-8 text — then :body is \"\"; :cf the platform's own request properties as a map —
-   Cloudflare's request.cf: country, colo … — nil on a host with none), blocking until there is one; nil once the host closed"
+   Cloudflare's request.cf: country, colo … — nil on a host with none), blocking until there is one; nil once the host closed.
+   A socket's event (ws-message, ws-close) that arrives first goes to on-ws-event!'s handler, here, and the wait goes on"
   []
   (require-family! :http)
-  (let [m (next-event! :http nil)]
-    (when m
-      (let [u (get m "url")
-            q (clojure.string/index-of u "?")]
-        {:host/id (get m "id")
-         :request-method (keyword (clojure.string/lower-case (get m "method")))
-         :href (get m "href")
-         :uri (if q (subs u 0 q) u)
-         :query-string (if q (subs u (inc q)) nil)
-         :headers (get m "headers")
-         :body (get m "body")
-         :body-b64 (get m "body_b64")
-         :cf (get m "cf")
-         :remote-addr (get m "remote")}))))
+  (loop []
+    (let [m (next-event! :http nil)]
+      (cond
+        (nil? m) nil
+        (contains? -ws-types (get m "t")) (do (ws-dispatch! m) (recur))
+        :else
+        (let [u (get m "url")
+              q (clojure.string/index-of u "?")]
+          {:host/id (get m "id")
+           :request-method (keyword (clojure.string/lower-case (get m "method")))
+           :href (get m "href")
+           :uri (if q (subs u 0 q) u)
+           :query-string (if q (subs u (inc q)) nil)
+           :headers (get m "headers")
+           :body (get m "body")
+           :body-b64 (get m "body_b64")
+           :cf (get m "cf")
+           :remote-addr (get m "remote")})))))
 
 (defn respond!
   "answers request `id` (a request map's :host/id) with a Ring response {:status :headers :body}; the body is UTF-8
-   text, or (:body-b64) base64 text for bytes"
+   text, or (:body-b64) base64 text for bytes. A request already answered by ws-accept! or forward! is left as it is"
   [id resp]
-  (op! [:http :respond id (get resp :status 200) (get resp :headers {}) (get resp :body "") (get resp :body-b64)])
+  (if (contains? (deref -taken) id)
+    (swap! -taken disj id)
+    (op! [:http :respond id (get resp :status 200) (get resp :headers {}) (get resp :body "") (get resp :body-b64)]))
+  nil)
+
+(defn forward!
+  "answers http request `id` with what the Durable Object `name` of namespace binding `binding` answers for the request
+   itself — the platform's request handed to the object's stub unchanged (its method, headers and body), at `url` when
+   given (nil: its own URL), and the object's response returned unchanged: a WebSocket upgrade's 101 and its socket
+   reach the client (H2). `headers` (a map, or nil) are set over the request's own — the Worker's word to the object.
+   Nothing of the request crosses the program. Its respond! is then nothing. nil"
+  ([id binding name url] (forward! id binding name url nil))
+  ([id binding name url headers]
+   (require-family! :do)
+   (op! [:http :forward id binding name url headers])
+   (swap! -taken conj id)
+   nil))
+
+;; ── ws: WebSockets (an upgrade accepted; send, send by tag, close) ──────────────────────────────────────────────────
+(defn ws-accept!
+  "answers http request `id` — a WebSocket upgrade (header upgrade: websocket) — by accepting its socket, tagged with
+   `tags` (strings: on a Durable Object its hibernation tags; ws-send-tag! reaches every socket a tag names): the
+   socket's id, a string. Its respond! is then nothing. A refusal (no ws family, not an upgrade) throws and leaves the
+   request to its respond!"
+  [id tags]
+  (let [sid (value! [:ws :accept id (vec (map str tags))])]
+    (swap! -taken conj id)
+    sid))
+
+(defn ws-send!
+  "sends `text` on socket `sid`: true, false when no such socket is open"
+  [sid text]
+  (value! [:ws :send sid text]))
+
+(defn ws-send-tag!
+  "sends `text` on every open socket tagged `tag`: how many"
+  [tag text]
+  (long (value! [:ws :send-tag tag text])))
+
+(defn ws-close!
+  "closes socket `sid` with `code` (nil: 1000) and `reason` (nil: none); nil"
+  [sid code reason]
+  (value! [:ws :close sid (or code 1000) (or reason "")])
   nil)
 
 ;; ── fetch ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -532,6 +623,11 @@
   "removes key `k`"
   ([k] (kv-delete "" k))
   ([ns k] (value! [:kv :delete ns k]) nil))
+(defn kv-get-with-metadata
+  "{\"value\" v \"metadata\" m} at key `k` of namespace `ns`: v nil when absent, m nil when the put stored none (a
+   KV binding's getWithMetadata; an object's own storage keeps a put's metadata beside the value)"
+  [ns k]
+  (value! [:kv :getx ns k]))
 (defn kv-list
   "the keys starting with `prefix`, sorted (the host lists them in its own order; the order promised is made here)"
   ([prefix] (kv-list "" prefix))

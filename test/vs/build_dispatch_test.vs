@@ -230,7 +230,7 @@
     (is (= :guest (:route res)))
     (is (= {"/ws/mini/leg.pyc" "compiled:x = 1"} (:outputs res)))
     (is (contains? (:granted res) "wasi:filesystem/types"))
-    (is (= ["fs"] (:host-ops res)))
+    (is (= [] (:host-ops res)))
     (is (= {:label "//mini/py:leg" :key "k-compile" :tier 1 :outcome :built :ms 0 :route :guest} (:log-row res)))))
 
 (deftest in-guest-run-is-deterministic
@@ -303,8 +303,8 @@
 
 (deftest host-ops-are-grant-derived
   (is (= [] (d/host-ops (d/session-roots {}))))
-  (is (= ["fs" "timer"] (d/host-ops (d/session-roots session-grant))))
-  (is (= ["fetch" "fs" "net" "random" "timer"]
+  (is (= ["timer"] (d/host-ops (d/session-roots session-grant))))
+  (is (= ["fetch" "net" "random" "timer"]
          (d/host-ops (d/session-roots (assoc session-grant :net {:tcp true} :http {:outgoing true} :random :system))))))
 
 ;; ── the dispatch: the in-guest route is a case of it ───────────────────────────────────────────────────────────
