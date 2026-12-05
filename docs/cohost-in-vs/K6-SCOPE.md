@@ -81,7 +81,7 @@ compile on the default core, every real app (compojure, selmer, instaparse defin
   SelectionKey, ServerSocketChannel, SocketChannel, the channel interfaces and exceptions, SelectorProvider) is the
   sister's too, over the net family: a select parks its fiber on the pending accept/read rids and the selector's wakeup
   rid (TVsBridge.awaitAny, one local rid through the await every socket wait takes). The probe passes 18/18 with it
-  (MEASURED 2026-12-05 1:41 PM ET, `.work/sis/probe/nio7.log`: a selector serves two channel clients; wakeup ends a
+  (MEASURED 2026-12-05 1:35–1:37 PM ET, `.work/sis/probe/nio7.log`: a selector serves two channel clients; wakeup ends a
   parked select in 20 ms). Two TeaVM C-target defects met on the way, neither fixed in TeaVM yet: (1) the register
   allocator gave a lambda's captured ServerSocketChannel and the channel its accept returned one C local
   (`teavm_local_4 = teavm_local_9` before configureBlocking), so the loop's next accept ran on a SocketChannel —
