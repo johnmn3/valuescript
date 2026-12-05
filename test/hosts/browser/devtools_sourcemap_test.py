@@ -188,7 +188,9 @@ def main():
     tick_line = line_of(conts[sidx[prog_src]], "(let [v (mapv inc (range n))") if prog_src else None
     targets = {
         "the program's `tick`": first_seg("devtools-sm/tick", "devtools_sm.vs", tick_line),
-        "vs.core's `mapv` (core.vs)": first_seg("vs.core/mapv", "src/vs/core.vs"),
+        # clojure.core/mapv is vs.core's prog--mapv (core.vs `(defn prog--mapv …)`); the link names it so. MEASURED
+        # before (2026-12-05): "vs.core/mapv" names no function of the module, and this target read None
+        "vs.core's `mapv` (core.vs)": first_seg("vs.core/prog--mapv", "src/vs/core.vs"),
         "eve's `crc32-portable` (crc32.cljc)": first_seg("eve.crc32/crc32-portable", "eve/crc32.cljc"),
     }
     for what, t in targets.items():
@@ -260,10 +262,13 @@ def main():
             text = conts[hyd] if hyd is not None else ""
             lines = text.split("\n")
             bps, by_off = [], {}
+            # a breakpoint is where V8 resolves it (`actualLocation`): the next breakable instruction when the line's
+            # first is not one — MEASURED (2026-12-05): a hydrated line whose code opens with `block` (02 7f) at 59717
+            # paused at 59719, the global.get after it, which the map reads back to the same line
             for h in hsegs[:400]:
                 r = cdp.send("Debugger.setBreakpoint", {"location": {"scriptId": sid, "lineNumber": 0, "columnNumber": h[0]}})
                 bps.append(r["breakpointId"])
-                by_off[h[0]] = h
+                by_off[(r.get("actualLocation") or {}).get("columnNumber", h[0])] = h
             q = cdp.wait(lambda e: e[0] == "Debugger.paused", 30) if bps else None
             for b in bps:
                 cdp.send("Debugger.removeBreakpoint", {"breakpointId": b})

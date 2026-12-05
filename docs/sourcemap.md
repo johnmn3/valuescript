@@ -168,7 +168,7 @@ keeps its default:
 
 | switch                  | what the map gains                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--debug`               | the module's `name` section: DevTools' call stack names every frame (`vs.core/mapv`, `devtools-sm/tick`)                                                                                                                                                                                                                                                                                                                     |
+| `--debug`               | the module's `name` section: DevTools' call stack names every frame (`vs.core/prog--mapv`, `devtools-sm/tick`)                                                                                                                                                                                                                                                                                                               |
 | `--sourcemap`           | the compiled file's own text (the switch's ordinary meaning, above) |
 | `VS_SOURCEMAP_EMBED=1`  | `--embed`: every other source's text (a prelude piece as the prelude holds it, a library or core file by its path under the tree), and `--records`: the functions no window's marks cover — the template's (vs.core, the reader, the kernel ports) and THE SERVED STREAM's (eve's) — walked against the records tree they were linked from (`records/<ns>/<def>/`), a record with no `pos` mapped at its function's entry |
 | `VS_SOURCEMAP_HYDRATE=1` | the functions still with no source read back from the module itself as wasm DSL (below): one more source, `wasm-dsl/<file>`                                                                                                                                                                                                                                                                                                 |
@@ -218,8 +218,8 @@ run.
 Pinned by test/hosts/browser/devtools_sourcemap_test.py: progs/devtools_sm.vs compiled as a page build, run on the
 page's thread, driven over the DevTools protocol in headless Chromium — every source has its text; breakpoints at the
 map's offsets for a line of the program, of vs.core (`mapv`) and of eve (`crc32-portable`, crc32.cljc) are hit and map
-back to their lines; a breakpoint on a hydrated body line is hit at its offset; the paused call stack names its
-functions.
+back to their lines; a breakpoint on a hydrated body line is hit where V8 resolves it (the next breakable instruction
+when the line's code opens with a `block`) and maps back to that line; the paused call stack names its functions.
 
 ## A module that embeds no text: wasm DSL
 
