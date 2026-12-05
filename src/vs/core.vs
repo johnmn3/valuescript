@@ -9162,12 +9162,14 @@
     (if (< j n)
       (if (rt-lazy? (prog-h-hof-nth o j)) true (recur (+ j 1)))
       false)))
-;; o's colls (items 1..n-1) as seq sources, made once: a delayed coll itself, any other a SEQ view of its items
+;; o's colls (items 1..n-1) as seq sources, made once: each as the 2-coll map reads its colls (prog--map--3: a
+;; Seqable deftype through its own seq, any other coll as it is) — MEASURED before (2026-12-05, the default core):
+;; (map vector [1 2] [3 4] [5 6]) threw "Don't know how to create ISeq from: object" where the 2-coll map and mapv
+;; answered; the sources were a SEQ view of each coll's items, which prog--seq does not read on that core
 (defn prog-h-hof-lzsrcs [o n]
   (loop [j 1 cs (rt-vec0)]
     (if (< j n)
-      (let [c (prog-h-hof-nth o j)]
-        (recur (+ j 1) (rt-vconj cs (if (rt-lazy? c) c (rt-seq-from (prog-h-hof-cat (rt-accnew) c) 3 0)))))
+      (recur (+ j 1) (rt-vconj cs (prog-h-jview (prog-h-hof-nth o j))))
       cs)))
 ;; f over the sources cs, one element per step: every source's first item, f applied through apply's rules (any
 ;; count), then the rests — nil once a source ends
