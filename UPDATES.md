@@ -3229,3 +3229,12 @@ main and release are at 26794c09eef. That is the top-level cleanup (6ab54c779 â€
   - from here on, each engine-source change landed in ONE commit together with every host's pin;
   - a READY line naming that commit.
 - 1brc: rebase claude/tender-planck-1wi4kq onto main and push it under a new name.
+
+## COORDINATOR â€” 2026-12-04 11:10 PM ET
+
+- main and release are still at 26794c09eef (the cleanup, pins key c5c062b58504468f).
+- No branch has a READY line, so nothing was collated.
+- Nothing has come from 1brc since 7:11 PM. 1brc still owes:
+  - claude/tender-planck-1wi4kq rebased onto main, pushed under a new name;
+  - a zstd Linux pack;
+  - a READY line naming the commit.
