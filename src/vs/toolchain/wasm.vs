@@ -17,27 +17,29 @@
 
    The per-function tables (types, bodies, exports, globals) are int arrays: every persistent conj / assoc costs
    kilobytes on the compiled path (vs/toolchain/README.md, \"Memory\"), and the builder has 9,920 functions.
-   Solution code (rule 16): no host interop; every computation here is the language's own." {:vs/lang true})
+   Solution code (rule 16): no host interop; every computation here is the language's own.")
 
 ;; ── bytes and LEB128 ────────────────────────────────────────────────────────────────────────────────────
 
 (defn uleb
-  "the unsigned LEB128 at p"
+  "the unsigned LEB128 at p (64-bit wraparound: an i64's ten bytes read without overflow)"
   [s p]
   (loop [p p r 0 m 1]
     (let [c (.charCodeAt s p)]
       (if (< c 128)
-        (+ r (* c m))
-        (recur (+ p 1) (+ r (* (- c 128) m)) (* m 128))))))
+        (unchecked-add r (unchecked-multiply c m))
+        (recur (+ p 1) (unchecked-add r (unchecked-multiply (- c 128) m)) (unchecked-multiply m 128))))))
 
 (defn sleb
-  "the signed LEB128 at p"
+  "the signed LEB128 at p (64-bit wraparound: an i64's ten bytes read as the i64)"
   [s p]
   (loop [p p r 0 m 1]
     (let [c (.charCodeAt s p)]
       (if (< c 128)
-        (if (< c 64) (+ r (* c m)) (- (+ r (* c m)) (* m 128)))
-        (recur (+ p 1) (+ r (* (- c 128) m)) (* m 128))))))
+        (if (< c 64)
+          (unchecked-add r (unchecked-multiply c m))
+          (unchecked-subtract (unchecked-add r (unchecked-multiply c m)) (unchecked-multiply m 128)))
+        (recur (+ p 1) (unchecked-add r (unchecked-multiply (- c 128) m)) (unchecked-multiply m 128))))))
 
 (defn leb-end
   "the offset after the LEB128 at p"
@@ -150,26 +152,26 @@
     (if (< p e)
       (let [op (.charCodeAt s p)]
         (if (or (= op 0x10) (= op 0x12) (= op 0xd2))
-          (do (aset out n (edge-of op (uleb s (+ p 1))))
+          (do (vs.core/aset out n (edge-of op (uleb s (+ p 1))))
               (recur (leb-end s (+ p 1)) (+ n 1)))
           (let [q (instr-end s p)]
             (if (< q 0) (- -1 n) (recur q n)))))
       (if (= p e) n (- -1 n)))))
 
 (defn edge-pairs "the edges [a, b) of out as [[opcode target] …]" [out a b]
-  (loop [i a v []] (if (< i b) (recur (+ i 1) (conj v [(edge-op (aget out i)) (edge-target (aget out i))])) v)))
+  (loop [i a v []] (if (< i b) (recur (+ i 1) (conj v [(edge-op (vs.core/aget out i)) (edge-target (vs.core/aget out i))])) v)))
 
 (defn walk-range
   "the walk of [p, e) -> [calls reached-e?]: calls are [opcode funcidx] of every call (0x10), return_call (0x12) and
    ref.func (0xd2) in order; reached-e? is false at an opcode the walk does not carry, or when the walk overruns e"
   [s p e]
-  (let [out (int-array (+ 1 (quot (- e p) 2))) n (walk-into s p e out 0)]
+  (let [out (vs.core/int-array (+ 1 (quot (- e p) 2))) n (walk-into s p e out 0)]
     (if (< n 0) [(edge-pairs out 0 (- -1 n)) false] [(edge-pairs out 0 n) true])))
 
 ;; ── the module ──────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- magic? [s]
-  (and (>= (count s) 8)
+  (and (>= (.-length s) 8)
        (= (.charCodeAt s 0) 0) (= (.charCodeAt s 1) 0x61) (= (.charCodeAt s 2) 0x73) (= (.charCodeAt s 3) 0x6d)
        (= (.charCodeAt s 4) 1) (= (.charCodeAt s 5) 0) (= (.charCodeAt s 6) 0) (= (.charCodeAt s 7) 0)))
 
@@ -181,7 +183,7 @@
 (defn- read-sections [s]
   ;; a section's size LEB must end inside the module: MEASURED before (2026-11-27), a module cut after a section's id
   ;; byte read past its last byte and threw with no message instead of this refusal
-  (let [n (count s)]
+  (let [n (.-length s)]
     (loop [p 8 out []]
       (if (< p n)
         (let [q (leb-end-within s (+ p 1) n) e (when q (+ q (uleb s (+ p 1))))]
@@ -203,7 +205,7 @@
       (let [[sid st e] (nth secs i)]
         (if (= sid 0)
           (let [nl (uleb s st) q (leb-end s st)]
-            (recur (+ i 1) (assoc out (subs s q (+ q nl)) [(+ q nl) e i])))
+            (recur (+ i 1) (assoc out (.slice s q (+ q nl)) [(+ q nl) e i])))
           (recur (+ i 1) out)))
       out)))
 
@@ -212,13 +214,13 @@
 (defn- read-types
   "the types section -> an int array of each type's [start end), two slots a type"
   [s sec n]
-  (let [out (int-array (* 2 n))]
+  (let [out (vs.core/int-array (* 2 n))]
     (loop [i 0 p (if sec (leb-end s (first sec)) 0)]
       (if (< i n)
         (if (not= (.charCodeAt s p) 0x60)
           (refuse (str "type form " (.charCodeAt s p) " not handled") {:type i :at p})
           (let [q (+ p 1) q (+ (leb-end s q) (uleb s q)) q (+ (leb-end s q) (uleb s q))]
-            (aset out (* 2 i) p) (aset out (+ (* 2 i) 1) q)
+            (vs.core/aset out (* 2 i) p) (vs.core/aset out (+ (* 2 i) 1) q)
             (recur (+ i 1) q)))
         out))))
 
@@ -253,36 +255,36 @@
 (defn- read-ftypes
   "the type of every function, the function imports' first, then the function section's -> an int array"
   [s imports sec nimp ndef]
-  (let [out (int-array (+ nimp ndef))]
+  (let [out (vs.core/int-array (+ nimp ndef))]
     (loop [xs imports f 0]
       (when (seq xs)
         (if (= 0 (:kind (first xs)))
-          (do (aset out f (:type (first xs))) (recur (rest xs) (+ f 1)))
+          (do (vs.core/aset out f (:type (first xs))) (recur (rest xs) (+ f 1)))
           (recur (rest xs) f))))
     (loop [i 0 p (if sec (leb-end s (first sec)) 0)]
-      (when (< i ndef) (aset out (+ nimp i) (uleb s p)) (recur (+ i 1) (leb-end s p))))
+      (when (< i ndef) (vs.core/aset out (+ nimp i) (uleb s p)) (recur (+ i 1) (leb-end s p))))
     out))
 
 (defn- read-exports
   "the export section -> an int array, six slots an export: name start, name end, kind, index, entry start, entry end"
   [s sec n]
-  (let [out (int-array (* 6 n))]
+  (let [out (vs.core/int-array (* 6 n))]
     (loop [i 0 p (if sec (leb-end s (first sec)) 0)]
       (when (< i n)
         (let [[a b] (read-name s p) q (+ b 1) e (leb-end s q) o (* 6 i)]
-          (aset out o a) (aset out (+ o 1) b) (aset out (+ o 2) (.charCodeAt s b)) (aset out (+ o 3) (uleb s q))
-          (aset out (+ o 4) p) (aset out (+ o 5) e)
+          (vs.core/aset out o a) (vs.core/aset out (+ o 1) b) (vs.core/aset out (+ o 2) (.charCodeAt s b)) (vs.core/aset out (+ o 3) (uleb s q))
+          (vs.core/aset out (+ o 4) p) (vs.core/aset out (+ o 5) e)
           (recur (+ i 1) e))))
     out))
 
 (defn- read-bodies
   "the code section -> an int array, three slots a body: entry start (its size), body start, body end"
   [s sec n]
-  (let [out (int-array (* 3 n))]
+  (let [out (vs.core/int-array (* 3 n))]
     (loop [i 0 p (if sec (leb-end s (first sec)) 0)]
       (when (< i n)
         (let [q (leb-end s p) e (+ q (uleb s p)) o (* 3 i)]
-          (aset out o p) (aset out (+ o 1) q) (aset out (+ o 2) e)
+          (vs.core/aset out o p) (vs.core/aset out (+ o 1) q) (vs.core/aset out (+ o 2) e)
           (recur (+ i 1) e))))
     out))
 
@@ -302,11 +304,11 @@
 (defn- read-globals
   "the global section -> [an int array, two slots a global: entry start, entry end; the funcs the inits name]"
   [s sec n]
-  (let [out (int-array (* 2 n))]
+  (let [out (vs.core/int-array (* 2 n))]
     (loop [i 0 p (if sec (leb-end s (first sec)) 0) fs []]
       (if (< i n)
         (let [[xs e] (const-expr s (+ p 2))]
-          (aset out (* 2 i) p) (aset out (+ (* 2 i) 1) e)
+          (vs.core/aset out (* 2 i) p) (vs.core/aset out (+ (* 2 i) 1) e)
           (recur (+ i 1) e (if (seq xs) (into fs xs) fs)))
         [out fs]))))
 
@@ -338,7 +340,7 @@
    the accessors below. Refuses (ex-info) bytes that are not a module"
   [b]
   (let [s (view b)]
-    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (.-length s)}))
     (let [secs (read-sections s)
           m {:bytes s :sections secs}
           imports (read-imports s (section m 2))
@@ -373,7 +375,7 @@
    that are not a module, and section sizes that overrun it"
   [b]
   (let [s (view b)]
-    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (.-length s)}))
     (let [m {:bytes s :sections (read-sections s)}]
       (assoc m :imports (read-imports s (section m 2))))))
 
@@ -410,7 +412,7 @@
    reads"
   [b]
   (let [s (view b)]
-    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (.-length s)}))
     (let [secs (read-sections s)
           m {:bytes s :sections secs}
           nimp (func-import-count s (section m 2))
@@ -427,23 +429,23 @@
 
 (defn func-count "the number of functions, imports included" [m] (+ (:nimp m) (:ndef m)))
 
-(defn func-type "the type index of function f" [m f] (aget (:ftypes m) f))
+(defn func-type "the type index of function f" [m f] (vs.core/aget (:ftypes m) f))
 
-(defn type-range "type t's bytes [start end)" [m t] [(aget (:types m) (* 2 t)) (aget (:types m) (+ (* 2 t) 1))])
+(defn type-range "type t's bytes [start end)" [m t] [(vs.core/aget (:types m) (* 2 t)) (vs.core/aget (:types m) (+ (* 2 t) 1))])
 
 (defn nparams
   "the number of parameters of function f"
   [m f]
-  (uleb (:bytes m) (+ (aget (:types m) (* 2 (func-type m f))) 1)))
+  (uleb (:bytes m) (+ (vs.core/aget (:types m) (* 2 (func-type m f))) 1)))
 
 (defn body
   "defined function f's code entry -> [entry-start body-start body-end]"
   [m f]
-  (let [o (* 3 (- f (:nimp m))) b (:bodies m)] [(aget b o) (aget b (+ o 1)) (aget b (+ o 2))]))
+  (let [o (* 3 (- f (:nimp m))) b (:bodies m)] [(vs.core/aget b o) (vs.core/aget b (+ o 1)) (vs.core/aget b (+ o 2))]))
 
-(defn body-start "where defined function f's body begins, past its size" [m f] (aget (:bodies m) (+ (* 3 (- f (:nimp m))) 1)))
+(defn body-start "where defined function f's body begins, past its size" [m f] (vs.core/aget (:bodies m) (+ (* 3 (- f (:nimp m))) 1)))
 
-(defn body-end "where defined function f's body ends" [m f] (aget (:bodies m) (+ (* 3 (- f (:nimp m))) 2)))
+(defn body-end "where defined function f's body ends" [m f] (vs.core/aget (:bodies m) (+ (* 3 (- f (:nimp m))) 2)))
 
 (defn code-start
   "the offset of defined function f's first instruction, past its locals"
@@ -456,17 +458,17 @@
   "export i -> {:name [start end] :kind :index :start :end} (the entry's range)"
   [m i]
   (let [x (:exports m) o (* 6 i)]
-    {:name [(aget x o) (aget x (+ o 1))] :kind (aget x (+ o 2)) :index (aget x (+ o 3))
-     :start (aget x (+ o 4)) :end (aget x (+ o 5))}))
+    {:name [(vs.core/aget x o) (vs.core/aget x (+ o 1))] :kind (vs.core/aget x (+ o 2)) :index (vs.core/aget x (+ o 3))
+     :start (vs.core/aget x (+ o 4)) :end (vs.core/aget x (+ o 5))}))
 
-(defn export-kind "export i's kind" [m i] (aget (:exports m) (+ (* 6 i) 2)))
+(defn export-kind "export i's kind" [m i] (vs.core/aget (:exports m) (+ (* 6 i) 2)))
 
-(defn export-index "export i's index" [m i] (aget (:exports m) (+ (* 6 i) 3)))
+(defn export-index "export i's index" [m i] (vs.core/aget (:exports m) (+ (* 6 i) 3)))
 
-(defn export-name "export i's name" [m i] (let [x (:exports m) o (* 6 i)] (subs (:bytes m) (aget x o) (aget x (+ o 1)))))
+(defn export-name "export i's name" [m i] (let [x (:exports m) o (* 6 i)] (.slice (:bytes m) (vs.core/aget x o) (vs.core/aget x (+ o 1)))))
 
 (defn global-range "global g's entry [start end): valtype, mutability, init expression" [m g]
-  [(aget (:globals m) (* 2 g)) (aget (:globals m) (+ (* 2 g) 1))])
+  [(vs.core/aget (:globals m) (* 2 g)) (vs.core/aget (:globals m) (+ (* 2 g) 1))])
 
 (defn func-exports
   "{funcidx [the names it is exported under]} over the function exports, in export order"
@@ -482,7 +484,7 @@
   "the name section's function names (subsection 1) -> an array over the function indices, nil where none; every
    entry nil when the module has no name section"
   [m]
-  (let [s (:bytes m) r (get (:customs m) "name") nf (func-count m) out (make-array nf)]
+  (let [s (:bytes m) r (get (:customs m) "name") nf (func-count m) out (vs.core/make-array nf)]
     (when r
       (loop [p (first r)]
         (when (< p (second r))
@@ -492,7 +494,7 @@
                 (loop [i 0 t (leb-end s q)]
                   (when (< i n)
                     (let [x (uleb s t) [a b] (read-name s (leb-end s t))]
-                      (when (< x nf) (aset out x (subs s a b)))
+                      (when (< x nf) (vs.core/aset out x (.slice s a b)))
                       (recur (+ i 1) b))))))
             (recur e)))))
     out))
@@ -507,7 +509,7 @@
         (loop [i 0 p (leb-end s (first r)) out []]
           (if (< i n)
             (let [[a b] (read-name s (+ p 2)) e (leb-end s b)]
-              (recur (+ i 1) e (conj out [(.charCodeAt s p) (.charCodeAt s (+ p 1)) (subs s a b) (uleb s b) p e])))
+              (recur (+ i 1) e (conj out [(.charCodeAt s p) (.charCodeAt s (+ p 1)) (.slice s a b) (uleb s b) p e])))
             out))))))
 
 ;; ── the walk ────────────────────────────────────────────────────────────────────────────────────────────
@@ -567,11 +569,11 @@
 (def ^:private hex-digits "0123456789abcdef")
 
 (def ^:private hex-bytes
-  (let [a (make-array 256)]
+  (let [a (vs.core/make-array 256)]
     (loop [c 0]
       (when (< c 256)
-        (aset a c (str (subs hex-digits (quot c 16) (+ (quot c 16) 1)) (subs hex-digits (rem c 16) (+ (rem c 16) 1))))
+        (vs.core/aset a c (str (.slice hex-digits (quot c 16) (+ (quot c 16) 1)) (.slice hex-digits (rem c 16) (+ (rem c 16) 1))))
         (recur (+ c 1))))
     a))
 
-(defn hex2 "the two lowercase hex digits of the byte c" [c] (aget hex-bytes c))
+(defn hex2 "the two lowercase hex digits of the byte c" [c] (vs.core/aget hex-bytes c))

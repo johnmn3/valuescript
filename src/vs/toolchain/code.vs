@@ -12,7 +12,7 @@
    `same-code?` is equality of that text with each `i32.const` naming one of the record's own leaves read as the leaf's
    bytes (`vs/scripts/the-link/streamdiff.py`'s mask). Immediates compare by value; `i64.const`, the float constants,
    `select`'s types, `try_table`'s catches and the 0xfc / 0xfe sub-opcodes' immediates compare by their bytes (the
-   emitter writes canonical LEB128). `reduce-i32` folds over the `i32.const` values in the same order." {:vs/lang true}
+   emitter writes canonical LEB128). `reduce-i32` folds over the `i32.const` values in the same order."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]))
 
@@ -33,7 +33,7 @@
     (loop [i 0 q (wasm/leb-end s p)]
       (if (< i n)
         (let [x (wasm/uleb s q) a (wasm/leb-end s q) l (wasm/uleb s a) b (wasm/leb-end s a)]
-          (when (< x (alength arr)) (aset arr x (subs s b (+ b l))))
+          (when (< x (vs.core/alength arr)) (vs.core/aset arr x (.slice s b (+ b l))))
           (recur (+ i 1) (+ b l)))
         q))))
 
@@ -58,11 +58,11 @@
   (let [s (:bytes m)
         imports (:imports m)
         count-kind (fn [k] (count (filter (fn [x] (= k (:kind x))) imports)))
-        funcs (make-array (wasm/func-count m))
-        tables (make-array (+ (count-kind 1) (space-count m 4)))
-        globals (make-array (+ (count-kind 3) (:nglobals m)))
-        tags (make-array (+ (count-kind 4) (space-count m 13)))
-        types (make-array (:ntypes m))
+        funcs (vs.core/make-array (wasm/func-count m))
+        tables (vs.core/make-array (+ (count-kind 1) (space-count m 4)))
+        globals (vs.core/make-array (+ (count-kind 3) (:nglobals m)))
+        tags (vs.core/make-array (+ (count-kind 4) (space-count m 13)))
+        types (vs.core/make-array (:ntypes m))
         by-kind {0 funcs 1 tables 3 globals 4 tags}
         arrs {1 funcs 4 types 5 tables 7 globals 11 tags}
         ns-index (if (get (:customs m) "name") (nth (get (:customs m) "name") 2) -1)
@@ -70,14 +70,14 @@
                    (loop [i 0]
                      (when (< i (:nexports m))
                        (let [x (wasm/export m i) arr (get by-kind (:kind x))]
-                         (when (and arr (< (:index x) (alength arr)))
-                           (aset arr (:index x) (wasm/export-name m i))))
+                         (when (and arr (< (:index x) (vs.core/alength arr)))
+                           (vs.core/aset arr (:index x) (wasm/export-name m i))))
                        (recur (+ i 1)))))]
     (reduce (fn [seen x]
               (let [arr (get by-kind (:kind x)) i (get seen (:kind x) 0)]
                 (when arr
                   (let [[ma mb] (:module x) [na nb] (:name x)]
-                    (aset arr i (str (subs s ma mb) "." (subs s na nb)))))
+                    (vs.core/aset arr i (str (.slice s ma mb) "." (.slice s na nb)))))
                 (assoc seen (:kind x) (+ i 1))))
             {} imports)
     (let [exports-first (< (section-index m 7) ns-index)]
@@ -87,7 +87,7 @@
         {:arrays arrs :locals locals}))))
 
 (defn- name-of [nm sub i]
-  (let [arr (get (:arrays nm) sub)] (if (and (>= i 0) (< i (alength arr))) (aget arr i) nil)))
+  (let [arr (get (:arrays nm) sub)] (if (and (>= i 0) (< i (vs.core/alength arr))) (vs.core/aget arr i) nil)))
 
 (defn- local-name
   "local i of function f, from the name section's local subsection, or nil"
@@ -101,7 +101,7 @@
               (loop [j 0 b (wasm/leb-end s a)]
                 (when (< j cnt)
                   (let [y (wasm/uleb s b) c (wasm/leb-end s b) l (wasm/uleb s c) d (wasm/leb-end s c)]
-                    (if (= y i) (subs s d (+ d l)) (recur (+ j 1) (+ d l))))))
+                    (if (= y i) (.slice s d (+ d l)) (recur (+ j 1) (+ d l))))))
               (recur (+ k 1) (loop [j 0 b (wasm/leb-end s a)]
                                (if (< j cnt)
                                  (let [c (wasm/leb-end s b) l (wasm/uleb s c)] (recur (+ j 1) (+ (wasm/leb-end s c) l)))

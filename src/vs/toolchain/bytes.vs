@@ -6,7 +6,7 @@
    layer is 52 forms of bake's 329.
 
    Everything below the ns form is bake.vs's `;; ── bytes` section through `jget`, byte for byte; vs/toolchain/chain's
-   cut stage refuses a tree where the two differ. Change it there first, then copy it here." {:vs/lang true})
+   cut stage refuses a tree where the two differ. Change it there first, then copy it here.")
 
 ;; ── bytes ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -16,24 +16,24 @@
   (let [t (__vs-rt-strleaf 256)]
     (loop [b 0]
       (when (< b 256)
-        (__vs-rt-strput t b (byte b))
+        (__vs-rt-strput t b (vs.core/byte b))
         (recur (inc b))))
     t))
 
 (def byte-state (atom nil))   ;; [the byte table, 4,096 zero bytes], set once by `init-bytes!`
-(def byte-strs (make-array 256))   ;; the 256 one-byte strings, filled once by `init-bytes!` (an `aget` where a `subs` costs ~126 B)
+(def byte-strs (vs.core/make-array 256))   ;; the 256 one-byte strings, filled once by `init-bytes!` (an `aget` where a `subs` costs ~126 B)
 
 (defn init-bytes!
   "builds the byte table, the one-byte strings and a block of zeros"
   []
   (let [t (byte-table)
         z (__vs-rt-strleaf 4096)
-        zb (subs t 0 1)]
-    (loop [b 0] (when (< b 256) (aset byte-strs b (subs t b (inc b))) (recur (inc b))))
+        zb (.slice t 0 1)]
+    (loop [b 0] (when (< b 256) (vs.core/aset byte-strs b (.slice t b (inc b))) (recur (inc b))))
     (loop [p 0] (when (< p 4096) (__vs-rt-strput z p zb) (recur (inc p))))
     (reset! byte-state [t z])))
 
-(defn byte-str [b] (aget byte-strs b))
+(defn byte-str [b] (vs.core/aget byte-strs b))
 
 (defn put8
   "writes byte b at p of the leaf buf; the next position"
@@ -54,14 +54,14 @@
     (loop [p p n n]
       (cond (= n 0) p
             (>= n 4096) (recur (put-str buf p z) (- n 4096))
-            :else (put-str buf p (subs z 0 n))))))
+            :else (put-str buf p (.slice z 0 n))))))
 
 (defn zeros [n] (let [z (leaf n)] (put-zeros z 0 n) z))
 
 (defn join-bytes
   "the byte strings of `parts` (a seq), one after another, in one leaf"
   [parts]
-  (let [n (reduce (fn [a s] (+ a (count s))) 0 parts)
+  (let [n (reduce (fn [a s] (+ a (.-length s))) 0 parts)
         out (leaf n)]
     (reduce (fn [p s] (put-str out p s)) 0 parts)
     out))
@@ -133,7 +133,7 @@
 (defn cmp-bytes
   "-1 / 0 / 1: a against b, byte by byte, a prefix first"
   [a b]
-  (let [na (count a) nb (count b)]
+  (let [na (.-length a) nb (.-length b)]
     (loop [i 0]
       (cond (= i na) (if (= i nb) 0 -1)
             (= i nb) 1
@@ -145,8 +145,8 @@
 (defn sort-indices
   "the indices 0..n-1 in the order (before? i j) puts them (a stable merge sort over two int-arrays) -> an int-array"
   [before? n]
-  (let [a (int-array n) b (int-array n)]
-    (loop [i 0] (when (< i n) (aset a i i) (recur (inc i))))
+  (let [a (vs.core/int-array n) b (vs.core/int-array n)]
+    (loop [i 0] (when (< i n) (vs.core/aset a i i) (recur (inc i))))
     (loop [src a dst b w 1]
       (if (>= w n)
         src
@@ -155,9 +155,9 @@
                 (let [mid (lesser (+ lo w) n) hi (lesser (+ lo (* 2 w)) n)]
                   (loop [i lo j mid k lo]
                     (when (< k hi)
-                      (if (and (< j hi) (or (>= i mid) (before? (aget src j) (aget src i))))
-                        (do (aset dst k (aget src j)) (recur i (inc j) (inc k)))
-                        (do (aset dst k (aget src i)) (recur (inc i) j (inc k))))))
+                      (if (and (< j hi) (or (>= i mid) (before? (vs.core/aget src j) (vs.core/aget src i))))
+                        (do (vs.core/aset dst k (vs.core/aget src j)) (recur i (inc j) (inc k)))
+                        (do (vs.core/aset dst k (vs.core/aget src i)) (recur (inc i) j (inc k))))))
                   (recur hi))))
             (recur dst src (* 2 w)))))))
 
@@ -167,7 +167,7 @@
   (let [n (count v)]
     (if (< n 2)
       v
-      (let [o (sort-indices (fn [i j] (before? (nth v i) (nth v j))) n)] (mapv (fn [k] (nth v (aget o k))) (range n))))))
+      (let [o (sort-indices (fn [i j] (before? (nth v i) (nth v j))) n)] (mapv (fn [k] (nth v (vs.core/aget o k))) (range n))))))
 
 (defn sort-strings [v] (sort-by-index (fn [x y] (< (cmp-bytes x y) 0)) v))
 
@@ -178,7 +178,7 @@
 ;; its last position (a JS Map's `set`), and `str-group` keeps every position of a key, in order.
 
 (defn- str-hash [s]
-  (let [n (count s)]
+  (let [n (.-length s)]
     (loop [i (if (> n 12) (- n 12) 0) h n] (if (< i n) (recur (inc i) (mod (+ (* h 31) (.charCodeAt s i)) 65521)) h))))
 
 (defn str-index
@@ -187,15 +187,15 @@
   [ks]
   (let [n (count ks)
         size (loop [z 16] (if (< z (* 2 n)) (recur (* 2 z)) z))
-        slots (int-array size)
-        prev (int-array (+ n 1))]
+        slots (vs.core/int-array size)
+        prev (vs.core/int-array (+ n 1))]
     (loop [i 0]
       (when (< i n)
         (let [k (nth ks i)]
           (loop [j (mod (str-hash k) size)]
-            (let [v (aget slots j)]
-              (cond (= v 0) (aset slots j (inc i))
-                    (= (nth ks (dec v)) k) (do (aset prev i v) (aset slots j (inc i)))
+            (let [v (vs.core/aget slots j)]
+              (cond (= v 0) (vs.core/aset slots j (inc i))
+                    (= (nth ks (dec v)) k) (do (vs.core/aset prev i v) (vs.core/aset slots j (inc i)))
                     :else (recur (mod (inc j) size)))))
           (recur (inc i)))))
     {:keys ks :slots slots :size size :prev prev}))
@@ -205,7 +205,7 @@
   [ix k]
   (let [size (:size ix) slots (:slots ix) ks (:keys ix)]
     (loop [j (mod (str-hash k) size)]
-      (let [v (aget slots j)]
+      (let [v (vs.core/aget slots j)]
         (cond (= v 0) -1
               (= (nth ks (dec v)) k) (dec v)
               :else (recur (mod (inc j) size)))))))
@@ -215,7 +215,7 @@
   [ix k]
   (let [prev (:prev ix)]
     (loop [pos (str-pos ix k) out ()]
-      (if (< pos 0) out (recur (dec (aget prev pos)) (cons pos out))))))
+      (if (< pos 0) out (recur (dec (vs.core/aget prev pos)) (cons pos out))))))
 
 ;; ── JSON: read the inputs, write the manifest ─────────────────────────────────────────────────────────────────────
 
@@ -223,7 +223,7 @@
 ;; bake iterated: integer keys ascending, the rest as inserted); `jget` finds a key in one.
 
 (defn- json-ws [s p]
-  (let [n (count s)]
+  (let [n (.-length s)]
     (loop [p p]
       (if (and (< p n) (let [c (.charCodeAt s p)] (or (= c 32) (= c 10) (= c 13) (= c 9)))) (recur (inc p)) p))))
 
@@ -257,28 +257,37 @@
 (defn- hex4 [s p] (+ (* 4096 (hex-digit (.charCodeAt s p))) (* 256 (hex-digit (.charCodeAt s (+ p 1))))
                      (* 16 (hex-digit (.charCodeAt s (+ p 2)))) (hex-digit (.charCodeAt s (+ p 3)))))
 
+(defn- utf8-bytes
+  "the UTF-8 bytes of the code point u (a lone surrogate as its 3-byte form)"
+  [u]
+  (cond (< u 128) (byte-str u)
+        (< u 2048) (bytes-of-ints [(+ 192 (quot u 64)) (+ 128 (mod u 64))])
+        (< u 65536) (bytes-of-ints [(+ 224 (quot u 4096)) (+ 128 (mod (quot u 64) 64)) (+ 128 (mod u 64))])
+        :else (bytes-of-ints [(+ 240 (quot u 262144)) (+ 128 (mod (quot u 4096) 64)) (+ 128 (mod (quot u 64) 64))
+                              (+ 128 (mod u 64))])))
+
 (defn json-str
   "the string whose opening quote is at p, its escapes decoded (\\u as UTF-8)"
   [s p]
   (let [e (json-str-end s p)
-        slash (let [i (.indexOf (subs s (inc p) (dec e)) "\\")] i)]
+        slash (let [i (__vs-rt-str-find s "\\" (inc p))] (if (and i (< i (dec e))) i -1))]
     (if (< slash 0)
-      (subs s (inc p) (dec e))
+      (.slice s (inc p) (dec e))
       (loop [q (inc p) parts ()]
         (if (>= q (dec e))
           (join-bytes (reverse-list parts))
           (let [c (.charCodeAt s q)]
             (if (not= c 92)
-              (let [nxt (let [i (.indexOf (subs s q (dec e)) "\\")] (if (< i 0) (dec e) (+ q i)))]
-                (recur nxt (cons (subs s q nxt) parts)))
+              (let [nxt (let [i (__vs-rt-str-find s "\\" q)] (if (or (nil? i) (>= i (dec e))) (dec e) i))]
+                (recur nxt (cons (.slice s q nxt) parts)))
               (let [d (.charCodeAt s (inc q))]
                 (cond
                   (= d 117)
                   (let [u (hex4 s (+ q 2))]
                     (if (and (>= u 55296) (<= u 56319) (= (.charCodeAt s (+ q 6)) 92))
                       (let [lo (hex4 s (+ q 8))]
-                        (recur (+ q 12) (cons (str (char (+ 65536 (* 1024 (- u 55296)) (- lo 56320)))) parts)))
-                      (recur (+ q 6) (cons (str (char u)) parts))))
+                        (recur (+ q 12) (cons (utf8-bytes (+ 65536 (* 1024 (- u 55296)) (- lo 56320))) parts)))
+                      (recur (+ q 6) (cons (utf8-bytes u) parts))))
                   :else
                   (recur (+ q 2) (cons (str (cond (= d 110) (char 10) (= d 116) (char 9) (= d 114) (char 13)
                                                   (= d 98) (char 8) (= d 102) (char 12) :else (char d)))
@@ -289,7 +298,7 @@
     (loop [q (if neg? (inc p) p) v 0]
       (if (< q e) (recur (inc q) (+ (* v 10) (- (.charCodeAt s q) 48))) (if neg? (- 0 v) v)))))
 
-(defn- decimal "the integer s spells (a JSON offset key, a name's arity suffix)" [s] (json-num s 0 (count s)))
+(defn- decimal "the integer s spells (a JSON offset key, a name's arity suffix)" [s] (json-num s 0 (.-length s)))
 
 (defn json-read
   "the value at p: a string, a number (integers only), true / false / nil, a vector, or an object as [key value] pairs"
