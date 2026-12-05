@@ -89,7 +89,10 @@
    ;; — set VS_INSPECT_BROKER" (and so the engine pack's inspect warm-up compiled nothing: five GAP lines in every pack
    ;; log, Actions run 46803357166); VS_RUN_CACHE=0 and VS_MESH_RUN_CACHE=0 turned off the launcher's caches and not
    ;; this front's
-   "VS_RUN_CACHE" "VS_MESH_RUN_CACHE" "VS_INSPECT_BROKER" "VS_SOURCEMAP_CONTENT" "WASMTIME_C_API"])
+   "VS_RUN_CACHE" "VS_MESH_RUN_CACHE" "VS_INSPECT_BROKER" "VS_SOURCEMAP_CONTENT" "WASMTIME_C_API"
+   ;; a page build's source map (build.vs attach-sourcemap, docs/sourcemap.md §"A page build in DevTools"). MEASURED
+   ;; absent before (2026-12-05): VS_SOURCEMAP_EMBED=1 VS_SOURCEMAP_HYDRATE=1 `vs compile` attached the plain map
+   "VS_SOURCEMAP_EMBED" "VS_SOURCEMAP_HYDRATE" "VS_SOURCEMAP_HYDRATE_WINDOW" "VS_SOURCEMAP_RECORDS"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 

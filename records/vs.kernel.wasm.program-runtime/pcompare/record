@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pcompare
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:6eb4a2f1f0c0c343cb033c8547b92f662bc30751884c1ccb5b4a7c005c2c51d6 3446
-module kbody k1.body sha256:30767ca79deeff7d48eab9cbf72891874ce924bdf1b769cba26242f8873543e9 569 mode=k1
+module kbody k1.body sha256:1d2377de50844086cf9ade4b45dff99e6c0d29e5933d1c20c6bfa5fc489f4ec5 569 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
+minter c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f
