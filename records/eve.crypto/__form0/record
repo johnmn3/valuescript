@@ -1,12 +1,12 @@
 vs-record 1
 name eve.crypto/__form0
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:88bbea662c7bb2091010221fd789096f79b373c99a72d577d38b86b47a893d62 620
+span sha256:2ef1743344535899da1dd7caabb9bae80ec5b03c22c068c79dafa877167c72dd 769
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
-module meta.1 meta.1.wasm sha256:343fcd7e3f1b0c9d2480ec4a967f3f27953e24656746fb1d5ca515c2a06eed7e 552 kind=0
+module meta.1 meta.1.wasm sha256:a6d8a0a9663715b773d550263036ef006b80de5ab5bbd3af48e2be9974134b67 571 kind=0
 leaf meta.1 0 "eve.crypto"
-leaf meta.1 1 "bo eve.net.bigops edw eve.net.edwards p eve.net.portable-crypto vb vs.base.net.bytes"
+leaf meta.1 1 "bo eve.net.bigops ed eve.net.ed25519 edw eve.net.edwards p eve.net.portable-crypto vb vs.base.net.bytes"
 leaf meta.1 2 ""
 leaf meta.1 3 "vs.core/prog-h-ns-load!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25,1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
+minter c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f
