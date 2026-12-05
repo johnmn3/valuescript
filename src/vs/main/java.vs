@@ -486,8 +486,18 @@
   "java_regs: which of the method names `names` each file REGISTERS — a string \"m\" that is a map key whose value is
    not a literal, or that a (fn …) / #(…) follows — as [name file] pairs, file by file."
   [ctx names files]
+  ;; regs-of only ever asks whether a string the source holds is wanted, so its answer is that of the wanted names the
+  ;; file quotes ("m" in its text): the scan is kept per file and per that set. MEASURED before (2026-12-05,
+  ;; usermanager on the default core, ~250 Clojure libraries): compose runs java-libs once per library and each run
+  ;; scanned the candidate class files again here (gdb, two samples: java-libs -> java-regs -> regs-of)
   (let [want (set names)]
-    (vec (mapcat (fn [f] (map (fn [m] [m f]) (regs-of want (text ctx f)))) files))))
+    (vec (mapcat (fn [f]
+                   (let [t (text ctx f)
+                         w (vec (sort (filter (fn [m] (not (neg? (.indexOf t (str "\"" m "\""))))) want)))]
+                     (if (empty? w)
+                       []
+                       (map (fn [m] [m f]) (c/memo ctx [:regs-of f w] (fn [] (regs-of (set w) t)))))))
+                 files))))
 
 (def ^:private make-re
   #"(new-object|construct\*?|throwable|throw!|:vs-type)[ \t\r\f\v]+\"([A-Za-z_][A-Za-z0-9_.$]*)\"")
