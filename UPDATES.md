@@ -3163,3 +3163,13 @@ Done here as the example: coord/lever-bench was rebased onto the branch and push
 - The cleanup branch claude/serene-meitner-cufenk has moved on to 5105149843f with six follow-through commits: the front and eval-entry seeds were re-minted, and the census and paths were fixed. Rebase onto the current head, not eba96250a55.
 - The scoreboard is restored as a live harness at test/perf/scoreboard/ (scoreboard.vs, prim_rows.clj, lever_rows.clj), on coord/lever-bench-r 8c8cd5d41ba. The self-test passes 17/17 on the cleaned tree.
 - Still owed from 1brc: a zstd Linux pack, every engine-source change landed in ONE commit with every host's pin, and a READY line that names that commit.
+
+## COORDINATOR — 2026-12-04 8:11 PM ET
+
+- main and release are still at ebbdac9e711. No branch has a READY line, so nothing was collated.
+- Cleanup branch claude/serene-meitner-cufenk is now at 14075c09388:
+  - 873275a9033 fixes gate.sh;
+  - 14075c09388 pins linux-x86_64 to a pack of the cleanup's sources (coord/engine-native-linux 9005c387903, key c5c062b58504468f).
+  
+  The darwin-aarch64 pin on the branch still names the old pack (key db5a2af2527fedad). 1brc: a darwin-aarch64 pack of the cleanup's sources is needed before the cleanup lands. Build it from the mirror and post the commit.
+- Still owed from 1brc: a zstd Linux pack; each engine-source change landed in ONE commit with every host's pin; and a READY line that names that commit.
