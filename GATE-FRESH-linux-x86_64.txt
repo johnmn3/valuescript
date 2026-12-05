@@ -1,0 +1,34 @@
+engine-prebuilt gate  pass=31 fail=0 skip=2
+  PASS  version  exit 0
+  PASS  help  exit 0
+  PASS  help-h  exit 0
+  PASS  describe  exit 0
+  PASS  eval-form  exit 0
+  PASS  eval-form-q  exit 0
+  PASS  eval-form-long  exit 0
+  PASS  compile  exit 0
+  PASS  compile-aot  exit 0
+  PASS  file-run  exit 0
+  PASS  run  exit 0
+  PASS  eval-file  exit 0
+  PASS  count  exit 0
+  PASS  repl  exit 0
+  PASS  repl-flag  exit 0
+  PASS  repl-M-r  exit 0
+  PASS  repl-tty  exit 0
+  PASS  src  exit 0
+  SKIP  detranspile  wasm2wat (wabt) not on PATH (dependency)
+  PASS  dwarf  exit 0
+  PASS  dist-tool  exit 2
+  PASS  test-help  exit 0
+  PASS  test-list  exit 0
+  PASS  build-help  exit 0
+  PASS  build-usage  exit 2
+  PASS  edit  exit 0
+  SKIP  inspect  atom.broker not checked out (dependency)
+  PASS  nrepl-help  exit 0
+  PASS  vs-repl-help  exit 0
+  PASS  vs-aot-help  exit 0
+  PASS  vs-aot-toolchain-id  exit 0
+  PASS  vs-aot-build-eval-any  exit 0
+  PASS  vs-load-help  usage printed
