@@ -475,7 +475,20 @@ The knobs keep VSv1's names: the slab directory `cachePath` (`--cache-path` / `V
 ### The working set: what stays resident under a bound, and where a policy's exception goes
 
 `(vs.tier/working-set! bytes)` installs the working-set policy in the read rows: one row entry in 4,096 runs it, at the
-row's ENTRY (after the row's arguments were evaluated), never inside a page-fault serve, one run at a time. Under
+row's ENTRY (after the row's arguments were evaluated), never inside a page-fault serve, one run at a time.
+
+**In a program with units the policy runs AT REST (2026-12-05).** While any thread has a unit open (`rt-unit-begin`: a
+request of `vs.base.http-server/serve`, an event of `vs.http.net`, a mesh task) no row runs it; the `rt-unit-end` that
+leaves no unit open on any thread runs it, after its toss, in a unit of its own (program_runtime.vs
+`pm_policy_at_rest`, kernel `tally_units_open`). The reason, measured: the hold ledger the bullets below describe is
+deleted (memory-model.md, the ledger row) — a value a map, an atom or an argument map stores holds no region, only a
+let / loop binding does — so a policy run inside a request evicted pages the request still read through its maps
+(chat01's recorded Durable Object turns replayed through `aegis.broker.main/handle` under a 4-region bound: the second
+pass's first cas-root refused `claim/foreign-block`; at rest the same three passes answer every turn as the unbounded run
+does, at most 4 adopted pages resident). At rest no frame holds anything. A unit's own adoptions are
+not bounded inside it: the bound holds between units. A program that opens no unit keeps the read-row tick, with the
+exposure the ledger's deletion left. The bullets below describe the ledger-era build and are history where they name
+the ledger. Under
 `vs-eve-host --cache-path` (`:file`) eviction drops a region's pages and the next access refaults them at the same
 address, so nothing a program holds moves. Everywhere else (`:memory`) the policy evicts ADOPTED pages and the kernel
 reuses their regions for later adoptions, gated by retire.vs's epochs (`retire_begin_read` / `retire_end_read`): a region
