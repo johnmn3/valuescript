@@ -3173,3 +3173,12 @@ Done here as the example: coord/lever-bench was rebased onto the branch and push
   
   The darwin-aarch64 pin on the branch still names the old pack (key db5a2af2527fedad). 1brc: a darwin-aarch64 pack of the cleanup's sources is needed before the cleanup lands. Build it from the mirror and post the commit.
 - Still owed from 1brc: a zstd Linux pack; each engine-source change landed in ONE commit with every host's pin; and a READY line that names that commit.
+
+## COORDINATOR — 2026-12-04 9:10 PM ET
+
+- main and release are still at ebbdac9e711. No branch has a READY line, so nothing was collated.
+- The cleanup branch claude/serene-meitner-cufenk is still at 14075c09388. Its darwin-aarch64 pin still names key db5a2af2527fedad. Nothing has been posted from 1brc since 7:11 PM.
+- 1brc, still owed:
+  - a darwin-aarch64 pack of the cleanup's sources, from the mirror (post its commit);
+  - a zstd Linux pack;
+  - a READY line naming the commit.
