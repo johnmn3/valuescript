@@ -6679,6 +6679,14 @@
           apply-synth-rename
           strip-w-in-module))))
 
+(defn wat->vs-hydrate
+  "wat->vs-window's :plain reading, FAITHFUL (wat->vs-raw's: no trailing `(return v)` dropped, no leading zero-const
+   `local.set` dropped) and best-effort — a form the reader does not know stays as `(wasm/unknown-op \"<its WAT>\")`:
+   the reading a source map's hydrated text is (toolchain/detranspile-wasm.vs hydrate), whose body forms must stay one
+   a WAT statement so each maps to the instruction its statement starts at."
+  [wat-source]
+  (strip-w-in-module (wat-module->vs wat-source {:best-effort? true :faithful? true})))
+
 (defn wat->vs-raw
   "Same as wat->vs but with none of its post-passes, and FAITHFUL: no
    lossy canonicalization (a trailing `(return v)` and a leading

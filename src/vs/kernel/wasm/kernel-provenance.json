@@ -1,16 +1,16 @@
 {
  "kernelLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "Release 3 (perf-C, 2026-11-30 11:21-11:52 PM ET, `vs build <tree> --kernel --land <work> 98a8812fa5c8` on perfc/land-pair-r3): toolchain/vs-build.vs sets KERNEL_KEYSTREAM=1 on its scripts/kernel-rebuild invocation, in a fresh KERNEL_REBUILD_DIR (<work>/krb), window 160; kernel.wasm aea4222c47bfcf54"
+  "evidence": "kmem landing (2026-12-05 1:08:42-2:02:16 PM ET, `vs build --land .work/land-kmem c3e865e49c6 --kernel` on land/kmem; docs/receipts/2026-12-05-kmem-landing/land.txt): toolchain/vs-build.vs sets KERNEL_KEYSTREAM=1 on its scripts/kernel-rebuild invocation, in a fresh KERNEL_REBUILD_DIR (<work>/krb), window 160; 241 s (STEP krb 1:41:28-1:45:29 PM ET); kernel.wasm adfb8e1fdf03c637"
  },
  "templateLeg": {
   "KERNEL_KEYSTREAM": 1,
-  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1 on vs build's link, no cut step): kernel.wasm sha aea4222c47bfcf54"
+  "evidence": "byform-link's own template over this kernel (KERNEL_KEYSTREAM=1 on vs build's link, no cut step): kernel.wasm sha adfb8e1fdf03c637; linked byform.wasm d551488e3687b0ab"
  },
  "census": {
   "ks_lowered": true,
   "mode": "K1",
-  "evidence": "vs build's census before the link — wasm-objdump -x -j Export kernel.wasm and runtime.wasm: ks_lowered present in both (its line: 'kernel K1 aea4222c47bfcf54 404592 B · runtime K1 cba89232d69736b6 (census ks_lowered: both)')"
+  "evidence": "vs build's census before the link, wasm-objdump -x -j Export (wabt 1.0.39) on kernel.wasm and runtime.wasm: ks_lowered present in both (its line: 'kernel K1 adfb8e1fdf03c637 405720 B · runtime K1 cba89232d69736b6 (census ks_lowered: both)')"
  },
  "runtimeLeg": {
   "KERNEL_KEYSTREAM": 1,
@@ -19,15 +19,15 @@
  "kernel": {
   "builtFrom": {
    "method": "scripts/kernel-rebuild with KERNEL_KEYSTREAM=1 in a fresh rebuild dir, window 160 (run by vs build --kernel)",
-   "sources": "the kernel sources of main 7895821ccc81 (perfc/land-kernel-next; wave 8 perf, the kernel pair's six parts): xxhash.vs + thread_word.vs — xxh3's workspace as one per-thread block (ThreadUnsafe_THW_XXH_WS); hamt.vs + thread_word.vs — hm_assoc_off's three staging blocks as one per-thread block (ThreadUnsafe_THW_HMA_SCRATCH); digest_module.vs. (program_runtime.vs — the in-frame view pass dvw_*, THE INLINER's hof and closure calls, the one-shot map literal — is a port module of the link's template, not of kernel.wasm.)"
+   "sources": "the kernel sources of claude/amazing-dijkstra-uj6ahi c3e865e49c6 (unit/kmem, 2db3917f477): tally.vs — a unit's binaries (BINARY CID) and exact numbers ('bign' 'rato' 'bdec', by typekey) are freeable leaves of tl_freeable / tl_edges, and tally_units_open is exported; eve.vs — a comment. (program_runtime.vs — rt-kstat-free frees only an unheld receipt (tally_count = -1), pm_tick does not run the policy inside an open unit, pm_unit_end runs it at rest (pm_policy_at_rest) — is a port module of the link's template, not of kernel.wasm; its records are re-minted in 73b705fa1ef.)"
   },
-  "bytes": 404592,
+  "bytes": 405720,
   "file": "src/vs/kernel/wasm/kernel.wasm",
-  "sha256": "aea4222c47bfcf5432cecad893f6a9060d272cf30b8311ed6ff4f0143c11616b",
+  "sha256": "adfb8e1fdf03c637a7a2ff50930ac7a9a689a05b37c2aa368a1b29d554a30074",
   "replaces": {
-   "sha256": "b131cc7434c28290f411ff588f6002f928e80bdd6031a0b28016975ae466db9b (CP28's kernel, shipped by every landing from 2026-11-26 to the pair relink of 20bed3a3619)"
+   "sha256": "84f2f6a7dda4a96b71d1189c8a20618209e539baad3331ba2d4c0e4bbb2b51c0 (the kernel of the pair landed in 8ad17c6012a; this file's previous text named aea4222c47bfcf54, Release 3's, and was not re-written by the landings between)"
   },
-  "verified": "the landing's own SPEED-GATE (new fa6ad04c38609363 25.04 s · previous 9294ea75bffbbb6e 24.72 s · ratio 1.01, tolerance 1.036: PASS) and named tests (perfc/coordinator-updates UPDATES.md, Release 3, perf-C's COLLATED entry); the same kernel bytes were built three times today from these sources (perfc/kernel-next's two builds and this one)"
+  "verified": "the landing's own SPEED-GATE (new d551488e3687b0ab 9.00 s · previous c915a49c0dd7be69 8.73 s · ratio 1.03, tolerance 1.036: PASS), UNRESOLVED-CALLEES CLEAN, and the named tests (docs/receipts/2026-12-05-kmem-landing/)"
  },
  "runtime": {
   "file": "src/vs/kernel/wasm/runtime.wasm",
