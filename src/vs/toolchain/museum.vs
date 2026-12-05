@@ -25,7 +25,7 @@
 (def statuses (into (vec (repeat 14 200)) [201 204 301 302 304 400 403 404 404 500]))
 (def seeds {"brc" 1 "sales" 2 "log" 3 "words" 4})
 
-(defn lcg "gen.py's Lcg(seed): a one-cell state" [seed] (let [a (make-array 1)] (aset a 0 seed) a))
+(defn lcg "gen.py's Lcg(seed): a one-cell state" [seed] (let [a (vs.core/make-array 1)] (vs.core/aset a 0 seed) a))
 
 (defn draw!
   "gen.py Lcg.next(k): x <- (x * 1103515245 + 12345) mod 2^31, then (x >> 8) mod k. The product is taken in two halves
@@ -34,11 +34,11 @@
    its brc s input hashed e7658647e1ef0543 on both VS and the JVM, refs.tsv dae15b5a9f705e97), where a product below
    2^47 is exact (13623643882861110 printed exactly)"
   [r k]
-  (let [x (aget r 0)
+  (let [x (vs.core/aget r 0)
         lo (* x 20077)
         hi (mod (* x 16838) 32768)
         x (mod (+ lo (* hi 65536) 12345) 2147483648)]
-    (aset r 0 x)
+    (vs.core/aset r 0 x)
     (mod (quot x 256) k)))
 
 (defn word
@@ -84,8 +84,8 @@
   "the bytes gen.py KIND N writes: N lines of KIND (brc · sales · log · words); nil for an unknown kind"
   [kind n]
   (when-let [seed (get seeds kind)]
-    (let [r (lcg seed) t (tables r) out (make-array n)]
-      (loop [i 0] (when (< i n) (aset out i (line! kind r t)) (recur (inc i))))
+    (let [r (lcg seed) t (tables r) out (vs.core/make-array n)]
+      (loop [i 0] (when (< i n) (vs.core/aset out i (line! kind r t)) (recur (inc i))))
       (apply str out))))
 
 ;; ── THE MANIFEST, THE REFS ──────────────────────────────────────────────────────────────────────────────────────────

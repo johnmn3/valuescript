@@ -335,7 +335,7 @@
                   p (+ (wasm/leb-end s (+ p 1)) 1)
                   n (wasm/uleb s p)
                   p (wasm/leb-end s p)]
-              (dotimes [k n] (aset mem (+ off k) (.charCodeAt s (+ p k))))
+              (dotimes [k n] (vs.core/aset mem (+ off k) (.charCodeAt s (+ p k))))
               (recur (inc i) (+ p n)))))))
     (reset! (:mem inst) mem)
     mem))
@@ -343,16 +343,16 @@
 (defn- mem-of [inst] (or @(:mem inst) (init-memory! inst)))
 
 (defn- load32 [mem a]
-  (wrap32 (+ (aget mem a) (* 256 (aget mem (+ a 1))) (* 65536 (aget mem (+ a 2)))
-             (* 16777216 (aget mem (+ a 3))))))
+  (wrap32 (+ (vs.core/aget mem a) (* 256 (vs.core/aget mem (+ a 1))) (* 65536 (vs.core/aget mem (+ a 2)))
+             (* 16777216 (vs.core/aget mem (+ a 3))))))
 
 (defn- store32! [mem a v]
   (let [v (u32 v)]
-    (aset mem a (rem v 256)) (aset mem (+ a 1) (rem (quot v 256) 256))
-    (aset mem (+ a 2) (rem (quot v 65536) 256)) (aset mem (+ a 3) (quot v 16777216))))
+    (vs.core/aset mem a (rem v 256)) (vs.core/aset mem (+ a 1) (rem (quot v 256) 256))
+    (vs.core/aset mem (+ a 2) (rem (quot v 65536) 256)) (vs.core/aset mem (+ a 3) (quot v 16777216))))
 
 (defn- mem-text [mem a n]
-  (apply str (map (fn [k] (b/byte-str (aget mem (+ a k)))) (range n))))
+  (apply str (map (fn [k] (b/byte-str (vs.core/aget mem (+ a k)))) (range n))))
 
 (def ^:private import-field
   {"wasi:clocks/wall-clock" :wall-clock
@@ -459,10 +459,10 @@
             (recur (memarg-end s q) (conj (pop stack) (load32 (mem-of inst) a)) locals))
           (= op 0x2d)                                     ;; i32.load8_u
           (let [a (+ (u32 (peek stack)) (memarg-offset s q))]
-            (recur (memarg-end s q) (conj (pop stack) (aget (mem-of inst) a)) locals))
+            (recur (memarg-end s q) (conj (pop stack) (vs.core/aget (mem-of inst) a)) locals))
           (or (= op 0x36) (= op 0x3a))                    ;; i32.store / i32.store8
           (let [v (peek stack) st (pop stack) a (+ (u32 (peek st)) (memarg-offset s q))]
-            (if (= op 0x36) (store32! (mem-of inst) a v) (aset (mem-of inst) a (rem (u32 v) 256)))
+            (if (= op 0x36) (store32! (mem-of inst) a v) (vs.core/aset (mem-of inst) a (rem (u32 v) 256)))
             (recur (memarg-end s q) (pop st) locals))
           (= op 0x10)
           (let [g (wasm/uleb s q)
@@ -481,8 +481,8 @@
     (loop [i 0]
       (when (< i (:nexports m))
         (let [o (* 6 i)]
-          (if (and (= 0 (aget ex (+ o 2))) (= nam (.slice s (aget ex o) (aget ex (+ o 1)))))
-            (aget ex (+ o 3))
+          (if (and (= 0 (vs.core/aget ex (+ o 2))) (= nam (.slice s (vs.core/aget ex o) (vs.core/aget ex (+ o 1)))))
+            (vs.core/aget ex (+ o 3))
             (recur (inc i))))))))
 
 (defn run-leg!

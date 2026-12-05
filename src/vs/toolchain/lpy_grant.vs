@@ -263,7 +263,7 @@
   "type index t of a parsed module m -> [params-valtypes results-valtypes]"
   [m t]
   (let [s (:bytes m)
-        start (aget (:types m) (* 2 t))
+        start (vs.core/aget (:types m) (* 2 t))
         p (+ start 1)
         np (wasm/uleb s p)
         qp (wasm/leb-end s p)

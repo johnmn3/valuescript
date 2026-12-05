@@ -17,9 +17,9 @@
 ;; ── CRC-32 (ZIP / IEEE 802.3: poly 0xEDB88320, init and xorout 0xFFFFFFFF) ──
 
 (def ^:private crc-table
-  (let [a (make-array 256)]
+  (let [a (vs.core/make-array 256)]
     (dotimes [n 256]
-      (aset a n
+      (vs.core/aset a n
             (loop [c n k 0]
               (if (= k 8)
                 (bit-and c 4294967295)
@@ -44,7 +44,7 @@
       (if (= i n)
         (as-u32 (bit-xor c 4294967295))
         (let [idx (bit-and (bit-xor c (.charCodeAt s i)) 255)
-              c (bit-xor (unsigned-bit-shift-right c 8) (aget crc-table idx))]
+              c (bit-xor (unsigned-bit-shift-right c 8) (vs.core/aget crc-table idx))]
           (recur (inc i) (as-u32 c)))))))
 
 (defn- u16-bytes [v]
