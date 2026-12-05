@@ -7,11 +7,10 @@
    :sql-exec    java.sql (cohost.sql behind cohost.shim) over the host's SQL family: vs.host/sql-exec, the native
                 host's SQLite (VS_HOST_SQL; an in-memory database by default), a Durable Object's storage.
    :http-serve  cohost.ring's server leaf over vs.http.net, the HTTP/1.x server VS writes over the host's net family
-                (the native host's sockets): (serve! {:port :host} handler) -> {:port :stop}; handler
-                {:method :url :headers :body} -> {:status :headers :body :body-as}. The server runs on its own thread
-                (a future), so the leaf answers once the socket listens, as eve.http-server/serve! does. Labeled
-                distances, each vs.http.net's today: one request a connection (HTTP/1.0 answers); :stop ends nothing
-                (the server serves until the bridge closes)."
+                (the native host's sockets): (serve! {:port :host} handler); handler {:method :url :headers :body} ->
+                {:status :headers :body :body-as}. Labeled distances: the server runs on the calling thread and the leaf
+                does not return (the bridge's loader runs one thread; see http-serve); one request a connection
+                (vs.http.net answers HTTP/1.0); :stop ends nothing."
   (:require [cohost.adapter :as adapter]
             [vs.host :as host]
             [vs.http.net :as hnet]
@@ -42,16 +41,21 @@
      :body (if (= :b64 (:body-as resp)) (b/from-b64 body) (str body))}))
 
 (defn http-serve
-  "cohost's :http-serve leaf: serves `handler` on vs.http.net from a thread of its own; {:port :stop} once listening"
+  "cohost's :http-serve leaf: serves `handler` on vs.http.net on the calling thread. A program reaches the host's
+   sockets only on the bridge's loader (vs-aot --host), whose program is one thread (`vs run`'s mesh serves no bridge:
+   src/vs/main/run.vs, build-run), so the server cannot be handed to a future: the leaf serves until the bridge closes
+   and does not return. A caller that starts the server and then waits (ring-jetty's :join? false, then a deref) waits
+   inside the server instead; what it serves is the same. :on-listen (fn [port]), when given, is called once the socket
+   listens."
   [opts handler]
-  (let [port (promise)]
-    (future
-      (hnet/serve (fn [req] (->net-response (handler (->leaf-request req))))
-                  {:host (get opts :host "127.0.0.1")
-                   :port (get opts :port 0)
-                   :on-listen (fn [p] (deliver port p))}))
-    {:port (deref port)
-     :stop (fn [] nil)}))
+  (hnet/serve (fn [req] (->net-response (handler (->leaf-request req))))
+              {:host (get opts :host "127.0.0.1")
+               :port (get opts :port 0)
+               :on-listen (fn [p]
+                            (println (str "cohost.ring: listening on " (get opts :host "127.0.0.1") ":" p))
+                            (when-let [f (:on-listen opts)] (f p)))})
+  {:port (get opts :port 0)
+   :stop (fn [] nil)})
 
 (defn install!
   "merges this namespace's leaves into the installed adapter; the merged adapter"

@@ -77,7 +77,20 @@ compile on the default core, every real app (compojure, selmer, instaparse defin
   across the setjmp try (CodeGenerator), synchronized methods without their monitor (`driver/sister/SyncMethods`), an
   interrupted wait not retaking its monitor and timed-out waiters swallowing a later notify (TObject), a stale
   `Fiber.exception` rethrown on the next resume, null `getenv`, missing `System.exit`, empty `Runtime.exit`, null
-  thread names. These patches are the sister's own; Track B's overlay does not carry them. The route from a VS program
+  thread names. These patches are the sister's own; Track B's overlay does not carry them. java.nio.channels (Selector,
+  SelectionKey, ServerSocketChannel, SocketChannel, the channel interfaces and exceptions, SelectorProvider) is the
+  sister's too, over the net family: a select parks its fiber on the pending accept/read rids and the selector's wakeup
+  rid (TVsBridge.awaitAny, one local rid through the await every socket wait takes). The probe passes 18/18 with it
+  (MEASURED 2026-12-05 1:41 PM ET, `.work/sis/probe/nio7.log`: a selector serves two channel clients; wakeup ends a
+  parked select in 20 ms). Two TeaVM C-target defects met on the way, neither fixed in TeaVM yet: (1) the register
+  allocator gave a lambda's captured ServerSocketChannel and the channel its accept returned one C local
+  (`teavm_local_4 = teavm_local_9` before configureBlocking), so the loop's next accept ran on a SocketChannel —
+  traps "uninitialized element" / "indirect call type mismatch" at the resume; the probe accepts through
+  `k.channel()` (as Jetty's own selector code does), which keeps the capture out of the loop; (2) after inlining, a
+  coroutine split merged an int loop variable with an object one (Selector.c: int assigned to `void*`, a clang error),
+  so awaitAny keeps no local across its park. Jetty on the sister meets both shapes: (1) is the producer fix it needs.
+  The route from a VS program
+
   to the sister is NOT wired yet: cohost's VS adapter leaves `:native-ctor`/`:native-static` nil, so a Java call
   outside the shims ends at "not available on this host" (shim.cljc).
 

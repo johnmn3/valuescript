@@ -47,6 +47,8 @@ public final class TVsBridge {
     private static int nextRid = 1;
     private static final Map<Integer, Parked> parked = new HashMap<>();
     private static final Map<Integer, Object> early = new HashMap<>();
+    // a rid an awaitAny watches -> its group: {the local rid its fiber parks on, the rids it watches}
+    private static final Map<Integer, int[]> watch = new HashMap<>();
     private static final StringBuilder line = new StringBuilder();
     private static final byte[] chunk = new byte[65536];
     private static boolean installed;
@@ -162,6 +164,83 @@ public final class TVsBridge {
         }
     }
 
+    // ── many requests at once (java.nio.channels' Selector) ──
+
+    /** has rid an answer no await took yet? */
+    public static boolean answered(int rid) {
+        return early.containsKey(rid);
+    }
+
+    /** takes rid's waiting answer: the value, a Failure, or null when none came yet */
+    public static Object take(int rid) {
+        return early.remove(rid);
+    }
+
+    /** a rid no frame carries, answered only by post: a selector's wakeup */
+    public static int localRid() {
+        install();
+        return nextRid++;
+    }
+
+    /** answers rid here, as the host would: its waiter resumes, or the answer waits for take */
+    public static void post(int rid, Object v) {
+        answer(rid, v);
+    }
+
+    /**
+     * Parks the calling fiber until one of rids has an answer or timeoutMillis passes (0: no limit; < 0: does not
+     * park). The answers stay waiting for take. -> true when one has an answer. The fiber parks on one local rid
+     * through await, the path every socket wait takes: each watched rid names its group {the parked rid, the watched rids},
+     * and answer() drops the group and wakes the waiter. No local but the park's own lives across the park (the C
+     * target's coroutine split merged an int loop variable there with an object one: Selector.c failed to compile).
+     */
+    public static boolean awaitAny(int[] rids, long timeoutMillis) {
+        if (anyAnswered(rids)) {
+            return true;
+        }
+        if (timeoutMillis < 0 || rids.length == 0 && timeoutMillis == 0) {
+            return false;
+        }
+        return (timeoutMillis > 0 ? awaitTimed(watchGroup(rids), timeoutMillis) : await(watchGroup(rids))) != TIMED_OUT;
+    }
+
+    private static boolean anyAnswered(int[] rids) {
+        for (int r : rids) {
+            if (early.containsKey(r)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** a local rid, watched by each of rids; -> it */
+    private static int watchGroup(int[] rids) {
+        int[] g = new int[rids.length + 1];
+        g[0] = localRid();
+        for (int i = 0; i < rids.length; i++) {
+            g[i + 1] = rids[i];
+            watch.put(rids[i], g);
+        }
+        return g[0];
+    }
+
+    /** rid has its answer: the group watching it is dropped, and its waiter, while parked, wakes */
+    private static void wake(int rid) {
+        int[] g = watch.remove(rid);
+        if (g == null) {
+            return;
+        }
+        for (int i = 1; i < g.length; i++) {
+            if (watch.get(g[i]) == g) {
+                watch.remove(g[i]);
+            }
+        }
+        if (parked.containsKey(g[0])) {
+            answer(g[0], Boolean.TRUE);
+        }
+    }
+
+
     /** request, then await: the value, or throws the host's failure as an IOException */
     public static Object call(String family, String verb, Object... args) throws java.io.IOException {
         Object v = await(request(family, verb, args));
@@ -220,6 +299,7 @@ public final class TVsBridge {
         Parked p = parked.remove(rid);
         if (p == null) {
             early.put(rid, v);
+            wake(rid);
             return;
         }
         if (p.timer >= 0) {
