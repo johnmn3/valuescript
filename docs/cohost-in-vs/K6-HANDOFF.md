@@ -76,3 +76,7 @@ its closure: records, mint, session-start, byform-link/land tools); (d) the rest
   `src/engine/aot/out/pin.unpacked`, run with `VS_UPGRADE=1` so bin/vs does not fetch the pinned pack over it.
 - One build per unit; heavy jobs alone in the background with a log. Native only for proofs/benches.
 - Scratch from this session (`/tmp/claude-0/s/223034908747/scratchpad/`: gen/, k6b/, ea/) does not survive the box.
+- MEASURED at handoff (2026-12-05 ~10:45 PM ET 12-04): `bin/vs compile toolchain/eval-any.vs` on the rebased tree
+  exited 75 after 1,297 s — the cached front could not rebuild itself over the rebased sources ("the front was not
+  rebuilt"), so no eval-any module exists yet. Start with the gen1 bootstrap (`VS_CORE=vs VS_UPGRADE=1 bin/vs
+  --version`), then compile eval-any.
