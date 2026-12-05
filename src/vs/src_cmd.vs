@@ -30,7 +30,7 @@
 ;; the evaluator (vs.src-eval; nil in the program without it), :work the launcher's scratch directory — and answers
 ;; the exit code: 0 done · 1 usage, or nothing to do (src_cmd.js's 1s) · 2 the edit or read failed · 100 the
 ;; launcher must index the files listed in <work>/stale first (more source than one process parses).
-(ns vs.src-cmd {:vs/lang true}
+(ns vs.src-cmd
   (:require [clojure.string :as str]
             [vs.cst :as cst]
             [vs.src-api :as api]
@@ -66,16 +66,16 @@
    than the registry's budget and a launcher is there to index them (:work), in which case it throws index-needed.
    Answers their keys, in order"
   [reg files ctx]
-  (let [stale (make-array 0)
-        keys (make-array (count files))]
+  (let [stale (vs.core/make-array 0)
+        keys (vs.core/make-array (count files))]
     (doseq [[i f] (map-indexed vector files)]
       (let [k (api/load-cached! reg f)]
-        (if (nil? k) (conj! stale i) (aset keys i k))))
+        (if (nil? k) (vs.core/conj! stale i) (vs.core/aset keys i k))))
     (let [total (reduce + 0 (map (fn [i] (let [s (api/stat (nth files i))] (if (nil? s) 0 (:size s)))) (vec stale)))]
-      (if (and (not (nil? (:work ctx))) (> (alength stale) 1) (> total (:budget reg)))
+      (if (and (not (nil? (:work ctx))) (> (vs.core/alength stale) 1) (> total (:budget reg)))
         (throw (-index-needed (vec (map (fn [i] (nth files i)) (vec stale)))))
         nil)
-      (doseq [i (vec stale)] (aset keys i (api/load-file! reg (nth files i))))
+      (doseq [i (vec stale)] (vs.core/aset keys i (api/load-file! reg (nth files i))))
       (vec keys))))
 
 (defn -search-keys
@@ -127,11 +127,11 @@
   "s as a JSON string literal, as JSON.stringify writes one: \" \\ and the control characters escaped (\\b \\f \\n
    \\r \\t, else \\u00xx), every other byte as it is"
   [s]
-  (let [out (make-array 0) n (.-length s)]
-    (conj! out "\"")
+  (let [out (vs.core/make-array 0) n (.-length s)]
+    (vs.core/conj! out "\"")
     (loop [i 0 run 0]
       (if (>= i n)
-        (do (conj! out (.slice s run n)) (conj! out "\"") (api/-join out))
+        (do (vs.core/conj! out (.slice s run n)) (vs.core/conj! out "\"") (api/-join out))
         (let [c (.charCodeAt s i)
               rep (cond (= c 34) "\\\"" (= c 92) "\\\\" (= c 10) "\\n" (= c 13) "\\r" (= c 9) "\\t"
                         (= c 8) "\\b" (= c 12) "\\f"
@@ -139,7 +139,7 @@
                         :else nil)]
           (if (nil? rep)
             (recur (inc i) run)
-            (do (conj! out (.slice s run i)) (conj! out rep) (recur (inc i) (inc i)))))))))
+            (do (vs.core/conj! out (.slice s run i)) (vs.core/conj! out rep) (recur (inc i) (inc i)))))))))
 
 (defn -cmd-read
   "list (no name) or read; json? — src_cmd.js's --json: the list as [{name, kind}…] (vs.cst/list-defs-with-kind),
@@ -235,11 +235,11 @@
         (-out! ctx "")
         (-out! ctx (str (or (:ns e) (api/ns-from-path rel)) " (" rel ")"))
         (loop [i 0]
-          (if (< i (alength rows))
-            (let [r (aget rows i) arity (aget r 6) doc (aget r 7)]
-              (-out! ctx (str "  " (aget r 0) " " (aget r 1)
+          (if (< i (vs.core/alength rows))
+            (let [r (vs.core/aget rows i) arity (vs.core/aget r 6) doc (vs.core/aget r 7)]
+              (-out! ctx (str "  " (vs.core/aget r 0) " " (vs.core/aget r 1)
                               (if (= arity "~") "" (str " [" arity "]"))
-                              "  :" (aget r 5)
+                              "  :" (vs.core/aget r 5)
                               (if (or (nil? doc) (= doc "")) "" (str "  \"" (api/-u16-prefix doc 60) "\""))))
               (recur (inc i)))
             nil))))
@@ -400,7 +400,7 @@
         1)
       :else
       (let [anchor (nth args 0)
-            slash (.lastIndexOf anchor "/")
+            slash (loop [j (dec (.-length anchor))] (if (= 47 (.charCodeAt anchor j)) j (recur (dec j))))   ;; a byte index (.slice); one exists
             nsn (.slice anchor 0 slash)
             dname (.slice anchor (inc slash))
             targets (vec (drop 2 before))

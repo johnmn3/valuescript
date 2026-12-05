@@ -11,10 +11,10 @@
    answer null: there is no other implementation to fall back to. The
    `memory` argument is accepted and unused. Root-region probes live in
    kernel/wasm/enc_probe.vs. This namespace holds NO marshaling and no
-   logic beyond that check." {:vs/lang true})
+   logic beyond that check.")
 
 (defn- -kernel-carries? [kx probe]
-  (js/Boolean (and (js/Boolean kx) (js/Object.is (js/typeof (aget kx probe)) "function"))))
+  (js/Boolean (and (js/Boolean kx) (js/Object.is (js/typeof (vs.core/aget kx probe)) "function"))))
 
 ;; the kernel's own exports when it carries the bodies; THROWS otherwise
 ;; (there is no other implementation, so a silent null would be a wrong answer)
