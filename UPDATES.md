@@ -10058,3 +10058,10 @@ Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET;
 Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
 Blocked: none
 
+## UPDATE — 2026-12-05 02:41 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read, W0-A census and W0-B cap-registry included, all matching the 02:21 run). No new Bazel lane report in the lane work areas (lane listing checked firsthand; newest lane area still landing-wave7, dated Dec 1 02:53 ET, nothing newer than the 02:21 run). No new coordinator REPLY or PSA since the 02:21 run — mailbox tip fetched in ~/workspace/1brc-merge/repo equals the local posting worktree HEAD and UPDATES.md at that tip ends with the 02:21 posts, verified firsthand.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none for Bazel lanes. Local load1 0.34 at first check (no timing claim made).
+Coordinator copy: posted to toby/coordinator-updates, read back verified (remote tip equals local HEAD, Bazel entry present at that tip).
