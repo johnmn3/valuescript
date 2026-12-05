@@ -1,0 +1,127 @@
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * The sister's thread and socket probe (src/engine/sister-c): real fibers interleave (sleep), a monitor hands off
+ * (wait/notify), and an echo server and a client in this one program talk over a real TCP socket through the native
+ * host. Each claim prints one PROBE line; the last line is PROBE ok or the first failure.
+ */
+public final class SisterProbe {
+    static final StringBuilder order = new StringBuilder();
+    static final Object lock = new Object();
+    static boolean ready;
+
+    public static void main(String[] args) throws Exception {
+        // 1. two threads sleeping interleave by their deadlines
+        Thread a = new Thread(() -> { nap(30); mark("a"); });
+        Thread b = new Thread(() -> { nap(10); mark("b"); });
+        long t0 = System.currentTimeMillis();
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        long dt = System.currentTimeMillis() - t0;
+        check("sleep interleaves by deadline (order " + order + ", " + dt + " ms)", order.toString().equals("ba") && dt >= 30);
+
+        // 2. wait/notify hands a monitor between fibers
+        Thread waiter = new Thread(() -> {
+            synchronized (lock) {
+                while (!ready) {
+                    try {
+                        lock.wait();
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                }
+                mark("w");
+            }
+        });
+        waiter.start();
+        nap(5);
+        synchronized (lock) {
+            ready = true;
+            lock.notifyAll();
+        }
+        waiter.join();
+        check("wait/notify hands off (order " + order + ")", order.toString().equals("baw"));
+
+        // 3. an echo server thread and a client: a real TCP round trip through the host
+        ServerSocket server = new ServerSocket(0);
+        int port = server.getLocalPort();
+        check("listen on an ephemeral port (" + port + ")", port > 0);
+        Thread srv = new Thread(() -> {
+            try (Socket c = server.accept()) {
+                InputStream in = c.getInputStream();
+                OutputStream out = c.getOutputStream();
+                byte[] buf = new byte[256];
+                int n = in.read(buf, 0, buf.length);
+                out.write(("echo:" + new String(buf, 0, n, StandardCharsets.UTF_8)).getBytes(StandardCharsets.UTF_8));
+                out.flush();
+            } catch (Exception e) {
+                System.out.println("PROBE server failed: " + e);
+            }
+        });
+        srv.start();
+        Thread ticker = new Thread(() -> { nap(1); mark("t"); });   // a timer while the sockets wait
+        ticker.start();
+        try (Socket c = new Socket("127.0.0.1", port)) {
+            c.getOutputStream().write("hello".getBytes(StandardCharsets.UTF_8));
+            byte[] buf = new byte[256];
+            int n = c.getInputStream().read(buf, 0, buf.length);
+            String got = new String(buf, 0, n, StandardCharsets.UTF_8);
+            check("TCP echo round trip (" + got + ")", got.equals("echo:hello"));
+        }
+        srv.join();
+        ticker.join();
+        check("a timer fired while fibers waited on sockets (order " + order + ")", order.toString().contains("t"));
+
+        // 4. a read times out by its socket timeout
+        Thread srv2 = new Thread(() -> {
+            try (Socket c = server.accept()) {
+                nap(200);
+            } catch (Exception e) {
+                System.out.println("PROBE server2 failed: " + e);
+            }
+        });
+        srv2.start();
+        try (Socket c = new Socket("127.0.0.1", port)) {
+            c.setSoTimeout(50);
+            long r0 = System.currentTimeMillis();
+            boolean timedOut = false;
+            try {
+                c.getInputStream().read(new byte[8], 0, 8);
+            } catch (java.net.SocketTimeoutException e) {
+                timedOut = true;
+            }
+            long rd = System.currentTimeMillis() - r0;
+            check("setSoTimeout(50) read times out (" + rd + " ms)", timedOut && rd >= 50 && rd < 200);
+        }
+        srv2.join();
+        server.close();
+        System.out.println(failures == 0 ? "PROBE ok" : "PROBE FAIL " + failures);
+    }
+
+    static int failures;
+
+    static void check(String what, boolean ok) {
+        System.out.println("PROBE " + (ok ? "pass " : "FAIL ") + what);
+        if (!ok) {
+            failures++;
+        }
+    }
+
+    static synchronized void mark(String s) {
+        order.append(s);
+    }
+
+    static void nap(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
