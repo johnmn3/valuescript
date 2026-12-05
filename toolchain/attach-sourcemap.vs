@@ -27,7 +27,8 @@
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sourcemap :as sm]
-            [vs.file :as file]))
+            [vs.file :as file]
+            [System :as System]))
 
 (defn- refuse [msg] (println (str "attach-sourcemap: " msg)) (System/exit 1))
 
