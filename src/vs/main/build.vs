@@ -1022,11 +1022,11 @@
                          (fs/write-file (str d "/h" i ".vs") "") (fs/write-file (str d "/h" i ".idx") "")
                          false))))
         start (fn [i] (h/proc-spawn [(aot ctx) "--dir" "/::/" tool "hydrate" (str (w i) ".wat") (str (w i) ".l") (str d "/h" i ".vs") (str d "/h" i ".idx")]
-                                    {:out :file :out-file (str (w i) ".log") :err :file :err-file (str (w i) ".log") :in :null}))
+                                    {:out :file :out-file (str (w i) ".log") :err :file :err-file (str (w i) ".err") :in :null}))
         done! (fn [i rc]
                 (let [ok (and (= rc 0) (fs/file? (str d "/h" i ".vs")) (fs/file? (str d "/h" i ".idx")))]
                   (when-not ok
-                    (errln! ctx (str "vs: compile: hydrated window " i " not read: " (cut160 (tail-line (fs/read-text (str (w i) ".log"))))))
+                    (errln! ctx (str "vs: compile: hydrated window " i " not read: " (cut160 (tail-line (str (fs/read-text (str (w i) ".log")) (fs/read-text (str (w i) ".err")))))))
                     (fs/write-file (str d "/h" i ".vs") "") (fs/write-file (str d "/h" i ".idx") ""))
                   (fs/unlink (str (w i) ".wat"))
                   ok))]
