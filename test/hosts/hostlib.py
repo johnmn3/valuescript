@@ -57,15 +57,19 @@ def progs(host):
 
 
 def _build_hash(files):
-    """the hex digest of `files` (each named and hashed), the vs.* sources a program can reach under src/vs and the
-    builder — the one `vs` compiles with: VALUESCRIPT_PATH when set, else the committed valuescript.wasm (the round-2
-    audit's nit: a VALUESCRIPT_PATH compile could be served the committed builder's result)"""
+    """the hex digest of `files` (each named and hashed), the sources a program can reach — every library root the
+    launcher resolves a namespace from: src/ (vs.*, cljs-thread, clojure.*, java.*, …) and vendor/ (eve, reagami, …) —
+    and the builder — the one `vs` compiles with: VALUESCRIPT_PATH when set, else the committed valuescript.wasm (the
+    round-2 audit's nit: a VALUESCRIPT_PATH compile could be served the committed builder's result). MEASURED before
+    (2026-12-05): the hash read src/vs's .vs alone, so an edit of vendor/eve's eve.dom was served the compile cached
+    before it"""
     import hashlib
     h = hashlib.sha256()
     files = list(files)
-    for root, dirs, fs in os.walk(os.path.join(VSROOT, "src", "vs")):
-        dirs[:] = [d for d in dirs if d not in ("kernel", "toolchain")]
-        files += [os.path.join(root, f) for f in sorted(fs) if f.endswith(".vs")]
+    for top in ("src", "vendor"):
+        for root, dirs, fs in os.walk(os.path.join(VSROOT, top)):
+            dirs[:] = sorted(d for d in dirs if d not in ("kernel", "toolchain", "engine", "node_modules"))
+            files += [os.path.join(root, f) for f in sorted(fs) if f.endswith((".vs", ".cljc", ".cljs", ".clj"))]
     files.append(os.environ.get("VALUESCRIPT_PATH") or os.path.join(VSROOT, "src", "vs", "kernel", "wasm", "valuescript.wasm"))
     for f in files:
         h.update(f.encode() + b"\0" + hashlib.sha256(open(f, "rb").read()).digest())
@@ -286,3 +290,87 @@ def http(port, path, method="GET", body=None, headers=None, timeout=60):
     h = {k.lower(): v for k, v in r.getheaders()}
     c.close()
     return r.status, h, data
+
+
+class WsClient:
+    """a minimal RFC 6455 client (python3 standard library only) on 127.0.0.1:<port><path>: the upgrade, text frames out
+    (masked, as a client's must be) and in. status is the upgrade's HTTP status (101 when accepted); recv(timeout) is the
+    next text message, None on a timeout or a close (closed then holds the close code)"""
+
+    def __init__(self, port, path, timeout=30):
+        import base64
+        import socket
+        self.s = socket.create_connection(("127.0.0.1", port), timeout=timeout)
+        key = base64.b64encode(os.urandom(16)).decode()
+        self.s.sendall(("GET %s HTTP/1.1\r\nHost: 127.0.0.1:%d\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                        "Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\n\r\n" % (path, port, key)).encode())
+        head = b""
+        while b"\r\n\r\n" not in head:
+            c = self.s.recv(4096)
+            if not c:
+                break
+            head += c
+        head, _, self.buf = head.partition(b"\r\n\r\n")
+        line = head.split(b"\r\n", 1)[0].decode("latin-1")
+        self.status = int(line.split()[1]) if len(line.split()) > 1 else 0
+        self.closed = None
+
+    def send(self, text, op=1):
+        import struct
+        p = text.encode("utf-8") if isinstance(text, str) else text
+        mask = os.urandom(4)
+        n = len(p)
+        h = bytes([0x80 | op]) + (bytes([0x80 | n]) if n < 126 else bytes([0x80 | 126]) + struct.pack("!H", n) if n < 65536
+                                  else bytes([0x80 | 127]) + struct.pack("!Q", n))
+        self.s.sendall(h + mask + bytes(b ^ mask[i & 3] for i, b in enumerate(p)))
+
+    def _need(self, n, end):
+        import socket
+        while len(self.buf) < n:
+            left = end - time.monotonic()
+            if left <= 0:
+                return False
+            self.s.settimeout(left)
+            try:
+                c = self.s.recv(65536)
+            except socket.timeout:
+                return False
+            if not c:
+                return False
+            self.buf += c
+        return True
+
+    def recv(self, timeout=10):
+        import struct
+        end = time.monotonic() + timeout
+        while True:
+            if not self._need(2, end):
+                return None
+            op, n, o = self.buf[0] & 15, self.buf[1] & 127, 2
+            if n == 126:
+                if not self._need(4, end):
+                    return None
+                n, o = struct.unpack("!H", self.buf[2:4])[0], 4
+            elif n == 127:
+                if not self._need(10, end):
+                    return None
+                n, o = struct.unpack("!Q", self.buf[2:10])[0], 10
+            if not self._need(o + n, end):
+                return None
+            p, self.buf = self.buf[o:o + n], self.buf[o + n:]
+            if op == 8:
+                self.closed = struct.unpack("!H", p[:2])[0] if len(p) >= 2 else 1005
+                return None
+            if op == 9:
+                self.send(p, op=10)
+                continue
+            if op in (1, 2):
+                return p.decode("utf-8", "replace")
+
+    def close(self, code=1000):
+        import struct
+        try:
+            self.send(struct.pack("!H", code), op=8)
+            self.s.close()
+        except OSError:
+            pass

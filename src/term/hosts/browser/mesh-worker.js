@@ -7,12 +7,19 @@
 //   {t:'called', seq, exit}                       call `seq` ended in proc_exit(exit)
 //   {t:'called', seq, trap}                       call `seq` trapped or threw: the message, named
 //   {t:'out', fd, out}                            one fd_write's bytes (fd 1 or 2)
-// The WASI is the terminal page's (worker.js) with no ring: args and environ as the spawn gives them, fd 0 at its end,
-// fd 1/2 to the page (one message per fd_write), clocks, poll_oneoff over a clock (Atomics.wait on a private word — this
-// thread sleeps, the others run), the platform's entropy copied in, proc_exit. The filesystem family is present — a VS
-// artifact imports every one, so each must be callable — answering what the terminal page answers with no preopen:
-// EBADF, and ENOTCAPABLE for the mutations (so `slurp` throws).
+// The spawn message: {t:'spawn', module, memory, args, env, sab} — sab, when given, is fd 0's ring.
+// The WASI is the terminal page's (worker.js): args and environ as the spawn gives them; fd 0 the thread's ring when the
+// spawn gives one (mesh.js `mesh feed` writes it: the vs.host answers and events the mesh program routes to this thread),
+// else at its end; fd 1/2 to the page (one message per fd_write), clocks, poll_oneoff over the ring and a clock
+// (Atomics.wait — this thread sleeps, the others run), the platform's entropy copied in, proc_exit. The filesystem family
+// is present — a VS artifact imports every one, so each must be callable — answering what the terminal page answers with
+// no preopen: EBADF, and ENOTCAPABLE for the mutations (so `slurp` throws).
 let mem = null, inst = null, args = ['program'], env = [];
+let ctl = null, ring = null, SIZE = 0;                     // fd 0's ring (worker.js's layout), when the spawn gives one
+const avail = () => (ctl ? (Atomics.load(ctl, 0) - Atomics.load(ctl, 1)) | 0 : 0);
+const closed = () => !ctl || Atomics.load(ctl, 2) === 1;
+// wait for input: the write index read once, emptiness judged against it, the wait on that same value (worker.js waitInput)
+function waitInput(ms) { const s = Atomics.load(ctl, 0); if (((s - Atomics.load(ctl, 1)) | 0) === 0 && !closed()) Atomics.wait(ctl, 0, s, ms); }
 const EBADF = 8, ENOTCAPABLE = 76;
 const dv = () => new DataView(mem.buffer), u8 = () => new Uint8Array(mem.buffer);
 const enc = new TextEncoder();
@@ -30,7 +37,15 @@ const wasi = {
   path_create_directory: () => ENOTCAPABLE, path_unlink_file: () => ENOTCAPABLE,
   path_remove_directory: () => ENOTCAPABLE, path_rename: () => ENOTCAPABLE,
   fd_close: () => 0,
-  fd_read(fd, _iovs, _n, nread) { if (fd !== 0) return EBADF; dv().setUint32(nread, 0, true); return 0; },   // fd 0: at its end
+  fd_read(fd, iovs, n, nread) {
+    if (fd !== 0) return EBADF;
+    const v = dv(), m = u8(); let got = 0;
+    while (avail() === 0 && !closed()) waitInput(Infinity);
+    if (ctl) { let ri = Atomics.load(ctl, 1);
+      for (let i = 0; i < n; i++) { const p = v.getUint32(iovs + 8 * i, true), len = v.getUint32(iovs + 8 * i + 4, true);
+        for (let k = 0; k < len && avail() > 0; k++) { m[p + k] = ring[ri % SIZE]; ri = (ri + 1) | 0; Atomics.store(ctl, 1, ri); got++; } } }
+    v.setUint32(nread, got, true); return 0;   // 0 bytes: the end of input (no ring, or the ring closed and drained)
+  },
   fd_write(fd, iovs, n, nw) {
     if (fd !== 1 && fd !== 2) return EBADF;
     const v = dv(), m = u8(); const parts = []; let total = 0;
@@ -45,15 +60,20 @@ const wasi = {
   clock_time_get(cid, _p, out) { const ns = cid === 0 ? BigInt(Date.now()) * 1000000n : BigInt(Math.round(performance.now() * 1e6));
     dv().setBigUint64(out, ns, true); return 0; },
   poll_oneoff(subs, events, n, nevents) {
-    // a clock subscription sleeps this thread for its timeout; fd 0 is at its end, so an fd subscription is ready at once
+    // fd 0 is ready when its ring holds bytes or has ended (no ring: at its end, ready at once); otherwise the thread
+    // sleeps on the ring's write index (an input byte wakes it) or a private word, for at most the clock's timeout
     const v = dv(); let fdSub = -1, clockNs = null;
     for (let i = 0; i < n; i++) { const s = subs + 48 * i, tag = v.getUint8(s + 8);
       if (tag === 1 || tag === 2) fdSub = i;
       else if (tag === 0) { const t = Number(v.getBigUint64(s + 24, true)); clockNs = clockNs === null ? t : Math.min(clockNs, t); } }
-    if (fdSub < 0 && clockNs !== null) Atomics.wait(sleeper, 0, 0, clockNs / 1e6);
+    const ms = clockNs === null ? Infinity : clockNs / 1e6;
+    if (fdSub >= 0) { if (ctl) waitInput(ms); }
+    else if (ctl) Atomics.wait(ctl, 0, Atomics.load(ctl, 0), ms);
+    else if (clockNs !== null) Atomics.wait(sleeper, 0, 0, ms);
+    const ready = fdSub >= 0 && (avail() > 0 || closed());
     let k = 0;
     for (let i = 0; i < n; i++) { const s = subs + 48 * i, tag = v.getUint8(s + 8);
-      if ((fdSub >= 0 && i === fdSub) || (fdSub < 0 && tag === 0)) { const e = events + 32 * k++;
+      if ((i === fdSub && ready) || (tag === 0 && !ready)) { const e = events + 32 * k++;
         u8().fill(0, e, e + 32); v.setBigUint64(e, v.getBigUint64(s, true), true); v.setUint8(e + 10, tag); } }
     v.setUint32(nevents, k, true); return 0;
   },
@@ -64,6 +84,7 @@ onmessage = async (e) => {
   const m = e.data;
   if (m.t === 'spawn') {
     mem = m.memory; args = m.args; env = m.env;
+    if (m.sab) { ctl = new Int32Array(m.sab, 0, 4); ring = new Uint8Array(m.sab, 16); SIZE = ring.length; }
     try {
       inst = await WebAssembly.instantiate(m.module, { wasi_snapshot_preview1: wasi, env: { memory: m.memory } });
     } catch (x) {

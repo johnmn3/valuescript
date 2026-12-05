@@ -19,20 +19,23 @@
 
 (def ops
   "Known host operations: family keyword → set of verbs. A pair not
-   in this table is an unknown host op and fails loudly."
+   in this table is an unknown host op and fails loudly. Every pair has
+   its arm in live-invoke: a vs.host op, or (the clocks) the WASI clock
+   the program reads itself. A carrier method no host op serves is not
+   here: it refuses (not-served!) without dispatching (W4, W6)."
   {:timer #{:wait :waits :now :resolution :mono-now :mono-resolution}
    :random #{:bytes :hex :u64}
    :kv #{:get :put :delete :list :exists}
    :fetch #{:send :fetch}
-   :http #{:next-request :respond :handle}
-   :net #{:listen :connect :accept :read :write :close
-          :resolve :tcp-create :udp-create}
+   :http #{:next-request :respond}
+   :net #{:listen :connect :accept :read :write :close}
    :opfs #{:read :write :delete :list}
    :idb #{:get :put :delete :keys}
    :sql #{:exec}
    :worker #{:spawn :send :recv :close :next :post-parent}
    :prove #{:compile-noir :execute :prove :verify :vk :chonk}
-   :proc #{:run :spawn :wait :open :kill}})
+   :proc #{:run :spawn :wait :open :kill}
+   :ws #{:accept :send :send-tag :close}})
 
 (def family-carriers
   "IMPL-PLAN §8.1: vs.host family → {:protocols … :carriers …}.
@@ -117,14 +120,31 @@
                 (let [f (get impl [family verb])]
                   (if f (f args) nil)))})))
 
+(defn- hex-u64
+  "the 16 hex digits `h` as the 64 bits of a long (two's complement past 2^63)"
+  [h]
+  (reduce (fn [acc i]
+            (let [c (.charCodeAt h i)
+                  d (if (<= 48 c 57) (- c 48) (+ 10 (- c 97)))]
+              (bit-or (bit-shift-left acc 4) d)))
+          0 (range 16)))
+
 (defn- live-invoke
   "Route a known op to the vs.host implementation of the same name."
   [family verb args]
   (cond
     (and (= family :timer) (= verb :wait)) (apply host/timer-wait args)
     (and (= family :timer) (= verb :waits)) (host/timer-waits)
+    ;; the clocks are the program's own WASI clocks (clock_time_get: realtime in ms, monotonic in ns), each read in the
+    ;; unit its resolution names
+    (and (= family :timer) (= verb :now)) (System/currentTimeMillis)
+    (and (= family :timer) (= verb :resolution)) 1
+    (and (= family :timer) (= verb :mono-now)) (System/nanoTime)
+    (and (= family :timer) (= verb :mono-resolution)) 1
     (and (= family :random) (= verb :hex)) (apply host/random-hex args)
     (and (= family :random) (= verb :bytes)) (host/random-hex (or (first args) 0))
+    (and (= family :random) (= verb :u64)) (hex-u64 (host/random-hex 8))
+    (and (= family :kv) (= verb :exists)) (some? (apply host/kv-get args))
     (and (= family :kv) (= verb :get)) (apply host/kv-get args)
     (and (= family :kv) (= verb :put)) (apply host/kv-put args)
     (and (= family :kv) (= verb :delete)) (apply host/kv-delete args)
@@ -148,6 +168,27 @@
     (and (= family :idb) (= verb :delete)) (apply host/idb-delete args)
     (and (= family :idb) (= verb :keys)) (apply host/idb-keys args)
     (and (= family :sql) (= verb :exec)) (apply host/sql-exec args)
+    (and (= family :worker) (= verb :spawn)) (apply host/worker-spawn! args)
+    (and (= family :worker) (= verb :send)) (apply host/worker-send! args)
+    (and (= family :worker) (= verb :recv)) (apply host/worker-recv! args)
+    (and (= family :worker) (= verb :close)) (apply host/worker-close! args)
+    (and (= family :worker) (= verb :next)) (apply host/worker-next! args)
+    (and (= family :worker) (= verb :post-parent)) (apply host/worker-post-parent! args)
+    (and (= family :prove) (= verb :compile-noir)) (apply host/prove-compile-noir args)
+    (and (= family :prove) (= verb :execute)) (apply host/prove-execute args)
+    (and (= family :prove) (= verb :prove)) (apply host/prove-prove args)
+    (and (= family :prove) (= verb :verify)) (apply host/prove-verify args)
+    (and (= family :prove) (= verb :vk)) (apply host/prove-vk args)
+    (and (= family :prove) (= verb :chonk)) (apply host/prove-chonk args)
+    (and (= family :proc) (= verb :run)) (apply host/proc-run args)
+    (and (= family :proc) (= verb :spawn)) (apply host/proc-spawn args)
+    (and (= family :proc) (= verb :wait)) (apply host/proc-wait args)
+    (and (= family :proc) (= verb :open)) (apply host/proc-open args)
+    (and (= family :proc) (= verb :kill)) (apply host/proc-kill args)
+    (and (= family :ws) (= verb :accept)) (apply host/ws-accept! args)
+    (and (= family :ws) (= verb :send)) (apply host/ws-send! args)
+    (and (= family :ws) (= verb :send-tag)) (apply host/ws-send-tag! args)
+    (and (= family :ws) (= verb :close)) (apply host/ws-close! args)
     :else (unknown-op! family verb)))
 
 (defn live-backend
@@ -162,6 +203,20 @@
 (defn- call
   [handle family verb args]
   (dispatch! (:backend handle) family verb args))
+
+(defn- not-served!
+  "a carrier method no host op serves: refused, loudly (W6) — never an answer of success that did nothing"
+  [family what]
+  (host/raise (str "no host serves " what " (no " (name family) " op does it)")
+              "vs.host.dispatch" (name family) "not-served" {:family family :op what}))
+
+(defn- request-init
+  "the IHttpRequest `request` as vs.host/fetch's init: its method, headers and body (an empty body is none)"
+  [request]
+  (let [b (cap/request-body request)]
+    {:method (cap/request-method request)
+     :headers (cap/request-headers request)
+     :body (if (or (nil? b) (= "" b)) nil b)}))
 
 ;; ── request / response values ───────────────────────────────────────
 
@@ -224,13 +279,13 @@
 (deftype HostHttpClient [handle]
   cap/IHttpClient
   (send-request [c request]
-    (wrap-resp (call handle :fetch :send [(cap/request-path request)]))))
+    (wrap-resp (call handle :fetch :send [(cap/request-path request) (request-init request)]))))
 
 (deftype HostNet [handle]
   cap/INetwork
-  (tcp-create [n family] (call handle :net :tcp-create [family]))
-  (udp-create [n family] (call handle :net :udp-create [family]))
-  (resolve [n name] (call handle :net :resolve [name]))
+  (tcp-create [n family] (not-served! :net "tcp-create"))
+  (udp-create [n family] (not-served! :net "udp-create"))
+  (resolve [n name] (not-served! :net "resolve"))
   cap/IInstanceNetwork
   (instance-network [n] n)
   cap/INameLookup
@@ -239,15 +294,15 @@
 (deftype HostFsDir [handle]
   cap/IDescriptor
   (open-at [d path opts] (call handle :opfs :read [path]) d)
-  (stat-at [d path] {:name path})
+  (stat-at [d path] (not-served! :opfs "stat-at"))
   (read-dir [d] (or (call handle :opfs :list []) []))
-  (create-dir-at [d path] d)
+  (create-dir-at [d path] (not-served! :opfs "create-dir-at"))
   (unlink-at [d path] (call handle :opfs :delete [path]) d)
-  (rename-at [d path to-d to] d)
-  (sync [d] :ok)
-  (readlink-at [d path] path)
-  (set-size-at [d path size] d)
-  (set-times-at [d path times] d)
+  (rename-at [d path to-d to] (not-served! :opfs "rename-at"))
+  (sync [d] (not-served! :opfs "sync"))
+  (readlink-at [d path] (not-served! :opfs "readlink-at"))
+  (set-size-at [d path size] (not-served! :opfs "set-size-at"))
+  (set-times-at [d path times] (not-served! :opfs "set-times-at"))
   (read-via-stream [d path] (call handle :opfs :read [path]))
   (write-via-stream [d path]
     (fn [bytes] (call handle :opfs :write [path bytes])))
@@ -261,15 +316,15 @@
 (deftype HostIdb [handle]
   cap/IDescriptor
   (open-at [d path opts] (call handle :idb :get [(:store handle) path]) d)
-  (stat-at [d path] {:name path})
+  (stat-at [d path] (not-served! :idb "stat-at"))
   (read-dir [d] (or (call handle :idb :keys [(:store handle)]) []))
-  (create-dir-at [d path] d)
+  (create-dir-at [d path] (not-served! :idb "create-dir-at"))
   (unlink-at [d path] (call handle :idb :delete [(:store handle) path]) d)
-  (rename-at [d path to-d to] d)
-  (sync [d] :ok)
-  (readlink-at [d path] path)
-  (set-size-at [d path size] d)
-  (set-times-at [d path times] d)
+  (rename-at [d path to-d to] (not-served! :idb "rename-at"))
+  (sync [d] (not-served! :idb "sync"))
+  (readlink-at [d path] (not-served! :idb "readlink-at"))
+  (set-size-at [d path size] (not-served! :idb "set-size-at"))
+  (set-times-at [d path times] (not-served! :idb "set-times-at"))
   (read-via-stream [d path] (call handle :idb :get [(:store handle) path]))
   (write-via-stream [d path]
     (fn [bytes] (call handle :idb :put [(:store handle) path bytes])))
@@ -283,7 +338,7 @@
 (deftype HostHttpHandler [handle]
   cap/IHttpHandler
   (handle [h request]
-    (wrap-resp (call handle :http :handle [(cap/request-path request)]))))
+    (not-served! :http "handle: a host hands the program its requests (vs.http-server/serve); no op handles one for it")))
 
 (defn frame-timer [backend] (HostTimerClock. {:backend backend}))
 (defn frame-random [backend] (HostFrameRandom. {:backend backend}))
@@ -315,9 +370,9 @@
 
 (deftype HostWasiNetwork [handle]
   cap/INetwork
-  (tcp-create [n family] (call handle :net :tcp-create [family]))
-  (udp-create [n family] (call handle :net :udp-create [family]))
-  (resolve [n name] (call handle :net :resolve [name]))
+  (tcp-create [n family] (not-served! :net "tcp-create"))
+  (udp-create [n family] (not-served! :net "udp-create"))
+  (resolve [n name] (not-served! :net "resolve"))
   cap/IInstanceNetwork
   (instance-network [n] n)
   cap/INameLookup
@@ -326,20 +381,20 @@
 (deftype HostWasiHttpClient [handle]
   cap/IHttpClient
   (send-request [c request]
-    (wrap-resp (call handle :fetch :send [(cap/request-path request)]))))
+    (wrap-resp (call handle :fetch :send [(cap/request-path request) (request-init request)]))))
 
 (deftype HostWasiDir [handle]
   cap/IDescriptor
   (open-at [d path opts] (call handle :opfs :read [path]) d)
-  (stat-at [d path] {:name path})
+  (stat-at [d path] (not-served! :opfs "stat-at"))
   (read-dir [d] (or (call handle :opfs :list []) []))
-  (create-dir-at [d path] d)
+  (create-dir-at [d path] (not-served! :opfs "create-dir-at"))
   (unlink-at [d path] (call handle :opfs :delete [path]) d)
-  (rename-at [d path to-d to] d)
-  (sync [d] :ok)
-  (readlink-at [d path] path)
-  (set-size-at [d path size] d)
-  (set-times-at [d path times] d)
+  (rename-at [d path to-d to] (not-served! :opfs "rename-at"))
+  (sync [d] (not-served! :opfs "sync"))
+  (readlink-at [d path] (not-served! :opfs "readlink-at"))
+  (set-size-at [d path size] (not-served! :opfs "set-size-at"))
+  (set-times-at [d path times] (not-served! :opfs "set-times-at"))
   (read-via-stream [d path] (call handle :opfs :read [path]))
   (write-via-stream [d path]
     (fn [bytes] (call handle :opfs :write [path bytes])))
