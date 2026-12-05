@@ -26393,12 +26393,37 @@
      ;; a CORE fn value: a capture-free closure whose cid is the fn's name leaf (a program fn value's and a lifted closure's
      ;; cid is its dispatcher row, below 65536) — its invoke.d1 entry is the fn's one-param arity, never a packed call
      ;; … or THE LOADED READER'S fn value by name ($ld_value: one capture, the cid itself): a core fn value too
+     ;; K6 (THE DEFAULT CORE): a capture-free name cid is a core fn value only when the name is the core's — bare (`min`,
+     ;; `/`) or `vs.core/…` (`vs.core/num-inc`). A name qualified by any other namespace is a PROGRAM defn's value by
+     ;; name (`user/mv`, `cohost.core/min` — every bare core name of a source on the default core is cohost.core's, a
+     ;; program fn served from the family's records), whose packed arm the chain carries ($lk_pkarm: its defs at the
+     ;; count, its rest arm, else the arity error at the pack's count). MEASURED before (front gen1 over this tree,
+     ;; docs/cohost-in-vs/k6-probes/apply-arity.vs): `(apply min [5 4 3 1 2])` threw "Wrong number of args (5) passed to
+     ;; a fn" — $clo_core read cohost.core/min as a core fn value, so $calln never packed it and fell to the arity throw
      (wasm/defn- clo_core [f]
-       (wasm/when (wasm/i32-load f :offset 16)
-         (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load f :offset 16) 1)
-                      (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)))
-           (wasm/return 0)))
-       (kernel/string_is_string (wasm/i32-load f :offset 20)))
+       (wasm/let [s 0 n 0 i 0]
+         (wasm/when (wasm/i32-load f :offset 16)
+           (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load f :offset 16) 1)
+                        (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)))
+             (wasm/return 0))
+           ;; THE LOADED READER'S fn value by name: a core fn value, as before
+           (wasm/return (kernel/string_is_string (wasm/i32-load f :offset 20))))
+         (wasm/set! s (wasm/i32-load f :offset 20))
+         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load s :offset 16))
+         ;; `vs.core/…`: the core's own qualified name ("vs.core/" little-endian)
+         (wasm/when (wasm/>u n 8)
+           (wasm/when (wasm/= (wasm/i64-load (wasm/+ s 24)) (wasm/i64-const "0x2f65726f632e7376"))
+             (wasm/return 1)))
+         ;; a `/` past the name's first byte: qualified by another namespace — a program's
+         (wasm/set! i 1)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ (wasm/+ s 24) i)) 47) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         1))
      (wasm/defn- afnp [x]
        (wasm/when (wasm/<=u x 65535) (wasm/return 0))
        (wasm/when (wasm/>u (wasm/+ x 32) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
