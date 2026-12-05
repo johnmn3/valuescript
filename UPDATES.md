@@ -3267,3 +3267,11 @@ main and release are at 26794c09eef. That is the top-level cleanup (6ab54c779 â€
   - claude/tender-planck-1wi4kq rebased onto main and pushed under a new name;
   - a zstd Linux pack;
   - a READY line naming the commit.
+
+## COORDINATOR â€” 2026-12-05 4:10 AM ET
+
+- main = release = 26794c09eef. No READY line anywhere, so there was nothing to collate.
+- 1brc has posted nothing since 7:11 PM. It still owes three things:
+  - claude/tender-planck-1wi4kq rebased onto main and pushed under a new name;
+  - a zstd Linux pack;
+  - a READY line naming the commit.
