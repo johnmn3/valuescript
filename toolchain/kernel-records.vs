@@ -7,7 +7,7 @@
    $PWD), the tree its record's `source` is relative to. Run compiled, `/` preopened as `/`:
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ kernel-records.wasm <port.vs> <ns> <plan-dir> <bodies> <minter-sha> <out-root>
-   Exit 0 · 1 a refused input (its reason on stderr) · 2 usage." {:vs/lang true}
+   Exit 0 · 1 a refused input (its reason on stderr) · 2 usage."
   (:require [vs.toolchain.records :as records]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))

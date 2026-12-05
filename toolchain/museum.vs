@@ -5,7 +5,7 @@
      vs-aot --host --inherit-env --dir /::/ museum.wasm gen <brc|sales|log|words> <n> <out>
      vs-aot --host --inherit-env --dir /::/ museum.wasm render <museum-dir>
    Compiled with the tree's own `bin/vs compile toolchain/museum.vs -o museum.wasm`. The run, its rows and its peer:
-   vs.toolchain.museum-run; the inputs, the hash, the row and the board: vs.toolchain.museum." {:vs/lang true}
+   vs.toolchain.museum-run; the inputs, the hash, the row and the board: vs.toolchain.museum."
   (:require [vs.toolchain.museum-run :as run]))
 
 (let [code (try (run/main (vec *command-line-args*))

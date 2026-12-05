@@ -14,9 +14,12 @@
    the list, one `STALE <name>` per declared name no site is bound to any more (the list only shrinks), then
    `UNRESOLVED-CALLEES: sites=<s> names=<n> allowed=<a> stale=<t> -> CLEAN|<u> UNRESOLVED, <t> STALE`. Exit 0 CLEAN ·
    1 a name outside the list or a stale one · 2 usage · 3 the module is refused. With no allow file every name is
-   outside the list and the exit is 1 when there is any." {:vs/lang true}
+   outside the list and the exit is 1 when there is any."
   (:require [vs.toolchain.wasm :as wasm]
-            [vs.toolchain.symtab :as symtab]))
+            [vs.toolchain.symtab :as symtab]
+            [vs.toolchain.bytes :as b]))
+
+(b/init-bytes!)   ;; `needles` builds its byte strings with vs.toolchain.bytes
 
 (def throw-prefix "DIRECT/throw-")
 
@@ -27,7 +30,7 @@
   (let [s (:bytes m) sec (wasm/section m 11)]
     (if (nil? sec)
       [nil nil nil]
-      (let [n (wasm/uleb s (first sec)) starts (int-array n) lens (int-array n) addrs (int-array n)]
+      (let [n (wasm/uleb s (first sec)) starts (vs.core/int-array n) lens (vs.core/int-array n) addrs (vs.core/int-array n)]
         (loop [i 0 p (wasm/leb-end s (first sec))]
           (when (< i n)
             (let [fl (wasm/uleb s p)
@@ -37,26 +40,26 @@
                   p (if (= fl 1) p (loop [q p] (if (= (.charCodeAt s q) 0x0b) (+ q 1) (recur (+ q 1)))))
                   ln (wasm/uleb s p)
                   q (wasm/leb-end s p)]
-              (aset starts i q) (aset lens i ln) (aset addrs i addr)
+              (vs.core/aset starts i q) (vs.core/aset lens i ln) (vs.core/aset addrs i addr)
               (recur (+ i 1) (+ q ln)))))
         [starts lens addrs]))))
 
 (def dispatch-prefix "DIRECT/dispatch-")
 
-(defn- digits-value [s] (loop [i 0 v 0] (if (< i (count s)) (recur (+ i 1) (+ (* v 10) (- (.charCodeAt s i) 48))) v)))
+(defn- digits-value [s] (loop [i 0 v 0] (if (< i (.-length s)) (recur (+ i 1) (+ (* v 10) (- (.charCodeAt s i) 48))) v)))
 
 (defn- adapter-functions
   "an int array over the function indices: 1 + n where the names file calls the function <prefix><n> (DIRECT/throw-<n>,
    DIRECT/dispatch-<n>: THE LINK's direct-call adapters, boot.vs $lk_dadapt), 0 elsewhere"
   [names nf prefix]
-  (let [out (int-array nf) b (:bytes names) pl (count prefix)]
+  (let [out (vs.core/int-array nf) b (:bytes names) pl (.-length prefix)]
     (loop [k 0]
-      (when (< k nf) (aset out k 0) (recur (+ k 1))))
+      (when (< k nf) (vs.core/aset out k 0) (recur (+ k 1))))
     (loop [k 0]
       (when (< k (:n names))
-        (let [a (aget (:at names) k) e (aget (:end names) k) f (aget (:idx names) k)]
-          (when (and (> (- e a) pl) (< f nf) (= (subs b a (+ a pl)) prefix))
-            (aset out f (+ 1 (digits-value (subs b (+ a pl) e))))))
+        (let [a (vs.core/aget (:at names) k) e (vs.core/aget (:end names) k) f (vs.core/aget (:idx names) k)]
+          (when (and (> (- e a) pl) (< f nf) (= (.slice b a (+ a pl)) prefix))
+            (vs.core/aset out f (+ 1 (digits-value (.slice b (+ a pl) e))))))
         (recur (+ k 1))))
     out))
 
@@ -64,18 +67,18 @@
   "the byte strings a body that matters to `scan-bodies` holds: `memory.init` (0xfc 8) and `call` (0x10) of each throw
    adapter"
   [throw]
-  (loop [t 0 out [(str (byte 0xfc) (byte 8))]]
-    (if (< t (alength throw))
-      (recur (+ t 1) (if (> (aget throw t) 0) (conj out (apply str (byte 0x10) (map byte (wasm/enc-u t)))) out))
+  (loop [t 0 out [(b/bytes-of-ints [0xfc 8])]]
+    (if (< t (vs.core/alength throw))
+      (recur (+ t 1) (if (> (vs.core/aget throw t) 0) (conj out (b/bytes-of-ints (cons 0x10 (wasm/enc-u t)))) out))
       out)))
 
 (defn- may-matter?
-  "the body [a, e) of s holds one of the needles' bytes (`.indexOf`, the kernel's byte search). A body that holds none
+  "the body [a, e) of s holds one of the needles' bytes (`__vs-rt-str-find`, the kernel's byte search). A body that holds none
    sets no leaf and binds no site, so its instruction walk is skipped — the same leaf, sites and report (MEASURED, Act 4
    U4.1: the walk of every body was the read's cost). It also goes uncounted in `bad`, the bodies the walk could not
    finish: a module that has passed the link's VALID compile, the only one this tool reads there, has none"
   [s a e ndl]
-  (let [b (subs s a e)] (some (fn [x] (>= (.indexOf b x) 0)) ndl)))
+  (let [b (.slice s a e)] (some (fn [x] (some? (__vs-rt-str-find b x 0))) ndl)))
 
 (defn- scan-bodies
   "every defined function's walk: the leaf inits (global -> data segment: `memory.init <seg>` then the next
@@ -84,7 +87,7 @@
    triples into sites -> [the site count, the number of bodies the walk could not
    finish]"
   [m throw leaf sites const?]
-  (let [s (:bytes m) nimp (:nimp m) nf (+ nimp (:ndef m)) ns (alength sites) ndl (needles throw)]
+  (let [s (:bytes m) nimp (:nimp m) nf (+ nimp (:ndef m)) ns (vs.core/alength sites) ndl (needles throw)]
     (loop [f nimp n 0 bad 0]
       (if (and (< f nf) (not (may-matter? s (wasm/code-start m f) (wasm/body-end m f) ndl)))
         (recur (+ f 1) n bad)
@@ -97,14 +100,14 @@
                             (= op 0xfc) (recur q 0xfc 0 (if (= (wasm/uleb s (+ p 1)) 8)
                                                           (wasm/uleb s (wasm/leb-end s (+ p 1)))
                                                           seg) n)
-                            (= op 0x24) (do (when (>= seg 0) (aset leaf (wasm/uleb s (+ p 1)) seg))
+                            (= op 0x24) (do (when (>= seg 0) (vs.core/aset leaf (wasm/uleb s (+ p 1)) seg))
                                             (recur q 0x24 0 -1 n))
                             (= op 0x23) (recur q 0x23 (wasm/uleb s (+ p 1)) seg n)
                             (= op 0x41) (recur q 0x41 (wasm/sleb s (+ p 1)) seg n)
                             (= op 0x10) (let [t (wasm/uleb s (+ p 1))]
-                                          (if (and (= prev (if const? 0x41 0x23)) (< t nf) (> (aget throw t) 0) (< (* 3 n) ns))
-                                            (do (aset sites (* 3 n) imm) (aset sites (+ (* 3 n) 1) f)
-                                                (aset sites (+ (* 3 n) 2) (- (aget throw t) 1))
+                                          (if (and (= prev (if const? 0x41 0x23)) (< t nf) (> (vs.core/aget throw t) 0) (< (* 3 n) ns))
+                                            (do (vs.core/aset sites (* 3 n) imm) (vs.core/aset sites (+ (* 3 n) 1) f)
+                                                (vs.core/aset sites (+ (* 3 n) 2) (- (vs.core/aget throw t) 1))
                                                 (recur q 0x10 0 seg (+ n 1)))
                                             (recur q 0x10 0 seg n)))
                             :else (recur q op 0 seg n)))
@@ -115,17 +118,17 @@
 (defn- allow-names
   "the names an allow file declares: the first token of every line, past `;` and `#` comments -> a set"
   [text]
-  (let [n (count text)]
+  (let [n (.-length text)]
     (loop [i 0 out #{}]
       (if (>= i n)
         out
         (let [e (loop [j i] (if (and (< j n) (not= 10 (.charCodeAt text j))) (recur (+ j 1)) j))
-              line (subs text i e)
-              cut (loop [j 0] (if (and (< j (count line)) (not= 59 (.charCodeAt line j)) (not= 35 (.charCodeAt line j))) (recur (+ j 1)) j))
-              body (subs line 0 cut)
-              st (loop [j 0] (if (and (< j (count body)) (<= (.charCodeAt body j) 32)) (recur (+ j 1)) j))
-              en (loop [j st] (if (and (< j (count body)) (> (.charCodeAt body j) 32)) (recur (+ j 1)) j))]
-          (recur (+ e 1) (if (> en st) (conj out (subs body st en)) out)))))))
+              line (.slice text i e)
+              cut (loop [j 0] (if (and (< j (.-length line)) (not= 59 (.charCodeAt line j)) (not= 35 (.charCodeAt line j))) (recur (+ j 1)) j))
+              body (.slice line 0 cut)
+              st (loop [j 0] (if (and (< j (.-length body)) (<= (.charCodeAt body j) 32)) (recur (+ j 1)) j))
+              en (loop [j st] (if (and (< j (.-length body)) (> (.charCodeAt body j) 32)) (recur (+ j 1)) j))]
+          (recur (+ e 1) (if (> en st) (conj out (.slice body st en)) out)))))))
 
 (defn- usage []
   (println "usage: unresolved <module.wasm> <names> [<allow-file>] | unresolved arms <module.wasm> <names>")
@@ -147,35 +150,35 @@
       (println (str tag ": no names file " names-path))
       (System/exit 3))
     (let [marks (adapter-functions names nf prefix)
-          leaf (int-array (max 1 (:nglobals m)))
-          sites (int-array 98304)
+          leaf (vs.core/int-array (max 1 (:nglobals m)))
+          sites (vs.core/int-array 98304)
           [starts lens addrs] (data-segments m)]
-      (loop [g 0] (when (< g (alength leaf)) (aset leaf g -1) (recur (+ g 1))))
+      (loop [g 0] (when (< g (vs.core/alength leaf)) (vs.core/aset leaf g -1) (recur (+ g 1))))
       (let [[nsites bad] (scan-bodies m marks leaf sites const?)
             text-of (fn [g]
-                      (let [sg (aget leaf g)]
-                        (if (and (>= sg 0) (some? starts) (< sg (alength starts)))
-                          (subs s (aget starts sg) (+ (aget starts sg) (aget lens sg)))
+                      (let [sg (vs.core/aget leaf g)]
+                        (if (and (>= sg 0) (some? starts) (< sg (vs.core/alength starts)))
+                          (.slice s (vs.core/aget starts sg) (+ (vs.core/aget starts sg) (vs.core/aget lens sg)))
                           (str "<global " g ">"))))
             ;; a STRING_LEAF at memory address a: its length at a+16, its bytes from a+24, read from the active segment
             ;; that holds them
             leaf-at (fn [a]
                       (let [k (if (nil? addrs) -1
-                                  (loop [i 0] (cond (>= i (alength addrs)) -1
-                                                    (and (>= (aget addrs i) 0) (>= a (aget addrs i))
-                                                         (<= (+ a 24) (+ (aget addrs i) (aget lens i)))) i
+                                  (loop [i 0] (cond (>= i (vs.core/alength addrs)) -1
+                                                    (and (>= (vs.core/aget addrs i) 0) (>= a (vs.core/aget addrs i))
+                                                         (<= (+ a 24) (+ (vs.core/aget addrs i) (vs.core/aget lens i)))) i
                                                     :else (recur (+ i 1)))))]
                         (if (< k 0)
                           (str "<address " a ">")
-                          (let [o (+ (aget starts k) (- a (aget addrs k)))
+                          (let [o (+ (vs.core/aget starts k) (- a (vs.core/aget addrs k)))
                                 ln (+ (.charCodeAt s (+ o 16)) (* 256 (.charCodeAt s (+ o 17))) (* 65536 (.charCodeAt s (+ o 18))))]
-                            (if (<= (+ a 24 ln) (+ (aget addrs k) (aget lens k)))
-                              (subs s (+ o 24) (+ o 24 ln))
+                            (if (<= (+ a 24 ln) (+ (vs.core/aget addrs k) (vs.core/aget lens k)))
+                              (.slice s (+ o 24) (+ o 24 ln))
                               (str "<address " a ">"))))))]
         {:nsites nsites :bad bad
-         :name-of (fn [i] (if const? (leaf-at (aget sites (* 3 i))) (text-of (aget sites (* 3 i)))))
-         :caller-of (fn [i] (symtab/name-of names (aget sites (+ (* 3 i) 1))))
-         :n-of (fn [i] (aget sites (+ (* 3 i) 2)))}))))
+         :name-of (fn [i] (if const? (leaf-at (vs.core/aget sites (* 3 i))) (text-of (vs.core/aget sites (* 3 i)))))
+         :caller-of (fn [i] (symtab/name-of names (vs.core/aget sites (+ (* 3 i) 1))))
+         :n-of (fn [i] (vs.core/aget sites (+ (* 3 i) 2)))}))))
 
 (defn- callees-main
   "the unresolved-callees read (the default verb)"
@@ -212,8 +215,8 @@
 (defn- c2-tail-of?
   "t is `-c2-<nm>` followed by digits only (the arity variants' spelling, bake.vs alias-spans)"
   [t nm]
-  (let [p (str "-c2-" nm) pl (count p) n (count t)]
-    (and (>= n pl) (= (subs t 0 pl) p)
+  (let [p (str "-c2-" nm) pl (.-length p) n (.-length t)]
+    (and (>= n pl) (= (.slice t 0 pl) p)
          (loop [i pl] (cond (= i n) true
                             (let [ch (.charCodeAt t i)] (and (>= ch 48) (<= ch 57))) (recur (+ i 1))
                             :else false)))))

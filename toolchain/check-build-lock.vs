@@ -15,7 +15,6 @@
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ check-build-lock.wasm <args>
    Exit 0 GREEN · 1 RED · 2 usage."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.sha256 :as sha]))
@@ -28,21 +27,21 @@
 
 (defn- stat-type [p] (let [r (wasi/path-filestat p)] (if (number? r) nil (.charCodeAt r 16))))
 
-(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt s (+ k j)))))))
 
 (defn- list-dir [p]
   (loop [cookie 0 acc []]
     (let [r (wasi/path-readdir p cookie)]
       (if (number? r)
         (if (= cookie 0) nil acc)
-        (let [n (count r)
+        (let [n (.-length r)
               [acc c] (loop [k 0 acc acc c nil]
                         (if (> (+ k 24) n)
                           [acc c]
                           (let [nl (+ (.charCodeAt r (+ k 16)) (* 256 (.charCodeAt r (+ k 17))))]
                             (if (> (+ k 24 nl) n)
                               [acc c]
-                              (let [nm (subs r (+ k 24) (+ k 24 nl))]
+                              (let [nm (.slice r (+ k 24) (+ k 24 nl))]
                                 (recur (+ k 24 nl) (if (or (= nm ".") (= nm "..")) acc (conj acc nm)) (u64-at r k)))))))]
           (if (or (< n 16384) (nil? c)) acc (recur c acc)))))))
 
@@ -65,7 +64,7 @@
 
 (defn- root-texts [root]
   (let [manifest-text (read-or-nil (str root "/caps.proof.edn"))
-        manifest (when manifest-text (read-string manifest-text))
+        manifest (when manifest-text (vs.core/read-string manifest-text))
         mods (distinct (for [[_ legs] manifest [_ row] legs] (or (:module row) (:runtime row))))]
     {:lock-text (read-or-nil (str root "/bazel.lock.edn"))
      :config-text (read-or-nil (str root "/bazel.vs.edn"))
