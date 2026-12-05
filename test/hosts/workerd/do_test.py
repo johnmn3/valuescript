@@ -16,7 +16,9 @@ behind vs/hosts/cloudflare/do.mjs in local `workerd` with on-disk, SQLite-backed
   * memory bound: DO_MEM_REQUESTS (default 10,000) requests, the instance's memory after the last is at most twice
     its value after request 100 (x-memory-bytes). Needs L04's RE-14 (memory no atom holds is reclaimed). With
     DO_MEM_CENSUS=1 each 1,000th request also reads GET /census and prints the classes whose used blocks moved since the
-    last reading (the producer probe of A1).
+    last reading (the producer probe of A1);
+  * an object idle 35 s has ended its program (do.mjs IDLE_MS: a program is never left suspended in its read, where V8
+    would keep its memory for the isolate's life); the next request starts a fresh one that re-read its count.
 """
 import json
 import os
@@ -117,6 +119,16 @@ def main():
         C.check("no request failed in %d requests" % n, failed is None, (failed, last_mem, w.stderr_text()[-600:]))
         C.check("memory: after %d requests at most twice the memory after request 100 (%s -> %s bytes)" % (n, mem100, last_mem),
                 mem100 is not None and last_mem is not None and last_mem <= 2 * mem100, (mem100, last_mem))
+        # an idle object's program is ENDED, never left suspended in its read (wasi.mjs A PROGRAM IS NEVER LEFT SUSPENDED;
+        # do.mjs IDLE_MS, 30 s): after 35 s with no request the wrapper has closed its stdin and it has exited; the next
+        # request starts a fresh program that re-reads its count from sql
+        st0, _, c0 = hostlib.http(port, "/count", timeout=30)
+        time.sleep(35)
+        st, h, body = hostlib.http(port, "/count", timeout=60)
+        C.check("an object idle 35 s has ended its program (`vs program ended: idle`); the next request starts a fresh one "
+                "that re-read its count (%s -> %s, x-instantiations %s)" % (c0, body, h.get("x-instantiations")),
+                st0 == 200 and st == 200 and c0.isdigit() and body == str(int(c0) + 1) and h.get("x-instantiations") == "3"
+                and "vs program ended: idle 30000 ms" in w.stderr_text() + "\n".join(l for l in w.lines if l), (st0, c0, st, body, h, w.stderr_text()[-600:]))
     finally:
         if w:
             w.stop()

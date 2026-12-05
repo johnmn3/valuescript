@@ -34,6 +34,7 @@ export class Program {
     this.err = opts.err || ((b) => console.error(dec.decode(b)));
     this.inq = []; this.inBytes = 0; this.closed = false; this.waiters = [];
     this.buf = new Uint8Array(0); this.mem = null; this.exited = null; this.trap = null;
+    this.inflight = new Set();                                      // the rids of the platform calls not answered yet (Live.idle)
   }
 
   // the program: instantiate and run `_start` (suspending in its reads); resolves with its exit code
@@ -120,8 +121,8 @@ export class Program {
   wake() { const w = this.waiters; this.waiters = []; for (const r of w) r(); }
   deliver(msg) { const b = enc.encode(JSON.stringify(msg) + '\n'); this.inq.push(b); this.inBytes += b.length; this.wake(); }
   end() { this.closed = true; this.wake(); }
-  answer(rid, v) { if (rid != null) this.deliver({ t: 'ans', r: rid, v }); }
-  fail(rid, e) { if (rid != null) this.deliver({ t: 'ans', r: rid, error: String(e && e.message ? e.message : e) }); }
+  answer(rid, v) { if (rid != null) { this.inflight.delete(rid); this.deliver({ t: 'ans', r: rid, v }); } }
+  fail(rid, e) { if (rid != null) { this.inflight.delete(rid); this.deliver({ t: 'ans', r: rid, error: String(e && e.message ? e.message : e) }); } }
 
   // ── the program's stdout: frames to dispatch, every other byte through ──
   take(bytes) {
@@ -148,6 +149,7 @@ export class Program {
     if (this.retired) return;                                       // a retired program makes no platform call (Live.retire)
     const f = this.ops[family] && this.ops[family][verb];
     if (!f) { this.fail(rid, `no op ${family}/${verb}`); return; }
+    if (rid != null) this.inflight.add(rid);
     try { const r = f(rid, ...args); if (r && typeof r.catch === 'function') r.catch((e) => this.fail(rid, e)); }
     catch (e) { this.fail(rid, e); }
   }
@@ -214,10 +216,23 @@ export async function toEvent(id, request) {
 // a trap. MEASURED: the longest turn chat01 runs is a cas-root, 12-14 s of wall clock in its Durable Object.
 const TURN_LIMIT_MS = 60000;
 const TURN_POLL_MS = 5000;
+// A PROGRAM IS NEVER LEFT SUSPENDED. A program waiting in fd_read / poll_oneoff is a suspended JSPI stack, and V8 keeps a
+// suspended stack — its instance and its linear memory with it — for as long as the isolate lives, whether or not anything
+// still references the program. MEASURED in local workerd (wrangler 4.152.0, 2026-12-05): a module with a 64 MiB shared
+// memory whose `promising` call stays suspended is never collected, gc() or not (4 such calls: 4 memories, 256 MiB
+// resident), while one whose call finishes is; and a Durable Object idle past its eviction (75 s) is constructed afresh on
+// its next request, its new program instantiated BESIDE the old one, which stays suspended in its read: one more 80 MB
+// memory per eviction, never returned (chat01: 2 → 6 program memories after 4 evictions). Cloudflare counts the isolate's
+// memory against 128 MB; chat01's object reset "on the first call of a warm isolate" is this. So a program the wrapper
+// lets go of is ENDED, never dropped: its stdin closes (`end`), its read answers end of input, `cf/serve` returns and its
+// stack unwinds — on retire (below), on `close` (a Durable Object constructed again ends its predecessor's program, do.mjs),
+// and, with opts.idleMs, once the program has sat idle that long (no turn running or waiting, no platform call in flight):
+// an idle object's program ends before the platform can evict the object around it. The next request starts a fresh one.
+const CLOSE_WAIT_MS = 5000;
 
 export class Live {
-  constructor(make) { this.make = make; this.program = null; this.instantiations = 0; this.nextId = 0; this.turn = Promise.resolve();
-                      this.running = null; }
+  constructor(make, opts = {}) { this.make = make; this.program = null; this.instantiations = 0; this.nextId = 0; this.turn = Promise.resolve();
+                                 this.running = null; this.queued = 0; this.idleMs = opts.idleMs || 0; this.idleT = null; this.after = null; }
   start(env) {
     const pending = new Map();                                     // this program's requests: id -> the resolver of its Response
     const p = this.make(env, { http: { respond(rid, id, status, headers, body, b64) {
@@ -243,13 +258,16 @@ export class Live {
     return turn;
   }
   async take(request, env) {
-    const id = ++this.nextId, event = await toEvent(id, request);
-    const before = this.turn; let done; this.turn = new Promise((r) => { done = r; });
-    await this.inLine(before);
-    const running = { id, since: Date.now(), done };
-    this.running = running;
-    try { return await this.deliverOne(id, event, env); }
-    finally { if (this.running === running) this.running = null; done(); }
+    this.queued++; this.disarm();
+    try {
+      const id = ++this.nextId, event = await toEvent(id, request);
+      const before = this.turn; let done; this.turn = new Promise((r) => { done = r; });
+      await this.inLine(before);
+      const running = { id, since: Date.now(), done };
+      this.running = running;
+      try { return await this.deliverOne(id, event, env); }
+      finally { if (this.running === running) this.running = null; done(); }
+    } finally { this.queued--; this.arm(); }
   }
   // wait for the turn ahead; retire the program when the running turn is older than TURN_LIMIT_MS
   async inLine(before) {
@@ -263,15 +281,38 @@ export class Live {
   retire(running) {
     const p = this.program;
     console.error(`vs program retired: turn ${running.id} did not end in ${Date.now() - running.since} ms`);
-    if (p) {
-      p.retired = true; this.program = null;
-      for (const r of p.pending.values()) r(new Response('vs program retired: a turn did not end\n', { status: 503, headers: { 'content-type': 'text/plain' } }));
-      p.pending.clear();
-    }
+    if (p) this.drop(p, 'vs program retired: a turn did not end\n');
     if (this.running === running) this.running = null;
     running.done();
   }
+  // let go of program p: it makes no platform call from now on, its requests answer 503, and its stdin closes so it ends
+  // (A PROGRAM IS NEVER LEFT SUSPENDED, above)
+  drop(p, why) {
+    p.retired = true; if (this.program === p) this.program = null;
+    for (const r of p.pending.values()) r(new Response(why, { status: 503, headers: { 'content-type': 'text/plain' } }));
+    p.pending.clear();
+    p.end();
+  }
+  // end the live program (a Durable Object constructed again, do.mjs); resolves once it has exited, or after CLOSE_WAIT_MS
+  close(why) {
+    this.disarm();
+    const p = this.program;
+    if (!p) return Promise.resolve();
+    console.error(`vs program ended: ${why}`);
+    this.drop(p, `vs program ended: ${why}\n`);
+    let t; return Promise.race([p.exited, new Promise((r) => { t = setTimeout(r, CLOSE_WAIT_MS); })]).finally(() => clearTimeout(t));
+  }
+  arm() { if (this.idleMs && this.program && !this.queued) { this.disarm(); this.idleT = setTimeout(() => this.idle(), this.idleMs); } }
+  disarm() { if (this.idleT !== null) { clearTimeout(this.idleT); this.idleT = null; } }
+  idle() {
+    this.idleT = null;
+    const p = this.program;
+    if (!p || this.queued || this.running) return;
+    if (p.inflight.size) { this.arm(); return; }                   // a platform call in flight (a timer, an alarm): not idle yet
+    this.close(`idle ${this.idleMs} ms`);
+  }
   async deliverOne(id, event, env) {
+    if (!this.program && this.after) { const a = this.after; this.after = null; await a; }   // a predecessor's program ends first (close)
     this.program ??= this.start(env);                              // after the await: nothing between choosing the program and delivering to it
     const p = this.program, response = new Promise((resolve) => p.pending.set(id, resolve));
     p.deliver(event);

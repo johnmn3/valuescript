@@ -13,10 +13,17 @@ import { Program, Live, bindOps, bindingOps, commonOps, envOf } from './wasi.mjs
 const ALARM_AFTER_MS = 30000;               // a wait longer than this is the object's alarm, not a timer held in the request
 const ALARM_PATH = '/__vs/alarm';           // vs.cf.worker/ALARM-PATH
 const PROGRAM_ALARM = 'vs\u0000alarm';      // the object's storage.kv key: the time (ms) the program's own alarm is due
+// An object's program is never left suspended (wasi.mjs A PROGRAM IS NEVER LEFT SUSPENDED): an object idle IDLE_MS ends its
+// program before the platform can evict it (MEASURED in local workerd: evicted and constructed afresh after 75 s idle), and
+// an object constructed again in an isolate that still holds its predecessor ends the predecessor's program before its own
+// starts. LIVES: this isolate's live object instances, by object id.
+const IDLE_MS = 30000;
+const LIVES = new Map();
 
 export class ProgramDO {
   constructor(ctx, env) {
     this.ctx = ctx; this.env = env; this.timers = new Map();        // timers: rid -> the time (ms) its alarm answers
+    const key = ctx.id ? String(ctx.id) : '', prev = LIVES.get(key);
     this.live = new Live((e, own) => {
       const me = this, timers = new Map(); this.timers = timers;       // a fresh program has no timers of the one that died
       const p = new Program(program, { env: envOf(e, { VS_HOST: 'cloudflare-do', VS_HOST_OPS: 'http,fetch,timer,kv,sql,do,binding,analytics,idb' }) });
@@ -34,7 +41,9 @@ export class ProgramDO {
         ...bindingOps(e, ctx.storage),
       });
       return p;
-    });
+    }, { idleMs: IDLE_MS });
+    if (prev) this.live.after = prev.close('the object was constructed again');
+    LIVES.set(key, this.live);
   }
   arm() {
     const due = [...this.timers.values()], at = this.ctx.storage.kv?.get(PROGRAM_ALARM);
