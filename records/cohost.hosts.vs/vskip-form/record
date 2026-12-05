@@ -5,7 +5,7 @@ span sha256:cf9023c69fb5bfb31bd0de5bacd7b2dda8a4804b3b7b5d56f287153694241afc 830
 module meta meta.wasm sha256:0752e099ebb0d05227979b9e8d3a75ae6318779f60924574a90fa28d4819e7df 820 kind=0
 module value value.wasm sha256:1a4ed4a60147f889e665bc3fe84d5f1ddc72f24e4542577bf57756633a709230 478 kind=2
 module meta.1 meta.1.wasm sha256:6d29d192bed7aeedca9a5e5682426612f667e59058af293fb2d003135c570fff 704 kind=0
-module fn fn.wasm sha256:be2960e719db8b3b9d424c6488a8175a606ac5d1697092bbd0031f7238672881 25867 kind=1 arity=67
+module fn fn.wasm sha256:8a6ec72f460bbe4072230b0df87feab6f783011531f8ceb35cb2df6806b7ffeb 25871 kind=1 arity=67
 leaf meta 0 "cohost.hosts.vs/vskip-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,4 +72,4 @@ inline cohost.hosts.vs/vskip-string
 inline cohost.hosts.vs/vskip-token
 inline cohost.hosts.vs/vskip-ws
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

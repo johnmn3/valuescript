@@ -3,7 +3,7 @@ name cohost.hosts.vs/vskip-ws
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:249020d56c29b94f6022ace117835551e85bda807d92ac842199485ff6da62dc 165
 module meta meta.wasm sha256:9f3bcfed94e689bbf3124cbba15399c068332419211b20e2133afdce09078aa3 816 kind=0
-module fn fn.wasm sha256:9e49b7c9ee4288b34996100c50779a4e52067f6ac5facac32b7ee47bb7b1d815 2191 kind=1 arity=67
+module fn fn.wasm sha256:7031507e8b8b4a5ade70e981df298cf2e9c420fb52cab1252017d5ae03dbd3c0 2195 kind=1 arity=67
 leaf meta 0 "cohost.hosts.vs/vskip-ws"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 7 "\x04\x0d"
 leaf fn 8 "\x04,"
 leaf fn 9 "vs.core/num-inc"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

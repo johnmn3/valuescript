@@ -5,6 +5,7 @@ apply
 atom?
 char?
 clojure.core/name
+clojure.edn/read-string
 cohost.adapter/try-all
 cohost.hosts.vs/alias!
 cohost.hosts.vs/alter-var-root!
@@ -12,6 +13,8 @@ cohost.hosts.vs/current-ns
 cohost.hosts.vs/ensure-bare-ns!
 cohost.hosts.vs/macro-var?
 cohost.hosts.vs/mark-macro!
+cohost.hosts.vs/re-find-at
+cohost.hosts.vs/re-group-count
 cohost.hosts.vs/read-forms
 cohost.hosts.vs/refer!
 cohost.hosts.vs/refer-all!
@@ -39,10 +42,13 @@ keys
 lazy-seq*
 macroexpand-1
 meta
+nil?
+not
 ns-interns
 ns-publics
 ns-resolve
 number?
+re-matches
 reduced?
 set
 slurp
@@ -54,6 +60,8 @@ transient?
 uuid?
 var-get
 var?
+vec
+vs.core/char-count
 vs.core/char-lower-case
 vs.core/char-upper-case
 vs.core/num-equals
@@ -68,3 +76,4 @@ vs.interop/-spit
 vs.interop/instance-of?
 vs.macros/and-core
 vs.macros/when-core
+vs.macros/when-not-core
