@@ -539,9 +539,18 @@
    `throw!` / `:vs-type` \"C\" literal, file by file and line by line; then the class of every `(register-class! \"C\"
    …)` that carries a :ctor."
   [ctx files]
-  (let [srcs (map (fn [f] (text ctx f)) files)]
-    (vec (concat (for [s srcs l (rd/source-lines s) m (re-seq make-re l)] (nth m 2))
-                 (mapcat registered-ctor-classes srcs)))))
+  ;; each file's two scans once per context (both callers pour the answer into a set). MEASURED before (2026-12-05,
+  ;; usermanager on the default core, ~250 Clojure libraries): compose runs java-libs once per library, and each run
+  ;; scanned the Java prelude's sources again, character by character — 30+ min of the front in registered-ctor-classes
+  ;; (gdb: compile-cache-key → compose → java-libs → java-classes) before any compile
+  (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
+                             (fn [] (vec (for [l (rd/source-lines (text ctx f)) m (re-seq make-re l)] (nth m 2))))))
+        ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
+                              (fn [] (let [s (text ctx f)]
+                                       ;; the scan answers only `(register-class! "C" …)` forms: a source without the
+                                       ;; name has none
+                                       (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))]
+    (vec (concat (mapcat lits files) (mapcat ctors files)))))
 
 ;; ── java_libs ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
