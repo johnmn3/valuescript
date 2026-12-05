@@ -1,8 +1,7 @@
 package org.teavm.classlib.java.net;
 
-import org.teavm.classlib.java.io.TIOException;
-import org.teavm.classlib.java.io.TInputStream;
-import org.teavm.classlib.java.io.TOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import org.teavm.classlib.java.lang.TVsBridge;
 
 /**
@@ -22,17 +21,17 @@ public class TSocket implements AutoCloseable {
     private int pendingRead = -1;
     private byte[] buffered;
     private int bufferedAt;
-    private TInputStream in;
-    private TOutputStream out;
+    private InputStream in;
+    private OutputStream out;
 
     public TSocket() {
     }
 
-    public TSocket(String host, int port) throws TIOException {
+    public TSocket(String host, int port) throws java.io.IOException {
         connect(new TInetSocketAddress(host, port));
     }
 
-    public TSocket(TInetAddress address, int port) throws TIOException {
+    public TSocket(TInetAddress address, int port) throws java.io.IOException {
         connect(new TInetSocketAddress(address, port));
     }
 
@@ -40,16 +39,16 @@ public class TSocket implements AutoCloseable {
         this.handle = handle;
     }
 
-    public void connect(TSocketAddress endpoint) throws TIOException {
+    public void connect(TSocketAddress endpoint) throws java.io.IOException {
         connect(endpoint, 0);
     }
 
-    public void connect(TSocketAddress endpoint, int timeout) throws TIOException {
+    public void connect(TSocketAddress endpoint, int timeout) throws java.io.IOException {
         if (closed) {
-            throw new TSocketException("Socket is closed");
+            throw new java.net.SocketException("Socket is closed");
         }
         if (handle >= 0) {
-            throw new TSocketException("already connected");
+            throw new java.net.SocketException("already connected");
         }
         TInetSocketAddress a = (TInetSocketAddress) endpoint;
         host = a.getHostString();
@@ -57,7 +56,7 @@ public class TSocket implements AutoCloseable {
         handle = TVsNet.connect(host, port);
     }
 
-    int read(byte[] b, int off, int len) throws TIOException {
+    int read(byte[] b, int off, int len) throws java.io.IOException {
         if (len == 0) {
             return 0;
         }
@@ -71,7 +70,7 @@ public class TSocket implements AutoCloseable {
             }
             Object v = soTimeout > 0 ? TVsBridge.awaitTimed(pendingRead, soTimeout) : TVsBridge.await(pendingRead);
             if (v == TVsBridge.TIMED_OUT) {
-                throw new TSocketTimeoutException("Read timed out");
+                throw new java.net.SocketTimeoutException("Read timed out");
             }
             pendingRead = -1;
             byte[] got = TVsNet.readAnswer(v);
@@ -91,19 +90,19 @@ public class TSocket implements AutoCloseable {
         return n;
     }
 
-    public TInputStream getInputStream() throws TIOException {
+    public InputStream getInputStream() throws java.io.IOException {
         check();
         if (in == null) {
-            in = new TInputStream() {
+            in = new InputStream() {
                 @Override
-                public int read() throws TIOException {
+                public int read() throws java.io.IOException {
                     byte[] b = new byte[1];
                     int n = read(b, 0, 1);
                     return n <= 0 ? -1 : b[0] & 0xFF;
                 }
 
                 @Override
-                public int read(byte[] b, int off, int len) throws TIOException {
+                public int read(byte[] b, int off, int len) throws java.io.IOException {
                     return TSocket.this.read(b, off, len);
                 }
 
@@ -113,7 +112,7 @@ public class TSocket implements AutoCloseable {
                 }
 
                 @Override
-                public void close() throws TIOException {
+                public void close() throws java.io.IOException {
                     TSocket.this.close();
                 }
             };
@@ -121,19 +120,19 @@ public class TSocket implements AutoCloseable {
         return in;
     }
 
-    public TOutputStream getOutputStream() throws TIOException {
+    public OutputStream getOutputStream() throws java.io.IOException {
         check();
         if (out == null) {
-            out = new TOutputStream() {
+            out = new OutputStream() {
                 @Override
-                public void write(int b) throws TIOException {
+                public void write(int b) throws java.io.IOException {
                     write(new byte[] { (byte) b }, 0, 1);
                 }
 
                 @Override
-                public void write(byte[] b, int off, int len) throws TIOException {
+                public void write(byte[] b, int off, int len) throws java.io.IOException {
                     if (outputShut) {
-                        throw new TSocketException("Socket output is shutdown");
+                        throw new java.net.SocketException("Socket output is shutdown");
                     }
                     check();
                     if (len > 0) {
@@ -142,7 +141,7 @@ public class TSocket implements AutoCloseable {
                 }
 
                 @Override
-                public void close() throws TIOException {
+                public void close() throws java.io.IOException {
                     TSocket.this.close();
                 }
             };
@@ -150,12 +149,12 @@ public class TSocket implements AutoCloseable {
         return out;
     }
 
-    private void check() throws TSocketException {
+    private void check() throws java.net.SocketException {
         if (closed) {
-            throw new TSocketException("Socket is closed");
+            throw new java.net.SocketException("Socket is closed");
         }
         if (handle < 0) {
-            throw new TSocketException("Socket is not connected");
+            throw new java.net.SocketException("Socket is not connected");
         }
     }
 

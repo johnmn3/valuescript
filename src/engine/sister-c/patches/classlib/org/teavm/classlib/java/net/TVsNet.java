@@ -2,7 +2,7 @@ package org.teavm.classlib.java.net;
 
 import java.util.Base64;
 import java.util.Map;
-import org.teavm.classlib.java.io.TIOException;
+
 import org.teavm.classlib.java.lang.TVsBridge;
 
 /**
@@ -14,15 +14,15 @@ final class TVsNet {
     private TVsNet() {
     }
 
-    static TSocketException error(String op, Object failure) {
+    static java.net.SocketException error(String op, Object failure) {
         String why = ((TVsBridge.Failure) failure).why;
         if (why.contains("refused")) {
-            return new TConnectException(op + ": " + why);
+            return new java.net.ConnectException(op + ": " + why);
         }
-        return new TSocketException(op + ": " + why);
+        return new java.net.SocketException(op + ": " + why);
     }
 
-    private static Object must(String op, Object v) throws TSocketException {
+    private static Object must(String op, Object v) throws java.net.SocketException {
         if (v instanceof TVsBridge.Failure) {
             throw error(op, v);
         }
@@ -30,29 +30,29 @@ final class TVsNet {
     }
 
     /** -> {handle, port} */
-    static int[] listen(String host, int port) throws TSocketException {
+    static int[] listen(String host, int port) throws java.net.SocketException {
         Object v = must("bind " + host + ":" + port,
                 TVsBridge.await(TVsBridge.request("net", "listen", host, port)));
         Map<?, ?> m = (Map<?, ?>) v;
         return new int[] { ((Number) m.get("h")).intValue(), ((Number) m.get("port")).intValue() };
     }
 
-    static int accept(int h, int timeoutMillis) throws TSocketException, TSocketTimeoutException {
+    static int accept(int h, int timeoutMillis) throws java.net.SocketException, java.net.SocketTimeoutException {
         int rid = TVsBridge.request("net", "accept", h);
         Object v = timeoutMillis > 0 ? TVsBridge.awaitTimed(rid, timeoutMillis) : TVsBridge.await(rid);
         if (v == TVsBridge.TIMED_OUT) {
-            throw new TSocketTimeoutException("Accept timed out");
+            throw new java.net.SocketTimeoutException("Accept timed out");
         }
         return ((Number) must("accept", v)).intValue();
     }
 
-    static int connect(String host, int port) throws TSocketException {
+    static int connect(String host, int port) throws java.net.SocketException {
         return ((Number) must("connect " + host + ":" + port,
                 TVsBridge.await(TVsBridge.request("net", "connect", host, port)))).intValue();
     }
 
     /** a read's answer: its bytes (empty at end of stream) */
-    static byte[] readAnswer(Object v) throws TSocketException {
+    static byte[] readAnswer(Object v) throws java.net.SocketException {
         Map<?, ?> m = (Map<?, ?>) must("read", v);
         if (Boolean.TRUE.equals(m.get("eof"))) {
             return null;
@@ -60,7 +60,7 @@ final class TVsNet {
         return Base64.getDecoder().decode((String) m.get("data"));
     }
 
-    static void write(int h, byte[] b, int off, int len) throws TIOException {
+    static void write(int h, byte[] b, int off, int len) throws java.io.IOException {
         byte[] part = new byte[len];
         System.arraycopy(b, off, part, 0, len);
         must("write", TVsBridge.await(TVsBridge.request("net", "write", h,

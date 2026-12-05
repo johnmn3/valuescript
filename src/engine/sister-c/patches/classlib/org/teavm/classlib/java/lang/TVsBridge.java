@@ -140,10 +140,10 @@ public final class TVsBridge {
     }
 
     /** request, then await: the value, or throws the host's failure as an IOException */
-    public static Object call(String family, String verb, Object... args) throws org.teavm.classlib.java.io.TIOException {
+    public static Object call(String family, String verb, Object... args) throws java.io.IOException {
         Object v = await(request(family, verb, args));
         if (v instanceof Failure) {
-            throw new org.teavm.classlib.java.io.TIOException(family + " " + verb + ": " + ((Failure) v).why);
+            throw new java.io.IOException(family + " " + verb + ": " + ((Failure) v).why);
         }
         return v;
     }

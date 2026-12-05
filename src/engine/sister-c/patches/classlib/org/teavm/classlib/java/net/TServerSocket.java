@@ -1,7 +1,5 @@
 package org.teavm.classlib.java.net;
 
-import org.teavm.classlib.java.io.TIOException;
-
 /** A listening TCP socket over the vs.host bridge's net family; accept parks the calling fiber until a peer connects. */
 public class TServerSocket implements AutoCloseable {
     private int handle = -1;
@@ -12,25 +10,25 @@ public class TServerSocket implements AutoCloseable {
     public TServerSocket() {
     }
 
-    public TServerSocket(int port) throws TIOException {
+    public TServerSocket(int port) throws java.io.IOException {
         this(port, 50, null);
     }
 
-    public TServerSocket(int port, int backlog) throws TIOException {
+    public TServerSocket(int port, int backlog) throws java.io.IOException {
         this(port, backlog, null);
     }
 
-    public TServerSocket(int port, int backlog, TInetAddress bindAddr) throws TIOException {
+    public TServerSocket(int port, int backlog, TInetAddress bindAddr) throws java.io.IOException {
         bind(new TInetSocketAddress(bindAddr, port), backlog);
     }
 
-    public void bind(TSocketAddress endpoint) throws TIOException {
+    public void bind(TSocketAddress endpoint) throws java.io.IOException {
         bind(endpoint, 50);
     }
 
-    public void bind(TSocketAddress endpoint, int backlog) throws TIOException {
+    public void bind(TSocketAddress endpoint, int backlog) throws java.io.IOException {
         if (closed) {
-            throw new TSocketException("Socket is closed");
+            throw new java.net.SocketException("Socket is closed");
         }
         TInetSocketAddress a = endpoint == null ? new TInetSocketAddress(0) : (TInetSocketAddress) endpoint;
         int[] r = TVsNet.listen(a.getHostString(), a.getPort());
@@ -38,12 +36,12 @@ public class TServerSocket implements AutoCloseable {
         localPort = r[1];
     }
 
-    public TSocket accept() throws TIOException {
+    public TSocket accept() throws java.io.IOException {
         if (closed) {
-            throw new TSocketException("Socket is closed");
+            throw new java.net.SocketException("Socket is closed");
         }
         if (handle < 0) {
-            throw new TSocketException("Socket is not bound yet");
+            throw new java.net.SocketException("Socket is not bound yet");
         }
         return new TSocket(TVsNet.accept(handle, soTimeout));
     }
