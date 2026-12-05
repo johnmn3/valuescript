@@ -126,28 +126,30 @@ vs-aot --host --inherit-env --dir /::/ serve.wasm src/term/hosts/browser reagami
 - **History**: atom.broker `claude/vsv2-browser-mesh` (`c211094827f`, `a9c42fe33a5`, 2026-10-20, never merged) built the
   first browser mesh with the count and the bring-up in its page script; this one keeps its WASI, its proof program
   (`test/hosts/browser/progs/mesh_proof.vs`) and its twelve checks, and moves the construction into VS.
-- **Not yet**: eve.dom's guest state (`vendor/eve/src/eve/dom/core.cljc` `st`: the op queue, the handle ranges, the
-  callback table) is one set of volatiles in the shared memory, written by whichever thread makes a DOM op: two
-  threads making DOM ops at once write one queue (the Reagami counter: main's click handler drives d3 while the
-  renderer re-renders on its worker; MEASURED 2026-12-05: both threads sent the same frame, then `eve.dom: a callback
-  threw: transition not found`, and the counter stays at 0). One thread's DOM at a time works (`progs/dom_future.cljs`).
-  The host bridge's read state (`vs.host`'s `-linebuf`, `-answers`, `-events`) is shared the same way; each thread
+- **eve.dom on several threads**: each thread that makes DOM ops is a guest of its own (eve's
+  `src/eve/dom/core.cljc`, THE GUESTS; `vendor/eve/src/eve/dom/core.cljc` is its copy): its queue, its frames, its
+  handle range, keyed by the host's `:thread` — on VS the mesh worker id (`eve.dom.vs-host`). The callbacks, the learned
+  methods and types, the animation frames are shared, so a page event runs its callback on main whichever thread
+  registered it. A worker has no task loop of its own (VS's runs on main), so its queued ops flush at once rather than
+  in the microtask after its task. MEASURED before (2026-12-05, one guest for every thread): the Reagami counter's
+  click handler on main (d3) and its renderer on worker 1 wrote one queue, both sent the same frame, and the page
+  answered `eve.dom: a callback threw: transition not found`; ten clicks counted 0.
+  The host bridge's read state (`vs.host`'s `-linebuf`, `-answers`, `-events`) is one for every thread; each thread
   reads only its own ring and an answer line arrives whole, so the threads do not meet in it — a line larger than one
   64 KiB read, on two threads at once, would.
 
-Measured 2026-12-05, headless Chromium 1243 (Playwright's), this box (4 cores, shared with other jobs: load 3.5-5),
+Measured 2026-12-05, headless Chromium 1243 (Playwright's), this box (4 cores, shared with other jobs: load 3.5-6.5),
 modules from the mesh link: `VS_BIN=<a tree's bin/vs with the native launcher built> VS_AOT=<its vs-aot> python3
 test/hosts/browser/threads_test.py --p3 <git archive ebbdac9e7 test-cljs-thread>` → **`HOST-TEST: browser-mesh
-checks=62 pass=58 fail=4`**. Green: the bridge check; HEAD of `/program.wasm`, `/threads.wasm`, `/threads.tcb.json`
+checks=62 pass=61 fail=1`**. Green: the bridge check; HEAD of `/program.wasm`, `/threads.wasm`, `/threads.tcb.json`
 and `/` (the length from the stat, no body); the 44 MB module served three times by one server, whole each time
-(59.6, 62.7, 64.0 s); the failure paths (a worker loop's trap: `vs-mesh: crash: worker 1 trapped: trap: unreachable`,
+(72.7, 65.2, 58.0 s); the failure paths (a worker loop's trap: `vs-mesh: crash: worker 1 trapped: trap: unreachable`,
 code 134; its status 1: `vs-mesh: crash: worker 1: the globals image main published does not match this module
 (vs_worker_loop status 1) …`, code 1; a page without isolation: `vs-mesh: crash: the page is not cross-origin
-isolated …`, state `error`, dom.js not started); the Reagami counter rendered on the mesh page (first paint 18.4 s, 4
-instances at `workers=3`); `progs/dom_future.cljs` (main 0, the render on worker 1, the future on worker 2, a click
-counts to 100); the done bar at 3 and at 1 workers; P2's twelve (bench-canon `checksum: 548832`, the Node mesh's);
-four of the five P3 programs. Red: the Reagami counter's ten clicks, d3's bar and the confetti (Not yet, above: eve.dom
-on two threads at once), and `p3-smoke`'s expected file (`{:a "x"}`; `println` prints `{:a x}`, as Clojure's does —
+isolated …`, state `error`, dom.js not started); the Reagami counter on the mesh page (first paint 18.9 s, 4
+instances at `workers=3`; ten clicks to `Counted: 1000`, d3's bar at 100%, the confetti); `progs/dom_future.cljs`
+(main 0, the render on worker 1, the future on worker 2, a click counts to 100); the done bar at 3 and at 1 workers; P2's twelve (bench-canon `checksum: 548832`, the Node mesh's);
+four of the five P3 programs. Red: `p3-smoke`'s expected file (`{:a "x"}`; `println` prints `{:a x}`, as Clojure's does —
 the Node mesh prints the same). A page whose module is 44 MB takes 73-88 s, most of it `serve.vs` sending the module
 (vs.http.net's writes of 180 KiB each; one write of the whole ran the server's slab out on the second load).
 

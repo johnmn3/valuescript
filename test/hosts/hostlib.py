@@ -57,15 +57,19 @@ def progs(host):
 
 
 def _build_hash(files):
-    """the hex digest of `files` (each named and hashed), the vs.* sources a program can reach under src/vs and the
-    builder — the one `vs` compiles with: VALUESCRIPT_PATH when set, else the committed valuescript.wasm (the round-2
-    audit's nit: a VALUESCRIPT_PATH compile could be served the committed builder's result)"""
+    """the hex digest of `files` (each named and hashed), the sources a program can reach — every library root the
+    launcher resolves a namespace from: src/ (vs.*, cljs-thread, clojure.*, java.*, …) and vendor/ (eve, reagami, …) —
+    and the builder — the one `vs` compiles with: VALUESCRIPT_PATH when set, else the committed valuescript.wasm (the
+    round-2 audit's nit: a VALUESCRIPT_PATH compile could be served the committed builder's result). MEASURED before
+    (2026-12-05): the hash read src/vs's .vs alone, so an edit of vendor/eve's eve.dom was served the compile cached
+    before it"""
     import hashlib
     h = hashlib.sha256()
     files = list(files)
-    for root, dirs, fs in os.walk(os.path.join(VSROOT, "src", "vs")):
-        dirs[:] = [d for d in dirs if d not in ("kernel", "toolchain")]
-        files += [os.path.join(root, f) for f in sorted(fs) if f.endswith(".vs")]
+    for top in ("src", "vendor"):
+        for root, dirs, fs in os.walk(os.path.join(VSROOT, top)):
+            dirs[:] = sorted(d for d in dirs if d not in ("kernel", "toolchain", "engine", "node_modules"))
+            files += [os.path.join(root, f) for f in sorted(fs) if f.endswith((".vs", ".cljc", ".cljs", ".clj"))]
     files.append(os.environ.get("VALUESCRIPT_PATH") or os.path.join(VSROOT, "src", "vs", "kernel", "wasm", "valuescript.wasm"))
     for f in files:
         h.update(f.encode() + b"\0" + hashlib.sha256(open(f, "rb").read()).digest())
