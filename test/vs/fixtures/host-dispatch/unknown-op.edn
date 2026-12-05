@@ -13,4 +13,6 @@
  {:family :fetch :verb :send :reason :unserved :served #{:timer :random}}
  {:family :kv :verb :get :reason :unserved :served #{:net}}
  {:family :opfs :verb :read :reason :unserved :served #{}}
- {:family :http :verb :handle :reason :unserved :served #{:fetch}}]
+ {:family :http :verb :respond :reason :unserved :served #{:fetch}}
+ {:family :http :verb :handle :reason :unknown-op}
+ {:family :net :verb :tcp-create :reason :unknown-op}]

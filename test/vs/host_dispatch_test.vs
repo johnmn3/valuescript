@@ -168,19 +168,28 @@
         resp (cap/send-request c req)]
     (is (= 200 (cap/response-status resp)))
     (is (= "ok:/mini" (cap/response-body resp)))
-    (is (= [[:fetch :send ["/mini"]]] @(:log b)))))
+    (is (= [[:fetch :send ["/mini" {:method "GET" :headers {} :body nil}]]] @(:log b)))))
+
+(deftest frame-http-client-sends-method-headers-and-body
+  (testing "W5: the request's method, headers and body reach the fetch op, not its path alone"
+    (let [b (backend #{:fetch} {[:fetch :send] (fn [args] {:status 201 :body (get (second args) :body)})})
+          c (d/frame-http-client b)
+          req (d/http-request {:method "PUT" :path "http://x.test/k" :headers {"content-type" "text/plain"} :body "v1"})
+          resp (cap/send-request c req)]
+      (is (= 201 (cap/response-status resp)))
+      (is (= "v1" (cap/response-body resp)))
+      (is (= [[:fetch :send ["http://x.test/k" {:method "PUT" :headers {"content-type" "text/plain"} :body "v1"}]]]
+             @(:log b))))))
 
 (deftest frame-net-carrier
-  (let [b (backend #{:net}
-                  {[:net :tcp-create] (fn [args] {:sock :tcp :family (first args)})
-                   [:net :udp-create] (fn [args] {:sock :udp :family (first args)})
-                   [:net :resolve] (fn [args] [{:name (first args) :addr "127.0.0.1"}])})
-        c (d/frame-net b)]
-    (is (= {:sock :tcp :family :ipv4} (cap/tcp-create c :ipv4)))
-    (is (= {:sock :udp :family :ipv4} (cap/udp-create c :ipv4)))
-    (is (= [{:name "example.test" :addr "127.0.0.1"}] (cap/resolve c "example.test")))
-    (is (= c (cap/instance-network c)))
-    (is (= 3 (count @(:log b))))))
+  (testing "W4: no net op creates an unconnected socket or resolves a name — refused not-served, nothing dispatched"
+    (let [b (backend #{:net})
+          c (d/frame-net b)]
+      (is (= "not-served" (:code (thrown-data (fn [] (cap/tcp-create c :ipv4))))))
+      (is (= "not-served" (:code (thrown-data (fn [] (cap/udp-create c :ipv4))))))
+      (is (= "not-served" (:code (thrown-data (fn [] (cap/resolve c "example.test"))))))
+      (is (= c (cap/instance-network c)))
+      (is (= [] @(:log b))))))
 
 (deftest frame-fs-carrier
   (let [files (atom ["a.txt" "b.txt"])
@@ -197,7 +206,12 @@
     (cap/unlink-at c "a.txt")
     (is (= ["b.txt"] (cap/read-dir c)))
     (is (= c (cap/readable-descriptor c)))
-    (is (pos? (count @(:log b))))))
+    (is (pos? (count @(:log b))))
+    (testing "W6: a descriptor method no opfs op serves refuses not-served — never a success that did nothing"
+      (doseq [f [(fn [] (cap/stat-at c "b.txt")) (fn [] (cap/create-dir-at c "d")) (fn [] (cap/rename-at c "b.txt" c "c.txt"))
+                 (fn [] (cap/sync c)) (fn [] (cap/readlink-at c "b.txt")) (fn [] (cap/set-size-at c "b.txt" 0))
+                 (fn [] (cap/set-times-at c "b.txt" nil))]]
+        (is (= "not-served" (:code (thrown-data f))))))))
 
 (deftest frame-idb-carrier
   (let [b (backend #{:idb}
@@ -209,17 +223,39 @@
     (is (= ["storeA:k1"] (cap/read-dir c)))
     (is (= "storeA/item" (cap/read-via-stream c "item")))
     (cap/unlink-at c "item")
-    (is (= :idb (first (first @(:log b)))))))
+    (is (= :idb (first (first @(:log b)))))
+    (is (= "not-served" (:code (thrown-data (fn [] (cap/create-dir-at c "d"))))))
+    (is (= "not-served" (:code (thrown-data (fn [] (cap/sync c))))))))
 
 (deftest frame-http-handler-carrier
-  (let [b (backend #{:http}
-                  {[:http :handle] (fn [args] {:status 201 :body (str "handled:" (first args))})})
-        c (d/frame-http-handler b)
-        req (d/http-request {:path "/in"})
-        resp (cap/handle c req)]
-    (is (= 201 (cap/response-status resp)))
-    (is (= "handled:/in" (cap/response-body resp)))
-    (is (= [[:http :handle ["/in"]]] @(:log b)))))
+  (testing "W4: a host hands the program its requests; no host op handles one for it — refused, nothing dispatched"
+    (let [b (backend #{:http})
+          c (d/frame-http-handler b)
+          data (thrown-data (fn [] (cap/handle c (d/http-request {:path "/in"}))))]
+      (is (= "not-served" (:code data)))
+      (is (= [] @(:log b))))))
+
+(deftest live-arms-for-every-listed-verb
+  (testing "W4: the clocks' arms read the program's own WASI clocks (no host needed)"
+    (let [inv (:invoke (d/live-backend))]
+      (is (pos? (inv :timer :now [])))
+      (is (= 1 (inv :timer :resolution [])))
+      (is (number? (inv :timer :mono-now [])))
+      (is (= 1 (inv :timer :mono-resolution [])))))
+  (testing "W4: no listed pair falls through to unknown-op: each arm reaches vs.host, which (no host here) refuses not-served"
+    (let [inv (:invoke (d/live-backend))]
+      (doseq [[fam verbs] d/ops
+              verb verbs
+              :when (not (contains? #{[:timer :now] [:timer :resolution] [:timer :mono-now] [:timer :mono-resolution]
+                                      [:http :respond] [:worker :post-parent] [:worker :close] [:worker :recv]
+                                      [:worker :next]}
+                                    [fam verb]))]
+        (let [d (thrown-data (fn [] (inv fam verb (case fam
+                                                    :kv ["k"] :sql ["SELECT 1"] :fetch ["http://x.test/"]
+                                                    :net [1] :random [4] :timer [1] :opfs ["f"] :idb ["s" "k"]
+                                                    :worker ["u" :host] :prove [{} {}] :proc [["true"]] :ws ["a" "b"]
+                                                    []))))]
+          (is (not= "unknown-op" (when (map? d) (:code d))) (str fam "/" verb " has no live arm")))))))
 
 ;; ── WASI carriers (a test for each) ─────────────────────────────────
 
@@ -251,15 +287,13 @@
     (is (= :random (first (first @(:log b)))))))
 
 (deftest wasi-network-carrier
-  (let [b (backend #{:net}
-                  {[:net :tcp-create] (fn [args] {:wasi-tcp (first args)})
-                   [:net :udp-create] (fn [args] {:wasi-udp (first args)})
-                   [:net :resolve] (fn [args] [{:name (first args) :addr "0.0.0.0"}])})
+  (let [b (backend #{:net})
         c (d/wasi-network b)]
-    (is (= {:wasi-tcp :ipv6} (cap/tcp-create c :ipv6)))
-    (is (= {:wasi-udp :ipv6} (cap/udp-create c :ipv6)))
-    (is (= [{:name "wasi.test" :addr "0.0.0.0"}] (cap/resolve c "wasi.test")))
-    (is (= c (cap/instance-network c)))))
+    (is (= "not-served" (:code (thrown-data (fn [] (cap/tcp-create c :ipv6))))))
+    (is (= "not-served" (:code (thrown-data (fn [] (cap/udp-create c :ipv6))))))
+    (is (= "not-served" (:code (thrown-data (fn [] (cap/resolve c "wasi.test"))))))
+    (is (= c (cap/instance-network c)))
+    (is (= [] @(:log b)))))
 
 (deftest wasi-http-client-carrier
   (let [b (backend #{:fetch}
@@ -268,7 +302,7 @@
         resp (cap/send-request c (d/http-request {:path "/wasi"}))]
     (is (= 204 (cap/response-status resp)))
     (is (= "wasi:/wasi" (cap/response-body resp)))
-    (is (= [[:fetch :send ["/wasi"]]] @(:log b)))))
+    (is (= [[:fetch :send ["/wasi" {:method "GET" :headers {} :body nil}]]] @(:log b)))))
 
 (deftest wasi-dir-carrier
   (let [b (backend #{:opfs}
