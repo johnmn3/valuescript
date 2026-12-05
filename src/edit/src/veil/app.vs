@@ -4,7 +4,7 @@
    This is the main editor application, following the same pattern as
    valuescript.inspector.app. All view functions return hiccup. Nexus handles
    action dispatch and effects. The vs runtime compiles this and serves
-   it to the browser via PeerServer." {:vs/lang true}
+   it to the browser via PeerServer."
   (:require [vs.replicant :as r]
             [vs.nexus :as nx]
             [veil.app.tabs :as tabs]
@@ -49,8 +49,8 @@
      ;; ONE effect (one swap!, one render): three swap-ins here used to
      ;; re-render the whole app three times per keystroke.
      (let [doc (or (get state ":doc") "")
-           new-doc (str (subs doc 0 from) text (subs doc to))
-           new-cursor (+ from (count text))
+           new-doc (str (.slice doc 0 from) text (.slice doc to))
+           new-cursor (+ from (.-length (or text "")))
            dirty (not= new-doc (get state ":original-doc"))]
        [["effect/merge-in" {":doc" new-doc ":cursor" new-cursor ":dirty" dirty}]]))
 
@@ -519,11 +519,11 @@
    Memoized: scanning 15k lines on every render locks up the worker."
   [state]
   (let [doc (or (get state ":doc") "")
-        dlen (count doc)
+        dlen (.-length doc)
         ;; Cheap cache key: length + first/last 100 chars.
         cache-key (when (pos? dlen)
-                    [dlen (subs doc 0 (min 100 dlen))
-                     (subs doc (max 0 (- dlen 100)) dlen)])
+                    [dlen (.slice doc 0 (min 100 dlen))
+                     (.slice doc (max 0 (- dlen 100)) dlen)])
         cached (when cache-key (get @symbol-palette-cache cache-key))]
     (if cached
       cached
@@ -532,7 +532,7 @@
             result (loop [i 0 out []]
                      (if (>= i n)
                        out
-                       (let [ln (aget lines i)
+                       (let [ln (vs.core/aget lines i)
                              trimmed (.trim ln)
                              defn? (.startsWith trimmed "(defn ")
                              def? (and (.startsWith trimmed "(def ") (not defn?))
@@ -1153,12 +1153,12 @@
    (fn [ctx store line]
      (store (fn [s]
               (let [doc (or (get s ":doc") "")
-                    n (count doc)
+                    n (.-length doc)
                     target (max 1 line)
                     offsets (loop [i 0 out [0]]
                               (if (>= i n)
                                 out
-                                (if (= "\n" (subs doc i (inc i)))
+                                (if (= "\n" (.slice doc i (inc i)))
                                   (recur (inc i) (conj out (inc i)))
                                   (recur (inc i) out))))
                     idx (dec target)
@@ -1212,9 +1212,9 @@
                 (if (nil? line) s
                   (let [;; Convert 1-based line → doc offset at line start
                         offsets (loop [i 0 pos 0 out [0]]
-                                  (if (>= i (count doc))
+                                  (if (>= i (.-length doc))
                                     out
-                                    (if (= "\n" (subs doc i (inc i)))
+                                    (if (= "\n" (.slice doc i (inc i)))
                                       (recur (inc i) (inc i) (conj out (inc i)))
                                       (recur (inc i) pos out))))
                         idx (dec line)
@@ -1313,8 +1313,8 @@
                     ;; (e.g., `npm test`). Trim from the head so the
                     ;; most recent output is always visible.
                     cap (* 256 1024)
-                    clipped (if (> (count joined) cap)
-                              (subs joined (- (count joined) cap))
+                    clipped (if (> (.-length joined) cap)
+                              (.slice joined (- (.-length joined) cap))
                               joined)]
                 (assoc s ":terminal-output" clipped)))))
 
@@ -1637,8 +1637,8 @@
              (-> (js/fetch "/api/git/branch")
                  (.then (fn [r] (.json r))))))
          (.then (fn [results]
-                  (let [status-res (aget results 0)
-                        branch-res (aget results 1)
+                  (let [status-res (vs.core/aget results 0)
+                        branch-res (vs.core/aget results 1)
                         files (if (.-ok status-res)
                                 (js->clj (.-files status-res))
                                 [])
@@ -2156,9 +2156,9 @@
 
 (defn- line-starts-of [doc]
   (loop [i 0 out [0]]
-    (if (>= i (count doc))
+    (if (>= i (.-length doc))
       out
-      (if (= "\n" (subs doc i (inc i)))
+      (if (= "\n" (.slice doc i (inc i)))
         (recur (inc i) (conj out (inc i)))
         (recur (inc i) out)))))
 
@@ -2172,14 +2172,14 @@
         cursor-line (loop [i 0 pos 0]
                       (if (>= i (.-length lines))
                         (.-length lines)
-                        (let [line-len (.-length (aget lines i))]
+                        (let [line-len (.-length (vs.core/aget lines i))]
                           (if (>= (+ pos line-len) cursor-pos)
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
         total-lines (.-length lines)
         ;; Virtual viewport: only render lines near the cursor
         viewport-size 60
-        viewport-start (max 0 (- cursor-line (/ viewport-size 2)))
+        viewport-start (max 0 (- cursor-line (quot viewport-size 2)))
         viewport-end (min total-lines (+ viewport-start viewport-size))
         ;; Bracket matching: if the cursor (or char-before) is on a
         ;; bracket, compute its match and turn the two doc-offsets
@@ -2232,7 +2232,7 @@
                                     ;; Same-line clip only; multi-line
                                     ;; matches are rare for in-file
                                     ;; search — clip to line end via tc.
-                                    line-len (.-length (aget lines (dec fl)))
+                                    line-len (.-length (vs.core/aget lines (dec fl)))
                                     end-col (if (= fl tl) tc line-len)
                                     range-entry {:from fc :to end-col
                                                  :current (= i cur-idx)}
@@ -2255,7 +2255,7 @@
                :data-testid "content"}
           (mapv (fn [i]
             [:div {:replicant/key i}
-              (editor-line (aget lines i) (inc i) cursor-line lang file-path
+              (editor-line (vs.core/aget lines i) (inc i) cursor-line lang file-path
                            (and bracket-lines (get bracket-lines (inc i)))
                            (and search-ranges (get search-ranges (inc i)))
                            (and extra-carets-per-line
@@ -2490,14 +2490,14 @@
         cursor-line (loop [i 0 pos 0]
                       (if (>= i (.-length lines))
                         (.-length lines)
-                        (let [line-len (.-length (aget lines i))]
+                        (let [line-len (.-length (vs.core/aget lines i))]
                           (if (>= (+ pos line-len) cursor-pos)
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
         cursor-col (loop [i 0 pos 0]
                      (if (>= i (.-length lines))
                        1
-                       (let [line-len (.-length (aget lines i))]
+                       (let [line-len (.-length (vs.core/aget lines i))]
                          (if (>= (+ pos line-len) cursor-pos)
                            (inc (- cursor-pos pos))
                            (recur (inc i) (+ pos line-len 1))))))
@@ -2573,16 +2573,16 @@
         cursor-line (loop [i 0 pos 0]
                       (if (>= i total)
                         total
-                        (let [line-len (.-length (aget lines i))]
+                        (let [line-len (.-length (vs.core/aget lines i))]
                           (if (>= (+ pos line-len) cursor-pos)
                             (inc i)
                             (recur (inc i) (+ pos line-len 1))))))
         viewport-size 60
-        view-start (max 1 (- cursor-line (/ viewport-size 2)))
+        view-start (max 1 (- cursor-line (quot viewport-size 2)))
         view-end   (min total (+ view-start viewport-size))
         ;; Per-line kind: :empty :paren :ws :text
         kind-at (fn [i]
-                  (let [ln (aget lines i)
+                  (let [ln (vs.core/aget lines i)
                         t  (.trim ln)]
                     (cond
                       (= "" t) "empty"
@@ -2595,9 +2595,9 @@
         match-lines (when (and search (:matches search))
                       (let [matches (:matches search)
                             offsets (loop [i 0 pos 0 acc [0]]
-                                      (if (>= i (count doc))
+                                      (if (>= i (.-length doc))
                                         acc
-                                        (if (= "\n" (subs doc i (inc i)))
+                                        (if (= "\n" (.slice doc i (inc i)))
                                           (recur (inc i) (inc i) (conj acc (inc i)))
                                           (recur (inc i) pos acc))))]
                         (into #{}
@@ -3026,14 +3026,14 @@
    (def NAME form and return its name, or nil when no enclosing
    def is found."
   [doc target-line]
-  (when (and doc (pos? (count doc)))
+  (when (and doc (pos? (.-length doc)))
     (let [lines (.split doc "\n")
           n (.-length lines)
           t (max 0 (min target-line (dec n)))]
       (loop [i t]
         (if (< i 0)
           nil
-          (let [ln (aget lines i)
+          (let [ln (vs.core/aget lines i)
                 trimmed (.trim ln)]
             ;; Match (defn <name> or (def <name> at the very start of
             ;; the trimmed line, stopping at the first whitespace.

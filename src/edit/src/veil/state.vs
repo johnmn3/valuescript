@@ -5,7 +5,7 @@
    Transactions describe state transitions: changes + selection + effects.
    Applying a transaction produces a new EditorState.
 
-   Phase 2 of the Veil code editor." {:vs/lang true}
+   Phase 2 of the Veil code editor."
   (:require [veil.text :as t]
             [veil.changeset :as cs]
             [veil.selection :as sel]))

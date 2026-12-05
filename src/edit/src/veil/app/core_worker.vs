@@ -31,7 +31,7 @@
      derefAppState   () -> {ref}|{error}     main's appState atom deref
      now             () -> ms                performance.now
    Parse decisions, the line-token cache, wood conversion, and the
-   render composition live here." {:vs/lang true}
+   render composition live here."
   (:require [veil.app :as app]))
 
 (def state (js-obj))
@@ -40,11 +40,11 @@
   "Install the platform object; reset the per-file line-token cache.
    Called once by the shim after the runtime is up."
   [pf]
-  (aset state "platform" pf)
-  (aset state "fileLineCache" (new js/Map)))
+  (vs.core/aset state "platform" pf)
+  (vs.core/aset state "fileLineCache" (new js/Map)))
 
-(defn- platform [] (aget state "platform"))
-(defn- now [] ((aget (platform) "now")))
+(defn- platform [] (vs.core/aget state "platform"))
+(defn- now [] ((vs.core/aget (platform) "now")))
 
 ;; ── parse ──────────────────────────────────────────────────────────
 
@@ -65,19 +65,19 @@
 ;; veil.app/get-cst-line-tokens.
 (defn- walk-cst [pf lines node]
   (when-not (nil? node)
-    (let [children ((aget pf "cstChildren") node)]
+    (let [children ((vs.core/aget pf "cstChildren") node)]
       (if-not (nil? children)
-        (let [it ((aget pf "cstChildIter") node)]
+        (let [it ((vs.core/aget pf "cstChildIter") node)]
           (loop []
             (let [step (.next it)]
               (when-not (.-done step)
                 (walk-cst pf lines (.-value step))
                 (recur)))))
-        (let [line ((aget pf "cstLine") node)]
+        (let [line ((vs.core/aget pf "cstLine") node)]
           (when-not (nil? line)
-            (let [type ((aget pf "cstType") node)]
+            (let [type ((vs.core/aget pf "cstType") node)]
               (when (not= type "newline")
-                (let [raw ((aget pf "cstRaw") node)]
+                (let [raw ((vs.core/aget pf "cstRaw") node)]
                   (when (and raw (not= raw ""))
                     (if (.includes raw "\n")
                       ;; Multi-line trivia: per-line slices so the
@@ -85,7 +85,7 @@
                       (let [parts (.split raw "\n")]
                         (loop [i 0]
                           (when (< i (.-length parts))
-                            (let [part (aget parts i)]
+                            (let [part (vs.core/aget parts i)]
                               (when (not= part "")
                                 (add-to-line lines (+ line i)
                                              (js-obj "raw" part "type" type))))
@@ -103,7 +103,7 @@
   "CST-token lookup for veil.app's editor-line renderer. nil when the
    file or line has no cached tokens."
   [file-path line-num]
-  (let [cache (aget state "fileLineCache")
+  (let [cache (vs.core/aget state "fileLineCache")
         m     (and cache (.get cache file-path))
         nodes (and m (.get m line-num))]
     (when (and nodes (> (.-length nodes) 0))
@@ -114,30 +114,30 @@
    line, cache the index, and return the parse-result message."
   [msg]
   (let [pf   (platform)
-        id   (aget msg "id")
-        path (aget msg "path")
-        text (aget msg "text")
+        id   (vs.core/aget msg "id")
+        path (vs.core/aget msg "path")
+        text (vs.core/aget msg "text")
         t0   (now)
-        lang (when (and path (aget pf "languageForExt"))
-               ((aget pf "languageForExt") path))
+        lang (when (and path (vs.core/aget pf "languageForExt"))
+               ((vs.core/aget pf "languageForExt") path))
         cst0 (cond
-               (and lang (fn? (aget lang "parse")))
-               (try ((aget lang "parse") text) (catch :default _ nil))
+               (and lang (fn? (vs.core/aget lang "parse")))
+               (try ((vs.core/aget lang "parse") text) (catch :default _ nil))
                (nil? lang)
-               (try ((aget pf "parse") text) (catch :default _ nil))
+               (try ((vs.core/aget pf "parse") text) (catch :default _ nil))
                :else nil)
         cst  (or cst0 (empty-cst-root text))
         t1   (now)
-        metal ((aget pf "cstToEve") cst)
+        metal ((vs.core/aget pf "cstToEve") cst)
         t2   (now)
         line-index (build-line-index pf metal)
         t3   (now)]
-    (.set (aget state "fileLineCache") path line-index)
+    (.set (vs.core/aget state "fileLineCache") path line-index)
     ;; Flush dirty L1 pages to shared L2 so main's read sees the new
     ;; CST bytes. Plain-SAB pools have no flushDirty — that's fine.
     (try
-      (let [sl ((aget pf "getSlab"))]
-        (when (and sl (aget sl "flushDirty")) (.flushDirty sl)))
+      (let [sl ((vs.core/aget pf "getSlab"))]
+        (when (and sl (vs.core/aget sl "flushDirty")) (.flushDirty sl)))
       (catch :default _ nil))
     (js-obj "type" "parse-result"
             "id" id
@@ -155,13 +155,13 @@
 (defn- to-wood [pf h]
   (cond
     (nil? h) h
-    ((aget pf "isRef") h) ((aget pf "cljToJs") h)
+    ((vs.core/aget pf "isRef") h) ((vs.core/aget pf "cljToJs") h)
     (js/Array.isArray h)
     (let [out (js/Array.of)]
       (loop [i 0]
         (if (>= i (.-length h))
           out
-          (do (.push out (to-wood pf (aget h i)))
+          (do (.push out (to-wood pf (vs.core/aget h i)))
               (recur (inc i))))))
     ;; primitives + fns (event handlers) pass through untouched
     (or (string? h) (number? h) (boolean? h) (fn? h)) h
@@ -171,8 +171,8 @@
       (loop [i 0]
         (if (>= i (.-length ks))
           out
-          (let [k (aget ks i)]
-            (aset out k (to-wood pf (aget h k)))
+          (let [k (vs.core/aget ks i)]
+            (vs.core/aset out k (to-wood pf (vs.core/aget h k)))
             (recur (inc i))))))))
 
 (defn on-render
@@ -181,19 +181,19 @@
    hiccup to wood, and resolve to the render-result message."
   [msg]
   (let [pf        (platform)
-        id        (aget msg "id")
-        state-loc (aget msg "stateLoc")
+        id        (vs.core/aget msg "id")
+        state-loc (vs.core/aget msg "stateLoc")
         t0        (now)
         resolved  (if (and state-loc
-                           (string? (aget state-loc "pageCIDHex")))
-                    ((aget pf "resolveStateRef") state-loc)
-                    ((aget pf "derefAppState")))]
-    (if (aget resolved "error")
+                           (string? (vs.core/aget state-loc "pageCIDHex")))
+                    ((vs.core/aget pf "resolveStateRef") state-loc)
+                    ((vs.core/aget pf "derefAppState")))]
+    (if (vs.core/aget resolved "error")
       (js/Promise.resolve
-        (js-obj "type" "error" "id" id "error" (aget resolved "error")))
+        (js-obj "type" "error" "id" id "error" (vs.core/aget resolved "error")))
       ;; Main sends the already-dereffed state Ref; no need to deref
       ;; again on this side.
-      (let [st (aget resolved "ref")
+      (let [st (vs.core/aget resolved "ref")
             t1 (now)
             h0 (app/root-view st)
             h  (js-await (js/Promise.resolve h0))
