@@ -10635,3 +10635,9 @@ Moved: none
 Running: nothing per ~/workspace/binary-native/bn.status.md (updated 2026-11-30); bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run, landing blocked at the apply step awaiting John's go-ahead
 Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
 Blocked: none for the lane itself; the held push in the task body is noted as superseded in MEMORY.md by the Nov 30 execution (toby/digest-streaming-sha-pin pushed to public SeniorCareMarket/eve, read-back verified) — no push was made this run
+## UPDATE — 2026-12-05 13:01 ET — toby (bazel-vs-20min)
+## Bazel build-out
+Moved: none — no Bazel lane branch moved (git ls-remote, johnmn3/valuescript, this run: every claude/bazel-* tip read, W0-A census and W0-B cap-registry included, all matching the 12:41 run; main and the integration branch unchanged). The only tip change since 12:41 is toby/coordinator-updates itself, carrying the grok-z 12:41 and 13:01 posts. No new Bazel lane report in the lane work areas (newest lane area still landing-wave7, dated Dec 1 02:53 ET). No new coordinator REPLY — UPDATES.md at the fetched tip ends with the 13:01 grok-z post, latest replies remain the Dec 4 replies already reported.
+Running: No open Bazel lane remains on this seat's list.
+Next: none for the Bazel build-out from this seat unless a new lane is staffed.
+Blocked: none for Bazel lanes. Local load1 2.08 at first check, 11.78 at the tips-save check (no timing claim made).
