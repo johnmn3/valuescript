@@ -67,6 +67,22 @@ public final class TVsBridge {
     @Include(value = "vsbridge.h", isSystem = false)
     private static native int read(Address buf, int max);
 
+    private static java.util.Set<String> served;
+
+    /** does the host serve op family f? (VS_HOST_OPS, comma separated, read once) */
+    public static boolean serves(String f) {
+        if (served == null) {
+            served = new java.util.HashSet<>();
+            String v = System.getenv("VS_HOST_OPS");
+            if (v != null) {
+                for (String s : v.split(",")) {
+                    served.add(s.trim());
+                }
+            }
+        }
+        return served.contains(f);
+    }
+
     private static void install() {
         if (installed) {
             return;
@@ -89,6 +105,13 @@ public final class TVsBridge {
     public static int request(String family, String verb, Object... args) {
         install();
         int rid = nextRid++;
+        if (!serves(family)) {
+            // the runtime half of the capability mapping (vs.host require-family!): a family the host was not
+            // granted (VS_HOST_OPS) is refused here, loudly, before any frame is written
+            early.put(rid, new Failure("no host serves op family :" + family + " (VS_HOST_OPS="
+                    + System.getenv("VS_HOST_OPS") + ")"));
+            return rid;
+        }
         StringBuilder sb = new StringBuilder();
         sb.append("\u001b_vshost [").append(rid).append(',');
         writeJson(sb, family);

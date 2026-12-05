@@ -29,7 +29,9 @@ say "javac patches + $MAIN"
 $JC -d "$W/spatch" -cp "$TCP" $(find "$HERE/patches" -name '*.java')
 $JC -d "$W/app" -cp "$W/spatch:$TCP" $(find "$SRC" -name '*.java')
 say "TeaVM C generation"
-$J -Xmx3g -cp "$CLS/overlay:$CLS/tpatch-gc:$W/spatch:$CLS/tpatch:$TCP:$CLS/driver:$W/app" ejt.Build "$MAIN" "$W/c" c 2
+$JC -d "$W/driver" -cp "$TCP" "$HERE/driver/sister/Build.java"
+$J -Xmx3g -cp "$CLS/overlay:$CLS/tpatch-gc:$W/spatch:$CLS/tpatch:$TCP:$W/driver:$W/app" sister.Build "$MAIN" "$W/c" 2
+cp "$W/c/reachable.txt" "${OUT%.wasm}.reachable.txt"
 cp "$HERE/c/vsbridge.h" "$W/c/"
 say "clang (wasi-sdk) -> $OUT"
 (cd "$W/c" && "$SDK/bin/clang" --target=wasm32-wasip1 -O2 -w -D_WASI_EMULATED_MMAN -D_WASI_EMULATED_SIGNAL \
