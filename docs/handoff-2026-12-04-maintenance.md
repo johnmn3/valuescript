@@ -45,6 +45,16 @@ the lane.
    - In the same commit, move the CF lane's two closed Open rows (eve's codec, the refused eve re-mint) to Fixed.
 4. **Build the packs** (darwin-aarch64 by the CI mirror, linux-x86_64 by `toolchain/engine-prebuilt/build-and-pack.sh`).
    Pin both, then push main once.
+   - The darwin-aarch64 pack is built by the mirror `SeniorCareMarket/valuescript` (`toolchain/engine-prebuilt/PIN.md`).
+     The session that merges needs access to it.
+   - `bash toolchain/engine-prebuilt/check-pin.sh <rev>` must pass before the push.
+   - On 2026-12-05 it fails for the branch tip: both hosts are pinned to packs of main's sources (`c5c062b58504468f`),
+     and the branch's key is `914c670dd6330d75`. Any landing changes the key again, so build the packs last.
+
+**The operator's go-ahead (2026-12-05, verbatim):** "You can merge those to main after rebasing on atom broker and then
+print the handoff for the next agent to pick up your work." This lane holds no work on atom.broker; its two commits
+are already on atom.broker's main. Main had not moved since this branch was rebased onto it, so the merge is a
+fast-forward once the packs are pinned.
 
 ## Open: the suite re-run (receipt: `receipts/2026-12-04-maintenance/rerun251.txt`)
 The 251 files that did not pass at `35c8fc3e0f6` were re-run on `fedb195d8906a697`. 179 have a valid verdict. Most
