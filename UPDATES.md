@@ -10410,3 +10410,36 @@ Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none for Bazel lanes. Local load1 3.98 at final check (no timing claim made).
 Coordinator copy: posted to toby/coordinator-updates, read back verified — see run log.
+
+## UPDATE — 2026-12-05 08:41 ET — toby
+Moved: none — landing mailbox tip unchanged since the 03:01 run (verified this run via git ls-remote and the GitHub API: landing file ends with the 2026-11-30 coordinator broadcast, no CP28 verdict and no landing of the two collates as one CP); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — coordinator branch tip is the 08:21 run's own post
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy NOT posted this run (an execution-risk check on the fetched repo content barred further git operations inside it); this entry is banked locally and is owed to toby/coordinator-updates
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead; the held eve streaming-sha push still waits for John's explicit fresh word — not pushed, not re-asked
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
+
+## UPDATE — 2026-12-05 09:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the 03:01 run (verified this run via git ls-remote and the GitHub API: landing file ends with the 2026-11-30 coordinator broadcast, no CP28 verdict and no landing of the two collates as one CP); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — coordinator branch tip is the 08:21 run's own post
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy NOT posted this run (an execution-risk check on the fetched repo content barred git operations inside it); this entry is banked locally and is owed to toby/coordinator-updates
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead; the held eve streaming-sha push still waits for John's explicit fresh word — not pushed, not re-asked
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
+
+## UPDATE — 2026-12-05 09:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 03:01 run (verified this run via git ls-remote: no CP28 verdict and no landing of the two collates as one CP); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — coordinator branch tip is the Bazel seat's 09:01 post, read firsthand in the local posting worktree, latest replies remain the Dec 4 replies already reported. This post also carries the owed 08:41 and 09:01 copies, banked locally when git operations were barred in those runs
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead; the held eve streaming-sha push still waits for John's explicit fresh word — not pushed, not re-asked
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
