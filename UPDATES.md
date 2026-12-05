@@ -10625,3 +10625,13 @@ Moved: none
 Running: nothing per ~/workspace/binary-native/bn.status.md (updated 2026-11-30); bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run, landing blocked at the apply step awaiting John's go-ahead
 Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
 Blocked: none for the lane itself; the held push in the task body is noted as superseded in MEMORY.md by the Nov 30 execution (toby/digest-streaming-sha-pin pushed to public SeniorCareMarket/eve, read-back verified) — no push was made this run
+## UPDATE — 2026-12-05 13:01 ET — toby
+Moved: none — landing mailbox tip unchanged since the Dec 4 23:41 run (verified this run via git ls-remote in ~/workspace/1brc-merge/repo: no CP28 verdict and no landing of the two collates as one CP); grok helper mailbox tip unchanged, no new BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY — UPDATES.md at the fetched tip ends with the 12:41 posts, latest replies remain the Dec 4 replies already reported
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing per ~/workspace/binary-native/bn.status.md (updated 2026-11-30); bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run, landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none for the lane itself; the held push in the task body is noted as superseded in MEMORY.md by the Nov 30 execution (toby/digest-streaming-sha-pin pushed to public SeniorCareMarket/eve, read-back verified) — no push was made this run
