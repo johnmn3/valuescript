@@ -17,15 +17,17 @@
    number of text rows; :scroll-left, the cells scrolled off the left edge, is this renderer's own key on the view.
 
    Text is joined with `bytes`, never `str`: a line is any byte string, and `str` renders a 0x01-led one as a symbol
-   (vs/docs/abi.md, Bytes)." {:vs/lang true}
+   (vs/docs/abi.md, Bytes). A user namespace: a line is read by byte through the host methods (.-length, .slice,
+   .charCodeAt); the join is `vs.core/bytes` and the one-byte string `vs.core/byte` (core.clj's `bytes` is a byte-array cast and
+   its `byte` a checked cast)."
   (:require [veil.text :as t]
             [veil.selection :as sel]
             [veil.heightmap :as hm]
             [veil.view :as v]
             [vs.term.lineedit :as le]))
 
-(def esc (byte 27))
-(def replacement-char (bytes (byte 0xEF) (byte 0xBF) (byte 0xBD)))
+(def esc (vs.core/byte 27))
+(def replacement-char (vs.core/bytes (vs.core/byte 0xEF) (vs.core/byte 0xBF) (vs.core/byte 0xBD)))
 
 ;; ── the terminal view ──────────────────────────────────────────────
 
@@ -75,14 +77,14 @@
               (cont-byte? (.charCodeAt s (+ i k))) (recur (inc k))
               :else 1)))))
 
-(def ^:private blanks (bytes "                                                                "
+(def ^:private blanks (vs.core/bytes "                                                                "
                              "                                                                "))
 
 (defn- spaces
   "n spaces: a slice of a blank row, not one string per space"
   [n]
   (if (> n 0)
-    (loop [s blanks] (if (>= (count s) n) (subs s 0 n) (recur (bytes s s))))
+    (loop [s blanks] (if (>= (.-length s) n) (.slice s 0 n) (recur (vs.core/bytes s s))))
     ""))
 
 (defn- cell-width
@@ -91,7 +93,7 @@
   (let [b (.charCodeAt cp 0)]
     (cond
       (= b 9) (- tab-width (mod col tab-width))
-      (= 1 (count cp)) (if (or (= b 127) (< b 32)) 2 1)
+      (= 1 (.-length cp)) (if (or (= b 127) (< b 32)) 2 1)
       :else (let [c (le/cp-value cp)]
               (if (and (>= c 0x80) (< c 0xA0)) 1 (le/cp-width cp))))))
 
@@ -101,8 +103,8 @@
   (let [b (.charCodeAt cp 0)]
     (cond
       (= b 9) (spaces (- tab-width (mod col tab-width)))
-      (= 1 (count cp)) (cond (= b 127) "^?"
-                             (< b 32) (bytes "^" (byte (+ b 64)))
+      (= 1 (.-length cp)) (cond (= b 127) "^?"
+                             (< b 32) (vs.core/bytes "^" (vs.core/byte (+ b 64)))
                              (>= b 128) replacement-char
                              :else cp)
       :else (let [c (le/cp-value cp)]
@@ -122,13 +124,13 @@
   "a line of text as terminal cells: a vector of [offset col bytes cells], one per character — its byte offset in
    the line, the cell column it starts at, what is drawn and how many cells that takes"
   [text tab-width]
-  (let [n (count text)
+  (let [n (.-length text)
         tw (max 1 tab-width)]
     (loop [i 0 col 0 out []]
       (if (>= i n)
         out
         (let [L (char-len text i n)
-              [g w] (glyph (subs text i (+ i L)) col tw)]
+              [g w] (glyph (.slice text i (+ i L)) col tw)]
           (recur (+ i L) (+ col w) (conj out [i col g w])))))))
 
 (defn cells-width
@@ -155,14 +157,14 @@
   (let [n (count cells)]
     (loop [i 0 at a out []]
       (if (>= i n)
-        (apply bytes (conj out (spaces (- b at))))
+        (apply vs.core/bytes (conj out (spaces (- b at))))
         (let [[_ col g w] (nth cells i)]
           (cond
             (= w 0) (recur (inc i) at (if (and (> col a) (<= col b)) (conj out g) out))
-            (>= col b) (apply bytes (conj out (spaces (- b at))))
+            (>= col b) (apply vs.core/bytes (conj out (spaces (- b at))))
             (<= (+ col w) a) (recur (inc i) at out)
             (< col a) (recur (inc i) (+ col w) (conj out (spaces (- (+ col w) a))))
-            (> (+ col w) b) (apply bytes (conj out (spaces (- b at))))
+            (> (+ col w) b) (apply vs.core/bytes (conj out (spaces (- b at))))
             :else (recur (inc i) (+ col w) (conj out g))))))))
 
 ;; ── cells, streamed ────────────────────────────────────────────────
@@ -174,7 +176,7 @@
 (defn text-col
   "the cell column of byte offset off in a line of text: (offset->col (line-cells text tab-width) off), walked"
   [text tab-width off]
-  (let [n (count text)
+  (let [n (.-length text)
         tw (max 1 tab-width)]
     (loop [i 0 col 0]
       (if (or (>= i n) (>= i off))
@@ -182,42 +184,42 @@
         (let [L (char-len text i n)
               b (.charCodeAt text i)]
           (recur (+ i L)
-                 (+ col (if (and (= L 1) (>= b 32) (< b 127)) 1 (cell-width (subs text i (+ i L)) col tw)))))))))
+                 (+ col (if (and (= L 1) (>= b 32) (< b 127)) 1 (cell-width (.slice text i (+ i L)) col tw)))))))))
 
 (defn text-width
   "the cells a line of text spans: (cells-width (line-cells text tab-width)), walked"
   [text tab-width]
-  (text-col text tab-width (count text)))
+  (text-col text tab-width (.-length text)))
 
-(defn- run-to [out text rs i] (if (< rs 0) out (bytes out (subs text rs i))))
+(defn- run-to [out text rs i] (if (< rs 0) out (vs.core/bytes out (.slice text rs i))))
 
 (defn text-clip
   "columns [a, b) of a line of text as exactly b - a cells: (clip (line-cells text tab-width) a b), walked — a run of
    characters drawn as themselves is one slice of the line"
   [text tab-width a b]
-  (let [n (count text)
+  (let [n (.-length text)
         tw (max 1 tab-width)]
     ;; at: the column drawn to; rs: where the open run of characters drawn as themselves began (-1: none)
     (loop [i 0 col 0 at a rs -1 out ""]
       (if (>= i n)
-        (bytes (run-to out text rs n) (spaces (- b at)))
+        (vs.core/bytes (run-to out text rs n) (spaces (- b at)))
         (let [L (char-len text i n)
               c0 (.charCodeAt text i)
               plain (and (= L 1) (>= c0 32) (< c0 127))
-              cp (if plain "" (subs text i (+ i L)))
+              cp (if plain "" (.slice text i (+ i L)))
               w (if plain 1 (cell-width cp col tw))
               self (or plain (and (> L 1) (as-is? cp)))]
           (cond
             (= w 0) (if (and (> col a) (<= col b))
                       (recur (+ i L) col at (if (< rs 0) i rs) out)
                       (recur (+ i L) col at -1 (run-to out text rs i)))
-            (>= col b) (bytes (run-to out text rs i) (spaces (- b at)))
+            (>= col b) (vs.core/bytes (run-to out text rs i) (spaces (- b at)))
             (<= (+ col w) a) (recur (+ i L) (+ col w) at -1 (run-to out text rs i))
-            (< col a) (recur (+ i L) (+ col w) (+ col w) -1 (bytes (run-to out text rs i) (spaces (- (+ col w) a))))
-            (> (+ col w) b) (bytes (run-to out text rs i) (spaces (- b at)))
+            (< col a) (recur (+ i L) (+ col w) (+ col w) -1 (vs.core/bytes (run-to out text rs i) (spaces (- (+ col w) a))))
+            (> (+ col w) b) (vs.core/bytes (run-to out text rs i) (spaces (- b at)))
             self (recur (+ i L) (+ col w) (+ col w) (if (< rs 0) i rs) out)
             :else (recur (+ i L) (+ col w) (+ col w) -1
-                         (bytes (run-to out text rs i) (cell-bytes cp col tw)))))))))
+                         (vs.core/bytes (run-to out text rs i) (cell-bytes cp col tw)))))))))
 
 (defn fit
   "the text s in exactly n cells: cut at a character, or padded with spaces (a tab as one space)"
@@ -315,7 +317,7 @@
                    (> s0 at) (conj [nil (text-clip text tw at s0)])
                    (> s1 s0) (conj [:selection (text-clip text tw s0 s1)]))))))))
 
-(defn- pad-left [s n] (bytes (spaces (- n (count s))) s))
+(defn- pad-left [s n] (vs.core/bytes (spaces (- n (.-length s))) s))
 
 (defn status-line
   "the status row's text in exactly cols cells: `left` left-aligned, `right` right-aligned — `right` kept whole
@@ -323,7 +325,7 @@
   [left right cols]
   (let [wr (text-width right 1)]
     (if (<= wr cols)
-      (bytes (fit left (- cols wr)) right)
+      (vs.core/bytes (fit left (- cols wr)) right)
       (fit right cols))))
 
 (defn- text-row
@@ -336,9 +338,9 @@
     (let [text (t/line-text doc ln)]
       (if ranges
         (let [segs (text-segments text tw (selected-spans ranges (t/text-line doc ln) tw) left text-cols)]
-          (if (> gutter 0) (into [[:gutter (bytes (pad-left (str ln) (dec gutter)) " ")]] segs) segs))
+          (if (> gutter 0) (into [[:gutter (vs.core/bytes (pad-left (str ln) (dec gutter)) " ")]] segs) segs))
         (let [s (text-clip text tw left (+ left text-cols))]
-          (if (> gutter 0) [[:gutter (bytes (pad-left (str ln) (dec gutter)) " ")] [nil s]] [[nil s]]))))))
+          (if (> gutter 0) [[:gutter (vs.core/bytes (pad-left (str ln) (dec gutter)) " ")] [nil s]] [[nil s]]))))))
 
 (defn- same-line?
   "is line ln of doc the line ln of pdoc — the same string, not an equal one (an edit replaces the lines it touches;
@@ -388,8 +390,8 @@
         ccol (max 0 (min (dec cols) (+ gutter (- c left))))
         title (or (:title opts) "")
         message (:message opts)
-        status (status-line (if message (bytes " " title "  " message) (bytes " " title))
-                            (bytes "Ln " (str cur-ln) ", Col " (str ch) " ")
+        status (status-line (if message (vs.core/bytes " " title "  " message) (vs.core/bytes " " title))
+                            (vs.core/bytes "Ln " (str cur-ln) ", Col " (str ch) " ")
                             cols)]
     ;; the rows by a loop into a transient, not mapv: a closure over this many locals costs ~20 KiB a call here
     {:size [rows cols]
@@ -412,19 +414,19 @@
 (defn row-text
   "the text of row r of frame f, its styles dropped"
   [f r]
-  (apply bytes "" (mapv second (nth (:rows f) r))))
+  (apply vs.core/bytes "" (mapv second (nth (:rows f) r))))
 
 ;; ── bytes for a terminal ───────────────────────────────────────────
 
 (def enter-screen
   "the session's start: the alternate screen, bracketed paste on (a paste arrives as one insertion)"
-  (bytes esc "[?1049h" esc "[?2004h"))
+  (vs.core/bytes esc "[?1049h" esc "[?2004h"))
 
 (def leave-screen
   "the session's end: bracketed paste off, colors reset, the main screen back as it was"
-  (bytes esc "[?2004l" esc "[0m" esc "[?1049l"))
+  (vs.core/bytes esc "[?2004l" esc "[0m" esc "[?1049l"))
 
-(defn- cup [r c] (bytes esc "[" (str (inc r)) ";" (str (inc c)) "H"))
+(defn- cup [r c] (vs.core/bytes esc "[" (str (inc r)) ";" (str (inc c)) "H"))
 
 ;; Every key repaints, and a compiled program never frees what a repaint builds: the bytes are joined from strings and
 ;; from vectors mapv builds (a vector grown by conj copies its tail at every step), and a segment is read by nth (a
@@ -433,29 +435,29 @@
 (defn- seg-bytes [seg]
   (let [style (nth seg 0) s (nth seg 1)]
     (case style
-      :gutter (bytes esc "[2m" s esc "[22m")
-      :selection (bytes esc "[7m" s esc "[27m")
-      :status (bytes esc "[7m" s esc "[27m")
+      :gutter (vs.core/bytes esc "[2m" s esc "[22m")
+      :selection (vs.core/bytes esc "[7m" s esc "[27m")
+      :status (vs.core/bytes esc "[7m" s esc "[27m")
       s)))
 
 (defn- row-bytes [r row]
   (loop [i 0 out (cup r 0)]
-    (if (< i (count row)) (recur (inc i) (bytes out (seg-bytes (nth row i)))) out)))
+    (if (< i (count row)) (recur (inc i) (vs.core/bytes out (seg-bytes (nth row i)))) out)))
 
 (defn- cursor-bytes [f]
-  (let [cur (:cursor f)] (bytes (cup (nth cur 0) (nth cur 1)) esc "[?25h")))
+  (let [cur (:cursor f)] (vs.core/bytes (cup (nth cur 0) (nth cur 1)) esc "[?25h")))
 
 (def ^:private clear-screen
   "a paint's start: the cursor hidden while drawing, colors reset, the screen cleared"
-  (bytes esc "[?25l" esc "[0m" esc "[H" esc "[2J"))
+  (vs.core/bytes esc "[?25l" esc "[0m" esc "[H" esc "[2J"))
 
 (defn paint
   "the bytes that draw frame f from scratch: the cursor hidden while drawing, the screen cleared, every row, the
    cursor placed and shown"
   [f]
   (let [rows (:rows f)]
-    (bytes clear-screen
-           (apply bytes (mapv (fn [r] (row-bytes r (nth rows r))) (range (count rows))))
+    (vs.core/bytes clear-screen
+           (apply vs.core/bytes (mapv (fn [r] (row-bytes r (nth rows r))) (range (count rows))))
            (cursor-bytes f))))
 
 (defn repaint
@@ -465,8 +467,8 @@
   (if (or (nil? prev) (not= (:size prev) (:size f)))
     (paint f)
     (let [rows (:rows f) old (:rows prev)
-          changed (apply bytes (mapv (fn [r] (let [row (nth rows r)] (if (= row (nth old r)) "" (row-bytes r row))))
+          changed (apply vs.core/bytes (mapv (fn [r] (let [row (nth rows r)] (if (= row (nth old r)) "" (row-bytes r row))))
                                      (range (count rows))))]
       (if (and (= "" changed) (= (:cursor prev) (:cursor f)))
         ""
-        (bytes esc "[?25l" changed (cursor-bytes f))))))
+        (vs.core/bytes esc "[?25l" changed (cursor-bytes f))))))

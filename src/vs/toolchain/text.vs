@@ -3,30 +3,30 @@
    the chain's Python tools printed them (`'…'`, or `\"…\"` when the text holds a `'` and no `\"`; `\\\\`, the quote,
    `\\t` `\\n` `\\r` escaped, any other control byte as `\\xNN`; a byte string `b'…'` with every byte past 0x7e as
    `\\xNN` too), tuples `(a, b)` and lists `[x, y]`. A string is its bytes: a byte past 0x7e prints as itself
-   (the names these tools print are ASCII)." {:vs/lang true}
+   (the names these tools print are ASCII)."
   (:require [clojure.string :as str]))
 
 (def ^:private hex-digits "0123456789abcdef")
 
-(defn- hex2 [c] (str (subs hex-digits (quot c 16) (+ (quot c 16) 1)) (subs hex-digits (rem c 16) (+ (rem c 16) 1))))
+(defn- hex2 [c] (str (.slice hex-digits (quot c 16) (+ (quot c 16) 1)) (.slice hex-digits (rem c 16) (+ (rem c 16) 1))))
 
 (defn- quoted [s bytes?]
-  (let [n (count s)
+  (let [n (.-length s)
         q (loop [i 0 sq false dq false]
             (if (< i n)
               (let [c (.charCodeAt s i)] (recur (+ i 1) (or sq (= c 39)) (or dq (= c 34))))
               (if (and sq (not dq)) 34 39)))
-        out (make-array n)]
+        out (vs.core/make-array n)]
     (loop [i 0]
       (when (< i n)
         (let [c (.charCodeAt s i)]
-          (aset out i (cond (= c 92) "\\\\"
+          (vs.core/aset out i (cond (= c 92) "\\\\"
                             (= c q) (if (= q 39) "\\'" "\\\"")
                             (= c 9) "\\t"
                             (= c 10) "\\n"
                             (= c 13) "\\r"
                             (or (< c 32) (= c 127) (and bytes? (> c 127))) (str "\\x" (hex2 c))
-                            :else (subs s i (+ i 1)))))
+                            :else (.slice s i (+ i 1)))))
         (recur (+ i 1))))
     (let [qs (if (= q 39) "'" "\"")]
       (str (if bytes? "b" "") qs (str/join "" out) qs))))

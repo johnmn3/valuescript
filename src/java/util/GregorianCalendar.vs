@@ -12,7 +12,7 @@
 
    Named limits: the calendar is proleptic Gregorian (no Julian cutover before 1582-10-15); getDisplayName answers
    the English names; toZonedDateTime / toInstant (java.time) are not carried. Two calendars are `=` only when
-   they are one calendar (their state is an atom); `.equals` compares content as the JDK does." {:vs/lang true}
+   they are one calendar (their state is an atom); `.equals` compares content as the JDK does."
   (:require [vs.interop :as i]
             [System :as arm]
             [java.util.TimeZone :as tz]
@@ -383,7 +383,7 @@
     "compareTo"        (fn [this o] (let [a (-millis this) b (i/invoke o "getTimeInMillis")]
                                       (cond (< a b) -1 (> a b) 1 :else 0)))
     "equals"           (fn [this o] (-equals this o))
-    "hashCode"         (fn [this] (let [st (-complete this)] (hash [(get st :millis) (get st :zone)])))
+    "hashCode"         (fn [this] (let [st (-complete this)] (vs.core/hash [(get st :millis) (get st :zone)])))
     "clone"            (fn [this] (i/new-object "java.util.GregorianCalendar" {:state (atom (-complete this))}))
     "toString"         (fn [this] (-to-string this))
     "toInstant"        (fn [this] (i/throw! "java.lang.UnsupportedOperationException" "Calendar.toInstant (java.time is not carried)"))

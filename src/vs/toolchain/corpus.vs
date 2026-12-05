@@ -2,7 +2,7 @@
   "vs.toolchain.corpus — the thirteen corpus files THE LINK's tools read from a worktree (`<repo>/vs/src/vs/…`), as
    bytes: a source is its UTF-8 bytes (`slurp`), and a character past ASCII is read back from them where a rule needs
    it. Also the in-place sort and search over arrays the tools' lookups ride on (a persistent set costs ~25 KB an
-   entry on the compiled path; vs/toolchain/README.md, \"Memory\")." {:vs/lang true})
+   entry on the compiled path; vs/toolchain/README.md, \"Memory\").")
 
 (def files
   "[namespace path] of every corpus file, the path relative to the worktree"
@@ -25,7 +25,7 @@
 (defn code-point-at
   "the code point of the UTF-8 sequence starting at byte i of s"
   [s i]
-  (let [c (.charCodeAt s i) n (count s)
+  (let [c (.charCodeAt s i) n (.-length s)
         b (fn [k] (if (< (+ i k) n) (bit-and (.charCodeAt s (+ i k)) 63) 0))]
     (cond (< c 0x80) c
           (< c 0xe0) (+ (* (bit-and c 31) 64) (b 1))
@@ -57,7 +57,7 @@
   "folds (g acc value) over the integer literals of the source s — every match of `(?<![\\w.\\-])-?\\d+(?![\\w.])`, in
    order — whose value is in [0, 2^31); a negative literal or a larger one is passed over"
   [s g init]
-  (let [n (count s)]
+  (let [n (.-length s)]
     (loop [i 0 acc init]
       (if (< i n)
         (let [c (.charCodeAt s i)]
@@ -131,18 +131,18 @@
   [s i n]
   (loop [p (+ i 1) depth 1 pe 0 ts -1 k 0]
     (if (or (>= p n) (= depth 0))                            ; the form's (or the source's) end: its last token
-      (if (>= ts 0) (let [r (head-step (subs s ts p) k)] (if (string? r) r nil)) nil)
+      (if (>= ts 0) (let [r (head-step (.slice s ts p) k)] (if (string? r) r nil)) nil)
       (let [c (.charCodeAt s p) w (space-len s p c) in (< p pe)]
         (cond
           (or (> w 0) (and (not in) (or (= c 44) (= c 59))))
-          (let [r (if (>= ts 0) (head-step (subs s ts p) k) k)
+          (let [r (if (>= ts 0) (head-step (.slice s ts p) k) k)
                 q (if (and (not in) (= c 59))
                     (loop [j p] (if (and (< j n) (not= (.charCodeAt s j) 10)) (recur (+ j 1)) j))
                     (+ p (max w 1)))]
             (cond (string? r) r (< r 0) nil :else (recur q depth pe -1 r)))
           (or (= c 40) (= c 41))
-          (let [r (if (>= ts 0) (head-step (subs s ts p) k) k)
-                r (if (string? r) r (if (< r 0) r (head-step (subs s p (+ p 1)) r)))]
+          (let [r (if (>= ts 0) (head-step (.slice s ts p) k) k)
+                r (if (string? r) r (if (< r 0) r (head-step (.slice s p (+ p 1)) r)))]
             (cond (string? r) r (< r 0) nil
                   :else (recur (+ p 1) (cond in depth (= c 40) (+ depth 1) :else (- depth 1)) pe -1 r)))
           :else
@@ -159,7 +159,7 @@
    collects the name every defining form defines (`form-name`) -> [acc names]. g takes the token as its range of s:
    (g acc start end)"
   [s g init]
-  (let [n (count s)]
+  (let [n (.-length s)]
     (loop [i 0 depth 0 pe 0 ts -1 acc init names []]
       (let [c (if (< i n) (.charCodeAt s i) -1)
             w (if (< i n) (space-len s i c) 0)
@@ -195,9 +195,9 @@
   (loop [r root]
     (let [c (+ (* 2 r) 1)]
       (when (< c n)
-        (let [c (if (and (< (+ c 1) n) (lt (aget a c) (aget a (+ c 1)))) (+ c 1) c)]
-          (when (lt (aget a r) (aget a c))
-            (let [t (aget a r)] (aset a r (aget a c)) (aset a c t))
+        (let [c (if (and (< (+ c 1) n) (lt (vs.core/aget a c) (vs.core/aget a (+ c 1)))) (+ c 1) c)]
+          (when (lt (vs.core/aget a r) (vs.core/aget a c))
+            (let [t (vs.core/aget a r)] (vs.core/aset a r (vs.core/aget a c)) (vs.core/aset a c t))
             (recur c)))))))
 
 (defn sort!
@@ -206,7 +206,7 @@
   (loop [i (- (quot n 2) 1)] (when (>= i 0) (sift! a lt i n) (recur (- i 1))))
   (loop [e (- n 1)]
     (when (> e 0)
-      (let [t (aget a 0)] (aset a 0 (aget a e)) (aset a e t))
+      (let [t (vs.core/aget a 0)] (vs.core/aset a 0 (vs.core/aget a e)) (vs.core/aset a e t))
       (sift! a lt 0 e)
       (recur (- e 1))))
   a)
@@ -216,7 +216,7 @@
   [a n x lt]
   (loop [lo 0 hi n]
     (if (< lo hi)
-      (let [mid (quot (+ lo hi) 2) y (aget a mid)]
+      (let [mid (quot (+ lo hi) 2) y (vs.core/aget a mid)]
         (cond (lt y x) (recur (+ mid 1) hi)
               (lt x y) (recur lo mid)
               :else mid))
@@ -227,24 +227,24 @@
 ;; ── an index of strings: a hash over int arrays ────────────────────────────────────────────────────────
 
 (defn- hash-range [s a b]
-  (loop [i a h 0] (if (< i b) (recur (+ i 1) (bit-or (+ (* h 31) (.charCodeAt s i)) 0)) h)))
+  (loop [i a h 0] (if (< i b) (recur (+ i 1) (bit-and (+ (* h 31) (.charCodeAt s i)) 0xffffffff)) h)))
 
 (defn- same-range? [k s a b]
-  (and (= (count k) (- b a))
+  (and (= (.-length k) (- b a))
        (loop [i 0] (cond (= i (- b a)) true (= (.charCodeAt k i) (.charCodeAt s (+ a i))) (recur (+ i 1)) :else false))))
 
 (defn index
   "an index over the n strings of array keys: a string -> its LAST position in keys (a dict's last write). A lookup
    hashes the string's bytes once"
   [keys n]
-  (let [size (loop [z 16] (if (< z (* 2 n)) (recur (* z 2)) z)) mask (- size 1) slots (int-array size)]
+  (let [size (loop [z 16] (if (< z (* 2 n)) (recur (* z 2)) z)) mask (- size 1) slots (vs.core/int-array size)]
     (loop [i 0]
       (when (< i n)
-        (let [k (aget keys i)]
-          (loop [h (bit-and (hash-range k 0 (count k)) mask)]
-            (let [j (aget slots h)]
-              (cond (= j 0) (aset slots h (+ i 1))
-                    (same-range? (aget keys (- j 1)) k 0 (count k)) (aset slots h (+ i 1))
+        (let [k (vs.core/aget keys i)]
+          (loop [h (bit-and (hash-range k 0 (.-length k)) mask)]
+            (let [j (vs.core/aget slots h)]
+              (cond (= j 0) (vs.core/aset slots h (+ i 1))
+                    (same-range? (vs.core/aget keys (- j 1)) k 0 (.-length k)) (vs.core/aset slots h (+ i 1))
                     :else (recur (bit-and (+ h 1) mask))))))
         (recur (+ i 1))))
     {:keys keys :slots slots :mask mask}))
@@ -254,23 +254,23 @@
   [ix s a b]
   (let [slots (:slots ix) keys (:keys ix) mask (:mask ix)]
     (loop [h (bit-and (hash-range s a b) mask)]
-      (let [j (aget slots h)]
+      (let [j (vs.core/aget slots h)]
         (cond (= j 0) -1
-              (same-range? (aget keys (- j 1)) s a b) (- j 1)
+              (same-range? (vs.core/aget keys (- j 1)) s a b) (- j 1)
               :else (recur (bit-and (+ h 1) mask)))))))
 
-(defn find-str "the position the index holds for string k, or -1" [ix k] (find-range ix k 0 (count k)))
+(defn find-str "the position the index holds for string k, or -1" [ix k] (find-range ix k 0 (.-length k)))
 
 (defn positions
   "the positions an index holds (each key's last), in no order -> a vector"
   [ix]
   (let [slots (:slots ix)]
-    (loop [h 0 out []] (if (< h (alength slots)) (recur (+ h 1) (if (= 0 (aget slots h)) out (conj out (- (aget slots h) 1)))) out))))
+    (loop [h 0 out []] (if (< h (vs.core/alength slots)) (recur (+ h 1) (if (= 0 (vs.core/aget slots h)) out (conj out (- (vs.core/aget slots h) 1)))) out))))
 
 (defn str<
   "whether string a sorts before b, byte by byte (UTF-8's byte order is its code points' order: Python's sort)"
   [a b]
-  (let [na (count a) nb (count b)]
+  (let [na (.-length a) nb (.-length b)]
     (loop [i 0]
       (cond (= i na) (< i nb)
             (= i nb) false
@@ -280,12 +280,12 @@
 (defn sorted-strings
   "the strings of a collection sorted, each once -> [an array, the count]"
   [xs]
-  (let [v (vec xs) n (count v) a (make-array (max n 1))]
-    (loop [i 0] (when (< i n) (aset a i (nth v i)) (recur (+ i 1))))
+  (let [v (vec xs) n (count v) a (vs.core/make-array (max n 1))]
+    (loop [i 0] (when (< i n) (vs.core/aset a i (nth v i)) (recur (+ i 1))))
     (sort! a n str<)
     [a (loop [j 0 u 0] (cond (= j n) u
-                             (and (> u 0) (= (aget a j) (aget a (- u 1)))) (recur (+ j 1) u)
-                             :else (do (aset a u (aget a j)) (recur (+ j 1) (+ u 1)))))]))
+                             (and (> u 0) (= (vs.core/aget a j) (vs.core/aget a (- u 1)))) (recur (+ j 1) u)
+                             :else (do (vs.core/aset a u (vs.core/aget a j)) (recur (+ j 1) (+ u 1)))))]))
 
 (defn sorted-vec "the strings of a collection sorted, each once, as a vector" [xs]
-  (let [[a n] (sorted-strings xs)] (loop [i 0 out []] (if (< i n) (recur (+ i 1) (conj out (aget a i))) out))))
+  (let [[a n] (sorted-strings xs)] (loop [i 0 out []] (if (< i n) (recur (+ i 1) (conj out (vs.core/aget a i))) out))))

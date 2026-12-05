@@ -34,7 +34,7 @@
 ;; identity registries are per-install module state (one install per
 ;; process). The knc route only ever fires on the main thread (the wasm
 ;; runtime handle is null on workers).
-(ns vs.kernel-collections {:vs/lang true})
+(ns vs.kernel-collections)
 
 ;; C1 — Ref registries + identity (the slab-Ref substrate and the F4
 ;;      creation fence).
@@ -54,6 +54,12 @@
 (declare knc? -ku8 js-bigint? js-number? -eve-coll? eve-to-knc from-form knc-kind knc-set-to-eve knc-set?
   knc-sorted-to-eve knc-sorted? -knc-sorted-set-create from-ast-node -acc-ctx -acc-new -acc-slab-leg? -acc-push!
   resolve-accumulator js-in? knc-assoc-ref knc-conj-ref knc-map-ref knc-vec-ref)
+
+(defn- -i32
+  "JavaScript's x|0 (ToInt32), which the old model's (-i32 x) was: nil and NaN 0, a double truncated, the integer
+   wrapped to its signed 32-bit word — a long (core.clj's bit-or is 64-bit and throws on a double)"
+  [x]
+  (if (nil? x) 0 (long (unchecked-int (long x)))))
 
 (defn js-object? [x]
   (if x
@@ -142,9 +148,9 @@
           (if (.-done n)
             -1
             (let [pair (.-value n)]
-              (if (js/Object.is (aget pair 1) entry)
-                (do (set! (.-_ridx entry) (aget pair 0))
-                    (aget pair 0))
+              (if (js/Object.is (vs.core/aget pair 1) entry)
+                (do (set! (.-_ridx entry) (vs.core/aget pair 0))
+                    (vs.core/aget pair 0))
                 (recur it)))))))))
 
 ;; Ref -> absolute kernel offset (accepts Ref or bare BlockAddr). Throws
@@ -244,11 +250,11 @@
   (let [slab (.-slab ctx)]
     (._refreshViews slab)
     (let [u8 (-ku8 slab)
-          io (+ (+ (aget u8 (+ abs EXTCID_INNER_OFF))
-                   (* (aget u8 (+ abs (+ EXTCID_INNER_OFF 1))) 256))
-                (+ (* (aget u8 (+ abs (+ EXTCID_INNER_OFF 2))) 65536)
-                   (* (aget u8 (+ abs (+ EXTCID_INNER_OFF 3))) 16777216)))
-          vv (aget u8 (+ abs EXTCID_VERSION_OFF))]
+          io (+ (+ (vs.core/aget u8 (+ abs EXTCID_INNER_OFF))
+                   (* (vs.core/aget u8 (+ abs (+ EXTCID_INNER_OFF 1))) 256))
+                (+ (* (vs.core/aget u8 (+ abs (+ EXTCID_INNER_OFF 2))) 65536)
+                   (* (vs.core/aget u8 (+ abs (+ EXTCID_INNER_OFF 3))) 16777216)))
+          vv (vs.core/aget u8 (+ abs EXTCID_VERSION_OFF))]
       (if (js/Object.is io abs)
         (js/Object.is vv EXTCID_VERSION)
         false))))
@@ -287,7 +293,7 @@
 (defn coll-type-byte-at [ctx abs]
   (let [slab (.-slab ctx)]
     (._refreshViews slab)
-    (aget (-ku8 slab) abs)))
+    (vs.core/aget (-ku8 slab) abs)))
 
 ;; ═════════════════════════════════════════════════════════════════════
 ;; The VALUE-MARSHAL core + the eve→knc rebuild (C2's write side) + the
@@ -305,7 +311,7 @@
 ;;
 (defn- -env-var [name]
   (let [p (.-process js/globalThis)]
-    (if (and p (.-env p)) (aget (.-env p) name) nil)))
+    (if (and p (.-env p)) (vs.core/aget (.-env p) name) nil)))
 
 (defn- -console-error [msg]
   (let [c (.-console js/globalThis)]
@@ -420,7 +426,7 @@
   (let [o (js/Object.)]
     (loop [i 0]
       (if (< i (.-length kvs))
-        (do (aset o (aget kvs i) (aget kvs (+ i 1))) (recur (+ i 2)))
+        (do (vs.core/aset o (vs.core/aget kvs i) (vs.core/aget kvs (+ i 1))) (recur (+ i 2)))
         o))))
 ;; ── kernel byte accessors (-ku8 / -kview) ──────────────────────────────
 ;; Every JS-side read/write of KERNEL block bytes in this file goes through
@@ -462,7 +468,7 @@
         rk2))))
 (defn- -k1-chunk [slab pageCID epoch chunkIdx]
   (let [cache (if (nil? (.-__k1ksCache slab)) (set! (.-__k1ksCache slab) (js/Map.)) (.-__k1ksCache slab))
-        k (.concat (.concat (.concat "" (aget pageCID 0)) (.concat ":" (aget pageCID 15))) (.concat (.concat ":" epoch) (.concat ":" chunkIdx)))
+        k (.concat (.concat (.concat "" (vs.core/aget pageCID 0)) (.concat ":" (vs.core/aget pageCID 15))) (.concat (.concat ":" epoch) (.concat ":" chunkIdx)))
         hit (.get cache k)]
     (if (js/Object.is (js/typeof hit) "undefined")
       (let [kx (-k1-kx slab)
@@ -485,14 +491,14 @@
         a (._addrFromAbs es abs)
         e (.-entry a)
         off (.-offset a)
-        epoch (bit-or (.-epoch e) 0)
+        epoch (-i32 (.-epoch e))
         out (js/Uint8Array. n)]
     (loop [i 0]
       (if (< i n)
         (let [pos (+ off i)
-              chunk (-k1-chunk slab (.-pageCID e) epoch (js/Math.floor (/ pos 8192)))
+              chunk (-k1-chunk slab (.-pageCID e) epoch (quot pos 8192))
               inner (mod pos 8192)
-              take (js/Math.min (- n i) (- 8192 inner))]
+              take (min (- n i) (- 8192 inner))]
           (.set out (.subarray chunk inner (+ inner take)) i)
           (recur (+ i take)))
         out))))
@@ -506,7 +512,7 @@
       (let [ks (-k1-ks slab b n)]
         (loop [i 0]
           (if (< i n)
-            (do (aset raw i (bit-xor (aget raw i) (aget ks i))) (recur (+ i 1)))
+            (do (vs.core/aset raw i (bit-xor (vs.core/aget raw i) (vs.core/aget ks i))) (recur (+ i 1)))
             raw))))))
 ;; encrypt `bytes` (a copy) for [b, b+len) and store raw
 (defn- -k1-write [slab b bytes]
@@ -517,20 +523,20 @@
             enc (js/Uint8Array. n)]
         (loop [i 0]
           (if (< i n)
-            (do (aset enc i (bit-xor (aget bytes i) (aget ks i))) (recur (+ i 1)))
+            (do (vs.core/aset enc i (bit-xor (vs.core/aget bytes i) (vs.core/aget ks i))) (recur (+ i 1)))
             (.set (.-_u8 slab) enc b)))))))
 (defn- -k1-u8-proxy [slab]
   (let [num? (fn [p] (if (js/Object.is (js/String p) p) (not (js/Number.isNaN (js/Number p))) false))   ;; a string property that parses as a number (no typeof in this dialect)
         handler (-k1-obj
                   "get" (fn [_t p _r]
                           (if (num? p)
-                            (aget (-k1-read slab (js/Number p) 1) 0)
+                            (vs.core/aget (-k1-read slab (js/Number p) 1) 0)
                             (if (js/Object.is p "subarray")
                               (fn [b e] (-k1-read slab b (- (if (js/Object.is e js/undefined) (.-length (.-_u8 slab)) e) b)))
                               (if (js/Object.is p "slice")
                                 (fn [b e] (-k1-read slab b (- (if (js/Object.is e js/undefined) (.-length (.-_u8 slab)) e) b)))
                                 (if (js/Object.is p "set")
-                                  (fn [bytes off] (-k1-write slab (bit-or off 0) bytes))
+                                  (fn [bytes off] (-k1-write slab (-i32 off) bytes))
                                   (if (js/Object.is p "fill")
                                     (fn [v b e] (let [n (- e b) a (js/Uint8Array. n)] (.fill a v) (-k1-write slab b a)))
                                     (js/Reflect.get (.-_u8 slab) p)))))))
@@ -549,7 +555,7 @@
           "getUint32" (fn [off _le] (.getUint32 (rd off 4) 0 true))
           "getUint16" (fn [off _le] (.getUint16 (rd off 2) 0 true))
           "getInt16" (fn [off _le] (.getInt16 (rd off 2) 0 true))
-          "getUint8" (fn [off] (aget (-k1-read slab off 1) 0))
+          "getUint8" (fn [off] (vs.core/aget (-k1-read slab off 1) 0))
           "getInt8" (fn [off] (.getInt8 (rd off 1) 0))
           "getFloat64" (fn [off _le] (.getFloat64 (rd off 8) 0 true))
           "getBigInt64" (fn [off _le] (.getBigInt64 (rd off 8) 0 true))
@@ -579,7 +585,7 @@
       (let [inst (.-_instances slab)
             ax (if (and inst (.-alloc inst)) (.-exports (.-alloc inst)) nil)
             view (-kview slab)
-            pageOff (+ 65536 (* (bit-or (/ (- absOff 65536) 1048576) 0) 1048576))]
+            pageOff (+ 65536 (* (quot (- absOff 65536) 1048576) 1048576))]
         (if (or (not ax) (> (+ pageOff 24) (.-byteLength view)))
           nil
           (let [cls (.getInt32 view (+ pageOff 20) true)]
@@ -601,27 +607,27 @@
 ;; emit lowers (js/Map.) to the $.slabMap() shim (net/peer_registry.vs);
 ;; keys here are prefixed strings ("i<n>", …).
 (def -val-intern-box (js/Array.of nil))
-(defn knc-val-intern-begin [] (aset -val-intern-box 0 (js/JSON.parse "{}")) nil)
-(defn knc-val-intern-end [] (aset -val-intern-box 0 nil) nil)
+(defn knc-val-intern-begin [] (vs.core/aset -val-intern-box 0 (js/JSON.parse "{}")) nil)
+(defn knc-val-intern-end [] (vs.core/aset -val-intern-box 0 nil) nil)
 (defn -intern-get [k]
-  (let [m (aget -val-intern-box 0)]
-    (if m (aget m k) js/undefined)))
+  (let [m (vs.core/aget -val-intern-box 0)]
+    (if m (vs.core/aget m k) js/undefined)))
 (defn -intern-put [k off]
-  (let [m (aget -val-intern-box 0)]
-    (if m (aset m k off) nil)
+  (let [m (vs.core/aget -val-intern-box 0)]
+    (if m (vs.core/aset m k off) nil)
     off))
-(defn -intern-on? [] (if (aget -val-intern-box 0) true false))
+(defn -intern-on? [] (if (vs.core/aget -val-intern-box 0) true false))
 
 ;; JS int -> kernel INT32 value block (abs offset). Body: kval.vs tvi;
 ;; only the intern probe is JS.
 (defn to-int [ctx v]
   (if (-intern-on?)
-    (let [k (.concat "i" (.toString (bit-or v 0)))
+    (let [k (.concat "i" (.toString (-i32 v)))
           c (-intern-get k)]
       (if (js/Object.is c js/undefined)
-        (-intern-put k (.tvi (kv-of ctx) (bit-or v 0)))
+        (-intern-put k (.tvi (kv-of ctx) (-i32 v)))
         c))
-    (.tvi (kv-of ctx) (bit-or v 0))))
+    (.tvi (kv-of ctx) (-i32 v))))
 
 ;; INT32 value block -> JS int. Body: kval.vs fvi.
 (defn from-int [ctx off] (.fvi (kv-of ctx) off))
@@ -700,12 +706,12 @@
                            (.allocateInClass slab 4)
                            (.allocate slab size)))]
     (._refreshViews slab)
-    (.setInt32 (-kview slab) offset (bit-or typeKey 0) true)
+    (.setInt32 (-kview slab) offset (-i32 typeKey) true)
     (.setInt32 (-kview slab) (+ offset 16) n true)
     (loop [i 0]
       (if (< i n)
         (do (.setInt32 (-kview slab) (+ (+ offset 24) (* i 4))
-                       (bit-or (aget elemOffsets i) 0) true)
+                       (-i32 (vs.core/aget elemOffsets i)) true)
             (recur (+ i 1)))
         nil))
     (._refreshViews slab)
@@ -728,7 +734,7 @@
     (.setInt32 (-kview slab) (+ offset 16) (.-length encoded) true)
     (loop [i 0]
       (if (< i (.-length encoded))
-        (do (aset (-ku8 slab) (+ (+ offset 24) i) (aget encoded i))
+        (do (vs.core/aset (-ku8 slab) (+ (+ offset 24) i) (vs.core/aget encoded i))
             (recur (+ i 1)))
         nil))
     (._refreshViews slab)
@@ -740,7 +746,7 @@
           nameB (.encode -knc-enc name)
           encoded (js/Uint8Array. (+ (+ (.-length nsB) 1) (.-length nameB)))]
       (.set encoded nsB 0)
-      (aset encoded (.-length nsB) 0)
+      (vs.core/aset encoded (.-length nsB) 0)
       (.set encoded nameB (+ (.-length nsB) 1))
       (-flat-bytes-block ctx typekey-keyword encoded))
     (-flat-bytes-block ctx typekey-keyword (.encode -knc-enc name))))
@@ -750,7 +756,7 @@
         flB (.encode -knc-enc (if (nil? flags) "" (.concat "" flags)))
         encoded (js/Uint8Array. (+ (+ (.-length srcB) 1) (.-length flB)))]
     (.set encoded srcB 0)
-    (aset encoded (.-length srcB) 0)
+    (vs.core/aset encoded (.-length srcB) 0)
     (.set encoded flB (+ (.-length srcB) 1))
     (-flat-bytes-block ctx typekey-regex encoded)))
 
@@ -763,13 +769,13 @@
         bB (.encode -knc-enc b)
         encoded (js/Uint8Array. (+ (+ (.-length aB) 1) (.-length bB)))]
     (.set encoded aB 0)
-    (aset encoded (.-length aB) 0)
+    (vs.core/aset encoded (.-length aB) 0)
     (.set encoded bB (+ (.-length aB) 1))
     encoded))
 
 (defn -bigdec-create [ctx v]
   (-flat-bytes-block ctx typekey-bigdec
-    (-two-field-bytes (.toString (.-unscaled v)) (.toString (bit-or (.-scale v) 0)))))
+    (-two-field-bytes (.toString (.-unscaled v)) (.toString (-i32 (.-scale v))))))
 
 (defn -ratio-create [ctx v]
   (-flat-bytes-block ctx typekey-ratio
@@ -833,7 +839,7 @@
     (if (< sep 0) (throw (js/Error. "from-val: malformed bdec block (no NUL)")) nil)
     (let [u (-ku8 slab)
           unscaled (js/BigInt (-knc-decode u b (+ b sep)))
-          scale (js/parseInt (-knc-decode u (+ (+ b sep) 1) (+ b n)) 10)
+          scale (long (js/parseInt (-knc-decode u (+ (+ b sep) 1) (+ b n)) 10))
           o (js/JSON.parse "{}")]
       (set! (.-__vsBigdec o) true)
       (set! (.-unscaled o) unscaled)
@@ -909,7 +915,7 @@
               (._refreshViews slab)
               (loop [i 0]
                 (if (< i (.-length b))
-                  (do (aset (-ku8 slab) (+ offset i) (aget b i))
+                  (do (vs.core/aset (-ku8 slab) (+ offset i) (vs.core/aget b i))
                       (recur (+ i 1)))
                   nil))
               (._refreshViews slab)
@@ -982,7 +988,7 @@
     (let [elems (js/Array.of)]
       (loop [i 0]
         (if (< i (.-length v))
-          (do (.push elems (to-form-val ctx (aget v i)))
+          (do (.push elems (to-form-val ctx (vs.core/aget v i)))
               (recur (+ i 1)))
           nil))
       (cond
@@ -1034,7 +1040,7 @@
           (loop [i 0 v (knc-vec-ref ctx) base nil]
             (let [base2 (if (nil? base) v base)]
               (if (< i (.-length items))
-                (let [nv (knc-conj-ref ctx v (-val-to-knc ctx (aget items i)))]
+                (let [nv (knc-conj-ref ctx v (-val-to-knc ctx (vs.core/aget items i)))]
                   (-retire-step ctx v nv base2)
                   (recur (+ i 1) nv base2))
                 v))))
@@ -1044,8 +1050,8 @@
           (loop [i 0 m (knc-map-ref ctx) base nil]
             (let [base2 (if (nil? base) m base)]
               (if (< i (.-length entries))
-                (let [e (aget entries i)
-                      nm (knc-assoc-ref ctx m (aget e 0) (-val-to-knc ctx (aget e 1)))]
+                (let [e (vs.core/aget entries i)
+                      nm (knc-assoc-ref ctx m (vs.core/aget e 0) (-val-to-knc ctx (vs.core/aget e 1)))]
                   (-retire-step ctx m nm base2)
                   (recur (+ i 1) nm base2))
                 m))))
@@ -1102,7 +1108,7 @@
       (js/Object.is k 15) nil
       (and (>= k 16) (<= k 18)) (register-knc (ref-of ctx off))
       :else (throw (js/Error. (.concat "from-val: unknown value type key 0x"
-                                       (.toString (unsigned-bit-shift-right (-type-key ctx off) 0) 16))))))))
+                                       (.toString (bit-and (-type-key ctx off) 0xffffffff) 16))))))))
 
 ;; Decode a flat FORM block back to a ._type-tagged JS array.
 (defn from-form [ctx off]
@@ -1138,17 +1144,17 @@
 ;; ── reader-control ctor ABI (offset-in / offset-out) ──────────────────
 (defn keyword-create-off [ctx nameOff nsOff]
   (let [name (from-val ctx nameOff)
-        ns (if (js/Object.is (bit-or nsOff 0) 0) nil (from-val ctx nsOff))]
+        ns (if (js/Object.is (-i32 nsOff) 0) nil (from-val ctx nsOff))]
     (-keyword-create ctx (.concat "" name) (if ns (.concat "" ns) nil))))
 
 (defn wrap-sym-off [ctx nameOff formOff]
   (let [name (from-val ctx nameOff)
         symOff (to-val ctx (.concat SYM-PREFIX name))]
-    (form-create ctx form-list-typekey (js/Array.of symOff (bit-or formOff 0)))))
+    (form-create ctx form-list-typekey (js/Array.of symOff (-i32 formOff)))))
 
 (defn wrap-deref-await-off [ctx formOff]
   (let [inner (form-create ctx form-list-typekey
-                          (js/Array.of (to-val ctx (.concat SYM-PREFIX "deref")) (bit-or formOff 0)))]
+                          (js/Array.of (to-val ctx (.concat SYM-PREFIX "deref")) (-i32 formOff)))]
     (form-create ctx form-list-typekey
                 (js/Array.of (to-val ctx (.concat SYM-PREFIX "js-await")) inner))))
 
@@ -1272,11 +1278,11 @@
     (loop [i 0]
       (if (< i (.-length offs))
         (do
-          (if (js/Object.is (aget offs i) 0)
+          (if (js/Object.is (vs.core/aget offs i) 0)
             (let [off (to-val ctx nil)]
               (.push out (decode ctx off))
               (-free-knc-temp (.-slab ctx) off))
-            (.push out (decode ctx (aget offs i))))
+            (.push out (decode ctx (vs.core/aget offs i))))
           (recur (+ i 1)))
         nil))
     out))
@@ -1338,10 +1344,12 @@
 ;;    child inner-off @ root+277, kv_total u16 @+259, node_bm u32 @+265,
 ;;    child ExtCID slots @+269+ci*256+16) ──────────────────────────────
 (defn -popcount32 [x0]
-  (let [x1 (bit-or x0 0)
+  ;; the 32-bit word unsigned, so every shift is a 32-bit one; the multiply's top byte is the count (no overflow: the
+  ;; product is below 2^53), masked back to 32 bits as Math.imul's word
+  (let [x1 (bit-and (long x0) 0xffffffff)
         x2 (- x1 (bit-and (unsigned-bit-shift-right x1 1) 0x55555555))
         x3 (+ (bit-and x2 0x33333333) (bit-and (unsigned-bit-shift-right x2 2) 0x33333333))]
-    (unsigned-bit-shift-right (js/Math.imul (bit-and (+ x3 (unsigned-bit-shift-right x3 4)) 0x0f0f0f0f) 0x01010101) 24)))
+    (unsigned-bit-shift-right (bit-and (* (bit-and (+ x3 (unsigned-bit-shift-right x3 4)) 0x0f0f0f0f) 0x01010101) 0xffffffff) 24)))
 
 (defn -hm-dump-size [slab rootChild]
   (let [stack (js/Array.of rootChild)]
@@ -1404,7 +1412,7 @@
                                       (let [vlen (.getInt32 view voff-pos true)
                                             vOff (+ voff-pos 4)
                                             next-off (+ vOff vlen)
-                                            prefix (aget u8 kOff)]
+                                            prefix (vs.core/aget u8 kOff)]
                                         (if (or (not (js/Object.is vlen EXTCID_CORE)) (> next-off end))
                                           true
                                           (cond
@@ -1417,7 +1425,7 @@
                                             (let [b (js/Uint8Array. (- klen 1))]
                                               (loop [i 0]
                                                 (if (< i (- klen 1))
-                                                  (do (aset b i (aget u8 (+ (+ kOff 1) i)))
+                                                  (do (vs.core/aset b i (vs.core/aget u8 (+ (+ kOff 1) i)))
                                                       (recur (+ i 1)))
                                                   nil))
                                               (.push keys (.decode -knc-dec b))
@@ -1425,7 +1433,7 @@
                                               (recur next-off))
 
                                             (and (js/Object.is prefix 2) (js/Object.is klen 2))
-                                            (do (.push keys (js/Object.is (aget u8 (+ kOff 1)) 1))
+                                            (do (.push keys (js/Object.is (vs.core/aget u8 (+ kOff 1)) 1))
                                                 (.push valOffs (.getInt32 view (+ vOff EXTCID_INNER_OFF) true))
                                                 (recur next-off))
 
@@ -1459,7 +1467,7 @@
       (let [out (js/Array.of)]
         (loop [i 0]
           (if (< i (.-length (.-valOffs dumped)))
-            (do (.push out (from-val ctx (aget (.-valOffs dumped) i)))
+            (do (.push out (from-val ctx (vs.core/aget (.-valOffs dumped) i)))
                 (recur (+ i 1)))
             nil))
         out)
@@ -1570,7 +1578,7 @@
         false
         (if (>= (+ abs 4) lim)
           false
-          (let [page (+ 65536 (* (bit-or (/ (- abs 65536) 1048576) 0) 1048576))]
+          (let [page (+ 65536 (* (quot (- abs 65536) 1048576) 1048576))]
             (if (>= (+ page 64) lim)
               false
               (if (not (js/Object.is (.getInt32 view page true) 1346455365))
@@ -1584,14 +1592,14 @@
                     false
                     (if (< rel 0)
                       false
-                      (let [i (bit-or (/ rel bsz) 0)]
+                      (let [i (quot rel bsz)]
                         (if (not (js/Object.is (* i bsz) rel))
                           false
                           (if (>= i total)
                             false
                             (let [bit (bit-shift-left 1 (bit-and i 7))
-                                  byt (aget u8 (+ (+ page bm-off)
-                                                  (bit-or (/ i 8) 0)))]
+                                  byt (vs.core/aget u8 (+ (+ page bm-off)
+                                                  (quot i 8)))]
                               (js/Object.is (bit-and byt bit) bit))))))))))))))))
 
 ;; ═════════════════════════════════════════════════════════════════════
@@ -1653,7 +1661,7 @@
           (let [entries (js/Array.of)]
             (loop [i 0]
               (if (< i (.-length ks))
-                (do (.push entries (-map-entry (aget ks i) (aget vls i)))
+                (do (.push entries (-map-entry (vs.core/aget ks i) (vs.core/aget vls i)))
                     (recur (+ i 1)))
                 nil))
             (-as-eve-list-seq entries))))
@@ -1676,7 +1684,7 @@
               items (js/Array.of)]
           (loop [i 0]
             (if (< i (.-length xs))
-              (do (.push items (knc-to-eve ctx (aget xs i)))
+              (do (.push items (knc-to-eve ctx (vs.core/aget xs i)))
                   (recur (+ i 1)))
               nil))
           ;; a kernel LIST materializes as a LIST — eve's `list` ctor when
@@ -1696,7 +1704,7 @@
           (loop [i 0 m (.hashMap (.-eve ctx))]
             (if (< i (.-length ks))
               (recur (+ i 1)
-                     (.assoc (.-eve ctx) m (aget ks i) (knc-to-eve ctx (aget vls i))))
+                     (.assoc (.-eve ctx) m (vs.core/aget ks i) (knc-to-eve ctx (vs.core/aget vls i))))
               m)))
 
         :else ref))))
@@ -1745,8 +1753,8 @@
         hashOff (-kt-alloc kx 16)
         flagOff (-kt-alloc kx 4)
         ext (-kt-stage-ext ctx kx valOff)]
-    (.xxh3_128 kx (aget span 0) (aget span 1) hashOff)
-    (let [r (.hm_assoc_mut kx tOff hashOff (aget span 0) (aget span 1) ext EXTCID_CORE editId flagOff)]
+    (.xxh3_128 kx (vs.core/aget span 0) (vs.core/aget span 1) hashOff)
+    (let [r (.hm_assoc_mut kx tOff hashOff (vs.core/aget span 0) (vs.core/aget span 1) ext EXTCID_CORE editId flagOff)]
       (._refreshViews slab)
       (-kt-free kx ext)
       (-kt-free kx hashOff)
@@ -1764,8 +1772,8 @@
         hashOff (-kt-alloc kx 16)
         out (-kt-alloc kx 16)
         o (js/JSON.parse "{}")]
-    (.xxh3_128 kx (aget span 0) (aget span 1) hashOff)
-    (let [found (.hm_get_path kx tOff hashOff (aget span 0) (aget span 1) out)]
+    (.xxh3_128 kx (vs.core/aget span 0) (vs.core/aget span 1) hashOff)
+    (let [found (.hm_get_path kx tOff hashOff (vs.core/aget span 0) (vs.core/aget span 1) out)]
       (._refreshViews slab)
       (if (js/Object.is found 1)
         (let [v (.-_view slab)
@@ -1929,7 +1937,7 @@
   (let [els (knc-keys-ref ctx setRef)]
     (loop [i 0 st (.set (.-eve ctx))]
       (if (< i (.-length els))
-        (recur (+ i 1) (.setConj (.-eve ctx) st (knc-to-eve ctx (aget els i))))
+        (recur (+ i 1) (.setConj (.-eve ctx) st (knc-to-eve ctx (vs.core/aget els i))))
         st))))
 
 ;; (pr-str set) → `#{…}` — prSelf is the recursive pr-str callback.
@@ -1938,7 +1946,7 @@
         parts (js/Array.of)]
     (loop [i 0]
       (if (< i (.-length els))
-        (do (.push parts (prSelf (aget els i)))
+        (do (.push parts (prSelf (vs.core/aget els i)))
             (recur (+ i 1)))
         nil))
     (str "#{" (.join parts " ") "}")))
@@ -1955,15 +1963,15 @@
   (cond
     (js-number? jsKey)
     (let [b (js/Uint8Array. 9)]
-      (aset b 0 0)
+      (vs.core/aset b 0 0)
       (.setFloat64 (js/DataView. (.-buffer b)) 1 jsKey false)
-      (if (js/Object.is (bit-and (aget b 1) 0x80) 0x80)
+      (if (js/Object.is (bit-and (vs.core/aget b 1) 0x80) 0x80)
         (loop [i 1]                       ;; negative: flip ALL 64 bits
           (if (<= i 8)
-            (do (aset b i (- 255 (aget b i)))
+            (do (vs.core/aset b i (- 255 (vs.core/aget b i)))
                 (recur (+ i 1)))
             nil))
-        (aset b 1 (+ (aget b 1) 128)))    ;; non-negative: set the (clear) sign bit
+        (vs.core/aset b 1 (+ (vs.core/aget b 1) 128)))    ;; non-negative: set the (clear) sign bit
       b)
 
     (string? jsKey)
@@ -1971,7 +1979,7 @@
       (if (> (.-length u) knc-string-byte-cap)
         (throw (js/Error. "unsupported sorted key: string exceeds cap"))
         (let [b (js/Uint8Array. (+ 1 (.-length u)))]
-          (aset b 0 1)
+          (vs.core/aset b 0 1)
           (.set b u 1)
           b)))
 
@@ -1979,15 +1987,15 @@
 
 ;; Reverse to-sorted-key: un-flip the f64 → number, or decode utf8 → string.
 (defn from-sorted-key [bytes]
-  (let [prefix (aget bytes 0)]
+  (let [prefix (vs.core/aget bytes 0)]
     (cond
       (js/Object.is prefix 0)
       (let [bb (.slice bytes 1 9)]
-        (if (js/Object.is (bit-and (aget bb 0) 0x80) 0x80)
-          (aset bb 0 (- (aget bb 0) 128))  ;; sign bit set ⇒ was non-negative
+        (if (js/Object.is (bit-and (vs.core/aget bb 0) 0x80) 0x80)
+          (vs.core/aset bb 0 (- (vs.core/aget bb 0) 128))  ;; sign bit set ⇒ was non-negative
           (loop [i 0]                      ;; clear ⇒ was negative: un-flip all
             (if (< i 8)
-              (do (aset bb i (- 255 (aget bb i)))
+              (do (vs.core/aset bb i (- 255 (vs.core/aget bb i)))
                   (recur (+ i 1)))
               nil)))
         (.getFloat64 (js/DataView. (.-buffer bb) (.-byteOffset bb) 8) 0 false))
@@ -2006,7 +2014,7 @@
     (._refreshViews slab)
     (loop [i 0]
       (if (< i (.-length bytes))
-        (do (aset (-ku8 slab) (+ offset i) (aget bytes i))
+        (do (vs.core/aset (-ku8 slab) (+ offset i) (vs.core/aget bytes i))
             (recur (+ i 1)))
         nil))
     (._refreshViews slab)
@@ -2034,7 +2042,7 @@
 (defn knc-sorted-assoc [ctx rootOff jsKey jsVal setMode]
   (let [sm (-js-truthy setMode)
         pair (-sorted-key-in ctx jsKey)
-        newRoot (.sa (ks-of ctx) rootOff (aget pair 0) (aget pair 1)
+        newRoot (.sa (ks-of ctx) rootOff (vs.core/aget pair 0) (vs.core/aget pair 1)
                      (if sm 0 (to-val ctx jsVal)) (if sm 1 0))]
     (._refreshViews (.-slab ctx))
     newRoot))
@@ -2045,7 +2053,7 @@
   (let [ks (ks-of ctx)
         pair (-sorted-key-in ctx jsKey)
         outOff (.scr ks)
-        hit (.sg ks rootOff (aget pair 0) (aget pair 1) outOff)]
+        hit (.sg ks rootOff (vs.core/aget pair 0) (vs.core/aget pair 1) outOff)]
     (cond
       (js/Object.is hit 0) js/undefined
       (js/Object.is hit 1) true
@@ -2056,12 +2064,12 @@
 (defn knc-sorted-contains [ctx rootOff jsKey]
   (let [ks (ks-of ctx)
         pair (-sorted-key-in ctx jsKey)]
-    (js/Object.is (.sk ks rootOff (aget pair 0) (aget pair 1) (.scr ks)) 1)))
+    (js/Object.is (.sk ks rootOff (vs.core/aget pair 0) (vs.core/aget pair 1) (.scr ks)) 1)))
 
 ;; (dissoc sm k) on an rb root → NEW root offset (rb persistent).
 (defn knc-sorted-dissoc [ctx rootOff jsKey]
   (let [pair (-sorted-key-in ctx jsKey)
-        newRoot (.sd (ks-of ctx) rootOff (aget pair 0) (aget pair 1))]
+        newRoot (.sd (ks-of ctx) rootOff (vs.core/aget pair 0) (vs.core/aget pair 1))]
     (._refreshViews (.-slab ctx))
     newRoot))
 
@@ -2124,7 +2132,7 @@
         out (js/Array.of)]
     (loop [i 0]
       (if (< i (.-length pairs))
-        (do (.push out (aget (aget pairs i) 0))
+        (do (.push out (vs.core/aget (vs.core/aget pairs i) 0))
             (recur (+ i 1)))
         nil))
     out))
@@ -2137,8 +2145,8 @@
       (let [entries (js/Array.of)]
         (loop [i 0]
           (if (< i (.-length pairs))
-            (let [p (aget pairs i)]
-              (.push entries (-map-entry (aget p 0) (aget p 1)))
+            (let [p (vs.core/aget pairs i)]
+              (.push entries (-map-entry (vs.core/aget p 0) (vs.core/aget p 1)))
               (recur (+ i 1)))
             nil))
         (-as-eve-list-seq entries)))))
@@ -2154,22 +2162,22 @@
 (defn knc-sorted-first-ref [ctx smRef]
   (if (registered-knc-sorted-set? smRef)
     (let [els (knc-sorted-keys-ref ctx smRef)]
-      (if (js/Object.is (.-length els) 0) nil (aget els 0)))
+      (if (js/Object.is (.-length els) 0) nil (vs.core/aget els 0)))
     (let [pairs (knc-sorted-pairs-ref ctx smRef)]
       (if (js/Object.is (.-length pairs) 0)
         nil
-        (-map-entry (aget (aget pairs 0) 0) (aget (aget pairs 0) 1))))))
+        (-map-entry (vs.core/aget (vs.core/aget pairs 0) 0) (vs.core/aget (vs.core/aget pairs 0) 1))))))
 
 ;; (last sm) → largest entry (map) / element (set), or null.
 (defn knc-sorted-last-ref [ctx smRef]
   (if (registered-knc-sorted-set? smRef)
     (let [els (knc-sorted-keys-ref ctx smRef)]
-      (if (js/Object.is (.-length els) 0) nil (aget els (- (.-length els) 1))))
+      (if (js/Object.is (.-length els) 0) nil (vs.core/aget els (- (.-length els) 1))))
     (let [pairs (knc-sorted-pairs-ref ctx smRef)]
       (if (js/Object.is (.-length pairs) 0)
         nil
-        (let [last (aget pairs (- (.-length pairs) 1))]
-          (-map-entry (aget last 0) (aget last 1)))))))
+        (let [last (vs.core/aget pairs (- (.-length pairs) 1))]
+          (-map-entry (vs.core/aget last 0) (vs.core/aget last 1)))))))
 
 ;; pr-str a sorted MAP → `{k v, …}` in sorted order.
 (defn knc-sorted-map-pr-str [ctx smRef prSelf]
@@ -2177,8 +2185,8 @@
         parts (js/Array.of)]
     (loop [i 0]
       (if (< i (.-length pairs))
-        (let [p (aget pairs i)]
-          (.push parts (str (prSelf (aget p 0)) " " (prSelf (aget p 1))))
+        (let [p (vs.core/aget pairs i)]
+          (.push parts (str (prSelf (vs.core/aget p 0)) " " (prSelf (vs.core/aget p 1))))
           (recur (+ i 1)))
         nil))
     (str "{" (.join parts ", ") "}")))
@@ -2189,7 +2197,7 @@
         parts (js/Array.of)]
     (loop [i 0]
       (if (< i (.-length els))
-        (do (.push parts (prSelf (aget els i)))
+        (do (.push parts (prSelf (vs.core/aget els i)))
             (recur (+ i 1)))
         nil))
     (str "#{" (.join parts " ") "}")))
@@ -2203,7 +2211,7 @@
             args (js/Array.of cmp)]
         (loop [i 0]
           (if (< i (.-length els))
-            (do (.push args (knc-to-eve ctx (aget els i)))
+            (do (.push args (knc-to-eve ctx (vs.core/aget els i)))
                 (recur (+ i 1)))
             nil))
         (.apply (.-sortedSet (.-eve ctx)) (.-eve ctx) args))
@@ -2211,9 +2219,9 @@
             args (js/Array.of cmp)]
         (loop [i 0]
           (if (< i (.-length pairs))
-            (let [p (aget pairs i)]
-              (.push args (aget p 0))
-              (.push args (knc-to-eve ctx (aget p 1)))
+            (let [p (vs.core/aget pairs i)]
+              (.push args (vs.core/aget p 0))
+              (.push args (knc-to-eve ctx (vs.core/aget p 1)))
               (recur (+ i 1)))
             nil))
         (.apply (.-sortedMap (.-eve ctx)) (.-eve ctx) args)))))
@@ -2356,7 +2364,7 @@
 ;; written zero, every field the builder's.
 (defn -stage-extcid-into [ctx slotOff blockOff]
   (let [slab (.-slab ctx)]
-    (if (js/Object.is (bit-or blockOff 0) 0)
+    (if (js/Object.is (-i32 blockOff) 0)
       (.fill (-ku8 slab) 0 slotOff (+ slotOff EXTCID_CORE))
       (.slot_store_root (.-kx ctx) slotOff blockOff))
     (._refreshViews slab)
@@ -2453,7 +2461,7 @@
             out (js/Array.of)]
         (loop [i 0]
           (if (< i (.-length ks))
-            (do (.push out (js/Array.of (aget ks i) (aget vls i)))
+            (do (.push out (js/Array.of (vs.core/aget ks i) (vs.core/aget vls i)))
                 (recur (+ i 1)))
             nil))
         out))
@@ -2485,7 +2493,7 @@
                 out (js/Array.of)]
             (loop [i 0]
               (if (< i (.-length ks))
-                (do (.push out (js/Array.of (aget ks i) (aget vls i)))
+                (do (.push out (js/Array.of (vs.core/aget ks i) (vs.core/aget vls i)))
                     (recur (+ i 1)))
                 nil))
             out)
@@ -2511,14 +2519,14 @@
 (defn -pair-of [ctx x]
   (cond
     (and (js/Array.isArray x) (>= (.-length x) 2))
-    (js/Array.of (aget x 0) (aget x 1))
+    (js/Array.of (vs.core/aget x 0) (vs.core/aget x 1))
 
     (knc? ctx x)
     (let [k (knc-kind ctx x)]
       (if (or (js/Object.is k "vec") (js/Object.is k "list"))
         (let [xs (read-vec-vals ctx (abs-of ctx x))]
           (if (>= (.-length xs) 2)
-            (js/Array.of (aget xs 0) (aget xs 1))
+            (js/Array.of (vs.core/aget xs 0) (vs.core/aget xs 1))
             nil))
         nil))
 
@@ -2527,7 +2535,7 @@
       (if (or (js/Object.is kind "vec") (js/Object.is kind "list"))
         (let [items ((.-items (.-eveRead ctx)) x)]
           (if (>= (.-length items) 2)
-            (js/Array.of (aget items 0) (aget items 1))
+            (js/Array.of (vs.core/aget items 0) (vs.core/aget items 1))
             nil))
         nil))
 
@@ -2539,12 +2547,12 @@
 (defn knc-merge [ctx maps]
   (let [n (.-length maps)
         i0 (loop [i 0]
-             (if (and (< i n) (nil? (aget maps i)))
+             (if (and (< i n) (nil? (vs.core/aget maps i)))
                (recur (+ i 1))
                i))]
     (if (js/Object.is i0 n)
       nil
-      (let [base (aget maps i0)]
+      (let [base (vs.core/aget maps i0)]
         (if (or (not (knc? ctx base))
                 (knc-set? ctx base)
                 (not (js/Object.is (knc-kind ctx base) "map")))
@@ -2552,7 +2560,7 @@
           (loop [i (+ i0 1) acc base]
             (if (>= i n)
               acc
-              (let [m (aget maps i)]
+              (let [m (vs.core/aget maps i)]
                 (if (nil? m)
                   (recur (+ i 1) acc)
                   (let [entries (-entries-of ctx m)]
@@ -2561,8 +2569,8 @@
                       (recur (+ i 1)
                              (loop [j 0 a acc]
                                (if (< j (.-length entries))
-                                 (let [e (aget entries j)
-                                       na (knc-assoc-ref ctx a (aget e 0) (aget e 1))]
+                                 (let [e (vs.core/aget entries j)
+                                       na (knc-assoc-ref ctx a (vs.core/aget e 0) (vs.core/aget e 1))]
                                    (-retire-step ctx a na base)
                                    (recur (+ j 1) na))
                                  a))))))))))))))
@@ -2581,7 +2589,7 @@
           js/undefined
           (loop [i 0 acc to]
             (if (< i (.-length xs))
-              (let [na (knc-set-conj ctx acc (aget xs i))]
+              (let [na (knc-set-conj ctx acc (vs.core/aget xs i))]
                 (-retire-step ctx acc na to)
                 (recur (+ i 1) na))
               acc)))))
@@ -2603,7 +2611,7 @@
             (js/Object.is toKind "vec")
             (loop [i 0 acc to]
               (if (< i (.-length xs))
-                (let [na (knc-conj-ref ctx acc (aget xs i))]
+                (let [na (knc-conj-ref ctx acc (vs.core/aget xs i))]
                   (-retire-step ctx acc na to)
                   (recur (+ i 1) na))
                 acc))
@@ -2611,10 +2619,10 @@
             :else
             (loop [i 0 acc to]
               (if (< i (.-length xs))
-                (let [pair (-pair-of ctx (aget xs i))]
+                (let [pair (-pair-of ctx (vs.core/aget xs i))]
                   (if (nil? pair)
                     js/undefined
-                    (let [na (knc-assoc-ref ctx acc (aget pair 0) (aget pair 1))]
+                    (let [na (knc-assoc-ref ctx acc (vs.core/aget pair 0) (vs.core/aget pair 1))]
                       (-retire-step ctx acc na to)
                       (recur (+ i 1) na))))
                 acc))))))))
@@ -2642,7 +2650,7 @@
           ks (js/Array.of)
           allOk (loop [i 0]
                   (if (< i n)
-                    (let [k (f (aget xs i))]
+                    (let [k (f (vs.core/aget xs i))]
                       (if (or (nil? k) (js-number? k) (string? k) (js-boolean? k))
                         (do (.push ks k)
                             (recur (+ i 1)))
@@ -2653,13 +2661,13 @@
         (let [base (knc-map-ref ctx)]
           (loop [i 0 m base]
             (if (< i n)
-              (let [existing (knc-get-ref ctx m (aget ks i))
+              (let [existing (knc-get-ref ctx m (vs.core/aget ks i))
                     grown (knc-conj-ref ctx
                                       (if (js/Object.is existing js/undefined)
                                         (knc-vec-ref ctx)
                                         existing)
-                                      (aget xs i))
-                    nm (knc-assoc-ref ctx m (aget ks i) grown)]
+                                      (vs.core/aget xs i))
+                    nm (knc-assoc-ref ctx m (vs.core/aget ks i) grown)]
                 (-retire-step ctx m nm base)
                 (recur (+ i 1) nm))
               m)))))))
@@ -2674,7 +2682,7 @@
     (let [ks (knc-keys-ref ctx mapRef)]
       (loop [i 0 acc init]
         (if (< i (.-length ks))
-          (recur (+ i 1) (f acc (aget ks i) (knc-get-ref ctx mapRef (aget ks i))))
+          (recur (+ i 1) (f acc (vs.core/aget ks i) (knc-get-ref ctx mapRef (vs.core/aget ks i))))
           acc)))))
 
 ;; ── native NESTED-PATH + LOOKUP ops ───────────────────────────────────
@@ -2704,14 +2712,14 @@
         js/undefined
         (loop [i 0 cur mapRef]
           (if (< i (.-length path))
-            (if (and (-knc-map? ctx cur) (knc-contains-ref ctx cur (aget path i)))
-              (recur (+ i 1) (knc-get-ref ctx cur (aget path i)))
+            (if (and (-knc-map? ctx cur) (knc-contains-ref ctx cur (vs.core/aget path i)))
+              (recur (+ i 1) (knc-get-ref ctx cur (vs.core/aget path i)))
               notFound)
             cur))))))
 
 ;; Recursive assoc-in core (auto-vivifying intermediate knc maps).
 (defn -assoc-in-knc [ctx mapRef path v]
-  (let [k (aget path 0)]
+  (let [k (vs.core/aget path 0)]
     (if (js/Object.is (.-length path) 1)
       (knc-assoc-ref ctx mapRef k v)
       (let [existing (if (knc-contains-ref ctx mapRef k)
@@ -2732,7 +2740,7 @@
 
 ;; Recursive update-in core — the LEAF is f(currentLeaf, ...args).
 (defn -update-in-knc [ctx mapRef path f args]
-  (let [k (aget path 0)]
+  (let [k (vs.core/aget path 0)]
     (if (js/Object.is (.-length path) 1)
       (let [old (if (knc-contains-ref ctx mapRef k)
                   (knc-get-ref ctx mapRef k)
@@ -2853,9 +2861,9 @@
         js/undefined
         (loop [i 0 out (knc-map-ref ctx)]
           (if (< i (.-length ks))
-            (if (knc-contains-ref ctx mapRef (aget ks i))
+            (if (knc-contains-ref ctx mapRef (vs.core/aget ks i))
               (recur (+ i 1)
-                     (knc-assoc-ref ctx out (aget ks i) (knc-get-ref ctx mapRef (aget ks i))))
+                     (knc-assoc-ref ctx out (vs.core/aget ks i) (knc-get-ref ctx mapRef (vs.core/aget ks i))))
               (recur (+ i 1) out))
             out))))))
 
@@ -2953,32 +2961,32 @@
 
 (defn -build-node-shapes []
   (let [o (js/JSON.parse "{}")]
-    (aset o node-irliteral (-mk-shape "IRLiteral" (js/Array.of (-fld "value" "i32") (-fld "kind" "i32") (-fld "valueHi" "i32"))))
-    (aset o node-irlocal   (-mk-shape "IRLocal"   (js/Array.of (-fld "slot" "i32"))))
-    (aset o node-irsymref  (-mk-shape "IRSymRef"  (js/Array.of (-fld "internId" "i32"))))
-    (aset o node-irvarref  (-mk-shape "IRVarRef"  (js/Array.of (-fld "internId" "i32"))))
-    (aset o node-irns      (-mk-shape "IRNs"      (js/Array.of (-fld "nameId" "i32"))))
-    (aset o node-ircall    (-mk-shape "IRCall"    (js/Array.of (-fld "fn" "ref") (-fld "args" "ref"))))
-    (aset o node-irif      (-mk-shape "IRIf"      (js/Array.of (-fld "test" "ref") (-fld "then" "ref") (-fld "else" "ref"))))
-    (aset o node-irdo      (-mk-shape "IRDo"      (js/Array.of (-fld "forms" "ref"))))
-    (aset o node-irmap     (-mk-shape "IRMap"     (js/Array.of (-fld "keys" "ref") (-fld "vals" "ref"))))
-    (aset o node-irvector  (-mk-shape "IRVector"  (js/Array.of (-fld "items" "ref"))))
-    (aset o node-irset     (-mk-shape "IRSet"     (js/Array.of (-fld "items" "ref"))))
-    (aset o node-irquote   (-mk-shape "IRQuote"   (js/Array.of (-fld "form" "ref"))))
-    (aset o node-irsetbang (-mk-shape "IRSetBang" (js/Array.of (-fld "target" "ref") (-fld "val" "ref"))))
-    (aset o node-ircatch   (-mk-shape "IRCatch"   (js/Array.of (-fld "bindSlot" "i32") (-fld "body" "ref"))))
-    (aset o node-irjsstar  (-mk-shape "IRJsStar"  (js/Array.of (-fld "template" "ref") (-fld "args" "ref"))))
-    (aset o node-irdef     (-mk-shape "IRDef"     (js/Array.of (-fld "nameId" "i32") (-fld "init" "ref") (-fld "meta" "ref"))))
-    (aset o node-irfn      (-mk-shape "IRFn"      (js/Array.of (-fld "params" "ref") (-fld "body" "ref") (-fld "meta" "ref-handle") (-fld "selfSlot" "i32") (-fld "variadic" "i32"))))
-    (aset o node-irlet     (-mk-shape "IRLet"     (js/Array.of (-fld "bindings" "ref") (-fld "body" "ref"))))
-    (aset o node-irloop    (-mk-shape "IRLoop"    (js/Array.of (-fld "bindings" "ref") (-fld "body" "ref") (-fld "budget" "i32n"))))
-    (aset o node-irletfn   (-mk-shape "IRLetfn"   (js/Array.of (-fld "bindings" "ref") (-fld "body" "ref"))))
-    (aset o node-irrecur   (-mk-shape "IRRecur"   (js/Array.of (-fld "args" "ref"))))
-    (aset o node-irthrow   (-mk-shape "IRThrow"   (js/Array.of (-fld "expr" "ref"))))
-    (aset o node-irjsawait (-mk-shape "IRJsAwait" (js/Array.of (-fld "expr" "ref"))))
-    (aset o node-irtry     (-mk-shape "IRTry"     (js/Array.of (-fld "body" "ref") (-fld "catches" "ref") (-fld "finally" "ref"))))
-    (aset o node-irinterop (-mk-shape "IRInterop" (js/Array.of (-fld "kind" "i32") (-fld "target" "ref") (-fld "nameId" "i32") (-fld "args" "ref"))))
-    (aset o node-irnew     (-mk-shape "IRNew"     (js/Array.of (-fld "classId" "i32") (-fld "args" "ref"))))
+    (vs.core/aset o node-irliteral (-mk-shape "IRLiteral" (js/Array.of (-fld "value" "i32") (-fld "kind" "i32") (-fld "valueHi" "i32"))))
+    (vs.core/aset o node-irlocal   (-mk-shape "IRLocal"   (js/Array.of (-fld "slot" "i32"))))
+    (vs.core/aset o node-irsymref  (-mk-shape "IRSymRef"  (js/Array.of (-fld "internId" "i32"))))
+    (vs.core/aset o node-irvarref  (-mk-shape "IRVarRef"  (js/Array.of (-fld "internId" "i32"))))
+    (vs.core/aset o node-irns      (-mk-shape "IRNs"      (js/Array.of (-fld "nameId" "i32"))))
+    (vs.core/aset o node-ircall    (-mk-shape "IRCall"    (js/Array.of (-fld "fn" "ref") (-fld "args" "ref"))))
+    (vs.core/aset o node-irif      (-mk-shape "IRIf"      (js/Array.of (-fld "test" "ref") (-fld "then" "ref") (-fld "else" "ref"))))
+    (vs.core/aset o node-irdo      (-mk-shape "IRDo"      (js/Array.of (-fld "forms" "ref"))))
+    (vs.core/aset o node-irmap     (-mk-shape "IRMap"     (js/Array.of (-fld "keys" "ref") (-fld "vals" "ref"))))
+    (vs.core/aset o node-irvector  (-mk-shape "IRVector"  (js/Array.of (-fld "items" "ref"))))
+    (vs.core/aset o node-irset     (-mk-shape "IRSet"     (js/Array.of (-fld "items" "ref"))))
+    (vs.core/aset o node-irquote   (-mk-shape "IRQuote"   (js/Array.of (-fld "form" "ref"))))
+    (vs.core/aset o node-irsetbang (-mk-shape "IRSetBang" (js/Array.of (-fld "target" "ref") (-fld "val" "ref"))))
+    (vs.core/aset o node-ircatch   (-mk-shape "IRCatch"   (js/Array.of (-fld "bindSlot" "i32") (-fld "body" "ref"))))
+    (vs.core/aset o node-irjsstar  (-mk-shape "IRJsStar"  (js/Array.of (-fld "template" "ref") (-fld "args" "ref"))))
+    (vs.core/aset o node-irdef     (-mk-shape "IRDef"     (js/Array.of (-fld "nameId" "i32") (-fld "init" "ref") (-fld "meta" "ref"))))
+    (vs.core/aset o node-irfn      (-mk-shape "IRFn"      (js/Array.of (-fld "params" "ref") (-fld "body" "ref") (-fld "meta" "ref-handle") (-fld "selfSlot" "i32") (-fld "variadic" "i32"))))
+    (vs.core/aset o node-irlet     (-mk-shape "IRLet"     (js/Array.of (-fld "bindings" "ref") (-fld "body" "ref"))))
+    (vs.core/aset o node-irloop    (-mk-shape "IRLoop"    (js/Array.of (-fld "bindings" "ref") (-fld "body" "ref") (-fld "budget" "i32n"))))
+    (vs.core/aset o node-irletfn   (-mk-shape "IRLetfn"   (js/Array.of (-fld "bindings" "ref") (-fld "body" "ref"))))
+    (vs.core/aset o node-irrecur   (-mk-shape "IRRecur"   (js/Array.of (-fld "args" "ref"))))
+    (vs.core/aset o node-irthrow   (-mk-shape "IRThrow"   (js/Array.of (-fld "expr" "ref"))))
+    (vs.core/aset o node-irjsawait (-mk-shape "IRJsAwait" (js/Array.of (-fld "expr" "ref"))))
+    (vs.core/aset o node-irtry     (-mk-shape "IRTry"     (js/Array.of (-fld "body" "ref") (-fld "catches" "ref") (-fld "finally" "ref"))))
+    (vs.core/aset o node-irinterop (-mk-shape "IRInterop" (js/Array.of (-fld "kind" "i32") (-fld "target" "ref") (-fld "nameId" "i32") (-fld "args" "ref"))))
+    (vs.core/aset o node-irnew     (-mk-shape "IRNew"     (js/Array.of (-fld "classId" "i32") (-fld "args" "ref"))))
     o))
 (def node-shapes (-build-node-shapes))
 
@@ -2987,7 +2995,7 @@
         ks (js/Object.keys shapes)]
     (loop [i 0]
       (if (< i (.-length ks))
-        (do (.add s (js/Number (aget ks i)))
+        (do (.add s (js/Number (vs.core/aget ks i)))
             (recur (+ i 1)))
         nil))
     s))
@@ -3000,12 +3008,12 @@
         ks (js/Object.keys shapes)]
     (loop [i 0]
       (if (< i (.-length ks))
-        (let [k (aget ks i)
-              s (aget shapes k)
+        (let [k (vs.core/aget ks i)
+              s (vs.core/aget shapes k)
               e (js/JSON.parse "{}")]
           (set! (.-typeKey e) (js/Number k))
           (set! (.-fields e) (.-fields s))
-          (aset o (aget s keyProp) e)
+          (vs.core/aset o (vs.core/aget s keyProp) e)
           (recur (+ i 1)))
         nil))
     o))
@@ -3013,39 +3021,39 @@
 
 (defn -build-ast-node-shapes []
   (let [o (js/JSON.parse "{}")]
-    (aset o ast-node-literal    (-mk-ast-node-shape "literal" "literal" (js/Array.of (-fld "value" "val"))))
-    (aset o ast-node-local      (-mk-ast-node-shape "local"   "local"   (js/Array.of (-fld "slot" "i32") (-fld "name" "str"))))
-    (aset o ast-node-call       (-mk-ast-node-shape "call"    "call"    (js/Array.of (-fld "fn" "child") (-fld "args" "children"))))
-    (aset o ast-node-if         (-mk-ast-node-shape "if"      "if"      (js/Array.of (-fld "test" "child") (-fld "then" "child") (-fld "else" "child"))))
-    (aset o ast-node-do         (-mk-ast-node-shape "do"      "do"      (js/Array.of (-fld "forms" "children"))))
-    (aset o ast-node-var        (-mk-ast-node-shape "var"          "var"          (js/Array.of (-fld "id" "i32") (-fld "name" "str"))))
-    (aset o ast-node-varref     (-mk-ast-node-shape "var-ref"      "var-ref"      (js/Array.of (-fld "id" "i32") (-fld "name" "str"))))
-    (aset o ast-node-jsvar      (-mk-ast-node-shape "js-var"       "js-var"       (js/Array.of (-fld "name" "str"))))
-    (aset o ast-node-jsawait    (-mk-ast-node-shape "js-await"     "js-await"     (js/Array.of (-fld "expr" "child"))))
-    (aset o ast-node-jsstar     (-mk-ast-node-shape "js*"          "js*"          (js/Array.of (-fld "template" "str") (-fld "args" "children"))))
-    (aset o ast-node-throw      (-mk-ast-node-shape "throw"        "throw"        (js/Array.of (-fld "expr" "child"))))
-    (aset o ast-node-setbang    (-mk-ast-node-shape "set!"         "set!"         (js/Array.of (-fld "target" "child") (-fld "val" "child"))))
-    (aset o ast-node-interop    (-mk-ast-node-shape "interop"      "interop"      (js/Array.of (-fld "method" "str") (-fld "target" "child") (-fld "args" "children"))))
-    (aset o ast-node-interopprp (-mk-ast-node-shape "interop-prop" "interop-prop" (js/Array.of (-fld "prop" "str") (-fld "target" "child"))))
-    (aset o ast-node-iprsym     (-mk-ast-node-shape "interop-prop-sym"   "interop-prop-sym"   (js/Array.of (-fld "prop" "str"))))
-    (aset o ast-node-imsym      (-mk-ast-node-shape "interop-method-sym" "interop-method-sym" (js/Array.of (-fld "method" "str"))))
-    (aset o ast-node-new        (-mk-ast-node-shape "new"          "new"          (js/Array.of (-fld "class" "str") (-fld "args" "children"))))
-    (aset o ast-node-quote      (-mk-ast-node-shape "quote"        "quote"        (js/Array.of (-fld "form" "aux"))))
-    (aset o ast-node-map        (-mk-ast-node-shape "map"          "map"          (js/Array.of (-fld "keys" "children") (-fld "vals" "children"))))
-    (aset o ast-node-vector     (-mk-ast-node-shape "vector"       "vector"       (js/Array.of (-fld "items" "children"))))
-    (aset o ast-node-set        (-mk-ast-node-shape "set"          "set"          (js/Array.of (-fld "items" "children"))))
-    (aset o ast-node-ns         (-mk-ast-node-shape "ns"           "ns"           (js/Array.of (-fld "name" "str") (-fld "context" "aux"))))
-    (aset o ast-node-recur      (-mk-ast-node-shape "recur"        "recur"        (js/Array.of (-fld "args" "children"))))
-    (aset o ast-node-let        (-mk-ast-node-shape "let"          "let"          (js/Array.of (-fld "bindings" "bindings") (-fld "body" "child"))))
-    (aset o ast-node-loop       (-mk-ast-node-shape "loop"         "loop"         (js/Array.of (-fld "bindings" "bindings") (-fld "body" "child") (-fld "budget" "i32n"))))
-    (aset o ast-node-letfn      (-mk-ast-node-shape "letfn"        "letfn"        (js/Array.of (-fld "bindings" "bindings") (-fld "body" "child"))))
-    (aset o ast-node-try        (-mk-ast-node-shape "try"          "try"          (js/Array.of (-fld "body" "child") (-fld "catches" "children") (-fld "finally" "child"))))
-    (aset o ast-node-catch      (-mk-ast-node-shape "catch"        "catch"        (js/Array.of (-fld "type" "str") (-fld "bind" "str") (-fld "bindSlot" "i32") (-fld "body" "child"))))
-    (aset o ast-node-def        (-mk-ast-node-shape "def"          "def"          (js/Array.of (-fld "name" "str") (-fld "nameId" "i32") (-fld "init" "child") (-fld "meta" "metamap") (-fld "defName" "str"))))
+    (vs.core/aset o ast-node-literal    (-mk-ast-node-shape "literal" "literal" (js/Array.of (-fld "value" "val"))))
+    (vs.core/aset o ast-node-local      (-mk-ast-node-shape "local"   "local"   (js/Array.of (-fld "slot" "i32") (-fld "name" "str"))))
+    (vs.core/aset o ast-node-call       (-mk-ast-node-shape "call"    "call"    (js/Array.of (-fld "fn" "child") (-fld "args" "children"))))
+    (vs.core/aset o ast-node-if         (-mk-ast-node-shape "if"      "if"      (js/Array.of (-fld "test" "child") (-fld "then" "child") (-fld "else" "child"))))
+    (vs.core/aset o ast-node-do         (-mk-ast-node-shape "do"      "do"      (js/Array.of (-fld "forms" "children"))))
+    (vs.core/aset o ast-node-var        (-mk-ast-node-shape "var"          "var"          (js/Array.of (-fld "id" "i32") (-fld "name" "str"))))
+    (vs.core/aset o ast-node-varref     (-mk-ast-node-shape "var-ref"      "var-ref"      (js/Array.of (-fld "id" "i32") (-fld "name" "str"))))
+    (vs.core/aset o ast-node-jsvar      (-mk-ast-node-shape "js-var"       "js-var"       (js/Array.of (-fld "name" "str"))))
+    (vs.core/aset o ast-node-jsawait    (-mk-ast-node-shape "js-await"     "js-await"     (js/Array.of (-fld "expr" "child"))))
+    (vs.core/aset o ast-node-jsstar     (-mk-ast-node-shape "js*"          "js*"          (js/Array.of (-fld "template" "str") (-fld "args" "children"))))
+    (vs.core/aset o ast-node-throw      (-mk-ast-node-shape "throw"        "throw"        (js/Array.of (-fld "expr" "child"))))
+    (vs.core/aset o ast-node-setbang    (-mk-ast-node-shape "set!"         "set!"         (js/Array.of (-fld "target" "child") (-fld "val" "child"))))
+    (vs.core/aset o ast-node-interop    (-mk-ast-node-shape "interop"      "interop"      (js/Array.of (-fld "method" "str") (-fld "target" "child") (-fld "args" "children"))))
+    (vs.core/aset o ast-node-interopprp (-mk-ast-node-shape "interop-prop" "interop-prop" (js/Array.of (-fld "prop" "str") (-fld "target" "child"))))
+    (vs.core/aset o ast-node-iprsym     (-mk-ast-node-shape "interop-prop-sym"   "interop-prop-sym"   (js/Array.of (-fld "prop" "str"))))
+    (vs.core/aset o ast-node-imsym      (-mk-ast-node-shape "interop-method-sym" "interop-method-sym" (js/Array.of (-fld "method" "str"))))
+    (vs.core/aset o ast-node-new        (-mk-ast-node-shape "new"          "new"          (js/Array.of (-fld "class" "str") (-fld "args" "children"))))
+    (vs.core/aset o ast-node-quote      (-mk-ast-node-shape "quote"        "quote"        (js/Array.of (-fld "form" "aux"))))
+    (vs.core/aset o ast-node-map        (-mk-ast-node-shape "map"          "map"          (js/Array.of (-fld "keys" "children") (-fld "vals" "children"))))
+    (vs.core/aset o ast-node-vector     (-mk-ast-node-shape "vector"       "vector"       (js/Array.of (-fld "items" "children"))))
+    (vs.core/aset o ast-node-set        (-mk-ast-node-shape "set"          "set"          (js/Array.of (-fld "items" "children"))))
+    (vs.core/aset o ast-node-ns         (-mk-ast-node-shape "ns"           "ns"           (js/Array.of (-fld "name" "str") (-fld "context" "aux"))))
+    (vs.core/aset o ast-node-recur      (-mk-ast-node-shape "recur"        "recur"        (js/Array.of (-fld "args" "children"))))
+    (vs.core/aset o ast-node-let        (-mk-ast-node-shape "let"          "let"          (js/Array.of (-fld "bindings" "bindings") (-fld "body" "child"))))
+    (vs.core/aset o ast-node-loop       (-mk-ast-node-shape "loop"         "loop"         (js/Array.of (-fld "bindings" "bindings") (-fld "body" "child") (-fld "budget" "i32n"))))
+    (vs.core/aset o ast-node-letfn      (-mk-ast-node-shape "letfn"        "letfn"        (js/Array.of (-fld "bindings" "bindings") (-fld "body" "child"))))
+    (vs.core/aset o ast-node-try        (-mk-ast-node-shape "try"          "try"          (js/Array.of (-fld "body" "child") (-fld "catches" "children") (-fld "finally" "child"))))
+    (vs.core/aset o ast-node-catch      (-mk-ast-node-shape "catch"        "catch"        (js/Array.of (-fld "type" "str") (-fld "bind" "str") (-fld "bindSlot" "i32") (-fld "body" "child"))))
+    (vs.core/aset o ast-node-def        (-mk-ast-node-shape "def"          "def"          (js/Array.of (-fld "name" "str") (-fld "nameId" "i32") (-fld "init" "child") (-fld "meta" "metamap") (-fld "defName" "str"))))
     ;; fn — the WIDENED single+multi union (STAGE-1 slot positions
     ;; preserved: params=0, body=1, variadic=2; multi fields appended;
     ;; `finalized` slot 9 marks the __vs_finalizeSingleFn decoration).
-    (aset o ast-node-fn         (-mk-ast-node-shape "fn"           "fn"
+    (vs.core/aset o ast-node-fn         (-mk-ast-node-shape "fn"           "fn"
       (js/Array.of (-fld "params" "bindings") (-fld "body" "child") (-fld "variadic" "bool")
                    (-fld "closedOver" "i32-children") (-fld "multi" "bool") (-fld "arities" "children")
                    (-fld "selfSlot" "i32n") (-fld "name" "str") (-fld "zone" "str") (-fld "finalized" "bool"))))
@@ -3090,7 +3098,7 @@
 
 ;; Node IR-type NAME (type-key → node-shapes.name), or null.
 (defn node-type-name [ctx off]
-  (let [s (aget node-shapes (node-op-key ctx off))]
+  (let [s (vs.core/aget node-shapes (node-op-key ctx off))]
     (if s (.-name s) nil)))
 
 ;; field slot i's i32 (@+24+i*4) — scalar value OR child offset.
@@ -3100,7 +3108,7 @@
 (defn -field-idx [flds fieldName]
   (loop [j 0]
     (if (< j (.-length flds))
-      (if (js/Object.is (aget (aget flds j) 0) fieldName)
+      (if (js/Object.is (vs.core/aget (vs.core/aget flds j) 0) fieldName)
         j
         (recur (+ j 1)))
       -1)))
@@ -3117,26 +3125,26 @@
         nil)
       (let [id (.-_nextRefHandle ctx)]
         (set! (.-_nextRefHandle ctx) (+ id 1))
-        (aset (.-_refHandles ctx) id ref)
+        (vs.core/aset (.-_refHandles ctx) id ref)
         id))))
 (defn load-ref-handle [ctx id]
-  (if (or (nil? id) (js/Object.is (bit-or id 0) 0) (not (.-_refHandles ctx)))
+  (if (or (nil? id) (js/Object.is (-i32 id) 0) (not (.-_refHandles ctx)))
     nil
-    (let [r (aget (.-_refHandles ctx) id)]
+    (let [r (vs.core/aget (.-_refHandles ctx) id)]
       (if (js/Object.is r js/undefined) nil r))))
 
 ;; irGet(node, fieldName) over a flat NODE block — kind-aware:
 ;; 'i32' → raw slot · 'ref-handle' → side-table resolve (0 ⇒ null) ·
 ;; 'ref'/'i32n' → 0 ⇒ null else the slot.
 (defn node-field [ctx off fieldName]
-  (let [s (aget node-shapes (node-op-key ctx off))]
+  (let [s (vs.core/aget node-shapes (node-op-key ctx off))]
     (if (not s)
       js/undefined
       (let [i (-field-idx (.-fields s) fieldName)]
         (if (< i 0)
           js/undefined
           (let [slot (node-slot ctx off i)
-                kind (aget (aget (.-fields s) i) 1)]
+                kind (vs.core/aget (vs.core/aget (.-fields s) i) 1)]
             (cond
               (js/Object.is kind "i32") slot
               (js/Object.is kind "ref-handle")
@@ -3156,7 +3164,7 @@
 
 ;; The analyzer op STRING of an AST-node block, or null.
 (defn ast-node-op [ctx off]
-  (let [s (aget ast-node-shapes (ast-node-type-key ctx off))]
+  (let [s (vs.core/aget ast-node-shapes (ast-node-type-key ctx off))]
     (if s (.-op s) nil)))
 
 ;; field slot i's i32 (@+24+i*4).
@@ -3168,7 +3176,7 @@
         o (js/Uint8Array. n)]
     (loop [k 0]
       (if (< k n)
-        (do (aset o k (.string_byte_at (.-kx ctx) leaf k))
+        (do (vs.core/aset o k (.string_byte_at (.-kx ctx) leaf k))
             (recur (+ k 1)))
         nil))
     (.decode -knc-dec o)))
@@ -3192,7 +3200,7 @@
 (defn ast-node-child-off [ctx slot]
   (cond
     (nil? slot) slot
-    (js/Object.is (bit-or slot 0) 0) slot
+    (js/Object.is (-i32 slot) 0) slot
     (< slot 0) slot
     (not (js/Object.is (-type-key ctx slot) typekey-int32)) slot
     :else
@@ -3220,7 +3228,7 @@
       (._refreshViews slab)
       (loop [i 0]
         (if (< i (.-length b))
-          (do (aset (-ku8 slab) (+ offset i) (aget b i))
+          (do (vs.core/aset (-ku8 slab) (+ offset i) (vs.core/aget b i))
               (recur (+ i 1)))
           nil))
       (._refreshViews slab)
@@ -3233,20 +3241,20 @@
 ;; producer-side mirror for post-build decorations (finalizeSingleFn).
 ;; No-ops on an unknown field or a composite kind so it stays total.
 (defn ast-node-set-field [ctx off fieldName value]
-  (let [s (aget ast-node-shapes (ast-node-type-key ctx off))]
+  (let [s (vs.core/aget ast-node-shapes (ast-node-type-key ctx off))]
     (if (not s)
       nil
       (let [idx (-field-idx (.-fields s) fieldName)]
         (if (< idx 0)
           nil
-          (let [kind (aget (aget (.-fields s) idx) 1)
+          (let [kind (vs.core/aget (vs.core/aget (.-fields s) idx) 1)
                 slotVal (cond
-                          (js/Object.is kind "i32") (bit-or value 0)
-                          (js/Object.is kind "i32n") (if (nil? value) 0 (bit-or value 0))
+                          (js/Object.is kind "i32") (-i32 value)
+                          (js/Object.is kind "i32n") (if (nil? value) 0 (-i32 value))
                           (js/Object.is kind "bool") (if (-js-truthy value) 1 0)
                           (js/Object.is kind "val") (if (js/Object.is value js/undefined) 0 (to-form-val ctx value))
                           (js/Object.is kind "str") (ast-node-str ctx value)
-                          (js/Object.is kind "child") (if (nil? value) 0 (bit-or value 0))
+                          (js/Object.is kind "child") (if (nil? value) 0 (-i32 value))
                           :else js/undefined)]
             (if (js/Object.is slotVal js/undefined)
               nil   ;; composite kind — not a single-slot scalar write
@@ -3259,14 +3267,14 @@
 ;; children). A FLOAT64 'val' re-tags as a reader-TAGGED float (boxed
 ;; Number + _isFloat) so emitLiteral emits LIT_FLOAT, scoped HERE.
 (defn ast-node-field [ctx off fieldName]
-  (let [s (aget ast-node-shapes (ast-node-type-key ctx off))]
+  (let [s (vs.core/aget ast-node-shapes (ast-node-type-key ctx off))]
     (if (not s)
       js/undefined
       (let [i (-field-idx (.-fields s) fieldName)]
         (if (< i 0)
           js/undefined
           (let [slot (ast-node-slot ctx off i)
-                kind (aget (aget (.-fields s) i) 1)]
+                kind (vs.core/aget (vs.core/aget (.-fields s) i) 1)]
             (cond
               (js/Object.is kind "i32") slot
               (js/Object.is kind "bool") (if (js/Object.is slot 0) false true)
@@ -3291,7 +3299,7 @@
 (def -last-aux-ctx-box (js/Array.of nil))
 
 (defn ast-node-aux-clear []
-  (let [c (aget -last-aux-ctx-box 0)]
+  (let [c (vs.core/aget -last-aux-ctx-box 0)]
     (if (and c (.-_astNodeAux c))
       ;; fresh-dict swap — the shim-era .clear was a silent no-op; every
       ;; reader re-derives the map through -ast-node-aux-map/ctx field reads,
@@ -3303,26 +3311,26 @@
 ;; only the analyze driver's return attaches loc.
 (defn ast-node-loc-for [nd]
   (let [off (if (js-object? nd) (.-__astNodeOff nd) nil)
-        c (aget -last-aux-ctx-box 0)]
-    (if (or (nil? off) (js/Object.is (bit-or off 0) 0)
+        c (vs.core/aget -last-aux-ctx-box 0)]
+    (if (or (nil? off) (js/Object.is (-i32 off) 0)
             (nil? c) (not (.-_astNodeAux c)))
       js/undefined
-      (let [r (aget (.-_astNodeAux c) off)]
+      (let [r (vs.core/aget (.-_astNodeAux c) off)]
         (if r (.-loc r) js/undefined)))))
 
 (defn -ast-node-aux-map [ctx]
   (if (not (.-_astNodeAux ctx)) (set! (.-_astNodeAux ctx) (js/JSON.parse "{}")) nil)
-  (aset -last-aux-ctx-box 0 ctx)
+  (vs.core/aset -last-aux-ctx-box 0 ctx)
   (.-_astNodeAux ctx))
 
 ;; Record an aux value for an AST-node offset.
 (defn ast-node-set-aux [ctx off key value]
-  (if (or (nil? off) (js/Object.is (bit-or off 0) 0) (nil? value))
+  (if (or (nil? off) (js/Object.is (-i32 off) 0) (nil? value))
     nil
     (let [m (-ast-node-aux-map ctx)
-          rec0 (aget m off)
-          rec (if rec0 rec0 (let [r (js/JSON.parse "{}")] (aset m off r) r))]
-      (aset rec key value)
+          rec0 (vs.core/aget m off)
+          rec (if rec0 rec0 (let [r (js/JSON.parse "{}")] (vs.core/aset m off r) r))]
+      (vs.core/aset rec key value)
       nil)))
 
 ;; Read an aux value for an AST-node offset (undefined if unset).
@@ -3330,16 +3338,16 @@
   (let [m (.-_astNodeAux ctx)]
     (if (not m)
       js/undefined
-      (let [rec (aget m off)]
-        (if rec (aget rec key) js/undefined)))))
+      (let [rec (vs.core/aget m off)]
+        (if rec (vs.core/aget rec key) js/undefined)))))
 
 ;; ── BINDING records (let/loop/letfn bindings + fn params) ─────────────
 ;; Flat 4-slot: slot i32 @+24 · name str-leaf @+28 · init child @+32
 ;; (0 ⇒ none) · rest bool @+36.
 (defn ast-node-binding-create [ctx slot nameLeaf initOff rest]
   (form-create ctx ast-node-binding
-              (js/Array.of (bit-or slot 0) (bit-or nameLeaf 0)
-                           (bit-or initOff 0) (if (-js-truthy rest) 1 0))))
+              (js/Array.of (-i32 slot) (-i32 nameLeaf)
+                           (-i32 initOff) (if (-js-truthy rest) 1 0))))
 (defn ast-node-binding? [ctx off]
   (js/Object.is (-type-key ctx off) ast-node-binding))
 (defn ast-node-binding-slot [ctx off] (form-nth ctx off 0))
@@ -3357,7 +3365,7 @@
 ;; is a fresh, unsealed per-compile block, so the write is safe.
 (defn ast-node-binding-set-init [ctx off initOff]
   (._refreshViews (.-slab ctx))
-  (.setInt32 (-kview (.-slab ctx)) (+ (+ off form-elem0-off) 8) (bit-or initOff 0) true)
+  (.setInt32 (-kview (.-slab ctx)) (+ (+ off form-elem0-off) 8) (-i32 initOff) true)
   off)
 
 ;; ── METAMAP (def/fn meta plain-JS object → flat MAP-form) ─────────────
@@ -3372,14 +3380,14 @@
     (let [elems (js/Array.of)]
       (loop [i 0]
         (if (< (+ i 1) (.-length meta))
-          (let [k (aget meta i)
+          (let [k (vs.core/aget meta i)
                 name (if (and (js-object? k) (js/Object.is (.-_type k) "keyword"))
                        (if (.-ns k) (str (.-ns k) "/" (.-name k)) (.-name k))
                        (js/String k))]
             (if (or (js/Object.is name "line") (js/Object.is name "col"))
               nil
               (do (.push elems (-keyword-create ctx name nil))
-                  (.push elems (to-form-val ctx (aget meta (+ i 1))))))
+                  (.push elems (to-form-val ctx (vs.core/aget meta (+ i 1))))))
             (recur (+ i 2)))
           nil))
       (if (js/Object.is (.-length elems) 0) 0 (form-map-create ctx elems)))
@@ -3389,18 +3397,18 @@
           elems (js/Array.of)]
       (loop [i 0]
         (if (< i (.-length ks))
-          (let [k (aget ks i)]
+          (let [k (vs.core/aget ks i)]
             (if (or (js/Object.is k "line") (js/Object.is k "col"))
               nil
               (do (.push elems (-keyword-create ctx k nil))
-                  (.push elems (to-form-val ctx (aget meta k)))))
+                  (.push elems (to-form-val ctx (vs.core/aget meta k)))))
             (recur (+ i 1)))
           nil))
       (if (js/Object.is (.-length elems) 0) 0 (form-map-create ctx elems)))))
 
 ;; Decode a flat meta MAP-form back to the plain JS meta object (0 ⇒ null).
 (defn ast-node-meta-read [ctx off]
-  (if (or (nil? off) (js/Object.is (bit-or off 0) 0))
+  (if (or (nil? off) (js/Object.is (-i32 off) 0))
     nil
     (let [n (form-count ctx off)
           out (js/JSON.parse "{}")]
@@ -3408,7 +3416,7 @@
         (if (< i n)
           (let [kw (-from-keyword ctx (form-nth ctx off i))
                 key (if (.-ns kw) (str (.-ns kw) "/" (.-name kw)) (.-name kw))]
-            (aset out key (from-val ctx (form-nth ctx off (+ i 1))))
+            (vs.core/aset out key (from-val ctx (form-nth ctx off (+ i 1))))
             (recur (+ i 2)))
           nil))
       out)))
@@ -3417,13 +3425,13 @@
 ;; (i32n/metamap/bindings/i32-children/aux; delegates STAGE-1 kinds to
 ;; ast-node-field, byte-identical semantics.)
 (defn ast-node-field-extended [ctx off fieldName]
-  (let [s (aget ast-node-shapes (ast-node-type-key ctx off))]
+  (let [s (vs.core/aget ast-node-shapes (ast-node-type-key ctx off))]
     (if (not s)
       js/undefined
       (let [i (-field-idx (.-fields s) fieldName)]
         (if (< i 0)
           js/undefined
-          (let [kind (aget (aget (.-fields s) i) 1)
+          (let [kind (vs.core/aget (vs.core/aget (.-fields s) i) 1)
                 slot (ast-node-slot ctx off i)]
             (cond
               (js/Object.is kind "i32n") (if (js/Object.is slot 0) nil slot)
@@ -3469,7 +3477,7 @@
 
 ;; raw slot for a named field (metamap/i32n round-trip paths).
 (defn -ast-node-slot-of [ctx off fieldName]
-  (let [s (aget ast-node-shapes (ast-node-type-key ctx off))]
+  (let [s (vs.core/aget ast-node-shapes (ast-node-type-key ctx off))]
     (if (not s)
       0
       (let [i (-field-idx (.-fields s) fieldName)]
@@ -3513,7 +3521,7 @@
       (do
         (loop [i 0]
           (if (< i (.-length recs))
-            (let [r (aget recs i)
+            (let [r (vs.core/aget recs i)
                   o (js/JSON.parse "{}")]
               (set! (.-slot o) (.-slot r))
               (set! (.-name o) (.-name r))
@@ -3627,10 +3635,10 @@
     o))
 
 (defn from-ast-node [ctx off]
-  (if (or (nil? off) (js/Object.is (bit-or off 0) 0))
+  (if (or (nil? off) (js/Object.is (-i32 off) 0))
     nil
     (let [tk (ast-node-type-key ctx off)
-          s (aget ast-node-shapes tk)]
+          s (vs.core/aget ast-node-shapes tk)]
       (cond
         (not s) nil
 
@@ -3671,7 +3679,7 @@
 
 ;; The GENERAL flat-AST-node ctor: slots ride an existing FORM-list block.
 (defn ast-node-ctor-slots [ctx typeKey slotsListOff]
-  (if (or (nil? slotsListOff) (js/Object.is (bit-or slotsListOff 0) 0))
+  (if (or (nil? slotsListOff) (js/Object.is (-i32 slotsListOff) 0))
     (form-create ctx typeKey (js/Array.of))
     (let [n (form-count ctx slotsListOff)
           slots (js/Array.of)]
@@ -3683,25 +3691,25 @@
       (form-create ctx typeKey slots))))
 
 ;; Fixed-arity fast paths for the dominant small shapes.
-(defn ast-node-ctor-1 [ctx typeKey a] (form-create ctx typeKey (js/Array.of (bit-or a 0))))
-(defn ast-node-ctor-2 [ctx typeKey a b] (form-create ctx typeKey (js/Array.of (bit-or a 0) (bit-or b 0))))
-(defn ast-node-ctor-3 [ctx typeKey a b c] (form-create ctx typeKey (js/Array.of (bit-or a 0) (bit-or b 0) (bit-or c 0))))
-(defn ast-node-ctor-4 [ctx typeKey a b c d] (form-create ctx typeKey (js/Array.of (bit-or a 0) (bit-or b 0) (bit-or c 0) (bit-or d 0))))
-(defn ast-node-ctor-5 [ctx typeKey a b c d e] (form-create ctx typeKey (js/Array.of (bit-or a 0) (bit-or b 0) (bit-or c 0) (bit-or d 0) (bit-or e 0))))
+(defn ast-node-ctor-1 [ctx typeKey a] (form-create ctx typeKey (js/Array.of (-i32 a))))
+(defn ast-node-ctor-2 [ctx typeKey a b] (form-create ctx typeKey (js/Array.of (-i32 a) (-i32 b))))
+(defn ast-node-ctor-3 [ctx typeKey a b c] (form-create ctx typeKey (js/Array.of (-i32 a) (-i32 b) (-i32 c))))
+(defn ast-node-ctor-4 [ctx typeKey a b c d] (form-create ctx typeKey (js/Array.of (-i32 a) (-i32 b) (-i32 c) (-i32 d))))
+(defn ast-node-ctor-5 [ctx typeKey a b c d e] (form-create ctx typeKey (js/Array.of (-i32 a) (-i32 b) (-i32 c) (-i32 d) (-i32 e))))
 
 ;; ast-node-fn family — ALL 10 slots always built (a native arm building
 ;; fewer would leave the trailing fields OOB).
 (defn ast-node-fn-node-create [ctx params body]
-  (form-create ctx ast-node-fn (js/Array.of (bit-or params 0) (bit-or body 0) 0 0 0 0 0 0 0 0)))
+  (form-create ctx ast-node-fn (js/Array.of (-i32 params) (-i32 body) 0 0 0 0 0 0 0 0)))
 (defn ast-node-fn-arity-create [ctx params body variadic closedOver]
-  (form-create ctx ast-node-fn (js/Array.of (bit-or params 0) (bit-or body 0) (if (-js-truthy variadic) 1 0) (bit-or closedOver 0) 0 0 0 0 0 0)))
+  (form-create ctx ast-node-fn (js/Array.of (-i32 params) (-i32 body) (if (-js-truthy variadic) 1 0) (-i32 closedOver) 0 0 0 0 0 0)))
 (defn ast-node-fn-multi-create [ctx name arities selfSlot]
-  (form-create ctx ast-node-fn (js/Array.of 0 0 0 0 1 (bit-or arities 0) (bit-or selfSlot 0) (bit-or name 0) 0 0)))
+  (form-create ctx ast-node-fn (js/Array.of 0 0 0 0 1 (-i32 arities) (-i32 selfSlot) (-i32 name) 0 0)))
 
 ;; Nil-safe i32n unbox (k.uz) — a box_i32's payload @+16, or 0 for a
 ;; NIL/non-INT32 block (the inline unbox is NOT nil-safe).
 (defn unbox-i32n-off [ctx off]
-  (if (or (nil? off) (js/Object.is (bit-or off 0) 0))
+  (if (or (nil? off) (js/Object.is (-i32 off) 0))
     0
     (let [slab (.-slab ctx)]
       (._refreshViews slab)
@@ -3724,7 +3732,7 @@
     slot))
 
 ;; Create an owner-stamped transient accumulator vec (root offset > 0).
-(defn vec-accumulator-create [ctx owner] (.vec_transient (.-kx ctx) (bit-or owner 0)))
+(defn vec-accumulator-create [ctx owner] (.vec_transient (.-kx ctx) (-i32 owner)))
 
 ;; Push a JS value; returns the root to CONTINUE with (same root in
 ;; place, or a NEW persistent root after the spill fall-over). Throws on
@@ -3757,7 +3765,7 @@
 (defn vec-push-in-place [ctx root valOff]
   (let [kx (.-kx ctx)
         slab (.-slab ctx)]
-    (if (or (nil? valOff) (js/Object.is (bit-or valOff 0) 0) (< valOff 0)
+    (if (or (nil? valOff) (js/Object.is (-i32 valOff) 0) (< valOff 0)
             (js/Object.is (.vec_is_transient kx root) 1))
       -VEC_MUT_SPILL_DEEP
       (let [slot (-stage-extcid ctx valOff)]
@@ -3783,7 +3791,7 @@
 (defn vec-accumulator-release [ctx t]
   (let [kx (.-kx ctx)
         slab (.-slab ctx)]
-    (if (or (nil? t) (js/Object.is (bit-or t 0) 0)
+    (if (or (nil? t) (js/Object.is (-i32 t) 0)
             (not (js/Object.is (.vec_is_transient kx t) 1)))
       false
       (do
@@ -3799,7 +3807,7 @@
 (defn vec-accumulator-count [ctx t] (.vec_count (.-kx ctx) t))
 
 ;; Decode element i back to a JS value via the kernel's own nth.
-(defn vec-accumulator-nth [ctx t i] (from-val ctx (.vec_nth_off (.-kx ctx) t (bit-or i 0))))
+(defn vec-accumulator-nth [ctx t i] (from-val ctx (.vec_nth_off (.-kx ctx) t (-i32 i))))
 
 ;; Materialize the elements into a fresh JS array AND free each
 ;; element's value block (every element is a fresh single-owner scalar
@@ -3810,7 +3818,7 @@
         a (js/Array.of)]
     (loop [i 0]
       (if (< i n)
-        (let [off (.vec_nth_off kx t (bit-or i 0))]
+        (let [off (.vec_nth_off kx t (-i32 i))]
           (.push a (from-val ctx off))
           (if (> off 0) (-free-knc-temp (.-slab ctx) off) nil)
           (recur (+ i 1)))
@@ -3932,7 +3940,7 @@
     (if (or (js/Object.is v true) (js/Object.is v false))
       true
       (if (-va-num? v)
-        (if (js/Number.isInteger v) (js/Object.is (bit-or v 0) v) false)
+        (if (js/Number.isInteger v) (js/Object.is (-i32 v) v) false)
         (if (-va-str? v) (<= (.-length v) 2048) false)))))
 
 ;; demote the entry IN PLACE: drain the vec's elements to a JS array,
@@ -3962,7 +3970,7 @@
         (let [e (js/Object.)]
           (set! (.-root e) (vec-accumulator-create (.-ctx S) -VEC_ACCUMULATOR_OWNER))
           (set! (.-arr e) nil)
-          (aset (.-accumulators S) h e))
+          (vs.core/aset (.-accumulators S) h e))
         (set! (.-minted S) (+ (.-minted S) 1))
         h))))
 
@@ -3974,7 +3982,7 @@
   (if (not (-va-num? acc))
     (do (.push acc v) acc)   ;; JS-array leg (gate off)
     (let [S vec-accumulator-state
-          e (aget (.-accumulators S) acc)]
+          e (vs.core/aget (.-accumulators S) acc)]
       (if (nil? e)
         (do (-va-dbg-stale "accumulator-push" acc)
             (throw (js/Error. (str "vec-accumulator: push on unknown handle " acc))))
@@ -4000,11 +4008,11 @@
     (if (not (-va-num? acc))
       (loop [i 0]
         (if (< i n)
-          (do (.push acc (aget src i)) (recur (+ i 1)))
+          (do (.push acc (vs.core/aget src i)) (recur (+ i 1)))
           acc))
       (loop [i 0]
         (if (< i n)
-          (do (accumulator-push acc (aget src i)) (recur (+ i 1)))
+          (do (accumulator-push acc (vs.core/aget src i)) (recur (+ i 1)))
           acc)))))
 
 ;; The reader's core-vocab ACCUMULATOR PAIR under this ns's own names,
@@ -4070,7 +4078,7 @@
 (defn- -acc-set-i32! [ctx off v]
   (let [slab (.-slab ctx)]
     (._refreshViews slab)
-    (.setInt32 (-kview slab) off (bit-or v 0) true)
+    (.setInt32 (-kview slab) off (-i32 v) true)
     nil))
 (defn -acc-handle? [ctx x]
   (if (-va-num? x)
@@ -4166,7 +4174,7 @@
     ;; on the slab target the accumulator's elements ARE its sealed 'vec ' FORM
     (if (-acc-handle? (-acc-ctx) x) (-acc-seal (-acc-ctx) x -ACC-VEC-TK) x)
   (if (-va-num? x)
-    (let [e (aget (.-accumulators vec-accumulator-state) x)]
+    (let [e (vs.core/aget (.-accumulators vec-accumulator-state) x)]
       (if (nil? e)
         (do (-va-dbg-stale "resolve-accumulator" x) x)
         (if (not (nil? (.-arr e))) (.-arr e) (-va-demote e))))
@@ -4185,7 +4193,7 @@
             n (.-length es)]
         (loop [i 0]
           (if (< i n)
-            (let [e (aget es i)]
+            (let [e (vs.core/aget es i)]
               (if (if (nil? (.-arr e))
                     (not (js/Object.is (.-root e) 0))
                     false)

@@ -19,7 +19,7 @@
    does is refused here, as every construct outside the list above is.
 
    All of a body's state is one int array (the operand stack, the control frames, the locals' types): on the compiled
-   path a map lookup costs ~700 B and a byte read ~60 B, and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")." {:vs/lang true}
+   path a map lookup costs ~700 B and a byte read ~60 B, and nothing is reclaimed (vs/toolchain/README.md, \"Memory\")."
   (:require [clojure.string :as str]))
 
 (defn- bad [msg at] (throw (ex-info msg {:at at})))
@@ -110,8 +110,8 @@
 ;; flags · 16 a tag's type · 17 an element segment's type · 18 a function's declared flag. 19 the data-count
 ;; section's count (-1 none).
 
-(defn- mi-get [mi region i] (aget mi (+ (aget mi region) i)))
-(defn- mi-set! [mi region i x] (aset mi (+ (aget mi region) i) x))
+(defn- mi-get [mi region i] (vs.core/aget mi (+ (vs.core/aget mi region) i)))
+(defn- mi-set! [mi region i x] (vs.core/aset mi (+ (vs.core/aget mi region) i) x))
 
 (defn- tparams [mi t] (mi-get mi 10 (+ (* 4 t) 1)))
 (defn- tresults [mi t] (mi-get mi 10 (+ (* 4 t) 3)))
@@ -132,36 +132,36 @@
 ;; opcode (0 the function), its block type (the function's: its type index), the operand height at its entry, its
 ;; unreachable flag.
 
-(defn- sp [vm] (aget vm 0))
-(defn- depth [vm] (aget vm 1))
-(defn- frame-get [vm d k] (aget vm (+ (aget vm 3) (* 4 d) k)))
+(defn- sp [vm] (vs.core/aget vm 0))
+(defn- depth [vm] (vs.core/aget vm 1))
+(defn- frame-get [vm d k] (vs.core/aget vm (+ (vs.core/aget vm 3) (* 4 d) k)))
 
 (defn- push! [vm t at]
-  (let [n (aget vm 0)]
-    (when (>= n (aget vm 4)) (bad "the operand stack outgrows the validator's bound" at))
-    (aset vm (+ (aget vm 2) n) t)
-    (aset vm 0 (+ n 1))))
+  (let [n (vs.core/aget vm 0)]
+    (when (>= n (vs.core/aget vm 4)) (bad "the operand stack outgrows the validator's bound" at))
+    (vs.core/aset vm (+ (vs.core/aget vm 2) n) t)
+    (vs.core/aset vm 0 (+ n 1))))
 
 (defn- pop!
   "pops one value, which must be of type want (UNKNOWN: any) -> its type"
   [vm want at]
-  (let [n (aget vm 0) d (- (aget vm 1) 1)]
+  (let [n (vs.core/aget vm 0) d (- (vs.core/aget vm 1) 1)]
     (if (= n (frame-get vm d 2))
       (if (= 1 (frame-get vm d 3)) UNKNOWN (bad "type mismatch: the stack is empty" at))
-      (let [t (aget vm (+ (aget vm 2) (- n 1)))]
-        (aset vm 0 (- n 1))
+      (let [t (vs.core/aget vm (+ (vs.core/aget vm 2) (- n 1)))]
+        (vs.core/aset vm 0 (- n 1))
         (if (or (= want UNKNOWN) (= t UNKNOWN) (= t want)) t (bad (str "type mismatch: expected " want ", got " t) at))))))
 
 (defn- push-frame! [vm kind bt at]
-  (let [d (aget vm 1) o (+ (aget vm 3) (* 4 d))]
-    (when (>= d (aget vm 5)) (bad "blocks nest past the validator's bound" at))
-    (aset vm o kind) (aset vm (+ o 1) bt) (aset vm (+ o 2) (aget vm 0)) (aset vm (+ o 3) 0)
-    (aset vm 1 (+ d 1))))
+  (let [d (vs.core/aget vm 1) o (+ (vs.core/aget vm 3) (* 4 d))]
+    (when (>= d (vs.core/aget vm 5)) (bad "blocks nest past the validator's bound" at))
+    (vs.core/aset vm o kind) (vs.core/aset vm (+ o 1) bt) (vs.core/aset vm (+ o 2) (vs.core/aget vm 0)) (vs.core/aset vm (+ o 3) 0)
+    (vs.core/aset vm 1 (+ d 1))))
 
 (defn- unreachable! [vm]
-  (let [d (- (aget vm 1) 1)]
-    (aset vm 0 (frame-get vm d 2))
-    (aset vm (+ (aget vm 3) (* 4 d) 3) 1)))
+  (let [d (- (vs.core/aget vm 1) 1)]
+    (vs.core/aset vm 0 (frame-get vm d 2))
+    (vs.core/aset vm (+ (vs.core/aget vm 3) (* 4 d) 3) 1)))
 
 ;; A block type: -64 empty · a negative value type (its byte - 128) · a type index.
 
@@ -207,7 +207,7 @@
   (let [d (- (depth vm) 1)]
     (pop-types! s vm mi (frame-get vm d 1) false at)
     (when (not= (sp vm) (frame-get vm d 2)) (bad "type mismatch at the end of a block: values remain" at))
-    (aset vm 1 d)))
+    (vs.core/aset vm 1 d)))
 
 (defn- reopen!
   "else / catch / catch_all: the top frame's results checked, its stack cleared, kind changed"
@@ -215,16 +215,16 @@
   (let [d (- (depth vm) 1) bt (frame-get vm d 1)]
     (pop-types! s vm mi bt false at)
     (when (not= (sp vm) (frame-get vm d 2)) (bad "type mismatch at else / catch: values remain" at))
-    (aset vm (+ (aget vm 3) (* 4 d)) kind)
-    (aset vm (+ (aget vm 3) (* 4 d) 3) 0)))
+    (vs.core/aset vm (+ (vs.core/aget vm 3) (* 4 d)) kind)
+    (vs.core/aset vm (+ (vs.core/aget vm 3) (* 4 d) 3) 0)))
 
 (defn- local-type [vm i at]
-  (if (< i (aget vm 6)) (aget vm (+ (aget vm 7) i)) (bad (str "local variable out of range: " i) at)))
+  (if (< i (vs.core/aget vm 6)) (vs.core/aget vm (+ (vs.core/aget vm 7) i)) (bad (str "local variable out of range: " i) at)))
 
 ;; ── the numeric instructions 0x45-0xc4: [operand, operand (0: none), result] ────────────────────────────
 
 (def ^:private numeric
-  (let [a (int-array (* 3 256))
+  (let [a (vs.core/int-array (* 3 256))
         rows [[0x45 0x45 I 0 I] [0x46 0x4f I I I] [0x50 0x50 L 0 I] [0x51 0x5a L L I]
               [0x5b 0x60 F F I] [0x61 0x66 D D I] [0x67 0x69 I 0 I] [0x6a 0x78 I I I]
               [0x79 0x7b L 0 L] [0x7c 0x8a L L L] [0x8b 0x91 F 0 F] [0x92 0x98 F F F]
@@ -236,16 +236,16 @@
               [0xc0 0xc1 I 0 I] [0xc2 0xc4 L 0 L]]]
     (doseq [[lo hi x y r] rows]
       (loop [op lo] (when (<= op hi)
-                      (aset a (* 3 op) x) (aset a (+ (* 3 op) 1) y) (aset a (+ (* 3 op) 2) r)
+                      (vs.core/aset a (* 3 op) x) (vs.core/aset a (+ (* 3 op) 1) y) (vs.core/aset a (+ (* 3 op) 2) r)
                       (recur (+ op 1)))))
     a))
 
 ;; loads 0x28-0x35, stores 0x36-0x3e: [value type, natural alignment (log2)]
 (def ^:private memops
-  (let [a (int-array (* 2 64))
+  (let [a (vs.core/int-array (* 2 64))
         ts [I L F D I I I I L L L L L L I L F D I I L L L]
         al [2 3 2 3 0 0 1 1 0 0 1 1 2 2 2 3 2 3 0 1 0 1 2]]
-    (loop [i 0] (when (< i 23) (aset a (* 2 i) (nth ts i)) (aset a (+ (* 2 i) 1) (nth al i)) (recur (+ i 1))))
+    (loop [i 0] (when (< i 23) (vs.core/aset a (* 2 i) (nth ts i)) (vs.core/aset a (+ (* 2 i) 1) (nth al i)) (recur (+ i 1))))
     a))
 
 (defn- memarg-end
@@ -257,7 +257,7 @@
         align (if multi (- fl 64) fl)
         m (if multi (u32 s q e) 0)
         q (if multi (u32-end s q e) q)]
-    (when (>= m (aget mi 4)) (bad (str "memory variable out of range: " m) p))
+    (when (>= m (vs.core/aget mi 4)) (bad (str "memory variable out of range: " m) p))
     (when (> align 63) (bad "invalid memarg flags" p))
     (if exact?
       (when (not= align natural) (bad "alignment must be equal to natural alignment" p))
@@ -274,31 +274,31 @@
 (defn- const-expr-end
   "checks the constant expression at p, of type want (a reftype want takes `ref.func`) -> the offset after its end"
   [s mi p e want]
-  (let [st (int-array 64)]
+  (let [st (vs.core/int-array 64)]
     (loop [p p n 0]
       (let [op (byte-at s p e) q (+ p 1)
-            pop2 (fn [t] (when (or (< n 2) (not= (aget st (- n 1)) t) (not= (aget st (- n 2)) t))
+            pop2 (fn [t] (when (or (< n 2) (not= (vs.core/aget st (- n 1)) t) (not= (vs.core/aget st (- n 2)) t))
                            (bad "type mismatch in an initializer expression" p)))]
         (when (>= n 63) (bad "an initializer expression too deep" p))
-        (cond (= op 0x0b) (do (when (or (not= n 1) (not= (aget st 0) want))
+        (cond (= op 0x0b) (do (when (or (not= n 1) (not= (vs.core/aget st 0) want))
                                 (bad "type mismatch in an initializer expression" p))
                               q)
-              (= op 0x41) (do (aset st n I) (recur (s32-end s q e) (+ n 1)))
-              (= op 0x42) (do (aset st n L) (recur (s64-end s q e) (+ n 1)))
-              (= op 0x43) (do (when (> (+ q 4) e) (bad "unexpected end" q)) (aset st n F) (recur (+ q 4) (+ n 1)))
-              (= op 0x44) (do (when (> (+ q 8) e) (bad "unexpected end" q)) (aset st n D) (recur (+ q 8) (+ n 1)))
+              (= op 0x41) (do (vs.core/aset st n I) (recur (s32-end s q e) (+ n 1)))
+              (= op 0x42) (do (vs.core/aset st n L) (recur (s64-end s q e) (+ n 1)))
+              (= op 0x43) (do (when (> (+ q 4) e) (bad "unexpected end" q)) (vs.core/aset st n F) (recur (+ q 4) (+ n 1)))
+              (= op 0x44) (do (when (> (+ q 8) e) (bad "unexpected end" q)) (vs.core/aset st n D) (recur (+ q 8) (+ n 1)))
               (= op 0x23) (let [g (u32 s q e)]
-                            (when (>= g (aget mi 9)) (bad "initializer expression can only reference an imported global" p))
+                            (when (>= g (vs.core/aget mi 9)) (bad "initializer expression can only reference an imported global" p))
                             (when (= 1 (mi-get mi 13 g)) (bad "initializer expression cannot reference a mutable global" p))
-                            (aset st n (mi-get mi 12 g)) (recur (u32-end s q e) (+ n 1)))
+                            (vs.core/aset st n (mi-get mi 12 g)) (recur (u32-end s q e) (+ n 1)))
               (= op 0xd0) (let [h (byte-at s q e)]
                             (when-not (reftype? h) (bad "unsupported heap type" q))
-                            (aset st n h) (recur (+ q 1) (+ n 1)))
+                            (vs.core/aset st n h) (recur (+ q 1) (+ n 1)))
               (= op 0xd2) (let [f (u32 s q e)]
-                            (when (>= f (aget mi 1)) (bad (str "function variable out of range: " f) p))
-                            (aset st n 0x70) (recur (u32-end s q e) (+ n 1)))
-              (or (= op 0x6a) (= op 0x6b) (= op 0x6c)) (do (pop2 I) (aset st (- n 2) I) (recur q (- n 1)))
-              (or (= op 0x7c) (= op 0x7d) (= op 0x7e)) (do (pop2 L) (aset st (- n 2) L) (recur q (- n 1)))
+                            (when (>= f (vs.core/aget mi 1)) (bad (str "function variable out of range: " f) p))
+                            (vs.core/aset st n 0x70) (recur (u32-end s q e) (+ n 1)))
+              (or (= op 0x6a) (= op 0x6b) (= op 0x6c)) (do (pop2 I) (vs.core/aset st (- n 2) I) (recur q (- n 1)))
+              (or (= op 0x7c) (= op 0x7d) (= op 0x7e)) (do (pop2 L) (vs.core/aset st (- n 2) L) (recur q (- n 1)))
               :else (bad (str "invalid opcode in an initializer expression: " op) p))))))
 
 ;; ── a function body ─────────────────────────────────────────────────────────────────────────────────────
@@ -310,7 +310,7 @@
     (cond (= c 0x40) (+ p 1)
           (valtype? c) (+ p 1)
           (< c 0x40) (let [t (s33 s p e)]
-                       (when (>= t (aget mi 0)) (bad (str "function type variable out of range: " t) p))
+                       (when (>= t (vs.core/aget mi 0)) (bad (str "function type variable out of range: " t) p))
                        (s33-end s p e))
           :else (bad "unsupported block type" p))))
 
@@ -331,7 +331,7 @@
   (unreachable! vm))
 
 (defn- tag-params! [s vm mi x at]
-  (when (>= x (aget mi 5)) (bad (str "tag variable out of range: " x) at))
+  (when (>= x (vs.core/aget mi 5)) (bad (str "tag variable out of range: " x) at))
   (mi-get mi 16 x))
 
 (defn- check-catch-label
@@ -368,7 +368,7 @@
               (loop [k 0]
                 (when (< k arity)
                   (let [slot (- top arity (- k))
-                        have (if (>= slot base) (aget vm (+ (aget vm 2) slot)) UNKNOWN)
+                        have (if (>= slot base) (vs.core/aget vm (+ (vs.core/aget vm 2) slot)) UNKNOWN)
                         want (bt-type s mi bt params? k)]
                     (when (and (< slot base) (not unr)) (bad "type mismatch in br_table" p))
                     (when (and (not= have UNKNOWN) (not= have want)) (bad "type mismatch in br_table" p)))
@@ -380,10 +380,10 @@
 
 (defn- prefix-fc! [s vm mi p e]
   (let [sub (u32 s p e) q (u32-end s p e)
-        table (fn [x] (when (>= x (aget mi 3)) (bad (str "table variable out of range: " x) p)) (mi-get mi 14 x))
-        data (fn [x] (when (>= x (aget mi 7)) (bad (str "data segment variable out of range: " x) p)))
-        elem (fn [x] (when (>= x (aget mi 6)) (bad (str "elem segment variable out of range: " x) p)) (mi-get mi 17 x))
-        mem (fn [x] (when (>= x (aget mi 4)) (bad (str "memory variable out of range: " x) p)) (mem-addr mi x))]
+        table (fn [x] (when (>= x (vs.core/aget mi 3)) (bad (str "table variable out of range: " x) p)) (mi-get mi 14 x))
+        data (fn [x] (when (>= x (vs.core/aget mi 7)) (bad (str "data segment variable out of range: " x) p)))
+        elem (fn [x] (when (>= x (vs.core/aget mi 6)) (bad (str "elem segment variable out of range: " x) p)) (mi-get mi 17 x))
+        mem (fn [x] (when (>= x (vs.core/aget mi 4)) (bad (str "memory variable out of range: " x) p)) (mem-addr mi x))]
     (cond (<= sub 7) (let [from (if (< sub 2) F (if (< sub 4) D (if (< sub 6) F D))) to (if (< sub 4) I L)]
                        (pop! vm from p) (push! vm to p) q)
           (= sub 8) (let [x (u32 s q e) r (u32-end s q e) m (u32 s r e)]
@@ -485,13 +485,13 @@
       (= op 0x0f) (do (pop-types! s vm mi (frame-get vm 0 1) false p) (unreachable! vm) q)
       (or (= op 0x10) (= op 0x12))
       (let [f (u32 s q e)]
-        (when (>= f (aget mi 1)) (bad (str "function variable out of range: " f) p))
+        (when (>= f (vs.core/aget mi 1)) (bad (str "function variable out of range: " f) p))
         (if (= op 0x10) (call! s vm mi (mi-get mi 11 f) p) (return-call! s vm mi (mi-get mi 11 f) p))
         (u32-end s q e))
       (or (= op 0x11) (= op 0x13))
       (let [t (u32 s q e) r (u32-end s q e) x (u32 s r e)]
-        (when (>= t (aget mi 0)) (bad (str "function type variable out of range: " t) p))
-        (when (>= x (aget mi 3)) (bad (str "table variable out of range: " x) p))
+        (when (>= t (vs.core/aget mi 0)) (bad (str "function type variable out of range: " t) p))
+        (when (>= x (vs.core/aget mi 3)) (bad (str "table variable out of range: " x) p))
         (when (not= 0x70 (mi-get mi 14 x)) (bad "type mismatch: call_indirect must reference table of funcref type" p))
         (pop! vm I p)
         (if (= op 0x11) (call! s vm mi t p) (return-call! s vm mi t p))
@@ -527,7 +527,7 @@
         (u32-end s q e))
       (or (= op 0x23) (= op 0x24))
       (let [g (u32 s q e)]
-        (when (>= g (aget mi 2)) (bad (str "global variable out of range: " g) p))
+        (when (>= g (vs.core/aget mi 2)) (bad (str "global variable out of range: " g) p))
         (if (= op 0x23)
           (push! vm (mi-get mi 12 g) p)
           (do (when (= 0 (mi-get mi 13 g)) (bad "can't global.set on immutable global" p))
@@ -535,19 +535,19 @@
         (u32-end s q e))
       (or (= op 0x25) (= op 0x26))
       (let [x (u32 s q e)]
-        (when (>= x (aget mi 3)) (bad (str "table variable out of range: " x) p))
+        (when (>= x (vs.core/aget mi 3)) (bad (str "table variable out of range: " x) p))
         (if (= op 0x25)
           (do (pop! vm I p) (push! vm (mi-get mi 14 x) p))
           (do (pop! vm (mi-get mi 14 x) p) (pop! vm I p)))
         (u32-end s q e))
       (and (>= op 0x28) (<= op 0x3e))
-      (let [k (- op 0x28) t (aget memops (* 2 k)) r (memarg-end s mi q e (aget memops (+ (* 2 k) 1)) false)
+      (let [k (- op 0x28) t (vs.core/aget memops (* 2 k)) r (memarg-end s mi q e (vs.core/aget memops (+ (* 2 k) 1)) false)
             a (mem-addr mi (rem r 128))]
         (if (< op 0x36) (do (pop! vm a p) (push! vm t p)) (do (pop! vm t p) (pop! vm a p)))
         (quot r 128))
       (or (= op 0x3f) (= op 0x40))
       (let [m (u32 s q e)]
-        (when (>= m (aget mi 4)) (bad (str "memory variable out of range: " m) p))
+        (when (>= m (vs.core/aget mi 4)) (bad (str "memory variable out of range: " m) p))
         (when (= op 0x40) (pop! vm (mem-addr mi m) p))
         (push! vm (mem-addr mi m) p)
         (u32-end s q e))
@@ -556,17 +556,17 @@
       (= op 0x43) (do (when (> (+ q 4) e) (bad "unexpected end" q)) (push! vm F p) (+ q 4))
       (= op 0x44) (do (when (> (+ q 8) e) (bad "unexpected end" q)) (push! vm D p) (+ q 8))
       (and (>= op 0x45) (<= op 0xc4))
-      (let [x (aget numeric (* 3 op)) y (aget numeric (+ (* 3 op) 1))]
+      (let [x (vs.core/aget numeric (* 3 op)) y (vs.core/aget numeric (+ (* 3 op) 1))]
         (when (not= y 0) (pop! vm y p))
         (pop! vm x p)
-        (push! vm (aget numeric (+ (* 3 op) 2)) p)
+        (push! vm (vs.core/aget numeric (+ (* 3 op) 2)) p)
         q)
       (= op 0xd0) (let [h (byte-at s q e)] (when-not (reftype? h) (bad "unsupported heap type" q)) (push! vm h p) (+ q 1))
       (= op 0xd1) (let [t (pop! vm UNKNOWN p)]
                     (when (and (not= t UNKNOWN) (not (ref-value? t))) (bad "type mismatch in ref.is_null" p))
                     (push! vm I p) q)
       (= op 0xd2) (let [f (u32 s q e)]
-                    (when (>= f (aget mi 1)) (bad (str "function variable out of range: " f) p))
+                    (when (>= f (vs.core/aget mi 1)) (bad (str "function variable out of range: " f) p))
                     (when (= 0 (mi-get mi 18 f)) (bad (str "function " f " is not declared in any elem sections") p))
                     (push! vm (+ 1000 (mi-get mi 11 f)) p)
                     (u32-end s q e))
@@ -578,16 +578,16 @@
   "validates function f's body [p, e) (its locals, then its expression)"
   [s vm mi f p e]
   (let [t (mi-get mi 11 f) np (tparams mi t) ng (u32 s p e)]
-    (loop [i 0] (when (< i np) (aset vm (+ (aget vm 7) i) (tparam s mi t i)) (recur (+ i 1))))
+    (loop [i 0] (when (< i np) (vs.core/aset vm (+ (vs.core/aget vm 7) i) (tparam s mi t i)) (recur (+ i 1))))
     (let [[q nl] (loop [g 0 q (u32-end s p e) nl np]
                    (if (< g ng)
                      (let [c (u32 s q e) r (u32-end s q e) vt (byte-at s r e)]
                        (when-not (valtype? vt) (bad "unsupported local type" r))
-                       (when (> (+ nl c) (aget vm 8)) (bad "too many locals for the validator's bound" q))
-                       (loop [i 0] (when (< i c) (aset vm (+ (aget vm 7) nl i) vt) (recur (+ i 1))))
+                       (when (> (+ nl c) (vs.core/aget vm 8)) (bad "too many locals for the validator's bound" q))
+                       (loop [i 0] (when (< i c) (vs.core/aset vm (+ (vs.core/aget vm 7) nl i) vt) (recur (+ i 1))))
                        (recur (+ g 1) (+ r 1) (+ nl c)))
                      [q nl]))]
-      (aset vm 6 nl) (aset vm 0 0) (aset vm 1 0)
+      (vs.core/aset vm 6 nl) (vs.core/aset vm 0 0) (vs.core/aset vm 1 0)
       (push-frame! vm 0 t q)
       (loop [p q]
         (if (= 0 (depth vm))
@@ -598,8 +598,8 @@
 
 (def ^:private section-order
   "a known section id's place in the order (custom sections, id 0, go anywhere)"
-  (let [a (int-array 14)]
-    (loop [i 0 xs [0 1 2 3 4 5 7 8 9 10 12 13 11 6]] (when (< i 14) (aset a i (first xs)) (recur (+ i 1) (rest xs))))
+  (let [a (vs.core/int-array 14)]
+    (loop [i 0 xs [0 1 2 3 4 5 7 8 9 10 12 13 11 6]] (when (< i 14) (vs.core/aset a i (first xs)) (recur (+ i 1) (rest xs))))
     a))
 
 (defn- exact! [q e what] (when (not= q e) (bad (str "the " what " section's size does not match its contents") q)))
@@ -635,17 +635,17 @@
   "whether the custom section whose content starts at q is one wabt parses that this reader does not: `linking`,
    `target_features`, `dylink`, `dylink.0`, `reloc.…`"
   [s q e]
-  (let [l (u32 s q e) a (u32-end s q e) nm (subs s a (min e (+ a l)))]
+  (let [l (u32 s q e) a (u32-end s q e) nm (.slice s a (min e (+ a l)))]
     (or (= nm "linking") (= nm "target_features") (= nm "dylink") (= nm "dylink.0")
-        (and (>= (count nm) 6) (= (subs nm 0 6) "reloc.")))))
+        (and (>= (.-length nm) 6) (= (.slice nm 0 6) "reloc.")))))
 
 (defn- scan-sections
   "the sections in order -> an int array: for id i, [start end) at 2i, 2i+1 (-1 when absent), and at 28, 29 the
    `name` section's payload (past its name); every custom section's name checked. No known section may follow the
    `name` section (wabt)"
   [s n]
-  (let [at (int-array 30)]
-    (loop [i 0] (when (< i 30) (aset at i -1) (recur (+ i 1))))
+  (let [at (vs.core/int-array 30)]
+    (loop [i 0] (when (< i 30) (vs.core/aset at i -1) (recur (+ i 1))))
     (loop [p 8 last -1]
       (when (< p n)
         (let [id (.charCodeAt s p) sz (u32 s (+ p 1) n) q (u32-end s (+ p 1) n) e (+ q sz)]
@@ -654,17 +654,17 @@
           (if (= id 0)
             (let [b (utf8-end s q e)]
               (when (object-section? s q e) (bad "an object file's custom section, outside this validator" p))
-              (when (and (< (aget at 28) 0) (name-section? s q e)) (aset at 28 b) (aset at 29 e))
+              (when (and (< (vs.core/aget at 28) 0) (name-section? s q e)) (vs.core/aset at 28 b) (vs.core/aset at 29 e))
               (recur e last))
-            (let [o (aget section-order id)]
+            (let [o (vs.core/aget section-order id)]
               (when (<= o last) (bad (str "section " id " out of order") p))
-              (when (>= (aget at 28) 0) (bad (str "section " id " can not occur after the name section") p))
-              (aset at (* 2 id) q) (aset at (+ (* 2 id) 1) e)
+              (when (>= (vs.core/aget at 28) 0) (bad (str "section " id " can not occur after the name section") p))
+              (vs.core/aset at (* 2 id) q) (vs.core/aset at (+ (* 2 id) 1) e)
               (recur e o))))))
     at))
 
-(defn- sec-start [at id] (aget at (* 2 id)))
-(defn- sec-end [at id] (aget at (+ (* 2 id) 1)))
+(defn- sec-start [at id] (vs.core/aget at (* 2 id)))
+(defn- sec-end [at id] (vs.core/aget at (+ (* 2 id) 1)))
 (defn- sec-count [s at id] (if (< (sec-start at id) 0) 0 (u32 s (sec-start at id) (sec-end at id))))
 
 (defn- import-kinds
@@ -692,11 +692,11 @@
         ngd (sec-count s at 6) nxd (sec-count s at 13) nel (sec-count s at 9) ndata (sec-count s at 11)
         nfuncs (+ nf nfd) nglobals (+ ng ngd) ntables (+ nt ntd) nmems (+ nm nmd) ntags (+ nx nxd)
         sizes [(* 4 ntypes) nfuncs nglobals nglobals ntables nmems ntags nel nfuncs]
-        mi (int-array (+ 20 (reduce + 0 sizes)))]
-    (aset mi 0 ntypes) (aset mi 1 nfuncs) (aset mi 2 nglobals) (aset mi 3 ntables) (aset mi 4 nmems) (aset mi 5 ntags)
-    (aset mi 6 nel) (aset mi 7 ndata) (aset mi 8 nf) (aset mi 9 ng)
-    (loop [r 10 o 20 xs sizes] (when (seq xs) (aset mi r o) (recur (+ r 1) (+ o (first xs)) (rest xs))))
-    (aset mi 19 (if (< (sec-start at 12) 0) -1 (sec-count s at 12)))
+        mi (vs.core/int-array (+ 20 (reduce + 0 sizes)))]
+    (vs.core/aset mi 0 ntypes) (vs.core/aset mi 1 nfuncs) (vs.core/aset mi 2 nglobals) (vs.core/aset mi 3 ntables) (vs.core/aset mi 4 nmems) (vs.core/aset mi 5 ntags)
+    (vs.core/aset mi 6 nel) (vs.core/aset mi 7 ndata) (vs.core/aset mi 8 nf) (vs.core/aset mi 9 ng)
+    (loop [r 10 o 20 xs sizes] (when (seq xs) (vs.core/aset mi r o) (recur (+ r 1) (+ o (first xs)) (rest xs))))
+    (vs.core/aset mi 19 (if (< (sec-start at 12) 0) -1 (sec-count s at 12)))
     mi))
 
 (defn- valtypes-end
@@ -719,7 +719,7 @@
           (exact! q e "type"))))))
 
 (defn- type-index [s mi p e]
-  (let [t (u32 s p e)] (when (>= t (aget mi 0)) (bad (str "function type variable out of range: " t) p)) t))
+  (let [t (u32 s p e)] (when (>= t (vs.core/aget mi 0)) (bad (str "function type variable out of range: " t) p)) t))
 
 (defn- tag-type [s mi p e]
   (when (not= 0 (byte-at s p e)) (bad "invalid tag attribute" p))
@@ -746,7 +746,7 @@
 
 (defn- functions! [s at mi]
   (when (>= (sec-start at 3) 0)
-    (let [p (sec-start at 3) e (sec-end at 3) n (u32 s p e) nf (aget mi 8)]
+    (let [p (sec-start at 3) e (sec-end at 3) n (u32 s p e) nf (vs.core/aget mi 8)]
       (loop [i 0 q (u32-end s p e)]
         (if (< i n)
           (do (mi-set! mi 11 (+ nf i) (type-index s mi q e)) (recur (+ i 1) (u32-end s q e)))
@@ -754,7 +754,7 @@
 
 (defn- tables! [s at mi]
   (when (>= (sec-start at 4) 0)
-    (let [p (sec-start at 4) e (sec-end at 4) n (u32 s p e) n0 (- (aget mi 3) n)]
+    (let [p (sec-start at 4) e (sec-end at 4) n (u32 s p e) n0 (- (vs.core/aget mi 3) n)]
       (loop [i 0 q (u32-end s p e)]
         (if (< i n)
           (let [rt (byte-at s q e)]
@@ -765,7 +765,7 @@
 
 (defn- memories! [s at mi]
   (when (>= (sec-start at 5) 0)
-    (let [p (sec-start at 5) e (sec-end at 5) n (u32 s p e) n0 (- (aget mi 4) n)]
+    (let [p (sec-start at 5) e (sec-end at 5) n (u32 s p e) n0 (- (vs.core/aget mi 4) n)]
       (loop [i 0 q (u32-end s p e)]
         (if (< i n)
           (do (mi-set! mi 15 (+ n0 i) (byte-at s q e)) (recur (+ i 1) (limits-end s q e true)))
@@ -773,7 +773,7 @@
 
 (defn- tags! [s at mi]
   (when (>= (sec-start at 13) 0)
-    (let [p (sec-start at 13) e (sec-end at 13) n (u32 s p e) n0 (- (aget mi 5) n)]
+    (let [p (sec-start at 13) e (sec-end at 13) n (u32 s p e) n0 (- (vs.core/aget mi 5) n)]
       (loop [i 0 q (u32-end s p e)]
         (if (< i n)
           (do (mi-set! mi 16 (+ n0 i) (tag-type s mi q e)) (recur (+ i 1) (u32-end s (+ q 1) e)))
@@ -781,7 +781,7 @@
 
 (defn- globals! [s at mi]
   (when (>= (sec-start at 6) 0)
-    (let [p (sec-start at 6) e (sec-end at 6) n (u32 s p e) n0 (aget mi 9)]
+    (let [p (sec-start at 6) e (sec-end at 6) n (u32 s p e) n0 (vs.core/aget mi 9)]
       (loop [i 0 q (u32-end s p e)]
         (if (< i n)
           (let [vt (byte-at s q e) mu (byte-at s (+ q 1) e)]
@@ -793,7 +793,7 @@
 
 (defn- export-name< [s ex]
   (fn [i j]
-    (let [a (aget ex (* 2 i)) b (aget ex (* 2 j)) la (- (aget ex (+ (* 2 i) 1)) a) lb (- (aget ex (+ (* 2 j) 1)) b)]
+    (let [a (vs.core/aget ex (* 2 i)) b (vs.core/aget ex (* 2 j)) la (- (vs.core/aget ex (+ (* 2 i) 1)) a) lb (- (vs.core/aget ex (+ (* 2 j) 1)) b)]
       (loop [k 0]
         (cond (= k la) (< k lb)
               (= k lb) false
@@ -806,39 +806,39 @@
                (loop [r root]
                  (let [c (+ (* 2 r) 1)]
                    (when (< c n)
-                     (let [c (if (and (< (+ c 1) n) (lt (aget a c) (aget a (+ c 1)))) (+ c 1) c)]
-                       (when (lt (aget a r) (aget a c))
-                         (let [t (aget a r)] (aset a r (aget a c)) (aset a c t))
+                     (let [c (if (and (< (+ c 1) n) (lt (vs.core/aget a c) (vs.core/aget a (+ c 1)))) (+ c 1) c)]
+                       (when (lt (vs.core/aget a r) (vs.core/aget a c))
+                         (let [t (vs.core/aget a r)] (vs.core/aset a r (vs.core/aget a c)) (vs.core/aset a c t))
                          (recur c)))))))]
     (loop [i (- (quot n 2) 1)] (when (>= i 0) (sift i n) (recur (- i 1))))
-    (loop [k (- n 1)] (when (> k 0) (let [t (aget a 0)] (aset a 0 (aget a k)) (aset a k t)) (sift 0 k) (recur (- k 1))))))
+    (loop [k (- n 1)] (when (> k 0) (let [t (vs.core/aget a 0)] (vs.core/aset a 0 (vs.core/aget a k)) (vs.core/aset a k t)) (sift 0 k) (recur (- k 1))))))
 
 (defn- export-bound [mi k at]
-  (cond (= k 0) (aget mi 1) (= k 1) (aget mi 3) (= k 2) (aget mi 4) (= k 3) (aget mi 2) (= k 4) (aget mi 5)
+  (cond (= k 0) (vs.core/aget mi 1) (= k 1) (vs.core/aget mi 3) (= k 2) (vs.core/aget mi 4) (= k 3) (vs.core/aget mi 2) (= k 4) (vs.core/aget mi 5)
         :else (bad (str "invalid export kind: " k) at)))
 
 (defn- exports! [s at mi]
   (when (>= (sec-start at 7) 0)
-    (let [p (sec-start at 7) e (sec-end at 7) n (u32 s p e) ex (int-array (* 2 (max n 1))) ix (int-array (max n 1))]
+    (let [p (sec-start at 7) e (sec-end at 7) n (u32 s p e) ex (vs.core/int-array (* 2 (max n 1))) ix (vs.core/int-array (max n 1))]
       (loop [i 0 q (u32-end s p e)]
         (if (< i n)
           (let [r (utf8-end s q e) k (byte-at s r e) x (u32 s (+ r 1) e)]
             (when (>= x (export-bound mi k r)) (bad (str "export variable out of range: " x) r))
-            (aset ex (* 2 i) (u32-end s q e)) (aset ex (+ (* 2 i) 1) r) (aset ix i i)
+            (vs.core/aset ex (* 2 i) (u32-end s q e)) (vs.core/aset ex (+ (* 2 i) 1) r) (vs.core/aset ix i i)
             (recur (+ i 1) (u32-end s (+ r 1) e)))
           (exact! q e "export")))
       (let [lt (export-name< s ex)]
         (sort-ints! ix n lt)
         (loop [i 1]
           (when (< i n)
-            (when (not (lt (aget ix (- i 1)) (aget ix i))) (bad "duplicate export" p))
+            (when (not (lt (vs.core/aget ix (- i 1)) (vs.core/aget ix i))) (bad "duplicate export" p))
             (recur (+ i 1))))))))
 
 (defn- start! [s at mi]
   (when (>= (sec-start at 8) 0)
     (let [p (sec-start at 8) e (sec-end at 8) f (u32 s p e)]
       (exact! (u32-end s p e) e "start")
-      (when (>= f (aget mi 1)) (bad (str "function variable out of range: " f) p))
+      (when (>= f (vs.core/aget mi 1)) (bad (str "function variable out of range: " f) p))
       (let [t (mi-get mi 11 f)]
         (when (or (not= 0 (tparams mi t)) (not= 0 (tresults mi t))) (bad "start function must be nullary" p))))))
 
@@ -850,10 +850,10 @@
       (if (< k n)
         (if exprs?
           (do (when (= 0xd2 (byte-at s c e))
-                (let [f (u32 s (+ c 1) e)] (when (< f (aget mi 1)) (mi-set! mi 18 f 1))))
+                (let [f (u32 s (+ c 1) e)] (when (< f (vs.core/aget mi 1)) (mi-set! mi 18 f 1))))
               (recur (+ k 1) (const-expr-end s mi c e et)))
           (let [f (u32 s c e)]
-            (when (>= f (aget mi 1)) (bad (str "function variable out of range: " f) c))
+            (when (>= f (vs.core/aget mi 1)) (bad (str "function variable out of range: " f) c))
             (mi-set! mi 18 f 1)
             (recur (+ k 1) (u32-end s c e))))
         c))))
@@ -867,7 +867,7 @@
           explicit (and active (= 2 (bit-and fl 2)))
           tx (if explicit (u32 s r e) 0)
           r (if explicit (u32-end s r e) r)
-          _ (when (and active (>= tx (aget mi 3))) (bad (str "table variable out of range: " tx) q))
+          _ (when (and active (>= tx (vs.core/aget mi 3))) (bad (str "table variable out of range: " tx) q))
           r (if active (const-expr-end s mi r e I) r)
           exprs (= 4 (bit-and fl 4))
           bare (or (= fl 0) (= fl 4))
@@ -891,13 +891,13 @@
   (let [fl (u32 s q e) r (u32-end s q e)]
     (when (> fl 2) (bad "invalid data segment flags" q))
     (let [m (if (= fl 2) (u32 s r e) 0) r (if (= fl 2) (u32-end s r e) r)]
-      (when (and (not= fl 1) (>= m (aget mi 4))) (bad (str "memory variable out of range: " m) q))
+      (when (and (not= fl 1) (>= m (vs.core/aget mi 4))) (bad (str "memory variable out of range: " m) q))
       (let [r (if (= fl 1) r (const-expr-end s mi r e (mem-addr mi m))) b (+ (u32-end s r e) (u32 s r e))]
         (when (> b e) (bad "a data segment overruns its section" r))
         b))))
 
 (defn- datas! [s at mi]
-  (when (and (>= (aget mi 19) 0) (not= (aget mi 19) (aget mi 7)))
+  (when (and (>= (vs.core/aget mi 19) 0) (not= (vs.core/aget mi 19) (vs.core/aget mi 7)))
     (bad "data segment count does not equal the data count section's" (sec-start at 12)))
   (when (>= (sec-start at 11) 0)
     (let [p (sec-start at 11) e (sec-end at 11) n (u32 s p e)]
@@ -905,7 +905,7 @@
         (if (< i n) (recur (+ i 1) (data-end s mi q e)) (exact! q e "data"))))))
 
 (defn- code! [s at mi]
-  (let [nfd (- (aget mi 1) (aget mi 8)) ncode (sec-count s at 10)]
+  (let [nfd (- (vs.core/aget mi 1) (vs.core/aget mi 8)) ncode (sec-count s at 10)]
     (when (not= nfd ncode) (bad "function and code section have inconsistent lengths" (max 0 (sec-start at 10))))
     (when (> ncode 0)
       (let [p (sec-start at 10) e (sec-end at 10)
@@ -914,7 +914,7 @@
             [maxima cap-locals]
             (loop [i 0 q (u32-end s p e) mb 0 ml 0]
               (if (< i ncode)
-                (let [sz (u32 s q e) b (u32-end s q e) f (+ (aget mi 8) i)
+                (let [sz (u32 s q e) b (u32-end s q e) f (+ (vs.core/aget mi 8) i)
                       _ (when (> (+ b sz) e) (bad "a function body overruns the code section" q))
                       nl (loop [g 0 r (u32-end s b (+ b sz)) nl (tparams mi (mi-get mi 11 f))]
                            (cond (= g (u32 s b (+ b sz))) nl
@@ -923,15 +923,15 @@
                   (when (> nl 50000) (bad "too many locals for the validator's bound" b))
                   (recur (+ i 1) (+ b sz) (max mb sz) (max ml nl)))
                 (do (exact! q e "code") [mb ml])))
-            arity (loop [t 0 a 1] (if (< t (aget mi 0)) (recur (+ t 1) (max a (tparams mi t) (tresults mi t))) a))
+            arity (loop [t 0 a 1] (if (< t (vs.core/aget mi 0)) (recur (+ t 1) (max a (tparams mi t) (tresults mi t))) a))
             cap-stack (+ 16 (* maxima arity)) cap-frames (+ 2 maxima)
-            vm (int-array (+ 16 cap-stack (* 4 cap-frames) cap-locals))]
-        (aset vm 2 16) (aset vm 3 (+ 16 cap-stack)) (aset vm 4 cap-stack) (aset vm 5 cap-frames)
-        (aset vm 7 (+ 16 cap-stack (* 4 cap-frames))) (aset vm 8 cap-locals)
+            vm (vs.core/int-array (+ 16 cap-stack (* 4 cap-frames) cap-locals))]
+        (vs.core/aset vm 2 16) (vs.core/aset vm 3 (+ 16 cap-stack)) (vs.core/aset vm 4 cap-stack) (vs.core/aset vm 5 cap-frames)
+        (vs.core/aset vm 7 (+ 16 cap-stack (* 4 cap-frames))) (vs.core/aset vm 8 cap-locals)
         (loop [i 0 q (u32-end s p e)]
           (when (< i ncode)
             (let [sz (u32 s q e) b (u32-end s q e)]
-              (body! s vm mi (+ (aget mi 8) i) b (+ b sz))
+              (body! s vm mi (+ (vs.core/aget mi 8) i) b (+ b sz))
               (recur (+ i 1) (+ b sz)))))))))
 
 (defn- names-end
@@ -963,13 +963,13 @@
             (when (> end e) (bad "invalid sub-section size: extends past end" p))
             (let [r (cond (= sz 0) end
                           (= t 0) (utf8-end s b end)
-                          (= t 1) (names-end s b end true (aget mi 1) "function")
+                          (= t 1) (names-end s b end true (vs.core/aget mi 1) "function")
                           (= t 2) (let [n (u32 s b end)]
                                     (loop [i 0 c (u32-end s b end) lastf -1]
                                       (if (< i n)
                                         (let [f (u32 s c end)]
                                           (when (<= f lastf) (bad (str "locals function index out of order: " f) c))
-                                          (when (>= f (aget mi 1)) (bad (str "invalid function index: " f) c))
+                                          (when (>= f (vs.core/aget mi 1)) (bad (str "invalid function index: " f) c))
                                           (recur (+ i 1) (names-end s (u32-end s c end) end true 4294967296 "local") f))
                                         c)))
                           (or (= t 3) (= t 10) (> t 11)) end
@@ -982,7 +982,7 @@
    or a byte string: a binary is read through ONE string view (rt-bin-str, one copy: no binary sub-range row yet)"
   [b]
   (try
-    (let [s (if (binary? b) (vs.core/rt-bin-str b) b) n (count s)]
+    (let [s (if (binary? b) (vs.core/rt-bin-str b) b) n (.-length s)]
       (when (< n 4) (bad "unable to read the magic" 0))
       (when-not (and (= (.charCodeAt s 0) 0) (= (.charCodeAt s 1) 0x61) (= (.charCodeAt s 2) 0x73) (= (.charCodeAt s 3) 0x6d))
         (bad "bad magic value" 4))

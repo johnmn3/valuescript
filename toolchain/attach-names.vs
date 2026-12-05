@@ -7,7 +7,7 @@
    (vs/scripts/vs-wasm-leg). Default out: <module stem>.debug.wasm. Refused (exit 1, nothing written): a module that
    already carries a `name` section (the copy would hold two), a names file with no names, one that names a function
    the module does not have (another module's names file). One receipt line:
-   `ATTACH-NAMES: <out> (<names> names, <module bytes> -> <copy bytes> B)`." {:vs/lang true}
+   `ATTACH-NAMES: <out> (<names> names, <module bytes> -> <copy bytes> B)`."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b]
@@ -20,33 +20,33 @@
 (defn- named-count
   "how many function indices the names name (each by its last line)"
   [last]
-  (loop [f 0 k 0] (if (< f (alength last)) (recur (+ f 1) (if (>= (aget last f) 0) (+ k 1) k)) k)))
+  (loop [f 0 k 0] (if (< f (vs.core/alength last)) (recur (+ f 1) (if (>= (vs.core/aget last f) 0) (+ k 1) k)) k)))
 
 (defn- first-over
   "the first index, in the file's line order, that is no function of a module of nf functions; -1 none"
   [idx n nf]
-  (loop [k 0] (cond (>= k n) -1 (>= (aget idx k) nf) (aget idx k) :else (recur (+ k 1)))))
+  (loop [k 0] (cond (>= k n) -1 (>= (vs.core/aget idx k) nf) (vs.core/aget idx k) :else (recur (+ k 1)))))
 
 (defn- sub-size
   "the name subsection's payload size: the count, then each named index ascending — its index, its name's size, its name"
   [last at end ne]
   (loop [f 0 s (b/uleb-len ne)]
-    (if (< f (alength last))
-      (let [k (aget last f)]
-        (recur (+ f 1) (if (< k 0) s (let [len (- (aget end k) (aget at k))] (+ s (b/uleb-len f) (b/uleb-len len) len)))))
+    (if (< f (vs.core/alength last))
+      (let [k (vs.core/aget last f)]
+        (recur (+ f 1) (if (< k 0) s (let [len (- (vs.core/aget end k) (vs.core/aget at k))] (+ s (b/uleb-len f) (b/uleb-len len) len)))))
       s)))
 
 (defn- put-names
   "writes the subsection's entries into buf from p, each named index ascending; the next position"
   [buf p nb last at end]
   (loop [f 0 p p]
-    (if (< f (alength last))
-      (let [k (aget last f)]
+    (if (< f (vs.core/alength last))
+      (let [k (vs.core/aget last f)]
         (if (< k 0)
           (recur (+ f 1) p)
-          (let [a (aget at k) e (aget end k)
+          (let [a (vs.core/aget at k) e (vs.core/aget end k)
                 p (b/put-uleb buf (b/put-uleb buf p f) (- e a))]
-            (recur (+ f 1) (if (> e a) (b/put-str buf p (subs nb a e)) p)))))
+            (recur (+ f 1) (if (> e a) (b/put-str buf p (.slice nb a e)) p)))))
       p)))
 
 (defn attach [module npath out]
@@ -54,7 +54,7 @@
         m (try (wasm/parse mb) (catch Exception e (refuse (str module ": " (ex-message e)))))
         _ (when (contains? (:customs m) "name") (refuse (str module " already carries a name section")))
         names (tab/read-names npath)
-        last (if names (:last names) (int-array 0))
+        last (if names (:last names) (vs.core/int-array 0))
         ne (named-count last)
         _ (when (= ne 0) (refuse (str npath ": no names")))
         nf (wasm/func-count m)
@@ -63,7 +63,7 @@
         at (:at names) end (:end names) nb (:bytes names)
         sub (sub-size last at end ne)
         body (+ 1 4 1 (b/uleb-len sub) sub)                ;; the section's name (4, `name`), subsection id 1, its size, it
-        total (+ (count mb) 1 (b/uleb-len body) body)      ;; the module, then section id 0, the body's size, the body
+        total (+ (.-length mb) 1 (b/uleb-len body) body)      ;; the module, then section id 0, the body's size, the body
         buf (b/leaf total)
         _ (b/init-bytes!)
         p (b/put-str buf 0 mb)
@@ -74,7 +74,7 @@
         out (or out (str (stem module) ".debug.wasm"))]
     (when (not= p total) (refuse (str "the copy is " p " B, its sizes say " total)))
     (try (file/write-file out buf) (catch Exception e (refuse (ex-message e))))
-    (println (str "ATTACH-NAMES: " out " (" ne " names, " (count mb) " -> " total " B)"))))
+    (println (str "ATTACH-NAMES: " out " (" ne " names, " (.-length mb) " -> " total " B)"))))
 
 (let [args (vec *command-line-args*)
       i (loop [k 0] (cond (>= k (count args)) -1 (= (nth args k) "-o") k :else (recur (+ k 1))))

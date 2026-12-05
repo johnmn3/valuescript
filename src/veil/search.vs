@@ -4,22 +4,23 @@
    SearchCursor walks the document text matching literal strings or
    regexes. SearchState tracks active query and match highlights.
 
-   Phase 10 of the Veil code editor." {:vs/lang true}
+   Phase 10 of the Veil code editor."
   (:require [clojure.string :as str]
             [veil.text :as t]
             [veil.rangeset :as rs]))
 
 ;; ── String + regex helpers ─────────────────────────────────────────
-;; Offsets are what `subs` and `count` count, as everywhere in veil.
+;; Offsets are byte offsets into the UTF-8 text (`.slice` and `.-length`),
+;; as everywhere in veil.
 
 (defn- index-of-from
   "First index of `needle` in `s` at or after `start`, or -1 (the
    indexOf(needle, start) this file was written against)."
   [s needle start]
-  (if (> start (count s))
+  (if (> start (.-length s))
     -1
-    (let [i (str/index-of (subs s start) needle)]
-      (if (nil? i) -1 (+ start i)))))
+    (let [i (__vs-rt-str-find s needle start)]
+      (if (nil? i) -1 i))))
 
 (defn- regex-matches
   "Every non-overlapping match of `pattern` in `text`, left to right, as
@@ -34,10 +35,10 @@
       (if (empty? ms)
         acc
         (let [[whole gap m] (first ms)
-              from (+ pos (count gap))
-              to   (+ from (count m))
+              from (+ pos (.-length gap))
+              to   (+ from (.-length m))
               nxt  (if (= "" whole)
-                     (+ to (count (re-find #"^[\s\S]" (subs text to))))
+                     (+ to (.-length (or (re-find #"^[\s\S]" (.slice text to)) "")))
                      to)]
           (recur (rest ms) nxt (conj acc {:from from :to to :match m})))))))
 
@@ -66,7 +67,7 @@
   (if (or (nil? query) (= "" query))
     []
     (let [text (t/text->string doc)
-          qlen (count query)]
+          qlen (.-length query)]
       (loop [start 0 matches []]
         (let [idx (index-of-from text query start)]
           (if (= -1 idx)
@@ -92,7 +93,7 @@
             matches
             (let [m (first ms)]
               (recur (rest ms)
-                     (conj matches (assoc m :match (subs text (:from m) (:to m))))))))
+                     (conj matches (assoc m :match (.slice text (:from m) (:to m))))))))
         (regex-matches text pattern)))))
 
 ;; ── Search query ───────────────────────────────────────────────────
@@ -121,7 +122,7 @@
         ;; Case-insensitive: lowercase both
         (let [doc-str (.toLowerCase (t/text->string doc))
               q-lower (.toLowerCase text)
-              qlen (count q-lower)]
+              qlen (.-length q-lower)]
           (loop [start 0 matches []]
             (let [idx (index-of-from doc-str q-lower start)]
               (if (= -1 idx)

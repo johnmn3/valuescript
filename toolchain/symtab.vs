@@ -16,7 +16,7 @@
                                                                 the verb's output, the table's digest is the
                                                                 module's (§4.5)
    A <symtab> is a sealed sidecar, or a module (`<stem>.wasm`) for the sidecar beside it (`<stem>.symtab`).
-   Exit 0 OK · 1 a disagreement (each printed) · 2 usage / unreadable input." {:vs/lang true}
+   Exit 0 OK · 1 a disagreement (each printed) · 2 usage / unreadable input."
   (:require [vs.toolchain.seal :as st]
             [vs.toolchain.symtab :as tab]
             [vs.toolchain.bytes :as b]
@@ -65,9 +65,9 @@
    dispatcher · none · program-leg (a code past 4 has no name, and prints as its number after them)"
   [[3 "call-by-name"] [4 "call-direct"] [2 "dispatcher"] [0 "none"] [1 "program-leg"]])
 
-(defn- zeroed [n] (let [a (int-array n)] (loop [i 0] (when (< i n) (aset a i 0) (recur (+ i 1)))) a))
+(defn- zeroed [n] (let [a (vs.core/int-array n)] (loop [i 0] (when (< i n) (vs.core/aset a i 0) (recur (+ i 1)))) a))
 
-(defn- bump [a i] (aset a i (+ (aget a i) 1)))
+(defn- bump [a i] (vs.core/aset a i (+ (vs.core/aget a i) 1)))
 
 (defn stats [path]
   (let [t (table-or-die path) n (:nrows t)
@@ -81,12 +81,12 @@
             (when (= 2 (rem (quot f 2) 4)) (bump member 0))
             (when (= 0 (rem (quot f 8) 2)) (bump member 1))))
         (recur (+ r 1))))
-    (let [named (map (fn [e] (str (second e) " " (aget binds (first e)))) (filter (fn [e] (> (aget binds (first e)) 0)) bind-order))
-          other (map (fn [c] (str c " " (aget binds c))) (filter (fn [c] (> (aget binds c) 0)) (range 5 256)))]
+    (let [named (map (fn [e] (str (second e) " " (vs.core/aget binds (first e)))) (filter (fn [e] (> (vs.core/aget binds (first e)) 0)) bind-order))
+          other (map (fn [c] (str c " " (vs.core/aget binds c))) (filter (fn [c] (> (vs.core/aget binds c) 0)) (range 5 256)))]
       (println (str "SYMTAB-STATS: rows " n " ("
-                    (apply str (interpose " · " (map (fn [k] (str (tab/kind-name k) " " (aget kinds k))) (range 1 9))))
+                    (apply str (interpose " · " (map (fn [k] (str (tab/kind-name k) " " (vs.core/aget kinds k))) (range 1 9))))
                     ") · alias " (image-u32 t 24) " · legs " (apply str (interpose " · " (concat named other)))
-                    " · sig-source=default " (aget member 0) " (I8) · origin=pair " (aget member 1)
+                    " · sig-source=default " (vs.core/aget member 0) " (I8) · origin=pair " (vs.core/aget member 1)
                     " · flags " (st/flag-names (image-u32 t 8)) " · " (image-u32 t 12) " B")))))
 
 (defn flags
@@ -107,8 +107,8 @@
 (defn seal [module image sha out]
   (let [img (read-or-die image) mb (read-or-die module) out (or out (str (stem module) ".symtab"))]
     (when-let [why (st/image-refusal img)] (die why))
-    (file/write-file out (st/seal-bytes (count mb) sha img))
-    (println (str "SYMTAB-SEAL: " out " (" (count img) " B table of " (basename module) ")"))))
+    (file/write-file out (st/seal-bytes (.-length mb) sha img))
+    (println (str "SYMTAB-SEAL: " out " (" (.-length img) " B table of " (basename module) ")"))))
 
 (defn verify [module sidecar image sha]
   (let [mb (read-or-die module)
@@ -116,11 +116,11 @@
         live (read-or-die image)
         _ (when-let [why (st/image-refusal live)] (die why))
         d (st/module-digest mb)
-        td (subs live 56 64)
+        td (.slice live 56 64)
         fails (concat
                (if (not= (:sha256 s) sha) [(str "the sidecar records module " (subs (:sha256 s) 0 16) "…, the module is " (subs sha 0 16) "…")] [])
-               (if (not= (:msize s) (count mb)) [(str "the sidecar records " (:msize s) " B, the module is " (count mb) " B")] [])
-               (if (not= live (:img s)) [(str "the sidecar's table (" (count (:img s)) " B) is not `symtab -` of the module (" (count live) " B)")] [])
+               (if (not= (:msize s) (.-length mb)) [(str "the sidecar records " (:msize s) " B, the module is " (.-length mb) " B")] [])
+               (if (not= live (:img s)) [(str "the sidecar's table (" (.-length (:img s)) " B) is not `symtab -` of the module (" (.-length live) " B)")] [])
                (if (not= td d) [(str "the table's digest " (st/digest-hex td) " is not the module's " (st/digest-hex d))] []))]
     (println (str "SYMTAB-VERIFY: " (basename module) " " (subs sha 0 16) " · " (st/image-rows live) " rows · flags "
                   (st/flag-names (st/image-flags live)) " -> " (if (empty? fails) "OK" "FAILED")))

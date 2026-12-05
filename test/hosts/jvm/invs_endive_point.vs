@@ -8,7 +8,6 @@
      bin/vs compile test/hosts/jvm/invs_endive_point.vs -o <w>
      cd src/hosts/jvm && clojure -M:run-endive --serve endive --dir ../../..::/ --env CACHE=/<cache> <w>
    (src/hosts/jvm/test/vs/host/invs_endive_test.clj drives exactly that)."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [java.io.File :as jf]
             [vs.toolchain.build-jar :as jar]

@@ -24,7 +24,7 @@
 ;; ── representations ───────────────────────────────────────────────────
 ;; WOOD — what the grammar builds and the formatter rewrites: a mutable
 ;; array (make-array: the runtime's slab-resident builder) with one slot
-;; per node property (N-TYPE … below), edited in place (aset / conj! /
+;; per node property (N-TYPE … below), edited in place (vs.core/aset / conj! /
 ;; pop!). A node's children are an array of nodes; its loc a 4-slot array
 ;; [line col startByte endByte]. METAL — what convert-node writes: a
 ;; persistent map { :type :raw :value :open :close :children (vector)
@@ -45,7 +45,7 @@
 ;; parser cursor is a per-call array, builders are per-call records over
 ;; their source string, everything else is immutable table data (and
 ;; install-time derivations of it) or a pure fn over its arguments.
-(ns vs.cst {:vs/lang true})
+(ns vs.cst)
 
 ;; ── node type tags ────────────────────────────────────────────────────
 ;; One vocabulary, shared by wood and metal representations. The tag id IS
@@ -156,9 +156,9 @@
 (defn -builder? [x] (if (vs.core/rt-acc? x) true false))
 
 (defn -new-node [type]
-  (let [n (make-array N-SLOTS)]
-    (aset n N-TYPE type)
-    (aset n N-VALUE -absent)
+  (let [n (vs.core/make-array N-SLOTS)]
+    (vs.core/aset n N-TYPE type)
+    (vs.core/aset n N-VALUE -absent)
     n))
 
 ;; ── trivia / form classification ──────────────────────────────────────
@@ -241,10 +241,10 @@
 ;; ASCII, and no byte of a multi-byte UTF-8 sequence is below 128, so the
 ;; byte test is the char test.
 (defn -byte-table [chars]
-  (let [t (make-array 128)]
+  (let [t (vs.core/make-array 128)]
     (loop [i 0]
       (if (< i (count chars))
-        (do (aset t (.charCodeAt (nth chars i) 0) true)
+        (do (vs.core/aset t (.charCodeAt (nth chars i) 0) true)
             (recur (inc i)))
         t))))
 
@@ -252,9 +252,9 @@
 (def -symbol-term-bytes (-byte-table symbol-terminators))
 
 (defn -in-byte-table? [t b]
-  (if (and (>= b 0) (< b 128)) (= (aget t b) true) false))
+  (if (and (>= b 0) (< b 128)) (= (vs.core/aget t b) true) false))
 
-;; The two byte classes as comparisons, never a table read: MEASURED, (aget t b) allocates a slab block per call
+;; The two byte classes as comparisons, never a table read: MEASURED, (vs.core/aget t b) allocates a slab block per call
 ;; (prog-h-aget-nil -> rt-seqn) that nothing reclaims, and a 6 MB def scanned a byte at a time exhausted the 2 GiB slab
 ;; (vs src!, program_runtime.vs). They answer exactly what trivia-chars and symbol-terminators list.
 (defn -ws-byte? [b]
@@ -292,69 +292,69 @@
 ;;          :def-kind } — same shapes convert-node writes.
 (defn cst-type [n]
   (if (nil? n) nil
-      (if (wood? n) (aget n N-TYPE) (get n :type))))
+      (if (wood? n) (vs.core/aget n N-TYPE) (get n :type))))
 
 (defn cst-raw [n]
   (if (nil? n) nil
-      (if (wood? n) (aget n N-RAW) (get n :raw))))
+      (if (wood? n) (vs.core/aget n N-RAW) (get n :raw))))
 
 ;; An absent value answers nil, as the JS twin's undefined read as nil.
 (defn cst-value [n]
   (if (nil? n) nil
       (if (wood? n)
-        (let [v (aget n N-VALUE)] (if (identical? v -absent) nil v))
+        (let [v (vs.core/aget n N-VALUE)] (if (identical? v -absent) nil v))
         (get n :value))))
 
 (defn cst-open [n]
   (if (nil? n) ""
       (if (wood? n)
-        (let [o (aget n N-OPEN)] (if (or (nil? o) (= o false)) "" o))
+        (let [o (vs.core/aget n N-OPEN)] (if (or (nil? o) (= o false)) "" o))
         (let [o (get n :open)] (if (nil? o) "" o)))))
 
 (defn cst-close [n]
   (if (nil? n) ""
       (if (wood? n)
-        (let [c (aget n N-CLOSE)] (if (or (nil? c) (= c false)) "" c))
+        (let [c (vs.core/aget n N-CLOSE)] (if (or (nil? c) (= c false)) "" c))
         (let [c (get n :close)] (if (nil? c) "" c)))))
 
 (defn cst-children [n]
   (if (nil? n) nil
-      (if (wood? n) (aget n N-CHILDREN) (get n :children))))
+      (if (wood? n) (vs.core/aget n N-CHILDREN) (get n :children))))
 
 ;; Loc reads. Wood loc: a 4-slot array [line col startByte endByte]; metal
 ;; loc: a 4-element Eve Vector, the same order.
 (defn cst-start-byte [n]
   (if (nil? n) nil
       (if (wood? n)
-        (let [loc (aget n N-LOC)]
-          (if (nil? loc) nil (aget loc L-START)))
+        (let [loc (vs.core/aget n N-LOC)]
+          (if (nil? loc) nil (vs.core/aget loc L-START)))
         (let [loc (get n :loc)]
           (if (nil? loc) nil (nth loc 2))))))
 
 (defn cst-end-byte [n]
   (if (nil? n) nil
       (if (wood? n)
-        (let [loc (aget n N-LOC)]
-          (if (nil? loc) nil (aget loc L-END)))
+        (let [loc (vs.core/aget n N-LOC)]
+          (if (nil? loc) nil (vs.core/aget loc L-END)))
         (let [loc (get n :loc)]
           (if (nil? loc) nil (nth loc 3))))))
 
 (defn cst-line [n]
   (if (nil? n) nil
       (if (wood? n)
-        (let [loc (aget n N-LOC)]
-          (if (nil? loc) nil (aget loc L-LINE)))
+        (let [loc (vs.core/aget n N-LOC)]
+          (if (nil? loc) nil (vs.core/aget loc L-LINE)))
         (let [loc (get n :loc)]
           (if (nil? loc) nil (nth loc 0))))))
 
 ;; children helpers — ch may be an array (wood) or an Eve Vector (metal).
 (defn children-count [ch]
   (if (nil? ch) 0
-      (if (-builder? ch) (alength ch) (count ch))))
+      (if (-builder? ch) (vs.core/alength ch) (count ch))))
 
 (defn children-at [ch i]
   (if (nil? ch) nil
-      (if (-builder? ch) (aget ch i) (nth ch i))))
+      (if (-builder? ch) (vs.core/aget ch i) (nth ch i))))
 
 (defn cst-has-children [n]
   (if (nil? n) false
@@ -374,11 +374,11 @@
 ;; Extra fields (defName, defKind — the JS/TS parsers' tags).
 (defn cst-def-name [n]
   (if (nil? n) nil
-      (if (wood? n) (aget n N-DEF-NAME) (get n :def-name))))
+      (if (wood? n) (vs.core/aget n N-DEF-NAME) (get n :def-name))))
 
 (defn cst-def-kind [n]
   (if (nil? n) nil
-      (if (wood? n) (aget n N-DEF-KIND) (get n :def-kind))))
+      (if (wood? n) (vs.core/aget n N-DEF-KIND) (get n :def-kind))))
 
 ;; The per-node memo cell: what a formatter keys by NODE IDENTITY (the JS
 ;; twin's WeakMap) lives on the node itself — a slab map cannot key by
@@ -386,10 +386,10 @@
 ;; only; a metal node has no cell (nil, and a write is dropped). Never
 ;; copied by cst-with-children / cst-transform: a cell belongs to its node.
 (defn cst-memo-cell [n]
-  (if (wood? n) (aget n N-MEMO) nil))
+  (if (wood? n) (vs.core/aget n N-MEMO) nil))
 
 (defn cst-set-memo-cell! [n v]
-  (if (wood? n) (do (aset n N-MEMO v) v) nil))
+  (if (wood? n) (do (vs.core/aset n N-MEMO v) v) nil))
 
 ;; ── convert wood CST → metal (slab-resident Eve data) ─────────────────
 (declare convert-node)
@@ -402,8 +402,8 @@
       v)))
 
 (defn -metal-loc [loc]
-  (let [ln (aget loc L-LINE) co (aget loc L-COL)
-        sb (aget loc L-START) eb (aget loc L-END)]
+  (let [ln (vs.core/aget loc L-LINE) co (vs.core/aget loc L-COL)
+        sb (vs.core/aget loc L-START) eb (vs.core/aget loc L-END)]
     [(if (nil? ln) 0 ln)
      (if (nil? co) 0 co)
      (if (nil? sb) 0 sb)
@@ -420,36 +420,36 @@
 
 (defn convert-node [n]
   (if (nil? n) nil
-      (let [loc (aget n N-LOC)
+      (let [loc (vs.core/aget n N-LOC)
             eve-loc (if (nil? loc) nil (-metal-loc loc))
-            ch (aget n N-CHILDREN)]
+            ch (vs.core/aget n N-CHILDREN)]
         (if (not (nil? ch))
           ;; collection node
           (let [kids (loop [i 0 v []]
                        (if (< i (children-count ch))
                          (recur (inc i) (conj v (convert-node (children-at ch i))))
                          v))
-                m {:type (aget n N-TYPE) :children kids}
-                m (let [o (aget n N-OPEN)]
+                m {:type (vs.core/aget n N-TYPE) :children kids}
+                m (let [o (vs.core/aget n N-OPEN)]
                     (if (and (not (nil? o)) (not (= o ""))) (assoc m :open o) m))
-                m (let [c (aget n N-CLOSE)]
+                m (let [c (vs.core/aget n N-CLOSE)]
                     (if (and (not (nil? c)) (not (= c ""))) (assoc m :close c) m))
                 ;; an absent raw (every branch but the root) stays off; no
                 ;; producer stores a nil raw
-                m (let [r (aget n N-RAW)]
+                m (let [r (vs.core/aget n N-RAW)]
                     (if (nil? r) m (assoc m :raw r)))
-                m (let [v (aget n N-VALUE)]
+                m (let [v (vs.core/aget n N-VALUE)]
                     (if (and (not (nil? v)) (-scalar-value? v))
                       (assoc m :value v) m))
                 m (if (nil? eve-loc) m (assoc m :loc eve-loc))
-                m (let [dn (aget n N-DEF-NAME)]
+                m (let [dn (vs.core/aget n N-DEF-NAME)]
                     (if (and (not (nil? dn)) (not (= dn ""))) (assoc m :def-name dn) m))
-                m (let [dk (aget n N-DEF-KIND)]
+                m (let [dk (vs.core/aget n N-DEF-KIND)]
                     (if (and (not (nil? dk)) (not (= dk ""))) (assoc m :def-kind dk) m))]
             m)
           ;; leaf node
-          (let [m {:type (aget n N-TYPE) :raw (aget n N-RAW)}
-                v (aget n N-VALUE)
+          (let [m {:type (vs.core/aget n N-TYPE) :raw (vs.core/aget n N-RAW)}
+                v (vs.core/aget n N-VALUE)
                 m (if (and (not (identical? v -absent)) (not (nil? v)) (-scalar-value? v))
                     (assoc m :value v)
                     (if (and (not (identical? v -absent)) (nil? v)) (assoc m :value nil) m))
@@ -462,22 +462,22 @@
   (if (and (not (nil? sibling)) (not (wood? sibling)))
     {:type "ws" :raw raw}
     (let [n (-new-node "ws")]
-      (aset n N-RAW raw)
+      (vs.core/aset n N-RAW raw)
       n)))
 
 (defn mk-newline [sibling]
   (if (and (not (nil? sibling)) (not (wood? sibling)))
     {:type "newline" :raw "\n"}
     (let [n (-new-node "newline")]
-      (aset n N-RAW "\n")
+      (vs.core/aset n N-RAW "\n")
       n)))
 
 ;; The JS twin's Object.assign copy: every slot but the memo cell.
 (defn -copy-node [node]
-  (let [c (make-array N-SLOTS)]
+  (let [c (vs.core/make-array N-SLOTS)]
     (loop [i 0]
       (if (< i N-MEMO)
-        (do (aset c i (aget node i)) (recur (inc i)))
+        (do (vs.core/aset c i (vs.core/aget node i)) (recur (inc i)))
         c))))
 
 ;; cst-with-children — metal: assoc (structural sharing when unchanged);
@@ -487,14 +487,14 @@
 (defn cst-with-children [node new-children]
   (if (wood? node)
     (let [c (-copy-node node)]
-      (aset c N-CHILDREN
+      (vs.core/aset c N-CHILDREN
             (if (-builder? new-children)
               new-children
-              (let [a (make-array 0)
+              (let [a (vs.core/make-array 0)
                     len (children-count new-children)]
                 (loop [i 0]
                   (if (< i len)
-                    (do (conj! a (children-at new-children i)) (recur (inc i)))
+                    (do (vs.core/conj! a (children-at new-children i)) (recur (inc i)))
                     a)))))
       c)
     (let [ch (if (-builder? new-children)
@@ -524,12 +524,12 @@
 (defn is-form-node [n] (form-type? (cst-type n)))
 
 (defn collect-form-children [node]
-  (let [out (make-array 0)
+  (let [out (vs.core/make-array 0)
         len (cst-child-count node)]
     (loop [i 0]
       (if (< i len)
         (do (let [c (cst-child-at node i)]
-              (if (is-form-node c) (conj! out c) nil))
+              (if (is-form-node c) (vs.core/conj! out c) nil))
             (recur (inc i)))
         out))))
 
@@ -548,8 +548,8 @@
   (if (and (integer? idx) (>= idx 0))
     (do
       (loop []
-        (if (< (alength arr) idx) (do (conj! arr nil) (recur)) nil))
-      (if (= idx (alength arr)) (conj! arr v) (aset arr idx v))
+        (if (< (vs.core/alength arr) idx) (do (vs.core/conj! arr nil) (recur)) nil))
+      (if (= idx (vs.core/alength arr)) (vs.core/conj! arr v) (vs.core/aset arr idx v))
       arr)
     arr))
 
@@ -571,22 +571,22 @@
         ;; push items, re-push the tail (identity preserved).
         (if (< start 0)
           (throw (ex-info "cstSpliceChildren: invalid array length" {}))
-          (let [len (alength ch)
-                tail (make-array 0)
+          (let [len (vs.core/alength ch)
+                tail (vs.core/make-array 0)
                 n (children-count items)]
             (loop [k (+ start del)]
-              (if (< k len) (do (conj! tail (aget ch k)) (recur (inc k))) nil))
+              (if (< k len) (do (vs.core/conj! tail (vs.core/aget ch k)) (recur (inc k))) nil))
             (loop []
-              (if (> (alength ch) start) (do (pop! ch) (recur)) nil))
+              (if (> (vs.core/alength ch) start) (do (vs.core/pop! ch) (recur)) nil))
             (loop []
-              (if (< (alength ch) start) (do (conj! ch nil) (recur)) nil))
+              (if (< (vs.core/alength ch) start) (do (vs.core/conj! ch nil) (recur)) nil))
             (loop [i 0]
               (if (< i n)
-                (do (conj! ch (children-at items i)) (recur (inc i)))
+                (do (vs.core/conj! ch (children-at items i)) (recur (inc i)))
                 nil))
             (loop [i 0]
-              (if (< i (alength tail))
-                (do (conj! ch (aget tail i)) (recur (inc i)))
+              (if (< i (vs.core/alength tail))
+                (do (vs.core/conj! ch (vs.core/aget tail i)) (recur (inc i)))
                 nil))
             node))
         (let [len (count ch)
@@ -612,7 +612,7 @@
       (if (-builder? ch)
         (do (loop [i 0]
               (if (< i n)
-                (do (conj! ch (children-at items i)) (recur (inc i)))
+                (do (vs.core/conj! ch (children-at items i)) (recur (inc i)))
                 nil))
             node)
         (assoc node :children
@@ -631,19 +631,19 @@
             node
             (let [is-metal (not (-builder? ch))
                   len (children-count ch)
-                  new-children (make-array 0)
+                  new-children (vs.core/make-array 0)
                   changed (loop [i 0 changed false]
                             (if (< i len)
                               (let [child (children-at ch i)
                                     nc (cst-transform child f)]
-                                (conj! new-children nc)
+                                (vs.core/conj! new-children nc)
                                 (recur (inc i) (if (identical? nc child) changed true)))
                               changed))]
               (if changed
                 (if is-metal
                   (assoc node :children (-vec-of-array new-children))
                   (let [c (-copy-node node)]
-                    (aset c N-CHILDREN new-children)
+                    (vs.core/aset c N-CHILDREN new-children)
                     c))
                 node)))]
       (f current))))
@@ -660,20 +660,20 @@
     (let [ch (cst-children node)
           raw (cst-raw node)]
       (if (and (not (nil? raw)) (nil? ch))
-        (conj! out raw)
+        (vs.core/conj! out raw)
         (if (not (nil? ch))
           (let [len (children-count ch)]
-            (conj! out (cst-open node))
+            (vs.core/conj! out (cst-open node))
             (loop [i 0]
               (if (< i len)
                 (do (-collect-text (children-at ch i) out)
                     (recur (inc i)))
                 nil))
-            (conj! out (cst-close node)))
-          (if (or (nil? raw) (= raw false)) nil (conj! out raw)))))))
+            (vs.core/conj! out (cst-close node)))
+          (if (or (nil? raw) (= raw false)) nil (vs.core/conj! out raw)))))))
 
 (defn cst-to-string [node]
-  (let [out (make-array 0)]
+  (let [out (vs.core/make-array 0)]
     (-collect-text node out)
     (-join out)))
 
@@ -704,14 +704,14 @@
   (if (or (nil? map-node) (not (cst-has-children map-node)))
     nil
     (let [forms (collect-form-children map-node)
-          len (alength forms)]
+          len (vs.core/alength forms)]
       (loop [i 0]
         (if (< i (- len 1))
-          (let [kn (aget forms i)
+          (let [kn (vs.core/aget forms i)
                 kt (cst-type kn)]
             (if (and (= kt "keyword")
                      (or (= (cst-value kn) k) (= (cst-raw kn) k)))
-              (aget forms (+ i 1))
+              (vs.core/aget forms (+ i 1))
               (recur (+ i 2))))
           nil)))))
 
@@ -733,23 +733,23 @@
 (declare sexpr)
 
 (defn -sexpr-forms [node]
-  (let [out (make-array 0)
+  (let [out (vs.core/make-array 0)
         len (cst-child-count node)]
     (loop [i 0]
       (if (< i len)
         (do (let [c (cst-child-at node i)]
-              (if (is-form-node c) (conj! out (sexpr c)) nil))
+              (if (is-form-node c) (vs.core/conj! out (sexpr c)) nil))
             (recur (inc i)))
         out))))
 
 ;; The strings of an array joined with sep between them.
 (defn -join-sep [parts sep]
-  (let [n (alength parts)
-        out (make-array 0)]
+  (let [n (vs.core/alength parts)
+        out (vs.core/make-array 0)]
     (loop [i 0]
       (if (< i n)
-        (do (if (> i 0) (conj! out sep) nil)
-            (conj! out (aget parts i))
+        (do (if (> i 0) (vs.core/conj! out sep) nil)
+            (vs.core/conj! out (vs.core/aget parts i))
             (recur (inc i)))
         (-join out)))))
 
@@ -767,11 +767,11 @@
         (= t "vector") (str "[" (-join-sep (-sexpr-forms node) " ") "]")
         (= t "map") (str "{" (-join-sep (-sexpr-forms node) " ") "}")
         (= t "set") (str "#{" (-join-sep (-sexpr-forms node) " ") "}")
-        (= t "quote") (str "'" (aget (-sexpr-forms node) 0))
-        (= t "deref") (str "@" (aget (-sexpr-forms node) 0))
+        (= t "quote") (str "'" (vs.core/aget (-sexpr-forms node) 0))
+        (= t "deref") (str "@" (vs.core/aget (-sexpr-forms node) 0))
         (= t "meta") (let [fs (-sexpr-forms node)]
-                       (str "^" (aget fs 0) " " (aget fs 1)))
-        (= t "discard") (str "#_" (aget (-sexpr-forms node) 0))
+                       (str "^" (vs.core/aget fs 0) " " (vs.core/aget fs 1)))
+        (= t "discard") (str "#_" (vs.core/aget (-sexpr-forms node) 0))
         (= t "root") (-join-sep (-sexpr-forms node) "\n")
         :else (if (or (nil? raw) (= raw false)) "" raw)))))
 
@@ -780,9 +780,9 @@
   (loop [node node]
     (if (and (not (nil? node)) (= (cst-type node) "meta") (cst-has-children node))
       (let [forms (collect-form-children node)]
-        (if (= (alength forms) 0)
+        (if (= (vs.core/alength forms) 0)
           node
-          (recur (aget forms (- (alength forms) 1)))))
+          (recur (vs.core/aget forms (- (vs.core/alength forms) 1)))))
       node)))
 
 ;; Shared def-scan step: nil when `child` is not a def form, else the
@@ -794,21 +794,21 @@
           (not (cst-has-children child)))
     nil
     (let [forms (collect-form-children child)]
-      (if (< (alength forms) 2)
+      (if (< (vs.core/alength forms) 2)
         nil
-        (let [head (aget forms 0)]
+        (let [head (vs.core/aget forms 0)]
           (if (not (= (cst-type head) "symbol"))
             nil
             (let [hv (cst-value head)
                   head-val (if (or (nil? hv) (= hv "")) (cst-raw head) hv)]
               (if (not (is-def-head head-val))
                 nil
-                (let [name-node (unwrap-meta (aget forms 1))]
+                (let [name-node (unwrap-meta (vs.core/aget forms 1))]
                   (if (nil? name-node)
                     nil
-                    (let [pair (make-array 2)]
-                      (aset pair 0 head-val)
-                      (aset pair 1 name-node)
+                    (let [pair (vs.core/make-array 2)]
+                      (vs.core/aset pair 0 head-val)
+                      (vs.core/aset pair 1 name-node)
                       pair)))))))))))
 
 (defn -def-name-of [name-node]
@@ -828,14 +828,14 @@
               (let [parts (-def-parts child)]
                 (if (nil? parts)
                   (recur (inc i))
-                  (if (= (-def-name-of (aget parts 1)) nm)
+                  (if (= (-def-name-of (vs.core/aget parts 1)) nm)
                     child
                     (recur (inc i)))))))
           nil)))))
 
 ;; The def names, in source order (an array of strings).
 (defn list-defs [root-node]
-  (let [names (make-array 0)]
+  (let [names (vs.core/make-array 0)]
     (if (or (nil? root-node) (not (cst-has-children root-node)))
       names
       (let [len (cst-child-count root-node)]
@@ -845,18 +845,18 @@
               (let [child (cst-child-at root-node i)
                     tagged (cst-def-name child)]
                 (if (and (not (nil? tagged)) (> (.-length tagged) 0))
-                  (conj! names tagged)
+                  (vs.core/conj! names tagged)
                   (let [parts (-def-parts child)]
                     (if (nil? parts)
                       nil
-                      (let [n (-def-name-of (aget parts 1))]
-                        (if (not (nil? n)) (conj! names n) nil))))))
+                      (let [n (-def-name-of (vs.core/aget parts 1))]
+                        (if (not (nil? n)) (vs.core/conj! names n) nil))))))
               (recur (inc i)))
             names))))))
 
 ;; The defs with their kinds: an array of {"name" … "kind" …} records.
 (defn list-defs-with-kind [root-node]
-  (let [result (make-array 0)]
+  (let [result (vs.core/make-array 0)]
     (if (or (nil? root-node) (not (cst-has-children root-node)))
       result
       (let [len (cst-child-count root-node)]
@@ -866,15 +866,15 @@
               (let [child (cst-child-at root-node i)
                     tagged (cst-def-name child)]
                 (if (and (not (nil? tagged)) (> (.-length tagged) 0))
-                  (conj! result {"name" tagged
+                  (vs.core/conj! result {"name" tagged
                                  "kind" (let [k (cst-def-kind child)]
                                           (if (or (nil? k) (= k "")) "unknown" k))})
                   (let [parts (-def-parts child)]
                     (if (nil? parts)
                       nil
-                      (let [n (-def-name-of (aget parts 1))]
+                      (let [n (-def-name-of (vs.core/aget parts 1))]
                         (if (not (nil? n))
-                          (conj! result {"name" n "kind" (aget parts 0)})
+                          (vs.core/conj! result {"name" n "kind" (vs.core/aget parts 0)})
                           nil))))))
               (recur (inc i)))
             result))))))
@@ -910,44 +910,44 @@
 (def C-SLOTS 12)
 
 (defn cursor-use-builder [cur builder]
-  (aset cur C-B builder)
-  (aset cur C-WANT-LOC (= (get builder "wantsLoc") true))
-  (aset cur C-LEAF (get builder "leaf"))
-  (aset cur C-BRANCH (get builder "branch"))
-  (aset cur C-WOOD (= (get builder "wood") true))
-  (aset cur C-WOOD-SRC (get builder "src"))
+  (vs.core/aset cur C-B builder)
+  (vs.core/aset cur C-WANT-LOC (= (get builder "wantsLoc") true))
+  (vs.core/aset cur C-LEAF (get builder "leaf"))
+  (vs.core/aset cur C-BRANCH (get builder "branch"))
+  (vs.core/aset cur C-WOOD (= (get builder "wood") true))
+  (vs.core/aset cur C-WOOD-SRC (get builder "src"))
   cur)
 
 (defn make-cursor [source builder]
-  (let [cur (make-array C-SLOTS)]
-    (aset cur C-SRC source)
-    (aset cur C-POS 0)
-    (aset cur C-LINE 1)
-    (aset cur C-LS 0)
-    (aset cur C-ADJ 0)
-    (aset cur C-LEN (.-length source))
+  (let [cur (vs.core/make-array C-SLOTS)]
+    (vs.core/aset cur C-SRC source)
+    (vs.core/aset cur C-POS 0)
+    (vs.core/aset cur C-LINE 1)
+    (vs.core/aset cur C-LS 0)
+    (vs.core/aset cur C-ADJ 0)
+    (vs.core/aset cur C-LEN (.-length source))
     (cursor-use-builder cur builder)))
 
 (declare wood-leaf)
 (declare wood-branch)
 
 (defn -leaf [cur tag start end loc]
-  (if (aget cur C-WOOD)
-    (wood-leaf (aget cur C-WOOD-SRC) tag start end loc)
-    ((aget cur C-LEAF) tag start end loc)))
+  (if (vs.core/aget cur C-WOOD)
+    (wood-leaf (vs.core/aget cur C-WOOD-SRC) tag start end loc)
+    ((vs.core/aget cur C-LEAF) tag start end loc)))
 
 (defn -branch [cur tag start end kids open close loc]
-  (if (aget cur C-WOOD)
+  (if (vs.core/aget cur C-WOOD)
     (wood-branch tag start end kids open close loc)
-    ((aget cur C-BRANCH) tag start end kids open close loc)))
+    ((vs.core/aget cur C-BRANCH) tag start end kids open close loc)))
 
 (defn at-end? [cur]
-  (>= (aget cur C-POS) (aget cur C-LEN)))
+  (>= (vs.core/aget cur C-POS) (vs.core/aget cur C-LEN)))
 
 ;; The byte at pos+offset; -1 past the end.
 (defn -peek-byte [cur offset]
-  (let [p (aget cur C-POS)]
-    (.charCodeAt (aget cur C-SRC) (if (= offset 0) p (+ p offset)))))
+  (let [p (vs.core/aget cur C-POS)]
+    (.charCodeAt (vs.core/aget cur C-SRC) (if (= offset 0) p (+ p offset)))))
 
 ;; The byte length of the UTF-8 character whose lead byte is b (a stray
 ;; continuation or invalid lead byte stands alone).
@@ -961,10 +961,10 @@
 
 ;; The character at pos+offset (its UTF-8 sequence), or nil past the end.
 (defn peek-at [cur offset]
-  (let [i (+ (aget cur C-POS) offset)
-        len (aget cur C-LEN)]
+  (let [i (+ (vs.core/aget cur C-POS) offset)
+        len (vs.core/aget cur C-LEN)]
     (if (< i len)
-      (let [src (aget cur C-SRC)]
+      (let [src (vs.core/aget cur C-SRC)]
         (.slice src i (+ i (-char-len-at src i len))))
       nil)))
 
@@ -972,40 +972,40 @@
 ;; twin's did: a newline starts the next line at col 1, any other
 ;; character adds its UTF-16 length to col.
 (defn -advance! [cur]
-  (let [src (aget cur C-SRC)
-        p (aget cur C-POS)
-        len (aget cur C-LEN)
+  (let [src (vs.core/aget cur C-SRC)
+        p (vs.core/aget cur C-POS)
+        len (vs.core/aget cur C-LEN)
         b (.charCodeAt src p)
         n (if (>= p len) 1 (-char-len-at src p len))]
-    (aset cur C-POS (+ p n))
-    (if (aget cur C-WANT-LOC)
+    (vs.core/aset cur C-POS (+ p n))
+    (if (vs.core/aget cur C-WANT-LOC)
       (if (= b 10)
         (do
-          (aset cur C-LINE (+ (aget cur C-LINE) 1))
-          (aset cur C-LS (+ p n))
-          (aset cur C-ADJ 0))
+          (vs.core/aset cur C-LINE (+ (vs.core/aget cur C-LINE) 1))
+          (vs.core/aset cur C-LS (+ p n))
+          (vs.core/aset cur C-ADJ 0))
         (if (> n 1)
-          (aset cur C-ADJ (+ (aget cur C-ADJ) (if (= n 4) -2 (- 1 n))))
+          (vs.core/aset cur C-ADJ (+ (vs.core/aget cur C-ADJ) (if (= n 4) -2 (- 1 n))))
           nil))
       nil)
     b))
 
 (defn -col [cur]
-  (+ (+ 1 (- (aget cur C-POS) (aget cur C-LS))) (aget cur C-ADJ)))
+  (+ (+ 1 (- (vs.core/aget cur C-POS) (vs.core/aget cur C-LS))) (vs.core/aget cur C-ADJ)))
 
 ;; Consume one character and answer it.
 (defn advance [cur]
-  (let [p (aget cur C-POS)]
+  (let [p (vs.core/aget cur C-POS)]
     (-advance! cur)
-    (.slice (aget cur C-SRC) p (aget cur C-POS))))
+    (.slice (vs.core/aget cur C-SRC) p (vs.core/aget cur C-POS))))
 
 ;; Capture line/col/startByte before a production consumes its opener.
 (defn loc-here [cur]
-  (if (aget cur C-WANT-LOC)
-    (let [o (make-array 4)]
-      (aset o L-LINE (aget cur C-LINE))
-      (aset o L-COL (-col cur))
-      (aset o L-START (aget cur C-POS))
+  (if (vs.core/aget cur C-WANT-LOC)
+    (let [o (vs.core/make-array 4)]
+      (vs.core/aset o L-LINE (vs.core/aget cur C-LINE))
+      (vs.core/aset o L-COL (-col cur))
+      (vs.core/aset o L-START (vs.core/aget cur C-POS))
       o)
     nil))
 
@@ -1013,18 +1013,18 @@
 ;; from the cursor's CURRENT line/col (the historical behavior for
 ;; keywords, chars, regexes, ns-maps and trivia).
 (defn stamp-loc [cur loc start end]
-  (if (not (aget cur C-WANT-LOC))
+  (if (not (vs.core/aget cur C-WANT-LOC))
     nil
     (if (not (nil? loc))
       (do
-        (if (nil? (aget loc L-START)) (aset loc L-START start) nil)
-        (aset loc L-END end)
+        (if (nil? (vs.core/aget loc L-START)) (vs.core/aset loc L-START start) nil)
+        (vs.core/aset loc L-END end)
         loc)
-      (let [o (make-array 4)]
-        (aset o L-LINE (aget cur C-LINE))
-        (aset o L-COL (-col cur))
-        (aset o L-START start)
-        (aset o L-END end)
+      (let [o (vs.core/make-array 4)]
+        (vs.core/aset o L-LINE (vs.core/aget cur C-LINE))
+        (vs.core/aset o L-COL (-col cur))
+        (vs.core/aset o L-START start)
+        (vs.core/aset o L-END end)
         o))))
 
 (declare read-node)
@@ -1039,23 +1039,23 @@
       (let [b (-peek-byte cur 0)]
         (cond
           (-ws-byte? b)
-          (let [start (aget cur C-POS)]
+          (let [start (vs.core/aget cur C-POS)]
             (loop []
               (if (and (not (at-end? cur)) (-ws-byte? (-peek-byte cur 0)))
                 (do (-advance! cur) (recur))
                 nil))
-            (conj! nodes (-leaf cur T-WS start (aget cur C-POS)
-                                (stamp-loc cur nil start (aget cur C-POS))))
+            (vs.core/conj! nodes (-leaf cur T-WS start (vs.core/aget cur C-POS)
+                                (stamp-loc cur nil start (vs.core/aget cur C-POS))))
             (recur))
 
           (= b 59)                                   ;; ;
-          (let [start (aget cur C-POS)]
+          (let [start (vs.core/aget cur C-POS)]
             (loop []
               (if (and (not (at-end? cur)) (not (= (-peek-byte cur 0) 10)))
                 (do (-advance! cur) (recur))
                 nil))
-            (conj! nodes (-leaf cur T-COMMENT start (aget cur C-POS)
-                                (stamp-loc cur nil start (aget cur C-POS))))
+            (vs.core/conj! nodes (-leaf cur T-COMMENT start (vs.core/aget cur C-POS)
+                                (stamp-loc cur nil start (vs.core/aget cur C-POS))))
             (recur))
 
           :else nil)))))
@@ -1065,16 +1065,16 @@
 ;; outer-loc: :loc-here → capture here (the JS `undefined` default);
 ;; nil → defer to the post-consume cursor; a loc → use it.
 (defn read-collection [cur tag open close outer-start outer-loc]
-  (let [start (if (nil? outer-start) (aget cur C-POS) outer-start)
+  (let [start (if (nil? outer-start) (vs.core/aget cur C-POS) outer-start)
         loc (if (= outer-loc :loc-here) (loc-here cur) outer-loc)
         close-b (.charCodeAt close 0)]
     (-advance! cur)
-    (let [kids (make-array 0)]
+    (let [kids (vs.core/make-array 0)]
       (loop [closed false done false]
         (if done
-          (-branch cur tag start (aget cur C-POS) kids open
+          (-branch cur tag start (vs.core/aget cur C-POS) kids open
                    (if closed close "")
-                   (stamp-loc cur loc start (aget cur C-POS)))
+                   (stamp-loc cur loc start (vs.core/aget cur C-POS)))
           (if (at-end? cur)
             (recur closed true)
             (do
@@ -1083,11 +1083,11 @@
                 (recur closed true)
                 (if (= (-peek-byte cur 0) close-b)
                   (do (-advance! cur) (recur true true))
-                  (do (conj! kids (read-node cur))
+                  (do (vs.core/conj! kids (read-node cur))
                       (recur closed false)))))))))))
 
 (defn read-string-node [cur]
-  (let [start (aget cur C-POS)]
+  (let [start (vs.core/aget cur C-POS)]
     (-advance! cur)
     (loop []
       (if (at-end? cur)
@@ -1097,8 +1097,8 @@
             (= b 92) (do (if (not (at-end? cur)) (-advance! cur) nil) (recur))   ;; \
             (= b 34) nil                                                          ;; "
             :else (recur)))))
-    (-leaf cur T-STRING start (aget cur C-POS)
-           (stamp-loc cur nil start (aget cur C-POS)))))
+    (-leaf cur T-STRING start (vs.core/aget cur C-POS)
+           (stamp-loc cur nil start (vs.core/aget cur C-POS)))))
 
 ;; Symbol-token terminator set is the symbol-terminators table (via
 ;; -symbol-term-bytes).
@@ -1111,12 +1111,12 @@
         (do (-advance! cur) (recur))))))
 
 (defn read-keyword [cur]
-  (let [start (aget cur C-POS)]
+  (let [start (vs.core/aget cur C-POS)]
     (-advance! cur)
     (if (= (-peek-byte cur 0) 58) (-advance! cur) nil)        ;; :
     (read-symbol-chars cur)
-    (-leaf cur T-KEYWORD start (aget cur C-POS)
-           (stamp-loc cur nil start (aget cur C-POS)))))
+    (-leaf cur T-KEYWORD start (vs.core/aget cur C-POS)
+           (stamp-loc cur nil start (vs.core/aget cur C-POS)))))
 
 ;; ── JS numeric strings (the JS twin's Number(raw)) ────────────────────
 ;; Number(s) trims WhiteSpace / LineTerminator at both ends, then reads a
@@ -1192,25 +1192,25 @@
       (loop [k start v 0]
         (if (< k end) (recur (inc k) (+ (* v radix) (-digit-value (.charCodeAt s k)))) v))
       ;; the top 53 bits, then the guard bit, then whether any bit below is set
-      (let [r (make-array 4)]                           ;; [mantissa bits-taken guard sticky]
-        (aset r 0 0) (aset r 1 0) (aset r 2 0) (aset r 3 0)
+      (let [r (vs.core/make-array 4)]                           ;; [mantissa bits-taken guard sticky]
+        (vs.core/aset r 0 0) (vs.core/aset r 1 0) (vs.core/aset r 2 0) (vs.core/aset r 3 0)
         (loop [k start]
           (if (< k end)
             (let [d (-digit-value (.charCodeAt s k))]
               (loop [j (- (if (= k start) top-bits bits) 1)]
                 (if (>= j 0)
                   (let [bit (bit-and (quot d (-scale2 1 j)) 1)
-                        taken (aget r 1)]
-                    (cond (< taken 53) (do (aset r 0 (+ (* (aget r 0) 2) bit)) (aset r 1 (inc taken)))
-                          (= taken 53) (do (aset r 2 bit) (aset r 1 (inc taken)))
-                          :else (if (= bit 1) (aset r 3 1) nil))
+                        taken (vs.core/aget r 1)]
+                    (cond (< taken 53) (do (vs.core/aset r 0 (+ (* (vs.core/aget r 0) 2) bit)) (vs.core/aset r 1 (inc taken)))
+                          (= taken 53) (do (vs.core/aset r 2 bit) (vs.core/aset r 1 (inc taken)))
+                          :else (if (= bit 1) (vs.core/aset r 3 1) nil))
                     (recur (dec j)))
                   nil))
               (recur (inc k)))
             nil))
-        (let [m (aget r 0)
-              up (and (= (aget r 2) 1) (or (= (aget r 3) 1) (= (mod m 2) 1)))]
-          (-scale2 (if up (+ m 1) m) (- total 53)))))))
+        (let [m (vs.core/aget r 0)
+              up (and (= (vs.core/aget r 2) 1) (or (= (vs.core/aget r 3) 1) (= (mod m 2) 1)))]
+          (-scale2 (double (if up (+ m 1) m)) (- total 53)))))))
 
 ;; A decimal StrDecimalLiteral over bytes [i, end), after an optional sign?
 (defn -js-decimal? [s i end]
@@ -1260,60 +1260,60 @@
 ;; Token classification: exact raws through token-exact-tags, numeric
 ;; candidates through numeric-prefix-patterns + -js-number.
 (defn read-token [cur]
-  (let [start (aget cur C-POS)
+  (let [start (vs.core/aget cur C-POS)
         loc (loc-here cur)]
     (read-symbol-chars cur)
-    (let [raw (.slice (aget cur C-SRC) start (aget cur C-POS))
+    (let [raw (.slice (vs.core/aget cur C-SRC) start (vs.core/aget cur C-POS))
           exact (get token-exact-tags raw)
           tag (if (nil? exact)
                 (if (numeric-candidate? raw)
                   (if (nil? (-js-number raw)) T-SYMBOL T-NUMBER)
                   T-SYMBOL)
                 exact)]
-      (-leaf cur tag start (aget cur C-POS)
-             (stamp-loc cur loc start (aget cur C-POS))))))
+      (-leaf cur tag start (vs.core/aget cur C-POS)
+             (stamp-loc cur loc start (vs.core/aget cur C-POS))))))
 
 (defn read-wrapping [cur tag prefix-len]
-  (let [start (aget cur C-POS)
+  (let [start (vs.core/aget cur C-POS)
         loc (loc-here cur)
-        open (.slice (aget cur C-SRC) start (+ start prefix-len))]
+        open (.slice (vs.core/aget cur C-SRC) start (+ start prefix-len))]
     (loop [i 0]
       (if (< i prefix-len) (do (-advance! cur) (recur (inc i))) nil))
-    (let [kids (make-array 0)]
+    (let [kids (vs.core/make-array 0)]
       (read-interstitial cur kids)
-      (if (not (at-end? cur)) (conj! kids (read-node cur)) nil)
-      (-branch cur tag start (aget cur C-POS) kids open ""
-               (stamp-loc cur loc start (aget cur C-POS))))))
+      (if (not (at-end? cur)) (vs.core/conj! kids (read-node cur)) nil)
+      (-branch cur tag start (vs.core/aget cur C-POS) kids open ""
+               (stamp-loc cur loc start (vs.core/aget cur C-POS))))))
 
 (defn read-meta [cur]
-  (let [start (aget cur C-POS)
+  (let [start (vs.core/aget cur C-POS)
         loc (loc-here cur)]
     (-advance! cur)
-    (let [kids (make-array 0)]
+    (let [kids (vs.core/make-array 0)]
       (read-interstitial cur kids)
-      (if (not (at-end? cur)) (conj! kids (read-node cur)) nil)
+      (if (not (at-end? cur)) (vs.core/conj! kids (read-node cur)) nil)
       (read-interstitial cur kids)
-      (if (not (at-end? cur)) (conj! kids (read-node cur)) nil)
-      (-branch cur T-META start (aget cur C-POS) kids "^" ""
-               (stamp-loc cur loc start (aget cur C-POS))))))
+      (if (not (at-end? cur)) (vs.core/conj! kids (read-node cur)) nil)
+      (-branch cur T-META start (vs.core/aget cur C-POS) kids "^" ""
+               (stamp-loc cur loc start (vs.core/aget cur C-POS))))))
 
 ;; An ASCII letter (the JS twin's /[a-zA-Z]/ over one char).
 (defn -ascii-letter? [b]
   (or (and (>= b 65) (<= b 90)) (and (>= b 97) (<= b 122))))
 
 (defn read-char-literal [cur]
-  (let [start (aget cur C-POS)]
+  (let [start (vs.core/aget cur C-POS)]
     (-advance! cur)
     (if (at-end? cur)
       nil
       (if (-ascii-letter? (-peek-byte cur 0))
         (read-symbol-chars cur)
         (-advance! cur)))
-    (-leaf cur T-CHAR start (aget cur C-POS)
-           (stamp-loc cur nil start (aget cur C-POS)))))
+    (-leaf cur T-CHAR start (vs.core/aget cur C-POS)
+           (stamp-loc cur nil start (vs.core/aget cur C-POS)))))
 
 (defn read-dispatch [cur]
-  (let [start (aget cur C-POS)
+  (let [start (vs.core/aget cur C-POS)
         ch2 (-peek-byte cur 1)]
     (cond
       ;; set literal #{...}
@@ -1330,19 +1330,19 @@
           (-advance! cur)
           (if (and (not (at-end? cur)) (= (-peek-byte cur 0) 45)) (-advance! cur) nil)
           (read-symbol-chars cur)
-          (-leaf cur T-SYMBOL start (aget cur C-POS)
-                 (stamp-loc cur nil start (aget cur C-POS))))
+          (-leaf cur T-SYMBOL start (vs.core/aget cur C-POS)
+                 (stamp-loc cur nil start (vs.core/aget cur C-POS))))
 
       ;; discard #_form
       (= ch2 95)
       (let [loc (loc-here cur)]
         (-advance! cur)
         (-advance! cur)
-        (let [kids (make-array 0)]
+        (let [kids (vs.core/make-array 0)]
           (read-interstitial cur kids)
-          (if (not (at-end? cur)) (conj! kids (read-node cur)) nil)
-          (-branch cur T-DISCARD start (aget cur C-POS) kids "#_" ""
-                   (stamp-loc cur loc start (aget cur C-POS)))))
+          (if (not (at-end? cur)) (vs.core/conj! kids (read-node cur)) nil)
+          (-branch cur T-DISCARD start (vs.core/aget cur C-POS) kids "#_" ""
+                   (stamp-loc cur loc start (vs.core/aget cur C-POS)))))
 
       ;; regex #"pattern"
       (= ch2 34)
@@ -1356,8 +1356,8 @@
                   (= c 92) (do (if (not (at-end? cur)) (-advance! cur) nil) (recur))
                   (= c 34) nil
                   :else (recur)))))
-          (-leaf cur T-REGEX start (aget cur C-POS)
-                 (stamp-loc cur nil start (aget cur C-POS))))
+          (-leaf cur T-REGEX start (vs.core/aget cur C-POS)
+                 (stamp-loc cur nil start (vs.core/aget cur C-POS))))
 
       ;; anonymous fn #(...) — one node whose children are the list's,
       ;; with the loc anchored on the # rather than on the (.
@@ -1371,11 +1371,11 @@
       (let [loc (loc-here cur)]
         (-advance! cur)
         (-advance! cur)
-        (let [kids (make-array 0)]
+        (let [kids (vs.core/make-array 0)]
           (read-interstitial cur kids)
-          (if (not (at-end? cur)) (conj! kids (read-node cur)) nil)
-          (-branch cur T-VAR-QUOTE start (aget cur C-POS) kids "#'" ""
-                   (stamp-loc cur loc start (aget cur C-POS)))))
+          (if (not (at-end? cur)) (vs.core/conj! kids (read-node cur)) nil)
+          (-branch cur T-VAR-QUOTE start (vs.core/aget cur C-POS) kids "#'" ""
+                   (stamp-loc cur loc start (vs.core/aget cur C-POS)))))
 
       ;; namespaced map #:ns{...} / #::ns{...}. The prefix is scanned
       ;; first so it can ride the open delimiter; the children are the
@@ -1387,21 +1387,21 @@
               (do (-advance! cur) (recur))
               nil))
           (if (not (at-end? cur))
-            (let [prefix (.slice (aget cur C-SRC) start (aget cur C-POS))]
+            (let [prefix (.slice (vs.core/aget cur C-SRC) start (vs.core/aget cur C-POS))]
               (read-collection cur T-NS-MAP (str prefix "{") "}" start nil))
-            (-leaf cur T-SYMBOL start (aget cur C-POS)
-                   (stamp-loc cur nil start (aget cur C-POS)))))
+            (-leaf cur T-SYMBOL start (vs.core/aget cur C-POS)
+                   (stamp-loc cur nil start (vs.core/aget cur C-POS)))))
 
       ;; tagged literal #tag value
       :else
       (let [loc (loc-here cur)]
         (-advance! cur)
-        (let [kids (make-array 0)]
-          (conj! kids (read-node cur))
+        (let [kids (vs.core/make-array 0)]
+          (vs.core/conj! kids (read-node cur))
           (read-interstitial cur kids)
-          (if (not (at-end? cur)) (conj! kids (read-node cur)) nil)
-          (-branch cur T-TAGGED start (aget cur C-POS) kids "#" ""
-                   (stamp-loc cur loc start (aget cur C-POS))))))))
+          (if (not (at-end? cur)) (vs.core/conj! kids (read-node cur)) nil)
+          (-branch cur T-TAGGED start (vs.core/aget cur C-POS) kids "#" ""
+                   (stamp-loc cur loc start (vs.core/aget cur C-POS))))))))
 
 (defn read-node [cur]
   (let [b (-peek-byte cur 0)]
@@ -1423,14 +1423,14 @@
       ;; unexpected closer — consume one char as a symbol so the
       ;; round-trip preserves the byte and the loop can't hang
       (or (= b 41) (= b 93) (= b 125))
-      (let [start (aget cur C-POS)]
+      (let [start (vs.core/aget cur C-POS)]
         (-advance! cur)
-        (-leaf cur T-SYMBOL start (aget cur C-POS)
-               (stamp-loc cur nil start (aget cur C-POS))))
+        (-leaf cur T-SYMBOL start (vs.core/aget cur C-POS)
+               (stamp-loc cur nil start (vs.core/aget cur C-POS))))
       :else (read-token cur))))
 
 (defn read-all [cur]
-  (let [nodes (make-array 0)]
+  (let [nodes (vs.core/make-array 0)]
     (loop []
       (if (at-end? cur)
         nodes
@@ -1438,7 +1438,7 @@
           (read-interstitial cur nodes)
           (if (at-end? cur)
             nodes
-            (do (conj! nodes (read-node cur))
+            (do (vs.core/conj! nodes (read-node cur))
                 (recur))))))))
 
 ;; ── the wood builder ──────────────────────────────────────────────────
@@ -1514,14 +1514,14 @@
 (defn -json-string-decode [raw]
   (let [len (.-length raw)
         last (- len 1)
-        out (make-array 0)]
+        out (vs.core/make-array 0)]
     (loop [i 1 run 1]
       (if (>= i last)
-        (do (if (< run i) (conj! out (.slice raw run i)) nil)
+        (do (if (< run i) (vs.core/conj! out (.slice raw run i)) nil)
             (-join out))
         (if (= (.charCodeAt raw i) 92)
           (let [e (.charCodeAt raw (+ i 1))]
-            (if (< run i) (conj! out (.slice raw run i)) nil)
+            (if (< run i) (vs.core/conj! out (.slice raw run i)) nil)
             (if (= e 117)
               (let [u (-hex4 raw (+ i 2))
                     lo (if (and (>= u 55296) (<= u 56319)            ;; a high surrogate …
@@ -1531,11 +1531,11 @@
                          (-hex4 raw (+ i 8))
                          -1)]
                 (if (and (>= lo 56320) (<= lo 57343))               ;; … and its low half
-                  (do (conj! out (str (char (+ 65536 (* (- u 55296) 1024) (- lo 56320)))))
+                  (do (vs.core/conj! out (str (vs.core/char (+ 65536 (* (- u 55296) 1024) (- lo 56320)))))
                       (recur (+ i 12) (+ i 12)))
-                  (do (conj! out (str (char u)))
+                  (do (vs.core/conj! out (str (vs.core/char u)))
                       (recur (+ i 6) (+ i 6)))))
-              (do (conj! out (-json-escape-str e))
+              (do (vs.core/conj! out (-json-escape-str e))
                   (recur (+ i 2) (+ i 2)))))
           (recur (inc i) run))))))
 
@@ -1557,28 +1557,28 @@
   (let [raw (.slice src start end)
         n (-new-node (tag-name tag))
         kind (leaf-value-kind tag)]
-    (aset n N-RAW raw)
+    (vs.core/aset n N-RAW raw)
     (cond
       (= kind "none") nil        ;; trivia, or a collection tag reaching leaf() (empty coll)
-      (= kind "js-string") (aset n N-VALUE (string-token-value raw))
-      (= kind "nil") (aset n N-VALUE nil)
-      (= kind "boolean") (aset n N-VALUE (= raw "true"))
-      (= kind "js-number") (aset n N-VALUE (-js-number raw))
-      (= kind "regex-body") (aset n N-VALUE (-slice-inner raw 2))
-      (= kind "raw") (aset n N-VALUE raw)
+      (= kind "js-string") (vs.core/aset n N-VALUE (string-token-value raw))
+      (= kind "nil") (vs.core/aset n N-VALUE nil)
+      (= kind "boolean") (vs.core/aset n N-VALUE (= raw "true"))
+      (= kind "js-number") (vs.core/aset n N-VALUE (-js-number raw))
+      (= kind "regex-body") (vs.core/aset n N-VALUE (-slice-inner raw 2))
+      (= kind "raw") (vs.core/aset n N-VALUE raw)
       :else nil)
     (if (not (nil? loc))
-      (aset n N-LOC loc)
+      (vs.core/aset n N-LOC loc)
       nil)
     n))
 
 ;; `open` may be nil to take the tag's default; ns-maps pass a prefix.
 (defn wood-branch [tag start end kids open close loc]
   (let [n (-new-node (tag-name tag))]
-    (aset n N-CHILDREN kids)
-    (aset n N-OPEN (if (nil? open) (tag-open-str tag) open))
-    (aset n N-CLOSE close)
-    (aset n N-LOC loc)
+    (vs.core/aset n N-CHILDREN kids)
+    (vs.core/aset n N-OPEN (if (nil? open) (tag-open-str tag) open))
+    (vs.core/aset n N-CLOSE close)
+    (vs.core/aset n N-LOC loc)
     n))
 
 (defn wood-builder [src]
@@ -1594,14 +1594,14 @@
   (let [cur (make-cursor source (wood-builder source))
         children (read-all cur)
         root (-new-node "root")
-        l (make-array 4)]
-    (aset root N-CHILDREN children)
-    (aset root N-RAW source)
-    (aset l L-LINE 1)
-    (aset l L-COL 1)
-    (aset l L-START 0)
-    (aset l L-END (.-length source))
-    (aset root N-LOC l)
+        l (vs.core/make-array 4)]
+    (vs.core/aset root N-CHILDREN children)
+    (vs.core/aset root N-RAW source)
+    (vs.core/aset l L-LINE 1)
+    (vs.core/aset l L-COL 1)
+    (vs.core/aset l L-START 0)
+    (vs.core/aset l L-END (.-length source))
+    (vs.core/aset root N-LOC l)
     root))
 
 ;; Incremental stepper — what a generator over the source drives: each
@@ -1611,12 +1611,12 @@
   (make-cursor source (wood-builder source)))
 
 (defn parse-incremental-next [cur]
-  (let [nodes (make-array 0)]
+  (let [nodes (vs.core/make-array 0)]
     (if (at-end? cur)
       nodes
       (do
         (read-interstitial cur nodes)
         (if (at-end? cur)
           nodes
-          (do (conj! nodes (read-node cur))
+          (do (vs.core/conj! nodes (read-node cur))
               nodes))))))

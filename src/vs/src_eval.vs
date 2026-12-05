@@ -4,11 +4,16 @@
 ;;
 ;; Its own program (vs/scripts/src-eval.vs): the evaluator links over the builder (the compiler's namespaces), which
 ;; the core-linked `vs src` program does not carry — the launcher runs this one only for --eval and update-in.
-(ns vs.src-eval {:vs/lang true}
+(ns vs.src-eval
   (:require [clojure.string :as str]
             [vs.repl.session :as rs]
             [vs.repl.eval :as ev]
             [vs.src-api :as api]))
+
+(defn- -last-nl
+  "the byte index of the last newline of s, or -1 (the output is bytes: .slice cuts it there)"
+  [s]
+  (loop [i (dec (.-length s))] (cond (< i 0) -1 (= 10 (.charCodeAt s i)) i :else (recur (dec i)))))
 
 (defn -vocab!
   "the evaluator's vocabulary, installed once — never over one a host installed (the nREPL engine's, with its
@@ -67,7 +72,7 @@
   (let [buf (atom "")
         out (fn [t]
               (let [s (str @buf t)
-                    i (.lastIndexOf s "\n")]
+                    i (-last-nl s)]
                 (if (< i 0)
                   (reset! buf s)
                   (do (doseq [l (str/split (.slice s 0 i) #"\n" -1)] ((:out ctx) l))
@@ -100,7 +105,7 @@
   (let [buf (atom "")
         out (fn [t]
               (let [s (str @buf t)
-                    i (.lastIndexOf s "\n")]
+                    i (-last-nl s)]
                 (if (< i 0)
                   (reset! buf s)
                   (do (doseq [l (str/split (.slice s 0 i) #"\n" -1)] ((:out ctx) l))

@@ -10,7 +10,7 @@
    false positives (`  FP (<k>, <name>, <hex address>, <the leaf's first 24 bytes>)`). The repo is
    given as an argument, not found through git; run compiled, with a directory holding
    the stream and the repo preopened as `/`. Exit 0 · 1 an input cannot be read (the stream, or not one corpus file)
-   · 2 usage." {:vs/lang true}
+   · 2 usage."
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.code :as code]
@@ -31,19 +31,19 @@
   "the stream's leaf addresses that the corpus writes as an integer literal -> [sorted addresses, their count, an
    int array: 1 where the corpus has it]"
   [st repo]
-  (let [n (:leaves st) a (int-array n)]
-    (loop [j 0] (when (< j n) (aset a j (aget (:leaf-addr st) j)) (recur (+ j 1))))
+  (let [n (:leaves st) a (vs.core/int-array n)]
+    (loop [j 0] (when (< j n) (vs.core/aset a j (vs.core/aget (:leaf-addr st) j)) (recur (+ j 1))))
     (corpus/sort! a n corpus/int<)
     (let [u (loop [j 0 u 0]
               (cond (= j n) u
-                    (and (> u 0) (= (aget a j) (aget a (- u 1)))) (recur (+ j 1) u)
-                    :else (do (aset a u (aget a j)) (recur (+ j 1) (+ u 1)))))
-          hit (int-array (max u 1))]
+                    (and (> u 0) (= (vs.core/aget a j) (vs.core/aget a (- u 1)))) (recur (+ j 1) u)
+                    :else (do (vs.core/aset a u (vs.core/aget a j)) (recur (+ j 1) (+ u 1)))))
+          hit (vs.core/int-array (max u 1))]
       (let [nread (reduce (fn [k [_ path]]
                             (let [src (corpus/read-file repo path)]
                               (if (nil? src)
                                 k
-                                (do (corpus/reduce-integers src (fn [acc v] (let [i (corpus/search a u v corpus/int<)] (when (>= i 0) (aset hit i 1)) acc)) 0)
+                                (do (corpus/reduce-integers src (fn [acc v] (let [i (corpus/search a u v corpus/int<)] (when (>= i 0) (vs.core/aset hit i 1)) acc)) 0)
                                     (+ k 1)))))
                           0 corpus/files)]
         (when (= nread 0) (fail (str "SCAN-LEAFLIKE: cannot read a corpus file under " repo "/vs/src/vs")))
@@ -55,14 +55,14 @@
   [st [a u hit]]
   (loop [k 0 out []]
     (if (< k (:records st))
-      (let [from (aget (:leaf-from st) k) to (aget (:leaf-from st) (+ k 1))
+      (let [from (vs.core/aget (:leaf-from st) k) to (vs.core/aget (:leaf-from st) (+ k 1))
             out (loop [j from out out]
                   (if (< j to)
-                    (let [x (aget (:leaf-addr st) j)
-                          first? (loop [i from] (cond (= i j) true (= (aget (:leaf-addr st) i) x) false :else (recur (+ i 1))))
+                    (let [x (vs.core/aget (:leaf-addr st) j)
+                          first? (loop [i from] (cond (= i j) true (= (vs.core/aget (:leaf-addr st) i) x) false :else (recur (+ i 1))))
                           s (corpus/search a u x corpus/int<)]
                       (recur (+ j 1)
-                             (if (and first? (>= s 0) (= 1 (aget hit s)))
+                             (if (and first? (>= s 0) (= 1 (vs.core/aget hit s)))
                                (conj out [k (stream/record-name st k) x (stream/leaf-text st (stream/leaf-at-address st k x))])
                                out)))
                     out))]
@@ -76,7 +76,7 @@
     (if (< k (:records st))
       (let [path (str d "/m" k ".wasm")
             b (try (slurp path) (catch Exception e ""))
-            m (if (> (count b) 0) (try (wasm/parse b) (catch Exception e nil)) nil)
+            m (if (> (.-length b) 0) (try (wasm/parse b) (catch Exception e nil)) nil)
             nm (stream/record-name st k)]
         (recur (+ k 1)
                (if (nil? m)
@@ -95,8 +95,8 @@
 (defn- most-sites
   "the values, most sites first, ties in first-seen order"
   [{:keys [order sites]}]
-  (let [n (count order) ix (make-array n)]
-    (loop [i 0] (when (< i n) (aset ix i i) (recur (+ i 1))))
+  (let [n (count order) ix (vs.core/make-array n)]
+    (loop [i 0] (when (< i n) (vs.core/aset ix i i) (recur (+ i 1))))
     (corpus/sort! ix n (fn [i j] (let [ci (get sites (nth order i)) cj (get sites (nth order j))]
                                    (or (> ci cj) (and (= ci cj) (< i j))))))
     (map (fn [i] (nth order i)) (take (min n 40) ix))))
@@ -112,11 +112,11 @@
         nsites (reduce + 0 (vals (:sites risky)))]
     (println (str d ": leaf-like non-leaf constants " nsites " sites, " (count (:order risky)) " values; recorded false-positive leaves " (count fps)))
     (doseq [v (most-sites risky)]
-      (let [names (vec (get (:mods risky) v)) nm (count names) ms (make-array nm)]
-        (loop [i 0] (when (< i nm) (aset ms i (nth names i)) (recur (+ i 1))))
+      (let [names (vec (get (:mods risky) v)) nm (count names) ms (vs.core/make-array nm)]
+        (loop [i 0] (when (< i nm) (vs.core/aset ms i (nth names i)) (recur (+ i 1))))
         (corpus/sort! ms nm corpus/str<)
         (println (str "   " v " " (hex-text v) " " (get (:sites risky) v) " "
                       (text/listing (map text/quote-str (take 2 ms)))))))
     (doseq [[k nm x s] (take 10 fps)]
       (println (str "  FP " (text/tuple [(str k) (text/quote-str nm) (text/quote-str (hex-text x))
-                                         (text/quote-bytes (subs s 0 (min 24 (count s))))]))))))
+                                         (text/quote-bytes (.slice s 0 (min 24 (.-length s))))]))))))

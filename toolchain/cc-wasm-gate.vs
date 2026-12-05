@@ -11,7 +11,6 @@
    host cache ($VS_CC_WASM_HOST_CACHE, default <work>/cache-host), so nothing under it calls the launcher as the host's
    CC (the 2026-12-01 fork bomb); the linux step prints the -v include search list of one compile.
    Each step prints one line a product: path, bytes, wall ms; and exits non-zero at the first failure. No bash, no python."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as h]))
 

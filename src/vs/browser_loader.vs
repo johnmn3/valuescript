@@ -27,7 +27,7 @@
 ;; bracket rides vs.form-runtime. (The JS original's isList/isSym
 ;; head-guard is NOT carried — see -bl-extract-deps.)
 
-(ns vs.browser-loader {:vs/lang true})
+(ns vs.browser-loader)
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used
@@ -66,7 +66,7 @@
                     n (.-length fixtures)]
                 (loop [i 0]
                   (if (< i n)
-                    (do (let [f (aget fixtures i)]
+                    (do (let [f (vs.core/aget fixtures i)]
                           (if (-bl-fn? f)
                             (try
                               (f (fn []
@@ -79,26 +79,26 @@
                         (recur (+ i 1))))))))
       (if (nil? (.-$ns runtime)) (set! (.-$ns runtime) (js/Object.)))
       (let [$ns (.-$ns runtime)]
-        (do (aset $ns "clojure.test/use-fixtures" (.-use_fixtures runtime))
+        (do (vs.core/aset $ns "clojure.test/use-fixtures" (.-use_fixtures runtime))
             (let [results (js/Object.)
                   value (js/Object.)]
-              (do (aset value ":pass" 0)
-                  (aset value ":fail" 0)
+              (do (vs.core/aset value ":pass" 0)
+                  (vs.core/aset value ":fail" 0)
                   (set! (.-value results) value)
                   (set! (.-watches results) (js/Object.))
-                  (aset $ns "*test-results*" results)
-                  (aset runtime "$STAR$test_results$STAR$" results)
-                  (aset runtime "report_pass$BANG$"
-                        (fn [] (aset (.-value results) ":pass"
-                                     (+ (aget (.-value results) ":pass") 1))))
-                  (aset runtime "report_fail$BANG$"
+                  (vs.core/aset $ns "*test-results*" results)
+                  (vs.core/aset runtime "$STAR$test_results$STAR$" results)
+                  (vs.core/aset runtime "report_pass$BANG$"
+                        (fn [] (vs.core/aset (.-value results) ":pass"
+                                     (+ (vs.core/aget (.-value results) ":pass") 1))))
+                  (vs.core/aset runtime "report_fail$BANG$"
                         (fn [msg]
-                          (do (aset (.-value results) ":fail"
-                                    (+ (aget (.-value results) ":fail") 1))
+                          (do (vs.core/aset (.-value results) ":fail"
+                                    (+ (vs.core/aget (.-value results) ":fail") 1))
                               (if (js/Boolean msg) (.log js/console msg))
                               nil)))
-                  (aset $ns "report-pass!" (aget runtime "report_pass$BANG$"))
-                  (aset $ns "report-fail!" (aget runtime "report_fail$BANG$"))))))))
+                  (vs.core/aset $ns "report-pass!" (vs.core/aget runtime "report_pass$BANG$"))
+                  (vs.core/aset $ns "report-fail!" (vs.core/aget runtime "report_fail$BANG$"))))))))
 
 ;; clojure.string — the loader's minimal browser shim (older than the
 ;; ported clojure.string builtins; builtin-first still wins for this
@@ -110,28 +110,28 @@
           (if (.endsWith line "\r") (.slice line 0 -1) line))))
 (defn- -bl-clojure-string-row [runtime]
   (let [$ns (.-$ns runtime)]
-    (do (aset $ns "clojure.string/split" (fn [s re] (.split s re)))
-        (aset $ns "clojure.string/join" (fn [sep coll] (.join (js/Array.from coll) sep)))
-        (aset $ns "clojure.string/trim" (fn [s] (.trim s)))
-        (aset $ns "clojure.string/lower-case" (fn [s] (.toLowerCase s)))
-        (aset $ns "clojure.string/upper-case" (fn [s] (.toUpperCase s)))
-        (aset $ns "clojure.string/starts-with?" (fn [s prefix] (.startsWith s prefix)))
-        (aset $ns "clojure.string/ends-with?" (fn [s suffix] (.endsWith s suffix)))
-        (aset $ns "clojure.string/includes?" (fn [s sub] (.includes s sub)))
-        (aset $ns "clojure.string/replace" (fn [s match replacement] (.replace s match replacement)))
-        (aset $ns "clojure.string/split-lines" -bl-split-lines)
-        (aset $ns "clojure.string/index-of"
+    (do (vs.core/aset $ns "clojure.string/split" (fn [s re] (.split s re)))
+        (vs.core/aset $ns "clojure.string/join" (fn [sep coll] (.join (js/Array.from coll) sep)))
+        (vs.core/aset $ns "clojure.string/trim" (fn [s] (.trim s)))
+        (vs.core/aset $ns "clojure.string/lower-case" (fn [s] (.toLowerCase s)))
+        (vs.core/aset $ns "clojure.string/upper-case" (fn [s] (.toUpperCase s)))
+        (vs.core/aset $ns "clojure.string/starts-with?" (fn [s prefix] (.startsWith s prefix)))
+        (vs.core/aset $ns "clojure.string/ends-with?" (fn [s suffix] (.endsWith s suffix)))
+        (vs.core/aset $ns "clojure.string/includes?" (fn [s sub] (.includes s sub)))
+        (vs.core/aset $ns "clojure.string/replace" (fn [s match replacement] (.replace s match replacement)))
+        (vs.core/aset $ns "clojure.string/split-lines" -bl-split-lines)
+        (vs.core/aset $ns "clojure.string/index-of"
               (fn [s sub] (let [i (.indexOf s sub)] (if (>= i 0) i nil))))
-        (aset $ns "clojure.string/blank?"
+        (vs.core/aset $ns "clojure.string/blank?"
               (fn [s] (if (js/Boolean s) (js/Object.is (.-length (.trim s)) 0) true)))
         nil)))
 
 (defn- -bl-builtins []
   (let [b (js/Object.)]
-    (do (aset b "vs.replicant" -bl-replicant-row)
-        (aset b "vs.nexus" (fn [rt] (nexus-register-js rt)))
-        (aset b "clojure.test" -bl-clojure-test-row)
-        (aset b "clojure.string" -bl-clojure-string-row)
+    (do (vs.core/aset b "vs.replicant" -bl-replicant-row)
+        (vs.core/aset b "vs.nexus" (fn [rt] (nexus-register-js rt)))
+        (vs.core/aset b "clojure.test" -bl-clojure-test-row)
+        (vs.core/aset b "clojure.string" -bl-clojure-string-row)
         b)))
 
 ;; ── dependency extraction (the ns-form aliases/refers scan) ──────
@@ -158,14 +158,14 @@
                         (finally (vs.form-runtime/setSlabFormsEnabled sfWas)))]
             (if (js/Object.is (.-length forms) 0)
               nil
-              (let [ctx (.parseNsForm CH (aget forms 0))
+              (let [ctx (.parseNsForm CH (vs.core/aget forms 0))
                     aliases (js/Object.values (.aliasesAll ctx))
                     refers (js/Object.values (.refersAll ctx))
                     an (.-length aliases)
                     rn (.-length refers)]
                 (do (loop [i 0]
                       (if (< i an)
-                        (do (let [nsv (aget aliases i)]
+                        (do (let [nsv (vs.core/aget aliases i)]
                               (if (if (-bl-str? nsv)
                                     (if (js/Boolean nsv)
                                       (if (js/Object.is nsv "clojure.core")
@@ -177,10 +177,10 @@
                             (recur (+ i 1)))))
                     (loop [i 0]
                       (if (< i rn)
-                        (do (let [qualName (aget refers i)]
+                        (do (let [qualName (vs.core/aget refers i)]
                               (if (if (-bl-str? qualName) (js/Boolean qualName) false)
                                 (let [nsv (if (.includes qualName "/")
-                                            (aget (.split qualName "/") 0)
+                                            (vs.core/aget (.split qualName "/") 0)
                                             qualName)]
                                   (if (if (js/Boolean nsv) (not (.includes clj nsv)) false)
                                     (.push clj nsv)))))
@@ -202,7 +202,7 @@
             (do (loop [e 0]
                   (if (< e en)
                     (do (.push candidates
-                               (str (aget basePaths b) "/" relativePath (aget extensions e)))
+                               (str (vs.core/aget basePaths b) "/" relativePath (vs.core/aget extensions e)))
                         (recur (+ e 1)))))
                 (recur (+ b 1)))))
         ;; Ported .vs stdlib (and vs.net): vs.<name> -> <base>/vs/stdlib/…;
@@ -211,24 +211,24 @@
           (loop [b 0]
             (if (< b bn)
               (do (.push candidates
-                         (str (aget basePaths b) "/vs/stdlib/" (.slice relativePath 3) ".vs"))
+                         (str (vs.core/aget basePaths b) "/vs/stdlib/" (.slice relativePath 3) ".vs"))
                   (if (.startsWith nsName "vs.net.")
                     (.push candidates
-                           (str (aget basePaths b) "/vs/" (.slice relativePath 3) ".vs")))
+                           (str (vs.core/aget basePaths b) "/vs/" (.slice relativePath 3) ".vs")))
                   (recur (+ b 1))))))
         ;; Ported builtin vocab -> <base>/vs/builtins/<name>.vs.
         (let [vocab (js/Object.)]
-          (do (aset vocab "clojure.string" "string")
-              (aset vocab "clojure.walk" "walk")
-              (aset vocab "clojure.set" "set")
-              (aset vocab "clojure.pprint" "pprint")
-              (aset vocab "valuescript.inspect" "inspect")
-              (let [v (aget vocab nsName)]
+          (do (vs.core/aset vocab "clojure.string" "string")
+              (vs.core/aset vocab "clojure.walk" "walk")
+              (vs.core/aset vocab "clojure.set" "set")
+              (vs.core/aset vocab "clojure.pprint" "pprint")
+              (vs.core/aset vocab "valuescript.inspect" "inspect")
+              (let [v (vs.core/aget vocab nsName)]
                 (if (js/Boolean v)
                   (loop [b 0]
                     (if (< b bn)
                       (do (.push candidates
-                                 (str (aget basePaths b) "/vs/builtins/" v ".vs"))
+                                 (str (vs.core/aget basePaths b) "/vs/builtins/" v ".vs"))
                           (recur (+ b 1)))))))))
         candidates)))
 
@@ -237,7 +237,7 @@
 (defn- -bl-far-step [S candidates nsName i]
   (if (>= i (.-length candidates))
     (js/Promise.resolve nil)
-    (let [path (aget candidates i)
+    (let [path (vs.core/aget candidates i)
           p (try (js/Promise.resolve ((.-readFile S) path))
               (catch :default _e (js/Promise.resolve nil)))]
       (.then p
@@ -268,10 +268,10 @@
           n (.-length ks)]
       (loop [i 0]
         (if (< i n)
-          (do (let [key (aget ks i)]
+          (do (let [key (vs.core/aget ks i)]
                 (if (.startsWith key prefix)
-                  (aset $ns (str targetPrefix (.slice key (.-length prefix)))
-                        (aget $ns key))))
+                  (vs.core/aset $ns (str targetPrefix (.slice key (.-length prefix)))
+                        (vs.core/aget $ns key))))
               (recur (+ i 1))))))))
 
 ;; ── require — sequential deps as an index-carrying step chain ────
@@ -279,7 +279,7 @@
 (defn- -bl-deps-step [S deps runtime i]
   (if (>= i (.-length deps))
     (js/Promise.resolve nil)
-    (.then (-bl-require S (aget deps i) runtime)
+    (.then (-bl-require S (vs.core/aget deps i) runtime)
            (fn [_r] (-bl-deps-step S deps runtime (+ i 1))))))
 
 ;; the precompiled fast path: walk .vs candidates through
@@ -287,7 +287,7 @@
 (defn- -bl-pre-step [S candidates nsName runtime i]
   (if (>= i (.-length candidates))
     (js/Promise.resolve nil)
-    (let [path (aget candidates i)]
+    (let [path (vs.core/aget candidates i)]
       (if (not (.endsWith path ".vs"))
         (-bl-pre-step S candidates nsName runtime (+ i 1))
         (let [p (try (js/Promise.resolve ((.-importPrecompiled S) path))
@@ -363,16 +363,16 @@
     (let [cleanName (if (< (.charCodeAt nsName 0) 32) (.slice nsName 1) nsName)
           extra (.-extraBuiltins S)
           builtins (.-builtins S)
-          regClean (let [x (aget extra cleanName)] (if (nil? x) (aget builtins cleanName) x))
+          regClean (let [x (vs.core/aget extra cleanName)] (if (nil? x) (vs.core/aget builtins cleanName) x))
           reg (if (nil? regClean)
-                (let [x (aget extra nsName)] (if (nil? x) (aget builtins nsName) x))
+                (let [x (vs.core/aget extra nsName)] (if (nil? x) (vs.core/aget builtins nsName) x))
                 regClean)]
       (if (not (nil? reg))
         (let [req (fn [n rt] (-bl-require S n rt))]
           (.then (js/Promise.resolve (reg runtime req))
                  (fn [_r]
-                   (let [cleanHit (if (nil? (aget extra cleanName))
-                                    (not (nil? (aget builtins cleanName)))
+                   (let [cleanHit (if (nil? (vs.core/aget extra cleanName))
+                                    (not (nil? (vs.core/aget builtins cleanName)))
                                     true)
                          realName (if cleanHit cleanName nsName)
                          result (js/Object.)]

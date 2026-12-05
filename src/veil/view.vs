@@ -5,7 +5,7 @@
    unrendered content. Scroll events trigger viewport recalculation.
    Replicant diffs the hiccup and patches only changed DOM nodes.
 
-   Phase 5 of the Veil code editor." {:vs/lang true}
+   Phase 5 of the Veil code editor."
   (:require [veil.text :as t]
             [veil.changeset :as cs]
             [veil.selection :as sel]
@@ -15,6 +15,12 @@
             [veil.heightmap :as hm]))
 
 ;; ── Viewport ───────────────────────────────────────────────────────
+
+(defn- css-px
+  "A pixel height as CSS text, printed as the JavaScript number this view was
+   written against printed it: an integral double without its \".0\"."
+  [n]
+  (str (if (and (float? n) (== n (Math/floor n))) (long n) n) "px"))
 
 (defn- render-line
   "Render a single line as hiccup. Returns [:div.veil-line ...]."
@@ -44,13 +50,13 @@
     [:div {:class "veil-editor"}
       [:div {:class "veil-scroller"}
         [:div {:class "veil-spacer-top"
-               :style (str "height:" top-px "px")}]
+               :style (str "height:" (css-px top-px))}]
         (into [:div {:class "veil-content"
                      :contenteditable "true"
                      :spellcheck "false"}]
               lines)
         [:div {:class "veil-spacer-bottom"
-               :style (str "height:" (max 0 bot-px) "px")}]]]))
+               :style (str "height:" (css-px (max 0 bot-px)))}]]]))
 
 (defn render-gutter
   "Render line number gutter for the viewport."

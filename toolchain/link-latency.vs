@@ -3,7 +3,7 @@
      vs-aot --host --inherit-env --dir /::/ link-latency.wasm --root <tree> --embed <vs-embed> --work <dir> [opts]
      vs-aot --host --inherit-env --dir /::/ link-latency.wasm time --runs <k> --label <l> [--cwd d] [--log p] -- <argv…>
    The measurement, its options, cases and rows: vs.toolchain.link-latency-run. The gate as a named check, its bar a
-   parameter: toolchain/check-link-latency.vs." {:vs/lang true}
+   parameter: toolchain/check-link-latency.vs."
   (:require [vs.toolchain.link-latency-run :as run]))
 
 (let [code (try (let [a (vec *command-line-args*)]

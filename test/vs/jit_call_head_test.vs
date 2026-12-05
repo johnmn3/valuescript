@@ -1,4 +1,4 @@
-(ns vs.jit-backend-call-head-test {:vs/lang true}
+(ns vs.jit-backend-call-head-test
   (:require [clojure.test :refer [deftest is testing]]))
 
 ;; L12 C3 (JIT-04) — a non-callable value in call position throws Clojure's error on every leg.
@@ -32,5 +32,5 @@
 
 (let [r (deref *test-results*)]
   (println (str "\njit-backend-call-head-test: "
-               (aget r ":pass") " passed, "
-               (aget r ":fail") " failed")))
+               (vs.core/aget r ":pass") " passed, "
+               (vs.core/aget r ":fail") " failed")))

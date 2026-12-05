@@ -45,10 +45,12 @@
 ;; Fields are tab-separated, `\`, tab, newline and return escaped. Byte offsets are UTF-8 bytes (vs.cst's); line and
 ;; col are the JS twin's (_locOfByte: col in UTF-16 units).
 ;;
-;; Library code is in a vs.* namespace: `count` and the string legs (.slice .indexOf .charCodeAt, str/index-of) work
-;; in BYTES here (src-phase0-compiled-cst.md §1). Thread-safety: no module-level mutable state; a
-;; registry is a value made by make-registry and passed to every function.
-(ns vs.src-api {:vs/lang true}
+;; Every offset here is a BYTE offset (src-phase0-compiled-cst.md §1), read with the byte-exact legs: .-length .slice
+;; .charCodeAt, -find (the runtime's byte search) and -last-byte — `count`, `subs` and str/index-of read characters in
+;; this namespace, so they are kept off the sources. The arrays are the language's (vs.core/make-array, aget, aset,
+;; alength, conj!). Thread-safety: no module-level mutable state; a registry is a value made by make-registry and
+;; passed to every function.
+(ns vs.src-api
   (:require [clojure.string :as str]
             [vs.cst :as cst]
             [vs.vsfmt :as fmt]
@@ -59,14 +61,41 @@
 
 (defn -join [parts] (apply str parts))
 
+(defn -find
+  "the byte index of the first x in s at or after byte `from` (0), nil when there is none — the runtime's byte search"
+  ([s x] (-find s x 0))
+  ([s x from] (if (> (+ from (.-length x)) (.-length s)) nil (__vs-rt-str-find s x from))))
+
+(defn -last-byte
+  "the byte index of the last byte b in s, or -1"
+  [s b]
+  (loop [i (dec (.-length s))] (cond (< i 0) -1 (= b (.charCodeAt s i)) i :else (recur (dec i)))))
+
+(def -lower-letters "abcdefghijklmnopqrstuvwxyz")
+
+(defn -ascii-lower
+  "s with its ASCII capitals lowered, every other byte kept (so a byte offset into it is one into s)"
+  [s]
+  (let [n (.-length s)
+        out (vs.core/make-array 0)]
+    (loop [i 0 run 0]
+      (if (>= i n)
+        (if (= run 0) s (do (vs.core/conj! out (.slice s run n)) (-join out)))
+        (let [c (.charCodeAt s i)]
+          (if (and (>= c 65) (<= c 90))
+            (do (vs.core/conj! out (.slice s run i))
+                (vs.core/conj! out (.slice -lower-letters (- c 65) (- c 64)))
+                (recur (inc i) (inc i)))
+            (recur (inc i) run)))))))
+
 (defn -join-sep
   "the strings of a seqable joined with sep"
   [sep xs]
-  (let [out (make-array 0)]
+  (let [out (vs.core/make-array 0)]
     (loop [s (seq xs) first? true]
       (if s
-        (do (if first? nil (conj! out sep))
-            (conj! out (str (first s)))
+        (do (if first? nil (vs.core/conj! out sep))
+            (vs.core/conj! out (str (first s)))
             (recur (next s) false))
         (-join out)))))
 
@@ -75,7 +104,7 @@
   [v]
   (cond (nil? v) false
         (= v false) false
-        (number? v) (if (NaN? v) false (not (= v 0)))
+        (number? v) (if (NaN? v) false (not (== v 0)))
         (string? v) (> (.-length v) 0)
         :else true))
 
@@ -89,48 +118,48 @@
 (defn -esc
   "a field for an index row: backslash, tab, newline and return escaped"
   [s]
-  (if (and (nil? (str/index-of s "\\")) (nil? (str/index-of s "\t"))
-           (nil? (str/index-of s "\n")) (nil? (str/index-of s "\r")))
+  (if (and (nil? (-find s "\\")) (nil? (-find s "\t"))
+           (nil? (-find s "\n")) (nil? (-find s "\r")))
     s
-    (let [out (make-array 0) n (.-length s)]
+    (let [out (vs.core/make-array 0) n (.-length s)]
       (loop [i 0 run 0]
         (if (>= i n)
-          (do (conj! out (.slice s run n)) (-join out))
+          (do (vs.core/conj! out (.slice s run n)) (-join out))
           (let [c (.charCodeAt s i)
                 rep (cond (= c 92) "\\\\" (= c 9) "\\t" (= c 10) "\\n" (= c 13) "\\r" :else nil)]
             (if (nil? rep)
               (recur (inc i) run)
-              (do (conj! out (.slice s run i))
-                  (conj! out rep)
+              (do (vs.core/conj! out (.slice s run i))
+                  (vs.core/conj! out rep)
                   (recur (inc i) (inc i))))))))))
 
 (defn -unesc
   "-esc undone"
   [s]
-  (if (nil? (str/index-of s "\\"))
+  (if (nil? (-find s "\\"))
     s
-    (let [out (make-array 0) n (.-length s)]
+    (let [out (vs.core/make-array 0) n (.-length s)]
       (loop [i 0 run 0]
         (if (>= i n)
-          (do (conj! out (.slice s run n)) (-join out))
+          (do (vs.core/conj! out (.slice s run n)) (-join out))
           (if (= (.charCodeAt s i) 92)
             (let [e (if (< (inc i) n) (.charCodeAt s (inc i)) 92)]
-              (conj! out (.slice s run i))
-              (conj! out (cond (= e 116) "\t" (= e 110) "\n" (= e 114) "\r" :else "\\"))
+              (vs.core/conj! out (.slice s run i))
+              (vs.core/conj! out (cond (= e 116) "\t" (= e 110) "\n" (= e 114) "\r" :else "\\"))
               (recur (+ i 2) (+ i 2)))
             (recur (inc i) run)))))))
 
 (defn -fields
   "the tab-separated fields of a line, an array of strings"
   [line]
-  (let [out (make-array 0) n (.-length line)]
+  (let [out (vs.core/make-array 0) n (.-length line)]
     (loop [i 0]
-      (let [j (str/index-of line "\t" i)]
+      (let [j (-find line "\t" i)]
         (if (nil? j)
-          (do (conj! out (.slice line i n)) out)
-          (do (conj! out (.slice line i j)) (recur (inc j))))))))
+          (do (vs.core/conj! out (.slice line i n)) out)
+          (do (vs.core/conj! out (.slice line i j)) (recur (inc j))))))))
 
-(defn -field [fs i] (if (< i (alength fs)) (aget fs i) ""))
+(defn -field [fs i] (if (< i (vs.core/alength fs)) (vs.core/aget fs i) ""))
 
 (defn -int
   "the decimal integer a string spells (an optional leading -), nil for anything else"
@@ -156,7 +185,7 @@
     (loop [i 0 out []]
       (if (>= i n)
         out
-        (let [j (or (str/index-of s " " i) n)
+        (let [j (or (-find s " " i) n)
               v (-int (.slice s i j))]
           (recur (inc j) (if (nil? v) out (conj out v))))))))
 
@@ -166,12 +195,12 @@
   "an int32 as 8 lowercase hex digits (its unsigned value)"
   [x]
   (let [u (if (< x 0) (+ x 4294967296) x)
-        out (make-array 8)]
+        out (vs.core/make-array 8)]
     (loop [i 7 v u]
       (if (< i 0)
         (-join out)
         (let [d (rem v 16)]
-          (aset out i (.slice -hex-digits d (inc d)))
+          (vs.core/aset out i (.slice -hex-digits d (inc d)))
           (recur (dec i) (quot v 16)))))))
 
 (defn content-hash
@@ -182,7 +211,7 @@
     (loop [i 0 a 0 b 0]
       (if (< i n)
         (let [c (.charCodeAt s i)]
-          (recur (inc i) (bit-or (+ (* a 31) c) 0) (bit-or (+ (* b 131) c 7) 0)))
+          (recur (inc i) (bit-and (+ (* a 31) c) 0xffffffff) (bit-and (+ (* b 131) c 7) 0xffffffff)))
         (str (-hex8 a) (-hex8 b))))))
 
 (defn -u16-units
@@ -226,15 +255,15 @@
 ;; ── paths ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn -path-segs [p]
-  (let [out (make-array 0) n (.-length p)]
+  (let [out (vs.core/make-array 0) n (.-length p)]
     (loop [i 0]
       (if (>= i n)
         out
-        (let [j (or (str/index-of p "/" i) n)
+        (let [j (or (-find p "/" i) n)
               s (.slice p i j)]
           (cond (or (= s "") (= s ".")) nil
-                (= s "..") (if (> (alength out) 0) (pop! out) nil)
-                :else (conj! out s))
+                (= s "..") (if (> (vs.core/alength out) 0) (vs.core/pop! out) nil)
+                :else (vs.core/conj! out s))
           (recur (inc j)))))))
 
 (defn norm-path
@@ -251,30 +280,30 @@
   "Node's path.relative(from, to) over absolute paths"
   [from to]
   (let [a (-path-segs from) b (-path-segs to)
-        na (alength a) nb (alength b)
-        k (loop [i 0] (if (and (< i na) (< i nb) (= (aget a i) (aget b i))) (recur (inc i)) i))
-        out (make-array 0)]
-    (loop [i k] (if (< i na) (do (conj! out "..") (recur (inc i))) nil))
-    (loop [i k] (if (< i nb) (do (conj! out (aget b i)) (recur (inc i))) nil))
+        na (vs.core/alength a) nb (vs.core/alength b)
+        k (loop [i 0] (if (and (< i na) (< i nb) (= (vs.core/aget a i) (vs.core/aget b i))) (recur (inc i)) i))
+        out (vs.core/make-array 0)]
+    (loop [i k] (if (< i na) (do (vs.core/conj! out "..") (recur (inc i))) nil))
+    (loop [i k] (if (< i nb) (do (vs.core/conj! out (vs.core/aget b i)) (recur (inc i))) nil))
     (-join-sep "/" out)))
 
 (defn -dirname [p]
-  (let [i (.lastIndexOf p "/")] (cond (< i 0) "." (= i 0) "/" :else (.slice p 0 i))))
+  (let [i (-last-byte p 47)] (cond (< i 0) "." (= i 0) "/" :else (.slice p 0 i))))
 
 (defn -basename [p]
-  (let [i (.lastIndexOf p "/")] (if (< i 0) p (.slice p (inc i)))))
+  (let [i (-last-byte p 47)] (if (< i 0) p (.slice p (inc i)))))
 
 (defn extname
   "Node's path.extname: the last .suffix of the basename ('' when none, or a leading dot only)"
   [p]
-  (let [b (-basename p) i (.lastIndexOf b ".")] (if (<= i 0) "" (.slice b i))))
+  (let [b (-basename p) i (-last-byte b 46)] (if (<= i 0) "" (.slice b i))))
 
 (def clojure-extensions [".vs" ".cljc" ".clj" ".cljs" ".edn"])
 
 (defn clojure-file?
   "does the path name a Clojure-family file — the files vs.cst's grammar reads (src_cmd.js CLJ_EXTS)"
   [p]
-  (let [e (str/lower-case (extname p))]
+  (let [e (-ascii-lower (extname p))]
     (some (fn [x] (= x e)) clojure-extensions)))
 
 (def script-extensions
@@ -283,7 +312,7 @@
   [".js" ".mjs" ".cjs" ".jsx" ".ts" ".mts" ".cts" ".tsx"])
 
 (defn script-file? [p]
-  (let [e (str/lower-case (extname p))]
+  (let [e (-ascii-lower (extname p))]
     (some (fn [x] (= x e)) script-extensions)))
 
 ;; ── the file system (java.io.File's host layer: one WASI call each, errno as a number) ─────────────────────────────
@@ -366,7 +395,7 @@
   (let [s (stat p)]
     (cond
       (nil? s) nil
-      (= 4 (:type s)) (if (clojure-file? p) (conj! out p) nil)
+      (= 4 (:type s)) (if (clojure-file? p) (vs.core/conj! out p) nil)
       (= 3 (:type s))
       (doseq [nm (or (list-dir p) [])]
         ;; dotfiles and node_modules skipped, as src_cmd.js's _collectFiles skipped them
@@ -379,7 +408,7 @@
   "the Clojure-family files under the absolute paths (files or directories, walked recursively, dotfiles and
    node_modules skipped), each once, in path order"
   [paths]
-  (let [out (make-array 0)]
+  (let [out (vs.core/make-array 0)]
     (doseq [p paths] (-walk-into! p out))
     (vec (distinct (vec out)))))
 
@@ -388,22 +417,22 @@
 ;; The line/col cursor: [byte line col] over a source, moved forward only (_locOfByte's count: a newline starts a
 ;; line, every other character advances col by its UTF-16 length).
 (defn -pos-new []
-  (let [a (make-array 3)] (aset a 0 0) (aset a 1 1) (aset a 2 1) a))
+  (let [a (vs.core/make-array 3)] (vs.core/aset a 0 0) (vs.core/aset a 1 1) (vs.core/aset a 2 1) a))
 
 (defn -pos-advance! [pos src target]
   (let [n (.-length src) t (if (> target n) n target)]
-    (loop [i (aget pos 0) line (aget pos 1) col (aget pos 2)]
+    (loop [i (vs.core/aget pos 0) line (vs.core/aget pos 1) col (vs.core/aget pos 2)]
       (if (< i t)
         (let [b (.charCodeAt src i)]
           (if (= b 10)
             (recur (inc i) (inc line) 1)
             (recur (inc i) line (+ col (-u16-units b)))))
-        (do (aset pos 0 i) (aset pos 1 line) (aset pos 2 col) pos)))))
+        (do (vs.core/aset pos 0 i) (vs.core/aset pos 1 line) (vs.core/aset pos 2 col) pos)))))
 
 (defn line-col
   "[line col] of byte offset `off` in src (_locOfByte)"
   [src off]
-  (let [pos (-pos-advance! (-pos-new) src off)] [(aget pos 1) (aget pos 2)]))
+  (let [pos (-pos-advance! (-pos-new) src off)] [(vs.core/aget pos 1) (vs.core/aget pos 2)]))
 
 (def -fn-heads ["defn" "defn-" "defmacro"])
 
@@ -418,11 +447,11 @@
   "[arity doc] of a fn def's forms (overviewOfEntries): arity \"~\" (none), \"N\" (a vector), or \"a b c\" (one per
    arity list); doc the first string before it, quotes stripped, or nil"
   [forms]
-  (let [n (alength forms)]
+  (let [n (vs.core/alength forms)]
     (loop [i 2 doc nil]
       (if (>= i n)
         ["~" doc]
-        (let [f (aget forms i)
+        (let [f (vs.core/aget forms i)
               ft (cst/cst-type f)
               doc (if (and (= ft "string") (nil? doc))
                     (let [v (-or-raw f)] (-strip-quotes (if (nil? v) "" (str v))))
@@ -431,11 +460,11 @@
             (= ft "vector") [(str (cst/form-count f)) doc]
             (= ft "list")
             [(-join-sep " " (keep (fn [j]
-                                    (let [fj (aget forms j)]
+                                    (let [fj (vs.core/aget forms j)]
                                       (if (= (cst/cst-type fj) "list")
                                         (let [inner (cst/collect-form-children fj)]
-                                          (if (and (> (alength inner) 0) (= (cst/cst-type (aget inner 0)) "vector"))
-                                            (cst/form-count (aget inner 0))
+                                          (if (and (> (vs.core/alength inner) 0) (= (cst/cst-type (vs.core/aget inner 0)) "vector"))
+                                            (cst/form-count (vs.core/aget inner 0))
                                             nil))
                                         nil)))
                                   (range i n)))
@@ -448,19 +477,19 @@
   [out child line]
   (if (and (= (cst/cst-type child) "list") (cst/cst-has-children child))
     (let [forms (cst/collect-form-children child)]
-      (if (and (>= (alength forms) 2) (= (cst/cst-type (aget forms 0)) "symbol"))
-        (let [head (-or-raw (aget forms 0))
-              label (-or-raw (cst/unwrap-meta (aget forms 1)))]
+      (if (and (>= (vs.core/alength forms) 2) (= (cst/cst-type (vs.core/aget forms 0)) "symbol"))
+        (let [head (-or-raw (vs.core/aget forms 0))
+              label (-or-raw (cst/unwrap-meta (vs.core/aget forms 1)))]
           (if (and (string? head) (string? label))
             (let [ad (if (some (fn [h] (= h head)) -fn-heads) (-arity-doc forms) ["~" nil])]
-              (conj! out "F\t") (conj! out (-esc head)) (conj! out "\t") (conj! out (-esc label))
-              (conj! out (if (cst/is-def-head head) "\t1\t" "\t0\t"))
-              (conj! out (str (cst/cst-start-byte child))) (conj! out "\t")
-              (conj! out (str (cst/cst-end-byte child))) (conj! out "\t")
-              (conj! out (str line)) (conj! out "\t")
-              (conj! out (nth ad 0)) (conj! out "\t")
-              (conj! out (let [d (nth ad 1)] (if (nil? d) "~" (-esc d))))
-              (conj! out "\n"))
+              (vs.core/conj! out "F\t") (vs.core/conj! out (-esc head)) (vs.core/conj! out "\t") (vs.core/conj! out (-esc label))
+              (vs.core/conj! out (if (cst/is-def-head head) "\t1\t" "\t0\t"))
+              (vs.core/conj! out (str (cst/cst-start-byte child))) (vs.core/conj! out "\t")
+              (vs.core/conj! out (str (cst/cst-end-byte child))) (vs.core/conj! out "\t")
+              (vs.core/conj! out (str line)) (vs.core/conj! out "\t")
+              (vs.core/conj! out (nth ad 0)) (vs.core/conj! out "\t")
+              (vs.core/conj! out (let [d (nth ad 1)] (if (nil? d) "~" (-esc d))))
+              (vs.core/conj! out "\n"))
             nil)
           label)
         nil))
@@ -473,14 +502,14 @@
     (if (or (= t "symbol") (= t "keyword"))
       (let [sb (cst/cst-start-byte node)]
         (-pos-advance! pos src sb)
-        (conj! out (if (= t "symbol") "N\ts\t" "N\tk\t"))
-        (conj! out (-esc (str (-or-raw node)))) (conj! out "\t")
-        (conj! out (str sb)) (conj! out "\t")
-        (conj! out (str (aget pos 1))) (conj! out "\t")
-        (conj! out (str (aget pos 2)))
+        (vs.core/conj! out (if (= t "symbol") "N\ts\t" "N\tk\t"))
+        (vs.core/conj! out (-esc (str (-or-raw node)))) (vs.core/conj! out "\t")
+        (vs.core/conj! out (str sb)) (vs.core/conj! out "\t")
+        (vs.core/conj! out (str (vs.core/aget pos 1))) (vs.core/conj! out "\t")
+        (vs.core/conj! out (str (vs.core/aget pos 2)))
         (if (nil? cs)
-          (conj! out "\t\t\n")
-          (do (conj! out "\t") (conj! out (str cs)) (conj! out "\t") (conj! out (str ce)) (conj! out "\n"))))
+          (vs.core/conj! out "\t\t\n")
+          (do (vs.core/conj! out "\t") (vs.core/conj! out (str cs)) (vs.core/conj! out "\t") (vs.core/conj! out (str ce)) (vs.core/conj! out "\n"))))
       (let [ch (cst/cst-children node)]
         (if (nil? ch)
           nil
@@ -510,7 +539,7 @@
         (let [c (cst/cst-child-at root i)]
           (if (and (cst/is-form-node c) (= (cst/cst-type c) "list"))
             (let [forms (cst/collect-form-children c)]
-              (if (and (> (alength forms) 0) (= (-or-raw (aget forms 0)) "ns"))
+              (if (and (> (vs.core/alength forms) 0) (= (-or-raw (vs.core/aget forms 0)) "ns"))
                 c
                 (recur (inc i))))
             (recur (inc i))))
@@ -523,29 +552,29 @@
     (if (nil? nf)
       nil
       (let [forms (cst/collect-form-children nf)]
-        (if (> (alength forms) 1)
-          (let [nm (-or-raw (cst/unwrap-meta (aget forms 1)))] (if (string? nm) nm nil))
+        (if (> (vs.core/alength forms) 1)
+          (let [nm (-or-raw (cst/unwrap-meta (vs.core/aget forms 1)))] (if (string? nm) nm nil))
           nil)))))
 
 (defn -require-rows!
   "the R rows of the vectors inside an ns form (_collectAliases: a vector's first form, its :as aliases, :refer)"
   [node out]
   (if (and (= (cst/cst-type node) "vector") (cst/cst-has-children node))
-    (let [vf (cst/collect-form-children node) n (alength vf)]
+    (let [vf (cst/collect-form-children node) n (vs.core/alength vf)]
       (if (> n 0)
-        (let [req (-or-raw (aget vf 0))
-              aliases (make-array 0)
+        (let [req (-or-raw (vs.core/aget vf 0))
+              aliases (vs.core/make-array 0)
               refer (loop [i 1 refer false]
                       (if (< i n)
-                        (let [kw (-or-raw (aget vf i))]
+                        (let [kw (-or-raw (vs.core/aget vf i))]
                           (if (and (or (= kw ":as") (= kw "as")) (< (inc i) n))
-                            (conj! aliases (str (-or-raw (aget vf (inc i)))))
+                            (vs.core/conj! aliases (str (-or-raw (vs.core/aget vf (inc i)))))
                             nil)
                           (recur (inc i) (or refer (= kw ":refer") (= kw "refer"))))
                         refer))]
-          (if (and (string? req) (or (> (alength aliases) 0) refer))
-            (do (conj! out "R\t") (conj! out (-esc req)) (conj! out "\t")
-                (conj! out (-esc (-join-sep " " aliases))) (conj! out (if refer "\t1\n" "\t0\n")))
+          (if (and (string? req) (or (> (vs.core/alength aliases) 0) refer))
+            (do (vs.core/conj! out "R\t") (vs.core/conj! out (-esc req)) (vs.core/conj! out "\t")
+                (vs.core/conj! out (-esc (-join-sep " " aliases))) (vs.core/conj! out (if refer "\t1\n" "\t0\n")))
             nil))
         nil))
     nil)
@@ -558,7 +587,7 @@
 (defn build-index
   "the index rows of a parsed source (the header's R F T N rows), one string"
   [src root]
-  (let [out (make-array 0)
+  (let [out (vs.core/make-array 0)
         pos (-pos-new)
         n (cst/cst-child-count root)
         nf (ns-form root)]
@@ -568,10 +597,10 @@
         (let [child (cst/cst-child-at root i)]
           (if (cst/is-form-node child)
             (do (-pos-advance! pos src (cst/cst-start-byte child))
-                (let [label (-top-row! out child (aget pos 1))]
-                  (conj! out "T\t")
-                  (conj! out (if (nil? label) "" (-esc (str label))))
-                  (conj! out "\n"))
+                (let [label (-top-row! out child (vs.core/aget pos 1))]
+                  (vs.core/conj! out "T\t")
+                  (vs.core/conj! out (if (nil? label) "" (-esc (str label))))
+                  (vs.core/conj! out "\n"))
                 (-walk-names! child nil nil out pos src))
             nil)
           (recur (inc i)))
@@ -580,7 +609,7 @@
 (defn -line-end
   "the index of the newline ending the line at byte i (the length when it is the last)"
   [s i]
-  (let [j (str/index-of s "\n" i)] (if (nil? j) (.-length s) j)))
+  (let [j (-find s "\n" i)] (if (nil? j) (.-length s) j)))
 
 (defn -line-start
   "the index of the first byte of the line holding byte p"
@@ -648,21 +677,21 @@
 (defn -entry-text
   "an entry as its on-disk text: the header lines, then I and the index rows when it has them"
   [e]
-  (let [out (make-array 0)
+  (let [out (vs.core/make-array 0)
         sig (:sig e)]
-    (conj! out "vs-src-entry 2\npath\t") (conj! out (-esc (:file e)))
-    (conj! out "\nns\t") (conj! out (-esc (or (:ns e) "")))
-    (conj! out "\nversion\t") (conj! out (str (:version e)))
-    (conj! out "\nsig\t") (conj! out (str (nth sig 0))) (conj! out "\t") (conj! out (str (nth sig 1)))
-    (conj! out "\t") (conj! out (nth sig 2))
-    (conj! out "\nundo\t") (conj! out (-join-sep " " (:undo e)))
-    (conj! out "\nkeep\t") (conj! out (if (:keep e) "1" "0"))
-    (conj! out "\ncause\t") (conj! out (-esc (or (:cause e) "")))
-    (conj! out "\nat\t") (conj! out (str (or (:at e) 0)))
-    (conj! out "\ndirty\t") (conj! out (if (:dirty e) "1" "0"))
-    (conj! out "\nbhash\t") (conj! out (or (:bhash e) ""))
-    (conj! out "\n")
-    (if (nil? (:index e)) nil (do (conj! out "I\n") (conj! out (:index e))))
+    (vs.core/conj! out "vs-src-entry 2\npath\t") (vs.core/conj! out (-esc (:file e)))
+    (vs.core/conj! out "\nns\t") (vs.core/conj! out (-esc (or (:ns e) "")))
+    (vs.core/conj! out "\nversion\t") (vs.core/conj! out (str (:version e)))
+    (vs.core/conj! out "\nsig\t") (vs.core/conj! out (str (nth sig 0))) (vs.core/conj! out "\t") (vs.core/conj! out (str (nth sig 1)))
+    (vs.core/conj! out "\t") (vs.core/conj! out (nth sig 2))
+    (vs.core/conj! out "\nundo\t") (vs.core/conj! out (-join-sep " " (:undo e)))
+    (vs.core/conj! out "\nkeep\t") (vs.core/conj! out (if (:keep e) "1" "0"))
+    (vs.core/conj! out "\ncause\t") (vs.core/conj! out (-esc (or (:cause e) "")))
+    (vs.core/conj! out "\nat\t") (vs.core/conj! out (str (or (:at e) 0)))
+    (vs.core/conj! out "\ndirty\t") (vs.core/conj! out (if (:dirty e) "1" "0"))
+    (vs.core/conj! out "\nbhash\t") (vs.core/conj! out (or (:bhash e) ""))
+    (vs.core/conj! out "\n")
+    (if (nil? (:index e)) nil (do (vs.core/conj! out "I\n") (vs.core/conj! out (:index e))))
     (-join out)))
 
 (defn -parse-entry
@@ -674,11 +703,11 @@
       (loop [i 15 e {}]
         (if (>= i n)
           e
-          (let [j (or (str/index-of text "\n" i) n)
+          (let [j (or (-find text "\n" i) n)
                 line (.slice text i j)]
             (if (= line "I")
               (assoc e :index (.slice text (if (< j n) (inc j) n)))
-              (let [f (-fields line) k (aget f 0)]
+              (let [f (-fields line) k (vs.core/aget f 0)]
                 (recur (inc j)
                        (case k
                          "path" (assoc e :file (-unesc (-field f 1)))
@@ -707,12 +736,12 @@
 (defn -def-table
   "the def heads' rows of an index as a log field: name, start, end per def (unit/record separators)"
   [index]
-  (let [out (make-array 0)]
+  (let [out (vs.core/make-array 0)]
     (each-row index "F"
               (fn [f]
                 (if (= (-field f 2) "1")
-                  (do (conj! out (-field f 1)) (conj! out "\u001f") (conj! out (-field f 3))
-                      (conj! out "\u001f") (conj! out (-field f 4)) (conj! out "\u001e"))
+                  (do (vs.core/conj! out (-field f 1)) (vs.core/conj! out "\u001f") (vs.core/conj! out (-field f 3))
+                      (vs.core/conj! out "\u001f") (vs.core/conj! out (-field f 4)) (vs.core/conj! out "\u001e"))
                   nil)))
     (-join out)))
 
@@ -958,7 +987,7 @@
 (defn -eol
   "the line ending of a source: \\r\\n when its first break is one, else \\n"
   [src]
-  (let [i (str/index-of src "\n")]
+  (let [i (-find src "\n")]
     (if (and (not (nil? i)) (> i 0) (= 13 (.charCodeAt src (dec i)))) "\r\n" "\n")))
 
 (defn -joined-byte?
@@ -1001,34 +1030,34 @@
 (defn form-rows
   "the F rows of an entry's index: arrays [head name def? start end line arity doc], in source order"
   [reg key]
-  (let [out (make-array 0)]
+  (let [out (vs.core/make-array 0)]
     (each-row (:index (entry reg key)) "F"
               (fn [f]
-                (let [r (make-array 8)]
-                  (aset r 0 (-unesc (-field f 0)))
-                  (aset r 1 (-unesc (-field f 1)))
-                  (aset r 2 (= (-field f 2) "1"))
-                  (aset r 3 (-int (-field f 3)))
-                  (aset r 4 (-int (-field f 4)))
-                  (aset r 5 (-int (-field f 5)))
-                  (aset r 6 (-field f 6))
-                  (aset r 7 (let [d (-field f 7)] (if (= d "~") nil (-unesc d))))
-                  (conj! out r))))
+                (let [r (vs.core/make-array 8)]
+                  (vs.core/aset r 0 (-unesc (-field f 0)))
+                  (vs.core/aset r 1 (-unesc (-field f 1)))
+                  (vs.core/aset r 2 (= (-field f 2) "1"))
+                  (vs.core/aset r 3 (-int (-field f 3)))
+                  (vs.core/aset r 4 (-int (-field f 4)))
+                  (vs.core/aset r 5 (-int (-field f 5)))
+                  (vs.core/aset r 6 (-field f 6))
+                  (vs.core/aset r 7 (let [d (-field f 7)] (if (= d "~") nil (-unesc d))))
+                  (vs.core/conj! out r))))
     out))
 
 (defn list-defs
   "the def names of an entry, in source order (vs.cst/list-defs over the index)"
   [reg key]
   (let [rows (form-rows reg key)]
-    (vec (keep (fn [r] (if (aget r 2) (aget r 1) nil)) (vec rows)))))
+    (vec (keep (fn [r] (if (vs.core/aget r 2) (vs.core/aget r 1) nil)) (vec rows)))))
 
 (defn find-def-row
   "the F row of def `nm` in an entry, or nil"
   [reg key nm]
-  (let [rows (form-rows reg key) n (alength rows)]
+  (let [rows (form-rows reg key) n (vs.core/alength rows)]
     (loop [i 0]
       (if (< i n)
-        (let [r (aget rows i)] (if (and (aget r 2) (= (aget r 1) nm)) r (recur (inc i))))
+        (let [r (vs.core/aget rows i)] (if (and (vs.core/aget r 2) (= (vs.core/aget r 1) nm)) r (recur (inc i))))
         nil))))
 
 (defn path-str
@@ -1053,7 +1082,7 @@
   "the source text of def `nm`, or nil"
   [reg key nm]
   (let [row (find-def-row reg key nm)]
-    (if (nil? row) nil (.slice (entry-source reg key) (aget row 3) (aget row 4)))))
+    (if (nil? row) nil (.slice (entry-source reg key) (vs.core/aget row 3) (vs.core/aget row 4)))))
 
 (defn read-raw-at
   "the source of def `nm`, or of the node at `path` inside it, untrimmed (readRawAt); throws when either is missing"
@@ -1089,11 +1118,11 @@
 (defn ns-text
   "the source of the entry's ns form (its buffer's), or nil"
   [reg key]
-  (let [rows (form-rows reg key) n (alength rows)]
+  (let [rows (form-rows reg key) n (vs.core/alength rows)]
     (loop [i 0]
       (if (< i n)
-        (let [r (aget rows i)]
-          (if (= (aget r 0) "ns") (.slice (entry-source reg key) (aget r 3) (aget r 4)) (recur (inc i))))
+        (let [r (vs.core/aget rows i)]
+          (if (= (vs.core/aget r 0) "ns") (.slice (entry-source reg key) (vs.core/aget r 3) (vs.core/aget r 4)) (recur (inc i))))
         nil))))
 
 (defn eval-text
@@ -1268,10 +1297,10 @@
   [src]
   (let [root (cst/parse src)
         forms (cst/collect-form-children root)
-        n (alength forms)]
+        n (vs.core/alength forms)]
     (cond (= n 0) (throw (ex-info "src! fragment contained no form" {}))
           (> n 1) (throw (ex-info (str "src! fragment must be a single form, got " n) {}))
-          :else (aget forms 0))))
+          :else (vs.core/aget forms 0))))
 
 (defn format-form
   "one top-level form's text, canonically formatted (vs.vsfmt/format-string, its trailing newline dropped)"
@@ -1282,7 +1311,7 @@
   "the ancestor chain of `path` inside node (_resolveEditChain): an array of [parent child-index key-child-index]
    steps (key-child-index: the keyword's index for a map-key segment, else -1), nil when the path does not resolve"
   [node path]
-  (let [chain (make-array 0)]
+  (let [chain (vs.core/make-array 0)]
     (loop [cur node ps (seq path)]
       (if (nil? ps)
         chain
@@ -1302,15 +1331,15 @@
                               -1))]
                   (if (< hit 0)
                     nil
-                    (do (conj! chain [cur hit -1]) (recur (cst/children-at ch hit) (next ps)))))
+                    (do (vs.core/conj! chain [cur hit -1]) (recur (cst/children-at ch hit) (next ps)))))
                 (string? seg)
-                (let [idx (make-array 0)]
-                  (loop [i 0] (if (< i n) (do (if (cst/is-form-node (cst/children-at ch i)) (conj! idx i) nil)
+                (let [idx (vs.core/make-array 0)]
+                  (loop [i 0] (if (< i n) (do (if (cst/is-form-node (cst/children-at ch i)) (vs.core/conj! idx i) nil)
                                               (recur (inc i))) nil))
-                  (let [m (alength idx)
+                  (let [m (vs.core/alength idx)
                         hit (loop [fi 0]
                               (if (< fi (dec m))
-                                (let [kn (cst/children-at ch (aget idx fi))]
+                                (let [kn (cst/children-at ch (vs.core/aget idx fi))]
                                   (if (and (= (cst/cst-type kn) "keyword")
                                            (or (= (cst/cst-value kn) seg) (= (cst/cst-raw kn) seg)))
                                     fi
@@ -1318,12 +1347,12 @@
                                 -1))]
                     (if (< hit 0)
                       nil
-                      (do (conj! chain [cur (aget idx (inc hit)) (aget idx hit)])
-                          (recur (cst/children-at ch (aget idx (inc hit))) (next ps))))))
+                      (do (vs.core/conj! chain [cur (vs.core/aget idx (inc hit)) (vs.core/aget idx hit)])
+                          (recur (cst/children-at ch (vs.core/aget idx (inc hit))) (next ps))))))
                 :else nil))))))))
 
 (defn -ws-has-newline? [n]
-  (and (= (cst/cst-type n) "ws") (not (nil? (str/index-of (or (cst/cst-raw n) "") "\n")))))
+  (and (= (cst/cst-type n) "ws") (not (nil? (-find (or (cst/cst-raw n) "") "\n")))))
 
 (defn -removal-end
   "the children index a removal of the node at index i ends before: past the whitespace after it on its line, a
@@ -1353,7 +1382,7 @@
                                      (or (= t "ws") (= t "newline") (= t "comma"))))
                     (recur (dec s))
                     s)))]
-    (cst/cst-splice-children parent start (- end start) (make-array 0))))
+    (cst/cst-splice-children parent start (- end start) (vs.core/make-array 0))))
 
 (defn -splice-def
   "src with bytes [start, end) replaced by text"
@@ -1368,7 +1397,7 @@
         e1 (loop [j end] (if (and (< j n) (let [b (.charCodeAt src j)] (or (= b 32) (= b 9) (= b 44) (= b 13))))
                            (recur (inc j)) j))
         e2 (if (and (< e1 n) (= (.charCodeAt src e1) 59))
-             (or (str/index-of src "\n" e1) n)
+             (or (-find src "\n" e1) n)
              e1)
         e3 (loop [j e2] (if (and (< j n) (-ws-byte? (.charCodeAt src j))) (recur (inc j)) j))]
     (if (>= e3 n)
@@ -1388,7 +1417,7 @@
   (if (= (cst/cst-type n) "newline")
     1
     (let [s (str (or (cst/cst-raw n) ""))
-          k (count s)]
+          k (.-length s)]
       (loop [i 0
              c 0]
         (if (< i k) (recur (inc i) (if (= (.charCodeAt s i) 10) (inc c) c)) c)))))
@@ -1430,7 +1459,7 @@
                          (str out
                               (or (cst/cst-raw (cst/cst-child-at parent i)) "")))
                   out))
-            k (.lastIndexOf s "\n")]
+            k (-last-byte s 10)]
         (if (< k 0) s (.slice s (inc k)))))))
 
 (def -splice-limit 262144)
@@ -1597,15 +1626,15 @@
     (if (nil? r)
       nil
       (let [[i0 c most] r
-            out (make-array 0)]
+            out (vs.core/make-array 0)]
         (loop [i i0
                k 0]
           (let [j (-skip-trivia s i b)]
             (if (or (>= j b) (= k most) (and (> c 0) (= (.charCodeAt s j) c)))
               out
               (let [x (-node-end s j b)]
-                (conj! out j)
-                (conj! out x)
+                (vs.core/conj! out j)
+                (vs.core/conj! out x)
                 (recur x (inc k))))))))))
 
 (defn -path-span
@@ -1623,25 +1652,25 @@
             seg (first ps)]
         (if (nil? kids)
           nil
-          (let [n (quot (alength kids) 2)
+          (let [n (quot (vs.core/alength kids) 2)
                 from (fn [k]
                        (if (= k 0)
                          (first (-kids-at s a b))
-                         (aget kids (dec (* 2 k)))))]
+                         (vs.core/aget kids (dec (* 2 k)))))]
             (cond
               (integer? seg)
               (if (and (>= seg 0) (< seg n))
-                (recur (aget kids (* 2 seg)) (aget kids (inc (* 2 seg)))
+                (recur (vs.core/aget kids (* 2 seg)) (vs.core/aget kids (inc (* 2 seg)))
                        (from seg) (next ps))
                 nil)
               (string? seg)
               (let [hit (loop [k 0]
                           (if (< k (dec n))
                             (let [kn (cst/form-at (cst/parse (.slice s
-                                                                     (aget kids
+                                                                     (vs.core/aget kids
                                                                            (* 2
                                                                               k))
-                                                                     (aget kids
+                                                                     (vs.core/aget kids
                                                                            (inc (*
                                                                                   2
                                                                                   k)))))
@@ -1654,8 +1683,8 @@
                             -1))]
                 (if (< hit 0)
                   nil
-                  (recur (aget kids (* 2 (inc hit)))
-                         (aget kids (inc (* 2 (inc hit)))) (from (inc hit))
+                  (recur (vs.core/aget kids (* 2 (inc hit)))
+                         (vs.core/aget kids (inc (* 2 (inc hit)))) (from (inc hit))
                          (next ps))))
               :else nil)))))))
 
@@ -1771,8 +1800,8 @@
       (throw (ex-info (str "src!: def \"" nm "\" not found") {}))
       nil)
     (let [src (entry-source reg key)
-          start (aget row 3)
-          end (aget row 4)
+          start (vs.core/aget row 3)
+          end (vs.core/aget row 4)
           new-full (cond
                      (and (nil? new-src) (empty? path))
                      (-remove-top-level src start end) (empty? path)
@@ -1789,7 +1818,7 @@
                          (throw (ex-info (str "src!: path [" (path-str path)
                                               "] not found in " nm) {}))
                          nil)
-                       (let [[parent idx kidx] (aget chain (dec (alength chain)))]
+                       (let [[parent idx kidx] (vs.core/aget chain (dec (vs.core/alength chain)))]
                          (if (nil? new-src)
                            (-remove-child! parent (if (>= kidx 0) kidx idx) idx)
                            (let [text (-indent-lines new-src
@@ -1797,11 +1826,11 @@
                                  [fr fi noted] (-fragment-lead text)]
                              (if noted
                                (let [at (-comment-run-start parent idx)
-                                     kids (make-array 0)]
+                                     kids (vs.core/make-array 0)]
                                  (loop [i 0]
                                    (if (<= i fi)
                                      (do
-                                       (conj! kids (cst/cst-child-at fr i))
+                                       (vs.core/conj! kids (cst/cst-child-at fr i))
                                        (recur (inc i)))
                                      nil))
                                  (cst/cst-splice-children parent at
@@ -1830,8 +1859,8 @@
           (throw (ex-info (str "src! insert!: anchor def \"" anchor
                                "\" not found") {}))
           nil)
-        (let [start (aget row 3)
-              end (aget row 4)
+        (let [start (vs.core/aget row 3)
+              end (vs.core/aget row 4)
               text (-fragment-text new-src)]
           (commit! reg key
                    (cond
@@ -1841,37 +1870,37 @@
                      (str (.slice src 0 end) "\n\n" text (.slice src end))
                      (or (= position "body-start") (= position "body-end"))
                      (let [d (cst/form-at (cst/parse (.slice src start end)) 0)
-                           kids (make-array 2)]
-                       (aset kids 0 (cst/mk-ws "\n  " d))
-                       (aset kids 1 frag)
+                           kids (vs.core/make-array 2)]
+                       (vs.core/aset kids 0 (cst/mk-ws "\n  " d))
+                       (vs.core/aset kids 1 frag)
                        (if (= position "body-end")
                          (cst/cst-append-children d kids)
-                         (let [forms (make-array 0)
-                               fidx (make-array 0)
+                         (let [forms (vs.core/make-array 0)
+                               fidx (vs.core/make-array 0)
                                n (cst/cst-child-count d)]
                            (loop [i 0]
                              (if (< i n)
                                (do
                                  (if (cst/is-form-node (cst/cst-child-at d i))
                                    (do
-                                     (conj! forms (cst/cst-child-at d i))
-                                     (conj! fidx i))
+                                     (vs.core/conj! forms (cst/cst-child-at d i))
+                                     (vs.core/conj! fidx i))
                                    nil)
                                  (recur (inc i)))
                                nil))
-                           (let [head (str (or (-or-raw (aget forms 0)) ""))
+                           (let [head (str (or (-or-raw (vs.core/aget forms 0)) ""))
                                  fn? (or (= (.indexOf head "defn") 0)
                                          (= (.indexOf head "defmacro") 0))
-                                 at (or (if (and fn? (>= (alength forms) 3))
+                                 at (or (if (and fn? (>= (vs.core/alength forms) 3))
                                           (loop [i 2]
-                                            (if (< i (alength forms))
+                                            (if (< i (vs.core/alength forms))
                                               (if
-                                                (= (cst/cst-type (aget forms i))
+                                                (= (cst/cst-type (vs.core/aget forms i))
                                                    "vector")
-                                                (inc (aget fidx i))
+                                                (inc (vs.core/aget fidx i))
                                                 (recur (inc i)))
                                               nil))
-                                          nil) (inc (aget fidx 1)))]
+                                          nil) (inc (vs.core/aget fidx 1)))]
                              (cst/cst-splice-children d at 0 kids))))
                        (-splice-def src start end
                                     (format-form (cst/cst-to-string d))))
@@ -1901,21 +1930,21 @@
                            position "\"") {})))
     (parse-fragment new-src)
     (let [src (entry-source reg key)
-          start (aget row 3)
-          end (aget row 4)
+          start (vs.core/aget row 3)
+          end (vs.core/aget row 4)
           d (cst/form-at (cst/parse (.slice src start end)) 0)
           chain (-edit-chain d path)]
       (if (nil? chain)
         (throw (ex-info (str "src! insert!: path [" (path-str path)
                              "] not found in " anchor) {}))
         nil)
-      (let [[parent idx _] (aget chain (dec (alength chain)))
+      (let [[parent idx _] (vs.core/aget chain (dec (vs.core/alength chain)))
             ;; the node's indentation: the whitespace on its own line before it
             lead (if (> idx 0) (cst/cst-child-at parent (dec idx)) nil)
             lead-raw (if (and (some? lead) (= (cst/cst-type lead) "ws"))
                        (str (cst/cst-raw lead))
                        "")
-            nl (.lastIndexOf lead-raw "\n")
+            nl (-last-byte lead-raw 10)
             indent (if (>= nl 0) (.slice lead-raw (inc nl)) lead-raw)
             at (if (= position "after")
                  (inc idx)
@@ -1928,22 +1957,22 @@
                                             (str indent l))) lines))
             fr (cst/parse text)
             n (cst/cst-child-count fr)
-            kids (make-array 0)]
+            kids (vs.core/make-array 0)]
         (if (= position "after")
           (do
-            (conj! kids (cst/mk-newline parent))
-            (conj! kids (cst/mk-ws indent parent)))
+            (vs.core/conj! kids (cst/mk-newline parent))
+            (vs.core/conj! kids (cst/mk-ws indent parent)))
           nil)
         (loop [i 0]
           (if (< i n)
             (do
-              (conj! kids (cst/cst-child-at fr i))
+              (vs.core/conj! kids (cst/cst-child-at fr i))
               (recur (inc i)))
             nil))
         (if (= position "before")
           (do
-            (conj! kids (cst/mk-newline parent))
-            (conj! kids (cst/mk-ws indent parent)))
+            (vs.core/conj! kids (cst/mk-newline parent))
+            (vs.core/conj! kids (cst/mk-ws indent parent)))
           nil)
         (cst/cst-splice-children parent at 0 kids)
         (commit! reg key
@@ -1971,30 +2000,30 @@
       p)))
 
 ;; ── names: find / refs / callers / rename ─────────────────────────────────────────────────────────────────────────
-;; The scans read an index in place: str/index-of finds the pattern, the bytes around a hit say whether it is a name
+;; The scans read an index in place: -find finds the pattern, the bytes around a hit say whether it is a name
 ;; row's text, and only a hit's row is sliced — a compiled program frees nothing, and an index row is ~40 bytes, so a
 ;; per-row parse of a project's indexes (vs/src: ~1M rows) does not fit the slab.
 
 (defn -t-positions
   "the start of every T row of an index, in order (an array)"
   [index]
-  (let [out (make-array 0)]
-    (if (= (.indexOf index "T\t") 0) (conj! out 0) nil)
+  (let [out (vs.core/make-array 0)]
+    (if (= (.indexOf index "T\t") 0) (vs.core/conj! out 0) nil)
     (loop [from 0]
-      (let [p (str/index-of index "\nT\t" from)]
-        (if (nil? p) out (do (conj! out (inc p)) (recur (inc p))))))))
+      (let [p (-find index "\nT\t" from)]
+        (if (nil? p) out (do (vs.core/conj! out (inc p)) (recur (inc p))))))))
 
 (defn -label-at
   "the def label of the T row last before byte p (nil when there is none, or it is empty)"
   [index tpos p]
-  (let [k (loop [lo 0 hi (dec (alength tpos)) best -1]
+  (let [k (loop [lo 0 hi (dec (vs.core/alength tpos)) best -1]
             (if (> lo hi)
               best
               (let [mid (quot (+ lo hi) 2)]
-                (if (< (aget tpos mid) p) (recur (inc mid) hi mid) (recur lo (dec mid) best)))))]
+                (if (< (vs.core/aget tpos mid) p) (recur (inc mid) hi mid) (recur lo (dec mid) best)))))]
     (if (< k 0)
       nil
-      (let [st (+ (aget tpos k) 2)
+      (let [st (+ (vs.core/aget tpos k) 2)
             l (.slice index st (-line-end index st))]
         (if (= l "") nil (-unesc l))))))
 
@@ -2011,7 +2040,7 @@
     (if (= bl 0)
       nil
       (loop [from 0]
-        (let [p (str/index-of index bare from)]
+        (let [p (-find index bare from)]
           (if (nil? p)
             nil
             (let [after (+ p bl)
@@ -2022,7 +2051,7 @@
                   (if (and (= (.charCodeAt index rs) 78) (= (.charCodeAt index (+ rs 1)) 9)
                            (= (.charCodeAt index (+ rs 2)) 115) (= (.charCodeAt index (+ rs 3)) 9)
                            (>= p (+ rs 4))
-                           (= (str/index-of index "\t" (+ rs 4)) after))
+                           (= (-find index "\t" (+ rs 4)) after))
                     (do (cond (= p (+ rs 4)) (f rs nil)
                               (= b-before 47) (f rs (let [x (.slice index (+ rs 4) (dec p))] (if (= x "") nil x)))
                               :else nil)
@@ -2059,7 +2088,7 @@
 (defn -scan-refs!
   "calls (f rs fields kind) for every reference to target in entry e (kind :qualified or :bare)"
   [e target f]
-  (let [[tns bare] (let [i (.lastIndexOf target "/")]
+  (let [[tns bare] (let [i (-last-byte target 47)]
                      (if (<= i 0) [nil target] [(.slice target 0 i) (.slice target (inc i))]))
         [aliases refer] (-aliases e tns)]
     (-scan-bare! (:index e) bare
@@ -2071,19 +2100,19 @@
   "calls (f [file line col def match]) for every symbol and keyword of the entries whose text holds pattern, ASCII
    case-insensitively (findInEntries), in entry order then source order"
   [reg keys pattern f]
-  (let [pl (str/lower-case pattern) pn (.-length pl)]
+  (let [pl (-ascii-lower pattern) pn (.-length pl)]
     (doseq [k keys]
       (let [e (entry reg k)
             index (:index e)
-            lc (str/lower-case index)
+            lc (-ascii-lower index)
             tpos (atom nil)]
         (loop [from 0]
-          (let [p (str/index-of lc pl from)]
+          (let [p (-find lc pl from)]
             (if (nil? p)
               nil
               (let [rs (-line-start lc p)]
                 (if (and (= (.charCodeAt lc rs) 110) (= (.charCodeAt lc (+ rs 1)) 9) (>= p (+ rs 4))
-                         (<= (+ p pn) (str/index-of lc "\t" (+ rs 4))))
+                         (<= (+ p pn) (-find lc "\t" (+ rs 4))))
                   (let [fs (-n-fields index rs)]
                     (if (nil? @tpos) (reset! tpos (-t-positions index)) nil)
                     (f [(:file e) (-int (-field fs 3)) (-int (-field fs 4)) (-label-at index @tpos rs)
@@ -2113,7 +2142,7 @@
     (let [e (entry reg k)
           index (:index e)
           tpos (atom nil)
-          hits (make-array 0)]
+          hits (vs.core/make-array 0)]
       ;; [call-start call-end label] per call, in source order; the call form is inside the head symbol's top-level
       ;; form, so its def label is the symbol row's
       (-scan-refs! e target
@@ -2122,25 +2151,25 @@
                        (if (= (-field fs 5) "")
                          nil
                          (do (if (nil? @tpos) (reset! tpos (-t-positions index)) nil)
-                             (conj! hits (-int (-field fs 5)))
-                             (conj! hits (-int (-field fs 6)))
-                             (conj! hits (-label-at index @tpos rs)))))))
-      (if (> (alength hits) 0)
+                             (vs.core/conj! hits (-int (-field fs 5)))
+                             (vs.core/conj! hits (-int (-field fs 6)))
+                             (vs.core/conj! hits (-label-at index @tpos rs)))))))
+      (if (> (vs.core/alength hits) 0)
         (let [src (entry-source reg k)
               pos (-pos-new)]
           (loop [i 0]
-            (if (< i (alength hits))
-              (let [cs (aget hits i)
-                    text (.slice src cs (aget hits (inc i)))]
+            (if (< i (vs.core/alength hits))
+              (let [cs (vs.core/aget hits i)
+                    text (.slice src cs (vs.core/aget hits (inc i)))]
                 (-pos-advance! pos src cs)
-                (f [(:file e) (aget pos 1) (aget pos 2) (aget hits (+ i 2))
+                (f [(:file e) (vs.core/aget pos 1) (vs.core/aget pos 2) (vs.core/aget hits (+ i 2))
                     (if (> (-u16-len text) 80) (str (-u16-prefix text 77) "...") text)])
                 (recur (+ i 3)))
               nil)))
         nil))))
 
 (defn -collect [each reg keys x]
-  (let [out (make-array 0)] (each reg keys x (fn [r] (conj! out r))) (vec out)))
+  (let [out (vs.core/make-array 0)] (each reg keys x (fn [r] (vs.core/conj! out r))) (vec out)))
 
 (defn find-in "find-each's results, a vector" [reg keys pattern] (-collect find-each reg keys pattern))
 (defn refs-in "refs-each's results, a vector" [reg keys target] (-collect refs-each reg keys target))
@@ -2150,33 +2179,33 @@
   "renames target (\"ns/name\") to new-name in every entry: the def and every reference refs finds (renameInEntries),
    an alias or ns qualifier kept. Answers {:renamed n :keys [touched entry keys]}"
   [reg keys target new-name]
-  (let [total (atom 0) touched (make-array 0)]
+  (let [total (atom 0) touched (vs.core/make-array 0)]
     (doseq [k keys]
       (let [e (entry reg k)
-            spots (make-array 0)]
+            spots (vs.core/make-array 0)]
         (-scan-refs! e target
                      (fn [rs kind]
                        (let [fs (-n-fields (:index e) rs)]
-                         (conj! spots (-int (-field fs 2)))
-                         (conj! spots (-unesc (-field fs 1))))))
-        (if (> (alength spots) 0)
+                         (vs.core/conj! spots (-int (-field fs 2)))
+                         (vs.core/conj! spots (-unesc (-field fs 1))))))
+        (if (> (vs.core/alength spots) 0)
           (let [src (entry-source reg k)
-                out (make-array 0)
+                out (vs.core/make-array 0)
                 end (loop [i 0 pos 0]
-                      (if (< i (alength spots))
-                        (let [start (aget spots i)
-                              text (aget spots (inc i))
-                              slash (.lastIndexOf text "/")]
-                          (conj! out (.slice src pos start))
-                          (conj! out (if (> slash 0) (str (.slice text 0 slash) "/" new-name) new-name))
+                      (if (< i (vs.core/alength spots))
+                        (let [start (vs.core/aget spots i)
+                              text (vs.core/aget spots (inc i))
+                              slash (-last-byte text 47)]
+                          (vs.core/conj! out (.slice src pos start))
+                          (vs.core/conj! out (if (> slash 0) (str (.slice text 0 slash) "/" new-name) new-name))
                           (recur (+ i 2) (+ start (.-length text))))
                         pos))]
-            (conj! out (.slice src end))
-            (swap! total + (quot (alength spots) 2))
+            (vs.core/conj! out (.slice src end))
+            (swap! total + (quot (vs.core/alength spots) 2))
             ;; within the budget the touched files are indexed now; past it, on their next read
             (commit! reg k (-join out) (str "src! rename! " target " -> " new-name) nil
                      (> (+ @(:parsed reg) (.-length src)) (:budget reg)))
-            (conj! touched k))
+            (vs.core/conj! touched k))
           nil)))
     {:renamed @total :keys (vec touched)}))
 
@@ -2190,7 +2219,7 @@
                 (= (.indexOf rel "test/") 0) (.slice rel 5)
                 :else rel)
         b (-basename s)
-        dot (.lastIndexOf b ".")
+        dot (-last-byte b 46)
         s (if (> dot 0) (.slice s 0 (- (.-length s) (- (.-length b) dot))) s)]
     (str/replace s "/" ".")))
 
@@ -2201,9 +2230,9 @@
   (vec (map (fn [k]
               (let [e (entry reg k)]
                 {:key k :ns (:ns e) :file (:file e)
-                 :defs (vec (map (fn [r] {:name (aget r 1) :type (aget r 0)
-                                          :arity (if (= (aget r 6) "~") nil (aget r 6))
-                                          :line (aget r 5) :doc (aget r 7)})
+                 :defs (vec (map (fn [r] {:name (vs.core/aget r 1) :type (vs.core/aget r 0)
+                                          :arity (if (= (vs.core/aget r 6) "~") nil (vs.core/aget r 6))
+                                          :line (vs.core/aget r 5) :doc (vs.core/aget r 7)})
                                  (vec (form-rows reg k))))}))
             keys)))
 
@@ -2214,7 +2243,7 @@
         t (if (nil? dir) 1 (jf/-hread (str dir "/log")))]
     (if (number? t)
       []
-      (let [out (make-array 0)]
+      (let [out (vs.core/make-array 0)]
         (doseq [line (str/split t #"\n")]
           (if (= line "")
             nil
@@ -2227,7 +2256,7 @@
                     (if (contains? @defs (nth p 0))
                       nil
                       (swap! defs assoc (nth p 0) [(-int (nth p 1)) (-int (nth p 2))])))))
-              (conj! out {:version (-int (-field f 0)) :at (-int (-field f 1)) :cause (-unesc (-field f 2))
+              (vs.core/conj! out {:version (-int (-field f 0)) :at (-int (-field f 1)) :cause (-unesc (-field f 2))
                           :kept? (= (-field f 3) "1") :defs @defs}))))
         (vec out)))))
 
@@ -2246,7 +2275,7 @@
                            (if (= (:version r) (:version e)) (entry-source reg key) nil)
                            t)))
         preview (fn [s] (str/replace (-u16-prefix s 120) "\n" "\\n"))
-        out (make-array 0)]
+        out (vs.core/make-array 0)]
     (loop [rs (seq rows) prev ::none]
       (if (nil? rs)
         nil
@@ -2257,7 +2286,7 @@
                      (let [se (get (:defs r) nm)]
                        (if (or (nil? se) (nil? src)) nil (.slice src (nth se 0) (nth se 1)))))]
           (if (or (nil? nm) (and (not (nil? text)) (not (= text prev))))
-            (conj! out {:version (:version r) :at (:at r) :cause (:cause r)
+            (vs.core/conj! out {:version (:version r) :at (:at r) :cause (:cause r)
                         :preview (if (nil? text) "(source not kept)" (preview text))})
             nil)
           (recur (next rs) (if (nil? text) prev text)))))
@@ -2325,7 +2354,7 @@
   "[ns name] of \"ns/name\", or nil"
   [s]
   (if (string? s)
-    (let [i (.lastIndexOf s "/")] (if (<= i 0) nil [(.slice s 0 i) (.slice s (inc i))]))
+    (let [i (-last-byte s 47)] (if (<= i 0) nil [(.slice s 0 i) (.slice s (inc i))]))
     nil))
 
 (defn key-of-ns

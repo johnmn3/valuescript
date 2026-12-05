@@ -19,7 +19,6 @@
    src/hosts/cohost-boot/bench_run.vs joined, compiled by bin/vs and run natively: BENCH lines and the geomean, both sides compiled.
    all (default): slice, build, boot.
    Exit 0 · 1 a stage failed · 2 usage."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.host :as host]
             [vs.file :as file]
@@ -35,7 +34,7 @@
   "the top-level forms of text t, as mkslice.py reads them: comments and top-level strings skipped, a bracketed form
    from its opening bracket (or the prefix char before it) to its closing one, a bare atom to its delimiter"
   [t]
-  (let [n (count t)
+  (let [n (.-length t)
         ch (fn [i] (.charCodeAt t i))]
     (loop [i 0 depth 0 start -1 out (transient [])]
       (if (>= i n)
@@ -54,13 +53,13 @@
             (or (= c 41) (= c 93) (= c 125))
             (let [d (dec depth)]
               (if (= d 0)
-                (recur (inc i) d -1 (conj! out (subs t start (inc i))))
+                (recur (inc i) d -1 (conj! out (.slice t start (inc i))))
                 (recur (inc i) d start out)))
             (and (= depth 0) (< start 0) (not (space? c)))
             (if (contains? #{35 94 39 96 64 126} c)                    ; # ^ ' ` @ ~ : a prefix, the form follows
               (recur (inc i) depth i out)
               (let [j (loop [j i] (if (and (< j n) (not (space? (ch j))) (not (delim? (ch j)))) (recur (inc j)) j))]
-                (recur j depth -1 (conj! out (subs t i j)))))
+                (recur j depth -1 (conj! out (.slice t i j)))))
             :else (recur (inc i) depth start out)))))))
 
 (defn- slice! [vs w ns]
@@ -77,7 +76,7 @@
         (mp/mkdir! d)
         (spit (str d "/core.clj") (str (str/join "\n\n" (take k fs)) "\n"))
         (let [last-form (nth fs (dec (min k (count fs))))]
-          (conj! lines (str k " " (str/replace (subs last-form 0 (min 60 (count last-form))) "\n" " "))))))
+          (conj! lines (str k " " (str/replace (.slice last-form 0 (min 60 (.-length last-form))) "\n" " "))))))
     (spit (str w "/slice.log") (str (str/join "\n" (persistent! lines)) "\n"))
     0))
 
@@ -98,7 +97,7 @@
             xs (filter (fn [l] (or (str/starts-with? l "X ") (str/starts-with? l "E ") (str/starts-with? l "vs:")))
                        (str/split-lines err))]
         (println "cohost-boot: build failed, exit" (:exit r) "(" log ")")
-        (doseq [l (take 20 xs)] (println " " (subs l 0 (min 300 (count l)))))
+        (doseq [l (take 20 xs)] (println " " (.slice l 0 (min 300 (.-length l)))))
         1))))
 
 ;; ── boot / bench / emit: the module on the native runtime, a REPL script on stdin ──────────────────────────────────────
@@ -132,12 +131,12 @@
                      (str/split-lines text))
         errs (count (filter (fn [l] (or (str/includes? l "Execution error") (str/includes? l "Syntax error"))) keep))
         booted (some (fn [l] (and (str/starts-with? l "BOOT:") (str/includes? l "{:ok"))) keep)]
-    (doseq [l keep] (println (str "[" tag "] " (subs l 0 (min 300 (count l))))))
+    (doseq [l keep] (println (str "[" tag "] " (.slice l 0 (min 300 (.-length l))))))
     (println "cohost-boot:" tag "exit" (:exit r) "in" secs "s ·" (count (filter (fn [l] (str/includes? l "CHECK:")) keep))
              "CHECK lines ·" (count (filter (fn [l] (and (str/includes? l "CHECK:") (str/includes? l "=> ERR"))) keep))
              "ERR ·" errs "error lines ·" (if booted "booted" "NO BOOT: LINE"))
     (when (not= 0 (:exit r))
-      (doseq [l (take-last 3 (str/split-lines (slurp (str w "/" tag ".err"))))] (println (str "[" tag "] stderr: " (subs l 0 (min 300 (count l)))))))
+      (doseq [l (take-last 3 (str/split-lines (slurp (str w "/" tag ".err"))))] (println (str "[" tag "] stderr: " (.slice l 0 (min 300 (.-length l)))))))
     ;; a boot that printed no BOOT: line did not boot: the checks then ask stock VS, not the booted core. MEASURED
     ;; (2026-12-04): cohost.boot failed to load, every CHECK still answered, and the rig reported exit 0 · 0 ERR
     ;; an Execution error or Syntax error line fails the session: MEASURED before (2026-12-04), every chunk's spit failed
@@ -217,7 +216,7 @@
                    "cohost " cpin "\n"
                    (str/join "\n" (map (fn [p] (let [l (pin-line (str vs "/" p))] (str (subs l 0 64) " " p))) inputs)) "\n"
                    (subs (pin-line (str d "/src/cohost/core.vs")) 0 64) " vendor/cohost-core/src/cohost/core.vs (output)\n"))
-        (println "cohost-boot: emitted" (count core) "chars ->" (rel (str d "/src/cohost/core.vs")) "· PIN written")
+        (println "cohost-boot: emitted" (.-length core) "chars ->" (rel (str d "/src/cohost/core.vs")) "· PIN written")
         0)))
 
 ;; ── bench-emit / bench-aot: the bench with both sides compiled (docs/cohost-in-vs/PLAN.md K5) ──────────────────────
@@ -229,14 +228,14 @@
     (if (not= rc 0)
       (do (println "cohost-boot: bench-emit failed (" (str w "/bench-emit.log") ")") 1)
       (let [t (slurp out)
-            i (.indexOf t prog-mark)
-            core (when (>= i 0) (subs t 0 i))
+            i (__vs-rt-str-find t prog-mark 0)
+            core (when i (.slice t 0 i))
             vend (slurp (str vs "/vendor/cohost-core/src/cohost/core.vs"))]
-        (cond (< i 0) (do (println "cohost-boot: bench-emit wrote no cohost-bench.cases module") 1)
+        (cond (nil? i) (do (println "cohost-boot: bench-emit wrote no cohost-bench.cases module") 1)
               ;; the program's run must not have changed the core it compiles against
-              (not= core vend) (do (println "cohost-boot: bench-emit's cohost.core differs from vendor/cohost-core (" (count core) "vs"
-                                            (count vend) "chars): re-emit the core, or the program refers names it lacks") 1)
-              :else (do (spit (str w "/bench_stock_program.vs") (str/replace (subs t (+ i (count prog-mark))) "(ns cohost-bench.cases" "(ns cohost-bench.stock"))
+              (not= core vend) (do (println "cohost-boot: bench-emit's cohost.core differs from vendor/cohost-core (" (.-length core) "vs"
+                                            (.-length vend) "chars): re-emit the core, or the program refers names it lacks") 1)
+              :else (do (spit (str w "/bench_stock_program.vs") (str/replace (.slice t (+ i (.-length prog-mark))) "(ns cohost-bench.cases" "(ns cohost-bench.stock"))
                         (println "cohost-boot: bench-emit: the core is vendor/cohost-core's, byte for byte; the stock side ->" (str w "/bench_stock_program.vs"))
                         0))))))
 
@@ -253,7 +252,7 @@
     (println "cohost-boot: bench-aot compile exit" (:exit c) "in" csecs "s")
     (if (not= 0 (:exit c))
       (do (doseq [l (take 20 (str/split-lines (str (slurp (str w "/bench-aot.compile.log")) (slurp (str w "/bench-aot.compile.err")))))]
-            (println " " (subs l 0 (min 300 (count l)))))
+            (println " " (.slice l 0 (min 300 (.-length l)))))
           1)
       (let [r (host/proc-run [(str vs "/src/engine/aot/out/vs-aot") "--dir" "/::/" wasm]
                              {:in :null :out :file :out-file (str w "/bench-aot.log") :err :file :err-file (str w "/bench-aot.err")})
