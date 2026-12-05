@@ -1577,7 +1577,10 @@
    `unreachable`, rc 134, the teardown's); its dump renumbered (session-renumber), linked over the core (link-stream),
    its source map attached (r0's marks, the prelude's piece map), <stem>.wasm and <stem>.names beside `src`. The rc;
    VS_SESSION_KEEP=1 keeps the scratch dir and names it, VS_SESSION_DUMP_TO moves the session dir there instead of
-   linking (THE SERVED STREAM's mint). Named, as the bash's: a compile's foreign --dirs are not preopened here."
+   linking (THE SERVED STREAM's mint). The compile's foreign --dirs (compose foreign-dirs: the requiring file's own
+   directory at /vs1-src, the working directory at /vs1-cwd) are preopened beside r0, so a :require-wasm module beside
+   the source (aegis's aead.wasm) is read as the bash compile reads it — before 2026-12-05 they were not, and every
+   :require-wasm program failed here: `E … cannot read \"aead.wasm\"`."
   [ctx src]
   (let [base (fs/basename src)
         stem (fs/stem base)
@@ -1606,7 +1609,8 @@
         stream (str (if ib (rq "inst" 6 ib) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
                     (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
         errf (str lk "/err")
-        r (session-rows! [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/") (path ctx img) "session" "lazy" "macros" (str stem ".vs")]
+        r (session-rows! (vec (concat [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
+                                      [(path ctx img) "session" "lazy" "macros" (str stem ".vs")]))
                          stream errf)
         rows (lines-of (:rows r))
         erows (lines-of (or (fs/read-text errf) ""))
