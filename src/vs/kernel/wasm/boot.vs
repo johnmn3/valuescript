@@ -4797,7 +4797,7 @@
        (put_u (wasm/+ d 1) fth))
      ;; the call of $fi at $d with the $n args of the PACK in local 2, shaped by $fi's kind (L+372 ·
      ;; params L+376) as $lk_spshape shapes a spread's — plus kind 3 (a rest def: $lk_restdef's /
-     ;; $lk_wadef's shape, $lk_shape's kind 3 with fnth reads), which no spread reaches. The caller
+     ;; $lk_wadef's shape, $lk_shape's kind 3 with fnth reads), as $lk_spshape's for a spread. The caller
      ;; guarantees p-1 <= $n for kind 3 -> the end
      (wasm/defn- lk_pkshape {:raw-memory true} [L d n fi fth]
        (wasm/let [kind 0 p 0 e 0]
@@ -6240,7 +6240,16 @@
                (wasm/do
                  (wasm/i32-store L 0 :offset 372)   ;; a program fn: plain
                  (wasm/i32-store L N :offset 376))
-               (wasm/set! F (st_resolve L s N)))))   ;; (2)
+               (wasm/do
+                 ;; (1b) a split defn's REST ARM (0x01"va"+S, $lk_restdef: kind 3, L+376 its params) at a count no fixed
+                 ;; arm of S takes, in a program link — $lk_dres's rule for a direct call, here for a spread. MEASURED
+                 ;; before (2026-12-05, a front on THE DEFAULT CORE): `(str a … i)`, nine args, read `RUN-TRIP form 5949
+                 ;; cohost.core/str &9` — cohost.core/str is ([] …) ([x] …) ([x & ys] …), its rest arm the va leaf no
+                 ;; step here asked, so every program variadic called with nine args or more threw its site's name
+                 (wasm/when (wasm/zero? (wasm/i32-load L :offset 676))
+                   (wasm/set! F (lk_restdef L s N)))
+                 (wasm/when (wasm/< F 0)
+                   (wasm/set! F (st_resolve L s N)))))))   ;; (2)
          ;; D9-16: the Var route (above)
          (wasm/when (wasm/bit-and (wasm/>= di 0) (wasm/zero? (wasm/i32-load L :offset 624)))
            (wasm/set! ro (wasm/bit-or (lk_redef L) (lk_defvar L di))))
@@ -6318,6 +6327,32 @@
        (wasm/let [kind 0 p 0 e 0]
          (wasm/set! kind (wasm/i32-load L :offset 372))
          (wasm/set! p (wasm/i32-load L :offset 376))
+         ;; kind 3 (a split defn's rest arm, $lk_dspread (1b)): its p-1 fixed args, then the rest packed — nil when no
+         ;; arg trails, as $lk_shape's kind 3 and $lk_pkshape's (the caller guarantees p-1 <= $n)
+         (wasm/when (wasm/= kind 3)
+           (wasm/block td
+             (wasm/loop tl
+               (wasm/br-if td (wasm/>= e (wasm/- p 1)))
+               (wasm/set! d (lk_spnth d e fth))
+               (wasm/set! e (wasm/+ e 1))
+               (wasm/br tl)))
+           (wasm/if (wasm/= n (wasm/- p 1))
+             (wasm/do
+               (wasm/i32-store16 d 65)   ;; i32.const 0
+               (wasm/set! d (wasm/+ d 2)))
+             (wasm/do
+               (wasm/i32-store8 d 16)
+               (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 380)))   ;; rest:new
+               (wasm/block rd
+                 (wasm/loop rl
+                   (wasm/br-if rd (wasm/>= e n))
+                   (wasm/set! d (lk_spnth d e fth))
+                   (wasm/i32-store8 d 16)
+                   (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 384)))   ;; rest:conj
+                   (wasm/set! e (wasm/+ e 1))
+                   (wasm/br rl)))))
+           (wasm/i32-store8 d 16)
+           (wasm/return (put_u (wasm/+ d 1) fi)))
          (wasm/when (wasm/bit-and (wasm/= kind 1) (wasm/= p 1))
            (wasm/i32-store16 d 32)   ;; local.get 0: the rest
            (wasm/i32-store8 d 16 :offset 2)
