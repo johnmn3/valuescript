@@ -61,21 +61,22 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of main 4d23df1c071's sources (key f6cceee182981518: the explicit-upgrade vs.c), built by
- * build-and-pack.sh on the coordinator box 2026-12-04 12:25-1:29 PM ET (3825 s), gate.sh PASS; johnmn3/valuescript
- * coord/engine-native-linux 545432d7070. No zstd on that box: .gz only, three parts. The previous pack (02cc310c9ea,
- * r8-artifacts/engine-native 691c01f9f4d) was stale for this vs.c: every fresh Linux clone of 4d23df1c071 exited 69. */
-#define ENGINE_PREBUILT_PIN_COMMIT "545432d70708300076081ecb023bdd783abd45a9"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/545432d70708300076081ecb023bdd783abd45a9"
+/* linux-x86_64: the pack of claude/serene-meitner-cufenk 5105149843f's sources (key c5c062b58504468f: the 2026-12-04
+ * top-level cleanup), built by build-and-pack.sh on a lane box 2026-12-04 7:05-7:21 PM ET (949 s); gate-fresh-clone at
+ * 873275a90 PASS (31 pass, 0 fail, 2 skip; no wasm2wat on PATH, as on the coordinator box). johnmn3/valuescript
+ * coord/engine-native-linux 9005c387903, on top of the coordinator's 545432d7070 (main 4d23df1c071's pack, key
+ * f6cceee182981518, which the cleanup's sources outdate). No zstd on that box: .gz only, three parts. */
+#define ENGINE_PREBUILT_PIN_COMMIT "9005c387903691c72fa88b268a6e2ca37bcbc26c"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/9005c387903691c72fa88b268a6e2ca37bcbc26c"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST ""
 #define ENGINE_PREBUILT_ZST_SHA256 ""
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "bc3435577c16d26dd7ee9d04551bd23d62d4af1d6f761264d11faf1cab39d71d"
+#define ENGINE_PREBUILT_GZ_SHA256 "0f7c65094cbb08383cb396242d04b2f20606803a46c0ed6ca6fbef252428785e"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "474022490e86ca60ef9838cc7290c6ff19e844fe6b6124026a88ebd7a9558d05" /* raw tar 685,649,920 B; fetched as .gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "f6cceee182981518"
+#define ENGINE_PREBUILT_SHA256 "61fb128e1ce2b5cd063b3f7af8724f47f6740c428bc0807954208b10914d3a9f" /* raw tar 697,886,720 B; fetched as .gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "c5c062b58504468f"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
