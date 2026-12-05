@@ -14,11 +14,11 @@
    text) and `root-text` / `root-value` (a value's reference as text, and back). These are the LOCAL stores — VSv1's
    local pools (SCOPE §4.2); the network has no tier (below).
 
-   THE NETWORK IS NO TIER (EM6). A network atom's blocks are addressed by their keys and read by the atom's own
-   reader, which fetches a value's tree and decodes it (vs.net.remote-atom over eve.net.codec): the value read is
-   materialized, never a view whose blocks fault in later. The block tier that served a reference-by-content fault
-   (P8: vs.tier/block-tier, rt-block-tier!, program_runtime.vs pm_serve's by-SHA arm) is deleted with it; a reference
-   by content the kernel's SHA table does not hold now reads as the fault's IllegalStateException.
+   THE BLOCK TIER. The slab has one tier fn (vs.core/rt-page-tier!), and this namespace installs it: a page fault asks
+   it with the page CID's 32 hex digits (`install!`'s f), a reference by content the kernel's SHA table does not hold
+   with the block key's 64 (program_runtime.vs pm_serve's block tier; `block-tier!`'s f — a network atom's,
+   vs.base.net.tree, which fetches the block with its unresolved siblings from the store and adopts each). Neither
+   installer replaces the other. With no block tier, such a reference reads as the fault's IllegalStateException.
 
    THE WORKING SET (L14 C9 / C10 / C16 / C17; VSv1's heapCapacity, 1b37d45e:src/vs/eve/tier_defaults.js). `working-set!`
    bounds the regions in memory to `bytes` (default VS_HEAP_CAPACITY); its policy (this namespace's, run by the read rows
@@ -78,12 +78,29 @@
 ;; ── the installed tier ──────────────────────────────────────────────────────────────────────────────────────────
 (def -tier (atom nil))
 
+(def -block (atom nil))
+
+(defn- serve
+  "the slab's tier fn: a block's key (64 hex digits) to the block tier, a page's CID (32) to the page tier"
+  [hex]
+  (if (= 64 (count hex))
+    (when-let [b (deref -block)] (b hex))
+    (when-let [t (deref -tier)] (t hex))))
+
+(defn- arm! [] (vs.core/rt-page-tier! (when (or (deref -tier) (deref -block)) serve)) nil)
+
 (defn install!
   "makes f (a fn of the page CID's 32 hex digits -> base64 text or nil) the slab's page tier; nil removes it. nil"
   [f]
   (reset! -tier f)
-  (vs.core/rt-page-tier! f)
-  nil)
+  (arm!))
+
+(defn block-tier!
+  "makes f (a fn of a block key's 64 hex digits that adopts the block, vs.core/rt-block-adopt!; its answer is not read)
+   the slab's block tier; nil removes it. nil"
+  [f]
+  (reset! -block f)
+  (arm!))
 
 (defn installed "the installed tier fn, or nil" [] (deref -tier))
 

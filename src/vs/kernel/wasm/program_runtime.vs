@@ -31363,7 +31363,9 @@
      ;; header-map.vs): (f "<32 hex digits of the CID>") answers the page as base64 text, or nil. The bytes are adopted
      ;; through kernel eve_page_adopt_b64 (decoded straight into a claimed region, its header CID checked against the
      ;; fault's, registered in the CID-to-region table). No tier, nil, or bytes that are not that page: the
-     ;; IllegalStateException naming the CID. vs.tier (src/vs/tier.vs) builds tiers over vs.host fetch.
+     ;; IllegalStateException naming the CID. vs.tier (src/vs/tier.vs) builds tiers over vs.host fetch. The same fn is
+     ;; asked for a BLOCK by content with the 64 hex digits of its key (pm_serve's block tier): it adopts the block itself
+     ;; (vs.core/rt-block-adopt!) and its answer is not read — the SHA table is asked again.
      ;; is p a page-fault marker ('vpm ', kernel eve.vs PAGE_MISS_MARK)
      (wasm/defn- pm_p [p]
        (wasm/when (wasm/<=u p 65535) (wasm/return 0))
@@ -31391,8 +31393,8 @@
      ;; "page <cid hex><why>" — why 0 no tier · 1 the tier has no such page · 2 the tier's bytes are not that page · 3 the
      ;; page is adopted and the slot still resolves nowhere · 4 the tier's own reads faulted while it served (PM_DEPTH
      ;; nested serves on this thread: L14 unit 7, the round-3 audit's unbounded re-entrancy) · 5 a reference by content
-     ;; (CID 0, a SHA @32) the kernel's SHA table does not hold — no tier serves one since lane EM6 deleted the block tier
-     ;; (a network value is read whole by its atom: vs.net.remote-atom over eve.net.codec). The marker block is released
+     ;; (CID 0, a SHA @32) the kernel's SHA table does not hold, and no tier adopted when asked for its key (pm_serve's
+     ;; block tier: a network atom's, vs.base.net.tree). The marker block is released
      ;; (it is the fault's, never reachable from a program value). A by-content fault (5) names the block by its KEY — the
      ;; SHA-256 its slot carries @32 — "block <sha> is a block by content this slab does not hold; no block tier serves it":
      ;; its CID is zero, and `page 000…` named nothing (net_snapshot_test: the fault names the block's key)
@@ -31431,12 +31433,26 @@
          (wasm/when (wasm/zero? c) (wasm/set! c 1))
          ;; a reference by content (the marker's CID is zero and the slot at +24 carries a SHA @32; P8): the SHA table
          ;; (kernel eve_block_lookup) answers it when another thread adopted the block since the fault — the read is
-         ;; retried — else it is (5). No tier serves one (lane EM6 deleted the block tier: a network atom's reader fetches
-         ;; and decodes its value whole, vs.net.remote-atom over eve.net.codec).
+         ;; retried. Else THE BLOCK TIER: the installed tier fn is asked for the block by its KEY, the 64 hex digits of the
+         ;; SHA the slot carries (a page is asked by its CID's 32; the tier tells the two by length) — a network atom's tier
+         ;; (vs.base.net.tree) fetches the block with its unresolved siblings, up to 32 in one presign batch, straight from
+         ;; the store, and adopts each through kernel eve_block_adopt (each re-sealed against its key); when the table then
+         ;; holds the key the read is retried. No tier, a tier past the serve depth, or a tier that did not adopt it: (5).
+         ;; This is the seam eve's disk tier reads a block at, the SHA in place of the slab offset (VSv1: sio.js
+         ;; readChildAddr's fetchMissSync).
          (wasm/when (wasm/and (wasm/= (wasm/i64-load (wasm/+ p 8)) (wasm/i64-const "0x0")) (wasm/= (wasm/i64-load (wasm/+ p 16)) (wasm/i64-const "0x0")))
            (wasm/set! s (wasm/i32-load p :offset 24))
            (wasm/when (wasm/and (wasm/>u s 65535) (wasm/<=u (wasm/+ s 64) (wasm/shl (wasm/memory-size) 16)))   ;; EXTCID_CORE: the slot
              (wasm/when (kernel/eve_block_lookup (wasm/+ s 32))   ;; EXTCID_SHA_OFF: its SHA
+               (wasm/drop (kernel/free_block_off p))
+               (wasm/return c))
+             (wasm/set! f (tier_now))
+             (wasm/when (wasm/zero? f) (wasm/throw f1gap (pm_exc p 5)))
+             (wasm/when (wasm/>u (kernel/eve_pm_depth 1) 16)
+               (wasm/drop (kernel/eve_pm_depth -1))
+               (wasm/throw f1gap (pm_exc p 4)))
+             (wasm/drop (pm_ask_key f s))
+             (wasm/when (kernel/eve_block_lookup (wasm/+ s 32))
                (wasm/drop (kernel/free_block_off p))
                (wasm/return c))
              (wasm/throw f1gap (pm_exc p 5))))
@@ -31467,6 +31483,16 @@
        (wasm/let [e 0 t 0]
          (wasm/set! e (wasm/block caught :- :i32
                         (wasm/set! t (wasm/try-table :- :i32 [[:catch f1gap caught]] (pcall1 f (pm_cid_hex p))))
+                        (wasm/drop (kernel/eve_pm_depth -1))
+                        (wasm/return t)))
+         (wasm/drop (kernel/eve_pm_depth -1))
+         (wasm/throw f1gap e)))
+     ;; the tier's answer for the block the slot s names by content (f the tier fn, asked with the 64 hex digits of the SHA
+     ;; @32); this thread's serve depth released on the way out, answer or throw — pm_ask's shape
+     (wasm/defn- pm_ask_key [f s]
+       (wasm/let [e 0 t 0]
+         (wasm/set! e (wasm/block caught :- :i32
+                        (wasm/set! t (wasm/try-table :- :i32 [[:catch f1gap caught]] (pcall1 f (pm_hex (wasm/+ s 32) 32))))
                         (wasm/drop (kernel/eve_pm_depth -1))
                         (wasm/return t)))
          (wasm/drop (kernel/eve_pm_depth -1))

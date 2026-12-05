@@ -12,6 +12,8 @@
   (:refer-clojure :exclude [init-domain-root! register-view-read! register-deref-deliver! register-notify-listener! watch-add watch-remove validator-check! fire-watches! IEveAtom IEveAtomDomain persistent? eve->clj same? set-region-off! $* set-foreign-policy! read-pinned add-watch* remove-watch* get-watches set-validator* get-validator compare-and-set!* SharedAtom domain-lookup MEM-BUDGET-DESKTOP MEM-BUDGET-BROWSER MEM-BUDGET-WORKERD persistent-atom-domain applied-request-seq join-atom-domain close-atom-domain! close! sync! lookup-or-create-mmap-atom! registered-name meta-atom version seal persistent-atom atom atom-sio shared-atom? global-domain atom-domain register-worker! unregister-worker! update-heartbeat! check-worker-liveness get-current-epoch increment-epoch! begin-read! end-read-epoch! with-read-epoch get-min-active-epoch retire-block! try-free-retired! sweep-retired-blocks! mark-stale-workers! imul murmur3 mask-hash node-bit eve-bytes eve-value key-hash read-coll join! e-get-in e-assoc-in e-update-in e-dissoc-in slot-capacity named-atom value get-in* update! reset-value! edit! update-in! assoc-in! dissoc-in! at release!])
   (:require [eve.atom :as e]
             [eve.net.atom :as net]
+            [eve.net.platform :as platform]
+            [vs.base.net.tree :as tree]
             [vs.base.atom :as b]))
 
 ;; eve.atom
@@ -93,6 +95,23 @@
   [a f & args]
   (apply net/swap! a f args))
 
+(defn net-on-push!
+  "hydrates broker-rooted atom `a` from a watch push (the broker's frame, its \"skeleton_blob\" the writer's branch
+   blocks, WIRE.md §6): the skeleton's blocks adopted ahead of use. The skeleton keys"
+  [a msg]
+  (net/on-push! a msg))
+
+(defn net-last-swap
+  "{:branch :retired :blobs :reclaimed} of broker-rooted atom `a`'s last committed write (eve.net.atom/last-swap)"
+  [a]
+  (net/last-swap a))
+
+(defn block-stats
+  "{:faults :adopted :batches} of the slab's block tier (vs.base.net.tree): by-content faults served, blocks adopted,
+   fetch rounds"
+  []
+  (tree/stats))
+
 (defn net-root-key
   "the root key broker-rooted atom `a` last read or wrote (its handle's state), nil before either"
   [a]
@@ -136,6 +155,9 @@
     :net (let [cfg (cond-> {:endpoint (:endpoint loc) :domain-id (:domain-id loc) :atom-id (:name loc)
                             :api-key (:api-key loc)}
                      (:gak loc) (assoc :gak (:gak loc)))]
-           (if-let [p (:platform loc)] (net/remote-atom cfg p) (net/remote-atom cfg)))
+           ;; the atom's collections are the kernel's own, read block by block through the slab's block tier
+           ;; (vs.base.net.tree): the network tier is eve's disk tier with the store as the disk
+           (let [p (or (:platform loc) (platform/platform))]
+             (net/remote-atom cfg (assoc p :tree (tree/tree p)))))
     (:disk :window) (e/lookup-or-create-mmap-atom! (e/persistent-atom-domain (:domain loc)) (:name loc) (:init loc))
     (throw (ex-info (str "vs.atom/at: no rung " (pr-str (:rung loc)) " (:net, :disk or :window)") {:loc loc}))))

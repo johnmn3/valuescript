@@ -1,0 +1,133 @@
+(ns vs.base.net.tree
+  "vs.base.net.tree — a network atom's collections on ValueScript, read through the kernel's own collections: eve.net.atom's
+   :tree for the VS host (vs.atom/at installs it). The network tier is eve's disk tier with the object store as the disk:
+   the same blocks, the same reads, the SHA in place of the slab offset (operator, 2026-12-05).
+
+   OPEN. A collection entry of the atom's snapshot is the kernel's 64-byte slot naming its root block by content
+   (eve.net.snapshot: CID 0, inner 0, VERSION 3 @22, FLAGS ACTIVE @24, the key @32). `open` hands that slot to the
+   kernel (vs.core/rt-slot-value): the value is the kernel's collection at the block the SHA table holds under the key —
+   or, when no block is adopted there yet, the by-content fault, served by the block tier below, and the read retried.
+   Every child slot of an adopted block is again a reference by content (eve.vs eve_block_adopt), so get / nth / seq
+   over the value read each block the first time they reach it, by its key, and never again. There is no wrapper type:
+   the value IS the kernel's map, set, vector or list.
+
+   THE BLOCK TIER. The kernel asks the slab's tier fn (vs.core/rt-page-tier!) for a missing block with the 64 hex
+   digits of its key (program_runtime.vs pm_serve's block tier). `serve!` fetches the key with its unresolved siblings
+   — up to 32 keys in one presign batch and one round of GETs, straight from the store through the atom's own platform
+   (eve.net.blobs/fetch-blocks: each checked against its key, decrypted under the atom's gak) — and adopts each
+   (vs.core/rt-block-adopt!: rebuilt and re-sealed against its key). A block's SIBLINGS are the keys named by the blocks
+   adopted in the same batch as its parent, cut in runs of 32: the children of one node are one batch, and the children
+   of a batch of nodes (a vector's elements' maps, then their nodes, then their strings) are read a run at a time —
+   VSv1's phase 2 (sio_net.js _collectUnresolvedSiblings), across the batch. The tier is the slab's block tier
+   (vs.base.net.pages/block-tier!: the page tier beside it, asked with a page CID's 32 hex digits, is kept); a key the
+   registry does not name (no network atom opened a tree reaching it) is not served, and reads as the fault.
+
+   HYDRATE. The skeleton a writer names (WIRE.md §4: the branch blocks) is adopted ahead of use, a run of 32 at a time.
+
+   ENCODE. A swap's new value is cut into blocks by the kernel's own walk (vs.base.net.walk): the blocks the SHA table
+   already holds (adopted from the store), the blocks the handle's tally counts (it wrote or read them under the value
+   replaced) and the slots still named by content (never read: in the store by construction) are not walked into, so
+   only the changed paths are imaged.
+
+   NAMED LIMITS. The registry keeps a key → [atom, run] entry for every key a block adopted here names (a slab atom:
+   every thread's fault reads it); it is never trimmed while the program runs." {:vs/lang true}
+  (:require [vs.base.bin :as bytes]
+            [vs.base.net.walk :as walk]
+            [vs.base.net.pages :as pages]
+            [vs.base.net.snapshot :as snap]
+            [eve.net.blobs :as blobs]
+            [eve.net.run :as run]))
+
+(def RUN "the most keys one fault fetches: the missed block and its unresolved siblings" 32)
+
+;; key → {:at {:cfg :platform} :run [keys]} — the atom whose tree names the key, and the keys fetched with it
+(def -registry (atom {}))
+;; the receipts: faults served, blocks adopted, batches fetched
+(def -stats (atom {:faults 0 :adopted 0 :batches 0}))
+
+(defn stats "{:faults the by-content faults served · :adopted blocks adopted · :batches fetch rounds}" [] (deref -stats))
+
+(defn- resident? [k] (some? (vs.core/rt-block-lookup k)))
+
+(defn- note-children!
+  "the keys the blocks of imgs ({key byte-vector}) name, registered in runs of RUN under the atom at"
+  [at imgs]
+  (let [kids (vec (distinct (mapcat (fn [[_ img]] (walk/child-keys (bytes/bin img))) imgs)))
+        runs (partition-all RUN (remove resident? kids))]
+    (swap! -registry
+           (fn [r] (reduce (fn [r ks] (let [ks (vec ks)]
+                                         (reduce (fn [r k] (if (contains? r k) r (assoc r k {:at at :run ks}))) r ks)))
+                           r runs)))))
+
+(defn- adopt-all!
+  "fetches ks (none resident) from the atom at's store in one batch and adopts each under its key; their children noted"
+  [at ks]
+  (when (seq ks)
+    (let [imgs (run/run (:platform at) (blobs/fetch-blocks (:cfg at) ks))]
+      (doseq [k ks]
+        (let [off (vs.core/rt-block-adopt! (bytes/bin (get imgs k)) k)]
+          (when (< off 0)
+            (throw (ex-info (str "block " (subs k 0 16) "… not adopted (code " off ")") {:sha k :code off})))))
+      (swap! -stats (fn [s] (-> s (update :adopted + (count ks)) (update :batches inc))))
+      (note-children! at imgs)))
+  nil)
+
+(defn serve!
+  "the block tier's answer for key k (64 hex): k and its unresolved siblings, at most RUN, fetched and adopted. true when
+   k is the registry's, nil when not (another tier's)"
+  [k]
+  (when-let [e (get (deref -registry) k)]
+    (swap! -stats update :faults inc)
+    (let [ks (vec (take RUN (cons k (remove (fn [x] (or (= x k) (resident? x))) (:run e)))))]
+      (adopt-all! (:at e) ks)
+      true)))
+
+(def -installed (atom false))
+
+(defn install!
+  "makes serve! the slab's block tier, once (vs.base.net.pages/block-tier!: the page tier beside it is kept)"
+  []
+  (when-not (deref -installed)
+    (reset! -installed true)
+    (pages/block-tier! serve!))
+  nil)
+
+(defn open
+  "the collection whose root block is under key, in the store of the atom cfg names (through platform): the kernel's
+   own collection, its blocks read as they are reached"
+  [platform cfg key]
+  (install!)
+  (let [at {:cfg cfg :platform platform}]
+    (swap! -registry (fn [r] (if (contains? r key) r (assoc r key {:at at :run [key]}))))
+    (vs.core/rt-slot-value (snap/slot key))))
+
+(defn hydrate!
+  "the skeleton's blocks keys (64 hex each) the slab lacks adopted, a batch of RUN at a time. The count adopted"
+  [platform cfg keys]
+  (install!)
+  (let [at {:cfg cfg :platform platform}
+        want (vec (distinct (remove resident? keys)))]
+    (doseq [ks (partition-all RUN want)] (adopt-all! at (vec ks)))
+    (count want)))
+
+(defn image
+  "the wire image of the block the slab holds under key, as a byte vector (eve.net.codec reads it); nil when none"
+  [key]
+  (when-let [off (vs.core/rt-block-lookup key)]
+    (bytes/ints (vs.core/rt-block-image-bin off))))
+
+(defn encode
+  "{:key :rec nil :blocks {key byte-vector}} of collection v: its root key and the blocks of its changed paths (the kernel's
+   walk, not entering a block the store holds already: one the slab adopted from it, one the handle's tally counts
+   (held?: written or read under the value it replaces), or a slot still named by content)"
+  [v _rec0 held?]
+  (let [w (walk/walk v (fn [k] (or (walk/adopted? k) (held? k))))]
+    {:key (:root w) :rec nil :blocks (into {} (map (fn [[k b]] [k (bytes/ints b)])) (:blocks w))}))
+
+(defn tree
+  "eve.net.atom's :tree for a network atom run over platform"
+  [platform]
+  {:open (fn [cfg key] (open platform cfg key))
+   :encode encode
+   :image image
+   :hydrate (fn [cfg keys] (hydrate! platform cfg keys))})

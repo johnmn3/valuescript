@@ -4,10 +4,9 @@
    the backend's broker simulator test, A4b, pins them against the real broker). One shape a file: a reader's
    fault ended its program.
    SHAPES is eve's write of it (eve.net.atom/snapshot on babashka),
-   VS-SHAPES VS's (vs.net.remote-atom/reset! through a stand-in — that namespace retired; the reader is now vs.atom/at, eve.net.atom: L22/vs_shapes.vs): the same root blob and blocks byte
-   for byte (pinned below; VS's store also holds the root blob and the graft), so one read covers both writers. It is
+   VS's own write of it (vs.atom/net-reset!) must name the same root key, so one read covers both writers. It is
    served to a FRESH reader through a broker and object-store stand-in, so every block is faulted in by key
-   (by vs.net.remote-atom's fetch, decoded by eve.net.codec), never resident; the expected answer is {:v [{:x nil}]}, as Clojure reads it back.
+   (the kernel's by-content fault, served by vs.base.net.tree), never resident; the expected answer is {:v [{:x nil}]}, as Clojure reads it back.
    WALLED on every builder until work EM6 made eve.net.codec VS's reader (the kernel's block tier, pm_bexc and the
    tier rows deleted, not fixed); PASS since (2026-10-19 10:15 PM ET, main's landed builder 4fdc2474 with EM6's
    libraries). Each builder's reading: vs/test-xfail/eve-kernel/README.md."
@@ -16,23 +15,17 @@
             [vs.cljs.json :as json]
             [vs.atom :as va]))
 
-;; eve.net.atom/snapshot of the shape on babashka (L22/shapes.clj): base64 bytes — re-minted under ExtCID v3
-;; (2026-10-25 ET, C5: the 2026-10-17 rows were v2 images, which the v3 reader keys as garbage — `0100…` → 404)
+;; eve.net.atom/reset! of the shape on the JVM, eve at vendor/eve/PIN with the network tree (2026-12-05 ET): base64
+;; bytes — re-minted when the whole-image reference was deleted (a 256-byte entry now restarts the atom at genesis):
+;; the root blob holds the kernel's 64-byte slot naming the root block by content, the blocks are the kernel's
 (def SHAPES
  [
-  {:atom "r1" :value "{:v [{:x nil}]}" :root-key "56ee7ff3f9dfdcd08758f4d60c81c9312658f3ed370d15684bf33718daeded4d" :root-blob "UE5TVgEAAAAGAAAA7tsFAjp2AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASNxuBYm/D0sUiJRYsU/YWLC/OqGHF4V6FHsIqW0rcpkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" :blocks {"7661ad6f78d957ac4b9dbb9a459fbfddec1c2fae02de1f98e1963e870db1e34c" "AQAASwAAIAAAAAAAAO3vEIX2/kAlVC8rWSTz9vADAAAAATp4QAAAAOrq6urq6urq7u7u7u7u7u4AAAAAAAAAAAAAAAAAAAAA", "2e0ff88ba8ce1291db535c33a9ad71c0045b5ff9a2311b4b599cf4c412ba673b" "7QEAAAB2Ya1veNlXrEudu5pFn7/d7BwvrgLeH5jhlj6HDbHjTA==", "078528caffe026e535aca6e2559fcfc169ee761425cf0305b94d640978f94afc" "EgAAAAAAAAAALg/4i6jOEpHbU1wzqa1xwARbX/miMRtLWZz0xBK6Zzs=", "48dc6e0589bf0f4b14889458b14fd858b0bf3aa18717857a147b08a96d2b7299" "EgEAAAAAAAAAAQAAAAAAAAAHhSjK/+Am5TWspuJVn8/Bae52FCXPAwW5TWQJePlK/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}}
+  {:atom "r1" :value "{:v [{:x nil}]}" :root-key "ffd05003871a327228ddcce102c1169ca8cfdfd2078676d6e72f15dee241ee42" :root-blob "UE5TVgEAAAAFAAAA7tsHAXZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAQAAAAAAAABI3G4Fib8PSxSIlFixT9hYsL86oYcXhXoUewipbStymQ==" :blocks {"078528caffe026e535aca6e2559fcfc169ee761425cf0305b94d640978f94afc" "EgAAAAAAAAAALg/4i6jOEpHbU1wzqa1xwARbX/miMRtLWZz0xBK6Zzs=" "2e0ff88ba8ce1291db535c33a9ad71c0045b5ff9a2311b4b599cf4c412ba673b" "7QEAAAB2Ya1veNlXrEudu5pFn7/d7BwvrgLeH5jhlj6HDbHjTA==" "48dc6e0589bf0f4b14889458b14fd858b0bf3aa18717857a147b08a96d2b7299" "EgEAAAAAAAAAAQAAAAAAAAAHhSjK/+Am5TWspuJVn8/Bae52FCXPAwW5TWQJePlK/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" "7661ad6f78d957ac4b9dbb9a459fbfddec1c2fae02de1f98e1963e870db1e34c" "AQAASwAAIAAAAAAAAO3vEIX2/kAlVC8rWSTz9vADAAAAATp4QAAAAOrq6urq6urq7u7u7u7u7u4AAAAAAAAAAAAAAAAAAAAA" "ffd05003871a327228ddcce102c1169ca8cfdfd2078676d6e72f15dee241ee42" "UE5TVgEAAAAFAAAA7tsHAXZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAQAAAAAAAABI3G4Fib8PSxSIlFixT9hYsL86oYcXhXoUewipbStymQ=="}}
  ])
 
-;; vs.net.remote-atom/reset! of the shape through a stand-in (L22/vs_shapes.vs): base64 bytes — re-minted under
-;; ExtCID v3 (2026-10-25 ET, C5), the same root and blocks as eve's byte for byte
-(def VS-SHAPES
- [
-  {:atom "v1" :value "{:v [{:x nil}]}" :root-key "56ee7ff3f9dfdcd08758f4d60c81c9312658f3ed370d15684bf33718daeded4d" :root-blob "UE5TVgEAAAAGAAAA7tsFAjp2AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASNxuBYm/D0sUiJRYsU/YWLC/OqGHF4V6FHsIqW0rcpkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" :blocks {"c771ab257b7ee084b7057905f2e14233ec41508b46bc4f4e9685ff7a4772397c" "AQAASwACAAAAAAAAAEFqyTX5CYY3pFdG4HyDR0oDAAAAATp2QAAAAEjcbgWJvw9LFIiUWLFP2FiwvzqhhxeFehR7CKltK3KZ", "2ee162786787422033a539ec421baaa019de498378ff2ffce3abcf12af6bf9b3" "7QEAAADHcasle37ghLcFeQXy4UIz7EFQi0a8T06Whf96R3I5fA==", "7661ad6f78d957ac4b9dbb9a459fbfddec1c2fae02de1f98e1963e870db1e34c" "AQAASwAAIAAAAAAAAO3vEIX2/kAlVC8rWSTz9vADAAAAATp4QAAAAOrq6urq6urq7u7u7u7u7u4AAAAAAAAAAAAAAAAAAAAA", "2e0ff88ba8ce1291db535c33a9ad71c0045b5ff9a2311b4b599cf4c412ba673b" "7QEAAAB2Ya1veNlXrEudu5pFn7/d7BwvrgLeH5jhlj6HDbHjTA==", "078528caffe026e535aca6e2559fcfc169ee761425cf0305b94d640978f94afc" "EgAAAAAAAAAALg/4i6jOEpHbU1wzqa1xwARbX/miMRtLWZz0xBK6Zzs=", "48dc6e0589bf0f4b14889458b14fd858b0bf3aa18717857a147b08a96d2b7299" "EgEAAAAAAAAAAQAAAAAAAAAHhSjK/+Am5TWspuJVn8/Bae52FCXPAwW5TWQJePlK/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "56ee7ff3f9dfdcd08758f4d60c81c9312658f3ed370d15684bf33718daeded4d" "UE5TVgEAAAAGAAAA7tsFAjp2AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASNxuBYm/D0sUiJRYsU/YWLC/OqGHF4V6FHsIqW0rcpkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=", "d80cb22846d7c6574c32aa8c03049f47b70944c8726a3ef5274e09c995606d21" "VEZSRwMAAAAAAOpYeHGhAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABW7n/z+d/c0IdY9NYMgckxJljz7TcNFWhL8zcY2u3tTQYAAAAGAAAAAAAAAAeFKMr/4CblNaym4lWfz8Fp7nYUJc8DBblNZAl4+Ur8Lg/4i6jOEpHbU1wzqa1xwARbX/miMRtLWZz0xBK6Zzsu4WJ4Z4dCIDOlOexCG6qgGd5Jg3j/L/zjq88Sr2v5s0jcbgWJvw9LFIiUWLFP2FiwvzqhhxeFehR7CKltK3KZdmGtb3jZV6xLnbuaRZ+/3ewcL64C3h+Y4ZY+hw2x40zHcasle37ghLcFeQXy4UIz7EFQi0a8T06Whf96R3I5fAeFKMr/4CblNaym4lWfz8Fp7nYUJc8DBblNZAl4+Ur8Lg/4i6jOEpHbU1wzqa1xwARbX/miMRtLWZz0xBK6Zzsu4WJ4Z4dCIDOlOexCG6qgGd5Jg3j/L/zjq88Sr2v5s0jcbgWJvw9LFIiUWLFP2FiwvzqhhxeFehR7CKltK3KZdmGtb3jZV6xLnbuaRZ+/3ewcL64C3h+Y4ZY+hw2x40zHcasle37ghLcFeQXy4UIz7EFQi0a8T06Whf96R3I5fA=="}}
- ])
-
-(def ^:private objects (atom (into {} (concat (mapcat :blocks SHAPES) (mapcat :blocks VS-SHAPES)))))
+(def ^:private objects (atom (into {} (mapcat :blocks SHAPES))))
 (def ^:private rows (atom (into {} (map (fn [s] [(:atom s) {:root-key (:root-key s) :root-blob (:root-blob s) :epoch 1}])
-                                        (concat SHAPES VS-SHAPES)))))
+                                        SHAPES))))
 
 (defn- reply [status m] {:status status :headers {"content-type" "application/json"} :body (json/write-str m)})
 
@@ -87,11 +80,13 @@
     (try (deref a) (finally (va/release! a)))))
 
 (deftest both-writers-write-the-same-bytes
-  ;; why one fresh read covers both writers (a second read of the same blocks would find them resident)
-  (doseq [[e v] (map vector SHAPES VS-SHAPES)]
-    (is (= (:root-key e) (:root-key v)))
-    (is (= (:root-blob e) (:root-blob v)))
-    (is (= (:blocks e) (select-keys (:blocks v) (keys (:blocks e)))))))
+  ;; why one fresh read covers both writers: VS's write of the shape names the same root key — the root blob's
+  ;; SHA, its slot the root block's key, every block under it named by its content
+  (doseq [e SHAPES]
+    (let [w (handle "v1")]
+      (va/net-reset! w (read-string (:value e)))
+      (is (= (:root-key e) (:root-key (get @rows "v1"))))
+      (is (= (:root-blob e) (:root-blob (get @rows "v1")))))))
 
 (deftest a-vector-holding-a-map
   (is (= {:v [{:x nil}]} (fresh-read "r1"))))

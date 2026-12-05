@@ -51,7 +51,7 @@
   (let [b (bytes/from-b64 (vs.core/rt-slot-text v))]
     (bytes/join [(bytes/of-ints (repeat masked 0)) (bytes/slice b masked SLOT-SIZE)])))
 
-(defn ref-slot
+(defn slot
   "the 64-byte slot that names a block by its key alone — CID 0, inner offset 0, VERSION 3 @22, FLAGS ACTIVE @24, the
    key @32 (64 hex digits), the rest zero: the reference by content a snapshot carries, which eve_slot_resolve answers
    through the kernel's SHA table or as the by-key fault (P8)"
