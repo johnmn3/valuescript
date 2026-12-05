@@ -161,8 +161,18 @@ export async function shape(r, enc) {
   return { status: r.status, headers: Object.fromEntries(r.headers), body };
 }
 
-// the ops every wrapper serves with a platform call of its own: fetch and timer
+// `random bytes n`: n bytes of the platform's CSPRNG as 2n lowercase hex digits (vs.host/random-hex; the browser page
+// host's dom.js answers the same). getRandomValues fills at most 65,536 bytes a call
+function randomHex(n) {
+  const u = new Uint8Array(Math.max(0, Number(n) || 0));
+  for (let o = 0; o < u.length; o += 65536) crypto.getRandomValues(u.subarray(o, Math.min(u.length, o + 65536)));
+  let h = ''; for (const b of u) h += (b < 16 ? '0' : '') + b.toString(16);
+  return h;
+}
+
+// the ops every wrapper serves with a platform call of its own: fetch, timer and random
 export const commonOps = {
+  random: { bytes(rid, n) { this.answer(rid, randomHex(n)); } },
   fetch: {
     get(rid, url, method, headers, body, enc, cf, benc) {    // cf: the platform's own fetch option, handed over verbatim; benc 'b64': the body is base64 text of the bytes to send
       return fetch(url, { method, headers, body: body == null ? undefined : benc === 'b64' ? Uint8Array.from(atob(body), (c) => c.charCodeAt(0)) : body, ...(cf != null ? { cf } : {}) })
@@ -184,10 +194,12 @@ export function toResponse(status, headers, body, b64) {
 }
 
 // a Request as the program's `http` event: `body` the UTF-8 text of the bytes; bytes that are not UTF-8 text cannot be text,
-// so they go as `body_b64` (base64) with `body` empty — nothing is lost either way
+// so they go as `body_b64` (base64) with `body` empty — nothing is lost either way. `keep`, when given, receives the bytes
+// read (keep.bytes): the request's own body is consumed by the read, and `http forward` sends the object these bytes
 const strict = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
-export async function toEvent(id, request) {
+export async function toEvent(id, request, keep) {
   const u = new URL(request.url), bytes = ['GET', 'HEAD'].includes(request.method) ? new Uint8Array(0) : new Uint8Array(await request.arrayBuffer());
+  if (keep) keep.bytes = bytes;
   let body = '', body_b64;
   try { body = strict.decode(bytes); } catch (_) { let bin = ''; for (const b of bytes) bin += String.fromCharCode(b); body_b64 = btoa(bin); }
   const ev = { t: 'http', id, method: request.method, url: u.pathname + u.search, href: request.url, headers: Object.fromEntries(request.headers), body,
@@ -219,15 +231,36 @@ export class Live {
   constructor(make) { this.make = make; this.program = null; this.instantiations = 0; this.nextId = 0; this.turn = Promise.resolve();
                       this.running = null; }
   start(env) {
-    const pending = new Map();                                     // this program's requests: id -> the resolver of its Response
-    const p = this.make(env, { http: { respond(rid, id, status, headers, body, b64) {
-      const r = pending.get(id); if (r) { pending.delete(id); r(toResponse(status, headers, body, b64)); } } } });
+    // this program's requests: id -> {resolve: the resolver of its Response, request: the platform's Request (null for a
+    // socket's event), bytes: its body as read}
+    const pending = new Map();
+    const p = this.make(env, { http: {
+      respond(rid, id, status, headers, body, b64) {
+        const e = pending.get(id); if (e) { pending.delete(id); e.resolve(toResponse(status, headers, body, b64)); } },
+      // `http forward id binding name url` (vs.host/forward!, H2): the request answered by what the Durable Object `name`
+      // of namespace `binding` answers for the request itself — the platform's Request, unchanged, to the object's stub,
+      // and its Response returned unchanged, so a WebSocket upgrade's 101 and socket reach the client. The program picks
+      // the object; nothing crosses it. A body the event already read goes as those bytes; `headers` (an object, or null)
+      // are set over the request's own (the Worker's word to the object: x-domain-id …)
+      forward(rid, id, binding, name, url, headers) {
+        const e = pending.get(id); if (!e) return;
+        pending.delete(id);
+        const ns = env && env[binding];
+        if (!ns || typeof ns.idFromName !== 'function') { e.resolve(new Response(`no durable object binding ${binding}\n`, { status: 500 })); return; }
+        const r = e.request, hasBody = !['GET', 'HEAD'].includes(r.method), more = headers && Object.keys(headers).length;
+        let req = r;
+        if (hasBody || more) {
+          const h = new Headers(r.headers); if (more) for (const [k, v] of Object.entries(headers)) h.set(k, String(v));
+          req = new Request(url || r.url, { method: r.method, headers: h, body: hasBody ? e.bytes : undefined });
+        } else if (url) req = new Request(url, r);
+        e.resolve(ns.get(ns.idFromName(name)).fetch(req).catch((err) => new Response(`forward: ${err && err.message || err}\n`, { status: 502 })));
+      } } });
     p.pending = pending; this.instantiations++;
     p.start().then((code) => {
       if (this.program === p) this.program = null;
       // the trap's message is the Worker's log (console.error above), not a client's: only under VS_HOST_DEBUG=1 does the 500 body name it
       const why = !(env && env.VS_HOST_DEBUG === '1') ? 'failed' : p.trap ? `trapped: ${p.trap}` : `exited with code ${code}`;
-      for (const r of pending.values()) r(new Response(`vs program ${why}\n`, { status: 500, headers: { 'content-type': 'text/plain' } }));
+      for (const e of pending.values()) e.resolve(new Response(`vs program ${why}\n`, { status: 500, headers: { 'content-type': 'text/plain' } }));
       pending.clear();
     });
     return p;
@@ -243,12 +276,21 @@ export class Live {
     return turn;
   }
   async take(request, env) {
-    const id = ++this.nextId, event = await toEvent(id, request);
+    const id = ++this.nextId, keep = {}, event = await toEvent(id, request, keep);
+    return this.turnOf(id, event, env, { request, bytes: keep.bytes });
+  }
+  // a platform event that is not a request — a socket's message or close (do.mjs) — as ONE turn like a request's: the
+  // event carries the turn's id, and the program ends the turn with a respond of that id (vs.host next-request does)
+  event(ev, env) {
+    const id = ++this.nextId;
+    return this.turnOf(id, { ...ev, id }, env, { request: null, bytes: null });
+  }
+  async turnOf(id, event, env, src) {
     const before = this.turn; let done; this.turn = new Promise((r) => { done = r; });
     await this.inLine(before);
     const running = { id, since: Date.now(), done };
     this.running = running;
-    try { return await this.deliverOne(id, event, env); }
+    try { return await this.deliverOne(id, event, env, src); }
     finally { if (this.running === running) this.running = null; done(); }
   }
   // wait for the turn ahead; retire the program when the running turn is older than TURN_LIMIT_MS
@@ -265,17 +307,19 @@ export class Live {
     console.error(`vs program retired: turn ${running.id} did not end in ${Date.now() - running.since} ms`);
     if (p) {
       p.retired = true; this.program = null;
-      for (const r of p.pending.values()) r(new Response('vs program retired: a turn did not end\n', { status: 503, headers: { 'content-type': 'text/plain' } }));
+      for (const e of p.pending.values()) e.resolve(new Response('vs program retired: a turn did not end\n', { status: 503, headers: { 'content-type': 'text/plain' } }));
       p.pending.clear();
     }
     if (this.running === running) this.running = null;
     running.done();
   }
-  async deliverOne(id, event, env) {
+  async deliverOne(id, event, env, src) {
     this.program ??= this.start(env);                              // after the await: nothing between choosing the program and delivering to it
-    const p = this.program, response = new Promise((resolve) => p.pending.set(id, resolve));
+    const p = this.program, response = new Promise((resolve) => p.pending.set(id, { resolve, request: src && src.request, bytes: src && src.bytes }));
     p.deliver(event);
-    const r = await response, out = new Response(r.body, r);
+    const r = await response;
+    if (r.status === 101 || r.webSocket) return r;                // an accepted socket (ws accept, an object's forwarded 101): as it is
+    const out = new Response(r.body, r);
     if (env && env.VS_HOST_DEBUG === '1') {
       if (!out.headers.has('x-instantiations')) out.headers.set('x-instantiations', String(this.instantiations));   // a response forwarded from a Durable Object keeps its own
       if (!out.headers.has('x-memory-bytes')) out.headers.set('x-memory-bytes', String(p.mem.buffer.byteLength));
@@ -294,6 +338,31 @@ export class Live {
 //   analytics: write name blobs doubles indexes
 //   sql: exec text params -> [row-object …]
 //   idb: get/put/delete/keys store k [v] — the browser's IndexedDB verbs over the object's own storage (L14 C16)
+// W1. An object's own storage (ctx.storage.kv) has no TTL and no metadata: a put with either keeps them WITH the value,
+// as an envelope {__vs_kv: 1, v, exp, meta} (exp: seconds since 1970, KV's `expiration`; expirationTtl is counted from the
+// put), and get / getx / list / listx honor them as a KV binding does — an expired key reads absent and is deleted, a
+// listing names each key's metadata and expiration. A put without either stores the value as it is.
+const KV_ENV = '__vs_kv';
+function kvWrap(v, opts) {
+  if (!opts) return v;
+  const exp = opts.expiration != null ? Number(opts.expiration)
+            : opts.expirationTtl != null ? Math.floor(Date.now() / 1000) + Number(opts.expirationTtl) : null;
+  const meta = opts.metadata ?? null;
+  return exp === null && meta === null ? v : { [KV_ENV]: 1, v, exp, meta };
+}
+function kvOpen(raw) {                         // a stored value as {v, exp, meta}; null when absent or expired
+  if (raw == null) return null;
+  if (typeof raw === 'object' && raw[KV_ENV] === 1) return raw.exp != null && raw.exp * 1000 <= Date.now() ? null : raw;
+  return { v: raw, exp: null, meta: null };
+}
+function kvSyncList(kv, prefix) {              // [[key, {v, exp, meta}] …] unexpired, in the storage's order; the expired deleted
+  const live = [], dead = [];
+  for (const [k, raw] of kv.list({ prefix })) { const e = kvOpen(raw); if (e) live.push([k, e]); else dead.push(k); }
+  for (const k of dead) kv.delete(k);
+  return live;
+}
+function kvSyncGet(kv, k) { const raw = kv.get(k), e = kvOpen(raw); if (!e && raw != null) kv.delete(k); return e; }
+
 export function bindingOps(env, storage) {
   const kvOf = (ns) => {
     if (ns === '' && storage && storage.kv) return { sync: storage.kv };
@@ -303,19 +372,27 @@ export function bindingOps(env, storage) {
   };
   const ops = {
     kv: {
-      async get(rid, ns, k) { const kv = kvOf(ns); this.answer(rid, kv.sync ? (kv.sync.get(k) ?? null) : await kv.async.get(k)); },
-      async put(rid, ns, k, v, opts) { const kv = kvOf(ns); if (kv.sync) kv.sync.put(k, v); else if (opts && Object.keys(opts).length) await kv.async.put(k, v, opts); else await kv.async.put(k, v); this.answer(rid, true); },
+      async get(rid, ns, k) { const kv = kvOf(ns); this.answer(rid, kv.sync ? (kvSyncGet(kv.sync, k)?.v ?? null) : await kv.async.get(k)); },
+      // getx: {value, metadata} — a binding's getWithMetadata; the object's own storage, the put's envelope (W2)
+      async getx(rid, ns, k) {
+        const kv = kvOf(ns);
+        if (kv.sync) { const e = kvSyncGet(kv.sync, k); this.answer(rid, { value: e ? e.v : null, metadata: e ? e.meta : null }); return; }
+        const r = await kv.async.getWithMetadata(k);
+        this.answer(rid, { value: r.value ?? null, metadata: r.metadata ?? null });
+      },
+      async put(rid, ns, k, v, opts) { const kv = kvOf(ns); const o = opts && Object.keys(opts).length ? opts : null;
+        if (kv.sync) kv.sync.put(k, kvWrap(v, o)); else if (o) await kv.async.put(k, v, o); else await kv.async.put(k, v); this.answer(rid, true); },
       async delete(rid, ns, k) { const kv = kvOf(ns); if (kv.sync) kv.sync.delete(k); else await kv.async.delete(k); this.answer(rid, true); },
       async listx(rid, ns, prefix, limit, cursor) {        // as the namespace answers: a binding's one page, or the object's whole listing
         const kv = kvOf(ns);
-        if (kv.sync) { this.answer(rid, { keys: [...kv.sync.list({ prefix })].map(([k]) => ({ name: k })) }); return; }   // no pages: {keys} only — vs.cf.kv cuts the page
+        if (kv.sync) { this.answer(rid, { keys: kvSyncList(kv.sync, prefix).map(([k, e]) => ({ name: k, metadata: e.meta, ...(e.exp != null ? { expiration: e.exp } : {}) })) }); return; }   // no pages: {keys} only — vs.cf.kv cuts the page
         const o = { prefix }; if (limit) o.limit = limit; if (cursor) o.cursor = cursor;
         const r = await kv.async.list(o);
-        this.answer(rid, { keys: r.keys.map((k) => ({ name: k.name, metadata: k.metadata ?? null })), list_complete: r.list_complete, cursor: r.cursor ?? null });
+        this.answer(rid, { keys: r.keys.map((k) => ({ name: k.name, metadata: k.metadata ?? null, ...(k.expiration != null ? { expiration: k.expiration } : {}) })), list_complete: r.list_complete, cursor: r.cursor ?? null });
       },
       async list(rid, ns, prefix) {                        // the names under `prefix`, in the namespace's order
         const kv = kvOf(ns);
-        this.answer(rid, kv.sync ? [...kv.sync.list({ prefix })].map(([k]) => k) : (await kv.async.list({ prefix })).keys.map((k) => k.name));
+        this.answer(rid, kv.sync ? kvSyncList(kv.sync, prefix).map(([k]) => k) : (await kv.async.list({ prefix })).keys.map((k) => k.name));
       },
     },
     do: {
