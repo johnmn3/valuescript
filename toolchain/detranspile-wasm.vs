@@ -19,6 +19,9 @@
                                               :plain) — the driver's answer to a window whose lifting died
      raw <in.wat> <start> <n> <out>           funcs [start, start+n) as `(unknown-op \"<their WAT>\")`, unread — the
                                               driver's answer to a window whose process died
+     hydrate <in.wat> <list> <out> <idx>      the funcs <list> names, read faithfully (wat->vs-hydrate), with the
+                                              instruction each defn's body form starts at (a source map's hydrated
+                                              text: toolchain/attach-sourcemap.vs --hydrated)
 
    A window is tried lifted (funcs), then plain, then raw; the windowed text is the head, each window's defns in
    order, then the tail. Refused (exit 1): text that is not a
@@ -234,8 +237,114 @@
 
 (defn- int-arg [x] (loop [i 0 v 0] (if (< i (count x)) (recur (inc i) (+ (* v 10) (- (.charCodeAt x i) 48))) v)))
 
+;; ── hydrate: the text a source map shows for a function no source covers ─────────────────────────────────────────
+;; A function of a linked program that no position mark covers (the kernel's, THE LINK's own, THE HOIST's twins) is
+;; read back from the program itself — `wasm2wat --generate-names --fold-exprs` of it, lifted by
+;; vs.wasm.parse/wat->vs-hydrate — and toolchain/attach-sourcemap.vs (--hydrated) maps each defn's head to the
+;; function's body and each body form to the instruction its WAT statement starts at. Which instruction that is, is
+;; counted here, in the WAT: a folded `(op …)` is one instruction after its operands, `(block|loop|if|try_table …)` two
+;; (the `end`), `(else …)` one, `(then …)` none; a bare mnemonic one; immediates, `(param|result|type|local|…)` none.
+
+(def ^:private not-instr-heads #{"param" "result" "type" "local" "export" "import" "catch" "catch_ref" "catch_all"
+                                 "catch_all_ref"})
+(def ^:private end-heads #{"block" "loop" "if" "try_table" "try"})
+(def ^:private not-instr-atoms #{"func" "extern" "any" "eq" "i31" "struct" "array" "exn" "none" "nofunc" "noextern"
+                                 "noexn" "inf" "nan" "i8x16" "i16x8" "i32x4" "i64x2" "f32x4" "f64x2" "i32" "i64" "f32"
+                                 "f64" "v128" "funcref" "externref" "null"})
+
+(defn- instr-atom? [t]
+  (and (> (count t) 0)
+       (let [c (.charCodeAt t 0)] (and (>= c 97) (<= c 122)))
+       (not (contains? not-instr-atoms t))
+       (not (str/includes? t "="))
+       (not (str/starts-with? t "nan:"))))
+
+(defn- count-instrs
+  "the instructions the WAT text s[a, e) writes"
+  [s n a e]
+  (loop [i a k 0]
+    (let [i (skip-blank s n i)]
+      (if (>= i e)
+        k
+        (let [c (code-at s n i)]
+          (cond
+            (= c 41) (recur (inc i) k)
+            (= c 34) (recur (string-end s n i) k)
+            (= c 40) (let [h (head-at s n i)
+                           after (atom-end s n (skip-blank s n (inc i)))]
+                       (cond (contains? not-instr-heads h) (recur (form-end s n i) k)
+                             (= h "then") (recur after k)
+                             (contains? end-heads h) (recur after (+ k 2))
+                             :else (recur after (inc k))))
+            :else (let [j (atom-end s n i)] (recur j (if (instr-atom? (subs s i j)) (inc k) k)))))))))
+
+(defn- statements
+  "a func's text t: its body's statements as the instruction each starts at (a vector), and the body's instruction
+   count — [starts total]. A bare mnemonic starts a statement; an immediate after it belongs to it"
+  [t]
+  (let [n (count t)]
+    (loop [i (skip-blank t n (atom-end t n (skip-blank t n 1))) at 0 starts []]
+      (let [i (skip-blank t n i) c (code-at t n i)]
+        (cond
+          (or (< c 0) (= c 41)) [starts at]
+          (= c 36) (recur (atom-end t n i) at starts)          ;; the func's $name
+          (= c 34) (recur (string-end t n i) at starts)
+          (= c 40) (let [e (form-end t n i)]
+                     (if (contains? not-instr-heads (head-at t n i))
+                       (recur e at starts)
+                       (recur e (+ at (count-instrs t n i e)) (conj starts at))))
+          :else (let [j (atom-end t n i)]
+                  (if (instr-atom? (subs t i j))
+                    (recur j (inc at) (conj starts at))
+                    (recur j at starts))))))))
+
+(defn hydrate
+  "the funcs at the positions listed in <list> (one a line, ascending; a position counts the module's funcs, imports
+   not among them) as DSL paragraphs to <out>, and to <idx> a line a mapped line: `<pos> <line> -1 <total>` for a
+   defn's head (line 0 is <out>'s first; <total> the body's instruction count, its final `end` not among them), then
+   `<pos> <line> <instruction>` for each body form — written only when the reading kept one body form a WAT statement"
+  [path list out idx]
+  (let [s (read-text path) fields (module-fields s)
+        _ (when (nil? fields) (refuse (str path ": not a module")))
+        fs (funcs-of s fields)
+        want (let [t (read-text list) n (count t)]
+               (loop [p 0 v []]
+                 (if (>= p n) v
+                     (let [e (line-end t n p)] (recur (inc e) (if (> e p) (conj v (int-arg (subs t p e))) v))))))
+        keep (set want)
+        needed #{"type" "import" "memory" "global" "table" "tag" "export" "rec"}
+        dsl (lift (window-text s fields (fn [k] (contains? keep k)) (fn [h] (contains? needed h))) p/wat->vs-hydrate)
+        fns (vec (filter fn-item? (rest dsl)))]
+    (loop [ws want line 0 text [] ix []]
+      (if (empty? ws)
+        (do (write-text out (apply str text)) (write-text idx (apply str ix)))
+        (let [k (first ws)
+              item (when (< k (count fns)) (nth fns k))
+              [a e] (nth fields (nth fs k))
+              [starts total] (statements (subs s a e))
+              defn? (and item (seq? item) (contains? '#{defn defn- wasm/defn wasm/defn-} (first item)))
+              body (when defn? (drop (if (map? (nth item 2 nil)) 4 3) item))
+              ;; a func with locals reads as one `(let [<locals>] …)`: its forms are the statements, one a line under it
+              lt (when (and (= (count body) 1) (seq? (first body)) (= 'let (first (first body))) (vector? (second (first body))))
+                   (first body))
+              para (str "  " (cond (nil? item) (str "(unknown-op " (pr-str (subs s a e)) ")")
+                                   lt (let [h (pp-form (take (- (count item) 1) item))]   ;; the head and its `)`, which the let's `))` takes
+                                        (str (subs h 0 (dec (count h))) "\n    (let " (pr-str (second lt))
+                                             (apply str (map (fn [b] (str "\n      " (pr-str b))) (drop 2 lt))) "))"))
+                                   :else (pp-form item))
+                        "\n\n")
+              nl (loop [i 0 c 0] (if (< i (count para)) (recur (inc i) (if (= (.charCodeAt para i) 10) (inc c) c)) c))
+              forms (if lt (drop 2 lt) body)
+              skip (if lt 2 1)   ;; the head's line, and the let's
+              ;; pp-form: the head on its line, each body form on its own after it
+              lines (when (and defn? (= (count forms) (count starts)) (= (+ skip (count starts)) (dec nl)))
+                      (apply str (map-indexed (fn [j st] (str k " " (+ line skip j) " " st "\n")) starts)))]
+          (recur (rest ws) (+ line nl) (conj text para)
+                 (conj ix (str k " " line " -1 " total "\n") (or lines ""))))))))
+
+
 (let [args (vec *command-line-args*)
-      usage "usage: detranspile-wasm <in.wat> [-o <out>] | plan <in.wat> <budget> | preamble <in.wat> <head-out> <tail-out> | funcs|plain|raw <in.wat> <start> <n> <out>"]
+      usage "usage: detranspile-wasm <in.wat> [-o <out>] | plan <in.wat> <budget> | preamble <in.wat> <head-out> <tail-out> | funcs|plain|raw <in.wat> <start> <n> <out> | hydrate <in.wat> <list> <out> <idx>"]
   (cond
     (and (= (count args) 3) (= (nth args 0) "plan")) (plan (nth args 1) (int-arg (nth args 2)))
     (and (= (count args) 4) (= (nth args 0) "preamble")) (preamble (nth args 1) (nth args 2) (nth args 3))
@@ -243,6 +352,8 @@
     (funcs (nth args 1) (int-arg (nth args 2)) (int-arg (nth args 3)) (nth args 4) :funcs)
     (and (= (count args) 5) (= (nth args 0) "plain"))
     (funcs (nth args 1) (int-arg (nth args 2)) (int-arg (nth args 3)) (nth args 4) :plain)
+    (and (= (count args) 5) (= (nth args 0) "hydrate"))
+    (hydrate (nth args 1) (nth args 2) (nth args 3) (nth args 4))
     (and (= (count args) 5) (= (nth args 0) "raw"))
     (raw (nth args 1) (int-arg (nth args 2)) (int-arg (nth args 3)) (nth args 4))
     (= (count args) 1) (whole (nth args 0) nil)

@@ -19,7 +19,7 @@ The JSON is a [source map v3](https://sourcemaps.info/spec.html):
 | `version`        | 3                                                                                                                                                                                                                                                                                                                                                                               |
 | `file`           | none — a module's bytes never depend on the name it is written under (`vs compile p.vs -o q.wasm` and `-o r.wasm` write the same bytes); the tool's `--file` adds one                                                                                                                                                                                                           |
 | `sources`        | the compiled file first, by its path from the output's directory (`p.vs`, `../src/p.vs`); then each prelude piece a mapping names — a required library by its path under `vs/` (`src/vs/wasm/parse.vs`), clojure.test's runtime (`src/vs/kernel/wasm/vs1_clojure_test.vs`), `<prelude>` for the carried namespaces' defs and the `(ns user)` the launcher adds                  |
-| `sourcesContent` | with `--sourcemap` only: the compiled file's text, byte for byte, then `null` for each prelude piece                                                                                                                                                                                                                                                                            |
+| `sourcesContent` | with `--sourcemap` only: the compiled file's text, byte for byte, then `null` for each prelude piece; a page build (`VS_SOURCEMAP_EMBED=1`, below) every source's text, and with `VS_SOURCEMAP_HYDRATE=1` one more source, `wasm-dsl/<file>`: the functions no source covers, read back from the module as wasm DSL                                                       |
 | `names`          | the macros whose expansions mapped code came from (a mapping's fifth field: the breadcrumb, below)                                                                                                                                                                                                                                                                              |
 | `mappings`       | one generated line (a module has no lines); a segment's generated column is a **byte offset into the module**. Segments ascend; a four- or five-field segment says the code from its offset on came from `source:line:col` (0-based in the encoding); a one-field segment says the code from there on maps to no source (a function's prologue, the code between two functions) |
 | `x_vs_funcs`     | an extension: `[funcidx, code offset, name]` for each of the program's functions (the template's are not listed) — the code offset is past the locals; the name is THE LINK's (`user/fib`, a def's qualified name; `form3`, a top-level form's module). A tool reads a mapping as _(funcidx, offset in the function)_ through it whatever bytes precede the function            |
@@ -153,6 +153,74 @@ against the page and asked, through its own modules, what its Sources panel hold
 So source mapping works in DevTools itself, at both tiers. `vs dwarf`'s DWARF is valid and V8 hands it to DevTools;
 showing it in the Sources panel takes that extension (the gap below).
 
+## A page build in DevTools
+
+A program a page runs (aegis's chat client, any `--page` of atom.broker's `scripts/deploy-app`) is debugged in the
+browser it runs in, with nothing served beside it: DevTools resolves a map's `sources` against the module's
+`wasm://wasm/<hash>` URL, which nothing serves, so a source without text in the map shows "Could not load content".
+MEASURED before (2026-12-05, aegis's client.wasm, 43,226 functions, 8,997,600 B linked): it carried no map at all —
+the link over the served eve stream ran with `VS_SOURCEMAP=0` — and the tool as it was, run over the same link, mapped
+74 functions (a 750,773 B map, no text): only the program's own windows were walked.
+
+A page build is `vs compile --debug --sourcemap` with two switches (atom.broker's `build_client.py` and `deploy-app`
+set both; `VS_SOURCEMAP_EMBED=0` / `VS_SOURCEMAP_HYDRATE=0` turn either off), and plain `vs compile`
+keeps its default:
+
+| switch                  | what the map gains                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--debug`               | the module's `name` section: DevTools' call stack names every frame (`vs.core/mapv`, `devtools-sm/tick`)                                                                                                                                                                                                                                                                                                                     |
+| `--sourcemap`           | the compiled file's own text (the switch's ordinary meaning, above) |
+| `VS_SOURCEMAP_EMBED=1`  | `--embed`: every other source's text (a prelude piece as the prelude holds it, a library or core file by its path under the tree), and `--records`: the functions no window's marks cover — the template's (vs.core, the reader, the kernel ports) and THE SERVED STREAM's (eve's) — walked against the records tree they were linked from (`records/<ns>/<def>/`), a record with no `pos` mapped at its function's entry |
+| `VS_SOURCEMAP_HYDRATE=1` | the functions still with no source read back from the module itself as wasm DSL (below): one more source, `wasm-dsl/<file>`                                                                                                                                                                                                                                                                                                 |
+
+`VS_SOURCEMAP_RECORDS=1` / `=0` turns the records pass on or off by itself.
+
+**Hydration: the functions no source covers, read from the module.** The tool's first pass writes those functions —
+THE LINK's dropped members (`unreachable · end`) left out — as window modules of 400 (`--unmapped <dir>`: each window
+its functions, their types, the memories, tables and globals, and every callee outside it an import named by its
+label); `vs compile` reads each back (`wasm2wat --enable-all --no-check --generate-names --fold-exprs`, then
+toolchain/detranspile-wasm.vs `hydrate` — vs.wasm.parse/wat->vs-hydrate, the faithful best-effort reading, a `defn` a
+function, its locals' `let` on a line and each statement a line under it), VS_COMPILE_JOBS windows at a time; a
+second pass of the tool (`--hydrated <dir>`) adds the text as one source and maps each `defn`'s head to the function's
+entry and each body line to the instruction its WAT statement starts at, when the reading kept one form a statement
+(the index's instruction count agrees with the body's), else the head alone. A window that does not read adds nothing.
+
+Where it runs was decided by measurement: at build time, in the module. Chrome's DevTools fetches a source map's
+resources itself, through the DevTools protocol (`Network.loadNetworkResource`), not through the page, so a page's
+service worker cannot answer for a source. MEASURED (2026-12-05, headless Chromium of Playwright's chromium-1243, a page
+whose service worker answers `/hyd/a.vs`): the page's own `fetch` of it was answered by the service worker;
+`Network.loadNetworkResource` of the same URL went past it to the server (`404`, `net::ERR_HTTP_RESPONSE_CODE_FAILURE`).
+And a deployed map's sources resolve against the module's `wasm://wasm/` URL, which nothing serves. Text built into the map is the one place DevTools reads it from with no server, no extension
+and no page code.
+
+MEASURED (2026-12-05, aegis's client.wasm as above; the box shared with a kernel build, load ~7 on 4 cores):
+
+|                                         | before        | `--embed --records` | and hydrated                           |
+| --------------------------------------- | ------------- | ------------------- | -------------------------------------- |
+| functions mapped (of 14,002 THE LINK kept) | 74          | 4,007 (from source) | 13,999: 4,007 source, 9,992 wasm DSL   |
+| sources with text                       | 0             | 57 of 57            | 58 of 58                               |
+| mappings                                | —             | 86,634              | 189,536                                |
+| map (JSON)                              | 750,773 B     | 3,417,647 B         | 18,181,255 B (13,698,606 B DSL text)   |
+| module · gzip -9                        | 8,997,600 · 1,493,640 B | 13,554,519 · 2,850,201 B | 33,239,331 · 4,957,546 B |
+| the tool                                | —             | 59 s (records 20.5 s) | + 25 windows read back: 75 s + 679 s, two at a time; second pass 140 s |
+
+Of the 9,992 functions read back: 2,927 top-level forms (`form<k>`, the template's and the served stream's), 2,409
+unnamed (the kernel's and THE LINK's), 1,856 `ROW`, 803 `program/…`, and the library namespaces compiled in THE
+SESSION for this program whose window modules carry no position marks and whose defs the records tree does not hold
+(201 `vs.cap/…`, 73 `vs.host.wasi/…`, 51 `eve.aegis.regions/…`, and fewer of each other). 9,700 of them map a body form
+a line.
+
+**What maps to no line.** Three functions, each past what one reading holds (a body over 65,536 B, or nested over 64
+deep), are counted and left out — on aegis's client THE LINK's `invoke/d1` (371,227 B), `invoke/d2` (37,129 B) and
+`_start` (238,844 B); DevTools shows their disassembly. THE LINK's 29,224 dropped members are `unreachable` and never
+run.
+
+Pinned by test/hosts/browser/devtools_sourcemap_test.py: progs/devtools_sm.vs compiled as a page build, run on the
+page's thread, driven over the DevTools protocol in headless Chromium — every source has its text; breakpoints at the
+map's offsets for a line of the program, of vs.core (`mapv`) and of eve (`crc32-portable`, crc32.cljc) are hit and map
+back to their lines; a breakpoint on a hydrated body line is hit at its offset; the paused call stack names its
+functions.
+
 ## A module that embeds no text: wasm DSL
 
 `vs detranspile` of a module whose map embeds no text — or of any module with `--dsl`, a foreign compiler's too —
@@ -217,4 +285,10 @@ and `test/vs/wasm/detranspile_foreign_test.vs` (clang 18's `fib.wasm`, `test/vs/
   DevTools reads the map.
 - **The default tier's text in DevTools.** A map without `sourcesContent` names `p.vs`, which DevTools resolves
   against the module's `wasm://wasm/` URL: it lists the file, sets a breakpoint by line and shows a pause at its line,
-  and has no text to show ("Could not load content"). `--sourcemap` embeds the text.
+  and has no text to show ("Could not load content"). `--sourcemap` embeds the compiled file's text; a page build
+  (`--sourcemap` with `VS_SOURCEMAP_EMBED=1`) every source's (§"A page build in DevTools").
+- **A page build's price.** Hydration reads every window back in a process of its own (on aegis's client: 25 windows,
+  12 s to 170 s each, 754 s two at a time on a shared box) and runs the tool a second time (140 s; its JSON writer
+  alone 41 s over the 13.7 MB of read-back text), which repeats the first pass's walks; the module grows 3.7 times
+  (1.49 MB to 4.96 MB gzipped). A hydrated function is named by THE LINK's label, else `f<index>`; its locals and
+  callees keep wasm2wat's generated names.
