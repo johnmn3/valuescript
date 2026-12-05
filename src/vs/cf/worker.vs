@@ -8,8 +8,10 @@
    content-type defaults, how the body goes out), the Durable Object request shaping (do-request, do-url, url-encode)
    and reply relay (do-reply->ring), the error mapping (a throw maps to its data :status, else 500), and the JSON body
    readers. The platform calls are vs.host ops: fetch-do / fetch-do-ring are the `do` family, one blocking call each
-   (the wrapper suspends the program until the object answers). A WebSocket upgrade has no host family: upgrade-websocket
-   throws, naming that.
+   (the wrapper suspends the program until the object answers). A WebSocket upgrade is the `ws` family's
+   (upgrade-websocket, where the host announces it: a Durable Object, Node), and forward-do! hands a request to an
+   object unchanged, so the object's 101 and socket reach the client through the Worker; where no host serves `ws`,
+   upgrade-websocket throws a 501.
 
    SHAPES. A request is {:request-method :uri :query-string :headers {lower-case names} :body text :host/id …}; the
    Worker's bindings are not data — a handler reads a var or secret with System/getenv and a namespace through
@@ -155,10 +157,39 @@
   [ring-handler]
   (server/serve (make-handler ring-handler)))
 
+(defn websocket-request?
+  "is `req` a WebSocket upgrade (header upgrade: websocket, in any case)?"
+  [req]
+  (= "websocket" (str/lower-case (str (get (:headers req) "upgrade")))))
+
 (defn upgrade-websocket
-  "A WebSocket upgrade has no host family on any wrapper (L18 reports it as a named gap): throws"
-  [_ring-req _handler]
-  (throw (ex-info "upgradeWebSocket: no host serves a websocket op family" {:status 501})))
+  "(upgrade-websocket req opts) — accepts request `req`'s WebSocket upgrade through the host's `ws` family: opts {:tags
+   [tag …] (strings: on a Durable Object the hibernation tags vs.host/ws-send-tag! fans out to) :on-event f (f the
+   program's socket-event handler, vs.host/on-ws-event!: set when given)}. Returns {:status 101 :ws/socket sid}: the
+   request is answered (vs.host/ws-accept!), so whatever the handler returns for it is not sent. Throws {:status 501}
+   where no host serves `ws`, {:status 426} when req is not an upgrade."
+  [req opts]
+  (cond
+    (not (host/serves? :ws))
+    (throw (ex-info "upgradeWebSocket: no host serves a websocket op family" {:status 501}))
+    (not (websocket-request? req))
+    (throw (ex-info "upgradeWebSocket: the request is not a WebSocket upgrade" {:status 426}))
+    :else
+    (do (when (some? (:on-event opts)) (host/on-ws-event! (:on-event opts)))
+        {:status 101 :headers {} :body nil
+         :ws/socket (host/ws-accept! (:host/id req) (vec (or (:tags opts) [])))})))
+
+(defn forward-do!
+  "(forward-do! req do-binding name) — answers `req` with the Durable Object `name` of namespace `do-binding`'s answer to
+   the request itself, unchanged both ways (vs.host/forward!): no body crosses the program, so a WebSocket upgrade's 101
+   and socket reach the client. `url` (optional) is the URL the object sees, default the request's own; `headers` (a
+   map, optional) are set over the request's own. Returns {:status 101} — the request is answered; what the handler
+   returns for it is not sent"
+  ([req do-binding name] (forward-do! req do-binding name nil nil))
+  ([req do-binding name url] (forward-do! req do-binding name url nil))
+  ([req do-binding name url headers]
+   (host/forward! (:host/id req) do-binding name url headers)
+   {:status 101 :headers {} :body nil}))
 
 ;; ── wrap-env ────────────────────────────────────────────────────────────
 
@@ -296,4 +327,16 @@
    program when it is due. One alarm per object: a later call moves it. nil"
   [ms]
   (host/value! [:timer :alarm ms])
+  nil)
+
+(defn get-alarm
+  "(get-alarm) — in a Durable Object: when the object's own alarm (set-alarm!) is due, in milliseconds since 1970; nil
+   when none is set"
+  []
+  (host/value! [:timer :alarm-get]))
+
+(defn delete-alarm!
+  "(delete-alarm!) — in a Durable Object: the object's own alarm (set-alarm!) removed; it is not delivered. nil"
+  []
+  (host/value! [:timer :alarm-delete])
   nil)
