@@ -519,7 +519,7 @@
            :body (get m "body")
            :body-b64 (get m "body_b64")
            :cf (get m "cf")
-           :remote-addr (get m "remote")}))))
+           :remote-addr (get m "remote")})))))
 
 (defn respond!
   "answers request `id` (a request map's :host/id) with a Ring response {:status :headers :body}; the body is UTF-8
