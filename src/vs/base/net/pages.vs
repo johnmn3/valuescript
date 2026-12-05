@@ -581,9 +581,10 @@
     nil))
 
 (defn run-policy!
-  "one run of the working-set policy now (the read rows run it one entry in 4,096 once working-set! installed it, never
-   inside a fault's serve): the bound's evictions, and each window tier's slots recycled (half its slots kept free or
-   pending, at least 2). nil"
+  "one run of the working-set policy now (once working-set! installed it: at every unit's end that leaves no unit open on
+   any thread — vs.core/rt-unit-end, a server's request — and, in a program that opens no unit, from the read rows one
+   entry in 4,096; never while a unit is open, never inside a fault's serve): the bound's evictions, and each window
+   tier's slots recycled (half its slots kept free or pending, at least 2). nil"
   []
   (when-let [st (deref -ws)]
     (if (= :file (:mode st)) (-file-policy) (-memory-policy)))

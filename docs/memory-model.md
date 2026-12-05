@@ -80,7 +80,11 @@ same old-vs-new comparison by offset and has three modes:
 
 - **mode 2 — a frame's own last use frees at once.** The analyzer's `rt-drop-own` / `rt-supersede`,
   `retire_tree_diff_free` and `retire_drop_nodes` free a block only when no holder counts it (`tally_count` −1,
-  `retire.vs:270`). A counted block is its holders', never the diff's.
+  `retire.vs:270`). A counted block is its holders', never the diff's. The kstat rows' receipts follow the same rule:
+  `rt-kstat-free` frees a receipt only when no holder counts it (program_runtime.vs, 2026-12-05 — before, the
+  working-set policy's `rt-kstat-adopted` receipt, captured by a closure and freed in a `finally`, was freed under its
+  binding's count; run from a read row inside a chat01 request the binding's drop landed on the block's next occupant,
+  and the request answered 403 or trapped out of bounds, by where the tick fell).
 - **mode 1 — the census:** the receipts.
 - **mode 0 — candidates:** they go to the tally's queue (`tally_retire`).
 
@@ -247,7 +251,13 @@ block it logged that no holder took, so every holder that keeps a block past its
   'cst ' 'bxt ' 'afn ' 'bfn ' 'mfn ' 'vfn ', var, namespace, 'vsx ' 'vst '). The analyzer's IR nodes and frames keep raw
   words in their slots, so they are leaves and never freeable (MEASURED: read as references, an IR node's negative
   self-slot id faulted `tl_is_block`, chain p3e, 2,662 of 2,687 gen-1 windows dead). The kernel collections, closures,
-  builders, lazy seqs, cons cells, sorted shapes, record type boxes and slab structs are read by kind.
+  builders, lazy seqs, cons cells, sorted shapes, record type boxes and slab structs are read by kind. A leaf kind a
+  program makes per call is read as a leaf: a string, a number box, and the BINARY value (program_runtime.vs `bin_new`,
+  a string leaf's layout under the type-CID 'byte'; `tally.vs` `TALLY_BIN_CID_LO`, 2026-12-05 — before, every binary a
+  unit's wire encode / decode made was refused and noted unknown: 29,102 blocks and ~2.5 regions a unit kept for the
+  run, MEASURED on a 300-entry map's round trip), and the exact numbers (numtower.vs `nt_lit`: BIGINT, RATIO, BIGDEC,
+  read by their typekey word alone, `tl_exact_num` — before, a claim gate's signature arithmetic kept ~85,000 blocks a
+  committed write, MEASURED on chat01's recorded Durable Object turns).
 - **The toss frees only a kind it reads.** It never frees a raw table, an atom, a keyword, a char, a BOOL, a NIL, a var
   or a namespace: those live for the run or are kept. Leak over use-after-free (rule 12).
 - **A raw keeper counts.** An intern or cache that hands a block out again holds it for the run (`tally_permanent`: the

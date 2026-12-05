@@ -537,6 +537,8 @@
      (wasm/import kernel/tally_store_rel [:i32 :i32 :i32 :i32])   ;; pstore's applied path: the store rule, the slot written, old released with bottom 2 (THE READ FLOOR)
      (wasm/import kernel/tally_unit_enter [])   ;; THE READ FLOOR's gate: a unit opens on this thread
      (wasm/import kernel/tally_unit_leave [])   ;; … and closes
+     (wasm/import kernel/tally_units_open [])   ;; the units open on every thread: the working-set policy runs at none (AT REST)
+     (wasm/import kernel/tally_count [:i32])   ;; rt-kstat-free's gate: a receipt a holder counts is the holder's (-1: none does)
      (wasm/import kernel/tally_floor_main [])   ;; … and this thread began the run
      (wasm/import kernel/tally_mt_spawn [])   ;; … and a task is about to be posted to another thread (the spawner raises cell 928)
      (wasm/import kernel/tally_floor_mark [])   ;; THE READ FLOOR: a store-ruled slot handed out uncounted at the open depth
@@ -30586,8 +30588,17 @@
          s))
      (wasm/defn f1162 {:export "prog:vs.core/rt-kstat-at"} [s i]
        (cbox_i32 (wasm/i32-load (wasm/+ s (wasm/shl (uzp i) 2)))))
+     ;; THE TALLY'S RULE (retire.vs mode 2's, 2026-10-26): a receipt a holder counts is that holder's — a `let` that binds
+     ;; it, a closure that captures it — and its drop and the flush free it; only one no holder counts is freed here.
+     ;; MEASURED before (2026-12-05, chat01's recorded Durable Object turns through aegis.broker.main/handle, the
+     ;; working-set policy's `(let [s (rt-kstat-adopted)] … (finally (rt-kstat-free s)))` run from a read row's tick
+     ;; inside a request, no page evicted): free_block_off's tl_forget erased the binding's count, the 10,240-B block was
+     ;; handed out again to the request, and the binding's drop landed on the new occupant — the first cas-root answered
+     ;; 403 claim/signature, or claim/unknown-principal, or trapped `out of bounds memory access`, by where the tick fell
+     ;; (4 of 8 phases); the UNHELD counter rose ~4 a run. With this gate, 16 of 16 phases answer every turn, UNHELD 0
      (wasm/defn f1163 {:export "prog:vs.core/rt-kstat-free"} [s]
-       (wasm/drop (kernel/free_block_off s))
+       (wasm/when (wasm/= (kernel/tally_count s) -1)
+         (wasm/drop (kernel/free_block_off s)))
        0)
      ;; THE KEYSTREAM ROWS (L14 C7 / L05 C12 — js/kr.ks_enable, js/kr.ks_enabled, js/kr.ks_disable,
      ;; js/kr.ks_sync in core.vs): the kernel exports bound raw, the answers boxed. gak-off is a slab
@@ -31999,10 +32010,20 @@
      ;; after the row's arguments were evaluated, under the row's pin (g, pm_enter: L14 unit 7 round 2) — so no region it
      ;; evicts is reused before that row is over; a policy that throws releases the pin with BUSY and the exception reaches
      ;; the row that ticked it (vs/docs/semantics.md, the working set).
+     ;; Never while a unit is open on any thread (kernel tally_units_open): a unit's values in adopted pages — a map entry,
+     ;; an atom's value, an argument map's field — are held by no region count (the hold ledger that held stored values is
+     ;; deleted; only a let / loop binding holds, eve_region_bind), and the row's pin covers that row alone, so a release
+     ;; here let the next adoption of the same unit reuse the region under them. A program with units runs the policy AT
+     ;; REST instead (pm_policy_at_rest, from rt-unit-end). MEASURED before (2026-12-05, chat01's recorded Durable Object
+     ;; turns replayed through aegis.broker.main/handle, each a unit, under a 4-region bound, rt-kstat-free's gate in): the
+     ;; tick's evictions inside the requests answered the second pass's first cas-root 403 claim/foreign-block (a block
+     ;; of an evicted page the request still read); at rest the same three passes answer every turn as the unbounded run
+     ;; does, at most 4 adopted pages resident
      (wasm/defn- pm_tick {:return :none} [g]
        (wasm/let [f 0 t 0 e 0]
          (wasm/set! f (policy_now))   ;; PR_TIER_POLICY_OFF: the atom's value (0 when none is installed)
          (wasm/when (wasm/zero? f) (wasm/return))
+         (wasm/when (kernel/tally_units_open) (wasm/return))
          (wasm/set! t (wasm/atomic-rmw-add :i32 168 1))   ;; PR_TIER_TICK_OFF
          (wasm/when (wasm/bit-and t 4095) (wasm/return))
          (wasm/when (kernel/eve_pm_depth 0) (wasm/return))
@@ -32401,9 +32422,28 @@
            (wasm/do
              (wasm/drop (kernel/eve_hold_release_to (wasm/i32-load m :offset 20)))
              (wasm/drop (kernel/tally_scope_toss s))
-             (wasm/drop (kernel/tally_unit_leave)))   ;; THE READ FLOOR's gate: after the toss (its frames are done)
+             (wasm/drop (kernel/tally_unit_leave))   ;; THE READ FLOOR's gate: after the toss (its frames are done)
+             (wasm/when (wasm/zero? (kernel/tally_units_open)) (pm_policy_at_rest)))
            (wasm/drop (kernel/eve_hold_release_to 0)))
          0))
+     ;; THE WORKING-SET POLICY AT REST: the last unit open on any thread has ended (its toss done), so no frame holds a
+     ;; value in an adopted page and the policy's releases are reused under nothing a unit reads (pm_tick runs none while
+     ;; a unit is open). The policy runs in a unit of its own (what it allocates goes with that unit's toss, not the run);
+     ;; that unit's own end finds BUSY (PR_TIER_BUSY_OFF 172) taken and does not recurse. A policy that throws here has no
+     ;; row to reach — rt-unit-end runs in a server's `finally` (vs.base.http-server/serve), where a throw would end the
+     ;; loop — so its unit ends, BUSY is released, and the next unit's end runs it again
+     (wasm/defn- pm_policy_at_rest {:return :none} []
+       (wasm/let [f 0 u 0]
+         (wasm/set! f (policy_now))
+         (wasm/when (wasm/zero? f) (wasm/return))
+         (wasm/when (kernel/eve_pm_depth 0) (wasm/return))
+         (wasm/when (wasm/atomic-rmw-cas :i32 172 0 1) (wasm/return))   ;; PR_TIER_BUSY_OFF: one policy run at a time
+         (wasm/set! u (pm_unit_begin))
+         (wasm/drop (wasm/block caught :- :i32
+                      (wasm/drop (wasm/try-table :- :i32 [[:catch f1gap caught]] (pcall0 f)))
+                      0))
+         (wasm/drop (pm_unit_end u))
+         (wasm/atomic-store :i32 172 0)))
      ;; (vs.core/rt-tally-store! c old v) — THE STORE RULE applied by a program's in-place store into container c (kernel
      ;; tally_store: a counted c holds v and lets old go; an uncounted c that no open log noted holds a v the open log
      ;; noted — U4, perf-1brc-vanilla 2026-10-25): core.vs lazy-realize's store of a carrier's realized value, as the

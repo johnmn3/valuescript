@@ -2382,8 +2382,10 @@
      ;; MF1 round 2b, the coordinator's ruling A of 2026-10-14: a row's answer holds nothing, so a unit that scans N pages
      ;; holds no region. What a throw's unwinding skips stays on this thread's list and is released by the registration
      ;; lifetime of the unit: the top-level form, the task, the request (eve_hold_release_to the unit's mark). A value an
-     ;; atom, var, def or side table stores is held by the hold ledger (retire.vs rt_lg_region: the same region count,
-     ;; raised and lowered where the ledger's own count is). The policy may still EVICT the page (the header's
+     ;; atom, var, def, map or side table stores holds NO region: the hold ledger that held those (retire.vs rt_lg_region)
+     ;; is deleted (memory-model.md, the ledger row), so a program with units runs the policy only when no unit is open
+     ;; (program_runtime.vs pm_policy_at_rest / pm_tick: MEASURED 2026-12-05, a mid-unit eviction under a value the unit
+     ;; still read — a chat01 cas-root refused claim/foreign-block). The policy may still EVICT the page (the header's
      ;; magic only: every other byte stays, so the holder reads its own bytes); the region's REUSE, the transition that
      ;; would replace those bytes, is refused while it is held (claim_region_reuse; a window tier's recycle asks
      ;; eve_region_held). Not an epoch pin: only the regions of values the form holds are held; every other
