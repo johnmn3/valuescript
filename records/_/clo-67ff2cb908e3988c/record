@@ -6,4 +6,4 @@ module clo-67ff2cb908e3988c clo-67ff2cb908e3988c.wasm sha256:5b597427ae58c00df78
 leaf clo-67ff2cb908e3988c 0 "eve.flat.chunk/handle-digest"
 leaf clo-67ff2cb908e3988c 1 "lookup-value"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

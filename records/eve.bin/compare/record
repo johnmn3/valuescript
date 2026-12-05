@@ -3,7 +3,7 @@ name eve.bin/compare
 source vendor/eve/src/eve/bin.cljc
 span sha256:5ca82941ed71b76277248e39750f2e35e11998b9119dce8c92b3b9e6aac74e01 600
 module meta meta.wasm sha256:06a2cf92727889df3f3340ee25d3c193f82ff53f77f47350f870b83e92ff2422 990 kind=0
-module fn fn.wasm sha256:7f2a74c3fdcda8404f13bab3a32e7eefba1f41a0b18f420ce81dec3baad01b8d 5521 kind=1 arity=66
+module fn fn.wasm sha256:bf17b306f3db95d613e0c7cede7b86119e6915e16b05d594547da90c6cd36ed8 5525 kind=1 arity=66
 leaf meta 0 "eve.bin/compare"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ inline eve.bin/run-u8
 inline eve.flat-io/bytes-cmp
 inline eve.flat-io/chunk-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

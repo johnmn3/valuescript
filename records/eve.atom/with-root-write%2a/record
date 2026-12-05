@@ -3,7 +3,7 @@ name eve.atom/with-root-write*
 source vendor/eve/src/eve/atom.cljc
 span sha256:35991b79488d35dd3dc9929a1cd44044b7df057b84988807848e5a1b7685fcd4 346
 module meta meta.wasm sha256:8734ed781ae7bda87a1a1b0cd4ebf90e57cf0fe0a95d7b1df958603ea149f6a9 1014 kind=0
-module fn fn.wasm sha256:d077b83c9e25648dbd3e234fe427d1b48ca3b67463c196f4b7c0a5f0bace0c16 3437 kind=1 arity=68
+module fn fn.wasm sha256:d1b841e01ee2398c34c89fd5e03415577104ecf6e5d7790e30a8ea425a0efac5 3406 kind=1 arity=68
 leaf meta 0 "eve.atom/with-root-write*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,12 +28,12 @@ leaf fn 0 "eve.atom/with-exclusive-hold*"
 leaf fn 1 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
 leaf fn 2 "lookup-value"
 leaf fn 3 "eve.mem/IMemRegion--vs-t--add-i32!"
-leaf fn 4 "vs.core/rt-ptab-call3"
+leaf fn 4 "vs.core/rt-ptc-call3"
 leaf fn 5 "vs.core/num-neg?"
 leaf fn 6 "exclusive-hold protocol: ROOT_INFLIGHT count is corrupt"
 leaf fn 7 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf fn 8 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 9 "vs.core/rt-ptab-call2"
+leaf fn 9 "vs.core/rt-ptc-call2"
 leaf fn 10 "identity"
 leaf fn 11 "\x02:op"
 leaf fn 12 "\x02:enter"
@@ -60,7 +60,7 @@ leaf fn 32 "vs.core/num-add"
 leaf fn 33 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
 leaf fn 34 "vs.core/rt-lng-bits"
 leaf fn 35 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 36 "vs.core/rt-ptab-fn"
+leaf fn 36 "vs.core/rt-ptc-fn"
 leaf fn 37 "apply"
 leaf fn 38 "Thread/sleep"
 leaf fn 39 "vs.core/num-inc"
@@ -70,4 +70,4 @@ leaf fn 42 "clo-856a28ecbfc6bdef"
 leaf fn 43 "try-runtime"
 inline eve.atom/enter-inflight!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

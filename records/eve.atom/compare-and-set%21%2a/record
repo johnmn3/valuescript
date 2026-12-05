@@ -3,7 +3,7 @@ name eve.atom/compare-and-set!*
 source vendor/eve/src/eve/atom.cljc
 span sha256:40611c6cf3892274262fd6a41a0d21d9196b0debb8831a3604281d2418815117 290
 module meta meta.wasm sha256:d35cf0958f8efabb165f14d366a4927dcdae0c0585887c01b09260daf8a21c68 931 kind=0
-module fn fn.wasm sha256:8d4c163522fbbabfa6a8fbec46d2463efb9b66837e8c7f8baa14ac3fa8e3b002 679 kind=1 arity=67
+module fn fn.wasm sha256:9f5b3d398181526348d264c4e70e1a70abdfb71cd2c11a5708bd4172e3f055f4 652 kind=1 arity=67
 leaf meta 0 "eve.atom/compare-and-set!*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,11 +23,10 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf fn 4 "eve.atom/mmap-compare-and-set!"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn 3 "eve.atom/mmap-compare-and-set!"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.slab-io/region-sub-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:ba6e09347f7805dd706f40c432fb866c595c7327e98744c56faadfd81e80a955 123
 module meta meta.wasm sha256:4988d7572d62b285b30871e85c2a529831bc5cf6f324bdc8ce7971a4f70b4313 767 kind=0
-module fn fn.wasm sha256:fba61d73b21acd26ea21ea2ec4658b120b2e0b396fbe1397599f17ffac720fc4 1328 kind=1 arity=67
+module fn fn.wasm sha256:48345b910c29ebbc1b3059d6332a4fc060755b5ab2d8085654c747eaa59655a2 1332 kind=1 arity=67
 leaf meta 0 "eve.slab-io/region-sub-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 3 "vs.core/num-sub"
 leaf fn 4 "mmap/add-i32!"
 leaf fn 5 "eve.mem/-sub-i32!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

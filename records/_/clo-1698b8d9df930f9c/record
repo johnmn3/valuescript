@@ -2,7 +2,38 @@ vs-record 1
 name clo-1698b8d9df930f9c
 source vendor/eve/src/eve/atom.cljc
 span sha256:ca044ec175d72c06a693ab837378566a39b5fe798388c41119e8adc9c6705e08 333
-module clo-1698b8d9df930f9c clo-1698b8d9df930f9c.wasm sha256:c61d5e8cb147ab580cbb4f050e59eb55b860608dd93eb742be60f3c059100060 454 kind=1 cid=clo-1698b8d9df930f9c capc=1 argc=0 arity=65
-leaf clo-1698b8d9df930f9c 0 "eve.atom/mmap-claim-slot!"
+module clo-1698b8d9df930f9c clo-1698b8d9df930f9c.wasm sha256:0c67e8dac9ce3aa41fabc8ba5b9688473d218a87a34bab79d51a46b31c3b2c47 3449 kind=1 cid=clo-1698b8d9df930f9c capc=1 argc=0 arity=65
+leaf clo-1698b8d9df930f9c 0 "vs.core/rt-lng-bits"
+leaf clo-1698b8d9df930f9c 1 "eve.deftype-proto.data/MAX_WORKERS"
+leaf clo-1698b8d9df930f9c 2 "lookup-value"
+leaf clo-1698b8d9df930f9c 3 "vs.core/num-lt"
+leaf clo-1698b8d9df930f9c 4 "eve.deftype-proto.data/OFFSET_WS_STATUS"
+leaf clo-1698b8d9df930f9c 5 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-1698b8d9df930f9c 6 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-1698b8d9df930f9c 7 "vs.core/num-mul"
+leaf clo-1698b8d9df930f9c 8 "vs.core/num-add"
+leaf clo-1698b8d9df930f9c 9 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
+leaf clo-1698b8d9df930f9c 10 "eve.deftype-proto.data/WORKER_STATUS_ACTIVE"
+leaf clo-1698b8d9df930f9c 11 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf clo-1698b8d9df930f9c 12 "vs.core/rt-ptc-fn"
+leaf clo-1698b8d9df930f9c 13 "apply"
+leaf clo-1698b8d9df930f9c 14 "=="
+leaf clo-1698b8d9df930f9c 15 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf clo-1698b8d9df930f9c 16 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-1698b8d9df930f9c 17 "vs.core/rt-ptc-call3"
+leaf clo-1698b8d9df930f9c 18 "vs.core/num-inc"
+leaf clo-1698b8d9df930f9c 19 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-1698b8d9df930f9c 20 "vs.core/rt-ptc-call2"
+leaf clo-1698b8d9df930f9c 21 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf clo-1698b8d9df930f9c 22 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf clo-1698b8d9df930f9c 23 "vs.core/num-neg?"
+leaf clo-1698b8d9df930f9c 24 "System/currentTimeMillis"
+leaf clo-1698b8d9df930f9c 25 "vs.core/num-sub"
+leaf clo-1698b8d9df930f9c 26 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf clo-1698b8d9df930f9c 27 "vs.core/num-gt"
+leaf clo-1698b8d9df930f9c 28 "mmap-atom: no free worker slot in .root"
+leaf clo-1698b8d9df930f9c 29 "vs.core/rt-kvmap-own"
+leaf clo-1698b8d9df930f9c 30 "ex-info"
+leaf clo-1698b8d9df930f9c 31 "throw-error"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

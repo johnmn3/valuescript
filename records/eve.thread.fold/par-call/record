@@ -3,7 +3,7 @@ name eve.thread.fold/par-call
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:8b57cf0324164eabc78f670da76048353442a56bc7afbe6b11494cc64fed359e 726
 module meta meta.wasm sha256:18bdab2443672e29d3ec95478a02ec39c4678a99b1793f394f038a538a4d0d84 1171 kind=0
-module fn fn.wasm sha256:d275c8364d2cb1dc433e707fd83c092cac113ca3c4af3a744c87158decdb647c 1585 kind=1 arity=68
+module fn fn.wasm sha256:9edbb1e181fcd67f41344d660689fec642d54c141db254f349bb3235ecee4c44 1546 kind=1 arity=68
 leaf meta 0 "eve.thread.fold/par-call"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,19 +26,18 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:local"
 leaf fn 1 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-ptab-call1"
-leaf fn 4 "\x02:form"
-leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "clo-9057be616aecd0b3"
-leaf fn 8 "mapv"
-leaf fn 9 "clo-b8832708544f753f"
-leaf fn 10 "every?"
-leaf fn 11 "identity"
-leaf fn 12 "clo-32d2cbe3fc4a06a9"
-leaf fn 13 "clo-390682a54d92535e"
-leaf fn 14 "clo-bfac1e2da97bead6"
+leaf fn 2 "vs.core/rt-ptc-call1"
+leaf fn 3 "\x02:form"
+leaf fn 4 "get"
+leaf fn 5 "identical?"
+leaf fn 6 "clo-9057be616aecd0b3"
+leaf fn 7 "mapv"
+leaf fn 8 "clo-b8832708544f753f"
+leaf fn 9 "every?"
+leaf fn 10 "identity"
+leaf fn 11 "clo-32d2cbe3fc4a06a9"
+leaf fn 12 "clo-390682a54d92535e"
+leaf fn 13 "clo-bfac1e2da97bead6"
 inline eve.thread.fold/shares-heap?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-8c53a0936435f820
+source vendor/eve/src/eve/thread/task.cljc
+span sha256:53db15fc2faa6656e40ffbd28c96fd0c88f6371a79055e752a25e2dbc0ab9292 381
+module clo-8c53a0936435f820 clo-8c53a0936435f820.wasm sha256:b1b93e7970b7874385086e12ecca3b71a228f25a9a3d1acf30f3e021bee5ec4f 745 kind=1 cid=clo-8c53a0936435f820 capc=0 argc=1 arity=65
+leaf clo-8c53a0936435f820 0 "nth"
+leaf clo-8c53a0936435f820 1 "\x01&"
+leaf clo-8c53a0936435f820 2 "vs.core/num-equals"
+leaf clo-8c53a0936435f820 3 "%"
+leaf clo-8c53a0936435f820 4 "str"
+leaf clo-8c53a0936435f820 5 "symbol"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.mem/write-bytes!
 source vendor/eve/src/eve/mem.cljc
 span sha256:62cf4fa0dd2ae8b86f19f07390504474d93ebbac6f834d3834ac0748dbfbda8f 77
 module meta meta.wasm sha256:a1104a4ba8a45a7be79fcc7b25bc7ae6181fd870622f9ec9d29d48898485af99 756 kind=0
-module fn fn.wasm sha256:e1c3f5744f70cbf721b904e1d4d225044bfda0d28bab6fc8a03f6e467bfc5860 584 kind=1 arity=67
+module fn fn.wasm sha256:e13dec348be3c888b8264bf4cc29ea2af0ec6fd64ed24792a121e26426579196 561 kind=1 arity=67
 leaf meta 0 "eve.mem/write-bytes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,8 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.mem/-write-bytes!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

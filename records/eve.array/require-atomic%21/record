@@ -3,7 +3,7 @@ name eve.array/require-atomic!
 source vendor/eve/src/eve/array.cljc
 span sha256:85d7025a8fc17096f931767e341c6d2021291316a6016248b1e864c3571266ab 207
 module meta meta.wasm sha256:7f6433d343eaac303858ea87915de5052122f47242fcf14eebbe20c0cef23c5e 804 kind=0
-module fn fn.wasm sha256:66f0c1e3db47f80233155bac35bcffb1f48f1f3bdab21c75340aae4e959c05d6 1113 kind=1 arity=66
+module fn fn.wasm sha256:e274a21763af31621310091c2fd3e31d2279f9281bdc183fed5dd98a7a4973df 1094 kind=1 arity=66
 leaf meta 0 "eve.array/require-atomic!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,19 +21,18 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "vs.core/num-int"
-leaf fn 4 "vs.core/num-le"
-leaf fn 5 "vs.core/num-not-equals"
-leaf fn 6 " requires an integer-typed array (not supported on :float32/:float64)"
-leaf fn 7 "str"
-leaf fn 8 "\x02:eve/illegal-argument"
-leaf fn 9 "zipmap"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "vs.core/num-int"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-not-equals"
+leaf fn 5 " requires an integer-typed array (not supported on :float32/:float64)"
+leaf fn 6 "str"
+leaf fn 7 "\x02:eve/illegal-argument"
+leaf fn 8 "zipmap"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
 inline eve.array/-subtype
 inline eve.array/subtype->atomic?
 inline eve.encoding/illegal-argument
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

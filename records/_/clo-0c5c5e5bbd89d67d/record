@@ -2,17 +2,16 @@ vs-record 1
 name clo-0c5c5e5bbd89d67d
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:908b2fae458bee9a0afcfda83b97ece6f4df2f889530a24d15c66201eae7cd86 318
-module clo-0c5c5e5bbd89d67d clo-0c5c5e5bbd89d67d.wasm sha256:ada67948d3851089102a14b7217fa0e9705840afc40c178e36e3325c5871186a 1160 kind=1 cid=clo-0c5c5e5bbd89d67d capc=2 argc=1 arity=67
+module clo-0c5c5e5bbd89d67d clo-0c5c5e5bbd89d67d.wasm sha256:402445c79dc4a07f9f3c035b667c93984baaab8b4c6e1b9aa0091cee9ea60aca 1137 kind=1 cid=clo-0c5c5e5bbd89d67d capc=2 argc=1 arity=67
 leaf clo-0c5c5e5bbd89d67d 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf clo-0c5c5e5bbd89d67d 1 "lookup-value"
-leaf clo-0c5c5e5bbd89d67d 2 "vs.core/rt-ptab-call1"
-leaf clo-0c5c5e5bbd89d67d 3 "nth"
-leaf clo-0c5c5e5bbd89d67d 4 "\x02:layout"
-leaf clo-0c5c5e5bbd89d67d 5 "get"
-leaf clo-0c5c5e5bbd89d67d 6 "\x02:offset"
-leaf clo-0c5c5e5bbd89d67d 7 "vs.core/num-add"
-leaf clo-0c5c5e5bbd89d67d 8 "\x02:type"
-leaf clo-0c5c5e5bbd89d67d 9 "eve.obj.impl/read-field"
-leaf clo-0c5c5e5bbd89d67d 10 "vs.core/num-equals"
+leaf clo-0c5c5e5bbd89d67d 1 "vs.core/rt-ptc-call1"
+leaf clo-0c5c5e5bbd89d67d 2 "nth"
+leaf clo-0c5c5e5bbd89d67d 3 "\x02:layout"
+leaf clo-0c5c5e5bbd89d67d 4 "get"
+leaf clo-0c5c5e5bbd89d67d 5 "\x02:offset"
+leaf clo-0c5c5e5bbd89d67d 6 "vs.core/num-add"
+leaf clo-0c5c5e5bbd89d67d 7 "\x02:type"
+leaf clo-0c5c5e5bbd89d67d 8 "eve.obj.impl/read-field"
+leaf clo-0c5c5e5bbd89d67d 9 "vs.core/num-equals"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

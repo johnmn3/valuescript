@@ -3,7 +3,7 @@ name eve.atom/deliver-value
 source vendor/eve/src/eve/atom.cljc
 span sha256:03906eb25ea85968f8d5b72534212cb2573412b21389a0f68c644e5c193433c7 457
 module meta meta.wasm sha256:5e06cb08130761ac050e51c0f5886c655fb46cd94464d4649ef6c8e8d23f4380 1198 kind=0
-module value value.wasm sha256:ee9188b6ee84a77bc6490f503e10cec71786635729e331c6e5f8f2892b8ba71b 474 kind=2
+module value value.wasm sha256:eca2769572497ffc5d4b6b782dcde9afeaed9f09d2a11b5ac1c56664b4873bdf 517 kind=2
 module meta.1 meta.1.wasm sha256:769092f5467f0ec4bd7035314552b7cd050b0809927b08bd87149251c84d47fe 696 kind=0
 module fn fn.wasm sha256:1cfb8104e4039d79e02653fa6dcc108ea63944f62d7336b5358434a9ee0ed202 682 kind=1 arity=67
 leaf meta 0 "eve.atom/deliver-value"
@@ -26,7 +26,9 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.atom/deliver-value"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.atom/deliver-value"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -42,4 +44,4 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/deref-deliver"
 leaf fn 1 "eve.deftype-proto.data/eve->clj"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

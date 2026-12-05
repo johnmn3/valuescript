@@ -3,7 +3,7 @@ name eve.thread.fold/round-trip-cost
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:a1b1f2c8a44db9fe4a0099e2e07541303ec18db0c811c9f8c37dd78117d8944f 785
 module meta meta.wasm sha256:8cc13e780f18fff0d0b1a7d802fd5eac7c869c6c8bdd2ac8828ba10dcd29cce4 1155 kind=0
-module fn fn.wasm sha256:669f314cdc16019df0df5bf4c0f5804109e293a6efabf2a0d8a0c1e2a166fdc2 2261 kind=1 arity=65
+module fn fn.wasm sha256:1ffc3fd89c93ecb7972a78cfaf2ca74311cec40ef6f9f840116f989cfa6fd9ad 2265 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/round-trip-cost"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ leaf fn 29 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread.fold/ceil-quot
 inline eve.thread.fold/round-trips
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

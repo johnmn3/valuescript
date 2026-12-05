@@ -3,11 +3,13 @@ name eve.set/->transient-set
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
 order 1000000
-module value value.wasm sha256:aa17dfe8c4cb47fedcf61c72a1d2f819496b13f7e2598b0e343dd810173fff5e 475 kind=2
+module value value.wasm sha256:947c3a609515ed614fab787ee204cef252bb38655ab1f01e3291e68bf80f67a3 518 kind=2
 module meta meta.wasm sha256:f731b4e1e54d7ce8a283b89982fdacb65f8d6573ee33b29876d9979a5ac4441b 698 kind=0
-module fn fn.wasm sha256:ab4eb8d25802619de046c708a20ab45e33706105dbcde2b86888eafb08f472f0 1970 kind=1 arity=65
+module fn fn.wasm sha256:dce6be30f20764a704b62beecb5e516008f5e07f9a1c4999fb06f67dc8d430c3 1961 kind=1 arity=65
 leaf value 0 "eve.set/->transient-set"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.set/->transient-set"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +23,9 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 3 "lookup-value"
 leaf fn 4 "some?"
 leaf fn 5 "vs.core/prog-h-vs-type"
 leaf fn 6 "eve.deftype-proto.alloc/LoggingSlabIO"
@@ -52,4 +54,4 @@ leaf fn 28 "\x02:pending"
 leaf fn 29 "vs.core/rt-kvmap-own"
 leaf fn 30 "vs.core/rt-typed-t"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

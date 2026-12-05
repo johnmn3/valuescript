@@ -3,7 +3,7 @@ name eve.deftype.registry/field-size
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:933ff76d153a5ac3e9ff51da9d689b0bf678352d7bf1a65e939a3277b06c8179 360
 module meta meta.wasm sha256:a951e96a9ff84911cc9471fd726995c2ea3416021399b1a6e60ab98e137179e3 835 kind=0
-module fn fn.wasm sha256:bbb5ec2310411fb8f6dfc6d237bdcca04d91f3a171c6f3757f6bf4d5a85779b2 1456 kind=1 arity=65
+module fn fn.wasm sha256:d158a256f18ed90dd7fea4481249574b553c954c3ab9b7a4fd222091154374c3 2183 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/field-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "\x02:float32"
 leaf fn 8 "\x02:float64"
 leaf fn 9 "\x02:serialized"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.jlog/slot-off
 source vendor/eve/src/eve/jlog.cljc
 span sha256:423ec3eb2d8be031420fc6222e8b2b5ad01043bcac4aad2ee98c24a0593c1a6f 85
 module meta meta.wasm sha256:5991e99ffaf05c35ba436acbf6626b9aecd4f89e19c8438c61a2bef8052a0ffd 872 kind=0
-module fn fn.wasm sha256:8e74b144dec9c39fc60aacdd13b6b5dba37125de950c640b6da17e9a177d030a 803 kind=1 arity=67
+module fn fn.wasm sha256:c5ba421468f09f25da93c88304f12018950c0baa7125e165fc00be1c75c87c7f 807 kind=1 arity=67
 leaf meta 0 "eve.jlog/slot-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 6 "lookup-value"
 leaf fn 7 "vs.core/num-mul"
 leaf fn 8 "vs.core/num-add"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

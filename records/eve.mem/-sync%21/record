@@ -3,9 +3,8 @@ name eve.mem/-sync!
 source vendor/eve/src/eve/mem.cljc
 span sha256:aa5e64a0b0ed1c51a5014c06b9e875a19fa735e03d567dffdc2b61a766282dc3 465
 order 1000000
-module fn fn.wasm sha256:97f24fd6eb4b73023bf4c9ba0d849bc59e1a47c635e3614a8564ed056f1d533d 516 kind=1 arity=65
+module fn fn.wasm sha256:912e4e0d3becc4a4964ac1c01bb95f95c6e4748315180da2e8488660c9d5d946 493 kind=1 arity=65
 leaf fn 0 "eve.mem/ISyncableRegion--vs-t--sync!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

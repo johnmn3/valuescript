@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/mark-allocated!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:b3ce744302749b9c8dbbaefd67ce4d1ff81ab20b54e4e04fb1ad67d98fd1a99a 498
 module meta meta.wasm sha256:eef85b3bc854e8cfb42273ee1f205ac2b7c40d07aa3b01663339596d7016ee15 1085 kind=0
-module fn fn.wasm sha256:c2e1993bb064a7a5c5a80ca41b0627510582b96c38dab687d3e803bc06e61409 13624 kind=1 arity=66
+module fn fn.wasm sha256:43258c4c333c0964d48baace8c26c767d20e77879f3a03b62e23d01049896764 13627 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/mark-allocated!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,7 +63,7 @@ leaf fn 38 "some?"
 leaf fn 39 "default"
 leaf fn 40 "rest"
 leaf fn 41 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
-leaf fn 42 "vs.core/rt-ptab-call1"
+leaf fn 42 "vs.core/rt-ptc-call1"
 leaf fn 43 "eve.slab-io/domains"
 leaf fn 44 "vs.core/num-add"
 leaf fn 45 "mmap/i32"
@@ -97,11 +97,11 @@ leaf fn 72 "eve.deftype-proto.data/SLAB_HDR_FREE_COUNT"
 leaf fn 73 "vs.core/num-sub"
 leaf fn 74 "mmap/add-i32!"
 leaf fn 75 "eve.mem/-sub-i32!"
-leaf fn 76 "\x02:mark-allocated!"
-leaf fn 77 "eve.deftype-proto.alloc/host-op"
+leaf fn 76 "eve.deftype-proto.alloc/host-op"
+leaf fn 77 "\x02:mark-allocated!"
 leaf fn 78 "vs.core/num-long"
 inline eve.deftype-proto.alloc/ctx-mark-allocated!
 inline eve.deftype-proto.alloc/domain-root
 inline eve.slab-io/domain-ctx
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

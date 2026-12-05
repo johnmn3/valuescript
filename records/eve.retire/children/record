@@ -3,7 +3,7 @@ name eve.retire/children
 source vendor/eve/src/eve/retire.cljc
 span sha256:061dd4e3a5d8c8c3a325248cb3ee5b9daadaf95588a6574e66854356995b17d0 955
 module meta meta.wasm sha256:06a1d546f0a21e6db0f2764a241f4316cb2ba738497d42e7f7ce3729056c8cc2 903 kind=0
-module fn fn.wasm sha256:ba7e5718b4125eecbabb915ed0640bc0a24a2598310f69c42576ba2728effa3c 38647 kind=1 arity=67
+module fn fn.wasm sha256:a7f89276dd2be2befb5078f2d9cf0d43dfaac2b7a785d14808141651c1b14b95 42338 kind=1 arity=67
 leaf meta 0 "eve.retire/children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,12 +53,15 @@ leaf fn 27 "vs.core/num-dec"
 leaf fn 28 "vs.core/num-quot"
 leaf fn 29 "vs.core/num-min"
 leaf fn 30 "clo-01eafabd533a5b23"
-leaf fn 31 "vs.core/num-inc"
-leaf fn 32 "\x02:leaf"
-leaf fn 33 "constantly"
+leaf fn 31 "transient"
+leaf fn 32 "persistent!"
+leaf fn 33 "vs.core/num-inc"
+leaf fn 34 "conj!"
+leaf fn 35 "\x02:leaf"
+leaf fn 36 "constantly"
 inline eve.retire/inline-pointer
 inline eve.retire/slots
 inline eve.retire/trie-live
 inline eve.slab-io/read-i32
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

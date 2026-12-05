@@ -1,0 +1,34 @@
+vs-record 1
+name clo-b18b2554c2d43a94
+source vendor/eve/src/eve/set.cljc
+span sha256:3db287554bc0ad678ccbcaec6f07d88caf7e9738a1ca0df7f7aa87f4d469dffa 633
+module clo-b18b2554c2d43a94 clo-b18b2554c2d43a94.wasm sha256:4c8e414814fbb789e87066a28d9bb6d0d4d450319e49ed0461f9f04e573311bc 5094 kind=1 cid=clo-b18b2554c2d43a94 capc=0 argc=4 arity=68
+leaf clo-b18b2554c2d43a94 0 "\x02:vs-lay-1936406032"
+leaf clo-b18b2554c2d43a94 1 "vs.core/rt-slot-ref"
+leaf clo-b18b2554c2d43a94 2 "\x02:sio__"
+leaf clo-b18b2554c2d43a94 3 "vs.core/rt-field"
+leaf clo-b18b2554c2d43a94 4 "\x02:offset__"
+leaf clo-b18b2554c2d43a94 5 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf clo-b18b2554c2d43a94 6 "lookup-value"
+leaf clo-b18b2554c2d43a94 7 "number?"
+leaf clo-b18b2554c2d43a94 8 "vs.core/num-bnot"
+leaf clo-b18b2554c2d43a94 9 "vs.core/rt-lng-bits"
+leaf clo-b18b2554c2d43a94 10 "vs.core/num-mul"
+leaf clo-b18b2554c2d43a94 11 "vs.core/num-add"
+leaf clo-b18b2554c2d43a94 12 "mmap/i32"
+leaf clo-b18b2554c2d43a94 13 "mmap/load-i32"
+leaf clo-b18b2554c2d43a94 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-b18b2554c2d43a94 15 "eve.set/eve-hash-set?"
+leaf clo-b18b2554c2d43a94 16 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf clo-b18b2554c2d43a94 17 "vs.core/rt-ptc-call1"
+leaf clo-b18b2554c2d43a94 18 "eve.set/retire-tree-diff!"
+leaf clo-b18b2554c2d43a94 19 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-b18b2554c2d43a94 20 "vs.core/num-not-equals"
+leaf clo-b18b2554c2d43a94 21 "eve.set/free-hamt-node!"
+leaf clo-b18b2554c2d43a94 22 "eve.slab-io/domains"
+leaf clo-b18b2554c2d43a94 23 "deref"
+leaf clo-b18b2554c2d43a94 24 "nth"
+leaf clo-b18b2554c2d43a94 25 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-b18b2554c2d43a94 26 "eve.deftype-proto.alloc/-sio-free!"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

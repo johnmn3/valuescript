@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/coalesc-rung-alloc-growing!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:17914ce52e8f4045c7e2ede6c1c0f63b023bb2edba3723d175b1abcbff2a20fb 1651
 module meta meta.wasm sha256:e36c9d3f04ad717461c67d1f6b504a49cbbc1079a52a29df53eeea99a72c9201 1174 kind=0
-module fn fn.wasm sha256:30b404cc74af9678c09f34a146b063bf14de2f39947e40891512e2cbcfecacf5 32997 kind=1 arity=66
+module fn fn.wasm sha256:c5cea34b2aa744ec4a7e83f5b337b8a364b2ac58ba917e55a6d43494effb865f 33001 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,4 +77,4 @@ inline eve.deftype-proto.coalesc/descriptors-exhausted?
 inline eve.deftype-proto.coalesc/rung-size
 inline eve.deftype-proto.coalesc/try-coalesc-alloc-rung!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

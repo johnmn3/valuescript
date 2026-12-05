@@ -3,7 +3,7 @@ name eve.set/collect-member-path-diff-offsets
 source vendor/eve/src/eve/set.cljc
 span sha256:0be367365d735298b83790b3660f1fd3530fe388a7abf6e6af68360d25066ec5 1487
 module meta meta.wasm sha256:340225fb603e03986cd5f55ee9b44c08ffb5fa153c8ac49983600b85c89d2ee3 1304 kind=0
-module fn fn.wasm sha256:4dc5a52a3dfc378d4f795678cbbf4f49f964e6dd8706346105c8138c522765f9 1528 kind=1 arity=67
+module fn fn.wasm sha256:db3d0e920b13b9989dc7c7694b909d9d39a3157c78f27b125f69d31828bb35c9 2609 kind=1 arity=67
 leaf meta 0 "eve.set/collect-member-path-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,22 +23,33 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "identity"
-leaf fn 4 "eve.codec/value->eve-bytes"
-leaf fn 5 "eve.hamt-util/portable-hash-bytes"
-leaf fn 6 "clo-657ce9f8a08cd04e"
-leaf fn 7 "clo-356b0743b804569a"
-leaf fn 8 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 9 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf fn 10 "=="
-leaf fn 11 "eve.set/SHIFT_STEP"
-leaf fn 12 "vs.core/num-add"
-leaf fn 13 "conj"
-leaf fn 14 "vs.core/rt-supersede"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "identity"
+leaf fn 3 "eve.codec/value->eve-bytes"
+leaf fn 4 "eve.hamt-util/portable-hash-bytes"
+leaf fn 5 "clo-657ce9f8a08cd04e"
+leaf fn 6 "clo-ab9ca41feb475096"
+leaf fn 7 "eve.deftype-proto.data/-root-header-off"
+leaf fn 8 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf fn 9 "lookup-value"
+leaf fn 10 "eve.slab-io/read-i32"
+leaf fn 11 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 12 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 13 "=="
+leaf fn 14 "vs.core/num-not-equals"
+leaf fn 15 "eve.set/NODE_TYPE_BITMAP"
+leaf fn 16 "eve.slab-io/read-u8"
+leaf fn 17 "eve.hamt-util/node-bit"
+leaf fn 18 "eve.hamt-util/has-bit?"
+leaf fn 19 "eve.set/NODE_HEADER_SIZE"
+leaf fn 20 "eve.hamt-util/get-index"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "eve.set/SHIFT_STEP"
+leaf fn 24 "conj"
+leaf fn 25 "vs.core/rt-supersede"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.set/serialize-val-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

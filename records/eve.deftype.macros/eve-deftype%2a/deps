@@ -1,5 +1,6 @@
 apply
 clojure.core/get
+clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
 clojure.core/seq-to-map-for-destructuring

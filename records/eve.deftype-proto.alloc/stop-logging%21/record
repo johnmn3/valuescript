@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/stop-logging!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:5e0dd3527a918fea59d1c6e91ca8e56126c4b5234b4d69dcaaaf4f6e3b0cfdf5 271
 module meta meta.wasm sha256:2952a639ec356284e44c5a681f8e5c81a4e561c6f6f89897c7b05eee326814d8 950 kind=0
-module fn fn.wasm sha256:2560ccd8fc1f6d30f5f26612e34fc2ab9c8c4bea13ac3d01258598e9223b8669 923 kind=1 arity=65
+module fn fn.wasm sha256:f7eace3c284fda3a48c4266302953f3eb31089231805defe1e31c26674ec7a2d 927 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/stop-logging!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "\x02:log"
 leaf fn 8 "vs.core/rt-field"
 leaf fn 9 "reset!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

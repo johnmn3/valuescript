@@ -3,9 +3,8 @@ name eve.atom/-atom-slot-idx
 source vendor/eve/src/eve/atom.cljc
 span sha256:42309dc9797afe7896337bb7557cf73ee57af40be242e78131f7da2fcb4e084b 144
 order 1000000
-module fn fn.wasm sha256:b087996e2524fd588552d68801ec2765e74b88cf6bc883f516ba935fb0762d18 518 kind=1 arity=65
+module fn fn.wasm sha256:19252eb128787c20643f59379a6f43b653b72cc963098ffe36116d10ff50758f 495 kind=1 arity=65
 leaf fn 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

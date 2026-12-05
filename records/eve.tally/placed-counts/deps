@@ -1,6 +1,10 @@
 assoc
+clojure.core/assoc!
+clojure.core/get
 clojure.core/merge
 clojure.core/nth
+clojure.core/persistent!
+clojure.core/transient
 conj
 contains?
 empty?
@@ -13,7 +17,6 @@ not
 peek
 pop
 reduce
-update
 vs.core/num-inc
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

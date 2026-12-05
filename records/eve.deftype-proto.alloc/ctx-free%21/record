@@ -3,9 +3,9 @@ name eve.deftype-proto.alloc/ctx-free!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:5b768d6d85c5e9c08e9adbd86d9fbb4679738f500f681dd743bf7a23875c64e8 1596
 module meta meta.wasm sha256:5c0e9fec761e02ad4b25ff20a6faa930f10f2dcc4ba3696ef35e4f2d2150df6e 1017 kind=0
-module value value.wasm sha256:d3693f12829f2ff55eda80bdd01a9cee48f746062618fedd11f3f262cb780eb5 485 kind=2
+module value value.wasm sha256:8b6aecffeac6edc8ad1bf277737f36350cc0b184bb403a40e7cd28d9ba8bc94d 528 kind=2
 module meta.1 meta.1.wasm sha256:bbef6f64eadb81476329ebcaf9f04f3e45837f456015ce0f44fa82f8321dd4b4 718 kind=0
-module fn fn.wasm sha256:243b16212d76262aae541d5e4394cd566e2fbb736d0c6869e52b4b04c78ed16e 16299 kind=1 arity=66
+module fn fn.wasm sha256:9ba1bb1357615dbc6b1273d0283ef81032c407655dc83a6917322a2d03457a93 17267 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/ctx-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,9 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.deftype-proto.alloc/ctx-free!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.deftype-proto.alloc/ctx-free!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -84,4 +86,4 @@ inline eve.slab-io/bitmap-free!
 inline eve.slab-io/region-add-i32!
 inline eve.slab-io/region-store-i32!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

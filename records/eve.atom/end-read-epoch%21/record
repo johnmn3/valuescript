@@ -3,7 +3,7 @@ name eve.atom/end-read-epoch!
 source vendor/eve/src/eve/atom.cljc
 span sha256:563f18601a422e497addf32de117fe27862b09291db5f3f340357020abb21e4f 82
 module meta meta.wasm sha256:b7f871796f80c0b7f281104bd3812698934c444cd1e31203466a3e101f9d0575 748 kind=0
-module fn fn.wasm sha256:51295e47ad1011c41f30d01e5a58abf951634b92f24537f0134e5edf02b2e827 965 kind=1 arity=66
+module fn fn.wasm sha256:7fce963829dacec01a0aa48aeb5cb6ac3cac5ab4d39fe9dd38662455cf1261ef 960 kind=1 arity=66
 leaf meta 0 "eve.atom/end-read-epoch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf fn 5 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 6 "vs.core/num-mul"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 9 "vs.core/rt-ptab-call3"
+leaf fn 9 "vs.core/rt-ptc-call3"
 inline eve.atom/mmap-unpin-epoch!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

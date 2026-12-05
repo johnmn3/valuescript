@@ -2,7 +2,7 @@ vs-record 1
 name clo-a80c22c08bccf1e8
 source vendor/eve/src/eve/guard.clj
 span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
-module clo-a80c22c08bccf1e8 clo-a80c22c08bccf1e8.wasm sha256:a8f0a984b00fb95c6cffc6a3ddf582447f4ea22aa92ced850e0d5d564e1521f9 1990 kind=1 cid=clo-a80c22c08bccf1e8 capc=0 argc=1 arity=65
+module clo-a80c22c08bccf1e8 clo-a80c22c08bccf1e8.wasm sha256:cf1cf686766b4bd22d17c5496ed0de65fa1c0ca2043aca06dabf0aa70f3bcd90 1967 kind=1 cid=clo-a80c22c08bccf1e8 capc=0 argc=1 arity=65
 leaf clo-a80c22c08bccf1e8 0 "\x02:vs-lay-1198488566"
 leaf clo-a80c22c08bccf1e8 1 "vs.core/rt-slot-ref"
 leaf clo-a80c22c08bccf1e8 2 "\x02:v"
@@ -18,7 +18,6 @@ leaf clo-a80c22c08bccf1e8 11 "zipmap"
 leaf clo-a80c22c08bccf1e8 12 "ex-info"
 leaf clo-a80c22c08bccf1e8 13 "throw-error"
 leaf clo-a80c22c08bccf1e8 14 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf clo-a80c22c08bccf1e8 15 "lookup-value"
-leaf clo-a80c22c08bccf1e8 16 "vs.core/rt-ptab-call1"
+leaf clo-a80c22c08bccf1e8 15 "vs.core/rt-ptc-call1"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

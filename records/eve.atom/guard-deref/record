@@ -3,7 +3,7 @@ name eve.atom/guard-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:29844fd1f36f0da688e20179e859e0581b6f74197dd6c8219de6844d138ac3d5 1183
 order 1000000
-module fn fn.wasm sha256:623759f35696ec0452d38825a125e9085d3cd80b001bd555a1947d9847e01823 14884 kind=1 arity=66
+module fn fn.wasm sha256:52a302beb84c091dd7d841c3e91e608d84e8914116e6d0a1f4c95e8fbb945e30 14870 kind=1 arity=66
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:root-r"
@@ -27,7 +27,7 @@ leaf fn 19 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
 leaf fn 20 "vs.core/num-mul"
 leaf fn 21 "vs.core/num-add"
 leaf fn 22 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 23 "vs.core/rt-ptab-call2"
+leaf fn 23 "vs.core/rt-ptc-call2"
 leaf fn 24 "\x02:base-path"
 leaf fn 25 "eve.deftype-proto.alloc/host-slab"
 leaf fn 26 "deref"
@@ -71,7 +71,7 @@ leaf fn 63 "some?"
 leaf fn 64 "default"
 leaf fn 65 "rest"
 leaf fn 66 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
-leaf fn 67 "vs.core/rt-ptab-call1"
+leaf fn 67 "vs.core/rt-ptc-call1"
 leaf fn 68 "eve.deftype-proto.alloc/refresh-jvm-slab-regions!"
 leaf fn 69 "eve.atom/read-root-value"
 leaf fn 70 "eve.guard/*proxy-same-domain?*"
@@ -95,4 +95,4 @@ leaf fn 87 "vs.core/rt-struct-set-mut"
 leaf fn 88 "eve.guard/LazyColl--vs-shape"
 leaf fn 89 "\x02:vs-lay--1183633495"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

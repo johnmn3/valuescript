@@ -3,7 +3,7 @@ name eve.thread.cell/exit-notice!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:d4e113f2f4b347854eafbb13f12c2140d859158eae1e3df2134380e86deaca3a 129
 module meta meta.wasm sha256:b851dd3e200ca91d7872282f8656bd9fec097de9b85f4bf091869dffcad77af7 790 kind=0
-module fn fn.wasm sha256:7ae36d6d90a82435f3d862a02a8019d7639e2c9624fdc4a9b27d336c173475d7 902 kind=1 arity=65
+module fn fn.wasm sha256:e15d1e7cafe47cefb90cc486cb8719325b58b1e957c12256b9e1b9ae3e07404c 897 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/exit-notice!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 3 "\x02:eve.thread/exit"
 leaf fn 4 "get"
 leaf fn 5 "eve.thread.cell/pools"
 leaf fn 6 "eve.thread.cell/IPoolEngine--vs-t--on-exit!"
-leaf fn 7 "vs.core/rt-ptab-call2"
+leaf fn 7 "vs.core/rt-ptc-call2"
 leaf fn 8 "eve.thread.cell/*loop*"
 leaf fn 9 "\x02:st"
 leaf fn 10 "update"
@@ -37,4 +37,4 @@ inline eve.thread.cell/-on-exit!
 inline eve.thread.cell/find-pool
 inline eve.thread.cell/foreign!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

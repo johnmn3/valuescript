@@ -1,0 +1,11 @@
+vs-record 1
+name clo-23dbbd715c3fbe90
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-23dbbd715c3fbe90 clo-23dbbd715c3fbe90.wasm sha256:526a7d7d06843333be09c8d727b37565f48a24fadf8a80f959106b5e4f56128a 698 kind=1 cid=clo-23dbbd715c3fbe90 capc=1 argc=1 arity=66
+leaf clo-23dbbd715c3fbe90 0 "eve.bin/ubyte"
+leaf clo-23dbbd715c3fbe90 1 "lookup-value"
+leaf clo-23dbbd715c3fbe90 2 "vs.core/num-lt"
+leaf clo-23dbbd715c3fbe90 3 "vs.core/num-sub"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/INITIAL_DATA_SIZE
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:4189292add2160e0a3fbcbefd2896a3105304854a398af250e84145241471012 43
-module value value.wasm sha256:8563485e1a7a84c211ed644046c0481ad255bce1fb2a05dbc4d88200aa0dd1b1 550 kind=2
+module value value.wasm sha256:a376cda6ca1739dafd9918b72f3d8165e3e5fd1094883bb162df8192d6f9dd02 554 kind=2
 module meta meta.wasm sha256:8b903149240918ed4b0a8bfa7caef9a000ea41a78730c090abac068fd9623631 732 kind=0
 leaf value 0 "eve.deftype-proto.coalesc/INITIAL_DATA_SIZE"
 leaf value 1 "vs.core/rt-lng-bits"
@@ -20,4 +20,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

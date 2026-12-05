@@ -3,13 +3,11 @@ name eve.thread.task/->Tfn
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:6fb3a602103e8d9bb1522a21ea84753aebd8e1a4d6785b4f5456a1f687334794 29
 order 1000000
-module fn fn.wasm sha256:a3ba0dbd93e07ca1092b0e9be1e6eb337d400de8ea59f0728727a097905391cc 656 kind=1 arity=67
-leaf fn 0 "\x02:vs-type"
-leaf fn 1 "eve.thread.task/Tfn"
-leaf fn 2 "\x02:f"
-leaf fn 3 "\x02:form"
-leaf fn 4 "\x02:args"
-leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "vs.core/rt-typed-t"
+module fn fn.wasm sha256:f68d573cc64e7e6aaa6ab9ff3011719c734a79b96b558a6b2337d2351a43ffa6 689 kind=1 arity=67
+leaf fn 0 "eve.thread.task/Tfn--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--2044461891"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

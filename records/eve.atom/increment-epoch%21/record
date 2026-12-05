@@ -3,7 +3,7 @@ name eve.atom/increment-epoch!
 source vendor/eve/src/eve/atom.cljc
 span sha256:7cea0b997c943187be39bc2efad25de16c35726e1adb0290bf9d1b473d81779a 89
 module meta meta.wasm sha256:0de37a708d185a0a78240cc39910fb9ab782483981681b466b0f01330877a5f6 727 kind=0
-module fn fn.wasm sha256:cca413d24402985a37ac6126a53842d3dee34f8d3526bbc4e50275a623f64d9c 638 kind=1 arity=65
+module fn fn.wasm sha256:7f79a70f5a4b44993b807222ec5dc37f37c989c4caa42fbe082da5176ea59329 637 kind=1 arity=65
 leaf meta 0 "eve.atom/increment-epoch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,8 +22,8 @@ leaf fn 1 "get"
 leaf fn 2 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 3 "lookup-value"
 leaf fn 4 "eve.mem/IMemRegion--vs-t--add-i32!"
-leaf fn 5 "vs.core/rt-ptab-call3"
+leaf fn 5 "vs.core/rt-ptc-call3"
 leaf fn 6 "vs.core/num-inc"
 inline eve.mem/-add-i32!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

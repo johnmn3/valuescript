@@ -1,0 +1,30 @@
+vs-record 1
+name clo-fc8753ec0b7da710
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-fc8753ec0b7da710 clo-fc8753ec0b7da710.wasm sha256:ff9a214c7a817ba0450d9d82e35a82347738aab10106da039083c20831d4efc8 2763 kind=1 cid=clo-fc8753ec0b7da710 capc=0 argc=1 arity=65
+leaf clo-fc8753ec0b7da710 0 "\x02:vs-lay-466857137"
+leaf clo-fc8753ec0b7da710 1 "vs.core/rt-slot-ref"
+leaf clo-fc8753ec0b7da710 2 "\x02:sio__"
+leaf clo-fc8753ec0b7da710 3 "vs.core/rt-field"
+leaf clo-fc8753ec0b7da710 4 "\x02:offset__"
+leaf clo-fc8753ec0b7da710 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-fc8753ec0b7da710 6 "vs.core/num-zero?"
+leaf clo-fc8753ec0b7da710 7 "Can't pop empty list"
+leaf clo-fc8753ec0b7da710 8 "vs.core/rt-kvmap-own"
+leaf clo-fc8753ec0b7da710 9 "ex-info"
+leaf clo-fc8753ec0b7da710 10 "throw-error"
+leaf clo-fc8753ec0b7da710 11 "eve.list/NODE_NEXT_OFFSET"
+leaf clo-fc8753ec0b7da710 12 "lookup-value"
+leaf clo-fc8753ec0b7da710 13 "number?"
+leaf clo-fc8753ec0b7da710 14 "vs.core/num-bnot"
+leaf clo-fc8753ec0b7da710 15 "vs.core/rt-lng-bits"
+leaf clo-fc8753ec0b7da710 16 "vs.core/num-mul"
+leaf clo-fc8753ec0b7da710 17 "vs.core/num-add"
+leaf clo-fc8753ec0b7da710 18 "mmap/i32"
+leaf clo-fc8753ec0b7da710 19 "mmap/load-i32"
+leaf clo-fc8753ec0b7da710 20 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-fc8753ec0b7da710 21 "eve.list/make-list"
+leaf clo-fc8753ec0b7da710 22 "vs.core/num-dec"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

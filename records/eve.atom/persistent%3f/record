@@ -3,7 +3,7 @@ name eve.atom/persistent?
 source vendor/eve/src/eve/atom.cljc
 span sha256:bb9ef45fa254f8103ad450d4433973929ae9b68733f3670a11d8d79d780c62c5 583
 module meta meta.wasm sha256:57959b2d869216a1d7a4b0a5225de8ba43b2f6e641e3fc2943d0834491ef1b3a 1068 kind=0
-module fn fn.wasm sha256:1bbb9845bac0a46d7a0949bbc79a1b6474d2cb9ef2731a8ec82c52a009cae0c6 1851 kind=1 arity=65
+module fn fn.wasm sha256:6d28da6a3c2c504edaad18b975dfa2a2528c6ac489e4e9b68c0356d91dc1c3cd 1842 kind=1 arity=65
 leaf meta 0 "eve.atom/persistent?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,11 +31,11 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "satisfies?"
 leaf fn 9 "eve.deftype-proto.data/IEveSio"
 leaf fn 10 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 11 "vs.core/rt-ptab-call1"
+leaf fn 11 "vs.core/rt-ptc-call1"
 leaf fn 12 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 13 "=="
 leaf fn 14 "boolean"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

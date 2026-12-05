@@ -1,6 +1,7 @@
 ==
 apply
 clojure.core/conj!
+clojure.core/list
 clojure.core/merge
 clojure.core/nth
 clojure.core/persistent!

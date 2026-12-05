@@ -3,9 +3,8 @@ name eve.deftype-proto.alloc/-sio-alloc-flat-block!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:567d1006c3ea49f69c8595a936e3eaaa5787e6589d1f874d554ede25176ea749 645
 order 1000000
-module fn fn.wasm sha256:7627ee7ab915a4ceea46abb353fa75870eedf41a1d7330067ee524e31b797005 571 kind=1 arity=66
+module fn fn.wasm sha256:26cde5d0f4312f196a4e4b3fe8edfc33c226d1d18194afc976578e6efe024f6f 548 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/IFlatDoor--vs-t--sio-alloc-flat-block!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

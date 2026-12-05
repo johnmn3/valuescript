@@ -3,7 +3,7 @@ name eve.atom/IEveAtom--vs-fn
 source vendor/eve/src/eve/atom.cljc
 span sha256:42309dc9797afe7896337bb7557cf73ee57af40be242e78131f7da2fcb4e084b 144
 order 1000000
-module fn fn.wasm sha256:fe9e80706ce735ea08c486f24a3aadbe89008202e717594e18e5808b4c7b43c1 5495 kind=1 arity=66
+module fn fn.wasm sha256:9976ef205d6f2b32e5189879d38b1c7a2ebd65ebba2ae376e56d1d62ca83970e 5499 kind=1 arity=66
 leaf fn 0 "eve.atom/IEveAtom"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

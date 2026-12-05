@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c45737b3c4e93a4f
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
+module clo-c45737b3c4e93a4f clo-c45737b3c4e93a4f.wasm sha256:d61a154d65192102f7e977c2b12b83d9b078856734c730c46003f23d5206be0b 637 kind=1 cid=clo-c45737b3c4e93a4f capc=0 argc=1 arity=65
+leaf clo-c45737b3c4e93a4f 0 "nth"
+leaf clo-c45737b3c4e93a4f 1 "vs.core/char-count"
+leaf clo-c45737b3c4e93a4f 2 "first"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

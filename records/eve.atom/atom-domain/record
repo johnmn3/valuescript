@@ -3,7 +3,7 @@ name eve.atom/atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:4158c096f3063571df407b148ce109209133489ff210a2fc55c930f1c1ba07b7 493
 module meta meta.wasm sha256:47d3f69eb682b9862200c6eca8e7878e51a3cd4fd717120e1e14589f303fe3f2 1044 kind=0
-module fn fn.wasm sha256:987a3ada9a4ca76ad290afb7af4e79a3679313bf9f0fbcf5effc35b303570fb3 2189 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:b29767121c597703ecbc0b9f7bc0b203d3ebb656ed8937c05c15cc830d0f6f28 2180 kind=1 arity=66 rest=1
 leaf meta 0 "eve.atom/atom-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,7 +42,7 @@ leaf fn 15 "constantly"
 leaf fn 16 "eve.atom/mmap-swap!"
 leaf fn 17 "__atom-domain__/root"
 leaf fn 18 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf fn 19 "vs.core/rt-ptab-call1"
+leaf fn 19 "vs.core/rt-ptc-call1"
 leaf fn 20 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 21 "eve.atom/MmapAtom--vs-shape"
 leaf fn 22 "\x02:vs-lay--1739884453"
@@ -59,4 +59,4 @@ inline eve.atom/MmapAtomDomain--vs-new
 inline eve.atom/create-atom-domain!
 inline eve.deftype-proto.alloc/init-domain-views!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

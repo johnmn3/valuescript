@@ -3,7 +3,7 @@ name eve.mem/imr-bitmap-find-free-bulk
 source vendor/eve/src/eve/mem.cljc
 span sha256:2739fb43a7d0957a53ab010a80c72388d86dbc7d15414ec162a5570821dd2d64 1178
 module meta meta.wasm sha256:82271cec54fa230e51add759c990d3cd756d2cc68fa3d4aff60968fd3ebfe6fb 1337 kind=0
-module fn fn.wasm sha256:2360b055585a1970e03abf5b835f4487a76bfcd15bcc9592fc9c8f8eed2fe81b 4733 kind=1 arity=68
+module fn fn.wasm sha256:81ca10b46eaa992e8fdb29eb2c596d79126d37fe43518852e47751ec0cae050a 4701 kind=1 arity=68
 leaf meta 0 "eve.mem/imr-bitmap-find-free-bulk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,25 +24,24 @@ leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.mem/IMemRegion--vs-t--byte-length"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "vs.core/num-sub"
-leaf fn 4 "vs.core/num-pos?"
-leaf fn 5 "vs.core/num-quot"
-leaf fn 6 "vs.core/num-mul"
-leaf fn 7 "vs.core/num-min"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 12 "vs.core/rt-ptab-call3"
-leaf fn 13 "identity"
-leaf fn 14 "clo-cd323e61f01b4575"
-leaf fn 15 "clo-aa3806c50dc91330"
-leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.core/num-inc"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-pos?"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-min"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 11 "vs.core/rt-ptc-call3"
+leaf fn 12 "identity"
+leaf fn 13 "clo-cd323e61f01b4575"
+leaf fn 14 "clo-aa3806c50dc91330"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-inc"
 inline eve.mem/-read-bytes
 inline eve.mem/bitmap-bits-in-region
 inline eve.mem/scan-free
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

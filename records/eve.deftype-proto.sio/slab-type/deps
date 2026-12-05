@@ -1,6 +1,7 @@
 assoc
 clojure.core/concat
 clojure.core/get
+clojure.core/identical?
 clojure.core/list
 clojure.core/merge
 clojure.core/seq

@@ -3,7 +3,7 @@ name eve.atom/lookup-or-create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
 span sha256:dc230bd4282234f39c9b6cbcaf06ec13d2529c35aad0c692e363f6a8797d1ec6 523
 module meta meta.wasm sha256:ce5c4852704a54a1a9dbb73efb99a37829850a9f10f9882bb94b980002d90074 923 kind=0
-module fn fn.wasm sha256:eba5a66fb918ec0cdb8ef4664feef078677c6c012a27d772b75beb1c6ba9d39b 1369 kind=1 arity=67
+module fn fn.wasm sha256:d84e367788164282c35cc325745fa1dd00ce1a6d87f4e2720a312fb02a62ba6e 1360 kind=1 arity=67
 leaf meta 0 "eve.atom/lookup-or-create-mmap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,12 +23,12 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 4 "deref"
-leaf fn 5 "get"
-leaf fn 6 "eve.atom/MmapAtom--vs-shape"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 3 "deref"
+leaf fn 4 "get"
+leaf fn 5 "eve.atom/MmapAtom--vs-shape"
+leaf fn 6 "lookup-value"
 leaf fn 7 "\x02:vs-lay--1739884453"
 leaf fn 8 "vs.core/rt-struct-alloc-t"
 leaf fn 9 "vs.core/rt-struct-set-mut"
@@ -44,4 +44,4 @@ inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
 inline eve.atom/read-registry
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,12 +3,12 @@ name eve.thread.pool/map->RoutedCell
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:542f919d4bb907e25f603c24d5ba5ae1100d552782463b1bad5965d2a8fba63a 25
 order 1000000
-module fn fn.wasm sha256:aecd3749226c6b52f38a44c60eacbded0d48bc8784faa16b8dc53b19b0909102 565 kind=1 arity=65
-leaf fn 0 "\x02:vs-type"
-leaf fn 1 "eve.thread.pool/RoutedCell"
-leaf fn 2 "zipmap"
-leaf fn 3 "vs.core/rt-typed-t"
+module fn fn.wasm sha256:fc012b7a00d5a6bce3b8f33fc62d120162c83e18059e373f47d79d1971177ca8 596 kind=1 arity=65
+leaf fn 0 "eve.thread.pool/RoutedCell--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1018063568"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "dissoc"
 leaf fn 5 "merge"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

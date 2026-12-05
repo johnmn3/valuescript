@@ -3,7 +3,7 @@ name eve.hamt-util/neg64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:ff96c5a4115a8ffd68c38827a38657e44727f32226c2753ee61a0317a15a651a 179
 module meta meta.wasm sha256:9ee050d43c8d24542fc97133f027e6c8fa74e24e9cce6c29e0777cdb25b9a11a 888 kind=0
-module fn fn.wasm sha256:30089840d723f05af3ecf3073a0b752f31454770a163454ea35addadc45192b3 752 kind=1 arity=65
+module fn fn.wasm sha256:171ca31f105f28716fc7140ef2b6fdf45d01b9a838362e8aeb0b318a33327f25 756 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/neg64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-mod"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

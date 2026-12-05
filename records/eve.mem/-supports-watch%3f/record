@@ -3,9 +3,8 @@ name eve.mem/-supports-watch?
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
 order 1000000
-module fn fn.wasm sha256:50617a953a9c685ae99ae28887c4fbd8ea19b1c860f0a20dfa858a9a88986aa0 521 kind=1 arity=65
+module fn fn.wasm sha256:cef63fde0e496811fe6b6f8ce48cbc977b7fdf46a6e7358b5087c35f9aec92a0 498 kind=1 arity=65
 leaf fn 0 "eve.mem/IMemRegion--vs-t--supports-watch?"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

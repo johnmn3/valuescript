@@ -2,7 +2,7 @@ vs-record 1
 name clo-3aba9e5e3828777b
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fb6161750d20842963c3436559cb9c6b5ccd8ffa87d94cb844b665b9982c34e3 1886
-module clo-3aba9e5e3828777b clo-3aba9e5e3828777b.wasm sha256:a0f6c5625517e1873f3aca704e7d85502b4a5af0e60fd56f99c0b8d251d392f7 5621 kind=1 cid=clo-3aba9e5e3828777b capc=0 argc=2 arity=66
+module clo-3aba9e5e3828777b clo-3aba9e5e3828777b.wasm sha256:7ac2182cb561c0a6f959a51b5da8d0d5189a38af64867141c28a866b17c871ee 5625 kind=1 cid=clo-3aba9e5e3828777b capc=0 argc=2 arity=66
 leaf clo-3aba9e5e3828777b 0 "vs.core/rt-scope-open-mark"
 leaf clo-3aba9e5e3828777b 1 "eve.deftype-proto.alloc/ISlabIO"
 leaf clo-3aba9e5e3828777b 2 "lookup-value"
@@ -74,4 +74,4 @@ leaf clo-3aba9e5e3828777b 67 "vs.core/prog-h-throwable"
 leaf clo-3aba9e5e3828777b 68 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

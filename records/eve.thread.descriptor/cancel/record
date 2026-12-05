@@ -3,7 +3,7 @@ name eve.thread.descriptor/cancel
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:306bfa990df210d9a1c2b854dbfe7a44735ae7c749129a124ca6a03b7ba5f81e 343
 module meta meta.wasm sha256:4c4d58c153c494f8a7fccd87b9baec9af68836fedcaec5312cad79b37c61a532 992 kind=0
-module fn fn.wasm sha256:3dd57b6b5a0f4bbad210d1996b6f49f47bebade087ed4814b6608fba05b4d651 1436 kind=1 arity=66
+module fn fn.wasm sha256:c3b649d30c3ad183b21a8fe0aee21887ae12830589c96dd6fd92ff7e5b3e2f80 1681 kind=1 arity=66
 leaf meta 0 "eve.thread.descriptor/cancel"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 22 "\x02:blocked"
 leaf fn 23 "\x02:cancel-requested"
 inline eve.thread.descriptor/step
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

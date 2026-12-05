@@ -1,0 +1,17 @@
+vs-record 1
+name clo-a0650a44d41981e3
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-a0650a44d41981e3 clo-a0650a44d41981e3.wasm sha256:d58af1e846edac7a4836c9514340d749a3144ec8a3a05ec14607451831e94c5a 1310 kind=1 cid=clo-a0650a44d41981e3 capc=0 argc=3 arity=67
+leaf clo-a0650a44d41981e3 0 "\x02:vs-lay--163166450"
+leaf clo-a0650a44d41981e3 1 "vs.core/rt-slot-ref"
+leaf clo-a0650a44d41981e3 2 "\x02:sio__"
+leaf clo-a0650a44d41981e3 3 "vs.core/rt-field"
+leaf clo-a0650a44d41981e3 4 "\x02:offset__"
+leaf clo-a0650a44d41981e3 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-a0650a44d41981e3 6 "vs.core/num-neg?"
+leaf clo-a0650a44d41981e3 7 "vs.core/num-ge"
+leaf clo-a0650a44d41981e3 8 "eve.core/IIndexed--vs-t--nth"
+leaf clo-a0650a44d41981e3 9 "vs.core/rt-ptc-fn"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

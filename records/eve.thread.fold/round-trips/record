@@ -3,7 +3,7 @@ name eve.thread.fold/round-trips
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:4546dfae905c2dc84d775116e51a9d07a7684974f632aae4583d7a325aacd81f 333
 module meta meta.wasm sha256:cbc6d4420fe53be239d0ff53671298e574ab1299dfe83b6d80d930752acde3c4 958 kind=0
-module fn fn.wasm sha256:c5468b6b65d749eb77b93c94c93702d39e6a30226981d05cbd78c341e7dfd468 1025 kind=1 arity=66
+module fn fn.wasm sha256:7826bee25e7596612547fde9fa5286d3f15e4f972cabb912df742234a5e0b847 1029 kind=1 arity=66
 leaf meta 0 "eve.thread.fold/round-trips"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 6 "deref"
 leaf fn 7 "vs.core/num-inc"
 inline eve.thread.fold/now
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

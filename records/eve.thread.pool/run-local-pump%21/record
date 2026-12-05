@@ -3,7 +3,7 @@ name eve.thread.pool/run-local-pump!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:de5a8699c0084d40b5112bc308b8112769baffaf9f7ff7d8216766d0a4a19c08 447
 module meta meta.wasm sha256:b292307605bb73dc44fa8c6025456119e556f7b86c00122b754626a161494bbd 879 kind=0
-module fn fn.wasm sha256:d669f77837e6989a15c00cf5be069449ce138b4d50c9adc5e7542976091f6742 2124 kind=1 arity=65
+module fn fn.wasm sha256:e9adaa96ad2e253984721b482ebfc4a7f1017925dcb2a7a605d9faff4de3e09c 2197 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/run-local-pump!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,9 +51,9 @@ leaf fn 27 "\x02:on-running"
 leaf fn 28 "clo-3193b31151a3696a"
 leaf fn 29 "eve.thread.cell/pump-local!"
 leaf fn 30 "\x02:retired"
-leaf fn 31 "vs.core/num-not-equals"
+leaf fn 31 "identical?"
 leaf fn 32 "eve.thread.pool/left!"
 leaf fn 33 "vs.core/rt-drop-own"
 inline eve.thread-host/self
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-fe6ecf5edb4bcce1
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-fe6ecf5edb4bcce1 clo-fe6ecf5edb4bcce1.wasm sha256:3fbb20efaf4890fa1f86af30e7fdb1d260cf7b417c3661a07a96953250e14d5b 671 kind=1 cid=clo-fe6ecf5edb4bcce1 capc=0 argc=1 arity=65
+leaf clo-fe6ecf5edb4bcce1 0 "\x02:sio__"
+leaf clo-fe6ecf5edb4bcce1 1 "vs.core/prog-h-raw-get"
+leaf clo-fe6ecf5edb4bcce1 2 "\x02:offset__"
+leaf clo-fe6ecf5edb4bcce1 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-fe6ecf5edb4bcce1 4 "eve.core/IHash--vs-t--hash"
+leaf clo-fe6ecf5edb4bcce1 5 "vs.core/rt-ptc-call1"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

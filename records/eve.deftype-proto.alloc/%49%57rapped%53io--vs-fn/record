@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/IWrappedSio--vs-fn
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:87458ef030d4572d09704b813646bee9aa834d3b9ab73ac919ed672ebb9a22d5 171
 order 1000000
-module fn fn.wasm sha256:8c41b82291c8a3bf1b1e553213647b303234383c89a9205db343d0c2aaeb831e 5549 kind=1 arity=66
+module fn fn.wasm sha256:f6e086709f1bc95febd93a0a747381eff8287d280d3ef8be72767db9bec73e39 5553 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/IWrappedSio"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

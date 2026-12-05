@@ -4,7 +4,7 @@ source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:d481b160978b63dbe254a350fcc7e1431358b05f37922089a490bc6bbc75badb 2810
 module meta meta.wasm sha256:971626752819414f13666942230f3a4fcaa955192044dde97f78811d7ba3079e 1515 kind=0
 module fn fn.wasm sha256:cce2fb83e2f73c89ac11f8f32f7274c795eab6a50eb3e411cde5495c28b5354e 522 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:c84d7fb665c3617cf42e1c5ae503d4fbf6a60879eb070906bf056f36b73f9f04 52395 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:3622dfb0085ab72b07c6e3d08de4552dda24fb857b87bf3aa9942c80bfc66ecc 52442 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.coalesc/grow-coalesc-region!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,7 +64,8 @@ leaf fn.1 36 "mmap/i32!"
 leaf fn.1 37 "eve.mem/-store-i32!"
 leaf fn.1 38 "eve.deftype-proto.coalesc/STATUS_FREE"
 leaf fn.1 39 "eve.deftype-proto.coalesc/coalesce-adjacent!"
-leaf fn.1 40 "eve.deftype-proto.coalesc/LOCK_CLEAR"
+leaf fn.1 40 "apply"
+leaf fn.1 41 "eve.deftype-proto.coalesc/LOCK_CLEAR"
 inline eve.deftype-proto.coalesc/desc-load
 inline eve.deftype-proto.coalesc/desc-store!
 inline eve.deftype-proto.coalesc/desc-table-offset
@@ -75,4 +76,4 @@ inline eve.deftype-proto.coalesc/unlock!
 inline eve.slab-io/region-cas-i64!
 inline eve.slab-io/region-load-i64
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

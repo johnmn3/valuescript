@@ -3,7 +3,7 @@ name eve.jlog/handle
 source vendor/eve/src/eve/jlog.cljc
 span sha256:adfa1955bcf4eb06354e18d4a2be679dc3508eb07453a8741aeafd303c312a60 118
 module meta meta.wasm sha256:080e1877df3a7a4cc6edf5c5241ff061eef35482336f2d2f04ae356d3b9b8c97 859 kind=0
-module fn fn.wasm sha256:feb51adb7acf26dd0f1d48dd9af61350db3cc6ca39dd901214a5583ee2dddf26 800 kind=1 arity=70
+module fn fn.wasm sha256:daa5bc99768a6c95afb044c62f1e1e0379a40f76b14150f63dada234751e2831 804 kind=1 arity=70
 leaf meta 0 "eve.jlog/handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 6 "\x02:nonce"
 leaf fn 7 "\x02:data-off"
 leaf fn 8 "vs.core/rt-kvmap-own"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

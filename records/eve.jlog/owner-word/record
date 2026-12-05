@@ -3,7 +3,7 @@ name eve.jlog/owner-word
 source vendor/eve/src/eve/jlog.cljc
 span sha256:9d70beb4b165ecd642b6478258ecc1a0caa062afc7e7d163dd0b6aa158fddb89 284
 module meta meta.wasm sha256:ee9ea64c7a03bf23b6ee81491d4fb5ae9ed33548f54ffcce6939c999a7aca3fa 996 kind=0
-module fn fn.wasm sha256:57c534db7a41b18f1549b58c9a33ec365ace6f73f183ca9511a2efa44a94cdc8 1239 kind=1 arity=66
+module fn fn.wasm sha256:ba6ef098bee531e6ec6b9f077a40220e32513e36fe82a4a7b49b069b12bec630 1243 kind=1 arity=66
 leaf meta 0 "eve.jlog/owner-word"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 1 "vs.core/num-inc"
 leaf fn 2 "vs.core/num-bnot"
 inline eve.int32/i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

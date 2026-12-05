@@ -1,6 +1,8 @@
 ==
+clojure.core/conj!
 clojure.core/merge
-conj
+clojure.core/persistent!
+clojure.core/transient
 cons
 eve.int32/i32
 eve.jlog/K_ANCHOR
@@ -19,7 +21,6 @@ vs.core/num-pos?
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
-vs.core/rt-supersede
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

@@ -3,7 +3,7 @@ name eve.slab-io/region-cas-i64!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:788bfb1c5530707de3e028955819d9963d2fb6bcdeea32bebeb96117bde21006 152
 module meta meta.wasm sha256:2f7136b493b7aa336dc2cdfef71a0587da036087983e5654954266351da8373e 792 kind=0
-module fn fn.wasm sha256:9d29ec48c83d0119328268b3d7b5a4d57eb53f47c132ceb9cf6d39bab2d2fde1 752 kind=1 arity=68
+module fn fn.wasm sha256:80551ab321d9d2209083785be905578f1891eb30bcec76336f854766b5883aa7 756 kind=1 arity=68
 leaf meta 0 "eve.slab-io/region-cas-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 1 "vs.core/num-add"
 leaf fn 2 "mmap/cas-i64!"
 leaf fn 3 "eve.mem/-cas-i64!"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

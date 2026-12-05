@@ -3,7 +3,7 @@ name eve.vec/do-assoc
 source vendor/eve/src/eve/vec.cljc
 span sha256:1a431452e0e486c9d749dce27818c230a56a5800fab1816b806d71fe391d50b0 467
 module meta meta.wasm sha256:837204617b4c805ddbe4c28d4a3ec57603a92385cc61cbf178b31e251f2d4a2c 850 kind=0
-module fn fn.wasm sha256:dc49b4788dfdc902f70f7aa1844b902a38fcea8060d9148d06e0bf17879ea738 13697 kind=1 arity=69
+module fn fn.wasm sha256:761005a1b06a5e3b347f206ece3aab744f9a93e01f82fdc6914651065292324e 13701 kind=1 arity=69
 leaf meta 0 "eve.vec/do-assoc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ inline eve.vec/clone-node!
 inline eve.vec/node-get
 inline eve.vec/node-set!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

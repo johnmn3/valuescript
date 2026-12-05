@@ -1,0 +1,16 @@
+vs-record 1
+name clo-20476c17bc9e505d
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-20476c17bc9e505d clo-20476c17bc9e505d.wasm sha256:846d377dad022b37681b06f9691e92ebf8789e6fc68a54502c3b3ff50cc4dc2c 987 kind=1 cid=clo-20476c17bc9e505d capc=0 argc=1 arity=65
+leaf clo-20476c17bc9e505d 0 "\x02:vs-lay-1936406032"
+leaf clo-20476c17bc9e505d 1 "vs.core/rt-slot-ref"
+leaf clo-20476c17bc9e505d 2 "\x02:sio__"
+leaf clo-20476c17bc9e505d 3 "vs.core/rt-field"
+leaf clo-20476c17bc9e505d 4 "\x02:offset__"
+leaf clo-20476c17bc9e505d 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-20476c17bc9e505d 6 "eve.set/make-hash-set"
+leaf clo-20476c17bc9e505d 7 "lookup-value"
+leaf clo-20476c17bc9e505d 8 "eve.deftype-proto.alloc/NIL_OFFSET"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

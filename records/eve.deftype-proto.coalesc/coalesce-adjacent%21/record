@@ -3,9 +3,9 @@ name eve.deftype-proto.coalesc/coalesce-adjacent!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:b46ba3348c14b5d93ae73970ddd4e064c910136d8e69f5c837a8f3c9af07c560 4842
 module meta meta.wasm sha256:a45689dfd5823bcc8c32e6e0e9837101b84ef5110188266337eb3e3759d69224 1083 kind=0
-module value value.wasm sha256:672ae10fc7818ddb27177ea54ecd3b3ab5ef9ec98ebe94ed1cb811ec667a3577 496 kind=2
+module value value.wasm sha256:0e3700fb4ced557c78416da620643103af015f5df5ac7ce49d7629aaa5e09170 539 kind=2
 module meta.1 meta.1.wasm sha256:3dfa3dda1b4cbd0921331335affe61ead3f75a1a9c38948e67b58f86d97d9009 740 kind=0
-module fn fn.wasm sha256:51d582c6e0bc0adc4664dbd613a6f7dbd437bcfc65fe6b873c9f3fc812dd2e12 164939 kind=1 arity=68
+module fn fn.wasm sha256:94cec8c693aa437525ceb1bac69ff5c8963c03732db53d013b0520db19780c66 164943 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/coalesce-adjacent!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,9 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.deftype-proto.coalesc/coalesce-adjacent!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.deftype-proto.coalesc/coalesce-adjacent!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -85,4 +87,4 @@ inline eve.deftype-proto.coalesc/desc-store!
 inline eve.deftype-proto.coalesc/spin-lock!
 inline eve.deftype-proto.coalesc/unlock!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

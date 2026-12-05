@@ -1,7 +1,9 @@
 ==
+clojure.core/conj!
 clojure.core/merge
 clojure.core/nth
-conj
+clojure.core/persistent!
+clojure.core/transient
 deref
 eve.atom/jlog-await!
 eve.atom/jlog-drop-pending!
@@ -29,7 +31,6 @@ vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
-vs.core/rt-supersede
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/some-chain

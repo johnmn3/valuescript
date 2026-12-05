@@ -3,7 +3,7 @@ name eve.digest/cache-block
 source vendor/eve/src/eve/digest.cljc
 span sha256:7f4d17636cb0b9b40e55290ade62c976686bd4f79823cb542f07029ab2deb649 214
 module meta meta.wasm sha256:9ea68d47ab54383447e5809414636250401e8cdf89e127c2d36694134f2ebbe8 860 kind=0
-module fn fn.wasm sha256:91ffaf759853743911fa83e7798efd738852f8835e28b349b7690c15bd45a3f2 15371 kind=1 arity=66
+module fn fn.wasm sha256:fdfdc55674356c11b0605cc8de646d00397a9bc7ce07c8c477e7031fc8012659 15366 kind=1 arity=66
 leaf meta 0 "eve.digest/cache-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,7 +63,7 @@ leaf fn 38 "some?"
 leaf fn 39 "default"
 leaf fn 40 "rest"
 leaf fn 41 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
-leaf fn 42 "vs.core/rt-ptab-call1"
+leaf fn 42 "vs.core/rt-ptc-call1"
 leaf fn 43 "eve.slab-io/domains"
 leaf fn 44 "vs.core/num-add"
 leaf fn 45 "mmap/i32"
@@ -88,4 +88,4 @@ inline eve.deftype-proto.alloc/desc-of
 inline eve.digest/ptr-word
 inline eve.digest/valid-block?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.map/calc-kv-size
 source vendor/eve/src/eve/map.cljc
 span sha256:33254942a2eecb80d98a52e054828164c280141ded5c6bda3cceb5ddf0025289 118
 module meta meta.wasm sha256:9497cef3e349dbd511fb5739b337d8effb9dc6138e52dad0e8ea42e51efeb3f7 870 kind=0
-module fn fn.wasm sha256:a66bf9030f11f5c93e75fc5747d2f8b14cc7a66c4f928ecdc475e6f75bf6162a 506 kind=1 arity=66
+module fn fn.wasm sha256:caaf5ba37afb021d14d43c275cc56af7e2e8bed20c6279b33aae1609c46d223c 510 kind=1 arity=66
 leaf meta 0 "eve.map/calc-kv-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-add"
 inline eve.map/bytes-length
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

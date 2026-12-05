@@ -3,7 +3,7 @@ name eve.guard/IGuarded--vs-fn
 source vendor/eve/src/eve/guard.clj
 span sha256:6d9944f137d6b092885247292f1d4b90ab3fb17d318211343d8f5d83aa573a99 92
 order 1000000
-module fn fn.wasm sha256:2d5ef605002344ac3029f112fcc74899204b4b124bd814d1ed0639e98700c7eb 5498 kind=1 arity=66
+module fn fn.wasm sha256:e254a5ebd85fc55c1b80dcedf30a2bac429162c2948323fd6aaad024b2f5e50e 5502 kind=1 arity=66
 leaf fn 0 "eve.guard/IGuarded"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

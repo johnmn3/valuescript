@@ -3,7 +3,7 @@ name eve.array/array=
 source vendor/eve/src/eve/array.cljc
 span sha256:cc5c856bf82f4b897f71ad039777f7d899243ac2a72a34727916f33e9f34a547 443
 module meta meta.wasm sha256:cc5882fefc4b9ca113c9e910bdd438ea0aa7ae29b4f759558a1483855b082fcb 904 kind=0
-module fn fn.wasm sha256:f8c9cda32c0dd5cc7195bcdfe5e663338eddee2dddc8fe1371b0d109f8638c61 4020 kind=1 arity=66
+module fn fn.wasm sha256:ff77850a64c7727dd387eba01f851548cf68cd94959968698298486109ca6652 3994 kind=1 arity=66
 leaf meta 0 "eve.array/array="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,12 +61,12 @@ leaf fn 35 "some?"
 leaf fn 36 "default"
 leaf fn 37 "rest"
 leaf fn 38 "eve.array/IEveArray--vs-t--subtype"
-leaf fn 39 "vs.core/rt-ptab-call1"
+leaf fn 39 "vs.core/rt-ptc-call1"
 leaf fn 40 "=="
 leaf fn 41 "eve.core/ICounted--vs-t--count"
 leaf fn 42 "vs.core/rt-lng-bits"
 leaf fn 43 "eve.array/IEveArray--vs-t--aget"
-leaf fn 44 "vs.core/rt-ptab-call2"
+leaf fn 44 "vs.core/rt-ptc-call2"
 leaf fn 45 "vs.core/num-equals"
 leaf fn 46 "vs.core/num-inc"
 inline eve.array/-aget
@@ -74,4 +74,4 @@ inline eve.array/-subtype
 inline eve.array/IEveArray--vs-sat?
 inline eve.core/count
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 deref
 eve.thread-host/send!
@@ -7,7 +8,6 @@ list
 nil?
 update
 vs.core/num-add
-vs.core/num-equals
 vs.core/num-inc
 vs.core/num-lt
 vs.core/prog-h-def-meta!

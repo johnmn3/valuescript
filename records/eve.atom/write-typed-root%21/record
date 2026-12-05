@@ -3,7 +3,7 @@ name eve.atom/write-typed-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:3cb357db6ef841a9d3277f7c979239890b4dafabdd258ecbae1c9fa19a79a97d 400
 module meta meta.wasm sha256:6099be4b30e3d146ed4cc5a2c2ac8d5457b08c957b0372f9d361e1a47bed234d 994 kind=0
-module fn fn.wasm sha256:0f0618d37c6908bdf972df1584e44c79032ed1d451061cb3c45862491bf5c95e 10159 kind=1 arity=66
+module fn fn.wasm sha256:cb4643ecbf63902607403d7effc77624fa3ff9c4ef068cb1d2f3f7baddb3b14e 10450 kind=1 arity=66
 leaf meta 0 "eve.atom/write-typed-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,7 @@ leaf fn 2 "eve.deftype-proto.data/IBackingArray"
 leaf fn 3 "lookup-value"
 leaf fn 4 "satisfies?"
 leaf fn 5 "eve.deftype-proto.data/IBackingArray--vs-t--backing-array"
-leaf fn 6 "vs.core/rt-ptab-call1"
+leaf fn 6 "vs.core/rt-ptc-call1"
 leaf fn 7 "eve.deftype-proto.data/IBackingArray--vs-t--backing-subtype"
 leaf fn 8 "Not a host typed array: "
 leaf fn 9 "vs.interop/type-of"
@@ -69,4 +69,4 @@ inline eve.deftype-proto.data/-backing-array
 inline eve.deftype-proto.data/-backing-subtype
 inline eve.encoding/host-array?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

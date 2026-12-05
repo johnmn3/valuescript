@@ -3,7 +3,7 @@ name eve.thread.descriptor/unblock
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:67507f6f776d6323c7d52e504ac378b31c15bde81eb534de3233406face7e56b 182
 module meta meta.wasm sha256:8642590bf14678b8a3e12b4a3f01bfc56d994511329960ca95ec75dc93bcf342 874 kind=0
-module fn fn.wasm sha256:cadaab381a5aea26141de3dc773b2b9d442f4cf840c5c9c78644f864e4652ded 1188 kind=1 arity=65
+module fn fn.wasm sha256:45d0cbc97903b3cb629cd1cf981ec6741900f5eae5981472c26c9f392e8e0be9 1176 kind=1 arity=65
 leaf meta 0 "eve.thread.descriptor/unblock"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:blocked"
 leaf fn 1 "\x02:state"
 leaf fn 2 "get"
-leaf fn 3 "vs.core/num-equals"
+leaf fn 3 "identical?"
 leaf fn 4 "\x02:blocked-on"
 leaf fn 5 "zipmap"
 leaf fn 6 "identity"
@@ -45,4 +45,4 @@ leaf fn 21 "ex-info"
 leaf fn 22 "throw-error"
 inline eve.thread.descriptor/step
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

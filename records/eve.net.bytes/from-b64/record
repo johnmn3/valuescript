@@ -3,7 +3,7 @@ name eve.net.bytes/from-b64
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:35f8b51d569bd72877aa0dde4796b77f483354fc5d7f381f2b7b6b3547e6fb57 257
 module meta meta.wasm sha256:e5797b0473e68d3875520f7ac7483ec290a35660b5955bebf5da7b9315eabe2c 945 kind=0
-module fn fn.wasm sha256:06a14ee8d83ae7c9327ebc788e5828d5c7b61cba9259d28c2164be9fbbf88497 3372 kind=1 arity=65
+module fn fn.wasm sha256:4991b9e42d717019dc3b9414571a01dd01bff7b45b47cb933076e69d1499a360 3171 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/from-b64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,31 +25,26 @@ leaf fn 1 "eve.encoding/b64->bytes"
 leaf fn 2 "make-fn-value"
 leaf fn 3 "vs.core/rt-b64-decode"
 leaf fn 4 "length"
-leaf fn 5 "byte-array"
+leaf fn 5 "transient"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/rt-map?"
-leaf fn 9 "\x02:vs-type"
-leaf fn 10 "get"
-leaf fn 11 "charCodeAt"
-leaf fn 12 "vs.interop/invoke"
-leaf fn 13 "vs.core/num-ubyte"
-leaf fn 14 "vs.core/rt-store!"
-leaf fn 15 "vs.core/rt-acc-set"
-leaf fn 16 "aset"
-leaf fn 17 "vs.core/num-inc"
-leaf fn 18 "eve.encoding/utf16-units"
-leaf fn 19 "vs.core/char-count"
-leaf fn 20 "transient"
-leaf fn 21 "conj!"
-leaf fn 22 "persistent!"
-leaf fn 23 "nth"
-leaf fn 24 "eve.net.bytes/B64-OF-UNIT"
-leaf fn 25 "lookup-value"
-leaf fn 26 "vs.core/num-neg?"
-leaf fn 27 "vs.core/num-bnot"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.core/rt-map?"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "get"
+leaf fn 12 "charCodeAt"
+leaf fn 13 "vs.interop/invoke"
+leaf fn 14 "conj!"
+leaf fn 15 "persistent!"
+leaf fn 16 "eve.encoding/utf16-units"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "nth"
+leaf fn 19 "eve.net.bytes/B64-OF-UNIT"
+leaf fn 20 "lookup-value"
+leaf fn 21 "vs.core/num-neg?"
+leaf fn 22 "vs.core/num-bnot"
 inline eve.encoding/b64->bytes
 inline eve.net.bytes/from-b64-portable
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

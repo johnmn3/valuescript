@@ -3,7 +3,7 @@ name eve.array/array-type
 source vendor/eve/src/eve/array.cljc
 span sha256:cde9f945e541848700879c367e4fd6d9b7f58fc6d1053cc4ab652546b9ab04f0 127
 module meta meta.wasm sha256:d0a58acc7dbd17d60c18c303b9cfe2356f19d09df63acbf2ac7e64f221a69da5 831 kind=0
-module fn fn.wasm sha256:fc57d1198ebeb952cf72564337f314924ea7817d8a170cdf59cc3b844af62ad1 1725 kind=1 arity=65
+module fn fn.wasm sha256:37ee3366123e179c835c1182ceb7cb2a14be4b4bbefdf61629ce67a2e50d7e4b 3074 kind=1 arity=65
 leaf meta 0 "eve.array/array-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,25 +21,24 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "vs.core/num-int"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "\x02:uint8"
-leaf fn 6 "\x02:int8"
-leaf fn 7 "\x02:uint8-clamped"
-leaf fn 8 "\x02:int16"
-leaf fn 9 "\x02:uint16"
-leaf fn 10 "\x02:int32"
-leaf fn 11 "\x02:uint32"
-leaf fn 12 "\x02:float32"
-leaf fn 13 "\x02:float64"
-leaf fn 14 "java.lang.IllegalArgumentException"
-leaf fn 15 "No matching clause: "
-leaf fn 16 "str"
-leaf fn 17 "vs.core/prog-h-throwable"
-leaf fn 18 "throw-error"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "vs.core/num-int"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "\x02:uint8"
+leaf fn 5 "\x02:int8"
+leaf fn 6 "\x02:uint8-clamped"
+leaf fn 7 "\x02:int16"
+leaf fn 8 "\x02:uint16"
+leaf fn 9 "\x02:int32"
+leaf fn 10 "\x02:uint32"
+leaf fn 11 "\x02:float32"
+leaf fn 12 "\x02:float64"
+leaf fn 13 "java.lang.IllegalArgumentException"
+leaf fn 14 "No matching clause: "
+leaf fn 15 "str"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
 inline eve.array/-subtype
 inline eve.array/subtype->type-kw
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,5 +1,9 @@
 ==
+clojure.core/conj!
 clojure.core/merge
+clojure.core/persistent!
+clojure.core/transient
+clojure.core/vector?
 conj
 eve.hamt-util/popcount32
 eve.retire/NIL

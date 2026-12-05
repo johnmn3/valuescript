@@ -3,7 +3,7 @@ name eve.array/array-values
 source vendor/eve/src/eve/array.cljc
 span sha256:e6afd189eaac880f7bc04960fd8bc2e46142ad84db40b1b787b2f45e43878714 187
 module meta meta.wasm sha256:0f336cdd3ebb9e168838264bbe19624060896a17ab3deaf3bfadad4be0bfa9f8 851 kind=0
-module fn fn.wasm sha256:740b560ef46d13b78396ffb156df58b323b94a0c1d7ddea760d30c07171a7e24 5965 kind=1 arity=66
+module fn fn.wasm sha256:2da4f9bd78be10b2a3201c2f5e5a083e9d5fcf18774e96c83606b6e7115e8721 6246 kind=1 arity=66
 leaf meta 0 "eve.array/array-values"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,13 +50,12 @@ leaf fn 25 "vs.core/rt-typed-t"
 leaf fn 26 "identity"
 leaf fn 27 "clo-8b73388c185cb022"
 leaf fn 28 "eve.core/ICounted--vs-t--count"
-leaf fn 29 "lookup-value"
-leaf fn 30 "vs.core/rt-ptab-call1"
-leaf fn 31 "range"
-leaf fn 32 "mapv"
-leaf fn 33 "vs.core/num-bnot"
-leaf fn 34 "mmap/i32"
+leaf fn 29 "vs.core/rt-ptc-call1"
+leaf fn 30 "range"
+leaf fn 31 "mapv"
+leaf fn 32 "vs.core/num-bnot"
+leaf fn 33 "mmap/i32"
 inline eve.array/eve-array-from-offset
 inline eve.core/count
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 eve.atom/mmap-pin-epoch!
 eve.atom/mmap-unpin-epoch!
@@ -8,7 +9,6 @@ list
 nil?
 reduce-kv
 vs.core/char-count
-vs.core/num-equals
 vs.core/num-lt
 vs.core/num-min
 vs.core/num-pos?

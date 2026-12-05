@@ -1,0 +1,12 @@
+vs-record 1
+name clo-37c5de0044b46e01
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:9659afa4266ebe3bc377fdc39675a6f2e884723624894bb299b835574e0fa0ef 297
+module clo-37c5de0044b46e01 clo-37c5de0044b46e01.wasm sha256:cb2b43302095d83e2694ead189d7a2195732e4251d3394c893d0b03c2a3a3fa5 693 kind=1 cid=clo-37c5de0044b46e01 capc=2 argc=0 arity=66
+leaf clo-37c5de0044b46e01 0 "seq"
+leaf clo-37c5de0044b46e01 1 "first"
+leaf clo-37c5de0044b46e01 2 "rest"
+leaf clo-37c5de0044b46e01 3 "eve.thread.pool/unchunked-map"
+leaf clo-37c5de0044b46e01 4 "cons"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

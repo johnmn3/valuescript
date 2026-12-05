@@ -3,7 +3,7 @@ name eve.retire/varr-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:4e0e8f2b947efa6b0121377115a307b5c805d47901b05a86edc9047a548c9582 570
 module meta meta.wasm sha256:fee2689a39e622a106081efe2095e8b33299a21364fb5d11ee2c99dd39b3f2f5 928 kind=0
-module fn fn.wasm sha256:93224cf7ee896c3aaa4ec698754fb57bc53ac9f5ddd22078516c3f0e0f31718b 13971 kind=1 arity=66
+module fn fn.wasm sha256:34170f87f4d291701c212e7d22f17eefd8bd39a9c386c0eb9eab045a9508b75d 14024 kind=1 arity=66
 leaf meta 0 "eve.retire/varr-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,15 +30,17 @@ leaf fn 4 "mmap/load-i32"
 leaf fn 5 "mmap/i32"
 leaf fn 6 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "=="
-leaf fn 9 "mmap/u8"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "identity"
-leaf fn 13 "\x02:val"
-leaf fn 14 "conj"
-leaf fn 15 "\x02:vblock"
+leaf fn 8 "transient"
+leaf fn 9 "=="
+leaf fn 10 "persistent!"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "identity"
+leaf fn 15 "\x02:val"
+leaf fn 16 "conj!"
+leaf fn 17 "\x02:vblock"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

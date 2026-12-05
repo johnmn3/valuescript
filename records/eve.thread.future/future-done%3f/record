@@ -3,7 +3,7 @@ name eve.thread.future/future-done?
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:c5c8dd06ba5637df983743813c9ea55256689f1aeb05de6aaffa99dd02f93270 51
 module meta meta.wasm sha256:7a9a24a48de0dd639a000e7f040343bce52583e1bf9e2b307cd258a9fbb4b072 732 kind=0
-module fn fn.wasm sha256:8ddc2980aca4db1c8392b7331058ad366fa37cf5890534f7273afd71dce9a834 773 kind=1 arity=65
+module fn fn.wasm sha256:154cc8ded4d175e415acf1ba15d940d3220672e307f400633b18349813f25053 768 kind=1 arity=65
 leaf meta 0 "eve.thread.future/future-done?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -18,10 +18,10 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.future/IFuture--vs-t--entry"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "deref"
-leaf fn 4 "eve.thread.descriptor/settled-states"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "deref"
+leaf fn 3 "eve.thread.descriptor/settled-states"
+leaf fn 4 "lookup-value"
 leaf fn 5 "\x02:state"
 leaf fn 6 "get"
 leaf fn 7 "contains?"
@@ -30,4 +30,4 @@ leaf fn 9 "true?"
 inline eve.thread.descriptor/done?
 inline eve.thread.future/descriptor-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

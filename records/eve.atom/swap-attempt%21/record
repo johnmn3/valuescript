@@ -3,7 +3,7 @@ name eve.atom/swap-attempt!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ce711e4705797c5b91bb34af9f89d2f2d65dffa9497509b6eba0f02f4cafa3ed 1148
 module meta meta.wasm sha256:7f186bc3de3d0357c786754c70864f2f2faf1584f7a9fcc321fb431485817f20 1915 kind=0
-module fn fn.wasm sha256:63ab0bb9b87cb4db8070ffcff761fdfc0cf5d5ba37339e1d70ec137b689d7780 713 kind=1 arity=70
+module fn fn.wasm sha256:3cbb2ed1c355505825bdf462cb21ad8f458c001bf9b787b3d37822c16c85e98e 727 kind=1 arity=70
 leaf meta 0 "eve.atom/swap-attempt!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,7 @@ leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/swap-attempt-vals!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

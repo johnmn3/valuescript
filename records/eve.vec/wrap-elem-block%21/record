@@ -3,7 +3,7 @@ name eve.vec/wrap-elem-block!
 source vendor/eve/src/eve/vec.cljc
 span sha256:9754f83104ea92517f1a363b525c5ffe67eaaeab624c947759711cb9c354b9f7 222
 module meta meta.wasm sha256:e379d8ca46a165f2e710c4be2f36cf653a62a4d7ff03922f8f85272435673cc4 927 kind=0
-module fn fn.wasm sha256:8ae3eff833da2a590c76db91e1b394e7976a309dd3d897508e361d51a4c4c5e0 9169 kind=1 arity=66
+module fn fn.wasm sha256:ad6e6317ecfc2dd2129f258f1f9e4849f2a9691c7aa60d3cb3f31d03d21175f5 9173 kind=1 arity=66
 leaf meta 0 "eve.vec/wrap-elem-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ leaf fn 25 "mmap/u8!"
 inline eve.codec/encode-value
 inline eve.vec/make-value-block!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

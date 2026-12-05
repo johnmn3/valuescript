@@ -3,7 +3,7 @@ name eve.vec/trie-diff!
 source vendor/eve/src/eve/vec.cljc
 span sha256:d841a61dcbee19e6d69ea4a2496100c9793e4d9ef6e9ce219df0024c1fdf0311 1026
 module meta meta.wasm sha256:efc0a10f3bfc6893da3f26ba25d44f1ced7e8f8f289ac4af4b55b56ac7111b3a 1335 kind=0
-module fn fn.wasm sha256:54876c991542065c9192dd5a7bcc574dfa102d75fb71d7ab56307d18a65325d8 6826 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:fd562a3e4c33d55a5cec6f816959eab02190096c494afd436bc2a9e9c7e55bea 6830 kind=1 arity=71 rest=1
 leaf meta 0 "eve.vec/trie-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ leaf fn 26 "vs.core/num-zero?"
 inline eve.vec/live-slots
 inline eve.vec/node-get
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

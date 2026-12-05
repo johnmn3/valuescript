@@ -3,7 +3,7 @@ name eve.thread.task/closure-work
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:13b7814f24ec28750ee5abac440a17f9d09c66924eb3f4bb9030b3d7a9d5eb46 247
 module meta meta.wasm sha256:cd06c2849da22f40131d84a225bb3f17be1c68cf927d1188d37f8e1486b2ae50 891 kind=0
-module fn fn.wasm sha256:25f04ca7654e8c89afa57c709084dfe15c94bf3423dc5e95bd9f1c4162c2fc3a 1069 kind=1 arity=66
+module fn fn.wasm sha256:f0f09f8264eca3da31b2b315b5d138816c05f336ec773b51fe217e148910e37b 1073 kind=1 arity=66
 leaf meta 0 "eve.thread.task/closure-work"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 14 "vs.core/rt-kvmap-own"
 inline eve.thread-host/capture-frame
 inline eve.thread.task/tfn?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.jlog/data-offset
 source vendor/eve/src/eve/jlog.cljc
 span sha256:eb93c008991da64fe201c31cd6eea887bde3999b4642fbf4b72009f8c5661190 142
 module meta meta.wasm sha256:b5b28dd49c695853b3bb5a139eec32f0e4053ca86c201f1ff3881c5ec50af30b 853 kind=0
-module fn fn.wasm sha256:c77fc1b641588a0722899d29d33632bebbbf2269ff6632cccdfec06042b474a1 1252 kind=1 arity=66
+module fn fn.wasm sha256:2b207811d1465832f6b22dbb6e5a5bd531317ae42c126d2db6056fd9e06b334d 1256 kind=1 arity=66
 leaf meta 0 "eve.jlog/data-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-quot"
 inline eve.jlog/round-up
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

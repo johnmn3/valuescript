@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/current-data-size
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:a101c0cf06d755678e3ae8b225fac9e5a261dd52050245deefeeb2408c4ae8f0 152
 module meta meta.wasm sha256:cef774892fa9bb6a68c7d3eb17ffc97451e59fed029225e3d6e66224e76433c5 876 kind=0
-module fn fn.wasm sha256:3e04a734d54dfada22778fc73ab7e0cddd3d4f476eff203781ed7d4bbbc0f172 1337 kind=1 arity=65
+module fn fn.wasm sha256:983627254ee1ec390bd4f474e989978fd587e091e67dacf994aadac9829627cd 1341 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/current-data-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 6 "mmap/i64"
 leaf fn 7 "eve.mem/-load-i64"
 inline eve.slab-io/region-load-i64
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

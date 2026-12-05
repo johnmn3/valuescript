@@ -3,7 +3,7 @@ name eve.obj/get-schema
 source vendor/eve/src/eve/obj.cljc
 span sha256:685b5a802daf31aa835e0df028a24506b0e97f583adf39806bae120ea6ba7ccf 224
 module meta meta.wasm sha256:c40ed92b94bdcb0aac8c37142a4cbf37c8b222f43652f5b49c452f5ebb0971fa 720 kind=0
-module fn fn.wasm sha256:e12e4e7d950b0d602dfa91c44a036786b8f238a1769e209e6326193fa5471483 887 kind=1 arity=65
+module fn fn.wasm sha256:593b6afdc7aa1589a6aff783c8ac6e7f4a2716fcd1431d9e5e765213c32a868a 878 kind=1 arity=65
 leaf meta 0 "eve.obj/get-schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +21,11 @@ leaf fn 0 "eve.obj.impl/IEveObj"
 leaf fn 1 "lookup-value"
 leaf fn 2 "satisfies?"
 leaf fn 3 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf fn 4 "vs.core/rt-ptab-call1"
+leaf fn 4 "vs.core/rt-ptc-call1"
 leaf fn 5 "first"
 leaf fn 6 "eve.obj.impl/IEveObjArray"
 leaf fn 7 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 inline eve.obj.impl/-obj-array-parts
 inline eve.obj.impl/-obj-parts
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

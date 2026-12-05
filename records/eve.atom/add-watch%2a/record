@@ -3,7 +3,7 @@ name eve.atom/add-watch*
 source vendor/eve/src/eve/atom.cljc
 span sha256:58d019016fe051012fbd8f0a05942f5d06a17f9fde738ec2b2afded05d71bff6 385
 module meta meta.wasm sha256:2ac3f6055666ad723d82248e8ed2ab278d3dd850f0ff90a608426eae6adef132 1006 kind=0
-module fn fn.wasm sha256:920a733c6171b4496fa3029b3b393cda5bcc833e888125f74fe7864f72ab6c98 909 kind=1 arity=67
+module fn fn.wasm sha256:4c37f80a54ef483d9e0b75bb5946b5495c7e426823defc40ba10329671bbfe96 882 kind=1 arity=67
 leaf meta 0 "eve.atom/add-watch*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,18 +23,17 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "identity"
-leaf fn 4 "vs.core/rt-win-open"
-leaf fn 5 "vs.core/rt-win-q1"
-leaf fn 6 "vs.core/rt-win-q2"
-leaf fn 7 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 8 "\x02:watches"
-leaf fn 9 "get"
-leaf fn 10 "clo-330b0ac261129a5a"
-leaf fn 11 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "identity"
+leaf fn 3 "vs.core/rt-win-open"
+leaf fn 4 "vs.core/rt-win-q1"
+leaf fn 5 "vs.core/rt-win-q2"
+leaf fn 6 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 7 "\x02:watches"
+leaf fn 8 "get"
+leaf fn 9 "clo-330b0ac261129a5a"
+leaf fn 10 "vs.core/prog-h-state-swap-stmt2"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

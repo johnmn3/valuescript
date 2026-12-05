@@ -3,7 +3,7 @@ name eve.atom/version
 source vendor/eve/src/eve/atom.cljc
 span sha256:86bfe0bbce1d2784030fa8692ca78791c04f39711d68f781368f938b08ddce85 623
 module meta meta.wasm sha256:5ab9e299303d672b2eb7f51b4891543fbc66263c03fd53f10a227b90dce00048 1163 kind=0
-module fn fn.wasm sha256:df856e304775cc6e439f69cd6eef599a6a7116313ff95b535cf0246575933662 1156 kind=1 arity=65
+module fn fn.wasm sha256:be5d9e0d2dedb9cdf02ac21db5ea2c3081b7e88981b83a796420a8e72d27173b 1142 kind=1 arity=65
 leaf meta 0 "eve.atom/version"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,15 +21,15 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "seq?"
-leaf fn 4 "seq-to-map-for-destructuring"
-leaf fn 5 "\x02:root-r"
-leaf fn 6 "get"
-leaf fn 7 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:root-r"
+leaf fn 5 "get"
+leaf fn 6 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 7 "lookup-value"
 leaf fn 8 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 9 "vs.core/rt-ptab-call2"
+leaf fn 9 "vs.core/rt-ptc-call2"
 leaf fn 10 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
 leaf fn 11 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
 leaf fn 12 "eve.deftype-proto.data/ATOM_TABLE_START"
@@ -42,4 +42,4 @@ inline eve.atom/atom-domain-state
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

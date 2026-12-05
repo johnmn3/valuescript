@@ -1,0 +1,13 @@
+vs-record 1
+name clo-9705f0a9e76a5c60
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-9705f0a9e76a5c60 clo-9705f0a9e76a5c60.wasm sha256:452995f57db8f9156a0214df2b84ad20eecff03bf10a576c9116cf166aca69d5 682 kind=1 cid=clo-9705f0a9e76a5c60 capc=0 argc=3 arity=67
+leaf clo-9705f0a9e76a5c60 0 "\x02:sio__"
+leaf clo-9705f0a9e76a5c60 1 "vs.core/prog-h-raw-get"
+leaf clo-9705f0a9e76a5c60 2 "\x02:offset__"
+leaf clo-9705f0a9e76a5c60 3 "\x02:subtype__"
+leaf clo-9705f0a9e76a5c60 4 "eve.deftype-proto.alloc/node-i32"
+leaf clo-9705f0a9e76a5c60 5 "eve.array/update-element!"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

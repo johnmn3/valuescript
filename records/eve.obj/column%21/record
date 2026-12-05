@@ -3,7 +3,7 @@ name eve.obj/column!
 source vendor/eve/src/eve/obj.cljc
 span sha256:3756e2f8a6ec2513b4cbd5616f27ccbb7469c81abfac126d4f6e6636033dacd7 110
 module meta meta.wasm sha256:82cfc179a82dfeb2144c782ce2bd92ba50020f9a4aa8fd8de70b33c712baf459 783 kind=0
-module fn fn.wasm sha256:2c67e23e373449971001028e47923f5cb1175f887d490ff3c33e32ce2417c8da 833 kind=1 arity=66
+module fn fn.wasm sha256:200ace462648541be8170efdaeb02f31fd18ce03fd09935dd93241c34c71e5fe 810 kind=1 arity=66
 leaf meta 0 "eve.obj/column!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,17 +21,16 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "nth"
-leaf fn 4 "get"
-leaf fn 5 "Unknown field: "
-leaf fn 6 "str"
-leaf fn 7 "\x02:eve/illegal-argument"
-leaf fn 8 "zipmap"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "nth"
+leaf fn 3 "get"
+leaf fn 4 "Unknown field: "
+leaf fn 5 "str"
+leaf fn 6 "\x02:eve/illegal-argument"
+leaf fn 7 "zipmap"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
 inline eve.encoding/illegal-argument
 inline eve.obj.impl/column-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

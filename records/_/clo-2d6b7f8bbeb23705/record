@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2d6b7f8bbeb23705
+source vendor/eve/src/eve/tally.cljc
+span sha256:dffc9fd143eba31ecbfdc3150023740b49bb614e3859896ddbcad45dea49eaaa 303
+module clo-2d6b7f8bbeb23705 clo-2d6b7f8bbeb23705.wasm sha256:597cd965fcfbfd73879e53fa4733aed592898913b72011c841a2c4ba282e9574 862 kind=1 cid=clo-2d6b7f8bbeb23705 capc=1 argc=1 arity=66
+leaf clo-2d6b7f8bbeb23705 0 "nth"
+leaf clo-2d6b7f8bbeb23705 1 "identical?"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.mem/imr-bitmap-free!
 source vendor/eve/src/eve/mem.cljc
 span sha256:a9012617b7c423148b06bcc51a0ecd5e97d1bdceca9e1c0846f16bd9432fd7ea 799
 module meta meta.wasm sha256:381bdaeb48d5a23d6bddcb5680b9e7948d581b793b5ba6783ee562ff3019a5e9 985 kind=0
-module fn fn.wasm sha256:9c27f6ddae6da75d41a194689c808a4c1037a4c564a027aa7d7bfabb5079d767 2978 kind=1 arity=67
+module fn fn.wasm sha256:f0d3b643853ecaaff67e32fa40e00c45c0f7ccbc1e30c4391d8731a88ca86980 2946 kind=1 arity=67
 leaf meta 0 "eve.mem/imr-bitmap-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,14 +26,13 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.core/rt-ptab-call2"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 8 "vs.core/rt-ptab-fn"
-leaf fn 9 "apply"
-leaf fn 10 "=="
+leaf fn 4 "vs.core/rt-ptc-call2"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 7 "vs.core/rt-ptc-fn"
+leaf fn 8 "apply"
+leaf fn 9 "=="
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,9 +3,8 @@ name eve.array/-aset!
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
 order 1000000
-module fn fn.wasm sha256:d433d582fec760d9deae33f0cff23357174723b5cb8d5ff254685fbd73de4a2c 578 kind=1 arity=67
+module fn fn.wasm sha256:335649bbf6c5e8481a1843a45353f58c1d54ccb11dd78cd946ee85a41bdfc59a 555 kind=1 arity=67
 leaf fn 0 "eve.array/IEveArray--vs-t--aset!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

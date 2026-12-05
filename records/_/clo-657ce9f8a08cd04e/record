@@ -2,11 +2,11 @@ vs-record 1
 name clo-657ce9f8a08cd04e
 source vendor/eve/src/eve/set.cljc
 span sha256:0be367365d735298b83790b3660f1fd3530fe388a7abf6e6af68360d25066ec5 1487
-module clo-657ce9f8a08cd04e clo-657ce9f8a08cd04e.wasm sha256:b0c4004a03a6ad851f75fd1784e2b597b72b5d05828731b04f9d6f062197efee 3643 kind=1 cid=clo-657ce9f8a08cd04e capc=1 argc=1 arity=66
+module clo-657ce9f8a08cd04e clo-657ce9f8a08cd04e.wasm sha256:00372bb07c2bb7084875c3fb8d602d8bfb89135b1180a406c3720028e2489b60 3638 kind=1 cid=clo-657ce9f8a08cd04e capc=1 argc=1 arity=66
 leaf clo-657ce9f8a08cd04e 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf clo-657ce9f8a08cd04e 1 "lookup-value"
-leaf clo-657ce9f8a08cd04e 2 "vs.core/rt-ptab-call1"
-leaf clo-657ce9f8a08cd04e 3 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf clo-657ce9f8a08cd04e 1 "vs.core/rt-ptc-call1"
+leaf clo-657ce9f8a08cd04e 2 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf clo-657ce9f8a08cd04e 3 "lookup-value"
 leaf clo-657ce9f8a08cd04e 4 "number?"
 leaf clo-657ce9f8a08cd04e 5 "vs.core/num-bnot"
 leaf clo-657ce9f8a08cd04e 6 "vs.core/rt-lng-bits"
@@ -16,4 +16,4 @@ leaf clo-657ce9f8a08cd04e 9 "mmap/i32"
 leaf clo-657ce9f8a08cd04e 10 "mmap/load-i32"
 leaf clo-657ce9f8a08cd04e 11 "eve.deftype-proto.alloc/-sio-read-i32"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

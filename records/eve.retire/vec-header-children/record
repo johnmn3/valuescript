@@ -3,7 +3,7 @@ name eve.retire/vec-header-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:caa9df132addb33a01a4ca07b4275a4ff084d9807e4a09c463c32127851f508e 557
 module meta meta.wasm sha256:508db2d31867a3ad22a52bf1adbd33468835368960b7f79c51c9b6d7ee5c744e 944 kind=0
-module fn fn.wasm sha256:ee60c70baa1ec04697bbeebc08452d89a5f8f48bb775f0aab4762cdd2bd63b21 15232 kind=1 arity=66
+module fn fn.wasm sha256:21c362dbe51b002b5b37a24ddbbebc40acbd711bb62bfea965d64c663100eb74 15236 kind=1 arity=66
 leaf meta 0 "eve.retire/vec-header-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 14 "conj"
 leaf fn 15 "\x02:leaf"
 inline eve.slab-io/read-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -2,7 +2,7 @@ vs-record 1
 name clo-18a84d3f5376ce4c
 source vendor/eve/src/eve/guard.clj
 span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
-module clo-18a84d3f5376ce4c clo-18a84d3f5376ce4c.wasm sha256:fa508f8fe364142057916b996c22cbad128a9ffc981204bceb3e6a73a5fb6a52 2862 kind=1 cid=clo-18a84d3f5376ce4c capc=0 argc=2 arity=66
+module clo-18a84d3f5376ce4c clo-18a84d3f5376ce4c.wasm sha256:679d71a7da914e97c381cf018e6272a0a66403004b56de2099a823d05372e8ae 2843 kind=1 cid=clo-18a84d3f5376ce4c capc=0 argc=2 arity=66
 leaf clo-18a84d3f5376ce4c 0 "\x02:v"
 leaf clo-18a84d3f5376ce4c 1 "vs.core/prog-h-raw-get"
 leaf clo-18a84d3f5376ce4c 2 "\x02:cell"
@@ -31,8 +31,7 @@ leaf clo-18a84d3f5376ce4c 24 "empty?"
 leaf clo-18a84d3f5376ce4c 25 "first"
 leaf clo-18a84d3f5376ce4c 26 "rest"
 leaf clo-18a84d3f5376ce4c 27 "eve.guard/IGuarded--vs-t--unwrap"
-leaf clo-18a84d3f5376ce4c 28 "lookup-value"
-leaf clo-18a84d3f5376ce4c 29 "vs.core/rt-ptab-call1"
-leaf clo-18a84d3f5376ce4c 30 "vs.core/num-equals"
+leaf clo-18a84d3f5376ce4c 28 "vs.core/rt-ptc-call1"
+leaf clo-18a84d3f5376ce4c 29 "vs.core/num-equals"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

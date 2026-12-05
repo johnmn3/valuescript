@@ -3,7 +3,7 @@ name eve.tally/register-parker!
 source vendor/eve/src/eve/tally.cljc
 span sha256:fded9e8b7fcd12cd326bd8c58ded49aff91174a52f93831cf903e8db037a330c 324
 module meta meta.wasm sha256:ed17af84f163ebe422a0b1f8b857c91cfeedd484f18d2fb94fadaa60b028aefa 939 kind=0
-module fn fn.wasm sha256:eb6d4b7cf1a3e5028a2af67ce816f4f1538ae6bd565d65d3877dfbaadb1a8439 3704 kind=1 arity=66
+module fn fn.wasm sha256:5507a77419a6b41e2efb74371e109403a9a2a93245a6eb07d64b413d1c57b82c 3703 kind=1 arity=66
 leaf meta 0 "eve.tally/register-parker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,7 +63,7 @@ leaf fn 38 "some?"
 leaf fn 39 "default"
 leaf fn 40 "rest"
 leaf fn 41 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
-leaf fn 42 "vs.core/rt-ptab-call1"
+leaf fn 42 "vs.core/rt-ptc-call1"
 leaf fn 43 "identity"
 leaf fn 44 "vs.core/rt-win-open"
 leaf fn 45 "vs.core/rt-win-q1"
@@ -73,4 +73,4 @@ leaf fn 48 "clo-093fe35bf623563c"
 leaf fn 49 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

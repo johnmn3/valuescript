@@ -1,6 +1,8 @@
 clojure.core/first
+clojure.core/identical?
 clojure.core/merge
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
 eve.thread-host/send!
 eve.thread-host/start-threads!
@@ -15,11 +17,13 @@ list
 not
 swap!
 update
+vs.core/char-count
 vs.core/num-add
-vs.core/num-equals
+vs.core/num-lt
 vs.core/num-pos?
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

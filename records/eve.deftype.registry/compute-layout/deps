@@ -1,6 +1,9 @@
 assoc
+clojure.core/conj!
+clojure.core/identical?
 clojure.core/merge
-conj
+clojure.core/persistent!
+clojure.core/transient
 empty?
 eve.deftype.registry/field-size
 first
@@ -8,7 +11,6 @@ get
 list
 rest
 vs.core/num-add
-vs.core/num-equals
 vs.core/num-mod
 vs.core/num-sub
 vs.core/num-zero?

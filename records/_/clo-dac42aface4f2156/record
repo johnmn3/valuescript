@@ -6,4 +6,4 @@ module clo-dac42aface4f2156 clo-dac42aface4f2156.wasm sha256:69184c5e19211edec33
 leaf clo-dac42aface4f2156 0 "quot"
 leaf clo-dac42aface4f2156 1 "rem"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,5 +1,7 @@
 clojure.core/get
+clojure.core/identical?
 clojure.core/merge
+clojure.core/not
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 eve.atom/jlog-checkpoint!
@@ -14,7 +16,6 @@ list
 vs.core/num-gt
 vs.core/num-inc
 vs.core/num-lt
-vs.core/num-not-equals
 vs.core/num-quot
 vs.core/num-sub
 vs.core/prog-h-def-meta!

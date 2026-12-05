@@ -3,7 +3,7 @@ name eve.thread.cell/unblock-running!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:a0e3c4ca1758e514af52a01f71c5d32afbc9e96d9e2cf8a2ccdc3fb6898d1a1a 128
 module meta meta.wasm sha256:939ffcd0f76c7cdf5cf4d2461e0dca51c06db4ecab6f78520e687fb8816ad9b7 782 kind=0
-module fn fn.wasm sha256:92989c878ee146a68bcf2f8f1d1dadffad13b471c40e13a2ea6d1a52b1e5863d 1203 kind=1 arity=64
+module fn fn.wasm sha256:3300a45e78163a829032b6838de007f12fa4d2fe1f24855730750488a2b176de 1203 kind=1 arity=64
 leaf meta 0 "eve.thread.cell/unblock-running!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,9 +26,9 @@ leaf fn 4 "deref"
 leaf fn 5 "\x02:running"
 leaf fn 6 "peek"
 leaf fn 7 "nth"
-leaf fn 8 "clo-f12d5710bbb83beb"
+leaf fn 8 "clo-3d6d8c5328f12f51"
 leaf fn 9 "compare-and-set!"
 inline eve.thread.cell/cas!
 inline eve.thread.cell/running-top
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

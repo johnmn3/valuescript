@@ -3,7 +3,7 @@ name eve.atom/hold-holder-stale?
 source vendor/eve/src/eve/atom.cljc
 span sha256:3941bf6ddba30d284da59c034ad3d673b04f69f757e94e00ea43a5f678609894 350
 module meta meta.wasm sha256:6cf763d68d81c78cf885a4ac91c1f925808e6577e403e6264a90ebc8539d92d4 1029 kind=0
-module fn fn.wasm sha256:32e32745b87fd353e0b219f5238342a2d3bd4c719048e7371edd392b453813f6 2253 kind=1 arity=67
+module fn fn.wasm sha256:e7edec21d88e20664102a17e3e3198b045d1498538530a9f7905b4d87991b2a1 2240 kind=1 arity=67
 leaf meta 0 "eve.atom/hold-holder-stale?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,11 +37,11 @@ leaf fn 10 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 14 "vs.core/rt-ptab-call2"
+leaf fn 14 "vs.core/rt-ptc-call2"
 leaf fn 15 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
 leaf fn 16 "vs.core/num-neg?"
 leaf fn 17 "System/currentTimeMillis"
 leaf fn 18 "vs.core/num-sub"
 inline eve.atom/heartbeat-stale?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

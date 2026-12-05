@@ -3,7 +3,7 @@ name eve.obj.impl/read-field
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b6443b49d5d2927ab5f37abcb9504c068650cbb1aac67c9729a47ed68b5edc27 752
 module meta meta.wasm sha256:334ab407196dcf63a9adf6f6b8656334e7762fca4069091bed92e62b5bc27d5b 952 kind=0
-module fn fn.wasm sha256:9b2a175828b651e220bc0f99deddae7fc888f199b7b0180c7efc871d76e020cb 30488 kind=1 arity=68
+module fn fn.wasm sha256:6ae5a1dc9086d6422aa62e56a2f73297a4cb81a547c5867e644d2305bccf8d82 34076 kind=1 arity=68
 leaf meta 0 "eve.obj.impl/read-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/read-u16
 inline eve.slab-io/read-u8
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.set/set-equiv?
 source vendor/eve/src/eve/set.cljc
 span sha256:1d1a98906a5eeb5b67b73a1bcec934b028d52a9f640c230c8a49935fe5c4a2fc 507
 module meta meta.wasm sha256:cd38948308272935481628676b5ee4926509e32f31709a049b34eb58f954168f 975 kind=0
-module fn fn.wasm sha256:bed514c6609b27f8859d25f95d9d6cbbd56ce9c5122d79a73cff9ca3353eed15 1320 kind=1 arity=68
+module fn fn.wasm sha256:7c80f8023770cbb3456445ffaf1c3f2cad8f5a043fc64ca9e750d508acc63be2 1293 kind=1 arity=68
 leaf meta 0 "eve.set/set-equiv?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,15 +26,14 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.set/eve-set?"
 leaf fn 1 "eve.core/ICounted--vs-t--count"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-ptab-call1"
-leaf fn 4 "=="
-leaf fn 5 "clo-772836dc867c4172"
-leaf fn 6 "eve.core/ISeqable--vs-t--seq"
-leaf fn 7 "seq?"
-leaf fn 8 "eve.core/host-seq"
-leaf fn 9 "every?"
+leaf fn 2 "vs.core/rt-ptc-call1"
+leaf fn 3 "=="
+leaf fn 4 "clo-772836dc867c4172"
+leaf fn 5 "eve.core/ISeqable--vs-t--seq"
+leaf fn 6 "seq?"
+leaf fn 7 "eve.core/host-seq"
+leaf fn 8 "every?"
 inline eve.core/count
 inline eve.core/seq
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

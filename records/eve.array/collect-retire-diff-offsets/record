@@ -3,7 +3,7 @@ name eve.array/collect-retire-diff-offsets
 source vendor/eve/src/eve/array.cljc
 span sha256:a30fa5069241fcdf1b7bf15bd8024e5d22c286cfd767a0be030bff29faeec0de 408
 module meta meta.wasm sha256:f3bbb2413fd259b2bb532cc82aea78498e7e4fbc647dcd8e78c483d60bcfa864 901 kind=0
-module fn fn.wasm sha256:e4efd2bb253d65ca6e5d1c7a498653631fc6f09097a92a63750af26f23e5b10d 1191 kind=1 arity=66
+module fn fn.wasm sha256:78c41a34babce2142a0d55426b6203653b592f4ca07f0bedd8f375d39da3c0ce 1186 kind=1 arity=66
 leaf meta 0 "eve.array/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,10 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "vs.core/prog-h-vs-type"
-leaf fn 4 "eve.array/EveArray"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "vs.core/prog-h-vs-type"
+leaf fn 3 "eve.array/EveArray"
+leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/prog-h-type-key"
 leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "=="
@@ -34,4 +34,4 @@ leaf fn 9 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 10 "vs.core/num-not-equals"
 inline eve.deftype-proto.data/-root-header-off
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.thread.cell/claim-next-held!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:8f7ad6df1c2b84b41676f268e15ecb8239d74be24e32ee4351e8a4572a842731 383
 module meta meta.wasm sha256:cb6e379bdf5ed52b3200b79428b4757f73eb0e16e3e466d33a7114103d15fad9 1002 kind=0
-module fn fn.wasm sha256:2d61b5bced93b7e23bc04bca3f102ca92ed860b089e388758ebda4ec23ee6f20 1508 kind=1 arity=65
+module fn fn.wasm sha256:b62c8b30eedf6050afbda7268328da89d76c9ff9cfe5ca37ccde3dfe40475190 1512 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/claim-next-held!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 20 "swap!"
 inline eve.thread.cell/pop-q!
 inline eve.thread.cell/running-push!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

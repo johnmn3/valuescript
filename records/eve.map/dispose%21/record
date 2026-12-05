@@ -3,7 +3,7 @@ name eve.map/dispose!
 source vendor/eve/src/eve/map.cljc
 span sha256:2a5555c0e1b4c95f569b34e801a6d6ef302e551f5f6b268baefca67cfd289dfc 408
 module meta meta.wasm sha256:6688c2efe279aaddcbfd9be59b5d2e76b068d1c5cf6e253534e0a06291764691 835 kind=0
-module fn fn.wasm sha256:bc6c209363a6b7413b37f9c630372c802471e650b297a9010934fcd556661389 2832 kind=1 arity=65
+module fn fn.wasm sha256:de22c55d09a192de090aa14392440017bade67e56615e9385d0eab7f5df8f019 2827 kind=1 arity=65
 leaf meta 0 "eve.map/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,10 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 4 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 3 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 4 "lookup-value"
 leaf fn 5 "number?"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/rt-lng-bits"
@@ -46,4 +46,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

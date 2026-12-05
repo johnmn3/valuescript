@@ -2,15 +2,16 @@ vs-record 1
 name eve.hamt-util/pow2-table
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:2f02b9a8c54bf5f66c038be016c8189525e9de556f31d4634221000579e3c936 129
-module value value.wasm sha256:f03d1c4db57ff5e73c26cdea5ab105470629efa757ca56941cd55c62ac6477e8 954 kind=2
+module value value.wasm sha256:d17b281841cb4cfc42d51f59507547416c66a6752511310ea379ce7207e85006 967 kind=2
 module meta meta.wasm sha256:bac9b8b9d12deb33ad401766b6ae9c6320cc0a58f3fdc13d8bc32dd69af6d779 696 kind=0
 leaf value 0 "eve.hamt-util/pow2-table"
-leaf value 1 "vs.core/rt-lng-bits"
-leaf value 2 "vs.core/num-inc"
-leaf value 3 "conj"
-leaf value 4 "vs.core/rt-supersede"
-leaf value 5 "vs.core/num-mul"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 1 "transient"
+leaf value 2 "persistent!"
+leaf value 3 "vs.core/rt-lng-bits"
+leaf value 4 "vs.core/num-inc"
+leaf value 5 "conj!"
+leaf value 6 "vs.core/num-mul"
+leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "eve.hamt-util/pow2-table"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -24,4 +25,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

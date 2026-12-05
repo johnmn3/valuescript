@@ -6,4 +6,4 @@ module clo-cec1342039cd7850 clo-cec1342039cd7850.wasm sha256:d25fa4f82a3ba051e35
 leaf clo-cec1342039cd7850 0 "eve.codec/value+sio->eve-bytes"
 leaf clo-cec1342039cd7850 1 "lookup-value"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

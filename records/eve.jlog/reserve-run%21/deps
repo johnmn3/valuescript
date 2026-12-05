@@ -1,5 +1,6 @@
 ==
 assoc
+clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
 eve.int32/i32
@@ -23,7 +24,6 @@ nth
 vs.core/num-add
 vs.core/num-band
 vs.core/num-dec
-vs.core/num-equals
 vs.core/num-gt
 vs.core/num-inc
 vs.core/num-le

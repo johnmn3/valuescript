@@ -21,11 +21,15 @@ every?
 get
 list
 nth
+vs.core/char-count
+vs.core/num-add
 vs.core/num-bor
 vs.core/num-inc
 vs.core/num-int
+vs.core/num-lt
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt2
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

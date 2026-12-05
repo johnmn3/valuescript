@@ -7,4 +7,4 @@ module fn fn.wasm sha256:1c1070ed2882ac1d2eac04a64f5b33b0b16f869b8c5b0c313cf0783
 leaf fn 0 "eve.deftype-proto.data/ISabStorable--vs-t--sab-encode"
 leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.atom/flush-zero-queue!
 source vendor/eve/src/eve/atom.cljc
 span sha256:cb355eeba046473a8af07d0f9c27053c260dbd75574f7aa1185d9c76e45afd32 3918
 module meta meta.wasm sha256:42d51de097a07a229c1467e0beab868e9336a04c3cf40f5799ab6d2c38534278 1972 kind=0
-module fn fn.wasm sha256:008fb870d5cea452a24a86e0495ac67419ebe8b8269c7c779b7ee629de39d98c 1690 kind=1 arity=65
+module fn fn.wasm sha256:ae7aab264a866485ebae62faeee2ed9b3ac4b9ceb2c152b4c7f1bc9c3680b01f 1722 kind=1 arity=65
 leaf meta 0 "eve.atom/flush-zero-queue!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,16 +30,16 @@ leaf fn 5 "\x02:durable-commits?"
 leaf fn 6 "\x02:base-path"
 leaf fn 7 "\x02:unforced"
 leaf fn 8 "eve.atom/jlog?"
-leaf fn 9 "\x02:off"
-leaf fn 10 "deref"
-leaf fn 11 "mapv"
-leaf fn 12 "clo-d2bbfb84f00c0bc8"
-leaf fn 13 "clo-0c5e9c8619fe65ec"
-leaf fn 14 "eve.tally/flush!"
-leaf fn 15 "into"
-leaf fn 16 "lookup-value"
+leaf fn 9 "lookup-value"
+leaf fn 10 "\x02:off"
+leaf fn 11 "deref"
+leaf fn 12 "mapv"
+leaf fn 13 "clo-d2bbfb84f00c0bc8"
+leaf fn 14 "clo-0c5e9c8619fe65ec"
+leaf fn 15 "eve.tally/flush!"
+leaf fn 16 "into"
 leaf fn 17 "clo-34c357b174e7772d"
 leaf fn 18 "map"
 leaf fn 19 "swap!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

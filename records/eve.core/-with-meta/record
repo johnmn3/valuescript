@@ -7,4 +7,4 @@ module fn fn.wasm sha256:bc58c027d42a123f5089ac5866037a155b6117a8e98b0cc5044e4a1
 leaf fn 0 "eve.core/IWithMeta--vs-t--with-meta"
 leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

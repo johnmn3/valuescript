@@ -3,7 +3,7 @@ name eve.slab-io/sync-record!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8535f8a35134459f058e94468d08ced2ee0da0c64ae9fcf844a81c696d447de0 391
 module meta meta.wasm sha256:a26399b71c94e8c6866a58ab6a714c01c66b90c0faec994f49236e30a90df32d 903 kind=0
-module fn fn.wasm sha256:fe34ed9d7cc0f8508c4bbe92fab766dcfe7b9c46d1f91de4bd63065810d7a0a6 5124 kind=1 arity=66
+module fn fn.wasm sha256:aff942551e695cbfcfe232183b36c0848d77f3af527257e3126c7244ad054593 5128 kind=1 arity=66
 leaf meta 0 "eve.slab-io/sync-record!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 17 "vs.core/num-add"
 leaf fn 18 "mmap/i32!"
 leaf fn 19 "vs.core/num-inc"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
