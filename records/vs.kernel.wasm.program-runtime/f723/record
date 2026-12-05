@@ -6,4 +6,4 @@ module kbody k1.body sha256:9bca587c2f3e3dd482f0a282ebee5da655fcbe6499e43b600b4f
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:js/kr.atom_peek/1"
 layout kernel
-minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b

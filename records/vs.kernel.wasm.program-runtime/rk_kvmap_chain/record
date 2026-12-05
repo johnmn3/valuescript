@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_kvmap_chain
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:bbef336166fc383c4ea2dfd1b25b6c534fe9f1aa9d5a9f309b443e599ce16180 893
-module kbody k1.body sha256:89a1515c51e3d5b882e473ca9070d08ecbd6ea81e94842ebc78734c5accd6233 158 mode=k1
+module kbody k1.body sha256:3821f7020f50414b6a3c326d294e55c5078bd3c13f4dd8f656ee49532e124ae2 158 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
