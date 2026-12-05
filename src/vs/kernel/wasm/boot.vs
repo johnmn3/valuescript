@@ -6219,7 +6219,7 @@
      ;; `v = redef-var(name); v ? redef-apply(v, <the vector>) : <the shaped call>` (one local, v); with no such leg the site
      ;; keeps the shaped call and an opted def's is reported ($lk_optdirect)
      (wasm/defn- lk_dspread {:raw-memory true} [L k N]
-       (wasm/let [s 0 sl 0 i 0 a 0 F 0 fth 0 fa 0 b 0 d 0 lab 0 fi 0 di -1 ro 0 rv -1 ap -1 kk 0]
+       (wasm/let [s 0 sl 0 i 0 a 0 F 0 fth 0 fa 0 b 0 d 0 lab 0 fi 0 di -1 ro 0 rv -1 ap -1 kk 0 vd 0]
          (wasm/block cd
            (wasm/loop cl
              (wasm/br-if cd (wasm/>=u i (wasm/i32-load L :offset 848)))
@@ -6281,9 +6281,19 @@
                    (wasm/set! F (lk_restdef L s N)))
                  (wasm/when (wasm/< F 0)
                    (wasm/set! F (st_resolve L s N)))))))   ;; (2)
+         ;; (1c) K6: a VALUE DEF S nothing above serves — `(def str clojure.core/str)`, cohost.core's str on THE DEFAULT CORE,
+         ;; a var holding a fn, no arity of its own: called through what it holds, as $lk_dres calls one at eight args or
+         ;; fewer (A VALUE DEF CALLED): the Var route below with no shaped call to fall to — a nil Var throws the site's
+         ;; name. MEASURED before (a front on THE DEFAULT CORE, run natively): `RUN-TRIP form 5948 cohost.core/str &9` after
+         ;; (1b) landed, cohost.core/str being no defn the program links but `(def str clojure.core/str)`
+         (wasm/when (wasm/bit-and (wasm/< F 0)
+                      (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 676))
+                        (wasm/bit-and (lk_progdef L s) (wasm/zero? (lk_progfn L s 1)))))
+           (wasm/set! vd 1))
          ;; D9-16: the Var route (above)
          (wasm/when (wasm/bit-and (wasm/>= di 0) (wasm/zero? (wasm/i32-load L :offset 624)))
            (wasm/set! ro (wasm/bit-or (lk_redef L) (lk_defvar L di))))
+         (wasm/when vd (wasm/set! ro 1))
          (wasm/when ro
            (wasm/set! kk (lk_alloc L 16))
            (wasm/i64-store kk (wasm/i64-const "0x61762d6665646572"))   ;; "redef-va"
@@ -6294,7 +6304,8 @@
            (wasm/i32-store8 kk 121 :offset 10)   ;; "y"
            (wasm/set! ap (lk_legfi L kk 11))
            (wasm/when (wasm/bit-or (wasm/< rv 0) (wasm/< ap 0))
-             (wasm/when (lk_defvar L di) (lk_optdirect L s N))
+             (wasm/when (wasm/>= di 0)
+               (wasm/when (lk_defvar L di) (lk_optdirect L s N)))
              (wasm/set! ro 0)))
          (wasm/set! fth (st_slot L 8))
          ;; (3) · (4)
@@ -6304,7 +6315,8 @@
                         (wasm/bit-and (wasm/zero? (st_disp_known L N s)) (wasm/zero? (st_arity_ok L s N)))
                         (lk_progfn L s 0))
              (wasm/set! fa (lk_arity_fi L))))
-         (wasm/when (wasm/bit-and (wasm/< fa 0) (wasm/bit-or (wasm/< F 0) (wasm/< fth 0)))
+         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< fa 0) (wasm/bit-or (wasm/< F 0) (wasm/< fth 0)))
+                      (wasm/zero? (wasm/bit-and vd ro)))   ;; (1c)'s Var route needs no callee
            (wasm/return (lk_dadapt L 2 1 -1)))
          (wasm/when (wasm/>=u (wasm/i32-load L :offset 848) 4096) (die 83))
          (wasm/set! b
@@ -6330,8 +6342,14 @@
            (wasm/do
              (wasm/i32-store8 b 0)   ;; no locals
              (wasm/set! d (wasm/+ b 1))))
-         (wasm/set! d
-           (wasm/if (wasm/>= fa 0) (lk_arity_put d N fa) (lk_spshape L d N F fth)))
+         (wasm/if (wasm/>= fa 0)
+           (wasm/set! d (lk_arity_put d N fa))
+           (wasm/if (wasm/< F 0)
+             (wasm/do   ;; (1c): a nil Var — local.get 1 (the site's name) · throw 0, the shared throw adapter's pair
+               (wasm/i32-store16 d 288)
+               (wasm/i32-store16 d 8 :offset 2)
+               (wasm/set! d (wasm/+ d 4)))
+             (wasm/set! d (lk_spshape L d N F fth))))
          (wasm/when ro
            (wasm/i32-store8 d 11)   ;; end (if)
            (wasm/set! d (wasm/+ d 1)))

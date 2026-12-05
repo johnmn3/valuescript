@@ -13,6 +13,11 @@
 
 (defn- mv ([x] x) ([x y] [x y]) ([x y & more] (count more)))
 (defn- only-rest [& xs] (count xs))
+;; 3. a spread of a VALUE def (a def whose value is a fn: cohost.core's `(def str clojure.core/str)`) had no program defn at
+;;    arity N and no rest arm, so THE LINK threw the site's name — MEASURED: gen3 (the front compiled by a front on the
+;;    default core) `RUN-TRIP form 5948 cohost.core/str &9`. boot.vs $lk_dspread (1c): the Var route.
+(def vmin min)
+(def vmv mv)
 
 (deftest spread-reaches-a-split-rest-arm
   (testing "a direct call of nine and twelve args reaches the rest arm (defect 1)"
@@ -20,7 +25,11 @@
     (is (= 10 (mv 1 2 3 4 5 6 7 8 9 10 11 12)))
     (is (= 9 (only-rest 1 2 3 4 5 6 7 8 9)))
     (is (= "123456789" (str 1 2 3 4 5 6 7 8 9)))
-    (is (= 1 (min 9 8 7 6 5 4 3 1 2)))))
+    (is (= 1 (min 9 8 7 6 5 4 3 1 2))))
+  (testing "a direct call of nine args or more of a value def (defect 3)"
+    (is (= 1 (vmin 9 8 7 6 5 4 3 1 2)))
+    (is (= 7 (vmv 1 2 3 4 5 6 7 8 9)))
+    (is (= "abcdefghij" (str "a" "b" "c" "d" "e" "f" "g" "h" "i" "j")))))
 
 (deftest apply-past-three-args
   (testing "apply of a core variadic past three args (defect 2)"

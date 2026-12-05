@@ -396,8 +396,11 @@
   "The text `t` of the file `p` as THE DEFAULT CORE reads it: on the surface, `t` with cohost.core's publics referred
    — but the names the source keeps for itself (vs.main.read/own-names: its :refer-clojure :exclude, its other refers,
    its own defs; under :refer-clojure :only, only those) — by one (:require …) clause written before the ns form's
-   closing bracket, or, with no ns form, by a top-level require ahead of the first line's text; no newline is added,
-   so every line keeps its number. A text that carries the clause already, or a source off the surface, is `t`."
+   closing bracket, or, with no ns form, by an (ns user (:require …)) ahead of the first line's text: the form
+   vs.main.build writes ahead of a no-ns file (nsuser) and, unlike a top-level require, one the analyzer's ns-loaded?
+   gate does not meet (cohost.core is served from its family's records, so a top-level (require 'cohost.core) raised
+   "Could not locate cohost/core__init.class": MEASURED K6, `vs -e`). No newline is added, so every line keeps its
+   number. A text that carries the clause already, or a source off the surface, is `t`."
   [ctx p t]
   (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p)))
     t
@@ -407,7 +410,7 @@
       (if-let [[_ end] (rd/ns-form-span t)]
         (str (.slice t 0 (dec end)) " " core-surface-marker " (:require " refer ")" (.slice t (dec end) (.-length t)))
         (let [i (if (str/starts-with? t "#!") (let [k (.indexOf t "\n")] (if (neg? k) (.-length t) (inc k))) 0)]
-          (str (.slice t 0 i) core-surface-marker " (require (quote " refer ")) " (.slice t i (.-length t))))))))
+          (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))))
 
 (defn- root-dirs
   "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."

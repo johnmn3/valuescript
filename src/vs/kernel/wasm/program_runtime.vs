@@ -28652,6 +28652,7 @@
      (wasm/defn redef_var {:export "leg:redef-var"} [name]
        (wasm/let [v 0 i 0 l 0 b 0]
          (wasm/set! v (vars/vr-find-str name))
+         (wasm/when (wasm/zero? v) (wasm/set! v (redef_spread_var name)))   ;; K6: a spread site's "S &N"
          (wasm/when (wasm/zero? v) (wasm/return 0))   ;; no Var: 0
          (wasm/when (kernel/string_is_string name)
            (wasm/set! b (kernel/string_bytes_off name))
@@ -28674,6 +28675,42 @@
          (wasm/when (closures/clo-is v) (wasm/return v))
          (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
          0))
+     ;; K6: the Var of a SPREAD site's name — boot.vs $lk_dspread hands redef-var the site's own leaf, "S &N" (D9-16's route
+     ;; and (1c)'s, a value def called with nine args or more): S's Var when S is qualified, else 0. The key is a fresh leaf of
+     ;; S's bytes, freed once the read is done (the registry keeps no reference to a lookup key). MEASURED before: every
+     ;; spread of a value def threw its site's name — `RUN-TRIP form 5948 cohost.core/str &9`, cohost.core's
+     ;; `(def str clojure.core/str)` (a front on THE DEFAULT CORE, run natively)
+     (wasm/defn- redef_spread_var [name]
+       (wasm/let [l 0 b 0 i 0 c 0 s 0 v 0 q 0]
+         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return 0))
+         (wasm/set! l (kernel/string_length name))
+         (wasm/set! b (kernel/string_bytes_off name))
+         (wasm/set! i (wasm/- l 1))
+         (wasm/block dd
+           (wasm/loop dl
+             (wasm/br-if dd (wasm/< i 0))
+             (wasm/set! c (wasm/i32-load8-u (wasm/+ b i)))
+             (wasm/br-if dd (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)))
+             (wasm/set! i (wasm/- i 1))
+             (wasm/br dl)))
+         ;; i: the last non-digit — the "&" of " &N", N at least one digit, a space before it, a name before that
+         (wasm/when (wasm/bit-or (wasm/< i 2) (wasm/>= i (wasm/- l 1))) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ b i)) 38) (wasm/return 0))   ;; "&"
+         (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ b (wasm/- i 1))) 32) (wasm/return 0))   ;; " "
+         (wasm/set! l (wasm/- i 1))
+         (wasm/set! i 0)
+         (wasm/block qd
+           (wasm/loop ql
+             (wasm/br-if qd (wasm/>=u i l))
+             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ b i)) 47) (wasm/set! q 1))   ;; "/"
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br ql)))
+         (wasm/when (wasm/zero? q) (wasm/return 0))   ;; a bare S: the link resolves it (redef_var's bare rule)
+         (wasm/set! s (kernel/string_create b l))
+         (wasm/when (wasm/< s 0) (wasm/return 0))
+         (wasm/set! v (vars/vr-find-str s))
+         (wasm/drop (kernel/free_block_off s))
+         v))
      ;; THE LINK's PER-VAR OPT-OUT (D9-16): a SPREAD site's Var route (seven args or more, boot.vs $lk_dspread: the args
      ;; already a vector) — the Var's fn value applied to that collection, Clojure's apply (rt-apply/2's body)
      (wasm/defn redef_apply {:export "leg:redef-apply"} [f c] (f862 f c))
