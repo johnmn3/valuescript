@@ -7,7 +7,8 @@ SQLite-backed Durable Object, on-disk storage).
   * H1: two clients on one topic (the object's hibernation tag); a POST /publish reaches both (`ws send-tag`) — the
     publish-to-receive time printed, bar 1 s; a socket's message is one turn of the program's loop (`ws-message`: ping
     answers pong on that socket only); a client's close reaches the program (`ws-close`); a socket of another topic
-    receives nothing;
+    receives nothing; an object holding sockets still ends its program idle (do.mjs IDLE_MS), and a socket's next
+    message wakes a fresh one;
   * W1: the object's own kv honors a put's expiration (an expired key reads nil and is not listed) and keeps one with a
     later expiration; W2: getWithMetadata answers the metadata the put stored;
   * W3: the object's own alarm is read (`timer alarm-get`) and removed (`timer alarm-delete`: it is not delivered);
@@ -81,6 +82,17 @@ def main():
         C.check("H1: a client's close reaches the program (ws-close: /closes -> 1)", closes == "1", closes)
         st, _, body = hostlib.http(port, "/publish?topic=a1", method="POST", body="after")
         C.check("H1: after a's close the tag reaches one socket", (st, body) == (200, "1") and b.recv(5) == "after", (st, body))
+        # an object holding hibernated sockets still ends its program when idle (do.mjs IDLE_MS, 30 s: A PROGRAM IS NEVER
+        # LEFT SUSPENDED); the socket stays open on the platform, and its next message wakes a fresh program
+        time.sleep(35)
+        ended = "vs program ended: idle 30000 ms" in w.stderr_text() + "\n".join(l for l in w.lines if l)
+        b.send("ping")
+        pong = b.recv(10)
+        st, _, body = hostlib.http(port, "/publish?topic=a1", method="POST", body="woken")
+        C.check("idle 35 s with a socket open: the program ended (`vs program ended: idle`), the socket stayed open, and "
+                "its next message is a turn of a fresh program (ping -> pong; the tag still reaches it)",
+                ended and pong == "pong" and (st, body) == (200, "1") and b.recv(5) == "woken",
+                (ended, pong, st, body, w.stderr_text()[-600:]))
         b.close()
         other.close()
 

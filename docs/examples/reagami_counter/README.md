@@ -37,7 +37,15 @@ over the DevTools protocol (`vs.browser.cdp`): ten clicks, the bar, the confetti
 
 ## What it does not do yet
 
-`spawn` and `future` run on the program's own Web Worker, one after another: the page host runs one program, and
-cljs-thread's threads need the browser mesh (the P2 work, not merged). On the mesh hosts
-the same API has real threads (every `vs run`, a thread a core; the node and wasmtime mesh hosts too), and three of its battery programs are red there on
-today's main.
+This page still runs `spawn` and `future` on the program's own Web Worker, one after another: it is the `vs.dom` page
+host (`dom.html`), which runs one program. The browser now has a mesh — `src/term/hosts/browser/mesh.html`, a
+thread-transformed program on Web Workers over one shared memory, built by `mesh.vs` (NOTES.md §The browser mesh) — and
+cljs-thread's API has real threads there: `@(spawn (yield 42))` answers 42 and `@(future (worker-id))` a worker's id
+(`test/hosts/browser/threads_test.py`, 2026-12-05). The mesh page serves its threads no `vs.dom` (`evedom`) family,
+so this demo does not run on it yet: that is the next step, the mesh page serving the DOM ops of its main thread.
+
+The P3 battery (`ebbdac9e7:test-cljs-thread/`, the programs under `git archive ebbdac9e7 test-cljs-thread`) on the
+browser mesh at 3 workers, 2026-12-05: `p3-core-watch`, `p3-demo-shapes`, `p3-identity` and `p3_cljs_shapes` equal their
+expected files; `p3-smoke` differs in two lines, `{:a "x"}` expected and `{:a x}` printed (`println` prints a string
+inside a collection without quotes, as Clojure's does) — and the Node mesh's run of the same modules prints the same
+five outputs.

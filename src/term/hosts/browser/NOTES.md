@@ -73,6 +73,60 @@ python3 vs/term/hosts/browser/serve.py veil-page.wasm 0 --project notes.vs --css
   `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` (jsdelivr answers with
   `Access-Control-Allow-Origin: *` and `Cross-Origin-Resource-Policy: cross-origin`, so the CDN script loads).
 
+## The browser mesh (`mesh.html`, `mesh.js`, `mesh-worker.js`, `mesh.vs`)
+
+A thread-transformed program (`toolchain/wasm-threads/transform.py`'s module, or the mesh link's: `VS_LINK_MESH=1 vs
+compile` writes `<stem>.threads.wasm` and its `.tcb.json`) on Web Workers over ONE shared `WebAssembly.Memory`: its
+`future`, `pmap`, `thread-future` and cljs-thread `spawn` / `in` run on other threads, as on the Node mesh
+(`toolchain/wasm-threads/mesh.mjs`) and the wasmtime mesh (`../wasmtime/vs-mesh`). Off the mesh — the terminal page,
+the `vs.dom` page — they run on the program's own thread, one after another (`src/vs/base/thread.vs`: off the mesh
+`thread-future` is `future-call`).
+
+```
+vs-aot --host --inherit-env --dir /::/ serve.wasm src/term/hosts/browser prog.threads.wasm 8765 --mesh mesh.wasm
+                                         # then open http://127.0.0.1:8765/mesh.html?workers=3&args=a,b
+```
+
+- **The construction is VS** (`mesh.vs`, served as `/mesh.wasm`; chat-peer IMPL-PLAN §U4: "There's a mesh. It's handled
+  by the embedder. In the browser that's on the js side. But that's just the bridge. The mesh construction should be
+  handled by logic in VS."). It runs on the page like any page program (`worker.js`, fd 0 a ring, vs.host frames on
+  fd 1) and decides the count (the page's `workers=`, else `navigator.hardwareConcurrency`, within the sidecar's
+  `max_workers`), the program's argv (`args=`), every instance before any thread runs, each thread's ids and setters,
+  `vs_thread_init`, the workers' loops before main's `_start`, what a worker's early end means (a trap or the globals
+  image's status 1 fails the run at once, named `vs-mesh: crash: …`), `vs_mesh_shutdown`, the 2000 ms grace and the
+  exit code (main's) — THE MESH PROTOCOL in the order `mesh.mjs` runs it.
+- **The bridge is primitives** (`mesh.js`, the vs.host family `mesh`): `load` (the sidecar read — never guessed —, the
+  module compiled once, the one shared memory made and grown to hold the TCB), `spawn` (a Web Worker, `mesh-worker.js`,
+  instantiating that module over that memory; answered once the instance exists), `call` (a thread enters the export
+  it is told with the i32 arguments it is given; answered `{v}`, `{exit}` or `{trap}` when the call ends), `stop`. No
+  thread count, no role, no order: `test/hosts/browser/threads_test.py` checks the bridge's code names none.
+- **Each thread** (`mesh-worker.js`) has the terminal page's WASI without a ring: argv and environ as spawned, fd 0 at
+  its end, fd 1/2 to the page, clocks, `poll_oneoff` over a clock (`Atomics.wait`: a thread sleeps, the others run),
+  the platform's entropy, the filesystem family answering the no-preopen errnos. Waits and wakes between threads are
+  the wasm's own atomics over the shared memory.
+- **Serving**: `serve.vs --mesh MESH.wasm` answers `/mesh.wasm` and `/program.tcb.json` (the program's sidecar beside
+  it); the rest is `vs.browser.serve`'s, cross-origin isolation included (no isolation: no SharedArrayBuffer; the page
+  fails, named, before anything starts). The driver reads `window.__meshState`, `__meshResult` (`{code, wallMs}`),
+  `__meshOut()` and `__meshThreads()`.
+- **History**: atom.broker `claude/vsv2-browser-mesh` (`c211094827f`, `a9c42fe33a5`, 2026-10-20, never merged) built the
+  first browser mesh with the count and the bring-up in its page script; this one keeps its WASI, its proof program
+  (`test/hosts/browser/progs/mesh_proof.vs`) and its twelve checks, and moves the construction into VS.
+- **Not yet**: the mesh page serves its threads no vs.host family (no `evedom`, `timer`, `fetch`): a `vs.dom` program
+  (the Reagami counter, `docs/examples/reagami_counter`) still runs on `dom.html`, on one Worker. A thread's fd 0 is at
+  its end (no input ring).
+
+Measured 2026-12-05, headless Chromium 1243 (Playwright's), this box (4 cores), modules from the mesh link:
+`VS_BIN=<a tree's bin/vs with the native launcher built> VS_AOT=<its vs-aot> python3 test/hosts/browser/threads_test.py
+--p3 <git archive ebbdac9e7 test-cljs-thread>` → **`HOST-TEST: browser-mesh checks=36 pass=35 fail=1`**: the bridge
+check; the done bar at 3 and at 1 workers (`main-worker-id 0`, `future-worker-id 1`, `future-sum 3`, `spawn-yield 42`,
+`pool-size` = the page's `workers=`, workers + 1 instances spawned); P2's twelve (the proof's values equal the Node
+mesh's, C joined in 20 ms while A and B slept, total 3008 ms; bench-canon `checksum: 548832` on 4 workers, the Node
+mesh's); four of the five P3 programs equal their expected files. The one red is `p3-smoke`'s expected file
+(`{:a "x"}`; `println` prints `{:a x}`, as Clojure's does — the Node mesh prints the same). Page walls are 7-21 s, most
+of it `serve.vs` sending the 44 MB module; without `workers=` the mesh program took the platform's 4 cores (5
+instances). `serve.vs` keeps every file it sends in its slab: a second page load of a 44 MB module ended it (`out of
+memory: no memory left in the slab`), so the driver starts one server a page.
+
 ## Measured (2026-10-03, headless Chromium 1194 via Playwright)
 
 `PROGRAM=<repl.wasm> NODE_PATH=<node_modules with playwright> CHROMIUM=/opt/pw-browsers/chromium
