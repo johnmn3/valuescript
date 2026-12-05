@@ -1,0 +1,11 @@
+clojure.core/merge
+cohost.adapter/intern!
+cohost.adapter/set-dynamic!
+cohost.shim/host-fn
+cohost.shim/locals-ns
+deref
+gensym
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of

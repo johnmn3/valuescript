@@ -1,0 +1,7 @@
+(ns cc-a)
+(defn t [label f] (println label (try (pr-str (f)) (catch Exception e (str "THROW " (ex-message e))))) (flush))
+(t "var-str" (fn [] (str #'map)))
+(t "var-ns" (fn [] (str (:ns (meta #'map)))))
+(t "resolve-map" (fn [] (str (resolve 'map))))
+(t "resolve-cc-map" (fn [] (str (resolve 'clojure.core/map))))
+(t "sq-sym" (fn [] (str `map)))

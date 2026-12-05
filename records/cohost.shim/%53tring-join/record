@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/String-join
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9ed0da967b565b285d236ef5687b9b8901308a3008746b0f007f532c3e0ee381 66
+module meta meta.wasm sha256:986e6f7121cbeefa1c9a9b96da72ba43b868c3ca6369cfe4c98e668ca126457d 491 kind=0
+module fn fn.wasm sha256:0178be54dbcaf5774ea90a144a1a67f4b0f0c9e287908f020d102cd9f40a456a 515 kind=1 arity=66
+leaf meta 0 "cohost.shim/String-join"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "interpose"
+leaf fn 3 "apply"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

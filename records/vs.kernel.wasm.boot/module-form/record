@@ -1,9 +1,18 @@
 vs-record 1
 name vs.kernel.wasm.boot/module-form
 source src/vs/kernel/wasm/boot.vs
+<<<<<<< HEAD
 span sha256:6f0977d9d02a65ef33a6e28fb4835035a67daa724882798c85ccb0a4b7227c59 35938
 module kcontext context sha256:6f0977d9d02a65ef33a6e28fb4835035a67daa724882798c85ccb0a4b7227c59 35938
 port sha256:4629ef930863da98bd09b28f473150d51fcfba469014caebdde398ff33152499
 link kernel-context   # the module items every defn body of this port is written against
 layout kernel
 minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf
+=======
+span sha256:d8316ab3dbfdf470f32fd2fc918f777c7401921dcfa0a59d4e27304f8b635193 35902
+module kcontext context sha256:d8316ab3dbfdf470f32fd2fc918f777c7401921dcfa0a59d4e27304f8b635193 35902
+port sha256:e39b9bdd6708ee836e7c23616f78a97883ef3e750e4bfdd0e13ab71b86be21bb
+link kernel-context   # the module items every defn body of this port is written against
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

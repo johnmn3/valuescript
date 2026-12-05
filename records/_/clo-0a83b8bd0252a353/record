@@ -1,0 +1,14 @@
+vs-record 1
+name clo-0a83b8bd0252a353
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:cb6badceb5fb66edd32d377d024475502a351ad86c7102e8751a8d5bd2fb517b 613
+module clo-0a83b8bd0252a353 clo-0a83b8bd0252a353.wasm sha256:5cc88b8bdd4c418ab8f939923ed4a3d0b024189b851bb2571767d6a87ef6c0ce 855 kind=1 cid=clo-0a83b8bd0252a353 capc=3 argc=0 arity=67
+leaf clo-0a83b8bd0252a353 0 "cohost.core/seq"
+leaf clo-0a83b8bd0252a353 1 "lookup-value"
+leaf clo-0a83b8bd0252a353 2 "cohost.core/into"
+leaf clo-0a83b8bd0252a353 3 "cohost.core/take"
+leaf clo-0a83b8bd0252a353 4 "cohost.core/cons"
+leaf clo-0a83b8bd0252a353 5 "cohost.core/drop"
+leaf clo-0a83b8bd0252a353 6 "cohost.core/partitionv-all"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

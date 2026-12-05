@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/maxslot
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f2e393e84424ce0248737ac251cef7326d4b70d0e9a65c0de6b31459af834dad 615
+<<<<<<< HEAD
 module kbody k1.body sha256:89d6212da85515c3a1917e8506d38e6bd77dba4d73398025540b3012afb2d98e 105 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:aa93ef2d0a71a81ccae84dcec488f716405b1f1836ac690c388e8aacbd0c5875 105 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

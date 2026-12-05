@@ -1,0 +1,38 @@
+vs-record 1
+name cohost.core/partition
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:9703185917a8cdcb13cac87abc6571fd3ca7973abb2b1f164663b52f2ee28038 1113
+module meta meta.wasm sha256:59c39b0d5caba08e6f3965df57ad72b6f4b3c18f338e3602c3d67e9e445af214 1201 kind=0
+module fn fn.wasm sha256:f7a6a60c56ba87a207b37b51141eb2fec3afee353af64f41fdb9888cfb49d2b7 481 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:b020de10862d150c8c9a1fcf7f9393b2b8fcda8be766f386d5be96e4f4573ca2 671 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:a7e94e58bee8d2692e87b3817036d4a30286d3d240b30042586e4ae59b056eed 747 kind=1 arity=68
+leaf meta 0 "cohost.core/partition"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01partition"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01coll"
+leaf meta 11 "\x01step"
+leaf meta 12 "\x01pad"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Returns a lazy sequence of lists of n items each, at offsets step\x0a  apart. If step is not supplied, defaults to n, i.e. the partitions\x0a  do not overlap. If a pad collection is supplied, use its elements as\x0a  necessary to complete last partition upto n items. In case there are\x0a  not enough padding elements, return a partition with less than n items."
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.core/partition"
+leaf fn.1 0 "cohost.shim/new-LazySeq"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "clo-b1818a16b7a1e321"
+leaf fn.2 0 "cohost.shim/new-LazySeq"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "clo-4f44f3c39bfc33b8"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

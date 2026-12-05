@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/qfloatmarker
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:325febe5b0764cf31afd47a6a6a51a5f73a62bb61f623029faf16b0d09631403 158
+<<<<<<< HEAD
 module kbody k1.body sha256:5222b14645d4fd9e3823150ca03159092240c25a91e56e5b5b9e2c822ac571a1 33 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:c02f6ccb7b1f08ffc1e3ec8294cd6cb9b5d50cbcd893aadebaba789ae9a3bfac 33 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

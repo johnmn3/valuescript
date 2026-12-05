@@ -1,9 +1,18 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/leg_W1
 source src/vs/kernel/wasm/program_runtime.vs
+<<<<<<< HEAD
 span sha256:9c9d4bf2a70af9e0ffab9959e03d5f716a6c49e2f156424fc35bb0842a546446 934
 module kbody k1.body sha256:5edcc3b2b436a192335fcb7a71df22879b5822cd48bbed72a61fa74389436202 103 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:utility.apply-value-1"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+span sha256:0a58292294ad7d302a2f0f9118558a6491d6c251172c7e675fe5f3a21d89edc9 501
+module kbody k1.body sha256:4b2b7bd7670d0a452e8c3dca244965e0ca0ff860e0f16a174801b1d843dfc0ad 87 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "leg:utility.apply-value-1"
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

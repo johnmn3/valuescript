@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wbpatch
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a2f4322cc4cfad22306401b1287dc26a3997fb71cdfdea85f2c5734dd6a0ae29 344
+<<<<<<< HEAD
 module kbody k1.body sha256:cc03076b5cb14931a77a09077efd8f20f39142834cda1140ab1817297527662b 66 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:b30175b5c2e7236d7c032222ced1b59d742f8c2c52a9ed47e17b3ba3b49552d1 66 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

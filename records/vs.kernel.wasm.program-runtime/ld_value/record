@@ -2,8 +2,16 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ld_value
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:850e1b2d6403ac8c5d1d415bf07033eeb17d97e32675c2e8eac58b4daafc118a 1923
+<<<<<<< HEAD
 module kbody k1.body sha256:4345fc7db420be5ac0550b524a96f32567ffaa6c5fc04992b46f5c1a53f3d0e9 288 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:lookup-value/L"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:3df719d1fb39b6efccfb0f5e8878eaa660878848cf7b9e2a1cdfeb7e70fb3cf4 288 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:lookup-value/L"
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

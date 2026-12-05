@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/irunboxn
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ab5a1d9623da60264ffd803f55ddd62610aaebd8084440472c71030ac6bc013b 559
+<<<<<<< HEAD
 module kbody k1.body sha256:3821cdb44b5dfc04a992a80e59556c937af8dafe8db1dbc6253e497f7d658050 101 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:82197a858ca2b76d3b48fdd55bb929e5e1816204e4336c6e898a1bf989ffab52 101 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

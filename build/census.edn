@@ -9,8 +9,8 @@
 ;; model declares.
 ;;
 ;; The :valuescript section is the verbatim output of toolchain/build-census.vs at this
-;; base (one hand-fill: src/hosts/cohost-boot/mkslice.py's :does, from its call site in
-;; src/hosts/cohost-boot/run.sh — the file carries no description of its own). The :cohost and :eve
+;; base, with no hand-fill (the one there was, mkslice.py's :does, left with mkslice.py and run.sh: the cohost
+;; lane replaced both by toolchain/cohost-boot.vs). The :cohost and :eve
 ;; sections are hand rows in the same schema from firsthand inventory of those trees.
 ;; Sweep reconciliation at the 642c9e2a9 base: 385 build-shaped files swept across the three
 ;; trees; 14 are census rows, the rest are named in :out-of-scope below. The 2026-12-04 top-level
@@ -74,6 +74,7 @@
   {:step :scripts-check-unresolved-callees, :file "scripts/check-unresolved-callees", :kind :script, :does "check-unresolved-callees [<module.wasm> [<allow-file>]] — gate 12 of gate-battery: the landed builder's call sites bound", :inputs [], :outputs [], :tool "bash"}
   {:step :scripts-cljs-ns, :file "scripts/cljs-ns", :kind :script, :does "cljs-ns — THE CLJS PRELUDE's reading of ClojureScript sources for vs/scripts/vs-wasm-leg (docs/cljs-compat/design.md", :inputs [], :outputs [], :tool "python3"}
   {:step :scripts-cljs-ns-awk, :file "scripts/cljs-ns.awk", :kind :script, :does "cljs-ns.awk — scripts/cljs-ns's `requires`, `guarded` and `gitdeps` readings in awk, so `vs run` starts no python3", :inputs [], :outputs [], :tool "python3"}
+  {:step :scripts-cohost-boot, :file "scripts/cohost-boot", :kind :script, :does "cohost-boot — the cohost-on-VS boot rig: toolchain/cohost-boot.vs compiled once per (tool source, shipped pair) key into", :inputs [], :outputs [], :tool "bash"}
   {:step :scripts-core-modules, :file "scripts/core-modules", :kind :script, :does "core-modules — THE CORE'S MODULES for vs/scripts/vs-wasm-leg (the core enactment, 2026-10-19). Tooling, standard", :inputs [], :outputs [], :tool "python3"}
   {:step :scripts-core-modules-awk, :file "scripts/core-modules.awk", :kind :script, :does "core-modules.awk — scripts/core-modules' `need` in awk, so `vs run` starts no python3 (operator, 2026-11-22: `vs` must", :inputs [], :outputs [], :tool "python3"}
   {:step :scripts-corpus-emit, :file "scripts/corpus-emit", :kind :script, :does "corpus-emit — the emit stage's measurement: does each corpus file emit WHOLE in ONE compile process?", :inputs [], :outputs [], :tool "python3"}
@@ -105,8 +106,7 @@
   {:step :spike-selfhost-aot-compile, :file "src/engine/aot-compile.sh", :kind :script, :does "Compile a guest module ahead of time with Endive's build-time compiler (Wasm -> JVM bytecode), for the runner's", :inputs [], :outputs [], :tool "bash"}
   {:step :spike-selfhost-apply-sister-patches, :file "src/engine/apply-sister-patches.sh", :kind :script, :does "Overlay the spike's fork patches (sister-patches/fork/**, files at their sister paths) onto a sister checkout and", :inputs [], :outputs [], :tool "bash"}
   {:step :spike-selfhost-build-runner, :file "src/engine/build-runner.sh", :kind :script, :does "Build the Chicory/Endive spike runner through the TeaVM sister's own steps", :inputs [], :outputs [], :tool "bash"}
-  {:step :cohost-boot-mkslice, :file "src/hosts/cohost-boot/mkslice.py", :kind :script, :does "slice stock clojure/core.clj into per-form slices for the cohost boot (called by src/hosts/cohost-boot/run.sh; the file itself carries no description — this line is from the call site)", :inputs [], :outputs [], :tool "bash"}
-  {:step :cohost-boot-run, :file "src/hosts/cohost-boot/run.sh", :kind :script, :does "cohost on the VS kernel: build the boot program (the host adapter and the policy compiled in), cut stock core.clj", :inputs [], :outputs [], :tool "bash"}
+  {:step :cohost-boot-bench_run, :file "src/hosts/cohost-boot/bench_run.vs", :kind :vs-tool, :does "src/hosts/cohost-boot/bench_run.vs — the compiled bench's driver (docs/cohost-in-vs/PLAN.md K5), joined by the rig after the", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
   {:step :cohost-boot-vs_cohost_boot, :file "src/hosts/cohost-boot/vs_cohost_boot.vs", :kind :vs-tool, :does "cohost on the VS kernel: the host adapter and the policy compiled in; cohost.rewrite, cohost.shim and cohost.boot", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
   {:step :hosts-build, :file "src/hosts/eve-mmap/build", :kind :host-build, :does "build — compile vs-eve-host (the cross-process mmap tier's embedder, NOTES.md) against the wasmtime 45.0.1 C API.", :inputs ["src/hosts/eve-mmap/vs-eve-host.c" "the wasmtime 45.0.1 C API (fetched once into .work/)"], :outputs [".work/eve-mmap/vs-eve-host"], :tool "bash"}
   {:step :hosts-test-run-scoped, :file "src/hosts/eve-mmap/test-run-scoped", :kind :host-build, :does "test-run-scoped [<vs-eve-host>] — model-migration D1's pin: a lock a killed run left set is FREE in the next run that", :inputs [], :outputs [], :tool "bash"}
@@ -204,6 +204,7 @@
   {:step :check-linktools, :file "toolchain/check-linktools", :kind :script, :does "check-linktools — the parity gate of THE LINK's file tools (vs/toolchain/README.md, \"THE LINK's file tools\"): compiles", :inputs ["toolchain/fixtures/linktools/ (the parity oracle)"], :outputs ["the CHECK-LINKTOOLS verdict line"], :tool "bash"}
   {:step :check-lpy-determinism, :file "toolchain/check-lpy-determinism.vs", :kind :vs-tool, :does "check-lpy-determinism --proof <edn> | --tables <a> <b> The lpy determinism gate (W4-B). Reads a proof map or two digest tables and exits 0 only when the unit digests are equal. Does not spawn wasmtime (the wasmtime leg has no proc host);...", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
   {:step :check-project-paths, :file "toolchain/check-project-paths.vs", :kind :vs-tool, :does "check-project-paths — a project's deps.edn :paths are library roots for `vs run` (R2 dev loop, docs/release/DEV-LOOP.md). From test/vs/main/fixtures-proj it runs `bin/vs run app/main.vs` with VS_LIB_ROOTS unset; app/ is no :paths entry...", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
+  {:step :cohost-boot, :file "toolchain/cohost-boot.vs", :kind :vs-tool, :does "cohost-boot — cohost on the VS kernel, the rig (it replaced cohost-boot/run.sh and cohost-boot/mkslice.py, deleted; valuescript@ebbdac9e7:cohost-boot/). vs-aot --host --inherit-env --dir /::/ cohost-boot.wasm <vsroot> [slice|build|boot...", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
   {:step :compiler-utils-check, :file "toolchain/compiler-utils-check.vs", :kind :vs-tool, :does "compiler-utils-check.vs — vs.compiler-utils read as MEMBERS: run by toolchain/member-check with the kit as the member source (`member-check <dir> vs/src/vs/compiler_utils.vs -- vs/toolchain/compiler-utils-check.vs`), every call below g...", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
   {:step :core-minimal, :file "toolchain/core-minimal.vs", :kind :vs-tool, :does "core-minimal <cwd> <facts-dir> <dir> [--stream <stream-dir>] [--receipts <core.err>] [--no-link] — the check of vs/scripts/check-core-minimal (its header: the four rules, the bound and why, the receipt), as a program. The script is its...", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
   {:step :core-modules, :file "toolchain/core-modules.vs", :kind :vs-tool, :does "core-modules <builder.wasm> <roster> <out> — THE CORE'S MODULES (the core enactment, 2026-10-19): which of the builder's functions the template leaves out, by module, and which names a program must spell to need each module. The templa...", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
@@ -313,7 +314,8 @@
   {:repo :valuescript, :file "toolchain/fixtures/", :reason "the wasm reader's fixture corpus — inputs to check-fixtures, not steps"}
   {:repo :valuescript, :file "toolchain/test/file_test.vs", :reason "a test of the file surface, not a build step"}
   {:repo :valuescript, :file "src/hosts/cloudflare/*.mjs", :reason "the Cloudflare worker host runtime, not a build step"}
-  {:repo :valuescript, :file "src/hosts/teavm-sister/*.py", :reason "the TeaVM sister host runtime (the embedder); the sister's own build story is Wave 0 lane C's, not a step of this tree's build"}
+  {:repo :valuescript, :file "src/engine/sister-c/patches/**", :reason "TeaVM classlib and runtime patches the sister build compiles (the vs.host bridge client, sockets, java.util.concurrent), not steps"}
+  {:repo :valuescript, :file "src/engine/sister-c/c/", :reason "the sister's C header the build copies beside the generated C, not a step"}
   {:repo :valuescript, :file "src/hosts/lpy/*.py", :reason "the basilisp sister host runtime, not a build step"}
   {:repo :valuescript, :file "src/hosts/jvm/src/**", :reason "the JVM host implementation (source the host runs), not a build step"}
   {:repo :valuescript, :file "src/hosts/jvm/deps.edn", :reason "the JVM host's dependency manifest, not a step"}

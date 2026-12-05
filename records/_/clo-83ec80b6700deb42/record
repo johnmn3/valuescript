@@ -1,0 +1,11 @@
+vs-record 1
+name clo-83ec80b6700deb42
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:21e743c0faa30249b912b5c4acce057dc20dd5a133ae4ba641004aff449a3a5f 706
+module clo-83ec80b6700deb42 clo-83ec80b6700deb42.wasm sha256:2005f594f614da2803d9bb9050901d58b2a5c1fd66dbc89ea5ef89cf66b0f561 756 kind=1 cid=clo-83ec80b6700deb42 capc=0 argc=1 arity=65
+leaf clo-83ec80b6700deb42 0 "number?"
+leaf clo-83ec80b6700deb42 1 "cohost.shim/h-char-code"
+leaf clo-83ec80b6700deb42 2 "lookup-value"
+leaf clo-83ec80b6700deb42 3 "vs.core/num-lt"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

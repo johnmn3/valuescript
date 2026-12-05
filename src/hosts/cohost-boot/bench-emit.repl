@@ -1,0 +1,38 @@
+;; src/hosts/cohost-boot/bench-emit.repl — the bench's stock side as a COMPILED program (docs/cohost-in-vs/PLAN.md K5), run by
+;; `scripts/cohost-boot <vs> bench-emit`: cohost.bench's cases (vendor/cohost/src/cohost/bench.cljc, at scale 1) written
+;; as one program, cohost-bench.cases — each case's setup at top level and its body as (defn case-<id> [] body) — then
+;; that program evaluated through cohost's loader (cohost.boot/eval-str) over a boot recorded with {:record? true}, and
+;; THE EMITTER over the events: every module the run touched (the core, then the program as cohost's loader rewrote it,
+;; its macros expanded through cohost.core's own). The rig keeps the program module as the stock side and compares the
+;; core module with vendor/cohost-core (the same boot, the same emitter: byte-equal or the run is refused). The host side
+;; is the same program text compiled against VS's own core. :string-join is left out: it requires clojure.string,
+;; whose stock source cohost would boot from resources this tree does not vendor (only clojure/core.clj).
+(reset! vs.reader/rc-dialect "vs")
+(require 'cohost.rewrite)
+(require 'cohost.shim)
+(require 'cohost.boot)
+(require 'cohost.bench)
+(load-file "/valuescript/src/hosts/cohost-boot/lib.repl")
+(def emit-t0 (cohost.vs-boot/now-ns))
+(defn subst-n [s n] (when s (clojure.string/replace s "%N" (str n))))
+(def bench-cases (remove (fn [c] (= :string-join (first c))) cohost.bench/cases))
+(def bench-src
+  (str "(ns cohost-bench.cases)\n"
+       (apply str (map (fn [[id label n setup body]]
+                         (str (if setup (str (subst-n setup n) "\n") "") "(defn case-" (name id) " [] " (subst-n body n) ")\n"))
+                       bench-cases))
+       "(def cases [" (clojure.string/join " " (map (fn [[id label]] (str "[" (pr-str id) " " (pr-str label) " case-" (name id) "]")) bench-cases)) "])\n"))
+(spit "/valuescript/.work/cohost-boot/bench_cases.vs" bench-src)
+(def r (cohost.boot/boot! {:root "/valuescript/.work/cohost-boot/slices/all" :record? true}))
+(println "BOOT:" "recorded" (pr-str (select-keys r [:ok :replaced :host :native :skipped :error])))
+(def bench-v (try (cohost.boot/eval-str bench-src) (catch :default e (println "REPL: bench eval-str threw" (ex-message e)) :threw)))
+(println "REPL: bench program evaluated through cohost:" (pr-str (if (= bench-v :threw) :threw :ok)))
+(def ev (cohost.boot/snapshot-stop!))
+(println "REPL: recorded" (count ev) "events" (pr-str (frequencies (map :op ev))))
+(def emit-out "/valuescript/.work/cohost-boot/bench_stock.vs")
+(def emit-only nil)
+(def emit-range nil)   ;; one session (the bench's program is small; chunk it as emit.repl does if it outgrows the slab)
+(load-file "/valuescript/src/hosts/cohost-boot/emitter.repl")
+(def bodies (into {} (map (fn [n] [n (mod-body n)]) mod-order)))
+(load-file "/valuescript/src/hosts/cohost-boot/emitter-tail.repl")
+(println "REPL: bench-emit done s" (quot (- (cohost.vs-boot/now-ns) emit-t0) 1000000000))

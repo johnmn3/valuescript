@@ -1,0 +1,15 @@
+vs-record 1
+name clo-08544458743aeaca
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-08544458743aeaca clo-08544458743aeaca.wasm sha256:17d10970c9ecc0d8f5dca176b96f13ecd9c948f4266a0551c3aa0484c940a961 1038 kind=1 cid=clo-08544458743aeaca capc=0 argc=1 arity=65
+leaf clo-08544458743aeaca 0 "cohost.shim/h-transient?"
+leaf clo-08544458743aeaca 1 "lookup-value"
+leaf clo-08544458743aeaca 2 "cohost.shim/h-sorted?"
+leaf clo-08544458743aeaca 3 "map?"
+leaf clo-08544458743aeaca 4 "\x02:cohost.memory/transient"
+leaf clo-08544458743aeaca 5 "\x02:cohost/kind"
+leaf clo-08544458743aeaca 6 "get"
+leaf clo-08544458743aeaca 7 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

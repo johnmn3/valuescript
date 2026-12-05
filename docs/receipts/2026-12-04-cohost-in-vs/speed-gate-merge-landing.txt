@@ -1,0 +1,16 @@
+# speed gate re-derivation, merge landing (link 59bc8b7942692947 vs pair 40da2138f0218288), 2026-12-04 11:36 AM ET
+# gate (byform-land, fastest of 3): new 9.91 s · previous 9.36 s · ratio 1.06 -> STOP; its runs new 10.01 10.35 9.91, previous 10.34 9.36 10.18
+# re-run alone, the gate's own probes and wasmtime flags, alternating 5x (time · digest head):
+previous 10.20 be4fef2c1f9ed26c
+new 10.00 be4fef2c1f9ed26c
+previous 9.82 be4fef2c1f9ed26c
+new 10.03 be4fef2c1f9ed26c
+previous 9.90 be4fef2c1f9ed26c
+new 10.50 be4fef2c1f9ed26c
+previous 10.62 be4fef2c1f9ed26c
+new 9.47 be4fef2c1f9ed26c
+previous 10.20 be4fef2c1f9ed26c
+new 10.09 be4fef2c1f9ed26c
+ 16:35:58 up  1:39,  0 user,  load average: 0.93, 0.98, 1.13
+# previous min 9.82 median 10.20 · new min 9.47 median 10.03: the new pair is not slower; the STOP was one fast previous run.
+# note: the probe now runs 54 MB in ~10 s here; the gate's TOLERANCE was calibrated on a ~30 s workload (toolchain/speed-gate THE WORKLOAD).

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-85ef8e5545b1dccc
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:4707311aec08ee073b996dfef81903facada5aafc7e8ad669a544da65bbfdff6 1406
+module clo-85ef8e5545b1dccc clo-85ef8e5545b1dccc.wasm sha256:40fb3b967ad7e8c71c785b93a27f7bac8e53923f44c26580e36683aadd29f5da 777 kind=1 cid=clo-85ef8e5545b1dccc capc=2 argc=1 arity=67
+leaf clo-85ef8e5545b1dccc 0 "nth"
+leaf clo-85ef8e5545b1dccc 1 "vs.core/num-le"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

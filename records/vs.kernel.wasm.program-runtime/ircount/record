@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ircount
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:66a068034a7979fa433875adb96fca16fc3d55e6abe627836d1ad024c4fc0357 217
+<<<<<<< HEAD
 module kbody k1.body sha256:84064cb821f0b9d930143d210953761b1a04e34c5f4a512914d4ee2ea584aefb 39 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:e758414701437409b7c11ea351f515c70c709db4913f17ef8a7b8ef8c877daeb 39 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.shim/map->ProxyValue
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:86a68f1b39346b89f61aad8ce2ac5005fc6a9d656e62cfaa560cb12711d94547 159
+order 1000000
+module fn fn.wasm sha256:dd9254977c78dd55820759a025cb286ae76f621b03f32aef886968fcb178604c 654 kind=1 arity=65
+leaf fn 0 "\x02:methods"
+leaf fn 1 "get"
+leaf fn 2 "\x02:supers"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "cohost.shim/ProxyValue"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
+leaf fn 7 "dissoc"
+leaf fn 8 "merge"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bw_bound_ok
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b816b256fbc578c08c4ff28bf1f30eb6fa09ea92f6b930047ddba50fad18617f 1285
+<<<<<<< HEAD
 module kbody k1.body sha256:4a9fafcd2ca554ea0f9afa29a7fd2a867a62318c4e7d728b9040154e2f344264 242 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:de5464f548b66c7e17a387c30f203b40e4256fa6c1edf96b59d817c171ed6cd0 242 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

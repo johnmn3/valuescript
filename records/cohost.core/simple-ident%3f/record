@@ -1,0 +1,34 @@
+vs-record 1
+name cohost.core/simple-ident?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:be724093de8b35b0e4b601cce2f0ac44c645f485e979370ee0045c9c92730835 256
+module meta meta.wasm sha256:6abd8bf50e38a77789052a02fdc170f4d338c53c7bb62cef4e1edcd11453b97d 809 kind=0
+module fn fn.wasm sha256:d1d4cb2ad3c36faa9e7bfbbf94fb724927e962bae11b5958cb96b8b3ae0dea82 856 kind=1 arity=65
+leaf meta 0 "cohost.core/simple-ident?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01simple-ident?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Return true if x is a symbol or keyword without a namespace"
+leaf meta 13 "\x02:added"
+leaf meta 14 "1.9"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01clojure.lang.Keyword"
+leaf fn 1 "cohost.shim/instance-of?"
+leaf fn 2 "\x01clojure.lang.Symbol"
+leaf fn 3 "cohost.core/dot$getNamespace"
+leaf fn 4 "lookup-value"
+leaf fn 5 "cohost.shim/Util-identical"
+inline cohost.core/ident?
+inline cohost.core/namespace
+inline cohost.core/nil?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

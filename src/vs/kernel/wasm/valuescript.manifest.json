@@ -1,8 +1,13 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
+<<<<<<< HEAD
   "bytes": 20183555,
   "sha256": "fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4",
+=======
+  "bytes": 20185193,
+  "sha256": "a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af",
+>>>>>>> origin/claude/beautiful-euler-4a2vht
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,6 +21,7 @@
     "count": 2,
     "start": true,
     "memory": true,
+<<<<<<< HEAD
     "published": 30709
   },
   "symtab": {
@@ -28,6 +34,20 @@
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
     "sha256": "a921f369f9f4e037521cfcb77901250909ae67ea2c5ef4df49ea74178a36f4fa"
+=======
+    "published": 30719
+  },
+  "symtab": {
+    "file": "src/vs/kernel/wasm/valuescript.symtab",
+    "sha256": "1936f6325f1c1f4b03b556b93de27663180f7cf580452a20243e1869a7429909",
+    "rows": 10440,
+    "bytes": 545376,
+    "sigSourceDefault": 7085
+  },
+  "names": {
+    "file": "src/vs/kernel/wasm/valuescript.names",
+    "sha256": "29b069cd03c61693d0153bf3869448cd971f016d6241827ff549fa38d3e39a5b"
+>>>>>>> origin/claude/beautiful-euler-4a2vht
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -7372,14 +7392,23 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
+<<<<<<< HEAD
     "sourceCommit": "1a087f20d483d2d9cc34786c85a344d83585db17",
+=======
+    "sourceCommit": "6f0f403c1eea268d334e0dfb8f4f99a3f9cd1612",
+>>>>>>> origin/claude/beautiful-euler-4a2vht
     "corpus": {
       "vs/src/vs/reader.vs": "1a509011c5b63182300df1468e869fab1c4d989c832ee5c7a2f3eec1fec53281",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
       "vs/src/vs/analyzer_scope.vs": "faab9202ab8bc6d990a7a1ab9a487e899b7de38e31d411e5d6fa52cd3328596b",
       "vs/src/vs/macros.vs": "3fcb7dc008b9bea57360e4e2d076253fd48e26a39d7cb57ea61e9dc6f8e54123",
+<<<<<<< HEAD
       "vs/src/vs/analyzer.vs": "4afc25d3d9cda10228bddf4135a89a68f6fdc7f29b0bdd9a6a6549d0537b85e7",
       "vs/src/vs/core.vs": "157c1b8f96625925ab58f1a2837eedc1e5bb4f6d7d6bb0cc26892aa7913b2dbe",
+=======
+      "vs/src/vs/analyzer.vs": "9a6199a9148612d1cab911d498cbd7ac1da99f7785ddde3bc7a4e8cc299eddbd",
+      "vs/src/vs/core.vs": "068bcfe088baa9073e97814ba5607b3784316a9205c5304c5798555c882c0628",
+>>>>>>> origin/claude/beautiful-euler-4a2vht
       "vs/src/vs/jit/wasm_numtype.vs": "2ce2e1aef1534a703a669d1a2ac8ab03750199a59160eb69af268b7994230d4e",
       "vs/src/vs/jit/wasm_builder.vs": "d1df15b6ac2ad6fc391c428f3bb62085b34bc126e6bccf5d047355995f5dae43",
       "vs/src/vs/jit_wasm.vs": "72a4e8b5728fbdb165dea148fb174d6ad8e24b482e92f0438e9d26b66228d7ce",
@@ -7389,10 +7418,17 @@
       "vs/src/vs/wasm/encode.vs": "73f8f06cbf7d0ba66193ec6d21e1c2fe9738665108248e2e4d9c72d06790d78b"
     },
     "template": {
+<<<<<<< HEAD
       "sha256": "679a825608312146c32dd46e45b98e745490be29d50535a57b0f032dda61dc5b",
       "bytes": 1893532,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
       "wasSha256": "ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf"
+=======
+      "sha256": "2ae2cdaa06c720094f695d294b697bc07ff16df84bdf5bf45e4012069a7e951f",
+      "bytes": 1894807,
+      "was": "src/vs/kernel/wasm/valuescript.wasm",
+      "wasSha256": "84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b"
+>>>>>>> origin/claude/beautiful-euler-4a2vht
     },
     "method": "by-form",
     "records": 8019,

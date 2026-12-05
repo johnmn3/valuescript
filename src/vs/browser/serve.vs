@@ -36,7 +36,7 @@
    project path is resolved lexically (. and ..), where serve.py's realpath also resolved symbolic links; the Server
    and Date headers are not sent. A JSON answer is written as serve.py's json.dumps wrote it (py-json), byte for
    byte."
-  (:require [vs.http.net :as net]
+  (:require [System :as System] [vs.http.net :as net]
             [vs.host :as host]
             [vs.cljs.json :as json]
             [java.io.File :as f]

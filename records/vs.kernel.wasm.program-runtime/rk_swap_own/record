@@ -2,8 +2,12 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_swap_own
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:be68ebc9646f7d1a08edefb0b66b02dc3b45849addc673578c52e1eafe719ce4 804
-module kbody k1.body sha256:2b9494ce17a7dcba2a4bdb29e8ce2b23fef0b641c8a5d8416422d5a8990d5fb5 139 mode=k1
+module kbody k1.body sha256:652b4890c24e4ade1292db3c2003a18edf0b2e24a5183dd370372c9f0658192f 139 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-swap-own-kind"
 layout kernel
+<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

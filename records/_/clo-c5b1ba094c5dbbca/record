@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c5b1ba094c5dbbca
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:97119dddab3593578e88f07de708e89db94bd218918257a84d99fabb97ea5483 109
+module clo-c5b1ba094c5dbbca clo-c5b1ba094c5dbbca.wasm sha256:5a79c196e37a958ae2ca6f609f95c420514171c618642ee06b893be468c19c6e 450 kind=1 cid=clo-c5b1ba094c5dbbca capc=0 argc=1 arity=65
+leaf clo-c5b1ba094c5dbbca 0 "seq"
+leaf clo-c5b1ba094c5dbbca 1 "to-array"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

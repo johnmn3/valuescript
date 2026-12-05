@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wcoff
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e7db4ca92937192df7bcc3c253e4460f1012f70a81963032bc70fdf70777333d 386
+<<<<<<< HEAD
 module kbody k1.body sha256:4bb69162d4c52fa7abca74d284fab2a5237be60066fc6d1e2c040d45e57bd06c 66 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:50502c935a9cd8681e0d71c5a8a520f30cc1f3e97e5f1cd2d865d6b3a1009d1b 66 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

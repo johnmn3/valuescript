@@ -12,12 +12,13 @@
 
    Sessions are binding sets over ONE runtime (ruling 6): vars, loaded namespaces and namespace aliases are the
    instance's; *ns*, *1 *2 *3 *e are a session's. `require` loads a namespace from source on the classpath —
-   VS_REPL_PATH and the project's deps.edn :paths / :local/root deps — in this instance, mid-session (ruling 7)." {:vs/lang true}
-  (:require [clojure.string :as str]
+   VS_REPL_PATH and the project's deps.edn :paths / :local/root deps — in this instance, mid-session (ruling 7)."
+  (:require [System :as System] [clojure.string :as str]
             [vs.repl.eval :as ev]
             [vs.repl.print :as pr]
             [vs.repl.read :as rd]
-            [vs.repl.vocab :as vocab]))
+            [vs.repl.vocab :as vocab])
+  (:refer-clojure :exclude [bytes]))
 
 ;; ── the instance's namespaces, journal, classpath ───────────────────────────────────────────────────────────
 
@@ -86,7 +87,7 @@
 
 (defn- out-raw! [s] (let [f (:out @ev/ctx)] (if f (f s) (print s))))
 
-(defn- ends-nl? [s] (and (> (count s) 0) (= 10 (.charCodeAt s (dec (count s))))))
+(defn- ends-nl? [s] (and (> (.-length s) 0) (= 10 (.charCodeAt s (dec (.-length s))))))
 
 ;; The running evaluation's budget: bytes written, whether it was cut, whether the output is at a line start. Atoms
 ;; of their own, reset by eval-input — not keys of the session context: a write updates them, and an assoc into the
@@ -116,8 +117,8 @@
 (defn- out-cut!
   "writes head (what still fits), then the marker on its own line — once — and stops the evaluation"
   [head]
-  (let [at-bol (if (> (count head) 0) (ends-nl? head) @out-bol?)]
-    (reset! out-used (+ @out-used (count head)))
+  (let [at-bol (if (> (.-length head) 0) (ends-nl? head) @out-bol?)]
+    (reset! out-used (+ @out-used (.-length head)))
     (reset! out-cut? true)
     (out-raw! (str head (if at-bol "" "\n") (truncation-marker (limit)) "\n"))
     (abort!)))
@@ -133,11 +134,11 @@
   [s]
   (if @out-cut?
     (out-spent!)
-    (let [room (out-room) n (count s)]
+    (let [room (out-room) n (.-length s)]
       (cond
         (= n 0) nil
         (or (nil? room) (<= n room)) (do (reset! out-used (+ @out-used n)) (reset! out-bol? (ends-nl? s)) (out-raw! s))
-        :else (out-cut! (subs s 0 (pr/utf8-floor s room))))))
+        :else (out-cut! (.slice s 0 (pr/utf8-floor s room))))))
   nil)
 
 (defn- join-bounded
@@ -150,13 +151,13 @@
       (if (nil? xs)
         [(apply bytes parts) false]
         (let [sep (if (= 0 (count parts)) "" " ")
-              left (if (nil? room) nil (- room used (count sep)))]
+              left (if (nil? room) nil (- room used (.-length sep)))]
           (if (and left (< left 0))
             [(apply bytes parts) true]
             (let [[t cut] (pr/render* (first xs) len lvl left readably?)]
               (if cut
                 [(apply bytes (conj parts sep t)) true]
-                (recur (next xs) (conj parts sep t) (+ used (count sep) (count t)))))))))))
+                (recur (next xs) (conj parts sep t) (+ used (.-length sep) (.-length t)))))))))))
 
 (defn- out-values!
   "xs as print / pr write them, then end — ONE write, as one `out` message in nREPL"
@@ -409,12 +410,13 @@
 ;; divisor of an integer quotient is Clojure's ArithmeticException rather than a trap. Since UP1 A2 a user namespace's
 ;; `/ quot rem mod max min` compile to the numeric tower's rows (vs.core/num-div …, the vocabulary's num rows), which
 ;; throw Clojure's ArithmeticException themselves — MEASURED: (quot 1 0) answers "Divide by zero" with no data map —
-;; so these serve an input evaluated in one of the language's namespaces.
+;; so these serve an input evaluated in one of the language's namespaces. This file is a user namespace (Clojure's
+;; model), so r-div spells the language's division, a double, as (/ (double x) y).
 (defn- div0 [] (throw (ex-info "Divide by zero" {:vs.repl/arithmetic :divide-by-zero})))
 (defn- r-div
-  ([x] (/ 1 x))
-  ([x y] (/ x y))
-  ([x y & more] (reduce (fn [a b] (/ a b)) (/ x y) more)))
+  ([x] (/ 1.0 x))
+  ([x y] (/ (double x) y))
+  ([x y & more] (reduce (fn [a b] (/ (double a) b)) (/ (double x) y) more)))
 (defn- r-quot [x y] (if (= 0 y) (div0) (quot x y)))
 (defn- r-rem [x y] (if (= 0 y) (div0) (rem x y)))
 (defn- r-mod [x y] (if (= 0 y) (div0) (mod x y)))
@@ -518,7 +520,14 @@
   [forms]
   (loop [i 0 nm (ev/current-ns)]
     (when (< i (count forms))
-      (let [v (ev/form-val (nth forms i)) h (head-name v)]
+      ;; a form is converted whole, and form-val reads ::alias/k against the run-time namespace's aliases — which a
+      ;; file's ns form writes only when it runs, after this scan. A form that cannot be converted yet is not
+      ;; predeclared (Clojure has no forward reference at all); eval-form converts it after the ns form has run.
+      ;; MEASURED before (cohost boot, 2026-12-04): `(require 'cohost.shim)`, whose ns form has [cohost.io :as io] and
+      ;; whose body has `::io/file`, refused "Invalid token: ::io/file" before its first form ran
+      (let [r (vs.core/rt-try-any (fn [] (ev/form-val (nth forms i))))
+            v (if (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)) nil r)
+            h (head-name v)]
         (cond
           (and (= h "ns") (symbol? (second v))) (recur (inc i) (str (second v)))
           (and h (contains? -def-heads h) (symbol? (second v)))
@@ -664,9 +673,13 @@
     ;; answers 5, c2336)
     (swap! loaded conj nm)
     (doseq [clause (drop 2 v)]
+      ;; each spec as a top-level require takes it (require-one): loaded, and its :as / :refer written to the run-time
+      ;; namespace too, where the session's form-val reads ::alias/k as it converts each later form (core.vs
+      ;; prog-h-rd-kw). MEASURED before (cohost REPL, 2026-12-04): a file `(ns a5 (:require [a1 :as q])) (def x ::q/k)`
+      ;; refused "Invalid token: ::q/k", and `(ns-aliases 'a7)` after `(ns a7 (:require [clojure.string :as s]))` had no s
       (when (and (seq? clause) (= :require (first clause)))
         (doseq [spec (rest clause)]
-          (load-ns! (str (if (vector? spec) (first spec) spec)))))
+          (require-one spec)))
       ;; :use — each spec's namespace loaded and its run-time interns referred, :only / :exclude honored, as the
       ;; compiled ns form's (vs.core/prog-h-use!, analyzer.vs ns-use-op-form; c2327 c2328)
       (when (and (seq? clause) (= :use (first clause)))
@@ -691,9 +704,17 @@
   "one reader form -> a result map"
   [f]
   (ev/reset-frames!)
-  (let [v (ev/form-val f)
+  ;; the conversion reads ::alias/k (ev/form-val): an alias the namespace does not have is Clojure's reader error,
+  ;; this form's result. MEASURED before (cohost boot module, 2026-12-04): `::s/k` typed at the attached REPL with no s
+  ;; alias tripped the whole program, `RUN-TRIP form 2 throw #error {:cause "Invalid token: ::s/k" …}`
+  (let [cv (vs.core/rt-try-any (fn [] (ev/form-val f)))
+        bad (caught? cv)
+        v (if bad nil cv)
         h (head-name v)
         res (cond
+              bad
+              (let [e (vs.core/rt-thrown-value cv) m (if (vs.core/rt-trip? cv) nil (ex-message e))]
+                {:error (str "Syntax error reading source: " (if (string? m) m (str e))) :read-error true :exception e})
               ;; a top-level (do …): its forms one by one, as Clojure's Compiler.eval (eval1, below) — the first
               ;; failure is the result
               (= h "do")
@@ -1089,8 +1110,8 @@
   (if (or (nil? s) (= "" s))
     []
     (loop [i 0 start 0 out []]
-      (cond (= i (count s)) (vec (remove (fn [p] (= "" p)) (conj out (subs s start i))))
-            (= 58 (.charCodeAt s i)) (recur (inc i) (inc i) (conj out (subs s start i)))
+      (cond (= i (.-length s)) (vec (remove (fn [p] (= "" p)) (conj out (.slice s start i))))
+            (= 58 (.charCodeAt s i)) (recur (inc i) (inc i) (conj out (.slice s start i)))
             :else (recur (inc i) start out)))))
 
 (def unfetched (atom []))   ;; git deps deps.edn names that are not on disk: [lib sha] — named, never a silent miss
@@ -1145,25 +1166,25 @@
    \"file\" for an input loaded as a file, else empty"
   [entries]
   (apply str (map (fn [e] (let [k (or (:kind e) "")]
-                            (str (count (:session e)) ":" (:session e) (count (:ns e)) ":" (:ns e)
-                                 (count (:text e)) ":" (:text e) (count k) ":" k)))
+                            (str (.-length (:session e)) ":" (:session e) (.-length (:ns e)) ":" (:ns e)
+                                 (.-length (:text e)) ":" (:text e) (.-length k) ":" k)))
                   entries)))
 
 (defn- take-field
   "the field at i -> [text next-index] (the length is read digit by digit: `parse-long` trips in this runtime)"
   [s i]
-  (let [len (count s)
+  (let [len (.-length s)
         [j n] (loop [j i n 0]
                 (cond (>= j len) [nil 0]
                       (= 58 (.charCodeAt s j)) [j n]
                       :else (recur (inc j) (+ (* 10 n) (- (.charCodeAt s j) 48)))))]
     (if (or (nil? j) (> (+ (inc j) n) len))
       [nil len]                                     ;; a truncated record: the journal ends here
-      [(subs s (inc j) (+ (inc j) n)) (+ (inc j) n)])))
+      [(.slice s (inc j) (+ (inc j) n)) (+ (inc j) n)])))
 
 (defn journal-decode [s]
   (loop [i 0 out []]
-    (if (>= i (count s))
+    (if (>= i (.-length s))
       out
       (let [[sid i] (take-field s i) [nm i] (take-field s i) [text i] (take-field s i) [kind i] (take-field s i)]
         (if (nil? kind)

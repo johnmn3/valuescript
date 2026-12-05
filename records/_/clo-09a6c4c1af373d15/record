@@ -1,0 +1,8 @@
+vs-record 1
+name clo-09a6c4c1af373d15
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:865b23350c01ca6e4f281679caa0cce2b9bd57ad8e42e26f53ea7007879e227f 99
+module clo-09a6c4c1af373d15 clo-09a6c4c1af373d15.wasm sha256:dcbc77f331b0181a971a520aec1b01297c03f1740a51815eea3fd7c7d09845f7 851 kind=1 cid=clo-09a6c4c1af373d15 capc=0 argc=2 arity=66
+leaf clo-09a6c4c1af373d15 0 "vs.core/num-bnot"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

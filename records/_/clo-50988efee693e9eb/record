@@ -1,0 +1,7 @@
+vs-record 1
+name clo-50988efee693e9eb
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-50988efee693e9eb clo-50988efee693e9eb.wasm sha256:6aea0ee2882be25679387b5480a3ad02778604b0a68561fb3a2c27b7cd5db58d 488 kind=1 cid=clo-50988efee693e9eb capc=0 argc=3 arity=67
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

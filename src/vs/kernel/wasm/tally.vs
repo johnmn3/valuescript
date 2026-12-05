@@ -3768,6 +3768,13 @@
            (tl_frame_pop_to low)
            (wasm/global-set ThreadUnsafe_TALLY_SCOPE p)
            (wasm/global-set ThreadUnsafe_TALLY_SDEPTH (wasm/if (wasm/zero? p) 0 (tl_scope_depth p)))
+           ;; THE DEPTH DROPS WITH THE POP, before the flush: the flush runs in the parent's scope. Lowered after it, every
+           ;; allocation inside the flush (a free that allocates: the side table's staging, tl_side_forget) met SDEPTH < DEPTH in
+           ;; tl_log_note and MATERIALIZED A SCOPE AT THE TOSSED DEPTH — an orphan whose open log took the parent's later
+           ;; allocations, closed LOST by the next scope opened at that depth: the parent's live uncounted blocks freed.
+           ;; MEASURED before (cohost boot, defect A, 2026-12-04): a load whose reader minted the side table (one vector
+           ;; literal of >= 1535 elements) died "vs-analyze: unsupported form ?" at java.lang.Double/toPrecision
+           (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
            ;; THE TOSS'S FLUSH GATE (1BRC Unit 1, PLANS.md Area 2 Option A): the flush when tl_toss_flush_due says so (the
            ;; default, strict: whenever this thread has a zero waiting); otherwise its zeros stay queued for a later one.
            ;; THE SPIKE: with U1_FLUSHGATE set in U1_OFF (VS_U1_OFF=flushgate) the gate is never asked and every

@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sv_hoistcoll
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:83cd9cd082f1998b158fb7c6c3345f5a594d6a28a1519e0c251f8d7a51387710 1227
+<<<<<<< HEAD
 module kbody k1.body sha256:681a0be85a5470cfe0ec37076c7e478747fbf8f83de988148ed54ee5a8681c28 212 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:b95c05a63287f6d64c12106d5eac944c47140ca977177702a54f5b3fe5d30f95 212 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

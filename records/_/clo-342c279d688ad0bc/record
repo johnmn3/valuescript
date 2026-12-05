@@ -1,0 +1,18 @@
+vs-record 1
+name clo-342c279d688ad0bc
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:edc67d6f58248b7485b48b0a973a441f7def4fb57c2589ad61533c378e6bed9c 68
+module clo-342c279d688ad0bc clo-342c279d688ad0bc.wasm sha256:d0ead7d700bdf48eede019cd2a1ead48ccf511617c175902540a1d98df8a7d2e 1381 kind=1 cid=clo-342c279d688ad0bc capc=0 argc=1 arity=65
+leaf clo-342c279d688ad0bc 0 "vs.core/rt-lng-bits"
+leaf clo-342c279d688ad0bc 1 "vs.core/num-sub"
+leaf clo-342c279d688ad0bc 2 "cohost.shim/long-min"
+leaf clo-342c279d688ad0bc 3 "lookup-value"
+leaf clo-342c279d688ad0bc 4 "vs.core/num-lt"
+leaf clo-342c279d688ad0bc 5 "cohost.shim/long-max"
+leaf clo-342c279d688ad0bc 6 "vs.core/num-gt"
+leaf clo-342c279d688ad0bc 7 "\x01java.lang.ArithmeticException"
+leaf clo-342c279d688ad0bc 8 "long overflow"
+leaf clo-342c279d688ad0bc 9 "cohost.adapter/ex*"
+leaf clo-342c279d688ad0bc 10 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

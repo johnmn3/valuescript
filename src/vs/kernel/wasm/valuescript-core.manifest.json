@@ -1,8 +1,13 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript-core.wasm",
   "artifactKind": "core",
+<<<<<<< HEAD
   "bytes": 3603517,
   "sha256": "2c4ebb3c4e05e0f98eaa4b7204511b024664d40b6e580d5ab63e86772f1d9638",
+=======
+  "bytes": 3602780,
+  "sha256": "cd1750f0f39a8e39265f0ef0d913b17e498b8d13add681eee012e833fd2e2929",
+>>>>>>> origin/claude/beautiful-euler-4a2vht
   "memory": {
     "defined": true,
     "min": 263,
@@ -20,6 +25,7 @@
   "sections": {
     "type": 1096,
     "import": 841,
+<<<<<<< HEAD
     "function": 8521,
     "global": 10890,
     "elem": 3886,
@@ -41,6 +47,29 @@
     "file": "src/vs/kernel/wasm/valuescript.wasm",
     "bytes": 20183555,
     "sourceCommit": "1a087f20d483d2d9cc34786c85a344d83585db17"
+=======
+    "function": 8519,
+    "global": 10895,
+    "elem": 3877,
+    "code": 3104667,
+    "data": 472804
+  },
+  "symtab": {
+    "file": "src/vs/kernel/wasm/valuescript-core.symtab",
+    "sha256": "8096e2c28b9901dc254f096178ef36d9740b9fff083ad349f2f23b7c004073d9",
+    "rows": 4244,
+    "bytes": 199440
+  },
+  "names": {
+    "file": "src/vs/kernel/wasm/valuescript-core.names",
+    "sha256": "26e876930c3f441cb4e23e5117a9987761e30b51b8f6f7744c9497c4eec6b211"
+  },
+  "builderSha256": "a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af",
+  "builder": {
+    "file": "src/vs/kernel/wasm/valuescript.wasm",
+    "bytes": 20185193,
+    "sourceCommit": "6f0f403c1eea268d334e0dfb8f4f99a3f9cd1612"
+>>>>>>> origin/claude/beautiful-euler-4a2vht
   },
   "maker": "THE LINK: `valuescript.wasm core drop <the modules' drop rows> valuescript.wasm` (boot.wat $corelink) \u2014 the builder's runtime less its modules, re-derived byte for byte by check-artifact-freshness",
   "functions": 7692,
@@ -704,7 +733,11 @@
   },
   "modules": {
     "file": "src/vs/kernel/wasm/valuescript-core.modules",
+<<<<<<< HEAD
     "sha256": "a4b4129d22464d6040556699b9980b1bf01d2b90d55c7b7d67122a53fef4837c",
+=======
+    "sha256": "ed537bd67bc00c8e12862be4af8014c905e662f2b57762c04859461a36102441",
+>>>>>>> origin/claude/beautiful-euler-4a2vht
     "maker": "vs/toolchain/core-modules.vs over the builder and vs/toolchain/core-set.tsv (the core enactment)"
   }
 }

@@ -1,8 +1,16 @@
 vs-record 1
 name vs.kernel.wasm.boot/lk_pkarm
 source src/vs/kernel/wasm/boot.vs
+<<<<<<< HEAD
 span sha256:42acceabfeb292a35f95de64e660c71d80ecebf37769e4670a9c3a616b6648c6 4101
 module kbody k1.body sha256:ff00f894dc13599be279fd1e97b0579004c0c0807315c932410611502a3ac89e 635 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf
+=======
+span sha256:cd6b640e3f13dcefd34c9e8b71f09222e3e3cdbf10a63edfaae1735e5aa9a1c8 5981
+module kbody k1.body sha256:710e032a67e53b8741e9435040813f1a8340af9d5d72a7c359471ae8ec35525c 859 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

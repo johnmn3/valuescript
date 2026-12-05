@@ -1,0 +1,33 @@
+vs-record 1
+name cohost.shim/-removeAlias
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6337ab579d0f8ab8fb80757c887a1119f0718eb4e778a9e3a6f08dee8f4cb238 67
+module value value.wasm sha256:fa0a5633d48180a3d978c26b16c659344a8905edfcdf27bc89d9aa9d02056d7c 1877 kind=2
+module meta meta.wasm sha256:4386c1d5df7c150552c51840b2fd9134786296d1dde932f04db186ea093ba1ed 489 kind=0
+leaf value 0 "cohost.shim/-removeAlias"
+leaf value 1 "ns-unalias"
+leaf value 2 "cohost.shim/unsupported"
+leaf value 3 "cohost.adapter/installed"
+leaf value 4 "lookup-value"
+leaf value 5 "deref"
+leaf value 6 "\x02:resolve-core"
+leaf value 7 "\x02:cohost.adapter/absent"
+leaf value 8 "get"
+leaf value 9 "vs.core/num-equals"
+leaf value 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 11 "vs.core/rt-kvmap-own"
+leaf value 12 "ex-info"
+leaf value 13 "throw-error"
+leaf value 14 "contains?"
+leaf value 15 "cohost: adapter provides no "
+leaf value 16 "str"
+leaf value 17 "\x02:capability"
+leaf value 18 "\x01ns-unalias"
+leaf value 19 "\x02:var-get"
+leaf value 20 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-removeAlias"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/host-fn
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

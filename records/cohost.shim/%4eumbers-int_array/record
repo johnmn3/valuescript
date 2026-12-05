@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.shim/Numbers-int_array
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f6f38caa0bdaeb530e7d958cdf18cac085150eeff4bf463d829fa4a11444fcae 50
+module value value.wasm sha256:3d2b5de0111c1fae88a6914bd161a1795714ef84a46bf7d33ef2d5bfcaca5426 552 kind=2
+module meta meta.wasm sha256:8e1d66ba9255935f1d7dcba70d987b7b12180d590280f4a963bab9cf10972161 494 kind=0
+leaf value 0 "cohost.shim/Numbers-int_array"
+leaf value 1 "cohost.shim/RT-intCast"
+leaf value 2 "lookup-value"
+leaf value 3 "cohost.shim/typed-array"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Numbers-int_array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

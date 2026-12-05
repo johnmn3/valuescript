@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.shim/Numbers-unchecked_int_divide
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:f063d424ec2dffac9cb475d09243c6c8c8242fc0682252d50ac645e8aa35a907 83
+module meta meta.wasm sha256:aaf9d172aef97327101e8bdda6d4f60ca5bc9996aedcc8d396973fe9942aa0e7 508 kind=0
+module fn fn.wasm sha256:41598453349e2d2d1184f1bf09a43894eb46ee086b6bf7b95a3d5b8b8a079d69 2347 kind=1 arity=66
+leaf meta 0 "cohost.shim/Numbers-unchecked_int_divide"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-bnot"
+inline cohost.shim/wrap32
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

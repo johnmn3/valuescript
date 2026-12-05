@@ -12,7 +12,7 @@
      D <sid> f2 f3 f4 <µs> … -      THE SESSION's compile of the request (the D row whose last field is -), field 5
      Q <sid> f2 <µs> …              the embedder's install of the request's records, field 3
      X … · L … ran-trapped …        bad, whichever request
-   Times are integers in µs; ms prints them with one decimal." {:vs/lang true}
+   Times are integers in µs; ms prints them with one decimal."
   (:require [clojure.string :as str]
             [vs.toolchain.session :as s]))
 

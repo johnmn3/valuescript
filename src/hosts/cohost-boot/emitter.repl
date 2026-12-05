@@ -1,0 +1,244 @@
+;; src/hosts/cohost-boot/emitter.repl — THE EMITTER (valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/boot/emit-cp.repl, 657 forms, 0 failures on 2026-11-16),
+;; loaded by emit.repl and bench-emit.repl after a recorded run: `ev` the events (cohost.boot/snapshot-stop!), `emit-out` the
+;; file it writes, `emit-only` nil (every module the run touched) or the set of module names kept. Tooling, not product code.
+(defn bare [x] (if (and (map? x) (contains? x :cohost.snap/val)) (:cohost.snap/val x) x))
+(defn pr-m [x]
+  (cond
+    (and (map? x) (contains? x :cohost.snap/regex)) (str "#" (pr-str (:cohost.snap/regex x)))
+    (and (map? x) (contains? x :cohost.snap/meta)) (str "^" (pr-m (:cohost.snap/meta x)) " " (pr-m (:cohost.snap/val x)))
+    (and (or (symbol? x) (seq? x) (vector? x)) (seq (meta x))) (str "^" (pr-m (meta x)) " " (pr-m (with-meta x nil)))
+    (seq? x) (str "(" (clojure.string/join " " (map pr-m x)) ")")
+    (vector? x) (str "[" (clojure.string/join " " (map pr-m x)) "]")
+    (set? x) (str "#{" (clojure.string/join " " (map pr-m x)) "}")
+    (map? x) (str "{" (clojure.string/join " " (map (fn [e] (str (pr-m (key e)) " " (pr-m (val e)))) x)) "}")
+    :else (pr-str x)))
+(defn wrap-src [t]   ;; no line past ~600 characters where a break is legal (emit.repl: the launcher's scans are quadratic)
+  ;; the parfuse emitter's rule, its output byte for byte, by index: the text is cut at each such space (which becomes the
+  ;; newline) — no vector of the text's characters. MEASURED before (2026-12-04, emit on pair 40da2138, native): the
+  ;; interpreter ran out of the 2 GiB slab in this emitter (`out of memory: no memory left in the slab, building a map`)
+  (let [n (count t)]
+    (loop [i 0 col 0 ins false start 0 out (transient [])]
+      (if (>= i n)
+        (clojure.string/join "" (persistent! (conj! out (subs t start n))))
+        (let [c (nth t i)]
+          (cond
+            (and ins (= c \\)) (recur (+ i 2) (+ col 2) true start out)
+            (= c \") (recur (inc i) (inc col) (not ins) start out)
+            (and (not ins) (= c \space) (> col 600)) (recur (inc i) 0 false (inc i) (conj! (conj! out (subs t start i)) "\n"))
+            :else (recur (inc i) (inc col) ins start out)))))))
+(defn decode [x]
+  (cond (and (map? x) (contains? x :cohost.snap/val)) (with-meta (decode (:cohost.snap/val x)) (decode (:cohost.snap/meta x)))
+        (and (map? x) (contains? x :cohost.snap/regex)) x
+        (seq? x) (apply list (map decode x))
+        (vector? x) (mapv decode x)
+        (map? x) (into {} (map (fn [e] [(decode (key e)) (decode (val e))]) x))
+        (set? x) (set (map decode x))
+        :else x))
+(defn setmacro-name [f] (when (and (seq? f) (= 'cohost.shim/dot$setMacro (first f)) (seq? (second f)) (= 'var (first (second f)))) (bare (second (second f)))))
+(def setmacro-names (set (keep (fn [e] (when (= :form (:op e)) (setmacro-name (decode (:form e))))) ev)))
+(defn fn-head? [h] (contains? #{'fn 'fn* 'clojure.core/fn} h))
+(defn to-defmacro [f]
+  (let [nm (bare (second f)) init (nth f 2)]
+    (if (contains? #{'defmacro 'defn} nm)
+      nil
+      (let [more (rest init) more (if (symbol? (first more)) (rest more) more)
+            arities (if (vector? (first more)) [more] more)
+            arities' (map (fn [a] (apply list (vec (drop 2 (first a))) (rest a))) arities)]
+        (apply list 'defmacro nm arities')))))
+(def rw-ctx (cohost.boot/make-ctx))
+(defn mx-all [f]
+  (cond
+    (and (seq? f) (= 'quote (first f))) f
+    ;; a syntax-quote TEMPLATE is data too: its unquoted holes are bound only when the macro runs (MEASURED: descending
+    ;; into stock if-let's template expanded `(if-let (unquote bindings) …)` and threw "if-let requires a vector")
+    (and (seq? f) (contains? #{'clojure.core/syntax-quote 'syntax-quote} (first f))) f
+    (seq? f) (let [h (first f)
+                   f' (if (and (symbol? h) (= "cohost.core" (namespace h))) (with-meta (cons (symbol (name h)) (rest f)) (meta f)) f)
+                   mv (let [h' (first f')]
+                        (when (and (symbol? h') (nil? (namespace h')))
+                          (let [v (cohost.adapter/with-ns 'cohost.core (fn [] (ns-resolve 'cohost.core h')))]
+                            (when (and v (cohost.adapter/macro-var? v) (fn? (var-get v))) v))))
+                   e (if mv
+                       (apply (var-get mv) f' nil (rest f'))
+                       (cohost.adapter/with-ns 'cohost.core (fn [] (macroexpand-1 f'))))]
+               (if (= e f')
+                 (with-meta (apply list (map mx-all f)) (meta f))
+                 (mx-all (cohost.rewrite/rewrite rw-ctx e))))
+    (vector? f) (with-meta (mapv mx-all f) (meta f))
+    (map? f) (with-meta (into {} (map (fn [e] [(mx-all (key e)) (mx-all (val e))]) f)) (meta f))
+    (set? f) (with-meta (set (map mx-all f)) (meta f))
+    :else f))
+(defn strip-inline-arities [f]   ;; a set literal in a def's meta traps VS's compile (emit.repl: :inline-arities always dropped)
+  (if (and (seq? f) (contains? #{'def 'defn 'defn-} (first f)) (symbol? (second f)) (seq (meta (second f))))
+    (let [nm (second f) m (dissoc (meta nm) :inline-arities)]
+      (with-meta (apply list (first f) (with-meta nm (if (seq m) m nil)) (nnext f)) (meta f)))
+    f))
+(defn drop-setmacro [f]
+  (cond (and (seq? f) (= 'cohost.shim/dot$setMacro (first f))) nil
+        (seq? f) (with-meta (apply list (map drop-setmacro f)) (meta f))
+        (vector? f) (with-meta (mapv drop-setmacro f) (meta f))
+        :else f))
+;; A DEFONCE IS THE HOST'S. Stock defonce expands to (let [v (def nm)] (when-not (.hasRoot v) (def nm init))) — a Var's
+;; .hasRoot through the shim, which VS's emitter refuses (MEASURED 2026-11-20, cohost_vanilla8.vs: *loaded-libs*'s form
+;; `E 1 767 4 … vs.jit-wasm/emit-gap`; chain9.sh patched the emitted text by hand). The AOT program defines each name once,
+;; in order, so the host's own defonce over the expanded, rewritten init means what stock's does here.
+(defn defonce-form? [f] (and (seq? f) (= 3 (count f)) (contains? #{'defonce 'clojure.core/defonce 'cohost.core/defonce} (first f))))
+(defn form-src [f q]
+  (cond
+    (setmacro-name f) nil
+    (defonce-form? f)
+    (pr-m (q (list 'clojure.core/defonce (second f) (drop-setmacro (cohost.rewrite/rewrite rw-ctx (mx-all (nth f 2)))))))
+    (and (seq? f) (= 'def (first f)) (contains? setmacro-names (bare (second f))) (seq? (nth f 2 nil)) (fn-head? (first (nth f 2))))
+    (let [m (to-defmacro f)] (when m (pr-m (q m))))
+    :else (pr-m (q (drop-setmacro (strip-inline-arities (cohost.rewrite/rewrite rw-ctx (mx-all f))))))))
+;; USE BEFORE DEF. A module's ns excludes from its clojure.core refer every name it (or, for a program, the core) defines;
+;; in the recorded run a form that used such a name BEFORE the module defined it reached the host's var, referred into
+;; the namespace until the stock def replaced it. So the AOT module spells exactly those uses clojure.core/<name> — the
+;; session's own resolution. MEASURED before (valuescript@ebbdac9e7:tools/fwdref.py over cohost_vanilla5.vs): 10 such uses in cohost.core
+;; (deref in defmulti, long in dotimes, the takes' own wrappers), and the compile stopped `Unable to resolve symbol:
+;; symbol?` (rc 75, 524 s). Locals (fn / let / loop / letfn / catch), quote, var and a syntax-quote template outside its
+;; unquotes are left as they are.
+(def fwd-fn-heads #{'fn 'fn* 'clojure.core/fn})
+(def fwd-let-heads #{'let 'let* 'loop 'loop* 'clojure.core/let 'clojure.core/loop})
+(defn fwd-syms [x]
+  (cond (symbol? x) #{x}
+        (map? x) (reduce into #{} (map fwd-syms (concat (keys x) (vals x))))
+        (coll? x) (reduce into #{} (map fwd-syms x))
+        :else #{}))
+(declare fwd-q)
+(defn fwd-uq [x loc bad]
+  (cond (and (seq? x) (contains? #{'clojure.core/unquote 'clojure.core/unquote-splicing} (first x)))
+        (with-meta (apply list (first x) (map (fn [y] (fwd-q y loc bad)) (rest x))) (meta x))
+        (seq? x) (with-meta (apply list (map (fn [y] (fwd-uq y loc bad)) x)) (meta x))
+        (vector? x) (with-meta (mapv (fn [y] (fwd-uq y loc bad)) x) (meta x))
+        :else x))
+(defn fwd-arity [ar loc bad]   ;; ([params] body…)
+  (let [l2 (into loc (fwd-syms (first ar)))]
+    (with-meta (apply list (first ar) (map (fn [b] (fwd-q b l2 bad)) (rest ar))) (meta ar))))
+(defn fwd-q [x loc bad]
+  (cond
+    (symbol? x) (if (and (nil? (namespace x)) (not (contains? loc x)) (bad x)) (with-meta (symbol "clojure.core" (name x)) (meta x)) x)
+    (and (map? x) (contains? x :cohost.snap/meta)) (assoc x :cohost.snap/val (fwd-q (:cohost.snap/val x) loc bad))
+    (and (map? x) (contains? x :cohost.snap/regex)) x
+    (seq? x)
+    (let [h (first x)]
+      (cond
+        (contains? #{'quote 'var} h) x
+        (= h 'clojure.core/syntax-quote) (with-meta (apply list h (map (fn [y] (fwd-uq y loc bad)) (rest x))) (meta x))
+        (contains? fwd-fn-heads h)
+        (let [nm (when (symbol? (second x)) (second x)) rest0 (if nm (drop 2 x) (rest x)) l2 (if nm (conj loc nm) loc)]
+          ;; the form's own shape kept: a single arity stays (fn name? [params] body…) — re-wrapped as ([params] body…)
+          ;; it reached VS's letfn as a multi-arity spec, which its rule refuses (MEASURED: `vs-analyze: unsupported form
+          ;; letfn`, map-indexed's mapi, rc 75)
+          (with-meta (apply list (concat [h] (if nm [nm] [])
+                                         (if (vector? (first rest0)) (fwd-arity rest0 l2 bad) (map (fn [a] (if (seq? a) (fwd-arity a l2 bad) a)) rest0))))
+                     (meta x)))
+        (and (contains? fwd-let-heads h) (vector? (second x)))
+        (let [bs (second x)
+              [bs2 l2] (loop [i 0 out [] l loc]
+                         (if (< (inc i) (count bs))
+                           (recur (+ i 2) (conj out (nth bs i) (fwd-q (nth bs (inc i)) l bad)) (into l (fwd-syms (nth bs i))))
+                           [(if (< i (count bs)) (conj out (nth bs i)) out) l]))]
+          (with-meta (apply list h (with-meta bs2 (meta bs)) (map (fn [b] (fwd-q b l2 bad)) (drop 2 x))) (meta x)))
+        (and (= h 'letfn) (vector? (second x)))
+        (let [l2 (into loc (map first (second x)))]
+          (with-meta (apply list h (mapv (fn [g] (with-meta (apply list (first g) (rest (fwd-q (apply list 'fn (rest g)) l2 bad))) (meta g))) (second x))
+                            (map (fn [b] (fwd-q b l2 bad)) (drop 2 x))) (meta x)))
+        (and (= h 'catch) (>= (count x) 3))
+        (let [l2 (conj loc (nth x 2))]
+          (with-meta (apply list h (second x) (nth x 2) (map (fn [b] (fwd-q b l2 bad)) (drop 3 x))) (meta x)))
+        :else (with-meta (apply list (map (fn [y] (fwd-q y loc bad)) x)) (meta x))))
+    (vector? x) (with-meta (mapv (fn [y] (fwd-q y loc bad)) x) (meta x))
+    (map? x) (into (empty x) (map (fn [e] [(fwd-q (key e) loc bad) (fwd-q (val e) loc bad)]) x))
+    (set? x) (into (empty x) (map (fn [y] (fwd-q y loc bad)) x))
+    :else x))
+(def def-heads #{'def 'defn 'defn- 'defonce 'defmacro 'defmulti 'definline 'deftype 'defprotocol 'defrecord})
+(defn def-name [f] (when (and (seq? f) (contains? def-heads (first f))) (let [n (bare (second f))] (when (symbol? n) n))))
+;; the modules, in the order the run first touched each namespace (an event with no :ns — a host take, an instance test,
+;; a scan — is the core's)
+(defn ev-ns [e] (str (or (:ns e) "cohost.core")))
+;; a stock library cohost booted (lib-begin): clojure.string → cohost.string; its module comes after the core and before
+;; every program module, the libraries in the order their loads FINISHED (a library's own requires end first). An event's
+;; :ns is the namespace current when it fired — the string.clj ns directive carries the program's — so first touch alone
+;; put vanilla-1brc ahead of the cohost.string it loads from (MEASURED 2026-11-17, cohost_vanilla5.vs)
+(def lib-targets (into {} (keep (fn [e] (when (= :lib-begin (:op e)) [(str (:lib e)) (str (:target e))])) ev)))
+(def lib-order (distinct (keep (fn [e] (when (and (= :lib-end (:op e)) (= :loaded (:status (:entry e)))) (str (:ns (:entry e))))) ev)))
+(defn mod-forms? [n] (some (fn [e] (and (= n (ev-ns e)) (contains? #{:form :host :native} (:op e)))) ev))
+(def mod-order (let [all (distinct (concat ["cohost.core"] lib-order (filter mod-forms? (map ev-ns ev))))] (if emit-only (filter emit-only all) all)))
+(println "EMIT: events" (count ev) "modules" (pr-str mod-order))
+(def emit-failures (atom []))
+(defn chain [e] (loop [e e acc []] (if (and e (< (count acc) 4)) (recur (ex-cause e) (conj acc [(ex-message e) (ex-data e)])) acc)))
+(defn form-src-safe [f q]   ;; a form whose expansion throws is NAMED (the first ones printed with their cause chain), not hidden
+  (try (form-src f q)
+       (catch Throwable e
+         (swap! emit-failures conj f)
+         (when (<= (count @emit-failures) 4)
+           (println "EMIT-FAIL" (count @emit-failures) (subs (pr-str f) 0 (min 300 (count (pr-str f)))) "=>" (pr-str (chain e))))
+         (str ";; EMIT-FAIL " (pr-str (def-name f))))))
+;; A HOST TAKE, STATIC: cohost.core's var of a taken name holds the host's value (boot.cljc take-from-host*), so the AOT
+;; program says so as a def — the 11-07 emitter replayed it with (cohost.boot/snap-take! 'nm) at run time, which put
+;; cohost.boot, and through it the codemod (cohost.rewrite), cohost.policy and cohost.scan, into every compiled program:
+;; 333 KB of a 1.71 MB composition (MEASURED 2026-11-17, cohost_vanilla5.vs; its compile ran past 30 min). A macro is
+;; nothing (every call was expanded here); a dynamic var is nothing (cohost.core's ns refers the host's, as
+;; refer-from-core! does); a name that takes a namespace or a qualified symbol gets ns-arg-wrap's renaming, over THIS
+;; run's renames (clojure.core → cohost.core, each booted library → its booted name: stock-ns at the end of the run);
+;; the adapter's own core-extras value is read from the adapter at load.
+(def take-renames (into {(quote clojure.core) (quote cohost.core)} (map (fn [[k v]] [(symbol k) (symbol v)]) lib-targets)))
+(def ns-arg-kinds (quote {find-ns :ns the-ns :ns ns-publics :ns ns-interns :ns ns-map :ns ns-aliases :ns ns-refers :ns
+                          ns-imports :ns ns-resolve :ns resolve :sym requiring-resolve :sym}))
+(defn take-src [nm]
+  (let [hv (cohost.adapter/resolve-core nm)
+        kind (get ns-arg-kinds nm)
+        ;; boot.cljc's stock-ns / stock-sym, in the host's own fns (cohost.core's names are not defined yet here)
+        wrap (str "(let [f clojure.core/" nm " r (quote " (pr-str take-renames) ") sn (fn [x] (if (clojure.core/symbol? x) (clojure.core/get r x x) x))"
+                  " ss (fn [x] (if (clojure.core/symbol? x) (if (clojure.core/namespace x) (clojure.core/symbol (clojure.core/str (sn (clojure.core/symbol (clojure.core/namespace x)))) (clojure.core/name x)) x) x))] ")]
+    (cond
+      (contains? (cohost.adapter/core-extras) nm) (str "(def " nm " (get (cohost.adapter/core-extras) (quote " nm ")))")
+      (nil? hv) (str ";; TAKE-UNRESOLVED " nm)
+      (cohost.adapter/macro-var? hv) nil
+      (cohost.adapter/dynamic-var? hv) nil
+      (= kind :ns) (str "(def " nm " " wrap "(fn ([x] (f (sn x))) ([x y] (f (sn x) (ss y))) ([x y & more] (clojure.core/apply f (sn x) (ss y) (clojure.core/map ss more))))))")
+      (= kind :sym) (str "(def " nm " " wrap "(fn ([] (f)) ([a] (f (ss a))) ([a b] (f (ss a) (ss b))) ([a b & more] (clojure.core/apply f (ss a) (ss b) (clojure.core/map ss more))))))")
+      :else (str "(def " nm " clojure.core/" nm ")"))))
+(def take-names (distinct (keep (fn [e] (when (= :host (:op e)) (bare (:sym e)))) ev)))
+(def take-defs (keep (fn [nm] (let [t (take-src nm)] (when t [nm t]))) take-names))
+(def take-defined (keep (fn [[nm t]] (when (clojure.string/starts-with? t "(def ") nm)) take-defs))
+(defn def-name* [f] (or (def-name f) (when (and (seq? f) (= 'do (first f))) (some def-name* (rest f)))))
+(defn mod-defined [nsn]   ;; a native's def is the module's own too (cohost.string's replace: a clojure.core name)
+  (distinct (keep (fn [e] (when (= nsn (ev-ns e))
+                            (case (:op e) :form (def-name* (decode (:form e))) :native (symbol (name (:sym e))) nil)))
+                  ev)))
+(def core-defined (filter (fn [s] (ns-resolve 'clojure.core s)) (mod-defined "cohost.core")))
+(defn mod-sets [nsn]   ;; [excluded available-from-the-start]
+  (if (= nsn "cohost.core")
+    [(set (concat core-defined take-defined)) (set take-defined)]
+    (let [own (set (mod-defined nsn)) own-core (filter (fn [s] (ns-resolve 'clojure.core s)) own)]
+      [(set (concat core-defined own-core)) (set (remove own core-defined))])))
+(defn mod-body
+  "nsn's forms as source text, in order; with emit-range [lo hi], only the k-th emitting event (a :form or a :native) of
+   the module for lo <= k < hi, as [k text] pairs (every earlier def still counted, so use-before-def reads as the whole
+   run's): THE CHUNKED EMIT — a session expands a range, and the assembling session reads the ranges back (emit.repl)"
+  [nsn]
+  (let [[E A] (mod-sets nsn) D (atom #{}) lo (if emit-range (nth emit-range 0) 0) hi (if emit-range (nth emit-range 1) 1000000000)]
+    (loop [es (seq ev) k 0 out (transient [])]
+      (if (nil? es)
+        (persistent! out)
+        (let [e (first es)]
+          (if (or (not= nsn (ev-ns e)) (not (contains? #{:form :native} (:op e))))
+            (recur (next es) k out)
+            (let [in? (and (>= k lo) (< k hi))
+                  src (case (:op e)
+                        :form (let [f (decode (:form e)) nm (def-name* f)
+                                    bad (fn [s] (and (contains? E s) (not (contains? A s)) (not (contains? @D s)) (not= s nm)))
+                                    src (when in? (form-src-safe f (fn [g] (fwd-q g #{} bad))))]
+                                (when nm (swap! D conj nm))
+                                src)
+                        ;; a native (adapter :natives): the stock def replaced by the host's own fn of the same lib and
+                        ;; name (cohost.boot intern-native!) — the host's spelling of it, a plain def in the booted lib's ns
+                        :native (do (swap! D conj (symbol (name (:sym e))))
+                                    (str "(def " (name (:sym e)) " " (:lib e) "/" (name (:sym e)) ")")))]
+              (recur (next es) (inc k)
+                     (cond (not in?) out
+                           (nil? src) out
+                           emit-range (conj! out [k src])
+                           :else (conj! out src))))))))))

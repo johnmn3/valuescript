@@ -2,8 +2,16 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ptc_call3
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:675e449daa699516924e527be605de3b671daa71caa26adad6d72df753023303 103
+<<<<<<< HEAD
 module kbody k1.body sha256:b1e0bd847c700b4816942b23b4e9328d573ff2dd09d77451a47f8e1ac7247124 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ptc-call3"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:ce90df16b50b20a028793d04da82c2a45186fdcebc1c7ab9d8ba88c6afc59edb 18 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-ptc-call3"
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

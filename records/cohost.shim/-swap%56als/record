@@ -1,0 +1,60 @@
+vs-record 1
+name cohost.shim/-swapVals
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:84caa11aa0b9430935fb68e1199eeb7e03e96b6ea9c71c8b0ba5ff3fb33e73ad 504
+module meta meta.wasm sha256:7d03a2676ff17a8836b21faeb897fd0e0423ec805052eee711e4b58c761658c5 489 kind=0
+module fn fn.wasm sha256:769135c1dcbc013ff9211bc299ea778b185df9e1716aab5bc149b6307c4bc921 999 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:39ea26e1870b7013825f1a86450112c2d1eab1a268dd2fb7d8a8c5e219756778 1055 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:f6e2c45c6866f5cfff6e1a75518d1f9cc244675d20c4d69b0279e50540ec51fe 1139 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:4bd5cb900917cfeaa8a547950ed04e057b293599d9c2c020eb3ceb82e4f909e2 1195 kind=1 arity=69
+leaf meta 0 "cohost.shim/-swapVals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "get"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "seq-rest"
+leaf fn 6 "cohost.atom/swap-vals-atom!"
+leaf fn 7 "deref"
+leaf fn 8 "apply"
+leaf fn 9 "compare-and-set!"
+leaf fn.1 0 "map?"
+leaf fn.1 1 "\x02:cohost.atom/atom"
+leaf fn.1 2 "\x02:cohost/kind"
+leaf fn.1 3 "get"
+leaf fn.1 4 "vs.core/num-equals"
+leaf fn.1 5 "cons"
+leaf fn.1 6 "seq-rest"
+leaf fn.1 7 "cohost.atom/swap-vals-atom!"
+leaf fn.1 8 "deref"
+leaf fn.1 9 "apply"
+leaf fn.1 10 "compare-and-set!"
+leaf fn.2 0 "map?"
+leaf fn.2 1 "\x02:cohost.atom/atom"
+leaf fn.2 2 "\x02:cohost/kind"
+leaf fn.2 3 "get"
+leaf fn.2 4 "vs.core/num-equals"
+leaf fn.2 5 "cons"
+leaf fn.2 6 "seq-rest"
+leaf fn.2 7 "cohost.atom/swap-vals-atom!"
+leaf fn.2 8 "deref"
+leaf fn.2 9 "apply"
+leaf fn.2 10 "compare-and-set!"
+leaf fn.3 0 "map?"
+leaf fn.3 1 "\x02:cohost.atom/atom"
+leaf fn.3 2 "\x02:cohost/kind"
+leaf fn.3 3 "get"
+leaf fn.3 4 "vs.core/num-equals"
+leaf fn.3 5 "cohost.atom/swap-vals-atom!"
+leaf fn.3 6 "make-fn-value"
+leaf fn.3 7 "make-variadic-fn"
+leaf fn.3 8 "apply"
+leaf fn.3 9 "cons"
+leaf fn.3 10 "deref"
+leaf fn.3 11 "compare-and-set!"
+inline cohost.atom/atom-value?
+inline cohost.shim/swap-vals*
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

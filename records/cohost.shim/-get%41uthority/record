@@ -1,0 +1,21 @@
+vs-record 1
+name cohost.shim/-getAuthority
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:0cc5610826b559ec3cdcfee21a15050cd0ea5db6573e64c51ae12ab5f3d89412 78
+module value value.wasm sha256:3c290ea07e3a62fd46f9e0f216ba7ce11797b0aeeddb2d1164c73d8bcd232a1d 662 kind=2
+module meta meta.wasm sha256:326c6e981e96a85bfa9cfb2ba9314d96f704c8b2f3840d64d9943bc598018a77 490 kind=0
+leaf value 0 "cohost.shim/-getAuthority"
+leaf value 1 "getAuthority"
+leaf value 2 "cohost.http/authority"
+leaf value 3 "make-fn-value"
+leaf value 4 "\x02:cohost.http/uri"
+leaf value 5 "\x02:cohost.http/url"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-getAuthority"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/http-locator
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

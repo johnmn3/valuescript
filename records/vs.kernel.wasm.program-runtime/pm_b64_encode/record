@@ -2,8 +2,16 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_b64_encode
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fc811ae8ef210e8e40d648369b0ec21186484b2d4ff2d59233d58fc7abc2a8b2 595
+<<<<<<< HEAD
 module kbody k1.body sha256:fb07c224b526f3ff228685def313cf871528fa23714a37130e4ab1072d5e07f4 106 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-b64-encode"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:ca7cc5298e8d4872ed4c1706f5b92b397877c6565ba2311034ae26c1ba49e3ff 106 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-b64-encode"
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

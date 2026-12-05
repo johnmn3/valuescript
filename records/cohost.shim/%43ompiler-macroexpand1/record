@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Compiler-macroexpand1
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:97ba10a54bdf954c35917ea4226dd0d0ba63a3fbb0539e5b8cd5c357972385ff 107
+module meta meta.wasm sha256:1c09f508f88fa349d7318eb1ef5df10bd68b480f2c2c404a9914b5e25fd1b1b8 501 kind=0
+module fn fn.wasm sha256:a528141a0b20de02e8893d88be0563bec2e10b58c90b3e6d83030905f8fbde4e 717 kind=1 arity=65
+leaf meta 0 "cohost.shim/Compiler-macroexpand1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.adapter/*raw-macro-output*"
+leaf fn 1 "vs.core/rt-var-of"
+leaf fn 2 "hash-map"
+leaf fn 3 "push-thread-bindings"
+leaf fn 4 "clo-8222b5b65e7eeffc"
+leaf fn 5 "clo-162e40408396c845"
+leaf fn 6 "try-runtime"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

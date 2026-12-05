@@ -2,8 +2,16 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cbox_i32
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:df7f0b1cce2e4300816c6ef4107869b399c9dd65ffc18b394db9217bdd5e7ce9 2995
+<<<<<<< HEAD
 module kbody k1.body sha256:904224265aac1b01a82446f5025e305c321da73098b6ea83a3f48b40f84d017a 201 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:runtime.box-i32"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:9b1bf8da5852b89c1ad1d201e5c07136a724f1ec4efdecf489fbb962b71f09bf 201 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "leg:runtime.box-i32"
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$conj
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ca769217681a0af97398f5078dc7bf10a8319f04fdf7f249e7e1b4b46a906d0e 57
+module value value.wasm sha256:99b0b558d19d4b4c9f6ca3551a9b5af2144c98841f85bb25637b5f4074260b6a 538 kind=2
+module meta meta.wasm sha256:673b0e85fb9b1f131aea7780e5ea3463e3a9261c21e45f220e245137b1b85044 485 kind=0
+leaf value 0 "cohost.core/dot$conj"
+leaf value 1 "conj"
+leaf value 2 "cohost.shim/-conj"
+leaf value 3 "lookup-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$conj"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

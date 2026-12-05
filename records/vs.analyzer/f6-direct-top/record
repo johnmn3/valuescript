@@ -19,4 +19,8 @@ leaf fn 12 "str"
 leaf fn 13 "vs.analyzer/accumulator-6"
 leaf fn 14 "vs.analyzer/f6-direct-walk"
 layout value
+<<<<<<< HEAD
 minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf
+=======
+minter e81074905acf6c4025623310b259c8ddd6be1ab5b75bd85973b3ff656bf63cc0
+>>>>>>> origin/claude/beautiful-euler-4a2vht

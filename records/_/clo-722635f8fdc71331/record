@@ -1,0 +1,12 @@
+vs-record 1
+name clo-722635f8fdc71331
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:5fe2a5529e192211038e3035da7e8c2765dce8435000dda406a6303504ff05ad 275
+module clo-722635f8fdc71331 clo-722635f8fdc71331.wasm sha256:69aec379922b71c97cafd309293f6cb0160fe64a9808e73d199090cf343d9ba7 685 kind=1 cid=clo-722635f8fdc71331 capc=2 argc=1 arity=67
+leaf clo-722635f8fdc71331 0 "\x02:pending"
+leaf clo-722635f8fdc71331 1 "\x02:status"
+leaf clo-722635f8fdc71331 2 "get"
+leaf clo-722635f8fdc71331 3 "vs.core/num-equals"
+leaf clo-722635f8fdc71331 4 "reset!"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

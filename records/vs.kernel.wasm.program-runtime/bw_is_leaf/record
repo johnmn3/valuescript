@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bw_is_leaf
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:0429924a4e3ffb85ee0bfbda22694c8d3a4505d6bcd05af3686e3818d825e476 332
+<<<<<<< HEAD
 module kbody k1.body sha256:19465b5f87f27cc2978060e355f655fba4c8f3b1e7b9aa1f3958c14eaecf144e 57 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:ce81c6cb31e8f475193372bb14100dd60724ba463fc0759fdf79a7cb0b850f17 57 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

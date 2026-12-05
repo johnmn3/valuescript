@@ -2,7 +2,11 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/box_bool
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5ba9fa60cae180e1b1255cd225e4c1ded21b930271bc7d14b0ee71556dc8f27e 108
-module kbody k1.body sha256:fcbd41e11846cb7e4a99200a4ae18d4150c2cfda601a10ce0892c699cfa0e47b 22 mode=k1
+module kbody k1.body sha256:89d4a2448bbf7f3a2a434e45ed5a1cf167b94371fc89d8dea8d0e778bd8d146d 22 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
+<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

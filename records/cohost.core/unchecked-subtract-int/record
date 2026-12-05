@@ -1,0 +1,32 @@
+vs-record 1
+name cohost.core/unchecked-subtract-int
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d0a09878494c37bd86115ce287a77723edc9b7938b6a74fa667ee44f8b234e49 433
+module meta meta.wasm sha256:8b3a71baabe1e9ab836334cb78d792101b26bf0a019b9928ee2657e7f65ccfe6 993 kind=0
+module fn fn.wasm sha256:b929a186038bda20ac5742db89d438c4568c6566e01b6eff3204a845c3787a93 2327 kind=1 arity=66
+leaf meta 0 "cohost.core/unchecked-subtract-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unchecked-subtract-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Returns the difference of x and y, both int.\x0a  Note - uses a primitive operator subject to overflow."
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-dd853ecefa6908ec"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-bnot"
+inline cohost.shim/Numbers-unchecked_int_subtract
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

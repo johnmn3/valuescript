@@ -2,8 +2,12 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mm_u16_set
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:cb67ecda5fad0f8212a48ab8f49b9786e8c12b27d03542a3e0b38fc8882589a6 130
-module kbody k1.body sha256:dbe17daa9f5039747013f06d4b2a90ea1f5b2ed1086f8856d3471228f0e5c103 17 mode=k1
+module kbody k1.body sha256:efe892e821624ffaf32dc8ceb12c1e9a34e1e4db0671d41e14ed2028f8fa0d25 17 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:mmap/u16!/2"
 layout kernel
+<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

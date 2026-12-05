@@ -1,0 +1,13 @@
+vs-record 1
+name clo-1a223a442fda3694
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8cfbc37c6c8f30bbc9494e6f3301ea7b52e28de03d744d83ab25744cb5cfdd3d 310
+module clo-1a223a442fda3694 clo-1a223a442fda3694.wasm sha256:d3c659a94555149f6d866f11219fb279fc26263a8b1349dfd63af707ff21135d 575 kind=1 cid=clo-1a223a442fda3694 capc=0 argc=1 arity=65
+leaf clo-1a223a442fda3694 0 "\x01."
+leaf clo-1a223a442fda3694 1 "list"
+leaf clo-1a223a442fda3694 2 "\x01clojure.lang.RT"
+leaf clo-1a223a442fda3694 3 "\x01cohost.core\x00uncheckedFloatCast"
+leaf clo-1a223a442fda3694 4 "concat"
+leaf clo-1a223a442fda3694 5 "seq"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

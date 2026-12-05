@@ -1,0 +1,10 @@
+vs-record 1
+name clo-e3b5b555d01ec2c7
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:651c57c53b3390f031c8cd00f67baede52f33c7083ddbfa76e523e849b5c8015 99
+module clo-e3b5b555d01ec2c7 clo-e3b5b555d01ec2c7.wasm sha256:c36ef0710533c99931060ae0cfd19244e03a052aac775b84adf97cce18980f32 853 kind=1 cid=clo-e3b5b555d01ec2c7 capc=0 argc=1 arity=65
+leaf clo-e3b5b555d01ec2c7 0 "vs.core/rt-lng-bits"
+leaf clo-e3b5b555d01ec2c7 1 "vs.core/num-sub"
+leaf clo-e3b5b555d01ec2c7 2 "vs.core/num-gt"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

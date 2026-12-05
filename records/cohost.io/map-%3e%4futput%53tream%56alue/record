@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.io/map->OutputStreamValue
+source vendor/cohost/src/cohost/io.cljc
+span sha256:bb67cbcf2a11f6e2b5a69b6700acfab4c4e1a6f7b978e4bb2c6e829675690dcf 147
+order 1000000
+module fn fn.wasm sha256:6646af397dfe1b5fceec19107b4c5a39b679aa6268ba53e63b96a96c48a036af 688 kind=1 arity=65
+leaf fn 0 "\x02:kind"
+leaf fn 1 "get"
+leaf fn 2 "\x02:state"
+leaf fn 3 "\x02:under"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "cohost.io/OutputStreamValue"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.core/rt-typed-t"
+leaf fn 8 "dissoc"
+leaf fn 9 "merge"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,14 @@
+vs-record 1
+name clo-ad814687bd909a31
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7ecd7cd5d65dc3f96a10dc9ac244d43b6f630f5cb748338e724f6c7bd1ca8202 162
+module clo-ad814687bd909a31 clo-ad814687bd909a31.wasm sha256:3a1784ba7e45a4375e14bc29f052d64887cf45f0b06af38b959907132caf7f4c 599 kind=1 cid=clo-ad814687bd909a31 capc=0 argc=1 arity=65
+leaf clo-ad814687bd909a31 0 "cohost.shim/Thread-currentThread"
+leaf clo-ad814687bd909a31 1 "lookup-value"
+leaf clo-ad814687bd909a31 2 "\x02:state"
+leaf clo-ad814687bd909a31 3 "get"
+leaf clo-ad814687bd909a31 4 "deref"
+leaf clo-ad814687bd909a31 5 "\x02:owner"
+leaf clo-ad814687bd909a31 6 "identical?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

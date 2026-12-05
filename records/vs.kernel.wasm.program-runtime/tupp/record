@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tupp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:9c064036cc8c33911dd87337a306c29382d2608eee0a75831852b13abe373851 298
+<<<<<<< HEAD
 module kbody k1.body sha256:d2c7356c651f956303f4a68402a0551472e06263ea79300e52d1ff3644c67ece 62 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:f438229c17512bd2d545646e550efbf536f6af116d7f52ad044110452b77fba8 62 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

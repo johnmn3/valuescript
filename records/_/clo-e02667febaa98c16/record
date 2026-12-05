@@ -1,0 +1,9 @@
+vs-record 1
+name clo-e02667febaa98c16
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:861cf8a113f2474bba9db5da3aac9cd57b7d92970917484fdbc8aba8b9d0cfd3 80
+module clo-e02667febaa98c16 clo-e02667febaa98c16.wasm sha256:de1f8c1973b24dafb72f0b2d701a33e6dd03385f77d0124b2a7394354e198d43 445 kind=1 cid=clo-e02667febaa98c16 capc=0 argc=1 arity=65
+leaf clo-e02667febaa98c16 0 "\x02:url"
+leaf clo-e02667febaa98c16 1 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a29e40218c402298
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-a29e40218c402298 clo-a29e40218c402298.wasm sha256:b9f34aef5c5595f3c64fbb0c9860d04ea41f0bdebaa2f87eced05460bf5f9a84 541 kind=1 cid=clo-a29e40218c402298 capc=0 argc=3 arity=67
+leaf clo-a29e40218c402298 0 "alter-meta!"
+leaf clo-a29e40218c402298 1 "lookup-value"
+leaf clo-a29e40218c402298 2 "apply"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

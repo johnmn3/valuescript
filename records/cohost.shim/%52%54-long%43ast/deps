@@ -1,0 +1,5 @@
+cohost.shim/char-aware
+cohost.shim/host-fn
+identity
+vs.core/prog-h-def-var!
+vs.core/rt-var-of

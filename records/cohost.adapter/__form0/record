@@ -1,0 +1,12 @@
+vs-record 1
+name cohost.adapter/__form0
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:6e1890657af571979ef558bb0a5b0be095f5ae0a326ea10ca3990557273170f9 279
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:88208bd33403c2794cae1036a6f1b910f3ff16bbbe5153754327a65328449132 488 kind=0
+leaf meta.1 0 "cohost.adapter"
+leaf meta.1 1 "scan cohost.scan"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

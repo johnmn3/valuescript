@@ -1,0 +1,9 @@
+speed-gate workload calibration, K6 (2026-12-05 ~03:35 ET), this 4-core box, alone
+probe: toolchain/speed-probe.vs as ported at 50d1f0b016/f0b1f43226 (Clojure model), compiled by pair a1e55450407b61dc (new) and 84be2d22dc71d34d (previous)
+1 MB: previous 7.47 s, new 7.69 s; 162 MB (the old workload) run 1 by new did not finish in ~12 min (land STOP 2x price, 03:12 ET)
+4,000,000 B (sha256 0e9d5b664cf3a70cdda94cd19d399c7333e122473c6621373b98f2f639455416):
+run 1 new 30.50 s digest-ok=y
+run 1 previous 30.09 s digest-ok=y
+run 2 new 30.45 s digest-ok=y
+run 2 previous 30.53 s digest-ok=y
+done

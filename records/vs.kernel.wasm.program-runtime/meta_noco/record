@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/meta_noco
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4da96cef3324b8c9bbca811672f1459227f142e16ca6af4f43df1e1e39971233 779
+<<<<<<< HEAD
 module kbody k1.body sha256:f2ff206541204db3aa3f8b2c95edb02d38f76ac7031bc9e6a69c248fa874a3f0 134 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:776f2d0ba34ae9617d18e67ec99527ce23df5e28d64a652154d5ed042e434076 134 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

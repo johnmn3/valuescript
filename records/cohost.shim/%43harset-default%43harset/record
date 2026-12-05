@@ -1,0 +1,18 @@
+vs-record 1
+name cohost.shim/Charset-defaultCharset
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:97d620f274463d2159d223cf135b7f29c7470a623023d8e71c737f65750ab8aa 56
+module meta meta.wasm sha256:cd52bc600d575976579411f6d7a106a35c7d64b8e9ff9ab39e17983b8d09ab19 502 kind=0
+module fn fn.wasm sha256:50724d72a3a0eb4384ec50af1e051c3b72c88958efb7bd781916577eb4a8551a 548 kind=1 arity=64
+leaf meta 0 "cohost.shim/Charset-defaultCharset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.shim/Charset"
+leaf fn 2 "\x02:name"
+leaf fn 3 "UTF-8"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.core/rt-typed-t"
+inline cohost.shim/->Charset
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

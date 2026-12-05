@@ -2,7 +2,11 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/map_concat
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a0a7826ac2355ee3126893da1af5f90f21d1199d8730dcb999f907f6608fbe11 932
-module kbody k1.body sha256:10ddba735518636f96e61ef7d7750a1e55c814ae53ea43d7ef25dfafe3b0bb6f 157 mode=k1
+module kbody k1.body sha256:ff85a268b8f7a9d1ec3fba3896a6f132649b58931f5a2a4df12b891b02d6954a 157 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
+<<<<<<< HEAD
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

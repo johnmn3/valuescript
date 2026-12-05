@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2f6cb11dbacf0c85
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:370d438c55b3d3bb07d4f732c6e5c5594cdd008d8cbf51577963941a7623ad8f 329
+module clo-2f6cb11dbacf0c85 clo-2f6cb11dbacf0c85.wasm sha256:9a4096f00f0b9dbe2c87c977568a2174c82829f9999c4384f042d85a6083ca0a 596 kind=1 cid=clo-2f6cb11dbacf0c85 capc=1 argc=1 arity=66
+leaf clo-2f6cb11dbacf0c85 0 "cohost.shim/h-char-code"
+leaf clo-2f6cb11dbacf0c85 1 "lookup-value"
+leaf clo-2f6cb11dbacf0c85 2 "nth"
+leaf clo-2f6cb11dbacf0c85 3 "vs.core/num-le"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

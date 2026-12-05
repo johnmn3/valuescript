@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/File-separator
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1eed0fc2400363fe8715418f86747c5a5200ce2e60ed191db7157c869209c98e 24
+module value value.wasm sha256:3583d8c8b8df1b2020eadb3db92247c7f9939f129ebea09bfe653116799c0477 469 kind=2
+module meta meta.wasm sha256:c510f0ebf9bb560ae12adb5f6aaec5a682fe8415f4300691c9764d2199da8a26 491 kind=0
+leaf value 0 "cohost.shim/File-separator"
+leaf value 1 "/"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/File-separator"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-800be9ee2ef164b9
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2b53c931aa59605f178667c09963413af084be637ffdbc16daee5b2336dfd1a9 123
+module clo-800be9ee2ef164b9 clo-800be9ee2ef164b9.wasm sha256:1e24220c12ced32cf7055d3da6217b58a36537c00cf4db1533932ee2eea8de57 1718 kind=1 cid=clo-800be9ee2ef164b9 capc=0 argc=1 arity=65
+leaf clo-800be9ee2ef164b9 0 "cohost.unicode-ranges/upper-ranges"
+leaf clo-800be9ee2ef164b9 1 "lookup-value"
+leaf clo-800be9ee2ef164b9 2 "number?"
+leaf clo-800be9ee2ef164b9 3 "cohost.shim/h-char-code"
+leaf clo-800be9ee2ef164b9 4 "vs.core/char-count"
+leaf clo-800be9ee2ef164b9 5 "vs.core/rt-lng-bits"
+leaf clo-800be9ee2ef164b9 6 "vs.core/num-dec"
+leaf clo-800be9ee2ef164b9 7 "vs.core/num-add"
+leaf clo-800be9ee2ef164b9 8 "vs.core/num-quot"
+leaf clo-800be9ee2ef164b9 9 "nth"
+leaf clo-800be9ee2ef164b9 10 "vs.core/num-lt"
+leaf clo-800be9ee2ef164b9 11 "vs.core/num-gt"
+leaf clo-800be9ee2ef164b9 12 "vs.core/num-inc"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rdr_msg_oddmap
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:02b3510ba3799f3de7c5347cb0bed337f9618cd578ad1dff56f861abac4864f9 341
+<<<<<<< HEAD
 module kbody k1.body sha256:64e0486a2c7fecaeb644ad0a4955efd8ee56a34a0deaf88e00f8ca2b959c0c77 88 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:4b477235fc4c4571aa914a7f8abe7140c94475b7782c3886b7101e94bef85a50 88 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

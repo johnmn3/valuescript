@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/->Eduction
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:46169d7045e880ea2b9a4d65714ba327efdb5089184335b92844d07610974dce 40
+module value value.wasm sha256:056a35796fec0b3c8fe9d3223e5530b081f7007a56091e2b661941a4582b46f5 496 kind=2
+module meta meta.wasm sha256:be96cd25ce8264fe327ada0f2f3453a705f2af50fa68fece9d7d9731ed2720b9 487 kind=0
+leaf value 0 "cohost.core/->Eduction"
+leaf value 1 "->Eduction"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/->Eduction"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/integer?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:aef474969b0cfaf3acd7644dda547666116b73630550b5b59b157414c7c2f94a 36
+module value value.wasm sha256:408c656536a83b4d44c4159f6f750a6608d48f64609f45ff3ef795743ac7a89f 504 kind=2
+module meta meta.wasm sha256:6c87d45cc5a6ed1798b6c5e78bf3a9395067d0893b76e5bceabe4ead1c2fd6bf 485 kind=0
+leaf value 0 "cohost.core/integer?"
+leaf value 1 "vs.core/num-integer?"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/integer?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

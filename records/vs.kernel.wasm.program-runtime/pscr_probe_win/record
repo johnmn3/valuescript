@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pscr_probe_win
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b32fffa5d22e4e65f21779b3e08c5c493a618d5c573487db0983bde6fb090c55 2452
+<<<<<<< HEAD
 module kbody k1.body sha256:3856efe598df744684ef40de1fd26162931e02727b2dc94f1d1cbc5f7eae608f 397 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:848f3929bad8ef220a663f93488d8c2d0c461f9bedb6266154af769a7bcf4d3b 397 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

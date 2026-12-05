@@ -13,7 +13,6 @@
    folded in from vs.build-guest) — and engine-routes hands it to vs.build-engine/run-plan (§3.4 step 4).
    The in-guest route reads vs.host / vs.host.roots (not pure in that sense: it binds vs.cap/*roots*
    around a tool body and restores it)."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cljs.json :as json]
             [vs.cap :as cap]

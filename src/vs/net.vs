@@ -10,7 +10,7 @@
    (close h)                          closes a connection or a listener
 
    Where no host serves the family (the stock wasmtime CLI, `vs test`) every call throws `no host serves op family
-   :net` — loudly, by name (vs/docs/architecture.md §Host capabilities)." {:vs/lang true}
+   :net` — loudly, by name (vs/docs/architecture.md §Host capabilities)."
   (:refer-clojure :exclude [read])
   (:require [vs.host :as host]))
 

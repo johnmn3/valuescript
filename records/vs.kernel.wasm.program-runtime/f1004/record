@@ -2,8 +2,16 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f1004
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:64e0b9e3e910ae74bf215f7d0484fc7d6efeee597518d1d204b1cde709c0db54 2449
+<<<<<<< HEAD
 module kbody k1.body sha256:c0d99938f2107a6dd7eca748b2f3167d34edad65a2ebda51eaca1d154ef2eee9 268 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:clojure.string/join"
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:ab2c68ec66ae654945f2b21096861b7d5bf8d3c6f41e29d7ba2f5da5a6b0fc5e 268 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:clojure.string/join"
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

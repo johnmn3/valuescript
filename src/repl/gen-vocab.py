@@ -62,6 +62,10 @@ VS_ARGLISTS = {"bytes": [["&", "parts"]], "find-keyword": [["name"], ["ns", "nam
                # the function `with-precision` expands to (macros.vs with-precision-core): the body as a thunk under
                # a MathContext (UP1 A2; a pass-through before it, left out of the vocabulary then)
                "with-precision*": [["precision", "rounding", "f"]],
+               # the function `delay` expands to (macros.vs, 2026-12-03): `(delay* (fn* [] body…))`, core.vs prog--delay*.
+               # MEASURED without it (cohost boot, 2026-12-04, pair e81074905acf6c40): loading cohost.shim stopped with
+               # `Unable to resolve symbol: delay* in this context`
+               "delay*": [["thunk"]],
                # L15 C24: the core's task loop (core.vs THE TASK LOOP), VS's own names
                "set-timer!": [["f", "ms", "repeat?"]], "clear-timer!": [["id"]], "queue-microtask!": [["f"]],
                "run-loop!": [[]]}
@@ -123,7 +127,36 @@ ANALYZER_EMITTED = {
     # expand-deftype-leg-k*). MEASURED without it (L15 round 2, the C3 control `(do (deftype T [a]) (.-a (T. 1)))` in
     # the REPL): `Unable to resolve symbol: vs.core/rt-typed in this context`.
     "rt-typed": [["m", "kind"]],
-    # L15 C6/C8/C11/C14 (host interop): the Java model's lowerings (analyzer.vs java-core-name, java-invoke-node,
+    # P1 record-struct (macros.vs expand-deftype-leg-kh*, 2026-12-03): a type's binding is `(def T
+    # (vs.core/prog-h-type-def! "<qname>"))`, a record's block is built over its shape (prog-h-type-shape!,
+    # prog-h-rec-shape!, rt-typed-t, rt-struct-get / rt-struct-set-mut), its fields read through rt-field and its map
+    # view through prog-h-rec-ext, prog-h-type-key and prog-h-pr-install!. MEASURED without them (cohost boot,
+    # 2026-12-04, on the landed pair e81074905acf6c40): `(defrecord R [a b])` in the REPL answered `Unable to resolve
+    # symbol: vs.core/prog-h-type-def! in this context`, and loading cohost.io stopped there.
+    "prog-h-type-def!": [["qname"]], "prog-h-type-shape!": [["qname", "names", "types"]],
+    "prog-h-rec-shape!": [["qname", "names", "types", "mk"]], "rt-typed-t": [["m", "k", "w"]],
+    "rt-struct-get": [["s", "i"]], "rt-struct-set-mut": [["s", "i", "v"]], "rt-field": [["x", "lid", "ak", "kw"]],
+    "prog-h-rec-ext": [["r", "m", "e"]], "prog-h-type-key": [["t"]], "prog-h-pr-install!": [[]],
+    # The rest of the rows analyzer.vs / macros.vs emit (the set difference above, re-taken 2026-12-04): the fold and
+    # c9 sites, the protocol table, the line and window views, the field reads, the tuple shapes, the predicates. The
+    # namespace rows (prog-h-in-ns, prog-h-ns-load!, prog-h-ns-load-libs!, prog-h-use!, prog-h-load-ns, rt-ns-cur) are
+    # the session's own (vs.repl.session's ns form, in-ns, require), and rt-drop-own is the evaluator's (vs.repl.eval:
+    # it frees nothing there). MEASURED without them (cohost boot, 2026-12-04): loading cohost.boot stopped with
+    # `Unable to resolve symbol: vs.core/rt-kvec? in this context`.
+    "prog-h-c9-loop-src?": [["b"]], "prog-h-c9-site": [["code", "rf", "xf", "init", "coll", "rerun"]],
+    "prog-h-c9-site-e": [["code", "rf", "xf", "init", "coll", "sl", "env"]], "prog-h-c9-vsum": [["init", "v"]],
+    "prog-h-c9-xsum": [["init", "v", "ops", "ns"]], "prog-h-dot-get": [["x", "k"]], "prog-h-fold-deopt!": [[]],
+    "prog-h-fold-site": [["rf", "slice-fn", "slices", "init", "rerun"]], "prog-h-fold-slices-of": [["n", "coll"]],
+    "prog-h-force-tuple": [["v"]], "prog-h-iface-method": [["c", "iface", "mn"]], "prog-h-lift-install!": [[]],
+    "prog-h-line-chunk": [["leaf", "lo", "end"]], "prog-h-line-parts": [["s"]], "prog-h-lzpvcells": [["v", "j",
+    "e"]], "prog-h-pp-formatter": [["fmt"]], "prog-h-pp-formatter-out": [["fmt"]], "prog-h-proto-find": [["t",
+    "x"]], "prog-h-proto-type!": [["p", "tk", "inline"]], "prog-h-ptab-put!": [["p", "mn", "tk", "f"]],
+    "prog-h-ptab-reg!": [["p", "mn", "tab"]], "prog-h-rec-extmap": [["r"]], "prog-h-set-prop!": [["o", "k", "v"]],
+    "prog-h-sr-nokv": [["k"]], "prog-h-tuple-shape": [["n", "c"]], "rt-accnew": [[]], "rt-addr": [["x"]],
+    "rt-field2": [["x", "l1", "a1", "l2", "a2", "kw"]], "rt-hof-at": [["it", "hi", "lo"]], "rt-indexed?": [["x"]],
+    "rt-int32?": [["x"]], "rt-kvec?": [["x"]], "rt-ns-of": [["s"]], "rt-ptc-fn": [["name", "x"]], "rt-range-parts":
+    [["c"]], "rt-stream-std": [["k"]], "rt-struct-alloc-t": [["shape", "w", "lay", "flags"]], "rt-window-parts":
+    [["c"]],    # L15 C6/C8/C11/C14 (host interop): the Java model's lowerings (analyzer.vs java-core-name, java-invoke-node,
     # java-io-form, the `C.` constructor) call vs.interop by its qualified name; the REPL engine composes vs.interop
     # (vs.repl.embed requires it). MEASURED without them: `(.toUpperCase "abc")`, `(type 1)`, `(class "a")`,
     # `(slurp f :encoding "UTF-8")` in the REPL answered `Unable to resolve symbol: vs.interop/invoke` (type-of,
@@ -213,7 +246,7 @@ EXCLUDED = {
     # — the kernel's key service (L04 C19, the per-epoch key ring: ks_enable / ks_disable / ks_enabled / ks_sync), rows of
     # the 2026-10-25 builder's table (5a97a72a80) the generator read as override names: no Clojure arglists, not vocabulary
     "ks_enable", "ks_disable", "ks_enabled", "ks_sync",
-    "array-push", "bound-fn", "cljs.core.UUID", "delay*", "frame-create", "greater-or-equal", "greater-than",
+    "array-push", "bound-fn", "cljs.core.UUID", "frame-create", "greater-or-equal", "greater-than",
     "less-or-equal", "less-than", "lookup-value", "make-arity-fn", "make-fn-value", "make-variadic-fn",
     "object-assign", "parse-number", "seq-rest", "throw-error", "values-equal", "values-not-equal",
     "vs--neg-zero",
@@ -455,7 +488,7 @@ def main():
         "   Clojure's arities (vs/repl/gen-vocab.py says why). %d names: the analyzer's core-name roster + the symbol"
         % len(names),
         '   table\'s override names + the rows the analyzer\'s rewrites call + the analyzer\'s char and num rows + the',
-        '   members of the namespaces the core carries." {:vs/lang true}',
+        '   members of the namespaces the core carries."',
         "  (:require [clojure.string] [clojure.set] [clojure.walk] [clojure.edn] [vs.interop]))",
         "",
         "(def fns",

@@ -27,4 +27,8 @@ leaf fn 20 "vs.macros/f6-cap-defn"
 leaf fn 21 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
 layout value
+<<<<<<< HEAD
 minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf
+=======
+minter e81074905acf6c4025623310b259c8ddd6be1ab5b75bd85973b3ff656bf63cc0
+>>>>>>> origin/claude/beautiful-euler-4a2vht

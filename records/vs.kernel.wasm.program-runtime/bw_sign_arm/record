@@ -2,7 +2,14 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bw_sign_arm
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fbf9d4e19dd5602f86b0a7e01265b57de8626f5dcbc442451307134c7ecb1d5b 1237
+<<<<<<< HEAD
 module kbody k1.body sha256:858377c49bd742f81acf7c16b145b8ba7bdda40ba930e618faa687295619f28a 280 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+=======
+module kbody k1.body sha256:90d7436b54a82d3deed02a1a645c4cf82b09d70876883114e301b5743dc34975 280 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 84be2d22dc71d34d0587c4324995e90c296e659f913bd33282de68f3ec6df59b
+>>>>>>> origin/claude/beautiful-euler-4a2vht

@@ -33,9 +33,10 @@
 
    Platform contract (plain JS object handed to init! by the shim):
      cstType/cstRaw/cstLine/cstChildren/cstChildIter   metal-CST access
-     jsToClj                (js) -> eve      boundary conversion" {:vs/lang true}
+     jsToClj                (js) -> eve      boundary conversion"
   (:require [veil.app.tabs :as tabs]
-            [veil.app.text-buffer :as tb]))
+            [veil.app.text-buffer :as tb])
+  (:refer-clojure :exclude [aget aset]))
 
 (def state (js-obj))
 
@@ -100,7 +101,7 @@
       (= k "Insert")     (str ESC "[2~")
       (= k "Delete")     (str ESC "[3~")
       (.test fkey-re k)
-      (let [n    (js/parseInt (.slice k 1) 10)
+      (let [n    (long (js/parseInt (.slice k 1) 10))
             tail (aget fkey-tails (str n))]
         (when tail (str ESC tail)))
       :else nil)))
@@ -321,8 +322,8 @@
    -> \"src/foo.vs\" | \"src\", nil when the testid carries no path."
   [testid]
   (let [tid (or testid "")
-        i   (.indexOf tid "-")]
-    (when (> i 0)
+        i   (__vs-rt-str-find tid "-" 0)]
+    (when (and (some? i) (> i 0))
       (let [p (.slice tid (inc i))]
         (when (not= p "") p)))))
 
@@ -330,8 +331,8 @@
   "Clamped terminal geometry from the pane's px size and the probed
    char cell: cols >= 20, rows >= 5."
   [w h cw ch]
-  (js-obj "cols" (js/Math.max 20 (js/Math.floor (/ w cw)))
-          "rows" (js/Math.max 5  (js/Math.floor (/ h ch)))))
+  (js-obj "cols" (long (js/Math.max 20 (js/Math.floor (/ (double w) cw))))
+          "rows" (long (js/Math.max 5  (js/Math.floor (/ (double h) ch))))))
 
 ;; ── beforeinput routing ────────────────────────────────────────────
 
@@ -950,7 +951,7 @@
 
 (defn- -stats-row [st queueDepth]
   (js-obj "renderCount" (aget st "renderCount")
-          "avgRenderMs" (if (> (aget st "renderCount") 0) (-fixed2 (/ (aget st "totalMs") (aget st "renderCount"))) 0)
+          "avgRenderMs" (if (> (aget st "renderCount") 0) (-fixed2 (/ (double (aget st "totalMs")) (aget st "renderCount"))) 0)
           "lastRenderMs" (-fixed2 (aget st "lastMs"))
           "queueDepth" queueDepth))
 
@@ -993,7 +994,7 @@
         ba (if stateRef (aget stateRef "off") nil)
         entry (if ba (aget ba "entry") nil)]
     (if (and entry (-str? (aget entry "pageCIDHex")))
-      (js-obj "pageCIDHex" (aget entry "pageCIDHex") "offset" (bit-or (aget ba "offset") 0))
+      (js-obj "pageCIDHex" (aget entry "pageCIDHex") "offset" (long (aget ba "offset")))
       nil)))
 
 (defn- -render-core!
@@ -1010,7 +1011,7 @@
                                         "ms wood=" (js/String (aget s "woodMs"))
                                         "ms DOM=" (-fixed0 (- t4 t3)) "ms total=" (-fixed0 (- t4 t0)) "ms"))
                (-bump-stats! (aget ctx "statsCore")
-                             (+ (+ (bit-or (aget s "rootViewMs") 0) (bit-or (aget s "woodMs") 0)) (bit-or (aget s "derefMs") 0)))
+                             (+ (+ (long (or (aget s "rootViewMs") 0)) (long (or (aget s "woodMs") 0))) (long (or (aget s "derefMs") 0))))
                true)))))
 
 (defn- -render-main!
@@ -1361,7 +1362,7 @@
         anchor ((aget V "get") state ":selection-anchor")]
     (if (or (nil? anchor) (js/Object.is anchor cur))
       nil
-      (js-obj "doc" doc "from" (js/Math.min anchor cur) "to" (js/Math.max anchor cur)))))
+      (js-obj "doc" doc "from" (long (js/Math.min anchor cur)) "to" (long (js/Math.max anchor cur))))))
 
 (defn- -on-copy [ctx e]
   (let [c (-contenteditable (aget ctx "appEl")) V (aget ctx "V")]

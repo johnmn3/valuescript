@@ -1,0 +1,15 @@
+clojure.core/merge
+cohost.core/aset
+cohost.core/dot$size
+cohost.core/first
+cohost.core/inc
+cohost.core/make-array
+cohost.core/next
+cohost.core/seq
+cohost.core/to-array
+cohost.shim/Class-forName
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

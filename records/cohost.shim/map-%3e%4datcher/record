@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.shim/map->Matcher
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bd146007d7bae48cd9c540fa588f09b0b6541ba3baec7c44c0d4b3f86b493b70 123
+order 1000000
+module fn fn.wasm sha256:9c53b2038ed0780de65edfceb7cde48a3d5522b1d258092289383a3fe87d12fc 645 kind=1 arity=65
+leaf fn 0 "\x02:re"
+leaf fn 1 "get"
+leaf fn 2 "\x02:state"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "cohost.shim/Matcher"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
+leaf fn 7 "dissoc"
+leaf fn 8 "merge"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

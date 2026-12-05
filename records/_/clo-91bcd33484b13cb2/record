@@ -1,0 +1,8 @@
+vs-record 1
+name clo-91bcd33484b13cb2
+source vendor/cohost/src/cohost/http.cljc
+span sha256:43a26085d66f62fb82400daf332ed8290904c88569c36403373e6d77e8d05677 281
+module clo-91bcd33484b13cb2 clo-91bcd33484b13cb2.wasm sha256:467c053dfb09cc8764e1dc1d8e5e586dd9930a307a69f42734862c6ba519643c 455 kind=1 cid=clo-91bcd33484b13cb2 capc=1 argc=0 arity=65
+leaf clo-91bcd33484b13cb2 0 "cohost.thread/deref-future"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,26 @@
+vs-record 1
+name cohost.shim/-execute
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8afc32278ed3b65ddb525504effcefe9bb849f8b2ad339293f5104704b149db6 290
+module meta meta.wasm sha256:0c6179e42a1c15dfc228877b60210e8e00b03bebb0cf1a3e7c795831ec5c3301 488 kind=0
+module fn fn.wasm sha256:937a5d030ba4d0688a58aa9d44977e638ef1fcb18a5edd4fa373a1133a9942b4 1123 kind=1 arity=66
+leaf meta 0 "cohost.shim/-execute"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/executor"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "get"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "clo-c13912a58bea9191"
+leaf fn 6 "cohost.thread/submit!"
+leaf fn 7 "\x01java.lang.ClassCastException"
+leaf fn 8 "class "
+leaf fn 9 "cohost.shim/class-of"
+leaf fn 10 " cannot be cast to class java.util.concurrent.ExecutorService"
+leaf fn 11 "str"
+leaf fn 12 "cohost.adapter/ex*"
+leaf fn 13 "throw-error"
+inline cohost.thread/executor-value?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

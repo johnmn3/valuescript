@@ -1,0 +1,17 @@
+vs-record 1
+name clo-9fcd7fda5bc107ad
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-9fcd7fda5bc107ad clo-9fcd7fda5bc107ad.wasm sha256:c52d62c90cc91b1e55461bcb0f0b41828533fa2615c268d71c9d896c21f38e29 857 kind=1 cid=clo-9fcd7fda5bc107ad capc=0 argc=3 arity=67
+leaf clo-9fcd7fda5bc107ad 0 "*ns*"
+leaf clo-9fcd7fda5bc107ad 1 "vs.core/prog-h-load-ns"
+leaf clo-9fcd7fda5bc107ad 2 "vs.core/rt-ns-cur"
+leaf clo-9fcd7fda5bc107ad 3 "vs.core/rt-var-of-root"
+leaf clo-9fcd7fda5bc107ad 4 "the-ns"
+leaf clo-9fcd7fda5bc107ad 5 "hash-map"
+leaf clo-9fcd7fda5bc107ad 6 "push-thread-bindings"
+leaf clo-9fcd7fda5bc107ad 7 "clo-952d6fed14834a82"
+leaf clo-9fcd7fda5bc107ad 8 "clo-162e40408396c845"
+leaf clo-9fcd7fda5bc107ad 9 "try-runtime"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

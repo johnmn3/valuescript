@@ -1,0 +1,12 @@
+vs-record 1
+name cohost.shim/__form0
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6a6649705ef10f1c9561586014390817188e752cda4706f4403efdb70d3096e2 1023
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:036645503855f93120195619d25d3b06c9858b397c98ae6356e04a76fd5260f3 614 kind=0
+leaf meta.1 0 "cohost.shim"
+leaf meta.1 1 "host cohost.adapter atom-layer cohost.atom memory cohost.memory thread cohost.thread http cohost.http io cohost.io unicode cohost.unicode-ranges"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

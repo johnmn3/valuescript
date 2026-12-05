@@ -1,0 +1,10 @@
+vs-record 1
+name clo-6e99a47ffabdd305
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-6e99a47ffabdd305 clo-6e99a47ffabdd305.wasm sha256:5ff68923ef4353dfae423743ce47a808f32702152e2efeef9b0f68a6e18128ef 607 kind=1 cid=clo-6e99a47ffabdd305 capc=0 argc=2 arity=66
+leaf clo-6e99a47ffabdd305 0 "string?"
+leaf clo-6e99a47ffabdd305 1 "spit"
+leaf clo-6e99a47ffabdd305 2 "vs.interop/-spit"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

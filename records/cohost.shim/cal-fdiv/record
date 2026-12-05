@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.shim/cal-fdiv
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:55581c35e4e4aee99b77f13b9e0c117785335dcf53cf0a4749d4f409504cc6c1 84
+module meta meta.wasm sha256:f74291564435b1d63e5a42aff1a52516e4f29ff3f5201b0e8766809fe3f366df 791 kind=0
+module fn fn.wasm sha256:c3f94238817e7287f2eeb1a7565a3fd75424812f15c2e7c59ace575b1fe12846 672 kind=1 arity=66
+leaf meta 0 "cohost.shim/cal-fdiv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.shim"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cal-fdiv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-rem"
+leaf fn 1 "vs.core/num-neg?"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "vs.core/num-dec"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

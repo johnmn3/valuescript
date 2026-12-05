@@ -27,8 +27,8 @@
    worker-next!, worker-close! — a page starting a wasm program in a Web Worker) and prove (the page's Noir prover:
    compile-noir, execute, prove, verify, vk, chonk — L18-ops); random (bytes of the host's CSPRNG); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
-   including the order of a listing and the page a limit cuts (vs.cf.kv)." {:vs/lang true}
-  (:require [vs.cljs.json :as json]
+   including the order of a listing and the page a limit cuts (vs.cf.kv)."
+  (:require [System :as System] [vs.cljs.json :as json]
             [vs.cap :as cap]
             [vs.host.roots :as roots]))
 
@@ -233,7 +233,7 @@
    a time, 12.6 ms by the scan; a shorter string is cheaper checked by the codec). Every program on this bridge links
    the regex module already (served splits with one)."
   [x]
-  (if (and (string? x) (> (count x) 128) (nil? (re-find -needs-escape x)))
+  (if (and (string? x) (> (.-length x) 128) (nil? (re-find -needs-escape x)))
     (str "\"" x "\"")
     (json/write-str x)))
 
@@ -243,7 +243,7 @@
   [rid op]
   (let [v (into [rid] op)]
     (str "\u001b_vshost "
-         (if (some (fn [x] (and (string? x) (> (count x) 128))) v)
+         (if (some (fn [x] (and (string? x) (> (.-length x) 128))) v)
            (str "[" (clojure.string/join "," (map -frame-arg v)) "]")
            (json/write-str v))
          "\u001b\\")))
@@ -271,6 +271,11 @@
   []
   (deref -open))
 
+(defn- -int
+  "a JSON number (vs.cljs.json reads every number as a double) as the integer it names; anything else as it is"
+  [x]
+  (if (number? x) (long x) x))
+
 (defn- route!
   [m]
   (let [t (get m "t")]
@@ -296,15 +301,15 @@
    regex-splitting the whole buffer per read copied it once per read"
   [chunk]
   (loop [from 0]
-    (let [j (clojure.string/index-of chunk "\n" from)]
+    (let [j (__vs-rt-str-find chunk "\n" from)]
       (if (nil? j)
-        (when (< from (count chunk)) (swap! -linebuf conj (subs chunk from)))
+        (when (< from (.-length chunk)) (swap! -linebuf conj (.slice chunk from)))
         (let [pend (deref -linebuf)
               l (if (pos? (count pend))
-                  (let [v (conj pend (subs chunk from j))]
+                  (let [v (conj pend (.slice chunk from j))]
                     (reset! -linebuf [])
                     (join-range v 0 (count v)))
-                  (subs chunk from j))]
+                  (.slice chunk from j))]
           (when (not (clojure.string/blank? l)) (route! (json/read-str l)))
           (recur (inc j)))))))
 
@@ -317,7 +322,7 @@
       (if (nil? chunk)
         (do (reset! -open false) 0)
         (do (feed! chunk)
-            (count chunk))))
+            (.-length chunk))))
     0))
 
 (defn take-events!
@@ -456,7 +461,7 @@
     (when m
       (let [u (get m "url")
             q (clojure.string/index-of u "?")]
-        {:host/id (get m "id")
+        {:host/id (-int (get m "id"))
          :request-method (keyword (clojure.string/lower-case (get m "method")))
          :href (get m "href")
          :uri (if q (subs u 0 q) u)
@@ -483,7 +488,7 @@
   (if (contains? m "error")
     {:error (get m "error")}
     (let [v (get m "v")]
-      {:status (get v "status") :headers (get v "headers") :body (get v "body")})))
+      {:status (-int (get v "status")) :headers (get v "headers") :body (get v "body")})))
 
 (defn fetch
   "the response of an HTTP request: {:status n :headers {name value} :body text}, or {:error why} when no response
@@ -565,7 +570,7 @@
   ([binding name url init]
    (let [v (value! [:do :fetch binding name url (get init :method "GET") (get init :headers {}) (get init :body nil)
                     (if (= (get init :as) :b64) "b64" nil)])]
-     {:status (get v "status") :headers (get v "headers") :body (get v "body")})))
+     {:status (-int (get v "status")) :headers (get v "headers") :body (get v "body")})))
 
 ;; ── binding: a service or assets binding's fetch ─────────────────────────────────────────────────────────────────
 (defn binding-fetch
@@ -583,7 +588,7 @@
                      (get init :body nil)
                      (if (= (get init :as) :b64) "b64" nil)
                      (if (= (get init :body-as) :b64) "b64" nil)])]
-      {:status (get v "status") :headers (get v "headers") :body (get v "body")})))
+      {:status (-int (get v "status")) :headers (get v "headers") :body (get v "body")})))
 
 ;; ── opfs, idb: the browser's storage (L14 C16; VSv1's OPFS L3 and IndexedDB tiers, 1b37d45e:src/vs/eve/opfs_page_pool.js,
 ;; idb_page_pool.js) ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -616,7 +621,7 @@
   "how many `timer wait`s the host has answered this program — the host's own count, so a driver can tell a wait the
    host's op served from one WASI poll_oneoff served (L15 C24, round 3)"
   []
-  (value! [:timer :count]))
+  (-int (value! [:timer :count])))
 
 ;; ── worker: a program the page started as a Web Worker ───────────────────────────────────────────────────────────
 ;; The page host starts such a program in a Web Worker and sets WASI env VS_WORKER=1 for it (the announcement
@@ -648,7 +653,7 @@
         i (loop [k 0]
             (cond
               (>= k (count v)) -1
-              (= (get (nth v k) "r") r) k
+              (= (-int (get (nth v k) "r")) r) k
               :else (recur (inc k))))]
     (when (>= i 0)
       (swap! -events assoc family (into (subvec v 0 i) (subvec v (inc i))))
@@ -683,7 +688,7 @@
                      (cond
                        (contains? m "text") {:text (get m "text")}
                        (contains? m "out") {:out (get m "out")}
-                       :else {:exit (get m "exit")}))]
+                       :else {:exit (-int (get m "exit"))}))]
     (loop []
       (let [m (-take-from! :wkr wid)]
         (cond

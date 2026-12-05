@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/RT-REQUIRE_LOCK
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:add61748c3c5a575b1facdaad600b80c15ab24c846796bcfc4da4e4ac2f55e84 43
+module value value.wasm sha256:a13c436be64fc6349ef5cf02baf60269a5f5bf8157a203156e0182c1fd7613d3 509 kind=2
+module meta meta.wasm sha256:71d4636040bf179f6be1ab1ffe4b03be060ac1351016151b70c5a2e2e7ef190e 492 kind=0
+leaf value 0 "cohost.shim/RT-REQUIRE_LOCK"
+leaf value 1 "\x02:cohost.shim/require-lock"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/RT-REQUIRE_LOCK"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-db38b41aceb17207
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7f32628ee1cb8d8f3522fc2d97201f47234473df2889c29a700e2f3d98894046 239
+module clo-db38b41aceb17207 clo-db38b41aceb17207.wasm sha256:0dc07bcb23ae93b604ca541104e78033a7fbbd2943b68753c17ae2848b355200 565 kind=1 cid=clo-db38b41aceb17207 capc=0 argc=1 arity=65
+leaf clo-db38b41aceb17207 0 "\x01."
+leaf clo-db38b41aceb17207 1 "list"
+leaf clo-db38b41aceb17207 2 "\x01clojure.lang.Numbers"
+leaf clo-db38b41aceb17207 3 "\x01cohost.core\x00num"
+leaf clo-db38b41aceb17207 4 "concat"
+leaf clo-db38b41aceb17207 5 "seq"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

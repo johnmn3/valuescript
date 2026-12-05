@@ -1,0 +1,23 @@
+vs-record 1
+name clo-b47220f479fdd6fc
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:1dd2a489b0de4d912b2681aec8fb63bace896e9bd6f14e1766aa168f49e7a699 1841
+module clo-b47220f479fdd6fc clo-b47220f479fdd6fc.wasm sha256:68c5da76b62efdea3c7900cf03d7fbbfaae47d049950de40ca149264a73b6a13 1416 kind=1 cid=clo-b47220f479fdd6fc capc=4 argc=1 arity=69
+leaf clo-b47220f479fdd6fc 0 "\x02:read"
+leaf clo-b47220f479fdd6fc 1 "deref"
+leaf clo-b47220f479fdd6fc 2 "vs.core/num-equals"
+leaf clo-b47220f479fdd6fc 3 "cohost.scan/form-start"
+leaf clo-b47220f479fdd6fc 4 "nth"
+leaf clo-b47220f479fdd6fc 5 "cohost.adapter/error-message"
+leaf clo-b47220f479fdd6fc 6 "\x02:clojure.error/phase"
+leaf clo-b47220f479fdd6fc 7 "\x02:read-source"
+leaf clo-b47220f479fdd6fc 8 "zipmap"
+leaf clo-b47220f479fdd6fc 9 "identity"
+leaf clo-b47220f479fdd6fc 10 "\x02:clojure.error/source"
+leaf clo-b47220f479fdd6fc 11 "assoc"
+leaf clo-b47220f479fdd6fc 12 "\x02:clojure.error/line"
+leaf clo-b47220f479fdd6fc 13 "\x02:clojure.error/column"
+leaf clo-b47220f479fdd6fc 14 "cohost.adapter/ex-info*"
+leaf clo-b47220f479fdd6fc 15 "throw-error"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

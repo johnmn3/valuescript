@@ -1,7 +1,7 @@
 (ns java.lang.StringBuffer
   "java.lang.StringBuffer — java.lang.StringBuilder's synchronized twin (UP1 A6a; contract
    test/up1-conformance/A6-CONTRACT.md): the same methods (registered on java.lang.AbstractStringBuilder by
-   java.lang.StringBuilder's file), a class of its own. A single-threaded host needs no locking." {:vs/lang true}
+   java.lang.StringBuilder's file), a class of its own. A single-threaded host needs no locking."
   (:require [vs.interop :as i]
             [java.lang.StringBuilder :as sb]))
 

@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.io/FileValue--vs-new-ext
+source vendor/cohost/src/cohost/io.cljc
+span sha256:2bd4fa1fcf2457ae0c747ad5c1a7ed4e9e971b71396b1d0dce359d76c7927a04 144
+order 1000000
+module fn fn.wasm sha256:43fe568f6581a2daa2a477b7d3a60ec8042bb71dcef24f405e7bbff018996603 750 kind=1 arity=68
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.io/FileValue"
+leaf fn 2 "\x02:path"
+leaf fn 3 "\x02:parent"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.core/rt-typed-t"
+leaf fn 6 "vs.core/prog-h-rec-ext"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

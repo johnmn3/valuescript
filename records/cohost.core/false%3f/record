@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/false?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:b8c9857707efeceef9c82bd173ad67f6b8515670f6782b9d86200458efce64a3 188
+module meta meta.wasm sha256:f4d7ffb841a8e13d7b76aebdef70246101d9cd2a8729e55decf600190b33563b 829 kind=0
+module fn fn.wasm sha256:898d46cd7c415f6e48ce144963018acf93e1eece3bb061c8db8867b3c501f0d6 523 kind=1 arity=65
+leaf meta 0 "cohost.core/false?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01false?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Returns true if x is the value false, false otherwise."
+leaf meta 13 "\x02:added"
+leaf meta 14 "1.0"
+leaf meta 15 "\x02:static"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/Util-identical"
+leaf fn 1 "lookup-value"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

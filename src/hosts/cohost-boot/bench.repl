@@ -1,0 +1,29 @@
+;; the geomean bench: run after boot-all.repl (scripts/cohost-boot bench). Each workload three ways, the same text:
+;; native (compiled into vs_cohost_boot.vs), the REPL over VS's own core (user ns), the REPL over the booted stock core.
+(def bench-forms
+  [["sum"  cohost.vs-boot/b-sum  '(defn b-sum [n] (reduce + 0 (range n))) 100000]
+   ["seq"  cohost.vs-boot/b-seq  '(defn b-seq [n] (count (filter even? (map inc (range n))))) 100000]
+   ["map"  cohost.vs-boot/b-map  '(defn b-map [n] (count (reduce (fn [m i] (assoc m i (* i i))) {} (range n)))) 10000]
+   ["fib"  cohost.vs-boot/b-fib  '(defn b-fib [n] (if (< n 2) n (+ (b-fib (- n 1)) (b-fib (- n 2))))) 20]
+   ["str"  cohost.vs-boot/b-str  '(defn b-str [n] (count (apply str (map str (range n))))) 10000]
+   ["freq" cohost.vs-boot/b-freq '(defn b-freq [n] (count (frequencies (map (fn [i] (mod (* i 7919) 1000)) (range n))))) 20000]
+   ["loop" cohost.vs-boot/b-loop '(defn b-loop [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (+ acc i)) acc))) 100000]])
+(def bench-ratios (atom {:repl [] :stock []}))
+(defn run-bench [[label nf src n]]
+  (let [nm (second src)
+        _ (eval src)
+        rf (eval nm)
+        _ (stock src)
+        sf (stock nm)
+        vals [(nf n) (rf n) (sf n)]
+        tn (cohost.vs-boot/time-ms (fn [] (nf n)) 20)
+        tr (cohost.vs-boot/time-ms (fn [] (rf n)) 3)
+        ts (cohost.vs-boot/time-ms (fn [] (sf n)) 3)]
+    (swap! bench-ratios (fn [m] (-> m (update :repl conj (/ tr tn)) (update :stock conj (/ ts tn)))))
+    (println "BENCH:" label "n" n "values" (pr-str vals) (if (apply = vals) "agree" "DISAGREE")
+             "ms native" tn "repl-vs" tr "stock" ts "ratio-stock" (/ ts tn))))
+(doseq [w bench-forms]
+  (try (run-bench w) (catch :default e (println "BENCH:" (first w) "ERR" (ex-message e)))))
+(println "BENCH: geomean stock/native" (cohost.vs-boot/geomean (:stock @bench-ratios))
+         "repl-vs/native" (cohost.vs-boot/geomean (:repl @bench-ratios)) "over" (count (:stock @bench-ratios)) "workloads")
+(println "REPL: bench done")

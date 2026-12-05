@@ -49,4 +49,19 @@
            :dest "vendor/eve"
            :paths ["src" "hosts.edn" "LICENSE" "NOTICE"]
            :paths-from {"hosts.edn" :vs}
-           :version "0.9.3.2"}}}
+           :version "0.9.3.2"}
+  ;; COHOST IS COMPILED INTO VS, AS EVE IS (docs/cohost-in-vs/PLAN.md K1): the VS host's closure of cohost's sources
+  ;; (cohost.vs-boot's requires, cohost.boot's, cohost.bench's), stock clojure/core.clj 1.12.0 (the input cohost's
+  ;; codemod rewrites), and vendor/cohost-core — cohost.core as that codemod rewrote it on VS, emitted by
+  ;; `scripts/cohost-boot <vs> emit` — are VS's own source. f1e6ade: cohost.boot + cohost.rewrite take-aliases (:vs).
+  cohost/cohost {:git/url "https://github.com/johnmn3/cohost.cljc"
+                 :git/sha "f1e6ade60a1a968c472119c7fb73dcd9949fb3a2"
+                 :dest "vendor/cohost"
+                 :paths ["LICENSE" "NOTICE.md"
+                         "src/cohost/adapter.cljc" "src/cohost/scan.cljc" "src/cohost/policy.cljc"
+                         "src/cohost/rewrite.cljc" "src/cohost/shim.cljc" "src/cohost/shim_names.clj"
+                         "src/cohost/atom.cljc" "src/cohost/http.cljc" "src/cohost/io.cljc" "src/cohost/memory.cljc"
+                         "src/cohost/thread.cljc" "src/cohost/unicode_ranges.cljc" "src/cohost/boot.cljc"
+                         "src/cohost/bench.cljc"
+                         "src/cohost/hosts/vs.vs" "src/cohost/hosts/vs_core_fns.vs" "src/cohost/hosts/auto.vs"
+                         "resources/cohost/clojure-1.12.0/clojure/core.clj"]}}}

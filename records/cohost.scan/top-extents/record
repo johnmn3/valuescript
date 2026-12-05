@@ -1,0 +1,41 @@
+vs-record 1
+name cohost.scan/top-extents
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:8320213f2394b43badc30246f063100c5fc60e145189753e89bae39c0a9b86da 190
+module meta meta.wasm sha256:93a003e0c3b0a1d52b56475ec71cdcb8d66d6f6060ca0df72b2c0ed7d2646742 783 kind=0
+module fn fn.wasm sha256:fe28552b18758eedad836156fdd7a03935879c0938df5e451201c5ee18b89b75 3675 kind=1 arity=65
+leaf meta 0 "cohost.scan/top-extents"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.scan"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01top-extents"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01text"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "\x04 "
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x04,"
+leaf fn 7 "\x04\x0a"
+leaf fn 8 "\x04\x09"
+leaf fn 9 "\x04\x0d"
+leaf fn 10 "\x04\x0c"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "\x04;"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "cohost.scan/form-end"
+leaf fn 15 "conj"
+leaf fn 16 "vs.core/rt-supersede"
+inline cohost.scan/skip-ws
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

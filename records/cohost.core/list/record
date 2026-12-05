@@ -1,0 +1,31 @@
+vs-record 1
+name cohost.core/list
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:dba42211a08fbc1a2312c66e06883feda2967c78c4f2da4573bf83187c559777 139
+module value value.wasm sha256:714efadd1ada82ef659be6cbadb9124b314d0172be821a569b031b10ced0bb6b 545 kind=2
+module meta meta.wasm sha256:18200707566d6bc90b45b8468dd47384aed3ce462e37a025920773228e00cf8d 788 kind=0
+leaf value 0 "cohost.core/list"
+leaf value 1 "cohost.shim/PersistentList-creator"
+leaf value 2 "make-fn-value"
+leaf value 3 "make-variadic-fn"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/list"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01list"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01items"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Creates a new list containing the items."
+leaf meta 14 "\x02:added"
+leaf meta 15 "1.0"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

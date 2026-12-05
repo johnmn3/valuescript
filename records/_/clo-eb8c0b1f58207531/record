@@ -1,0 +1,10 @@
+vs-record 1
+name clo-eb8c0b1f58207531
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
+module clo-eb8c0b1f58207531 clo-eb8c0b1f58207531.wasm sha256:c2645bf961ea6a3b841f3d861d0b046a6ee2511277e44a15785b056bbee574f9 689 kind=1 cid=clo-eb8c0b1f58207531 capc=1 argc=0 arity=65
+leaf clo-eb8c0b1f58207531 0 "\x02:resolve-core"
+leaf clo-eb8c0b1f58207531 1 "cohost.adapter/cap"
+leaf clo-eb8c0b1f58207531 2 "\x02:var-get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

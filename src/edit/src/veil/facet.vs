@@ -5,7 +5,7 @@
    Facets are labeled values derived from multiple extension inputs.
    StateFields are persistent per-transaction state.
 
-   Phase 3 of the Veil code editor." {:vs/lang true}
+   Phase 3 of the Veil code editor."
   (:require [veil.text :as t]
             [veil.changeset :as cs]
             [veil.selection :as sel]))

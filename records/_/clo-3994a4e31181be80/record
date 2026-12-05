@@ -1,0 +1,12 @@
+vs-record 1
+name clo-3994a4e31181be80
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:4f9c756fb8c23c54d92ec39088072136cfb98bd40dd9910b76dc571b52ee3d44 522
+module clo-3994a4e31181be80 clo-3994a4e31181be80.wasm sha256:18ae7062542fcfca6ba0849207e962fdfdaffc7ad24f720b60116d33d0cd1406 603 kind=1 cid=clo-3994a4e31181be80 capc=2 argc=0 arity=66
+leaf clo-3994a4e31181be80 0 "\x02:status"
+leaf clo-3994a4e31181be80 1 "\x02:done"
+leaf clo-3994a4e31181be80 2 "\x02:value"
+leaf clo-3994a4e31181be80 3 "vs.core/rt-kvmap-own"
+leaf clo-3994a4e31181be80 4 "cohost.thread/complete-future!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

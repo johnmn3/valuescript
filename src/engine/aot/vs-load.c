@@ -694,6 +694,11 @@ static int32_t w_poll_oneoff(vs_inst *I, int32_t in, int32_t out, int32_t nsubs,
       int32_t fd = (int32_t) get32(I, s + 16);
       wfd *f = fdget(fd);
       if (bridge0 && fd == 0 && tag == 1 && ANS.n > ANS_AT) { ready[k] = 1; nready++; continue; }
+      /* while an op is outstanding fd 0 is the bridge's (fd_read would wait for its answer): the real stdin's state —
+       * at its end under a closed or /dev/null stdin — is not its readiness. MEASURED 2026-12-05 (the TeaVM sister's
+       * probe, src/engine/sister-c): a timed wait on fd 0 came back ready from stdin's EOF, the guest's read then
+       * blocked in the bridge's loop past its timer, and the fiber that timer woke never ran. */
+      if (bridge0 && fd == 0 && tag == 1 && bridge_busy()) continue;
       if (!f) { ready[k] = 1; err[k] = E_BADF; nready++; continue; }
       pf[np] = (struct pollfd) {f->host, (short) (tag == 1 ? POLLIN : POLLOUT), 0};
       of[np++] = k;

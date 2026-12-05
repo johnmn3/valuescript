@@ -1,0 +1,16 @@
+clojure.core/merge
+cohost.adapter/ex*
+cohost.adapter/invoke-member
+cohost.io/file
+cohost.io/is?
+cohost.shim/absent
+cohost.shim/cast-message
+list
+nil?
+string?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

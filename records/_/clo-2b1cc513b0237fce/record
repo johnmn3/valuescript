@@ -1,0 +1,16 @@
+vs-record 1
+name clo-2b1cc513b0237fce
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:32b68310c21e887b6b007ad7b39a09d31a1b659e67c198d5ba43ac7b89def2d2 140
+module clo-2b1cc513b0237fce clo-2b1cc513b0237fce.wasm sha256:f016c2daad1a63bf9e91b713e61634a8e18a2f932fb2b2f9cb844de14f01d731 994 kind=1 cid=clo-2b1cc513b0237fce capc=0 argc=1 arity=65
+leaf clo-2b1cc513b0237fce 0 "cohost.adapter/lower-case"
+leaf clo-2b1cc513b0237fce 1 "make-fn-value"
+leaf clo-2b1cc513b0237fce 2 "number?"
+leaf clo-2b1cc513b0237fce 3 "cohost.shim/RT-charCast"
+leaf clo-2b1cc513b0237fce 4 "lookup-value"
+leaf clo-2b1cc513b0237fce 5 "str"
+leaf clo-2b1cc513b0237fce 6 "vs.core/char-count"
+leaf clo-2b1cc513b0237fce 7 "first"
+leaf clo-2b1cc513b0237fce 8 "cohost.shim/h-char-code"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

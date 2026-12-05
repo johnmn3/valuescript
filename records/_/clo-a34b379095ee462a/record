@@ -1,0 +1,26 @@
+vs-record 1
+name clo-a34b379095ee462a
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:1067c2699d33d9c09400d71b4561173fb9d557ffc18ca905781d4c6d62141151 138
+module clo-a34b379095ee462a clo-a34b379095ee462a.wasm sha256:2ebdee51c5c9592ac8485f657c789868eadc9fed8907e3e838905074ceb0bdbc 1447 kind=1 cid=clo-a34b379095ee462a capc=0 argc=1 arity=65
+leaf clo-a34b379095ee462a 0 "\x02:path"
+leaf clo-a34b379095ee462a 1 "get"
+leaf clo-a34b379095ee462a 2 "vs.core/char-count"
+leaf clo-a34b379095ee462a 3 "vs.core/rt-lng-bits"
+leaf clo-a34b379095ee462a 4 "vs.core/num-dec"
+leaf clo-a34b379095ee462a 5 "\x04/"
+leaf clo-a34b379095ee462a 6 "nth"
+leaf clo-a34b379095ee462a 7 "vs.core/num-equals"
+leaf clo-a34b379095ee462a 8 "/"
+leaf clo-a34b379095ee462a 9 "vs.core/rt-text-subs3"
+leaf clo-a34b379095ee462a 10 "vs.interop/java-str"
+leaf clo-a34b379095ee462a 11 "\x02:vs-type"
+leaf clo-a34b379095ee462a 12 "cohost.io/FileValue"
+leaf clo-a34b379095ee462a 13 "\x02:parent"
+leaf clo-a34b379095ee462a 14 "vs.core/rt-kvmap-own"
+leaf clo-a34b379095ee462a 15 "vs.core/rt-typed-t"
+leaf clo-a34b379095ee462a 16 "\x02:cohost/kind"
+leaf clo-a34b379095ee462a 17 "\x02:cohost.io/file"
+leaf clo-a34b379095ee462a 18 "assoc"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

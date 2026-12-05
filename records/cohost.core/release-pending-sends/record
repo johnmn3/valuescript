@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/release-pending-sends
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5661fa2b2b312db5606676c02745fcbd06d161f6504a9858b24f7af0929e46c6 62
+module value value.wasm sha256:601567d2089fa59be9057902c6339f54f7f303a1018a77aa9711a0b0299a262b 518 kind=2
+module meta meta.wasm sha256:ac12307e3b54e84083ba5a110f22c37fee8b13967b33ab0cde05ccb48acea1bb 498 kind=0
+leaf value 0 "cohost.core/release-pending-sends"
+leaf value 1 "release-pending-sends"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/release-pending-sends"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.adapter/SB--vs-new-ext
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:553d238021d1e3ce218cd2bf552c9c4b97a261bd371eff6a6eb598cf6a3af384 90
+order 1000000
+module fn fn.wasm sha256:75bd3c545c2ca7a34aafad3d11238c633f5dccb8cffb00a3cd9cb9976f09ec36 654 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.adapter/SB"
+leaf fn 2 "\x02:state"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "vs.core/rt-typed-t"
+leaf fn 5 "vs.core/prog-h-rec-ext"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
