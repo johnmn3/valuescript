@@ -837,8 +837,9 @@
 
 (defn core-publics
   "The public functions and vars of the emitted cohost.core source `src`, in order, once each: every top-level
-   (def name v) — bare or as (do (def name v) …) — that is not private, not qualified, and whose value is not a
-   macro's function (macro-fn?: VS keeps its own macros, which are the compiler's)."
+   (def name v) — bare or as (do (def name v) …) — that is not private, not qualified, not the emitter's own helper (a `$`
+   in the name: `is$clojure_lang_ISeq`, `dot$meta`; clojure.core has none) and whose value is not a macro's function
+   (macro-fn?: VS keeps its own macros, which are the compiler's)."
   [src]
   (distinct-strings
    (keep (fn [f]
@@ -847,7 +848,7 @@
                          (and (= "do" (first items)) (coll-form? (second items) "(") (= "def" (first (nth (second items) 2))))
                          (nth (second items) 2))
                  nm (when d (unmeta (second d)))]
-             (when (and (token? nm) (name-token? nm) (not (str/includes? nm "/"))
+             (when (and (token? nm) (name-token? nm) (not (str/includes? nm "/")) (not (str/includes? nm "$"))
                         (not (private-meta? (second d))) (not (macro-fn? (nth d 2 nil))))
                nm)))
          (read-forms (strip-noise src) true))))
@@ -885,3 +886,20 @@
   [src]
   (when-let [f (ns-form-of (strip-noise src) true)]
     (let [nm (unmeta (second (nth f 2)))] (when (and (token? nm) (name-token? nm)) nm))))
+
+(defn lang-ns?
+  "Does the first `(ns …)` form of `src` carry {:vs/lang true} in Clojure's attr-map position — after the name and the
+   optional docstring (docs/semantics.md §Two models). Such a namespace is a language namespace: it keeps the model the
+   compiler, the toolchain and the front are written against (count and subs in bytes, JavaScript's numbers), so it
+   keeps VS's own core; THE DEFAULT CORE is core.clj's model, the user namespace's."
+  [src]
+  (if-let [f (ns-form-of (strip-noise src) true)]
+    (let [items (drop 2 (nth f 2))
+          items (if (and (token? (first items)) (str/starts-with? (first items) "\"")) (rest items) items)
+          m (first items)]
+      (boolean (and (coll-form? m "{")
+                    (loop [xs (nth m 2)]
+                      (cond (< (count xs) 2) false
+                            (and (= ":vs/lang" (first xs)) (= "true" (second xs))) true
+                            :else (recur (drop 2 xs)))))))
+    false))

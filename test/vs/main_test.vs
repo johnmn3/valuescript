@@ -420,7 +420,13 @@
   (is (= ["(ns a.b " "  \"doc;\\\"\" (:require [c]))"] (rd/ns-form-src t2)))
   (is (= ["(ns a)"] (rd/ns-form-src t3)))
   (is (= [false true false] (mapv rd/first-form-is-ns? [t1 t2 t3])))
-  (is (= ["c"] (rd/requires t2 "clj"))))
+  (is (= ["c"] (rd/requires t2 "clj")))
+  ;; THE DEFAULT CORE (PLAN.md K6): the marker is the whole rule (docs/semantics.md), and the emitter's `$` helpers
+  ;; are not core.clj's
+  (is (= [true true false false false]
+         (mapv rd/lang-ns? ["(ns vs.core {:vs/lang true})" "(ns veil.app \"doc ) {\" {:vs/lang true} (:require [a]))"
+                            "(ns a {:vs/lang false})" "(ns a (:require [b]))" "(def x {:vs/lang true})"])))
+  (is (= ["map" "x"] (rd/core-publics "(def map (fn [f] f)) (def is$clojure_lang_ISeq (fn [x] x)) (def x 1)"))))
 
 (deftest the-compile-cache-keeps-receipts
   (testing "R1 G17: a compile cache entry keeps the compile's receipts (stdout, stderr), which a hit prints
