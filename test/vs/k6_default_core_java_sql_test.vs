@@ -1,8 +1,9 @@
 (ns k6-default-core-java-sql-test
-  (:require [clojure.test :refer [deftest is testing]]))
+  (:require [clojure.test :refer [deftest is testing]]
+            [vs.cohost.leaves]))
 
 ;; K6 (docs/cohost-in-vs/K6-SCOPE.md, usermanager's JDBC): on THE DEFAULT CORE, java.sql is cohost.sql behind
-;; cohost.shim's Java entries, over the host adapter's :sql-exec (vendor/cohost/src/cohost/hosts/vs.vs ->
+;; cohost.shim's Java entries, over the host adapter's :sql-exec (src/vs/cohost/leaves.vs installs it ->
 ;; vs.host/sql-exec, the native host's SQLite: vs-bridge-sql.h, VS_HOST_SQL, an in-memory database by default).
 ;; MEASURED before: the shim had no DriverManager, Connection, PreparedStatement or ResultSet entry, so next.jdbc's
 ;; first getConnection fell to the host, which has no java.sql.

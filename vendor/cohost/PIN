@@ -71,6 +71,7 @@ e60a4e4aacc64298288bccb72bd1d45b00380e29 src/cohost/io.cljc
 5efe0110bd2b1a7c8066490504c9b44af4be430a src/cohost/memory.cljc
 a961c0ff4cf0526070ae5c57bc25d828e409b7ef src/cohost/policy.cljc
 bfb5445b8294ed004f5559825838da7e0e5a004e src/cohost/rewrite.cljc
+9058d6ccaa64b0be2ec5c041f9cd64d82471ea84 src/cohost/ring.cljc
 73183791da0f232d6e042757ac667a206c7c2c0a src/cohost/scan.cljc
 d0974f6bab3e469810a60d50fd52f14b788dbf57 src/cohost/shim.cljc
 33fbd485988635d1119a51fd7df95cad3332826e src/cohost/shim_names.clj
