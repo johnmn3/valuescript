@@ -101,6 +101,56 @@ public final class SisterProbe {
         }
         srv2.join();
         server.close();
+
+        // 5. java.util.concurrent on fibers: a pool, futures, a latch, a lock with a condition, a blocking queue
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(3);
+        java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(3);
+        java.util.List<java.util.concurrent.Future<Integer>> fs = new java.util.ArrayList<>();
+        for (int i = 1; i <= 3; i++) {
+            int k = i;
+            fs.add(pool.submit(() -> {
+                nap(10 * (4 - k));
+                latch.countDown();
+                return k * k;
+            }));
+        }
+        latch.await();
+        int sum = 0;
+        for (java.util.concurrent.Future<Integer> f : fs) {
+            sum += f.get();
+        }
+        check("pool futures and a latch (sum " + sum + ")", sum == 14);
+        java.util.concurrent.BlockingQueue<String> q = new java.util.concurrent.LinkedBlockingQueue<>(1);
+        java.util.concurrent.Future<String> consumer = pool.submit(() -> q.take() + q.take() + q.take());
+        q.put("x");
+        q.put("y");
+        q.put("z");
+        check("a bounded blocking queue hands off (" + consumer.get() + ")", consumer.get().equals("xyz"));
+        java.util.concurrent.locks.ReentrantLock lk = new java.util.concurrent.locks.ReentrantLock();
+        java.util.concurrent.locks.Condition cond = lk.newCondition();
+        boolean[] flag = new boolean[1];
+        java.util.concurrent.Future<Boolean> w2 = pool.submit(() -> {
+            lk.lock();
+            try {
+                while (!flag[0]) {
+                    cond.await();
+                }
+                return true;
+            } finally {
+                lk.unlock();
+            }
+        });
+        nap(5);
+        lk.lock();
+        try {
+            flag[0] = true;
+            cond.signalAll();
+        } finally {
+            lk.unlock();
+        }
+        check("a lock's condition signals across fibers", w2.get(1, java.util.concurrent.TimeUnit.SECONDS));
+        pool.shutdown();
+        check("the pool terminates", pool.awaitTermination(1, java.util.concurrent.TimeUnit.SECONDS));
         System.out.println(failures == 0 ? "PROBE ok" : "PROBE FAIL " + failures);
     }
 
