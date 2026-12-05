@@ -8,25 +8,25 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of the explicit-upgrade tree's sources (key db5a2af2527fedad; tree of e27715a7e0b, the
- * vs.c front-fallback + bin/vs upgrade commit), built on macos-15 by SeniorCareMarket/valuescript's engine-prebuilt
- * workflow, the enterprise-paid CI mirror of this repository (johnmn3's Actions are refused for billing; John
- * 2026-12-03: "have the build system do the builds"); published 2026-12-04 to its r8-artifacts/engine-native
- * 8b8a74204c2. So this host's block names its own PIN_REPO (fetch.sh reads a host block's defines after the common
- * ones); bin/vs fetches it with the gh login or GH_TOKEN of an account that can read the mirror. The .zst is one
- * part, the .gz two. */
+/* darwin-aarch64: the pack of claude/serene-meitner-cufenk 5105149843f's sources (key c5c062b58504468f: the 2026-12-04
+ * top-level cleanup), built on macos-15 by SeniorCareMarket/valuescript's engine-prebuilt workflow, the enterprise-paid CI
+ * mirror of this repository (johnmn3's Actions are refused for billing; John 2026-12-03: "have the build system do the
+ * builds"): run 47454003634, darwin-aarch64 1h24m44s, its first-run gate pass=31 fail=0 skip=2 (detranspile: no wabt
+ * on the image; inspect: no atom.broker); published 2026-12-04 to its r8-artifacts/engine-native 3b0ad25c58b. So this
+ * host's block names its own PIN_REPO (fetch.sh reads a host block's defines after the common ones); bin/vs fetches it
+ * with the gh login or GH_TOKEN of an account that can read the mirror. The .zst is one part, the .gz two. */
 #define ENGINE_PREBUILT_PIN_REPO "SeniorCareMarket/valuescript"
-#define ENGINE_PREBUILT_PIN_COMMIT "8b8a74204c2f4d9d2e4e03c9934259fea72c1a84"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/8b8a74204c2f4d9d2e4e03c9934259fea72c1a84"
+#define ENGINE_PREBUILT_PIN_COMMIT "3b0ad25c58be0032c89b87e6db5377c973972135"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/3b0ad25c58be0032c89b87e6db5377c973972135"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "0f2a6017364f2643752f0984e90c31a9381724d3d8f193feac393d3490d67dc1"
+#define ENGINE_PREBUILT_ZST_SHA256 "3a9ebe2959a9f96015f34d74a5c3da3a109e8fe709e9e10220258dbd2fd9df49"
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "eb15d05c00c12e121e8800a22d57be4f3dfe7c7ec9db8d36eb5418aac761bf69"
+#define ENGINE_PREBUILT_GZ_SHA256 "88080c1972428761309caed7a2db060ab5187c2b041d65b812c936e442a28498"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "58bbdab20e3fa9d278cb7a5e30c18b7c74fdb7d0080a4bbbd119796d21e7385f" /* raw tar 630,449,152 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "db5a2af2527fedad"
+#define ENGINE_PREBUILT_SHA256 "c8ffb77b9fb333ca9369009f386f2f3b7060a0b1fd81f8dde864fef895c3a841" /* raw tar 630,451,200 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "c5c062b58504468f"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
