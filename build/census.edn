@@ -314,7 +314,8 @@
   {:repo :valuescript, :file "toolchain/fixtures/", :reason "the wasm reader's fixture corpus — inputs to check-fixtures, not steps"}
   {:repo :valuescript, :file "toolchain/test/file_test.vs", :reason "a test of the file surface, not a build step"}
   {:repo :valuescript, :file "src/hosts/cloudflare/*.mjs", :reason "the Cloudflare worker host runtime, not a build step"}
-  {:repo :valuescript, :file "src/hosts/teavm-sister/*.py", :reason "the TeaVM sister host runtime (the embedder); the sister's own build story is Wave 0 lane C's, not a step of this tree's build"}
+  {:repo :valuescript, :file "src/engine/sister-c/patches/**", :reason "TeaVM classlib and runtime patches the sister build compiles (the vs.host bridge client, sockets, java.util.concurrent), not steps"}
+  {:repo :valuescript, :file "src/engine/sister-c/c/", :reason "the sister's C header the build copies beside the generated C, not a step"}
   {:repo :valuescript, :file "src/hosts/lpy/*.py", :reason "the basilisp sister host runtime, not a build step"}
   {:repo :valuescript, :file "src/hosts/jvm/src/**", :reason "the JVM host implementation (source the host runs), not a build step"}
   {:repo :valuescript, :file "src/hosts/jvm/deps.edn", :reason "the JVM host's dependency manifest, not a step"}

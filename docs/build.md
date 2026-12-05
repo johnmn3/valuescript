@@ -588,6 +588,7 @@ What the census shows, beyond the count:
 - `toolchain/README.md` is partly stale at this base: it documents `mint-records`,
   `pmint.py` and `session-start.py`, none of which exist here — their roles are carried by
   `toolchain/vs-build.vs` and `toolchain/session-start.vs`.
-- `src/hosts/teavm-sister/` exists at this base (a Python/wasmtime embedder for a TeaVM wasm-gc
-  image). It is a host runtime, so it is out-of-scope as a build step; the sister's own
-  build story belongs to the TeaVM reconciliation lane.
+- The TeaVM sister runs on VS's native engine (`src/engine/sister-c/`, since 2026-12-05): its
+  Java goes through TeaVM 0.14.1's C target to wasm32-wasip1 and its host calls are vs.host
+  bridge frames the native host serves. The Python/wasmtime embedder that hosted the wasm-gc
+  image (`src/hosts/teavm-sister/`) was removed then.

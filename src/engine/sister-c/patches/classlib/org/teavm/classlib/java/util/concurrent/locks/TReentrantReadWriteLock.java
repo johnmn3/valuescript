@@ -122,6 +122,134 @@ public class TReentrantReadWriteLock implements java.util.concurrent.locks.ReadW
         }
     }
 
+    /**
+     * A condition of the write lock: await releases the write lock wholly (every hold), waits for a signal or the
+     * deadline on the lock's monitor, and takes the write lock back at the same hold count before it returns.
+     */
+    static final class WriteCondition implements Condition {
+        private final TReentrantReadWriteLock rw;
+        private final java.util.List<boolean[]> waiters = new java.util.ArrayList<>();
+
+        WriteCondition(TReentrantReadWriteLock rw) {
+            this.rw = rw;
+        }
+
+        private boolean park(long deadline, boolean interruptible) throws InterruptedException {
+            synchronized (rw) {
+                Thread me = Thread.currentThread();
+                if (rw.writer != me) {
+                    throw new IllegalMonitorStateException();
+                }
+                int saved = rw.writeHolds;
+                rw.writer = null;
+                rw.writeHolds = 0;
+                boolean[] flag = new boolean[1];
+                waiters.add(flag);
+                rw.notifyAll();
+                InterruptedException interrupted = null;
+                try {
+                    while (!flag[0]) {
+                        long left = deadline == 0 ? 0 : deadline - System.currentTimeMillis();
+                        if (deadline != 0 && left <= 0) {
+                            break;
+                        }
+                        try {
+                            if (deadline == 0) {
+                                rw.wait();
+                            } else {
+                                rw.wait(left);
+                            }
+                        } catch (InterruptedException e) {
+                            if (interruptible) {
+                                interrupted = e;
+                                break;
+                            }
+                        }
+                    }
+                } finally {
+                    waiters.remove(flag);
+                    boolean intr = false;
+                    while (rw.writer != null || rw.readCount > 0) {
+                        try {
+                            rw.wait();
+                        } catch (InterruptedException e) {
+                            intr = true;
+                        }
+                    }
+                    rw.writer = me;
+                    rw.writeHolds = saved;
+                    if (intr && interrupted == null) {
+                        me.interrupt();
+                    }
+                }
+                if (interrupted != null) {
+                    throw interrupted;
+                }
+                return flag[0];
+            }
+        }
+
+        @Override
+        public void await() throws InterruptedException {
+            park(0, true);
+        }
+
+        @Override
+        public void awaitUninterruptibly() {
+            try {
+                park(0, false);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+
+        @Override
+        public long awaitNanos(long nanos) throws InterruptedException {
+            long start = System.nanoTime();
+            park(System.currentTimeMillis() + Math.max(1, nanos / 1_000_000), true);
+            return nanos - (System.nanoTime() - start);
+        }
+
+        @Override
+        public boolean await(long time, TimeUnit unit) throws InterruptedException {
+            return park(System.currentTimeMillis() + Math.max(1, unit.toMillis(time)), true);
+        }
+
+        @Override
+        public boolean awaitUntil(java.util.Date deadline) throws InterruptedException {
+            return park(Math.max(1, deadline.getTime()), true);
+        }
+
+        @Override
+        public void signal() {
+            synchronized (rw) {
+                if (rw.writer != Thread.currentThread()) {
+                    throw new IllegalMonitorStateException();
+                }
+                for (boolean[] w : waiters) {
+                    if (!w[0]) {
+                        w[0] = true;
+                        break;
+                    }
+                }
+                rw.notifyAll();
+            }
+        }
+
+        @Override
+        public void signalAll() {
+            synchronized (rw) {
+                if (rw.writer != Thread.currentThread()) {
+                    throw new IllegalMonitorStateException();
+                }
+                for (boolean[] w : waiters) {
+                    w[0] = true;
+                }
+                rw.notifyAll();
+            }
+        }
+    }
+
     public static class ReadLock implements Lock, java.io.Serializable {
         private final TReentrantReadWriteLock rw;
 
@@ -216,7 +344,7 @@ public class TReentrantReadWriteLock implements java.util.concurrent.locks.ReadW
 
         @Override
         public Condition newCondition() {
-            throw new UnsupportedOperationException("write-lock conditions are not served here yet");
+            return new WriteCondition(rw);
         }
 
         public boolean isHeldByCurrentThread() {

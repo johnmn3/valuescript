@@ -149,6 +149,29 @@ public final class SisterProbe {
             lk.unlock();
         }
         check("a lock's condition signals across fibers", w2.get(1, java.util.concurrent.TimeUnit.SECONDS));
+        java.util.concurrent.locks.ReentrantReadWriteLock rwl = new java.util.concurrent.locks.ReentrantReadWriteLock();
+        java.util.concurrent.locks.Condition wc = rwl.writeLock().newCondition();
+        boolean[] go = new boolean[1];
+        java.util.concurrent.Future<Boolean> w3 = pool.submit(() -> {
+            rwl.writeLock().lock();
+            try {
+                while (!go[0]) {
+                    wc.await();
+                }
+                return rwl.isWriteLockedByCurrentThread();
+            } finally {
+                rwl.writeLock().unlock();
+            }
+        });
+        nap(5);
+        rwl.writeLock().lock();
+        try {
+            go[0] = true;
+            wc.signal();
+        } finally {
+            rwl.writeLock().unlock();
+        }
+        check("a write lock's condition releases and retakes the lock", w3.get(1, java.util.concurrent.TimeUnit.SECONDS));
         pool.shutdown();
         check("the pool terminates", pool.awaitTermination(1, java.util.concurrent.TimeUnit.SECONDS));
         System.out.println(failures == 0 ? "PROBE ok" : "PROBE FAIL " + failures);

@@ -100,7 +100,8 @@
    "threads" #{"vsx:threads"}})
 
 (def teavm-caps
-  "the TeaVM sister's host import groups (TeaVM 0.14 wasm-gc runtime; served by src/hosts/teavm-sister/sister.py) → the
+  "the TeaVM wasm-gc runtime's host import groups (TeaVM 0.14; their Python embedder was removed 2026-12-05 — the sister
+   now runs on TeaVM's C target, src/engine/sister-c, whose caps come from sister-c/caps.vs) → the
    interfaces each call reaches, keyed [module name] with \"*\" for a whole group. MEASURED 2026-11-29 (W4-A): a
    wasm-gc module of the fork at atom.broker lane-m/teavm-c1-j6 @ 8023e82a imports from teavmDate, wasm:js-string,
    teavmJso, teavm, teavmConsole (and env.memory, a :link). java.nio.file does NOT cross: TeaVM's classlib serves it
