@@ -20,7 +20,7 @@
   "A pixel height as CSS text, printed as the JavaScript number this view was
    written against printed it: an integral double without its \".0\"."
   [n]
-  (str (if (and (float? n) (== n (Math/floor n))) (long n) n) "px"))
+  (str (if (and (float? n) (< -9.007199254740992E15 n 9.007199254740992E15) (== n (double (long n)))) (long n) n) "px"))
 
 (defn- render-line
   "Render a single line as hiccup. Returns [:div.veil-line ...]."

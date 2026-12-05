@@ -104,7 +104,7 @@
         (integer? x) (str (long x))
         ;; an integral double (a JavaScript number under the language model, where integer? held) keeps its
         ;; decimal encoding: 2.0 encodes as 2, as it always has
-        (and (float? x) (< -9.007199254740992E15 x 9.007199254740992E15) (== x (Math/floor x))) (str (long x))
+        (and (float? x) (< -9.007199254740992E15 x 9.007199254740992E15) (== x (double (long x)))) (str (long x))
         (number? x) (throw (ex-info (str "build-keys: non-integer number has no canonical encoding: " x)
                                     {:type :build-keys/non-integer-number :value x}))
         (map? x) (str "{"

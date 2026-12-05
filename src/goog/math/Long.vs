@@ -20,7 +20,7 @@
   [x]
   (if (integer? x)
     (bit-and x 0xffffffff)
-    (long (mod (Math/floor (double x)) 4294967296.0))))
+    (long (mod (j/js-floor (double x)) 4294967296.0))))
 (defn int32 [x] (let [m (uint32 x)] (if (>= m two31) (- m two32) m)))
 (defn shl32 [x n] (let [n (mod n 32)] (if (= n 0) (int32 x) (int32 (* (mod (uint32 x) (p2 (- 32 n))) (p2 n))))))
 (defn ushr32 [x n] (let [n (mod n 32)] (if (= n 0) (uint32 x) (quot (uint32 x) (p2 n)))))
@@ -124,7 +124,7 @@
         (>= v 9223372036854775807) MAX_VALUE
         (< v 0) (negate (fromNumber (- 0 v)))
         (integer? v) (fromBits (mod v two32) (quot v two32))
-        :else (fromBits (mod v two32) (long (Math/floor (/ (double v) two32))))))
+        :else (fromBits (mod v two32) (long (j/js-floor (/ (double v) two32))))))
 
 (def -digits "0123456789abcdefghijklmnopqrstuvwxyz")
 (defn- udigits

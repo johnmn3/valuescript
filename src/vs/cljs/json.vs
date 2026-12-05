@@ -224,7 +224,7 @@
   [x]
   (let [x (if (ratio? x) (double x) x)]
     (cond (or (nan? x) (= x (/ 1 0.0)) (= x (/ -1 0.0))) "null"
-          (and (double? x) (< -1.0e18 x 1.0e18) (== x (Math/floor x))) (str (long x))
+          (and (double? x) (< -1.0e18 x 1.0e18) (== x (double (long x)))) (str (long x))
           :else (str x))))
 
 (declare write-to)

@@ -10,7 +10,7 @@
   [a b]
   (if (and (integer? a) (integer? b))
     (let [q (quot a b)] (if (and (not (= (* q b) a)) (not (= (< a 0) (< b 0)))) (dec q) q))
-    (Math/floor (/ (double a) b))))
+    (j/js-floor (/ (double a) b))))
 
 (defn days->civil
   "[year month(1-12) day] of the day number z (days since 1970-01-01)"

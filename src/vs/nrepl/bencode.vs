@@ -38,7 +38,7 @@
     (string? v) (enc-str v)
     (integer? v) (str "i" v "e")
     ;; a whole double is an integer on the wire ("i2e", as the language namespace's integer? read it); a ratio its double
-    (and (double? v) (< -1.0e18 v 1.0e18) (== v (Math/floor v))) (str "i" (long v) "e")
+    (and (double? v) (< -1.0e18 v 1.0e18) (== v (double (long v)))) (str "i" (long v) "e")
     (number? v) (enc-str (str (if (ratio? v) (double v) v)))
     (map? v) (enc-map v)
     (or (vector? v) (seq? v) (set? v)) (str "l" (apply str (map encode-into v)) "e")
