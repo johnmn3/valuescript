@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- The browser mesh: a thread-transformed VS program on Web Workers over ONE shared memory. mesh.vs (the mesh program,
+     /mesh.wasm) builds the mesh through mesh.js's `mesh` family; mesh-worker.js is each thread. Served by serve.vs with
+     --mesh (its COOP/COEP headers make the SharedArrayBuffer and the shared memory available):
+       vs-aot --host --inherit-env --dir /::/ serve.wasm <this dir> <prog.threads.wasm> 8765 --mesh mesh.wasm
+       then open /mesh.html?workers=3&args=a,b   (workers: the mesh program's count, default the cores; args: argv) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vs — browser mesh</title>
+<style>
+  body { background: #101216; color: #d6dae0; font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; margin: 16px; }
+  h1 { font-size: 13px; font-weight: 600; color: #8b93a1; margin: 0 0 8px; }
+  pre { white-space: pre-wrap; word-break: break-word; margin: 0; }
+</style>
+</head>
+<body>
+<h1>vs — browser mesh</h1>
+<pre id="out"></pre>
+<script src="mesh.js"></script>
+</body>
+</html>
