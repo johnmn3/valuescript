@@ -37,12 +37,23 @@ over the DevTools protocol (`vs.browser.cdp`): ten clicks, the bar, the confetti
 
 ## What it does not do yet
 
-This page still runs `spawn` and `future` on the program's own Web Worker, one after another: it is the `vs.dom` page
-host (`dom.html`), which runs one program. The browser now has a mesh — `src/term/hosts/browser/mesh.html`, a
-thread-transformed program on Web Workers over one shared memory, built by `mesh.vs` (NOTES.md §The browser mesh) — and
-cljs-thread's API has real threads there: `@(spawn (yield 42))` answers 42 and `@(future (worker-id))` a worker's id
-(`test/hosts/browser/threads_test.py`, 2026-12-05). The mesh page serves its threads no `vs.dom` (`evedom`) family,
-so this demo does not run on it yet: that is the next step, the mesh page serving the DOM ops of its main thread.
+`run.vs` and `check.vs` serve this page on the `vs.dom` page host (`dom.html`'s `dom.js`), which runs one program on one
+Web Worker: there `spawn` and `future` run on that Worker, one after another. The browser also has a mesh — a
+thread-transformed program on Web Workers over one shared memory, built by `mesh.vs` (`src/term/hosts/browser/NOTES.md`
+§The browser mesh) — and this page runs on it unchanged: `serve.wasm <root> core.threads.wasm 8765 --mesh mesh.wasm
+--page docs/examples/reagami_counter/index.html` (the module from `VS_LINK_MESH=1 vs compile core.cljs`). There the
+renderer `spawn`ed by the program is a mesh worker, its `future`s run on other workers, and every thread's DOM ops reach
+the page (`test/hosts/browser/threads_test.py`, 2026-12-05: the counter renders, `Counted: 0`, 4 instances at
+`?workers=3`; `progs/dom_future.cljs`, the same shape with the threads named in the DOM: the future on worker 2, the
+render on worker 1, main 0, and a click counts to 100).
+
+**A click does not count on the mesh yet.** The click handler runs on main (thread 0, whose run loop takes the page's
+events) and drives d3 while the renderer re-renders on its worker; eve.dom's guest state
+(`vendor/eve/src/eve/dom/core.cljc`, `st`: the op queue, its count, the handle ranges, the callback table) is one set of
+volatiles in the shared memory, so the two threads write one queue and send it twice (MEASURED 2026-12-05: thread 1's
+and thread 0's frames byte-identical, then `eve.dom: a callback threw: transition not found`). The counter stays at
+`Counted: 0`. eve.dom is single-threaded by design; on the mesh its ops need one owner at a time (a lock around an op's
+queue-and-send) or a guest per thread.
 
 The P3 battery (`ebbdac9e7:test-cljs-thread/`, the programs under `git archive ebbdac9e7 test-cljs-thread`) on the
 browser mesh at 3 workers, 2026-12-05: `p3-core-watch`, `p3-demo-shapes`, `p3-identity` and `p3_cljs_shapes` equal their
