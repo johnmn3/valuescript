@@ -1,0 +1,5 @@
+START 2026-12-05 14:27:56 ET (other heavy processes at start: 0; load average: 2.03, 1.62, 1.91)
+vs: compiling the build (toolchain/vs-build.vs) (once per build) ...
+STEP dev started 2026-12-05 14:33:17 ET
+VS-BUILD dev image 4fef48dd23caf655 beside the pair, key d551488e3687b0ab-e92ce7e127845ca6 (cache /root/.cache/vs-hosts/dev-image/d551488e3687b0ab-e92ce7e127845ca6) (02:42:11 PM ET)
+END rc=0 2026-12-05 14:42:15 ET

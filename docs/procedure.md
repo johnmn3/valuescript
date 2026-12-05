@@ -111,7 +111,7 @@ these steps in order, stops at the first red with its log named, and nothing els
 
 | step `vs build --land` runs                                                                                                  | when                                                                       | price                  |
 | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------- |
-| the harvest of the stale set and the records check (§1 step 5); it refuses to link past `stale 0 · doubled 0`                 | always                                                                     | —                      |
+| the harvest of the stale set and the records check (§1 step 5); it refuses to link past `stale 0 · doubled 0`                 | always; a stale kernel port re-encodes whole (`toolchain/kernel-census`)    | [price:kernel-census]  |
 | the kernel leg, `KERNEL_KEYSTREAM=1` set on it, in a fresh rebuild dir; the census (see _The kernel's build mode_)            | `--kernel`: only when a kernel source changed                              | [price:kernel-rebuild] |
 | the runtime leg, `KERNEL_KEYSTREAM=1`, and its census                                                                         | with `--kernel`                                                            | —                      |
 | the linkstream of the records (`vs.toolchain.records`)                                                                        | always                                                                     | [price:linkstream]     |

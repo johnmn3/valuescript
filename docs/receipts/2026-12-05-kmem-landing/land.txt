@@ -1,0 +1,46 @@
+# vs build --land .work/land-kmem c3e865e49c6 --kernel --tests "test/vs/leaf_unit_reclaim_test.vs test/vs/kstat_free_holder_test.vs"
+# on land/kmem (claude/amazing-dijkstra-uj6ahi at c3e865e49c6), under flock heavy.lock, each priced step watched at 2x its
+# toolchain/prices.tsv row (STEP lines: the watchdog's process start/end, 5 s resolution; times ET). Wabt: the pinned 1.0.39
+# (~/.cache/vs-tools/wabt-1.0.39/bin, wasm-objdump for the census). Box: 4 cores.
+START 2026-12-05 13:08:42 ET (other heavy processes at start: 0; load average: 1.61, 5.50, 6.79)
+VS-BUILD stale set: 4 records in 1 files (01:10:18 PM ET)
+  kernel src/vs/kernel/wasm/program_runtime.vs 4
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (01:10:18 PM ET)
+STEP census started 2026-12-05 13:10:22 ET
+STEP census ended after 1594 s 2026-12-05 13:36:56 ET
+kernel program_runtime: defns 3175 · written 3175 · refused 0 · failed 0 · KERNEL-ENCODE-PARITY: 3175/3175 equal · 0 refused · 0 differ (wabt code entries 3176)
+VS-BUILD RECORDS-CHECK: definitions 19041 · stale 0 · doubled 0 · layout value 13339 c (01:41:27 PM ET)
+STEP krb started 2026-12-05 13:41:28 ET
+STEP krb ended after 241 s 2026-12-05 13:45:29 ET
+VS-BUILD kernel K1 adfb8e1fdf03c637 405720 B · runtime K1 cba89232d69736b6 (census ks_lowered: both) (01:47:29 PM ET)
+STEP link started 2026-12-05 13:48:31 ET
+VS-BUILD linked /home/user/wt/kland/.work/land-kmem/link/byform.wasm d551488e3687b0ab (01:54:20 PM ET)
+STEP link ended after 351 s 2026-12-05 13:54:22 ET
+STEP land started 2026-12-05 13:54:22 ET
+VS-BUILD land: SPEED-GATE: new d551488e3687b0ab 9.00 s · previous c915a49c0dd7be69 8.73 s · ratio 1.03 (tolerance 1.036) -> PASS BYFORM-LAND DONE: nine files in /home/user/wt/kland/.work/land-kmem/link/land  (01:59:03 PM ET)
+VS-BUILD INSTALLED builder d551488e3687b0ab core 96191972abbcee99 kernel adfb8e1fdf03c637 runtime cba89232d69736b6 (01:59:03 PM ET)
+STEP land ended after 282 s 2026-12-05 13:59:04 ET
+VS-BUILD callees: UNRESOLVED-CALLEES: sites=1124 names=47 allowed=1124 stale=0 -> CLEAN (02:02:12 PM ET)
+VS-BUILD dev image: refused — the records tree has uncommitted changes (its key would name HEAD's records); commit them, then --dev-image (02:02:14 PM ET)
+END rc=1 2026-12-05 14:02:16 ET
+
+## .work/vs-build/census-program_runtime.log (tail)
+KERNEL-CENSUS: src/vs/kernel/wasm/program_runtime.vs k1 · defns 3175 · written 3175 · refused 0 · failed 0
+
+## .work/vs-build/parity-program_runtime.log (tail)
+PARITY 3174 bin_of_key EQUAL 33 B
+KERNEL-ENCODE-PARITY: 3175/3175 equal · 0 refused · 0 differ (wabt code entries 3176)
+
+## .work/vs-build/kernel-rebuild.log (tail)
+kernel-rebuild: KERNEL_KEYSTREAM=1 (kernel leg — K1: fragments run with --keystream)
+kernel-rebuild: driver compiled + linked in 70 s (5960827 B)
+kernel-rebuild: 1839 function bodies (8 s per fragment run)
+kernel-rebuild: wrote /home/user/wt/kland/.work/vs-build/kernel.wat (3165668 B, 12 windows) in /home/user/wt/kland/.work/vs-build/krb
+/dev/fd/63: line 3: file_sha: command not found
+
+## .work/vs-build/land.log (SPEED-GATE / DONE)
+land: SPEED-GATE: new d551488e3687b0ab 9.00 s · previous c915a49c0dd7be69 8.73 s · ratio 1.03 (tolerance 1.036) -> PASS
+BYFORM-LAND DONE: nine files in /home/user/wt/kland/.work/land-kmem/link/land
+
+## .work/vs-build/callees.log (tail)
+UNRESOLVED-CALLEES: sites=1124 names=47 allowed=1124 stale=0 -> CLEAN
