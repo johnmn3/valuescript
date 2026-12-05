@@ -1,0 +1,5 @@
+# The first run, stopped by the coordinator at about 1:05 PM ET at 2,895 of 3,175 census chunks (load 9-10, other lanes' compiles outside the lock); not a red.
+START 2026-12-05 12:19:37 ET
+VS-BUILD stale set: 4 records in 1 files (12:21:10 PM ET)
+  kernel src/vs/kernel/wasm/program_runtime.vs 4
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (12:21:10 PM ET)

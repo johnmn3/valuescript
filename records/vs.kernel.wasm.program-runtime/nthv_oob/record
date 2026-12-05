@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/nthv_oob
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f89b4861ce327442885adb8ca95bc2256949940294a7924ca7315748d775c979 329
-module kbody k1.body sha256:bd1d579061fff9050551d82badc1757d6b5eb9238242b14519fed65947ea1a9a 64 mode=k1
+module kbody k1.body sha256:f873b0517b6e976cc6953e0f56e0754bf583d78c7c6483c3af9cdde7eb6a574e 64 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0
+minter c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f

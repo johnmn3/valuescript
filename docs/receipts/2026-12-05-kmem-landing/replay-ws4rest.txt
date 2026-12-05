@@ -1,0 +1,150 @@
+# chat01 replay (scratch kmem/replay.vs over rec.tsv, 44 recorded chat01 Durable Object turns a pass, PASSES=3) compiled on the landed pair: replay-landed.wasm d0e00b40172d691e; run: WS=4 MODE=rest (tier/bound! + run-policy! after each unit)
+# columns: TURN pass i action status pages regions live c15 resident entries tally
+requests 44 passes 3 ws 4
+TURN 0 0 spec 200 pages=1281 regions=80 live=76747 c15=1589028 resident=0 entries=0 tally=0,0,0,0,146308,0,0,175076,3008,0,0,0,0,50
+TURN 0 1 member 200 pages=1297 regions=81 live=76626 c15=1567460 resident=0 entries=0 tally=0,0,0,0,148185,0,0,176619,3035,0,0,0,0,4
+TURN 0 2 member 200 pages=1297 regions=81 live=76651 c15=1567460 resident=0 entries=0 tally=0,0,0,0,150120,0,0,178306,3062,0,0,0,0,4
+TURN 0 3 group 200 pages=1297 regions=81 live=77219 c15=1567460 resident=0 entries=0 tally=0,0,0,0,152185,0,0,180695,3095,0,0,0,0,123
+TURN 0 4 group 200 pages=1297 regions=81 live=77769 c15=1589036 resident=0 entries=0 tally=0,0,0,0,154790,0,0,183526,3128,0,0,0,0,277
+TURN 0 5 group 200 pages=1297 regions=81 live=77709 c15=1567460 resident=0 entries=0 tally=0,0,0,0,158509,0,0,186821,3161,0,0,0,0,242
+TURN 0 6 group 200 pages=1297 regions=81 live=77845 c15=1567460 resident=0 entries=0 tally=0,0,0,0,162534,0,0,190580,3194,0,0,0,0,265
+TURN 0 7 group 200 pages=1297 regions=81 live=76770 c15=1567460 resident=0 entries=0 tally=0,0,0,0,168273,0,0,194803,3227,0,0,0,0,4
+TURN 0 8 credential 200 pages=1297 regions=81 live=77246 c15=1567460 resident=0 entries=0 tally=0,0,0,0,168784,0,0,195566,3251,0,0,0,0,126
+TURN 0 9 session 200 pages=1297 regions=81 live=77161 c15=1589036 resident=0 entries=0 tally=0,0,0,0,170066,0,0,196404,3275,0,0,0,0,92
+TURN 0 10 deref 200 pages=1297 regions=81 live=76838 c15=1567460 resident=0 entries=0 tally=0,0,0,0,174058,0,0,199619,3291,0,0,0,0,4
+TURN 0 11 cas-root 200 pages=1441 regions=90 live=78728 c15=1639496 resident=4 entries=5 tally=0,0,0,0,260948,0,0,263767,4361,0,0,0,0,81
+TURN 0 12 deref 200 pages=1441 regions=90 live=78978 c15=1639496 resident=4 entries=5 tally=0,0,0,0,261463,0,0,264209,4373,0,0,0,0,174
+TURN 0 13 cas-root 200 pages=1505 regions=94 live=80113 c15=1662696 resident=3 entries=9 tally=0,0,0,0,334331,0,0,310017,4402,0,0,0,0,161
+TURN 0 14 deref 200 pages=1505 regions=94 live=79674 c15=1625076 resident=3 entries=9 tally=0,0,0,0,335560,0,0,310459,4414,0,0,0,0,109
+TURN 0 15 cas-root 200 pages=1505 regions=94 live=86483 c15=1671964 resident=3 entries=13 tally=0,0,0,0,679755,0,0,655783,4444,0,0,0,0,102
+TURN 0 16 deref 200 pages=1505 regions=94 live=86599 c15=1666500 resident=3 entries=13 tally=0,0,0,0,683893,0,0,659471,4460,0,0,0,0,54
+  REASON 409 {"status" "conflict"}
+TURN 0 17 cas-root 409 pages=1505 regions=94 live=87190 c15=1648572 resident=3 entries=13 tally=0,0,0,0,684357,0,0,659947,4473,0,0,0,0,321
+TURN 0 18 deref 200 pages=1505 regions=94 live=87306 c15=1666500 resident=3 entries=13 tally=0,0,0,0,688503,0,0,663635,4489,0,0,0,0,216
+TURN 0 19 deref 200 pages=1521 regions=95 live=86229 c15=1635556 resident=3 entries=13 tally=0,0,0,0,694749,0,0,668250,4505,0,0,0,0,4
+  REASON 409 {"status" "conflict"}
+TURN 0 20 cas-root 409 pages=1521 regions=95 live=86839 c15=1648420 resident=3 entries=13 tally=0,0,0,0,695137,0,0,668721,4517,0,0,0,0,279
+TURN 0 21 deref 200 pages=1521 regions=95 live=87415 c15=1666500 resident=3 entries=13 tally=0,0,0,0,698841,0,0,672409,4533,0,0,0,0,195
+TURN 0 22 deref 200 pages=1521 regions=95 live=86382 c15=1635556 resident=3 entries=13 tally=0,0,0,0,705030,0,0,677024,4549,0,0,0,0,4
+TURN 0 23 deref 200 pages=1521 regions=95 live=87053 c15=1813676 resident=3 entries=13 tally=0,0,0,0,709513,0,0,681639,4565,0,0,0,0,54
+  REASON 409 {"status" "conflict"}
+TURN 0 24 cas-root 409 pages=1521 regions=95 live=87648 c15=1683700 resident=3 entries=13 tally=0,0,0,0,709981,0,0,682112,4577,0,0,0,0,334
+TURN 0 25 deref 200 pages=1521 regions=95 live=87657 c15=1666500 resident=3 entries=13 tally=0,0,0,0,714252,0,0,685800,4593,0,0,0,0,216
+TURN 0 26 deref 200 pages=1521 regions=95 live=86568 c15=1635556 resident=3 entries=13 tally=0,0,0,0,720498,0,0,690415,4609,0,0,0,0,4
+  REASON 409 {"status" "conflict"}
+TURN 0 27 cas-root 409 pages=1521 regions=95 live=87180 c15=1662132 resident=3 entries=13 tally=0,0,0,0,720916,0,0,690888,4621,0,0,0,0,304
+TURN 0 28 deref 200 pages=1521 regions=95 live=87786 c15=1666500 resident=3 entries=13 tally=0,0,0,0,724605,0,0,694576,4637,0,0,0,0,217
+  REASON 409 {"status" "conflict"}
+TURN 0 29 cas-root 409 pages=1521 regions=95 live=86973 c15=1648300 resident=3 entries=13 tally=0,0,0,0,726486,0,0,695049,4649,0,0,0,0,79
+TURN 0 30 deref 200 pages=1521 regions=95 live=86786 c15=1635556 resident=3 entries=13 tally=0,0,0,0,730984,0,0,698737,4665,0,0,0,0,4
+TURN 0 31 deref 200 pages=1521 regions=95 live=87455 c15=1813676 resident=3 entries=13 tally=0,0,0,0,735467,0,0,703352,4681,0,0,0,0,54
+TURN 0 32 deref 200 pages=1521 regions=95 live=87703 c15=1813676 resident=3 entries=13 tally=0,0,0,0,740371,0,0,707967,4697,0,0,0,0,106
+TURN 0 33 deref 200 pages=1521 regions=95 live=87539 c15=1666500 resident=3 entries=13 tally=0,0,0,0,744845,0,0,711655,4713,0,0,0,0,69
+TURN 0 34 deref 200 pages=1521 regions=95 live=87001 c15=1635556 resident=3 entries=13 tally=0,0,0,0,749696,0,0,715343,4729,0,0,0,0,4
+TURN 0 35 deref 200 pages=1521 regions=95 live=87071 c15=1635556 resident=3 entries=13 tally=0,0,0,0,753935,0,0,719031,4745,0,0,0,0,4
+TURN 0 36 deref 200 pages=1521 regions=95 live=87141 c15=1635556 resident=3 entries=13 tally=0,0,0,0,758174,0,0,722719,4761,0,0,0,0,4
+TURN 0 37 deref 200 pages=1521 regions=95 live=87212 c15=1635556 resident=3 entries=13 tally=0,0,0,0,762413,0,0,726407,4777,0,0,0,0,4
+TURN 0 38 deref 200 pages=1521 regions=95 live=87282 c15=1635556 resident=3 entries=13 tally=0,0,0,0,766652,0,0,730095,4793,0,0,0,0,4
+TURN 0 39 deref 200 pages=1521 regions=95 live=87353 c15=1635556 resident=3 entries=13 tally=0,0,0,0,770891,0,0,733783,4809,0,0,0,0,4
+TURN 0 40 deref 200 pages=1521 regions=95 live=87425 c15=1635556 resident=3 entries=13 tally=0,0,0,0,775130,0,0,737471,4825,0,0,0,0,4
+TURN 0 41 deref 200 pages=1521 regions=95 live=87497 c15=1635556 resident=3 entries=13 tally=0,0,0,0,779369,0,0,741159,4841,0,0,0,0,4
+TURN 0 42 deref 200 pages=1521 regions=95 live=87566 c15=1635556 resident=3 entries=13 tally=0,0,0,0,783608,0,0,744847,4857,0,0,0,0,4
+TURN 0 43 deref 200 pages=1521 regions=95 live=87635 c15=1635556 resident=3 entries=13 tally=0,0,0,0,787847,0,0,748535,4873,0,0,0,0,4
+TURN 1 0 spec 200 pages=1521 regions=95 live=88655 c15=1610604 resident=3 entries=13 tally=0,0,0,0,793994,0,0,757525,5922,0,0,0,0,109
+TURN 1 1 member 200 pages=1521 regions=95 live=88339 c15=1610612 resident=3 entries=13 tally=0,0,0,0,796037,0,0,759072,5949,0,0,0,0,178
+TURN 1 2 member 200 pages=1521 regions=95 live=88427 c15=1610604 resident=3 entries=13 tally=0,0,0,0,797906,0,0,760763,5976,0,0,0,0,195
+TURN 1 3 group 200 pages=1521 regions=95 live=88804 c15=1589036 resident=3 entries=13 tally=0,0,0,0,800162,0,0,763156,6009,0,0,0,0,266
+TURN 1 4 group 200 pages=1521 regions=95 live=88441 c15=1589036 resident=3 entries=13 tally=0,0,0,0,803680,0,0,765991,6042,0,0,0,0,165
+TURN 1 5 group 200 pages=1521 regions=95 live=88035 c15=1589036 resident=3 entries=13 tally=0,0,0,0,807745,0,0,769290,6075,0,0,0,0,34
+TURN 1 6 group 200 pages=1521 regions=95 live=87772 c15=1589036 resident=3 entries=13 tally=0,0,0,0,812167,0,0,773053,6108,0,0,0,0,4
+TURN 1 7 group 200 pages=1521 regions=95 live=87794 c15=1589036 resident=3 entries=13 tally=0,0,0,0,816809,0,0,777280,6141,0,0,0,0,4
+TURN 1 8 credential 200 pages=1521 regions=95 live=88270 c15=1589036 resident=3 entries=13 tally=0,0,0,0,817320,0,0,778047,6165,0,0,0,0,126
+TURN 1 9 session 200 pages=1521 regions=95 live=88182 c15=1610612 resident=3 entries=13 tally=0,0,0,0,818599,0,0,778889,6189,0,0,0,0,92
+TURN 1 10 deref 200 pages=1521 regions=95 live=87854 c15=1589036 resident=3 entries=13 tally=0,0,0,0,822593,0,0,782108,6205,0,0,0,0,4
+TURN 1 11 cas-root 200 pages=1537 regions=96 live=88140 c15=1639496 resident=3 entries=13 tally=0,0,0,0,907870,0,0,842000,6237,0,0,0,0,58
+TURN 1 12 deref 200 pages=1537 regions=96 live=88389 c15=1639496 resident=3 entries=13 tally=0,0,0,0,908380,0,0,842442,6249,0,0,0,0,138
+TURN 1 13 cas-root 200 pages=1537 regions=96 live=88619 c15=1662696 resident=3 entries=13 tally=0,0,0,0,981333,0,0,888254,6278,0,0,0,0,128
+TURN 1 14 deref 200 pages=1537 regions=96 live=88119 c15=1625076 resident=3 entries=13 tally=0,0,0,0,982619,0,0,888696,6290,0,0,0,0,30
+TURN 1 15 cas-root 200 pages=1537 regions=96 live=88543 c15=1671972 resident=3 entries=13 tally=0,0,0,0,1326601,0,0,1234024,6320,0,0,0,0,102
+TURN 1 16 deref 200 pages=1537 regions=96 live=88656 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1330742,0,0,1237712,6336,0,0,0,0,54
+  REASON 409 {"status" "conflict"}
+TURN 1 17 cas-root 409 pages=1537 regions=96 live=89194 c15=1648572 resident=3 entries=13 tally=0,0,0,0,1331197,0,0,1238185,6348,0,0,0,0,322
+TURN 1 18 deref 200 pages=1537 regions=96 live=89307 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1335350,0,0,1241873,6364,0,0,0,0,216
+TURN 1 19 deref 200 pages=1537 regions=96 live=88215 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1341599,0,0,1246488,6380,0,0,0,0,4
+  REASON 409 {"status" "conflict"}
+TURN 1 20 cas-root 409 pages=1537 regions=96 live=88782 c15=1648420 resident=3 entries=13 tally=0,0,0,0,1341987,0,0,1246959,6392,0,0,0,0,279
+TURN 1 21 deref 200 pages=1537 regions=96 live=89352 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1345697,0,0,1250647,6408,0,0,0,0,195
+TURN 1 22 deref 200 pages=1537 regions=96 live=88317 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1351889,0,0,1255262,6424,0,0,0,0,4
+TURN 1 23 deref 200 pages=1537 regions=96 live=88987 c15=1813684 resident=3 entries=13 tally=0,0,0,0,1356375,0,0,1259877,6440,0,0,0,0,54
+  REASON 409 {"status" "conflict"}
+TURN 1 24 cas-root 409 pages=1537 regions=96 live=89545 c15=1683708 resident=3 entries=13 tally=0,0,0,0,1356843,0,0,1260350,6452,0,0,0,0,334
+TURN 1 25 deref 200 pages=1537 regions=96 live=89550 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1361120,0,0,1264038,6468,0,0,0,0,216
+TURN 1 26 deref 200 pages=1537 regions=96 live=88458 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1367369,0,0,1268653,6484,0,0,0,0,4
+  REASON 409 {"status" "conflict"}
+TURN 1 27 cas-root 409 pages=1537 regions=96 live=89064 c15=1662132 resident=3 entries=13 tally=0,0,0,0,1367787,0,0,1269126,6496,0,0,0,0,304
+TURN 1 28 deref 200 pages=1537 regions=96 live=89665 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1371482,0,0,1272814,6512,0,0,0,0,217
+  REASON 409 {"status" "conflict"}
+TURN 1 29 cas-root 409 pages=1537 regions=96 live=88795 c15=1648300 resident=3 entries=13 tally=0,0,0,0,1373366,0,0,1273287,6524,0,0,0,0,79
+TURN 1 30 deref 200 pages=1537 regions=96 live=88609 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1377867,0,0,1276975,6540,0,0,0,0,4
+TURN 1 31 deref 200 pages=1537 regions=96 live=89278 c15=1813684 resident=3 entries=13 tally=0,0,0,0,1382353,0,0,1281590,6556,0,0,0,0,54
+TURN 1 32 deref 200 pages=1537 regions=96 live=89528 c15=1813676 resident=3 entries=13 tally=0,0,0,0,1387260,0,0,1286205,6572,0,0,0,0,106
+TURN 1 33 deref 200 pages=1537 regions=96 live=89364 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1391737,0,0,1289893,6588,0,0,0,0,69
+TURN 1 34 deref 200 pages=1537 regions=96 live=88824 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1396591,0,0,1293581,6604,0,0,0,0,4
+TURN 1 35 deref 200 pages=1537 regions=96 live=88892 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1400833,0,0,1297269,6620,0,0,0,0,4
+TURN 1 36 deref 200 pages=1537 regions=96 live=88962 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1405075,0,0,1300957,6636,0,0,0,0,4
+TURN 1 37 deref 200 pages=1537 regions=96 live=89032 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1409317,0,0,1304645,6652,0,0,0,0,4
+TURN 1 38 deref 200 pages=1537 regions=96 live=89101 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1413559,0,0,1308333,6668,0,0,0,0,4
+TURN 1 39 deref 200 pages=1537 regions=96 live=89172 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1417801,0,0,1312021,6684,0,0,0,0,4
+TURN 1 40 deref 200 pages=1537 regions=96 live=89242 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1422043,0,0,1315709,6700,0,0,0,0,4
+TURN 1 41 deref 200 pages=1537 regions=96 live=89312 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1426285,0,0,1319397,6716,0,0,0,0,4
+TURN 1 42 deref 200 pages=1537 regions=96 live=89381 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1430527,0,0,1323085,6732,0,0,0,0,4
+TURN 1 43 deref 200 pages=1537 regions=96 live=89451 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1434769,0,0,1326773,6748,0,0,0,0,4
+TURN 2 0 spec 200 pages=1537 regions=96 live=90471 c15=1610604 resident=3 entries=13 tally=0,0,0,0,1440919,0,0,1335763,7797,0,0,0,0,109
+TURN 2 1 member 200 pages=1537 regions=96 live=90149 c15=1610612 resident=3 entries=13 tally=0,0,0,0,1442965,0,0,1337310,7824,0,0,0,0,178
+TURN 2 2 member 200 pages=1537 regions=96 live=90236 c15=1610604 resident=3 entries=13 tally=0,0,0,0,1444837,0,0,1339001,7851,0,0,0,0,195
+TURN 2 3 group 200 pages=1537 regions=96 live=90608 c15=1589036 resident=3 entries=13 tally=0,0,0,0,1447096,0,0,1341394,7884,0,0,0,0,266
+TURN 2 4 group 200 pages=1537 regions=96 live=90242 c15=1589036 resident=3 entries=13 tally=0,0,0,0,1450617,0,0,1344229,7917,0,0,0,0,165
+TURN 2 5 group 200 pages=1537 regions=96 live=89833 c15=1589036 resident=3 entries=13 tally=0,0,0,0,1454685,0,0,1347528,7950,0,0,0,0,34
+TURN 2 6 group 200 pages=1537 regions=96 live=89570 c15=1589036 resident=3 entries=13 tally=0,0,0,0,1459110,0,0,1351291,7983,0,0,0,0,4
+TURN 2 7 group 200 pages=1537 regions=96 live=89590 c15=1589036 resident=3 entries=13 tally=0,0,0,0,1463755,0,0,1355518,8016,0,0,0,0,4
+TURN 2 8 credential 200 pages=1537 regions=96 live=90068 c15=1589036 resident=3 entries=13 tally=0,0,0,0,1464266,0,0,1356285,8040,0,0,0,0,127
+TURN 2 9 session 200 pages=1537 regions=96 live=89973 c15=1610612 resident=3 entries=13 tally=0,0,0,0,1465551,0,0,1357127,8064,0,0,0,0,92
+TURN 2 10 deref 200 pages=1537 regions=96 live=89643 c15=1589036 resident=3 entries=13 tally=0,0,0,0,1469548,0,0,1360346,8080,0,0,0,0,4
+TURN 2 11 cas-root 200 pages=1537 regions=96 live=89928 c15=1639496 resident=3 entries=13 tally=0,0,0,0,1554824,0,0,1420239,8112,0,0,0,0,58
+TURN 2 12 deref 200 pages=1537 regions=96 live=90176 c15=1639496 resident=3 entries=13 tally=0,0,0,0,1555334,0,0,1420681,8124,0,0,0,0,139
+TURN 2 13 cas-root 200 pages=1537 regions=96 live=90402 c15=1662696 resident=3 entries=13 tally=0,0,0,0,1628294,0,0,1466493,8153,0,0,0,0,128
+TURN 2 14 deref 200 pages=1537 regions=96 live=89899 c15=1625076 resident=3 entries=13 tally=0,0,0,0,1629582,0,0,1466935,8165,0,0,0,0,30
+TURN 2 15 cas-root 200 pages=1537 regions=96 live=90320 c15=1671964 resident=3 entries=13 tally=0,0,0,0,1973562,0,0,1812263,8195,0,0,0,0,102
+TURN 2 16 deref 200 pages=1537 regions=96 live=90432 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1977703,0,0,1815951,8211,0,0,0,0,54
+  REASON 409 {"status" "conflict"}
+TURN 2 17 cas-root 409 pages=1537 regions=96 live=90969 c15=1648572 resident=3 entries=13 tally=0,0,0,0,1978158,0,0,1816424,8223,0,0,0,0,322
+TURN 2 18 deref 200 pages=1537 regions=96 live=91079 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1982311,0,0,1820112,8239,0,0,0,0,216
+TURN 2 19 deref 200 pages=1537 regions=96 live=89987 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1988561,0,0,1824727,8255,0,0,0,0,4
+  REASON 409 {"status" "conflict"}
+TURN 2 20 cas-root 409 pages=1537 regions=96 live=90553 c15=1648420 resident=3 entries=13 tally=0,0,0,0,1988949,0,0,1825198,8267,0,0,0,0,279
+TURN 2 21 deref 200 pages=1537 regions=96 live=91122 c15=1666500 resident=3 entries=13 tally=0,0,0,0,1992659,0,0,1828886,8283,0,0,0,0,195
+TURN 2 22 deref 200 pages=1537 regions=96 live=90086 c15=1635556 resident=3 entries=13 tally=0,0,0,0,1998852,0,0,1833501,8299,0,0,0,0,4
+TURN 2 23 deref 200 pages=1537 regions=96 live=90755 c15=1813676 resident=3 entries=13 tally=0,0,0,0,2003338,0,0,1838116,8315,0,0,0,0,54
+  REASON 409 {"status" "conflict"}
+TURN 2 24 cas-root 409 pages=1537 regions=96 live=91312 c15=1683700 resident=3 entries=13 tally=0,0,0,0,2003806,0,0,1838589,8327,0,0,0,0,334
+TURN 2 25 deref 200 pages=1537 regions=96 live=91313 c15=1666500 resident=3 entries=13 tally=0,0,0,0,2008084,0,0,1842277,8343,0,0,0,0,216
+TURN 2 26 deref 200 pages=1537 regions=96 live=90220 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2014334,0,0,1846892,8359,0,0,0,0,4
+  REASON 409 {"status" "conflict"}
+TURN 2 27 cas-root 409 pages=1537 regions=96 live=90826 c15=1662132 resident=3 entries=13 tally=0,0,0,0,2014752,0,0,1847365,8371,0,0,0,0,304
+TURN 2 28 deref 200 pages=1537 regions=96 live=91427 c15=1666500 resident=3 entries=13 tally=0,0,0,0,2018447,0,0,1851053,8387,0,0,0,0,217
+  REASON 409 {"status" "conflict"}
+TURN 2 29 cas-root 409 pages=1537 regions=96 live=90556 c15=1648300 resident=3 entries=13 tally=0,0,0,0,2020332,0,0,1851526,8399,0,0,0,0,79
+TURN 2 30 deref 200 pages=1537 regions=96 live=90369 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2024833,0,0,1855214,8415,0,0,0,0,4
+TURN 2 31 deref 200 pages=1537 regions=96 live=91037 c15=1813676 resident=3 entries=13 tally=0,0,0,0,2029319,0,0,1859829,8431,0,0,0,0,54
+TURN 2 32 deref 200 pages=1537 regions=96 live=91292 c15=1813684 resident=3 entries=13 tally=0,0,0,0,2034220,0,0,1864444,8447,0,0,0,0,108
+TURN 2 33 deref 200 pages=1537 regions=96 live=91131 c15=1666500 resident=3 entries=13 tally=0,0,0,0,2038692,0,0,1868132,8463,0,0,0,0,70
+TURN 2 34 deref 200 pages=1537 regions=96 live=90629 c15=1651028 resident=3 entries=13 tally=0,0,0,0,2043507,0,0,1871820,8479,0,0,0,0,8
+TURN 2 35 deref 200 pages=1553 regions=97 live=90648 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2047802,0,0,1875508,8495,0,0,0,0,4
+TURN 2 36 deref 200 pages=1553 regions=97 live=90718 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2052044,0,0,1879196,8511,0,0,0,0,4
+TURN 2 37 deref 200 pages=1553 regions=97 live=90786 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2056286,0,0,1882884,8527,0,0,0,0,4
+TURN 2 38 deref 200 pages=1553 regions=97 live=90856 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2060528,0,0,1886572,8543,0,0,0,0,4
+TURN 2 39 deref 200 pages=1553 regions=97 live=90926 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2064770,0,0,1890260,8559,0,0,0,0,4
+TURN 2 40 deref 200 pages=1553 regions=97 live=90996 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2069013,0,0,1893948,8575,0,0,0,0,4
+TURN 2 41 deref 200 pages=1553 regions=97 live=91066 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2073256,0,0,1897636,8591,0,0,0,0,4
+TURN 2 42 deref 200 pages=1553 regions=97 live=91136 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2077499,0,0,1901324,8607,0,0,0,0,4
+TURN 2 43 deref 200 pages=1553 regions=97 live=91206 c15=1635556 resident=3 entries=13 tally=0,0,0,0,2081742,0,0,1905012,8623,0,0,0,0,4

@@ -1,0 +1,20 @@
+# post-land.sh on the landed pair d551488e3687b0ab (land/kmem), under heavy.lock; times ET
+START 2026-12-05 15:17:07 ET pair d551488e3687b0ab
+NAMED rc=0 68 s: VS-TEST: files=2 pass=2 fail=0 walled=0
+MEMORY rc=1 729 s: VS-TEST: files=12 pass=7 fail=3 walled=2
+REPLAY-COMPILE rc=0 1560 s d0e00b40172d691e
+REPLAY nobound 33 s: == landed-nobound rc=0 33s lines=132
+REPLAY ws4 7 s: == landed-ws4 rc=0 7s lines=132
+REPLAY ws4rest 8 s: == landed-ws4rest rc=0 8s lines=132
+END 2026-12-05 15:57:13 ET
+
+## named tests (bin/vs test --jobs 4 test/vs/leaf_unit_reclaim_test.vs test/vs/kstat_free_holder_test.vs)
+VS-TEST: files=2 pass=2 fail=0 walled=0
+
+## the suites that read memory (bin/vs test --jobs 4 <12 files>)
+  FAIL    vs/kcas_displaced_old_test.vs  (11 passed, 1 failed)
+  WALLED(compile rc 124: timeout 60s) vs/page_tier_atom_test.vs
+  FAIL(timeout 60s) vs/scope_per_form_test.vs
+  FAIL    vs/string_units_pairing_test.vs  (3 passed, 1 failed)
+  WALLED(compile rc 124: timeout 60s) vs/tier_policy_atom_test.vs
+VS-TEST: files=12 pass=7 fail=3 walled=2
