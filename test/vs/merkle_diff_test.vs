@@ -162,6 +162,16 @@
     (is (= 1 (:fallbacks (m/diff-stats {[1] 1 :a 1} {[1] 2 :a 1}))) "the level compared by get")
     (is (= 0 (:fallbacks (m/diff-stats {[1] 1 :a 1} {[1] 1 :a 2}))) "no fall-back where only decoded keys differ")))
 
+(deftest an-entry-pushed-a-level-down-is-not-a-change
+  ;; MEASURED before (valuescript c1a5c28be): one new key whose hash shares a bit position with an inline entry pushes
+  ;; that entry into a child node; the walk matched the two sides' entries in a map keyed by their key leaves — binaries,
+  ;; which a map keyed by identity then — so the moved key read as changed, twice: 14 of these 39 sizes; aegis's gate
+  ;; refused a chat write :claim/extra-change on an earlier write's [:aegis :spent n] (atom.broker CHAT01 2026-12-05)
+  (doseq [n (range 1 40)]
+    (let [old {:aegis {:spent (into {} (map (fn [i] [(str "nullifier-" i) true]) (range n)))}}
+          new (assoc-in old [:aegis :spent (str "nullifier-" n)] true)]
+      (is (= [[:aegis :spent (str "nullifier-" n)]] (m/diff-paths old new)) (str "size " n)))))
+
 (deftest watch-receives-exactly-the-paths
   (let [base (into {} (map (fn [i] [(keyword (str "k" i)) {:n i :tags [i (inc i)]}]) (range 1000)))
         a (atom base)

@@ -171,18 +171,18 @@
                 (let [c (bytes/at leaf 1)]
                   (cond (= c 58) (keyword (text leaf 2))
                         (= c 1) (symbol (text leaf 2))
-                        (and (>= c 3) (<= c 7)) UNDECODED   ;; escaped string, char, exact number / double, var, identity
+                        (and (>= c 3) (<= c 8)) UNDECODED   ;; escaped string, char, exact number / double, var, identity, binary
                         :else (text leaf 1))))
       :else UNDECODED)))   ;; [4][sha]: a collection key
 
 (defn- plain-string? [k]
   (and (string? k)
        (or (zero? (count k))
-           (let [c (.charCodeAt k 0)] (not (or (= c 58) (and (>= c 1) (<= c 7))))))))
+           (let [c (.charCodeAt k 0)] (not (or (= c 58) (and (>= c 1) (<= c 8))))))))
 
 (defn- exotic-key?
   "a key whose leaf decode-key does not read: every key but nil, a boolean, a keyword, a symbol, a string that does not
-   lead with ':' or 0x01..0x07, and an integer of magnitude under 2^53 ($num_key: a Long within 2^53 is the kernel's
+   lead with ':' or 0x01..0x08, and an integer of magnitude under 2^53 ($num_key: a Long within 2^53 is the kernel's
    number key) — the complement of decode-key's arms, so a key is compared by the walk or by `get`, not by both (the
    sentinel itself, as a key, is compared by `get`)"
   [k]

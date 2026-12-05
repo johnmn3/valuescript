@@ -10046,6 +10046,7 @@
          (wasm/when (wasm/= tk 1802988646) (wasm/return (kw_key x)))   ;; a program KEYWORD (UP1 A1)
          (wasm/when (wasm/= tk 1667787878) (wasm/return (ch_key x)))   ;; a CHAR (UP1 A1)
          (wasm/when (wasm/= tk 544366966) (wasm/return (var_key x)))   ;; a VAR (UP1 A5)
+         (wasm/when (binp x) (wasm/return (bin_key x)))   ;; a BINARY, by its bytes ($bin_key)
          (wasm/when (kernel/string_is_string x)
            (wasm/set! span (kernel/string_canonical_span x))
            ;; B1 round 3: a TXT1 text keys apart from the symbol of its bytes ($txt1_key: [1][0x03][text])
@@ -10595,7 +10596,9 @@
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u p) 6) (wasm/> n 1))   ;; a VAR's ($var_key, UP1 A5)
                (wasm/return (var_of (wasm/+ p 1) (wasm/- n 1) 0)))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u p) 7) (wasm/= n 5))   ;; an IDENTITY key's ($ident_key)
-               (wasm/return (wasm/i32-load (wasm/+ p 1)))))
+               (wasm/return (wasm/i32-load (wasm/+ p 1))))
+             (wasm/when (wasm/= (wasm/i32-load8-u p) 8)   ;; a BINARY's ($bin_key)
+               (wasm/return (bin_of_key p n))))
            ;; B1 round 3: an unescaped 0x01-led key is a symbol's (a TXT1 text's is escaped, read back by the 0x03 arm)
            (wasm/return (txt1_clear (leaf_of_buf p n))))
          (wasm/when (wasm/= kind 3)
@@ -22080,6 +22083,7 @@
        (wasm/when (pchp a) (wasm/return (ch_key a)))   ;; a CHAR (UP1 A1)
        (wasm/when (varp a) (wasm/return (var_key a)))  ;; a VAR (UP1 A5)
        (wasm/when (xkind a) (wasm/return (xnum_key a)))   ;; an EXACT number (UP1 A2)
+       (wasm/when (binp a) (wasm/return (bin_key a)))   ;; a BINARY, by its bytes, as $k7tokey ($bin_key)
        (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a (wasm/shl (wasm/memory-size) 16)))
          (wasm/when (wasm/= (wasm/i32-load a) -151587082) (wasm/return (num_key a))))   ;; a FLOAT64 ($num_key, UP1 A2 slice 4)
        (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (ident_key a)))   ;; by its identity, as $k7tokey (UP1 finish 9)
@@ -25647,16 +25651,16 @@
          (wasm/when (wasm/<u n 1950) (wasm/return 0))
          (wasm/set! c (wasm/i32-load8-u p))
          (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))))
+                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))))
      ;; a STRING's text [p, p+n) as a map KEY: [1][text] — or [1][0x03][text] when the text leads with ':' (a keyword's
-     ;; key spells that), 0x04 (a char's, $ch_key), 0x05 (a var's, $var_key — UP1 A5) or 0x03 (this escape); $k7_fromkey
-     ;; reads each back
+     ;; key spells that), 0x04 (a char's, $ch_key), 0x05 (a var's, $var_key — UP1 A5), 0x07 (an identity's, $ident_key),
+     ;; 0x08 (a binary's, $bin_key) or 0x03 (this escape); $k7_fromkey reads each back
      (wasm/defn- str_key [p n]
        (wasm/let [c 0 s 0 r 0]
          (wasm/when (wasm/> n 0)
            (wasm/set! c (wasm/i32-load8-u p))
            (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                                   (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))
+                                   (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))
              (wasm/set! s (alloc_sized (wasm/+ n 1)))
              (wasm/i32-store8 s 3)
              (wasm/memory-copy (wasm/+ s 1) p n)
@@ -92380,7 +92384,7 @@
          (wasm/when (wasm/<u n 8192) (wasm/return 0))
          (wasm/set! c (wasm/i32-load8-u p))
          (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))))
+                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))))
      ;; pscr_scan(B, p, n) → slot address | -1 (miss) | 2 (deopt): the one scan
      ;; text (Landing C, W5 §2.1.1), shared by tier 1 (over the canonical key
      ;; in CANON) and by the window rows (over raw window bytes). The hash,
@@ -92784,7 +92788,7 @@
          (wasm/when (wasm/> n 0)
            (wasm/set! c (wasm/i32-load8-u p))
            (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                                    (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))
+                                    (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))
              (wasm/return (cbox_i32 2))))
          (cbox_i32 (pscr_scan B p n))))
      ;; ld64 [tab slot i] → the slot's field i as a Long (Landing C, W5
@@ -92835,7 +92839,7 @@
            (wasm/when (wasm/> n 0)
              (wasm/set! c (wasm/i32-load8-u p))
              (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))
+                                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))
                (wasm/br exit)))
            (wasm/set! r (pscr_scan B p n))
            (wasm/when (wasm/= r 2) (wasm/br exit))
@@ -94518,6 +94522,33 @@
          (pcall1 f x)))
      (wasm/defn ptc_call2 {:export "prog:vs.core/rt-ptc-call2"} [name x a] (pcall2 (ptc_fn name x) x a))
      (wasm/defn ptc_call3 {:export "prog:vs.core/rt-ptc-call3"} [name x a b] (pcall3 (ptc_fn name x) x a b))
+     ;; ── THE BINARY KEY (docs/binary-native.md §7's named gap, closed 2026-12-05): a binary as a map or set KEY keys by
+     ;; its bytes, as `=` (bin_eq) and `hash` read it — [1][0x08][its bytes], a string-kind key so led keys apart from
+     ;; every text ($str_key escapes a 0x08-led text), read back by $k7_fromkey's 0x08 arm as a fresh binary of those
+     ;; bytes. MEASURED before (valuescript c1a5c28be): it fell through $k7tokey to $ident_key, so
+     ;; `(get {(binary "abcdef") 1} (binary "abc" "def"))` answered nil while `=` and `hash` agreed; vs.merkle's HAMT
+     ;; walk matches two sides' entries by their key leaves (rt-block-text-bin: binaries) in a map, so an entry one new
+     ;; key pushed a level down read as changed — diff-paths named it beside the new key (14 of 39 sizes of a string-keyed
+     ;; map), and aegis's gate refused a chat write :claim/extra-change on an earlier write's [:aegis :spent n]
+     ;; (atom.broker CHAT01 2026-12-05). A key's bytes sit inline in a HAMT node, which ends at 1,950 canonical bytes
+     ;; ($txt1_key's line): a binary of 1,949 bytes or more keeps its identity key — named, not closed here (no kernel
+     ;; content image of a binary block exists for $pg_tkr to address it by).
+     (wasm/defn- bin_key [x]
+       (wasm/let [n 0 s 0 r 0]
+         (wasm/set! n (wasm/i32-load x :offset 16))
+         (wasm/when (wasm/>=u n 1949) (wasm/return (ident_key x)))
+         (wasm/set! s (alloc_sized (wasm/+ n 1)))
+         (wasm/i32-store8 s 8)
+         (wasm/memory-copy (wasm/+ s 1) (wasm/+ x 24) n)
+         (wasm/set! r (kernel/tks s (wasm/+ n 1)))
+         (free_sized s (wasm/+ n 1))
+         r))
+     ;; the binary a 0x08-led key names: its bytes past the tag (p, n: the key's text)
+     (wasm/defn- bin_of_key [p n]
+       (wasm/let [r 0]
+         (wasm/set! r (bin_new (wasm/- n 1)))
+         (wasm/memory-copy (wasm/+ r 24) (wasm/+ p 1) (wasm/- n 1))
+         r))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

@@ -26,10 +26,26 @@
   (is (= (binary) (binary ""))))
 
 (deftest b1-binary-hash-by-content
-  ;; a binary as a map or set KEY keys by identity until its key arm lands (docs/binary-native.md §7, the gaps)
   (is (= (hash (binary "AB")) (hash (binary "A" "B"))))
   (is (= (hash (binary "AB")) (hash (binary 65 66))))
   (is (not= (hash (binary "AB")) (hash "AB"))))
+
+(deftest b1-binary-key-by-content
+  ;; program-runtime $bin_key (2026-12-05): a binary as a map or set KEY keys by its bytes, apart from every text.
+  ;; MEASURED before (valuescript c1a5c28be): it keyed by identity, so the first `get` answered nil
+  (is (= 1 (get {(binary "abcdef") 1} (binary "abc" "def"))))
+  (is (contains? #{(binary 1 2 3)} (binary 1 2 3)))
+  (is (= 1 (count (conj #{(binary "x")} (binary "x")))))
+  (is (= 2 (count {(binary "AB") 1 "AB" 2})) "a binary and the text of its bytes are two keys")
+  (is (nil? (get {"AB" 1} (binary "AB"))))
+  (is (nil? (get {(binary "AB") 1} "AB")))
+  (let [k (first (keys {(binary 0 255 8) :v}))]
+    (is (binary? k) "keys answers a binary")
+    (is (= (binary 0 255 8) k)))
+  (let [t (str (char 8) "abc")]
+    (is (= 1 (get {t 1} t)) "a text led by the binary key's tag byte keys as text")
+    (is (string? (first (keys {t 1})))))
+  (is (= 0 (get (assoc (into {} (map (fn [i] [(binary i) i])) (range 40)) (binary 0) 0) (binary 0)))))
 
 (deftest b1-binary-signed-bytes
   (let [b (binary "é€")]

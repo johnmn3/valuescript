@@ -320,8 +320,10 @@ On image `35e268ee607ca807` (`VALUESCRIPT_PATH`, `vs test`):
 | `string_units_pairing`, `host_interop_g13`                                               | 1 red each | the byte view's `(.indexOf "héllo" "l")` answers 2 for 3 — red on the shipped pair too (re-derived), not B1's                                                                                                                                                                                                      |
 | `native_reduce_test`                                                                     | WALLED     | `run: form 155 quot` in `realisation-counts` (`sequence` / `map` / `range`, no string); on the shipped pair, with and without the core, it runs. No record B1 changed names `quot`; unattributed — the probe carries the rebuilt kernel `cc4bbbed` and the branch's records, so the split needs a probe without B1 |
 
-**Gaps, named.** A binary as a map or set key keys by identity (`$k7tokey`'s fall-through; its key arm and `$k7_fromkey`'s
-read-back land with B4's codec). `(str binary)` renders `#object[]` and `pr-str` has no `#bytes` form (B6). `bytes`,
+**Gaps, named.** A binary as a map or set key keys by its bytes since 2026-12-05 (`$bin_key`: `[1][0x08][bytes]`, read
+back by `$k7_fromkey`'s 0x08 arm; `test/vs/b1_binary_test.vs` b1-binary-key-by-content) — except one of 1,949 bytes or
+more, which keeps its identity key (a HAMT node's inline key ends there, and no kernel content image of a binary block
+exists for `$pg_tkr`). `(str binary)` renders `#object[]` and `pr-str` has no `#bytes` form (B6). `bytes`,
 `byte`, the host byte methods and every `{:vs/lang true}` caller keep the byte view (B6). The surrogate join covers
 `str` (2-8 parts), `apply str` and every concatenation through `$scat` / `$scatn` / `$pstr_all`; `clojure.string/join`,
 a StringBuilder and `format` copy verbatim, so a pair split by them reads as two lone halves. Shape for B2: a binary's
