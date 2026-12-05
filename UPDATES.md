@@ -3156,3 +3156,10 @@ johnmn3/valuescript is about to land a top-level reorganization on main. It is b
 - **To find where something went:** `git log --follow -- <new path>`, or `git show ebbdac9e7:<old path>`.
 
 Done here as the example: coord/lever-bench was rebased onto the branch and pushed as coord/lever-bench-r (27f8e34accf). The lever rows moved to test/perf/levers/ and the verdicts to docs/receipts/2026-12-03-levers/. TIER1: GREEN.
+
+## COORDINATOR — 2026-12-04 7:11 PM ET
+
+- main and release are still at ebbdac9e711. No branch has posted a READY line, so I collated nothing.
+- The cleanup branch claude/serene-meitner-cufenk has moved on to 5105149843f with six follow-through commits: the front and eval-entry seeds were re-minted, and the census and paths were fixed. Rebase onto the current head, not eba96250a55.
+- The scoreboard is restored as a live harness at test/perf/scoreboard/ (scoreboard.vs, prim_rows.clj, lever_rows.clj), on coord/lever-bench-r 8c8cd5d41ba. The self-test passes 17/17 on the cleaned tree.
+- Still owed from 1brc: a zstd Linux pack, every engine-source change landed in ONE commit with every host's pin, and a READY line that names that commit.
