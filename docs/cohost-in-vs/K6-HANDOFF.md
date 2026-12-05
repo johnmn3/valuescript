@@ -45,7 +45,15 @@ Sites that change meaning (measured over the 463, 186,399 lines): `(count ` 3,41
 read chars; `/` of ints is a ratio; longs overflow by throwing; `(= 1 1.0)` false; `(str 1.0)` "1.0"; bit ops 64-bit.
 Rules per site:
 - a byte string (file bytes, wasm, LEB, records, names) or a byte offset: `(.-length s)`, `(.slice s a b)`,
-  `(.indexOf s x)`, `.charCodeAt` — byte-exact under either core. A collection's `count` stays.
+  `.charCodeAt` — byte-exact under either core. `.indexOf`, `.lastIndexOf` and `.substring` index CHARS (MEASURED
+  during the port; this line said otherwise before): a byte search is `(__vs-rt-str-find s pat from)` (a byte index,
+  nil when absent). A collection's `count` stays.
+- core.clj names whose contract is NOT the language's (MEASURED during the port; THE DEFAULT CORE refers them into
+  every source): `make-array` (wants a class), `aget`/`aset`/`alength`/`aclone` (reflective), `bytes` (a cast),
+  `byte`/`char`/`int`/`long`/`double` (checked casts), `hash` (hasheq), `read-string`, `format`, `into-array`,
+  `object-array`, `int-array`, `double-array`. Where the language's behavior is meant, call it qualified:
+  `vs.core/make-array`, `vs.core/aget`, `vs.core/aset`, `vs.core/bytes`, `vs.core/byte`, `vs.core/hash`,
+  `vs.core/read-string`.
 - `/` meaning a double: `(/ (double a) b)`; meaning floor: `quot`.
 - 32-bit wraparound arithmetic (hashes: FNV, sha256, xxh): `unchecked-*` + `(bit-and … 0xffffffff)`; a shift whose
   32-bit meaning matters: mask explicitly.
