@@ -14,7 +14,23 @@ public final class SisterProbe {
     static final Object lock = new Object();
     static boolean ready;
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
+        try {
+            run();
+        } catch (Throwable t) {
+            System.out.println("PROBE FAIL threw " + t);
+            t.printStackTrace(System.out);
+            System.out.flush();
+            System.exit(1);
+        }
+    }
+
+    static void run() throws Exception {
+        // 0. the process environment: the host's announcement reaches System.getenv
+        String ops = System.getenv("VS_HOST_OPS");
+        check("System.getenv sees the host's announcement (VS_HOST_OPS=" + ops + ")", ops != null && ops.contains("net"));
+        check("System.getenv() lists it", ops != null && ops.equals(System.getenv().get("VS_HOST_OPS")));
+
         // 1. two threads sleeping interleave by their deadlines
         Thread a = new Thread(() -> { nap(30); mark("a"); });
         Thread b = new Thread(() -> { nap(10); mark("b"); });
@@ -47,6 +63,37 @@ public final class SisterProbe {
         }
         waiter.join();
         check("wait/notify hands off (order " + order + ")", order.toString().equals("baw"));
+
+        // 2b. an interrupted wait throws holding its monitor; the same thread's next wait ends normally (no stale throw)
+        Object ilock = new Object();
+        String[] seen = new String[1];
+        Thread iw = new Thread(() -> {
+            StringBuilder s = new StringBuilder();
+            try {
+                synchronized (ilock) {
+                    ilock.wait();
+                }
+            } catch (InterruptedException e) {
+                s.append("interrupted;");
+            } finally {
+                s.append(Thread.holdsLock(ilock) ? "held-after;" : "free-after;");
+            }
+            try {
+                synchronized (ilock) {
+                    ilock.wait(5);
+                    s.append(Thread.holdsLock(ilock) ? "timed-held" : "timed-free");
+                }
+            } catch (InterruptedException e) {
+                s.append("stale-interrupt");
+            }
+            seen[0] = s.toString();
+        });
+        iw.start();
+        nap(5);
+        iw.interrupt();
+        iw.join();
+        check("an interrupted wait, then a timed wait (" + seen[0] + ")",
+                "interrupted;free-after;timed-held".equals(seen[0]));
 
         // 3. an echo server thread and a client: a real TCP round trip through the host
         ServerSocket server = new ServerSocket(0);

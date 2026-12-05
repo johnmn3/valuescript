@@ -9,6 +9,8 @@
 #include <poll.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
 
 static inline int32_t vs_bridge_send(void *buf, int32_t len) {
@@ -35,5 +37,30 @@ static inline int32_t vs_bridge_poll(int64_t timeout_ms) {
 static inline int32_t vs_bridge_read(void *buf, int32_t max) {
   ssize_t n = read(0, buf, (size_t) max);
   return n < 0 ? -1 : (int32_t) n;
+}
+/* System.getenv on the sister (TSystem): the value of name into buf (up to max), its full length; -1 when unset */
+static inline int32_t vs_env_get(void *name, void *buf, int32_t max) {
+  const char *v = getenv((const char *) name);
+  if (!v) return -1;
+  size_t n = strlen(v);
+  memcpy(buf, v, n < (size_t) max ? n : (size_t) max);
+  return (int32_t) n;
+}
+
+/* System.getenv(): environ[i] ("K=V") into buf (up to max), its full length; -1 past the end */
+extern char **environ;
+static inline int32_t vs_env_at(int32_t i, void *buf, int32_t max) {
+  for (int32_t k = 0; k < i; k++) if (!environ || !environ[k]) return -1;
+  if (!environ || !environ[i]) return -1;
+  size_t n = strlen(environ[i]);
+  memcpy(buf, environ[i], n < (size_t) max ? n : (size_t) max);
+  return (int32_t) n;
+}
+
+/* System.exit / Runtime.exit on the sister: flush, then end the process with status */
+static inline void vs_exit(int32_t status) {
+  fflush(stdout);
+  fflush(stderr);
+  exit(status);
 }
 #endif

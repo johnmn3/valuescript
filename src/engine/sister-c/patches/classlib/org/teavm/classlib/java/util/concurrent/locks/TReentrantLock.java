@@ -26,11 +26,7 @@ public class TReentrantLock implements java.util.concurrent.locks.Lock, java.io.
         synchronized (this) {
             Thread me = Thread.currentThread();
             while (owner != null && owner != me) {
-                try {
-                    wait();
-                } catch (InterruptedException e) {
-                    interrupted = true;
-                }
+                interrupted |= TReentrantReadWriteLock.waitQuiet(this);
             }
             owner = me;
             holds++;
@@ -150,11 +146,7 @@ public class TReentrantLock implements java.util.concurrent.locks.Lock, java.io.
                     waiters.remove(flag);
                     boolean intr = false;
                     while (l.owner != null) {
-                        try {
-                            l.wait();
-                        } catch (InterruptedException e) {
-                            intr = true;
-                        }
+                        intr |= TReentrantReadWriteLock.waitQuiet(l);
                     }
                     l.owner = me;
                     l.holds = saved;

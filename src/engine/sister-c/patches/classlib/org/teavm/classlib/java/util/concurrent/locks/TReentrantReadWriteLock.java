@@ -68,6 +68,41 @@ public class TReentrantReadWriteLock implements java.util.concurrent.locks.ReadW
         return true;
     }
 
+    /**
+     * One wait on m's monitor (held by the caller): true when it ended by an interrupt. The catch lives here, alone,
+     * because TeaVM 0.14.1's C target gave a caught exception and a boolean flag of one loop the same int32 local.
+     */
+    static boolean waitQuiet(Object m) {
+        try {
+            m.wait();
+            return false;
+        } catch (InterruptedException e) {
+            return true;
+        }
+    }
+
+    /** lock() of the read lock: waits through interrupts, then re-asserts one */
+    synchronized void readAcquire() {
+        boolean intr = false;
+        while (!readTry()) {
+            intr |= waitQuiet(this);
+        }
+        if (intr) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    /** lock() of the write lock: waits through interrupts, then re-asserts one */
+    synchronized void writeAcquire() {
+        boolean intr = false;
+        while (!writeTry()) {
+            intr |= waitQuiet(this);
+        }
+        if (intr) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
     synchronized void readUnlock() {
         Thread me = Thread.currentThread();
         Integer n = readers.get(me);
@@ -170,11 +205,7 @@ public class TReentrantReadWriteLock implements java.util.concurrent.locks.ReadW
                     waiters.remove(flag);
                     boolean intr = false;
                     while (rw.writer != null || rw.readCount > 0) {
-                        try {
-                            rw.wait();
-                        } catch (InterruptedException e) {
-                            intr = true;
-                        }
+                        intr |= waitQuiet(rw);
                     }
                     rw.writer = me;
                     rw.writeHolds = saved;
@@ -259,18 +290,7 @@ public class TReentrantReadWriteLock implements java.util.concurrent.locks.ReadW
 
         @Override
         public void lock() {
-            boolean interrupted = false;
-            while (true) {
-                try {
-                    rw.readWait(0);
-                    break;
-                } catch (InterruptedException e) {
-                    interrupted = true;
-                }
-            }
-            if (interrupted) {
-                Thread.currentThread().interrupt();
-            }
+            rw.readAcquire();
         }
 
         @Override
@@ -308,18 +328,7 @@ public class TReentrantReadWriteLock implements java.util.concurrent.locks.ReadW
 
         @Override
         public void lock() {
-            boolean interrupted = false;
-            while (true) {
-                try {
-                    rw.writeWait(0);
-                    break;
-                } catch (InterruptedException e) {
-                    interrupted = true;
-                }
-            }
-            if (interrupted) {
-                Thread.currentThread().interrupt();
-            }
+            rw.writeAcquire();
         }
 
         @Override

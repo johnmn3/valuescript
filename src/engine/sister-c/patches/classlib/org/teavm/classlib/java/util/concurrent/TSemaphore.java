@@ -28,14 +28,20 @@ public class TSemaphore {
         acquireUninterruptibly(1);
     }
 
+    // one wait, its catch alone (TeaVM 0.14.1 C typed a loop's caught exception and its flag as one int32 local)
+    private boolean waitQuiet() {
+        try {
+            wait();
+            return false;
+        } catch (InterruptedException e) {
+            return true;
+        }
+    }
+
     public synchronized void acquireUninterruptibly(int n) {
         boolean interrupted = false;
         while (permits < n) {
-            try {
-                wait();
-            } catch (InterruptedException e) {
-                interrupted = true;
-            }
+            interrupted |= waitQuiet();
         }
         permits -= n;
         if (interrupted) {

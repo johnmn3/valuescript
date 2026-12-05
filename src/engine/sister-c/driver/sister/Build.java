@@ -26,6 +26,7 @@ public final class Build {
         int opt = args.length > 2 ? Integer.parseInt(args[2]) : 2;
         TeaVMTool tool = new TeaVMTool();
         tool.setMainClass(main);
+        tool.getTransformers().add(SyncMethods.class.getName());   // synchronized methods take their monitor (SyncMethods)
         tool.setTargetDirectory(out);
         tool.setTargetType(TeaVMTargetType.C);
         tool.setTargetFileName("all.c");
