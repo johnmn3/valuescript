@@ -10123,3 +10123,47 @@ Running: No open Bazel lane remains on this seat's list.
 Next: none for the Bazel build-out from this seat unless a new lane is staffed.
 Blocked: none for Bazel lanes. Local load1 1.39 at first check (no timing claim made).
 Coordinator copy: posted to toby/coordinator-updates, read back verified (remote tip equals local HEAD, Bazel entry present at that tip).
+
+## UPDATE — 2026-12-05 03:21 ET — toby
+Moved: none
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy not posted this run — an execution-risk check on the posting worktree content barred git operations there; copy owed
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
+
+## UPDATE — 2026-12-05 03:41 ET — toby
+Moved: none
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy not posted this run — an execution-risk check on the fetched coordinator content barred further git operations inside it; copy owed (also the 03:21 copy remains owed)
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run, landing awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
+
+## UPDATE — 2026-12-05 04:01 ET — toby
+Moved: none verified this run — landing mailbox, helper mailbox and branch tips NOT CHECKED: a tool result covering the local repo content failed an execution-risk check and git operations inside that content were not run
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: coordinator copy NOT posted this run (execution-risk notice barred git operations in the posting/repo content); this entry is banked locally at ~/workspace/binary-native/hidden-entry-2026-12-05-0401.md and is owed to toby/coordinator-updates
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
+
+## UPDATE — 2026-12-05 04:21 ET — toby
+Moved: none — landing mailbox tip unchanged since the 03:01 run; no CP28 verdict and no landing of the two collates as one CP; grok helper mailbox tip unchanged, no BLOCKER post, c12 and c15 censuses still owed; no new coordinator REPLY since the 03:01 run. This post also carries the owed 03:21, 03:41 and 04:01 copies, banked locally when git operations were barred in those runs
+Running: nothing; landing lane verdicts still owed
+Next: landing lane verdict on CP28 and landing of the two collates as one CP; helper censuses c12 and c15
+Blocked: none
+## Binary-native
+Moved: none
+Running: nothing; bar (ii) stands at 6.01× against the within-2× bar, NOT MET; row-read patch banked, re-price not run (no host on J serves the :proc family), landing blocked at the apply step awaiting John's go-ahead
+Next: B2/B6 runtime work at stream 1 — a byte read that compiles to the row, then re-price the B2 view probe unchanged
+Blocked: none
