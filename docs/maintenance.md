@@ -245,9 +245,12 @@ were added (`1a087f20d48`) and the same change list built again.
 - `retire_stride`: under THE TALLY a scope keeps every value handed out in it, so both swaps in the deftest's scope
   kept v1. Each swap runs in an iteration's scope.
 - `lazy_throw_restore_race`: off the mesh a future runs when it is made, so the first spun 100,000,000 rounds for a
-  gate only the second moves. The spin is capped off the mesh.
+  gate only the second moves. The spin is capped off the mesh. NOT YET PASSING: the re-run on `fedb195d8906a697` gets past the spin and then
+  walls, `No implementation of method: :-entry of protocol: #'eve.thread.future/IFuture found for class:
+  clojure.lang.LazySeq` (the deftest passes `realized?` as a value to `every?`). Open; not traced.
 - `memstat`: a 32-slot vector leaf is class 12's since the slot narrowed (3,200 B, 164 blocks measured), not class 14's.
-- `meter_schedule`: the encoder writes `memory.grow` (`0x40`) itself since its kernel arms; the test asserted it absent.
+- `meter_schedule`: the encoder writes `memory.grow` (`0x40`) itself since its kernel arms; the test asserted it absent. NOT YET SEEN PASSING: on `fedb195d8906a697` its run hits the suite's run
+  bound under `--jobs 3`. Open until a run alone answers.
 - `def_elision_world`: it calls `eval`, so its namespace is REPL mode. It goes from WALLED to FAIL 7/2, its two
   runtime bars (Open, below).
 - Fifteen files expected what the language or Clojure had moved past: eight in `8d439024295` (CAS by identity, D75;
