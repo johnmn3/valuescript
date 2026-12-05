@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 20180566,
-  "sha256": "1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f",
+  "bytes": 20180798,
+  "sha256": "a5fbd23ddb5ffa629c6b11c805d4bcac19a67c867c46db9ef3a4d27d77276ae0",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 30713
+    "published": 30715
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "6956ef20d99eba03be314a06a257486a262452e21ae7af5dd7ca92ca5825687d",
+    "sha256": "be788093a4309f7f6b4fc8692a4dfdcf267b5a38fc4f8aa98adb2b159163bd80",
     "rows": 10440,
     "bytes": 545376,
     "sigSourceDefault": 7085
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "1aa19453c4d2f77db1243a87b0d58a4ab6d8421228a28d6d4133650b97c068ac"
+    "sha256": "7aad6e40d7359a274a7c762693429ccceb5d2c47d2174c831f6ee9142344c411"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -7373,7 +7373,7 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "caf835dd2",
+    "sourceCommit": "97289c840",
     "corpus": {
       "vs/src/vs/reader.vs": "1a509011c5b63182300df1468e869fab1c4d989c832ee5c7a2f3eec1fec53281",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
@@ -7390,10 +7390,10 @@
       "vs/src/vs/wasm/encode.vs": "73f8f06cbf7d0ba66193ec6d21e1c2fe9738665108248e2e4d9c72d06790d78b"
     },
     "template": {
-      "sha256": "b9c30cfb95a1213f26fe3a4c5c4e94eec7c1a195b4adec6c92bf2ebf44ef94db",
-      "bytes": 1893736,
+      "sha256": "908c6389db22d83229db93dee0fc52c8917fa68a93831e72c129554c639f6218",
+      "bytes": 1893939,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25"
+      "wasSha256": "1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f"
     },
     "method": "by-form",
     "records": 8019,

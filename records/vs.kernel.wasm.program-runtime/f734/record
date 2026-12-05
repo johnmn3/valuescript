@@ -6,4 +6,4 @@ module kbody k1.body sha256:029fba6cbd97e7138a99fbb77f5bb4e25c4ae1e2634249dff7f6
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:runtime.box-nil"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f
