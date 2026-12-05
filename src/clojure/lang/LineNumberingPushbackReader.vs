@@ -1,7 +1,7 @@
 (ns clojure.lang.LineNumberingPushbackReader
   "clojure.lang.LineNumberingPushbackReader — Clojure's reader for *in* and the REPL (UP1 A6b; Clojure 1.12's): a
    PushbackReader (pushback size 1) over a java.io.LineNumberReader, tracking the line (1-based), the column and
-   whether the next character starts a line. State: PushbackReader's keys and :at-start :prev :col." {:vs/lang true}
+   whether the next character starts a line. State: PushbackReader's keys and :at-start :prev :col."
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.PushbackReader :as pr]

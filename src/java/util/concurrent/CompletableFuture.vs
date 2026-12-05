@@ -13,7 +13,7 @@
    the same way; completeExceptionally stores its argument as given. join throws the stored CompletionException
    (wrapping a raw one), get throws ExecutionException with the underlying cause, a cancelled future throws
    CancellationException from both; exceptionally / handle / whenComplete see the stored exception.
-   {:vs-type \"java.util.concurrent.CompletableFuture\" :state <atom> :vs-deref <thunk>} — deref is get's." {:vs/lang true}
+   {:vs-type \"java.util.concurrent.CompletableFuture\" :state <atom> :vs-deref <thunk>} — deref is get's."
   (:require [vs.interop :as i]
             [Thread :as arm]
             [java.util.AbstractCollection :as ac]
@@ -261,7 +261,7 @@
 
 (defn -to-string [cf]
   (let [st (-st cf) n (count (get st :deps))]
-    (str "java.util.concurrent.CompletableFuture@" (hash (get cf :state))
+    (str "java.util.concurrent.CompletableFuture@" (vs.core/hash (get cf :state))
          (cond (= (get st :status) :done) "[Completed normally]"
                (= (get st :status) :pending) (if (= n 0) "[Incomplete]" (str "[Not completed, " n " dependents]"))
                :else (str "[Completed exceptionally: " (ft/-throwable-text (get st :error)) "]")))))

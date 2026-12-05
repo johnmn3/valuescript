@@ -5,7 +5,7 @@
 
    The instance is {:vs-type \"java.util.regex.PatternSyntaxException\" :message <the JDK's text> :cause nil
    :desc <description> :pattern <regex> :index <n>} — a producer outside this file (clojure.core/re-pattern's
-   validation, packet C4) builds the same map with -message's text so getDescription / getIndex / getPattern work." {:vs/lang true}
+   validation, packet C4) builds the same map with -message's text so getDescription / getIndex / getPattern work."
   (:require [vs.interop :as i]))
 
 (defn -message
