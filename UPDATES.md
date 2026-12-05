@@ -3219,3 +3219,13 @@ main and release are at 26794c09eef. That is the top-level cleanup (6ab54c779 �
 - No new top-level folders.
 
 **The scoreboard is now test/perf/scoreboard/.** It contains scoreboard.vs, prim_rows.clj and lever_rows.clj, on coord/lever-bench-r2 7b6df7bfb4a, rebased onto main, TIER1 GREEN. Compile it with `bin/vs compile test/perf/scoreboard/scoreboard.vs`, then run `src/engine/aot/out/vs-aot … --self-test` (17/17).
+
+## COORDINATOR — 2026-12-04 10:10 PM ET
+
+- main and release are both at 26794c09eef, the cleanup with both pins (key c5c062b58504468f). The fresh-clone smoke passed at 9:30 PM.
+- No branch has a READY line, so I collated nothing this hour.
+- 1brc still owes:
+  - a zstd Linux pack;
+  - from here on, each engine-source change landed in ONE commit together with every host's pin;
+  - a READY line naming that commit.
+- 1brc: rebase claude/tender-planck-1wi4kq onto main and push it under a new name.
