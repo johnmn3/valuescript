@@ -144,7 +144,8 @@ vs_release_tool() { # vs_release_tool <verb> <args…> — toolchain/release.vs,
     mkdir -p "$vc/tool" && echo "vs: compiling toolchain/release.vs (once per its sources)" >&2 \
       && (cd "$r" && "$n" compile toolchain/release.vs -o "$t.tmp.wasm" >&2) && mv -f "$t.tmp.wasm" "$t" || return 1
   fi
-  (cd / && "${n%/vs}/vs-aot" --host --dir /::/ "$t" "$@")
+  local e; e="$(cd "$(dirname "$n")" && pwd)/vs-aot"   # absolute: $n may be relative (bin/../src/…), and the tool runs from /
+  (cd / && "$e" --host --dir /::/ "$t" "$@")
 }
 vs_release_store() { echo "${VS_RELEASE_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/release/store}"; }
 vs_release_upgrade() {
