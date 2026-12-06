@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3mulp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:58e7c28b971c39c70079677cce09cf76f7be4fb695a27d057bf80fd190918afa 79
-module kbody k1.body sha256:416c3dea45a972f3c895282f00c45079004b72937edbfbc4cf332bb7bbc4c299 13 mode=k1
+module kbody k1.body sha256:cd5b437d93c5c6f2e94253be42819c6e8b39fb9fc6ef143e59093baa5ade7c41 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-mulp/2"
 layout kernel
-minter c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

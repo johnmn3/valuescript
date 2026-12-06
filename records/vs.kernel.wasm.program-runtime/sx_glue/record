@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sx_glue
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a9bb386596896d4dc07cf71fe5ff0c73f7bec5247549ec4ea1824b3b39019073 274
-module kbody k1.body sha256:b24b0de89b300171093d14416dd0f2c4a54e6480fbecd16ae7f2f7fe6eb8c0b0 65 mode=k1
+module kbody k1.body sha256:bd7ec3238ceae4fab5b8fdffdce776ba1993905b4d4874411cb6bfdd1b7ebc42 65 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

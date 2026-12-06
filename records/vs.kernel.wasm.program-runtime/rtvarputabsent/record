@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtvarputabsent
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:d71908274b7fd4803d6737182f3cbfb6f66446dbbd950a90b343326aa251d3c4 124
-module kbody k1.body sha256:e9a7adb7a89fb0832d81a66b5d115aabbd1453f38f084bb7faceb33e8eeb3576 12 mode=k1
+module kbody k1.body sha256:6fd14d133e3bb2f462f66237c989198eea7dd48cf9e696838314bfd8e75e3d35 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-var-put-absent!"
 layout kernel
-minter c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

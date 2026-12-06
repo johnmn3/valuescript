@@ -1324,6 +1324,34 @@
          (wasm/when (wasm/zero? r) (wasm/return x))
          (lt_put x (locr_with_macro r (wasm/if (kernel/string_is_string name) name 0)))
          x))
+     ;; vs.analyzer/rt-loc-unplace [x] -> x: x and every collection form inside it left with no record. A user macro
+     ;; expands by its loaded fn, its value printed and read back as a form (vs.analyzer/mx-call-loaded); that read placed
+     ;; each collection form at its line and column in the PRINTED text, which the table took for the compiled file's, so
+     ;; rt-loc-macro kept that place and named no macro. MEASURED before (2026-12-05, vs-wasm-leg self-test step 15 through
+     ;; THE SESSION: um.vs `(defmacro inc2 [x] `(+ ~x 2))` · `(defn f [n] (inc2 n))`): user/f's module carried one mark,
+     ;; um.vs:1:1-1:21 — `(clojure.core/+ n 2)`, the printed expansion, is 20 bytes — and no macro name, where the
+     ;; breadcrumb is um.vs:5:3 inc2. Unplaced, rt-loc-macro places the expansion where the call was, naming the macro; a
+     ;; form inside it with no record maps to the one enclosing it. Nothing when the table is off
+     (wasm/defn- loc_unplace {:return :none} [x d]
+       (wasm/let [n 0 i 0 y 0]
+         (wasm/when (wasm/> d 4096) (wasm/return))
+         (wasm/when (wasm/<=u x 65535) (wasm/return))
+         (wasm/when (wasm/>u (wasm/+ x 24) (wasm/shl (wasm/memory-size) 16)) (wasm/return))
+         (wasm/when (wasm/zero? (is_form_blk x)) (wasm/return))
+         (wasm/when (lt_raw x) (lt_set x 0))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+         (wasm/set! i 0)
+         (wasm/block d0
+           (wasm/loop L
+             (wasm/br-if d0 (wasm/>=u i n))
+             (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))))
+             (loc_unplace y (wasm/+ d 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))))
+     (wasm/defn rtlocunplace {:export "prog:vs.analyzer/rt-loc-unplace"} [x]
+       (wasm/when (wasm/zero? (loc_on)) (wasm/return x))
+       (loc_unplace x 0)
+       x)
      ;; THE MACRO EDGE (model-migration Act 3, U3.1). vs.analyzer/rt-macro-edge [name] -> nil: a macro expansion's
      ;; dependency — the definition that wrote it, `ns/name` (a user macro's own def; a built-in's expander in vs.macros,
      ;; vs.analyzer/apply-macro) — pushed on the dependency record THE SESSION armed for the form being analyzed (the
