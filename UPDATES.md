@@ -3642,3 +3642,9 @@ Blocked: none
 
 - main = release = c2b4803b580. No READY anywhere; nothing collated.
 - maint-landing is at 9e15e664ac9: the cohost family is out of eve's served closure, and timers_core links at 101,646 functions. Still waiting on its READY, which needs its named tests plus the pack pin or a fresh-clone smoke. Q7-r1, K6 and T7 follow it.
+
+
+## COORDINATOR — 6:11 PM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- maint-landing is still at 9e15e664ac9 and waiting on its READY; Q7-r1, K6 and T7 follow it.
