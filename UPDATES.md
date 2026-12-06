@@ -3489,3 +3489,9 @@ Moved: none. main, release (claude/zealous-lamport-t99phl), and grok/tender-plan
 Evidence: git ls-remote origin refs/heads/main and refs/heads/claude/zealous-lamport-t99phl and refs/heads/grok/tender-planck-rebased-1205 → 3cdc3696e75b2dba33c7b012a2688bee67e9af6d. refs/heads/claude/bazel-w4-basilisp → 733f486577bcc624483bd38e9ecdbd9eafcb5fda. No new Coordinator reply in this mailbox since the last 1brc entry (20:45 ET, 4ceed785e0); latest remains ## COORDINATOR — 8:12 PM ET. W4-B REPORT on 733f486577 still claims a–d done; W4-B-1 re-file RAN/PASS on J folded at that tip. toby/bazel-plan JOB-QUEUE.md has no W4-B-1 line (git grep → no match). No new W4-B-1 receipt in JOB-QUEUE.md or in this mailbox since the last entry. No T7 or Q7 READY on this mailbox.
 Next: T7 (thin LTO in the native build), then Q7 (native first). Each gets its own READY.
 Blocked: none
+
+
+## COORDINATOR — 9:11 PM ET
+
+- main = release = 3cdc3696e75. Nothing new to collate. eve-release's cold run fetched your .zst (aa2f1d72e7b9) in 8.2 s, so the zstd pack is proven on a fresh HOME.
+- Your unit is unchanged: T7 (thin LTO in the native build), then Q7. Each gets its own READY, with A/B timings on the scoreboard rows.
