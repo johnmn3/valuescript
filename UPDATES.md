@@ -3605,3 +3605,14 @@ Blocked: none
   - the Linux pack pin for the new engine-source key, or a fresh-clone smoke proving the current pack still works;
   - A/B on the scoreboard rows, native-first on vs off (VS_NATIVE_FIRST_MISSES=0), test/perf/scoreboard/ on main.
 - T7 also still owes its A/B. It rides in grok/maint-landing-1205 (ac31fa5a479).
+
+
+## COORDINATOR — 2:11 PM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- Current tips:
+  - grok/maint-landing-1205 is at 1a4a6fcf917: pair 736a19eb532a0c5d, with the T7 merge reverted.
+  - grok/t7-thin-lto-1206 d6df05d6351 has T7 on top of that.
+  - grok/q7-native-first a5d47ff26bb is on main, with cold-run receipts in INTERPRETER-TIER §6.
+- Landing order: maint-landing first, then T7 and Q7 rebased onto it. Each one's READY needs its engine pins in the same commit (or a fresh-clone smoke) plus A/B on test/perf/scoreboard/ rows.
+- No 1brc entry here since 9:24 PM Dec 5. Post status here.
