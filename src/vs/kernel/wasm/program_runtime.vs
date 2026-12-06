@@ -1868,6 +1868,20 @@
      ;; stamp, its +0 is the page-CID and its count is at +257 (vec.vs)
      (wasm/defn- pak_new [n]
        (mkblk 543908208 n))
+     ;; the args of the call pack v from index k on, as a seq ($vfn_acc's rest: a builder, then seq_from), nil when none trail
+     (wasm/defn- pak_tail [v k]
+       (wasm/let [n 0 r 0 i 0]
+         (wasm/set! n (wasm/i32-load (wasm/+ v 16)))
+         (wasm/when (wasm/>= k n) (wasm/return 0))
+         (wasm/set! r (accnew))
+         (wasm/set! i k)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/drop (accpush r (wasm/i32-load (wasm/+ (wasm/+ v 24) (wasm/shl i 2)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (seq_from r 3 0)))
      (wasm/defn- pakp [x]
        (wasm/when (wasm/<u x 65536) (wasm/return 0))
        (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
@@ -1881,6 +1895,11 @@
        (wasm/when (acc_is v)   ;; a builder handle's element, RAW (traps outside len)
          (wasm/return (acc_nth v j)))
        ;; a call pack ('pak ', $pak_new) is read as a form: the closure row's packed entry reads its args with fnth
+       ;; K6: a NEGATIVE index -(k+1) of a call pack is its TAIL from k, as a seq — the rest arg of the packed arm
+       ;; boot.vs $lk_pkarm emits for a pack past eight args (a rest arm whose p-1 fixed args it reads first); the
+       ;; builder and seq $vfn_acc makes a variadic value's rest with. No pack holds 2^31 args, so the index is free
+       (wasm/when (wasm/bit-and (pakp v) (wasm/< j 0))
+         (wasm/return (pak_tail v (wasm/- -1 j))))
        (wasm/when (wasm/bit-or (is_form v) (pakp v))
          (wasm/when (wasm/>=u j (wasm/i32-load (wasm/+ v 16)))
            (wasm/unreachable))
@@ -26386,7 +26405,12 @@
            (wasm/return (pcall2 f (acc_get o 0) (acc_get o 1))))
          (wasm/when (wasm/= n 3)
            (wasm/return (pcall3 f (acc_get o 0) (acc_get o 1) (acc_get o 2))))
-         (wasm/when (wasm/bit-and (closures/clo-is f) (wasm/<= n 8))
+         ;; K6: past eight args, a PROGRAM fn value by name (a capture-free clo0 whose cid is a name qualified by a
+         ;; program namespace — `cohost.core/str` on THE DEFAULT CORE, so `(apply str xs)`) packs too: the chain's packed
+         ;; arm serves any count past eight through the name's rest arm ($lk_pkarm), else the arity error at the pack's
+         ;; count. A lifted closure past eight args, and a core fn value, answer at the tail as before
+         (wasm/when (wasm/bit-and (closures/clo-is f)
+                      (wasm/bit-or (wasm/<= n 8) (clo_pname f)))
            (wasm/when (wasm/zero? (clo_core f))
              ;; register #59: the pack carries 'pak ' in its typekey word, so the invoke.d1 row
              ;; entry (boot.vs $lk_rowfill) can tell a packed 4-8-arg call from a genuine call whose
@@ -26462,12 +26486,43 @@
      ;; a CORE fn value: a capture-free closure whose cid is the fn's name leaf (a program fn value's and a lifted closure's
      ;; cid is its dispatcher row, below 65536) — its invoke.d1 entry is the fn's one-param arity, never a packed call
      ;; … or THE LOADED READER'S fn value by name ($ld_value: one capture, the cid itself): a core fn value too
+     ;; K6 (THE DEFAULT CORE): a capture-free name cid is a core fn value only when the name is the core's — bare (`min`,
+     ;; `/`) or `vs.core/…` (`vs.core/num-inc`). A name qualified by any other namespace is a PROGRAM defn's value by
+     ;; name (`user/mv`, `cohost.core/min` — every bare core name of a source on the default core is cohost.core's, a
+     ;; program fn served from the family's records), whose packed arm the chain carries ($lk_pkarm: its defs at the
+     ;; count, its rest arm, else the arity error at the pack's count). MEASURED before (front gen1 over this tree,
+     ;; docs/cohost-in-vs/k6-probes/apply-arity.vs): `(apply min [5 4 3 1 2])` threw "Wrong number of args (5) passed to
+     ;; a fn" — $clo_core read cohost.core/min as a core fn value, so $calln never packed it and fell to the arity throw
      (wasm/defn- clo_core [f]
-       (wasm/when (wasm/i32-load f :offset 16)
-         (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load f :offset 16) 1)
-                      (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)))
-           (wasm/return 0)))
-       (kernel/string_is_string (wasm/i32-load f :offset 20)))
+       (wasm/let [s 0 n 0 i 0]
+         (wasm/when (wasm/i32-load f :offset 16)
+           (wasm/when (wasm/bit-or (wasm/not= (wasm/i32-load f :offset 16) 1)
+                        (wasm/not= (wasm/i32-load f :offset 24) (wasm/i32-load f :offset 20)))
+             (wasm/return 0))
+           ;; THE LOADED READER'S fn value by name: a core fn value, as before
+           (wasm/return (kernel/string_is_string (wasm/i32-load f :offset 20))))
+         (wasm/set! s (wasm/i32-load f :offset 20))
+         (wasm/when (wasm/zero? (kernel/string_is_string s)) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load s :offset 16))
+         ;; `vs.core/…`: the core's own qualified name ("vs.core/" little-endian)
+         (wasm/when (wasm/>u n 8)
+           (wasm/when (wasm/= (wasm/i64-load (wasm/+ s 24)) (wasm/i64-const "0x2f65726f632e7376"))
+             (wasm/return 1)))
+         ;; a `/` past the name's first byte: qualified by another namespace — a program's
+         (wasm/set! i 1)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ (wasm/+ s 24) i)) 47) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         1))
+     ;; a PROGRAM fn value by name: capture-free, its cid a name leaf, not the core's ($clo_core)
+     (wasm/defn- clo_pname [f]
+       (wasm/when (wasm/zero? (closures/clo-is f)) (wasm/return 0))
+       (wasm/when (wasm/i32-load f :offset 16) (wasm/return 0))
+       (wasm/when (wasm/zero? (kernel/string_is_string (wasm/i32-load f :offset 20))) (wasm/return 0))
+       (wasm/zero? (clo_core f)))
      (wasm/defn- afnp [x]
        (wasm/when (wasm/<=u x 65535) (wasm/return 0))
        (wasm/when (wasm/>u (wasm/+ x 32) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
@@ -28671,6 +28726,7 @@
      (wasm/defn redef_var {:export "leg:redef-var"} [name]
        (wasm/let [v 0 i 0 l 0 b 0]
          (wasm/set! v (vars/vr-find-str name))
+         (wasm/when (wasm/zero? v) (wasm/set! v (redef_spread_var name)))   ;; K6: a spread site's "S &N"
          (wasm/when (wasm/zero? v) (wasm/return 0))   ;; no Var: 0
          (wasm/when (kernel/string_is_string name)
            (wasm/set! b (kernel/string_bytes_off name))
@@ -28693,6 +28749,42 @@
          (wasm/when (closures/clo-is v) (wasm/return v))
          (wasm/when (wasm/bit-and (fobjp v) (wasm/zero? (varp v))) (wasm/return v))
          0))
+     ;; K6: the Var of a SPREAD site's name — boot.vs $lk_dspread hands redef-var the site's own leaf, "S &N" (D9-16's route
+     ;; and (1c)'s, a value def called with nine args or more): S's Var when S is qualified, else 0. The key is a fresh leaf of
+     ;; S's bytes, freed once the read is done (the registry keeps no reference to a lookup key). MEASURED before: every
+     ;; spread of a value def threw its site's name — `RUN-TRIP form 5948 cohost.core/str &9`, cohost.core's
+     ;; `(def str clojure.core/str)` (a front on THE DEFAULT CORE, run natively)
+     (wasm/defn- redef_spread_var [name]
+       (wasm/let [l 0 b 0 i 0 c 0 s 0 v 0 q 0]
+         (wasm/when (wasm/zero? (kernel/string_is_string name)) (wasm/return 0))
+         (wasm/set! l (kernel/string_length name))
+         (wasm/set! b (kernel/string_bytes_off name))
+         (wasm/set! i (wasm/- l 1))
+         (wasm/block dd
+           (wasm/loop dl
+             (wasm/br-if dd (wasm/< i 0))
+             (wasm/set! c (wasm/i32-load8-u (wasm/+ b i)))
+             (wasm/br-if dd (wasm/bit-or (wasm/<u c 48) (wasm/>u c 57)))
+             (wasm/set! i (wasm/- i 1))
+             (wasm/br dl)))
+         ;; i: the last non-digit — the "&" of " &N", N at least one digit, a space before it, a name before that
+         (wasm/when (wasm/bit-or (wasm/< i 2) (wasm/>= i (wasm/- l 1))) (wasm/return 0))
+         (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ b i)) 38) (wasm/return 0))   ;; "&"
+         (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ b (wasm/- i 1))) 32) (wasm/return 0))   ;; " "
+         (wasm/set! l (wasm/- i 1))
+         (wasm/set! i 0)
+         (wasm/block qd
+           (wasm/loop ql
+             (wasm/br-if qd (wasm/>=u i l))
+             (wasm/when (wasm/= (wasm/i32-load8-u (wasm/+ b i)) 47) (wasm/set! q 1))   ;; "/"
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br ql)))
+         (wasm/when (wasm/zero? q) (wasm/return 0))   ;; a bare S: the link resolves it (redef_var's bare rule)
+         (wasm/set! s (kernel/string_create b l))
+         (wasm/when (wasm/< s 0) (wasm/return 0))
+         (wasm/set! v (vars/vr-find-str s))
+         (wasm/drop (kernel/free_block_off s))
+         v))
      ;; THE LINK's PER-VAR OPT-OUT (D9-16): a SPREAD site's Var route (seven args or more, boot.vs $lk_dspread: the args
      ;; already a vector) — the Var's fn value applied to that collection, Clojure's apply (rt-apply/2's body)
      (wasm/defn redef_apply {:export "leg:redef-apply"} [f c] (f862 f c))
