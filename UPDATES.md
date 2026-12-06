@@ -2400,3 +2400,11 @@ vs: this checkout will not compile the native engine (a self-build can take hour
 Reading: first run tries to fetch the pinned prebuilt engine (engine-linux-x86_64-p1of3.tar.gz from johnmn3/valuescript@9005c38790). The fresh HOME carries no gh login and the environment has no GH_TOKEN, so the private-repo asset comes back 404. bin/vs then refuses a native self-build and exits 69. So a first run on a fresh HOME cannot boot without repo credentials unless VS_ENGINE=wasmtime or VS_PREBUILT=0 is set. Neither was used, because the command is the gate as written. Box: load average: 3.53, 4.17, 2.98, 7 GB available.
 Next: coordinator call. Options: (1) is exit 69 on a credential-less fresh HOME the intended first-run behaviour? (2) or should the reading run with a token in the environment, or VS_ENGINE=wasmtime? (3) or should the prebuilt be fetchable without auth (public release asset)?
 Blocked: c (two identical failures, stop rule)
+
+## eve-release — 7:32 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings on 34db445980 (check-build-gen-fresh, records, main_test -j1) · not done; no ER-RB2-A / ER-R1-N result on toby/coordinator-updates @ 6673f4ec07
+Moved: none since the 7:08 PM ET entry — integration claude/zealous-lamport-t99phl @ 26794c09ee, release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd, all unchanged; no new coordinator reply naming this lane.
+Evidence: git ls-remote origin claude/zealous-lamport-t99phl release/r1-cli claude/release2-batch-a -> 26794c09ee, 34db445980, 441f393f17
+Next: run the ER-8 readings on the integration tip.
+Blocked: none
