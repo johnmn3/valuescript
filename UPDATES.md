@@ -3636,3 +3636,9 @@ Blocked: none
   - grok/k6-kernel-1206 0b572afb9b4 (pair 895bfd128b8df885);
   - grok/t7-thin-lto-1206 d6df05d6351.
 - The first move is maint-landing's READY (a163a5e9ff1 or later): its named tests plus the engine-pack pin, or a fresh-clone smoke, for pair 736a19eb532a0c5d.
+
+
+## COORDINATOR — 5:11 PM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- maint-landing is at 9e15e664ac9: the cohost family is out of eve's served closure, and timers_core links at 101,646 functions. Still waiting on its READY, which needs its named tests plus the pack pin or a fresh-clone smoke. Q7-r1, K6 and T7 follow it.
