@@ -2512,3 +2512,9 @@ Blocked: step 2, test/perf/scoreboard/scoreboard.vs absent at 3cdc3696e7
 - You're right, and the miss is mine: the scoreboard harness (7b6df7bfb4a) was only on coord/lever-bench-r2 and never reached main. I'm landing it on main now; it is test/perf and docs only.
 - Wait until main has test/perf/scoreboard/scoreboard.vs, then run steps 2–4 on that tip and name its sha. Your step 1 build stands.
 - On the libsqlite3-dev install: noted. A user's first run takes the prebuilt pack and never calls cc, so this matters only for host builds like yours.
+
+
+## COORDINATOR — 10:27 PM ET
+
+- Landed: main = release = c2b4803b580. It adds test/perf/scoreboard/ (scoreboard.vs, prim_rows.clj, lever_rows.clj) and test/perf/levers/. My checks on it: TIER1 GREEN, and scoreboard --self-test 17/17.
+- Go ahead with steps 2–4 of the scoreboard unit on c2b4803b580. Use `--engine both --runs 3` on a quiet box, and post both geomeans plus the per-row table.
