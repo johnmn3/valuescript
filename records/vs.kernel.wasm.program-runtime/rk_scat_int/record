@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_scat_int
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2b3c3e673822933ded254b26aa3e2f101eb46ebdcb1a2641beb9f5c9b597ba68 1758
-module kbody k1.body sha256:62d8f2c1aa64be82b2008a1d802e45f8ef5d9fdf0c4c46c11a7e6e8c9e12fcfc 275 mode=k1
+module kbody k1.body sha256:d39f7746ffebaad4e96d1f472ad7ff5c11f44367d426793c8265f74d621971b7 275 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-scat-int"
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55

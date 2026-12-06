@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/dfs_arm_lift
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5fa85e179314a0a334f820ab4d17c9f1be03bf61635b67c7785352bd5d19ea2d 643
-module kbody k1.body sha256:bfad9c2366f07eb0f682883f575e1ae37761971324057a3c7e8c91b19d81bfd7 88 mode=k1
+module kbody k1.body sha256:b2a29f2c9af600e0b1d7e19599632badf7a5e040a8fd1ec2be47f59e9702ce74 88 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
