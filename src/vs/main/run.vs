@@ -108,9 +108,11 @@
         (fs/rm-rf (str root "/" e))))))
 
 (defn- run-module-exec [ctx file module args capture]
-  ;; THE RUN ENGINE: the interpreter tier with promotion (b/run-engine's measurements, 2026-11-24 4:18–4:25 AM ET)
+  ;; THE RUN ENGINE: native first when the build is cheap (b/native-cheap?, Q7), else the interpreter tier with promotion
+  ;; (b/run-engine's measurements, 2026-11-24 4:18–4:25 AM ET); VS_RUN_ENGINE chooses either
   (let [opts (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")])
-        argv (b/program-argv ctx opts module args "interp")
+        tier (if (and (nil? (b/run-engine ctx nil)) (b/native-cheap? ctx module)) "native" "interp")
+        argv (b/program-argv ctx opts module args tier)
         _ (when (= (first argv) (b/aot ctx)) (b/native-build! ctx module))
         r (h/proc-run argv {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
     (if (and (= 70 (:exit r)) (not= (first argv) (b/aot ctx)))
