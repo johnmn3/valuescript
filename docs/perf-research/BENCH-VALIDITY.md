@@ -23,7 +23,7 @@ Box for everything below unless said: session `vm`, Intel Xeon @ 2.10 GHz, 4 cor
 linux-x86_64 prebuilt (`pin.unpacked` 129d671317a4). Tree: main `82d7f547373586d0a8dc479b41d70905c0c4cd70`, fresh
 depth-1 clones, fresh `XDG_CACHE_HOME` per experiment.
 
-## 1. The scoreboard tool (`bench/perfc/scoreboard.vs`)
+## 1. The scoreboard tool (`test/perf/scoreboard/scoreboard.vs`)
 
 | defect | before | after |
 |---|---|---|
@@ -42,7 +42,7 @@ depth-1 clones, fresh `XDG_CACHE_HOME` per experiment.
 past 1,000 calls + back-edges by a background build, for its NEXT call — no on-stack replacement). A row's timed loop
 is one call, so on a fresh cache the cheap rows are measured interpreted.
 
-**E1** — `bin/vs run bench/perfc/prim_rows.clj 100000`, `VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1`, one fresh
+**E1** — `bin/vs run test/perf/scoreboard/prim_rows.clj 100000`, `VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1`, one fresh
 `XDG_CACHE_HOME`, four sequential processes (p4 with `VS_RUN_ENGINE=native`), 2026-12-02 ~12:00–12:10 PM ET, load
 3.00 → 1.07. Receipts: `bench/perfc/runs-2026-12-02/e1/p1..p4.txt`. ns an operation, each process's median of 5:
 

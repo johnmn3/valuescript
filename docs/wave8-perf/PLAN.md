@@ -5,7 +5,7 @@ obvious bottlenecks and do a deep dive analysis and don't come back until you ha
 
 Every number here was measured on 2026-11-30 on the session box `vm` (4 cores Intel Xeon 2.10 GHz, 15 GB, wasmtime
 45.0.1, JDK 21.0.13, Clojure 1.12.0, node v24.22.3), integration's shipped pair `f7a16406d0478f27`, the wasmtime leg,
-one worker unless said. Receipts: `bench/perfc/runs-2026-11-30/w8-*.txt`; probes `bench/perfc/prim_rows.clj`,
+one worker unless said. Receipts: `bench/perfc/runs-2026-11-30/w8-*.txt`; probes `test/perf/scoreboard/prim_rows.clj`,
 `loop_floor_rows.vs`, `vec_rows.vs`, `vec_read_rows.vs`. Nothing below is an estimate of time; where a gain is
 stated it is a measured gap between two arms, and where it is not yet measurable it says so.
 
@@ -71,7 +71,7 @@ Where VS is NOT Julia, and what it costs — stated so no unit assumes it away:
   it. A unit whose hand gate does not move its row is reported as such and dropped.
 
 The units (same five agents, re-pointed; no unit is new work relabeled — each names the rows it must move, VS ns / VS÷JVM from
-`bench/perfc/scoreboard.vs`'s smoke run of 11:13 AM ET, shipped pair, one process, loaded box):
+`test/perf/scoreboard/scoreboard.vs`'s smoke run of 11:13 AM ET, shipped pair, one process, loaded box):
 
 | unit | owner | what | rows it must move | basis already measured |
 | --- | --- | --- | --- | --- |
