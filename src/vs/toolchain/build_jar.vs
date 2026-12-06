@@ -5,10 +5,10 @@
    missing label in :caps, or a requested leg with no proven set is a hard
    error. The zip is STORE-only, entries sorted by name, DOS time/date 0, no
    extra fields or comment — two packs of the same inputs are byte-identical."
+  {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-model :as model]
-            [vs.toolchain.sha256 :as sha])
-  (:refer-clojure :exclude [aget aset make-array]))
+            [vs.toolchain.sha256 :as sha]))
 
 (b/init-bytes!)
 
@@ -31,8 +31,8 @@
     a))
 
 (defn- as-u32
-  "v forced into [0, 2^32). The bit operations are 64-bit (Clojure's model), so the mask alone is already
-   unsigned; the neg? arm is kept for a negative v's two's-complement low word."
+  "v forced into [0, 2^32). JS/VS bit-and is signed i32, so a high-bit CRC would
+   otherwise stay negative."
   [v]
   (let [n (bit-and v 4294967295)]
     (if (neg? n) (+ n 4294967296) n)))
@@ -40,7 +40,7 @@
 (defn crc32
   "CRC-32 of the bytes of s, as an unsigned 32-bit value in [0, 2^32)."
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 c 4294967295]
       (if (= i n)
         (as-u32 (bit-xor c 4294967295))
@@ -130,13 +130,13 @@
 (defn- local-header [name crc size]
   (b/join-bytes [(u32-bytes 67324752) (u16-bytes 20) (u16-bytes 0) (u16-bytes 0)
                  (u16-bytes 0) (u16-bytes 0) (u32-bytes crc) (u32-bytes size)
-                 (u32-bytes size) (u16-bytes (.-length name)) (u16-bytes 0) name]))
+                 (u32-bytes size) (u16-bytes (count name)) (u16-bytes 0) name]))
 
 (defn- central-header [name crc size off]
   (b/join-bytes [(u32-bytes 33639248) (u16-bytes 20) (u16-bytes 20)
                  (u16-bytes 0) (u16-bytes 0) (u16-bytes 0) (u16-bytes 0)
                  (u32-bytes crc) (u32-bytes size) (u32-bytes size)
-                 (u16-bytes (.-length name)) (u16-bytes 0) (u16-bytes 0)
+                 (u16-bytes (count name)) (u16-bytes 0) (u16-bytes 0)
                  (u16-bytes 0) (u16-bytes 0) (u32-bytes 0) (u32-bytes off) name]))
 
 (defn- eocd [n cd-size cd-off]
@@ -152,17 +152,17 @@
     (loop [i 0 locals [] centrals [] off 0]
       (if (= i (count sorted))
         (let [cd (b/join-bytes centrals)]
-          (b/join-bytes (concat locals [cd (eocd (count locals) (.-length cd) off)])))
+          (b/join-bytes (concat locals [cd (eocd (count locals) (count cd) off)])))
         (let [e (nth sorted i)
               nam (:name e)
               bs (or (:bytes e) "")
               crc (crc32 bs)
-              size (.-length bs)
+              size (count bs)
               rec (b/join-bytes [(local-header nam crc size) bs])]
           (recur (inc i)
                  (conj locals rec)
                  (conj centrals (central-header nam crc size off))
-                 (+ off (.-length rec))))))))
+                 (+ off (count rec))))))))
 
 (defn pack-jar
   "Bytes of the vs_wasm_jar for label: META-INF/vs/caps.edn from lock :caps,
@@ -190,7 +190,7 @@
   "name → bytes, by walking the central directory of a STORE zip. Refuses a
    non-STORE entry or a truncated image."
   [jar]
-  (let [n (.-length jar)]
+  (let [n (count jar)]
     (when (< n 22) (fail-zip "jar is shorter than an EOCD"))
     (when (not= (b/u32-at jar (- n 22)) 101010256)
       (fail-zip "jar has no EOCD at the last 22 bytes (comment must be empty)"))
@@ -214,7 +214,7 @@
                   xl (b/u16-at jar (+ p 30))
                   cl (b/u16-at jar (+ p 32))
                   off (b/u32-at jar (+ p 42))
-                  nam (.slice jar (+ p 46) (+ p 46 nl))]
+                  nam (subs jar (+ p 46) (+ p 46 nl))]
               (when (not= method 0)
                 (fail-zip (str "jar entry " nam " is not STORE (method " method ")")))
               (when (not= (b/u32-at jar off) 67324752)
@@ -222,7 +222,7 @@
               (let [lnl (b/u16-at jar (+ off 26))
                     lxl (b/u16-at jar (+ off 28))
                     data-off (+ off 30 lnl lxl)
-                    bs (.slice jar data-off (+ data-off size))]
+                    bs (subs jar data-off (+ data-off size))]
                 (recur (inc i) (+ p 46 nl xl cl) (assoc out nam bs))))))))))
 
 (defn jar-caps

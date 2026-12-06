@@ -7,7 +7,7 @@
    writes the bindings namespace `ns` (the module bound from `from.wasm`, as a program beside the bindings names it) and
    the recognition report, one line an entry; prints `RECOGNIZED <exact> <inferred> <gaps>`. Refused (exit 1): text
    that is not a module."
-  (:require [System :as System] [vs.wasm.recognize :as r]
+  (:require [vs.wasm.recognize :as r]
             [vs.file :as file]))
 
 (defn- refuse [msg] (println (str "recognize-wasm: " msg)) (System/exit 1))

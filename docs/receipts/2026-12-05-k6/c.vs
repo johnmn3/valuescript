@@ -1,5 +1,0 @@
-(ns cc-c)
-(defn t [label f] (println label (try (pr-str (f)) (catch Exception e (str "THROW " (ex-message e))))) (flush))
-(defmacro sq-count [x] `(count ~x))
-(t "sq-count-e" (fn [] (sq-count "é")))
-(t "publics-cc" (fn [] (count (ns-publics 'clojure.core))))

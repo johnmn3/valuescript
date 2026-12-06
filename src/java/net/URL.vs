@@ -4,7 +4,7 @@
    :ref …}; the protocol is lower case. Known protocols are the JDK's handlers (http https ftp file jar mailto jrt);
    another is MalformedURLException `unknown protocol: x`, none `no protocol: spec`. openStream reads a file: URL
    (java.io.FileInputStream); there is no network, so any other protocol is java.net.UnknownHostException. Also
-   registered here, with the class it builds: java.io.File's toURL (the end of this file)."
+   registered here, with the class it builds: java.io.File's toURL (the end of this file)." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.net.MalformedURLException]
@@ -23,7 +23,7 @@
                (seq p))))
 
 (defn- index-from [st c from]
-  (let [j (__vs-rt-str-find st c from)] (if (nil? j) -1 j)))
+  (let [j (s/index-of (subs st from) c)] (if (nil? j) -1 (+ from j))))
 
 (defn- parse-port [hp spec]
   (if (> (count hp) 0)
@@ -37,13 +37,13 @@
   "URLStreamHandler.parseURL over spec[start, limit): {:host :port :authority :user-info :upath :query}"
   [spec start limit]
   (let [qs (index-from spec "?" start)
-        [query limit] (if (and (>= qs 0) (< qs limit)) [(.slice spec (inc qs) limit) qs] [nil limit])
-        auth? (and (<= start (- limit 2)) (= "//" (.slice spec start (+ start 2)))
-                   (not (and (<= start (- limit 4)) (= "////" (.slice spec start (+ start 4))))))
+        [query limit] (if (and (>= qs 0) (< qs limit)) [(subs spec (inc qs) limit) qs] [nil limit])
+        auth? (and (<= start (- limit 2)) (= "//" (subs spec start (+ start 2)))
+                   (not (and (<= start (- limit 4)) (= "////" (subs spec start (+ start 4))))))
         m (if auth?
             (let [a0 (+ start 2)
                   i (let [k (index-from spec "/" a0)] (if (or (< k 0) (> k limit)) limit k))
-                  authority (.slice spec a0 i)
+                  authority (subs spec a0 i)
                   at (s/index-of authority "@")
                   [ui host] (cond (nil? at) [nil authority]
                                   (not= at (s/last-index-of authority "@")) [nil nil]
@@ -63,29 +63,29 @@
               {:authority authority :user-info ui :host host :port port :start i})
             {:authority nil :user-info nil :host "" :port -1 :start start})
         st (get m :start)
-        path (cond (< st limit) (if (= "/" (.slice spec st (inc st)))
-                                  (.slice spec st limit)
-                                  (str (if (nil? (get m :authority)) "" "/") (.slice spec st limit)))
+        path (cond (< st limit) (if (= "/" (subs spec st (inc st)))
+                                  (subs spec st limit)
+                                  (str (if (nil? (get m :authority)) "" "/") (subs spec st limit)))
                    :else "")]
     (assoc (dissoc m :start) :upath path :query query)))
 
 (defn -parse
   "the URL of the string `spec` (MalformedURLException when it names no protocol or an unknown one)"
   [spec]
-  (let [lim0 (.-length spec)
+  (let [lim0 (count spec)
         limit (loop [l lim0] (if (and (> l 0) (<= (.charCodeAt spec (dec l)) 32)) (recur (dec l)) l))
         start (loop [k 0] (if (and (< k limit) (<= (.charCodeAt spec k) 32)) (recur (inc k)) k))
-        start (if (and (<= (+ start 4) limit) (= "url:" (s/lower-case (.slice spec start (+ start 4))))) (+ start 4) start)
+        start (if (and (<= (+ start 4) limit) (= "url:" (s/lower-case (subs spec start (+ start 4))))) (+ start 4) start)
         colon (loop [k start]
                 (cond (or (>= k limit) (= 47 (.charCodeAt spec k)) (= 35 (.charCodeAt spec k))) -1
                       (= 58 (.charCodeAt spec k)) k
                       :else (recur (inc k))))
-        proto (if (< colon 0) nil (let [p (s/lower-case (.slice spec start colon))] (if (valid-protocol? p) p nil)))]
+        proto (if (< colon 0) nil (let [p (s/lower-case (subs spec start colon))] (if (valid-protocol? p) p nil)))]
     (if (nil? proto) (i/throw! "java.net.MalformedURLException" (str "no protocol: " spec)))
     (if (not (contains? -handlers proto)) (i/throw! "java.net.MalformedURLException" (str "unknown protocol: " proto)))
     (let [start (inc colon)
           h (index-from spec "#" start)
-          [ref limit] (if (and (>= h 0) (< h limit)) [(.slice spec (inc h) limit) h] [nil limit])]
+          [ref limit] (if (and (>= h 0) (< h limit)) [(subs spec (inc h) limit) h] [nil limit])]
       (merge {:vs-type "java.net.URL" :protocol proto :ref ref} (parse-rest spec start limit)))))
 
 (defn -of
@@ -137,7 +137,7 @@
              "toURI"          (fn [this] (i/construct "java.net.URI" (-external-form this)))
              "sameFile"       (fn [this o] (= (dissoc this :ref) (dissoc o :ref)))
              "equals"         (fn [this o] (= this o))
-             "hashCode"       (fn [this] (.-length (-external-form this)))
+             "hashCode"       (fn [this] (count (-external-form this)))
              "openStream"     (fn [this]
                                 (if (= "file" (get this :protocol))
                                   (i/construct "java.io.FileInputStream"

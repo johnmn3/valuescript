@@ -33,6 +33,7 @@
    \"core-1\"/\"app-1\" with nil :rule/:tool/:cmd (keys 54dd4395… / 82f95ed6…,
    and the still-older 04ffeab2… / 54dd4395…) are not the fixture's keys.
    New namespace: no records."
+  {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]
             [vs.build-engine :as eng]
             [vs.toolchain.build-cas :as cas]
@@ -60,7 +61,7 @@
 (defn- parse-log
   "rows parsed from an action-log file body (one EDN map per non-blank line)"
   [s]
-  (let [ls (filter (fn [l] (not= l "")) (clojure.string/split (or s "") #"\n"))]
+  (let [ls (filter (fn [l] (not= l "")) (clojure.string/split (or s "") "\n"))]
     (mapv read-string ls)))
 
 (defn- rm-rf!

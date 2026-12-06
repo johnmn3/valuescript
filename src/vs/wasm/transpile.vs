@@ -42,7 +42,7 @@
      (wasm/const NAME n)                   module form: a compile-time
                                            integer — every NAME in a defn is
                                            read as the literal n (a body
-                                           value, an :offset); emits nothing"
+                                           value, an :offset); emits nothing" {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.wasm.types :as t]))
 
@@ -151,11 +151,9 @@
   ;; renders it byte-identically (`(i64.const 0)` etc.). Plain Numbers stay
   ;; Numbers so the zero-init local-elision check and bit-identical emit are
   ;; unchanged. Type inference still sees the original BigInt form.
-  ;; `js/typeof` (the value's JS typeof name, "bigint" for a BigInt), not
-  ;; `type`: a user namespace's `type` is Clojure's (a class), never the string.
   {:op :const
    :type (or (t/infer-numeric form ctx) :i32)
-   :value (if (= "bigint" (js/typeof form)) (str form) form)})
+   :value (if (= "bigint" (type form)) (str form) form)})
 
 (defn- parse-symbol [form ctx]
   (if-let [ty (get2 ctx :locals form)]
@@ -514,10 +512,10 @@
 (defn- unknown-field-kind
   "The kind of a module field a reader kept as its WAT — the head of `(<kind> …)` — or \"\"."
   [text]
-  (let [n (.-length text)                              ;; bytes: .charCodeAt and .slice read byte offsets
+  (let [n (count text)
         a (loop [i 0] (if (and (< i n) (not= (.charCodeAt text i) 40)) (recur (inc i)) (inc i)))
         e (loop [i a] (if (and (< i n) (let [c (.charCodeAt text i)] (or (and (>= c 97) (<= c 122)) (= c 95)))) (recur (inc i)) i))]
-    (if (< a n) (.slice text a e) "")))
+    (if (< a n) (subs text a e) "")))
 
 (defn- parse-unknown-field
   "(wasm/unknown-op \"<WAT>\") at module level — a field a reader kept as its WAT, printed where fields of its kind
@@ -3732,16 +3730,14 @@
   "True when `init-ast` is a parsed literal 0 matching the local's type
    (integer 0 for int locals, float 0.0 for float locals). WASM zero-
    initializes locals by default, so a matching `(local.set $x 0)` is
-   pure overhead and we skip emitting it. A numeric zero of either class:
-   `zero?`, not `=` (a user namespace's `(= 0.0 0)` is false, and a float
-   local's zero reads back from wat->vs as the integer 0, `[x :- :f64 0]`)."
+   pure overhead and we skip emitting it."
   [local init-ast]
   (and (= :const (:op init-ast))
-       (let [ty (:type local)
-             v  (:value init-ast)]
+       (let [ty (:type local)]
          (cond
-           (contains? #{:i32 :i64} ty) (or (and (number? v) (zero? v)) (= "0" v))
-           (contains? #{:f32 :f64} ty) (and (number? v) (zero? v))
+           (contains? #{:i32 :i64} ty) (let [v (:value init-ast)]
+                                         (or (= 0 v) (= "0" v)))
+           (contains? #{:f32 :f64} ty) (= 0.0 (:value init-ast))
            :else false))))
 
 (defmethod emit :let [node ctx]

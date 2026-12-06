@@ -23,13 +23,11 @@
    first — they are whole before THE LINK starts — then the tool waits on its stdin for `go` (the link has written
    <linked.wasm>; `vs compile` starts the tool beside the link); end of input or any other line ends it, nothing
    written, exit 0. One receipt line:
-   `ATTACH-SOURCEMAP: <out> (<functions> functions, <mappings> mappings, <sources> sources, <json> B map, <in> -> <out> B)`."
+   `ATTACH-SOURCEMAP: <out> (<functions> functions, <mappings> mappings, <sources> sources, <json> B map, <in> -> <out> B)`." {:vs/lang true}
   (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.sourcemap :as sm]
-            [vs.file :as file]
-            [System :as System])
-  (:refer-clojure :exclude [aget alength aset int-array make-array]))
+            [vs.file :as file]))
 
 (defn- refuse [msg] (println (str "attach-sourcemap: " msg)) (System/exit 1))
 
@@ -41,7 +39,7 @@
   (let [s (try (file/read-file (str d "/p.rec")) (catch Exception e (refuse (str d "/p.rec: " (ex-message e)))))
         at (int-array 1)
         u (fn [] (let [p (aget at 0)] (aset at 0 (wasm/leb-end s p)) (wasm/uleb s p)))
-        bytes (fn [n] (let [p (aget at 0)] (aset at 0 (+ p n)) (.slice s p (+ p n))))]
+        bytes (fn [n] (let [p (aget at 0)] (aset at 0 (+ p n)) (subs s p (+ p n))))]
     (loop [out []]
       (let [tag (u)]
         (cond
@@ -91,7 +89,7 @@
   "the prelude map's lines `<first line>\\t<label>`, ascending, as [firsts (an int array) labels (a vector)]"
   [path]
   (let [t (try (file/read-file path) (catch Exception e (refuse (str path ": " (ex-message e)))))
-        n (.-length t)]
+        n (count t)]
     (loop [p 0 fs [] ls []]
       (if (>= p n)
         [(let [a (int-array (count fs))] (loop [k 0] (when (< k (count fs)) (aset a k (nth fs k)) (recur (inc k)))) a) ls]
@@ -100,7 +98,7 @@
           (if (< tab 0)
             (recur (inc e) fs ls)
             (recur (inc e) (conj fs (loop [q p v 0] (if (< q tab) (recur (inc q) (+ (* v 10) (- (.charCodeAt t q) 48))) v)))
-                   (conj ls (.slice t (inc tab) e)))))))))
+                   (conj ls (subs t (inc tab) e)))))))))
 
 (defn- piece-of "the index of the last piece whose first line is <= line, or -1" [firsts line]
   (loop [k (dec (alength firsts))] (cond (< k 0) -1 (<= (aget firsts k) line) k :else (recur (dec k)))))
@@ -116,7 +114,7 @@
 (defn- name-eq?
   "true when b[a..e) equals string lab byte-for-byte"
   [b a e lab]
-  (let [n (.-length lab)]
+  (let [n (count lab)]
     (if (= (- e a) n)
       (loop [i 0]
         (cond (>= i n) true
@@ -137,7 +135,7 @@
    wins per funcidx) without allocating per-line substrings. Returns a fn [lab max-f] -> the largest g <= max-f whose
    name equals lab, or -1."
   [b nf]
-  (let [n (.-length b)
+  (let [n (count b)
         nm-a (int-array nf)
         nm-e (int-array nf)
         prev (int-array nf)
@@ -167,7 +165,7 @@
               (aset head h g))))
         (recur (inc g))))
     (fn [lab max-f]
-      (let [h (name-hash lab 0 (.-length lab))]
+      (let [h (name-hash lab 0 (count lab))]
         (loop [g (aget head h)]
           (cond (< g 0) -1
                 (and (<= g max-f) (name-eq? b (aget nm-a g) (aget nm-e g) lab)) g
@@ -188,7 +186,7 @@
                     (aset s-idx i si)
                     (aset s-off i so)
                     (aset s-lab i sl)
-                    (recur (inc i) (+ tot (if (> i 0) 1 0) 4 (.-length si) (.-length so) (.-length sl))))))
+                    (recur (inc i) (+ tot (if (> i 0) 1 0) 4 (count si) (count so) (count sl))))))
         out (b/leaf total)
         p (b/put8 out 0 91)
         p (loop [i 0 p p]
@@ -217,7 +215,7 @@
             (when (< r R)
               (let [rec (nth recs r)
                     ms (try (file/read-file (str (nth rec 0) "/m" (nth rec 1) ".wasm")) (catch Exception e nil))]
-                (when (and ms (> (.-length ms) 8))
+                (when (and ms (> (count ms) 8))
                   (let [M (try (wasm/parse-code ms) (catch Exception e nil))
                         mk (when M (sm/pos-marks ms M))]
                     (aset mods r [ms M mk]))))
@@ -225,7 +223,7 @@
         ;; --wait: the linked module and its names exist once stdin says `go`; end of input or anything else ends it
         _ (when wait?
             (let [go (wasi/fd-read 0 64)]
-              (when-not (and go (>= (.-length go) 2) (= (.slice go 0 2) "go")) (System/exit 0))))
+              (when-not (and go (>= (count go) 2) (= (subs go 0 2) "go")) (System/exit 0))))
         lm (try (file/read-file lpath) (catch Exception e (refuse (ex-message e))))
         L (try (wasm/parse-code lm) (catch Exception e (refuse (str lpath ": " (ex-message e)))))
         _ (when (contains? (:customs L) "sourceMappingURL") (refuse (str lpath " already carries a sourceMappingURL section")))
@@ -337,7 +335,7 @@
         result (b/join-bytes [lm sec])]
     (try (file/write-file out result) (catch Exception e (refuse (ex-message e))))
     (println (str "ATTACH-SOURCEMAP: " out " (" fc " functions, " k " mappings, " (count srcs) " sources, "
-                  (.-length json) " B map, " (.-length lm) " -> " (.-length result) " B)"))))
+                  (count json) " B map, " (count lm) " -> " (count result) " B)"))))
 
 (let [args (vec *command-line-args*)
       opt (fn [flag] (loop [i 0] (cond (>= i (dec (count args))) nil (= (nth args i) flag) (nth args (inc i)) :else (recur (inc i)))))

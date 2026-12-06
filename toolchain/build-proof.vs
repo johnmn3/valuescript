@@ -22,7 +22,8 @@
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ build-proof.wasm <args>
    Exit 0 · 1 as above · 2 usage."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.build-proof :as proof]
             [vs.toolchain.sha256 :as sha]
@@ -39,7 +40,7 @@
 (defn- stat-type "3 a directory, 4 a regular file, … — nil when it cannot be stat'ed" [p]
   (let [r (wasi/path-filestat p)] (if (number? r) nil (.charCodeAt r 16))))
 
-(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt s (+ k j)))))))
+(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
 
 (defn- list-dir
   "the names in the directory p (without . and ..) in the directory's own order, or nil"
@@ -48,14 +49,14 @@
     (let [r (wasi/path-readdir p cookie)]
       (if (number? r)
         (if (= cookie 0) nil acc)
-        (let [n (.-length r)
+        (let [n (count r)
               [acc c] (loop [k 0 acc acc c nil]
                         (if (> (+ k 24) n)
                           [acc c]
                           (let [nl (+ (.charCodeAt r (+ k 16)) (* 256 (.charCodeAt r (+ k 17))))]
                             (if (> (+ k 24 nl) n)
                               [acc c]
-                              (let [nm (.slice r (+ k 24) (+ k 24 nl))]
+                              (let [nm (subs r (+ k 24) (+ k 24 nl))]
                                 (recur (+ k 24 nl) (if (or (= nm ".") (= nm "..")) acc (conj acc nm)) (u64-at r k)))))))]
           (if (or (< n 16384) (nil? c)) acc (recur c acc)))))))
 
@@ -63,8 +64,8 @@
 
 (defn- mkdirs! [p]
   (when-not (dir? p)
-    (let [i (loop [i (dec (.-length p))] (cond (<= i 0) 0 (= (.charCodeAt p i) 47) i :else (recur (dec i))))]
-      (when (> i 0) (mkdirs! (.slice p 0 i)))
+    (let [i (loop [i (dec (count p))] (cond (<= i 0) 0 (= (.charCodeAt p i) 47) i :else (recur (dec i))))]
+      (when (> i 0) (mkdirs! (subs p 0 i)))
       (wasi/path-create-directory p))))
 
 (defn- write-bytes! "writes s to p; throws ex-info on a nonzero errno" [p s]
@@ -102,8 +103,8 @@
       (try
         (let [m (wasm/parse b)]
           (doseq [imp (:imports m)]
-            (println (str (.slice (:bytes m) (first (:module imp)) (second (:module imp))) "	"
-                          (.slice (:bytes m) (first (:name imp)) (second (:name imp))) "	"
+            (println (str (subs (:bytes m) (first (:module imp)) (second (:module imp))) "	"
+                          (subs (:bytes m) (first (:name imp)) (second (:name imp))) "	"
                           (:kind imp))))
           0)
         (catch Exception e
@@ -160,7 +161,7 @@
                                                "}"))))
                                  rows))
                   "\n}\n")]
-    (mkdirs! (.slice out-path 0 (loop [i (dec (.-length out-path))] (cond (<= i 0) 0 (= (.charCodeAt out-path i) 47) i :else (recur (dec i))))))
+    (mkdirs! (subs out-path 0 (loop [i (dec (count out-path))] (cond (<= i 0) 0 (= (.charCodeAt out-path i) 47) i :else (recur (dec i))))))
     (write-bytes! out-path body)
     (println (str "build-proof: " (count rows) " artifacts · " n-imports " imports · "
                   n-unknown " unknown · " n-refused " refused -> " out-path))
@@ -186,7 +187,7 @@
 (defn- read-edn-file [p what]
   (let [t (read-text p)]
     (when (nil? t) (throw (ex-info (str "no " what " at " p) {:path p})))
-    (vs.core/read-string t)))
+    (read-string t)))
 
 (defn- leg-inferred [config inferred label leg]
   (if (= leg :jank)
@@ -229,7 +230,7 @@
                        pin-problem (proof/runtime-pin-problem label leg entry (when rb0 (sha/hex rb0)))
                        _ (when pin-problem (throw (ex-info pin-problem {:label label :leg leg :pin (:pin entry)})))
                        rb (need (:runtime entry) "runtime module")
-                       ob (vs.core/read-string (need (:observed entry) "observed-set file"))
+                       ob (read-string (need (:observed entry) "observed-set file"))
                        ;; :provisional — a reach past inferred/budget packages as :status :unproven (never passing),
                        ;; John's 6:04 PM ET ruling (ii) reconciled with the Coordinator's 6:15 PM ET reply
                        r (proof/package-unit-leg! {:label label :leg leg :runtime-bytes rb :runtime-digest (sha/hex rb)

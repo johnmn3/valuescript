@@ -17,6 +17,7 @@
    no registry name that covers process-spawn. A surface the table does
    not know is a table-gap finding naming the module or call, never
    silently tagged nothing. New namespace: no records (D11 / W0-B)."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]))
 
@@ -64,16 +65,16 @@
 (defn- split-dot
   "s split on literal '.' (never a regex)"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 start 0 out []]
-      (cond (>= i n) (conj out (.slice s start n))
-            (= (.charCodeAt s i) 46) (recur (+ i 1) (+ i 1) (conj out (.slice s start i)))
+      (cond (>= i n) (conj out (subs s start n))
+            (= (.charCodeAt s i) 46) (recur (+ i 1) (+ i 1) (conj out (subs s start i)))
             :else (recur (+ i 1) start out)))))
 
 (defn- last-dot
   "index of the last '.' in s, or nil"
   [s]
-  (loop [i (- (.-length s) 1)]
+  (loop [i (- (count s) 1)]
     (cond (< i 0) nil
           (= (.charCodeAt s i) 46) i
           :else (recur (- i 1)))))
@@ -105,7 +106,7 @@
   "Python source s -> tokens {:t :ident|:dot|:lparen|:rparen|:comma|:colon|:newline|:other
    :s :line :col}. Strings and # comments are dropped. Import keywords stay :ident."
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 line 1 col 1 out []]
       (if (>= i n)
         out
@@ -121,7 +122,7 @@
               (recur j line (+ col (- j i)) out))
             (ident-start? c)
             (let [j (loop [j (+ i 1)] (if (and (< j n) (ident-cont? (ch s j))) (recur (+ j 1)) j))
-                  tok (.slice s i j)
+                  tok (subs s i j)
                   q (when (< j n) (ch s j))
                   pref? (and (or (= q 34) (= q 39))
                              (or (= tok "r") (= tok "R") (= tok "u") (= tok "U")
@@ -139,7 +140,7 @@
             (= c 41) (recur (+ i 1) line (+ col 1) (conj out {:t :rparen :s ")" :line line :col col}))
             (= c 44) (recur (+ i 1) line (+ col 1) (conj out {:t :comma :s "," :line line :col col}))
             (= c 58) (recur (+ i 1) line (+ col 1) (conj out {:t :colon :s ":" :line line :col col}))
-            :else (recur (+ i 1) line (+ col 1) (conj out {:t :other :s (.slice s i (+ i 1)) :line line :col col}))))))))
+            :else (recur (+ i 1) line (+ col 1) (conj out {:t :other :s (subs s i (+ i 1)) :line line :col col}))))))))
 
 (defn- ident? [tk] (and tk (= (:t tk) :ident)))
 (defn- tok= [tk s] (and (ident? tk) (= (:s tk) s)))
@@ -297,7 +298,7 @@
       (cond (some? hit) [s hit]
             (nil? (str/index-of s ".")) nil
             :else (let [i (last-dot s)]
-                    (recur (.slice s 0 i)))))))
+                    (recur (subs s 0 i)))))))
 
 (defn- table-caps
   "caps the table assigns to a known surface, or nil if the surface is unknown.
@@ -311,7 +312,7 @@
           (cond (some? mod) (:caps mod)
                 (nil? (str/index-of s ".")) nil
                 :else (let [i (last-dot s)]
-                        (recur (.slice s 0 i)))))))))
+                        (recur (subs s 0 i)))))))))
 
 (defn finding
   "a build-visible finding record: kind is :process-spawn or :table-gap;

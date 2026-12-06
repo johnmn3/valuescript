@@ -1,6 +1,6 @@
 (ns java.util.concurrent.atomic.AtomicBoolean
   "java.util.concurrent.atomic.AtomicBoolean — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): the value in an atom
-   inside {:vs-type \"java.util.concurrent.atomic.AtomicBoolean\" :value <atom>}."
+   inside {:vs-type \"java.util.concurrent.atomic.AtomicBoolean\" :value <atom>}." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (defn -cas [this e u]

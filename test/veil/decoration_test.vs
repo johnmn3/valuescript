@@ -1,5 +1,5 @@
 (ns veil.decoration-test
-  "Phase 7 gate tests for veil.decoration — Decorations + Syntax Highlighting."
+  "Phase 7 gate tests for veil.decoration — Decorations + Syntax Highlighting." {:vs/lang true}
   (:require [clojure.test :refer [deftest testing is]]
             [veil.text :as t]
             [veil.changeset :as cs]

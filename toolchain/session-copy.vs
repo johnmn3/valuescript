@@ -19,8 +19,8 @@
    A SESSION-ONLY flavor; this copy is never landed. A builder that already publishes its members (abi.md I1's
    generation exports, model-migration U2.1) keeps its exports and table: the copy moves the memory and the data. Run
    compiled, with the directory holding both files preopened as `/`. Prints `session-copy: <functions> functions
-   <globals> globals <tags> tags · table <min> · <bytes> B`. Exit 0 · 1 not a module of that shape · 2 usage."
-  (:require [System :as System] [vs.toolchain.bytes :as b]
+   <globals> globals <tags> tags · table <min> · <bytes> B`. Exit 0 · 1 not a module of that shape · 2 usage." {:vs/lang true}
+  (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]))
 
 (defn- fail [msg] (println (str "session-copy: " msg)) (System/exit 1))
@@ -29,7 +29,7 @@
   "the sections of s, in file order: [id payload-start end section-start]"
   [s]
   (loop [p 8 out []]
-    (if (< p (.-length s))
+    (if (< p (count s))
       (let [q (wasm/leb-end s (+ p 1)) e (+ q (wasm/uleb s (+ p 1)))]
         (recur e (conj out [(.charCodeAt s p) q e p])))
       out)))
@@ -40,11 +40,11 @@
 
 (defn- after-count "past a vector section's count" [s sec] (wasm/leb-end s (nth sec 1)))
 
-(defn- section-bytes [id payload] (b/join-bytes [(b/byte-str id) (b/uleb (.-length payload)) payload]))
+(defn- section-bytes [id payload] (b/join-bytes [(b/byte-str id) (b/uleb (count payload)) payload]))
 
 (defn- entry "an import or export name, its kind byte and index (or, for an import, its type bytes)"
   [nm kind tail]
-  (b/join-bytes [(b/uleb (.-length nm)) nm (b/byte-str kind) tail]))
+  (b/join-bytes [(b/uleb (count nm)) nm (b/byte-str kind) tail]))
 
 (defn- named-exports
   "the export entries `<prefix><i>` of kind for i in [0, n)"
@@ -87,7 +87,7 @@
                                      [])))
                                (range (count segs)))
                        [(b/byte-str 0x0b)]))]
-    (b/join-bytes [(b/uleb (.-length code)) code])))
+    (b/join-bytes [(b/uleb (count code)) code])))
 
 (let [args (vec *command-line-args*) in (get args 0) out (get args 1)]
   (when (or (nil? in) (nil? out))
@@ -95,7 +95,7 @@
     (System/exit 2))
   (b/init-bytes!)
   (let [s (slurp in)
-        _ (when (or (< (.-length s) 8) (not= (.charCodeAt s 1) 0x61)) (fail (str in " is not a wasm module")))
+        _ (when (or (< (count s) 8) (not= (.charCodeAt s 1) 0x61)) (fail (str in " is not a wasm module")))
         secs (sections s)
         imp (find-sec secs 2) fsec (find-sec secs 3) tab (find-sec secs 4) msec (find-sec secs 5)
         gsec (find-sec secs 6) xsec (find-sec secs 7) tsec (find-sec secs 13)
@@ -107,7 +107,7 @@
         ng (vcount s gsec)
         nt (vcount s tsec)
         ;; the memory's limits, as written (flags · min · max)
-        mlim (.slice s (after-count s msec) (nth msec 2))
+        mlim (subs s (after-count s msec) (nth msec 2))
         ;; table 0: funcref · its minimum (the maximum dropped)
         tp (after-count s tab)
         _ (when (not= (.charCodeAt s tp) 0x70) (fail "table 0 is not funcref"))
@@ -125,40 +125,40 @@
         published (loop [p (after-count s xsec) i 0]
                     (if (>= i nx) false
                         (let [l (wasm/uleb s p) q (wasm/leb-end s p)]
-                          (if (= (.slice s q (+ q l)) "tbl") true
+                          (if (= (subs s q (+ q l)) "tbl") true
                               (recur (wasm/leb-end s (+ q l 1)) (+ i 1))))))
         payload
         (fn [[id st e hd]]
           (cond
-            (= id 2) (section-bytes 2 (b/join-bytes [(b/uleb (+ nimp 1)) (.slice s (after-count s imp) e)
+            (= id 2) (section-bytes 2 (b/join-bytes [(b/uleb (+ nimp 1)) (subs s (after-count s imp) e)
                                                      (b/join-bytes [(b/uleb 3) "env" (b/uleb 6) "memory"
                                                                     (b/byte-str 2) mlim])]))
-            (= id 1) (section-bytes 1 (b/join-bytes [(b/uleb (+ ntype 1)) (.slice s (after-count s tysec) e)
+            (= id 1) (section-bytes 1 (b/join-bytes [(b/uleb (+ ntype 1)) (subs s (after-count s tysec) e)
                                                      (b/byte-str 0x60) (b/byte-str 0) (b/byte-str 0)]))
-            (= id 3) (section-bytes 3 (b/join-bytes [(b/uleb (+ (vcount s fsec) 1)) (.slice s (after-count s fsec) e)
+            (= id 3) (section-bytes 3 (b/join-bytes [(b/uleb (+ (vcount s fsec) 1)) (subs s (after-count s fsec) e)
                                                      (b/uleb ntype)]))
-            (and published (= id 4)) (.slice s hd e)
+            (and published (= id 4)) (subs s hd e)
             (= id 4) (section-bytes 4 (b/join-bytes [(b/uleb 1) (b/byte-str 0x70) (b/byte-str 0) (b/uleb tmin)]))
             (= id 5) ""
-            (and published (= id 7)) (section-bytes 7 (b/join-bytes [(b/uleb (+ nx 1)) (.slice s (after-count s xsec) e)
+            (and published (= id 7)) (section-bytes 7 (b/join-bytes [(b/uleb (+ nx 1)) (subs s (after-count s xsec) e)
                                                                      init-exp]))
             (= id 7) (section-bytes 7 (b/join-bytes
-                                       (concat [(b/uleb (+ nx 1 nf ng nt 1)) (.slice s (after-count s xsec) e)
+                                       (concat [(b/uleb (+ nx 1 nf ng nt 1)) (subs s (after-count s xsec) e)
                                                 (entry "tbl" 1 (b/uleb 0))]
                                                (named-exports "f" 0 nf)
                                                (named-exports "g" 3 ng)
                                                (named-exports "t" 4 nt)
                                                [init-exp])))
-            (= id 10) (section-bytes 10 (b/join-bytes [(b/uleb (+ (vcount s csec) 1)) (.slice s (after-count s csec) e)
+            (= id 10) (section-bytes 10 (b/join-bytes [(b/uleb (+ (vcount s csec) 1)) (subs s (after-count s csec) e)
                                                        (init-body segs)]))
             (= id 11) (section-bytes 11 (b/join-bytes
                                          (concat [(b/uleb (count segs))]
                                                  (map (fn [[fl off a e2]]
-                                                        (b/join-bytes [(b/byte-str 1) (b/uleb (- e2 a)) (.slice s a e2)]))
+                                                        (b/join-bytes [(b/byte-str 1) (b/uleb (- e2 a)) (subs s a e2)]))
                                                       segs))))
-            :else (.slice s hd e)))
-        bytes (b/join-bytes (into [(.slice s 0 8)] (map payload secs)))]
+            :else (subs s hd e)))
+        bytes (b/join-bytes (into [(subs s 0 8)] (map payload secs)))]
     (spit out bytes)
     (println (str "session-copy: " nf " functions " ng " globals " nt " tags · table " tmin " · "
                   (count (filter (fn [g] (= (first g) 0)) segs)) " active segments made passive (init-memory, function " nf ") · "
-                  (.-length bytes) " B"))))
+                  (count bytes) " B"))))

@@ -1,6 +1,6 @@
 (ns vs.tool.bake
   "bake — THE LINK STEP's template builder's tool, run by vs/toolchain/bake-cut every link (U4.4 (i)): `assemble <wat-dir>
-   <out.wasm>` the template in one process, the module and its .names. Paths are relative to vs/, preopened as `/`."
+   <out.wasm>` the template in one process, the module and its .names. Paths are relative to vs/, preopened as `/`." {:vs/lang true}
   (:require [vs.toolchain.bake :as bake]
             [vs.file :as file]))
 
@@ -12,5 +12,5 @@
     (let [r (bake/assemble (nth args 1))]
       (file/write-file (nth args 2) (:module r))
       (file/write-file (str (subs (nth args 2) 0 (- (count (nth args 2)) 5)) ".names") (:names r))
-      (println (str "BAKE assemble: " (nth args 2) " " (.-length (:module r)) " B")))
+      (println (str "BAKE assemble: " (nth args 2) " " (count (:module r)) " B")))
     :else (bake/fail "usage: assemble <wat-dir> <out.wasm>")))

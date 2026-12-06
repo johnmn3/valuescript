@@ -1,6 +1,6 @@
 (ns java.nio.file.StandardCopyOption
   "java.nio.file.StandardCopyOption — an enum of the java.nio.file options (UP1 A6b): each constant an instance
-   {:vs-type \"java.nio.file.StandardCopyOption\" :name \"<NAME>\"}; name, toString and ordinal answer it."
+   {:vs-type \"java.nio.file.StandardCopyOption\" :name \"<NAME>\"}; name, toString and ordinal answer it." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (def REPLACE_EXISTING {:vs-type "java.nio.file.StandardCopyOption" :name "REPLACE_EXISTING" :ordinal 0})

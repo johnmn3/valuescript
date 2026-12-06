@@ -23,6 +23,7 @@
    forms, and parenthesized blocks; // and /* */ comments skipped); scanning stops at the first top-level
    func/type/var/const, since Go requires imports first. Solution code (rule 16): no host interop beyond
    reading the files it is handed."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]))
 

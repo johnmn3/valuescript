@@ -3,7 +3,7 @@
    set), has, delete (answers whether the value was there), clear, size, forEach (value, value, set), values, keys
    (the same) and entries ([v v] pairs), each an array in insertion order — JavaScript's order. Values compare as
    values do here. Asked for by borkdude/reagami 562cf3d (vendor/cljs/reagami): `(def properties (js/Set. [\"checked\"
-   …]))`. Computation, so a native shim — never the page's Set."
+   …]))`. Computation, so a native shim — never the page's Set." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- st [s] (get s :vs-entries))   ;; an atom: {:in #{values} :vs [values in insertion order]}

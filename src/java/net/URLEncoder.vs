@@ -1,7 +1,7 @@
 (ns java.net.URLEncoder
   "java.net.URLEncoder — application/x-www-form-urlencoded encoding (UP1 A6b; the JDK's algorithm): a-z A-Z 0-9
    . - * _ stay, a space is +, and every run of other characters is converted to bytes in the charset AS ONE
-   STRING (so UTF-16 writes its byte-order mark per run), each byte %XX in upper-case hex."
+   STRING (so UTF-16 writes its byte-order mark per run), each byte %XX in upper-case hex." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.nio.charset.Charset :as cs]
             [java.io.UnsupportedEncodingException]))
@@ -15,7 +15,7 @@
   [bs]
   (apply str (map (fn [k] (let [b (.charCodeAt bs k) h (bit-shift-right b 4) l (bit-and b 15)]
                             (str "%" (subs cs/-hex h (inc h)) (subs cs/-hex l (inc l)))))
-                  (range (.-length bs)))))
+                  (range (count bs)))))
 
 (defn- encode-in [s cname]
   (let [cps (cs/-code-points s) n (count cps)]

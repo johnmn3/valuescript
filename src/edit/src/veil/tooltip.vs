@@ -6,7 +6,7 @@
    a content-fn that produces hiccup given a view, and an above? flag
    indicating whether the tooltip appears above or below the position.
 
-   Phase 12 of the Veil code editor.")
+   Phase 12 of the Veil code editor." {:vs/lang true})
 
 ;; ── Tooltip constructors ──────────────────────────────────────────
 

@@ -5,7 +5,8 @@
    (John's DP-3, vs.build-install/default-policy). An out-of-grant import is refused by name.
    Timings use the item-10 harness arithmetic (vs.toolchain.link-latency). The narrowed
    runtime pin is recorded here; the blob is not in git."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.build-engine :as eng]
             [vs.build-install :as bi]
             [vs.toolchain.bytes :as b]
@@ -33,9 +34,9 @@
 ;; ── tiny core modules (import section only; enough for prove-module!) ────────────────────────────────
 
 (defn- bs [ints] (b/bytes-of-ints ints))
-(defn- nm [s] (b/join-bytes [(b/uleb (.-length s)) s]))
+(defn- nm [s] (b/join-bytes [(b/uleb (count s)) s]))
 (defn- vec-of [items] (b/join-bytes (cons (b/uleb (count items)) items)))
-(defn- sec [id content] (b/join-bytes [(bs [id]) (b/uleb (.-length content)) content]))
+(defn- sec [id content] (b/join-bytes [(bs [id]) (b/uleb (count content)) content]))
 
 (defn preview1-module
   "a core module that imports wasi_snapshot_preview1 `name` (type [nparams 1], i32 only)"

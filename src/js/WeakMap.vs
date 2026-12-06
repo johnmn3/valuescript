@@ -6,7 +6,7 @@
    is its own atom. Asked for by replicant.dom (replicant 2026.07.1): `(def memories (js/WeakMap.))`, the life-cycle
    memory of a rendered node, read with (.get memories node) and written with (.set memories node memory).
    Not carried: weakness — an entry lives as long as its map (this runtime has no collector that could observe a key's
-   reachability); a page that renders for hours keeps the memory of every node it ever remembered."
+   reachability); a page that renders for hours keeps the memory of every node it ever remembered." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- entries [m] (get m :vs-entries))

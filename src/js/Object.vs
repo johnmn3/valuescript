@@ -2,7 +2,7 @@
   "js.Object — JavaScript's Object (CLJSJ; docs/cljs-compat/design.md §5): the constructor, the statics programs call
    (assign, keys, values, entries, fromEntries, is, freeze, isFrozen, create, getPrototypeOf, hasOwn,
    defineProperty's value form) and Object.prototype's hasOwnProperty / toString / valueOf. Own properties are a box's
-   (vs.cljs); freeze is the identity (recorded: a frozen object stays writable)."
+   (vs.cljs); freeze is the identity (recorded: a frozen object stays writable)." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn- arg [args k] (nth args k nil))
@@ -15,7 +15,7 @@
 
 (defn- same-value? [a b]
   (cond (and (j/nan? a) (j/nan? b)) true
-        (and (number? a) (number? b)) (== a b)
+        (and (number? a) (number? b)) (= a b)
         (and (map? a) (map? b) (contains? a :vs-props)) (identical? (get a :vs-props) (get b :vs-props))
         :else (= a b)))
 

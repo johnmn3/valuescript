@@ -8,8 +8,8 @@
    path (scripts/mesh-fast, whose miss falls back to the bash leg) is not what answers. wasmtime: VS_ENGINE=wasmtime,
    scripts/vs-wasm-leg — FROZEN, its lib_roots reads no deps.edn; it answers `X 2 0 0 Could not locate proj/core.vs …`
    (exit 75) and stays red until that leg reads the project's :paths.
-   Exit 0 PASS · 1 FAIL · 2 usage."
-  (:require [System :as System] [clojure.string :as str]
+   Exit 0 PASS · 1 FAIL · 2 usage." {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.host :as host]))
 
 (def ^:private want "project-paths 42 1")

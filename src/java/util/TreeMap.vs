@@ -4,7 +4,7 @@
    calls it, or a Comparator shim); the comparator decides key identity, as compare = 0 does in the JDK, and a nil
    key under natural order is NullPointerException. The NavigableMap methods (first / last / floor / ceiling /
    higher / lower keys and entries, poll, head / tail / sub maps, descendingMap) answer as the JDK's; the sub-maps
-   and key sets are snapshots, not live views."
+   and key sets are snapshots, not live views." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractMap :as am]
             [java.util.AbstractCollection :as ac]

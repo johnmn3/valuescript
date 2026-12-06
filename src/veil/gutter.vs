@@ -5,7 +5,7 @@
    git-diff indicators, fold toggles, etc.) alongside the editor content.
    Only lines in the current viewport are rendered.
 
-   Phase 12 of the Veil code editor."
+   Phase 12 of the Veil code editor." {:vs/lang true}
   (:require [veil.heightmap :as hm]))
 
 ;; ── Gutter marker constructors ────────────────────────────────────

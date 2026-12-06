@@ -22,7 +22,7 @@
      (unhex h)                   the binary of hex text (either case)
      (to-b64 b) (from-b64 s)     base64 text ⇄ a binary, the kernel's rows
      (compare a b)               -1 / 0 / 1, unsigned lexicographic, a shorter run first
-     (bytes? x)                  is x a binary"
+     (bytes? x)                  is x a binary" {:vs/lang true}
   (:refer-clojure :exclude [compare]))
 
 (defn bytes? "is x a binary" [x] (binary? x))
@@ -36,7 +36,7 @@
         (or (symbol? x) (keyword? x)) (vs.core/rt-bin-of x)   ; a byte string whose lead byte types it (':' / 0x01)
         :else (apply binary (map (fn [n] (bit-and n 255)) x))))
 
-(defn len "the number of bytes (a byte string's too: its byte length, not its chars)" [b] (if (string? b) (.-length b) (count b)))
+(defn len "the number of bytes" [b] (count b))
 (defn at "the byte at i, 0..255" [b i] (binary-ubyte b i))
 
 (defn of-ints "the binary of a sequence of integers, each taken mod 256" [v]
@@ -56,14 +56,7 @@
    behind the core's variadic bytes) — the core's variadic `binary` folds rt-bytes left, a copy of the growing body per
    piece (MEASURED: eve_wire_test's 64 MB pages map trapped encoding through it)"
   [bs]
-  ;; one leaf of the total, each piece put once (a user namespace's `bytes` is core.clj's byte-array cast, not the
-  ;; language's variadic join)
-  (if (empty? bs)
-    (binary)
-    (let [ps (mapv piece bs)
-          out (__vs-rt-strleaf (reduce (fn [a p] (+ a (.-length p))) 0 ps))]
-      (reduce (fn [at p] (__vs-rt-strput out at p)) 0 ps)
-      (vs.core/rt-bin-of (vs.core/rt-strleaf-done out)))))
+  (if (empty? bs) (binary) (vs.core/rt-bin-of (apply bytes (mapv piece bs)))))
 
 (defn slice
   "the bytes [from, to) of b (to clamped to the length): the kernel's rt-bin-sub row (CP31), one copy of those bytes

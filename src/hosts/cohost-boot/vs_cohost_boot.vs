@@ -7,7 +7,7 @@
             [vs.reader :as rdr]))
 (println "VS-COHOST: host" (host/host-name) "core-ns" (host/core-ns-sym))
 
-;; ── the bench's native side (src/hosts/cohost-boot/bench.repl): each workload compiled here, the same text bench.repl evals over
+;; ── the bench's native side (cohost-boot/bench.repl): each workload compiled here, the same text bench.repl evals over
 ;; VS's core in the REPL and over the booted stock core ──
 (defn now-ns [] (System/nanoTime))
 (defn time-ms "mean ms of reps calls of f" [f reps]

@@ -1,10 +1,10 @@
 (ns js.String
   "js.String — JavaScript's String and String.prototype (CLJSJ; docs/cljs-compat/design.md §5).
 
-   A string here is read by CHARACTER (code point): length, indexes and charCodeAt count and read characters, which
-   equal JavaScript's UTF-16 units for text inside the Basic Multilingual Plane (past it a character is one, not two
-   units — the deviation the design records). toUpperCase / toLowerCase map ASCII letters, as clojure.string's case
-   fns. A RegExp argument (a CLJS literal or a RegExp box) is served by js.RegExp's positions."
+   A string here is the runtime's UTF-8 byte string: length, indexes and charCodeAt count and read BYTES, which equal
+   JavaScript's UTF-16 units for ASCII text only (the runtime-wide deviation the design records). toUpperCase /
+   toLowerCase map ASCII letters, as clojure.string's case fns. A RegExp argument (a CLJS literal or a RegExp box) is
+   served by js.RegExp's positions." {:vs/lang true}
   (:require [vs.cljs :as j]
             [js.RegExp :as rx]))
 
@@ -25,7 +25,7 @@
   (let [k (int-arg v dflt)] (clamp (if (< k 0) (+ n k) k) 0 n)))
 
 (defn index-of
-  "the first character offset of `search` in s at or after `from`, or -1"
+  "the first byte offset of `search` in s at or after `from`, or -1"
   [s search from]
   (let [n (count s) from (clamp from 0 n)]
     (if (= search "")
@@ -33,7 +33,7 @@
       (let [i (.indexOf (subs s from) search)] (if (< i 0) -1 (+ i from))))))
 
 (defn last-index-of
-  "the last character offset of `search` in s at or before `from`, or -1"
+  "the last byte offset of `search` in s at or before `from`, or -1"
   [s search from]
   (let [n (count s) from (clamp from 0 n)
         t (subs s 0 (min n (+ from (count search))))]
@@ -82,7 +82,7 @@
 
 (def proto-methods
   {"charAt" (fn [s & a] (let [k (int-arg (arg a 0) 0)] (if (and (>= k 0) (< k (count s))) (subs s k (inc k)) "")))
-   "charCodeAt" (fn [s & a] (let [k (int-arg (arg a 0) 0)] (if (and (>= k 0) (< k (count s))) (int (nth s k)) j/nan-value)))
+   "charCodeAt" (fn [s & a] (let [k (int-arg (arg a 0) 0)] (if (and (>= k 0) (< k (count s))) (.charCodeAt s k) j/nan-value)))
    "codePointAt" (fn [s & a] (code-point-at s (int-arg (arg a 0) 0)))
    "at" (fn [s & a] (let [n (count s) k (int-arg (arg a 0) 0) k (if (< k 0) (+ n k) k)]
                       (if (and (>= k 0) (< k n)) (subs s k (inc k)) nil)))

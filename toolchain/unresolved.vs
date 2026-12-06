@@ -14,13 +14,9 @@
    the list, one `STALE <name>` per declared name no site is bound to any more (the list only shrinks), then
    `UNRESOLVED-CALLEES: sites=<s> names=<n> allowed=<a> stale=<t> -> CLEAN|<u> UNRESOLVED, <t> STALE`. Exit 0 CLEAN ·
    1 a name outside the list or a stale one · 2 usage · 3 the module is refused. With no allow file every name is
-   outside the list and the exit is 1 when there is any."
-  (:require [System :as System] [vs.toolchain.wasm :as wasm]
-            [vs.toolchain.symtab :as symtab]
-            [vs.toolchain.bytes :as b])
-  (:refer-clojure :exclude [aget alength aset int-array]))
-
-(b/init-bytes!)   ;; `needles` builds its byte strings with vs.toolchain.bytes
+   outside the list and the exit is 1 when there is any." {:vs/lang true}
+  (:require [vs.toolchain.wasm :as wasm]
+            [vs.toolchain.symtab :as symtab]))
 
 (def throw-prefix "DIRECT/throw-")
 
@@ -47,20 +43,20 @@
 
 (def dispatch-prefix "DIRECT/dispatch-")
 
-(defn- digits-value [s] (loop [i 0 v 0] (if (< i (.-length s)) (recur (+ i 1) (+ (* v 10) (- (.charCodeAt s i) 48))) v)))
+(defn- digits-value [s] (loop [i 0 v 0] (if (< i (count s)) (recur (+ i 1) (+ (* v 10) (- (.charCodeAt s i) 48))) v)))
 
 (defn- adapter-functions
   "an int array over the function indices: 1 + n where the names file calls the function <prefix><n> (DIRECT/throw-<n>,
    DIRECT/dispatch-<n>: THE LINK's direct-call adapters, boot.vs $lk_dadapt), 0 elsewhere"
   [names nf prefix]
-  (let [out (int-array nf) b (:bytes names) pl (.-length prefix)]
+  (let [out (int-array nf) b (:bytes names) pl (count prefix)]
     (loop [k 0]
       (when (< k nf) (aset out k 0) (recur (+ k 1))))
     (loop [k 0]
       (when (< k (:n names))
         (let [a (aget (:at names) k) e (aget (:end names) k) f (aget (:idx names) k)]
-          (when (and (> (- e a) pl) (< f nf) (= (.slice b a (+ a pl)) prefix))
-            (aset out f (+ 1 (digits-value (.slice b (+ a pl) e))))))
+          (when (and (> (- e a) pl) (< f nf) (= (subs b a (+ a pl)) prefix))
+            (aset out f (+ 1 (digits-value (subs b (+ a pl) e))))))
         (recur (+ k 1))))
     out))
 
@@ -68,18 +64,18 @@
   "the byte strings a body that matters to `scan-bodies` holds: `memory.init` (0xfc 8) and `call` (0x10) of each throw
    adapter"
   [throw]
-  (loop [t 0 out [(b/bytes-of-ints [0xfc 8])]]
+  (loop [t 0 out [(str (byte 0xfc) (byte 8))]]
     (if (< t (alength throw))
-      (recur (+ t 1) (if (> (aget throw t) 0) (conj out (b/bytes-of-ints (cons 0x10 (wasm/enc-u t)))) out))
+      (recur (+ t 1) (if (> (aget throw t) 0) (conj out (apply str (byte 0x10) (map byte (wasm/enc-u t)))) out))
       out)))
 
 (defn- may-matter?
-  "the body [a, e) of s holds one of the needles' bytes (`__vs-rt-str-find`, the kernel's byte search). A body that holds none
+  "the body [a, e) of s holds one of the needles' bytes (`.indexOf`, the kernel's byte search). A body that holds none
    sets no leaf and binds no site, so its instruction walk is skipped — the same leaf, sites and report (MEASURED, Act 4
    U4.1: the walk of every body was the read's cost). It also goes uncounted in `bad`, the bodies the walk could not
    finish: a module that has passed the link's VALID compile, the only one this tool reads there, has none"
   [s a e ndl]
-  (let [b (.slice s a e)] (some (fn [x] (some? (__vs-rt-str-find b x 0))) ndl)))
+  (let [b (subs s a e)] (some (fn [x] (>= (.indexOf b x) 0)) ndl)))
 
 (defn- scan-bodies
   "every defined function's walk: the leaf inits (global -> data segment: `memory.init <seg>` then the next
@@ -119,17 +115,17 @@
 (defn- allow-names
   "the names an allow file declares: the first token of every line, past `;` and `#` comments -> a set"
   [text]
-  (let [n (.-length text)]
+  (let [n (count text)]
     (loop [i 0 out #{}]
       (if (>= i n)
         out
         (let [e (loop [j i] (if (and (< j n) (not= 10 (.charCodeAt text j))) (recur (+ j 1)) j))
-              line (.slice text i e)
-              cut (loop [j 0] (if (and (< j (.-length line)) (not= 59 (.charCodeAt line j)) (not= 35 (.charCodeAt line j))) (recur (+ j 1)) j))
-              body (.slice line 0 cut)
-              st (loop [j 0] (if (and (< j (.-length body)) (<= (.charCodeAt body j) 32)) (recur (+ j 1)) j))
-              en (loop [j st] (if (and (< j (.-length body)) (> (.charCodeAt body j) 32)) (recur (+ j 1)) j))]
-          (recur (+ e 1) (if (> en st) (conj out (.slice body st en)) out)))))))
+              line (subs text i e)
+              cut (loop [j 0] (if (and (< j (count line)) (not= 59 (.charCodeAt line j)) (not= 35 (.charCodeAt line j))) (recur (+ j 1)) j))
+              body (subs line 0 cut)
+              st (loop [j 0] (if (and (< j (count body)) (<= (.charCodeAt body j) 32)) (recur (+ j 1)) j))
+              en (loop [j st] (if (and (< j (count body)) (> (.charCodeAt body j) 32)) (recur (+ j 1)) j))]
+          (recur (+ e 1) (if (> en st) (conj out (subs body st en)) out)))))))
 
 (defn- usage []
   (println "usage: unresolved <module.wasm> <names> [<allow-file>] | unresolved arms <module.wasm> <names>")
@@ -159,7 +155,7 @@
             text-of (fn [g]
                       (let [sg (aget leaf g)]
                         (if (and (>= sg 0) (some? starts) (< sg (alength starts)))
-                          (.slice s (aget starts sg) (+ (aget starts sg) (aget lens sg)))
+                          (subs s (aget starts sg) (+ (aget starts sg) (aget lens sg)))
                           (str "<global " g ">"))))
             ;; a STRING_LEAF at memory address a: its length at a+16, its bytes from a+24, read from the active segment
             ;; that holds them
@@ -174,7 +170,7 @@
                           (let [o (+ (aget starts k) (- a (aget addrs k)))
                                 ln (+ (.charCodeAt s (+ o 16)) (* 256 (.charCodeAt s (+ o 17))) (* 65536 (.charCodeAt s (+ o 18))))]
                             (if (<= (+ a 24 ln) (+ (aget addrs k) (aget lens k)))
-                              (.slice s (+ o 24) (+ o 24 ln))
+                              (subs s (+ o 24) (+ o 24 ln))
                               (str "<address " a ">"))))))]
         {:nsites nsites :bad bad
          :name-of (fn [i] (if const? (leaf-at (aget sites (* 3 i))) (text-of (aget sites (* 3 i)))))
@@ -216,8 +212,8 @@
 (defn- c2-tail-of?
   "t is `-c2-<nm>` followed by digits only (the arity variants' spelling, bake.vs alias-spans)"
   [t nm]
-  (let [p (str "-c2-" nm) pl (.-length p) n (.-length t)]
-    (and (>= n pl) (= (.slice t 0 pl) p)
+  (let [p (str "-c2-" nm) pl (count p) n (count t)]
+    (and (>= n pl) (= (subs t 0 pl) p)
          (loop [i pl] (cond (= i n) true
                             (let [ch (.charCodeAt t i)] (and (>= ch 48) (<= ch 57))) (recur (+ i 1))
                             :else false)))))

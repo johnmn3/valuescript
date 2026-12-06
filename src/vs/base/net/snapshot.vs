@@ -13,7 +13,7 @@
    Written in-language over vs.net.bytes (byte strings; IMPL-PLAN.md §9 A2): the kernel's serializer is not a program
    row, and the forms are a dozen lines. A value the kernel refuses to serialize (a char, a long outside int32, a
    number outside the int32 / float64 kinds) throws here as there (its -2). The lead-byte rule means a string that
-   starts with ':' or 0x01 reads back as a keyword or symbol — the kernel form's own ambiguity (A8)."
+   starts with ':' or 0x01 reads back as a keyword or symbol — the kernel form's own ambiguity (A8)." {:vs/lang true}
   (:require [vs.base.bin :as bytes]   ; the binary (U1b): serial forms are binaries
             [vs.base.net.bytes :as nb]   ; the readers' one string view (no binary sub-range row yet: vs.base.bin/slice)
             [vs.net.s3-sign :as s3]))
@@ -77,9 +77,9 @@
     (keyword? v) (string-form (str v))                                     ;; ":name" / ":ns/name" — the lead byte is the ':'
     (symbol? v) (string-form (bytes/join [(bytes/u8 1) (str v)]))         ;; 0x01 then the name
     (string? v) (string-form v)
-    ;; the box KIND decides, as the kernel's serializer does (eve.vs: the FLOAT64 / INT32 / LONG CIDs):
-    ;; vs.core/num-float? reads the box (a language namespace's integer? answered true for a whole-valued double —
-    ;; measured 2026-10-16, (integer? 1e300) — so the box is read, not the predicate)
+    ;; the box KIND decides, as the kernel's serializer does (eve.vs: the FLOAT64 / INT32 / LONG CIDs): in a lang
+    ;; namespace integer? answers true for a whole-valued double and float? true for a long outside int32 (measured
+    ;; 2026-10-16: (integer? 1e300), (float? 2147483648)); vs.core/num-float? reads the box
     (vs.core/num-float? v) (tagged TAG-FLOAT64 (bytes/join [(bytes/u32le (vs.core/rt-litbits-lo v)) (bytes/u32le (vs.core/rt-litbits-hi v))]))
     (integer? v) (if (and (>= v -2147483648) (<= v 2147483647))
                    (tagged TAG-INT32 (bytes/u32le v))

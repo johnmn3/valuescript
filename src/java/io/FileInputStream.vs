@@ -7,7 +7,7 @@
    memory and a file past 4 GiB reads to its end (the descriptor's position is the host's, 64-bit; its size is
    wasi/file-size, an i64). State: :fd :pos (bytes handed out) :size :closed :path.
    Anything else (a builder without the arms, a path that does not open as a regular file) is read whole when the
-   stream is constructed (the java.io.File host layer), State: :buf :pos :mark :count :closed :path."
+   stream is constructed (the java.io.File host layer), State: :buf :pos :mark :count :closed :path." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.InputStream :as is]
             [java.io.ByteArrayInputStream :as bais]
@@ -35,14 +35,14 @@
                       (let [bs (wasi/fd-read (get s :fd) (min n 65536))]
                         (if (nil? bs)
                           nil
-                          (do (reset! st (assoc s :pos (+ (get s :pos) (.-length bs)))) bs))))))
+                          (do (reset! st (assoc s :pos (+ (get s :pos) (count bs)))) bs))))))
    "-available" (fn [this] (let [s (open-check @(is/-st this))] (max 0 (min 2147483647 (- (get s :size) (get s :pos))))))
    "skip"       (fn [this n]
                   (loop [left n]
                     (if (<= left 0)
                       n
                       (let [bs (i/invoke this "-readBytes" (min left 65536))]
-                        (if (nil? bs) (- n left) (recur (- left (.-length bs))))))))
+                        (if (nil? bs) (- n left) (recur (- left (count bs))))))))
    "close"      (fn [this]
                   (let [st (is/-st this) s @st]
                     (if (get s :closed) nil (do (reset! st (assoc s :closed true)) (wasi/close (get s :fd)) nil))))})
@@ -69,7 +69,7 @@
                (let [r (f/-hread p)]
                  (if (number? r) (f/-fnf p r))
                  (i/new-object "java.io.FileInputStream"
-                               {:st (atom {:buf r :pos 0 :mark 0 :count (.-length r) :closed false :path p})})))))
+                               {:st (atom {:buf r :pos 0 :mark 0 :count (count r) :closed false :path p})})))))
    :methods {"-readBytes" (dispatch "-readBytes")
              "-available" (dispatch "-available")
              "skip"       (dispatch "skip")

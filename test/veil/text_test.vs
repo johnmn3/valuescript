@@ -1,5 +1,5 @@
 (ns veil.text-test
-  "Phase 0 gate tests for veil.text — B-tree of lines."
+  "Phase 0 gate tests for veil.text — B-tree of lines." {:vs/lang true}
   (:require [clojure.test :refer [deftest testing is]]
             [veil.text :refer [text-of text-from-string text-replace
                                text-line text-line-at text-slice

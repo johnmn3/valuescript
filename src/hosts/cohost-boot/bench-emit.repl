@@ -1,4 +1,4 @@
-;; src/hosts/cohost-boot/bench-emit.repl — the bench's stock side as a COMPILED program (docs/cohost-in-vs/PLAN.md K5), run by
+;; cohost-boot/bench-emit.repl — the bench's stock side as a COMPILED program (specs/cohost-in-vs/PLAN.md K5), run by
 ;; `scripts/cohost-boot <vs> bench-emit`: cohost.bench's cases (vendor/cohost/src/cohost/bench.cljc, at scale 1) written
 ;; as one program, cohost-bench.cases — each case's setup at top level and its body as (defn case-<id> [] body) — then
 ;; that program evaluated through cohost's loader (cohost.boot/eval-str) over a boot recorded with {:record? true}, and
@@ -12,7 +12,7 @@
 (require 'cohost.shim)
 (require 'cohost.boot)
 (require 'cohost.bench)
-(load-file "/valuescript/src/hosts/cohost-boot/lib.repl")
+(load-file "/valuescript/cohost-boot/lib.repl")
 (def emit-t0 (cohost.vs-boot/now-ns))
 (defn subst-n [s n] (when s (clojure.string/replace s "%N" (str n))))
 (def bench-cases (remove (fn [c] (= :string-join (first c))) cohost.bench/cases))
@@ -32,7 +32,7 @@
 (def emit-out "/valuescript/.work/cohost-boot/bench_stock.vs")
 (def emit-only nil)
 (def emit-range nil)   ;; one session (the bench's program is small; chunk it as emit.repl does if it outgrows the slab)
-(load-file "/valuescript/src/hosts/cohost-boot/emitter.repl")
+(load-file "/valuescript/cohost-boot/emitter.repl")
 (def bodies (into {} (map (fn [n] [n (mod-body n)]) mod-order)))
-(load-file "/valuescript/src/hosts/cohost-boot/emitter-tail.repl")
+(load-file "/valuescript/cohost-boot/emitter-tail.repl")
 (println "REPL: bench-emit done s" (quot (- (cohost.vs-boot/now-ns) emit-t0) 1000000000))

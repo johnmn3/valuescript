@@ -23,7 +23,7 @@
    `<output>.ops` exactly as a `fns` fragment of vs-to-wat.vs does; `scripts/kernel-rebuild` routes a
    one-body window that failed there to here, naming the file that defines it.
 
-   Arguments through the WASI arms, files through the first preopen (`slurp` / `spit`). No JavaScript."
+   Arguments through the WASI arms, files through the first preopen (`slurp` / `spit`). No JavaScript." {:vs/lang true}
   (:require [vs.wasm.transpile :as tp]
             [clojure.string :as cs]))
 
@@ -35,10 +35,10 @@
 ;; its forms as that one quoted vector (the `(ns …)` form and comments before it are skipped)
 (defn- body-of-source [path]
   (let [t (slurp path)
-        i (__vs-rt-str-find t "(def body" 0)]
+        i (cs/index-of t "(def body")]
     (when (nil? i)
       (throw (ex-info (str path ": no (def body …) form") {:path path})))
-    (let [d (vs.core/read-string (.slice t i))]
+    (let [d (read-string (subs t i))]
       (second (nth d 2)))))
 
 (let [args  *command-line-args*
@@ -46,14 +46,14 @@
       skel  (nth args 1 nil)]
   (when (or (nil? out) (nil? skel) (< (count args) 5))
     (throw (ex-info "usage: vs-to-wat-big.wasm <output> <skeleton> <start> <n> <source.vs>" {})))
-  (let [s     (vs.core/read-string (nth args 2))
-        n     (vs.core/read-string (nth args 3))
+  (let [s     (read-string (nth args 2))
+        n     (read-string (nth args 3))
         src   (nth args 4)
         whole (reduce (fn [m f] (let [nm (defn-name f)] (if nm (assoc m nm f) m)))
                       {} (body-of-source src))
         items (mapv (fn [f] (let [nm (defn-name f)]
                               (if (and nm (contains? whole nm)) (get whole nm) f)))
-                    (vs.core/read-string (slurp skel)))
+                    (read-string (slurp skel)))
         fnames (vec (keep defn-name items))
         _     (doseq [i (range s (+ s n))]
                 (when-not (contains? whole (nth fnames i nil))
@@ -67,4 +67,4 @@
     (spit (str out ".ops") (pr-str (vec (tp/window-runtime-ops built s n))))
     (let [frag (tp/emit-fn-window-str built s n)]
       (spit out frag)
-      (println "wrote" out "(" (.-length frag) "bytes )"))))
+      (println "wrote" out "(" (count frag) "bytes )"))))

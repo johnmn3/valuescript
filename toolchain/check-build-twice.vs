@@ -4,7 +4,8 @@
    DIGEST line per pair and PASS when every pair is byte-equal (tier 3 admitted), FAIL naming each differing
    pair otherwise (tier-2-only for the sister until fixed). Paths are cwd-relative (the guest root).
    Exit 0 on PASS, 1 otherwise."
-  (:require [System :as System] [vs.toolchain.bytes :as b]
+  {:vs/lang true}
+  (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.build-twice :as tw]))
 
 (b/init-bytes!)

@@ -1,8 +1,0 @@
-(ns cc-b)
-(defn t [label f] (println label (try (pr-str (f)) (catch Exception e (str "THROW " (ex-message e))))) (flush))
-(t "identical-map" (fn [] (identical? map clojure.core/map)))
-(t "bare-count-e" (fn [] (count "é")))
-(t "cc-count-e" (fn [] (clojure.core/count "é")))
-(t "bare-eq" (fn [] (= 1 1.0)))
-(t "cc-eq" (fn [] (clojure.core/= 1 1.0)))
-(t "bare-div" (fn [] (/ 1 2)))

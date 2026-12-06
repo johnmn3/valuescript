@@ -17,30 +17,27 @@
 
    The per-function tables (types, bodies, exports, globals) are int arrays: every persistent conj / assoc costs
    kilobytes on the compiled path (vs/toolchain/README.md, \"Memory\"), and the builder has 9,920 functions.
-   Solution code (rule 16): no host interop; every computation here is the language's own."
-  (:refer-clojure :exclude [aget aset int-array make-array]))
+   Solution code (rule 16): no host interop; every computation here is the language's own." {:vs/lang true})
 
 ;; ── bytes and LEB128 ────────────────────────────────────────────────────────────────────────────────────
 
 (defn uleb
-  "the unsigned LEB128 at p (64-bit wraparound: an i64's ten bytes read without overflow)"
+  "the unsigned LEB128 at p"
   [s p]
   (loop [p p r 0 m 1]
     (let [c (.charCodeAt s p)]
       (if (< c 128)
-        (unchecked-add r (unchecked-multiply c m))
-        (recur (+ p 1) (unchecked-add r (unchecked-multiply (- c 128) m)) (unchecked-multiply m 128))))))
+        (+ r (* c m))
+        (recur (+ p 1) (+ r (* (- c 128) m)) (* m 128))))))
 
 (defn sleb
-  "the signed LEB128 at p (64-bit wraparound: an i64's ten bytes read as the i64)"
+  "the signed LEB128 at p"
   [s p]
   (loop [p p r 0 m 1]
     (let [c (.charCodeAt s p)]
       (if (< c 128)
-        (if (< c 64)
-          (unchecked-add r (unchecked-multiply c m))
-          (unchecked-subtract (unchecked-add r (unchecked-multiply c m)) (unchecked-multiply m 128)))
-        (recur (+ p 1) (unchecked-add r (unchecked-multiply (- c 128) m)) (unchecked-multiply m 128))))))
+        (if (< c 64) (+ r (* c m)) (- (+ r (* c m)) (* m 128)))
+        (recur (+ p 1) (+ r (* (- c 128) m)) (* m 128))))))
 
 (defn leb-end
   "the offset after the LEB128 at p"
@@ -172,7 +169,7 @@
 ;; ── the module ──────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- magic? [s]
-  (and (>= (.-length s) 8)
+  (and (>= (count s) 8)
        (= (.charCodeAt s 0) 0) (= (.charCodeAt s 1) 0x61) (= (.charCodeAt s 2) 0x73) (= (.charCodeAt s 3) 0x6d)
        (= (.charCodeAt s 4) 1) (= (.charCodeAt s 5) 0) (= (.charCodeAt s 6) 0) (= (.charCodeAt s 7) 0)))
 
@@ -184,7 +181,7 @@
 (defn- read-sections [s]
   ;; a section's size LEB must end inside the module: MEASURED before (2026-11-27), a module cut after a section's id
   ;; byte read past its last byte and threw with no message instead of this refusal
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [p 8 out []]
       (if (< p n)
         (let [q (leb-end-within s (+ p 1) n) e (when q (+ q (uleb s (+ p 1))))]
@@ -206,7 +203,7 @@
       (let [[sid st e] (nth secs i)]
         (if (= sid 0)
           (let [nl (uleb s st) q (leb-end s st)]
-            (recur (+ i 1) (assoc out (.slice s q (+ q nl)) [(+ q nl) e i])))
+            (recur (+ i 1) (assoc out (subs s q (+ q nl)) [(+ q nl) e i])))
           (recur (+ i 1) out)))
       out)))
 
@@ -341,7 +338,7 @@
    the accessors below. Refuses (ex-info) bytes that are not a module"
   [b]
   (let [s (view b)]
-    (when-not (magic? s) (refuse "not a wasm module" {:bytes (.-length s)}))
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
     (let [secs (read-sections s)
           m {:bytes s :sections secs}
           imports (read-imports s (section m 2))
@@ -376,7 +373,7 @@
    that are not a module, and section sizes that overrun it"
   [b]
   (let [s (view b)]
-    (when-not (magic? s) (refuse "not a wasm module" {:bytes (.-length s)}))
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
     (let [m {:bytes s :sections (read-sections s)}]
       (assoc m :imports (read-imports s (section m 2))))))
 
@@ -413,7 +410,7 @@
    reads"
   [b]
   (let [s (view b)]
-    (when-not (magic? s) (refuse "not a wasm module" {:bytes (.-length s)}))
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
     (let [secs (read-sections s)
           m {:bytes s :sections secs}
           nimp (func-import-count s (section m 2))
@@ -466,7 +463,7 @@
 
 (defn export-index "export i's index" [m i] (aget (:exports m) (+ (* 6 i) 3)))
 
-(defn export-name "export i's name" [m i] (let [x (:exports m) o (* 6 i)] (.slice (:bytes m) (aget x o) (aget x (+ o 1)))))
+(defn export-name "export i's name" [m i] (let [x (:exports m) o (* 6 i)] (subs (:bytes m) (aget x o) (aget x (+ o 1)))))
 
 (defn global-range "global g's entry [start end): valtype, mutability, init expression" [m g]
   [(aget (:globals m) (* 2 g)) (aget (:globals m) (+ (* 2 g) 1))])
@@ -495,7 +492,7 @@
                 (loop [i 0 t (leb-end s q)]
                   (when (< i n)
                     (let [x (uleb s t) [a b] (read-name s (leb-end s t))]
-                      (when (< x nf) (aset out x (.slice s a b)))
+                      (when (< x nf) (aset out x (subs s a b)))
                       (recur (+ i 1) b))))))
             (recur e)))))
     out))
@@ -510,7 +507,7 @@
         (loop [i 0 p (leb-end s (first r)) out []]
           (if (< i n)
             (let [[a b] (read-name s (+ p 2)) e (leb-end s b)]
-              (recur (+ i 1) e (conj out [(.charCodeAt s p) (.charCodeAt s (+ p 1)) (.slice s a b) (uleb s b) p e])))
+              (recur (+ i 1) e (conj out [(.charCodeAt s p) (.charCodeAt s (+ p 1)) (subs s a b) (uleb s b) p e])))
             out))))))
 
 ;; ── the walk ────────────────────────────────────────────────────────────────────────────────────────────
@@ -573,7 +570,7 @@
   (let [a (make-array 256)]
     (loop [c 0]
       (when (< c 256)
-        (aset a c (str (.slice hex-digits (quot c 16) (+ (quot c 16) 1)) (.slice hex-digits (rem c 16) (+ (rem c 16) 1))))
+        (aset a c (str (subs hex-digits (quot c 16) (+ (quot c 16) 1)) (subs hex-digits (rem c 16) (+ (rem c 16) 1))))
         (recur (+ c 1))))
     a))
 

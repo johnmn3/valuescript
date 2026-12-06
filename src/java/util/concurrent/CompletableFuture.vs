@@ -13,7 +13,7 @@
    the same way; completeExceptionally stores its argument as given. join throws the stored CompletionException
    (wrapping a raw one), get throws ExecutionException with the underlying cause, a cancelled future throws
    CancellationException from both; exceptionally / handle / whenComplete see the stored exception.
-   {:vs-type \"java.util.concurrent.CompletableFuture\" :state <atom> :vs-deref <thunk>} — deref is get's."
+   {:vs-type \"java.util.concurrent.CompletableFuture\" :state <atom> :vs-deref <thunk>} — deref is get's." {:vs/lang true}
   (:require [vs.interop :as i]
             [Thread :as arm]
             [java.util.AbstractCollection :as ac]
@@ -21,8 +21,7 @@
             [java.util.concurrent.ExecutionException]
             [java.util.concurrent.CompletionException]
             [java.util.concurrent.CancellationException]
-            [java.util.concurrent.TimeoutException])
-  (:refer-clojure :exclude [hash]))
+            [java.util.concurrent.TimeoutException]))
 
 ;; ── states ────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn -st [cf] (deref (get cf :state)))

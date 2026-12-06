@@ -34,8 +34,7 @@
 ;; identity registries are per-install module state (one install per
 ;; process). The knc route only ever fires on the main thread (the wasm
 ;; runtime handle is null on workers).
-(ns vs.kernel-collections
-  (:refer-clojure :exclude [aget aset]))
+(ns vs.kernel-collections {:vs/lang true})
 
 ;; C1 — Ref registries + identity (the slab-Ref substrate and the F4
 ;;      creation fence).
@@ -55,12 +54,6 @@
 (declare knc? -ku8 js-bigint? js-number? -eve-coll? eve-to-knc from-form knc-kind knc-set-to-eve knc-set?
   knc-sorted-to-eve knc-sorted? -knc-sorted-set-create from-ast-node -acc-ctx -acc-new -acc-slab-leg? -acc-push!
   resolve-accumulator js-in? knc-assoc-ref knc-conj-ref knc-map-ref knc-vec-ref)
-
-(defn- -i32
-  "JavaScript's x|0 (ToInt32), which the old model's (-i32 x) was: nil and NaN 0, a double truncated, the integer
-   wrapped to its signed 32-bit word — a long (core.clj's bit-or is 64-bit and throws on a double)"
-  [x]
-  (if (nil? x) 0 (long (unchecked-int (long x)))))
 
 (defn js-object? [x]
   (if x
@@ -492,14 +485,14 @@
         a (._addrFromAbs es abs)
         e (.-entry a)
         off (.-offset a)
-        epoch (-i32 (.-epoch e))
+        epoch (bit-or (.-epoch e) 0)
         out (js/Uint8Array. n)]
     (loop [i 0]
       (if (< i n)
         (let [pos (+ off i)
-              chunk (-k1-chunk slab (.-pageCID e) epoch (quot pos 8192))
+              chunk (-k1-chunk slab (.-pageCID e) epoch (js/Math.floor (/ pos 8192)))
               inner (mod pos 8192)
-              take (min (- n i) (- 8192 inner))]
+              take (js/Math.min (- n i) (- 8192 inner))]
           (.set out (.subarray chunk inner (+ inner take)) i)
           (recur (+ i take)))
         out))))
@@ -537,7 +530,7 @@
                               (if (js/Object.is p "slice")
                                 (fn [b e] (-k1-read slab b (- (if (js/Object.is e js/undefined) (.-length (.-_u8 slab)) e) b)))
                                 (if (js/Object.is p "set")
-                                  (fn [bytes off] (-k1-write slab (-i32 off) bytes))
+                                  (fn [bytes off] (-k1-write slab (bit-or off 0) bytes))
                                   (if (js/Object.is p "fill")
                                     (fn [v b e] (let [n (- e b) a (js/Uint8Array. n)] (.fill a v) (-k1-write slab b a)))
                                     (js/Reflect.get (.-_u8 slab) p)))))))
@@ -586,7 +579,7 @@
       (let [inst (.-_instances slab)
             ax (if (and inst (.-alloc inst)) (.-exports (.-alloc inst)) nil)
             view (-kview slab)
-            pageOff (+ 65536 (* (quot (- absOff 65536) 1048576) 1048576))]
+            pageOff (+ 65536 (* (bit-or (/ (- absOff 65536) 1048576) 0) 1048576))]
         (if (or (not ax) (> (+ pageOff 24) (.-byteLength view)))
           nil
           (let [cls (.getInt32 view (+ pageOff 20) true)]
@@ -623,12 +616,12 @@
 ;; only the intern probe is JS.
 (defn to-int [ctx v]
   (if (-intern-on?)
-    (let [k (.concat "i" (.toString (-i32 v)))
+    (let [k (.concat "i" (.toString (bit-or v 0)))
           c (-intern-get k)]
       (if (js/Object.is c js/undefined)
-        (-intern-put k (.tvi (kv-of ctx) (-i32 v)))
+        (-intern-put k (.tvi (kv-of ctx) (bit-or v 0)))
         c))
-    (.tvi (kv-of ctx) (-i32 v))))
+    (.tvi (kv-of ctx) (bit-or v 0))))
 
 ;; INT32 value block -> JS int. Body: kval.vs fvi.
 (defn from-int [ctx off] (.fvi (kv-of ctx) off))
@@ -707,12 +700,12 @@
                            (.allocateInClass slab 4)
                            (.allocate slab size)))]
     (._refreshViews slab)
-    (.setInt32 (-kview slab) offset (-i32 typeKey) true)
+    (.setInt32 (-kview slab) offset (bit-or typeKey 0) true)
     (.setInt32 (-kview slab) (+ offset 16) n true)
     (loop [i 0]
       (if (< i n)
         (do (.setInt32 (-kview slab) (+ (+ offset 24) (* i 4))
-                       (-i32 (aget elemOffsets i)) true)
+                       (bit-or (aget elemOffsets i) 0) true)
             (recur (+ i 1)))
         nil))
     (._refreshViews slab)
@@ -776,7 +769,7 @@
 
 (defn -bigdec-create [ctx v]
   (-flat-bytes-block ctx typekey-bigdec
-    (-two-field-bytes (.toString (.-unscaled v)) (.toString (-i32 (.-scale v))))))
+    (-two-field-bytes (.toString (.-unscaled v)) (.toString (bit-or (.-scale v) 0)))))
 
 (defn -ratio-create [ctx v]
   (-flat-bytes-block ctx typekey-ratio
@@ -840,7 +833,7 @@
     (if (< sep 0) (throw (js/Error. "from-val: malformed bdec block (no NUL)")) nil)
     (let [u (-ku8 slab)
           unscaled (js/BigInt (-knc-decode u b (+ b sep)))
-          scale (long (js/parseInt (-knc-decode u (+ (+ b sep) 1) (+ b n)) 10))
+          scale (js/parseInt (-knc-decode u (+ (+ b sep) 1) (+ b n)) 10)
           o (js/JSON.parse "{}")]
       (set! (.-__vsBigdec o) true)
       (set! (.-unscaled o) unscaled)
@@ -1109,7 +1102,7 @@
       (js/Object.is k 15) nil
       (and (>= k 16) (<= k 18)) (register-knc (ref-of ctx off))
       :else (throw (js/Error. (.concat "from-val: unknown value type key 0x"
-                                       (.toString (bit-and (-type-key ctx off) 0xffffffff) 16))))))))
+                                       (.toString (unsigned-bit-shift-right (-type-key ctx off) 0) 16))))))))
 
 ;; Decode a flat FORM block back to a ._type-tagged JS array.
 (defn from-form [ctx off]
@@ -1145,17 +1138,17 @@
 ;; ── reader-control ctor ABI (offset-in / offset-out) ──────────────────
 (defn keyword-create-off [ctx nameOff nsOff]
   (let [name (from-val ctx nameOff)
-        ns (if (js/Object.is (-i32 nsOff) 0) nil (from-val ctx nsOff))]
+        ns (if (js/Object.is (bit-or nsOff 0) 0) nil (from-val ctx nsOff))]
     (-keyword-create ctx (.concat "" name) (if ns (.concat "" ns) nil))))
 
 (defn wrap-sym-off [ctx nameOff formOff]
   (let [name (from-val ctx nameOff)
         symOff (to-val ctx (.concat SYM-PREFIX name))]
-    (form-create ctx form-list-typekey (js/Array.of symOff (-i32 formOff)))))
+    (form-create ctx form-list-typekey (js/Array.of symOff (bit-or formOff 0)))))
 
 (defn wrap-deref-await-off [ctx formOff]
   (let [inner (form-create ctx form-list-typekey
-                          (js/Array.of (to-val ctx (.concat SYM-PREFIX "deref")) (-i32 formOff)))]
+                          (js/Array.of (to-val ctx (.concat SYM-PREFIX "deref")) (bit-or formOff 0)))]
     (form-create ctx form-list-typekey
                 (js/Array.of (to-val ctx (.concat SYM-PREFIX "js-await")) inner))))
 
@@ -1345,12 +1338,10 @@
 ;;    child inner-off @ root+277, kv_total u16 @+259, node_bm u32 @+265,
 ;;    child ExtCID slots @+269+ci*256+16) ──────────────────────────────
 (defn -popcount32 [x0]
-  ;; the 32-bit word unsigned, so every shift is a 32-bit one; the multiply's top byte is the count (no overflow: the
-  ;; product is below 2^53), masked back to 32 bits as Math.imul's word
-  (let [x1 (bit-and (long x0) 0xffffffff)
+  (let [x1 (bit-or x0 0)
         x2 (- x1 (bit-and (unsigned-bit-shift-right x1 1) 0x55555555))
         x3 (+ (bit-and x2 0x33333333) (bit-and (unsigned-bit-shift-right x2 2) 0x33333333))]
-    (unsigned-bit-shift-right (bit-and (* (bit-and (+ x3 (unsigned-bit-shift-right x3 4)) 0x0f0f0f0f) 0x01010101) 0xffffffff) 24)))
+    (unsigned-bit-shift-right (js/Math.imul (bit-and (+ x3 (unsigned-bit-shift-right x3 4)) 0x0f0f0f0f) 0x01010101) 24)))
 
 (defn -hm-dump-size [slab rootChild]
   (let [stack (js/Array.of rootChild)]
@@ -1579,7 +1570,7 @@
         false
         (if (>= (+ abs 4) lim)
           false
-          (let [page (+ 65536 (* (quot (- abs 65536) 1048576) 1048576))]
+          (let [page (+ 65536 (* (bit-or (/ (- abs 65536) 1048576) 0) 1048576))]
             (if (>= (+ page 64) lim)
               false
               (if (not (js/Object.is (.getInt32 view page true) 1346455365))
@@ -1593,14 +1584,14 @@
                     false
                     (if (< rel 0)
                       false
-                      (let [i (quot rel bsz)]
+                      (let [i (bit-or (/ rel bsz) 0)]
                         (if (not (js/Object.is (* i bsz) rel))
                           false
                           (if (>= i total)
                             false
                             (let [bit (bit-shift-left 1 (bit-and i 7))
                                   byt (aget u8 (+ (+ page bm-off)
-                                                  (quot i 8)))]
+                                                  (bit-or (/ i 8) 0)))]
                               (js/Object.is (bit-and byt bit) bit))))))))))))))))
 
 ;; ═════════════════════════════════════════════════════════════════════
@@ -2365,7 +2356,7 @@
 ;; written zero, every field the builder's.
 (defn -stage-extcid-into [ctx slotOff blockOff]
   (let [slab (.-slab ctx)]
-    (if (js/Object.is (-i32 blockOff) 0)
+    (if (js/Object.is (bit-or blockOff 0) 0)
       (.fill (-ku8 slab) 0 slotOff (+ slotOff EXTCID_CORE))
       (.slot_store_root (.-kx ctx) slotOff blockOff))
     (._refreshViews slab)
@@ -3129,7 +3120,7 @@
         (aset (.-_refHandles ctx) id ref)
         id))))
 (defn load-ref-handle [ctx id]
-  (if (or (nil? id) (js/Object.is (-i32 id) 0) (not (.-_refHandles ctx)))
+  (if (or (nil? id) (js/Object.is (bit-or id 0) 0) (not (.-_refHandles ctx)))
     nil
     (let [r (aget (.-_refHandles ctx) id)]
       (if (js/Object.is r js/undefined) nil r))))
@@ -3201,7 +3192,7 @@
 (defn ast-node-child-off [ctx slot]
   (cond
     (nil? slot) slot
-    (js/Object.is (-i32 slot) 0) slot
+    (js/Object.is (bit-or slot 0) 0) slot
     (< slot 0) slot
     (not (js/Object.is (-type-key ctx slot) typekey-int32)) slot
     :else
@@ -3250,12 +3241,12 @@
           nil
           (let [kind (aget (aget (.-fields s) idx) 1)
                 slotVal (cond
-                          (js/Object.is kind "i32") (-i32 value)
-                          (js/Object.is kind "i32n") (if (nil? value) 0 (-i32 value))
+                          (js/Object.is kind "i32") (bit-or value 0)
+                          (js/Object.is kind "i32n") (if (nil? value) 0 (bit-or value 0))
                           (js/Object.is kind "bool") (if (-js-truthy value) 1 0)
                           (js/Object.is kind "val") (if (js/Object.is value js/undefined) 0 (to-form-val ctx value))
                           (js/Object.is kind "str") (ast-node-str ctx value)
-                          (js/Object.is kind "child") (if (nil? value) 0 (-i32 value))
+                          (js/Object.is kind "child") (if (nil? value) 0 (bit-or value 0))
                           :else js/undefined)]
             (if (js/Object.is slotVal js/undefined)
               nil   ;; composite kind — not a single-slot scalar write
@@ -3313,7 +3304,7 @@
 (defn ast-node-loc-for [nd]
   (let [off (if (js-object? nd) (.-__astNodeOff nd) nil)
         c (aget -last-aux-ctx-box 0)]
-    (if (or (nil? off) (js/Object.is (-i32 off) 0)
+    (if (or (nil? off) (js/Object.is (bit-or off 0) 0)
             (nil? c) (not (.-_astNodeAux c)))
       js/undefined
       (let [r (aget (.-_astNodeAux c) off)]
@@ -3326,7 +3317,7 @@
 
 ;; Record an aux value for an AST-node offset.
 (defn ast-node-set-aux [ctx off key value]
-  (if (or (nil? off) (js/Object.is (-i32 off) 0) (nil? value))
+  (if (or (nil? off) (js/Object.is (bit-or off 0) 0) (nil? value))
     nil
     (let [m (-ast-node-aux-map ctx)
           rec0 (aget m off)
@@ -3347,8 +3338,8 @@
 ;; (0 ⇒ none) · rest bool @+36.
 (defn ast-node-binding-create [ctx slot nameLeaf initOff rest]
   (form-create ctx ast-node-binding
-              (js/Array.of (-i32 slot) (-i32 nameLeaf)
-                           (-i32 initOff) (if (-js-truthy rest) 1 0))))
+              (js/Array.of (bit-or slot 0) (bit-or nameLeaf 0)
+                           (bit-or initOff 0) (if (-js-truthy rest) 1 0))))
 (defn ast-node-binding? [ctx off]
   (js/Object.is (-type-key ctx off) ast-node-binding))
 (defn ast-node-binding-slot [ctx off] (form-nth ctx off 0))
@@ -3366,7 +3357,7 @@
 ;; is a fresh, unsealed per-compile block, so the write is safe.
 (defn ast-node-binding-set-init [ctx off initOff]
   (._refreshViews (.-slab ctx))
-  (.setInt32 (-kview (.-slab ctx)) (+ (+ off form-elem0-off) 8) (-i32 initOff) true)
+  (.setInt32 (-kview (.-slab ctx)) (+ (+ off form-elem0-off) 8) (bit-or initOff 0) true)
   off)
 
 ;; ── METAMAP (def/fn meta plain-JS object → flat MAP-form) ─────────────
@@ -3409,7 +3400,7 @@
 
 ;; Decode a flat meta MAP-form back to the plain JS meta object (0 ⇒ null).
 (defn ast-node-meta-read [ctx off]
-  (if (or (nil? off) (js/Object.is (-i32 off) 0))
+  (if (or (nil? off) (js/Object.is (bit-or off 0) 0))
     nil
     (let [n (form-count ctx off)
           out (js/JSON.parse "{}")]
@@ -3636,7 +3627,7 @@
     o))
 
 (defn from-ast-node [ctx off]
-  (if (or (nil? off) (js/Object.is (-i32 off) 0))
+  (if (or (nil? off) (js/Object.is (bit-or off 0) 0))
     nil
     (let [tk (ast-node-type-key ctx off)
           s (aget ast-node-shapes tk)]
@@ -3680,7 +3671,7 @@
 
 ;; The GENERAL flat-AST-node ctor: slots ride an existing FORM-list block.
 (defn ast-node-ctor-slots [ctx typeKey slotsListOff]
-  (if (or (nil? slotsListOff) (js/Object.is (-i32 slotsListOff) 0))
+  (if (or (nil? slotsListOff) (js/Object.is (bit-or slotsListOff 0) 0))
     (form-create ctx typeKey (js/Array.of))
     (let [n (form-count ctx slotsListOff)
           slots (js/Array.of)]
@@ -3692,25 +3683,25 @@
       (form-create ctx typeKey slots))))
 
 ;; Fixed-arity fast paths for the dominant small shapes.
-(defn ast-node-ctor-1 [ctx typeKey a] (form-create ctx typeKey (js/Array.of (-i32 a))))
-(defn ast-node-ctor-2 [ctx typeKey a b] (form-create ctx typeKey (js/Array.of (-i32 a) (-i32 b))))
-(defn ast-node-ctor-3 [ctx typeKey a b c] (form-create ctx typeKey (js/Array.of (-i32 a) (-i32 b) (-i32 c))))
-(defn ast-node-ctor-4 [ctx typeKey a b c d] (form-create ctx typeKey (js/Array.of (-i32 a) (-i32 b) (-i32 c) (-i32 d))))
-(defn ast-node-ctor-5 [ctx typeKey a b c d e] (form-create ctx typeKey (js/Array.of (-i32 a) (-i32 b) (-i32 c) (-i32 d) (-i32 e))))
+(defn ast-node-ctor-1 [ctx typeKey a] (form-create ctx typeKey (js/Array.of (bit-or a 0))))
+(defn ast-node-ctor-2 [ctx typeKey a b] (form-create ctx typeKey (js/Array.of (bit-or a 0) (bit-or b 0))))
+(defn ast-node-ctor-3 [ctx typeKey a b c] (form-create ctx typeKey (js/Array.of (bit-or a 0) (bit-or b 0) (bit-or c 0))))
+(defn ast-node-ctor-4 [ctx typeKey a b c d] (form-create ctx typeKey (js/Array.of (bit-or a 0) (bit-or b 0) (bit-or c 0) (bit-or d 0))))
+(defn ast-node-ctor-5 [ctx typeKey a b c d e] (form-create ctx typeKey (js/Array.of (bit-or a 0) (bit-or b 0) (bit-or c 0) (bit-or d 0) (bit-or e 0))))
 
 ;; ast-node-fn family — ALL 10 slots always built (a native arm building
 ;; fewer would leave the trailing fields OOB).
 (defn ast-node-fn-node-create [ctx params body]
-  (form-create ctx ast-node-fn (js/Array.of (-i32 params) (-i32 body) 0 0 0 0 0 0 0 0)))
+  (form-create ctx ast-node-fn (js/Array.of (bit-or params 0) (bit-or body 0) 0 0 0 0 0 0 0 0)))
 (defn ast-node-fn-arity-create [ctx params body variadic closedOver]
-  (form-create ctx ast-node-fn (js/Array.of (-i32 params) (-i32 body) (if (-js-truthy variadic) 1 0) (-i32 closedOver) 0 0 0 0 0 0)))
+  (form-create ctx ast-node-fn (js/Array.of (bit-or params 0) (bit-or body 0) (if (-js-truthy variadic) 1 0) (bit-or closedOver 0) 0 0 0 0 0 0)))
 (defn ast-node-fn-multi-create [ctx name arities selfSlot]
-  (form-create ctx ast-node-fn (js/Array.of 0 0 0 0 1 (-i32 arities) (-i32 selfSlot) (-i32 name) 0 0)))
+  (form-create ctx ast-node-fn (js/Array.of 0 0 0 0 1 (bit-or arities 0) (bit-or selfSlot 0) (bit-or name 0) 0 0)))
 
 ;; Nil-safe i32n unbox (k.uz) — a box_i32's payload @+16, or 0 for a
 ;; NIL/non-INT32 block (the inline unbox is NOT nil-safe).
 (defn unbox-i32n-off [ctx off]
-  (if (or (nil? off) (js/Object.is (-i32 off) 0))
+  (if (or (nil? off) (js/Object.is (bit-or off 0) 0))
     0
     (let [slab (.-slab ctx)]
       (._refreshViews slab)
@@ -3733,7 +3724,7 @@
     slot))
 
 ;; Create an owner-stamped transient accumulator vec (root offset > 0).
-(defn vec-accumulator-create [ctx owner] (.vec_transient (.-kx ctx) (-i32 owner)))
+(defn vec-accumulator-create [ctx owner] (.vec_transient (.-kx ctx) (bit-or owner 0)))
 
 ;; Push a JS value; returns the root to CONTINUE with (same root in
 ;; place, or a NEW persistent root after the spill fall-over). Throws on
@@ -3766,7 +3757,7 @@
 (defn vec-push-in-place [ctx root valOff]
   (let [kx (.-kx ctx)
         slab (.-slab ctx)]
-    (if (or (nil? valOff) (js/Object.is (-i32 valOff) 0) (< valOff 0)
+    (if (or (nil? valOff) (js/Object.is (bit-or valOff 0) 0) (< valOff 0)
             (js/Object.is (.vec_is_transient kx root) 1))
       -VEC_MUT_SPILL_DEEP
       (let [slot (-stage-extcid ctx valOff)]
@@ -3792,7 +3783,7 @@
 (defn vec-accumulator-release [ctx t]
   (let [kx (.-kx ctx)
         slab (.-slab ctx)]
-    (if (or (nil? t) (js/Object.is (-i32 t) 0)
+    (if (or (nil? t) (js/Object.is (bit-or t 0) 0)
             (not (js/Object.is (.vec_is_transient kx t) 1)))
       false
       (do
@@ -3808,7 +3799,7 @@
 (defn vec-accumulator-count [ctx t] (.vec_count (.-kx ctx) t))
 
 ;; Decode element i back to a JS value via the kernel's own nth.
-(defn vec-accumulator-nth [ctx t i] (from-val ctx (.vec_nth_off (.-kx ctx) t (-i32 i))))
+(defn vec-accumulator-nth [ctx t i] (from-val ctx (.vec_nth_off (.-kx ctx) t (bit-or i 0))))
 
 ;; Materialize the elements into a fresh JS array AND free each
 ;; element's value block (every element is a fresh single-owner scalar
@@ -3819,7 +3810,7 @@
         a (js/Array.of)]
     (loop [i 0]
       (if (< i n)
-        (let [off (.vec_nth_off kx t (-i32 i))]
+        (let [off (.vec_nth_off kx t (bit-or i 0))]
           (.push a (from-val ctx off))
           (if (> off 0) (-free-knc-temp (.-slab ctx) off) nil)
           (recur (+ i 1)))
@@ -3941,7 +3932,7 @@
     (if (or (js/Object.is v true) (js/Object.is v false))
       true
       (if (-va-num? v)
-        (if (js/Number.isInteger v) (js/Object.is (-i32 v) v) false)
+        (if (js/Number.isInteger v) (js/Object.is (bit-or v 0) v) false)
         (if (-va-str? v) (<= (.-length v) 2048) false)))))
 
 ;; demote the entry IN PLACE: drain the vec's elements to a JS array,
@@ -4079,7 +4070,7 @@
 (defn- -acc-set-i32! [ctx off v]
   (let [slab (.-slab ctx)]
     (._refreshViews slab)
-    (.setInt32 (-kview slab) off (-i32 v) true)
+    (.setInt32 (-kview slab) off (bit-or v 0) true)
     nil))
 (defn -acc-handle? [ctx x]
   (if (-va-num? x)

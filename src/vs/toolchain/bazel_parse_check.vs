@@ -17,6 +17,7 @@
    and names the exact bazel query commands the venue runs (parse every BUILD file; resolve every
    deps/srcs label). Two include() label forms are tried because Bazel's docs don't settle whether
    the label must name an existing package (P2). No records for this namespace (W0-B ruling)."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (def include-cases
@@ -66,12 +67,12 @@
     (vec (sort (distinct
                 (mapcat (fn [[_ text]]
                           (loop [from 0 acc []]
-                            (let [i (__vs-rt-str-find text marker from)]
+                            (let [i (str/index-of text marker from)]
                               (if (nil? i)
                                 acc
-                                (let [s (+ i (.-length marker))
-                                      e (__vs-rt-str-find text "\"" s)]
-                                  (recur (inc e) (conj acc (.slice text s e))))))))
+                                (let [s (+ i (count marker))
+                                      e (str/index-of text "\"" s)]
+                                  (recur (inc e) (conj acc (subs text s e))))))))
                         tree))))))
 
 (defn module-text
@@ -113,7 +114,7 @@
   (reduce + (map (fn [[p text]]
                    (if (str/ends-with? p "BUILD.bazel")
                      (loop [from 0 n 0]
-                       (let [i (__vs-rt-str-find text "\nvs_library(" from)]
+                       (let [i (str/index-of text "\nvs_library(" from)]
                          (if (nil? i) n (recur (inc i) (inc n)))))
                      0))
                  tree)))

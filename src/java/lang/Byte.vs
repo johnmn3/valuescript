@@ -1,7 +1,7 @@
 (ns java.lang.Byte
   "java.lang.Byte — the JDK surface Clojure programs call (UP1 A6a; contract
    test/up1-conformance/A6-CONTRACT.md). A byte collapses into java.lang.Long; the statics keep the JDK's
-   range checks and messages (Byte.parseByte parses an int, then range-checks it, as the JDK's)."
+   range checks and messages (Byte.parseByte parses an int, then range-checks it, as the JDK's)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Integer]))

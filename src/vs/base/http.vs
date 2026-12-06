@@ -11,7 +11,7 @@
    (post url body) (post url body init)     a POST of `body` (UTF-8 text)
 
    Where no host serves the family (the stock wasmtime CLI, `vs test`) every call throws `no host serves op family
-   :fetch` — loudly, by name (vs/docs/architecture.md §Host capabilities)."
+   :fetch` — loudly, by name (vs/docs/architecture.md §Host capabilities)." {:vs/lang true}
   (:refer-clojure :exclude [get])
   (:require [vs.host :as host]))
 

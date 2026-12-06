@@ -6,7 +6,8 @@
    file under bazel/gen/ (the tree is the generator's alone); print the
    file count. With --check, write nothing: exit 0 when every generated file under <root> is
    byte-identical to a fresh generation, 1 (and one STALE line per path) when not."
-  (:require [System :as System] [vs.toolchain.build-starlark :as sl]))
+  {:vs/lang true}
+  (:require [vs.toolchain.build-starlark :as sl]))
 
 (defn run
   "build-starlark <root> [--check] -> exit code."

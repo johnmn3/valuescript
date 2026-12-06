@@ -6,6 +6,7 @@
    build-model against the frozen registry before anything is rendered, and a jank target with no :jank
    declaration is refused (:build-starlark-legs/jank-undeclared) — jank has no tagger to fall back on.
    Pure data → text; W3-B's build-starlark keeps the VS leg (vs_library)."
+  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.toolchain.build-model :as bm]))
 
@@ -24,7 +25,7 @@
     (sequential? v)
     (let [items (map (fn [x] (render-value (str indent "    ") x)) v)
           one (str "[" (str/join ", " items) "]")]
-      (if (and (<= (count v) 1) (< (.-length one) 60))
+      (if (and (<= (count v) 1) (< (count one) 60))
         one
         (str "[\n" (str/join "" (map (fn [i] (str indent "    " i ",\n")) items)) indent "]")))
     :else (pr-str v)))

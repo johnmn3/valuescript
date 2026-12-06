@@ -17,9 +17,9 @@
 ;;
 ;; WIDTHS are what the JS twin measured: a string's UTF-16 length (-u16-len
 ;; — a character counts 1, an astral one 2), so a line holding é, — or 😀
-;; breaks where it broke. Byte offsets (-last-byte / -first-nl over
-;; .charCodeAt and the runtime's byte search) only ever locate a newline or
-;; a '/'; the width of the text after it is measured in UTF-16 units again.
+;; breaks where it broke. Byte offsets (.indexOf / .lastIndexOf, the
+;; native index of a string here) only ever locate a newline; the width of
+;; the text after it is measured in UTF-16 units again.
 ;;
 ;; MEMOISATION keys format-node's result by NODE IDENTITY and indent, as
 ;; the JS twin's WeakMap did, for one format-string top-level form at a
@@ -34,9 +34,8 @@
 ;; Thread-safety: the rosters are immutable data +
 ;; pure fns; the memo box is module state set per top-level form — the
 ;; same single-thread contract as the JS body's module-level _fmtMemo.
-(ns vs.vsfmt
-  (:require [vs.cst])
-  (:refer-clojure :exclude [aget alength aset conj! make-array]))
+(ns vs.vsfmt {:vs/lang true}
+  (:require [vs.cst]))
 
 (defn vec-contains? [xs x]
   (loop [i 0]
@@ -179,8 +178,9 @@
         (recur (inc i) (if (= (bit-and b 192) 128) n (if (>= b 240) (+ n 2) (inc n)))))
       n)))
 
-;; Any non-ASCII byte. (Not `count`: a string's count is its characters
-;; (Clojure's model), and the JS twin's width is UTF-16 units.)
+;; Any non-ASCII byte. (Not `count`: in a vs.* namespace a string's count
+;; is its BYTE length — MEASURED, 2026-10-06: (count " — ") is 5 here, 3 in
+;; a program's own namespace.)
 (def -non-ascii-re #"[^\x00-\x7F]")
 
 ;; The UTF-16 length of s (the JS twin's .length). An ASCII string's is its
@@ -188,17 +188,6 @@
 (defn -u16-len [s]
   (let [len (.-length s)]
     (if (nil? (re-find -non-ascii-re s)) len (-u16-span s 0 len))))
-
-;; The byte index of the last byte b of s, or -1.
-(defn -last-byte [s b]
-  (loop [i (dec (.-length s))]
-    (cond (< i 0) -1
-          (= b (.charCodeAt s i)) i
-          :else (recur (dec i)))))
-
-;; The byte index of the first '\n' of s, or -1.
-(defn -first-nl [s]
-  (let [i (__vs-rt-str-find s "\n" 0)] (if (nil? i) -1 i)))
 
 ;; Count '\n' chars in a string (the raw.match(/\n/g) idiom, regex-free).
 (defn -nl-count [s]
@@ -210,12 +199,12 @@
 
 ;; Width of the LAST line of a string (printWidth over a rendered node).
 (defn -last-line-width [s]
-  (let [ln (-last-byte s 10)]
+  (let [ln (.lastIndexOf s "\n")]
     (if (= ln -1) (-u16-len s) (-u16-span s (+ ln 1) (.-length s)))))
 
 ;; Column after appending `s` at column `col`.
 (defn -advance-col [col s]
-  (let [ln (-last-byte s 10)]
+  (let [ln (.lastIndexOf s "\n")]
     (if (= ln -1) (+ col (-u16-len s)) (-u16-span s (+ ln 1) (.-length s)))))
 
 (defn -to-str [n] (vs.cst/cst-to-string n))
@@ -1195,7 +1184,7 @@
                           first-arg-str (-to-str (aget children
                                                        (- (alength children)
                                                           (if tc 3 1))))
-                          ln (-last-byte first-arg-str 10)
+                          ln (.lastIndexOf first-arg-str "\n")
                           cur-col (if (= ln -1)
                                     (+ eff-cont-indent (-u16-len first-arg-str))
                                     (-u16-span first-arg-str (+ ln 1) (.-length first-arg-str)))
@@ -1291,7 +1280,7 @@
           fla (first-line-args head-name has-docstring has-vector-params)
           unqual-head (if (nil? head-name)
                         nil
-                        (.slice head-name (+ (-last-byte head-name 47) 1)))
+                        (.slice head-name (+ (.lastIndexOf head-name "/") 1)))
           is-binding-form (if (binding-form? unqual-head) true false)
           head-str (-to-str (aget forms 0))
           open-str (let [op (vs.cst/cst-open node)] (if (nil? op) "(" op))
@@ -1315,7 +1304,7 @@
                        (if (>= k fln)
                          true
                          (let [s (-to-str (aget first-line-formatted k))
-                               nli (-first-nl s)
+                               nli (.indexOf s "\n")
                                first-line-w (if (= nli -1) (-u16-len s) (-u16-span s 0 nli))]
                            (if (> (+ (+ w 1) first-line-w) soft-limit)
                              false
@@ -1441,7 +1430,7 @@
                         nil)
             unqual-name (if (nil? head-name)
                           nil
-                          (.slice head-name (+ (-last-byte head-name 47) 1)))
+                          (.slice head-name (+ (.lastIndexOf head-name "/") 1)))
             is-simple-def (if (nil? unqual-name)
                             false
                             (if (= unqual-name "def")

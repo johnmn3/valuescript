@@ -10,11 +10,7 @@
        would need a virtual screen buffer.
 
    `parse` returns a vector of {:text :class :fg :bg} runs suitable
-   for direct hiccup rendering.
-
-   Scans BYTES (`.-length`, `.slice`): escapes are ASCII and the text
-   runs are byte slices joined back together."
-  (:refer-clojure :exclude [aget]))
+   for direct hiccup rendering." {:vs/lang true})
 
 ;; ── SGR state ────────────────────────────────────────────────────
 
@@ -57,8 +53,8 @@
     (< n 16) (get ansi-colors (cond (< n 8) (+ 30 n) :else (+ 82 n)))
     (< n 232)
     (let [n2 (- n 16)
-          r (quot n2 36)
-          g (quot (mod n2 36) 6)
+          r (js/Math.floor (/ n2 36))
+          g (js/Math.floor (/ (mod n2 36) 6))
           b (mod n2 6)
           step (fn [v] (if (zero? v) 0 (+ 55 (* 40 v))))
           rr (step r) gg (step g) bb (step b)
@@ -81,7 +77,7 @@
       (if (>= i (.-length parts))
         (vec out)
         (let [p (aget parts i)]
-          (.push out (if (= "" p) 0 (long (js/parseInt p 10))))
+          (.push out (if (= "" p) 0 (js/parseInt p 10)))
           (recur (inc i)))))))
 
 (defn- apply-params
@@ -125,30 +121,30 @@
   [text]
   (if (or (nil? text) (= "" text))
     []
-    (let [n (.-length text)]
+    (let [n (count text)]
       (loop [i 0
              state (initial-state)
              buf ""
              out []]
         (if (>= i n)
           (if (= "" buf) out (conj out (assoc state :text buf)))
-          (let [ch (.slice text i (inc i))]
+          (let [ch (subs text i (inc i))]
             (cond
               ;; Start of ESC sequence.
               (and (= "\u001b" ch) (< (inc i) n))
-              (let [c2 (.slice text (inc i) (+ i 2))]
+              (let [c2 (subs text (inc i) (+ i 2))]
                 (cond
                   ;; CSI: ESC [ … final
                   (= "[" c2)
                   (let [end (loop [j (+ i 2)]
                               (if (>= j n) j
-                                (let [c (.slice text j (inc j))
+                                (let [c (subs text j (inc j))
                                       code (.charCodeAt c 0)]
                                   (if (and (>= code 0x40) (<= code 0x7e))
                                     j
                                     (recur (inc j))))))
-                        final (if (< end n) (.slice text end (inc end)) "")
-                        params-str (.slice text (+ i 2) end)
+                        final (if (< end n) (subs text end (inc end)) "")
+                        params-str (subs text (+ i 2) end)
                         out2 (if (= "" buf) out (conj out (assoc state :text buf)))]
                     (if (= "m" final)
                       (recur (inc end) (apply-params state (parse-params params-str))
@@ -161,10 +157,10 @@
                   (let [end (loop [j (+ i 2)]
                               (cond
                                 (>= j n) j
-                                (= "\u0007" (.slice text j (inc j))) (inc j)
+                                (= "\u0007" (subs text j (inc j))) (inc j)
                                 (and (< (inc j) n)
-                                     (= "\u001b" (.slice text j (inc j)))
-                                     (= "\\" (.slice text (inc j) (+ j 2))))
+                                     (= "\u001b" (subs text j (inc j)))
+                                     (= "\\" (subs text (inc j) (+ j 2))))
                                 (+ j 2)
                                 :else (recur (inc j))))
                         out2 (if (= "" buf) out (conj out (assoc state :text buf)))]
@@ -177,13 +173,13 @@
 
               ;; Backspace — drop the last char from buf.
               (= "\u0008" ch)
-              (recur (inc i) state (if (= "" buf) buf (.slice buf 0 (dec (.-length buf)))) out)
+              (recur (inc i) state (if (= "" buf) buf (subs buf 0 (dec (count buf)))) out)
 
               ;; CR alone (no LF) — Bash prints \r\n; the CR is
               ;; spurious for <pre>. Drop it.
               (and (= "\r" ch)
                    (< (inc i) n)
-                   (= "\n" (.slice text (inc i) (+ i 2))))
+                   (= "\n" (subs text (inc i) (+ i 2))))
               (recur (inc i) state buf out)
 
               ;; Plain character.

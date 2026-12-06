@@ -1,5 +1,5 @@
 (ns java.io.FilterReader
-  "java.io.FilterReader — a reader that passes every call to the reader it wraps, :in in its state (UP1 A6b)."
+  "java.io.FilterReader — a reader that passes every call to the reader it wraps, :in in its state (UP1 A6b)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]))
 

@@ -4,7 +4,7 @@
 
    `get` is a core fn's name: on a builder whose link binds a bare core reference to any program def with that
    tail (BASE's boot.wat $lk_nameeq), loading this file replaces clojure.core/get program-wide. The coordinator's
-   link fix scopes that match to vs.* defs; verify this file only with a fixed builder."
+   link fix scopes that match to vs.* defs; verify this file only with a fixed builder." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.nio.file.Path :as p]))
 

@@ -1,4 +1,4 @@
-(ns veil.final-test
+(ns veil.final-test {:vs/lang true}
   (:require [clojure.test :refer [deftest is]]
             [veil.mobile :as mob]
             [veil.collab :as col]

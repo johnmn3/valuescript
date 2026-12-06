@@ -27,7 +27,7 @@
 
      (export-wat 'square)   → \"(module (func (export \\\"square\\\") …))\"
      (export-wit 'square)   → \"package vs:square@0.1.0 …\"
-     (module-wat 'math)     → … (module wrapping all three exports …)"
+     (module-wat 'math)     → … (module wrapping all three exports …)" {:vs/lang true}
   (:require [vs.wasm.transpile :as tp]
             [clojure.string    :as str]))
 

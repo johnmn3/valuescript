@@ -12,8 +12,7 @@
    Match positions — what exec, lastIndex, replace and split need — come from the engine's own left-to-right walk:
    re-seq and clojure.string/split (limit -1) walk a string identically, so the k-th match starts where the parts and
    matches before it end. A search from a lastIndex past 0 sees the walk from 0 (an overlapping later match is not
-   found — recorded). Offsets are character offsets, as js.String's (count and subs of the parts and matches); the
-   pattern and replacement texts are walked by byte (.charCodeAt, .slice), their syntax being ASCII."
+   found — recorded). Offsets are byte offsets, as every string offset on this runtime." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 ;; ── the pattern rewrites for the flags the engine lacks ──────────────────────────────────────────────────────────
@@ -24,20 +23,20 @@
   "src with each ASCII letter outside an escape made case-insensitive (`i?`) and each bare `.` matching a newline
    too (`s?`): a letter outside a class becomes [aA], inside a class both cases are listed"
   [src i? s?]
-  (let [n (.-length src)]
+  (let [n (count src)]
     (loop [k 0 in-class false out []]
       (if (>= k n)
         (apply str out)
         (let [c (.charCodeAt src k)]
           (cond
-            (= c 92) (recur (+ k 2) in-class (conj out (.slice src k (min n (+ k 2)))))          ; an escape: kept whole
+            (= c 92) (recur (+ k 2) in-class (conj out (subs src k (min n (+ k 2)))))          ; an escape: kept whole
             (and (= c 91) (not in-class)) (recur (inc k) true (conj out "["))
             (and (= c 93) in-class) (recur (inc k) false (conj out "]"))
             (and i? (letter? c))
-            (let [a (.slice src k (inc k)) b (str (char (other-case c)))]
+            (let [a (subs src k (inc k)) b (str (char (other-case c)))]
               (recur (inc k) in-class (conj out (if in-class (str a b) (str "[" a b "]")))))
             (and s? (= c 46) (not in-class)) (recur (inc k) in-class (conj out "[\\s\\S]"))
-            :else (recur (inc k) in-class (conj out (.slice src k (inc k))))))))))
+            :else (recur (inc k) in-class (conj out (subs src k (inc k))))))))))
 
 (defn- flag? [flags ch] (not (nil? (clojure.string/index-of flags ch))))
 
@@ -134,7 +133,7 @@
   "JavaScript's replacement string `r` for match m of s: $$ $ · $& the match · $` before it · $' after it · $n / $nn a
    group (empty when it took no part); anything else literally"
   [r s m]
-  (let [n (.-length r)
+  (let [n (count r)
         groups (nth m 2)
         ng (dec (count groups))]
     (loop [k 0 out []]
@@ -156,7 +155,7 @@
                         (and (> one 0) (<= one ng)) (recur (+ k 2) (conj out (or (nth groups one) "")))
                         :else (recur (inc k) (conj out "$"))))
                 :else (recur (inc k) (conj out "$"))))
-            (recur (inc k) (conj out (.slice r k (inc k))))))))))
+            (recur (inc k) (conj out (subs r k (inc k))))))))))
 
 (defn replace-matches
   "s with each match in `ms` replaced by `rep`: a function called with the match, its groups, its offset and s (as

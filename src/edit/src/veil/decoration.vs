@@ -10,9 +10,8 @@
    Plus a simple keyword-based syntax highlighter and the
    decorate-line pipeline that turns text + decorations into hiccup.
 
-   Phase 7 of the Veil code editor."
-  (:require [veil.rangeset :as rs])
-  (:refer-clojure :exclude [aget]))
+   Phase 7 of the Veil code editor." {:vs/lang true}
+  (:require [veil.rangeset :as rs]))
 
 ;; ── Decoration constructors ───────────────────────────────────────
 
@@ -229,7 +228,7 @@
    (from decos->range-set), produce a vector of hiccup elements for that line.
    Also accepts a bare RangeSet for backward compat (no widget lookup)."
   [line-text line-from rset-data]
-  (let [line-len (.-length line-text)
+  (let [line-len (count line-text)
         line-to  (+ line-from line-len)
         is-wrapped (and (map? rset-data) (some? (:rset rset-data)))]
     (if (= 0 line-len)
@@ -267,7 +266,7 @@
                               (recur (inc pi) result))
                             (recur (inc pi) result)))
                         (let [cls (classes-at-offset marks sp-from)
-                              seg (.slice line-text sp-from sp-to)]
+                              seg (subs line-text sp-from sp-to)]
                           (if cls
                             (recur (inc pi) (conj result [:span {:class cls} seg]))
                             (recur (inc pi) (conj result seg))))))))))))))))
@@ -305,13 +304,13 @@
    line-from: the document offset where this line starts.
    Returns a vector of mark decoration maps."
   [line-text line-from]
-  (let [len (.-length line-text)]
+  (let [len (count line-text)]
     (if (= 0 len)
       []
       (let [trimmed (.trimStart line-text)
-            comment-start (- len (.-length trimmed))]
-        (if (and (pos? (.-length trimmed))
-                 (= ";" (.slice trimmed 0 1)))
+            comment-start (- len (count trimmed))]
+        (if (and (pos? (count trimmed))
+                 (= ";" (subs trimmed 0 1)))
           [(mark-deco (+ line-from comment-start)
                       (+ line-from len)
                       "comment")]

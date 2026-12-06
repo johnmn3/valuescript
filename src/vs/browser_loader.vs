@@ -27,8 +27,7 @@
 ;; bracket rides vs.form-runtime. (The JS original's isList/isSym
 ;; head-guard is NOT carried — see -bl-extract-deps.)
 
-(ns vs.browser-loader
-  (:refer-clojure :exclude [aget aset]))
+(ns vs.browser-loader {:vs/lang true})
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used

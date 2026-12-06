@@ -24,8 +24,8 @@
 
    NOT HERE. The wire's 30 s per-request bound was the platform's AbortSignal; a `fetch` op carries no timeout, so a host
    that wants one applies it. Nothing in this namespace holds module-level mutable state but the credential cache (an
-   atom: slab-resident, safe on any thread)."
-  (:require [System :as System] [vs.host :as host]
+   atom: slab-resident, safe on any thread)." {:vs/lang true}
+  (:require [vs.host :as host]
             [vs.cljs.json :as json]
             [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 

@@ -7,7 +7,7 @@
    preopened as `/`: `kernel-encode <context> <defns> <start> [k1]` — <context> the port's CONTEXT (wat-port.vs `plan
    --context`: every module item, every defn cut to its signature, which is everything a defn's index space reads),
    <defns> a vector of the texts of the defns <start>, <start>+1, … in full (toolchain/kernel-census writes it from
-   `plan --defns`' spans); every port THE FOLD takes (U4.4-S2), none required by name."
+   `plan --defns`' spans); every port THE FOLD takes (U4.4-S2), none required by name." {:vs/lang true}
   (:require [vs.wasm.encode :as enc]
             [vs.wasm.backend :as be]
             [vs.jit.wasm-builder :as wb]
@@ -62,10 +62,10 @@
    ['ks_copy [:i32 :i32 :i32] nil] ['ks_fill [:i32 :i32 :i32] nil]])
 
 (let [args  (vec *command-line-args*)
-      start (vs.core/read-string (nth args 2))             ;; the index of the first defn in <defns>, read as wat-port.vs reads its args
+      start (read-string (nth args 2))             ;; the index of the first defn in <defns>, read as wat-port.vs reads its args
       k1?   (= "k1" (nth args 3 nil))              ;; the K1 build (`--keystream`)
-      items (rest (vs.core/read-string (slurp (nth args 0))))
-      full  (vs.core/read-string (slurp (nth args 1)))     ;; the defns to write, in full
+      items (rest (read-string (slurp (nth args 0))))
+      full  (read-string (slurp (nth args 1)))     ;; the defns to write, in full
       fimps (filter (fn [x] (and (= (head x) 'wasm/import) (not (mem-import? x)))) items)
       defns (filter (fn [x] (or (= (head x) 'wasm/defn) (= (head x) 'wasm/defn-))) items)
       tags  (filter (fn [x] (= (head x) 'wasm/tag)) items)

@@ -25,12 +25,11 @@
    `drop <module> <funcidx> <name>` and `leaf <module> <name>` rows, tab-separated, sorted; the core is
    `valuescript.wasm core drop <the drop rows' funcidx and name> valuescript.wasm`. Prints `CORE-MODULES: …` with the
    counts. The table is the builder's sealed sidecar (`<stem>.symtab`), the names its `<stem>.names`. Exit 0 · 1 an
-   input unreadable · 2 usage. Run compiled, with `/` preopened as `/`."
-  (:require [System :as System] [vs.toolchain.wasm :as wasm]
+   input unreadable · 2 usage. Run compiled, with `/` preopened as `/`." {:vs/lang true}
+  (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.callgraph :as graph]
             [vs.toolchain.symtab :as symtab]
-            [vs.toolchain.corpus :as corpus])
-  (:refer-clojure :exclude [aget aset int-array make-array]))
+            [vs.toolchain.corpus :as corpus]))
 
 (defn- fail [msg] (println (str "CORE-MODULES: " msg)) (System/exit 1))
 
@@ -62,33 +61,29 @@
     (let [sl (.indexOf nm "/")] (and (> sl 0) (contains? compiler-namespaces (subs nm 0 sl))))))
 
 (defn- digits? "are the bytes [a, n) of s decimal digits, at least one" [s a]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (and (< a n) (loop [i a] (cond (= i n) true (let [c (.charCodeAt s i)] (and (>= c 48) (<= c 57))) (recur (+ i 1)) :else false)))))
 
 (defn- mangle "THE LINK's member spelling of a Clojure name: `/` as `--`, `.` as `-` (boot.vs $lk_pmangle)" [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 a 0 out ""]
       (if (= i n)
-        (str out (.slice s a n))
+        (str out (subs s a n))
         (let [c (.charCodeAt s i)]
-          (cond (= c 47) (recur (+ i 1) (+ i 1) (str out (.slice s a i) "--"))
-                (= c 46) (recur (+ i 1) (+ i 1) (str out (.slice s a i) "-"))
+          (cond (= c 47) (recur (+ i 1) (+ i 1) (str out (subs s a i) "--"))
+                (= c 46) (recur (+ i 1) (+ i 1) (str out (subs s a i) "-"))
                 :else (recur (+ i 1) a out)))))))
 
-(defn- last-of "the last byte index at which s holds lit, -1 when none" [s lit]
-  (let [k (.-length lit)]
-    (loop [i (- (.-length s) k)] (cond (< i 0) -1 (= (.slice s i (+ i k)) lit) i :else (recur (- i 1))))))
-
 (defn- strip-arity "an override key's name: its trailing `/<digits>` cut" [k]
-  (let [i (last-of k "/")] (if (and (> i 0) (digits? k (+ i 1))) (.slice k 0 i) k)))
+  (let [i (.lastIndexOf k "/")] (if (and (> i 0) (digits? k (+ i 1))) (subs k 0 i) k)))
 
 (defn- fields "the tab-separated fields of the bytes [a, b) of s" [s a b]
   (loop [p a out []]
     (let [e (loop [e p] (if (and (< e b) (not= (.charCodeAt s e) 9)) (recur (+ e 1)) e))]
-      (if (>= e b) (conj out (.slice s p b)) (recur (+ e 1) (conj out (.slice s p e)))))))
+      (if (>= e b) (conj out (subs s p b)) (recur (+ e 1) (conj out (subs s p e)))))))
 
 (defn- line-fields "every line of s as its tab-separated fields" [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [p 0 out []]
       (if (>= p n)
         out
@@ -97,8 +92,8 @@
 
 (defn- member-name "a member key `vs.core/prog--S'` [`--&` | `--<n>`] -> S', else nil" [nm]
   (when (.startsWith nm "vs.core/prog--")
-    (let [t (.slice nm 14) i (last-of t "--")]
-      (if (and (> i 0) (or (= (.slice t (+ i 2)) "&") (digits? t (+ i 2)))) (.slice t 0 i) t))))
+    (let [t (subs nm 14) i (.lastIndexOf t "--")]
+      (if (and (> i 0) (or (= (subs t (+ i 2)) "&") (digits? t (+ i 2)))) (subs t 0 i) t))))
 
 (let [args (vec *command-line-args*)]
   (when (not= (count args) 3) (println "usage: core-modules <builder.wasm> <roster> <out>") (System/exit 2))
@@ -125,7 +120,7 @@
             (when (< k (:n names))
               (let [f (aget (:idx names) k)]
                 (when (and (>= f 0) (< f nf))
-                  (let [nm (.slice (:bytes names) (aget (:at names) k) (aget (:end names) k)) m (module-of nm keep)]
+                  (let [nm (subs (:bytes names) (aget (:at names) k) (aget (:end names) k)) m (module-of nm keep)]
                     (aset nm-of f nm)
                     (aset mod f (cond (= 1 (aget guard f)) 0 (= m "lib") 1 (= m "rx") 2 :else 0)))))
               (recur (+ k 1))))

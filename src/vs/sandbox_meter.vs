@@ -34,8 +34,7 @@
 ;;   - emitMeterSnapshot returns a Promise exactly as the JS async fn
 ;;     did, built as a .then chain (facade targets refuse hasAwait).
 
-(ns vs.sandbox-meter
-  (:refer-clojure :exclude [aget aset]))
+(ns vs.sandbox-meter {:vs/lang true})
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
 ;; var not yet defined and not declared is an error at the form). These names are used

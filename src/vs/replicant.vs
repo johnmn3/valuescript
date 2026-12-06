@@ -13,7 +13,7 @@
    mutation log). Development asserts and the dev-key machinery are not ported.
 
    API: render · unmount · set-dispatch! · register-alias! · get-aliases · render-to-string · reconcile (the
-   renderer-level entry, any renderer)."
+   renderer-level entry, any renderer)." {:vs/lang true}
   (:require [vs.cljs :as j]
             [vs.dom :as dom]
             [eve.dom.core :as core]))

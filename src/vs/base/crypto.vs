@@ -7,7 +7,7 @@
 
    BYTES. A string IS its bytes (vs/docs/abi.md §Bytes). Every argument below that is `bytes` is a string (its bytes), a
    byte array (`(.getBytes s)`), a vector or a seq of integers — 0..255, or Java's signed -128..127, read mod 256. Every
-   result is a byte string. (The one-byte string is `vs.core/byte`, vs/docs/abi.md §Bytes; a user namespace's bare `byte` is Clojure's checked cast.)
+   result is a byte string. (The one-byte string is the language namespace's bare `(byte n)`, vs/docs/abi.md §Bytes; `vs.core/byte` is the spelling for a user namespace and does not run in a {:vs/lang true} one.)
 
      (sha256 bytes)            the 32-byte SHA-256 digest (FIPS 180-4)
      (sha256-hex bytes)        the digest as 64 lowercase hex characters
@@ -36,24 +36,28 @@
    (the kernel forgets memory, it does not scrub it).
 
    THE IV IS THE CALLER'S. A (key, iv) pair must never repeat (GCM under a repeated pair leaks the XOR of the plaintexts and
-   the GHASH key). A compiled program has no entropy source (vs/docs/abi.md), so nothing here makes an iv.")
+   the GHASH key). A compiled program has no entropy source (vs/docs/abi.md), so nothing here makes an iv." {:vs/lang true})
 
 ;; ── byte strings ────────────────────────────────────────────────────
 
-(def -byte-strs (atom nil))   ;; the 256 one-byte strings, byte b at index b (a vector), made once on first use: a user
-                              ;; namespace's make-array / aget / aset are core.clj's typed Java arrays, not the language's
+(def -byte-strs (make-array 256))   ;; the 256 one-byte strings, byte b at index b, filled once on first use
+(def -byte-strs-ready (atom false))
 
 (defn- -fill-byte-strs! []
   (let [t (__vs-rt-strleaf 256)]
     (loop [b 0]
       (when (< b 256)
-        (__vs-rt-strput t b (vs.core/byte b))
+        (__vs-rt-strput t b (byte b))
         (recur (inc b))))
-    (reset! -byte-strs (mapv (fn [b] (.slice t b (inc b))) (range 256)))))   ;; byte slices: bytes >= 0x80 are not chars
+    (loop [b 0]
+      (when (< b 256)
+        (aset -byte-strs b (.substring t b (inc b)))
+        (recur (inc b)))))
+  (reset! -byte-strs-ready true))
 
 (defn- -byte-str [b]
-  (when (nil? (deref -byte-strs)) (-fill-byte-strs!))
-  (nth (deref -byte-strs) b))
+  (when (not (deref -byte-strs-ready)) (-fill-byte-strs!))
+  (aget -byte-strs b))
 
 (defn- -refuse [who msg data]
   (throw (ex-info (str who ": " msg) (assoc data :who who))))

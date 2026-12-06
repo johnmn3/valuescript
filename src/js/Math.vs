@@ -3,7 +3,7 @@
    (ToNumber: a string, a boolean, null); the transcendental functions are java.lang.StrictMath's fdlibm port (UP1
    A6a, bit for bit with the JDK — JavaScript engines answer within an ulp of it); floor, ceil, round, trunc, sign,
    abs, min, max, clz32, imul and fround's identity are computed here. Math.random is Park-Miller's minimal standard
-   generator seeded from the clock."
+   generator seeded from the clock." {:vs/lang true}
   (:require [vs.cljs :as j]
             [java.lang.StrictMath :as sm]))
 
@@ -31,25 +31,16 @@
   (let [v (n x) u (if (bad? v) 0 (let [t (rem (quot v 1) 4294967296)] (if (< t 0) (+ t 4294967296) t)))]
     (if (= u 0) 32 (loop [k 0 b 2147483648] (if (>= u b) k (recur (inc k) (quot b 2)))))))
 
-(defn- int32
-  "JavaScript's ToInt32 of the number v: truncated, modulo 2^32, as a signed 32-bit long"
-  [v]
-  (if (bad? v)
-    0
-    (let [t (long (quot (rem v 4294967296) 1))
-          u (if (< t 0) (+ t 4294967296) t)]
-      (if (>= u 2147483648) (- u 4294967296) u))))
-
-(defn imul [a b] (unchecked-multiply-int (int32 (n a)) (int32 (n b))))
+(defn imul [a b] (bit-or (* (bit-or (n a) 0) (bit-or (n b) 0)) 0))
 
 ;; Park-Miller's minimal standard generator: seed' = seed * 48271 mod (2^31 - 1), exact in doubles
 (def -seed (atom nil))
 (defn random []
   (let [s (deref -seed)
-        s (if (nil? s) (+ 1 (long (rem (j/now-ms) 2147483646))) s)
+        s (if (nil? s) (+ 1 (rem (j/now-ms) 2147483646)) s)
         s2 (rem (* s 48271) 2147483647)]
     (reset! -seed s2)
-    (/ (double (- s2 1)) 2147483646)))
+    (/ (- s2 1) 2147483646)))
 
 (def math
   (j/register-global! "Math"
@@ -69,7 +60,7 @@
        ["sinh" (unary sm/sinh)] ["cosh" (unary sm/cosh)] ["tanh" (unary sm/tanh)]
        ["atan2" (fn [& a] (sm/atan2 (n (arg a 0)) (n (arg a 1))))]
        ["pow" (fn [& a] (sm/pow (n (arg a 0)) (n (arg a 1))))]
-       ["hypot" (fn [& a] (sm/sqrt (reduce (fn [acc x] (let [v (double (n x))] (+ acc (* v v)))) 0.0 a)))]
+       ["hypot" (fn [& a] (sm/sqrt (reduce (fn [acc x] (let [v (n x)] (+ acc (* v v)))) 0 a)))]
        ["random" (fn [& _] (random))]
        ["clz32" (fn [& a] (clz32 (arg a 0)))] ["imul" (fn [& a] (imul (arg a 0) (arg a 1)))]
        ["fround" (fn [& a] (n (arg a 0)))]])))

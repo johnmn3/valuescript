@@ -10,13 +10,12 @@
    false positives (`  FP (<k>, <name>, <hex address>, <the leaf's first 24 bytes>)`). The repo is
    given as an argument, not found through git; run compiled, with a directory holding
    the stream and the repo preopened as `/`. Exit 0 · 1 an input cannot be read (the stream, or not one corpus file)
-   · 2 usage."
-  (:require [System :as System] [vs.toolchain.wasm :as wasm]
+   · 2 usage." {:vs/lang true}
+  (:require [vs.toolchain.wasm :as wasm]
             [vs.toolchain.stream :as stream]
             [vs.toolchain.code :as code]
             [vs.toolchain.corpus :as corpus]
-            [vs.toolchain.text :as text])
-  (:refer-clojure :exclude [aget aset int-array make-array]))
+            [vs.toolchain.text :as text]))
 
 (def ^:private hex-digits "0123456789abcdef")
 
@@ -77,7 +76,7 @@
     (if (< k (:records st))
       (let [path (str d "/m" k ".wasm")
             b (try (slurp path) (catch Exception e ""))
-            m (if (> (.-length b) 0) (try (wasm/parse b) (catch Exception e nil)) nil)
+            m (if (> (count b) 0) (try (wasm/parse b) (catch Exception e nil)) nil)
             nm (stream/record-name st k)]
         (recur (+ k 1)
                (if (nil? m)
@@ -120,4 +119,4 @@
                       (text/listing (map text/quote-str (take 2 ms)))))))
     (doseq [[k nm x s] (take 10 fps)]
       (println (str "  FP " (text/tuple [(str k) (text/quote-str nm) (text/quote-str (hex-text x))
-                                         (text/quote-bytes (.slice s 0 (min 24 (.-length s))))]))))))
+                                         (text/quote-bytes (subs s 0 (min 24 (count s))))]))))))

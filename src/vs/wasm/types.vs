@@ -13,7 +13,7 @@
      numeric-unary-ops  — DSL head → [mnemonic operand-type result-type] for
                           the numeric unary ops and conversions
      numeric-binary-ops — DSL head → [type instruction] for the float-only
-                          binary ops (min / max / copysign)"
+                          binary ops (min / max / copysign)" {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ----------------------------------------------------------------------------
@@ -155,15 +155,11 @@
   (or (type-of form)
       (when (symbol? form)
         (get-in ctx [:locals form]))
-      ;; A user namespace (Clojure's numeric tower): `integer?` reads the
-      ;; value's class. The DSL forms this types come from the reader as
-      ;; data (wat-port's read-string, wat->vs): an integer token, and a
-      ;; float token with an integral value (1.0 — an unmarked FLOAT64, a
-      ;; Long by its class), are integers, as the language namespace's
-      ;; `integer?` answered; 3.14 is not. A Double this file's caller made
-      ;; itself (a user namespace's 1.0 literal, a program read-string) is
-      ;; no integer whatever its value. The ._isFloat probe below is the JS
-      ;; host's reader tag, kept as written.
+      ;; VS's reader wraps float literals (1.0, 3.14) as Number objects
+      ;; with ._isFloat = true; untagged plain JS numbers (1, 2, 40) are
+      ;; integers. clojure.core's (float? x) and (integer? x) in VS both
+      ;; accept every numeric value, so we can't use them here — probe
+      ;; the reader's tag directly.
       (cond
         ;; BigInt literal (from WAT i64.const values > 2^53). Always i64.
         (= "bigint" (js/typeof form))
@@ -178,9 +174,10 @@
              (.-_isFloat form))
         (or (:hint ctx) :f64)
 
-        ;; `integer?` is false for a non-integer float (3.14) and a Double,
-        ;; true for an integer (3) and a reader's integral float token (3.0,
-        ;; see above): integer? = false implies a float literal.
+        ;; VS's `integer?` returns false for non-integer floats (3.14)
+        ;; and true for integers (3) and integer-valued floats (3.0).
+        ;; By this point tagged floats are ruled out, so integer? = false
+        ;; implies a non-integer float literal.
         (number? form)
         (if (integer? form)
           (or (:hint ctx) :i32)

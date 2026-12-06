@@ -2,7 +2,7 @@
   "java.io.OutputStream — the abstract byte output stream (UP1 A6b). A concrete stream keeps its fields in one atom,
    the instance's :st, and implements the internal `-writeBytes` [this bs] (a byte string); this class implements
    the Java overloads on it: write (int b) — its low 8 bits — / (byte[]) / (byte[] off len), flush, close. A byte[]
-   is a byte string, or any seqable of numbers (the low 8 bits of each)."
+   is a byte string, or any seqable of numbers (the low 8 bits of each)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.IOException]
             [java.io.Reader :as r]
@@ -15,13 +15,13 @@
 (defn -write
   "OutputStream.write, every overload"
   ([this b]
-   (cond (number? b) (-write-bytes this (vs.core/byte (bit-and b 255)))
+   (cond (number? b) (-write-bytes this (byte b))
          (nil? b) (i/throw! "java.lang.NullPointerException" nil)
          :else (-write-bytes this (cs/-byte-string b))))
   ([this b off len]
    (let [bs (cs/-byte-string b)]
-     (r/-check-range off len (.-length bs))
-     (-write-bytes this (.slice bs off (+ off len))))))
+     (r/-check-range off len (count bs))
+     (-write-bytes this (subs bs off (+ off len))))))
 
 (defn nullOutputStream []
   (i/new-object "java.io.OutputStream" {:st (atom {:closed false})}))

@@ -14,7 +14,7 @@
    journal; then it tells the fresh engine what was abandoned (`abandoned!`), and the engine answers the
    interrupted request itself — status interrupted, done — and the interrupt request — done. A request whose
    interrupt-id names nothing running answers session-idle. The journal also records session clones and closes
-   (an entry whose text is \"\": ns \"\" closes, any other ns clones), so a rebuild restores the sessions too."
+   (an entry whose text is \"\": ns \"\" closes, any other ns clones), so a rebuild restores the sessions too." {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.repl.eval :as ev]
             [vs.repl.session :as rs]

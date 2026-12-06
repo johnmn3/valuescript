@@ -35,7 +35,8 @@
    a hit. Publishing holds the build lock; a lock older than the stale bound (aot.cljc's :lock-timeout-ms, 30 min) is
    treated as abandoned and broken. READ DISCIPLINE: every get re-digests the bytes it read and REFUSES an entry whose
    bytes no longer match its digest (ex-info {:cas/error :corrupt}) — in every tier, the in-memory one included."
-  (:require [System :as System] [Thread :as Thread] [clojure.string :as cstr]
+  {:vs/lang true}
+  (:require [clojure.string :as cstr]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.build-keys :as bk]))
 
@@ -57,7 +58,7 @@
 (defn- hex-char? [c] (or (and (>= c 48) (<= c 57)) (and (>= c 97) (<= c 102))))
 
 (defn digest? "true when d has the shape of a build-keys digest: 64 lowercase hex digits" [d]
-  (and (string? d) (= 64 (.-length d))
+  (and (string? d) (= 64 (count d))
        (loop [i 0] (cond (= i 64) true (hex-char? (.charCodeAt d i)) (recur (inc i)) :else false))))
 
 (defn- need-digest [d what]
@@ -98,8 +99,8 @@
         (loop [j (inc i) st (inc i) parts []]
           (when (>= j n) (refuse :corrupt "build-cas: unterminated string" {}))
           (let [d (.charCodeAt s j)]
-            (cond (= d 34) [(if (empty? parts) (.slice s st j) (cstr/join (conj parts (.slice s st j)))) (inc j)]
-                  (= d 92) (let [e (.charCodeAt s (inc j)) p (conj parts (.slice s st j))]
+            (cond (= d 34) [(if (empty? parts) (subs s st j) (cstr/join (conj parts (subs s st j)))) (inc j)]
+                  (= d 92) (let [e (.charCodeAt s (inc j)) p (conj parts (subs s st j))]
                              (case e
                                34 (recur (+ j 2) (+ j 2) (conj p "\""))
                                92 (recur (+ j 2) (+ j 2) (conj p "\\"))
@@ -124,11 +125,11 @@
                           [(into {} (map vec (partition 2 xs))) j])))
         :else   ;; a token: nil, true, false, an integer, a keyword, a symbol
         (let [j (loop [j i] (if (and (< j n) (not (delim? (.charCodeAt s j)))) (recur (inc j)) j))
-              tok (.slice s i j)
+              tok (subs s i j)
               c0 (.charCodeAt tok 0)]
           [(cond (= tok "nil") nil (= tok "true") true (= tok "false") false
-                 (= c0 58) (keyword (.slice tok 1))
-                 (or (<= 48 c0 57) (and (= c0 45) (> (.-length tok) 1) (<= 48 (.charCodeAt tok 1) 57)))
+                 (= c0 58) (keyword (subs tok 1))
+                 (or (<= 48 c0 57) (and (= c0 45) (> (count tok) 1) (<= 48 (.charCodeAt tok 1) 57)))
                  (or (parse-long tok) (refuse :corrupt (str "build-cas: bad integer " tok) {}))
                  :else (symbol tok))
            j])))))
@@ -137,7 +138,7 @@
   "the value of a canonical-EDN text; refuses :corrupt unless it is one form AND re-encodes (bk/canonical-edn) to the
    same bytes — a non-canonical text is not this store's"
   [s]
-  (let [n (.-length s)
+  (let [n (count s)
         [v j] (try (read-at s 0 n)
                    (catch Exception e
                      (if (:cas/error (ex-data e)) (throw e) (refuse :corrupt (str "build-cas: unreadable EDN: " (ex-message e)) {}))))]
@@ -153,15 +154,15 @@
 (defn exists? [p] (some? (stat-type p)))
 (defn dir? [p] (= 3 (stat-type p)))
 
-(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt s (+ k j)))))))
+(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
 
 (defn mtime-ms "p's modification time in epoch milliseconds (filestat mtim @48, ns), or nil" [p]
   (let [r (stat p)] (when r (quot (u64-at r 48) 1000000))))
 
 (defn mkdirs! [p]
   (when-not (dir? p)
-    (let [i (loop [i (dec (.-length p))] (cond (<= i 0) 0 (= (.charCodeAt p i) 47) i :else (recur (dec i))))]
-      (when (> i 0) (mkdirs! (.slice p 0 i)))
+    (let [i (loop [i (dec (count p))] (cond (<= i 0) 0 (= (.charCodeAt p i) 47) i :else (recur (dec i))))]
+      (when (> i 0) (mkdirs! (subs p 0 i)))
       (wasi/path-create-directory p))))
 
 (defn list-dir "the names in directory p (without . and ..), or nil" [p]
@@ -169,14 +170,14 @@
     (let [r (wasi/path-readdir p cookie)]
       (if (number? r)
         (if (= cookie 0) nil acc)
-        (let [n (.-length r)
+        (let [n (count r)
               [acc c] (loop [k 0 acc acc c nil]
                         (if (> (+ k 24) n)
                           [acc c]
                           (let [nl (+ (.charCodeAt r (+ k 16)) (* 256 (.charCodeAt r (+ k 17))))]
                             (if (> (+ k 24 nl) n)
                               [acc c]
-                              (let [nm (.slice r (+ k 24) (+ k 24 nl))]
+                              (let [nm (subs r (+ k 24) (+ k 24 nl))]
                                 (recur (+ k 24 nl) (if (or (= nm ".") (= nm "..")) acc (conj acc nm)) (u64-at r k)))))))]
           (if (or (< n 16384) (nil? c)) acc (recur c acc)))))))
 
@@ -232,11 +233,11 @@
 (defn- read-marker "[digest size] of the marker at p, nil when absent; a malformed marker refuses :corrupt" [p]
   (let [t (read-file p)]
     (when-not (nil? t)
-      (let [n (.-length t)
-            ok (and (> n 81) (= (.slice t 0 15) (cat* version-line " ")) (= (.charCodeAt t (dec n)) 10)
+      (let [n (count t)
+            ok (and (> n 81) (= (subs t 0 15) (cat* version-line " ")) (= (.charCodeAt t (dec n)) 10)
                     (= (.charCodeAt t 79) 32))
-            d (when ok (.slice t 15 79))
-            sz (when ok (parse-long (.slice t 80 (dec n))))]
+            d (when ok (subs t 15 79))
+            sz (when ok (parse-long (subs t 80 (dec n))))]
         (if (and ok (digest? d) (some? sz)) [d sz] (refuse :corrupt (cat* "build-cas: malformed marker " p) {:path p}))))))
 
 ;; ── tiers ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -276,8 +277,8 @@
     (when-not (= got d)
       (refuse :corrupt (cat* "build-cas: corrupt entry " d " in " where ": its bytes digest to " got)
               {:digest d :actual got :where where}))
-    (when (and (some? sz) (not (= sz (.-length s))))
-      (refuse :corrupt (cat* "build-cas: corrupt entry " d " in " where ": size " (str (.-length s)) " not " (str sz))
+    (when (and (some? sz) (not (= sz (count s))))
+      (refuse :corrupt (cat* "build-cas: corrupt entry " d " in " where ": size " (str (count s)) " not " (str sz))
               {:digest d :where where}))
     s))
 
@@ -291,9 +292,9 @@
 (defn- file-put! "publishes s at p, then its marker; holds the lock" [root p nm s]
   (with-lock root
     (fn []
-      (mkdirs! (.slice p 0 (- (.-length p) (inc (.-length nm)))))
+      (mkdirs! (subs p 0 (- (count p) (inc (count nm)))))
       (publish! root p nm s)
-      (publish! root (cat* p ".ok") (cat* nm ".ok") (marker-text (digest s) (.-length s))))))
+      (publish! root (cat* p ".ok") (cat* nm ".ok") (marker-text (digest s) (count s))))))
 
 (defn- put-known!
   "stores bytes s, whose digest is d, in tier t (put!'s body, the digest computed once by the caller); d"
@@ -325,7 +326,7 @@
 
 (defn blob-digests "the digests published in a disk tier (marker present), sorted" [t]
   (b/sort-strings
-   (vec (keep (fn [n] (when (and (= 67 (.-length n)) (= (.slice n 64 67) ".ok")) (.slice n 0 64)))
+   (vec (keep (fn [n] (when (and (= 67 (count n)) (= (subs n 64 67) ".ok")) (subs n 0 64)))
               (or (list-dir (cat* (:root t) "/cas")) [])))))
 
 ;; ── manifests ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -397,9 +398,9 @@
   [t k]
   (first (get-manifest-entry t k)))
 
-(defn- split-nl [s] (loop [n (.-length s) st 0 i 0 out []]
-                      (cond (= i n) (if (< st i) (conj out (.slice s st i)) out)
-                            (= (.charCodeAt s i) 10) (recur n (inc i) (inc i) (conj out (.slice s st i)))
+(defn- split-nl [s] (loop [n (count s) st 0 i 0 out []]
+                      (cond (= i n) (if (< st i) (conj out (subs s st i)) out)
+                            (= (.charCodeAt s i) 10) (recur n (inc i) (inc i) (conj out (subs s st i)))
                             :else (recur n st (inc i) out))))
 
 (defn action-log "the disk tier's action log, oldest first: one map per line" [t]
@@ -411,7 +412,7 @@
    the tiers (W2-C overhead fix: per tier they were recomputed — the key and the canonical EDN dominate a publish).
    outputs is {name bytes}; the manifest map"
   [tiers action exit log-bytes outputs]
-  (let [blob (fn [x] (let [s (bytes-of x)] [s (digest s) (.-length s)]))
+  (let [blob (fn [x] (let [s (bytes-of x)] [s (digest s) (count s)]))
         outs (into {} (map (fn [[nm x]] [nm (blob x)]) outputs))
         lg (when (some? log-bytes) (blob log-bytes))
         m (manifest action exit (when lg [(nth lg 1) (nth lg 2)])

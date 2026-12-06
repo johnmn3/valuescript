@@ -2,7 +2,7 @@
   "java.io.OutputStreamWriter — characters encoded to a byte OutputStream (UP1 A6b): encoded bytes wait in an
    8192-byte buffer (the JDK's StreamEncoder) and reach the stream on flush, close or a full buffer; UTF-8 by
    default; an unknown charset name is java.io.UnsupportedEncodingException. getEncoding answers the historical
-   name, nil once closed. State: :out :cs :parts :n :closed."
+   name, nil once closed. State: :out :cs :parts :n :closed." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.Writer :as w]
@@ -17,7 +17,7 @@
   (let [st (w/-st this) s @st]
     (if (> (get s :n) 0)
       (do (reset! st (assoc s :parts [] :n 0))
-          (i/invoke (get s :out) "write" (apply str (get s :parts)))))
+          (i/invoke (get s :out) "write" (apply bytes (get s :parts)))))
     nil))
 
 (defn -methods []
@@ -25,8 +25,8 @@
                    (let [st (w/-st this) m @st]
                      (if (get m :closed) (r/-closed!))
                      (let [bs (cs/-encode (get m :cs) s)]
-                       (reset! st (assoc m :parts (conj (get m :parts) bs) :n (+ (get m :n) (.-length bs))))
-                       (if (>= (+ (get m :n) (.-length bs)) 8192) (flush-buffer this))
+                       (reset! st (assoc m :parts (conj (get m :parts) bs) :n (+ (get m :n) (count bs))))
+                       (if (>= (+ (get m :n) (count bs)) 8192) (flush-buffer this))
                        nil)))
    "flush"       (fn [this]
                    (if (get @(w/-st this) :closed) (r/-closed!))

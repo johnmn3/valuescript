@@ -3,8 +3,8 @@
   "vs.repl.vocab — the runtime functions the REPL can call: compiled wrappers making direct calls at
    Clojure's arities (vs/repl/gen-vocab.py says why). 719 names: the analyzer's core-name roster + the symbol
    table's override names + the rows the analyzer's rewrites call + the analyzer's char and num rows + the
-   members of the namespaces the core carries."
-  (:require [System :as System] [clojure.string] [clojure.set] [clojure.walk] [clojure.edn] [vs.interop]))
+   members of the namespaces the core carries." {:vs/lang true}
+  (:require [clojure.string] [clojure.set] [clojure.walk] [clojure.edn] [vs.interop]))
 
 (def fns
   {"*" (fn ([] (*)) ([a0] (* a0)) ([a0 a1] (* a0 a1)) ([a0 a1 a2] (* a0 a1 a2)) ([a0 a1 a2 a3] (* a0 a1 a2 a3)) ([a0 a1 a2 a3 a4] (* a0 a1 a2 a3 a4)) ([a0 a1 a2 a3 a4 a5] (* a0 a1 a2 a3 a4 a5)) ([a0 a1 a2 a3 a4 a5 a6 & more] (apply * (cons a0 (cons a1 (cons a2 (cons a3 (cons a4 (cons a5 (cons a6 more))))))))))

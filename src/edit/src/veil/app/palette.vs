@@ -5,7 +5,7 @@
    Used by the command palette (Ctrl+Shift+P), quick file open (Ctrl+P),
    and go-to-line (Ctrl+G) overlays.
 
-   Phase 25 of the Veil code editor.")
+   Phase 25 of the Veil code editor." {:vs/lang true})
 
 ;; ── Command construction ─────────────────────────────────────────
 
@@ -33,7 +33,7 @@
     true
     (let [lq (.toLowerCase query)
           lt (.toLowerCase text)]
-      (some? (__vs-rt-str-find lt lq 0)))))
+      (>= (.indexOf lt lq) 0))))
 
 (defn fuzzy-score
   "Score a match for sorting. Lower is better.
@@ -43,8 +43,8 @@
     0
     (let [lq (.toLowerCase query)
           lt (.toLowerCase text)
-          idx (__vs-rt-str-find lt lq 0)]
-      (if (nil? idx)
+          idx (.indexOf lt lq)]
+      (if (< idx 0)
         9999
         idx))))
 

@@ -4,6 +4,7 @@
    payload (lpy_compile.py inside python.wasm). Hashing and equality live here
    in VS; the payload itself is Python because Basilisp is a Python compiler.
    New namespace: no records."
+  {:vs/lang true}
   (:require [clojure.string :as str]))
 
 (defn parse-digest-line
@@ -21,7 +22,7 @@
           {:kind :file
            :path (str/join " " (drop-last 2 parts))
            :digest (nth parts (- (count parts) 2))
-           :size (let [v (js/parseInt (last parts))] (if (== v v) (long v) v))}))
+           :size (js/parseInt (last parts))}))
       :else {:kind :other :line s})))
 
 (defn parse-digest-table

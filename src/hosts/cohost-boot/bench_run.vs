@@ -1,4 +1,4 @@
-;; src/hosts/cohost-boot/bench_run.vs — the compiled bench's driver (docs/cohost-in-vs/PLAN.md K5), joined by the rig after the
+;; cohost-boot/bench_run.vs — the compiled bench's driver (specs/cohost-in-vs/PLAN.md K5), joined by the rig after the
 ;; two sides into .work/cohost-boot/bench_aot.vs: cohost-bench.stock (cohost.bench's cases as cohost's loader rewrote them,
 ;; over cohost.core — bench-emit) and cohost-bench.host (the same text over VS's own core). Both are compiled; nothing is
 ;; evaluated at run time. Each case is measured as cohost.bench measures it: one cold call, warm-up, then calls until

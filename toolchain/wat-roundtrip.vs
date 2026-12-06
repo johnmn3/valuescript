@@ -17,7 +17,7 @@
    slab). A window's module is the whole module text with every func outside the window cut to its signature
    (`$name`, inline exports, params, result): the ingest still sees every import, tag, name and export, so the
    window's funcs convert and emit exactly as in the whole module. The cutting is a character scan over strings
-   (cheap here); the module is never read into a tree whole."
+   (cheap here); the module is never read into a tree whole." {:vs/lang true}
   (:require [vs.wasm.parse :as p]
             [vs.wasm.transpile :as tp]
             [clojure.string :as cs]))
@@ -98,12 +98,12 @@
   [s n i]
   (when (= (code-at s n i) 40)
     (let [j (skip-blank s n (inc i))]
-      (.slice s j (atom-end s n j)))))
+      (subs s j (atom-end s n j)))))
 
 (defn- module-fields
   "The texts of the module's fields, in order: the children of the first form in `src` after its head."
   [src]
-  (let [n  (.-length src)
+  (let [n  (count src)
         m0 (skip-blank src n 0)]
     (when-not (= "module" (head-at src n m0))
       (throw (ex-info "wat-roundtrip: input does not start with (module …)" {})))
@@ -112,7 +112,7 @@
         (if (or (>= i m-end) (= (code-at src n i) 41))
           (persistent! out)
           (let [e (form-end src n i)]
-            (recur (skip-blank src n e) (conj! out (.slice src i e)))))))))
+            (recur (skip-blank src n e) (conj! out (subs src i e)))))))))
 
 (def ^:private signature-heads #{"export" "param" "result" "type"})
 
@@ -120,16 +120,16 @@
   "A func's text cut to its signature: `(func` and its leading `$name`, `(export …)`, `(param …)`,
    `(result …)` and `(type …)` children — no locals, no body."
   [t]
-  (let [n (.-length t)]
+  (let [n (count t)]
     (loop [i (skip-blank t n (atom-end t n (skip-blank t n 1)))]
       (let [c (code-at t n i)]
         (if (or (< c 0) (= c 41))
           t
           (if (or (= c 36) (contains? signature-heads (head-at t n i)))   ;; $name · a signature list
             (recur (skip-blank t n (form-end t n i)))
-            (str (.slice t 0 i) ")")))))))
+            (str (subs t 0 i) ")")))))))
 
-(defn- func? [t] (= "func" (head-at t (.-length t) 0)))
+(defn- func? [t] (= "func" (head-at t (count t) 0)))
 
 (defn- window-module
   "The module text with every func outside [start, start+cnt) cut to its signature."
@@ -155,28 +155,28 @@
 ;; the window module keeps exactly those. The preamble and the exports keep no func and no export (such a module's
 ;; exports fragment holds only what follows the funcs: each export is at its func). Any other module windows as above.
 
-(defn- field-head [t] (head-at t (.-length t) 0))
+(defn- field-head [t] (head-at t (count t) 0))
 
 (defn- second-at
   "The index of the second child of the list whose `(` is at 0 (past its head atom)."
   [t]
-  (let [n (.-length t)] (skip-blank t n (atom-end t n (skip-blank t n 1)))))
+  (let [n (count t)] (skip-blank t n (atom-end t n (skip-blank t n 1)))))
 
 (defn- func-name
   "A func's `$name`, or nil when it has none."
   [t]
-  (let [n (.-length t) j (second-at t)]
-    (when (= (code-at t n j) 36) (.slice t j (atom-end t n j)))))
+  (let [n (count t) j (second-at t)]
+    (when (= (code-at t n j) 36) (subs t j (atom-end t n j)))))
 
 (defn- export-func-target
   "The `$name` an `(export \"x\" (func $name))` field names, or nil for another kind or spelling."
   [t]
-  (let [n (.-length t) i (second-at t)]
+  (let [n (count t) i (second-at t)]
     (when (= (code-at t n i) 34)
       (let [k (skip-blank t n (string-end t n i))]
         (when (= "func" (head-at t n k))
           (let [j (skip-blank t n (atom-end t n (skip-blank t n (inc k))))]
-            (when (= (code-at t n j) 36) (.slice t j (atom-end t n j)))))))))
+            (when (= (code-at t n j) 36) (subs t j (atom-end t n j)))))))))
 
 (def ^:private unreducible-in-func ["(export " "(type " "ref.func" "call_indirect"])
 
@@ -202,14 +202,14 @@
 (defn- dollar-names!
   "Every `$name` atom of t (strings and comments skipped) conj!ed onto the transient set s."
   [t s]
-  (let [n (.-length t)]
+  (let [n (count t)]
     (loop [i 0, s s]
       (let [c (code-at t n i)
             d (code-at t n (inc i))]
         (cond
           (< c 0)                 s
           (= c 34)                (recur (string-end t n i) s)
-          (= c 36)                (let [e (atom-end t n i)] (recur e (conj! s (.slice t i e))))
+          (= c 36)                (let [e (atom-end t n i)] (recur e (conj! s (subs t i e))))
           (and (= c 59) (= d 59)) (recur (line-end t n i) s)
           (and (= c 40) (= d 59)) (recur (block-comment-end t n i) s)
           :else                   (recur (inc i) s))))))
@@ -249,7 +249,7 @@
                 (if (>= i nf)
                   (persistent! acc)
                   (let [f (nth fields i)]
-                    (recur (inc i) (if (func? f) (conj! acc (.-length f)) acc)))))
+                    (recur (inc i) (if (func? f) (conj! acc (count f)) acc)))))
         nfn   (count sizes)]
     (loop [k 0, start 0, acc 0, out (transient [])]
       (cond
@@ -269,12 +269,12 @@
     (throw (ex-info "usage: wat-roundtrip plan <in.wat> <budget> | fns <in.wat> <out> <start> <n> | preamble <in.wat> <out> | exports <in.wat> <out>" {})))
   (let [fields (module-fields (slurp in))]
     (if (= mode "plan")
-      (let [lines (plan-lines fields (vs.core/read-string (nth args 2)))]
+      (let [lines (plan-lines fields (read-string (nth args 2)))]
         (println (cs/join "\n" lines)))
       (let [out   (nth args 2)
             fns?  (= mode "fns")
-            start (if fns? (vs.core/read-string (nth args 3)) 0)
-            cnt   (if fns? (vs.core/read-string (nth args 4)) 0)
+            start (if fns? (read-string (nth args 3)) 0)
+            cnt   (if fns? (read-string (nth args 4)) 0)
             red?  (reducible? fields)
             win   (if red? (reduced-window-module fields start cnt) [(window-module fields start cnt) start])
             dsl   (tp/restore-w-prefixes (p/wat->vs-raw (nth win 0)))
@@ -284,4 +284,4 @@
                     (= mode "preamble")   (tp/emit-preamble-str built)
                     :else                 (tp/emit-exports-str built))]
         (spit out frag)
-        (println (str "wrote " out " mode=" mode (if red? " reduced" "") " (" (.-length frag) " bytes)"))))))
+        (println (str "wrote " out " mode=" mode (if red? " reduced" "") " (" (count frag) " bytes)"))))))

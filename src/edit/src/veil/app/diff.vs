@@ -13,8 +13,7 @@
    The renderer then lays rows out in two columns — the :del side
    shows on the left with its old line number, the :add side on
    the right with its new line number, and :ctx rows span both
-   columns."
-  (:refer-clojure :exclude [aget]))
+   columns." {:vs/lang true})
 
 (defn parse
   "Parse a unified-diff string into a sequence of hunks. Each hunk
@@ -31,14 +30,14 @@
             (cond
               ;; @@ header: parse out old/new starts.
               (.startsWith ln "@@")
-              (let [bang (__vs-rt-str-find ln "@@" 2)
-                    header (if (some? bang) (.slice ln 0 (+ bang 2)) ln)
-                    text (if (some? bang) (.trim (.slice ln (+ bang 2))) "")
+              (let [bang (.indexOf ln "@@" 2)
+                    header (if (>= bang 0) (subs ln 0 (+ bang 2)) ln)
+                    text (if (>= bang 0) (.trim (subs ln (+ bang 2))) "")
                     ;; Match "-OS,OL +NS,NL" — fall back to 0,0 on
                     ;; parse miss.
                     m (.match header (js/RegExp. "-(\\d+)(?:,\\d+)? \\+(\\d+)(?:,\\d+)?"))
-                    os (if m (long (js/parseInt (aget m 1) 10)) 1)
-                    ns (if m (long (js/parseInt (aget m 2) 10)) 1)
+                    os (if m (js/parseInt (aget m 1) 10) 1)
+                    ns (if m (js/parseInt (aget m 2) 10) 1)
                     out (if cur (conj hunks cur) hunks)
                     nxt {:header header
                          :section text
@@ -56,15 +55,15 @@
               cur
               (cond
                 (.startsWith ln "+")
-                (let [row {:kind :add :left-line nil :right-line new-ln :text (.slice ln 1)}]
+                (let [row {:kind :add :left-line nil :right-line new-ln :text (subs ln 1)}]
                   (recur (inc i) hunks (update cur :rows conj row) old-ln (inc new-ln)))
 
                 (.startsWith ln "-")
-                (let [row {:kind :del :left-line old-ln :right-line nil :text (.slice ln 1)}]
+                (let [row {:kind :del :left-line old-ln :right-line nil :text (subs ln 1)}]
                   (recur (inc i) hunks (update cur :rows conj row) (inc old-ln) new-ln))
 
                 (.startsWith ln " ")
-                (let [row {:kind :ctx :left-line old-ln :right-line new-ln :text (.slice ln 1)}]
+                (let [row {:kind :ctx :left-line old-ln :right-line new-ln :text (subs ln 1)}]
                   (recur (inc i) hunks (update cur :rows conj row) (inc old-ln) (inc new-ln)))
 
                 :else

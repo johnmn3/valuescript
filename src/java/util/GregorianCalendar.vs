@@ -12,12 +12,11 @@
 
    Named limits: the calendar is proleptic Gregorian (no Julian cutover before 1582-10-15); getDisplayName answers
    the English names; toZonedDateTime / toInstant (java.time) are not carried. Two calendars are `=` only when
-   they are one calendar (their state is an atom); `.equals` compares content as the JDK does."
+   they are one calendar (their state is an atom); `.equals` compares content as the JDK does." {:vs/lang true}
   (:require [vs.interop :as i]
             [System :as arm]
             [java.util.TimeZone :as tz]
-            [java.util.Date])
-  (:refer-clojure :exclude [hash]))
+            [java.util.Date]))
 
 (def -field-names ["ERA" "YEAR" "MONTH" "WEEK_OF_YEAR" "WEEK_OF_MONTH" "DAY_OF_MONTH" "DAY_OF_YEAR" "DAY_OF_WEEK"
                    "DAY_OF_WEEK_IN_MONTH" "AM_PM" "HOUR" "HOUR_OF_DAY" "MINUTE" "SECOND" "MILLISECOND"

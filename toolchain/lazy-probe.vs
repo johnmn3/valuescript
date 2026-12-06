@@ -8,7 +8,7 @@
      2. `(reduce + (map inc (range n)))` — map's carriers over range;
      3. `(count (filter even? (map inc (range n))))` — two carrier layers.
    Prints `lazy-probe n=<n> a=<sum of 0..n-1> b=<sum of 1..n> c=<floor n/2>`; a reader checks the three against n.
-   Never change the body once a baseline is recorded: two pairs' runs compare the same program.")
+   Never change the body once a baseline is recorded: two pairs' runs compare the same program." {:vs/lang true})
 
 (defn- nats [i] (lazy-seq (cons i (nats (inc i)))))
 
@@ -16,7 +16,7 @@
   (loop [s (nats 0) i 0 acc 0]
     (if (< i n) (recur (rest s) (inc i) (+ acc (first s))) acc)))
 
-(let [n (.-length (slurp (first *command-line-args*)))]
+(let [n (count (slurp (first *command-line-args*)))]
   (println (str "lazy-probe n=" n
                 " a=" (walk n)
                 " b=" (reduce + (map inc (range n)))

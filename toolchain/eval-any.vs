@@ -19,16 +19,6 @@
   (when rend-src
     (let [warm (run-form (str "(def eval-any-render " rend-src ")\n" (rd/eval-source "(+ 1 1)\n" "user/eval-any-render")) (fn [t] nil))]
       (if (some (fn [r] (:error r)) warm) rend-src "user/eval-any-render"))))
-;; THE DEFAULT CORE (docs/cohost-in-vs/PLAN.md K6): the session's `user` namespace refers cohost.core's public functions,
-;; the names a source file on the surface gets (vs.main.read/core-publics; vs.main.compose/core-surface-text), so a bare
-;; `map` in `vs -e` is core.clj's — unless VS_CORE=vs. This module is itself on the surface, so it carries the family and
-;; the session resolves the names to its compiled rows (publics-of reads program-vars). Before the snapshot point, so a
-;; snapshot carries the refer. MEASURED before (2026-12-05): `vs -e "(str #'map)"` printed #'clojure.core/map.
-(def core-surface
-  (let [src (when (not= "vs" (System/getenv "VS_CORE"))
-              (fs/read-text (str (or (System/getenv "VSROOT") "") "/vendor/cohost-core/src/cohost/core.vs")))]
-    (when src
-      (run-form (str "(refer 'cohost.core :only '[" (str/join " " (rd/core-publics src)) "])\n") (fn [t] nil)))))
 (defn eval-any-snap-point [] (System/getenv "VS_EVAL_ANY_SNAP_POINT"))
 (eval-any-snap-point)
 (System/exit

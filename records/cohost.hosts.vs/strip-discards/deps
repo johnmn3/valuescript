@@ -1,8 +1,5 @@
 apply
-clojure.core/conj!
 clojure.core/merge
-clojure.core/persistent!
-clojure.core/transient
 cohost.hosts.vs/vskip-form
 cohost.hosts.vs/vskip-string
 cohost.hosts.vs/vskip-ws

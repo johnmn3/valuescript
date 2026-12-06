@@ -22,7 +22,7 @@
    kernel row (vs-embed kload / kecall) once (A) publishes it. This file keeps only the tool: the same onedefn,
    over the corpus member. As the tool, prints `ONEDEFN <name> <bytes> B · funcs <n> · globals <n> · tags <n> ·
    tables <n> · K0|K1` and one `I <kind> <module> <field>` line per import. Paths relative to vs/, preopened
-   as `/`."
+   as `/`." {:vs/lang true}
   (:require [vs.wasm.encode :as enc]
             [vs.wasm.backend :as be]
             [vs.compiler-utils :as cu]))
@@ -37,7 +37,7 @@
                      :else x))
       args (vec *command-line-args*)
       _ (reset! be/gap-mode 1)
-      r (enc/onedefn [(nth args 0) (->form (vs.core/read-string (slurp (nth args 1)))) (->form (vs.core/read-string (slurp (nth args 2))))
+      r (enc/onedefn [(nth args 0) (->form (read-string (slurp (nth args 1)))) (->form (read-string (slurp (nth args 2))))
                   (= "k1" (nth args 4 nil))])]
   (spit (nth args 3) (nth r 0))
   (doseq [l (nth r 1)] (println l)))

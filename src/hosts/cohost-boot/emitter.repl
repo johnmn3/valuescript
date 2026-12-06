@@ -1,4 +1,4 @@
-;; src/hosts/cohost-boot/emitter.repl — THE EMITTER (valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/boot/emit-cp.repl, 657 forms, 0 failures on 2026-11-16),
+;; cohost-boot/emitter.repl — THE EMITTER (specs/fold-fix/cohost-parfuse/boot/emit-cp.repl, 657 forms, 0 failures on 2026-11-16),
 ;; loaded by emit.repl and bench-emit.repl after a recorded run: `ev` the events (cohost.boot/snapshot-stop!), `emit-out` the
 ;; file it writes, `emit-only` nil (every module the run touched) or the set of module names kept. Tooling, not product code.
 (defn bare [x] (if (and (map? x) (contains? x :cohost.snap/val)) (:cohost.snap/val x) x))
@@ -94,7 +94,7 @@
 ;; USE BEFORE DEF. A module's ns excludes from its clojure.core refer every name it (or, for a program, the core) defines;
 ;; in the recorded run a form that used such a name BEFORE the module defined it reached the host's var, referred into
 ;; the namespace until the stock def replaced it. So the AOT module spells exactly those uses clojure.core/<name> — the
-;; session's own resolution. MEASURED before (valuescript@ebbdac9e7:tools/fwdref.py over cohost_vanilla5.vs): 10 such uses in cohost.core
+;; session's own resolution. MEASURED before (tools/fwdref.py over cohost_vanilla5.vs): 10 such uses in cohost.core
 ;; (deref in defmulti, long in dotimes, the takes' own wrappers), and the compile stopped `Unable to resolve symbol:
 ;; symbol?` (rc 75, 524 s). Locals (fn / let / loop / letfn / catch), quote, var and a syntax-quote template outside its
 ;; unquotes are left as they are.

@@ -13,10 +13,9 @@
    - THE ROW (run.sh one): builder, date ET, probe, size, n, switches (spaces as commas), workers, hash ok
      (fail · noref · yes · NO against refs.tsv), hash, allocs, units, allocs/unit (%.2f), ns/unit (%.0f), load1,
      timing valid (load1 < 3), rc — tab-separated, the header run.sh writes.
-   - THE BOARD (lib/render.py): SCOREBOARD.md from results.tsv, manifest.tsv and refs.tsv, line for line."
+   - THE BOARD (lib/render.py): SCOREBOARD.md from results.tsv, manifest.tsv and refs.tsv, line for line." {:vs/lang true}
   (:require [clojure.string :as str]
-            [vs.toolchain.sha256 :as sha])
-  (:refer-clojure :exclude [aget aset make-array]))
+            [vs.toolchain.sha256 :as sha]))
 
 ;; ── THE INPUTS: lib/gen.py ──────────────────────────────────────────────────────────────────────────────────────────
 

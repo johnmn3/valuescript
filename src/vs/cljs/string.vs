@@ -5,7 +5,7 @@
    secretary splits a number — and takes a string separator as JavaScript's split does; and the six names the core has
    no rows for: capitalize, reverse (here reverse-string), triml, trimr, trim-newline, re-quote-replacement. Every other
    name is the core's; replace is not routed here at all. No def here is named as a core fn: a vs. namespace's names
-   are read by their tails at the link."
+   are read by their tails at the link." {:vs/lang true}
   (:require [vs.cljs :as j]))
 
 (defn blank? [s] (clojure.string/blank? s))

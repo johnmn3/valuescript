@@ -4,7 +4,7 @@
    Parses output from `git status --porcelain`, `git log --oneline`,
    and `git diff` into structured data.
 
-   Phase 29 of the Veil code editor.")
+   Phase 29 of the Veil code editor." {:vs/lang true})
 
 ;; ── Status parsing ──────────────────────────────────────────────
 
@@ -15,21 +15,21 @@
    'A  staged.vs'   => {:file 'staged.vs' :status 'A'}
    'D  deleted.vs'  => {:file 'deleted.vs' :status 'D'}"
   [line]
-  (when (and line (>= (.-length line) 4))
-    (let [xy (.slice line 0 2)
-          file (str/trim (.slice line 3))
+  (when (and line (>= (count line) 4))
+    (let [xy (subs line 0 2)
+          file (str/trim (subs line 3))
           ;; Determine the effective status:
           ;; First char = index (staged), second char = working tree
           ;; '??' = untracked, ' M' = modified (unstaged), 'M ' = staged modified
           ;; 'A ' = staged added, 'D ' = staged deleted, ' D' = deleted (unstaged)
           status (cond
                    (= xy "??") "??"
-                   (= (.slice xy 1 2) "M") "M"
-                   (= (.slice xy 0 1) "M") "M"
-                   (= (.slice xy 0 1) "A") "A"
-                   (= (.slice xy 1 2) "D") "D"
-                   (= (.slice xy 0 1) "D") "D"
-                   (= (.slice xy 0 1) "R") "R"
+                   (= (subs xy 1 2) "M") "M"
+                   (= (subs xy 0 1) "M") "M"
+                   (= (subs xy 0 1) "A") "A"
+                   (= (subs xy 1 2) "D") "D"
+                   (= (subs xy 0 1) "D") "D"
+                   (= (subs xy 0 1) "R") "R"
                    :else (str/trim xy))]
       {:file file
        :status status})))
@@ -49,12 +49,12 @@
   "Parse a single line of `git log --oneline` output.
    'abc1234 Fix bug' => {:hash 'abc1234' :message 'Fix bug'}"
   [line]
-  (when (and line (> (.-length line) 0))
+  (when (and line (> (count line) 0))
     (let [trimmed (str/trim line)
-          space-idx (__vs-rt-str-find trimmed " " 0)]
+          space-idx (str/index-of trimmed " ")]
       (if space-idx
-        {:hash (.slice trimmed 0 space-idx)
-         :message (.slice trimmed (inc space-idx))}
+        {:hash (subs trimmed 0 space-idx)
+         :message (subs trimmed (inc space-idx))}
         {:hash trimmed
          :message ""}))))
 

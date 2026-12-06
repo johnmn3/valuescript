@@ -4,7 +4,8 @@
    vs.build-dispatch and print one EDN notification a line, then a
    summary. Exit 0 when :ok (no :failed notes) and, if --expect-kind
    is given, at least one note has that kind. Bazel is not run here."
-  (:require [System :as System] [clojure.string :as str]
+  {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.build-dispatch :as d]))
 
 (defn- read-text
@@ -39,7 +40,7 @@
            :mnemonic (:mnemonic n)
            :strategy (:strategy n)
            :success (:success n)
-           :log-bytes (.-length (or (:log n) ""))}))
+           :log-bytes (count (or (:log n) ""))}))
 
 (defn run
   [args]

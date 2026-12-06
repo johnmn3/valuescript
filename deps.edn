@@ -50,7 +50,7 @@
            :paths ["src" "apps/aegis/src" "hosts.edn" "LICENSE" "NOTICE"]
            :paths-from {"hosts.edn" :vs}
            :version "0.9.3.2"}
-  ;; COHOST IS COMPILED INTO VS, AS EVE IS (docs/cohost-in-vs/PLAN.md K1): the VS host's closure of cohost's sources
+  ;; COHOST IS COMPILED INTO VS, AS EVE IS (specs/cohost-in-vs/PLAN.md K1): the VS host's closure of cohost's sources
   ;; (cohost.vs-boot's requires, cohost.boot's, cohost.bench's), stock clojure/core.clj 1.12.0 (the input cohost's
   ;; codemod rewrites), and vendor/cohost-core — cohost.core as that codemod rewrote it on VS, emitted by
   ;; `scripts/cohost-boot <vs> emit` — are VS's own source. f1e6ade: cohost.boot + cohost.rewrite take-aliases (:vs).

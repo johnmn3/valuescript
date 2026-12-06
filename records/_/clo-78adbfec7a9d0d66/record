@@ -1,0 +1,15 @@
+vs-record 1
+name clo-78adbfec7a9d0d66
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:7e5dce791366f1cb14d2441fad2b8a4ff5103382d6ff798b20f04bb4aa4e7cb2 3961
+module clo-78adbfec7a9d0d66 clo-78adbfec7a9d0d66.wasm sha256:23d72bf62f9eaf6158269e3907bbb17392e3c327aeab92bdbcb89dd806b46cd1 975 kind=1 cid=clo-78adbfec7a9d0d66 capc=0 argc=2 arity=66
+leaf clo-78adbfec7a9d0d66 0 "find-ns"
+leaf clo-78adbfec7a9d0d66 1 "ns-resolve"
+leaf clo-78adbfec7a9d0d66 2 "var?"
+leaf clo-78adbfec7a9d0d66 3 "str"
+leaf clo-78adbfec7a9d0d66 4 "meta"
+leaf clo-78adbfec7a9d0d66 5 "\x02:ns"
+leaf clo-78adbfec7a9d0d66 6 "get"
+leaf clo-78adbfec7a9d0d66 7 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

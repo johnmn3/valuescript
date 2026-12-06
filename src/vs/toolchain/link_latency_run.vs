@@ -49,8 +49,8 @@
    per edit). Exit 0 GREEN · 1 RED or refused · 2 usage.
 
    link-latency time --runs <k> --label <l> [--cwd <dir>] [--log <prefix>] -- <argv…> times a leg that is not a session
-   request — the static link (`bin/vs build --link <work>`), a harvest — whole, k runs: LL-TIME rows, LL-TIME-STAT."
-  (:require [System :as System] [clojure.string :as str]
+   request — the static link (`bin/vs build --link <work>`), a harvest — whole, k runs: LL-TIME rows, LL-TIME-STAT." {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
             [vs.toolchain.link-latency :as ll]
@@ -94,10 +94,10 @@
     (loop []
       (let [bb @buf i (s/index-of-byte bb 10 0)]
         (if (>= i 0)
-          (do (reset! buf (.slice bb (inc i))) (.slice bb 0 i))
+          (do (reset! buf (subs bb (inc i))) (subs bb 0 i))
           (let [x (chunk! (:out (:ph st)))]
             (if (nil? x)
-              (when (pos? (.-length bb)) (reset! buf "") bb)
+              (when (pos? (count bb)) (reset! buf "") bb)
               (do (swap! buf (fn [a] (b/join-bytes [a x]))) (recur)))))))))
 
 (defn- send! [st x] (host/net-write (:in (:ph st)) (s/b64-encode x) :b64))

@@ -45,49 +45,19 @@
 ;; Fields are tab-separated, `\`, tab, newline and return escaped. Byte offsets are UTF-8 bytes (vs.cst's); line and
 ;; col are the JS twin's (_locOfByte: col in UTF-16 units).
 ;;
-;; Every offset here is a BYTE offset (src-phase0-compiled-cst.md §1), read with the byte-exact legs: .-length .slice
-;; .charCodeAt, -find (the runtime's byte search) and -last-byte — `count`, `subs` and str/index-of read characters in
-;; this namespace, so they are kept off the sources. The arrays are the language's (vs.core/make-array, aget, aset,
-;; alength, conj!). Thread-safety: no module-level mutable state; a registry is a value made by make-registry and
-;; passed to every function.
-(ns vs.src-api
-  (:require [System :as System] [Thread :as Thread] [clojure.string :as str]
+;; Library code is in a vs.* namespace: `count` and the string legs (.slice .indexOf .charCodeAt, str/index-of) work
+;; in BYTES here (src-phase0-compiled-cst.md §1). Thread-safety: no module-level mutable state; a
+;; registry is a value made by make-registry and passed to every function.
+(ns vs.src-api {:vs/lang true}
+  (:require [clojure.string :as str]
             [vs.cst :as cst]
             [vs.vsfmt :as fmt]
             [eve.text :as text]
-            [java.io.File :as jf])
-  (:refer-clojure :exclude [aget alength aset conj! make-array pop!]))
+            [java.io.File :as jf]))
 
 ;; ── text ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn -join [parts] (apply str parts))
-
-(defn -find
-  "the byte index of the first x in s at or after byte `from` (0), nil when there is none — the runtime's byte search"
-  ([s x] (-find s x 0))
-  ([s x from] (if (> (+ from (.-length x)) (.-length s)) nil (__vs-rt-str-find s x from))))
-
-(defn -last-byte
-  "the byte index of the last byte b in s, or -1"
-  [s b]
-  (loop [i (dec (.-length s))] (cond (< i 0) -1 (= b (.charCodeAt s i)) i :else (recur (dec i)))))
-
-(def -lower-letters "abcdefghijklmnopqrstuvwxyz")
-
-(defn -ascii-lower
-  "s with its ASCII capitals lowered, every other byte kept (so a byte offset into it is one into s)"
-  [s]
-  (let [n (.-length s)
-        out (make-array 0)]
-    (loop [i 0 run 0]
-      (if (>= i n)
-        (if (= run 0) s (do (conj! out (.slice s run n)) (-join out)))
-        (let [c (.charCodeAt s i)]
-          (if (and (>= c 65) (<= c 90))
-            (do (conj! out (.slice s run i))
-                (conj! out (.slice -lower-letters (- c 65) (- c 64)))
-                (recur (inc i) (inc i)))
-            (recur (inc i) run)))))))
 
 (defn -join-sep
   "the strings of a seqable joined with sep"
@@ -105,7 +75,7 @@
   [v]
   (cond (nil? v) false
         (= v false) false
-        (number? v) (if (NaN? v) false (not (== v 0)))
+        (number? v) (if (NaN? v) false (not (= v 0)))
         (string? v) (> (.-length v) 0)
         :else true))
 
@@ -119,8 +89,8 @@
 (defn -esc
   "a field for an index row: backslash, tab, newline and return escaped"
   [s]
-  (if (and (nil? (-find s "\\")) (nil? (-find s "\t"))
-           (nil? (-find s "\n")) (nil? (-find s "\r")))
+  (if (and (nil? (str/index-of s "\\")) (nil? (str/index-of s "\t"))
+           (nil? (str/index-of s "\n")) (nil? (str/index-of s "\r")))
     s
     (let [out (make-array 0) n (.-length s)]
       (loop [i 0 run 0]
@@ -137,7 +107,7 @@
 (defn -unesc
   "-esc undone"
   [s]
-  (if (nil? (-find s "\\"))
+  (if (nil? (str/index-of s "\\"))
     s
     (let [out (make-array 0) n (.-length s)]
       (loop [i 0 run 0]
@@ -155,7 +125,7 @@
   [line]
   (let [out (make-array 0) n (.-length line)]
     (loop [i 0]
-      (let [j (-find line "\t" i)]
+      (let [j (str/index-of line "\t" i)]
         (if (nil? j)
           (do (conj! out (.slice line i n)) out)
           (do (conj! out (.slice line i j)) (recur (inc j))))))))
@@ -186,7 +156,7 @@
     (loop [i 0 out []]
       (if (>= i n)
         out
-        (let [j (or (-find s " " i) n)
+        (let [j (or (str/index-of s " " i) n)
               v (-int (.slice s i j))]
           (recur (inc j) (if (nil? v) out (conj out v))))))))
 
@@ -212,7 +182,7 @@
     (loop [i 0 a 0 b 0]
       (if (< i n)
         (let [c (.charCodeAt s i)]
-          (recur (inc i) (bit-and (+ (* a 31) c) 0xffffffff) (bit-and (+ (* b 131) c 7) 0xffffffff)))
+          (recur (inc i) (bit-or (+ (* a 31) c) 0) (bit-or (+ (* b 131) c 7) 0)))
         (str (-hex8 a) (-hex8 b))))))
 
 (defn -u16-units
@@ -260,7 +230,7 @@
     (loop [i 0]
       (if (>= i n)
         out
-        (let [j (or (-find p "/" i) n)
+        (let [j (or (str/index-of p "/" i) n)
               s (.slice p i j)]
           (cond (or (= s "") (= s ".")) nil
                 (= s "..") (if (> (alength out) 0) (pop! out) nil)
@@ -289,22 +259,22 @@
     (-join-sep "/" out)))
 
 (defn -dirname [p]
-  (let [i (-last-byte p 47)] (cond (< i 0) "." (= i 0) "/" :else (.slice p 0 i))))
+  (let [i (.lastIndexOf p "/")] (cond (< i 0) "." (= i 0) "/" :else (.slice p 0 i))))
 
 (defn -basename [p]
-  (let [i (-last-byte p 47)] (if (< i 0) p (.slice p (inc i)))))
+  (let [i (.lastIndexOf p "/")] (if (< i 0) p (.slice p (inc i)))))
 
 (defn extname
   "Node's path.extname: the last .suffix of the basename ('' when none, or a leading dot only)"
   [p]
-  (let [b (-basename p) i (-last-byte b 46)] (if (<= i 0) "" (.slice b i))))
+  (let [b (-basename p) i (.lastIndexOf b ".")] (if (<= i 0) "" (.slice b i))))
 
 (def clojure-extensions [".vs" ".cljc" ".clj" ".cljs" ".edn"])
 
 (defn clojure-file?
   "does the path name a Clojure-family file — the files vs.cst's grammar reads (src_cmd.js CLJ_EXTS)"
   [p]
-  (let [e (-ascii-lower (extname p))]
+  (let [e (str/lower-case (extname p))]
     (some (fn [x] (= x e)) clojure-extensions)))
 
 (def script-extensions
@@ -313,7 +283,7 @@
   [".js" ".mjs" ".cjs" ".jsx" ".ts" ".mts" ".cts" ".tsx"])
 
 (defn script-file? [p]
-  (let [e (-ascii-lower (extname p))]
+  (let [e (str/lower-case (extname p))]
     (some (fn [x] (= x e)) script-extensions)))
 
 ;; ── the file system (java.io.File's host layer: one WASI call each, errno as a number) ─────────────────────────────
@@ -610,7 +580,7 @@
 (defn -line-end
   "the index of the newline ending the line at byte i (the length when it is the last)"
   [s i]
-  (let [j (-find s "\n" i)] (if (nil? j) (.-length s) j)))
+  (let [j (str/index-of s "\n" i)] (if (nil? j) (.-length s) j)))
 
 (defn -line-start
   "the index of the first byte of the line holding byte p"
@@ -704,7 +674,7 @@
       (loop [i 15 e {}]
         (if (>= i n)
           e
-          (let [j (or (-find text "\n" i) n)
+          (let [j (or (str/index-of text "\n" i) n)
                 line (.slice text i j)]
             (if (= line "I")
               (assoc e :index (.slice text (if (< j n) (inc j) n)))
@@ -988,7 +958,7 @@
 (defn -eol
   "the line ending of a source: \\r\\n when its first break is one, else \\n"
   [src]
-  (let [i (-find src "\n")]
+  (let [i (str/index-of src "\n")]
     (if (and (not (nil? i)) (> i 0) (= 13 (.charCodeAt src (dec i)))) "\r\n" "\n")))
 
 (defn -joined-byte?
@@ -1353,7 +1323,7 @@
                 :else nil))))))))
 
 (defn -ws-has-newline? [n]
-  (and (= (cst/cst-type n) "ws") (not (nil? (-find (or (cst/cst-raw n) "") "\n")))))
+  (and (= (cst/cst-type n) "ws") (not (nil? (str/index-of (or (cst/cst-raw n) "") "\n")))))
 
 (defn -removal-end
   "the children index a removal of the node at index i ends before: past the whitespace after it on its line, a
@@ -1398,7 +1368,7 @@
         e1 (loop [j end] (if (and (< j n) (let [b (.charCodeAt src j)] (or (= b 32) (= b 9) (= b 44) (= b 13))))
                            (recur (inc j)) j))
         e2 (if (and (< e1 n) (= (.charCodeAt src e1) 59))
-             (or (-find src "\n" e1) n)
+             (or (str/index-of src "\n" e1) n)
              e1)
         e3 (loop [j e2] (if (and (< j n) (-ws-byte? (.charCodeAt src j))) (recur (inc j)) j))]
     (if (>= e3 n)
@@ -1418,7 +1388,7 @@
   (if (= (cst/cst-type n) "newline")
     1
     (let [s (str (or (cst/cst-raw n) ""))
-          k (.-length s)]
+          k (count s)]
       (loop [i 0
              c 0]
         (if (< i k) (recur (inc i) (if (= (.charCodeAt s i) 10) (inc c) c)) c)))))
@@ -1460,7 +1430,7 @@
                          (str out
                               (or (cst/cst-raw (cst/cst-child-at parent i)) "")))
                   out))
-            k (-last-byte s 10)]
+            k (.lastIndexOf s "\n")]
         (if (< k 0) s (.slice s (inc k)))))))
 
 (def -splice-limit 262144)
@@ -1945,7 +1915,7 @@
             lead-raw (if (and (some? lead) (= (cst/cst-type lead) "ws"))
                        (str (cst/cst-raw lead))
                        "")
-            nl (-last-byte lead-raw 10)
+            nl (.lastIndexOf lead-raw "\n")
             indent (if (>= nl 0) (.slice lead-raw (inc nl)) lead-raw)
             at (if (= position "after")
                  (inc idx)
@@ -2001,7 +1971,7 @@
       p)))
 
 ;; ── names: find / refs / callers / rename ─────────────────────────────────────────────────────────────────────────
-;; The scans read an index in place: -find finds the pattern, the bytes around a hit say whether it is a name
+;; The scans read an index in place: str/index-of finds the pattern, the bytes around a hit say whether it is a name
 ;; row's text, and only a hit's row is sliced — a compiled program frees nothing, and an index row is ~40 bytes, so a
 ;; per-row parse of a project's indexes (vs/src: ~1M rows) does not fit the slab.
 
@@ -2011,7 +1981,7 @@
   (let [out (make-array 0)]
     (if (= (.indexOf index "T\t") 0) (conj! out 0) nil)
     (loop [from 0]
-      (let [p (-find index "\nT\t" from)]
+      (let [p (str/index-of index "\nT\t" from)]
         (if (nil? p) out (do (conj! out (inc p)) (recur (inc p))))))))
 
 (defn -label-at
@@ -2041,7 +2011,7 @@
     (if (= bl 0)
       nil
       (loop [from 0]
-        (let [p (-find index bare from)]
+        (let [p (str/index-of index bare from)]
           (if (nil? p)
             nil
             (let [after (+ p bl)
@@ -2052,7 +2022,7 @@
                   (if (and (= (.charCodeAt index rs) 78) (= (.charCodeAt index (+ rs 1)) 9)
                            (= (.charCodeAt index (+ rs 2)) 115) (= (.charCodeAt index (+ rs 3)) 9)
                            (>= p (+ rs 4))
-                           (= (-find index "\t" (+ rs 4)) after))
+                           (= (str/index-of index "\t" (+ rs 4)) after))
                     (do (cond (= p (+ rs 4)) (f rs nil)
                               (= b-before 47) (f rs (let [x (.slice index (+ rs 4) (dec p))] (if (= x "") nil x)))
                               :else nil)
@@ -2089,7 +2059,7 @@
 (defn -scan-refs!
   "calls (f rs fields kind) for every reference to target in entry e (kind :qualified or :bare)"
   [e target f]
-  (let [[tns bare] (let [i (-last-byte target 47)]
+  (let [[tns bare] (let [i (.lastIndexOf target "/")]
                      (if (<= i 0) [nil target] [(.slice target 0 i) (.slice target (inc i))]))
         [aliases refer] (-aliases e tns)]
     (-scan-bare! (:index e) bare
@@ -2101,19 +2071,19 @@
   "calls (f [file line col def match]) for every symbol and keyword of the entries whose text holds pattern, ASCII
    case-insensitively (findInEntries), in entry order then source order"
   [reg keys pattern f]
-  (let [pl (-ascii-lower pattern) pn (.-length pl)]
+  (let [pl (str/lower-case pattern) pn (.-length pl)]
     (doseq [k keys]
       (let [e (entry reg k)
             index (:index e)
-            lc (-ascii-lower index)
+            lc (str/lower-case index)
             tpos (atom nil)]
         (loop [from 0]
-          (let [p (-find lc pl from)]
+          (let [p (str/index-of lc pl from)]
             (if (nil? p)
               nil
               (let [rs (-line-start lc p)]
                 (if (and (= (.charCodeAt lc rs) 110) (= (.charCodeAt lc (+ rs 1)) 9) (>= p (+ rs 4))
-                         (<= (+ p pn) (-find lc "\t" (+ rs 4))))
+                         (<= (+ p pn) (str/index-of lc "\t" (+ rs 4))))
                   (let [fs (-n-fields index rs)]
                     (if (nil? @tpos) (reset! tpos (-t-positions index)) nil)
                     (f [(:file e) (-int (-field fs 3)) (-int (-field fs 4)) (-label-at index @tpos rs)
@@ -2196,7 +2166,7 @@
                       (if (< i (alength spots))
                         (let [start (aget spots i)
                               text (aget spots (inc i))
-                              slash (-last-byte text 47)]
+                              slash (.lastIndexOf text "/")]
                           (conj! out (.slice src pos start))
                           (conj! out (if (> slash 0) (str (.slice text 0 slash) "/" new-name) new-name))
                           (recur (+ i 2) (+ start (.-length text))))
@@ -2220,7 +2190,7 @@
                 (= (.indexOf rel "test/") 0) (.slice rel 5)
                 :else rel)
         b (-basename s)
-        dot (-last-byte b 46)
+        dot (.lastIndexOf b ".")
         s (if (> dot 0) (.slice s 0 (- (.-length s) (- (.-length b) dot))) s)]
     (str/replace s "/" ".")))
 
@@ -2355,7 +2325,7 @@
   "[ns name] of \"ns/name\", or nil"
   [s]
   (if (string? s)
-    (let [i (-last-byte s 47)] (if (<= i 0) nil [(.slice s 0 i) (.slice s (inc i))]))
+    (let [i (.lastIndexOf s "/")] (if (<= i 0) nil [(.slice s 0 i) (.slice s (inc i))]))
     nil))
 
 (defn key-of-ns

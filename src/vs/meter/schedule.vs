@@ -33,6 +33,7 @@
    \"a cost change bumps a version\", as a hash.
 
    Pure data and pure functions: no interop, no host call, no state."
+  {:vs/lang true}
   (:require [vs.toolchain.sha256 :as sha256]))
 
 ;; the version string of the injector (vs.toolchain.meter, MW-1) that writes σ into a module. The injector bumps it

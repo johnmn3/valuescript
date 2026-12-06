@@ -2,7 +2,7 @@
   "goog.string — the Closure Library's string helpers CLJS libraries call (CLJSJ; docs/cljs-compat/design.md §5):
    isEmptyOrWhitespace, isEmptyString, isNumeric, splitLimit, trim, startsWith, endsWith, contains, htmlEscape,
    urlEncode, urlDecode, padNumber, caseInsensitiveCompare, regExpEscape, and format (goog.string.format's sprintf,
-   served here too)."
+   served here too)." {:vs/lang true}
   (:require [vs.cljs :as j]
             [js.globals :as g]
             [js.Number :as num]))
@@ -56,7 +56,7 @@
         body (cond
                (= type "s") (let [t (j/to-str arg)] (if (nil? prec) t (subs t 0 (min prec (count t)))))
                (or (= type "d") (= type "i") (= type "u"))
-               (let [v (j/to-number arg) v (if (j/nan? v) 0 (if (integer? v) v (long v)))] (sign (str (if (= type "u") (if (< v 0) (- 0 v) v) v)) v))
+               (let [v (j/to-number arg) v (if (j/nan? v) 0 (quot v 1))] (sign (str (if (= type "u") (if (< v 0) (- 0 v) v) v)) v))
                (= type "f") (let [v (j/to-number arg)] (sign (num/to-fixed v (if (nil? prec) 6 prec)) v))
                :else (j/to-str arg))]
     (pad-to body width left? zero?)))
@@ -65,19 +65,18 @@
   "goog.string.format(fmt, args…): fmt with each %[flags][width][.precision](s|d|i|u|f) replaced by the next argument
    and %% by %"
   [fmt & args]
-  ;; fmt is walked by byte (.charCodeAt, .slice): every directive is ASCII, so (count (nth m 0)) is its byte length
-  (let [fmt (j/to-str fmt) n (.-length fmt)]
+  (let [fmt (j/to-str fmt) n (count fmt)]
     (loop [k 0 from 0 args args out []]
       (if (>= k n)
-        (apply str (conj out (.slice fmt from n)))
+        (apply str (conj out (subs fmt from n)))
         (if (= (.charCodeAt fmt k) 37)
           (if (and (< (inc k) n) (= (.charCodeAt fmt (inc k)) 37))
-            (recur (+ k 2) (+ k 2) args (conj out (.slice fmt from k) "%"))
-            (let [m (re-find #"^%([-+ 0]*)(\d*)(?:\.(\d+))?([sdiuf])" (.slice fmt k))]
+            (recur (+ k 2) (+ k 2) args (conj out (subs fmt from k) "%"))
+            (let [m (re-find #"^%([-+ 0]*)(\d*)(?:\.(\d+))?([sdiuf])" (subs fmt k))]
               (if (nil? m)
                 (recur (inc k) from args out)
                 (recur (+ k (count (nth m 0))) (+ k (count (nth m 0))) (rest args)
-                       (conj out (.slice fmt from k)
+                       (conj out (subs fmt from k)
                              (one (nth m 4) (nth m 1) (if (= "" (nth m 2)) 0 (int (j/parse-int (nth m 2) 10)))
                                   (if (or (nil? (nth m 3)) (= "" (nth m 3))) nil (int (j/parse-int (nth m 3) 10)))
                                   (first args)))))))

@@ -1,7 +1,7 @@
 vs-record 1
 name vacohost.core/disj
 source vendor/cohost-core/src/cohost/core.vs
-span sha256:f3dcd4c66bb3aad9f434015bed67f7f987247ff2d4d24c6adbac1e875f4d0d3d 482
+span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
 module fn fn.wasm sha256:d26135b5d03b6d20c87c3657af052e2c3449d790ff1653e47b48b0efe0b26a0c 911 kind=1 arity=67
 leaf fn 0 "cohost.core/disj"

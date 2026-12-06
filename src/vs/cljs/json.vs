@@ -4,16 +4,14 @@
 
    Strings are the runtime's UTF-8 byte strings: a non-ASCII character passes through both ways as its bytes (valid
    JSON text), a \\uXXXX escape (a surrogate pair too) reads as the character's UTF-8 bytes, and the writer escapes
-   only the quote, the backslash and the control characters below 0x20. The scanner counts and cuts BYTES (.-length,
-   .slice, the runtime's byte search). A number of at most 18 digits with no fraction or exponent reads as a long, any
-   other as a double; a whole double writes as JSON.stringify writes it, without a \".0\" (\"2\", not \"2.0\"), and a
-   ratio as its double.
+   only the quote, the backslash and the control characters below 0x20. A number reads as a double, as JavaScript
+   reads every JSON number.
 
    (read-str s)                 the value of the JSON text s, objects as string-keyed maps
    (read-str s obj-fn arr-fn)   objects passed to obj-fn as a vector of [key value] pairs in text order, arrays to
                                 arr-fn as a vector — what JSON.parse uses to build JavaScript objects and arrays
    (write-str x)                the JSON text of x: maps (keyword keys written by name), vectors and seqs, strings,
-                                keywords (by name), numbers (NaN and the infinities as null), booleans, nil")
+                                keywords (by name), numbers (NaN and the infinities as null), booleans, nil" {:vs/lang true})
 
 (defn- ws [s p]
   (loop [p p]
@@ -36,9 +34,9 @@
 
 (defn- read-string-escaped
   "a string token holding an escape, from its opening quote at p: [value end], read a character at a time — the runs
-   between escapes cut whole with .slice (read-string-at cuts a token with none)"
+   between escapes cut whole with subs (read-string-at cuts a token with none)"
   [s p]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [q (inc p)
            from (inc p)
            parts []]
@@ -46,10 +44,10 @@
         (fail s p "unterminated string")
         (let [c (.charCodeAt s q)]
           (cond
-            (= c 34) [(apply str (conj parts (.slice s from q))) (inc q)]
+            (= c 34) [(apply str (conj parts (subs s from q))) (inc q)]
             (= c 92)
             (let [d (.charCodeAt s (inc q))
-                  parts (conj parts (.slice s from q))]
+                  parts (conj parts (subs s from q))]
               (if (= d 117)
                 (let [u (hex4 s (+ q 2))]
                   (cond
@@ -85,15 +83,15 @@
 (defn- read-string-at
   "a string token from its opening quote at p: [value end]. A token with no escape — the base64 body a host frame
    carries, most keys — is the text up to the next quote, found and cut by the runtime string search
-   (__vs-rt-str-find, .slice: bytes, as this namespace counts them); a token holding an escape is
+   (clojure.string/index-of, subs; bytes, as this namespace counts them); a token holding an escape is
    read-string-escaped's. MEASURED 2026-10-26, wasmtime, a 266,668-byte token: 172 ms a character at a time, 12.7 ms cut
    (U1-BLOB-STORE.md S6)"
   [s p]
-  (let [e (__vs-rt-str-find s "\"" (inc p))]
+  (let [e (clojure.string/index-of s "\"" (inc p))]
     (if (nil? e)
       (fail s p "unterminated string")
-      (let [v (.slice s (inc p) e)]
-        (if (nil? (__vs-rt-str-find v "\\" 0))
+      (let [v (subs s (inc p) e)]
+        (if (nil? (clojure.string/index-of v "\\"))
           [v (inc e)]
           (read-string-escaped s p))))))
 
@@ -103,23 +101,9 @@
       (if (or (and (>= c 48) (<= c 57)) (= c 45) (= c 43) (= c 46) (= c 101) (= c 69)) (recur (inc q)) q))))
 
 (defn- literal-at [s p word value]
-  (if (= (.slice s p (min (.-length s) (+ p (count word)))) word)
+  (if (= (subs s p (min (count s) (+ p (count word)))) word)
     [value (+ p (count word))]
     (fail s p "unexpected token")))
-
-(defn- integer-text
-  "the long a number token t is when it is an integer of at most 18 digits (an optional '-', then digits only), else nil"
-  [t]
-  (let [n (.-length t)
-        neg (and (> n 0) (= 45 (.charCodeAt t 0)))
-        from (if neg 1 0)]
-    (if (or (= from n) (> (- n from) 18))
-      nil
-      (loop [i from acc 0]
-        (if (= i n)
-          (if neg (- acc) acc)
-          (let [c (.charCodeAt t i)]
-            (if (and (>= c 48) (<= c 57)) (recur (inc i) (+ (* 10 acc) (- c 48))) nil)))))))
 
 (declare read-value)
 
@@ -167,9 +151,7 @@
       (= c 110) (literal-at s p "null" nil)
       (or (= c 45) (and (>= c 48) (<= c 57)))
       (let [e (number-end s p)
-            t (.slice s p e)
-            i (integer-text t)
-            v (if (nil? i) (parse-double t) i)]
+            v (parse-double (subs s p e))]
         (if (nil? v) (fail s p "bad number") [v e]))
       :else (fail s p "unexpected token"))))
 
@@ -186,7 +168,7 @@
      (fail "" 0 "not a string")
      (let [r (read-value s 0 obj-fn arr-fn)
            e (ws s (nth r 1))]
-       (if (< e (.-length s)) (fail s e "unexpected text after the value") (nth r 0))))))
+       (if (< e (count s)) (fail s e "unexpected text after the value") (nth r 0))))))
 
 ;; ── the writer ───────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- u-escape [c]
@@ -196,7 +178,7 @@
 (defn quote-str
   "the JSON string literal of `s`: the quote, the backslash and the control characters escaped; other bytes as they are"
   [s]
-  (let [n (.-length s)
+  (let [n (count s)
         plain? (loop [i 0]
                  (if (= i n)
                    true
@@ -205,13 +187,13 @@
       (str "\"" s "\"")
       (loop [i 0 from 0 out ["\""]]
         (if (= i n)
-          (apply str (conj out (.slice s from n) "\""))
+          (apply str (conj out (subs s from n) "\""))
           (let [c (.charCodeAt s i)
                 e (cond (= c 34) "\\\"" (= c 92) "\\\\" (= c 10) "\\n" (= c 13) "\\r" (= c 9) "\\t"
                         (= c 8) "\\b" (= c 12) "\\f" (< c 32) (u-escape c) :else nil)]
             (if (nil? e)
               (recur (inc i) from out)
-              (recur (inc i) (inc i) (conj out (.slice s from i) e)))))))))
+              (recur (inc i) (inc i) (conj out (subs s from i) e)))))))))
 
 (defn nan?
   "is `x` NaN — the one number neither below nor at-or-above 0 (MEASURED: `(= x x)` is true for NaN on this runtime)"
@@ -219,13 +201,9 @@
   (and (number? x) (not (< x 0)) (not (>= x 0))))
 
 (defn number-str
-  "a number as JSON.stringify writes it: NaN and the infinities as null; a whole double in the long range as its
-   integer (\"2\", not \"2.0\"); a ratio as its double"
+  "a number as JSON.stringify writes it: NaN and the infinities as null"
   [x]
-  (let [x (if (ratio? x) (double x) x)]
-    (cond (or (nan? x) (= x (/ 1 0.0)) (= x (/ -1 0.0))) "null"
-          (and (double? x) (< -1.0e18 x 1.0e18) (== x (double (long x)))) (str (long x))
-          :else (str x))))
+  (if (or (nan? x) (= x (/ 1 0.0)) (= x (/ -1 0.0))) "null" (str x)))
 
 (declare write-to)
 

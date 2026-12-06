@@ -21,10 +21,9 @@
 ;; released; 1M calls: 514 MB), and a compiled program frees nothing else, so a watch costs ~0.5 KB per watched path per
 ;; tick — 100 paths at the default 1 s interval, ~180 MB an hour. The nREPL host rebuilds an engine whose slab runs
 ;; out (vs/repl/REPL-DECISIONS.md ruling 2); a standalone loop is bounded by :interval-ms and its roots.
-(ns vs.watcher
-  (:require [System :as System] [Thread :as Thread] [clojure.string :as str]
-            [vs.src-api :as api])
-  (:refer-clojure :exclude [aget alength aset conj! make-array]))
+(ns vs.watcher {:vs/lang true}
+  (:require [clojure.string :as str]
+            [vs.src-api :as api]))
 
 (defn source-file?
   "is the path one the watcher watches — watcher.js's SOURCE_EXTENSIONS: a Clojure-family file

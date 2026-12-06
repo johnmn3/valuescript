@@ -4,7 +4,7 @@
    into a record stream, which a program that requires them links as run 0 instead of compiling them in front of
    itself. The stream directory's files and every verb's contract are served-stream's docstring; this file re-encodes
    them over vs.toolchain.records and decides nothing new. Paths are absolute; each verb prints its report to *out* and
-   answers its exit code; a refusal throws ex-info {:records/exit 1}."
+   answers its exit code; a refusal throws ex-info {:records/exit 1}." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.records :as r]))
 
@@ -33,19 +33,19 @@
   "served-stream strip_noise: src with strings blanked (`\"\"`), comments and character literals dropped (a character
    literal leaves one space)"
   [src]
-  (let [n (.-length src)]
+  (let [n (count src)]
     (loop [i 0 st 0 parts []]
       (if (>= i n)
-        (b/join-bytes (conj parts (.slice src st n)))
+        (b/join-bytes (conj parts (subs src st n)))
         (let [c (c-at src i)]
           (cond
             (= c 59) (let [j (loop [j i] (if (and (< j n) (not= (c-at src j) 10)) (recur (inc j)) j))]
-                       (recur j j (conj parts (.slice src st i))))
+                       (recur j j (conj parts (subs src st i))))
             (= c 34) (let [j (loop [j (inc i)] (if (and (< j n) (not= (c-at src j) 34)) (recur (if (= (c-at src j) 92) (+ j 2) (inc j))) j))]
-                       (recur (inc j) (inc j) (conj parts (.slice src st i) "\"\"")))
+                       (recur (inc j) (inc j) (conj parts (subs src st i) "\"\"")))
             (and (= c 92) (< (inc i) n))
             (let [j (loop [j (+ i 2)] (if (and (< j n) (not (delim? (c-at src j)))) (recur (inc j)) j))]
-              (recur j j (conj parts (.slice src st i) " ")))
+              (recur j j (conj parts (subs src st i) " ")))
             :else (recur (inc i) st parts)))))))
 
 (defn- ws? "Python's \\s over ASCII and Latin-1" [c] (or (<= 9 c 13) (<= 28 c 32) (= c 133) (= c 160)))
@@ -56,13 +56,13 @@
   "served-stream ns_names: every namespace a source's top-level (ns …) forms name — the regex
    `(?m)^\\(ns\\s+(?:\\^(?:\\{[^}]*\\}|\\S+)\\s+)*([A-Za-z0-9_.*+!?<>=$-]+)` over the stripped text"
   [text]
-  (let [t (strip-noise text) n (.-length t)
+  (let [t (strip-noise text) n (count t)
         skip-ws (fn [k] (loop [k k] (if (and (< k n) (ws? (c-at t k))) (recur (inc k)) k)))]
     (loop [ls 0 out []]
       (if (> ls n)
         out
         (let [nl (r/find-bytes t "\n" ls) le (if (< nl 0) n nl)
-              out (if (and (< (+ ls 3) n) (= (.slice t ls (+ ls 3)) "(ns") (ws? (c-at t (+ ls 3))))
+              out (if (and (< (+ ls 3) n) (= (subs t ls (+ ls 3)) "(ns") (ws? (c-at t (+ ls 3))))
                     (let [k (loop [k (skip-ws (+ ls 3))]
                               ;; a metadata form, then whitespace: `^{…}` or `^<non-space>+`
                               (if (and (< k n) (= (c-at t k) 94))
@@ -72,22 +72,22 @@
                                   (if (and (> e (inc k)) (< e n) (ws? (c-at t e))) (recur (skip-ws e)) k))
                                 k))
                           e (loop [e k] (if (and (< e n) (name-char? (c-at t e))) (recur (inc e)) e))]
-                      (if (> e k) (conj out (.slice t k e)) out))
+                      (if (> e k) (conj out (subs t k e)) out))
                     out)]
           (if (< nl 0) out (recur (inc nl) out)))))))
 
 ;; ── manifest / records / join ───────────────────────────────────────────────────────────────────────────────────
 
-(defn- macro-leaf? [x] (or (= x ":macro") (and (= (.-length x) 7) (= (c-at x 0) 2) (= (.slice x 1) ":macro"))))
+(defn- macro-leaf? [x] (or (= x ":macro") (and (= (count x) 7) (= (c-at x 0) 2) (= (subs x 1) ":macro"))))
 
 (defn- relpath "os.path.relpath(p, root) for a path under root (else p as it is)" [p root]
-  (if (r/starts? p (cat* root "/")) (.slice p (inc (.-length root))) p))
+  (if (r/starts? p (cat* root "/")) (subs p (inc (count root))) p))
 
 (defn manifest
   "served-stream manifest <stream dir> <tree root> <pre.map>: files.sha256, namespaces, macros, forms from the dump
    and the composed prelude's piece map -> 0"
   [sdir sdir-label root premap]
-  (let [labels (reduce (fn [ls line] (let [i (r/index-of-byte line 9 0) lab (.slice line (inc i))]
+  (let [labels (reduce (fn [ls line] (let [i (r/index-of-byte line 9 0) lab (subs line (inc i))]
                                        (if (or (= lab "<prelude>") (some (fn [x] (= x lab)) ls)) ls (conj ls lab))))
                        [] (r/text-lines (or (r/read-bytes premap) (r/die 1 (cat* "served-stream: cannot read " premap)))))
         [shas nss] (reduce (fn [[shas nss] lab]
@@ -132,7 +132,7 @@
                            [[] []] srcs)
         _ (write-text! (r/join-path sdir "files.sha256") shas)
         _ (write-text! (r/join-path sdir "namespaces") nss)
-        names (filterv (fn [l] (> (.-length (r/strip l)) 0)) (r/text-lines (r/read-bytes (r/join-path sdir "names"))))
+        names (filterv (fn [l] (> (count (r/strip l)) 0)) (r/text-lines (r/read-bytes (r/join-path sdir "names"))))
         ;; THE SHAPES: a stub `(defn <name> [p1 … & r] nil)` for each of eve's single-arity rest defs
         by-ns (reduce (fn [o n]
                         (if (or (< (r/index-of-byte n 47 1) 0) (= (c-at n 0) 1))
@@ -143,7 +143,7 @@
                               (let [m (some (fn [m] (when (and (r/present m "rest") (r/present m "arity")) m)) (:mods (r/read-record raw)))]
                                 (if (nil? m)
                                   o
-                                  (let [i (r/index-of-byte n 47 0) ns (.slice n 0 i) nm (.slice n (inc i))]
+                                  (let [i (r/index-of-byte n 47 0) ns (subs n 0 i) nm (subs n (inc i))]
                                     (if (contains? (:m o) ns)
                                       (assoc-in o [:m ns] (conj (get (:m o) ns) [nm (- (get m "arity") 64)]))
                                       {:k (conj (:k o) ns) :m (assoc (:m o) ns [[nm (- (get m "arity") 64)]])}))))))))
@@ -167,19 +167,19 @@
 
 (defn- prec-entries "a p.rec's records as stream entries, each form + base, then its closures entry" [recs clos base]
   (b/join-bytes (concat (map (fn [x] (let [nm (:name x)]
-                                       (b/join-bytes (concat [(b/uleb 1) (b/uleb (+ base (:form x))) (b/uleb (:kind x)) (b/uleb (.-length nm)) nm (b/uleb (count (:leaves x)))]
-                                                             (mapcat (fn [[a lb]] [(b/uleb a) (b/uleb (.-length lb)) lb]) (:leaves x))
+                                       (b/join-bytes (concat [(b/uleb 1) (b/uleb (+ base (:form x))) (b/uleb (:kind x)) (b/uleb (count nm)) nm (b/uleb (count (:leaves x)))]
+                                                             (mapcat (fn [[a lb]] [(b/uleb a) (b/uleb (count lb)) lb]) (:leaves x))
                                                              [(b/uleb (:modlen x))]))))
                              recs)
                         [(b/uleb 2) (b/uleb (count clos))]
-                        (mapcat (fn [[cid a c]] [(b/uleb (.-length cid)) cid (b/uleb a) (b/uleb c)]) clos)
+                        (mapcat (fn [[cid a c]] [(b/uleb (count cid)) cid (b/uleb a) (b/uleb c)]) clos)
                         [(b/uleb 0)])))
 
 (defn- drop-forms!
   "served-stream drop_forms: the records of a run's first nstub forms (THE SHAPES' stubs) left out of its p.rec and its
    modules renumbered, in place"
   [prec nstub]
-  (let [d (.slice prec 0 (loop [i (dec (.-length prec))] (if (= (c-at prec i) 47) i (recur (dec i)))))
+  (let [d (subs prec 0 (loop [i (dec (count prec))] (if (= (c-at prec i) 47) i (recur (dec i)))))
         [recs clos] (r/parse-prec (r/read-bytes prec))
         keep (vec (keep-indexed (fn [i x] (when (>= (:form x) nstub) i)) recs))]
     (when (not= (count keep) (count recs))
@@ -214,19 +214,19 @@
       (let [ns-src (reduce (fn [m src] (reduce (fn [m n] (if (contains? m n) m (assoc m n src))) m (ns-names (r/read-bytes (r/join-path root src))))) {} order)
             recs (vec (keep (fn [[_ _ raw]] (let [x (r/read-record raw)] (when (and (contains? oset (:source x)) (not (contains? r/kernel-links (:link x)))) x)))
                             (r/all-defs rroot)))
-            va? (fn [nm] (and (>= (.-length nm) 3) (= (c-at nm 0) 1) (= (.slice nm 1 3) "va")))
+            va? (fn [nm] (and (>= (count nm) 3) (= (c-at nm 0) 1) (= (subs nm 1 3) "va")))
             name-src (reduce (fn [m x]
-                               (let [nm (:name x) k (if (va? nm) (.slice nm 3) nm)
+                               (let [nm (:name x) k (if (va? nm) (subs nm 3) nm)
                                      m (if (contains? m k) m (assoc m k (:source x)))]
                                  (reduce (fn [m md] (if-let [f (r/present md "fname")] (let [u (r/unesc f)] (if (contains? m u) m (assoc m u (:source x)))) m)) m (:mods x))))
                              {} recs)
             edges (fn [out names]
                     (reduce (fn [out nm]
-                              (let [nm (if (va? nm) (.slice nm 3) nm)]
+                              (let [nm (if (va? nm) (subs nm 3) nm)]
                                 (cond (r/starts? nm "clo-") (conj out nm)
                                       (contains? name-src nm) (conj out (get name-src nm))
-                                      (and (>= (r/index-of-byte nm 47 1) 0) (contains? ns-src (.slice nm 0 (r/index-of-byte nm 47 0))))
-                                      (conj out (get ns-src (.slice nm 0 (r/index-of-byte nm 47 0))))
+                                      (and (>= (r/index-of-byte nm 47 1) 0) (contains? ns-src (subs nm 0 (r/index-of-byte nm 47 0))))
+                                      (conj out (get ns-src (subs nm 0 (r/index-of-byte nm 47 0))))
                                       :else out)))
                             out names))
             refs (reduce (fn [refs x]
@@ -252,7 +252,7 @@
   "the first index of x in s at or after from with no name byte just before it (when lead) and none just after it,
    or -1 (served-stream's `(?<![…])x(?![…])`)"
   [s x from lead slash]
-  (let [n (.-length s) k (.-length x)]
+  (let [n (count s) k (count x)]
     (loop [from from]
       (let [i (r/find-bytes s x from)]
         (cond (< i 0) -1
@@ -264,7 +264,7 @@
 (defn- calls-head?
   "served-stream's `\\(\\s*` + head + name + `(?![A-Za-z0-9_.*+!?<>=$/-])`: an open paren, spaces, then the name"
   [code target]
-  (let [n (.-length code) k (.-length target)]
+  (let [n (count code) k (count target)]
     (loop [from 0]
       (let [i (r/find-bytes code target from)]
         (if (< i 0) false
@@ -277,47 +277,47 @@
   "every require spec `[ns …]` of ns in code: its options' text (served-stream's `\\[\\s*ns(?=[\\s\\]])`, to its
    own closing bracket)"
   [code ns]
-  (let [n (.-length code) k (.-length ns)]
+  (let [n (count code) k (count ns)]
     (loop [from 0 out []]
       (let [i (r/find-bytes code "[" from)]
         (if (< i 0) out
             (let [s (loop [s (inc i)] (if (and (< s n) (ws? (c-at code s))) (recur (inc s)) s))]
-              (if (and (<= (+ s k) n) (= (.slice code s (+ s k)) ns) (< (+ s k) n) (let [c (c-at code (+ s k))] (or (ws? c) (= c 93))))
+              (if (and (<= (+ s k) n) (= (subs code s (+ s k)) ns) (< (+ s k) n) (let [c (c-at code (+ s k))] (or (ws? c) (= c 93))))
                 (let [m (+ s k)
                       j (loop [j m depth 1] (if (and (< j n) (> depth 0)) (let [c (c-at code j)] (recur (inc j) (cond (= c 91) (inc depth) (= c 93) (dec depth) :else depth))) j))]
-                  (recur (inc i) (conj out (.slice code m (max m (dec j))))))
+                  (recur (inc i) (conj out (subs code m (max m (dec j))))))
                 (recur (inc i) out))))))))
 
 (defn- opt-after
   "the text after `<key>\\s+` in opts matching a run of name bytes (`:as`), or nil"
   [opts key]
-  (let [n (.-length opts)]
+  (let [n (count opts)]
     (loop [from 0]
       (let [i (r/find-bytes opts key from)]
         (if (< i 0) nil
-            (let [s (+ i (.-length key)) t (loop [t s] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))
+            (let [s (+ i (count key)) t (loop [t s] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))
                   e (loop [e t] (if (and (< e n) (name-char? (c-at opts e))) (recur (inc e)) e))]
-              (if (and (> t s) (> e t)) (.slice opts t e) (recur (inc i)))))))))
+              (if (and (> t s) (> e t)) (subs opts t e) (recur (inc i)))))))))
 
 (defn- refer-all? [opts]
   (loop [from 0]
     (let [i (r/find-bytes opts ":refer" from)]
       (if (< i 0) false
-          (let [n (.-length opts) t (loop [t (+ i 6)] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))]
-            (if (and (> t (+ i 6)) (r/starts? (.slice opts t) ":all")) true (recur (inc i))))))))
+          (let [n (count opts) t (loop [t (+ i 6)] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))]
+            (if (and (> t (+ i 6)) (r/starts? (subs opts t) ":all")) true (recur (inc i))))))))
 
 (defn- refer-names
   "the names of every `:refer [ … ]` in opts (served-stream reads the first; a later one is what a re-search would
    find only after it) — the first one's, split on whitespace, or nil"
   [opts]
-  (let [n (.-length opts)]
+  (let [n (count opts)]
     (loop [from 0]
       (let [i (r/find-bytes opts ":refer" from)]
         (if (< i 0) nil
             (let [t (loop [t (+ i 6)] (if (and (< t n) (ws? (c-at opts t))) (recur (inc t)) t))
                   close (when (and (> t (+ i 6)) (< t n) (= (c-at opts t) 91)) (r/find-bytes opts "]" (inc t)))]
               (if (and (some? close) (>= close 0))
-                (set (filter (fn [x] (> (.-length x) 0)) (map r/strip (r/fields (b/join-bytes (map (fn [k] (let [c (c-at opts k)] (if (ws? c) " " (b/byte-str c)))) (range (inc t) close)))))))
+                (set (filter (fn [x] (> (count x) 0)) (map r/strip (r/fields (b/join-bytes (map (fn [k] (let [c (c-at opts k)] (if (ws? c) " " (b/byte-str c)))) (range (inc t) close)))))))
                 (recur (inc i)))))))))
 
 (defn calls-macro
@@ -325,8 +325,8 @@
    through an alias or a refer of its namespace, one a line (its label) -> 0, else 1"
   [sdir files]
   (let [macros (reduce (fn [o line] (let [i (r/index-of-byte line 47 0)]
-                                      (if (or (< i 0) (= i (dec (.-length line)))) o
-                                          (let [ns (.slice line 0 i) nm (.slice line (inc i))]
+                                      (if (or (< i 0) (= i (dec (count line)))) o
+                                          (let [ns (subs line 0 i) nm (subs line (inc i))]
                                             (if (contains? (:m o) ns) (update-in o [:m ns] conj nm) {:k (conj (:k o) ns) :m (assoc (:m o) ns #{nm})})))))
                        {:k [] :m {}} (r/text-lines (or (r/read-bytes (r/join-path sdir "macros")) "")))
         hit (reduce (fn [hit [f label]]
@@ -363,7 +363,7 @@
    [:l <open byte> items], a string [:q text], a token its bytes; comments, `#_` discards, character literals and
    metadata dropped, a reader conditional resolved by the dialect's features, `#vs/dialect \"d\"` switching them"
   [text]
-  (let [n (.-length text) feats (atom (get features "clj"))
+  (let [n (count text) feats (atom (get features "clj"))
         ws (fn [i] (loop [i i] (cond (>= i n) i
                                      (lws? (c-at text i)) (recur (inc i))
                                      (= (c-at text i) 59) (recur (loop [i i] (if (and (< i n) (not= (c-at text i) 10)) (recur (inc i)) i)))
@@ -387,7 +387,7 @@
                                                             (and (vector? v) (= (first v) :splice)) (into items (second v))
                                                             :else (conj items v))))))))
                          (contains? #{41 93 125} c) [nil (inc i)]
-                         (= c 34) (let [j (str-end (inc i))] [[:q (.slice text (inc i) (min j n))] (inc j)])
+                         (= c 34) (let [j (str-end (inc i))] [[:q (subs text (inc i) (min j n))] (inc j)])
                          (= c 92) [nil (tok-end (+ i 2))]
                          (= c 94) (let [[_ i] (form (inc i))] (form i))
                          (contains? #{39 96 126 64} c) (form (inc (if (and (= c 126) (< (inc i) n) (= (c-at text (inc i)) 64)) (inc i) i)))
@@ -395,7 +395,7 @@
                          (let [d (if (< (inc i) n) (c-at text (inc i)) -1)]
                            (cond
                              (= d 95) (let [[_ i] (form (+ i 2))] [nil i])
-                             (= d 34) (let [j (str-end (+ i 2))] [[:q (.slice text (+ i 2) (min j n))] (inc j)])
+                             (= d 34) (let [j (str-end (+ i 2))] [[:q (subs text (+ i 2) (min j n))] (inc j)])
                              (= d 63) (let [j (+ i 2) splice (and (< j n) (= (c-at text j) 64)) j (if splice (inc j) j)
                                             [body j] (form j)
                                             pick (when (and (vector? body) (= (first body) :l))
@@ -404,7 +404,7 @@
                                                      (loop [k 0]
                                                        (when (< (inc k) (count items))
                                                          (let [f (nth items k)]
-                                                           (if (and (string? f) (contains? @feats (let [x (loop [x 0] (if (and (< x (.-length f)) (= (c-at f x) 58)) (recur (inc x)) x))] (.slice f x))))
+                                                           (if (and (string? f) (contains? @feats (let [x (loop [x 0] (if (and (< x (count f)) (= (c-at f x) 58)) (recur (inc x)) x))] (subs f x))))
                                                              (nth items (inc k))
                                                              (recur (+ k 2))))))))]
                                         (cond (nil? pick) [nil j]
@@ -412,12 +412,12 @@
                                               :else [pick j]))
                              (or (= d 40) (= d 123) (= d -1)) (form (inc i))
                              (= d 39) (form (+ i 2))
-                             (= d 35) (let [j (tok-end (+ i 2))] [(.slice text i j) j])
-                             :else (let [j (tok-end (inc i)) tag (.slice text (inc i) j) [v j] (form j)]
+                             (= d 35) (let [j (tok-end (+ i 2))] [(subs text i j) j])
+                             :else (let [j (tok-end (inc i)) tag (subs text (inc i) j) [v j] (form j)]
                                      (if (and (= tag "vs/dialect") (vector? v) (= (first v) :q))
                                        (do (reset! feats (get features (second v) (get features "clj"))) [nil j])
                                        [v j]))))
-                         :else (let [j (tok-end i)] [(.slice text i j) (max j (inc i))]))))))]
+                         :else (let [j (tok-end i)] [(subs text i j) (max j (inc i))]))))))]
     (loop [i 0 out []]
       (let [i (ws i)]
         (if (>= i n) out
@@ -433,7 +433,7 @@
   (let [[recs _] (r/parse-prec (or (r/read-bytes (r/join-path sdir "p.rec")) (r/die 1 (cat* "served-stream: no " sdir "/p.rec"))))
         nforms (inc (reduce max -1 (map :form recs)))
         _ (r/write-bytes! (r/join-path sdir "forms") (cat* (str nforms) "\n"))
-        text (let [t (or (r/read-bytes pre) (r/die 1 (cat* "served-stream: cannot read " pre)))] (.slice t 0 (min (.-length t) libbytes)))
+        text (let [t (or (r/read-bytes pre) (r/die 1 (cat* "served-stream: cannot read " pre)))] (subs t 0 (min (count t) libbytes)))
         lst? (fn [f o] (and (vector? f) (= (first f) :l) (= (second f) o)))
         [nss by-ns]
         (reduce (fn [[nss o ns] f]

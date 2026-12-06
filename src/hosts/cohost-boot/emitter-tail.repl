@@ -1,4 +1,4 @@
-;; src/hosts/cohost-boot/emitter-tail.repl — THE EMITTER's assembly (emitter.repl's second half): after emitter.repl, with `bodies`
+;; cohost-boot/emitter-tail.repl — THE EMITTER's assembly (emitter.repl's second half): after emitter.repl, with `bodies`
 ;; ({module name [form text …]}) defined — by (mod-body n) for each module in one session, or read back from the chunk
 ;; sessions' files (emit.repl, THE CHUNKED EMIT). Writes `emit-out`. Tooling, not product code.
 (def all-text0 (clojure.string/join "\n" (mapcat (fn [n] (get bodies n)) mod-order)))

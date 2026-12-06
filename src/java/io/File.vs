@@ -15,7 +15,7 @@
    THE METHODS THAT BUILD ANOTHER CLASS live with the class they build, as a second registration of java.io.File
    (register-class! merges): toURI in java/net/URI.vs, toURL in java/net/URL.vs, toPath in java/nio/file/Path.vs.
    So a program that names File loads none of them, and one that calls .toURI / .toURL / .toPath loads that file
-   by the method's name. -fnf builds a java.io.FileNotFoundException for the stream classes, which require it."
+   by the method's name. -fnf builds a java.io.FileNotFoundException for the stream classes, which require it." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.io.IOException]
@@ -51,7 +51,7 @@
 (defn- root-path? [p] (contains? #{"" "/" "." "./"} p))
 
 (defn- u64 [st k]
-  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (unchecked-add (unchecked-multiply v 256) (.charCodeAt st (+ k j)))))))
+  (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt st (+ k j)))))))
 
 (defn -hstat
   "the file at `p`: {:type 3 directory / 4 regular file / … :size bytes :mtime ms}, or its errno"
@@ -61,7 +61,7 @@
       (if (number? r) r {:type (.charCodeAt r 16) :size (u64 r 32) :mtime (quot (u64 r 48) 1000000)}))
     (if (root-path? p)
       {:type 3 :size 0 :mtime 0}
-      (try {:type 4 :size (.-length (slurp p)) :mtime 0} (catch :default e 44)))))
+      (try {:type 4 :size (count (slurp p)) :mtime 0} (catch :default e 44)))))
 
 (defn- -hread-until-eof
   "open `p` and fd-read until EOF — used when path-read's filestat size is 0 (procfs)"
@@ -98,7 +98,7 @@
     (wasi/path-write p b mode)
     (cond
       (root-path? p) 31
-      (= mode 1) (try (spit p (str (try (slurp p) (catch :default e "")) b)) 0 (catch :default e 44))
+      (= mode 1) (try (spit p (bytes (try (slurp p) (catch :default e "")) b)) 0 (catch :default e 44))
       (and (= mode 2) (not (number? (-hread p)))) 20
       :else (try (spit p b) 0 (catch :default e 44)))))
 
@@ -111,14 +111,14 @@
   "the names in one fd_readdir buffer `buf` (24-byte dirent header: d_next u64 · d_ino u64 · d_namlen u32 · d_type
    u8, then the name): [names last-complete-cookie]"
   [buf]
-  (let [n (.-length buf)]
+  (let [n (count buf)]
     (loop [k 0 out [] cookie nil]
       (if (> (+ k 24) n)
         [out cookie]
         (let [nl (+ (.charCodeAt buf (+ k 16)) (* 256 (.charCodeAt buf (+ k 17))))]
           (if (> (+ k 24 nl) n)
             [out cookie]
-            (recur (+ k 24 nl) (conj out (.slice buf (+ k 24) (+ k 24 nl))) (u64 buf k))))))))
+            (recur (+ k 24 nl) (conj out (subs buf (+ k 24) (+ k 24 nl))) (u64 buf k))))))))
 
 (defn -hlist
   "the names in the directory `p` (without . and ..), or its errno"
@@ -130,7 +130,7 @@
           r
           (let [[names c] (dirents r)
                 acc (into acc (remove (fn [x] (or (= x ".") (= x ".."))) names))]
-            (if (or (< (.-length r) 16384) (nil? c)) acc (recur c acc))))))
+            (if (or (< (count r) 16384) (nil? c)) acc (recur c acc))))))
     52))
 
 ;; ── paths (UnixFileSystem: normalize, resolve, prefix) ───────────────────────────────────────────────────
@@ -211,7 +211,7 @@
 
 (defn- temp-name [prefix suffix]
   (let [k (swap! -temp-seq inc)
-        r (mod (unchecked-add (unchecked-multiply (long (sys/nanoTime)) 31) (* k 7919)) 1000000007)]
+        r (mod (+ (* (sys/nanoTime) 31) (* k 7919)) 1000000007)]
     (str prefix r (mod (* (+ r k) 48271) 2147483647) suffix)))
 
 (defn createTempFile

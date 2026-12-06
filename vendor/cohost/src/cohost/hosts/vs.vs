@@ -177,69 +177,6 @@
   v)
 
 ;; ---------------------------------------------------------------------------
-;; regex: cohost.shim's java.util.regex.Matcher (and through it cohost.core's re-find, re-matches, re-seq, re-groups)
-;; asks the host for a match at or after an index. VS's engine walks matches as Java's sequential find does (re-seq);
-;; a match's start is read from clojure.string/split's parts over the same walk (VS's java.util.regex.Matcher -walk), so
-;; positions are exact and in the units count and subs read. MEASURED before (K6, 2026-12-05): with the adapter's
-;; default, a front compiled on THE DEFAULT CORE stopped at its first regex: "cohost: this host provides no :re-find-at".
-
-(defn- re-walk
-  "every match of re in s from index base on, left to right, as [start end [group0 group1 ...]]"
-  [re s base]
-  (let [sub (if (zero? base) s (subs s base))
-        ms (re-seq re sub)]
-    (if (nil? ms)
-      []
-      (let [ms (vec ms)
-            parts (string/split sub re -1)
-            n (count ms)
-            skip0 (< (count parts) (inc n))]                 ; a zero-width match at 0 makes no leading empty part
-        (loop [k 0 pos 0 pi 0 out []]
-          (if (>= k n)
-            out
-            (let [m (nth ms k)
-                  g (if (string? m) [m] (vec m))
-                  z (and skip0 (zero? k))
-                  start (if z 0 (+ pos (count (nth parts pi))))
-                  end (+ start (count (first g)))]
-              (recur (inc k) end (if z pi (inc pi)) (conj out [(+ base start) (+ base end) g])))))))))
-
-;; the last subject's walk: the shim's finds over one string ask for each match in turn
-(def ^:private re-walk-last (atom nil))
-
-(defn- re-find-at
-  "the first match of re in s at or after from, [start end groups], or nil: the whole subject's walk (cached), each
-   find a binary search of it; a from inside one of its matches (find(int) after a reset, not the sequential walk)
-   walks from that index on"
-  [re s from]
-  (let [c @re-walk-last
-        w (if (and c (identical? re (nth c 0)) (identical? s (nth c 1)))
-            (nth c 2)
-            (let [w (re-walk re s 0)] (reset! re-walk-last [re s w]) w))
-        n (count w)
-        i (loop [lo 0 hi n]
-            (if (< lo hi)
-              (let [mid (quot (+ lo hi) 2)]
-                (if (< (nth (nth w mid) 0) from) (recur (inc mid) hi) (recur lo mid)))
-              lo))
-        prev (when (pos? i) (nth w (dec i)))]
-    (if (and prev (< from (nth prev 1)))
-      (first (re-walk re s from))
-      (when (< i n) (nth w i)))))
-
-(def ^:private re-groups-of (atom {}))
-
-(defn- re-group-count
-  "the capturing groups of re, as the engine counts them: (?:re)| matches \"\" with every group unmatched"
-  [re]
-  (let [src (str re)]
-    (or (get @re-groups-of src)
-        (let [m (re-matches (re-pattern (str "(?:" src ")|")) "")
-              k (if (string? m) 0 (dec (count m)))]
-          (swap! re-groups-of assoc src k)
-          k))))
-
-;; ---------------------------------------------------------------------------
 
 (def adapter
   {:name :vs
@@ -314,10 +251,6 @@
    :index-of (fn [s sub from] (.indexOf s sub from))
    :upper-case (fn [s] (string/upper-case s))
    :lower-case (fn [s] (string/lower-case s))
-   :re-find-at re-find-at
-   :re-match-full (fn [re s] (let [m (re-matches re s)] (when-not (nil? m) [0 (count s) (if (string? m) [m] (vec m))])))
-   :re-group-count re-group-count
-   :edn-read-string (fn [opts s] (clojure.edn/read-string opts s))
    :slurp (fn [path] (slurp path))
    :spit (fn [path s] (spit path s))})
 

@@ -18,10 +18,7 @@
    The completion seam: (:complete opts) is (fn [prefix] candidates) — prefix is the symbol text before the cursor,
    candidates a seq of strings, each replacing the prefix. The multi-line seam: (:complete? opts) is
    (fn [text] bool) — Enter accepts when it answers true, else inserts a newline (`balanced?` is the default).
-   The history seam: (:history opts) seeds it (oldest first); (:history ed) is the history after each line.
-
-   Input is BYTES: a byte string is read by .charCodeAt / .-length / .slice; a code point is a string of its UTF-8
-   bytes, the buffer a vector of them (its count the code points), and display columns come from cp-width."
+   The history seam: (:history opts) seeds it (oldest first); (:history ed) is the history after each line." {:vs/lang true}
   (:require [clojure.string :as str]))
 
 ;; ── bytes and code points ───────────────────────────────────────────────────────────────────────────────────────
@@ -34,8 +31,8 @@
 
 (defn- b-at [s i] (.charCodeAt s i))
 
-(def esc (vs.core/byte 27))   ;; one-byte strings are vs.core/byte (a user namespace's `byte` is Clojure's cast)
-(def replacement-char (vs.core/rt-bytes (vs.core/rt-bytes (vs.core/byte 0xEF) (vs.core/byte 0xBF)) (vs.core/byte 0xBD)))
+(def esc (byte 27))
+(def replacement-char (bytes (byte 0xEF) (byte 0xBF) (byte 0xBD)))
 
 (defn utf8-len
   "the byte length of a UTF-8 sequence whose first byte is b (a byte that cannot lead one: 1)"
@@ -60,7 +57,7 @@
   "the byte string s as a vector of code points, each a string of its UTF-8 bytes; a malformed or truncated
    sequence becomes U+FFFD"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 out []]
       (if (>= i n)
         out
@@ -68,13 +65,13 @@
           (cond
             (and (= L 1) (>= b 0x80)) (recur (inc i) (conj out replacement-char))
             (> (+ i L) n) (recur n (conj out replacement-char))
-            (valid-seq? s i L) (recur (+ i L) (conj out (.slice s i (+ i L))))
+            (valid-seq? s i L) (recur (+ i L) (conj out (subs s i (+ i L))))
             :else (recur (inc i) (conj out replacement-char))))))))
 
 (defn cp-value
   "the code point of a one-code-point UTF-8 string"
   [cp]
-  (let [n (.-length cp) b0 (b-at cp 0)]   ; the code point's byte count
+  (let [n (count cp) b0 (b-at cp 0)]
     (cond (= n 1) b0
           (= n 2) (bit-or (bit-shift-left (bit-and b0 0x1F) 6) (bit-and (b-at cp 1) 0x3F))
           (= n 3) (bit-or (bit-or (bit-shift-left (bit-and b0 0x0F) 12)
@@ -119,15 +116,19 @@
 ;; ── the key decoder: bytes -> keys, in-band events included ─────────────────────────────────────────────────────
 
 (defn- find-sub
-  "the byte index of pat in s at or after from, -1 when absent"
+  "the index of pat in s at or after from, -1 when absent"
   [s pat from]
-  (let [j (__vs-rt-str-find s pat from)] (if (nil? j) -1 j)))
+  (let [n (count s) m (count pat)]
+    (loop [i from]
+      (cond (> (+ i m) n) -1
+            (= pat (subs s i (+ i m))) i
+            :else (recur (inc i))))))
 
 (defn- parse-params
   "a CSI parameter string \"8;24;80\" -> [8 24 80] (an empty field -> 0)"
   [p]
   (loop [i 0 cur 0 out []]
-    (if (>= i (.-length p))
+    (if (>= i (count p))
       (conj out cur)
       (let [b (b-at p i)]
         (cond (= b 59) (recur (inc i) 0 (conj out cur))
@@ -170,14 +171,14 @@
     (or (= b 127) (= b 8)) :backspace
     (= b 9) :tab
     (< b 32) (get ctrl-keys b :unknown)
-    :else [:char (.slice s i (inc i))]))
+    :else [:char (subs s i (inc i))]))
 
 (defn next-key
   "decodes one key of byte string s at index i -> [key next-index], or nil when s holds only part of one (the rest
    arrives in a later chunk). A key is a keyword (:enter :up :C-a :M-b …), [:char cp], [:resize rows cols] or
    :paste-start. ESC is the meta prefix (ESC b is M-b), so a lone ESC at the end of the bytes waits for its key."
   [s i]
-  (let [n (.-length s) b (b-at s i)]
+  (let [n (count s) b (b-at s i)]
     (cond
       (= b 27)
       (if (>= (inc i) n)
@@ -187,17 +188,17 @@
             (= b1 91)                                          ;; [ : CSI
             (let [j (loop [j (+ i 2)] (if (and (< j n) (in? (b-at s j) 0x20 0x3F)) (recur (inc j)) j))]
               (cond (>= j n) nil
-                    (in? (b-at s j) 0x40 0x7E) [(csi-key (.slice s (+ i 2) j) (.slice s j (inc j))) (inc j)]
+                    (in? (b-at s j) 0x40 0x7E) [(csi-key (subs s (+ i 2) j) (subs s j (inc j))) (inc j)]
                     :else [:unknown j]))
             (= b1 79)                                          ;; O : SS3
             (if (>= (+ i 2) n)
               nil
-              [(case (.slice s (+ i 2) (+ i 3)) "A" :up "B" :down "C" :right "D" :left "H" :home "F" :end :unknown)
+              [(case (subs s (+ i 2) (+ i 3)) "A" :up "B" :down "C" :right "D" :left "H" :home "F" :end :unknown)
                (+ i 3)])
             (= b1 27) [:esc (inc i)]
             (or (= b1 13) (= b1 10)) [:M-enter (+ i 2)]
             (or (= b1 127) (= b1 8)) [:M-backspace (+ i 2)]
-            (in? b1 32 126) [(keyword (str "M-" (.slice s (inc i) (+ i 2)))) (+ i 2)]
+            (in? b1 32 126) [(keyword (str "M-" (subs s (inc i) (+ i 2)))) (+ i 2)]
             :else [:esc (inc i)])))
 
       (< b 0x80) [(ascii-key b s i) (inc i)]
@@ -206,7 +207,7 @@
       (let [L (utf8-len b)]
         (cond (= L 1) [[:char replacement-char] (inc i)]
               (> (+ i L) n) nil
-              (valid-seq? s i L) [[:char (.slice s i (+ i L))] (+ i L)]
+              (valid-seq? s i L) [[:char (subs s i (+ i L))] (+ i L)]
               :else [[:char replacement-char] (inc i)])))))
 
 (def paste-end (str esc "[201~"))
@@ -215,14 +216,14 @@
   "pasted bytes as the text to insert: CR LF and CR become \\n, other control bytes but tab are dropped"
   [s]
   (loop [i 0 out []]
-    (if (>= i (.-length s))
+    (if (>= i (count s))
       (join out)
       (let [b (b-at s i)]
         (if (= b 13)
-          (if (and (< (inc i) (.-length s)) (= 10 (b-at s (inc i))))
+          (if (and (< (inc i) (count s)) (= 10 (b-at s (inc i))))
             (recur (+ i 2) (conj out "\n"))
             (recur (inc i) (conj out "\n")))
-          (recur (inc i) (if (or (>= b 32) (= b 9) (= b 10)) (conj out (.slice s i (inc i))) out)))))))
+          (recur (inc i) (if (or (>= b 32) (= b 9) (= b 10)) (conj out (subs s i (inc i))) out)))))))
 
 ;; ── the editor value ────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -230,7 +231,7 @@
   "the default multi-line test: every ( [ { outside strings, comments and character literals is closed (more
    closers than openers counts as complete — the reader reports it)"
   [text]
-  (let [n (.-length text)]
+  (let [n (count text)]
     (loop [i 0 depth 0 in-str false]
       (if (>= i n)
         (and (not in-str) (<= depth 0))
@@ -274,12 +275,7 @@
 (defn- join
   "byte strings joined unchanged (`str` would render a 0x01-led one as a symbol — vs/docs/abi.md, Bytes)"
   [coll]
-  ;; one leaf of the total, each piece put once (a user namespace's `bytes` is core.clj's byte-array cast)
-  (if (empty? coll)
-    ""
-    (let [out (__vs-rt-strleaf (reduce (fn [a p] (+ a (.-length p))) 0 coll))]
-      (reduce (fn [at p] (__vs-rt-strput out at p)) 0 coll)
-      (vs.core/rt-strleaf-done out))))
+  (if (empty? coll) "" (apply bytes coll)))
 
 (defn text
   "the editor's current input as a string"
@@ -428,7 +424,7 @@
       (let [ns (inc le) ne (line-end buf ns) col (column-of buf pos)]
         (move ed (if (< (+ ns col) ne) (+ ns col) ne))))))
 
-(defn- bell [ed] (emit ed (vs.core/byte 7)))
+(defn- bell [ed] (emit ed (byte 7)))
 
 (defn- load-entry [ed hidx]
   (let [cps (if (nil? hidx) (:saved ed) (split-cps (nth (:history ed) hidx)))]
@@ -462,12 +458,12 @@
 
 (defn- common-prefix
   [a b]
-  (let [n (if (< (.-length a) (.-length b)) (.-length a) (.-length b))]
-    (loop [i 0] (if (and (< i n) (= (b-at a i) (b-at b i))) (recur (inc i)) (.slice a 0 i)))))
+  (let [n (if (< (count a) (count b)) (count a) (count b))]
+    (loop [i 0] (if (and (< i n) (= (b-at a i) (b-at b i))) (recur (inc i)) (subs a 0 i)))))
 
 (defn- prefix-start [buf pos] (loop [i pos] (if (and (> i 0) (not (contains? delimiters (nth buf (dec i))))) (recur (dec i)) i)))
 
-(defn- trim-right [s] (loop [n (.-length s)] (if (and (> n 0) (= 32 (b-at s (dec n)))) (recur (dec n)) (.slice s 0 n))))
+(defn- trim-right [s] (loop [n (count s)] (if (and (> n 0) (= 32 (b-at s (dec n)))) (recur (dec n)) (subs s 0 n))))
 
 (defn- list-candidates
   "writes the candidates below the input in columns, then a fresh prompt below them"
@@ -498,7 +494,7 @@
       (= 1 (count cands)) (let [ed (delete-range ed start pos)] (insert ed (split-cps (nth cands 0))))
       :else
       (let [lcp (reduce common-prefix cands)]
-        (if (> (.-length lcp) (.-length prefix))
+        (if (> (count lcp) (count prefix))
           (let [ed (delete-range ed start pos)] (assoc (insert ed (split-cps lcp)) :last-tab true))
           (if (:last-tab ed)
             (assoc (list-candidates ed cands) :last-tab false)
@@ -567,22 +563,22 @@
   "the editor after the byte string `chunk` (appended to bytes an earlier chunk left undecoded): every key applied in
    order until the line ends; the bytes after its end stay in :pending for the next line; one redraw at the end"
   [ed chunk]
-  (let [s (vs.core/rt-bytes (:pending ed) chunk)   ; the language's byte join
-        n (.-length s)]
+  (let [s (bytes (:pending ed) chunk)
+        n (count s)]
     (loop [ed (assoc ed :pending "") i 0]
       (cond
-        (some? (:done ed)) (assoc ed :pending (.slice s i))
+        (some? (:done ed)) (assoc ed :pending (subs s i))
         (>= i n) (if (:dirty ed) (refresh ed) ed)
         (some? (:paste ed))
         (let [j (find-sub s paste-end i)]
           (if (>= j 0)
-            (recur (assoc (insert ed (split-cps (paste-text (vs.core/rt-bytes (:paste ed) (.slice s i j))))) :paste nil) (+ j 6))
+            (recur (assoc (insert ed (split-cps (paste-text (bytes (:paste ed) (subs s i j))))) :paste nil) (+ j 6))
             (let [keep (loop [k (if (> (- n 5) i) (- n 5) i)] (cond (>= k n) n (= 27 (b-at s k)) k :else (recur (inc k))))]
-              (recur (assoc ed :paste (vs.core/rt-bytes (:paste ed) (.slice s i keep)) :pending (.slice s keep)) n))))
+              (recur (assoc ed :paste (bytes (:paste ed) (subs s i keep)) :pending (subs s keep)) n))))
         :else
         (let [r (next-key s i)]
           (if (nil? r)
-            (let [ed (assoc ed :pending (.slice s i))] (if (:dirty ed) (refresh ed) ed))
+            (let [ed (assoc ed :pending (subs s i))] (if (:dirty ed) (refresh ed) ed))
             (recur (apply-key ed (nth r 0)) (nth r 1))))))))
 
 (defn begin-line

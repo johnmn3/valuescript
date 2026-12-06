@@ -39,13 +39,12 @@
    Refused (exit 1, nothing written): a renamed export onto a name another export has; a respelled string equal to
    another string (the bake's dispatch arms compare a name by its offset); a dropped name the pair does not export; a
    faithful member whose form the corpus tree lacks. One receipt line on success: `VS1-FREEZE: …`. Solution code
-   (rule 16): every computation here is the language's own."
-  (:require [System :as System] [vs.toolchain.bytes :as b]
+   (rule 16): every computation here is the language's own." {:vs/lang true}
+  (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.wasm :as wasm]
             [vs.toolchain.manifest :as mf]
             [vs.toolchain.sha256 :as sha]
-            [vs.file :as file])
-  (:refer-clojure :exclude [aget]))
+            [vs.file :as file]))
 
 (defn- fail [msg] (println (str "vs1-freeze: " msg)) (System/exit 1))
 
@@ -54,16 +53,16 @@
 (defn- split-tabs
   "s split at every tab"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 start 0 out []]
-      (cond (= i n) (conj out (.slice s start n))
-            (= (.charCodeAt s i) 9) (recur (inc i) (inc i) (conj out (.slice s start i)))
+      (cond (= i n) (conj out (subs s start n))
+            (= (.charCodeAt s i) 9) (recur (inc i) (inc i) (conj out (subs s start i)))
             :else (recur (inc i) start out)))))
 
 (defn- rows
   "the tab-separated rows of a text, blank lines and `#` lines skipped"
   [text]
-  (vec (keep (fn [l] (when (and (> (.-length l) 0) (not (.startsWith l "#"))) (split-tabs l))) (mf/lines text))))
+  (vec (keep (fn [l] (when (and (> (count l) 0) (not (.startsWith l "#"))) (split-tabs l))) (mf/lines text))))
 
 (defn- table
   "a lookup over [k v] pairs (the first of a key wins): {:ix :vals}"
@@ -81,9 +80,9 @@
 (defn- underscores
   "s with every `-` an `_` (a namespace's last segment as the manifest's module key)"
   [s]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (loop [i 0 out []]
-      (if (= i n) (apply str out) (recur (inc i) (conj out (if (= (.charCodeAt s i) 45) "_" (.slice s i (inc i)))))))))
+      (if (= i n) (apply str out) (recur (inc i) (conj out (if (= (.charCodeAt s i) 45) "_" (subs s i (inc i)))))))))
 
 ;; ── the corpus: its definitions and their docstring-free digests ────────────────────────────────────────────────
 
@@ -96,8 +95,8 @@
     (loop [k 0 out ()]
       (if (= k nf)
         (table (vec out))                               ; newest first: the first of a key wins
-        (let [t (.slice text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))) nm (mf/form-name t)]
-          (recur (inc k) (if nm (cons [nm (.slice (sha/hex (mf/undoc t)) 0 16)] out) out)))))))
+        (let [t (subs text (aget bounds (* 2 k)) (aget bounds (inc (* 2 k)))) nm (mf/form-name t)]
+          (recur (inc k) (if nm (cons [nm (subs (sha/hex (mf/undoc t)) 0 16)] out) out)))))))
 
 (defn- symbol-char? [c]
   (or (and (>= c 48) (<= c 57)) (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122))
@@ -107,15 +106,15 @@
   "whether t occurs in text as a whole token: not after a symbol character, `.`, `/` or `:`, not before a symbol
    character (a miss searches on past the match; pc is the code of the character before s, -1 at the text's start)"
   [text t]
-  (let [k (.-length t) n (.-length text)]
-    (loop [from 0]
-      (let [i (__vs-rt-str-find text t from)]
-        (cond (nil? i) false
-              (and (let [c (if (= i 0) -1 (.charCodeAt text (dec i)))]
+  (let [k (count t)]
+    (loop [s text pc -1]
+      (let [i (.indexOf s t)]
+        (cond (< i 0) false
+              (and (let [c (if (= i 0) pc (.charCodeAt s (dec i)))]
                      (or (< c 0) (not (or (symbol-char? c) (= c 46) (= c 47) (= c 58)))))
-                   (or (= (+ i k) n) (not (symbol-char? (.charCodeAt text (+ i k))))))
+                   (or (= (+ i k) (count s)) (not (symbol-char? (.charCodeAt s (+ i k))))))
               true
-              :else (recur (inc i)))))))
+              :else (recur (subs s (inc i)) (.charCodeAt s i)))))))
 
 (defn- load-corpus
   "the corpus tree's files — the corpus files the pair was compiled from, its manifest's `modules` by file stem (a
@@ -184,20 +183,20 @@
       (if (= i n)
         (do (when (not= q e) (fail "the Export section does not end where its entries do")) out)
         (let [len (wasm/uleb s q) a (wasm/leb-end s q) z (+ a len) kind (.charCodeAt s z) idx (wasm/uleb s (inc z))]
-          (recur (inc i) (wasm/leb-end s (inc z)) (conj out [(.slice s a z) kind idx])))))))
+          (recur (inc i) (wasm/leb-end s (inc z)) (conj out [(subs s a z) kind idx])))))))
 
 (defn- export-section
   "the bytes of an Export section of entries [name kind index]"
   [entries]
   (let [body (b/join-bytes (cons (b/uleb (count entries))
-                                 (mapcat (fn [[nm kind idx]] [(b/uleb (.-length nm)) nm (b/byte-str kind) (b/uleb idx)]) entries)))]
-    (b/join-bytes [(b/byte-str 7) (b/uleb (.-length body)) body])))
+                                 (mapcat (fn [[nm kind idx]] [(b/uleb (count nm)) nm (b/byte-str kind) (b/uleb idx)]) entries)))]
+    (b/join-bytes [(b/byte-str 7) (b/uleb (count body)) body])))
 
 (defn respell-module
   "the pair's bytes with its function exports respelled and the dropped ones gone -> {:bytes :renamed :dropped}"
   [plan s]
   (let [secs (loop [p 8 out []]
-               (if (< p (.-length s))
+               (if (< p (count s))
                  (let [q (wasm/leb-end s (inc p)) e (+ q (wasm/uleb s (inc p)))] (recur e (conj out [(.charCodeAt s p) p q e])))
                  out))
         ex (some (fn [x] (when (= (first x) 7) x)) secs)
@@ -210,7 +209,7 @@
         ix (b/str-index names)]
     (let [dup (some (fn [i] (when (not= (b/str-pos ix (nth names i)) i) (nth names i))) (range (count names)))]
       (when dup (fail (str "two exports would be named " dup))))
-    {:bytes (b/join-bytes [(.slice s 0 (nth ex 1)) (export-section out) (.slice s (nth ex 3))])
+    {:bytes (b/join-bytes [(subs s 0 (nth ex 1)) (export-section out) (subs s (nth ex 3))])
      :renamed (count (filter identity (map (fn [a z] (not= (first a) (first z))) kept out)))
      :dropped (mapv first (filter drop? entries))}))
 
@@ -270,13 +269,13 @@
 (defn- row-of
   "a ground.json row line -> [leg name target guard-text], or nil for any other line"
   [l]
-  (let [p (__vs-rt-str-find l "{\"leg\":" 0)]
-    (when (some? p)
+  (let [p (.indexOf l "{\"leg\":")]
+    (when (>= p 0)
       (let [es (b/json-entries l p)
             f (fn [k] (some (fn [e] (when (= (first e) k) (second e))) es))
             g (f "guard")]
         [(b/json-read l (f "leg")) (b/json-read l (f "name")) (b/json-read l (f "target"))
-         (if g (.slice l g (b/json-skip l g)) "")]))))
+         (if g (subs l g (b/json-skip l g)) "")]))))
 
 ;; the `about` of the ground.json the freeze writes: the table as it is, with no `renamed` table beside it
 (def ground-about
@@ -319,7 +318,7 @@
         close (loop [j ren] (if (= (nth kept j) " }") j (recur (inc j))))
         before (subvec kept 0 ren)
         last-row (loop [j (dec (count before))] (if (.startsWith (nth before j) "  {\"leg\":") j (recur (dec j))))
-        strip-comma (fn [l] (if (.endsWith l ",") (.slice l 0 (dec (.-length l))) l))
+        strip-comma (fn [l] (if (.endsWith l ",") (subs l 0 (dec (count l))) l))
         fixed (vec (map (fn [j l]
                                   (cond (= j last-row) (strip-comma l)
                                         (and (.startsWith l "  {\"leg\":") (< j last-row)) (str (strip-comma l) ",")
@@ -372,7 +371,7 @@
   (let [pair (file/read-file (str in-dir "/vs1_node.wasm"))
         man-text (file/read-file (str in-dir "/vs1_node.manifest.json"))
         ground-text (file/read-file (str in-dir "/ground.json"))
-        _ (when (not= (.slice pair 0 4) (str (char 0) "asm")) (fail "vs1_node.wasm is not a wasm module"))
+        _ (when (not= (subs pair 0 4) (str (char 0) "asm")) (fail "vs1_node.wasm is not a wasm module"))
         man (json-val man-text 0)
         exports (obj-get man "memberNames")
         plan (read-plan plan-dir man ground-text true)
@@ -399,7 +398,7 @@
                     (obj-set "entryNames" (mapv (fn [i] (new-member plan (nth entry-names i))) keep-at))
                     (obj-set "entryIdxs" (mapv (fn [i] (nth entry-idxs i)) keep-at))
                     (obj-set "memberNames" names)
-                    (obj-set "bytesLen" (.-length (:bytes mod)))
+                    (obj-set "bytesLen" (count (:bytes mod)))
                     (obj-set "calleeNames" (respell-strings plan (obj-get man "calleeNames")))
                     (obj-set "note" note)
                     (obj-set "perModuleMemberCount" per-module)
@@ -420,7 +419,7 @@
                   " (" (apply str (interpose " " (:dropped mod))) ") · strings respelled " respelled " of "
                   (count (obj-vals strings)) " · ground rows dropped " (count ground-dropped)
                   " · sourceDigests " (quot (dec (count digests)) 2) " of " (count members) " members · "
-                  (.-length pair) " -> " (.-length (:bytes mod)) " B"))))
+                  (count pair) " -> " (count (:bytes mod)) " B"))))
 
 (let [args (vec *command-line-args*)]
   (cond (and (= (count args) 3) (= (first args) "names")) (member-names (nth args 1) (nth args 2))

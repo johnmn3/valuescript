@@ -1,9 +1,9 @@
-;; src/hosts/cohost-boot/emit.repl — cohost.core as VS source (docs/cohost-in-vs/PLAN.md K1), run by `scripts/cohost-boot <vs> emit`
+;; cohost-boot/emit.repl — cohost.core as VS source (specs/cohost-in-vs/PLAN.md K1), run by `scripts/cohost-boot <vs> emit`
 ;; after lib.repl: stock clojure/core.clj (vendor/cohost/resources, sliced whole by the rig) booted by cohost on the VS
 ;; kernel with the boot recorder on ({:record? true}), then THE EMITTER over the recorded events: cohost.core as cohost's
 ;; codemod rewrote it, every macro call expanded through cohost.core's own macros and rewritten again, the host takes as
 ;; static defs, the shim dispatchers (dot$ / is$ / cast$) as cohost.core's own defs. The emitter is the parfuse lane's
-;; (valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/boot/emit-cp.repl, 657 forms, 0 failures on 2026-11-16) restricted to cohost.core: a
+;; (specs/fold-fix/cohost-parfuse/boot/emit-cp.repl, 657 forms, 0 failures on 2026-11-16) restricted to cohost.core: a
 ;; boot records no library or program module. THE CHUNKED EMIT: the interpreter frees only what an atom's write replaces,
 ;; and the whole core's expansion in one session ran out of the 2 GiB slab (MEASURED 2026-12-04, pair 40da2138, native:
 ;; `out of memory: no memory left in the slab, building a map`, exit 134, in the bodies), so the rig runs this file
@@ -14,7 +14,7 @@
 (require 'cohost.rewrite)
 (require 'cohost.shim)
 (require 'cohost.boot)
-(load-file "/valuescript/src/hosts/cohost-boot/lib.repl")
+(load-file "/valuescript/cohost-boot/lib.repl")
 (def emit-out "/valuescript/.work/cohost-boot/core.vs")
 (def emit-t0 (cohost.vs-boot/now-ns))
 (def r (cohost.boot/boot! {:root "/valuescript/.work/cohost-boot/slices/all" :record? true}))

@@ -23,7 +23,7 @@
            :eve-mmap {:runtime "src/hosts/eve-mmap — native C host over the eve mmap store"}
            :jvm {:runtime "src/hosts/jvm — JVM host"}
            :lpy {:runtime "src/hosts/lpy — Basilisp (lpy) host, lpy_host.py"}
-           :teavm-sister {:runtime "src/engine/sister-c — TeaVM sister runtime (TeaVM C target on the native host)"}}
+           :teavm-sister {:runtime "src/hosts/teavm-sister — TeaVM sister runtime"}}
  :cache {:instance "team/local"}
  :paths ["src/cljs_thread" "src/clojure" "src/cohost" "src/collections_bench_harness.vs" "src/goog"
          "src/java" "src/js" "src/reitit" "src/veil" "src/vs"]}
