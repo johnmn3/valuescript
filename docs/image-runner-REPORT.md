@@ -11,7 +11,7 @@ tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry 
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
-`~/workspace/image-runner-spike/logs/`. Leg 1 (vs-boot) landed 22:27 ET (§2).*
+`~/workspace/image-runner-spike/logs/`. Leg 1 (vs-boot) landed 22:27 ET (§2); leg 2 (the image jar) 22:47 ET (§5, §8).*
 
 *Operator change, 2026-12-05 21:55 + 21:56 ET (John): the image is a **jar**, not a `.vsi` — "instead of it being in a
 .vsi, lets just put it in a jar. Jars are our packaging format anyway. The c launcher will still launch into the
@@ -19,7 +19,7 @@ records in that jar, that the plan used to use the vsi for." and "the thing abou
 along the metadata file in there. And we allow you to launch applications from `vs` or `java -jar`. The java path
 launches it through endive from the jvm." Wherever this report or the brief says `.vsi`, read: an image jar carrying
 the existing jar metadata file plus the records and the launcher's manifest, launchable by `vs` / the C launcher and
-by `java -jar` through Endive. §5 and §8 are re-drafted to that in leg 2.*
+by `java -jar` through Endive. §5 (layout + measurements) and §8 (the two-launcher contract) carry it since leg 2.*
 
 ## 0. What the docs already establish (cited, not re-derived)
 
@@ -212,36 +212,100 @@ MEASUREMENTS PENDING.
 
 ## 5. Q5 — The image file (S5)
 
-*Operator change 2026-12-05 21:55/21:56 ET: the image format is a jar (header note). The `.vsi` draft below is superseded
-by the jar layout leg 2 measures; it stays until that draft replaces it.*
+*Operator change 2026-12-05 21:55/21:56 ET: the image format is a jar (header note). The `.vsi` draft is
+superseded by the jar layout below (leg 2).*
 
-The prototype's measurements are PENDING (S5); the format draft below is fixed by the docs'
-constraints, and the prototype (the writer/reader in `docs/image-runner/`) is built to it.
+**Leg 2 — the image as a jar (VERIFIED, 2026-12-05 22:30–22:47 ET; tree a201b428e89; load1 1.6–2.7 at every
+start; logs under `~/workspace/image-runner-spike/logs/l2-*.log`; outputs in `work/`, never the tree).**
 
-**What an image is.** The record set, frozen: every record's module bytes, the provenance each
-record already carries (its `record` line: name, source, span sha256, order, its modules' sha256
-and kind), and the sealed sidecars the loaders resolve by (the dev image's `.symtab` and the pair's
-`.names`). An image is *not* a snapshot of a running memory (below). Working name `.vsi`:
+*What the tree already has (cited, read here):*
+- **The jar writer/reader:** `src/vs/toolchain/build_jar.vs` (ns `vs.toolchain.build-jar`, CLI `toolchain/build-jar.vs`):
+  a deterministic **STORE-only** zip — entries sorted by name, DOS time/date 0, no extra fields or comment, so two
+  packs of the same inputs are byte-identical (its ns doc) — `zip-store` to write, `jar-entries` (a central-directory
+  walk that refuses a non-STORE entry) to read.
+- **The metadata file our jars carry:** `META-INF/vs/caps.edn`, an EDN map `{:vs/manifest 1 :label … :caps {sister
+  #{cap…}} :namespaces … :aggregate-world … :analyzers …}` (`caps-manifest`), the lockfile's proven capabilities. A leg
+  rides beside it as `<sister>/<ns>.<sister>.leg` (`leg-entry-name`).
+- **The `java -jar` entry:** `vs dist jvm` (docs/release/DISTRIBUTION.md "jvm", steps 3–5): build-jar packs the leg jar;
+  `clojure -M:endive-uber <leg.jar> <out.jar>` (`src/hosts/jvm/src/vs/host/endive_uber.clj`) adds the AOT-compiled
+  runner, Clojure, Endive and ASM and writes **`Main-Class: vs.host.endive_app`**; `java -jar` runs
+  `vs.host.endive-app/-main` → `vs.host.endive-jit/run-jar` on its own jar: `jar-leg` reads `META-INF/vs/caps.edn`,
+  picks the leg, grants world ∩ policy, JIT-compiles the module through Endive and runs `_start` under WASI preview1.
+
+*The image jar (spike writer/reader: `docs/image-runner/image_jar.vs`, `.vs` only, over `vs.toolchain.build-jar`;
+compiled once by `bin/vs compile` in 69.8 s, logs/l2-tool-compile.log; run precompiled under wasmtime 45.0.1):*
 
 ```
-header  64 B   magic "VSI\1" · u32 format version · u32 header bytes · u64 record count
-               u64 data bytes · u64 index offset · 32 B records-tree digest (the check's
-               builder-of-record sha over the packed set, recomputed at pack time)
-data           every record's module bytes, concatenated in linkstream order, 8 B aligned;
-               then three named blobs: __symtab__, __names__, __key__ (the dev image's key text)
-index          one entry a record: name · source · span sha256 · order · kind (fn|form, from the
-               record's module lines) · module role · offset · length · module sha256
-trailer 32 B   sha256 of header ‖ data ‖ index
+META-INF/vs/caps.edn          the existing metadata file, caps-manifest shape, plus one key:
+                              :image {:manifest "META-INF/vs/image.manifest" :symtab "META-INF/vs/image.symtab"
+                                      :records <n> :modules <n>}
+META-INF/vs/image.manifest    vs-boot's manifest, one module a line `<entry> <fn|form> <name>`, load order
+META-INF/vs/image.symtab      the image's symbol table (the runner's --symtab)
+vs/vs.image.vs.leg            the image itself (valuescript-dev.wasm) as the jar's `vs` leg — the entry name
+                              endive-jit's jar-leg looks up, and the bytes vs-aot keys the image's native object by
+records/<ns>/<name>/record    each record's own provenance file, byte-for-byte the tree's
+records/<ns>/<name>/<m>.wasm  each record module, entry name = its tree path
 ```
+STORE (no compression), sorted, reproducible. Compression choice: STORE keeps every entry's bytes contiguous at
+`local-header offset + 30 + name length`, so a runner can mmap the jar and hand a record's bytes to the key / the
+emitter without inflating; deflate would shrink the 3.6 MB of record modules but cost an inflate per record at boot
+and per key check — the boot rows below show the key check is the warm boot's only per-record read (51–58 ms for
+3,212 modules), so STORE is the boot-cost choice.
 
-The packer verifies each module's bytes against the sha256 its own `record` line names before
-writing them — a pack of a tree the records check reads stale is refused by name, so an image can
-only be cut from a clean tree (that is Q6's provenance gate, enforced at pack time instead of at
-link time). Updating an image after a fast-loop edit re-packs: the writer's cost is a read+write of
-the set (S5 measures it), and a v2 note is already visible — offsets shift when one record changes
-size, so the cheap update is append-and-reindex (the changed record's bytes appended, its index
-entry rewritten, the trailer re-sealed), which the format's offset table permits without moving
-any other record's bytes.
+| step (core.vs: 2,830 records, 3,212 modules) | command | result line (quoted) | log |
+| --- | --- | --- | --- |
+| write, with the image leg (3 runs) | `image_jar write <tree> core.manifest valuescript-dev.symtab image-core.jar valuescript-dev.wasm` | `entries 6046 · records 2830 · modules 3212 · bytes 28996420 · read 331–376 ms · pack 25947–26315 ms · write 34–63 ms · total 26312–26754 ms`; three packs byte-identical (sha256 8c6c3ece4ef8…); `unzip -t`: no errors | l2-write-r{1,2,3}.log |
+| write, records only (no leg) | same, no 5th argument | `entries 6045 · bytes 8310533 · read 331 ms · pack 6983 ms · write 11 ms · total 7325 ms` | l2-write-noleg.log |
+| read back (3 runs) | `image_jar read image-core.jar` | `entries 6046 · manifest modules 3212 · missing 0 · file read 238–266 ms · central dir + entries 561–584 ms · total 799–850 ms` | l2-read-r{1,2,3}.log |
+| verify (each module's sha256 against its record line) | `image_jar verify` | `3212 modules · sha mismatches 0 · total 840 ms` | l2-verify.log |
+| extract (the C runner's stand-in) | `image_jar extract image-core.jar x1/` | `6046 entries · read + walk 803 ms · write 614 ms · total 1417 ms`; `diff -rq` against the tree's records: 0 differing files | l2-extract.log |
+| **update by re-pack**, 1 and 4 records (3 runs each) | `image_jar rewrite <jar> <out> <entry> <file>…` | 1: `total 26572–26881 ms`; 4: `total 26552–27852 ms` (pack 25.7–27.0 s of it) | l2-rewrite{1,4}-r{1,2,3}.log |
+| **update by append**, 1 and 4 records (3 runs each) | `image_jar append <jar> <entry> <file>…` | 1: `appended 533811 bytes · read + cd 365–395 ms · build 109–117 ms · write 0–2 ms · total 474–508 ms`; 4: `appended 536849 bytes · total 489–507 ms`; the appended jar passes `unzip -t` and `verify` (`sha mismatches 0`); three more appends on one jar: 474–502 ms each, +536,849 B each | l2-append{1,4}-r{1,2,3}.log, l2-verify-ap4.log |
+
+What it settles:
+- **"An image updated in seconds" — VERIFIED, on the append path: 0.47–0.51 s to replace 1 or 4 records** in a
+  29 MB image jar (0.6 s wall with wasmtime's start). The zip's own update rule does it: the changed entries are
+  appended after the old bytes with a new central directory, and the old copies stay as dead space; every reader
+  (unzip, the spike reader, `java.util.zip`) takes the last central directory. Its cost: each append adds a whole
+  central directory (~530 KB for 6,046 entries), so an image accumulates dead bytes until a freeze re-packs it.
+- **The re-pack is not seconds-fast in `.vs` today: 26–28 s**, every run, independent of how many records changed —
+  `pack` is 97 % of it, and it is the CRC-32 over every entry's bytes in `.vs` (`build_jar.vs` `crc32`, a byte loop):
+  ~1.1 MB/s (29.0 MB in 26 s; 8.3 MB in 7.0 s without the leg). The freeze (a release) is the place to pay it; caching
+  each entry's CRC beside its sha (the record line already holds the sha) would make a re-pack a copy. Estimate, with
+  that basis: a re-pack with cached CRCs ≈ read + write ≈ 0.4 s — NOT VERIFIED.
+- **Read-back is under a second (0.80–0.85 s)** for the whole image, and verifying every module against its provenance
+  line adds nothing measurable (840 ms total) — the freeze's provenance gate is cheap at this size.
+
+*Can the C launcher boot from records inside the jar today?* **No — VERIFIED.** `rg -i 'zip|central dir|PK sig'` over
+`vs-boot.c`, `vs-embed-native.c`, `vs-load.c`, `vs-aot.c`, `vs.c` finds no zip reader (the only `jar` in them is
+vs-aot's Endive jar, `--jar`). Measured instead, **extract + boot** (l2-boot-extracted-r{1,2,3}.log, load1 1.95): from
+the extracted jar, `vs-boot --symtab META-INF/vs/image.symtab --manifest META-INF/vs/image.manifest … vs/vs.image.vs.leg
+session exec lazy session.vs` with **no `--so`**: vs-aot keyed the leg's bytes and hit the image's cached native object
+(`toolchain 47–172 ms`), `M build … cached 3212`, `M dlopen … wall 337–415 ms`, `B 0 3212 84 241490–260549 0 0
+manifest-loaded`, `R 1 0 44650560 26108 1 0 3`, **1.0–1.2 s wall** — identical rows to leg 1's tree-path boot, so the
+jar carries everything the C runner needs. Extract (1.4 s) + boot (1.0 s) ≈ 2.4 s is today's jar boot. What a direct
+read needs (NOT VERIFIED, an estimate with its basis): the jar is STORE, so a C reader walks the end-of-central-directory
+and 6,046 central rows (pure pointer arithmetic over an mmap) and passes each record's in-place bytes to the key
+check it already does; the native objects themselves stay in vs-aot's cache (dlopen needs a file — a per-platform `.so`
+inside the jar would need extraction or `memfd_create`), so the warm boot should approach leg 1's 1.0 s. That reader is
+a runner unit (C, src/engine/aot/), not built here.
+
+*Can `java -jar` (Endive on the JVM) run the image jar?* **It reads it — VERIFIED; it does not run it — VERIFIED
+refusal.** endive-jit (`run-jar`, the same function `java -jar` calls) on `image-core.jar`, twice
+(l2-endive-jit-r{1,2}.log, load1 1.6–1.9, 5.8–6.6 s wall each): `endive-jit: instantiation refused: image:core leg :vs
+imports wasi:cli/environment, grant has []` — it parsed `META-INF/vs/caps.edn`, found the `vs` leg, parsed the 20 MB
+image and refused at THE GRANT because this spike's caps.edn carries no proven set (no `build-proof` run). Not run: the
+uber-jar build (`clojure -M:endive-uber`) and a proven-caps jar, so the Endive JIT boot of the dev image is NOT
+VERIFIED. Two environment facts on the way: the tree's `:endive-jit` alias passes `-XX:AOTCache=…`, which JDK 21.0.13
+refuses (`Unrecognized VM option 'AOTCache=…'`, l2-endive-jit.log) — the run used the same deps through `clojure -Sdeps`
+without the JVM options; and **the JVM side has no record loader**: `rg -l 'vs\.load|load\.module|vs_load'
+src/hosts/jvm` → 0 files, so `java -jar` can only ever run the jar's one leg — a linked module — never the image's
+records, until a JVM embedder of the dynamic-link ABI exists (ABI §10's browser gap has a JVM twin).
+
+*How the leg-1 blocker limits every jar result:* the boot from the jar answers `3` from the image's own linked core;
+3,128 of the 3,212 records still refuse at load (`UNRESOLVED!l.…`), because the image exports neither
+`ThreadUnsafeLoadScratch` nor `vs.load.intern` (§2). The jar's write, read, verify, update and extract numbers stand on
+their own; "boot into the records in that jar" is NOT VERIFIED on either launcher until that export unit lands.
 
 **Can a running image's memory be frozen and restored? No — not as this format, and the docs say
 why.** A live slab holds the tally's holder counts and the retire queue under the current epoch
@@ -252,12 +316,12 @@ thread stores). A snapshot is therefore an embedder act — a named import group
 done by the embedder (CLAUDE.md "Host capabilities"; the brief's §2.5) — and its first blocker is
 already measured: the image carries 7 active data segments, two of them mutated by the running
 session, so a second instance instantiated over a live memory resets two live words (ABI §5, §10a).
-The `.vsi` freezes *code and provenance*; a warm-start snapshot is a separate unit with its own
+The image jar freezes *code and provenance*; a warm-start snapshot is a separate unit with its own
 contract, priced in §11 if the recommendation is a go.
 
 ## 6. Q6 — What releasing becomes
 
-A release = freezing the dev image: run the records check over the tree, pack the `.vsi`, seal it,
+A release = freezing the dev image: run the records check over the tree, pack the image jar, seal it,
 run the image's own tests in a runner booted from it. The by-form build's checks do not disappear;
 they move to the artifact they actually bind:
 
@@ -327,6 +391,30 @@ the toolchain id changes (the cache law's key already hashes it in), never on an
 An image release on the native arm spends only the changed records' native compiles (S3), and on
 the wasmtime arm only their Cranelift compiles at load (S2) — the two numbers the recommendation
 rests on.
+
+
+**The runner ↔ image-jar contract (operator's jar change, 2026-12-05 21:55/21:56 ET; leg 2's draft).** One jar, two
+launchers:
+- *What the jar promises* (§5 layout): `META-INF/vs/caps.edn` — the existing metadata file — carries the capability
+  grant (`:caps`, proven by `build-proof`) and an `:image` key naming the manifest, the symtab and the record/module
+  counts; proposed additions to that key, not yet written by the spike: `:runner-abi`, the records-tree digest and the
+  base module's sha256 (the contract fields above). The image's base module rides as the `vs` leg
+  (`vs/vs.image.vs.leg`); every record rides at its tree path with its own `record` file; all entries STORE.
+- *The C launcher* (`vs` → vs-boot / vs-embed-native): reads the end-of-central-directory and the central rows (STORE,
+  so entries are read in place from an mmap — NOT BUILT; today it needs the jar extracted, §5, VERIFIED), checks
+  `:runner-abi` before any load, keys the leg's bytes for the image's native object (VERIFIED: the leg's bytes hit the
+  same cache entry as the tree's `valuescript-dev.wasm`), keys each record's bytes for its object by the cache law, and
+  loads the manifest in order at the first read point (vs-boot's step 5).
+- *The JVM launcher* (`java -jar`, `Main-Class: vs.host.endive_app` → endive-jit `run-jar`): reads the same
+  `caps.edn`, grants world ∩ policy, runs the `vs` leg through Endive's JIT (VERIFIED as far as THE GRANT, §5). It
+  ignores `records/` and `META-INF/vs/image.*`: it has no dynamic-link embedder (VERIFIED absence), so on the JVM an
+  image jar runs as its linked base module only. Making the JVM boot into the records is a separate unit (a JVM
+  embedder of `vs.load`, ABI §3–§4), as is the browser's.
+- *An image release* rewrites `records/` entries and the manifest (append, 0.5 s, §5) and never touches the runner
+  binaries or the uber jar's runner classes; a *runner release* changes `vs`/vs-aot/vs-boot, the Endive pins, or the
+  `vs` leg's base module (a kernel change, §8 above) — and the uber jar's classes, which ride in the same jar as the
+  image today, so a JVM-shaped image jar pairs one runner build with one image; the C launcher's jar needs no runner
+  classes inside it.
 
 ## 9. Today's release legs against the proposed ones
 
