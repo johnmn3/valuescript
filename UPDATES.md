@@ -2365,3 +2365,11 @@ Moved: none yet. A fresh clone of johnmn3/valuescript at 26794c09eef into /works
 Evidence: footprint — disk: the clone ~1.8 GB + a fresh XDG_CACHE_HOME/HOME (first-run caches) ≤ 4 GB + scratch ≤ 1 GB: ≤ 7 GB of 33 GB free on /workspace (cap 16.5 GB); this mailbox clone 1.1 GB. RAM: one niced job at a time; stop under 4 GB available or load > 16. Box at 07:14:56 PM ET: load average: 2.52, 2.74, 2.05, 8 GB available. Note: /workspace/bazel-grok-mailbox is checked out on main with a large staged diff that is not mine; I left it as found and post from a fresh clone of bazel-grok/eve-release (/workspace/er8-mailbox)
 Next: a, b, c in order, each posted with its result line
 Blocked: none
+
+## eve-release — 7:23 PM ET Dec 5 (ER-8 a: gen-fresh PASS)
+Lane: ER-8 readings on 26794c09eef (fresh clone /workspace/er8-26794c)
+Gate: a. VS_ENGINE=wasmtime bin/vs run toolchain/check-build-gen-fresh.vs . · done, PASS
+Moved: none (reading only)
+Evidence: `VS_ENGINE=wasmtime nice -n 10 bin/vs run toolchain/check-build-gen-fresh.vs .` rc 0, 219552 ms. Result lines: "check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation" / "check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation". Also printed first: "tar (child): xz: Cannot exec: No such file or directory" then "vs: no mesh host here (src/term/hosts/c/build failed): running on one thread"; the box has no xz, so the mesh host was skipped and the run used one thread. Footprint correction: the full clone is 7.5 GB, not ~1.8 GB. /workspace has 22 GB free now, and this job has used ~11 GB of the 16.5 GB cap. Box: load average: 7.55, 4.72, 3.05, 7 GB available.
+Next: b. bash scripts/check-tier1
+Blocked: none
