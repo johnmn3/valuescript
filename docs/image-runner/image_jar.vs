@@ -19,6 +19,10 @@
                                                                    directory (the old bytes stay as dead space)
      pack-tree <root> <list> <out.jar>   every file the list names (paths under <root>) + caps.edn, ZIP64 end records
      extract-tree <jar> <dir>           every entry of a classic or ZIP64 STORE jar written under <dir>
+     delta   <base-sha256> <out.jar> <entry> <file> [<entry> <file>]…   a small jar of only the changed records, its
+                                        caps.edn :image {:delta true :base <sha>} naming the frozen base it overlays
+     overlay <base-sha256> <delta.jar> <dir>   the delta's entries written over a base laid out at <dir> (the delta
+                                        wins); refused when the delta names another base
    Each verb prints one result line with its own ms split."
   {:vs/lang true}
   (:require [clojure.string :as str]
@@ -272,6 +276,32 @@
       (println (str "IMAGE-JAR extract-tree: " nents " entries (zip64 " z64 ") into " dir " · read + end records "
                     (- t1 t0) " ms · walk + write " (- t2 t1) " ms · total " (- t2 t0) " ms")))))
 
+(defn- delta! [base out args]
+  (let [t0 (now)
+        ents (mapv (fn [[n f]] {:name n :bytes (read-bytes f)}) (pairs args))
+        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs #{}})
+                                    :image {:delta true :base base :files (count ents)}))
+        t1 (now)
+        zip (jar/zip-store (cons {:name "META-INF/vs/caps.edn" :bytes caps} ents))
+        t2 (now)]
+    (write-bytes! out zip 0)
+    (let [t3 (now)]
+      (println (str "IMAGE-JAR delta: " out " · base " (subs base 0 16) " · entries " (inc (count ents)) " · bytes "
+                    (count zip) " · read " (- t1 t0) " ms · pack " (- t2 t1) " ms · write " (- t3 t2) " ms · total "
+                    (- t3 t0) " ms")))))
+
+(defn- overlay! [base p dir]
+  (let [t0 (now)
+        ents (jar/jar-entries (read-bytes p))
+        caps (get ents "META-INF/vs/caps.edn")]
+    (when-not (and caps (str/includes? caps base))
+      (throw (ex-info (str p " does not name base " (subs base 0 16)) {})))
+    (let [made (atom #{dir}) n (atom 0)]
+      (doseq [[nm bs] ents]
+        (when-not (= nm "META-INF/vs/caps.edn")
+          (let [f (str dir "/" nm)] (mkdirs! made (parent f)) (write-bytes! f bs 0) (swap! n inc))))
+      (println (str "IMAGE-JAR overlay: " @n " entries over " dir " · base " (subs base 0 16) " · total " (- (now) t0) " ms")))))
+
 (defn- run [a]
   (let [v (first a) r (vec (rest a))]
     (cond
@@ -283,6 +313,8 @@
       (and (= v "append") (>= (count r) 3) (odd? (count r))) (do (append! (r 0) (rest r)) 0)
       (and (= v "pack-tree") (= 3 (count r))) (do (apply pack-tree! r) 0)
       (and (= v "extract-tree") (= 2 (count r))) (do (apply extract-tree! r) 0)
+      (and (= v "delta") (>= (count r) 4) (even? (count r))) (do (delta! (r 0) (r 1) (drop 2 r)) 0)
+      (and (= v "overlay") (= 3 (count r))) (do (apply overlay! r) 0)
       :else (do (println "usage: image-jar write|read|verify|extract|rewrite|append … (see the ns doc)") 2))))
 
 (System/exit (try (run (vec *command-line-args*))

@@ -29,8 +29,8 @@ by `java -jar` through Endive. §5 (layout + measurements) and §8 (the two-laun
 | 2 boot from records (§2) | mechanics cheap: warm boot + core's 3,212 record modules 1.0–1.2 s to first answer (empty manifest 0.3 s), RSS 132 MB; semantics **blocked**: 3,128/3,212 refuse at load (image exports no `ThreadUnsafeLoadScratch` / `vs.load.intern`) | `vs-boot --so … --manifest core.manifest … session exec lazy session.vs` · logs/l1-boot-core-r{1,2,3}.log, l1-measure-*.log | timings VERIFIED; boot *into* records NOT VERIFIED (blocked); V8 arm and full 19,040 manifest NOT RUN |
 | 3 native per record (§3) | 3,040 records cold in 51.6 s on 4 jobs (cc ~66 ms a record), 3,017 `.so` = 54,663,976 B; warm load 1.1–1.2 s; full set ≈ 5.4 min / ≈ 345 MB by that basis | `vs-boot --jobs 4 --measure --manifest core.manifest` · logs/l1-measure-cold.log, l1-measure-warm{1,2,3}.log | core set and the 4-definition compile (439–611 ms, §9) VERIFIED; full-set figures NOT VERIFIED (estimates, basis given); `.cwasm` / V8 code-cache comparison NOT RUN |
 | 4 run-time cost (§4) | **not measured** — the fuse-row harness (`bench/perfc/fuse_rows.vs`, valuescript@ebbdac9e7) was removed by 6ab54c779e; the record-loaded arm is also capped by Q2's blocker | `git ls-tree -r --name-only HEAD \| grep -c '^bench/'` → 0 · provenance in §4 | provenance VERIFIED; S4 NOT MEASURED |
-| 5 image file (§5) | an image **jar** (STORE, sorted, `META-INF/vs/caps.edn` + `:image` key); core jar 28,996,420 B write 26.3–26.8 s, read 0.80–0.85 s, append-update 0.47–0.51 s (ZIP64 full-set jar 5.2–6.8 s, +11.8 MB central directory each, `unzip -tq` clean); full-set jar 110,905 entries (ZIP64) 85,466,845 B, pack **77.3 s**, extract **5.1 s**, byte-identical; snapshot of live memory: no (embedder act) | `ij.sh write/read/append/pack-tree/extract-tree` (docs/image-runner/image_jar.vs) · logs/l2-*.log, lr-pack-tree.log, lr-extract-tree.log | VERIFIED; C in-jar reader NOT BUILT; java -jar refuses at THE GRANT (VERIFIED) |
-| 6 what releasing becomes (§6, §9) | a release is a **per-change update to the image**: produce the changed records (session), append them to the jar, native-compile only those, warm boot — measured as one run: **2.5–3.3 s for 1 definition, 3.2–3.5 s for 4** (core jar), against today's landing-records 637 s; no whole-tree records check (the edit names its definitions); on the ZIP64 full-set jar the append step alone is 5.2–6.8 s | `work/pc/pc-release.sh`, `work/z64/z64-append.sh` · logs/pc-n{1,4}-r{1,2,3}.log, z64-append-n{1,4}-r{1,2,3}.log, z64-verify-n{1,4}.log; table §6, §9 | VERIFIED (one run, 3× each); the released boot still answers from the linked core (old bodies) until unit 1 |
+| 5 image file (§5) | an image **jar** (STORE, sorted, `META-INF/vs/caps.edn` + `:image` key); core jar 28,996,420 B write 26.3–26.8 s, read 0.80–0.85 s, append-update 0.47–0.51 s (ZIP64 full-set jar 5.2–6.8 s, +11.8 MB central directory each, `unzip -tq` clean; a delta jar beside the untouched frozen base: 974 B / 4,069 B for 1 / 4 records, written in 3–7 ms, resolved delta-wins in 1–2 ms, wrong-base refused); full-set jar 110,905 entries (ZIP64) 85,466,845 B, pack **77.3 s**, extract **5.1 s**, byte-identical; snapshot of live memory: no (embedder act) | `ij.sh write/read/append/pack-tree/extract-tree` (docs/image-runner/image_jar.vs) · logs/l2-*.log, lr-pack-tree.log, lr-extract-tree.log | VERIFIED; C in-jar reader NOT BUILT; java -jar refuses at THE GRANT (VERIFIED) |
+| 6 what releasing becomes (§6, §9) | a release is a **per-change update to the image**: produce the changed records (session), append them to the jar, native-compile only those, warm boot — measured as one run: **2.5–3.3 s for 1 definition, 3.2–3.5 s for 4** (core jar), against today's landing-records 637 s; no whole-tree records check (the edit names its definitions); on the ZIP64 full-set jar the append step alone is 5.2–6.8 s, and a **delta jar beside the frozen base** replaces it: write 0.1 s + overlay 0.1–0.3 s, full-set per-change run 3.4–5.3 s (two loaded-box outliers aside: one 9.7 s run at load1 9.2) | `work/pc/pc-release.sh`, `work/z64/z64-append.sh` · logs/pc-n{1,4}-r{1,2,3}.log, z64-append-n{1,4}-r{1,2,3}.log, z64-verify-n{1,4}.log, dl-*.log, pcdl-n{1,4}-r{1,2,3}.log; table §6, §9 | VERIFIED (one run, 3× each); the released boot still answers from the linked core (old bodies) until unit 1 |
 | 7 Cloudflare / browser (§7) | fastest deploy: link the program over the frozen core artifact, **5.0 s warm / 102.4 s cold**, HOST-TEST 16/16, workerd first answer 264–288 ms; a link from the image's records works (`byform VALID … 5523634846c42afb`) but costs 596 s; browser record loading NOT RUN | `scripts/build-cf-worker`, `test/hosts/worker_test.py`, `work/wd-e2e.sh`, the records link above · logs/l3-*.log, lr-link2.log | VERIFIED; browser arm NOT VERIFIED |
 | 8 when the runner changes (§8) | kernel ABI/ports, `u.d0`–`u.d8`, leg set/signatures, symtab + record formats, base module, engine pins; contract fields `runner-abi`, records digest, base sha; Endive/ModC is a runner-build input | read in the tree (cited per item in §8) | VERIFIED by reading; the contract's refusal is a draft, NOT BUILT |
 
@@ -589,9 +589,38 @@ logs/z64-verify-n{1,4}.log. So on the full-set jar the append step is ~10× the 
 rewriting the central directory in `.vs`; the core-jar totals above stand, and a full-set per-change update carries that
 append step instead (no combined run measured).
 
+**Delta jar beside a frozen base (VERIFIED, 2026-12-06 09:18–09:20 ET; spike tool verbs `delta` / `overlay`, logs
+`logs/dl-*.log`, `logs/pcdl-n{1,4}-r{1,2,3}.log`).** The frozen full-set ZIP64 jar stays untouched (sha256 3637dbbfaf6ae646…
+before and after every run, 85,466,845 B, mtime 2026-12-05 23:02 ET); a release writes a small classic STORE jar holding only
+the changed records plus `META-INF/vs/caps.edn` with `:image {:delta true :base <base sha256> :files n}`.
+- **Write the delta** (load1 3.8 at start): 1 record **974 B**, tool `total 3 ms`, wall 0.1 s (3 runs); 4 records **4,069 B**,
+  `total 6–7 ms`, wall 0.1 s (3 runs); `unzip -tq` clean on both.
+- **Resolve, delta wins:** `overlay <base-sha> <delta.jar> <dir>` over the base laid out once (the cold-start fact:
+  `extract-tree` of the frozen jar 6.6–6.7 s, logs/dl-base-layout.log): 1 record `total 1–2 ms`, 4 records `total 1–2 ms`,
+  wall 0.1–0.2 s (3 runs each); the 4 replaced files `cmp`-equal to the new records, and `diff -rq` against the tree shows
+  exactly those 4. A delta naming another base is refused: `IMAGE-JAR FAIL: … does not name base 0000000000000000`, rc 1.
+- **The one-script per-change release against base + delta, full set** (`work/pc/pc-release-dl.sh`: produce → delta →
+  overlay → compile the changed records → warm boot with core's manifest pointed at the base's layout + the changed
+  records). **Load1 9.2–10.8 at every start — another agent's `/workspace/maint-landing` job (wasmtime + vs-load at
+  ~100 % CPU each) was running, so these are loaded-box upper readings, not quiet-box numbers:**
+
+| step | 1 definition (3 runs) | 4 definitions (3 runs) |
+| --- | --- | --- |
+| produce (session compile) | 551–1,419 ms | 1,291–1,457 ms |
+| write the delta jar | 130–197 ms (tool 6–9 ms; 3,089 B) | 252–301 ms (tool 16–21 ms; 12,136 B) |
+| overlay onto the base layout | 124–317 ms (tool 1–4 ms) | 120–176 ms (tool 1–2 ms) |
+| compile only the changed records | 760–1,713 ms | 1,279–1,832 ms |
+| warm boot + call | 1,411–5,927 ms | 1,399–1,578 ms |
+| **total (one run)** | **3,412–9,667 ms** (3,412 / 3,440 / 9,667; the 9.7 s run was the first, at load1 9.2, boot 5.9 s) | **4,642–5,312 ms** |
+
+  Answers again the old bodies (`4`; `[4 false false true]`), the same 3,128 core refusals — unit 1's blocker, unchanged.
+  What the delta settles: the install step no longer scales with the image — 0.1–0.3 s for the delta and its overlay on
+  the 110,905-entry full set, against 5.2–6.8 s to append into that jar; the base is never rewritten. The rest of the
+  run's spread here is the loaded box (compile and boot read 2–5× their quiet core-jar values above).
+
 What is not yet proven, plainly:
 - **Boot answering from records** — blocked until the image exports `ThreadUnsafeLoadScratch` and `vs.load.intern` (unit 1).
-- **A per-change update on the full-set jar as one run** — its append step is measured (above); the whole run is not.
+- **A quiet-box run of the base + delta release** — measured above only at load1 9–11.
 
 One-time and cold-start facts, measured on their own and **not** part of a release: the initial freeze of the full
 record set into one jar, 77.3 s (VERIFIED, logs/lr-pack-tree.log); the first boot on a C launcher without an in-jar
@@ -645,7 +674,8 @@ same under both models.
 - **ZIP64 is mandatory at full size.** 110,905 entries pass the classic zip's 65,535; the spike writer/reader handle
   ZIP64 (VERIFIED round trip), and `unzip -tq` accepts it; the C reader must, and `java.util.zip` does by its spec
   (NOT VERIFIED here). Append on the ZIP64 full-set jar is measured (§9): 5.2–6.8 s, the central-directory read and
-  rewrite in `.vs` dominating — a C or JVM writer, or a small delta jar beside a frozen base, would cut it (NOT VERIFIED).
+  rewrite in `.vs` dominating. The delta jar beside a frozen base removes it (VERIFIED §9: 0.1–0.3 s for write + overlay);
+  the risk moves to delta accumulation — a runner must read base + every delta since, until the next freeze.
 - **The records link differs from the shipped pair** by +305 B (sha 5523634846c42afb vs d551488e3687b0ab); records moved
   after the pair landed, so expected — that the move is the whole difference is NOT VERIFIED.
 - **Dead bytes from appends.** Each append adds a whole central directory (~536 KB at 6k entries; 11.8 MB at
@@ -656,7 +686,8 @@ same under both models.
 **CONDITIONAL GO — build the units, do not yet cut a release from an image.** The plan holds: a release is a per-change
 update to the image — produce the changed records, append them to the jar, compile only those, boot warm — measured
 end to end at **2.5–3.3 s for 1 definition and 3.2–3.5 s for 4** (core jar, VERIFIED, §9) against today's 637 s
-landing-records; on the full-set ZIP64 jar the append step alone is 5.2–6.8 s (VERIFIED). Further VERIFIED ground: the image jar round-trips the full record set losslessly (the
+landing-records; on the full-set ZIP64 jar the append step alone is 5.2–6.8 s, and a delta jar beside the frozen
+base replaces it (write + overlay 0.1–0.3 s; the full-set per-change run 3.4–5.3 s on a loaded box, VERIFIED). Further VERIFIED ground: the image jar round-trips the full record set losslessly (the
 initial freeze 77.3 s and a cold-start extract 5.1 s, both one-time facts, not release legs), and per-record native
 code is cached by content. The
 condition: the image cannot yet take its own records (3,128/3,212 refuse at load), and the run-time cost (S4) is
