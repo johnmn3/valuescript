@@ -1,0 +1,154 @@
+;; vs-test-timeout: 300
+(ns release-test
+  "the records-image release model (docs/release-model-PLAN.md §5, §10 steps 1–2b, §11): ZIP64 image jars, the
+   delta chain (OK, broken, collision, rebase), refreeze byte-identity and its a.b.(c+1) bump, the manifest rules, and
+   THE CAP GATE — a delta reaching an unauthorized capability refused at cut and, forged past the cut, at hydrate
+   (negative fixture test/fixtures/release/caps/delta-unauth-cap, EXPECT-RED)."
+  (:require [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]
+            [vs.toolchain.release :as rel]
+            [vs.toolchain.build-jar :as jar]
+            [vs.toolchain.sha256 :as sha]))
+
+(defn- thrown [f] (try (f) nil (catch Exception e e)))
+(defn- has-sub [s sub] (let [i (str/index-of (str s) sub)] (and (not (nil? i)) (>= i 0))))
+(defn- slurp-try [p] (try (slurp p) (catch Exception e (slurp (str "/" p)))))
+
+(def fx "test/fixtures/release/caps/")
+(def bundle (read-string (slurp-try (str fx "bundle.edn"))))
+
+(defn- rec-text [nm leaves] (str "vs-record 1\nname " nm "\n" (str/join (map-indexed (fn [i l] (str "leaf fn " i " \"" l "\"\n")) leaves))))
+(defn- rec-ents [nm leaves deps]
+  (let [d (str "records/" nm)]
+    {(str d "/record") (rec-text nm leaves) (str d "/deps") (str (str/join "\n" deps) (if (seq deps) "\n" ""))}))
+
+;; the base: fixture.pure/f -> fixture.pure/g (pure); fixture.env/h names System/getenv (its library may)
+(def base-ents
+  (merge {"META-INF/vs/image.manifest" "records/fixture.pure/f/record fn fixture.pure/f\n"}
+         (rec-ents "fixture.pure/f" ["fixture.pure/g"] ["fixture.pure/g"])
+         (rec-ents "fixture.pure/g" [] [])
+         (rec-ents "fixture.env/h" ["System/getenv"] ["System/getenv"])))
+(def base-bytes (rel/image-store base-ents))
+(def base-sha (sha/hex base-bytes))
+
+(defn- cut [parent prior library ents rows & [grants]]
+  (rel/cut-delta {:base base-sha :parent parent :library library :owner-grants (or grants #{}) :base-ents base-ents
+                  :prior prior :bundle bundle :ents ents :rows rows}))
+
+(defn- row [nm basis] [(str "records/" nm "/record") "fn" nm basis])
+
+(deftest image-store-roundtrip
+  (testing "a ZIP64 image jar reads back entry for entry and is byte-reproducible"
+    (is (= base-ents (rel/entries base-bytes)))
+    (is (= base-sha (sha/hex (rel/image-store base-ents)))))
+  (testing "a classic jar (build-jar's writer) reads back too"
+    (is (= {"a" "1" "b/c" "22"} (rel/entries (jar/zip-store [{:name "b/c" :bytes "22"} {:name "a" :bytes "1"}]))))))
+
+(def d1 (cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" [] []) [(row "fixture.pure/g" "base")]))
+(def d1m (rel/load-delta d1))
+(def d2 (cut (:sha d1m) [d1m] "fixture/pure" (rec-ents "fixture.pure/f" [] []) [(row "fixture.pure/f" "base")]))
+(def d2m (rel/load-delta d2))
+
+(deftest chain-rules
+  (testing "an in-order chain checks OK; the stack's versions are the deltas' sha16s"
+    (is (= {"fixture.pure/g" (rel/sha16 (:sha d1m)) "fixture.pure/f" (rel/sha16 (:sha d2m))} (rel/check-chain base-sha [d1m d2m]))))
+  (testing "a broken parent link is refused"
+    (is (has-sub (ex-message (thrown #(rel/check-chain base-sha [d2m]))) "BROKEN CHAIN at delta 0")))
+  (testing "two parallel deltas touching one record from base: the second is a COLLISION"
+    (let [p (rel/load-delta (cut (:sha d2m) [d1m d2m] "fixture/pure" (rec-ents "fixture.pure/g" [] []) [(row "fixture.pure/g" "base")]))]
+      (is (has-sub (ex-message (thrown #(rel/check-chain base-sha [d1m d2m p]))) "COLLISION at delta 2: record fixture.pure/g"))))
+  (testing "a rebase (edited from the earlier delta's version) is allowed"
+    (let [p (rel/load-delta (cut (:sha d2m) [d1m d2m] "fixture/pure" (rec-ents "fixture.pure/g" [] []) [(row "fixture.pure/g" (rel/sha16 (:sha d1m)))]))]
+      (is (map? (rel/check-chain base-sha [d1m d2m p]))))))
+
+(deftest refreeze-identity
+  (let [r1 (rel/refreeze base-ents base-sha [d1m d2m] bundle)
+        r2 (rel/refreeze base-ents base-sha [d1m d2m] bundle)]
+    (testing "the refrozen jar holds exactly base + chain (every non-caps entry byte-identical to the fold)"
+      (is (rel/same-image? (rel/entries (:bytes r1)) (rel/fold base-ents [d1m d2m]))))
+    (testing "two refreezes are byte-identical"
+      (is (= (sha/hex (:bytes r1)) (sha/hex (:bytes r2)))))
+    (testing "the refrozen jar records its cap verdict over every record"
+      (is (= 3 (get-in (rel/jar-image (rel/entries (:bytes r1))) [:cap-verdict :checked]))))
+    (testing "a refreeze bumps a.b.c to a.b.(c+1)"
+      (is (= "0.9.5" (rel/next-refreeze-version "0.9.4"))))))
+
+;; ── the cap gate ─────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(def unauth-ents
+  {"records/fixture.pure/f/record" (slurp-try (str fx "delta-unauth-cap/records/fixture.pure/f/record"))
+   "records/fixture.pure/f/deps" (slurp-try (str fx "delta-unauth-cap/records/fixture.pure/f/deps"))})
+
+(deftest cap-refused-at-cut
+  (testing "NEGATIVE FIXTURE delta-unauth-cap: fixture/pure's f naming System/getenv is refused at cut"
+    (let [m (ex-message (thrown #(cut base-sha [] "fixture/pure" unauth-ents [(row "fixture.pure/f" "base")])))]
+      (is (has-sub m "CAP REFUSED: record fixture.pure/f (library fixture/pure) reaches wasi:cli/environment"))
+      (is (has-sub m "path fixture.pure/f -> System/getenv"))))
+  (testing "a redef of g that names wasi/path-read widens its caller f: refused, naming the caller's path"
+    (let [m (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["wasi/path-read"] ["wasi/path-read"])
+                                      [(row "fixture.pure/g" "base")])))]
+      (is (has-sub m "CAP REFUSED"))
+      (is (has-sub m "fixture.pure/f -> fixture.pure/g -> wasi/path-read"))))
+  (testing "a delta redefining another library's Var with no owner grant is refused"
+    (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.env/h" [] []) [(row "fixture.env/h" "base")])))
+                 "with no owner grant")))
+  (testing "with the owner grant, and within caps, it is accepted"
+    (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.env/h" [] []) [(row "fixture.env/h" "base")] #{"fixture/env"}))))
+  (testing "a record naming resolve in a library that is not :dynamic is refused"
+    (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["resolve"] ["resolve"]) [(row "fixture.pure/g" "base")])))
+                 "a dynamic Var reach")))
+  (testing "an unmapped host-bound name is refused, never passed"
+    (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["System/loadLibrary"] []) [(row "fixture.pure/g" "base")])))
+                 "does not map (unknown = refused)")))
+  (testing "a delta within its caps is accepted and carries its verdict"
+    (is (= {:ok true :checked 2 :against (rel/bundle-sha bundle)} (get-in d1m [:im :cap-verdict])))))
+
+(defn- manifest [ds]
+  {:version (if (seq ds) (str "0.9.4." (count ds)) "0.9.4")
+   :base {:version "0.9.4" :sha256 base-sha}
+   :chain (vec (map-indexed (fn [i d] {:d (inc i) :sha256 (:sha d) :parent (if (zero? i) base-sha (:sha (nth ds (dec i))))
+                                       :cap-verdict (get-in d [:im :cap-verdict])}) ds))
+   :caps {:bundle (rel/bundle-sha bundle) :libs (rel/lib-shas bundle)}
+   :cap-changes []})
+
+(defn- forged
+  "the unauthorized delta written PAST the cut: its caps.edn claims an ok verdict nothing proved"
+  []
+  (let [caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs #{}})
+                                    :image {:delta true :base base-sha :parent base-sha :library "fixture/pure" :owner-grants #{}
+                                            :touches {"fixture.pure/f" "base"} :cap-verdict {:ok true :checked 1 :against (rel/bundle-sha bundle)}}))]
+    (jar/zip-store (map (fn [[n b]] {:name n :bytes b})
+                        (assoc unauth-ents "META-INF/vs/caps.edn" caps "META-INF/vs/delta.manifest" "records/fixture.pure/f/record fn fixture.pure/f base\n")))))
+
+(deftest hydrate-reverifies
+  (testing "a good release verifies; its image is base + chain"
+    (let [r (rel/verify-release {:manifest (manifest [d1m d2m]) :base-bytes base-bytes :delta-bytes [d1 d2] :bundle bundle})]
+      (is (= "0.9.4.2" (:version r)))
+      (is (= (rel/fold base-ents [d1m d2m]) (:image r)))))
+  (testing "NEGATIVE FIXTURE delta-unauth-cap, forged past the cut: refused at hydrate"
+    (let [f (forged) fm (rel/load-delta f)
+          m (ex-message (thrown #(rel/verify-release {:manifest (manifest [fm]) :base-bytes base-bytes :delta-bytes [f] :bundle bundle})))]
+      (is (has-sub m "RELEASE REFUSED 0.9.4.1: delta 1: CAP REFUSED: record fixture.pure/f"))
+      (is (has-sub m "wasi:cli/environment"))))
+  (testing "a delta jar whose bytes are not the pinned sha is refused"
+    (is (has-sub (ex-message (thrown #(rel/verify-release {:manifest (manifest [d1m]) :base-bytes base-bytes :delta-bytes [d2] :bundle bundle})))
+                 "is not the pinned")))
+  (testing "a caps bundle that differs from the manifest's is refused"
+    (let [b2 (assoc-in bundle ["fixture/pure" :caps] #{"wasi:cli/environment"})]
+      (is (has-sub (ex-message (thrown #(rel/verify-release {:manifest (manifest []) :base-bytes base-bytes :delta-bytes [] :bundle b2})))
+                   "caps bundle sha"))))
+  (testing "upgrade: a library's caps moved with no :cap-changes row is refused; with the row it is accepted"
+    (let [b2 (assoc-in bundle ["fixture/pure" :caps] #{"wasi:cli/environment"})
+          old (manifest [])
+          new (assoc (manifest []) :caps {:bundle (rel/bundle-sha b2) :libs (rel/lib-shas b2)})
+          row {:at "0.9.4" :library "fixture/pure" :from (get (rel/lib-shas bundle) "fixture/pure") :to (get (rel/lib-shas b2) "fixture/pure")
+               :added #{"wasi:cli/environment"} :removed #{} :by "test" :why "fixture"}]
+      (is (has-sub (ex-message (thrown #(rel/verify-release {:manifest new :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2})))
+                   "caps of fixture/pure changed with no :cap-changes row"))
+      (is (map? (rel/verify-release {:manifest (assoc new :cap-changes [row]) :installed old :base-bytes base-bytes :delta-bytes [] :bundle b2}))))))
+
+(deftest manifest-rules
+  (testing "a :version that the base and chain do not spell is refused"
+    (is (has-sub (ex-message (thrown #(rel/check-manifest (assoc (manifest [d1m]) :version "0.9.4.7")))) "is not 0.9.4.1")))
+  (testing "a chain row with no ok cap verdict is refused"
+    (is (has-sub (ex-message (thrown #(rel/check-manifest (assoc-in (manifest [d1m]) [:chain 0 :cap-verdict] nil)))) "no ok :cap-verdict"))))
