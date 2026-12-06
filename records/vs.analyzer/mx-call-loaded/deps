@@ -4,6 +4,7 @@
 conj
 form-count
 form-nth
+vs.analyzer/rt-loc-unplace
 vs.core/prog--apply--2
 vs.core/prog-h-cpr
 vs.core/prog-h-misc-form-val

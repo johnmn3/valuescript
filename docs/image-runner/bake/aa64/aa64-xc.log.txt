@@ -1,0 +1,13 @@
+HEAVY-START 2026-12-06 13:50:24 ET load=3.47 6.39 10.80 availMB=7743 free=34G
+CMD python3 work/aa64/xc_aa64.py llvm-aarch64-o2 llvm-aarch64
+AA64 precompile llvm-aarch64-o2.wasm -> cwasm: rc 0 17.3 s 366506656
+AA64 llvm-aarch64-o2 --target=aarch64-apple-darwin: records 60 ok 60 refused 0 · ms/record mean 83.3 median 70.0 p90 136.4 · total 5.0 s · object bytes 487048
+AA64 llvm-aarch64-o2 --target=aarch64-unknown-linux-gnu: records 60 ok 60 refused 0 · ms/record mean 86.2 median 73.5 p90 146.0 · total 5.2 s · object bytes 614968
+AA64 llvm-aarch64-o2 --target=x86_64-unknown-linux-gnu: records 60 ok 0 refused 60 · ms/record mean 57.9 median 53.2 p90 74.3 · total 3.5 s · object bytes 0 · first refusal: ['1 error generated.']
+AA64 object magic llvm-aarch64-o2 cffaedfe0c000001 (cffaedfe0c000001 = Mach-O 64 arm64) Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+AA64 precompile llvm-aarch64.wasm -> cwasm: rc 0 15.1 s 308472464
+AA64 llvm-aarch64 --target=aarch64-apple-darwin: records 60 ok 60 refused 0 · ms/record mean 119.2 median 91.9 p90 204.0 · total 7.1 s · object bytes 487048
+AA64 llvm-aarch64 --target=aarch64-unknown-linux-gnu: records 60 ok 60 refused 0 · ms/record mean 105.9 median 83.1 p90 168.0 · total 6.4 s · object bytes 615272
+AA64 llvm-aarch64 --target=x86_64-unknown-linux-gnu: records 60 ok 0 refused 60 · ms/record mean 60.7 median 59.7 p90 70.0 · total 3.6 s · object bytes 0 · first refusal: ['1 error generated.']
+AA64 object magic llvm-aarch64 cffaedfe0c000001 (cffaedfe0c000001 = Mach-O 64 arm64) Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+HEAVY-END rc=0 wall=63.3s 13:51:28 ET load=8.01 7.10 10.74

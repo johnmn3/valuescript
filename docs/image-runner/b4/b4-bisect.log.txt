@@ -1,0 +1,11 @@
+HEAVY-START 2026-12-06 13:34:40 ET load=17.23 17.91 16.08 availMB=5664 free=35G
+CMD bash work/b4/bisect.sh
+== (vs.analyzer/vs-prim-size "x")
+R 1 0 22483968 26172 1 0 -
+== (vs.core/prog-h-coll-pathlast? 5 3)
+R 1 0 22746080 26172 1 0 -
+== (vs.reader/vs-octal-digit? 56)
+R 1 0 22746080 26172 1 0 -
+== (vs.analyzer/lu-mentions? (vs.reader/form-list-of (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/sym-of "+" nil)) (vs.reader/sym-of "b" nil)) (vs.reader/sym-of "x" nil))) "b")
+E 1 0 5 0 0 0 -
+HEAVY-END rc=0 wall=82.8s 13:36:03 ET load=14.64 17.10 15.96

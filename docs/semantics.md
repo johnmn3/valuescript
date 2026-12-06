@@ -291,8 +291,7 @@ the atom itself each time) applies the fn 1,001 times and throws `IllegalStateEx
 exhausted" -- it never answers a number. A lost attempt's candidate is kept, not released: the fn may have built it from
 blocks held anywhere, and its caller may hold the value it answered. `swap-vals!` answers the winning attempt's
 `[old new]`; `reset-vals!` the version it replaced, read after the validator ran. `compare-and-set!` is one CAS, not a
-compare then a write: the compare is identity, as Clojure's (`identical?`; D75, decided inside the kernel CAS —
-core.vs `prog-h-state-cas-once`), so an equal-but-rebuilt expected value answers false, and a validator that writes
+compare then a write: the compare is by value (`=`), the CAS is on the version it compared, so a validator that writes
 the atom during validation makes it answer false. A won CAS advances the retire epoch exactly once; a lost attempt not
 at all. `set-validator!` refuses a validator the atom's current value fails (`IllegalStateException`, nothing
 installed) and a non-fn (`ClassCastException`); `nil` uninstalls. A watch value is any value: each committed write
@@ -381,25 +380,26 @@ A string is read in three units, and an index pairs with its own unit. Clojure a
 differences below are the price of keeping a binary value an ordinary string (`docs/abi.md` §Bytes: a file read and
 written back is the same file).
 
-| unit                                  | what reads it                                                                                                      | `"héllo"`                                                                                                       |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of`; the JDK's `.charAt`, `.indexOf`, `.lastIndexOf` (D69) and `.substring` (c6283) — all in a user namespace | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él", `(.indexOf s "l")` 2, `(.substring s 1 3)` "él" |
-| **UTF-8 bytes**                       | the host methods `.-length`, `.charCodeAt`, `.slice` in every namespace; `.indexOf`, `.lastIndexOf`, `.substring` in a language namespace | `(.-length s)` 6, `(.charCodeAt s 1)` 195 (the first byte of é); in a language namespace `(.indexOf s "l")` 3, `(.substring s 1 3)` "é" |
-| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                   | `(count s)` 6                                                                                                   |
+| unit                                  | what reads it                                                                                                                                                                         | `"héllo"`                                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of`, and the JDK String methods `.substring`, `.indexOf`, `.lastIndexOf`, `.charAt`, in a user namespace | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él", `(.indexOf s "l")` 2, `(.substring s 1 3)` "él" |
+| **UTF-8 bytes**                       | the host methods Java's String lacks, `.-length`, `.charCodeAt`, `.slice`, in every namespace; `.indexOf`, `.lastIndexOf`, `.substring` in the language's own                         | `(.-length s)` 6, `(.slice s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é)                                    |
+| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                                                                                      | `(count s)` 6                                                                                                            |
 
-**The pairing rule.** An index pairs with the view that produced it: `subs` with `clojure.string/index-of`, and in a
-user namespace `.substring` with `.indexOf` too — the JDK's methods, chars since D69 and c6283, so `(subs s (.indexOf s
-"l"))` answers Clojure's `"llo"` for `s` = "héllo". `.slice` stays a byte view in every namespace, so the mixed form
-`(.slice s (.indexOf s "l"))` reads a char index (2) as a byte offset, which falls inside é's two bytes (Clojure's String
-has no `.slice`); in a language namespace `.indexOf` and `.substring` are bytes and pair with each
-other. On ASCII text the units coincide and the mix is harmless; on any other text it slices
-wrong, silently. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the UTF-16 lead surrogate 55348
+**The pairing rule.** An index pairs with the view that produced it. In a user namespace the JDK String methods are
+Clojure's, so `subs`, `.substring`, `clojure.string/index-of` and `.indexOf` all count chars (the analyzer lowers
+`.substring` to `vs.core/char-subs`, c6283, and 2-arg `.indexOf` / `.lastIndexOf` to `vs.core/prog-h-jindex-of` /
+`prog-h-jlast-index-of`, D69) and every pairing of them answers Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
+byte view is the methods Java's String lacks: `.-length` and `.slice` count bytes, so `(.slice s (.indexOf s "l"))`
+mixes a char index (2) into a byte slice, which starts inside the é — on ASCII text the units coincide and the mix is
+harmless; on any other text it slices wrong, silently. In the language's own namespaces `.indexOf`,
+`.lastIndexOf` and `.substring` stay the host leg's bytes. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the UTF-16 lead surrogate 55348
 (`(int (nth s 0))`, as Clojure's `.charAt`). A char is a UTF-16 unit (docs/binary-native.md §3.1, B1, superseding UP1
 A1's code points): a character past the BMP is two chars, its surrogates, and a cut between them a lone surrogate, held
-as its 3-byte generalized UTF-8 form; text joins the two halves back into the character. The bytes of a string as a seq are `.getBytes`. The host methods keep the byte view
-for `.-length`, `.charCodeAt` and `.slice` on purpose: the binary ABI (`abi.md` §Bytes) and the programs written against it read bytes by
-them. `test/vs/numerics_strings_test.vs` (`ns3-*`, `nf2-charcodeat-byte-domain`) pins the three domains on U+1D11E;
-`string_units_pairing_test.vs` pins the two pairings.
+as its 3-byte generalized UTF-8 form; text joins the two halves back into the character. The bytes of a string as a seq are `.getBytes`. `.-length`, `.charCodeAt` and `.slice` keep the
+byte view in a user namespace on purpose: the binary ABI (`abi.md` §Bytes) and the programs written against it read
+bytes by them. `test/vs/numerics_strings_test.vs` (`ns3-*`, `nf2-charcodeat-byte-domain`) pins the three domains on U+1D11E;
+`string_units_pairing_test.vs` pins the pairings, `up1_host_surface_test.vs` the dot forms' char view.
 
 ## Regexes: equal only to themselves
 
@@ -569,7 +569,7 @@ is handed out again only once no reader pinned on an epoch that could see it.
   installed the policy. A program that must not see it there runs the policy itself (`vs.tier/bound!` +
   `vs.tier/run-policy!`, no hook) and catches around that call.
 
-## Parallel dispatch: `pmap`, `pmap-sync`, `=>>`
+## Parallel dispatch: `pmap`, `pmap-sync`, `=>>`, `auto-par>>`
 
 **The work unit.** `pmap-sync` (and `thread-pmap-sync`, the same engine) applies `f` to the ELEMENTS of its collection,
 one future per contiguous slice of `min(n, 4·max(1, W))` slices (`W` = `available-processors`; VSv1's "4× as many chunks
@@ -579,7 +579,7 @@ fold engages the fold engine (below): a `reduce` written over `pmap-sync`'s resu
 fold site supplies its combiner to the engine's ordered combine, and a standalone `pmap-sync` call's result is the
 same vector whatever combiner was passed. (This re-pins the U2.1 text, which said the combiner "rides the outer
 reduce the caller writes": it does, and the engine is where it lands when the outer form is a fold.) An already-chunked input — the `(partition-all 1024 …)` that
-`=>>` / `=>` emit — is not re-chunked: its chunks are the elements, so a two-chunk pipeline is two
+`=>>` / `=>` and `auto-par>>` emit — is not re-chunked: its chunks are the elements, so a two-chunk pipeline is two
 futures and a one-chunk pipeline takes the serial branch once. `pmap`'s work unit is one 1024-chunk (`m-auto-par-chunk-size`).
 The dispatch predicate is a two-arm form: fewer than two units, or a worker thread (a nested dispatch would wait on its
 own mailbox), run the serial branch; `available-processors` is never consulted for the branch, so the dispatch
@@ -603,9 +603,16 @@ VSv1 parity, deliberately kept (the user typed the parallel form; a stateful tra
 contract). `=>` places the collection last in every pipeline head (`thread-last-head?`), so it never swaps a head's
 arguments.
 
-**`auto-par>>` is deleted** (lane U2.2 HOOK, CF-D5 (iii)), with its seed-size gate (`m-auto-par-min-size`) and the
-`->>` parallel hook that emitted it: a `->>` chain fuses sequentially (`auto>>`), and parallel work goes through the
-fold engine (below). The deleted expander is kept for reference at `docs/reference/auto-par-hook.vs`.
+**`auto-par>>` classifies.** A transducible group whose steps are all stateless (map, filter, remove, keep, mapcat, cat,
+random-sample, replace) dispatches per chunk; a group holding `distinct`, `dedupe` or `take` after a stateless prefix
+emits VSv1's split-merge — the prefix and the stateful step per chunk, then ONE sequential merger over the
+concatenation (`(distinct …)`, `(sequence (dedupe) …)`, `(take n …)`), then the followups — and every other stateful
+transducer (`take-while`, `halt-when`, `drop`, `drop-while`, `take-nth`, `partition-all`, `partition-by`,
+`map-indexed`, `keep-indexed`) fuses the group sequentially; in every case the value equals the sequential reference.
+The cost gate: a seed whose compile-time size estimate (a vector / set / map literal, `(range n)`, `(range a b)`,
+`(repeat n …)`, `(take n …)`, `(vec …)`, `(set …)`, `(vector …)`, `(list …)`) is below `vs.macros/m-auto-par-min-size`
+(1024; `m-auto-par-min-size-set` validates: a negative, non-numeric or non-finite n throws) expands to the sequential
+shape; an unknown size keeps the parallel shape.
 
 **`available-processors`** answers the threads that will run work: 1 on one thread, the mesh host's `--workers N` under
 the mesh (the thread transform rewires the row). `@(thread-warm-pool!)` is that count (a realized delay).
@@ -624,8 +631,8 @@ var-table row `" vs-pool-closed"`, core.vs `prog-h-pool-closed?`): `thread-shutd
 
 **`auto-explain`** answers its form's one-step rewrite, quoted, without evaluating it (a scalar answers itself); the
 dispatch decision is the quoted form's metadata: `:vs/dispatch` ∈ `#{:parallel :split-merge :sequential :serial :unknown}`
-and `:vs/warning`, a string naming the serial fallback the expander can see — a multi-collection `pmap`, a stateful
-transducer with no split-merge recipe — or nil.
+and `:vs/warning`, a string naming the serial fallback the expander can see — a multi-collection `pmap`, a seed under
+the cost gate, a stateful transducer with no split-merge recipe — or nil.
 
 **`fold` and the fold engine.** `fold` is the parallel fold over a splittable source, with Eve's three arities:
 `(fold reducef coll)`, `(fold combinef reducef coll)`, `(fold n combinef reducef coll)` — `n` elements per slice,

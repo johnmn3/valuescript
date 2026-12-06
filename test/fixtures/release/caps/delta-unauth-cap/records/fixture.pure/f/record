@@ -1,0 +1,4 @@
+vs-record 1
+name fixture.pure/f
+leaf fn 0 "System/getenv"
+leaf fn 1 "HOME"

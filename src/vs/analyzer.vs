@@ -48,7 +48,7 @@
 ;; file, and some of these are produced by macro expansion rather than written in the
 ;; source. Three classes, all "the var exists; its definition is not in this file":
 ;;   ground (program_runtime.vs) — reader-accum-new / reader-accum-push / rt-loc-link /
-;;     rt-loc-macro / rt-slurp are prog: exports; reader-symbol-meta-form /
+;;     rt-loc-macro / rt-loc-unplace / rt-slurp are prog: exports; reader-symbol-meta-form /
 ;;     reader-form-meta-form are u.f1 ground leg rows.
 ;;   HOST (vs/.unresolved-callees, declared there) — host-map-has / map-set / obj-keys:
 ;;     retired JS-host primitives the host serves.
@@ -58,7 +58,7 @@
 ;;     (TRIP!vs.analyzer/* in its names file) — dead port-era helpers whose arms never
 ;;     run. Declaring them keeps exactly that behavior under the at-form rule.
 (declare ns-libs-form ns-form-lib-names ns-form-use-ops)
-(declare reader-accum-new reader-accum-push rt-loc-link rt-loc-macro rt-macro-edge rt-slurp reader-symbol-meta-form reader-form-meta-form host-map-has map-set obj-keys make-list reader-symbol core-var? make-vector set-property make-form-vector loop-budget reader-symbol-meta host-throw-error js-number? host-js-obj)
+(declare reader-accum-new reader-accum-push rt-loc-link rt-loc-macro rt-loc-unplace rt-macro-edge rt-slurp reader-symbol-meta-form reader-form-meta-form host-map-has map-set obj-keys make-list reader-symbol core-var? make-vector set-property make-form-vector loop-budget reader-symbol-meta host-throw-error js-number? host-js-obj)
 ;; INTEROP-2's foreign-module and WIT helpers, merged onto main after the Branch A migration's census-zero: used before
 ;; their defns by vs-foreign-* / vs-wit-* (census4 over HEAD 281b20e73: 8 names, 12 sites, every other corpus file
 ;; fwd=0). The at-form rule refused them — every analyzer.vs window of a chain over 281b20e73 by the committed builder
@@ -20263,7 +20263,9 @@
                (if (< i n) (recur (+ i 1) (conj v (vs.core/prog-h-misc-form-val (form-nth form i)))) v))
         r (vs.core/prog--apply--2 f args)
         acc (vs.reader/read-string-all (vs.core/prog-h-cpr r [nil nil true true false (vs.core/prog-h-pm-user)] 0) nil)]
-    (if (= 0 (form-count acc)) nil (form-nth acc 0))))
+    ;; the read placed the forms at their places in the printed text, not the source: unplaced (rt-loc-unplace), so the
+    ;; caller's rt-loc-macro places the expansion at the macro call, naming the macro (the breadcrumb)
+    (if (= 0 (form-count acc)) nil (rt-loc-unplace (form-nth acc 0)))))
 
 ;; an (atom <literal>) init — bare, or the thunk defonce wraps it in, (vs.core/prog-h-defonce (var n) (fn [] (atom …)))
 ;; (macros.vs expand-defonce) — as that atom form, else nil: MACRO-TIME STATE's captured cell

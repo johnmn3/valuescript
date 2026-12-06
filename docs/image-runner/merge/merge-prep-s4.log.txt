@@ -1,0 +1,33 @@
+HEAVY-START 2026-12-06 13:58:16 ET load=26.92 21.03 15.88 availMB=6519 free=33G
+CMD python3 mkmerge.py ../lazy/s4.manifest ../ex-core-u1 s4m
+s4m/wat/r24.wat:53:4: error: redefinition of global "$l._"
+  (import "l" " " (global $l._ i32))
+   ^^^^^^
+s4m/wat/r24.wat:55:4: error: redefinition of global "$l._"
+  (import "l" "]" (global $l._ i32))
+   ^^^^^^
+s4m/wat/r24.wat:57:4: error: redefinition of global "$l._"
+  (import "l" "(" (global $l._ i32))
+   ^^^^^^
+s4m/wat/r24.wat:58:4: error: redefinition of global "$l._"
+  (import "l" ")" (global $l._ i32))
+   ^^^^^^
+s4m/wat/r24.wat:61:4: error: redefinition of global "$l._"
+  (import "l" "{" (global $l._ i32))
+   ^^^^^^
+s4m/wat/r24.wat:63:4: error: redefinition of global "$l._"
+  (import "l" "}" (global $l._ i32))
+   ^^^^^^
+Traceback (most recent call last):
+  File "/workspace/image-runner-spike/work/merge/mkmerge.py", line 40, in <module>
+    subprocess.run(['wat2wasm', '--enable-all', p, '-o', f'{out}/wat/r{j}.wasm'], check=True); files += [f'{out}/wat/r{j}.wasm', f'r{j}']
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['wat2wasm', '--enable-all', 's4m/wat/r24.wat', '-o', 's4m/wat/r24.wasm']' returned non-zero exit status 1.
+HEAVY-END rc=1 wall=1.6s 13:58:18 ET load=26.92 21.03 15.88
+HEAVY-START 2026-12-06 13:58:43 ET load=22.85 20.56 15.86 availMB=7430 free=33G
+CMD python3 mkmerge.py ../lazy/s4.manifest ../ex-core-u1 s4m
+MERGE-PREP records 396 single-entry-i32 396 · direct call sites 1601 · var-routed kept 5845 · wasm2wat 2.4 s · rewrite+wat2wasm 1.3 s
+HEAVY-END rc=0 wall=3.7s 13:58:46 ET load=22.06 20.43 15.85

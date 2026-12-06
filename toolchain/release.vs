@@ -1,0 +1,329 @@
+(ns vs.tool.release
+  "release — the records-image release model's verbs (docs/release-model-PLAN.md; the library is
+   vs.toolchain.release). Run compiled, `/` preopened as `/`, paths absolute:
+
+     census <tree> <out.edn>          every record under <tree>/records: its reach (PLAN §11.3), summed per namespace
+                                      -> {ns {:caps #{…} :dynamic bool :records n}} plus :refused rows; prints counts
+     bootstrap-caps <tree>            the census written as <tree>/release/caps/<ns>.caps.edn, one library per namespace
+                                      (refused when any record names an unknown host function); before the first base
+     check <tree>                     <tree>/release/RELEASE.edn's rules (no fetch) and the caps bundle
+                                      (<tree>/release/caps/*.caps.edn) against its :caps shas; prints RELEASE-CHECK: OK
+     put <store> <file>               the file into the blob store (file backend: <store>/sha256/<hex>); prints its sha256
+     base <tree> <version> <store>    the first base: <tree>/records/** packed as one ZIP64 image jar, re-proven whole
+                                      against the caps bundle, put, and RELEASE.edn written (refused when one exists)
+     delta <tree> <store> <library> <rows> <entry> <file> [<entry> <file>]…
+                                      cut delta d+1 over the manifest's head (cap gate at cut), put, chain row appended
+     cut <tree> <store> <library>     the delta the tree implies: every records/** entry that differs from base + chain,
+                                      each row's basis the delta that last touched its record (the swarm's verb)
+     refreeze <tree> <store>          base + chain folded, re-proven, put; RELEASE.edn moves to a.b.(c+1) with an empty
+                                      chain and its :refrozen row
+     hydrate <tree> <store> <cache>   fetch the manifest's jars into <cache>/cas (sha-verified), re-verify the release
+                                      (chain, caps, recomputed verdicts, silent caps moves against <cache>/installed.edn),
+                                      lay out <cache>/layout/<base16>-<head16>, then move <cache>/current (tmp + rename)
+                                      and write <cache>/installed.edn. Refused: nothing moves. `vs upgrade` runs this.
+     status <tree> <cache>            pinned vs installed version, one line (bin/vs's notice)
+
+   THE BLOB STORE (John 2026-12-06 2:11 PM ET, D5): fetch / put / has? over a store root. This tool speaks the file
+   backend only; toolchain/release-store (bash, a host wrapper) mirrors a file store to and from the artifacts branch
+   r8-artifacts/records-image, and a workerd network-atom store can replace that wrapper without touching this file.
+   Exit 0 · 1 REFUSED (the reason printed) · 2 usage."
+  {:vs/lang true}
+  (:require [clojure.string :as str]
+            [vs.toolchain.release :as rel]
+            [vs.toolchain.sha256 :as sha]))
+
+(defn- now [] (System/currentTimeMillis))
+
+(defn- read-bytes [p] (let [r (wasi/path-read p)] (if (number? r) nil r)))
+
+(defn- must-read [p] (or (read-bytes p) (throw (ex-info (str "cannot read " p) {}))))
+
+(defn- write-bytes! [p s]
+  (let [e (wasi/path-write p s 0)]
+    (when-not (= e 0) (throw (ex-info (str "cannot write " p " (errno " e ")") {})))))
+
+(defn- parent [p] (subs p 0 (str/last-index-of p "/")))
+
+(defn- stat-type [p] (let [r (wasi/path-filestat p)] (if (number? r) nil (.charCodeAt r 16))))
+
+(defn- u64-at [s k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
+
+(defn- list-dir [p]
+  (loop [cookie 0 acc []]
+    (let [r (wasi/path-readdir p cookie)]
+      (if (number? r)
+        (if (= cookie 0) nil acc)
+        (let [n (count r)
+              [acc c] (loop [k 0 acc acc c nil]
+                        (if (> (+ k 24) n)
+                          [acc c]
+                          (let [nl (+ (.charCodeAt r (+ k 16)) (* 256 (.charCodeAt r (+ k 17))))]
+                            (if (> (+ k 24 nl) n)
+                              [acc c]
+                              (let [nm (subs r (+ k 24) (+ k 24 nl))]
+                                (recur (+ k 24 nl) (if (or (= nm ".") (= nm "..")) acc (conj acc nm)) (u64-at r k)))))))]
+          (if (or (< n 16384) (nil? c)) acc (recur c acc)))))))
+
+(defn- mkdirs! [made d]
+  (when-not (or (contains? @made d) (= d ""))
+    (mkdirs! made (parent d)) (wasi/path-create-directory d) (swap! made conj d)))
+
+(defn- tree-entries
+  "{rel bytes} of every file under <root>/<rel> (recursively)"
+  [root rel]
+  (let [dir (str root "/" rel)]
+    (reduce (fn [acc nm]
+              (let [r (str rel "/" nm) t (stat-type (str root "/" r))]
+                (cond (= t 3) (merge acc (tree-entries root r))
+                      (= t 4) (assoc acc r (must-read (str root "/" r)))
+                      :else acc)))
+            {} (or (list-dir dir) []))))
+
+;; ── the blob store, file backend ─────────────────────────────────────────────────────────────────────────────────────
+
+(defn- blob-path [store h] (str store "/sha256/" h))
+
+(defn store-has? [store h] (some? (stat-type (blob-path store h))))
+
+(defn store-put! [store bs]
+  (let [h (sha/hex bs) p (blob-path store h)]
+    (when-not (store-has? store h)
+      (mkdirs! (atom #{}) (str store "/sha256"))
+      (write-bytes! (str p ".tmp") bs)
+      (wasi/path-rename (str p ".tmp") p))
+    h))
+
+(defn store-fetch
+  "the blob's bytes, sha256-verified (a mismatch is a refusal naming both)"
+  [store h]
+  (let [bs (read-bytes (blob-path store h))]
+    (when (nil? bs) (throw (ex-info (str "REFUSED: blob " (rel/sha16 h) " is not in the store " store) {})))
+    (let [got (sha/hex bs)]
+      (when-not (= got h) (throw (ex-info (str "REFUSED: blob " (rel/sha16 h) " in " store " has sha256 " (rel/sha16 got)) {}))))
+    bs))
+
+;; ── the manifest and the caps bundle in a tree ───────────────────────────────────────────────────────────────────────
+
+(defn- manifest-path [tree] (str tree "/release/RELEASE.edn"))
+
+(defn- read-manifest [tree] (let [t (read-bytes (manifest-path tree))] (when t (read-string t))))
+
+(defn- write-manifest! [tree m]
+  (write-bytes! (manifest-path tree)
+                (str ";; release/RELEASE.edn — the release this tree pins (docs/release-model-PLAN.md §2). Written by\n"
+                     ";; toolchain/release.vs (base / delta / refreeze); never by hand.\n"
+                     (rel/render m))))
+
+(defn- read-bundle
+  "{lib caps-map} from <tree>/release/caps/*.caps.edn (each file one library's map)"
+  [tree]
+  (let [dir (str tree "/release/caps")]
+    (into {} (keep (fn [nm] (when (str/ends-with? nm ".caps.edn")
+                              (let [m (read-string (must-read (str dir "/" nm)))] [(:library m) m])))
+                   (or (list-dir dir) [])))))
+
+(defn- with-caps [m bundle] (assoc m :caps {:bundle (rel/bundle-sha bundle) :libs (rel/lib-shas bundle)}))
+
+;; ── verbs ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- census! [tree out]
+  (let [t0 (now)
+        ents (tree-entries tree "records")
+        t1 (now)
+        recs (rel/image-records ents)
+        refused (atom [])
+        ok (into {} (keep (fn [n] (try (rel/direct-caps n (get recs n)) [n true]
+                                       (catch Exception e (swap! refused conj [n (ex-message e)]) nil)))
+                          (keys recs)))
+        recs-ok (into {} (filter (fn [[n _]] (contains? ok n)) recs))
+        t2 (now)
+        rs (rel/reach recs-ok (keys recs-ok))
+        t3 (now)
+        by-ns (reduce (fn [m [n r]]
+                        (update m (rel/record-ns n)
+                                (fn [x] (let [x (or x {:caps #{} :dynamic false :records 0})]
+                                          (-> x (update :caps into (:caps r)) (update :records inc)
+                                              (assoc :dynamic (or (:dynamic x) (true? (:dynamic? r)))))))))
+                      {} rs)]
+    (if (= out ":bootstrap")
+      (let [dir (str tree "/release/caps")]
+        (when (seq @refused)
+          (throw (ex-info (str "REFUSED: " (count @refused) " records name an unknown host function, e.g. " (pr-str (first @refused))) {})))
+        (mkdirs! (atom #{}) dir)
+        (doseq [[n x] by-ns]
+          (write-bytes! (str dir "/" n ".caps.edn")
+                        (str ";; release/caps/" n ".caps.edn — library " n "'s capability constraint (docs/release-model-PLAN.md §11).\n"
+                             ";; Bootstrapped from the records' census (`release bootstrap-caps`): the namespace's reach at base cut, grandfathered.\n"
+                             ";; Widening it is a reviewed edit and a :cap-changes row at the next cut; narrowing is always allowed.\n"
+                             (rel/render {:library n :namespaces #{n} :caps (:caps x) :dynamic (:dynamic x)
+                                          :bootstrapped "census at base 0.9.4"}) "\n"))))
+      (write-bytes! out (rel/render {:namespaces by-ns :refused @refused})))
+    (println (str "RELEASE census: " (count ents) " files · " (count recs) " records · " (count by-ns) " namespaces · "
+                  (count (filter (fn [[_ x]] (seq (:caps x))) by-ns)) " reach a capability · "
+                  (count (filter (fn [[_ x]] (:dynamic x)) by-ns)) " dynamic · refused " (count @refused)
+                  " · read " (- t1 t0) " ms · direct " (- t2 t1) " ms · reach " (- t3 t2) " ms"))
+    0))
+
+(defn- check! [tree]
+  (let [m (read-manifest tree) bundle (rel/check-bundle! (read-bundle tree))]
+    (when (nil? m) (throw (ex-info (str "REFUSED: no " (manifest-path tree)) {})))
+    (rel/check-manifest m)
+    (when-not (= (:caps m) (:caps (with-caps {} bundle)))
+      (throw (ex-info "REFUSED: release/caps/ does not match RELEASE.edn :caps (a caps change needs a cut with a :cap-changes row)" {})))
+    (println (str "RELEASE-CHECK: OK " (:version m) " · base " (rel/sha16 (get-in m [:base :sha256])) " · chain "
+                  (count (:chain m)) " · caps libraries " (count bundle)))
+    0))
+
+(defn- base! [tree version store]
+  (when (read-manifest tree) (throw (ex-info "REFUSED: RELEASE.edn exists; a new base is a refreeze" {})))
+  (when-not (re-matches #"\d+\.\d+\.\d+" version) (throw (ex-info (str "REFUSED: base version " version " is not a.b.c") {})))
+  (let [t0 (now)
+        bundle (rel/check-bundle! (read-bundle tree))
+        ents (tree-entries tree "records")
+        recs (rel/image-records ents)
+        t1 (now)
+        v (rel/verdict bundle recs (keys recs))
+        t2 (now)
+        caps (str (pr-str {:vs/manifest 1 :label "image:core" :image {:records (count recs)
+                                                                       :cap-verdict {:ok true :checked (:checked v) :against (rel/bundle-sha bundle)}}}) "\n")
+        bs (rel/image-store (assoc ents rel/meta-caps caps))
+        t3 (now)
+        h (store-put! store bs)
+        m (with-caps {:version version :base {:version version :sha256 h :bytes (count bs)
+                                              :cap-verdict {:ok true :checked (:checked v)}}
+                      :chain [] :cap-changes []} bundle)]
+    (write-manifest! tree m)
+    (println (str "RELEASE base " version ": " (rel/sha16 h) " · " (count bs) " bytes · records " (count recs) " · caps checked "
+                  (:checked v) " · read " (- t1 t0) " ms · verdict " (- t2 t1) " ms · pack " (- t3 t2) " ms"))
+    0))
+
+(defn- chain-of [store m] (mapv (fn [r] (rel/load-delta (store-fetch store (:sha256 r)))) (:chain m)))
+
+(defn- delta-from-tree
+  "the delta an agent's tree implies: every records/** entry whose bytes differ from (or are absent in) base + chain,
+   one row per entry `<entry> <kind> <record-name> <basis>`, the basis being the sha16 of the delta that last touched
+   the record (\"base\" when none) — so a parallel cut that raced this one is refused at the chain check, not merged"
+  [tree base base-ents prior]
+  (let [cur (rel/fold base-ents prior)
+        last-touch (rel/check-chain base prior)
+        mine (tree-entries tree "records")
+        changed (into {} (filter (fn [[k bs]] (not= bs (get cur k))) mine))
+        ;; a tree behind the chain (another agent's delta landed after this tree's records were built) would revert it:
+        ;; an entry whose bytes are an older version in base + chain is refused, naming the delta that superseded it
+        _ (doseq [[k bs] changed]
+            (loop [vs (cons [nil (get base-ents k)] (map (fn [d] [d (get (:ents d) k)]) prior)) older nil]
+              (when (seq vs)
+                (let [[d b] (first vs)]
+                  (when (and older (some? b))
+                    (throw (ex-info (str "REFUSED: " k " in this tree is the version before delta " (rel/sha16 (:sha d))
+                                         " — the tree is behind the release; merge and rebuild, then cut") {})))
+                  (recur (rest vs) (or older (and (some? b) (= b bs))))))))
+        dirs (distinct (map (fn [k] (subs k 0 (str/last-index-of k "/"))) (keys changed)))
+        name-of (fn [d] (or (rel/record-name (or (get mine (str d "/record")) (get cur (str d "/record")) ""))
+                            (throw (ex-info (str "REFUSED: " d " has no record file naming it") {}))))
+        rows (vec (for [k (sort (keys changed))]
+                    (let [d (subs k 0 (str/last-index-of k "/")) nm (name-of d)]
+                      [k "fn" nm (get last-touch nm "base")])))]
+    (when (empty? changed) (throw (ex-info "REFUSED: no records differ from the pinned release (nothing to cut)" {})))
+    {:rows rows :ents changed :dirs dirs}))
+
+(defn- delta! [tree store library rows-file pairs]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn (cut a base first)" {}))))
+        bundle (rel/check-bundle! (read-bundle tree))
+        base (get-in m [:base :sha256])
+        base-ents (rel/entries (store-fetch store base))
+        prior (chain-of store m)
+        parent (if (seq prior) (:sha (last prior)) base)
+        from-tree (when (nil? rows-file) (delta-from-tree tree base base-ents prior))
+        rows (if from-tree (:rows from-tree) (rel/delta-rows (must-read rows-file)))
+        ents (if from-tree (:ents from-tree) (into {} (map (fn [[e f]] [e (must-read f)]) (partition 2 pairs))))
+        bs (rel/cut-delta {:base base :parent parent :library library :owner-grants #{} :base-ents base-ents :prior prior
+                           :bundle bundle :ents ents :rows rows})
+        d (rel/load-delta bs)
+        h (store-put! store bs)
+        n (inc (count (:chain m)))
+        m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library library :bytes (count bs)
+                                      :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
+               (assoc :version (str (get-in m [:base :version]) "." n)))]
+    (write-manifest! tree (rel/check-manifest m2))
+    (println (str "RELEASE delta " (:version m2) ": " (rel/sha16 h) " · " (count bs) " bytes · records " (count (:touches (:im d)))
+                  " · caps checked " (get-in d [:im :cap-verdict :checked])))
+    0))
+
+(defn- refreeze! [tree store]
+  (let [m (rel/check-manifest (read-manifest tree))
+        bundle (rel/check-bundle! (read-bundle tree))
+        base (get-in m [:base :sha256])
+        base-ents (rel/entries (store-fetch store base))
+        ds (chain-of store m)
+        r (rel/refreeze base-ents base ds bundle)
+        h (store-put! store (:bytes r))
+        again (sha/hex (:bytes (rel/refreeze base-ents base ds bundle)))]
+    (when-not (= h again) (throw (ex-info (str "REFUSED: two refreezes differ (" (rel/sha16 h) " / " (rel/sha16 again) ")") {})))
+    (when-not (rel/same-image? (rel/entries (:bytes r)) (rel/fold base-ents ds))
+      (throw (ex-info "REFUSED: the refrozen jar is not base + chain" {})))
+    (let [v (rel/next-refreeze-version (get-in m [:base :version]))
+          m2 (with-caps {:version v :base {:version v :sha256 h :bytes (count (:bytes r))
+                                           :cap-verdict {:ok true :checked (:checked (:verdict r))}
+                                           :refrozen {:from base :from-version (:version m) :deltas (mapv :sha ds)}}
+                         :chain [] :cap-changes (:cap-changes m)} bundle)]
+      (write-manifest! tree m2)
+      (println (str "RELEASE refreeze " (:version m) " -> " v ": " (rel/sha16 h) " · byte-identical to base + " (count ds)
+                    " deltas · reproducible · caps checked " (:checked (:verdict r))))
+      0)))
+
+(defn- hydrate! [tree store cache]
+  (let [t0 (now)
+        m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn" {}))))
+        installed (let [t (read-bytes (str cache "/installed.edn"))] (when t (read-string t)))
+        made (atom #{})
+        _ (mkdirs! made (str cache "/cas/sha256"))
+        cas (str cache "/cas")
+        pull (fn [h] (if (store-has? cas h) (store-fetch cas h) (let [bs (store-fetch store h)] (store-put! cas bs) bs)))
+        base-bytes (pull (get-in m [:base :sha256]))
+        delta-bytes (mapv (fn [r] (pull (:sha256 r))) (:chain m))
+        t1 (now)
+        r (rel/verify-release {:manifest m :base-bytes base-bytes :delta-bytes delta-bytes
+                               :bundle (rel/check-bundle! (read-bundle tree)) :installed installed})
+        t2 (now)
+        head (if (seq (:chain m)) (:sha256 (last (:chain m))) (get-in m [:base :sha256]))
+        dir-name (str (rel/sha16 (get-in m [:base :sha256])) "-" (rel/sha16 head))
+        dir (str cache "/layout/" dir-name)]
+    (when-not (stat-type (str dir "/.complete"))
+      (let [tmp (str dir ".tmp")]
+        (doseq [[nm bs] (:image r)]
+          (let [f (str tmp "/" nm)] (mkdirs! made (parent f)) (write-bytes! f bs)))
+        (write-bytes! (str tmp "/.complete") (str (:version m) "\n"))
+        (wasi/path-rename tmp dir)))
+    (write-bytes! (str cache "/current.tmp") (str dir-name "\n" (:version m) "\n"))
+    (wasi/path-rename (str cache "/current.tmp") (str cache "/current"))
+    (write-bytes! (str cache "/installed.edn") (rel/render m))
+    (println (str "RELEASE hydrate: " (or (:version installed) "none") " -> " (:version m) " · layout " dir-name " · caps re-verified "
+                  (:checked r) " records · fetch " (- t1 t0) " ms · verify " (- t2 t1) " ms · layout " (- (now) t2) " ms"))
+    0))
+
+(defn- status! [tree cache]
+  (let [m (read-manifest tree) i (let [t (read-bytes (str cache "/installed.edn"))] (when t (read-string t)))]
+    (println (cond (nil? m) "RELEASE status: no RELEASE.edn"
+                   (nil? i) (str "RELEASE status: " (:version m) " pinned · none installed · `bin/vs upgrade` hydrates it")
+                   (= (:version m) (:version i)) (str "RELEASE status: " (:version m) " installed (current)")
+                   :else (str "RELEASE status: " (:version m) " pinned · " (:version i) " installed · `bin/vs upgrade` moves up")))
+    0))
+
+(defn- run [a]
+  (let [v (first a) r (vec (rest a))]
+    (cond
+      (and (= v "census") (= 2 (count r))) (apply census! r)
+      (and (= v "bootstrap-caps") (= 1 (count r))) (census! (r 0) ":bootstrap")
+      (and (= v "check") (= 1 (count r))) (check! (r 0))
+      (and (= v "put") (= 2 (count r))) (do (println (store-put! (r 0) (must-read (r 1)))) 0)
+      (and (= v "base") (= 3 (count r))) (apply base! r)
+      (and (= v "delta") (>= (count r) 6) (even? (count r))) (delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r))
+      (and (= v "cut") (= 3 (count r))) (delta! (r 0) (r 1) (r 2) nil [])
+      (and (= v "refreeze") (= 2 (count r))) (apply refreeze! r)
+      (and (= v "hydrate") (= 3 (count r))) (apply hydrate! r)
+      (and (= v "status") (= 2 (count r))) (apply status! r)
+      :else (do (println "usage: release census|check|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))
+
+(System/exit (try (run (vec *command-line-args*))
+                  (catch Exception e (println (str "RELEASE FAIL: " (ex-message e))) 1)))

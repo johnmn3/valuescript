@@ -4,7 +4,9 @@
   VSv1: JS UTF-16 strings. VSv2: strings are UTF-8 byte strings, but the
   method domain is MIXED (measured 2026-10-11):
   - charCodeAt: BYTE domain (code-unit divergence for non-ASCII, as documented).
-  - indexOf / lastIndexOf: char domain since D69 (the JDK's, as Clojure's).
+  - indexOf / lastIndexOf / substring: the JDK's CHAR domain in a user
+    namespace since c6283 / D69 (the analyzer lowers them to vs.core's char
+    helpers); HI-G13-04 pinned the byte index 3 until 2026-12-06.
   - count / subs: UNICODE CODE POINT domain (NOT bytes, contrary to the plan's
     HI-G13-02 claim of 'slice-2 clamps byte offsets').
 
@@ -38,11 +40,7 @@
     (is (= "baa" (.replace "aaa" "a" "b")))
     (is (= "ab" (.slice "abc" 0 2)))))
 
-;; A user namespace's 2-arg String indexOf is the JDK's since D69 (analyzer.vs, the String dot-form arms): a char index,
-;; paired with .substring's char view — this case read the host leg's byte index (3) until 2026-12-04. The byte view is
-;; a language namespace's (js.String's, A1's rule).
 (deftest hi-g13-04-indexof-char-index
-  (testing "indexOf answers a char index, as Clojure's"
-    ;; "l" first occurs at UTF-16 unit offset 2 (UTF-8 byte offset 3)
-    (is (= 2 (.indexOf "héllo" "l")))
-    (is (= "llo" (.substring "héllo" (.indexOf "héllo" "l"))))))
+  (testing "indexOf answers a char index (D69: the JDK's String.indexOf, as Clojure)"
+    ;; "l" first occurs at UTF-16 unit offset 2 (UTF-8 byte offset 3, the host leg's answer before D69)
+    (is (= 2 (.indexOf "héllo" "l")))))

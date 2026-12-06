@@ -62,6 +62,9 @@ a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt)
    changed payloads), and the records whose only change is a `minter … cutoff=` line (the evidence that the new pair
    reproduces the tree's output). The records check must then read `stale 0 · doubled 0`. When the session writes the
    records, they are committed as written.
+   **The harvested records ship as a delta (§1a):** `bin/vs release cut <library>` cuts them over the pinned release,
+   [price:release-cut], and `release/RELEASE.edn` is committed with them. A change the dev image serves needs no pair,
+   and it needs no landing either.
    - **The provenance rule** (the records check enforces it: `vs.toolchain.records`, `src/vs/toolchain/records.vs`,
      run by `vs build` and by `toolchain/records.vs check <root>`): a
      record is valid while its source span, its var / macro / template dependencies (its `built/` stamps), its layout
@@ -88,6 +91,44 @@ a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt)
    **probe pair** [price:probe-pair] — `vs build --link <work>`: the harvest and check, the linkstream and one link (it
    builds its own template from the records) — never a full link-land.
 
+### 1a. The records release — deltas, refreezes, explicit upgrade (THE SWARM)
+
+The shipped records are a release: a frozen base jar `a.b.c` plus an ordered chain of delta jars `a.b.c.d`, pinned by
+sha256 in `release/RELEASE.edn`. The rules are `docs/release/RELEASE-MODEL.md` and the design is
+`docs/release-model-PLAN.md`. The verbs are `bin/vs hydrate | upgrade | release cut|refreeze|check|status|push|pull`,
+run by `toolchain/release.vs`. Blobs live in the store mirrored to `r8-artifacts/records-image`. The first base is 0.9.4.
+
+1. **Start in sync.** Fetch and merge, then run `bin/vs hydrate` [price:release-hydrate]. A tree's `records/**` and its
+   `RELEASE.edn` always move together in git.
+2. **Edit, harvest, test** as in §1 steps 3–5.
+3. **Cut:** `bin/vs release cut <library>` [price:release-cut]. Every `records/**` entry that differs from base + chain
+   goes into delta d+1. The cut runs THE CAP GATE first:
+   - Every touched record, and every record whose callee closure reaches one, is proven against its library's
+     `release/caps/<lib>.caps.edn`.
+   - A delta may redefine only its own library's Vars, unless it carries an owner grant.
+   - An unknown host function is refused.
+   - Each row's basis names the delta that last touched its record.
+4. **Publish:** run `bin/vs release push` (fast-forward only), then TIER1, then commit `release/RELEASE.edn`, the
+   records and the sources together, then push and verify with ls-remote.
+5. **Parallel cuts and collisions.** Two agents may cut over the same head. The second push meets a git conflict on
+   `RELEASE.edn`. Never hand-merge it: take the remote's manifest, merge the records, rebuild, and cut again.
+   - A tree still carrying a record that another delta superseded is refused at cut (*the tree is behind*).
+   - A row with a stale basis is refused at the chain check, at cut and at hydrate.
+   - No body is overwritten silently.
+6. **Refreeze — coordinated, one agent, quiet chain.** `bin/vs release refreeze` folds base + chain into base
+   `a.b.(c+1)`. The folded image is re-proven whole and is refused unless two refreezes are byte-identical and equal
+   to base + chain. Push it, commit the manifest, and announce it; everyone else merges and hydrates. A minor update
+   is a delta; a larger one is a refreeze.
+7. **Upgrade is explicit.** A launch only prints a once-per-manifest notice of a newer pinned release. `bin/vs upgrade`
+   (the engine pack, then the records release) or `bin/vs hydrate` moves. A refused hydrate moves nothing: wrong
+   sha, broken chain, caps bundle or lib sha mismatch, a recomputed verdict red, or a caps move without a
+   `:cap-changes` row.
+8. **Caps changes** are reviewed edits to `release/caps/<lib>.caps.edn`, recorded as a `:cap-changes` row at the next
+   cut. Narrowing is always allowed. The 175 bootstrapped files are the base's census, grandfathered.
+
+What still needs a landing (§3): a kernel port, the shipped pair, the seeds, a change the loader cannot route through a
+Var. After a landing, the next records base is a refreeze.
+
 ## 2. Collation — merges and hygiene only
 
 1. **Resolve** by composition: keep both sides' deliverables. Where both sides changed the same behavior, that is a
@@ -111,7 +152,7 @@ these steps in order, stops at the first red with its log named, and nothing els
 
 | step `vs build --land` runs                                                                                                  | when                                                                       | price                  |
 | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------- |
-| the harvest of the stale set and the records check (§1 step 5); it refuses to link past `stale 0 · doubled 0`                 | always                                                                     | —                      |
+| the harvest of the stale set and the records check (§1 step 5); it refuses to link past `stale 0 · doubled 0`                 | always; a stale kernel port re-encodes whole (`toolchain/kernel-census`)    | [price:kernel-census]  |
 | the kernel leg, `KERNEL_KEYSTREAM=1` set on it, in a fresh rebuild dir; the census (see _The kernel's build mode_)            | `--kernel`: only when a kernel source changed                              | [price:kernel-rebuild] |
 | the runtime leg, `KERNEL_KEYSTREAM=1`, and its census                                                                         | with `--kernel`                                                            | —                      |
 | the linkstream of the records (`vs.toolchain.records`)                                                                        | always                                                                     | [price:linkstream]     |
@@ -126,6 +167,12 @@ A landing whose change is records only costs [price:landing-records]; one that c
 
 Tier 2 (`docs/maintenance.md`) then reads the installed pair before it is pushed: `scripts/gate-battery`
 [price:battery], then `scripts/host-smoke` [price:host-smoke]. A red gate stops the push and is fixed at its producer.
+
+**A delta is not a landing.** A records change that the dev image serves ships as a delta (§1a): [price:release-cut] to cut and
+[price:release-hydrate] for every consumer to hydrate, against [price:landing-records] for a records landing. A
+refreeze folds the chain into the next base `a.b.(c+1)`. Its price is a full re-proof of the image, the same work as
+the first base [price:release-base]. Use one when the chain grows long, or after a landing changed the pair the
+records are linked against.
 
 **The kernel's build mode — three legs, one flag name, one census each.** `KERNEL_KEYSTREAM` is not one setting.
 It is read in three places, by three separate invocations, and each decides a different artifact's mode:
