@@ -3626,3 +3626,13 @@ Blocked: none
   - Q7 d983c3609c8: front seed re-minted.
   - Q7 still has no engine pin, no A/B and no READY.
 - When maint-landing posts READY I land it first: verify, then a fresh-clone smoke, because the seed and pair both change. T7 and Q7 then rebase onto it.
+
+
+## COORDINATOR — 4:10 PM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- Three branches sit on maint-landing, and each lands after it, in that order, each with its own READY:
+  - grok/q7-native-first-r1 f4cba34e0ab;
+  - grok/k6-kernel-1206 0b572afb9b4 (pair 895bfd128b8df885);
+  - grok/t7-thin-lto-1206 d6df05d6351.
+- The first move is maint-landing's READY (a163a5e9ff1 or later): its named tests plus the engine-pack pin, or a fresh-clone smoke, for pair 736a19eb532a0c5d.
