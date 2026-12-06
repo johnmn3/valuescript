@@ -22,15 +22,18 @@
 
    THREAD SAFETY: no module-level mutable state." {:vs/lang true}
   (:require [clojure.string :as str]
+            [vs.base.bin :as vb]
             [vs.base.crypto :as crypto]))
 
 ;; ── bytes ───────────────────────────────────────────────────────────
-;; A string IS its bytes (vs/docs/abi.md §Bytes): .charCodeAt reads a
-;; byte, crypto/byte-string builds a byte string from integers.
+;; The HMAC and the signature are binaries (B1, docs/binary-native.md §7;
+;; docs/binary-migration-STATUS.md): their bytes are read with
+;; binary-ubyte. Text (cookie values, the percent codec) is read as a
+;; string's bytes, .charCodeAt; crypto/byte-string builds a byte string.
 
-(defn- -len [s] (.-length s))
+(defn- -len [s] (if (binary? s) (count s) (.-length s)))
 
-(defn- -byte [s i] (.charCodeAt s i))
+(defn- -byte [s i] (if (binary? s) (binary-ubyte s i) (.charCodeAt s i)))
 
 (defn- -str-of-bytes [ints] (crypto/byte-string (vec ints)))
 
@@ -39,17 +42,17 @@
 (def ^:private -block-size 64)
 
 (defn- -xor-pad [k pad]
-  (-str-of-bytes (map (fn [i] (bit-xor (-byte k i) pad)) (range -block-size))))
+  (vb/of-ints (map (fn [i] (bit-xor (binary-ubyte k i) pad)) (range -block-size))))
 
-(defn- -hmac-sha256 [key msg]
-  (let [k0 (if (> (-len key) -block-size) (crypto/sha256 key) key)
-        k  (-str-of-bytes
-             (concat (map (fn [i] (-byte k0 i)) (range (-len k0)))
-                     (repeat (- -block-size (-len k0)) 0)))]
-    ;; byte joins (rt-bytes: verbatim), never `str` — a text join rewrites a split surrogate pair at a piece boundary
-    ;; (B1) and drops a leading 0x01 byte (a pad starts 0x01 for a key beginning `7` or `]`): U1b inventory item 5
-    (crypto/sha256 (vs.core/rt-bytes (-xor-pad k 92)
-                                     (crypto/sha256 (vs.core/rt-bytes (-xor-pad k 54) msg))))))
+(defn- -hmac-sha256
+  "the HMAC-SHA-256 of text msg under text key, a 32-byte binary: every piece a binary and every join a byte join
+   (vb/join), never `str` — a text join rewrites a split surrogate pair at a piece boundary (B1) and drops a leading
+   0x01 byte (a pad starts 0x01 for a key beginning `7` or `]`): U1b inventory item 5"
+  [key msg]
+  (let [kb (vb/bin key)
+        k0 (if (> (count kb) -block-size) (crypto/sha256 kb) kb)
+        k  (vb/join [k0 (vb/of-ints (repeat (- -block-size (count k0)) 0))])]
+    (crypto/sha256 (vb/join [(-xor-pad k 92) (crypto/sha256 (vb/join [(-xor-pad k 54) (vb/bin msg)]))]))))
 
 (defn- -ct-equal?
   "Constant-time equality of two byte strings: length first, then
@@ -94,7 +97,7 @@
         :else -1))
 
 (defn- -b64url-decode
-  "The byte string s decodes to, or nil when s holds a character
+  "The binary s decodes to, or nil when s holds a character
    outside the base64url alphabet. '=' padding is tolerated."
   [s]
   (loop [i 0 acc 0 nbits 0 out []]
@@ -114,7 +117,7 @@
                            nbits
                            (conj out (bit-and (bit-shift-right acc nbits) 255))))
                   (recur (inc i) acc nbits out)))))))
-      (-str-of-bytes out))))
+      (vb/of-ints out))))
 
 ;; ── percent encoding (encodeURIComponent / decodeURIComponent) ──────
 
