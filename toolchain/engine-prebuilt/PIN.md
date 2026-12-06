@@ -1,5 +1,9 @@
 # Per-host prebuilt native engine
 
+This pin is the **engine** (the native `vs`, `vs-aot` and the prebuilt objects). The **records** ship separately, as a
+release: base jar plus delta jars pinned in `release/RELEASE.edn` (`docs/release/RELEASE-MODEL.md`). A records-only
+change moves the release and never this pin. `bin/vs upgrade` moves both, the engine first; neither moves on launch.
+
 Digest-pinned artifacts on branch `r8-artifacts/engine-native` of `johnmn3/valuescript` (the same shape as
 `r8-artifacts/llvm-wasm` and `toolchain/cc-wasm/pin.h`): a commit id, then each file's sha256. Not a tag or a
 GitHub Release. A host whose pack the CI mirror built (`SeniorCareMarket/valuescript`, enterprise-paid Actions; since

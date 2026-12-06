@@ -1,0 +1,16 @@
+# demo delta over base 0.9.4, 2026-12-06 4:3x PM ET, on a scratch copy of the tree (work/rel-demo; not pinned on the branch).
+# toolchain/release.vs from this tree; the script: one vaeve.guard record edited twice (a leaf reaching System/getenv: refused; a leaf naming str: cut), then hydrated.
+# The script's final cmp read the two-line 'current' file wrong; re-checked by hand: the layout's record is byte-equal to the edited one and differs from the base's (LAYOUT-OK).
+RELEASE hydrate: none -> 0.9.4 · layout 82f1a6e0e53a5e02-82f1a6e0e53a5e02 · caps re-verified 0 records · fetch 1198 ms · verify 7288 ms · layout 8761 ms
+== 1. an edit that reaches wasi:cli/environment from vaeve.guard (not granted): refused
+RELEASE FAIL: CAP REFUSED: record vaeve.guard/with-guard (library vaeve.guard) reaches wasi:cli/environment outside its caps; path vaeve.guard/with-guard -> System/getenv
+rc=1 wall 82s
+== 2. a pure edit (one leaf added: str): cut
+RELEASE delta 0.9.4.1: fc0e2f01d9736304 · 3246 bytes · records 1 · caps checked 1
+rc=0 wall 95s
+RELEASE-CHECK: OK 0.9.4.1 · base 82f1a6e0e53a5e02 · chain 1 · caps libraries 175
+== 3. hydrate onto 0.9.4.1
+RELEASE hydrate: 0.9.4 -> 0.9.4.1 · layout 82f1a6e0e53a5e02-fc0e2f01d9736304 · caps re-verified 1 records · fetch 1477 ms · verify 59112 ms · layout 14275 ms
+rc=0 wall 75s
+:d 1 :library "vaeve.guard" :parent "82f1a6e0e53a5e02cc165c2da65707b6062ebdad645f7115293722a5ab1f60ec" :sha256 "fc0e2f01d9736304292d90e2816b74af66dc539c19777b141a3128ac954ee8dc" :touches {"vaeve.guard/with-guard" "base"
+LAYOUT-OK (manual cmp)

@@ -25,6 +25,14 @@ Non-form edits (comments, docstrings, single tokens) may be plain
 text edits; if they change a file's layout, the format pass still
 runs.
 
+## Shipping a records change: the release (deltas)
+
+A records change ships as a **delta** over the pinned records release. The flow is: merge → `bin/vs hydrate` → edit
+and harvest → `bin/vs release cut <library>` → `bin/vs release push` → TIER1 → commit `release/RELEASE.edn` with the
+records → push. Upgrades are explicit (`bin/vs upgrade`). A cut refused for caps, or because the tree is behind
+another delta, is fixed at its cause (merge and rebuild, or a reviewed caps edit), never worked around. Refreezes are
+coordinated, one at a time. See `docs/release/RELEASE-MODEL.md` (AGENTS quickstart) and `docs/procedure.md` §1a.
+
 ## The rules are fleet rules
 
 `.cljfmt.edn`, `.clj-kondo/config.edn`, and `.splint.edn` in this

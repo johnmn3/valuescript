@@ -9,3 +9,11 @@ RELEASE census: 110904 files · 19043 records · 175 namespaces · 100 reach a c
 RELEASE base 0.9.4: 82f1a6e0e53a5e02 · 85466828 bytes · records 19043 · caps checked 19043 · read 71316 ms · verdict 360319 ms · pack 83365 ms
 RELEASE-CHECK: OK 0.9.4 · base 82f1a6e0e53a5e02 · chain 0 · caps libraries 175
 END rc=0 wall=783s 16:27:09 ET
+# hydrate of base 0.9.4 from the remote store (r8-artifacts/records-image @ 80a62993e270) into a fresh store and cache:
+release-store pull: 1 blobs copied from r8-artifacts/records-image into /var/tmp/vs-rel/store2
+PULL wall 3s
+RELEASE hydrate: none -> 0.9.4 · layout 82f1a6e0e53a5e02-82f1a6e0e53a5e02 · caps re-verified 0 records · fetch 1317 ms · verify 7841 ms · layout 16527 ms
+HYDRATE wall 26s
+82f1a6e0e53a5e02-82f1a6e0e53a5e02
+0.9.4
+181
