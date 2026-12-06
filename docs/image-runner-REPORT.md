@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 13:50 ET — **blocker 4 SOLVED in scratch: a fresh boot calls the new bodies `1` and `[1 true true false]` (§2m)**, §2k corrected; 13:06 ET — JIT bake-off and cross-compile leg (§2l); 11:50 ET — quiet-box matrix, browser, wasmer/wazero, M2 (§2j); 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 13:55 ET — AArch64 clang.wasm compiles the 60 records to Mach-O arm64 at 83 ms/record (§2l-aa64); 13:50 ET — **blocker 4 SOLVED in scratch: a fresh boot calls the new bodies `1` and `[1 true true false]` (§2m)**, §2k corrected; 13:06 ET — JIT bake-off and cross-compile leg (§2l); 11:50 ET — quiet-box matrix, browser, wasmer/wazero, M2 (§2j); 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -588,6 +588,19 @@ Native is the fastest by 2× on tight loops and level with Cranelift on allocati
 Reading: for the wasm→native route the cross-target cost per record is the cc column (x86 targets 100–330 ms with clang.wasm, wasmtime's Cranelift 20–25 ms of which nearly all is process start); for aarch64 the Cranelift path works today and the C path needs the aarch64 clang.wasm build.
 
 Not done: native `modi`, endive-jit on the S4 program, a quiet-box rerun, a `wasm-merge`-style static prototype, aarch64 execution.
+
+#### 2l-aa64. AArch64 clang.wasm (John 1:14 PM ET) — 2026-12-06 13:50–13:52 ET, load1 3.5–9.9
+
+**No LLVM rebuild was needed.** The stored module on `r8-artifacts/llvm-wasm` (commit `270cf572da9e`) verifies against `toolchain/cc-wasm/PIN.md`: `llvm-aarch64.wasm.zst` sha256 `07fa084f…` → `llvm-aarch64.wasm` 87,087,847 B `3d268142eb913b937a0cd378106ff62991433ac70f8dc7051f1352ebf7377b7f`; `llvm-aarch64-o2.wasm.zst` `e304e86d…` → 107,402,140 B `2a371f5c…` (PIN.md lines 49–84; VERIFIED, `sha256sum`). Precompiled once with `wasmtime compile` in 17.3 s (O2, 366,506,656 B cwasm) and 15.1 s (size build, 308,472,464 B). Then the same 60 ModC C records as the cross-compile leg (`work/bake/xc/r*.c`), `-O2 -x c -c`, stub libc headers for the non-host targets:
+
+| clang.wasm module | target | ok / 60 | ms/record mean · median · p90 | objects |
+| --- | --- | --- | --- | --- |
+| llvm-aarch64-o2 | aarch64-apple-darwin | 60 | **83.3** · 70.0 · 136.4 | 487,048 B, `Mach-O 64-bit arm64 object` (`cffaedfe0c000001`) |
+| llvm-aarch64-o2 | aarch64-unknown-linux-gnu | 60 | 86.2 · 73.5 · 146.0 | 614,968 B |
+| llvm-aarch64 (size build) | aarch64-apple-darwin | 60 | 119.2 · 91.9 · 204.0 | 487,048 B (same code) |
+| llvm-x86_64-o2 (same window, reference) | x86_64-unknown-linux-gnu | 60 | 85.3 · 77.4 · 127.5 | 530,384 B |
+
+The AArch64 module refuses x86_64 targets (`1 error generated.`), and the x86 module refuses aarch64. Each build carries one CPU target, so a release ships the module for the host's arch (PIN.md's arm64 row). Measured in the same window, arm64 and x86_64 codegen cost the same per record (83 vs 85 ms). The 329 ms in the table above was measured at load 15–27. Linking and loading the arm64 objects is NOT VERIFIED: there is no Mac on this box. John's M5 is where that would be tested. Command: `sh run-heavy.sh logs/aa64-xc.log python3 work/aa64/xc_aa64.py llvm-aarch64-o2 llvm-aarch64` (script and logs in `docs/image-runner/bake/aa64/`).
 
 ## 3. Q3 — Native code per record (S3)
 

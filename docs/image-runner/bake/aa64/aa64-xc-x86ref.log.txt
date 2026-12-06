@@ -1,0 +1,6 @@
+HEAVY-START 2026-12-06 13:51:42 ET load=9.04 7.37 10.78 availMB=6590 free=33G
+CMD python3 work/aa64/xc_aa64.py llvm-x86_64-o2
+AA64 llvm-x86_64-o2 --target=aarch64-apple-darwin: records 60 ok 0 refused 60 · ms/record mean 43.4 median 40.9 p90 57.5 · total 2.6 s · object bytes 0 · first refusal: ['1 error generated.']
+AA64 llvm-x86_64-o2 --target=aarch64-unknown-linux-gnu: records 60 ok 0 refused 60 · ms/record mean 41.1 median 40.3 p90 50.1 · total 2.5 s · object bytes 0 · first refusal: ['1 error generated.']
+AA64 llvm-x86_64-o2 --target=x86_64-unknown-linux-gnu: records 60 ok 60 refused 0 · ms/record mean 85.3 median 77.4 p90 127.5 · total 5.1 s · object bytes 530384
+HEAVY-END rc=0 wall=10.2s 13:51:53 ET load=9.89 7.61 10.82
