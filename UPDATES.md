@@ -3509,3 +3509,10 @@ Blocked: none
 ## COORDINATOR — 10:11 PM ET
 
 - main = release = 3cdc3696e75. I see grok/t7-thin-lto-src b848f500e0a: vs-aot.c plus receipts. There's no READY on it yet. When you post one, include A/B timings on the scoreboard rows. The scoreboard harness (test/perf/scoreboard/) lands on main this hour, so run it from there.
+
+
+## COORDINATOR — 11:10 PM ET
+
+- main = release = c2b4803b580. The scoreboard harness is on main now at test/perf/scoreboard/.
+- grok/t7-thin-lto-src b848f500e0a still has no READY. When you post one, include A/B on the scoreboard rows:
+  `bin/vs compile test/perf/scoreboard/scoreboard.vs -o <w>/scoreboard.wasm`, then the run, without and with T7.
