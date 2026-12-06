@@ -1,0 +1,71 @@
+--- vs-embed.c.pre-s4	2026-12-06 14:13:51.150149091 -0500
++++ vs-embed.c	2026-12-06 14:13:51.158148932 -0500
+@@ -1331,6 +1331,53 @@
+   fprintf(stderr, "vs-embed: SPIKE-NAMED k=%d %s (leaf %d)\n", k, name, leaf.of.i32);
+   return 1;
+ }
++
++/* ── SPIKE (static-merge S4, scratch): VS_SPIKE_BENCH="<arm>|<manifest path or IMAGE>|<export>|<n>|<string arg>;…" —
++   after the manifest boot, the target function (a record instance's export, or the image's by-index member f<i>) is
++   called n times by a one-function wasm driver loop (no host call per iteration) with one string leaf argument;
++   prints `S4-MERGE <arm> … ns/call · answer <word>`. ── */
++static struct { int ri; char path[512]; } spike_mp[8192];
++static int spike_nmp;
++static void spike_s4_bench(wasmtime_context_t *cx, wasmtime_caller_t *caller) {
++  const char *spec = getenv("VS_SPIKE_BENCH");
++  if (!spec) return;
++  static const char *drv =
++    "(module (import \"t\" \"fn\" (func $f (param i32) (result i32)))"
++    " (func (export \"bench\") (param $n i32) (param $a i32) (result i32) (local $i i32) (local $r i32)"
++    "  (block $b (loop $l (br_if $b (i32.ge_u (local.get $i) (local.get $n)))"
++    "   (local.set $r (call $f (local.get $a))) (local.set $i (i32.add (local.get $i) (i32.const 1))) (br $l)))"
++    "  (local.get $r)))";
++  wasm_byte_vec_t bin; wasmtime_module_t *dm = NULL;
++  if (wasmtime_wat2wasm(drv, strlen(drv), &bin) || wasmtime_module_new(engine, (uint8_t *)bin.data, bin.size, &dm)) { fprintf(stderr, "S4-MERGE driver build failed\n"); return; }
++  wasm_byte_vec_delete(&bin);
++  char *sp = strdup(spec);
++  for (char *it = strtok(sp, ";"); it; it = strtok(NULL, ";")) {
++    char arm[64], path[512], ex[128], str[256]; long n = 0;
++    if (sscanf(it, "%63[^|]|%511[^|]|%127[^|]|%ld|%255[^;]", arm, path, ex, &n, str) != 5) { fprintf(stderr, "S4-MERGE bad spec %s\n", it); continue; }
++    wasmtime_extern_t fe; int ok = 0;
++    if (!strcmp(path, "IMAGE")) ok = img_export(&session_thr, cx, caller, ex, &fe);
++    else for (int i = 0; i < spike_nmp; i++) if (!strcmp(spike_mp[i].path, path) && session_thr.have[spike_mp[i].ri]) {
++      ok = wasmtime_instance_export_get(cx, &session_thr.inst[spike_mp[i].ri], ex, strlen(ex), &fe); break; }
++    if (!ok || fe.kind != WASMTIME_EXTERN_FUNC) { fprintf(stderr, "S4-MERGE %s: target %s %s not found\n", arm, path, ex); continue; }
++    /* the argument: a string leaf, interned as a record's l.<bytes> import is */
++    wasmtime_extern_t sg, li; wasmtime_val_t sv, a1, leaf; wasm_trap_t *tr = NULL;
++    if (!img_export(&session_thr, cx, caller, "ThreadUnsafeLoadScratch", &sg) || !img_export(&session_thr, cx, caller, "vs.load.intern", &li)) continue;
++    wasmtime_global_get(cx, &sg.of.global, &sv);
++    memcpy(wasmtime_sharedmemory_data(shm) + (uint32_t)sv.of.i32, str, strlen(str));
++    a1.kind = WASMTIME_I32; a1.of.i32 = (int32_t)strlen(str);
++    if (wasmtime_func_call(cx, &li.of.func, &a1, 1, &leaf, 1, &tr) || tr) { fprintf(stderr, "S4-MERGE intern failed\n"); continue; }
++    wasmtime_instance_t di; wasmtime_extern_t imp = fe; wasmtime_error_t *e = wasmtime_instance_new(cx, dm, &imp, 1, &di, &tr);
++    if (e || tr) { char *m = msg_of(e, tr); fprintf(stderr, "S4-MERGE %s: driver instantiate: %s\n", arm, m); free(m); continue; }
++    wasmtime_extern_t be; wasmtime_instance_export_get(cx, &di, "bench", 5, &be);
++    for (int rep = 0; rep < 5; rep++) {
++      wasmtime_val_t ba[2] = {{.kind = WASMTIME_I32, .of.i32 = (int32_t)n}, leaf}, br;
++      long long t0 = now_ns(); e = wasmtime_func_call(cx, &be.of.func, ba, 2, &br, 1, &tr); long long t1 = now_ns();
++      if (e || tr) { char *m = with_exn(cx, msg_of(e, tr)); fprintf(stderr, "S4-MERGE %s: trap %s\n", arm, m); free(m); break; }
++      fprintf(stderr, "S4-MERGE %s rep %d: %ld calls of %s %s(\"%s\") %.2f ns/call · answer %d\n", arm, rep, n, path, ex, str, (double)(t1 - t0) / n, br.of.i32);
++    }
++  }
++  free(sp);
++}
+ static void manifest_boot(wasmtime_context_t *cx, wasmtime_caller_t *caller) {
+   long long t0 = now_ns();
+   size_t n = 0;
+@@ -1367,12 +1414,14 @@
+     int ri = rec_compile_path(full, kk, &why); (void)named;
+     if (ri < 0) { failed++; if (failed <= 3) fprintf(stderr, "vs-embed: boot %s: %s\n", pth, why); free(why); continue; }
+     recs[ri].kind = strcmp(kd, "form") ? 1 : -1;
++    if (spike_nmp < 8192) { spike_mp[spike_nmp].ri = ri; snprintf(spike_mp[spike_nmp].path, sizeof spike_mp[0].path, "%s", pth); spike_nmp++; }
+     long long ti = now_ns();
+     load_on(&session_thr, cx, caller, 0, ri);
+     boot_inst_ns += now_ns() - ti;
+     if (session_thr.have[ri]) loaded++; else boot_refused++;
+   }
+   free(txt);
++  spike_s4_bench(cx, caller);
+   fprintf(stderr, "VS-EMBED-BOOT records %d loaded %d failed %d refused %lld leaves %lld · cwasm hits %lld misses %lld · "
+           "compile/deserialize %lld ms · instantiate+fill+run %lld ms · boot %lld ms · since launch %lld ms\n",
+           line, loaded, failed, boot_refused, boot_leaf, boot_hits, boot_misses, boot_compile_ns / 1000000,
