@@ -120,5 +120,20 @@
       (is (= [3 3 0] (vec (:eline mk))))
       (is (= [12 11 0] (vec (:ecol mk))))
       (is (= [nil "when" nil] (vec (:macro mk))))))
+  (testing "a non-ASCII file name: the section's size is its byte count (U1b item 8: `count` reads UTF-16 units here)"
+    (b/init-bytes!)
+    (let [payload (b/join-bytes [(b/bytes-of-ints [1 2]) (b/uleb 7) "pré.vs" (b/uleb 5) "ñ.vs" (b/uleb 1)
+                                 (b/bytes-of-ints [40 2 3 1 3 12 0])])
+          body (b/join-bytes [(b/uleb 6) "vs.pos" payload])
+          after (b/join-bytes [(b/uleb 5) "after" (b/bytes-of-ints [7 7])])
+          s (module-with (b/join-bytes [(b/bytes-of-ints [0]) (b/uleb (count body)) body
+                                        (b/bytes-of-ints [0]) (b/uleb (count after)) after]))
+          m (wasm/parse s)
+          mk (sm/pos-marks s m)]
+      (is (= "pré.vs" (:prelude mk)))
+      (is (= "ñ.vs" (:source mk)))
+      (is (= [40] (vec (:off mk))))
+      (is (= 2 (count (:customs m))) "the section after it is read where it starts")
+      (is (some? (get (:customs m) "after")))))
   (testing "a module with none"
     (is (nil? (sm/pos-marks (module-with "") (wasm/parse (module-with "")))))))
