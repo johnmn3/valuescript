@@ -5,7 +5,7 @@
 // a leg row's f<i>; a function nothing exports a stub; a global nothing exports (l.* leaf) refused, zero slot).
 // Layout (a) --jar <image.jar> [--delta <d.jar>]: entries read in place from the STORE jar's bytes (central directory →
 // local header → data offset; no copy). Layout (b) --tree <dir>: the image jar pre-extracted (dir/META-INF/vs/…).
-// --start: then run the image's _start (session exec lazy session.vs) on stdin, timing to its first R row.
+// --read-point: start the image and bind at its first fd_read(0) (unit-1 prototype, leaf relocation). --start: then run the image's _start (session exec lazy session.vs) on stdin, timing to its first R row.
 import fs from 'node:fs';
 const t = () => Number(process.hrtime.bigint()) / 1e6;
 const a = process.argv.slice(2), opt = {};
@@ -46,30 +46,51 @@ const t2 = t();
 const wasi = new WASI({ version: 'preview1', args: ['valuescript.wasm', 'session', 'exec', 'lazy', 'session.vs'], env: {},
                         preopens: { '/': opt.ses || '/tmp' }, returnOnExit: true });
 const io = wasi.getImportObject();
+const wasiRead = io.wasi_snapshot_preview1.fd_read;
+const fdTramp = { f: wasiRead }; io.wasi_snapshot_preview1 = { ...io.wasi_snapshot_preview1, fd_read: (...r) => fdTramp.f(...r) };
 const img = await WebAssembly.instantiate(await WebAssembly.compile(imgBytes), io);
 const X = img.exports, mem = X.memory;
 const tImg = t() - t2;
-const tally = { memory: 0, export: 0, 'leg-row': 0, stub: 0, refused: 0 }; let refusing = 0, failed = 0, firstRef = null, firstFail = null;
-const t3 = t();
-for (const [p, k, nm, b] of mods) {
-  const m = await WebAssembly.compile(b), imp = {}; const r0 = tally.refused;
-  for (const im of WebAssembly.Module.imports(m)) {
-    const full = im.module + '.' + im.name, key = im.module === 'c' ? im.name : full;
-    (imp[im.module] ||= {});
-    if (im.kind === 'memory' && full === 'env.memory') { imp.env.memory = mem; tally.memory++; continue; }
-    let x = X[key]; if (x === undefined && fns.has(key)) x = X['f' + fns.get(key)];
-    if (x !== undefined) { imp[im.module][im.name] = x; tally.export++; continue; }
-    if (im.kind === 'function') { const fi = legs.get(full);
-      if (fi !== undefined && X['f' + fi]) { imp[im.module][im.name] = X['f' + fi]; tally['leg-row']++; }
-      else { imp[im.module][im.name] = () => { throw new Error('LEG!' + full); }; tally.stub++; } continue; }
-    if (im.kind === 'global') { tally.refused++; firstRef ||= full; imp[im.module][im.name] = new WebAssembly.Global({ value: 'i32', mutable: false }, 0); continue; }
-    tally.stub++;
+const tally = { memory: 0, export: 0, 'leg-row': 0, stub: 0, leaf: 0, refused: 0 }; let refusing = 0, failed = 0, firstRef = null, firstFail = null;
+// --read-point (unit-1 prototype): bind at the image's first fd_read(0) — vs-boot's step 5 — with the image running, so a
+// leaf global l.<text> goes through THE LEAF RELOCATION when the image exports ThreadUnsafeLoadScratch + vs.load.intern
+// (ABI §3: the embedder writes the text into the scratch, the image interns it). Sync compile/instantiate there.
+const enc = new TextEncoder();
+function loadAll(sync) {
+  const t3 = t(), L = X['vs.load.intern'], S = X.ThreadUnsafeLoadScratch;
+  for (const [p, k, nm, b] of mods) {
+    const m = new WebAssembly.Module(b), imp = {}; const r0 = tally.refused;
+    for (const im of WebAssembly.Module.imports(m)) {
+      const full = im.module + '.' + im.name, key = im.module === 'c' ? im.name : full;
+      (imp[im.module] ||= {});
+      if (im.kind === 'memory' && full === 'env.memory') { imp.env.memory = mem; tally.memory++; continue; }
+      let x = X[key]; if (x === undefined && fns.has(key)) x = X['f' + fns.get(key)];
+      if (x !== undefined) { imp[im.module][im.name] = x; tally.export++; continue; }
+      if (im.kind === 'function') { const fi = legs.get(full);
+        if (fi !== undefined && X['f' + fi]) { imp[im.module][im.name] = X['f' + fi]; tally['leg-row']++; }
+        else { imp[im.module][im.name] = () => { throw new Error('LEG!' + full); }; tally.stub++; } continue; }
+      if (im.kind === 'global' && im.module === 'l' && L && S && S.value) {
+        const tx = enc.encode(im.name); new Uint8Array(mem.buffer, S.value, tx.length).set(tx);
+        imp.l[im.name] = new WebAssembly.Global({ value: 'i32', mutable: false }, L(tx.length)); tally.leaf++; continue; }
+      if (im.kind === 'global') { tally.refused++; firstRef ||= full; imp[im.module][im.name] = new WebAssembly.Global({ value: 'i32', mutable: false }, 0); continue; }
+      tally.stub++;
+    }
+    if (tally.refused > r0) refusing++;
+    try { new WebAssembly.Instance(m, imp); } catch (e) { failed++; firstFail ||= p + ': ' + String(e.message).split('\n')[0]; }
   }
-  if (tally.refused > r0) refusing++;
-  try { await WebAssembly.instantiate(m, imp); } catch (e) { failed++; firstFail ||= p + ': ' + String(e.message).split('\n')[0]; }
+  return t() - t3;
 }
-const tBind = t() - t3;
-console.log(`NODE-RECORDS ${opt.jar ? 'jar' : 'tree'} read ${tJar.toFixed(0)} ms · manifest walk ${mods.length} modules ${tWalk.toFixed(0)} ms · image compile+instantiate ${tImg.toFixed(0)} ms · records compile+bind+instantiate ${tBind.toFixed(0)} ms · total ${(t() - T0).toFixed(0)} ms`);
-console.log(`NODE-BIND ${JSON.stringify(tally)} · modules with a refused import ${refusing} · instantiate failed ${failed}${firstFail ? ' (first ' + firstFail + ')' : ''} · first refusal ${firstRef}`);
-console.log(`NODE-RSS maxRSS ${(process.resourceUsage().maxRSS / 1024).toFixed(0)} MB · delta ${!!opt.delta} · caps ${caps.length} B`);
+function report(tBind, extra) {
+  console.log(`NODE-RECORDS ${opt.jar ? 'jar' : 'tree'} read ${tJar.toFixed(0)} ms · manifest walk ${mods.length} modules ${tWalk.toFixed(0)} ms · image compile+instantiate ${tImg.toFixed(0)} ms${extra || ''} · records compile+bind+instantiate ${tBind.toFixed(0)} ms · total ${(t() - T0).toFixed(0)} ms`);
+  console.log(`NODE-BIND ${JSON.stringify(tally)} · modules with a refused import ${refusing} · instantiate failed ${failed}${firstFail ? ' (first ' + firstFail + ')' : ''} · first refusal ${firstRef}`);
+  console.log(`NODE-RSS maxRSS ${(process.resourceUsage().maxRSS / 1024).toFixed(0)} MB · delta ${!!opt.delta} · caps ${caps.length} B · leaf-relocation ${!!(X['vs.load.intern'] && X.ThreadUnsafeLoadScratch)}`);
+}
+if (opt['read-point']) {
+  const t4 = t(); let once = false;
+  fdTramp.f = (fd, ...r) => {
+    if (fd === 0 && !once) { once = true; const tInit = t() - t4; const tb = loadAll(); report(tb, ` · _start to read point ${tInit.toFixed(0)} ms`); process.exit(0); }
+    return wasiRead(fd, ...r);
+  };
+  wasi.start(img);
+} else { report(loadAll()); }
 if (opt.start) { const t4 = t(); process.on('exit', () => console.log(`NODE-START _start returned ${(t() - t4).toFixed(0)} ms · since launch ${(t() - T0).toFixed(0)} ms`)); wasi.start(img); }

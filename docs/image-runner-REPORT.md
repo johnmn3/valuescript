@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 10:40 ET — this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -26,7 +26,7 @@ by `java -jar` through Endive. §5 (layout + measurements) and §8 (the two-laun
 | Q | answer | measurement · command · log | tag |
 | --- | --- | --- | --- |
 | 1 release time (§1, §9) | the monolithic legs are link 351 s + land 282 s (t-ship 633 s; landing-records 637 s; landing-kernel 2,472 s, prices.tsv at 5143e6f5847); on this box byform-link from records ran **596 s**, vs-build end to end **843 s** | `vs-aot --host … work/vs-build.wasm build work/linktree --link work/link` · logs/lr-link2.log, work/link/link/byform-link.log | prices: VERIFIED by reading; walls: VERIFIED (load1 5.44 at start) |
-| 2 boot from records (§2, §5 six backends) | mechanics cheap: warm boot + core's 3,212 record modules **0.94–1.06 s to first answer native** (tree, extracted jar, extracted jar + delta overlay; RSS 127 MB), **0.61–0.72 s to bound on Node** (jar read in place or tree; RSS 163–189 MB), **7.0–8.7 s on JVM endive** (RSS 1.8–2.5 GB) — against `vs -e '(+ 1 2)'` 33–65 ms and REPL-to-answer 327–622 ms today; the refusal census matches across all three (3,128 modules refuse; endive also refuses to parse 9); semantics **blocked**: 3,128/3,212 refuse at load (image exports no `ThreadUnsafeLoadScratch` / `vs.load.intern`) | `vs-boot --so … --manifest core.manifest … session exec lazy session.vs` · logs/l1-boot-core-r{1,2,3}.log, l1-measure-*.log, nb-*.log, node-*.log, ej-*.log, base-*.log | timings VERIFIED; boot *into* records NOT VERIFIED (blocked); wasmtime-C-API, browser and other-runner backends and the full 19,040 manifest NOT RUN (reasons §5) |
+| 2 boot from records (§2, §5 six backends) | mechanics cheap: warm boot + core's 3,212 record modules **0.94–1.06 s to first answer native** (tree, extracted jar, extracted jar + delta overlay; RSS 127 MB), **0.61–0.72 s to bound on Node** (jar read in place or tree; RSS 163–189 MB), **7.0–8.7 s on JVM endive** (RSS 1.8–2.5 GB) — against `vs -e '(+ 1 2)'` 33–65 ms and REPL-to-answer 327–622 ms today; the refusal census matches across all three (3,128 modules refuse; endive also refuses to parse 9 — endive's name check, §2c); **unit-1 prototype (§2a): with the two exports added post-link, Node binds all 3,212 with 0 refusals (24,867 leaves interned) in 670–744 ms; native not run (image compile stopped twice at the RAM guard)**; semantics **blocked**: 3,128/3,212 refuse at load (image exports no `ThreadUnsafeLoadScratch` / `vs.load.intern`) | `vs-boot --so … --manifest core.manifest … session exec lazy session.vs` · logs/l1-boot-core-r{1,2,3}.log, l1-measure-*.log, nb-*.log, node-*.log, ej-*.log, base-*.log | timings VERIFIED; boot *into* records NOT VERIFIED (blocked); wasmtime-C-API, browser and other-runner backends and the full 19,040 manifest NOT RUN (reasons §5) |
 | 3 native per record (§3) | 3,040 records cold in 51.6 s on 4 jobs (cc ~66 ms a record), 3,017 `.so` = 54,663,976 B; warm load 1.1–1.2 s; full set ≈ 5.4 min / ≈ 345 MB by that basis | `vs-boot --jobs 4 --measure --manifest core.manifest` · logs/l1-measure-cold.log, l1-measure-warm{1,2,3}.log | core set and the 4-definition compile (439–611 ms, §9) VERIFIED; full-set figures NOT VERIFIED (estimates, basis given); `.cwasm` / V8 code-cache comparison NOT RUN |
 | 4 run-time cost (§4) | harness restored into scratch (`git show ebbdac9e7:bench/perfc/fuse_rows.vs`): linked arm 0.57–434 ns/el; the record-loaded *session* arm runs rows that call a session-defined fn 10³–10⁴× slower (5.5–12.1 µs/el, 6.7 allocs/el) and inline-only rows at 1.6–51 ns/el — but that arm is dev-session exec-mode code over a core that refuses its records, so it is **not** the image's steady-state cost | `bin/vs run` and `vs-boot … session exec lazy` over `work/s4/` · logs/s4-linked-r{1,2,3}.log, s4-session-r{1,2,3}.log | rows VERIFIED; the image-vs-linked steady-state ratio NOT VERIFIED (needs unit 1) |
 | 5 image file (§5) | an image **jar** (STORE, sorted, `META-INF/vs/caps.edn` + `:image` key); core jar 28,996,420 B write 26.3–26.8 s, read 0.80–0.85 s, append-update 0.47–0.51 s (ZIP64 full-set jar 5.2–6.8 s, +11.8 MB central directory each, `unzip -tq` clean; a delta jar beside the untouched frozen base: 974 B / 4,069 B for 1 / 4 records, written in 3–7 ms, resolved delta-wins in 1–2 ms, wrong-base refused); full-set jar 110,905 entries (ZIP64) 85,466,845 B, pack **77.3 s**, extract **5.1 s**, byte-identical; snapshot of live memory: no (embedder act) | `ij.sh write/read/append/pack-tree/extract-tree` (docs/image-runner/image_jar.vs) · logs/l2-*.log, lr-pack-tree.log, lr-extract-tree.log | VERIFIED; C in-jar reader NOT BUILT; java -jar refuses at THE GRANT (VERIFIED) |
@@ -196,6 +196,100 @@ What it settles:
   change — the runner already reads both names when present).
 - Not run in this leg: the V8 (Node loader) arm of Q2 and the full 19,040-definition manifest; the boot from
   `valuescript.wasm` (the `:direct` pair, which STATUS blocker 4 shows has no by-name route for loaded defs).
+
+### 2a. Unit 1 prototype — the two exports, post-link, in scratch (2026-12-06 10:33–10:45 ET)
+
+**Provenance (re-derived 10:34 ET, tree c0bd05a6c8):** `docs/chicory-selfhost/STATUS.md:1567–1569` (blocker 2, THE LEAF
+RELOCATION): "§3's rule needs the image to export `ThreadUnsafeLoadScratch` and `vs.load.intern` — no source under `src/`
+defines either". Still true: `rg -l 'ThreadUnsafeLoadScratch|load\.intern' src test toolchain scripts` → only
+`src/engine/aot/vs-embed-native.c` (the consumer, :1207–1222: write the leaf text at the scratch global's address, call
+`vs.load.intern(len)`, bind an immutable i32 global to its answer); `dynamic-link-abi.md:66` gives the same rule. The image
+already has the interning: the symtab's slots name `leaf.buf` = func 3792 (`program_runtime.vs:29377 leg!buf`, the
+allocator) and `leaf.intern` = func 3793 (`:29381 leg!intern [p n]`, the linked `_start`'s own leaf relocation).
+
+**What was built (scratch only; nothing in `src/`, the shipped pair, seeds or `procedure.md` touched):** the exports added
+to the dev image **after** the link, by text surgery — `wasm2wat` → `docs/image-runner/u1_exports.py` → `wat2wasm`
+(4.4 s), patch as text in `docs/image-runner/u1-exports.wat.patch` (182 lines): a mutable i32 global exported as
+`ThreadUnsafeLoadScratch`, a function exported as `vs.load.intern(len)` = `leaf.intern(scratch, len)`, and the image's 17
+`fd_read` call sites routed through a wrapper that takes a 64 KB scratch block from `leaf.buf` the first time the image
+reaches its read point (where the embedder loads the manifest). `work/u1/u1.wasm` 20,673,080 B (sha256 f45b5f57dd240d58…;
+base 4fef48dd23caf655…); sections identical but Function/Global/Export counts +2/+1/+2.
+**Not a byform-link:** a relink was not needed to test the contract, and the source route is a kernel-port edit
+(`program_runtime.vs` is one of vs-build's five kernel ports, `toolchain/vs-build.vs:147`), i.e. the census + emit + parity
++ kernel-records leg and then a `:redef` link that `toolchain/byform-link` refuses as a decommissioned per-change relink
+without `VS_DECOMMISSIONED_FLOW=1` — a landing-kernel-priced run, not the link price John allowed. The post-link patch
+proves the same two exports; the source unit stays §11 unit 1.
+
+**Node, bind at the read point** (`node_records.mjs --read-point 1`: start the image, bind every core record inside its
+first `fd_read(0)`, leaves through the two exports; load1 4.5, logs/node-u1-*-r{1,2,3}.log, node-rp-base-r1.log):
+
+| image | layout | modules with a refused import | leaf globals interned | refused | instantiate failed | total ms (3 runs) | RSS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dev image (base) | tree | 3,128 | 0 | 24,867 | 0 | 954 (1 run) | 207 MB |
+| **u1 image** | tree (`work/ex-core-u1`) | **0** | **24,867** | **0** | **0** | **676–744** | 207–226 MB |
+| **u1 image** | core jar + a delta jar carrying only the new `vs` leg | **0** | **24,867** | **0** | **0** | **670–742** | 233–254 MB |
+
+**Refusals 24,867 → 0 (VERIFIED)**: every one of the core's 24,867 leaf globals interned through the image, and all
+3,212 records (form records included, which run at load) instantiated without a trap. A runner-side image swap rides
+as a delta jar too (the leg alone, 20.7 MB).
+
+**Native vs-boot: STOPPED — two failures the same way.** vs-boot needs the new image's native object (`vs-aot --build
+u1.wasm`: 8 partitions `module.p0–p7.c` through clang.wasm). Both attempts were stopped by this spike's guard at available
+RAM < 4 GB (the brief's stop rule): 6 parallel compiles (10:37 ET, ~890 MB each, guard 3,836 MB at 50 s) and
+`VS_AOT_JOBS=3` (10:39 ET, guard 3,909 MB at 64 s, 0/8 partitions done; logs/u1-native-r1.log, u1-aot-build.log). The box
+holds ~4.3 GB in another resident process (the sand host), so ~5.9–7.2 GB were free at start. Not retried. What it needs:
+`VS_AOT_JOBS=1` (one ~0.9–1.2 GB compile; est. 8 partitions × 2–4 min ≈ 16–32 min) — John's call, or the image object
+built on a bigger box. Therefore **NOT VERIFIED: the native census on the u1 image, the 1-def/4-def edits answering NEW
+bodies (`1`, `[1 true true false]`), and the re-timed per-change release** — the per-change script's produce/boot steps
+are vs-boot. On Node the NEW-body answer additionally needs the ABI §4 row fill (a fn record published through its Var:
+`vr-row-alloc`, `tbl`, `vr-row-record`) and the session's `_vshost` load protocol, which the spike does not implement.
+
+### 2b. Where the boot goes, against the `-e` mark (34–65 ms)
+
+Measured (VERIFIED, load1 3.8–5.0, logs/nb-measure-r{1,2}.log, nb-empty-r{1,2}.log, node-u1-*.log):
+
+| phase | native vs-boot (dev image `.so`, warm) | Node 24 (u1 image, read-point bind) |
+| --- | --- | --- |
+| image ready (dlopen of the image object / V8 lazy compile + instantiate) | inside the empty-manifest boot below | 63–74 ms |
+| image `_start` to its read point (kernel + session init) | inside the empty-manifest boot below | 255–302 ms |
+| read the records (jar in place or tree) + manifest walk | read + key 71–72 ms | 11–76 ms + 2–26 ms |
+| records: cache lookup / compile | `M build … cached 3212` wall 70 ms warm (685 ms first) | (in the next row) |
+| records: dlopen (native) / `new WebAssembly.Module` | 381–1,513 ms (warm–first; slowest single 6.5–6.9 ms) | — |
+| records: instantiate + bind | 680–766 ms summed (`--measure` mode) | 294–342 ms (compile + bind + instantiate) |
+| **empty manifest, to the answer `3`** | **757–788 ms** | — |
+| **core manifest, to the answer / to bound** | **1,059–1,060 ms** (non-measure) | **670–744 ms** |
+
+So natively ~0.75 s of the ~1.06 s is the image and its session answering `(+ 1 2)` with **no** records at all; the 3,212
+records add ~0.3 s. `vs -e` reaches 34–65 ms with a different path: its fast evaluator, built once per toolchain (123 s on
+the first run here, §5 baseline), not the session-exec path. On Node the records are ~45 % (0.3 s) and image init ~40 %.
+
+Options to reach the REPL (327–622 ms) and `-e` (34–65 ms) marks (estimates NOT VERIFIED unless marked; basis given):
+- **mmap of STORE entries** — saves ≤ 76 ms (Node's whole jar read, VERIFIED; tree read 11–12 ms). Not the lever.
+- **Lazy instantiate on first call** — removes the up-front ~0.3 s of records on both backends (VERIFIED size of the
+  saving); boot becomes the empty-manifest time: native 0.76 s, Node ≈ 0.33–0.38 s (image + init), i.e. at the REPL mark
+  on Node, not on native. Cost moves to first use (~0.1 ms a record on Node, measured average).
+- **Merge records into fewer modules at freeze** (one object per namespace or per jar) — natively cuts 3,212 dlopens
+  (381–454 ms warm) to a handful; estimate ≤ 50 ms for one ~55 MB object (basis: slowest single dlopen 6.5–6.9 ms, and
+  dlopen cost tracks object count, not bytes). Loses per-record replacement inside a merged unit — the delta then replaces
+  a merged object.
+- **One pre-bound snapshot per frozen jar** — skips image init, the read point and the whole bind: restore memory +
+  globals of the bound state. The only option that reaches the `-e` mark; estimate tens of ms (basis: a snapshot restore is
+  a memory map of the image's ~17 MB initial memory plus the bound globals, the same order as `-e`'s 34–65 ms). It is the
+  embedder unit §5 already names (live-memory snapshot), with the data-segment hazard found there.
+- Session init itself (native 0.76 s with no records) is the biggest single piece natively and is not a records cost; it
+  is what `-e`'s fast evaluator avoids.
+
+### 2c. The JVM endive "malformed UTF-8" rejection of 9 records — endive's parser, not the records
+
+**Provenance (re-derived 10:43 ET):** the 9 core modules endive refuses (§5) are exactly the 9 of 3,212 whose import names
+hold a non-ASCII character, and every one is U+2014 EM DASH inside a leaf-global name (`l` `": hostless wall — "` in
+`records/vs.core/-hostless-wall/fn.wasm`; also `coll-count-rest`, `coll-equal-rest`, `coll-first-rest`, `coll-get-rest`,
+`coll-keys-vals-heap`, `coll-pop-rest`, `coll-print-str-rest`, `prog--clojure-edn--read--%26`) — a scan of every
+import/export name in the core manifest's modules, each name valid UTF-8. V8 accepts all 9 (`instantiate failed 0` above)
+and vs-boot binds them. Endive 1.2.0's `run.endive.wasm.Encoding.readName(ByteBuffer)` calls `readName(buf, true)`, which
+calls `Character.isUnicodeIdentifierPart` and throws "malformed UTF-8 encoding" (javap of `wasm-1.2.0.jar`); U+2014 is not an
+identifier part. The Wasm spec requires names to be valid UTF-8 only. **Producer: endive's parser** (the records are valid);
+the same finding as `docs/chicory-selfhost/STATUS.md:1584–1588` (blocker 6, 29 corpus modules, U+2014/U+2026). No fix here.
 
 ## 3. Q3 — Native code per record (S3)
 
@@ -813,7 +907,7 @@ old bodies — and a full-set per-change update as one run.
 
 Units, in dependency order (each: what · done bar (a check) · expected saving, with basis):
 
-1. **The image exports `ThreadUnsafeLoadScratch` and `vs.load.intern`** (kernel/link side; the runner already reads both,
+1. **The image exports `ThreadUnsafeLoadScratch` and `vs.load.intern`** (prototyped post-link in §2a: Node refusals 24,867 → 0; the source unit is a `program_runtime.vs` kernel-port change; kernel/link side; the runner already reads both,
    `src/engine/aot/vs-embed-native.c`). Bar: `vs-boot --measure --manifest core.manifest` prints `M bind refused 0` and
    the core boot shows 0 `X … UNRESOLVED` rows with the answer from a loaded record. Saving: none alone; it unlocks every
    image-model release (§9: the per-change update, measured 2.0–3.5 s against 637 s, which today still answers old bodies). Gate for 2, 6–9.
