@@ -1362,11 +1362,33 @@
     (when (contains? d :vs.merkle/refusal) {:ok false :reason (:vs.merkle/refusal d) :detail (:vs.merkle/detail d)})))
 
 ;; ── the client: the opening, cut from its own slab ──────────────────────────────────────────────────────────────────
-(defn- headed?
-  "is the block at off ExtCID-headed (INNER_OFFSET its own offset, VERSION 3, ACTIVE: FORMAT.md §2.1)"
+(declare value-canon)
+
+(def ^:private REGION 1048576)              ;; alloc.vs REGION_SIZE: regions sit REGION apart from BASE (HEADER_SIZE)
+(def ^:private ADOPTED-OWNER 2147483646)    ;; alloc.vs PT_ADOPTED_OWNER, the word at a region's PHV2_OWNER (+44)
+(def ^:private PAGE-MAGIC 1346455365)       ;; 'PAGE' LE, at a page region's base
+(def ^:private EVCT-MAGIC 1413699141)       ;; 'EVCT' LE
+
+(defn- adopted-region?
+  "does off lie in a region holding an ADOPTED page — alloc.vs region_adopted_base: the region's owner word (+44) is
+   PT_ADOPTED_OWNER and its magic PAGE or EVCT"
   [off]
-  (let [h (rd off (+ (vs.core/rt-extcid-flags-off) 4))]
-    (and (= off (u32 h (vs.core/rt-extcid-inner-off))) (= (vs.core/rt-extcid-version) (bytes/at h (vs.core/rt-extcid-version-off)))
+  (let [h (rd (+ BASE (* (quot (- off BASE) REGION) REGION)) 48) m (u32 h 0)]
+    (and (= ADOPTED-OWNER (u32 h 44)) (or (= m PAGE-MAGIC) (= m EVCT-MAGIC)))))
+
+(defn- headed?
+  "is the block at off ExtCID-headed (INNER_OFFSET its own offset, VERSION 3, ACTIVE: FORMAT.md §2.1) — the kernel's
+   _hdr_live (eve.vs:2863-2891; no rt- builtin exposes it), its adopted branch included (K5, B0's build 2026-10-24;
+   the region test is alloc.vs region_adopted_base, adopted-region? here): a block on an ADOPTED page keeps its
+   writer's INNER_OFFSET, the same offset within its region, and is headed when it is no value kind and its region is
+   an adopted page. Without that branch every collection of an adopted value (a relay's chat atom, a client's deref'd
+   state) cut no image here (atom.broker e2e B3, 2026-12-06 12:30 AM ET: `the kernel cuts no image of block …`)"
+  [off]
+  (let [h (rd off (+ (vs.core/rt-extcid-flags-off) 4)) i (u32 h (vs.core/rt-extcid-inner-off))]
+    (and (or (= off i)
+             (and (>= i BASE) (>= off BASE) (= (mod (- i BASE) REGION) (mod (- off BASE) REGION))
+                  (nil? (value-canon off)) (adopted-region? off)))
+         (= (vs.core/rt-extcid-version) (bytes/at h (vs.core/rt-extcid-version-off)))
          (= 1 (bit-and (bytes/at h (vs.core/rt-extcid-flags-off)) (vs.core/rt-extcid-f-active))))))
 
 (defn- attested? "does the headed block at off carry FLAGS.ATTESTED (FORMAT.md §2.3)" [off]
