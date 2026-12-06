@@ -123,6 +123,52 @@ vs_refuse_compile() { # vs_refuse_compile <why>
   echo "vs: this checkout will not compile the native engine (a self-build can take hours). VS_ENGINE=wasmtime uses the interpreter; VS_PREBUILT=0 allows a clang.wasm self-build." >&2
   exit 69
 }
+# THE RECORDS RELEASE (docs/release/RELEASE-MODEL.md; John 2026-12-06 2:00 / 2:11 / 2:51 PM ET): release/RELEASE.edn
+# pins a frozen base jar (a.b.c) + an ordered delta chain (a.b.c.d) by sha256; toolchain/release.vs does the work
+# (compiled once per its sources' digest into the release cache, run on vs-aot --host with / preopened), the blob store
+# is a file store mirrored from r8-artifacts/records-image by toolchain/release-store (a host wrapper; a network-atom
+# store replaces it). Verbs:
+#   bin/vs hydrate                 fetch + verify + lay out the pinned release (refused: nothing moves)
+#   bin/vs upgrade                 the engine pack (as before) and then hydrate
+#   bin/vs release cut <library>   cut the delta this tree implies (records/** that differ from the pinned release)
+#   bin/vs release <verb> …        refreeze / base <a.b.c> / check / status / delta <library> <rows> <entry> <file>… /
+#                                  bootstrap-caps / census / put (toolchain/release.vs's verbs, tree and store filled in)
+#   bin/vs release push            publish the store's new blobs to r8-artifacts/records-image (fast-forward only)
+vs_release_tree() { case "$d" in /*) (cd "$d/.." && pwd) ;; *) (cd "$PWD/$d/.." && pwd) ;; esac; }
+vs_release_tool() { # vs_release_tool <verb> <args…> — toolchain/release.vs, compiled once per its sources
+  local r t k vc
+  r="$(vs_release_tree)"; vc="${XDG_CACHE_HOME:-$HOME/.cache}/vs/release"
+  k=$(cat "$r/toolchain/release.vs" "$r/src/vs/toolchain/release.vs" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16)
+  t="$vc/tool/release-$k.wasm"
+  if [ ! -f "$t" ]; then
+    mkdir -p "$vc/tool" && echo "vs: compiling toolchain/release.vs (once per its sources)" >&2 \
+      && (cd "$r" && "$n" compile toolchain/release.vs -o "$t.tmp.wasm" >&2) && mv -f "$t.tmp.wasm" "$t" || return 1
+  fi
+  (cd / && "${n%/vs}/vs-aot" --host --dir /::/ "$t" "$@")
+}
+vs_release_store() { echo "${VS_RELEASE_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/release/store}"; }
+vs_release_upgrade() {
+  local r st; r="$(vs_release_tree)"; st="$(vs_release_store)"
+  { [ "${VS_RELEASE_PULL:-1}" = 0 ] || bash "$r/toolchain/release-store" pull "$r" "$st"; } \
+    && vs_release_tool hydrate "$r" "$st" "${XDG_CACHE_HOME:-$HOME/.cache}/vs/release" \
+    || { echo "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)" >&2; return 1; }
+}
+case "${1:-}" in
+  hydrate) vs_fetch; [ -x "$n" ] || vs_refuse_compile "no engine to run the release tool"; vs_release_upgrade; exit $? ;;
+  release) shift; vs_fetch; [ -x "$n" ] || vs_refuse_compile "no engine to run the release tool"
+    r="$(vs_release_tree)"; st="$(vs_release_store)"
+    case "${1:-}" in
+      cut) shift; vs_release_tool cut "$r" "$st" "${1:?release cut <library>}"; exit $? ;;
+      delta) shift; vs_release_tool delta "$r" "$st" "$@"; exit $? ;;
+      refreeze) vs_release_tool refreeze "$r" "$st"; exit $? ;;
+      base) vs_release_tool base "$r" "${2:?release base <a.b.c>}" "$st"; exit $? ;;
+      check) vs_release_tool check "$r"; exit $? ;;
+      status) vs_release_tool status "$r" "${XDG_CACHE_HOME:-$HOME/.cache}/vs/release"; exit $? ;;
+      push) bash "$r/toolchain/release-store" push "$r" "$st"; exit $? ;;
+      pull) bash "$r/toolchain/release-store" pull "$r" "$st"; exit $? ;;
+      *) vs_release_tool "$@"; exit $? ;;
+    esac ;;
+esac
 # `bin/vs upgrade` (John, 2026-12-04): the one explicit upgrade — fetch the pinned pack (replacing a stale
 # engine, no compile) and let the native run below rebuild the front under VS_UPGRADE=1. Any further words
 # are the command to run on the upgraded front; with none, --version proves the upgrade and exits.
@@ -130,16 +176,8 @@ case "${1:-}" in upgrade) shift; export VS_UPGRADE=1
   vs_fetch refresh || vs_refuse_compile "could not fetch the pinned $(vs_host) engine pack"
   [ -x "$n" ] || vs_refuse_compile "no pinned $(vs_host) prebuilt engine is available"
   # THE RELEASE (docs/release-model-PLAN.md §3-§4, §11): when the tree pins a records release, upgrade also moves the
-  # records — the blob store pulled from r8-artifacts/records-image (toolchain/release-store), then
-  # toolchain/release.vs hydrate: every jar sha-verified, the chain and THE CAP GATE re-verified, the layout moved
-  # (nothing moves on a refusal). Explicit only (John 2026-12-06 2:11 PM ET, D1): a launch never does this.
-  case "$d" in /*) vr="$d/.." ;; *) vr="$PWD/$d/.." ;; esac
-  if [ -f "$vr/release/RELEASE.edn" ]; then
-    vc="${XDG_CACHE_HOME:-$HOME/.cache}/vs/release"; vst="${VS_RELEASE_STORE:-$vc/store}"
-    { [ "${VS_RELEASE_PULL:-1}" = 0 ] || bash "$vr/toolchain/release-store" pull "$vr" "$vst"; } \
-      && (cd / && "$n" run "$vr/toolchain/release.vs" hydrate "$(cd "$vr" && pwd)" "$vst" "$vc") \
-      || { echo "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)" >&2; exit 1; }
-  fi
+  # records (vs_release_upgrade below). Explicit only (John 2026-12-06 2:11 PM ET, D1): a launch never does this.
+  if [ -f "$(vs_release_tree)/release/RELEASE.edn" ]; then vs_release_upgrade || exit 1; fi
   if [ $# = 0 ]; then "$n" --version; exit $?; fi
   exec "$n" "$@" ;;
 esac
