@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fs_unlink
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5d6dafd7dd87b941bcfcc7816e8b42f849554f4bc0a317dc15635bab2e3f8adf 473
-module kbody k1.body sha256:ca78a1a4c6e84f0eb67bc991f98bc94f6aef1552e56789a8f1474342a0d378de 57 mode=k1
+module kbody k1.body sha256:4af09cde0df767691dbd9a512a44e5cdd5bc23cb8b239bcdeb131dfec4cc2ce6 57 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/path-unlink-file/1"
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55

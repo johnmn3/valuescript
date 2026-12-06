@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3decp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e92206b9ee600ad167492772431bf2ccd0b319d0bef7da996a828d34cbfb2626 77
-module kbody k1.body sha256:8a8f9b460a1cc8e729e4d6ca8d1bd825edb5d756f520199f7da7e54b031b09ac 13 mode=k1
+module kbody k1.body sha256:a998edd7e807f44372f1a08d12f133f7eef422d7d2e1254118f086dd83add2e5 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-decp/1"
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55

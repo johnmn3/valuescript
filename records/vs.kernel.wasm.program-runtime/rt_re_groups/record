@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_re_groups
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:028428d6eb2b0d363f2a0d6d0619968fdd52463401fc391ca82da79d70f774e3 853
-module kbody k1.body sha256:151a6d9e316dc0ad88dafb9e708601bfbdf560b08c648960afb392a1827a5085 125 mode=k1
+module kbody k1.body sha256:eeba9be3b07efc3d94db16411e13f3be0faf840f19f08370bccf74bd660694e1 125 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-re-groups"
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_fl4
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5b81e558b2ab4fabbbba3aed08ade5aa8c8fdc12ed775d2746a08e5e79e1f0ff 277
-module kbody k1.body sha256:b4d3965491886b6b5be9435182602f26b2a33a00550edd25d413491ffbfdf711 49 mode=k1
+module kbody k1.body sha256:1645d19feba02faa73da61dfcc76c5f14b982be20c3b19d6d0ef2ecf77844e29 49 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-flist4"
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55

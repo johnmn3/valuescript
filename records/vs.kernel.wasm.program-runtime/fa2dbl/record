@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2dbl
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ae095fc24ffd1ef4e954165d4a865356999a632c40cfa2a52899f0b7410dceba 125
-module kbody k1.body sha256:bbeaa80c510ef65ff30023c8980fa378a36bd7ccd0c163364db727ee88fa0658 21 mode=k1
+module kbody k1.body sha256:923a8aab76447f403eb3b3889827e745138b7d9d2afa5ef5e456722a9a6f76ff 21 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-dbl"
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
