@@ -3,8 +3,10 @@
 
   VSv1: JS UTF-16 strings. VSv2: strings are UTF-8 byte strings, but the
   method domain is MIXED (measured 2026-10-11):
-  - charCodeAt / indexOf / lastIndexOf: BYTE domain (code-unit divergence for
-    non-ASCII, as documented).
+  - charCodeAt: BYTE domain (code-unit divergence for non-ASCII, as documented).
+  - indexOf / lastIndexOf / substring: the JDK's CHAR domain in a user
+    namespace since c6283 / D69 (the analyzer lowers them to vs.core's char
+    helpers); HI-G13-04 pinned the byte index 3 until 2026-12-06.
   - count / subs: UNICODE CODE POINT domain (NOT bytes, contrary to the plan's
     HI-G13-02 claim of 'slice-2 clamps byte offsets').
 
@@ -38,7 +40,7 @@
     (is (= "baa" (.replace "aaa" "a" "b")))
     (is (= "ab" (.slice "abc" 0 2)))))
 
-(deftest hi-g13-04-indexof-byte-index
-  (testing "indexOf answers a byte index"
-    ;; "l" first occurs at UTF-8 byte offset 3 (UTF-16 unit offset 2)
-    (is (= 3 (.indexOf "héllo" "l")))))
+(deftest hi-g13-04-indexof-char-index
+  (testing "indexOf answers a char index (D69: the JDK's String.indexOf, as Clojure)"
+    ;; "l" first occurs at UTF-16 unit offset 2 (UTF-8 byte offset 3, the host leg's answer before D69)
+    (is (= 2 (.indexOf "héllo" "l")))))

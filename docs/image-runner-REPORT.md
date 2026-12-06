@@ -225,11 +225,16 @@ image *is* the dev image's content, unpacked. S1's table (§9) prices each.
 
 ## 7. Q7 — Cloudflare and the browser (S6)
 
-MEASUREMENTS PENDING — and one arm is already bounded: **workerd is not on this box** (checked:
-not found, VERIFIED), so S6's workerd run cannot be measured here and Q7's end-to-end Cloudflare
-number will close NOT VERIFIED on this seat. The link-from-image leg (the probe-pair route over
-the frozen image's records, no re-harvest) is measurable without it and is queued behind the
-hold. The browser arm rests on cited ground (§0): V8 instantiates modules cheaply (ABI §8 — a
+MEASUREMENTS PENDING. **Correction (2026-12-05): workerd IS available on this box.** An earlier
+draft of this section closed Q7's end-to-end leg NOT VERIFIED on the ground that workerd was
+"not found" — that ground is dead. The check behind it was a PATH lookup; not-on-PATH is not
+not-installable. workerd was installed via npm into the lane's scratchpad
+(`~/workspace/image-runner-spike/tools`, install RC=0) and runs:
+`./node_modules/.bin/workerd --version` prints `workerd 2026-12-03` (VERSION RC=0, VERIFIED
+firsthand 2026-12-05 ~17:45 ET). Q7's end-to-end Cloudflare leg is therefore MEASURABLE: it
+stands queued with the rest of S6 behind the heavy hold and does not close NOT VERIFIED. The
+link-from-image leg (the probe-pair route over the frozen image's records, no re-harvest) is
+measurable as well and is queued behind the same hold. The browser arm rests on cited ground (§0): V8 instantiates modules cheaply (ABI §8 — a
 200-function module compiles in 11.5 ms and instantiates in 18 µs; a cross-instance call costs
 1.34 ns against a direct call's 0.32 ns) — whether a per-record load loop over ~19k records
 stays cheap under the Node loader is S2's Node arm, not yet run.
@@ -312,9 +317,11 @@ A records-only change (the common release; a kernel change is a runner release u
   for the full set, or the Cranelift/interpreter arms' much smaller prices). A release process
   that assumes the cache is warm will, on a cold machine, pay it inside what was sold as a
   seconds-fast update; the contract (§8) must say which arm a cold runner starts on.
-- **workerd is not on this box** (checked: not found) — S6's deploy leg may end NOT VERIFIED
-  here, and with it Q7's end-to-end Cloudflare number; the link-from-image leg is measurable
-  without it, the workerd run is not.
+- **The workerd on this box is a scratchpad install, not a provisioned tool** — it was npm-
+  installed into the lane's scratchpad (version 2026-12-03, VERIFIED above, §7), so S6's deploy
+  leg is measurable; but its version floats with the npm registry unless the install is pinned,
+  and the leg's number is still unmeasured — it stands queued behind the heavy hold like the
+  rest of S6.
 - **The dev image is the thing being frozen, and it is a `:redef` image**: its records resolve
   through Vars by design (procedure §1). A frozen image inherits that semantics — the run-time
   cost question (Q4/S4) is precisely whether `:redef` indirection is the image's steady state or
