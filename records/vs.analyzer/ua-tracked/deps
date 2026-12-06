@@ -1,0 +1,6 @@
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/ua-names-has?
+vs.macros/defn-core

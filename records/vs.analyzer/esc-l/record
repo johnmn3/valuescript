@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/esc-l
+source src/vs/analyzer.vs
+span sha256:f389950dc9dc3af39d4e5b4d387c7f3e7a9b8d30bc92e17262c99ce70428ebb0 34
+module fn fn.wasm sha256:b4c945666f4b6170e68b4cdc6a19e577607c9f6e51cc46d35648cf1a326eb014 352 kind=1
+leaf fn 0 "vs.analyzer/make-list"
+layout none
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

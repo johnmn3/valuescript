@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ua-mentions?
+source src/vs/analyzer.vs
+span sha256:2b5ff93667afcc6aeae8de6bd58942a6145b22e169876b1540fd1fc786a13084 153
+module fn fn.wasm sha256:dc408847b8b30815d402dc01f33a029ed449aaa535af0cc01633e7a363f1ccd1 711 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/form-mentions?"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
