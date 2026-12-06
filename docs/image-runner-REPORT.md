@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: IN PROGRESS — sections fill in as S1–S6 land. The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE 2026-12-05 23:45 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -20,6 +20,19 @@ along the metadata file in there. And we allow you to launch applications from `
 launches it through endive from the jvm." Wherever this report or the brief says `.vsi`, read: an image jar carrying
 the existing jar metadata file plus the records and the launcher's manifest, launchable by `vs` / the C launcher and
 by `java -jar` through Endive. §5 (layout + measurements) and §8 (the two-launcher contract) carry it since leg 2.*
+
+## Answers at a glance (each with its measurement, command and log; detail in the numbered sections)
+
+| Q | answer | measurement · command · log | tag |
+| --- | --- | --- | --- |
+| 1 release time (§1, §9) | the monolithic legs are link 351 s + land 282 s (t-ship 633 s; landing-records 637 s; landing-kernel 2,472 s, prices.tsv at 5143e6f5847); on this box byform-link from records ran **596 s**, vs-build end to end **843 s** | `vs-aot --host … work/vs-build.wasm build work/linktree --link work/link` · logs/lr-link2.log, work/link/link/byform-link.log | prices: VERIFIED by reading; walls: VERIFIED (load1 5.44 at start) |
+| 2 boot from records (§2) | mechanics cheap: warm boot + core's 3,212 record modules 1.0–1.2 s to first answer (empty manifest 0.3 s), RSS 132 MB; semantics **blocked**: 3,128/3,212 refuse at load (image exports no `ThreadUnsafeLoadScratch` / `vs.load.intern`) | `vs-boot --so … --manifest core.manifest … session exec lazy session.vs` · logs/l1-boot-core-r{1,2,3}.log, l1-measure-*.log | timings VERIFIED; boot *into* records NOT VERIFIED (blocked); V8 arm and full 19,040 manifest NOT RUN |
+| 3 native per record (§3) | 3,040 records cold in 51.6 s on 4 jobs (cc ~66 ms a record), 3,017 `.so` = 54,663,976 B; warm load 1.1–1.2 s; full set ≈ 5.4 min / ≈ 345 MB by that basis | `vs-boot --jobs 4 --measure --manifest core.manifest` · logs/l1-measure-cold.log, l1-measure-warm{1,2,3}.log | core set VERIFIED; full-set and 4-form figures NOT VERIFIED (estimates, basis given); `.cwasm` / V8 code-cache comparison NOT RUN |
+| 4 run-time cost (§4) | **not measured** — the fuse-row harness (`bench/perfc/fuse_rows.vs`, valuescript@ebbdac9e7) was removed by 6ab54c779e; the record-loaded arm is also capped by Q2's blocker | `git ls-tree -r --name-only HEAD \| grep -c '^bench/'` → 0 · provenance in §4 | provenance VERIFIED; S4 NOT MEASURED |
+| 5 image file (§5) | an image **jar** (STORE, sorted, `META-INF/vs/caps.edn` + `:image` key); core jar 28,996,420 B write 26.3–26.8 s, read 0.80–0.85 s, append-update 0.47–0.51 s; full-set jar 110,905 entries (ZIP64) 85,466,845 B, pack **77.3 s**, extract **5.1 s**, byte-identical; snapshot of live memory: no (embedder act) | `ij.sh write/read/append/pack-tree/extract-tree` (docs/image-runner/image_jar.vs) · logs/l2-*.log, lr-pack-tree.log, lr-extract-tree.log | VERIFIED; C in-jar reader NOT BUILT; java -jar refuses at THE GRANT (VERIFIED) |
+| 6 what releasing becomes (§6, §9) | check + pack + census + changed records' compiles, replacing linkstream + link + land; the link's checks move to deploy links | table §6; legs §9 | mapping VERIFIED by reading; the proposed total is an estimate on measured legs (§9) |
+| 7 Cloudflare / browser (§7) | fastest deploy: link the program over the frozen core artifact, **5.0 s warm / 102.4 s cold**, HOST-TEST 16/16, workerd first answer 264–288 ms; a link from the image's records works (`byform VALID … 5523634846c42afb`) but costs 596 s; browser record loading NOT RUN | `scripts/build-cf-worker`, `test/hosts/worker_test.py`, `work/wd-e2e.sh`, the records link above · logs/l3-*.log, lr-link2.log | VERIFIED; browser arm NOT VERIFIED |
+| 8 when the runner changes (§8) | kernel ABI/ports, `u.d0`–`u.d8`, leg set/signatures, symtab + record formats, base module, engine pins; contract fields `runner-abi`, records digest, base sha; Endive/ModC is a runner-build input | read in the tree (cited per item in §8) | VERIFIED by reading; the contract's refusal is a draft, NOT BUILT |
 
 ## 0. What the docs already establish (cited, not re-derived)
 
@@ -72,8 +85,7 @@ The release legs, from `toolchain/prices.tsv` (each row carries its own receipt;
 *Correction, re-read 2026-12-05 22:57 ET at 5143e6f5847 (`toolchain/prices.tsv`, VERIFIED by reading): the rows moved with the
 2026-12-05 kernel-memory landing (docs/receipts/2026-12-05-kmem-landing/land.txt) — `link` 351 s, `land` 282 s,
 `t-ship` 633 s, `landing-records` 637 s, `kernel-rebuild` 241 s, `landing-kernel` 2,472 s; `linkstream` 4 s and
-`probe-pair` 360 s unchanged. The table above is the earlier read; §9's comparison is re-summed on the new rows in the
-final pass.*
+`probe-pair` 360 s unchanged. The table above is the earlier read; §9's comparison is re-summed on the new rows.*
 
 Re-timed on this branch's tree (VERIFIED; loads named — this box was shared throughout S1, so
 these walls are upper readings, and each is re-read against its prices row with that caveat):
@@ -114,7 +126,7 @@ order of price), the harvest that writes changed records (the fast loop's own st
 on a kernel change — the census and the kernel re-encode, which price the kernel port's records
 themselves, not their packaging; under the split those records belong to the runner (§8), so a
 kernel change becomes a runner release and leaves the image path entirely. What an image release
-adds is the pack (S5 measures it) and the bind census at freeze (S2 measures its native form);
+adds is the pack (77.3 s full set, §5/§9, VERIFIED) and the bind census at freeze (1.1–1.2 s warm over core, §2, VERIFIED);
 what it removes is every leg in the first list.
 
 Already in hand, VERIFIED on this branch's tree:
@@ -129,7 +141,7 @@ Already in hand, VERIFIED on this branch's tree:
 
 ## 2. Q2 — Can the runner start from records instead of a linked module? (S2)
 
-MEASURED — leg 1 below (2026-12-05 22:27 ET); the V8 arm is still pending.
+MEASURED — leg 1 below (2026-12-05 22:27 ET); the V8 (Node loader) arm was not run (NOT VERIFIED).
 
 In hand, VERIFIED: the fast-loop receipt runs green on this tree's dev image
 (`FAST-LOOP: 30/30 right · 0 traps/X rows`, logs/s2-baseline.log, load 3.0–5.3): thirty record loads
@@ -184,8 +196,23 @@ What it settles:
 
 ## 3. Q3 — Native code per record (S3)
 
-MEASUREMENTS IN FLIGHT (the cwasm sample and the vs-boot build rows are queued legs; their
-numbers replace the estimates below when they land).
+**Measured in leg 1 (VERIFIED, 2026-12-05 22:20–22:27 ET, tree f030326ee71, gcc 14.2.0, 4 cc jobs, load1 2.47 at
+start; logs/l1-measure-cold.log, l1-measure-warm{1,2,3}.log; detail §2):**
+- **Cold, per record:** `M build 3212 modules 3588795 B · cached 172 · built 3040 · failed 0 · emit 2529 ms · cc 202075 ms
+  (summed) · wall 51622 ms · jobs 4` — ~66 ms of cc a record; 3,017 record `.so` files, 54,663,976 B apparent.
+- **Load from the cache (warm):** key checks 44–49 ms, `M dlopen 3212 modules` 379–440 ms, instantiate/bind 622–650 ms —
+  **1.1–1.2 s** for core's whole record set.
+- **Against the per-module build:** the image's own native object, cold, 253.3 s (`vs-aot --build valuescript-dev.wasm`,
+  logs/l1-image-build.log; prices row native-builder-build 204 s) — paid per runner, not per release.
+- **4 changed forms:** 4 records' compiles ≈ 4 × 66 ms ≈ 0.3 s of cc on this basis, plus the warm load — NOT VERIFIED
+  (estimate from the measured per-record mean; no 4-form edit was compiled in isolation).
+- **Full-set cache:** 19,040 / 3,040 × 51.6 s ≈ 5.4 min on 4 jobs, and 19,040 / 3,017 × 54.7 MB ≈ 345 MB of `.so` —
+  NOT VERIFIED (estimates, basis above).
+- **Which engine:** not compared — the `wasmtime compile` (`.cwasm`) sample and V8's code cache were NOT RUN. The cited
+  Cranelift rate (1.0–1.6 ms a record, BUILD-CUTOVER C4) is ~40–60× cheaper per record than cc at the cost of slower
+  code; that trade stays an open S3 item.
+
+The paragraphs below are the cited ground the leg's numbers sit on.
 
 What the cited ground already fixes:
 
@@ -200,17 +227,16 @@ What the cited ground already fixes:
   vs-boot `--measure` leg (2,830 core records, jobs 4) measures the real per-record rows.
 - The wasmtime arm's per-record compile is Cranelift's: 1.0–1.6 ms a record (BUILD-CUTOVER C4).
   Estimate, same basis: the full set compiles in ≈ 19–30 s of one core's time at load, before
-  instantiation; S3's sample (`wasmtime compile` over ~122 records + the 10 largest) measures it.
+  instantiation; S3's `wasmtime compile` sample was NOT RUN, so this stays an estimate.
 - The interpreter tier is the bridge for a record with no native object yet: 0.34–7.32 ms
   (median 0.87 ms) to first execution (BUILD-CUTOVER C8) — a changed record never waits for cc.
 - **The cost of a release that changed 4 forms** is then, by the cache law: 4 records' compiles
   on whichever arm serves them (native: 4 × 44–205 ms of cc, or 4 × 1.0–1.6 ms of Cranelift, or
   the interpreter tier at first execution) plus the pack — against today's 968 s t-ship for the
   same change. VERIFIED as a mechanism (the fast loop loads changed records into the running dev
-  image at 2–52 ms a load, §2); the priced form lands with S3's rows.
-- Cache size for the full set: NOT VERIFIED until the vs-boot leg's build rows and the cwasm
-  sample's bytes land; the sample reports .cwasm bytes per record and the full-set arithmetic
-  with its basis.
+  image at 2–52 ms a load, §2); the priced form is leg 1's rows (top of this section).
+- Cache size for the full set: ≈ 345 MB of native `.so` by leg 1's basis (top of this section) — NOT VERIFIED; the
+  `.cwasm` sample's bytes per record were not measured (NOT RUN).
 
 ## 4. Q4 — The run-time cost of not linking (S4)
 
@@ -513,24 +539,36 @@ launchers:
 
 ## 9. Today's release legs against the proposed ones
 
-A records-only change (the common release; a kernel change is a runner release under the split,
-§8, and keeps its own legs there):
+Prices from `toolchain/prices.tsv` re-read at 5143e6f5847 (VERIFIED by reading; receipt
+docs/receipts/2026-12-05-kmem-landing/land.txt). "This box" walls are this lane's runs (VERIFIED, logs named; load1 named
+at start; the box was shared, so they are upper readings).
 
-| step | today | under the image model |
+**A records-only release** (the common one):
+
+| step | today (prices row · this box) | under the image model (measured · estimated) |
 | --- | --- | --- |
-| write the changed records | the harvest (fast loop, per form) | unchanged — it *is* the image update's write |
-| check the record set | the records check, before the link (442 s under load here; ~109 s quiet on J) | the same check, at pack time — the packer refuses a stale tree (§5, §6) |
-| lay out for the link | linkstream (4 s row; 315 s as the .vs leg ran here, load-named) | gone — the packer walks the tree itself |
-| build the template + link | link (1,500 s row; 532.758 s receipt) | gone |
-| install + gate | land (435 s: the pair, the dev image, sidecars, the speed gate) | the pack + seal (S5 measures) and the freeze's bind census (S2 measures its native form); the speed gate moves to runner releases, its image form is S4's suite |
-| native code for the change | inside the link/land (the whole module, every time) | the changed records only, by the cache law (§3): 4 forms ≈ 4 compiles |
-| **total for a records-only release** | **t-ship 968 s + landing-records' linkstream ≈ 972 s of legs** | **the check + the pack + the changed records' compiles** — the pack and census numbers land with S5/S2 |
+| write the changed records | the harvest (fast loop, per form) | unchanged — the image update's write |
+| check the record set | records check, inside the link legs · this box: 113 s with vs-build's start, then 72 s for the second check (`RECORDS-CHECK: definitions 19043 · stale 0 · doubled 0`, logs/lr-link2.log, load1 ~5) | the same check, at pack time: **72–113 s** (VERIFIED, same stamps) |
+| lay out for the link | linkstream 4 s row · this box 62 s (`runs 13 · 7463 definitions · 8019 modules`) | **gone** |
+| template + link | link **351 s** row · this box byform-link **596 s** (template 308 s, pairlink 48 s, checks) | **gone** |
+| install + gate | land **282 s** row | pack the full image jar **77.3 s** (VERIFIED, logs/lr-pack-tree.log) — or append the changed records **0.47–0.51 s** (VERIFIED on the core jar, logs/l2-append*.log); bind census at freeze: core set 1.1–1.2 s warm (VERIFIED), full set NOT VERIFIED |
+| native code for the change | inside the land (the whole module) | the changed records only: 4 forms ≈ 0.3 s of cc (NOT VERIFIED, §3) |
+| C launcher picks it up | — | today extract **5.1 s** full set (VERIFIED, logs/lr-extract-tree.log) + boot 1.0–1.2 s; with an in-jar reader ≈ boot only (NOT VERIFIED) |
+| **total** | **landing-records 637 s** (linkstream 4 + link 351 + land 282); t-ship 633 s · this box, link alone: vs-build **843 s**, byform-link 596 s | **≈ 155–200 s** (check 72–113 + pack 77.3 + extract 5.1 + census/compiles ~2) — an estimate summed from measured legs, NOT VERIFIED as one run; with CRC caching the pack → ≈ read + write (§5), total ≈ 80–120 s (NOT VERIFIED) |
 
+Saving per records-only release, on that basis: ≈ 440–480 s against the 637 s row, ≈ 640–690 s against this box's 843 s
+— NOT VERIFIED as an end-to-end run, and **not available today**: the image path's output does not yet run its own
+records (Q2's blocker), so these legs price a pipeline that cannot yet ship.
+
+**A kernel-change release** (landing-kernel **2,472 s**: kernel-rebuild 241 + linkstream + link + land; plus the census,
+which has no prices row — the S1 attempts did not finish, §1): under the split it is a *runner* release and keeps its
+legs; the image model saves it nothing. **A deploy module** (Q7): 5.0 s warm / 102.4 s cold over the frozen core, the
+same under both models.
 ## 10. Risks
 
 - **The bind census is the freeze's only whole-set gate, and it is unproven at the full set.**
   dropdel and the arm check bind the link; at a freeze their replacement is the census of every
-  record's imports against the runner (§6). S2 measures it over core.vs's 2,830 records; the full
+  record's imports against the runner (§6). S2 measured it over core.vs's 2,830 records (refused 24,867, §2); the full
   19,040-definition census at freeze time is NOT VERIFIED, and a record class the census tallies
   as resolvable but a runner cannot in fact bind would freeze a broken image.
 - **Kernel records change sides.** 3,805 of the set are kernel records, baked into the template
@@ -550,16 +588,64 @@ A records-only change (the common release; a kernel change is a runner release u
   for the full set, or the Cranelift/interpreter arms' much smaller prices). A release process
   that assumes the cache is warm will, on a cold machine, pay it inside what was sold as a
   seconds-fast update; the contract (§8) must say which arm a cold runner starts on.
-- **The workerd on this box is a scratchpad install, not a provisioned tool** — it was npm-
-  installed into the lane's scratchpad (version 2026-12-03, VERIFIED above, §7), so S6's deploy
-  leg is measurable; but its version floats with the npm registry unless the install is pinned,
-  and the leg's number is still unmeasured — it stands queued behind the heavy hold like the
-  rest of S6.
+- **workerd versions float.** The lane's scratch install (2026-12-03) and the tree's driver pin (2026-10-12) both ran
+  green (§7, VERIFIED); a deploy leg must name its pin, or its numbers drift with the npm registry.
 - **The dev image is the thing being frozen, and it is a `:redef` image**: its records resolve
   through Vars by design (procedure §1). A frozen image inherits that semantics — the run-time
   cost question (Q4/S4) is precisely whether `:redef` indirection is the image's steady state or
   only its editing state, and S4's rows decide how the recommendation is worded.
 
+- **The image path does not run its records yet.** Every image-model saving in §9 is the price of a pipeline whose
+  output answers from the image's linked core (Q2): until the export unit lands, a frozen image of records is a
+  packaging result, not a runtime one.
+- **S4 is unmeasured.** The run-time cost of `:redef` indirection over imports versus the link's direct calls and
+  inlining is unknown; a large ratio would turn the go below into a no-go for production images (dev images only).
+- **The records link is past its price and has two vs-build defects** (§7): byform-link 596 s against its 351 s row
+  (1.7×), vs-build end to end 843 s against probe-pair's 720 s cap; `kernel-leg` compiles ke.wasm with zero stale
+  kernel ports (~8.5 min); a killed vs-build orphans its byform-link child. Any process that still links from records
+  (deploy cores, the transition) inherits them until fixed.
+- **ZIP64 is mandatory at full size.** 110,905 entries pass the classic zip's 65,535; the spike writer/reader handle
+  ZIP64 (VERIFIED round trip), and `unzip -tq` accepts it; the C reader must, and `java.util.zip` does by its spec
+  (NOT VERIFIED here). Append-update on a ZIP64 jar was not measured.
+- **The records link differs from the shipped pair** by +305 B (sha 5523634846c42afb vs d551488e3687b0ab); records moved
+  after the pair landed, so expected — that the move is the whole difference is NOT VERIFIED.
+- **Dead bytes from appends.** Each append adds a whole central directory (~530 KB at 6k entries; ≈ 9–10 MB at 110k,
+  NOT VERIFIED); images need a periodic freeze/re-pack.
+
 ## 11. Recommendation
 
-PENDING.
+**CONDITIONAL GO — build the units, do not yet cut a release from an image.** VERIFIED ground for the go: the image jar
+round-trips the full record set losslessly (pack 77.3 s, extract 5.1 s, append-update 0.5 s), a warm native boot loads
+core's 3,212 record modules in 1.0–1.2 s, and per-record native code is ~66 ms a record cold, cached by content. The
+condition: the image cannot yet take its own records (3,128/3,212 refuse at load), and the run-time cost (S4) is
+unmeasured. Until unit 1's bar passes and unit 6 measures S4, today's link/land stays the release path. If S4 shows the
+record-loaded image within the scoreboard's tolerance, retire linkstream + link + land for records-only releases.
+
+Units, in dependency order (each: what · done bar (a check) · expected saving, with basis):
+
+1. **The image exports `ThreadUnsafeLoadScratch` and `vs.load.intern`** (kernel/link side; the runner already reads both,
+   `src/engine/aot/vs-embed-native.c`). Bar: `vs-boot --measure --manifest core.manifest` prints `M bind refused 0` and
+   the core boot shows 0 `X … UNRESOLVED` rows with the answer from a loaded record. Saving: none alone; it unlocks every
+   image-model saving (§9: ≈ 440–480 s a records-only release, NOT VERIFIED). Gate for 5, 6, 7.
+2. **vs-build `kernel-leg` skips the ke.wasm compile when 0 kernel ports are stale** (`toolchain/vs-build.vs:620`;
+   independent). Bar: `vs-build build <tree> --link <work>` on a stale-0 tree with no ke.wasm prints no `ke.log` and
+   reaches linkstream within the records checks' time. Saving: ~8.5 min (510 s) on a first link per tree (VERIFIED,
+   logs/lr-link.log: 23:09:23 → 23:18 ET).
+3. **A killed vs-build kills its byform-link child; heavy.lock held through it is checked** (independent). Bar:
+   `timeout 60 vs-aot … build … --link` leaves no `toolchain/byform-link` process (`pgrep` empty) and the lock is free
+   after exit. Saving: no time; removes an orphaned ~10-minute job under no lock (VERIFIED, §7).
+4. **CRC caching in the packer** (record line carries the entry's CRC-32 beside its sha; `build_jar.vs`). Bar: two packs
+   byte-identical to an uncached pack (sha256 equal), full-set pack ≤ 10 s. Saving: ≈ 70 s a freeze (77.3 s → read +
+   write ≈ 4.5 s, basis: logs/lr-pack-tree.log read 4,282 ms + write 169 ms; NOT VERIFIED).
+5. **C zip reader in the runner** (`src/engine/aot/`: EOCD/ZIP64 → central rows → in-place STORE bytes from an mmap; after
+   1). Bar: `vs-boot` boots `image-records.jar` directly with rows identical to the extracted boot and `M bind refused 0`.
+   Saving: the 5.1 s extract (VERIFIED) and its disk copy per boot.
+6. **Restore the S4 harness and run S4** (`bench/perfc/fuse_rows.vs` from valuescript@ebbdac9e7 into `test/perf/` —
+   John's call; after 1). Bar: fuse rows, best of 3 on a quiet box, record-loaded session vs linked pair, ratios per
+   row. Saving: none; it is the go/no-go for retiring the link.
+7. **JVM record loader for `java -jar`** (a JVM embedder of `vs.load`, ABI §3–§4; after 1, can follow 6). Bar: `java -jar
+   <image jar>` with proven caps answers `(+ 1 2)` from a loaded record and refuses nothing at bind. Saving: lets the
+   JVM launcher run images without a linked leg (today it can only run the `vs` leg, VERIFIED §5).
+
+Not in this list (separate, later): the browser/V8 record loader, the `.cwasm` vs cc engine choice (S3's open item), the
+contract's `runner-abi` refusal (§8, lands with 5), and a warm-start snapshot (§5: an embedder unit).
