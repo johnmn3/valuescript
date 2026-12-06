@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 11:35 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -403,7 +403,7 @@ Load1 was 4.6–9.5 during these (foreign wasmtime jobs, maint-landing), so none
 
 (logs/jvm-serve-jit-{cold,w1,w2,w3}.log.) Against the `-e` mark (33–65 ms) the warm JVM is 200–400×. Warm time is now **parsing the 20 MB image (7.6–8.7 s, 58 %)**, which neither a class cache nor a CDS archive touches (endive has no serialized parsed-module form).
 **JDK 21 CDS archive: NOT RUN.** It archives loaded classes, not parsed wasm; the parse is 58 % of the warm time and the loaded-class share is the remaining ~1–2 s, so the ceiling is about 10–15 %. Not worth a unit before the parse is addressed. The JIT cache is keyed by the module's bytes, so a changed image or delta recompiles (cold 30 s).
-Leaf interning and record rows on endive are not exercised by this run (empty manifest): NOT VERIFIED on the JVM.
+Leaf interning and record rows on endive are exercised in §2i: VERIFIED.
 
 ### 2h. wasmtime 45 embedder, cold and warm (2026-12-06 11:26–11:30 ET)
 
@@ -422,6 +422,27 @@ Leaf interning and record rows on endive are not exercised by this run (empty ma
 - Warm lazy S4 is 567–613 ms, core 1.5–2.0 s. Lazy therefore saves ~1–1.4 s on wasmtime.
 - wasmtime refuses nothing: all 24,867 leaves bind through the u1 exports.
 - Cold costs are one-time and cacheable: 16 s image, 4 s S4 closure, 24 s core records.
+
+### 2i. JVM with records: the U+2014 fix in scratch, and leaf interning on endive (2026-12-06 11:31–11:37 ET, load1 2.7–3.6)
+
+**The nine records: VERIFIED.** The producer is endive's own name check. Stock `wasm-1.2.0.jar` `Encoding.readName(buf, true)` rejects any non-ASCII character that is not a Java identifier part. The tree already carries the fix as a source patch (`src/engine/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java`: strict UTF-8 decoding and nothing more; the file's own comment cites `records/vs.core/coll-pop-rest/fn.wasm`).
+In scratch I compiled that one file against the stock jar into `work/endive-fix/` and put it first on the classpath (`work/ejf.sh`; nothing in the tree changed):
+
+| run (`endive_records.clj`, core jar, 3,212 modules) | parse refused | modules loaded | log |
+| --- | --- | --- | --- |
+| stock endive 1.2.0 | **9** (`malformed UTF-8 encoding`) | 3,203 | logs/jvm-u2014-stock.log |
+| with the tree's `Encoding` patch | **0** | **3,212** | logs/jvm-u2014-fixed.log |
+
+**JVM serve with records: VERIFIED.** `endive_serve.clj` through `ejf.sh`, u1 image, JIT class cache warm (one hit). Every row answered `R 1 0 … 3`:
+
+| manifest | leaves interned | refused | parse refused | records bind | first answer since launch | VmHWM |
+| --- | --- | --- | --- | --- | --- | --- |
+| none (2 runs) | 0 | 0 | 0 | 25–30 ms | 7.4 / 8.2 s | 2.1–2.3 GB |
+| S4 closure, 396 records (2 runs) | **5,079** | 0 | 0 | 353 / 481 ms | 7.5 / 8.4 s | 2.1 GB |
+| core, 3,212 records (2 runs) | **24,867** | 0 | 0 | 1,273 / 1,596 ms | 7.7 / 10.1 s | 2.0–2.7 GB |
+
+(logs/jvm-serve2-*.log.) Records are interpreted on endive here (the JIT cache covers the image only), so core bind is 1.3–1.6 s. The warm total is the image: parse 3.6–5.3 s plus `_start` to read point 1.5–1.9 s. At this lower load the warm image parse is 3.6–5.3 s against 7.6–8.7 s at load 8–9 in §2g, so §2g's warm figures are load-inflated.
+Lazy saves only ~0.2–2.4 s on the JVM, since the image dominates.
 
 ## 3. Q3 — Native code per record (S3)
 
