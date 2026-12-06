@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 11:18 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 11:35 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -318,26 +318,26 @@ Peak RSS is 274–282 MB. The bind cache removes the plan step (about 90 ms), bu
 
 It still answers `4` and `[4 false false true]`. The decisive check: **inside one session on Node** (logs/node-sameses-*.log), `(in-ns 'vs.analyzer)`, then the `defn`, then `(str (vs.analyzer/vs-prim-size "x"))` answers `4`, on the u1 image and on the unpatched dev image alike. The def is accepted (`V 3 … #'vs.analyzer/vs-prim-size`). The blocker for new core bodies is therefore not leaf relocation or the boot. A session-compiled call to a core definition does not go through the redefined Var. That matches STATUS.md blocker 4 (core records export no `invoke.d0–d3`, so their calls are resolved by THE LINK into direct calls, and a `:direct`-shaped call has no by-name route). The next unit is at that producer (the link / record emitter), not the runner.
 
-### 2e. Native u1 build, and why native doesn't take the core records yet (2026-12-06 10:51–11:15 ET)
+### 2e. Native u1 build and boot (2026-12-06 10:51–11:30 ET) — CORRECTED at 11:29 ET
 
 **Build: VERIFIED.** With John's approval (10:50 ET), run alone under heavy.lock with free RAM checked first (avail 9,123 MB, load1 3.3):
-`VS_AOT_JOBS=1 vs-aot --build work/u1/u1.wasm` compiled 8 C files, 1 at a time (3 came from the object cache), in **779.7 s** and linked in 0.46 s. Peak memory stayed above the guard; the lowest avail seen was 6,534 MB.
-Output `aot-cache/9dd60979…/linux-x86_64.d79eac8d/module.so` (logs/u1-aot-build-j1.log). Earlier tries at jobs 6 and 3 were both stopped by the memory guard (§ status).
+`VS_AOT_JOBS=1 vs-aot --build work/u1/u1.wasm` compiled 8 C files, 1 at a time (3 came from the object cache), in **779.7 s**, linked in 0.46 s, rc 0. The lowest avail seen was 6,534 MB, so the guard never fired. Output `aot-cache/9dd60979…/linux-x86_64.d79eac8d/module.so` (logs/u1-aot-build-j1.log).
 
-**Native boot on u1 with the core manifest: FAILED twice the same way, so I stopped (NOT VERIFIED).**
-The command was `nb2.py u1.wasm … core.manifest smoke.in ex-core-u1 --measure --so <u1 .so>`, run twice at 11:05–11:09 ET (logs/u1-native-boot-r{1,2}.log).
-- What worked: build (3,212 modules, all cached) and dlopen (397 ms).
-- What failed: the image then printed `out of memory: no memory left in the slab, building a runtime block` over and over, and was killed at the 120 s timeout both times.
-- A third start was stopped by hand.
+**Correction of my 11:18 ET entry.** I reported that vs-boot binds the manifest *before* `_start`, and that fix belonged in vs-boot. That was wrong, and I withdraw it. Re-read `vs-boot.c:276–293` and `:398–412`:
+- vs-boot already loads the manifest at the image's first `fd_read(0)` (`boot_fd_read`, the read point).
+- The two timeouts and the refusals came from my own command: **`--measure`** makes vs-boot run its bind census (`measure_all`, `vs-boot.c:248`) *before the session starts*, then return. There is no `_start`, so `vs.load.intern` runs on an image with an empty slab (that is the "out of memory: no memory left in the slab" loop), leaves intern as 0 and the empty-manifest run prints no `R` row. `--measure` can't be used with leaf relocation; the census numbers (`refused 5079`) are a harness artifact, not a bind failure.
+- So no vs-boot change is needed, and nothing was moved in scratch.
 
-Two runs with different input, one each (logs/lazy-native-{empty,s4}-r1.log), point at the cause:
-- **s4 closure (396 modules):** `M bind leaf-interned 0 · refused 5079 · first-refusal wasm trap: wasm unreachable instruction executed`, and 154 slab-OOM lines.
-- **Empty manifest:** no bind at all, rc 0 in 1,665 ms, but **no `R` row**.
+**Native boot on u1 without `--measure`: VERIFIED** (logs/u1-native-nomeasure-c{1,2,3}.log; command `nb2.py u1.wasm … core.manifest smoke.in ex-core-u1 --so <u1 .so>`). **Load1 was 11.5–11.8** (a foreign agent's wasmtime compile jobs from /workspace/maint-landing, not mine), so these are not quiet-box figures:
 
-Producer, read from the code: vs-boot binds a manifest **before** the image's `_start` (the `M` rows come before the emitter's start line). Its leaf path (`vs-embed-native.c:1207–1222`) calls the image's `vs.load.intern` on an image whose session hasn't started yet, and that traps.
-Node binds at the image's first `fd_read(0)` (the read point, §2a), and the same u1.wasm takes all 24,867 leaves there. So:
-- The fix belongs in vs-boot: move the manifest bind to the read point, the way node_records.mjs does.
-- The missing `R` row on the empty manifest is a second, separate symptom on the native u1 build. Not diagnosed.
+| run | records loaded | X rows | `B manifest-loaded` | first answer `R 1 … 3` | wall | maxRSS |
+| --- | --- | --- | --- | --- | --- | --- |
+| core, 3 runs | **3,212 / 3,212** | 0 | 334–533 ms | yes | 1,977–3,076 ms | 128 MB |
+| lazy S4 closure (396), 3 runs | 396 / 396 | 0 | 50–110 ms | yes | 663 / 679 / 1,841 ms | 75–76 MB |
+| lazy `-e` (0), 3 runs | 0 | 0 | 0 | yes | 1,883–2,054 ms | 75–76 MB |
+
+The wall is not the records. Each boot starts the resident emitter, a JVM that warms ModI (`vs-embed-native: emitter ready: JVM 157–352 ms, warm-up 20 × 435 B 432–1,411 ms`). That warm-up moved with the box's load (432 ms in the 663 ms run, 1,411 ms in a 2.0 s empty-manifest run), so the empty-manifest row is slower than the S4 row for a reason unrelated to the closure. What the closure does change is the record load: 334–533 ms for 3,212 against 50–110 ms for 396. A quiet-box re-run is needed for a wall comparison: NOT VERIFIED.
+The 3,212 load is the first time the native image has taken every core record with **zero refusals** (Node, 0.6–0.7 s to bind, and wasmtime (§2h) agree: 24,867 leaves interned).
 
 ### 2f. Lazy, demand-driven boot (John 11:04 ET) — index, walk, boot (2026-12-06 11:10–11:15 ET)
 
@@ -381,11 +381,47 @@ Command: `node_records.mjs --tree ex-core-u1 --manifest work/lazy/<m>.manifest -
 To shrink it, start a smaller image: a kernel-only base (the reader, session and loader) with the rest of core as records loaded by this walk. Then the start cost scales with the kernel's ~1.9 MB template (§7 `TEMPLATE … 1894373 B`), not with the 20 MB image. That is a unit at the link (which functions stay in the base), NOT VERIFIED.
 Against the `-e` mark (33–65 ms): the gap is the image start plus the session's compile, about 10×.
 
-**Native lazy: NOT VERIFIED** (§2e: the native bind runs before `_start`). With the s4 closure, build+dlopen took 78 ms (18 + 60) against 440 ms for the full core. That part shrinks as the lazy walk predicts.
-**JVM lazy: NOT RUN** (the JVM serve path, `docs/image-runner/endive_serve.clj`, is written but not yet run; §status).
+**Native lazy: VERIFIED, see §2e** (S4 closure 396 records loaded in 50–110 ms against 334–533 ms for 3,212; wall dominated by the emitter JVM's warm-up, which is load-sensitive). Build + dlopen for the closure: 18 + 60 ms against 43 + 397 ms for the core.
+**JVM lazy: NOT RUN** on the closure (the JVM serve path runs on the empty manifest only, §2g; an S4-closure run needs the leaf path exercised on endive, which is where the 24,867-leaf cost of ~6 s sits).
 **Lazy-on-first-call** (V8 compiles wasm functions lazily already; native dlopen on demand): NOT RUN separately. With a 0–396-record closure the records' share is already 0–104 ms.
 
 **Blocker 4 still applies.** The walk follows names, so dynamic linking only means something when calls go through Vars. Core records' calls are direct link calls today (§2d, STATUS.md blocker 4). So the closure is the set of records to *load*. It isn't a guarantee that a redefinition reaches every caller.
+
+### 2g. JVM (endive 1.2.0) first answer, cold and warm (2026-12-06 11:21–11:27 ET)
+
+`docs/image-runner/endive_serve.clj` (`work/ej.sh`, `EJ_MAIN=vs.spike.endive-serve`, `-Xmx4g`) boots u1 on endive and serves the session frame. **The `_start` trap is fixed (VERIFIED):** the image now reaches its read point, serves the frame and answers **`R 1 0 44650560 26108 1 0 3`**, the same row as Node, wasmtime and native.
+Producer of the trap, re-derived (§status 10:5x): endive keeps a module's passive data segments on the *shared* Memory (`ByteArrayMemory.dataSegments`), so instantiating any record over the image's memory replaced the image's segments and the image's next `memory.init` hit an empty array. The wrapper saves the image's array by reflection and puts it back after each record instantiation. The proper fix is in endive (segments per instance): not made here.
+First run failed on my own bug (a local named `get` shadowed by an entries function; fixed, logs/jvm-serve-r1.log).
+
+Load1 was 4.6–9.5 during these (foreign wasmtime jobs, maint-landing), so none of these is a quiet-box figure. Empty manifest, so the core record binds are not in these numbers (the Node and wasmtime rows carry those):
+
+| run | endive mode | first answer since launch | image parse | image instantiate | `_start` → read point | VmHWM |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | interpreter, no cache | **88.3 s** | 5.3 s | 43 ms | 76.1 s | 2.50 GB |
+| 2 | JIT (`MachineFactoryCompiler`), **cold**, class bytes written to `~/.cache/vs-boot/f45b5f57dd240d58-core-jvm-endive120/classes` (one 9.8 MB entry, 1 miss/1 put) | **30.2 s** | 6.7 s | 20.7 s (the compile) | 2.0 s | 3.44 GB |
+| 3–5 | JIT, **warm** (1 hit, 0 misses) | **14.7 / 14.0 / 13.1 s** | 8.7 / 8.0 / 7.6 s | 1.6 / 1.2 / 1.2 s | 3.1 / 3.6 / 3.0 s | 1.8–2.2 GB |
+
+(logs/jvm-serve-jit-{cold,w1,w2,w3}.log.) Against the `-e` mark (33–65 ms) the warm JVM is 200–400×. Warm time is now **parsing the 20 MB image (7.6–8.7 s, 58 %)**, which neither a class cache nor a CDS archive touches (endive has no serialized parsed-module form).
+**JDK 21 CDS archive: NOT RUN.** It archives loaded classes, not parsed wasm; the parse is 58 % of the warm time and the loaded-class share is the remaining ~1–2 s, so the ceiling is about 10–15 %. Not worth a unit before the parse is addressed. The JIT cache is keyed by the module's bytes, so a changed image or delta recompiles (cold 30 s).
+Leaf interning and record rows on endive are not exercised by this run (empty manifest): NOT VERIFIED on the JVM.
+
+### 2h. wasmtime 45 embedder, cold and warm (2026-12-06 11:26–11:30 ET)
+
+`work/wt/vs-embed-rec` is the tree's `vs-embed.c` plus the spike patch (`docs/image-runner/vs-embed-manifest-boot.c.patch`): `--manifest` loaded at the image's first read, a per-record `.cwasm` cache (`--rec-cwasm`, keyed by an FNV-64 of the record's bytes), and the leaf relocation. The image's own `.cwasm` is `--cwasm`. Cache dir `~/.cache/vs-boot/f45b5f57dd240d58-core-wasmtime45/` (key = image sha16 + backend + toolchain). Load1 **9.7–12.9** (foreign), so not quiet figures. Every row below answered `R 1 0 … 3` (logs/wt-*.log):
+
+| manifest | cache | records | leaves interned | refused | compile or deserialize | instantiate + row + run | boot (records) | first answer since launch |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| none | image cold | 0 | 0 | 0 | image compile 16,237 ms | — | 0 | 16.8 s |
+| none | warm (2 runs) | 0 | 0 | 0 | image 13–23 ms | — | 0 | **504 / 517 ms** |
+| S4 closure | cold | 396 | 5,079 | 0 | 4,142 ms (393 misses) | 139 ms | 5,288 ms | 5.9 s |
+| S4 closure | warm (2 runs) | 396 | 5,079 | 0 | 14–49 ms | 106–148 ms | 247 / 267 ms | **567 / 613 ms** |
+| core | cold | 3,212 | 24,867 | 0 | 24,221 ms (2,624 misses) | 798 ms | 31.9 s | 32.4 s |
+| core | warm (2 runs) | 3,212 | 24,867 | 0 | 114–127 ms | 648–988 ms | 988 / 1,335 ms | **1,529 / 1,962 ms** |
+
+- Warm image start is the floor: **~500 ms** (image deserialize 13–23 ms, then the image's own boot to its read point).
+- Warm lazy S4 is 567–613 ms, core 1.5–2.0 s. Lazy therefore saves ~1–1.4 s on wasmtime.
+- wasmtime refuses nothing: all 24,867 leaves bind through the u1 exports.
+- Cold costs are one-time and cacheable: 16 s image, 4 s S4 closure, 24 s core records.
 
 ## 3. Q3 — Native code per record (S3)
 

@@ -57,17 +57,17 @@
 (defn -main [& args]
   (let [[src & more] args
         opts (loop [[a b & r :as all] more m {}] (if (nil? a) m (recur r (assoc m (keyword (subs a 2)) b))))
-        get (entries src)
+        rd (entries src)
         stats (atom {:hits 0 :misses 0 :puts 0})
         cache (when (:cache opts) (dir-cache (:cache opts) stats))
         jit (:jit opts)
-        man (String. ^bytes (if (:manifest opts) (Files/readAllBytes (p (:manifest opts))) (get "META-INF/vs/image.manifest")) StandardCharsets/UTF_8)
-        st (symtab (get "META-INF/vs/image.symtab"))
+        man (String. ^bytes (if (:manifest opts) (Files/readAllBytes (p (:manifest opts))) (rd "META-INF/vs/image.manifest")) StandardCharsets/UTF_8)
+        st (symtab (rd "META-INF/vs/image.symtab"))
         mods (vec (keep-indexed (fn [ln l] (let [[pa k] (clojure.string/split l #" ")] (when k [pa k ln])))
                                 (clojure.string/split-lines man)))
         t-read (ms)
         t1 (System/nanoTime)
-        img-mod (Parser/parse ^bytes (get "vs/vs.image.vs.leg"))
+        img-mod (Parser/parse ^bytes (rd "vs/vs.image.vs.leg"))
         t-parse (ms t1)
         isec (.importSection img-mod)
         ses (:ses opts)
@@ -183,7 +183,7 @@
                         (if (not= fd 0) (.apply ^WasmFunctionHandle (.handle ^HostFunction (provided ["wasi_snapshot_preview1" "fd_read"])) inst a)
                             (let [[_ iovs niov pn] (map int a)]
                               (when-not @once (reset! once true) (swap! tm assoc :init (ms @t-start))
-                                (doseq [[pa k ln] mods] (load-one pa (get pa) (if (= k "form") -1 1) (+ 1000000 ln))))
+                                (doseq [[pa k ln] mods] (load-one pa (rd pa) (if (= k "form") -1 1) (+ 1000000 ln))))
                               (when-let [fr @pending] (reset! pending nil) (let [ans (serve fr) ib @inbuf] (reset! inbuf (byte-array (concat ans ib)))))
                               (let [m ^run.endive.runtime.Memory @mem
                                     n (loop [j 0 n 0] (if (or (>= j niov) (zero? (alength ^bytes @inbuf))) n
