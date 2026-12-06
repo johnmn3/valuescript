@@ -41,7 +41,7 @@
        this run's dispatch table, and the table itself is written as `ec_dispatch0`…`ec_dispatch3`: the function a
        closure of that index calls, its captures first, then the args — the link's invoke.d<k> chain, in the kernel.
    A module, a leg, a callee or a leaf the tables do not carry is refused by name: nothing is guessed, nothing falls
-   back." {:vs/lang true}
+   back."
   (:require [vs.wasm.parse :as p]
             [clojure.string :as str]))
 
@@ -59,7 +59,7 @@
 (defn read-records
   "{:recs [{:k :form :kind :name :leaves {address string}} …] :clos {cid [capc argc]}} of <dir>/p.rec"
   [dir]
-  (let [s (slurp (str dir "/p.rec")) n (count s)]
+  (let [s (slurp (str dir "/p.rec")) n (.-length s)]
     (loop [i 0 k 0 recs [] clos {}]
       (if (>= i n)
         {:recs recs :clos clos}
@@ -68,12 +68,12 @@
             (= tag 0) {:recs recs :clos clos}
             (= tag 1)
             (let [[form i] (uleb s i) [kind i] (uleb s i) [nl i] (uleb s i)
-                  name (subs s i (+ i nl)) i (+ i nl)
+                  name (.slice s i (+ i nl)) i (+ i nl)
                   [nlv i] (uleb s i)
                   [leaves i] (loop [j 0 i i m {}]
                                (if (< j nlv)
                                  (let [[a i] (uleb s i) [ln i] (uleb s i)]
-                                   (recur (inc j) (+ i ln) (assoc m a (subs s i (+ i ln)))))
+                                   (recur (inc j) (+ i ln) (assoc m a (.slice s i (+ i ln)))))
                                  [m i]))
                   [_ i] (uleb s i)]
               (recur i (inc k) (conj recs {:k k :form form :kind kind :name name :leaves leaves}) clos))
@@ -81,14 +81,14 @@
             (let [[nc i] (uleb s i)
                   [clos i] (loop [j 0 i i m clos]
                              (if (< j nc)
-                               (let [[cl i] (uleb s i) cid (subs s i (+ i cl)) i (+ i cl)
+                               (let [[cl i] (uleb s i) cid (.slice s i (+ i cl)) i (+ i cl)
                                      [capc i] (uleb s i) [argc i] (uleb s i)]
                                  (recur (inc j) i (assoc m cid [capc argc])))
                                [m i]))]
               (recur i k recs clos))
             :else (throw (ex-info (str "eve-kernel: p.rec tag " tag " at " i) {:tag tag}))))))))
 
-(defn- clo-name? [nm] (and (>= (count nm) 4) (= (subs nm 0 4) "clo-")))
+(defn- clo-name? [nm] (and (>= (.-length nm) 4) (= (.slice nm 0 4) "clo-")))
 (defn- def-kind? [r] (or (= 1 (:kind r)) (= 2 (:kind r)) (= 3 (:kind r)) (= 4 (:kind r))))   ;; 3 / 4: a routed fn def (D10-19, D10-59)
 (defn- ns-of [nm] (let [i (str/last-index-of nm "/")] (when (and i (pos? i)) (subs nm 0 i))))
 (defn- short-of [nm] (subs nm (inc (str/last-index-of nm "/"))))
@@ -323,15 +323,15 @@
   "FNV-1a 32-bit of the byte string s, as 8 hex digits"
   [s]
   (let [h (loop [i 0 h 2166136261]
-            (if (< i (count s)) (recur (inc i) (bit-and (* (bit-xor h (.charCodeAt s i)) 16777619) 4294967295)) h))
+            (if (< i (.-length s)) (recur (inc i) (bit-and (* (bit-xor h (.charCodeAt s i)) 16777619) 4294967295)) h))
         d "0123456789abcdef"]
     (apply str (map (fn [k] (subs d (bit-and (bit-shift-right h (* 4 (- 7 k))) 15) (inc (bit-and (bit-shift-right h (* 4 (- 7 k))) 15)))) (range 8)))))
 
 (defn- utf8-unit
-  "the char a char literal's leaf names: its UTF-8 bytes from byte 1 (this namespace is {:vs/lang true}: .charCodeAt
-   reads bytes) decoded — one, two or three bytes, as Clojure's char is one UTF-16 unit; 0 for any other count"
+  "the char a char literal's leaf names: its UTF-8 bytes from byte 1 (.charCodeAt and .-length read bytes in every
+   namespace) decoded — one, two or three bytes, as Clojure's char is one UTF-16 unit; 0 for any other count"
   [l]
-  (let [n (dec (count l)) b (fn [k] (.charCodeAt l k))]
+  (let [n (dec (.-length l)) b (fn [k] (.charCodeAt l k))]
     (cond (and (= n 1) (< (b 1) 128)) (b 1)
           (= n 2) (bit-or (bit-shift-left (bit-and (b 1) 31) 6) (bit-and (b 2) 63))
           (= n 3) (bit-or (bit-shift-left (bit-and (b 1) 15) 12) (bit-shift-left (bit-and (b 2) 63) 6) (bit-and (b 3) 63))
@@ -339,15 +339,15 @@
 
 (defn- const-forms
   "the forms of a constant's cached getter: a kernel block of kind (ec_kw_new / ec_sym_new / ec_str_new) holding text's
-   bytes (a leaf's text is its UTF-8 bytes: this namespace is {:vs/lang true}, so .charCodeAt reads a byte)"
+   bytes (a leaf's text is its UTF-8 bytes: .charCodeAt reads a byte and .-length counts them, in every namespace)"
   [nm g ctor text]
   [(list 'wasm/global g {:mut :i32} 0)
    (list 'wasm/defn nm []
          (list 'wasm/let ['v 0]
                (list 'wasm/set! 'v (list 'wasm/global-get g))
                (apply list 'wasm/when (list 'wasm/zero? 'v)
-                      (concat [(list 'wasm/set! 'v (list ctor (count text)))]
-                              (map (fn [j] (list 'wasm/i32-store8 (list 'wasm/+ 'v (+ 24 j)) (.charCodeAt text j))) (range (count text)))
+                      (concat [(list 'wasm/set! 'v (list ctor (.-length text)))]
+                              (map (fn [j] (list 'wasm/i32-store8 (list 'wasm/+ 'v (+ 24 j)) (.charCodeAt text j))) (range (.-length text)))
                               [(list 'wasm/global-set g 'v)]))
                'v))])
 
@@ -360,25 +360,25 @@
   "the form a leaf string held as data becomes (above)"
   [plan l who]
   (cond
-    (and (> (count l) 1) (= (.charCodeAt l 0) 2) (= (.charCodeAt l 1) 58))      ;; \x02: — a keyword literal
-    (let [text (subs l 1) h (fnv32 text) nm (symbol (str "ec_k_" h))]
+    (and (> (.-length l) 1) (= (.charCodeAt l 0) 2) (= (.charCodeAt l 1) 58))      ;; \x02: — a keyword literal
+    (let [text (.slice l 1) h (fnv32 text) nm (symbol (str "ec_k_" h))]
       (swap! consts assoc nm (const-forms nm (symbol (str "ThreadUnsafe_EC_K_" h)) 'ec_kw_new text))
       (list nm))
     ;; \x04c — a char literal (jit_wasm.vs -w1-lit-mark: the char's UTF-8 bytes after the mark): the codec's CHLF block
-    (and (> (count l) 1) (= (.charCodeAt l 0) 4) (pos? (utf8-unit l))) (list 'ec_char_new (utf8-unit l))
+    (and (> (.-length l) 1) (= (.charCodeAt l 0) 4) (pos? (utf8-unit l))) (list 'ec_char_new (utf8-unit l))
     (get (:fnvals plan) l) (list 'ec_clo0 (get (:fnvals plan) l))
     ;; \x03… — a string literal whose first byte is a mark, escaped: the string past the 0x03
-    (and (> (count l) 1) (= (.charCodeAt l 0) 3))
-    (let [text (subs l 1) h (fnv32 text) nm (symbol (str "ec_s_" h))]
+    (and (> (.-length l) 1) (= (.charCodeAt l 0) 3))
+    (let [text (.slice l 1) h (fnv32 text) nm (symbol (str "ec_s_" h))]
       (swap! consts assoc nm (const-forms nm (symbol (str "ThreadUnsafe_EC_S_" h)) 'ec_str_new text))
       (list nm))
     ;; \x01… — a symbol literal: its block's own payload, the lead byte 0x01 (string.vs SYMBOL_LEAD_BYTE) then the name
-    (and (> (count l) 1) (= (.charCodeAt l 0) 1))
+    (and (> (.-length l) 1) (= (.charCodeAt l 0) 1))
     (let [h (fnv32 l) nm (symbol (str "ec_y_" h))]
       (swap! consts assoc nm (const-forms nm (symbol (str "ThreadUnsafe_EC_Y_" h)) 'ec_sym_new l))
       (list nm))
     ;; a lead byte (a symbol's 0x01, -w1-lit-mark's 0x02 0x03 0x04) with no text of its kind; any other is a string's own
-    (and (> (count l) 0) (contains? #{1 2 3 4} (.charCodeAt l 0)))
+    (and (> (.-length l) 0) (contains? #{1 2 3 4} (.charCodeAt l 0)))
     (refuse (str who " holds the leaf " (pr-str l) " as data: no value for its kind"))
     :else
     (let [h (fnv32 l) nm (symbol (str "ec_s_" h))]
@@ -498,7 +498,7 @@
     (= mode "plan")
     (doseq [r mods] (println (:k r)))
     (= mode "forms")
-    (let [ks (set (map (fn [x] (js/parseInt x 10)) (str/split a4 #",")))]
+    (let [ks (set (map (fn [x] (long (js/parseInt x 10))) (str/split a4 #",")))]
       (doseq [r mods]
         (when (contains? ks (:k r))
           (reset! consts {})
@@ -530,5 +530,5 @@
                     (str/join "\n" (map form-text (dispatch-forms (:entries plan))))
                     "\n   ])\n")]
       (spit a5 text)
-      (println "wrote" a5 (count mods) "modules" (count (:entries plan)) "dispatch entries" (count text) "bytes"))
+      (println "wrote" a5 (count mods) "modules" (count (:entries plan)) "dispatch entries" (.-length text) "bytes"))
     :else (throw (ex-info (str "eve-kernel: unknown mode " mode) {:mode mode}))))

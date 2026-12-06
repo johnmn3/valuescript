@@ -4,7 +4,7 @@
 #   scripts/cohost-boot [slice|build|boot|bench|emit|bench-emit|bench-aot|all] [N…]      (default all; see the tool's ns docstring)
 set -euo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
-AOT="$VS/spike/chicory-selfhost/aot/out/vs-aot"
+AOT="$VS/src/engine/aot/out/vs-aot"
 [ -x "$AOT" ] || { echo "cohost-boot: the native launcher is not built ($AOT): run bin/vs once to fetch the pinned engine" >&2; exit 1; }
 d="$VS/.work/cohost-boot/tool"; mkdir -p "$d"
 key="$(cat "$VS/toolchain/cohost-boot.vs" "$VS/src/vs/kernel/wasm/valuescript.wasm" | sha256sum | cut -c1-16)"

@@ -425,7 +425,7 @@
 
 (defn- served-stream-reached?
   "Does the file's chain compose a source of a vendored family the served stream carries — eve's tree, cohost's or
-   cohost's emitted core (eve_stream_decide's test before a mint; specs/cohost-in-vs/PLAN.md K2)."
+   cohost's emitted core (eve_stream_decide's test before a mint; docs/cohost-in-vs/PLAN.md K2)."
   [ctx file]
   (let [v (:vsroot ctx)
         fams [(str v "/vendor/eve/") (str v "/vendor/cohost/") (str v "/vendor/cohost-core/")]]
@@ -2031,6 +2031,7 @@
           (if (:pre-text comp) (str "prelude\n" (sha256-hex (:pre-text comp)) "  -\n") "")
           (if repl? (str "repl-libs\n" (str/join (map (fn [l] (sha-line ctx l)) (conj (c/lib-chain ctx (str v "/src/vs/repl/embed.vs")) (str v "/src/vs/repl/embed.vs"))))) "")
           "builder\n" (sha-line ctx (artifact ctx))
+          "core-surface" (c/core-surface-key ctx) " " (boolean (c/core-surface? ctx file)) "\n"
           ;; a program THE SESSION compiles is compiled by the session image's analyzer: its identity is in the key
           (if (session-route? ctx file) (str "session-image " (session-image-id ctx) "\n") "")
           "eve-stream=" (if-let [u (env ctx "VS_EVE_STREAM_USE")] (fs/basename u) "none") "\n"
@@ -2160,7 +2161,13 @@
         {:exit 0 :log ""})
       (let [tmp (or (fs/temp-dir (tmpdir ctx) "vs-compile") (die "compile: no scratch directory" 1))
             src (str tmp "/" base)
-            _ (when-not (fs/copy-file (str dir "/" base) src) (die (str "compile: cannot copy " file " into " tmp) 1))
+            ;; THE DEFAULT CORE: the copy is the text the compose reads (vs.main.compose/core-surface-text: cohost.core's
+            ;; functions referred into a source on the surface); off it, the file's bytes
+            _ (when-not (let [o (str dir "/" base)
+                              t (fs/read-text o)
+                              s (when t (c/read-source ctx o))]
+                          (if (and s (not= s t)) (fs/write-file src s) (fs/copy-file o src)))
+                (die (str "compile: cannot copy " file " into " tmp) 1))
             ctx (-> ctx (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] (str dir "/" base)))
             _ (when (repl-mode? ctx src)
                 (fs/write-file src (str (fs/read-text src) "\n(vs.repl.embed/repl-if-asked!)\n")))

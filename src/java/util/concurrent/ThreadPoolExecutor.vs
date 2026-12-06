@@ -13,7 +13,7 @@
 
    {:vs-type \"java.util.concurrent.ThreadPoolExecutor\" :state <atom {:shutdown :tasks :pool}>}: :tasks the
    FutureTasks not yet seen settled (pruned at each submit), :done the count of those that settled. The pool's sizes
-   are the run's workers, not the factory's count." {:vs/lang true}
+   are the run's workers, not the factory's count."
   (:require [vs.interop :as i]
             [Thread :as arm]
             [java.util.concurrent.FutureTask :as ft]

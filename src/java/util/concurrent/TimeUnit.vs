@@ -3,9 +3,10 @@
    {:vs-type \"java.util.concurrent.TimeUnit\" :name \"SECONDS\" :ordinal 3 :nanos 1000000000}: constants compare
    equal by value, as an enum compares by identity. Conversions truncate toward zero and saturate at Long's range,
    as the JDK's do (a whole-number result past 2^53 is the nearest double: VS has no 64-bit long, packet A2).
-   sleep waits through the Thread/sleep program-runtime arm." {:vs/lang true}
+   sleep waits through the Thread/sleep program-runtime arm."
   (:require [vs.interop :as i]
-            [Thread :as arm]))
+            [Thread :as arm])
+  (:refer-clojure :exclude [hash]))
 
 (defn -unit [nm ordinal nanos]
   (i/new-object "java.util.concurrent.TimeUnit" {:name nm :ordinal ordinal :nanos nanos}))
@@ -31,9 +32,7 @@
   (or (first (filter (fn [u] (= (get u :name) nm)) -all))
       (i/throw! "java.lang.IllegalArgumentException" (str "No enum constant java.util.concurrent.TimeUnit." nm))))
 
-;; Long's range exactly (UP1 A2 slice 6: vs.core/rt-lng-bits, as java.lang.Long's constants — a bare
-;; 9223372036854775807 here is the double 2^63; MEASURED on chain s6: (.toNanos TimeUnit/DAYS 200000) answered
-;; 9223372036854776000)
+;; Long's range exactly (UP1 A2 slice 6: vs.core/rt-lng-bits, as java.lang.Long's constants)
 (def -long-max (vs.core/rt-lng-bits 2147483647 -1))
 (def -long-min (vs.core/rt-lng-bits -2147483648 0))
 
@@ -42,8 +41,9 @@
    toward zero when coarser; saturated at Long's range"
   [d from to]
   (if (>= from to)
-    (let [r (* d (quot from to))]
-      (cond (> r -long-max) -long-max (< r -long-min) -long-min :else r))
+    ;; the JDK's cvt: saturate before multiplying (a long product past 2^63 throws)
+    (let [q (quot from to) lim (quot -long-max q)]
+      (cond (> d lim) -long-max (< d (- lim)) -long-min :else (* d q)))
     (quot d (quot to from))))
 
 (defn -nanos [u] (get u :nanos))

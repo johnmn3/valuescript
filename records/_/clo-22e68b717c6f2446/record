@@ -1,0 +1,8 @@
+vs-record 1
+name clo-22e68b717c6f2446
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
+module clo-22e68b717c6f2446 clo-22e68b717c6f2446.wasm sha256:9fef422989bc2a1358ba3725ec26dbf5bdfef0674bbc701e9a1cb728aecbfd54 434 kind=1 cid=clo-22e68b717c6f2446 capc=0 argc=1 arity=65
+leaf clo-22e68b717c6f2446 0 "atom?"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

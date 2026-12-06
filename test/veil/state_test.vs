@@ -1,5 +1,5 @@
 (ns veil.state-test
-  "Phase 2 gate tests for veil.selection + veil.state." {:vs/lang true}
+  "Phase 2 gate tests for veil.selection + veil.state."
   (:require [clojure.test :refer [deftest testing is]]
             [veil.text :as t]
             [veil.changeset :as cs]

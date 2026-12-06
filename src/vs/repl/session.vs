@@ -12,12 +12,13 @@
 
    Sessions are binding sets over ONE runtime (ruling 6): vars, loaded namespaces and namespace aliases are the
    instance's; *ns*, *1 *2 *3 *e are a session's. `require` loads a namespace from source on the classpath —
-   VS_REPL_PATH and the project's deps.edn :paths / :local/root deps — in this instance, mid-session (ruling 7)." {:vs/lang true}
-  (:require [clojure.string :as str]
+   VS_REPL_PATH and the project's deps.edn :paths / :local/root deps — in this instance, mid-session (ruling 7)."
+  (:require [System :as System] [clojure.string :as str]
             [vs.repl.eval :as ev]
             [vs.repl.print :as pr]
             [vs.repl.read :as rd]
-            [vs.repl.vocab :as vocab]))
+            [vs.repl.vocab :as vocab])
+  (:refer-clojure :exclude [bytes]))
 
 ;; ── the instance's namespaces, journal, classpath ───────────────────────────────────────────────────────────
 
@@ -86,7 +87,7 @@
 
 (defn- out-raw! [s] (let [f (:out @ev/ctx)] (if f (f s) (print s))))
 
-(defn- ends-nl? [s] (and (> (count s) 0) (= 10 (.charCodeAt s (dec (count s))))))
+(defn- ends-nl? [s] (and (> (.-length s) 0) (= 10 (.charCodeAt s (dec (.-length s))))))
 
 ;; The running evaluation's budget: bytes written, whether it was cut, whether the output is at a line start. Atoms
 ;; of their own, reset by eval-input — not keys of the session context: a write updates them, and an assoc into the
@@ -116,8 +117,8 @@
 (defn- out-cut!
   "writes head (what still fits), then the marker on its own line — once — and stops the evaluation"
   [head]
-  (let [at-bol (if (> (count head) 0) (ends-nl? head) @out-bol?)]
-    (reset! out-used (+ @out-used (count head)))
+  (let [at-bol (if (> (.-length head) 0) (ends-nl? head) @out-bol?)]
+    (reset! out-used (+ @out-used (.-length head)))
     (reset! out-cut? true)
     (out-raw! (str head (if at-bol "" "\n") (truncation-marker (limit)) "\n"))
     (abort!)))
@@ -133,11 +134,11 @@
   [s]
   (if @out-cut?
     (out-spent!)
-    (let [room (out-room) n (count s)]
+    (let [room (out-room) n (.-length s)]
       (cond
         (= n 0) nil
         (or (nil? room) (<= n room)) (do (reset! out-used (+ @out-used n)) (reset! out-bol? (ends-nl? s)) (out-raw! s))
-        :else (out-cut! (subs s 0 (pr/utf8-floor s room))))))
+        :else (out-cut! (.slice s 0 (pr/utf8-floor s room))))))
   nil)
 
 (defn- join-bounded
@@ -150,13 +151,13 @@
       (if (nil? xs)
         [(apply bytes parts) false]
         (let [sep (if (= 0 (count parts)) "" " ")
-              left (if (nil? room) nil (- room used (count sep)))]
+              left (if (nil? room) nil (- room used (.-length sep)))]
           (if (and left (< left 0))
             [(apply bytes parts) true]
             (let [[t cut] (pr/render* (first xs) len lvl left readably?)]
               (if cut
                 [(apply bytes (conj parts sep t)) true]
-                (recur (next xs) (conj parts sep t) (+ used (count sep) (count t)))))))))))
+                (recur (next xs) (conj parts sep t) (+ used (.-length sep) (.-length t)))))))))))
 
 (defn- out-values!
   "xs as print / pr write them, then end — ONE write, as one `out` message in nREPL"
@@ -409,12 +410,13 @@
 ;; divisor of an integer quotient is Clojure's ArithmeticException rather than a trap. Since UP1 A2 a user namespace's
 ;; `/ quot rem mod max min` compile to the numeric tower's rows (vs.core/num-div …, the vocabulary's num rows), which
 ;; throw Clojure's ArithmeticException themselves — MEASURED: (quot 1 0) answers "Divide by zero" with no data map —
-;; so these serve an input evaluated in one of the language's namespaces.
+;; so these serve an input evaluated in one of the language's namespaces. This file is a user namespace (Clojure's
+;; model), so r-div spells the language's division, a double, as (/ (double x) y).
 (defn- div0 [] (throw (ex-info "Divide by zero" {:vs.repl/arithmetic :divide-by-zero})))
 (defn- r-div
-  ([x] (/ 1 x))
-  ([x y] (/ x y))
-  ([x y & more] (reduce (fn [a b] (/ a b)) (/ x y) more)))
+  ([x] (/ 1.0 x))
+  ([x y] (/ (double x) y))
+  ([x y & more] (reduce (fn [a b] (/ (double a) b)) (/ (double x) y) more)))
 (defn- r-quot [x y] (if (= 0 y) (div0) (quot x y)))
 (defn- r-rem [x y] (if (= 0 y) (div0) (rem x y)))
 (defn- r-mod [x y] (if (= 0 y) (div0) (mod x y)))
@@ -1108,8 +1110,8 @@
   (if (or (nil? s) (= "" s))
     []
     (loop [i 0 start 0 out []]
-      (cond (= i (count s)) (vec (remove (fn [p] (= "" p)) (conj out (subs s start i))))
-            (= 58 (.charCodeAt s i)) (recur (inc i) (inc i) (conj out (subs s start i)))
+      (cond (= i (.-length s)) (vec (remove (fn [p] (= "" p)) (conj out (.slice s start i))))
+            (= 58 (.charCodeAt s i)) (recur (inc i) (inc i) (conj out (.slice s start i)))
             :else (recur (inc i) start out)))))
 
 (def unfetched (atom []))   ;; git deps deps.edn names that are not on disk: [lib sha] — named, never a silent miss
@@ -1164,25 +1166,25 @@
    \"file\" for an input loaded as a file, else empty"
   [entries]
   (apply str (map (fn [e] (let [k (or (:kind e) "")]
-                            (str (count (:session e)) ":" (:session e) (count (:ns e)) ":" (:ns e)
-                                 (count (:text e)) ":" (:text e) (count k) ":" k)))
+                            (str (.-length (:session e)) ":" (:session e) (.-length (:ns e)) ":" (:ns e)
+                                 (.-length (:text e)) ":" (:text e) (.-length k) ":" k)))
                   entries)))
 
 (defn- take-field
   "the field at i -> [text next-index] (the length is read digit by digit: `parse-long` trips in this runtime)"
   [s i]
-  (let [len (count s)
+  (let [len (.-length s)
         [j n] (loop [j i n 0]
                 (cond (>= j len) [nil 0]
                       (= 58 (.charCodeAt s j)) [j n]
                       :else (recur (inc j) (+ (* 10 n) (- (.charCodeAt s j) 48)))))]
     (if (or (nil? j) (> (+ (inc j) n) len))
       [nil len]                                     ;; a truncated record: the journal ends here
-      [(subs s (inc j) (+ (inc j) n)) (+ (inc j) n)])))
+      [(.slice s (inc j) (+ (inc j) n)) (+ (inc j) n)])))
 
 (defn journal-decode [s]
   (loop [i 0 out []]
-    (if (>= i (count s))
+    (if (>= i (.-length s))
       out
       (let [[sid i] (take-field s i) [nm i] (take-field s i) [text i] (take-field s i) [kind i] (take-field s i)]
         (if (nil? kind)

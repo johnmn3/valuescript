@@ -4,7 +4,7 @@
 (def ZERO 0)
 
 (ns java.lang.ThreadDeath
-  "a java.lang class with a static of this test's own, so a default import's C/m is observable (no shim file)" {:vs/lang true})
+  "a java.lang class with a static of this test's own, so a default import's C/m is observable (no shim file)")
 (def probe 42)
 
 (ns pkt-a6d-lowering-test

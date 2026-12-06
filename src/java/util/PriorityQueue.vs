@@ -2,7 +2,7 @@
   "java.util.PriorityQueue — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): the JDK's binary heap — offer sifts up,
    poll / remove sift down, the collection constructor heapifies — in the same array order as the JDK's, so
    iteration, toArray and toString show the JDK's heap layout. Natural order or a comparator (a ValueScript fn or a
-   Comparator shim); nil elements are NullPointerException. The heap lives in an atom (mutable, as the JDK's)." {:vs/lang true}
+   Comparator shim); nil elements are NullPointerException. The heap lives in an atom (mutable, as the JDK's)."
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]
             [java.util.Iterator :as it]
