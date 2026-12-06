@@ -1,0 +1,21 @@
+== base-1 2026-12-06 12:59:47 EST vs-aot 45e03aa3fca4  12:59:47 up 3 days,  5:28,  0 users,  load average: 23.47, 21.64, 19.72
+first build wall 100255 ms rc=0
+warm rerun wall 992 ms
+scoreboard rc=0 scoreboard: STORED GEOMEAN VS÷JVM ×258.0 · engine native · 3 rows · 3 processes a side · answers 3/3 scoreboard: GEOMEAN VS÷JVM ×9.9 · engine native · 31 rows · 3 processes a side · answers 31/31 
+cache 551M objs 563 thin 0
+== thin-1 2026-12-06 13:05:31 EST vs-aot bc110b5743ba  13:05:31 up 3 days,  5:34,  0 users,  load average: 13.13, 16.64, 18.10
+first build wall 119795 ms rc=0
+warm rerun wall 879 ms
+scoreboard rc=0 scoreboard: STORED GEOMEAN VS÷JVM ×212.8 · engine native · 3 rows · 3 processes a side · answers 3/3 scoreboard: GEOMEAN VS÷JVM ×8.2 · engine native · 31 rows · 3 processes a side · answers 31/31 
+cache 575M objs 1126 thin 1126
+== base-2 2026-12-06 13:10:01 EST vs-aot 45e03aa3fca4  13:10:01 up 3 days,  5:39,  0 users,  load average: 10.58, 14.15, 16.78
+first build wall 86812 ms rc=0
+warm rerun wall 1025 ms
+scoreboard rc=0 scoreboard: STORED GEOMEAN VS÷JVM ×270.8 · engine native · 3 rows · 3 processes a side · answers 3/3 scoreboard: GEOMEAN VS÷JVM ×10.7 · engine native · 31 rows · 3 processes a side · answers 31/31 
+cache 551M objs 563 thin 0
+== thin-2 2026-12-06 13:14:27 EST vs-aot bc110b5743ba  13:14:27 up 3 days,  5:43,  0 users,  load average: 5.90, 9.80, 14.33
+first build wall 117117 ms rc=0
+warm rerun wall 919 ms
+scoreboard rc=0 scoreboard: STORED GEOMEAN VS÷JVM ×221.8 · engine native · 3 rows · 3 processes a side · answers 3/3 scoreboard: GEOMEAN VS÷JVM ×6.0 · engine native · 31 rows · 3 processes a side · answers 31/31 
+cache 575M objs 1126 thin 1126
+== done 2026-12-06 13:20:02 EST
