@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 11:18 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 (§7); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 11:18 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -695,6 +695,40 @@ image *is* the dev image's content, unpacked. S1's table (§9) prices each.
 
 So DESIGN.md:12's "no runtime compile" holds in request and DO handlers, which is where a delta arrives. But **startup may compile bytes that are already in the bundle** (a `data` module). That opens one more option besides the four in DESIGN §3: ship the delta records as bundle `data` modules and compile them at isolate start. That still needs a redeploy for each delta, so it's not "delta without rebuilding the bundle". It does avoid re-linking. Production Cloudflare's startup policy may differ from local workerd: NOT VERIFIED.
 The IR question is settled by `work/ir-archaeology.md` §0 and §3: VS's IR (`src/vs/ir.vs`) is a tree IR that was never meant to be interpreted. The register-bytecode candidate is ModI over a record's `fn.wasm` (`emit-c/spike/modc/ModI.java`, `aot/vs-interp.c`), and it is native-only today. M1 (hand-written WAT: AOT vs br_table register loop vs call_indirect closure tree) is next.
+
+*workerd M1: the two no-compile dispatch shapes against AOT, hand-written WAT (2026-12-06 11:17–11:18 ET, load1 1.7; VERIFIED). Files in `docs/image-runner/wd-m1/`.*
+The three modules are bundled `wasm` modules, so nothing is compiled at run time:
+- **aot.wasm** (125 B): fib and the sum loop as plain wasm.
+- **reg.wasm** (456 B), register bytecode:
+  - 4-word instructions with the destination first;
+  - 8 i32 registers per 32 B frame in linear memory;
+  - one `br_table` dispatch loop;
+  - CALL recurses into the loop on the wasm stack (ModI's shape, without its superinstructions).
+- **clo.wasm** (422 B), closure tree:
+  - 16 B nodes, each `[handler, a, b, c]`;
+  - each node runs by `call_indirect` to one of 10 precompiled handlers, `(node, fp) → i32`;
+  - generic nodes, no specialization.
+
+Every run is answer-checked: fib(30) = 832040 over 2,692,537 calls; sum = 536346624 over 2^20 elements. Each figure below is the median of 5 requests, with the ping wall subtracted.
+In this workerd, `performance.now()` inside the handler agreed with the outside wall to within 1 ms.
+
+| shape | fib, ns/call: Worker / DO / Node 24 | sum, ns/el: Worker / DO / Node 24 | vs AOT (Worker, fib / sum) |
+| --- | --- | --- | --- |
+| AOT (bundled) | 1.02 / 0.96 / 1.16 | 0.62 / 0.52 / 0.40 | 1× |
+| register bytecode (`br_table`) | 7.40 / 7.59 / 6.10 | 7.35 / 8.25 / 5.80 | **7.3× / 12×** |
+| closure tree (`call_indirect`) | 24.4 / 25.2 / 23.0 | 37.7 / 37.5 / 32.3 | **24× / 61×** |
+
+Startup and memory:
+- workerd first answer: 82 ms from spawn. The DO's first answer took 2.4 ms after that.
+- workerd process VmHWM: 77 MB after start, 83 MB at the end, with all three modules at 8 MiB linear memory each. That is the whole process; it is not an isolate heap figure.
+
+Closure compilation, the tradeoffs:
+- In this naive form it is 3–5× slower than the register loop. Each node costs a `call_indirect` plus a wasm call frame. The sum's inner loop runs about 7 nodes per element, and fib about 9 per call.
+- Where it can win: specialized nodes (`add(get, const)` as one handler), superinstruction fusion, and handlers that keep values in wasm locals rather than frame memory. The register loop's version of the same fusion is ModI's own (STATUS.md:1660–1700, cited in `work/ir-archaeology.md` §3.1).
+- The register loop's dispatch costs about 1 ns per instruction here: the sum loop is 6 instructions/element at 7.35 ns.
+- Either shape has to be built from a record's wasm at run time by a translator running in-module. The translator is ModI (Java), so it would need porting or a TeaVM build to wasm. None exists (`work/ir-archaeology.md` §3.1).
+- Endive's own stack interpreter is about 13× its AOT on the JVM (archaeology §3.2). An endive-on-TeaVM interpreter running in workerd: NOT RUN (no wasm build of endive's interpreter on the box).
+- M2 (one real record translated with ModI and run in this loop) is next.
 
 **Leg 3 (S6), 2026-12-05 22:49–22:56 ET, tree 5143e6f5847, load1 1.3–2.8 at every start; logs
 `~/workspace/image-runner-spike/logs/l3-*.log`; outputs in `work/`, never the tree.**
