@@ -24,7 +24,6 @@
             [cohost.memory :as memory]
             [cohost.thread :as thread]
             [cohost.http :as http]
-            [cohost.sql :as sql]
             [cohost.io :as io]
             [cohost.unicode-ranges :as unicode]
             [cohost.hosts.auto]
@@ -3105,82 +3104,13 @@
                                                 :cohost.io/socket (fn [s] (io/socket-local-port s))}))
 (def -getPort (http-member "getPort" {:cohost.io/socket (fn [s] (io/socket-port s))}))
 (def -isClosed (http-member "isClosed" {:cohost.io/server-socket (fn [s] (io/server-closed? s))
-                                        :cohost.io/socket (fn [s] (io/socket-closed? s))
-                                        :cohost.sql/connection sql/connection-closed?
-                                        :cohost.sql/statement sql/statement-closed?
-                                        :cohost.sql/result-set sql/rs-closed?}))
+                                        :cohost.io/socket (fn [s] (io/socket-closed? s))}))
 (def -getErrorStream (http-member "getErrorStream" {:cohost.http/connection http/conn-error-stream}))
 (def -getHeaderField (http-member "getHeaderField" {:cohost.http/connection http/conn-header-field}))
 (def -getHeaderFields (http-member "getHeaderFields" {:cohost.http/connection (fn [c] (:headers (http/conn-response c)))}))
 (def -getContentType (http-member "getContentType" {:cohost.http/connection (fn [c] (http/conn-header-field c "content-type"))}))
 (def -getContentLength (http-member "getContentLength" {:cohost.http/connection (fn [c] (if-let [v (http/conn-header-field c "content-length")] (host/parse-long* v) -1))}))
-(def -getURL (http-member "getURL" {:cohost.http/connection (fn [c] (:url c))
-                                    :cohost.sql/db-meta sql/db-url}))
-
-;; ---------------------------------------------------------------------------
-;; java.sql (cohost.sql): DriverManager, Connection, Statement / PreparedStatement, ResultSet, ResultSetMetaData and
-;; DatabaseMetaData over the host's SQL leaf (the adapter's :sql-exec; ValueScript: vs.host/sql-exec). Where the leaf
-;; is absent, DriverManager is the host's own class (http-ctor's fallback) and a member of a non-layer target is the
-;; target's own (http-member's).
-(def DriverManager-getConnection
-  (fn [& args]
-    (if (sql/available?)
-      (apply sql/get-connection args)
-      (if-let [h (host/native-static 'java.sql.DriverManager "getConnection")]
-        (apply h args)
-        (http-unsupported "java.sql.DriverManager/getConnection")))))
-(def -prepareStatement (http-member "prepareStatement" {:cohost.sql/connection sql/prepare-statement}))
-(def -createStatement (http-member "createStatement" {:cohost.sql/connection sql/create-statement}))
-(def -setAutoCommit (http-member "setAutoCommit" {:cohost.sql/connection sql/set-auto-commit!}))
-(def -getAutoCommit (http-member "getAutoCommit" {:cohost.sql/connection sql/auto-commit?}))
-(def -commit (http-member "commit" {:cohost.sql/connection sql/commit!}))
-(def -rollback (http-member "rollback" {:cohost.sql/connection sql/rollback!}))
-(def -setReadOnly (http-member "setReadOnly" {:cohost.sql/connection sql/set-read-only!}))
-(def -isReadOnly (http-member "isReadOnly" {:cohost.sql/connection sql/read-only?}))
-(def -getMetaData (http-member "getMetaData" {:cohost.sql/connection sql/db-meta
-                                              :cohost.sql/result-set sql/rs-meta}))
-(def -getDatabaseProductName (http-member "getDatabaseProductName" {:cohost.sql/db-meta sql/db-product-name}))
-(def -getConnection (http-member "getConnection" {:cohost.sql/statement sql/statement-connection
-                                                  :cohost.sql/db-meta (fn [m] (:connection m))}))
-(defn- sql-setter [m] (http-member m {:cohost.sql/statement sql/set-param!}))
-(def -setObject (sql-setter "setObject"))
-(def -setString (sql-setter "setString"))
-(def -setLong (sql-setter "setLong"))
-(def -setInt (sql-setter "setInt"))
-(def -setShort (sql-setter "setShort"))
-(def -setDouble (sql-setter "setDouble"))
-(def -setFloat (sql-setter "setFloat"))
-(def -setBoolean (sql-setter "setBoolean"))
-(def -setBigDecimal (sql-setter "setBigDecimal"))
-(def -setBytes (sql-setter "setBytes"))
-(def -setNull (http-member "setNull" {:cohost.sql/statement (fn [s i & _] (sql/set-param! s i nil))}))
-(def -clearParameters (http-member "clearParameters" {:cohost.sql/statement sql/clear-params!}))
-(def -executeQuery (http-member "executeQuery" {:cohost.sql/statement sql/execute-query!}))
-(def -executeUpdate (http-member "executeUpdate" {:cohost.sql/statement sql/execute-update!}))
-(def -executeLargeUpdate (http-member "executeLargeUpdate" {:cohost.sql/statement sql/execute-update!}))
-(def -getResultSet (http-member "getResultSet" {:cohost.sql/statement sql/result-set-of}))
-(def -getUpdateCount (http-member "getUpdateCount" {:cohost.sql/statement sql/update-count}))
-(def -getLargeUpdateCount (http-member "getLargeUpdateCount" {:cohost.sql/statement sql/update-count}))
-(def -getMoreResults (http-member "getMoreResults" {:cohost.sql/statement sql/more-results!}))
-(def -getGeneratedKeys (http-member "getGeneratedKeys" {:cohost.sql/statement sql/generated-keys}))
-(def -addBatch (http-member "addBatch" {:cohost.sql/statement sql/add-batch!}))
-(def -executeBatch (http-member "executeBatch" {:cohost.sql/statement sql/execute-batch!}))
-(def -executeLargeBatch (http-member "executeLargeBatch" {:cohost.sql/statement sql/execute-batch!}))
-(def -getObject (http-member "getObject" {:cohost.sql/result-set (fn [rs c & _] (sql/rs-get rs c))}))
-(def -getLong (http-member "getLong" {:cohost.sql/result-set sql/rs-get-long}))
-(def -getInt (http-member "getInt" {:cohost.sql/result-set sql/rs-get-long}))
-(def -getDouble (http-member "getDouble" {:cohost.sql/result-set sql/rs-get-double}))
-(def -getBoolean (http-member "getBoolean" {:cohost.sql/result-set sql/rs-get-boolean}))
-(def -wasNull (http-member "wasNull" {:cohost.sql/result-set sql/rs-was-null?}))
-(def -findColumn (http-member "findColumn" {:cohost.sql/result-set sql/rs-find-column}))
-(def -getRow (http-member "getRow" {:cohost.sql/result-set sql/rs-row}))
-(def -getStatement (http-member "getStatement" {:cohost.sql/result-set (fn [rs] (:statement rs))}))
-(def -getColumnCount (http-member "getColumnCount" {:cohost.sql/rs-meta sql/meta-column-count}))
-(def -getColumnLabel (http-member "getColumnLabel" {:cohost.sql/rs-meta sql/meta-column-label}))
-(def -getColumnName (http-member "getColumnName" {:cohost.sql/rs-meta sql/meta-column-label}))
-(def -getTableName (http-member "getTableName" {:cohost.sql/rs-meta sql/meta-table-name}))
-(def -getColumnType (http-member "getColumnType" {:cohost.sql/rs-meta sql/meta-column-type}))
-(def -getColumnTypeName (http-member "getColumnTypeName" {:cohost.sql/rs-meta sql/meta-column-type-name}))
+(def -getURL (http-member "getURL" {:cohost.http/connection (fn [c] (:url c))}))
 
 ;; StringBuilder() / (int capacity) / (CharSequence s); StringBuffer is the same here
 (def new-StringBuilder (fn ([] (h-string-builder))
@@ -3973,7 +3903,7 @@
 ;; instance methods: `(.m target args)` -> `(-m target args)`
 
 (def -first first)
-(def -next (fn [x] (cond (sql/result-set? x) (sql/rs-next! x) (host/iter? x) (host/iter-next! x) :else (next x))))
+(def -next (fn [x] (if (host/iter? x) (host/iter-next! x) (next x))))
 (def -hasNext host/iter-has-next?)
 (def -more rest)
 ;; (.seq coll) and Sorted.seq(ascending): subseq/rsubseq walk either way
@@ -4319,9 +4249,9 @@
 (def -submit (fn [x f] (if (thread/executor-value? x)
                          (thread/submit-future x f)
                          (throw (host/ex* 'java.lang.ClassCastException (str "class " (class-of x) " cannot be cast to class java.util.concurrent.ExecutorService"))))))
-(def -execute (fn [x & args] (cond (sql/statement? x) (apply sql/execute! x args)
-                          (thread/executor-value? x) (let [f (first args)] (thread/submit! x (fn [] (f))) nil)
-                          :else (throw (host/ex* 'java.lang.ClassCastException (str "class " (class-of x) " cannot be cast to class java.util.concurrent.ExecutorService"))))))
+(def -execute (fn [x f] (if (thread/executor-value? x)
+                          (do (thread/submit! x (fn [] (f))) nil)
+                          (throw (host/ex* 'java.lang.ClassCastException (str "class " (class-of x) " cannot be cast to class java.util.concurrent.ExecutorService"))))))
 (def -shutdown (fn [x] (if (thread/executor-value? x)
                          (do (thread/shutdown-executor! x) nil)
                          (throw (host/ex* 'java.lang.ClassCastException (str "class " (class-of x) " cannot be cast to class java.util.concurrent.ExecutorService"))))))
@@ -4605,8 +4535,7 @@
     (fn [x] (if (vector? x) (nth x 3) (own x)))))
 (def -setLineNumber (http-member "setLineNumber" {:cohost.io/pushback-reader io/set-line-number!}))
 (def -captureString (http-member "captureString" {:cohost.io/pushback-reader io/capture-string!}))
-(def -getString (http-member "getString" {:cohost.io/pushback-reader io/captured-string
-                                          :cohost.sql/result-set sql/rs-get-string}))
+(def -getString (http-member "getString" {:cohost.io/pushback-reader io/captured-string}))
 (def -fillInStackTrace (fn [e] e))
 (def -printStackTrace (fn [e] (println (str e))))
 (def -getClass class-of)
@@ -4736,9 +4665,6 @@
                                    w))))
 ;; a value of Eve's HTTP layer has nothing to release
 (def -close (fn [x] (cond (io/server-socket-value? x) (io/server-close! x)
-                          (sql/connection? x) (sql/connection-close! x)
-                          (sql/statement? x) (sql/statement-close! x)
-                          (sql/result-set? x) (sql/rs-close! x)
                           (io/socket-value? x) (io/socket-close! x)
                           (http/value? x) nil
                           (io/reader-value? x) (io/close-reader! x)
