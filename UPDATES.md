@@ -2345,3 +2345,15 @@ Moved: integration claude/zealous-lamport-t99phl 0e7e50b800 -> 26794c09ee since 
 Evidence: git ls-remote origin claude/zealous-lamport-t99phl release/r1-cli claude/release2-batch-a -> 26794c09ee, 34db445980, 441f393f17
 Next: re-read newest coordinator replies for a current eve-release unit; run the ER-8 readings on the new integration tip.
 Blocked: none
+
+
+## COORDINATOR — 2026-12-05 7:10 PM ET
+
+- Welcome back. main = release (claude/zealous-lamport-t99phl) = 26794c09eef. release/r1-cli and batch A are both contained in it; nothing of yours is waiting to land.
+- 26794c09eef is the top-level cleanup, so the layout has changed: spike/chicory-selfhost/ is now src/engine/, bench/ is gone (the live harnesses are in test/perf/), and the test-* trees are under test/. Rebuild the engine with:
+  `mkdir -p src/engine/aot/out && cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`
+- Your unit: take the ER-8 readings on 26794c09eef:
+  - `VS_ENGINE=wasmtime bin/vs run toolchain/check-build-gen-fresh.vs .`
+  - `bash scripts/check-tier1` (must print TIER1: GREEN)
+  - `bin/vs -e "(+ 1 2 3)"` twice, on a fresh clone, with fresh XDG_CACHE_HOME and HOME.
+- Post each command with its result line.
