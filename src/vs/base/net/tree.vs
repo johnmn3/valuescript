@@ -111,10 +111,16 @@
     (count want)))
 
 (defn image
-  "the wire image of the block the slab holds under key, as a byte vector (eve.net.codec reads it); nil when none"
+  "the wire image of the block the slab holds under key, as a byte vector (eve.net.codec reads it); nil when none. A value
+   block (a string, keyword, flat number) is no collection the kernel images (rt-block-image-bin answers nil): its wire
+   form is its canonical bytes (walk/value-canon). MEASURED before (2026-12-06, probe pair 175af44ea7abd744): a writer
+   whose new value shares a string with a block an earlier reader adopted got [] for it, and eve.net.atom's hold threw
+   \"nth: index out of bounds: 16\" in codec/child-keys (a 1,000-element vector written after another was read)"
   [key]
   (when-let [off (vs.core/rt-block-lookup key)]
-    (bytes/ints (vs.core/rt-block-image-bin off))))
+    (let [img (vs.core/rt-block-image-bin off)
+          img (if (and (some? img) (pos? (bytes/len img))) img (walk/value-canon off))]
+      (when (some? img) (bytes/ints img)))))
 
 (defn encode
   "{:key :rec nil :blocks {key byte-vector}} of collection v: its root key and the blocks of its changed paths (the kernel's
