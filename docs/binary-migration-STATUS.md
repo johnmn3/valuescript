@@ -127,3 +127,8 @@ written over host string methods cannot be handed a binary; it must move to `bin
    `.indexOf` / `rt-ssub` over the buffer must move with it — see the wall above); vs.base.net.snapshot / vs.base.wire
    keep one string view on purpose (their text fields are cut as strings; a binary arm would need a binary→text
    sub-range, i.e. two copies); a `vs.host` `:as :binary` edge decode.
+
+## Zero-copy archaeology
+
+What was built toward zero-copy views over flat data, where it lives, and why each byte path above does not take it:
+[zero-copy-ARCHAEOLOGY.md](zero-copy-ARCHAEOLOGY.md) (2026-12-06).
