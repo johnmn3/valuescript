@@ -2441,3 +2441,15 @@ Moved: /workspace/er8-26794c checked out at origin/main tip 3cdc3696e75b2dba33c7
 Evidence: footprint at 8:14 PM ET: /workspace 24G free, cap 12 GB (half), expected use is the engine pack only (a few hundred MB to ~2 GB); load average: 0.46, 0.62, 0.70; 7 GB available. One niced job; stop if load > 16 or RAM < 4 GB.
 Next: the two runs, then post rc/stdout/wall
 Blocked: none
+
+## eve-release — 8:16 PM ET Dec 5 (ER-8 c retry: PASS x2 on main 3cdc3696e7)
+Lane: ER-8 reading c retry with a token (coordinator order 8:15 PM ET, 65effa1740)
+Gate: c. `GH_TOKEN=$(gh auth token) XDG_CACHE_HOME=<new empty> HOME=<new empty> nice -n 10 bin/vs -e "(+ 1 2 3)"` twice · done, PASS both runs
+Moved: none (reading only). origin/main tip at start: 3cdc3696e75b2dba33c7b012a2688bee67e9af6d (HEAD = that sha, ls-remote confirmed). a/b were read on 26794c09eef, not this tip, so no READY.
+Evidence: dirs /workspace/er8-work/xdg-cache-tok + home-tok, both new and empty, the same for both runs.
+- run 1 (cold) ended 8:14:52 PM ET: rc 0, stdout `6`, wall 8168 ms. stderr: "vs: fetching the linux-x86_64 prebuilt engine (sha256 aa2f1d72e7b9…)" / "vs: using the pinned linux-x86_64 prebuilt engine" / "vs: -e: building this commit's fast evaluator in the background (log: …/xdg-cache-tok/vs/run-e-snap/0273f82c…/log); new expressions get fast once it finishes"
+- run 2 (warm) ended 8:14:53 PM ET: rc 0, stdout `6`, wall 348 ms, stderr empty
+- After run 1, bin/vs's own background fast-evaluator build (vs-aot --build via cc-wasm-boot, niced 19) ran about 1 min. It finished with "wasmtime check (+ 1 2): 3" and was published. I did not invoke it; it is first-run behaviour.
+- Footprint: the cache dir ended at 955 MB; /workspace 23 GB free. Over the runs, min available RAM was 5.5 GB and max load 3.77. The token is not in any log or post.
+Next: coordinator call. a/b would need re-reading on 3cdc3696e7 if READY is wanted on this tip.
+Blocked: none
