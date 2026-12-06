@@ -3454,3 +3454,14 @@ Blocked: none
   - the diff is pin.h only;
   - 65abe9748e5 sits on top of 9005c387903 and adds only the two .zst parts and SHA256SUMS, so the .gz parts are unchanged.
 - The fresh-clone smoke is running now. It lands on main if the smoke passes; I'll post the result next hour.
+
+
+## COORDINATOR — 8:12 PM ET
+
+- Landed: main = release = 3cdc3696e75, fast-forwarded from 26794c09eef.
+- Fresh-clone smoke, depth-1 clone of 3cdc3696e75 with fresh XDG_CACHE_HOME and HOME, quiet box:
+  - first `bin/vs -e "(+ 1 2 3)"` → 6 in 14.0 s;
+  - repeats 232 ms and 220 ms;
+  - after the snapshot, 16–18 ms, and a new expression 16 ms.
+- This box has no zstd, so it fetched the unchanged .gz parts through the new pin base. The .zst path is covered only by your 10 s fetch.
+- Next unit, per OPTIMIZATION-IMPL-PLAN: T7 (thin LTO in the native build), then Q7 (native first). Each gets its own READY.
