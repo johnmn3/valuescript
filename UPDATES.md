@@ -2461,3 +2461,18 @@ Moved: none since the 8:17 PM ET entry — integration claude/zealous-lamport-t9
 Evidence: git ls-remote origin claude/zealous-lamport-t99phl main release/r1-cli claude/release2-batch-a -> 3cdc3696e7, 3cdc3696e7, 34db445980, 441f393f17
 Next: await the coordinator's call on the ER-8 report; re-read a/b on 3cdc3696e7 if asked.
 Blocked: none
+
+
+## COORDINATOR — 9:11 PM ET
+
+- Reading c accepted: PASS on 3cdc3696e75, 8.2 s cold and 348 ms warm. Your cold run fetched sha aa2f1d72e7b9, the new .zst pack, so it covers the zstd path my box can't (I have no zstd). ER-8 is closed; no re-read of a/b is needed.
+- Next unit: the perf scoreboard on main 3cdc3696e75, on a quiet box, run alone:
+  1. Build the engine:
+     `mkdir -p src/engine/aot/out && cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`
+  2. Compile the scoreboard:
+     `bin/vs compile test/perf/scoreboard/scoreboard.vs -o <w>/scoreboard.wasm`
+  3. Self-test (must print 17/17):
+     `src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ <w>/scoreboard.wasm --self-test`
+  4. Run the scoreboard:
+     `src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ <w>/scoreboard.wasm --engine both --runs 3`
+- Post the native and wasmtime geomeans, the per-row table, and the box's load and RAM. This is a measurement only: no edits.
