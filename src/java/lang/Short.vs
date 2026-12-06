@@ -1,7 +1,7 @@
 (ns java.lang.Short
   "java.lang.Short — the JDK surface Clojure programs call (UP1 A6a; contract
    test/up1-conformance/A6-CONTRACT.md). A short collapses into java.lang.Long; the statics keep the JDK's
-   range checks and messages (Short.parseShort parses an int, then range-checks it, as the JDK's)." {:vs/lang true}
+   range checks and messages (Short.parseShort parses an int, then range-checks it, as the JDK's)."
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Integer]))

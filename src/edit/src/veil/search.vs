@@ -4,9 +4,10 @@
    SearchCursor walks the document text matching literal strings or
    regexes. SearchState tracks active query and match highlights.
 
-   Phase 10 of the Veil code editor." {:vs/lang true}
+   Phase 10 of the Veil code editor."
   (:require [veil.text :as t]
-            [veil.rangeset :as rs]))
+            [veil.rangeset :as rs])
+  (:refer-clojure :exclude [aget]))
 
 ;; ── Search cursor ──────────────────────────────────────────────────
 
@@ -17,10 +18,10 @@
   (if (or (nil? query) (= "" query))
     []
     (let [text (t/text->string doc)
-          qlen (count query)]
+          qlen (.-length query)]
       (loop [start 0 matches []]
-        (let [idx (.indexOf text query start)]
-          (if (= -1 idx)
+        (let [idx (__vs-rt-str-find text query start)]
+          (if (nil? idx)
             matches
             (recur (+ idx 1)
                    (conj matches {:from idx :to (+ idx qlen)}))))))))
@@ -73,10 +74,10 @@
         ;; Case-insensitive: lowercase both
         (let [doc-str (.toLowerCase (t/text->string doc))
               q-lower (.toLowerCase text)
-              qlen (count q-lower)]
+              qlen (.-length q-lower)]
           (loop [start 0 matches []]
-            (let [idx (.indexOf doc-str q-lower start)]
-              (if (= -1 idx)
+            (let [idx (__vs-rt-str-find doc-str q-lower start)]
+              (if (nil? idx)
                 matches
                 (recur (+ idx 1)
                        (conj matches {:from idx :to (+ idx qlen)}))))))))))

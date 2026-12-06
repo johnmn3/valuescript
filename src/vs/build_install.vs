@@ -26,7 +26,7 @@
    refuses with ex-info naming the allowed set.
 
    Pure: no host call, no session. The session driver (vs.toolchain.link-latency-run's reload mode) sends the requests
-   this namespace plans. New namespace: no records (W0-B)." {:vs/lang true}
+   this namespace plans. New namespace: no records (W0-B)."
   (:require [clojure.string :as str]
             [vs.build-engine :as eng]))
 

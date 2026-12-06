@@ -9,7 +9,7 @@
    java.util.concurrent.ExecutionException whose cause is the task's throwable (CancellationException when cancelled;
    TimeoutException when a timed get ran out). :vs-deref is the thunk a core deref of a Future
    would call (`(deref fut)` / `@fut` — core deref serves atoms, volatiles and delays only at this commit; see
-   A6c-REPORT.md)." {:vs/lang true}
+   A6c-REPORT.md)."
   (:require [vs.interop :as i]
             [Thread :as arm]
             [java.util.concurrent.ExecutionException]

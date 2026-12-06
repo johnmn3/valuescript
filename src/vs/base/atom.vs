@@ -44,11 +44,12 @@
    its own new root, and frees at once what the attempt allocated that no holder took (free-unheld!); a block at 0
    waits on this participant's zero queue until no ACTIVE, non-stale worker slot is pinned at or below its epoch
    (eve.tally/flush!). A value an eve process shares between atoms is freed only when its last holder lets it go,
-   whichever participant drops it." {:vs/lang true}
-  (:require [vs.base.region :as vm]
+   whichever participant drops it."
+  (:require [System :as System] [Thread :as Thread] [vs.base.region :as vm]
             [eve.tally :as tally]
             [eve.deftype-proto.alloc :as alloc]
-            [eve.slab-io :as slab]))
+            [eve.slab-io :as slab])
+  (:refer-clojure :exclude [aset]))
 
 ;; ── layout constants (eve deftype_proto/data.cljc, alloc.cljc, coalesc.cljc, atom.cljc) ──────────────────────
 
@@ -102,6 +103,19 @@
 (def ^:private MAX_SWAP_RETRIES 1000)
 
 ;; ── 32-bit arithmetic, as eve's portable helpers compute it (hamt_util.cljc) ─────────────────────────────────
+;; The bit operations here are 64-bit (Clojure's), so every 32-bit step says so: s32 is the signed int32 an i32 word
+;; holds, ushr32 is >>> on the 32-bit pattern. Hashes, bitmaps and slab offsets are kept as signed int32s, the values
+;; mmap/i32 reads back and the ones the eve formats pin.
+
+(defn- s32
+  "x's low 32 bits as a signed int32."
+  [x]
+  (let [m (bit-and x 0xffffffff)] (if (>= m 2147483648) (- m 4294967296) m)))
+
+(defn- ushr32
+  "x's 32-bit pattern shifted right n bits, zero-filled (>>> of an int32)."
+  [x n]
+  (unsigned-bit-shift-right (bit-and x 0xffffffff) n))
 
 (defn imul
   "Math.imul: the low 32 bits of a * b, signed."
@@ -110,9 +124,9 @@
         al (bit-and a 65535)
         bh (bit-and (unsigned-bit-shift-right b 16) 65535)
         bl (bit-and b 65535)]
-    (bit-or (+ (* al bl) (bit-shift-left (+ (* ah bl) (* al bh)) 16)) 0)))
+    (s32 (+ (* al bl) (bit-shift-left (+ (* ah bl) (* al bh)) 16)))))
 
-(defn- rotl [x r] (bit-or (bit-shift-left x r) (unsigned-bit-shift-right x (- 32 r))))
+(defn- rotl [x r] (s32 (bit-or (bit-shift-left x r) (ushr32 x (- 32 r)))))
 
 (defn- mix-k [k] (imul (rotl (imul k -862048943) 15) 461845907))   ;; 0xcc9e2d51 0x1b873593
 
@@ -121,7 +135,7 @@
     (loop [i 0 h 0]
       (if (< i nb)
         (let [h1 (bit-xor h (mix-k (mmap/i32 (+ a (* i 4)))))]
-          (recur (inc i) (bit-or (+ (imul (rotl h1 13) 5) -430675100) 0)))   ;; 0xe6546b64
+          (recur (inc i) (s32 (+ (imul (rotl h1 13) 5) -430675100))))   ;; 0xe6546b64
         h))))
 
 (defn- mm3-tail [a n]
@@ -134,11 +148,11 @@
 
 (defn- mm3-fmix [h n]
   (let [h1 (bit-xor h n)
-        h2 (bit-xor h1 (unsigned-bit-shift-right h1 16))
+        h2 (bit-xor h1 (ushr32 h1 16))
         h3 (imul h2 -2048144789)                                          ;; 0x85ebca6b
-        h4 (bit-xor h3 (unsigned-bit-shift-right h3 13))
+        h4 (bit-xor h3 (ushr32 h3 13))
         h5 (imul h4 -1028477387)]                                         ;; 0xc2b2ae35
-    (bit-or (bit-xor h5 (unsigned-bit-shift-right h5 16)) 0)))
+    (s32 (bit-xor h5 (ushr32 h5 16)))))
 
 (defn murmur3
   "Murmur3_x86_32, seed 0, of the n bytes at address a — eve's portable-hash-bytes, the HAMT's navigation hash."
@@ -148,20 +162,21 @@
     (mm3-fmix h1 n)))
 
 (defn- popcount [n]
-  (let [n1 (- n (bit-and (unsigned-bit-shift-right n 1) 1431655765))
+  (let [n (bit-and n 0xffffffff)
+        n1 (- n (bit-and (unsigned-bit-shift-right n 1) 1431655765))
         n2 (+ (bit-and n1 858993459) (bit-and (unsigned-bit-shift-right n1 2) 858993459))
         n3 (bit-and (+ n2 (unsigned-bit-shift-right n2 4)) 252645135)]
-    (unsigned-bit-shift-right (imul n3 16843009) 24)))
+    (ushr32 (imul n3 16843009) 24)))
 
 (defn mask-hash
   "The 5-bit trie index of hash kh at `shift`: bits [shift, shift+5) of its 32-bit pattern, so shift 30 reads two
-   bits (eve FORMAT-DECISIONS §6). The 32-bit bit rows this namespace compiles under give that pattern directly; under
-   64-bit longs a negative hash would read its sign extension at shift 30 (slot 30/31 for eve's 2/3) — the rows in
-   eve_disk_test.vs hold it to eve's."
+   bits (eve FORMAT-DECISIONS §6). The hash is masked to its 32-bit pattern first: under 64-bit longs a negative hash
+   would read its sign extension at shift 30 (slot 30/31 for eve's 2/3) — the rows in eve_disk_test.vs hold it to
+   eve's."
   [kh shift]
-  (bit-and (unsigned-bit-shift-right kh shift) 31))
+  (bit-and (ushr32 kh shift) 31))
 
-(defn- bitpos [kh shift] (bit-shift-left 1 (mask-hash kh shift)))
+(defn- bitpos [kh shift] (s32 (bit-shift-left 1 (mask-hash kh shift))))
 (defn- has-bit? [bm bit] (not= 0 (bit-and bm bit)))
 
 (defn node-bit
@@ -173,16 +188,16 @@
   [dbm nbm kh shift]
   (let [bit (bitpos kh shift)]
     (if (and (= shift 30) (neg? kh) (not (has-bit? dbm bit)) (not (has-bit? nbm bit)))
-      (let [old (bit-shift-left bit 28)] (if (or (has-bit? dbm old) (has-bit? nbm old)) old bit))
+      (let [old (s32 (bit-shift-left bit 28))] (if (or (has-bit? dbm old) (has-bit? nbm old)) old bit))
       bit)))
 (defn- get-index [bm bit] (popcount (bit-and bm (- bit 1))))
-(defn- u32 [x] (unsigned-bit-shift-right x 0))
+(defn- u32 [x] (bit-and x 0xffffffff))
 
 ;; ── slab-qualified offsets: [class:3 | block:29] ────────────────────────────────────────────────────────────────
 
-(defn- so-class [so] (unsigned-bit-shift-right so 29))
+(defn- so-class [so] (ushr32 so 29))
 (defn- so-block [so] (bit-and so BLOCK_MASK))
-(defn- encode-so [ci blk] (bit-or (bit-shift-left ci 29) (bit-and blk BLOCK_MASK)))
+(defn- encode-so [ci blk] (s32 (bit-or (bit-shift-left ci 29) (bit-and blk BLOCK_MASK))))
 
 (defn- blk
   "The address of the block a slab-qualified offset names."
@@ -287,7 +302,7 @@
 
 (defn- bm-alloc-cas! [bm idx]
   (let [a (+ bm (* 4 (unsigned-bit-shift-right idx 5)))
-        mask (bit-shift-left 1 (bit-and idx 31))]
+        mask (s32 (bit-shift-left 1 (bit-and idx 31)))]
     (loop [spin 0]
       (let [old (mmap/load-i32 a)]
         (if (not= 0 (bit-and old mask))
@@ -536,9 +551,9 @@
   [v]
   (and (not (sorted? v)) (uuid? v)))
 
-;; The numbers past a fixed width, over the language's number rows: this is a vs.* namespace, where `+ * quot mod <`
-;; are the language's own fixed-width rows, so every BigInt / Ratio / BigDecimal step names its vs.core/num-* row (the
-;; rows a user namespace's `+' *' quot mod numerator …` route to — analyzer.vs num-core-name). A number's kind is
+;; The numbers past a fixed width, over the language's number rows: every BigInt / Ratio / BigDecimal step names its
+;; vs.core/num-* row (the rows a user namespace's `+' *' quot mod numerator …` route to — analyzer.vs num-core-name),
+;; written when this was a language namespace, whose `+ * quot mod <` were fixed-width rows. A number's kind is
 ;; vs.core/rt-nkind: 0 Long · 1 Double · 2 BigInt · 3 Ratio · 4 BigDecimal.
 (defn- nkind [v] (if (number? v) (vs.core/rt-nkind v) -1))
 
@@ -646,7 +661,7 @@
     (char? v) (let [a (scratch-alloc! d 5) c (int v)]
                 (put-hdr! a 20) (mmap/u8! (+ a 3) (bit-and c 255)) (mmap/u8! (+ a 4) (bit-shift-right c 8)) [a 5])
     ;; a Double vs a Long by the number's kind (vs.core/num-float? / num-int?, what a user namespace's double? and
-    ;; int? compile to): in a vs.* namespace double? is "not an int32" (analyzer text-chars-ns?), true of 4294967296123
+    ;; int? compile to; a language namespace's double? was "not an int32", true of 4294967296123)
     (vs.core/num-float? v) (let [a (scratch-alloc! d 11)] (put-hdr! a 4) (mmap/f64! (+ a 3) v) [a 11])
     (= 3 (nkind v)) (enc-big d 23 [(twos (vs.core/num-numerator v)) (twos (vs.core/num-denominator v))])
     (= 4 (nkind v)) (let [[u sc] (bigdec-parts v)] (enc-big d 24 [sc (twos u)]))
@@ -863,7 +878,7 @@
     (loop [is idxs dbm 0 nbm 0 kids [] inl []]
       (if (empty? is)
         (write-bitmap-node! ctx dbm nbm kids inl)
-        (let [i (first is) g (get groups i) bit (bit-shift-left 1 i)]
+        (let [i (first is) g (get groups i) bit (s32 (bit-shift-left 1 i))]
           (if (= 1 (count g))
             (recur (rest is) (bit-or dbm bit) nbm kids (conj inl (first g)))
             (let [h0 (first (first g))
@@ -1033,7 +1048,7 @@
     (loop [is idxs dbm 0 nbm 0 kids [] inl []]
       (if (empty? is)
         (write-set-bitmap-node! ctx dbm nbm kids inl)
-        (let [i (first is) g (get groups i) bit (bit-shift-left 1 i)]
+        (let [i (first is) g (get groups i) bit (s32 (bit-shift-left 1 i))]
           (if (= 1 (count g))
             (recur (rest is) (bit-or dbm bit) nbm kids (conj inl (first g)))
             (recur (rest is) dbm (bit-or nbm bit)
@@ -1201,8 +1216,8 @@
 (defn- ws-addr [d slot f] (root-addr d (+ WORKERS_START (* slot WORKER_SIZE) f)))
 
 (defn- write-heartbeat! [d slot]
-  (let [now (System/currentTimeMillis)]
-    (mmap/store-i32! (ws-addr d slot 8) (bit-or now 0))
+  (let [now (long (System/currentTimeMillis))]
+    (mmap/store-i32! (ws-addr d slot 8) (s32 now))
     (mmap/store-i32! (ws-addr d slot 12) (quot now 4294967296))))
 
 (defn- stale? [d slot]

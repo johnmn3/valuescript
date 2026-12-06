@@ -43,7 +43,6 @@
    render-edn is replaced by it and the lockfile's byte layout may change once, at that
    landing. Until then the contract is the round-trip: lock->text ∘ read-lock ∘
    lock->text is the identity on text."
-  {:vs/lang true}
   (:require [clojure.string :as str]
             [vs.cap :as cap]
             [vs.toolchain.sha256 :as sha]

@@ -1,4 +1,4 @@
-(ns vs.jit-backend-letfn-outer-capture-test {:vs/lang true}
+(ns vs.jit-backend-letfn-outer-capture-test
   (:require [clojure.test :refer [deftest is]]))
 
 ;; A letfn fn that reads a local of its enclosing scope — the enclosing fn's argument, a let binding, a deftype

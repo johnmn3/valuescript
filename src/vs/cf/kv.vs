@@ -13,7 +13,7 @@
    SHAPES. `connect` returns a map {\":backend\" \":cf-kv\" \"get\" getJson getWithMetadata put delete list} of functions
    (string keys); opts are read by bare key and by `:k` key; results carry `:k` keys.
 
-   THREAD SAFETY: no module-level mutable state; the binding name lives in the closures `connect` returns." {:vs/lang true}
+   THREAD SAFETY: no module-level mutable state; the binding name lives in the closures `connect` returns."
   (:require [vs.host :as host]
             [vs.cljs.json :as json]))
 

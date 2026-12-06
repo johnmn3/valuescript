@@ -6,7 +6,7 @@
    down (MEASURED: eager, building one ran the slab out of memory; lazy, its suite passes). The analyzer routes a
    ClojureScript namespace's names here (vs.analyzer/cljs-core-name) and builds its `for` from mapcat* and take-while*
    (vs.analyzer/cljs-for-expand). One argument is the transducer — the core's. Each name is one variadic arity that
-   picks by count: a multi-arity fn with a variadic arity is linked wrong outside the CLJS dialect (design.md §10.1)." {:vs/lang true})
+   picks by count: a multi-arity fn with a variadic arity is linked wrong outside the CLJS dialect (design.md §10.1).")
 
 ;; ── the lazy bodies: each step one item, the rest a lazy seq; a skip walks a loop inside the step, never a nest ──
 (defn- map1 [f c]

@@ -4,7 +4,7 @@
    returned at once): .start runs the target on a worker (a core future) with no thread bindings, as a new JVM thread
    sees none; .join waits for it (or for ms); .isAlive is true from start until the target returns; a target's throw
    is printed as the JVM's default handler prints it and ends that thread only. The current thread is the one
-   \"main\" thread object. Thread/sleep is the program-runtime arm prog:Thread/sleep." {:vs/lang true}
+   \"main\" thread object. Thread/sleep is the program-runtime arm prog:Thread/sleep."
   (:require [vs.interop :as i]
             [Thread :as arm]
             [java.util.concurrent.FutureTask :as ft]))

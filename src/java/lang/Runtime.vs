@@ -4,7 +4,7 @@
    available-processors, which the mesh link points at the worker count (every `vs` run is multi-threaded, a worker a
    core; MEASURED before, 2026-11-27: a constant 1 here, so a program sizing its pool by
    (.availableProcessors (Runtime/getRuntime)) saw one processor on a 4-worker run whose (available-processors) was 4);
-   exit and halt are the program-runtime arm prog:System/exit." {:vs/lang true}
+   exit and halt are the program-runtime arm prog:System/exit."
   (:require [vs.interop :as i]
             [System :as arm]))
 

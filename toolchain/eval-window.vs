@@ -9,20 +9,19 @@
    namelen · name · nleaves · (address · len · bytes)* · modlen; tag 2 · n · (cidlen · cid · capc · argc)*; tag 0),
    as served-stream join writes a run. Paths absolute (run with `/` preopened as `/`). Exit 0; 1 when a file cannot be
    read or written or a form would fall below 0; 2 usage. No bash, no python."
-  {:vs/lang true}
-  (:require [vs.toolchain.bytes :as b]
+  (:require [System :as System] [vs.toolchain.bytes :as b]
             [vs.toolchain.records :as r]))
 
 (defn- fail [msg] (binding [*out* *err*] (println (str "eval-window: " msg))) 1)
 
 (defn- entries [recs clos shift]
   (b/join-bytes (concat (map (fn [x] (let [nm (:name x)]
-                                       (b/join-bytes (concat [(b/uleb 1) (b/uleb (- (:form x) shift)) (b/uleb (:kind x)) (b/uleb (count nm)) nm (b/uleb (count (:leaves x)))]
-                                                             (mapcat (fn [[a lb]] [(b/uleb a) (b/uleb (count lb)) lb]) (:leaves x))
+                                       (b/join-bytes (concat [(b/uleb 1) (b/uleb (- (:form x) shift)) (b/uleb (:kind x)) (b/uleb (.-length nm)) nm (b/uleb (count (:leaves x)))]
+                                                             (mapcat (fn [[a lb]] [(b/uleb a) (b/uleb (.-length lb)) lb]) (:leaves x))
                                                              [(b/uleb (:modlen x))]))))
                              recs)
                         [(b/uleb 2) (b/uleb (count clos))]
-                        (mapcat (fn [[cid a c]] [(b/uleb (count cid)) cid (b/uleb a) (b/uleb c)]) clos)
+                        (mapcat (fn [[cid a c]] [(b/uleb (.-length cid)) cid (b/uleb a) (b/uleb c)]) clos)
                         [(b/uleb 0)])))
 
 (defn- rebase [out head shift prec]

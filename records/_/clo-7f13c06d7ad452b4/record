@@ -1,8 +1,8 @@
 vs-record 1
 name clo-7f13c06d7ad452b4
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:7e5dce791366f1cb14d2441fad2b8a4ff5103382d6ff798b20f04bb4aa4e7cb2 3961
+span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
 module clo-7f13c06d7ad452b4 clo-7f13c06d7ad452b4.wasm sha256:dc0509b58ff657bb3d3df6cc43c32981e5b3c045244eb152a14ec4068a671b1f 434 kind=1 cid=clo-7f13c06d7ad452b4 capc=0 argc=1 arity=65
 leaf clo-7f13c06d7ad452b4 0 "uuid?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af
