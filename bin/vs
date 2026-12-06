@@ -129,9 +129,29 @@ vs_refuse_compile() { # vs_refuse_compile <why>
 case "${1:-}" in upgrade) shift; export VS_UPGRADE=1
   vs_fetch refresh || vs_refuse_compile "could not fetch the pinned $(vs_host) engine pack"
   [ -x "$n" ] || vs_refuse_compile "no pinned $(vs_host) prebuilt engine is available"
+  # THE RELEASE (docs/release-model-PLAN.md §3-§4, §11): when the tree pins a records release, upgrade also moves the
+  # records — the blob store pulled from r8-artifacts/records-image (toolchain/release-store), then
+  # toolchain/release.vs hydrate: every jar sha-verified, the chain and THE CAP GATE re-verified, the layout moved
+  # (nothing moves on a refusal). Explicit only (John 2026-12-06 2:11 PM ET, D1): a launch never does this.
+  case "$d" in /*) vr="$d/.." ;; *) vr="$PWD/$d/.." ;; esac
+  if [ -f "$vr/release/RELEASE.edn" ]; then
+    vc="${XDG_CACHE_HOME:-$HOME/.cache}/vs/release"; vst="${VS_RELEASE_STORE:-$vc/store}"
+    { [ "${VS_RELEASE_PULL:-1}" = 0 ] || bash "$vr/toolchain/release-store" pull "$vr" "$vst"; } \
+      && (cd / && "$n" run "$vr/toolchain/release.vs" hydrate "$(cd "$vr" && pwd)" "$vst" "$vc") \
+      || { echo "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)" >&2; exit 1; }
+  fi
   if [ $# = 0 ]; then "$n" --version; exit $?; fi
   exec "$n" "$@" ;;
 esac
+# A NEWER RELEASE IS NOTICED, NEVER INSTALLED (John 2026-12-06 2:11 PM ET, D1): when release/RELEASE.edn is newer than
+# the installed one, say so once per manifest (the `noticed` stamp, written by redirection: no fork) and run what is
+# installed; `bin/vs upgrade` moves up.
+case "$d" in /*) vr="$d/.." ;; *) vr="$PWD/$d/.." ;; esac
+vc="${XDG_CACHE_HOME:-$HOME/.cache}/vs/release"
+if [ -f "$vr/release/RELEASE.edn" ] && [ "$vr/release/RELEASE.edn" -nt "$vc/installed.edn" ] && [ "$vr/release/RELEASE.edn" -nt "$vc/noticed" ]; then
+  echo "vs: this tree pins a newer records release than the installed one; \`bin/vs upgrade\` moves up (fetch + verify, no compile)" >&2
+  mkdir -p "$vc" 2>/dev/null && : > "$vc/noticed" 2>/dev/null
+fi
 vs_fetch
 if [ "${VS_PREBUILT:-1}" = 0 ]; then
   vs_boot

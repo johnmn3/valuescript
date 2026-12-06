@@ -155,7 +155,9 @@
    "wasi/path-create-directory" fs "wasi/path-remove" fs "wasi/path-rename" fs "wasi/open" fs "wasi/close" fs
    "wasi/file-size" fs "wasi/fd-filetype" fs "wasi/fd-filestat" fs
    "wasi/fd-read" (conj fs "wasi:io/streams" "wasi:cli/stdin")
-   "wasi/fd-write" (conj fs "wasi:io/streams" "wasi:cli/stdout" "wasi:cli/stderr")})
+   "wasi/fd-write" (conj fs "wasi:io/streams" "wasi:cli/stdout" "wasi:cli/stderr")
+   "wasi/path-unlink-file" fs "wasi/path-remove-directory" fs "wasi/pread" fs "wasi/ensure-dir" fs
+   "wasi/walk-entries" fs "wasi/update-tree" fs})
 
 (def host-prefixes ["System/" "wasi/" "js/"])
 
