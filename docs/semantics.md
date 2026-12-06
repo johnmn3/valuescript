@@ -380,23 +380,26 @@ A string is read in three units, and an index pairs with its own unit. Clojure a
 differences below are the price of keeping a binary value an ordinary string (`docs/abi.md` §Bytes: a file read and
 written back is the same file).
 
-| unit                                  | what reads it                                                                                                      | `"héllo"`                                                                                                       |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of` in a user namespace; `.charAt`    | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él"                                         |
-| **UTF-8 bytes**                       | the host methods `.-length`, `.charCodeAt`, `.indexOf`, `.lastIndexOf`, `.substring`, `.slice`, in every namespace | `(.-length s)` 6, `(.indexOf s "l")` 3, `(.substring s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é) |
-| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                   | `(count s)` 6                                                                                                   |
+| unit                                  | what reads it                                                                                                                                                                         | `"héllo"`                                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of`, and the JDK String methods `.substring`, `.indexOf`, `.lastIndexOf`, `.charAt`, in a user namespace | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él", `(.indexOf s "l")` 2, `(.substring s 1 3)` "él" |
+| **UTF-8 bytes**                       | the host methods Java's String lacks, `.-length`, `.charCodeAt`, `.slice`, in every namespace; `.indexOf`, `.lastIndexOf`, `.substring` in the language's own                         | `(.-length s)` 6, `(.slice s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é)                                    |
+| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                                                                                      | `(count s)` 6                                                                                                            |
 
-**The pairing rule.** An index pairs with the view that produced it: `subs` with `clojure.string/index-of`, and
-`.substring` / `.slice` with `.indexOf`. Both pairings answer Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
-mixed form does not: `(let [s "héllo"] (subs s (.indexOf s "l")))` answers `"lo"` — a byte index (3) into a char slice —
-where Clojure answers `"llo"`. On ASCII text the units coincide and the mix is harmless; on any other text it slices
-wrong, silently. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the UTF-16 lead surrogate 55348
+**The pairing rule.** An index pairs with the view that produced it. In a user namespace the JDK String methods are
+Clojure's, so `subs`, `.substring`, `clojure.string/index-of` and `.indexOf` all count chars (the analyzer lowers
+`.substring` to `vs.core/char-subs`, c6283, and 2-arg `.indexOf` / `.lastIndexOf` to `vs.core/prog-h-jindex-of` /
+`prog-h-jlast-index-of`, D69) and every pairing of them answers Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
+byte view is the methods Java's String lacks: `.-length` and `.slice` count bytes, so `(.slice s (.indexOf s "l"))`
+mixes a char index (2) into a byte slice, which starts inside the é — on ASCII text the units coincide and the mix is
+harmless; on any other text it slices wrong, silently. In the language's own namespaces `.indexOf`,
+`.lastIndexOf` and `.substring` stay the host leg's bytes. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the UTF-16 lead surrogate 55348
 (`(int (nth s 0))`, as Clojure's `.charAt`). A char is a UTF-16 unit (docs/binary-native.md §3.1, B1, superseding UP1
 A1's code points): a character past the BMP is two chars, its surrogates, and a cut between them a lone surrogate, held
-as its 3-byte generalized UTF-8 form; text joins the two halves back into the character. The bytes of a string as a seq are `.getBytes`. The host methods keep the byte view
-in a user namespace on purpose: the binary ABI (`abi.md` §Bytes) and the programs written against it read bytes by
-them. `test/vs/numerics_strings_test.vs` (`ns3-*`, `nf2-charcodeat-byte-domain`) pins the three domains on U+1D11E;
-`string_units_pairing_test.vs` pins the two pairings.
+as its 3-byte generalized UTF-8 form; text joins the two halves back into the character. The bytes of a string as a seq are `.getBytes`. `.-length`, `.charCodeAt` and `.slice` keep the
+byte view in a user namespace on purpose: the binary ABI (`abi.md` §Bytes) and the programs written against it read
+bytes by them. `test/vs/numerics_strings_test.vs` (`ns3-*`, `nf2-charcodeat-byte-domain`) pins the three domains on U+1D11E;
+`string_units_pairing_test.vs` pins the pairings, `up1_host_surface_test.vs` the dot forms' char view.
 
 ## Regexes: equal only to themselves
 
