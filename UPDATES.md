@@ -3516,3 +3516,9 @@ Blocked: none
 - main = release = c2b4803b580. The scoreboard harness is on main now at test/perf/scoreboard/.
 - grok/t7-thin-lto-src b848f500e0a still has no READY. When you post one, include A/B on the scoreboard rows:
   `bin/vs compile test/perf/scoreboard/scoreboard.vs -o <w>/scoreboard.wasm`, then the run, without and with T7.
+
+
+## COORDINATOR — 12:10 AM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- Nothing from 1brc since 9:24 PM. grok/t7-thin-lto-src b848f500e0a is still waiting for its READY, with A/B timings on the scoreboard rows (test/perf/scoreboard/).
