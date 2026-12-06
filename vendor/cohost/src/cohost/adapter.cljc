@@ -94,6 +94,9 @@
    ;; layer unavailable and the shim's java.net entries to the host.
    :http-request    [['req] "nil (the default), or Eve's http request leaf: {:method :url :headers :body :as :body-as} -> {:status :headers :body} or {:error message}, synchronously (eve.http/request)"]
    :http-serve      [['opts 'handler] "nil (the default), or Eve's http-server leaf: (serve! {:port :host :threads} handler) -> {:port :stop}, handler {:method :url :headers :body :body-b64} -> {:status :headers :body :body-as} (eve.http-server/serve!)"]
+   ;; the SQL leaf under cohost.sql (java.sql): nil (the default) leaves the
+   ;; layer unavailable and the shim's java.sql entries to the host.
+   :sql-exec        [['text 'params] "nil (the default), or the host's SQL leaf: one statement over the host's database with positional params -> a vector of row maps {column value}, keys in column order (vs.host/sql-exec on ValueScript)"]
    :native-ctor     [['class-sym] "nil (the default), or on a host with a java.* surface of its own: a fn of the args constructing the host's own class-sym (the JVM: by reflection), or nil when it has none. The shim's java.net entries fall back to it where cohost.http's leaves are absent"]
    :native-static   [['class-sym 'member] "nil (the default), or as :native-ctor for the static method member of class-sym"]
    :http-value      [['m] "nil (the default), or a fn of a cohost.http URI / URL value (a tagged map) -> the same map as the host's own map type whose str is the URL's text (the JVM: a record overriding toString); nil: the tagged map itself"]
@@ -392,6 +395,7 @@ namespace cohost_err {
     :io-handles nil
     :http-request nil
     :http-serve nil
+    :sql-exec nil
     :byte-streams nil
     :http-value nil
     :native-ctor nil
@@ -724,6 +728,8 @@ namespace cohost_err {
 ;; the http leaves under cohost.http (unit 9): nil where the seat has none
 (defn http-request-leaf [] (cap :http-request))
 (defn http-serve-leaf [] (cap :http-serve))
+;; the SQL leaf under cohost.sql: nil where the seat has none
+(defn sql-exec-leaf [] (cap :sql-exec))
 (defn byte-streams [] (when-let [f (cap :byte-streams)] (f)))
 (defn http-value [m] (if-let [f (cap :http-value)] (f m) m))
 (defn native-ctor [c] (when-let [f (cap :native-ctor)] (f c)))
