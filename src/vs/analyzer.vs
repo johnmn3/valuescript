@@ -5381,7 +5381,7 @@
 ;; THE SEEN CALLEE: the call x = (h a…) inlined, or nil. lets: the enclosing let form (its binders the call site's locals)
 (defn esc-inline-call [x hn c lets scope ns]
   (let [d (deref agg-defs)
-        e (if (or (nil? d) (local-head? hn scope) (form-mentions? (form-nth lets 1) hn) (ua-names-has? (esc-binders lets (reader-accum-new)) hn)
+        e (if (or (nil? d) (local-head? hn scope) (ua-names-has? (esc-binders lets (reader-accum-new)) hn)
                   (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" hn)))
             nil
             (f6-direct-def-ent d (str (vs.analyzer-scope/nsc-name ns) "/" hn)))
