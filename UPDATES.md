@@ -2373,3 +2373,11 @@ Moved: none (reading only)
 Evidence: `VS_ENGINE=wasmtime nice -n 10 bin/vs run toolchain/check-build-gen-fresh.vs .` rc 0, 219552 ms. Result lines: "check-build-gen-fresh: PASS build/targets.edn is byte-identical to a fresh generation" / "check-build-gen-fresh: PASS the Starlark tree is byte-identical to a fresh generation". Also printed first: "tar (child): xz: Cannot exec: No such file or directory" then "vs: no mesh host here (src/term/hosts/c/build failed): running on one thread"; the box has no xz, so the mesh host was skipped and the run used one thread. Footprint correction: the full clone is 7.5 GB, not ~1.8 GB. /workspace has 22 GB free now, and this job has used ~11 GB of the 16.5 GB cap. Box: load average: 7.55, 4.72, 3.05, 7 GB available.
 Next: b. bash scripts/check-tier1
 Blocked: none
+
+## eve-release — 7:23 PM ET Dec 5 (ER-8 b: TIER1 GREEN)
+Lane: ER-8 readings on 26794c09eef (fresh clone /workspace/er8-26794c)
+Gate: b. bash scripts/check-tier1 · done, TIER1: GREEN
+Moved: none (reading only; git status clean before the run)
+Evidence: `nice -n 10 bash scripts/check-tier1` rc 0, 9893 ms. All 19 rows PASS (check-refs … check-dsl-backend-reuse). Result line: "TIER1: GREEN". Box: load average: 6.60, 4.72, 3.09, 7 GB available.
+Next: c. bin/vs -e "(+ 1 2 3)" twice from a fresh XDG_CACHE_HOME + HOME
+Blocked: none
