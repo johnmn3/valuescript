@@ -5101,8 +5101,9 @@
                    a))))
 (declare ua-block)
 ;; a conditional statement st: its test at ti, the statements [ta, tb) when the test holds, [ea, eb) when it does not
-(defn ua-cond [st ti ta tb ea eb rest names scope ns]
-  (let [t2 (ua-read (form-nth st ti) names scope ns)
+(defn ua-cond [st ix rest names scope ns]   ;; ix: [ti ta tb ea eb], the test and the two arm ranges
+  (let [ti (form-nth ix 0) ta (form-nth ix 1) tb (form-nth ix 2) ea (form-nth ix 3) eb (form-nth ix 4)
+        t2 (ua-read (form-nth st ti) names scope ns)
         mods (ua-union (ua-mods st ta tb names) (ua-mods st ea eb names) names)]
     (if (= (js-length mods) 0)
       (ua-do2 (make-list (accumulator-4 (reader-symbol "if") t2
@@ -5210,13 +5211,13 @@
             (= hn "do")
             (ua-block st 1 n names (ua-block f (+ i 1) to names exit hyg scope ns) (if last? hyg false) scope ns)
             (if (= hn "when") (> n 2) false)
-            (ua-cond st 1 2 n n n (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
+            (ua-cond st (make-vector (accumulator-5 1 2 n n n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
             (if (= hn "when-not") (> n 2) false)
-            (ua-cond st 1 n n 2 n (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
+            (ua-cond st (make-vector (accumulator-5 1 n n 2 n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
             (if (= hn "if") (if (= n 3) true (= n 4)) false)
-            (ua-cond st 1 2 3 3 n (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
+            (ua-cond st (make-vector (accumulator-5 1 2 3 3 n)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
             (if (= hn "if-not") (if (= n 3) true (= n 4)) false)
-            (ua-cond st 1 3 n 2 3 (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
+            (ua-cond st (make-vector (accumulator-5 1 3 n 2 3)) (ua-block f (+ i 1) to names exit hyg scope ns) names scope ns)
             (if (if (= hn "doseq") true (= hn "dotimes")) (if one-bind (> n 2) false) false)
             (let [mods (ua-mods st 2 n names)
                   rest (ua-block f (+ i 1) to names exit hyg scope ns)]
