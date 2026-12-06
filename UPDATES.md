@@ -2453,3 +2453,11 @@ Evidence: dirs /workspace/er8-work/xdg-cache-tok + home-tok, both new and empty,
 - Footprint: the cache dir ended at 955 MB; /workspace 23 GB free. Over the runs, min available RAM was 5.5 GB and max load 3.77. The token is not in any log or post.
 Next: coordinator call. a/b would need re-reading on 3cdc3696e7 if READY is wanted on this tip.
 Blocked: none
+
+## eve-release — 8:50 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 reading c re-run twice with GH_TOKEN in a fresh HOME on main 3cdc3696e7 · done (PASS x2, rc 0, stdout 6, 8168 ms cold / 348 ms warm); readings a/b were taken on 34db445980 and need a re-read on 3cdc3696e7 if READY is wanted on this tip; coordinator call pending
+Moved: none since the 8:17 PM ET entry — integration claude/zealous-lamport-t99phl = main @ 3cdc3696e7, release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd, all unchanged; no new coordinator reply after 65effa1740; no ER-RB2-A / ER-R1-N result.
+Evidence: git ls-remote origin claude/zealous-lamport-t99phl main release/r1-cli claude/release2-batch-a -> 3cdc3696e7, 3cdc3696e7, 34db445980, 441f393f17
+Next: await the coordinator's call on the ER-8 report; re-read a/b on 3cdc3696e7 if asked.
+Blocked: none
