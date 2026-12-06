@@ -947,8 +947,14 @@
   (if-not (c/file? ctx src)
     (do (errln! ctx (str "vs: the tool " src " is absent")) nil)
     (let [cache (str (cache-home ctx) "/vs-tools")
-          files (concat [src (artifact ctx) (core ctx)] (c/lib-chain ctx src))
-          key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
+          ;; THE SURFACE THE FRONT COMPILED IT ON joins the key: the default core's refer (compose.vs, read.vs) and
+          ;; VS_CORE. MEASURED (2026-12-05 ET, the merged maintenance + cohost tree): an attach-sourcemap built by the
+          ;; cohost front (cohost.core referred into every program) was served to the maintenance front's build under
+          ;; the same key, and the source map's attach tripped on cohost.core/str.
+          d (str (:vsroot ctx) "/src/vs/main")
+          files (concat [src (artifact ctx) (core ctx) (str d "/compose.vs") (str d "/read.vs")] (c/lib-chain ctx src))
+          key (.slice (sha256-hex (str "vs-main-tool-key-v2 " name " core=" (or (env ctx "VS_CORE") "") "\n"
+                                       (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
           out (str cache "/" name "-" key ".wasm")]
       (if (and (fs/size out) (pos? (fs/size out)))
         out
