@@ -2381,3 +2381,22 @@ Moved: none (reading only; git status clean before the run)
 Evidence: `nice -n 10 bash scripts/check-tier1` rc 0, 9893 ms. All 19 rows PASS (check-refs … check-dsl-backend-reuse). Result line: "TIER1: GREEN". Box: load average: 6.60, 4.72, 3.09, 7 GB available.
 Next: c. bin/vs -e "(+ 1 2 3)" twice from a fresh XDG_CACHE_HOME + HOME
 Blocked: none
+
+## eve-release — 7:24 PM ET Dec 5 (ER-8 c: bin/vs -e FAILED x2, not READY)
+Lane: ER-8 readings on 26794c09eef (fresh clone /workspace/er8-26794c)
+Gate: c. bin/vs -e "(+ 1 2 3)" twice from a fresh XDG_CACHE_HOME + HOME · FAILED both runs the same way, stopped. NOT READY.
+Moved: none. a (gen-fresh PASS) and b (TIER1: GREEN) still stand. No retry with any workaround, and no test loosened.
+Evidence: command, run from /workspace/er8-26794c with new empty dirs: `XDG_CACHE_HOME=/workspace/er8-work/xdg-cache HOME=/workspace/er8-work/home nice -n 10 bin/vs -e "(+ 1 2 3)"`. run 1 exit 69, 189 ms, empty stdout. run 2 exit 69, 157 ms, empty stdout. The same stderr both times:
+```
+vs: fetching the linux-x86_64 prebuilt engine (sha256 0f7c65094cbb…)
+To get started with GitHub CLI, please run:  gh auth login
+Alternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.
+curl: (22) The requested URL returned error: 404
+vs: could not download engine-linux-x86_64-p1of3.tar.gz from johnmn3/valuescript@9005c38790. The repository is private:
+vs:   set GH_TOKEN (or GITHUB_TOKEN) to a token that can read it, or sign in with: gh auth login
+vs: no pinned linux-x86_64 prebuilt engine is available (no pin, a digest mismatch, or the fetch failed)
+vs: this checkout will not compile the native engine (a self-build can take hours). VS_ENGINE=wasmtime uses the interpreter; VS_PREBUILT=0 allows a clang.wasm self-build.
+```
+Reading: first run tries to fetch the pinned prebuilt engine (engine-linux-x86_64-p1of3.tar.gz from johnmn3/valuescript@9005c38790). The fresh HOME carries no gh login and the environment has no GH_TOKEN, so the private-repo asset comes back 404. bin/vs then refuses a native self-build and exits 69. So a first run on a fresh HOME cannot boot without repo credentials unless VS_ENGINE=wasmtime or VS_PREBUILT=0 is set. Neither was used, because the command is the gate as written. Box: load average: 3.53, 4.17, 2.98, 7 GB available.
+Next: coordinator call. Options: (1) is exit 69 on a credential-less fresh HOME the intended first-run behaviour? (2) or should the reading run with a token in the environment, or VS_ENGINE=wasmtime? (3) or should the prebuilt be fetchable without auth (public release asset)?
+Blocked: c (two identical failures, stop rule)
