@@ -1029,6 +1029,21 @@
   [root]
   (reduce (fn [t [_ _ raw]] (reduce (fn [t l] (if (starts? l "inline ") (conj t (.slice l 7)) t)) t (lines raw))) #{} (all-defs root)))
 
+(defn- declare-store?
+  "a `(declare x)`'s value module in a record that also carries x's fn: its frame stores nil under the name
+   (`(vs.core/rt-def-set! \"x\" nil)`, the analyzer's literal init for a declared def — exactly two value leaves, the
+   name and the store). THE INSTALL loads every fn record before the forms (the loader's publication first), so that
+   store would run after the fn's publication and leave the name's root nil — a call through the declared var then
+   misses the name (MEASURED 2026-12-06 in a session over the cohost stream: (cohost.shim/dot \"x\" identity) threw
+   cohost.shim/dot, as did cohost.adapter/cap, 94 install traps). In source order the defn follows the declare, so
+   the fn is what the name holds: the store is left out of the bundle."
+  [r m]
+  (and (= (get m "kind") 2)
+       (let [lv (leaves-of r (get m "role"))]
+         (and (= (count lv) 2) (= (second lv) "vs.core/rt-def-set!")))
+       ;; a fn module after it (the defn follows the declare; a later value def still wins)
+       (some (fn [x] (contains? #{1 3 5} (get x "kind"))) (rest (drop-while (fn [x] (not (identical? x m))) (:mods r))))))
+
 (defn bundle
   "records.py bundle: THE INSTALL's input (boot.vs ses_install, \"VSRB\" 1) for the named definitions, deps first
    (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
@@ -1047,7 +1062,7 @@
                (let [mods (mapv (fn [m] (let [lv (leaves-of r (get m "role"))
                                               [mod sites] (session-form-of d (get m "file") (count lv))]
                                           [m mod lv sites]))
-                                (:mods r))
+                                (remove (fn [m] (declare-store? r m)) (:mods r)))
                      lf (if keep-drophc
                           (into lf (keep (fn [[m mod _ _]] (when (and (contains? #{1 5} (get m "kind")) (not (contains-bytes? mod "invoke.d0")))
                                                               (let [x (mod-name m r)] (if (= x "") (:name r) x)))) mods))
