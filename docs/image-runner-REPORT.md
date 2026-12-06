@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 11:18 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 (§7); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -318,6 +318,75 @@ Peak RSS is 274–282 MB. The bind cache removes the plan step (about 90 ms), bu
 
 It still answers `4` and `[4 false false true]`. The decisive check: **inside one session on Node** (logs/node-sameses-*.log), `(in-ns 'vs.analyzer)`, then the `defn`, then `(str (vs.analyzer/vs-prim-size "x"))` answers `4`, on the u1 image and on the unpatched dev image alike. The def is accepted (`V 3 … #'vs.analyzer/vs-prim-size`). The blocker for new core bodies is therefore not leaf relocation or the boot. A session-compiled call to a core definition does not go through the redefined Var. That matches STATUS.md blocker 4 (core records export no `invoke.d0–d3`, so their calls are resolved by THE LINK into direct calls, and a `:direct`-shaped call has no by-name route). The next unit is at that producer (the link / record emitter), not the runner.
 
+### 2e. Native u1 build, and why native doesn't take the core records yet (2026-12-06 10:51–11:15 ET)
+
+**Build: VERIFIED.** With John's approval (10:50 ET), run alone under heavy.lock with free RAM checked first (avail 9,123 MB, load1 3.3):
+`VS_AOT_JOBS=1 vs-aot --build work/u1/u1.wasm` compiled 8 C files, 1 at a time (3 came from the object cache), in **779.7 s** and linked in 0.46 s. Peak memory stayed above the guard; the lowest avail seen was 6,534 MB.
+Output `aot-cache/9dd60979…/linux-x86_64.d79eac8d/module.so` (logs/u1-aot-build-j1.log). Earlier tries at jobs 6 and 3 were both stopped by the memory guard (§ status).
+
+**Native boot on u1 with the core manifest: FAILED twice the same way, so I stopped (NOT VERIFIED).**
+The command was `nb2.py u1.wasm … core.manifest smoke.in ex-core-u1 --measure --so <u1 .so>`, run twice at 11:05–11:09 ET (logs/u1-native-boot-r{1,2}.log).
+- What worked: build (3,212 modules, all cached) and dlopen (397 ms).
+- What failed: the image then printed `out of memory: no memory left in the slab, building a runtime block` over and over, and was killed at the 120 s timeout both times.
+- A third start was stopped by hand.
+
+Two runs with different input, one each (logs/lazy-native-{empty,s4}-r1.log), point at the cause:
+- **s4 closure (396 modules):** `M bind leaf-interned 0 · refused 5079 · first-refusal wasm trap: wasm unreachable instruction executed`, and 154 slab-OOM lines.
+- **Empty manifest:** no bind at all, rc 0 in 1,665 ms, but **no `R` row**.
+
+Producer, read from the code: vs-boot binds a manifest **before** the image's `_start` (the `M` rows come before the emitter's start line). Its leaf path (`vs-embed-native.c:1207–1222`) calls the image's `vs.load.intern` on an image whose session hasn't started yet, and that traps.
+Node binds at the image's first `fd_read(0)` (the read point, §2a), and the same u1.wasm takes all 24,867 leaves there. So:
+- The fix belongs in vs-boot: move the manifest bind to the read point, the way node_records.mjs does.
+- The missing `R` row on the empty manifest is a second, separate symptom on the native u1 build. Not diagnosed.
+
+### 2f. Lazy, demand-driven boot (John 11:04 ET) — index, walk, boot (2026-12-06 11:10–11:15 ET)
+
+**Dependency index at freeze: VERIFIED.** `docs/image-runner/deps_index.py build <jar> <manifest> <out>` writes one line per record: `<line> <offset> <len> <dep lines…>`.
+- offset/len point at the module's bytes inside the STORE jar, so one pread fetches a record.
+- A dep is a manifest record whose name the module imports as a leaf (an `l.<name>` global in its import section; the leaf text is the Var's name).
+- Only import sections are read.
+
+| index | records | edges | size | build |
+| --- | --- | --- | --- | --- |
+| core (`image-core.jar`, its own `image.manifest`) | 3,212 | 5,645 | 79,440 B | 165 ms (jar open 101 + scan 64) |
+| every `*/fn.wasm` in the full record jar (`image-records.jar`) | 10,860 | 25,471 | 328,419 B | 738 ms |
+
+(The full jar holds 110,904 files. 10,860 of them are `fn.wasm` defs. The rest are `record` metadata, `value.wasm`, closures and multi-body `fn.N.wasm` files, which the index doesn't cover yet.)
+
+**Roots come from the session's own compile (nothing new written).** `docs/image-runner/lazy_walk.mjs` reads the request's stream `d<n>.rec`. Each tag-5 entry carries the names the session's analyzer and compile resolved, so THE SESSION is the analyzer (boot.vs `ses_exec`).
+- Bare core names are qualified to `vs.core/<name>`.
+- Session exec records import no `l.` leaves, so their Var references come only from the stream.
+
+| entry | root names (in core manifest) | closure | bytes | walk: first / median / p99 |
+| --- | --- | --- | --- | --- |
+| `-e '(str (+ 1 2))'` | 2 (0) | **0** of 3,212 | 0 B | 61 µs / 2.2 µs / 9.6 µs |
+| REPL start (no form) | 0 | **0** | 0 B | 73 µs / 2.0 µs / 10 µs |
+| S4 program (`fuse_rows_session.vs`, 173 records) | 283 (17) | **396** of 3,212 (12 %) | 828,984 of 3,588,795 B (23 %) | 178 µs / 6.2 µs / 55 µs |
+| S4, over the 10,860-def index | 283 (17) | 486 of 10,860 | 992,874 of 24,078,928 B | 180 µs / 10.2 µs / 50 µs |
+
+**The walk is under 1 ms: VERIFIED.** That includes a cold first walk at ≤ 180 µs. Loading the index costs more than walking it: parsing the text index takes 5.5–9.8 ms (core) and 18 ms (full). A binary CSR index would take that to a read.
+`-e` and REPL start need **no records at all**: `str` and `+` are served by the image's linked core.
+ring_hello was not run (no session compile of it on the box today).
+
+**Boot to first answer, Node 24 on u1, closure only (VERIFIED; 3 runs each; logs/lazy-node-{empty,s4}-r*.log; load1 5.7).**
+Command: `node_records.mjs --tree ex-core-u1 --manifest work/lazy/<m>.manifest --serve 1 --ses … < smoke.in`.
+
+| boot | records | first answer | image compile+instantiate | `_start` → read point | records | maxRSS |
+| --- | --- | --- | --- | --- | --- | --- |
+| full core (§2d) | 3,212 | 826–966 ms | — | 255–300 ms | ~300 ms | 274–285 MB |
+| **lazy, -e closure** | 0 | **595–642 ms** | 130–161 ms | 291–382 ms | 0 | 158–159 MB |
+| **lazy, S4 closure** | 396 | **712–754 ms** | 109–153 ms | 310–356 ms | 93–104 ms | 172–176 MB |
+
+**What's left is the image start, not the records.** In the lazy -e boot, ~450–540 ms of the 595–642 ms is image compile+instantiate plus `_start` to the read point. Fewer records don't shrink that.
+To shrink it, start a smaller image: a kernel-only base (the reader, session and loader) with the rest of core as records loaded by this walk. Then the start cost scales with the kernel's ~1.9 MB template (§7 `TEMPLATE … 1894373 B`), not with the 20 MB image. That is a unit at the link (which functions stay in the base), NOT VERIFIED.
+Against the `-e` mark (33–65 ms): the gap is the image start plus the session's compile, about 10×.
+
+**Native lazy: NOT VERIFIED** (§2e: the native bind runs before `_start`). With the s4 closure, build+dlopen took 78 ms (18 + 60) against 440 ms for the full core. That part shrinks as the lazy walk predicts.
+**JVM lazy: NOT RUN** (the JVM serve path, `docs/image-runner/endive_serve.clj`, is written but not yet run; §status).
+**Lazy-on-first-call** (V8 compiles wasm functions lazily already; native dlopen on demand): NOT RUN separately. With a 0–396-record closure the records' share is already 0–104 ms.
+
+**Blocker 4 still applies.** The walk follows names, so dynamic linking only means something when calls go through Vars. Core records' calls are direct link calls today (§2d, STATUS.md blocker 4). So the closure is the set of records to *load*. It isn't a guarantee that a redefinition reaches every caller.
+
 ## 3. Q3 — Native code per record (S3)
 
 **Measured in leg 1 (VERIFIED, 2026-12-05 22:20–22:27 ET, tree f030326ee71, gcc 14.2.0, 4 cc jobs, load1 2.47 at
@@ -615,6 +684,17 @@ image *is* the dev image's content, unpacked. S1's table (§9) prices each.
 ## 7. Q7 — Cloudflare and the browser (S6)
 
 *2026-12-06 update: the browser record loader is backend 5 of §5's six; NOT RUN — Chrome is on the box but no page harness or headless driver exists, and writing one is a unit, not a measurement. Node (backend 4, the same `WebAssembly` API) binds the core manifest in 0.61–0.72 s, the nearest measured proxy.*
+
+*workerd M0 — does workerd refuse runtime compile? MEASURED 2026-12-06 11:12 ET (workerd 2026-12-03, the lane's install; `work/wd/m0/`; VERIFIED):*
+
+| where | `new WebAssembly.Module(bytes)` / `compile` / `instantiate(bytes)` | `new Function` / `eval` | instantiate a bundled wasm module | `WebAssembly.validate` |
+| --- | --- | --- | --- | --- |
+| request handler (Worker `fetch`) | **refused**: "Wasm code generation disallowed by embedder" | **refused**: "Code generation from strings disallowed for this context" | allowed, 4 ms | allowed |
+| Durable Object `fetch` | **refused** (same message) | — | allowed | — |
+| **module top level (isolate startup)** | **allowed** (`42`) | **allowed** | allowed | — |
+
+So DESIGN.md:12's "no runtime compile" holds in request and DO handlers, which is where a delta arrives. But **startup may compile bytes that are already in the bundle** (a `data` module). That opens one more option besides the four in DESIGN §3: ship the delta records as bundle `data` modules and compile them at isolate start. That still needs a redeploy for each delta, so it's not "delta without rebuilding the bundle". It does avoid re-linking. Production Cloudflare's startup policy may differ from local workerd: NOT VERIFIED.
+The IR question is settled by `work/ir-archaeology.md` §0 and §3: VS's IR (`src/vs/ir.vs`) is a tree IR that was never meant to be interpreted. The register-bytecode candidate is ModI over a record's `fn.wasm` (`emit-c/spike/modc/ModI.java`, `aot/vs-interp.c`), and it is native-only today. M1 (hand-written WAT: AOT vs br_table register loop vs call_indirect closure tree) is next.
 
 **Leg 3 (S6), 2026-12-05 22:49–22:56 ET, tree 5143e6f5847, load1 1.3–2.8 at every start; logs
 `~/workspace/image-runner-spike/logs/l3-*.log`; outputs in `work/`, never the tree.**

@@ -127,7 +127,7 @@
           ans (when (:ses opts)
                 (let [t4 (System/nanoTime)]
                   (try (.apply (.export img "_start") (long-array 0)) (catch WasiExitException _ nil)
-                       (catch Throwable e (println "FIRST-ANSWER failed:" (.getMessage e))))
+                       (catch Throwable e (println "FIRST-ANSWER failed:" (str e)) (doseq [f (take 25 (.getStackTrace e))] (println "  at" (str f)))))
                   (ms t4)))
           hwm (some #(when (.startsWith ^String % "VmHWM") %) (java.nio.file.Files/readAllLines (java.nio.file.Path/of "/proc/self/status" (into-array String []))))]
       (println (format "ENDIVE-RECORDS jar read %.0f ms · manifest walk %d modules %.0f ms · image parse+instantiate %.0f ms · records parse+bind+instantiate %.0f ms · total %.0f ms%s"
