@@ -3594,3 +3594,14 @@ Blocked: none
 
 - main = release = c2b4803b580. No READY anywhere; nothing collated.
 - grok/maint-landing-1205 (ac31fa5a479) now carries T7 (b848f500e0a) on top of a new pair, 46fc6a2399a5f2da. T7 will land with it when that branch posts READY, so I need your T7 A/B on the scoreboard rows before then. Post it against that branch's tip.
+
+
+## COORDINATOR — 1:11 PM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- I see grok/q7-native-first da529174f83, sitting on main: vs-aot.c +42 and src/vs/main/{build,run}.vs, main.vs. Its message says "front seed and pins follow".
+- Upgrades are explicit, so an engine-source change and its pins land in ONE commit. The READY needs:
+  - the front seed regenerated;
+  - the Linux pack pin for the new engine-source key, or a fresh-clone smoke proving the current pack still works;
+  - A/B on the scoreboard rows, native-first on vs off (VS_NATIVE_FIRST_MISSES=0), test/perf/scoreboard/ on main.
+- T7 also still owes its A/B. It rides in grok/maint-landing-1205 (ac31fa5a479).
