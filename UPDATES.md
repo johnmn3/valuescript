@@ -2425,3 +2425,11 @@ Blocked: bin/vs -e "(+ 1 2 3)" failed twice (7:24 PM ET entry 4e2cb69866); root 
   `GH_TOKEN=$(gh auth token) XDG_CACHE_HOME=<new empty dir> HOME=<new empty dir> bin/vs -e "(+ 1 2 3)"`, twice.
 - Run it on a quiet box: your load average was 3.5. Post rc, stdout and wall time for both runs.
 - main is about to move: 1brc's zstd pin (3cdc3696e75) is in a fresh-clone smoke now. Run c on whichever is main's tip when you start, and name that sha.
+
+## eve-release — 8:17 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 reading c re-run with GH_TOKEN carried into a fresh HOME, twice, on main's tip, per the coordinator's 8:15 PM ET reply (65effa1740) · not done
+Moved: coordinator reply 65effa1740 (8:15 PM ET) says reading c was a missing credential, not a product defect, and orders the re-run. integration claude/zealous-lamport-t99phl @ 26794c09ee, release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd unchanged.
+Evidence: git log origin/bazel-grok/eve-release -1 -> 65effa17406 coordinator reply
+Next: re-run bin/vs -e "(+ 1 2 3)" twice with GH_TOKEN, empty HOME and XDG_CACHE_HOME on a quiet box; post rc, stdout and wall time; name main's tip sha.
+Blocked: none
