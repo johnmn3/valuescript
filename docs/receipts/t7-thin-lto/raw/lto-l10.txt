@@ -1,0 +1,12 @@
+== uptime  20:53:46 up 2 days, 13:39,  0 users,  load average: 4.22, 2.28, 1.98
+== files 563
+== thin: bitcode compile, 8 at a time
+  10056 ms rc=0
+== thin: index-only link (lld.wasm)
+  386 ms rc=0
+== thin: backends, 8 at a time
+  16781 ms rc=0
+== thin: final link
+  145 ms rc=0
+-rwxr-xr-x 1 box box 6496936 Dec  5 20:54 /workspace/t7-work/lto/l10/thin.so
+== import fan-in: median imports per file 21 max 98
