@@ -38,7 +38,7 @@ RUNS=3
 # (single runs: max/min 1.074); the four fastest-of-3 27.10, 26.61, 26.41, 26.15 s (max/min 1.036); both same-pair
 # gates PASS at ratios 1.02 and 1.01. The fastest-of-3 spread is past 1.034 by 0.002, so TOLERANCE is that receipt's
 # 1.036. SPREAD stays 1.085, the larger of the two measured single-run spreads: the receipt's 1.074 would make the early
-# pass easier, which is not the receipt's to give. Receipt: specs/fold-fix/cohost-parfuse/receipts/
+# pass easier, which is not the receipt's to give. Receipt: valuescript@ebbdac9e7:specs/fold-fix/cohost-parfuse/receipts/
 # speed-gate-54mb-calibration-2026-11-27.txt.
 TOLERANCE=1.036
 # SPREAD: the single runs' max/min of the same measurement (1.085, the 12 runs of 2026-10-30; 1.074 the 12 of 2026-11-27)
@@ -52,9 +52,13 @@ SPREAD=1.085
 # RESCALED (2026-12-04, the cohost lane's merge landing): by pair 40da2138f0218288 the probe ran the 54 MB in ~10 s on this
 # 4-core box (alone, 5 alternating runs: 9.82-10.62 s), a third of the ruled ~30 s; there two land runs STOPPED on noise (1.06,
 # 1.08 — single runs 9.36-12.11 s), the new pair the faster alone (median 10.03 s vs 10.20). Back to the ruled ~30 s: 3x the
-# bytes. Receipt: specs/cohost-in-vs/receipts/speed-gate-merge-landing.txt.
-BYTES=162000000
-KNOWN=d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
+# bytes. Receipt: docs/receipts/2026-12-04-cohost-in-vs/speed-gate-merge-landing.txt.
+# RESCALED (2026-12-05, K6): the probe was ported to the Clojure model (a user namespace: 64-bit bit ops, its 32-bit words
+# made explicit — toolchain/speed-probe.vs), the same digest at ~7.4 s a MB, ~55x the old body's 0.136 s; the 162 MB ran
+# past ~12 min a run and the land step stopped at 2x its price. Back to the ruled ~30 s: 4 MB ran 30.09-30.53 s on both pairs
+# (alone, 2 alternating rounds). Receipt: docs/receipts/2026-12-05-k6/speed-gate-calibration.txt.
+BYTES=4000000
+KNOWN=0e9d5b664cf3a70cdda94cd19d399c7333e122473c6621373b98f2f639455416
 BOOT_COMMIT=3319e0a86; BOOT_SHA=3967497266143636
 say() { echo "$*"; }
 unmeasured() { say "SPEED-GATE: UNMEASURED — $*"; exit 3; }

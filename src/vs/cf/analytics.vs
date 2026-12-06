@@ -6,7 +6,7 @@
    \":cf-analytics\", or \":noop\" when the host serves no analytics family — a metering middleware calls `meter` on every
    request, so a missing binding must be harmless). Events and opts are read by `:k` key and by bare string key.
 
-   THREAD SAFETY: no module-level mutable state; the binding name lives in the closures `connect` returns." {:vs/lang true}
+   THREAD SAFETY: no module-level mutable state; the binding name lives in the closures `connect` returns."
   (:require [vs.host :as host]))
 
 (defn- -pick

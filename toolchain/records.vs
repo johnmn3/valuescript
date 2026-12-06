@@ -22,8 +22,8 @@
    tree it lives in; run it from that tree's root). Run compiled, `/` preopened as `/`:
      wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 \\
        --env PWD=$PWD --dir /::/ records.wasm check records
-   Exit 0 · 1 as each verb says · 2 usage." {:vs/lang true}
-  (:require [vs.toolchain.records :as records]))
+   Exit 0 · 1 as each verb says · 2 usage."
+  (:require [System :as System] [vs.toolchain.records :as records]))
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))
 

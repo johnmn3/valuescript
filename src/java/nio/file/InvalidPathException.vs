@@ -1,6 +1,6 @@
 (ns java.nio.file.InvalidPathException
   "java.nio.file.InvalidPathException — a path string that cannot be a Path (UP1 A6b); the message is the JDK's
-   `<reason>[ at index <i>]: <input>`." {:vs/lang true}
+   `<reason>[ at index <i>]: <input>`."
   (:require [vs.interop :as i]
             [java.net.URISyntaxException :as u]))
 

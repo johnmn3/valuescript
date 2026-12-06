@@ -1,0 +1,14 @@
+vs-record 1
+name clo-53db6e71519240fd
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:e15d1f92a6a9310a97554756d9bbda3ea3ed3b8998fb7cccbf0f03819041d231 120
+module clo-53db6e71519240fd clo-53db6e71519240fd.wasm sha256:8a5bde259d7a2d63e346de9f276baef56d2b45358227c7142bc6367ed4be8ddb 571 kind=1 cid=clo-53db6e71519240fd capc=1 argc=0 arity=65
+leaf clo-53db6e71519240fd 0 "\x01refer"
+leaf clo-53db6e71519240fd 1 "cohost.hosts.vs/session-core"
+leaf clo-53db6e71519240fd 2 "lookup-value"
+leaf clo-53db6e71519240fd 3 "\x01quote"
+leaf clo-53db6e71519240fd 4 "list"
+leaf clo-53db6e71519240fd 5 "\x02:only"
+leaf clo-53db6e71519240fd 6 "eval"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -773,3 +773,116 @@
       :else
       (str text "\n(println (\n" rend "\n " (if (= :value (:kind r)) (:name r) "nil") "))\n"))))
 
+
+;; ── THE DEFAULT CORE (docs/cohost-in-vs/PLAN.md K6) ─────────────────────────────────────────────────────────────────
+;; A program's namespace refers cohost.core's public functions — stock clojure/core.clj, emitted as VS source
+;; (vendor/cohost-core) — in place of VS's: compose.vs core-surface-text writes the refer into the ns form. These are
+;; its readers: cohost.core's publics read from the emitted file, and a source's ns form found by byte offset.
+
+(defn- spaces [k] (str/join (repeat k " ")))
+
+(defn blank-noise
+  "`src` with the bytes of every string (its quotes kept), every `;` comment and every character literal turned to
+   spaces: the same length, so an index read in it is an index into `src`."
+  [src]
+  (let [n (.-length src)]
+    (loop [i 0 start 0 out []]
+      (if (>= i n)
+        (str/join (conj out (.slice src start n)))
+        (let [c (.charCodeAt src i)]
+          (cond
+            (= c 59) (let [j (line-end src i n)] (recur j j (conj out (.slice src start i) (spaces (- j i)))))
+            (= c 34) (let [j (string-end src (inc i) n)
+                           k (min (inc j) n)]
+                       (recur k k (conj out (.slice src start i) "\"" (spaces (- k i (if (< j n) 2 1))) (if (< j n) "\"" ""))))
+            (and (= c 92) (< (inc i) n)) (let [j (token-end src (+ i 2) n)]
+                                           (recur j j (conj out (.slice src start i) (spaces (- j i)))))
+            :else (recur (inc i) start out)))))))
+
+(defn ns-form-span
+  "[start end] of the first top-level `(ns …)` form of `src` (`end` the index after its closing bracket), or nil."
+  [src]
+  (let [b (blank-noise src)
+        n (.-length b)]
+    (loop [i 0]
+      (let [s (ws-end b i n)
+            [f j] (read-form b i n false)]
+        (cond
+          (nil? f) nil
+          (and (coll-form? f "(") (seq (nth f 2)) (= "ns" (first (nth f 2)))) [s j]
+          :else (recur j))))))
+
+(defn- unmeta [f] (if (and (vector? f) (= :meta (nth f 0))) (unmeta (nth f 2)) f))
+
+(defn- private-meta?
+  "Does the def name `f` (as read with `keep`) carry ^:private or ^{:private true}."
+  [f]
+  (and (vector? f) (= :meta (nth f 0))
+       (let [m (nth f 1)]
+         (or (= m ":private")
+             (and (coll-form? m "{") (some (fn [x] (= x ":private")) (nth m 2)))
+             (private-meta? (nth f 2))))))
+
+(defn- macro-fn?
+  "Is `v` a macro's function as cohost's emitter writes one: (fn ([&form &env …] …)) or (fn [&form &env …] …), the
+   defmacro its expansion left behind with the setMacro call dropped."
+  [v]
+  (and (coll-form? v "(") (seq (nth v 2))
+       (contains? #{"fn" "fn*" "clojure.core/fn" "clojure.core/fn*"} (first (nth v 2)))
+       (let [args (rest (nth v 2))
+             args (if (and (token? (first args)) (name-token? (first args))) (rest args) args)
+             a (unmeta (first args))
+             form? (fn [p] (and (coll-form? p "[") (= "&form" (first (nth p 2)))))]
+         (boolean (or (form? a) (and (coll-form? a "(") (form? (unmeta (first (nth a 2))))))))))
+
+(defn core-publics
+  "The public functions and vars of the emitted cohost.core source `src`, in order, once each: every top-level
+   (def name v) — bare or as (do (def name v) …) — that is not private, not qualified, not the emitter's own helper (a `$`
+   in the name: `is$clojure_lang_ISeq`, `dot$meta`; clojure.core has none) and whose value is not a macro's function
+   (macro-fn?: VS keeps its own macros, which are the compiler's)."
+  [src]
+  (distinct-strings
+   (keep (fn [f]
+           (let [items (when (coll-form? f "(") (nth f 2))
+                 d (cond (= "def" (first items)) items
+                         (and (= "do" (first items)) (coll-form? (second items) "(") (= "def" (first (nth (second items) 2))))
+                         (nth (second items) 2))
+                 nm (when d (unmeta (second d)))]
+             (when (and (token? nm) (name-token? nm) (not (str/includes? nm "/")) (not (str/includes? nm "$"))
+                        (not (private-meta? (second d))) (not (macro-fn? (nth d 2 nil))))
+               nm)))
+         (read-forms (strip-noise src) true))))
+
+(def ^:private def-heads
+  #{"def" "defn" "defn-" "defmacro" "defmulti" "defonce" "deftype" "defrecord" "defprotocol" "definline" "defstruct"})
+
+(defn own-names
+  "The names `src` must keep for itself against a referred core: what its ns form's (:refer-clojure :exclude …) names,
+   what its other :require / :use specs refer by name, and every name a top-level def form of it defines (`declare`'s
+   too) — #{name …}. With (:refer-clojure :only [n …]), :only holds the names it takes from a core: {:only #{…}} beside."
+  [src]
+  (let [txt (strip-noise src)
+        nsf (ns-form-of txt false)
+        clauses (when nsf (rest (nth nsf 2)))
+        kv (fn [items k] (loop [xs items] (cond (empty? xs) nil (= k (first xs)) (second xs) :else (recur (rest xs)))))
+        names-of (fn [v] (if (coll-form? v "[") (filter name-token? (nth v 2)) []))
+        rc (some (fn [c] (when (and (coll-form? c "(") (= ":refer-clojure" (first (nth c 2)))) (rest (nth c 2)))) clauses)
+        refers (mapcat (fn [c]
+                         (when (require-clause? c)
+                           (mapcat (fn [spec] (when (coll-form? spec "[") (names-of (kv (rest (nth spec 2)) ":refer"))))
+                                   (rest (nth c 2)))))
+                       clauses)
+        defs (mapcat (fn [f]
+                       (let [items (when (coll-form? f "(") (nth f 2))]
+                         (cond (contains? def-heads (first items)) (let [nm (unmeta (second items))] (when (and (token? nm) (name-token? nm)) [nm]))
+                               (= "declare" (first items)) (filter name-token? (map unmeta (rest items)))
+                               :else nil)))
+                     (read-forms txt true))]
+    {:own (set (concat (names-of (kv rc ":exclude")) refers defs))
+     :only (when-let [o (kv rc ":only")] (set (names-of o)))}))
+
+(defn ns-name-of
+  "The name of the first top-level `(ns …)` form of `src`, or nil."
+  [src]
+  (when-let [f (ns-form-of (strip-noise src) true)]
+    (let [nm (unmeta (second (nth f 2)))] (when (and (token? nm) (name-token? nm)) nm))))
