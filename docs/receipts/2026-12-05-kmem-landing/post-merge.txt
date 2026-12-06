@@ -42,10 +42,23 @@ It reads "WS=4, at rest 1521 / 1537 / 1537". Its own receipt, replay-ws4rest.txt
 runs (the landing's rr-landed-ws4rest.out and this one) read 1521 / 1537 / 1553 — the same as WS=4 shipped install.
 Discriminator: the receipt file's pass-2 turn-43 line.
 
-## still open, not run here
-The five memory-suite reds of tests.txt (kcas_displaced_old_test, string_units_pairing_test, scope_per_form_test,
-page_tier_atom_test, tier_policy_atom_test) are not yet re-derived against the previous pair c915a49c0dd7be69
-(1d182492af3 promised it "in the next commit"; the re-derivation script was written, never run: rederive.log empty).
-scripts/kernel-rebuild:68 sources art_sha_prime from vs-wasm-leg without file_sha (which it calls since 2026-11-30):
-land.txt's `/dev/fd/63: line 3: file_sha: command not found`; art_table then hashes with sha256sum, so the cost is
-the memo, not a result.
+## the five memory-suite reds of tests.txt, re-derived against the previous pair (7:09-7:24 PM ET)
+kold = /home/user/wt/kold at c3e865e49c6, pair c915a49c0dd7be69; kland = the landed pair d551488e3687b0ab. Each file
+alone, `bin/vs test -v --jobs 1` under VS_ENGINE=wasmtime on both (no native front build for kold), not under
+heavy.lock (single files; the scratchpad's kmem/rederive-wt.sh, the coordinator's run), then `bin/vs run <file>` on both
+for the failing assertion (kmem/rd-detail.sh):
+  kcas_displaced_old_test     kold FAIL (11 passed, 1 failed) · kland FAIL (11 passed, 1 failed)
+                              both, byte-identical: `live blocks grew by 4005 over 2,000 rounds` · form: (< g 500)
+  string_units_pairing_test   kold FAIL (3 passed, 1 failed)  · kland FAIL (3 passed, 1 failed)
+                              both: FAIL: (= [6 3 "é"] [6 2 "él"])
+  scope_per_form_test         kold FAIL (33 passed, 1 failed) · kland FAIL (33 passed, 1 failed)
+                              both: expected [[5 1]] · actual [[4 12] [5 4] [7 271] [8 154] [9 78] [10 28] [11 49] [12 69]]
+                              (tests.txt's FAIL(timeout 60s) was the --jobs 4 run; alone it finishes in 37-38 s)
+  page_tier_atom_test         kold WALLED(compile rc 124: timeout 60s) 70 s · kland the same, 72 s
+  tier_policy_atom_test       kold WALLED(compile rc 124: timeout 60s) 81 s · kland the same, 85 s
+All five predate the kmem landing: each reads the same on the previous pair, with the same failing line. None is a
+regression of d551488e3687b0ab.
+
+## the tool defect, fixed
+scripts/kernel-rebuild:68 sourced art_sha_prime from vs-wasm-leg without file_sha (which it calls since 2026-11-30):
+land.txt's `/dev/fd/63: line 3: file_sha: command not found`. Fixed in 532eec613db (the extraction takes file_sha()).
