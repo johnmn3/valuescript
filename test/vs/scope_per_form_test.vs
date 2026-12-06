@@ -205,24 +205,50 @@
 ;; the running sum bounded at 60,475 under the queue's pressure mark (65,535 entries) over 160,000 repetitions, a 10,000
 ;; window anywhere from -1,792 to 6,580: a bounded backlog, no per-repetition block. A leaked outer keep (the f+20 bug)
 ;; is a class-5 map a repetition, which no flush frees. So each window opens in one top-level form, runs in the next and
-;; closes in a third: every unit's toss is depth 1 and runs the advancing flush (tl_toss_flush_due's first arm), so the
-;; counters read what the units left after their flushes — the claim, without the batch's phase. A form before each
-;; window drains what came before it; both windows have the same three-form shape
+;; closes in a third. A form before each window drains what came before it; both windows have the same shape.
+;; THE DRAIN (2026-12-06, re-derived on kold and kland: the old window, closed right after the run, read [[4 12] [5 4]
+;; [7 271] [8 154] [9 78] [10 28] [11 49] [12 69]] against the base's [[5 1]]). The windows' top-level forms are the
+;; run's scope, not units, so no toss of theirs ran an advancing flush; the left-over was blocks parked under the
+;; epoch, waiting for the minimum pinned epoch to move two past them. MEASURED (kland pair, one `vs run` of these
+;; windows, left-by-class, window closed right after the run, then after the drain below):
+;;   repetitions        closed at once                                                          after the drain
+;;       0             [[5 1]]                                                                  [[3 12] [5 1]]
+;;   1,000             [[4 12] [5 4] [7 271] [8 154] [9 78] [10 28] [11 49] [12 69]]             [[3 12] [5 1]]
+;;   3,000             [[4 32] [5 9] [7 679] [8 371] [9 186] [10 88] [11 152] [12 174]]          [[3 12] [5 1]]
+;;  10,000             [[3 5905] [4 12] [5 4] [7 274] [8 154] [9 78] [10 30] [11 57] [12 69]]   —
+;;   1,000 again       [[4 12] [5 4] [7 271] [8 154] [9 78] [10 28] [11 49] [12 69]]             [[3 12] [5 1]]
+;; flat in the repetitions (10,000 leaves what 1,000 leaves, its [3 5905] the dotimes counter's 4096..9999 boxed once
+;; each into program_runtime.vs's permanent wide table $bc_wide), and gone after the drain: the flush backlog, no
+;; per-repetition block. Eight empty units alone (advancing flushes, no epoch moved) left it exactly; four rounds of
+;; the drain below left [[3 4] [4 6] [5 4] [7 98] [8 46] [9 20] [10 8]]; twelve left the base. So each window runs its repetitions, then
+;; drains in a form of its own — twelve rounds of the existing entry points: the epoch moved (rt-epoch-inc), a unit's
+;; toss (its advancing flush), the sweep (rt-sweep, the gated flush) — and closes after it. The drain's own allocations
+;; are the same in both windows ([3 12]: rt-epoch-inc's twelve answers, new epochs past 4095, each boxed once into the
+;; wide table), so the claim stays the base's equality, unchanged
+(defn- drain! []
+  (dotimes [_ 12]
+    (vs.core/rt-epoch-inc)
+    (let [u (vs.core/rt-unit-begin)] (vs.core/rt-unit-end u))
+    (vs.core/rt-sweep))
+  nil)
 (defn- left-start [] (vs.core/rt-alloc-track-start) nil)
 (defn- left-stop [] (let [s (vs.core/rt-alloc-track-stop) r (left-by-class s)] (vs.core/rt-kstat-free s) r))
 (reps 10)
+(drain!)
 (def ^:private d7c-drain-0 nil)
 (left-start)
 (reps 0)
+(drain!)
 (def ^:private d7c-base (left-stop))
 (def ^:private d7c-drain-1 nil)
 (left-start)
 (reps 1000)
+(drain!)
 (def ^:private d7c-l (left-stop))
 
 (deftest d7c-nested-inline-keeps-leak-nothing
   (testing "an outer scope keeps v1, a nested scope keeps v2, both close: the values read whole after the tosses and
-            1,000 repetitions leave what 0 leave, each window's units flushed by their own tosses — before the f+20 fix
+            1,000 repetitions leave what 0 leave, each window read after the flush backlog drained — before the f+20 fix
             the outer inline keep leaked on every nesting"
     (let [r (nested-inline-keep-form)]
       (is (= [100 200] r) (str "the values read whole after the tosses: " (pr-str r)))
