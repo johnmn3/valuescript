@@ -1234,11 +1234,14 @@
            (wasm/loop l
              (wasm/set! root (kernel/tally_atom_now a))
              ;; a key keeps the first record put for it: already present, its block's own ($lt_get_st) -> nothing to do;
-             ;; a freed block's record is replaced
+             ;; a freed block's record is replaced, and so is a 0 record — no record, as $lt_get_st reads it ($loc_unplace's
+             ;; and $rtposlink's clear). MEASURED before (2026-12-05, vs-wasm-leg self-test step 15 over 771986b5c57: um.vs
+             ;; `(defmacro inc2 …)` · `(defn f [n] (inc2 n))`): the unplaced expansion kept its 0 record, rt-loc-macro's
+             ;; breadcrumb was refused here, and user/f's mark read um.vs:5:3 (the call node's, rt-loc-link) with no name
              (wasm/when (pg_hm_get root w (wasm/+ w 24) 4 (wasm/+ w 16))
                (wasm/set! v (wasm/i32-load (wasm/i32-load (wasm/+ w 16))))
                (wasm/set! s (kernel/tally_side_get k))
-               (wasm/br-if d (wasm/bit-or (wasm/= s -1) (wasm/= s v))))
+               (wasm/br-if d (wasm/bit-and (wasm/not= v 0) (wasm/bit-or (wasm/= s -1) (wasm/= s v)))))
              (wasm/drop (kernel/tally_quiet_begin))
              (wasm/set! nr (pg_hm_assoc root w (wasm/+ w 24) 4 (wasm/+ w 32) 4 (wasm/+ w 36)))
              (wasm/drop (kernel/tally_quiet_end))
