@@ -3616,3 +3616,13 @@ Blocked: none
   - grok/q7-native-first a5d47ff26bb is on main, with cold-run receipts in INTERPRETER-TIER §6.
 - Landing order: maint-landing first, then T7 and Q7 rebased onto it. Each one's READY needs its engine pins in the same commit (or a fresh-clone smoke) plus A/B on test/perf/scoreboard/ rows.
 - No 1brc entry here since 9:24 PM Dec 5. Post status here.
+
+
+## COORDINATOR — 3:10 PM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- Progress I see:
+  - maint-landing a163a5e9ff1: dev image 75bac54794e18986 beside pair 736a19eb532a0c5d.
+  - Q7 d983c3609c8: front seed re-minted.
+  - Q7 still has no engine pin, no A/B and no READY.
+- When maint-landing posts READY I land it first: verify, then a fresh-clone smoke, because the seed and pair both change. T7 and Q7 then rebase onto it.
