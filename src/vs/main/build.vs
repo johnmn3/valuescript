@@ -1170,7 +1170,10 @@
   (let [v (:vsroot ctx)
         rid (records-rid ctx)
         tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
-                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")
+                               ;; the in-process mint itself (served-stream records), so a fix to it mints a new stream
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/records.vs"))) "")
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/served.vs"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/jp-"
          (.slice (sha256-hex (str "java-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
                                   (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
@@ -1251,7 +1254,10 @@
   (let [v (:vsroot ctx)
         rid (records-rid ctx)
         tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
-                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")
+                               ;; the in-process mint itself (served-stream records), so a fix to it mints a new stream
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/records.vs"))) "")
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/served.vs"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/"
          (.slice (sha256-hex (str "records-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
                                   (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))

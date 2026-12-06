@@ -1224,7 +1224,7 @@
           (reduce (fn [[by prov] [_ d raw]]
                     (let [r (assoc (read-record raw) :raw raw) src (:source r) kern (contains? kernel-links (:link r))
                           prov (if (and (contains? cset src) (not kern))
-                                 (reduce (fn [prov m] (let [c (present m "cid")] (if (and c (not (contains? prov c))) (assoc prov c [d r]) prov))) prov (:mods r))
+                                 (reduce (fn [prov m] (let [c (present m "cid")] (if (and c (or (not (contains? prov c)) (= (:name r) c))) (assoc prov c [d r]) prov))) prov (:mods r))
                                  prov)
                           by (if (and (contains? sset src) (not kern)) (update by src (fn [v] (conj (or v []) [d r]))) by)]
                       [by prov]))
@@ -1284,7 +1284,11 @@
                                  macros)]
                     [parts k (inc form) clos unmatched (conj names nm) macros]))
                 acc (b/sort-by-index before? (get by-src src)))))
-           [parts k form clos [] [] []] srcs)
+           ;; the names begin with the extras' own records, one form each as p.rec numbers them: the bundle (eve.vsrb, THE
+           ;; SESSION's install) is made from the names, and an extra left out of them was never installed — every form
+           ;; of the subset naming it missed it by name (MEASURED 2026-12-06: cohost.adapter/installed's defonce thunk
+           ;; clo-413984bb1c0f2815, carried by eve's data.cljc, so no adapter, no h-* capability, cohost.core/get trapping)
+           [parts k form clos [] (mapv (fn [[_ _ _ r]] (:name r)) extra) []] srcs)
           rec (b/join-bytes (conj parts (closures-entry clos)))]
       (when (seq unmatched)
         (doseq [n (take 20 unmatched)] (println (cat* "RECORDS-EVESTREAM-STALE " n " (span matches no form of the current source)")))
