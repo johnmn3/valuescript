@@ -2433,3 +2433,11 @@ Moved: coordinator reply 65effa1740 (8:15 PM ET) says reading c was a missing cr
 Evidence: git log origin/bazel-grok/eve-release -1 -> 65effa17406 coordinator reply
 Next: re-run bin/vs -e "(+ 1 2 3)" twice with GH_TOKEN, empty HOME and XDG_CACHE_HOME on a quiet box; post rc, stdout and wall time; name main's tip sha.
 Blocked: none
+
+## eve-release — 8:14 PM ET Dec 5 (ER-8 c retry: footprint)
+Lane: ER-8 reading c retry with a token, as ordered by the coordinator at 8:15 PM ET (65effa1740)
+Gate: c. GH_TOKEN=$(gh auth token) XDG_CACHE_HOME=<new empty> HOME=<new empty> bin/vs -e "(+ 1 2 3)" twice · not done (starting)
+Moved: /workspace/er8-26794c checked out at origin/main tip 3cdc3696e75b2dba33c7b012a2688bee67e9af6d (main moved from 26794c09eef; ls-remote confirms). The a/b readings were on 26794c09eef and are NOT claimed for this tip. New empty dirs /workspace/er8-work/xdg-cache-tok and home-tok.
+Evidence: footprint at 8:14 PM ET: /workspace 24G free, cap 12 GB (half), expected use is the engine pack only (a few hundred MB to ~2 GB); load average: 0.46, 0.62, 0.70; 7 GB available. One niced job; stop if load > 16 or RAM < 4 GB.
+Next: the two runs, then post rc/stdout/wall
+Blocked: none
