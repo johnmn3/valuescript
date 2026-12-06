@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/odd?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4e4c81ed2e5dfa8eddf8769b6b47ac6779e81d72575524f25589e6d22b7d328a 28
+module value value.wasm sha256:03d26f31a6c82d3f0968f352bb50e2c30ae8a50bd979d3961be54119a3cdc43e 496 kind=2
+module meta meta.wasm sha256:c58b3bb9ef24b5e334541c458eac75b5888c6ca1526c00c1e892baf14304a3b8 481 kind=0
+leaf value 0 "cohost.core/odd?"
+leaf value 1 "vs.core/num-odd?"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/odd?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

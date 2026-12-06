@@ -1,0 +1,5 @@
+# the classes the seat acceptance test serves: commons-io's, which usermanager's closure carries (K6-SCOPE §6).
+# JDK classes are not listed: the shims answer those, and GenSeat reads a class's members from the JVM it runs on,
+# whose JDK is newer than TeaVM's classlib (java.lang.StringBuilder.repeat is not in 0.14.1's).
+org.apache.commons.io.FilenameUtils
+org.apache.commons.io.output.StringBuilderWriter

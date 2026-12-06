@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/shutdown-agents
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:0ec2209539e69ab72f4e2b945d72ac16fbf44a397dfb80b44f719ad455a748ae 50
+module value value.wasm sha256:27ad73433285422733785ccfdf3bc82c8682db7fad4443f0561e497912597def 506 kind=2
+module meta meta.wasm sha256:41990162f375f872cf342cfb1cb3c09c69c08feab459e4b6cf7dce4b019cf311 492 kind=0
+leaf value 0 "cohost.core/shutdown-agents"
+leaf value 1 "shutdown-agents"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/shutdown-agents"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

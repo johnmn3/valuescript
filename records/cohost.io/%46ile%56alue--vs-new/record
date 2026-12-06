@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.io/FileValue--vs-new
+source vendor/cohost/src/cohost/io.cljc
+span sha256:2bd4fa1fcf2457ae0c747ad5c1a7ed4e9e971b71396b1d0dce359d76c7927a04 144
+order 1000000
+module fn fn.wasm sha256:98d14925ff75ffa6c3fed5b0be44c00193a09914d7217b658c721ac876df0ada 640 kind=1 arity=66
+leaf fn 0 "cohost.io/FileValue--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1908471581"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

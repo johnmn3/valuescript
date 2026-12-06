@@ -3,7 +3,7 @@ name vacohost.core/with-redefs
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:d87dab99470395cf73ca22ac25950c4cfd555e4a574b16c0988726ad10349856 3601 kind=1 arity=68
+module fn fn.wasm sha256:f86e9a021d14632884d7985c0dc5e845e017ee84c5fc0c2384bccd8fae55127d 3605 kind=1 arity=68
 leaf fn 0 "\x01cohost.core\x00with-redefs-fn"
 leaf fn 1 "list"
 leaf fn 2 "cohost.core/map"
@@ -55,4 +55,4 @@ leaf fn 47 "concat"
 leaf fn 48 "seq"
 leaf fn 49 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

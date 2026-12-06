@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.shim/-contains
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8dc069025652265c8ab1b984b4243a026f695574cf5b4fa320f2d262c2e5887e 54
+module meta meta.wasm sha256:2c1788228d2c67853c6a6671fb601038b19baf24f2bb428d5492f7f6a349382b 489 kind=0
+module fn fn.wasm sha256:33cba9f634bae64be20a72fc5ec32dbc3ccaec0e2e2bfe5f2c439d6382409adc 608 kind=1 arity=66
+leaf meta 0 "cohost.shim/-contains"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/-indexOf"
+leaf fn 1 "vs.core/num-neg?"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

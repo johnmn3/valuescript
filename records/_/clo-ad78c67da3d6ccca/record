@@ -1,0 +1,10 @@
+vs-record 1
+name clo-ad78c67da3d6ccca
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-ad78c67da3d6ccca clo-ad78c67da3d6ccca.wasm sha256:ff9fde701c95323d75d7884dd7c27b78a3b6bfd3d5e61102eae9d4d2eb2febce 460 kind=1 cid=clo-ad78c67da3d6ccca capc=0 argc=1 arity=65
+leaf clo-ad78c67da3d6ccca 0 "meta"
+leaf clo-ad78c67da3d6ccca 1 "\x02:name"
+leaf clo-ad78c67da3d6ccca 2 "get"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,7 @@
+vs-record 1
+name clo-1f11e6fe64e37b91
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b861afe9a4a3e774746b501b32bc07641fb97b09fe78060c75e0a8d0ed7f9ea9 1782
+module clo-1f11e6fe64e37b91 clo-1f11e6fe64e37b91.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 cid=clo-1f11e6fe64e37b91 capc=0 argc=1 arity=65
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

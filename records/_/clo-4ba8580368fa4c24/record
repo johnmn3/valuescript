@@ -1,0 +1,8 @@
+vs-record 1
+name clo-4ba8580368fa4c24
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:874005a10b753fae6e15fec65b513ecc0b697698c8844e8eeed267afaf48d9cc 169
+module clo-4ba8580368fa4c24 clo-4ba8580368fa4c24.wasm sha256:db61d8d53ad24587a63ccc9dc37157e4aeb8823c2493b1683fee2ee54e24c9f0 583 kind=1 cid=clo-4ba8580368fa4c24 capc=1 argc=1 arity=66
+leaf clo-4ba8580368fa4c24 0 "repeat"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

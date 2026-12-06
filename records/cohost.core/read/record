@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/read
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c5252027be8bd9ffe0a3b881fd5114e197a5c7c9048319509282e86318934112 28
+module value value.wasm sha256:069825ea3fb2d5c68b1115ef7d750c2833d3e1406ea3da73edfd30ce3585360e 484 kind=2
+module meta meta.wasm sha256:79868718675281cb69e023897a6cd0859b447f2117953c7f781379197a98a877 481 kind=0
+leaf value 0 "cohost.core/read"
+leaf value 1 "read"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/read"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

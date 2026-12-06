@@ -1,0 +1,10 @@
+vs-record 1
+name clo-4c95d0dd121831c3
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:e998580e258ea967ae4d85d0c0359847d363e3e3e83a8f284bc15b9b09727a1b 71
+module clo-4c95d0dd121831c3 clo-4c95d0dd121831c3.wasm sha256:58e7b9be97ff10bc18bcad4a6e698817a9379c71c0d03472e72a62345a0fb341 857 kind=1 cid=clo-4c95d0dd121831c3 capc=0 argc=1 arity=65
+leaf clo-4c95d0dd121831c3 0 "vs.core/rt-lng-bits"
+leaf clo-4c95d0dd121831c3 1 "vs.core/num-sub"
+leaf clo-4c95d0dd121831c3 2 "vs.core/num-gt"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

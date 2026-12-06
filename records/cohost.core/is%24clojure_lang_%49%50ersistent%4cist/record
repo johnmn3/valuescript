@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.core/is$clojure_lang_IPersistentList
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:25b3b4faed7ebad837f18aac09e7112a42bdf19c96d8cc0db9bb5db56815c633 112
+module meta meta.wasm sha256:3e304bec378f9b4aa7236e01b1dfabff77af9142798ae6bef5573f791f2f6d5b 511 kind=0
+module fn fn.wasm sha256:178274b7d6098383b4057927bb7b7c62eb3b0cb5fcc4394d924a0b09e41f18d6 490 kind=1 arity=65
+leaf meta 0 "cohost.core/is$clojure_lang_IPersistentList"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01clojure.lang.IPersistentList"
+leaf fn 1 "cohost.shim/instance-of?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

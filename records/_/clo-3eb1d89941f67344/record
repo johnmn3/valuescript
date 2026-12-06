@@ -1,0 +1,9 @@
+vs-record 1
+name clo-3eb1d89941f67344
+source vendor/cohost/src/cohost/http.cljc
+span sha256:252c4a516ff6f6c5ae7d8c3dc573efe13fa17e585bcc0d7ede0da2ef79ff2527 619
+module clo-3eb1d89941f67344 clo-3eb1d89941f67344.wasm sha256:d492016bfec80ce18e73fb8033b84d9db5fe451a4ad676436226a992e73ae0bb 540 kind=1 cid=clo-3eb1d89941f67344 capc=1 argc=0 arity=65
+leaf clo-3eb1d89941f67344 0 "clo-653e8992f2e1d8d1"
+leaf clo-3eb1d89941f67344 1 "cohost.adapter/try-all"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

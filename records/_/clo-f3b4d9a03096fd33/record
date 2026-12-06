@@ -1,0 +1,9 @@
+vs-record 1
+name clo-f3b4d9a03096fd33
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5933a485c219b610a67b733a12199e31b83411a48f693ecabb96b92d904cafc0 478
+module clo-f3b4d9a03096fd33 clo-f3b4d9a03096fd33.wasm sha256:ec1de83792feeab0da0ed026a14c9ad9e03934ac78071db2b9ba242aa2781eda 569 kind=1 cid=clo-f3b4d9a03096fd33 capc=1 argc=1 arity=66
+leaf clo-f3b4d9a03096fd33 0 "symbol?"
+leaf clo-f3b4d9a03096fd33 1 "get"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

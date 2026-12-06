@@ -1,0 +1,10 @@
+vs-record 1
+name clo-132a0d9f9dcc98ac
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:81a3d4ff875a73865005d90de1992340c43ee0f8583c8dc83c4c852e15bc8818 389
+module clo-132a0d9f9dcc98ac clo-132a0d9f9dcc98ac.wasm sha256:219082940449fe050b4f8cc50d16fb33ab62e9523fd460f1edae10bd9694e0c6 578 kind=1 cid=clo-132a0d9f9dcc98ac capc=2 argc=0 arity=66
+leaf clo-132a0d9f9dcc98ac 0 "cohost.core/dot$get"
+leaf clo-132a0d9f9dcc98ac 1 "lookup-value"
+leaf clo-132a0d9f9dcc98ac 2 "cohost.shim/TimeUnit-MILLISECONDS"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-9b43805d46b0e091
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-9b43805d46b0e091 clo-9b43805d46b0e091.wasm sha256:dd9ab643504cb7bb73ce6861ee0d44065cfd81a2d116847480dbc0a29242436e 641 kind=1 cid=clo-9b43805d46b0e091 capc=0 argc=1 arity=65
+leaf clo-9b43805d46b0e091 0 "cohost.shim/hc-chunked?"
+leaf clo-9b43805d46b0e091 1 "lookup-value"
+leaf clo-9b43805d46b0e091 2 "cohost.shim/chunked-cons?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-7b1ba31fe5308d4d
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:e821743e7b4c94d7dcd4e6f57d6dbd1fbaf0f464c2d059403598772ca2648e75 521
+module clo-7b1ba31fe5308d4d clo-7b1ba31fe5308d4d.wasm sha256:e82a9bbd90231a450ac4aa139d8182da404adc168a50e7cc34df795fd9eac996 804 kind=1 cid=clo-7b1ba31fe5308d4d capc=2 argc=0 arity=66
+leaf clo-7b1ba31fe5308d4d 0 "\x02:eve"
+leaf clo-7b1ba31fe5308d4d 1 "get"
+leaf clo-7b1ba31fe5308d4d 2 "cohost.atom/factory"
+leaf clo-7b1ba31fe5308d4d 3 "lookup-value"
+leaf clo-7b1ba31fe5308d4d 4 "deref"
+leaf clo-7b1ba31fe5308d4d 5 "\x02:reset-eve!"
+leaf clo-7b1ba31fe5308d4d 6 "reset!"
+leaf clo-7b1ba31fe5308d4d 7 "\x02:gate"
+leaf clo-7b1ba31fe5308d4d 8 "\x02:root"
+leaf clo-7b1ba31fe5308d4d 9 "\x02:open"
+leaf clo-7b1ba31fe5308d4d 10 "zipmap"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

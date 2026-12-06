@@ -1,0 +1,11 @@
+vs-record 1
+name clo-9a97782a210a35d4
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8011c38850418bff80094b71334533f984510e47bf19ba1e13e9765d6c36866a 262
+module clo-9a97782a210a35d4 clo-9a97782a210a35d4.wasm sha256:2da7c7e2bea42208fd0333498497481031f608ca35649b86442fea45ae5743ed 683 kind=1 cid=clo-9a97782a210a35d4 capc=1 argc=2 arity=67
+leaf clo-9a97782a210a35d4 0 "seq"
+leaf clo-9a97782a210a35d4 1 "apply"
+leaf clo-9a97782a210a35d4 2 "sorted-map-by"
+leaf clo-9a97782a210a35d4 3 "cohost.shim/unsupported"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

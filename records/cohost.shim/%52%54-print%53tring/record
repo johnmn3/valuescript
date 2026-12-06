@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/RT-printString
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:5460473cc285b4636d6fc81739e15eb890baff5bbff986a3311ceed875eac6da 27
+module value value.wasm sha256:80236bce3b8c1e51c5dc1f9c51d94f61180151ab5c71101c87793406f3e049e6 496 kind=2
+module meta meta.wasm sha256:25611e4271db1be4971c39d97ba33bca9104a60b4c6f065a06b151913d871ec7 491 kind=0
+leaf value 0 "cohost.shim/RT-printString"
+leaf value 1 "pr-str"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/RT-printString"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

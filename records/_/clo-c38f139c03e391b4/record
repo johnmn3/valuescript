@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c38f139c03e391b4
+source vendor/cohost/src/cohost/memory.cljc
+span sha256:5c33ca8d19753aaf146ed4bb0777864e8b31a7d05c35f27656737b8672237b25 330
+module clo-c38f139c03e391b4 clo-c38f139c03e391b4.wasm sha256:cba565a8f311ee6a80dc357d8d20dcf0f5764061f09829852af9f2095bfc7458 503 kind=1 cid=clo-c38f139c03e391b4 capc=1 argc=0 arity=65
+leaf clo-c38f139c03e391b4 0 "assoc"
+leaf clo-c38f139c03e391b4 1 "lookup-value"
+leaf clo-c38f139c03e391b4 2 "\x02:closed"
+leaf clo-c38f139c03e391b4 3 "swap!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

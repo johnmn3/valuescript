@@ -1,0 +1,9 @@
+vs-record 1
+name clo-52ff356cc9e5e397
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:4707311aec08ee073b996dfef81903facada5aafc7e8ad669a544da65bbfdff6 1406
+module clo-52ff356cc9e5e397 clo-52ff356cc9e5e397.wasm sha256:fcdf3983078f3810c6e31bca8454132c75ea9c4f835bb8c524e5c8c55dacbe4d 781 kind=1 cid=clo-52ff356cc9e5e397 capc=2 argc=1 arity=67
+leaf clo-52ff356cc9e5e397 0 "nth"
+leaf clo-52ff356cc9e5e397 1 "vs.core/num-le"
+layout value collection
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

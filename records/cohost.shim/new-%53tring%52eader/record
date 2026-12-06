@@ -1,0 +1,20 @@
+vs-record 1
+name cohost.shim/new-StringReader
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:533b87e29467c2e460c76f629f68b13b2c99fa8b3a22820f9f5b34f9f7e86b20 52
+module meta meta.wasm sha256:d86a32978a128221ada80cde74019f99e508c76ed3bb3a287094ce7fdf933051 496 kind=0
+module fn fn.wasm sha256:0e8a37ee1edfb5719b1da653b45c0c775d5a133c764f4c3e1fb01497b89fed21 630 kind=1 arity=65
+leaf meta 0 "cohost.shim/new-StringReader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x02:cohost.io/string-reader"
+leaf fn 1 "\x02:text"
+leaf fn 2 "vs.interop/java-str"
+leaf fn 3 "\x02:pos"
+leaf fn 4 "\x02:closed?"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "atom"
+leaf fn 7 "cohost.io/value"
+inline cohost.io/string-reader
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

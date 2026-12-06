@@ -1,0 +1,8 @@
+vs-record 1
+name clo-9bb1c9013918fd72
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c45fe977d287eea70a0bc432b21d2790cc2313ba90d34664a1516e41d5a74468 129
+module clo-9bb1c9013918fd72 clo-9bb1c9013918fd72.wasm sha256:a568c45ae6ea3c7a5820fef7298c969c5741b7a1755adb75137a9b439b7b8a4f 433 kind=1 cid=clo-9bb1c9013918fd72 capc=1 argc=0 arity=65
+leaf clo-9bb1c9013918fd72 0 "meta"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

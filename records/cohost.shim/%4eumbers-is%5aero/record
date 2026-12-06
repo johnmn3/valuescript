@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/Numbers-isZero
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05dc1e4adc196a53a4daf5206c01c42bc6b891acfa72171058144d743d2e6850 26
+module value value.wasm sha256:69c00617727733c38d6af2a85bded437faf068e51128ff2cf36a44fd5834fbf9 507 kind=2
+module meta meta.wasm sha256:4acbd032abd03af541c640fa92927aa42e316be3941a16eec02cd2b2cdb43df7 491 kind=0
+leaf value 0 "cohost.shim/Numbers-isZero"
+leaf value 1 "vs.core/num-zero?"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Numbers-isZero"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

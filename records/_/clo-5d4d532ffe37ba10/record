@@ -1,0 +1,9 @@
+vs-record 1
+name clo-5d4d532ffe37ba10
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:25318c9fdc0b1a3ffb1ad236642f3945d41c0d9a13a91c6fbe235b7ab74b208c 178
+module clo-5d4d532ffe37ba10 clo-5d4d532ffe37ba10.wasm sha256:ae7c24b317f2ced1a143233adb4eb0205e4d64fac3a30c05286096eb9ba96e84 824 kind=1 cid=clo-5d4d532ffe37ba10 capc=1 argc=2 arity=67
+leaf clo-5d4d532ffe37ba10 0 "str"
+leaf clo-5d4d532ffe37ba10 1 "vs.core/num-equals"
+layout value collection
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-0b4b88b4840a8a1f
+source vendor/cohost/src/cohost/io.cljc
+span sha256:533a193332ba6e2b526e389d652adf1b76f7530f73ae5698fcbe062edffbbcef 1860
+module clo-0b4b88b4840a8a1f clo-0b4b88b4840a8a1f.wasm sha256:63eb8066ba41ed008ad02013b7562b278e4581c91de6b2f7fc717d6b2cfea4e0 704 kind=1 cid=clo-0b4b88b4840a8a1f capc=0 argc=3 arity=67
+leaf clo-0b4b88b4840a8a1f 0 "cohost.io/BufferedInputStreamValue--vs-shape"
+leaf clo-0b4b88b4840a8a1f 1 "lookup-value"
+leaf clo-0b4b88b4840a8a1f 2 "\x02:vs-lay--1342216685"
+leaf clo-0b4b88b4840a8a1f 3 "vs.core/rt-struct-alloc-t"
+leaf clo-0b4b88b4840a8a1f 4 "vs.core/rt-struct-set-mut"
+layout value collection
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

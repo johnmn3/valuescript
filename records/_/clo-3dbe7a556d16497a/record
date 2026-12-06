@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3dbe7a556d16497a
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-3dbe7a556d16497a clo-3dbe7a556d16497a.wasm sha256:d9de611ce63a74380a052bdaf1e19964d39c0e84ef91c8171f9172bfb8632e25 573 kind=1 cid=clo-3dbe7a556d16497a capc=0 argc=1 arity=65
+leaf clo-3dbe7a556d16497a 0 "string?"
+leaf clo-3dbe7a556d16497a 1 "slurp"
+leaf clo-3dbe7a556d16497a 2 "vs.interop/-slurp"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

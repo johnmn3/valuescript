@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/-more
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bc92873469880b671f78540f9fcaceed7002801c6e03deda64e3f60549175459 16
+module value value.wasm sha256:dfd0fc8da673d2f772a834107c5327a82e9db7972f30ff35fe3728e64e9ef858 485 kind=2
+module meta meta.wasm sha256:3874adb298868be5b7bac352d6a7c7aefafeef8fd28e9991a2603703cdc61d4e 482 kind=0
+leaf value 0 "cohost.shim/-more"
+leaf value 1 "rest"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-more"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.shim/->TZVal
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6e22812f60e1169edb8061d3a8f8b5af8151b2be3edf27cf552377b1a6e535fd 159
+order 1000000
+module fn fn.wasm sha256:7d0dde1113062578f5207d05ce724adada51058ba56b6059a4255e235aff09ba 638 kind=1 arity=66
+leaf fn 0 "cohost.shim/TZVal--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-215609932"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

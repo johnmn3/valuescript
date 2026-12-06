@@ -1,0 +1,12 @@
+vs-record 1
+name clo-6a30ba1624a7cb09
+source vendor/cohost/src/cohost/io.cljc
+span sha256:533a193332ba6e2b526e389d652adf1b76f7530f73ae5698fcbe062edffbbcef 1860
+module clo-6a30ba1624a7cb09 clo-6a30ba1624a7cb09.wasm sha256:ad69229ded6bd9d9e3f191bdc6d56e617200bf1f411ee1a651c69ff3ec706196 703 kind=1 cid=clo-6a30ba1624a7cb09 capc=0 argc=3 arity=67
+leaf clo-6a30ba1624a7cb09 0 "cohost.io/BufferedOutputStreamValue--vs-shape"
+leaf clo-6a30ba1624a7cb09 1 "lookup-value"
+leaf clo-6a30ba1624a7cb09 2 "\x02:vs-lay--73893248"
+leaf clo-6a30ba1624a7cb09 3 "vs.core/rt-struct-alloc-t"
+leaf clo-6a30ba1624a7cb09 4 "vs.core/rt-struct-set-mut"
+layout value collection
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

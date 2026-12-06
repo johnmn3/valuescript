@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/RT-first
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:60d4beca8a1034e8656133ccec6f66af32c4ab23a6bfc76c3a790921befc34b3 20
+module value value.wasm sha256:e82100455cb3b5f64dbe1d0153dfecd19a986d3842177fad234c14aaf084d5d9 489 kind=2
+module meta meta.wasm sha256:3809799490b89d11d293b3883f1bde5c23749604194004e83215952edd43a934 485 kind=0
+leaf value 0 "cohost.shim/RT-first"
+leaf value 1 "first"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/RT-first"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

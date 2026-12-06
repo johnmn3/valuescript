@@ -533,7 +533,7 @@
          ;; nil and an absent one alike — not the whole environment (MEASURED: two composes of one compile differ in
          ;; route variables these never read, and the whole-environment key missed)
          ek (mapv (fn [k] (let [x (env ctx k)] (if (= x "") nil x)))
-                  ["VS_EVE_STREAM_USE" "VS_EVE_STREAM" "VS_EVE_ROOT" "VS_JAVA_SRC" "VS_JAVA_QUOTED" "VS_LIB_ROOTS"
+                  ["VS_EVE_STREAM_USE" "VS_EVE_STREAM" "VS_EVE_ROOT" "VS_JAVA_SRC" "VS_JAVA_ROOTS" "VS_JAVA_QUOTED" "VS_LIB_ROOTS"
                    "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_HOST_ROOTS" "VS_GIT_ROOTS" "VS_SOURCE_DIR" "LIB_CHAIN_SKIP"])
          jl (fn [f] (c/memo ctx [:java-libs f ek] (fn [] (j/java-libs ctx f))))
          ljlibs (reduce (fn [acc lf]
@@ -1240,7 +1240,10 @@
   (let [v (:vsroot ctx)
         rid (records-rid ctx)
         tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
-                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")
+                               ;; the in-process mint itself (served-stream records), so a fix to it mints a new stream
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/records.vs"))) "")
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/served.vs"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/jp-"
          (.slice (sha256-hex (str "java-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
                                   (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
@@ -1321,7 +1324,10 @@
   (let [v (:vsroot ctx)
         rid (records-rid ctx)
         tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
-                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")
+                               ;; the in-process mint itself (served-stream records), so a fix to it mints a new stream
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/records.vs"))) "")
+                               (or (fs/read-text (path ctx (str v "/src/vs/toolchain/served.vs"))) "")))]
     (str (cache-home ctx) "/vs-hosts/eve-stream/"
          (.slice (sha256-hex (str "records-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
                                   (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))

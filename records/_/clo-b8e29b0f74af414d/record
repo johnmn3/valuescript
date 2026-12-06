@@ -1,0 +1,12 @@
+vs-record 1
+name clo-b8e29b0f74af414d
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d62e5651d06139a3db933f50d2304dd4bca199909e50af7a56aafeb40f53169f 108
+module clo-b8e29b0f74af414d clo-b8e29b0f74af414d.wasm sha256:8beeb7414e15f60279f3fd6950350a1e5bd6232e708da97c74eaf538ccb91704 514 kind=1 cid=clo-b8e29b0f74af414d capc=0 argc=1 arity=65
+leaf clo-b8e29b0f74af414d 0 "\x02:method"
+leaf clo-b8e29b0f74af414d 1 "DELETE"
+leaf clo-b8e29b0f74af414d 2 "str"
+leaf clo-b8e29b0f74af414d 3 "\x02:publisher"
+leaf clo-b8e29b0f74af414d 4 "assoc"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

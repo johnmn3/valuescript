@@ -1,0 +1,13 @@
+vs-record 1
+name clo-c7fbb094a0f8cec4
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:95276d0ee7e1ede2741d05731c72052e9476246a9662be4b1c45c99a372abb90 119
+module clo-c7fbb094a0f8cec4 clo-c7fbb094a0f8cec4.wasm sha256:fe3411b737da54f126c9e664b32bf7d59e35e0418fa88502dc9389ae5a4e85d4 601 kind=1 cid=clo-c7fbb094a0f8cec4 capc=1 argc=1 arity=66
+leaf clo-c7fbb094a0f8cec4 0 "cohost: this host provides no "
+leaf clo-c7fbb094a0f8cec4 1 "str"
+leaf clo-c7fbb094a0f8cec4 2 "\x02:cohost/unsupported"
+leaf clo-c7fbb094a0f8cec4 3 "vs.core/rt-kvmap-own"
+leaf clo-c7fbb094a0f8cec4 4 "ex-info"
+leaf clo-c7fbb094a0f8cec4 5 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

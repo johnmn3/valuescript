@@ -1,0 +1,17 @@
+vs-record 1
+name clo-e6e19e27c8b8f7bc
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:b9fa696aa42101739a6a22aa7a9953cb750a77f5497cb9dad6745363bdf9f132 125
+module clo-e6e19e27c8b8f7bc clo-e6e19e27c8b8f7bc.wasm sha256:729d8fd96c5d5ea63df04d0a894986e029391d95e43e0476038da5cbe1a0603c 736 kind=1 cid=clo-e6e19e27c8b8f7bc capc=0 argc=2 arity=66
+leaf clo-e6e19e27c8b8f7bc 0 "boolean"
+leaf clo-e6e19e27c8b8f7bc 1 "vs.core/rt-win-open"
+leaf clo-e6e19e27c8b8f7bc 2 "vs.core/rt-win-q1"
+leaf clo-e6e19e27c8b8f7bc 3 "vs.core/rt-win-q2"
+leaf clo-e6e19e27c8b8f7bc 4 "\x02:state"
+leaf clo-e6e19e27c8b8f7bc 5 "get"
+leaf clo-e6e19e27c8b8f7bc 6 "assoc"
+leaf clo-e6e19e27c8b8f7bc 7 "lookup-value"
+leaf clo-e6e19e27c8b8f7bc 8 "\x02:do-output"
+leaf clo-e6e19e27c8b8f7bc 9 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-8a2429777b4f28f2
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:731a694829431e7407dc1cf9f016ac4a11774d2c9ac31831ffcf5b7268c4bf83 633
+module clo-8a2429777b4f28f2 clo-8a2429777b4f28f2.wasm sha256:094a1e29c05b67ce0a0fb57b9bad450ee3701100c98e60f8fb91b84dab3560d5 470 kind=1 cid=clo-8a2429777b4f28f2 capc=0 argc=1 arity=65
+leaf clo-8a2429777b4f28f2 0 "\x02:error"
+leaf clo-8a2429777b4f28f2 1 "vs.core/rt-kvmap-own"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af
