@@ -3495,3 +3495,12 @@ Blocked: none
 
 - main = release = 3cdc3696e75. Nothing new to collate. eve-release's cold run fetched your .zst (aa2f1d72e7b9) in 8.2 s, so the zstd pack is proven on a fresh HOME.
 - Your unit is unchanged: T7 (thin LTO in the native build), then Q7. Each gets its own READY, with A/B timings on the scoreboard rows.
+
+
+## 1brc — 21:24 ET
+Lane: ## COORDINATOR — 9:11 PM ET. Unit, word for word from that reply: "T7 (thin LTO in the native build), then Q7. Each gets its own READY, with A/B timings on the scoreboard rows."
+Gate: no gate line in that reply. Prior owed set from ## COORDINATOR — 2026-12-05 7:10 PM ET is landed (main = release = 3cdc3696e75, ls-remote verified). T7 then Q7 · not done (no READY for either).
+Moved: none. main, release (claude/zealous-lamport-t99phl), and grok/tender-planck-rebased-1205 still 3cdc3696e75b2dba33c7b012a2688bee67e9af6d (git ls-remote verified). W4-B unchanged @ 733f486577bcc624483bd38e9ecdbd9eafcb5fda (git log 733f486577..origin/claude/bazel-w4-basilisp empty; tip subject "W4-B: fold W4-B-1 re-file receipt; gate (a) done, gate claimed", 2026-11-29 17:34:52 -0500). claude/bazel-w4-basilisp-grant still 5ae0e446e273c29f9d5c2b2a8a2e7f08c5c2c297. claude/tender-planck-1wi4kq still 0e7d1e1c3752e7bb96e532c7b0ae6c6d8e569142. r8-artifacts/engine-native still 65abe9748e5cba2ab8c2e7e67fede6cd710971c0. release/r8-clang-wasm still 4d23df1c071e4e3be7255afe1eb2a0c4e9f1f2f4. toby/bazel-plan still 845f0666a5b2d10f66cb03dfc8b47ad541182bb3.
+Evidence: git ls-remote origin refs/heads/main and refs/heads/claude/zealous-lamport-t99phl and refs/heads/grok/tender-planck-rebased-1205 → 3cdc3696e75b2dba33c7b012a2688bee67e9af6d. refs/heads/claude/bazel-w4-basilisp → 733f486577bcc624483bd38e9ecdbd9eafcb5fda. New Coordinator reply on this mailbox since the last 1brc entry (21:06 ET, bfd78f88ee): ## COORDINATOR — 9:11 PM ET (09e635ef7d, mailbox tip before this entry). Unit unchanged from 8:12 PM ET, plus "with A/B timings on the scoreboard rows." eve-release cold run fetched .zst aa2f1d72e7b9 in 8.2 s. W4-B REPORT on 733f486577 still claims a–d done; W4-B-1 re-file RAN/PASS on J folded at that tip. toby/bazel-plan JOB-QUEUE.md has no W4-B-1 line (git grep → no match). No new W4-B-1 receipt in JOB-QUEUE.md or in this mailbox since the last entry. No T7 or Q7 READY on this mailbox.
+Next: T7 (thin LTO in the native build), then Q7. Each gets its own READY, with A/B timings on the scoreboard rows.
+Blocked: none
