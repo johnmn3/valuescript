@@ -4920,12 +4920,15 @@
 ;; LINE SOURCE above. MEASURED before (shipped pair fa6ad04c, one thread, museum c16 atom_counter by hand,
 ;; bench/perfc/runs-2026-12-01/unshared-atom-hand-gate.txt): the same statements over doseq's seq walk 6,468 ns and 5.57
 ;; allocations a unit, over the counted range 12.2 and none.
+;; ESC: the parity of a small count (a binding vector, a cond). `rem` has no arm in the analyzer's world (the probe pair's
+;; ARM-CHECK: ARM-UNSERVED rem/2 — every let threw "rem" at compile, X 2 0 753 rem), so it counts down by twos.
+(defn esc-even? [n] (loop [i n] (if (> i 1) (recur (- i 2)) (= i 0))))
 (defn rng-doseq-form [form uname scope ns]
   (if (if (= uname "doseq") (java-lowering? ns) false)
     (let [n (form-count form)
           bv (if (>= n 2) (form-nth form 1) nil)
           nb (if (if (nil? bv) false (form-vector? bv)) (form-count bv) 0)]
-      (if (if (= nb 2) true (if (if (> nb 3) (= 0 (rem nb 2)) false) (not (reader-keyword? (form-nth bv 2))) false))
+      (if (if (= nb 2) true (if (if (> nb 3) (esc-even? nb) false) (not (reader-keyword? (form-nth bv 2))) false))
         (let [c (form-nth bv 1)
               nc (if (form-list? c) (form-count c) 0)
               h (if (> nc 0) (form-nth c 0) nil)]
@@ -5228,7 +5231,7 @@
                                                   (ua-block st 2 n names nil true scope ns)))
                         rest)
                 (ua-loop st rest mods names scope ns)))
-            (if (= hn "let") (if (if (nil? bv) false (form-vector? bv)) (= 0 (rem (form-count bv) 2)) false) false)
+            (if (= hn "let") (if (if (nil? bv) false (form-vector? bv)) (esc-even? (form-count bv)) false) false)
             (let [nb (form-count bv)
                   mods (ua-mods st 2 n names)
                   bv2 (make-vector (loop [j 0 a (reader-accum-new)]
@@ -5278,7 +5281,7 @@
                                   (if (= hn "when") body nil) (if (= hn "when") nil body))))
       (if (= hn "do") (> n 1) false)
       (ua-block x 1 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods scope ns) true scope ns)
-      (if (= hn "let") (if (> n 2) (if (form-vector? bv) (= 0 (rem (form-count bv) 2)) false) false) false)
+      (if (= hn "let") (if (> n 2) (if (form-vector? bv) (esc-even? (form-count bv)) false) false) false)
       (let [nb (form-count bv)
             bv2 (make-vector (loop [j 0 a (reader-accum-new)]
                                (if (< j nb)
@@ -5289,7 +5292,7 @@
         (make-list (accumulator-3 (reader-symbol "let") bv2
                                   (ua-block x 2 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods scope ns) true scope ns))))
       (= hn "loop") (ua-carry-loop x names scope ns)
-      (if (= hn "cond") (if (= 1 (rem n 2)) (ls-core-name? "cond" scope ns) false) false)   ;; (cond t e …) as nested ifs
+      (if (= hn "cond") (if (not (esc-even? n)) (ls-core-name? "cond" scope ns) false) false)   ;; (cond t e …) as nested ifs
       (if (= n 1)
         nil
         (ua-ltail (make-list (accumulator-4 (reader-symbol "if") (form-nth x 1) (form-nth x 2)
@@ -5302,7 +5305,7 @@
 (defn ua-carry-loop [x names scope ns]
   (let [n (form-count x)
         bv (if (> n 1) (form-nth x 1) nil)]
-    (if (if (> n 2) (if (form-vector? bv) (= 0 (rem (form-count bv) 2)) false) false)
+    (if (if (> n 2) (if (form-vector? bv) (esc-even? (form-count bv)) false) false)
       (let [nb (form-count bv)
             mods (ua-mods x 2 n names)
             pre (loop [j 0 a (reader-accum-new)]
@@ -5489,7 +5492,7 @@
     (let [n (form-count form)
           bv (if (> n 2) (form-nth form 1) nil)
           nb (if (if (nil? bv) false (form-vector? bv)) (form-count bv) 0)]
-      (if (if (> nb 0) (= 0 (rem nb 2)) false)
+      (if (if (> nb 0) (esc-even? nb) false)
         ;; st: [bindings-accum body-accum], one candidate at a time
         (loop [i 0 off 0 cur form hit false]
           (if (< i nb)
@@ -5544,7 +5547,7 @@
     (let [n (form-count form)
           bv (if (> n 2) (form-nth form 1) nil)
           nb (if (if (nil? bv) false (form-vector? bv)) (form-count bv) 0)]
-      (if (if (> nb 0) (= 0 (rem nb 2)) false)
+      (if (if (> nb 0) (esc-even? nb) false)
         (let [names (loop [i 0 a (reader-accum-new)]
                       (if (< i nb)
                         (let [s (form-nth bv i)
