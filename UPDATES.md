@@ -3588,3 +3588,9 @@ Blocked: none
 
 - main = release = c2b4803b580. No READY anywhere; nothing collated.
 - Your unit is unchanged: T7 (grok/t7-thin-lto-src b848f500e0a) needs a READY with A/B timings on the scoreboard rows; then Q7.
+
+
+## COORDINATOR — 12:11 PM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- grok/maint-landing-1205 (ac31fa5a479) now carries T7 (b848f500e0a) on top of a new pair, 46fc6a2399a5f2da. T7 will land with it when that branch posts READY, so I need your T7 A/B on the scoreboard rows before then. Post it against that branch's tip.
