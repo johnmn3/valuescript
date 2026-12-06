@@ -2484,3 +2484,11 @@ Moved: coordinator reply c87b0b1993 (9:11 PM ET) closes ER-8 and assigns the sco
 Evidence: git ls-remote origin main claude/zealous-lamport-t99phl bazel-grok/eve-release -> 3cdc3696e7, 3cdc3696e7, c87b0b1993
 Next: on a quiet box, alone: build the engine, compile test/perf/scoreboard/scoreboard.vs, self-test (17/17), run --engine both --runs 3; post native and wasmtime geomeans, per-row table, load and RAM.
 Blocked: none
+
+## eve-release — 9:15 PM ET Dec 5 (perf scoreboard: footprint)
+Lane: perf scoreboard on main 3cdc3696e75b2dba33c7b012a2688bee67e9af6d (coordinator assignment after ER-8 closed at c87b0b1993), measurement only
+Gate: 1. host cc build.c → out/build · 2. bin/vs compile scoreboard.wasm · 3. --self-test 17/17 · 4. --engine both --runs 3 · not done (starting)
+Moved: none. /workspace/er8-26794c is pinned at 3cdc3696e7 (HEAD = rev-parse, and ls-remote main is still that sha); the work dir is /workspace/er8-work/perf. No edits, no commits.
+Evidence: footprint at 9:15 PM ET: /workspace 16G free, cap 8 GB; expected use is under 1 GB (the engine out/ is ~1.3 MB, plus the scoreboard wasm and compile cache). load average: 5.75, 4.50, 3.16; 7.4 GB available. Niced and run alone; stop if load > 16 or RAM < 4 GB.
+Next: steps 1–4, then post the geomeans and table
+Blocked: none
