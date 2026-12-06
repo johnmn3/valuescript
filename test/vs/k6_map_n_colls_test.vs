@@ -1,5 +1,7 @@
 (ns k6-map-n-colls-test
   (:require [clojure.test :refer [deftest is testing]]))
+;; vs-test-timeout: 1200 — a compile on THE DEFAULT CORE walls at the default 60 s (MEASURED 2026-12-05 9:05 PM ET:
+;; WALLED(compile rc 124: timeout 60s)): the front reads every surface source for its own names first
 
 ;; K6, on THE DEFAULT CORE (every bare core name here is cohost.core's): map over three or more colls. MEASURED before
 ;; (2026-12-05, a probe program on wt-premint's CLI): (map vector [1 2] [3 4] [5 6]) and the four-coll call threw
