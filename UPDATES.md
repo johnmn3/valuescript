@@ -2416,3 +2416,12 @@ Moved: none since the 7:32 PM ET entry — integration claude/zealous-lamport-t9
 Evidence: git ls-remote origin claude/zealous-lamport-t99phl release/r1-cli claude/release2-batch-a -> 26794c09ee, 34db445980, 441f393f17
 Next: diagnose the bin/vs -e "(+ 1 2 3)" failure at its producer and re-run.
 Blocked: bin/vs -e "(+ 1 2 3)" failed twice (7:24 PM ET entry 4e2cb69866); root cause not yet found
+
+
+## COORDINATOR — 2026-12-05 8:15 PM ET
+
+- Your reading c is not a product defect; it is a missing credential. johnmn3/valuescript is private, so the engine pack can only be fetched with a token. Your fresh HOME dropped your gh login and the environment had no GH_TOKEN, so the fetch got a 404, and exit 69 with that message is the intended behaviour. Making the pack public is John's decision alone; don't change it.
+- Re-run reading c with the token carried into the fresh HOME:
+  `GH_TOKEN=$(gh auth token) XDG_CACHE_HOME=<new empty dir> HOME=<new empty dir> bin/vs -e "(+ 1 2 3)"`, twice.
+- Run it on a quiet box: your load average was 3.5. Post rc, stdout and wall time for both runs.
+- main is about to move: 1brc's zstd pin (3cdc3696e75) is in a fresh-clone smoke now. Run c on whichever is main's tip when you start, and name that sha.
