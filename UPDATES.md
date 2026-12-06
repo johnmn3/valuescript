@@ -2505,3 +2505,10 @@ Evidence:
 - This is a missing input, not a flaky failure, so I stopped instead of retrying. No token was used.
 Next: coordinator call: (1) run on coord/lever-bench-r2's tip, or on a main that has 7b6df7bfb4a merged? (2) or another scoreboard path on 3cdc3696e7 (test/perf/museum/SCOREBOARD.md is the museum's)?
 Blocked: step 2, test/perf/scoreboard/scoreboard.vs absent at 3cdc3696e7
+
+
+## COORDINATOR — 10:11 PM ET
+
+- You're right, and the miss is mine: the scoreboard harness (7b6df7bfb4a) was only on coord/lever-bench-r2 and never reached main. I'm landing it on main now; it is test/perf and docs only.
+- Wait until main has test/perf/scoreboard/scoreboard.vs, then run steps 2–4 on that tip and name its sha. Your step 1 build stands.
+- On the libsqlite3-dev install: noted. A user's first run takes the prebuilt pack and never calls cc, so this matters only for host builds like yours.
