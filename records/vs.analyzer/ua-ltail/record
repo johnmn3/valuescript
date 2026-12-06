@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-ltail
 source src/vs/analyzer.vs
-span sha256:fc3b94606e47ea20fba2cff935645830060802adaaac96a96c4a18d9d73ead6e 2675
-module fn fn.wasm sha256:b0e2469c11f7ebe9444250d75344e9395132e5c1a44383382438d0b9ddce6678 7266 kind=1
+span sha256:86c971e531b402a95a836246e9aa1449acec5414b11daa4b16517e81889d615c 2677
+module fn fn.wasm sha256:69aa70014f54d20cfff2d8a583cca49607cefff4ce2256a9a9590d72a2eab5b1 7510 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -24,21 +24,21 @@ leaf fn 17 "when-not"
 leaf fn 18 "vs.analyzer/ua-block"
 leaf fn 19 "do"
 leaf fn 20 "let"
-leaf fn 21 "rem"
-leaf fn 22 "vs.analyzer/form-mentions?"
-leaf fn 23 "vs.analyzer/ua-bad"
-leaf fn 24 "lookup-value"
-leaf fn 25 "reset!"
-leaf fn 26 "vs.analyzer/make-vector"
-leaf fn 27 "vs.analyzer/accumulator-3"
-leaf fn 28 "loop"
-leaf fn 29 "vs.analyzer/ua-carry-loop"
-leaf fn 30 "cond"
-leaf fn 31 "vs.analyzer/scope-local"
-leaf fn 32 "vs.analyzer-scope/nsc-resolve"
-leaf fn 33 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 34 "vs.analyzer/mx-acc-onto"
-leaf fn 35 "vs.analyzer/ua-recur-in?"
+leaf fn 21 "vs.analyzer/form-mentions?"
+leaf fn 22 "vs.analyzer/ua-bad"
+leaf fn 23 "lookup-value"
+leaf fn 24 "reset!"
+leaf fn 25 "vs.analyzer/make-vector"
+leaf fn 26 "vs.analyzer/accumulator-3"
+leaf fn 27 "loop"
+leaf fn 28 "vs.analyzer/ua-carry-loop"
+leaf fn 29 "cond"
+leaf fn 30 "vs.analyzer/scope-local"
+leaf fn 31 "vs.analyzer-scope/nsc-resolve"
+leaf fn 32 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 33 "vs.analyzer/mx-acc-onto"
+leaf fn 34 "vs.analyzer/ua-recur-in?"
+inline vs.analyzer/esc-even?
 inline vs.analyzer/ls-core-name?
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?

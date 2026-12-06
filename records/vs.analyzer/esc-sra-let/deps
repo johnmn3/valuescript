@@ -15,8 +15,8 @@ reader-keyword?
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
-rem
 reset!
+vs.analyzer/esc-even?
 vs.analyzer/esc-fresh
 vs.analyzer/esc-inline
 vs.analyzer/esc-l

@@ -12,9 +12,9 @@ nil?
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
-rem
 reset!
 vs.analyzer/accumulator-3
+vs.analyzer/esc-even?
 vs.analyzer/java-lowering?
 vs.analyzer/ls-core-name?
 vs.analyzer/make-list

@@ -7,10 +7,11 @@ form-count
 form-list?
 form-nth
 form-vector?
-rem
+not
 reset!
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-4
+vs.analyzer/esc-even?
 vs.analyzer/ls-core-name?
 vs.analyzer/make-list
 vs.analyzer/make-vector
