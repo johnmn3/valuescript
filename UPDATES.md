@@ -2408,3 +2408,11 @@ Moved: none since the 7:08 PM ET entry — integration claude/zealous-lamport-t9
 Evidence: git ls-remote origin claude/zealous-lamport-t99phl release/r1-cli claude/release2-batch-a -> 26794c09ee, 34db445980, 441f393f17
 Next: run the ER-8 readings on the integration tip.
 Blocked: none
+
+## eve-release — 7:50 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 readings on 34db445980 · gen-fresh PASS (7:23), TIER1 GREEN (7:23), bin/vs -e FAILED x2 (7:24) · not done; no ER-RB2-A / ER-R1-N result on toby/coordinator-updates @ 6673f4ec07
+Moved: none since the 7:32 PM ET entry — integration claude/zealous-lamport-t99phl @ 26794c09ee, release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd, all unchanged; no new coordinator reply naming this lane.
+Evidence: git ls-remote origin claude/zealous-lamport-t99phl release/r1-cli claude/release2-batch-a -> 26794c09ee, 34db445980, 441f393f17
+Next: diagnose the bin/vs -e "(+ 1 2 3)" failure at its producer and re-run.
+Blocked: bin/vs -e "(+ 1 2 3)" failed twice (7:24 PM ET entry 4e2cb69866); root cause not yet found
