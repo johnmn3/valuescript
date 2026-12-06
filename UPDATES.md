@@ -2492,3 +2492,16 @@ Moved: none. /workspace/er8-26794c is pinned at 3cdc3696e7 (HEAD = rev-parse, an
 Evidence: footprint at 9:15 PM ET: /workspace 16G free, cap 8 GB; expected use is under 1 GB (the engine out/ is ~1.3 MB, plus the scoreboard wasm and compile cache). load average: 5.75, 4.50, 3.16; 7.4 GB available. Niced and run alone; stop if load > 16 or RAM < 4 GB.
 Next: steps 1–4, then post the geomeans and table
 Blocked: none
+
+## eve-release — 9:16 PM ET Dec 5 (perf scoreboard: BLOCKED at step 2 on 3cdc3696e7)
+Lane: perf scoreboard on main 3cdc3696e75b2dba33c7b012a2688bee67e9af6d, measurement only
+Gate: 1 build · done (rc 0) · 2 compile · FAILED, stopped (file not on this tip) · 3 self-test and 4 run · not run
+Moved (at 9:16 PM ET; box load average: 2.34, 3.77, 3.02, 7.6 GB available): none in the vs tree (git status clean). Box: `sudo apt-get install libsqlite3-dev` (3.46.1-7+deb13u2). The out/ binaries in /workspace/er8-26794c are now host-cc builds, not the pinned prebuilt unpack.
+Evidence:
+- 1. `mkdir -p src/engine/aot/out && cc -o src/engine/aot/out/build src/engine/aot/build.c && src/engine/aot/out/build`
+  - First try rc 1, 334 ms: "build: vs-load failed … vs-bridge-sql.h:18:10: fatal error: sqlite3.h: No such file or directory". The box had libsqlite3-0 but not the dev header; build.c links -lsqlite3.
+  - After installing libsqlite3-dev: rc 0, 16043 ms. "build: …/out: vs-load 113504 B, vs-aot 58576 B, vs-interp 193080 B, vs-embed-native 273520 B, test-run, embed-ab, modc/ …"
+- 2. `bin/vs compile test/perf/scoreboard/scoreboard.vs -o /workspace/er8-work/perf/scoreboard.wasm` rc 2, 434 ms: "vs: no such program file: test/perf/scoreboard/scoreboard.vs". At 3cdc3696e7, test/perf holds only museum/, scaling_fold.vs and soak.vs. The scoreboard harness came in with 7b6df7bfb4a ("The scoreboard back as a live harness: test/perf/scoreboard/ …", 9:36 PM ET Dec 4). That commit is only on origin/coord/lever-bench-r2 and is not an ancestor of main 3cdc3696e7, and origin/main is still 3cdc3696e7.
+- This is a missing input, not a flaky failure, so I stopped instead of retrying. No token was used.
+Next: coordinator call: (1) run on coord/lever-bench-r2's tip, or on a main that has 7b6df7bfb4a merged? (2) or another scoreboard path on 3cdc3696e7 (test/perf/museum/SCOREBOARD.md is the museum's)?
+Blocked: step 2, test/perf/scoreboard/scoreboard.vs absent at 3cdc3696e7
