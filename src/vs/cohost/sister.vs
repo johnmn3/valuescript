@@ -18,7 +18,8 @@
    Labeled distances: one connection, one call at a time (the bridge's loader runs one thread); handles are kept by the
    seat until the program ends (nothing releases them yet); a static field (C/FIELD) is not generated; a JDK class is
    the shims' (GenSeat reads members from the JVM it runs on, whose JDK is newer than TeaVM's classlib)."
-  (:require [vs.host :as host]
+  (:require [System :as System]
+            [vs.host :as host]
             [vs.interop :as i]
             [cohost.adapter :as adapter]
             [clojure.string :as str]))
