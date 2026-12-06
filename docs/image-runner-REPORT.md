@@ -1,16 +1,25 @@
 # Image & runner — the spike report
 
-*Branch `claude/amazing-dijkstra-uj6ahi` @ a9e516f2f8e3f7714ecba57107febf95a73c0313. Brief:
+*Branch `claude/amazing-dijkstra-uj6ahi` @ 4349d6220f0b13a2856a69415e42c2ea74ee1b19 (begun at a9e516f2f8e). Brief:
 `docs/image-runner-SPIKE.md`. Method: every heavy job serialized under
 `flock ~/workspace/image-runner-spike/heavy.lock` (this session's scratchpad lock; the brief's named
 path was the writing session's), backgrounded with a log under `~/workspace/image-runner-spike/logs/`,
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: IN PROGRESS — sections fill in as S1–S6 land. Heavy legs are HELD since 2026-12-05
-16:24 ET by the operator's priority order (the maintenance landing has this box's heavy capacity
-until its push to main); desk drafting continues under the hold, and the queued legs resume
-census-first when it lifts.*
+*Status: IN PROGRESS — sections fill in as S1–S6 land. The 16:24 ET heavy hold is over; the lane was re-seated on a
+rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
+16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
+result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
+`~/workspace/image-runner-spike/logs/`. Leg 1 (vs-boot) landed 22:27 ET (§2).*
+
+*Operator change, 2026-12-05 21:55 + 21:56 ET (John): the image is a **jar**, not a `.vsi` — "instead of it being in a
+.vsi, lets just put it in a jar. Jars are our packaging format anyway. The c launcher will still launch into the
+records in that jar, that the plan used to use the vsi for." and "the thing about our jar packaging format, we ride
+along the metadata file in there. And we allow you to launch applications from `vs` or `java -jar`. The java path
+launches it through endive from the jvm." Wherever this report or the brief says `.vsi`, read: an image jar carrying
+the existing jar metadata file plus the records and the launcher's manifest, launchable by `vs` / the C launcher and
+by `java -jar` through Endive. §5 and §8 are re-drafted to that in leg 2.*
 
 ## 0. What the docs already establish (cited, not re-derived)
 
@@ -114,7 +123,7 @@ Already in hand, VERIFIED on this branch's tree:
 
 ## 2. Q2 — Can the runner start from records instead of a linked module? (S2)
 
-MEASUREMENTS PENDING.
+MEASURED — leg 1 below (2026-12-05 22:27 ET); the V8 arm is still pending.
 
 In hand, VERIFIED: the fast-loop receipt runs green on this tree's dev image
 (`FAST-LOOP: 30/30 right · 0 traps/X rows`, logs/s2-baseline.log, load 3.0–5.3): thirty record loads
@@ -123,11 +132,49 @@ the 1 s T-edit bar on total time under that load (1,094 ms and 2,251 ms; their c
 497 ms and 696 ms, are the session's own compile under load, against 110–164 ms in ABI §8's
 quiet-box receipts) — the load step was never the excess.
 
-The native arm has not run yet: its first attempt died in the 15:04 ET SIGTERM event before
-writing its manifest (`work/core-manifest.txt` is 0 bytes, VERIFIED), and its relaunch was
-killed in the flock queue by the 16:24 ET hold having done zero work. The manifest +
-`vs-boot --measure` leg (core.vs's 2,830 records, jobs 4) is the first S2 leg when the hold
-lifts; the whole-set boot time and memory this question asks for are NOT VERIFIED until it runs.
+**The native arm, leg 1 (VERIFIED, 2026-12-05 22:20–22:27 ET, this box re-seated; tree f030326ee71 — the shipped
+pair, its symtab, `src/engine/aot/` and core.vs's records are unchanged at 4349d6220f0).** Provenance: gcc 14.2.0
+(Debian 14.2.0-19), OpenJDK 21.0.13.1, Endive 1.2.0 (vs-aot's pinned jar), a private vs-aot cache
+(`VS_AOT_CACHE=~/workspace/image-runner-spike/aot-cache`, empty at the start), the toolchain from `aot/build.c` (wall
+15.0 s, logs/l1-toolchain-build.log). Image: the shipped dev image `valuescript-dev.wasm` (20,685,775 B) with
+`valuescript-dev.symtab`. Load named at each start; the box was quiet after 22:18 ET (load1 1.0–5.7).
+
+| step | command (abridged) | result line (quoted) | load1 at start | log |
+| --- | --- | --- | --- | --- |
+| manifest | `vs-boot --write-manifest records src/vs/core.vs` | `vs-boot: manifest: 2830 definitions, 3212 modules from 1 sources` (3,205 fn + 7 form), 109 ms | 7.19 | logs/l1-write-manifest.log |
+| the image's native object, cold (unnamed build: no `valuescript-dev.names`) | `vs-aot --build valuescript-dev.wasm`, 4 cc jobs | `emitted the universal C in 11849 ms` · `compiled in 208709 ms, linked in 346 ms` · wall 253.3 s; module.so 39,008,024 B; key dir 252 MB | 5.68 | logs/l1-image-build.log |
+| records' native objects, cold + bind census | `vs-boot --so <image.so> --symtab valuescript-dev.symtab --jobs 4 --measure --manifest core.manifest …` | `M build 3212 modules 3588795 B · cached 172 · built 3040 · failed 0 · emit 2529 ms · cc 202075 ms (summed) · wall 51622 ms · jobs 4`; total wall 52.7 s | 2.47 | logs/l1-measure-cold.log |
+| the same, warm (3 runs) | same | build (key checks) 44–49 ms · `M dlopen 3212 modules … wall 379–440 ms` (dlopen + describe 318–375 ms) · `M instantiate 3212 modules … wall 622–650 ms` · image dlopen + instantiate 1.7–2.3 ms · **total 1.1–1.2 s** | 2.43–2.47 | logs/l1-measure-warm{1,2,3}.log |
+| boot, empty manifest (3 runs) | `vs-boot … --exec-load abi --manifest empty … valuescript-dev.wasm session exec lazy session.vs`, stdin `eval 1 13 (str (+ 1 2))` | `B 0 0 0 0 0 0 manifest-loaded` · `R 1 0 44650560 26108 1 0 3` · **wall 0.3 s** to the answer; vs-boot VmHWM 51,076 kB | 1.27 | logs/l1-boot-empty-r{1,2,3}.log, l1-boot-empty-mem.log |
+| boot, core manifest (3 runs) | same, `--manifest core.manifest` | `B 0 3212 84 251869…264390 0 0 manifest-loaded` (84 loaded, 252–264 ms load phase) · 3,128 `X … load UNRESOLVED!l.<name>` rows · `R 1 0 44650560 26108 1 0 3` · **wall 1.0 s**; VmHWM 131,568 kB | 1.27–1.33 | logs/l1-boot-core-r{1,2,3}.log, l1-boot-core-mem.log |
+
+The bind census, every import of the 3,212 modules against the dev image (logs/l1-measure-cold.log, identical warm):
+`M bind memory 3212` · `M bind leg-row 75659` · `M bind stub:no-leg-row 16058` · `M bind export 0` ·
+`M bind leaf-interned 0` · **`M bind refused 24867`** (all `l.` leaf globals; `M first-refusal
+UNRESOLVED!l.java.lang.IllegalArgumentException`) · modules: every import bound **0**, stubs only 84, a refused import
+**3,128**. At boot the same 3,128 are X rows: 845 distinct first-refused names, 2,446 of them `vs.core/…` (top:
+`rt-nil` 120, `rt-map?` 118, `values-equal` 87).
+
+What it settles:
+- **The mechanics are cheap — VERIFIED.** A warm native boot of the shipped dev image is 0.3 s to a first answer; adding
+  core.vs's whole record set (3,212 modules) as separate native objects costs ~0.4 s of dlopen and ~0.25–0.65 s of
+  instantiate/bind, 1.0–1.2 s total, ~80 MB more RSS. Against the cited C2 corpus receipt (7,276 modules, warm 4.62–4.94
+  s, docs/chicory-selfhost/STATUS.md "C2") this is the same per-object shape (~0.12 ms a dlopen here); per-record objects
+  remain the unit of compile, and a frozen image would pack stable records (STATUS's own conclusion, cited).
+- **The cold cost is the native compile — VERIFIED.** 3,040 records compiled in 51.6 s wall on 4 jobs (202 s of cc
+  summed: ~66 ms a record, inside BUILD-CUTOVER C4's 44–205 ms); record objects 3,017 `.so`, 54,663,976 B apparent.
+  Estimate, with that basis: the full 19,040-definition set ≈ 19,040 / 3,040 × 51.6 s ≈ 5.4 min on 4 jobs, once per
+  machine per toolchain — NOT VERIFIED at the full set.
+- **The image cannot yet take its records — VERIFIED, a re-derived blocker, not new.** 97.4 % of core's modules
+  (3,128/3,212) refuse a leaf global: ABI §3's leaf relocation needs the image to export `ThreadUnsafeLoadScratch` and
+  `vs.load.intern`. Re-derived at this pin: `grep -c` of each in `valuescript-dev.symtab` and `valuescript.names` → 0;
+  `rg -l` over `src/` → only `src/engine/aot/vs-embed-native.c` (the loader's reader of them); no VS source defines
+  either — exactly STATUS "C2" blocker 2 (2026-11-23), still open. The answer `3` in the core boot comes from the
+  image's own linked core, not from the loaded records. So "boot from records instead of a linked module" is
+  **NOT VERIFIED**: the boot cost is measured, the semantics are blocked at the image's export side (a kernel/link
+  change — the runner already reads both names when present).
+- Not run in this leg: the V8 (Node loader) arm of Q2 and the full 19,040-definition manifest; the boot from
+  `valuescript.wasm` (the `:direct` pair, which STATUS blocker 4 shows has no by-name route for loaded defs).
 
 ## 3. Q3 — Native code per record (S3)
 
@@ -164,6 +211,9 @@ What the cited ground already fixes:
 MEASUREMENTS PENDING.
 
 ## 5. Q5 — The image file (S5)
+
+*Operator change 2026-12-05 21:55/21:56 ET: the image format is a jar (header note). The `.vsi` draft below is superseded
+by the jar layout leg 2 measures; it stays until that draft replaces it.*
 
 The prototype's measurements are PENDING (S5); the format draft below is fixed by the docs'
 constraints, and the prototype (the writer/reader in `docs/image-runner/`) is built to it.
