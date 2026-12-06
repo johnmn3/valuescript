@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mm_refuse
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2f7a054f6bf0a3be981dfd7f11212cf3aa61c9ad49b79b5c90493eaa73891a3c 518
-module kbody k1.body sha256:21bac53afee88c41f80b3b810e74965768ceb2f9c60944c7dfd698033f66bc74 115 mode=k1
+module kbody k1.body sha256:44fd0535c557b8c2da5d7bcc0c5064fe69f4453aa7f3a72d07bd27ade75806fd 115 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55

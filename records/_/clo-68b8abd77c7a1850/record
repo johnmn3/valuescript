@@ -1,9 +1,0 @@
-vs-record 1
-name clo-68b8abd77c7a1850
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:13f2900a14a423f41f9b3829bbc540128fbf0a5c7b0e5ac2daa54a441790ac59 432
-module clo-68b8abd77c7a1850 clo-68b8abd77c7a1850.wasm sha256:6c3676139ddd43ed488ff02749ad27198d3e690be3bc5f590b31a1c6d940f67f 554 kind=1 cid=clo-68b8abd77c7a1850 capc=1 argc=0 arity=65
-leaf clo-68b8abd77c7a1850 0 "clo-8e5f37f5a3be71ea"
-leaf clo-68b8abd77c7a1850 1 "cohost.adapter/try-all"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-4e6b763b72d0193c
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:a15582c613514e6e9591654165e4c1753c7f21624416e337ede1ef362d865cc9 162
-module clo-4e6b763b72d0193c clo-4e6b763b72d0193c.wasm sha256:0ed86b685876601c669bdad490b2621021f4aff6723ae36a4d400f09aff9e911 521 kind=1 cid=clo-4e6b763b72d0193c capc=0 argc=1 arity=65
-leaf clo-4e6b763b72d0193c 0 "cohost.shim/Numbers-unchecked_negate"
-leaf clo-4e6b763b72d0193c 1 "lookup-value"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

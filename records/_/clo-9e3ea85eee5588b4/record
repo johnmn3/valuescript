@@ -1,7 +1,0 @@
-vs-record 1
-name clo-9e3ea85eee5588b4
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:2b58aa278a3446b6156e90716083d759548f319b1a874964ab6d166499615e8a 1235
-module clo-9e3ea85eee5588b4 clo-9e3ea85eee5588b4.wasm sha256:1c50ef05b6fb5d3df2b3a961676458c01dcc1548ee1bb836546b11e106c25907 519 kind=1 cid=clo-9e3ea85eee5588b4 capc=1 argc=2 arity=67
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

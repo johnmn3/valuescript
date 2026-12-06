@@ -1,8 +1,0 @@
-vs-record 1
-name clo-1c5a82e4fb857f77
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:448b9c2e8f51bbe3a2978553ee1872c9710fc84a194ab6c368ab6de177e7974f 746
-module clo-1c5a82e4fb857f77 clo-1c5a82e4fb857f77.wasm sha256:a1ac880a010506b6234b2696641205d2711fdfda4cbfc8ca66efc905952b0c5d 475 kind=1 cid=clo-1c5a82e4fb857f77 capc=0 argc=2 arity=66
-leaf clo-1c5a82e4fb857f77 0 "vs.core/num-inc"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

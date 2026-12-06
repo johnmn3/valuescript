@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/irlitchar
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ee59251624568d7462d8d65719ba2fac32dda65a3e1a134eb09d655c0c1c48d7 168
-module kbody k1.body sha256:8fce1b5f7774f3a477b9fb6e58f961322cfe63d75b32bdcb144c5fa093b4ba77 27 mode=k1
+module kbody k1.body sha256:bb563b4708a48905f4fc8d3451c320b878fa32e49c589581edc5bc76f1517a66 27 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-irlitchar"
 layout kernel
-minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55

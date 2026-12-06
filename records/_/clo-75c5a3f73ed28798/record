@@ -1,7 +1,0 @@
-vs-record 1
-name clo-75c5a3f73ed28798
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:371f5dc74dd9e244631e894da70bd24df0ad6dd84d0189de695112c5168e8ac5 481
-module clo-75c5a3f73ed28798 clo-75c5a3f73ed28798.wasm sha256:29b6e4fa422272edbc2091a89a175ed228c0f05b241ba3e7666b71a868834edb 454 kind=1 cid=clo-75c5a3f73ed28798 capc=1 argc=1 arity=66
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

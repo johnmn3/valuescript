@@ -1,9 +1,0 @@
-vs-record 1
-name clo-379b1bfabf1f902a
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:cf90e278da724bec614ff78d1b81c80d4e82ce5911670a60bc9adc1842dbeaac 22071
-module clo-379b1bfabf1f902a clo-379b1bfabf1f902a.wasm sha256:4ba54061b072d044d0f35632675bf9a3eccbb2742d875b3f58c2306c850c4dea 501 kind=1 cid=clo-379b1bfabf1f902a capc=0 argc=1 arity=65
-leaf clo-379b1bfabf1f902a 0 "nth"
-leaf clo-379b1bfabf1f902a 1 "set"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

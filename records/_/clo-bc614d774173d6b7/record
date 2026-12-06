@@ -1,7 +1,0 @@
-vs-record 1
-name clo-bc614d774173d6b7
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:9ef476f94248bd66d0cfd1c6da1b0a3fd115f072acf6a3476dab35339fb4615b 363
-module clo-bc614d774173d6b7 clo-bc614d774173d6b7.wasm sha256:40b442cafc75316924e79596ebf354b7370f08266a8211686cb94cc915c9020e 515 kind=1 cid=clo-bc614d774173d6b7 capc=1 argc=2 arity=67
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

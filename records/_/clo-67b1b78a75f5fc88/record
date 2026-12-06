@@ -1,8 +1,0 @@
-vs-record 1
-name clo-67b1b78a75f5fc88
-source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:7e5dce791366f1cb14d2441fad2b8a4ff5103382d6ff798b20f04bb4aa4e7cb2 3961
-module clo-67b1b78a75f5fc88 clo-67b1b78a75f5fc88.wasm sha256:e6654db62384609ea02d1b8287a7139e94cb52a24dbc62aaf7e2546bf7e9c0a4 519 kind=1 cid=clo-67b1b78a75f5fc88 capc=0 argc=3 arity=67
-leaf clo-67b1b78a75f5fc88 0 "vs.core/prog-h-jindex-of"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

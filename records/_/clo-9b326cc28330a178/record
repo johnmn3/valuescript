@@ -1,8 +1,0 @@
-vs-record 1
-name clo-9b326cc28330a178
-source vendor/cohost/src/cohost/adapter.cljc
-span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
-module clo-9b326cc28330a178 clo-9b326cc28330a178.wasm sha256:d3b59affcdacf1f72d5b041b6e2e0496d953a3a16bbc4c9edeae35cbfbfa5a10 433 kind=1 cid=clo-9b326cc28330a178 capc=0 argc=1 arity=65
-leaf clo-9b326cc28330a178 0 "atom"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

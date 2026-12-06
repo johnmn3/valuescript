@@ -1,7 +1,0 @@
-vs-record 1
-name clo-a50aa1371a45cb4d
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:2b58aa278a3446b6156e90716083d759548f319b1a874964ab6d166499615e8a 1235
-module clo-a50aa1371a45cb4d clo-a50aa1371a45cb4d.wasm sha256:6cc5374a82769d1ba8020bdfeb150c87c2ca1aebfad2849d6b5d034d6095e326 603 kind=1 cid=clo-a50aa1371a45cb4d capc=2 argc=2 arity=68
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

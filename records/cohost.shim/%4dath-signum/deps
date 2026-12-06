@@ -1,8 +1,0 @@
-cohost.shim/h-nan?
-cohost.shim/math-fn
-vs.core/num-neg?
-vs.core/num-pos?
-vs.core/prog-h-def-var!
-vs.core/rt-dbl-bits
-vs.core/rt-var-of
-vs.macros/cond-core

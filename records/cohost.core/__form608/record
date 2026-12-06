@@ -1,9 +1,0 @@
-vs-record 1
-name cohost.core/__form608
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:2457cf219a7b4e596c26b6df3ea86cd105d88f6023920cddb38a466c321bb5d6 666
-module meta meta.wasm sha256:2147b043763db97bcfee5a9adb0348b6837f2afa1842793d0e9e56681a2051c6 454 kind=0
-leaf meta 0 "cohost.core/areduce"
-leaf meta 1 "vs.core/rt-var-of-fn"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

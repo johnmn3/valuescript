@@ -1,8 +1,0 @@
-vs-record 1
-name clo-f6ed90fc443a1214
-source vendor/cohost/src/cohost/adapter.cljc
-span sha256:dd136988053f5eafd4d7ae629d0201671803ebd304e181f14fb009d8ca903727 12018
-module clo-f6ed90fc443a1214 clo-f6ed90fc443a1214.wasm sha256:ec28218102d42d3e44c5f1f9e583b5236fcd4eacf36fe7c93581e0c9f64013b4 439 kind=1 cid=clo-f6ed90fc443a1214 capc=0 argc=1 arity=65
-leaf clo-f6ed90fc443a1214 0 "ex-message"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

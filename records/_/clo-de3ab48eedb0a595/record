@@ -1,8 +1,0 @@
-vs-record 1
-name clo-de3ab48eedb0a595
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:6d739ad6d26b7b9f8eed30533114f4e3921a02518bdf48a4bbece76c42605636 4010
-module clo-de3ab48eedb0a595 clo-de3ab48eedb0a595.wasm sha256:f88799030d810a07a1a89ca18660a7f6279fd24adeb7847a2867531f75e98821 763 kind=1 cid=clo-de3ab48eedb0a595 capc=2 argc=4 arity=70
-leaf clo-de3ab48eedb0a595 0 "cohost.core/some"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

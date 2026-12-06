@@ -1,9 +1,0 @@
-vs-record 1
-name clo-38caa03c4cb24870
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:675c62c792a2799845728dcc09de5443dfdb996da8a3d3c117d57ba237458c29 353
-module clo-38caa03c4cb24870 clo-38caa03c4cb24870.wasm sha256:d8f2180a596d8597aeada7645b326dc855c09cab896b50f2f9a1d9b2906fdce1 565 kind=1 cid=clo-38caa03c4cb24870 capc=1 argc=1 arity=66
-leaf clo-38caa03c4cb24870 0 "clo-fdbdf43bb8244e17"
-leaf clo-38caa03c4cb24870 1 "some"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

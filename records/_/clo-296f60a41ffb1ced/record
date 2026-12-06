@@ -1,8 +1,0 @@
-vs-record 1
-name clo-296f60a41ffb1ced
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:c85b21140d95123e4b18b3c334dfa9c441d43e8b1f67f6c1cd1eadda10234a35 150
-module clo-296f60a41ffb1ced clo-296f60a41ffb1ced.wasm sha256:5db3685d8b480f9449491756e730d52465746af4ca948f01100850fe98e5d011 578 kind=1 cid=clo-296f60a41ffb1ced capc=1 argc=2 arity=67
-leaf clo-296f60a41ffb1ced 0 "nth"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

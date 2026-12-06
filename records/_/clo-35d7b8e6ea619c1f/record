@@ -1,9 +1,0 @@
-vs-record 1
-name clo-35d7b8e6ea619c1f
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:8c60fd9e41f8b6598f17c9ea3d48f724ee0490030c7e8a077042c2623812b431 1144
-module clo-35d7b8e6ea619c1f clo-35d7b8e6ea619c1f.wasm sha256:01c5989cb85ddc230224999f0d31f94c4eea7e1104050414b9c9bfb7a625d778 527 kind=1 cid=clo-35d7b8e6ea619c1f capc=0 argc=2 arity=66
-leaf clo-35d7b8e6ea619c1f 0 "nth"
-leaf clo-35d7b8e6ea619c1f 1 "assoc"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

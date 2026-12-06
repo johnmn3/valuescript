@@ -1,9 +1,0 @@
-vs-record 1
-name cohost.core/__form534
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:78b13807763a0aeb26a184cda22d9ed5600483cce5fd326465d2ed1ad9694608 1317
-module meta meta.wasm sha256:f3008d4e8024ec0ce62fc8a6da5ea1701ccb585eaf125c9761590c322080dd7e 456 kind=0
-leaf meta 0 "cohost.core/with-open"
-leaf meta 1 "vs.core/rt-var-of-fn"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

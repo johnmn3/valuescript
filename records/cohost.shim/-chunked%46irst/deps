@@ -1,9 +1,0 @@
-cohost.shim/chunked-cons?
-cohost.shim/hc
-cohost.shim/hc-chunked?
-first
-get
-meta
-vs.core/prog-h-def-var!
-vs.core/rt-var-of
-vs.macros/cond-core

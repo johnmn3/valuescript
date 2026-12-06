@@ -1,9 +1,0 @@
-vs-record 1
-name cohost.core/__form417
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:feac108fb933acec133359f8ad55f7a8f924afb658778438af5da30578b44357 464
-module meta meta.wasm sha256:c0ff8a6278f7c4d1e031576e7b7f233c4455c6be6dc7019ceb57d0787384136e 456 kind=0
-leaf meta 0 "cohost.core/defmethod"
-leaf meta 1 "vs.core/rt-var-of-fn"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

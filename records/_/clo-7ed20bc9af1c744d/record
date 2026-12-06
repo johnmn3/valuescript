@@ -1,9 +1,0 @@
-vs-record 1
-name clo-7ed20bc9af1c744d
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:83b83387ec44b63a056d3b8e1e87f27016519afcd70c831cedaf8126b23215dd 371
-module clo-7ed20bc9af1c744d clo-7ed20bc9af1c744d.wasm sha256:023da9e85bb39c46c44d0a128f1812a20b2311704a39da277a28a6bad92df7e2 567 kind=1 cid=clo-7ed20bc9af1c744d capc=1 argc=1 arity=66
-leaf clo-7ed20bc9af1c744d 0 "clo-e05a377abdee234e"
-leaf clo-7ed20bc9af1c744d 1 "every?"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
