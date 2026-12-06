@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_header_flags
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:811acfee8590fc485b1c3abe768dfa5af737faeb9bef6ae36649bf32b56ade45 168
-module kbody k1.body sha256:5b45831cdfa21b04272e4622e35e29b34a867150d41632c092a89994a4c92fb6 22 mode=k1
+module kbody k1.body sha256:c4f75110e8de6a28476d3861ad93f32782e72e555b58ac7eb2e7a95ca258b501 22 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-header-flags"
 layout kernel

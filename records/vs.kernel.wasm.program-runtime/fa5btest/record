@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa5btest
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a300c0989def62a566e794308dae74a01d0f340c5858c82adf5a32bf9c61336c 241
-module kbody k1.body sha256:c42a3684e831d911d6001dfa27f66b954503f91bb211dd1018b0106672503779 32 mode=k1
+module kbody k1.body sha256:8dcf4b69533cd25bd13eaa626843b49f69c22a15dcd66b897af50f3655e5049b 32 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-btest/2"
 layout kernel

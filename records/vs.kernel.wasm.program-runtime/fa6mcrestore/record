@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa6mcrestore
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e335429ec2f394aab6bd4ba3290af1c6126d1212206d36f631574c3a2b41914e 206
-module kbody k1.body sha256:d36900122102eb6df5bf532127324f25b4cd083d7015048f04c5090e96bae55a 24 mode=k1
+module kbody k1.body sha256:20538ddf51c69f1f0ac169561306fd345509a677e94f0a686e8542f642b735b1 24 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-mc-restore/1"
 layout kernel

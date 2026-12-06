@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3umul
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:84d58d560bad204cce0f44939b857e6eee22224a4d498358d2dac5ebe1a66233 79
-module kbody k1.body sha256:ec9aff6334d72ac632b761fb9842112c5d416d990abe33eafd7c86bf2f928e3c 13 mode=k1
+module kbody k1.body sha256:dd377034ef54a414b0ae29af219beff0a4ae6c97399c4af634d50e32e28c3ba0 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-umul/2"
 layout kernel

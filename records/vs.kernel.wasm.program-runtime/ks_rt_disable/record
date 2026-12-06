@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ks_rt_disable
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e8fdf3bc4bfbaf80cf6b5dca45abd902610957cc519d9b324be8ab7694aaa9d3 105
-module kbody k1.body sha256:adbfd219f26dce81a96a9bf9f1e6ca37e3ab38b8cb51efbee96fb95871e52bea 7 mode=k1
+module kbody k1.body sha256:d6ea17550b11f1a7e548e94faabf995ba77469b78f9397658ed7ef513af3123a 7 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-ks-disable"
 layout kernel

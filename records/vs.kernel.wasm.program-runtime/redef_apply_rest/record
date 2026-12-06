@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/redef_apply_rest
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:23e72ecdc9a3fccbf410a06d86f7f60fd66d8758de3d6e03b6e02a2ef0982390 955
-module kbody k1.body sha256:11208f3376dfa02b7faab9344f2ce48ce55f1e1018346ef8bdb6619c6a775fcb 166 mode=k1
+module kbody k1.body sha256:46cb006855ffee6e3555daf116370324d04ef1cc57d79d8febc94cf5a215196d 166 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:redef-apply-rest"
 layout kernel

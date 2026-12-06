@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tmemo
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ba942e5e9cc89b1d4764421871ac5069e1754785c36e0902f9acf1d11a2116d5 251
-module kbody k1.body sha256:0614da9b5e2b169f4154c248597b96827afcbb8210ee8dfd5fc4d3a08d2361f6 41 mode=k1
+module kbody k1.body sha256:567b78a51ad3154c281922dc4bdf0f0848e268ea98100e84d9e818ebbb5c6764 41 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4

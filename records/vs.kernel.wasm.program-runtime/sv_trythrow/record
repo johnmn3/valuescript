@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sv_trythrow
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:99724fefca71492153ab67de39175fa569b60dae7b546c85d8533067bb669ed6 1630
-module kbody k1.body sha256:a66bf16990043083652bf44be9ccc97ef8859768cf8db5f5aedb70a0b835f85f 320 mode=k1
+module kbody k1.body sha256:fca5ce39809f69e4e0943504baa38f6501d3c3505c7b96275240102efdf1fe7a 320 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4

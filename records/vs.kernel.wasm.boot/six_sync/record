@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.boot/six_sync
 source src/vs/kernel/wasm/boot.vs
-span sha256:121896302639b9903828758d386c3ea420eef354bfd1ed0def400913f9032920 1502
-module kbody k1.body sha256:7fd685290094f1747163ccd178c4c9b6e416bc3f2610ae06a0206fccae0552e8 284 mode=k1
+span sha256:f81fa6f244e59c4cfa832836bd92e273a105a202981b3f0b839db2fe382866a3 1529
+module kbody k1.body sha256:517bcf229b6731aca6670911a6f4e033a241235a93e314025146ed35dc4bb61d 284 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf
+minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4

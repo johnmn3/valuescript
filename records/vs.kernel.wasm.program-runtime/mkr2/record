@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mkr2
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e5883d391bd06d956c4c2be4cb62a712772d8e18fa6b3252ba56538f6ee7295a 234
-module kbody k1.body sha256:afd02f86b12240c8be02a370ff462481f460427754c3bd6c72746e13b25f5865 25 mode=k1
+module kbody k1.body sha256:34080315dd70254cb8230a53abadc158b26e14794de910201d63020abf9f5f09 25 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "mkr"
 layout kernel
