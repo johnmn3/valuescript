@@ -23,6 +23,13 @@
                                         caps.edn :image {:delta true :base <sha>} naming the frozen base it overlays
      overlay <base-sha256> <delta.jar> <dir>   the delta's entries written over a base laid out at <dir> (the delta
                                         wins); refused when the delta names another base
+     delta-chain <base-sha> <parent-sha> <out.jar> <delta.manifest> [<entry> <file>]…   a stacked delta: caps.edn :image {:delta true :base :parent
+                                        :touches {record basis}}; delta.manifest rows `<entry> <fn|form> <name> <basis>` ("base" or a version token)
+     chain-check <base-sha> <delta.jar>…   the stack in order, refused on a broken parent link or a collision (two deltas touching a
+                                        record without the later one's basis naming the earlier one's version); prints OK
+     overlay-chain <base-sha> <dir> <delta.jar>…   chain-checked, every entry written over the base laid out at <dir>, the deltas' manifest
+                                        rows appended to <dir>/META-INF/vs/image.manifest
+     refreeze <base.jar> <base-sha> <out.jar> <delta.jar>…   the same fold into a NEW full jar (the next base): overlay-chain's tree, as a jar
    Each verb prints one result line with its own ms split."
   {:vs/lang true}
   (:require [clojure.string :as str]
@@ -302,6 +309,101 @@
           (let [f (str dir "/" nm)] (mkdirs! made (parent f)) (write-bytes! f bs 0) (swap! n inc))))
       (println (str "IMAGE-JAR overlay: " @n " entries over " dir " · base " (subs base 0 16) " · total " (- (now) t0) " ms")))))
 
+
+;; ── stacked delta chains (John 11:48 ET): each delta's caps.edn names its base and its PARENT (the sha256 of the jar below
+;; it: the base for the first, the previous delta after); each touched record carries the version it was edited from
+;; (:touches {<record name> <basis>}: "base", or the first 16 hex of the sha of the delta whose version it was edited
+;; from). A chain is refused when a link is broken (:parent is not the jar below) or when two deltas touch the same record
+;; without the later one naming the earlier one's version as its basis (a concurrent edit; a rebase onto the earlier
+;; version is the same record touched twice on purpose and is allowed). delta.manifest rows: `<entry> <fn|form> <name> <basis>`.
+;; `overlay-chain` and `refreeze` both apply a chain through the same fold, so refreeze's jar is the overlay's tree.
+
+(defn- delta-rows [text] (vec (keep (fn [l] (when (seq l) (str/split l #" "))) (str/split-lines text))))
+
+(defn- chain-delta! [base parent out mfile args]
+  (let [t0 (now)
+        mtext (read-bytes mfile)
+        rows (delta-rows mtext)
+        touches (reduce (fn [m [_ _ nm basis]]
+                          (when (and (contains? m nm) (not= (get m nm) basis))
+                            (throw (ex-info (str "record " nm " has two bases in one delta") {})))
+                          (assoc m nm basis))
+                        {} rows)
+        ents (mapv (fn [[n f]] {:name n :bytes (read-bytes f)}) (pairs args))
+        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs #{}})
+                                    :image {:delta true :base base :parent parent :files (count ents) :touches touches}))
+        zip (jar/zip-store (concat [{:name "META-INF/vs/caps.edn" :bytes caps} {:name "META-INF/vs/delta.manifest" :bytes mtext}] ents))]
+    (write-bytes! out zip 0)
+    (println (str "IMAGE-JAR delta-chain: " out " · base " (subs base 0 16) " · parent " (subs parent 0 16) " · records " (count touches)
+                  " · entries " (+ 2 (count ents)) " · bytes " (count zip) " · total " (- (now) t0) " ms"))))
+
+(defn- load-delta [p]
+  (let [bs (read-bytes p) ents (jar/jar-entries bs)]
+    {:p p :ents ents :im (:image (read-string (get ents "META-INF/vs/caps.edn"))) :sha (sha/hex bs)}))
+
+(defn- check-chain!
+  "refuse a broken or colliding chain; returns the :touched map (record -> version token) after the whole stack"
+  [base ds]
+  (loop [i 0 prev base last {} ds (seq ds)]
+    (if-not ds
+      last
+      (let [d (first ds) im (:im d)]
+        (when-not (:delta im) (throw (ex-info (str (:p d) " is not a delta") {})))
+        (when-not (= (:base im) base) (throw (ex-info (str "delta " i " (" (:p d) ") names another base " (subs (str (:base im)) 0 16)) {})))
+        (when-not (= (:parent im) prev)
+          (throw (ex-info (str "BROKEN CHAIN at delta " i ": its parent " (subs (str (:parent im)) 0 16) " is not the jar below it " (subs prev 0 16)) {})))
+        (doseq [[nm basis] (:touches im)]
+          (let [want (get last nm "base")]
+            (when-not (= basis want)
+              (throw (ex-info (str "COLLISION at delta " i ": record " nm " is edited from " (pr-str basis) " but the stack's version is "
+                                   (pr-str want) (if (= want "base") "" " (another delta touched it first: rebase onto it)")) {})))))
+        (recur (inc i) (:sha d)
+               (reduce (fn [m nm] (assoc m nm (subs (:sha d) 0 16))) last (keys (:touches im)))
+               (next ds))))))
+
+(defn- chain-manifest-lines [ds]
+  (vec (mapcat (fn [d] (map (fn [[p k nm]] (str p " " k " " nm)) (delta-rows (get (:ents d) "META-INF/vs/delta.manifest")))) ds)))
+
+(defn- chain-check! [base args]
+  (let [t0 (now) ds (mapv load-delta args) t1 (now) touched (check-chain! base ds)]
+    (println (str "IMAGE-JAR chain-check: OK · " (count ds) " deltas · " (count touched) " records touched · sha " (- t1 t0) " ms · total " (- (now) t0) " ms"))))
+
+(defn- overlay-chain! [base dir args]
+  (let [t0 (now) ds (mapv load-delta args) t1 (now) touched (check-chain! base ds) t2 (now)
+        made (atom #{dir}) n (atom 0)]
+    (doseq [d ds]
+      (doseq [[nm bs] (:ents d)]
+        (when-not (or (= nm "META-INF/vs/caps.edn") (= nm "META-INF/vs/delta.manifest"))
+          (let [f (str dir "/" nm)] (mkdirs! made (parent f)) (write-bytes! f bs 0) (swap! n inc)))))
+    (let [mp (str dir "/META-INF/vs/image.manifest")
+          mtext (read-bytes mp)
+          merged (str mtext (when-not (str/ends-with? mtext "\n") "\n") (str/join "\n" (chain-manifest-lines ds)) "\n")]
+      (write-bytes! mp merged 0)
+      (println (str "IMAGE-JAR overlay-chain: " (count ds) " deltas · " @n " entries · " (count touched) " records touched · manifest lines +"
+                    (count (chain-manifest-lines ds)) " · read + sha " (- t1 t0) " ms · check " (- t2 t1) " ms · write " (- (now) t2) " ms · total " (- (now) t0) " ms")))))
+
+(defn- refreeze! [base-jar base out args]
+  (let [t0 (now) ents (jar/jar-entries (read-bytes base-jar)) ds (mapv load-delta args) t1 (now) touched (check-chain! base ds) t2 (now)
+        ents (reduce (fn [m d] (reduce (fn [m [nm bs]] (if (or (= nm "META-INF/vs/caps.edn") (= nm "META-INF/vs/delta.manifest")) m (assoc m nm bs)))
+                                       m (:ents d)))
+                     ents ds)
+        mtext (get ents "META-INF/vs/image.manifest")
+        merged (str mtext (when-not (str/ends-with? mtext "\n") "\n") (str/join "\n" (chain-manifest-lines ds)) "\n")
+        paths (manifest-paths merged)
+        dirs (vec (distinct (map parent paths)))
+        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:core" "vs.image" {:vs #{}})
+                                    :image {:manifest "META-INF/vs/image.manifest" :symtab "META-INF/vs/image.symtab"
+                                            :records (count dirs) :modules (count paths)
+                                            :refrozen {:from base :deltas (mapv :sha ds)}}))
+        ents (assoc (assoc ents "META-INF/vs/image.manifest" merged) "META-INF/vs/caps.edn" caps)
+        t3 (now)
+        zip (jar/zip-store (map (fn [[n bs]] {:name n :bytes bs}) ents))
+        t4 (now)]
+    (write-bytes! out zip 0)
+    (println (str "IMAGE-JAR refreeze: " (count ds) " deltas folded · " (count touched) " records touched · entries " (count ents) " · bytes " (count zip)
+                  " · read base + deltas " (- t1 t0) " ms · check " (- t2 t1) " ms · fold " (- t3 t2) " ms · pack " (- t4 t3) " ms · write "
+                  (- (now) t4) " ms · total " (- (now) t0) " ms"))))
+
 (defn- run [a]
   (let [v (first a) r (vec (rest a))]
     (cond
@@ -315,6 +417,10 @@
       (and (= v "extract-tree") (= 2 (count r))) (do (apply extract-tree! r) 0)
       (and (= v "delta") (>= (count r) 4) (even? (count r))) (do (delta! (r 0) (r 1) (drop 2 r)) 0)
       (and (= v "overlay") (= 3 (count r))) (do (apply overlay! r) 0)
+      (and (= v "delta-chain") (>= (count r) 5) (odd? (count r))) (do (chain-delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r)) 0)
+      (and (= v "chain-check") (>= (count r) 2)) (do (chain-check! (r 0) (rest r)) 0)
+      (and (= v "overlay-chain") (>= (count r) 3)) (do (overlay-chain! (r 0) (r 1) (drop 2 r)) 0)
+      (and (= v "refreeze") (>= (count r) 4)) (do (refreeze! (r 0) (r 1) (r 2) (drop 3 r)) 0)
       :else (do (println "usage: image-jar write|read|verify|extract|rewrite|append … (see the ns doc)") 2))))
 
 (System/exit (try (run (vec *command-line-args*))
