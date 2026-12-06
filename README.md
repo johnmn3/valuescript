@@ -22,6 +22,15 @@ vs test                        # the .vs suite
 | [`docs/testing.md`](./docs/testing.md)           | the `.vs` suite, the gate battery, freshness, the CLI self-test, the toolchain checks, the self-hosting proof                                                                                                                                                                        |
 | [`toolchain/README.md`](./toolchain/README.md)   | the build toolchain's `.vs` programs, the wasm reader and its fact format                                                                                                                                                                                                            |
 
+## The records release
+
+The shipped records are a release: base jar `0.9.4` plus a chain of delta jars, pinned in `release/RELEASE.edn`, with
+blobs on `r8-artifacts/records-image`. `bin/vs hydrate` fetches and verifies it, and `bin/vs upgrade` moves to a newer
+pinned release; a launch never upgrades by itself. `bin/vs release cut <library>` ships a records change as a delta,
+and `bin/vs release refreeze` folds the chain into the next base `a.b.(c+1)`. Every cut, refreeze and hydrate enforces
+each library's capabilities (`release/caps/*.caps.edn`). See [`docs/release/RELEASE-MODEL.md`](./docs/release/RELEASE-MODEL.md)
+(and its AGENTS quickstart) and `docs/procedure.md` §1a.
+
 ## Layout
 
 ```

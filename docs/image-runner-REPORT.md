@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 15:15 ET — static whole-program merge of core's records (§2n): with every call direct, a record-built char-count runs at the linked speed (78–82 vs 83–142 ns/call); with only record-to-record calls direct it stays at 5.5 µs/call, the var-routed `u.d<N>` calls into the image are the cost; 13:55 ET — AArch64 clang.wasm compiles the 60 records to Mach-O arm64 at 83 ms/record (§2l-aa64); 13:50 ET — **blocker 4 SOLVED in scratch: a fresh boot calls the new bodies `1` and `[1 true true false]` (§2m)**, §2k corrected; 13:06 ET — JIT bake-off and cross-compile leg (§2l); 11:50 ET — quiet-box matrix, browser, wasmer/wazero, M2 (§2j); 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 15:50 ET — cloud-fill design (§7c); 15:15 ET — static whole-program merge of core's records (§2n): with every call direct, a record-built char-count runs at the linked speed (78–82 vs 83–142 ns/call); with only record-to-record calls direct it stays at 5.5 µs/call, the var-routed `u.d<N>` calls into the image are the cost; 13:55 ET — AArch64 clang.wasm compiles the 60 records to Mach-O arm64 at 83 ms/record (§2l-aa64); 13:50 ET — **blocker 4 SOLVED in scratch: a fresh boot calls the new bodies `1` and `[1 true true false]` (§2m)**, §2k corrected; 13:06 ET — JIT bake-off and cross-compile leg (§2l); 11:50 ET — quiet-box matrix, browser, wasmer/wazero, M2 (§2j); 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -1071,6 +1071,36 @@ What it shows, for Q6/Q7:
 11.5 ms and instantiates in 18 µs; a cross-instance call 1.34 ns against a direct 0.32 ns). The workerd rows above are
 V8 compiling one 4.4 MB module in well under 288 ms. Whether a per-record load loop over ~19k records stays cheap under
 V8 is S2's Node arm — not run. The leg-1 blocker applies there too: a V8 record loader binds the same leaf globals.
+
+### 7c. Cloud-fill design (John 1:07 PM ET item 4) — DESIGN, nothing here is built or measured unless cited
+
+**Two atoms, both content-addressed.**
+- **Disk atom: the records.** This is the image jar of §5: a frozen base plus delta jars, each record a `fn.wasm` keyed by its sha256 with the manifest's name and arity columns (§2m). It is immutable once written, so a key never changes meaning. A release is a new manifest root over mostly the same keys. A delta of 1–4 definitions adds 974–4,069 B (§5, VERIFIED).
+- **Network atom: translated output.** The key is `(record sha256, translator id)` and the value is the artifact. The translator id names exactly what produced it:
+  - ModI IR: the VSI2 version plus the ModI build (Java `modi-038537a002e3dae3`, or the .vs port's module sha).
+  - Native: the ModC build plus the toolchain id (`d79eac8d` clang.wasm, `174fde3f` gcc) and the target triple.
+  - A wasmtime `.cwasm`: the wasmtime version, target and the `-W` flags.
+  A runner never trusts a value it can't name. Its manifest carries the record keys, and the fill index maps each key and translator id to the artifact's own sha256, so a fetched artifact is checked before use.
+
+**One workerd fills it.**
+- A single Worker owns the fill, so there is no duplicated work. On a miss for `(record, translator)` it reads the record from the disk atom (R2, or the jar by range), translates it, and writes the artifact under its key plus an index entry.
+- Translators that run inside workerd: ModI through the .vs port's wasm module, and `wasmtime`-independent translations. Native objects need clang.wasm, which runs under any wasm runtime (§2l-aa64: 83–85 ms per record on x86_64 or arm64 targets).
+- One filler serializes each key, so a cold release that many runners hit at once costs one translation per record, not one per runner.
+- Sizing from measured numbers:
+  - ModI: 0.18–0.23 ms per record warm (§2l, Java).
+  - Cranelift: 7.8 ms per record in-process (§2l).
+  - clang.wasm: 83–85 ms per record (§2l-aa64).
+  - So all 3,212 core records come to about 0.7 s of ModI, about 25 s of Cranelift, or about 4.5 min of clang.wasm on one filler. A delta of 4 definitions is under 0.5 s on every backend.
+  - These are estimates from the per-record means, not measured in workerd: NOT VERIFIED.
+
+**Lazy fetch at boot.**
+- The runner walks its entry's closure (§2f: an `-e` needs a few records; S4 needs 396 of 3,212) and asks the network atom only for those.
+- A miss does not block the answer. The record runs at tier 0 (vs-interp over ModI IR, or the in-process Cranelift path) while the fill happens, and the native artifact hot-swaps in when it arrives. That is the tier-1 design of item 4 (§2n context: a direct-bound record body is as fast as the linked image).
+- Every key is content-addressed, so a local disk cache in front of the network atom never needs invalidating. A new release only adds keys.
+
+**Releases and the static merge (§2n).** A release that wants linked speed publishes one more artifact per platform: the image-direct static merge of its records (one module of 1.7 MB for core, wasm-opt -O3), keyed by the manifest root. A development runner keeps loading per-record artifacts, so an edited definition stays redefinable (var-routed only where it is being edited). Both are entries in the same network atom.
+
+**Open questions (NOT VERIFIED):** R2 read latency per record against the jar range reads measured locally (0.8 s for the 29 MB core jar, §5); workerd CPU limits for a clang.wasm translation (83 ms of CPU per record is inside the paid plan's limit, by the numbers above); signing the fill index (a manifest root signed at release, then a merkle path per key).
 
 ## 8. Q8 — When must the runner change?
 

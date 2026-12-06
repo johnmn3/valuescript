@@ -115,7 +115,13 @@
 (defn record-name [text]
   (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) (lines text)))
 
-(defn record-ns [nm] (let [i (str/index-of nm "/")] (if (and i (> i 0)) (subs nm 0 i) "vs.core")))
+(defn record-ns
+  "the namespace a record name's caps are judged under. A name written as an encoded symbol (a leading \\x01 — the
+   vendored eve records' `name \\x01vaeve.core/assoc`) is the same namespace as its plain spelling"
+  [nm]
+  (let [nm (if (and (seq nm) (= 1 (.charCodeAt nm 0))) (subs nm 1) nm)
+        i (str/index-of nm "/")]
+    (if (and i (> i 0)) (subs nm 0 i) "vs.core")))
 
 (defn record-leaves
   "the names a record's `leaf <role> <n> \"<text>\"` rows carry (the l.<text> imports of its modules)"
