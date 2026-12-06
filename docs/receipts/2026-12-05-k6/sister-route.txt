@@ -1,0 +1,17 @@
+# the VS -> TeaVM sister route, end to end (test/hosts/sister/seat_route.vs), 2026-12-05 7:24 PM ET
+# compiled on wt-premint 98db2865a33's CLI (the main tree's front rebuilding): VS_JAVA_SRC = its src + the seat's generated
+# org/ (seat.sh over test/hosts/sister/seat-classes.txt, commons-io 2.20.0), sister.vs at e487644a79f; run under vs-aot --host
+# with VS_SISTER=seat.wasm. Log: .work/sis/route-premint2.log
+compile rc=0 07:24:13 PM ET
+vs-aot: building module seat.wasm a525a7b87acc (key 85530acc77e8) ahead of time
+vs-aot: emitted the universal C in 1563 ms
+vs-aot: seat.wasm: 10 C files for linux-x86_64: 0 from the object cache, 10 to compile, 4 at a time
+vs-aot: seat.wasm: compiled in 18526 ms, linked in 125 ms
+ROUTE pass a constructor answers a seat object of its class -> "org.apache.commons.io.output.StringBuilderWriter"
+ROUTE pass instance methods, overloads chosen by their arguments -> "hello, sister"
+ROUTE pass str of a seat object is its toString -> "hello, sister"
+ROUTE pass a static method -> "txt"
+ROUTE pass a static method's answer as a VS value -> "report"
+ROUTE pass a call no overload takes throws the seat's exception as its class -> "seat: no overload of org.a"
+ROUTE done
+run rc=0
