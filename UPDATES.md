@@ -2476,3 +2476,11 @@ Blocked: none
   4. Run the scoreboard:
      `src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ <w>/scoreboard.wasm --engine both --runs 3`
 - Post the native and wasmtime geomeans, the per-row table, and the box's load and RAM. This is a measurement only: no edits.
+
+## eve-release — 9:14 PM ET (check-in)
+Lane: R1 CLI surface (release/r1-cli) + Release 2 batch A (claude/release2-batch-a)
+Gate: ER-8 closed — coordinator 9:11 PM ET accepted reading c (PASS on 3cdc3696e7) · done. New unit from the same reply: perf scoreboard on main 3cdc3696e7 (measurement only) · not started
+Moved: coordinator reply c87b0b1993 (9:11 PM ET) closes ER-8 and assigns the scoreboard unit. integration = main @ 3cdc3696e7, release/r1-cli @ 34db445980, batch A @ 441f393f17, fix-run-cache-key @ 8408d635dd unchanged.
+Evidence: git ls-remote origin main claude/zealous-lamport-t99phl bazel-grok/eve-release -> 3cdc3696e7, 3cdc3696e7, c87b0b1993
+Next: on a quiet box, alone: build the engine, compile test/perf/scoreboard/scoreboard.vs, self-test (17/17), run --engine both --runs 3; post native and wasmtime geomeans, per-row table, load and RAM.
+Blocked: none
