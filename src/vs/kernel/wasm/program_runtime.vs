@@ -23724,14 +23724,16 @@
              (wasm/br l)))
          v))
      (wasm/defn- accvec [h]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (accvec_run h))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- preduce [f acc it from]
@@ -30316,25 +30318,29 @@
          (wasm/set! o (kw_probe m k))
          (wasm/if (wasm/< o 0) nf (kernel/eve_slot_child o))))
      (wasm/defn- pg_hm_get_kw [a0 k a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kw_get a0 k a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_get_or [a0 a1 a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hmgo a0 a1 a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn tr_persistedp {:export "prog:vs.core/rt-persisted?"} [x]
@@ -31389,6 +31395,19 @@
          (wasm/set! r (leaf_of_buf b (wasm/shl n 1)))
          (free_sized b (wasm/shl n 1))
          r))
+     ;; is p a by-content fault (its CID zero: the slot at +24 names its block by the SHA @32)
+     (wasm/defn- pm_bc_p [p]
+       (wasm/and (wasm/= (wasm/i64-load (wasm/+ p 8)) (wasm/i64-const "0x0")) (wasm/= (wasm/i64-load (wasm/+ p 16)) (wasm/i64-const "0x0"))))
+     ;; a by-content serve's way out with an exception: the PROGRAM exception for p (why), the key's copy k freed
+     (wasm/defn- pm_key_throw {:return :none} [p why k]
+       (wasm/let [e 0]
+         (wasm/set! e (pm_exc p why))
+         (free_sized k 32)
+         (wasm/throw f1gap e)))
+     ;; a by-content serve's way out to the retry: the marker and the key's copy k released
+     (wasm/defn- pm_key_done {:return :none} [p k]
+       (wasm/drop (kernel/free_block_off p))
+       (free_sized k 32))
      ;; the PROGRAM exception a page fault reads as (not thrown): java.lang.IllegalStateException
      ;; "page <cid hex><why>" — why 0 no tier · 1 the tier has no such page · 2 the tier's bytes are not that page · 3 the
      ;; page is adopted and the slot still resolves nowhere · 4 the tier's own reads faulted while it served (PM_DEPTH
@@ -31399,8 +31418,9 @@
      ;; SHA-256 its slot carries @32 — "block <sha> is a block by content this slab does not hold; no block tier serves it":
      ;; its CID is zero, and `page 000…` named nothing (net_snapshot_test: the fault names the block's key)
      (wasm/defn- pm_exc [p why]
-       (wasm/let [h 0 m 0 w 0]
-         (wasm/set! h (wasm/if (wasm/= why 5) (pm_hex (wasm/+ (wasm/i32-load p :offset 24) 32) 32) (pm_cid_hex p)))   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE
+       (wasm/let [h 0 m 0 w 0 bc 0]
+         (wasm/set! bc (pm_bc_p p))
+         (wasm/set! h (wasm/if bc (pm_hex (wasm/+ (wasm/i32-load p :offset 24) 32) 32) (pm_cid_hex p)))   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE
          (wasm/drop (kernel/free_block_off p))
          (wasm/set! w (wasm/if (wasm/= why 1) (scat (scat (scat (mklit (wasm/i64-const "0x20746f6e20736920") (wasm/i64-const "0x746e656469736572") 16) (mklit (wasm/i64-const "0x65687420646e6120") (wasm/i64-const "0x6168207265697420") 16)) (mklit (wasm/i64-const "0x676170206f6e2073") (wasm/i64-const "0x61687420666f2065") 16)) (mklit (wasm/i64-const "0x0000004449432074") (wasm/i64-const "0x0000000000000000") 5))
                         (wasm/if (wasm/= why 2) (scat (scat (scat (mklit (wasm/i64-const "0x20746f6e20736920") (wasm/i64-const "0x746e656469736572") 16) (mklit (wasm/i64-const "0x697420656874203a") (wasm/i64-const "0x7479622073277265") 16)) (mklit (wasm/i64-const "0x6e20657261207365") (wasm/i64-const "0x207461687420746f") 16)) (mklit (wasm/i64-const "0x0000000065676170") (wasm/i64-const "0x0000000000000000") 4))
@@ -31409,7 +31429,7 @@
                             (wasm/if (wasm/= why 4) (scat (scat (scat (scat (scat (mklit (wasm/i64-const "0x20746f6e20736920") (wasm/i64-const "0x746e656469736572") 16) (mklit (wasm/i64-const "0x697420656874203a") (wasm/i64-const "0x746c756166207265") 16)) (mklit (wasm/i64-const "0x7469206e6f206465") (wasm/i64-const "0x77206e6961676120") 16)) (mklit (wasm/i64-const "0x72657320656c6968") (wasm/i64-const "0x20746920676e6976") 16)) (mklit (wasm/i64-const "0x7473656e20363128") (wasm/i64-const "0x6576726573206465") 16)) (mklit (wasm/i64-const "0x0000000000002973") (wasm/i64-const "0x0000000000000000") 2))
                             (scat (scat (mklit (wasm/i64-const "0x20746f6e20736920") (wasm/i64-const "0x746e656469736572") 16) (mklit (wasm/i64-const "0x206f6e20646e6120") (wasm/i64-const "0x7265732072656974") 16)) (mklit (wasm/i64-const "0x0000746920736576") (wasm/i64-const "0x0000000000000000") 6))))))))
          (wasm/set! m (mkblk 1987278880 1))   ;; 'vsx ' [value]
-         (wasm/i32-store (wasm/+ m 24) (throwable (cls_ise) (scat (scat (wasm/if (wasm/= why 5)
+         (wasm/i32-store (wasm/+ m 24) (throwable (cls_ise) (scat (scat (wasm/if bc
                                                                      (mklit (wasm/i64-const "0x0000206b636f6c62") (wasm/i64-const "0x0000000000000000") 6)   ;; "block "
                                                                      (mklit (wasm/i64-const "0x0000002065676170") (wasm/i64-const "0x0000000000000000") 5))  ;; "page "
                                                                    h) w)))
@@ -31440,22 +31460,32 @@
          ;; holds the key the read is retried. No tier, a tier past the serve depth, or a tier that did not adopt it: (5).
          ;; This is the seam eve's disk tier reads a block at, the SHA in place of the slab offset (VSv1: sio.js
          ;; readChildAddr's fetchMissSync).
+         ;; THE KEY IS A COPY: pm_serve_g copied it out of the slot before anything allocated (the slot may lie in a
+         ;; staging block its reader released as the fault unwound, kernel eve_slot_child_release — forgotten, not
+         ;; scrubbed, its bytes held only until the next allocation reuses it) and pointed the marker's slot word at the
+         ;; copy, so s + 32 is the copy (32 B, this serve's own, freed on every way out): what the table and the tier are
+         ;; asked with, and what the exception names. The token is the key's first word (never 0): the SAME key faulting
+         ;; again after the table answered it means the adopted block does not serve the read — (3), never a retry
+         ;; without end.
          (wasm/when (wasm/and (wasm/= (wasm/i64-load (wasm/+ p 8)) (wasm/i64-const "0x0")) (wasm/= (wasm/i64-load (wasm/+ p 16)) (wasm/i64-const "0x0")))
            (wasm/set! s (wasm/i32-load p :offset 24))
            (wasm/when (wasm/and (wasm/>u s 65535) (wasm/<=u (wasm/+ s 64) (wasm/shl (wasm/memory-size) 16)))   ;; EXTCID_CORE: the slot
-             (wasm/when (kernel/eve_block_lookup (wasm/+ s 32))   ;; EXTCID_SHA_OFF: its SHA
-               (wasm/drop (kernel/free_block_off p))
+             (wasm/set! r (wasm/+ s 32))   ;; EXTCID_SHA_OFF: the copy
+             (wasm/set! c (wasm/bit-or (wasm/i32-load r) 1))
+             (wasm/when (kernel/eve_block_lookup r)
+               (wasm/when (wasm/= c tk) (pm_key_throw p 3 r))
+               (pm_key_done p r)
                (wasm/return c))
              (wasm/set! f (tier_now))
-             (wasm/when (wasm/zero? f) (wasm/throw f1gap (pm_exc p 5)))
+             (wasm/when (wasm/zero? f) (pm_key_throw p 5 r))
              (wasm/when (wasm/>u (kernel/eve_pm_depth 1) 16)
                (wasm/drop (kernel/eve_pm_depth -1))
-               (wasm/throw f1gap (pm_exc p 4)))
-             (wasm/drop (pm_ask_key f s))
-             (wasm/when (kernel/eve_block_lookup (wasm/+ s 32))
-               (wasm/drop (kernel/free_block_off p))
+               (pm_key_throw p 4 r))
+             (wasm/drop (pm_ask_key f r))
+             (wasm/when (kernel/eve_block_lookup r)
+               (pm_key_done p r)
                (wasm/return c))
-             (wasm/throw f1gap (pm_exc p 5))))
+             (pm_key_throw p 5 r)))
          (wasm/when (kernel/eve_page_lookup (wasm/+ p 8))
            (wasm/when (wasm/= c tk) (wasm/throw f1gap (pm_exc p 3)))
            (wasm/drop (kernel/free_block_off p))
@@ -31487,15 +31517,16 @@
                         (wasm/return t)))
          (wasm/drop (kernel/eve_pm_depth -1))
          (wasm/throw f1gap e)))
-     ;; the tier's answer for the block the slot s names by content (f the tier fn, asked with the 64 hex digits of the SHA
-     ;; @32); this thread's serve depth released on the way out, answer or throw — pm_ask's shape
-     (wasm/defn- pm_ask_key [f s]
+     ;; the tier's answer for the block whose 32-byte key's copy is at k (f the tier fn, asked with its 64 hex digits);
+     ;; this thread's serve depth released on the way out, answer or throw — pm_ask's shape; a throw frees the copy
+     (wasm/defn- pm_ask_key [f k]
        (wasm/let [e 0 t 0]
          (wasm/set! e (wasm/block caught :- :i32
-                        (wasm/set! t (wasm/try-table :- :i32 [[:catch f1gap caught]] (pcall1 f (pm_hex (wasm/+ s 32) 32))))
+                        (wasm/set! t (wasm/try-table :- :i32 [[:catch f1gap caught]] (pcall1 f (pm_hex k 32))))
                         (wasm/drop (kernel/eve_pm_depth -1))
                         (wasm/return t)))
          (wasm/drop (kernel/eve_pm_depth -1))
+         (free_sized k 32)
          (wasm/throw f1gap e)))
      ;; a number box (INT32 or FLOAT64: uzp's two)
      (wasm/defn- pm_num_p [x]
@@ -31546,110 +31577,151 @@
      (wasm/defn- pm_leave [g r]
        (pm_unpin g)
        r)
-     ;; pm_serve for a guard holding pin g: a throw (a miss no tier serves, or not a fault at all) releases the pin on its way out
-     (wasm/defn- pm_serve_g [p tk g]
-       (wasm/let [e 0]
+     ;; pm_serve for a guard holding pin g: answers the serve's token in the low word and the pin the guard holds after it
+     ;; in the high word; a throw (a miss no tier serves, or not a fault at all) releases the pin on its way out.
+     ;; THE BLOCK TIER RUNS UNPINNED. A by-content fault's key is copied out of its slot first (the slot may lie in the
+     ;; row's own memory), the marker's slot word pointed at the copy (pm_serve's by-content arm reads only the copy) —
+     ;; and then, when no working-set policy is installed (PR_TIER_POLICY_OFF 0: nothing evicts a region, so no region a
+     ;; row argument lies in is reused while it is unpinned), the row's pin is ended for the serve and taken again after
+     ;; it. The tier is a program fn: a fetch, its parsing, the adoptions — every allocation it makes is queued by the
+     ;; tally as it is let go, and under the row's pin none of it could be freed: the zero queue grew past TALLY_ZQ_CAP / 2
+     ;; and every toss walked it (tally.vs tl_flush_round; the trip wall retire.vs names). MEASURED before (probe pair
+     ;; a938700c2b3c1632, a 40-element vector of maps over a network atom, 2026-12-05): the read of element 1 — one serve,
+     ;; 32 blocks fetched — did not return in 20 minutes, the thread in tl_flush_round's partition throughout; the 31-key
+     ;; serve of a map read returned. A page fault, and any fault under a policy, keeps the pin as before (L14 unit 7 M1)
+     (wasm/defn- pm_serve_g {:return :i64} [p tk g]
+       (wasm/let [e 0 t 0 s 0 r 0 rel 0]
+         (wasm/when (pm_p p)
+           (wasm/when (pm_bc_p p)
+             (wasm/set! s (wasm/i32-load p :offset 24))
+             (wasm/when (wasm/and (wasm/>u s 65535) (wasm/<=u (wasm/+ s 64) (wasm/shl (wasm/memory-size) 16)))   ;; EXTCID_CORE: the slot
+               (wasm/set! r (alloc_sized 32))
+               (wasm/memory-copy r (wasm/+ s 32) 32)   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE: its SHA
+               (wasm/i32-store p (wasm/- r 32) :offset 24)
+               (wasm/when (wasm/and (wasm/>= g 0) (wasm/zero? (policy_now)))
+                 (pm_unpin g)
+                 (wasm/set! rel 1)))))
          (wasm/set! e (wasm/block caught :- :i32
-                        (wasm/return (wasm/try-table :- :i32 [[:catch f1gap caught]] (pm_serve p tk)))))
-         (pm_unpin g)
+                        (wasm/set! t (wasm/try-table :- :i32 [[:catch f1gap caught]] (pm_serve p tk)))
+                        (wasm/when rel (wasm/set! g (kernel/retire_begin_read)))
+                        (wasm/return (wasm/bit-or (wasm/i64-extend-i32-u t) (wasm/shl (wasm/i64-extend-i32-u g) 32N)))))
+         (wasm/when (wasm/zero? rel) (pm_unpin g))
          (wasm/throw f1gap e)))
      (wasm/defn- pg_hm_get [a b c d e]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_get a b c d e))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_kp [a b]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_kp a b))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hmck [a b]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hmck a b))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- vnth [a b]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_vnth a b))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- kk_vnth [a b]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_kk_vnth a b))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_list_head [a]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_list_head_off a))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_list_next [a]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_list_node_next a))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_struct_get [a b]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_struct_get a b))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_slot_child [a]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/eve_slot_child a))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      ;; L14 unit 6 (the coordinator's Q2 ruling: VSv1's fault is transparent on ANY access): the rest of the kernel entries
@@ -31658,181 +31730,213 @@
      ;; it publishes, what it allocated before the fault is unreachable, and an in-place step it took before the fault is
      ;; one a retry repeats to the same effect (the per-row analysis is in the commit body).
      (wasm/defn- pg_fkr [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_fkr a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_assoc [a0 a1 a2 a3 a4 a5 a6]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_assoc a0 a1 a2 a3 a4 a5 a6))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_assoc_mut_off [a0 a1 a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_assoc_mut_off a0 a1 a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_assoc_off [a0 a1 a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_assoc_off a0 a1 a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      ;; THE ONE-SHOT LITERAL's build (rk_kvmapown), guarded as pg_hm_assoc_off guards one assoc: a fault a tier serves
      ;; retries the whole build
      (wasm/defn- pg_hm_build [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (kernel/hm_build_entries a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_create []
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_create))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_dissoc_off [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_dissoc_off a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_keys [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_keys a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_persistent [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_persistent a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_vals [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_vals a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_cur_init [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_cur_init a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_hm_cur_next [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_hm_cur_next a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_list_conj_ref [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_list_conj_ref a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_list_create []
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_list_create))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_list_rest [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_list_rest a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_shape_register [a0 a1 a2 a3 a4]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_shape_register a0 a1 a2 a3 a4))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      ;; T9 guarded-byte-direct (2026-12-03): a resident STRING_LEAF (its CID, its 24-B header inside memory) at an index
@@ -31847,102 +31951,120 @@
              (wasm/when (wasm/<u a1 (wasm/i32-load a0 :offset 16))   ;; STRING_LEN_OFF
                (wasm/when (wasm/zero? (wasm/bit-or (wasm/atomic-load :i32 148) (wasm/atomic-load :i32 164)))
                  (wasm/return (wasm/i32-load8-u (wasm/+ (wasm/+ a0 24) a1))))))))   ;; STRING_BYTES_OFF
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_string_byte_at a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_string_intern [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_string_intern a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_tkr [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_tkr a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_vec_assoc_n [a0 a1 a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_vec_assoc_n a0 a1 a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_vec_conj_lin [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_vec_conj_lin a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_vec_pop [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_vec_pop a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_vec_slice [a0 a1 a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_vec_slice a0 a1 a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- vec_conj [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_vec_conj a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- kk_vecconj [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_kk_vecconj a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      ;; THE RUNTIME MODULE'S ROWS (L14 round 3, B2): runtime.wasm's rows reach the kernel's readers too (runtime_get ends in
@@ -31950,138 +32072,162 @@
      ;; runtime/ import from which the kernel reaches a page fault (the call graph of runtime.wasm over kernel.wasm: these
      ;; eleven) is reached through the same guard; the ruling of 2026-10-13: faults are transparent on any access.
      (wasm/defn- pg_rt_assoc [a0 a1 a2]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_assoc a0 a1 a2))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_conj [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_conj a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_contains_p [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_contains_p a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_cursor_advance_byte [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_cursor_advance_byte a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_cursor_loc [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_cursor_loc a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_cursor_peek_byte [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_cursor_peek_byte a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_first [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_first a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      ;; MERKLE PHASE 4 (§2a(i)): the rest twin of pg_rt_first, same serve-guard shape —
      ;; $eqv_m's sequential arm iterates a kernel list through these two instead of
      ;; indexing it (an indexed read walks the list from its head on every element).
      (wasm/defn- pg_rt_rest [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_rest a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_get [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_get a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_nth [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_nth a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_seq [a0]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_seq a0))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      (wasm/defn- pg_rt_str_flat [a0 a1]
-       (wasm/let [p 0 tk 0 g 0]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
          (wasm/set! g (pm_enter))
          (wasm/block out
            (wasm/loop again
              (wasm/set! p (wasm/block caught :- :i32
                             (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (k_rt_str_flat a0 a1))))))
              (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
-             (wasm/set! tk (pm_serve_g p tk g))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
              (wasm/br again)))
          (wasm/unreachable)))
      ;; THE WORKING-SET POLICY'S TICK (L14 C9 / C10). vs.tier's policy fn (.vs) is installed by (vs.core/rt-tier-policy! f) at
