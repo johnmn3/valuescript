@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/ua-carry-loop
+source src/vs/analyzer.vs
+span sha256:75c25422a1d78c2af9910f03f0014b994fde3f3b7c88e698056ed3f057e9e725 906
+module fn fn.wasm sha256:8141094062db98a362859ee31db8895cffe49690cddc86f93f607bc2a2fb33c4 3357 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "rem"
+leaf fn 3 "values-equal"
+leaf fn 4 "js-length"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/ua-writes?"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/form-mentions?"
+leaf fn 9 "vs.analyzer/ua-bad"
+leaf fn 10 "lookup-value"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/ua-read"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/ua-ltail"
+leaf fn 16 "vs.analyzer/ua-block"
+leaf fn 17 "vs.analyzer/accumulator-3"
+leaf fn 18 "vs.analyzer/make-list"
+inline vs.analyzer/ua-loop-binds
+inline vs.analyzer/ua-mentions?
+inline vs.analyzer/ua-mods
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

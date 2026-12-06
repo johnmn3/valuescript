@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/esc-binders
+source src/vs/analyzer.vs
+span sha256:19b6a18ec42166ac6c51ef955e9494f06da16dc82bf183fe93ec1a213ac59d80 1501
+module fn fn.wasm sha256:824dacf09a736d76e4bb4e945c189138ac1bb066314e1faea024221608a7ba38 5412 kind=1
+leaf fn 0 "vs.analyzer/form-set?"
+leaf fn 1 "form-count"
+leaf fn 2 "greater-than"
+leaf fn 3 "js-nth"
+leaf fn 4 "let"
+leaf fn 5 "values-equal"
+leaf fn 6 "let*"
+leaf fn 7 "loop"
+leaf fn 8 "loop*"
+leaf fn 9 "doseq"
+leaf fn 10 "dotimes"
+leaf fn 11 "for"
+leaf fn 12 "when-let"
+leaf fn 13 "if-let"
+leaf fn 14 "when-some"
+leaf fn 15 "if-some"
+leaf fn 16 "binding"
+leaf fn 17 "with-open"
+leaf fn 18 "letfn"
+leaf fn 19 "fn"
+leaf fn 20 "fn*"
+leaf fn 21 "defn"
+leaf fn 22 "defn-"
+leaf fn 23 "vs.analyzer/esc-syms-in"
+leaf fn 24 "identity"
+leaf fn 25 "vs.analyzer/reader-accum-push"
+leaf fn 26 "vs.analyzer/esc-binders"
+inline vs.analyzer/ua-hn
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

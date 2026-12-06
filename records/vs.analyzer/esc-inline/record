@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/esc-inline
+source src/vs/analyzer.vs
+span sha256:95052eaba47624da5d567d6b3a3b190770cde62fdfcf6d60985f5815b19a3406 993
+module fn fn.wasm sha256:a42b3330aa5bfbaf145e2bfd0345413107aa932bd6ee4fc5e241c6e6f9136bad 4868 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "values-equal"
+leaf fn 5 "syntax-quote"
+leaf fn 6 "vs.analyzer/lu-macro?"
+leaf fn 7 "identity"
+leaf fn 8 "vs.analyzer/esc-inline-call"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/esc-inline"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-list"
+leaf fn 13 "vs.analyzer/make-vector"
+inline vs.analyzer/esc-l
+inline vs.analyzer/esc-sym-is?
+inline vs.analyzer/special-form-name?
+inline vs.analyzer/ua-hn
+layout value collection
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

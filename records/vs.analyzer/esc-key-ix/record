@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/esc-key-ix
+source src/vs/analyzer.vs
+span sha256:a7e6d2ec9637957d32fa697ee6555e7b10192d00e55d5778d4b8a6d70e2d14d6 169
+module fn fn.wasm sha256:768f19d2836f7a605bce5c24f64697c44de301fa7339a0607db292e36f403134 812 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/vs-kw-text"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/zh-half"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

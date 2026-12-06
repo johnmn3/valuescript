@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ua-recur-in?
+source src/vs/analyzer.vs
+span sha256:bd5f4475e9d87aa306701093575624b2e56c59dc9ba71a4fe2c4c27d23d4601b 415
+module fn fn.wasm sha256:644a6c906fb73b7a7756c155e570d5945adb312b2189efca5a69401512318e25 1629 kind=1
+leaf fn 0 "recur"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/form-set?"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/ua-recur-in?"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

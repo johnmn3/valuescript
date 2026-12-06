@@ -1,0 +1,37 @@
+vs-record 1
+name vs.analyzer/rng-doseq-form
+source src/vs/analyzer.vs
+span sha256:9d16831ded6fb8c61af54bfc140f7fd5c25b758ca313403b8733dfeccb4b2f32 2824
+module fn fn.wasm sha256:9d45f8fad4a54149f47e79f7f981da52715ec2639237df5cbba83d54e21de7a4 4731 kind=1
+leaf fn 0 "doseq"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/java-lowering?"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "rem"
+leaf fn 6 "range"
+leaf fn 7 "vs.analyzer/scope-local"
+leaf fn 8 "vs.analyzer-scope/nsc-resolve"
+leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 10 "e--vs-dq"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "s--vs-dq"
+leaf fn 13 "x--vs-dq"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "let"
+leaf fn 17 "vs.analyzer/reader-symbol"
+leaf fn 18 "vs.analyzer/mx-acc-onto"
+leaf fn 19 "vs.analyzer/make-list"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/accumulator-3"
+leaf fn 22 "loop"
+leaf fn 23 "when"
+leaf fn 24 "<"
+leaf fn 25 "clojure.core"
+leaf fn 26 "recur"
+leaf fn 27 "+"
+leaf fn 28 "vs.analyzer/accumulator-4"
+inline vs.analyzer/ls-core-name?
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

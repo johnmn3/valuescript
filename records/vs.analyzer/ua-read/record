@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/ua-read
+source src/vs/analyzer.vs
+span sha256:955d236877994a19644ea5a39a270ec2e9bc58682f79793f97747a80f0078c62 1337
+module fn fn.wasm sha256:ad9196b197db062daebc2ea95cf6f3a81a6e051926e12ed9b3a66e337319a2d1 5684 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/form-mentions?"
+leaf fn 3 "vs.analyzer/ua-deref-of"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/ua-read"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.analyzer/lu-macro?"
+leaf fn 12 "vs.analyzer-scope/sc-lookup"
+leaf fn 13 "syntax-quote"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.analyzer/ua-bad"
+leaf fn 16 "lookup-value"
+leaf fn 17 "reset!"
+inline vs.analyzer/local-head?
+inline vs.analyzer/special-form-name?
+inline vs.analyzer/ua-mentions?
+inline vs.analyzer/ua-sym
+inline vs.analyzer/ua-tracked
+layout value collection
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

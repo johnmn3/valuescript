@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ua-tracked
+source src/vs/analyzer.vs
+span sha256:95ee70837de61b7156762ad71ee16947f8dc2ca53fc547e659a2128005e5bf10 183
+module fn fn.wasm sha256:0e19be98ce74922d6a60617aa16205afe413e8c5a5e72d514f9426cb466dd9f5 1166 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+inline vs.analyzer/ua-names-has?
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

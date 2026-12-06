@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ua-recur
+source src/vs/analyzer.vs
+span sha256:12dfc43f299179a6e6a92b8b879773a987ad08d63615f39767b5326713613bee 171
+module fn fn.wasm sha256:5c255619a4e51e8593c5650f346e96938a737a505467f1e6caa7bb6e51944192 741 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-list"
+inline vs.analyzer/ua-sym
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

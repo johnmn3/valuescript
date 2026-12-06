@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/esc-subst
+source src/vs/analyzer.vs
+span sha256:fc0bc2f5182ca30f5ff5b2ffdbee996d58346d13423c37a8eb4673f6c34ab2e6 538
+module fn fn.wasm sha256:c7ba16b96976471202bdd3b14983dcea6b1baf1f5e2e328079e04f459213f124 1946 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/esc-subst"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "vs.analyzer/make-vector"
+inline vs.analyzer/esc-l
+inline vs.analyzer/esc-sym-is?
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

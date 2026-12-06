@@ -1,0 +1,22 @@
+vs-record 1
+name vs.analyzer/ua-rebind
+source src/vs/analyzer.vs
+span sha256:01489ab3571e2bf57fbb91d84ec63d9714a3efd22465c4e0f3bb5c12ae84bf1f 627
+module fn fn.wasm sha256:0b15163889d9845a317ccad134e6809217aefa44f174e061adb6d8a2044a772b 1268 kind=1
+leaf fn 0 "t--vs-ua"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "js-length"
+leaf fn 3 "values-equal"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "nth"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.analyzer/accumulator-3"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "identity"
+leaf fn 11 "let"
+leaf fn 12 "vs.analyzer/reader-symbol"
+leaf fn 13 "vs.analyzer/make-vector"
+inline vs.analyzer/ua-sym
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
