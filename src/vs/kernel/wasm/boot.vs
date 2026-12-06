@@ -2308,7 +2308,7 @@
      ;; append a function (type, body bytes, label bytes) -> its linked funcidx
      (wasm/defn- lk_addf {:raw-memory true} [L t p n lab labl]
        (wasm/let [a 0]
-         (wasm/when (wasm/>=u (wasm/i32-load L :offset 60) 131072) (die 112))   ;; THE HOIST's twins (S3): up to 2x the bodies (cap: $link's newF)
+         (wasm/when (wasm/>=u (wasm/i32-load L :offset 60) 262144) (die 112))   ;; THE HOIST's twins (S3): up to 2x the bodies (cap: $link's newF)
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 64) (wasm/* (wasm/i32-load L :offset 60) 20)))
          (wasm/i32-store a t)
          (wasm/i32-store a p :offset 4)
@@ -12962,7 +12962,7 @@
          (wasm/i32-store L (lk_alloc L 65536) :offset 24)
          (wasm/i32-store L 0 :offset 428)   ;; arm compare: i32.eq ($lk_armb)
          (wasm/i32-store L (lk_alloc L 32768) :offset 56)   ;; newT: 4096 x 8
-         (wasm/i32-store L (lk_alloc L 2621440) :offset 64)   ;; newF: 131072 x 20 (EVE-IN-LANDING-PLAN E4: eve's closure in the corpus — 22,758 bodies, up to 45,516 with the hoist's twins — stopped the builder link `pairlink rc=112` at 32768) (U5.1 S3: a keyed twin per body with memory-0 accesses; the builder links ~9,000 bodies over the core)
+         (wasm/i32-store L (lk_alloc L 5242880) :offset 64)   ;; newF: 262144 x 20 (2026-12-06, MEASURED: timers_core.vs over vs.http-server with the CF lane passed 131,072 and exited 112; EVE-IN-LANDING-PLAN E4: eve's closure in the corpus — 22,758 bodies, up to 45,516 with the hoist's twins — stopped the builder link `pairlink rc=112` at 32768) (U5.1 S3: a keyed twin per body with memory-0 accesses; the builder links ~9,000 bodies over the core)
          (wasm/i32-store L (lk_alloc L 524288) :offset 68)   ;; entries: 32768 x [funcidx, form, store, -] (E4: eve's closure doubles the corpus's forms)
          (wasm/i32-store L (lk_alloc L 16384) :offset 96)   ;; stubs: 1024 x 16
          (wasm/i32-store L (lk_alloc L 1024) :offset 100)   ;; the leg-name buffer

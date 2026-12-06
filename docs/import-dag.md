@@ -76,7 +76,7 @@ differs from it; after an edge changes, `--write-doc` rewrites the block.
 | 5 | `boot.wat` | `wasi_snapshot_preview1` | WASI | host |
 | 5 | `boot.wat` | `bake` | bake-time constants: interned names' offsets | const |
 
-The upward imports (0): none — no kernel WAT imports from the corpus, and `.import-dag-upcalls` keeps no line.
+The upward imports (0): none — no kernel WAT imports from the corpus, and `vs/.import-dag-upcalls` keeps no line.
 
 Inside layer 3: `vars` → `closures`, `program-runtime` · `program-runtime` → `closures`, `vars` · `mesh` → `program-runtime` — both ways: `program-runtime` ↔ `vars` · imported by none: `slab-io`, `mesh`.
 <!-- check-import-dag --table: end -->
