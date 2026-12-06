@@ -159,7 +159,27 @@
    "wasi/path-unlink-file" fs "wasi/path-remove-directory" fs "wasi/pread" fs "wasi/ensure-dir" fs
    "wasi/walk-entries" fs "wasi/update-tree" fs})
 
-(def host-prefixes ["System/" "wasi/" "js/"])
+(def host-prefixes ["System/" "wasi/"])
+
+(def js-effects
+  "js/ names (by prefix) that reach a capability. Every other js/ name is a runtime-served pure arm: the analyzer
+   refuses a js/ name outside its JS-ARMS roster (src/vs/analyzer_scope.vs; scripts/check-js-roster, tier 1), so the
+   record proof takes the roster's gate as given and maps only the effectful arms here (census 2026-12-06: the 127
+   js/ names the records spell are Array/typed-array/Number/Math/Error arms, kr.* runtime rows and js/Date)."
+  [["js/Date" #{"wasi:clocks/wall-clock"}]
+   ["js/performance" #{"wasi:clocks/monotonic-clock"}]
+   ["js/setTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/setInterval" #{"wasi:clocks/monotonic-clock"}]
+   ["js/clearTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/clearInterval" #{"wasi:clocks/monotonic-clock"}]
+   ["js/queueMicrotask" #{"wasi:io/poll"}]
+   ["js/process.exit" #{"wasi:cli/exit"}] ["js/process.env" #{"wasi:cli/environment"}]
+   ["js/Math.random" #{"wasi:random/random"}] ["js/crypto" #{"wasi:random/random"}]
+   ["js/console" #{"wasi:cli/stdout" "wasi:cli/stderr"}]
+   ["js/fetch" #{"wasi:http/outgoing-handler" "wasi:http/types"}]])
+
+(defn js-caps
+  "the caps a js/ name reaches (#{} for a pure arm)"
+  [n]
+  (or (some (fn [[p cs]] (when (str/starts-with? n p) cs)) js-effects) #{}))
 
 (def dynamic-names
   "names that reach any Var by a runtime string (G5): a record naming one must belong to a :dynamic library"
@@ -196,6 +216,9 @@
                         (contains? host-names n)
                         (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
                                 acc (get host-names n))
+                        (str/starts-with? n "js/")
+                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
+                                acc (js-caps n))
                         (some (fn [p] (str/starts-with? n p)) host-prefixes)
                         (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " names host-bound " n
                                                         ", which the host-name table does not map (unknown = refused)")

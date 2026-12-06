@@ -100,6 +100,10 @@
   (testing "an unmapped host-bound name is refused, never passed"
     (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["System/loadLibrary"] []) [(row "fixture.pure/g" "base")])))
                  "does not map (unknown = refused)")))
+  (testing "a js/ arm: Date reaches the wall clock (refused for fixture/pure); a pure arm passes"
+    (is (has-sub (ex-message (thrown #(cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["js/Date.now"] []) [(row "fixture.pure/g" "base")])))
+                 "reaches wasi:clocks/wall-clock"))
+    (is (string? (cut base-sha [] "fixture/pure" (rec-ents "fixture.pure/g" ["js/Array.isArray"] []) [(row "fixture.pure/g" "base")]))))
   (testing "a delta within its caps is accepted and carries its verdict"
     (is (= {:ok true :checked 2 :against (rel/bundle-sha bundle)} (get-in d1m [:im :cap-verdict])))))
 
