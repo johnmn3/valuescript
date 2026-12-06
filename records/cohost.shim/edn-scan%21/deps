@@ -1,4 +1,5 @@
 apply
+clojure.core/identical?
 clojure.core/merge
 cohost.adapter/ex*
 cohost.io/read-char!

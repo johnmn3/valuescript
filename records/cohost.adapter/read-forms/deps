@@ -1,4 +1,5 @@
 atom
+clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
 cohost.adapter/cap
@@ -12,7 +13,6 @@ deref
 get
 list
 reset!
-vs.core/num-equals
 vs.core/num-inc
 vs.core/num-neg?
 vs.core/prog-h-def-meta!

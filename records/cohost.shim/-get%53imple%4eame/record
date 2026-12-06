@@ -3,7 +3,7 @@ name cohost.shim/-getSimpleName
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0ee026b20541b5c6d6e269fd3738cdf15e697f949a7004d1cd34a38e953d924c 257
 module meta meta.wasm sha256:57ae663bd81698857d8b1491aae5618847235f77e8153186fb72e934bbb1c528 494 kind=0
-module fn fn.wasm sha256:2bceb9b6e516b9a5d83323c0e093c281b7c5fe547bdc1a265ca2b318e9807d99 4290 kind=1 arity=65
+module fn fn.wasm sha256:54ccb8cf2a430fa9847ade531c060ce98be48fd6c81b6c5c504f3fbfa5478e69 5017 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getSimpleName"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -51,4 +51,4 @@ leaf fn 40 "vs.core/rt-text-subs2"
 inline cohost.adapter/last-index-of*
 inline cohost.shim/canon
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

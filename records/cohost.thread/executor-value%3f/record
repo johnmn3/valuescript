@@ -3,7 +3,7 @@ name cohost.thread/executor-value?
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:b1f21c8339f434ba2b00924c0884b3815a742b78fc07924a50f87362b12a3efd 73
 module meta meta.wasm sha256:981b0e29250b156a136c6b908f47df32b528152ee23ce17c2fe5dfbd31450a31 733 kind=0
-module fn fn.wasm sha256:cc152bdff656e60da03b24a7911b81376a56bd11ac6758595e6be3b6895ec742 641 kind=1 arity=65
+module fn fn.wasm sha256:edd2f6338506492aa5989687056bb0ad4644a3100e4e20e4c3c1b5936d2e1516 614 kind=1 arity=65
 leaf meta 0 "cohost.thread/executor-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +21,6 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.thread/executor"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 4 "identical?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

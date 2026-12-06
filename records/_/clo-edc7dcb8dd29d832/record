@@ -6,4 +6,4 @@ module clo-edc7dcb8dd29d832 clo-edc7dcb8dd29d832.wasm sha256:022494ed3b24096dfd1
 leaf clo-edc7dcb8dd29d832 0 "cohost.shim/h-namespace?"
 leaf clo-edc7dcb8dd29d832 1 "lookup-value"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

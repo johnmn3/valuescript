@@ -7,4 +7,4 @@ module fn fn.wasm sha256:bd15a209412062499df5cd7011e707abb4a98fbfe7a56ea9a0072d8
 leaf fn 0 "clo-3488adb0526c9234"
 leaf fn 1 "cohost.core/every?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

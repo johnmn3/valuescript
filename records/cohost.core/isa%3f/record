@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:4735828cd916be4fc64e853b4493569aa26f15861f11873169b9796e7ff47e45 1666
 module meta meta.wasm sha256:29ec6383eb6de52b31a65faecc7b9e41bce62ebe0e7c099ae203a6c69bd6ea3e 1065 kind=0
 module fn fn.wasm sha256:8e50cbb5dde01b99fcc22219c31cb3127352779f07f66fab2d7f960c16ff56fd 532 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:2c67dfb0bfb6e087a78189ba28e02f723b78e6115688566466d3d2607f46ceb0 6747 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:9df100ad19bb13f59bf6e6eed0e2255a4629a88079baf765fbae449230b94f74 6751 kind=1 arity=67
 leaf meta 0 "cohost.core/isa?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -38,7 +38,7 @@ leaf fn.1 7 "cohost.shim/h-sorted?"
 leaf fn.1 8 "map?"
 leaf fn.1 9 "\x02:cohost.memory/transient"
 leaf fn.1 10 "\x02:cohost/kind"
-leaf fn.1 11 "vs.core/num-equals"
+leaf fn.1 11 "identical?"
 leaf fn.1 12 "\x02:memory/state"
 leaf fn.1 13 "deref"
 leaf fn.1 14 "\x02:sealed"
@@ -71,16 +71,16 @@ leaf fn.1 40 "cohost.shim/token-ancestors"
 leaf fn.1 41 "symbol?"
 leaf fn.1 42 "cohost.shim/canon-cache"
 leaf fn.1 43 "cohost.shim/absent"
-leaf fn.1 44 "identical?"
-leaf fn.1 45 "cohost.shim/short-name"
-leaf fn.1 46 "cohost.shim/short-name-extra"
-leaf fn.1 47 "name"
-leaf fn.1 48 "vs.core/char-count"
-leaf fn.1 49 "vs.core/rt-lng-bits"
-leaf fn.1 50 "vs.core/num-dec"
-leaf fn.1 51 "."
-leaf fn.1 52 "nth"
-leaf fn.1 53 "str"
+leaf fn.1 44 "cohost.shim/short-name"
+leaf fn.1 45 "cohost.shim/short-name-extra"
+leaf fn.1 46 "name"
+leaf fn.1 47 "vs.core/char-count"
+leaf fn.1 48 "vs.core/rt-lng-bits"
+leaf fn.1 49 "vs.core/num-dec"
+leaf fn.1 50 "."
+leaf fn.1 51 "nth"
+leaf fn.1 52 "str"
+leaf fn.1 53 "vs.core/num-equals"
 leaf fn.1 54 "java.lang."
 leaf fn.1 55 "symbol"
 leaf fn.1 56 "vs.core/rt-win-open"
@@ -103,4 +103,4 @@ inline cohost.core/not
 inline cohost.core/supers
 inline cohost.core/vector?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

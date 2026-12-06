@@ -3,7 +3,7 @@ name cohost.scan/string-end
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:6dce071c77a89781cfb094d11a8fb74d39bf0086b3aab84f33f68134ac6a8415 260
 module meta meta.wasm sha256:a8865f46833ec3f777c3856577b88ed3e8cd6409766b801f7386e1dd100b5268 883 kind=0
-module fn fn.wasm sha256:ded393bf8992f56865a503f604789a0ea7484abc223baaaeeee3dec5a8587dea 2048 kind=1 arity=66
+module fn fn.wasm sha256:0a03e12a73b5035deeb681480f2cf9d5a70f7121ea270d6488af8da4ad72501a 2052 kind=1 arity=66
 leaf meta 0 "cohost.scan/string-end"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 6 "vs.core/num-add"
 leaf fn 7 "\x04\""
 leaf fn 8 "vs.core/num-ge"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

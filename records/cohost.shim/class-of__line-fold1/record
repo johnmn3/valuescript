@@ -5,7 +5,7 @@ span sha256:77e8d8281a96701888d63017200881f91dde5cb05b2d591b6067be8c6296ff67 351
 module meta meta.wasm sha256:efcf5ac04a004b05bd312b0b2a2505fe512f91741dff2dfad364954c690d02c3 813 kind=0
 module meta.1 meta.1.wasm sha256:58627510cde3ce973b97d2cca3638a1a7bb27fb2f4d24c98d011fa7f53817dbb 790 kind=0
 module meta.2 meta.2.wasm sha256:db323468beadd37dfe643b8dc3fcab9423e08896f9d8ca4e1cf67f9a0b379039 815 kind=0
-module fn fn.wasm sha256:00a5ee15bf5fc37e4a4c9d96392e20bdf683af4e369bc0c4cbb76d882fcc9153 4531 kind=1 arity=68
+module fn fn.wasm sha256:743831de5245498c1a2ec122a7278d8b759d77dc38e003d62f13e47ffb76bfea 4535 kind=1 arity=68
 leaf meta 0 "cohost.shim/class-of__line-fold1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +81,4 @@ inline cohost.shim/multifn?*
 inline cohost.shim/proxy-value?
 inline cohost.shim/type-of
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

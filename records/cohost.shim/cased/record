@@ -3,7 +3,7 @@ name cohost.shim/cased
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:91acc506feed678039cdf38230ac128ead10a8e29be848391c6d276823a259d0 91
 module meta meta.wasm sha256:b17f1bdf0106e16b7591bb9669f57ee49d6439e651e985769b793794af2f12e2 785 kind=0
-module fn fn.wasm sha256:9685506f45f4b0966aeddc42d95ba75f7be7ba84ea259df72f582b7d80b9b82f 826 kind=1 arity=66
+module fn fn.wasm sha256:edb8f5b53b69773f5b41b1c78f16bd3d12ca9bac771432f310ffca55150e82b5 830 kind=1 arity=66
 leaf meta 0 "cohost.shim/cased"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 4 "vs.core/char-count"
 leaf fn 5 "first"
 inline cohost.shim/char-str
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

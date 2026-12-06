@@ -3,7 +3,7 @@ name cohost.adapter/stand-in-iter?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:26c0b724c8cf967fca0d660d073d698d35357755817e9112a7b02fdd0139fbff 126
 module meta meta.wasm sha256:d7a5f8c8b1b69b431c26e40e42f5ad9bc6f9be30bacb81eeddf43c078a8431fd 792 kind=0
-module fn fn.wasm sha256:e2b3d2d7986142f85e0249b5faa7d34828d5c9ba405caa04de770ce7cfbef596 579 kind=1 arity=65
+module fn fn.wasm sha256:491258f47c6645ce834a558867ebaf1469aa288d5253bc5b437a105d51e520b2 583 kind=1 arity=65
 leaf meta 0 "cohost.adapter/stand-in-iter?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

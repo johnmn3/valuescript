@@ -3,7 +3,7 @@ name cohost.atom/crossing-handle
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:c7ab2c71e3225c5121233107d5cb04843c66d1df5a29949a5b8fa73ce76dcb8b 258
 module meta meta.wasm sha256:4592be2db7b39651fd51b0d3240722d2d8fcf07f921be6dce2e0758fc7fd67a9 907 kind=0
-module fn fn.wasm sha256:669bd7794c34d225bbae3e4e909cdd008f8f60730b1e21a2b951693f65b1ab62 784 kind=1 arity=65
+module fn fn.wasm sha256:a00ecb626a4983f53d3d0bc3da527f5d0d1a6d63e51d60d56aca25bb0dc3e488 772 kind=1 arity=65
 leaf meta 0 "cohost.atom/crossing-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,9 +25,9 @@ leaf fn 1 "get"
 leaf fn 2 "deref"
 leaf fn 3 "\x02:open"
 leaf fn 4 "\x02:gate"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 5 "identical?"
 leaf fn 6 "\x02:mem"
 leaf fn 7 "\x02:kind"
 leaf fn 8 "\x02:eve"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

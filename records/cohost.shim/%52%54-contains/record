@@ -3,7 +3,7 @@ name cohost.shim/RT-contains
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7114317b3a1bd0ddc5ed6ede818205d7c51965586885b695e2adb800034799b9 567
 module meta meta.wasm sha256:39093299edeeddd24a37270b41a236f80bffe20d4e216be18018e3bb3c24b0da 491 kind=0
-module fn fn.wasm sha256:41a41cec1c97abfc82071925fadc990f04bf7f037627e6065d2f6b5edff86616 3149 kind=1 arity=66
+module fn fn.wasm sha256:40d50d4392cd79f13d805a52eb6ca8f67077bb8cb8ff7d099aed53ba7f13d577 3137 kind=1 arity=66
 leaf meta 0 "cohost.shim/RT-contains"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -13,7 +13,7 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "\x02:memory/state"
 leaf fn 8 "deref"
 leaf fn 9 "\x02:sealed"
@@ -46,4 +46,4 @@ inline cohost.memory/lookup-contains?
 inline cohost.memory/t-contains?
 inline cohost.shim/transient-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

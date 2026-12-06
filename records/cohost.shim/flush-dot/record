@@ -3,7 +3,7 @@ name cohost.shim/flush-dot
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:da4cb8d036a404a0d86b6b039262949b6d6f5f110ad33c3dc8c69d35631e0561 480
 module meta meta.wasm sha256:436e2eade9eeb341ecfe966797742cc177e4d496c115c88f8d34313f53bbf8d7 1031 kind=0
-module fn fn.wasm sha256:7e3c0d79fb63741c12e8598281dce25131f60cb7c4c8f3a962b46d225e773915 692 kind=1 arity=65
+module fn fn.wasm sha256:14a624744772974c6689dc21a34fb032247db33f0256320a8d4a744433206923 692 kind=1 arity=65
 leaf meta 0 "cohost.shim/flush-dot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,10 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-6610f2e2a5a5610c"
-leaf fn 1 "clo-4d814bad9aee1cc0"
+leaf fn 0 "clo-0dafbde90484fe27"
+leaf fn 1 "clo-ce65f145cf3a53f9"
 leaf fn 2 "make-variadic-fn"
 leaf fn 3 "cons"
 leaf fn 4 "make-arity-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

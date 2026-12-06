@@ -2,7 +2,7 @@ vs-record 1
 name clo-efdb85dfd7a9f9e0
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:70dffa9245b30958d9430edfe2484983dc9b2ce6de4db9d8ee31a3125e1d91c3 470
-module clo-efdb85dfd7a9f9e0 clo-efdb85dfd7a9f9e0.wasm sha256:7755e1f96f33578f001a66e183b57259f15d926e665cfe2e9a4c35aa8599c8f2 6811 kind=1 cid=clo-efdb85dfd7a9f9e0 capc=3 argc=1 arity=68
+module clo-efdb85dfd7a9f9e0 clo-efdb85dfd7a9f9e0.wasm sha256:9558fa3de8378abfd3500fabf574df842cd18933e880dbac3a6e4b6a3d56064a 6815 kind=1 cid=clo-efdb85dfd7a9f9e0 capc=3 argc=1 arity=68
 leaf clo-efdb85dfd7a9f9e0 0 "cohost.shim/class-of"
 leaf clo-efdb85dfd7a9f9e0 1 "symbol?"
 leaf clo-efdb85dfd7a9f9e0 2 "cohost.shim/canon-cache"
@@ -49,4 +49,4 @@ leaf clo-efdb85dfd7a9f9e0 42 " cannot be cast to class "
 leaf clo-efdb85dfd7a9f9e0 43 "cohost.adapter/ex*"
 leaf clo-efdb85dfd7a9f9e0 44 "throw-error"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

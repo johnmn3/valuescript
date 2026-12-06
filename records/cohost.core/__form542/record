@@ -6,4 +6,4 @@ module meta meta.wasm sha256:e663b5a9cd9a42b7d9773f32ce010a05ec0c0126d522b3fa757
 leaf meta 0 "cohost.core/def-aset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:97a25eefac9a684e65ebaf8b4534bdd7bb48d28d1265920d82230d31f0df67c9 2468
 module meta meta.wasm sha256:f9a3757b0fa3ab7682cf035ce41240ca5ee4e1f22b6eca42879f191a13a3afcc 1098 kind=0
 module fn fn.wasm sha256:c7916ecd65dc7faab3f835ba48bdb411d312606007c6f149cfce3ee60bed15fa 1545 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:746c2e3bffddd8b619b344aaca5ae487c595597fe6efd923e180908f9e9bea35 8835 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:3e6664961d08ec1e2f25eabc7945e5d8dc3993c8f3857938a6b1137d07caf8dd 8823 kind=1 arity=67
 leaf meta 0 "cohost.core/derive"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -75,7 +75,7 @@ leaf fn.1 22 "cohost.shim/h-sorted?"
 leaf fn.1 23 "map?"
 leaf fn.1 24 "\x02:cohost.memory/transient"
 leaf fn.1 25 "\x02:cohost/kind"
-leaf fn.1 26 "vs.core/num-equals"
+leaf fn.1 26 "identical?"
 leaf fn.1 27 "\x02:memory/state"
 leaf fn.1 28 "deref"
 leaf fn.1 29 "\x02:sealed"
@@ -118,4 +118,4 @@ inline cohost.core/contains?
 inline cohost.core/is$clojure_lang_Named
 inline cohost.core/namespace
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

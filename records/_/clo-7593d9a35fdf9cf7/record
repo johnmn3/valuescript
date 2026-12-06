@@ -2,9 +2,9 @@ vs-record 1
 name clo-7593d9a35fdf9cf7
 source vendor/cohost/src/cohost/http.cljc
 span sha256:0af8e8d60d5444fe175ff2921c1fee8791a74feabdcb8e09b0e8b732be0bcca5 626
-module clo-7593d9a35fdf9cf7 clo-7593d9a35fdf9cf7.wasm sha256:c36ef0710533c99931060ae0cfd19244e03a052aac775b84adf97cce18980f32 853 kind=1 cid=clo-7593d9a35fdf9cf7 capc=0 argc=1 arity=65
+module clo-7593d9a35fdf9cf7 clo-7593d9a35fdf9cf7.wasm sha256:58e7b9be97ff10bc18bcad4a6e698817a9379c71c0d03472e72a62345a0fb341 857 kind=1 cid=clo-7593d9a35fdf9cf7 capc=0 argc=1 arity=65
 leaf clo-7593d9a35fdf9cf7 0 "vs.core/rt-lng-bits"
 leaf clo-7593d9a35fdf9cf7 1 "vs.core/num-sub"
 leaf clo-7593d9a35fdf9cf7 2 "vs.core/num-gt"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

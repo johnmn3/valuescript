@@ -3,7 +3,7 @@ name cohost.core/assoc-in
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2727aaecba488c6487685b27e62ee58d0b393cd3d97b59735d5f4275fa6c9624 385
 module meta meta.wasm sha256:c00791cd27eb310a743a40ceacbecf0b66dd877bdf20fa4f41e8be24ce6c6b3b 1035 kind=0
-module fn fn.wasm sha256:726636b21f8275804ee884c3dbe5dc3916bb888ff8ae706c4b9c8417b8213ba3 2568 kind=1 arity=67
+module fn fn.wasm sha256:f1004f7c5808118a616cefda25f86292f546ff2a70561b285f4e90a7c1b47898 2556 kind=1 arity=67
 leaf meta 0 "cohost.core/assoc-in"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -35,7 +35,7 @@ leaf fn 5 "map?"
 leaf fn 6 "\x02:cohost.memory/transient"
 leaf fn 7 "\x02:cohost/kind"
 leaf fn 8 "get"
-leaf fn 9 "vs.core/num-equals"
+leaf fn 9 "identical?"
 leaf fn 10 "cohost.memory/t-get"
 leaf fn 11 "cohost.memory/hosting"
 leaf fn 12 "deref"
@@ -57,4 +57,4 @@ leaf fn 27 "cohost.core/assoc-in"
 leaf fn 28 "cohost.core/assoc"
 inline cohost.core/get
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.shim/display-class-name
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7121bc999eae6579f7847af6a1ebaed7e7b0794a906578086f07174b6001039b 633
 module meta meta.wasm sha256:cae82476f1288f064f321469c5ad3bf406c32fe11d961dbf918efce3dcc5ccf1 1059 kind=0
-module fn fn.wasm sha256:1219b3d74e158812697fa238534c8ceaedce656bfaf7f87e5bcc7e3ced288beb 1322 kind=1 arity=65
+module fn fn.wasm sha256:e9180db9217bf8bf2068a8c0e1d172e9625a5701df1c28ce08ecb2155aa8fc04 1326 kind=1 arity=65
 leaf meta 0 "cohost.shim/display-class-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 12 "clojure."
 leaf fn 13 ""
 leaf fn 14 "symbol"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

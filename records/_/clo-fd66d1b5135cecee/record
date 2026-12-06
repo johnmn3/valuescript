@@ -1,0 +1,21 @@
+vs-record 1
+name clo-fd66d1b5135cecee
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-fd66d1b5135cecee clo-fd66d1b5135cecee.wasm sha256:13ca26b087694bcedcef9d6bc5190f74436973f210bced7ad851107dd16a2bc5 1066 kind=1 cid=clo-fd66d1b5135cecee capc=0 argc=2 arity=66
+leaf clo-fd66d1b5135cecee 0 "clo-b3d91c7411764337"
+leaf clo-fd66d1b5135cecee 1 "cohost.adapter/try-all"
+leaf clo-fd66d1b5135cecee 2 "\x02:var-get"
+leaf clo-fd66d1b5135cecee 3 "cohost.adapter/cap"
+leaf clo-fd66d1b5135cecee 4 "identity"
+leaf clo-fd66d1b5135cecee 5 "map?"
+leaf clo-fd66d1b5135cecee 6 "clo-4e28cd73c9a2d855"
+leaf clo-fd66d1b5135cecee 7 "\x02:on"
+leaf clo-fd66d1b5135cecee 8 "\x02:on-interface"
+leaf clo-fd66d1b5135cecee 9 "\x02:interface"
+leaf clo-fd66d1b5135cecee 10 "\x02:sigs"
+leaf clo-fd66d1b5135cecee 11 "\x02:method-map"
+leaf clo-fd66d1b5135cecee 12 "some"
+leaf clo-fd66d1b5135cecee 13 "boolean"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

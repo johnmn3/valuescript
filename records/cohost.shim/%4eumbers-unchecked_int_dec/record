@@ -3,7 +3,7 @@ name cohost.shim/Numbers-unchecked_int_dec
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7a7f88736772c81f676909d4eee26d7f7abdc560e88a11042b370e78660c2fd2 66
 module meta meta.wasm sha256:48610e852272950665d0e6bc8de5d21367af401c85ccf5b50306156313315b25 505 kind=0
-module fn fn.wasm sha256:0dc0b3d8fb67609794adebd6cc376ecfb4ea28555a9ba52a7a5533cee2b57897 1687 kind=1 arity=65
+module fn fn.wasm sha256:11b4c6d64f233a86346434b7c79b5505bb86d4d5dd2af47b45fd366806181781 1683 kind=1 arity=65
 leaf meta 0 "cohost.shim/Numbers-unchecked_int_dec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -13,4 +13,4 @@ leaf fn 2 "vs.core/num-dec"
 leaf fn 3 "vs.core/num-bnot"
 inline cohost.shim/wrap32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

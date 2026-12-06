@@ -3,7 +3,7 @@ name cohost.core/get
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:34c0e00606a7fc3fac3de6581e731059aa16806d6bca2eb32513fd869f8d2346 518
 module meta meta.wasm sha256:664a8a83e97b9c3b962801e85655dcced3eb838ce071618ddbac414053427a2f 1056 kind=0
-module fn fn.wasm sha256:3b72a28c4278332ae2ee93d082fb94984fa2a57fcdd18ce5cb377370f306ced0 2307 kind=1 arity=66
+module fn fn.wasm sha256:e0f3f52fea048e9b13756fb2572893f0776e5da0d83eef41661245bbfa294112 2295 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:e4e95d58a5ad57b05b5f664d6b06633a0ba78c8a6dedcb2de488de6514ad98bb 513 kind=1 arity=67
 leaf meta 0 "cohost.core/get"
 leaf meta 1 "vs.core/rt-var-of"
@@ -33,7 +33,7 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "cohost.memory/t-get"
 leaf fn 8 "cohost.memory/hosting"
 leaf fn 9 "deref"
@@ -54,4 +54,4 @@ leaf fn 23 "\x02:get"
 leaf fn.1 0 "cohost.shim/RT-get"
 inline cohost.shim/RT-get
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

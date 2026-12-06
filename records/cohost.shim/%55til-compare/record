@@ -3,7 +3,7 @@ name cohost.shim/Util-compare
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e3fbfe4ef8d69ae1786f41db7eb73f32d695789305a1d4cc87863b5518fdd805 185
 module meta meta.wasm sha256:5b6cbfba2fedf225db86c9b2ff18db74a9a1dee6218d9252333007764183d406 492 kind=0
-module fn fn.wasm sha256:8200c089b11b2e627313ac069547a1a6f0a31d29997ac25aa60984586418283c 2391 kind=1 arity=66
+module fn fn.wasm sha256:9a70eea3224fa5eb4d7605dac587468ad64836e1f8317bd67e6f4d64fcba92a2 2379 kind=1 arity=66
 leaf meta 0 "cohost.shim/Util-compare"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -16,7 +16,7 @@ leaf fn 5 "boolean"
 leaf fn 6 "map?"
 leaf fn 7 "\x02:cohost.memory/root"
 leaf fn 8 "\x02:cohost/kind"
-leaf fn 9 "vs.core/num-equals"
+leaf fn 9 "identical?"
 leaf fn 10 "\x02:memory/form"
 leaf fn 11 "some?"
 leaf fn 12 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
@@ -31,4 +31,4 @@ leaf fn 20 "compare"
 inline cohost.memory/compare-values
 inline cohost.memory/eve-backed?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

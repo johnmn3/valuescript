@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/max-switch-table-size
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3289b247846687f37e8e82f0c246555fa71678d80f6b9dbc87ecd42815ad5fc0 77
-module value value.wasm sha256:c03ea9eaeac1551e695a1eff08884ba230b7be1520d274de3ea098ce9aa61498 796 kind=2
+module value value.wasm sha256:cb6f7dfe7b1dc73175166ee283dcd403919b35a3d2ffdcb1543773b1fc762850 800 kind=2
 module meta meta.wasm sha256:289f9ddbf90386378972f25a43301e9072e46f9e810536dcac099bfd0c40ea36 714 kind=0
 leaf value 0 "cohost.core/max-switch-table-size"
 leaf value 1 "cohost.core/max-mask-bits"
@@ -24,4 +24,4 @@ leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 inline cohost.core/bit-shift-left
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

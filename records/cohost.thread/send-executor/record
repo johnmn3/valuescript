@@ -3,7 +3,7 @@ name cohost.thread/send-executor
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:d820847078ef5d442c1ab4f21413a824fde5a6d4c725fc088c69442bffbf2611 451
 module meta meta.wasm sha256:660527bc23c69801e70e705be3e87bd90668386a4b45fb27b442e2cd6cbf69c6 1028 kind=0
-module fn fn.wasm sha256:4d9d8bc0d6c3cc6acabb53a8eb9efc39e5b9d78a2d3aaefc0963720b3fc623a1 2750 kind=1 arity=64
+module fn fn.wasm sha256:30a4bb92b106dc56b8eb669a76b7c7cf0a870c4895adb694c69b89fc030ac2a8 3469 kind=1 arity=64
 leaf meta 0 "cohost.thread/send-executor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,7 +30,7 @@ leaf fn 7 "\x02:kind"
 leaf fn 8 "\x02:pooled"
 leaf fn 9 "\x02:size"
 leaf fn 10 "\x02:solo"
-leaf fn 11 "vs.core/num-equals"
+leaf fn 11 "identical?"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "\x02:queue"
 leaf fn 14 "cohost.adapter/installed"
@@ -62,4 +62,4 @@ leaf fn 39 "assoc"
 leaf fn 40 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.thread/new-executor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

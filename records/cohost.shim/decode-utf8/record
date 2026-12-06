@@ -3,7 +3,7 @@ name cohost.shim/decode-utf8
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8d1b8bddf2c888fc74c7a1cb2b69d982c6374ddc2986fb2c9d27728b577e25e6 3346
 module meta meta.wasm sha256:98a25acb0a149cf0f6f34945acdc370f035c1ee80bba8deaff77a12a82c32d48 818 kind=0
-module fn fn.wasm sha256:3221da22cceafd55e7f7ffb5c287af7d20c083101f1368a247c8d69b889e8dd0 29812 kind=1 arity=67
+module fn fn.wasm sha256:b6d51a9508f389e12f52b0244356df4125f6b73be12262383d544103e7f4658a 29865 kind=1 arity=67
 leaf meta 0 "cohost.shim/decode-utf8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ inline cohost.shim/emit-cp!
 inline cohost.shim/emit-replacement!
 inline cohost.shim/ubyte
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

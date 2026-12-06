@@ -3,7 +3,7 @@ name cohost.io/buffered-reader
 source vendor/cohost/src/cohost/io.cljc
 span sha256:af160241ca3168d7f740dfeb8c16b6f7c188fcefc50b3738a39e52d4e4c032a9 140
 module meta meta.wasm sha256:a06f63c6993f6c9815cb5ef61cc772fad6f6987931b95fa4abdd36e2683652b1 725 kind=0
-module fn fn.wasm sha256:c050ee3158ec94b67aca17256226e7593e3a2d3104529528ed892462bab6b762 4288 kind=1 arity=65
+module fn fn.wasm sha256:d3c56fa41224271b445000e5ccc8baf6b0e8bd0b644b4ac7ecd87768a3f4cd23 4292 kind=1 arity=65
 leaf meta 0 "cohost.io/buffered-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ inline cohost.io/reader-value?
 inline cohost.io/state-of
 inline cohost.io/value
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

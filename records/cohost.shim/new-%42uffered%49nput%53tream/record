@@ -3,8 +3,8 @@ name cohost.shim/new-BufferedInputStream
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:38ac6a63b0eb75652af7a08621c3fcfa8b16992e36090bcc7dfb2e4e6b2c22fa 112
 module meta meta.wasm sha256:e7c6f5b21db11979b80946aef8eeb7fc28968be6fa93d400328eedd83ed42699 503 kind=0
-module fn fn.wasm sha256:0b40fdaf1a3fa58b701e9fac5b909c68bd0bd5726d229913cf49be1dff31bf14 2607 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:5ac9bb3811e32c327f29c248fe76050fd9ed9ce8a6fff685810bc93e02d092dd 2634 kind=1 arity=66
+module fn fn.wasm sha256:4faa7c66a004c01038d8b70e2fb64874b3383688ae588914ec651a66c5063851 2611 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:9846b3d6672691597655ab7d7d4cda65ae2fb30377f18b842ea23086f53a64b1 2638 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-BufferedInputStream"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -58,4 +58,4 @@ leaf fn.1 22 "\x02:state"
 leaf fn.1 23 "cohost.io/value"
 inline cohost.io/buffered-input-stream
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

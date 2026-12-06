@@ -3,7 +3,7 @@ name cohost.shim/meta-map
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:cce0eacd68721477eeba9dab3d7296a0c6276a4f6cb6ae3cf26e2533729206d1 147
 module meta meta.wasm sha256:6ea4415a12eb664b7780f1160e206941da130aa682c3d0be4ddf128172f061d6 774 kind=0
-module fn fn.wasm sha256:f64b3984c7bdc5cad9261735d547b449075fac8bc02a6246494ebb656a17803d 2410 kind=1 arity=65
+module fn fn.wasm sha256:7347e690e4d5eaf53fce5417d300585f6dcc62b5aa12b11ffcdd62f29bb105df 2414 kind=1 arity=65
 leaf meta 0 "cohost.shim/meta-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ leaf fn 31 "cohost.adapter/ex*"
 leaf fn 32 "throw-error"
 inline cohost.shim/cast-message
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

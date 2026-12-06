@@ -3,7 +3,7 @@ name cohost.shim/missing-method
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1ddc6d4545533a19f8a5016c9a560c4c23fe694b75293cbb2722cffcc352da3e 715
 module meta meta.wasm sha256:918ef8d444340ad285f125f929827bfc360852134c2804eec7fddcfce51154ef 1063 kind=0
-module fn fn.wasm sha256:a3242ddf3f0849ca5bf30a409efcb0acf2d2edbb942be74f5fd16b90df48f80e 552 kind=1 arity=65
+module fn fn.wasm sha256:4dc4f8ce8fe62ea42104c3d7529a002efd40706c7a451f9ada4c8c2ba8c658a8 552 kind=1 arity=65
 leaf meta 0 "cohost.shim/missing-method"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-0e070aadf7bff403"
+leaf fn 0 "clo-9bd9b349b3caadbc"
 leaf fn 1 "make-variadic-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.shim/Var-pushThreadBindings
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3a6f86f9b2e13e6457e950a719db106160fd013a9284ba9052574896280bdb91 83
 module meta meta.wasm sha256:fdc8a0f59b58bfece9530d4176f7836b2f8e1842515bd93a6f33cc8c03a36eae 502 kind=0
-module fn fn.wasm sha256:32c8e4df624ae15bd354ec11d36936b86857a6cc51daae7ebd3ab6b64ea5bfdf 1297 kind=1 arity=65
+module fn fn.wasm sha256:073efc8bed1f56c69a52371efceb1c3f6889ae4aa9f9cb0de0e9ee49d4d45102 1526 kind=1 arity=65
 leaf meta 0 "cohost.shim/Var-pushThreadBindings"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -14,7 +14,7 @@ leaf fn 3 "deref"
 leaf fn 4 "\x02:push-thread-bindings!"
 leaf fn 5 "\x02:cohost.adapter/absent"
 leaf fn 6 "get"
-leaf fn 7 "vs.core/num-equals"
+leaf fn 7 "identical?"
 leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "ex-info"
@@ -25,4 +25,4 @@ leaf fn 14 "str"
 leaf fn 15 "\x02:capability"
 inline cohost.adapter/push-thread-bindings!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

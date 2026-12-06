@@ -3,7 +3,7 @@ name cohost.shim/Numbers-min
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1da11b6b31e3d4725f3d5b7ba427f5ca1a82703ece67ed424cbe937400f543cb 79
 module meta meta.wasm sha256:b0be586f061e2f3b346a9021204366cce76a3ffd686d77b29dc8094b0d7855c3 491 kind=0
-module fn fn.wasm sha256:5d7a5555cffc0473b916a5f9275996d761b8e6e22fc0f30a0e71c42f1fffadb2 1232 kind=1 arity=66
+module fn fn.wasm sha256:21c158c10a567e5cec8215395bf17108e5d7400fcc05ab6c07f333ee811c1ee2 1236 kind=1 arity=66
 leaf meta 0 "cohost.shim/Numbers-min"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -11,4 +11,4 @@ leaf fn 0 "cohost.shim/h-nan?"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-lt"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

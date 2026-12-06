@@ -3,7 +3,7 @@ name cohost.memory/lookup-find
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:dfc2d2bdf0b30c8c927dda19e9f293f7c35824ce44c053170792ca4a6f1dae6a 162
 module meta meta.wasm sha256:27230741e195dca831a305a9491c41c1f50f9f3bc9971d51677e7def2d4b1fc2 848 kind=0
-module fn fn.wasm sha256:33ded9a8a60dac1edb0b68f62830d389e5c8300b516d88e70d49523ba73131cf 1645 kind=1 arity=66
+module fn fn.wasm sha256:afe28579c186f3368b7062a625d3dcc1e00b8a2180bc269072506e51254ebd82 1633 kind=1 arity=66
 leaf meta 0 "cohost.memory/lookup-find"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,11 +34,11 @@ leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "ex-info"
 leaf fn 11 "throw-error"
 leaf fn 12 "get"
-leaf fn 13 "vs.core/num-equals"
+leaf fn 13 "identical?"
 leaf fn 14 "vs.core/num-integer?"
 leaf fn 15 "\x02:ops"
 leaf fn 16 "\x02:find"
 inline cohost.memory/host-fn*
 inline cohost.memory/lookup-absent?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-30d8ad1924b8e4c7
-source vendor/cohost/src/cohost/scan.cljc
-span sha256:4707311aec08ee073b996dfef81903facada5aafc7e8ad669a544da65bbfdff6 1406
-module clo-30d8ad1924b8e4c7 clo-30d8ad1924b8e4c7.wasm sha256:f0a26d4f420b72b2792d05eb2f2083cbf239ca5d04b4c343a526151f9202de3b 602 kind=1 cid=clo-30d8ad1924b8e4c7 capc=1 argc=2 arity=67
-leaf clo-30d8ad1924b8e4c7 0 "clo-85ef8e5545b1dccc"
-leaf clo-30d8ad1924b8e4c7 1 "some"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

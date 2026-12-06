@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:a8b1153d667c0af25bbee3b4761c60f6dfb032a2747fdf520d0dfa6560bbf7ee 832
 module meta meta.wasm sha256:c1fdd545b66b679454daf9cb6c3d64d97dbded9eda4fd8d48bf095cb029eca4a 963 kind=0
 module fn fn.wasm sha256:c523ef10a029950d2466cbba2d423fa6812d88cb291e57ecf4d5ffe7a2ddf6c5 661 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:6500dd4a23acc799d2dabcf3726f3cef131fcdc0b7af1fefa3345594ff8baa76 4093 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:2760c2e166fc95b9ccfb4a9e090a6f0695a39c459aed880031877dc069e0f647 4081 kind=1 arity=67
 leaf meta 0 "cohost.core/underive"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -46,7 +46,7 @@ leaf fn.1 11 "cohost.shim/h-sorted?"
 leaf fn.1 12 "map?"
 leaf fn.1 13 "\x02:cohost.memory/transient"
 leaf fn.1 14 "\x02:cohost/kind"
-leaf fn.1 15 "vs.core/num-equals"
+leaf fn.1 15 "identical?"
 leaf fn.1 16 "\x02:memory/state"
 leaf fn.1 17 "deref"
 leaf fn.1 18 "\x02:sealed"
@@ -83,4 +83,4 @@ inline cohost.core/contains?
 inline cohost.core/make-hierarchy
 inline cohost.core/not-empty
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

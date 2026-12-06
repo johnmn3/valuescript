@@ -5,7 +5,7 @@ span sha256:ff12bca3469536e9883da783ba84d1a09a80c716cf178b450111b606d29a3297 436
 module meta meta.wasm sha256:8c2d11eea0857c05106152107484dbf2fdb40b3de16948c69e1bec3c2443394b 828 kind=0
 module fn fn.wasm sha256:ae381e42b6219f8bc2b31f7e1770d6eb076d09451685853bff63e6fedd835b88 499 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:32917a685cc32129a5ec6a7e3efbbe3f07567108d0ad425c087541805ef22527 532 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:8a9d03b30d527c285039b2e518042d58f9d14580ccd4db8607095bcd031cbfb5 2066 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:0f28cab898295a551c444d09fa14c3f8858a17d09fa0bff1c7ae75b531aea828 2054 kind=1 arity=68
 leaf meta 0 "cohost.memory/t-nth"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,7 +40,7 @@ leaf fn.2 12 "Transient used outside its scope"
 leaf fn.2 13 "\x02:cohost.memory/transient-scope-closed"
 leaf fn.2 14 "\x02:vector"
 leaf fn.2 15 "\x02:memory/kind"
-leaf fn.2 16 "vs.core/num-equals"
+leaf fn.2 16 "identical?"
 leaf fn.2 17 "cohost.memory/hosting"
 leaf fn.2 18 "lookup-value"
 leaf fn.2 19 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
@@ -60,4 +60,4 @@ inline cohost.memory/host-fn*
 inline cohost.memory/t-check!
 inline cohost.memory/t-root
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

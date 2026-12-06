@@ -3,7 +3,7 @@ name cohost.core/group-by
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:13308e4d1eb6c563fdffaeaeff27bb151a341f91490614e43f1c689e833440c7 411
 module meta meta.wasm sha256:4d0606bcb546058f01dad0bc9c409f30b82854b9322d3478eb7fbf4c226ce7b2 984 kind=0
-module fn fn.wasm sha256:4c003febb1f611dd53000986a27a2efa92256390d49dc22f909676ecee1a67c9 2751 kind=1 arity=66
+module fn fn.wasm sha256:6220dc1e85564462fc2eedee644b2f7aa78d31621dc506686c9e38dae4aef037 2755 kind=1 arity=66
 leaf meta 0 "cohost.core/group-by"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -64,4 +64,4 @@ leaf fn 37 "throw-error"
 inline cohost.core/persistent!
 inline cohost.core/transient
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

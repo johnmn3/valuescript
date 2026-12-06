@@ -1,5 +1,6 @@
 associative?
 boolean?
+clojure.core/identical?
 clojure.core/merge
 cohost.adapter/ex-info?
 cohost.adapter/host-fn?
@@ -61,7 +62,6 @@ some?
 string?
 symbol?
 vector?
-vs.core/num-equals
 vs.core/num-integer?
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

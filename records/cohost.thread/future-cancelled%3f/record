@@ -3,7 +3,7 @@ name cohost.thread/future-cancelled?
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:f69520f642bf9e69ece7a870e28932b90b4f3019d56633a7f13d389e86ae26e5 69
 module meta meta.wasm sha256:300f92b0350dca36d3ee1e5d7c9fa7b1112bd016b9ff04b278c8857ede3b228b 736 kind=0
-module fn fn.wasm sha256:03529f077a6eae02ff7f2eac68bade3fa732a461b307d49741383faecc07105a 547 kind=1 arity=65
+module fn fn.wasm sha256:a3f11a8f8c03c9e60748f00419f793d641f47a98a8a976074992ae98243ce89c 521 kind=1 arity=65
 leaf meta 0 "cohost.thread/future-cancelled?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,6 +22,6 @@ leaf fn 1 "\x02:state"
 leaf fn 2 "get"
 leaf fn 3 "deref"
 leaf fn 4 "\x02:status"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 5 "identical?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

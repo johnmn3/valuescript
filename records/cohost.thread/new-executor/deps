@@ -1,9 +1,9 @@
 atom
+clojure.core/identical?
 clojure.core/merge
 cohost.adapter/doorbell
 cohost.thread/empty-queue
 list
-vs.core/num-equals
 vs.core/num-max
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

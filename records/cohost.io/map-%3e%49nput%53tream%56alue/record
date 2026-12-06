@@ -3,16 +3,17 @@ name cohost.io/map->InputStreamValue
 source vendor/cohost/src/cohost/io.cljc
 span sha256:2c49ab9b30ef89466900f88869e1e3adac9dc9ae7b9b0cde57ef382ac37a7874 144
 order 1000000
-module fn fn.wasm sha256:ac101b4d07f2d01a3540ca65fb9d2a74c7eca521f35c3ca3d0698c9a322df43a 687 kind=1 arity=65
+module fn fn.wasm sha256:561b3cde5311d3a0cec93c3d240a5be17cd574824e0b005101c532ce1b181b93 752 kind=1 arity=65
 leaf fn 0 "\x02:kind"
 leaf fn 1 "get"
 leaf fn 2 "\x02:state"
 leaf fn 3 "\x02:under"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "cohost.io/InputStreamValue"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "vs.core/rt-typed-t"
-leaf fn 8 "dissoc"
-leaf fn 9 "merge"
+leaf fn 4 "cohost.io/InputStreamValue--vs-shape"
+leaf fn 5 "lookup-value"
+leaf fn 6 "\x02:vs-lay--1687655464"
+leaf fn 7 "vs.core/rt-struct-alloc-t"
+leaf fn 8 "vs.core/rt-struct-set-mut"
+leaf fn 9 "dissoc"
+leaf fn 10 "merge"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

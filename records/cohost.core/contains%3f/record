@@ -3,7 +3,7 @@ name cohost.core/contains?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ab9886fac31e0d826fcc5304b6d4ab620d481dbc2cbfbdd74810b89745513aaa 498
 module meta meta.wasm sha256:163745d506ee2f4812a36fd1583444d417eda13a1abc52830f9ff39bc392fc52 1144 kind=0
-module fn fn.wasm sha256:4a005bbb7cb61b11f2085f52f9ec171bb8166889636f4bd951d547c8dc72c217 3149 kind=1 arity=66
+module fn fn.wasm sha256:4f012f7b9255579436634966834d3733e2e1f149f09f09160514fbc4015140b4 3137 kind=1 arity=66
 leaf meta 0 "cohost.core/contains?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,7 +29,7 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "\x02:memory/state"
 leaf fn 8 "deref"
 leaf fn 9 "\x02:sealed"
@@ -59,4 +59,4 @@ leaf fn 32 "vs.core/num-integer?"
 leaf fn 33 "contains?"
 inline cohost.shim/RT-contains
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

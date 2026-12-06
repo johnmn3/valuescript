@@ -3,7 +3,7 @@ name cohost.shim/-without
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9fa51fa6d993feaef8dec08083f959d498920005f65e03728f5e45ab80705e78 187
 module meta meta.wasm sha256:7c4ddcb5b89ff2fa575c1f918bd57a9c3aea5351e07fed1635a79dcdf61479fc 488 kind=0
-module fn fn.wasm sha256:149e8045222b1078bb79ca88b00d50c870d5495777624935e8dfcd6380d640e3 1746 kind=1 arity=66
+module fn fn.wasm sha256:8c950477d605006589c777e315867aed95d7d1b6e0064ad179dc78719831c15a 1734 kind=1 arity=66
 leaf meta 0 "cohost.shim/-without"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -13,7 +13,7 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "cohost.memory/hosting"
 leaf fn 8 "deref"
 leaf fn 9 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
@@ -34,4 +34,4 @@ leaf fn 23 "dissoc"
 inline cohost.memory/t-dissoc
 inline cohost.shim/transient-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

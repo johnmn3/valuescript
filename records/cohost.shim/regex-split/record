@@ -3,7 +3,7 @@ name cohost.shim/regex-split
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:bda8c537995a2897c019b858e00a493d59eb476f5afbfab404fc14d695c0e8a8 1044
 module meta meta.wasm sha256:28ee029dd55e6bde1c8bb2a292a3edb5afe33551afb9b3e45dcf138cfda5494b 992 kind=0
-module fn fn.wasm sha256:00c850c23a80f1a6a7729e3067939d8c2a0c2f228c02706b83de14ef22c89fea 9889 kind=1 arity=67
+module fn fn.wasm sha256:669b6c81ab83ef463528214ec7f30200bd82c938a8b0057d707a8bde23a7e4f0 9967 kind=1 arity=67
 leaf meta 0 "cohost.shim/regex-split"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,34 +65,35 @@ leaf fn 38 "\x02:from"
 leaf fn 39 "\x02:append"
 leaf fn 40 "vs.core/rt-kvmap-own"
 leaf fn 41 "atom"
-leaf fn 42 "\x02:vs-type"
-leaf fn 43 "cohost.shim/Matcher"
-leaf fn 44 "\x02:re"
-leaf fn 45 "\x02:state"
-leaf fn 46 "vs.core/rt-typed-t"
+leaf fn 42 "cohost.shim/Matcher--vs-shape"
+leaf fn 43 "\x02:vs-lay-1349688210"
+leaf fn 44 "vs.core/rt-struct-alloc-t"
+leaf fn 45 "vs.core/rt-struct-set-mut"
+leaf fn 46 "\x02:state"
 leaf fn 47 "seq?"
 leaf fn 48 "seq-to-map-for-destructuring"
 leaf fn 49 "vs.core/num-gt"
 leaf fn 50 "cohost.shim/h-re-find-at"
-leaf fn 51 "vs.core/num-inc"
-leaf fn 52 "swap!"
-leaf fn 53 "boolean"
-leaf fn 54 "\x01java.lang.IllegalStateException"
-leaf fn 55 "No match found"
-leaf fn 56 "vs.core/num-zero?"
-leaf fn 57 "vs.core/rt-text-subs3"
-leaf fn 58 "conj"
-leaf fn 59 "empty?"
-leaf fn 60 "vs.core/rt-text-subs2"
-leaf fn 61 "seq"
-leaf fn 62 "peek"
-leaf fn 63 "pop"
-leaf fn 64 "vs.core/num-pos?"
-leaf fn 65 "vs.core/num-ge"
-leaf fn 66 "vs.core/num-lt"
+leaf fn 51 "\x02:re"
+leaf fn 52 "vs.core/num-inc"
+leaf fn 53 "swap!"
+leaf fn 54 "boolean"
+leaf fn 55 "\x01java.lang.IllegalStateException"
+leaf fn 56 "No match found"
+leaf fn 57 "vs.core/num-zero?"
+leaf fn 58 "vs.core/rt-text-subs3"
+leaf fn 59 "conj"
+leaf fn 60 "empty?"
+leaf fn 61 "vs.core/rt-text-subs2"
+leaf fn 62 "seq"
+leaf fn 63 "peek"
+leaf fn 64 "pop"
+leaf fn 65 "vs.core/num-pos?"
+leaf fn 66 "vs.core/num-ge"
+leaf fn 67 "vs.core/num-lt"
 inline cohost.shim/cast-message
 inline cohost.shim/m-find
 inline cohost.shim/m-match
 inline cohost.shim/new-matcher
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

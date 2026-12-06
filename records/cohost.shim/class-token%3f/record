@@ -5,7 +5,7 @@ span sha256:731a701962b0cfd73dccfc46cc2c17999a266fdd6c7ee60c55913b2b8b256fb6 210
 module meta meta.wasm sha256:c396bd1ab09882d85b29507edb4e611212988aee1e850dd1d3e7b353862f2302 891 kind=0
 module value value.wasm sha256:aedd01cb067bddf4aa693a6424c84bbb1bc82570032379dc453e3caf301ffd0b 476 kind=2
 module meta.1 meta.1.wasm sha256:d3c5e3a417d6b54f7e0eaf06535fe2ff56e911fe17a02cd5378990e3e29051a3 700 kind=0
-module fn fn.wasm sha256:8d670c0dd17766723b7e62cd5aee0230fbf1504f028ad713aed37aa77a71e4ad 2236 kind=1 arity=65
+module fn fn.wasm sha256:87257d6424b77735a46dfdcebf1ad0bb50cddb37f4e02e3c8b662865de73b6f1 2240 kind=1 arity=65
 leaf meta 0 "cohost.shim/class-token?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ leaf fn 25 "cohost.shim/token-ancestors"
 leaf fn 26 "cohost.shim/interface-preds"
 inline cohost.shim/canon
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

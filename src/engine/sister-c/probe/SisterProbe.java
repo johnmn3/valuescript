@@ -221,7 +221,87 @@ public final class SisterProbe {
         check("a write lock's condition releases and retakes the lock", w3.get(1, java.util.concurrent.TimeUnit.SECONDS));
         pool.shutdown();
         check("the pool terminates", pool.awaitTermination(1, java.util.concurrent.TimeUnit.SECONDS));
+
+        nio();
         System.out.println(failures == 0 ? "PROBE ok" : "PROBE FAIL " + failures);
+    }
+
+    static void nio() throws Exception {
+        // 6. java.nio.channels: a selector-driven echo server (non-blocking accept and reads) on one fiber, blocking
+        //    SocketChannel clients on another; a wakeup ends a parked select
+        java.nio.channels.ServerSocketChannel ssc = java.nio.channels.ServerSocketChannel.open();
+        ssc.bind(new java.net.InetSocketAddress("127.0.0.1", 0));
+        ssc.configureBlocking(false);
+        java.nio.channels.Selector sel = java.nio.channels.Selector.open();
+        ssc.register(sel, java.nio.channels.SelectionKey.OP_ACCEPT);
+        int nport = ((java.net.InetSocketAddress) ssc.getLocalAddress()).getPort();
+        check("a ServerSocketChannel binds an ephemeral port (" + nport + ")", nport > 0);
+        int[] echoed = new int[1];
+        Thread nsrv = new Thread(() -> {
+            try {
+                while (echoed[0] < 2) {
+                    sel.select(2000);
+                    java.util.Iterator<java.nio.channels.SelectionKey> it = sel.selectedKeys().iterator();
+                    while (it.hasNext()) {
+                        java.nio.channels.SelectionKey k = it.next();
+                        it.remove();
+                        if (k.isAcceptable()) {
+                            java.nio.channels.SocketChannel c = ssc.accept();   // the captured channel, live across the loop: K6-SCOPE §5 defect (1)
+                            if (c != null) {
+                                c.configureBlocking(false);
+                                c.register(sel, java.nio.channels.SelectionKey.OP_READ);
+                            }
+                        } else if (k.isReadable()) {
+                            java.nio.channels.SocketChannel c = (java.nio.channels.SocketChannel) k.channel();
+                            java.nio.ByteBuffer bb = java.nio.ByteBuffer.allocate(256);
+                            int n = c.read(bb);
+                            if (n > 0) {
+                                bb.flip();
+                                byte[] got = new byte[bb.remaining()];
+                                bb.get(got);
+                                c.write(java.nio.ByteBuffer.wrap(("nio:" + new String(got, StandardCharsets.UTF_8))
+                                        .getBytes(StandardCharsets.UTF_8)));
+                                echoed[0]++;
+                            } else if (n < 0) {
+                                k.cancel();
+                                c.close();
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("PROBE nio server failed: " + e);
+            }
+        });
+        nsrv.start();
+        String replies = nioClient(nport, "one") + nioClient(nport, "two");
+        nsrv.join();
+        check("a selector serves two channel clients (" + replies + ")", replies.equals("nio:one;nio:two;"));
+        java.nio.channels.Selector idle = java.nio.channels.Selector.open();
+        long w0 = System.currentTimeMillis();
+        Thread waker = new Thread(() -> { nap(20); idle.wakeup(); });
+        waker.start();
+        int got = idle.select(5000);
+        long wd = System.currentTimeMillis() - w0;
+        waker.join();
+        check("wakeup ends a parked select (" + got + " keys, " + wd + " ms)", got == 0 && wd >= 15 && wd < 2000);
+        sel.close();
+        ssc.close();
+        idle.close();
+    }
+
+    /** one blocking SocketChannel client: sends `word`, returns the reply and a ';' */
+    static String nioClient(int port, String word) throws Exception {
+        java.nio.channels.SocketChannel c = java.nio.channels.SocketChannel.open(
+                new java.net.InetSocketAddress("127.0.0.1", port));
+        c.write(java.nio.ByteBuffer.wrap(word.getBytes(StandardCharsets.UTF_8)));
+        java.nio.ByteBuffer bb = java.nio.ByteBuffer.allocate(256);
+        c.read(bb);
+        c.close();
+        bb.flip();
+        byte[] got = new byte[bb.remaining()];
+        bb.get(got);
+        return new String(got, StandardCharsets.UTF_8) + ";";
     }
 
     static int failures;

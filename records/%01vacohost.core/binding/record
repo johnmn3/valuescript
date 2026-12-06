@@ -3,7 +3,7 @@ name vacohost.core/binding
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:2ec7e312cfda47e86551cd25e83f61456074e3770865a244f913298e278b79f9 2078 kind=1 arity=68
+module fn fn.wasm sha256:2bdadc591863359a9751351390e49c2f0a1f946357fde6e2aa0acd4445a5e9ed 2815 kind=1 arity=68
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.shim/new-IllegalArgumentException"
@@ -23,17 +23,22 @@ leaf fn 15 "apply"
 leaf fn 16 "throw-error"
 leaf fn 17 "cohost.core/even?"
 leaf fn 18 "cohost.core/count"
-leaf fn 19 "an even number of forms in binding vector"
-leaf fn 20 "clo-fe794e0b70f96c14"
-leaf fn 21 "\x01clojure.core\x00let"
+leaf fn 19 "cohost.core/seq"
+leaf fn 20 "cohost.core/conj"
+leaf fn 21 "\x01var"
 leaf fn 22 "list"
-leaf fn 23 "vector"
-leaf fn 24 "concat"
-leaf fn 25 "seq"
-leaf fn 26 "\x01cohost.core\x00push-thread-bindings"
-leaf fn 27 "\x01cohost.core\x00hash-map"
-leaf fn 28 "\x01try"
-leaf fn 29 "\x01finally"
-leaf fn 30 "\x01cohost.core\x00pop-thread-bindings"
+leaf fn 23 "concat"
+leaf fn 24 "seq"
+leaf fn 25 "cohost.core/second"
+leaf fn 26 "cohost.core/next"
+leaf fn 27 "an even number of forms in binding vector"
+leaf fn 28 "clo-8cc4f8a558292e6c"
+leaf fn 29 "\x01clojure.core\x00let"
+leaf fn 30 "vector"
+leaf fn 31 "\x01cohost.core\x00push-thread-bindings"
+leaf fn 32 "\x01cohost.core\x00hash-map"
+leaf fn 33 "\x01try"
+leaf fn 34 "\x01finally"
+leaf fn 35 "\x01cohost.core\x00pop-thread-bindings"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

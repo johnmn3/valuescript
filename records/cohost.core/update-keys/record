@@ -3,7 +3,7 @@ name cohost.core/update-keys
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:b601fd4f8717f66a61ad0077b8c602c519c10348982b9e8f1ed83101590c5c71 485
 module meta meta.wasm sha256:5c8651b68f4ad19f561ce2c4a1d5cec2a5052900f0f4f7fb41291e5379749719 1030 kind=0
-module fn fn.wasm sha256:47f05678eb314eb0f56092447d7409b0c94cb466ea6322e1b66aa1c7688aa63a 2971 kind=1 arity=66
+module fn fn.wasm sha256:05f3f281f4d5e11cf008ca25b6cd14ecf574056052f74cac52c7afef4f2e4ebf 2975 kind=1 arity=66
 leaf meta 0 "cohost.core/update-keys"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -69,4 +69,4 @@ inline cohost.core/reduce-kv
 inline cohost.core/transient
 inline cohost.core/with-meta
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.atom/convey-frame
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:cc3cc2a5737f6d87267b8959e840a12fa5b6ce1c7095a21289351f35936fa973 804
 module meta meta.wasm sha256:f24cf7f3ee4cc95660f737686b4ce46876bb3433c77650ba37c7672aa5d5596e 895 kind=0
-module fn fn.wasm sha256:f0f9121f14f44409061e726c15be084bb87eafd3c1cfe8bae338694f5efca491 1172 kind=1 arity=65
+module fn fn.wasm sha256:6f7ca4b3ca0f093606d23620d0aa70d29a3f8957040ca17bfebb0d5c9f5ae36c 1172 kind=1 arity=65
 leaf meta 0 "cohost.atom/convey-frame"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,8 +35,8 @@ leaf fn 11 "map"
 leaf fn 12 "keys"
 leaf fn 13 "into"
 leaf fn 14 "identity"
-leaf fn 15 "clo-722c74c79324f763"
+leaf fn 15 "clo-29a0208d76551df8"
 leaf fn 16 "reduce"
 inline cohost.atom/fill-active?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.shim/class-of__line-fold2
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:77e8d8281a96701888d63017200881f91dde5cb05b2d591b6067be8c6296ff67 3510
 order 1000000
-module fn fn.wasm sha256:1dabf01cb391170bf98eacf6337593e370cb4bd63754de17c200f0d9fc38f80b 4468 kind=1 arity=67
+module fn fn.wasm sha256:a82aec4abfbe9348849e6d1ad8ce26ae7d134934e185273ae03cb680e85e85ea 4472 kind=1 arity=67
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/num-long"
 leaf fn 2 "vs.core/rt-addr"
@@ -16,4 +16,4 @@ leaf fn 8 "conj!"
 leaf fn 9 "reduced?"
 leaf fn 10 "unreduced"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

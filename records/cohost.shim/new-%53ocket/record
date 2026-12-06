@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:9474c106570b28ead3fd9f047c1400ed9d9f27fe6a93971b34ff9ad078aac729 145
 module meta meta.wasm sha256:5d9bda659f3143ecb3ef3ddf48e6fcd879a06e69da8a3ffff5665d93cb47fcb0 490 kind=0
 module fn fn.wasm sha256:a4b41b5f34a70c0cee422082ed78afce5b3b362a3b65a8135283f29210d69d38 1076 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:9ed052abc1d9d67e1db9806b4a25edf55aad6dd53a7dc4e4a5d377ef02a59c6d 2259 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:206c823826e2a8ee852555a55c163b2c86ce85dfd8cb5fe4cb8474ff63cd33d6 2247 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-Socket"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -34,7 +34,7 @@ leaf fn.1 0 "map?"
 leaf fn.1 1 "\x02:cohost.io/inet-address"
 leaf fn.1 2 "\x02:cohost/kind"
 leaf fn.1 3 "get"
-leaf fn.1 4 "vs.core/num-equals"
+leaf fn.1 4 "identical?"
 leaf fn.1 5 "\x02:host"
 leaf fn.1 6 "localhost"
 leaf fn.1 7 "127.0.0.1"
@@ -80,4 +80,4 @@ inline cohost.io/inet-address?
 inline cohost.io/inet-host
 inline cohost.io/unconnected-socket
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

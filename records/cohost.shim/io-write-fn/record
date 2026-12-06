@@ -3,7 +3,7 @@ name cohost.shim/io-write-fn
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:506ea93097390ad28106712f490bf396ea4c1e3012941d576ce7bd2f904aa5e5 633
 module meta meta.wasm sha256:b8d47ee9683fa6d106a2e32c77cd29b700f719b319196879b4509c8d0858e278 924 kind=0
-module fn fn.wasm sha256:b36b2b79e3d13e00ea8b0af52501fab08a9c539c880bf0881537c5f009307aca 6549 kind=1 arity=67 rest=1
+module fn fn.wasm sha256:449fdc8b264b7cce9c5018d844284c47dab95effd6370855458895b4b2a2e6c7 7283 kind=1 arity=67 rest=1
 leaf meta 0 "cohost.shim/io-write-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,23 +72,24 @@ leaf fn 44 "clo-2b4729033fb09604"
 leaf fn 45 "vs.core/num-add"
 leaf fn 46 "range"
 leaf fn 47 "map"
-leaf fn 48 "first"
-leaf fn 49 "next"
-leaf fn 50 "\x02:method"
-leaf fn 51 "\x01write"
-leaf fn 52 "vs.core/rt-win-open"
-leaf fn 53 "vs.core/rt-win-q1"
-leaf fn 54 "vs.core/rt-win-q2"
-leaf fn 55 "cohost.shim/runtime-misses"
-leaf fn 56 "vs.core/num-inc"
-leaf fn 57 "fnil"
-leaf fn 58 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 59 "cohost.shim: no shim for "
-leaf fn 60 "pr-str"
-leaf fn 61 "str"
-leaf fn 62 "\x02:cohost/missing"
-leaf fn 63 "vs.core/rt-kvmap-own"
-leaf fn 64 "ex-info"
+leaf fn 48 "vs.core/rt-kvec?"
+leaf fn 49 "first"
+leaf fn 50 "next"
+leaf fn 51 "\x02:method"
+leaf fn 52 "\x01write"
+leaf fn 53 "vs.core/rt-win-open"
+leaf fn 54 "vs.core/rt-win-q1"
+leaf fn 55 "vs.core/rt-win-q2"
+leaf fn 56 "cohost.shim/runtime-misses"
+leaf fn 57 "vs.core/num-inc"
+leaf fn 58 "fnil"
+leaf fn 59 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 60 "cohost.shim: no shim for "
+leaf fn 61 "pr-str"
+leaf fn 62 "str"
+leaf fn 63 "\x02:cohost/missing"
+leaf fn 64 "vs.core/rt-kvmap-own"
+leaf fn 65 "ex-info"
 inline cohost.io/append-byte!
 inline cohost.io/append-bytes!
 inline cohost.io/append-text!
@@ -96,4 +97,4 @@ inline cohost.io/output-stream-value?
 inline cohost.io/writer-value?
 inline cohost.shim/miss!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

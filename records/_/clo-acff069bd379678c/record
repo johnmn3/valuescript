@@ -2,12 +2,12 @@ vs-record 1
 name clo-acff069bd379678c
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ce2ef4da9120de9ae21935064bc7bf0d5cde64ae4e185d47aa7ca2a3041e821b 92
-module clo-acff069bd379678c clo-acff069bd379678c.wasm sha256:1ad5ea70c81823b6d710cb6bb7c71807ded60e077ac2758862837e28ce8062d8 579 kind=1 cid=clo-acff069bd379678c capc=0 argc=1 arity=65
+module clo-acff069bd379678c clo-acff069bd379678c.wasm sha256:6b7e3c108e39004ddddd8a0742eff248f2ce1089369c893f4dc6ba5d5102548f 619 kind=1 cid=clo-acff069bd379678c capc=0 argc=1 arity=65
 leaf clo-acff069bd379678c 0 "atom"
-leaf clo-acff069bd379678c 1 "\x02:vs-type"
-leaf clo-acff069bd379678c 2 "cohost.adapter/MList"
-leaf clo-acff069bd379678c 3 "\x02:state"
-leaf clo-acff069bd379678c 4 "vs.core/rt-kvmap-own"
-leaf clo-acff069bd379678c 5 "vs.core/rt-typed-t"
+leaf clo-acff069bd379678c 1 "cohost.adapter/MList--vs-shape"
+leaf clo-acff069bd379678c 2 "lookup-value"
+leaf clo-acff069bd379678c 3 "\x02:vs-lay--307679806"
+leaf clo-acff069bd379678c 4 "vs.core/rt-struct-alloc-t"
+leaf clo-acff069bd379678c 5 "vs.core/rt-struct-set-mut"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

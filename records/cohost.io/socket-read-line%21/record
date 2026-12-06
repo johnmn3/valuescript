@@ -3,7 +3,7 @@ name cohost.io/socket-read-line!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:601130200f74e00decccc85faf679f8768c3604dee88b4d7bc0f60225653c785 566
 module meta meta.wasm sha256:db8446e8fce675087fb466e11a91f2584fb4faea918eee306d066b5e5dacb7a0 827 kind=0
-module fn fn.wasm sha256:f4aa57755f8f30962ed5f9f1e6dc396dd4409028e830132b2912bdee2788da17 1739 kind=1 arity=65
+module fn fn.wasm sha256:d916880b1fe41e1427647be088ef9622607c668b73daca0fc291b2b9e54059ff 1747 kind=1 arity=65
 leaf meta 0 "cohost.io/socket-read-line!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,25 +20,25 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "java.lang.StringBuilder"
-leaf fn 1 "vs.interop/construct"
-leaf fn 2 "cohost.io/socket-read-char!"
-leaf fn 3 "number?"
-leaf fn 4 "length"
-leaf fn 5 "vs.interop/invoke"
-leaf fn 6 "vs.core/num-pos?"
-leaf fn 7 "toString"
-leaf fn 8 "\x04\x0a"
-leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "\x04\x0d"
-leaf fn 11 "vs.core/num-not-equals"
-leaf fn 12 "vs.core/rt-win-open"
-leaf fn 13 "vs.core/rt-win-q1"
-leaf fn 14 "vs.core/rt-win-q2"
-leaf fn 15 "\x02:state"
-leaf fn 16 "get"
-leaf fn 17 "assoc"
-leaf fn 18 "lookup-value"
+leaf fn 0 "assoc"
+leaf fn 1 "lookup-value"
+leaf fn 2 "java.lang.StringBuilder"
+leaf fn 3 "vs.interop/construct"
+leaf fn 4 "cohost.io/socket-read-char!"
+leaf fn 5 "number?"
+leaf fn 6 "length"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "vs.core/num-pos?"
+leaf fn 9 "toString"
+leaf fn 10 "\x04\x0a"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "\x04\x0d"
+leaf fn 13 "vs.core/num-not-equals"
+leaf fn 14 "vs.core/rt-win-open"
+leaf fn 15 "vs.core/rt-win-q1"
+leaf fn 16 "vs.core/rt-win-q2"
+leaf fn 17 "\x02:state"
+leaf fn 18 "get"
 leaf fn 19 "\x02:pending"
 leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 21 "append"
@@ -48,4 +48,4 @@ inline cohost.io/lb-str
 inline cohost.io/line-buffer
 inline cohost.io/state-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -5,7 +5,7 @@ span sha256:6b8bace2851ed5fd4c488528c440e2e8f1f880e6e12cc466c5d67d97ed8599bf 248
 module meta meta.wasm sha256:499eadbf159d07f0f9a10b657b26a5a1aa312c6910cc1b912766f8d4fdffaac8 841 kind=0
 module value value.wasm sha256:88cbfb447f81454617641d038c6eac6cf5c8627741ce33a8667e39842fad13a9 469 kind=2
 module meta.1 meta.1.wasm sha256:4f0cc50c97fbab0f476e7ec0222c81e038d9bc135039536964b46de282331ea6 686 kind=0
-module fn fn.wasm sha256:55e6394f6c3cceb24b205feb18ebe6f0057f901f318368579f5384502f226689 2821 kind=1 arity=66
+module fn fn.wasm sha256:9ffd2c4af36be7840578ddf8d4d8a906e13ed2c88fff2acbb72bdd9b2ccffeb2 2825 kind=1 arity=66
 leaf meta 0 "cohost.io/unread!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,4 +69,4 @@ leaf fn 28 "swap!"
 inline cohost.io/is?
 inline cohost.io/state-of
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

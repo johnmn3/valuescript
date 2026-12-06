@@ -3,7 +3,7 @@ name cohost.shim/-getClassName
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ea1a552b3be7c19fcd19422864644abfdee5d1c2c9f4beade5d684bc3fa0a505 73
 module meta meta.wasm sha256:89dce5c9405550eb4af255e01b5299c166a65e1224ac53eaf30eeb987d01e95c 493 kind=0
-module fn fn.wasm sha256:7226e63f80cebb7b1b1701bfc442f02d2f29fec01ee5321cc6b255c16191eba5 1347 kind=1 arity=65
+module fn fn.wasm sha256:3bb00e7121d4ee0418c6de32fe3b3fb0603da1e95b891969e182e73b280662ba 1351 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getClassName"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -25,4 +25,4 @@ leaf fn 14 ""
 leaf fn 15 "symbol"
 inline cohost.shim/display-class-name
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

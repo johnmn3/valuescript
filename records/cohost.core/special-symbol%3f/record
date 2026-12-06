@@ -3,7 +3,7 @@ name cohost.core/special-symbol?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8c3d4848904c5caa10d5a642a03b8f79a02251726cf3c6dfffa86a763b951b76 188
 module meta meta.wasm sha256:f6651ec75c5f026a5cf6a7fd31e62a090b326970e64b97b328cef6b19d45c797 831 kind=0
-module fn fn.wasm sha256:0d425ae789c207fe80e101d90044c9cacbb64b2e29af156a97845b57967f549f 3165 kind=1 arity=65
+module fn fn.wasm sha256:fc52aaa87a8431cbc5609682d64360d90eeae689ed10ce2858e6d89309b3e292 3153 kind=1 arity=65
 leaf meta 0 "cohost.core/special-symbol?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,7 +29,7 @@ leaf fn 3 "map?"
 leaf fn 4 "\x02:cohost.memory/transient"
 leaf fn 5 "\x02:cohost/kind"
 leaf fn 6 "get"
-leaf fn 7 "vs.core/num-equals"
+leaf fn 7 "identical?"
 leaf fn 8 "\x02:memory/state"
 leaf fn 9 "deref"
 leaf fn 10 "\x02:sealed"
@@ -59,4 +59,4 @@ leaf fn 33 "vs.core/num-integer?"
 leaf fn 34 "contains?"
 inline cohost.core/contains?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,4 +1,7 @@
 assoc
+clojure.core/conj!
+clojure.core/persistent!
+clojure.core/transient
 cohost.adapter/ex-trace
 cohost.adapter/exception-cause
 cohost.adapter/exception-message

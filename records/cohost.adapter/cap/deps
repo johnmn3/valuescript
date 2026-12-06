@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 cohost.adapter/installed
 contains?
@@ -7,7 +8,6 @@ get
 list
 nil?
 str
-vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

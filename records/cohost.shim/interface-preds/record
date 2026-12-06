@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/interface-preds
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
-module value value.wasm sha256:3cee898922db7a2fec7b48823b43ff3128ae9feb87e593725741fc4793988baf 5584 kind=2
+module value value.wasm sha256:94a9ae644cd07670368ba2211c816765b535ccfbf0727c0471e34ecadd8b4276 5584 kind=2
 module meta meta.wasm sha256:5d9b04b37a4ded3e365615f9d49ac745e23dfc02256f2f7e80c8f30772880d8e 702 kind=0
 leaf value 0 "cohost.shim/interface-preds"
 leaf value 1 "\x01clojure.lang.IPersistentVector"
@@ -41,7 +41,7 @@ leaf value 33 "clo-9b43805d46b0e091"
 leaf value 34 "\x01clojure.lang.IDrop"
 leaf value 35 "constantly"
 leaf value 36 "\x01clojure.lang.IFn"
-leaf value 37 "clo-420ffb125a802937"
+leaf value 37 "clo-bf7b101fc3bd3572"
 leaf value 38 "\x01clojure.lang.Fn"
 leaf value 39 "cohost.adapter/host-fn?"
 leaf value 40 "make-fn-value"
@@ -66,11 +66,11 @@ leaf value 58 "clo-08544458743aeaca"
 leaf value 59 "\x01clojure.lang.ITransientAssociative"
 leaf value 60 "clo-db45bceba72307d0"
 leaf value 61 "\x01clojure.lang.ITransientMap"
-leaf value 62 "clo-8f86baada20dbde7"
+leaf value 62 "clo-02167a7da9522294"
 leaf value 63 "\x01clojure.lang.ITransientVector"
-leaf value 64 "clo-2d292c394dfa9a34"
+leaf value 64 "clo-2af1280d1528bc55"
 leaf value 65 "\x01clojure.lang.ITransientSet"
-leaf value 66 "clo-79aa7ae18a8bb447"
+leaf value 66 "clo-131054ef2aa50264"
 leaf value 67 "\x01clojure.lang.IReduceInit"
 leaf value 68 "clo-3f002ba6b3807554"
 leaf value 69 "\x01clojure.lang.IReduce"
@@ -167,4 +167,4 @@ inline cohost.thread/agent-value?
 inline cohost.thread/future-value?
 inline cohost.thread/promise-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

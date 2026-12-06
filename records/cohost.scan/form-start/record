@@ -3,7 +3,7 @@ name cohost.scan/form-start
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:39d069502cd99ed30a052f9e265520d40e0fca6864e98c4f30029c67b83c0df3 490
 module meta meta.wasm sha256:7e4c8ba902646ecb19721606f836e2bca3db5099c2ec39b1ec23899134677427 981 kind=0
-module fn fn.wasm sha256:85f90889da9ccbb5a50c5ad7a409decac20df6d48658ecb22393fb7bc1fbc0e6 10060 kind=1 arity=66
+module fn fn.wasm sha256:1e51e1a3e400799fa2ec700ad7d43642de69dbca417c36de90efedf013d403ba 10085 kind=1 arity=66
 leaf meta 0 "cohost.scan/form-start"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,18 +35,20 @@ leaf fn 10 "\x04\x0d"
 leaf fn 11 "\x04\x0c"
 leaf fn 12 "vs.core/num-inc"
 leaf fn 13 "\x04;"
-leaf fn 14 "vs.core/num-ge"
-leaf fn 15 "cohost.scan/form-end"
-leaf fn 16 "conj"
-leaf fn 17 "vs.core/rt-supersede"
-leaf fn 18 "vs.core/num-add"
-leaf fn 19 "vs.core/num-quot"
-leaf fn 20 "vs.core/num-le"
-leaf fn 21 "vs.core/num-dec"
-leaf fn 22 "vs.core/num-sub"
-leaf fn 23 "vs.core/num-lt"
+leaf fn 14 "transient"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "persistent!"
+leaf fn 17 "cohost.scan/form-end"
+leaf fn 18 "conj!"
+leaf fn 19 "conj"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/num-quot"
+leaf fn 22 "vs.core/num-le"
+leaf fn 23 "vs.core/num-dec"
+leaf fn 24 "vs.core/num-sub"
+leaf fn 25 "vs.core/num-lt"
 inline cohost.scan/line-of
 inline cohost.scan/line-starts
 inline cohost.scan/top-extents
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

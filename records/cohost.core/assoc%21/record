@@ -3,7 +3,7 @@ name cohost.core/assoc!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:5b574ec05d5d8b7541d5d9d6d6ba1187640d1708f0f6fdd041b926b9e71b2511 556
 module meta meta.wasm sha256:e28a4c14c9097714eebe0e1dccc0f53dce211af5262b53786e36dc94effa7402 1031 kind=0
-module fn fn.wasm sha256:abed82e1708a78ad0c4f7da586dffba5bcb603c1771ad18f3617dd16a5989173 2571 kind=1 arity=67
+module fn fn.wasm sha256:10c0a6c3d2cb3a8540252bfc251187c06b6b783b9d6759a0d3207f94c60e6aca 2575 kind=1 arity=67
 leaf meta 0 "cohost.core/assoc!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -64,4 +64,4 @@ inline cohost.core/cast$clojure_lang_ITransientAssociative
 inline cohost.core/nnext
 inline cohost.core/second
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

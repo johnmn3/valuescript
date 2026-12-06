@@ -2,7 +2,7 @@ vs-record 1
 name clo-ad6ddb2c3b627858
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b536888ddce0e47cde4602459419e63bbe9ac966a8cc8c58f495a4f0fb140c8a 381
-module clo-ad6ddb2c3b627858 clo-ad6ddb2c3b627858.wasm sha256:9c0a02dcf8600aed21c11e45024515fcd42645ebfc1f95690300b55ee7eb7b94 3871 kind=1 cid=clo-ad6ddb2c3b627858 capc=0 argc=3 arity=67
+module clo-ad6ddb2c3b627858 clo-ad6ddb2c3b627858.wasm sha256:2e52b634ab97e224534e6c173983f1a22491cf566ee3805f547a69266341b583 3867 kind=1 cid=clo-ad6ddb2c3b627858 capc=0 argc=3 arity=67
 leaf clo-ad6ddb2c3b627858 0 "nth"
 leaf clo-ad6ddb2c3b627858 1 "string?"
 leaf clo-ad6ddb2c3b627858 2 "vs.core/num-add"
@@ -17,7 +17,7 @@ leaf clo-ad6ddb2c3b627858 10 "vs.core/char-count"
 leaf clo-ad6ddb2c3b627858 11 "cohost.shim/h-char?"
 leaf clo-ad6ddb2c3b627858 12 "number?"
 leaf clo-ad6ddb2c3b627858 13 "\x02:bytes"
-leaf clo-ad6ddb2c3b627858 14 "vs.core/num-equals"
+leaf clo-ad6ddb2c3b627858 14 "identical?"
 leaf clo-ad6ddb2c3b627858 15 "str"
 leaf clo-ad6ddb2c3b627858 16 "cohost.shim/char-str"
 leaf clo-ad6ddb2c3b627858 17 "make-fn-value"
@@ -36,4 +36,4 @@ leaf clo-ad6ddb2c3b627858 29 "\x02:text"
 leaf clo-ad6ddb2c3b627858 30 "swap!"
 leaf clo-ad6ddb2c3b627858 31 "vs.core/num-bnot"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

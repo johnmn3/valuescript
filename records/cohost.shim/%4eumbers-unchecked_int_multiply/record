@@ -3,7 +3,7 @@ name cohost.shim/Numbers-unchecked_int_multiply
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4a1ad46d26cb05106f4bd67fdd05e1c628ef0fbfb000177bc7d8f523a41b8d78 82
 module meta meta.wasm sha256:e4cedf16c237a2aaa14fe5332ff5ffae1b95c5e45fb1977bbf9e9a97f1b3f3e3 510 kind=0
-module fn fn.wasm sha256:b0cad1b6e75a33e401e3e498a9963d712cce16ae46cafbacaee86ef234632abc 2442 kind=1 arity=66
+module fn fn.wasm sha256:40cf5bebecedfb4ac3577cfe1e8320052887d7112481d6309144a1a787cc2862 2438 kind=1 arity=66
 leaf meta 0 "cohost.shim/Numbers-unchecked_int_multiply"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -13,4 +13,4 @@ leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-bnot"
 inline cohost.shim/wrap32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.shim/-isCancelled
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:a796556db301efc0413fe9381101a6dcba51e3007d9978e2f0f93d3361644d52 92
 module meta meta.wasm sha256:123a524913816d6dff313c5d4a3f69c1e2aeed76872dd0ce67fda0034d9698c8 492 kind=0
-module fn fn.wasm sha256:e2473c4aef7a1b00dc4b8c9239088dbfac075e46178692bec9b5289eed8b63d7 806 kind=1 arity=65
+module fn fn.wasm sha256:5f6910ae8a41436da6de9e4a9aafbcaf34f96cb5cb9576354dc8e007396a64b9 794 kind=1 arity=65
 leaf meta 0 "cohost.shim/-isCancelled"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -11,7 +11,7 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.thread/future"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 4 "identical?"
 leaf fn 5 "\x02:cancelled"
 leaf fn 6 "\x02:state"
 leaf fn 7 "deref"
@@ -19,4 +19,4 @@ leaf fn 8 "\x02:status"
 inline cohost.thread/future-cancelled?
 inline cohost.thread/future-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

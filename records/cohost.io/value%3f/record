@@ -3,7 +3,7 @@ name cohost.io/value?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:ffa0ca7c205335675ad9dfb6a92e92870d0b9dabd050e307d98ba07a6092be03 550
 module meta meta.wasm sha256:4aea83fa8cfc2542d0b00e97685ce3a51007028d652b387c827c7a488c2e825f 797 kind=0
-module fn fn.wasm sha256:0001e793e99174e9903ae49f09482f3aaeac5857205bdf4036a3751f43494da9 2013 kind=1 arity=65
+module fn fn.wasm sha256:82c0724b3d024d0958f9cbc6093909608e1385f7c99119dc730312612c5ea64c 2017 kind=1 arity=65
 leaf meta 0 "cohost.io/value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 12 "cohost.io/BufferedWriterValue"
 leaf fn 13 "cohost.io/ServerSocketValue"
 leaf fn 14 "cohost.io/SocketValue"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

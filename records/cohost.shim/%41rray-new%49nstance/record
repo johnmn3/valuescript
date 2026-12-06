@@ -3,7 +3,7 @@ name cohost.shim/Array-newInstance
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
 module meta meta.wasm sha256:07657954382a08ea7b6a30946e71580071c325cd07b49c500c5fecf0faee75e4 497 kind=0
-module fn fn.wasm sha256:4834dc9805896e75eb08d6df6f1d5675318c80751cc87233a7737e518006e2c3 1027 kind=1 arity=66
+module fn fn.wasm sha256:4d41cf6320e551f397dcaf1faad53be04e0622b65de75cd680fa40370480256e 1027 kind=1 arity=66
 leaf meta 0 "cohost.shim/Array-newInstance"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -17,8 +17,8 @@ leaf fn 6 "\x01boolean"
 leaf fn 7 "zipmap"
 leaf fn 8 "get"
 leaf fn 9 "identity"
-leaf fn 10 "clo-3699e4cc6aadf19e"
+leaf fn 10 "clo-e374bbf5e03be46a"
 leaf fn 11 "number?"
 leaf fn 12 "vec"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

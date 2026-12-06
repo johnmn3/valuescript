@@ -3,7 +3,7 @@ name cohost.core/cast
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e0953bf2c03003dcfb46577362926a9519ff2023dfe926dcc01e0c6a8399ca90 302
 module meta meta.wasm sha256:17577dae1a743147a534494a5eb890f05f4c499c571a2f40a0e93b8df4b2c2ed 807 kind=0
-module fn fn.wasm sha256:785281604b420df0d9f228b783717fd4d767b7fce2231e4b1e5eeaad6d9b6cab 2421 kind=1 arity=66
+module fn fn.wasm sha256:031b4b927f0e8b5aa510e69f5034a2f0a544a88410fbd6828757eba5d39d427d 2425 kind=1 arity=66
 leaf meta 0 "cohost.core/cast"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ leaf fn 30 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 31 "throw-error"
 inline cohost.shim/cast-message
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

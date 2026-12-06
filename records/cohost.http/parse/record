@@ -3,7 +3,7 @@ name cohost.http/parse
 source vendor/cohost/src/cohost/http.cljc
 span sha256:37f693a2db085434377c7e2e7a467d24a3c7a6daefa4c84d86063d207e8bf659 342
 module meta meta.wasm sha256:fc54cae221ddbdf6af42e34a7678022443fc2767416c6648753594b3910c08cc 768 kind=0
-module fn fn.wasm sha256:66c561e1177eb37f0b62f3583640f81a5ffd8006847708775179c957834093c7 2248 kind=1 arity=65
+module fn fn.wasm sha256:3864414012bab75ec50efa571a96c46a43ebafc7df0e92083e4f5c2cd8f2e9ab 2485 kind=1 arity=65
 leaf meta 0 "cohost.http/parse"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,7 +31,7 @@ leaf fn 8 "deref"
 leaf fn 9 "\x02:parse-long"
 leaf fn 10 "\x02:cohost.adapter/absent"
 leaf fn 11 "get"
-leaf fn 12 "vs.core/num-equals"
+leaf fn 12 "identical?"
 leaf fn 13 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf fn 14 "vs.core/rt-kvmap-own"
 leaf fn 15 "ex-info"
@@ -50,4 +50,4 @@ leaf fn 27 "\x02:fragment"
 leaf fn 28 "\x02:raw"
 inline cohost.adapter/parse-long*
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

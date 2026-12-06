@@ -6,4 +6,4 @@ module clo-36ce14c46ddf5bf8 clo-36ce14c46ddf5bf8.wasm sha256:bba2bc5626bcb29aa61
 leaf clo-36ce14c46ddf5bf8 0 "clo-296f60a41ffb1ced"
 leaf clo-36ce14c46ddf5bf8 1 "reduce"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -3,7 +3,7 @@ name cohost.io/listen!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:2d2cfbc92c4764f765b6a1ed2866952b3c26cf8b5246ef168eff2b1858fecaf0 537
 module meta meta.wasm sha256:c26a29bf6a12e0603f319919dd9b6540b1e9d83183e4c300a93766a46f141bf6 823 kind=0
-module fn fn.wasm sha256:558e12c40e254f0cebeaac924930160a1a58a8dec9c167b30dc5b8110bd9e204 2020 kind=1 arity=65
+module fn fn.wasm sha256:f298ef2e1d5f1f24414f45d0a731ea367f8357b78a7f5e2d3f0d00d044a3d0e7 2032 kind=1 arity=65
 leaf meta 0 "cohost.io/listen!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,9 +20,9 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.io/ephemeral-port"
+leaf fn 0 "vs.core/num-inc"
 leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/num-inc"
+leaf fn 2 "cohost.io/ephemeral-port"
 leaf fn 3 "swap!"
 leaf fn 4 "cohost.io/listeners"
 leaf fn 5 "deref"
@@ -47,4 +47,4 @@ leaf fn 23 "assoc"
 leaf fn 24 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 25 "vs.core/num-zero?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

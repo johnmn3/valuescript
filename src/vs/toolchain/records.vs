@@ -1029,6 +1029,21 @@
   [root]
   (reduce (fn [t [_ _ raw]] (reduce (fn [t l] (if (starts? l "inline ") (conj t (.slice l 7)) t)) t (lines raw))) #{} (all-defs root)))
 
+(defn- declare-store?
+  "a `(declare x)`'s value module in a record that also carries x's fn: its frame stores nil under the name
+   (`(vs.core/rt-def-set! \"x\" nil)`, the analyzer's literal init for a declared def — exactly two value leaves, the
+   name and the store). THE INSTALL loads every fn record before the forms (the loader's publication first), so that
+   store would run after the fn's publication and leave the name's root nil — a call through the declared var then
+   misses the name (MEASURED 2026-12-06 in a session over the cohost stream: (cohost.shim/dot \"x\" identity) threw
+   cohost.shim/dot, as did cohost.adapter/cap, 94 install traps). In source order the defn follows the declare, so
+   the fn is what the name holds: the store is left out of the bundle."
+  [r m]
+  (and (= (get m "kind") 2)
+       (let [lv (leaves-of r (get m "role"))]
+         (and (= (count lv) 2) (= (second lv) "vs.core/rt-def-set!")))
+       ;; a fn module after it (the defn follows the declare; a later value def still wins)
+       (some (fn [x] (contains? #{1 3 5} (get x "kind"))) (rest (drop-while (fn [x] (not (identical? x m))) (:mods r))))))
+
 (defn bundle
   "records.py bundle: THE INSTALL's input (boot.vs ses_install, \"VSRB\" 1) for the named definitions, deps first
    (or in the given order: keep-order); templates: tag 9 after each entry the tree inlines; keep-drophc: a library's
@@ -1047,7 +1062,7 @@
                (let [mods (mapv (fn [m] (let [lv (leaves-of r (get m "role"))
                                               [mod sites] (session-form-of d (get m "file") (count lv))]
                                           [m mod lv sites]))
-                                (:mods r))
+                                (remove (fn [m] (declare-store? r m)) (:mods r)))
                      lf (if keep-drophc
                           (into lf (keep (fn [[m mod _ _]] (when (and (contains? #{1 5} (get m "kind")) (not (contains-bytes? mod "invoke.d0")))
                                                               (let [x (mod-name m r)] (if (= x "") (:name r) x)))) mods))
@@ -1224,7 +1239,7 @@
           (reduce (fn [[by prov] [_ d raw]]
                     (let [r (assoc (read-record raw) :raw raw) src (:source r) kern (contains? kernel-links (:link r))
                           prov (if (and (contains? cset src) (not kern))
-                                 (reduce (fn [prov m] (let [c (present m "cid")] (if (and c (not (contains? prov c))) (assoc prov c [d r]) prov))) prov (:mods r))
+                                 (reduce (fn [prov m] (let [c (present m "cid")] (if (and c (or (not (contains? prov c)) (= (:name r) c))) (assoc prov c [d r]) prov))) prov (:mods r))
                                  prov)
                           by (if (and (contains? sset src) (not kern)) (update by src (fn [v] (conj (or v []) [d r]))) by)]
                       [by prov]))
@@ -1284,7 +1299,11 @@
                                  macros)]
                     [parts k (inc form) clos unmatched (conj names nm) macros]))
                 acc (b/sort-by-index before? (get by-src src)))))
-           [parts k form clos [] [] []] srcs)
+           ;; the names begin with the extras' own records, one form each as p.rec numbers them: the bundle (eve.vsrb, THE
+           ;; SESSION's install) is made from the names, and an extra left out of them was never installed — every form
+           ;; of the subset naming it missed it by name (MEASURED 2026-12-06: cohost.adapter/installed's defonce thunk
+           ;; clo-413984bb1c0f2815, carried by eve's data.cljc, so no adapter, no h-* capability, cohost.core/get trapping)
+           [parts k form clos [] (mapv (fn [[_ _ _ r]] (:name r)) extra) []] srcs)
           rec (b/join-bytes (conj parts (closures-entry clos)))]
       (when (seq unmatched)
         (doseq [n (take 20 unmatched)] (println (cat* "RECORDS-EVESTREAM-STALE " n " (span matches no form of the current source)")))
@@ -1944,7 +1963,7 @@
                                         k [(:name r) (sha canon) (mapv (fn [a] (get lb a)) order)]]
                                     (if (contains? seen k) [keep seen] [(conj keep [i raw c]) (conj seen k)]))
                                   [(conj keep [i raw c]) seen])))
-                            [[] #{}] (map vector idxs raws cans)))
+                            [[] #{}] (mapv vector idxs raws cans)))
         _ (pm :w-raws+dedupe)
         idxs (mapv first keep) raws (mapv second keep) cans (mapv (fn [x] (nth x 2)) keep)
         name (or (:name m0) (cat* "_top/" (.slice (sha (b/join-bytes raws)) 0 12)))
@@ -1972,7 +1991,7 @@
                             m (if (and (contains? #{1 2 3 4} (:kind r)) (not (:cid m)) (> (.-length (:name r)) 0) (not= (:name r) name))
                                 (assoc m :fname (esc (:name r))) m)]
                         [(conj mods m) (conj poss [role (when (and (some? pos) (not (forms-quiet? ctx))) (rel-pos pos form-line (pos-map raw (:leaves r))))])]))))
-                [[] []] (map vector (roles recs idxs) idxs raws cans))
+                [[] []] (mapv vector (roles recs idxs) idxs raws cans))
         d (join-path root (def-rel name))
         _ (pm :w-canonical+pos)
         role-set (set (map :role mods))]

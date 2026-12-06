@@ -3,7 +3,7 @@ name cohost.shim/prim-ret-long
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1b9219dcd7a3c067c35ad8307a4d008f3aa35a3f5755e5be31cf81f8512dcb73 385
 module meta meta.wasm sha256:7fc4f554199a386aa19adcbaa271e5e5c3ff687719a14174c0bdce7e3f13a50b 493 kind=0
-module fn fn.wasm sha256:c5bfe26355e3a4df457147be1c8a8fcef63fbf2f4fe843f6c3038387b801102f 3805 kind=1 arity=65
+module fn fn.wasm sha256:ffca76d79513d5565f95b3086b9623f5b37a766f9c35c761d1b97a8e2cabdd3e 3809 kind=1 arity=65
 leaf meta 0 "cohost.shim/prim-ret-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -61,4 +61,4 @@ inline cohost.shim/RT-uncheckedLongCast
 inline cohost.shim/cast-message
 inline cohost.shim/wrap64
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af
