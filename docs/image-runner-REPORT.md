@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 11:50 ET — quiet-box matrix, browser, wasmer/wazero, M2 (§2j); 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -337,6 +337,8 @@ It still answers `4` and `[4 false false true]`. The decisive check: **inside on
 | lazy `-e` (0), 3 runs | 0 | 0 | 0 | yes | 1,883–2,054 ms | 75–76 MB |
 
 The wall is not the records. Each boot starts the resident emitter, a JVM that warms ModI (`vs-embed-native: emitter ready: JVM 157–352 ms, warm-up 20 × 435 B 432–1,411 ms`). That warm-up moved with the box's load (432 ms in the 663 ms run, 1,411 ms in a 2.0 s empty-manifest run), so the empty-manifest row is slower than the S4 row for a reason unrelated to the closure. What the closure does change is the record load: 334–533 ms for 3,212 against 50–110 ms for 396. A quiet-box re-run is needed for a wall comparison: NOT VERIFIED.
+
+**SUPERSEDED at 11:42 ET by §2j:** the load 11.5–11.8 rows above are replaced by quiet-box runs (load1 5.3–5.9, no foreign wasmtime): native u1 boot without `--measure` is **empty 287–391 ms, S4 358–636 ms, core 1,063–1,854 ms** wall.
 The 3,212 load is the first time the native image has taken every core record with **zero refusals** (Node, 0.6–0.7 s to bind, and wasmtime (§2h) agree: 24,867 leaves interned).
 
 ### 2f. Lazy, demand-driven boot (John 11:04 ET) — index, walk, boot (2026-12-06 11:10–11:15 ET)
@@ -423,6 +425,8 @@ Leaf interning and record rows on endive are exercised in §2i: VERIFIED.
 - wasmtime refuses nothing: all 24,867 leaves bind through the u1 exports.
 - Cold costs are one-time and cacheable: 16 s image, 4 s S4 closure, 24 s core records.
 
+**SUPERSEDED at 11:42 ET by §2j for the warm rows:** the load 9.7–12.9 warm figures (504–613 ms; core 1.5–2.0 s) are replaced by quiet-box warm runs: empty 273–335 ms, S4 392–625 ms, core 933–1,982 ms since launch. The cold rows (16.8 s / 5.9 s / 32.4 s) were loaded-box compiles and are not re-measured.
+
 ### 2i. JVM with records: the U+2014 fix in scratch, and leaf interning on endive (2026-12-06 11:31–11:37 ET, load1 2.7–3.6)
 
 **The nine records: VERIFIED.** The producer is endive's own name check. Stock `wasm-1.2.0.jar` `Encoding.readName(buf, true)` rejects any non-ASCII character that is not a Java identifier part. The tree already carries the fix as a source patch (`src/engine/endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java`: strict UTF-8 decoding and nothing more; the file's own comment cites `records/vs.core/coll-pop-rest/fn.wasm`).
@@ -443,6 +447,39 @@ In scratch I compiled that one file against the stock jar into `work/endive-fix/
 
 (logs/jvm-serve2-*.log.) Records are interpreted on endive here (the JIT cache covers the image only), so core bind is 1.3–1.6 s. The warm total is the image: parse 3.6–5.3 s plus `_start` to read point 1.5–1.9 s. At this lower load the warm image parse is 3.6–5.3 s against 7.6–8.7 s at load 8–9 in §2g, so §2g's warm figures are load-inflated.
 Lazy saves only ~0.2–2.4 s on the JVM, since the image dominates.
+
+### 2j. Quiet-box re-measure, browser, wasmer/wazero, and M2 (2026-12-06 11:41–11:50 ET)
+
+**What "quiet" meant.** Before every run `work/waitquiet.sh` waited for no foreign `wasmtime run` (the maint-landing jobs) *and* load1 < 6. Native and wasmtime ran under `heavy.lock`, one at a time (load1 at start 5.3–5.9; 8 cores; the load is my own earlier jobs' tail plus the box's usual background, not pinned CPUs). The browser ran after, at load1 3.4–3.8. Node ran at 5.5–5.9. None of this is a "zero load" box; it supersedes the 10–13 figures, which had 6 foreign cores pinned. All runs answered `R 1 0 … 3`, 0 refused. Logs: `logs/nq-q-*.log` (native, `nb2.py`, **no `--measure`**), `logs/wt-wq-*.log` (wasmtime), `logs/nodeq-*.log`, `work/br-bq-*.out` (browser), `logs/quiet-matrix.out`, `logs/br-matrix.out`.
+
+**The table (first answer since launch, ms; warm = the per-backend cache already filled; each cell is 3 runs, listed in run order). Baseline: the `-e` mark 33–65 ms.**
+
+| backend | empty (0 records) | S4 closure (396) | core (3,212) | what is cached |
+| --- | --- | --- | --- | --- |
+| native `vs-boot` + u1 `.so` (warm; build 779.7 s one-time) | 391 / 287 / 296 | 636 / 385 / 358 | 1,854 / 1,063 / 1,134 | image `.so` (`aot-cache/`); records dlopen per boot |
+| wasmtime 45 embedder (warm cwasm; cold = 16.8 s image, 5.9 s S4, 32.4 s core, loaded box) | 335 / 273 / 273 | 625 / 392 / 394 | 1,982 / 942 / 933 | image `.cwasm` + 3,212 per-record `.cwasm` |
+| Node 24 (V8; no persisted cache: V8 recompiles per process) | 517 / 441 / 423 | 522 / 496 / 492 | 850 / 871 / 865 | none |
+| Chrome 156 headless (dedicated Worker, no persisted cache; IDB refused, below) | 497 / 471 | 600 / 528 | 746 / 790 | none |
+| JVM endive 1.2.0 JIT, warm (§2g, loaded box, empty manifest only) | 13.1–14.7 s | NOT RUN | NOT RUN | class bytes |
+
+Reading it:
+- **Every backend is 6–10× the `-e` mark on the empty manifest** (273–517 ms against 33–65 ms). That is the image's start (compile/deserialize + its own boot to the read point: 230–280 ms on wasmtime, Node and Chrome alike), not the records.
+- **The records' share is what lazy boot changes:** native/wasmtime S4 adds ~100 ms over empty, core adds 650–1,500 ms. In Node and Chrome S4 costs +20–60 ms over empty and core +330–400 ms (V8 compiles lazily).
+- **The first run of each triple is slower** (native core 1,854 vs 1,063/1,134 ms; wasmtime core 1,982 vs 942/933 ms): page-cache for the `.so`/cwasm files. Warm means the second and third rows.
+- Native wall no longer shows the emitter JVM's warm-up the loaded runs had (§2e): empty is 287–391 ms.
+
+**Browser harness: VERIFIED** (`docs/image-runner/browser/{index.html,server.mjs,worker.mjs,run.sh}`). It is a port of `node_records.mjs --serve`: the jars are fetched and their STORE entries parsed in JS, a 22-import WASI shim keeps session files in a Map, and the loader runs in a dedicated Worker (sync `new WebAssembly.Module` is refused on the main thread). The u1 image's shared memory needs cross-origin isolation, so `server.mjs` sends COOP `same-origin` + COEP `require-corp`. One real bug found at its producer: `crypto.getRandomValues` rejects views on shared memory, so `random_get` fills a private buffer and copies it. Chrome: `HeadlessChrome/156.0.0.0` on this box, `--headless=new --no-sandbox`. Per-phase, core manifest: fetch 76–84 ms, parse 11–12 ms, image compile+instantiate 51–58 ms, `_start`→read point 228–230 ms, records 289–321 ms (compile 114, bind+instantiate 168–200), first answer 746–790 ms; 3,212 records, 24,867 leaves, 0 refused.
+- **Persisted module cache in the browser: REFUSED by Chrome 156, not VERIFIED as a speed-up.** I stored each compiled `WebAssembly.Module` in IndexedDB (`?cache=idb`). `put` throws `DataCloneError: A WebAssembly.Module can not be serialized for storage.` (398 failures of 398 puts in the S4 run, `idb.putErr` in `work/br-bq-*` / the dbg run). So the idb rows (cold/warm) equal the no-cache rows and are not listed as a cache result. What remains for the browser, each NOT RUN: `WebAssembly.compileStreaming` over an HTTP-cacheable per-record URL (V8's code cache for network wasm), or Cache Storage. Compile is only 17–128 ms of the 528–790 ms, so the ceiling is small (the compile share on the core manifest: 114–128 ms of 746–790).
+- Memory: Chrome's `measureUserAgentSpecificMemory` is not available in this headless worker: NOT VERIFIED.
+
+**wasmer 7.6.0 and wazero 1.12.0: installed (wasmer 1.7 GB; /workspace has 5.9 GB free now, 96 % used). Boot-to-first-answer NOT RUN on either; the evidence (logs/wasmer-wazero-refuse.log, re-derived at 11:50 ET) is:**
+- **wazero 1.12.0 refuses u1:** `error compiling wasm binary: section memory: shared memory requested but threads feature not enabled` (u1 and probe `sh.wat`); and `tag section not supported as feature "exception-handling" is disabled` (probes `eh.wat`, `lg.wat`). A different image (no threads, no exceptions) would be needed: NOT VERIFIED.
+- **wasmer 7.6.0 `--singlepass` refuses u1:** `The singlepass backend does not support the required features for the Wasm module`. **`--cranelift` does not refuse it:** the three probes (shared memory, tag, both) run rc 0, and `wasmer run --cranelift --volume <ses>:/ u1.wasm -- session exec lazy session.vs < smoke.in` compiles and starts u1 and exits **rc 74 after 0.72 s** with no output. (My earlier note that wasmer refuses u1 on every backend was wrong; I withdraw it.) That rc-74 run is not a boot to a first answer: the CLI has no hook for the record load at the read point or the session frame, which the wasmtime embedder, Node and the browser supply. Getting one needs wasmer's C API (`libwasmer.a` is in the install) and a port of the `vs-embed.c` patch: NOT RUN, John's 11:46 ET reprioritization.
+
+**M2 (one real record through ModI in workerd): one honest attempt, stopped at the exact missing step.** The record is `records/eve.crypto/modinv/fn.wasm` (964 B).
+- **Translation works today: VERIFIED.** `vs-aot --ir records/eve.crypto/modinv/fn.wasm` printed `translated fe1592648e0c for the interpreter in 1086 ms` and wrote `aot-cache/ir/5bc46bb0….vsi`, **7,592 B** (7.9× the wasm). That is ModI's Java translator running natively, as a one-shot at bundle time.
+- **Running it in workerd cannot be done without the missing piece.** (1) The module imports 43 functions from the image (`r.bi`, `h.c0..`, `u.d0..d3`, the k/l/g sets) and a shared memory: it is not an arithmetic leaf, it only runs *inside* a booted u1 image, so it cannot be timed alone in the M1 loop. (2) The IR is ModI's ISA of 286 opcodes plus fused branches; the only interpreter of it is `vs-interp.c` (native, 1,443 lines, plus a generated `vs-interp-adapters.h` of typed call adapters), which uses `dlopen`/`mmap` and cannot compile to wasm as is. My M1 register loop covers 9 ops (456 B). (3) A runtime translator (a delta record appearing in workerd) needs ModI itself as wasm: Java through TeaVM, which doesn't exist in the tree.
+- **The exact missing step:** an ISA interpreter written as wasm (WAT or a C file compiled to wasm without `dlopen`), with a typed call adapter per import signature (the C ones come from a generated `vs-interp-adapters.h`), hosted in the same workerd instance as u1. I estimate days, not minutes: NOT VERIFIED (basis: vs-interp.c's size). I did not start it; the archaeology advice stands (do not interpret VS IR; only ModI output).
 
 ## 3. Q3 — Native code per record (S3)
 
