@@ -11,7 +11,7 @@ tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry 
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
-`~/workspace/image-runner-spike/logs/`. Leg 1 (vs-boot) landed 22:27 ET (§2); leg 2 (the image jar) 22:47 ET (§5, §8); leg 3 (S6: deploy module + workerd) 22:56 ET (§7) — its records link NOT RUN, a rule conflict for the operator (§7).*
+`~/workspace/image-runner-spike/logs/`. Leg 1 (vs-boot) landed 22:27 ET (§2); leg 2 (the image jar) 22:47 ET (§5, §8); leg 3 (S6: deploy module + workerd) 22:56 ET (§7); leg 4 (S4) 23:00 ET — harness absent, stopped with provenance (§4); the records link run 23:20–23:34 ET under the operator's 22:58 ET scratch-only permission (§7).*
 
 *Operator change, 2026-12-05 21:55 + 21:56 ET (John): the image is a **jar**, not a `.vsi` — "instead of it being in a
 .vsi, lets just put it in a jar. Jars are our packaging format anyway. The c launcher will still launch into the
@@ -214,7 +214,23 @@ What the cited ground already fixes:
 
 ## 4. Q4 — The run-time cost of not linking (S4)
 
-MEASUREMENTS PENDING.
+**NOT MEASURED — the named harness is not in the tree. Stopped and reported, per the operator's leg-4 instruction ("if
+the harness is missing, stop and report the provenance rather than inventing one or fetching another branch").**
+
+Provenance (re-derived 2026-12-05 23:00 ET, tree 3e64284e037, git 2.x, partial clone):
+- The S4 fuse rows are `bench/perfc/fuse_rows.vs` (with `bench/perfc/source_rows.vs`), cited by `docs/PERF-SCOREBOARD.md:12`
+  as `valuescript@ebbdac9e7:bench/perfc/…` (receipts `bench/perfc/runs-2026-11-30/*.txt`). VERIFIED (grep).
+- `git merge-base --is-ancestor ebbdac9e7 HEAD` → true; `git ls-tree -r --name-only HEAD | grep -c '^bench/'` → 0.
+  `bench/` was removed by 6ab54c779e "Top-level cleanup (1/2): the top level holds the product — bin src test toolchain
+  scripts docs records vendor build bazel". VERIFIED.
+- `test/perf/` holds `museum/`, `scaling_fold.vs`, `soak.vs` — none of them is the fuse-row probe; the museum is not the
+  named rows. VERIFIED (ls). Nothing was fetched from another commit or branch, and no stand-in harness was written.
+
+What the arm would show even with the harness: the record-loaded arm is capped by the leg-1 blocker (§2) — with the
+image exporting no `ThreadUnsafeLoadScratch` / `vs.load.intern`, 3,128 of 3,212 core modules refuse at load, and a
+record-loaded session's answers come from the image's linked core, not the records. A fuse-row comparison today would
+therefore time linked against linked. S4 is gated twice: on the harness (restore `bench/perfc/fuse_rows.vs` from
+ebbdac9e7 into `test/perf/` — the operator's call), and on the blocker unit (§11).
 
 ## 5. Q5 — The image file (S5)
 
@@ -373,23 +389,59 @@ frozen core artifact; it needs no harvest and no pair link.
   plus V8's compile of the 4.4 MB module plus the first request), `100-REQUESTS ms=742–797` (one curl process a
   request), `x-instantiations: 1`.
 
-*The link from the frozen image's records (the probe-pair route) — NOT RUN: a rule conflict, for the operator.* The
-probe-pair route is `vs-build build <tree> --link <work>` (docs/procedure.md §1 "probe pair"; `toolchain/vs-build.vs`
-`build`): harvest, records check, linkstream, then its one link step, `run-log! [… "/vs/toolchain/byform-link" …]`
-(`toolchain/vs-build.vs:791`) — the probe pair's link **is** `toolchain/byform-link`, into the work dir, with no land.
-This brief's binding rules say "No byform-link/land"; the queue names the probe-pair route for S6. I did not resolve
-that by decomposing byform-link into its parts (bake-cut + the builder's `pairlink` verb) — that is the same act.
-What the run would and would not show, for the decision:
-- It links the **builder pair** (the whole program, ~20 MB), not a deploy module; its prices are on record —
-  `probe-pair` 360 s, `link` now **351 s** (`toolchain/prices.tsv`, receipt docs/receipts/2026-12-05-kmem-landing/
-  land.txt; the 1,500 s / 532.758 s figures in §1 are superseded) — and leg 5 (probe-link) is the same act.
-- From "the frozen image's records" it needs the whole record set (19,040 definitions), not leg 2's core-only jar; a
-  full-set image jar is a pack of 61 MB of records (≈ 55 s at the measured 1.1 MB/s CRC rate — an estimate on leg 2's
-  basis, NOT VERIFIED) and an extract into a scratch tree.
-- Q7's question — the fastest path from an image to one deploy module — is answered by the measured route above: a
-  deploy module is the program linked over a frozen core artifact, 5.0 s warm / 102.4 s cold, with no records link at
-  all. A records-to-module link would matter only if the frozen image replaced `valuescript-core.wasm` as the core the
-  program links over; that is a unit (a core template cut from the image's records), priced by the probe-pair row.
+*The link from the frozen image's records (the probe-pair route) — RUN 2026-12-05 23:02–23:34 ET under the operator's
+narrow permission* (John, 22:58 ET: "Allow byform-link into scratch only, no land."; probe pair into
+`work/` only, never byform-land, nothing installed, nothing committed). The route is `vs-build build <tree> --link <work>`
+(`toolchain/vs-build.vs` `build`): plan + records check, kernel/corpus legs, check, linkstream, then
+`toolchain/byform-link` (vs-build.vs:791); it stops before `--land` (vs-build.vs:795). Tree 3e64284e037; native host
+`src/engine/aot/out/vs-aot` (built this seat); wasmtime 45; OpenJDK 21.0.13.1. Each step under heavy.lock (run-heavy.sh),
+logs under `logs/`.
+
+| step | command (abridged) | load1 at start | wall | result line | |
+|---|---|---|---|---|---|
+| full-set image jar pack | `ij.sh pack-tree vs work/records.list work/image-records.jar` (ZIP64; spike tool `docs/image-runner/image_jar.vs`) | 2.01 | **77.3 s** (read 4.3 s · CRC+pack 72.7 s · write 0.17 s) | `entries 110905 · bytes 85466845`; `unzip -tq` → No errors | VERIFIED (logs/lr-pack-tree.log) |
+| extract into scratch tree | `git worktree add work/linktree HEAD`, `rm -rf records`, `ij.sh extract-tree work/image-records.jar work/linktree` | 2.02 | **5.1 s** | `110905 entries (zip64 true)`; `diff -rq records vs/records` → clean | VERIFIED (logs/lr-extract-tree.log) |
+| compile vs-build | `VS_ENGINE=wasmtime bin/vs compile toolchain/vs-build.vs -o work/vs-build.wasm` | 2.02 | 127.2 s | 6,464,780 B, rc 0 | VERIFIED (logs/lr-vsbuild-compile.log) |
+| plan | `vs-aot --host --inherit-env --dir /::/ work/vs-build.wasm build work/linktree --plan` | 3.53 | 158.6 s (72.1 s of it vs-aot's one-time native build of vs-build.wasm, 1,301 C files) | `stale set: 0 records in 0 files` | VERIFIED (logs/lr-plan.log) |
+| link, run 1 | `… build work/linktree --link work/link`, `timeout 720` | 2.99 | **720.0 s — STOPPED at the 2× probe-pair cap** | last line `kernel ports and corpus harvest side by side (jobs 8)` | VERIFIED (logs/lr-link.log) |
+| link, run 2 | same | 5.44 | vs-build killed at the 720 s cap (23:32:18 ET); its byform-link child ran on to `BYFORM-LINK DONE` 23:34:21 ET → **843 s end to end** | below | VERIFIED (logs/lr-link2.log, work/link/link/byform-link.log) |
+
+Run 1, investigated: `kernel-leg` (vs-build.vs:620–621) compiles `toolchain/kernel-encode.vs` into `<tree>/.work/vs-build/ke.wasm`
+**whenever ke.wasm is absent, even with zero stale kernel ports** — 23:09:23 → 23:18 ET (~8.5 min, ke.log `U 25`) on a stale
+set of 0, then the cap. A producer defect in vs-build (the compile should be skipped when the port list is empty), NOT
+fixed here (measure, don't land). ke.wasm being present, run 2 skipped it.
+
+Run 2, stage by stage (stamps from the log lines, ET): vs-build start + records check `stale set: 0` 23:20:18 → 23:22:11
+(113 s); kernel/corpus legs (no work) + second records check `RECORDS-CHECK: definitions 19043 · stale 0 · doubled 0` →
+23:23:23 (72 s); linkstream `runs 13 · 7463 definitions · 8019 modules · all.rec 2272232 B` (3,808 kernel-port records left
+to the bake) → 23:24:25 (62 s); **byform-link 23:24:25 → 23:34:21 = 596 s** (link row 351 s, cap 702 s: 1.7×, inside):
+`TEMPLATE: built from records by this link — 1894373 B … in 308s`; `pairlink rc=0 wall=48s`; `DROPDEL-VERIFY … -> OK`;
+`byform VALID: 20181436 B sha 5523634846c42afb`; `UNRESOLVED-CALLEES: sites=1124 names=47 allowed=1124 stale=0 -> CLEAN`;
+`ARM-CHECK: sites=25720 names=59 arms=562 unserved=9 -> CLEAN`; `BYFORM-LINK DONE`. Outputs in `work/link/link/`:
+byform.wasm 20,181,436 B, byform.symtab 545,476 B, byform.names 525,285 B, byform.rec 2,272,232 B; `work/link` 67 MB.
+min availMB 7,556 (guard log), load1 2.9–5.4 throughout.
+
+Two stops past the 2× probe-pair price (720 s): run 1 on the ke compile, run 2 on the end-to-end sum (records checks
+185 s + linkstream 62 s + byform-link 596 s). Not re-run a third time. A second finding from run 2: the 720 s `timeout`
+killed vs-build but **not its byform-link child**, which finished on its own 702 s timeout — vs-build's `run-log!` children
+outlive a killed parent (VERIFIED: `pgrep` showed `timeout -k 30 702 bash …/toolchain/byform-link` alive at 23:32:26 ET
+after vs-build's exit). Whether heavy.lock stayed held through the orphan (inherited fd) is NOT VERIFIED.
+
+Against the shipped pair: the records-linked byform.wasm differs from the shipped `valuescript.wasm` (20,181,131 B, sha
+d551488e3687b0ab, the kmem landing's link receipt) by +305 B; `byform.names` differs from line 277. The tree's `records/`
+moved after the pair landed (last records commit 4349d6220f 2026-12-05 22:11 ET; pair 1d182492af 16:08 ET; 7,039 records
+files in 4349d62), so a different link is expected; that the gap is *only* that move is NOT VERIFIED.
+
+What it shows, for Q6/Q7:
+- An image jar round-trips the whole record set losslessly and fast: 77 s to freeze 110,904 files into one 85 MB jar,
+  5 s to lay them back down byte-identical. The freeze is not the release's cost.
+- The records → linked-program step stays the expensive leg: 596 s for byform-link alone here (template build 308 s of
+  it, then pairlink 48 s and the checks), ~14 min through vs-build. The deploy-module path (5.0 s warm / 102.4 s cold,
+  above) avoids it by linking over the frozen core artifact. The records-loaded path skips the link entirely but is
+  blocked at bind (§2), so today **there is no measured path from records to a running program that is faster than a
+  link** — the gap the blocker unit closes.
+- Leg 5 (probe-link) was NOT started: per the permission it needs the operator's go first; this run already answers
+  whether a records link from the image works (yes, VALID) and what it costs.
 
 *The browser arm* rests on cited ground (§0): V8 instantiates modules cheaply (ABI §8 — a 200-function module compiles in
 11.5 ms and instantiates in 18 µs; a cross-instance call 1.34 ns against a direct 0.32 ns). The workerd rows above are

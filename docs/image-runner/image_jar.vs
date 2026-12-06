@@ -17,6 +17,8 @@
      rewrite <jar> <out.jar> <entry> <file> [<entry> <file>]…      replace entries, the whole zip re-packed
      append  <jar> <entry> <file> [<entry> <file>]…                replace entries by appending them + a new central
                                                                    directory (the old bytes stay as dead space)
+     pack-tree <root> <list> <out.jar>   every file the list names (paths under <root>) + caps.edn, ZIP64 end records
+     extract-tree <jar> <dir>           every entry of a classic or ZIP64 STORE jar written under <dir>
    Each verb prints one result line with its own ms split."
   {:vs/lang true}
   (:require [clojure.string :as str]
@@ -184,6 +186,76 @@
                     (+ base (count tail)) " · read + cd " (- t1 t0) " ms · build " (- t2 t1) " ms · write " (- t3 t2)
                     " ms · total " (- t3 t0) " ms")))))
 
+
+;; ── the whole records tree as one jar: ZIP64 (110,904 files is past a classic zip's 65,535 entries; build_jar.vs
+;; writes classic counts only, so the tree's frozen image needs the ZIP64 end records — APPNOTE 4.3.14/4.3.15) ──────
+
+(defn- u64 [v] (b/join-bytes [(u32 v) (u32 0)]))
+
+(defn- zip64-store
+  "a STORE zip of entries ({:name :bytes}), sorted by name, DOS time 0, with ZIP64 end records (sizes and offsets
+   stay 32-bit: under 4 GiB)"
+  [entries]
+  (let [sorted (vec (sort-by :name entries))]
+    (loop [i 0 locals [] centrals [] off 0]
+      (if (= i (count sorted))
+        (let [cd (b/join-bytes centrals) n (count locals) cd-off off z64-off (+ off (count cd))]
+          (b/join-bytes (concat locals
+                                [cd
+                                 (u32 101075792) (u64 44) (u16 45) (u16 45) (u32 0) (u32 0) (u64 n) (u64 n)
+                                 (u64 (count cd)) (u64 cd-off)
+                                 (u32 117853008) (u32 0) (u64 z64-off) (u32 1)
+                                 (u32 101010256) (u16 0) (u16 0) (u16 65535) (u16 65535) (u32 (count cd))
+                                 (u32 cd-off) (u16 0)])))
+        (let [e (nth sorted i) nm (:name e) d (or (:bytes e) "") crc (jar/crc32 d) sz (count d)
+              rec (b/join-bytes [(u32 67324752) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0) (u32 crc) (u32 sz) (u32 sz)
+                                 (u16 (count nm)) (u16 0) nm d])]
+          (recur (inc i) (conj locals rec)
+                 (conj centrals (b/join-bytes [(u32 33639248) (u16 45) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0)
+                                               (u32 crc) (u32 sz) (u32 sz) (u16 (count nm)) (u16 0) (u16 0) (u16 0)
+                                               (u16 0) (u32 0) (u32 off) nm]))
+                 (+ off (count rec))))))))
+
+(defn- pack-tree! [root lst out]
+  (let [t0 (now)
+        paths (vec (remove #(= % "") (str/split-lines (read-bytes lst))))
+        ents (mapv (fn [p] {:name p :bytes (read-bytes (str root "/" p))}) paths)
+        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:records" "vs.image" {:vs #{}})
+                                    :image {:tree "records" :files (count paths)}))
+        t1 (now)
+        zip (zip64-store (cons {:name "META-INF/vs/caps.edn" :bytes caps} ents))
+        t2 (now)]
+    (write-bytes! out zip 0)
+    (let [t3 (now)]
+      (println (str "IMAGE-JAR pack-tree: " out " · entries " (inc (count ents)) " · bytes " (count zip) " · read "
+                    (- t1 t0) " ms · pack " (- t2 t1) " ms · write " (- t3 t2) " ms · total " (- t3 t0) " ms")))))
+
+(defn- u64-at [s p] (+ (b/u32-at s p) (* 4294967296 (b/u32-at s (+ p 4)))))
+
+(defn- extract-tree! [p dir]
+  (let [t0 (now)
+        bs (read-bytes p)
+        n (count bs)
+        z64 (= (b/u16-at bs (- n 12)) 65535)
+        zo (when z64 (u64-at bs (- n 22 20 -8)))
+        nents (if z64 (u64-at bs (+ zo 32)) (b/u16-at bs (- n 12)))
+        cd-off (if z64 (u64-at bs (+ zo 48)) (b/u32-at bs (- n 6)))
+        made (atom #{dir})
+        t1 (now)]
+    (loop [i 0 q cd-off]
+      (when (< i nents)
+        (let [size (b/u32-at bs (+ q 20)) nl (b/u16-at bs (+ q 28)) xl (b/u16-at bs (+ q 30)) cl (b/u16-at bs (+ q 32))
+              off (b/u32-at bs (+ q 42)) nam (subs bs (+ q 46) (+ q 46 nl))
+              data (+ off 30 (b/u16-at bs (+ off 26)) (b/u16-at bs (+ off 28)))
+              f (str dir "/" nam)]
+          (when (not= (b/u16-at bs (+ q 10)) 0) (throw (ex-info (str nam " is not STORE") {})))
+          (mkdirs! made (parent f))
+          (write-bytes! f (subs bs data (+ data size)) 0)
+          (recur (inc i) (+ q 46 nl xl cl)))))
+    (let [t2 (now)]
+      (println (str "IMAGE-JAR extract-tree: " nents " entries (zip64 " z64 ") into " dir " · read + end records "
+                    (- t1 t0) " ms · walk + write " (- t2 t1) " ms · total " (- t2 t0) " ms")))))
+
 (defn- run [a]
   (let [v (first a) r (vec (rest a))]
     (cond
@@ -193,6 +265,8 @@
       (and (= v "extract") (= 2 (count r))) (do (apply extract! r) 0)
       (and (= v "rewrite") (>= (count r) 4) (even? (count r))) (do (rewrite! (r 0) (r 1) (drop 2 r)) 0)
       (and (= v "append") (>= (count r) 3) (odd? (count r))) (do (append! (r 0) (rest r)) 0)
+      (and (= v "pack-tree") (= 3 (count r))) (do (apply pack-tree! r) 0)
+      (and (= v "extract-tree") (= 2 (count r))) (do (apply extract-tree! r) 0)
       :else (do (println "usage: image-jar write|read|verify|extract|rewrite|append … (see the ns doc)") 2))))
 
 (System/exit (try (run (vec *command-line-args*))
