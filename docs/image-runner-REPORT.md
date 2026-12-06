@@ -7,7 +7,7 @@ path was the writing session's), backgrounded with a log under `~/workspace/imag
 judged by its own result lines. Every measurement names the load average at its start. Every claim is
 tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry their basis. Times ET.*
 
-*Status: COMPLETE, updated 2026-12-06 13:55 ET — AArch64 clang.wasm compiles the 60 records to Mach-O arm64 at 83 ms/record (§2l-aa64); 13:50 ET — **blocker 4 SOLVED in scratch: a fresh boot calls the new bodies `1` and `[1 true true false]` (§2m)**, §2k corrected; 13:06 ET — JIT bake-off and cross-compile leg (§2l); 11:50 ET — quiet-box matrix, browser, wasmer/wazero, M2 (§2j); 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
+*Status: COMPLETE, updated 2026-12-06 15:15 ET — static whole-program merge of core's records (§2n): with every call direct, a record-built char-count runs at the linked speed (78–82 vs 83–142 ns/call); with only record-to-record calls direct it stays at 5.5 µs/call, the var-routed `u.d<N>` calls into the image are the cost; 13:55 ET — AArch64 clang.wasm compiles the 60 records to Mach-O arm64 at 83 ms/record (§2l-aa64); 13:50 ET — **blocker 4 SOLVED in scratch: a fresh boot calls the new bodies `1` and `[1 true true false]` (§2m)**, §2k corrected; 13:06 ET — JIT bake-off and cross-compile leg (§2l); 11:50 ET — quiet-box matrix, browser, wasmer/wazero, M2 (§2j); 11:40 ET — native u1 build + its bind-before-_start finding (§2e), lazy boot index/walk/Node numbers (§2f), workerd M0 + M1 (§7), JVM and wasmtime first answers (§2g, §2h), native u1 boot with a correction of my 11:18 entry (§2e); 10:50 ET — unit-1 prototype, boot breakdown and the endive name finding in §2a–§2c; earlier the same day (10:40 ET): this pass measured S4 (§4), the REPL / `-e` baseline and the record boot on three of six backends (§5 "Six backends"), and re-ran the delta per-change release on a quiet box (§9). Earlier: COMPLETE 2026-12-05 23:38 ET (final pass: §3, §9, §10, §11 and the answers index below written from the legs' banked numbers; nothing new measured in the final pass). The 16:24 ET heavy hold is over; the lane was re-seated on a
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
@@ -355,6 +355,46 @@ Consequence for the VS-dev-loop proof: **a new core body being *called* is NOT V
 **Where each fix belongs (producer, not yet made):** (1) and (2) belong in the record loader every host shares (`vs-embed.c`, `vs-boot.c`, `node_records.mjs`): read the manifest's name and arity columns and do what THE SESSION does at compile time. (3) belongs in the session's record writer (`boot.vs ses_wrec`): emit leaves as `l.<bytes>` imports, as core's records already do, so a delta record is position-independent. This is a `src/` change, so it is John's to land.
 
 **Command:** `sh run-heavy.sh logs/b4-all6.log bash work/b4/all5.sh` (scripts `docs/image-runner/b4/{b4.sh,all5.sh}`; embedder `cc -O2 -w -I$API/include -o vs-embed-b4 vs-embed.c bench.c mesh.c $API/lib/libwasmtime.a -lpthread -ldl -lm` with `API=~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api`). Provenance: the earlier failures are logs/b4-all4.log (ClassCastException, before arity) and logs/b4-all5.log (`E … -`, before relocation). They were two different failures, each fixed and re-run, not one failure seen twice.
+
+### 2n. Static whole-program merge of core's records (John 1:14 PM ET) — 2026-12-06 13:53–14:44 ET, busy box (load1 6–27)
+
+**Tools (binaryen 120, `sudo apt-get install -y binaryen`, John's authorization).** Scripts are in `docs/image-runner/merge/`.
+- `mkmerge.py` rewrites each core fn record. A record calls another by name: `global.get $l.<callee>` then `call $u.d<N>` (the var-routed DIRECT/redef-N member).
+  - When the callee is a record of the set whose `$entry` takes exactly N i32s, the pair becomes a direct `call` of that record's entry. wasm-merge resolves it as the import `r<j>.e<j>`.
+  - With `IMGFNS=u1fns.json` (`imgfns.py`: the image's symtab rows, kinds 1 and 3, with all-i32 types), a call to a name the image itself defines becomes a direct call of the image's member `f<i>`. That is the import `c.f<i>`, which the loader already resolves (`img_export`).
+- `mkshim.py` gives wasm-merge one shim module per host module (`env r h u k l c`). Without it every record keeps its own `env.memory`, and wasmtime refuses the module (`memories count exceeds limit of 100`, VERIFIED).
+- `merge.sh` then runs wasm-merge `--rename-export-conflicts`, drops the shims' `_h` suffix and their exports, runs `wasm-opt --all-features -O3` (exceptions, threads, shared memory), and checks the result with `wasmtime compile`.
+
+| set | records | direct record→record sites | direct record→image sites | var-routed kept | wasm-merge | wasm-opt -O3 | bytes in → merged → -O3 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S4 closure (`s4.manifest`) | 396 | 1,601 | — | 5,845 | 2.9 s | 0.42 s | 836,272 → 626,396 → 576,084 |
+| S4 closure, image-direct | 396 | 1,601 | 5,213 | 632 | 3.1 s | 0.35 s | 849,701 → 644,537 → 563,047 |
+| all core | 3,205 of 3,212 (7 are forms) | 7,274 | — | 26,162 | 80.4 s | 1.95 s | 3,633,783 → 1,957,203 → 1,739,186 |
+| all core, image-direct | 3,205 | 7,274 | 23,682 | 2,480 | 94.2 s | 1.32 s | 3,713,154 → 2,057,248 → 1,707,891 |
+
+All four wasmtime-compile cleanly: core -O3 is a 9.3–9.6 MB cwasm in 0.5–0.8 s. Logs: `merge-s4.log`, `merge-core.log`, `merge-img.log` (copies `*.log.txt` beside the scripts). VERIFIED.
+
+**S4 measurement.** In one boot of the u1 image on the wasmtime embedder (core's 3,212 records plus the merged modules, loaded from one manifest; 3,217 loaded, 0 refused), a one-function wasm driver loop calls `vs.core/char-count("hello, records")` 500,000 times, 5 repetitions. That is S4's `r-count` path, with no host call per iteration. Embedder hook: `VS_SPIKE_BENCH`, patch `vs-embed-s4bench.patch`. Every arm answers the same word, 22484800.
+
+| arm | what runs | ns/call, 5 reps |
+| --- | --- | --- |
+| linked | the image's own member `f13846` | 121.5 · 142.5 · 107.8 · 95.8 · 83.1 |
+| records-dev | core's own record, every callee var-routed (`u.d<N>`) | 7,680 · 8,185 · 7,063 · 8,597 · 6,701 |
+| records-static (record→record direct), raw | merged core | 6,601 · 5,706 · 5,524 · 5,440 · 7,422 |
+| records-static, -O3 | merged core | 6,605 · 5,574 · 5,738 · 5,735 · 5,533 |
+| records-static, -O3, S4 closure only | 396-record merge | 5,524 · 5,766 · 5,807 · 5,681 · 5,507 |
+| **records-static + image-direct, raw** | every resolvable call direct | **84.5 · 81.4 · 81.5 · 79.5 · 78.8** |
+| **records-static + image-direct, -O3** | the same, -O3 | **81.8 · 78.7 · 77.2 · 78.7 · 81.2** |
+
+Log `logs/merge-s4bench2.log`: HEAVY-START 14:43:19 ET, load1 9.76; foreign wasmtime jobs were running. An earlier 2,000,000-call run at 14:14 ET (load1 10.95) read linked 74.9–78.9, records-dev 5,554–5,795, records-static -O3 5,445–5,673. Its output file was overwritten by the second run, so those numbers are quoted from the live output: NOT VERIFIED by a kept log.
+
+**What it says.**
+- **The cost of not linking is the var-routed call, not the separate modules.** Merging the records and making record→record calls direct changes nothing for char-count: 5.5 µs → 5.5 µs. Its hot callees (`rt-text?`, `rt-text-count`, `rt-bin?`, `prog-h-struct-call`) are image members, not records, and each `u.d<N>` call through the Var costs about 1.1 µs.
+- **With those calls direct as well, the record-built module runs at the linked image's speed:** 77–82 vs 83–142 ns/call. That is about 70× faster than records-dev.
+- **-O3 adds little on top:** about 2 % here, while cutting the module 17 %.
+- **For the dev loop this means:** a released image should bind its records' calls to direct calls, by a static merge or the linker. Redefinable var-routed calls belong only to what the developer is editing.
+
+**ModC + clang native of the merged module:** queued behind the delta-release worker's jobs, which have priority on heavy.lock (`native.sh`; the C goes to the root disk). NOT YET RUN.
 
 ### 2e. Native u1 build and boot (2026-12-06 10:51–11:30 ET) — CORRECTED at 11:29 ET
 
