@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/await-for
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:7a3a4ef51160d0769b1483dba77d18cc0f4df5438dd8151d912b06467b88deaf 38
+module value value.wasm sha256:b10e907affaedc7c879683e2f2cb66e3862cbd03eb92d6cf2cb2a17cd23320ef 494 kind=2
+module meta meta.wasm sha256:667187bda3100e119391f4580c5772cff6510c2b7034e28889a71555848bc1de 486 kind=0
+leaf value 0 "cohost.core/await-for"
+leaf value 1 "await-for"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/await-for"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

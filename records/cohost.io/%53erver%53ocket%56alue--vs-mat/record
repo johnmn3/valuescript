@@ -1,0 +1,16 @@
+vs-record 1
+name cohost.io/ServerSocketValue--vs-mat
+source vendor/cohost/src/cohost/io.cljc
+span sha256:513dad2a95b27df205d682f090337cee4d998de8e4e7ee4a0d58f769e08a9ff4 147
+order 1000000
+module fn fn.wasm sha256:a8b9cf924c824687d2d827e96a70e4f3aa3b4550cb469619dc4ce55153120170 659 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.io/ServerSocketValue"
+leaf fn 2 "\x02:kind"
+leaf fn 3 "vs.core/rt-struct-get"
+leaf fn 4 "\x02:state"
+leaf fn 5 "\x02:under"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "vs.core/rt-typed-t"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

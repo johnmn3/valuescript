@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/-equals
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:45dbef2513cc9b8c661f5c8b2f446222e4f4bd6735b9e17cb2fcbfefc421bdfa 25
+module value value.wasm sha256:97d8d3c49f340115d0e2e97f4d4764296ed97d166174efda1b14d6f252d5ef4d 506 kind=2
+module meta meta.wasm sha256:9f996bfd9156c9befed00019712bbffb27551e94fef22c905e1a23e360cffe2d 484 kind=0
+leaf value 0 "cohost.shim/-equals"
+leaf value 1 "cohost.shim/Util-equals"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-equals"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

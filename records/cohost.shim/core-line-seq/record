@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/core-line-seq
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
+module meta meta.wasm sha256:85b4b25bb0614c0554822deb58245f930415ba6256c38ecdfae452984bc81a7b 493 kind=0
+module fn fn.wasm sha256:9c5851d8967a2c99cc7f490e87276040f047c3adf30ea906b1ef8070f3423fc6 607 kind=1 arity=65
+leaf meta 0 "cohost.shim/core-line-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/as-reader"
+leaf fn 1 "identity"
+leaf fn 2 "clo-fa1562c20125981f"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

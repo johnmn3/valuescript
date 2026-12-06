@@ -1,0 +1,7 @@
+vs-record 1
+name clo-e511dfb5c799ce05
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:16ada7033eb7379c67072e995f68522e250dcb25fdc24dc165e502112f194fb0 48
+module clo-e511dfb5c799ce05 clo-e511dfb5c799ce05.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 cid=clo-e511dfb5c799ce05 capc=0 argc=0 arity=64
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

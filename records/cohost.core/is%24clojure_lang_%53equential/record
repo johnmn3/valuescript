@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.core/is$clojure_lang_Sequential
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:76097e3b09b72b9aed1574a73570b8ed821c3311cced55de19219d8b74e7ac8c 102
+module meta meta.wasm sha256:36a1f92c8b6e823f39ac94e649204c0b16c630f5d98d7c6fb7b4d75d78f668f0 506 kind=0
+module fn fn.wasm sha256:5443eff03f2d9f9751fbf37d547983d5cc0abc39f35d9683b2fc80327a713e8d 485 kind=1 arity=65
+leaf meta 0 "cohost.core/is$clojure_lang_Sequential"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01clojure.lang.Sequential"
+leaf fn 1 "cohost.shim/instance-of?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

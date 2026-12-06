@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/-intValue
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4272ccd1e07ff4327a4d70df711aa22441cf19a8cf1010bcf353f17e02230c67 26
+module value value.wasm sha256:697e9725063a08b78897e07ad15a678f12ed78d7e83c89d431bc74aa2b3a1e75 507 kind=2
+module meta meta.wasm sha256:4fdf51e6869ebb5c61383600a05fbd2f9414ae1f5400ad781cae5d3e57df4115 486 kind=0
+leaf value 0 "cohost.shim/-intValue"
+leaf value 1 "cohost.shim/RT-intCast"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-intValue"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

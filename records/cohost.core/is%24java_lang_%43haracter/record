@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.core/is$java_lang_Character
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f59d85ad3341dd813c0ef04c56bfd59c1be1e48ef166d622a232c881e01ef278 94
+module meta meta.wasm sha256:538d9c81fbe50f4da025d23eb6667abdcad9053a7b42a9dbf25c62ec3971f22d 502 kind=0
+module fn fn.wasm sha256:2e278a68d2f1f8c31865b967a07474cd4bbb29ef0af416af0ec0fb8451d81c00 481 kind=1 arity=65
+leaf meta 0 "cohost.core/is$java_lang_Character"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.Character"
+leaf fn 1 "cohost.shim/instance-of?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

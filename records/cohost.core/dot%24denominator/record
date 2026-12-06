@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.core/dot$denominator
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4e526da9b128dbc226c68e27688381e285013ce99c7ebcfbaae86941b57a31e8 78
+module value value.wasm sha256:ac7f372c1aa162de52e796157ca4015a0dafd41cf04f229d076f6b646f271334 559 kind=2
+module meta meta.wasm sha256:2f6d0944aad2d6d9c02b7830e5e2d53a5d38040aaca5fa63c486c8eb35dcde64 492 kind=0
+leaf value 0 "cohost.core/dot$denominator"
+leaf value 1 "denominator"
+leaf value 2 "cohost.shim/-denominator"
+leaf value 3 "lookup-value"
+leaf value 4 "cohost.shim/dot"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/dot$denominator"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.shim/->Charset
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4b2ab6e94703b39f0996a10ef5390a4f24c4fa4f62c032171a1160db710f4e63 103
+order 1000000
+module fn fn.wasm sha256:c59830ced26f8f8038d5afce609dcf1ce0f409f617b4d79a461e702d0191a12d 599 kind=1 arity=65
+leaf fn 0 "cohost.shim/Charset--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-924302300"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

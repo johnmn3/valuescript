@@ -1,0 +1,11 @@
+vs-record 1
+name clo-53b534c0b4408b24
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:308c83d5cf0c51c9f9a08d387f5746fe00897e8d1626fd0561ae33ed3058e621 82
+module clo-53b534c0b4408b24 clo-53b534c0b4408b24.wasm sha256:cd7a491674e5c8f24451ae319e755c25a4558290ea9a9190d21731a35cb4761c 601 kind=1 cid=clo-53b534c0b4408b24 capc=0 argc=2 arity=66
+leaf clo-53b534c0b4408b24 0 "cohost.shim/Math-floorDiv"
+leaf clo-53b534c0b4408b24 1 "lookup-value"
+leaf clo-53b534c0b4408b24 2 "vs.core/num-mul"
+leaf clo-53b534c0b4408b24 3 "vs.core/num-sub"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

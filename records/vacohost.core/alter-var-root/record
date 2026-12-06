@@ -1,0 +1,28 @@
+vs-record 1
+name vacohost.core/alter-var-root
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8d9354d31c5cf26df043b92a993aca1eba0ae80340d905aa609b6b46b0f2298e 243
+module meta meta.wasm sha256:38e2bbd9d557cf208558ed338037d5c7e9e7bcc37f6156b97e2fecc8437f4364 924 kind=0
+leaf meta 0 "cohost.core/alter-var-root"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01alter-var-root"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01args"
+leaf meta 13 "list"
+leaf meta 14 "\x02:doc"
+leaf meta 15 "Atomically alters the root binding of var v by applying f to its\x0a  current value plus any args"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "\x02:static"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

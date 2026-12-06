@@ -1,0 +1,23 @@
+vs-record 1
+name cohost.shim/-repeat
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bc04bc715aa1accb00fed6b9b02e740ca561d672d41fb8d895c5ea3334352ac2 217
+module meta meta.wasm sha256:7e03305cf8495f50290f6b707379d7ad724a3b613e57e153f4b46c463e264b5b 487 kind=0
+module fn fn.wasm sha256:2e2356a304eca2a60b1672e2977634219147bdf17e77743e20f5258d44b50d4c 1264 kind=1 arity=66
+leaf meta 0 "cohost.shim/-repeat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.NullPointerException"
+leaf fn 1 ""
+leaf fn 2 "cohost.adapter/ex*"
+leaf fn 3 "throw-error"
+leaf fn 4 "\x01java.lang.IllegalArgumentException"
+leaf fn 5 "count is negative: "
+leaf fn 6 "str"
+leaf fn 7 "lookup-value"
+leaf fn 8 "repeat"
+leaf fn 9 "apply"
+leaf fn 10 "vs.core/num-neg?"
+inline cohost.shim/nn
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

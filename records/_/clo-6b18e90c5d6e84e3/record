@@ -1,0 +1,7 @@
+vs-record 1
+name clo-6b18e90c5d6e84e3
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5933a485c219b610a67b733a12199e31b83411a48f693ecabb96b92d904cafc0 478
+module clo-6b18e90c5d6e84e3 clo-6b18e90c5d6e84e3.wasm sha256:21604588c8e91e569e00b928d1813c256bc82b7ea60b115400fd73daea2c8e73 517 kind=1 cid=clo-6b18e90c5d6e84e3 capc=2 argc=1 arity=67
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

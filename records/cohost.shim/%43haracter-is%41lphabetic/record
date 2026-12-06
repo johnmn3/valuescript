@@ -1,0 +1,24 @@
+vs-record 1
+name cohost.shim/Character-isAlphabetic
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:d46db35fcbbd6f492439b21100eb655fa3faad4edb7ce724199deb1bc5a03328 130
+module value value.wasm sha256:79f1653581cf7d304dcae60831734afbad72d7751bea08cee4e374965bc746b9 750 kind=2
+module meta meta.wasm sha256:bc940fc64b88f99e6612e489c70c759dde252e8e0ef408174209d8a91e6f1df6 499 kind=0
+leaf value 0 "cohost.shim/Character-isAlphabetic"
+leaf value 1 "clo-94a70faf0edaefef"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "\x02:java-statics"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "get"
+leaf value 8 "\x01Character\x00isAlphabetic"
+leaf value 9 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Character-isAlphabetic"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/code-of
+inline cohost.shim/jstatic
+inline cohost.unicode-ranges/in-ranges?
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

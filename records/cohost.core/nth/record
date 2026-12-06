@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/nth
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:6a95017e4bc99a4667075d7886dabba8e1ba871794931109a8a5121fae1b9464 26
+module value value.wasm sha256:50da6ab899966576844a9e7a635a8c5302df4e9110a3cc925cf9b61198b5fb07 482 kind=2
+module meta meta.wasm sha256:590c9ff631b17333bc6909ae4e74597a6d74a10e2afa70c0b85b9a7c3cb6046a 480 kind=0
+leaf value 0 "cohost.core/nth"
+leaf value 1 "nth"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/nth"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

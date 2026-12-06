@@ -1,0 +1,12 @@
+vs-record 1
+name clo-c24143395f858996
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:81a3d4ff875a73865005d90de1992340c43ee0f8583c8dc83c4c852e15bc8818 389
+module clo-c24143395f858996 clo-c24143395f858996.wasm sha256:b7830222bb214d70e198fa438c72f41e55e60984bfd91f3f936fb2f7d37ae21b 793 kind=1 cid=clo-c24143395f858996 capc=1 argc=1 arity=66
+leaf clo-c24143395f858996 0 "java.lang.Throwable"
+leaf clo-c24143395f858996 1 "vs.core/prog-h-catch?"
+leaf clo-c24143395f858996 2 "\x01java.util.concurrent.TimeoutException"
+leaf clo-c24143395f858996 3 "cohost.shim/catches?"
+leaf clo-c24143395f858996 4 "throw-error"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-58395f0fe47dbe12
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-58395f0fe47dbe12 clo-58395f0fe47dbe12.wasm sha256:7ffa64291a66a433bb93edad289cbbeccbbd786b73c0c9e9551e1c002c43c34e 791 kind=1 cid=clo-58395f0fe47dbe12 capc=0 argc=2 arity=66
+leaf clo-58395f0fe47dbe12 0 "*ns*"
+leaf clo-58395f0fe47dbe12 1 "vs.core/prog-h-load-ns"
+leaf clo-58395f0fe47dbe12 2 "vs.core/rt-ns-cur"
+leaf clo-58395f0fe47dbe12 3 "vs.core/rt-var-of-root"
+leaf clo-58395f0fe47dbe12 4 "the-ns"
+leaf clo-58395f0fe47dbe12 5 "hash-map"
+leaf clo-58395f0fe47dbe12 6 "push-thread-bindings"
+leaf clo-58395f0fe47dbe12 7 "clo-7008ec03db2ea435"
+leaf clo-58395f0fe47dbe12 8 "clo-162e40408396c845"
+leaf clo-58395f0fe47dbe12 9 "try-runtime"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

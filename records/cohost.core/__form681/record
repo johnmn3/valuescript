@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.core/__form681
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:f618c8031da95dedffb29b7a1a9f7407e4ee031fff09e9406fae5d1ccee881eb 754
+module meta meta.wasm sha256:8ae38f4ba284745f35830b30f3928e6715d2289b24a7bdc501a2a80a78c0643c 1402 kind=0
+leaf meta 0 "cohost.core/*compiler-options*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x01vacohost.core/merge"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "make-variadic-fn"
+leaf meta 5 "cons"
+leaf meta 6 "make-arity-fn"
+leaf meta 7 "\x02:added"
+leaf meta 8 "1.4"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "A map of keys to options.\x0a  Note, when binding dynamically make sure to merge with previous value.\x0a  Supported options:\x0a  :elide-meta - a collection of metadata keys to elide during compilation.\x0a  :disable-locals-clearing - set to true to disable clearing, useful for using a debugger\x0a  :direct-linking - set to true to use direct static invocation of functions, rather than vars\x0a    Note that call sites compiled with direct linking will not be affected by var redefinition.\x0a    Use ^:redef (or ^:dynamic) on a var to prevent direct linking and allow redefinition.\x0a  See https://clojure.org/reference/compilation for more information."
+leaf meta 12 "cohost.core/assoc"
+leaf meta 13 "seq-rest"
+leaf meta 14 "\x01vacohost.core/alter-meta!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-1bf94fa237e56fb8
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-1bf94fa237e56fb8 clo-1bf94fa237e56fb8.wasm sha256:ec37d31c5ebaafc6e93de9ff3ee32f06d5c43259ec276417f387b92874ee3bf6 472 kind=1 cid=clo-1bf94fa237e56fb8 capc=0 argc=2 arity=66
+leaf clo-1bf94fa237e56fb8 0 "alter-var-root"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -7,6 +7,7 @@
 # Inputs come from Track B's fixture cache (src/engine/endive-jit-teavm/test/fixtures.vs builds it):
 #   EJT_FIXTURE_CACHE (default $HOME/.cache/ejt-track-b): the pinned jars (dl/<sha>), classes-<key>/, wasi-sdk-<key>/
 #   EJT_M2 (default $HOME/.m2/repository): a Maven-layout mirror of the pinned jars, as fixtures.vs reads it
+#   SISTER_CP: more jars (colon-separated) the program is compiled against and TeaVM reads (seat.sh: the served classes)
 set -eu
 MAIN=$1; SRC=$(cd "$2" && pwd); OUT=$(cd "$(dirname "$3")" && pwd)/$(basename "$3")
 HERE=$(cd "$(dirname "$0")" && pwd); EJT=$(cd "$HERE/../endive-jit-teavm" && pwd)
@@ -30,10 +31,10 @@ W=$(mktemp -d "${TMPDIR:-/tmp}/sister-c.XXXXXX")
 if [ "${SISTER_KEEP:-}" = 1 ]; then echo "build.sh: keeping $W"; else trap 'rm -rf "$W"' EXIT; fi
 say "javac patches + $MAIN"
 $JC -d "$W/spatch" -cp "$TCP" $(find "$HERE/patches" -name '*.java')
-$JC -d "$W/app" -cp "$W/spatch:$TCP" $(find "$SRC" -name '*.java')
+$JC -d "$W/app" -cp "$W/spatch:$TCP${SISTER_CP:+:$SISTER_CP}" $(find "$SRC" -name '*.java')
 say "TeaVM C generation"
 $JC -d "$W/driver" -cp "$TCP" "$HERE"/driver/sister/*.java
-$J -Xmx3g -cp "$CLS/overlay:$CLS/tpatch-gc:$W/spatch:$CLS/tpatch:$TCP:$W/driver:$W/app" sister.Build "$MAIN" "$W/c" 2
+$J -Xmx3g -cp "$CLS/overlay:$CLS/tpatch-gc:$W/spatch:$CLS/tpatch:$TCP${SISTER_CP:+:$SISTER_CP}:$W/driver:$W/app" sister.Build "$MAIN" "$W/c" 2
 cp "$W/c/reachable.txt" "${OUT%.wasm}.reachable.txt"
 cp "$HERE/c/vsbridge.h" "$W/c/"
 say "clang (wasi-sdk) -> $OUT"

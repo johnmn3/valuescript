@@ -1,0 +1,11 @@
+vs-record 1
+name clo-38dbcd0d93e5a473
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:9b722a820c6baa6664a09cd2f6ce04fdb6cc15ec1036564d1295537eee9b3b37 176
+module clo-38dbcd0d93e5a473 clo-38dbcd0d93e5a473.wasm sha256:0eed12ac4970acf8def58a877af7825e82bb04e0a465e06874dea360b0520c63 512 kind=1 cid=clo-38dbcd0d93e5a473 capc=0 argc=1 arity=65
+leaf clo-38dbcd0d93e5a473 0 "\x02:path"
+leaf clo-38dbcd0d93e5a473 1 "get"
+leaf clo-38dbcd0d93e5a473 2 "cohost.shim/file-url-string"
+leaf clo-38dbcd0d93e5a473 3 "cohost.http/new-uri"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

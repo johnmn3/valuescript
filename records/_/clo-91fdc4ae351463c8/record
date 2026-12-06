@@ -1,0 +1,15 @@
+vs-record 1
+name clo-91fdc4ae351463c8
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:c08d4086c3775d02be3915c0cfa4b8780bfcde09743e252038b2123d98796e65 340
+module clo-91fdc4ae351463c8 clo-91fdc4ae351463c8.wasm sha256:0eb0fbd33c6170b0b4e4ceb4b63a961aec8cc6a7b247f557c7e9154f9b9c68f0 619 kind=1 cid=clo-91fdc4ae351463c8 capc=0 argc=0 arity=64
+leaf clo-91fdc4ae351463c8 0 "\x02:next-id"
+leaf clo-91fdc4ae351463c8 1 "\x02:by-handle"
+leaf clo-91fdc4ae351463c8 2 "\x02:send-executor"
+leaf clo-91fdc4ae351463c8 3 "\x02:send-off-executor"
+leaf clo-91fdc4ae351463c8 4 "\x02:shutdown"
+leaf clo-91fdc4ae351463c8 5 "vs.core/rt-kvmap-own"
+leaf clo-91fdc4ae351463c8 6 "zipmap"
+leaf clo-91fdc4ae351463c8 7 "atom"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,23 @@
+vs-record 1
+name clo-c22d17282b582450
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-c22d17282b582450 clo-c22d17282b582450.wasm sha256:923da6e428708039961c3fc834c980f27be892499e85d8994ac70939935d759b 1056 kind=1 cid=clo-c22d17282b582450 capc=0 argc=3 arity=67
+leaf clo-c22d17282b582450 0 "seq?"
+leaf clo-c22d17282b582450 1 "seq-to-map-for-destructuring"
+leaf clo-c22d17282b582450 2 "\x02:only"
+leaf clo-c22d17282b582450 3 "get"
+leaf clo-c22d17282b582450 4 "\x02:exclude"
+leaf clo-c22d17282b582450 5 "\x02:rename"
+leaf clo-c22d17282b582450 6 "*ns*"
+leaf clo-c22d17282b582450 7 "vs.core/prog-h-load-ns"
+leaf clo-c22d17282b582450 8 "vs.core/rt-ns-cur"
+leaf clo-c22d17282b582450 9 "vs.core/rt-var-of-root"
+leaf clo-c22d17282b582450 10 "the-ns"
+leaf clo-c22d17282b582450 11 "hash-map"
+leaf clo-c22d17282b582450 12 "push-thread-bindings"
+leaf clo-c22d17282b582450 13 "clo-7008ec03db2ea435"
+leaf clo-c22d17282b582450 14 "clo-162e40408396c845"
+leaf clo-c22d17282b582450 15 "try-runtime"
+layout value collection
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

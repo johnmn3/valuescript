@@ -77,9 +77,36 @@ compile on the default core, every real app (compojure, selmer, instaparse defin
   across the setjmp try (CodeGenerator), synchronized methods without their monitor (`driver/sister/SyncMethods`), an
   interrupted wait not retaking its monitor and timed-out waiters swallowing a later notify (TObject), a stale
   `Fiber.exception` rethrown on the next resume, null `getenv`, missing `System.exit`, empty `Runtime.exit`, null
-  thread names. These patches are the sister's own; Track B's overlay does not carry them. The route from a VS program
-  to the sister is NOT wired yet: cohost's VS adapter leaves `:native-ctor`/`:native-static` nil, so a Java call
-  outside the shims ends at "not available on this host" (shim.cljc).
+  thread names. These patches are the sister's own; Track B's overlay does not carry them. java.nio.channels (Selector,
+  SelectionKey, ServerSocketChannel, SocketChannel, the channel interfaces and exceptions, SelectorProvider) is the
+  sister's too, over the net family: a select parks its fiber on the pending accept/read rids and the selector's wakeup
+  rid (TVsBridge.awaitAny, one local rid through the await every socket wait takes). The probe passes 18/18 with it
+  (MEASURED 2026-12-05 1:35–1:37 PM ET, `.work/sis/probe/nio7.log`: a selector serves two channel clients; wakeup ends a
+  parked select in 20 ms). Two TeaVM C-target defects met on the way: (1) a lambda's captured ServerSocketChannel
+  and the channel its accept returned shared one C local (`teavm_local_4 = accept(teavm_local_9)` overwrote the
+  capture), so the loop's next accept ran on a SocketChannel — traps "uninitialized element" / "indirect call type
+  mismatch". FIXED at the producer 2026-12-05: not the register allocator but its input — CoroutineTransformation's
+  irreducible-graph split (0.14.1) dropped a copied block's phi incomings from the other copied blocks, leaving the
+  copied loop header's `@537 := phi` (the capture) and `@536 := phi` (the key iterator) with no incomings, so nothing
+  tied them to the value they carry. The sister patches the class with TeaVM master's fix (the copies keep their
+  incomings from copies; and master's entry-block liveness index), `patches/core/org/teavm/backend/lowlevel/transform/`;
+  the probe accepts on the capture itself (`ssc.accept()` in the loop) and passes 18/18 (MEASURED 2026-12-05,
+  `.work/sis/probe/nio10.log`; the lambda's IR holds 0 empty phis, `nio9.log`). (2) after inlining, a coroutine split
+  merged an int loop variable with an object one (Selector.c: int assigned to `void*`, a clang error), so awaitAny
+  keeps no local across its park; TeaVM master's coroutine pass also carries a precise type inference for the
+  variables a split saves, not backported (it needs master's BaseTypeInference), so (2) stays sidestepped.
+  The route from a VS program to the sister is wired: `src/engine/sister-c/seat.sh <classes.txt> <out.wasm> <jars…>`
+  builds a seat (GenSeat reads the listed classes' public members by reflection and writes their dispatch, and per
+  class a VS namespace that registers it with vs.interop: the constructor and each instance method a call of the
+  seat, each static method a var), and `vs.cohost.sister` starts the seat (`VS_SISTER`, `VS_SISTER_CMD`) and carries a
+  program's `(C. …)`, `(.m x …)` and `C/m …` over one loopback connection — strings, numbers, booleans, chars and nil by
+  value, a seat object as a handle, a seat exception rethrown as its class — and fills cohost's adapter
+  `:native-ctor`/`:native-static`/`:native-method`. The front finds the generated classes through `VS_JAVA_ROOTS`.
+  MEASURED 2026-12-05 7:24 PM ET (`docs/receipts/2026-12-05-k6/sister-route.txt`, `test/hosts/sister/seat_route.vs`
+  over commons-io 2.20.0): six ROUTE lines pass — a constructor's seat object, overloads chosen by their arguments,
+  `str` of a seat object, two static methods, a call no overload takes thrown as IllegalArgumentException.
+  Labeled distances: one call at a time; handles live until the program ends; static fields are not generated; a JDK
+  class stays the shims' (GenSeat reads members from the JVM it runs on, newer than TeaVM's classlib).
 
 ## 6. usermanager-example, the proving app (inventory measured on the JVM: `receipts/…/usermanager/`)
 - seancorfield/usermanager-example `HEAD` (3554bd6) needs Clojure 1.13.0-alpha10 (`:excess` destructuring,

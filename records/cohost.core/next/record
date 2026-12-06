@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/next
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5bdf19affd6becd7f6733b34ec075f15b0e7e127b6d9cf56e1323e5094e48cde 28
+module value value.wasm sha256:5a695fa913dcb798c1a5810de3a4107736aba8d9d3af1804d1637ee703555cf5 484 kind=2
+module meta meta.wasm sha256:3c666ce32c8b553d217a1569d1dff41ac6507ddcac0a2d09186d36aad4cff728 481 kind=0
+leaf value 0 "cohost.core/next"
+leaf value 1 "next"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/next"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

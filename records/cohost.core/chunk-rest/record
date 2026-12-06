@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/chunk-rest
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:be4b632afbb7efe11080495462f97bc62b22be06c9b40ce7065fe9124bceb90c 40
+module value value.wasm sha256:e28246838c30d6f61af20feb5f2ab69cbe2b60baf7a52cc2a0ec7ed65298d58d 496 kind=2
+module meta meta.wasm sha256:4e42e27881bc8bc19e0342ef6500e39d9458f44323995c75d5a2c0a935f4ffb1 487 kind=0
+leaf value 0 "cohost.core/chunk-rest"
+leaf value 1 "chunk-rest"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/chunk-rest"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

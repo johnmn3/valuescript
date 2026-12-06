@@ -1,0 +1,7 @@
+vs-record 1
+name clo-2221afdb813e0e6d
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:ff39fc52d1f5ce2d146057a25ec857d42a04fce9d7e72bea1d62a1081f762b1b 674
+module clo-2221afdb813e0e6d clo-2221afdb813e0e6d.wasm sha256:f81e51528c62791cc574ec3e38955512cf9a9e788526ba0a963c2d9009b906ea 478 kind=1 cid=clo-2221afdb813e0e6d capc=1 argc=1 arity=66
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

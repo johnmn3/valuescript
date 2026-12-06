@@ -1,0 +1,11 @@
+vs-record 1
+name clo-1027f96320b5aa4c
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-1027f96320b5aa4c clo-1027f96320b5aa4c.wasm sha256:89f0ff47bf1fe900e5917dc45bca59464d9f4f68756367dd27089d8a48002643 511 kind=1 cid=clo-1027f96320b5aa4c capc=0 argc=1 arity=65
+leaf clo-1027f96320b5aa4c 0 "assoc"
+leaf clo-1027f96320b5aa4c 1 "lookup-value"
+leaf clo-1027f96320b5aa4c 2 "\x02:macro"
+leaf clo-1027f96320b5aa4c 3 "alter-meta!"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

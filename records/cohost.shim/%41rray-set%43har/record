@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/Array-setChar
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:4e225db388cd003a5e1fa1a9196693da1fe76f189c0b0669f1602d2ce880a003 29
+module value value.wasm sha256:d2d9e08bc69e818d91c8dc7b8a435d5c4a0ea03141aabe53e4488f501ec21203 511 kind=2
+module meta meta.wasm sha256:9b9b514ed66f8eb036e44e7c5ec8252d338c9d5dc8a48a962373c84dea6f97d2 490 kind=0
+leaf value 0 "cohost.shim/Array-setChar"
+leaf value 1 "cohost.shim/Array-set"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Array-setChar"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

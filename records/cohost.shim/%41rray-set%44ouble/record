@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/Array-setDouble
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8bf41cccf86004544cee3c784c3cdaa10987c8624a5f3ea673df3140b76a5c6d 31
+module value value.wasm sha256:860b994bf63c88ef44f1ddaca8254ed46e6f02e933477457aea53923e9e040e5 513 kind=2
+module meta meta.wasm sha256:edbcbd782b502ecc9aa517f7ac1daac5abc42dd714595a4234e295da936a131d 492 kind=0
+leaf value 0 "cohost.shim/Array-setDouble"
+leaf value 1 "cohost.shim/Array-set"
+leaf value 2 "make-fn-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Array-setDouble"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -524,12 +524,15 @@
         :else nil))))
 
 ;; ── Token scan: consume to the next terminator. ─────────────────────
-;; a run-time read (rc-mode set: vs.core's read rows) also ends a token at Clojure's other terminating macro characters,
-;; ( [ { @ ^ ` ~ \ (LispReader.isTerminatingMacro) — `garbage!@` reads garbage! then @ (UP1 finish unit 4, c6413)
+;; an open bracket ( [ { ends every token, as LispReader.isTerminatingMacro ends it: `[parser text &{:as options}]`
+;; (instaparse.core/parse) reads & then a map. MEASURED before (2026-12-05, usermanager on the default core): the
+;; session read `&{:as` as one symbol and failed the prelude with "Unmatched delimiter: }". A run-time read (rc-mode
+;; set: vs.core's read rows) also ends a token at Clojure's other terminating macro characters, @ ^ ` ~ \ —
+;; `garbage!@` reads garbage! then @ (UP1 finish unit 4, c6413)
 (defn vs-token-end? [b rt]
   (or (< b 0) (= b 32) (= b 9) (= b 13) (= b 10) (= b 44)
-      (= b 41) (= b 93) (= b 125) (= b 59) (= b 34)
-      (and rt (or (= b 40) (= b 91) (= b 123) (= b 64) (= b 94) (= b 96) (= b 126) (= b 92)))))
+      (= b 41) (= b 93) (= b 125) (= b 59) (= b 34) (= b 40) (= b 91) (= b 123)
+      (and rt (or (= b 64) (= b 94) (= b 96) (= b 126) (= b 92)))))
 (defn vs-read-token [reader]
   (let [start (cursor-pos reader)
         rt (not (nil? (deref rc-mode)))]

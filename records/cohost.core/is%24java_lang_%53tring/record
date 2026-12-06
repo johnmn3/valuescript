@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.core/is$java_lang_String
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:18b316300948a3f3712a093870f84af6af1d69a6287fd421046093654ed07342 88
+module meta meta.wasm sha256:64ac199c0a8645ecf83ba7c983339d6a646aefeff4c74bba63071cd5e8aad485 499 kind=0
+module fn fn.wasm sha256:0221fcbb9e5a72a729854085ca232079b710af9551b88fdf2788b36f697c9f95 478 kind=1 arity=65
+leaf meta 0 "cohost.core/is$java_lang_String"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01java.lang.String"
+leaf fn 1 "cohost.shim/instance-of?"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

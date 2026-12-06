@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/DateVal--vs-mat
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:534d27b9093ffffd77fce186689b48606dc14fa271c6ed170676fbe7d8d38b6a 114
+order 1000000
+module fn fn.wasm sha256:c0085eda472789ec045e738579a3b1a31e21e576954e5d30a0acc065dca13f46 594 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.shim/DateVal"
+leaf fn 2 "\x02:millis"
+leaf fn 3 "vs.core/rt-struct-get"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.core/rt-typed-t"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a7b42e10ca8bd8d9
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-a7b42e10ca8bd8d9 clo-a7b42e10ca8bd8d9.wasm sha256:5ac50279e3d0394b8ff6c82ef2bfdbb9c61fc31f53e415b71ee57edfb5b63896 439 kind=1 cid=clo-a7b42e10ca8bd8d9 capc=0 argc=1 arity=65
+leaf clo-a7b42e10ca8bd8d9 0 "re-pattern"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

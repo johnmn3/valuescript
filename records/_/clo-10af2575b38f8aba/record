@@ -1,0 +1,14 @@
+vs-record 1
+name clo-10af2575b38f8aba
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:f34830be47f80b1dc7c6700ea6285d484be568ae8e30992514dc955ab16ba9f3 315
+module clo-10af2575b38f8aba clo-10af2575b38f8aba.wasm sha256:601c0157d9b308f7db32d89ffee35b7351e3e570e489ac65fa6c351cea52c95b 789 kind=1 cid=clo-10af2575b38f8aba capc=0 argc=1 arity=65
+leaf clo-10af2575b38f8aba 0 "java.lang.Throwable"
+leaf clo-10af2575b38f8aba 1 "vs.core/prog-h-catch?"
+leaf clo-10af2575b38f8aba 2 "ex-message"
+leaf clo-10af2575b38f8aba 3 "str"
+leaf clo-10af2575b38f8aba 4 "\x01java.sql.SQLException"
+leaf clo-10af2575b38f8aba 5 "cohost.adapter/ex*"
+leaf clo-10af2575b38f8aba 6 "throw-error"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

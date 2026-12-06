@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.core/extends?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:1d7aaefec285cfbd830ced9d73c42322543bafe95d736121c219c2eeaecb71e6 36
+module value value.wasm sha256:501cb514ecdb5d20a4ea659b41df1b88a707e804345c435d87868150aa83f840 492 kind=2
+module meta meta.wasm sha256:bf0dcd5ff2f7e66c09cd568150a6791f8c23ca8bd75e0fcbfd470f51e06d40d6 485 kind=0
+leaf value 0 "cohost.core/extends?"
+leaf value 1 "extends?"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.core/extends?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

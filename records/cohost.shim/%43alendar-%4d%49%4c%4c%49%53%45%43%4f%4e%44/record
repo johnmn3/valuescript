@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.shim/Calendar-MILLISECOND
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:936f7ed73eb9692e899a15e8012fcbcf0fadbb4c973696b8da4c194dbf226315 29
+module value value.wasm sha256:b94b87155f66d193edd5cf3f7b4d9f330f5d294f120df717d5612f5b4ef6a9b1 470 kind=2
+module meta meta.wasm sha256:c3812aec001bbc897d8cac06a702eb8a2f60e892e27efa3dbe9a2eb05ec126ca 497 kind=0
+leaf value 0 "cohost.shim/Calendar-MILLISECOND"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Calendar-MILLISECOND"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

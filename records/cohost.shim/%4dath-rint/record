@@ -1,0 +1,22 @@
+vs-record 1
+name cohost.shim/Math-rint
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:055223a25e4ef05f5a258365cf5c3ffa5c7d4a10f80ff7657d38add27c9b685e 235
+module value value.wasm sha256:654513415bbec696c921320012d567a22c1a1ad763c8507b8902cd495b6f33b4 831 kind=2
+module meta meta.wasm sha256:82e68727e8637cc7f554e94785559e23e3692214ff403d2020922f89397fd89d 486 kind=0
+leaf value 0 "cohost.shim/Math-rint"
+leaf value 1 "clo-4e66204bebcbe487"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "\x02:math"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "get"
+leaf value 8 "\x01rint"
+leaf value 9 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Math-rint"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+inline cohost.shim/math-fn
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

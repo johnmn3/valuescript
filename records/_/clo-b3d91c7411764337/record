@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b3d91c7411764337
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-b3d91c7411764337 clo-b3d91c7411764337.wasm sha256:c9a613ab533ad1827b8c7cb8d8fa05302f246215a96f4ff651df5ba5c246b40d 539 kind=1 cid=clo-b3d91c7411764337 capc=2 argc=0 arity=66
+leaf clo-b3d91c7411764337 0 "\x02:ns-interns"
+leaf clo-b3d91c7411764337 1 "cohost.adapter/cap"
+leaf clo-b3d91c7411764337 2 "get"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

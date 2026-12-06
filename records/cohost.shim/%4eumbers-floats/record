@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/Numbers-floats
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:73e2dfae6ed065acee21263859114cdb650eee03acdc66e5ce5b2cb9a5bf8c98 29
+module value value.wasm sha256:dc9ac6ee4e84255647c709c53be6fe54357ee68b6d3336a2749fd839e91986c2 498 kind=2
+module meta meta.wasm sha256:0137c950bd0ce2ee9d56ad38e7a0876902ca50d28f7a9838b57f138885ec30a8 491 kind=0
+leaf value 0 "cohost.shim/Numbers-floats"
+leaf value 1 "identity"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Numbers-floats"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

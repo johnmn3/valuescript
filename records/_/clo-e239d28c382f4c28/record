@@ -1,0 +1,9 @@
+vs-record 1
+name clo-e239d28c382f4c28
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-e239d28c382f4c28 clo-e239d28c382f4c28.wasm sha256:d76bbbb2e3263b2166c0f2bf30759f09c4e9bc01e586eedfa4b54574ae9604e3 485 kind=1 cid=clo-e239d28c382f4c28 capc=0 argc=0 arity=64
+leaf clo-e239d28c382f4c28 0 "\x02:pop-thread-bindings!"
+leaf clo-e239d28c382f4c28 1 "cohost.adapter/cap"
+layout value
+minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af
