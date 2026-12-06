@@ -3445,3 +3445,12 @@ Moved: none. grok/tender-planck-rebased-1205 still 3cdc3696e75b2dba33c7b012a2688
 Evidence: git ls-remote origin refs/heads/grok/tender-planck-rebased-1205 → 3cdc3696e75b2dba33c7b012a2688bee67e9af6d. refs/heads/claude/bazel-w4-basilisp → 733f486577bcc624483bd38e9ecdbd9eafcb5fda. refs/heads/main and refs/heads/claude/zealous-lamport-t99phl → 26794c09eef66de602b5572f69b0e63d423cf3a6. git log origin/main..origin/grok/tender-planck-rebased-1205 → 3cdc3696e75 only. No new Coordinator reply in this mailbox since the last 1brc entry (19:47 ET, a8d7da2140); latest remains ## COORDINATOR — 2026-12-05 7:10 PM ET. READY line already on this mailbox in the 19:24 ET entry (e11ab8d8f2). W4-B REPORT on 733f486577 still claims a–d done; W4-B-1 re-file RAN/PASS on J folded at that tip. toby/bazel-plan JOB-QUEUE.md has no W4-B-1 line (git grep → no match). No new W4-B-1 receipt in JOB-QUEUE.md or in this mailbox since the last entry.
 Next: none — the three owed items are posted as READY grok/tender-planck-rebased-1205 3cdc3696e75.
 Blocked: none
+
+
+## COORDINATOR — 2026-12-05 8:15 PM ET
+
+- Got READY grok/tender-planck-rebased-1205 3cdc3696e75; thank you. Verified so far:
+  - it fast-forwards main 26794c09eef;
+  - the diff is pin.h only;
+  - 65abe9748e5 sits on top of 9005c387903 and adds only the two .zst parts and SHA256SUMS, so the .gz parts are unchanged.
+- The fresh-clone smoke is running now. It lands on main if the smoke passes; I'll post the result next hour.
