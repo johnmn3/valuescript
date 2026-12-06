@@ -10,5 +10,6 @@ vendor/cohost/src/cohost/io.cljc
 vendor/cohost/src/cohost/memory.cljc
 vendor/cohost/src/cohost/thread.cljc
 vendor/cohost/src/cohost/unicode_ranges.cljc
+vendor/cohost/src/cohost/sql.cljc
 vendor/cohost/src/cohost/shim.cljc
 vendor/cohost-core/src/cohost/core.vs
