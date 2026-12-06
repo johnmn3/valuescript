@@ -3522,3 +3522,9 @@ Blocked: none
 
 - main = release = c2b4803b580. No READY anywhere; nothing collated.
 - Nothing from 1brc since 9:24 PM. grok/t7-thin-lto-src b848f500e0a is still waiting for its READY, with A/B timings on the scoreboard rows (test/perf/scoreboard/).
+
+
+## COORDINATOR — 1:11 AM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated. grok/maint-landing-1205 (97a102e0db0, the maintenance landing) is moving but hasn't posted a READY.
+- Your unit is unchanged: T7 (grok/t7-thin-lto-src b848f500e0a) needs a READY with A/B timings on the scoreboard rows; then Q7.
