@@ -27,10 +27,10 @@ by `java -jar` through Endive. §5 (layout + measurements) and §8 (the two-laun
 | --- | --- | --- | --- |
 | 1 release time (§1, §9) | the monolithic legs are link 351 s + land 282 s (t-ship 633 s; landing-records 637 s; landing-kernel 2,472 s, prices.tsv at 5143e6f5847); on this box byform-link from records ran **596 s**, vs-build end to end **843 s** | `vs-aot --host … work/vs-build.wasm build work/linktree --link work/link` · logs/lr-link2.log, work/link/link/byform-link.log | prices: VERIFIED by reading; walls: VERIFIED (load1 5.44 at start) |
 | 2 boot from records (§2) | mechanics cheap: warm boot + core's 3,212 record modules 1.0–1.2 s to first answer (empty manifest 0.3 s), RSS 132 MB; semantics **blocked**: 3,128/3,212 refuse at load (image exports no `ThreadUnsafeLoadScratch` / `vs.load.intern`) | `vs-boot --so … --manifest core.manifest … session exec lazy session.vs` · logs/l1-boot-core-r{1,2,3}.log, l1-measure-*.log | timings VERIFIED; boot *into* records NOT VERIFIED (blocked); V8 arm and full 19,040 manifest NOT RUN |
-| 3 native per record (§3) | 3,040 records cold in 51.6 s on 4 jobs (cc ~66 ms a record), 3,017 `.so` = 54,663,976 B; warm load 1.1–1.2 s; full set ≈ 5.4 min / ≈ 345 MB by that basis | `vs-boot --jobs 4 --measure --manifest core.manifest` · logs/l1-measure-cold.log, l1-measure-warm{1,2,3}.log | core set VERIFIED; full-set and 4-form figures NOT VERIFIED (estimates, basis given); `.cwasm` / V8 code-cache comparison NOT RUN |
+| 3 native per record (§3) | 3,040 records cold in 51.6 s on 4 jobs (cc ~66 ms a record), 3,017 `.so` = 54,663,976 B; warm load 1.1–1.2 s; full set ≈ 5.4 min / ≈ 345 MB by that basis | `vs-boot --jobs 4 --measure --manifest core.manifest` · logs/l1-measure-cold.log, l1-measure-warm{1,2,3}.log | core set and the 4-definition compile (439–611 ms, §9) VERIFIED; full-set figures NOT VERIFIED (estimates, basis given); `.cwasm` / V8 code-cache comparison NOT RUN |
 | 4 run-time cost (§4) | **not measured** — the fuse-row harness (`bench/perfc/fuse_rows.vs`, valuescript@ebbdac9e7) was removed by 6ab54c779e; the record-loaded arm is also capped by Q2's blocker | `git ls-tree -r --name-only HEAD \| grep -c '^bench/'` → 0 · provenance in §4 | provenance VERIFIED; S4 NOT MEASURED |
-| 5 image file (§5) | an image **jar** (STORE, sorted, `META-INF/vs/caps.edn` + `:image` key); core jar 28,996,420 B write 26.3–26.8 s, read 0.80–0.85 s, append-update 0.47–0.51 s; full-set jar 110,905 entries (ZIP64) 85,466,845 B, pack **77.3 s**, extract **5.1 s**, byte-identical; snapshot of live memory: no (embedder act) | `ij.sh write/read/append/pack-tree/extract-tree` (docs/image-runner/image_jar.vs) · logs/l2-*.log, lr-pack-tree.log, lr-extract-tree.log | VERIFIED; C in-jar reader NOT BUILT; java -jar refuses at THE GRANT (VERIFIED) |
-| 6 what releasing becomes (§6, §9) | a release is a **per-change update to the image**: append the changed records to the jar (0.47–0.51 s) + native-compile only those records (~66 ms each, ≈ 0.3 s for 4) + warm boot (1.0–1.2 s) = **≈ 1.8–2.0 s**, against today's landing-records 637 s; no whole-tree records check (the edit names its definitions); the link's checks move to deploy links | `image_jar append` · logs/l2-append{1,4}-r{1,2,3}.log; leg-1 rows logs/l1-measure-cold.log, l1-boot-core-r{1,2,3}.log; table §6, §9 | each leg VERIFIED except the compile (estimate, basis leg-1 cold rate); **≈ 1.8–2.0 s NOT VERIFIED as one run**; append on the ZIP64 full-set jar not measured; boot answering from records blocked (unit 1) |
+| 5 image file (§5) | an image **jar** (STORE, sorted, `META-INF/vs/caps.edn` + `:image` key); core jar 28,996,420 B write 26.3–26.8 s, read 0.80–0.85 s, append-update 0.47–0.51 s (ZIP64 full-set jar 5.2–6.8 s, +11.8 MB central directory each, `unzip -tq` clean); full-set jar 110,905 entries (ZIP64) 85,466,845 B, pack **77.3 s**, extract **5.1 s**, byte-identical; snapshot of live memory: no (embedder act) | `ij.sh write/read/append/pack-tree/extract-tree` (docs/image-runner/image_jar.vs) · logs/l2-*.log, lr-pack-tree.log, lr-extract-tree.log | VERIFIED; C in-jar reader NOT BUILT; java -jar refuses at THE GRANT (VERIFIED) |
+| 6 what releasing becomes (§6, §9) | a release is a **per-change update to the image**: produce the changed records (session), append them to the jar, native-compile only those, warm boot — measured as one run: **2.5–3.3 s for 1 definition, 3.2–3.5 s for 4** (core jar), against today's landing-records 637 s; no whole-tree records check (the edit names its definitions); on the ZIP64 full-set jar the append step alone is 5.2–6.8 s | `work/pc/pc-release.sh`, `work/z64/z64-append.sh` · logs/pc-n{1,4}-r{1,2,3}.log, z64-append-n{1,4}-r{1,2,3}.log, z64-verify-n{1,4}.log; table §6, §9 | VERIFIED (one run, 3× each); the released boot still answers from the linked core (old bodies) until unit 1 |
 | 7 Cloudflare / browser (§7) | fastest deploy: link the program over the frozen core artifact, **5.0 s warm / 102.4 s cold**, HOST-TEST 16/16, workerd first answer 264–288 ms; a link from the image's records works (`byform VALID … 5523634846c42afb`) but costs 596 s; browser record loading NOT RUN | `scripts/build-cf-worker`, `test/hosts/worker_test.py`, `work/wd-e2e.sh`, the records link above · logs/l3-*.log, lr-link2.log | VERIFIED; browser arm NOT VERIFIED |
 | 8 when the runner changes (§8) | kernel ABI/ports, `u.d0`–`u.d8`, leg set/signatures, symtab + record formats, base module, engine pins; contract fields `runner-abi`, records digest, base sha; Endive/ModC is a runner-build input | read in the tree (cited per item in §8) | VERIFIED by reading; the contract's refusal is a draft, NOT BUILT |
 
@@ -126,9 +126,9 @@ remain under an image:** the provenance check of the changed definitions only (t
 on a kernel change — the census and the kernel re-encode, which price the kernel port's records
 themselves, not their packaging; under the split those records belong to the runner (§8), so a
 kernel change becomes a runner release and leaves the image path entirely. What an image release
-is instead: append the changed records to the jar (0.47–0.51 s, VERIFIED on the core jar), compile only those records
-(~66 ms each, NOT VERIFIED as a 4-form run) and boot warm (1.0–1.2 s, VERIFIED) — ≈ 1.8–2.0 s (§9); what it removes is
-every leg in the first list.
+is instead the per-change update — produce the changed records, append them, compile only those, boot warm — measured
+end to end at 2.5–3.3 s for 1 definition and 3.2–3.5 s for 4 on the core jar (§9, VERIFIED); what it removes is every
+leg in the first list.
 
 Already in hand, VERIFIED on this branch's tree:
 
@@ -205,8 +205,9 @@ start; logs/l1-measure-cold.log, l1-measure-warm{1,2,3}.log; detail §2):**
   **1.1–1.2 s** for core's whole record set.
 - **Against the per-module build:** the image's own native object, cold, 253.3 s (`vs-aot --build valuescript-dev.wasm`,
   logs/l1-image-build.log; prices row native-builder-build 204 s) — paid per runner, not per release.
-- **4 changed forms:** 4 records' compiles ≈ 4 × 66 ms ≈ 0.3 s of cc on this basis, plus the warm load — NOT VERIFIED
-  (estimate from the measured per-record mean; no 4-form edit was compiled in isolation).
+- **4 changed forms — measured (VERIFIED, 2026-12-06, §9, logs/pc-n4-r{1,2,3}.log):** a real 4-definition edit produced
+  16 session modules; compiling only those, cold: `built 13 · cached 3 · cc 784–1,098 ms (summed) · wall 392–556 ms`,
+  step 439–611 ms (1 definition: 4 modules, `cc 184–213 ms · wall 241–278 ms`).
 - **Full-set cache:** 19,040 / 3,040 × 51.6 s ≈ 5.4 min on 4 jobs, and 19,040 / 3,017 × 54.7 MB ≈ 345 MB of `.so` —
   NOT VERIFIED (estimates, basis above).
 - **Which engine:** not compared — the `wasmtime compile` (`.cwasm`) sample and V8's code cache were NOT RUN. The cited
@@ -535,7 +536,7 @@ launchers:
   ignores `records/` and `META-INF/vs/image.*`: it has no dynamic-link embedder (VERIFIED absence), so on the JVM an
   image jar runs as its linked base module only. Making the JVM boot into the records is a separate unit (a JVM
   embedder of `vs.load`, ABI §3–§4), as is the browser's.
-- *An image release* rewrites `records/` entries and the manifest (append, 0.5 s, §5) and never touches the runner
+- *An image release* rewrites `records/` entries and the manifest (append: 0.5–0.7 s on the core jar, 5.2–6.8 s on the ZIP64 full-set jar, §9) and never touches the runner
   binaries or the uber jar's runner classes; a *runner release* changes `vs`/vs-aot/vs-boot, the Endive pins, or the
   `vs` leg's base module (a kernel change, §8 above) — and the uber jar's classes, which ride in the same jar as the
   image today, so a JVM-shaped image jar pairs one runner build with one image; the C launcher's jar needs no runner
@@ -549,24 +550,48 @@ at start; the box was shared, so they are upper readings).
 
 **A records-only release** (the common one) — the original plan: a release is a per-change update to the image.
 
-| step | today (prices row · this box) | under the image model (per change) |
-| --- | --- | --- |
-| write the changed records | the harvest (fast loop, per form) | unchanged — the image update's input |
-| check the record set | records check over the whole tree, inside the link legs | **none over the tree**: the edit names the changed definitions, and only their provenance is checked |
-| lay out for the link | linkstream 4 s row · this box 62 s | **gone** |
-| template + link | link **351 s** row · this box byform-link **596 s** (template 308 s, pairlink 48 s, checks) | **gone** |
-| install + gate | land **282 s** row | **append the changed records to the jar: 0.47–0.51 s** (1 or 4 records; VERIFIED on the core jar, logs/l2-append{1,4}-r{1,2,3}.log) |
-| native code for the change | inside the land (the whole module) | **only the changed records: ~66 ms each, ≈ 0.3 s for 4** (NOT VERIFIED; basis leg-1's cold rate, 202 s of cc over 3,040 records, logs/l1-measure-cold.log) |
-| boot the released image | — | **warm boot 1.0–1.2 s** (VERIFIED, logs/l1-boot-core-r{1,2,3}.log, l2-boot-extracted-r{1,2,3}.log) |
-| **total** | **landing-records 637 s** (linkstream 4 + link 351 + land 282) | **≈ 1.8–2.0 s** (0.47–0.51 + ≈ 0.3 + 1.0–1.2) — NOT VERIFIED as one run |
+**Measured end to end, 2026-12-06 09:10–09:13 ET (VERIFIED; tree 069c93aaba5; load1 6.3–6.7 at the starts — decaying
+from this lane's own preceding job, no other heavy job — so upper readings).** One timed script per release,
+`work/pc/pc-release.sh <n> <tag>` (a bash host wrapper; nothing written to the tree), run under heavy.lock 3× for 1 changed
+definition and 3× for 4; logs `logs/pc-n1-r{1,2,3}.log`, `logs/pc-n4-r{1,2,3}.log`. The edits are the fast loop's own
+cases (`toolchain/fast-loop`): `vs.analyzer/vs-prim-size` (4 → 1); for 4 also `vs.core/prog-h-coll-pathlast?` (+1 → +2),
+`vs.reader/vs-octal-digit?` (`<= b 55` → `56`) and `vs.analyzer/lu-mentions?` (stride 1 → 2).
 
-What is not yet proven in that column, plainly:
-- **Append on the ZIP64 full-set jar is not measured.** 0.47–0.51 s is the core jar (6,046 entries, classic zip); the
-  full-set jar has 110,905 entries (ZIP64), so each append writes a much larger central directory.
-- **Boot answering from records is blocked** until the image exports `ThreadUnsafeLoadScratch` and `vs.load.intern`
-  (unit 1, §11): today 3,128 of core's 3,212 records refuse at load and the answer comes from the image's linked core
-  (§2). The 1.0–1.2 s boot is measured; a boot that serves the changed records is not.
-- The 4-record compile is an estimate from the per-record mean, not a measured 4-form edit.
+| step | today (prices row · this box) | per-change image update, 1 definition | 4 definitions |
+| --- | --- | --- | --- |
+| produce the changed definitions' records | the harvest, inside the release legs | THE SESSION compiles the edit (`vs-boot … session exec lazy`, image start included): **427–485 ms**, 4 modules | **936–1,003 ms**, 16 modules |
+| check the record set | records check over the whole tree | **none over the tree** — the edit names the changed definitions | same |
+| lay out + template + link | linkstream 4 s + link **351 s** rows · this box 62 s + byform-link **596 s** | **gone** | gone |
+| install: append to the image jar (core jar, 6,046 entries) | land **282 s** row | `image_jar append`: **608–727 ms** wall (tool's own `total 491–549 ms`; +535,910 B) | **654–661 ms** (`total 522 ms`; +544,956 B) |
+| lay the changed entries down for the C launcher | — | `unzip` of the changed entries only: **3–4 ms** | 3–6 ms |
+| native code for the change only | inside the land (the whole module) | `vs-boot --measure` on the changed records, private cold cache: `built 4 · cc 184–213 ms (summed) · wall 241–278 ms`, step **292–330 ms** | `built 13 · cached 3 · cc 784–1,098 ms · wall 392–556 ms`, step **439–611 ms** |
+| warm boot of the released image (core manifest + changed records) + call | — | **1,088–1,825 ms** (`B 0 3216 88 … manifest-loaded`) | **1,138–1,170 ms** (`B 0 3228 100 …`) |
+| **total** | **landing-records 637 s** (linkstream 4 + link 351 + land 282) | **2,532–3,349 ms** (VERIFIED, one run each) | **3,244–3,488 ms** (VERIFIED, one run each) |
+
+The earlier ≈ 1.8–2.0 s figure (append + compile + boot, summed) is borne out in shape; the measured run is ~0.6–1.5 s
+more because it also times producing the records (the session's compile, 0.43–1.0 s) and each tool's own process start.
+
+**Where the boot still answers from the linked core (VERIFIED):** the changed records load (88 = 84 + 4 and 100 = 84 + 16
+loaded modules) and bind — the session's modules refuse nothing (`M bind refused 0` over them, the probe at 09:08 ET) —
+but the calls answer the **old bodies**: 1 definition `… 4` (want 1); 4 definitions `[4 false false true]` (want
+`[1 true true false]`), with the same 3,128 core `X … UNRESOLVED!l.…` rows. A manifest-loaded `fn` record is held, not
+published through its Var, and core's own records cannot bind (Q2's export blocker, unit 1) — so a released image does
+not yet serve its changes. The session that produced them does (the fast loop's receipt, §2).
+
+**Append on the ZIP64 full-set jar (VERIFIED, 09:12–09:13 ET, load1 3.2–4.1; logs/z64-append-n{1,4}-r{1,2,3}.log;
+spike tool `docs/image-runner/image_jar.vs` append extended to ZIP64 end records; script `work/z64/z64-append.sh`):**
+1 record **5,201–5,711 ms** wall (`total 5070–5500 ms`: read + cd 2,692–2,980 ms, build 2,364–2,583 ms, write 14–26 ms);
+4 records **5,830–6,762 ms** (`total 5692–6491 ms`); each append adds **11,828,291 B / 11,831,116 B** (the whole 110,905-row
+central directory). Verified: `unzip -tq` → `No errors detected` with `110905 files` on both; the spike reader
+(`extract-tree`, `zip64 true`, 8.6–8.9 s) lays down the appended jar with the replaced entries byte-equal to the new
+records (`cmp`) and every other file equal to the tree (`diff -rq` → exactly 1 / 4 differing files, the replaced ones);
+logs/z64-verify-n{1,4}.log. So on the full-set jar the append step is ~10× the core jar's, dominated by reading and
+rewriting the central directory in `.vs`; the core-jar totals above stand, and a full-set per-change update carries that
+append step instead (no combined run measured).
+
+What is not yet proven, plainly:
+- **Boot answering from records** — blocked until the image exports `ThreadUnsafeLoadScratch` and `vs.load.intern` (unit 1).
+- **A per-change update on the full-set jar as one run** — its append step is measured (above); the whole run is not.
 
 One-time and cold-start facts, measured on their own and **not** part of a release: the initial freeze of the full
 record set into one jar, 77.3 s (VERIFIED, logs/lr-pack-tree.log); the first boot on a C launcher without an in-jar
@@ -619,33 +644,34 @@ same under both models.
   (deploy cores, the transition) inherits them until fixed.
 - **ZIP64 is mandatory at full size.** 110,905 entries pass the classic zip's 65,535; the spike writer/reader handle
   ZIP64 (VERIFIED round trip), and `unzip -tq` accepts it; the C reader must, and `java.util.zip` does by its spec
-  (NOT VERIFIED here). Append-update on a ZIP64 jar was not measured.
+  (NOT VERIFIED here). Append on the ZIP64 full-set jar is measured (§9): 5.2–6.8 s, the central-directory read and
+  rewrite in `.vs` dominating — a C or JVM writer, or a small delta jar beside a frozen base, would cut it (NOT VERIFIED).
 - **The records link differs from the shipped pair** by +305 B (sha 5523634846c42afb vs d551488e3687b0ab); records moved
   after the pair landed, so expected — that the move is the whole difference is NOT VERIFIED.
-- **Dead bytes from appends.** Each append adds a whole central directory (~530 KB at 6k entries; ≈ 9–10 MB at 110k,
-  NOT VERIFIED); images need a periodic freeze/re-pack.
+- **Dead bytes from appends.** Each append adds a whole central directory (~536 KB at 6k entries; 11.8 MB at
+  110,905, VERIFIED §9); images need a periodic freeze/re-pack.
 
 ## 11. Recommendation
 
 **CONDITIONAL GO — build the units, do not yet cut a release from an image.** The plan holds: a release is a per-change
-update to the image — append the changed records to the jar (0.47–0.51 s, VERIFIED), compile only those records (~66 ms
-each, ≈ 0.3 s for 4, NOT VERIFIED), boot warm (1.0–1.2 s, VERIFIED) — ≈ 1.8–2.0 s, NOT VERIFIED as one run, against
-today's 637 s landing-records. Further VERIFIED ground: the image jar round-trips the full record set losslessly (the
+update to the image — produce the changed records, append them to the jar, compile only those, boot warm — measured
+end to end at **2.5–3.3 s for 1 definition and 3.2–3.5 s for 4** (core jar, VERIFIED, §9) against today's 637 s
+landing-records; on the full-set ZIP64 jar the append step alone is 5.2–6.8 s (VERIFIED). Further VERIFIED ground: the image jar round-trips the full record set losslessly (the
 initial freeze 77.3 s and a cold-start extract 5.1 s, both one-time facts, not release legs), and per-record native
 code is cached by content. The
 condition: the image cannot yet take its own records (3,128/3,212 refuse at load), and the run-time cost (S4) is
 unmeasured. Until unit 1's bar passes and unit 6 measures S4, today's link/land stays the release path. If S4 shows the
 record-loaded image within the scoreboard's tolerance, retire linkstream + link + land for records-only releases: the
-release becomes a per-change image update, ≈ 1.8–2.0 s (append 0.47–0.51 s VERIFIED + changed-record compiles ≈ 0.3 s
-for 4 NOT VERIFIED + warm boot 1.0–1.2 s VERIFIED; NOT VERIFIED as one run) against landing-records' 637 s. Unproven:
-append on the ZIP64 full-set jar, and the boot answering from records (unit 1).
+release becomes the measured per-change image update (2.5–3.5 s on the core jar) against landing-records' 637 s.
+Unproven: the boot answering from records (unit 1) — today the released image answers its changed definitions with the
+old bodies — and a full-set per-change update as one run.
 
 Units, in dependency order (each: what · done bar (a check) · expected saving, with basis):
 
 1. **The image exports `ThreadUnsafeLoadScratch` and `vs.load.intern`** (kernel/link side; the runner already reads both,
    `src/engine/aot/vs-embed-native.c`). Bar: `vs-boot --measure --manifest core.manifest` prints `M bind refused 0` and
    the core boot shows 0 `X … UNRESOLVED` rows with the answer from a loaded record. Saving: none alone; it unlocks every
-   image-model release (§9: the per-change update, ≈ 1.8–2.0 s against 637 s, NOT VERIFIED as one run). Gate for 5, 6, 7.
+   image-model release (§9: the per-change update, measured 2.5–3.5 s against 637 s, which today still answers old bodies). Gate for 5, 6, 7.
 2. **vs-build `kernel-leg` skips the ke.wasm compile when 0 kernel ports are stale** (`toolchain/vs-build.vs:620`;
    independent). Bar: `vs-build build <tree> --link <work>` on a stale-0 tree with no ke.wasm prints no `ke.log` and
    reaches linkstream within the records checks' time. Saving: ~8.5 min (510 s) on a first link per tree (VERIFIED,

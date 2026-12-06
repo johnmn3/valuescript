@@ -144,21 +144,44 @@
 (defn- u32 [v] (b/bytes-of-ints [(bit-and v 255) (bit-and (unsigned-bit-shift-right v 8) 255)
                                  (bit-and (unsigned-bit-shift-right v 16) 255) (bit-and (unsigned-bit-shift-right v 24) 255)]))
 
-(defn- cd-rows
-  "the central directory's rows as [name raw-row-bytes] in order, from jar bytes (STORE, no comment)"
+(defn- u64-at [s p] (+ (b/u32-at s p) (* 4294967296 (b/u32-at s (+ p 4)))))
+
+(defn- end-of
+  "[entries cd-offset zip64?] from jar bytes (no comment): the classic end record, or — when its count reads 65535 —
+   the ZIP64 end record its locator names (APPNOTE 4.3.14/4.3.15)"
   [bs]
-  (let [n (count bs) nents (b/u16-at bs (- n 12)) cd-off (b/u32-at bs (- n 6))]
+  (let [n (count bs) z64 (= (b/u16-at bs (- n 12)) 65535)]
+    (if z64
+      (let [zo (u64-at bs (- n 22 20 -8))] [(u64-at bs (+ zo 32)) (u64-at bs (+ zo 48)) true])
+      [(b/u16-at bs (- n 12)) (b/u32-at bs (- n 6)) false])))
+
+(defn- cd-rows
+  "the central directory's rows as [name raw-row-bytes] in order, from jar bytes (STORE, no comment; classic or ZIP64)"
+  [bs]
+  (let [[nents cd-off _] (end-of bs)]
     (loop [i 0 p cd-off out []]
       (if (= i nents) out
           (let [nl (b/u16-at bs (+ p 28)) xl (b/u16-at bs (+ p 30)) cl (b/u16-at bs (+ p 32))
                 len (+ 46 nl xl cl)]
             (recur (inc i) (+ p len) (conj out [(subs bs (+ p 46) (+ p 46 nl)) (subs bs p (+ p len))])))))))
 
+(defn- u64 [v] (b/join-bytes [(u32 v) (u32 0)]))
+
+(defn- end-records
+  "the end records for a central directory of n rows, cd-len bytes at cd-off: ZIP64 when z64 (or n > 65535)"
+  [z64 n cd-len cd-off]
+  (if (or z64 (> n 65535))
+    (b/join-bytes [(u32 101075792) (u64 44) (u16 45) (u16 45) (u32 0) (u32 0) (u64 n) (u64 n) (u64 cd-len) (u64 cd-off)
+                   (u32 117853008) (u32 0) (u64 (+ cd-off cd-len)) (u32 1)
+                   (u32 101010256) (u16 0) (u16 0) (u16 65535) (u16 65535) (u32 cd-len) (u32 cd-off) (u16 0)])
+    (b/join-bytes [(u32 101010256) (u16 0) (u16 0) (u16 n) (u16 n) (u32 cd-len) (u32 cd-off) (u16 0)])))
+
 (defn- append! [p args]
   (let [t0 (now)
         bs (read-bytes p)
         base (count bs)
         rows (cd-rows bs)
+        z64 (nth (end-of bs) 2)
         t1 (now)
         news (mapv (fn [[n f]] (let [d (read-bytes f)] {:name n :bytes d :crc (jar/crc32 d)})) (pairs args))
         locals (loop [es news off base out []]
@@ -177,8 +200,7 @@
         cd (b/join-bytes (concat (map second (remove #(contains? replaced (first %)) rows)) new-rows))
         nall (+ (count (remove #(contains? replaced (first %)) rows)) (count locals))
         tail (b/join-bytes (concat (map :rec locals)
-                                   [cd (u32 101010256) (u16 0) (u16 0) (u16 nall) (u16 nall) (u32 (count cd))
-                                    (u32 new-off) (u16 0)]))
+                                   [cd (end-records z64 nall (count cd) new-off)]))
         t2 (now)]
     (write-bytes! p tail 1)
     (let [t3 (now)]
@@ -189,8 +211,6 @@
 
 ;; ── the whole records tree as one jar: ZIP64 (110,904 files is past a classic zip's 65,535 entries; build_jar.vs
 ;; writes classic counts only, so the tree's frozen image needs the ZIP64 end records — APPNOTE 4.3.14/4.3.15) ──────
-
-(defn- u64 [v] (b/join-bytes [(u32 v) (u32 0)]))
 
 (defn- zip64-store
   "a STORE zip of entries ({:name :bytes}), sorted by name, DOS time 0, with ZIP64 end records (sizes and offsets
@@ -230,16 +250,12 @@
       (println (str "IMAGE-JAR pack-tree: " out " · entries " (inc (count ents)) " · bytes " (count zip) " · read "
                     (- t1 t0) " ms · pack " (- t2 t1) " ms · write " (- t3 t2) " ms · total " (- t3 t0) " ms")))))
 
-(defn- u64-at [s p] (+ (b/u32-at s p) (* 4294967296 (b/u32-at s (+ p 4)))))
 
 (defn- extract-tree! [p dir]
   (let [t0 (now)
         bs (read-bytes p)
         n (count bs)
-        z64 (= (b/u16-at bs (- n 12)) 65535)
-        zo (when z64 (u64-at bs (- n 22 20 -8)))
-        nents (if z64 (u64-at bs (+ zo 32)) (b/u16-at bs (- n 12)))
-        cd-off (if z64 (u64-at bs (+ zo 48)) (b/u32-at bs (- n 6)))
+        [nents cd-off z64] (end-of bs)
         made (atom #{dir})
         t1 (now)]
     (loop [i 0 q cd-off]
