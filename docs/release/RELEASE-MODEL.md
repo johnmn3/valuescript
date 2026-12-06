@@ -1,0 +1,59 @@
+# The records release model
+
+The records image ships as **one frozen base jar** (`a.b.c`) plus an ordered **chain of delta jars** (`a.b.c.d`).
+`release/RELEASE.edn` pins them by sha256. The design and its evidence are in `docs/release-model-PLAN.md`
+(§2 manifest, §3 hydrate, §4 upgrade, §5 parallel deltas and refreeze, §11 caps). The code lives in two places:
+`src/vs/toolchain/release.vs` is the library and `toolchain/release.vs` is the CLI. `bin/vs` exposes the verbs.
+
+John's decisions (2026-12-06, 2:00–2:51 PM ET):
+
+- A very minor update is a **delta jar**. A larger minor update is a **refreeze**.
+- A refreeze folds base + chain into the next base and bumps `a.b.c` to `a.b.(c+1)`.
+- The first base is **0.9.4**.
+- **No auto-upgrade.** A launch only *notices* a newer pinned release; `bin/vs upgrade` (or `bin/vs hydrate`) moves.
+- The blob store sits behind fetch/put/has: today a file store mirrored to `r8-artifacts/records-image`
+  (`toolchain/release-store`), later a workerd network-atom store.
+- **Caps are enforced** at cut, at refreeze and at hydrate. A library's records may reach only the capabilities its
+  `release/caps/<lib>.caps.edn` grants, and a delta may only redefine its own library's Vars (or carry an owner grant).
+
+## The verbs
+
+| verb | what it does |
+|---|---|
+| `bin/vs hydrate` | Pulls the store, fetches the pinned jars into the CAS (sha-verified), then re-verifies the chain, the caps bundle sha, every lib sha and the recomputed verdicts, and refuses a caps move that has no `:cap-changes` row. It lays out `~/.cache/vs/release/layout/<base16>-<head16>/` and moves `current` atomically. A refusal moves nothing. |
+| `bin/vs upgrade` | The engine pack (as before), then `hydrate`. |
+| `bin/vs release cut <library>` | Cuts the delta this tree implies: every `records/**` entry that differs from base + chain. Each row's basis is the delta that last touched that record. A tree behind the chain is refused, and so is a cap violation. |
+| `bin/vs release refreeze` | Folds base + chain into base `a.b.(c+1)`, re-proves the whole image, and checks that the result is byte-reproducible and equal to base + chain. |
+| `bin/vs release check` / `status` | Checks the manifest and caps bundle rules without fetching; `status` prints pinned vs installed. |
+| `bin/vs release push` / `pull` | Mirrors the file store to and from `r8-artifacts/records-image` (fast-forward only). |
+| `bin/vs release base <a.b.c>` | The first base only. It is refused when a `RELEASE.edn` exists. |
+| `bin/vs release bootstrap-caps` | Writes the census of the current records as one caps file per namespace, grandfathered. |
+
+Store: `$VS_RELEASE_STORE`, default `~/.cache/vs/release/store`. Set `VS_RELEASE_PULL=0` to skip the network pull.
+
+## AGENTS quickstart: cut and push a delta
+
+```sh
+git fetch origin && git merge origin/<branch>        # 1. start in sync: records/** and RELEASE.edn at the head
+bin/vs hydrate                                       #    (fetches the pinned jars into your store)
+$EDITOR src/vs/…                                     # 2. edit
+bin/vs build …                                       # 3. rebuild your records (records/** in the tree changes)
+bin/vs release cut <library>                         # 4. delta d+1: cap gate + chain check; RELEASE.edn gains a row
+bin/vs release push                                  # 5. publish the jar (fast-forward to r8-artifacts/records-image)
+scripts/check-tier1                                  # 6. TIER1: GREEN
+git add release/RELEASE.edn <the records/** you changed> <your sources>
+git commit && git push                               # 7. a normal fast-forward push; verify with ls-remote
+```
+
+- **Collision.** Suppose two agents cut over the same head. Whoever pushes second gets a git conflict on
+  `release/RELEASE.edn`. Do not hand-merge the manifest. Take theirs (`git checkout --theirs release/RELEASE.edn`
+  after the merge), rebuild, and run `release cut` again. If your tree still carries a record their delta replaced,
+  the cut is refused: "`… is the version before delta <sha16>` — the tree is behind". A delta whose row names a stale
+  basis is refused at the chain check, both at cut and at hydrate. Nothing silently overwrites another agent's body.
+- **Caps.** A cut that makes any record (yours, or any record whose callee closure reaches yours) reach a
+  capability its library lacks is refused with the call path. Widening a library's caps is a reviewed edit to
+  `release/caps/<lib>.caps.edn` plus a `:cap-changes` row; hydrate refuses a silent caps move.
+- **Refreeze** is coordinated, one agent at a time, on a quiet chain: `bin/vs release refreeze`, push, commit
+  `RELEASE.edn`. Everyone else merges and then runs `bin/vs hydrate`.
+- **Upgrade** is always explicit. `bin/vs` prints a once-per-manifest notice when the pinned release is newer than
+  the installed one.

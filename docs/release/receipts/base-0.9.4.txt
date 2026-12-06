@@ -1,0 +1,11 @@
+# base 0.9.4 cut, 2026-12-06 (box: 8-core Xeon, loaded; toolchain/release.vs compiled from this tree)
+# release bootstrap-caps then release base 0.9.4 then release check; blob pushed to r8-artifacts/records-image @ 80a62993e270
+START 16:14:06 ET
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdc        128G   31G   97G  24% /
+/dev/vdb        125G  103G   16G  87% /workspace
+RELEASE census: 110904 files · 19043 records · 175 namespaces · 100 reach a capability · 18 dynamic · refused 0 · read 32097 ms · direct 89567 ms · reach 137371 ms
+175
+RELEASE base 0.9.4: 82f1a6e0e53a5e02 · 85466828 bytes · records 19043 · caps checked 19043 · read 71316 ms · verdict 360319 ms · pack 83365 ms
+RELEASE-CHECK: OK 0.9.4 · base 82f1a6e0e53a5e02 · chain 0 · caps libraries 175
+END rc=0 wall=783s 16:27:09 ET
