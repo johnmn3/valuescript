@@ -353,6 +353,68 @@
 
 (def core-surface-marker "#_:vs/default-core")
 
+;; THE SURFACE KEPT: a surface file's own names and ns form span (vs.main.read/own-names, ns-form-span) and cohost.core's
+;; publics (core-publics) outlive the process in <cache>/vs/surf/<the path, escaped>, reused while the file's stat
+;; signature and the front that read it are the same — THE REQUIRES KEPT's rule, for the surface. MEASURED before
+;; (2026-12-05 8:15-8:43 PM ET, linux-x86_64, 4 cores; gdb samples of the compile's one busy thread): usermanager's
+;; compile spent its serial ~28 minutes in core-surface-text → own-names / ns-form-span → strip-noise, read-forms,
+;; blank-noise — every top-level form of every library on the surface (Clojure's core.clj, ring, selmer, instaparse …)
+;; read char by char on every compile, and the 23,000-line emitted core read for its publics once more. Kept for any
+;; absolute source but a scratch copy (VS_PROGRAM_COPY, anything under TMPDIR: a new path every run), with a cache home
+;; the environment names and a front the launcher named (VS_FRONT); otherwise read, as before.
+(defn- surface-kept-file [ctx a]
+  (let [home (or (env ctx "XDG_CACHE_HOME") (when-let [h (env ctx "HOME")] (str h "/.cache")))]
+    (when (and home (str/starts-with? home "/") (env ctx "VS_FRONT") (str/starts-with? a "/")
+               (not (fs/under? a (fs/strip-one-slash (or (env ctx "TMPDIR") "/tmp"))))
+               (not= a (env ctx "VS_PROGRAM_COPY")))
+      (str home "/vs/surf/" (str/replace a #"/" "%")))))
+
+(defn- surface-kept
+  "The kept lines under `head` in `text` (the lines after the head), or nil when `text` is not headed so."
+  [text head]
+  (when text
+    (let [ls (rd/source-lines text)]
+      (when (and (>= (count ls) 1) (= head (nth ls 0))) (vec (rest ls))))))
+
+(defn- surface-keep!
+  "`ls` (strings, none empty, none holding a line break) kept under `head` in the file `kf`, through a rename."
+  [kf head ls]
+  (when (every? (fn [x] (and (string? x) (not= x "") (not (re-find #"[\n\r]" x)))) ls)
+    (let [tmp (str kf "." (fs/unique))]
+      (when (and (fs/mkdirs (.slice kf 0 (.lastIndexOf kf "/")))
+                 (fs/write-file tmp (str head "\n" (str/join (map (fn [x] (str x "\n")) ls)))))
+        (when-not (fs/rename tmp kf) (fs/unlink tmp))))))
+
+(defn- surface-of
+  "{:own :only :span} of the surface file `p` whose text is `t` (rd/own-names, rd/ns-form-span), kept (THE SURFACE
+   KEPT) and once a context. Kept as lines: the span (`s e`, or `-`), the count of :only's names (or `-` for none),
+   :only's names, then the own names."
+  [ctx p t]
+  (let [a (path ctx p)
+        sig (fs/stat-sig a)]
+    (memo ctx [:surface-of a sig]
+          (fn []
+            (let [kf (when sig (surface-kept-file ctx a))
+                  head (when kf (str "vs-surf-v1 " (front-sig ctx) " " sig))
+                  ls (when head (surface-kept (fs/read-text kf) head))
+                  n (when (>= (count ls) 2) (if (= "-" (nth ls 1)) 0 (parse-long (nth ls 1))))
+                  kept (when (and n (<= 0 n) (<= (+ 2 n) (count ls)))
+                         (let [sp (nth ls 0)
+                               se (when (not= "-" sp) (mapv parse-long (str/split sp #" ")))]
+                           (when (or (nil? se) (and (= 2 (count se)) (every? some? se)))
+                             {:span se
+                              :only (when (not= "-" (nth ls 1)) (set (subvec ls 2 (+ 2 n))))
+                              :own (set (subvec ls (+ 2 n)))})))]
+              (or kept
+                  (let [{:keys [own only]} (rd/own-names t)
+                        span (rd/ns-form-span t)
+                        ans {:own own :only only :span span}]
+                    (when (and head (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                      (surface-keep! kf head (concat [(if span (str (nth span 0) " " (nth span 1)) "-")
+                                                      (if only (str (count only)) "-")]
+                                                     (seq only) (seq own))))
+                    ans)))))))
+
 (defn core-surface-on?
   "THE DEFAULT CORE is on: VS_CORE is not `vs` and the emitted core is in the tree."
   [ctx]
@@ -372,7 +434,17 @@
   "cohost.core's public functions and vars (vs.main.read/core-publics of the emitted core), read once per context."
   [ctx]
   (memo ctx [:core-surface-names (:vsroot ctx)]
-        (fn [] (rd/core-publics (or (fs/read-text (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")) "")))))
+        (fn []
+          (let [a (str (:vsroot ctx) "/vendor/cohost-core/src/cohost/core.vs")
+                sig (fs/stat-sig a)
+                kf (when sig (when-let [f (surface-kept-file ctx a)] (str f ".pub")))
+                head (when kf (str "vs-pub-v1 " (front-sig ctx) " " sig))
+                kept (when head (surface-kept (fs/read-text kf) head))]
+            (if (seq kept)
+              kept
+              (let [names (rd/core-publics (or (fs/read-text a) ""))]
+                (when (and head (= sig (fs/stat-sig a))) (surface-keep! kf head names))   ; unchanged while read: keep it
+                names))))))
 
 (defn- served-closure
   "The served closure list's sources (toolchain/eve-closure.txt), absolute, as a set."
@@ -405,10 +477,10 @@
   [ctx p t]
   (if (or (str/includes? t core-surface-marker) (not (core-surface? ctx p)))
     t
-    (let [{:keys [own only]} (rd/own-names t)
+    (let [{:keys [own only span]} (surface-of ctx p t)
           names (remove (fn [n] (or (contains? own n) (and only (not (contains? only n))))) (core-surface-names ctx))
           refer (str "[cohost.core :refer [" (str/join " " names) "]]")]
-      (if-let [[_ end] (rd/ns-form-span t)]
+      (if-let [[_ end] span]
         (str (.slice t 0 (dec end)) " " core-surface-marker " (:require " refer ")" (.slice t (dec end) (.-length t)))
         (let [i (if (str/starts-with? t "#!") (let [k (.indexOf t "\n")] (if (neg? k) (.-length t) (inc k))) 0)]
           (str (.slice t 0 i) "(ns user " core-surface-marker " (:require " refer ")) " (.slice t i (.-length t))))))))
