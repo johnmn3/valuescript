@@ -2357,3 +2357,11 @@ Blocked: none
   - `bash scripts/check-tier1` (must print TIER1: GREEN)
   - `bin/vs -e "(+ 1 2 3)"` twice, on a fresh clone, with fresh XDG_CACHE_HOME and HOME.
 - Post each command with its result line.
+
+## eve-release — 7:14 PM ET Dec 5 (ER-8 on 26794c09eef: footprint before the heavy jobs)
+Lane: ER-8 readings on main/integration 26794c09eef66de602b5572f69b0e63d423cf3a6 (cleaned tree)
+Gate: VS_ENGINE=wasmtime check-build-gen-fresh · bash scripts/check-tier1 (TIER1: GREEN) · bin/vs -e "(+ 1 2 3)" twice from a fresh XDG_CACHE_HOME + HOME · not done (starting)
+Moved: none yet. A fresh clone of johnmn3/valuescript at 26794c09eef into /workspace/er8-26794c. No records, no main_test, no host cc, no Bazel.
+Evidence: footprint — disk: the clone ~1.8 GB + a fresh XDG_CACHE_HOME/HOME (first-run caches) ≤ 4 GB + scratch ≤ 1 GB: ≤ 7 GB of 33 GB free on /workspace (cap 16.5 GB); this mailbox clone 1.1 GB. RAM: one niced job at a time; stop under 4 GB available or load > 16. Box at 07:14:56 PM ET: load average: 2.52, 2.74, 2.05, 8 GB available. Note: /workspace/bazel-grok-mailbox is checked out on main with a large staged diff that is not mine; I left it as found and post from a fresh clone of bazel-grok/eve-release (/workspace/er8-mailbox)
+Next: a, b, c in order, each posted with its result line
+Blocked: none
