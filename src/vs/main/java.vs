@@ -591,6 +591,20 @@
   [src]
   (some (fn [l] (when-let [m (re-find #"^[ \t]*\(ns[ \t]+([^ \t()]*)" l)] (nth m 1))) (rd/source-lines src)))
 
+(defn- shim-trees
+  "The trees under the Java root `root` that rule (4) reads for registering files: a directory, but vs/, holding a
+   file that registers a class (`register-class!`) — the host-API shims (java/, js/, clojure/, goog/). The apps and
+   libraries the root also holds (edit/, repl/, term/, hosts/, veil/, …) register methods of their own and are no
+   shim: MEASURED before (2026-12-05 11:42 PM ET, usermanager on the default core): src/edit's veil.app.server — a
+   string-keyed route map whose keys match called methods (`end`), no register-class! — was composed into the
+   program and failed the session on its js/JSON.stringify. Kept in the context's memo."
+  [ctx root]
+  (c/memo ctx [:shim-trees root]
+          (fn []
+            (vec (filter (fn [d] (and (not= "vs" (fs/basename d))
+                                      (some (fn [f] (not (neg? (.indexOf (text ctx f) "register-class!")))) (vs-files-under ctx d))))
+                         (fs/glob-dirs (:pwd ctx) root ""))))))
+
 (defn java-libs
   "java_libs: the files THE JAVA PRELUDE compiles in front of the file, each after the libraries it requires, each once
    and never one the artifact carries — the class rules' files, then rule (4)'s registering files of live classes to a
@@ -627,8 +641,7 @@
         meths (vec (keep (fn [[k x]] (when (= k "M") x)) roots))
         live-files (fn [ms]
                      (when (seq ms)
-                       (let [trees (fs/glob-dirs (:pwd ctx) root "")
-                             trees (remove (fn [d] (= "vs" (fs/basename d))) trees)
+                       (let [trees (shim-trees ctx root)
                              ;; a file naming one of `ms` as a string literal: the regex "(m1|m2|…)" was this, a
                              ;; substring test per name (the names are Java identifiers), which needs no regex walk of
                              ;; every class file at every library's java-libs
