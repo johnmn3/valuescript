@@ -11,7 +11,7 @@ tagged VERIFIED (run here, result line quoted) or NOT VERIFIED; estimates carry 
 rebuilt box 2026-12-05 22:16 ET (operator, 22:15 ET: "Rebuild the spike clone on your computer once load is under
 16"): logs cited for legs before that time were written on the prior seat's box and are not on this one (their
 result lines are quoted here as that seat banked them); legs from 22:16 ET on cite logs under this box's
-`~/workspace/image-runner-spike/logs/`. Leg 1 (vs-boot) landed 22:27 ET (§2); leg 2 (the image jar) 22:47 ET (§5, §8).*
+`~/workspace/image-runner-spike/logs/`. Leg 1 (vs-boot) landed 22:27 ET (§2); leg 2 (the image jar) 22:47 ET (§5, §8); leg 3 (S6: deploy module + workerd) 22:56 ET (§7) — its records link NOT RUN, a rule conflict for the operator (§7).*
 
 *Operator change, 2026-12-05 21:55 + 21:56 ET (John): the image is a **jar**, not a `.vsi` — "instead of it being in a
 .vsi, lets just put it in a jar. Jars are our packaging format anyway. The c launcher will still launch into the
@@ -68,6 +68,12 @@ The release legs, from `toolchain/prices.tsv` (each row carries its own receipt;
 | **landing-kernel** | **2,208 s** | kernel-rebuild + linkstream + link + land: a kernel-change release |
 | kernel census | *no row* (BUILD-CUTOVER:162 receipts: 33 and 35 min) | one defn a process over the kernel port's records; S1 adds the row |
 | probe-pair | 360 s | linkstream + drophc + dropdel + pairlink over an existing cut — a proof, not a landing |
+
+*Correction, re-read 2026-12-05 22:57 ET at 5143e6f5847 (`toolchain/prices.tsv`, VERIFIED by reading): the rows moved with the
+2026-12-05 kernel-memory landing (docs/receipts/2026-12-05-kmem-landing/land.txt) — `link` 351 s, `land` 282 s,
+`t-ship` 633 s, `landing-records` 637 s, `kernel-rebuild` 241 s, `landing-kernel` 2,472 s; `linkstream` 4 s and
+`probe-pair` 360 s unchanged. The table above is the earlier read; §9's comparison is re-summed on the new rows in the
+final pass.*
 
 Re-timed on this branch's tree (VERIFIED; loads named — this box was shared throughout S1, so
 these walls are upper readings, and each is re-read against its prices row with that caveat):
@@ -339,19 +345,56 @@ image *is* the dev image's content, unpacked. S1's table (§9) prices each.
 
 ## 7. Q7 — Cloudflare and the browser (S6)
 
-MEASUREMENTS PENDING. **Correction (2026-12-05): workerd IS available on this box.** An earlier
-draft of this section closed Q7's end-to-end leg NOT VERIFIED on the ground that workerd was
-"not found" — that ground is dead. The check behind it was a PATH lookup; not-on-PATH is not
-not-installable. workerd was installed via npm into the lane's scratchpad
-(`~/workspace/image-runner-spike/tools`, install RC=0) and runs:
-`./node_modules/.bin/workerd --version` prints `workerd 2026-12-03` (VERSION RC=0, VERIFIED
-firsthand 2026-12-05 ~17:45 ET). Q7's end-to-end Cloudflare leg is therefore MEASURABLE: it
-stands queued with the rest of S6 behind the heavy hold and does not close NOT VERIFIED. The
-link-from-image leg (the probe-pair route over the frozen image's records, no re-harvest) is
-measurable as well and is queued behind the same hold. The browser arm rests on cited ground (§0): V8 instantiates modules cheaply (ABI §8 — a
-200-function module compiles in 11.5 ms and instantiates in 18 µs; a cross-instance call costs
-1.34 ns against a direct call's 0.32 ns) — whether a per-record load loop over ~19k records
-stays cheap under the Node loader is S2's Node arm, not yet run.
+**Leg 3 (S6), 2026-12-05 22:49–22:56 ET, tree 5143e6f5847, load1 1.3–2.8 at every start; logs
+`~/workspace/image-runner-spike/logs/l3-*.log`; outputs in `work/`, never the tree.**
+
+*workerd, re-installed on the re-seated box (VERIFIED):* `npm install --save-exact workerd@1.20261203.1` into
+`~/workspace/image-runner-spike/tools/` (rc 0, 1 s, 155 MB; logs/l3-workerd-install.log) — `workerd --version` →
+`workerd 2026-12-03`. The tree's own driver pins another: `test/hosts/hostlib.py` `WORKERD_VERSION = "1.20261012.1"`,
+installed by the driver itself into `~/.cache/vs-hosts/workerd` (`workerd 2026-10-12`, installed during the driver run
+below). The report's "workerd 2026-12-03" is the lane's scratch install; the tree's tested pin is 2026-10-12. Both ran.
+
+*The deploy module, today's route (VERIFIED):* `scripts/build-cf-worker test/hosts/progs/ring_hello.vs work/cf`
+(`VS_ENGINE=wasmtime`): `build-cf-worker: …/work/cf/program.wasm 4407113 bytes` — **cold 102.4 s** (first compile on
+this box: the program's compile plus the core's derived templates, `LINK-TEMPLATE valuescript-core+rx+lib.wasm`;
+logs/l3-cf-build.log), **warm 5.0 s** with the same bytes out (`cmp`: identical; logs/l3-cf-build-warm.log). Note what
+this link reads: the program's stream over **the shipped core** (`valuescript-core.wasm` + `valuescript-core.modules`,
+`scripts/vs-wasm-leg` §core-modules) — not the records tree. A deploy module is already one link of the program over a
+frozen core artifact; it needs no harvest and no pair link.
+
+*End to end under workerd (VERIFIED):*
+- The tree's driver, `python3 test/hosts/workerd/worker_test.py` (workerd 2026-10-12, the tree's pin): `HOST-TEST:
+  workerd checks=16 pass=16 fail=0` — GET /x → 200 `hi /x`, 100 requests on one live instance (`x-instantiations` 1,
+  `x-count` 100), binary and non-ASCII POSTs byte for byte, a trap answered 500 and the next request on a fresh program;
+  wall 91.1 s including the driver's own rebuild of the bundle and its one-time workerd install
+  (logs/l3-workerd-e2e.log, load1 2.57).
+- The same bundle under the lane's workerd 2026-12-03 (`work/wd-e2e.sh`, a host wrapper over `hostlib.capnp`; 3 runs,
+  load1 2.42–2.46, logs/l3-wd-tools-r{1,2,3}.log): `FIRST-ANSWER body=[hi /x] ms_from_spawn=264–288` (workerd's start
+  plus V8's compile of the 4.4 MB module plus the first request), `100-REQUESTS ms=742–797` (one curl process a
+  request), `x-instantiations: 1`.
+
+*The link from the frozen image's records (the probe-pair route) — NOT RUN: a rule conflict, for the operator.* The
+probe-pair route is `vs-build build <tree> --link <work>` (docs/procedure.md §1 "probe pair"; `toolchain/vs-build.vs`
+`build`): harvest, records check, linkstream, then its one link step, `run-log! [… "/vs/toolchain/byform-link" …]`
+(`toolchain/vs-build.vs:791`) — the probe pair's link **is** `toolchain/byform-link`, into the work dir, with no land.
+This brief's binding rules say "No byform-link/land"; the queue names the probe-pair route for S6. I did not resolve
+that by decomposing byform-link into its parts (bake-cut + the builder's `pairlink` verb) — that is the same act.
+What the run would and would not show, for the decision:
+- It links the **builder pair** (the whole program, ~20 MB), not a deploy module; its prices are on record —
+  `probe-pair` 360 s, `link` now **351 s** (`toolchain/prices.tsv`, receipt docs/receipts/2026-12-05-kmem-landing/
+  land.txt; the 1,500 s / 532.758 s figures in §1 are superseded) — and leg 5 (probe-link) is the same act.
+- From "the frozen image's records" it needs the whole record set (19,040 definitions), not leg 2's core-only jar; a
+  full-set image jar is a pack of 61 MB of records (≈ 55 s at the measured 1.1 MB/s CRC rate — an estimate on leg 2's
+  basis, NOT VERIFIED) and an extract into a scratch tree.
+- Q7's question — the fastest path from an image to one deploy module — is answered by the measured route above: a
+  deploy module is the program linked over a frozen core artifact, 5.0 s warm / 102.4 s cold, with no records link at
+  all. A records-to-module link would matter only if the frozen image replaced `valuescript-core.wasm` as the core the
+  program links over; that is a unit (a core template cut from the image's records), priced by the probe-pair row.
+
+*The browser arm* rests on cited ground (§0): V8 instantiates modules cheaply (ABI §8 — a 200-function module compiles in
+11.5 ms and instantiates in 18 µs; a cross-instance call 1.34 ns against a direct 0.32 ns). The workerd rows above are
+V8 compiling one 4.4 MB module in well under 288 ms. Whether a per-record load loop over ~19k records stays cheap under
+V8 is S2's Node arm — not run. The leg-1 blocker applies there too: a V8 record loader binds the same leaf globals.
 
 ## 8. Q8 — When must the runner change?
 
