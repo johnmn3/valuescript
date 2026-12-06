@@ -18,7 +18,7 @@ printf 'vs-record 1\nname fixture.pure/g\n' > "$tree/records/fixture.pure/g/reco
 printf 'vs-record 1\nname fixture.env/h\nleaf fn 0 "System/getenv"\n' > "$tree/records/fixture.env/h/record"; echo System/getenv > "$tree/records/fixture.env/h/deps"
 for lib in pure env; do
   case $lib in pure) c='#{}' ;; env) c='#{"wasi:cli/environment"}' ;; esac
-  echo "{:caps $c :dynamic false :library \"fixture/$lib\" :namespaces #{\"fixture.$lib\"}}" > "$tree/release/caps/fixture-$lib.caps.edn"
+  printf ";; fixture library %s\n" "$lib" > "$tree/release/caps/fixture-$lib.caps.edn"; echo "{:caps $c :dynamic false :library \"fixture/$lib\" :namespaces #{\"fixture.$lib\"}}" >> "$tree/release/caps/fixture-$lib.caps.edn"
 done
 rel base "$tree" 0.9.4 "$store" | tee "$T/o" | grep -q 'RELEASE base 0.9.4' || { cat "$T/o"; fail base; }
 rel check "$tree" | grep -q 'RELEASE-CHECK: OK 0.9.4 ' || fail check
@@ -38,6 +38,11 @@ cmp -s "$tree/release/RELEASE.edn" "$T/m1" || fail cut-left-manifest
 # delta 2 (f, pure) and upgrade
 printf 'vs-record 1\nname fixture.pure/f\n' > "$T/f2"; echo "records/fixture.pure/f/record fn fixture.pure/f base" > "$T/rows2"
 rel delta "$tree" "$store" fixture/pure "$T/rows2" records/fixture.pure/f/record "$T/f2" | grep -q 'RELEASE delta 0.9.4.2' || fail delta2
+# the swarm verb on a tree BEHIND the chain (its f and g are the base's, both superseded): refused, manifest unchanged
+cp "$tree/release/RELEASE.edn" "$T/m3"
+rel cut "$tree" "$store" fixture/pure > "$T/o"; rc=$?
+[ $rc = 1 ] && grep -q 'in this tree is the version before delta' "$T/o" || { cat "$T/o"; fail cut-behind; }
+cmp -s "$tree/release/RELEASE.edn" "$T/m3" || fail cut-behind-manifest
 rel status "$tree" "$cache" | grep -q '0.9.4.2 pinned · 0.9.4.1 installed' || fail status-behind
 rel hydrate "$tree" "$store" "$cache" | grep -q '0.9.4.1 -> 0.9.4.2' || fail upgrade
 # refreeze -> 0.9.5, byte-identical and reproducible (the tool refuses otherwise), then hydrate onto it
@@ -70,4 +75,16 @@ rel hydrate "$tree" "$store" "$cache" > "$T/o"; rc=$?
 [ $rc = 1 ] && grep -q 'RELEASE REFUSED 0.9.5.1: delta 1: CAP REFUSED: record fixture.pure/f' "$T/o" || { cat "$T/o"; fail hydrate-refusal; }
 [ "$(cat "$cache/current")" = "$cur" ] || fail hydrate-moved-current
 grep -q ':version "0.9.5"' "$cache/installed.edn" || fail hydrate-moved-installed
-echo "E2E: PASS (base, 2 deltas, cut refusal, upgrade, refreeze 0.9.5, hydrate refusal of a forged delta)"
+# THE SWARM VERB from a tree in sync with 0.9.5 (f2, g1): an env-reaching edit refused at cut, then a pure edit cut,
+# hydrated, laid out
+cp "$T/m2" "$tree/release/RELEASE.edn"; cp "$T/g1" "$tree/records/fixture.pure/g/record"; cp "$T/f2" "$tree/records/fixture.pure/f/record"
+rel cut "$tree" "$store" fixture/pure > "$T/o"; rc=$?
+[ $rc = 1 ] && grep -q 'no records differ' "$T/o" || { cat "$T/o"; fail cut-nothing; }
+printf 'vs-record 1\nname fixture.pure/g\nleaf fn 0 "System/getenv"\n' > "$tree/records/fixture.pure/g/record"
+rel cut "$tree" "$store" fixture/pure > "$T/o"; rc=$?
+[ $rc = 1 ] && grep -q 'CAP REFUSED: record fixture.pure/f .*System/getenv' "$T/o" || { cat "$T/o"; fail cut-tree-refusal; }
+printf 'vs-record 1\nname fixture.pure/g\nleaf fn 0 "count"\n' > "$tree/records/fixture.pure/g/record"
+rel cut "$tree" "$store" fixture/pure | tee "$T/o" | grep -q 'RELEASE delta 0.9.5.1: .* records 1 ' || { cat "$T/o"; fail cut-tree; }
+rel hydrate "$tree" "$store" "$cache" | tee "$T/o" | grep -q '0.9.5 -> 0.9.5.1' || { cat "$T/o"; fail hydrate-cut; }
+cmp -s "$cache/layout/$(head -1 "$cache/current")/records/fixture.pure/g/record" "$tree/records/fixture.pure/g/record" || fail layout-cut
+echo "E2E: PASS (base, 2 deltas, cut refusal, upgrade, refreeze 0.9.5, hydrate refusal of a forged delta, swarm cut from the tree: behind refused, cap refused, cut + hydrate)"
