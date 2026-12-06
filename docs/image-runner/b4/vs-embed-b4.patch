@@ -1,0 +1,204 @@
+--- src/term/hosts/c/vs-embed.c
++++ src/term/hosts/c/vs-embed.c (spike b4, scratch)
+@@ -206,19 +206,53 @@
+   return np;
+ }
+ /* compile record k from the bytes the image wrote (moved, never read for meaning); -> its slot or -1 */
++/* image-runner spike (docs/image-runner-REPORT.md §2f): a record's compiled code cached as <dir>/<fnv64 of its bytes>.cwasm
++   (VS_REC_CWASM_DIR; the key's directory is the caller's: frozen jar sha + delta sha + backend/toolchain id) */
++static const char *rec_cwasm_dir;
++static long long boot_hits, boot_misses, boot_compile_ns, boot_inst_ns, boot_leaf, boot_refused, boot_rows, boot_forms;
++static wasmtime_module_t *module_cached(const uint8_t *b, size_t n, wasmtime_error_t **errp) {
++  wasmtime_module_t *m = NULL;
++  char cp[4300] = "";
++  if (rec_cwasm_dir) {
++    uint64_t h = 1469598103934665603ull;
++    for (size_t i = 0; i < n; i++) { h ^= b[i]; h *= 1099511628211ull; }
++    snprintf(cp, sizeof cp, "%s/%016llx-%zu.cwasm", rec_cwasm_dir, (unsigned long long)h, n);
++    struct stat sb;
++    if (stat(cp, &sb) == 0 && !wasmtime_module_deserialize_file(engine, cp, &m) && m) { boot_hits++; return m; }
++  }
++  *errp = wasmtime_module_new(engine, b, n, &m);
++  if (*errp) return NULL;
++  if (rec_cwasm_dir) {
++    boot_misses++;
++    wasm_byte_vec_t ser;
++    if (!wasmtime_module_serialize(m, &ser)) {
++      char tmp[4400];
++      snprintf(tmp, sizeof tmp, "%s.%d.tmp", cp, (int)getpid());
++      FILE *f = fopen(tmp, "wb");
++      if (f) { int ok = fwrite(ser.data, 1, ser.size, f) == ser.size; if (fclose(f) || !ok || rename(tmp, cp)) unlink(tmp); }
++      wasm_byte_vec_delete(&ser);
++    }
++  }
++  return m;
++}
++static int rec_compile_path(const char *path, int k, char **why);
+ static int rec_compile(int k, char **why) {
++  char path[4200];
++  snprintf(path, sizeof path, "%s/m%d.wasm", host_dir, k);
++  return rec_compile_path(path, k, why);
++}
++static int rec_compile_path(const char *path, int k, char **why) {
+   pthread_mutex_lock(&rec_mu);
+   for (int i = 0; i < nrecs; i++) if (recs[i].k == k) { pthread_mutex_unlock(&rec_mu); return i; }
+   pthread_mutex_unlock(&rec_mu);
+-  char path[4200];
+-  snprintf(path, sizeof path, "%s/m%d.wasm", host_dir, k);
+   size_t n = 0;
+   uint8_t *b = read_file(path, &n);
+   if (!b) { *why = strdup("no-module-file"); return -1; }
+   long long t0 = now_ns();
+-  wasmtime_module_t *m = NULL;
+-  wasmtime_error_t *err = wasmtime_module_new(engine, b, n, &m);
++  wasmtime_error_t *err = NULL;
++  wasmtime_module_t *m = module_cached(b, n, &err);
+   long long t1 = now_ns();
++  boot_compile_ns += t1 - t0;
+   free(b);
+   if (err) { *why = msg_of(err, NULL); wasmtime_error_delete(err); return -1; }
+   pthread_mutex_lock(&rec_mu);
+@@ -433,6 +467,30 @@
+       ex[i] = got;
+       continue;
+     }
++    if (kind == WASM_EXTERN_GLOBAL && mn->size == 1 && mn->data[0] == 'l') {
++      wasmtime_extern_t sg, li;
++      if (img_export(th, cx, caller, "ThreadUnsafeLoadScratch", &sg) && sg.kind == WASMTIME_EXTERN_GLOBAL &&
++          img_export(th, cx, caller, "vs.load.intern", &li) && li.kind == WASMTIME_EXTERN_FUNC) {
++        wasmtime_val_t sv;
++        wasmtime_global_get(cx, &sg.of.global, &sv);
++        uint8_t *mem = wasmtime_sharedmemory_data(shm);
++        memcpy(mem + (uint32_t)sv.of.i32, nn->data, nn->size);
++        wasmtime_val_t a1 = {.kind = WASMTIME_I32, .of.i32 = (int32_t)nn->size}, r1;
++        wasm_trap_t *tr = NULL;
++        wasmtime_error_t *e2 = wasmtime_func_call(cx, &li.of.func, &a1, 1, &r1, 1, &tr);
++        if (!e2 && !tr) {
++          wasm_valtype_t *vt = wasm_valtype_new_i32();
++          wasm_globaltype_t *gt = wasm_globaltype_new(vt, WASM_CONST);
++          wasmtime_global_new(cx, gt, &r1, &ex[i].of.global);
++          wasm_globaltype_delete(gt);
++          ex[i].kind = WASMTIME_EXTERN_GLOBAL;
++          boot_leaf++;
++          continue;
++        }
++        if (e2) wasmtime_error_delete(e2);
++        if (tr) wasm_trap_delete(tr);
++      }
++    }
+     if (kind == WASM_EXTERN_FUNC) {
+       wasmtime_func_new(cx, wasm_externtype_as_functype_const(t), stub_cb, strdup(full), free, &ex[i].of.func);
+       ex[i].kind = WASMTIME_EXTERN_FUNC;
+@@ -1240,6 +1298,86 @@
+   have_shim = 1;
+   wasmtime_module_delete(m);
+ }
++/* image-runner spike: --manifest <file> --root <dir>: every manifest line `<path> <fn|form> <name>` loaded as record
++   k = 1000000 + line, in order, at the image's first read of fd 0 — the native embedder's --manifest boot (vs-boot.c) */
++static const char *boot_manifest, *boot_root;
++static int boot_done;
++static long long t_launch;
++/* image-runner spike, BLOCKER 4 (2026-12-06): with VS_SPIKE_NAME_FNS=1 a manifest `fn` line whose name column is a
++   qualified def name (<ns>/<name>) is NAMED before its load, as THE SESSION's $rec_add names a record it compiles
++   (program_runtime `rowname`): k = 40000 + line (a raw scalar below 65536, which kernel_rowname's uzp passes as is),
++   the name interned as a leaf (the u1 export vs.load.intern over ThreadUnsafeLoadScratch), then
++   __vs-kernel-rowname(k, leaf) (the image's by-index member f<i>, symtab row). The load's vr-row-record(k, R) then
++   publishes vr-set(name, clo0(R)) and arms the name's cell, as for a session-compiled def. -> 1 if named */
++static int spike_name_fn(wasmtime_context_t *cx, wasmtime_caller_t *caller, int k, const char *name) {
++  wasmtime_extern_t sg, li, rn;
++  thr_t *th = &session_thr;
++  if (!img_export(th, cx, caller, "ThreadUnsafeLoadScratch", &sg) || sg.kind != WASMTIME_EXTERN_GLOBAL) return 0;
++  if (!img_export(th, cx, caller, "vs.load.intern", &li) || li.kind != WASMTIME_EXTERN_FUNC) return 0;
++  if (!img_export(th, cx, caller, "__vs-kernel-rowname", &rn) || rn.kind != WASMTIME_EXTERN_FUNC) return 0;
++  wasmtime_val_t sv;
++  wasmtime_global_get(cx, &sg.of.global, &sv);
++  if (!sv.of.i32) return 0;
++  size_t n = strlen(name);
++  memcpy(wasmtime_sharedmemory_data(shm) + (uint32_t)sv.of.i32, name, n);
++  wasmtime_val_t a1 = {.kind = WASMTIME_I32, .of.i32 = (int32_t)n}, leaf, r2;
++  wasm_trap_t *tr = NULL;
++  wasmtime_error_t *e = wasmtime_func_call(cx, &li.of.func, &a1, 1, &leaf, 1, &tr);
++  if (e || tr) { if (e) wasmtime_error_delete(e); if (tr) wasm_trap_delete(tr); return 0; }
++  wasmtime_val_t a2[2] = {{.kind = WASMTIME_I32, .of.i32 = k}, {.kind = WASMTIME_I32, .of.i32 = leaf.of.i32}};
++  e = wasmtime_func_call(cx, &rn.of.func, a2, 2, &r2, 1, &tr);
++  if (e || tr) { char *m = with_exn(cx, msg_of(e, tr)); fprintf(stderr, "vs-embed: name %s: %s\n", name, m); free(m);
++                 if (e) wasmtime_error_delete(e); if (tr) wasm_trap_delete(tr); return 0; }
++  fprintf(stderr, "vs-embed: SPIKE-NAMED k=%d %s (leaf %d)\n", k, name, leaf.of.i32);
++  return 1;
++}
++static void manifest_boot(wasmtime_context_t *cx, wasmtime_caller_t *caller) {
++  long long t0 = now_ns();
++  size_t n = 0;
++  char *txt = (char *)read_file(boot_manifest, &n);
++  if (!txt) { fprintf(stderr, "vs-embed: cannot read manifest %s\n", boot_manifest); return; }
++  txt = realloc(txt, n + 1); txt[n] = 0;
++  int line = 0, loaded = 0, failed = 0;
++  for (char *l = txt, *e; l && *l; l = e ? e + 1 : NULL, line++) {
++    e = strchr(l, '\n'); if (e) *e = 0;
++    char pth[2048], kd[16], nm[512] = "";
++    int ar = -1;
++    if (sscanf(l, "%2047s %15s %511s %d", pth, kd, nm, &ar) < 2) continue;
++    int kk = 1000000 + line, named = 0;
++    if (getenv("VS_SPIKE_NAME_FNS") && !strcmp(kd, "fn") && ar >= 0 && strchr(nm, '/') && strncmp(nm, "records/", 8) && strncmp(nm, "delta/", 6)) {
++      kk = 40000 + line;
++      named = spike_name_fn(cx, caller, kk, nm);
++      /* THE ARMS: THE SESSION names a fn record's arity at compile time ($rowarity, "\x01ra:"<k> = arity + 64); without it a
++         2-arity publication is read as a multi-arity value (MEASURED: `ClassCastException vs.core/prog--pcalls--&`).
++         The manifest's 4th column carries it; rowarity_put is the image's by-index member f<VS_SPIKE_ROWARITY_FI>. */
++      const char *rfi = getenv("VS_SPIKE_ROWARITY_FI");
++      if (named && ar >= 0 && rfi) {
++        char fnm[24]; wasmtime_extern_t ra; snprintf(fnm, sizeof fnm, "f%s", rfi);
++        if (img_export(&session_thr, cx, caller, fnm, &ra) && ra.kind == WASMTIME_EXTERN_FUNC) {
++          wasmtime_val_t a2[2] = {{.kind = WASMTIME_I32, .of.i32 = kk}, {.kind = WASMTIME_I32, .of.i32 = ar + 64}}, r2;
++          wasm_trap_t *tr = NULL; wasmtime_error_t *e2 = wasmtime_func_call(cx, &ra.of.func, a2, 2, &r2, 1, &tr);
++          if (e2 || tr) { fprintf(stderr, "vs-embed: SPIKE-ARITY FAILED k=%d\n", kk); if (e2) wasmtime_error_delete(e2); if (tr) wasm_trap_delete(tr); }
++        }
++      }
++      if (!named) fprintf(stderr, "vs-embed: SPIKE-NAME FAILED k=%d %s\n", kk, nm);
++    }
++    char full[4200];
++    if (pth[0] == '/') snprintf(full, sizeof full, "%s", pth); else snprintf(full, sizeof full, "%s/%s", boot_root, pth);
++    char *why = NULL;
++    int ri = rec_compile_path(full, kk, &why); (void)named;
++    if (ri < 0) { failed++; if (failed <= 3) fprintf(stderr, "vs-embed: boot %s: %s\n", pth, why); free(why); continue; }
++    recs[ri].kind = strcmp(kd, "form") ? 1 : -1;
++    long long ti = now_ns();
++    load_on(&session_thr, cx, caller, 0, ri);
++    boot_inst_ns += now_ns() - ti;
++    if (session_thr.have[ri]) loaded++; else boot_refused++;
++  }
++  free(txt);
++  fprintf(stderr, "VS-EMBED-BOOT records %d loaded %d failed %d refused %lld leaves %lld · cwasm hits %lld misses %lld · "
++          "compile/deserialize %lld ms · instantiate+fill+run %lld ms · boot %lld ms · since launch %lld ms\n",
++          line, loaded, failed, boot_refused, boot_leaf, boot_hits, boot_misses, boot_compile_ns / 1000000,
++          boot_inst_ns / 1000000, (now_ns() - t0) / 1000000, (now_ns() - t_launch) / 1000000);
++}
+ static wasm_trap_t *fd_read_cb(void *env, wasmtime_caller_t *caller, const wasmtime_val_t *a, size_t na,
+                                wasmtime_val_t *r, size_t nr) {
+   (void)env; (void)na; (void)nr;
+@@ -1266,6 +1404,7 @@
+     }
+     return trap;
+   }
++  if (boot_manifest && !boot_done) { boot_done = 1; manifest_boot(cx, caller); }
+   uint8_t *mem = wasmtime_sharedmemory_data(shm);
+   size_t msz = wasmtime_sharedmemory_data_size(shm);
+   uint32_t iovs = (uint32_t)a[1].of.i32, niov = (uint32_t)a[2].of.i32, pn = (uint32_t)a[3].of.i32;
+@@ -1866,6 +2005,7 @@
+     make_engine(0, 1);
+     return mesh_main_with(engine, argc - 1, argv + 1);
+   }
++  t_launch = now_ns();
+   int winch = 0, i = 1;
+   const char *dir = NULL, *cwasm = NULL;
+   int bench = argc > 1 && !strcmp(argv[1], "bench");
+@@ -1882,6 +2022,9 @@
+     else if (!strcmp(argv[i], "-W") && i + 1 < argc) ++i;   /* the stock CLI's engine flags: make_engine sets them */
+     else if (!strcmp(argv[i], "--cli")) cli_env = 1;
+     else if (!strcmp(argv[i], "--repl")) repl_mode = 1;
++    else if (!strcmp(argv[i], "--manifest") && i + 1 < argc) boot_manifest = argv[++i];
++    else if (!strcmp(argv[i], "--root") && i + 1 < argc) boot_root = argv[++i];
++    else if (!strcmp(argv[i], "--rec-cwasm") && i + 1 < argc) rec_cwasm_dir = argv[++i];
+     else break;
+   }
+   make_engine(winch, !(bench && winch));

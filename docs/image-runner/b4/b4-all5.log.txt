@@ -1,0 +1,27 @@
+HEAVY-START 2026-12-06 13:28:52 ET load=18.33 15.76 14.59 availMB=6142 free=35G
+CMD bash work/b4/all5.sh
+== u1r 4 empty
+STEP produce 33300 ms · 16 modules · V rows 8 · R: R 1 0 44652736 26116 2 0 -|R 3 2 44727808 26124 2 1 -|R 5 4 44728768 26132 2 1 -|R 7 6 44797440 26140 2 2 -|R 9 8 44798400 26148 2 2 -|R 11 10 44856832 26156 2 3 -|R 13 12 44652736 26164 2 3 -|R 17 14
+STEP boot+call 30050 ms · 4 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 16 loaded 16 failed 0 refused 0 leaves 0 · cwasm hits 16 misses 0 · compile/deserialize 8 ms · 
+ANSWER: E 1 0 5 0 0 0 -
+== u1r 1 core
+STEP produce 27498 ms · 4 modules · V rows 2 · R: R 1 0 44652736 26116 2 0 -|R 3 2 44727808 26124 2 1 -|
+STEP boot+call 28882 ms · 1 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3216 loaded 3216 failed 0 refused 0 leaves 24867 · cwasm hits 3216 misses 0 · compile/deserializ
+ANSWER: R 1 0 44707968 26128 1 0 1
+== u1r 4 core
+STEP produce 21496 ms · 16 modules · V rows 8 · R: R 1 0 44652736 26116 2 0 -|R 3 2 44727808 26124 2 1 -|R 5 4 44728768 26132 2 1 -|R 7 6 44797440 26140 2 2 -|R 9 8 44798400 26148 2 2 -|R 11 10 44856832 26156 2 3 -|R 13 12 44652736 26164 2 3 -|R 17 14
+STEP boot+call 33801 ms · 4 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3228 loaded 3228 failed 0 refused 0 leaves 24867 · cwasm hits 3228 misses 0 · compile/deserializ
+ANSWER: E 1 0 5 0 0 0 -
+== u1 1 core
+STEP produce 30753 ms · 4 modules · V rows 2 · R: R 1 0 44652800 26112 2 0 -|R 3 2 44727808 26120 2 1 -|
+STEP boot+call 22352 ms · 1 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3216 loaded 3216 failed 0 refused 0 leaves 24867 · cwasm hits 3216 misses 0 · compile/deserializ
+ANSWER: R 1 0 44707968 26124 1 0 1
+== u1 4 core
+STEP produce 22388 ms · 16 modules · V rows 8 · R: R 1 0 44652800 26112 2 0 -|R 3 2 44727808 26120 2 1 -|R 5 4 44728768 26128 2 1 -|R 7 6 44797440 26136 2 2 -|R 9 8 44798400 26144 2 2 -|R 11 10 44856832 26152 2 3 -|R 13 12 44652800 26160 2 3 -|R 17 14
+STEP boot+call 20121 ms · 4 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3228 loaded 3228 failed 0 refused 0 leaves 24867 · cwasm hits 3228 misses 0 · compile/deserializ
+ANSWER: E 1 0 5 0 0 0 -
+== control: u1 4 core, host naming OFF
+STEP produce 24167 ms · 16 modules · V rows 8 · R: R 1 0 44652800 26112 2 0 -|R 3 2 44727808 26120 2 1 -|R 5 4 44728768 26128 2 1 -|R 7 6 44797440 26136 2 2 -|R 9 8 44798400 26144 2 2 -|R 11 10 44856832 26152 2 3 -|R 13 12 44652800 26160 2 3 -|R 17 14
+STEP boot+call 27065 ms · 0 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3228 loaded 3228 failed 0 refused 0 leaves 24867 · cwasm hits 3228 misses 0 · compile/deserializ
+ANSWER: R 1 0 44768576 26172 1 0 [4 false false true]
+HEAVY-END rc=0 wall=322.8s 13:34:15 ET load=17.69 18.04 16.08

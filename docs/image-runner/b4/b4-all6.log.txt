@@ -1,0 +1,33 @@
+HEAVY-START 2026-12-06 13:44:22 ET load=6.03 11.42 13.77 availMB=7828 free=35G
+CMD bash work/b4/all5.sh
+== u1r 4 empty
+STEP produce 14563 ms · 16 modules · V rows 8 · R: R 1 0 44652736 26116 2 0 -|R 3 2 44727808 26124 2 1 -|R 5 4 44728768 26132 2 1 -|R 7 6 44797440 26140 2 2 -|R 9 8 44798400 26148 2 2 -|R 11 10 44856832 26156 2 3 -|R 13 12 44652736 26164 2 3 -|R 17 14
+STEP reloc RELOC 16 records
+ANSWER: R 1 0 44696320 26176 1 0 [1 true true false]
+grep: (standard input): binary file matches
+== u1r 1 core
+STEP produce 12578 ms · 4 modules · V rows 2 · R: R 1 0 44652736 26116 2 0 -|R 3 2 44727808 26124 2 1 -|
+STEP reloc RELOC 4 records
+STEP boot+call 14765 ms · 1 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3216 loaded 3216 failed 0 refused 0 leaves 24881 · cwasm hits 3216 misses 0 · compile/deserializ
+ANSWER: R 1 0 44679488 26128 1 0 1
+== u1r 4 core
+STEP produce 15330 ms · 16 modules · V rows 8 · R: R 1 0 44652736 26116 2 0 -|R 3 2 44727808 26124 2 1 -|R 5 4 44728768 26132 2 1 -|R 7 6 44797440 26140 2 2 -|R 9 8 44798400 26148 2 2 -|R 11 10 44856832 26156 2 3 -|R 13 12 44652736 26164 2 3 -|R 17 14
+STEP reloc RELOC 16 records
+STEP boot+call 13346 ms · 4 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3228 loaded 3228 failed 0 refused 0 leaves 24935 · cwasm hits 3228 misses 0 · compile/deserializ
+ANSWER: R 1 0 44720384 26176 1 0 [1 true true false]
+== u1 1 core
+STEP produce 13345 ms · 4 modules · V rows 2 · R: R 1 0 44652800 26112 2 0 -|R 3 2 44727808 26120 2 1 -|
+STEP reloc RELOC 4 records
+STEP boot+call 12581 ms · 1 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3216 loaded 3216 failed 0 refused 0 leaves 24881 · cwasm hits 3212 misses 4 · compile/deserializ
+ANSWER: R 1 0 44683072 26124 1 0 1
+== u1 4 core
+STEP produce 12925 ms · 16 modules · V rows 8 · R: R 1 0 44652800 26112 2 0 -|R 3 2 44727808 26120 2 1 -|R 5 4 44728768 26128 2 1 -|R 7 6 44797440 26136 2 2 -|R 9 8 44798400 26144 2 2 -|R 11 10 44856832 26152 2 3 -|R 13 12 44652800 26160 2 3 -|R 17 14
+STEP reloc RELOC 16 records
+STEP boot+call 12836 ms · 4 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3228 loaded 3228 failed 0 refused 0 leaves 24935 · cwasm hits 3220 misses 8 · compile/deserializ
+ANSWER: R 1 0 44720512 26172 1 0 [1 true true false]
+== control: u1 4 core, host naming OFF
+STEP produce 12231 ms · 16 modules · V rows 8 · R: R 1 0 44652800 26112 2 0 -|R 3 2 44727808 26120 2 1 -|R 5 4 44728768 26128 2 1 -|R 7 6 44797440 26136 2 2 -|R 9 8 44798400 26144 2 2 -|R 11 10 44856832 26152 2 3 -|R 13 12 44652800 26160 2 3 -|R 17 14
+STEP reloc RELOC 16 records
+STEP boot+call 13527 ms · 0 named · 0 name-failed · X rows 0 · VS-EMBED-BOOT records 3228 loaded 3228 failed 0 refused 0 leaves 24935 · cwasm hits 3228 misses 0 · compile/deserializ
+ANSWER: R 1 0 44717312 26172 1 0 [4 false false true]
+HEAVY-END rc=0 wall=161.8s 13:47:04 ET load=5.03 9.23 12.59
