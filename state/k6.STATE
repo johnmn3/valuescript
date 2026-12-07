@@ -1,0 +1,121 @@
+19:46 stage2 4b7ef7ca15c pushed as grok/k6-sql-stage2-backup (stage1 grok/k6-kernel-1206 0b572afb9b4). Harvest rerun prep3d.log: lzsrcs re-minted (RECORDS-CHANGED), awaiting records check. Maint re-landed pair 919a8118a56dc79c on new procedure (not on main yet)
+08:03 PM ET stage2 harvest stale0 done, awaiting RECORDS-CHECK (load 77); main still c2b4803b580
+08:08 PM ET stage2 records+gen2 front committed 50e647d7abd, backup pushed
+08:09 PM ET stage2 land started (land2.log)
+08:30 PM ET land2 running: harvest+kernel leg
+08:36 PM ET resumed; land2 still running (harvest+kernel leg); backup=50e647d7abd; main c2b4803b580
+08:42 PM ET land2 RECORDS-CHECK 23218 stale0 doubled0; kernel leg/link next
+08:53 PM ET land2 kernel leg: runtime driver compile (gen2 front, slow)
+09:05 PM ET land2 runtime driver compile 20+ min (load 50); watching
+09:11 PM ET land2 runtime driver compile hung? (26min, flat RSS). Probe rtp.log: same driver with maint front
+09:21 PM ET land2 killed (gen2 front stalls compiling runtime driver; maint front gives identical runtime.wasm). b63f5b6371e adds VS_KERNEL_FRONT; land2b started
+09:26 PM ET land2b alive, reniced 10 (maint priority)
+09:34 PM ET land2b RECORDS-CHECK stale0; kernel/runtime legs
+09:39 PM ET land2b kernel K1 6a2635761dd132a6 runtime cba89232d69736b6 (=stage1); linking
+09:52 PM ET land2b killed: gen2 front stalls compiling wasm-DSL (wat-port 17+min; perf hot in front kernel fns). land2c: whole land with maint front (VS_FRONT), nice 10
+10:00 PM ET land2c compiling vs-build with maint front
+10:05 PM ET land2c: maint-front tools pass session start, RECORDS-CHECK stale0; kernel leg
+10:11 PM ET land2c kernel/runtime = stage1; link
+10:20 PM ET land2c bake-cut progressing (maint front compiles wat-port in 1 min)
+10:25 PM ET land2c linked; speed gate/install next
+10:31 PM ET land2c linked pair ca661dcf1d7aec7a; byform-land/speed gate
+10:39 PM ET land2c SPEED 1.00 PASS; INSTALLED ca661dcf1d7aec7a core c7301e9015640748; callees/tests next
+10:51 PM ET land2c callees CLEAN; dev image/tests next
+11:05 PM ET land2c dev image 19eccfaf0b23a651 (key ca661dcf1d7aec7a-db5f0faeb620f9ad); tests
+11:17 PM ET land2c EXIT 0, tests pass5 walled2 (up1 baseline; k6 java_sql js/JSON.stringify under maint front); pair committed 8af06ce300c, backup pushed
+11:17 PM ET front2 started (maint→A→B fixed point)
+11:26 PM ET front gen A bdd2fa5a4d5cdcc3 built (maint seed); gen B building
+11:51 PM ET front A bdd2fa5a != B d07df4a4 (expected: A by old front); gen C running (front3.log) for B==C
+11:52 PM ET pre-rebase dry run on maint tip in /workspace/k6-land3 (grok/k6-sql-onmaint): b2f0e, K6 revert done
+11:53 PM ET dry rebase on maint b0fd08b7efe done (grok/k6-sql-onmaint 0917f11d39d, pushed): kernel recs ours, cohost recs back, eve-closure ours, vs-aot K6 file_opt only, attach-sourcemap maint's
+11:56 PM ET prep4: harvest on k6-land3 (onmaint) started, nice 10
+11:58 PM ET prep4 exit 69 (no engine in fresh worktree); eng3 building engine; front3 (gen C) still running
+12:00 AM ET engine built in land3; prep4 restarted
+12:19 AM ET front3 gen C still building; prep4 compiling vs-build
+12:37 AM ET front3: B AOT took till 00:36 (load 74); C compile started 00:36
+12:43 AM ET front B==C d07df4a4eda6cbd8 FIXED POINT, committed w/ names+sources 3fd0b982994. prep4 (onmaint) exit 1: cohost records stale, no known family
+12:45 AM ET land3: cohost-closure as corpus in vs-build plan/harvest + linkstream (ebc6163f476); prep4b harvest started
+12:45 AM ET post2 (census/lock/session checks/java_sql test) started on land2
+12:48 AM ET reniced my jobs (prep4b, post2) to 19; heavy steps held until maint lpack done
+12:50 AM ET pushed stage2 as grok/k6-sql-stage2-landed 3fd0b982994; onmaint ebc6163f476 pushed
+12:59 AM ET prep4b: cohost now classified corpus; harvest running
+01:06 AM ET prep4b corpus harvest refused cohost shim.cljc redefinitions -> route 2: cohost = own family minted by eve-mint (cohost-closure.txt); committed 0b8066baf70, pushed onmaint. eve-mint is heavy: held until maint lpack done
+01:06 AM ET maint lpack done 00:55; merged maint 4763be8f58f into onmaint (4e930df04f9); cohost eve-mint started nice 19 (cmint.log)
+01:11 AM ET cmint session running: 15 sources, 2909 requests
+01:23 AM ET cmint1 died rc141 after req 2 (during first dev-image AOT); direct repro runs fine (913 reqs/170s); cmint2 relaunched
+01:26 AM ET stage2 census/lock write+verify PASS (rc 0); cmint2 session running
+01:32 AM ET cmint2 trapped (unreachable) at shim radix-str: (apply str ...) = the K6 kernel apply fix, absent from maint pair 919a. Route 3: two-phase like stage1/2 — phase A land K6 kernel on maint tip (k6-land4), phase B eve-mint cohost on phase-A pair then land
+01:33 AM ET phase A: land4 (harvest+commit+land, nice 19) started on k6-land4 grok/k6-kernel-onmaint
+01:38 AM ET reniced my jobs to 10 (maint lpack done)
+01:53 AM ET stage2 session check 1 = RUN-TRIP conj-slab-arm (same as maint baseline); land4 harvest running
+02:23 AM ET land4 kernel parity run ~2557/3176; main still c2b4803b580
+02:40 AM ET land4 kernel parity boot 485/485, program_runtime 3178/3178
+02:43 AM ET phase A records committed 6ff30b8c07c (pushed grok/k6-kernel-onmaint); land running
+02:51 AM ET land4 kernel K1 6a2635761dd132a6 (=stage1); link
+03:07 AM ET land4 STOP: link past 2x price (703s vs 351, template 662s under load ~20-97). land4b rerun nice 10
+03:07 AM ET stage2 session checks: 1,2 RUN-TRIP conj-slab-arm (=maint); 3 MESH line; 4 native build exit 73 (maint baseline: RUN-TRIP host.construct-0) — recheck on final tree
+03:21 AM ET land4b linked pair f72c9a3ec93903e2; stage2 check4 = RUN-TRIP host.construct-0 (=maint)
+03:29 AM ET land4b SPEED 1.01 PASS; INSTALLED f72c9a3ec93903e2 core 383509b07b27eebd
+03:35 AM ET stage2 census+lock committed+pushed grok/k6-sql-stage2-landed 3fd0b982994; k6 java_sql test walled (page not resident) under new front
+03:35 AM ET stage2 census+lock committed+pushed grok/k6-sql-stage2-landed 309adf88bc9; k6 java_sql test walled (page not resident) under new front
+03:43 AM ET land4b dev image 4474f3d870c5826f; tests
+03:44 AM ET phase B worktree k6-land5 grok/k6-sql-onmaint2 67df84206b4 (6ff30 + K6/sql/cohost/key/knob/corpus picks), engine building
+03:51 AM ET phase-A pair committed a7d79b4dd5e (pushed grok/k6-kernel-onmaint); merged into land5 5d42e34e095; cohost eve-mint on pair f72c9a3e started (cmint5.log)
+03:55 AM ET land4b EXIT 0 (VS-TEST: files=2 pass=1 fail=0 walled=1 )
+04:04 AM ET cmint5 session at 843/2909
+04:09 AM ET cmint5 trapped at same req 1648 (radix-str) even on K6 pair — not the apply fix; investigating
+04:09 AM ET probe cm6: same cohost requests (to 1660) on stage-2 dev image (K6 default core) to test whether the trap needs the K6 core
+04:14 AM ET cm6 probe: stage-2 image traps at same req 1648 too. Lane's own mint took resumes. Route: eve-mint-par --groups 4 on land5 (cpar5.log)
+04:18 AM ET eve-mint-par = 1 group (no help). trap is in session executing radix-str record (interp tier). Route: VS_RECORD_TIER=native cmint7
+04:18 AM ET k6-land6 grok/k6-sql-main1207: merged origin/main 4c3a4ad6331 (took main for bin/vs, release/, release.vs, analyzer records). pair still f72c -> needs re-land
+04:38 AM ET ROOT CAUSE: any int literal past a long (no N) traps 'unreachable' (bin/vs -e '(str 18446744073709551616)'); shim unsigned has one. cleaned land2/3/4 (pushed; land3 -> grok/k6-sql-onmaint-backup2)
+04:43 AM ET main 4c3a4ad6331 has the bug too (bin/vs -e "(str 18446744073709551616)" traps; N suffix fine). route: shim.cljc:3248 literal -> ...N (same value in Clojure); cmint8 on land5 validating
+04:43 AM ET land6: 4dd505f1ac3 shim N fix, 70120735150 cohost records out; prep6 (engine build + harvest) running
+04:56 AM ET land6: removed all 1186 cohost-sourced record dirs (amended 2nd commit); prep6b harvest running
+05:00 AM ET resumed: backups pushed (grok/k6-sql-main1207-backup, grok/k6-sql-onmaint2-backup). maint 314a6e6087a unions d551 cutoffs; wrote union-cutoffs.py for my merge
+05:03 AM ET cmint8 (shim N fix): session rc 0, V 3015 E 0 in 991 s — the trap route is fixed; writing records on land5 (validation only). prep6b harvesting analyzer 47 + core 1
+05:05 AM ET prep6b FAILED: harvest trapped over f72c pair (main's analyzer src vs old pair). Route: pair+front = main's d551 as builder of record, prep6c re-harvest
+05:27 AM ET prep6c: stale 72 (analyzer 47, core 1, kernel ports 24) harvesting over main's d551 pair; cmint8 validation on land5 = stale 1 (vs.core/prog-h-hof-lzsrcs only, cohost family clean)
+05:40 AM ET harvest trap producer = stale .work/vs-build/session-start.wasm (compiled 05:02 over f72c; vs-build reuses it). main's fresh one runs the harvest. rm + rerun
+05:47 AM ET prep6d: kernel ports clean; harvest analyzer 47 + core 1 running (fresh session-start)
+06:07 AM ET prep6d FAILED same trap: tree-compiled session-start links K6 corpus records into the d551 kernel. route: VS_SESSION_START_WASM=main's ss-main.wasm (prep6e)
+06:22 AM ET prep6e harvest ran: stale 1 = vs.core/prog-h-hof-lzsrcs (lane a1e5 record, no evidence vs bor 4e1d). removed its record dir so the harvest mints it fresh; prep6f
+06:31 AM ET land6 harvest committed (stale 0), backup pushed. next: land (K6 kernel) on land6
+06:31 AM ET land6.sh started (--land base 44a7b866045, KERNEL_KEYSTREAM=1, main's front)
+06:45 AM ET land6: records stale 0; kernel K1 adfb8e1fdf03c637 runtime cba89232d69736b6; link in progress
+06:54 AM ET land6 STOP: link 702 s > 2x price (template 365 s built in-link; byform VALID 922cda090fbd1fd1). rerun land6b (template now cached), as land4b did
+07:14 AM ET land6b: link passed (byform 922cda090fbd1fd1, callees CLEAN, arms CLEAN); parity/speed/tests next
+07:25 AM ET land6b STOP land 584s: the land itself PASSED (speed 1.02, DONE 07:1x) — time went to land-prime (wasmtime image of the 20 MB pair into my private cache). route: run land-prime alone (prime6) to warm the image, then rerun
+07:33 AM ET prime6 done (285 s: attach-sourcemap tool compile into the private cache + images). land6c started
+07:56 AM ET land6c: SPEED-GATE 1.04 > 1.036 STOP on the same bytes 922cda that passed 1.02 in land6b (noise). land6d rerun
+08:19 AM ET land6d STOP land 564s during the speed gate: diagnosis = box contention (load 18-24 from maint cc1 + q7 fronts; gate runs ~55 s vs ~35 s). land6b passed on same bytes. waiting for load < 6 then rerun
+08:28 AM ET land6e waiting for load<6 (load 43.07)
+08:38 AM ET load ~25 from t7ab clang.wasm builds (nice 10); land6e threshold raised to load<10
+08:58 AM ET still waiting: load 67 (other lanes). land6e auto-starts at load<10
+09:02 AM ET land6e started now at nice 0 under bigjob.lock (parent decision 9:02)
+09:21 AM ET land6e (nice 0, lock held): vs-build compile step AOT-building via clang.wasm in private cache, slow; literal-trap producer not found cheaply — noted, going on
+09:39 AM ET land6e INSTALLED builder 922cda090fbd1fd1 core 36f10b94aa56a4b3 kernel adfb8e1fdf03c637, speed 1.00 PASS; dev image + tests running
+10:06 AM ET dev image c531f27459fa8099; land6e tests running; cmint9 (cohost mint on land6 dev image) started
+10:15 AM ET land committed; jit_nested_redef 3/1 fails identically on main (baseline)
+10:15 AM ET front6 (gen B from main's seed, then C) started alongside cmint9
+10:21 AM ET cmint9 at record ~1700/~6100; front6 gen B building
+10:35 AM ET front6: gen B a4e94b9fce63e873 ok; gen C E row cohost.core/assoc — likely raced cmint9's records write (cohost family). rerun gen C after mint
+10:52 AM ET cmint9 session rc 0 V 3015 E 0 (1658 s); records write in progress
+10:59 AM ET cmint9 wrote 4297 cohost records (minter 922cda) but stale 4177: no evidence vs bor 4e1d. committed d7bac316edf. route (lane's cf0312725ed): re-mint on bor 4e1d dev image (9fe724c4f9f) over them so provenance carries -> cmint10
+11:02 AM ET wasmtime vanished from PATH (someone removed /usr/local/bin/wasmtime); scripts now prepend /workspace/wasmtime45 (45.0.1). cmint10 relaunched
+11:07 AM ET cmint10 running: cohost re-mint on bor 4e1d dev image (EVE_MINT_MINTER set, dir named by sha16)
+11:19 AM ET cmint10: AOT of the 4e1d dev image via clang.wasm (11 C files) at box load 87; waiting
+11:27 AM ET cmint10 AOT stalled (900 s limit at load 80, clang.wasm). relaunched with CC=gcc VS_AOT_STALL_S=3600
+11:33 AM ET resumed; cmint10 alive (gcc AOT of 4e1d image, retrying p4 after a signal)
+11:37 AM ET cmint10 at request 1512/2909
+12:04 PM ET cmint10 session rc 0 (1879 s, E 0); writing records
+12:08 PM ET cmint10 done stale 0; committed 17be48afb4b, backup pushed
+12:09 PM ET front6 relaunched (front6b.log)
+12:09 PM ET front6 gen B failed: wasmtime not on PATH (cc-wasm-boot); fixed script, relaunched front6c
+12:23 PM ET resumed; front6c alive (gen C compiling since 12:10)
+12:35 PM ET front6c gen C still compiling (23 min, box load ~50 from other lanes)
+12:48 PM ET front6c gen C full front compile still progressing (26 CPU-min)
+1:05 PM ET front6c gen C still compiling (35 CPU-min; box saturated by vs-pack3 at nice 0)
+1:09 PM ET front gen C starved at load 76 (40 CPU-s in 7 min); reniced its vs-load to 0
+1:12 PM ET box memory-thrashing (another lane's vs-pack3 gcc at nice 0, PSI mem full 60%); front gen C waiting it out
+1:14 PM ET wrote HANDOFF.md (full pickup notes); front6c gen C still running

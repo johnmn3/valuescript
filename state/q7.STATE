@@ -1,0 +1,33 @@
+Q7 1207 (start 8:15 AM ET Dec 7)
+- branch grok/q7-native-first-1207 in /workspace/q7-1207, from d983c3609c8 + merge origin/main 4c3a4ad6331
+- Q7 touches no records/** (front src/vs/main + src/engine/aot/vs-aot.c + docs) -> cut --each expected empty
+- next: private cache /workspace/q7-logs/xdg; fetch engine; build engine; re-mint front; census+lock; tier2; release check; CI packs; pin; FF
+08:2x re-mint job p1207 started on cbafed09792 (merge of maint 4e3db001e09), VS_AOT_STORE=maint cache
+09:0x p1207 paused (SIGSTOP), resume-locked.sh resumes it under bigjob.lock
+p2.sh queued: commit seed, release pull/cut/check, tier2 (under lock)
+09:46 main moved to 1e9687872e9 (bin/vs VS_E_TIER); merged into branch -> 25a310691c9. K6 land holds lock since 09:03
+09:54 p1207 compile (3761906/3822535) is PAUSED (SIGSTOP), not restarted; resume-locked.sh CONTs it when bigjob.lock frees (K6 holds it). p2.sh waits behind it.
+10:07 lock taken, p1207 resumed
+10:23 committed seed 46e141319b6 key 241ca75dc79fdc33; p2 waiting lock
+10:3x merged maint 1207b (8d189ec55c0) -> dfb9b4538c3, key b82662624cfb6c80, lock PASS; pushed origin+mirror; CI 47854783545 dispatched (both hosts, 300 min). NO PUSHES to this branch during CI. p2 (release pull/cut/check + tier2) waits on lock
+10:52 resumed after interrupt; p2 (pid 3867454) still waiting lock; CI 47854783545 running both legs
+11:34 resumed; p2 still waiting lock (maint lpack4 holds it); CI both legs in progress
+11:55 NEXT (in order): (1) p2 gets lock -> release pull/cut --each/check, then tier2 (battery.log, smoke.log; known reds gates 10/17, wasmtime timers_core 14/28)
+ (2) CI 47854783545 success -> read PIN-<host>.txt on mirror r8-artifacts/engine-native at the run's publish commit; edit both host blocks of pin.h (PIN_REPO SeniorCareMarket, COMMIT, BASE, ZST/GZ sha+parts, SHA256, SOURCE_KEY b82662624cfb6c80); one pin commit (+ RELEASE.edn if cut changed it); check-pin.sh HEAD OK
+ (3) fresh-clone zero-compile check (gate-fresh-clone / VS_AOT_NO_COMPILE, clang.wasm hidden) + prim_rows cold run, under lock
+ (4) bin/vs release push (origin, then VS_RELEASE_REMOTE mirror); ls-remote main; if main moved: merge, recut, re-check key; push HEAD:main FF; read back; UPDATES.md note on bazel-grok/1brc (/workspace/1brc-mb)
+11:57 p2 has lock; release pull OK; cut --each running
+12:02 release cut --each: REFUSED nothing to cut (Q7 has no records; RELEASE.edn unchanged = maint 0.9.5.5); release check OK; tier2 running (battery.log)
+12:16 battery: FAIL 10, 17 (known), 16 check-scaling 'vs not on PATH' (env; maint battery2 PASS with PATH) -> rerun 16 with PATH after p2
+12:19 main moved to 6d9f0895 (engine tier-up); maint now 1207c. New branch grok/q7-native-first-1207b = HEAD + merge maint-1207c. Killed p2 battery (old tree, stale; frees lock for maint lpack5). CI 47854783545 packs now stale (engine changed) -> need new run
+12:21 branch 1207b 9a7dda99730 pushed origin+mirror; key 39c3d5e6daec1dcd; census same, lock PASS; old CI cancelled; packs run 47877801444 dispatched 12:21
+12:22 p3 (engine build from src, release check, battery3, smoke3, PATH set) launched, waiting bigjob.lock behind maint lpack5
+12:34 resumed: p3 alive waiting lock (maint lpack5 holds); CI 47854783545 cancelled (stale); 47877801444 both legs in_progress
+12:45 p3: lock taken, engine built, release check OK; battery3 running
+12:49 battery3: only FAIL 10,17 (known); 16 PASS with PATH; smoke3 running
+13:09 smoke3 running (box load ~80 from other seats)
+== 13:14 HANDOFF SNAPSHOT ==
+branch grok/q7-native-first-1207b @ 9a7dda99730 (worktree /workspace/q7-1207), pushed origin + mirror. = Q7 + maint-1207b + merge origin/grok/maint-landing-1207c (which contains main 6d9f0895543). key 39c3d5e6daec1dcd. census same, build-lock PASS.
+CI packs: SeniorCareMarket run 47877801444 (both hosts, dispatched 12:21). Old 47854783545 cancelled (stale engine). Push NOTHING to 1207b while it runs.
+p3.sh (pid 296574) holds bigjob.lock: engine OK, release check OK (0.9.5.5, cut = nothing to cut), battery3 FAIL 10,17 only (known), smoke3.log running.
+NEXT: CI success -> read PIN-<host>.txt from mirror r8-artifacts/engine-native publish commit -> edit both pin.h host blocks (format of 6d9f0895543) with SOURCE_KEY 39c3d5e6daec1dcd -> one pin commit, bash toolchain/engine-prebuilt/check-pin.sh HEAD OK -> fresh-clone zero-compile (clang.wasm blocked) under lock -> bin/vs release push (origin, then VS_RELEASE_REMOTE=mirror) -> ls-remote main; if moved merge+recheck key -> git push origin HEAD:main (FF) -> read-back -> note in /workspace/1brc-mb UPDATES.md (bazel-grok/1brc).

@@ -1,0 +1,35 @@
+T7 landing, 2026-12-07 (ET)
+08:12 start. local tip ad18bee001d (/workspace/t7ab). target branch grok/t7-thin-lto-1207. main 4c3a4ad6331 (base 0.9.5).
+Mirror push authorized (t233u,t232u,t208u).
+Steps: [ ] merge main  [ ] re-harvest  [ ] landing+tests  [ ] tier2  [ ] release cut --each + check  [ ] release push origin+mirror
+       [ ] CI packs both hosts (one run)  [ ] fresh-clone zero-compile  [ ] pin commit + check-pin  [ ] FF main  [ ] mailbox note
+08:20 DECISION: ad18bee sits on 148 unlanded maintenance commits (cd35fa567ff); merging it would land maintenance under T7. Instead grok/t7-thin-lto-1207 = origin/main 4c3a4ad6331 + T7 cherry-pick -> adbc39916f0 (src/engine/aot/vs-aot.c + docs only; key c12b97c75903830e unchanged; no records change -> no harvest/landing/cut needed).
+08:21 pushed adbc39916f0 to origin + mirror. CI run 47828024249 (darwin-aarch64 linux-x86_64) dispatched. Push nothing to this branch during the run.
+08:37 tier2 started (tier2.log) under lock; release check OK (chain 0, no records change -> no cut/release push needed); cut --each attempt timed out at 600s with no output, skipped
+09:04 killed tier2 (held lock 35 min, compiling kernel thin via clang.wasm in private cache; yields to maintenance/K6 priority)
+09:05 tree's prebuilt/ was stale (yesterday's partial pack) -> refetched main pack, rebuilt T7 engine; T7 vs-aot finds the prebuilt kernel under VS_AOT_NO_COMPILE (not a T7 bug).
+09:10 main moved to 1e9687872e9 (bin/vs VS_E_TIER, key 1d4668ee6772f591). Cancelled CI 47828024249 (its linux leg had failed at release-store: mirror had no records-image then; it does now). Merged main -> 899cc714e2f, pushed origin+mirror, CI 47838373721 (both hosts) dispatched.
+NEXT: tier2 (queue under lock behind maint/K6), fresh-clone gate on CI packs, pin commit, FF main. If maint lands (~10:30), merge main + recut CI.
+09:40 linux leg failed twice same way (release-store auth + set -e). Fixed at producer b02041f5aed, pushed origin+mirror, cancelled 47838373721, redispatched
+10:05 CI 47842494183 linux leg past the release-store point (build and pack still running 25+ min); tier2 still queued politely behind K6 land
+10:52 CI 47842494183 both legs still running; tier2 still queued (lock: maint lpack4)
+11:07 darwin-aarch64 leg SUCCESS (gate included); linux still running
+11:40 main moved to 6d9f0895543 (ER18 tier-up, vs-aot.c/vs.c). Cancelled 47842494183 (darwin had passed, linux running; stale now). Merged main -> 932c0df2b01 (clean, key 03e6a9a1c8a84c88). Pushing + dispatching (push-dispatch.log)
+11:45 pushed 932c0df2b01 origin+mirror; CI 47868683880 (both hosts) dispatched; local engine rebuilt for merged tree (tier2 queued, polite)
+12:10 CI 47868683880 both legs running; main still 6d9f0895543; tier2 queued (lock: maint lpack5)
+12:45 CI 47868683880 still running both legs; pin-apply.py prepared; tier2 still queued
+13:15 CI still running both legs; main 6d9f0895543; tier2 queued (maint lpack6 holds lock)
+=== HANDOFF SNAPSHOT 13:17 ET ===
+Branch grok/t7-thin-lto-1207 @ 932c0df2b01 (origin + mirror SeniorCareMarket/valuescript), worktree /workspace/t7ab.
+  = main 6d9f0895543 + T7 (adbc39916f0: src/engine/aot/vs-aot.c thin LTO + docs/receipts/t7-thin-lto) + b02041f5aed (producer fix:
+    toolchain/release-store uses checkout extraheader creds; build-and-pack rgot set -e). Source key 03e6a9a1c8a84c88. No records change
+    -> no harvest/landing/release cut (release check OK, chain unchanged).
+CI: engine-prebuilt run 47868683880 on mirror (both hosts, dispatched 11:45). Push NOTHING to the branch until it finishes.
+When it succeeds: publish job prints "Fill ... PIN_COMMIT with <sha>" (mirror r8-artifacts/engine-native).
+  then: python3 /workspace/t7ab-work/pin-apply.py <sha>  (rewrites darwin-aarch64 + linux-x86_64 blocks; REVIEW git diff pin.h, keep comments sane)
+        bash toolchain/engine-prebuilt/check-pin.sh HEAD -> OK ; commit "pin.h: darwin-aarch64 + linux-x86_64 -> the packs of 932c0df2b01 (key 03e6a9a1c8a84c88; run 47868683880)"
+        fresh-clone zero-compile: CI's own first-run gate step (compiles forbidden, clang.wasm hidden) per host = the check; optionally gate-fresh-clone.sh locally.
+        tier2: polite.sh ./tier2.sh queued (log tier2.log; known reds gates 10/17, wasmtime timers_core 14/28).
+        FF main: git ls-remote origin refs/heads/main == base; git push origin HEAD:main; read back; note on bazel-grok/1brc UPDATES.md (/workspace/1brc-mb).
+If main moves (key change or src/engine change): merge origin/main, push origin+mirror, cancel/redispatch CI (gh workflow run engine-prebuilt.yml -R SeniorCareMarket/valuescript --ref grok/t7-thin-lto-1207 -f hosts="darwin-aarch64 linux-x86_64").
+A/B (2026-12-06, main c2b4803b580, scoreboard): native thin/base 31 rows x0.778 / x0.906; stored x0.811 / x1.141 (load burst); first build +19.5 s / +30.3 s; VS/JVM headline 9.9->8.2, 10.7->6.0.
