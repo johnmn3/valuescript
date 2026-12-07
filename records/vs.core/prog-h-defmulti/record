@@ -1,9 +1,9 @@
 vs-record 1
 name vs.core/prog-h-defmulti
 source src/vs/core.vs
-span sha256:c58e0f25f4f77f716a84d452d48621d875348665b86bb8ce9e57c52e98677750 554
-module fn fn.wasm sha256:0bbbb258c51bb1b587d8351ae1728a47aed9b8b0236e5115070b9456cd55bdf3 2108 kind=1
-module clo-655e675d44420e70 clo-655e675d44420e70.wasm sha256:b1b20a6f93fd0e7c057c2dcf023924891e66397c1e3d5f6475f5a55591934f05 359 kind=1 cid=clo-655e675d44420e70 capc=1 argc=1
+span sha256:f29b1133ac1221a0b67531f02c3d4e9ea8f329468fbb1294bd830e9de64a3439 536
+module fn fn.wasm sha256:966bd819c3b54b24b6de8b472404a9d1fae72440f002c4ee5759e9ef20dc2dcc 2060 kind=1
+module clo-615a0f3b09ed57f2 clo-615a0f3b09ed57f2.wasm sha256:f3fe2807459ee48b24af4db542b870baae4923038d164632bf5ef7ef112a14d5 811 kind=1 cid=clo-615a0f3b09ed57f2 capc=0 argc=2
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
 leaf fn 2 "vs.core/rt-nil?"
@@ -28,13 +28,24 @@ leaf fn 20 "vs.core/rt-passoc"
 leaf fn 21 "\x02:message"
 leaf fn 22 "throw-error"
 leaf fn 23 "vs.core/rt-atom-new"
-leaf fn 24 "identity"
-leaf fn 25 "clo-655e675d44420e70"
-leaf fn 26 "vs.core/rt-vfn"
-leaf fn 27 "vs.core/rt-mfn-new"
-leaf clo-655e675d44420e70 0 "vs.core/prog-h-mm-dispatch"
+leaf fn 24 "clo-615a0f3b09ed57f2"
+leaf fn 25 "vs.core/rt-mfn-new"
+leaf clo-615a0f3b09ed57f2 0 "vs.core/prog-h-mm-best"
+leaf clo-615a0f3b09ed57f2 1 "vs.core/rt-seqat"
+leaf clo-615a0f3b09ed57f2 2 "No method in multimethod '"
+leaf clo-615a0f3b09ed57f2 3 "vs.core/prog--nth--2"
+leaf clo-615a0f3b09ed57f2 4 "' for dispatch value: "
+leaf clo-615a0f3b09ed57f2 5 "vs.core/vs-pr-str"
+leaf clo-615a0f3b09ed57f2 6 "vs.core/prog--str--4"
+leaf clo-615a0f3b09ed57f2 7 "vs.core/rt-map0"
+leaf clo-615a0f3b09ed57f2 8 "\x02:vs-type"
+leaf clo-615a0f3b09ed57f2 9 "java.lang.IllegalArgumentException"
+leaf clo-615a0f3b09ed57f2 10 "vs.core/rt-passoc"
+leaf clo-615a0f3b09ed57f2 11 "\x02:message"
+leaf clo-615a0f3b09ed57f2 12 "throw-error"
 inline vs.core/prog-h-defonce-rooted?
+inline vs.core/prog-h-mm-resolve
 inline vs.core/prog-h-mm-state0
 inline vs.core/prog-h-throwable
 layout value
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691 cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
