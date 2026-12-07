@@ -96,3 +96,10 @@ STATUS 2026-12-07 (ET) — CORRECTION of my previous STATUS: I banked the releas
   toolchain/release-pin, bin/vs release push (gate 21).
 READY disp-1207/b-loader 484f706b5 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN; pin-check port keys and RED rules not-verified=release_test boot-manifest; K-1 pair not built
 READY disp-1207/k1 fb92222d3 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN, clean merges not-verified=no pair built; release tool not re-pinned (landing step, gate 21)
+CORRECTION 2026-12-07 (ET) — my previous STATUS called a bash port of check-release-pin a fix. Bash and Python are not the
+  project's languages; that was fake work. Now: toolchain/release-pin.vs (ValueScript: `keys`, `check [--strict]`, `pin`)
+  replaces scripts/check-release-pin (Python, then my bash) and toolchain/release-pin (bash), both deleted. Gate 21 runs it at the
+  landing via `bin/vs run`; tier 1 compiles nothing and no longer reads the pin. NOT VERIFIED (no VS runner here): at the landing,
+  `keys` must print source c3c121d2… / direct 290528d4… on 8062c6b678's release.vs files, then gate 21.
+READY disp-1207/b-loader 74738be0d base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN not-verified=release-pin.vs, release_test boot-manifest, K-1 pair
+READY disp-1207/k1 bd83b5c78c base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN, clean merges not-verified=no pair built; release tool re-pin is a landing step (gate 21)
