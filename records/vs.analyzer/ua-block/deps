@@ -12,6 +12,7 @@ not
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-5
+vs.analyzer/esc-cond-if
 vs.analyzer/esc-even?
 vs.analyzer/esc-syms-in
 vs.analyzer/ls-core-name?

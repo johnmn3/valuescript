@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/esc-cond-if
+source src/vs/analyzer.vs
+span sha256:b0e3d70ffe06d597dbacce409a881935e87d23e89092fb00cd913f89ff067fc5 309
+module fn fn.wasm sha256:b9c474f97529e6681b32029cd60bdb59faf0dfecebdf6b348f84f0dc3c48242d 1320 kind=1
+leaf fn 0 "vs.analyzer/esc-cond-if"
+leaf fn 1 "if"
+leaf fn 2 "vs.analyzer/reader-symbol"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/accumulator-3"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "vs.analyzer/accumulator-4"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

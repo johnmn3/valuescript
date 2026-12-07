@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/esc-sra-rw
 source src/vs/analyzer.vs
 span sha256:7f778475f798a64b542cdd2c14fa9d82f794ffede273a6532465a3aa941e5163 1200
-module fn fn.wasm sha256:18f6ede75c9dc007b78a7bfdc38e2b4a45edfaf43f0a3bdb1ed69c613af2ea25 8976 kind=1
+module fn fn.wasm sha256:191930bc7cbe58ae0658d334fa6d99f97ee452fdfc1869cd867dcf17d6246edf 9898 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "refuse "
 leaf fn 2 "r9"
@@ -23,19 +23,22 @@ leaf fn 16 "vs.analyzer/vs-kw-text"
 leaf fn 17 "vs.analyzer/zh-half"
 leaf fn 18 "identity"
 leaf fn 19 "greater-than"
-leaf fn 20 "get"
-leaf fn 21 "r10"
-leaf fn 22 "quote"
-leaf fn 23 "syntax-quote"
-leaf fn 24 "vs.analyzer/form-mentions?"
-leaf fn 25 "r11"
-leaf fn 26 "vs.analyzer/reader-accum-new"
-leaf fn 27 "vs.analyzer/esc-sra-rw"
-leaf fn 28 "vs.analyzer/reader-accum-push"
-leaf fn 29 "vs.analyzer/make-list"
-leaf fn 30 "vs.analyzer/make-vector"
-leaf fn 31 "vs.analyzer/form-set?"
-leaf fn 32 "r12"
+leaf fn 20 "clojure.core"
+leaf fn 21 "vs.core"
+leaf fn 22 "cljs.core"
+leaf fn 23 "get"
+leaf fn 24 "r10"
+leaf fn 25 "quote"
+leaf fn 26 "syntax-quote"
+leaf fn 27 "vs.analyzer/form-mentions?"
+leaf fn 28 "r11"
+leaf fn 29 "vs.analyzer/reader-accum-new"
+leaf fn 30 "vs.analyzer/esc-sra-rw"
+leaf fn 31 "vs.analyzer/reader-accum-push"
+leaf fn 32 "vs.analyzer/make-list"
+leaf fn 33 "vs.analyzer/make-vector"
+leaf fn 34 "vs.analyzer/form-set?"
+leaf fn 35 "r12"
 inline vs.analyzer/esc-key-ix
 inline vs.analyzer/esc-l
 inline vs.analyzer/esc-sym-is?
