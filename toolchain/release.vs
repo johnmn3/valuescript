@@ -250,6 +250,39 @@
                   " · caps checked " (get-in d [:im :cap-verdict :checked])))
     0))
 
+(defn- cut-each!
+  "a landing's records over the pinned release, one delta per library: the tree's delta (delta-from-tree) partitioned by
+   the library owning each record's namespace, cut in library order, each over the one before it — so every delta
+   redefines only its own library's Vars, as cut-delta requires (`cut <library>` takes the whole tree's delta for one
+   library and refuses a landing that touches several). A record no library owns is refused, naming it."
+  [tree store]
+  (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn (cut a base first)" {}))))
+        bundle (rel/check-bundle! (read-bundle tree))
+        base (get-in m [:base :sha256])
+        base-ents (rel/entries (store-fetch store base))
+        ft (delta-from-tree tree base base-ents (chain-of store m))
+        lib-of (fn [nm] (or (rel/library-of bundle (rel/record-ns nm))
+                            (throw (ex-info (str "REFUSED: record " nm " (namespace " (rel/record-ns nm) ") has no library in release/caps") {}))))
+        groups (group-by (fn [[_ _ nm _]] (lib-of nm)) (:rows ft))]
+    (doseq [lib (sort (keys groups))]
+      (let [m (rel/check-manifest (read-manifest tree))
+            prior (chain-of store m)
+            parent (if (seq prior) (:sha (last prior)) base)
+            rows (vec (get groups lib))
+            ents (into {} (map (fn [[e _ _ _]] [e (get (:ents ft) e)]) rows))
+            bs (rel/cut-delta {:base base :parent parent :library lib :owner-grants #{} :base-ents base-ents :prior prior
+                               :bundle bundle :ents ents :rows rows})
+            d (rel/load-delta bs)
+            h (store-put! store bs)
+            n (inc (count (:chain m)))
+            m2 (-> m (update :chain conj {:d n :sha256 h :parent parent :library lib :bytes (count bs)
+                                          :touches (:touches (:im d)) :cap-verdict (:cap-verdict (:im d))})
+                   (assoc :version (str (get-in m [:base :version]) "." n)))]
+        (write-manifest! tree (rel/check-manifest m2))
+        (println (str "RELEASE delta " (:version m2) " (" lib "): " (rel/sha16 h) " · " (count bs) " bytes · records "
+                      (count (:touches (:im d))) " · caps checked " (get-in d [:im :cap-verdict :checked])))))
+    0))
+
 (defn- refreeze! [tree store]
   (let [m (rel/check-manifest (read-manifest tree))
         bundle (rel/check-bundle! (read-bundle tree))
@@ -320,6 +353,7 @@
       (and (= v "base") (= 3 (count r))) (apply base! r)
       (and (= v "delta") (>= (count r) 6) (even? (count r))) (delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r))
       (and (= v "cut") (= 3 (count r))) (delta! (r 0) (r 1) (r 2) nil [])
+      (and (= v "cut-each") (= 2 (count r))) (apply cut-each! r)
       (and (= v "refreeze") (= 2 (count r))) (apply refreeze! r)
       (and (= v "hydrate") (= 3 (count r))) (apply hydrate! r)
       (and (= v "status") (= 2 (count r))) (apply status! r)
