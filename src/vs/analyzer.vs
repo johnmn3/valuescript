@@ -5102,7 +5102,7 @@
                  (if (< i (js-length mods))
                    (recur (+ i 1) (reader-accum-push (reader-accum-push a (ua-sym (js-nth mods i))) (ua-sym (js-nth mods i))))
                    a))))
-(declare ua-block)
+(declare ua-block esc-syms-in esc-zh-loop)
 ;; a conditional statement st: its test at ti, the statements [ta, tb) when the test holds, [ea, eb) when it does not
 (defn ua-cond [st ix rest names scope ns]   ;; ix: [ti ta tb ea eb], the test and the two arm ranges
   (let [ti (form-nth ix 0) ta (form-nth ix 1) tb (form-nth ix 2) ea (form-nth ix 3) eb (form-nth ix 4)
@@ -5170,7 +5170,7 @@
                                                   (ua-tuple mods))))
                    rest))
       (ua-rebind (reader-accum-push (reader-accum-push (reader-accum-new) e) (ua-read counted names scope ns)) mods
-                 (make-list (accumulator-3 (reader-symbol "loop")
+                 (esc-zh-loop (make-list (accumulator-3 (reader-symbol "loop")
                                            (ua-loop-binds (reader-accum-push (reader-accum-push (reader-accum-new) x) 0) mods)
                                            (make-list (accumulator-4 (reader-symbol "if")
                                                                      (make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") x e))
@@ -5181,7 +5181,7 @@
                                                                                                                                       (make-list (accumulator-3 (vs.reader-host/sym "+" "clojure.core") x 1)))
                                                                                                                    mods)
                                                                                                          true scope ns)))
-                                                                     (ua-tuple mods)))))
+                                                                     (ua-tuple mods))))) mods scope ns)
                  rest))))
 ;; the statements f[i, to) and then EXIT, as one form. hyg: EXIT is this rewrite's own (a recur, a tuple, nil) — a
 ;; `let` statement may then hold it inside its bindings; the let body's own value form is the program's and may not
@@ -5245,7 +5245,13 @@
                         (ua-block f (+ i 1) to names exit hyg scope ns))
                 (if (if last? hyg false)
                   (make-list (accumulator-3 (reader-symbol "let") bv2 (ua-block st 2 n names exit true scope ns)))
-                  (do (reset! ua-bad true) st))))
+                  ;; ESC: a writing let statement with statements after it (the seen callee's inlined body is one): the
+                  ;; rest moves into its body when the rest names none of its binders, else it is refused as before
+                  (let [rest (ua-block f (+ i 1) to names exit hyg scope ns)
+                        bs (loop [j 0 a (reader-accum-new)] (if (< j nb) (recur (+ j 2) (esc-syms-in (form-nth bv j) a)) a))]
+                    (if (ua-mentions? rest bs)
+                      (do (reset! ua-bad true) st)
+                      (make-list (accumulator-3 (reader-symbol "let") bv2 (ua-block st 2 n names rest true scope ns))))))))
             :else
             (ua-do2 (ua-read st names scope ns) (ua-block f (+ i 1) to names exit hyg scope ns))))
         (ua-do2 st (ua-block f (+ i 1) to names exit hyg scope ns))))
@@ -5314,8 +5320,9 @@
                         (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth bv j))
                                                           (ua-read (form-nth bv (+ j 1)) names scope ns))))
                     a))]
-        (make-list (accumulator-3 (form-nth x 0) (ua-loop-binds pre mods)
-                                  (ua-block x 2 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods scope ns) true scope ns))))
+        (esc-zh-loop (make-list (accumulator-3 (form-nth x 0) (ua-loop-binds pre mods)
+                                               (ua-block x 2 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods scope ns) true scope ns)))
+                     mods scope ns))
       (do (reset! ua-bad true) x))))
 ;; ── ESC — THE FORM'S ESCAPE AND DESTINATION ANALYSIS (eve-release, 2026-12-06; John 3:19 PM ET: "full form analysis") ──
 ;; docs/escape-analysis-ARCHAEOLOGY.md is the map of what this reuses: ZH's ownership (an owned linear accumulator is a
@@ -5338,7 +5345,8 @@
 ;;   of h, no binder of a param or of F, and none of its free names a local of the call site. Inlined to depth 4; a
 ;;   callee that does not qualify leaves F shared, and the let is analyzed as written. Calls link directly
 ;;   (lu-fresh's note: a with-redefs does not reach a compiled caller), so the copy holds at run time as ZH's NAME__zh does.
-(declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts esc-syms-in ua-let-form1 zh-half)
+(declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts esc-syms-in ua-let-form1 zh-half
+         zh-on? zh-loop-site zh-helpers zh-caps-emitted zh-n zh-site-vars)
 (defn esc-l [acc] (make-list acc))
 (defn esc-sym-is? [x nm] (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) nm) false) false))
 ;; every symbol name in a binding position of x (let / loop / fn params / doseq … vectors, destructuring included), onto acc
@@ -5537,6 +5545,28 @@
         nil))
     nil))
 ;; the let's value form: a loop carries the cells, anything else is a READ
+;; ESC — THE CELL'S COLLECTION IS ZH'S: a carried loop's cells are loop locals seeded from the let's init, so the loop is
+;; ZH's owned accumulator shape (THE OWNED LOOP ACCUMULATOR, P9's local seed) — but ZH walks the root form BEFORE this
+;; rewrite, so the rewritten loop is handed to zh-loop-site here. locals: the carried cells (the seeds P9 reads); a local
+;; that shadows any head ZH reads keeps the loop as written. A site that would need a helper def (zh-helpers — the root's
+;; splice has already run) is dropped, ZH's state restored, and the loop stays as written.
+(defn esc-zh-shadowed? [scope]
+  (or (local-head? "conj" scope) (local-head? "assoc" scope) (local-head? "dissoc" scope) (local-head? "disj" scope)
+      (local-head? "update" scope) (local-head? "assoc-in" scope) (local-head? "update-in" scope) (local-head? "get" scope)
+      (local-head? "count" scope) (local-head? "nth" scope) (local-head? "reduce" scope) (local-head? "reduce-kv" scope)
+      (local-head? "cond" scope) (local-head? "if-let" scope) (local-head? "if-some" scope) (local-head? "transient" scope)
+      (local-head? "persistent!" scope) (local-head? "vector?" scope) (local-head? "conj!" scope) (local-head? "assoc!" scope)
+      (local-head? "dissoc!" scope) (local-head? "disj!" scope)))
+(defn esc-zh-loop [lp mods scope ns]
+  (if (if (zh-on?) (if (> (js-length mods) 0) (not (esc-zh-shadowed? scope)) false) false)
+    (let [h0 (deref zh-helpers) c0 (deref zh-caps-emitted) n0 (deref zh-n) v0 (deref zh-site-vars)
+          z (zh-loop-site lp (make-vector (loop [i 0 a (reader-accum-new)]
+                                            (if (< i (js-length mods)) (recur (+ i 1) (reader-accum-push a (js-nth mods i))) a)))
+                          ns)]
+      (if (if (nil? z) false (= (if (nil? h0) 0 (form-count h0)) (let [h1 (deref zh-helpers)] (if (nil? h1) 0 (form-count h1)))))
+        z
+        (do (reset! zh-helpers h0) (reset! zh-caps-emitted c0) (reset! zh-n n0) (reset! zh-site-vars v0) lp)))
+    lp))
 (defn ua-exit [x names scope ns]
   (if (if (= (ua-hn x) "loop") (ua-mentions? x names) false) (ua-carry-loop x names scope ns) (ua-read x names scope ns)))
 (defn ua-let-form [form uname scope ns]
@@ -11583,13 +11613,19 @@
   (let [bv (if (> (form-count x) 2) (form-nth x 1) nil)]
     (if (if (nil? bv) false (form-vector? bv))
       (let [nv (form-count bv)]
-        (loop [i 0 l locals]
+        ;; a binding of the accumulator's own name to a linear update of it (ESC's carried cell: (let [a (conj a x)] …
+        ;; (recur … a …))) is the update in place — the new value is the one owned from there on, as zh-lin-let's
+        (loop [i 0 out (reader-accum-new) l locals]
           (if (< (+ i 1) nv)
-            (if (if (zh-binds? (form-nth bv i) a) false (zh-read-ok? (form-nth bv (+ i 1)) a l ns))
-              (recur (+ i 2) (vs.macros/add-binding-locals (form-nth bv i) l))
-              nil)
+            (let [b (form-nth bv i) init (form-nth bv (+ i 1))]
+              (if (zh-is? b a)
+                (let [i2 (zh-lin init a l ns)]
+                  (if (nil? i2) nil (recur (+ i 2) (reader-accum-push (reader-accum-push out b) i2) l)))
+                (if (if (zh-binds? b a) false (zh-read-ok? init a l ns))
+                  (recur (+ i 2) (reader-accum-push (reader-accum-push out b) init) (vs.macros/add-binding-locals b l))
+                  nil)))
             (if (= i nv)
-              (let [acc (zh-tail-body (accumulator-2 (form-nth x 0) bv) x 2 a j nb l ns)] (if (nil? acc) nil (zh-l acc)))
+              (let [acc (zh-tail-body (accumulator-2 (form-nth x 0) (make-vector out)) x 2 a j nb l ns)] (if (nil? acc) nil (zh-l acc)))
               nil))))
       nil)))
 (defn zh-tail-cond [x a j nb locals ns]
