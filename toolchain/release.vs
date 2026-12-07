@@ -218,11 +218,13 @@
                     (throw (ex-info (str "REFUSED: " k " in this tree is the version before delta " (rel/sha16 (:sha d))
                                          " — the tree is behind the release; merge and rebuild, then cut") {})))
                   (recur (rest vs) (or older (and (some? b) (= b bs))))))))
-        dirs (distinct (map (fn [k] (subs k 0 (str/last-index-of k "/"))) (keys changed)))
+        ;; an entry's record directory is records/<ns>/<name> — a built/ stamp sits one level below it
+        rec-dir (fn [k] (str/join "/" (take 3 (str/split k #"/"))))
+        dirs (distinct (map rec-dir (keys changed)))
         name-of (fn [d] (or (rel/record-name (or (get mine (str d "/record")) (get cur (str d "/record")) ""))
                             (throw (ex-info (str "REFUSED: " d " has no record file naming it") {}))))
         rows (vec (for [k (sort (keys changed))]
-                    (let [d (subs k 0 (str/last-index-of k "/")) nm (name-of d)]
+                    (let [d (rec-dir k) nm (name-of d)]
                       [k "fn" nm (get last-touch nm "base")])))]
     (when (empty? changed) (throw (ex-info "REFUSED: no records differ from the pinned release (nothing to cut)" {})))
     {:rows rows :ents changed :dirs dirs}))
