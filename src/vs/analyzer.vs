@@ -5110,7 +5110,7 @@
                  (if (< i (js-length mods))
                    (recur (+ i 1) (reader-accum-push (reader-accum-push a (ua-sym (js-nth mods i))) (ua-sym (js-nth mods i))))
                    a))))
-(declare ua-block esc-syms-in esc-zh-loop)
+(declare ua-block esc-syms-in esc-zh-loop ua-carry-loop ua-ltail ua-exit esc-clause?)
 ;; a conditional statement st: its test at ti, the statements [ta, tb) when the test holds, [ea, eb) when it does not
 (defn ua-cond [st ix rest names scope ns]   ;; ix: [ti ta tb ea eb], the test and the two arm ranges
   (let [ti (form-nth ix 0) ta (form-nth ix 1) tb (form-nth ix 2) ea (form-nth ix 3) eb (form-nth ix 4)
