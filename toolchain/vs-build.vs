@@ -177,8 +177,9 @@
         tab (mp/name-table (aget names 0) (mp/buf-n names))
         eve (let [t (file/read-file (str tree "/toolchain/eve-closure.txt"))]
               (lines-of t))
-        ;; the cohost family (toolchain/cohost-closure.txt) is corpus: harvested in the corpus leg after src/vs's files,
-        ;; linked into the builder's stream (records.vs linkstream), never on eve's served closure
+        ;; the cohost family (toolchain/cohost-closure.txt): linked into the builder's stream as corpus (records.vs
+        ;; linkstream), never on eve's served closure; minted by eve-mint over its own list (shim.cljc redefines names,
+        ;; which the corpus harvest refuses)
         cohost (cohost-closure tree)
         stale (stale-names check-text py?)
         ;; per source, its distinct names
@@ -189,7 +190,7 @@
                  (recur (inc i) (assoc acc src (conj (get acc src #{}) nm))))
                acc))
         srcs-sorted (b/sort-strings (vec (keys by)))]
-    (mapv (fn [src] [(cond (member? kernel-ports src) "kernel" (or (member? corpus src) (member? cohost src)) "corpus" (member? eve src) "eve" :else "other")
+    (mapv (fn [src] [(cond (member? kernel-ports src) "kernel" (member? corpus src) "corpus" (member? cohost src) "cohost" (member? eve src) "eve" :else "other")
                      src (count (get by src))])
           srcs-sorted)))
 
@@ -674,8 +675,7 @@
    corpus order) as session-start.vs runs it under the native host, or nil when no corpus file is stale"
   [tree root w files host-cmd ss]
   (let [stale (set files)
-        specs (vec (keep (fn [f] (when (contains? stale f) (str root "/vs/" f "=" f)))
-                         (into (mapv (fn [c] (str "src/vs/" c ".vs")) corpus-order) (cohost-closure tree))))]
+        specs (vec (keep (fn [c] (let [f (str "src/vs/" c ".vs")] (when (contains? stale f) (str root "/vs/" f "=" f)))) corpus-order))]
     (when (seq specs)
       (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest") "harvest"]) (into specs)))))
 
@@ -747,6 +747,8 @@
     (say "stale set: " (reduce + 0 (map (fn [r] (nth r 2)) rows)) " records in " (count rows) " files")
     (doseq [[k s n] rows] (println (str "  " k " " s " " n)))
     (when (some (fn [r] (= (first r) "other")) rows) (fail "vs-build: a stale record of no known family (above): re-mint it by hand"))
+    (when (and (not plan?) (some (fn [r] (= (first r) "cohost")) rows))
+      (fail "vs-build: stale cohost records (above): re-mint the family first — bin/vs build eve-mint <tree> toolchain/cohost-closure.txt records <work>"))
     (when plan? (System/exit 0))
     (let [minter (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
           of (fn [kind] (vec (keep (fn [[k s _]] (when (= k kind) s)) rows)))
