@@ -43,7 +43,7 @@ Next: C3 A/B receipt; C4 scoreboard (17/17, DONE, geomeans both routes, JVM arm 
   on PATH, then the Mac script (docs/release/mac-seat.sh) for John.
 Decisions needed from John: D2, D3 (my recommendation: keep records/; drop test/ + dev-only only if you want 1-in-3), D5, D11.
 
-STATUS 2026-12-07 16:55 ET — C3, C4, C5 done on disp-1207/c-hygiene (docs only; key-touch.sh: key-touching no, kernel no).
+STATUS 2026-12-07 16:49 ET — C3, C4, C5 done on disp-1207/c-hygiene (docs only; key-touch.sh: key-touching no, kernel no).
 - C3 ER-7 native: `bin/vs test -v run_cache_key` on the native front, 66 passed 0 failed (VERIFIED). Builder A/B: B is never
   served A's threads module (VERIFIED); B's own module NOT VERIFIED (synthetic B gets no threads module from the mesh link,
   twice the same way; stopped; needs a real second pair). docs/receipts/run-cache-key-native-2026-12-07.txt (bad1441fa2).
