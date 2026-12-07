@@ -44,6 +44,9 @@
 #include <sys/select.h>
 #endif
 #include <sys/wait.h>
+#ifndef _WIN32
+#include <sys/file.h>
+#endif
 #include <time.h>
 #include <unistd.h>
 #include "sha256.h"
@@ -1587,6 +1590,12 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   unsetenv("VS_E_FORM");
   unsetenv("VS_FRONT");
   unsetenv("VS_MESH_PREOPEN");
+  /* an install with the pack's evaluator compiles nothing here (John 2026-12-07 7:53 AM ET: no system compiles on a
+   * user's machine): every module this build runs or builds is the pack's, and one that is not fails the build (recorded,
+   * not retried at this commit) rather than compiling the evaluator's whole image */
+  { char pre[PATH_MAX + 220];
+    snprintf(pre, sizeof pre, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
+    if (exists(pre) && !getenv("VS_AOT_NO_COMPILE")) setenv("VS_AOT_NO_COMPILE", "1", 1); }
   int ok = env != 0;
   /* 1. the evaluator and the wizer: the packed copies when present (no compile), else this tree's front */
   { char pre[PATH_MAX + 220], pren[PATH_MAX + 220];
@@ -1736,34 +1745,82 @@ static double tier_now_ms(void) {
   clock_gettime(CLOCK_MONOTONIC, &t);
   return (double) t.tv_sec * 1e3 + (double) t.tv_nsec / 1e6;
 }
+/* NO SYSTEM COMPILE ON A USER'S MACHINE, ONE BUILD AT A TIME, A KILLED BUILD RETRIED (John 2026-12-07 7:53 AM ET: "It
+ * needs to stop putting entire system compiles on to end users like that. That's a regression"; 7:59 AM ET: after he
+ * killed two of these builds, fib stayed interpreted for good). MEASURED before (his M5, main 4c3a4ad633): fib 25 and
+ * fib 27 each started a tier-up; the two ran at once (a lock per form only), each compiling the whole linked image —
+ * the validation build of out.wasm (528 C files) and the mesh's e.threads.wasm (1012), shared 527/528 and 1011/1012
+ * between the two forms, ~10 clang.wasm each — 8 min and on; killed (exit 143) each wrote `<sha> failed`, never
+ * retried. Now:
+ *   - the build runs only when this install's pack carries the system's objects (prebuilt/objects/<host>, vs-aot's pack
+ *     lookup) and with VS_AOT_MAX_COMPILE (default 64): the form's own files compile, a system compile is refused
+ *     before any compiler starts (VS_E_TIER=1 lifts the pack condition, not the cap; VS_AOT_MAX_COMPILE=0 lifts the cap);
+ *   - one tier-up build on the machine at a time: <home>/vs/run-e-tier/.lock, flock'd by the builder for its whole
+ *     run (released by the kernel when it dies, so a killed builder leaves no lock); a kick that finds it held starts
+ *     nothing and writes nothing, so a later run kicks again;
+ *   - at most VS_AOT_JOBS compiles at once (default a quarter of the CPUs, 1 to 4), nice 10;
+ *   - `commit`: `<sha>` built; `<sha> refused` (the cap: not retried at this commit); `<sha> failed <n>`, retried until
+ *     n is 3 — a build stopped by a signal (exit 128+, 143 SIGTERM, 137 SIGKILL) is not counted at all. */
+#define TIER_TRIES 3
+static int tier_host_dir(const char *self_aot, char *out, size_t n) {
+#if defined(__APPLE__)
+  const char *os = "darwin";
+#elif defined(__linux__)
+  const char *os = "linux";
+#else
+  const char *os = "unix";
+#endif
+#if defined(__x86_64__)
+  const char *ar = "x86_64";
+#elif defined(__aarch64__)
+  const char *ar = "aarch64";
+#else
+  const char *ar = "unknown";
+#endif
+  snprintf(out, n, "%s/prebuilt/objects/%s-%s", self_aot, os, ar);
+  struct stat st;
+  return stat(out, &st) == 0 && S_ISDIR(st.st_mode);
+}
+/* the build's state at this commit: 0 none or retry, 1 built / refused / out of tries (nothing to do) */
+static int tier_done(const char *f, const char *head) {
+  char c[160];
+  if (!read_line(f, c, sizeof c) || strncmp(c, head, 40)) return 0;
+  const char *r = c + 40;
+  if (!*r || !strncmp(r, " refused", 8)) return 1;
+  if (!strncmp(r, " failed", 7)) { int k = atoi(r + 7); return (k < 1 ? 1 : k) >= TIER_TRIES; }
+  return 1;
+}
+static int tier_lock(const char *path, int wait) {
+  int fd = open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0644);
+  if (fd < 0) return -1;
+  if (flock(fd, LOCK_EX | (wait ? 0 : LOCK_NB)) != 0) { close(fd); return -1; }
+  return fd;
+}
 static void tier_kick(int argc, char **argv, const char *head, const char *self_aot, double ms) {
-  char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[96], lock[PATH_MAX + 224], self[PATH_MAX + 32];
+  char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[160], glock[PATH_MAX + 224], self[PATH_MAX + 32],
+       objs[PATH_MAX + 64];
   int dd;
   long workers;
   const char *x = getenv("VS_E_TIER"), *t = getenv("VS_E_TIER_MS");
   double lim = t && *t ? atof(t) : 200.0;
   if ((x && !strcmp(x, "0")) || !*head || !self_aot || !*self_aot || ms < lim) return;
+  if (!tier_host_dir(self_aot, objs, sizeof objs) && !(x && !strcmp(x, "1"))) return;   /* no pack objects: no system compile */
   if (eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return;
   const char *k = strrchr(slot, '/');
   if (!k) return;
   snprintf(dir, sizeof dir, "%.*s/run-e-tier%s", (int) (k - slot - 6), slot, k);   /* <home>/vs/run-e/<k> -> <home>/vs/run-e-tier/<k> */
+  snprintf(glock, sizeof glock, "%.*s/run-e-tier/.lock", (int) (k - slot - 6), slot);
   snprintf(f, sizeof f, "%s/commit", dir);
-  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) return;   /* built, or tried, at this commit */
+  if (tier_done(f, head)) return;   /* built, refused, or out of tries at this commit */
   if (!tree_clean_now()) return;   /* the compiled route keeps a certified entry only for a clean tree */
   snprintf(self, sizeof self, "%s/out/vs", self_aot);
   if (!exists(self)) return;
   mkdirs(dir);
-  snprintf(lock, sizeof lock, "%s/building", dir);
-  if (mkdir(lock, 0755) != 0) {
-    struct stat lst;
-    if (stat(lock, &lst) == 0 && time(0) - lst.st_mtime < 1800) return;   /* one build at a time; a stale lock is taken */
-    rmdir(lock);
-    if (mkdir(lock, 0755) != 0) return;
-  }
+  { int probe = tier_lock(glock, 0); if (probe < 0) return; close(probe); }   /* a build is running: nothing now, a later run kicks */
   fflush(stdout);
   fflush(stderr);
   pid_t pid = fork();
-  if (pid < 0) { rmdir(lock); return; }
+  if (pid < 0) return;
   if (pid > 0) {
     int st;
     while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
@@ -1773,6 +1830,10 @@ static void tier_kick(int argc, char **argv, const char *head, const char *self_
   setsid();
   pid_t g = fork();
   if (g != 0) _exit(g < 0 ? 1 : 0);
+  int lk = tier_lock(glock, 0);
+  if (lk < 0) _exit(0);   /* another builder took it between the probe and here */
+  fcntl(lk, F_SETFD, 0);   /* held across the build's children too: a builder killed alone leaves them holding it until they end */
+  if (tier_done(f, head)) _exit(0);
   if (nice(10) < 0) {}
   snprintf(f, sizeof f, "%s/log", dir);
   int log = open(f, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
@@ -1780,24 +1841,50 @@ static void tier_kick(int argc, char **argv, const char *head, const char *self_
   dup2(nul, 0);
   dup2(log, 1);
   dup2(log, 2);
-  for (int i = 3; i < 1024; i++) if (i != log) close(i);
-  dprintf(log, "vs -e tier-up for %s, tree %s, cwd %s, interpreted %.0f ms\n", head, ROOT, CWD, ms);
+  for (int i = 3; i < 1024; i++) if (i != log && i != lk) close(i);
+  dprintf(log, "vs -e tier-up for %s, tree %s, cwd %s, interpreted %.0f ms, pid %ld\n", head, ROOT, CWD, ms, (long) getpid());
   setenv("VS_E_SNAP", "0", 1);
   setenv("VS_E_ANY", "0", 1);
   setenv("VS_E_TIER", "0", 1);
   setenv("VS_MESH_PRECOMPILE_ONLY", "1", 1);
+  if (!getenv("VS_AOT_MAX_COMPILE")) setenv("VS_AOT_MAX_COMPILE", "64", 1);
+  if (!getenv("VS_AOT_JOBS")) {
+    long n = sysconf(_SC_NPROCESSORS_ONLN) / 4;
+    char j[16];
+    snprintf(j, sizeof j, "%ld", n < 1 ? 1 : n > 4 ? 4 : n);
+    setenv("VS_AOT_JOBS", j, 1);
+  }
+  dprintf(log, "VS_AOT_MAX_COMPILE=%s VS_AOT_JOBS=%s pack objects %s\n", getenv("VS_AOT_MAX_COMPILE"), getenv("VS_AOT_JOBS"),
+          objs);
   unsetenv("VS_E_FORM");
   unsetenv("VS_FRONT");
   pid_t b;
   int st = -1;
   double t0 = tier_now_ms();
   if (posix_spawn(&b, self, 0, 0, argv, environ) == 0) { while (waitpid(b, &st, 0) < 0 && errno == EINTR) {} }
-  int rc = st >= 0 && WIFEXITED(st) ? WEXITSTATUS(st) : -1;
+  int rc = st >= 0 && WIFEXITED(st) ? WEXITSTATUS(st) : st >= 0 && WIFSIGNALED(st) ? 128 + WTERMSIG(st) : -1;
   dprintf(log, "compiled route exit %d in %.0f ms\n", rc, tier_now_ms() - t0);
+  /* how it ended: the log says whether vs-aot refused the cap, or a step was stopped by a signal */
+  int refused = 0, killed = rc >= 128;
+  { char *txt = slurp(f, 0);
+    if (txt) {
+      refused = strstr(txt, "VS_AOT_MAX_COMPILE:") != 0;
+      if (strstr(txt, "build exited 143") || strstr(txt, "build exited 137") || strstr(txt, "stopped by signal")) killed = 1;
+      free(txt);
+    } }
   snprintf(f, sizeof f, "%s/commit", dir);
-  snprintf(c, sizeof c, "%s%s\n", head, rc == 0 ? "" : " failed");
-  put_file(f, c);
-  rmdir(lock);
+  if (rc == 0) snprintf(c, sizeof c, "%s\n", head);
+  else if (refused) snprintf(c, sizeof c, "%s refused\n", head);
+  else if (killed) { dprintf(log, "stopped by a signal: not counted; the next slow run builds it again\n"); c[0] = 0; }
+  else {
+    char old[160];
+    int n = 0;
+    if (read_line(f, old, sizeof old) && !strncmp(old, head, 40) && !strncmp(old + 40, " failed", 7)) n = atoi(old + 47);
+    snprintf(c, sizeof c, "%s failed %d\n", head, (n < 1 ? 0 : n) + 1);
+  }
+  if (c[0]) put_file(f, c);
+  else unlink(f);
+  close(lk);
   _exit(rc == 0 ? 0 : 1);
 }
 
