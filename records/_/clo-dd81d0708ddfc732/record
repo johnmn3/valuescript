@@ -1,7 +1,0 @@
-vs-record 1
-name clo-dd81d0708ddfc732
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:2b58aa278a3446b6156e90716083d759548f319b1a874964ab6d166499615e8a 1235
-module clo-dd81d0708ddfc732 clo-dd81d0708ddfc732.wasm sha256:b1ae2d0686abca27cfbfa6d1377540f302e5ffe1f0fc06c80020f2a719b9c0d8 525 kind=1 cid=clo-dd81d0708ddfc732 capc=2 argc=1 arity=67
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-bafe653e1d1b1b85
-source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
-module clo-bafe653e1d1b1b85 clo-bafe653e1d1b1b85.wasm sha256:96d3feb74fb3fea2385c6b7edddc327afebc54264ea3929e0dabd43c05ec2d9e 552 kind=1 cid=clo-bafe653e1d1b1b85 capc=0 argc=1 arity=65
-leaf clo-bafe653e1d1b1b85 0 "map?"
-leaf clo-bafe653e1d1b1b85 1 "keys"
-layout value
-minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,8 +1,0 @@
-vs-record 1
-name clo-ecf72fa71e7c335b
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:8f5c848a92713a1c7469eeb458ad1faff439892f7722c68a7ecdaff9c4bac12b 313
-module clo-ecf72fa71e7c335b clo-ecf72fa71e7c335b.wasm sha256:cf5e040d592445077bcafd09ced85d3621b5381cc9e5ca4295848527a6c1fb6c 448 kind=1 cid=clo-ecf72fa71e7c335b capc=1 argc=0 arity=65
-leaf clo-ecf72fa71e7c335b 0 "cohost.http/new-url"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

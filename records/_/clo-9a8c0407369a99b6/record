@@ -1,8 +1,0 @@
-vs-record 1
-name clo-9a8c0407369a99b6
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
-module clo-9a8c0407369a99b6 clo-9a8c0407369a99b6.wasm sha256:ae44ba84e11cf5dfafa977fbb528a28b6b9af7d0a5870f08b7112dae3e2ce934 459 kind=1 cid=clo-9a8c0407369a99b6 capc=0 argc=1 arity=65
-leaf clo-9a8c0407369a99b6 0 "cohost.shim/class-token?"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

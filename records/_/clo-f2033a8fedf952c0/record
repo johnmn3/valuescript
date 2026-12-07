@@ -1,7 +1,0 @@
-vs-record 1
-name clo-f2033a8fedf952c0
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:a15582c613514e6e9591654165e4c1753c7f21624416e337ede1ef362d865cc9 162
-module clo-f2033a8fedf952c0 clo-f2033a8fedf952c0.wasm sha256:40b442cafc75316924e79596ebf354b7370f08266a8211686cb94cc915c9020e 515 kind=1 cid=clo-f2033a8fedf952c0 capc=1 argc=2 arity=67
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

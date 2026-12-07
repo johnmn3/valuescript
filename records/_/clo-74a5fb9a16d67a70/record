@@ -1,8 +1,0 @@
-vs-record 1
-name clo-74a5fb9a16d67a70
-source vendor/cohost/src/cohost/thread.cljc
-span sha256:441fc7bde2d1f55686181610d5952282d49144a96e01a6669fcb62f1ee5ae85c 286
-module clo-74a5fb9a16d67a70 clo-74a5fb9a16d67a70.wasm sha256:7520801c0ceeeec1805622590aac3f355c1a353577d9701f10f3aff20f1c7b8c 508 kind=1 cid=clo-74a5fb9a16d67a70 capc=1 argc=0 arity=65
-leaf clo-74a5fb9a16d67a70 0 "clo-6432b733ac86c5f2"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

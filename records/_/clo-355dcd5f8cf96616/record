@@ -1,9 +1,0 @@
-vs-record 1
-name clo-355dcd5f8cf96616
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:fa3828306483a337809273f13391e76a586a1c4793639406d61831debc837e66 75
-module clo-355dcd5f8cf96616 clo-355dcd5f8cf96616.wasm sha256:b5d648806ba18f28320b3aa18e1144bcdc5d727fdc6b40c468c1c5c80287d296 446 kind=1 cid=clo-355dcd5f8cf96616 capc=0 argc=1 arity=65
-leaf clo-355dcd5f8cf96616 0 "\x02:body"
-leaf clo-355dcd5f8cf96616 1 "get"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

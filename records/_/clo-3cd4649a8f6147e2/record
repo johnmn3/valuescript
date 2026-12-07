@@ -1,9 +1,0 @@
-vs-record 1
-name clo-3cd4649a8f6147e2
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:0f7fef6c64e95602d41ec026770255fb58d319f2590869af96bcdb8eecf377ef 84
-module clo-3cd4649a8f6147e2 clo-3cd4649a8f6147e2.wasm sha256:26f04dda8f8d4cf897f4d62fbc837a561432363858ce0c6cd9cda9f946b1addf 449 kind=1 cid=clo-3cd4649a8f6147e2 capc=0 argc=1 arity=65
-leaf clo-3cd4649a8f6147e2 0 "\x02:request"
-leaf clo-3cd4649a8f6147e2 1 "get"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

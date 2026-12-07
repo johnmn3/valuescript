@@ -1,8 +1,0 @@
-vs-record 1
-name clo-8aa7e50026a0bed5
-source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
-module clo-8aa7e50026a0bed5 clo-8aa7e50026a0bed5.wasm sha256:325e6b1593281a2e738379377af6f15be11bf90d6c0693a3c0d6f8a570698b61 449 kind=1 cid=clo-8aa7e50026a0bed5 capc=0 argc=1 arity=65
-leaf clo-8aa7e50026a0bed5 0 "push-thread-bindings"
-layout value
-minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

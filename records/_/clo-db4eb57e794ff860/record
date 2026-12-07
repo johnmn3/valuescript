@@ -1,9 +1,0 @@
-vs-record 1
-name clo-db4eb57e794ff860
-source vendor/cohost/src/cohost/atom.cljc
-span sha256:c951440a333a0841eef10751b0dbaa35fb00bcb8ec40f47725f21b0ad81200bf 100
-module clo-db4eb57e794ff860 clo-db4eb57e794ff860.wasm sha256:d70b6455f411e0cdc07527566d71ecaab8451b544ea091803064d4a9e57535e8 554 kind=1 cid=clo-db4eb57e794ff860 capc=2 argc=1 arity=67
-leaf clo-db4eb57e794ff860 0 "get"
-leaf clo-db4eb57e794ff860 1 "vs.core/num-equals"
-layout value collection
-minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

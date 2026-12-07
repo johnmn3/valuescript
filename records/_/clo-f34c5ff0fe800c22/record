@@ -1,9 +1,0 @@
-vs-record 1
-name clo-f34c5ff0fe800c22
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:181bc2916630cfe212da429d2b213f9872d15a191a9500cfcd9aa325b72aaa0c 88
-module clo-f34c5ff0fe800c22 clo-f34c5ff0fe800c22.wasm sha256:f1004c59d4afe8075180f31add05ca9064c7a228adb3ba5d445cb1d820bdcecf 446 kind=1 cid=clo-f34c5ff0fe800c22 capc=0 argc=1 arity=65
-leaf clo-f34c5ff0fe800c22 0 "set"
-leaf clo-f34c5ff0fe800c22 1 "hash"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

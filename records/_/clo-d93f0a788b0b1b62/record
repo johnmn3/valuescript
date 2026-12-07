@@ -1,9 +1,0 @@
-vs-record 1
-name clo-d93f0a788b0b1b62
-source vendor/cohost/src/cohost/memory.cljc
-span sha256:fbf86028a1b83df39fad50987f99296da6aa75fe210d2fc8c95235a6b052c78c 42
-module clo-d93f0a788b0b1b62 clo-d93f0a788b0b1b62.wasm sha256:09fa33516a4aed4c310400d7d6c70d1046da117faea9f0c4c700a09ebf5a2294 424 kind=1 cid=clo-d93f0a788b0b1b62 capc=0 argc=0 arity=64
-leaf clo-d93f0a788b0b1b62 0 "\x02:off"
-leaf clo-d93f0a788b0b1b62 1 "atom"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

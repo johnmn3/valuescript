@@ -1,7 +1,0 @@
-vs-record 1
-name clo-80f546be55fd44a5
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:2dca71e45a91e30eb50ee24d8062c23d02589b6f3cd48ddea9802d725df3e633 253
-module clo-80f546be55fd44a5 clo-80f546be55fd44a5.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 cid=clo-80f546be55fd44a5 capc=0 argc=2 arity=66
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

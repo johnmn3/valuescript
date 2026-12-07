@@ -1,7 +1,0 @@
-vs-record 1
-name clo-665386ca1a0069f7
-source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:b0bc79c0ffa87a6626041934f96c23a04b92996f91b8c888140779886e496214 222
-module clo-665386ca1a0069f7 clo-665386ca1a0069f7.wasm sha256:df307edab69327fb3a6c603f632842afb83ee13f2bf02e2d31cb5c37d71a2152 671 kind=1 cid=clo-665386ca1a0069f7 capc=2 argc=1 arity=67
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,8 +1,0 @@
-vs-record 1
-name clo-4c785c7f50db792b
-source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
-module clo-4c785c7f50db792b clo-4c785c7f50db792b.wasm sha256:2afcabc6c3aaa36423d5f9052cb763553c1da671bf7f63d97264f7c4971e178c 434 kind=1 cid=clo-4c785c7f50db792b capc=0 argc=1 arity=65
-leaf clo-4c785c7f50db792b 0 "coll?"
-layout value
-minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

@@ -1,7 +1,0 @@
-vs-record 1
-name clo-23a1b3a8343d2ba5
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:1d83f923c8d2f260d2ace37cadf7a6f547510bd5fe30473a0db253db8ee2e943 344
-module clo-23a1b3a8343d2ba5 clo-23a1b3a8343d2ba5.wasm sha256:f81e51528c62791cc574ec3e38955512cf9a9e788526ba0a963c2d9009b906ea 478 kind=1 cid=clo-23a1b3a8343d2ba5 capc=1 argc=1 arity=66
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

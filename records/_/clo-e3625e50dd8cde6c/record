@@ -1,9 +1,0 @@
-vs-record 1
-name clo-e3625e50dd8cde6c
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:f3dbdbd7bbf0916256443d1922ed6c56f18b7450c1455def3d7205fa7d80ebd7 99
-module clo-e3625e50dd8cde6c clo-e3625e50dd8cde6c.wasm sha256:42d565d3c38b809df123369c98d79be6ce1d3b28ecac2f8ad85b1d369a88ed3f 451 kind=1 cid=clo-e3625e50dd8cde6c capc=0 argc=1 arity=65
-leaf clo-e3625e50dd8cde6c 0 "\x02:statement"
-leaf clo-e3625e50dd8cde6c 1 "get"
-layout value
-minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

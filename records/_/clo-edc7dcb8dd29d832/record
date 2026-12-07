@@ -1,9 +1,0 @@
-vs-record 1
-name clo-edc7dcb8dd29d832
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:788e663e836689860fbdf1d9956f5ee762bcb583f7b153b5d2cba570561f194a 1207
-module clo-edc7dcb8dd29d832 clo-edc7dcb8dd29d832.wasm sha256:022494ed3b24096dfd103dde61168c32ff82787b4adc1725759688aa53e880c0 629 kind=1 cid=clo-edc7dcb8dd29d832 capc=1 argc=1 arity=66
-leaf clo-edc7dcb8dd29d832 0 "cohost.shim/h-namespace?"
-leaf clo-edc7dcb8dd29d832 1 "lookup-value"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

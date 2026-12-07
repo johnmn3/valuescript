@@ -1,8 +1,0 @@
-vs-record 1
-name clo-1b51616b9673a5ac
-source vendor/cohost/src/cohost/adapter.cljc
-span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
-module clo-1b51616b9673a5ac clo-1b51616b9673a5ac.wasm sha256:9e613f7053cdecde19d1fc4865ced6c010fbdddde5d99d4f726b4ee032bf6261 439 kind=1 cid=clo-1b51616b9673a5ac capc=0 argc=1 arity=65
-leaf clo-1b51616b9673a5ac 0 "ns-interns"
-layout value
-minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

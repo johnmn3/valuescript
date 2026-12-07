@@ -1,9 +1,0 @@
-vs-record 1
-name cohost.core/and
-source vendor/cohost-core/src/cohost/core.vs
-span sha256:522e7b9f2456a64b164b6103595050560bfbf54c40a14faeed9aa0c0659938a2 545
-order 1000000
-module fn fn.wasm sha256:108e98d4b29f50ad0d49c5d6079953670b05f70acd28b4db24159b26507bd673 454 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:ad6d5d97cdb3484e08553a079ac59c8dfb649bc93aff96fd6dc8bd21bd1f63d6 472 kind=1 arity=67
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

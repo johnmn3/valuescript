@@ -1,8 +1,0 @@
-vs-record 1
-name clo-6fc56442122e12ef
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:2fe17ee9609b714212cff00a9d08efc4e1330bc45fc9df935c497d9878ae75aa 335
-module clo-6fc56442122e12ef clo-6fc56442122e12ef.wasm sha256:b63e7174a5f1279c8e06bee85dabb952e75da6c4a8299e44cb2656d122f8e88c 600 kind=1 cid=clo-6fc56442122e12ef capc=3 argc=1 arity=68
-leaf clo-6fc56442122e12ef 0 "cohost.shim/mf-prefers?"
-layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

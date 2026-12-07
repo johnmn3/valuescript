@@ -1,9 +1,0 @@
-vs-record 1
-name clo-3d2966ea33deffdd
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:f6097f3c9eff2e4472a05e05f68a6c4e9221a0165cc53ffe5f1b7589790a6b7c 212
-module clo-3d2966ea33deffdd clo-3d2966ea33deffdd.wasm sha256:284e8d729206d56a434f43166e45bc6fe89036dc941ffea327c558dddb2a878b 445 kind=1 cid=clo-3d2966ea33deffdd capc=0 argc=1 arity=65
-leaf clo-3d2966ea33deffdd 0 "\x02:uri"
-leaf clo-3d2966ea33deffdd 1 "get"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

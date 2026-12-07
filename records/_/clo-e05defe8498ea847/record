@@ -1,8 +1,0 @@
-vs-record 1
-name clo-e05defe8498ea847
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:77e8d8281a96701888d63017200881f91dde5cb05b2d591b6067be8c6296ff67 3510
-module clo-e05defe8498ea847 clo-e05defe8498ea847.wasm sha256:105d8e9d55122ee001f4acaf1f7edefb7befd8c0c1b9014ffa116058d243f619 463 kind=1 cid=clo-e05defe8498ea847 capc=0 argc=2 arity=66
-leaf clo-e05defe8498ea847 0 "reduced"
-layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af

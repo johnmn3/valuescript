@@ -1,8 +1,0 @@
-vs-record 1
-name clo-39d3d70746dcf344
-source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
-module clo-39d3d70746dcf344 clo-39d3d70746dcf344.wasm sha256:4e879985e2ec4c8087b34decd59fdd7f30c6e73679bd4a3ca4de2714e530be61 436 kind=1 cid=clo-39d3d70746dcf344 capc=0 argc=1 arity=65
-leaf clo-39d3d70746dcf344 0 "sorted?"
-layout value
-minter a1e55450407b61dc38afc55835dd47238b4a49bb33e638e249ccf62ec63051af
