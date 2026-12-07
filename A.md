@@ -29,3 +29,21 @@ A4(c): docs/wave8-perf/eve-handle-eq.patch on disp-1207/a-veq (03ba758adc). Seni
   left as it is, no further pushes, until D9.
 READY disp-1207/a-veq 03ba758adc base=8062c6b678 key-touching=yes kernel=yes verified=TIER1 GREEN (cloud container) not-verified=no pair: eqv_m string front door + counts-before-seals ride K-1; lever rows test/perf/levers/a4.clj to read on the K-1 pair; eve patch is docs only (D9)
 READY disp-1207/a-p5-seal 1424c0db6f base=8062c6b678 key-touching=yes kernel=yes verified=TIER1 GREEN (cloud container), picks applied clean onto main not-verified=never built on this tip; six WALLED tests not yet re-read on the shipped pair; identity gate §4 not read
+
+STATUS — A — 2026-12-07 16:37 ET
+A1 probe pair (disp-1207/a-esc-c 77abbc4536 + records, cloud container, native engine): byform.wasm VALID 20503622 B sha
+  012bd817343b722d at 16:20:51 ET. The price guard stopped the link at 702 s (2x link 351), after VALID: template 360 s +
+  cold tool compiles on a fresh box. The two read-only checks it cut off were run by hand over that byform.wasm:
+  UNRESOLVED-CALLEES sites=1106 stale=0 CLEAN, ARM-CHECK sites=26988 unserved=9 CLEAN, 16:24 ET (VERIFIED).
+Shipped-pair baseline, wasmtime, 10,000 writes (VERIFIED 16:24 ET): q-mb7 51,201 · q-vdot 57,098 then 51,195 · q-try 9,873
+  · q-case 6,512 · q-case-tail 9,649 · q-loop-stmt 51,195 · q-vol 9,649; refusal fixtures r-future 9,977 r-stored 9,654
+  r-captured 9,650 r-unseen-callee 19,316 r-vfuture 51,263 r-vcaptured 51,196 r-vescape 51,200 r-try-catch 9,752.
+BLOCK A1 (VERIFIED, probe pair, 16:25-16:35 ET): every user-namespace let that binds a cell (volatile! or atom; read-only
+  included) fails to compile on the probe pair: stdout "3" then `X 2 0 753 vs.core/cons-cell`, rc 75 — so
+  `vs test escape_analysis` is WALLED (compile rc 75). The same program as .cljs (ESC off: java-lowering? false) compiles
+  and answers on the probe pair; a let with no cell compiles; the shipped pair compiles all of them. So the fault is on the
+  ESC let path of this tree. Not yet known: step c / the trace commit, or main's records (1894 record files past the shipped
+  pair's source c5b555e4be). Discriminator running: a probe pair from main 8062c6b678 alone (worktree, started 16:34 ET).
+Fixed on the way: VS_ESC_TRACE was never in GUEST_SWITCHES (scripts/mesh-fast), so the guest never saw it; added on
+  a-esc-c (not yet committed). With it, one fixture printed `VS_ESC_TRACE refuse r1 ` (ua-hn nil: the loop's head reached
+  ESC qualified/expanded), which is why the carried loop does not fire (the q-mb7 51,199 note) — next after the block.
