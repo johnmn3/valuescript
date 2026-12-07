@@ -5000,10 +5000,19 @@
   (let [n (js-length names)] (loop [i 0] (if (< i n) (if (= (js-nth names i) nm) true (recur (+ i 1))) false))))
 (defn ua-mentions? [f names]
   (let [n (js-length names)] (loop [i 0] (if (< i n) (if (form-mentions? f (js-nth names i)) true (recur (+ i 1))) false))))
-;; a list's head name when it is an unqualified symbol, else nil
+;; a list's head name when it is an unqualified symbol or one qualified to core (clojure.core/loop IS loop), else nil.
+;; MEASURED 2026-12-07 (probe pair 56f7c0ffdc5638d1): a compile hands ESC a statement loop as a core-qualified head —
+;; `refuse r1 ` (no name) then `let refused` for q-loop-stmt, the trace a direct ua-let-form1 call of the same let with
+;; (clojure.core/loop …) or (vs.core/loop …) prints, while the bare (loop …) is carried (51,195 allocations as shipped)
 (defn ua-hn [f]
   (if (if (form-list? f) (> (form-count f) 0) false)
-    (let [h (form-nth f 0)] (if (if (reader-symbol? h) (nil? (reader-symbol-ns h)) false) (reader-symbol-name h) nil))
+    (let [h (form-nth f 0)]
+      (if (reader-symbol? h)
+        (let [q (reader-symbol-ns h)]
+          (if (if (nil? q) true (if (= q "clojure.core") true (if (= q "vs.core") true (= q "cljs.core"))))
+            (reader-symbol-name h)
+            nil))
+        nil))
     nil))
 ;; x as a tracked name: its text, else nil
 (defn ua-tracked [x names]
@@ -5097,7 +5106,13 @@
                                                   (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") t i))))
                  a)))]
     (make-list (accumulator-3 (reader-symbol "let") (make-vector bs) rest))))
-(defn ua-do2 [a b] (make-list (accumulator-3 (reader-symbol "do") a b)))
+;; (do a b), or b alone when a has no effect (nil, a boolean, a number, a string, a keyword): an empty case default or a
+;; cond's `:else nil` answered as (do nil v). MEASURED 2026-12-07 (pair 56f7c0ffdc5638d1, 9,999 iterations): the case
+;; loop ESC writes for q-case allocated 8,519 with a (do nil v) default arm and 9 with v there
+(defn ua-do2 [a b]
+  (if (if (nil? a) true (if (= a true) true (if (= a false) true (if (number? a) true (if (js-string? a) (not (reader-symbol? a)) (reader-keyword? a))))))
+    b
+    (make-list (accumulator-3 (reader-symbol "do") a b))))
 ;; (recur STEP… m1 m2 …): steps an accumulator of the walk's own recur arguments, pushed onto and returned as the form
 (defn ua-cell-init? [v]   ;; (atom INIT) or (volatile! INIT), one argument
   (let [h (ua-hn v)] (if (if (= h "atom") true (= h "volatile!")) (= (form-count v) 2) false)))
@@ -5119,6 +5134,16 @@
 ;; ua-block; its record gained the leaves nth / identity. Main's ua-block (no closure) answered the same call.
 (defn ua-case-arm [r names tv scope ns]
   (ua-block (make-list (accumulator-2 (reader-symbol "do") r)) 1 2 names tv true scope ns))
+;; a COND STATEMENT's pairs from j as nested if statements, the last pair an if with no else (no trailing (cond), which a
+;; block would keep as a statement); nil past the last pair. MEASURED 2026-12-07 (pair 56f7c0ffdc5638d1): a cond statement
+;; in a dotimes refused `r1 cond` (q-cond 6,261 allocations for 9,999 iterations, a hand loop-local 9)
+(defn esc-cond-if [st j n]
+  (if (< (+ j 1) n)
+    (let [r (esc-cond-if st (+ j 2) n)]
+      (if (nil? r)
+        (make-list (accumulator-3 (reader-symbol "if") (form-nth st j) (form-nth st (+ j 1))))
+        (make-list (accumulator-4 (reader-symbol "if") (form-nth st j) (form-nth st (+ j 1)) r))))
+    nil))
 ;; a conditional statement st: its test at ti, the statements [ta, tb) when the test holds, [ea, eb) when it does not
 (defn ua-cond [st ix rest names scope ns]   ;; ix: [ti ta tb ea eb], the test and the two arm ranges
   (let [ti (form-nth ix 0) ta (form-nth ix 1) tb (form-nth ix 2) ea (form-nth ix 3) eb (form-nth ix 4)
@@ -5268,6 +5293,10 @@
                     (if (ua-mentions? rest bs)
                       (do (ua-refuse! "r4") st)
                       (make-list (accumulator-3 (reader-symbol "let") bv2 (ua-block st 2 n names rest true scope ns))))))))
+            ;; ESC — A COND STATEMENT: (cond t e …) as nested if statements (esc-cond-if), which the if arm above takes
+            (if (= hn "cond") (if (> n 2) (if (not (esc-even? n)) (ls-core-name? "cond" scope ns) false) false) false)
+            (ua-block (make-list (accumulator-2 (reader-symbol "do") (esc-cond-if st 1 n))) 1 2 names
+                      (ua-block f (+ i 1) to names exit hyg scope ns) (if last? hyg false) scope ns)
             ;; ESC — A LOOP STATEMENT: (loop […] …) that writes cells, statements after it: the loop carries them and
             ;; every non-recur tail answers their tuple, which the rest is rebound from
             (if (= hn "loop") (> (js-length (ua-mods st 2 n names)) 0) false)
@@ -5282,7 +5311,7 @@
                   cs (make-list (loop [j 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth st 0)) (ua-read (form-nth st 1) names scope ns))]
                                   (if (< j n)
                                     (if (< (+ j 1) n)
-                                      (do (if (ua-mentions? (form-nth st j) names) (ua-refuse! "r11") nil)
+                                      (do (if (ua-mentions? (form-nth st j) names) (ua-refuse! "r17") nil)
                                           (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth st j)) (ua-case-arm (form-nth st (+ j 1)) names tv scope ns))))
                                       (reader-accum-push a (ua-case-arm (form-nth st j) names tv scope ns)))
                                     a)))
@@ -5339,7 +5368,7 @@
       (make-list (loop [j 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth x 0)) (ua-read (form-nth x 1) names scope ns))]
                    (if (< j n)
                      (if (< (+ j 1) n)
-                       (do (if (ua-mentions? (form-nth x j) names) (ua-refuse! "r9") nil)
+                       (do (if (ua-mentions? (form-nth x j) names) (ua-refuse! "r15") nil)
                            (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth x j)) (ua-ltail (form-nth x (+ j 1)) names mods tv scope ns))))
                        (reader-accum-push a (ua-ltail (form-nth x j) names mods tv scope ns)))
                      a)))
@@ -5488,10 +5517,20 @@
           nil))
       nil)))
 ;; x with every seen-callee call that receives the candidate c bare inlined (depth-bounded); quoted forms left alone
+;; a head qualified to the namespace being compiled is that namespace's own def (my.ns/helper is helper): its name is hn
 (defn esc-inline [x c lets scope ns depth]
   (if (form-list? x)
     (let [n (form-count x)
-          hn (ua-hn x)]
+          h0 (ua-hn x)
+          hs (if (> n 0) (form-nth x 0) nil)
+          hn (if (nil? h0)
+               (if (if (reader-symbol? hs) (= (reader-symbol-ns hs) (vs.analyzer-scope/nsc-name ns)) false)
+                 (reader-symbol-name hs)
+                 (do (if (if (reader-symbol? hs) (if (esc-trace?) (not (nil? (reader-symbol-ns hs))) false) false)
+                       (esc-trace! (str "inline: qualified head not read " (reader-symbol-ns hs) "/" (reader-symbol-name hs)))
+                       nil)
+                     nil))
+               h0)]
       (if (if (= hn "quote") true (= hn "syntax-quote"))
         x
         (let [cand (if (if (nil? hn) false (if (< depth 4) (if (special-form-name? hn) false (not (lu-macro? (form-nth x 0) ns scope))) false))
@@ -5631,7 +5670,7 @@
             (make-list (mx-acc-onto (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth x 0))
                                                        (ua-block x 1 (- c 1) names (ua-exit (form-nth x (- c 1)) names scope ns) false scope ns))
                                     x c n)))
-        (do (ua-refuse! "r10 try") x)))
+        (do (ua-refuse! "r16 try") x)))
     :else (ua-read x names scope ns)))
 (defn ua-let-form [form uname scope ns]
   (let [sra (esc-sra-let form uname scope ns)]   ;; ESC: a map of cells only its keys read is its cells (below)
