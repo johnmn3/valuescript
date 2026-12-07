@@ -74,3 +74,26 @@ Correction: the first "main" pair (16:42 ET) was void — the worktree's engine 
   the build read this checkout's records (same sha 012bd817343b722d, esc names present); rebuilt with a real copy.
 Committed on a-esc-c: 6a07fca087 VS_ESC_TRACE as a guest switch (scripts/mesh-fast).
 Next: bisect by records (no harvest): link main's records with one ESC def family at a time swapped in from a-esc-c.
+
+STATUS — A — 2026-12-07 18:02 ET
+A1 BLOCK FIXED (VERIFIED, cloud container): the cell-let compile failure (`X 2 0 753 vs.core/cons-cell`) was step c's
+  closure `arm` inside ua-block — an eight-param fn holding a closure is re-framed with a rest the builder packs through a
+  by-name cons no member serves; a direct (vs.analyzer/ua-block …) call tripped only on our pair, and its record had gained
+  the leaves nth / identity. Hoisted to ua-case-arm (f2ca6a8940 + records 93411bd77e): pair 56f7c0ffdc5638d1 VALID,
+  checks CLEAN, every cell-let program answers.
+Pair ae1f48cfdbd2cc1d (3abbc50aa2 + records 033f6e98e5), wasmtime, 10,000 writes, shipped -> probe (VERIFIED 17:54 ET):
+  q-vol 9,649 -> 9 · q-try 9,873 -> 11 · q-case 6,512 -> 9 · q-case-tail 9,649 -> 9 · q-vdot 57,098 / 51,195 -> 6,248 / 344.
+  NOT MOVED: q-mb7 51,201 · q-modi 51,200 · q-try-modi 61,216 · q-loop-stmt 51,195 · q-cond (new) 6,510.
+  Refusal fixtures keep their cells, every answer right (r-future 10,105 r-stored 9,817 r-captured 9,650 r-unseen-callee
+  19,316 r-vfuture 51,263 r-vcaptured 51,196 r-vescape 51,200 r-try-catch 9,752). escape_analysis: 50 passed, 2 failed
+  (the new pins q-cond and q-loop-stmt; all 46 earlier assertions pass, q-case's pin included).
+Causes found by calling the analyzer from a program linked over the probe builder (no build per question):
+  (do nil v) answered by an empty case default allocates (8,519 vs 9) — ua-do2 now drops effect-free statements;
+  a cond statement refused (r1 cond) — esc-cond-if; a compile hands ESC a core-qualified statement loop (r1 with no name;
+  reproduced directly with (clojure.core/loop …)) — ua-hn reads core heads; ZH then refuses the carried loop as handed
+  ("not linear") though it takes it bare; a let exit refuses (r1 let); the seen callee (emit-c!) is never inlined (r9).
+Pair 4 building now (2689071ff3): :else ends a cond, let/if/... exits walked as tails, bare carried-loop head, and
+  guarded traces of the let ESC receives / the loop ZH refuses / why the inline lookup fails. q-mb7 is NOT expected to
+  move on pair 4; its trace names the step to fix next.
+For claude/epic-darwin-uyr0wu (codegen, not ESC): `(case k 0 a 1 b (do nil v))` allocates per iteration where
+  `(case k 0 a 1 b v)` does not (9,999 iterations: 8,519 vs 9; .work/esc/bis/o.vs shape) — likely a do-in-case-arm boxing.
