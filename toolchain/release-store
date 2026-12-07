@@ -7,7 +7,7 @@
 # release.vs.
 #
 #   release-store pull <tree> <store>   fetch the branch (shallow, into <store>/.git-cache) and copy into <store> every
-#                                       blob <tree>/release/RELEASE.edn names that <store> lacks
+#                                       blob <tree>/release/RELEASE.edn (and toolchain/release.pin) names that <store> lacks
 #   release-store push <tree> <store>   commit every blob RELEASE.edn names that the branch lacks, and push the branch
 #                                       (fast-forward only; never forced)
 # Remote: $VS_RELEASE_REMOTE, else <tree>'s origin. Exit 0 · 1 a fetch, copy or push failed · 2 usage.
@@ -18,7 +18,10 @@ branch=r8-artifacts/records-image
 remote=${VS_RELEASE_REMOTE:-$(git -C "$tree" remote get-url origin)}
 man="$tree/release/RELEASE.edn"
 [ -f "$man" ] || { echo "release-store: no $man" >&2; exit 1; }
-shas=$(grep -oE ':sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}' | sort -u)
+# the release's jars, and the precompiled release tool toolchain/release.pin names (bin/vs runs it; never compiled on
+# a user's machine)
+shas=$({ grep -oE ':sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}'
+         [ -f "$tree/toolchain/release.pin" ] && awk '$1 == "wasm" { print $2 }' "$tree/toolchain/release.pin"; } | sort -u)
 cache="$store/.git-cache"
 mkdir -p "$store/sha256"
 [ -d "$cache" ] || git init -q --bare "$cache"

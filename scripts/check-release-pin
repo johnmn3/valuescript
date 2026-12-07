@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+# check-release-pin — toolchain/release.pin names the release tool built from THESE sources (docs/release/RELEASE-MODEL.md
+# "the tool"): bin/vs runs the pinned, precompiled toolchain/release.vs (a blob in the release store, sha256-verified)
+# and never compiles it on a user's machine (John's M5 receipt docs/release/receipts/mac-20261206-1702.txt: a first
+# `bin/vs upgrade` compiled the tool, which AOT-built the front, 1216 C files). The pin's `source` is a sha256 over
+# toolchain/release.vs and every src/vs file its requires reach (sorted path + NUL + bytes); `direct` is the first 16
+# hex of sha256(toolchain/release.vs ++ src/vs/toolchain/release.vs), the cheap key bin/vs compares to warn a developer
+# whose local edit the pin does not cover. A stale `direct` is RED; a stale `source` alone (a required library moved
+# in another lane) is a NOTE. Fix a stale pin with toolchain/release-pin (compile, put, write the pin) and
+# `bin/vs release push`.
+#   check-release-pin           CHECK-RELEASE-PIN: OK, or the stale field (exit 1)
+#   check-release-pin --keys    prints `source <hex>` and `direct <hex16>` for these sources (toolchain/release-pin)
+import hashlib, os, re, sys
+VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ENTRY = 'toolchain/release.vs'
+NAME = re.compile(r'\[\s*([a-zA-Z][\w.\-]*)')
+
+def ns_path(ns):
+    p = 'src/vs/' + ns[len('vs.'):].replace('.', '/').replace('-', '_') + '.vs' if ns.startswith('vs.') else None
+    return p if p and os.path.isfile(os.path.join(VS, p)) else None
+
+def requires(path):
+    t = open(os.path.join(VS, path), encoding='utf-8', errors='replace').read()
+    head = t[:t.find('(:require') + 4000] if '(:require' in t else ''
+    block = head[head.find('(:require'):]
+    depth, end = 0, len(block)
+    for i, c in enumerate(block):
+        if c == '(': depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth == 0: end = i; break
+    return [n for n in NAME.findall(block[:end])]
+
+def closure():
+    seen, todo = set(), [ENTRY]
+    while todo:
+        p = todo.pop()
+        if p in seen: continue
+        seen.add(p)
+        for ns in requires(p):
+            q = ns_path(ns)
+            if q and q not in seen: todo.append(q)
+    return sorted(seen)
+
+def keys():
+    h = hashlib.sha256()
+    for p in closure():
+        h.update(p.encode() + b'\0' + open(os.path.join(VS, p), 'rb').read())
+    d = hashlib.sha256(open(os.path.join(VS, ENTRY), 'rb').read() +
+                       open(os.path.join(VS, 'src/vs/toolchain/release.vs'), 'rb').read()).hexdigest()[:16]
+    return h.hexdigest(), d
+
+src, direct = keys()
+if sys.argv[1:] == ['--keys']:
+    print('source', src); print('direct', direct); print('files', ' '.join(closure())); sys.exit(0)
+pin = {}
+pf = os.path.join(VS, 'toolchain/release.pin')
+if not os.path.isfile(pf):
+    print('check-release-pin: toolchain/release.pin is missing'); sys.exit(1)
+for line in open(pf):
+    f = line.split()
+    if f and not f[0].startswith('#'): pin[f[0]] = f[1:]
+bad = []
+# a library the tool requires moving (cap.vs, sha256.vs, …) is a NOTE, not a red: another lane's edit must not block
+# every push; the release tool's own two files moving without a re-pin is the red
+note = pin.get('source', [''])[0] != src
+if pin.get('direct', [''])[0] != direct: bad.append('direct %s, these sources %s' % (pin.get('direct', ['-'])[0], direct))
+w = pin.get('wasm', [])
+if len(w) != 2 or not re.fullmatch(r'[0-9a-f]{64}', w[0]) or not w[1].isdigit(): bad.append('wasm row is not `wasm <sha256> <bytes>`')
+if bad:
+    for b in bad: print('check-release-pin: STALE ' + b + ' — run toolchain/release-pin, then bin/vs release push')
+    print('CHECK-RELEASE-PIN: FAILED'); sys.exit(1)
+if note: print('check-release-pin: NOTE a library the release tool requires changed since its pin (source %s, these %s); re-pin at the next release-tool change' % (pin.get('source', ['-'])[0][:16], src[:16]))
+print('CHECK-RELEASE-PIN: OK (%d source files, tool %s)' % (len(closure()), w[0][:16]))

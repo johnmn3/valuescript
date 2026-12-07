@@ -199,15 +199,24 @@
 
 (defn- chain-of [store m] (mapv (fn [r] (rel/load-delta (store-fetch store (:sha256 r)))) (:chain m)))
 
+(defn- def-dir
+  "the definition directory an entry belongs to: records/<ns>/<def> (a built/ stamp, records/<ns>/<def>/built/<stamp>,
+   belongs to its definition, not to a directory of its own)"
+  [k]
+  (let [ps (str/split k #"/")]
+    (if (>= (count ps) 4) (str/join "/" (take 3 ps)) (subs k 0 (str/last-index-of k "/")))))
+
 (defn- delta-from-tree
   "the delta an agent's tree implies: every records/** entry whose bytes differ from (or are absent in) base + chain,
-   one row per entry `<entry> <kind> <record-name> <basis>`, the basis being the sha16 of the delta that last touched
-   the record (\"base\" when none) — so a parallel cut that raced this one is refused at the chain check, not merged"
+   and every entry of base + chain the tree no longer has (a `del` row: a harvest renames built/ stamps), one row per
+   entry `<entry> <kind> <record-name> <basis>`, the basis being the sha16 of the delta that last touched the record
+   (\"base\" when none) — so a parallel cut that raced this one is refused at the chain check, not merged"
   [tree base base-ents prior]
   (let [cur (rel/fold base-ents prior)
         last-touch (rel/check-chain base prior)
         mine (tree-entries tree "records")
         changed (into {} (filter (fn [[k bs]] (not= bs (get cur k))) mine))
+        gone (sort (filter (fn [k] (and (str/starts-with? k "records/") (not (contains? mine k)))) (keys cur)))
         ;; a tree behind the chain (another agent's delta landed after this tree's records were built) would revert it:
         ;; an entry whose bytes are an older version in base + chain is refused, naming the delta that superseded it
         _ (doseq [[k bs] changed]
@@ -218,14 +227,20 @@
                     (throw (ex-info (str "REFUSED: " k " in this tree is the version before delta " (rel/sha16 (:sha d))
                                          " — the tree is behind the release; merge and rebuild, then cut") {})))
                   (recur (rest vs) (or older (and (some? b) (= b bs))))))))
-        dirs (distinct (map (fn [k] (subs k 0 (str/last-index-of k "/"))) (keys changed)))
+        ;; … and a deletion of an entry a delta wrote is refused when the tree shows none of that delta's writes (it never
+        ;; had the entry: it is behind, not deleting)
+        saw? (fn [d] (some (fn [[e bs]] (and (not (str/starts-with? e "META-INF/")) (= (get mine e) bs))) (:ents d)))
+        _ (doseq [k gone]
+            (let [w (last (filter (fn [d] (contains? (:ents d) k)) prior))]
+              (when (and w (not (saw? w)))
+                (throw (ex-info (str "REFUSED: " k " was written by delta " (rel/sha16 (:sha w)) " and this tree has none of"
+                                     " that delta's records — the tree is behind the release; merge and rebuild, then cut") {})))))
         name-of (fn [d] (or (rel/record-name (or (get mine (str d "/record")) (get cur (str d "/record")) ""))
                             (throw (ex-info (str "REFUSED: " d " has no record file naming it") {}))))
-        rows (vec (for [k (sort (keys changed))]
-                    (let [d (subs k 0 (str/last-index-of k "/")) nm (name-of d)]
-                      [k "fn" nm (get last-touch nm "base")])))]
-    (when (empty? changed) (throw (ex-info "REFUSED: no records differ from the pinned release (nothing to cut)" {})))
-    {:rows rows :ents changed :dirs dirs}))
+        row (fn [k kind] (let [nm (name-of (def-dir k))] [k kind nm (get last-touch nm "base")]))
+        rows (vec (concat (for [k (sort (keys changed))] (row k "fn")) (for [k gone] (row k "del"))))]
+    (when (empty? rows) (throw (ex-info "REFUSED: no records differ from the pinned release (nothing to cut)" {})))
+    {:rows rows :ents changed}))
 
 (defn- delta! [tree store library rows-file pairs]
   (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn (cut a base first)" {}))))
