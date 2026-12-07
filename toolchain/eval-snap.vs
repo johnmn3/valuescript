@@ -97,8 +97,20 @@
          (st (+ gb 4) (ld (+ gb 4)) (ld (+ gb 8)) (by 0x6b))
          (ld (+ gb 4)) 0x0d 0 0x0b)]))
 
+;; THE DUMP'S MEMORY IS ONE SIZE ON EVERY MACHINE (John 2026-12-07 ~6:30 PM ET: "stop forcing users to compile what can
+;; already be pre-compiled, other than the expression or file itself, before they try on the first time"). The baked
+;; module depends on the dump only through its memory length (bake: the globals' restore offsets and the memory
+;; minimum), and the memory a snap point reaches differs by machine: the engine pack's evaluator was baked for 993
+;; pages on its builder, this box's dump was 1009 (MEASURED 2026-12-07, main 8062c6b678), so vs.c's exact-length match
+;; missed, the user's machine baked its own snap.wasm, found no prebuilt object for it and fell back to a 106 s wasmtime
+;; build. So the snap point first grows memory to SNAP-PAGES: every dump is SNAP-PAGES pages + the globals, the pack's
+;; snap.wasm and snap.dumplen fit every machine, and the image stays sparse (vs.c snap_write_image: the grown pages are
+;; holes). A snap point already past SNAP-PAGES grows nothing and dumps its own length (that machine bakes locally, as
+;; before); test/vs/eval_snap_pages_test.vs fails when the pack's evaluator gets within a quarter of it.
+(def SNAP-PAGES 1536)
+
 (defn- dump-body
-  "the snap point's new body: memory then the globals to stdout, proc_exit 0"
+  "the snap point's new body: memory grown to SNAP-PAGES, then memory and the globals to stdout, proc_exit 0"
   [m p gs]
   (let [np (wasm/nparams m p) L np B (+ np 1) gb (gblock gs)
         fdw (or (func-import m "wasi_snapshot_preview1" "fd_write") (fail "no fd_write import"))
@@ -106,7 +118,8 @@
         st32 (fn [off] (by 0x36 2 (u off)))
         code (b/join-bytes
               (concat
-               [(by 0x3f 0 0x21 (u L))
+               [(by 0x41 (s* SNAP-PAGES) 0x3f 0 0x6b 0x40 0 0x1a)   ; memory.grow (SNAP-PAGES - memory.size); drop
+                (by 0x3f 0 0x21 (u L))
                 (by 0x41 (s* (pages (+ gb 32))) 0x40 0 0x1a)
                 (by 0x20 (u L) 0x41 (s* 16) 0x74 0x21 (u B))]
                (map-indexed (fn [k [g t]]

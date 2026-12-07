@@ -13,7 +13,12 @@
             [vs.main.read :as rd]
             [vs.repl.session :as rs]))
 (def rend-src (fs/read-text (str (or (System/getenv "VSROOT") "") "/scripts/eval-render.vs")))
-(rs/install! (rs/project-classpath))
+;; THE IMAGE HOLDS NO WORKING DIRECTORY (John 2026-12-07: the pack's evaluator is the one a fresh install runs, from any
+;; directory). The vocabulary is installed before the snap point; the classpath — the working directory's project
+;; (rs/project-classpath: VS_REPL_ROOT, else PWD, read as deps.edn) — is read after it, at the run, from the run's own
+;; environment. Nothing before the snap point requires a namespace (the printer's warm-up is core only), and
+;; rs/classpath is read only when a require resolves (session.vs: ns->path's lookup).
+(rs/install! [])
 (defn- run-form [text out-fn] (nth (rs/eval-input (assoc (rs/new-session) :output-limit nil :no-check true) "vs-e" text out-fn) 1))
 (def rend
   (when rend-src
@@ -21,6 +26,7 @@
       (if (some (fn [r] (:error r)) warm) rend-src "user/eval-any-render"))))
 (defn eval-any-snap-point [] (System/getenv "VS_EVAL_ANY_SNAP_POINT"))
 (eval-any-snap-point)
+(reset! rs/classpath (rs/project-classpath))
 (System/exit
  (let [form (or (System/getenv "VS_E_FORM") (first *command-line-args*))]
    (if (or (nil? form) (nil? rend))

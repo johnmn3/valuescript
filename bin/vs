@@ -109,14 +109,30 @@ vs_fetch() { # vs_fetch [refresh] — 0 when out/vs is present after the call
     # UPGRADES ARE EXPLICIT (John, 2026-12-04): a moved pin no longer replaces the standing engine on its
     # own. The launch says so and runs what is installed; `bin/vs upgrade` (VS_UPGRADE=1) fetches the pack.
     if [ "${VS_UPGRADE:-}" = 1 ]; then
-      bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check
-      return $?
+      bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" check || return $?
+      vs_prepare_e; return 0
     fi
     echo "vs: a new engine pack is pinned for this tree; running the installed engine. \`bin/vs upgrade\` installs the new pack (a fetch, no compile)." >&2
     return 0
   fi
   [ -x "$n" ] || [ -x "${n}.exe" ] && return 0
-  bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r"
+  bash "$r/toolchain/engine-prebuilt/fetch.sh" "$r" || return $?
+  vs_prepare_e
+}
+# THE INSTALL LEAVES -e HOT (John 2026-12-07, said four times: "stop forcing users to compile what can already be
+# pre-compiled, other than the expression or file itself, before they try on the first time"; "This time, when you get
+# it working, keep it that way"). An installed or upgraded engine pack prepares this commit's -e evaluator here, in the
+# foreground, from the pack's own evaluator and objects: the run to its snap point, the image written, a check — seconds,
+# no compile (aot/vs.c snap_kick under VS_E_SNAP_SYNC=1; a pack that does not fit is logged as the pack's defect, never
+# compiled around). The first `vs -e` after an install then runs the prepared evaluator: only its own form is new.
+# The evaluator serves every directory (vs.c snap_dir v2: no working directory in its key). VS_UPGRADE is not passed
+# on: the evaluator is keyed by the environment a later `vs -e` runs in, and the tier-up is not started from here.
+vs_prepare_e() {
+  [ "${VS_ENGINE:-}" = wasmtime ] && return 0
+  [ "${VS_E_SNAP:-1}" = 0 ] && return 0
+  [ -x "$n" ] || return 0
+  echo "vs: preparing \`vs -e\` for this install (once per install or upgrade; nothing is compiled)" >&2
+  env -u VS_UPGRADE VS_E_SNAP_SYNC=1 VS_E_TIER=0 "$n" -e '(+ 1 2)' > /dev/null 2>&1 || true
 }
 vs_refuse_compile() { # vs_refuse_compile <why>
   echo "vs: $1" >&2
