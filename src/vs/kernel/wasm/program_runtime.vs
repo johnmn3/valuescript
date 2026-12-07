@@ -28206,7 +28206,9 @@
        (wasm/let [r 0]
          ;; B1 round 3: a 0x01-led result is text ($txt1_mark), marked before the seal (one word holds either)
          (wasm/when (wasm/<=u (wasm/+ len 24) 10240)
-           (wasm/return (txt1_mark (kernel/string_create buf len))))
+           (wasm/set! r (kernel/string_create buf len))
+           (wasm/when (wasm/< r 0) (wasm/return r))   ;; the allocation's sentinel, as before
+           (wasm/return (leaf_seal (txt1_mark r))))   ;; P-CHARSCAN: classified by its builder ($leaf_seal)
          (wasm/set! r (leaf_big len))
          (wasm/memory-copy (wasm/+ r 24) buf len)
          (leaf_seal (txt1_mark r))))
@@ -28270,7 +28272,7 @@
            (wasm/set! r (kernel/string_create stg w))
            (wasm/when (wasm/< r 0) (oom_str))
            (free_sized stg (wasm/+ tot 1))
-           (wasm/return (txt1_as r (txt1_tab tab n))))
+           (wasm/return (leaf_seal (txt1_as r (txt1_tab tab n)))))   ;; P-CHARSCAN: the small arm seals too
          (leaf_seal (txt1_as r (txt1_tab tab n)))))
      ;; ── BYTES (vs/docs/abi.md, BINARY): a binary value is an ordinary string — byte-addressed, `count`
      ;; bytes long, no new leaf kind (a STRING_LEAF is length-prefixed raw bytes). core.vs `prog--byte--1` and
@@ -91985,12 +91987,26 @@
      ;; The word is written only when it is 0, so a second call changes nothing. MEASURED before (D2-37 unit 2,
      ;; vs/bench/mm-d237-u2/b17.vs on pair 690665cd): a 1 MB non-ASCII leaf's first `nth` 8.2 ms (the table), later 2–5
      ;; µs; building it with `apply str` 235 ms — the seal moves that 8.2 ms into the build (≈ 3.5 %).
+     ;; P-CHARSCAN (2026-12-07): A SMALL LEAF IS CLASSIFIED BY ITS BUILDER TOO. P7 (12-02) made $str_upos and $str_ccount
+     ;; read the class word of EVERY leaf ("classified once by one walk and kept"), but since V17 $six_class only
+     ;; computes and this seal returned at 10,216 B or fewer, so a small leaf's word stayed 0 and every `.charAt` / `nth`
+     ;; at index 64 or more, and every `count`, walked the whole string again. MEASURED (main 8062c6b678, native, perf on
+     ;; scoreboard row char-scan, a 1,000-byte ASCII string): $six_class's walk 41.7 % of the row, 305 ns a read. A small
+     ;; leaf gets its class here — 1, or (c << 2) | 2; never a table (its readers walk at most ~10 KB from the class) —
+     ;; except a leaf led by 0x01, whose word is TXT1's alone (0 a symbol, TXT1 text: $txt1_mark / $txt1_clear), and the
+     ;; empty leaf. The small arms of $leaf_of_buf and $pconcat_tab come through here.
      (wasm/defn- leaf_seal [s]
        (wasm/let [n 0 w 0]
          (wasm/when (wasm/<=u s 65535) (wasm/return s))
          (wasm/when (wasm/zero? (six_leafp s)) (wasm/return s))
          (wasm/set! n (wasm/i32-load s :offset 16))
-         (wasm/when (wasm/<=u n 10216) (wasm/return s))
+         (wasm/when (wasm/<=u n 10216)
+           (wasm/when (wasm/zero? n) (wasm/return s))
+           (wasm/when (wasm/= (wasm/i32-load8-u s :offset 24) 1) (wasm/return s))
+           (wasm/when (kernel/ks_atomic_load32 (wasm/+ s 20)) (wasm/return s))
+           (wasm/set! w (six_class s (wasm/+ s 24) n))
+           (wasm/when w (kernel/ks_atomic_store32 (wasm/+ s 20) w))
+           (wasm/return s))
          (wasm/when (kernel/ks_atomic_load32 (wasm/+ s 20)) (wasm/return s))
          (wasm/set! w (six_class s (wasm/+ s 24) n))
          (wasm/when (wasm/= (wasm/bit-and w 3) 2)
