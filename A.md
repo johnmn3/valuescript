@@ -75,7 +75,7 @@ Correction: the first "main" pair (16:42 ET) was void — the worktree's engine 
 Committed on a-esc-c: 6a07fca087 VS_ESC_TRACE as a guest switch (scripts/mesh-fast).
 Next: bisect by records (no harvest): link main's records with one ESC def family at a time swapped in from a-esc-c.
 
-STATUS — A — 2026-12-07 18:02 ET
+STATUS — A — 2026-12-07 17:58 ET
 A1 BLOCK FIXED (VERIFIED, cloud container): the cell-let compile failure (`X 2 0 753 vs.core/cons-cell`) was step c's
   closure `arm` inside ua-block — an eight-param fn holding a closure is re-framed with a rest the builder packs through a
   by-name cons no member serves; a direct (vs.analyzer/ua-block …) call tripped only on our pair, and its record had gained
