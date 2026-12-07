@@ -1672,7 +1672,12 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
       if (ok && stat(dump, &ds) == 0) snprintf(got, sizeof got, "%lld", (long long) ds.st_size);
       if (ok && *got && exists(psnap) && read_line(plen, want, sizeof want) && !strcmp(want, got) && copy_file(psnap, bak))
         dprintf(log, "snap.wasm: prebuilt %s (the dump is %s B, as it was baked for)\n", psnap, got);
-      else { char *av[] = {aotbin, "--dir", "/::/", ew, "bake-image", eaw, ean, dump, bak, 0}; ok = ok && snap_step(log, 0, av); }
+      else if (ok && exists(psnap) && !(sc && !strcmp(sc, "1"))) {
+        /* the pack's evaluator, another dump length: no object for a snap.wasm baked here can be in the pack, so the
+         * bake (55 s, MEASURED 2026-12-07 on an old pack) would end in vs-aot's refusal — stop before it */
+        dprintf(log, "snap.wasm: the dump is %s B, the pack's snap.wasm was baked for %s B\n", got, want);
+        ok = 0;
+      } else { char *av[] = {aotbin, "--dir", "/::/", ew, "bake-image", eaw, ean, dump, bak, 0}; ok = ok && snap_step(log, 0, av); }
     }
     { char *av[] = {aotbin, "--build", bak, 0}; ok = ok && snap_step(log, sop, av); }
     if (ok && read_line(sop, sopath, sizeof sopath) && exists(sopath) && copy_file(sopath, so) && snap_write_image(dump, img))
