@@ -27778,13 +27778,28 @@
          (wasm/zero? (wasm/bit-and (wasm/bit-xor (wasm/i32-load a :offset 24) (wasm/i32-load b :offset 24))
                                    (wasm/- (wasm/shl 1 (wasm/shl n 3)) 1)))))
      (wasm/defn- eqv_m [a b strict]
-       (wasm/let [ka 0 kb 0 n 0 i 0 ks 0 vs 0 k 0 r 0 ca 0 cb 0]
+       (wasm/let [ka 0 kb 0 n 0 i 0 ks 0 vs 0 k 0 r 0 ca 0 cb 0 top 0]
          (wasm/when (wasm/= a b) (wasm/return (wasm/zero? (nanbox a))))
          ;; T5 front door (2026-12-03): two DISTINCT raw scalars (below 64 KiB is a raw scalar, never a block — $uzp's
          ;; convention) are unequal, answered before the ladder below that each climbs whole (lzfam_p, arr_kind, seqkind,
          ;; mapp): `(= (type-byte c) 18)`, `(= n 0)` and core's other ~800 small-integer tests that miss. MEASURED before
          ;; (GEOMEAN-LEVERS §4.1 T5): values-equal 35.5 % of list-walk, 29 % of char-scan, 25 % of map-get-int
          (wasm/when (wasm/<u a 65536) (wasm/when (wasm/<u b 65536) (wasm/return 0)))
+         ;; A4 THE STRING FRONT DOOR (2026-12-07): a text or symbol block on the left (a STRING_LEAF or STRING_ROPE inside
+         ;; the slab: string_is_string reads the first 8 bytes unguarded, so both words are bounded first) against a raw
+         ;; word is unequal, and against another string answers $eq_raw's string arm at once — content (length first,
+         ;; str_content_eq) and the TXT1 mark. That is the answer the ladder below gives in both strict modes: every test
+         ;; on the way (pchp, lzfam_p, recp, arr_kind, seqkind, mapp; then $peq's nkind, $eq_raw's nilp / xkind / numk;
+         ;; after it lrp / fmp / sst_p) is false of a string. Before, each `(= nm "bit-and")` of core's name chains and
+         ;; each `(= o "I32_EQZ")` of a program climbed all of them first (modi.vs profile, 2026-12-06: values-equal 11 %).
+         ;; A non-string on either side, a word past the slab included, still takes the ladder as before.
+         (wasm/set! top (wasm/- (wasm/shl (wasm/memory-size) 16) 8))
+         (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a top))
+           (wasm/when (kernel/string_is_string a)
+             (wasm/when (wasm/<u b 65536) (wasm/return 0))
+             (wasm/when (wasm/<u b top)
+               (wasm/when (kernel/string_is_string b)
+                 (wasm/return (wasm/bit-and (str_content_eq a b) (wasm/= (txt1p a) (txt1p b))))))))
          (wasm/when (pchp a) (wasm/when (pchp b) (wasm/return (chr_eq a b))))
          ;; a delayed seq compares as its items, realized whole (Clojure's `=` walks both)
          (wasm/when (lzfam_p a) (wasm/set! a (lzall a)))
@@ -27808,11 +27823,13 @@
           ;; ($lr_eqs / $lr_eq2) — never through $seqat, which would cache every line for one `=`
           (wasm/when (wasm/= ka 5) (wasm/return (wasm/if (wasm/= kb 5) (lr_eq2 a b) (lr_eqs a b kb))))
           (wasm/when (wasm/= kb 5) (wasm/return (lr_eqs b a ka)))
+           ;; A4 (2026-12-07): the counts first — two sequentials of different counts are unequal whatever their seals
+           ;; say (a seal covers its count), and a count is one read where a seal is a dozen
+           (wasm/set! n (seqn a ka))
+           (wasm/when (wasm/not= n (seqn b kb)) (wasm/return 0))
           (wasm/when (wasm/bit-and (wasm/= ka 1) (wasm/= kb 1))   ;; two vectors: their seals, where they decide
              (wasm/set! r (kernel/eve_seal_eq a b strict))
              (wasm/when (wasm/>= r 0) (wasm/return r)))
-           (wasm/set! n (seqn a ka))
-           (wasm/when (wasm/not= n (seqn b kb)) (wasm/return 0))
            ;; MERKLE PHASE 4 (§2a(i)): a kind-2 side (a kernel list) is ITERATED, not
            ;; indexed. seqat on a list is pg_rt_nth, and the kernel's list nth walks
            ;; list_rest i steps from the head on every call — O(n^2) for one `=`
@@ -27849,11 +27866,12 @@
            ;; true. Only bit 0: the SORTED bit and its key class (bits 1-4) make no other kind — `(= (sorted-set 1) #{1})`.
            (wasm/when (wasm/bit-and (wasm/bit-xor (k7_tag_flags a) (k7_tag_flags b)) 1)
              (wasm/return 0))
-           ;; their seals, where they decide (the kind tests above ran first)
-           (wasm/set! r (kernel/eve_seal_eq a b strict))
-           (wasm/when (wasm/>= r 0) (wasm/return r))
+           ;; the counts, then their seals where they decide (the kind tests above ran first; A4 2026-12-07: a count
+           ;; mismatch is unequal whatever the seals say, and is one read)
            (wasm/set! n (kernel/cnt a))
            (wasm/when (wasm/not= n (kernel/cnt b)) (wasm/return 0))
+           (wasm/set! r (kernel/eve_seal_eq a b strict))
+           (wasm/when (wasm/>= r 0) (wasm/return r))
            (wasm/set! ks (pg_hm_keys a))
            (wasm/set! vs (pg_hm_vals a))
            (wasm/block d
