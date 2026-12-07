@@ -13,3 +13,7 @@ FRESH CLONE OF 477d00367f (VERIFIED, local file:// clone of the commit, VS_RELEA
   heavy.lock, load 16): exit 0, 58 s — clone 8 s · hydrate none -> 0.9.5 30 s · status 1 s · check 0 s · upgrade 19 s
   (the pinned linux pack bbcc81a5 fetched and used; the front the committed seed, its sources unchanged; no compile).
   So the moved key does not stale the packs at run time on linux: the front's sources are unchanged.
+THEN (12:30 AM ET, John: "Take release/ out of the key, then push 0.9.5"): release/ left the source key (check-pin.sh,
+  one definition; build-and-pack.sh takes --key). Under it the packs' sources a9688b43da and this tree both key
+  2b14cab1868dca18 (old definition: 0c04ddf21880304f / 218196289dec9741); pin.h re-keyed, packs unchanged, no rebuild;
+  check-pin HEAD: 2 pinned hosts OK. Pushed with this receipt.
