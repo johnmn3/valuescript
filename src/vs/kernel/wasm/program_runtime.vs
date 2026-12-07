@@ -147,6 +147,7 @@
      (wasm/import kernel/eve_seal_eq [:i32 :i32 :i32])   ;; MD-1: `=` of two collection roots by their seals, -1 walks ($eqv_m)
      (wasm/import kernel/eve_seal_count [])           ;; L09 C13: this thread's count of child-image computations (rt-kstat-seals)
      (wasm/import kernel/eve_child_image [:i32 :i32] :- :none)   ;; L09 C13: one child's image computed into a scratch block (rt-child-image)
+     (wasm/import kernel/coll_seal_pending [:i32] :- :none)   ;; P5: a pending collection block sealed now (eve.vs THE PENDING COLLECTION SEAL; rk_slot)
      ;; the attestation rows' kernel (attest.vs, ExtCID v3 IMPL-PLAN §5 A2 R-A2.5): rt-attest! rt-root-stamp! rt-header-ext
      ;; rt-header-flags rt-seal-verify
      (wasm/import kernel/seal_block_attested [:i32 :i32 :i32])
@@ -30784,6 +30785,10 @@
          (wasm/i32-store (wasm/+ s 16) inner)
          (rk_region_cid_to inner (wasm/+ s 20))
          (wasm/memory-copy (wasm/+ s 36) (wasm/+ slot 32) 32)   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE: the slot's SHA
+         ;; P5 (P5-seal.md §6, crossing #12): the child may be PENDING (its SHA zero until a crossing seals it) — seal it
+         ;; first, so child-sha reads the digest the eager build wrote; coll_seal_pending is a no-op on anything else
+         (wasm/when (wasm/and (wasm/>=u inner 65536) (wasm/<=u (wasm/+ inner 64) (wasm/shl (wasm/memory-size) 16)))
+           (kernel/coll_seal_pending inner))
          (wasm/if (wasm/and (wasm/>=u inner 65536) (wasm/<=u (wasm/+ inner 64) (wasm/shl (wasm/memory-size) 16)))   ;; EXTCID_CORE
            (wasm/memory-copy (wasm/+ s 68) (wasm/+ inner 32) 32)   ;; EXTCID_SHA_OFF, EXTCID_SHA_SIZE: the child's own SHA
            (wasm/memory-fill (wasm/+ s 68) 0 32))
