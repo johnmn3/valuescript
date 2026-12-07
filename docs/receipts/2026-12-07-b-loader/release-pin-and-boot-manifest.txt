@@ -1,0 +1,50 @@
+# release-pin.vs and the release boot manifest, run on the pinned linux-x86_64 engine — 2026-12-07 ~6:00-6:17 PM ET
+# Box: this session's cloud container. Engine: main 8062c6b678's pinned pack (bin/vs fetched it: sha256 24edfe431aea…).
+# vs-aot's native rebuilds on the host cc (VS_HOST_CC=1: the engine's opt-out; wasmtime is not on this box, so cc-wasm-boot
+# could not run: 'cc-wasm-boot: cannot run wasmtime', exit 73).
+
+## trivial program: bin/vs run t1.vs  ((println (+ 1 2)))
+3
+
+real	1m35.521s
+user	4m35.863s
+sys	0m9.905s
+rc=0
+
+## keys on main 8062c6b678's sources: bin/vs run toolchain/release-pin.vs keys  (committed pin: source c3c121d2… direct 290528d4…)
+source c3c121d296aca445bc3fd807f7020d29cd6e00b0dc50ca5cd2a29b676800effa
+direct 290528d4090fa716
+files src/vs/cap.vs src/vs/toolchain/build_jar.vs src/vs/toolchain/build_model.vs src/vs/toolchain/build_proof.vs src/vs/toolchain/bytes.vs src/vs/toolchain/release.vs src/vs/toolchain/sha256.vs src/vs/toolchain/wasm.vs toolchain/release.vs
+
+real	1m32.753s
+user	4m20.895s
+sys	0m9.665s
+rc=0
+
+## check / check --strict on main and on disp-1207/b-loader (compiled once; vs-aot --host --dir <tree>::/)
+compile-rc=0
+== /home/user/vs-main check
+CHECK-RELEASE-PIN: OK (9 source files, tool a956df8dd1b08707)
+== /home/user/vs-main check --strict
+CHECK-RELEASE-PIN: OK (9 source files, tool a956df8dd1b08707, strict)
+== /home/user/valuescript check
+check-release-pin: NOTE the pin's direct 290528d4090fa716, these sources b70638e85b37d269: the release tool's source is ahead of its pinned build; bin/vs runs the pinned tool until the landing re-pins (gate 21)
+check-release-pin: NOTE a library the release tool requires changed since its pin (source c3c121d296aca445, these bc136044b1091693); re-pin at the next release-tool landing
+CHECK-RELEASE-PIN: OK (9 source files, tool a956df8dd1b08707)
+== /home/user/valuescript check --strict
+check-release-pin: NOTE a library the release tool requires changed since its pin (source c3c121d296aca445, these bc136044b1091693); re-pin at the next release-tool landing
+check-release-pin: STALE the pin's direct 290528d4090fa716, these sources b70638e85b37d269: the release tool's source is ahead of its pinned build — compile it, run `pin`, then bin/vs release push
+CHECK-RELEASE-PIN: FAILED
+(the rc=0 lines above were a pipe's; the strict run on b-loader, rerun bare:)
+strict-exit=1
+
+## test/vs/release_test.vs with b-loader's release.vs files and test
+VS-TEST: files=1 pass=1 fail=0 walled=0
+
+real	1m16.589s
+user	1m17.052s
+sys	0m1.005s
+
+## negative control: one boot-manifest expectation broken (66 -> 67) must fail
+  FAIL    vs/release_test.vs  (43 passed, 1 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
