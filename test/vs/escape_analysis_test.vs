@@ -49,6 +49,8 @@
 (defn q-param-named-cell [n] (let [k (volatile! 0)] (dotimes [i n] (bump-by i k)) @k))   ;; the callee's param k is not the cell k
 (defn- hand-off [F] @(future (vswap! F inc)))
 (defn r-param-handoff [n] (let [F (volatile! 0)] (dotimes [_ n] (hand-off F)) @F))   ;; inlined, the callee hands F to a future
+(defn q-read-thru [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) (if (when (> @v 0) (and true (pos? @v))) (let [x @v] (+ x 1)) 0)))
+(defn r-read-thru-fn [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) (if (pos? @v) ((fn [] (+ @v 1))) 0)))   ;; a fn under the if
 (defn r-exit-future [n] (let [a (atom 0)] (swap! a inc) (let [f (future (swap! a inc))] @f @a)))
 ;; ── refused: the cell is observable, so it stays a cell
 (defn r-future [n] (let [a (atom 0) f (future (dotimes [_ n] (swap! a inc)))] (dotimes [_ n] (swap! a inc)) @f @a))
@@ -76,7 +78,8 @@
    ["r-try-catch" #(r-try-catch 100) 4950] ["r-case-future" #(r-case-future 5) 2] ["r-loop-future" #(r-loop-future 10) 10]
    ["q-cond" #(q-cond 10) 21] ["r-cond-future" #(r-cond-future 5) 2]
    ["q-exit-let" #(q-exit-let 100) 9900] ["q-mb7-direct" #(q-mb7-direct 1000) 1000] ["r-exit-future" #(r-exit-future 1) 2]
-   ["q-param-named-cell" #(q-param-named-cell 10) 45] ["r-param-handoff" #(r-param-handoff 10) 10]])
+   ["q-param-named-cell" #(q-param-named-cell 10) 45] ["r-param-handoff" #(r-param-handoff 10) 10]
+   ["q-read-thru" #(q-read-thru 10) 46] ["r-read-thru-fn" #(r-read-thru-fn 10) 46]])
 
 (deftest every-shape-answers-clojures
   (doseq [[nm f want] cases]
@@ -138,3 +141,16 @@
   (let [[r n] (allocs #(q-param-named-cell 10000))] (is (= 49995000 r)) (is (< n 100) (str "q-param-named-cell 10000 allocs " n)))
   ;; NEGATIVE: inlined, the callee hands the cell to a future — the cell stays
   (is (= 100 (r-param-handoff 100))))
+
+;; a read under if / when / and / let reads the local (ESC, 2026-12-07): the cell is a local, its writes no blocks
+(deftest a-read-under-if-and-let-is-local
+  (let [[r1 n1] (allocs #(q-read-thru 10000))
+        [r2 n2] (allocs #(r-read-thru-fn 10000))]
+    (is (= 49995001 r1)) (is (< n1 100) (str "q-read-thru 10000 allocs " n1))
+    ;; NEGATIVE: a fn under the if captures the cell — it stays a cell, its writes cost blocks
+    (is (= 49995001 r2)) (is (> n2 n1))))
+;; clojure.test's is reads a cell where it stands: the let is rewritten and the assertion sees the local's value
+(deftest an-is-reads-the-local
+  (let [a (atom 0)]
+    (dotimes [i 100] (swap! a + i))
+    (is (= 4950 @a))))

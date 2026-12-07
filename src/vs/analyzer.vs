@@ -5031,6 +5031,33 @@
         (ua-tracked (form-nth f 1) names)
         nil))
     nil))
+;; THE READ-THROUGH HEADS (ESC, 2026-12-07): a head whose form evaluates its parts where it stands, on this thread, and
+;; captures none of them — if, do, let*, core's let / when / when-not / if-not / and / or / cond, the comparisons this
+;; compiler expands as macros (= not= < <= > >=), -> / ->>, clojure.test's is / testing — is read like a call: each
+;; (deref a) inside the local a, any other mention of a cell refused as before (a write's bare a, a binder named as a
+;; cell, a fn or future inside). MEASURED before (census of 131 files on pair 1eb0b433e56e9bb4): a read under one refused
+;; the whole let — "r1 is" 320, "r1 testing" 11, "r1 if" 2 — and `=` (a builtin macro, macros.vs) refused any (= x @a).
+;; Not here: fn, letfn, reify, future, delay, lazy-seq, doseq, for, binding (each may run a part later or elsewhere),
+;; quote, case
+(declare clj-test-head?)
+(defn ua-read-thru? [h scope ns]
+  (let [nm (reader-symbol-name h) q (reader-symbol-ns h)]
+    (cond
+      (if (nil? q) (local-head? nm scope) false) false
+      (or (= nm "if") (= nm "do") (= nm "let*")) (nil? q)
+      (or (= nm "let") (= nm "when") (= nm "when-not") (= nm "if-not") (= nm "and") (= nm "or") (= nm "cond")
+          (= nm "=") (= nm "not=") (= nm "<") (= nm "<=") (= nm ">") (= nm ">=") (= nm "->") (= nm "->>"))
+      (if (nil? q) (ls-core-name? nm scope ns) (= q "clojure.core"))
+      (or (= nm "is") (= nm "testing"))
+      (if (nil? q)
+        (if (nil? (scope-local scope nm))
+          (if (vs.analyzer-scope/nsc-defs-has? ns nm)
+            false
+            (let [r (vs.analyzer-scope/nsc-resolve-refer ns nm)]
+              (if (nil? r) true (if (= r (str "clojure.test/" nm)) true (= r (str "cljs.test/" nm))))))
+          false)
+        (clj-test-head? h ns))
+      :else false)))
 ;; f in a READ position: every (deref a) of a tracked atom the local a; any other mention of one raises ua-bad
 (defn ua-read [f names scope ns]
   (if (ua-mentions? f names)
@@ -5050,11 +5077,13 @@
                    (reader-symbol? h)
                    (if (not (nil? (ua-tracked h names)))
                      false
-                     (if (lu-macro? h ns scope)
-                       false
-                       (if (if (nil? (reader-symbol-ns h)) (local-head? (reader-symbol-name h) scope) false)
-                         true
-                         (not (special-form-name? (reader-symbol-name h))))))
+                     (if (ua-read-thru? h scope ns)
+                       true
+                       (if (lu-macro? h ns scope)
+                         false
+                         (if (if (nil? (reader-symbol-ns h)) (local-head? (reader-symbol-name h) scope) false)
+                           true
+                           (not (special-form-name? (reader-symbol-name h)))))))
                    :else false)]
           (if ok
             (make-list (loop [i 1 a (reader-accum-push (reader-accum-new) h)]
