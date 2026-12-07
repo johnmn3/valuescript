@@ -165,6 +165,23 @@ core="$tree/src/vs/kernel/wasm/valuescript-core.wasm"
 [ -f "$front" ] && install_obj "$front" front
 [ -f "$kernel" ] && install_obj "$kernel" kernel
 [ -f "$core" ] && install_obj "$core" core
+# THE PINNED RELEASE TOOL (toolchain/release.pin; docs/release/RELEASE-MODEL.md): bin/vs runs it from the release store
+# on vs-aot only when its object is here (VS_AOT_NO_COMPILE), else on wasmtime — John's M5 receipt
+# (docs/release/receipts/mac-20261206-1702.txt) compiled it, and the front with it, on first use. Its object is keyed by
+# the module's bytes alone (no .names beside a store blob), the key the client computes. The blob comes from the release
+# store branch (toolchain/release-store pull: $VS_RELEASE_REMOTE, else this checkout's origin), sha256-verified.
+rpin="$tree/toolchain/release.pin"
+if [ -f "$rpin" ]; then
+  rh=$(awk '$1 == "wasm" { print $2 }' "$rpin")
+  rst="${VS_RELEASE_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/release/store}"
+  [ -f "$rst/sha256/$rh" ] || bash "$tree/toolchain/release-store" pull "$tree" "$rst" || true
+  rgot=$([ -f "$rst/sha256/$rh" ] && { sha256sum "$rst/sha256/$rh" 2>/dev/null || shasum -a 256 "$rst/sha256/$rh"; } | cut -c1-64)
+  if [ "$rgot" = "$rh" ]; then
+    install_obj "$rst/sha256/$rh" release-tool || echo "build-and-pack: GAP the release tool ${rh:0:16} did not build" >&2
+  else
+    echo "build-and-pack: GAP the pinned release tool ${rh:0:16} is not in the release store (bin/vs runs it on wasmtime)" >&2
+  fi
+fi
 
 # core+lib: derive the variant, then build it. Needs the kernel object we just built.
 derive_core_lib() {
