@@ -17,17 +17,17 @@
  * defines after the common ones); bin/vs fetches it with the gh login or GH_TOKEN of an account that can read the
  * mirror. The .zst is one part, the .gz two. */
 #define ENGINE_PREBUILT_PIN_REPO "SeniorCareMarket/valuescript"
-#define ENGINE_PREBUILT_PIN_COMMIT "3d6cd763feda1610b3f853b4b46af54cc5d3cf16"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/3d6cd763feda1610b3f853b4b46af54cc5d3cf16"
+#define ENGINE_PREBUILT_PIN_COMMIT "530d3c307bd4941414e6fee217e0dd7ab5cd56a6"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/530d3c307bd4941414e6fee217e0dd7ab5cd56a6"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "bb780f4e7ad0e269ec8b7f5942519f48ee3e6d695f51a5cabed643d4ba6bf890"
+#define ENGINE_PREBUILT_ZST_SHA256 "61209eeca1fc792bfea3d436b7dd5c059a6e1201fadcacaebc8e403aaf984309"
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "b631a52c3b4c4000fa3e57e33d28fcfa37f249da954d793ada642fccc54b90be"
+#define ENGINE_PREBUILT_GZ_SHA256 "a395303eb3be7cdd327cfdf0006fc5e90e3b10eb5015dfdc95c7497fd0ebef4b"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "b268cefbdbca3f2689be92a858aa6c000cff9ce4f594e30e9f672f6d483bd779" /* raw tar 647,795,200 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "1d4668ee6772f591"
+#define ENGINE_PREBUILT_SHA256 "511820fae1f09d63a6247e5a4cb769cfc6b2018736c401f494efc5c516eb1ae8" /* raw tar 710,757,888 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "c12b97c75903830e"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
