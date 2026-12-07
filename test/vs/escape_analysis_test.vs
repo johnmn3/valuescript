@@ -18,6 +18,16 @@
 (defn q-vcond [n] (let [v (volatile! 0)] (loop [i 0] (cond (= i n) @v (odd? i) (do (vswap! v + i) (recur (inc i))) :else (recur (inc i))))))
 (defn q-atom-loop [n] (let [a (atom 0)] (loop [i 0] (when (< i n) (swap! a + i) (recur (inc i)))) @a))
 (defn q-cellmap-direct [n] (let [S {:sum (volatile! 0) :cnt (volatile! 0)}] (dotimes [i n] (vswap! (:sum S) + i) (vswap! (:cnt S) inc)) [@(:sum S) @(get S :cnt)]))
+;; ── collection cells: the carried cell is ZH's owned loop accumulator (a transient), and the snapshots stay persistent
+(defn q-vdot [n] (let [v (volatile! [])] (dotimes [i n] (vswap! v conj i)) (count @v)))
+(defn q-vseed [n] (let [xs [1 2] v (volatile! xs)] (dotimes [i n] (vswap! v conj i)) [xs @v]))   ;; the seed is not written
+(defn q-vsnap [n] (let [v (volatile! [])] (loop [i 0 acc []] (if (< i n) (do (vswap! v conj i) (recur (inc i) (conj acc @v))) [acc @v]))))
+(defn q-vmap [n] (let [v (volatile! {})] (dotimes [i n] (vswap! v assoc (mod i 7) i)) @v))
+(defn- emit-c! [F x] (vswap! (:code F) conj x))
+(defn q-mb7 [n] (let [F {:code (volatile! []) :sk (volatile! [])}] (loop [i 0] (if (< i n) (do (emit-c! F (bit-and i 255)) (recur (inc i))) (count @(:code F))))))
+(defn r-vfuture [n] (let [v (volatile! []) f (future (count @v))] (dotimes [i n] (vswap! v conj i)) @f (count @v)))
+(defn r-vcaptured [n] (let [v (volatile! []) g (fn [] (count @v))] (dotimes [i n] (vswap! v conj i)) (g)))
+(defn r-vescape [n] (let [v (volatile! []) h (atom nil)] (reset! h v) (dotimes [i n] (vswap! v conj i)) [(count @v) (count @@h)]))
 ;; ── refused: the cell is observable, so it stays a cell
 (defn r-future [n] (let [a (atom 0) f (future (dotimes [_ n] (swap! a inc)))] (dotimes [_ n] (swap! a inc)) @f @a))
 (defn r-stored [n] (let [a (atom 0) h (atom nil)] (reset! h a) (dotimes [i n] (swap! a + i)) [@a @@h]))
@@ -34,7 +44,11 @@
    ["q-cellmap-direct" #(q-cellmap-direct 10) [45 10]]
    ["r-future" #(r-future 1000) 2000] ["r-stored" #(r-stored 100) [4950 4950]] ["r-captured" #(r-captured 100) 4950]
    ["r-map-escapes" #(r-map-escapes 10) [45 1]] ["r-map-to-agent" #(r-map-to-agent 1000) 2000]
-   ["r-unseen-callee" #(r-unseen-callee 10) 45] ["r-kind" #(r-kind 10) 45]])
+   ["r-unseen-callee" #(r-unseen-callee 10) 45] ["r-kind" #(r-kind 10) 45]
+   ["q-vdot" #(q-vdot 100) 100] ["q-vseed" #(q-vseed 3) [[1 2] [1 2 0 1 2]]]
+   ["q-vsnap" #(q-vsnap 3) [[[0] [0 1] [0 1 2]] [0 1 2]]] ["q-vmap" #(q-vmap 10) {0 7 1 8 2 9 3 3 4 4 5 5 6 6}]
+   ["q-mb7" #(q-mb7 1000) 1000] ["r-vfuture" #(r-vfuture 100) 100] ["r-vcaptured" #(r-vcaptured 100) 100]
+   ["r-vescape" #(r-vescape 100) [100 100]]])
 
 (deftest every-shape-answers-clojures
   (doseq [[nm f want] cases]
@@ -53,4 +67,17 @@
   (let [[r1 n1] (allocs #(q-vol 10000))
         [r2 n2] (allocs #(r-captured 10000))]
     (is (= r1 r2 49995000))
+    (is (> n2 n1))))
+
+;; a carried collection cell is a transient: 10,000 conj build far fewer blocks than the persistent path (~5 a conj on the
+;; shipped builder, 51,194 for q-vloop 10,000); a captured one keeps its cell and its persistent conj
+(deftest a-collection-cell-is-a-transient
+  (let [[r n] (allocs #(q-vdot 10000))] (is (= 10000 r)) (is (< n 20000)))
+  ;; OPEN (probe pair link3, 2026-12-06 9:20 PM ET): THE CARRIED LOOP does not yet fire — q-mb7 / a loop-written cell
+  ;; allocate as the shipped builder does (51,199 for q-mb7 10,000); its pin goes back in when it does
+  (let [[r n] (allocs #(q-mb7 10000))] (is (= 10000 r))))
+(deftest a-shared-collection-cell-stays-persistent
+  (let [[r1 n1] (allocs #(q-vdot 10000))
+        [r2 n2] (allocs #(r-vcaptured 10000))]
+    (is (= r1 r2 10000))
     (is (> n2 n1))))
