@@ -6,4 +6,4 @@ module clo-79444ba5148207f7 clo-79444ba5148207f7.wasm sha256:69b0b663dae2a9e20c8
 leaf clo-79444ba5148207f7 0 "cohost.shim/RT-booleanCast"
 leaf clo-79444ba5148207f7 1 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name cohost.shim/Numbers-num
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f49e4433534fe71f647c9af6c0cc521618a7b9f93b52a49a22809fc65cc52236 129
 module meta meta.wasm sha256:ebb53e7735d75ade1af523e12610b9c51f8e333f6ba39542da6c5e0142da18f7 491 kind=0
-module fn fn.wasm sha256:7fcc0a95d1d262e4f50f27ada22a236173b6ae252fb2db7b673f913dd3ff292a 2259 kind=1 arity=65
+module fn fn.wasm sha256:67bf05f15a2fbc198eb7b19d8e54e22e6d47ae597db1b8ce65c5d3ec566c6f26 2255 kind=1 arity=65
 leaf meta 0 "cohost.shim/Numbers-num"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -42,4 +42,4 @@ leaf fn 31 "cohost.adapter/ex*"
 leaf fn 32 "throw-error"
 inline cohost.shim/cast-message
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

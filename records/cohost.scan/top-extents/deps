@@ -1,9 +1,7 @@
-clojure.core/conj!
 clojure.core/merge
-clojure.core/persistent!
-clojure.core/transient
 cohost.scan/form-end
 cohost.scan/skip-ws
+conj
 list
 vec
 vs.core/char-count
@@ -11,5 +9,6 @@ vs.core/num-ge
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-supersede
 vs.core/rt-var-of-fn
 vs.macros/defn-core

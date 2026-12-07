@@ -3,7 +3,7 @@ name cohost.shim/round-half-up
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d3bafd7fe937270661ca3a10372ffafe53f7ff9edb49248e3f3f4a4bb9c6fdc7 461
 module meta meta.wasm sha256:de3d9ba946af2725ba1aeb87caf0e37838bb8225af7f59c2b1e31cae1b5e7475 1055 kind=0
-module fn fn.wasm sha256:1e7e6575f5b4c69cba1045f059b2a94fcee0adc331748f97f80008663001fb3c 3080 kind=1 arity=67
+module fn fn.wasm sha256:424569fd38cafcf604c9eb824e5938d985d491b856849e5675224e01b31a7b36 3076 kind=1 arity=67
 leaf meta 0 "cohost.shim/round-half-up"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 17 "vs.core/num-gt"
 inline cohost.shim/digit-val
 inline cohost.shim/inc-digits
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

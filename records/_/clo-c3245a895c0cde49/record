@@ -1,0 +1,21 @@
+vs-record 1
+name clo-c3245a895c0cde49
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c193973e2d1124dbb9cc853c4e90e5a2cd1207b1c00a0a51d6461952469f3bb0 1459
+module clo-c3245a895c0cde49 clo-c3245a895c0cde49.wasm sha256:a54ee5582291ad3e3ea6f8a1e9060990e5b6d3a6f278969a088928d427a78c78 1630 kind=1 cid=clo-c3245a895c0cde49 capc=0 argc=1 arity=65
+leaf clo-c3245a895c0cde49 0 "cohost.core/seq"
+leaf clo-c3245a895c0cde49 1 "lookup-value"
+leaf clo-c3245a895c0cde49 2 "cohost.core/<"
+leaf clo-c3245a895c0cde49 3 "cohost.core/dot$nth"
+leaf clo-c3245a895c0cde49 4 "nth"
+leaf clo-c3245a895c0cde49 5 "cohost.core/dot$bindRoot"
+leaf clo-c3245a895c0cde49 6 "cohost.shim/Numbers-unchecked_inc"
+leaf clo-c3245a895c0cde49 7 "cohost.core/chunked-seq?"
+leaf clo-c3245a895c0cde49 8 "cohost.core/chunk-first"
+leaf clo-c3245a895c0cde49 9 "cohost.core/chunk-rest"
+leaf clo-c3245a895c0cde49 10 "cohost.core/count"
+leaf clo-c3245a895c0cde49 11 "cohost.shim/RT-intCast"
+leaf clo-c3245a895c0cde49 12 "cohost.core/first"
+leaf clo-c3245a895c0cde49 13 "cohost.core/next"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

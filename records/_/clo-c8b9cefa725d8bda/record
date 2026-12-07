@@ -1,0 +1,29 @@
+vs-record 1
+name clo-c8b9cefa725d8bda
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
+module clo-c8b9cefa725d8bda clo-c8b9cefa725d8bda.wasm sha256:8539ad38f6b0960a8d6dd537fa29d6e4707b5958fd7d0fc9fbeab4419022e0b8 1735 kind=1 cid=clo-c8b9cefa725d8bda capc=1 argc=1 arity=66
+leaf clo-c8b9cefa725d8bda 0 "seq"
+leaf clo-c8b9cefa725d8bda 1 "first"
+leaf clo-c8b9cefa725d8bda 2 "next"
+leaf clo-c8b9cefa725d8bda 3 "identity"
+leaf clo-c8b9cefa725d8bda 4 "clo-89de5e0a2af64b05"
+leaf clo-c8b9cefa725d8bda 5 "repeatedly"
+leaf clo-c8b9cefa725d8bda 6 "repeat"
+leaf clo-c8b9cefa725d8bda 7 "cohost.adapter/installed"
+leaf clo-c8b9cefa725d8bda 8 "lookup-value"
+leaf clo-c8b9cefa725d8bda 9 "deref"
+leaf clo-c8b9cefa725d8bda 10 "\x02:to-array"
+leaf clo-c8b9cefa725d8bda 11 "\x02:cohost.adapter/absent"
+leaf clo-c8b9cefa725d8bda 12 "get"
+leaf clo-c8b9cefa725d8bda 13 "vs.core/num-equals"
+leaf clo-c8b9cefa725d8bda 14 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-c8b9cefa725d8bda 15 "vs.core/rt-kvmap-own"
+leaf clo-c8b9cefa725d8bda 16 "ex-info"
+leaf clo-c8b9cefa725d8bda 17 "throw-error"
+leaf clo-c8b9cefa725d8bda 18 "contains?"
+leaf clo-c8b9cefa725d8bda 19 "cohost: adapter provides no "
+leaf clo-c8b9cefa725d8bda 20 "str"
+leaf clo-c8b9cefa725d8bda 21 "\x02:capability"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,11 +1,8 @@
 apply
 boolean?
 char
-clojure.core/conj!
 clojure.core/merge
 clojure.core/nth
-clojure.core/persistent!
-clojure.core/transient
 cohost.adapter/ex*
 cohost.shim/Integer-toHexString
 cohost.shim/Long-toHexString
@@ -30,6 +27,7 @@ cohost.shim/round-half-up
 cohost.shim/small-int
 cohost.shim/unsupported
 cohost.shim/zeros
+conj
 contains?
 first
 list

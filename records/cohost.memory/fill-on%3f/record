@@ -3,7 +3,7 @@ name cohost.memory/fill-on?
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:11d35d39c915b1c123a57482f963f8e6b0cef3c8a9c8326bcc590c8959a3a445 101
 module meta meta.wasm sha256:b6aee827fd1ade3ae9cb373e712794abc31bd9f81b18b13323edf920859a8fa3 810 kind=0
-module fn fn.wasm sha256:bc0591ea3f6582e836fded06fbd2244c8c87afc4aaa0d264a6b6c28579600860 498 kind=1 arity=64
+module fn fn.wasm sha256:839248f86503d6749c352e0b288adcfdb6a4cd15d059158bfce7f00dd9d0aa8d 524 kind=1 arity=64
 leaf meta 0 "cohost.memory/fill-on?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,6 +23,6 @@ leaf fn 0 "\x02:on"
 leaf fn 1 "cohost.memory/fill-state"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

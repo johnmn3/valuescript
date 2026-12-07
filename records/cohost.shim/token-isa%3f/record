@@ -3,7 +3,7 @@ name cohost.shim/token-isa?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:37b6ef8ceeae9805aad86ee84da2df79bd8b02d3e6ff979c006962d186dd4e4d 207
 module meta meta.wasm sha256:6da3a78dea6fc99b2a9f525d9cfb309ffbd41ecc88bccb3619d9ce0b5d5bc5da 804 kind=0
-module fn fn.wasm sha256:62ed4da41a884173c08ef81584d06fc354d686208af047dabd7124a1d52244c8 3306 kind=1 arity=66
+module fn fn.wasm sha256:f9800483bbf65d2671bc3183f4f1afc07baa05d5280477b40978f1f244587f76 3302 kind=1 arity=66
 leaf meta 0 "cohost.shim/token-isa?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ leaf fn 26 "cohost.shim/token-ancestors"
 leaf fn 27 "vs.core/rt-setof-own"
 inline cohost.shim/canon
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

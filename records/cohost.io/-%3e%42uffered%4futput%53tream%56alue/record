@@ -3,11 +3,13 @@ name cohost.io/->BufferedOutputStreamValue
 source vendor/cohost/src/cohost/io.cljc
 span sha256:259710586e6aad01ae355b75faf8114d85260af48e09b1878634a468ffe21870 171
 order 1000000
-module fn fn.wasm sha256:c89ccdfb1a8cac9d2d40a3811646bee451b23d520307c9b1c1945cc72dc603d0 703 kind=1 arity=67
-leaf fn 0 "cohost.io/BufferedOutputStreamValue--vs-shape"
-leaf fn 1 "lookup-value"
-leaf fn 2 "\x02:vs-lay--73893248"
-leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-struct-set-mut"
+module fn fn.wasm sha256:92835f87e3798384870e9a6b081545ede34dfc915f29d5f33c3afeab3b39066f 677 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.io/BufferedOutputStreamValue"
+leaf fn 2 "\x02:kind"
+leaf fn 3 "\x02:state"
+leaf fn 4 "\x02:under"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

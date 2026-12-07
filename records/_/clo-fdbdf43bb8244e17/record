@@ -2,7 +2,7 @@ vs-record 1
 name clo-fdbdf43bb8244e17
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:675c62c792a2799845728dcc09de5443dfdb996da8a3d3c117d57ba237458c29 353
-module clo-fdbdf43bb8244e17 clo-fdbdf43bb8244e17.wasm sha256:85d63c394440d8b3990e9130ff90e94e8312654459efb2224195d6b6e86f62fc 727 kind=1 cid=clo-fdbdf43bb8244e17 capc=1 argc=1 arity=66
+module clo-fdbdf43bb8244e17 clo-fdbdf43bb8244e17.wasm sha256:4eddd9b86f8f2118966216773387faf770bfaa424a72edeeb128bf2e15f856b9 723 kind=1 cid=clo-fdbdf43bb8244e17 capc=1 argc=1 arity=66
 leaf clo-fdbdf43bb8244e17 0 "vs.core/num-not-equals"
 leaf clo-fdbdf43bb8244e17 1 "cohost.shim/token-ancestors"
 leaf clo-fdbdf43bb8244e17 2 "lookup-value"
@@ -10,4 +10,4 @@ leaf clo-fdbdf43bb8244e17 3 "vs.core/rt-setof-own"
 leaf clo-fdbdf43bb8244e17 4 "get"
 leaf clo-fdbdf43bb8244e17 5 "contains?"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

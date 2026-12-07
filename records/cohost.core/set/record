@@ -3,7 +3,7 @@ name cohost.core/set
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:0a19de99663b4f7583f4cfdc549ae60b5ce127d4afe89680534279d8e6b30cdc 330
 module meta meta.wasm sha256:ac2be34cb1f104279be57c8c966feb822aff9572254006f26bcf10fed581de2d 819 kind=0
-module fn fn.wasm sha256:fa7cfbaee2837158323dd8b4e3525ed7b0404323641716ef64af8b1a539c10c3 4335 kind=1 arity=65
+module fn fn.wasm sha256:1ff388f0bbfbbcc1cd526de4dc380f4b086c030c0d897269e85f4752620361cc 4331 kind=1 arity=65
 leaf meta 0 "cohost.core/set"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -71,4 +71,4 @@ inline cohost.core/set?
 inline cohost.core/transient
 inline cohost.core/with-meta
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

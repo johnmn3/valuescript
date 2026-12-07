@@ -3,9 +3,9 @@ name vacohost.core/interleave
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
 order 1000000
-module fn fn.wasm sha256:685d18d6175e11b2726b4fc806edded02e2e9ca2ae098832153a8dfd97195739 671 kind=1 arity=67
+module fn fn.wasm sha256:646f4631b965b08116f62a9cbf8dbe4470ac4e57d1d61b7a89937fddfc36c392 671 kind=1 arity=67
 leaf fn 0 "cohost.shim/new-LazySeq"
 leaf fn 1 "lookup-value"
-leaf fn 2 "clo-0080d001e760cc56"
+leaf fn 2 "clo-b4747940fb7cbded"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name cohost.memory/transient-value?
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:05d3b8b92a86c54881a0d468949d6c7577fb1e820a6b7a24ed12f2ab48c71c4e 125
 module meta meta.wasm sha256:d142414822ccea15a65009a18b31245765c0b33f57a73e5e0a97ffe6a0ab4409 829 kind=0
-module fn fn.wasm sha256:4358c0cf7f5905998ab4631d660c8e62ecd7c70b001cdfd4a50febae53338724 615 kind=1 arity=65
+module fn fn.wasm sha256:80b87999e7a23bcd9c19a46ca12e675abb862ac8c62ba936e7c2006c22fc8081 642 kind=1 arity=65
 leaf meta 0 "cohost.memory/transient-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,6 +24,6 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.memory/transient"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

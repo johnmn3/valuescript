@@ -1,0 +1,24 @@
+vs-record 1
+name clo-420ffb125a802937
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-420ffb125a802937 clo-420ffb125a802937.wasm sha256:3c521e721603a0f92861f58d459dee23374e3fb45936f29cf5da6cec1f3042ad 1419 kind=1 cid=clo-420ffb125a802937 capc=0 argc=1 arity=65
+leaf clo-420ffb125a802937 0 "ifn?"
+leaf clo-420ffb125a802937 1 "cohost.memory/hosting"
+leaf clo-420ffb125a802937 2 "lookup-value"
+leaf clo-420ffb125a802937 3 "deref"
+leaf clo-420ffb125a802937 4 "\x02:value?"
+leaf clo-420ffb125a802937 5 "get"
+leaf clo-420ffb125a802937 6 "boolean"
+leaf clo-420ffb125a802937 7 "\x02:list"
+leaf clo-420ffb125a802937 8 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-420ffb125a802937 9 "\x02:type"
+leaf clo-420ffb125a802937 10 "\x02:cohost.memory/no-hosting"
+leaf clo-420ffb125a802937 11 "\x02:op"
+leaf clo-420ffb125a802937 12 "\x02:kind"
+leaf clo-420ffb125a802937 13 "vs.core/rt-kvmap-own"
+leaf clo-420ffb125a802937 14 "ex-info"
+leaf clo-420ffb125a802937 15 "throw-error"
+leaf clo-420ffb125a802937 16 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

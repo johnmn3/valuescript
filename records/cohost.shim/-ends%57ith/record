@@ -3,16 +3,14 @@ name cohost.shim/-endsWith
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:21e9aad06b8384b25c611b1d27f2c1cf5019f60caaf90b3f91b5c44a1cdd7f6f 122
 module meta meta.wasm sha256:da0beabd3b4e778290f0f34f4739980691d0c5a32d66c89578467daa709b0367 489 kind=0
-module value value.wasm sha256:f6f59cff54360135f0595e13f4ef1a6a95262f7c2fd144b8927b4d3cd83cd85e 516 kind=2
+module value value.wasm sha256:5dcf4f05204f2a5bc1154f2ca3fc68c031080fdef1387706d1ba653380de54b6 473 kind=2
 module meta.1 meta.1.wasm sha256:ffba79c2a1fc8a4f469b9b749c6d7c80f123f616242d9fb4f2b4e8bfe26d788f 694 kind=0
-module fn fn.wasm sha256:d2f563106ee9fdf908bbf0f98f75ca36620119f1752b275762d565ea835685bc 1504 kind=1 arity=66
+module fn fn.wasm sha256:5e144b025d499ac349b2fea4655dcc94fca233e7776cb249b099b3f2926021aa 1500 kind=1 arity=66
 leaf meta 0 "cohost.shim/-endsWith"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf value 0 "cohost.shim/-endsWith"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.shim/-endsWith"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -36,4 +34,4 @@ leaf fn 7 "vs.core/rt-text-subs2"
 leaf fn 8 "vs.core/num-equals"
 inline cohost.shim/nn
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

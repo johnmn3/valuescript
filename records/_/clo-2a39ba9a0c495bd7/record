@@ -1,0 +1,32 @@
+vs-record 1
+name clo-2a39ba9a0c495bd7
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-2a39ba9a0c495bd7 clo-2a39ba9a0c495bd7.wasm sha256:c051d897430e537e0382b9f202ef5d4243713afda4b2592b8406abcd26ca7096 2140 kind=1 cid=clo-2a39ba9a0c495bd7 capc=1 argc=1 arity=66
+leaf clo-2a39ba9a0c495bd7 0 "nth"
+leaf clo-2a39ba9a0c495bd7 1 "number?"
+leaf clo-2a39ba9a0c495bd7 2 "\x02:cohost.shim/eof"
+leaf clo-2a39ba9a0c495bd7 3 "\x04\""
+leaf clo-2a39ba9a0c495bd7 4 "vs.core/num-equals"
+leaf clo-2a39ba9a0c495bd7 5 "\x04\\"
+leaf clo-2a39ba9a0c495bd7 6 "\x04("
+leaf clo-2a39ba9a0c495bd7 7 "\x04["
+leaf clo-2a39ba9a0c495bd7 8 "\x04{"
+leaf clo-2a39ba9a0c495bd7 9 "set"
+leaf clo-2a39ba9a0c495bd7 10 "contains?"
+leaf clo-2a39ba9a0c495bd7 11 "cohost.shim/h-sb-append!"
+leaf clo-2a39ba9a0c495bd7 12 "lookup-value"
+leaf clo-2a39ba9a0c495bd7 13 "\x04)"
+leaf clo-2a39ba9a0c495bd7 14 "\x04]"
+leaf clo-2a39ba9a0c495bd7 15 "\x04}"
+leaf clo-2a39ba9a0c495bd7 16 "java.lang.IllegalArgumentException"
+leaf clo-2a39ba9a0c495bd7 17 "No matching clause: "
+leaf clo-2a39ba9a0c495bd7 18 "str"
+leaf clo-2a39ba9a0c495bd7 19 "vs.core/prog-h-throwable"
+leaf clo-2a39ba9a0c495bd7 20 "throw-error"
+leaf clo-2a39ba9a0c495bd7 21 "\x04#"
+leaf clo-2a39ba9a0c495bd7 22 "\x04_"
+leaf clo-2a39ba9a0c495bd7 23 "cohost.shim/h-string-builder"
+leaf clo-2a39ba9a0c495bd7 24 "clo-2a39ba9a0c495bd7"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

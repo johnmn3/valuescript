@@ -1,5 +1,4 @@
 clojure.core/merge
-clojure.core/update
 cohost.io/is?
 cohost.io/read-byte!
 cohost.io/read-bytes-whole!
@@ -10,6 +9,7 @@ into
 list
 subvec
 swap!
+update
 vs.core/char-count
 vs.core/num-add
 vs.core/num-lt

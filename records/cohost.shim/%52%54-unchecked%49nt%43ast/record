@@ -3,7 +3,7 @@ name cohost.shim/RT-uncheckedIntCast
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:cd44e8e2b35c0743c6b859cdb4b8621fc44a438a8807d83e5f677e3531243b98 56
 module meta meta.wasm sha256:127cd8e4cf1cdfbfcfab87a1439a1e64e67970de974140a7693045e78fadb7ed 499 kind=0
-module fn fn.wasm sha256:3be7234e686b3a2d9f21a2f71a6a6d97f8b4095a580f121db57e6fc91c0cb162 1710 kind=1 arity=65
+module fn fn.wasm sha256:d0a4b14f594cb70b7dbc15e36ad643d98098928a648ea817d01a6584fb363a20 1706 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-uncheckedIntCast"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -22,4 +22,4 @@ leaf fn 11 "vs.core/num-sub"
 inline cohost.shim/int-bits
 inline cohost.shim/wrap32
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

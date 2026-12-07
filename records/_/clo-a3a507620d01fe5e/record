@@ -2,7 +2,7 @@ vs-record 1
 name clo-a3a507620d01fe5e
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:79636f860f5330a8164ece7e1fd45f6097dbf928ae4cb4837b3176c759c71d46 293
-module clo-a3a507620d01fe5e clo-a3a507620d01fe5e.wasm sha256:76f79fa43f521ef440f4bbf5fe7b34e4545451beca35c7d9ad0ac0eace8713c9 1398 kind=1 cid=clo-a3a507620d01fe5e capc=0 argc=1 arity=65
+module clo-a3a507620d01fe5e clo-a3a507620d01fe5e.wasm sha256:623c1665471b19281d9a169834ed8993fea7c7991953d6de1ff0d5bb09bba0bb 1394 kind=1 cid=clo-a3a507620d01fe5e capc=0 argc=1 arity=65
 leaf clo-a3a507620d01fe5e 0 "\x02:state"
 leaf clo-a3a507620d01fe5e 1 "get"
 leaf clo-a3a507620d01fe5e 2 "deref"
@@ -24,4 +24,4 @@ leaf clo-a3a507620d01fe5e 17 "vs.core/num-equals"
 leaf clo-a3a507620d01fe5e 18 "number?"
 leaf clo-a3a507620d01fe5e 19 "cohost.shim/h-char-code"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

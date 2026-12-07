@@ -1,5 +1,3 @@
-clojure.core/identical?
-clojure.core/not
 clojure.core/nth
 cohost.adapter/current-ns
 cohost.shim/as-reader
@@ -8,6 +6,7 @@ cohost.shim/eval-top-hook
 cohost.shim/read-one
 deref
 second
+vs.core/num-not-equals
 vs.core/prog-h-def-var!
 vs.core/rt-var-of-fn
 vs.macros/expand-by-name

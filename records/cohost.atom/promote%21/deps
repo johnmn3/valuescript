@@ -1,5 +1,4 @@
 assoc
-clojure.core/identical?
 clojure.core/merge
 cohost.atom/check-kind-spec!
 cohost.atom/check-tier-value!
@@ -19,6 +18,7 @@ not
 str
 volatile!
 vreset!
+vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt2
 vs.core/rt-kvmap-own

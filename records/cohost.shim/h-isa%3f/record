@@ -3,7 +3,7 @@ name cohost.shim/h-isa?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7dd6f35dc07e43093a335c43e2e6804c86a21fdb5f82e172c0fc3fc7a4130fa1 871
 module meta meta.wasm sha256:1c50bb9f78c20e1ef39fb5ae5df28b4338440bd6574dc5add403232c14f5a822 812 kind=0
-module fn fn.wasm sha256:4ef4eed7dbe42f0890c052cb484633e27f118d0c84acb37cb6e9221b47f13430 14227 kind=1 arity=67
+module fn fn.wasm sha256:70051ff98e85e1a0ed27935afad5935067da9c76d3f42608999298a31ecb56f7 13982 kind=1 arity=67
 leaf meta 0 "cohost.shim/h-isa?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,4 +76,4 @@ inline cohost.shim/class-supers
 inline cohost.shim/class-token?
 inline cohost.shim/token-isa?
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,9 +3,9 @@ name cohost.shim/written-as-text
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:09346590f550469e9e2017ce4d341ad5f1fb9b005260105d208d3352fc165088 649
 module meta meta.wasm sha256:bd7f54c7dc30acd249395406fbba3501e13438f69714b0fb9e43f2ed1e5f99bb 1018 kind=0
-module value value.wasm sha256:d88d72bac56675e8032774f61bd89b351f51db4a5013dd6824c1a27209c12995 522 kind=2
+module value value.wasm sha256:3320817c36ffc8b84e8762ed500a8374c191a2cf39ec1034a9aa238d925f1fbc 479 kind=2
 module meta.1 meta.1.wasm sha256:7e44865916ea2e7166fbbb12144263f6cdd27b10679e36248cc4a8495cebfa52 706 kind=0
-module fn fn.wasm sha256:8f5b1894a360dd7456c7384a0ab280f8b3d46b8e85f2d29279ce7c25c3a982c4 3706 kind=1 arity=66
+module fn fn.wasm sha256:d4ab2328c9ee4600e89836c969d4184f1036a7e858925613c002eed03bc1255a 3710 kind=1 arity=66
 leaf meta 0 "cohost.shim/written-as-text"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,9 +25,7 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.shim/written-as-text"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.shim/written-as-text"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -54,7 +52,7 @@ leaf fn 10 "vs.core/char-count"
 leaf fn 11 "cohost.shim/h-char?"
 leaf fn 12 "number?"
 leaf fn 13 "\x02:bytes"
-leaf fn 14 "identical?"
+leaf fn 14 "vs.core/num-equals"
 leaf fn 15 "str"
 leaf fn 16 "cohost.shim/char-str"
 leaf fn 17 "make-fn-value"
@@ -70,4 +68,4 @@ leaf fn 26 "vs.core/num-bnot"
 inline cohost.shim/array-kind
 inline cohost.shim/char-str
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

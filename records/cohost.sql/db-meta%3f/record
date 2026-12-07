@@ -3,7 +3,7 @@ name cohost.sql/db-meta?
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:fdeade2528ba0a53052c35bee4bfbf617e411d1bca8eb3b78a4566cc1cab17ca 39
 module meta meta.wasm sha256:6cd20aae3a375de312e36893102e7b2968f66d5cc88bfafd928ccb408d50c9be 713 kind=0
-module fn fn.wasm sha256:efddecaf4a788a1a3ad6dc7b558d26ce29d17825e36faf2bb65ccde1440a1061 641 kind=1 arity=65
+module fn fn.wasm sha256:20830381e48cbd2f3348677804b7fe238ca9670676277b135e728eb9e4fba1f9 637 kind=1 arity=65
 leaf meta 0 "cohost.sql/db-meta?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 3 "get"
 leaf fn 4 "vs.core/num-equals"
 inline cohost.sql/kind?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

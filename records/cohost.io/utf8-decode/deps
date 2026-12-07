@@ -1,7 +1,6 @@
 apply
 char
 clojure.core/merge
-clojure.core/str
 conj
 list
 map
@@ -21,6 +20,7 @@ vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
+vs.interop/java-str
 vs.macros/and-core
 vs.macros/compare-core
 vs.macros/cond-core

@@ -3,9 +3,9 @@ name cohost.shim/proxy-value?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:434399a66563c18672a00f76afc6e5d2c9ace43eab41514f4e5bb2f5b21cfe26 97
 module meta meta.wasm sha256:49082cc389c296492dde9cd5cf0253d2fe3f15c64c2828ec01d611596c758019 723 kind=0
-module value value.wasm sha256:fcc229536185f3db042be576e711145d794525cdc8946e3ad728aa83b0008373 519 kind=2
+module value value.wasm sha256:e410d66bfb4e038b6f702e76ae0aa0d50b7255f545c3875b8c9e5d45776fcfab 476 kind=2
 module meta.1 meta.1.wasm sha256:0f2d16c9d657f5435a4b6e44412d9d95652661c118831ca3be5031e1217d342e 700 kind=0
-module fn fn.wasm sha256:67a42b40e03111029b7aa8e29b961b916a89b698a1d0104abd1927523e12a290 586 kind=1 arity=65
+module fn fn.wasm sha256:20cce167b58585c43bfcc13da1ecc5c39e0e333f71a9a00dcb9262e19892337d 582 kind=1 arity=65
 leaf meta 0 "cohost.shim/proxy-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,9 +20,7 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.shim/proxy-value?"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.shim/proxy-value?"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -41,4 +39,4 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -8,7 +8,6 @@ boolean
 clojure.core/get
 clojure.core/hash-map
 clojure.core/merge
-clojure.core/resolve
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 cohost.adapter/+inf
@@ -58,6 +57,7 @@ push-thread-bindings
 rand
 re-pattern
 reduced?
+resolve
 set
 slurp
 some
@@ -86,7 +86,6 @@ vs.core/rt-kvmap-own
 vs.core/rt-ns-cur
 vs.core/rt-ns-of
 vs.core/rt-setof-own
-vs.core/rt-var-of
 vs.core/rt-var-of-fn
 vs.core/rt-var-of-root
 vs.interop/-slurp

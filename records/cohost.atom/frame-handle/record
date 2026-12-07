@@ -3,7 +3,7 @@ name cohost.atom/frame-handle
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:d3b4d5bddea9b7522e5ac110987775a36799c1d3a71f58563263acd8d15d40ac 468
 module meta meta.wasm sha256:140c173e436ea491c25738dab6ac5a1a2d3add1ed552da964c4f2c54ad3ef766 782 kind=0
-module fn fn.wasm sha256:2e175908b8a9c16357989c4d52170444b66c66d2a41dbaad4717b6fd871fe274 2308 kind=1 arity=65
+module fn fn.wasm sha256:0ab9095beb9c98e5433ca0517253a58f72902a3ba00b6d69588c42b9ef99da61 2079 kind=1 arity=65
 leaf meta 0 "cohost.atom/frame-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "\x02:frame-atom"
 leaf fn 6 "\x02:disk"
 leaf fn 7 "\x02:kind"
-leaf fn 8 "identical?"
+leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "cohost.atom: binding conveyance rides a :disk atom (this one is "
 leaf fn 10 "\x02:mem"
 leaf fn 11 "name"
@@ -54,4 +54,4 @@ leaf fn 31 "assoc"
 leaf fn 32 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.atom/kind-error
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

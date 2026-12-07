@@ -3,7 +3,7 @@ name cohost.io/read-bytes!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:b9bf50ab4b83995bfd3a504977f275652c9126f6d1a5062cf4acaf0a8f39948f 739
 module meta meta.wasm sha256:c077ab693b3a31483eb148de65ef19a261a1cbfc098faf3bed41141a3aec40f8 922 kind=0
-module fn fn.wasm sha256:e750c771f1f51bab81d15fc844d7c0caf8892be122f8ad9caeba813b97b6716e 5900 kind=1 arity=66
+module fn fn.wasm sha256:bcadccdeb5299e83e46b2de2420bf9fe805c832cfbb0fe14c937b8b023be90fc 5844 kind=1 arity=66
 leaf meta 0 "cohost.io/read-bytes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,18 +43,18 @@ leaf fn 18 "get"
 leaf fn 19 "\x02:kind"
 leaf fn 20 "cohost.io/read-byte!"
 leaf fn 21 "vs.core/num-neg?"
-leaf fn 22 "update"
-leaf fn 23 "vs.core/num-add"
-leaf fn 24 "\x02:state"
-leaf fn 25 "deref"
-leaf fn 26 "\x02:pipe"
-leaf fn 27 "\x02:pos"
-leaf fn 28 "\x02:bytes"
-leaf fn 29 "vs.core/char-count"
-leaf fn 30 "vs.core/num-sub"
-leaf fn 31 "vs.core/num-pos?"
-leaf fn 32 "vs.core/rt-lng-bits"
-leaf fn 33 "vs.core/num-min"
+leaf fn 22 "\x02:state"
+leaf fn 23 "deref"
+leaf fn 24 "\x02:pipe"
+leaf fn 25 "\x02:pos"
+leaf fn 26 "\x02:bytes"
+leaf fn 27 "vs.core/char-count"
+leaf fn 28 "vs.core/num-sub"
+leaf fn 29 "vs.core/num-pos?"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "vs.core/num-min"
+leaf fn 32 "update"
+leaf fn 33 "vs.core/num-add"
 leaf fn 34 "swap!"
 leaf fn 35 "subvec"
 leaf fn 36 "into"
@@ -63,4 +63,4 @@ leaf fn 38 "vs.core/num-lt"
 inline cohost.io/is?
 inline cohost.io/state-of
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

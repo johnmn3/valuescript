@@ -3,11 +3,11 @@ name cohost.adapter/->SB
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:553d238021d1e3ce218cd2bf552c9c4b97a261bd371eff6a6eb598cf6a3af384 90
 order 1000000
-module fn fn.wasm sha256:8d8e426e117f414e89af0b4e332beb421692a4d2496f8b4b9b1d7d2302dfcf42 599 kind=1 arity=65
-leaf fn 0 "cohost.adapter/SB--vs-shape"
-leaf fn 1 "lookup-value"
-leaf fn 2 "\x02:vs-lay--1908327289"
-leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-struct-set-mut"
+module fn fn.wasm sha256:733d3eae4f4c39ad1ef514f85ed756401c109e0411d45cc6265a61048dc900ef 556 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.adapter/SB"
+leaf fn 2 "\x02:state"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "vs.core/rt-typed-t"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name cohost.thread/start-thread!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:fde19d8e6afc405893d0123db7f90e164ac9c413a86ee73594ad64257f39090c 706
 module meta meta.wasm sha256:35752c17ad8a8ee46d1366580dc075feeceae2704c5aa83c8675d10f2d71212f 841 kind=0
-module fn fn.wasm sha256:fa53ddd1d5469a1ed4197c050a310943916d482a0404d1e4aec36da5cec5b63d 3102 kind=1 arity=65
+module fn fn.wasm sha256:afe36bb287fd4bbac37afe646f32a813ced298e3c1368191340d860c450c7176 2632 kind=1 arity=65
 leaf meta 0 "cohost.thread/start-thread!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,7 @@ leaf fn 0 "\x02:new"
 leaf fn 1 "\x02:state"
 leaf fn 2 "get"
 leaf fn 3 "deref"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "\x02:runnable"
 leaf fn 6 "identity"
 leaf fn 7 "\x02:bell"
@@ -53,4 +53,4 @@ leaf fn 29 "cohost.adapter/ex-info*"
 inline cohost.adapter/ex*
 inline cohost.adapter/thread-spawn
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

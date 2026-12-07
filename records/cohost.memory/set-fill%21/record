@@ -3,7 +3,7 @@ name cohost.memory/set-fill!
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:af61454ec3b70cb4425a2b0c0b42812a60247bc1e1051e4e9f984d5d32ce6076 212
 module meta meta.wasm sha256:043d04f1e08afd5121598f43f8fd7d8a54d4e247ce799b16510ce561e0b325c5 907 kind=0
-module fn fn.wasm sha256:5aa12e1332549c70cc7dac4a43ba64de7cde7ab86df1b18268b4d71f2c99eda0 644 kind=1 arity=65
+module fn fn.wasm sha256:66bd1a0d727f685df7fa5044a2c9f25a731f3e8dc4bc95ce7a8a7fbc3f91cce8 670 kind=1 arity=65
 leaf meta 0 "cohost.memory/set-fill!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 2 "\x02:on"
 leaf fn 3 "\x02:off"
 leaf fn 4 "reset!"
 leaf fn 5 "deref"
-leaf fn 6 "identical?"
+leaf fn 6 "vs.core/num-equals"
 inline cohost.memory/fill-on?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name cohost.core/cast$clojure_lang_ITransientSet
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a20538918c24a5f94708228f28d1907276d76e15bca0ba476940c658c4342f10 108
 module meta meta.wasm sha256:36409b667dbe90a06202ac3713a2556f90c1058d1bac7348130fdcc47e23e9e0 511 kind=0
-module fn fn.wasm sha256:41a879244e4881f0cf03872f8c07e0dfb9fd5ed14b392b723c41297a4acf5803 2435 kind=1 arity=65
+module fn fn.wasm sha256:06b0164465d83dc62726f082509a1df1af0d1eaf303f70c64dbf7d68404cd650 2431 kind=1 arity=65
 leaf meta 0 "cohost.core/cast$clojure_lang_ITransientSet"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -42,4 +42,4 @@ leaf fn 31 "cohost.adapter/ex*"
 leaf fn 32 "throw-error"
 inline cohost.shim/check-cast
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

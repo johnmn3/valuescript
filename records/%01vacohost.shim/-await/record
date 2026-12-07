@@ -3,12 +3,12 @@ name vacohost.shim/-await
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:139f11410734fe0b8b1493bd0dc4591121943a1790b5c24fd24374718551cb54 1056
 order 1000000
-module fn fn.wasm sha256:3ef6943ca9d2e56bfdac01576cebe0831305b136ccbf578f6deb5d3411102545 8326 kind=1 arity=67
+module fn fn.wasm sha256:623c75bf1671dfbec16316afba9d08a11bc86ddbc4b3b6ca87c18acca234937d 6402 kind=1 arity=67
 leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.thread/latch"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "some?"
 leaf fn 6 "cohost.adapter/installed"
 leaf fn 7 "lookup-value"
@@ -39,4 +39,4 @@ leaf fn 31 " cannot be cast to class java.util.concurrent.CountDownLatch"
 leaf fn 32 "cohost.adapter/ex*"
 leaf fn 33 "vs.core/num-long"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

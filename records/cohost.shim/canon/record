@@ -3,7 +3,7 @@ name cohost.shim/canon
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:14f87f27d9aa48efb508974d70b6a58559c1396cc58c5c1053e610539043e9e7 629
 module meta meta.wasm sha256:d3ac0d950710e462bd0bc2fbfa955c3b5996b78c0258f983e6036fea5216ff0d 995 kind=0
-module fn fn.wasm sha256:bb00b53650f346566e55d31a202949985d71d4f01b09c7f8a9ef22a5dc609b4a 1962 kind=1 arity=65
+module fn fn.wasm sha256:8fac773954a4d94d5d51bbf39ecc583e963b0d86895a12a680f914a59a238f0e 1958 kind=1 arity=65
 leaf meta 0 "cohost.shim/canon"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 23 "assoc"
 leaf fn 24 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.shim/has-dot?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

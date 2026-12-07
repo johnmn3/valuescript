@@ -2,14 +2,14 @@ vs-record 1
 name clo-e2a537634f33e751
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8a65883cb7edb5620ece0cb0be107530fe9ac8c311662cf7d589ae9e3aaf2764 131
-module clo-e2a537634f33e751 clo-e2a537634f33e751.wasm sha256:94f394e21f96d9402b0c1f3746e898ae56e35bad106ca1556415b3d024952c49 3076 kind=1 cid=clo-e2a537634f33e751 capc=1 argc=0 arity=65
+module clo-e2a537634f33e751 clo-e2a537634f33e751.wasm sha256:e3cf294a6abecbd68a6d6af5c19fd5f4ebd2548357b4a45b6b23b080a35f7bdb 2357 kind=1 cid=clo-e2a537634f33e751 capc=1 argc=0 arity=65
 leaf clo-e2a537634f33e751 0 "\x02:cohost/kind"
 leaf clo-e2a537634f33e751 1 "\x02:cohost.thread/executor"
 leaf clo-e2a537634f33e751 2 "\x02:kind"
 leaf clo-e2a537634f33e751 3 "\x02:pooled"
 leaf clo-e2a537634f33e751 4 "\x02:size"
 leaf clo-e2a537634f33e751 5 "\x02:solo"
-leaf clo-e2a537634f33e751 6 "identical?"
+leaf clo-e2a537634f33e751 6 "vs.core/num-equals"
 leaf clo-e2a537634f33e751 7 "vs.core/num-max"
 leaf clo-e2a537634f33e751 8 "\x02:queue"
 leaf clo-e2a537634f33e751 9 "cohost.adapter/installed"
@@ -38,4 +38,4 @@ leaf clo-e2a537634f33e751 31 "\x02:running"
 leaf clo-e2a537634f33e751 32 "\x02:shutdown"
 leaf clo-e2a537634f33e751 33 "\x02:bell"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,11 +3,13 @@ name cohost.io/ReaderValue--vs-new
 source vendor/cohost/src/cohost/io.cljc
 span sha256:f4d70d61d9f88e6f111822710d54137d93ae674b569d4608a1dc36892fbe47b6 129
 order 1000000
-module fn fn.wasm sha256:43c438527a538effd8f17aa54375fb202f1bce7da121d398daf0799ce2f05ade 690 kind=1 arity=67
-leaf fn 0 "cohost.io/ReaderValue--vs-shape"
-leaf fn 1 "lookup-value"
-leaf fn 2 "\x02:vs-lay-1939236336"
-leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-struct-set-mut"
+module fn fn.wasm sha256:f6b843d175e0cd54dc53d384dff547c4de3cf92032fa08d83aba50847ef8d055 663 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.io/ReaderValue"
+leaf fn 2 "\x02:kind"
+leaf fn 3 "\x02:state"
+leaf fn 4 "\x02:under"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

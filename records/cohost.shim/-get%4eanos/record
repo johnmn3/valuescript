@@ -3,7 +3,7 @@ name cohost.shim/-getNanos
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3b6ee3e78f0a72e3b29f4d662283dbf444e7f9ff7932a46c225ce7908c039c3d 114
 module meta meta.wasm sha256:76adad46c950a4c3a7be4d213788d0c4d13e3c70104797817427fa72d7edd1fc 489 kind=0
-module fn fn.wasm sha256:7278b4328853c568d6c1dc848e3f2417f30135a435b2edd4e22992a2d2a5c397 1212 kind=1 arity=65
+module fn fn.wasm sha256:c264884c76677d89f4e79a5e08c4ff61777e2444ec6c51fffaaccf09b34919cc 1208 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getNanos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -36,4 +36,4 @@ leaf fn 25 "throw-error"
 inline cohost.shim/miss!
 inline cohost.shim/timestampval?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

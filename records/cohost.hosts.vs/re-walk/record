@@ -3,7 +3,7 @@ name cohost.hosts.vs/re-walk
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:78e71cdcc2f2a894057c80130910c2a6d527f12a52b4acabef6e143e0b63be9c 850
 module meta meta.wasm sha256:7a6578473121bdc9085b23e8adbe9e962c13f4aabb131a8727ea9b5e5767338c 950 kind=0
-module fn fn.wasm sha256:445ff9360e3ac1e8ec96f261417dc04c9875f55f6ea63d6101f7680784176c19 4004 kind=1 arity=67
+module fn fn.wasm sha256:d8c453d0f7655497e4f5bc7e7bf96c8ffe4f946a1153fe7321e927061cf97255 3989 kind=1 arity=67
 leaf meta 0 "cohost.hosts.vs/re-walk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,13 +30,12 @@ leaf fn 3 "clojure.string/split"
 leaf fn 4 "vs.core/char-count"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "transient"
-leaf fn 8 "persistent!"
-leaf fn 9 "nth"
-leaf fn 10 "string?"
-leaf fn 11 "vs.core/num-add"
-leaf fn 12 "first"
-leaf fn 13 "conj!"
-leaf fn 14 "vs.core/num-zero?"
+leaf fn 7 "nth"
+leaf fn 8 "string?"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "first"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "vs.core/num-zero?"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

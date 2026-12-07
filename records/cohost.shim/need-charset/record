@@ -3,7 +3,7 @@ name cohost.shim/need-charset
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c6a757f49bca9690b6a8b8f6fa86ce764ec90c7d9d5e975ba328e4d45814b774 127
 module meta meta.wasm sha256:4487d498c119f85d199c617b7461c29ea846201f304584b6482412cc97662b5c 783 kind=0
-module fn fn.wasm sha256:71c0c9e0b476a43cc1f7bcee5d4e2ecfdae55fb048482ab33a03560bd4878a54 1143 kind=1 arity=65
+module fn fn.wasm sha256:24e6752bc8543c2c51585ebb8813e3b1e6f469c6de872b0bc982c31cfb9b08e8 1139 kind=1 arity=65
 leaf meta 0 "cohost.shim/need-charset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 12 "cohost.adapter/ex*"
 leaf fn 13 "throw-error"
 inline cohost.shim/charset-canonical
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

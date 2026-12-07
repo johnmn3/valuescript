@@ -2,24 +2,22 @@ vs-record 1
 name cohost.shim/shim-types
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:625fc9506677144d57c17bc7c40997b3275eda487b198769ce6628c1f699638a 144
-module value value.wasm sha256:74fc10af28bcac005682668fa00d918f1d3c5596609128c8b580b1a83ce91cd4 1124 kind=2
+module value value.wasm sha256:5d78ceb58d02d7eddbc007cbed56cdee55c8a6d587c9cc133614b73ca48322fe 973 kind=2
 module meta meta.wasm sha256:974b1b211c8158689da6bf64b7083c3b2abcbaac427f9396825799f52cd27179 692 kind=0
 leaf value 0 "cohost.shim/shim-types"
-leaf value 1 "cohost.adapter/Iter--vs-shape"
-leaf value 2 "lookup-value"
-leaf value 3 "\x02:vs-lay--1027315336"
-leaf value 4 "vs.core/rt-struct-alloc-t"
-leaf value 5 "vs.core/rt-struct-set-mut"
+leaf value 1 "\x02:vs-type"
+leaf value 2 "cohost.adapter/Iter"
+leaf value 3 "\x02:state"
+leaf value 4 "vs.core/rt-kvmap-own"
+leaf value 5 "vs.core/rt-typed-t"
 leaf value 6 "vs.interop/type-of"
 leaf value 7 "identity"
-leaf value 8 "cohost.adapter/SB--vs-shape"
-leaf value 9 "\x02:vs-lay--1908327289"
-leaf value 10 "cohost.adapter/MList--vs-shape"
-leaf value 11 "\x02:vs-lay--307679806"
-leaf value 12 "cohost.shim/Matcher--vs-shape"
-leaf value 13 "\x02:vs-lay-1349688210"
-leaf value 14 "vs.core/rt-setof-own"
-leaf value 15 "vs.core/rt-def-set!"
+leaf value 8 "cohost.adapter/SB"
+leaf value 9 "cohost.adapter/MList"
+leaf value 10 "cohost.shim/Matcher"
+leaf value 11 "\x02:re"
+leaf value 12 "vs.core/rt-setof-own"
+leaf value 13 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/shim-types"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -38,4 +36,4 @@ inline cohost.adapter/->SB
 inline cohost.shim/->Matcher
 inline cohost.shim/type-of
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

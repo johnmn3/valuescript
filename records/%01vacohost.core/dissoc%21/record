@@ -3,7 +3,7 @@ name vacohost.core/dissoc!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:41382e1039ecd6fbba57aa43f06703c28329ed18a9be40fd423812caefb86485 2814 kind=1 arity=67
+module fn fn.wasm sha256:a8b8555a1600c7926753a70c2eb2038eac0fbd4b11c216f8f511bb76b30b41bf 2810 kind=1 arity=67
 leaf fn 0 "cohost.core/dot$without"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x01clojure.lang.ITransientMap"
@@ -41,4 +41,4 @@ leaf fn 33 "throw-error"
 leaf fn 34 "cohost.core/first"
 leaf fn 35 "cohost.core/next"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

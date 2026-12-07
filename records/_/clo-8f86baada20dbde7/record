@@ -1,0 +1,17 @@
+vs-record 1
+name clo-8f86baada20dbde7
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-8f86baada20dbde7 clo-8f86baada20dbde7.wasm sha256:4574c5a004eff6b536028de3f8a4406b3009e0c70b14037193f664e40e5ce930 1172 kind=1 cid=clo-8f86baada20dbde7 capc=0 argc=1 arity=65
+leaf clo-8f86baada20dbde7 0 "cohost.shim/h-transient?"
+leaf clo-8f86baada20dbde7 1 "lookup-value"
+leaf clo-8f86baada20dbde7 2 "cohost.shim/h-sorted?"
+leaf clo-8f86baada20dbde7 3 "map?"
+leaf clo-8f86baada20dbde7 4 "\x02:cohost.memory/transient"
+leaf clo-8f86baada20dbde7 5 "\x02:cohost/kind"
+leaf clo-8f86baada20dbde7 6 "get"
+leaf clo-8f86baada20dbde7 7 "vs.core/num-equals"
+leaf clo-8f86baada20dbde7 8 "\x02:map"
+leaf clo-8f86baada20dbde7 9 "\x02:memory/kind"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

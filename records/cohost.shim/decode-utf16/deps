@@ -1,6 +1,5 @@
 apply
 clojure.core/merge
-clojure.core/str
 cohost.shim/char-str
 cohost.shim/emit-cp!
 cohost.shim/emit-replacement!
@@ -8,6 +7,7 @@ cohost.shim/ubyte
 conj!
 list
 persistent!
+str
 transient
 vs.core/num-add
 vs.core/num-dec

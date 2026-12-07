@@ -3,7 +3,7 @@ name cohost.shim/http-ctor
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b7fdc62bea7aec9a6f3ef501358560e3e9b373f1b634962ba0f0cfb4f9ddb4fe 438
 module meta meta.wasm sha256:e2fe507a6c69664aabb075f8c97a36614b3e417250373f9027956ac3a0e9ca22 998 kind=0
-module fn fn.wasm sha256:9aca88e1107c7f6686a720426e836a54c9e9d35a514672b547d41769c055a422 618 kind=1 arity=67
+module fn fn.wasm sha256:ec71c603cec37d80ca4b3dc2bd4b0e1eadafadb26cfbdee9dd22108ee4ec8789 618 kind=1 arity=67
 leaf meta 0 "cohost.shim/http-ctor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-499abe24021cce24"
+leaf fn 0 "clo-526af43fc09c0e3b"
 leaf fn 1 "make-variadic-fn"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

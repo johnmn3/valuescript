@@ -3,7 +3,7 @@ name cohost.thread/run-worker
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:ca78646566d5db060cb9e05561a56d3b323b1f8c5d2eec825d2394260e55700b 827
 module meta meta.wasm sha256:585b8550fdeeecad05ef8b758c0060ccc3ff72167a351e863a0ece757465b060 783 kind=0
-module value value.wasm sha256:89b9dcc391734b03f5d1d6cb7f489aaee8afe1a45b2df1fc8e774647e3581fd7 519 kind=2
+module value value.wasm sha256:c7e115743888a04921e2a746861ce6b116538054adf0f44b1916b2426d27cd5f 476 kind=2
 module meta.1 meta.1.wasm sha256:fb846501ab07811cb4502a4f64828049046a4982fb18304f839e3e24db9ef7c4 700 kind=0
 module fn fn.wasm sha256:c899673f4a09b696e2f53e57d234db7670cee1476e389b03d98a924e7fa3e953 597 kind=1 arity=65
 leaf meta 0 "cohost.thread/run-worker"
@@ -22,9 +22,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.thread/run-worker"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.thread/run-worker"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -41,4 +39,4 @@ leaf fn 0 "clo-6738dc65ac067fd0"
 leaf fn 1 "clo-4c0692b56fc3a511"
 leaf fn 2 "try-runtime"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

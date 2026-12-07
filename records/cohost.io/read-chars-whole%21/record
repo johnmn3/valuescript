@@ -3,9 +3,9 @@ name cohost.io/read-chars-whole!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:027a0aeaacfd21d1736fce3a8893b739dc61617bbfeb0dc46f4553c33ce7a9b0 338
 module meta meta.wasm sha256:6b4b9f6e75042ec5dc48e59f0dc00231946c690191848a5df56b44044b363af4 807 kind=0
-module value value.wasm sha256:4c14694b4977d28ca96b126900927b946d60132860f247893a37864073cb69e3 522 kind=2
+module value value.wasm sha256:4dad798c4a82f6d32c59095d66b3de702fd205f85dff277d1f4fcf88176f3547 479 kind=2
 module meta.1 meta.1.wasm sha256:aea3dc1ff001e8c43c5c0d6b1a5c87693fdd6b2c62b965b460406778121b58de 706 kind=0
-module fn fn.wasm sha256:1697931794e6f0a8414ea675c8d9411496010377e705288472abca2826c1a671 12893 kind=1 arity=66
+module fn fn.wasm sha256:b950775820f6dfae66bf95e4d3c6c0025fcc3176393ef5a87715459a4d5aaf1b 12889 kind=1 arity=66
 leaf meta 0 "cohost.io/read-chars-whole!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,7 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.io/read-chars-whole!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.io/read-chars-whole!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -92,4 +90,4 @@ inline cohost.io/reader-advance!
 inline cohost.io/reader-closed?
 inline cohost.io/reader-text+pos
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

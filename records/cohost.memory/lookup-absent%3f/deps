@@ -1,8 +1,8 @@
-clojure.core/identical?
 clojure.core/merge
 cohost.memory/eve-kind
 list
 not
+vs.core/num-equals
 vs.core/num-integer?
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

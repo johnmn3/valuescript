@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:115a178e887d8c9433c40463ee7f19cb9e0d63f68b7586767f5e6c06e87dc9c5 263
 module meta meta.wasm sha256:45aa38ecf5671c60dfddf3fa500bdc4128a57fa89e16fafd47ad7862e633a85e 804 kind=0
 module fn fn.wasm sha256:e01fd884843362db9dc6c70cc3fdd841b20f1b27ba0220ad5f01435d51cfd5e1 452 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4ffd14b295f1ffe5d9af46d224c9b376ca970310a15e5680877508f18893ff98 1591 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:941bf37f4e0b9698f2bf8bf22ce362609c177ea9bda9d646668d41f886e1a6c9 1587 kind=1 arity=66
 leaf meta 0 "cohost.shim/m-group"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn.1 21 "No group "
 inline cohost.shim/group-index
 inline cohost.shim/m-match
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

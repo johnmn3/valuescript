@@ -3,7 +3,7 @@ name cohost.shim/Long-bitCount
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b0da23175cccc0db4776b714bb2e04ed8dedef734097a1a098bd0820efb8e715 45
 module meta meta.wasm sha256:5866f077ae1ef4173feeab16d0a5320ca4365cf00269656ce69737d27396b12f 493 kind=0
-module fn fn.wasm sha256:da535a250f47a403cd5b4b9c96ce2aa0b98597f95e2e97455c54133db5d2f6c3 1433 kind=1 arity=65
+module fn fn.wasm sha256:acb994a3b310c74e606396dcc17207d58f0df74eea89802bb08fad2115679cc0 1429 kind=1 arity=65
 leaf meta 0 "cohost.shim/Long-bitCount"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -19,4 +19,4 @@ leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/num-neg?"
 inline cohost.shim/pop-count
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

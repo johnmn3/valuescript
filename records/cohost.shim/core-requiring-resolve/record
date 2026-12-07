@@ -3,7 +3,7 @@ name cohost.shim/core-requiring-resolve
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2d16e482883b04dfc81c2f0080ef0262148a48153a3b49717e4fbfa6eb1816da 863
 module meta meta.wasm sha256:f0d9aee32d11ee69d2381f41c9dfbb6bc2f4872b7c5857e288f5de20db568cfe 826 kind=0
-module fn fn.wasm sha256:cfcab814cc7033ca8a4dfadc6dea4dad8bc32aafb437c9945bc26e12edf010d7 8914 kind=1 arity=65
+module fn fn.wasm sha256:43ebe942b7c8ca97295bb7fa1f6b7b4fa3e3676b76972578879e1c98ea31d053 6516 kind=1 arity=65
 leaf meta 0 "cohost.shim/core-requiring-resolve"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 5 "deref"
 leaf fn 6 "\x02:interned-var"
 leaf fn 7 "\x02:cohost.adapter/absent"
 leaf fn 8 "get"
-leaf fn 9 "identical?"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "ex-info"
@@ -50,4 +50,4 @@ inline cohost.adapter/interned-var
 inline cohost.adapter/var-root
 inline cohost.shim/core-var-value
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

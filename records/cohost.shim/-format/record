@@ -3,7 +3,7 @@ name cohost.shim/-format
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6ee086c01fed2af8f3fc353832ba90f2dcd3f4e2d08cd5727dcff2a27b04cc08 291
 module meta meta.wasm sha256:6c9dbf3a24d3aaa60446793de693572a240d09f384b65a0d8d3b4c38fe5f372e 487 kind=0
-module fn fn.wasm sha256:707937b1180fde4070a5fb64ccc9859f478b1a326b6d6799837874ab19f785b0 2986 kind=1 arity=66
+module fn fn.wasm sha256:47d2e61319bff546cbba7dd406e5d22f85178a62986785d51c714987afc8a2f3 2982 kind=1 arity=66
 leaf meta 0 "cohost.shim/-format"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -60,4 +60,4 @@ inline cohost.shim/miss!
 inline cohost.shim/sdfval?
 inline cohost.shim/timestampval?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

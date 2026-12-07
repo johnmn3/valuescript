@@ -1,6 +1,5 @@
 ==
 apply
-clojure.core/str
 cohost.adapter/ex*
 cohost.shim/URLDecoder-decode
 cohost.shim/bytes-of-unsigned
@@ -15,6 +14,7 @@ conj!
 nth
 persistent!
 seq
+str
 transient
 vs.core/char-count
 vs.core/num-add

@@ -2,14 +2,14 @@ vs-record 1
 name clo-db2626edb53f810f
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
-module clo-db2626edb53f810f clo-db2626edb53f810f.wasm sha256:f5521f10d1cf7a434424bd361163cc51ad30835b7733b02b568a1d967b173369 1024 kind=1 cid=clo-db2626edb53f810f capc=0 argc=1 arity=65
+module clo-db2626edb53f810f clo-db2626edb53f810f.wasm sha256:b76160e34aab2d14723541a90f7fdbf00ed80963b48298028eff3a3688622927 1050 kind=1 cid=clo-db2626edb53f810f capc=0 argc=1 arity=65
 leaf clo-db2626edb53f810f 0 "cohost.shim/h-pending?"
 leaf clo-db2626edb53f810f 1 "lookup-value"
 leaf clo-db2626edb53f810f 2 "map?"
 leaf clo-db2626edb53f810f 3 "\x02:cohost.thread/future"
 leaf clo-db2626edb53f810f 4 "\x02:cohost/kind"
 leaf clo-db2626edb53f810f 5 "get"
-leaf clo-db2626edb53f810f 6 "identical?"
+leaf clo-db2626edb53f810f 6 "vs.core/num-equals"
 leaf clo-db2626edb53f810f 7 "\x02:cohost.thread/promise"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

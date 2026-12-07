@@ -3,7 +3,7 @@ name cohost.scan/skip-ws
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:68fe6ef9e7729e8803c53b8de359a1b09c394167995ce1c70f276a2663472971 383
 module meta meta.wasm sha256:4beeed3ba50447000265de7c11e75d3b94d53a091c3b0e0393a4c65d76b32470 868 kind=0
-module fn fn.wasm sha256:bbcd82923ebfb221d22f62c93d58f1b85353628fdece3bbb759f9efbb9f69e0b 3347 kind=1 arity=66
+module fn fn.wasm sha256:e907b2d5b99b107ef2d234a6095b10ec602a7de9f7a083acf5eb629925806cae 3343 kind=1 arity=66
 leaf meta 0 "cohost.scan/skip-ws"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 11 "\x04;"
 leaf fn 12 "vs.core/num-ge"
 inline cohost.scan/ws?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

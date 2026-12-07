@@ -2,7 +2,7 @@ vs-record 1
 name clo-9d8bf168473d36e0
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:35209dce3c337cab447d3c9c12202e80197465b1ef65856cf21181e2808eeab8 159
-module clo-9d8bf168473d36e0 clo-9d8bf168473d36e0.wasm sha256:ae0bf7e7c0dc18630958fdb4dbaa4d036816c0aa2db2270d90f29d8284adbb9b 821 kind=1 cid=clo-9d8bf168473d36e0 capc=1 argc=2 arity=67
+module clo-9d8bf168473d36e0 clo-9d8bf168473d36e0.wasm sha256:339eb61e372bbf04c6b4e906586746173f3f83911cfe7ead62b7e9e9cb7086d4 817 kind=1 cid=clo-9d8bf168473d36e0 capc=1 argc=2 arity=67
 leaf clo-9d8bf168473d36e0 0 "vs.core/num-pos?"
 leaf clo-9d8bf168473d36e0 1 "vs.core/num-sub"
 leaf clo-9d8bf168473d36e0 2 "vs.core/num-mod"
@@ -10,4 +10,4 @@ leaf clo-9d8bf168473d36e0 3 "vs.core/num-zero?"
 leaf clo-9d8bf168473d36e0 4 ","
 leaf clo-9d8bf168473d36e0 5 "str"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

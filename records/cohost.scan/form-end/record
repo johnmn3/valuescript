@@ -3,9 +3,9 @@ name cohost.scan/form-end
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:13be81fe9c6f00c4bb0ba9c157a9641d4b82e8b582292a67be296b1cb4eb8bf2 1103
 module meta meta.wasm sha256:2321f162a49e4d57e1e27ec8ccc84114900494bd13a592901af8e48203e22ef9 871 kind=0
-module value value.wasm sha256:8bd9224f69ab2bcf3fcb54e83b5df4991482f5e344df9ecb85e6b1eba501a076 515 kind=2
+module value value.wasm sha256:54b1fd24c53e882da6633f812b7b35f5de4f5764e5b4bc95770eaa833b36f976 472 kind=2
 module meta.1 meta.1.wasm sha256:a93b872e90954aba1381924d988d15f03d1d6860a2ed773086db73a831ecf663 692 kind=0
-module fn fn.wasm sha256:b5888d95b03f50989cb9e3e000f309204fc37ecdddea5c8a12bb5e26989de699 50050 kind=1 arity=66
+module fn fn.wasm sha256:0638afd35bf7144596927eee874a4550c6e1861629ee886b9fe8ecefc7833230 49843 kind=1 arity=66
 leaf meta 0 "cohost.scan/form-end"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,9 +24,7 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.scan/form-end"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.scan/form-end"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -69,19 +67,18 @@ leaf fn 26 "contains?"
 leaf fn 27 "\x04'"
 leaf fn 28 "\x04`"
 leaf fn 29 "\x04@"
-leaf fn 30 "cohost.scan/skip-ws"
-leaf fn 31 "\x04~"
-leaf fn 32 "\x04^"
-leaf fn 33 "\x04#"
-leaf fn 34 "\x04="
-leaf fn 35 "\x04_"
-leaf fn 36 "\x04?"
-leaf fn 37 "\x04:"
-leaf fn 38 "vs.core/num-lt"
+leaf fn 30 "\x04~"
+leaf fn 31 "\x04^"
+leaf fn 32 "\x04#"
+leaf fn 33 "\x04="
+leaf fn 34 "\x04_"
+leaf fn 35 "\x04?"
+leaf fn 36 "\x04:"
+leaf fn 37 "vs.core/num-lt"
 inline cohost.scan/at
 inline cohost.scan/coll-end
 inline cohost.scan/skip-ws
 inline cohost.scan/string-end
 inline cohost.scan/token-end
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

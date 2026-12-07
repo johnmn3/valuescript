@@ -3,7 +3,7 @@ name cohost.sql/kind?
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:ad5b14a37580424b45dd5966337fed6a4e4f29e62259a3e590869accc3008407 57
 module meta meta.wasm sha256:7a63ac7c0622724740bac6eb7ee53af8c2e7f628870a2c1f14077661656c0999 783 kind=0
-module fn fn.wasm sha256:887d8edacb3ca8dc60ad0737869a1c1f2ed2a8d99a88fa5e579516781d51f653 642 kind=1 arity=66
+module fn fn.wasm sha256:d154800f9b28df34c096d55ea02e9b915e270fa46cd8f4b609155e1c16e63805 638 kind=1 arity=66
 leaf meta 0 "cohost.sql/kind?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 1 "\x02:cohost/kind"
 leaf fn 2 "get"
 leaf fn 3 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

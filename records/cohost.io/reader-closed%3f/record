@@ -3,7 +3,7 @@ name cohost.io/reader-closed?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:0d05f6aae48d28fd7317c70c2432621c24567645b61f200286fda169e182ac8a 116
 module meta meta.wasm sha256:285fbc3b5b0516a6d61b91094ef16a76b611ed195fc8bfb7727f6cc463215eff 723 kind=0
-module fn fn.wasm sha256:0840e416935cfabebebcb873aa90fe84da3faa198e46cd195d7cad197abbbb4f 2577 kind=1 arity=65
+module fn fn.wasm sha256:b6e61840b466fbb0ab6537fe8a10db81ec866fe0dfb7c9bc93fa9729c20d8870 2573 kind=1 arity=65
 leaf meta 0 "cohost.io/reader-closed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 22 "\x02:closed?"
 inline cohost.io/is?
 inline cohost.io/state-of
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

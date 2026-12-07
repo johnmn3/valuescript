@@ -1,6 +1,5 @@
-clojure.core/assoc
+assoc
 clojure.core/get
-clojure.core/identical?
 clojure.core/merge
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -20,6 +19,7 @@ nil?
 not
 reset!
 swap!
+vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt4
 vs.core/rt-kvmap-own

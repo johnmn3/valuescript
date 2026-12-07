@@ -2,7 +2,7 @@ vs-record 1
 name clo-a945b46e56b29cb0
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
-module clo-a945b46e56b29cb0 clo-a945b46e56b29cb0.wasm sha256:84fcd59b493bed0fd51bfbb6a569c3eac6a4886d34b94692314f1e7d7d540e72 3661 kind=1 cid=clo-a945b46e56b29cb0 capc=2 argc=2 arity=68
+module clo-a945b46e56b29cb0 clo-a945b46e56b29cb0.wasm sha256:16ce6c1a81c47ee0081e410ccf58fbae055648f126595e5adf8d089ea2e80a48 3673 kind=1 cid=clo-a945b46e56b29cb0 capc=2 argc=2 arity=68
 leaf clo-a945b46e56b29cb0 0 "\x01clojure.lang.IDeref"
 leaf clo-a945b46e56b29cb0 1 "cohost.shim/instance-of?"
 leaf clo-a945b46e56b29cb0 2 "cohost.core/dot$deref"
@@ -13,7 +13,7 @@ leaf clo-a945b46e56b29cb0 6 "map?"
 leaf clo-a945b46e56b29cb0 7 "\x02:cohost.memory/transient"
 leaf clo-a945b46e56b29cb0 8 "\x02:cohost/kind"
 leaf clo-a945b46e56b29cb0 9 "get"
-leaf clo-a945b46e56b29cb0 10 "identical?"
+leaf clo-a945b46e56b29cb0 10 "vs.core/num-equals"
 leaf clo-a945b46e56b29cb0 11 "\x02:memory/state"
 leaf clo-a945b46e56b29cb0 12 "deref"
 leaf clo-a945b46e56b29cb0 13 "\x02:sealed"
@@ -44,4 +44,4 @@ leaf clo-a945b46e56b29cb0 37 "contains?"
 leaf clo-a945b46e56b29cb0 38 "cohost.core/dot$reset"
 leaf clo-a945b46e56b29cb0 39 "cohost.core/conj"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

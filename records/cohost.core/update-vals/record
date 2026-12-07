@@ -3,7 +3,7 @@ name cohost.core/update-vals
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:27c4700c90679ad52bf6eecf78fb18611dbbf208466c14b275ecd3fdd6aafc6f 434
 module meta meta.wasm sha256:36efbe9c47d9766520c5d6b312ab2ad2e41ba33940aa17c55098bfcdf7e94531 938 kind=0
-module fn fn.wasm sha256:5380f27f47264b1dbf4120df3a3bfdfba96a97584bad5a2f2d248bb8385005c1 3120 kind=1 arity=66
+module fn fn.wasm sha256:2701818ddd61603a3fbdcf7b77cdcdfec471567ea4c2ba7a9819eeea7d75c703 3116 kind=1 arity=66
 leaf meta 0 "cohost.core/update-vals"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -71,4 +71,4 @@ inline cohost.core/reduce-kv
 inline cohost.core/transient
 inline cohost.core/with-meta
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

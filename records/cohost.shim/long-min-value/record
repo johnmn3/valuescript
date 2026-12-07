@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/long-min-value
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:214428bf521402ea619f34db720e23753a85be392b593dee64775dfd4d8c273f 57
-module value value.wasm sha256:fe4eb42087c94c57ecf8851c6898f8ec6388c593e6e9299a68755cf2e2f00fb5 671 kind=2
+module value value.wasm sha256:76f8c66bd29e6735306ad4fcefbb4aa6672dad4acfeea3e472d4499d8d125985 667 kind=2
 module meta meta.wasm sha256:44c236fa8f074408ba648c0fc38e5a478a0048094cdd11339dd3f5724a29f0b6 700 kind=0
 leaf value 0 "cohost.shim/long-min-value"
 leaf value 1 "vs.core/rt-lng-bits"
@@ -21,4 +21,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

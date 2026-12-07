@@ -3,7 +3,7 @@ name cohost.shim/prim-ret-double
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:72c670140319b1e6bb194b3518097934cfddcb7e28ba115fc5408ab4ec8e2db8 328
 module meta meta.wasm sha256:ab1efc391d1ca7c694991e8bebec96389ef7e11f180d04e568883845674da3b9 495 kind=0
-module fn fn.wasm sha256:54bbccad7f6fa91dad984dd9d91ec0e3f374b9b93b71cf4ed6880965c99793fc 2564 kind=1 arity=65
+module fn fn.wasm sha256:9ac1ee9f85d97eb42ecabe7cca1d2893e12a8d8de2b6f27b157900119ea178e0 2560 kind=1 arity=65
 leaf meta 0 "cohost.shim/prim-ret-double"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -45,4 +45,4 @@ leaf fn 34 "assoc"
 leaf fn 35 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.shim/cast-message
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

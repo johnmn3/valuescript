@@ -3,7 +3,7 @@ name cohost.thread/latch-value?
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:e2a2913af31c6908f23162137df6c26db1827fb668135d6c074474417a833631 67
 module meta meta.wasm sha256:4fee1d212c8b4f06ad34bdfee4490d0e902fa2a198afd5279f3a085bbc3e001c 727 kind=0
-module fn fn.wasm sha256:8989de7da550ff3379c82c7f41219f7935845dbfb0447a730e1dc930e8a6671d 611 kind=1 arity=65
+module fn fn.wasm sha256:5044312318959e16854bb8a730d0da9079601b79962c88ff82f093504e39df3b 638 kind=1 arity=65
 leaf meta 0 "cohost.thread/latch-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +21,6 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.thread/latch"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

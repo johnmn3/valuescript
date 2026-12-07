@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:1d5397dd348497a8174686cecc323381aff80956300ce074519846e4f10e3289 310
 module meta meta.wasm sha256:7168108c8b60ebf9018e1d2658c168b43c28388a9cd519809dcd94522264c756 492 kind=0
 module fn fn.wasm sha256:68a2f2a0a2aa807ee2e00fc720b3dce946c34297bafb675f3bc228e1c4936f95 512 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:7951533fb8faed8e11776a23ee998c5246eb730fbe631c371f58fc29e34f8e87 2896 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:b409d71ad42a7b8c5ea8681759497ff99dd0f3274d931901ada52c11a9e82e0b 2892 kind=1 arity=67
 leaf meta 0 "cohost.shim/-lastIndexOf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -30,4 +30,4 @@ leaf fn.1 16 "vs.core/num-neg?"
 inline cohost.shim/needle
 inline cohost.shim/nn
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

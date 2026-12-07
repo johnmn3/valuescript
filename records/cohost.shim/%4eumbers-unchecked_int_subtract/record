@@ -3,7 +3,7 @@ name cohost.shim/Numbers-unchecked_int_subtract
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3f3cf3829ebaf8e83a0931032bbaae300292b1d3f80cac2547f51629a41075d8 82
 module meta meta.wasm sha256:fd2ad59d8d87bc19c84e4675dfe277263c034deacd83a3d2f63d28416c2da9b0 510 kind=0
-module fn fn.wasm sha256:07926181dadf2e20ba9c524a38d21cd2091cca334eaf4697c92e8f29e5bad26c 2323 kind=1 arity=66
+module fn fn.wasm sha256:9a7cad7000b30bf4713007024465c72ad86112d8dae32be652d7b36fe1f20683 2327 kind=1 arity=66
 leaf meta 0 "cohost.shim/Numbers-unchecked_int_subtract"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -12,4 +12,4 @@ leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-bnot"
 inline cohost.shim/wrap32
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

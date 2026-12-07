@@ -3,7 +3,7 @@ name cohost.http/io-reader
 source vendor/cohost/src/cohost/http.cljc
 span sha256:63829a33b58a2614f3f473bc1fdd5ee7e616e460168d2af801e209e0b88fd383 205
 module meta meta.wasm sha256:d87b70b1df863875bcd4843989b53d945d17eaef07c86716d986619b9a3f8d7b 906 kind=0
-module fn fn.wasm sha256:8b0a6396b8d5f878bbe77173ee959560152ef675a1662158faa5817e3c5a3aba 1250 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:08bd1afb62fa4f756f8c51f87bf1625007c9c6825afb45ae74fcca30d2dbf935 1246 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.http/io-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 15 "atom"
 inline cohost.http/is?
 inline cohost.http/text-reader
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

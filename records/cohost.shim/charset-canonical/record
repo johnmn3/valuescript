@@ -3,7 +3,7 @@ name cohost.shim/charset-canonical
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:51401386c47eefbfb3b81dcf9ef75b0d9018251aa50aaa682cc0500c5f0d6766 246
 module meta meta.wasm sha256:51f70ca6355eeff04cb04657d882d75d84dc0d740b87d7365d650b99eae180fc 894 kind=0
-module fn fn.wasm sha256:a1fa5d1ffe491605343f2bb028c7aa892bda0d71a75fcac977096caa2cc9dbcf 944 kind=1 arity=65
+module fn fn.wasm sha256:21d87c462f43cc5c63fd6233553933a340d544beafd662612fefca3fb48c3c32 940 kind=1 arity=65
 leaf meta 0 "cohost.shim/charset-canonical"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "\x02:name"
 inline cohost.shim/Charset?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

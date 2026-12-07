@@ -3,12 +3,12 @@ name cohost.adapter/Iter--vs-new-ext
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:299b5e6c95c4a579e2322235d379c467cae287d37a54b4da250215d027f250d7 96
 order 1000000
-module fn fn.wasm sha256:acb76df60e42afabf7c8674ab1d859a8ee5124aec39dfc634f78e58661404172 699 kind=1 arity=67
-leaf fn 0 "cohost.adapter/Iter--vs-shape"
-leaf fn 1 "lookup-value"
-leaf fn 2 "\x02:vs-lay--1027315336"
-leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-struct-set-mut"
+module fn fn.wasm sha256:7c1dd25c6b6887358115f6bda91e9978b2c37e63351d3d92a6f5196eebe8e2ba 656 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.adapter/Iter"
+leaf fn 2 "\x02:state"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "vs.core/rt-typed-t"
 leaf fn 5 "vs.core/prog-h-rec-ext"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

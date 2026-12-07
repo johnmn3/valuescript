@@ -1,5 +1,4 @@
 apply
-clojure.core/str
 cohost.shim/h-index-of
 cohost.shim/nn
 conj

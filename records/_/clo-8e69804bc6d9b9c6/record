@@ -1,0 +1,13 @@
+vs-record 1
+name clo-8e69804bc6d9b9c6
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:846c3a01a9a4583490846ee7480a46e9e7a258968386835f284d7906496aaa99 415
+module clo-8e69804bc6d9b9c6 clo-8e69804bc6d9b9c6.wasm sha256:cdaa2d7ad1756e098f77e7b757cad43768fe7bde7ceb9fdd204e7b2fbf23a961 614 kind=1 cid=clo-8e69804bc6d9b9c6 capc=0 argc=2 arity=66
+leaf clo-8e69804bc6d9b9c6 0 "\x01."
+leaf clo-8e69804bc6d9b9c6 1 "list"
+leaf clo-8e69804bc6d9b9c6 2 "\x01clojure.lang.Numbers"
+leaf clo-8e69804bc6d9b9c6 3 "\x01cohost.core\x00unchecked_multiply"
+leaf clo-8e69804bc6d9b9c6 4 "concat"
+leaf clo-8e69804bc6d9b9c6 5 "seq"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,9 +1,7 @@
 apply
-clojure.core/conj!
-clojure.core/persistent!
-clojure.core/transient
 cohost.shim/demunge-map
 cohost.shim/demunge-tokens
+conj
 get
 some
 str

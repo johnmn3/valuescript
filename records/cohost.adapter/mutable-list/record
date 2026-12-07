@@ -3,7 +3,7 @@ name cohost.adapter/mutable-list
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:ee928ee1d210815168f0e2d7045f7f43e6e7dc57182116df8d4dfa04a5b9a939 76
 module meta meta.wasm sha256:f39e2ff3acc45f59660e3980701ebaeb9c752514d2a7a589950d984039faf1cf 797 kind=0
-module fn fn.wasm sha256:23c7de9ac4f45bd6d3d7b4603f0bb8b84168665bfe07db23c48d2ade9f4d98ab 599 kind=1 arity=64
+module fn fn.wasm sha256:c59bf68abb35ab3a3e7c68b9ac1237b05711c7bb25638af9af22632eb4204e45 559 kind=1 arity=64
 leaf meta 0 "cohost.adapter/mutable-list"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,11 +20,11 @@ leaf meta 12 "zipmap"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "atom"
-leaf fn 1 "cohost.adapter/MList--vs-shape"
-leaf fn 2 "lookup-value"
-leaf fn 3 "\x02:vs-lay--307679806"
-leaf fn 4 "vs.core/rt-struct-alloc-t"
-leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "cohost.adapter/MList"
+leaf fn 3 "\x02:state"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.core/rt-typed-t"
 inline cohost.adapter/->MList
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

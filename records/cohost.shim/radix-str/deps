@@ -1,11 +1,11 @@
 apply
 clojure.core/merge
-clojure.core/str
 cohost.shim/Numbers-minusP
 cohost.shim/radix-digits
 cons
 list
 nth
+str
 vs.core/num-le
 vs.core/num-neg?
 vs.core/num-quot

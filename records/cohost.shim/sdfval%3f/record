@@ -3,9 +3,9 @@ name cohost.shim/sdfval?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5694a2764b444d5d8a5e9e58af401a91e70232425fd0000a4b9bfbb9266424ae 136
 module meta meta.wasm sha256:4cd46f3f04eb205da69d6461bcd2c263b42e5e1b7b75b498ec07636f2f657c07 713 kind=0
-module value value.wasm sha256:66d4036d66092b1fdb4e9e3377d28fcbdc4e7bcce719bb978072f59f530984d1 514 kind=2
+module value value.wasm sha256:ae34281e7b94a36e128b5112b5264c48b6d5ece96c00006455b3cb220a402139 471 kind=2
 module meta.1 meta.1.wasm sha256:90852caaf29ed496e519247d36fddfc8edf1d51e1672b070be6d731fe7c70a83 690 kind=0
-module fn fn.wasm sha256:02b6fa2523d42be95f12d5c70da807f11574916158a69fd09efad7922922c0e4 582 kind=1 arity=65
+module fn fn.wasm sha256:13993b7165fb9540416ac7ba22e868980bb59470edb7482c00b423c27fe637cd 578 kind=1 arity=65
 leaf meta 0 "cohost.shim/sdfval?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,9 +20,7 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.shim/sdfval?"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.shim/sdfval?"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -41,4 +39,4 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

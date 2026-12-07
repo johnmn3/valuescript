@@ -3,7 +3,7 @@ name cohost.shim/-append
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:999644d8e2092a3166963be6f3de84053eb35eb366e667b820336a0c73a43fd2 1441
 module meta meta.wasm sha256:c7236b7c889bebca9cd37f3fe6c62e65290282b38558f5e19700a54b7adca936 487 kind=0
-module fn fn.wasm sha256:742816468a82c11efb1c5f97d9fcdd25aae2d2e05044afb5c2aefb943653f355 5184 kind=1 arity=66
+module fn fn.wasm sha256:ee4077ebbaf86fc31f9c26cfeebf1e7fc9b24d71f1e0a1f217f52401c8171b71 4939 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:f913e20b16e818bf71f77cc4c8b5838716e71e189f133be185d5619e7ae86023 852 kind=1 arity=68
 leaf meta 0 "cohost.shim/-append"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -44,15 +44,15 @@ leaf fn 32 "cohost.adapter/installed"
 leaf fn 33 "deref"
 leaf fn 34 "\x02:invoke-member"
 leaf fn 35 "\x02:cohost.adapter/absent"
-leaf fn 36 "identical?"
-leaf fn 37 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn 38 "vs.core/rt-kvmap-own"
-leaf fn 39 "ex-info"
-leaf fn 40 "throw-error"
-leaf fn 41 "cohost: adapter provides no "
-leaf fn 42 "\x02:capability"
-leaf fn 43 "append"
-leaf fn 44 "apply"
+leaf fn 36 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 37 "vs.core/rt-kvmap-own"
+leaf fn 38 "ex-info"
+leaf fn 39 "throw-error"
+leaf fn 40 "cohost: adapter provides no "
+leaf fn 41 "\x02:capability"
+leaf fn 42 "append"
+leaf fn 43 "apply"
+leaf fn 44 "identical?"
 leaf fn.1 0 "null"
 leaf fn.1 1 "str"
 leaf fn.1 2 "vs.core/rt-text-subs3"
@@ -63,4 +63,4 @@ inline cohost.io/append-text!
 inline cohost.io/writer-value?
 inline cohost.shim/proxy-value?
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

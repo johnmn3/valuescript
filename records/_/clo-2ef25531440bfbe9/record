@@ -1,0 +1,8 @@
+vs-record 1
+name clo-2ef25531440bfbe9
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:2ac1dbf9dc305ee481ed0a83e23844c7187e986f73d91ab0e977d8c3d934c969 344
+module clo-2ef25531440bfbe9 clo-2ef25531440bfbe9.wasm sha256:2711a63f951c581a83beb5034557e101c306fa406e1d6f14d57d18a73c5a5973 802 kind=1 cid=clo-2ef25531440bfbe9 capc=1 argc=2 arity=67
+leaf clo-2ef25531440bfbe9 0 "vs.core/num-equals"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

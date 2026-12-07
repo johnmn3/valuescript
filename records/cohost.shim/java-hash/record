@@ -3,9 +3,9 @@ name cohost.shim/java-hash
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:bc530e8f6b87b7f0721495cc5945e5b02ce24171a30b730e0f00bc95ee5e23df 327
 module meta meta.wasm sha256:f76707f7bf7f00eef05ca75af0b6faf2b576a6c13498a4c7781c43fe4d22ef04 892 kind=0
-module value value.wasm sha256:538e1fc082471be17e106b4025c08a86d38334b159eada845adeb706975653ab 516 kind=2
+module value value.wasm sha256:e2708b7dba5355fb1a6e016378cf49fbe469b463192d3d738c1da03298ff8227 473 kind=2
 module meta.1 meta.1.wasm sha256:553aa8f284c658e90562198bb43e7d01488f4a4b105a23cc320f228ae23e9506 694 kind=0
-module fn fn.wasm sha256:3a54b03fdf7de47c09b168467a185453a93e18e177ae1bf99aee61ec6763e219 2890 kind=1 arity=65
+module fn fn.wasm sha256:481fa59fb9178d7f5c9b08ca6c68ab33b2f5a8d46105d2edacd7ba4a1bf72621 2886 kind=1 arity=65
 leaf meta 0 "cohost.shim/java-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,9 +24,7 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.shim/java-hash"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.shim/java-hash"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -50,4 +48,4 @@ leaf fn 7 "vs.core/num-le"
 leaf fn 8 "vs.core/num-bnot"
 inline cohost.shim/wrap32
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

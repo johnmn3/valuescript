@@ -3,7 +3,7 @@ name cohost.scan/ws?
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:968e17ca365014258d0c372fc2655c078c4ba9905fbfbca34269f28838805240 98
 module meta meta.wasm sha256:4dd9c5303edd47bea8485f55944c64debe7508b2e4142eb1c2597ffb9e6e2732 764 kind=0
-module fn fn.wasm sha256:e76cc6f33bda437e4a168d1bf69d5bbf2ed474457f9a538798033117bad5c290 1013 kind=1 arity=65
+module fn fn.wasm sha256:a3c45a185711e6feabe75c3931214db40889b3085a1890e91b7291531bea08c9 1009 kind=1 arity=65
 leaf meta 0 "cohost.scan/ws?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "\x04\x09"
 leaf fn 5 "\x04\x0d"
 leaf fn 6 "\x04\x0c"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

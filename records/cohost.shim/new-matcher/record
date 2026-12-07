@@ -3,7 +3,7 @@ name cohost.shim/new-matcher
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b4c6d04ce50795e6e07b6369e05722641b4ceb2d62d773280fe21cbe07632f11 85
 module meta meta.wasm sha256:7c661500bc0a6c2182df949aa19e8e8eeaf3fe4280d4ff55631372ca98f79b21 738 kind=0
-module fn fn.wasm sha256:e35bd33e717d66bd06b8ea8dc9616034614582b63324696bc31d2ac898b46d41 798 kind=1 arity=66
+module fn fn.wasm sha256:ca4b46b6b4ed7a0075c75461ee764daa235e44f06da11cc9cac342236bd2a7ef 737 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-matcher"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,11 +25,11 @@ leaf fn 3 "\x02:from"
 leaf fn 4 "\x02:append"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "atom"
-leaf fn 7 "cohost.shim/Matcher--vs-shape"
-leaf fn 8 "lookup-value"
-leaf fn 9 "\x02:vs-lay-1349688210"
-leaf fn 10 "vs.core/rt-struct-alloc-t"
-leaf fn 11 "vs.core/rt-struct-set-mut"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "cohost.shim/Matcher"
+leaf fn 9 "\x02:re"
+leaf fn 10 "\x02:state"
+leaf fn 11 "vs.core/rt-typed-t"
 inline cohost.shim/->Matcher
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

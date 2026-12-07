@@ -2,7 +2,7 @@ vs-record 1
 name clo-7c54d2afff3f6fd8
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
-module clo-7c54d2afff3f6fd8 clo-7c54d2afff3f6fd8.wasm sha256:981020f484cd10ef8df0b117a02c4e3189f120c3b29874a0ea19e84d049504b5 4760 kind=1 cid=clo-7c54d2afff3f6fd8 capc=1 argc=2 arity=67
+module clo-7c54d2afff3f6fd8 clo-7c54d2afff3f6fd8.wasm sha256:a0002d52363e071ba52c42a899b234f480e777c273eda26838b9cccdf1548477 4772 kind=1 cid=clo-7c54d2afff3f6fd8 capc=1 argc=2 arity=67
 leaf clo-7c54d2afff3f6fd8 0 "cohost.core/dot$getKey"
 leaf clo-7c54d2afff3f6fd8 1 "lookup-value"
 leaf clo-7c54d2afff3f6fd8 2 "cohost.core/dot$getValue"
@@ -11,7 +11,7 @@ leaf clo-7c54d2afff3f6fd8 4 "map?"
 leaf clo-7c54d2afff3f6fd8 5 "\x02:cohost.memory/transient"
 leaf clo-7c54d2afff3f6fd8 6 "\x02:cohost/kind"
 leaf clo-7c54d2afff3f6fd8 7 "get"
-leaf clo-7c54d2afff3f6fd8 8 "identical?"
+leaf clo-7c54d2afff3f6fd8 8 "vs.core/num-equals"
 leaf clo-7c54d2afff3f6fd8 9 "\x02:memory/state"
 leaf clo-7c54d2afff3f6fd8 10 "deref"
 leaf clo-7c54d2afff3f6fd8 11 "\x02:sealed"
@@ -43,4 +43,4 @@ leaf clo-7c54d2afff3f6fd8 36 "cohost.memory/t-get"
 leaf clo-7c54d2afff3f6fd8 37 "\x02:get"
 leaf clo-7c54d2afff3f6fd8 38 "cohost.core/assoc"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

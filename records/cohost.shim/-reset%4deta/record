@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-resetMeta
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:80258e013ae212482d85a58e617cfab1faf6df291a5d84592557da65d4c443cd 328
-module value value.wasm sha256:b7f68bfb31f68956978f87ebaae902f6bcda46c69cbce901452b8acdde696f42 2454 kind=2
+module value value.wasm sha256:a7de6bf90d2f7411b2423af5f16540bdeae3a4de0d5a5f57492cb7034dd19482 1984 kind=2
 module meta meta.wasm sha256:5cbc1b7522319c55ead21cf1c9deff61b7d8a3720297fc5a2481af8bf8f27c27 487 kind=0
 leaf value 0 "cohost.shim/-resetMeta"
 leaf value 1 "clo-22c08c237596f3f1"
@@ -12,7 +12,7 @@ leaf value 4 "deref"
 leaf value 5 "\x02:resolve-core"
 leaf value 6 "\x02:cohost.adapter/absent"
 leaf value 7 "get"
-leaf value 8 "identical?"
+leaf value 8 "vs.core/num-equals"
 leaf value 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf value 10 "vs.core/rt-kvmap-own"
 leaf value 11 "ex-info"
@@ -35,4 +35,4 @@ inline cohost.shim/host-fn
 inline cohost.shim/host-meta
 inline cohost.shim/meta-map
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

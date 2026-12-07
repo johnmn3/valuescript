@@ -3,7 +3,7 @@ name vacohost.sql/execute!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:8eb64f49f28c2c86182f59d54e037777bf1eebfe228232a971ec483a8005d9d8 136
 order 1000000
-module fn fn.wasm sha256:31e1665d9df5854c6a01ec7f694b1d46aba06e1534cbd762b7838df4e1321d70 1944 kind=1 arity=67
+module fn fn.wasm sha256:08163ca8a8bf17224c36b48aee3af2428f7c8c3f94a9667d353f612a1612e1b9 1940 kind=1 arity=67
 leaf fn 0 "str"
 leaf fn 1 "cohost.sql/exec"
 leaf fn 2 "seq"
@@ -47,4 +47,4 @@ leaf fn 39 "SELECT last_insert_rowid() AS \"last_insert_rowid()\""
 leaf fn 40 "vs.core/num-long"
 leaf fn 41 "boolean"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

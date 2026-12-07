@@ -3,9 +3,9 @@ name cohost.shim/Charset?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:567a067ff879c15913ac2272437e6b29a53c74d9acf6545f5f182440219f6b76 142
 module meta meta.wasm sha256:5f5d3a66d3ffbc7146ae547d7e076100ca63f14365b80fe09033f94e6bf98ef6 715 kind=0
-module value value.wasm sha256:1aeae9474d161ca406542c055a113ab2eaa1594431f54e55f3fec7f66ae1a897 515 kind=2
+module value value.wasm sha256:fdc3950a76bbb8de034e9cab02b23a574e98a740c87dd564bf7e065bf6f30bb6 472 kind=2
 module meta.1 meta.1.wasm sha256:0808dddd1809ee9a593eb8122a880ae0d5c64f791d799f605b20f545b2b2f124 692 kind=0
-module fn fn.wasm sha256:e147be1be49554057ead353c17be9583e23ec30bce4e537a381fb70f2fffe0e1 583 kind=1 arity=65
+module fn fn.wasm sha256:611144e5b6b1fcdce5751da266b2fae04a7cea6f323727bc0752a0f02eff9502 579 kind=1 arity=65
 leaf meta 0 "cohost.shim/Charset?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,9 +20,7 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.shim/Charset?"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.shim/Charset?"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -41,4 +39,4 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,5 +1,4 @@
 apply
-clojure.core/identical?
 clojure.core/merge
 cohost.atom/claim!
 cohost.atom/fire-watches!
@@ -13,6 +12,7 @@ list
 not
 volatile!
 vreset!
+vs.core/num-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-kvmap-own

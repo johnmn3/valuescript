@@ -3,7 +3,7 @@ name cohost.core/zipmap
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:455da4a1262935a61e947c1ac49a20e44f7685df3860dc02bb284d1085e86af5 396
 module meta meta.wasm sha256:2adc513284fa989226a8f55e4cd49dcd587e426cdde812b47d160902c6b50f19 854 kind=0
-module fn fn.wasm sha256:19fbeea1ebbfa1c1bdebc91090f5f5808151547996893537ef92a5ee0510b49d 3128 kind=1 arity=66
+module fn fn.wasm sha256:465b7251ac3f3c4378436115bc572f936dc2e4257b0e2bc0dc8bd3bd4b3f9620 3124 kind=1 arity=66
 leaf meta 0 "cohost.core/zipmap"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ leaf fn 39 "throw-error"
 inline cohost.core/persistent!
 inline cohost.core/transient
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

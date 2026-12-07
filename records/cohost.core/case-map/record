@@ -3,7 +3,7 @@ name cohost.core/case-map
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:03e698c3cef73264ea04a8cf21ef17c6f0a28fa2b7dab050695f34e5e62505c3 429
 module meta meta.wasm sha256:13e2b530c8db3e39fa8688ca17c138296cd71f997b61b6e7019ebb776b0e4fde 1013 kind=0
-module fn fn.wasm sha256:31c27d9125047b6a1089296f85ef51604a80b7a8319a63f387c62068fb5d3877 5178 kind=1 arity=68
+module fn fn.wasm sha256:98af34db4ed6051fe7acdb28238a68f03f86e51e7d45d325360f737e785ed11f 5174 kind=1 arity=68
 leaf meta 0 "cohost.core/case-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -79,4 +79,4 @@ leaf fn 52 "cohost.core/conj"
 inline cohost.core/into1
 inline cohost.core/zipmap
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

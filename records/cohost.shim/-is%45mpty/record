@@ -3,7 +3,7 @@ name cohost.shim/-isEmpty
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7e088ba162f5b55f46525d4e83b65a5e7ae64de7b63df29a8e14974df289631a 195
 module meta meta.wasm sha256:51c7670b9207bfcecca9117bfce961ef05f7c73888646d7ec20043051e0491ae 488 kind=0
-module fn fn.wasm sha256:c141eafcb8f20f04515ddbedec29b60a88153858ad86ddd68a65f3aa048c758d 737 kind=1 arity=65
+module fn fn.wasm sha256:d991675cd60ed8914e911b616118c896caa8f022ace75f0e7cb18a2f58dbc5f7 733 kind=1 arity=65
 leaf meta 0 "cohost.shim/-isEmpty"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -18,4 +18,4 @@ leaf fn 7 "deref"
 leaf fn 8 "empty?"
 inline cohost.adapter/mlist?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

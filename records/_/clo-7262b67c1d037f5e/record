@@ -2,7 +2,7 @@ vs-record 1
 name clo-7262b67c1d037f5e
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:80258e013ae212482d85a58e617cfab1faf6df291a5d84592557da65d4c443cd 328
-module clo-7262b67c1d037f5e clo-7262b67c1d037f5e.wasm sha256:2cfc2cb9bb6e9ebabae16bac2794c5114570b0dd0186794e110ebf371552bed2 3874 kind=1 cid=clo-7262b67c1d037f5e capc=1 argc=2 arity=67
+module clo-7262b67c1d037f5e clo-7262b67c1d037f5e.wasm sha256:fbecafa8480b1c841c5cd8eba62f0585e1de71de24744b7cdd5612730d265d85 3629 kind=1 cid=clo-7262b67c1d037f5e capc=1 argc=2 arity=67
 leaf clo-7262b67c1d037f5e 0 "map?"
 leaf clo-7262b67c1d037f5e 1 "\x01java.lang.ClassCastException"
 leaf clo-7262b67c1d037f5e 2 "class "
@@ -52,4 +52,4 @@ leaf clo-7262b67c1d037f5e 45 "\x02:cohost.atom/atom"
 leaf clo-7262b67c1d037f5e 46 "\x02:cohost/kind"
 leaf clo-7262b67c1d037f5e 47 "cohost.atom/apply-meta!"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

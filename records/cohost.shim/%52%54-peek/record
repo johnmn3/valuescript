@@ -3,7 +3,7 @@ name cohost.shim/RT-peek
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:125da93c8e93d12909fba3bb00037596d09b52189cb836328339a68d9161d4b6 75
 module meta meta.wasm sha256:38cd932e861ff4a9c13c2af0dc5502b8dcd7187f867ad271332bc9796ac99e45 487 kind=0
-module fn fn.wasm sha256:0a1bea2d1ee87a0db6b1b9ea939bde896ba15830c924a1fbfcbaa7c3344d9891 1994 kind=1 arity=65
+module fn fn.wasm sha256:54e147e04a807e867eac95395b028f462e4b6989bde2bf7ae32d45a8a2d9f946 2006 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-peek"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -13,7 +13,7 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "identical?"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:memory/state"
 leaf fn 8 "deref"
 leaf fn 9 "\x02:sealed"
@@ -39,4 +39,4 @@ leaf fn 28 "peek"
 inline cohost.memory/t-peek
 inline cohost.shim/transient-value?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

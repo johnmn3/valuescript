@@ -3,7 +3,7 @@ name cohost.shim/has-dot?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c56406ec328eb9afff4520fd7e13b5cf5573c18adfbc2586773e4da06516c99f 147
 module meta meta.wasm sha256:8d50e885ed4f550e21cd30c3b47de93548de3abc559a081a03506bab0effc26c 776 kind=0
-module fn fn.wasm sha256:a10764389365deb313bb78d1383982add96f25c16ca7773122a71e9b2cfaa1ce 1009 kind=1 arity=65
+module fn fn.wasm sha256:e1f7c090990599d30dbbe45e76df3ed70b90e30a4adf11e2ea27d57f2c6560af 1005 kind=1 arity=65
 leaf meta 0 "cohost.shim/has-dot?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 5 "nth"
 leaf fn 6 "str"
 leaf fn 7 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

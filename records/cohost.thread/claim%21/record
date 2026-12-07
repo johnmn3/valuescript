@@ -3,7 +3,7 @@ name cohost.thread/claim!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:c43553abebd9e702509757dc76840aa2cfbf2be446fce69361a27bc31c1b4093 537
 module meta meta.wasm sha256:14c47919e2dc5cd4103bd4a156c8142514ebec124115b1e5cea57967accb4a18 878 kind=0
-module fn fn.wasm sha256:df9314e4ba1556adbe3877cb0f1aafa025ebb524c5eba832150e57a7fc24404c 929 kind=1 arity=65
+module fn fn.wasm sha256:143f993ef74c8bc82761bd8dc49fdf56f3d7083f7a9fb34757f4e00feef8b479 941 kind=1 arity=65
 leaf meta 0 "cohost.thread/claim!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,6 +30,6 @@ leaf fn 5 "vs.core/rt-win-q2"
 leaf fn 6 "clo-b9a0bd3f3ba2ad94"
 leaf fn 7 "vs.core/prog-h-state-swap-stmt2"
 leaf fn 8 "deref"
-leaf fn 9 "identical?"
+leaf fn 9 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

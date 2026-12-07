@@ -3,9 +3,9 @@ name cohost.io/writer-string
 source vendor/cohost/src/cohost/io.cljc
 span sha256:9c54778ef454e983fba976785f36452a87cfa15c5f53d8186d4ab7f48d220474 455
 module meta meta.wasm sha256:1024432599e2061db22a5a55d13a67a1be8ec11680361168f262c67700b62af4 892 kind=0
-module value value.wasm sha256:f1d5f01893c359e9110e654c3ae5c3aff7062329b6f9d2e903b03be8eee792dd 518 kind=2
+module value value.wasm sha256:e952fc5b0f2af03e5651a1ba6c532a0a58f9d9a791faa2992a3c9ef4ac3e1338 475 kind=2
 module meta.1 meta.1.wasm sha256:01993017dc67f21fecafd3030ff9d8dd918e25f8f8d826db8ef378539441788b 698 kind=0
-module fn fn.wasm sha256:45db2af11d6c6adb9026a15e2a712dc672ab7b535d82a057588ebb8e436b9e33 5794 kind=1 arity=65
+module fn fn.wasm sha256:82a4f44bb932e5a405ca18e9dea5bcd9f730040408702428fee84fe426e5b62a 5790 kind=1 arity=65
 leaf meta 0 "cohost.io/writer-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.io/writer-string"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.io/writer-string"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -78,4 +76,4 @@ inline cohost.io/string-builder-under
 inline cohost.io/text-buf-str
 inline cohost.io/written-text
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

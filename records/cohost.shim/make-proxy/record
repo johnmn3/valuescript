@@ -3,7 +3,7 @@ name cohost.shim/make-proxy
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8bffa2bc852ded58df8646e4999469b702f70d2b66f3d9d5d6c78683c643c640 278
 module meta meta.wasm sha256:adf0ebfe6af8354ca1b0ca0f80d2c8154356740448a3f8e0f8a9f14fdd39e752 1000 kind=0
-module fn fn.wasm sha256:e125f50cbf96de0efea5824cfd607b5b2783716e96e4338023d35ac1545cad22 662 kind=1 arity=66
+module fn fn.wasm sha256:b38460de1f09596e82a01f89a0fd9940224af1feb74abd9f0db28e24ce208152 632 kind=1 arity=66
 leaf meta 0 "cohost.shim/make-proxy"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,11 +22,12 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
-leaf fn 1 "cohost.shim/ProxyValue--vs-shape"
-leaf fn 2 "lookup-value"
-leaf fn 3 "\x02:vs-lay--1528620806"
-leaf fn 4 "vs.core/rt-struct-alloc-t"
-leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "cohost.shim/ProxyValue"
+leaf fn 3 "\x02:methods"
+leaf fn 4 "\x02:supers"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
 inline cohost.shim/->ProxyValue
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

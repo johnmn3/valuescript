@@ -3,7 +3,7 @@ name cohost.shim/write-dot
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:66286164c987279e57e8f9374b497a55d6d7fa83e6a57bce599afe865bf1d76a 807
 module meta meta.wasm sha256:d61f6ac042e53ae3f91a99d8ffc826fccd8b3f519a0195446cf34144ae4245fa 966 kind=0
-module fn fn.wasm sha256:d2720ce3b8f94d454b112f8cc9fe604a5cacb6ca43c103df0316d32e086c6a98 879 kind=1 arity=65
+module fn fn.wasm sha256:fbeedfaa0cdddc31f81eb94444e7f0380b81ee0a0993dab8fa2314d3a129cef1 879 kind=1 arity=65
 leaf meta 0 "cohost.shim/write-dot"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,13 +21,13 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-3b6b361ef1cb85f2"
-leaf fn 1 "clo-3d44175cf5525115"
-leaf fn 2 "clo-a2891c8c649fc662"
-leaf fn 3 "clo-d488c97f4b62c6b8"
-leaf fn 4 "clo-9b094edd80fbe788"
+leaf fn 0 "clo-8266287fc2cd7c9d"
+leaf fn 1 "clo-c5e2b38ec9f2c186"
+leaf fn 2 "clo-c5d78851055672d5"
+leaf fn 3 "clo-0643b7cd29f475a7"
+leaf fn 4 "clo-02226732c71c4449"
 leaf fn 5 "make-variadic-fn"
 leaf fn 6 "cons"
 leaf fn 7 "make-arity-fn"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

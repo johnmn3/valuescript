@@ -1,0 +1,11 @@
+vs-record 1
+name clo-dbf3a942319526ad
+source vendor/cohost/src/cohost/atom.cljc
+span sha256:c41d7ca142f72ee1f7635e9f469241cdd513108b2828e45a0b269e2667c0e5e0 650
+module clo-dbf3a942319526ad clo-dbf3a942319526ad.wasm sha256:d62796f625a67abd70df6c325bc1ee9be1cbca54e5fdf29f735f872c66918f6d 860 kind=1 cid=clo-dbf3a942319526ad capc=0 argc=1 arity=65
+leaf clo-dbf3a942319526ad 0 "nth"
+leaf clo-dbf3a942319526ad 1 "cohost.atom/first-unrepresentable"
+leaf clo-dbf3a942319526ad 2 "\x02:cohost.atom/none"
+leaf clo-dbf3a942319526ad 3 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

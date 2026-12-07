@@ -3,7 +3,7 @@ name cohost.http/conn-get-prop
 source vendor/cohost/src/cohost/http.cljc
 span sha256:23e5b260516a98b13dc7c277f1337bcbc52ee1a945e1b1a68b261d667b7d0fe9 101
 module meta meta.wasm sha256:a9383dcfd71806c8dd9b10b726066425fd5f132eca3d02f4830cfe1f58dba501 741 kind=0
-module fn fn.wasm sha256:8a760a507f7aa0ff05464160a6cde578d1441b2fc3982d8fdb0155320d85e264 628 kind=1 arity=66
+module fn fn.wasm sha256:31c8bd2a4b2d6515f34dd872d921d93e6e5165705fe527c4fb8c7166e9609fcd 628 kind=1 arity=66
 leaf meta 0 "cohost.http/conn-get-prop"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,7 +18,7 @@ leaf meta 10 "\x01k"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-23041a0ee32fb6f2"
+leaf fn 0 "clo-18801585a0999f79"
 leaf fn 1 "\x02:state"
 leaf fn 2 "get"
 leaf fn 3 "deref"
@@ -26,4 +26,4 @@ leaf fn 4 "\x02:props"
 leaf fn 5 "some"
 inline cohost.http/conn-state
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

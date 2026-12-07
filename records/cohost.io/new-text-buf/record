@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/io.cljc
 span sha256:537e6023236e7223441c6686a2695d5141306d68274968543b8d0b167d2bd023 243
 module meta meta.wasm sha256:51525c1149d9527203fd6fdb622102180f8247335bf4f33dde8991aa3f3abd4a 784 kind=0
 module fn fn.wasm sha256:ca0f9ca6005e51c140b5f62cb13512e2bf2dea47b9cff35e11acdbe472eed102 447 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:2616b5a80c674a8870c8afc33215ec3fc299e00dcab49db876186eba95192635 777 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:79b94b9735a5ace1930fff0dfaa3c2d40b469de38ad4c8522170c65ef82174ae 773 kind=1 arity=65
 leaf meta 0 "cohost.io/new-text-buf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 0 "cohost.io/new-text-buf"
 leaf fn.1 0 "vs.interop/java-str"
 leaf fn.1 1 "vs.core/char-count"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

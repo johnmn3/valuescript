@@ -3,7 +3,7 @@ name cohost.adapter/host-read-string
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:92e7699a47c0b678c5bf1b4552cb39ed923af7be15a811f6511e89302dc8c8f0 98
 module meta meta.wasm sha256:7dc3fa1fded85285eb8ae68e9db55029fc097ffa173a1e6ca65dcdf4a24ee657 737 kind=0
-module fn fn.wasm sha256:2fd27d1964c8d2023f1245b099a55b5051d5f36e2183f7e83acdcc9ec366667c 1616 kind=1 arity=65
+module fn fn.wasm sha256:b12f006ef5222765fabee714495a43dada68485cc2f67dedb67add2c269c8183 1387 kind=1 arity=65
 leaf meta 0 "cohost.adapter/host-read-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,7 @@ leaf fn 3 "\x02:host-read-string"
 leaf fn 4 "get"
 leaf fn 5 "\x02:read-string"
 leaf fn 6 "\x02:cohost.adapter/absent"
-leaf fn 7 "identical?"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "ex-info"
@@ -35,4 +35,4 @@ leaf fn 14 "str"
 leaf fn 15 "\x02:capability"
 inline cohost.adapter/read-string*
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

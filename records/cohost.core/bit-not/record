@@ -2,8 +2,8 @@ vs-record 1
 name cohost.core/bit-not
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:95880c1dbd3fa4fbb030c02ff598b317be82514d4c87db09ca4a685f9544bed2 249
-module meta meta.wasm sha256:83b530cd7cb419a45374cd1bcaa703ad82e714690d5c30732a5fc8514ead70b8 866 kind=0
-module fn fn.wasm sha256:a698fc9afb2f5d2c367ee3c8374ca09dbcf56547cc590d4ffdaf54b8000f7ce9 682 kind=1 arity=65
+module meta meta.wasm sha256:0345931b96d1baa60cfc96f6f0dec5ba2e561494371e2b24fa8c7d6ccad7686b 866 kind=0
+module fn fn.wasm sha256:ce85b442e038b2f32110ede6b34ed5fa04058883cce35f5e9550e76d8849f98e 678 kind=1 arity=65
 leaf meta 0 "cohost.core/bit-not"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -18,7 +18,7 @@ leaf meta 10 "list"
 leaf meta 11 "\x02:doc"
 leaf meta 12 "Bitwise complement"
 leaf meta 13 "\x02:inline"
-leaf meta 14 "clo-5c84d601dd367244"
+leaf meta 14 "clo-dad9a3373a9fd75c"
 leaf meta 15 "\x02:added"
 leaf meta 16 "1.0"
 leaf meta 17 "merge"
@@ -27,4 +27,4 @@ leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 inline cohost.shim/Numbers-not
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

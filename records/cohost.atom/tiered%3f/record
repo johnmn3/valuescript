@@ -3,7 +3,7 @@ name cohost.atom/tiered?
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:3284b9d9ccb1cc0ffcf0673668f1dacac4e2aad661c55bd73f58e51bfdf6f7a9 46
 module meta meta.wasm sha256:5f8720f4a2dda631c7dcd114072cd136c5b10afe386623b0f0ff91f6d1e21eb5 772 kind=0
-module fn fn.wasm sha256:63f86daba1b8363dc4ce7865b1278ddedd17b586965efd02f2ca06ccdb568f5e 577 kind=1 arity=65
+module fn fn.wasm sha256:2dedd650e352a48044d76e753a6646c1c10b9201b0470dfbd7d98dd5b1582dbd 511 kind=1 arity=65
 leaf meta 0 "cohost.atom/tiered?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,6 +22,6 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:mem"
 leaf fn 1 "\x02:kind"
 leaf fn 2 "get"
-leaf fn 3 "identical?"
+leaf fn 3 "vs.core/num-not-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

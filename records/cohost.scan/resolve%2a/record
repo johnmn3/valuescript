@@ -3,9 +3,9 @@ name cohost.scan/resolve*
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:0d3c841ee35b7dcb24e8638ad1d09c3c6eeceedf9b3f3d1bfbbb537d37bd79c5 1125
 module meta meta.wasm sha256:9b4c9a8182bcab15ab5a06ff3811ef66a709e4ca68a01eb9fb10a26cbc8c7965 897 kind=0
-module value value.wasm sha256:158b09251ab92ff62284d2a1885d4da8db2ff618e0ac6e93c93c67cea771ed94 515 kind=2
+module value value.wasm sha256:a9a73ed4a81eaa034b7a5c07810ae49e80cb9b0388e6c35111d710a106bdce5d 472 kind=2
 module meta.1 meta.1.wasm sha256:cde7f6316985ce79ad29af528f451a4ef399ece82cc0456e29731d2cb77db04e 692 kind=0
-module fn fn.wasm sha256:cafa987ff7be5ed2fadef169ec9c69844f8e0d727c48953df98bc7b63446de03 6976 kind=1 arity=66
+module fn fn.wasm sha256:70ee844d17aadfb4a7613cd3fcc64354bc7457169e8ccfb02a62f72788c89a9f 6968 kind=1 arity=66
 leaf meta 0 "cohost.scan/resolve*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,9 +25,7 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.scan/resolve*"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.scan/resolve*"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -42,11 +40,11 @@ leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/char-count"
-leaf fn 2 "str"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-ge"
-leaf fn 6 "empty?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "empty?"
+leaf fn 5 "str"
+leaf fn 6 "lookup-value"
 leaf fn 7 "subvec"
 leaf fn 8 "apply"
 leaf fn 9 "conj"
@@ -88,4 +86,4 @@ inline cohost.scan/string-end
 inline cohost.scan/token-end
 inline cohost.scan/ws?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,15 +3,14 @@ name cohost.shim/map->Charset
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4b2ab6e94703b39f0996a10ef5390a4f24c4fa4f62c032171a1160db710f4e63 103
 order 1000000
-module fn fn.wasm sha256:e0c7f19c4281f468bd3d72cc2ebdade4dbfa3f3056b0d3e00e24ee3b4126a626 665 kind=1 arity=65
+module fn fn.wasm sha256:f7c4b207cb3179f568a30a6ffc38f3670ac13b515b986bd939148a41db6c4650 613 kind=1 arity=65
 leaf fn 0 "\x02:name"
 leaf fn 1 "get"
-leaf fn 2 "cohost.shim/Charset--vs-shape"
-leaf fn 3 "lookup-value"
-leaf fn 4 "\x02:vs-lay-924302300"
-leaf fn 5 "vs.core/rt-struct-alloc-t"
-leaf fn 6 "vs.core/rt-struct-set-mut"
-leaf fn 7 "dissoc"
-leaf fn 8 "merge"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "cohost.shim/Charset"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.core/rt-typed-t"
+leaf fn 6 "dissoc"
+leaf fn 7 "merge"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

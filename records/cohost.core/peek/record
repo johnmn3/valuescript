@@ -3,7 +3,7 @@ name cohost.core/peek
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ef29db1a7ca6224942e6ddc58da9681f8c9971ce02c4e8124592011525cc3e0c 266
 module meta meta.wasm sha256:04f5d27d9de8e343a45280a83602adb2e6e09dab88528d12e636decdf94c1230 912 kind=0
-module fn fn.wasm sha256:2da23bcf04053adfb16e1ec81c21debdf2018935f7fb844dda58c4df54677bb1 1994 kind=1 arity=65
+module fn fn.wasm sha256:1918a4fb4fa57287b8739ed57fad3bff222c96ac67b93454a681f6e44658e7a2 2006 kind=1 arity=65
 leaf meta 0 "cohost.core/peek"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,7 @@ leaf fn 2 "map?"
 leaf fn 3 "\x02:cohost.memory/transient"
 leaf fn 4 "\x02:cohost/kind"
 leaf fn 5 "get"
-leaf fn 6 "identical?"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:memory/state"
 leaf fn 8 "deref"
 leaf fn 9 "\x02:sealed"
@@ -53,4 +53,4 @@ leaf fn 27 "\x02:root"
 leaf fn 28 "peek"
 inline cohost.shim/RT-peek
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

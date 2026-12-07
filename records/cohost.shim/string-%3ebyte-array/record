@@ -3,7 +3,7 @@ name cohost.shim/string->byte-array
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f8cc48987c303447ef184ff08c850ebc8e1b0599ca5fdf589bbe924dfab92293 231
 module meta meta.wasm sha256:13cbbc8156bd9a9118124e11294dca23a8886076f2d70b57576925b64d21cbd4 812 kind=0
-module fn fn.wasm sha256:ef9a79e22b27023d2a7c30cafa3f8144752f20b7bf3726e8933a07a859244b1f 1364 kind=1 arity=66
+module fn fn.wasm sha256:3f64db559da913ade257e46c7e3155ac5eb8eefdd22ee71be2a479b271a082b5 1360 kind=1 arity=66
 leaf meta 0 "cohost.shim/string->byte-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 16 "cohost.shim/encode-string-bytes"
 leaf fn 17 "mapv"
 inline cohost.shim/need-charset
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -4,10 +4,10 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:38a73aa8c164fdce33f631cbe3f7f965362950695a46b5256dfe6656e544dd1a 1021
 module meta meta.wasm sha256:bf82818f65146a0d779d5242099a2462009efed7cdb58ea5b926cc3dda02edce 490 kind=0
 module fn fn.wasm sha256:bb65c7a69ff4479a40c0384721160c61017981d7c0ac21af526842b01d98b698 397 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:9c3d977c4816af923ebf50b4935d39c8a1bb6f879f848cb28d62d3c8fddfee5e 2450 kind=1 arity=65
-module fn.2 fn.2.wasm sha256:ac53a8083c0d3c81dee040ad49ef7d171eda8d3ffebbcf44c717e1927588cd9c 2313 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:c6f88700290047562c7e2513ca93d80dd5ec03389cc33cbc37c23c5156f2beb5 1964 kind=1 arity=65
+module fn.2 fn.2.wasm sha256:abb6070146bd155dac25071ad487168b42870296e63a8cd8f545fce941130e73 2068 kind=1 arity=66
 module fn.3 fn.3.wasm sha256:73649a54930157e193e0d21dc3fb79fb552710ae808cc08951a769fe28e507a5 530 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:7ecbf473cbc7638ff766f3d406ee57f22e9bcc350ef6f7a2058676d668fcf598 2213 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:07ac5cd00d4daadfb45a5bf766680f15a6b91ba2c97a75571ce20fe224b07f64 1968 kind=1 arity=68
 leaf meta 0 "cohost.shim/new-String"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -100,4 +100,4 @@ leaf fn.4 27 "cohost.shim/decode-bytes"
 inline cohost.shim/array-kind
 inline cohost.shim/need-charset
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

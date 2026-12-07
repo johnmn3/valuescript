@@ -1,7 +1,6 @@
 clojure.core/first
 clojure.core/merge
 clojure.core/next
-clojure.core/nth
 clojure.core/seq
 cohost.io/utf8-encode
 cohost.shim/code-of
@@ -12,15 +11,11 @@ contains?
 list
 nth
 str
-vs.core/char-count
-vs.core/num-add
 vs.core/num-band
 vs.core/num-equals
 vs.core/num-le
-vs.core/num-lt
 vs.core/num-shr
 vs.core/prog-h-def-meta!
-vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

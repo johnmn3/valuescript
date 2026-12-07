@@ -1,7 +1,5 @@
 apply
-clojure.core/identical?
 clojure.core/merge
-clojure.core/not
 cohost.adapter/try-all
 cohost.atom/check-tier-value!
 cohost.atom/handle-swap!
@@ -10,6 +8,7 @@ cohost.atom/validate!
 deref
 get
 list
+vs.core/num-not-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

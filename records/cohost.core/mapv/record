@@ -3,7 +3,7 @@ name cohost.core/mapv
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:de9acec32a02f939a730f83ad5ca6172952c4f2d597f6fbdf8a07da1adb55e86 672
 module meta meta.wasm sha256:0f476d72aab570aad2a449cde54f8e1c19e40ef3172225d03a797674a5f1ac63 1202 kind=0
-module fn fn.wasm sha256:2fe1f80d27ef5c2a42008af95ca24bbc0181c9f1c787a71e0934ef8b4d0f0f5a 2723 kind=1 arity=66
+module fn fn.wasm sha256:8fab3c468591a23ba10cd79cbdba749e550591d9798377694490656e6f7e8353 2719 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:bd0f6c051ab3371495dc9945da521c5218db8eadf4ce342ac71e4ad8876dd8a2 602 kind=1 arity=67
 module fn.2 fn.2.wasm sha256:ef2812478077c822d330b9e67a1e46818d758525d468880a7e54f21229564d76 701 kind=1 arity=68
 leaf meta 0 "cohost.core/mapv"
@@ -77,4 +77,4 @@ leaf fn.2 3 "apply"
 inline cohost.core/persistent!
 inline cohost.core/transient
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

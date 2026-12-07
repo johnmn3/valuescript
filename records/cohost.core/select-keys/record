@@ -3,7 +3,7 @@ name cohost.core/select-keys
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c82ce0e85b3bdb0795a6503c53c8a1beb2eceb94876c0f7d22fbcf325afd5d16 367
 module meta meta.wasm sha256:fcd739564943e8f3d629b6384f208c2aa0125f1ca2e645f99fe6c110d018994b 875 kind=0
-module fn fn.wasm sha256:4c1f4de106b68f1c659516ac9f6261eaf2c04a802959a98a2f02ca2bd7af645e 3798 kind=1 arity=66
+module fn fn.wasm sha256:d5c7642e16d1eb6b5a1ed59e79b42fe75c90cab58dad918413a949bc217e510c 3810 kind=1 arity=66
 leaf meta 0 "cohost.core/select-keys"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -32,7 +32,7 @@ leaf fn 5 "map?"
 leaf fn 6 "\x02:cohost.memory/transient"
 leaf fn 7 "\x02:cohost/kind"
 leaf fn 8 "get"
-leaf fn 9 "identical?"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "\x02:memory/state"
 leaf fn 11 "deref"
 leaf fn 12 "\x02:sealed"
@@ -69,4 +69,4 @@ inline cohost.core/meta
 inline cohost.core/with-meta
 inline cohost.shim/RT-find
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

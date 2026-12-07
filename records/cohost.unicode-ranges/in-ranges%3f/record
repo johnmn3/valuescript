@@ -3,7 +3,7 @@ name cohost.unicode-ranges/in-ranges?
 source vendor/cohost/src/cohost/unicode_ranges.cljc
 span sha256:b6308783f6f7e84f3a597dc1d280bbe1c5a847ad080f0f6b4f3fdb48721fb778 353
 module meta meta.wasm sha256:3836e470cca09c08c38619a543366fd871c6db8051b27ed9ded3844f128c0368 877 kind=0
-module fn fn.wasm sha256:a2d744b0e22c18632f362395fa2247d88e960b2d42679c1dd1f73f0aeb36d50d 2440 kind=1 arity=66
+module fn fn.wasm sha256:11e80e8f686ab1a6f169ed18446c20db6a1dd2bed3d5b8f32a1756d660427b10 2436 kind=1 arity=66
 leaf meta 0 "cohost.unicode-ranges/in-ranges?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "vs.core/num-gt"
 leaf fn 8 "vs.core/num-inc"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

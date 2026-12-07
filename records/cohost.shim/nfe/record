@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:9e50443400fe488c800f79c480ed8b8482ad6411e14174576cf1b2b8579ce3a0 290
 module meta meta.wasm sha256:d672473bd874352c87388af4e49aebc7d9fb8930b30f7fa29bf20a6ab0389bae 799 kind=0
 module fn fn.wasm sha256:3fe5ba1047968205598a80ee9e46e85080c7b03b076d0cc73c29f5b122a96478 448 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:98091d9b01430a82d13fcffd3a18e71feb1aa224f38e9a20ec2d2696ddac92d9 990 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:380a0e6e9baa990f5315755d0e3d1e1f2bce86648d87293ec7dc7bb6f89b8858 986 kind=1 arity=66
 leaf meta 0 "cohost.shim/nfe"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn.1 5 " under radix "
 leaf fn.1 6 "str"
 leaf fn.1 7 "cohost.adapter/ex*"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

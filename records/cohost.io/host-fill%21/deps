@@ -1,4 +1,4 @@
-clojure.core/assoc
+assoc
 clojure.core/get
 clojure.core/merge
 clojure.core/seq-to-map-for-destructuring

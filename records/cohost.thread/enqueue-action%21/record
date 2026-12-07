@@ -3,7 +3,7 @@ name cohost.thread/enqueue-action!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:b1db10b5fec2b74134d2c7743524807004a65f45c8c209a503b92ad3dede5570 84
 module meta meta.wasm sha256:57d80e4d9346badc50a7dc858b144317f2dc3d508d10bca27fadfe9114aa71e1 815 kind=0
-module fn fn.wasm sha256:a7bbf77dbcf9bb3dcc0ee9e938ca6ffe289c2c1bbd38780daf737d783c030430 734 kind=1 arity=66
+module fn fn.wasm sha256:aa81f621ffe6c32c1b560c64f341472b54fab5683440522653f75adb7b20af71 684 kind=1 arity=66
 leaf meta 0 "cohost.thread/enqueue-action!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,6 +29,5 @@ leaf fn 5 "cohost.thread/q-conj"
 leaf fn 6 "make-fn-value"
 leaf fn 7 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 8 "cohost.thread/kick!"
-leaf fn 9 "lookup-value"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

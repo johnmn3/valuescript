@@ -1,0 +1,13 @@
+vs-record 1
+name clo-4df4cfdfba2d62e1
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:efda85936a0fb72bcd6987c070138c1b193e4df4f7825d3fb97a6272dfea7793 244
+module clo-4df4cfdfba2d62e1 clo-4df4cfdfba2d62e1.wasm sha256:78e9d3581efa57951fe54b7a320e0bc276dc5aaabfad05334e9b0dac989979b6 1077 kind=1 cid=clo-4df4cfdfba2d62e1 capc=1 argc=1 arity=66
+leaf clo-4df4cfdfba2d62e1 0 "nth"
+leaf clo-4df4cfdfba2d62e1 1 "vs.core/char-count"
+leaf clo-4df4cfdfba2d62e1 2 "vs.core/rt-lng-bits"
+leaf clo-4df4cfdfba2d62e1 3 "vs.core/num-sub"
+leaf clo-4df4cfdfba2d62e1 4 "vs.core/rt-text-subs2"
+leaf clo-4df4cfdfba2d62e1 5 "vs.core/num-equals"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

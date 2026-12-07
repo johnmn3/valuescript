@@ -3,7 +3,7 @@ name cohost.shim/exact
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3896feb74c471d74bd3fa28fc5e8c649ad448e816343993e77e1fbbd840ae142 135
 module meta meta.wasm sha256:6c0a5f08870bc7f336f2d502a1c559e68ebaff1b5a6630f324922a2df7129085 768 kind=0
-module fn fn.wasm sha256:04d4e9b14cf5e1bd588116eddf9c259fd48263ae17fb2e67c7b8f70e28596198 861 kind=1 arity=65
+module fn fn.wasm sha256:cb01243f8a32fa72c6631e41ef5589304fb8830d722438afdcb4048d12145d5b 857 kind=1 arity=65
 leaf meta 0 "cohost.shim/exact"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 6 "long overflow"
 leaf fn 7 "cohost.adapter/ex*"
 leaf fn 8 "throw-error"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

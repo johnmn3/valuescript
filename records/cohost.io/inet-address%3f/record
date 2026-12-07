@@ -3,7 +3,7 @@ name cohost.io/inet-address?
 source vendor/cohost/src/cohost/io.cljc
 span sha256:9a8846d7ba46704883f24f7665b49afc4b36b1afba91a44933b65908269f073a 75
 module meta meta.wasm sha256:250c4a92ab7ac10fe6c39a07906cb4c2da05606b8bc6b1b63a437faa5ce2d557 721 kind=0
-module fn fn.wasm sha256:cae2aafe3b7ada75e0bf226c778875b5d0965d57e04de42184208d77e208a5a4 614 kind=1 arity=65
+module fn fn.wasm sha256:2548928fd8e8d83d7c172c70d93c529a05e4af52dff781eb82fef9e9846cda9d 641 kind=1 arity=65
 leaf meta 0 "cohost.io/inet-address?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +21,6 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.io/inet-address"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

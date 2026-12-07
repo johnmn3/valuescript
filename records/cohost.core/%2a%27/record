@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:03f9aa1255c000a5a8f30952c087e1dcc451dabdc641baaf080fabe90371d535 365
 module meta meta.wasm sha256:44ac34fbc350d9f8d32f9d5b049c719b516ec6105a804f1b2e5033b5b38682b5 946 kind=0
 module fn fn.wasm sha256:29e4a54995ae37df536c067cc3cda952aa78e9430d31f8ab52644230c0ae34f4 393 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:5a1e0891ee60b80485e8633acf9399f4126779caf7a80b8532d1f6416d164474 2421 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:dc8a7c530e0c80680375d3e229397089767e5f72ebc6fe5cb85627e3d6ba41f2 2417 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:3606c72bb918a1e34bb306d6faa5dd132e0b8d2770f846c4d718281b9fcea45f 474 kind=1 arity=66
 leaf meta 0 "cohost.core/*'"
 leaf meta 1 "vs.core/rt-var-of"
@@ -65,4 +65,4 @@ leaf fn.1 32 "throw-error"
 leaf fn.2 0 "vs.core/num-mulp"
 inline cohost.core/cast
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

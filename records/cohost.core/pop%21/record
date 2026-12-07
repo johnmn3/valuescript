@@ -3,7 +3,7 @@ name cohost.core/pop!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:47e4cf87d007b419ba1d5d91bc149a9d2a85a8ee83f83996c264df14bd513ec9 264
 module meta meta.wasm sha256:5c831318e3cad71f387540952acbb4033e77ca3fa0c166f62ca17bbfb6195208 884 kind=0
-module fn fn.wasm sha256:98c08973df518b541f341547884f5e9af73db0bcf1d99635e90910eb6514f311 2503 kind=1 arity=65
+module fn fn.wasm sha256:48135c446291cb4528e591038fd741630722fa977a4b8fae81a06086ee79e69f 2499 kind=1 arity=65
 leaf meta 0 "cohost.core/pop!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ leaf fn 32 "cohost.adapter/ex*"
 leaf fn 33 "throw-error"
 inline cohost.core/cast$clojure_lang_ITransientVector
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

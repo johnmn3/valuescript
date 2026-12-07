@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:36f6e933ceefdc649aba1ab090ca39937a27e55dfad6e238bf47d53cb45a30eb 1193
 module meta meta.wasm sha256:f94d17e18dfe90b17d3f25d3a1dcc68e9af8e0c9384727564808ae32893eb231 1333 kind=0
 module fn fn.wasm sha256:5225f912c3dac27ba4a490efcbd60d2e64b23e0cbdea23f1b6b708b891d9921f 754 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:8bed918b6b7a74f96b4cfb66b3d95e5f725aa87430974716aeef55d874fadf86 3758 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:9461609545be59f51c584bea7b714ccefe16d6d64347f226e78600c1e726bba2 2938 kind=1 arity=66
 leaf meta 0 "cohost.core/sequence"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -41,29 +41,27 @@ leaf fn.1 6 "deref"
 leaf fn.1 7 "\x02:iterator?"
 leaf fn.1 8 "\x02:cohost.adapter/absent"
 leaf fn.1 9 "get"
-leaf fn.1 10 "identical?"
-leaf fn.1 11 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn.1 12 "vs.core/rt-kvmap-own"
-leaf fn.1 13 "ex-info"
-leaf fn.1 14 "throw-error"
-leaf fn.1 15 "contains?"
-leaf fn.1 16 "cohost: adapter provides no "
-leaf fn.1 17 "str"
-leaf fn.1 18 "\x02:capability"
-leaf fn.1 19 "boolean"
-leaf fn.1 20 "\x02:iterator"
-leaf fn.1 21 "seq"
-leaf fn.1 22 "atom"
-leaf fn.1 23 "cohost.adapter/Iter--vs-shape"
-leaf fn.1 24 "\x02:vs-lay--1027315336"
-leaf fn.1 25 "vs.core/rt-struct-alloc-t"
-leaf fn.1 26 "vs.core/rt-struct-set-mut"
-leaf fn.1 27 "cohost.shim/xform-seq"
-leaf fn.1 28 "cohost.shim/RT-chunkIteratorSeq"
-leaf fn.1 29 "list"
+leaf fn.1 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn.1 11 "vs.core/rt-kvmap-own"
+leaf fn.1 12 "ex-info"
+leaf fn.1 13 "throw-error"
+leaf fn.1 14 "contains?"
+leaf fn.1 15 "cohost: adapter provides no "
+leaf fn.1 16 "str"
+leaf fn.1 17 "\x02:capability"
+leaf fn.1 18 "boolean"
+leaf fn.1 19 "\x02:iterator"
+leaf fn.1 20 "seq"
+leaf fn.1 21 "atom"
+leaf fn.1 22 "\x02:vs-type"
+leaf fn.1 23 "\x02:state"
+leaf fn.1 24 "vs.core/rt-typed-t"
+leaf fn.1 25 "cohost.shim/xform-seq"
+leaf fn.1 26 "cohost.shim/RT-chunkIteratorSeq"
+leaf fn.1 27 "list"
 inline cohost.core/seq?
 inline cohost.shim/RT-iter
 inline cohost.shim/TransformerIterator-create
 inline cohost.shim/TransformerIterator-createMulti
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

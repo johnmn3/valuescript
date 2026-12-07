@@ -3,7 +3,7 @@ name cohost.adapter/re-source
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:e4441cad600ec5689ae1b4d691f542b73552c30dcb822a9ed3a8eebe6a7fa98e 43
 module meta meta.wasm sha256:78478e7c1f10f5c9516cfa6525fb26b7baa82672b03929678d431aad90eda00b 724 kind=0
-module fn fn.wasm sha256:cf8ce90c0895efdca79d97ef4de5df54b52fd6880c623ae8c484908afa985360 1476 kind=1 arity=65
+module fn fn.wasm sha256:945ced3070e27076ce37065cfe32214d882fead629175654d16892f71adff852 1247 kind=1 arity=65
 leaf meta 0 "cohost.adapter/re-source"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf fn 2 "deref"
 leaf fn 3 "\x02:re-source"
 leaf fn 4 "\x02:cohost.adapter/absent"
 leaf fn 5 "get"
-leaf fn 6 "identical?"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "ex-info"
@@ -34,4 +34,4 @@ leaf fn 13 "str"
 leaf fn 14 "\x02:capability"
 inline cohost.adapter/cap
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

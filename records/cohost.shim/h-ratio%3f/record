@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/h-ratio?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:541802b11b2c25f359212dc86e3cb7108d67bc19ccab37daf0a6fe24f5f212d9 50
-module value value.wasm sha256:65a83b9fb479526404e4be93929ff1926e7cfd87880b030f9cbed03ecbb27c78 1478 kind=2
+module value value.wasm sha256:23fa6afb3a2be13b22920bcaf8313fd7d9e036988ad8703ee67dd2997e6eaf9e 1249 kind=2
 module meta meta.wasm sha256:c4545dfd14544dca5372cff1b851416031e5f516449fa2df19d476f2fad58d85 688 kind=0
 leaf value 0 "cohost.shim/h-ratio?"
 leaf value 1 "cohost.adapter/installed"
@@ -11,7 +11,7 @@ leaf value 3 "deref"
 leaf value 4 "\x02:ratio?"
 leaf value 5 "\x02:cohost.adapter/absent"
 leaf value 6 "get"
-leaf value 7 "identical?"
+leaf value 7 "vs.core/num-equals"
 leaf value 8 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf value 9 "vs.core/rt-kvmap-own"
 leaf value 10 "ex-info"
@@ -35,4 +35,4 @@ leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 inline cohost.adapter/capability
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

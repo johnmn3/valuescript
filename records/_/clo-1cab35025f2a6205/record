@@ -6,4 +6,4 @@ module clo-1cab35025f2a6205 clo-1cab35025f2a6205.wasm sha256:3e0ff1f953e6230f53a
 leaf clo-1cab35025f2a6205 0 "clo-09a89ee2c1725e38"
 leaf clo-1cab35025f2a6205 1 "cohost.core/some"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

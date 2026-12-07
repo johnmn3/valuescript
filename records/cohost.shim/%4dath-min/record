@@ -3,7 +3,7 @@ name cohost.shim/Math-min
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8e0d99658a4fb3377e6649fa0073eb89eb97c13a34148d1cde32f43223997271 213
 module meta meta.wasm sha256:35207d3c175173497f3d0eb75f359e5f23c8883942511ad37b3a9391cf0a45ea 488 kind=0
-module fn fn.wasm sha256:a495eff94be2272d605ecc47dd971040fe1ccc424a32ffa32f6142ac75c157f3 2482 kind=1 arity=66
+module fn fn.wasm sha256:f8c30e95e7cad5c759fb8d5af14d7697d9a4c3f56c1c31ad26d7e714d09f07ff 2478 kind=1 arity=66
 leaf meta 0 "cohost.shim/Math-min"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -17,4 +17,4 @@ leaf fn 6 "vs.core/num-zero?"
 leaf fn 7 "vs.core/num-le"
 inline cohost.shim/neg-zero?
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

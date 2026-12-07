@@ -3,7 +3,7 @@ name cohost.core/persistent!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f601250612e31cd2749fd85aa6a5dc18c594a137599d8f9fead3a7b7d65009a9 352
 module meta meta.wasm sha256:ee74cbed424cda90fdf0f53fede197acb6194c45d09e663d9ac1a01f0fe757bb 968 kind=0
-module fn fn.wasm sha256:c587947ee65f0a0ca2abbf5e063d85f817c57b1d2c45bc18e2209e0c366ed2fd 2514 kind=1 arity=65
+module fn fn.wasm sha256:707bc4af3f5c2c82bfacc1661cc0af131059747f45dd056c9ac75a85f1e81d41 2510 kind=1 arity=65
 leaf meta 0 "cohost.core/persistent!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ leaf fn 32 "cohost.adapter/ex*"
 leaf fn 33 "throw-error"
 inline cohost.core/cast$clojure_lang_ITransientCollection
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

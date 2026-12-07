@@ -1,6 +1,5 @@
 apply
 clojure.core/merge
-clojure.core/str
 cohost.shim/char-str
 cohost.shim/cont-byte?
 cohost.shim/emit-cp!
@@ -11,6 +10,7 @@ list
 nil?
 not
 persistent!
+str
 transient
 vs.core/num-add
 vs.core/num-band

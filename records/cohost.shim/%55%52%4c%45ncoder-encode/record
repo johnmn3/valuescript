@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:f9ec82d4096b5006231f9f0809412e545d21985be451f6c52ee6f838393564e9 51
 module meta meta.wasm sha256:8eedd977bbb8fd17ec4a10c7ad102d37c38e0954d25f7685736123a758a78cca 497 kind=0
 module fn fn.wasm sha256:319249664535fd6d6cd4456223ba81c9edeeab5000d8e86aa539e061abab147d 471 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e9457940e78a491ee258bb3d3491e2a2598176fd4a5ca9a5a2f4bf9ccb362559 7886 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:96393c47ca8e27a1b5874313758bc714a204be9f9b9d156551b2d9d07ef86066 6386 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:6e7ea2013388748f070fa07c87175a399e5761b6066c38bc8ebcba0eb2de5aac 478 kind=1 arity=66
 module meta.1 meta.1.wasm sha256:8eedd977bbb8fd17ec4a10c7ad102d37c38e0954d25f7685736123a758a78cca 497 kind=0
 leaf meta 0 "cohost.shim/URLEncoder-encode"
@@ -41,20 +41,16 @@ leaf fn.1 25 "next"
 leaf fn.1 26 "+"
 leaf fn.1 27 "second"
 leaf fn.1 28 "cohost.shim/encode-string-bytes"
-leaf fn.1 29 "vs.core/rt-kvec?"
-leaf fn.1 30 "vs.core/char-count"
-leaf fn.1 31 "vs.core/rt-lng-bits"
-leaf fn.1 32 "nth"
-leaf fn.1 33 "%"
-leaf fn.1 34 "cohost.shim/hex-digits"
-leaf fn.1 35 "vs.core/num-bnot"
-leaf fn.1 36 "vs.core/num-inc"
-leaf fn.1 37 "vs.core/rt-text-subs3"
-leaf fn.1 38 "vs.core/num-add"
-leaf fn.1 39 "nnext"
+leaf fn.1 29 "%"
+leaf fn.1 30 "cohost.shim/hex-digits"
+leaf fn.1 31 "vs.core/num-bnot"
+leaf fn.1 32 "vs.core/rt-lng-bits"
+leaf fn.1 33 "vs.core/num-inc"
+leaf fn.1 34 "vs.core/rt-text-subs3"
+leaf fn.1 35 "nnext"
 leaf fn.2 0 "cohost.shim/url-encode"
 leaf meta.1 0 "cohost.shim/URLEncoder-encode"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "vs.core/prog-h-def-var!"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

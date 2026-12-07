@@ -3,7 +3,7 @@ name cohost.shim/io-class
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8c8e6fec4bca6fda2ed641c6a80bb7734731490d8075c5c6b2a55845bd53cc69 381
 module meta meta.wasm sha256:829790a31a7ec60572d168f469ae307014e504040e92c2472ab92580310faf78 1096 kind=0
-module fn fn.wasm sha256:e0dbf611054a5fd2da9e7ba19b3c21d26bccf408d781992e5c5f56c85699e762 2505 kind=1 arity=65
+module fn fn.wasm sha256:5a1a8cedb64c1d352d761c6d915046a22c3ed7b7d276e96c7a38f9a99c31bd9b 2501 kind=1 arity=65
 leaf meta 0 "cohost.shim/io-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ leaf fn 26 "\x01java.net.ServerSocket"
 leaf fn 27 "cohost.io/ServerSocketValue"
 inline cohost.io/dispatch-class
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

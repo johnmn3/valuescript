@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d355a7ef6ee24c65
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:449a00fa8cb1f07d6e738544307fae3e6c2c299b3ddf1fdf462f1992a253470b 133
+module clo-d355a7ef6ee24c65 clo-d355a7ef6ee24c65.wasm sha256:5118618bd842ade7c8ae6e572ddcae714378d71df5b89766d04ae0d4b41fe695 738 kind=1 cid=clo-d355a7ef6ee24c65 capc=0 argc=1 arity=65
+leaf clo-d355a7ef6ee24c65 0 "\x02:cohost.http/url"
+leaf clo-d355a7ef6ee24c65 1 "\x02:cohost/kind"
+leaf clo-d355a7ef6ee24c65 2 "get"
+leaf clo-d355a7ef6ee24c65 3 "vs.core/num-equals"
+leaf clo-d355a7ef6ee24c65 4 "\x02:host"
+leaf clo-d355a7ef6ee24c65 5 ""
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

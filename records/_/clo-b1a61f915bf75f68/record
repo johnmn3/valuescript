@@ -6,4 +6,4 @@ module clo-b1a61f915bf75f68 clo-b1a61f915bf75f68.wasm sha256:5c68d5eb4415e98f495
 leaf clo-b1a61f915bf75f68 0 "clo-a1c64150457fc503"
 leaf clo-b1a61f915bf75f68 1 "cohost.core/some"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

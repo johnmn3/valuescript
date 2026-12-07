@@ -1,12 +1,11 @@
-clojure.core/identical?
 clojure.core/merge
-clojure.core/not
 compare-and-set!
 deref
 get
 list
 update
 vs.core/num-inc
+vs.core/num-not-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

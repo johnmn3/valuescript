@@ -3,7 +3,7 @@ name cohost.shim/chunk-reduce
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e11e3f0788ca9fcf1b355a15aa65bf8708125c458118ba71dfe87db8752982a2 454
 module meta meta.wasm sha256:29595abde843b3b7807bacef6c80a4b14be58bd49ca8a8ab5750726668338d91 1069 kind=0
-module fn fn.wasm sha256:ba79a882dbf3a79ba2a053f16ee4f541222b6b669af217cc2984a1d3bfa12b21 1530 kind=1 arity=67
+module fn fn.wasm sha256:7e24fb4f0ba3802c22f8a0f729ca6bd6b18e6a74570f6c252c5ce3253197f579 1526 kind=1 arity=67
 leaf meta 0 "cohost.shim/chunk-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 2 "nth"
 leaf fn 3 "reduced?"
 leaf fn 4 "vs.core/num-inc"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name cohost.http/authority
 source vendor/cohost/src/cohost/http.cljc
 span sha256:a932251ad0b9c20ae52719dd20abf3e15061ac91d2057e33bdccf8ed3c9f1ee9 162
 module meta meta.wasm sha256:f16b93ce3ba8da45d03141c2739d3dcfd3f7ba843fb3d2d0f0e0345226b818ea 717 kind=0
-module fn fn.wasm sha256:2e5e0b9a3abddc35e476c7dd65cdbbdbbf030ce670ef5f1019a8441cc7558993 878 kind=1 arity=65
+module fn fn.wasm sha256:273de3a4d5bf5445777f79ed2278cd502516fb6e75b5d3a05557273c6884cc32 874 kind=1 arity=65
 leaf meta 0 "cohost.http/authority"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 5 "\x02:port"
 leaf fn 6 "vs.core/num-not-equals"
 leaf fn 7 ":"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

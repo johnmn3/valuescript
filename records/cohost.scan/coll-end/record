@@ -3,7 +3,7 @@ name cohost.scan/coll-end
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:6e94563b70ba43188bd91cc90768285cdfa7f49862e0bb54fc01aa9b21a20013 202
 module meta meta.wasm sha256:bcca29dca1b2b177e0734b5d38930ce4d860d8148b7e3fd7d52e8a262c22101d 812 kind=0
-module fn fn.wasm sha256:4fdacdb1fe046e685d0aef8b783756daaf0a5ee057f65249367b41846672e0a5 7149 kind=1 arity=67
+module fn fn.wasm sha256:1c059a49ba7377170e25f2d56dd6ed3477dad950d19efa6e4b871d1822ee996a 7091 kind=1 arity=67
 leaf meta 0 "cohost.scan/coll-end"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,7 +35,6 @@ leaf fn 10 "vs.core/num-inc"
 leaf fn 11 "\x04;"
 leaf fn 12 "vs.core/num-ge"
 leaf fn 13 "cohost.scan/form-end"
-leaf fn 14 "lookup-value"
 inline cohost.scan/skip-ws
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

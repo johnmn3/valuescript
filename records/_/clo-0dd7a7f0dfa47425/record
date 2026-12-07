@@ -2,9 +2,9 @@ vs-record 1
 name clo-0dd7a7f0dfa47425
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d71be43d8496892beeb05d9723a9764e2f4363c324592a24b5b890251041f3fe 155
-module clo-0dd7a7f0dfa47425 clo-0dd7a7f0dfa47425.wasm sha256:036de46e678f974a66c75978b60f852ce5b163a56d9990e631d84d211dd9d546 637 kind=1 cid=clo-0dd7a7f0dfa47425 capc=1 argc=1 arity=66
+module clo-0dd7a7f0dfa47425 clo-0dd7a7f0dfa47425.wasm sha256:3baf71b78824b344f7a7dea7aa2e1a7a79f21d741f2271d478897064280ccf72 633 kind=1 cid=clo-0dd7a7f0dfa47425 capc=1 argc=1 arity=66
 leaf clo-0dd7a7f0dfa47425 0 "some?"
 leaf clo-0dd7a7f0dfa47425 1 "vs.interop/type-of"
 leaf clo-0dd7a7f0dfa47425 2 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

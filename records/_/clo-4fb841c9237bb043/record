@@ -2,7 +2,7 @@ vs-record 1
 name clo-4fb841c9237bb043
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f3ea8ec61fd522c89758b5b47905c7672a286a2b2a90e579393fbc705419ce90 114
-module clo-4fb841c9237bb043 clo-4fb841c9237bb043.wasm sha256:03dbb0cc0a516cb34b081bc89ebfe7f15051ab1eb1d69920e631557cc2b78df0 3012 kind=1 cid=clo-4fb841c9237bb043 capc=0 argc=2 arity=66
+module clo-4fb841c9237bb043 clo-4fb841c9237bb043.wasm sha256:f155a313f41048df1a5f0606579b90b1e9c7cf0786736b8136c0028e5d3532c2 3008 kind=1 cid=clo-4fb841c9237bb043 capc=0 argc=2 arity=66
 leaf clo-4fb841c9237bb043 0 "map?"
 leaf clo-4fb841c9237bb043 1 "\x02:raw"
 leaf clo-4fb841c9237bb043 2 "get"
@@ -26,4 +26,4 @@ leaf clo-4fb841c9237bb043 19 "vs.core/rt-lng-bits"
 leaf clo-4fb841c9237bb043 20 "vs.core/num-dec"
 leaf clo-4fb841c9237bb043 21 "vs.core/num-inc"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

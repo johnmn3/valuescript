@@ -1,5 +1,4 @@
 clojure.core/merge
-clojure.core/update
 cohost.adapter/ex*
 cohost.io/state-of
 cohost.io/wait-brief!
@@ -7,6 +6,7 @@ deref
 get
 list
 nth
+update
 vs.core/char-count
 vs.core/num-inc
 vs.core/num-lt

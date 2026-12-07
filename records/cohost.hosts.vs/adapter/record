@@ -2,7 +2,7 @@ vs-record 1
 name cohost.hosts.vs/adapter
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
-module value value.wasm sha256:5c385abc3d0f5f96d766a38e31dccd7dc8038064f03ac6e3d275136f320855d6 4954 kind=2
+module value value.wasm sha256:8122cb566d9177ee70bc7c84757802d82825f6cf71d4a572186a660298ae12b6 4954 kind=2
 module meta meta.wasm sha256:cc74db9e434e0535c258043cef21ce80f174561b592f759648bc82edb7dc5d20 488 kind=0
 leaf value 0 "cohost.hosts.vs/adapter"
 leaf value 1 "\x02:name"
@@ -31,7 +31,7 @@ leaf value 23 "cohost.hosts.vs/resolve-core"
 leaf value 24 "\x02:macro-var?"
 leaf value 25 "cohost.hosts.vs/macro-var?"
 leaf value 26 "\x02:interned-var"
-leaf value 27 "clo-dedc83acce69fd02"
+leaf value 27 "clo-78adbfec7a9d0d66"
 leaf value 28 "\x02:ns-interns"
 leaf value 29 "clo-1b51616b9673a5ac"
 leaf value 30 "\x02:ns-public-names"
@@ -126,7 +126,7 @@ leaf value 118 "clo-bd42dfe907cb5d2e"
 leaf value 119 "\x02:re-find-at"
 leaf value 120 "cohost.hosts.vs/re-find-at"
 leaf value 121 "\x02:re-match-full"
-leaf value 122 "clo-bc5072a106c0bd63"
+leaf value 122 "clo-9f1c78e69babf08c"
 leaf value 123 "\x02:re-group-count"
 leaf value 124 "cohost.hosts.vs/re-group-count"
 leaf value 125 "\x02:edn-read-string"
@@ -141,4 +141,4 @@ leaf meta 0 "cohost.hosts.vs/adapter"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

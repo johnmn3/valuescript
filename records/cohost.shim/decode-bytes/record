@@ -3,7 +3,7 @@ name cohost.shim/decode-bytes
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:830474753de57fef51bb5137b45fc39f54c2d155204908c13e76134f06bac6ed 933
 module meta meta.wasm sha256:f7a572eee3f8d82615bbfed3e8a6c42ed17a344e04e5145da6cdc280be31e92f 941 kind=0
-module fn fn.wasm sha256:9cae90ea0abaadeca772dd805763971e313c3fb5fd0c1690716b139efe259536 5760 kind=1 arity=68
+module fn fn.wasm sha256:959e6e083d4036f14e6937f5791e08f8e94cfae5389db98cdc5918b208f51a76 5756 kind=1 arity=68
 leaf meta 0 "cohost.shim/decode-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ leaf fn 25 "vs.core/prog-h-throwable"
 leaf fn 26 "throw-error"
 inline cohost.shim/ubyte
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

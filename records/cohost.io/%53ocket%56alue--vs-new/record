@@ -3,11 +3,13 @@ name cohost.io/SocketValue--vs-new
 source vendor/cohost/src/cohost/io.cljc
 span sha256:e7925f5b9dd59adc2d1dc1c549df3deacc524c6d22156e35a5a6a6b8b029c7df 129
 order 1000000
-module fn fn.wasm sha256:7dbab7f3de6e17c983a2fe960b9945c542fb585a2d01cf9f9bd697f103c5f5a6 691 kind=1 arity=67
-leaf fn 0 "cohost.io/SocketValue--vs-shape"
-leaf fn 1 "lookup-value"
-leaf fn 2 "\x02:vs-lay--1630234044"
-leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-struct-set-mut"
+module fn fn.wasm sha256:5f8cb83999f3635d8a0a0e248c77512dd7858326ddfb6c0541cea09b791f2664 663 kind=1 arity=67
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.io/SocketValue"
+leaf fn 2 "\x02:kind"
+leaf fn 3 "\x02:state"
+leaf fn 4 "\x02:under"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

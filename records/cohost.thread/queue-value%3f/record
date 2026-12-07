@@ -3,7 +3,7 @@ name cohost.thread/queue-value?
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:f2a99db9defcba5a1756babc86e853ab6915b009f838894861ac7a70a5e8d271 68
 module meta meta.wasm sha256:c94f00c35367c05f62d62caf7045fd543e93e11962013e9b0e85f49b9fed5ae8 786 kind=0
-module fn fn.wasm sha256:50f1e88e5e743c12070b088fd58e7d10717cd81ccb0fe18e8d59ff676350e779 611 kind=1 arity=65
+module fn fn.wasm sha256:521f441a8de3c1e5caa5afc9ff806facfd99b4601b295bf7d203d4c040b6b67b 638 kind=1 arity=65
 leaf meta 0 "cohost.thread/queue-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,6 +23,6 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.thread/queue"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,7 +3,7 @@ name cohost.adapter/generic-index-of
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:ab2017dc1fd934d790d264447a8ea58807478e2bd87d9cdc17e0192f91f4a67d 206
 module meta meta.wasm sha256:203a333af9bd7648d1612da52044c05cb1886e598a5c0373a21e7d7f76f75f27 834 kind=0
-module fn fn.wasm sha256:aa47a231e89e14be8b509f6cbc19abdc721b1ca5a26ec8df4312220a7737cc76 2162 kind=1 arity=67
+module fn fn.wasm sha256:8d82617acb24fc32823e334ed6c5e364850488976d621b6ad82e4baac4f273f4 2158 kind=1 arity=67
 leaf meta 0 "cohost.adapter/generic-index-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 5 "vs.core/num-inc"
 leaf fn 6 "vs.core/num-max"
 leaf fn 7 "vs.core/num-gt"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

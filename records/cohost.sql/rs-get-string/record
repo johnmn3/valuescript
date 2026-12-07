@@ -3,7 +3,7 @@ name cohost.sql/rs-get-string
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:12d6a5bf86136b3bf97e13644777f65fdf3c167c79fc1149c067738cc4ee2e33 79
 module meta meta.wasm sha256:8a60b637a2fad4d017020b4f6da1bdbdfac2529531ca552dc973568409bb83c4 740 kind=0
-module fn fn.wasm sha256:e5b9d6054fc92e81f4e0734daab9bf93b9f33d1fea0d6521559c5e276ac1bbb5 3062 kind=1 arity=66
+module fn fn.wasm sha256:13b9bcfa92cefc9f50f5dbd5475e67f0bbd5bfcf4ec2837ae895191d4fedee54 3058 kind=1 arity=66
 leaf meta 0 "cohost.sql/rs-get-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 23 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 24 "vs.core/num-long"
 inline cohost.sql/rs-get
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

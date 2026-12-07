@@ -3,7 +3,7 @@ name cohost.io/append-text-slow!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:b4c6c9b819af7dc509c162bccebf1b2c60859d3deb3b2e6c0ede7448e0a3a67c 890
 module meta meta.wasm sha256:531632a59259793e3b927a9588ca6b58c9b2f34e09cc72749558333d57054960 805 kind=0
-module fn fn.wasm sha256:0cd3b7af6a0600a78052362c312262ae980162352cad46cb6aa3154cf00fc7bb 7880 kind=1 arity=66
+module fn fn.wasm sha256:f5aa9717a85e391144be55fb6e7b8129952979e65cc26e62a11ecc4d4b01c150 6913 kind=1 arity=66
 leaf meta 0 "cohost.io/append-text-slow!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,7 +32,7 @@ leaf fn 8 "cohost.adapter/ex*"
 leaf fn 9 "throw-error"
 leaf fn 10 "\x02:cohost.io/sink"
 leaf fn 11 "\x02:cohost/kind"
-leaf fn 12 "identical?"
+leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "update"
 leaf fn 14 "lookup-value"
 leaf fn 15 "\x02:buf"
@@ -66,16 +66,15 @@ leaf fn 42 "vs.core/num-ge"
 leaf fn 43 "vs.core/num-le"
 leaf fn 44 "vs.core/num-sub"
 leaf fn 45 "vs.core/num-add"
-leaf fn 46 "vs.core/rt-kvec?"
-leaf fn 47 "seq"
-leaf fn 48 "first"
-leaf fn 49 "\x02:bytes"
-leaf fn 50 "conj"
-leaf fn 51 "next"
-leaf fn 52 "\x02:text"
+leaf fn 46 "seq"
+leaf fn 47 "first"
+leaf fn 48 "\x02:bytes"
+leaf fn 49 "conj"
+leaf fn 50 "next"
+leaf fn 51 "\x02:text"
 inline cohost.adapter/io-write!
 inline cohost.io/append-bytes!
 inline cohost.io/utf8-encode
 inline cohost.io/writer-state-atom
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

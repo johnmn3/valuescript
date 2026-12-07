@@ -3,7 +3,7 @@ name cohost.shim/m-span
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:38026987f83b9ed130af154d44cebb16f4c7b8607b4f054f545da738015041b3 407
 module meta meta.wasm sha256:126a4a9e94bc5c35985917d256fdd0ba2b5cb97af576469744d81e28470fa04b 804 kind=0
-module fn fn.wasm sha256:81d361f9d2a5ce9a3a1482cf73fbe2e63ae39d4a2526f1d4281351f88822e707 2161 kind=1 arity=67
+module fn fn.wasm sha256:54c4e7fee78c1e87097357d15f84c3fa4cbacb6e07ee25925f890fe363cb385c 2157 kind=1 arity=67
 leaf meta 0 "cohost.shim/m-span"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ leaf fn 25 "cohost.shim/unsupported"
 inline cohost.shim/group-index
 inline cohost.shim/m-match
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-toURI
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9b722a820c6baa6664a09cd2f6ce04fdb6cc15ec1036564d1295537eee9b3b37 176
-module value value.wasm sha256:2c725e49647690fe21e0e2e274aff35c1713fd91e34c8c88d0e08aa0b9c53889 755 kind=2
+module value value.wasm sha256:f36387538ae7575ac8a3bb71260cbd088fd6bcc8942d34d15fb5d8c9978f18b1 727 kind=2
 module meta meta.wasm sha256:89dd6668bc79ae72c9e0cb9f4b3365644e063d7255d1a0688eb431eefdcd124b 483 kind=0
 leaf value 0 "cohost.shim/-toURI"
 leaf value 1 "toURI"
@@ -10,7 +10,7 @@ leaf value 2 "\x02:cohost.http/url"
 leaf value 3 "cohost.http/url->uri"
 leaf value 4 "make-fn-value"
 leaf value 5 "\x02:cohost.io/file"
-leaf value 6 "clo-dc8379e82ab1daa6"
+leaf value 6 "clo-38dbcd0d93e5a473"
 leaf value 7 "vs.core/rt-kvmap-own"
 leaf value 8 "cohost.shim/http-member"
 leaf value 9 "vs.core/rt-def-set!"
@@ -19,4 +19,4 @@ leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 inline cohost.io/file-path
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

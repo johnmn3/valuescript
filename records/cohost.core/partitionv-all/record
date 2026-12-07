@@ -5,7 +5,7 @@ span sha256:cb6badceb5fb66edd32d377d024475502a351ad86c7102e8751a8d5bd2fb517b 613
 module meta meta.wasm sha256:1dbd558f25181f70d123450be919bbaf27ec95d78da5be778d2b9682322136d7 975 kind=0
 module fn fn.wasm sha256:9f347bdc3fbda51d2282ebe9d7aeb9074dc1fc5e5f16d75c3016936cb4ca21fa 454 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:6e27fa5391230f730ae756c4721b461e379d20f96ffea4ef76914768c8e158b9 486 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:96fa58ba7513ad1d5462098d722bd866c40a5a7fe21fc9c9def8840437c7cd97 671 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:c3536743c7822de2fecc96fa570edda7cb004b81490c6d8d6084802ddc4f9c16 671 kind=1 arity=67
 leaf meta 0 "cohost.core/partitionv-all"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,6 +29,6 @@ leaf fn 0 "cohost.core/partition-all"
 leaf fn.1 0 "cohost.core/partitionv-all"
 leaf fn.2 0 "cohost.shim/new-LazySeq"
 leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "clo-5a60d89366c28044"
+leaf fn.2 2 "clo-0a83b8bd0252a353"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -3,9 +3,9 @@ name cohost.shim/file-url-string
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7a7ae631668674fa2676d57d91c00c02b2a30a21fcf9f5e136a41c32d59125c4 297
 module meta meta.wasm sha256:20a7e3be11b111a68724c382644460753cf36e2ff90a0f9c84884086aaa21678 974 kind=0
-module value value.wasm sha256:340aa06520f93aee886d2bd8ee5f35d7080fc103691b5a6577eeddd70770133b 522 kind=2
+module value value.wasm sha256:ca0c2703c3c1b70e69dea296fc36a427666e80d22769724bf81d10e514a6177a 479 kind=2
 module meta.1 meta.1.wasm sha256:7fbbdddb9c796c6064a68c754840ad9733f1159a7886f50fac2d927931f8561e 706 kind=0
-module fn fn.wasm sha256:73e69233a3dabb8cde1c940755e66959f84d2159ae8fdc4041de0dc4ddeda461 760 kind=1 arity=65
+module fn fn.wasm sha256:b299336e1b9aab45a5f26e3bad6e28bbf624752c77635c6b960242f65a3af573 756 kind=1 arity=65
 leaf meta 0 "cohost.shim/file-url-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.shim/file-url-string"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.shim/file-url-string"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -47,4 +45,4 @@ leaf fn 5 "/"
 leaf fn 6 ""
 leaf fn 7 "str"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

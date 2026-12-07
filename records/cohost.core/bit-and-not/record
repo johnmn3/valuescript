@@ -3,7 +3,7 @@ name cohost.core/bit-and-not
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:7878bf235ea5adc5b77b47987a047847ec8e13dda7439e3ba99800eef77cef00 295
 module meta meta.wasm sha256:1bbfd66e7d462b56b1c991c7fe5a160614e8c4be93fe8dad9be2f798e3d87a02 930 kind=0
-module fn fn.wasm sha256:1f4570a5af1f4dd0bc64580c58edf20459867e38d7d0def3ee09812ee916934b 888 kind=1 arity=66
+module fn fn.wasm sha256:92b73448221db0b049b0cd2d437215e84e028dc8681e0727e12a301b5911030a 884 kind=1 arity=66
 leaf meta 0 "cohost.core/bit-and-not"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

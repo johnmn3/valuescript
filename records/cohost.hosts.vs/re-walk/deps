@@ -1,8 +1,6 @@
-clojure.core/conj!
 clojure.core/merge
-clojure.core/persistent!
-clojure.core/transient
 clojure.string/split
+conj
 first
 list
 nil?
@@ -19,6 +17,7 @@ vs.core/num-zero?
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-supersede
 vs.core/rt-text-subs2
 vs.core/rt-var-of-fn
 vs.macros/and-core

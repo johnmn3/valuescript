@@ -3,7 +3,7 @@ name cohost.shim/-lookingAt
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:371244af93b939cffddbf4f83a48af13aca60110e3d282c668892adedb900009 227
 module meta meta.wasm sha256:e0a9280812b39c96be9ea69846610e2edb320e775c0104d7b7f49656722600b4 490 kind=0
-module fn fn.wasm sha256:a038c363e35e73ddd74874edc05c93936068e2d0f7565866ef24c957962d96db 1216 kind=1 arity=65
+module fn fn.wasm sha256:710b976d13942ed44af2452504ab703cfb5f87818eacf0314b75d066fbbb33c3 1212 kind=1 arity=65
 leaf meta 0 "cohost.shim/-lookingAt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -26,4 +26,4 @@ leaf fn 15 "\x02:m"
 leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 17 "boolean"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

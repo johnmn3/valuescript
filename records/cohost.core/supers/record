@@ -3,7 +3,7 @@ name cohost.core/supers
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:053d9c78d5e7c01c543206b34a3515a025986be4989d1015666560f2dec3db39 234
 module meta meta.wasm sha256:d8349ec099fca4c70060becca49eeeaa112bab05653e74b36cac712ec4a2b488 818 kind=0
-module fn fn.wasm sha256:08d0f2e5a986335ad813727e90c7a16c9e5667b7e5b126b8b6c05a4bf2f535ca 2311 kind=1 arity=65
+module fn fn.wasm sha256:b7075054d205503615c9f80778698094ef9c74813635e28b1a116116246e9c53 2307 kind=1 arity=65
 leaf meta 0 "cohost.core/supers"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ leaf fn 28 "cohost.core/seq"
 inline cohost.core/not-empty
 inline cohost.shim/class-supers
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

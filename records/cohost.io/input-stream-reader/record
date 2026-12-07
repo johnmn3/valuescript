@@ -3,7 +3,7 @@ name cohost.io/input-stream-reader
 source vendor/cohost/src/cohost/io.cljc
 span sha256:d60feca193d93ec385619e1a0d71f15fe2c0746cf5efb64f1d073e19f81cba94 282
 module meta meta.wasm sha256:6be1c21efc11d3755530d7f7bc0fdefaf97873010f29bd1d19b973cc12bdb675 916 kind=0
-module fn fn.wasm sha256:26f2227f8725b2df441841256e0b08611841c4512502a0b5a565610114120d85 3000 kind=1 arity=65
+module fn fn.wasm sha256:bbf7aa18e32096d1135bcda76a3ef1272f6b83448d75b6706574ee3feb8de36b 2996 kind=1 arity=65
 leaf meta 0 "cohost.io/input-stream-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,4 +63,4 @@ inline cohost.io/reader-over-text
 inline cohost.io/socket-reader
 inline cohost.io/stream-text
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

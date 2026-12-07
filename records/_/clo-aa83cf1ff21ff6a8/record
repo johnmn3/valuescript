@@ -2,7 +2,7 @@ vs-record 1
 name clo-aa83cf1ff21ff6a8
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3bcac816c18b6f0c3d1c6661fe637947316712ca864500676c3ed4a3446547d4 605
-module clo-aa83cf1ff21ff6a8 clo-aa83cf1ff21ff6a8.wasm sha256:fcb380aa1731619ba9fce5cae3318aeebe299649a99700e7a29b9bb1b90cce44 2326 kind=1 cid=clo-aa83cf1ff21ff6a8 capc=1 argc=1 arity=66
+module clo-aa83cf1ff21ff6a8 clo-aa83cf1ff21ff6a8.wasm sha256:bfd7ea39e6fe3a936f3c08d4d356b227b7daddcc11a17bb863eeb70c2a076b48 2338 kind=1 cid=clo-aa83cf1ff21ff6a8 capc=1 argc=1 arity=66
 leaf clo-aa83cf1ff21ff6a8 0 "\x02:ancestors"
 leaf clo-aa83cf1ff21ff6a8 1 "get"
 leaf clo-aa83cf1ff21ff6a8 2 "cohost.shim/h-sorted?"
@@ -10,7 +10,7 @@ leaf clo-aa83cf1ff21ff6a8 3 "lookup-value"
 leaf clo-aa83cf1ff21ff6a8 4 "map?"
 leaf clo-aa83cf1ff21ff6a8 5 "\x02:cohost.memory/transient"
 leaf clo-aa83cf1ff21ff6a8 6 "\x02:cohost/kind"
-leaf clo-aa83cf1ff21ff6a8 7 "identical?"
+leaf clo-aa83cf1ff21ff6a8 7 "vs.core/num-equals"
 leaf clo-aa83cf1ff21ff6a8 8 "cohost.memory/t-get"
 leaf clo-aa83cf1ff21ff6a8 9 "cohost.memory/hosting"
 leaf clo-aa83cf1ff21ff6a8 10 "deref"
@@ -29,4 +29,4 @@ leaf clo-aa83cf1ff21ff6a8 22 "vs.core/num-integer?"
 leaf clo-aa83cf1ff21ff6a8 23 "\x02:ops"
 leaf clo-aa83cf1ff21ff6a8 24 "\x02:get"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

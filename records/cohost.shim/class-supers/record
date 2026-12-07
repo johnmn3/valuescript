@@ -3,7 +3,7 @@ name cohost.shim/class-supers
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5efd3a9e82581728e25795e7c033defaa2ee901af8fcf7297060ebb24ce71727 59
 module meta meta.wasm sha256:b4e929f2425231710d69b910b74b52ca39d5f4aa3f05e586e4cf94b984105153 723 kind=0
-module fn fn.wasm sha256:e778d69ef94212ea728ace00ac5e045b4d2b18398fb5b8bff72833e7f9e83c10 2039 kind=1 arity=65
+module fn fn.wasm sha256:28979edbb652e10634c38b8966d7cd8ec286c63cdef9d37abaf2b58e82667b55 2035 kind=1 arity=65
 leaf meta 0 "cohost.shim/class-supers"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 26 "vs.core/rt-setof-own"
 inline cohost.shim/canon
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

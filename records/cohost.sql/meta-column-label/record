@@ -3,7 +3,7 @@ name cohost.sql/meta-column-label
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:307fe88568c852a6c1046b8fa099dde3d5a2885ce1b8c7b6eb837fdfa318cc5d 61
 module meta meta.wasm sha256:5bd4970ec2d259a13659b81b4a42155963a5d7ed14a27d2ba2e939c66b4a054c 747 kind=0
-module fn fn.wasm sha256:40db8a0bbe7fdff5505be8ab2f049eca6d277eeca737babdefc1fc276eba1be7 846 kind=1 arity=66
+module fn fn.wasm sha256:b0d83b15ef60f4b953c812d16aea99f237bc4016a2eb317c2e288f839300f5a7 842 kind=1 arity=66
 leaf meta 0 "cohost.sql/meta-column-label"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-dec"
 leaf fn 5 "nth"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

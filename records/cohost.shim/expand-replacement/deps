@@ -1,12 +1,10 @@
 apply
-clojure.core/conj!
 clojure.core/merge
 clojure.core/nth
-clojure.core/persistent!
-clojure.core/transient
 cohost.adapter/ex*
 cohost.shim/ascii-alnum?
 cohost.shim/digit
+conj
 first
 get
 list

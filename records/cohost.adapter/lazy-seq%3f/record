@@ -3,7 +3,7 @@ name cohost.adapter/lazy-seq?
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:875dc1940a73bace4f4d4c05907be24f2663d43139c532e8815528b53692baa6 41
 module meta meta.wasm sha256:2b971f1976d6d5b109143e772954cb3af9c8e0afdeb7a7626192e4a38123be71 723 kind=0
-module fn fn.wasm sha256:091d3f07b37ff1f15d9754e878b73a24ee5b3633c8c01d39dbb90322915115f0 1476 kind=1 arity=65
+module fn fn.wasm sha256:3f3c7721506d98eca8b2afacb7559e9414251956f2c50e8d6c2b3dc05942354a 1247 kind=1 arity=65
 leaf meta 0 "cohost.adapter/lazy-seq?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,7 @@ leaf fn 2 "deref"
 leaf fn 3 "\x02:lazy-seq?"
 leaf fn 4 "\x02:cohost.adapter/absent"
 leaf fn 5 "get"
-leaf fn 6 "identical?"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "ex-info"
@@ -34,4 +34,4 @@ leaf fn 13 "str"
 leaf fn 14 "\x02:capability"
 inline cohost.adapter/cap
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

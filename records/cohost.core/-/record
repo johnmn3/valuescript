@@ -3,7 +3,7 @@ name cohost.core/-
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:eaa3838a7b9e17dd259bac4124786cc4d5976f4a7bc6c779614dca15cb6d309a 442
 module meta meta.wasm sha256:760a962c86a9677275f258186ef5c9eb065870586c3b24c67cfa6b9d38ee6f78 1047 kind=0
-module fn fn.wasm sha256:d2f252ef449a5ed5aa654b75aba9b2590f2fd96be08ee175f921af637556a32f 452 kind=1 arity=65
+module fn fn.wasm sha256:925d35f81f7a15340d2ddbbbd10895c21c601b5cc9af277b511c94b23913f7e5 448 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:ba78cb471c7ab41a07b1b0087e1622dbba302c92f068008ac073f76fbb862b28 483 kind=1 arity=66
 leaf meta 0 "cohost.core/-"
 leaf meta 1 "vs.core/rt-var-of"
@@ -33,4 +33,4 @@ leaf fn 0 "vs.core/num-sub"
 leaf fn.1 0 "cohost.shim/Numbers-minus"
 inline cohost.shim/Numbers-minus
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

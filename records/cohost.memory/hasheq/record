@@ -3,7 +3,7 @@ name cohost.memory/hasheq
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:991d5205780add5f8c551a520ad32b4bda37052bc32bc0b49e0f73ab9bddd222 263
 module meta meta.wasm sha256:5ce7ce9389db64904cff8da150359f3835fff6f09a17cfaacc41db5e803a6b87 977 kind=0
-module fn fn.wasm sha256:8caa057a0c7f46807efb3cdef263d929cac3a3d62483c7b273258553668e5980 524 kind=1 arity=65
+module fn fn.wasm sha256:b02cb85d607b6f1ff9f5659ac42360a0cd44f1ee27dfb6fa166f243b78ab092a 474 kind=1 arity=65
 leaf meta 0 "cohost.memory/hasheq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,6 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.memory/canonical-form-of"
-leaf fn 1 "lookup-value"
-leaf fn 2 "hash"
+leaf fn 1 "hash"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

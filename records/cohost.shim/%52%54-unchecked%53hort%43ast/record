@@ -3,7 +3,7 @@ name cohost.shim/RT-uncheckedShortCast
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:27ae598a6ddd50447386a0327d430e8bd12fbd23f89779cd02c0bf5558b7a59a 132
 module meta meta.wasm sha256:be60cd842caaf7085edecc4ce93128fe966f4dd69f49895d44fc5e4958f35c6c 501 kind=0
-module fn fn.wasm sha256:066d25ea1a230f2e7c3de4d0b55eee5a5fda1e73279ec37c67886a1c34d1ffd4 2223 kind=1 arity=65
+module fn fn.wasm sha256:709d01f40802507acfbd6f4e3d78dff06e38aa1550bb774940f3aa159c64d236 2219 kind=1 arity=65
 leaf meta 0 "cohost.shim/RT-uncheckedShortCast"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -28,4 +28,4 @@ inline cohost.shim/char-cce
 inline cohost.shim/int-bits
 inline cohost.shim/wrap32
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

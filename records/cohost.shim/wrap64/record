@@ -3,7 +3,7 @@ name cohost.shim/wrap64
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9142ea919c187efad158f338fd3f0bbc2ec21feab9219d098ba97d2d06350434 160
 module meta meta.wasm sha256:d44faa7aabd373047ddb072b25b9668e17678efbca2c980cee2299837d75d018 770 kind=0
-module fn fn.wasm sha256:e1e919ba933b88d25df0eeb43f15fb2d9159246450599a0c890df0490a48dc58 808 kind=1 arity=65
+module fn fn.wasm sha256:81ea23ea52cf55c98130f24157d7877adb401cbfbee6d9114fec2028b8bad025 804 kind=1 arity=65
 leaf meta 0 "cohost.shim/wrap64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 5 "vs.core/num-div"
 leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.core/num-sub"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

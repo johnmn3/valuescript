@@ -3,7 +3,7 @@ name cohost.thread/thread-alive?
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:03a7d465b35b358e82ab2eee1dc16a3a4ce19fd4fedab0f4b423551fa42fe1f0 49
 module meta meta.wasm sha256:7be520685fea4ebf274ca536be3806333754e29792d755e57277a0fd5a5bc7b6 729 kind=0
-module fn fn.wasm sha256:c51d94b4be9fa0c45f1612a3d75c4b0b102bda50d7671bc456652bb74448a876 499 kind=1 arity=65
+module fn fn.wasm sha256:96135576e6700c396f5d2a4368ddf3760b4ca20c64c28985445d3bada014f2d1 525 kind=1 arity=65
 leaf meta 0 "cohost.thread/thread-alive?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,6 +21,6 @@ leaf fn 0 "\x02:running"
 leaf fn 1 "\x02:state"
 leaf fn 2 "get"
 leaf fn 3 "deref"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -2,7 +2,7 @@ vs-record 1
 name clo-7aa914e7ef83ca37
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7dd6ef1f7d0da77e0326c07b11500f4519bdd8d88bdddff50433031dd611cb7f 101
-module clo-7aa914e7ef83ca37 clo-7aa914e7ef83ca37.wasm sha256:441c432f66b33a3019e4c548ee37dafd52ead2a64a4ed1906238d0c2b3de5248 2628 kind=1 cid=clo-7aa914e7ef83ca37 capc=0 argc=3 arity=67
+module clo-7aa914e7ef83ca37 clo-7aa914e7ef83ca37.wasm sha256:1f8f96aba1f4d50e81bd9e099ab97b2f48322a0e53cb3813782f32af13080b8c 2624 kind=1 cid=clo-7aa914e7ef83ca37 capc=0 argc=3 arity=67
 leaf clo-7aa914e7ef83ca37 0 "\x02:state"
 leaf clo-7aa914e7ef83ca37 1 "get"
 leaf clo-7aa914e7ef83ca37 2 "deref"
@@ -29,4 +29,4 @@ leaf clo-7aa914e7ef83ca37 22 "\x02:was-null?"
 leaf clo-7aa914e7ef83ca37 23 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-7aa914e7ef83ca37 24 "vs.core/num-long"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

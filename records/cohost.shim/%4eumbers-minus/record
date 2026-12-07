@@ -3,12 +3,12 @@ name cohost.shim/Numbers-minus
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:732bf9e37f86be49cc2c2ce9d77708d00a5d374252a6b4f14e4d45b975f50548 129
 module meta meta.wasm sha256:57ec51fcf49d1712f9fe45805726de8420410e098a336372bcd90909e1550341 493 kind=0
-module fn fn.wasm sha256:d2f252ef449a5ed5aa654b75aba9b2590f2fd96be08ee175f921af637556a32f 452 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e544618f2ded21f8592b0095afa2b73fbf3178da8b3a885a3382f0ee133dc2f6 481 kind=1 arity=66
+module fn fn.wasm sha256:925d35f81f7a15340d2ddbbbd10895c21c601b5cc9af277b511c94b23913f7e5 448 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:522e72bf9c5380de95bf19738c48d7e84922c0dce7567388f542b48d41b77853 477 kind=1 arity=66
 leaf meta 0 "cohost.shim/Numbers-minus"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "vs.core/num-sub"
 leaf fn.1 0 "vs.core/num-sub"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

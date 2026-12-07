@@ -3,7 +3,7 @@ name cohost.core/with-redefs-fn
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c193973e2d1124dbb9cc853c4e90e5a2cd1207b1c00a0a51d6461952469f3bb0 1459
 module meta meta.wasm sha256:9374370452a9e384692712cf1c595c44e6005ee31bedb2c2da59edef03daec8e 1135 kind=0
-module fn fn.wasm sha256:9d5e2153e37e50376bd00c1b60ecace4b0be3befdec430bc6c03dd1a57deb0ce 3504 kind=1 arity=66
+module fn fn.wasm sha256:eedb95d6dcb5779bd1a355d188f4c3f5576b380939fa24673c9c6d41d717a517 3500 kind=1 arity=66
 leaf meta 0 "cohost.core/with-redefs-fn"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,7 @@ leaf meta 14 "\x02:added"
 leaf meta 15 "1.3"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-873e91a54b9b3932"
+leaf fn 0 "clo-c3245a895c0cde49"
 leaf fn 1 "identity"
 leaf fn 2 "cohost.shim/RT-keys"
 leaf fn 3 "lookup-value"
@@ -73,4 +73,4 @@ leaf fn 47 "try-runtime"
 inline cohost.core/keys
 inline cohost.core/zipmap
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

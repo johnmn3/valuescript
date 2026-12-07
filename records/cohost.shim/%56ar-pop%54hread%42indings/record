@@ -3,16 +3,14 @@ name cohost.shim/Var-popThreadBindings
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7d8af4dc7303bb5df181f9d7b6fe9f94be8555c83f1956f41f2ea8b821ba99df 94
 module meta meta.wasm sha256:b12182e8ac179c814f19e2ca08a1ed09fecfe477b21b594ce40b8d61316c6eae 501 kind=0
-module value value.wasm sha256:da7542b61085ad12c9f75a73a5bf1288a058b355e72d6ebde80a338c274dd7b8 528 kind=2
+module value value.wasm sha256:d40c07c3fc47d4b33bd16c5885ee3c12ad9b4f296e41ba6f0c515b2205c1e857 485 kind=2
 module meta.1 meta.1.wasm sha256:4865f31fbf1046574782127a2762bd5e71ae9e54a449f1724a373e86d0785625 718 kind=0
-module fn fn.wasm sha256:d9b176c0c93e1a6694975040f6a9e3c8bfb04ee6b7ae86379b102cfb83ff34f4 1514 kind=1 arity=64
+module fn fn.wasm sha256:ce30d7c2c5dcbc355c04eb4913de61a089e8b5e71be5d63ddb396929b21557da 1285 kind=1 arity=64
 leaf meta 0 "cohost.shim/Var-popThreadBindings"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf value 0 "cohost.shim/Var-popThreadBindings"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.shim/Var-popThreadBindings"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -31,7 +29,7 @@ leaf fn 2 "deref"
 leaf fn 3 "\x02:pop-thread-bindings!"
 leaf fn 4 "\x02:cohost.adapter/absent"
 leaf fn 5 "get"
-leaf fn 6 "identical?"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "ex-info"
@@ -43,4 +41,4 @@ leaf fn 14 "\x02:capability"
 leaf fn 15 "cohost.shim/unmap-dead-locals!"
 inline cohost.adapter/pop-thread-bindings!
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

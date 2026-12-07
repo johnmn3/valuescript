@@ -3,7 +3,7 @@ name cohost.http/last-slash
 source vendor/cohost/src/cohost/http.cljc
 span sha256:c9ec2435c304125cf203a3083bd7c1ce1986534aab84349f48726f0800c38f8b 119
 module meta meta.wasm sha256:2e590a60228d3bdb01fe30b52ed2e1665b83f5d3cb0107f90bfd68ca7bcdff8c 778 kind=0
-module fn fn.wasm sha256:201b15aed01a5950e30f443953823edb2d11c0991d1eea0df6db4fe8b6cb639e 1138 kind=1 arity=65
+module fn fn.wasm sha256:83adb8b9db5f2054be4d2f41214d3c636fc19f80da7cf4a086d5d99f180d6ada 1134 kind=1 arity=65
 leaf meta 0 "cohost.http/last-slash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "vs.core/num-inc"
 leaf fn 5 "vs.core/rt-text-subs3"
 leaf fn 6 "vs.core/num-equals"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

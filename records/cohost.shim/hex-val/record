@@ -3,8 +3,8 @@ name cohost.shim/hex-val
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:72925ff7272c0686c414047727ec05c1e636ff961a38d5232a1342626d8b8950 195
 module meta meta.wasm sha256:5147e6a7d659f0fc9deb60f921027fec0b2ed73d15ae05ab787dc2b01cb04f55 772 kind=0
-module fn fn.wasm sha256:e5ad65e3d222f85c2ebad4b5a09849326da251c92f8cb16136e063aab14bdae0 1339 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e5ad65e3d222f85c2ebad4b5a09849326da251c92f8cb16136e063aab14bdae0 1339 kind=1 arity=65
+module fn fn.wasm sha256:7e0a477a29e34cd4e3a280af6df83b75993b5998cf779feb2694dc0dc5c9e92c 1335 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7e0a477a29e34cd4e3a280af6df83b75993b5998cf779feb2694dc0dc5c9e92c 1335 kind=1 arity=65
 module meta.1 meta.1.wasm sha256:fadeba76791ee1f648aa39c3fda13230df9bbb4bbd65d790049d91d10e4791c1 773 kind=0
 leaf meta 0 "cohost.shim/hex-val"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -50,4 +50,4 @@ leaf meta.1 13 "merge"
 leaf meta.1 14 "vs.core/prog-h-def-meta!"
 inline cohost.shim/code-of
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

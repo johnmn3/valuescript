@@ -1,0 +1,8 @@
+vs-record 1
+name clo-3c53d21e32cea20f
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:5cb8230af5ebee423fe276ce1518c5de0c9e0003a6cba7a55f71c65a04b3c070 399
+module clo-3c53d21e32cea20f clo-3c53d21e32cea20f.wasm sha256:4c73309dbff4912a9ed0cfe97111b750b1d1d7e0445557ba4d082673495f176b 449 kind=1 cid=clo-3c53d21e32cea20f capc=1 argc=0 arity=65
+leaf clo-3c53d21e32cea20f 0 "clo-ed952cdfc80d86d0"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

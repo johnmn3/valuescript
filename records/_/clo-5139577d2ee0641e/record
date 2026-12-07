@@ -2,7 +2,7 @@ vs-record 1
 name clo-5139577d2ee0641e
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:13be81fe9c6f00c4bb0ba9c157a9641d4b82e8b582292a67be296b1cb4eb8bf2 1103
-module clo-5139577d2ee0641e clo-5139577d2ee0641e.wasm sha256:38f2bf587db5bc8cbc7c9e9c22cd4e9b6dc18891818bab2bacc87a0925885c9e 3387 kind=1 cid=clo-5139577d2ee0641e capc=1 argc=1 arity=66
+module clo-5139577d2ee0641e clo-5139577d2ee0641e.wasm sha256:f148ea1ec31eb4ae96d1cd800bca43ee489396d0d33821c01d649a91100c2a39 3383 kind=1 cid=clo-5139577d2ee0641e capc=1 argc=1 arity=66
 leaf clo-5139577d2ee0641e 0 "vs.core/char-count"
 leaf clo-5139577d2ee0641e 1 "vs.core/rt-lng-bits"
 leaf clo-5139577d2ee0641e 2 "nth"
@@ -18,4 +18,4 @@ leaf clo-5139577d2ee0641e 11 "\x04;"
 leaf clo-5139577d2ee0641e 12 "cohost.scan/form-end"
 leaf clo-5139577d2ee0641e 13 "vs.core/num-ge"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

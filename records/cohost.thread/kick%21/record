@@ -3,9 +3,9 @@ name cohost.thread/kick!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:c83ef23cd1b82719c59edf95d68482c5a0bad54fd1dfcac54ba8dc033b482079 334
 module meta meta.wasm sha256:fa1c2a46a35fb85e25a4fe457983867dadb0f6eef5d1ca4bfdc7c8799196cad4 773 kind=0
-module value value.wasm sha256:d7cd17e1c722e0696c2743211ea2a3728461420e3f70d93b3776a33fbb74ad40 514 kind=2
+module value value.wasm sha256:7c75aa846a313edb00c6ae2ba902a9ee0a4f93e6e0e931a96f840a739ca5a60f 471 kind=2
 module meta.1 meta.1.wasm sha256:aeefeb4d13ab26e1b8ee4c4f215623b03281fbf2c42cd845728f502a8592f897 690 kind=0
-module fn fn.wasm sha256:fefd858da8bb5c8585f321978efe2414fd995dc28564eac8cf06f4db4f46dd67 4468 kind=1 arity=65
+module fn fn.wasm sha256:f04c3a82e179f7dd5858ba44fc4c83fb7cf47b67013a6a4547a77fbc9d3266b5 3749 kind=1 arity=65
 leaf meta 0 "cohost.thread/kick!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,9 +22,7 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "cohost.thread/kick!"
-leaf value 1 "vs.core/rt-var-of-fn"
-leaf value 2 "vs.core/rt-var-root"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "cohost.thread/kick!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -51,7 +49,7 @@ leaf fn 10 "\x02:queue"
 leaf fn 11 "map?"
 leaf fn 12 "\x02:cohost.thread/queue"
 leaf fn 13 "\x02:cohost/kind"
-leaf fn 14 "identical?"
+leaf fn 14 "vs.core/num-equals"
 leaf fn 15 "\x02:front"
 leaf fn 16 "empty?"
 leaf fn 17 "\x02:back"
@@ -87,9 +85,9 @@ leaf fn 46 "\x02:running"
 leaf fn 47 "\x02:shutdown"
 leaf fn 48 "\x02:bell"
 leaf fn 49 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 50 "clo-11389eab171eee3a"
+leaf fn 50 "clo-20440565e05bcab9"
 leaf fn 51 "cohost.thread/submit!"
 inline cohost.thread/q-peek
 inline cohost.thread/send-executor
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

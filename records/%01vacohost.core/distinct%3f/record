@@ -3,7 +3,7 @@ name vacohost.core/distinct?
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f1c8efb0e0b64dc8ddf0e01de0e670afa1cd1b5b77b87678d7d34b33506e846e 305
 order 1000000
-module fn fn.wasm sha256:78bae78406441549d7191ae122b6c096eeb659ec596cbe352cfc6d1ac4b45de8 3788 kind=1 arity=67
+module fn fn.wasm sha256:afc2b2f92f235b0c773c33357d1d6bea122266192d80e49917e15b2e8133b0cb 3800 kind=1 arity=67
 leaf fn 0 "cohost.core/not="
 leaf fn 1 "vs.core/rt-setof-own"
 leaf fn 2 "seq"
@@ -15,7 +15,7 @@ leaf fn 7 "map?"
 leaf fn 8 "\x02:cohost.memory/transient"
 leaf fn 9 "\x02:cohost/kind"
 leaf fn 10 "get"
-leaf fn 11 "identical?"
+leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "\x02:memory/state"
 leaf fn 13 "deref"
 leaf fn 14 "\x02:sealed"
@@ -45,4 +45,4 @@ leaf fn 37 "vs.core/num-integer?"
 leaf fn 38 "contains?"
 leaf fn 39 "cohost.core/conj"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

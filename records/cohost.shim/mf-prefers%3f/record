@@ -3,7 +3,7 @@ name cohost.shim/mf-prefers?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2fe17ee9609b714212cff00a9d08efc4e1330bc45fc9df935c497d9878ae75aa 335
 module meta meta.wasm sha256:16b2968dcb3c297d3133339a6b64b24d685ff2aaaf192fc1c495bcde04e35775 982 kind=0
-module fn fn.wasm sha256:d5d2c8415c4c3e3d3470e4dea0ea039964bb7260c5fc8ec3eac27e049923adc2 4304 kind=1 arity=68
+module fn fn.wasm sha256:ab6ec4f65179580b41f20d75bda5b374ff7fa1c2fcea3b657ba61177677486ee 4300 kind=1 arity=68
 leaf meta 0 "cohost.shim/mf-prefers?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ leaf fn 33 "clo-e1d939a893a2a0e8"
 leaf fn 34 "boolean"
 inline cohost.shim/mf-parents
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

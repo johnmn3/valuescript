@@ -2,8 +2,8 @@ vs-record 1
 name clo-4853b0dba5d07ba0
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7019ba39767200c8fa1cf6314583e46fcaa74c5dfc2f68f1b266cb60c0561766 82
-module clo-4853b0dba5d07ba0 clo-4853b0dba5d07ba0.wasm sha256:28fbd90bf2742fe0f544ec1c901e5ea9987af6ec12c06e14cad5ae85af5a2897 889 kind=1 cid=clo-4853b0dba5d07ba0 capc=0 argc=2 arity=66
+module clo-4853b0dba5d07ba0 clo-4853b0dba5d07ba0.wasm sha256:060f5469b567a21ba8923f158712516934dea10f28f7d4213c8125b068212298 885 kind=1 cid=clo-4853b0dba5d07ba0 capc=0 argc=2 arity=66
 leaf clo-4853b0dba5d07ba0 0 "vs.core/num-bnot"
 leaf clo-4853b0dba5d07ba0 1 "vs.core/rt-lng-bits"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

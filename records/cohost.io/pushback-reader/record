@@ -3,7 +3,7 @@ name cohost.io/pushback-reader
 source vendor/cohost/src/cohost/io.cljc
 span sha256:8d050ae62167dedca7f79fead3a06f9ca4095b8b907a53d5c3c727b2d767062e 121
 module meta meta.wasm sha256:a8dcccbb1594a7b2e857ea280a6337eebee7aa1c665faeff58c08880bb7bd771 725 kind=0
-module fn fn.wasm sha256:b0d67a4eb24b3c9cd5d2d50f47ebca57531faae067482370bfa1800fda3e11b9 2725 kind=1 arity=65
+module fn fn.wasm sha256:8c6e00768cef29f4bd9e11dee540c6af83356a0b7683adfed6bd0fd5886ef6e3 2721 kind=1 arity=65
 leaf meta 0 "cohost.io/pushback-reader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ leaf fn 28 "assoc"
 inline cohost.io/reader-value?
 inline cohost.io/value
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

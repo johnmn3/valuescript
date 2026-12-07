@@ -2,12 +2,12 @@ vs-record 1
 name cohost.shim/-getParentFile
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1067c2699d33d9c09400d71b4561173fb9d557ffc18ca905781d4c6d62141151 138
-module value value.wasm sha256:8928e5924e22ab8843a20f97adb160b5025cccc015a10ec016a192c068ae1dc1 677 kind=2
+module value value.wasm sha256:bc9b1aab16e92e3d5421ea27ddade6712db9dee888cfdcb1c41596d5a8c61723 677 kind=2
 module meta meta.wasm sha256:2a05e4d236373361c8168097c8393c5a7552ccb7c02756883ae116d5ef0f5ae8 491 kind=0
 leaf value 0 "cohost.shim/-getParentFile"
 leaf value 1 "getParentFile"
 leaf value 2 "\x02:cohost.io/file"
-leaf value 3 "clo-b9131f750094cd25"
+leaf value 3 "clo-a34b379095ee462a"
 leaf value 4 "vs.core/rt-kvmap-own"
 leaf value 5 "cohost.shim/http-member"
 leaf value 6 "vs.core/rt-def-set!"
@@ -18,4 +18,4 @@ inline cohost.io/file
 inline cohost.io/file-path
 inline cohost.shim/file-parent-of
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

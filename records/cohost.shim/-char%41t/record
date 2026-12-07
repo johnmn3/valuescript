@@ -3,7 +3,7 @@ name cohost.shim/-charAt
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b74c983675534b516cf44dab4513cbe8555202fdf6af35cdbfa1c96bb8dd55ca 181
 module meta meta.wasm sha256:cce7d3a1cfccb2814e6177b20fd6e2a505e766cf979172dded4fdaa2658770ca 487 kind=0
-module fn fn.wasm sha256:5d3e75fc561961b4be380945726e4f60aa8821a16a92224917850cc55deb2e82 1292 kind=1 arity=66
+module fn fn.wasm sha256:155a59f7227bc0e1423fa16b39500493b1e7418338d4566afdcaf2548e5bd343 1288 kind=1 arity=66
 leaf meta 0 "cohost.shim/-charAt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -23,4 +23,4 @@ leaf fn 12 "\x01java.lang.StringIndexOutOfBoundsException"
 inline cohost.shim/nn
 inline cohost.shim/sioobe
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

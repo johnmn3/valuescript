@@ -3,7 +3,7 @@ name cohost.sql/run-sql!
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:43322e7f3e1fb785c9d7a19f30696b31bff50fde8a71bf70430fa91f43ae536e 527
 module meta meta.wasm sha256:3774fee152ccec10ab5302d63ea4ba0a34f29bf70ca3328e75e07cf48f94b63e 816 kind=0
-module fn fn.wasm sha256:1e85f0fa4cc6932ffb921128f8dd20cfbde992be635bd18b031938a66be5d3f5 1932 kind=1 arity=67
+module fn fn.wasm sha256:ad51256a5ec563446eeb5ee9c1560843a4479ec410b97b270200400de9645ee7 1928 kind=1 arity=67
 leaf meta 0 "cohost.sql/run-sql!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -67,4 +67,4 @@ inline cohost.sql/dml-text?
 inline cohost.sql/query-text?
 inline cohost.sql/result-set
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

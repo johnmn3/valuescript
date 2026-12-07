@@ -1,0 +1,8 @@
+vs-record 1
+name clo-6432b733ac86c5f2
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:441fc7bde2d1f55686181610d5952282d49144a96e01a6669fcb62f1ee5ae85c 286
+module clo-6432b733ac86c5f2 clo-6432b733ac86c5f2.wasm sha256:76341d5919425ce2f006fb64ca07d6e5d9f28adc2d948fb334b98670c365af8f 453 kind=1 cid=clo-6432b733ac86c5f2 capc=1 argc=0 arity=65
+leaf clo-6432b733ac86c5f2 0 "cohost.thread/run-worker"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

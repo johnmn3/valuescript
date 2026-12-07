@@ -3,7 +3,7 @@ name cohost.shim/-cast
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f14a72f292207b500273ad7ec1c5e6dd026f48bfda51a0a7eb140bdcf37218fd 208
 module meta meta.wasm sha256:a4518688bfacd1f5eff8bd50919270572f31a00be875103d06ab3b6052a374c3 485 kind=0
-module fn fn.wasm sha256:163c57f978c0af3db4a1d8128fbcc45452c48dcb61bf317c23180d93ec138ac6 2414 kind=1 arity=66
+module fn fn.wasm sha256:b82c607f64ae17a09015bbee129b9589672ad9f606a0db2c64426f59a4d2d706 2410 kind=1 arity=66
 leaf meta 0 "cohost.shim/-cast"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -41,4 +41,4 @@ leaf fn 30 "cohost.adapter/ex*"
 leaf fn 31 "throw-error"
 inline cohost.shim/canon
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

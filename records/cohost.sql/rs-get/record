@@ -3,7 +3,7 @@ name cohost.sql/rs-get
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:06d54e69034037c8dc493a9bfe64a6e1ed6b5e67b87e2f5248a06ae1221240e8 297
 module meta meta.wasm sha256:ebc2f1d7571e3e3350a91904997b6656c5ad3d21d113c3d52ff7ceae84c508c5 821 kind=0
-module fn fn.wasm sha256:d99d273ff26721481bc0d0257f49d388639bbb2d3c84c767fb6e27d9a67d3762 2594 kind=1 arity=66
+module fn fn.wasm sha256:9abbd07f0937ab1cdb229962ccf7eca4d258a68fd37d4f025c18f612f78c28fc 2590 kind=1 arity=66
 leaf meta 0 "cohost.sql/rs-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ leaf fn 24 "vs.core/num-long"
 inline cohost.sql/column-label
 inline cohost.sql/sql-error
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

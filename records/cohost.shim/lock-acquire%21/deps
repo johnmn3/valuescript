@@ -1,5 +1,4 @@
 clojure.core/merge
-clojure.core/update
 cohost.shim/Thread-currentThread
 cohost.shim/shim-wait-brief!
 compare-and-set!
@@ -10,6 +9,7 @@ list
 nil?
 not
 swap!
+update
 vs.core/num-inc
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

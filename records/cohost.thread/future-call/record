@@ -3,7 +3,7 @@ name cohost.thread/future-call
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:13435889de2515a6c1e55501606f97e0f872a095d7f3564a3ade204698e883e0 218
 module meta meta.wasm sha256:a4cb9be01f08151b218cff8d6d6ecfb62c607789b5ff05575dd33b435f39e2d7 898 kind=0
-module fn fn.wasm sha256:96081bb72089f3498c20e7b5d47dbea5496ca6c4a6ab1ff56cefa49de4c894f0 4373 kind=1 arity=65
+module fn fn.wasm sha256:0367705f2f62435bd4e1981ba2b0a4a3d47b99e556761bb133ab2fce982fbc02 3413 kind=1 arity=65
 leaf meta 0 "cohost.thread/future-call"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -31,7 +31,7 @@ leaf fn 7 "\x02:kind"
 leaf fn 8 "\x02:pooled"
 leaf fn 9 "\x02:size"
 leaf fn 10 "\x02:solo"
-leaf fn 11 "identical?"
+leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "\x02:queue"
 leaf fn 14 "cohost.adapter/installed"
@@ -68,4 +68,4 @@ leaf fn 44 "cohost.thread/submit-future"
 inline cohost.thread/capture-bindings
 inline cohost.thread/send-executor
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

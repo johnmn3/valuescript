@@ -1,0 +1,9 @@
+vs-record 1
+name clo-1404cecdae2849c6
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-1404cecdae2849c6 clo-1404cecdae2849c6.wasm sha256:96d3feb74fb3fea2385c6b7edddc327afebc54264ea3929e0dabd43c05ec2d9e 552 kind=1 cid=clo-1404cecdae2849c6 capc=0 argc=1 arity=65
+leaf clo-1404cecdae2849c6 0 "map?"
+leaf clo-1404cecdae2849c6 1 "keys"
+layout value
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

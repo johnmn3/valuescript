@@ -3,7 +3,7 @@ name cohost.adapter/generic-error-message
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:e5e99c451c70e215e795ec03226d7dc5620c4672fec9ccaf85ef1b5a35898ee5 379
 module meta meta.wasm sha256:6ebb49d7d07afa7affcb3601695246ecf0b3b5d737d5a9cfc427202d69503240 806 kind=0
-module fn fn.wasm sha256:a0a38d3a20c731317732d998217e79262ac8795e9d34a92bbede879b7028011e 2852 kind=1 arity=65
+module fn fn.wasm sha256:47a40c1a2f641f08af6b7d1bdf2e56638c238a689d1c54c5d34d2cf614448d86 2363 kind=1 arity=65
 leaf meta 0 "cohost.adapter/generic-error-message"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,11 +25,8 @@ leaf fn 2 "vs.core/num-inc"
 leaf fn 3 "clo-858d429b3dad65eb"
 leaf fn 4 "ex-message"
 leaf fn 5 "str"
-leaf fn 6 "vs.core/char-count"
-leaf fn 7 "vs.core/rt-text-subs3"
-leaf fn 8 " ..."
-leaf fn 9 "identical?"
-leaf fn 10 "  (outer: "
-leaf fn 11 ")"
+leaf fn 6 "identical?"
+leaf fn 7 "  (outer: "
+leaf fn 8 ")"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

@@ -1,0 +1,29 @@
+vs-record 1
+name clo-e9988d8a3a3ed7db
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:fb7df12f4b40c94bb540a49dc5b44a8ff5175c5572946663a9f31d922dec827c 1134
+module clo-e9988d8a3a3ed7db clo-e9988d8a3a3ed7db.wasm sha256:b8f79f0fb53f4c34486c64e65b8b4b5fe7ce2e0fb2358f1db71aaa47f707c7ef 1954 kind=1 cid=clo-e9988d8a3a3ed7db capc=3 argc=1 arity=68
+leaf clo-e9988d8a3a3ed7db 0 "\x01java.lang.NullPointerException"
+leaf clo-e9988d8a3a3ed7db 1 "Cannot invoke \""
+leaf clo-e9988d8a3a3ed7db 2 "()\" because the target is null"
+leaf clo-e9988d8a3a3ed7db 3 "str"
+leaf clo-e9988d8a3a3ed7db 4 "cohost.adapter/ex*"
+leaf clo-e9988d8a3a3ed7db 5 "throw-error"
+leaf clo-e9988d8a3a3ed7db 6 "cohost.shim/absent"
+leaf clo-e9988d8a3a3ed7db 7 "lookup-value"
+leaf clo-e9988d8a3a3ed7db 8 "cohost.adapter/installed"
+leaf clo-e9988d8a3a3ed7db 9 "deref"
+leaf clo-e9988d8a3a3ed7db 10 "\x02:invoke-member"
+leaf clo-e9988d8a3a3ed7db 11 "\x02:cohost.adapter/absent"
+leaf clo-e9988d8a3a3ed7db 12 "get"
+leaf clo-e9988d8a3a3ed7db 13 "vs.core/num-equals"
+leaf clo-e9988d8a3a3ed7db 14 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-e9988d8a3a3ed7db 15 "vs.core/rt-kvmap-own"
+leaf clo-e9988d8a3a3ed7db 16 "ex-info"
+leaf clo-e9988d8a3a3ed7db 17 "contains?"
+leaf clo-e9988d8a3a3ed7db 18 "cohost: adapter provides no "
+leaf clo-e9988d8a3a3ed7db 19 "\x02:capability"
+leaf clo-e9988d8a3a3ed7db 20 "apply"
+leaf clo-e9988d8a3a3ed7db 21 "identical?"
+layout value collection
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

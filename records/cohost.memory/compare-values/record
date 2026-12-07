@@ -3,7 +3,7 @@ name cohost.memory/compare-values
 source vendor/cohost/src/cohost/memory.cljc
 span sha256:0ebd6290a0430bdfe00fd573411c6f22a133a6e7d840f84421368e386c62acbe 438
 module meta meta.wasm sha256:382f67b0907ddc5c3398856aad46f6fba5bd5453fce92492ecdbcddd0969ec68 1150 kind=0
-module fn fn.wasm sha256:97845d5e9b1ee64f1f931f67c87a85d17dad5f58ac60a7eb2e6afc51816f443a 1926 kind=1 arity=66
+module fn fn.wasm sha256:1ef1e0ac6162c68b8cc045d117f075224f32fd29530180e09769266e77c19232 1938 kind=1 arity=66
 leaf meta 0 "cohost.memory/compare-values"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf fn 0 "map?"
 leaf fn 1 "\x02:cohost.memory/root"
 leaf fn 2 "\x02:cohost/kind"
 leaf fn 3 "get"
-leaf fn 4 "identical?"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "\x02:memory/form"
 leaf fn 6 "cohost.memory/hosting"
 leaf fn 7 "lookup-value"
@@ -42,4 +42,4 @@ leaf fn 17 "throw-error"
 leaf fn 18 "compare"
 inline cohost.memory/canonical-form-of
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

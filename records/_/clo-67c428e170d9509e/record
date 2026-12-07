@@ -2,7 +2,7 @@ vs-record 1
 name clo-67c428e170d9509e
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9addfaf5718b73f147280cc1485772473e1b2aab634c2d00d8408649dc8e919f 509
-module clo-67c428e170d9509e clo-67c428e170d9509e.wasm sha256:2e0feb3bc105374007e9ce26643832a8f9c58825cfeec301c506e452bf3661dd 1911 kind=1 cid=clo-67c428e170d9509e capc=0 argc=1 arity=65
+module clo-67c428e170d9509e clo-67c428e170d9509e.wasm sha256:7b7854878471bf3fc1043eb288176cb5339e4f273fe2c0236a442cf22c8ff375 1907 kind=1 cid=clo-67c428e170d9509e capc=0 argc=1 arity=65
 leaf clo-67c428e170d9509e 0 "number?"
 leaf clo-67c428e170d9509e 1 "cohost.shim/h-char-code"
 leaf clo-67c428e170d9509e 2 "lookup-value"
@@ -10,4 +10,4 @@ leaf clo-67c428e170d9509e 3 "vs.core/num-le"
 leaf clo-67c428e170d9509e 4 "=="
 leaf clo-67c428e170d9509e 5 "boolean"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

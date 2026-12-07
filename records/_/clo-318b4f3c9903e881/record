@@ -6,4 +6,4 @@ module clo-318b4f3c9903e881 clo-318b4f3c9903e881.wasm sha256:f247d0495e59f9ce8ef
 leaf clo-318b4f3c9903e881 0 "cohost.shim/RT-booleanCast"
 leaf clo-318b4f3c9903e881 1 "lookup-value"
 layout value collection
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98 cutoff=4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

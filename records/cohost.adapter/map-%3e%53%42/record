@@ -3,15 +3,14 @@ name cohost.adapter/map->SB
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:553d238021d1e3ce218cd2bf552c9c4b97a261bd371eff6a6eb598cf6a3af384 90
 order 1000000
-module fn fn.wasm sha256:d56a4388ec7d8598d43d0ae631d800f5ac4a2c4cb123974080692660b6ccdc1b 666 kind=1 arity=65
+module fn fn.wasm sha256:c923ca3a2c21f55c89e573fa6f129d19875dea59d5060d27370fe5e7f04274b9 612 kind=1 arity=65
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
-leaf fn 2 "cohost.adapter/SB--vs-shape"
-leaf fn 3 "lookup-value"
-leaf fn 4 "\x02:vs-lay--1908327289"
-leaf fn 5 "vs.core/rt-struct-alloc-t"
-leaf fn 6 "vs.core/rt-struct-set-mut"
-leaf fn 7 "dissoc"
-leaf fn 8 "merge"
+leaf fn 2 "\x02:vs-type"
+leaf fn 3 "cohost.adapter/SB"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.core/rt-typed-t"
+leaf fn 6 "dissoc"
+leaf fn 7 "merge"
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b

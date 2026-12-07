@@ -3,7 +3,7 @@ name cohost.shim/-isInterface
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:433f57a2ca43508e9bf293c668e6ee6b5db31077461a9ae240821999178dfb6f 65
 module meta meta.wasm sha256:ed2aa93ff878b49b1de639f39f05b1c2207d0db54a9f4a45928091add026608c 492 kind=0
-module fn fn.wasm sha256:cbdf6d59ec2a6f4918f7712b6e36a487736c6adbf6729c5f9e88e3fb892a326e 2005 kind=1 arity=65
+module fn fn.wasm sha256:2e94b2f8e3e9b9245e9cffb5cf58956f4bf23069f2345a9702b41a68def286f3 2001 kind=1 arity=65
 leaf meta 0 "cohost.shim/-isInterface"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -35,4 +35,4 @@ leaf fn 24 "assoc"
 leaf fn 25 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.shim/canon
 layout value
-minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
+minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
