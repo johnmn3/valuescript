@@ -7,8 +7,13 @@ form-nth
 form-vector?
 nil?
 vs.analyzer/accumulator-2
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
 vs.analyzer/zh-binds?
+vs.analyzer/zh-is?
 vs.analyzer/zh-l
+vs.analyzer/zh-lin
 vs.analyzer/zh-read-ok?
 vs.analyzer/zh-tail-body
 vs.macros/add-binding-locals

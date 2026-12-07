@@ -31,6 +31,8 @@ and `bin/vs release refreeze` folds the chain into the next base `a.b.(c+1)`. Ev
 each library's capabilities (`release/caps/*.caps.edn`). See [`docs/release/RELEASE-MODEL.md`](./docs/release/RELEASE-MODEL.md)
 (and its AGENTS quickstart) and `docs/procedure.md` §1a.
 
+Work lands on `main`: start from `main`, push finished work to `main` (a normal fast-forward; see [`docs/procedure.md`](./docs/procedure.md)).
+
 ## Layout
 
 ```

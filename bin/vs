@@ -135,17 +135,35 @@ vs_refuse_compile() { # vs_refuse_compile <why>
 #                                  bootstrap-caps / census / put (toolchain/release.vs's verbs, tree and store filled in)
 #   bin/vs release push            publish the store's new blobs to r8-artifacts/records-image (fast-forward only)
 vs_release_tree() { case "$d" in /*) (cd "$d/.." && pwd) ;; *) (cd "$PWD/$d/.." && pwd) ;; esac; }
-vs_release_tool() { # vs_release_tool <verb> <args…> — toolchain/release.vs, compiled once per its sources
-  local r t k vc
-  r="$(vs_release_tree)"; vc="${XDG_CACHE_HOME:-$HOME/.cache}/vs/release"
+vs_release_tool() { # vs_release_tool <verb> <args…> — the PINNED, precompiled toolchain/release.vs (toolchain/release.pin)
+  # Never compiled here (John's M5 receipt docs/release/receipts/mac-20261206-1702.txt: compiling the tool on first use
+  # AOT-built the front, 1216 C files, and then ran a vs-aot the pack does not ship by a path made relative before a cd).
+  # The module is a blob of the release store, fetched with the release and sha256-verified. It runs on the engine's
+  # vs-aot only when that answers from a prebuilt object (VS_AOT_NO_COMPILE=1: exit 69 otherwise), else on wasmtime
+  # (docs/build.md's prerequisite), else refuses. Paths are absolute: the tool sees / preopened as /.
+  local r st h t got a rc e k pk
+  r="$(vs_release_tree)"; st="$(vs_release_store)"
+  [ -f "$r/toolchain/release.pin" ] || { echo "vs: no toolchain/release.pin in $r (the release tool is not pinned)" >&2; return 1; }
+  h=$(awk '$1 == "wasm" { print $2 }' "$r/toolchain/release.pin"); t="$st/sha256/$h"
+  if [ ! -f "$t" ]; then bash "$r/toolchain/release-store" pull "$r" "$st" >&2 || return 1; fi
+  [ -f "$t" ] || { echo "vs: the pinned release tool ${h:0:16} is not in the store $st" >&2; return 1; }
+  got=$({ sha256sum "$t" 2>/dev/null || shasum -a 256 "$t"; } | cut -c1-64)
+  [ "$got" = "$h" ] || { echo "vs: REFUSED: the release tool in $st has sha256 ${got:0:16}, the pin ${h:0:16}" >&2; return 1; }
   k=$(cat "$r/toolchain/release.vs" "$r/src/vs/toolchain/release.vs" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16)
-  t="$vc/tool/release-$k.wasm"
-  if [ ! -f "$t" ]; then
-    mkdir -p "$vc/tool" && echo "vs: compiling toolchain/release.vs (once per its sources)" >&2 \
-      && (cd "$r" && "$n" compile toolchain/release.vs -o "$t.tmp.wasm" >&2) && mv -f "$t.tmp.wasm" "$t" || return 1
+  pk=$(awk '$1 == "direct" { print $2 }' "$r/toolchain/release.pin")
+  [ "$k" = "$pk" ] || echo "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (toolchain/release-pin re-pins)" >&2
+  a="$(cd "$(dirname "$n")" 2>/dev/null && pwd)/vs-aot"
+  if [ -x "$a" ]; then
+    e=$(mktemp "${TMPDIR:-/tmp}/vs-release.XXXXXX")
+    VS_AOT_NO_COMPILE=1 VS_AOT_PROGRESS=0 "$a" --host --dir /::/ "$t" "$@" 2> "$e"; rc=$?
+    if [ $rc != 69 ]; then cat "$e" >&2; rm -f "$e"; return $rc; fi
+    rm -f "$e"
   fi
-  local e; e="$(cd "$(dirname "$n")" && pwd)/vs-aot"   # absolute: $n may be relative (bin/../src/…), and the tool runs from /
-  (cd / && "$e" --host --dir /::/ "$t" "$@")
+  if command -v wasmtime > /dev/null 2>&1; then
+    wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/ "$t" "$@"; return $?
+  fi
+  echo "vs: REFUSED: no way to run the release tool without compiling — install wasmtime 45.0.1 (docs/build.md), or use an engine pack that carries its object" >&2
+  return 1
 }
 vs_release_store() { echo "${VS_RELEASE_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/release/store}"; }
 vs_release_upgrade() {
@@ -155,13 +173,18 @@ vs_release_upgrade() {
     || { echo "vs: the release was NOT upgraded (refused or not fetched; the installed release stays)" >&2; return 1; }
 }
 case "${1:-}" in
-  hydrate) vs_fetch; [ -x "$n" ] || vs_refuse_compile "no engine to run the release tool"; vs_release_upgrade; exit $? ;;
-  release) shift; vs_fetch; [ -x "$n" ] || vs_refuse_compile "no engine to run the release tool"
+  hydrate) vs_release_upgrade; exit $? ;;
+  release) shift
     r="$(vs_release_tree)"; st="$(vs_release_store)"
     case "${1:-}" in
-      cut) shift; if [ "${1:-}" = --each ]; then vs_release_tool cut-each "$r" "$st"; else vs_release_tool cut "$r" "$st" "${1:?release cut <library>|--each}"; fi; exit $? ;;
+      cut) shift; vs_release_tool cut "$r" "$st" "${1:?release cut <library>}"; exit $? ;;
       delta) shift; vs_release_tool delta "$r" "$st" "$@"; exit $? ;;
-      refreeze) vs_release_tool refreeze "$r" "$st"; exit $? ;;
+      refreeze) # three processes, one image each (toolchain/release.vs THE REFREEZE IN THREE PHASES: one process ran the
+        # 2 GiB slab out, 2026-12-06); a refusal in any phase moves nothing (RELEASE.edn is written by the last)
+        o=$(vs_release_tool refreeze-put "$r" "$st") || { printf '%s\n' "$o"; exit 1; }
+        printf '%s\n' "$o"; h=$(printf '%s\n' "$o" | awk '$1 == "RELEASE" && $2 == "refreeze-put" { print $3 }')
+        [ -n "$h" ] || { echo "vs: release refreeze: phase 1 printed no sha" >&2; exit 1; }
+        vs_release_tool refreeze-again "$r" "$st" "$h" && vs_release_tool refreeze-commit "$r" "$st" "$h"; exit $? ;;
       base) vs_release_tool base "$r" "${2:?release base <a.b.c>}" "$st"; exit $? ;;
       check) vs_release_tool check "$r"; exit $? ;;
       status) vs_release_tool status "$r" "${XDG_CACHE_HOME:-$HOME/.cache}/vs/release"; exit $? ;;

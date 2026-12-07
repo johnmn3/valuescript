@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/esc-fresh
+source src/vs/analyzer.vs
+span sha256:534bde347778bcbba6cfbe494a291eaf7e19cd5b72fe6333d23823e977635319 108
+module fn fn.wasm sha256:c28aa1251dac9dfe730f3bb3aa1e2323ed07a3694156cd607b760d552dc2d4ed 580 kind=1
+leaf fn 0 "vs.analyzer/esc-n"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "--vs-esc"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+inline vs.analyzer/ua-sym
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

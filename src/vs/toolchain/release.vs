@@ -364,10 +364,16 @@
         (recur (inc i) (:sha d) (reduce (fn [m nm] (assoc m nm (sha16 (:sha d)))) last (keys (:touches im))) (next ds))))))
 
 (defn fold
-  "base entries with every delta's entries written over them (the delta wins) and the deltas' manifest rows appended
+  "base entries with every delta's entries written over them (the delta wins), its `<entry> del …` rows removing
+   theirs, and the deltas' manifest rows appended
    to the image manifest: the post-chain image as an entry map (META-INF/vs/caps.edn is the base's)"
   [base-ents ds]
-  (let [ents (reduce (fn [m d] (reduce (fn [m [nm bs]] (if (meta-entry? nm) m (assoc m nm bs))) m (:ents d))) base-ents ds)
+  (let [ents (reduce (fn [m d]
+                       (let [m (reduce (fn [m [nm bs]] (if (meta-entry? nm) m (assoc m nm bs))) m (:ents d))
+                             ;; a `del` row removes its entry (a harvest that renames a built/ stamp deletes the old one)
+                             dels (keep (fn [[p k]] (when (= k "del") p)) (delta-rows (or (get (:ents d) meta-delta) "")))]
+                         (reduce dissoc m dels)))
+                     base-ents ds)
         rows (mapcat (fn [d] (map (fn [[p k nm]] (str p " " k " " nm)) (delta-rows (get (:ents d) meta-delta)))) ds)
         mtext (or (get base-ents meta-manifest) "")]
     (if (empty? rows) ents
@@ -416,10 +422,11 @@
 
 (defn same-image?
   "true when two entry maps hold the same non-META entries byte for byte and the same image manifest (refreeze =
-   base + chain)"
+   base + chain). Compared key by key: no stripped copy of either map is built (two 110,000-entry copies were part of
+   the refreeze that ran the slab out, 2026-12-06)"
   [a b]
-  (let [strip (fn [m] (into {} (remove (fn [[k _]] (= k meta-caps)) m)))]
-    (= (strip a) (strip b))))
+  (and (= (count (dissoc a meta-caps)) (count (dissoc b meta-caps)))
+       (every? (fn [k] (or (= k meta-caps) (and (contains? b k) (= (get a k) (get b k))))) (keys a))))
 
 ;; ── the manifest (release/RELEASE.edn) ───────────────────────────────────────────────────────────────────────────────
 

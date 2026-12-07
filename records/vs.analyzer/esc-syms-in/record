@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/esc-syms-in
+source src/vs/analyzer.vs
+span sha256:41e0b00b760143a38a9374d1369072236d423022ad09741072b7b2d4d973d595 389
+module fn fn.wasm sha256:8b2cfae4e38783f2a12a72a92cc41bea157924b19dab72e1cc1ec98f4cb4b519 1598 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/esc-syms-in"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

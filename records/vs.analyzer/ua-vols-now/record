@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/ua-vols-now
+source src/vs/analyzer.vs
+span sha256:47bdb8bdcb7dd1f13bd8ddb1373cfebb553942e7996ac57f5664cd4f752b31f3 82
+module fn fn.wasm sha256:c9e8466e517917ba3ab8b491e4b46c74de4632625ee44889f44cc243e5767c4d 584 kind=1
+leaf fn 0 "vs.analyzer/ua-vols"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

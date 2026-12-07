@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ua-cell-init?
+source src/vs/analyzer.vs
+span sha256:6317a95fa0b0b91a93169c980e9fe75ccd507c7776e1d35f641a9ab699a6eb92 170
+module fn fn.wasm sha256:0080262fcbea11a6c2de852f119f5b3ad296ad3d91c015aaa11aa0263ed4252c 1412 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "atom"
+leaf fn 4 "values-equal"
+leaf fn 5 "volatile!"
+inline vs.analyzer/ua-hn
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ua-union
+source src/vs/analyzer.vs
+span sha256:913ee9fe907eef1d701410ef51fa781c90ad6718dd4b3285b1220b9690d829ca 278
+module fn fn.wasm sha256:ae5e368c74c1dad8ea791dab3fe7feec683de2fa3b72f07a2a6c0b481025844a 1532 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+inline vs.analyzer/ua-names-has?
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

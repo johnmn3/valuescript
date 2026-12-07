@@ -1,0 +1,47 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 7 2 33 vs.analyzer/local-head?
+b0+300 2 2 3 7 65 or
+b0+389 2 2 34 2 61 vs.analyzer/local-head?
+b0+678 2 2 3 7 65 or
+b0+767 2 2 62 2 90 vs.analyzer/local-head?
+b0+1056 2 2 3 7 65 or
+b0+1145 2 2 91 2 117 vs.analyzer/local-head?
+b0+1434 2 2 3 7 65 or
+b0+1523 2 3 7 3 35 vs.analyzer/local-head?
+b0+1812 2 2 3 7 65 or
+b0+1901 2 3 36 3 66 vs.analyzer/local-head?
+b0+2190 2 2 3 7 65 or
+b0+2279 2 3 67 3 98 vs.analyzer/local-head?
+b0+2568 2 2 3 7 65 or
+b0+2657 2 3 99 3 124 vs.analyzer/local-head?
+b0+2946 2 2 3 7 65 or
+b0+3035 2 4 7 4 34 vs.analyzer/local-head?
+b0+3324 2 2 3 7 65 or
+b0+3413 2 4 35 4 60 vs.analyzer/local-head?
+b0+3702 2 2 3 7 65 or
+b0+3791 2 4 61 4 89 vs.analyzer/local-head?
+b0+4080 2 2 3 7 65 or
+b0+4169 2 4 90 4 121 vs.analyzer/local-head?
+b0+4458 2 2 3 7 65 or
+b0+4547 2 5 7 5 33 vs.analyzer/local-head?
+b0+4836 2 2 3 7 65 or
+b0+4925 2 5 34 5 62 vs.analyzer/local-head?
+b0+5214 2 2 3 7 65 or
+b0+5303 2 5 63 5 92 vs.analyzer/local-head?
+b0+5592 2 2 3 7 65 or
+b0+5681 2 5 93 5 124 vs.analyzer/local-head?
+b0+5970 2 2 3 7 65 or
+b0+6059 2 6 7 6 40 vs.analyzer/local-head?
+b0+6348 2 2 3 7 65 or
+b0+6437 2 6 41 6 70 vs.analyzer/local-head?
+b0+6726 2 2 3 7 65 or
+b0+6815 2 6 71 6 98 vs.analyzer/local-head?
+b0+7104 2 2 3 7 65 or
+b0+7193 2 6 99 6 127 vs.analyzer/local-head?
+b0+7482 2 2 3 7 65 or
+b0+7571 2 7 7 7 36 vs.analyzer/local-head?
+b0+7860 2 2 3 7 65 or
+b0+7949 2 7 37 7 64 vs.analyzer/local-head?
+b0+8238 2 2 3 7 65 or
+b0+8259 0 0 0 0 0

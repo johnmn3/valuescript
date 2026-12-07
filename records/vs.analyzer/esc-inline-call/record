@@ -1,0 +1,49 @@
+vs-record 1
+name vs.analyzer/esc-inline-call
+source src/vs/analyzer.vs
+span sha256:a07a832d7dd96a3d2b75f76adaef6b57be5d2f7223848f6a5597c92897fa3c88 2808
+module fn fn.wasm sha256:fbb877ceb36d4d3013550d4352d0102e010f86fe428851797968afabb324990a 8910 kind=1
+leaf fn 0 "vs.analyzer/agg-defs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer-scope/sc-lookup"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/esc-binders"
+leaf fn 6 "js-length"
+leaf fn 7 "js-nth"
+leaf fn 8 "values-equal"
+leaf fn 9 "--vs-redef/"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 12 "vs.analyzer-scope/nsc-name"
+leaf fn 13 "/"
+leaf fn 14 "vs.analyzer/f6-direct-def-ent"
+leaf fn 15 "\x02:dynamic"
+leaf fn 16 "vs.analyzer/f6-direct-flag?"
+leaf fn 17 "\x02:macro"
+leaf fn 18 "\x02:twice-defined"
+leaf fn 19 "vs.analyzer/f6-row-defn-parts"
+leaf fn 20 "form-count"
+leaf fn 21 "vs.analyzer/ua-recur-in?"
+leaf fn 22 "vs.analyzer/form-mentions?"
+leaf fn 23 "&"
+leaf fn 24 "vs.analyzer/reader-accum-push"
+leaf fn 25 "vs.analyzer/esc-syms-in"
+leaf fn 26 "identity"
+leaf fn 27 "vs.analyzer/esc-subst"
+leaf fn 28 "vs.analyzer/esc-n"
+leaf fn 29 "reset!"
+leaf fn 30 "--vs-esc"
+leaf fn 31 "vs.reader-host/sym"
+leaf fn 32 "let"
+leaf fn 33 "vs.analyzer/reader-symbol"
+leaf fn 34 "vs.analyzer/make-vector"
+leaf fn 35 "vs.analyzer/accumulator-3"
+leaf fn 36 "vs.analyzer/make-list"
+inline vs.analyzer/esc-fresh
+inline vs.analyzer/esc-l
+inline vs.analyzer/esc-sym-is?
+inline vs.analyzer/local-head?
+inline vs.analyzer/ua-names-has?
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
