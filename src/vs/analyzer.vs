@@ -5508,7 +5508,8 @@
             free (if (nil? pnames) nil (esc-syms-in body (reader-accum-new)))
             hyg (if (nil? pnames)
                   false
-                  (and (not (form-mentions? body c))
+                  ;; a param named as the candidate is that param (the body's other mentions of c are refused)
+                  (and (if (ua-names-has? pnames c) true (not (form-mentions? body c)))
                        (loop [j 0] (if (< j np) (if (ua-names-has? bnd (js-nth pnames j)) false (recur (+ j 1))) true))
                        (loop [j 0]
                          (if (< j (js-length free))
@@ -5518,14 +5519,18 @@
                                (if (if (local-head? f scope) true (ua-names-has? site f)) false (recur (+ j 1)))))
                            true))))]
         (if hyg
-          (loop [j 0 b body binds (reader-accum-new)]
+          ;; every param renamed to a fresh name first, so a substituted argument (c) never meets a later param's name
+          (loop [j 0 b body gs (reader-accum-new)]
             (if (< j np)
-              (let [a (form-nth x (+ j 1)) pn (js-nth pnames j)]
-                (if (esc-sym-is? a c)
-                  (recur (+ j 1) (esc-subst b pn a) binds)
-                  (let [g (esc-fresh pn)]
-                    (recur (+ j 1) (esc-subst b pn g) (reader-accum-push (reader-accum-push binds g) a)))))
-              (if (= (js-length binds) 0) b (esc-l (accumulator-3 (reader-symbol "let") (make-vector binds) b)))))
+              (let [g (esc-fresh (js-nth pnames j))]
+                (recur (+ j 1) (esc-subst b (js-nth pnames j) g) (reader-accum-push gs g)))
+              (loop [j 0 b b binds (reader-accum-new)]
+                (if (< j np)
+                  (let [a (form-nth x (+ j 1)) g (js-nth gs j)]
+                    (if (esc-sym-is? a c)
+                      (recur (+ j 1) (esc-subst b (reader-symbol-name g) a) binds)
+                      (recur (+ j 1) b (reader-accum-push (reader-accum-push binds g) a))))
+                  (if (= (js-length binds) 0) b (esc-l (accumulator-3 (reader-symbol "let") (make-vector binds) b)))))))
           (do (if (esc-trace?) (esc-trace! (str "inline " hn ": not hygienic")) nil) nil)))
       nil)))
 ;; x with every seen-callee call that receives the candidate c bare inlined (depth-bounded); quoted forms left alone
@@ -5692,6 +5697,58 @@
 (defn ua-let-form [form uname scope ns]
   (let [sra (esc-sra-let form uname scope ns)]   ;; ESC: a map of cells only its keys read is its cells (below)
     (if (nil? sra) (ua-let-form1 form uname scope ns) sra)))
+;; THE HOISTED CORE READ UNDONE INSIDE A CELL'S LET: T8 (h8-loop-site) wraps a loop as (let [conj__h8 clojure.core/conj …]
+;; loop) before ESC reads the let, so a cell write (vswap! v conj i) reaches ZH as (conj__h8 v i), which ZH does not know
+;; as conj: the carried loop stayed persistent (MEASURED 2026-12-07, pair 1eb0b433e56e9bb4: q-loop-stmt 10,000 51,192
+;; allocations, q-mb7-direct 51,194, q-vdot — no T8 wrapper — 344). Inside a let ESC rewrites, each a__h8 is
+;; clojure.core/a again and the wrapper its body: the write becomes a direct call (T8 leaves call heads as written), and
+;; the let ESC refuses keeps the form as written, wrapper and all
+(defn esc-h8-wrap? [x]   ;; (let [a__h8 clojure.core/a …] body…), as T8 writes it
+  (if (if (form-list? x) (> (form-count x) 2) false)
+    (let [h (form-nth x 0) bv (form-nth x 1)]
+      (if (if (reader-symbol? h) (= (reader-symbol-name h) "let") false)
+        (if (if (form-vector? bv) (> (form-count bv) 0) false)
+          (if (esc-even? (form-count bv))
+            (loop [i 0]
+              (if (< i (form-count bv))
+                (let [s (form-nth bv i) v (form-nth bv (+ i 1))]
+                  (if (if (reader-symbol? s)
+                        (if (nil? (reader-symbol-ns s))
+                          (if (reader-symbol? v)
+                            (if (= (reader-symbol-ns v) "clojure.core") (= (reader-symbol-name s) (str (reader-symbol-name v) "__h8")) false)
+                            false)
+                          false)
+                        false)
+                    (recur (+ i 2))
+                    false))
+                true))
+            false)
+          false)
+        false))
+    false))
+(defn esc-unh8 [x]   ;; x with every T8 wrapper replaced by its body, each a__h8 there clojure.core/a
+  (cond
+    (esc-h8-wrap? x)
+    (let [bv (form-nth x 1) nb (form-count bv) n (form-count x)
+          fs (loop [j 2 a (reader-accum-new)]
+               (if (< j n)
+                 (recur (+ j 1) (reader-accum-push a (esc-unh8 (loop [i 0 f (form-nth x j)]
+                                                                 (if (< i nb)
+                                                                   (recur (+ i 2) (esc-subst f (reader-symbol-name (form-nth bv i)) (form-nth bv (+ i 1))))
+                                                                   f)))))
+                 a))]
+      (if (= n 3)
+        (js-nth fs 0)
+        (esc-l (loop [j 0 a (accumulator-1 (reader-symbol "do"))]
+                 (if (< j (js-length fs)) (recur (+ j 1) (reader-accum-push a (js-nth fs j))) a)))))
+    (form-list? x)
+    (let [hn (ua-hn x) n (form-count x)]
+      (if (if (= hn "quote") true (= hn "syntax-quote"))
+        x
+        (esc-l (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-unh8 (form-nth x j)))) a)))))
+    (form-vector? x)
+    (let [n (form-count x)] (make-vector (loop [j 0 a (reader-accum-new)] (if (< j n) (recur (+ j 1) (reader-accum-push a (esc-unh8 (form-nth x j)))) a))))
+    :else x))
 (defn ua-let-form1 [form uname scope ns]
   (if (if (= uname "let") (java-lowering? ns) false)
     (let [_ (if (esc-trace?) (esc-trace! (str "let in " (pr-str form))) nil)
@@ -5728,7 +5785,8 @@
             (do
               (reset! ua-bad false)
               (reset! ua-vols vols)
-              (let [bv2 (make-vector
+              (let [form (esc-unh8 form)   ;; T8's wrappers undone in the let ESC reads (esc-unh8, above)
+                    bv2 (make-vector
                           (loop [i 0 a (reader-accum-new) seen (reader-accum-new)]
                             (if (< i nb)
                               (let [s (form-nth bv i)

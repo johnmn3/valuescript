@@ -45,6 +45,10 @@
 (defn r-case-future [n] (let [a (atom 0)] (case n 5 @(future (swap! a inc)) nil) (swap! a inc) @a))
 (defn r-loop-future [n] (let [a (atom 0)] (loop [i 0] (when (< i n) @(future (swap! a inc)) (recur (inc i)))) @a))
 (defn r-cond-future [n] (let [a (atom 0)] (cond (= n 5) @(future (swap! a inc)) :else nil) (swap! a inc) @a))
+(defn- bump-by [k v] (vswap! v + k))
+(defn q-param-named-cell [n] (let [k (volatile! 0)] (dotimes [i n] (bump-by i k)) @k))   ;; the callee's param k is not the cell k
+(defn- hand-off [F] @(future (vswap! F inc)))
+(defn r-param-handoff [n] (let [F (volatile! 0)] (dotimes [_ n] (hand-off F)) @F))   ;; inlined, the callee hands F to a future
 (defn r-exit-future [n] (let [a (atom 0)] (swap! a inc) (let [f (future (swap! a inc))] @f @a)))
 ;; ── refused: the cell is observable, so it stays a cell
 (defn r-future [n] (let [a (atom 0) f (future (dotimes [_ n] (swap! a inc)))] (dotimes [_ n] (swap! a inc)) @f @a))
@@ -71,7 +75,8 @@
    ["q-case-tail" #(q-case-tail 10) 45] ["q-loop-stmt" #(q-loop-stmt 10) 10] ["q-loop-stmt2" #(q-loop-stmt2 10) [45 10]]
    ["r-try-catch" #(r-try-catch 100) 4950] ["r-case-future" #(r-case-future 5) 2] ["r-loop-future" #(r-loop-future 10) 10]
    ["q-cond" #(q-cond 10) 21] ["r-cond-future" #(r-cond-future 5) 2]
-   ["q-exit-let" #(q-exit-let 100) 9900] ["q-mb7-direct" #(q-mb7-direct 1000) 1000] ["r-exit-future" #(r-exit-future 1) 2]])
+   ["q-exit-let" #(q-exit-let 100) 9900] ["q-mb7-direct" #(q-mb7-direct 1000) 1000] ["r-exit-future" #(r-exit-future 1) 2]
+   ["q-param-named-cell" #(q-param-named-cell 10) 45] ["r-param-handoff" #(r-param-handoff 10) 10]])
 
 (deftest every-shape-answers-clojures
   (doseq [[nm f want] cases]
@@ -96,9 +101,9 @@
 ;; shipped builder, 51,194 for q-vloop 10,000); a captured one keeps its cell and its persistent conj
 (deftest a-collection-cell-is-a-transient
   (let [[r n] (allocs #(q-vdot 10000))] (is (= 10000 r)) (is (< n 20000) (str "q-vdot 10000 allocs " n)))
-  ;; OPEN (probe pair link3, 2026-12-06 9:20 PM ET): THE CARRIED LOOP does not yet fire — q-mb7 / a loop-written cell
-  ;; allocate as the shipped builder does (51,199 for q-mb7 10,000); its pin goes back in when it does
-  (let [[r n] (allocs #(q-mb7 10000))] (is (= 10000 r))))
+  ;; q-mb7 through its seen callee emit-c!, whose param shares the cell map's name F (ESC, 2026-12-07; 51,199 on the
+  ;; shipped builder)
+  (let [[r n] (allocs #(q-mb7 10000))] (is (= 10000 r)) (is (< n 20000) (str "q-mb7 10000 allocs " n))))
 (deftest a-shared-collection-cell-stays-persistent
   (let [[r1 n1] (allocs #(q-vdot 10000))
         [r2 n2] (allocs #(r-vcaptured 10000))]
@@ -127,3 +132,9 @@
         [r2 n2] (allocs #(q-mb7-direct 10000))]
     (is (= 99990000 r1)) (is (< n1 100) (str "q-exit-let 10000 allocs " n1))
     (is (= 10000 r2)) (is (< n2 20000) (str "q-mb7-direct 10000 allocs " n2))))
+
+;; a seen callee whose param is named as the call site's cell inlines: the params are renamed before the arguments go in
+(deftest a-callee-param-named-as-the-cell-inlines
+  (let [[r n] (allocs #(q-param-named-cell 10000))] (is (= 49995000 r)) (is (< n 100) (str "q-param-named-cell 10000 allocs " n)))
+  ;; NEGATIVE: inlined, the callee hands the cell to a future — the cell stays
+  (is (= 100 (r-param-handoff 100))))
