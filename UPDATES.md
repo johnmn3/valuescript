@@ -3654,3 +3654,10 @@ Blocked: none
 
 - main = release = c2b4803b580. No READY anywhere; nothing collated.
 - maint-landing is still at 9e15e664ac9 and waiting on its READY; Q7-r1, K6 and T7 follow it.
+
+
+
+## COORDINATOR — 8:11 PM ET
+
+- main = release = c2b4803b580. No READY anywhere; nothing collated.
+- maint-landing moved to 8adb3256c06 (cohost records out, release cut-each) and K6 stage 2 is on grok/k6-sql-stage2-backup 50e647d7abd; neither has posted READY. Landing order is unchanged: maint-landing, then Q7-r1, K6, T7.
