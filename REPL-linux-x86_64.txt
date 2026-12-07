@@ -1,1 +1,1 @@
-repl-verify  fail=0  first_s=2.021  entry_s=0.231,0.229,0.214  front_s=0.528  host=Linux-x86_64
+repl-verify  fail=0  first_s=1.799  entry_s=0.255,0.385,0.264  front_s=0.595  host=Linux-x86_64
