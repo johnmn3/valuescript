@@ -42,3 +42,22 @@ For A (and anyone): the 429s from Maven Central hit the Clojure CLI's parallel f
 Next: C3 A/B receipt; C4 scoreboard (17/17, DONE, geomeans both routes, JVM arm live); C5/ER-10 Linux gate in a fresh clone with no cc
   on PATH, then the Mac script (docs/release/mac-seat.sh) for John.
 Decisions needed from John: D2, D3 (my recommendation: keep records/; drop test/ + dev-only only if you want 1-in-3), D5, D11.
+
+STATUS 2026-12-07 16:55 ET — C3, C4, C5 done on disp-1207/c-hygiene (docs only; key-touch.sh: key-touching no, kernel no).
+- C3 ER-7 native: `bin/vs test -v run_cache_key` on the native front, 66 passed 0 failed (VERIFIED). Builder A/B: B is never
+  served A's threads module (VERIFIED); B's own module NOT VERIFIED (synthetic B gets no threads module from the mesh link,
+  twice the same way; stopped; needs a real second pair). docs/receipts/run-cache-key-native-2026-12-07.txt (bad1441fa2).
+- C4 ER-11: harness OK on main (compile rc 0, --self-test 17/17, prim_rows 1000 -> 31 rows + 3 stored + DONE). Same-day
+  BASELINE: GEOMEAN VS/JVM native x9.0, wasmtime x12.9, 31/31; STORED x189.7 / x268.1, 3/3 (live JVM, Clojure 1.12.0;
+  3 processes a side; load 1.95->1.21). A and B: quote docs/perf-research/BASELINE-2026-12-07.md (af1b93b0a6). VERIFIED.
+- C5 ER-10 Linux gate: NOT MET (VERIFIED, two fresh clones of 8062c6b678, no host cc, empty cache): second
+  `-e (+ 1 2 3)` 425 ms and 188 ms (bar 50); its background compile takes 267.7 s cold (first clang.wasm precompile
+  included); compiled, the form runs in 149 ms; a new expression does not tier up within 120 s (one run blocked 105 s).
+  For the integrator (not mine to touch: -e tier-up, cc-wasm-boot, release verify): `vs upgrade` cold is 332.9 s, 316.3 s
+  of it verify over 16,810 records' caps (0.9.5.5, chain 5; Dec 6 0.9.4: 0 records, 7.5 s).
+  docs/release/receipts/box-20261207-21{25,33}-er10-gate.txt; docs/release/vs-first-run-native.md section (a79c2b83e9).
+- mac-seat.sh fixed (its own defects: orphaned group on timeout, cache deleted under background builds, poll counted
+  non-descendants) and pushed (96adff305a). John's Mac run: fresh clone, `SEAT_CAP=600 bash docs/release/mac-seat.sh`.
+Decisions needed from John: D2, D3 (KEY-AUDIT.md), D5 (retire ER-NE-3 / Bazel :vs-up gate), D11 (is GitHub's macos-15
+  runner "built on a Mac"?). Next: C6 optional; not started.
+READY disp-1207/c-hygiene 895ad5e38f base=8062c6b678 key-touching=no kernel=no verified=C2 audit sweep, C3 66/0 + A/B isolation, C4 17/17 + DONE + geomeans x9.0/x12.9, C5 Linux gate measured (FAIL) not-verified=B's own threads module (needs a real second pair); macOS gate (John's Mac)
