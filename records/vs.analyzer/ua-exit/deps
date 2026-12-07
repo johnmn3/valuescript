@@ -14,8 +14,8 @@ vs.analyzer/reader-accum-push
 vs.analyzer/ua-block
 vs.analyzer/ua-carry-loop
 vs.analyzer/ua-hn
+vs.analyzer/ua-ltail
 vs.analyzer/ua-mentions?
-vs.analyzer/ua-read
 vs.analyzer/ua-refuse!
 vs.macros/cond-core
 vs.macros/defn-core

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/esc-inline-call
 source src/vs/analyzer.vs
-span sha256:a07a832d7dd96a3d2b75f76adaef6b57be5d2f7223848f6a5597c92897fa3c88 2808
-module fn fn.wasm sha256:fbb877ceb36d4d3013550d4352d0102e010f86fe428851797968afabb324990a 8910 kind=1
+span sha256:0535b5eee3a32d6ba138fff5191b4d10e3551912c28e2642a55e088564a2ca06 3166
+module fn fn.wasm sha256:693e1c321f41c4db50f199e555e948fd089e90c3ee2df53ab4f5f605e2c29434 11103 kind=1
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,26 +24,46 @@ leaf fn 17 "\x02:macro"
 leaf fn 18 "\x02:twice-defined"
 leaf fn 19 "vs.analyzer/f6-row-defn-parts"
 leaf fn 20 "form-count"
-leaf fn 21 "vs.analyzer/ua-recur-in?"
-leaf fn 22 "vs.analyzer/form-mentions?"
-leaf fn 23 "&"
-leaf fn 24 "vs.analyzer/reader-accum-push"
-leaf fn 25 "vs.analyzer/esc-syms-in"
-leaf fn 26 "identity"
-leaf fn 27 "vs.analyzer/esc-subst"
-leaf fn 28 "vs.analyzer/esc-n"
-leaf fn 29 "reset!"
-leaf fn 30 "--vs-esc"
-leaf fn 31 "vs.reader-host/sym"
-leaf fn 32 "let"
-leaf fn 33 "vs.analyzer/reader-symbol"
-leaf fn 34 "vs.analyzer/make-vector"
-leaf fn 35 "vs.analyzer/accumulator-3"
-leaf fn 36 "vs.analyzer/make-list"
+leaf fn 21 "vs.analyzer/esc-trace-on"
+leaf fn 22 "VS_ESC_TRACE"
+leaf fn 23 "System/getenv"
+leaf fn 24 "1"
+leaf fn 25 "reset!"
+leaf fn 26 "inline "
+leaf fn 27 ": defs "
+leaf fn 28 "none"
+leaf fn 29 "kept"
+leaf fn 30 ", entry "
+leaf fn 31 "found"
+leaf fn 32 ", parts "
+leaf fn 33 "read"
+leaf fn 34 ", params "
+leaf fn 35 " for "
+leaf fn 36 "vs.core/rt-scat"
+leaf fn 37 "VS_ESC_TRACE "
+leaf fn 38 "println"
+leaf fn 39 "vs.analyzer/ua-recur-in?"
+leaf fn 40 "vs.analyzer/form-mentions?"
+leaf fn 41 "&"
+leaf fn 42 "vs.analyzer/reader-accum-push"
+leaf fn 43 "vs.analyzer/esc-syms-in"
+leaf fn 44 "identity"
+leaf fn 45 "vs.analyzer/esc-subst"
+leaf fn 46 "vs.analyzer/esc-n"
+leaf fn 47 "--vs-esc"
+leaf fn 48 "vs.reader-host/sym"
+leaf fn 49 "let"
+leaf fn 50 "vs.analyzer/reader-symbol"
+leaf fn 51 "vs.analyzer/make-vector"
+leaf fn 52 "vs.analyzer/accumulator-3"
+leaf fn 53 "vs.analyzer/make-list"
+leaf fn 54 ": not hygienic"
 inline vs.analyzer/esc-fresh
 inline vs.analyzer/esc-l
 inline vs.analyzer/esc-sym-is?
+inline vs.analyzer/esc-trace!
+inline vs.analyzer/esc-trace?
 inline vs.analyzer/local-head?
 inline vs.analyzer/ua-names-has?
 layout value
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

@@ -9,6 +9,7 @@ form-nth
 form-vector?
 js-length
 nil?
+pr-str
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
@@ -17,6 +18,7 @@ str
 vs.analyzer/accumulator-3
 vs.analyzer/esc-even?
 vs.analyzer/esc-trace!
+vs.analyzer/esc-trace?
 vs.analyzer/java-lowering?
 vs.analyzer/ls-core-name?
 vs.analyzer/make-list

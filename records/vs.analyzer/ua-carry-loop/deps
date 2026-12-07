@@ -15,6 +15,7 @@ vs.analyzer/esc-zh-loop
 vs.analyzer/make-list
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.analyzer/ua-block
 vs.analyzer/ua-loop-binds
 vs.analyzer/ua-ltail

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-exit
 source src/vs/analyzer.vs
-span sha256:14eedaf4b6ea3389b1c0c9bea0c7ffa6586ce5a6f9e3d7dc59925f6c621d3dac 888
-module fn fn.wasm sha256:8c6eafda01770f15824ef1b26efebe01bcf9262c85a25dafdfd833d957a5638c 6059 kind=1
+span sha256:2c543fe013052bd7118931e565b248a02e0b7869769ff18fe15baf3573427687 1277
+module fn fn.wasm sha256:10163e39bd131627020ee6c7a79be4f1f13b4372d5f3f392ca8a3a283e123d2c 6462 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -36,7 +36,7 @@ leaf fn 29 "vs.analyzer/make-list"
 leaf fn 30 "refuse "
 leaf fn 31 "r16 try"
 leaf fn 32 "vs.analyzer/ua-bad"
-leaf fn 33 "vs.analyzer/ua-read"
+leaf fn 33 "vs.analyzer/ua-ltail"
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?

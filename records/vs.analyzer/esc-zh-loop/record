@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/esc-zh-loop
 source src/vs/analyzer.vs
-span sha256:40f8f4280710b9ac02cbb8ddae9cfa2aa8cd6982b553b3f7207666ca8d57afbd 934
-module fn fn.wasm sha256:e8b4abd234053c89f89431d1dc55e70f89f51aa1460478243cabdbed79b95e49 3602 kind=1
+span sha256:b3d881935f19fcfca58c0a06314199dd66af6ad7c8c15e48017f59693e8ec1dc 1017
+module fn fn.wasm sha256:21685fafd66ec4bd45b4b309158dd8bd163f90e35ffe224ca36e1086df1e9754 4300 kind=1
 leaf fn 0 "vs.analyzer/zh-on?"
 leaf fn 1 "js-length"
 leaf fn 2 "vs.analyzer/esc-zh-shadowed?"
@@ -30,7 +30,10 @@ leaf fn 23 "str"
 leaf fn 24 "println"
 leaf fn 25 "zh loop: not linear, as written"
 leaf fn 26 "zh loop: needs a helper, as written"
-leaf fn 27 "zh loop: off or shadowed"
+leaf fn 27 "zh loop handed "
+leaf fn 28 "pr-str"
+leaf fn 29 "zh loop: off or shadowed"
 inline vs.analyzer/esc-trace!
+inline vs.analyzer/esc-trace?
 layout value
 minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
