@@ -2079,6 +2079,24 @@ int main(int argc, char **argv) {
       if (*head) snap_kick(argc, argv, head, self_aot);
       return erc;
     }
+    /* THE -e TIER-UP's entry (and any entry the cached front kept): its env names the tree's cached front
+     * (<cache>/front/<tree>/front.wasm), not the seed, so the seed's test above misses it — and the interpreters below
+     * answered first, so a form compiled for this commit still ran interpreted (MEASURED 2026-12-06, the box: the
+     * tier-up's certified entry stood and fib 24 ran 2.4 s interpreted, every run). This commit's entry, certified,
+     * is run here, before any interpreter — eval_fast's law: this commit's entry by a stat a file; an earlier commit's
+     * adopted only when its sources hash the same and the tree is clean (so a pull keeps a compiled form compiled). */
+    if (!front || !*front) {
+      char cf[PATH_MAX * 2 + 64], rr[PATH_MAX];
+      cache_root(cache, sizeof cache);
+      if (*head && realpath(ROOT, rr)) {
+        for (char *c = rr; *c; c++) if (*c == '/') *c = '%';
+        snprintf(cf, sizeof cf, "%s/front/%s/front.wasm", cache, rr);
+        if (exists(cf) && (erc = eval_fast(cf, argc, argv, head, 1)) >= 0) {
+          snap_kick(argc, argv, head, self_aot);
+          return erc;
+        }
+      }
+    }
     double te = tier_now_ms();
     if ((erc = snap_run(argc, argv, head, self_aot)) >= 0) {
       if (erc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
