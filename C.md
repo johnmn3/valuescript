@@ -61,3 +61,15 @@ STATUS 2026-12-07 16:49 ET — C3, C4, C5 done on disp-1207/c-hygiene (docs only
 Decisions needed from John: D2, D3 (KEY-AUDIT.md), D5 (retire ER-NE-3 / Bazel :vs-up gate), D11 (is GitHub's macos-15
   runner "built on a Mac"?). Next: C6 optional; not started.
 READY disp-1207/c-hygiene 895ad5e38f base=8062c6b678 key-touching=no kernel=no verified=C2 audit sweep, C3 66/0 + A/B isolation, C4 17/17 + DONE + geomeans x9.0/x12.9, C5 Linux gate measured (FAIL) not-verified=B's own threads module (needs a real second pair); macOS gate (John's Mac)
+
+STATUS 2026-12-07 17:29 ET — on John's instruction ("Get those fixes merged to main"), c-key-touch + c-hygiene are ON MAIN:
+  8062c6b678 -> cc9f1ad166 -> 624a050ba1, fast-forward, docs + toolchain/engine-prebuilt/key-touch.sh only; source key
+  dcc1e17d29594d57 unchanged, check-pin OK for both pinned packs (VERIFIED). No pack rebuild needed for this push.
+- C3 closed as far as it goes: a REAL second builder (the dev image, sealed symtab) is never served A's threads module
+  (VERIFIED). Defect for the owner of build.vs/bake.vs: `vs run` under any builder but the shipped pair dies rc 70 —
+  the mesh link exits 0 with no MESH receipt and mesh-link! (build.vs:883-913) drops the module silently. Cause NOT
+  VERIFIED. docs/receipts/run-cache-key-native-2026-12-07.txt §5.
+- C6 blocked on K-1's binary builder row: every remaining ER-14 library row joins buffers, and vs.base.bin/join today
+  costs two extra copies (bin.vs:53-59); moving them now breaks the zero-copy rule. rt-bin-join/new is on neither main
+  nor disp-1207/k1 (VERIFIED by grep). C6 starts when K-1 carries the row.
+- Mac seat: no Mac folder is attached to this session (list_computer_folders empty); the receipt waits for John's Mac.
