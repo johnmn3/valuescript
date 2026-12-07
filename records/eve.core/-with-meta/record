@@ -3,9 +3,8 @@ name eve.core/-with-meta
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:61678c47509d39d2c959378c8a2b2cfda7d1acb5bb8169a601bdd72b21cbb5d1 45
 order 1000000
-module fn fn.wasm sha256:31ba56cc0aed4e54a3f95fdf6570dec97b9cea70c8b33aea335652bd34480679 544 kind=1 arity=66
+module fn fn.wasm sha256:bc58c027d42a123f5089ac5866037a155b6117a8e98b0cc5044e4a151be593a3 521 kind=1 arity=66
 leaf fn 0 "eve.core/IWithMeta--vs-t--with-meta"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

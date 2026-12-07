@@ -3,7 +3,7 @@ name eve.tally/hamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:902a42944e95e963031f5a9364caba57f7bfb34535ff3ca065b72ee791fef5f3 488
 module meta meta.wasm sha256:19d7d9f7e7802ec5e9ac597461c8b2a6bbaa8e9059feed402291fa5d729cc57f 940 kind=0
-module fn fn.wasm sha256:d53d81f3da21787daad77e01e5505fff6cbd9ef146b33ed82cba6387835ad626 34161 kind=1 arity=66
+module fn fn.wasm sha256:2dd95aa3a04be6a9083c820bb5b4510ab4db4ab06146b9078bdd263af6c88ff9 26931 kind=1 arity=66
 leaf meta 0 "eve.tally/hamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,20 +35,23 @@ leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 10 "vs.core/num-long"
 leaf fn 11 "vs.core/num-sub"
 leaf fn 12 "vs.core/num-ulong"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "vs.core/num-inc"
-leaf fn 15 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 16 "lookup-value"
-leaf fn 17 "vs.core/num-bnot"
-leaf fn 18 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "\x02:hamt"
-leaf fn 21 "conj"
-leaf fn 22 "eve.tally/value-ref"
+leaf fn 13 "vector?"
+leaf fn 14 "transient"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "persistent!"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 19 "lookup-value"
+leaf fn 20 "vs.core/num-bnot"
+leaf fn 21 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "\x02:hamt"
+leaf fn 24 "conj!"
+leaf fn 25 "conj"
+leaf fn 26 "eve.tally/kv-refs"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/children
-inline eve.tally/kv-refs
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

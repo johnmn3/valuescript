@@ -2,11 +2,13 @@ vs-record 1
 name eve.flat.chunk/->FlatVec
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f1d730bb6cd9ca1f30e6d4b3f4b1b7dc30e6abf6709261e93201fb82f8165984 236
-module value value.wasm sha256:ff2451c012ead82d4adc142723514c24cb4d196d3103573cd1c13069622686ff 476 kind=2
+module value value.wasm sha256:e0f8b2822e1d3420924f41c458e4ce30b32f68c98817858654c81f6e3b0c7134 519 kind=2
 module meta meta.wasm sha256:8dbc87b0abc7d817916a7e97e081bdbf24c2a5b9a4e95ec7a81d2c9f9b7c0648 700 kind=0
 module fn fn.wasm sha256:9af548b5d71294edddbea30f9b6fea0c48adbd2ea3a2a40b6e952643a77cb8e9 832 kind=1 arity=69
 leaf value 0 "eve.flat.chunk/->FlatVec"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/->FlatVec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +32,4 @@ leaf fn 7 "\x02:_d"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "vs.core/rt-typed-t"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mgimpure
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:68b76dd80ee5db93456528ce662db578ae6da63ab6e80286e049851c5b931612 82
-module kbody k1.body sha256:79a85a1cea7d8186386bd001df8d40dd7bb80d148786a98dce7bb74f550f7c69 28 mode=k1
+module kbody k1.body sha256:b74bd2e11b58a8475adaa5ce28065820b1f035a81dc066aa3f11da21aac56452 28 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

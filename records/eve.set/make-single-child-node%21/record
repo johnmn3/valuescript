@@ -3,7 +3,7 @@ name eve.set/make-single-child-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:9c42547264e7209f39b0d7d7be0e3dad2c661a0f75cbc65081ef01a976fa1bc5 406
 module meta meta.wasm sha256:252cbab151c832e8c5f82f8483501f6156b461fd27c3a58579d911affeb0f54c 845 kind=0
-module fn fn.wasm sha256:13f91d0b30bb8ce6d0d66d1eb34e948870e9c46ededd30155dc83f4603e18f23 18067 kind=1 arity=67
+module fn fn.wasm sha256:6f9dc9b854c0b5d6bf70e61dd5bd94366e816cd160441ad41917b97c2ada5b68 18071 kind=1 arity=67
 leaf meta 0 "eve.set/make-single-child-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

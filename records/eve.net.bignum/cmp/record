@@ -3,7 +3,7 @@ name eve.net.bignum/cmp
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:0a6167e6ac511f1688f884ef220742997d61c647d023c820fdc22bda5079cf8d 301
 module meta meta.wasm sha256:00dda3d9b0af73698b4035bd60dc338a15fda6ec1fe2e4f7d0d0fab3e908bef3 793 kind=0
-module fn fn.wasm sha256:0603758bcc962d8d4a28c15220b3ab0e1253b1f8fc26d838ed633323419e4862 1273 kind=1 arity=66
+module fn fn.wasm sha256:85b56ad27ce18b2b58f6914bc68fc3d51329cdb7a44b1821838fb92ffd0d27be 1277 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 3 "nth"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-gt"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

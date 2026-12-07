@@ -1,0 +1,11 @@
+vs-record 1
+name clo-51fbe567c708a1e1
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:984a9eb0594a79e6bdcd55ad3f506d0dcfaa3ef8d291c73686d55bc6154b7a12 160
+module clo-51fbe567c708a1e1 clo-51fbe567c708a1e1.wasm sha256:fc2c85bc970f99e44e622b60ff755a17dc36d623d5a32d70a53f6db604610a19 696 kind=1 cid=clo-51fbe567c708a1e1 capc=0 argc=1 arity=65
+leaf clo-51fbe567c708a1e1 0 "nth"
+leaf clo-51fbe567c708a1e1 1 "eve.flat.chunk/flat-handle?"
+leaf clo-51fbe567c708a1e1 2 "eve.flat.chunk/unpack"
+leaf clo-51fbe567c708a1e1 3 "lookup-value"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-cd34988e50fcb71e
+source vendor/eve/src/eve/thread/fold.cljc
+span sha256:b4aaee3fea7d72a93725a0394fdf3deb4a28386717270995f82cf9fe78be9dde 1067
+module clo-cd34988e50fcb71e clo-cd34988e50fcb71e.wasm sha256:6d5d6d29d5abae2674ceafa2f0c1250ab80761596f89c53b3a17fce3b264225d 529 kind=1 cid=clo-cd34988e50fcb71e capc=3 argc=0 arity=67
+leaf clo-cd34988e50fcb71e 0 "rest"
+leaf clo-cd34988e50fcb71e 1 "clo-a6a7e5baea946514"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

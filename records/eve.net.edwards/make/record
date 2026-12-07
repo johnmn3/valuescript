@@ -3,7 +3,7 @@ name eve.net.edwards/make
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
 module meta meta.wasm sha256:045c2b2dd9cc4bcb568c917eab3ed13db5dec5a92c7c7c363372a136313934cf 717 kind=0
-module fn fn.wasm sha256:a5117fc347a9189e6100fbdac6e4fa0e1ac98adfb608999f5f25e3ea09b0e070 2297 kind=1 arity=65
+module fn fn.wasm sha256:43cbb30ae727c2347aeff51416cbab47341618c7ed2a3f19a3067f32db1d1a95 2303 kind=1 arity=65
 leaf meta 0 "eve.net.edwards/make"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,19 +44,19 @@ leaf fn 23 "eve.net.edwards/E-SQRT-BE"
 leaf fn 24 "eve.net.edwards/BX-BE"
 leaf fn 25 "eve.net.edwards/BY-BE"
 leaf fn 26 "vector"
-leaf fn 27 "clo-cfb2c0106e4e450d"
+leaf fn 27 "clo-f209a166588b30b7"
 leaf fn 28 "clo-aeaa6bbbb11b4cd0"
 leaf fn 29 "clo-71180b735862c209"
 leaf fn 30 "clo-2c6a1a00ac054c46"
 leaf fn 31 "conj"
-leaf fn 32 "clo-597b0246e15eef53"
-leaf fn 33 "clo-db016b512ba9143a"
+leaf fn 32 "clo-1ca92a1fee347fb6"
+leaf fn 33 "clo-922134bbab5fb832"
 leaf fn 34 "\x02:scalarmult"
-leaf fn 35 "clo-3fe6b9a29f0a2d59"
+leaf fn 35 "clo-45d68ddeac8f2cd4"
 leaf fn 36 "\x02:mul-add"
-leaf fn 37 "clo-7134c8733628e1be"
+leaf fn 37 "clo-8b476dbcc2cd9a79"
 leaf fn 38 "\x02:x25519"
 leaf fn 39 "\x02:base"
 leaf fn 40 "vs.core/rt-kvmap-own"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

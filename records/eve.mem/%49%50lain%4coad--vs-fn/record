@@ -3,7 +3,7 @@ name eve.mem/IPlainLoad--vs-fn
 source vendor/eve/src/eve/mem.cljc
 span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
 order 1000000
-module fn fn.wasm sha256:7fb0d0a0ba8efb8f93eb58d547b679854ab496e5737e464c7c76c3b1208c5cb4 5498 kind=1 arity=66
+module fn fn.wasm sha256:3b516c0cd45dd06ca1996d04596a4b6635d236b9c8d20044bf69133535d74aab 5502 kind=1 arity=66
 leaf fn 0 "eve.mem/IPlainLoad"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

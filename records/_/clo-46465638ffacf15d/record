@@ -1,0 +1,14 @@
+vs-record 1
+name clo-46465638ffacf15d
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-46465638ffacf15d clo-46465638ffacf15d.wasm sha256:b8865f342963610435f1b7a6ba63fb53ce7ecf2a847f9f14dbe32670f313e57e 704 kind=1 cid=clo-46465638ffacf15d capc=0 argc=2 arity=66
+leaf clo-46465638ffacf15d 0 "\x02:sio__"
+leaf clo-46465638ffacf15d 1 "vs.core/prog-h-raw-get"
+leaf clo-46465638ffacf15d 2 "\x02:offset__"
+leaf clo-46465638ffacf15d 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-46465638ffacf15d 4 "vs.core/num-int"
+leaf clo-46465638ffacf15d 5 "eve.core/IIndexed--vs-t--nth"
+leaf clo-46465638ffacf15d 6 "vs.core/rt-ptc-fn"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

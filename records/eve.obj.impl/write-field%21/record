@@ -3,7 +3,7 @@ name eve.obj.impl/write-field!
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:16af62317c44387107fb36585e97c3a187482ee25d59b421454d748b8319e824 543
 module meta meta.wasm sha256:5c85c055288c082f1df65fafdaba211432d48bbdae9ffb05bf1d26c9ea3444ea 923 kind=0
-module fn fn.wasm sha256:c6d73f54b587e21c1904c2c93f528ac7bf4f5fd5a187daf9beb5c663640d7d65 23278 kind=1 arity=69
+module fn fn.wasm sha256:1c2a270f3b31839aa47204b6ce4c300f415fd81beea14368160604fc73046c46 24306 kind=1 arity=69
 leaf meta 0 "eve.obj.impl/write-field!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,4 +83,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

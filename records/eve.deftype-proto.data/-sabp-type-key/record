@@ -3,9 +3,8 @@ name eve.deftype-proto.data/-sabp-type-key
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1270a9ccb144d4abac65eedd8737d0ef7eb8a77ad19a605dbdfc8e884662cd5c 49
 order 1000000
-module fn fn.wasm sha256:ae2f173fddac4e30d66f8a54ef4e2b96a2a10e1df731c7efc41612be9ff09650 533 kind=1 arity=65
+module fn fn.wasm sha256:7ac20d0f8f98c993f98b9a0ebac61eb9d2d54e2db341e57aa69478a0c6b04703 510 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

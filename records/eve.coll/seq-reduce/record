@@ -3,8 +3,8 @@ name eve.coll/seq-reduce
 source vendor/eve/src/eve/coll.cljc
 span sha256:211e0da1c52f6e94a34e45efc4eaca32a78bdd2851b692e689cca0d4e8ed10e8 408
 module meta meta.wasm sha256:23e9aea8b60448dff8f506d9326001dc0e80eb202f3b54957a2422f4a67ac3d5 920 kind=0
-module fn fn.wasm sha256:bc6aa5a13cde78f370645d761edd83c1387947c56b0c3278a14e5217512feb67 1535 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:908c6f8c6055b54b0e82d567a8d7b34f5a2ce0e8b06fab372a8aa1682ddb2922 1780 kind=1 arity=67
+module fn fn.wasm sha256:8dcf2494f35e21a905c3930b440583400535deecc66dd20fc225aeb0ea0881a1 1504 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:f5af52ea84645741a5b72c7975af87cbd7588f3ba773a132265c5cccd93c7dec 1749 kind=1 arity=67
 leaf meta 0 "eve.coll/seq-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,24 +24,22 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ISeqable--vs-t--seq"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "seq?"
-leaf fn 4 "eve.core/host-seq"
-leaf fn 5 "first"
-leaf fn 6 "next"
-leaf fn 7 "eve.coll/seq-reduce"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "seq?"
+leaf fn 3 "eve.core/host-seq"
+leaf fn 4 "first"
+leaf fn 5 "next"
+leaf fn 6 "eve.coll/seq-reduce"
 leaf fn.1 0 "eve.core/ISeqable--vs-t--seq"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.core/rt-ptab-call1"
-leaf fn.1 3 "seq?"
-leaf fn.1 4 "eve.core/host-seq"
-leaf fn.1 5 "first"
-leaf fn.1 6 "reduced?"
-leaf fn.1 7 "deref"
-leaf fn.1 8 "next"
+leaf fn.1 1 "vs.core/rt-ptc-call1"
+leaf fn.1 2 "seq?"
+leaf fn.1 3 "eve.core/host-seq"
+leaf fn.1 4 "first"
+leaf fn.1 5 "reduced?"
+leaf fn.1 6 "deref"
+leaf fn.1 7 "next"
 inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.thread.cell/ICell--vs-fn
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:524bbe7ed26041156976fbe270d0bd86ee6abb3589a22c9785c8dbbe24832c44 537
 order 1000000
-module fn fn.wasm sha256:d86cb7b1c860abff59eacd35a5700170e06403494ca349db3530ef67e8e551b7 5507 kind=1 arity=66
+module fn fn.wasm sha256:c737ca8463b9154b1649b0cba2f0fafb6ea9e5755e78656a401d7d81bea2b270 5511 kind=1 arity=66
 leaf fn 0 "eve.thread.cell/ICell"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

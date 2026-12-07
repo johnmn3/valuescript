@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d79d9313df572df7
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-d79d9313df572df7 clo-d79d9313df572df7.wasm sha256:996a10807c0b6dc51c1de4c94314cf6fc62d8cdce0f05037e833909b252c5c76 690 kind=1 cid=clo-d79d9313df572df7 capc=0 argc=1 arity=65
+leaf clo-d79d9313df572df7 0 "\x02:sio__"
+leaf clo-d79d9313df572df7 1 "vs.core/prog-h-raw-get"
+leaf clo-d79d9313df572df7 2 "\x02:offset__"
+leaf clo-d79d9313df572df7 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-d79d9313df572df7 4 "eve.vec/->transient-vec"
+leaf clo-d79d9313df572df7 5 "lookup-value"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-69af6f0dda33ef6d
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-69af6f0dda33ef6d clo-69af6f0dda33ef6d.wasm sha256:f980e0598afbfe736bc7c6521d5a9c104461b0ad3c6ae8faa8fd21a92cd03e67 1115 kind=1 cid=clo-69af6f0dda33ef6d capc=0 argc=3 arity=67
+leaf clo-69af6f0dda33ef6d 0 "\x02:n"
+leaf clo-69af6f0dda33ef6d 1 "vs.core/prog-h-raw-get"
+leaf clo-69af6f0dda33ef6d 2 "vs.core/num-integer?"
+leaf clo-69af6f0dda33ef6d 3 "vs.core/num-le"
+leaf clo-69af6f0dda33ef6d 4 "vs.core/num-lt"
+leaf clo-69af6f0dda33ef6d 5 "eve.bin/ubyte"
+leaf clo-69af6f0dda33ef6d 6 "lookup-value"
+leaf clo-69af6f0dda33ef6d 7 "vs.core/num-sub"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

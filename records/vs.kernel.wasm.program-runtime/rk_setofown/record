@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_setofown
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5f59e177708c89d2d45551a912e33918eda61468e3e6af9de5d0f85796a31fa4 183
-module kbody k1.body sha256:43ee278cd3e106b4c514912d69e3a22a7e5ef032489c0ca5615c8dd30fdf1557 19 mode=k1
+module kbody k1.body sha256:853e2e3d81e0ae6af035002cf85dc6ffb2680762828d43a2bd418d0d03df4ebf 19 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-setof-own"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

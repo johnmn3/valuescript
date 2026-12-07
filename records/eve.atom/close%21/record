@@ -3,7 +3,7 @@ name eve.atom/close!
 source vendor/eve/src/eve/atom.cljc
 span sha256:01ce36cc8f1de6ef1d0e3be492ce60c0b11565eadf4bb58a8d41b12790ab7698 500
 module meta meta.wasm sha256:1fce0c602f3ddb0fb9c2b1692d4bab36ab851f753c47562d9017380b6ae78197 1083 kind=0
-module fn fn.wasm sha256:ae727e282cecfd3726aa135e65e40b3994c864734cd7188f9510fc2124edb662 2422 kind=1 arity=65
+module fn fn.wasm sha256:75815db64dede313e2debc2ec32e7693776007484fe02ab155aa6bf7810487be 2412 kind=1 arity=65
 leaf meta 0 "eve.atom/close!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -21,27 +21,27 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "seq?"
-leaf fn 4 "seq-to-map-for-destructuring"
-leaf fn 5 "\x02:base-path"
-leaf fn 6 "get"
-leaf fn 7 "\x02:root-r"
-leaf fn 8 "\x02:slot-idx"
-leaf fn 9 "\x02:heartbeat"
-leaf fn 10 "\x02:closed?"
-leaf fn 11 "deref"
-leaf fn 12 "reset!"
-leaf fn 13 "eve.atom/journal-checkpoint!"
-leaf fn 14 "vs.core/rt-drop-own"
-leaf fn 15 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:base-path"
+leaf fn 5 "get"
+leaf fn 6 "\x02:root-r"
+leaf fn 7 "\x02:slot-idx"
+leaf fn 8 "\x02:heartbeat"
+leaf fn 9 "\x02:closed?"
+leaf fn 10 "deref"
+leaf fn 11 "reset!"
+leaf fn 12 "eve.atom/journal-checkpoint!"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
+leaf fn 15 "lookup-value"
 leaf fn 16 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
 leaf fn 17 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 18 "vs.core/num-mul"
 leaf fn 19 "vs.core/num-add"
 leaf fn 20 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 21 "vs.core/rt-ptab-call3"
+leaf fn 21 "vs.core/rt-ptc-call3"
 leaf fn 22 "eve.deftype-proto.data/OFFSET_WS_STATUS"
 leaf fn 23 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 leaf fn 24 "\x02:sio"
@@ -55,4 +55,4 @@ leaf fn 31 "swap!"
 inline eve.atom/atom-domain-state
 inline eve.atom/release-domain!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

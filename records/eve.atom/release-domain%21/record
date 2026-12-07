@@ -3,7 +3,7 @@ name eve.atom/release-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8aa698322a2f6266ba9e8642f780185965f0b4d690e3e6e70cb5b5f9fa7be686 688
 module meta meta.wasm sha256:9fa38fa56953b44cc68588817d4a7243bffbd5e1897ef4c40577c01aa0bfc232 783 kind=0
-module fn fn.wasm sha256:735cb80780a42b8cddd6725728866d34cad3a5788dd535edf27f44166254f32b 2073 kind=1 arity=65
+module fn fn.wasm sha256:f69a13b01acd146995b123de16a4072501d78627372800f70e1138bf906c3f75 2068 kind=1 arity=65
 leaf meta 0 "eve.atom/release-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,7 +38,7 @@ leaf fn 15 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 16 "vs.core/num-mul"
 leaf fn 17 "vs.core/num-add"
 leaf fn 18 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 19 "vs.core/rt-ptab-call3"
+leaf fn 19 "vs.core/rt-ptc-call3"
 leaf fn 20 "eve.deftype-proto.data/OFFSET_WS_STATUS"
 leaf fn 21 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 leaf fn 22 "\x02:sio"
@@ -50,4 +50,4 @@ inline eve.atom/mmap-release-slot!
 inline eve.deftype-proto.alloc/release-domain-sio!
 inline eve.process/stop-timer!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

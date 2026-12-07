@@ -3,9 +3,8 @@ name eve.flat.chunk/-tkey
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
 order 1000000
-module fn fn.wasm sha256:6afa8a98c1fd398e4688a050260a68e6377a8d214adc3d28f3913cfb08998187 518 kind=1 arity=65
+module fn fn.wasm sha256:55ca71c6b10c403b7dfadc11e90c5efbef30a3f8f7675371b22e7cf09637f530 495 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IRecordInfo--vs-t--tkey"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.atom/mmap-unpin-epoch!
 source vendor/eve/src/eve/atom.cljc
 span sha256:be55a677ba3e71853c7d916db78505f7352e8dfb29440681024e8fb511b8cb9f 188
 module meta meta.wasm sha256:5bc58cc191b4ab899515dcc7338f35363ab4a4e93ce8a8506edb0ced30d40cc0 909 kind=0
-module fn fn.wasm sha256:d7c9d29da54a9180ce1754914d08ee4135a43354c318f14468a30845e76b020f 922 kind=1 arity=66
+module fn fn.wasm sha256:18084602544fca020716293f4961537ac43cc6ef070f2b2944b63006ee4e366d 917 kind=1 arity=66
 leaf meta 0 "eve.atom/mmap-unpin-epoch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,8 +29,8 @@ leaf fn 3 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 7 "vs.core/rt-ptab-call3"
+leaf fn 7 "vs.core/rt-ptc-call3"
 inline eve.atom/worker-slot-offset
 inline eve.mem/-store-i32!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

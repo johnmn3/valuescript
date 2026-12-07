@@ -1,3 +1,4 @@
+clojure.core/identical?
 clojure.core/merge
 eve.deftype-proto.data/-sabp-type-key
 eve.deftype-proto.data/IEveRoot

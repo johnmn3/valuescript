@@ -3,7 +3,7 @@ name eve.net.sha512/schedule
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:0fced6d131cada2d2a71f9f3e44ce9255ad090a3995e70b6673794ab57e1bb17 332
 module meta meta.wasm sha256:85d95e41398f5b010f10bf0b6740818053555d5e8197ab243bd63627f4eafb29 782 kind=0
-module fn fn.wasm sha256:4086f56ec663e302621807df869711402a7a473858f9ca0f4ac2ad0514b33621 34163 kind=1 arity=65
+module fn fn.wasm sha256:50651c17828e3b839b3e4d72ed9b7a1f023459821381af30eec1c906ea061105 67010 kind=1 arity=65
 leaf meta 0 "eve.net.sha512/schedule"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,25 +19,29 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/char-count"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-sub"
-leaf fn 3 "nth"
-leaf fn 4 "eve.net.u64/POW2"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.core/num-quot"
-leaf fn 7 "identity"
-leaf fn 8 "vs.core/num-mod"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "eve.net.u64/TWO32"
-leaf fn 12 "vs.core/num-bnot"
-leaf fn 13 "cons"
-leaf fn 14 "seq-rest"
-leaf fn 15 "eve.net.sha512/add"
-leaf fn 16 "conj"
+leaf fn 0 "vector?"
+leaf fn 1 "transient"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "persistent!"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "nth"
+leaf fn 7 "eve.net.u64/POW2"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-quot"
+leaf fn 10 "identity"
+leaf fn 11 "vs.core/num-mod"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "eve.net.u64/TWO32"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "cons"
+leaf fn 17 "seq-rest"
+leaf fn 18 "eve.net.sha512/add"
+leaf fn 19 "conj!"
+leaf fn 20 "conj"
 inline eve.net.sha512/rotr
 inline eve.net.sha512/xor3
 inline eve.net.u64/shr
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

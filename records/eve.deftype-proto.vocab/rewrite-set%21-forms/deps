@@ -1,4 +1,5 @@
 apply
+clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
 contains?

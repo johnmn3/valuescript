@@ -3,11 +3,13 @@ name eve.vec/->transient-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
 order 1000000
-module value value.wasm sha256:fec3144ac4f999cf8e23b167984a71beffec2000e8dcda759b82adf3b4cf687d 475 kind=2
+module value value.wasm sha256:5d8058a2fb087a6ea79b66126cedfa728c60a2773ac799f9f0abfb0d7fc27052 518 kind=2
 module meta meta.wasm sha256:50c6e6421f56f2416d58736acbae95eb6713c80a43c72d0cbca18db9b877178e 698 kind=0
-module fn fn.wasm sha256:c44f645ca0bdbb7db8f972f57c8756cc2d393ae14c663bd150707f7c6c28db3c 1676 kind=1 arity=65
+module fn fn.wasm sha256:223ea1d6705f6ef704803ef89633ba07db6649a710f8fc2b7be606aa93aea392 1703 kind=1 arity=65
 leaf value 0 "eve.vec/->transient-vec"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.vec/->transient-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +23,9 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 3 "lookup-value"
 leaf fn 4 "some?"
 leaf fn 5 "vs.core/prog-h-vs-type"
 leaf fn 6 "eve.deftype-proto.alloc/LoggingSlabIO"
@@ -37,8 +39,8 @@ leaf fn 13 "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape"
 leaf fn 14 "\x02:vs-lay--1679067756"
 leaf fn 15 "vs.core/rt-struct-alloc-t"
 leaf fn 16 "vs.core/rt-struct-set-mut"
-leaf fn 17 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 18 "eve.vec/vec-from-header"
+leaf fn 17 "eve.vec/vec-from-header"
+leaf fn 18 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 19 "\x02:vs-type"
 leaf fn 20 "eve.vec/TransientEveVector"
 leaf fn 21 "\x02:v"
@@ -47,4 +49,4 @@ leaf fn 23 "\x02:sio"
 leaf fn 24 "vs.core/rt-kvmap-own"
 leaf fn 25 "vs.core/rt-typed-t"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

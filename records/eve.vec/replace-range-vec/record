@@ -3,7 +3,7 @@ name eve.vec/replace-range-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:826f62bdb3b14a5851dd9409ca75c634ea7d40b31c03b05de44586a86d1d3d79 496
 module meta meta.wasm sha256:62b1e9bb12e0a67c34ba8dd0d210ec79ebf461900fb5c8734b38ca05c4ef4456 1040 kind=0
-module fn fn.wasm sha256:65bd7581dcded447b04c9f2f5fdd8e175d4e1e89e17c467ceebb75ca2a6fe9c4 942 kind=1 arity=69
+module fn fn.wasm sha256:bbbb18f47334b99660f97fd5013ae22fc6888515c531dc340b8e37f3bb886797 923 kind=1 arity=69
 leaf meta 0 "eve.vec/replace-range-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,15 +27,14 @@ leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.vec/elem-block-offsets"
 leaf fn 1 "subvec"
 leaf fn 2 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/rt-ptab-call1"
-leaf fn 5 "into"
-leaf fn 6 "vs.core/char-count"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vec"
-leaf fn 9 "eve.vec/assemble-vec!"
-leaf fn 10 "eve.vec/vec-from-header"
+leaf fn 3 "vs.core/rt-ptc-call1"
+leaf fn 4 "into"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vec"
+leaf fn 8 "eve.vec/assemble-vec!"
+leaf fn 9 "eve.vec/vec-from-header"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.vec/build-vec
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

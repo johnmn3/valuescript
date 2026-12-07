@@ -3,7 +3,7 @@ name eve.region/xchg32
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:6a79ab035126e9350d86674a0f91aa9d5a35d0af1f9c02bf7d952580d82d634f 103
 module meta meta.wasm sha256:8dc9a9dd97f144f41776ecb8e7102301ea20e1b1d120e5db049bade5b8e8915c 785 kind=0
-module fn fn.wasm sha256:6ded5a57056b0c6c9e5bc6fa1cb94b3b8ac57dc82b7660f23278c39b62d88ecf 1193 kind=1 arity=66
+module fn fn.wasm sha256:0b5bcf79047525cf1aab097ec782605b79169cce86e4bceaf8c5bcab3da8a1f1 1197 kind=1 arity=66
 leaf meta 0 "eve.region/xchg32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 1 "mmap/load-i32"
 leaf fn 2 "mmap/cas-i32!"
 leaf fn 3 "vs.core/num-equals"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

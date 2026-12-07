@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/ed25519-sign
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:a03eaa8999016c8e692ae7ce235243a54b0d0f377888bc6743c036c6bc60e9c4 123
-module meta meta.wasm sha256:5485c3ce82897feaeda18183116f81feb398832ba4b74c944a0b7ab984dd55e8 860 kind=0
-module fn fn.wasm sha256:0368bbf95faaf8d86810bdad6ec8a3af7ff1a7224fd5e3e9031795144bafa07e 478 kind=1 arity=66
+span sha256:451d2658e3566d1f985e969e7c389f2b9f3bc773c1d656be01bc86e53c6b4ffd 142
+module meta meta.wasm sha256:dcb4689d304a3a7ac6b11ecfacb2202b5f523ce337193de40ea304472ae9bbbd 879 kind=0
+module fn fn.wasm sha256:dc4d9217dabcce7d8e35968fba63b8f0667495799658b0135e1ce53a1ffdceac 550 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-sign"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01ed25519-sign"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "the 64-byte signature of the message under a 32-byte secret seed"
+leaf meta 9 "the 64-byte signature of the message under a 32-byte secret seed (RFC 8032 \xc2\xa75.1.6)"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01seed"
 leaf meta 12 "\x01msg"
@@ -21,7 +21,9 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.net.ed25519/sign"
-inline eve.net.portable-crypto/ed25519-sign
+leaf fn 0 "eve.crypto/ROWS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:sign"
+leaf fn 3 "get"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter c915a49c0dd7be69195394f87b79385d46ae2e3d16ece1fb3fdb1181b77ed25f

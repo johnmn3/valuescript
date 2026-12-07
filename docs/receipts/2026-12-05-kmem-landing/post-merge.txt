@@ -1,0 +1,85 @@
+# The kmem landing after its merge of origin/claude/amazing-dijkstra-uj6ahi (8662fb23845, pushed 4:16 PM ET): the
+# landing's named tests and the chat01 replay on the landed pair at the merged pin. Times ET, 2026-12-05. Every heavy
+# run under flock heavy.lock. No prices.tsv row covers these runs, so each was killed at 2x its receipted time here
+# (tests.txt). Scripts: the session scratchpad's kmem/post-merge.sh (named tests, replay) and the diagnostic run below.
+
+## the merge (procedure.md §2)
+merge base c3e865e49c6; theirs 7 commits / 14 files (source-map page builds, the image-runner spike), ours 2 commits;
+no file on both sides; theirs touches no records/, no src/vs/kernel/wasm/ and no corpus file (docs/build.md: parse.vs,
+records.vs, main.vs, build.vs are not among the thirteen). Sweep: git grep -I -l -E '^(<{7}|>{7})( |$)' 8662fb23845
+-> 0 files. scripts/check-tier1 -> TIER1: GREEN (check-prices PASS).
+
+## the dev image: current, not relinked
+valuescript-dev.key d551488e3687b0ab-e92ce7e127845ca6 = <pair sha16>-<HEAD:records id16>; HEAD:records is
+e92ce7e127845ca6 at 73b705fa1ef, 1d182492af3 and 8662fb23845 alike (the merge moved no record), so `vs build
+--dev-image` would link the same stream to the same key: the image shipped in 1d182492af3 (dev.txt, 4fef48dd23caf655)
+is this pin's, and this box's cache /root/.cache/vs-hosts/dev-image/d551488e3687b0ab-e92ce7e127845ca6/byform.wasm
+reads 4fef48dd23caf655. procedure.md §1 step 1 / §3: once per landing; a second link is not procedure.
+
+## post-merge.sh (START 4:41:54 PM ET, load 1.61; HEAD 8662fb23845 pair d551488e3687b0ab dev 4fef48dd23caf655)
+FRONT rc=0 0 s: `vs: this tree's front sources are newer than the installed front; running the installed front (no
+  compile)` (vs.c: a clean tree never rebuilds its front implicitly; the merge's front changes are source-map env names)
+NAMED rc=124 136 s (kill 136): no file reported — stopped at 2x tests.txt's 68 s
+REPLAY-MODULE d0e00b40172d691e (compiled on pair d551488e3687b0ab, tests.txt REPLAY-COMPILE; the pair is unchanged)
+REPLAY nobound rc=0 6 s: lines=132 pass-end pages=1585 / 1601 / 1601 · 117 x 200, 15 x 409 · traps 0
+REPLAY ws4     rc=0 6 s: lines=132 pass-end pages=1521 / 1537 / 1553 · 117 x 200, 15 x 409 · traps 0
+REPLAY ws4rest rc=0 6 s: lines=132 pass-end pages=1521 / 1537 / 1553 · 117 x 200, 15 x 409 · traps 0
+END 4:44:29 PM ET
+Each replay's TURN lines equal the landing's run of the same mode (replay-nobound.txt, replay-ws4.txt,
+replay-ws4rest.txt) in pass, turn, action, status and pages.
+
+## the named-test kill, diagnosed (START 5:16:54 PM ET, load 1.71; bin/vs test -v --jobs 4, the same two files)
++11s PASS vs/kstat_free_holder_test.vs  (2 passed, 0 failed)
++51s PASS vs/leaf_unit_reclaim_test.vs  (7 passed, 0 failed)
+VS-TEST: files=2 pass=2 fail=0 walled=0   (51 s)
+The killed run was the tree's first bin/vs after the merge; in its window it wrote no compile-cache entry, only the
+req/ and sha/ entries of the four sources the merge changed (toolchain/attach-sourcemap.vs, src/vs/toolchain/records.vs,
+src/vs/main.vs, src/vs/main/build.vs). Cause of its extra ~85+ s: NOT VERIFIED (a first-call cost at a new commit is
+the reading these writes support; nothing else differed: same pair, same front, load 1.6-1.7 both times).
+
+## CORRECTION to 1d182492af3's message
+It reads "WS=4, at rest 1521 / 1537 / 1537". Its own receipt, replay-ws4rest.txt (TURN 2 43 pages=1553), and both
+runs (the landing's rr-landed-ws4rest.out and this one) read 1521 / 1537 / 1553 — the same as WS=4 shipped install.
+Discriminator: the receipt file's pass-2 turn-43 line.
+
+## the five memory-suite reds of tests.txt, re-derived against the previous pair (7:09-7:24 PM ET)
+kold = /home/user/wt/kold at c3e865e49c6, pair c915a49c0dd7be69; kland = the landed pair d551488e3687b0ab. Each file
+alone, `bin/vs test -v --jobs 1` under VS_ENGINE=wasmtime on both (no native front build for kold), not under
+heavy.lock (single files; the scratchpad's kmem/rederive-wt.sh, the coordinator's run), then `bin/vs run <file>` on both
+for the failing assertion (kmem/rd-detail.sh):
+  kcas_displaced_old_test     kold FAIL (11 passed, 1 failed) · kland FAIL (11 passed, 1 failed)
+                              both, byte-identical: `live blocks grew by 4005 over 2,000 rounds` · form: (< g 500)
+  string_units_pairing_test   kold FAIL (3 passed, 1 failed)  · kland FAIL (3 passed, 1 failed)
+                              both: FAIL: (= [6 3 "é"] [6 2 "él"])
+  scope_per_form_test         kold FAIL (33 passed, 1 failed) · kland FAIL (33 passed, 1 failed)
+                              both: expected [[5 1]] · actual [[4 12] [5 4] [7 271] [8 154] [9 78] [10 28] [11 49] [12 69]]
+                              (tests.txt's FAIL(timeout 60s) was the --jobs 4 run; alone it finishes in 37-38 s)
+  page_tier_atom_test         kold WALLED(compile rc 124: timeout 60s) 70 s · kland the same, 72 s
+  tier_policy_atom_test       kold WALLED(compile rc 124: timeout 60s) 81 s · kland the same, 85 s
+All five predate the kmem landing: each reads the same on the previous pair, with the same failing line. None is a
+regression of d551488e3687b0ab.
+
+## the tool defect, fixed
+scripts/kernel-rebuild:68 sourced art_sha_prime from vs-wasm-leg without file_sha (which it calls since 2026-11-30):
+land.txt's `/dev/fd/63: line 3: file_sha: command not found`. Fixed in 532eec613db (the extraction takes file_sha()).
+
+## the three reds, fixed (2026-12-05 evening ET, kland pair, VS_ENGINE=wasmtime; no kernel or corpus edit, so no landing)
+kcas_displaced_old_test  root cause: the swap row's run counter (sw-runs, never reset) passed 4096 in the fourth row;
+                         every value of 4096..65535 is boxed once into program_runtime.vs's permanent wide table
+                         ($bc_wide) — two new values a round, 4,005 over 2,000 rounds. Not the displaced-old path
+                         (kcas_probe7: 2,007 class-3 counting from 4096 the first time, 7 over the same values again,
+                         7 from 0 and from 70000). Fix: sw-round resets the counter; 26894ba77e0.
+                         PASS vs/kcas_displaced_old_test.vs (12 passed, 0 failed), run 7:40 PM ET
+                         (the commit message says ~7:50 PM; the log's start line is 00:40:47 UTC = 7:40 PM ET)
+string_units_pairing     root cause: the pins were the host leg's byte view; the analyzer lowers .substring (c6283)
+host_interop_g13         and 2-arg .indexOf / .lastIndexOf (D69) to char helpers in a user namespace. Re-pinned to the
+                         char view, docs (semantics.md, abi.md, binary-native.md) to match; 593c1296756.
+                         PASS (4 passed, 0 failed) · PASS (16 passed, 0 failed), 7:39-7:40 PM ET
+scope_per_form_test      repetition scaling (windows closed right after the run): 0 [[5 1]] · 1,000 665 blocks over
+                         classes 4-12 · 3,000 1,691 · 10,000 the same 665-odd plus [3 5905] (the dotimes counter's
+                         4096..9999 into the wide table) · 1,000 again identical to the first 1,000: flat, the backlog.
+                         After twelve rounds of rt-epoch-inc + an empty unit + rt-sweep: 0, 1,000, 3,000 and 1,000
+                         again all [[3 12] [5 1]]. The windows now drain before they close; expectation unchanged.
+                         PASS vs/scope_per_form_test.vs (34 passed, 0 failed), run 7:44 PM ET
+page_tier_atom_test,     not run: neither cause above is shared with their compile walls.
+tier_policy_atom_test

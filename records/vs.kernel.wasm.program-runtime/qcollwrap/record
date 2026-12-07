@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/qcollwrap
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:df71a904cf89133fe8bf18a83cca1f84313706f12f977707b264b6be0920c3fd 386
-module kbody k1.body sha256:dfd63fa02cb27ef8a5b75ef7268791bdb42ad20aa4b8c07e982ee5029b0ae432 69 mode=k1
+module kbody k1.body sha256:4d3ef4cc49eb54e9fd70b07cec214b241f791a97a8e167e10fa89b856320b32b 69 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

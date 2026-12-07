@@ -3,9 +3,9 @@ name eve.flat.chunk/emit-flat-value!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:bd301996d731d1e49caa0c9fe4ad200a5b2c6f544108e9e9f68a6cba2fe58524 59
 module meta meta.wasm sha256:ea4a175e7b1c6c078090c4fee5737f902c418033ba45e75237cc9902a79ef864 815 kind=0
-module value value.wasm sha256:73f2b5fb734e5b68800b54f6e866bc0d860ffe4c2a6fd06a021e7d202accac14 483 kind=2
+module value value.wasm sha256:d564eed71756fe7ddc4150f249d7d7a2525ce11af8e2c281943bd9b4a367d7eb 526 kind=2
 module meta.1 meta.1.wasm sha256:6be99661a78551441a9b4bb0e778aa965e8b3232211c79df600cc1a89ab3dc97 714 kind=0
-module fn fn.wasm sha256:e050d32641cdbb2eee48cc18577fdc53e6640dc34b50ac28307ebc3eeaeb4bcb 487 kind=1 arity=66
+module fn fn.wasm sha256:d309db08041a12a222248e32d76d566385f5fb1e5c530e7b9c65b60f2636631f 537 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-flat-value!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,7 +23,9 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/emit-flat-value!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/emit-flat-value!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -37,5 +39,6 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/emit-flat-any!"
+leaf fn 1 "lookup-value"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

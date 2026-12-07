@@ -3,7 +3,7 @@ name eve.vec/splice-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:a54d4273d7f43e3596d23c1303fc2866c03fa138cf8971557141452850c5fef6 683
 module meta meta.wasm sha256:fecbeb3a1c35f99f948e94f7320468624d73940ebd6a2e68e3cf47ebf08ff08f 1241 kind=0
-module fn fn.wasm sha256:220161ad454aa49907d5baaa56eca09c3c048cb8ce8a3dbb9b692a91aef1b215 1024 kind=1 arity=70
+module fn fn.wasm sha256:da7f8e1ef7d637c9279310ec5d07ae0d8824da7fcecf0185f929c717768001d2 1000 kind=1 arity=70
 leaf meta 0 "eve.vec/splice-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,18 +26,17 @@ leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "identity"
-leaf fn 4 "eve.vec/elem-block-offsets"
-leaf fn 5 "clo-c098bebe2960820b"
-leaf fn 6 "vec"
-leaf fn 7 "mapv"
-leaf fn 8 "subvec"
-leaf fn 9 "into"
-leaf fn 10 "eve.vec/assemble-vec!"
-leaf fn 11 "eve.vec/vec-from-header"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "identity"
+leaf fn 3 "eve.vec/elem-block-offsets"
+leaf fn 4 "clo-c098bebe2960820b"
+leaf fn 5 "vec"
+leaf fn 6 "mapv"
+leaf fn 7 "subvec"
+leaf fn 8 "into"
+leaf fn 9 "eve.vec/assemble-vec!"
+leaf fn 10 "eve.vec/vec-from-header"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.vec/build-vec
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

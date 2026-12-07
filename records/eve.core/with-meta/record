@@ -3,9 +3,9 @@ name eve.core/with-meta
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:729ccd6a377abf2285a0b22e0122884a3902eeaed67f8d0fa94544d6d1955cf7 39
 module meta meta.wasm sha256:9ff5d9486ee235fcd4e5975b75dad42895d6907967c0982b25da31cdd61a5dad 724 kind=0
-module value value.wasm sha256:d4020ebcb66087fed4d0bb6d2cbb308089b80d901c2148d6a90144ef1fb8aac8 470 kind=2
+module value value.wasm sha256:dae9a2ceec58514086da1e6dcb7211e8d7181a60cfeba549e68b0d88df5e23f9 510 kind=2
 module meta.1 meta.1.wasm sha256:493062cc1933f241a3ab4b661b6314a0a7e32b68396c364e5369ddd2c7416937 685 kind=0
-module fn fn.wasm sha256:31ba56cc0aed4e54a3f95fdf6570dec97b9cea70c8b33aea335652bd34480679 544 kind=1 arity=66
+module fn fn.wasm sha256:bc58c027d42a123f5089ac5866037a155b6117a8e98b0cc5044e4a151be593a3 521 kind=1 arity=66
 leaf meta 0 "eve.core/with-meta"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,9 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/with-meta"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/with-meta"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -35,8 +37,7 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/IWithMeta--vs-t--with-meta"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 inline eve.core/-with-meta
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

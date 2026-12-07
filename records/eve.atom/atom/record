@@ -3,7 +3,7 @@ name eve.atom/atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:039ec9daf4c0e5a3a7ec6756da75a9836d2e2cda55a3057ec14b0f71a7e970f4 550
 module meta meta.wasm sha256:71946b4213082a9ed99466f707129257a4e8562b1e66a32a59c0044ff8135cce 1067 kind=0
-module fn fn.wasm sha256:083fda468b4a8ec60a9aa52121d523f7a761ad26c7b5fccfe0d152aa56ba3b38 3219 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:1a81131d0786dbfc3def2657eda6544d6a83701abda962b6437ecae0de919d50 3210 kind=1 arity=65 rest=1
 leaf meta 0 "eve.atom/atom"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -64,7 +64,7 @@ leaf fn 39 "eve.atom/anon-counter"
 leaf fn 40 "vs.core/num-inc"
 leaf fn 41 "swap!"
 leaf fn 42 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf fn 43 "vs.core/rt-ptab-call1"
+leaf fn 43 "vs.core/rt-ptc-call1"
 leaf fn 44 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 45 "eve.atom/MmapAtom--vs-shape"
 leaf fn 46 "\x02:vs-lay--1739884453"
@@ -75,4 +75,4 @@ inline eve.atom/lookup-or-create-mmap-atom!
 inline eve.atom/parse-persistent-atom-args
 inline eve.atom/resolve-heap-domain
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

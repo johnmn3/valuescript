@@ -2,7 +2,7 @@ vs-record 1
 name clo-378c6ffaf4f6c881
 source vendor/eve/src/eve/guard.clj
 span sha256:6d9944f137d6b092885247292f1d4b90ab3fb17d318211343d8f5d83aa573a99 92
-module clo-378c6ffaf4f6c881 clo-378c6ffaf4f6c881.wasm sha256:5d8cb67551d21f726660f53eb5451af6627d9513490bac297013320d98bf956f 5550 kind=1 cid=clo-378c6ffaf4f6c881 capc=0 argc=1 arity=65
+module clo-378c6ffaf4f6c881 clo-378c6ffaf4f6c881.wasm sha256:f91226674d2543ac831dcc6d8486a35863cd6e982b7124fbc10d69f628302b29 5554 kind=1 cid=clo-378c6ffaf4f6c881 capc=0 argc=1 arity=65
 leaf clo-378c6ffaf4f6c881 0 "vs.core/rt-scope-open-mark"
 leaf clo-378c6ffaf4f6c881 1 "eve.guard/IGuarded"
 leaf clo-378c6ffaf4f6c881 2 "lookup-value"
@@ -74,4 +74,4 @@ leaf clo-378c6ffaf4f6c881 67 "vs.core/prog-h-throwable"
 leaf clo-378c6ffaf4f6c881 68 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

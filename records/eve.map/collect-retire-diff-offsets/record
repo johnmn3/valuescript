@@ -3,9 +3,9 @@ name eve.map/collect-retire-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 1819
 module meta meta.wasm sha256:b77b1d70244cc2cc6fd29daf3ec92387b6ea84d996def0b420c5684c457fd805 1014 kind=0
-module value value.wasm sha256:5e9fb5a0c1647d50d27af32b81c171a48645cf01ff71e5883c4f337c90feeee9 487 kind=2
+module value value.wasm sha256:127963a4b29fb4ea4c43b8181564a3ea51b7d36b210d22d81d4dcce73c750675 530 kind=2
 module meta.1 meta.1.wasm sha256:41b9e003982c3f8e284c36fa09b6b73920eb492e8a5b3021fd57fad713e569b8 722 kind=0
-module fn fn.wasm sha256:49271fcf4848ec42c3dc4743bf5900054a44347bfb2430c97db66e95e625e902 4629 kind=1 arity=66
+module fn fn.wasm sha256:e04bf8c9cf6a4f825fa8f88c1faa2c0ddd2d703ff4aa9b0dfa86951b3be9630e 4616 kind=1 arity=66
 leaf meta 0 "eve.map/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,9 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.map/collect-retire-diff-offsets"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.map/collect-retire-diff-offsets"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -38,11 +40,11 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "identity"
-leaf fn 4 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 5 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "identity"
+leaf fn 3 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 4 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf fn 5 "lookup-value"
 leaf fn 6 "number?"
 leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.core/rt-lng-bits"
@@ -62,7 +64,7 @@ leaf fn 21 "vs.core/num-not-equals"
 leaf fn 22 "conj"
 leaf fn 23 "transient"
 leaf fn 24 "volatile!"
-leaf fn 25 "clo-77a638ccc94ec0e5"
+leaf fn 25 "clo-ce391e93dd8157f5"
 leaf fn 26 "deref"
 leaf fn 27 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
@@ -70,4 +72,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.map/eve-hash-map?
 inline eve.slab-io/read-i32
 layout value
-minter f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

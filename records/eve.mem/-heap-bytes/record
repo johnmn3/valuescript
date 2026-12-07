@@ -3,9 +3,8 @@ name eve.mem/-heap-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:b8b2ab233ffb6d69ca30450bca6b5086166e71cb8864fb9a2c7d2dc2d62fab25 118
 order 1000000
-module fn fn.wasm sha256:c61232d04f24493836a0dea1b88581a459b513c2ffbbe9b8758032458d50fe46 516 kind=1 arity=65
+module fn fn.wasm sha256:dc6184f1e8bb8321f1c3d1f47a59b48ecbb4aa62c9ffbb9ec2bc303618c6ab0d 493 kind=1 arity=65
 leaf fn 0 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

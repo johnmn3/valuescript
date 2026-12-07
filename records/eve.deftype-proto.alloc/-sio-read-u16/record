@@ -3,9 +3,8 @@ name eve.deftype-proto.alloc/-sio-read-u16
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fb6161750d20842963c3436559cb9c6b5ccd8ffa87d94cb844b665b9982c34e3 1886
 order 1000000
-module fn fn.wasm sha256:1e17fc9d04ee80f8dc1372218c6ec01290d355e72e736370ab665fa4cf3278cf 597 kind=1 arity=67
+module fn fn.wasm sha256:1eea42316487e762e327aebae8184ab3eae301d5562d2936e6c183230f4a4681 574 kind=1 arity=67
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u16"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

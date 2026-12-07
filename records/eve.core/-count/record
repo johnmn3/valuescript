@@ -3,9 +3,8 @@ name eve.core/-count
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:829e7989c3da5ee70d699aa6e5c483f6e877d69d517c0214ffb90811f8b0e473 38
 order 1000000
-module fn fn.wasm sha256:b4039e95ea57b402f2a21f262c33b2e69430eb7233243f8bb1a28d1d155eee08 510 kind=1 arity=65
+module fn fn.wasm sha256:f49bd6643a11f652185e1420dc1b12523d5633e18b9086fb3ecaee28cca67466 487 kind=1 arity=65
 leaf fn 0 "eve.core/ICounted--vs-t--count"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

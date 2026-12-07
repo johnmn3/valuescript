@@ -1,0 +1,14 @@
+vs-record 1
+name clo-cc20740d109fe18f
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-cc20740d109fe18f clo-cc20740d109fe18f.wasm sha256:09ccddf82481ce58c9d372b9fd7ae3aea70796b0bc3b7c218499f8be7a07655f 870 kind=1 cid=clo-cc20740d109fe18f capc=0 argc=1 arity=65
+leaf clo-cc20740d109fe18f 0 "\x02:vs-lay-184380227"
+leaf clo-cc20740d109fe18f 1 "vs.core/rt-slot-ref"
+leaf clo-cc20740d109fe18f 2 "\x02:sio__"
+leaf clo-cc20740d109fe18f 3 "vs.core/rt-field"
+leaf clo-cc20740d109fe18f 4 "\x02:offset__"
+leaf clo-cc20740d109fe18f 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-cc20740d109fe18f 6 "\x02:eve-map"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

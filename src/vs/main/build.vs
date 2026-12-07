@@ -1009,27 +1009,97 @@
                              ["rx" "lib" "rx+lib"]))))
        1)))
 
+(defn- hydrate-sourcemap!
+  "VS_SOURCEMAP_HYDRATE=1: the functions the map's first pass left without a source, in the windows its --unmapped
+   wrote (<lk>/hyd/w<i>.wasm, a module of a window's functions; w<i>.fns their positions), read back as wasm DSL:
+   `wasm2wat --enable-all --no-check --generate-names --fold-exprs` (wabt, on PATH) of each, then
+   toolchain/detranspile-wasm.vs `hydrate` of all its functions to h<i>.vs and h<i>.idx (an empty pair where a window
+   did not read), VS_COMPILE_JOBS windows at a time (default: the processors). The directory, or nil (the reason on
+   stderr) when nothing was read."
+  [ctx lk]
+  (let [d (str lk "/hyd")
+        n (loop [i 0] (if (fs/file? (str d "/w" i ".wasm")) (recur (inc i)) i))
+        tool (when (pos? n) (vs-tool ctx "detranspile-wasm"))
+        njobs (let [v (env ctx "VS_COMPILE_JOBS")]
+                (if (and v (re-matches #"[0-9]+" v) (pos? (parse-long v)))
+                  (parse-long v)
+                  (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})
+                        k (when (= 0 (:exit r)) (parse-long (str/trim (or (:out r) ""))))]
+                    (if (and k (pos? k)) k 2))))
+        w (fn [i] (str d "/w" i))
+        ;; each window's WAT (wabt: a tenth of a second a window), then its reading
+        wat? (fn [i]
+               (let [k (count (filter (fn [l] (not= l "")) (lines-of (or (fs/read-text (str (w i) ".fns")) ""))))
+                     r (h/proc-run ["wasm2wat" "--enable-all" "--no-check" "--generate-names" "--fold-exprs" (str (w i) ".wasm") "-o" (str (w i) ".wat")]
+                                   {:out :capture :err :capture :in :null})]
+                 (fs/write-file (str (w i) ".l") (apply str (map (fn [j] (str j "\n")) (range k))))
+                 (or (= 0 (:exit r))
+                     (do (errln! ctx (str "vs: compile: hydrated window " i ": wasm2wat (wabt, on PATH): " (cut160 (tail-line (str (:out r) (:err r))))))
+                         (fs/write-file (str d "/h" i ".vs") "") (fs/write-file (str d "/h" i ".idx") "")
+                         false))))
+        start (fn [i] (h/proc-spawn [(aot ctx) "--dir" "/::/" tool "hydrate" (str (w i) ".wat") (str (w i) ".l") (str d "/h" i ".vs") (str d "/h" i ".idx")]
+                                    {:out :file :out-file (str (w i) ".log") :err :file :err-file (str (w i) ".err") :in :null}))
+        done! (fn [i rc]
+                (let [ok (and (= rc 0) (fs/file? (str d "/h" i ".vs")) (fs/file? (str d "/h" i ".idx")))]
+                  (when-not ok
+                    (errln! ctx (str "vs: compile: hydrated window " i " not read: " (cut160 (tail-line (str (fs/read-text (str (w i) ".log")) (fs/read-text (str (w i) ".err")))))))
+                    (fs/write-file (str d "/h" i ".vs") "") (fs/write-file (str d "/h" i ".idx") ""))
+                  (fs/unlink (str (w i) ".wat"))
+                  ok))]
+    (when tool
+      (native-build! ctx tool)
+      (loop [todo (filterv wat? (range n)) running {} any? false]
+        (cond
+          (and (seq todo) (< (count running) njobs))
+          (recur (rest todo) (assoc running (start (first todo)) (first todo)) any?)
+          (seq running)
+          (let [r (h/proc-wait nil) i (get running (:id r))]
+            (recur todo (dissoc running (:id r)) (or (done! i (:exit r)) any?)))
+          any? d
+          :else (do (errln! ctx "vs: compile: no hydrated window read") nil))))))
+
 (defn attach-sourcemap
   "attach_begin + attach_end, in sequence: the source map's tool over the windows <lk>/r<i>/ and the linked
    <lk>/<stem>.wasm, `go` on its stdin; its module takes the link's place. VS_SOURCEMAP=0 attaches nothing. `ls`, a
-   served LIBRARY STREAM's {:runs R :forms F} (R a number, F its text) or nil: the walk starts at r<R>, `--form-base F`. true, or
-   false with the reason on stderr."
+   served LIBRARY STREAM's {:runs R :forms F} (R a number, F its text) or nil: the walk starts at r<R>, `--form-base F`.
+   The template's functions and the served stream's are mapped from the records tree they were linked from
+   (<vsroot>/records, --records: with VS_SOURCEMAP_EMBED=1, or VS_SOURCEMAP_RECORDS=1; VS_SOURCEMAP_RECORDS=0 never);
+   VS_SOURCEMAP_EMBED=1 embeds every source's
+   text (--embed: a page build's map, which DevTools reads with nothing served beside it); VS_SOURCEMAP_HYDRATE=1 gives
+   the functions no source covers the program's own reading as wasm DSL (hydrate-sourcemap!, a second pass of the tool
+   with --hydrated). true, or false with the reason on stderr."
   [ctx lk stem file pre ls]
   (if (= "0" (env ctx "VS_SOURCEMAP"))
     true
     (let [tool (vs-tool ctx "attach-sourcemap")
           pm (when pre (str (.slice pre 0 (- (.-length pre) 3)) ".map"))
+          rr (str (:vsroot ctx) "/records")
+          hyd? (= "1" (env ctx "VS_SOURCEMAP_HYDRATE"))
+          ;; the records pass costs a page build ~20 s (MEASURED 2026-12-05, aegis's client, 43,226 functions: 20.5 s of
+          ;; the tool's 59 s, its first pass) — on with --embed (a page build), else only when asked
+          rec? (case (env ctx "VS_SOURCEMAP_RECORDS") "1" true "0" false (= "1" (env ctx "VS_SOURCEMAP_EMBED")))
           args (vec (concat [(str lk "/" stem ".wasm") (str lk "/" stem ".names") (or (env ctx "VS_SOURCEMAP_SOURCE") (fs/basename file))
                              "-o" (str lk "/" stem ".sm.wasm") "--wait"]
                             (when-let [f (env ctx "VS_SOURCEMAP_FILE")] ["--file" f])
                             (when-let [f (env ctx "VS_SOURCEMAP_CONTENT")] ["--content" f])
                             (when (and pm (fs/file? pm)) ["--prelude-map" pm])
+                            (when (and rec? (fs/directory? rr)) ["--records" rr "--vsroot" (:vsroot ctx)])
+                            (when (= "1" (env ctx "VS_SOURCEMAP_EMBED")) ["--embed"])
                             ;; THE LIBRARY STREAM: its runs are mapped by the compile that minted them, not walked again —
                             ;; the tool reads the program's runs, numbered after the stream's forms (attach_begin's rule)
                             (when ls ["--form-base" (:forms ls)])
                             (loop [i (if ls (:runs ls) 0) out []] (if (fs/directory? (str lk "/r" i)) (recur (inc i) (conj out (str lk "/r" i))) out))))
-          r (when tool (run-module ctx ["--dir" "/::/"] tool args {:in :text :in-text "go\n" :out :capture :err :capture}))]
-      (if (and r (= 0 (:exit r)) (fs/size (str lk "/" stem ".sm.wasm")) (pos? (fs/size (str lk "/" stem ".sm.wasm"))))
+          run (fn [extra] (when tool (run-module ctx ["--dir" "/::/"] tool (vec (concat args extra))
+                                                 {:in :text :in-text "go\n" :out :capture :err :capture})))
+          ok? (fn [r] (and r (= 0 (:exit r)) (fs/size (str lk "/" stem ".sm.wasm")) (pos? (fs/size (str lk "/" stem ".sm.wasm")))))
+          r (run (when hyd? (concat ["--unmapped" (str lk "/hyd")]
+                                    (when-let [w (env ctx "VS_SOURCEMAP_HYDRATE_WINDOW")] (when (re-matches #"[0-9]+" w) ["--hydrate-window" w])))))
+          r (if (and hyd? (ok? r))
+              (if-let [d (hydrate-sourcemap! ctx lk)]
+                (do (fs/unlink (str lk "/" stem ".sm.wasm")) (run ["--hydrated" d]))
+                r)
+              r)]
+      (if (ok? r)
         (do (fs/rename (str lk "/" stem ".sm.wasm") (str lk "/" stem ".wasm")) true)
         (do (fs/unlink (str lk "/" stem ".sm.wasm"))
             (errln! ctx (str "vs: compile: the source map was not attached: " (str/trimr (str (:out r) (:err r)))))
@@ -1564,20 +1634,25 @@
   "THE SESSION run once over the request stream: stdin the stream, stdout read as it comes, stderr into `errf`. THE
    FIRST E ROW ENDS THE SESSION, as the bash's watch ends it (an E row of any stage fails the compile; MEASURED before in
    the bash, CP18 2026-11-23: an eve `inst` E row left the prelude's `load` unanswered and every eve test walled at its
-   bound). {:exit rc :rows the stdout text}"
+   bound). {:exit rc :rows the stdout text}
+   The chunks are kept and joined once at the end, and each is scanned for an E row with only the two characters before
+   it (`tail`): MEASURED before (2026-12-04, script.broker.page, a 1.32 MB stdout of ~40,000 rows arriving in small
+   reads): `(str buf chunk)` per read copied the whole buffer every chunk, a compiled program keeps every copy, and the
+   front ran out of its 2 GiB slab (vs-load trap) while the session it was reading compiled cleanly on its own."
   [argv stream errf]
   (let [ph (h/proc-open argv {:in :pipe :out :pipe :err :file :err-file errf})]
     (h/net-write (:in ph) stream :text)
     (h/net-close (:in ph))
-    (loop [buf "" killed false]
+    (loop [parts [] n 0 tail "" killed false]
       (let [chunk (h/net-read (:out ph) 65536 :text)]
         (if (nil? chunk)
           (do (h/net-close (:out ph))
-              {:exit (:exit (h/proc-wait (:id ph))) :rows buf})
-          (let [buf (str buf chunk)
-                e? (and (not killed) (or (str/starts-with? buf "E ") (str/includes? buf "\nE ")))]
+              {:exit (:exit (h/proc-wait (:id ph))) :rows (str/join parts)})
+          (let [s (str tail chunk)
+                e? (and (not killed) (or (and (<= n 2) (str/starts-with? s "E ")) (str/includes? s "\nE ")))
+                m (.-length s)]
             (when e? (h/proc-kill (:id ph) nil))
-            (recur buf (or killed e?))))))))
+            (recur (conj parts chunk) (+ n (.-length chunk)) (.slice s (max 0 (- m 2)) m) (or killed e?))))))))
 
 (defn compile-session
   "compile_session: THE SESSION AS THE COMPILE of the scratch copy `src` — staged in <lk>/r0 as <stem>.vs with the
@@ -1588,7 +1663,10 @@
    `unreachable`, rc 134, the teardown's); its dump renumbered (session-renumber), linked over the core (link-stream),
    its source map attached (r0's marks, the prelude's piece map), <stem>.wasm and <stem>.names beside `src`. The rc;
    VS_SESSION_KEEP=1 keeps the scratch dir and names it, VS_SESSION_DUMP_TO moves the session dir there instead of
-   linking (THE SERVED STREAM's mint). Named, as the bash's: a compile's foreign --dirs are not preopened here."
+   linking (THE SERVED STREAM's mint). The compile's foreign --dirs (compose foreign-dirs: the requiring file's own
+   directory at /vs1-src, the working directory at /vs1-cwd) are preopened beside r0, so a :require-wasm module beside
+   the source (aegis's aead.wasm) is read as the bash compile reads it — before 2026-12-05 they were not, and every
+   :require-wasm program failed here: `E … cannot read \"aead.wasm\"`."
   [ctx src]
   (let [base (fs/basename src)
         stem (fs/stem base)
@@ -1617,7 +1695,8 @@
         stream (str (if ib (rq "inst" 6 ib) "") (if pl (rq "load" 5 pl) "") (rq "load" 1 (str stem ".vs"))
                     (rq "emit" 2 "") (rq "dump" 3 "") (rq "quit" 4 ""))
         errf (str lk "/err")
-        r (session-rows! [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/") (path ctx img) "session" "lazy" "macros" (str stem ".vs")]
+        r (session-rows! (vec (concat [(embedder ctx) "--exec-load" "abi" "--dir" (str ses "::/")] (c/foreign-dirs ctx)
+                                      [(path ctx img) "session" "lazy" "macros" (str stem ".vs")]))
                          stream errf)
         rows (lines-of (:rows r))
         erows (lines-of (or (fs/read-text errf) ""))
@@ -1642,7 +1721,9 @@
         (let [rc (cond
                    (not (fs/copy-file rec (str lk "/" stem ".rec"))) 1
                    (not (session-renumber ctx (str lk "/" stem ".rec") ses)) 1
-                   eve (link-stream (assoc-in ctx [:env "VS_SOURCEMAP"] "0") lk stem)
+                   ;; a served eve stream's records (r0's first modules, no marks) are mapped from the records tree
+                   ;; (attach-sourcemap's --records); before 2026-12-05 this link ran under VS_SOURCEMAP=0 and every
+                   ;; program compiled over the served stream (aegis's client.wasm) carried no map
                    :else (let [rc (link-stream ctx lk stem)]
                            (cond (not= rc 0) rc
                                  (not (fs/file? (str lk "/" stem ".wasm"))) rc
@@ -1970,7 +2051,8 @@
           (if (c/file? ctx (core-modules-file ctx)) (str "modules\n" (sha-line ctx (core-modules-file ctx))) "")
           "launcher\n" (launcher-id ctx) "\n"
           "flags " (pr-str flags) " repl=" (or (env ctx "VS_REPL") "") " linkcore=" (or (env ctx "VS_LINK_CORE") "1")
-          " sourcemap=" (or (env ctx "VS_SOURCEMAP") "1") " uniframe=" (or (env ctx "VS_UNI_FRAME") "")
+          " sourcemap=" (or (env ctx "VS_SOURCEMAP") "1") " smembed=" (or (env ctx "VS_SOURCEMAP_EMBED") "")
+          " smhyd=" (or (env ctx "VS_SOURCEMAP_HYDRATE") "") " smrec=" (or (env ctx "VS_SOURCEMAP_RECORDS") "") " uniframe=" (or (env ctx "VS_UNI_FRAME") "")
           " wbytes=" (or (env ctx "VS_COMPILE_WINDOW_BYTES") "") " wslice=" (or (env ctx "VS_COMPILE_WINDOW_SLICE") "")
           " unres=" (or (env ctx "VS_UNRESOLVED") "warn") "\n"
           ;; THE MESH LINK: a compile that asks for the link's threads output is another entry

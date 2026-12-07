@@ -3,7 +3,7 @@ name eve.tally/value-ref
 source vendor/eve/src/eve/tally.cljc
 span sha256:6b6b59d170491fd4d3dc4e1354abaea9cc0ef7d87d4d0a62a5a472e508bcee4c 497
 module meta meta.wasm sha256:7d058612b079955c2207368c4e58f4855c6e046752ba3587cede38c77fbb3960 975 kind=0
-module fn fn.wasm sha256:05dfcbd35392f225495de7ae7d9f74dac87a0fc34751d0523e6043d0f5649f19 13048 kind=1 arity=68
+module fn fn.wasm sha256:0c99b576fcfa904aee0983008a4050d4ba392a26d32d49e8839068d860004e98 13052 kind=1 arity=68
 leaf meta 0 "eve.tally/value-ref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/tag-kind
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

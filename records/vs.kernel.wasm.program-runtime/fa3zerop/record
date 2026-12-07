@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3zerop
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3339f0a070dbb52390dc5624e3af4747840d10ed9ae081b61f3601518e02fd1c 95
-module kbody k1.body sha256:774af981889337553f87b419af181e6a7a9a4d76df6d5f38d350bb1871907837 11 mode=k1
+module kbody k1.body sha256:98055df48d28deff87d888b08b32071072102b04e0067d942b85a0134a4cab5c 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-zero?/1"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

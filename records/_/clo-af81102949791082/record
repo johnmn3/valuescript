@@ -1,0 +1,9 @@
+vs-record 1
+name clo-af81102949791082
+source vendor/eve/src/eve/thread/pool.cljc
+span sha256:e7e94d2e6b2a4c4f3d961301b8defdd914f7f06265d72084081910ddf020c9ec 284
+module clo-af81102949791082 clo-af81102949791082.wasm sha256:aa4ff2c4528dee38c6fe4ad71d2ccaa155e004f7aa482e21fa9e1af4c9e44d41 532 kind=1 cid=clo-af81102949791082 capc=0 argc=2 arity=66
+leaf clo-af81102949791082 0 "eve.thread.pool/on-exit!"
+leaf clo-af81102949791082 1 "lookup-value"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

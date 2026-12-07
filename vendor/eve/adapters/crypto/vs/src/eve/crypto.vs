@@ -1,9 +1,11 @@
 (ns eve.crypto
   "eve's crypto feature (adapters/README.md) on ValueScript: SHA-256, AES-256-CTR and AES-256-GCM are the kernel's rows
    (vs.core/rt-crypto-sha256, rt-crypto-aes-ctr, rt-crypto-aead-seal / -open: exact over the run's bytes, one call each);
-   every other primitive eve's portable code (eve.net.portable-crypto). A compiled VS program has no entropy source (VS's
+   Ed25519 (public key, sign, verify) and the edwards25519 group rows over VS's BigInt tower (eve.net.edwards); every
+   other primitive eve's portable code (eve.net.portable-crypto). A compiled VS program has no entropy source (VS's
    docs/abi.md), so random-bytes refuses. Bytes are vectors of 0..255 in and out."
   (:require [eve.net.bigops :as bo]
+            [eve.net.ed25519 :as ed]
             [eve.net.edwards :as edw]
             [eve.net.portable-crypto :as p]
             [vs.base.net.bytes :as vb]))
@@ -29,10 +31,6 @@
 (defn random-bytes "refused: a compiled VS program has no entropy source" [n]
   (throw (ex-info "eve.crypto/random-bytes: a compiled ValueScript program has no entropy source (VS's docs/abi.md)"
                   {:n n})))
-(defn ed25519-public-key "the 32-byte public key of a 32-byte secret seed" [seed] (p/ed25519-public-key seed))
-(defn ed25519-sign "the 64-byte signature of the message under a 32-byte secret seed" [seed msg] (p/ed25519-sign seed msg))
-(defn ed25519-verify "is sig a valid signature of the message under the 32-byte public key" [pub msg sig]
-  (p/ed25519-verify pub msg sig))
 
 ;; ── the aegis clear-evaluation rows: SHA-384 portable (the kernel has no SHA-384 row), the
 ;; big-integer and edwards25519 rows over VS's own BigInt tower (+' -' *' quot mod, as adapters/encoding/vs does)
@@ -45,6 +43,29 @@
     :add (fn [a b] (+' a b)) :sub (fn [a b] (-' a b)) :mul (fn [a b] (*' a b)) :quot quot :mod mod
     :even? (fn [a] (zero? (mod a 2))) :zero? zero? :eq =}))
 (def ^:private ED (edw/make OPS))
+(def ^:private ROWS (edw/ed25519-rows OPS ED p/sha512))
+
+;; ── Ed25519 over ED, not eve.net.ed25519's 16-bit limbs: MEASURED 2026-12-05 (chat01 in wrangler dev, the broker's
+;; claim gate) the limb verify was ~8 s of every named write's 8.1 s cas-root, and its CPU drove the live Durable
+;; Object past its 128 MB isolate limit; the limb public key took 7.2 s and a limb signature exhausted the slab
+;; (eve's crypto/vs-kernel docstring). RFC 8032 is deterministic, so public-key and sign answer the limb rows' bytes.
+(defn ed25519-public-key "the 32-byte public key of a 32-byte secret seed (RFC 8032 §5.1.5)" [seed]
+  ((:public-key ROWS) seed))
+(defn ed25519-sign "the 64-byte signature of the message under a 32-byte secret seed (RFC 8032 §5.1.6)" [seed msg]
+  ((:sign ROWS) seed msg))
+(defn ed25519-verify
+  "is sig a valid signature of the message under the 32-byte public key (RFC 8032 §5.1.7, cofactorless):
+   eve.net.ed25519/well-formed?'s refusals on the bytes, then R = [S]B + [k](−A), k = SHA-512(R ‖ A ‖ M) mod L — the
+   limb verify's equation. −A is A's encoding with the sign bit flipped (well-formed? has refused x = 0, where the flip
+   is no negation), so a key with a torsion component answers as the limb verify does."
+  [pub msg sig]
+  (let [pub (vec pub) sig (vec sig)]
+    (boolean
+     (and (ed/well-formed? pub sig)
+          (let [r (subvec sig 0 32)
+                k (ed/mod-l (p/sha512 (-> r (into pub) (into (vec msg)))))
+                neg-a (assoc pub 31 (bit-xor (nth pub 31) 128))]
+            (= r ((:mul-add ED) (subvec sig 32 64) (:base ED) k neg-a)))))))
 (defn sha384 "the 48-byte SHA-384 digest" [bs] (p/sha384 bs))
 (defn modpow "base^exp mod n over big-endian bytes; the result is as long as n" [base exp n] (bo/modpow-bytes OPS base exp n))
 (defn modmul "a·b mod n over big-endian bytes; the result is as long as n" [a b n] (bo/modmul-bytes OPS a b n))

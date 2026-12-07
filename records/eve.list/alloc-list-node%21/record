@@ -3,7 +3,7 @@ name eve.list/alloc-list-node!
 source vendor/eve/src/eve/list.cljc
 span sha256:52899bbb0a161d6ddfa50b5b605c88d5e6d5d7c1195d9228a5c513ec6c3c9dc0 431
 module meta meta.wasm sha256:ff00236f43c029a39038639e10292be517a5c15ca79189b9ef22135a0f8a4ea1 927 kind=0
-module fn fn.wasm sha256:b357ff72f7715010a64ffc8711ec65a830ac2b7a16d7f6da5f436a8c668903b2 11988 kind=1 arity=67
+module fn fn.wasm sha256:6b3ac6d04ecf7b6557f99efe9c5066e8a8c5be1a009c358da6c587ffb8639de4 11480 kind=1 arity=67
 leaf meta 0 "eve.list/alloc-list-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,14 +46,15 @@ leaf fn 19 "vs.core/num-uint"
 leaf fn 20 "vs.core/num-pos?"
 leaf fn 21 "vs.core/rt-scope-open-mark"
 leaf fn 22 "vs.core/num-lt"
-leaf fn 23 "vs.core/num-double"
-leaf fn 24 "aget"
+leaf fn 23 "aget"
+leaf fn 24 "vs.core/rt-long-of"
 leaf fn 25 "mmap/u8!"
 leaf fn 26 "vs.core/num-inc"
 leaf fn 27 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 28 "vs.core/num-double"
 inline eve.list/bytes-length
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

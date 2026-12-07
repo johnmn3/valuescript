@@ -3,7 +3,7 @@ name eve.net.u64/bswap32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:ad3a2b6c3a718972407f8a97f71a435be73167ac199a8fa70c50dedafa292fb4 158
 module meta meta.wasm sha256:267113198602cd9dad0528da61ba0af56d01dd0ca504b16f8562227b82dad5cd 788 kind=0
-module fn fn.wasm sha256:76509ae2a8b9a45cd4e1677a5a2953338f061ab3355e76969c0573c10d509007 619 kind=1 arity=65
+module fn fn.wasm sha256:cff8989dfb650e040a1656a497e878e9384aaf35af231150ae795bab2770104c 623 kind=1 arity=65
 leaf meta 0 "eve.net.u64/bswap32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-add"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

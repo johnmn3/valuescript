@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/try-carve-rung!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:13e8e45307ce85508b40d5d272d7c85f74e2eff4cd00763f7666bd37222ab884 3120
 module meta meta.wasm sha256:469e2b3a250495be6521e08e0a31095573a03f5fc36ee2bf18509beb783afaa4 1354 kind=0
-module fn fn.wasm sha256:1bd920af34ca34ee0bddcebbe2860add8882ee7b673fab305884ed5745b850c1 137921 kind=1 arity=70
+module fn fn.wasm sha256:0575bcd79d2700e957ec577b591c260cc66b3a8c7d8f35389e822484422677dc 137925 kind=1 arity=70
 leaf meta 0 "eve.deftype-proto.coalesc/try-carve-rung!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,4 +72,4 @@ inline eve.deftype-proto.coalesc/find-zeroed-slot
 inline eve.deftype-proto.coalesc/try-lock!
 inline eve.deftype-proto.coalesc/unlock!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

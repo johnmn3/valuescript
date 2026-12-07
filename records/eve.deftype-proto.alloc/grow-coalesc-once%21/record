@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/grow-coalesc-once!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0350def25137fc82b61180bfca2f5f863468de017b517720341e3462c3c0d5b7 3000
 module meta meta.wasm sha256:62d92d6ecda238167c143228bd5c6e59c31cf326f4362e7f436298086c62ae4d 1308 kind=0
-module fn fn.wasm sha256:96b406f6bb92de7d0022cff0114643023f3fe9b7456c71a957f2557be4da3039 3748 kind=1 arity=65
+module fn fn.wasm sha256:f46a02cbc25ba4f39a81cf883c4ec7dbd1bcbd3be9ed43ec032abca6e09276be 3752 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/grow-coalesc-once!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,9 +53,9 @@ leaf fn 25 "mmap/i32!"
 leaf fn 26 "vs.core/num-zero?"
 leaf fn 27 "mmap/wait-i32"
 leaf fn 28 "identity"
-leaf fn 29 "clo-3722e117ffe7be52"
+leaf fn 29 "clo-c9f11e2cd49d98cd"
 leaf fn 30 "clo-d617b76ee9261d68"
 leaf fn 31 "try-runtime"
 inline eve.host/lock!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

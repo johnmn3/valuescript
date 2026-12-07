@@ -5,7 +5,7 @@ span sha256:c15ee0514c5fdaa935f15e50863de46f9ed26ddde4eeb7b4cf32d279e627a2ef 123
 module meta meta.wasm sha256:ff2cec060222563b7137f858da8001345dd9983e796d8a3d959cd45493bbe8ed 1142 kind=0
 module fn fn.wasm sha256:c00ad5a0553b57d964950bae0935297a33926dafb994d1607017c21e54d34694 533 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:de61d2d5f18b19cb401e703df5828858fce522ebf5da3e530a076039ffce45ec 489 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:c185e730fce263f2a04702c4809430717429f5e176afbb79426d933fe01ad976 7199 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:8f49f22073678e00c1d0aa61fecf874e770e7ee3167dec397624a2b11ae372fa 7146 kind=1 arity=67
 leaf meta 0 "eve.jlog/open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,7 +47,7 @@ leaf fn.2 15 "vs.core/prog-h-state-swap-stmt3"
 leaf fn.2 16 "System/currentTimeMillis"
 leaf fn.2 17 "eve.jlog/H_MAGIC"
 leaf fn.2 18 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn.2 19 "vs.core/rt-ptab-call2"
+leaf fn.2 19 "vs.core/rt-ptc-call2"
 leaf fn.2 20 "eve.jlog/LOG_MAGIC"
 leaf fn.2 21 "vs.core/num-uint"
 leaf fn.2 22 "vs.core/num-long"
@@ -102,4 +102,4 @@ inline eve.jlog/pow2?
 inline eve.mem/-load-i32
 inline eve.region/open-mmap-region
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

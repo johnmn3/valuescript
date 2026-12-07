@@ -3,7 +3,7 @@ name eve.thread.pool/fire-routed!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:9ab609cf091bbdddc5cbe184da0b1d0ee6473d071481dc8cfd7b1fca72525f49 542
 module meta meta.wasm sha256:5f09d10a4ec6563c79897d64b61dfc6cb2cc0a1cd869fe97319f9b2877a51e09 1005 kind=0
-module fn fn.wasm sha256:c56df9bf994ac0e5e0493d60e06699da704527839879766031b7e91992cd8407 2220 kind=1 arity=65
+module fn fn.wasm sha256:d1688e5f4a6f7e0ffda00d6f34e765ddb20229988d9b9a6f1e2675f3aea2b674 2216 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/fire-routed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,7 +27,7 @@ leaf fn 2 "nth"
 leaf fn 3 "\x02:once"
 leaf fn 4 "\x02:mode"
 leaf fn 5 "get"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 6 "identical?"
 leaf fn 7 "\x02:ok"
 leaf fn 8 "\x02:value"
 leaf fn 9 "vs.core/rt-kvmap-own"
@@ -63,4 +63,4 @@ leaf fn 38 "vs.core/rt-drop-own"
 inline eve.thread-host/error-data
 inline eve.thread.pool/tell-home!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

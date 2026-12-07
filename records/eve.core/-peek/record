@@ -3,9 +3,8 @@ name eve.core/-peek
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
 order 1000000
-module fn fn.wasm sha256:4f21b3ece5600f9d57bbe674e4293566b9edc7f3ddf3ea9fb4c7dc76ca93a435 507 kind=1 arity=65
+module fn fn.wasm sha256:e3f043ba4d9a48dc741a44095d4228c33dde8fe03d9aae7b3359d2d99cefdb3d 484 kind=1 arity=65
 leaf fn 0 "eve.core/IStack--vs-t--peek"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

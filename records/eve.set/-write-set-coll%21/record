@@ -3,7 +3,7 @@ name eve.set/-write-set-coll!
 source vendor/eve/src/eve/set.cljc
 span sha256:b28481d69c170ef220b4abae56e9540ff454ebde3313e07ef85996cde8494e9c 1198
 module meta meta.wasm sha256:dff08fae26854ebe7a5ad0921c0b339a8d04834834cdd19eef8b45da35efa46e 987 kind=0
-module fn fn.wasm sha256:cbd620ce2d8f8e192dae818117e684fe4e586ae54b6e04466a93f1c036154551 924 kind=1 arity=67
+module fn fn.wasm sha256:f146462ea09afba1e4ab1713dbac9d02a7c5b0d0f83330c8594f451a9f8d31eb 924 kind=1 arity=67
 leaf meta 0 "eve.set/-write-set-coll!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,8 +29,8 @@ leaf fn 2 "empty?"
 leaf fn 3 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 4 "lookup-value"
 leaf fn 5 "eve.set/write-set-header!"
-leaf fn 6 "clo-40ef2117acdfa5eb"
+leaf fn 6 "clo-3b4f2df0a60abac9"
 leaf fn 7 "reduce"
 leaf fn 8 "vs.core/char-count"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

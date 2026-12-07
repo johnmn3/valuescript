@@ -3,9 +3,8 @@ name eve.array/-subtype
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
 order 1000000
-module fn fn.wasm sha256:c9b8e010a875780fcf999a0f13d131f30d607484f6265a0c2ba32b5cbb099125 514 kind=1 arity=65
+module fn fn.wasm sha256:3f7c692ecbc88f16e946526e4f7b9017adea411fcddbfdd2d228341559177e09 491 kind=1 arity=65
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

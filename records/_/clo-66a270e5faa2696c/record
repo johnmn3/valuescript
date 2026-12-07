@@ -1,0 +1,18 @@
+vs-record 1
+name clo-66a270e5faa2696c
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-66a270e5faa2696c clo-66a270e5faa2696c.wasm sha256:f0d00f0607148c2d675df141edf360e0a26f3a668085ed818f68ca49fb785671 1067 kind=1 cid=clo-66a270e5faa2696c capc=0 argc=2 arity=66
+leaf clo-66a270e5faa2696c 0 "\x02:sio__"
+leaf clo-66a270e5faa2696c 1 "vs.core/prog-h-raw-get"
+leaf clo-66a270e5faa2696c 2 "\x02:offset__"
+leaf clo-66a270e5faa2696c 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-66a270e5faa2696c 4 "eve.codec/value->eve-bytes"
+leaf clo-66a270e5faa2696c 5 "eve.hamt-util/portable-hash-bytes"
+leaf clo-66a270e5faa2696c 6 "eve.set/hamt-conj"
+leaf clo-66a270e5faa2696c 7 "nth"
+leaf clo-66a270e5faa2696c 8 "eve.set/make-hash-set"
+leaf clo-66a270e5faa2696c 9 "lookup-value"
+leaf clo-66a270e5faa2696c 10 "vs.core/num-inc"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

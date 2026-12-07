@@ -3,7 +3,7 @@ name eve.atom/jlog-open!
 source vendor/eve/src/eve/atom.cljc
 span sha256:e41354b252d020a4aa0ceec5c71ad642b434bbe59f319c76b352f43cf613a75b 1766
 module meta meta.wasm sha256:3697f7a80851573343641b1c84c4c08b86b1626d9060b04a8c6401a39997b21b 1428 kind=0
-module fn fn.wasm sha256:8c579fd2a4819e1a08fc96bc68db3ecdb4a2a73b4223b684fd443c5a581f5916 2587 kind=1 arity=69
+module fn fn.wasm sha256:3869e6d007c6cc5b88152ec310c3caa10b7197f5892012a904b614352bdd14c2 2801 kind=1 arity=69
 leaf meta 0 "eve.atom/jlog-open!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,20 +40,20 @@ leaf fn 11 "eve.jlog/create!"
 leaf fn 12 "eve.atom/jlog-anchor-fresh!"
 leaf fn 13 "eve.atom/claim-live-slot!"
 leaf fn 14 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
-leaf fn 15 "vs.core/rt-ptab-call1"
+leaf fn 15 "vs.core/rt-ptc-call1"
 leaf fn 16 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf fn 17 "eve.atom/HOLD_RECOVERING"
 leaf fn 18 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 19 "vs.core/rt-ptab-fn"
+leaf fn 19 "vs.core/rt-ptc-fn"
 leaf fn 20 "apply"
 leaf fn 21 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 22 "vs.core/rt-ptab-call3"
+leaf fn 22 "vs.core/rt-ptc-call3"
 leaf fn 23 "\x02:log"
 leaf fn 24 "\x02:slot-idx"
 leaf fn 25 "clo-61aec7f606641f5a"
 leaf fn 26 "eve.atom/with-recovery-hold*"
 leaf fn 27 "\x02:eve.atom/live"
-leaf fn 28 "vs.core/num-equals"
+leaf fn 28 "identical?"
 leaf fn 29 "wasi/path-filestat"
 leaf fn 30 "number?"
 leaf fn 31 "eve: "
@@ -72,4 +72,4 @@ inline eve.mem/-cas-i32!
 inline eve.mem/-store-i32!
 inline eve.process/file-exists?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.atom/await-domain-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5b125cc23b8ca03e210d6113a5cc2f1dcb655f67cba95a1c1e4c361f763795bc 874
 module meta meta.wasm sha256:7b462dd29c83cd9d9ced0a879ccdff0d4a9c427ff7e400750f7b534ff3cf7ee8 1066 kind=0
-module fn fn.wasm sha256:dd3870207e8fecbe5fc43cb83f00fb431e3da7ec70b5ded0adc65bba323b50da 1680 kind=1 arity=66
+module fn fn.wasm sha256:3bfc7aa6341e59c7036775f792b5a6417ed6c3a1fe0ae45ffa64d720bfdf27fe 1679 kind=1 arity=66
 leaf meta 0 "eve.atom/await-domain-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "eve.deftype-proto.data/ROOT_MAGIC_OFFSET"
 leaf fn 2 "lookup-value"
 leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 4 "vs.core/rt-ptab-call2"
+leaf fn 4 "vs.core/rt-ptc-call2"
 leaf fn 5 "eve.deftype-proto.data/ROOT_MAGIC_V2"
 leaf fn 6 "=="
 leaf fn 7 "vs.core/num-zero?"
@@ -48,4 +48,4 @@ inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

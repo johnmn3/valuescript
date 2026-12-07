@@ -3,9 +3,8 @@ name eve.deftype-proto.alloc/-sio-alloc-run!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:d60ec53ab956be741991888801216912bfc3359d65c02e23dfa35b3581a44e91 484
 order 1000000
-module fn fn.wasm sha256:cc3be47b796998a6facc7ae1be1caa9f38423742d8dc7ba7adb459fcaa61bcfc 605 kind=1 arity=67
+module fn fn.wasm sha256:12b0895d00c763ce1f5a92e28ce38816c7c5b23f74831acecfc4765af3ab6dff 582 kind=1 arity=67
 leaf fn 0 "eve.deftype-proto.alloc/ISlabRunAlloc--vs-t--sio-alloc-run!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

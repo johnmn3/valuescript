@@ -3,7 +3,7 @@ name eve.atom/wait-hold-clear!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c31cb95a7672bb0b99323f3585d0a88d0f716ccefc78038a1ffebbab6062f9da 481
 module meta meta.wasm sha256:bc4f4254c2a01efe7286874f888b08d68732ccea8bec1c0ad8849079b077df49 903 kind=0
-module fn fn.wasm sha256:6ae6f57b2dd4c14ad828fda5cc8dd3884d4bfffb74a34e8ed5a39b761312523b 2172 kind=1 arity=65
+module fn fn.wasm sha256:11b91750867f78e350cbf77b1edc1a9a98f0d8a787dee550e6bb5ace3eccc752 2158 kind=1 arity=65
 leaf meta 0 "eve.atom/wait-hold-clear!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf fn 0 "System/currentTimeMillis"
 leaf fn 1 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
 leaf fn 2 "lookup-value"
 leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 4 "vs.core/rt-ptab-call2"
+leaf fn 4 "vs.core/rt-ptc-call2"
 leaf fn 5 "vs.core/num-zero?"
 leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "eve.atom/HOLD_JOINING"
@@ -43,7 +43,7 @@ leaf fn 18 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
 leaf fn 19 "vs.core/num-neg?"
 leaf fn 20 "vs.core/rt-lng-bits"
 leaf fn 21 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 22 "vs.core/rt-ptab-fn"
+leaf fn 22 "vs.core/rt-ptc-fn"
 leaf fn 23 "apply"
 leaf fn 24 "Thread/sleep"
 leaf fn 25 "vs.core/num-inc"
@@ -53,4 +53,4 @@ inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

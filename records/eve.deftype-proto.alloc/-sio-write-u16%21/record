@@ -3,10 +3,9 @@ name eve.deftype-proto.alloc/-sio-write-u16!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:fb6161750d20842963c3436559cb9c6b5ccd8ffa87d94cb844b665b9982c34e3 1886
 order 1000000
-module fn fn.wasm sha256:94171ecd26a0fb107cfc9752e3f45d50dc197be3a625c0e660c391a8397f3f1b 699 kind=1 arity=68
+module fn fn.wasm sha256:0acdb1ab5b426dce25eb9f2970db8568b1f4005d0bca5a7460c2053d40650bdf 676 kind=1 arity=68
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-write-u16!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-fn"
-leaf fn 3 "apply"
+leaf fn 1 "vs.core/rt-ptc-fn"
+leaf fn 2 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

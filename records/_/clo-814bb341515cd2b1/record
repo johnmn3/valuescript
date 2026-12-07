@@ -1,0 +1,16 @@
+vs-record 1
+name clo-814bb341515cd2b1
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-814bb341515cd2b1 clo-814bb341515cd2b1.wasm sha256:d043affee1c8010d952ab3f1013ef5c53e1fe36b9a2a1ccc2381b5451cba31dd 983 kind=1 cid=clo-814bb341515cd2b1 capc=0 argc=1 arity=65
+leaf clo-814bb341515cd2b1 0 "\x02:vs-lay-466857137"
+leaf clo-814bb341515cd2b1 1 "vs.core/rt-slot-ref"
+leaf clo-814bb341515cd2b1 2 "\x02:sio__"
+leaf clo-814bb341515cd2b1 3 "vs.core/rt-field"
+leaf clo-814bb341515cd2b1 4 "\x02:offset__"
+leaf clo-814bb341515cd2b1 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-814bb341515cd2b1 6 "eve.list/make-list"
+leaf clo-814bb341515cd2b1 7 "lookup-value"
+leaf clo-814bb341515cd2b1 8 "eve.deftype-proto.alloc/NIL_OFFSET"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

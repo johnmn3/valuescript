@@ -3,7 +3,7 @@ name eve.vec/node-get
 source vendor/eve/src/eve/vec.cljc
 span sha256:53291bb973e34bd799ea50470de35775bad50b14cb71d061497aaebecbf7f7fc 88
 module meta meta.wasm sha256:3e363d39c744033f1074577729d6fd919a96cf5c72f6ed4211df1f2ba7b694ba 748 kind=0
-module fn fn.wasm sha256:3ecd02fd4abde144938cef2d991f681f110cc0db9e353bcd7665da71f521abe9 952 kind=1 arity=67
+module fn fn.wasm sha256:f184508360c5de38a1cc546dca2f977c3a1e56a750c4a364e5f88f0d4586851a 956 kind=1 arity=67
 leaf meta 0 "eve.vec/node-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "eve.deftype-proto.alloc/node-i32"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

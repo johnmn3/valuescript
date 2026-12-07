@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/esc-sra-let
+source src/vs/analyzer.vs
+span sha256:b02ee3bdb586b2dbf098912c5ef37ef30cb684c6c4272b659ed06d6ed903b077 3270
+module fn fn.wasm sha256:8b86d2a7140a359b94b595fba0d1f35d24f047b0819baf862059ed433c39541e 6889 kind=1
+leaf fn 0 "let"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.analyzer/java-lowering?"
+leaf fn 3 "get"
+leaf fn 4 "vs.analyzer/scope-local"
+leaf fn 5 "vs.analyzer-scope/nsc-resolve"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/esc-simple?"
+leaf fn 10 "identity"
+leaf fn 11 "vs.analyzer/ua-bad"
+leaf fn 12 "lookup-value"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.analyzer/zh-half"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/esc-n"
+leaf fn 17 "deref"
+leaf fn 18 "--vs-esc"
+leaf fn 19 "str"
+leaf fn 20 "vs.reader-host/sym"
+leaf fn 21 "vs.analyzer/reader-accum-push"
+leaf fn 22 "vs.analyzer/make-vector"
+leaf fn 23 "vs.analyzer/esc-inline"
+leaf fn 24 "vs.analyzer/esc-sra-rw"
+leaf fn 25 "vs.analyzer/make-list"
+inline vs.analyzer/esc-even?
+inline vs.analyzer/esc-fresh
+inline vs.analyzer/esc-l
+inline vs.analyzer/esc-sym-is?
+inline vs.analyzer/ls-core-name?
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

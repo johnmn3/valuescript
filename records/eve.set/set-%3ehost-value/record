@@ -3,7 +3,7 @@ name eve.set/set->host-value
 source vendor/eve/src/eve/set.cljc
 span sha256:498976f1a13f9164a5486ea501653dcc397a2952f9f09b8842cdfe625b50e95c 301
 module meta meta.wasm sha256:6d5bd0b4fb8f46a3d0916ceced5ec830e9b1638c69122962d8995d4c596e5319 984 kind=0
-module fn fn.wasm sha256:8b722b55ebccce3a844639ad4c706e162a6aa68975f2046cb6c1a79c52ed865a 6019 kind=1 arity=66
+module fn fn.wasm sha256:226dc9c2732aac3a9498c3837a46d50ddeac7aaf3c8897b8486078d48ee261b8 5912 kind=1 arity=66
 leaf meta 0 "eve.set/set->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,12 +32,10 @@ leaf fn 6 "mmap/i32"
 leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "mmap/load-i32"
 leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 10 "identity"
-leaf fn 11 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
-leaf fn 12 "nth"
-leaf fn 13 "clo-0ce7ec467726fef7"
-leaf fn 14 "vs.core/rt-setof-own"
-leaf fn 15 "eve.set/hamt-val-reduce"
+leaf fn 10 "eve.set/SABSETROOT_ROOT_OFF_OFFSET"
+leaf fn 11 "clo-0ce7ec467726fef7"
+leaf fn 12 "vs.core/rt-setof-own"
+leaf fn 13 "eve.set/hamt-val-reduce"
 inline eve.set/read-set-header
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

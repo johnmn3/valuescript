@@ -1,0 +1,15 @@
+vs-record 1
+name eve.thread.cell/LocalCell--vs-mat
+source vendor/eve/src/eve/thread/cell.cljc
+span sha256:746bd9df3dda9639cfd5a3251d0bdb52a6c483e3ec3868c79a5b625a62176713 34
+order 1000000
+module fn fn.wasm sha256:6fb49e368b6b7018ba08127cab29a4e738b2b58313017d871ed4696b69d90afa 627 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "eve.thread.cell/LocalCell"
+leaf fn 2 "\x02:queue"
+leaf fn 3 "vs.core/rt-struct-get"
+leaf fn 4 "\x02:idle"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/rt-typed-t"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

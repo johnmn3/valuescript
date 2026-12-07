@@ -3,7 +3,7 @@ name eve.atom/begin-read!
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f05d439cdc27597be1c7612fc4875b3a47d2411699b9a58be468f9f2ad4cf94 175
 module meta meta.wasm sha256:a3df5b494256c23357ff72ef62c091703b520bfb9548316cea4d42cd9b3cd84a 740 kind=0
-module fn fn.wasm sha256:a1967115a7f127d8af06423ea25ac59f0ec9a02a5c665ceaa417bea5a9be627e 1128 kind=1 arity=66
+module fn fn.wasm sha256:7672ddfe65d392b007d3b8ec0d2f3536637bc74c80a3daa24a09744d243c9f14 1114 kind=1 arity=66
 leaf meta 0 "eve.atom/begin-read!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,15 +23,15 @@ leaf fn 1 "get"
 leaf fn 2 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 3 "lookup-value"
 leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 5 "vs.core/rt-ptab-call2"
+leaf fn 5 "vs.core/rt-ptc-call2"
 leaf fn 6 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
 leaf fn 7 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
 leaf fn 8 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 9 "vs.core/num-mul"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf fn 12 "vs.core/rt-ptab-call3"
+leaf fn 12 "vs.core/rt-ptc-call3"
 inline eve.atom/mmap-pin-epoch!
 inline eve.mem/-load-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.thread.fold/swap-cost
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:435a0d021723e418cd2f142ce6c863a4addc6c84c21ada8a4677e59044213720 283
 module meta meta.wasm sha256:da78d6c2ee0d952ceddd672abc26e8571d6d97d586d66f9fbaddb6351330f6f6 935 kind=0
-module fn fn.wasm sha256:31a783a725d106848caf39ba363f0e95b6f5c9ea40b6cdd6f360bb2aa5cd5014 2550 kind=1 arity=65
+module fn fn.wasm sha256:3aa163e1f6a2b2b4ada40d70b0f539cdf11cd41a75ca12794f94323142968387 2549 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/swap-cost"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,7 @@ leaf fn 0 "eve.thread.fold/swap-costs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
-leaf fn 4 "vs.core/rt-ptab-call1"
+leaf fn 4 "vs.core/rt-ptc-call1"
 leaf fn 5 "\x02:form"
 leaf fn 6 "get"
 leaf fn 7 "\x02:state"
@@ -57,4 +57,4 @@ leaf fn 33 "vs.core/prog-h-state-swap-stmt4"
 inline eve.thread.fold/round-trip-cost
 inline eve.thread.pool/pool-descriptor
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

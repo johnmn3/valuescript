@@ -1,0 +1,18 @@
+vs-record 1
+name clo-49d107d72c82b19c
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-49d107d72c82b19c clo-49d107d72c82b19c.wasm sha256:baa89c574fa7dbf4c7142ab482532dbc51546d5df739970cafb88674fcc39cb8 992 kind=1 cid=clo-49d107d72c82b19c capc=0 argc=3 arity=67
+leaf clo-49d107d72c82b19c 0 "\x02:sio__"
+leaf clo-49d107d72c82b19c 1 "vs.core/prog-h-raw-get"
+leaf clo-49d107d72c82b19c 2 "\x02:offset__"
+leaf clo-49d107d72c82b19c 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-49d107d72c82b19c 4 "vs.core/num-integer?"
+leaf clo-49d107d72c82b19c 5 "eve.core/IVector--vs-t--assoc-n"
+leaf clo-49d107d72c82b19c 6 "vs.core/rt-ptc-call3"
+leaf clo-49d107d72c82b19c 7 "Vector's key for assoc must be a number."
+leaf clo-49d107d72c82b19c 8 "vs.core/rt-kvmap-own"
+leaf clo-49d107d72c82b19c 9 "ex-info"
+leaf clo-49d107d72c82b19c 10 "throw-error"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

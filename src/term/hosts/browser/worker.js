@@ -10,6 +10,13 @@ const EBADF = 8, EIO = 29, ENOENT = 44, ENOTCAPABLE = 76, files = {};   // files
 const dv = () => new DataView(mem.buffer), u8 = () => new Uint8Array(mem.buffer);
 const avail = () => (Atomics.load(ctl, 0) - Atomics.load(ctl, 1)) | 0, closed = () => Atomics.load(ctl, 2) === 1;
 const enc = new TextEncoder();
+// a staged module over the asset server's 25 MiB file cap is stored gzipped at the same path (scripts/stage-front-end in
+// atom.broker); its first two bytes say so (1f 8b; a module starts 00 61 73 6d) and it is inflated on the way in
+async function wasmSource(url) {
+  const r = await fetch(url), [peek, body] = r.body.tee(), rd = peek.getReader(), { value } = await rd.read(); rd.cancel();
+  const gz = value && value.length > 1 && value[0] === 0x1f && value[1] === 0x8b;
+  return new Response(gz ? body.pipeThrough(new DecompressionStream('gzip')) : body, { headers: { 'content-type': 'application/wasm' } });
+}
 // Wait for input. The write index ctl[0] is the sequence word: read ONCE, emptiness judged against that value, the wait on
 // that same value — a producer's write (data, then the index, then the notify) between check and wait changes the word, so
 // the wait returns at once. (Re-reading the word after the check lost that wake-up.)
@@ -115,7 +122,7 @@ onmessage = async (e) => {
   ({ env } = e.data); ctl = new Int32Array(e.data.sab, 0, 4); data = new Uint8Array(e.data.sab, 16); SIZE = data.length;
   // the module compiles while the file is asked for: awaited first, the compile waited on that answer (on a chat page,
   // 'file' reaches the Worker behind the page's /deref: 222-376 ms before each client's compile began)
-  const compiling = WebAssembly.compileStreaming(fetch(e.data.url));
+  const compiling = WebAssembly.compileStreaming(wasmSource(e.data.url));
   // serve.py --file: the one file of `/`. A vs.dom page (dom.js) has no file edge and says so (file: false): it is not
   // asked for, so a site that serves no /file answers no 404 (MEASURED 2026-10-26)
   const r = e.data.file === false ? null : await fetch('file'), name = r && r.headers.get('X-Veil-File');

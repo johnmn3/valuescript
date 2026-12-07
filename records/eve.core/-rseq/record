@@ -3,9 +3,8 @@ name eve.core/-rseq
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:28f375f11a750a15bdf27f8632b3198e354a7d390d35c0ccefa813fe766a5a53 40
 order 1000000
-module fn fn.wasm sha256:640ff644a04c474690fc18ed3e09a04de5d3d9895c5c9f3463d9d9b5d84f22cd 512 kind=1 arity=65
+module fn fn.wasm sha256:69b99692c5d54bf809b4caaf833bb7f9599a21bb7eba9266aabd0f6801111707 489 kind=1 arity=65
 leaf fn 0 "eve.core/IReversible--vs-t--rseq"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

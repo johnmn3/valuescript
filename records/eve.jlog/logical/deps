@@ -1,7 +1,9 @@
 ==
 assoc
+clojure.core/conj!
 clojure.core/merge
-conj
+clojure.core/persistent!
+clojure.core/transient
 eve.int32/i32
 eve.jlog/concat-bodies
 eve.jlog/part-word

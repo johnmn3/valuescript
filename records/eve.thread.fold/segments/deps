@@ -1,4 +1,6 @@
+clojure.core/identical?
 clojure.core/merge
+clojure.core/not
 clojure.core/nth
 conj
 eve.thread.fold/classify
@@ -9,7 +11,6 @@ pop
 reduce
 update
 vs.core/num-equals
-vs.core/num-not-equals
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

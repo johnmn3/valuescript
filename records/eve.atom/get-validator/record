@@ -3,7 +3,7 @@ name eve.atom/get-validator
 source vendor/eve/src/eve/atom.cljc
 span sha256:3f4560babc6931664fad6d6416fe505099fe80846a2355c72c16b73543bc045a 130
 module meta meta.wasm sha256:0bb2d3f092704f85eb0ee943a63e602f4a78365afb4cc01095164b6f0851271d 804 kind=0
-module fn fn.wasm sha256:9b74fca6ec0ea7f80526c4a7c98f50ec9f34b28d442cd5115b422185a1e37412 625 kind=1 arity=65
+module fn fn.wasm sha256:6fb5a95fe3f85b8f5d2311ae90519460f9d02824c12d8a68ec899fb9d9704cfc 598 kind=1 arity=65
 leaf meta 0 "eve.atom/get-validator"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -21,13 +21,12 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "\x02:validators"
-leaf fn 4 "get"
-leaf fn 5 "deref"
-leaf fn 6 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "\x02:validators"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/esc-simple?
+source src/vs/analyzer.vs
+span sha256:39f444096441febc4dd2b9ea4b3d5ddec1d94fcc05ea7fe63fdc3887eb83bd8a 561
+module fn fn.wasm sha256:24985acdb1ffdb47975189d88f0b0b10e18265f41ff0dbb43ee19e41f85ce69b 4175 kind=1
+leaf fn 0 "vs.analyzer/form-set?"
+leaf fn 1 "form-count"
+leaf fn 2 "greater-than"
+leaf fn 3 "js-nth"
+leaf fn 4 "values-equal"
+leaf fn 5 "atom"
+leaf fn 6 "volatile!"
+leaf fn 7 "vs.analyzer/esc-simple?"
+inline vs.analyzer/ua-cell-init?
+inline vs.analyzer/ua-hn
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

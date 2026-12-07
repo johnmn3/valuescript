@@ -4,7 +4,7 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:cd1d1f41f7a2b5433ab9e21635f406ba9cde368a25c5f590cec121e3cbb4c740 1181
 module meta meta.wasm sha256:465fef1c17ef0fa9c769e59a9ff48cc555ab8c49e898d8b3d7c47bda0398fd55 1241 kind=0
 module fn fn.wasm sha256:f58884353c1d3222f2ef61ac4d908a9f94c2ec38a30e1b5ecd4623c20d9cb83b 622 kind=1 arity=69
-module fn.1 fn.1.wasm sha256:f614114f31067ecb72ac550c22675b3268376c69dada1bc6325533d291440416 6247 kind=1 arity=70
+module fn.1 fn.1.wasm sha256:3583249f06e143fae160721b9a233e7e6b7aa251247db55dfa716888f5748768 6234 kind=1 arity=70
 leaf meta 0 "eve.atom/jlog-write!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,7 +58,7 @@ leaf fn.1 26 "eve.jlog/SLOT_BYTES"
 leaf fn.1 27 "vs.core/num-mul"
 leaf fn.1 28 "vs.core/num-add"
 leaf fn.1 29 "eve.mem/IMemRegion--vs-t--write-bytes!"
-leaf fn.1 30 "vs.core/rt-ptab-call3"
+leaf fn.1 30 "vs.core/rt-ptc-call3"
 leaf fn.1 31 "vs.core/rt-drop-own"
 leaf fn.1 32 "eve.jlog/STATE_BASE"
 leaf fn.1 33 "vs.core/num-uint"
@@ -71,4 +71,4 @@ inline eve.jlog/part-word
 inline eve.jlog/release!
 inline eve.jlog/write-slot!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

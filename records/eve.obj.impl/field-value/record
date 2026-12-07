@@ -3,7 +3,7 @@ name eve.obj.impl/field-value
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:9cc4a67ccf0fe0a03662bb453ce01ed6d85feceaab9f9092ac3effccfc6dd0d2 237
 module meta meta.wasm sha256:c8d448d8e23853f96bcc013da6ee97667af3c36b1694f523479ad371a5d57640 763 kind=0
-module fn fn.wasm sha256:ab82a0485acabd2c7e11fd004aa04ae3ac8d7457f011c5ebbd57486d58f5601a 912 kind=1 arity=67
+module fn fn.wasm sha256:e3c7d8a06b452577b6c773e21ae1fbf3b80563df75925ffc2887c231f5bc186d 893 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/field-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,15 +20,14 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "nth"
-leaf fn 4 "\x02:layout"
-leaf fn 5 "get"
-leaf fn 6 "\x02:offset"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "\x02:type"
-leaf fn 9 "eve.obj.impl/read-field"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "nth"
+leaf fn 3 "\x02:layout"
+leaf fn 4 "get"
+leaf fn 5 "\x02:offset"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "\x02:type"
+leaf fn 8 "eve.obj.impl/read-field"
 inline eve.obj.impl/-obj-parts
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

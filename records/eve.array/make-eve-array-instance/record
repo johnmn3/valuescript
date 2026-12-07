@@ -3,7 +3,7 @@ name eve.array/make-eve-array-instance
 source vendor/eve/src/eve/array.cljc
 span sha256:77d7dddfa09183c2ab34675d3ae4a4ecd6ec51a5af6495298278a4b7c3f34928 390
 module meta meta.wasm sha256:a53f81a1868a275bcb0d06f16733de97a437689212146b96998d9834ebe8c3b8 1004 kind=0
-module fn fn.wasm sha256:915a56946deb8c2b429cb197b1e4872612f31a0fe62370d0f57c7d5b5b79572e 5682 kind=1 arity=66
+module fn fn.wasm sha256:12e5094eabd33c96c1ce6e9de148999c76ff814cfcf4881db43882069e28cc87 5990 kind=1 arity=66
 leaf meta 0 "eve.array/make-eve-array-instance"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ inline eve.array/subtype->atomic?
 inline eve.array/subtype->elem-shift
 inline eve.slab-io/read-u8
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,9 +3,8 @@ name eve.core/-chunked-next
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bc549123ffaa8f78f118061454d878fa20b2ed3837a99a683535adb2c900f414 49
 order 1000000
-module fn fn.wasm sha256:76772a037b7288ea65d895aed59bdc2521b619a2d19dc93a0e086f1592496e07 521 kind=1 arity=65
+module fn fn.wasm sha256:b08c5a8eb07672e8c5af0e6e3126c729403b879f1a180082f22069f2c3fbf299 498 kind=1 arity=65
 leaf fn 0 "eve.core/IChunkedNext--vs-t--chunked-next"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

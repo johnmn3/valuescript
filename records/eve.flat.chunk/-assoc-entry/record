@@ -3,9 +3,8 @@ name eve.flat.chunk/-assoc-entry
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
 order 1000000
-module fn fn.wasm sha256:b9d439ebcd0ba4582cbf88e3ade2a9c24f97275a00d567e95712c2b4805c0514 590 kind=1 arity=67
+module fn fn.wasm sha256:e6bc920e4d38dfb7be0c99238eb2a7226c14b6b5b7c040d16f35766c9a2e4540 567 kind=1 arity=67
 leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--assoc-entry"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

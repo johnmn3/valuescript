@@ -35,4 +35,4 @@ inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-own?
 inline vs.core/prog-h-state-pinned-apply
 layout value
-minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe cutoff=cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25

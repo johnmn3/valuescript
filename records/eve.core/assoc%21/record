@@ -3,9 +3,9 @@ name eve.core/assoc!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:b44b8b69933298a35c567221fc60aa48d7130c5c28c302949bddfedb970179b1 45
 module meta meta.wasm sha256:851a06af81be8a9fe9bd9624dffe9e46f87a62c1884d04a0824f8f1826d6da97 738 kind=0
-module value value.wasm sha256:cd72af4dff22183f186d39cdad954f4ced2a60e4c448a51f58c6b94d507f4cdf 467 kind=2
+module value value.wasm sha256:9b001ec4f82ac829373051fccbbc8b76cc985818ce30a242c7d13d6c0aec6765 507 kind=2
 module meta.1 meta.1.wasm sha256:e315ddce05b229f194cb4b682fa26adf61347b5a0290b087adf593b312d18a04 679 kind=0
-module fn fn.wasm sha256:bde496e116c068fab16473ffd7f4e5f22be87f71141e981df3dcdfed64fa61c5 590 kind=1 arity=67
+module fn fn.wasm sha256:f5c3b160d1270328f92f68e09b11f7750a6cf960eaf37611e2840b21add49c9b 567 kind=1 arity=67
 leaf meta 0 "eve.core/assoc!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,9 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/assoc!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/assoc!"
 leaf meta.1 1 "vs.core/rt-var-of"
 leaf meta.1 2 "\x02:ns"
@@ -36,8 +38,7 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ITransientAssociative--vs-t--assoc!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call3"
+leaf fn 1 "vs.core/rt-ptc-call3"
 inline eve.core/-assoc!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

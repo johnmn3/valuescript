@@ -3,7 +3,7 @@ name eve.atom/seal
 source vendor/eve/src/eve/atom.cljc
 span sha256:6232fd8c337062582df3a833b07f593266c5d28036d4a0d41ce39e3e967416d3 1568
 module meta meta.wasm sha256:d3a9468d45c7419759b37a04b0790c8a9818e45012216b83701300d5af89cc39 1194 kind=0
-module fn fn.wasm sha256:402a69a3864815f7dd9e6f63fb18f2f585d1b1163feb2796a5aa6102654553cf 4463 kind=1 arity=65
+module fn fn.wasm sha256:7b89d73291bc4bca9103b5fed1fae356d2388100b4d3982dd3351b58a499af0f 4449 kind=1 arity=65
 leaf meta 0 "eve.atom/seal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,17 +21,17 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "seq?"
-leaf fn 4 "seq-to-map-for-destructuring"
-leaf fn 5 "\x02:root-r"
-leaf fn 6 "get"
-leaf fn 7 "identity"
-leaf fn 8 "\x02:sio"
-leaf fn 9 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf fn 10 "\x02:base-path"
-leaf fn 11 "eve.deftype-proto.alloc/host-slab"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:root-r"
+leaf fn 5 "get"
+leaf fn 6 "identity"
+leaf fn 7 "\x02:sio"
+leaf fn 8 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn 9 "\x02:base-path"
+leaf fn 10 "eve.deftype-proto.alloc/host-slab"
+leaf fn 11 "lookup-value"
 leaf fn 12 "deref"
 leaf fn 13 "\x02:refresh!"
 leaf fn 14 "eve.deftype-proto.alloc/sio-root"
@@ -76,9 +76,9 @@ leaf fn 52 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
 leaf fn 53 "eve.deftype-proto.alloc/refresh-jvm-slab-regions!"
 leaf fn 54 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 55 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 56 "vs.core/rt-ptab-call2"
+leaf fn 56 "vs.core/rt-ptc-call2"
 leaf fn 57 "eve.atom/pin-epoch!"
-leaf fn 58 "clo-5f696c3cbcd7d739"
+leaf fn 58 "clo-4526569b9bc2ee5e"
 leaf fn 59 "clo-2a8894969560a404"
 leaf fn 60 "try-runtime"
 inline eve.atom/-atom-slot-idx
@@ -86,4 +86,4 @@ inline eve.atom/atom-domain-state
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

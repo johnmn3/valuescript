@@ -3,7 +3,7 @@ name eve.obj/assoc-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:dcbbddd614799ecca01c6689791c8e966db3c997b68f57679ad2aae72530e014 130
 module meta meta.wasm sha256:d4d03c3a34f1fe21da0a4fa9abddbe7a206f79faef8f109e0d38d1c4b09d4c1a 874 kind=0
-module fn fn.wasm sha256:ca5d3d9e54665cf49b4a8d6659540d1ad68fcf1cfe4210ed33e2a448ee4a26ad 1440 kind=1 arity=67
+module fn fn.wasm sha256:49de0c09a95a5af140a227ace0fec7feb40ff3162952c2c40d980c99b14701ad 1412 kind=1 arity=67
 leaf meta 0 "eve.obj/assoc-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,26 +25,25 @@ leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-ptab-call1"
-leaf fn 4 "get"
-leaf fn 5 "Unknown field: "
-leaf fn 6 "str"
-leaf fn 7 "\x02:eve/illegal-argument"
-leaf fn 8 "zipmap"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
-leaf fn 11 "eve.core/ICounted--vs-t--count"
-leaf fn 12 "vs.core/num-lt"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "Index out of bounds: "
-leaf fn 15 "cons"
-leaf fn 16 "seq-rest"
-leaf fn 17 "vs.interop/java-str"
-leaf fn 18 "\x02:eve/index-out-of-bounds"
-leaf fn 19 "eve.array/IEveArray--vs-t--aset!"
-leaf fn 20 "vs.core/rt-ptab-call3"
+leaf fn 2 "vs.core/rt-ptc-call1"
+leaf fn 3 "get"
+leaf fn 4 "Unknown field: "
+leaf fn 5 "str"
+leaf fn 6 "\x02:eve/illegal-argument"
+leaf fn 7 "zipmap"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
+leaf fn 10 "eve.core/ICounted--vs-t--count"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "Index out of bounds: "
+leaf fn 14 "cons"
+leaf fn 15 "seq-rest"
+leaf fn 16 "vs.interop/java-str"
+leaf fn 17 "\x02:eve/index-out-of-bounds"
+leaf fn 18 "eve.array/IEveArray--vs-t--aset!"
+leaf fn 19 "vs.core/rt-ptc-call3"
 inline eve.array/aset!
 inline eve.obj/column!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

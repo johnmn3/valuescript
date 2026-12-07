@@ -3,7 +3,7 @@ name java.util.Collections/copy
 source src/java/util/Collections.vs
 span sha256:337425e6330bca860f3fdb410475e489f246a1384a3e846a4df29e35fd4a5057 303
 order 1000000
-module fn fn.wasm sha256:d4a420fbc2067fb8b3ec9008632b008450c9248e49217460bad784164ee24998 5347 kind=1 arity=66
+module fn fn.wasm sha256:d59f788b6093cb1bdccbc244193c23d89d8cee6ef14a93369527ac32c2b93e82 5823 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -39,8 +39,10 @@ leaf fn 31 "set"
 leaf fn 32 "java.lang.UnsupportedOperationException"
 leaf fn 33 "vector"
 leaf fn 34 "map-indexed"
-leaf fn 35 "first"
-leaf fn 36 "second"
-leaf fn 37 "next"
+leaf fn 35 "vs.core/rt-kvec?"
+leaf fn 36 "first"
+leaf fn 37 "nth"
+leaf fn 38 "second"
+leaf fn 39 "next"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

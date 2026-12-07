@@ -37,7 +37,25 @@ over the DevTools protocol (`vs.browser.cdp`): ten clicks, the bar, the confetti
 
 ## What it does not do yet
 
-`spawn` and `future` run on the program's own Web Worker, one after another: the page host runs one program, and
-cljs-thread's threads need the browser mesh (the P2 work, not merged). On the mesh hosts
-the same API has real threads (every `vs run`, a thread a core; the node and wasmtime mesh hosts too), and three of its battery programs are red there on
-today's main.
+`run.vs` and `check.vs` serve this page on the `vs.dom` page host (`dom.html`'s `dom.js`), which runs one program on one
+Web Worker: there `spawn` and `future` run on that Worker, one after another. The browser also has a mesh — a
+thread-transformed program on Web Workers over one shared memory, built by `mesh.vs` (`src/term/hosts/browser/NOTES.md`
+§The browser mesh) — and this page runs on it unchanged: `serve.wasm <root> core.threads.wasm 8765 --mesh mesh.wasm
+--page docs/examples/reagami_counter/index.html` (the module from `VS_LINK_MESH=1 vs compile core.cljs`). There the
+renderer `spawn`ed by the program is a mesh worker, its `future`s run on other workers, and every thread's DOM ops reach
+the page (`test/hosts/browser/threads_test.py`, 2026-12-05: the counter renders, `Counted: 0`, 4 instances at
+`?workers=3`; `progs/dom_future.cljs`, the same shape with the threads named in the DOM: the future on worker 2, the
+render on worker 1, main 0, and a click counts to 100).
+
+**Clicks count on the mesh.** The click handler runs on main (thread 0, whose run loop takes the page's events) and
+drives d3 while the renderer re-renders on its worker; each thread is a guest of eve.dom's own (eve's
+`src/eve/dom/core.cljc`, THE GUESTS: its queue, frames and handle range), so their ops never share a frame. Before
+that (MEASURED 2026-12-05) the two threads wrote one queue and sent it twice — `eve.dom: a callback threw: transition
+not found`, `Counted: 0`. Now ten clicks count to 1000, d3's bar reaches 100% and the confetti fires
+(`threads_test.py`'s `dom reagami` checks).
+
+The P3 battery (`ebbdac9e7:test-cljs-thread/`, the programs under `git archive ebbdac9e7 test-cljs-thread`) on the
+browser mesh at 3 workers, 2026-12-05: `p3-core-watch`, `p3-demo-shapes`, `p3-identity` and `p3_cljs_shapes` equal their
+expected files; `p3-smoke` differs in two lines, `{:a "x"}` expected and `{:a x}` printed (`println` prints a string
+inside a collection without quotes, as Clojure's does) — and the Node mesh's run of the same modules prints the same
+five outputs.

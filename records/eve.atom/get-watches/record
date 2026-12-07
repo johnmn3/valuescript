@@ -3,7 +3,7 @@ name eve.atom/get-watches
 source vendor/eve/src/eve/atom.cljc
 span sha256:691e76fb3dcc78d51a0c0454204e8d75c06bea8abbcff611f431aad183194cf8 126
 module meta meta.wasm sha256:ad7466e89f03f66ba71591635abda59bdbfe31effa06c5b0309b889b3ac86013 801 kind=0
-module fn fn.wasm sha256:9440e3eb4568bfc55f68b907ea28064d6e3c9ca2da8125c5447d9fabee62540f 670 kind=1 arity=65
+module fn fn.wasm sha256:7353c7793053ff247073cc3d291147cf2d179a112cb07281b987a3c475fee9db 643 kind=1 arity=65
 leaf meta 0 "eve.atom/get-watches"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,14 +21,13 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "\x02:watches"
-leaf fn 4 "get"
-leaf fn 5 "deref"
-leaf fn 6 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
-leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "\x02:watches"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf fn 6 "vs.core/rt-kvmap-own"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

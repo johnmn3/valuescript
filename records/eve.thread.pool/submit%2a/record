@@ -3,7 +3,7 @@ name eve.thread.pool/submit*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:49983e0e6bfa3ac0d4bf1eb70def4060c4ab3ef6ea8819f5de8f35b3db596986 268
 module meta meta.wasm sha256:15cf8dafe1f5bcd3335d0079d37f44bba8e18b60fe100095897e60186d85de91 835 kind=0
-module fn fn.wasm sha256:71ea438a76203e1450a7e31b9b197eec5e61695c226b90c7bfb83b35e50390a5 1938 kind=1 arity=68
+module fn fn.wasm sha256:094352c64a25e81802e7c6c79ffb6968b76d075819b202fe4401f5d987d83a76 1921 kind=1 arity=68
 leaf meta 0 "eve.thread.pool/submit*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 0 "\x02:running"
 leaf fn 1 "\x02:state"
 leaf fn 2 "get"
 leaf fn 3 "deref"
-leaf fn 4 "vs.core/num-equals"
+leaf fn 4 "identical?"
 leaf fn 5 "eve.thread: pool "
 leaf fn 6 "\x02:name"
 leaf fn 7 " is shut down: submission refused"
@@ -44,11 +44,11 @@ leaf fn 18 "\x02:mode"
 leaf fn 19 "eve.thread.pool/route-next!"
 leaf fn 20 "\x02:cell"
 leaf fn 21 "eve.thread.cell/ICell--vs-t--submit!"
-leaf fn 22 "lookup-value"
-leaf fn 23 "vs.core/rt-ptab-call2"
-leaf fn 24 "\x02:door"
-leaf fn 25 "eve.thread.pool/grow!"
-leaf fn 26 "eve.thread.future/Future--vs-shape"
+leaf fn 22 "vs.core/rt-ptc-call2"
+leaf fn 23 "\x02:door"
+leaf fn 24 "eve.thread.pool/grow!"
+leaf fn 25 "eve.thread.future/Future--vs-shape"
+leaf fn 26 "lookup-value"
 leaf fn 27 "\x02:vs-lay--1479808203"
 leaf fn 28 "vs.core/rt-struct-alloc-t"
 leaf fn 29 "vs.core/rt-struct-set-mut"
@@ -56,4 +56,4 @@ inline eve.thread.cell/-submit!
 inline eve.thread.future/future-of
 inline eve.thread.pool/refuse-if-shut!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

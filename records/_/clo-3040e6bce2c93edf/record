@@ -1,0 +1,13 @@
+vs-record 1
+name clo-3040e6bce2c93edf
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-3040e6bce2c93edf clo-3040e6bce2c93edf.wasm sha256:0bc4172408795d110726c53638f9afed94e1f5669fca06df4c4530bf2879c1b1 763 kind=1 cid=clo-3040e6bce2c93edf capc=0 argc=1 arity=65
+leaf clo-3040e6bce2c93edf 0 "\x02:n"
+leaf clo-3040e6bce2c93edf 1 "vs.core/prog-h-raw-get"
+leaf clo-3040e6bce2c93edf 2 "vs.core/num-pos?"
+leaf clo-3040e6bce2c93edf 3 "clo-23dbbd715c3fbe90"
+leaf clo-3040e6bce2c93edf 4 "range"
+leaf clo-3040e6bce2c93edf 5 "map"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

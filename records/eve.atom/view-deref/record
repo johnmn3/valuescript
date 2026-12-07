@@ -3,7 +3,7 @@ name eve.atom/view-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:3ee1d72bb513fe94cc08388321cf6425fdbcb9c444d44f367998012d5eb2d140 714
 module meta meta.wasm sha256:9ad278ed8ab2574d550a957aca80e4b7ec9349e396e03f0576e90b9a60b342d7 1132 kind=0
-module fn fn.wasm sha256:ea7cfcbb6c6c147815352dc67e210d2afa9db67d6222abfdf890375fd0adac04 4385 kind=1 arity=66
+module fn fn.wasm sha256:c4a453a4407795d45db1a727c3e30b1320bdb8cebd40996ab01565ffee334edc 4379 kind=1 arity=66
 leaf meta 0 "eve.atom/view-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,11 +76,11 @@ leaf fn 46 "some?"
 leaf fn 47 "default"
 leaf fn 48 "rest"
 leaf fn 49 "eve.deftype-proto.alloc/IWrappedSio--vs-t--wrapped-sio"
-leaf fn 50 "vs.core/rt-ptab-call1"
+leaf fn 50 "vs.core/rt-ptc-call1"
 leaf fn 51 "eve.deftype-proto.alloc/refresh-jvm-slab-regions!"
 leaf fn 52 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 53 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 54 "vs.core/rt-ptab-call2"
+leaf fn 54 "vs.core/rt-ptc-call2"
 leaf fn 55 "eve.atom/pin-epoch!"
 leaf fn 56 "clo-08c3c8ca9b4b68d5"
 leaf fn 57 "clo-bc2ba9416d1f21f3"
@@ -88,4 +88,4 @@ leaf fn 58 "try-runtime"
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,88 @@
+HEAVY-START 2026-12-06 14:00:38 ET load=15.08 18.21 15.54 availMB=7398 free=32G
+CMD bash merge.sh s4m
+WASM-MERGE rc 1 21 ms ·  B · inputs 836272 B
+Fatal: Failed opening 's4m/wat/r0.wasm'
+merged.wasm: No such file or directory
+WASM-OPT -O3 rc 1 21 ms ·  B
+Fatal: Failed opening 'merged.wasm'
+merged-O3.wasm: No such file or directory
+Error: failed to read from `merged-O3.wasm`
+HEAVY-END rc=1 wall=0.1s 14:00:38 ET load=15.08 18.21 15.54
+HEAVY-START 2026-12-06 14:09:31 ET load=14.50 17.32 16.54 availMB=6689 free=30G
+CMD bash merge.sh s4m
+cat: merge.args: No such file or directory
+WASM-MERGE rc 0 49 ms · 8 B · inputs 836272 B
+WASM-OPT -O3 rc 0 30 ms · 8 B
+WASMTIME-COMPILE ok 9216 B
+HEAVY-END rc=0 wall=0.1s 14:09:31 ET load=14.78 17.33 16.55
+HEAVY-START 2026-12-06 14:09:46 ET load=15.43 17.39 16.58 availMB=6518 free=30G
+CMD bash merge.sh s4m
+WASM-MERGE rc 0 2496 ms · 748176 B · inputs 836272 B
+Import[7311]:
+Function[396]:
+Export[396]:
+WASM-OPT -O3 rc 0 352 ms · 667252 B
+Import[4411]:
+Function[396]:
+Export[396]:
+Error: failed to parse WebAssembly module
+
+Caused by:
+    memories count exceeds limit of 100 (at offset 0x3e284)
+
+HEAVY-END rc=1 wall=2.9s 14:09:49 ET load=15.79 17.43 16.60
+HEAVY-START 2026-12-06 14:10:20 ET load=14.82 17.04 16.49 availMB=6996 free=30G
+CMD bash merge.sh s4m
+SHIM env: 1 names
+SHIM r: 17 names
+SHIM h: 11 names
+SHIM u: 21 names
+SHIM k: 7 names
+SHIM l: 1416 names
+WASM-MERGE rc 1 18 ms ·  B · record inputs 836272 B
+Fatal: Please provide an import name for each input file. In particular, the number of positional inputs must be even as each wasm binary must be followed by its name.
+s4m/merged-raw.wasm: No such file or directory
+s4m/merged.wat:1:1: warning: empty module
+RENAME rc 0 15 ms · 8 B
+WASM-OPT -O3 rc 0 21 ms · 8 B
+WASMTIME-COMPILE merged ok 17 ms 9216 B
+WASMTIME-COMPILE merged-O3 ok 27 ms 9216 B
+HEAVY-END rc=0 wall=0.3s 14:10:20 ET load=14.82 17.04 16.49
+HEAVY-START 2026-12-06 14:10:25 ET load=14.43 16.92 16.46 availMB=6921 free=30G
+CMD bash merge.sh s4m
+SHIM env: 1 names
+SHIM r: 17 names
+SHIM h: 11 names
+SHIM u: 21 names
+SHIM k: 7 names
+SHIM l: 1416 names
+WASM-MERGE rc 1 21 ms ·  B · record inputs 836272 B
+Fatal: Export name conflict: g (consider --rename-export-conflicts or --skip-export-conflicts)
+
+s4m/merged-raw.wasm: No such file or directory
+s4m/merged.wat:1:1: warning: empty module
+RENAME rc 0 12 ms · 8 B
+WASM-OPT -O3 rc 0 26 ms · 8 B
+WASMTIME-COMPILE merged ok 18 ms 9216 B
+WASMTIME-COMPILE merged-O3 ok 19 ms 9216 B
+HEAVY-END rc=0 wall=0.3s 14:10:26 ET load=14.43 16.92 16.46
+HEAVY-START 2026-12-06 14:10:34 ET load=13.82 16.71 16.39 availMB=7075 free=30G
+CMD bash merge.sh s4m
+SHIM env: 1 names
+SHIM r: 17 names
+SHIM h: 11 names
+SHIM u: 21 names
+SHIM k: 7 names
+SHIM l: 1416 names
+WASM-MERGE rc 0 2909 ms · 828087 B · record inputs 836272 B
+RENAME rc 0 189 ms · 626396 B
+Import[1473]:
+Function[396]:
+Export[396]:
+WASM-OPT -O3 rc 0 416 ms · 576084 B
+Import[1074]:
+Function[393]:
+Export[396]:
+WASMTIME-COMPILE merged ok 177 ms 2476008 B
+WASMTIME-COMPILE merged-O3 ok 160 ms 2388360 B
+HEAVY-END rc=0 wall=4.0s 14:10:38 ET load=14.24 16.75 16.41

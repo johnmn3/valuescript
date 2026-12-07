@@ -1,0 +1,16 @@
+vs-record 1
+name clo-25d22b1b317d9cc6
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
+module clo-25d22b1b317d9cc6 clo-25d22b1b317d9cc6.wasm sha256:9f59e3c33d4abee2331854798ba0efb787a1a96ad688b03a7bb5ee3be938b679 1085 kind=1 cid=clo-25d22b1b317d9cc6 capc=0 argc=1 arity=65
+leaf clo-25d22b1b317d9cc6 0 "\x02:host"
+leaf clo-25d22b1b317d9cc6 1 "\x02:type-class"
+leaf clo-25d22b1b317d9cc6 2 "get"
+leaf clo-25d22b1b317d9cc6 3 "identical?"
+leaf clo-25d22b1b317d9cc6 4 "\x02:immutable"
+leaf clo-25d22b1b317d9cc6 5 "\x02:mutability"
+leaf clo-25d22b1b317d9cc6 6 "\x02:eve-type"
+leaf clo-25d22b1b317d9cc6 7 "\x01slab-off__"
+leaf clo-25d22b1b317d9cc6 8 "eve.deftype-proto.sio/jvm-emit-field-read"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

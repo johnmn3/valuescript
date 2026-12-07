@@ -3,7 +3,7 @@ name eve.thread.descriptor/cancelled?
 source vendor/eve/src/eve/thread/descriptor.cljc
 span sha256:89123645a8013628a63ba2fdd297dc5131e9ac1e97cc379bd36228a05e5aad52 191
 module meta meta.wasm sha256:25e1e0027127e974dffc786424ded312d6548c66caac6f98ae8390a8d7165090 892 kind=0
-module fn fn.wasm sha256:8660f96fc5a95acff9fe309999de27932ce8deb7b7064f7a89a5fd2d7272918d 653 kind=1 arity=65
+module fn fn.wasm sha256:f6044c369af2c6d167fbcf8e9325436ec3d0e2434ff9197f87b0092f88bc4987 627 kind=1 arity=65
 leaf meta 0 "eve.thread.descriptor/cancelled?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,8 +23,8 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cancelled"
 leaf fn 1 "\x02:state"
 leaf fn 2 "get"
-leaf fn 3 "vs.core/num-equals"
+leaf fn 3 "identical?"
 leaf fn 4 "\x02:cancel-requested"
 leaf fn 5 "true?"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

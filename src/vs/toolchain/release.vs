@@ -1,0 +1,520 @@
+(ns vs.toolchain.release
+  "vs.toolchain.release — the records-image release model (docs/release-model-PLAN.md; John 2026-12-06 2:00 / 2:08 /
+   2:11 PM ET): a frozen base jar (a.b.c) plus an ordered delta chain (a.b.c.d), one manifest naming both by sha256,
+   and the capability gate (PLAN §11) run at delta cut, at refreeze, at hydrate and at upgrade.
+
+   Promoted from the image-runner spike's docs/image-runner/image_jar.vs (its delta-chain / chain-check /
+   overlay-chain / refreeze verbs), with two fixes found on promotion: (1) a refreeze of the full set (110,905 entries)
+   was written with classic end records (jar/zip-store: 16-bit entry counts), so the base and every refreeze are now
+   ZIP64 (image-store) and read back by `entries` (classic or ZIP64); (2) the spike's jars claimed caps `{:vs #{}}`
+   that nothing proved — every delta and refreeze now carries the proven per-record reach and a :cap-verdict.
+
+   Everything here is pure over bytes (byte strings) and maps; the file and fetch side is toolchain/release.vs.
+
+   Shapes:
+     jar entries       {name bytes} — records/<ns>/<name>/{record,deps,*.wasm}, META-INF/vs/caps.edn,
+                       META-INF/vs/image.manifest (`<entry> <fn|form> <name>` rows), META-INF/vs/delta.manifest
+                       (`<entry> <fn|form> <name> <basis>` rows: basis \"base\" or the sha16 of the delta it was edited from)
+     delta caps.edn    :image {:delta true :base <sha> :parent <sha> :library <lib> :owner-grants #{lib…}
+                       :touches {record basis} :reach {record #{cap…}} :cap-verdict {:ok :checked :against <bundle sha>}}
+     caps bundle       {lib {:library lib :namespaces #{ns…} :caps #{cap…} :dynamic bool}} (release/caps/**.caps.edn)
+     RELEASE.edn       {:version :base {:version :sha256 :bytes :at} :chain [{:d :sha256 :parent :library :touches
+                       :cap-verdict :at}] :caps {:bundle <sha> :libs {lib sha}} :cap-changes [{:at :library :from :to
+                       :added :removed :by :why}] :engine {} :toolchain {}}"
+  {:vs/lang true}
+  (:require [clojure.string :as str]
+            [vs.toolchain.bytes :as b]
+            [vs.toolchain.build-jar :as jar]
+            [vs.toolchain.build-model :as model]
+            [vs.toolchain.build-proof :as proof]
+            [vs.toolchain.sha256 :as sha]
+            [vs.toolchain.wasm :as wasm]
+            [vs.cap :as cap]))
+
+(b/init-bytes!)
+
+(defn- fail [kind msg data] (throw (ex-info msg (assoc data :type kind))))
+
+(defn sha16 [s] (subs s 0 16))
+
+(defn render [x] (str (model/render-edn x) "\n"))
+
+;; ── zip: STORE, sorted, classic or ZIP64 ─────────────────────────────────────────────────────────────────────────────
+
+(defn- u16 [v] (b/bytes-of-ints [(bit-and v 255) (bit-and (unsigned-bit-shift-right v 8) 255)]))
+(defn- u32 [v] (b/bytes-of-ints [(bit-and v 255) (bit-and (unsigned-bit-shift-right v 8) 255)
+                                 (bit-and (unsigned-bit-shift-right v 16) 255) (bit-and (unsigned-bit-shift-right v 24) 255)]))
+(defn- u64 [v] (b/join-bytes [(u32 v) (u32 0)]))
+(defn- u64-at [s p] (+ (b/u32-at s p) (* 4294967296 (b/u32-at s (+ p 4)))))
+
+(defn- end-of
+  "[entries cd-offset zip64?] from jar bytes (no comment)"
+  [bs]
+  (let [n (count bs)]
+    (when (or (< n 22) (not= (b/u32-at bs (- n 22)) 101010256))
+      (fail :release/bad-zip "not a STORE jar (no end record in its last 22 bytes)" {}))
+    (if (= (b/u16-at bs (- n 12)) 65535)
+      (let [zo (u64-at bs (- n 34))] [(u64-at bs (+ zo 32)) (u64-at bs (+ zo 48)) true])
+      [(b/u16-at bs (- n 12)) (b/u32-at bs (- n 6)) false])))
+
+(defn entries
+  "name -> bytes of a classic or ZIP64 STORE jar"
+  [bs]
+  (let [[nents cd-off _] (end-of bs)]
+    (loop [i 0 q cd-off out {}]
+      (if (= i nents)
+        out
+        (let [size (b/u32-at bs (+ q 20)) nl (b/u16-at bs (+ q 28)) xl (b/u16-at bs (+ q 30)) cl (b/u16-at bs (+ q 32))
+              off (b/u32-at bs (+ q 42)) nam (subs bs (+ q 46) (+ q 46 nl))
+              data (+ off 30 (b/u16-at bs (+ off 26)) (b/u16-at bs (+ off 28)))]
+          (when (not= (b/u16-at bs (+ q 10)) 0) (fail :release/bad-zip (str nam " is not STORE") {}))
+          (recur (inc i) (+ q 46 nl xl cl) (assoc out nam (subs bs data (+ data size)))))))))
+
+(defn image-store
+  "a STORE jar of {name bytes}, sorted by name, DOS time 0, ZIP64 end records (any entry count; sizes under 4 GiB).
+   Byte-reproducible: the same map gives the same bytes."
+  [ents]
+  (let [sorted (vec (sort (keys ents)))]
+    (loop [i 0 locals [] centrals [] off 0]
+      (if (= i (count sorted))
+        (let [cd (b/join-bytes centrals) n (count locals) z64-off (+ off (count cd))]
+          (b/join-bytes (concat locals
+                                [cd (u32 101075792) (u64 44) (u16 45) (u16 45) (u32 0) (u32 0) (u64 n) (u64 n)
+                                 (u64 (count cd)) (u64 off) (u32 117853008) (u32 0) (u64 z64-off) (u32 1)
+                                 (u32 101010256) (u16 0) (u16 0) (u16 65535) (u16 65535) (u32 (count cd)) (u32 off) (u16 0)])))
+        (let [nm (nth sorted i) d (or (get ents nm) "") crc (jar/crc32 d) sz (count d)
+              rec (b/join-bytes [(u32 67324752) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0) (u32 crc) (u32 sz) (u32 sz)
+                                 (u16 (count nm)) (u16 0) nm d])]
+          (recur (inc i) (conj locals rec)
+                 (conj centrals (b/join-bytes [(u32 33639248) (u16 45) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0)
+                                               (u32 crc) (u32 sz) (u32 sz) (u16 (count nm)) (u16 0) (u16 0) (u16 0)
+                                               (u16 0) (u32 0) (u32 off) nm]))
+                 (+ off (count rec))))))))
+
+(def meta-caps "META-INF/vs/caps.edn")
+(def meta-manifest "META-INF/vs/image.manifest")
+(def meta-delta "META-INF/vs/delta.manifest")
+
+(defn- meta-entry? [nm] (str/starts-with? nm "META-INF/"))
+
+(defn jar-image
+  "the :image map of a jar's caps.edn (nil when absent)"
+  [ents]
+  (let [c (get ents meta-caps)] (when c (:image (read-string c)))))
+
+;; ── records: name, leaves, deps ──────────────────────────────────────────────────────────────────────────────────────
+
+(defn- lines [s] (if (nil? s) [] (vec (remove (fn [l] (= l "")) (str/split-lines s)))))
+
+(defn- quoted
+  "the text between the first and the last double quote of a line (raw, escapes kept)"
+  [l]
+  (let [i (str/index-of l "\"") j (str/last-index-of l "\"")]
+    (when (and i j (< i j)) (subs l (inc i) j))))
+
+(defn record-name [text]
+  (some (fn [l] (when (str/starts-with? l "name ") (subs l 5))) (lines text)))
+
+(defn record-ns
+  "the namespace a record name's caps are judged under. A name written as an encoded symbol (a leading \\x01 — the
+   vendored eve records' `name \\x01vaeve.core/assoc`) is the same namespace as its plain spelling"
+  [nm]
+  (let [nm (if (and (seq nm) (= 1 (.charCodeAt nm 0))) (subs nm 1) nm)
+        i (str/index-of nm "/")]
+    (if (and i (> i 0)) (subs nm 0 i) "vs.core")))
+
+(defn record-leaves
+  "the names a record's `leaf <role> <n> \"<text>\"` rows carry (the l.<text> imports of its modules)"
+  [text]
+  (vec (keep (fn [l] (when (str/starts-with? l "leaf ") (quoted l))) (lines text))))
+
+(defn image-records
+  "{record-name {:dir :record :deps [callee…] :modules {entry bytes}}} of a jar-entry map (or a laid-out tree's map):
+   one pass, entries grouped by their directory"
+  [ents]
+  (let [by-dir (reduce (fn [m [k v]]
+                         (let [i (str/last-index-of k "/")]
+                           (if (or (nil? i) (meta-entry? k)) m
+                               (update m (subs k 0 i) (fn [d] (assoc (or d {}) (subs k (inc i)) v))))))
+                       {} ents)]
+    (into {}
+          (keep (fn [[d files]]
+                  (when-let [text (get files "record")]
+                    [(or (record-name text) d)
+                     {:dir d :record text :deps (lines (get files "deps"))
+                      :modules (into {} (keep (fn [[f v]] (when (str/ends-with? f ".wasm") [(str d "/" f) v])) files))}]))
+                by-dir))))
+
+;; ── the capability table for host-bound names (PLAN §11.3) ───────────────────────────────────────────────────────────
+
+(def fs #{"wasi:filesystem/types" "wasi:filesystem/preopens"})
+
+(def host-names
+  "a host-bound Var name a record may name -> the registry capabilities it reaches. A name under a host prefix
+   (System/ wasi/ js/) that is not a key here is UNKNOWN and refused, never passed."
+  {"System/getenv" #{"wasi:cli/environment"}
+   "System/getProperty" #{"wasi:cli/environment"}
+   "System/currentTimeMillis" #{"wasi:clocks/wall-clock"}
+   "System/nanoTime" #{"wasi:clocks/monotonic-clock"}
+   "System/exit" #{"wasi:cli/exit"}
+   "wasi/path-read" fs "wasi/path-write" fs "wasi/path-filestat" fs "wasi/path-readdir" fs
+   "wasi/path-create-directory" fs "wasi/path-remove" fs "wasi/path-rename" fs "wasi/open" fs "wasi/close" fs
+   "wasi/file-size" fs "wasi/fd-filetype" fs "wasi/fd-filestat" fs
+   "wasi/fd-read" (conj fs "wasi:io/streams" "wasi:cli/stdin")
+   "wasi/fd-write" (conj fs "wasi:io/streams" "wasi:cli/stdout" "wasi:cli/stderr")
+   "wasi/path-unlink-file" fs "wasi/path-remove-directory" fs "wasi/pread" fs "wasi/ensure-dir" fs
+   "wasi/walk-entries" fs "wasi/update-tree" fs})
+
+(def host-prefixes ["System/" "wasi/"])
+
+(def js-effects
+  "js/ names (by prefix) that reach a capability. Every other js/ name is a runtime-served pure arm: the analyzer
+   refuses a js/ name outside its JS-ARMS roster (src/vs/analyzer_scope.vs; scripts/check-js-roster, tier 1), so the
+   record proof takes the roster's gate as given and maps only the effectful arms here (census 2026-12-06: the 127
+   js/ names the records spell are Array/typed-array/Number/Math/Error arms, kr.* runtime rows and js/Date)."
+  [["js/Date" #{"wasi:clocks/wall-clock"}]
+   ["js/performance" #{"wasi:clocks/monotonic-clock"}]
+   ["js/setTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/setInterval" #{"wasi:clocks/monotonic-clock"}]
+   ["js/clearTimeout" #{"wasi:clocks/monotonic-clock"}] ["js/clearInterval" #{"wasi:clocks/monotonic-clock"}]
+   ["js/queueMicrotask" #{"wasi:io/poll"}]
+   ["js/process.exit" #{"wasi:cli/exit"}] ["js/process.env" #{"wasi:cli/environment"}]
+   ["js/Math.random" #{"wasi:random/random"}] ["js/crypto" #{"wasi:random/random"}]
+   ["js/console" #{"wasi:cli/stdout" "wasi:cli/stderr"}]
+   ["js/fetch" #{"wasi:http/outgoing-handler" "wasi:http/types"}]])
+
+(defn js-caps
+  "the caps a js/ name reaches (#{} for a pure arm)"
+  [n]
+  (or (some (fn [[p cs]] (when (str/starts-with? n p) cs)) js-effects) #{}))
+
+(def dynamic-names
+  "names that reach any Var by a runtime string (G5): a record naming one must belong to a :dynamic library"
+  #{"resolve" "ns-resolve" "requiring-resolve" "find-var" "intern" "eval" "load-string" "alter-var-root"
+    "vs.core/resolve" "vs.core/ns-resolve" "vs.core/requiring-resolve" "vs.core/find-var" "vs.core/intern"
+    "vs.core/eval" "vs.core/load-string" "vs.core/alter-var-root"})
+
+(def leaf-modules #{"l" "u" "r" "h" "k" "env"})
+
+(defn- module-caps
+  "caps a record module's import section proves: imports of the record ABI's own modules (l u r h k env) prove nothing;
+   any other import goes through build-proof's classify-import (a wasi or vs.host import is proven, an unknown refused)"
+  [rec-name file bs]
+  (let [m (wasm/parse-imports bs)]
+    (reduce (fn [acc imp]
+              (let [s (:bytes m)
+                    module (subs s (first (:module imp)) (second (:module imp)))
+                    name (subs s (first (:name imp)) (second (:name imp)))]
+                (if (contains? leaf-modules module)
+                  acc
+                  (let [c (proof/classify-import module name (:kind imp))]
+                    (when (= :unknown (:class c))
+                      (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " (" file ") imports " module "/" name
+                                                      ", which no capability table names") {:record rec-name :import (str module "/" name)}))
+                    (into acc (:caps c))))))
+            #{} (:imports m))))
+
+(defn direct-caps
+  "{:caps #{…} :via {cap name} :dynamic? bool} of one record from its leaves, deps and module imports"
+  [rec-name r]
+  (let [names (distinct (concat (record-leaves (:record r)) (:deps r)))
+        hit (reduce (fn [acc n]
+                      (cond
+                        (contains? host-names n)
+                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
+                                acc (get host-names n))
+                        (str/starts-with? n "js/")
+                        (reduce (fn [a c] (-> a (update :caps conj c) (update :via (fn [v] (if (contains? v c) v (assoc v c n))))))
+                                acc (js-caps n))
+                        (some (fn [p] (str/starts-with? n p)) host-prefixes)
+                        (fail :release/cap-unknown (str "CAP REFUSED: record " rec-name " names host-bound " n
+                                                        ", which the host-name table does not map (unknown = refused)")
+                              {:record rec-name :name n})
+                        (contains? dynamic-names n) (assoc acc :dynamic? true :dynamic-name n)
+                        :else acc))
+                    {:caps #{} :via {} :dynamic? false} names)
+        mods (reduce (fn [a [f bs]] (into a (module-caps rec-name f bs))) #{} (:modules r))]
+    (-> hit
+        (update :caps into mods)
+        (update :via (fn [v] (reduce (fn [v c] (if (contains? v c) v (assoc v c "(module import)"))) v mods))))))
+
+;; ── libraries ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn library-of
+  "the library owning namespace ns in bundle (the longest :namespaces entry that equals ns or is a dotted prefix of it)"
+  [bundle ns]
+  (let [hits (for [[lib m] bundle n (:namespaces m)
+                   :when (or (= n ns) (str/starts-with? ns (str n ".")))]
+               [(count n) lib])]
+    (when (seq hits) (second (last (sort hits))))))
+
+(defn bundle-sha [bundle] (sha/hex (render bundle)))
+
+(defn lib-shas [bundle] (into {} (map (fn [[lib m]] [lib (sha/hex (render m))]) bundle)))
+
+(defn check-bundle!
+  "every library names namespaces, a set of registry capabilities and a boolean :dynamic"
+  [bundle]
+  (doseq [[lib m] bundle]
+    (when-not (and (set? (:namespaces m)) (seq (:namespaces m))) (fail :release/caps-file (str "caps " lib ": :namespaces is not a non-empty set") {:library lib}))
+    (when-not (set? (:caps m)) (fail :release/caps-file (str "caps " lib ": :caps is not a set") {:library lib}))
+    (doseq [c (:caps m)]
+      (when-not (contains? cap/capabilities c)
+        (fail :release/caps-file (str "caps " lib ": " c " is not a registry capability (vs.cap/capabilities)") {:library lib :capability c})))
+    (when-not (contains? #{true false} (:dynamic m)) (fail :release/caps-file (str "caps " lib ": :dynamic is not true/false") {:library lib})))
+  bundle)
+
+;; ── reach and the verdict (PLAN §11.3) ───────────────────────────────────────────────────────────────────────────────
+
+(defn- resolve-callee
+  "the record name a deps line names in the image: as written, else under vs.core/"
+  [recs n]
+  (cond (contains? recs n) n
+        (contains? recs (str "vs.core/" n)) (str "vs.core/" n)
+        :else nil))
+
+(defn- closure-of
+  "every record name reachable from `names` through deps in recs"
+  [recs names]
+  (loop [todo (vec names) seen (set names)]
+    (if (empty? todo) seen
+        (let [n (peek todo)
+              up (remove seen (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n))))]
+          (recur (into (pop todo) up) (into seen up))))))
+
+(defn reach
+  "{record {:caps #{…} :path {cap [rec … host-name]} :dynamic? :dynamic-name}} for the records in `names` over the
+   image `recs` (the post-chain image: a redefined callee is seen as redefined). A fixed point over the callee closure:
+   caps(n) = direct(n) ∪ caps(every callee); cycles converge; each cap keeps the first path that reached it."
+  [recs names]
+  (let [sub (closure-of recs names)
+        direct (into {} (map (fn [n] [n (direct-caps n (get recs n))]) sub))
+        callees (into {} (map (fn [n] [n (vec (distinct (remove (fn [c] (= c n)) (keep (fn [c] (resolve-callee recs c)) (:deps (get recs n))))))]) sub))
+        start (into {} (map (fn [[n d]] [n {:caps (:caps d) :path (into {} (map (fn [[c via]] [c [n via]]) (:via d)))}]) direct))
+        final (loop [st start]
+                (let [[st2 changed]
+                      (reduce (fn [[st ch] n]
+                                (let [cur (get st n)
+                                      nxt (reduce (fn [a cn]
+                                                    (let [sc (get st cn)]
+                                                      (reduce (fn [a c] (if (contains? (:caps a) c) a
+                                                                            (-> a (update :caps conj c) (assoc-in [:path c] (vec (cons n (get-in sc [:path c])))))))
+                                                              a (:caps sc))))
+                                                  cur (get callees n))]
+                                  (if (= (count (:caps nxt)) (count (:caps cur))) [st ch] [(assoc st n nxt) true])))
+                              [st false] sub)]
+                  (if changed (recur st2) st2)))]
+    (into {} (map (fn [n] (let [d (get direct n)]
+                            [n (assoc (get final n) :dynamic? (:dynamic? d) :dynamic-name (:dynamic-name d))]))
+                  names))))
+
+(defn reverse-closure
+  "every record of recs whose callee closure contains one of `touched` (the touched records included)"
+  [recs touched]
+  (let [rdeps (reduce (fn [m [n r]] (reduce (fn [m c] (if-let [cn (resolve-callee recs c)] (update m cn (fnil conj #{}) n) m)) m (:deps r)))
+                      {} recs)]
+    (loop [todo (vec touched) seen (set touched)]
+      (if (empty? todo) seen
+          (let [n (peek todo) up (remove seen (get rdeps n))]
+            (recur (into (pop todo) up) (into seen up)))))))
+
+(defn verdict
+  "check every record in `names` against its library's caps in bundle; returns {:ok true :checked n :reach {rec caps}}
+   or throws :release/cap-refused naming the record, the library, the capability and the call path"
+  [bundle recs names]
+  (let [rs (reach recs names)]
+    (doseq [n (sort names)]
+      (let [lib (library-of bundle (record-ns n))
+            m (get bundle lib)
+            r (get rs n)]
+        (when (nil? lib)
+          (fail :release/cap-refused (str "CAP REFUSED: record " n ": its namespace " (record-ns n) " is owned by no library in the caps set") {:record n}))
+        (when (and (:dynamic? r) (not (:dynamic m)))
+          (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") names " (:dynamic-name r)
+                                          ", a dynamic Var reach, and " lib " is not :dynamic") {:record n :library lib}))
+        (doseq [c (sort (:caps r))]
+          (when-not (contains? (:caps m) c)
+            (fail :release/cap-refused (str "CAP REFUSED: record " n " (library " lib ") reaches " c " outside its caps; path "
+                                            (str/join " -> " (get-in r [:path c])))
+                  {:record n :library lib :capability c :path (get-in r [:path c])})))))
+    {:ok true :checked (count names) :reach (into {} (map (fn [n] [n (into #{} (:caps (get rs n)))]) names))}))
+
+;; ── deltas, the chain, overlay and refreeze ──────────────────────────────────────────────────────────────────────────
+
+(defn delta-rows [text] (vec (map (fn [l] (str/split l #" ")) (lines text))))
+
+(defn load-delta [bs] (let [ents (entries bs)] {:sha (sha/hex bs) :ents ents :im (jar-image ents) :bytes bs}))
+
+(defn check-chain
+  "refuse a broken or colliding chain over base sha; returns {record version-token} after the stack"
+  [base ds]
+  (loop [i 0 prev base last {} ds (seq ds)]
+    (if-not ds
+      last
+      (let [d (first ds) im (:im d)]
+        (when-not (:delta im) (fail :release/chain (str "delta " i " is not a delta jar") {}))
+        (when-not (= (:base im) base) (fail :release/chain (str "delta " i " names another base " (sha16 (str (:base im)))) {}))
+        (when-not (= (:parent im) prev)
+          (fail :release/chain (str "BROKEN CHAIN at delta " i ": its parent " (sha16 (str (:parent im))) " is not the jar below it " (sha16 prev)) {:at i}))
+        (doseq [[nm basis] (:touches im)]
+          (let [want (get last nm "base")]
+            (when-not (= basis want)
+              (fail :release/collision (str "COLLISION at delta " i ": record " nm " is edited from " (pr-str basis) " but the stack's version is "
+                                            (pr-str want) (if (= want "base") "" " (another delta touched it first: rebase onto it)"))
+                    {:at i :record nm}))))
+        (recur (inc i) (:sha d) (reduce (fn [m nm] (assoc m nm (sha16 (:sha d)))) last (keys (:touches im))) (next ds))))))
+
+(defn fold
+  "base entries with every delta's entries written over them (the delta wins), its `<entry> del …` rows removing
+   theirs, and the deltas' manifest rows appended
+   to the image manifest: the post-chain image as an entry map (META-INF/vs/caps.edn is the base's)"
+  [base-ents ds]
+  (let [ents (reduce (fn [m d]
+                       (let [m (reduce (fn [m [nm bs]] (if (meta-entry? nm) m (assoc m nm bs))) m (:ents d))
+                             ;; a `del` row removes its entry (a harvest that renames a built/ stamp deletes the old one)
+                             dels (keep (fn [[p k]] (when (= k "del") p)) (delta-rows (or (get (:ents d) meta-delta) "")))]
+                         (reduce dissoc m dels)))
+                     base-ents ds)
+        rows (mapcat (fn [d] (map (fn [[p k nm]] (str p " " k " " nm)) (delta-rows (get (:ents d) meta-delta)))) ds)
+        mtext (or (get base-ents meta-manifest) "")]
+    (if (empty? rows) ents
+        (assoc ents meta-manifest (str mtext (when (and (seq mtext) (not (str/ends-with? mtext "\n"))) "\n") (str/join "\n" rows) "\n")))))
+
+(defn cut-delta
+  "a delta jar's bytes over base / parent (shas), for `library`, from {entry bytes} and delta.manifest rows
+   [[entry kind name basis]…]; the cap proof runs first over the post-delta image (the touched records and every
+   record whose closure contains one) against bundle, and refuses a record of another library without an owner grant.
+   base-ents and prior are the base's entries and the chain below (load-delta maps)."
+  [{:keys [base parent library owner-grants base-ents prior bundle ents rows]}]
+  (let [touches (reduce (fn [m [_ _ nm basis]]
+                          (when (and (contains? m nm) (not= (get m nm) basis)) (fail :release/delta (str "record " nm " has two bases in one delta") {}))
+                          (assoc m nm basis)) {} rows)
+        grants (set owner-grants)]
+    (doseq [nm (keys touches)]
+      (let [lib (library-of bundle (record-ns nm))]
+        (when-not (or (= lib library) (contains? grants lib))
+          (fail :release/cap-refused (str "CAP REFUSED: the delta for " library " redefines " nm " of library " (pr-str lib)
+                                          " with no owner grant (a delta may only redefine its own library's Vars)") {:record nm :library lib}))))
+    (let [mtext (str (str/join "\n" (map (fn [r] (str/join " " r)) rows)) "\n")
+          provisional {:ents (assoc ents meta-delta mtext)}
+          image (image-records (fold base-ents (conj (vec prior) provisional)))
+          checked (reverse-closure image (keys touches))
+          v (verdict bundle image checked)
+          caps (jar/caps-bytes (assoc (jar/caps-manifest "image:delta" "vs.image" {:vs (reduce into #{} (vals (:reach v)))})
+                                      :image {:delta true :base base :parent parent :library library :owner-grants (into #{} grants)
+                                              :files (count ents) :touches touches
+                                              :reach (into {} (filter (fn [[n _]] (contains? touches n)) (:reach v)))
+                                              :cap-verdict {:ok true :checked (:checked v) :against (bundle-sha bundle)}}))]
+      (jar/zip-store (map (fn [[n bs]] {:name n :bytes bs}) (assoc ents meta-caps caps meta-delta mtext))))))
+
+(defn refreeze
+  "the next base: base + chain folded into one ZIP64 jar, re-proven whole against bundle. Returns {:bytes :verdict}"
+  [base-ents base ds bundle]
+  (check-chain base ds)
+  (let [ents (fold base-ents ds)
+        recs (image-records ents)
+        v (verdict bundle recs (keys recs))
+        m (get ents meta-manifest)
+        caps (jar/caps-bytes (assoc (jar/caps-manifest "image:core" "vs.image" {:vs (reduce into #{} (vals (:reach v)))})
+                                    :image {:manifest meta-manifest :records (count recs)
+                                            :refrozen {:from base :deltas (mapv :sha ds)}
+                                            :cap-verdict {:ok true :checked (:checked v) :against (bundle-sha bundle)}}))]
+    {:bytes (image-store (assoc ents meta-caps caps)) :verdict v :manifest m}))
+
+(defn same-image?
+  "true when two entry maps hold the same non-META entries byte for byte and the same image manifest (refreeze =
+   base + chain). Compared key by key: no stripped copy of either map is built (two 110,000-entry copies were part of
+   the refreeze that ran the slab out, 2026-12-06)"
+  [a b]
+  (and (= (count (dissoc a meta-caps)) (count (dissoc b meta-caps)))
+       (every? (fn [k] (or (= k meta-caps) (and (contains? b k) (= (get a k) (get b k))))) (keys a))))
+
+;; ── the manifest (release/RELEASE.edn) ───────────────────────────────────────────────────────────────────────────────
+
+(defn- hex64? [s] (and (string? s) (= 64 (count s)) (re-matches #"[0-9a-f]+" s)))
+
+(defn version-of
+  "the version a manifest's base and chain spell: the base's a.b.c, or a.b.c.d with d = the chain length"
+  [m]
+  (let [bv (get-in m [:base :version]) n (count (:chain m))]
+    (if (zero? n) bv (str bv "." n))))
+
+(defn next-refreeze-version
+  "a.b.c -> a.b.(c+1) (John 2026-12-06 2:11 PM ET: a refreeze bumps the third part)"
+  [v]
+  (let [p (str/split v #"\.")]
+    (str (nth p 0) "." (nth p 1) "." (inc (read-string (nth p 2))))))
+
+(defn check-manifest
+  "the structural rules of RELEASE.edn (no fetch): base a.b.c with a sha; :version = version-of; chain rows numbered
+   1… with sha256s, each :parent the row below's sha (the base's for d 1) and a recorded :cap-verdict ok; :caps
+   names a bundle sha. Returns the manifest or throws :release/manifest."
+  [m]
+  (let [bad (fn [msg] (fail :release/manifest (str "RELEASE.edn: " msg) {}))
+        bv (get-in m [:base :version])]
+    (when-not (and (string? bv) (re-matches #"\d+\.\d+\.\d+" bv)) (bad (str "base :version " (pr-str bv) " is not a.b.c")))
+    (when-not (hex64? (get-in m [:base :sha256])) (bad "base :sha256 is not 64 hex"))
+    (when-not (= (:version m) (version-of m)) (bad (str ":version " (pr-str (:version m)) " is not " (version-of m) " (base + chain length)")))
+    (loop [i 0 prev (get-in m [:base :sha256]) rows (:chain m)]
+      (when (seq rows)
+        (let [r (first rows)]
+          (when-not (= (:d r) (inc i)) (bad (str "chain row " i " has :d " (:d r) ", not " (inc i))))
+          (when-not (hex64? (:sha256 r)) (bad (str "chain row " (inc i) " :sha256 is not 64 hex")))
+          (when-not (= (:parent r) prev) (bad (str "chain row " (inc i) " :parent is not the row below's sha")))
+          (when-not (true? (get-in r [:cap-verdict :ok])) (bad (str "chain row " (inc i) " has no ok :cap-verdict")))
+          (recur (inc i) (:sha256 r) (rest rows)))))
+    (when-not (hex64? (get-in m [:caps :bundle])) (bad ":caps :bundle is not 64 hex"))
+    m))
+
+(defn cap-change-refusals
+  "libraries whose caps entry sha differs between the installed manifest `old` and `new` with no :cap-changes row of
+   `new` for that library :to the new sha (PLAN §11.3: a caps.edn may not move silently)"
+  [old new]
+  (let [o (get-in old [:caps :libs] {}) n (get-in new [:caps :libs] {})
+        rows (:cap-changes new)]
+    (vec (for [[lib s] n
+               :when (and (contains? o lib) (not= s (get o lib))
+                          (not (some (fn [r] (and (= (:library r) lib) (= (:to r) s) (= (:from r) (get o lib)))) rows)))]
+           lib))))
+
+;; ── hydrate / upgrade re-verification (PLAN §3 step 3, §4, §11.3) ────────────────────────────────────────────────────
+
+(defn verify-release
+  "re-verify a release before `current` moves: the manifest's structure; the base jar's and every delta's sha256
+   against the manifest; the chain (parents, collisions); the caps bundle's sha against :caps :bundle and its
+   libraries' shas against :caps :libs; and, per delta in order, the cap verdict RECOMPUTED over the image up to it
+   (its touched records and every record whose closure contains one) — refusing an unauthorized reach even when the
+   delta's own caps.edn claims ok — and equal to the recorded :checked. `installed` is the manifest being left (nil
+   on a first hydrate): a library whose caps moved since it with no :cap-changes row is refused.
+   Returns {:version :image <post-chain entries> :checked n}."
+  [{:keys [manifest base-bytes delta-bytes bundle installed]}]
+  (let [m (check-manifest manifest)
+        bad (fn [kind msg] (fail kind (str "RELEASE REFUSED " (:version m) ": " msg) {}))
+        base (get-in m [:base :sha256])]
+    (when-not (= base (sha/hex base-bytes)) (bad :release/sha (str "base jar sha256 " (sha16 (sha/hex base-bytes)) " is not the pinned " (sha16 base))))
+    (when-not (= (count delta-bytes) (count (:chain m))) (bad :release/sha (str (count delta-bytes) " delta jars for " (count (:chain m)) " chain rows")))
+    (check-bundle! bundle)
+    (when-not (= (bundle-sha bundle) (get-in m [:caps :bundle]))
+      (bad :release/caps-moved (str "caps bundle sha " (sha16 (bundle-sha bundle)) " is not the manifest's " (sha16 (str (get-in m [:caps :bundle]))))))
+    (when-not (= (lib-shas bundle) (get-in m [:caps :libs]))
+      (bad :release/caps-moved "a library's caps entry differs from the manifest's :caps :libs"))
+    (when installed
+      (let [silent (cap-change-refusals installed m)]
+        (when (seq silent) (bad :release/caps-moved (str "caps of " (str/join ", " silent) " changed with no :cap-changes row")))))
+    (let [base-ents (entries base-bytes)
+          ds (mapv load-delta delta-bytes)]
+      (doseq [[i [row d]] (map-indexed vector (map vector (:chain m) ds))]
+        (when-not (= (:sha256 row) (:sha d)) (bad :release/sha (str "delta " (inc i) " sha256 " (sha16 (:sha d)) " is not the pinned " (sha16 (:sha256 row))))))
+      (check-chain base ds)
+      (let [checked
+            (reduce (fn [acc i]
+                      (let [d (nth ds i)
+                            image (image-records (fold base-ents (subvec ds 0 (inc i))))
+                            names (reverse-closure image (keys (:touches (:im d))))
+                            v (try (verdict bundle image names)
+                                   (catch Exception e (bad :release/cap-refused (str "delta " (inc i) ": " (ex-message e)))))
+                            rec (get-in d [:im :cap-verdict])]
+                        (when-not (and (true? (:ok rec)) (= (:checked rec) (:checked v)))
+                          (bad :release/cap-verdict (str "delta " (inc i) "'s recorded cap verdict " (pr-str rec) " does not recompute (" (:checked v) " checked)")))
+                        (+ acc (:checked v))))
+                    0 (range (count ds)))]
+        {:version (:version m) :image (fold base-ents ds) :checked checked}))))

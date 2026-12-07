@@ -1,8 +1,8 @@
 assoc
+clojure.core/identical?
 clojure.core/merge
 get
 list
-vs.core/num-equals
 vs.core/num-inc
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """L18 C2 — the host's timer family under the wasmtime host: a program waits through vs.host/timer-wait, and two timers in
-flight at once answer in deadline order (the host's loop never blocks)."""
+flight at once answer in deadline order (the host's loop never blocks). G3 H4: the host's `random bytes`."""
 import os
 import sys
 import time
@@ -20,6 +20,11 @@ def main():
         b = p.wait_line(120, 1)
         C.check("a 300 ms wait took at least 250 ms", a == "waited:true", (a, p.stderr_text()))
         C.check("two timers in flight: the shorter answers first", b == "first:fast", (b, p.stderr_text()))
+        c = p.wait_line(120, 2) or ""
+        r = c[len("random:"):].split(" ") if c.startswith("random:") else []
+        C.check("H4: `random bytes 16` (os.urandom): 32 hex digits, two draws differ",
+                len(r) == 2 and all(len(x) == 32 and all(ch in "0123456789abcdef" for ch in x) for x in r) and r[0] != r[1],
+                (c, p.stderr_text()))
     finally:
         p.stop()
     C.done()

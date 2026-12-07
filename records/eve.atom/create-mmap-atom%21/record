@@ -3,7 +3,7 @@ name eve.atom/create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8c6ebfa157a85152e20ff153a94ff0bf93e9ae8f74ebc8333afeeda78db81e5d 1190
 module meta meta.wasm sha256:cd39af051c8fe109b5384a6ddcac99720e2022d8d0920d909878407155316755 1276 kind=0
-module fn fn.wasm sha256:e66302c1f16817a39e1dbcd1b57154d738e413c01d7c9a8130cdba2bd6e5b299 2517 kind=1 arity=67
+module fn fn.wasm sha256:45bd77d99c277fb0b51ceb1d07e67feae1c3c9a4a479563a775d58e6783a9ca2 2503 kind=1 arity=67
 leaf meta 0 "eve.atom/create-mmap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,17 +24,17 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "\x02:root-r"
-leaf fn 4 "get"
-leaf fn 5 "identity"
-leaf fn 6 "clo-9d1b90d626175364"
-leaf fn 7 "eve.atom/with-domain-write"
-leaf fn 8 "\x02:journal"
-leaf fn 9 "some?"
-leaf fn 10 "eve.atom/jlog-reserve!"
-leaf fn 11 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "\x02:root-r"
+leaf fn 3 "get"
+leaf fn 4 "identity"
+leaf fn 5 "clo-9d1b90d626175364"
+leaf fn 6 "eve.atom/with-domain-write"
+leaf fn 7 "\x02:journal"
+leaf fn 8 "some?"
+leaf fn 9 "eve.atom/jlog-reserve!"
+leaf fn 10 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 11 "lookup-value"
 leaf fn 12 "eve.atom/CLAIMED_SENTINEL"
 leaf fn 13 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
 leaf fn 14 "eve.deftype-proto.data/ATOM_TABLE_START"
@@ -42,7 +42,7 @@ leaf fn 15 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
 leaf fn 16 "vs.core/num-mul"
 leaf fn 17 "vs.core/num-add"
 leaf fn 18 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 19 "vs.core/rt-ptab-call2"
+leaf fn 19 "vs.core/rt-ptc-call2"
 leaf fn 20 "\x02:slot"
 leaf fn 21 "\x02:old"
 leaf fn 22 "\x02:new"
@@ -73,4 +73,4 @@ inline eve.atom/atom-domain-state
 inline eve.atom/jlog-note-claim!
 inline eve.atom/jlog?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

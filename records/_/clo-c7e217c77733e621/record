@@ -1,0 +1,14 @@
+vs-record 1
+name clo-c7e217c77733e621
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-c7e217c77733e621 clo-c7e217c77733e621.wasm sha256:0cbabd4f1848bedda1be9ec44306cf917191b9e13210382cc73c96cb34578814 696 kind=1 cid=clo-c7e217c77733e621 capc=0 argc=1 arity=65
+leaf clo-c7e217c77733e621 0 "\x02:sio__"
+leaf clo-c7e217c77733e621 1 "vs.core/prog-h-raw-get"
+leaf clo-c7e217c77733e621 2 "\x02:offset__"
+leaf clo-c7e217c77733e621 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-c7e217c77733e621 4 "eve.set/make-hash-set"
+leaf clo-c7e217c77733e621 5 "lookup-value"
+leaf clo-c7e217c77733e621 6 "eve.deftype-proto.alloc/NIL_OFFSET"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -2,15 +2,14 @@ vs-record 1
 name clo-1d328ea3b9be64f2
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:b845699cf33b20dbe165aa394ca5b9e560b40a1d6ba2ec37354c25a8bec81af4 1597
-module clo-1d328ea3b9be64f2 clo-1d328ea3b9be64f2.wasm sha256:766d4c29b0c34fa721317cd56cd1d368e468abe09a51e14f79f32af4d9862383 889 kind=1 cid=clo-1d328ea3b9be64f2 capc=0 argc=2 arity=66
+module clo-1d328ea3b9be64f2 clo-1d328ea3b9be64f2.wasm sha256:c0c382d36390a7fbdc9b1fb027b529f5d111433bcc34e1edbe0bb93c5d7e5d6c 870 kind=1 cid=clo-1d328ea3b9be64f2 capc=0 argc=2 arity=66
 leaf clo-1d328ea3b9be64f2 0 "nth"
 leaf clo-1d328ea3b9be64f2 1 "clo-0648e0b01f93ab2c"
 leaf clo-1d328ea3b9be64f2 2 "some"
 leaf clo-1d328ea3b9be64f2 3 "conj"
 leaf clo-1d328ea3b9be64f2 4 "eve.mem/IMemRegion--vs-t--byte-length"
-leaf clo-1d328ea3b9be64f2 5 "lookup-value"
-leaf clo-1d328ea3b9be64f2 6 "vs.core/rt-ptab-call1"
-leaf clo-1d328ea3b9be64f2 7 "vs.core/num-long"
-leaf clo-1d328ea3b9be64f2 8 "vs.core/num-add"
+leaf clo-1d328ea3b9be64f2 5 "vs.core/rt-ptc-call1"
+leaf clo-1d328ea3b9be64f2 6 "vs.core/num-long"
+leaf clo-1d328ea3b9be64f2 7 "vs.core/num-add"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

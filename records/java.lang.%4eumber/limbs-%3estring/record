@@ -3,16 +3,16 @@ name java.lang.Number/limbs->string
 source src/java/lang/Number.vs
 span sha256:7bb82b2d0c71e708819b770d56ea6ec84efd72ebfcee2ebce98925a0ffcf2f31 549
 order 1000000
-module fn fn.wasm sha256:99097a5143a743e78d90a3e378e9dd2d545eaef23fc54f865fa7051ba41cfa58 1427 kind=1 arity=67
-leaf fn 0 "list"
-leaf fn 1 "quot"
-leaf fn 2 "java.lang.Number/two32"
-leaf fn 3 "lookup-value"
-leaf fn 4 "java.lang.Number/digit-chars"
-leaf fn 5 "subs"
-leaf fn 6 "cons"
-leaf fn 7 "values-equal"
-leaf fn 8 "str"
+module fn fn.wasm sha256:cd4dc4c1e3e4994271412dee8beb84bdd41660dc957cc5de9beac750abec0165 1431 kind=1 arity=67
+leaf fn 0 "str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "list"
+leaf fn 3 "quot"
+leaf fn 4 "java.lang.Number/two32"
+leaf fn 5 "java.lang.Number/digit-chars"
+leaf fn 6 "subs"
+leaf fn 7 "cons"
+leaf fn 8 "values-equal"
 leaf fn 9 "apply"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

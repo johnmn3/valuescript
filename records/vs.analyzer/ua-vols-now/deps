@@ -1,0 +1,5 @@
+deref
+nil?
+vs.analyzer/reader-accum-new
+vs.analyzer/ua-vols
+vs.macros/defn-core

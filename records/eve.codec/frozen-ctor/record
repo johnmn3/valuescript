@@ -3,7 +3,7 @@ name eve.codec/frozen-ctor
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:1a7f22d34b1d224d86848cb740e056053f86bacfad326374f56b6984be1301a6 1093
 module meta meta.wasm sha256:1b7ca81d4031f7c101a02ec101c45a92fe81743d8a3ad015e74628ccc20ea642 1282 kind=0
-module fn fn.wasm sha256:f22cc439543bcfe03f80ca11fa50a6273fbe5c2f27b3424a921c6654ab3c61d3 1037 kind=1 arity=64
+module fn fn.wasm sha256:f19b46c4b4a404946d43e81a6e4731b95c06a1f2c5271102600122008285f985 1266 kind=1 arity=64
 leaf meta 0 "eve.codec/frozen-ctor"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,10 +25,10 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "fn?"
 leaf fn 4 "\x02:eve.codec/none"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 5 "identical?"
 leaf fn 6 "clo-40826392ecb64d5e"
 leaf fn 7 "clo-e05a8dec63968c1f"
 leaf fn 8 "try-runtime"
 leaf fn 9 "reset!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,8 +1,12 @@
 =
 atom
 boolean
+clojure.core/+
+clojure.core/<
+clojure.core/count
 clojure.core/first
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
 every?
 get
@@ -23,6 +27,7 @@ java.util.Iterator/-over
 reduce
 true?
 vs.core/prog-h-state-swap-stmt2
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-win-open
 vs.core/rt-win-q1

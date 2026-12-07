@@ -1,0 +1,8 @@
+vs-record 1
+name clo-91f1437e04283a4e
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:e41b7e5265418fd59645004116b42935deb2c98b0fce1970b21330e51e8dfb6d 3456
+module clo-91f1437e04283a4e clo-91f1437e04283a4e.wasm sha256:e840eb403c0f77d3c8b8fba3a8f1d8396ffda62f6950406ddef18b0fdc18bb1e 498 kind=1 cid=clo-91f1437e04283a4e capc=2 argc=0 arity=66
+leaf clo-91f1437e04283a4e 0 "eve.deftype-proto.alloc/grow-heap-class!"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

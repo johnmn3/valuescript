@@ -3,9 +3,8 @@ name eve.core/-first
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:878f979c5ec3dd0d083a0d7763ae38e16f0bb417f37f21359035a277b1203376 49
 order 1000000
-module fn fn.wasm sha256:044819fe4a2d5ee5b011d11c0b5e3921297c0201671807282cf36c42e3c2ac14 506 kind=1 arity=65
+module fn fn.wasm sha256:6944c82a8d25018e9fb062871a063ff4665f40924d4effa976cff46d835e60be 483 kind=1 arity=65
 leaf fn 0 "eve.core/ISeq--vs-t--first"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
+leaf fn 1 "vs.core/rt-ptc-call1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.jlog/part-word
 source vendor/eve/src/eve/jlog.cljc
 span sha256:27508be59a9859acd48256ab00785607da1e81f951bbc7927198e3edd83e418e 166
 module meta meta.wasm sha256:53ff239ab9e76f896ddf6aa8d530272781db328b2b3f5fe4a306dfebc7ff2150 861 kind=0
-module fn fn.wasm sha256:9e623007ddcca09a1d29620a5cc2ee08142883751159cc0cbf2bdf563c1adca0 1344 kind=1 arity=66
+module fn fn.wasm sha256:85875a376c06e484aa586afe0723917b6aa89e2ca471c6a5eb1f87c274dd9227 1348 kind=1 arity=66
 leaf meta 0 "eve.jlog/part-word"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-le"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

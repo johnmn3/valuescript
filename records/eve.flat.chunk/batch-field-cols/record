@@ -3,9 +3,9 @@ name eve.flat.chunk/batch-field-cols
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d7ca507b0351ab54ee1955f515274a14976c3c4da5376efeb418d1f78807734d 485
 module meta meta.wasm sha256:c7f00b70dd503df335086077e745bb1ab14a0bd60e35e52aabc9555cb6b5086e 1121 kind=0
-module value value.wasm sha256:fe967ed060d60c426cc653342680a67478211437bd1743c2172bd8f6bd91a39a 483 kind=2
+module value value.wasm sha256:ed069202cbde369350d584789a41458b6a1ecd57b8e88f21f8fb50df6c7dcbea 526 kind=2
 module meta.1 meta.1.wasm sha256:481e24712c957b5879e4662ee144871c73b4ab9b68299d8b541652a4e0e7f958 714 kind=0
-module fn fn.wasm sha256:1ed673da03724b74e13b85dee6fa4f2ea87e5a9c1a81c445acfd7df77ad56f8a 3597 kind=1 arity=66
+module fn fn.wasm sha256:49453624c29d7b252a67075afb6aca2c2d08219ad5bd50b5e27429486f5d8bbf 3601 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-field-cols"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,7 +28,9 @@ leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/batch-field-cols"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/batch-field-cols"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -65,4 +67,4 @@ leaf fn 20 "zipmap"
 leaf fn 21 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

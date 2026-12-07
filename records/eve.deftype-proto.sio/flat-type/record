@@ -3,7 +3,7 @@ name eve.deftype-proto.sio/flat-type
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
 module meta meta.wasm sha256:504fedac777590a1a59a053406a311b9619cc39059d269a22e91f4a0b5288340 1955 kind=0
-module fn fn.wasm sha256:4d99a87be879a29faab004a58784019d71b5bb8e21e054f1107d99d67019a9a3 5652 kind=1 arity=66
+module fn fn.wasm sha256:15c6cb6b25855c0b5c51b981682ccc436f9ba9cf42afc98adc693447f907f5e7 5733 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.sio/flat-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -116,22 +116,25 @@ leaf fn 80 "clo-1db909688fe5a9aa"
 leaf fn 81 "\x01do"
 leaf fn 82 "\x01declare"
 leaf fn 83 "seq"
-leaf fn 84 "empty?"
-leaf fn 85 "conj"
-leaf fn 86 "first"
-leaf fn 87 "symbol?"
-leaf fn 88 "list?"
-leaf fn 89 "rest"
-leaf fn 90 "\x02:protocol"
-leaf fn 91 "lookup-value"
-leaf fn 92 "\x02:args"
-leaf fn 93 "second"
-leaf fn 94 "\x02:body"
-leaf fn 95 "update"
-leaf fn 96 "apply"
-leaf fn 97 "\x01defn"
-leaf fn 98 "vector"
-leaf fn 99 "clo-8ca01987124dd11f"
+leaf fn 84 "transient"
+leaf fn 85 "empty?"
+leaf fn 86 "persistent!"
+leaf fn 87 "conj"
+leaf fn 88 "first"
+leaf fn 89 "symbol?"
+leaf fn 90 "list?"
+leaf fn 91 "rest"
+leaf fn 92 "\x02:protocol"
+leaf fn 93 "conj!"
+leaf fn 94 "lookup-value"
+leaf fn 95 "\x02:args"
+leaf fn 96 "second"
+leaf fn 97 "\x02:body"
+leaf fn 98 "update"
+leaf fn 99 "apply"
+leaf fn 100 "\x01defn"
+leaf fn 101 "vector"
+leaf fn 102 "clo-8ca01987124dd11f"
 inline eve.deftype-proto/parse-protocol-impls
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.thread.pool/grow!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:82474213e8738896967077255a02f37c243c85ba69b2ecfd03b9b898371c2d37 446
 module meta meta.wasm sha256:df1d9763aef8f61d290d2a28cd958c0b1c13dd1b379f35e2cfe73d114c730205 904 kind=0
-module fn fn.wasm sha256:9af608992367faf6bbbf3afb91a2a71333303c538c59926964115fb006c26ae6 1637 kind=1 arity=65
+module fn fn.wasm sha256:e90f7b91cc6c3e215777fc160dfa4247380269889ff9732e4c43c61ccd661906 1641 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/grow!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 1 "get"
 leaf fn 2 "\x02:max"
 leaf fn 3 "identity"
 leaf fn 4 "\x02:state"
-leaf fn 5 "clo-63d562ffcd0e5606"
+leaf fn 5 "clo-1aa9b48398cfd172"
 leaf fn 6 "deref"
 leaf fn 7 "compare-and-set!"
 leaf fn 8 "\x02:door"
@@ -49,4 +49,4 @@ leaf fn 24 "mmap/notify!"
 inline eve.thread-host/send!
 inline eve.thread.cell/cas!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

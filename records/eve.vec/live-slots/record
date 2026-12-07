@@ -3,7 +3,7 @@ name eve.vec/live-slots
 source vendor/eve/src/eve/vec.cljc
 span sha256:f625ad7c2313a2f5ca41950fe0f885a3cc7c3d015c01e411317fbda42c392f72 303
 module meta meta.wasm sha256:587bec3b5148d89bfb5f51ac26ddf9a28c8b44cdeb061beeb47a1e1f78b7ae37 977 kind=0
-module fn fn.wasm sha256:3c7060ec8a19ed20ee0488e655a466397597d9e87debbcf5fdae411fdcb3ebcb 1878 kind=1 arity=67
+module fn fn.wasm sha256:9a2247213d654eb2bb26ce8502b80ed209a9e34d20cc5bd383cc1e9a2d910ceb 1882 kind=1 arity=67
 leaf meta 0 "eve.vec/live-slots"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 7 "vs.core/num-min"
 leaf fn 8 "vs.core/num-le"
 leaf fn 9 "vs.core/num-bnot"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

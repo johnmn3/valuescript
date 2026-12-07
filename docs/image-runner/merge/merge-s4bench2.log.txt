@@ -1,0 +1,40 @@
+HEAVY-START 2026-12-06 14:43:19 ET load=9.76 11.83 10.83 availMB=6961 free=27G
+CMD bash work/merge/s4bench.sh
+S4-MERGE linked rep 0: 500000 calls of IMAGE f13846("hello, records") 121.51 ns/call · answer 22484800
+S4-MERGE linked rep 1: 500000 calls of IMAGE f13846("hello, records") 142.50 ns/call · answer 22484800
+S4-MERGE linked rep 2: 500000 calls of IMAGE f13846("hello, records") 107.79 ns/call · answer 22484800
+S4-MERGE linked rep 3: 500000 calls of IMAGE f13846("hello, records") 95.80 ns/call · answer 22484800
+S4-MERGE linked rep 4: 500000 calls of IMAGE f13846("hello, records") 83.14 ns/call · answer 22484800
+S4-MERGE records-dev rep 0: 500000 calls of records/vs.core/char-count/fn.wasm $entry("hello, records") 7679.98 ns/call · answer 22484800
+S4-MERGE records-dev rep 1: 500000 calls of records/vs.core/char-count/fn.wasm $entry("hello, records") 8184.63 ns/call · answer 22484800
+S4-MERGE records-dev rep 2: 500000 calls of records/vs.core/char-count/fn.wasm $entry("hello, records") 7062.54 ns/call · answer 22484800
+S4-MERGE records-dev rep 3: 500000 calls of records/vs.core/char-count/fn.wasm $entry("hello, records") 8596.61 ns/call · answer 22484800
+S4-MERGE records-dev rep 4: 500000 calls of records/vs.core/char-count/fn.wasm $entry("hello, records") 6701.39 ns/call · answer 22484800
+S4-MERGE records-static-raw rep 0: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged.wasm e5("hello, records") 6601.14 ns/call · answer 22484800
+S4-MERGE records-static-raw rep 1: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged.wasm e5("hello, records") 5705.70 ns/call · answer 22484800
+S4-MERGE records-static-raw rep 2: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged.wasm e5("hello, records") 5524.38 ns/call · answer 22484800
+S4-MERGE records-static-raw rep 3: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged.wasm e5("hello, records") 5440.19 ns/call · answer 22484800
+S4-MERGE records-static-raw rep 4: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged.wasm e5("hello, records") 7421.56 ns/call · answer 22484800
+S4-MERGE records-static-O3 rep 0: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged-O3.wasm e5("hello, records") 6605.07 ns/call · answer 22484800
+S4-MERGE records-static-O3 rep 1: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged-O3.wasm e5("hello, records") 5573.80 ns/call · answer 22484800
+S4-MERGE records-static-O3 rep 2: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged-O3.wasm e5("hello, records") 5737.87 ns/call · answer 22484800
+S4-MERGE records-static-O3 rep 3: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged-O3.wasm e5("hello, records") 5735.10 ns/call · answer 22484800
+S4-MERGE records-static-O3 rep 4: 500000 calls of /workspace/image-runner-spike/work/merge/corem/merged-O3.wasm e5("hello, records") 5532.70 ns/call · answer 22484800
+S4-MERGE records-static-O3-s4closure rep 0: 500000 calls of /workspace/image-runner-spike/work/merge/s4m/merged-O3.wasm e0("hello, records") 5524.03 ns/call · answer 22484800
+S4-MERGE records-static-O3-s4closure rep 1: 500000 calls of /workspace/image-runner-spike/work/merge/s4m/merged-O3.wasm e0("hello, records") 5766.41 ns/call · answer 22484800
+S4-MERGE records-static-O3-s4closure rep 2: 500000 calls of /workspace/image-runner-spike/work/merge/s4m/merged-O3.wasm e0("hello, records") 5806.75 ns/call · answer 22484800
+S4-MERGE records-static-O3-s4closure rep 3: 500000 calls of /workspace/image-runner-spike/work/merge/s4m/merged-O3.wasm e0("hello, records") 5680.50 ns/call · answer 22484800
+S4-MERGE records-static-O3-s4closure rep 4: 500000 calls of /workspace/image-runner-spike/work/merge/s4m/merged-O3.wasm e0("hello, records") 5507.07 ns/call · answer 22484800
+S4-MERGE static+image-direct-raw rep 0: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged.wasm e5("hello, records") 84.54 ns/call · answer 22484800
+S4-MERGE static+image-direct-raw rep 1: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged.wasm e5("hello, records") 81.40 ns/call · answer 22484800
+S4-MERGE static+image-direct-raw rep 2: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged.wasm e5("hello, records") 81.46 ns/call · answer 22484800
+S4-MERGE static+image-direct-raw rep 3: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged.wasm e5("hello, records") 79.54 ns/call · answer 22484800
+S4-MERGE static+image-direct-raw rep 4: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged.wasm e5("hello, records") 78.81 ns/call · answer 22484800
+S4-MERGE static+image-direct-O3 rep 0: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged-O3.wasm e5("hello, records") 81.76 ns/call · answer 22484800
+S4-MERGE static+image-direct-O3 rep 1: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged-O3.wasm e5("hello, records") 78.70 ns/call · answer 22484800
+S4-MERGE static+image-direct-O3 rep 2: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged-O3.wasm e5("hello, records") 77.23 ns/call · answer 22484800
+S4-MERGE static+image-direct-O3 rep 3: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged-O3.wasm e5("hello, records") 78.74 ns/call · answer 22484800
+S4-MERGE static+image-direct-O3 rep 4: 500000 calls of /workspace/image-runner-spike/work/merge/coremi/merged-O3.wasm e5("hello, records") 81.15 ns/call · answer 22484800
+VS-EMBED-BOOT records 3217 loaded 3217 failed 0 refused 0 leaves 36922 · cwasm hits 3215 misses 2 · compile/deserialize 2534 ms · instantiate+fill+run 675 ms · boot 69299 ms · since launch 84359 ms
+R 1 0 22484096 26108 1 0 -
+HEAVY-END rc=0 wall=84.5s 14:44:43 ET load=9.59 11.49 10.81

@@ -3,7 +3,7 @@ name eve.core/IEmptyableCollection--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
 order 1000000
-module fn fn.wasm sha256:4b4ba6131e5d2d32dc166b8b042155c45cad5421c739d439022223ab78fb1be7 5531 kind=1 arity=66
+module fn fn.wasm sha256:09085056cb2f7a081ee3c1f42da71c7814c078891c387d785de1299b0542acc2 5535 kind=1 arity=66
 leaf fn 0 "eve.core/IEmptyableCollection"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

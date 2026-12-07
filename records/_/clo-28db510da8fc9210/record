@@ -1,0 +1,9 @@
+vs-record 1
+name clo-28db510da8fc9210
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
+module clo-28db510da8fc9210 clo-28db510da8fc9210.wasm sha256:b72b600f2dd3057a6200ba28a85f56fcf1ede665928d647a4e593e7896c60bb4 532 kind=1 cid=clo-28db510da8fc9210 capc=0 argc=2 arity=66
+leaf clo-28db510da8fc9210 0 "eve.flat.chunk/cons-flat"
+leaf clo-28db510da8fc9210 1 "lookup-value"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-472d1e24d96261bc
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
+module clo-472d1e24d96261bc clo-472d1e24d96261bc.wasm sha256:631d311f632a86728ab0000b51c7da8249a345fd59251697433938f0508256a1 819 kind=1 cid=clo-472d1e24d96261bc capc=0 argc=1 arity=65
+leaf clo-472d1e24d96261bc 0 "\x02:vs-lay--1724047067"
+leaf clo-472d1e24d96261bc 1 "vs.core/rt-slot-ref"
+leaf clo-472d1e24d96261bc 2 "\x02:ctx"
+leaf clo-472d1e24d96261bc 3 "vs.core/rt-field"
+leaf clo-472d1e24d96261bc 4 "\x02:off"
+leaf clo-472d1e24d96261bc 5 "\x02:row"
+leaf clo-472d1e24d96261bc 6 "array-map"
+leaf clo-472d1e24d96261bc 7 "eve.flat.chunk/row-entries"
+leaf clo-472d1e24d96261bc 8 "lookup-value"
+leaf clo-472d1e24d96261bc 9 "into"
+layout value collection
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

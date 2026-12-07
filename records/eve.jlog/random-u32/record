@@ -3,7 +3,7 @@ name eve.jlog/random-u32
 source vendor/eve/src/eve/jlog.cljc
 span sha256:d320160a40d147b650d44bfe7c1d91c32e8f124d7e9bef1ddbf421f2ef1c3c2a 153
 module meta meta.wasm sha256:dfc23db772764008c3ddc03002cd80143a365b8bcf79d246a28dfe6ee4102439 756 kind=0
-module fn fn.wasm sha256:9884d873bed217864c7d831ec4f1649e61951d290552e7ecd7a613ded07996fa 1313 kind=1 arity=64
+module fn fn.wasm sha256:152a66f70d9a01a065f05963315bd3ba089a7176bfd5e0060e7d43aaeabc906a 1317 kind=1 arity=64
 leaf meta 0 "eve.jlog/random-u32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 5 "vs.core/num-uint"
 leaf fn 6 "vs.core/num-long"
 inline eve.int32/i32
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

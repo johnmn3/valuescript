@@ -6,4 +6,4 @@ module kbody k1.body sha256:b01d0f9e90bb5daa8eced52991dde6c3f4756a4f59dde82eed50
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.reader/make-reader-all"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

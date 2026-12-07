@@ -3,7 +3,7 @@ name eve.thread.pool/terminate-if-done!
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:3fcdbe37bffa2b58c97f792ffaebef36b1368a712616b8045addd1b7199cbac3 300
 module meta meta.wasm sha256:86936e96c749b3cc4908129399111c9aba861f28a85ba8c52383ed5a3e098451 802 kind=0
-module value value.wasm sha256:0f76cd14657da28894d8451bc8edb24e75342b5977ba4b57c409f83d4a50a3d0 486 kind=2
+module value value.wasm sha256:ffe86de17c2c94baf49a15650bafd72d538c0f75304b490c971f378b95eb0ebe 529 kind=2
 module meta.1 meta.1.wasm sha256:3547ec455484700aa4161bc85143752caa1c5e4a8a0963b6af249ca73bc4630d 720 kind=0
 module fn fn.wasm sha256:bb55758a684d788c602015552efca35e854ea3f40a69b2ae3a8a5b3025090a0f 565 kind=1 arity=65
 leaf meta 0 "eve.thread.pool/terminate-if-done!"
@@ -22,7 +22,9 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.thread.pool/terminate-if-done!"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.thread.pool/terminate-if-done!"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -40,4 +42,4 @@ leaf fn 1 "get"
 leaf fn 2 "clo-b02a8065f5ed46b3"
 leaf fn 3 "swap!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

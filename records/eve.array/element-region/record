@@ -3,7 +3,7 @@ name eve.array/element-region
 source vendor/eve/src/eve/array.cljc
 span sha256:39b09675a1d7682d1454b578a6827104283043f14babb1e33e7bc1e69f4a7171 189
 module meta meta.wasm sha256:d73a05cafb07274f57d794a4772ce4a5da716754971ffacf4081a69264b71429 906 kind=0
-module fn fn.wasm sha256:2e7819dafe003ce190957cf91701c71d4a5af572055327a5e026f60c13c6ffc3 1615 kind=1 arity=66
+module fn fn.wasm sha256:eae719cace3f219f1e0b6807cbc99fdf355b4105cf80a3f00b3f5c584357956a 1602 kind=1 arity=66
 leaf meta 0 "eve.array/element-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,10 +23,10 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 4 "eve.array/HEADER_SIZE"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 3 "eve.array/HEADER_SIZE"
+leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-mul"
 leaf fn 7 "vs.core/num-add"
@@ -40,4 +40,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/mem-region
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

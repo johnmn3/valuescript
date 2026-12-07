@@ -2,7 +2,7 @@ vs-record 1
 name clo-9e2aadef1111119a
 source vendor/eve/src/eve/guard.clj
 span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
-module clo-9e2aadef1111119a clo-9e2aadef1111119a.wasm sha256:559de3c0dba875a2d3de558edc81c49c2b37d4bd1c00cc30a63f155fa8d3f0e8 2870 kind=1 cid=clo-9e2aadef1111119a capc=0 argc=2 arity=66
+module clo-9e2aadef1111119a clo-9e2aadef1111119a.wasm sha256:4627e1b5661de3bbfd0ed7c50c6bc1c5a48f2b20ddd45a7bb6ac36e6c446fd9c 2847 kind=1 cid=clo-9e2aadef1111119a capc=0 argc=2 arity=66
 leaf clo-9e2aadef1111119a 0 "\x02:v"
 leaf clo-9e2aadef1111119a 1 "vs.core/prog-h-raw-get"
 leaf clo-9e2aadef1111119a 2 "\x02:cell"
@@ -32,8 +32,7 @@ leaf clo-9e2aadef1111119a 25 "empty?"
 leaf clo-9e2aadef1111119a 26 "first"
 leaf clo-9e2aadef1111119a 27 "rest"
 leaf clo-9e2aadef1111119a 28 "eve.guard/IGuarded--vs-t--unwrap"
-leaf clo-9e2aadef1111119a 29 "lookup-value"
-leaf clo-9e2aadef1111119a 30 "vs.core/rt-ptab-call1"
-leaf clo-9e2aadef1111119a 31 "vs.interop/invoke"
+leaf clo-9e2aadef1111119a 29 "vs.core/rt-ptc-call1"
+leaf clo-9e2aadef1111119a 30 "vs.interop/invoke"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

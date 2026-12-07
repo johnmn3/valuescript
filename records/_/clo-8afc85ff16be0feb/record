@@ -2,12 +2,11 @@ vs-record 1
 name clo-8afc85ff16be0feb
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
-module clo-8afc85ff16be0feb clo-8afc85ff16be0feb.wasm sha256:df8138a02e7a3bb80008e015f7f3d19176b81298878d9454e74adaad6c6d80f6 652 kind=1 cid=clo-8afc85ff16be0feb capc=0 argc=2 arity=66
+module clo-8afc85ff16be0feb clo-8afc85ff16be0feb.wasm sha256:b0bde86b354dbb26131ab68f3b213290469a7ff0f0a3b6c80f08ee25aac9c6f1 629 kind=1 cid=clo-8afc85ff16be0feb capc=0 argc=2 arity=66
 leaf clo-8afc85ff16be0feb 0 "\x02:v"
 leaf clo-8afc85ff16be0feb 1 "vs.core/prog-h-raw-get"
 leaf clo-8afc85ff16be0feb 2 "vs.core/prog-h-cell-get"
 leaf clo-8afc85ff16be0feb 3 "eve.core/IIndexed--vs-t--nth"
-leaf clo-8afc85ff16be0feb 4 "lookup-value"
-leaf clo-8afc85ff16be0feb 5 "vs.core/rt-ptab-fn"
+leaf clo-8afc85ff16be0feb 4 "vs.core/rt-ptc-fn"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

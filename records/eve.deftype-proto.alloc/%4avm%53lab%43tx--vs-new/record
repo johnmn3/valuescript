@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/JvmSlabCtx--vs-new
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
 order 1000000
-module fn fn.wasm sha256:ee44440188b6ac7525cd26e7ddb0596be349963a96d2b8f9d2954a6197d20441 1160 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:669ac255e658a85d0ef30d1b8561b3a60b8642ac316e53938b71f756b1e73c4e 1164 kind=1 arity=71 rest=1
 leaf fn 0 "nth"
 leaf fn 1 "eve.deftype-proto.alloc/JvmSlabCtx--vs-shape"
 leaf fn 2 "lookup-value"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
 leaf fn 6 "vs.core/num-long"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

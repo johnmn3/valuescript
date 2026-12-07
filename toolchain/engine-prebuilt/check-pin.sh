@@ -6,7 +6,7 @@
 #                             none and is not checked). Once per clone; the hook lives in the repository's hooks
 #                             directory, which every worktree shares.
 #
-# THE SOURCE KEY of a commit: its tracked files outside docs/, bench/, specs/, spike/, src/engine/ (spike/chicory-selfhost/
+# THE SOURCE KEY of a commit: its tracked files outside docs/, bench/, specs/, spike/, src/engine/, release/ (spike/chicory-selfhost/
 # until the 2026-12-04 cleanup moved it; both stay listed so an older commit keeps its key), toolchain/engine-prebuilt/ and the
 # top level's *.md, hashed (git ls-tree -r <rev> | sha256, 16 hex). build-and-pack.sh keys its tool memo by it and
 # writes it into PIN-<host>.txt, and pin.h carries it per host as ENGINE_PREBUILT_SOURCE_KEY: the sources that host's
@@ -19,11 +19,16 @@
 # 1011 C files). The pre-push hook (--install-hook) runs it on every push to main. It is installed from here and not
 # from scripts/install-git-hooks because scripts/ is inside the source key: an edit there needs packs of its own.
 #
+# release/ (RELEASE.edn and the caps files) IS OUT OF THE KEY (John, 2026-12-07 12:30 AM ET: "Take release/ out of the
+# key"): it is data the pinned release tool reads at run time, never an input of the engine, the front or a packed tool,
+# so a delta cut or a refreeze (each rewrites RELEASE.edn) needs no packs. Before, base 0.9.5's commit moved the key
+# 0c04ddf21880304f -> 218196289dec9741 with no engine change, and its fresh clone ran on the old packs, no compile.
+# build-and-pack.sh takes its key from this function (--key): one definition.
 # A pinned host is one whose block has a PIN_COMMIT. Exit 0: every pinned host's SOURCE_KEY is <rev>'s key. Exit 1:
 # a pinned host's pack is of other sources (or names none); the message names the host and both keys. Exit 2: usage.
 set -euo pipefail
 sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
-src_key() { git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' | sha16; }
+src_key() { git ls-tree -r "$1" | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release)/|\t[^/]*\\.md$' | sha16; }
 
 if [ "${1:-}" = --key ]; then
   src_key "${2:-HEAD}"

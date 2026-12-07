@@ -3,7 +3,7 @@ name eve.thread.fold/chunk-size
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:3c16f68ba82d3b239cbbc6bd3336c49d08d65efcfd3a67c04e7ae80b68c7cca6 788
 module meta meta.wasm sha256:7a3d213932693b04fa9230a36ce5a30f9b9d73fb242a57df9176f7ea2b4423e5 1411 kind=0
-module fn fn.wasm sha256:70172c844877568eb25b691cc0963cbcf6a4f204f2abc9cca5fd8d86c9b428a7 1311 kind=1 arity=65
+module fn fn.wasm sha256:30e566b84b58761835004e8b4852d742a9e66a145b63555682aedf0aca69fddb 1315 kind=1 arity=65
 leaf meta 0 "eve.thread.fold/chunk-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 15 "vs.core/num-add"
 leaf fn 16 "vs.core/num-quot"
 leaf fn 17 "vs.core/num-max"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

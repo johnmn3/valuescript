@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fflropen
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:836aa6ccab0911cd37dec6a19637ad8bdd75f9929fd73f55bed05241a645d0f0 98
-module kbody k1.body sha256:654f669e7f892b8da44cf53eea448e02e1d958fb0f75bea024191f409ae0624e 5 mode=k1
+module kbody k1.body sha256:d56da1942b95f305f5b8b1de858b1a598a0e937d98948b67eee826e90e08a3fa 5 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-scope-open-mark"
 layout kernel
-minter 001bb6370871757b65e50dc1739949ebfae74b47907e665aa1504c4484d3bcbd
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

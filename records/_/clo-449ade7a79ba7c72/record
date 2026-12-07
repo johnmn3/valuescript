@@ -1,0 +1,10 @@
+vs-record 1
+name clo-449ade7a79ba7c72
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:968a838bc46e23ea6cf6671b2fb06b97f3e4f8ea6e88e045699bcad65c530fbd 358
+module clo-449ade7a79ba7c72 clo-449ade7a79ba7c72.wasm sha256:124c1af2bef55ac4036a8439335ccb78b7afe2d5d9da7831e471f980d1836c04 597 kind=1 cid=clo-449ade7a79ba7c72 capc=0 argc=2 arity=66
+leaf clo-449ade7a79ba7c72 0 "nth"
+leaf clo-449ade7a79ba7c72 1 "eve.flat.chunk/assoc-flat"
+leaf clo-449ade7a79ba7c72 2 "lookup-value"
+layout value
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

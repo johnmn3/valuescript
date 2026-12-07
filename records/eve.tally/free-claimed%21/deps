@@ -1,4 +1,5 @@
 clojure.core/first
+clojure.core/identical?
 clojure.core/merge
 clojure.core/next
 clojure.core/nth
@@ -12,10 +13,13 @@ eve.tally/refs
 list
 not
 nth
+vs.core/char-count
+vs.core/num-add
 vs.core/num-band
-vs.core/num-equals
+vs.core/num-lt
 vs.core/num-zero?
 vs.core/prog-h-def-meta!
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

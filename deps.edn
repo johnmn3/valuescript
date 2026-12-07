@@ -47,6 +47,6 @@
  {eve/eve {:git/url "https://github.com/SeniorCareMarket/eve"
            :git/sha "37213957073ff5ed79b3063ca8cee8b941f9eefb"
            :dest "vendor/eve"
-           :paths ["src" "hosts.edn" "LICENSE" "NOTICE"]
+           :paths ["src" "apps/aegis/src" "hosts.edn" "LICENSE" "NOTICE"]
            :paths-from {"hosts.edn" :vs}
            :version "0.9.3.2"}}}

@@ -9,6 +9,22 @@ below), which reproduces the committed bytes exactly.
 Commands are run from the repository root, and paths in the prose are relative to it (a command recorded before
 2026-11-17 ran in atom.broker, where this tree was `vs/`, and keeps that spelling).
 
+## The records release
+
+The records tree also ships as a release: a frozen base jar (`0.9.4` first) plus delta jars, pinned by sha256 in
+`release/RELEASE.edn`. The blobs live on `r8-artifacts/records-image` behind `toolchain/release-store`.
+
+| verb | what it does |
+|---|---|
+| `bin/vs hydrate` | fetches, re-verifies (shas, chain, caps) and lays out the pinned release |
+| `bin/vs upgrade` | the engine pack, then the records release; explicit only |
+| `bin/vs release cut <library>` | ships a records change as a delta, behind the caps gate |
+| `bin/vs release refreeze` | folds the chain into base `a.b.(c+1)` |
+
+The tool is `toolchain/release.vs` (library `src/vs/toolchain/release.vs`). It is compiled once per its sources'
+digest into `~/.cache/vs/release/tool/` and run on `vs-aot --host`. Its end-to-end check is
+`test/release/e2e.sh <release.wasm>`. See `docs/release/RELEASE-MODEL.md` and `docs/procedure.md` §1a.
+
 ## What you need
 
 | tool            | version                                                                | used for                                                                               |

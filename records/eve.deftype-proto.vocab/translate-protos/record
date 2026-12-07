@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/translate-protos
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:90b8423165206547f87d3e6e1c76034f832ed9f7a0c7e3e9b84b1fa9d80a793d 922
 module meta meta.wasm sha256:7d7c4a178256c24296d11f0ff31335013940c0b88aa1fe87e825289da7fd41e2 1343 kind=0
-module fn fn.wasm sha256:8c3b5bc65afd9dbb4e5c6dcf8654e5d6ada2e646d71c1f8f7d16a796bc06181e 1323 kind=1 arity=66
+module fn fn.wasm sha256:d9156f8e7ff8bb281a00f7c8fa7beab729bb1f8d1f484e2fd880509440a4ed94 1556 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/translate-protos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,18 +22,23 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:cljs"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "clo-a486891a9f76fa84"
-leaf fn 3 "eve.deftype-proto.vocab/cljs-translate-protocol"
-leaf fn 4 "make-fn-value"
-leaf fn 5 "mapcat"
-leaf fn 6 "eve.deftype-proto.vocab/cljs-object-impls"
-leaf fn 7 "concat"
-leaf fn 8 "identity"
-leaf fn 9 "\x02:protocol"
-leaf fn 10 "\x02:vs.fold/none"
-leaf fn 11 "clo-24e63142cdd896a8"
-leaf fn 12 "vs.core/prog-h-c9-site"
-leaf fn 13 "mapv"
+leaf fn 1 "identical?"
+leaf fn 2 "clo-e1eb6d1c4701d16b"
+leaf fn 3 "group-by"
+leaf fn 4 "vs.core/rt-var-of"
+leaf fn 5 "deref"
+leaf fn 6 "eve.deftype-proto.vocab/group-by__zhcap"
+leaf fn 7 "lookup-value"
+leaf fn 8 "eve.deftype-proto.vocab/cljs-translate-protocol"
+leaf fn 9 "make-fn-value"
+leaf fn 10 "mapcat"
+leaf fn 11 "eve.deftype-proto.vocab/cljs-object-impls"
+leaf fn 12 "concat"
+leaf fn 13 "identity"
+leaf fn 14 "\x02:protocol"
+leaf fn 15 "\x02:vs.fold/none"
+leaf fn 16 "clo-24e63142cdd896a8"
+leaf fn 17 "vs.core/prog-h-c9-site"
+leaf fn 18 "mapv"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

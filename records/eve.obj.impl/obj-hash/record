@@ -3,9 +3,9 @@ name eve.obj.impl/obj-hash
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:4eeea032a02b92ae73a08049d9c07fbc93091ec986c58e28a7c6f1404007de5a 153
 module meta meta.wasm sha256:62bc4e7328a43cb4c135a06f16bf9ff9cebf8f0fd7b82e996a9d540b2efc8912 776 kind=0
-module value value.wasm sha256:6f4d985edce0f1468943190a323e0a591b9982377b884da3dce65d039f7533e1 473 kind=2
+module value value.wasm sha256:bba370da977dab51c053f78fd88472043aa4d8320974b4dc3403357bf5860e71 516 kind=2
 module meta.1 meta.1.wasm sha256:bcf3b880483164e95866ff3c551bb20f5dc92ca9890cd635b15c114e4093e332 694 kind=0
-module fn fn.wasm sha256:0790f830d38eb75996a30bd3c060a920f5493216b289a9ea151ced974ae800bd 690 kind=1 arity=65
+module fn fn.wasm sha256:e8c3cd4a182bc9637f4fa66037f1b5cb3fd681a90a685769a0533a4cafe5439a 667 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/obj-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,7 +22,9 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.obj.impl/obj-hash"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.obj.impl/obj-hash"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -37,12 +39,11 @@ leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-a733b166967788e6"
 leaf fn 1 "eve.obj.impl/IEveObj--vs-t--obj-parts"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-ptab-call1"
-leaf fn 4 "first"
-leaf fn 5 "\x02:field-keys"
-leaf fn 6 "get"
-leaf fn 7 "reduce"
+leaf fn 2 "vs.core/rt-ptc-call1"
+leaf fn 3 "first"
+leaf fn 4 "\x02:field-keys"
+leaf fn 5 "get"
+leaf fn 6 "reduce"
 inline eve.obj.impl/-obj-parts
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

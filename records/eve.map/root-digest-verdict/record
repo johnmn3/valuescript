@@ -3,7 +3,7 @@ name eve.map/root-digest-verdict
 source vendor/eve/src/eve/map.cljc
 span sha256:2c53f5dad7354036017e5cbb5f5e050debf042fdf46f4188d2bba0963056f141 864
 module meta meta.wasm sha256:11b0868016c7150842903180c4db1dfaffc97868426005d51775e138433e3b4f 1509 kind=0
-module fn fn.wasm sha256:307e76e84ff1690d6dd38b6b6913c530057f594b9fc98738f86cb9e5a5ed0406 1299 kind=1 arity=66
+module fn fn.wasm sha256:1d87aa323c47cfbe6dfd0789c506b6cdb1e6f7d0d1472afe650af831d704ea52 1318 kind=1 arity=66
 leaf meta 0 "eve.map/root-digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,9 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.map/eve-hash-map?"
-leaf fn 1 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-ptab-call1"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 3 "vs.core/rt-ptc-call1"
 leaf fn 4 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 5 "eve.digest/root-digest"
 leaf fn 6 "\x02:walk"
@@ -36,4 +36,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.digest/digest-verdict
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

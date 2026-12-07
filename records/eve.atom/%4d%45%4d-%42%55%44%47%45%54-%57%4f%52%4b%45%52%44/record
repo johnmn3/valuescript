@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/MEM-BUDGET-WORKERD
 source vendor/eve/src/eve/atom.cljc
 span sha256:be474bedd2c2a5149c32554f61c14383e7abce6cc80a84dd9ef21b69870d56ff 203
-module value value.wasm sha256:d3dae55ed7e977d67473701d048d0f023c989c08681aec902f32d12a67bbf6e1 841 kind=2
+module value value.wasm sha256:b466dfb820dba11e6038bf770a6453d47d7c9a2b8229e2b53485f4958653092f 845 kind=2
 module meta meta.wasm sha256:539791d29b833bd3b11b76147d13cda3a1f7a7aadc017176501a9eccebc0da3d 844 kind=0
 leaf value 0 "eve.atom/MEM-BUDGET-WORKERD"
 leaf value 1 "vs.core/rt-lng-bits"
@@ -22,4 +22,4 @@ leaf meta 10 "zipmap"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

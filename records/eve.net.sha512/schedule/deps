@@ -1,4 +1,8 @@
+clojure.core/conj!
 clojure.core/merge
+clojure.core/persistent!
+clojure.core/transient
+clojure.core/vector?
 conj
 eve.net.sha512/add
 eve.net.sha512/rotr

@@ -2,6 +2,9 @@ apply
 assoc
 clojure.core/merge
 clojure.core/nth
+clojure.core/reduce
+clojure.core/vector
+clojure.core/vector?
 deref
 eve.thread.fold/*on-plan*
 eve.thread.fold/a-fn
@@ -28,7 +31,9 @@ reduced
 reduced?
 select-keys
 some?
+vs.core/char-count
 vs.core/num-inc
+vs.core/num-lt
 vs.core/num-zero?
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own

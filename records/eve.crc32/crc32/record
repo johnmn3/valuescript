@@ -3,7 +3,7 @@ name eve.crc32/crc32
 source vendor/eve/src/eve/crc32.cljc
 span sha256:e2c10bb67dde6acc4b5807d60b22a01fcd80c4a6dace69f7faa4d9ff6b2e3bba 547
 module meta meta.wasm sha256:a098955910bb7e2264f767552f6a7d7040c39607feca43b32e328a7f9db2af7c 885 kind=0
-module fn fn.wasm sha256:63f492cc2aab400f2ac402e792441f0c0df92e45871e4550fb7e66ad58557c9f 701 kind=1 arity=67
+module fn fn.wasm sha256:49af393d71a857ba98eb457292b91e67d2b2be6f34b34c68d2439eab48a4ad29 705 kind=1 arity=67
 leaf meta 0 "eve.crc32/crc32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 6 "vs.core/num-uint"
 leaf fn 7 "vs.core/num-long"
 inline eve.int32/i32
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -2,7 +2,7 @@ vs-record 1
 name clo-a83b4dba48ccde86
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:574a4c1f25af2ff252f16b1ffd5f21ef4ad848faba238f96e9c39ce821723a39 274
-module clo-a83b4dba48ccde86 clo-a83b4dba48ccde86.wasm sha256:d6f9ed23d8679642cebe16b4db6d36d4a413a87c7839751168f156b06434ba61 4071 kind=1 cid=clo-a83b4dba48ccde86 capc=0 argc=1 arity=65
+module clo-a83b4dba48ccde86 clo-a83b4dba48ccde86.wasm sha256:e7cf42aa2475a6f0ea5b6f02921f64029739c1d148a744d9c6dbe22b96adbe29 4054 kind=1 cid=clo-a83b4dba48ccde86 capc=0 argc=1 arity=65
 leaf clo-a83b4dba48ccde86 0 "\x02:vs-lay--1479808203"
 leaf clo-a83b4dba48ccde86 1 "vs.core/rt-slot-ref"
 leaf clo-a83b4dba48ccde86 2 "\x02:e"
@@ -45,12 +45,12 @@ leaf clo-a83b4dba48ccde86 38 "some?"
 leaf clo-a83b4dba48ccde86 39 "default"
 leaf clo-a83b4dba48ccde86 40 "rest"
 leaf clo-a83b4dba48ccde86 41 "eve.thread.cell/IRemoteEntry--vs-t--await-remote"
-leaf clo-a83b4dba48ccde86 42 "vs.core/rt-ptab-call2"
+leaf clo-a83b4dba48ccde86 42 "vs.core/rt-ptc-call2"
 leaf clo-a83b4dba48ccde86 43 "eve.thread.cell/await-local!"
 leaf clo-a83b4dba48ccde86 44 "\x02:cancelled"
 leaf clo-a83b4dba48ccde86 45 "\x02:state"
 leaf clo-a83b4dba48ccde86 46 "get"
-leaf clo-a83b4dba48ccde86 47 "vs.core/num-equals"
+leaf clo-a83b4dba48ccde86 47 "identical?"
 leaf clo-a83b4dba48ccde86 48 "\x02:cancel-requested"
 leaf clo-a83b4dba48ccde86 49 "true?"
 leaf clo-a83b4dba48ccde86 50 "eve.thread: cancelled: "
@@ -68,4 +68,4 @@ leaf clo-a83b4dba48ccde86 61 "\x02:message"
 leaf clo-a83b4dba48ccde86 62 "\x02:eve.thread/failed"
 leaf clo-a83b4dba48ccde86 63 "assoc"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

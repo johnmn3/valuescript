@@ -2,7 +2,7 @@ vs-record 1
 name clo-967b570b7da2f761
 source vendor/eve/src/eve/guard.clj
 span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
-module clo-967b570b7da2f761 clo-967b570b7da2f761.wasm sha256:e07cba4ea306b32cc8df79cc729fde32ce3cfb738a2608409c4fc849c92599c2 1756 kind=1 cid=clo-967b570b7da2f761 capc=0 argc=1 arity=65
+module clo-967b570b7da2f761 clo-967b570b7da2f761.wasm sha256:9e93a73f0beb54b2675b43fe971bf514f63fbdd20be0402c824d373e9bb70285 1733 kind=1 cid=clo-967b570b7da2f761 capc=0 argc=1 arity=65
 leaf clo-967b570b7da2f761 0 "\x02:v"
 leaf clo-967b570b7da2f761 1 "vs.core/prog-h-raw-get"
 leaf clo-967b570b7da2f761 2 "\x02:cell"
@@ -18,7 +18,6 @@ leaf clo-967b570b7da2f761 11 "zipmap"
 leaf clo-967b570b7da2f761 12 "ex-info"
 leaf clo-967b570b7da2f761 13 "throw-error"
 leaf clo-967b570b7da2f761 14 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf clo-967b570b7da2f761 15 "lookup-value"
-leaf clo-967b570b7da2f761 16 "vs.core/rt-ptab-call1"
+leaf clo-967b570b7da2f761 15 "vs.core/rt-ptc-call1"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

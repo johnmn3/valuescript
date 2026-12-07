@@ -3,7 +3,7 @@ name java.lang.Integer/bitCount
 source src/java/lang/Integer.vs
 span sha256:f6415e8a5ce0b505b5a88bbb71cf37dc7fa48246b10204131749095a2356375e 229
 order 1000000
-module fn fn.wasm sha256:a0aaccbcd6ea239412e2834dabc8d7472e9fa1f5df286007447f5bcb2eacdcc5 3955 kind=1 arity=65
+module fn fn.wasm sha256:ad49df500f47383cd9dd05ae880fc06cef868c1519749e97d296aaefce8ac52b 3963 kind=1 arity=65
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-litbits-lo"
@@ -14,14 +14,14 @@ leaf fn 6 "quot"
 leaf fn 7 "less-than"
 leaf fn 8 "values-not-equal"
 leaf fn 9 "nth"
-leaf fn 10 "list"
-leaf fn 11 "java.lang.Number/digit-chars"
-leaf fn 12 "subs"
-leaf fn 13 "cons"
-leaf fn 14 "str"
+leaf fn 10 "str"
+leaf fn 11 "list"
+leaf fn 12 "java.lang.Number/digit-chars"
+leaf fn 13 "subs"
+leaf fn 14 "cons"
 leaf fn 15 "apply"
 leaf fn 16 "identity"
 leaf fn 17 "count"
 leaf fn 18 "1"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

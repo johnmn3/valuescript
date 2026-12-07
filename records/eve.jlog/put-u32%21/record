@@ -3,7 +3,7 @@ name eve.jlog/put-u32!
 source vendor/eve/src/eve/jlog.cljc
 span sha256:aacf5473aa9b5370ca92aec7c4cd80718e9215b6d9b383da308e1baa9b6b09f1 342
 module meta meta.wasm sha256:9336d265ae2543be49b4a9719090f25091ebfa5dc989626945b5cbc5fa43f492 881 kind=0
-module fn fn.wasm sha256:3b56e2a960fdb29455ef9b62e5ba315ab2e381fa71fc8d52363222944c2c5ec7 1792 kind=1 arity=67
+module fn fn.wasm sha256:934bf5bbb19b439d1c981ad04f19cfa939f44376fe8b99e0ce9104f62b361cd7 1796 kind=1 arity=67
 leaf meta 0 "eve.jlog/put-u32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 4 "vs.core/rt-acc-set"
 leaf fn 5 "aset"
 leaf fn 6 "vs.core/num-add"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

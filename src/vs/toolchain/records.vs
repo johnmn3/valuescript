@@ -407,9 +407,9 @@
   [t]
   (filterv (fn [x] (> (count x) 0)) (map strip (text-lines t))))
 
-(defn- split-forms
+(defn split-forms
   "the top-level form spans of a source as [[start end] …] (records.py split_forms, byte for byte: inside a form the
-   scan jumps from one special byte to the next)"
+   scan jumps from one special byte to the next; toolchain/attach-sourcemap.vs finds a record's form by it)"
   [t]
   (let [n (count t) nxt (int-array 9)]
     (loop [k 0] (when (< k 9) (aset nxt k -1) (recur (inc k))))

@@ -2,12 +2,14 @@ vs-record 1
 name eve.atom/read-root-value
 source vendor/eve/src/eve/atom.cljc
 span sha256:5d14cb3b63df534130623600196799b1ca450a0d80c12bf76d218f992a481ead 48
-module value value.wasm sha256:d567b673e8025937dfe8193e74408d7a75c3e18c0a8109df8c121c82c342b769 476 kind=2
+module value value.wasm sha256:ecc81a94c62c1c9e797d860d00a82b12e6f929aad42929c0a5f06ca47a19fe82 519 kind=2
 module meta meta.wasm sha256:b96ac6c07aceae46571f10a309d2a81be1aef6610c0dc56bc12d34240061b843 700 kind=0
-module fn fn.wasm sha256:424d8848c158121484cca16779f7431f8385ac88d24cd83510bfd91e9f7efef5 10137 kind=1 arity=66
+module fn fn.wasm sha256:223e4bff88ae3874a4378b3fdea7e2fd46ae1b7e8f7bdb3477f851699936d5c8 11965 kind=1 arity=66
 module meta.1 meta.1.wasm sha256:a5a7351a9131aa8e97cce3eae4d753848e874486d753075e961cf31aa21832bb 908 kind=0
 leaf value 0 "eve.atom/read-root-value"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "eve.atom/read-root-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,4 +83,4 @@ leaf meta.1 15 "list"
 leaf meta.1 16 "merge"
 leaf meta.1 17 "vs.core/prog-h-def-meta!"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

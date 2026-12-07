@@ -3,7 +3,7 @@ name eve.bin/own
 source vendor/eve/src/eve/bin.cljc
 span sha256:2934a99e7d5f8e7a8d0c8c53f5faf4f03e546ded12e3b14849e1688832c86328 194
 module meta meta.wasm sha256:fe4c7945285317be233ad4044b2a36a8e4f75093cdc3079a476af71d57f97853 932 kind=0
-module fn fn.wasm sha256:68b7e66a23a42ee3fbe9ce8d14ac681d3a4e74f5e277f8fe6efe62a1416cac15 1517 kind=1 arity=65
+module fn fn.wasm sha256:c02a80d2acdc5c16f0fc034cd0dd776aed6440f63148d3e9022887aff8d3d349 1521 kind=1 arity=65
 leaf meta 0 "eve.bin/own"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 15 "vs.core/rt-struct-set-mut"
 inline eve.bin/slab-view?
 inline eve.bin/view-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

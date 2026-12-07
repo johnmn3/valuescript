@@ -3,9 +3,8 @@ name eve.core/-contains-key?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:68c0a415b3ea7d1c299fd0a2051bb0e9010c0c9b3e14ca9248bec9ab34140e6f 72
 order 1000000
-module fn fn.wasm sha256:ad4ebe319914fec2a4d03fda0bd52615d908539fcf98ca47f7587065b53d3fc7 551 kind=1 arity=66
+module fn fn.wasm sha256:b055ca2d98a75afdbde25e9b5c8d9044dff4b46c7a5ca0c4a3377b2ce25d79d0 528 kind=1 arity=66
 leaf fn 0 "eve.core/IAssociative--vs-t--contains-key?"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

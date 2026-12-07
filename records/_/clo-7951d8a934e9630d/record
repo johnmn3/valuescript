@@ -1,0 +1,13 @@
+vs-record 1
+name clo-7951d8a934e9630d
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-7951d8a934e9630d clo-7951d8a934e9630d.wasm sha256:18cde3b6b956bd7ef1a16be0d6afe876b39d3c64b9b7460609ddf7e065f42043 647 kind=1 cid=clo-7951d8a934e9630d capc=0 argc=1 arity=65
+leaf clo-7951d8a934e9630d 0 "\x02:sio__"
+leaf clo-7951d8a934e9630d 1 "vs.core/prog-h-raw-get"
+leaf clo-7951d8a934e9630d 2 "\x02:offset__"
+leaf clo-7951d8a934e9630d 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-7951d8a934e9630d 4 "eve.map/->transient-map"
+leaf clo-7951d8a934e9630d 5 "lookup-value"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

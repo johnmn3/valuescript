@@ -3,7 +3,7 @@ name eve.deftype.registry/data-readers
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:c125a78c0e6887d2caf2d0c2834b5d0c824440045024cadf90b1f7926defba55 293
 module meta meta.wasm sha256:308695d544c7dfb3918f8fb8d5e4de9f3dbdba9365a74b8680a452f5d12f950f 844 kind=0
-module fn fn.wasm sha256:cc24b4dd703fa88459f349bdb9c715b491672baf78c3bbfd71f7ca0dc47260b9 636 kind=1 arity=64
+module fn fn.wasm sha256:93b6ac7d2c6db0bd06c16eee1fa96c95b00c0faa6153724cb6e02863403f7825 636 kind=1 arity=64
 leaf meta 0 "eve.deftype.registry/data-readers"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,11 +20,11 @@ leaf meta 12 "zipmap"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "clo-f90b2c85144b3c7c"
+leaf fn 1 "clo-9af1917ad01c3d15"
 leaf fn 2 "keep"
 leaf fn 3 "eve.deftype.registry/registry"
 leaf fn 4 "lookup-value"
 leaf fn 5 "deref"
 leaf fn 6 "into"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-040f4d815de26079
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-040f4d815de26079 clo-040f4d815de26079.wasm sha256:cd6c468d15abb5622854f47e90f4f42897ab6ca8141a7cd33034df2ec375dacc 525 kind=1 cid=clo-040f4d815de26079 capc=0 argc=2 arity=66
+leaf clo-040f4d815de26079 0 "eve.obj.impl/obj="
+leaf clo-040f4d815de26079 1 "lookup-value"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

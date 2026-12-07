@@ -537,6 +537,8 @@
      (wasm/import kernel/tally_store_rel [:i32 :i32 :i32 :i32])   ;; pstore's applied path: the store rule, the slot written, old released with bottom 2 (THE READ FLOOR)
      (wasm/import kernel/tally_unit_enter [])   ;; THE READ FLOOR's gate: a unit opens on this thread
      (wasm/import kernel/tally_unit_leave [])   ;; … and closes
+     (wasm/import kernel/tally_units_open [])   ;; the units open on every thread: the working-set policy runs at none (AT REST)
+     (wasm/import kernel/tally_count [:i32])   ;; rt-kstat-free's gate: a receipt a holder counts is the holder's (-1: none does)
      (wasm/import kernel/tally_floor_main [])   ;; … and this thread began the run
      (wasm/import kernel/tally_mt_spawn [])   ;; … and a task is about to be posted to another thread (the spawner raises cell 928)
      (wasm/import kernel/tally_floor_mark [])   ;; THE READ FLOOR: a store-ruled slot handed out uncounted at the open depth
@@ -1232,11 +1234,14 @@
            (wasm/loop l
              (wasm/set! root (kernel/tally_atom_now a))
              ;; a key keeps the first record put for it: already present, its block's own ($lt_get_st) -> nothing to do;
-             ;; a freed block's record is replaced
+             ;; a freed block's record is replaced, and so is a 0 record — no record, as $lt_get_st reads it ($loc_unplace's
+             ;; and $rtposlink's clear). MEASURED before (2026-12-05, vs-wasm-leg self-test step 15 over 771986b5c57: um.vs
+             ;; `(defmacro inc2 …)` · `(defn f [n] (inc2 n))`): the unplaced expansion kept its 0 record, rt-loc-macro's
+             ;; breadcrumb was refused here, and user/f's mark read um.vs:5:3 (the call node's, rt-loc-link) with no name
              (wasm/when (pg_hm_get root w (wasm/+ w 24) 4 (wasm/+ w 16))
                (wasm/set! v (wasm/i32-load (wasm/i32-load (wasm/+ w 16))))
                (wasm/set! s (kernel/tally_side_get k))
-               (wasm/br-if d (wasm/bit-or (wasm/= s -1) (wasm/= s v))))
+               (wasm/br-if d (wasm/bit-and (wasm/not= v 0) (wasm/bit-or (wasm/= s -1) (wasm/= s v)))))
              (wasm/drop (kernel/tally_quiet_begin))
              (wasm/set! nr (pg_hm_assoc root w (wasm/+ w 24) 4 (wasm/+ w 32) 4 (wasm/+ w 36)))
              (wasm/drop (kernel/tally_quiet_end))
@@ -1322,6 +1327,34 @@
          (wasm/when (wasm/zero? r) (wasm/return x))
          (lt_put x (locr_with_macro r (wasm/if (kernel/string_is_string name) name 0)))
          x))
+     ;; vs.analyzer/rt-loc-unplace [x] -> x: x and every collection form inside it left with no record. A user macro
+     ;; expands by its loaded fn, its value printed and read back as a form (vs.analyzer/mx-call-loaded); that read placed
+     ;; each collection form at its line and column in the PRINTED text, which the table took for the compiled file's, so
+     ;; rt-loc-macro kept that place and named no macro. MEASURED before (2026-12-05, vs-wasm-leg self-test step 15 through
+     ;; THE SESSION: um.vs `(defmacro inc2 [x] `(+ ~x 2))` · `(defn f [n] (inc2 n))`): user/f's module carried one mark,
+     ;; um.vs:1:1-1:21 — `(clojure.core/+ n 2)`, the printed expansion, is 20 bytes — and no macro name, where the
+     ;; breadcrumb is um.vs:5:3 inc2. Unplaced, rt-loc-macro places the expansion where the call was, naming the macro; a
+     ;; form inside it with no record maps to the one enclosing it. Nothing when the table is off
+     (wasm/defn- loc_unplace {:return :none} [x d]
+       (wasm/let [n 0 i 0 y 0]
+         (wasm/when (wasm/> d 4096) (wasm/return))
+         (wasm/when (wasm/<=u x 65535) (wasm/return))
+         (wasm/when (wasm/>u (wasm/+ x 24) (wasm/shl (wasm/memory-size) 16)) (wasm/return))
+         (wasm/when (wasm/zero? (is_form_blk x)) (wasm/return))
+         (wasm/when (lt_raw x) (lt_set x 0))
+         (wasm/set! n (wasm/i32-load (wasm/+ x 16)))
+         (wasm/set! i 0)
+         (wasm/block d0
+           (wasm/loop L
+             (wasm/br-if d0 (wasm/>=u i n))
+             (wasm/set! y (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))))
+             (loc_unplace y (wasm/+ d 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))))
+     (wasm/defn rtlocunplace {:export "prog:vs.analyzer/rt-loc-unplace"} [x]
+       (wasm/when (wasm/zero? (loc_on)) (wasm/return x))
+       (loc_unplace x 0)
+       x)
      ;; THE MACRO EDGE (model-migration Act 3, U3.1). vs.analyzer/rt-macro-edge [name] -> nil: a macro expansion's
      ;; dependency — the definition that wrote it, `ns/name` (a user macro's own def; a built-in's expander in vs.macros,
      ;; vs.analyzer/apply-macro) — pushed on the dependency record THE SESSION armed for the form being analyzed (the
@@ -10046,6 +10079,7 @@
          (wasm/when (wasm/= tk 1802988646) (wasm/return (kw_key x)))   ;; a program KEYWORD (UP1 A1)
          (wasm/when (wasm/= tk 1667787878) (wasm/return (ch_key x)))   ;; a CHAR (UP1 A1)
          (wasm/when (wasm/= tk 544366966) (wasm/return (var_key x)))   ;; a VAR (UP1 A5)
+         (wasm/when (binp x) (wasm/return (bin_key x)))   ;; a BINARY, by its bytes ($bin_key)
          (wasm/when (kernel/string_is_string x)
            (wasm/set! span (kernel/string_canonical_span x))
            ;; B1 round 3: a TXT1 text keys apart from the symbol of its bytes ($txt1_key: [1][0x03][text])
@@ -10595,7 +10629,9 @@
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u p) 6) (wasm/> n 1))   ;; a VAR's ($var_key, UP1 A5)
                (wasm/return (var_of (wasm/+ p 1) (wasm/- n 1) 0)))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u p) 7) (wasm/= n 5))   ;; an IDENTITY key's ($ident_key)
-               (wasm/return (wasm/i32-load (wasm/+ p 1)))))
+               (wasm/return (wasm/i32-load (wasm/+ p 1))))
+             (wasm/when (wasm/= (wasm/i32-load8-u p) 8)   ;; a BINARY's ($bin_key)
+               (wasm/return (bin_of_key p n))))
            ;; B1 round 3: an unescaped 0x01-led key is a symbol's (a TXT1 text's is escaped, read back by the 0x03 arm)
            (wasm/return (txt1_clear (leaf_of_buf p n))))
          (wasm/when (wasm/= kind 3)
@@ -22080,6 +22116,7 @@
        (wasm/when (pchp a) (wasm/return (ch_key a)))   ;; a CHAR (UP1 A1)
        (wasm/when (varp a) (wasm/return (var_key a)))  ;; a VAR (UP1 A5)
        (wasm/when (xkind a) (wasm/return (xnum_key a)))   ;; an EXACT number (UP1 A2)
+       (wasm/when (binp a) (wasm/return (bin_key a)))   ;; a BINARY, by its bytes, as $k7tokey ($bin_key)
        (wasm/when (wasm/bit-and (wasm/>=u a 65536) (wasm/<u a (wasm/shl (wasm/memory-size) 16)))
          (wasm/when (wasm/= (wasm/i32-load a) -151587082) (wasm/return (num_key a))))   ;; a FLOAT64 ($num_key, UP1 A2 slice 4)
        (wasm/when (wasm/zero? (k7_collrootp a)) (wasm/return (ident_key a)))   ;; by its identity, as $k7tokey (UP1 finish 9)
@@ -25608,6 +25645,16 @@
              (wasm/when (wasm/< r 0) (wasm/unreachable))
              (wasm/br swap)))
          (wasm/when (wasm/>= g 0) (wasm/drop (kernel/retire_end_read g)))
+         ;; THE WRITE'S FLUSH (2026-12-05): a won commit dropped the superseded root (tally_atom_cas), and what it no longer
+         ;; shares with the new one is freed by the write path's post-swap flush — the GATED one $aretire runs after every
+         ;; program atom write (two epochs behind the oldest pinned reader; it never moves the epoch). This swap had none, so
+         ;; its zeros waited for a toss, and a linked `_start` makes no toss: THE LEAF RELOCATION's keyword leaves
+         ;; (leg!intern → kw_intern) and its defs' vars (var_of) each kept a superseded path. MEASURED (cap bisection of
+         ;; booting program.wasm with a lowered memory max, the failing frame named by program.names): the clojurians
+         ;; mirror's 5 MB program grew 16 → 57 MB before its first event, 15 MB of it under vars/vr-set and 23 MB under
+         ;; leg!intern; chat01's 18 MB program booted at 81 MB, and its Durable Object passed Cloudflare's 128 MB isolate
+         ;; limit on the eighth chat write ("Durable Object's isolate exceeded its memory limit and was reset").
+         (wasm/when (wasm/zero? x) (wasm/drop (kernel/tally_flush_gated)))
          (free_sized v 8)
          (free_sized w 32)
          (wasm/if x x k)))
@@ -25647,16 +25694,16 @@
          (wasm/when (wasm/<u n 1950) (wasm/return 0))
          (wasm/set! c (wasm/i32-load8-u p))
          (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))))
+                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))))
      ;; a STRING's text [p, p+n) as a map KEY: [1][text] — or [1][0x03][text] when the text leads with ':' (a keyword's
-     ;; key spells that), 0x04 (a char's, $ch_key), 0x05 (a var's, $var_key — UP1 A5) or 0x03 (this escape); $k7_fromkey
-     ;; reads each back
+     ;; key spells that), 0x04 (a char's, $ch_key), 0x05 (a var's, $var_key — UP1 A5), 0x07 (an identity's, $ident_key),
+     ;; 0x08 (a binary's, $bin_key) or 0x03 (this escape); $k7_fromkey reads each back
      (wasm/defn- str_key [p n]
        (wasm/let [c 0 s 0 r 0]
          (wasm/when (wasm/> n 0)
            (wasm/set! c (wasm/i32-load8-u p))
            (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                                   (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))
+                                   (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))
              (wasm/set! s (alloc_sized (wasm/+ n 1)))
              (wasm/i32-store8 s 3)
              (wasm/memory-copy (wasm/+ s 1) p n)
@@ -30572,8 +30619,17 @@
          s))
      (wasm/defn f1162 {:export "prog:vs.core/rt-kstat-at"} [s i]
        (cbox_i32 (wasm/i32-load (wasm/+ s (wasm/shl (uzp i) 2)))))
+     ;; THE TALLY'S RULE (retire.vs mode 2's, 2026-10-26): a receipt a holder counts is that holder's — a `let` that binds
+     ;; it, a closure that captures it — and its drop and the flush free it; only one no holder counts is freed here.
+     ;; MEASURED before (2026-12-05, chat01's recorded Durable Object turns through aegis.broker.main/handle, the
+     ;; working-set policy's `(let [s (rt-kstat-adopted)] … (finally (rt-kstat-free s)))` run from a read row's tick
+     ;; inside a request, no page evicted): free_block_off's tl_forget erased the binding's count, the 10,240-B block was
+     ;; handed out again to the request, and the binding's drop landed on the new occupant — the first cas-root answered
+     ;; 403 claim/signature, or claim/unknown-principal, or trapped `out of bounds memory access`, by where the tick fell
+     ;; (4 of 8 phases); the UNHELD counter rose ~4 a run. With this gate, 16 of 16 phases answer every turn, UNHELD 0
      (wasm/defn f1163 {:export "prog:vs.core/rt-kstat-free"} [s]
-       (wasm/drop (kernel/free_block_off s))
+       (wasm/when (wasm/= (kernel/tally_count s) -1)
+         (wasm/drop (kernel/free_block_off s)))
        0)
      ;; THE KEYSTREAM ROWS (L14 C7 / L05 C12 — js/kr.ks_enable, js/kr.ks_enabled, js/kr.ks_disable,
      ;; js/kr.ks_sync in core.vs): the kernel exports bound raw, the answers boxed. gak-off is a slab
@@ -31985,10 +32041,20 @@
      ;; after the row's arguments were evaluated, under the row's pin (g, pm_enter: L14 unit 7 round 2) — so no region it
      ;; evicts is reused before that row is over; a policy that throws releases the pin with BUSY and the exception reaches
      ;; the row that ticked it (vs/docs/semantics.md, the working set).
+     ;; Never while a unit is open on any thread (kernel tally_units_open): a unit's values in adopted pages — a map entry,
+     ;; an atom's value, an argument map's field — are held by no region count (the hold ledger that held stored values is
+     ;; deleted; only a let / loop binding holds, eve_region_bind), and the row's pin covers that row alone, so a release
+     ;; here let the next adoption of the same unit reuse the region under them. A program with units runs the policy AT
+     ;; REST instead (pm_policy_at_rest, from rt-unit-end). MEASURED before (2026-12-05, chat01's recorded Durable Object
+     ;; turns replayed through aegis.broker.main/handle, each a unit, under a 4-region bound, rt-kstat-free's gate in): the
+     ;; tick's evictions inside the requests answered the second pass's first cas-root 403 claim/foreign-block (a block
+     ;; of an evicted page the request still read); at rest the same three passes answer every turn as the unbounded run
+     ;; does, at most 4 adopted pages resident
      (wasm/defn- pm_tick {:return :none} [g]
        (wasm/let [f 0 t 0 e 0]
          (wasm/set! f (policy_now))   ;; PR_TIER_POLICY_OFF: the atom's value (0 when none is installed)
          (wasm/when (wasm/zero? f) (wasm/return))
+         (wasm/when (kernel/tally_units_open) (wasm/return))
          (wasm/set! t (wasm/atomic-rmw-add :i32 168 1))   ;; PR_TIER_TICK_OFF
          (wasm/when (wasm/bit-and t 4095) (wasm/return))
          (wasm/when (kernel/eve_pm_depth 0) (wasm/return))
@@ -32387,9 +32453,28 @@
            (wasm/do
              (wasm/drop (kernel/eve_hold_release_to (wasm/i32-load m :offset 20)))
              (wasm/drop (kernel/tally_scope_toss s))
-             (wasm/drop (kernel/tally_unit_leave)))   ;; THE READ FLOOR's gate: after the toss (its frames are done)
+             (wasm/drop (kernel/tally_unit_leave))   ;; THE READ FLOOR's gate: after the toss (its frames are done)
+             (wasm/when (wasm/zero? (kernel/tally_units_open)) (pm_policy_at_rest)))
            (wasm/drop (kernel/eve_hold_release_to 0)))
          0))
+     ;; THE WORKING-SET POLICY AT REST: the last unit open on any thread has ended (its toss done), so no frame holds a
+     ;; value in an adopted page and the policy's releases are reused under nothing a unit reads (pm_tick runs none while
+     ;; a unit is open). The policy runs in a unit of its own (what it allocates goes with that unit's toss, not the run);
+     ;; that unit's own end finds BUSY (PR_TIER_BUSY_OFF 172) taken and does not recurse. A policy that throws here has no
+     ;; row to reach — rt-unit-end runs in a server's `finally` (vs.base.http-server/serve), where a throw would end the
+     ;; loop — so its unit ends, BUSY is released, and the next unit's end runs it again
+     (wasm/defn- pm_policy_at_rest {:return :none} []
+       (wasm/let [f 0 u 0]
+         (wasm/set! f (policy_now))
+         (wasm/when (wasm/zero? f) (wasm/return))
+         (wasm/when (kernel/eve_pm_depth 0) (wasm/return))
+         (wasm/when (wasm/atomic-rmw-cas :i32 172 0 1) (wasm/return))   ;; PR_TIER_BUSY_OFF: one policy run at a time
+         (wasm/set! u (pm_unit_begin))
+         (wasm/drop (wasm/block caught :- :i32
+                      (wasm/drop (wasm/try-table :- :i32 [[:catch f1gap caught]] (pcall0 f)))
+                      0))
+         (wasm/drop (pm_unit_end u))
+         (wasm/atomic-store :i32 172 0)))
      ;; (vs.core/rt-tally-store! c old v) — THE STORE RULE applied by a program's in-place store into container c (kernel
      ;; tally_store: a counted c holds v and lets old go; an uncounted c that no open log noted holds a v the open log
      ;; noted — U4, perf-1brc-vanilla 2026-10-25): core.vs lazy-realize's store of a carrier's realized value, as the
@@ -92380,7 +92465,7 @@
          (wasm/when (wasm/<u n 8192) (wasm/return 0))
          (wasm/set! c (wasm/i32-load8-u p))
          (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))))
+                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))))
      ;; pscr_scan(B, p, n) → slot address | -1 (miss) | 2 (deopt): the one scan
      ;; text (Landing C, W5 §2.1.1), shared by tier 1 (over the canonical key
      ;; in CANON) and by the window rows (over raw window bytes). The hash,
@@ -92784,7 +92869,7 @@
          (wasm/when (wasm/> n 0)
            (wasm/set! c (wasm/i32-load8-u p))
            (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                                    (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))
+                                    (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))
              (wasm/return (cbox_i32 2))))
          (cbox_i32 (pscr_scan B p n))))
      ;; ld64 [tab slot i] → the slot's field i as a Long (Landing C, W5
@@ -92835,7 +92920,7 @@
            (wasm/when (wasm/> n 0)
              (wasm/set! c (wasm/i32-load8-u p))
              (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c 58) (wasm/= c 3))
-                                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/= c 7)))))
+                                      (wasm/bit-or (wasm/= c 4) (wasm/bit-or (wasm/= c 5) (wasm/bit-or (wasm/= c 6) (wasm/bit-or (wasm/= c 7) (wasm/= c 8))))))
                (wasm/br exit)))
            (wasm/set! r (pscr_scan B p n))
            (wasm/when (wasm/= r 2) (wasm/br exit))
@@ -94518,6 +94603,33 @@
          (pcall1 f x)))
      (wasm/defn ptc_call2 {:export "prog:vs.core/rt-ptc-call2"} [name x a] (pcall2 (ptc_fn name x) x a))
      (wasm/defn ptc_call3 {:export "prog:vs.core/rt-ptc-call3"} [name x a b] (pcall3 (ptc_fn name x) x a b))
+     ;; ── THE BINARY KEY (docs/binary-native.md §7's named gap, closed 2026-12-05): a binary as a map or set KEY keys by
+     ;; its bytes, as `=` (bin_eq) and `hash` read it — [1][0x08][its bytes], a string-kind key so led keys apart from
+     ;; every text ($str_key escapes a 0x08-led text), read back by $k7_fromkey's 0x08 arm as a fresh binary of those
+     ;; bytes. MEASURED before (valuescript c1a5c28be): it fell through $k7tokey to $ident_key, so
+     ;; `(get {(binary "abcdef") 1} (binary "abc" "def"))` answered nil while `=` and `hash` agreed; vs.merkle's HAMT
+     ;; walk matches two sides' entries by their key leaves (rt-block-text-bin: binaries) in a map, so an entry one new
+     ;; key pushed a level down read as changed — diff-paths named it beside the new key (14 of 39 sizes of a string-keyed
+     ;; map), and aegis's gate refused a chat write :claim/extra-change on an earlier write's [:aegis :spent n]
+     ;; (atom.broker CHAT01 2026-12-05). A key's bytes sit inline in a HAMT node, which ends at 1,950 canonical bytes
+     ;; ($txt1_key's line): a binary of 1,949 bytes or more keeps its identity key — named, not closed here (no kernel
+     ;; content image of a binary block exists for $pg_tkr to address it by).
+     (wasm/defn- bin_key [x]
+       (wasm/let [n 0 s 0 r 0]
+         (wasm/set! n (wasm/i32-load x :offset 16))
+         (wasm/when (wasm/>=u n 1949) (wasm/return (ident_key x)))
+         (wasm/set! s (alloc_sized (wasm/+ n 1)))
+         (wasm/i32-store8 s 8)
+         (wasm/memory-copy (wasm/+ s 1) (wasm/+ x 24) n)
+         (wasm/set! r (kernel/tks s (wasm/+ n 1)))
+         (free_sized s (wasm/+ n 1))
+         r))
+     ;; the binary a 0x08-led key names: its bytes past the tag (p, n: the key's text)
+     (wasm/defn- bin_of_key [p n]
+       (wasm/let [r 0]
+         (wasm/set! r (bin_new (wasm/- n 1)))
+         (wasm/memory-copy (wasm/+ r 24) (wasm/+ p 1) (wasm/- n 1))
+         r))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

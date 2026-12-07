@@ -3,7 +3,7 @@ name eve.tally/fcas
 source vendor/eve/src/eve/tally.cljc
 span sha256:67d9ab84f3c1e0b10d6f2e5aaf9d516b3687d2ea6f1f77a85db66ede1b071371 81
 module meta meta.wasm sha256:2635e4e8cdef871230b898bba5ecc6541ce50f59e0fe7bb22e9eadfd16d391c9 801 kind=0
-module fn fn.wasm sha256:b25f4ac46ec322451c0bb011d6f9958975c9d85bd715416945b2574f67574bf3 1151 kind=1 arity=67
+module fn fn.wasm sha256:030f2b7d82e2353b6f54796f29aa67ce0a485458dbcaba71e1be4cee005b4dd8 1155 kind=1 arity=67
 leaf meta 0 "eve.tally/fcas"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 5 "eve.mem/-cas-i32!"
 leaf fn 6 "vs.core/num-uint"
 inline eve.slab-io/region-cas-i32!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

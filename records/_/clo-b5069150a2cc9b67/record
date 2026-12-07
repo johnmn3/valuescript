@@ -1,0 +1,16 @@
+vs-record 1
+name clo-b5069150a2cc9b67
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-b5069150a2cc9b67 clo-b5069150a2cc9b67.wasm sha256:9742d7b50db739d25a96e5ae66ab368fcfd3548cac8f7aecdb66f8489ec356c7 710 kind=1 cid=clo-b5069150a2cc9b67 capc=0 argc=2 arity=66
+leaf clo-b5069150a2cc9b67 0 "\x02:sio__"
+leaf clo-b5069150a2cc9b67 1 "vs.core/prog-h-raw-get"
+leaf clo-b5069150a2cc9b67 2 "\x02:offset__"
+leaf clo-b5069150a2cc9b67 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-b5069150a2cc9b67 4 "Unsupported operation"
+leaf clo-b5069150a2cc9b67 5 "\x02:eve/unsupported"
+leaf clo-b5069150a2cc9b67 6 "zipmap"
+leaf clo-b5069150a2cc9b67 7 "ex-info"
+leaf clo-b5069150a2cc9b67 8 "throw-error"
+layout value
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

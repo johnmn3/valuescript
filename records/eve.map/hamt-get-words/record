@@ -3,7 +3,7 @@ name eve.map/hamt-get-words
 source vendor/eve/src/eve/map.cljc
 span sha256:0d8adae4313a6ab429e410ff9b9de8cc39d19d76e1a2a2dad7ffdbe937cb614f 3209
 module meta meta.wasm sha256:234bad3fa550d3c2855a27a5ba1db5676de87f0cb42930142547459a6922c511 1495 kind=0
-module fn fn.wasm sha256:9816bba3f0b6a3c55c6515ec2f88e391569cf4ea47b71ec164847d61892643cb 43044 kind=1 arity=68
+module fn fn.wasm sha256:58969d35f6231e149e06ab467dac23a7612dc12fb7acfc1dd7171fe5ecf25ae3 43430 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,7 +65,7 @@ leaf fn 34 "vs.core/rt-slot-ref"
 leaf fn 35 "\x02:inner"
 leaf fn 36 "vs.core/rt-field"
 leaf fn 37 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-bytes"
-leaf fn 38 "vs.core/rt-ptab-fn"
+leaf fn 38 "vs.core/rt-ptc-fn"
 leaf fn 39 "apply"
 leaf fn 40 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 41 "\x02:vs-lay--1267614709"
@@ -75,7 +75,7 @@ leaf fn 44 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
 leaf fn 45 "\x02:data-offsets"
 leaf fn 46 "\x02:block-sizes"
 leaf fn 47 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 48 "vs.core/rt-ptab-call3"
+leaf fn 48 "vs.core/rt-ptc-call3"
 leaf fn 49 "eve.codec/eve-bytes->value"
 leaf fn 50 "eve.map/COLLISION_HEADER_SIZE"
 inline eve.deftype-proto.alloc/node-bytes
@@ -88,4 +88,4 @@ inline eve.map/deserialize-value-bytes
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.flat.chunk/equiv-any
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:dfdf11ad81261de53615350be69899db5e39fc369b2761a46137a79a576cb6a2 1051
 module meta meta.wasm sha256:f26865845df887d0ed4bf7dc674e9d5cd642332c019140ab932572d58ed369df 1111 kind=0
-module fn fn.wasm sha256:b45af2d8f64f67222170c1890640e2b91eda8f48518cee85658520abc0cedbc6 9410 kind=1 arity=66
+module fn fn.wasm sha256:da676d7b90b9ed86a671eb5c878c4970e96dfee0ee1543c7f89ecb7edb123911 18620 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/equiv-any"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,12 +37,12 @@ leaf fn 11 "empty?"
 leaf fn 12 "first"
 leaf fn 13 "rest"
 leaf fn 14 "vs.core/num-equals"
-leaf fn 15 "eve.flat.chunk/handle-ctx"
-leaf fn 16 "eve.flat.chunk/handle-off"
-leaf fn 17 "eve.flat.chunk/node-equiv"
-leaf fn 18 "coll?"
-leaf fn 19 "eve.flat.chunk/byte-array-class"
-leaf fn 20 "lookup-value"
+leaf fn 15 "eve.flat.chunk/node-equiv"
+leaf fn 16 "lookup-value"
+leaf fn 17 "eve.flat.chunk/handle-ctx"
+leaf fn 18 "eve.flat.chunk/handle-off"
+leaf fn 19 "coll?"
+leaf fn 20 "eve.flat.chunk/byte-array-class"
 leaf fn 21 "clo-2ab7db1cb9821a3a"
 leaf fn 22 "clo-0273bf88ee1e4617"
 leaf fn 23 "try-runtime"
@@ -58,8 +58,9 @@ leaf fn 32 "aget"
 leaf fn 33 "vs.core/num-not-equals"
 leaf fn 34 "vs.core/num-inc"
 leaf fn 35 "identity"
+leaf fn 36 "vs.core/rt-long-of"
 inline eve.encoding/bytes=
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/sister-value?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

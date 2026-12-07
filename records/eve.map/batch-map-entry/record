@@ -3,9 +3,9 @@ name eve.map/batch-map-entry
 source vendor/eve/src/eve/map.cljc
 span sha256:1fea4ce2fc3f67ffd707b1ff5976dcbcf5fd8bf52e47e59fab553b790c5e0381 110
 module meta meta.wasm sha256:9a82c66ddc5d444ac026b863fb15ae619ed2deb1f5b8d1c8078ca765d58132ac 815 kind=0
-module value value.wasm sha256:4cf716523402c0919b41f2e8dff32a884958685dcc87ac19ebd1f761bb54a761 475 kind=2
+module value value.wasm sha256:72e79a3cecaed37f4190e6807760d157d1d74990b0db301163d2715059fcd60e 518 kind=2
 module meta.1 meta.1.wasm sha256:e0a13cd69ac41f95da1678a90b38a79348c6908daf977a37722d9e300b59b931 698 kind=0
-module fn fn.wasm sha256:e1e7d2ceb697253ecfcb283ce9cc4bb01c2bbc68eaef7af1e430153a5b195388 1958 kind=1 arity=67
+module fn fn.wasm sha256:86700a69a0157e3b8965c36d079d6a51ca5010182deb09dc14f98da264da9563 1962 kind=1 arity=67
 leaf meta 0 "eve.map/batch-map-entry"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +24,9 @@ leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.map/batch-map-entry"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.map/batch-map-entry"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -60,4 +62,4 @@ leaf fn 19 "eve.codec/value+sio->eve-bytes"
 inline eve.map/key-bytes+hash
 inline eve.map/serialize-val-bytes
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

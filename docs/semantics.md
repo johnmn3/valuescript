@@ -380,23 +380,26 @@ A string is read in three units, and an index pairs with its own unit. Clojure a
 differences below are the price of keeping a binary value an ordinary string (`docs/abi.md` §Bytes: a file read and
 written back is the same file).
 
-| unit                                  | what reads it                                                                                                      | `"héllo"`                                                                                                       |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of` in a user namespace; `.charAt`    | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él"                                         |
-| **UTF-8 bytes**                       | the host methods `.-length`, `.charCodeAt`, `.indexOf`, `.lastIndexOf`, `.substring`, `.slice`, in every namespace | `(.-length s)` 6, `(.indexOf s "l")` 3, `(.substring s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é) |
-| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                   | `(count s)` 6                                                                                                   |
+| unit                                  | what reads it                                                                                                                                                                         | `"héllo"`                                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of`, and the JDK String methods `.substring`, `.indexOf`, `.lastIndexOf`, `.charAt`, in a user namespace | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él", `(.indexOf s "l")` 2, `(.substring s 1 3)` "él" |
+| **UTF-8 bytes**                       | the host methods Java's String lacks, `.-length`, `.charCodeAt`, `.slice`, in every namespace; `.indexOf`, `.lastIndexOf`, `.substring` in the language's own                         | `(.-length s)` 6, `(.slice s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é)                                    |
+| the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                                                                                      | `(count s)` 6                                                                                                            |
 
-**The pairing rule.** An index pairs with the view that produced it: `subs` with `clojure.string/index-of`, and
-`.substring` / `.slice` with `.indexOf`. Both pairings answer Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
-mixed form does not: `(let [s "héllo"] (subs s (.indexOf s "l")))` answers `"lo"` — a byte index (3) into a char slice —
-where Clojure answers `"llo"`. On ASCII text the units coincide and the mix is harmless; on any other text it slices
-wrong, silently. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the UTF-16 lead surrogate 55348
+**The pairing rule.** An index pairs with the view that produced it. In a user namespace the JDK String methods are
+Clojure's, so `subs`, `.substring`, `clojure.string/index-of` and `.indexOf` all count chars (the analyzer lowers
+`.substring` to `vs.core/char-subs`, c6283, and 2-arg `.indexOf` / `.lastIndexOf` to `vs.core/prog-h-jindex-of` /
+`prog-h-jlast-index-of`, D69) and every pairing of them answers Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
+byte view is the methods Java's String lacks: `.-length` and `.slice` count bytes, so `(.slice s (.indexOf s "l"))`
+mixes a char index (2) into a byte slice, which starts inside the é — on ASCII text the units coincide and the mix is
+harmless; on any other text it slices wrong, silently. In the language's own namespaces `.indexOf`,
+`.lastIndexOf` and `.substring` stay the host leg's bytes. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the UTF-16 lead surrogate 55348
 (`(int (nth s 0))`, as Clojure's `.charAt`). A char is a UTF-16 unit (docs/binary-native.md §3.1, B1, superseding UP1
 A1's code points): a character past the BMP is two chars, its surrogates, and a cut between them a lone surrogate, held
-as its 3-byte generalized UTF-8 form; text joins the two halves back into the character. The bytes of a string as a seq are `.getBytes`. The host methods keep the byte view
-in a user namespace on purpose: the binary ABI (`abi.md` §Bytes) and the programs written against it read bytes by
-them. `test/vs/numerics_strings_test.vs` (`ns3-*`, `nf2-charcodeat-byte-domain`) pins the three domains on U+1D11E;
-`string_units_pairing_test.vs` pins the two pairings.
+as its 3-byte generalized UTF-8 form; text joins the two halves back into the character. The bytes of a string as a seq are `.getBytes`. `.-length`, `.charCodeAt` and `.slice` keep the
+byte view in a user namespace on purpose: the binary ABI (`abi.md` §Bytes) and the programs written against it read
+bytes by them. `test/vs/numerics_strings_test.vs` (`ns3-*`, `nf2-charcodeat-byte-domain`) pins the three domains on U+1D11E;
+`string_units_pairing_test.vs` pins the pairings, `up1_host_surface_test.vs` the dot forms' char view.
 
 ## Regexes: equal only to themselves
 
@@ -475,7 +478,20 @@ The knobs keep VSv1's names: the slab directory `cachePath` (`--cache-path` / `V
 ### The working set: what stays resident under a bound, and where a policy's exception goes
 
 `(vs.tier/working-set! bytes)` installs the working-set policy in the read rows: one row entry in 4,096 runs it, at the
-row's ENTRY (after the row's arguments were evaluated), never inside a page-fault serve, one run at a time. Under
+row's ENTRY (after the row's arguments were evaluated), never inside a page-fault serve, one run at a time.
+
+**In a program with units the policy runs AT REST (2026-12-05).** While any thread has a unit open (`rt-unit-begin`: a
+request of `vs.base.http-server/serve`, an event of `vs.http.net`, a mesh task) no row runs it; the `rt-unit-end` that
+leaves no unit open on any thread runs it, after its toss, in a unit of its own (program_runtime.vs
+`pm_policy_at_rest`, kernel `tally_units_open`). The reason, measured: the hold ledger the bullets below describe is
+deleted (memory-model.md, the ledger row) — a value a map, an atom or an argument map stores holds no region, only a
+let / loop binding does — so a policy run inside a request evicted pages the request still read through its maps
+(chat01's recorded Durable Object turns replayed through `aegis.broker.main/handle` under a 4-region bound: the second
+pass's first cas-root refused `claim/foreign-block`; at rest the same three passes answer every turn as the unbounded run
+does, at most 4 adopted pages resident). At rest no frame holds anything. A unit's own adoptions are
+not bounded inside it: the bound holds between units. A program that opens no unit keeps the read-row tick, with the
+exposure the ledger's deletion left. The bullets below describe the ledger-era build and are history where they name
+the ledger. Under
 `vs-eve-host --cache-path` (`:file`) eviction drops a region's pages and the next access refaults them at the same
 address, so nothing a program holds moves. Everywhere else (`:memory`) the policy evicts ADOPTED pages and the kernel
 reuses their regions for later adoptions, gated by retire.vs's epochs (`retire_begin_read` / `retire_end_read`): a region

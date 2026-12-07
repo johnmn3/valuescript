@@ -3,7 +3,7 @@ name eve.array/require-int32!
 source vendor/eve/src/eve/array.cljc
 span sha256:4b19010abc2beced2a2beba9b7a231f8618fc5e3bd907a02d9da41ac5c1d48f3 175
 module meta meta.wasm sha256:4c7de722d7870717f4d8cc32d5c2007851c8f16ef7cc79dfd6c4940d3318e30e 802 kind=0
-module fn fn.wasm sha256:064992eecf683417f662e35ae336fb29729809cd992ac786cb3d8acd343e7db0 895 kind=1 arity=66
+module fn fn.wasm sha256:fe89ddc24c97e117c360f263e5fea528259b532c1fee5fe9dbd6bf0e673027d1 894 kind=1 arity=66
 leaf meta 0 "eve.array/require-int32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,9 +21,9 @@ leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-not-equals"
 leaf fn 5 " only supported on :int32 arrays"
 leaf fn 6 "str"
@@ -34,4 +34,4 @@ leaf fn 10 "throw-error"
 inline eve.array/-subtype
 inline eve.encoding/illegal-argument
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

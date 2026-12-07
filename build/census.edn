@@ -1,3 +1,24 @@
+;; build/census.edn — THE BUILD-STEP CENSUS (Bazel build-out, Wave 0 lane A)
+;;
+;; Every current build step in the three trees as a would-be target row, in the schema
+;; {:step <kw> :file <path> :kind :script|:vs-tool|:doc-procedure|:host-build
+;;  :does <one line> :inputs [...] :outputs [...] :tool <what runs it>},
+;; plus :out-of-scope — every build-shaped file the lane's independent sweep found that is
+;; not a step, each with its reason. :inputs/:outputs are declared only where a step's own
+;; documentation states its contract; the rest carry [] — the census enumerates, Wave 1's
+;; model declares.
+;;
+;; The :valuescript section is the verbatim output of toolchain/build-census.vs at this
+;; base (one hand-fill: src/hosts/cohost-boot/mkslice.py's :does, from its call site in
+;; src/hosts/cohost-boot/run.sh — the file carries no description of its own). The :cohost and :eve
+;; sections are hand rows in the same schema from firsthand inventory of those trees.
+;; Sweep reconciliation at the 642c9e2a9 base: 385 build-shaped files swept across the three
+;; trees; 14 are census rows, the rest are named in :out-of-scope below. The 2026-12-04 top-level
+;; cleanup deleted specs/, bench/, spike/ (its chicory-selfhost moved to src/engine/), tools/ and the
+;; test-* trees, and moved hosts/, term/, cohost-boot/ and wasm-threads/; :out-of-scope names the
+;; tree after it (the deleted trees are at ebbdac9e7).
+{:base "ebbdac9e7 + the 2026-12-04 top-level cleanup (johnmn3/valuescript claude/serene-meitner-cufenk)"
+ :valuescript
 {:repo :valuescript
  :steps
  [{:step :bb-carve-report, :file "bb.edn", :kind :script, :does "fail if any unused var is reported", :inputs [], :outputs [], :tool "babashka (bb)"}
@@ -84,7 +105,7 @@
   {:step :spike-selfhost-aot-compile, :file "src/engine/aot-compile.sh", :kind :script, :does "Compile a guest module ahead of time with Endive's build-time compiler (Wasm -> JVM bytecode), for the runner's", :inputs [], :outputs [], :tool "bash"}
   {:step :spike-selfhost-apply-sister-patches, :file "src/engine/apply-sister-patches.sh", :kind :script, :does "Overlay the spike's fork patches (sister-patches/fork/**, files at their sister paths) onto a sister checkout and", :inputs [], :outputs [], :tool "bash"}
   {:step :spike-selfhost-build-runner, :file "src/engine/build-runner.sh", :kind :script, :does "Build the Chicory/Endive spike runner through the TeaVM sister's own steps", :inputs [], :outputs [], :tool "bash"}
-  {:step :cohost-boot-mkslice, :file "src/hosts/cohost-boot/mkslice.py", :kind :script, :does "", :inputs [], :outputs [], :tool "bash"}
+  {:step :cohost-boot-mkslice, :file "src/hosts/cohost-boot/mkslice.py", :kind :script, :does "slice stock clojure/core.clj into per-form slices for the cohost boot (called by src/hosts/cohost-boot/run.sh; the file itself carries no description — this line is from the call site)", :inputs [], :outputs [], :tool "bash"}
   {:step :cohost-boot-run, :file "src/hosts/cohost-boot/run.sh", :kind :script, :does "cohost on the VS kernel: build the boot program (the host adapter and the policy compiled in), cut stock core.clj", :inputs [], :outputs [], :tool "bash"}
   {:step :cohost-boot-vs_cohost_boot, :file "src/hosts/cohost-boot/vs_cohost_boot.vs", :kind :vs-tool, :does "cohost on the VS kernel: the host adapter and the policy compiled in; cohost.rewrite, cohost.shim and cohost.boot", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
   {:step :hosts-build, :file "src/hosts/eve-mmap/build", :kind :host-build, :does "build — compile vs-eve-host (the cross-process mmap tier's embedder, NOTES.md) against the wasmtime 45.0.1 C API.", :inputs ["src/hosts/eve-mmap/vs-eve-host.c" "the wasmtime 45.0.1 C API (fetched once into .work/)"], :outputs [".work/eve-mmap/vs-eve-host"], :tool "bash"}
@@ -263,3 +284,70 @@
   {:step :wat-roundtrip-corpus, :file "toolchain/wat-roundtrip-corpus", :kind :script, :does "wat-roundtrip-corpus <testsuite-dir> [<work-dir>] — the W4 round trip over the WebAssembly spec testsuite", :inputs [], :outputs [], :tool "bash"}
   {:step :wat-roundtrip-corpus-vs, :file "toolchain/wat-roundtrip-corpus.vs", :kind :vs-tool, :does "wat-roundtrip-corpus <list> <suffix> — one process of `vs/toolchain/wat-roundtrip-corpus`: the WAT → VS → WAT round trip of each .wat the list names (one path a line, relative to the preopen). <path><suffix> gets vs-to-wat's text, ...", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}
   {:step :wat-roundtrip-vs, :file "toolchain/wat-roundtrip.vs", :kind :vs-tool, :does "wat-roundtrip — one process of the WAT → VS → WAT round trip (`vs/toolchain/wat-roundtrip` drives it). plan <in.wat> <budget> W <start> <n> lines: the module's funcs in windows of at most <budget> bytes of func text (a func past it...", :inputs [], :outputs [], :tool "vs compile + wasmtime (the shipped pair)"}]}
+ :cohost
+ {:repo :cohost
+  :base "coord/b11 (this box's checkout, read 2026-11-28)"
+  :steps
+  [{:step :cohost-build, :file "src/cohost/build.clj", :kind :script, :does "tools.build tasks for a cohost project (cohost -T:build <task>): :jvm an uberjar, :cljs a bundle, :jolt a native binary via jolt build, :cljw/:lg/:lpy/:phel script bundles — each into target/<name>/ with its run script", :inputs ["a cohost project (deps.edn, source roots, :main)" "the cohost checkout (COHOST_HOME)"], :outputs ["target/<name>/ (the artifact dir and its run script)"], :tool "clojure -T:build (tools.build) on the JVM"}
+   {:step :cohost-build-jank, :file "src/cohost/build_jank.clj", :kind :script, :does "a deployable native executable of a cohost app on jank: the AOT objects, a recorded boot snapshot, one emitted module a booted namespace, then jank compile -O3 static into one executable; the inputs are hashed into a key stamped beside it", :inputs ["src/cohost" "the stock Clojure sources" "the app's source roots and main" "the jank binary"], :outputs ["one native executable and its hash key"], :tool "clojure/bb on the JVM, then the jank binary"}
+   {:step :cohost-launcher, :file "bin/cohost", :kind :script, :does "the cohost launcher: stock Clojure 1.12 on a host of choice with tools.deps; cohost :<host> <clojure CLI args>, and -T tools run on every host", :inputs ["a project's deps.edn"], :outputs [], :tool "babashka (bb)"}
+   {:step :bb-build-jank, :file "bb.edn", :kind :script, :does "bb build:jank — this repo's own jank executable build (src/cohost/build_jank.clj's build!)", :inputs ["src/cohost" "the jank binary"], :outputs ["the jank executable"], :tool "babashka (bb)"}
+   {:step :bb-boot-jank-aot, :file "bb.edn", :kind :script, :does "bb boot:jank-aot — the jank AOT object cache: dev/perf/jank_aot_ensure.clj recompiles cohost's AOT modules when src/cohost or the jank binary changed", :inputs ["src/cohost" "the jank binary"], :outputs ["the jank AOT cache dir"], :tool "babashka (bb) and jank"}
+   {:step :bb-boot-jank-snapshot, :file "bb.edn", :kind :script, :does "bb boot:jank-snapshot — builds the jank AOT snapshot (its key: dev/perf/jank_snapshot_key.clj); bb boot:jank consumes it when fresh", :inputs ["the AOT modules" "the boot's source roots"], :outputs ["the AOT snapshot"], :tool "babashka (bb) and jank"}]}
+ :eve
+ {:repo :eve
+  :base "this box's checkout (read 2026-11-28)"
+  :steps
+  [{:step :npm-build-addon, :file "package.json", :kind :script, :does "npm script build:addon: node-gyp build — the native mmap/CAS addon from binding.gyp and native/mmap_cas.cc", :inputs ["binding.gyp" "native/mmap_cas.cc"], :outputs ["build/Release/ (the compiled addon)"], :tool "npm / node-gyp (node)"}
+   {:step :npm-install, :file "package.json", :kind :script, :does "npm script install: node-gyp-build — install the prebuilt native addon, or build it", :inputs ["binding.gyp" "native/mmap_cas.cc"], :outputs ["the installed native addon"], :tool "npm / node-gyp-build (node)"}
+   {:step :npm-test-compile, :file "package.json", :kind :script, :does "npm script test:compile: npx shadow-cljs compile eve-test mmap-worker — the eve test runner and the mmap worker bundles", :inputs ["shadow-cljs.edn" "src/"], :outputs ["the compiled test and worker bundles"], :tool "npx shadow-cljs (node)"}
+   {:step :ccweb-setup, :file "scripts/ccweb-setup.sh", :kind :script, :does "the web-session bootstrap: installs the Clojure CLI, downloads deps, builds the native addon, and defines a shadow-compile helper", :inputs [], :outputs [], :tool "bash"}
+   {:step :compile-slab-wasm, :file "scripts/compile-slab-wasm.js", :kind :script, :does "compile slab_bitmap.wat (extracted from src/cljs_thread/eve/deftype_proto/wasm.cljs) to a pre-compiled wasm byte array for embedding", :inputs ["src/cljs_thread/eve/deftype_proto/wasm.cljs" "wabt (npm)"], :outputs ["resources/wasm_slab/slab_bitmap.wasm"], :tool "node"}]}
+ :out-of-scope
+ [;; — valuescript —
+  {:repo :valuescript, :file "toolchain/README.md", :reason "documentation of the steps, not a step"}
+  {:repo :valuescript, :file "toolchain/core-set.tsv", :reason "a data roster the link reads, not a step"}
+  {:repo :valuescript, :file "toolchain/eve-closure.txt", :reason "a data list (the eve closure), not a step"}
+  {:repo :valuescript, :file "toolchain/prices.tsv", :reason "the price ledger the price guard reads, not a step"}
+  {:repo :valuescript, :file "toolchain/serving-names.txt", :reason "a data list for the serving table, not a step"}
+  {:repo :valuescript, :file "toolchain/fixtures/", :reason "the wasm reader's fixture corpus — inputs to check-fixtures, not steps"}
+  {:repo :valuescript, :file "toolchain/test/file_test.vs", :reason "a test of the file surface, not a build step"}
+  {:repo :valuescript, :file "src/hosts/cloudflare/*.mjs", :reason "the Cloudflare worker host runtime, not a build step"}
+  {:repo :valuescript, :file "src/hosts/teavm-sister/*.py", :reason "the TeaVM sister host runtime (the embedder); the sister's own build story is Wave 0 lane C's, not a step of this tree's build"}
+  {:repo :valuescript, :file "src/hosts/lpy/*.py", :reason "the basilisp sister host runtime, not a build step"}
+  {:repo :valuescript, :file "src/hosts/jvm/src/**", :reason "the JVM host implementation (source the host runs), not a build step"}
+  {:repo :valuescript, :file "src/hosts/jvm/deps.edn", :reason "the JVM host's dependency manifest, not a step"}
+  {:repo :valuescript, :file "deps.edn", :reason "the repo's dependency manifest (deliberately {:paths []}), not a step"}
+  {:repo :valuescript, :file "src/engine/aot/**", :reason "C sources of the selfhost experiment's native launcher; its build drivers at the spike's top level are rows"}
+  {:repo :valuescript, :file "src/engine/emit-c/", :reason "the selfhost experiment's C emitter output, not a step"}
+  {:repo :valuescript, :file "src/engine/mini/", :reason "selfhost experiment miniatures, not steps"}
+  {:repo :valuescript, :file "src/engine/probe/", :reason "selfhost experiment probes, not steps"}
+  {:repo :valuescript, :file "src/engine/endive-patches*/", :reason "patch sets the spike applies to endive, not steps"}
+  {:repo :valuescript, :file "src/engine/pins.sha256", :reason "the spike's pin ledger (data), not a step"}
+  {:repo :valuescript, :file "src/term/hosts/browser/", :reason "a terminal host implementation; no build entry point at its top level"}
+  {:repo :valuescript, :file "src/term/hosts/node/", :reason "a terminal host implementation; no build entry point at its top level"}
+  {:repo :valuescript, :file "src/term/hosts/wasmtime/", :reason "a terminal host implementation; no build entry point at its top level"}
+  {:repo :valuescript, :file "vendor/", :reason "byte-synced vendored trees (eve, cohost) — build inputs, not steps; the sync itself is scripts/vendor.py, a row"}
+  {:repo :valuescript, :file "test/**/*.sh (test/xfail/ included; 50 files at the 642c9e2a9 base with test-xfail/ and test-cljs-thread/run.sh)", :reason "test harness runners — they run suites, they do not build the tree"}
+  {:repo :valuescript, :file "docs/build.md", :reason "the build document itself (this census's summary is appended there), not a step"}
+  {:repo :valuescript, :file "docs/chicory-selfhost/c7-tools/suite-ab.sh", :reason "a doc-tree experiment's A/B runner, not a build step"}
+  {:repo :valuescript, :file "src/vs/flat/build.vs, src/vs/main/build.vs", :reason "library namespaces that happen to be named build — source the pair compiles, not build steps"}
+  ;; — cohost —
+  {:repo :cohost, :file "bb.edn (boot:* tasks other than boot:jank-aot and boot:jank-snapshot)", :reason "host boot and battery runners — they run hosts; only the two jank artifact tasks produce build outputs, and those are rows"}
+  {:repo :cohost, :file "bb.edn (bench:* tasks)", :reason "benchmark runners, not build steps"}
+  {:repo :cohost, :file "bb.edn (cli:check, readme:check, corpus:jolt, corpus:jvm, eval:jolt, lint:reader-order)", :reason "check, corpus and eval runners, not build steps"}
+  {:repo :cohost, :file "dev/install/*.sh", :reason "per-host install/bootstrap scripts — environment setup, not build steps of the tree"}
+  {:repo :cohost, :file "dev/perf/*.sh", :reason "profiling scripts, not build steps (the jank AOT .clj helpers they sit beside are invoked by the rowed bb tasks)"}
+  {:repo :cohost, :file "dev/research/*.sh (incl. upstream/)", :reason "research and experiment scripts, not build steps"}
+  {:repo :cohost, :file "cljs-browser.edn, cljs-cli.edn, cljs-node.edn", :reason "ClojureScript build configurations — inputs to src/cohost/build.clj's :cljs target, not steps"}
+  {:repo :cohost, :file "deps.edn", :reason "the dependency manifest, not a step"}
+  {:repo :cohost, :file "package.json", :reason "carries no scripts section — nothing to enumerate"}
+  {:repo :cohost, :file "templates/cohost-app", :reason "a project template, not a step"}
+  ;; — eve —
+  {:repo :eve, :file "binding.gyp", :reason "node-gyp configuration — the input the npm-build-addon row consumes, not a step"}
+  {:repo :eve, :file "shadow-cljs.edn", :reason "build configuration; its builds are rowed through package.json's test:compile and scripts/ccweb-setup.sh"}
+  {:repo :eve, :file "bb.edn", :reason "one example task (atom-swap), not a build step"}
+  {:repo :eve, :file "deps.edn", :reason "the dependency manifest, not a step"}
+  {:repo :eve, :file "build/", :reason "generated node-gyp output (Makefile, *.mk, config.gypi), not source"}
+  {:repo :eve, :file "native/mmap_cas.cc", :reason "C++ source — the input the npm-build-addon row consumes, not a step"}
+  {:repo :eve, :file ".claude/bundled/clojure-mcp-light/capture-hook.sh, .claude/hooks/session-start.sh", :reason "agent-tooling hooks vendored in the tree, not eve build steps"}]}

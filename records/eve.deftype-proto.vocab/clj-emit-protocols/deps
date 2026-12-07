@@ -1,10 +1,13 @@
+clojure.core/deref
 clojure.core/get
+clojure.core/identical?
 clojure.core/merge
 clojure.core/nth
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 cons
 empty?
+eve.deftype-proto.vocab/group-by__zhcap
 eve.deftype-proto.vocab/transform-method-body
 get
 group-by
@@ -17,6 +20,7 @@ vs.core/prog-h-c9-site
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
+vs.core/rt-var-of
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

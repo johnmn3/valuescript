@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/logging-sio?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:9928f69657fac0eb0c132c6bbcaa375b08716060d5d9bfc338071788a0a5337f 102
 module meta meta.wasm sha256:d02ab23ba57e65526ea1fc5b65b2fef15522d17e596c5289580964a10e610253 749 kind=0
-module fn fn.wasm sha256:734182cada50b2c8ade36cb50af3a2c1464d2022708e8c98d9dc88fa0330bca5 597 kind=1 arity=65
+module fn fn.wasm sha256:17d039515da270a80861a3a969f3faf75a8893990f4b6876be6a95ce6c3d935e 601 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/logging-sio?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

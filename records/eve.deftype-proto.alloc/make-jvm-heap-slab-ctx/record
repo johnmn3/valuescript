@@ -4,7 +4,7 @@ source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:4d5985ff110102ce009fda067680841b0c16baf52459120ffcbd3ca86b7b340c 1420
 module meta meta.wasm sha256:068265d8ed3cdfc55764f41f7a102967ecc2df636ce4690e094a624e18c8b968 1283 kind=0
 module fn fn.wasm sha256:3eeffa795d04e9dc5db9e29831af8619dee524b04e6947f105ca455af9265563 501 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:62cdaf6222b687fabb8e573281d5494911747d61583842e90512366a4314784d 2269 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:896a2c81d66f9ed23098881ac3362672cdfa6f423a5bd1786912b31a83cadeb6 2121 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/make-jvm-heap-slab-ctx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,28 +47,23 @@ leaf fn.1 15 "eve.deftype-proto.coalesc/DESC_COL_BYTES"
 leaf fn.1 16 "vs.core/num-mul"
 leaf fn.1 17 "vs.core/num-add"
 leaf fn.1 18 "vs.core/num-quot"
-leaf fn.1 19 "\x02:total-bytes"
-leaf fn.1 20 "vs.core/rt-lng-bits"
-leaf fn.1 21 "\x02:desc-table-offset"
-leaf fn.1 22 "\x02:data-offset"
-leaf fn.1 23 "\x02:max-descriptors"
-leaf fn.1 24 "mmap/reserve!"
-leaf fn.1 25 "eve.region: no window of that size left in the slab"
-leaf fn.1 26 "\x02:size"
-leaf fn.1 27 "ex-info"
-leaf fn.1 28 "throw-error"
-leaf fn.1 29 "vs.core/rt-win-open"
-leaf fn.1 30 "vs.core/rt-win-q1"
-leaf fn.1 31 "vs.core/rt-win-q2"
-leaf fn.1 32 "eve.region/sizes"
-leaf fn.1 33 "assoc"
-leaf fn.1 34 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 35 "eve.deftype-proto.coalesc/init-coalesc-region!"
-leaf fn.1 36 "conj"
-leaf fn.1 37 "vs.core/num-long"
-leaf fn.1 38 "eve.deftype-proto.alloc/make-jvm-slab-ctx"
-leaf fn.1 39 "vs.core/rt-drop-own"
+leaf fn.1 19 "vs.core/rt-lng-bits"
+leaf fn.1 20 "mmap/reserve!"
+leaf fn.1 21 "eve.region: no window of that size left in the slab"
+leaf fn.1 22 "\x02:size"
+leaf fn.1 23 "ex-info"
+leaf fn.1 24 "throw-error"
+leaf fn.1 25 "vs.core/rt-win-open"
+leaf fn.1 26 "vs.core/rt-win-q1"
+leaf fn.1 27 "vs.core/rt-win-q2"
+leaf fn.1 28 "eve.region/sizes"
+leaf fn.1 29 "assoc"
+leaf fn.1 30 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 31 "eve.deftype-proto.coalesc/init-coalesc-region!"
+leaf fn.1 32 "conj"
+leaf fn.1 33 "vs.core/num-long"
+leaf fn.1 34 "eve.deftype-proto.alloc/make-jvm-slab-ctx"
 inline eve.deftype-proto.coalesc/coalesc-layout
 inline eve.region/make-heap-region
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

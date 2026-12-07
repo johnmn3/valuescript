@@ -1,0 +1,9 @@
+vs-record 1
+name clo-318f19e548c2f202
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d001c848919f8887ea5779f89ae1771953c79e7eadcf4ebd3a82f0b7cc90cf54 1098
+module clo-318f19e548c2f202 clo-318f19e548c2f202.wasm sha256:aafb1419b5e565418137ae50f6d7d03dabe6f6abdb901d1c2c58525d5b9ce594 570 kind=1 cid=clo-318f19e548c2f202 capc=2 argc=1 arity=67
+leaf clo-318f19e548c2f202 0 "eve.flat.chunk/row-handle"
+leaf clo-318f19e548c2f202 1 "lookup-value"
+layout value collection
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

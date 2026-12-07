@@ -124,9 +124,36 @@
   (swap! -bufs dissoc c)
   (host/op! [:net :close c]))
 
-(defn- answer! [c resp]
+(def CHUNK 184320)          ; a streamed body's bytes a write: a multiple of 3 and of to-b64's slice (240 KiB of text)
+(def -streams (atom {}))   ; connection -> {:body b :off n}: a body larger than CHUNK, written a CHUNK an event
+
+(defn- write! [c bytes]
+  (swap! -writes assoc (host/request! [:net :write c (b/to-b64 bytes) "b64"]) c))
+
+(defn- answer!
+  "writes `resp` on connection c: in one write when its body is at most CHUNK bytes (or a text, or HEAD's); else the
+   head, then the body a CHUNK a write, each sent when the one before it is answered (on-written!). Every allocation
+   of an event is then bounded by CHUNK: one write of a 44 MB body built the joined bytes, their base64 (~59 MB) and
+   the frame's copies in one unit — ~1.2 GB of large blocks, and the second such answer ran the slab out (MEASURED
+   2026-12-05, vs.memstat around serve.vs's /program.wasm)"
+  [c resp]
   (swap! -bufs dissoc c)
-  (swap! -writes assoc (host/request! [:net :write c (b/to-b64 (response-bytes resp)) "b64"]) c))
+  (let [body (get resp :body "")]
+    (if (and (not (get resp :head?)) (some? body) (b/byte-string? body) (> (b/len body) CHUNK))
+      (do (swap! -streams assoc c {:body body :off 0})
+          (write! c (response-bytes (assoc resp :head? true))))
+      (write! c (response-bytes resp)))))
+
+(defn- on-written!
+  "write request `rid` on connection c answered as `msg`: the next CHUNK of c's body, or the connection closed"
+  [c msg]
+  (let [st (get (deref -streams) c)]
+    (if (and st (not (contains? msg "error")) (< (:off st) (b/len (:body st))))
+      (let [body (:body st) off (:off st) end (min (b/len body) (+ off CHUNK))]
+        (swap! -streams assoc c {:body body :off end})
+        (write! c (vs.core/rt-ssub body off end)))
+      (do (swap! -streams dissoc c)
+          (host/op! [:net :close c])))))
 
 (defn handle-one
   "answers one request map through `handler`: the response map; a throw is a 500 text/plain naming the error"
@@ -177,7 +204,7 @@
                      (contains? (deref -writes) rid)
                      (let [c (get (deref -writes) rid)]
                        (swap! -writes dissoc rid)
-                       (host/op! [:net :close c])
+                       (on-written! c msg)
                        true)
                      :else true))
                  (catch Exception e (vs.core/rt-unit-end m) (throw e)))]

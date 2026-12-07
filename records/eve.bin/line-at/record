@@ -3,7 +3,7 @@ name eve.bin/line-at
 source vendor/eve/src/eve/bin.cljc
 span sha256:22b5a8b5cbc3ff36b4412f4330fad47ae189ade5a167574c73f46405676cb98a 210
 module meta meta.wasm sha256:a6b54980188f75f905c47b5a75e1d6ebca2bd6d3999a2aa36d5f8fbef05444f0 996 kind=0
-module fn fn.wasm sha256:74758a02e663227216163510f3c28d297bb04fb51eb6673fd04103b863523a55 2350 kind=1 arity=67
+module fn fn.wasm sha256:f3e4a42238627e16ff32a6eb27beee6527f3914759b69052471fbf4734b43ef2 2354 kind=1 arity=67
 leaf meta 0 "eve.bin/line-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 11 "vs.core/rt-struct-alloc-t"
 leaf fn 12 "vs.core/rt-struct-set-mut"
 inline eve.bin/Bin--vs-new
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

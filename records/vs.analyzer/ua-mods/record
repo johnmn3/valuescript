@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ua-mods
+source src/vs/analyzer.vs
+span sha256:5edabcf433d269ce7c79b00e83201821e03992db307180470e9d11d2383b8967 334
+module fn fn.wasm sha256:570d7d2f4ccaaa10d361308616947727fc461a23e5c92f95eb4201108ba481b8 1159 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/ua-writes?"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

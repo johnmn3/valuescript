@@ -1,0 +1,15 @@
+vs-record 1
+name clo-9a80595976a66870
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-9a80595976a66870 clo-9a80595976a66870.wasm sha256:8691822e370b523f8fd0d09a576eec43ca0a19ff03ffd27acf406e8af2c02566 981 kind=1 cid=clo-9a80595976a66870 capc=0 argc=1 arity=65
+leaf clo-9a80595976a66870 0 "\x02:vs-lay--163166450"
+leaf clo-9a80595976a66870 1 "vs.core/rt-slot-ref"
+leaf clo-9a80595976a66870 2 "\x02:sio__"
+leaf clo-9a80595976a66870 3 "vs.core/rt-field"
+leaf clo-9a80595976a66870 4 "\x02:offset__"
+leaf clo-9a80595976a66870 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-9a80595976a66870 6 "eve.vec/->transient-vec"
+leaf clo-9a80595976a66870 7 "lookup-value"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

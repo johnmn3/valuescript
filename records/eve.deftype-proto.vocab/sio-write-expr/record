@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/sio-write-expr
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:32ec9d7078c80996d78880e54073a269c6a2ecea2205a63ef4fb16632f0e4e70 2427
 module meta meta.wasm sha256:426a9fd528b95652829a467aaba616350ff3cb1799e9b27070cfe044d41b81d5 1733 kind=0
-module fn fn.wasm sha256:68e7c9c70d46e3f70e0103fefdec1ee415dc50b0f68738eccdc3681b8e359e95 2378 kind=1 arity=68
+module fn fn.wasm sha256:4998932ac228384c5d03cda59a8dbdc12267d77a2a90cd0af05b92b01c0bf160 3105 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.vocab/sio-write-expr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ leaf fn 30 "vs.core/rt-lng-bits"
 leaf fn 31 "vs.core/num-add"
 leaf fn 32 "\x01unsigned-bit-shift-right"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

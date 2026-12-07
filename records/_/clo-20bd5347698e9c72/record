@@ -2,7 +2,7 @@ vs-record 1
 name clo-20bd5347698e9c72
 source vendor/eve/src/eve/mem.cljc
 span sha256:054272d00f84494eaa709c7fc9283d2e96e0af4922dd6a96e9db17d54de3fa35 296
-module clo-20bd5347698e9c72 clo-20bd5347698e9c72.wasm sha256:038250b69860cf0d9fda51b877ccc5a586bde66b2074a3c55fa17a3902ba2ad2 5628 kind=1 cid=clo-20bd5347698e9c72 capc=0 argc=3 arity=67
+module clo-20bd5347698e9c72 clo-20bd5347698e9c72.wasm sha256:3658438d84fd27b9408fb4f878e85bce39e9d2040029885e47c676937d9bf443 5632 kind=1 cid=clo-20bd5347698e9c72 capc=0 argc=3 arity=67
 leaf clo-20bd5347698e9c72 0 "vs.core/rt-scope-open-mark"
 leaf clo-20bd5347698e9c72 1 "eve.mem/IPlainStore"
 leaf clo-20bd5347698e9c72 2 "lookup-value"
@@ -74,4 +74,4 @@ leaf clo-20bd5347698e9c72 67 "vs.core/prog-h-throwable"
 leaf clo-20bd5347698e9c72 68 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

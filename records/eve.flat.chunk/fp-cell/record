@@ -3,7 +3,7 @@ name eve.flat.chunk/fp-cell
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:053a342a4aef083e37d099b03efd9866ed5fd5a6369c7c1b77ce299da1c80ea1 183
 order 1000000
-module fn fn.wasm sha256:e32614767f7c09de4c692037bed1a5906bdf29fa4ea9cde2b063b6d247ece87f 441 kind=1 arity=65
+module fn fn.wasm sha256:48d73d3e2a97d2bfeb8eb45872a9ff892e30b0f33eacea29897edd4b3cabbce7 445 kind=1 arity=65
 leaf fn 0 "vs.core/num-long"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

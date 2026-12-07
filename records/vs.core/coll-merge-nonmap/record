@@ -1,14 +1,14 @@
 vs-record 1
 name vs.core/coll-merge-nonmap
 source src/vs/core.vs
-span sha256:1e7a180c7f36c1c3573e2ca8b3b7dcbaa4be14a40244c16edb4b589143447140 3265
-module fn fn.wasm sha256:6baa223fecc423026241ddfc0b4e72fccb7951e4d101c20cfff94a6b48f9c151 8566 kind=1
+span sha256:388e9bfd43cd1353cc232855b9b5d815aadba96ce6f640a3e853b51861c4717b 3251
+module fn fn.wasm sha256:dc1eb0cc12d53978f462fd17ce447a77f4643794f7aae77796ff2082df4fe8d7 8568 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/num-double"
 leaf fn 4 "aget"
-leaf fn 5 "vs.core/eve-hamt-empty"
+leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "vs.core/map-entries-into"
 leaf fn 7 "vs.core/coll-node?"
 leaf fn 8 "vs.core/coll-lazy?"
@@ -40,4 +40,4 @@ leaf fn 33 "Don't know how to merge onto "
 inline vs.core/consish?
 inline vs.core/map-arg?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter 21d1e3af75ff95eede18b2c7e5665968b2127e299d7411eb95eae85dfb9c0d2d

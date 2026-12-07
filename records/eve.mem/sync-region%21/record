@@ -3,8 +3,8 @@ name eve.mem/sync-region!
 source vendor/eve/src/eve/mem.cljc
 span sha256:e8280373191b314f59fba0742e4b648044ea7e5ee8ccc457ec8f8209baeae97d 394
 module meta meta.wasm sha256:4bf4e14b8c9350b937b7335b8dcc50b3f5b3315e2b5dc4837bf1868c879e6147 1017 kind=0
-module fn fn.wasm sha256:1be563800cba5a08e49cf7c7aca8c90c18fabb56eb7c328196a4ad379ba2f0c7 3137 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4f11df324339cc3213596cf80a87c7543195a63b00f68bf429efc88d353202a2 3208 kind=1 arity=67
+module fn fn.wasm sha256:f92a2396590cbe6a863656d451fa634740da9689021e269a21a0b353fa8b4d71 3132 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:db6f018a23f277dd9b5cfbbfbfac9c908cf7d0f38af80a5dba49d93770a6e344 3203 kind=1 arity=67
 leaf meta 0 "eve.mem/sync-region!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,7 +61,7 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 leaf fn 37 "eve.mem/ISyncableRegion--vs-t--sync!"
-leaf fn 38 "vs.core/rt-ptab-call1"
+leaf fn 38 "vs.core/rt-ptc-call1"
 leaf fn.1 0 "vs.core/prog-h-vs-type"
 leaf fn.1 1 "map?"
 leaf fn.1 2 "map"
@@ -100,9 +100,9 @@ leaf fn.1 34 "some?"
 leaf fn.1 35 "default"
 leaf fn.1 36 "rest"
 leaf fn.1 37 "eve.mem/ISyncableRegion--vs-t--sync-range!"
-leaf fn.1 38 "vs.core/rt-ptab-call3"
+leaf fn.1 38 "vs.core/rt-ptc-call3"
 inline eve.mem/-sync!
 inline eve.mem/-sync-range!
 inline eve.mem/ISyncableRegion--vs-sat?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

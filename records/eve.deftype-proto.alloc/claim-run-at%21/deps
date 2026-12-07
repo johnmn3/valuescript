@@ -2,6 +2,7 @@ clojure.core/first
 clojure.core/list
 clojure.core/merge
 clojure.core/next
+clojure.core/nth
 clojure.core/seq
 clojure.core/with-meta
 conj
@@ -10,15 +11,18 @@ eve.deftype-proto.alloc/release-mask!
 eve.deftype-proto.alloc/run-mask
 eve.host/long
 eve.host/unsigned-bit-shift-right
+vs.core/char-count
 vs.core/num-add
 vs.core/num-dec
 vs.core/num-gt
 vs.core/num-inc
 vs.core/num-long
+vs.core/num-lt
 vs.core/num-mul
 vs.core/num-ushr
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-kvec?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn

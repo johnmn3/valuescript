@@ -3,7 +3,7 @@ name eve.flat-io/elem-at
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:ec2f6d3c3dbb227249b2b8e92925182a9538bbe5b8183d5e5ebe4226a5008e7b 356
 module meta meta.wasm sha256:f92ac992646e50552bc47132f088d058a0776038ea0e8129f22ff1e2bda9ad8e 828 kind=0
-module fn fn.wasm sha256:e89088fc555d63a5da67d02778dbb5c18ac578389575a4c6037d30cd70d76632 27733 kind=1 arity=68
+module fn fn.wasm sha256:df9c64a54f07a44444237689e851b3e0e156cc9fa226a6675b4398afa21c3329 30033 kind=1 arity=68
 leaf meta 0 "eve.flat-io/elem-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ inline eve.flat-io/u16
 inline eve.flat-io/u32
 inline eve.flat-io/u8
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

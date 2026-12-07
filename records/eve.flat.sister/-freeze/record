@@ -3,9 +3,8 @@ name eve.flat.sister/-freeze
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
 order 1000000
-module fn fn.wasm sha256:ddd374f0f33b2c2293856dd3df36eeeb430c13bd93f9fe9d22dd83cfb858f8c7 550 kind=1 arity=66
+module fn fn.wasm sha256:90d61e978898ca0cc2911ede00fe9fd8170c41567235a314c1ea9217d967426b 527 kind=1 arity=66
 leaf fn 0 "eve.flat.sister/IFreezeThaw--vs-t--freeze"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -3,7 +3,7 @@ name eve.array/retire!
 source vendor/eve/src/eve/array.cljc
 span sha256:145807a4ff11c82fa749362ef1249a2c7afc0f432dcd3db436b75b86359b241a 284
 module meta meta.wasm sha256:ce3e05033442ee9c3b37251e62eb40ad076df5130c3ed1787b6573498b2dc2e1 865 kind=0
-module fn fn.wasm sha256:315f1e8419f6de2d623fcce3abd60efe2f752e705e07f94384341eb32f55cc7f 1294 kind=1 arity=65
+module fn fn.wasm sha256:045a4598116233feddfe31510f0aab68d1a1724b64d15fdf20f2b9f833b982fd 1289 kind=1 arity=65
 leaf meta 0 "eve.array/retire!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,10 +21,10 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "some?"
-leaf fn 4 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "some?"
+leaf fn 3 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/num-not-equals"
 leaf fn 6 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 7 "number?"
@@ -39,4 +39,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

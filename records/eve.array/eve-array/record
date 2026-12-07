@@ -3,7 +3,7 @@ name eve.array/eve-array
 source vendor/eve/src/eve/array.cljc
 span sha256:bff3b333c11886265df780b3161243dbc6e66e7e11eb6935b030d8a0811443d1 1868
 module meta meta.wasm sha256:82c791c7c48fc707ce3ee564f2d08c176c727823682507ae551903df6e1b99e5 2044 kind=0
-module value value.wasm sha256:d65b371ad08b17d624378aab2329abf37ab09dd3f8ecbcf67d23a00c6509a9b2 471 kind=2
+module value value.wasm sha256:f11e9f40922725328101d9b4ae6996c7b378282106db1a8f383bf4ef0c6bac21 514 kind=2
 module meta.1 meta.1.wasm sha256:5baee91f6e72f1a057ff111208a4944a3b9ca0af4d73063c87fba2dad0c4ffbc 690 kind=0
 module fn fn.wasm sha256:0db8b9ae47d52be968641bcc177b8f1a2ac9c2a0709742562f412946413d331b 983 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:4d56c8ba6c67908c15038b3a83fec471155400d57d2291eb38c7e7f4e10b238f 1350 kind=1 arity=67
@@ -32,7 +32,9 @@ leaf meta 20 "zipmap"
 leaf meta 21 "merge"
 leaf meta 22 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.array/eve-array"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.array/eve-array"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -74,4 +76,4 @@ leaf fn.2 0 "vs.core/num-int"
 leaf fn.2 1 "eve.array/make-eve-array"
 inline eve.array/default-sio
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

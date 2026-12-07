@@ -43,7 +43,7 @@ Options:
                       (ESC _ vshost SP <json> ESC \\), every other byte passes to this process's stdout unchanged,
                       and answers and events return on the program's fd 0 as JSON lines. Served here: net (TCP
                       sockets this process owns), fetch (urllib in a worker thread), timer. VS_HOST=wasmtime and
-                      VS_HOST_OPS=net,fetch,timer are announced to the program. No terminal handling in this mode.
+                      VS_HOST_OPS=net,fetch,timer,random are announced to the program. No terminal handling in this mode.
                       A served program is long-lived, so wasmtime compiles it with Cranelift's inliner: the words
                       `vs-wasm-leg --inline-flags serve` prints (THE INLINER, vs/scripts/vs-wasm-leg --help: on;
                       VS_INLINING=0 turns it off).
@@ -650,7 +650,7 @@ class FrameCutter:
 class Bridge:
     """the host side of vs.host for a wasmtime child: ops in, answers out, sockets and timers in one selector"""
 
-    FAMILIES = ("net", "fetch", "timer")
+    FAMILIES = ("net", "fetch", "timer", "random")
 
     def __init__(self, child, write_out):
         self.child, self.write_out = child, write_out
@@ -884,6 +884,11 @@ class Bridge:
             except Exception as e:
                 self.post(rid, error="%s: %s" % (type(e).__name__, getattr(e, "reason", e)))
         threading.Thread(target=work, daemon=True).start()
+
+    # ── random ──
+    def op_random_bytes(self, rid, n):
+        """`random bytes n` (vs.host/random-hex): n bytes of the OS's CSPRNG as 2n lowercase hex digits"""
+        self.reply(rid, os.urandom(max(0, int(n or 0))).hex())
 
     # ── timer ──
     def op_timer_wait(self, rid, ms):

@@ -3,7 +3,7 @@ name eve.bin/pinned
 source vendor/eve/src/eve/bin.cljc
 span sha256:755e320094b6fbf65ac9b31437bf255de2ffe5db02728d250ca60f8a4edffa87 240
 module meta meta.wasm sha256:ad100fb3be70a6645e544b3ea1a4d317d7620783f2f6a3c1ffb5332d4c4d772b 964 kind=0
-module fn fn.wasm sha256:476dc60e76cc38f201a3d4aa04a13924495918b7ea3802654c1344908d36488b 1816 kind=1 arity=66
+module fn fn.wasm sha256:86c0063e345723077113bb921bf21b89584782731c1d60333fc291e0448b2fd9 1820 kind=1 arity=66
 leaf meta 0 "eve.bin/pinned"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 15 "vs.core/rt-struct-set-mut"
 inline eve.bin/Bin--vs-new
 inline eve.bin/slab-view?
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

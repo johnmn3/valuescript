@@ -3,9 +3,9 @@ name eve.flat.chunk/lookup-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:13bbd7f602f0743ea3816b5553875fdc0140bd7005645902d7b85ef442b54633 691
 module meta meta.wasm sha256:c5253e67e628d3ac6c042efcf37c3c8a911ddf4c3e7b8cfa1e0d6bb048427b1b 1225 kind=0
-module value value.wasm sha256:ffff6f4be39e527d7030dc5b2d2e2fdf9cd94043027c41de0d223bd78ed82eac 478 kind=2
+module value value.wasm sha256:148f95b4fa629e015efa10cbc1611eb45cc3e5c03108d145728f956295f7e248 521 kind=2
 module meta.1 meta.1.wasm sha256:c0120fb6e4ee43837eb1d46b3388b530067cea05cdbe5d3978ea4fc6d3d67bd6 704 kind=0
-module fn fn.wasm sha256:03b13ff7ed4a5e6deaf6615b463b2b4e290dab7a9e1cc976168ac812c5f0f1fd 26105 kind=1 arity=68
+module fn fn.wasm sha256:7c477a7571585a64989ad408c008190c6c43a8bafe88db7215184843e041d8f3 26145 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/lookup-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,7 +31,9 @@ leaf meta 21 "list"
 leaf meta 22 "merge"
 leaf meta 23 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/lookup-node"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/lookup-node"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -77,10 +79,10 @@ leaf fn 29 "vs.core/num-quot"
 leaf fn 30 "eve.flat.chunk/sym-cmp"
 leaf fn 31 "vs.core/num-neg?"
 leaf fn 32 "vs.core/num-pos?"
-leaf fn 33 "\x02:wide?"
-leaf fn 34 "vs.core/num-mul"
-leaf fn 35 "vs.core/num-long"
-leaf fn 36 "eve.flat.chunk/read-value"
+leaf fn 33 "eve.flat.chunk/read-value"
+leaf fn 34 "\x02:wide?"
+leaf fn 35 "vs.core/num-mul"
+leaf fn 36 "vs.core/num-long"
 leaf fn 37 "eve.flat.chunk/kmap-parts"
 leaf fn 38 "eve.flat.chunk/searchable-keys?"
 leaf fn 39 "eve.flat.chunk/elem-at"
@@ -92,4 +94,4 @@ inline eve.flat.chunk/shape-index
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

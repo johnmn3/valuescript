@@ -1,6 +1,8 @@
 ==
+clojure.core/conj!
 clojure.core/merge
-conj
+clojure.core/persistent!
+clojure.core/transient
 empty?
 eve.flat.chunk/CHUNK-TARGET
 eve.flat.chunk/byte-len
@@ -21,6 +23,5 @@ vs.core/num-sub
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
-vs.core/rt-supersede
 vs.core/rt-var-of-fn
 vs.macros/defn-core

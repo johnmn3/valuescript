@@ -3,7 +3,7 @@ name eve.guard/wrap
 source vendor/eve/src/eve/guard.clj
 span sha256:c8104966244caf5c8bad618133f7a65f7686364087aed2b3918de314f73c7fac 369
 module meta meta.wasm sha256:408bd1467bf2f43f066992bf52f5e67958f7335cdb966a9436c36ef92c0c65db 889 kind=0
-module value value.wasm sha256:ee9776baf1c79ec3d6e602b5764d5e53dbd35ca4f87152a79c969d50f7cc11b9 466 kind=2
+module value value.wasm sha256:4260315e872b1d31ce74801ea9dfc8a0e748335de8658a6f2a4b06ac86229e4b 509 kind=2
 module meta.1 meta.1.wasm sha256:ae5ebb3cad1a274dafc93376130467d91c09d51da64964a9bef7a4240ef3d24a 680 kind=0
 module fn fn.wasm sha256:00ef0acc7eba0e7b1a516da753d05a4ac855f45cdaed1fcd82dadf4fb1adeec0 3300 kind=1 arity=66
 leaf meta 0 "eve.guard/wrap"
@@ -24,7 +24,9 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.guard/wrap"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.guard/wrap"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -66,4 +68,4 @@ inline eve.guard/LazyColl--vs-new
 inline eve.guard/LazyMap--vs-new
 inline vs.interop/instance-of?
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

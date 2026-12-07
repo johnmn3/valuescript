@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/cljs-protocol?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:b2f6680c8a53ef4f7da6775e0ac59b4c7deee3084d9fbbe4092ca60a05fd704b 173
 module meta meta.wasm sha256:3472065429af1840a5d8efb354e7e3222d29bd36a12de8b9d4bbe81ea3186521 876 kind=0
-module fn fn.wasm sha256:86334410c9f3f3be3748168d943612b86574c2971fc96c98ded9f0da6bf208f3 914 kind=1 arity=65
+module fn fn.wasm sha256:aa5eaf9a97bd0a06f21e338b4f3a95e1dbcee47d228372f4488f9c3a738b3228 918 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/cljs-protocol?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "symbol"
 leaf fn 8 "contains?"
 inline eve.deftype-proto.vocab/strip-cljs-core
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

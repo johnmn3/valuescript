@@ -3,7 +3,7 @@ name eve.deftype-proto.sio/slab-type
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
 module meta meta.wasm sha256:2a7ee4b6b822e2c30c35f17dc764982ff13382767ecc661b8e98810350e84292 1273 kind=0
-module fn fn.wasm sha256:4382d755360bbc9e8c567fc2e01d42f37d7cc217f76fcc137cb5a4019981f35a 4380 kind=1 arity=66
+module fn fn.wasm sha256:b331146a5324f41b3ec7fe1563cdd3811d5f37fdfe9e4ba241ce7b3d4d7eeafa 4380 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.sio/slab-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,7 +45,7 @@ leaf fn 12 "vs.core/rt-kvmap-own"
 leaf fn 13 "clo-d2a15395fbc5e4d8"
 leaf fn 14 "map"
 leaf fn 15 "into"
-leaf fn 16 "clo-3af367ae952f81ad"
+leaf fn 16 "clo-6502a5a1cf641716"
 leaf fn 17 "some"
 leaf fn 18 "identity"
 leaf fn 19 "\x02:methods"
@@ -85,7 +85,7 @@ leaf fn 52 "\x01eve.deftype-proto.data\x00ISabpType"
 leaf fn 53 "\x01-sabp-type-key"
 leaf fn 54 "\x01_"
 leaf fn 55 "concat"
-leaf fn 56 "clo-cf8ebd88fad82564"
+leaf fn 56 "clo-0836891d2dff5609"
 leaf fn 57 "\x02:cached?"
 leaf fn 58 "filter"
 leaf fn 59 "mapv"
@@ -114,4 +114,4 @@ leaf fn 81 "-type-key"
 inline eve.deftype-proto.sio/clj-boilerplate
 inline eve.deftype-proto.sio/print-method-form
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

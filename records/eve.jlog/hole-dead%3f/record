@@ -3,7 +3,7 @@ name eve.jlog/hole-dead?
 source vendor/eve/src/eve/jlog.cljc
 span sha256:e985d66a57b6d9ff1922af1e3097bc3ad993b9bf8a22ad97d82b06a0949c346b 563
 module meta meta.wasm sha256:3fad51dd1ef8fafae21bc11e442c8fbf13bd6a82bfd50e5848320c6941228607 1106 kind=0
-module fn fn.wasm sha256:c3f236fce5c9d5f9518050b4119fd8fcb817c76bc7784f31af4ec55fa6d5cf0c 3514 kind=1 arity=69
+module fn fn.wasm sha256:8f1bb8ae13cccf109661c45c634ef0fcf10808e826949c2e1d3f9797a02a65a9 3509 kind=1 arity=69
 leaf meta 0 "eve.jlog/hole-dead?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,7 +39,7 @@ leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "eve.mem/IMemRegion--vs-t--load-i32"
-leaf fn 14 "vs.core/rt-ptab-call2"
+leaf fn 14 "vs.core/rt-ptc-call2"
 leaf fn 15 "=="
 leaf fn 16 "System/currentTimeMillis"
 leaf fn 17 "vs.core/num-sub"
@@ -48,4 +48,4 @@ inline eve.jlog/sowner-off
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

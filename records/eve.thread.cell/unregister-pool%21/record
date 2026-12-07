@@ -3,7 +3,7 @@ name eve.thread.cell/unregister-pool!
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:9704228d2c838e6bf6250698b96cd3a70fbfb6d20ae8b7c7b3eafb077bd8403b 67
 module meta meta.wasm sha256:9c490f108f90e237b24a5c5a7be7880e11043a0c633b195235929329d64d6ed4 739 kind=0
-module fn fn.wasm sha256:886ce1ee2a69de08a324221547d056378c76dd1bede7ed88c735e6d1f66dff39 718 kind=1 arity=65
+module fn fn.wasm sha256:69872d5cfc472a53b2ac10d6b2296a94ec450572dd2ad1faf8408351ddca9ddf 713 kind=1 arity=65
 leaf meta 0 "eve.thread.cell/unregister-pool!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf fn 3 "eve.thread.cell/pools"
 leaf fn 4 "lookup-value"
 leaf fn 5 "dissoc"
 leaf fn 6 "eve.thread.cell/IPoolEngine--vs-t--pool-name"
-leaf fn 7 "vs.core/rt-ptab-call1"
+leaf fn 7 "vs.core/rt-ptc-call1"
 leaf fn 8 "vs.core/prog-h-state-swap-stmt3"
 inline eve.thread.cell/-pool-name
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

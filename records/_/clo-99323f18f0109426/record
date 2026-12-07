@@ -2,7 +2,7 @@ vs-record 1
 name clo-99323f18f0109426
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
-module clo-99323f18f0109426 clo-99323f18f0109426.wasm sha256:f1fb775891c8d68405726ce750a19bfe3e0bf34fdf2dd3d9428c4c6372a30543 5575 kind=1 cid=clo-99323f18f0109426 capc=0 argc=1 arity=65
+module clo-99323f18f0109426 clo-99323f18f0109426.wasm sha256:c39ca5136570965e8d70ccb6c55b75df0de83dcd31fb26f56a0baca8d57b8deb 5579 kind=1 cid=clo-99323f18f0109426 capc=0 argc=1 arity=65
 leaf clo-99323f18f0109426 0 "vs.core/rt-scope-open-mark"
 leaf clo-99323f18f0109426 1 "eve.flat.sister/IFreezeThaw"
 leaf clo-99323f18f0109426 2 "lookup-value"
@@ -74,4 +74,4 @@ leaf clo-99323f18f0109426 67 "vs.core/prog-h-throwable"
 leaf clo-99323f18f0109426 68 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

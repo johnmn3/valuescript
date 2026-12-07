@@ -1,6 +1,8 @@
 ==
+clojure.core/conj!
 clojure.core/merge
-conj
+clojure.core/persistent!
+clojure.core/transient
 eve.retire/NIL
 eve.slab-io/read-i32
 list

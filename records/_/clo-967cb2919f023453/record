@@ -2,12 +2,11 @@ vs-record 1
 name clo-967cb2919f023453
 source vendor/eve/src/eve/rseq.cljc
 span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
-module clo-967cb2919f023453 clo-967cb2919f023453.wasm sha256:b654e5116a5fd7593754f496ecfef99dce87b76d2b1550f5c13a2ff7cd673d57 849 kind=1 cid=clo-967cb2919f023453 capc=0 argc=2 arity=66
+module clo-967cb2919f023453 clo-967cb2919f023453.wasm sha256:2a85879c1e1c911c07a52da64330f070d114fa859b9727aae49dfec4bd1e3c03 826 kind=1 cid=clo-967cb2919f023453 capc=0 argc=2 arity=66
 leaf clo-967cb2919f023453 0 "eve.core/ISeqable--vs-t--seq"
-leaf clo-967cb2919f023453 1 "lookup-value"
-leaf clo-967cb2919f023453 2 "vs.core/rt-ptab-call1"
-leaf clo-967cb2919f023453 3 "seq?"
-leaf clo-967cb2919f023453 4 "eve.core/host-seq"
-leaf clo-967cb2919f023453 5 "cons"
+leaf clo-967cb2919f023453 1 "vs.core/rt-ptc-call1"
+leaf clo-967cb2919f023453 2 "seq?"
+leaf clo-967cb2919f023453 3 "eve.core/host-seq"
+leaf clo-967cb2919f023453 4 "cons"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

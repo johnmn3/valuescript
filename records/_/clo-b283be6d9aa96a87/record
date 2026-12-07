@@ -1,0 +1,29 @@
+vs-record 1
+name clo-b283be6d9aa96a87
+source vendor/eve/src/eve/guard.clj
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+module clo-b283be6d9aa96a87 clo-b283be6d9aa96a87.wasm sha256:04595438004de50c560785cede91dc06453c8a64cd55fe5b15bbdb1f92c3912c 1973 kind=1 cid=clo-b283be6d9aa96a87 capc=0 argc=2 arity=66
+leaf clo-b283be6d9aa96a87 0 "\x02:v"
+leaf clo-b283be6d9aa96a87 1 "vs.core/prog-h-raw-get"
+leaf clo-b283be6d9aa96a87 2 "\x02:cell"
+leaf clo-b283be6d9aa96a87 3 "\x02:vs-lay--536323654"
+leaf clo-b283be6d9aa96a87 4 "vs.core/rt-slot-ref"
+leaf clo-b283be6d9aa96a87 5 "\x02:open?"
+leaf clo-b283be6d9aa96a87 6 "vs.core/rt-field"
+leaf clo-b283be6d9aa96a87 7 "deref"
+leaf clo-b283be6d9aa96a87 8 "\x02:parent"
+leaf clo-b283be6d9aa96a87 9 "eve.guard: lazy eve value used after its guard extent closed (materialize it inside the extent)"
+leaf clo-b283be6d9aa96a87 10 "\x02:eve.guard/closed"
+leaf clo-b283be6d9aa96a87 11 "zipmap"
+leaf clo-b283be6d9aa96a87 12 "ex-info"
+leaf clo-b283be6d9aa96a87 13 "throw-error"
+leaf clo-b283be6d9aa96a87 14 "entryAt"
+leaf clo-b283be6d9aa96a87 15 "vs.interop/invoke"
+leaf clo-b283be6d9aa96a87 16 "clojure.lang.MapEntry"
+leaf clo-b283be6d9aa96a87 17 "key"
+leaf clo-b283be6d9aa96a87 18 "eve.guard/wrap"
+leaf clo-b283be6d9aa96a87 19 "lookup-value"
+leaf clo-b283be6d9aa96a87 20 "val"
+leaf clo-b283be6d9aa96a87 21 "vs.interop/construct"
+layout value collection
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

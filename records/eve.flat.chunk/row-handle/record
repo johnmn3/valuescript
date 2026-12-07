@@ -3,9 +3,9 @@ name eve.flat.chunk/row-handle
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5721403ea888fd048e9cd19cce8dea70c8f8bd26888c1061cb954a8a7cb919a7 610
 module meta meta.wasm sha256:e744aebe2795e777c403b45f7624f22aafacd03d3d4778340d21bb8c2c36dfdd 1197 kind=0
-module value value.wasm sha256:bee98c50bac1da679a81bf8168b90a7f83ca178bb5c03345693b0da59895df6b 477 kind=2
+module value value.wasm sha256:62bc5bef81fa4a0be3a516e300646bffec8701ed16faed8eb019fa59b081e9e1 520 kind=2
 module meta.1 meta.1.wasm sha256:edf6e1be3dda6cb2cbc000bd81859cf9502f2f7e814483bfdc9659bd4c18555e 702 kind=0
-module fn fn.wasm sha256:061f2da31d0735308f918c149606176c11ff2c0efc3d99042b4dd9bfa6d1d137 5048 kind=1 arity=67
+module fn fn.wasm sha256:4025d9131062a8b53d9e6c527be4351f3da75672a9edc0738202710e389051bd 5151 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/row-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,7 +29,9 @@ leaf meta 19 "list"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/row-handle"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/row-handle"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -70,9 +72,10 @@ leaf fn 24 "\x02:vs-lay--1724047067"
 leaf fn 25 "vs.core/rt-struct-alloc-t"
 leaf fn 26 "vs.core/rt-struct-set-mut"
 leaf fn 27 "eve.flat.chunk/->FlatRow"
-leaf fn 28 "vs.core/num-long"
+leaf fn 28 "apply"
+leaf fn 29 "vs.core/num-long"
 inline eve.flat.chunk/->RowSource
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/sister-factory
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

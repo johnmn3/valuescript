@@ -1,0 +1,54 @@
+vs-record 1
+name vs.analyzer/ua-block
+source src/vs/analyzer.vs
+span sha256:4657a3cd8f0aeb8a3b8327eea5c39d73908357384c846c709a5071f478a3c01f 5367
+module fn fn.wasm sha256:d22518dd19138bcc294505f87400a1c651d3fb4a6bcf6ba466a67f7565555b37 13878 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "js-length"
+leaf fn 2 "vs.analyzer/form-mentions?"
+leaf fn 3 "form-count"
+leaf fn 4 "greater-than"
+leaf fn 5 "values-equal"
+leaf fn 6 "vswap!"
+leaf fn 7 "vreset!"
+leaf fn 8 "swap!"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.analyzer/ua-vols"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "vs.analyzer/ua-read"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "vs.analyzer/make-list"
+leaf fn 18 "vs.analyzer/ua-block"
+leaf fn 19 "vs.analyzer/ua-rebind"
+leaf fn 20 "do"
+leaf fn 21 "when"
+leaf fn 22 "vs.analyzer/accumulator-5"
+leaf fn 23 "vs.analyzer/make-vector"
+leaf fn 24 "vs.analyzer/ua-cond"
+leaf fn 25 "when-not"
+leaf fn 26 "if"
+leaf fn 27 "if-not"
+leaf fn 28 "doseq"
+leaf fn 29 "dotimes"
+leaf fn 30 "vs.analyzer/ua-writes?"
+leaf fn 31 "vs.analyzer/accumulator-2"
+leaf fn 32 "vs.analyzer/accumulator-3"
+leaf fn 33 "vs.analyzer/reader-symbol"
+leaf fn 34 "vs.analyzer/ua-loop"
+leaf fn 35 "let"
+leaf fn 36 "vs.analyzer/ua-bad"
+leaf fn 37 "vs.analyzer/esc-syms-in"
+inline vs.analyzer/esc-even?
+inline vs.analyzer/ua-do2
+inline vs.analyzer/ua-hn
+inline vs.analyzer/ua-mentions?
+inline vs.analyzer/ua-mods
+inline vs.analyzer/ua-names-has?
+inline vs.analyzer/ua-sym
+inline vs.analyzer/ua-tracked
+inline vs.analyzer/ua-vols-now
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

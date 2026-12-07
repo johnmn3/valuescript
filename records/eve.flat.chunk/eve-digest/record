@@ -3,7 +3,7 @@ name eve.flat.chunk/eve-digest
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8e56f0c02ab3d67d3b3bb62e6cfafd4525f431d43b9bb3faa5049331c8f84a0e 250
 module meta meta.wasm sha256:ca7067af1eb024a5ee0ba83b7d08dd27dc8b7646625b533b704adaac69cbf3ee 841 kind=0
-module value value.wasm sha256:52e5983824b8305d327b3c9acbf457854fc2a627c7ab579f5edd6e1432c61dbb 477 kind=2
+module value value.wasm sha256:0d8cc294b83b328c771ed67ecd654877f7c9b0ee82bf3e47c97e3c0c96c2af2b 520 kind=2
 module meta.1 meta.1.wasm sha256:94244086e06b6b6bb7be6b3510cf0ef7039d2ce5eee333bedfb982ae5d4d5922 702 kind=0
 module fn fn.wasm sha256:154ce67a65639db1dd7dc0b91cb553c057a4aca7ab84eb83e3c54e9bfa8981f3 595 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/eve-digest"
@@ -23,7 +23,9 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/eve-digest"
-leaf value 1 "vs.core/rt-def-set!"
+leaf value 1 "vs.core/rt-var-of-fn"
+leaf value 2 "vs.core/rt-var-root"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/eve-digest"
 leaf meta.1 1 "vs.core/rt-var-of-fn"
 leaf meta.1 2 "\x02:ns"
@@ -40,4 +42,4 @@ leaf fn 0 "clo-7f6d754bcf305f7e"
 leaf fn 1 "clo-e05a8dec63968c1f"
 leaf fn 2 "try-runtime"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

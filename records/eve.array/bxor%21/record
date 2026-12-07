@@ -3,7 +3,7 @@ name eve.array/bxor!
 source vendor/eve/src/eve/array.cljc
 span sha256:f3b6cb6ebf26cb0f6d254c465fd9ee43b16864b1028b3aed8d1394f5a8c3f1db 241
 module meta meta.wasm sha256:30f2f24799fca74388e97615825def5cd44713a208a9decd374efe203d7bbdfa 884 kind=0
-module fn fn.wasm sha256:f5a96d1c3d8e486d680a0df4c04ff9d8b28d82bc69bccda6722e2f781ede2816 1600 kind=1 arity=67
+module fn fn.wasm sha256:a6c9bc674644793f2c7eaa69bdc0cca7ec09debfe4bb667a176e60e5b34d5547 1590 kind=1 arity=67
 leaf meta 0 "eve.array/bxor!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,9 +23,9 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 1 "vs.core/rt-ptc-call1"
+leaf fn 2 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-not-equals"
 leaf fn 5 "bxor!"
 leaf fn 6 " only supported on :int32 arrays"
@@ -45,9 +45,9 @@ leaf fn 19 "vs.interop/java-str"
 leaf fn 20 "\x02:eve/index-out-of-bounds"
 leaf fn 21 "clo-867bf12041e6a436"
 leaf fn 22 "eve.array/IEveArray--vs-t--update-elem!"
-leaf fn 23 "vs.core/rt-ptab-call3"
+leaf fn 23 "vs.core/rt-ptc-call3"
 inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-int32!
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

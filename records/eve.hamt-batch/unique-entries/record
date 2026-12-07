@@ -2,32 +2,21 @@ vs-record 1
 name eve.hamt-batch/unique-entries
 source vendor/eve/src/eve/hamt_batch.cljc
 span sha256:ac53c5e991cfae8637ab43051d35cdf7d75321da4142acc647768b582ba31636 713
-module meta meta.wasm sha256:90a26017663daa7aa8240e44e94014b88026b652091071e311d67dae4fbcd709 866 kind=0
-module fn fn.wasm sha256:49f85efea600e55e52875f079c813453dd99d47e27402ccc9dc53c3682179ef1 726 kind=1 arity=65
-leaf meta 0 "eve.hamt-batch/unique-entries"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.hamt-batch"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01unique-entries"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Byte equality, not host value equality. Retain the last payload for a key."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01entries"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-788558c4b93b0ef2"
+order 1000000
+module fn fn.wasm sha256:c8eb9de4ba7e1ce3e4d4ecf574eed04ccd9021f56c1103fcbcbc6ca5b2b5b241 979 kind=1 arity=65
+leaf fn 0 "clo-fa34557532a174eb"
 leaf fn 1 "mapcat"
-leaf fn 2 "identity"
-leaf fn 3 "first"
-leaf fn 4 "lookup-value"
-leaf fn 5 "\x02:vs.fold/none"
-leaf fn 6 "clo-7b015a01799b4884"
-leaf fn 7 "vs.core/prog-h-c9-site"
-leaf fn 8 "into"
+leaf fn 2 "group-by"
+leaf fn 3 "vs.core/rt-var-of"
+leaf fn 4 "deref"
+leaf fn 5 "eve.hamt-batch/group-by__zhcap"
+leaf fn 6 "lookup-value"
+leaf fn 7 "identical?"
+leaf fn 8 "identity"
+leaf fn 9 "first"
+leaf fn 10 "\x02:vs.fold/none"
+leaf fn 11 "clo-7b015a01799b4884"
+leaf fn 12 "vs.core/prog-h-c9-site"
+leaf fn 13 "into"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

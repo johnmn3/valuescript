@@ -77,6 +77,12 @@
 
 (defn- sw-round [mode i]
   (let [x (vector i (inc i))]
+    ;; the run counter restarts each round, so it stays in the constant table (0..4095). MEASURED 2026-12-06 (kland pair,
+    ;; kcas_probe7): counting up, it passed 4096 in the fourth row, and every value of 4096..65535 is boxed ONCE into
+    ;; program_runtime.vs's wide table ($bc_wide, permanent by design, at most 62,464 boxes a run) — live grew 2,007
+    ;; class-3 blocks over 2,000 rounds counting from 4096 and from 10000, 7 over the same 2,000 rounds again, 7 from 0
+    ;; and from 70000 (past the table): the row's red 4,005 was the table filling, two values a round, not a displaced value
+    (reset! sw-runs 0)
     (reset! sw-a x)
     (reset! sw-arm mode)
     [(swap! sw-a sw-f) x]))

@@ -3,7 +3,7 @@ name eve.digest/latched?
 source vendor/eve/src/eve/digest.cljc
 span sha256:6a39a1b84abdf93aa7517d37c9616d5ff5451584e90a905ced1104263ec162fb 94
 module meta meta.wasm sha256:e1770cf9df1fda6820052998dd2122ec52038500c88aab9ba5713dc743281617 812 kind=0
-module fn fn.wasm sha256:7381d9a189e87ccb1c41fac879343df124d2296baf57c030729d9cce30321ef0 3994 kind=1 arity=67
+module fn fn.wasm sha256:1756290a33659358e220ca20f779a504889be0925878dd6236c321d5e3a38be7 3998 kind=1 arity=67
 leaf meta 0 "eve.digest/latched?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 8 "mmap/load-i32"
 leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
 inline eve.slab-io/read-i32
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

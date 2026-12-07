@@ -3,7 +3,7 @@ name eve.thread.future/deliver
 source vendor/eve/src/eve/thread/future.cljc
 span sha256:9e18a64caad7b4eb65efa4d3bba03f36b83c82fae046deddf1a0a20192252102 148
 module meta meta.wasm sha256:d74ffa756344e546f842d794b6506c5ee92983683a47dcffe8a02a37f2f138ff 886 kind=0
-module fn fn.wasm sha256:d64d3eb96cec24316a27e2a5de4fc4195c1ff08ae32fd29f57ea00aa1313a3e0 655 kind=1 arity=66
+module fn fn.wasm sha256:5aac96ccd166843595d35314c183a4257121589ef4ae47fdb1c53f1836757a09 632 kind=1 arity=66
 leaf meta 0 "eve.thread.future/deliver"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -22,8 +22,7 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.future/IFuture--vs-t--deliver!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call2"
+leaf fn 1 "vs.core/rt-ptc-call2"
 inline eve.thread.future/-deliver!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

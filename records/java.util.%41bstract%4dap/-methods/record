@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-methods
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-module value value.wasm sha256:837d0487788ac066657e0c26b2f7a72cf393cd5c87234f80b5b5a5b0dbc9192d 2437 kind=2
+module value value.wasm sha256:e4f383adeff8382a833082056605ea9f9fb1dfd61e98eb49c0c404bd4cb0f333 2437 kind=2
 leaf value 0 "java.util.AbstractMap/-methods"
 leaf value 1 "size"
 leaf value 2 "clo-24a3c0f64b39f142"
@@ -19,7 +19,7 @@ leaf value 12 "clo-6f7f506f45c87b30"
 leaf value 13 "put"
 leaf value 14 "clo-dc35df06178b923c"
 leaf value 15 "putAll"
-leaf value 16 "clo-b1b9ed981e1c9645"
+leaf value 16 "clo-0f483dafa29bb436"
 leaf value 17 "putIfAbsent"
 leaf value 18 "clo-fa23c08f92c1a3d2"
 leaf value 19 "remove"
@@ -39,7 +39,7 @@ leaf value 32 "clo-127df2b20ec1b6e7"
 leaf value 33 "entrySet"
 leaf value 34 "clo-9451ad8fc1cf1ff1"
 leaf value 35 "forEach"
-leaf value 36 "clo-76555fd5b8b23e31"
+leaf value 36 "clo-c3f32c000c1958e1"
 leaf value 37 "compute"
 leaf value 38 "clo-5accf5d4e155836c"
 leaf value 39 "computeIfAbsent"
@@ -49,7 +49,7 @@ leaf value 42 "clo-09153188b9414b8b"
 leaf value 43 "merge"
 leaf value 44 "clo-fe6dff1516445f07"
 leaf value 45 "replaceAll"
-leaf value 46 "clo-b46099ef5feb8925"
+leaf value 46 "clo-592e7b6f95b67bd1"
 leaf value 47 "equals"
 leaf value 48 "clo-7ac41007685437bf"
 leaf value 49 "hashCode"
@@ -75,4 +75,4 @@ inline java.util.AbstractMap/-update!
 inline vs.interop/new-object
 inline vs.interop/throw!
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25 cutoff=1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

@@ -2,7 +2,7 @@ vs-record 1
 name clo-3a6506ef1ac04674
 source vendor/eve/src/eve/guard.clj
 span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
-module clo-3a6506ef1ac04674 clo-3a6506ef1ac04674.wasm sha256:a34212261323917f5e1eea8c9f26b56acdfaba4e7236664fac8fb19b4deebb63 2000 kind=1 cid=clo-3a6506ef1ac04674 capc=0 argc=1 arity=65
+module clo-3a6506ef1ac04674 clo-3a6506ef1ac04674.wasm sha256:99e2c9bcf4d41f826733bd6fd91000c60e5acd8ea87d25e204b4518cd55baab0 1977 kind=1 cid=clo-3a6506ef1ac04674 capc=0 argc=1 arity=65
 leaf clo-3a6506ef1ac04674 0 "\x02:vs-lay--1183633495"
 leaf clo-3a6506ef1ac04674 1 "vs.core/rt-slot-ref"
 leaf clo-3a6506ef1ac04674 2 "\x02:v"
@@ -18,7 +18,6 @@ leaf clo-3a6506ef1ac04674 11 "zipmap"
 leaf clo-3a6506ef1ac04674 12 "ex-info"
 leaf clo-3a6506ef1ac04674 13 "throw-error"
 leaf clo-3a6506ef1ac04674 14 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf clo-3a6506ef1ac04674 15 "lookup-value"
-leaf clo-3a6506ef1ac04674 16 "vs.core/rt-ptab-call1"
+leaf clo-3a6506ef1ac04674 15 "vs.core/rt-ptc-call1"
 layout value collection
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b
+minter 1ae229b7a3f7fdfa85604634cc363d6dad37ba3637b77a08d9471248a40c0a4f

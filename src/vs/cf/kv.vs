@@ -63,8 +63,8 @@
              (if (= "json" (-opt opts "type" "text")) (when t (json/read-str t)) t)))
    "getJson" (fn [key] (let [t (host/kv-get binding-name key)] (when t (json/read-str t))))
    "getWithMetadata" (fn [key]
-                       (let [t (host/kv-get binding-name key)]
-                         {":value" t ":metadata" nil}))
+                       (let [r (host/kv-get-with-metadata binding-name key)]
+                         {":value" (get r "value") ":metadata" (get r "metadata")}))
    "put" (fn [key value opts]
            (host/kv-put-opts binding-name key
                              (if (or (map? value) (vector? value) (seq? value)) (json/write-str value) (str value))
