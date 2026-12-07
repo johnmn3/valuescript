@@ -17,17 +17,17 @@
  * defines after the common ones); bin/vs fetches it with the gh login or GH_TOKEN of an account that can read the
  * mirror. The .zst is one part, the .gz two. */
 #define ENGINE_PREBUILT_PIN_REPO "SeniorCareMarket/valuescript"
-#define ENGINE_PREBUILT_PIN_COMMIT "530d3c307bd4941414e6fee217e0dd7ab5cd56a6"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/530d3c307bd4941414e6fee217e0dd7ab5cd56a6"
+#define ENGINE_PREBUILT_PIN_COMMIT "8b7eb50746c7d8fed6b147a9dfe97974fc20a69e"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/8b7eb50746c7d8fed6b147a9dfe97974fc20a69e"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "61209eeca1fc792bfea3d436b7dd5c059a6e1201fadcacaebc8e403aaf984309"
+#define ENGINE_PREBUILT_ZST_SHA256 "183016e505e30feb5c0b6c19826de4bd684553259545474256b16266deb4e472"
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "a395303eb3be7cdd327cfdf0006fc5e90e3b10eb5015dfdc95c7497fd0ebef4b"
+#define ENGINE_PREBUILT_GZ_SHA256 "cfb5ea758edc02f1900caababbbf00b4f40ac4f31492ccdccd94599a1843a003"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "511820fae1f09d63a6247e5a4cb769cfc6b2018736c401f494efc5c516eb1ae8" /* raw tar 710,757,888 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "c12b97c75903830e"
+#define ENGINE_PREBUILT_SHA256 "0ef7c366d12e16c6e717425d30c6fc4bbf7f367aeaaadd1280247258b14e9d8b" /* raw tar 710,757,888 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "2a754c2cd6c0cdaa"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -67,17 +67,17 @@
  * 2026-12-07 2:11-3:11 AM ET (3590 s, cache carried from the 972a549652 attempt); one GAP (inspect not packed).
  * johnmn3/valuescript coord/engine-native-linux 7f758b0a97e, on top of 8ce00779c3d (key 0c04ddf21880304f). The .zst
  * is two parts, the .gz three; both joined digests re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "aa112f11a446ccf51358c14aa7304683572f8e2a"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/aa112f11a446ccf51358c14aa7304683572f8e2a"
+#define ENGINE_PREBUILT_PIN_COMMIT "ce644e883d1b55f9d259f568cc1a04723ff67e51"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/ce644e883d1b55f9d259f568cc1a04723ff67e51"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "5a3063d652c1d720003cf53ab58303464144049b7c806b1573e436adeb95322e"
+#define ENGINE_PREBUILT_ZST_SHA256 "70af0897c4df8368b4ab2536f2565e87d358b843a9e15533878642f8284a1bd5"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "513dd67ab146557fe50a24bee40e2191ba38f6f25bad75a5a15b1eb77bcfac2e"
+#define ENGINE_PREBUILT_GZ_SHA256 "8bca8aa9e29e5d6cbb17da43e6597391de0560f3c66dc4b746df31a686801b2e"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "21bae7853811e561d5b1f3550d1e84a9d891ede07984bdc27e44605a08ef9460" /* raw tar 804,065,280 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "c12b97c75903830e"
+#define ENGINE_PREBUILT_SHA256 "86ac647f4598fed3b267e30c35b807d3ea2b5a6c8d6937d53dad4cd1ac4323db" /* raw tar 799,979,520 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "2a754c2cd6c0cdaa"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
