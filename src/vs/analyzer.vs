@@ -3331,6 +3331,39 @@
 ;; runtime-object registry (`$.defprotocol` / `$.deftype` /
 ;; `$.extend_type`). A bad-shape form returns nil → the canonical error.
 
+;; THE VIEW'S METHODS, the two registries (the pass is below THE VIEW, IN FLIGHT; view-types' pattern: a list form in an
+;; atom, the newest last): view-protos — (protocol namespace [method names]) for every defprotocol this compile has
+;; analyzed; view-methods — (type namespace (method entries)) for every deftype / defrecord, and an entry with none for
+;; a type an extend-type has since named (its inline method may have been replaced).
+(def view-protos (atom nil))
+(def view-methods (atom nil))
+(defn rvm-note! [reg e]
+  (let [cur (deref reg)
+        a0 (if (nil? cur) (reader-accum-new) (mx-acc-from cur 0 (form-count cur)))]
+    (reset! reg (make-list (reader-accum-push a0 e)))
+    nil))
+;; the newest entry of reg for (nm, nsn): its third element — else nil
+(defn rvm-find [reg nm nsn]
+  (let [cur (deref reg)]
+    (if (nil? cur)
+      nil
+      (loop [i (- (form-count cur) 1)]
+        (if (< i 0)
+          nil
+          (let [e (form-nth cur i)]
+            (if (if (= (form-nth e 0) nm) (= (form-nth e 1) nsn) false) (form-nth e 2) (recur (- i 1)))))))))
+;; a defprotocol form's method names, in order (a vector form of strings)
+(defn rvm-proto-names [form]
+  (let [n (form-count form)]
+    (make-vector (loop [i 2 a (reader-accum-new)]
+                   (if (< i n)
+                     (let [x (form-nth form i)]
+                       (recur (+ i 1)
+                              (if (if (form-list? x) (if (> (form-count x) 0) (reader-symbol? (form-nth x 0)) false) false)
+                                (reader-accum-push a (reader-symbol-name (form-nth x 0)))
+                                a)))
+                     a)))))
+
 (defn vs-defprotocol [form scope ns opts]
   ;; the native lowering (macros.vs expand-defprotocol-leg) — an atom
   ;; registry and one dispatch defn per method, analyzed as ordinary
@@ -3340,6 +3373,7 @@
     (if (not (reader-symbol? name-sym))
       nil
       (let [proto-name (reader-symbol-name name-sym)]
+        (rvm-note! view-protos (make-list (accumulator-3 proto-name (vs.analyzer-scope/nsc-name ns) (rvm-proto-names form))))
         (vs-analyze (vs.macros/expand-defprotocol-leg (str (vs.analyzer-scope/nsc-name ns) "/" proto-name) proto-name form)
                     scope ns opts)))))
 
@@ -3613,6 +3647,8 @@
               (rv-usym? h)
               (let [hn (reader-symbol-name h)]
                 (cond
+                  ;; THE VIEW'S METHODS: (m r a …) of an inline method the view serves is a call of its local fn
+                  (>= (rvm-hit f h r names scope ns) 0) (make-list (rvm-call f (rvm-hit f h r names scope ns) r names temps scope ns))
                   (= hn r) f
                   (local-head? hn scope) (make-list (rv-sub-from f 1 r names temps scope ns))
                   (if (or (= hn "let") (= hn "loop")) (if (> n 1) (if (form-vector? (form-nth f 1)) (= 0 (bit-and (form-count (form-nth f 1)) 1)) false) false) false)
@@ -3650,9 +3686,14 @@
             n (form-count form)
             inner0 (make-list (loop [i 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "let")) rest-bv)]
                                 (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth form i))) a)))
-            inner (rv-sub-let inner0 r names temps scope ns)
+            ;; THE VIEW'S METHODS: the type's inline methods this let serves — their keys after the fields' names, their
+            ;; locals after the fields' — and, bound after the fields, the fn of each one the body still calls
+            ms (rvm-usable (rvm-find view-methods (rvm-tname cf (js-nth c 1)) (vs.analyzer-scope/nsc-name ns)) names scope bv j inner0)
+            names2 (rvm-ext names ms nil)
+            temps2 (rvm-ext temps ms r)
+            inner (rv-sub-let inner0 r names2 temps2 scope ns)
             pre (loop [i 0 a (reader-accum-new)] (if (< i j) (recur (+ i 1) (reader-accum-push a (form-nth bv i))) a))
-            b1 (rv-binds pre temps cf (js-nth c 1))
+            b1 (rvm-binds (rv-binds pre temps cf (js-nth c 1)) ms names temps temps2 inner)
             ;; r itself, built from the locals, only where something still names it
             b2 (if (rv-any-mentions? inner 1 r)
                  (reader-accum-push (reader-accum-push b1 rs)
@@ -3673,6 +3714,182 @@
           nil)
         (rv-direct-form form scope ns))
       nil)))
+;; ── THE VIEW'S METHODS (P, 2026-12-07) ────────────────────────────────────────────────────────────────────────────
+;; A value of a view type built in the frame is its fields, as locals (above) — and a protocol method called on it is
+;; the type's own inline method, known where the value is built: `(let [t (T. e …)] … (m t a …) …)` calls a local fn
+;; holding that method's body over the fields' locals, `(fn [p …] (let [f vw--t--f …] body …))`, bound once after them;
+;; t itself is not built for the call. Served: a method spec `(m [this p …] body …)` the deftype / defrecord form
+;; writes under a protocol of ITS namespace that declares m — the only protocol of the namespace that does — every
+;; param a plain name, none `&`, `this` not read by the body, no recur and no set! in it; called by its bare name with
+;; exactly its arguments, in a position THE VIEW, IN FLIGHT reads (rv-sub). Kept as the dispatching call: a name the
+;; body leaves free that a local of the caller (or an earlier binding of the let) takes — the body would capture it; a
+;; method name mentioned anywhere under the let but as a call's head (a binder could take it); a type an extend-type
+;; has named since (VS lets it replace the inline method; Clojure refuses that extend). The method is the one the form
+;; wrote: an instance of the type never dispatches elsewhere on the JVM, and a compiled caller keeps the type it was
+;; compiled against there too. In a user namespace only (rv-form's door). MEASURED before (main 8062c6b678, native,
+;; n 100000): protocol-mono 319.8 ns a call (JVM 3.1) — the P2 call-site cache, the method's closure over boxed
+;; ints and a scope close an iteration; closure-call, the shape this lowers to, 0.45 ns.
+(defn rvm-param? [params nm]
+  (let [n (form-count params)]
+    (loop [i 0] (if (< i n) (if (= (reader-symbol-name (form-nth params i)) nm) true (recur (+ i 1))) false))))
+;; is m a method of how many protocols of namespace nsn (each by its newest definition)
+(defn rvm-proto-count [m nsn]
+  (let [cur (deref view-protos)]
+    (if (nil? cur)
+      0
+      (let [n (form-count cur)]
+        (loop [i 0 c 0]
+          (if (< i n)
+            (let [e (form-nth cur i)
+                  newer (loop [q (+ i 1)]
+                          (if (< q n)
+                            (let [x (form-nth cur q)]
+                              (if (if (= (form-nth x 0) (form-nth e 0)) (= (form-nth x 1) (form-nth e 1)) false) true (recur (+ q 1))))
+                            false))]
+              (recur (+ i 1) (if (if (= (form-nth e 1) nsn) (if newer false (>= (rv-index (form-nth e 2) m) 0)) false) (+ c 1) c)))
+            c))))))
+;; one method spec x written under protocol `proto` (a name, or nil): its entry (key params body name) — key
+;; "#<m>/<arguments>", params the names after `this` (a vector form), body its forms (a list form) — else nil
+(defn rvm-method [x proto nsn]
+  (if (if (nil? proto) false (if (> (form-count x) 1) (if (rv-usym? (form-nth x 0)) (form-vector? (form-nth x 1)) false) false))
+    (let [m (reader-symbol-name (form-nth x 0))
+          pv (form-nth x 1)
+          np (form-count pv)
+          pnames (rvm-find view-protos proto nsn)]
+      (if (if (> np 0) (if (nil? pnames) false (if (>= (rv-index pnames m) 0) (= 1 (rvm-proto-count m nsn)) false)) false)
+        (if (loop [q 0]
+              (if (< q np)
+                (let [p (form-nth pv q)] (if (if (rv-usym? p) (not (= (reader-symbol-name p) "&")) false) (recur (+ q 1)) false))
+                true))
+          (let [this (reader-symbol-name (form-nth pv 0))
+                nx (form-count x)]
+            (if (loop [q 2]
+                  (if (< q nx)
+                    (if (or (form-mentions? (form-nth x q) this) (form-mentions? (form-nth x q) "recur") (form-mentions? (form-nth x q) "set!"))
+                      true
+                      (recur (+ q 1)))
+                    false))
+              nil
+              (make-list (accumulator-4 (str "#" m "/" (- np 1))
+                                        (make-vector (loop [q 1 a (reader-accum-new)] (if (< q np) (recur (+ q 1) (reader-accum-push a (form-nth pv q))) a)))
+                                        (make-list (loop [q 2 a (reader-accum-new)] (if (< q nx) (recur (+ q 1) (reader-accum-push a (form-nth x q))) a)))
+                                        m))))
+          nil)
+        nil))
+    nil))
+;; the entries of a deftype / defrecord form's inline methods (a list form; vs-deftype notes it in view-methods)
+(defn rvm-type-methods [form nsn]
+  (let [n (form-count form)]
+    (loop [i 3 proto nil a (reader-accum-new)]
+      (if (< i n)
+        (let [x (form-nth form i)]
+          (cond
+            (reader-symbol? x) (recur (+ i 1) (if (nil? (reader-symbol-ns x)) (reader-symbol-name x) nil) a)
+            (form-list? x) (recur (+ i 1) proto (let [e (rvm-method x proto nsn)] (if (nil? e) a (reader-accum-push a e))))
+            :else (recur (+ i 1) proto a)))
+        (make-list a)))))
+;; the type's name in its constructor form cf ((T. …) from 1, (new T …) from 2)
+(defn rvm-tname [cf from]
+  (if (= from 2)
+    (reader-symbol-name (form-nth cf 1))
+    (let [hn (reader-symbol-name (form-nth cf 0))] (subs hn 0 (- (string-length hn) 1)))))
+;; a mention of the name anywhere in x but as the head of a list
+(defn rvm-bare? [x nm]
+  (cond
+    (reader-symbol? x) (= (reader-symbol-name x) nm)
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)]
+        (loop [i (if (if (form-list? x) (if (> n 0) (reader-symbol? (form-nth x 0)) false) false) 1 0)]
+          (if (< i n) (if (rvm-bare? (form-nth x i) nm) true (recur (+ i 1))) false)))
+    :else false))
+;; does the body x leave free a name (no param, no field) that a local of the caller in scope, or one of the let's
+;; bindings before index j, takes — inlined at the let it would capture that local
+(defn rvm-clash? [x params names scope bv j]
+  (cond
+    (reader-symbol? x)
+      (if (nil? (reader-symbol-ns x))
+        (let [nm (reader-symbol-name x)]
+          (if (if (rvm-param? params nm) true (>= (rv-index names nm) 0))
+            false
+            (if (local-head? nm scope)
+              true
+              (loop [i 0] (if (< i j) (if (form-mentions? (form-nth bv i) nm) true (recur (+ i 2))) false)))))
+        false)
+    (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)]
+        (loop [i 0] (if (< i n) (if (rvm-clash? (form-nth x i) params names scope bv j) true (recur (+ i 1))) false)))
+    :else false))
+;; the entries of `all` (a type's methods, or nil) this let serves: a key written once, a body that captures nothing,
+;; a method name the let's inits and body (inner0) mention only as a call's head
+(defn rvm-usable [all names scope bv j inner0]
+  (if (nil? all)
+    (make-list (reader-accum-new))
+    (let [n (form-count all)]
+      (make-list (loop [i 0 a (reader-accum-new)]
+                   (if (< i n)
+                     (let [e (form-nth all i)
+                           dup (loop [q 0 c 0] (if (< q n) (recur (+ q 1) (if (= (form-nth (form-nth all q) 0) (form-nth e 0)) (+ c 1) c)) c))]
+                       (recur (+ i 1)
+                              (if (if (= dup 1)
+                                    (if (rvm-bare? inner0 (form-nth e 3)) false (not (rvm-clash? (form-nth e 2) (form-nth e 1) names scope bv j)))
+                                    false)
+                                (reader-accum-push a e)
+                                a)))
+                     a))))))
+;; xs (the fields' names, or their locals) followed by one element a method of ms: its key (r nil), or its local
+;; vwm--<r>--<i> (r the value's name)
+(defn rvm-ext [xs ms r]
+  (let [n (form-count xs)
+        k (form-count ms)]
+    (make-vector (loop [i 0 a (loop [q 0 a0 (reader-accum-new)] (if (< q n) (recur (+ q 1) (reader-accum-push a0 (form-nth xs q))) a0))]
+                   (if (< i k)
+                     (recur (+ i 1)
+                            (reader-accum-push a (if (nil? r) (form-nth (form-nth ms i) 0) (vs.reader-host/sym (str "vwm--" r "--" i) nil))))
+                     a)))))
+;; (fn [p …] (let [f vw--r--f …] body …)): the fields the body mentions that no param takes, bound to the view's locals
+(defn rvm-fn [e names temps]
+  (let [params (form-nth e 1)
+        body (form-nth e 2)
+        nf (form-count names)
+        nb (form-count body)
+        fb (loop [i 0 a (reader-accum-new)]
+             (if (< i nf)
+               (recur (+ i 1)
+                      (if (if (rvm-param? params (form-nth names i)) false (form-mentions? body (form-nth names i)))
+                        (reader-accum-push (reader-accum-push a (vs.reader-host/sym (form-nth names i) nil)) (form-nth temps i))
+                        a))
+               a))]
+    (make-list (accumulator-3 (reader-symbol "fn") params
+                              (make-list (loop [i 0 a (accumulator-2 (reader-symbol "let") (make-vector fb))]
+                                           (if (< i nb) (recur (+ i 1) (reader-accum-push a (form-nth body i))) a)))))))
+;; acc with the local fn of every method of ms the read let (inner) still calls: vwm--r--i (fn …)
+(defn rvm-binds [acc ms names temps temps2 inner]
+  (let [nf (form-count temps)
+        k (form-count ms)]
+    (loop [i 0 a acc]
+      (if (< i k)
+        (let [t (form-nth temps2 (+ nf i))]
+          (recur (+ i 1)
+                 (if (rv-any-mentions? inner 1 (reader-symbol-name t))
+                   (reader-accum-push (reader-accum-push a t) (rvm-fn (form-nth ms i) names temps))
+                   a)))
+        a))))
+;; f, a call (m r a …) of a method the view serves by its bare name: the index of its key among names — else -1
+(defn rvm-hit [f h r names scope ns]
+  (let [n (form-count f)]
+    (if (> n 1)
+      (let [t (form-nth f 1)]
+        (if (if (rv-usym? t) (= (reader-symbol-name t) r) false)
+          (if (if (local-head? (reader-symbol-name h) scope) false (not (lu-macro? h ns scope)))
+            (rv-index names (str "#" (reader-symbol-name h) "/" (- n 2)))
+            -1)
+          -1))
+      -1)))
+;; the call's elements: the method's local, then its arguments read as rv-sub reads any argument
+(defn rvm-call [f k r names temps scope ns]
+  (let [n (form-count f)]
+    (loop [i 2 a (accumulator-1 (form-nth temps k))]
+      (if (< i n) (recur (+ i 1) (reader-accum-push a (rv-sub (form-nth f i) r names temps scope ns))) a))))
 (defn vs-deftype [form scope ns opts]
   ;; the native lowering (macros.vs expand-deftype-leg) — the type's key,
   ;; a map-building `T--vs-new`, `->T`, and an extend-type for inline
@@ -3710,6 +3927,7 @@
               ;; THE VIEW: the type's fields, for a value of it built in the frame (rv-form); none when the view does not serve it
               (view-type-add! (vs.analyzer-scope/nsc-name ns) type-name
                               (if (view-type-ok? form field-vec mut ns) (leg-field-names field-vec) (make-vector (reader-accum-new))))
+              (let [node
               (if (and (cljs-lowering? ns) (cljs-type-form? form ns))
                 (do
                   ;; the CLJS leg's cells hold the fields a method set!s (cljs-mutable-fields), marked or not: noted like
@@ -3732,7 +3950,15 @@
                                      (leg-field-names field-vec) (native-field-hints field-vec)))
                   (vs-analyze (vs.macros/expand-deftype-leg-kh (str (vs.analyzer-scope/nsc-name ns) "/" type-name) type-name form
                                                                mut kind (native-field-hints field-vec))
-                              scope ns opts)))))))))))
+                              scope ns opts))))]
+                ;; THE VIEW'S METHODS: the type's inline methods, noted AFTER its own expansion is analyzed (the
+                ;; extend-type inside it notes the type as extended, vs-extend-type) — none when the view does not serve it
+                (rvm-note! view-methods
+                           (make-list (accumulator-3 type-name (vs.analyzer-scope/nsc-name ns)
+                                                     (if (view-type-ok? form field-vec mut ns)
+                                                       (rvm-type-methods form (vs.analyzer-scope/nsc-name ns))
+                                                       (make-list (reader-accum-new))))))
+                node))))))))
 
 ;; ── extend-type ─────────────────────────────────────────────────
 (defn leg-builtin-key [k] (if (or (= k "object") (= k "default")) "default" k))
@@ -3779,6 +4005,12 @@
 (defn vs-extend-type [form scope ns opts]
   ;; the native lowering (macros.vs expand-extend-type-leg*) — one swap!
   ;; per method into the protocol's atom; clojure.core's protocol (core-protocol-sym?) through vs.core instead.
+  ;; THE VIEW'S METHODS: a type an extend-type names may have had an inline method replaced — its methods are no
+  ;; longer served (a deftype's own expansion comes through here first; vs-deftype notes its methods after)
+  (let [t (js-nth form 1)]
+    (if (reader-symbol? t)
+      (rvm-note! view-methods (make-list (accumulator-3 (reader-symbol-name t) (vs.analyzer-scope/nsc-name ns) (make-list (reader-accum-new)))))
+      nil))
   (vs-analyze (vs.macros/expand-extend-type-leg* (leg-type-key (js-nth form 1) ns) form
                                                  (fn [p] (core-protocol-sym? p scope ns)))
               scope ns opts))
