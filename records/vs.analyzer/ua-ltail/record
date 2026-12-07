@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-ltail
 source src/vs/analyzer.vs
-span sha256:86c971e531b402a95a836246e9aa1449acec5414b11daa4b16517e81889d615c 2677
-module fn fn.wasm sha256:69aa70014f54d20cfff2d8a583cca49607cefff4ce2256a9a9590d72a2eab5b1 7510 kind=1
+span sha256:045addc82e420d96678354cfcc462c2143742d6b3474046b69d537586eb8c5f4 3706
+module fn fn.wasm sha256:e4476934b30a69d33d3db347df05eaf94f5bcf47ec6ddfedf4bec89b06e21985 10551 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -21,27 +21,44 @@ leaf fn 14 "vs.analyzer/reader-symbol"
 leaf fn 15 "vs.analyzer/accumulator-4"
 leaf fn 16 "when"
 leaf fn 17 "when-not"
-leaf fn 18 "vs.analyzer/ua-block"
-leaf fn 19 "do"
-leaf fn 20 "let"
-leaf fn 21 "vs.analyzer/form-mentions?"
-leaf fn 22 "vs.analyzer/ua-bad"
-leaf fn 23 "lookup-value"
-leaf fn 24 "reset!"
-leaf fn 25 "vs.analyzer/make-vector"
-leaf fn 26 "vs.analyzer/accumulator-3"
-leaf fn 27 "loop"
-leaf fn 28 "vs.analyzer/ua-carry-loop"
-leaf fn 29 "cond"
-leaf fn 30 "vs.analyzer/scope-local"
-leaf fn 31 "vs.analyzer-scope/nsc-resolve"
-leaf fn 32 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 33 "vs.analyzer/mx-acc-onto"
-leaf fn 34 "vs.analyzer/ua-recur-in?"
+leaf fn 18 "cons"
+leaf fn 19 "seq-rest"
+leaf fn 20 "vs.analyzer/ua-block"
+leaf fn 21 "do"
+leaf fn 22 "let"
+leaf fn 23 "vs.analyzer/form-mentions?"
+leaf fn 24 "refuse "
+leaf fn 25 "r5"
+leaf fn 26 "str"
+leaf fn 27 "vs.analyzer/esc-trace-on"
+leaf fn 28 "lookup-value"
+leaf fn 29 "deref"
+leaf fn 30 "VS_ESC_TRACE"
+leaf fn 31 "System/getenv"
+leaf fn 32 "1"
+leaf fn 33 "reset!"
+leaf fn 34 "VS_ESC_TRACE "
+leaf fn 35 "println"
+leaf fn 36 "vs.analyzer/ua-bad"
+leaf fn 37 "vs.analyzer/make-vector"
+leaf fn 38 "vs.analyzer/accumulator-3"
+leaf fn 39 "loop"
+leaf fn 40 "vs.analyzer/ua-carry-loop"
+leaf fn 41 "case"
+leaf fn 42 "vs.analyzer/scope-local"
+leaf fn 43 "vs.analyzer-scope/nsc-resolve"
+leaf fn 44 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 45 "r9"
+leaf fn 46 "cond"
+leaf fn 47 "vs.analyzer/mx-acc-onto"
+leaf fn 48 "vs.analyzer/ua-recur-in?"
+leaf fn 49 "r6 "
 inline vs.analyzer/esc-even?
 inline vs.analyzer/ls-core-name?
+inline vs.analyzer/ua-do2
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-recur
+inline vs.analyzer/ua-refuse!
 layout value
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

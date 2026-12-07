@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/esc-trace?
+source src/vs/analyzer.vs
+span sha256:eea7a8220d39843bc0010e1229728a35b664ed1bb272ee4ef002f349e052b21a 162
+module fn fn.wasm sha256:49631ed1f7735083cec6cd06ab596143e411aaac201bf63dc0852776ace32bca 691 kind=1
+leaf fn 0 "vs.analyzer/esc-trace-on"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_ESC_TRACE"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "reset!"
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

@@ -1,31 +1,45 @@
 vs-record 1
 name vs.analyzer/esc-sra-rw
 source src/vs/analyzer.vs
-span sha256:ddd3890f45d77978c447920c83ff3940f998fde19d5e9885c63cddc23d53dc0c 1209
-module fn fn.wasm sha256:379006cf34b2f7b6ece4abf5d0f8f28d8fd1e1bf5ded843fd6f17e22911a22ed 7434 kind=1
+span sha256:7f778475f798a64b542cdd2c14fa9d82f794ffede273a6532465a3aa941e5163 1200
+module fn fn.wasm sha256:18f6ede75c9dc007b78a7bfdc38e2b4a45edfaf43f0a3bdb1ed69c613af2ea25 8976 kind=1
 leaf fn 0 "values-equal"
-leaf fn 1 "vs.analyzer/ua-bad"
-leaf fn 2 "lookup-value"
-leaf fn 3 "reset!"
-leaf fn 4 "form-count"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/vs-kw-text"
-leaf fn 7 "vs.analyzer/zh-half"
-leaf fn 8 "identity"
-leaf fn 9 "greater-than"
-leaf fn 10 "get"
-leaf fn 11 "quote"
-leaf fn 12 "syntax-quote"
-leaf fn 13 "vs.analyzer/form-mentions?"
-leaf fn 14 "vs.analyzer/reader-accum-new"
-leaf fn 15 "vs.analyzer/esc-sra-rw"
-leaf fn 16 "vs.analyzer/reader-accum-push"
-leaf fn 17 "vs.analyzer/make-list"
-leaf fn 18 "vs.analyzer/make-vector"
-leaf fn 19 "vs.analyzer/form-set?"
+leaf fn 1 "refuse "
+leaf fn 2 "r9"
+leaf fn 3 "str"
+leaf fn 4 "vs.analyzer/esc-trace-on"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "VS_ESC_TRACE"
+leaf fn 8 "System/getenv"
+leaf fn 9 "1"
+leaf fn 10 "reset!"
+leaf fn 11 "VS_ESC_TRACE "
+leaf fn 12 "println"
+leaf fn 13 "vs.analyzer/ua-bad"
+leaf fn 14 "form-count"
+leaf fn 15 "js-nth"
+leaf fn 16 "vs.analyzer/vs-kw-text"
+leaf fn 17 "vs.analyzer/zh-half"
+leaf fn 18 "identity"
+leaf fn 19 "greater-than"
+leaf fn 20 "get"
+leaf fn 21 "r10"
+leaf fn 22 "quote"
+leaf fn 23 "syntax-quote"
+leaf fn 24 "vs.analyzer/form-mentions?"
+leaf fn 25 "r11"
+leaf fn 26 "vs.analyzer/reader-accum-new"
+leaf fn 27 "vs.analyzer/esc-sra-rw"
+leaf fn 28 "vs.analyzer/reader-accum-push"
+leaf fn 29 "vs.analyzer/make-list"
+leaf fn 30 "vs.analyzer/make-vector"
+leaf fn 31 "vs.analyzer/form-set?"
+leaf fn 32 "r12"
 inline vs.analyzer/esc-key-ix
 inline vs.analyzer/esc-l
 inline vs.analyzer/esc-sym-is?
 inline vs.analyzer/ua-hn
+inline vs.analyzer/ua-refuse!
 layout value
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

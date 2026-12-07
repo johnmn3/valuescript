@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/esc-clause?
+source src/vs/analyzer.vs
+span sha256:65a71c8e7195ce95076e1a5958fe2709a02327ddcc34606dd21569822125248f 82
+module fn fn.wasm sha256:6254cfcc7b8a989d05f7d9725e461fef00a38e36d0e19d82c613a47ad54265aa 1230 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "catch"
+leaf fn 4 "values-equal"
+leaf fn 5 "finally"
+inline vs.analyzer/ua-hn
+layout value
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

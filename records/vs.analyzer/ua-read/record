@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-read
 source src/vs/analyzer.vs
-span sha256:955d236877994a19644ea5a39a270ec2e9bc58682f79793f97747a80f0078c62 1337
-module fn fn.wasm sha256:ad9196b197db062daebc2ea95cf6f3a81a6e051926e12ed9b3a66e337319a2d1 5684 kind=1
+span sha256:d3ee4281243b2511fd4f540a78fbfca2ca810e8dd7d44c6794974ae9712bab8d 1348
+module fn fn.wasm sha256:f2cc5314e0fc3326fbc64e5e49e8bf14dcd64ee1c54b6a2496afb4c5212e99ca 7214 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/form-mentions?"
@@ -18,13 +18,27 @@ leaf fn 11 "vs.analyzer/lu-macro?"
 leaf fn 12 "vs.analyzer-scope/sc-lookup"
 leaf fn 13 "syntax-quote"
 leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "vs.analyzer/ua-bad"
-leaf fn 16 "lookup-value"
-leaf fn 17 "reset!"
+leaf fn 15 "r1 "
+leaf fn 16 "greater-than"
+leaf fn 17 "str"
+leaf fn 18 "refuse "
+leaf fn 19 "vs.analyzer/esc-trace-on"
+leaf fn 20 "lookup-value"
+leaf fn 21 "deref"
+leaf fn 22 "VS_ESC_TRACE"
+leaf fn 23 "System/getenv"
+leaf fn 24 "1"
+leaf fn 25 "reset!"
+leaf fn 26 "VS_ESC_TRACE "
+leaf fn 27 "println"
+leaf fn 28 "vs.analyzer/ua-bad"
+leaf fn 29 "r2"
 inline vs.analyzer/local-head?
 inline vs.analyzer/special-form-name?
+inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
+inline vs.analyzer/ua-refuse!
 inline vs.analyzer/ua-sym
 inline vs.analyzer/ua-tracked
 layout value collection
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323 cutoff=919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
