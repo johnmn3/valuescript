@@ -79,3 +79,21 @@ VERIFY 2026-12-07 17:49 ET — for B's READY disp-1207/b-loader 484f706b5c (B sa
   release_test.vs 44 passed 0 failed — 44 = every `is` in the file (main 8062c6b678 has 36), so the new boot-manifest
   deftest's 8 ran and passed; also builder_first_push_release_test 30/0, pmap_release_test 28/0; VS-TEST files=3 pass=3
   fail=0 walled=0 (5:44-5:49 PM ET). VERIFIED. Log: /home/user/c-logs/b-release-test.log (box-local).
+
+READY 2026-12-07 6:55 PM ET — disp-1207/c-first-run 87447553d5 (base main 624a050ba1 + disp-1207/i-launch-cost e4b1f5f06b merged)
+  John's order (2026-12-07): "stop forcing users to compile what can already be pre-compiled, other than the expression
+  or file itself, before they try on the first time." The first -e after an install now runs at full speed:
+  - eval-snap.vs: the saved evaluator memory is one size on every machine (SNAP-PAGES 1536), so the pack's snap.wasm
+    fits every machine (it was refused here: 993 pages on the pack builder, 1009 here -> a 106 s wasmtime compile).
+  - eval-any.vs + vs.c snap_dir v2: no working directory in the evaluator or its key (one evaluator, every directory).
+  - bin/vs vs_prepare_e: installing or upgrading an engine pack prepares the evaluator in the foreground, no compile
+    (VS_E_SNAP_SYNC=1). A pack that does not fit is logged as a pack defect, never compiled around, stopped at the
+    size check.
+  - Guards: test/vs/eval_snap_pages_test.vs (12/0 on the branch; 4 FAIL against main's vs.c), mac-seat.sh's gate is
+    now the FIRST -e after the install, rule in CLAUDE.md.
+  VERIFIED on this box, docs/receipts/first-run-2026-12-07.txt: two trees -> byte-identical snap.wasm; with a
+  stand-in pack of this commit the prepare takes 4.8 s and runs no compiler; the first `vs -e '(+ 1 2 3)'` after it,
+  from another directory, 13 ms (warm 8.7 ms), nothing started behind it.
+  KEY-TOUCHING: yes (engine-sources vs.c, vs-aot.c via e4b1f5f06b; kernel no). New source key 9d4d24f4e679b86f.
+  NEEDS: the integrator's engine packs at this key, all hosts. Each pack's prebuilt/eval-any/snap.dumplen must read
+  100759848 (the guard test checks it on an installed tree). No pack was built here; the stand-in was local only.
