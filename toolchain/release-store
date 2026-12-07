@@ -22,20 +22,30 @@ man="$tree/release/RELEASE.edn"
 # a user's machine)
 shas=$({ grep -oE ':sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}'
          [ -f "$tree/toolchain/release.pin" ] && awk '$1 == "wasm" { print $2 }' "$tree/toolchain/release.pin"; } | sort -u)
-cache="$store/.git-cache"
+# one cache per remote: a branch ref fetched from one remote must never answer for another (a push to a second remote
+# read the first's ref as "the branch already holds it" and published a tree without the jars)
+cache="$store/.git-cache/$(printf '%s' "$remote" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16)"
 mkdir -p "$store/sha256"
-[ -d "$cache" ] || git init -q --bare "$cache"
+[ -d "$cache" ] || { mkdir -p "$(dirname "$cache")" && git init -q --bare "$cache"; }
 have_branch=0
 if git --git-dir="$cache" fetch -q --depth=1 "$remote" "+refs/heads/$branch:refs/heads/$branch" 2>/dev/null; then have_branch=1; fi
 case "$cmd" in
   pull)
     [ "$have_branch" = 1 ] || { echo "release-store: $remote has no $branch" >&2; exit 1; }
     n=0
+    miss=0
     for h in $shas; do
       [ -f "$store/sha256/$h" ] && continue
-      git --git-dir="$cache" show "$branch:sha256/$h" > "$store/sha256/$h.tmp" && mv -f "$store/sha256/$h.tmp" "$store/sha256/$h" && n=$((n + 1))
+      # a blob the branch lacks does not stop the others (the engine pack pulls the release tool from a store that may
+      # not hold the jars); the pull still fails at the end, naming it
+      if git --git-dir="$cache" show "$branch:sha256/$h" > "$store/sha256/$h.tmp" 2>/dev/null; then
+        mv -f "$store/sha256/$h.tmp" "$store/sha256/$h"; n=$((n + 1))
+      else
+        rm -f "$store/sha256/$h.tmp"; echo "release-store: $branch on $remote has no blob ${h:0:16}" >&2; miss=$((miss + 1))
+      fi
     done
-    echo "release-store pull: $n blobs copied from $branch into $store" ;;
+    echo "release-store pull: $n blobs copied from $branch into $store"
+    [ "$miss" = 0 ] || exit 1 ;;
   push)
     wt=$(mktemp -d "${TMPDIR:-/tmp}/release-store.XXXXXX"); trap 'rm -rf "$wt"' EXIT
     export GIT_DIR="$cache" GIT_WORK_TREE="$wt" GIT_INDEX_FILE="$wt/.index"
