@@ -72,8 +72,12 @@
                        (wasm/= (wasm/i64-load (wasm/+ e 32) :memory data) (wasm/i64-load (wasm/+ s 24) :memory data)))))
 
      ;; hmemo_has(b) → 1 when this thread memoized the hash word of root b's content (hmemo_word answers it), else 0
+     ;; P5 (eve.vs THE PENDING COLLECTION SEAL): `hash` is a crossing — a pending root is sealed first (coll_seal_pending),
+     ;; so the memo keys it by its digest as it did when every root was sealed at construction
      (wasm/defn hmemo_has [b]
-       (wasm/let [e :- :i32 (_hmemo_entry b)]
+       (wasm/let [e :- :i32 0]
+         (coll_seal_pending b)
+         (wasm/set! e (_hmemo_entry b))
          (wasm/when (wasm/zero? e) (wasm/return 0))
          (wasm/when (wasm/zero? (wasm/i32-load e :memory data)) (wasm/return 0))
          (_hmemo_same e (wasm/+ b (wasm/global-get EXTCID_SHA_OFF)))))
