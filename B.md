@@ -1,0 +1,47 @@
+STATUS — B — 2026-12-07 15:55 ET
+Base: origin/main 8062c6b678 (VERIFIED, fetch 15:47 ET). Host: my own cloud container (4 cores, 15 GB, 59 GB free), not the box:
+  no wasmtime, no wabt, no native launcher, no heavy.lock here. John (15:20 ET): source edits here, the K-1 pair and its wasmtime
+  checks on the box; INTEGRATOR.md does not exist yet (no W0 note) — this READY is against 8062c6b678 and merges main when W0 lands.
+Moved: B1 source on disp-1207/b-loader fddf32f183 (the branch name John gave; the brief said b-k1).
+  Kernel (program_runtime.vs, four rows APPENDED LAST after bin_of_key, no index moves), each a `prog:` export = a symtab
+  override row (kind 3), found by name as f<i> in a :direct or :redef pair:
+    ThreadUnsafeLoadScratch(n) -> a block of n bytes (leg!buf; a call temporary of the calling thread, rule 12 a-d)
+    vs.load.intern(block, n)   -> the leaf (leg!intern), the block freed
+    vs.load.rowname(k, name)   -> rowname, RAW k (kernel_rowname's uzp reads vs-boot's KBASE+line >= 64 KiB as a block)
+    vs.load.rowarity(k, a)     -> rowarity_put
+  DEVIATION from the ABI's first text (now rewritten in docs/dynamic-link-abi.md §3, §4.5 added): the scratch is a FUNCTION, not an
+    exported global — a port global has no symtab row outside a :redef link, a global read before the image ran is 0 (the native
+    leaf arm wrote at it unchecked), and program_runtime.vs owns no globals (a global would also move kernel.wasm/thread_word.vs).
+    Same pattern as the shipped `__vs-lit-intern` (leg!buf -> leg!intern -> free_sized).
+  Loaders: vs-embed-native.c load_leaf/load_name + leaf arm (ENGINE); vs-boot.c --write-manifest writes
+    `<path> <fn|form> <name> [<arm> [<fname>]]` (arm = the record's arity= | 65536 for rest=1), the boot names each fn line with an
+    arm before its load, --measure counts a leaf resolvable with no guest call (ENGINE); vs-embed.c leaf arm + --manifest/--root
+    (the b4 patch's manifest boot, spike env switches replaced by the columns); docs/image-runner/node_records.mjs same contract.
+  VERIFIED here: TIER1 GREEN (pre-commit hook); cc -fsyntax-only -Wall: vs-boot.c + vs-embed-native.c clean (4 errors, all in
+    vs-interp.c against a stub vs-interp-adapters.h, = the unedited tree's 4), vs-embed.c 0 errors 0 warnings against the
+    wasmtime 45.0.1 C API headers (crates.io wasmtime-c-api-impl 45.0.1); node --check; key-touch.sh (C's) on b-loader:
+    fast-forward, key-touching yes (src/vs 1, src/term 1), engine-sources changed (vs-boot.c, vs-embed-native.c), kernel yes;
+    git merge-tree b-loader x a-veq 523b…: clean.
+  NOT VERIFIED: nothing built or run — no pair, no census, no boot. Unit 1's bar and the new-body rows are K-1's.
+CORRECTION (phantom rule 3) — blocker 4 fix 3 "ses_wrec emits leaves as l.<bytes> imports" is NOT made, and should not be in the kernel:
+  - the session's m<k>.wasm are its WORKING form, read for their raw i32.const leaf addresses by three consumers: ses_leaves w 2
+    (lazy install's ses_inc, boot.vs), THE LINK's delta flavor (the (address · len · bytes) list ses_wrec writes), and
+    records.py canonical() (asserts a session module imports no global). Rewriting them breaks all three plus the fast loop.
+  - the portable form already has its producer: records.py canonical() (address -> global.get of an `l`.<bytes> import), which
+    every records/ entry passes through (write_unit :913), so every `vs release delta/cut` record (delta-from-tree reads records/**)
+    is already position-independent. reloc.py was a stand-in for canonical() on the spike's raw-module route (b4.sh fed the
+    producer session's m<k>.wasm straight to the loader).
+  - consequence: the per-change release route (REPORT §9) must mint the changed records through canonical() (or harvest), never
+    ship m<k>.wasm. B3 proves the new bodies on the real path (records/ -> delta -> manifest), not on raw session modules.
+  If John wants the session itself to emit canonical modules, that is a design decision (it changes the fast loop and the delta
+  link), not a K-1 row: ask before building it.
+For K-1 on the box (one pair, after the cut-off; commands, not a JOB yet — the pair is K-1's, rule 22):
+  vs-boot --write-manifest records src/vs/core.vs > core.manifest
+  vs-boot --measure --manifest core.manifest --dir <h>::/ valuescript-dev.wasm   -> want `M bind refused 0`, `M bind leaf-interned 24867`
+  vs-boot --exec-load abi --manifest core.manifest --dir <h>::/ valuescript-dev.wasm session exec lazy session.vs <<< 'eval 1 13 (str (+ 1 2))'
+    -> want 0 `X … UNRESOLVED` rows, `M named 0 · not named 0` (core has no arity=), R row `3`
+  then B3's six rows (REPORT §2m) with a harvested delta's records (arity= present -> named).
+READY disp-1207/b-loader fddf32f183 base=8062c6b678 key-touching=yes kernel=yes engine=yes(vs-boot.c vs-embed-native.c: needs packs) verified=TIER1 GREEN, cc -fsyntax-only -Wall (vs-boot.c, vs-embed-native.c, vs-embed.c vs wasmtime 45.0.1 headers), node --check, key-touch.sh, merge-tree with a-veq clean — this container not-verified=no pair built, no census, no boot, no new-body proof (all K-1/B3 on the box); ses_wrec fix 3 not made (CORRECTION above)
+Next: compose disp-1207/k1 = main(post-W0) + b-loader + a-veq (+ a-p5 when it exists on origin) for the Tue 8:00 PM ET cut-off; B4a
+  (binary builder rows) and B4b (linear `binary`) source for K-1 next, here.
+Decision for John: none blocking. Confirm (or overrule) the ses_wrec correction above.
