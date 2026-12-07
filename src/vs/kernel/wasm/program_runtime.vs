@@ -531,6 +531,15 @@
      ;; value handed out is kept by the scope it is handed out in; an in-place store into a counted container is the store
      ;; rule (tally_store); a runtime table's entry lives for the run (tally_permanent) or is held by its table
      (wasm/import kernel/tally_hold [:i32])
+     ;; P4 THE DATA STACK (thread_word.vs): the rt-ds-* rows at the module's end
+     (wasm/import kernel/tally_ds_mark [])
+     (wasm/import kernel/tally_ds_release [:i32] :- :none)
+     (wasm/import kernel/tally_ds_box [])
+     (wasm/import kernel/tally_ds_in [:i32])
+     (wasm/import kernel/tally_ds_promote [:i32])
+     (wasm/import kernel/tally_ds_promoted [])
+     (wasm/import kernel/tally_ds_used [])
+     (wasm/import kernel/eve_int32_cid [:i32] :- :none)   ;; rt-ds-box-i32 writes the INT32 CID as ec_box_i32 does
      (wasm/import kernel/tally_drop [:i32])
      (wasm/import kernel/tally_store [:i32 :i32 :i32])
      (wasm/import kernel/tally_release [:i32 :i32])
@@ -94630,6 +94639,35 @@
          (wasm/set! r (bin_new (wasm/- n 1)))
          (wasm/memory-copy (wasm/+ r 24) (wasm/+ p 1) (wasm/- n 1))
          r))
+     ;; ── THE DATA STACK's rows (wave 8 P4; kernel thread_word.vs THE DATA STACK) — appended last, so no index moves ──────
+     ;; (vs.core/rt-ds-mark) → the bump pointer as a long (0: no region); (vs.core/rt-ds-release m) puts it back.
+     ;; (vs.core/rt-ds-box-i32 n) → n as an INT32 box: a cached box where cbox_i32 has one (-1024 .. 65,535: the wide and
+     ;; constant tables; an immediate below 65,536 is no block at all), else a 32-B TEMPORARY of this thread's data stack —
+     ;; written whole here, as runtime_box_i32 writes a counted one — or, with no room, a counted box as today.
+     ;; (vs.core/rt-ds-escape x) → the word to keep: x's promoted counted copy when x is a temporary, else x. Every edge out
+     ;; of the scope that made a temporary — a return, a store, a capture, a call the analysis does not see into — takes
+     ;; it first (P4-scopes.md §5). (vs.core/rt-ds-in x) → 1 / 0; (vs.core/rt-ds-stats) → [used-bytes promoted].
+     ;; These rows are the frame lowering's, and the pins' (test/vs/dstack_test.vs); a program that calls them by hand and
+     ;; lets a temporary outlive its release reads what the next bump wrote — rule 12's sanctioned exception, as
+     ;; vs.ThreadUnsafePscr is.
+     (wasm/defn ds_mark_row {:export "prog:vs.core/rt-ds-mark"} [] (cbox_i32 (kernel/tally_ds_mark)))
+     (wasm/defn ds_release_row {:export "prog:vs.core/rt-ds-release"} [m]
+       (kernel/tally_ds_release (wasm/i32-wrap-i64 (lngv m)))
+       0)
+     (wasm/defn ds_box_i32_row {:export "prog:vs.core/rt-ds-box-i32"} [nv]
+       (wasm/let [v :- :i32 0 r :- :i32 0]
+         (wasm/set! v (wasm/i32-wrap-i64 (lngv nv)))
+         (wasm/when (wasm/bit-and (wasm/>= v -1024) (wasm/< v 65536)) (wasm/return (cbox_i32 v)))
+         (wasm/set! r (kernel/tally_ds_box))
+         (wasm/when (wasm/zero? r) (wasm/return (cbox_i32 v)))
+         (kernel/eve_int32_cid r)
+         (wasm/i32-store (wasm/+ r 16) v)
+         r))
+     (wasm/defn ds_escape_row {:export "prog:vs.core/rt-ds-escape"} [x]
+       (wasm/if (kernel/tally_ds_in x) (kernel/tally_ds_promote x) x))
+     (wasm/defn ds_in_row {:export "prog:vs.core/rt-ds-in"} [x] (cbox_i32 (kernel/tally_ds_in x)))
+     (wasm/defn ds_stats_row {:export "prog:vs.core/rt-ds-stats"} []
+       (cbox_i32 (wasm/+ (wasm/shl (kernel/tally_ds_promoted) 20) (kernel/tally_ds_used))))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
