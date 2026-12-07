@@ -162,3 +162,57 @@
     (is (has-sub (ex-message (thrown #(rel/check-manifest (assoc (manifest [d1m]) :version "0.9.4.7")))) "is not 0.9.4.1")))
   (testing "a chain row with no ok cap verdict is refused"
     (is (has-sub (ex-message (thrown #(rel/check-manifest (assoc-in (manifest [d1m]) [:chain 0 :cap-verdict] nil)))) "no ok :cap-verdict"))))
+
+;; THE BOOT MANIFEST (rel/boot-rows, base-manifest, fold): a fresh boot of a release loads each changed definition once,
+;; its new body, named with the arm and publication name its record carries (docs/dynamic-link-abi.md §4.5)
+(defn- mod-rec [nm source order mods]
+  (str "vs-record 1\nname " nm "\nsource " source "\n" (if order (str "order " order "\n") "")
+       (str/join (map (fn [m] (str "module " m "\n")) mods)) "layout value\n"))
+(def boot-base
+  {"META-INF/vs/image.manifest" "records/fixture.pure/f/record fn fixture.pure/f\n"
+   "records/bx.core/b/record" (mod-rec "bx.core/b" "src/vs/core.vs" nil ["fn fn.wasm sha256:00 4 kind=1"])
+   "records/bx.core/b/fn.wasm" "old1"
+   "records/bx.core/a/record" (mod-rec "bx.core/a" "src/vs/core.vs" 7 ["fn fn.wasm sha256:00 4 kind=1" "value value.wasm sha256:00 4 kind=2"])
+   "records/bx.core/a/fn.wasm" "old2"
+   "records/bx.core/a/value.wasm" "old3"
+   "records/bx.other/c/record" (mod-rec "bx.other/c" "src/vs/other.vs" nil ["fn fn.wasm sha256:00 4 kind=1"])
+   "records/bx.other/c/fn.wasm" "old4"})
+
+(deftest boot-manifest
+  (testing "a record's rows: one per .wasm module, fn with its arm (arity, | 65536 for rest=1) and fname, form without"
+    (is (= ["records/x/y/fn.wasm fn x/y 66 x%2fz" "records/x/y/value.wasm form x/y" "records/x/y/fn.1.wasm fn x/y 65601"]
+           (rel/record-boot-rows "records/x/y" (mod-rec "x/y" "s" nil ["fn fn.wasm sha256:00 4 kind=1 arity=66 fname=x%2fz"
+                                                                       "value value.wasm sha256:00 4 kind=2 arity=66"
+                                                                       "fn.1 fn.1.wasm sha256:00 4 kind=3 arity=65 rest=1"
+                                                                       "k1 k1.body sha256:00 4 kind=1"])))))
+  (testing "a fn module with no arity= is loaded unnamed: no arm column"
+    (is (= ["records/x/y/fn.wasm fn x/y"] (rel/record-boot-rows "records/x/y" (mod-rec "x/y" "s" nil ["fn fn.wasm sha256:00 4 kind=1"])))))
+  (testing "a base's manifest lists core.vs's records only, by `order` (absent last), then name"
+    (is (= (str "records/bx.core/a/fn.wasm fn bx.core/a\nrecords/bx.core/a/value.wasm form bx.core/a\n"
+                "records/bx.core/b/fn.wasm fn bx.core/b\n")
+           (rel/base-manifest boot-base))))
+  (let [base (assoc boot-base "META-INF/vs/image.manifest"
+                    (str "records/fixture.pure/f/record fn fixture.pure/f\n" (rel/base-manifest boot-base)))
+        d1 {:ents {"records/bx.core/a/record" (mod-rec "bx.core/a" "src/vs/core.vs" 7 ["fn fn.wasm sha256:01 4 kind=1 arity=65"])
+                   "records/bx.core/a/fn.wasm" "new2"
+                   "META-INF/vs/delta.manifest" "records/bx.core/a/value.wasm del bx.core/a base\n"}}
+        d2 {:ents {"records/bx.other/c/record" (mod-rec "bx.other/c" "src/vs/other.vs" nil ["fn fn.wasm sha256:01 4 kind=1 arity=66"])
+                   "records/bx.other/c/fn.wasm" "new4"}}
+        f (rel/fold base [d1 d2])]
+    (testing "fold: a superseded row is dropped, the delta's records' rows appended with their arms; a non-module row is dropped"
+      (is (= (str "records/bx.core/b/fn.wasm fn bx.core/b\n"
+                  "records/bx.core/a/fn.wasm fn bx.core/a 65\n"
+                  "records/bx.other/c/fn.wasm fn bx.other/c 66\n")
+             (get f rel/meta-manifest))))
+    (testing "fold: the delta's bytes are the image's, its del rows remove their entries"
+      (is (= "new2" (get f "records/bx.core/a/fn.wasm")))
+      (is (nil? (get f "records/bx.core/a/value.wasm"))))
+    (testing "fold of a later delta rewriting a record an earlier delta wrote keeps one row for it, the later arm"
+      (let [d3 {:ents {"records/bx.core/a/record" (mod-rec "bx.core/a" "src/vs/core.vs" 7 ["fn fn.wasm sha256:02 4 kind=1 arity=66"])
+                       "records/bx.core/a/fn.wasm" "new2b"}}]
+        (is (= (str "records/bx.core/b/fn.wasm fn bx.core/b\n"
+                    "records/bx.other/c/fn.wasm fn bx.other/c 66\n"
+                    "records/bx.core/a/fn.wasm fn bx.core/a 66\n")
+               (get (rel/fold base [d1 d2 d3]) rel/meta-manifest)))))
+    (testing "fold of no deltas is the base"
+      (is (= base (rel/fold base []))))))

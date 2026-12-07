@@ -2,7 +2,7 @@
 # gate-battery — tier 2 (docs/maintenance.md): the gates run at a landing, on a box with the pinned toolchain
 # (toolchain/pins.tsv), one exit code. Every gate is a plain pass/fail check over the committed tree (no shrink-only
 # baseline; gate 12's declared list fails when an entry goes stale). Tier 1 (scripts/check-tier1) ran at
-# every commit and is not repeated here, but for the gates below that it shares. Gates 2, 3, 6, 9, 14, 15, 18 and 20
+# every commit and is not repeated here, but for the gates below that it shares. Gates 2, 3, 6, 9, 14, 15, 18, 20 and 21
 # compile nothing and take seconds; gate 5 compiles the symtab tool (vs/toolchain/symtab.vs) to read the table's
 # flags; gate 8 compiles one driver and emits the kernel modules from their DSL ports, and gate 7 assembles what gate 8
 # emitted and has wasmtime compile each module, so gate 8 runs first; gate 10 compiles its check
@@ -62,6 +62,9 @@
 #                          refusal (docs/reserved-words.md; compiles one checker, ~20 s)
 #  20 check-header-map --strict  every region-0 header word is registered, and no RESERVED row is left without its
 #                          def (the landing's reading; tier 1 runs it without --strict)
+#  21 check-release-pin --strict  toolchain/release.pin is the build of the release tool's sources: a landing that
+#                          carries a release-tool edit compiles the tool, runs toolchain/release-pin and `bin/vs release
+#                          push` (tier 1 reads a stale pin as a NOTE, so the edit commits without a compile; bash)
 #
 # The freshness line (check-artifact-freshness) is printed, not gated: it is the provenance of the committed
 # artifact, and a STALE reading is a landing to make, not a broken tree. Run it with --require-fresh to gate on it.
@@ -101,6 +104,7 @@ run_gate "17 check-crypto-smoke"   bash scripts/check-crypto-smoke
 run_gate "18 check-alloc-surface"  bash scripts/check-alloc-surface
 run_gate "19 scan-reserved-names"  bash scripts/scan-reserved-names
 run_gate "20 check-header-map --strict" bash scripts/check-header-map --strict
+run_gate "21 check-release-pin --strict" bash scripts/check-release-pin --strict
 
 printf "\n=== gate battery ===\n"
 printf '%s\n' "${RESULTS[@]}"

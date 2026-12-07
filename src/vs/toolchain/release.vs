@@ -13,7 +13,8 @@
 
    Shapes:
      jar entries       {name bytes} — records/<ns>/<name>/{record,deps,*.wasm}, META-INF/vs/caps.edn,
-                       META-INF/vs/image.manifest (`<entry> <fn|form> <name>` rows), META-INF/vs/delta.manifest
+                       META-INF/vs/image.manifest (the boot manifest: `<entry> <fn|form> <name> [<arm> [<fname>]]` rows, one
+                       a record module, see boot-rows), META-INF/vs/delta.manifest
                        (`<entry> <fn|form> <name> <basis>` rows: basis \"base\" or the sha16 of the delta it was edited from)
      delta caps.edn    :image {:delta true :base <sha> :parent <sha> :library <lib> :owner-grants #{lib…}
                        :touches {record basis} :reach {record #{cap…}} :cap-verdict {:ok :checked :against <bundle sha>}}
@@ -145,7 +146,72 @@
                       :modules (into {} (keep (fn [[f v]] (when (str/ends-with? f ".wasm") [(str d "/" f) v])) files))}]))
                 by-dir))))
 
-;; ── the capability table for host-bound names (PLAN §11.3) ───────────────────────────────────────────────────────────
+;; ── the boot manifest: what a fresh boot loads from the image's records ──────────────────────────────────────────────
+;; META-INF/vs/image.manifest is the manifest a loader walks (vs-boot --manifest, vs-embed --manifest, the Node host):
+;; one line per record MODULE, `<entry> <fn|form> <name> [<arm> [<fname>]]` — the line src/engine/aot/vs-boot.c's
+;; write_manifest prints. A fn line carries its arm (the record's `arity=`, already + 64, | 65536 for `rest=1`) and,
+;; when the module's publication name is not the record's, its `fname=` (%xx-escaped, as the record writes it): the
+;; loader names the row (docs/dynamic-link-abi.md §4.5) before the module loads, so a delta's new body is the one a
+;; Var answers after a fresh boot. A line without an arm is loaded and not named (core.vs's records: the image holds
+;; their Vars). Only `.wasm` module lines are rows: a record, its deps, a built/ stamp and a kernel body (k1.body) are
+;; not modules.
+
+(def boot-sources
+  "the sources whose records a base's boot manifest lists: core.vs (docs/image-runner-REPORT.md §2m, the core boot:
+   `vs-boot --write-manifest records src/vs/core.vs`, 2830 definitions, 3212 modules); every other record a delta
+   touches is added by fold"
+  #{"src/vs/core.vs"})
+
+(defn- field [l k]
+  (some (fn [t] (when (str/starts-with? t k) (subs t (count k)))) (str/split l #" ")))
+
+(defn record-boot-rows
+  "the boot-manifest rows of the record at dir (its `module` lines naming a .wasm file, in line order)"
+  [dir text]
+  (let [nm (record-name text)]
+    (vec (keep (fn [l]
+                 (when (str/starts-with? l "module ")
+                   (let [ts (str/split l #" ") file (get ts 2 "")]
+                     (when (str/ends-with? file ".wasm")
+                       (let [kind (or (parse-long (or (field l "kind=") "1")) 1)
+                             form (or (= kind 0) (= kind 2))
+                             ar (when-not form (field l "arity="))
+                             arm (if ar (+ (parse-long ar) (if (field l "rest=") 65536 0)) 0)
+                             fname (field l "fname=")]
+                         (str dir "/" file " " (if form "form" "fn") " " nm
+                              (if (> arm 0) (str " " arm (if fname (str " " fname) "")) "")))))))
+               (lines text)))))
+
+(defn- pad19 [n] (let [s (str n)] (str (subs "0000000000000000000" (min 19 (count s))) s)))
+
+(defn boot-rows
+  "the boot rows of the records at dirs of an entry map, records ordered as vs-boot's write_manifest orders them
+   within one source (the record's `order`, absent = last; then its name), each record's modules in line order"
+  [ents dirs]
+  (let [rs (keep (fn [d] (when-let [t (get ents (str d "/record"))]
+                           [(str (or (some (fn [l] (when (str/starts-with? l "order ") (pad19 (parse-long (subs l 6))))) (lines t))
+                                     "9999999999999999999")   ; no `order`: last, as write_manifest's LONG_MAX
+                                 " " (or (record-name t) d))
+                            d t]))
+                 dirs)]
+    (vec (mapcat (fn [[_ d t]] (record-boot-rows d t)) (sort-by first rs)))))
+
+(defn record-dirs
+  "the record directories (records/<ns>/<name>) of an entry map's `record` entries, in key order"
+  [ents]
+  (vec (sort (keep (fn [k] (when (and (str/starts-with? k "records/") (str/ends-with? k "/record"))
+                             (subs k 0 (- (count k) 7))))
+                   (keys ents)))))
+
+(defn base-manifest
+  "a base image's boot manifest text: the rows of every record whose `source` is one of boot-sources"
+  [ents]
+  (let [src? (fn [d] (some (fn [l] (and (str/starts-with? l "source ") (contains? boot-sources (subs l 7))))
+                           (lines (get ents (str d "/record")))))
+        rows (boot-rows ents (filter src? (record-dirs ents)))]
+    (if (seq rows) (str (str/join "\n" rows) "\n") "")))
+
+;; ── the capability table for host-bound names (PLAN §11.3)───────────────────────────────────────────────────────────
 
 (def fs #{"wasi:filesystem/types" "wasi:filesystem/preopens"})
 
@@ -365,19 +431,32 @@
 
 (defn fold
   "base entries with every delta's entries written over them (the delta wins), its `<entry> del …` rows removing
-   theirs, and the deltas' manifest rows appended
-   to the image manifest: the post-chain image as an entry map (META-INF/vs/caps.edn is the base's)"
+   theirs: the post-chain image as an entry map (META-INF/vs/caps.edn is the base's). Its boot manifest is the base's
+   with, per delta in order, every row whose entry the delta wrote or deleted dropped and the boot rows of the records
+   the delta wrote appended (boot-rows: their modules, fn/form, arm and fname, read from the records themselves) — so a
+   fresh boot of the folded image loads each changed definition once, its new body, named. A row naming no `.wasm`
+   entry is no module and is dropped (the fold before 2026-12-07 appended a row for every entry a delta wrote, its
+   record, deps and stamps included, all as `fn`, none with an arm)."
   [base-ents ds]
-  (let [ents (reduce (fn [m d]
-                       (let [m (reduce (fn [m [nm bs]] (if (meta-entry? nm) m (assoc m nm bs))) m (:ents d))
-                             ;; a `del` row removes its entry (a harvest that renames a built/ stamp deletes the old one)
-                             dels (keep (fn [[p k]] (when (= k "del") p)) (delta-rows (or (get (:ents d) meta-delta) "")))]
-                         (reduce dissoc m dels)))
-                     base-ents ds)
-        rows (mapcat (fn [d] (map (fn [[p k nm]] (str p " " k " " nm)) (delta-rows (get (:ents d) meta-delta)))) ds)
-        mtext (or (get base-ents meta-manifest) "")]
-    (if (empty? rows) ents
-        (assoc ents meta-manifest (str mtext (when (and (seq mtext) (not (str/ends-with? mtext "\n"))) "\n") (str/join "\n" rows) "\n")))))
+  (if (empty? ds)
+    base-ents
+    (let [row-entry (fn [l] (let [i (str/index-of l " ")] (if i (subs l 0 i) l)))
+          step (fn [[m rows] d]
+                 (let [writes (into #{} (remove meta-entry? (keys (:ents d))))
+                       ;; a `del` row removes its entry (a harvest that renames a built/ stamp deletes the old one)
+                       dels (into #{} (keep (fn [[p k]] (when (= k "del") p)) (delta-rows (or (get (:ents d) meta-delta) ""))))
+                       m (reduce dissoc (reduce (fn [m nm] (assoc m nm (get (:ents d) nm))) m writes) dels)
+                       rdirs (record-dirs (:ents d))
+                       rset (into #{} rdirs)
+                       ;; a row is superseded when the delta wrote or deleted its entry, or wrote its record
+                       gone (fn [l] (let [e (row-entry l) i (str/last-index-of e "/")]
+                                      (or (contains? writes e) (contains? dels e) (and i (contains? rset (subs e 0 i))))))]
+                   [m (into (vec (remove gone rows)) (boot-rows (:ents d) rdirs))]))
+          [ents rows] (reduce step
+                              [base-ents (vec (filter (fn [l] (str/ends-with? (row-entry l) ".wasm"))
+                                                      (lines (get base-ents meta-manifest))))]
+                              ds)]
+      (assoc ents meta-manifest (if (seq rows) (str (str/join "\n" rows) "\n") "")))))
 
 (defn cut-delta
   "a delta jar's bytes over base / parent (shas), for `library`, from {entry bytes} and delta.manifest rows

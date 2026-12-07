@@ -1,81 +1,91 @@
-#!/usr/bin/env python3
-# check-release-pin — toolchain/release.pin names the release tool built from THESE sources (docs/release/RELEASE-MODEL.md
-# "the tool"): bin/vs runs the pinned, precompiled toolchain/release.vs (a blob in the release store, sha256-verified)
-# and never compiles it on a user's machine (John's M5 receipt docs/release/receipts/mac-20261206-1702.txt: a first
+#!/usr/bin/env bash
+# check-release-pin — toolchain/release.pin names the release tool bin/vs runs (docs/release/RELEASE-MODEL.md "the
+# tool"): bin/vs runs the pinned, precompiled toolchain/release.vs (a blob in the release store, sha256-verified) and
+# never compiles it on a user's machine (John's M5 receipt docs/release/receipts/mac-20261206-1702.txt: a first
 # `bin/vs upgrade` compiled the tool, which AOT-built the front, 1216 C files). The pin's `source` is a sha256 over
 # toolchain/release.vs and every src/vs file its requires reach (sorted path + NUL + bytes); `direct` is the first 16
 # hex of sha256(toolchain/release.vs ++ src/vs/toolchain/release.vs), the cheap key bin/vs compares to warn a developer
-# whose local edit the pin does not cover. A stale `direct` is RED; a stale `source` alone (a required library moved
-# in another lane) is a NOTE. Fix a stale pin with toolchain/release-pin (compile, put, write the pin) and
-# `bin/vs release push`.
-#   check-release-pin           CHECK-RELEASE-PIN: OK, or the stale field (exit 1)
-#   check-release-pin --keys    prints `source <hex>` and `direct <hex16>` for these sources (toolchain/release-pin)
-import hashlib, os, re, sys
-VS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ENTRY = 'toolchain/release.vs'
-NAME = re.compile(r'\[\s*([a-zA-Z][\w.\-]*)')
+# whose local edit the pin does not cover.
+#
+# TWO READINGS, like every other built artifact of the tree (John 2026-12-07: a commit that edits the release tool's
+# source must not need the tool recompiled — the limitation was an artifact of the pin's first version):
+#   every commit (tier 1, no flag): RED only for what keeps a user safe whatever the sources say — the pin row is
+#     well formed, and bin/vs's runner runs the pinned tool and compiles nothing. A pin older than the sources is a
+#     NOTE: the source is ahead of its artifact until the landing, exactly as an edited corpus form reads STALE until
+#     the next pair (scripts/check-artifact-freshness), and bin/vs keeps running the pinned tool, with its note.
+#   the landing (tier 2, --strict; scripts/gate-battery gate 21): a stale `direct` is RED — the landing, on a box with
+#     the engine, compiles the tool, runs toolchain/release-pin and `bin/vs release push`.
+# A stale `source` alone (a required library moved) is a NOTE in both readings: another lane's edit never blocks a push.
+#   check-release-pin [--strict]   CHECK-RELEASE-PIN: OK (exit 0), or FAILED with the reason (exit 1)
+#   check-release-pin --keys       prints `source <hex>`, `direct <hex16>` and `files …` for these sources (release-pin)
+# Bash, not Python (ported 2026-12-07, same keys: the pin of 8062c6b678 reads fresh under both).
+set -uo pipefail
+export LC_ALL=C
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$VS" || exit 2
+ENTRY=toolchain/release.vs
+sha() { { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-64; }
 
-def ns_path(ns):
-    p = 'src/vs/' + ns[len('vs.'):].replace('.', '/').replace('-', '_') + '.vs' if ns.startswith('vs.') else None
-    return p if p and os.path.isfile(os.path.join(VS, p)) else None
-
-def requires(path):
-    t = open(os.path.join(VS, path), encoding='utf-8', errors='replace').read()
-    head = t[:t.find('(:require') + 4000] if '(:require' in t else ''
-    block = head[head.find('(:require'):]
-    depth, end = 0, len(block)
-    for i, c in enumerate(block):
-        if c == '(': depth += 1
-        elif c == ')':
-            depth -= 1
-            if depth == 0: end = i; break
-    return [n for n in NAME.findall(block[:end])]
-
-def closure():
-    seen, todo = set(), [ENTRY]
-    while todo:
-        p = todo.pop()
-        if p in seen: continue
-        seen.add(p)
-        for ns in requires(p):
-            q = ns_path(ns)
-            if q and q not in seen: todo.append(q)
-    return sorted(seen)
-
-def keys():
-    h = hashlib.sha256()
-    for p in closure():
-        h.update(p.encode() + b'\0' + open(os.path.join(VS, p), 'rb').read())
-    d = hashlib.sha256(open(os.path.join(VS, ENTRY), 'rb').read() +
-                       open(os.path.join(VS, 'src/vs/toolchain/release.vs'), 'rb').read()).hexdigest()[:16]
-    return h.hexdigest(), d
-
-src, direct = keys()
-if sys.argv[1:] == ['--keys']:
-    print('source', src); print('direct', direct); print('files', ' '.join(closure())); sys.exit(0)
-pin = {}
-pf = os.path.join(VS, 'toolchain/release.pin')
-if not os.path.isfile(pf):
-    print('check-release-pin: toolchain/release.pin is missing'); sys.exit(1)
-for line in open(pf):
-    f = line.split()
-    if f and not f[0].startswith('#'): pin[f[0]] = f[1:]
-bad = []
-# a library the tool requires moving (cap.vs, sha256.vs, …) is a NOTE, not a red: another lane's edit must not block
-# every push; the release tool's own two files moving without a re-pin is the red
-note = pin.get('source', [''])[0] != src
-if pin.get('direct', [''])[0] != direct: bad.append('direct %s, these sources %s' % (pin.get('direct', ['-'])[0], direct))
-w = pin.get('wasm', [])
-if len(w) != 2 or not re.fullmatch(r'[0-9a-f]{64}', w[0]) or not w[1].isdigit(): bad.append('wasm row is not `wasm <sha256> <bytes>`')
+# the names a file's (:require …) form names: the 4000 characters from its first `(:require`, cut at its closing paren,
+# every `[name` in it
+requires() {
+  awk 'BEGIN { t = "" } { t = t $0 "\n" }
+       END {
+         i = index(t, "(:require"); if (i == 0) exit
+         b = substr(t, i, 4000); d = 0; n = length(b); e = n
+         for (k = 1; k <= n; k++) { c = substr(b, k, 1)
+           if (c == "(") d++
+           else if (c == ")") { d--; if (d == 0) { e = k - 1; break } } }
+         printf "%s", substr(b, 1, e) }' "$1" \
+    | grep -oE '\[[[:space:]]*[a-zA-Z][A-Za-z0-9_.-]*' | sed -E 's/^\[[[:space:]]*//'
+}
+ns_path() { # a vs.* namespace's file under src/vs, when it exists
+  case "$1" in vs.*) ;; *) return 0 ;; esac
+  local p="src/vs/$(printf '%s' "${1#vs.}" | tr '.-' '/_').vs"
+  [ -f "$p" ] && printf '%s\n' "$p"
+  return 0
+}
+closure() {
+  local seen=$'\n' todo=("$ENTRY") p ns q
+  while [ ${#todo[@]} -gt 0 ]; do
+    p="${todo[${#todo[@]}-1]}"; unset 'todo[${#todo[@]}-1]'
+    case "$seen" in *$'\n'"$p"$'\n'*) continue ;; esac
+    seen="$seen$p"$'\n'
+    for ns in $(requires "$p"); do
+      q="$(ns_path "$ns")"
+      [ -n "$q" ] && case "$seen" in *$'\n'"$q"$'\n'*) ;; *) todo+=("$q") ;; esac
+    done
+  done
+  printf '%s' "${seen#$'\n'}" | sort
+}
+FILES="$(closure)"
+SRC="$(while IFS= read -r p; do printf '%s\0' "$p"; cat "$p"; done <<< "$FILES" | sha)"
+DIRECT="$(cat "$ENTRY" src/vs/toolchain/release.vs | sha | cut -c1-16)"
+if [ "${1:-}" = --keys ]; then
+  printf 'source %s\ndirect %s\nfiles %s\n' "$SRC" "$DIRECT" "$(printf '%s' "$FILES" | tr '\n' ' ')"; exit 0
+fi
+strict=0; [ "${1:-}" = --strict ] && strict=1
+PF=toolchain/release.pin
+[ -f "$PF" ] || { echo 'check-release-pin: toolchain/release.pin is missing'; echo 'CHECK-RELEASE-PIN: FAILED'; exit 1; }
+field() { awk -v k="$1" '$1 == k { print $2; exit }' "$PF"; }
+psrc="$(field source)"; pdirect="$(field direct)"
+wrow="$(awk '$1 == "wasm" { $1 = ""; sub(/^ /, ""); print; exit }' "$PF")"
+bad=(); notes=()
+if [ "$pdirect" != "$DIRECT" ]; then
+  m="the pin's direct ${pdirect:--}, these sources $DIRECT: the release tool's source is ahead of its pinned build"
+  if [ $strict = 1 ]; then bad+=("STALE $m — compile it, run toolchain/release-pin, then bin/vs release push")
+  else notes+=("NOTE $m; bin/vs runs the pinned tool until the landing re-pins (tier 2 gate 21)"); fi
+fi
+[ "$psrc" != "$SRC" ] && notes+=("NOTE a library the release tool requires changed since its pin (source ${psrc:0:16}, these ${SRC:0:16}); re-pin at the next release-tool landing")
+printf '%s\n' "$wrow" | grep -qE '^[0-9a-f]{64} [0-9]+$' || bad+=('the wasm row is not `wasm <sha256> <bytes>`')
 # bin/vs runs the pinned tool and never compiles it (the M5 receipt): its runner names no compile and no relative vs-aot
-bv = open(os.path.join(VS, 'bin/vs')).read()
-i = bv.find('vs_release_tool() {'); j = bv.find('\n}\n', i)
-body = bv[i:j] if i >= 0 else ''
-if not body: bad.append('bin/vs has no vs_release_tool')
-elif re.search(r'"\$n" compile|compile toolchain/release', body): bad.append('bin/vs vs_release_tool compiles the release tool')
-elif 'release.pin' not in body: bad.append('bin/vs vs_release_tool does not run the pinned tool')
-if bad:
-    for b in bad: print('check-release-pin: STALE ' + b + ' — run toolchain/release-pin, then bin/vs release push')
-    print('CHECK-RELEASE-PIN: FAILED'); sys.exit(1)
-if note: print('check-release-pin: NOTE a library the release tool requires changed since its pin (source %s, these %s); re-pin at the next release-tool change' % (pin.get('source', ['-'])[0][:16], src[:16]))
-print('CHECK-RELEASE-PIN: OK (%d source files, tool %s)' % (len(closure()), w[0][:16]))
+body="$(awk '/^vs_release_tool\(\) \{/ { on = 1 } on { print } on && /^}$/ { exit }' bin/vs)"
+if [ -z "$body" ]; then bad+=('bin/vs has no vs_release_tool')
+elif printf '%s' "$body" | grep -qE '"\$n" compile|compile toolchain/release'; then bad+=('bin/vs vs_release_tool compiles the release tool')
+elif ! printf '%s' "$body" | grep -q 'release.pin'; then bad+=('bin/vs vs_release_tool does not run the pinned tool'); fi
+for n in "${notes[@]+"${notes[@]}"}"; do echo "check-release-pin: $n"; done
+if [ ${#bad[@]} -gt 0 ]; then
+  for b in "${bad[@]}"; do echo "check-release-pin: $b"; done
+  echo 'CHECK-RELEASE-PIN: FAILED'; exit 1
+fi
+echo "CHECK-RELEASE-PIN: OK ($(printf '%s\n' "$FILES" | wc -l | tr -d ' ') source files, tool ${wrow:0:16}$([ $strict = 1 ] && echo ', strict'))"
