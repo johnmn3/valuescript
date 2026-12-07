@@ -1565,7 +1565,7 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
     if (fork() != 0) _exit(0);   /* the builder is nobody's child: the -e that started it returns at once */
   }
   { FILE *pf = fopen(lp, "w"); if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); } }
-  if (nice(10) < 0) {}
+  if (!sync && nice(10) < 0) {}   /* the install's own step, waited for, runs at the install's priority */
   char lg[PATH_MAX + 200], vs[PATH_MAX + 16], src[PATH_MAX + 64], tool[PATH_MAX + 64], ea[PATH_MAX + 200],
        eaw[PATH_MAX + 200], ean[PATH_MAX + 200], ins[PATH_MAX + 200], dump[PATH_MAX + 200], bak[PATH_MAX + 200],
        cw[PATH_MAX + 200], cwt[PATH_MAX + 200], ew[PATH_MAX + 200], fail[64],

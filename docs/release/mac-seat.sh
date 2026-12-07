@@ -12,7 +12,9 @@
 #   2 vs --version (fetches the pack)
 #   3 vs upgrade (timed; its phases)
 #   4 release check
-#   5 -e '(+ 1 2 3)' twice, cold (THE GATE: prints 6, the second <= 50 ms)
+#   5 -e '(+ 1 2 3)' twice, cold. THE GATE is the FIRST: prints 6, <= 50 ms, and builds nothing in the background
+#     (John 2026-12-07: "stop forcing users to compile what can already be pre-compiled, other than the expression or
+#     file itself, before they try on the first time" — the install and the upgrade above leave -e prepared)
 #   6 settle: wait (cap 600 s) until the background work the first -e started (the expression's native compile, the
 #     fast evaluator's build) has ended; records how long that took and what it was; then -e '(+ 1 2 3)' once, warm
 #   7 fib 25 -e three times, fib 30 -e once
@@ -86,9 +88,11 @@ step() {
 step "vs --version (first launch: fetches and unpacks the pinned engine pack)" bin/vs --version
 step "vs upgrade (engine pack, then records; its RELEASE line names fetch/verify/layout)" bin/vs upgrade
 step "vs release check" bin/vs release check
-step "-e (+ 1 2 3) #1" bin/vs -e '(+ 1 2 3)'
-step "-e (+ 1 2 3) #2 (gate: prints 6, <= 50 ms)" bin/vs -e '(+ 1 2 3)'
+n0=$(wc -l < "$R")
+step "-e (+ 1 2 3) #1 (THE GATE: prints 6, <= 50 ms, starts no build)" bin/vs -e '(+ 1 2 3)'
 gate=$LAST_MS
+first=$(tail -n +"$((n0 + 1))" "$R")
+step "-e (+ 1 2 3) #2" bin/vs -e '(+ 1 2 3)'
 echo "== settle (the background work the cold runs started; cap 600 s)" >> "$R"
 settle 600 >> "$R" 2>&1
 step "-e (+ 1 2 3) #3, after the settle (warm; informative, not the gate)" bin/vs -e '(+ 1 2 3)'
@@ -146,8 +150,11 @@ perl -MTime::HiRes=sleep -MPOSIX=:sys_wait_h -e '
 
 {
   echo "== summary"
-  if [ "$gate" -le 50 ]; then g=PASS; else g=FAIL; fi
-  echo "gate: $g: -e (+ 1 2 3) second run, cold, ${gate} ms (bar <= 50 ms); after the settle ${warm} ms"
+  g=PASS; why=""
+  [ "$gate" -le 50 ] || { g=FAIL; why="$why slower than 50 ms;"; }
+  printf '%s\n' "$first" | grep -qx 6 || { g=FAIL; why="$why did not print 6;"; }
+  ! printf '%s\n' "$first" | grep -q 'in the background' || { g=FAIL; why="$why started a background build;"; }
+  echo "gate: $g: -e (+ 1 2 3) FIRST run after the install, ${gate} ms (bar <= 50 ms, prints 6, builds nothing)${why:+ —$why}; after the settle ${warm} ms"
   grep -E '^wall|^tier-up|^poll|^settle' "$R" | tr '\n' ';'; echo
   date
   uptime

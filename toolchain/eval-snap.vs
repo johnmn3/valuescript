@@ -106,7 +106,7 @@
 ;; build. So the snap point first grows memory to SNAP-PAGES: every dump is SNAP-PAGES pages + the globals, the pack's
 ;; snap.wasm and snap.dumplen fit every machine, and the image stays sparse (vs.c snap_write_image: the grown pages are
 ;; holes). A snap point already past SNAP-PAGES grows nothing and dumps its own length (that machine bakes locally, as
-;; before); test/vs/eval_snap_pages_test.vs fails when the pack's evaluator gets within a quarter of it.
+;; before); test/vs/eval_snap_pages_test.vs fails when the installed pack's evaluator dumped past it.
 (def SNAP-PAGES 1536)
 
 (defn- dump-body
