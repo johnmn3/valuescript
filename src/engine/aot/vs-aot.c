@@ -889,6 +889,39 @@ static const char *aot_opt(void) {
   return o && o[0] == '-' && o[1] == 'O' && strlen(o) <= 4 ? o : "-O2";
 }
 #define COMP_FLAGS (char *) aot_opt(), "-fPIC", "-ffunction-sections", "-fdata-sections", "-fvisibility=hidden", GUARD, "-w", "-c"
+/* THE THIN LINK (T7, 2026-12-05): ON by default under the pinned clang.wasm + lld.wasm (cc-wasm-boot), as distributed
+ * ThinLTO: each file compiles to bitcode (-flto=thin, cached per file as before), lld writes one index per object
+ * (--thinlto-index-only, no code generated: < 1 s for 563 files on one core), and each object's backend — its own
+ * code plus the small functions it imports from the other files — is its own clang process, `jobs` at a time, cached
+ * by its index (THE BACKEND CACHE, compile_native). lld's in-process thin link was the earlier T7 shape: MEASURED
+ * 2026-12-02 under lld.wasm (no threads in WASI) 259 s for the same 563 files, so a first build minutes slower;
+ * distributed, the backends run on every core. MEASURED 2026-12-05 (box, 8-core Xeon, cc-wasm-boot, prim_rows' 563
+ * files, 8 at a time): -O2 per file 17.9 s; thin 10.3 s bitcode + 0.5 s index + 24.5 s backends at import limit 30
+ * (39.7 s at LLVM's default 100); the 31 rows' native geomean ×0.840 of -O2 at 30, ×0.806 at 100, ×0.938 at 10
+ * (docs/receipts/t7-thin-lto/). VS_AOT_LTO=0 is the per-file build; VS_AOT_LTO=thin asks for it under any other
+ * clang + lld ($CC); VS_AOT_LTO_IMPORT=<n> the import limit (instructions). Off under -O0, on Windows (lld-link's
+ * spelling is another), under any other compiler, and by default off Linux (macOS: VS_AOT_LTO=thin, not yet measured).
+ * In the recipe when on, so bitcode and its module.so have their own keys and directories. */
+static int aot_lto(void) {
+#ifdef _WIN32
+  return 0;
+#else
+  const char *o = getenv("VS_AOT_LTO");
+  if ((o && !strcmp(o, "0")) || !strcmp(aot_opt(), "-O0")) return 0;
+  if (o && !strcmp(o, "thin")) return 1;
+#ifndef __linux__
+  return 0; /* on by default only where measured (ELF lld); macOS asks with VS_AOT_LTO=thin until ld64.lld's run is */
+#endif
+  const char *c = cc_name(), *b = strrchr(c, '/');
+  b = b ? b + 1 : c;
+  return !strcmp(b, "cc-wasm-boot");
+#endif
+}
+static int aot_lto_import(void) {
+  const char *o = getenv("VS_AOT_LTO_IMPORT");
+  long n = o && *o ? strtol(o, 0, 10) : 30;
+  return n >= 0 && n < 100000 ? (int) n : 30;
+}
 #if defined(__APPLE__)
   #define LINK_FLAGS "-shared", "-undefined", "dynamic_lookup" /* vs_* come from the loader */
 #elif defined(_WIN32)
@@ -1041,6 +1074,7 @@ static void recipe_hash(char out[65]) {
            "-shared"
 #endif
   );
+  if (aot_lto()) { size_t L = strlen(line); snprintf(line + L, sizeof line - L, "lto thin import %d\n", aot_lto_import()); }
   sha_str(line, out);
 }
 static int jobs_default(void) {
@@ -1125,6 +1159,158 @@ static int log_kills(const char *log) {
  * all include the module's own module.h, so its hash joins the key (`shared`): MEASURED before (2026-11-28, CP33e's
  * session image valuescript-dev.wasm, 211 MB of C in 11 files, ~6 min of cc on this 4-core box) the unnamed build
  * compiled into its scratch directory alone, so a build stopped part way kept nothing and every later one began again. */
+#ifndef _WIN32
+/* sha256 of a file's bytes into s (0: unreadable; a missing .imports file is read as empty by the caller) */
+static int sha_add_file(sha256 *s, const char *path) {
+  FILE *f = fopen(path, "rb");
+  unsigned char buf[65536];
+  size_t k;
+  if (!f) return 0;
+  while ((k = fread(buf, 1, sizeof buf, f)) > 0) sha_update(s, buf, k);
+  fclose(f);
+  return 1;
+}
+/* THE THIN LINK's two steps after the bitcode (aot_lto): lld's index of the n objects, then one backend per object,
+ * `jobs` at a time. *nat_out gets the n native objects to link (each malloc'd), *cached_out which of them are the
+ * backend cache's (kept) rather than tmpdir's (removed after the link). -1, or the failing object's index (n: the
+ * index link).
+ * THE BACKEND CACHE: <objcache>/thin/<key>.o, key = sha256 of the recipe, the object's own name (its bitcode's key)
+ * and the bytes of its index and its .imports list. A backend's output is decided by its bitcode and what its index
+ * says (the functions it imports, by module path and module hash, and the whole-link facts about its symbols), so an
+ * unchanged index over an unchanged object is the same code: after one file of a program changes, only the backends
+ * whose index changed run again. */
+static int thin_backends(int n, char **objs, const char *tmpdir, const char *objcache, const char *rhex, const char *log,
+                         int jobs, char ***nat_out, char **cached_out, int *hits_out) {
+  char idxdir[4700], bedir[4600], prefix[4700], pre_flag[9600], lim[64], idxso[4800];
+  char **nat = calloc((size_t) n, sizeof *nat), *cached = calloc((size_t) n, 1);
+  pid_t *pid = calloc((size_t) n, sizeof *pid);
+  char *again = calloc((size_t) n, 1);
+  int bad = -1, hits = 0;
+  if (!nat || !cached || !pid || !again) die(71, "memory", "out of memory");
+  *nat_out = nat;
+  *cached_out = cached;
+  snprintf(idxdir, sizeof idxdir, "%s/idx", tmpdir);
+  rm_rf(idxdir);
+  mkdirs(idxdir);
+  { /* every object lies in one directory (the object cache's, or tmpdir with no cache): its index goes to idxdir */
+    const char *sl = strrchr(objs[0], '/');
+    size_t L = sl ? (size_t) (sl - objs[0]) + 1 : 0;
+    snprintf(prefix, sizeof prefix, "%.*s", (int) L, objs[0]);
+    for (int i = 1; i < n; i++)
+      if (strncmp(objs[i], prefix, L) || strchr(objs[i] + L, '/')) {
+        fprintf(stderr, "vs-aot: the thin link: %s is not in %s\n", objs[i], prefix);
+        return n;
+      }
+  }
+  snprintf(pre_flag, sizeof pre_flag, "-Wl,--thinlto-prefix-replace=%s;%s/", prefix, idxdir);
+  snprintf(lim, sizeof lim, "-Wl,-mllvm,-import-instr-limit=%d", aot_lto_import());
+  snprintf(idxso, sizeof idxso, "%s/index.so", idxdir);
+  {
+    char **argv = calloc((size_t) n + 24, sizeof *argv);
+    int a = 0;
+    if (!argv) die(71, "memory", "out of memory");
+    argv[a++] = (char *) cc_name();
+    { char *lf[] = {LINK_FLAGS}; for (size_t k = 0; k < sizeof lf / sizeof *lf; k++) argv[a++] = lf[k]; }
+    argv[a++] = "-flto=thin";
+    argv[a++] = (char *) aot_opt();
+    argv[a++] = "-Wl,--thinlto-index-only";
+    argv[a++] = "-Wl,--thinlto-emit-imports-files";
+    argv[a++] = pre_flag;
+    argv[a++] = lim;
+    argv[a++] = "-o";
+    argv[a++] = idxso;
+    for (int i = 0; i < n; i++) argv[a++] = objs[i];
+    argv[a++] = "-lm";
+    argv[a] = 0;
+    int ok = run(argv, log, 0);
+    free(argv);
+    if (!ok) return n;
+  }
+  if (objcache) { snprintf(bedir, sizeof bedir, "%s/thin", objcache); mkdirs(bedir); }
+  /* the keys, and the hits */
+  for (int i = 0; i < n; i++) {
+    const char *base = objs[i] + strlen(prefix);
+    char idx[4800], imp[4800], key[65];
+    snprintf(idx, sizeof idx, "%s/%s.thinlto.bc", idxdir, base);
+    snprintf(imp, sizeof imp, "%s/%s.imports", idxdir, base);
+    if (!exists(idx)) { fprintf(stderr, "vs-aot: the thin link wrote no index for %s\n", objs[i]); return i; }
+    size_t m = (objcache ? strlen(bedir) : strlen(tmpdir)) + strlen(base) + 96;
+    nat[i] = malloc(m);
+    if (!nat[i]) die(71, "memory", "out of memory");
+    if (objcache) {
+      sha256 s;
+      char head[400];
+      sha_init(&s);
+      snprintf(head, sizeof head, "thin backend\nrecipe:%s\nobject:%s\n", rhex, base);
+      sha_update(&s, head, strlen(head));
+      if (!sha_add_file(&s, idx)) return i;
+      sha_update(&s, "\nimports:\n", 10);
+      sha_add_file(&s, imp);
+      sha_hex(&s, key);
+      snprintf(nat[i], m, "%s/%s.o", bedir, key);
+      if (exists(nat[i])) { cached[i] = 1; hits++; }
+    } else
+      snprintf(nat[i], m, "%s/%s.native.o", tmpdir, base);
+  }
+  *hits_out = hits;
+  /* the backends: a miss compiles to <out>.tmp.<pid> and is published by rename; one killed by a signal runs once more */
+  {
+    int next = 0, running = 0;
+    char **tmp = calloc((size_t) n, sizeof *tmp);
+    if (!tmp) die(71, "memory", "out of memory");
+    for (;;) {
+      while (bad < 0 && running < jobs) {
+        int k = -1;
+        for (int i = 0; i < n; i++) if (again[i] == 1) { k = i; break; }
+        if (k < 0) {
+          while (next < n && cached[next]) next++;
+          if (next >= n) break;
+          k = next++;
+        } else
+          again[k] = 2;
+        char idx[4800], idxf[4900], *base = objs[k] + strlen(prefix);
+        snprintf(idx, sizeof idx, "%s/%s.thinlto.bc", idxdir, base);
+        snprintf(idxf, sizeof idxf, "-fthinlto-index=%s", idx);
+        if (!tmp[k]) {
+          size_t m = strlen(nat[k]) + 32;
+          tmp[k] = malloc(m);
+          if (!tmp[k]) die(71, "memory", "out of memory");
+          snprintf(tmp[k], m, "%s.tmp.%ld", nat[k], (long) getpid());
+        }
+        char *argv[] = {(char *) cc_name(), (char *) aot_opt(), "-fPIC", "-ffunction-sections", "-fdata-sections", "-w", "-c",
+                        "-x", "ir", objs[k], idxf, "-o", tmp[k], 0};
+        pid[k] = spawn(argv, log, 0);
+        if (pid[k] < 0) { bad = k; break; }
+        running++;
+      }
+      if (running == 0) break;
+      int st;
+      pid_t p = waitpid(-1, &st, 0);
+      if (p < 0) { if (errno == EINTR) continue; break; }
+      for (int k = 0; k < n; k++)
+        if (pid[k] == p) {
+          pid[k] = 0;
+          running--;
+          if (WIFEXITED(st) && WEXITSTATUS(st) == 0) {
+            if (rename(tmp[k], nat[k]) != 0 && !exists(nat[k]) && bad < 0) bad = k;
+            else if (objcache) cached[k] = 1; /* published: the cache's now, kept after the link */
+          } else if (WIFSIGNALED(st) && !again[k] && bad < 0) {
+            again[k] = 1;
+            if (jobs > 1) jobs /= 2;
+          } else if (bad < 0) bad = k;
+          break;
+        }
+    }
+    for (int i = 0; i < n; i++) { if (tmp[i]) { if (bad >= 0) remove(tmp[i]); free(tmp[i]); } }
+    free(tmp);
+  }
+  free(pid);
+  free(again);
+  rm_rf(idxdir);
+  rmdir(idxdir);
+  return bad;
+}
+#endif
 static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache, int shared) {
   char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
   char **srcs, **objs, **fin;
@@ -1224,7 +1410,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       again--;
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[k]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
-      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], 0};
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[k], aot_lto() ? "-flto=thin" : 0, 0};
       fprintf(stderr, "vs-aot: %s was killed by a signal; compiling it again alone, then %d at a time\n", srcs[k], jobs);
       pid[k] = spawn(argv, log, 0);
       tstart[k] = now_ms();
@@ -1242,7 +1428,7 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       else snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
-      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], 0};
+      char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], aot_lto() ? "-flto=thin" : 0, 0};
       pid[next] = spawn(argv, log, 0);
       tstart[next] = now_ms();
       if (pid[next] < 0) { bad = next; break; }
@@ -1295,6 +1481,22 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       }
   }
   t1 = now_ms();
+  char **lk = objs, **nat = 0, *natc = 0; /* the objects linked: the bitcode's backends under the thin link */
+#ifndef _WIN32
+  if (bad < 0 && aot_lto()) {
+    int bh = 0, tb;
+    double t2 = now_ms();
+    tb = thin_backends(n, objs, tmpdir, objcache, objcache ? rhex : "none", log, jobs_default(), &nat, &natc, &bh);
+    if (tb >= 0) {
+      fprintf(stderr, "vs-aot: the thin link failed (%s); log %s\n", tb < n ? objs[tb] : "the index", log);
+      bad = n;
+    } else {
+      note("vs-aot: %s: the thin link: %d backends, %d from the cache, %d run, in %.0f ms\n", CUR_MODULE, n, bh, n - bh,
+           now_ms() - t2);
+      lk = nat;
+    }
+  }
+#endif
   if (bad < 0) {
     char **argv = calloc((size_t) n + 8, sizeof *argv);
     int a = 0;
@@ -1324,14 +1526,14 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
     if (!rf) die(73, "link: the response file", rsp);
     for (int i = 0; i < n; i++) {
       fputc('"', rf);
-      for (const char *c = objs[i]; *c; c++) { if (*c == '\\' || *c == '"') fputc('\\', rf); fputc(*c, rf); }
+      for (const char *c = lk[i]; *c; c++) { if (*c == '\\' || *c == '"') fputc('\\', rf); fputc(*c, rf); }
       fputs("\"\n", rf);
     }
     if (fclose(rf) != 0) die(73, "link: the response file", rsp);
     snprintf(rspa, sizeof rspa, "@%s", rsp);
     argv[a++] = rspa;
 #else
-    for (int i = 0; i < n; i++) argv[a++] = objs[i];
+    for (int i = 0; i < n; i++) argv[a++] = lk[i];
 #endif
     argv[a++] = "-lm";
     argv[a] = 0;
@@ -1341,10 +1543,12 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   if (bad >= 0) {
     fprintf(stderr, "vs-aot: %s failed (%s); log %s\n", bad < n ? "compile" : "link", bad < n ? srcs[bad] : tmpobj, log);
     for (int i = 0; i < n; i++) if (fin[i] && objs[i] && strcmp(objs[i], fin[i])) remove(objs[i]); /* a .tmp left */
+    if (nat) for (int i = 0; i < n; i++) if (nat[i] && !natc[i] && !objcache) remove(nat[i]);
     remove(tmpobj);
     exit(73);
   }
   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
+  if (nat) { for (int i = 0; i < n; i++) { if (nat[i] && !natc[i]) remove(nat[i]); free(nat[i]); } free(nat); free(natc); }
   for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
 #ifdef _WIN32

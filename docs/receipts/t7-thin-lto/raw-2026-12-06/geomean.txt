@@ -1,0 +1,4 @@
+round 1 rows: thin/base native geomean x0.778 over 31 rows
+round 1 stored: thin/base native geomean x0.811 over 3 rows
+round 2 rows: thin/base native geomean x0.906 over 31 rows
+round 2 stored: thin/base native geomean x1.141 over 3 rows
