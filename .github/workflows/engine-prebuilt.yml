@@ -65,7 +65,7 @@ jobs:
     # Actually on push, inputs.darwin_arm_runner is null, and `null && x` is falsy, so matrix.os is used.
     # On dispatch, the input replaces only the darwin-aarch64 row via the expression above — wait, the expression
     # applies to every row. For linux, matrix.host != darwin-aarch64 so the first part is false and we use matrix.os.
-    timeout-minutes: 180
+    timeout-minutes: 300   # the linux-x86_64 leg ran 2h26m to its nrepl step on run 47752419524 (1h50m on 47706100139): a slow runner meets 180 with the fresh-clone gate still to run
     defaults:
       run:
         shell: bash

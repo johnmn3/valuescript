@@ -174,7 +174,8 @@ if [ -f "$rpin" ]; then
   rh=$(awk '$1 == "wasm" { print $2 }' "$rpin")
   rst="${VS_RELEASE_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/release/store}"
   [ -f "$rst/sha256/$rh" ] || bash "$tree/toolchain/release-store" pull "$tree" "$rst" || true
-  rgot=$([ -f "$rst/sha256/$rh" ] && { sha256sum "$rst/sha256/$rh" 2>/dev/null || shasum -a 256 "$rst/sha256/$rh"; } | cut -c1-64)
+  rgot=""   # under set -e an absent blob made the bare $( [ -f … ] && … ) assignment end the pack (run 47827211020)
+  if [ -f "$rst/sha256/$rh" ]; then rgot=$({ sha256sum "$rst/sha256/$rh" 2>/dev/null || shasum -a 256 "$rst/sha256/$rh"; } | cut -c1-64); fi
   if [ "$rgot" = "$rh" ]; then
     install_obj "$rst/sha256/$rh" release-tool || echo "build-and-pack: GAP the release tool ${rh:0:16} did not build" >&2
   else
@@ -664,6 +665,31 @@ if [ -d "$packc/vs" ]; then
     install_obj "$w" "cache-${base%.wasm}" || gap "AOT failed for $w"
   done < <(find "$packc/vs" -type f -name '*.wasm' ! -name '*.building.wasm')
 fi
+
+# THE -e TIER-UP'S SYSTEM OBJECTS (John 2026-12-07 7:53 AM ET: "It needs to stop putting entire system compiles on to end
+# users like that. That's a regression."). A `vs -e` form the interpreter answered slowly is compiled natively in the
+# background (vs.c tier_kick): its program is the whole system linked with the form — the validation build of out.wasm
+# (528 C files) and the mesh's e.threads.wasm (1012) at 4c3a4ad633 — and on John's M5 each form compiled all of it
+# (8 min a form, two at once). Two forms share all but a file or a few (fib 25 / fib 27: 527/528 and 1011/1012), so the
+# pack carries the objects of a few representative forms under prebuilt/objects/<host> (vs-aot --pack-objects: keyed by
+# the text and the flags, not the compiler), and a user's tier-up compiles the files its form changes, at most
+# VS_AOT_MAX_COMPILE (64); with no prebuilt/objects the tier-up does not run at all.
+eobj="$aot/prebuilt/objects/$host"
+rm -rf "$eobj"
+mkdir -p "$eobj"
+for form in '(+ 1 2)' \
+            '(do (defn- fib [n] (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2))))) (println (fib 27)))' \
+            '(do (defn- f [m] (reduce-kv (fn [a k v] (assoc a (keyword (str k)) (* v v))) {} m)) (println (count (f (zipmap (range 1000) (range 1000))))))' \
+            '(println (apply str (interpose "," (map (fn [x] (str "x" x)) (filter odd? (range 50))))))'; do
+  echo "build-and-pack: -e tier-up objects for $form"
+  VS_E_SNAP=0 VS_E_ANY=0 VS_E_TIER=0 VS_MESH_PRECOMPILE_ONLY=1 VS_AOT_MAX_COMPILE=0 VS_AOT_NO_COMPILE= \
+    run_to 3600 -- "$tree/bin/vs" -e "$form" || gap "-e tier-up compile failed for $form"
+done
+while IFS= read -r w; do
+  "$VS_AOT" --pack-objects "$w" "$eobj" || gap "-e tier-up objects: $w"
+done < <(find "$packc/vs/run-e" -name prog.threads.wasm 2>/dev/null; find "$packc/vs/compile" -maxdepth 2 -name out.wasm 2>/dev/null)
+echo "build-and-pack: -e tier-up objects: $(find "$eobj" -name '*.o' | wc -l | tr -d ' ') in $eobj ($(du -sh "$eobj" | cut -f1))"
+[ -n "$(find "$eobj" -name '*.o' | head -1)" ] || { rm -rf "$eobj"; gap "no -e tier-up objects: the tier-up stays off on this pack"; }
 
 unset XDG_CACHE_HOME
 
