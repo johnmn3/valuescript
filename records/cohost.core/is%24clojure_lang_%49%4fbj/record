@@ -1,0 +1,13 @@
+vs-record 1
+name cohost.core/is$clojure_lang_IObj
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:dbcdcf0663202919a6ae079adec26b54c527bb27c76422d60b058b99a9e8804e 90
+module meta meta.wasm sha256:39ea49d7b838b7c098597f4809ff9ef49a86896d99f1894bc109f1afc5d2a497 500 kind=0
+module fn fn.wasm sha256:dbcbe1d156d9fd303759b222609b3c5290fb046f139068791802d37673f3614d 479 kind=1 arity=65
+leaf meta 0 "cohost.core/is$clojure_lang_IObj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "\x01clojure.lang.IObj"
+leaf fn 1 "cohost.shim/instance-of?"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

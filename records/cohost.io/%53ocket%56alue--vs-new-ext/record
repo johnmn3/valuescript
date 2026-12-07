@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.io/SocketValue--vs-new-ext
+source vendor/cohost/src/cohost/io.cljc
+span sha256:e7925f5b9dd59adc2d1dc1c549df3deacc524c6d22156e35a5a6a6b8b029c7df 129
+order 1000000
+module fn fn.wasm sha256:38857e8da73846996b1c47f5603b2d8c4dd8312fe605ee9b92387625512bc7b3 826 kind=1 arity=69
+leaf fn 0 "cohost.io/SocketValue--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--1630234044"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+leaf fn 5 "vs.core/prog-h-rec-ext"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

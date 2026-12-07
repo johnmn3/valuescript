@@ -1,0 +1,50 @@
+vs-record 1
+name cohost.core/compare
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:8c98ce65f27b2f510cf5b1134bf5acfb1f6a33e6e49bc606fb592295adfacd3b 560
+module meta meta.wasm sha256:ed878ee18ed523c1d8cc4898bc2257d7c9c4c8a20266bd44e2d04499aaa31c45 1153 kind=0
+module fn fn.wasm sha256:0b7f20bc43f31bfa58a052e220007f7450327da83188dbee4a6a6a56e172f191 2379 kind=1 arity=66
+leaf meta 0 "cohost.core/compare"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "list"
+leaf meta 12 "\x02:doc"
+leaf meta 13 "Comparator. Returns a negative number, zero, or a positive number\x0a  when x is logically 'less than', 'equal to', or 'greater than'\x0a  y. Same as Java x.compareTo(y) except it also works for nil, and\x0a  compares numbers and collections in a type-independent manner. x\x0a  must implement Comparable"
+leaf meta 14 "\x02:inline"
+leaf meta 15 "clo-70ee82806daa04b5"
+leaf meta 16 "\x02:added"
+leaf meta 17 "1.0"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:value?"
+leaf fn 4 "get"
+leaf fn 5 "boolean"
+leaf fn 6 "map?"
+leaf fn 7 "\x02:cohost.memory/root"
+leaf fn 8 "\x02:cohost/kind"
+leaf fn 9 "identical?"
+leaf fn 10 "\x02:memory/form"
+leaf fn 11 "some?"
+leaf fn 12 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 13 "\x02:type"
+leaf fn 14 "\x02:cohost.memory/no-hosting"
+leaf fn 15 "\x02:op"
+leaf fn 16 "\x02:canonical-form"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "ex-info"
+leaf fn 19 "throw-error"
+leaf fn 20 "compare"
+inline cohost.shim/Util-compare
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

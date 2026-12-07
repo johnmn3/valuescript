@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/Double-toString
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:789af030eb28f346fe33bc66ab6912bd63baa5aa5aa869f1832acf595900cc29 90
+module meta meta.wasm sha256:6b0f6b13ac33fd4c0062f923811e0574fb9f1859fa32fc8246232393398f8f36 495 kind=0
+module fn fn.wasm sha256:091c6b5d5f5c0e129d7c0cd4db65b06d87d06a165be4cae88ce1aa8a5f610fa3 736 kind=1 arity=65
+leaf meta 0 "cohost.shim/Double-toString"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "cohost.shim/h-double-str"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-float?"
+leaf fn 3 "str"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

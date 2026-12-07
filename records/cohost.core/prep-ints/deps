@@ -1,0 +1,14 @@
+clojure.core/merge
+clojure.core/nth
+cohost.core/case-map
+cohost.core/fits-table?
+cohost.core/int
+cohost.core/map
+cohost.core/maybe-min-hash
+cohost.core/shift-mask
+cohost.core/zero?
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn

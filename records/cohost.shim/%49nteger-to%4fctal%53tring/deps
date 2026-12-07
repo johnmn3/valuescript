@@ -1,0 +1,4 @@
+cohost.shim/radix-str
+cohost.shim/unsigned
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

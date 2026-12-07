@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/RT-uncheckedFloatCast
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:af266ded6c75b9692bed9a4c6899976d08df0699913fa8437b7c1be986453f21 40
+module value value.wasm sha256:0b92ff7e2c29a630050cbea8e3e4b141685702557db3b6ed090a8f81976a7840 521 kind=2
+module meta meta.wasm sha256:6141339021fe35754cc9ec734b93c05eb9b6030e9e32cf39533aedda1372a890 498 kind=0
+leaf value 0 "cohost.shim/RT-uncheckedFloatCast"
+leaf value 1 "cohost.shim/RT-floatCast"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/RT-uncheckedFloatCast"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

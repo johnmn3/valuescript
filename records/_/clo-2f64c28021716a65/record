@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2f64c28021716a65
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-2f64c28021716a65 clo-2f64c28021716a65.wasm sha256:8b00f31d3981eb75f48bb740f84a4c1d304127f8e757924b82b9c86b36ad4db7 488 kind=1 cid=clo-2f64c28021716a65 capc=0 argc=1 arity=65
+leaf clo-2f64c28021716a65 0 "\x01java.lang.Float"
+leaf clo-2f64c28021716a65 1 "cohost.adapter/host-instance?"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

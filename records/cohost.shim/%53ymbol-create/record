@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/Symbol-create
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:258c7154907f4de157deb347dd3692bc79c6c05fb5eaa42a30f3557adb31ab27 68
+module meta meta.wasm sha256:0bf9f05f91adaf55c727281b5260fa02db0065d416e7aaedb370e66cccf6c559 493 kind=0
+module fn fn.wasm sha256:b1a2eef165ec7a0630cff29c78c51db68aa78b05ebcc60e6dae0233475a1db9d 453 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:e661ebd0988f132f397a9f3a91d6c62e85fb53692732bde0421f257c58dcc9f6 464 kind=1 arity=66
+leaf meta 0 "cohost.shim/Symbol-create"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf fn 0 "symbol"
+leaf fn.1 0 "symbol"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

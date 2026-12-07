@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/LongRange-create
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:de6301a8c9223f6f1406bb9988e8e1b9f3770d486db2277842b50dd6de335411 35
+module value value.wasm sha256:724b9bbfcc19b78edac634303be6865c9414eda254d5efb558f07db64b4993e3 516 kind=2
+module meta meta.wasm sha256:a6ac73be359c077d42481c60ae1640e7c5926ed84de41bb71a27ca1b7e12afbb 493 kind=0
+leaf value 0 "cohost.shim/LongRange-create"
+leaf value 1 "cohost.shim/Range-create"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/LongRange-create"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

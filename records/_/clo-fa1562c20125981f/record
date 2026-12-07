@@ -1,0 +1,9 @@
+vs-record 1
+name clo-fa1562c20125981f
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
+module clo-fa1562c20125981f clo-fa1562c20125981f.wasm sha256:1162a9e79dbfd26c08d1f247033c7c5a71ffcb6f76c600bb88022fc1047f7f93 541 kind=1 cid=clo-fa1562c20125981f capc=1 argc=0 arity=65
+leaf clo-fa1562c20125981f 0 "clo-c53ef8dcb22b6524"
+leaf clo-fa1562c20125981f 1 "lazy-seq*"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

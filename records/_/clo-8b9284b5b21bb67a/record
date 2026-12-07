@@ -1,0 +1,13 @@
+vs-record 1
+name clo-8b9284b5b21bb67a
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a959c365e3ace09f88eaeb18241d40d249fa402763971c216a79d47f885af443 315
+module clo-8b9284b5b21bb67a clo-8b9284b5b21bb67a.wasm sha256:2014954f49c9f4fc9d36021a4498d3f3c6b93f7bb83b8544cba5ccf19439914a 576 kind=1 cid=clo-8b9284b5b21bb67a capc=0 argc=1 arity=65
+leaf clo-8b9284b5b21bb67a 0 "\x01."
+leaf clo-8b9284b5b21bb67a 1 "list"
+leaf clo-8b9284b5b21bb67a 2 "\x01clojure.lang.RT"
+leaf clo-8b9284b5b21bb67a 3 "\x01cohost.core\x00uncheckedDoubleCast"
+leaf clo-8b9284b5b21bb67a 4 "concat"
+leaf clo-8b9284b5b21bb67a 5 "seq"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

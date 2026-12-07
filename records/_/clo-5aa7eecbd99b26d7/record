@@ -1,0 +1,16 @@
+vs-record 1
+name clo-5aa7eecbd99b26d7
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:8f5c848a92713a1c7469eeb458ad1faff439892f7722c68a7ecdaff9c4bac12b 313
+module clo-5aa7eecbd99b26d7 clo-5aa7eecbd99b26d7.wasm sha256:be20f55a9769d86634edd25d9b947df7abedd92df1518c194f893019a8d235e6 816 kind=1 cid=clo-5aa7eecbd99b26d7 capc=1 argc=1 arity=66
+leaf clo-5aa7eecbd99b26d7 0 "file:"
+leaf clo-5aa7eecbd99b26d7 1 "vs.core/char-count"
+leaf clo-5aa7eecbd99b26d7 2 "\x04/"
+leaf clo-5aa7eecbd99b26d7 3 "nth"
+leaf clo-5aa7eecbd99b26d7 4 "vs.core/num-not-equals"
+leaf clo-5aa7eecbd99b26d7 5 "/"
+leaf clo-5aa7eecbd99b26d7 6 ""
+leaf clo-5aa7eecbd99b26d7 7 "str"
+leaf clo-5aa7eecbd99b26d7 8 "cohost.http/new-url"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-0e39c1d5f89216c8
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:b861afe9a4a3e774746b501b32bc07641fb97b09fe78060c75e0a8d0ed7f9ea9 1782
+module clo-0e39c1d5f89216c8 clo-0e39c1d5f89216c8.wasm sha256:a8660ef221007adeec50fdafb5ac7dcc9145edca0e36d28a1d98322f577ebca5 592 kind=1 cid=clo-0e39c1d5f89216c8 capc=2 argc=0 arity=66
+leaf clo-0e39c1d5f89216c8 0 "\x02:ok"
+leaf clo-0e39c1d5f89216c8 1 "\x02:invalid"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

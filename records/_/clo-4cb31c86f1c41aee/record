@@ -1,0 +1,8 @@
+vs-record 1
+name clo-4cb31c86f1c41aee
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
+module clo-4cb31c86f1c41aee clo-4cb31c86f1c41aee.wasm sha256:ba86893dc4fe4a6dba90279ccf2009455d7a6be761390b8a2a2a772844c41baa 481 kind=1 cid=clo-4cb31c86f1c41aee capc=0 argc=2 arity=66
+leaf clo-4cb31c86f1c41aee 0 "clojure.edn/read-string"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

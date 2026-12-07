@@ -1,0 +1,57 @@
+vs-record 1
+name cohost.core/get
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:34c0e00606a7fc3fac3de6581e731059aa16806d6bca2eb32513fd869f8d2346 518
+module meta meta.wasm sha256:664a8a83e97b9c3b962801e85655dcced3eb838ce071618ddbac414053427a2f 1056 kind=0
+module fn fn.wasm sha256:e0f3f52fea048e9b13756fb2572893f0776e5da0d83eef41661245bbfa294112 2295 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:e4e95d58a5ad57b05b5f664d6b06633a0ba78c8a6dedcb2de488de6514ad98bb 513 kind=1 arity=67
+leaf meta 0 "cohost.core/get"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01map"
+leaf meta 10 "\x01key"
+leaf meta 11 "\x01not-found"
+leaf meta 12 "list"
+leaf meta 13 "\x02:doc"
+leaf meta 14 "Returns the value mapped to key, not-found or nil if key not present\x0a  in associative collection, set, string, array, or ILookup instance."
+leaf meta 15 "\x02:inline"
+leaf meta 16 "clo-e03abc1a8a4c515e"
+leaf meta 17 "make-variadic-fn"
+leaf meta 18 "\x02:added"
+leaf meta 19 "1.0"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+leaf fn 0 "cohost.shim/h-sorted?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "get"
+leaf fn 6 "identical?"
+leaf fn 7 "cohost.memory/t-get"
+leaf fn 8 "cohost.memory/hosting"
+leaf fn 9 "deref"
+leaf fn 10 "\x02:value?"
+leaf fn 11 "boolean"
+leaf fn 12 "\x02:vector"
+leaf fn 13 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 14 "\x02:type"
+leaf fn 15 "\x02:cohost.memory/no-hosting"
+leaf fn 16 "\x02:op"
+leaf fn 17 "\x02:kind"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.core/num-integer?"
+leaf fn 22 "\x02:ops"
+leaf fn 23 "\x02:get"
+leaf fn.1 0 "cohost.shim/RT-get"
+inline cohost.shim/RT-get
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

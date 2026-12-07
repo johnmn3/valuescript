@@ -1,0 +1,15 @@
+vs-record 1
+name cohost.shim/-compareTo
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6482699cba1b9f4974195d276dde88f48cade5fdfb017f3bbb2363b22c1ffafa 24
+module value value.wasm sha256:10da17db7f6d8dbb32e59033b5943d92095a6adb7c2189ca7ee457b07644cce2 493 kind=2
+module meta meta.wasm sha256:4d8529e582ae34f13549fb523ffc0d47e6cd1d87b76e54e99c1bc87e06b063d6 487 kind=0
+leaf value 0 "cohost.shim/-compareTo"
+leaf value 1 "compare"
+leaf value 2 "lookup-value"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/-compareTo"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

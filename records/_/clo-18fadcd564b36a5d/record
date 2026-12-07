@@ -1,0 +1,12 @@
+vs-record 1
+name clo-18fadcd564b36a5d
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:731a694829431e7407dc1cf9f016ac4a11774d2c9ac31831ffcf5b7268c4bf83 633
+module clo-18fadcd564b36a5d clo-18fadcd564b36a5d.wasm sha256:9862491f45d047bff2f1adbb8626d9b5f98c80c6f67b9f68388a4db59764748c 758 kind=1 cid=clo-18fadcd564b36a5d capc=3 argc=0 arity=67
+leaf clo-18fadcd564b36a5d 0 "clo-2ce21efb4c03cc95"
+leaf clo-18fadcd564b36a5d 1 "identity"
+leaf clo-18fadcd564b36a5d 2 "clo-03585f43053d8876"
+leaf clo-18fadcd564b36a5d 3 "clo-8a2429777b4f28f2"
+leaf clo-18fadcd564b36a5d 4 "cohost.adapter/try-all"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

@@ -1,0 +1,16 @@
+clojure.core/merge
+cohost.adapter/interned-var
+cohost.adapter/resolve-core
+cohost.adapter/var-root
+contains?
+list
+nil?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-setof-own
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/some-chain
+vs.macros/when-core

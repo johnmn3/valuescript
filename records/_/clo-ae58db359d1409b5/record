@@ -1,0 +1,13 @@
+vs-record 1
+name clo-ae58db359d1409b5
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:14fa7f2f74d33d9209cff11b54f9f96311e0d5cae65b9aa6ffad8d53053736eb 341
+module clo-ae58db359d1409b5 clo-ae58db359d1409b5.wasm sha256:d62966454e79b5d663d4c8428153fd95853cef10500d19a97e5965b6e23a82ab 604 kind=1 cid=clo-ae58db359d1409b5 capc=0 argc=2 arity=66
+leaf clo-ae58db359d1409b5 0 "\x01."
+leaf clo-ae58db359d1409b5 1 "list"
+leaf clo-ae58db359d1409b5 2 "\x01clojure.lang.Numbers"
+leaf clo-ae58db359d1409b5 3 "\x01cohost.core\x00quotient"
+leaf clo-ae58db359d1409b5 4 "concat"
+leaf clo-ae58db359d1409b5 5 "seq"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

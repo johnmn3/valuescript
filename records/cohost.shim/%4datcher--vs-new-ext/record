@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/Matcher--vs-new-ext
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:bd146007d7bae48cd9c540fa588f09b0b6541ba3baec7c44c0d4b3f86b493b70 123
+order 1000000
+module fn fn.wasm sha256:37725fdd01fbf8b4688673b6b6c085afb4a8a1b7c2a78bf83d03724df3df87b1 785 kind=1 arity=68
+leaf fn 0 "cohost.shim/Matcher--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1349688210"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+leaf fn 5 "vs.core/prog-h-rec-ext"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

@@ -1,0 +1,42 @@
+vs-record 1
+name clo-e9333b765a605237
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:4735828cd916be4fc64e853b4493569aa26f15861f11873169b9796e7ff47e45 1666
+module clo-e9333b765a605237 clo-e9333b765a605237.wasm sha256:17b1fc66fd0adc54809e77784cd74f298683fcd0e50ce00a9cab929155dda3a6 3206 kind=1 cid=clo-e9333b765a605237 capc=2 argc=1 arity=67
+leaf clo-e9333b765a605237 0 "\x02:ancestors"
+leaf clo-e9333b765a605237 1 "get"
+leaf clo-e9333b765a605237 2 "cohost.shim/h-sorted?"
+leaf clo-e9333b765a605237 3 "lookup-value"
+leaf clo-e9333b765a605237 4 "map?"
+leaf clo-e9333b765a605237 5 "\x02:cohost.memory/transient"
+leaf clo-e9333b765a605237 6 "\x02:cohost/kind"
+leaf clo-e9333b765a605237 7 "identical?"
+leaf clo-e9333b765a605237 8 "\x02:memory/state"
+leaf clo-e9333b765a605237 9 "deref"
+leaf clo-e9333b765a605237 10 "\x02:sealed"
+leaf clo-e9333b765a605237 11 "Transient used after persistent! call"
+leaf clo-e9333b765a605237 12 "\x02:type"
+leaf clo-e9333b765a605237 13 "\x02:cohost.memory/transient-sealed"
+leaf clo-e9333b765a605237 14 "zipmap"
+leaf clo-e9333b765a605237 15 "ex-info"
+leaf clo-e9333b765a605237 16 "throw-error"
+leaf clo-e9333b765a605237 17 "\x02:memory/scope"
+leaf clo-e9333b765a605237 18 "\x02:closed"
+leaf clo-e9333b765a605237 19 "Transient used outside its scope"
+leaf clo-e9333b765a605237 20 "\x02:cohost.memory/transient-scope-closed"
+leaf clo-e9333b765a605237 21 "cohost.memory/hosting"
+leaf clo-e9333b765a605237 22 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-e9333b765a605237 23 "\x02:cohost.memory/no-hosting"
+leaf clo-e9333b765a605237 24 "\x02:op"
+leaf clo-e9333b765a605237 25 "\x02:ops"
+leaf clo-e9333b765a605237 26 "vs.core/rt-kvmap-own"
+leaf clo-e9333b765a605237 27 "\x02:contains"
+leaf clo-e9333b765a605237 28 "\x02:root"
+leaf clo-e9333b765a605237 29 "boolean"
+leaf clo-e9333b765a605237 30 "\x02:value?"
+leaf clo-e9333b765a605237 31 "\x02:vector"
+leaf clo-e9333b765a605237 32 "\x02:kind"
+leaf clo-e9333b765a605237 33 "vs.core/num-integer?"
+leaf clo-e9333b765a605237 34 "contains?"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-fdf6161f62ef2c69
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-fdf6161f62ef2c69 clo-fdf6161f62ef2c69.wasm sha256:06c45ae22015a73da782796a9d577302325677b195659369fc9d8483dfa9c952 502 kind=1 cid=clo-fdf6161f62ef2c69 capc=0 argc=0 arity=64
+leaf clo-fdf6161f62ef2c69 0 "vs.core/prog-h-load-ns"
+leaf clo-fdf6161f62ef2c69 1 "vs.core/rt-ns-cur"
+leaf clo-fdf6161f62ef2c69 2 "ns-name"
+leaf clo-fdf6161f62ef2c69 3 "str"
+leaf clo-fdf6161f62ef2c69 4 "symbol"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

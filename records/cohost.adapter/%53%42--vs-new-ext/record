@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.adapter/SB--vs-new-ext
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:553d238021d1e3ce218cd2bf552c9c4b97a261bd371eff6a6eb598cf6a3af384 90
+order 1000000
+module fn fn.wasm sha256:1096a58eb9111afe045c4eb2360fa4983c706292ba726f039467f5fcb0797ecd 697 kind=1 arity=67
+leaf fn 0 "cohost.adapter/SB--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--1908327289"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+leaf fn 5 "vs.core/prog-h-rec-ext"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

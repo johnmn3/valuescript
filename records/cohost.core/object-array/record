@@ -1,0 +1,45 @@
+vs-record 1
+name cohost.core/object-array
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:3b04b68bf0e9dbc455bf13f687174ed2e5072fd3e88ae038641ccb9e051523b1 308
+module meta meta.wasm sha256:d929449259e71902e2439f23ca6d64568c31b94c9584fe12a96a92629d782ab3 895 kind=0
+module fn fn.wasm sha256:2b5cffd3ae9340ce36c5df16cf79bd58acd4bfceef8c19299d7cc9dc161814a6 2544 kind=1 arity=65
+leaf meta 0 "cohost.core/object-array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01object-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01size-or-seq"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Creates an array of objects"
+leaf meta 13 "\x02:inline"
+leaf meta 14 "clo-24c64989425598ea"
+leaf meta 15 "\x02:added"
+leaf meta 16 "1.2"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "number?"
+leaf fn 1 "repeat"
+leaf fn 2 "cohost.adapter/installed"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:to-array"
+leaf fn 6 "\x02:cohost.adapter/absent"
+leaf fn 7 "get"
+leaf fn 8 "identical?"
+leaf fn 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "contains?"
+leaf fn 14 "cohost: adapter provides no "
+leaf fn 15 "str"
+leaf fn 16 "\x02:capability"
+inline cohost.shim/RT-object_array
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

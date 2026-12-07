@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.adapter/SB--vs-mat
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:553d238021d1e3ce218cd2bf552c9c4b97a261bd371eff6a6eb598cf6a3af384 90
+order 1000000
+module fn fn.wasm sha256:eb0f9a872f8f74a9f9ed004f70024f516df7dba2aa486a9cbbfbe686f7803e37 591 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "cohost.adapter/SB"
+leaf fn 2 "\x02:state"
+leaf fn 3 "vs.core/rt-struct-get"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "vs.core/rt-typed-t"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

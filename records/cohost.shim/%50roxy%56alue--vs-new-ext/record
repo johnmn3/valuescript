@@ -1,0 +1,14 @@
+vs-record 1
+name cohost.shim/ProxyValue--vs-new-ext
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:86a68f1b39346b89f61aad8ce2ac5005fc6a9d656e62cfaa560cb12711d94547 159
+order 1000000
+module fn fn.wasm sha256:7ca542ee8b051433446fad77d1bfbccf4abb9e0d33f309784cf096caba7731ec 789 kind=1 arity=68
+leaf fn 0 "cohost.shim/ProxyValue--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay--1528620806"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+leaf fn 5 "vs.core/prog-h-rec-ext"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

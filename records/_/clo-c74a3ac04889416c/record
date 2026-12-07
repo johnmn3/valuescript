@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c74a3ac04889416c
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:071d166df1936d922cdefe1747c743aae38908621546c2fda58ffd178f583b93 107
+module clo-c74a3ac04889416c clo-c74a3ac04889416c.wasm sha256:73e5c62b76a84e965fefe284f6484930a90c7dea5d1fca61254d415dc8580e19 503 kind=1 cid=clo-c74a3ac04889416c capc=0 argc=2 arity=66
+leaf clo-c74a3ac04889416c 0 "\x02:opts"
+leaf clo-c74a3ac04889416c 1 "\x02:timeout"
+leaf clo-c74a3ac04889416c 2 "assoc-in"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

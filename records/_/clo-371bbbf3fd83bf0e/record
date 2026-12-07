@@ -1,0 +1,9 @@
+vs-record 1
+name clo-371bbbf3fd83bf0e
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:21b00cdc784a695c47a9bae3faec4893d70fe18814709dd1cd3eb40ef77f3fe5 359
+module clo-371bbbf3fd83bf0e clo-371bbbf3fd83bf0e.wasm sha256:6afa0fde13f213362ddf29195a9c2678c578431fd3fa707aa3bcc0b6fd82147c 608 kind=1 cid=clo-371bbbf3fd83bf0e capc=0 argc=1 arity=65
+leaf clo-371bbbf3fd83bf0e 0 "nth"
+leaf clo-371bbbf3fd83bf0e 1 "vs.core/num-gt"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

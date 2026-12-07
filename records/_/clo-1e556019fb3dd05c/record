@@ -1,0 +1,8 @@
+vs-record 1
+name clo-1e556019fb3dd05c
+source vendor/cohost/src/cohost/adapter.cljc
+span sha256:03028061b3bf18f5b3b89c6247bb4ab07374ea7f2ad0bc7db3e6683597a7e65c 12036
+module clo-1e556019fb3dd05c clo-1e556019fb3dd05c.wasm sha256:1868d561d41684f23a5d800ea412430cd7a092c59895e19092f66ffd67fd7c57 481 kind=1 cid=clo-1e556019fb3dd05c capc=0 argc=2 arity=66
+leaf clo-1e556019fb3dd05c 0 "vs.core/num-read-string"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

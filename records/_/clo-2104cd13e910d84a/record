@@ -1,0 +1,12 @@
+vs-record 1
+name clo-2104cd13e910d84a
+source vendor/cohost/src/cohost/io.cljc
+span sha256:533a193332ba6e2b526e389d652adf1b76f7530f73ae5698fcbe062edffbbcef 1860
+module clo-2104cd13e910d84a clo-2104cd13e910d84a.wasm sha256:0a81d236d1df311f502f5aac0b0f7daea46379da0e1357f38c2886c7e6814913 691 kind=1 cid=clo-2104cd13e910d84a capc=0 argc=3 arity=67
+leaf clo-2104cd13e910d84a 0 "cohost.io/SocketValue--vs-shape"
+leaf clo-2104cd13e910d84a 1 "lookup-value"
+leaf clo-2104cd13e910d84a 2 "\x02:vs-lay--1630234044"
+leaf clo-2104cd13e910d84a 3 "vs.core/rt-struct-alloc-t"
+leaf clo-2104cd13e910d84a 4 "vs.core/rt-struct-set-mut"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

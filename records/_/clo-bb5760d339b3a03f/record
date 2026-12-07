@@ -1,0 +1,15 @@
+vs-record 1
+name clo-bb5760d339b3a03f
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:05fd90a24eb53991e0ca40782905eb24b1278e72fa08bd50d604f5dcdd05877d 6000
+module clo-bb5760d339b3a03f clo-bb5760d339b3a03f.wasm sha256:aead9e9ec5b505dfbe67f824796958d7b39606c1a4dd56344bf877d1bdf2dd5b 1022 kind=1 cid=clo-bb5760d339b3a03f capc=0 argc=1 arity=65
+leaf clo-bb5760d339b3a03f 0 "cohost.shim/h-deref?"
+leaf clo-bb5760d339b3a03f 1 "lookup-value"
+leaf clo-bb5760d339b3a03f 2 "map?"
+leaf clo-bb5760d339b3a03f 3 "\x02:cohost.thread/future"
+leaf clo-bb5760d339b3a03f 4 "\x02:cohost/kind"
+leaf clo-bb5760d339b3a03f 5 "get"
+leaf clo-bb5760d339b3a03f 6 "identical?"
+leaf clo-bb5760d339b3a03f 7 "\x02:cohost.thread/promise"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

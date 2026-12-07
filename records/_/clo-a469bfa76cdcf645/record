@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a469bfa76cdcf645
+source vendor/cohost/src/cohost/scan.cljc
+span sha256:055f07e931b3183983b55cc4670e626b32ab4b19578a2d7e0dd3587d9a7228fb 233
+module clo-a469bfa76cdcf645 clo-a469bfa76cdcf645.wasm sha256:fd9eb0d0bebed5bf027b253325876a533f1d4b7354e0db58c280b9dd6fe735e3 685 kind=1 cid=clo-a469bfa76cdcf645 capc=0 argc=1 arity=65
+leaf clo-a469bfa76cdcf645 0 "\x04\x0a"
+leaf clo-a469bfa76cdcf645 1 "vs.core/num-equals"
+leaf clo-a469bfa76cdcf645 2 "\x04\x0d"
+leaf clo-a469bfa76cdcf645 3 "\x04 "
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

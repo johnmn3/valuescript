@@ -1,0 +1,28 @@
+vs-record 1
+name cohost.core/double?
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:d63f3a25aeed8c1602e49cdcf19cfc6c785a1f2dc4c990d9e24369ec14832894 137
+module meta meta.wasm sha256:e17296142405248bc9ecb5fa8eef35fbd0a109d6b841ded0913c5b8313349155 766 kind=0
+module fn fn.wasm sha256:6db1702d97db6592a8de27ce2661db0b568a4d00f9f71e1c8f0140c9441cca3b 478 kind=1 arity=65
+leaf meta 0 "cohost.core/double?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "cohost.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01double?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "list"
+leaf meta 11 "\x02:doc"
+leaf meta 12 "Return true if x is a Double"
+leaf meta 13 "\x02:added"
+leaf meta 14 "1.9"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x01java.lang.Double"
+leaf fn 1 "cohost.shim/instance-of?"
+inline cohost.core/is$java_lang_Double
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

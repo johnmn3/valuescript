@@ -1,0 +1,10 @@
+vs-record 1
+name clo-e2c1304770700799
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:533a7fb86524b007dba1fd8e8efd0ba54d2d0d77c52b097beee0f57b921b60b9 1700
+module clo-e2c1304770700799 clo-e2c1304770700799.wasm sha256:3d51ab06e6ed428e91f50680bf124f8d5ececa8f0558bb97df2a323f3fb0e988 840 kind=1 cid=clo-e2c1304770700799 capc=2 argc=1 arity=67
+leaf clo-e2c1304770700799 0 "nth"
+leaf clo-e2c1304770700799 1 "str"
+leaf clo-e2c1304770700799 2 "vs.core/num-lt"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

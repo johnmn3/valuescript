@@ -1,0 +1,19 @@
+vs-record 1
+name clo-5f6c298739bc7b97
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:61b7379d51ee07788951e7090c30b54be062ad7fad20f59f989cabb32e16c1b5 2765
+module clo-5f6c298739bc7b97 clo-5f6c298739bc7b97.wasm sha256:9f08cb63652d5b335e8b325a9b5836b7bc88beada81efb2e2e554de9e3793b02 1748 kind=1 cid=clo-5f6c298739bc7b97 capc=4 argc=4 arity=72
+leaf clo-5f6c298739bc7b97 0 "apply"
+leaf clo-5f6c298739bc7b97 1 "deref"
+leaf clo-5f6c298739bc7b97 2 "\x02:hierarchy"
+leaf clo-5f6c298739bc7b97 3 "get"
+leaf clo-5f6c298739bc7b97 4 "nth"
+leaf clo-5f6c298739bc7b97 5 "identical?"
+leaf clo-5f6c298739bc7b97 6 "find"
+leaf clo-5f6c298739bc7b97 7 "val"
+leaf clo-5f6c298739bc7b97 8 "cohost.shim/mf-find-method"
+leaf clo-5f6c298739bc7b97 9 "assoc"
+leaf clo-5f6c298739bc7b97 10 "reset!"
+leaf clo-5f6c298739bc7b97 11 "vs.core/rt-kvmap-own"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

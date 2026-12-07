@@ -1,0 +1,15 @@
+vs-record 1
+name clo-4ef4c6591b4a2952
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-4ef4c6591b4a2952 clo-4ef4c6591b4a2952.wasm sha256:ad88378a76282229b4434c290fba8e42b6224ae92685976d46d1207a646e17d0 1428 kind=1 cid=clo-4ef4c6591b4a2952 capc=4 argc=2 arity=70
+leaf clo-4ef4c6591b4a2952 0 "number?"
+leaf clo-4ef4c6591b4a2952 1 "\x01java.io.IOException"
+leaf clo-4ef4c6591b4a2952 2 "EOF while reading"
+leaf clo-4ef4c6591b4a2952 3 "cohost.adapter/ex*"
+leaf clo-4ef4c6591b4a2952 4 "throw-error"
+leaf clo-4ef4c6591b4a2952 5 "vs.core/num-equals"
+leaf clo-4ef4c6591b4a2952 6 "cohost.shim/h-sb-append!"
+leaf clo-4ef4c6591b4a2952 7 "lookup-value"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

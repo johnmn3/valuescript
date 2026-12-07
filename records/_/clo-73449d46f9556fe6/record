@@ -1,0 +1,8 @@
+vs-record 1
+name clo-73449d46f9556fe6
+source vendor/cohost/src/cohost/hosts/vs.vs
+span sha256:fbbd963b41c0df02b8bf9b7166c8d4ab54ef29ca7fb73f57b49ac0e9d683b2c5 4209
+module clo-73449d46f9556fe6 clo-73449d46f9556fe6.wasm sha256:4a87831e91482bdca30d379850006cff04b2498ea1cdaeb8d842b7b48f4794e6 482 kind=1 cid=clo-73449d46f9556fe6 capc=0 argc=2 arity=66
+leaf clo-73449d46f9556fe6 0 "java.util.Arrays/sort"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

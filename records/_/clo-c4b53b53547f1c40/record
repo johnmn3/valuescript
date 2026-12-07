@@ -1,0 +1,19 @@
+vs-record 1
+name clo-c4b53b53547f1c40
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:7ca223a4abada8ba0b707c39abb8bc48224e236613953f64e2e33f500c11e793 278
+module clo-c4b53b53547f1c40 clo-c4b53b53547f1c40.wasm sha256:d6858238bed43af7c4884044e4e38188ee5345e97504e410f5527a399c3d6dda 949 kind=1 cid=clo-c4b53b53547f1c40 capc=1 argc=2 arity=67
+leaf clo-c4b53b53547f1c40 0 "vs.core/prog-h-vs-type"
+leaf clo-c4b53b53547f1c40 1 "cohost.adapter/MList"
+leaf clo-c4b53b53547f1c40 2 "lookup-value"
+leaf clo-c4b53b53547f1c40 3 "vs.core/prog-h-type-key"
+leaf clo-c4b53b53547f1c40 4 "vs.core/num-equals"
+leaf clo-c4b53b53547f1c40 5 "vs.core/rt-win-open"
+leaf clo-c4b53b53547f1c40 6 "vs.core/rt-win-q1"
+leaf clo-c4b53b53547f1c40 7 "vs.core/rt-win-q2"
+leaf clo-c4b53b53547f1c40 8 "\x02:state"
+leaf clo-c4b53b53547f1c40 9 "get"
+leaf clo-c4b53b53547f1c40 10 "conj"
+leaf clo-c4b53b53547f1c40 11 "vs.core/prog-h-state-swap-stmt3"
+layout value collection
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98

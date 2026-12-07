@@ -1,0 +1,17 @@
+vs-record 1
+name cohost.shim/Numbers-double_array
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:96e90c620fd4e791340795e98f4efd670d65a4946574ba10eaac95d796980e33 58
+module value value.wasm sha256:284fdbd35bc6485ffbbfd8068ea55754ff4ccce6ee216348966a565c12275b1e 591 kind=2
+module meta meta.wasm sha256:430bcf8c03fdf254f853ab3bf4a5a846a29dffc062db093ff188371aa301cfab 497 kind=0
+leaf value 0 "cohost.shim/Numbers-double_array"
+leaf value 1 "vs.core/rt-dbl-bits"
+leaf value 2 "cohost.shim/RT-doubleCast"
+leaf value 3 "lookup-value"
+leaf value 4 "cohost.shim/typed-array"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "cohost.shim/Numbers-double_array"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+layout value
+minter 922cda090fbd1fd13b024be321f51adac852f6383b1933bc3ecb6001082fff98
