@@ -364,10 +364,16 @@
         (recur (inc i) (:sha d) (reduce (fn [m nm] (assoc m nm (sha16 (:sha d)))) last (keys (:touches im))) (next ds))))))
 
 (defn fold
-  "base entries with every delta's entries written over them (the delta wins) and the deltas' manifest rows appended
+  "base entries with every delta's entries written over them (the delta wins), its `<entry> del …` rows removing
+   theirs, and the deltas' manifest rows appended
    to the image manifest: the post-chain image as an entry map (META-INF/vs/caps.edn is the base's)"
   [base-ents ds]
-  (let [ents (reduce (fn [m d] (reduce (fn [m [nm bs]] (if (meta-entry? nm) m (assoc m nm bs))) m (:ents d))) base-ents ds)
+  (let [ents (reduce (fn [m d]
+                       (let [m (reduce (fn [m [nm bs]] (if (meta-entry? nm) m (assoc m nm bs))) m (:ents d))
+                             ;; a `del` row removes its entry (a harvest that renames a built/ stamp deletes the old one)
+                             dels (keep (fn [[p k]] (when (= k "del") p)) (delta-rows (or (get (:ents d) meta-delta) "")))]
+                         (reduce dissoc m dels)))
+                     base-ents ds)
         rows (mapcat (fn [d] (map (fn [[p k nm]] (str p " " k " " nm)) (delta-rows (get (:ents d) meta-delta)))) ds)
         mtext (or (get base-ents meta-manifest) "")]
     (if (empty? rows) ents

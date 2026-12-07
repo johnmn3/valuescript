@@ -7,7 +7,7 @@
 # release.vs.
 #
 #   release-store pull <tree> <store>   fetch the branch (shallow, into <store>/.git-cache) and copy into <store> every
-#                                       blob <tree>/release/RELEASE.edn names that <store> lacks
+#                                       blob <tree>/release/RELEASE.edn (and toolchain/release.pin) names that <store> lacks
 #   release-store push <tree> <store>   commit every blob RELEASE.edn names that the branch lacks, and push the branch
 #                                       (fast-forward only; never forced)
 # Remote: $VS_RELEASE_REMOTE, else <tree>'s origin. Exit 0 · 1 a fetch, copy or push failed · 2 usage.
@@ -18,21 +18,34 @@ branch=r8-artifacts/records-image
 remote=${VS_RELEASE_REMOTE:-$(git -C "$tree" remote get-url origin)}
 man="$tree/release/RELEASE.edn"
 [ -f "$man" ] || { echo "release-store: no $man" >&2; exit 1; }
-shas=$(grep -oE ':sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}' | sort -u)
-cache="$store/.git-cache"
+# the release's jars, and the precompiled release tool toolchain/release.pin names (bin/vs runs it; never compiled on
+# a user's machine)
+shas=$({ grep -oE ':sha256 "[0-9a-f]{64}"' "$man" | grep -oE '[0-9a-f]{64}'
+         [ -f "$tree/toolchain/release.pin" ] && awk '$1 == "wasm" { print $2 }' "$tree/toolchain/release.pin"; } | sort -u)
+# one cache per remote: a branch ref fetched from one remote must never answer for another (a push to a second remote
+# read the first's ref as "the branch already holds it" and published a tree without the jars)
+cache="$store/.git-cache/$(printf '%s' "$remote" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16)"
 mkdir -p "$store/sha256"
-[ -d "$cache" ] || git init -q --bare "$cache"
+[ -d "$cache" ] || { mkdir -p "$(dirname "$cache")" && git init -q --bare "$cache"; }
 have_branch=0
 if git --git-dir="$cache" fetch -q --depth=1 "$remote" "+refs/heads/$branch:refs/heads/$branch" 2>/dev/null; then have_branch=1; fi
 case "$cmd" in
   pull)
     [ "$have_branch" = 1 ] || { echo "release-store: $remote has no $branch" >&2; exit 1; }
     n=0
+    miss=0
     for h in $shas; do
       [ -f "$store/sha256/$h" ] && continue
-      git --git-dir="$cache" show "$branch:sha256/$h" > "$store/sha256/$h.tmp" && mv -f "$store/sha256/$h.tmp" "$store/sha256/$h" && n=$((n + 1))
+      # a blob the branch lacks does not stop the others (the engine pack pulls the release tool from a store that may
+      # not hold the jars); the pull still fails at the end, naming it
+      if git --git-dir="$cache" show "$branch:sha256/$h" > "$store/sha256/$h.tmp" 2>/dev/null; then
+        mv -f "$store/sha256/$h.tmp" "$store/sha256/$h"; n=$((n + 1))
+      else
+        rm -f "$store/sha256/$h.tmp"; echo "release-store: $branch on $remote has no blob ${h:0:16}" >&2; miss=$((miss + 1))
+      fi
     done
-    echo "release-store pull: $n blobs copied from $branch into $store" ;;
+    echo "release-store pull: $n blobs copied from $branch into $store"
+    [ "$miss" = 0 ] || exit 1 ;;
   push)
     wt=$(mktemp -d "${TMPDIR:-/tmp}/release-store.XXXXXX"); trap 'rm -rf "$wt"' EXIT
     export GIT_DIR="$cache" GIT_WORK_TREE="$wt" GIT_INDEX_FILE="$wt/.index"
