@@ -67,17 +67,17 @@
  * 2026-12-07 2:11-3:11 AM ET (3590 s, cache carried from the 972a549652 attempt); one GAP (inspect not packed).
  * johnmn3/valuescript coord/engine-native-linux 7f758b0a97e, on top of 8ce00779c3d (key 0c04ddf21880304f). The .zst
  * is two parts, the .gz three; both joined digests re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "7f758b0a97eccd96aab2f7602e10e8ab4f31b223"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/7f758b0a97eccd96aab2f7602e10e8ab4f31b223"
+#define ENGINE_PREBUILT_PIN_COMMIT "aa112f11a446ccf51358c14aa7304683572f8e2a"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/aa112f11a446ccf51358c14aa7304683572f8e2a"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "5fe06cd7abcfa6508ef1ec8dd75024036640535e8fdeda2ba11d419102b88213"
+#define ENGINE_PREBUILT_ZST_SHA256 "5a3063d652c1d720003cf53ab58303464144049b7c806b1573e436adeb95322e"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "8dabdf3820227845609587cb84bc3c77dd5693eb9c34624de9e9221fec47a599"
+#define ENGINE_PREBUILT_GZ_SHA256 "513dd67ab146557fe50a24bee40e2191ba38f6f25bad75a5a15b1eb77bcfac2e"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "87023e21873ea8fb612b6aeb9636c9d9545acd52aeaf6bbef9ed8ccfc0f957f4" /* raw tar 698,787,840 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "1d4668ee6772f591"
+#define ENGINE_PREBUILT_SHA256 "21bae7853811e561d5b1f3550d1e84a9d891ede07984bdc27e44605a08ef9460" /* raw tar 804,065,280 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "c12b97c75903830e"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
