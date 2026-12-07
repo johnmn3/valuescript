@@ -17,7 +17,7 @@
    Each shape's LAST field is not in hgfields / tdget: the generator that first wrote program-runtime.wat's
    section stopped one field short (IRCall answers `fn` but not `args`, IRIf `test` and `then` but not
    `else`, IRLocal nothing). This generator reproduces that, so the port assembles to the committed
-   kernel's bytes (`family-fields`); a fix changes the artifact and lands on its own."
+   kernel's bytes (`family-fields`); a fix changes the artifact and lands on its own." {:vs/lang true}
   (:require [clojure.string :as cs]))
 
 ;; ── reading the table out of kernel_collections.vs (its text: the file is far too large to read whole) ──
@@ -60,7 +60,7 @@
       out
       (let [ln (first lines)]
         (if (cs/starts-with? ln "(def node-")
-          (let [f (vs.core/read-string ln)]
+          (let [f (read-string ln)]
             (recur (rest lines) (assoc out (str (nth f 1)) (nth f 2))))
           (recur (rest lines) out))))))
 
@@ -78,10 +78,10 @@
 (defn rows
   "The NODE shape table of kernel_collections.vs's text, in source order: [[name typekey [[field kind] …]] …]."
   [src]
-  (let [at (__vs-rt-str-find src "(defn -build-node-shapes" 0)]
+  (let [at (cs/index-of src "(defn -build-node-shapes")]
     (when (nil? at)
       (throw (ex-info "node-shapes: kernel_collections.vs has no (defn -build-node-shapes …)" {})))
-    (let [form  (vs.core/read-string (.slice src at (form-end src (.-length src) at)))
+    (let [form  (read-string (subs src at (form-end src (count src) at)))
           lets  (nth form 3)
           keys  (typekeys src)]
       (loop [body (drop 2 lets), out []]
@@ -111,7 +111,7 @@
   "The i64 mklit takes for bytes [lo, lo+8) of `s` (little-endian), as the DSL's typed const — `0` past its
    end. Spelled in hex: the bytes are its digits, and an i64 past 2^53 has no exact number here."
   [s lo]
-  (let [n (.-length s)]
+  (let [n (count s)]
     (if (>= lo n)
       "0"
       (loop [i (dec (min n (+ lo 8))), out ""]
@@ -122,9 +122,9 @@
 (defn- lit
   "`(mklit <bytes 0-7> <bytes 8-15> <length>)` — the STRING leaf of an ASCII name of at most 16 bytes."
   [s]
-  (when (> (.-length s) 16)
+  (when (> (count s) 16)
     (throw (ex-info (str "node-shapes: mklit packs 16 bytes at most: " s) {})))
-  (str "(mklit " (packed s 0) " " (packed s 8) " " (.-length s) ")"))
+  (str "(mklit " (packed s 0) " " (packed s 8) " " (count s) ")"))
 
 (defn- family-fields
   "The fields a row's hgfields / tdget arms carry: all but the LAST (the ns docstring says why)."

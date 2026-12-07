@@ -32,7 +32,7 @@
    `--keystream` (L14 C7, operator ruling 2026-10-13) threads transpile's `{:keystream? true}` through
    every mode: the K1 build, whose plain data-memory loads/stores/copies/fills emit ks.vs shim calls
    and which carries the synthesized `ks_lowered` export as its build marker. Absent the flag the
-   emitted text is the plaintext build, byte-identical to before."
+   emitted text is the plaintext build, byte-identical to before." {:vs/lang true}
   (:require [vs.wasm.transpile :as tp]
             [vs.kernel.wasm.kernel :as k]
             [clojure.string :as cs]))
@@ -64,20 +64,20 @@
                 (tp/vs-to-wat k/module-form {:keystream? true})
                 (tp/vs-to-wat k/module-form))]
       (spit out wat)
-      (println "wrote" out "(" (.-length wat) "bytes )"))
+      (println "wrote" out "(" (count wat) "bytes )"))
     (= mode "skeleton")
     ;; one pr-str per item, joined in one pass (clojure.string/join) — pr-str of the whole vector folds its
     ;; pieces pairwise, re-copying the growing text per item
     (let [txt (str "[" (cs/join " " (map (fn [f] (pr-str (skel-item f))) (rest k/module-form))) "]")]
       (spit out txt)
-      (println "wrote" out "mode= skeleton (" (.-length txt) "bytes )"))
+      (println "wrote" out "mode= skeleton (" (count txt) "bytes )"))
     :else
     (let [light?  (some (fn [a] (= a "--light")) args)
           ks?     (some (fn [a] (= a "--keystream")) args)
           ops-at  (second (drop-while (fn [a] (not= a "--ops")) args))
           ;; `--ops <file>`: the runtime-op union the fns windows wrote (`<out>.ops`, one vector each,
           ;; joined by the script) — build-module-ctx's `:used-ops`, in place of the whole-body walk
-          used    (when ops-at (vs.core/read-string (slurp ops-at)))
+          used    (when ops-at (read-string (slurp ops-at)))
           _       (when (and light? (not (or (= mode "count") (= mode "fns"))))
                     (throw (ex-info "--light is count / fns only: preamble and exports need the synth-import union (--ops)"
                                     {:mode mode})))
@@ -95,10 +95,10 @@
                     (= mode "count")    (str (tp/module-fn-count built))
                     (= mode "preamble") (tp/emit-preamble-str built)
                     (= mode "exports")  (tp/emit-exports-str built)
-                    (= mode "fns")      (let [s (vs.core/read-string (nth args 2))
-                                              n (vs.core/read-string (nth args 3))]
+                    (= mode "fns")      (let [s (read-string (nth args 2))
+                                              n (read-string (nth args 3))]
                                           (spit (str out ".ops") (pr-str (vec (tp/window-runtime-ops built s n))))
                                           (tp/emit-fn-window-str built s n))
                     :else (throw (ex-info (str "unknown mode: " mode) {:mode mode})))]
       (spit out frag)
-      (println "wrote" out "mode=" mode "(" (.-length frag) "bytes )"))))
+      (println "wrote" out "mode=" mode "(" (count frag) "bytes )"))))

@@ -198,7 +198,6 @@
      ;; the def-index's marks to the same values). The whole-file $premark is uncalled
      ;; since the per-form compile arm (Branch A): the marks come from the def-index.
      (wasm/import program/premark1 [:i32] :- :none)
-     (wasm/import program/rdroot [:i32])   ;; THE MACROS POSTURE: does a root define a name read through its Var (rd:)?
      (wasm/import program/defindex [:i32])   ;; Branch A: every def's name marks from the unit's reader forms, set before its first form emits (the emit aid $premark's whole-file IR walk used to provide; a program sibling, not a compiler import — the frozen pair exports no such analyzer entry)
      (wasm/import program/unitnext [])
      (wasm/import program/leg:fn-fi [:i32 :i32])   ;; THE SESSION: does the image define a name (a member, at an arity) — ses_imgp (U2.2, D4-71 (iii)); program-runtime exports fn_fi as leg:fn-fi only
@@ -2308,7 +2307,7 @@
      ;; append a function (type, body bytes, label bytes) -> its linked funcidx
      (wasm/defn- lk_addf {:raw-memory true} [L t p n lab labl]
        (wasm/let [a 0]
-         (wasm/when (wasm/>=u (wasm/i32-load L :offset 60) 262144) (die 112))   ;; THE HOIST's twins (S3): up to 2x the bodies (cap: $link's newF)
+         (wasm/when (wasm/>=u (wasm/i32-load L :offset 60) 131072) (die 112))   ;; THE HOIST's twins (S3): up to 2x the bodies (cap: $link's newF)
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 64) (wasm/* (wasm/i32-load L :offset 60) 20)))
          (wasm/i32-store a t)
          (wasm/i32-store a p :offset 4)
@@ -3819,7 +3818,7 @@
                  ;; the packed passes' room (k = 1 only): one $lk_pkarm a value leaf, its arm-table row
                  (wasm/set! pkb
                    (wasm/if (wasm/= k 1)
-                     (wasm/* (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 768) 0))
+                     (wasm/* (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 512) 0))
                  (wasm/set! pka
                    (wasm/if (wasm/= k 1)
                      (wasm/+ (wasm/i32-load L :offset 352) (wasm/i32-load L :offset 308)) 0))
@@ -4798,7 +4797,7 @@
        (put_u (wasm/+ d 1) fth))
      ;; the call of $fi at $d with the $n args of the PACK in local 2, shaped by $fi's kind (L+372 ·
      ;; params L+376) as $lk_spshape shapes a spread's — plus kind 3 (a rest def: $lk_restdef's /
-     ;; $lk_wadef's shape, $lk_shape's kind 3 with fnth reads), as $lk_spshape's for a spread. The caller
+     ;; $lk_wadef's shape, $lk_shape's kind 3 with fnth reads), which no spread reaches. The caller
      ;; guarantees p-1 <= $n for kind 3 -> the end
      (wasm/defn- lk_pkshape {:raw-memory true} [L d n fi fth]
        (wasm/let [kind 0 p 0 e 0]
@@ -4972,38 +4971,7 @@
                  (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end
                  (wasm/set! d (wasm/+ d 2)))
                (wasm/set! m (wasm/+ m 1))
-               (wasm/br sl)))
-           ;; K6: a pack of NINE OR MORE args ($calln packs any count for a program fn value by name — `(apply str xs)` on
-           ;; THE DEFAULT CORE, where `str` is cohost.core/str): the name's rest arm ($lk_restdef, else a rest-param def
-           ;; $st_resolve answers at nine, kind 1), whose answer does not depend on the count — its p-1 fixed args read
-           ;; from the pack, its rest the pack's tail from p-1, which fnth answers for the negative index -(p) ($fnthr's
-           ;; pack arm, program_runtime.vs). One arm, any count past eight
-           (wasm/set! fi (lk_restdef L k 9))
-           (wasm/when (wasm/< fi 0)
-             (wasm/set! fi (st_resolve L k 9))
-             (wasm/when (wasm/>= fi 0)
-               (wasm/when (wasm/not= (wasm/i32-load L :offset 372) 1) (wasm/set! fi -1))))
-           (wasm/when (wasm/>= fi 0)
-             (wasm/set! d (lk_packcount_put d vc))
-             (wasm/i32-store8 d 65)   ;; i32.const 8
-             (wasm/i32-store8 (wasm/+ d 1) 8)
-             (wasm/i32-store8 (wasm/+ d 2) 74)   ;; i32.gt_s
-             (wasm/i32-store16 (wasm/+ d 3) 16388)   ;; if: the pack's count is past eight
-             (wasm/set! d (wasm/+ d 5))
-             (wasm/set! m (wasm/i32-load L :offset 376))   ;; p
-             (wasm/set! j 0)
-             (wasm/block xd
-               (wasm/loop xl
-                 (wasm/br-if xd (wasm/>= j (wasm/- m 1)))
-                 (wasm/set! d (lk_spnth2 d j fth))
-                 (wasm/set! j (wasm/+ j 1))
-                 (wasm/br xl)))
-             (wasm/set! d (lk_spnth2 d (wasm/- 0 m) fth))   ;; the rest: the pack's tail from p-1
-             (wasm/i32-store8 d 16)   ;; call $fi
-             (wasm/set! d (put_u (wasm/+ d 1) fi))
-             (wasm/i32-store8 d 15)   ;; return
-             (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end
-             (wasm/set! d (wasm/+ d 2))))
+               (wasm/br sl))))
          ;; the arity error at the pack's own count
          (wasm/if (wasm/>= fa 0)
            (wasm/do
@@ -6220,7 +6188,7 @@
      ;; `v = redef-var(name); v ? redef-apply(v, <the vector>) : <the shaped call>` (one local, v); with no such leg the site
      ;; keeps the shaped call and an opted def's is reported ($lk_optdirect)
      (wasm/defn- lk_dspread {:raw-memory true} [L k N]
-       (wasm/let [s 0 sl 0 i 0 a 0 F 0 fth 0 fa 0 b 0 d 0 lab 0 fi 0 di -1 ro 0 rv -1 ap -1 kk 0 vd 0]
+       (wasm/let [s 0 sl 0 i 0 a 0 F 0 fth 0 fa 0 b 0 d 0 lab 0 fi 0 di -1 ro 0 rv -1 ap -1 kk 0]
          (wasm/block cd
            (wasm/loop cl
              (wasm/br-if cd (wasm/>=u i (wasm/i32-load L :offset 848)))
@@ -6272,29 +6240,10 @@
                (wasm/do
                  (wasm/i32-store L 0 :offset 372)   ;; a program fn: plain
                  (wasm/i32-store L N :offset 376))
-               (wasm/do
-                 ;; (1b) a split defn's REST ARM (0x01"va"+S, $lk_restdef: kind 3, L+376 its params) at a count no fixed
-                 ;; arm of S takes, in a program link — $lk_dres's rule for a direct call, here for a spread. MEASURED
-                 ;; before (2026-12-05, a front on THE DEFAULT CORE): `(str a … i)`, nine args, read `RUN-TRIP form 5949
-                 ;; cohost.core/str &9` — cohost.core/str is ([] …) ([x] …) ([x & ys] …), its rest arm the va leaf no
-                 ;; step here asked, so every program variadic called with nine args or more threw its site's name
-                 (wasm/when (wasm/zero? (wasm/i32-load L :offset 676))
-                   (wasm/set! F (lk_restdef L s N)))
-                 (wasm/when (wasm/< F 0)
-                   (wasm/set! F (st_resolve L s N)))))))   ;; (2)
-         ;; (1c) K6: a VALUE DEF S nothing above serves — `(def str clojure.core/str)`, cohost.core's str on THE DEFAULT CORE,
-         ;; a var holding a fn, no arity of its own: called through what it holds, as $lk_dres calls one at eight args or
-         ;; fewer (A VALUE DEF CALLED): the Var route below with no shaped call to fall to — a nil Var throws the site's
-         ;; name. MEASURED before (a front on THE DEFAULT CORE, run natively): `RUN-TRIP form 5948 cohost.core/str &9` after
-         ;; (1b) landed, cohost.core/str being no defn the program links but `(def str clojure.core/str)`
-         (wasm/when (wasm/bit-and (wasm/< F 0)
-                      (wasm/bit-and (wasm/zero? (wasm/i32-load L :offset 676))
-                        (wasm/bit-and (lk_progdef L s) (wasm/zero? (lk_progfn L s 1)))))
-           (wasm/set! vd 1))
+               (wasm/set! F (st_resolve L s N)))))   ;; (2)
          ;; D9-16: the Var route (above)
          (wasm/when (wasm/bit-and (wasm/>= di 0) (wasm/zero? (wasm/i32-load L :offset 624)))
            (wasm/set! ro (wasm/bit-or (lk_redef L) (lk_defvar L di))))
-         (wasm/when vd (wasm/set! ro 1))
          (wasm/when ro
            (wasm/set! kk (lk_alloc L 16))
            (wasm/i64-store kk (wasm/i64-const "0x61762d6665646572"))   ;; "redef-va"
@@ -6305,8 +6254,7 @@
            (wasm/i32-store8 kk 121 :offset 10)   ;; "y"
            (wasm/set! ap (lk_legfi L kk 11))
            (wasm/when (wasm/bit-or (wasm/< rv 0) (wasm/< ap 0))
-             (wasm/when (wasm/>= di 0)
-               (wasm/when (lk_defvar L di) (lk_optdirect L s N)))
+             (wasm/when (lk_defvar L di) (lk_optdirect L s N))
              (wasm/set! ro 0)))
          (wasm/set! fth (st_slot L 8))
          ;; (3) · (4)
@@ -6316,8 +6264,7 @@
                         (wasm/bit-and (wasm/zero? (st_disp_known L N s)) (wasm/zero? (st_arity_ok L s N)))
                         (lk_progfn L s 0))
              (wasm/set! fa (lk_arity_fi L))))
-         (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< fa 0) (wasm/bit-or (wasm/< F 0) (wasm/< fth 0)))
-                      (wasm/zero? (wasm/bit-and vd ro)))   ;; (1c)'s Var route needs no callee
+         (wasm/when (wasm/bit-and (wasm/< fa 0) (wasm/bit-or (wasm/< F 0) (wasm/< fth 0)))
            (wasm/return (lk_dadapt L 2 1 -1)))
          (wasm/when (wasm/>=u (wasm/i32-load L :offset 848) 4096) (die 83))
          (wasm/set! b
@@ -6343,14 +6290,8 @@
            (wasm/do
              (wasm/i32-store8 b 0)   ;; no locals
              (wasm/set! d (wasm/+ b 1))))
-         (wasm/if (wasm/>= fa 0)
-           (wasm/set! d (lk_arity_put d N fa))
-           (wasm/if (wasm/< F 0)
-             (wasm/do   ;; (1c): a nil Var — local.get 1 (the site's name) · throw 0, the shared throw adapter's pair
-               (wasm/i32-store16 d 288)
-               (wasm/i32-store16 d 8 :offset 2)
-               (wasm/set! d (wasm/+ d 4)))
-             (wasm/set! d (lk_spshape L d N F fth))))
+         (wasm/set! d
+           (wasm/if (wasm/>= fa 0) (lk_arity_put d N fa) (lk_spshape L d N F fth)))
          (wasm/when ro
            (wasm/i32-store8 d 11)   ;; end (if)
            (wasm/set! d (wasm/+ d 1)))
@@ -6377,32 +6318,6 @@
        (wasm/let [kind 0 p 0 e 0]
          (wasm/set! kind (wasm/i32-load L :offset 372))
          (wasm/set! p (wasm/i32-load L :offset 376))
-         ;; kind 3 (a split defn's rest arm, $lk_dspread (1b)): its p-1 fixed args, then the rest packed — nil when no
-         ;; arg trails, as $lk_shape's kind 3 and $lk_pkshape's (the caller guarantees p-1 <= $n)
-         (wasm/when (wasm/= kind 3)
-           (wasm/block td
-             (wasm/loop tl
-               (wasm/br-if td (wasm/>= e (wasm/- p 1)))
-               (wasm/set! d (lk_spnth d e fth))
-               (wasm/set! e (wasm/+ e 1))
-               (wasm/br tl)))
-           (wasm/if (wasm/= n (wasm/- p 1))
-             (wasm/do
-               (wasm/i32-store16 d 65)   ;; i32.const 0
-               (wasm/set! d (wasm/+ d 2)))
-             (wasm/do
-               (wasm/i32-store8 d 16)
-               (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 380)))   ;; rest:new
-               (wasm/block rd
-                 (wasm/loop rl
-                   (wasm/br-if rd (wasm/>= e n))
-                   (wasm/set! d (lk_spnth d e fth))
-                   (wasm/i32-store8 d 16)
-                   (wasm/set! d (put_u (wasm/+ d 1) (wasm/i32-load L :offset 384)))   ;; rest:conj
-                   (wasm/set! e (wasm/+ e 1))
-                   (wasm/br rl)))))
-           (wasm/i32-store8 d 16)
-           (wasm/return (put_u (wasm/+ d 1) fi)))
          (wasm/when (wasm/bit-and (wasm/= kind 1) (wasm/= p 1))
            (wasm/i32-store16 d 32)   ;; local.get 0: the rest
            (wasm/i32-store8 d 16 :offset 2)
@@ -13046,7 +12961,7 @@
          (wasm/i32-store L (lk_alloc L 65536) :offset 24)
          (wasm/i32-store L 0 :offset 428)   ;; arm compare: i32.eq ($lk_armb)
          (wasm/i32-store L (lk_alloc L 32768) :offset 56)   ;; newT: 4096 x 8
-         (wasm/i32-store L (lk_alloc L 5242880) :offset 64)   ;; newF: 262144 x 20 (2026-12-06, MEASURED: timers_core.vs over vs.http-server with the CF lane passed 131,072 and exited 112; EVE-IN-LANDING-PLAN E4: eve's closure in the corpus — 22,758 bodies, up to 45,516 with the hoist's twins — stopped the builder link `pairlink rc=112` at 32768) (U5.1 S3: a keyed twin per body with memory-0 accesses; the builder links ~9,000 bodies over the core)
+         (wasm/i32-store L (lk_alloc L 2621440) :offset 64)   ;; newF: 131072 x 20 (EVE-IN-LANDING-PLAN E4: eve's closure in the corpus — 22,758 bodies, up to 45,516 with the hoist's twins — stopped the builder link `pairlink rc=112` at 32768) (U5.1 S3: a keyed twin per body with memory-0 accesses; the builder links ~9,000 bodies over the core)
          (wasm/i32-store L (lk_alloc L 524288) :offset 68)   ;; entries: 32768 x [funcidx, form, store, -] (E4: eve's closure doubles the corpus's forms)
          (wasm/i32-store L (lk_alloc L 16384) :offset 96)   ;; stubs: 1024 x 16
          (wasm/i32-store L (lk_alloc L 1024) :offset 100)   ;; the leg-name buffer
@@ -15212,23 +15127,7 @@
              (wasm/when (wasm/i32-load ss :offset 1500)
                ;; the request's last form included (THE MACRO LOAD below: a load request runs nothing at its end)
                (wasm/when (wasm/i32-load ss :offset 1504)
-                 (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf)))
-                 ;; … and a form that defines a name read through its Var (program-runtime $rdroot: a name the unit defines
-                 ;; as a fn twice, rd:-marked by $premark1 above) loads too: no lazy install reaches such a def — its Var is
-                 ;; set only when its own records run — so a macro's later expansion read the Var with no root. MEASURED
-                 ;; before (test/vs/macro_parity_test.vs, 2026-12-04): (defn mp-ver … "-v1") (defmacro mp-ver-call [s]
-                 ;; (mp-ver s)) (defn mp-ver … "-v2") (mp-ver-call "x") stopped `E 1 36 2 147 1809 25175
-                 ;; macro-parity-test/mp-ver`; Clojure, which has loaded every earlier form, expands it to "x-v2"
-                 (wasm/when (wasm/zero? ldn)
-                   (wasm/set! prj 0)
-                   (wasm/block rdd
-                     (wasm/loop rdl
-                       (wasm/br-if rdd (wasm/>= prj prn))
-                       (wasm/when (program/rdroot (program/fnth pir prj))
-                         (wasm/set! ldn 1)
-                         (wasm/br rdd))
-                       (wasm/set! prj (wasm/+ prj 1))
-                       (wasm/br rdl))))))
+                 (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf)))))
              (wasm/when (wasm/bit-or ldn (wasm/i32-load ss :offset 1512)) (ses_exm stg ss 1))   ;; THE LIBRARY MINT: every form
              (wasm/when ck (ses_deps pir deps))
              ;; THE TEMPLATE EDGE: the templates this form's roots inline, named by THE INLINER as it inlines them
