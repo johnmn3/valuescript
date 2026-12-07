@@ -1,0 +1,28 @@
+LANDING 86c8776312 — the records release model + ER-17's -e tier-up, with packs of its own sources (key 0c04ddf21880304f)
+on both tested hosts: receipt (box, linux-x86_64, 8 cores; times ET; 2026-12-06)
+
+PINS (pin.h at 86c8776312; every digest re-read from GitHub after publishing; VERIFIED):
+  linux-x86_64   johnmn3/valuescript coord/engine-native-linux 8ce00779c3d; raw 196a7fca (699,340,800 B);
+                 zst 2 parts bbcc81a5; gz 3 parts 46c44f69; built on the box 9:37-9:52 PM ET (872 s)
+  darwin-aarch64 SeniorCareMarket/valuescript r8-artifacts/engine-native ee593b376a9; raw 84c8494b (647,662,080 B);
+                 zst 1 part 3f64f8f8; gz 2 parts fb38bdd1; run 47736073616, first-run gate pass=31 fail=0 skip=2
+  check-pin HEAD: 2 pinned hosts, every pack of HEAD's sources -> OK. TIER1: GREEN.
+
+FRESH CLONE (test/release/fresh-clone.sh at 86c8776312, 11:09-11:10 PM ET, under heavy.lock; VERIFIED): exit 0, 63 s.
+  clone 14 s · hydrate 27 s (none -> 0.9.4) · release status 0 s · release check 0 s · upgrade 22 s (fetched the
+  pinned linux pack bbcc81a5, "using the pinned linux-x86_64 prebuilt engine"; the front is the committed seed, its
+  sources unchanged). No compile, no building-module line, no C files. The release tool runs on the pack's vs-aot
+  (VS_AOT_NO_COMPILE=1 answered; not 69), not on wasmtime.
+
+-e FIB (that fresh clone, its own XDG cache; the forms of John's Mac command; under heavy.lock, 11:11-11:15 PM ET,
+load 7 -> 27 by the end from other seats; VERIFIED):
+  F25 = (do (defn- fib [n] (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2))))) (println (fib 25)))   F27: fib 27
+  first run, interpreted:  fib 25 3.94 s (the -e snapshot started building; tier-up logged "interpreted 3478 ms")
+                           fib 27 8.35 s ("this form ran interpreted (7905 ms); compiling it in the background")
+  a second run at once (the tier-up compile still going): fib 25 3.34 s, fib 27 9.06 s
+  after the tier-up (hyperfine --warmup 1 -N):
+    fib 25   104.6 ms ± 23.1 (user 35.2, sys 8.6) min 76.5 max 205.2, 30 runs
+    fib 27    95.9 ms ± 15.3 (user 48.4, sys 8.9) min 60.4 max 120.1, 26 runs
+    (+ 1 2)   13.5 ms ±  4.1 (user 5.6,  sys 3.8) min 8.8  max 23.7, 167 runs
+  So the interpreted ~3.5 s / ~7.9 s become ~0.1 s native from the next run on (the launch dominates; fib 27 under
+  fib 25 is load noise). John's M5 before the fix: 2.05 s / 5.30 s every run.
