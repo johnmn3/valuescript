@@ -1,0 +1,15 @@
+BASE 0.9.5 — receipt (box, linux-x86_64; times ET; 2026-12-06/07). LOCAL commit 477d00367f + this receipt; NOT pushed:
+the commit moves the source key 0c04ddf21880304f -> 218196289dec9741 (release/RELEASE.edn is inside it), so
+check-pin.sh HEAD fails for both hosts (the pre-push hook a push to main runs).
+
+REFREEZE (VERIFIED): 0.9.4 + delta 0.9.4.1 (299f2a5aa7ba29d5, vs.analyzer, 53 records) -> 0.9.5 503c5facaf94d0e8
+  (85,837,078 B), byte-identical to base + 1 delta, reproducible, caps checked 19,088; 11:38-11:50 PM ET, 736 s, peak
+  RSS 1,912,864 kB, wasmtime, the phased tool af19260c83c9fb81 (local commit a0f5a53f4b, not pushed: it moves the key).
+  The same jar was put by both failed one-process runs (847 s wasmtime, 556 s vs-aot) before they ran the slab out.
+  RELEASE-CHECK: OK 0.9.5 · base 503c5facaf94d0e8 · chain 0 · caps libraries 175.
+PUBLISHED (VERIFIED, 12:06 AM ET): toolchain/release-store push -> r8-artifacts/records-image johnmn3 86787fb06a8,
+  SeniorCareMarket mirror 77a3dd08a6e; pulled back into two empty stores: sha256 503c5facaf94d0e8…, 85,837,078 B each.
+FRESH CLONE OF 477d00367f (VERIFIED, local file:// clone of the commit, VS_RELEASE_REMOTE johnmn3; 12:08 AM ET, under
+  heavy.lock, load 16): exit 0, 58 s — clone 8 s · hydrate none -> 0.9.5 30 s · status 1 s · check 0 s · upgrade 19 s
+  (the pinned linux pack bbcc81a5 fetched and used; the front the committed seed, its sources unchanged; no compile).
+  So the moved key does not stale the packs at run time on linux: the front's sources are unchanged.
