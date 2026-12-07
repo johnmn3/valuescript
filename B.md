@@ -59,3 +59,15 @@ CORRECTION (my own, two items) — disp-1207/b-loader 95e6cd1e47 (docs/comments 
   into the install bundle's cache key; scripts/vs-wasm-leg:925/1026 hashes records.py + served-stream (Python, which imports
   records.py) for the served stream; toolchain/kernel-records is Python. 165 .py files on main.
 READY disp-1207/b-loader 95e6cd1e47 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=as 15:55 + TIER1 GREEN on 95e6cd1e47 not-verified=as 15:55
+STATUS 2026-12-07 (ET, after 16:37) — disp-1207/b-loader 72e7216da (on 95e6cd1e47). John's direction: finish "fix the record loader
+  and the kernel at their producers"; ses_wrec is the other agent's (not touched by B). New: the PRODUCER of the boot manifest a
+  hydrated release walks. Found (static, src/vs/toolchain/release.vs at 8062c6b678): `fold` appended `<entry> fn <name>` for EVERY
+  entry a delta wrote (record, deps, built/ stamps; all `fn`, no arm) and `release base` wrote no boot manifest — so the real
+  path (`vs release` cut + hydrate) never gives the loaders a row they can name. Fix written (boot-rows / base-manifest / fold, +
+  release_test `boot-manifest`), banked as docs/image-runner/b1/release-boot-manifest.patch + JOB.md: it edits both release.vs
+  files, which stales toolchain/release.pin, and tier 1 refuses the commit until the tool is recompiled + re-pinned (box: apply,
+  `bin/vs test test/vs/release_test.vs`, `bin/vs compile toolchain/release.vs`, toolchain/release-pin, commit; `release push` is
+  the integrator's). NOT VERIFIED (no VS runner here; `git apply --check` clean).
+  Named gap (not fixed): vs.core records carry no `arity=` (0/2,826), so a changed vs.core def boots loaded but unnamed; the arity
+  comes from the session's `A` rows into `records write` (records.vs ~1956) — the session's producer.
+READY disp-1207/b-loader 72e7216da base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN on 72e7216da not-verified=release patch untested (JOB), K-1 pair not built
