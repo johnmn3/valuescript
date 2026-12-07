@@ -5139,10 +5139,15 @@
 ;; in a dotimes refused `r1 cond` (q-cond 6,261 allocations for 9,999 iterations, a hand loop-local 9)
 (defn esc-cond-if [st j n]
   (if (< (+ j 1) n)
+    (if (let [t (form-nth st j)] (if (reader-keyword? t) true (= t true)))
+      ;; `:else e` (any keyword, or true) is the last pair reached: e itself, not (if :else e) — a statement the block keeps
+      ;; as (do (if :else nil) v), which allocates as (do nil v) did (MEASURED 2026-12-07, pair ae1f48cfdbd2cc1d: q-cond
+      ;; 6,510 for 9,999 iterations after its rewrite)
+      (form-nth st (+ j 1))
     (let [r (esc-cond-if st (+ j 2) n)]
       (if (nil? r)
         (make-list (accumulator-3 (reader-symbol "if") (form-nth st j) (form-nth st (+ j 1))))
-        (make-list (accumulator-4 (reader-symbol "if") (form-nth st j) (form-nth st (+ j 1)) r))))
+        (make-list (accumulator-4 (reader-symbol "if") (form-nth st j) (form-nth st (+ j 1)) r)))))
     nil))
 ;; a conditional statement st: its test at ti, the statements [ta, tb) when the test holds, [ea, eb) when it does not
 (defn ua-cond [st ix rest names scope ns]   ;; ix: [ti ta tb ea eb], the test and the two arm ranges
@@ -5396,7 +5401,10 @@
                                                           (ua-read (form-nth bv (+ j 1)) names scope ns))))
                     a))]
         (esc-trace! (str "carried loop, writes " (js-length mods) (if (nil? tv) ", the frame's value" ", a statement")))
-        (esc-zh-loop (make-list (accumulator-3 (form-nth x 0) (ua-loop-binds pre mods)
+        ;; the head is the bare `loop` (the let qualified only when ls-core-name? "loop" holds): a compile hands a statement
+        ;; loop over core-qualified, and ZH took the same loop bare (a direct call: "owned accumulator in place") but not as
+        ;; handed (MEASURED 2026-12-07, pair ae1f48cfdbd2cc1d: q-loop-stmt "zh loop: not linear", 51,192 allocations)
+        (esc-zh-loop (make-list (accumulator-3 (reader-symbol "loop") (ua-loop-binds pre mods)
                                                (ua-block x 2 (- n 1) names (ua-ltail (form-nth x (- n 1)) names mods tv scope ns) true scope ns)))
                      mods scope ns))
       (do (ua-refuse! "r8") x))))
@@ -5480,7 +5488,11 @@
                   (f6-row-defn-parts (form-nth e 1))))
         ps (if (nil? parts) nil (form-nth parts 0))
         body (if (nil? parts) nil (form-nth parts 1))
-        np (if (nil? ps) -1 (form-count ps))]
+        np (if (nil? ps) -1 (form-count ps))
+        _ (if (esc-trace?)
+            (esc-trace! (str "inline " hn ": defs " (if (nil? d) "none" "kept") ", entry " (if (nil? e) "none" "found")
+                             ", parts " (if (nil? parts) "none" "read") ", params " np " for " (- (form-count x) 1)))
+            nil)]
     (if (if (= np (- (form-count x) 1))
           (if (ua-recur-in? body) false (not (form-mentions? body hn)))
           false)
@@ -5514,7 +5526,7 @@
                   (let [g (esc-fresh pn)]
                     (recur (+ j 1) (esc-subst b pn g) (reader-accum-push (reader-accum-push binds g) a)))))
               (if (= (js-length binds) 0) b (esc-l (accumulator-3 (reader-symbol "let") (make-vector binds) b)))))
-          nil))
+          (do (if (esc-trace?) (esc-trace! (str "inline " hn ": not hygienic")) nil) nil)))
       nil)))
 ;; x with every seen-callee call that receives the candidate c bare inlined (depth-bounded); quoted forms left alone
 ;; a head qualified to the namespace being compiled is that namespace's own def (my.ns/helper is helper): its name is hn
@@ -5652,6 +5664,7 @@
       (if (if (nil? z) false (= (if (nil? h0) 0 (form-count h0)) (let [h1 (deref zh-helpers)] (if (nil? h1) 0 (form-count h1)))))
         (do (esc-trace! "zh loop: owned accumulator in place") z)
         (do (esc-trace! (if (nil? z) "zh loop: not linear, as written" "zh loop: needs a helper, as written"))
+            (if (esc-trace?) (esc-trace! (str "zh loop handed " (pr-str lp))) nil)
             (reset! zh-helpers h0) (reset! zh-caps-emitted c0) (reset! zh-n n0) (reset! zh-site-vars v0) lp)))
     (do (esc-trace! "zh loop: off or shadowed") lp)))
 (defn esc-clause? [x] (let [h (ua-hn x)] (if (= h "catch") true (= h "finally"))))
@@ -5671,13 +5684,18 @@
                                                        (ua-block x 1 (- c 1) names (ua-exit (form-nth x (- c 1)) names scope ns) false scope ns))
                                     x c n)))
         (do (ua-refuse! "r16 try") x)))
-    :else (ua-read x names scope ns)))
+    ;; ESC — ANY OTHER EXIT is a tail with no cells carried (ua-ltail, tv nil: a non-recur tail is read): a let / if / when
+    ;; / do / case / cond as the frame's value is walked, where ua-read refused it as a special form (MEASURED 2026-12-07,
+    ;; pair ae1f48cfdbd2cc1d: a cell map whose rewrite ends in a let refused `r1 let`)
+    (ua-mentions? x names) (ua-ltail x names (reader-accum-new) nil scope ns)
+    :else x))
 (defn ua-let-form [form uname scope ns]
   (let [sra (esc-sra-let form uname scope ns)]   ;; ESC: a map of cells only its keys read is its cells (below)
     (if (nil? sra) (ua-let-form1 form uname scope ns) sra)))
 (defn ua-let-form1 [form uname scope ns]
   (if (if (= uname "let") (java-lowering? ns) false)
-    (let [n (form-count form)
+    (let [_ (if (esc-trace?) (esc-trace! (str "let in " (pr-str form))) nil)
+          n (form-count form)
           bv (if (> n 2) (form-nth form 1) nil)
           nb (if (if (nil? bv) false (form-vector? bv)) (form-count bv) 0)]
       (if (if (> nb 0) (esc-even? nb) false)

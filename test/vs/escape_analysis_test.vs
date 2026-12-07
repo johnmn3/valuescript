@@ -38,11 +38,14 @@
 (defn q-loop-stmt [n] (let [v (volatile! [])] (loop [i 0] (when (< i n) (vswap! v conj i) (recur (inc i)))) (count @v)))
 (defn q-loop-stmt2 [n] (let [a (atom 0) b (volatile! [])] (loop [i 0] (if (< i n) (do (swap! a + i) (vswap! b conj i) (recur (inc i))) :done)) [@a (count @b)]))
 (defn q-cond [n] (let [v (volatile! 0)] (dotimes [i n] (let [k (mod i 3)] (cond (= k 0) (vswap! v + i) (= k 1) (vswap! v inc) :else nil))) @v))
+(defn q-exit-let [n] (let [v (volatile! 0)] (dotimes [i n] (vswap! v + i)) (let [r @v] (* 2 r))))
+(defn q-mb7-direct [n] (let [F {:code (volatile! []) :sk (volatile! [])}] (loop [i 0] (if (< i n) (do (vswap! (:code F) conj (bit-and i 255)) (recur (inc i))) (count @(:code F))))))
 ;; NEGATIVE: the catch reads the cell (its partial writes must be seen), a case arm hands the atom to a future
 (defn r-try-catch [n] (let [v (volatile! 0)] (try (dotimes [i n] (vswap! v + i)) (throw (ex-info "boom" {})) (catch Exception e @v))))
 (defn r-case-future [n] (let [a (atom 0)] (case n 5 @(future (swap! a inc)) nil) (swap! a inc) @a))
 (defn r-loop-future [n] (let [a (atom 0)] (loop [i 0] (when (< i n) @(future (swap! a inc)) (recur (inc i)))) @a))
 (defn r-cond-future [n] (let [a (atom 0)] (cond (= n 5) @(future (swap! a inc)) :else nil) (swap! a inc) @a))
+(defn r-exit-future [n] (let [a (atom 0)] (swap! a inc) (let [f (future (swap! a inc))] @f @a)))
 ;; ── refused: the cell is observable, so it stays a cell
 (defn r-future [n] (let [a (atom 0) f (future (dotimes [_ n] (swap! a inc)))] (dotimes [_ n] (swap! a inc)) @f @a))
 (defn r-stored [n] (let [a (atom 0) h (atom nil)] (reset! h a) (dotimes [i n] (swap! a + i)) [@a @@h]))
@@ -67,7 +70,8 @@
    ["q-try" #(q-try 100) 4950] ["q-try-modi" #(q-try-modi 100) [100 100]] ["q-case" #(q-case 10) 21]
    ["q-case-tail" #(q-case-tail 10) 45] ["q-loop-stmt" #(q-loop-stmt 10) 10] ["q-loop-stmt2" #(q-loop-stmt2 10) [45 10]]
    ["r-try-catch" #(r-try-catch 100) 4950] ["r-case-future" #(r-case-future 5) 2] ["r-loop-future" #(r-loop-future 10) 10]
-   ["q-cond" #(q-cond 10) 21] ["r-cond-future" #(r-cond-future 5) 2]])
+   ["q-cond" #(q-cond 10) 21] ["r-cond-future" #(r-cond-future 5) 2]
+   ["q-exit-let" #(q-exit-let 100) 9900] ["q-mb7-direct" #(q-mb7-direct 1000) 1000] ["r-exit-future" #(r-exit-future 1) 2]])
 
 (deftest every-shape-answers-clojures
   (doseq [[nm f want] cases]
@@ -115,3 +119,11 @@
         [r2 n2] (allocs #(q-loop-stmt 10000))]
     (is (= 16661667 r1)) (is (< n1 100) (str "q-cond 9999 allocs " n1))
     (is (= 10000 r2)) (is (< n2 20000) (str "q-loop-stmt 10000 allocs " n2))))
+
+;; a let as the frame's value is walked as a tail (ESC, 2026-12-07): its reads of the cell are the local, and a cell map
+;; whose rewrite ends in a let keeps its cells as locals
+(deftest a-let-exit-is-local
+  (let [[r1 n1] (allocs #(q-exit-let 10000))
+        [r2 n2] (allocs #(q-mb7-direct 10000))]
+    (is (= 99990000 r1)) (is (< n1 100) (str "q-exit-let 10000 allocs " n1))
+    (is (= 10000 r2)) (is (< n2 20000) (str "q-mb7-direct 10000 allocs " n2))))
