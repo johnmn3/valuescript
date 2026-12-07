@@ -32,6 +32,15 @@ IO and disk tier. These rulings make it the rule for EVERY transfer, in memory t
 - **Refused**: a per-thread stack that holds values (an arena); a tagged-immediate handle (a third integer
   representation). A builder's scratch only under rule 12's four conditions.
 
+> **SUPERSEDED IN PART — John, 2026-12-06 7:13 PM ET (relayed to eve-release, ESC lane):** the arena IS allowed. The
+> zero-heap ruling (`specs/fold-fix/zeroheap/PROGRESS-zh.md`, recorded in 5a3e2909ca: "the arena is allowed under this
+> project, fully thread-local unless made thread-safe explicitly") governs over the "Refused: … an arena" bullet above.
+> Scope of what is authorized: a PER-THREAD data stack for temporaries the analyzer's escape analysis (ESC, analyzer.vs
+> THE FORM'S ESCAPE AND DESTINATION ANALYSIS) proves do not escape, freed at scope close (P4-scopes.md §3, half (b) —
+> its §4 question is answered yes). Anything that escapes (a counted store, an atom write, a frame-slot store, a keeper,
+> a capture, a post to another thread) is promoted first or never placed there; an arena temporary that escapes must
+> never be freed under it. The tagged-immediate refusal is not touched by this ruling.
+
 What it changes below: **P3** is no longer "widen the immediate" — it is (1) a census of where a number becomes a block,
 (2) every producer closed that needs no layout change, (3) the change list for typed slots in stored structures.
 **P4** is the view between calls (agent P4b: aggregates replaced by typed locals in the frame, then destination-passing
