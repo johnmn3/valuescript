@@ -5112,6 +5112,13 @@
                    (recur (+ i 1) (reader-accum-push (reader-accum-push a (ua-sym (js-nth mods i))) (ua-sym (js-nth mods i))))
                    a))))
 (declare ua-block esc-syms-in esc-zh-loop ua-carry-loop ua-ltail ua-exit esc-clause?)
+;; one result r of a CASE STATEMENT (ua-block, ESC): a block answering tv. A top-level fn, never a closure inside ua-block:
+;; ua-block takes eight params, and a closure in a fn past seven re-frames it with a rest the builder packs through a
+;; by-name cons no member serves. MEASURED 2026-12-07 (probe pair 012bd817343b722d): with the closure `arm` there, every
+;; user let binding a cell failed `X 2 0 753 vs.core/cons-cell`, and a direct (vs.analyzer/ua-block …) call tripped at
+;; ua-block; its record gained the leaves nth / identity. Main's ua-block (no closure) answered the same call.
+(defn ua-case-arm [r names tv scope ns]
+  (ua-block (make-list (accumulator-2 (reader-symbol "do") r)) 1 2 names tv true scope ns))
 ;; a conditional statement st: its test at ti, the statements [ta, tb) when the test holds, [ea, eb) when it does not
 (defn ua-cond [st ix rest names scope ns]   ;; ix: [ti ta tb ea eb], the test and the two arm ranges
   (let [ti (form-nth ix 0) ta (form-nth ix 1) tb (form-nth ix 2) ea (form-nth ix 3) eb (form-nth ix 4)
@@ -5272,13 +5279,12 @@
             (if (= hn "case") (if (> n 2) (ls-core-name? "case" scope ns) false) false)
             (let [mods (ua-mods st 2 n names)
                   tv (if (= (js-length mods) 0) nil (ua-tuple mods))
-                  arm (fn [r] (ua-block (make-list (accumulator-2 (reader-symbol "do") r)) 1 2 names tv true scope ns))
                   cs (make-list (loop [j 2 a (reader-accum-push (reader-accum-push (reader-accum-new) (form-nth st 0)) (ua-read (form-nth st 1) names scope ns))]
                                   (if (< j n)
                                     (if (< (+ j 1) n)
                                       (do (if (ua-mentions? (form-nth st j) names) (ua-refuse! "r11") nil)
-                                          (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth st j)) (arm (form-nth st (+ j 1))))))
-                                      (reader-accum-push a (arm (form-nth st j))))
+                                          (recur (+ j 2) (reader-accum-push (reader-accum-push a (form-nth st j)) (ua-case-arm (form-nth st (+ j 1)) names tv scope ns))))
+                                      (reader-accum-push a (ua-case-arm (form-nth st j) names tv scope ns)))
                                     a)))
                   rest (ua-block f (+ i 1) to names exit hyg scope ns)]
               (if (nil? tv) (ua-do2 cs rest) (ua-rebind (reader-accum-new) mods cs rest)))
