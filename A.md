@@ -97,3 +97,21 @@ Pair 4 building now (2689071ff3): :else ends a cond, let/if/... exits walked as 
   move on pair 4; its trace names the step to fix next.
 For claude/epic-darwin-uyr0wu (codegen, not ESC): `(case k 0 a 1 b (do nil v))` allocates per iteration where
   `(case k 0 a 1 b v)` does not (9,999 iterations: 8,519 vs 9; .work/esc/bis/o.vs shape) — likely a do-in-case-arm boxing.
+
+STATUS — A — 2026-12-07 18:22 ET
+Pair 4 (2689071ff3 + records ccd429b022a) linked 1eb0b433e56e9bb4, RECORDS-CHECK stale 0 doubled 0 (VERIFIED 6:18 PM ET).
+  escape_analysis on it: 57 passed, 2 failed — every answer right (refusal fixtures included); the 2 are allocation pins.
+  wasmtime, 10,000 writes (VERIFIED): q-vol 9 · q-try 11 · q-case 9 · q-case-tail 9 · q-vdot 6,248 / 344.
+  NOW REWRITTEN (trace "let rewritten", VERIFIED): q-cond (dotimes + cond statement), q-loop-stmt, q-mb7-direct — the
+  cells are loop locals. NOT YET CHEAP: q-loop-stmt 51,192 / q-mb7-direct 51,194 — the local vector is still persistent.
+Causes, read from the traces (VERIFIED on pair 4):
+  1. T8 (the hoisted core read) wraps the loop as (let [conj__h8 clojure.core/conj] …) before ESC reads the let, so the
+     carried write reaches ZH as (conj__h8 v i), not conj: ZH keeps it persistent. q-vdot has no wrapper: 344.
+  2. q-mb7's callee emit-c! is refused "not hygienic": its param is named F, as the caller's cell map is.
+Fixed in source, 392981c9540 (NOT VERIFIED — pair 5 not built): T8 wrappers undone inside a let ESC rewrites
+  (esc-unh8); inline renames every param first, then puts the arguments in. Fixtures: q-param-named-cell, NEGATIVE
+  r-param-handoff; q-mb7's pin back under 20,000.
+Running now: the ESC refusal census on pair 4 — 231 files (every test file that makes an atom or volatile, modi.vs,
+  the scoreboard), refusals tallied by tag. Its largest classes join pair 5's change list; then pair 5 is built once.
+Rigor plan: those 219 test files on pair 5 and on the shipped pair, verdicts compared (the whole suite is 17,082 s a pair
+  by toolchain/prices.tsv).
