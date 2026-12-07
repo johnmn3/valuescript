@@ -3668,3 +3668,11 @@ Blocked: none
 
 - main = release = c2b4803b580. No READY anywhere and no new lane commits this hour; nothing collated.
 - Still waiting on maint-landing 8adb3256c06's READY; then Q7-r1, K6 (stage 2 at 50e647d7abd), T7.
+
+## 1brc — 14:20 ET
+Lane: maint-landing (maintenance + CF) via the jar-delta release procedure.
+Gate: landed on main by fast-forward, check-pin HEAD OK, both hosts pinned to packs of the landed sources · done
+Moved: main 6d9f0895543 -> 8062c6b67811dcf81920e685e1904691b114ba22 (FF; ls-remote before 6d9f0895543, read back 8062c6b6781). Branch grok/maint-landing-1207c (origin and mirror) = 8062c6b6781.
+Evidence: release 0.9.5.5 on base 0.9.5 (503c5facaf94d0e8), deltas vs.analyzer 4a1f98c2ab40bb59, vs.core 6342eacdbcafcbed, vs.jit-wasm d71a9bd28c8e7cb9, vs.kernel.wasm.boot e2f9834443c3082f, vs.kernel.wasm.program-runtime 9433154a94fb9e67 (release check OK; blobs in r8-artifacts/records-image on origin and mirror). Source key dcc1e17d29594d57. Pins: darwin-aarch64 = SeniorCareMarket/valuescript r8-artifacts/engine-native a38f592ec17 (CI run 47873985733, first-run gate green); linux-x86_64 = johnmn3/valuescript coord/engine-native-linux dc14365008a (lane-box build-and-pack, fresh-clone zero-compile gate 31/0/2, zst da6b289e / gz 24edfe43 re-read from GitHub). docs/handoff-2026-12-04-maintenance.md deleted in the pin commit.
+Next: none for this landing. Q7 / K6 / T7 can merge main 8062c6b6781.
+Blocked: none. Note: the mirror's main is an unrelated source snapshot (36544bda3c9), so it can't be fast-forwarded and was not forced.
