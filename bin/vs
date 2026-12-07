@@ -151,7 +151,7 @@ vs_release_tool() { # vs_release_tool <verb> <args…> — the PINNED, precompil
   [ "$got" = "$h" ] || { echo "vs: REFUSED: the release tool in $st has sha256 ${got:0:16}, the pin ${h:0:16}" >&2; return 1; }
   k=$(cat "$r/toolchain/release.vs" "$r/src/vs/toolchain/release.vs" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-16)
   pk=$(awk '$1 == "direct" { print $2 }' "$r/toolchain/release.pin")
-  [ "$k" = "$pk" ] || echo "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (toolchain/release-pin re-pins)" >&2
+  [ "$k" = "$pk" ] || echo "vs: note: toolchain/release.pin predates your edit of release.vs; running the pinned tool (the landing re-pins: bin/vs run toolchain/release-pin.vs pin …)" >&2
   a="$(cd "$(dirname "$n")" 2>/dev/null && pwd)/vs-aot"
   if [ -x "$a" ]; then
     e=$(mktemp "${TMPDIR:-/tmp}/vs-release.XXXXXX")
