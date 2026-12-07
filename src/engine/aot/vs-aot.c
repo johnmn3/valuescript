@@ -977,6 +977,38 @@ static void cc_version(char out[64]) {
   once = 1;
   snprintf(ver, sizeof ver, "cc");
 #ifndef _WIN32
+  /* THE MEMO. The recipe hash names the cache path, so the version is needed BEFORE the lookup: every launch of a
+   * compiled entry (a cache HIT) started the compiler to ask it. MEASURED 2026-12-07 (M5, wasmtime 45.0.1): that one
+   * `cc-wasm-boot --version` was 4.9-5.4 s of a 5.7 s `vs -e` (clang answers in 30 ms; wasmtime's exit then spends
+   * the rest unregistering the module's unwind entries with macOS's libunwind — cc-wasm-boot.c cwasm_init). So the
+   * answer is kept beside the cache, named by what can change it: the compiler executable (path, inode, size, mtime;
+   * a new pin is a new cc-wasm-boot) and a $VS_CC_WASM module. A compiler found on PATH is asked each time. */
+  char memo[PATH_MAX + 96];
+  memo[0] = 0;
+  {
+    const char *cc = cc_name(), *m = getenv("VS_CC_WASM");
+    struct stat cs, ms;
+    if (strchr(cc, '/') && stat(cc, &cs) == 0) {
+      char key[PATH_MAX * 2 + 256], hex[65], cache[PATH_MAX];
+      FILE *f;
+      memset(&ms, 0, sizeof ms);
+      if (m && *m && stat(m, &ms) != 0) memset(&ms, 0, sizeof ms);
+      snprintf(key, sizeof key, "%s\n%llx-%llx-%llx\n%s\n%llx-%llx\n", cc, (unsigned long long) cs.st_ino,
+               (unsigned long long) cs.st_size, (unsigned long long) cs.st_mtime, m ? m : "",
+               (unsigned long long) ms.st_size, (unsigned long long) ms.st_mtime);
+      sha_str(key, hex);
+      cache_dir(cache, sizeof cache);
+      snprintf(memo, sizeof memo, "%s/ccver.%.16s", cache, hex);
+      if ((f = fopen(memo, "r")) != 0) {
+        char l[64];
+        if (fgets(l, sizeof l, f)) {
+          l[strcspn(l, "\n")] = 0;
+          if (*l) { snprintf(ver, sizeof ver, "%s", l); fclose(f); goto done; }
+        }
+        fclose(f);
+      }
+    }
+  }
   {
     int p[2];
     pid_t pid;
@@ -1020,7 +1052,21 @@ static void cc_version(char out[64]) {
         int i = 0;
         while (s[i] && (isdigit((unsigned char) s[i]) || s[i] == '.') && i < 31) { v[i] = s[i]; i++; }
         v[i] = 0;
-        if (i) snprintf(ver, sizeof ver, "%s %s", kind, v);
+        if (i) {
+          snprintf(ver, sizeof ver, "%s %s", kind, v);
+          if (memo[0]) { /* kept only when the compiler answered with a version; written whole, then renamed */
+            char tmp[PATH_MAX + 128], cache[PATH_MAX];
+            FILE *f;
+            cache_dir(cache, sizeof cache);
+            mkdirs(cache);
+            snprintf(tmp, sizeof tmp, "%s.%ld", memo, (long) getpid());
+            if ((f = fopen(tmp, "w")) != 0) {
+              int ok = fprintf(f, "%s\n", ver) > 0;
+              ok = fclose(f) == 0 && ok;
+              if (!ok || rename(tmp, memo) != 0) remove(tmp);
+            }
+          }
+        }
       }
     }
   }
