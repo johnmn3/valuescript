@@ -66,7 +66,9 @@ for m in "$@"; do
   (spit out wat)
   (println "wrote" out (count wat) "bytes"))
 EOF
-  if ! "$VS/bin/vs" compile "$d/driver.vs" -o "$d/driver.wasm" > "$d/compile.log" 2>&1; then
+  # VS_KERNEL_FRONT, when set, is the front that compiles the driver (a seed front whose compile of a module stalls is
+  # swapped here without changing the front the rest of the build uses).
+  if ! env ${VS_KERNEL_FRONT:+VS_FRONT="$VS_KERNEL_FRONT"} "$VS/bin/vs" compile "$d/driver.vs" -o "$d/driver.wasm" > "$d/compile.log" 2>&1; then
     echo "KERNEL-MODULE $m: FAILED compiling the driver: $(grep -m1 -E 'X |V |error|FATAL' "$d/compile.log" | cut -c1-200)"; fail=1; continue
   fi
   rel="${d#"$VS"/}"
