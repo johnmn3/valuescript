@@ -58,3 +58,32 @@ paths because of its shape (state in a map of volatiles passed to helpers), not 
   counter) is not reached by the session's own compile (counter 0 after compiling a defn) — VERIFIED 3:55 PM ET; and a
   session-compiled fn calling a ≥4-argument fn fails `ArityException (4)` (`accumulator-4 1 2 3 4` from the session) —
   VERIFIED 4:00 PM ET. A compiler rewrite needs a probe pair (procedure.md §1 step 7).
+
+## Results on the probe pair (2026-12-06 6–7 PM ET)
+
+Probe pair: `bin/vs build --link` at a5d029d199 + records 0febbbe173, byform.wasm (link 18:22 ET, ARM-CHECK and
+UNRESOLVED-CALLEES CLEAN). The first pair (4fcad500b317092a, 17:49 ET) showed `rem` has no arm in the analyzer's world
+(ARM-UNSERVED rem/2 — every `let` failed to compile, `X 2 0 753 rem`); fixed by `esc-even?` (a5d029d199).
+
+- `bin/vs test escape_analysis` on the probe pair: PASS (18:38 ET). On the shipped builder: 18 passed, 2 failed — the
+  two allocation pins — so the pins see the rewrite. VERIFIED.
+- Allocations, 10,000 writes (base → probe): q-vol 9,871 → 9; q-cellmap-direct 9,653 → 14; r-captured (NEGATIVE, a
+  closure reads the cell) 9,650 → 9,872, kept. VERIFIED 18:56 ET.
+- Wall, wasmtime, 1–2 M writes, load 12–15 (other agents' jobs): `dotimes` + scalar volatile 3.12 s → 0.56 s (1 M);
+  q-vol 9.94 → 1.84 s (2 M); cell map, two scalar volatiles 17.48 → 0.81 s (2 M). VERIFIED 18:58–19:03 ET.
+- NOT FIRING / NO GAIN: a cell that holds a COLLECTION (`(volatile! [])` + `conj`), through THE CARRIED LOOP or
+  dotimes: v1 15.4 → 12.6 s, v7 13.2 → 11.3 s (1 M), mb7 `modi` 11,852/12,595 → 11,833/16,066 ns/op (two rounds).
+  The rewrite gives `(let [v []] (loop [i 0 v v] … (let [v (conj v i)] (recur … v))))`: the cell is gone but the
+  vector is still persistent — ZH/P9 does not take this shape as an owned accumulator, so each conj is a path copy.
+  Next step: emit the write into the recur argument (`(recur (inc i) (conj v i))`) and seed the loop with the init, so
+  ZH's existing linear-loop path makes it a transient. NOT DONE.
+- Whole modi, 300-program slice of core/list-vs.txt, wasmtime, 2 runs × 2 rounds: base 45.9 / 39.4 / 27.9 / 29.9 s,
+  probe 28.7 / 28.2 / 40.6 / 29.5 s — within load noise, no change claimed. The 300 outputs are byte-identical
+  (diff -r, rc 0). VERIFIED.
+- `unshared_atom_test` (ported): probe 134 passed, 1 failed `(= 7 7.0)` ("straight 2.5"); the shipped builder fails the
+  same assertion (plus its two allocation pins) — a pre-existing numeric bug, not this rewrite. A standalone
+  `(q-straight 2.5)` answers 7.0 on both, so it depends on the test file's other call sites. NOT FIXED.
+- Delta cut (procedure §1a): `bin/vs release cut vs.analyzer` refuses: `records/vs.analyzer/esc-binders/built has no
+  record file naming it` — toolchain/release.vs `delta-from-tree` takes a `built/` stamp's parent directory as the def.
+  Also: a delta has no way to delete a stamp (`fold` only overlays), and `bin/vs release …` fails when bin/vs is run by
+  a relative path (`cd /` before `${n%/vs}/vs-aot`). These are release-system bugs; reported, not changed.
