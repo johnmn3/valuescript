@@ -85,3 +85,14 @@ JOB (box, heavy.lock, one pair): build the K-1 pair from disp-1207/k1 (docs/proc
   doubled 0; then unit 1's bar: `vs-boot --measure --manifest core.manifest` prints `M bind refused 0`, 0 `X … UNRESOLVED` rows.
   The front seed is untouched (no front.sources file edited on k1).
 READY disp-1207/k1 dc6bfc121a base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN, clean merges not-verified=no pair built; every runtime claim of b-loader, a-veq, a-p5-seal
+STATUS 2026-12-07 (ET) — CORRECTION of my previous STATUS: I banked the release boot-manifest fix as a patch + box JOB because
+  tier 1 refused a release-tool edit without a recompile; John: that refusal is a bug, an artifact of the pin's first version.
+  Fixed at its producer: scripts/check-release-pin (now bash; same keys, VERIFIED against the pin of 8062c6b678) keeps RED on
+  every commit only what guards a user (bin/vs's runner compiles nothing; the wasm row is well formed — negative cases VERIFIED on
+  a scratch copy); a pin older than the sources is a NOTE; the landing gates it (scripts/gate-battery gate 21, --strict) and
+  re-pins there. The release fix itself is now committed (src/vs/toolchain/release.vs boot-rows / base-manifest / fold;
+  toolchain/release.vs base!; release_test boot-manifest — NOT VERIFIED, no VS runner here). JOB.md marked superseded.
+  K-1: disp-1207/k1 fb92222d3 = previous k1 + b-loader 484f706b5 (normal merge). At K-1's landing: compile the release tool,
+  toolchain/release-pin, bin/vs release push (gate 21).
+READY disp-1207/b-loader 484f706b5 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN; pin-check port keys and RED rules not-verified=release_test boot-manifest; K-1 pair not built
+READY disp-1207/k1 fb92222d3 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN, clean merges not-verified=no pair built; release tool not re-pinned (landing step, gate 21)
