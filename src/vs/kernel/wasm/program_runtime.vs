@@ -26431,7 +26431,11 @@
      ;; first-arg-only flag @+32) or over all of them, the method looked up as $mfn_call looks it up, then the method over
      ;; the args
      (wasm/defn- mfn_calln [b o]
-       (wasm/let [dv 0]
+       (wasm/let [dv 0 st 0]
+         (wasm/when (wasm/= (wasm/i32-load b :offset 32) 2)   ;; P-MM: THE EXACT DOOR ($mfn_call's, over the builder's args)
+           (wasm/set! st (kderef (wasm/i32-load b :offset 28)))
+           (wasm/set! dv (calln (seqat st (seqkind st) 4) o))
+           (wasm/return (calln (mfn_door b st dv) o)))
          (wasm/set! dv
            (wasm/if (wasm/i32-load b :offset 32)
              (pcall1 (wasm/i32-load b :offset 24) (acc_get o 0))
@@ -26472,8 +26476,25 @@
        (wasm/when (wasm/<=u x 65535) (wasm/return 0))
        (wasm/when (wasm/>u (wasm/+ x 32) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
        (wasm/= (wasm/i32-load x) 544106081))
+     ;; P-MM (2026-12-07): THE EXACT DOOR of a multimethod whose block carries flag 2 (core.vs prog-h-defmulti: @+24 is
+     ;; then its RESOLVER, `(fn [st v] key)` over one state and one dispatch value — MultiFn.findAndCacheBestMethod's
+     ;; isa? / prefers / :default walk, or the "No method" throw). The call derefs the state ONCE, applies the state's
+     ;; dispatch fn (slot 4) to the call's own args (the image's call: a closure, a fn object, a keyword or a
+     ;; collection as a fn), and with no preference recorded (slot 1 empty) an exact entry of the methods map (slot 0) is
+     ;; the method — MultiFn's first case. A miss, or any preference, hands the SAME state and the SAME dispatch value
+     ;; to the resolver: the dispatch fn runs once a call either way. A call pack (four to eight args through a Var
+     ;; route) takes $mfn_calln over the pack's args. MEASURED before (main 8062c6b678, native, perf on scoreboard row
+     ;; multimethod-call, 4,886 ns a call): 48.4 % under core.vs prog-h-mm-dispatch reached as the block's 'vfn '
+     ;; wrapper (a rest-arg builder a call, a second deref and methods read in $mfn_find, contains? and its key mint
+     ;; before the get).
+     ;; ($mfn_door, the door's lookup, is appended at the module's end: a defn's place in the module is its function index)
      (wasm/defn- mfn_call [b n x y z]
-       (wasm/let [dv 0]
+       (wasm/let [dv 0 st 0]
+         (wasm/when (wasm/= (wasm/i32-load b :offset 32) 2)
+           (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x)) (wasm/return (mfn_calln b (pak_acc x))))
+           (wasm/set! st (kderef (wasm/i32-load b :offset 28)))
+           (wasm/set! dv (pcalln (seqat st (seqkind st) 4) n x y z))
+           (wasm/return (pcalln (mfn_door b st dv) n x y z)))
          (wasm/set! dv
            (wasm/if (wasm/bit-and (wasm/i32-load b :offset 32) (wasm/> n 0))
              (pcall1 (wasm/i32-load b :offset 24) x) (pcalln (wasm/i32-load b :offset 24) n x y z)))
@@ -31315,7 +31336,8 @@
          (wasm/set! b (mkblk 544106093 4))   ;; 'mfn '
          (wasm/i32-store b d :offset 24)
          (wasm/i32-store b m :offset 28)
-         (wasm/i32-store b (ctruthy one) :offset 32)
+         ;; P-MM: `one` the number 2 marks d as the RESOLVER of THE EXACT DOOR ($mfn_call); else a raw 0 / 1 as before
+         (wasm/i32-store b (wasm/if (wasm/= (uzp one) 2) 2 (ctruthy one)) :offset 32)
          (wasm/i32-store b nm :offset 36)
          b))
      (wasm/defn f1185 {:export "prog:vs.core/rt-mfn?"} [x]
@@ -94650,6 +94672,20 @@
          (wasm/set! r (bin_new (wasm/- n 1)))
          (wasm/memory-copy (wasm/+ r 24) (wasm/+ p 1) (wasm/- n 1))
          r))
+     ;; ── P-MM (2026-12-07): THE EXACT DOOR's lookup ── appended after every function the module had, so no function
+     ;; index moves. The method of the multimethod b (flag 2, $mfn_call's note) for state st and dispatch value dv: with
+     ;; no preference recorded (slot 1 empty) the methods map's exact entry (slot 0); else, or on a miss, the entry of
+     ;; the key the block's RESOLVER (@+24, core.vs prog-h-mm-resolve) answers for (st, dv) — it throws "No method"
+     ;; itself, so nil never comes back here for a call.
+     (wasm/defn- mfn_door [b st dv]
+       (wasm/let [k 0 ms 0 m 0]
+         (wasm/set! k (seqkind st))
+         (wasm/set! ms (seqat st k 0))
+         (wasm/when (wasm/zero? (kernel/cnt (seqat st k 1)))
+           (wasm/set! m (vs1_get3 ms dv 0))
+           (wasm/when (wasm/zero? (nilp m)) (wasm/return m)))
+         (vs1_get3 ms (pcall2 (wasm/i32-load b :offset 24) st dv) 0)))
+     ;; ── P-MM ── end
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
