@@ -174,7 +174,8 @@ if [ -f "$rpin" ]; then
   rh=$(awk '$1 == "wasm" { print $2 }' "$rpin")
   rst="${VS_RELEASE_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/release/store}"
   [ -f "$rst/sha256/$rh" ] || bash "$tree/toolchain/release-store" pull "$tree" "$rst" || true
-  rgot=$([ -f "$rst/sha256/$rh" ] && { sha256sum "$rst/sha256/$rh" 2>/dev/null || shasum -a 256 "$rst/sha256/$rh"; } | cut -c1-64)
+  rgot=  # a blob the pull could not fetch is a GAP below, not a set -e exit here (run 47838373721 stopped on this line)
+  [ -f "$rst/sha256/$rh" ] && rgot=$({ sha256sum "$rst/sha256/$rh" 2>/dev/null || shasum -a 256 "$rst/sha256/$rh"; } | cut -c1-64)
   if [ "$rgot" = "$rh" ]; then
     install_obj "$rst/sha256/$rh" release-tool || echo "build-and-pack: GAP the release tool ${rh:0:16} did not build" >&2
   else
