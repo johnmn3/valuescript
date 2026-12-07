@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ua-carry-loop
 source src/vs/analyzer.vs
 span sha256:f5f66011ee34c59b9afad1a41e66530389600891f78dc7a4049f15505a5fc056 1087
-module fn fn.wasm sha256:550ddd3ca9ad204f7a7f95ba62b47c83682a17264a0f7220672427c3df2222e7 4997 kind=1
+module fn fn.wasm sha256:211d1f33c7bb72d2bd6a2c80e5081d2a5c2efaa2bbfe9b86dec60c7e91f3e97e 4957 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -31,13 +31,11 @@ leaf fn 24 ", a statement"
 leaf fn 25 "vs.reader-host/sym"
 leaf fn 26 "vs.analyzer/make-vector"
 leaf fn 27 "vs.analyzer/ua-ltail"
-leaf fn 28 "cons"
-leaf fn 29 "seq-rest"
-leaf fn 30 "vs.analyzer/ua-block"
-leaf fn 31 "vs.analyzer/accumulator-3"
-leaf fn 32 "vs.analyzer/make-list"
-leaf fn 33 "vs.analyzer/esc-zh-loop"
-leaf fn 34 "r8"
+leaf fn 28 "vs.analyzer/ua-block"
+leaf fn 29 "vs.analyzer/accumulator-3"
+leaf fn 30 "vs.analyzer/make-list"
+leaf fn 31 "vs.analyzer/esc-zh-loop"
+leaf fn 32 "r8"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/ua-loop-binds

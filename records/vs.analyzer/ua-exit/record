@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ua-exit
 source src/vs/analyzer.vs
 span sha256:76d6acef9f0036d1f31faa2278b477c76c9e5625fb634ce5b993fca48b311e8f 888
-module fn fn.wasm sha256:b9dcd4c95d87a3bdeaa424078650e56407b88d98712e0f56f4ab800c6d131173 6232 kind=1
+module fn fn.wasm sha256:2f2c417ad0903b81edb493d9e42135c0c57cdfe0d70ba3408345ecc504081959 6192 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -28,15 +28,13 @@ leaf fn 21 "println"
 leaf fn 22 "vs.analyzer/reader-accum-new"
 leaf fn 23 "vs.analyzer/reader-accum-push"
 leaf fn 24 "vs.analyzer/ua-exit"
-leaf fn 25 "cons"
-leaf fn 26 "seq-rest"
-leaf fn 27 "vs.analyzer/ua-block"
-leaf fn 28 "vs.analyzer/mx-acc-onto"
-leaf fn 29 "vs.analyzer/make-list"
-leaf fn 30 "refuse "
-leaf fn 31 "r10 try"
-leaf fn 32 "vs.analyzer/ua-bad"
-leaf fn 33 "vs.analyzer/ua-read"
+leaf fn 25 "vs.analyzer/ua-block"
+leaf fn 26 "vs.analyzer/mx-acc-onto"
+leaf fn 27 "vs.analyzer/make-list"
+leaf fn 28 "refuse "
+leaf fn 29 "r10 try"
+leaf fn 30 "vs.analyzer/ua-bad"
+leaf fn 31 "vs.analyzer/ua-read"
 inline vs.analyzer/esc-clause?
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/ua-hn

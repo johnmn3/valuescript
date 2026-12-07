@@ -9,7 +9,6 @@ form-vector?
 js-length
 nil?
 not
-nth
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-5
@@ -22,6 +21,7 @@ vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
 vs.analyzer/ua-carry-loop
+vs.analyzer/ua-case-arm
 vs.analyzer/ua-cond
 vs.analyzer/ua-do2
 vs.analyzer/ua-hn
