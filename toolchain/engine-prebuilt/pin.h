@@ -8,26 +8,20 @@
  * first #if, and each host's block carrying its own ENGINE_PREBUILT_HOST. */
 #define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
 #if defined(__APPLE__) && (defined(__aarch64__) || defined(_M_ARM64))
-/* darwin-aarch64: the pack of land-main 5afd0d71ca's sources (key c12b97c75903830e: origin/main merged into
- * claude/amazing-dijkstra-uj6ahi 17a4014604, the phased refreeze a0f5a53f4b), built on macos-15 by
- * SeniorCareMarket/valuescript's engine-prebuilt workflow, the enterprise-paid CI mirror of this repository (johnmn3's
- * Actions are refused for billing): run 47769715432 from grok/land-main-1207b, its first-run gate pass=31 fail=0 skip=2;
- * one GAP (inspect not packed); published 2026-12-07 3:43 AM ET to its r8-artifacts/engine-native 3d6cd763fed.
- * Digests re-read from GitHub on the box. So this host's block names its own PIN_REPO (fetch.sh reads a host block's
- * defines after the common ones); bin/vs fetches it with the gh login or GH_TOKEN of an account that can read the
- * mirror. The .zst is one part, the .gz two. */
+/* darwin-aarch64: the pack of grok/maint-landing-1207c bbcb40f327f's sources (key dcc1e17d29594d57), built on macos-15 by SeniorCareMarket/valuescript's engine-prebuilt workflow run 47873985733 (first-run gate green), published 2026-12-07 ~1:56 PM ET to its r8-artifacts/engine-native;
+ * SeniorCareMarket/valuescript a38f592ec17. bin/vs fetches it with the gh login or GH_TOKEN of an account that can read it. */
 #define ENGINE_PREBUILT_PIN_REPO "SeniorCareMarket/valuescript"
-#define ENGINE_PREBUILT_PIN_COMMIT "530d3c307bd4941414e6fee217e0dd7ab5cd56a6"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/530d3c307bd4941414e6fee217e0dd7ab5cd56a6"
+#define ENGINE_PREBUILT_PIN_COMMIT "a38f592ec17a8cf88e671da73c87e77b6de9290e"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/SeniorCareMarket/valuescript/a38f592ec17a8cf88e671da73c87e77b6de9290e"
 #define ENGINE_PREBUILT_HOST "darwin-aarch64"
 #define ENGINE_PREBUILT_ZST "engine-darwin-aarch64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "61209eeca1fc792bfea3d436b7dd5c059a6e1201fadcacaebc8e403aaf984309"
+#define ENGINE_PREBUILT_ZST_SHA256 "44c7296ca41b06ef36e04894caf46f9df552fc9fcc707b7bcb776561e9836733"
 #define ENGINE_PREBUILT_ZST_PARTS "1"
 #define ENGINE_PREBUILT_GZ "engine-darwin-aarch64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "a395303eb3be7cdd327cfdf0006fc5e90e3b10eb5015dfdc95c7497fd0ebef4b"
+#define ENGINE_PREBUILT_GZ_SHA256 "fb408ff4f2528c5e7aed6f36ca0b77bedecd6db76592fc9e841b892341d4efcf"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
-#define ENGINE_PREBUILT_SHA256 "511820fae1f09d63a6247e5a4cb769cfc6b2018736c401f494efc5c516eb1ae8" /* raw tar 710,757,888 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "c12b97c75903830e"
+#define ENGINE_PREBUILT_SHA256 "ca6e5cf500c1b3dfb8e38c7722936919f61af3ee826af33ccc62e6b940997057" /* raw tar 711,669,760 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "dcc1e17d29594d57"
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -62,22 +56,20 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of land-main 5afd0d71ca's sources (key c12b97c75903830e: origin/main merged into
- * claude/amazing-dijkstra-uj6ahi 17a4014604, the phased refreeze a0f5a53f4b), built by build-and-pack.sh on the lane box
- * 2026-12-07 2:11-3:11 AM ET (3590 s, cache carried from the 972a549652 attempt); one GAP (inspect not packed).
- * johnmn3/valuescript coord/engine-native-linux 7f758b0a97e, on top of 8ce00779c3d (key 0c04ddf21880304f). The .zst
- * is two parts, the .gz three; both joined digests re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "aa112f11a446ccf51358c14aa7304683572f8e2a"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/aa112f11a446ccf51358c14aa7304683572f8e2a"
+/* linux-x86_64: the pack of grok/maint-landing-1207c bbcb40f327f's sources (key dcc1e17d29594d57), built by build-and-pack.sh on the lane box 2026-12-07 1:51-2:03 PM ET (fresh-clone gate 31/0/2; one GAP, inspect not packed), joined .zst/.gz digests re-read from GitHub after the push; coord/engine-native-linux;
+ * johnmn3/valuescript dc14365008a. bin/vs fetches it with the gh login or GH_TOKEN of an account that can read it. */
+#define ENGINE_PREBUILT_PIN_REPO "johnmn3/valuescript"
+#define ENGINE_PREBUILT_PIN_COMMIT "dc14365008afcf2ca2f64302d07ba87185e5f260"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/dc14365008afcf2ca2f64302d07ba87185e5f260"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "5a3063d652c1d720003cf53ab58303464144049b7c806b1573e436adeb95322e"
+#define ENGINE_PREBUILT_ZST_SHA256 "da6b289e0618f51c86e56a3329b3941ebd7a1a324b242e58d241aa3fad05c0e2"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "513dd67ab146557fe50a24bee40e2191ba38f6f25bad75a5a15b1eb77bcfac2e"
+#define ENGINE_PREBUILT_GZ_SHA256 "24edfe431aea4c1d3100ba5dbccd949329fff215630c6514ec0d150989e44ea8"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "21bae7853811e561d5b1f3550d1e84a9d891ede07984bdc27e44605a08ef9460" /* raw tar 804,065,280 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "c12b97c75903830e"
+#define ENGINE_PREBUILT_SHA256 "590e97e238427c16e220aae00b8af3fd8f0add3afc157ed4bc0a96d5b059a788" /* raw tar 801,628,160 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "dcc1e17d29594d57"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
