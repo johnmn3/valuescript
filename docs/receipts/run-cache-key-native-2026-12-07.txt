@@ -1,0 +1,175 @@
+RUN-CACHE-KEY on the NATIVE front — ER-7's outstanding reading. Agent C, 2026-12-07 (times ET).
+Host: Agent C's cloud container (Linux x86_64, 4 cores), not the box, not John's Mac. wasmtime 45.0.1.
+Tree: origin/main 8062c6b678 + toolchain/engine-prebuilt/key-touch.sh only (disp-1207/c-key-touch eff88e94a9: outside the key;
+key dcc1e17d29594d57 = main's). Engine: the pinned linux-x86_64 pack (out/pin.unpacked 590e97e2…), fetched by `bin/vs --version`
+into a fresh checkout in 15.5 s. XDG_CACHE_HOME=/home/user/c-cache, empty before this session.
+Front: the committed seed src/vs/main/front.wasm ("vs: the front is the committed seed … (its sources unchanged)").
+
+== 1. bin/vs test run_cache_key (native front), cold — 3:46-3:50 PM ET
+    20:46:02 up 5 min,  0 user,  load average: 0.20, 0.39, 0.18
+   Mon Dec  7 20:46:02 UTC 2026
+   /bin/bash: line 1: toolchain/engine-prebuilt/check-pin.sh: Permission denied
+   tip eff88e94a9 key 
+   VS-TEST: files=1 pass=1 fail=0 walled=0
+   EXIT=0
+   WALL=296 s
+   Mon Dec  7 20:50:58 UTC 2026
+    20:50:58 up 10 min,  0 user,  load average: 3.59, 2.39, 1.12
+   (the `Permission denied` line is this receipt's own preamble calling check-pin.sh without bash; the key is in §2's preamble)
+   What compiled: the test program's own native build, by clang.wasm (no host cc used; the first use precompiled
+   llvm-x86_64-o2.wasm into <cache>/vs/cc-wasm): 1,402 C files, 243 from the pack's objects, 1,159 compiled, 163.5 s.
+   No engine, front, kernel or core object was compiled (the pack served them). A test program is not a packed product,
+   so its compile is expected; nothing a user path needs was compiled.
+
+== 2. bin/vs test -v run_cache_key (native front), warm — assertion counts — 3:51-3:52 PM ET
+    20:51:49 up 11 min,  0 user,  load average: 4.01, 2.71, 1.30
+   Mon Dec  7 20:51:49 UTC 2026
+   tip eff88e94a9 key dcc1e17d29594d57 engine -rw-r--r-- 1 root root 65 Dec  7 20:45 src/engine/aot/out/pin.unpacked
+   590e97e238427c16e220aae00b8af3fd8f0add3afc157ed4bc0a96d5b059a788
+     PASS    vs/run_cache_key_test.vs  (66 passed, 0 failed)
+   VS-TEST: files=1 pass=1 fail=0 walled=0
+   EXIT=0
+   WALL=58 s
+   Mon Dec  7 20:52:47 UTC 2026
+    20:52:47 up 12 min,  0 user,  load average: 6.21, 3.48, 1.64
+   RESULT: 66 passed, 0 failed (10 deftests). The leg's earlier reading was 33/1 (WASI's hashed 64-bit inode printed
+   negative); 8408d635dd's u64 fix holds on the native front too: `every-stat-sig-field-is-an-unsigned-decimal` passes.
+   (The warm run recompiled 238 of the test program's 1,402 C files: vs test copies the file into a fresh temp
+   directory per run, and that path reaches the module's names.)
+
+== 3. Static reading of the second key reader, src/term/hosts/c/mesh.c (the `vs-embed mesh --run-cache` hand-off)
+   mesh.c:756-758 and 888-893 name the entry <tree>@@<program>@@b<builder sha16>[@@s<named image sha16>], the digests
+   read from the kept lines <cache>/vs/sha/<path> (rc_digest16), a missing or stale line a miss (rc_miss: exec bin/vs).
+   Same name as run.vs run-cache-key. NOT EXERCISED: bin/vs hands off to it only when src/term/hosts/c/vs-embed is built,
+   and no engine pack ships vs-embed (`ls src/term/hosts/c/vs-embed`: absent on the fetched pack), so on a fresh clone
+   the front's run.vs cache is the one in use (§4).
+
+== 4. Behavioral A/B: two builders, one program, one working directory, one cache (3:53-3:59 PM ET)
+   A = the shipped pair src/vs/kernel/wasm/valuescript.wasm (sha16 919a8118a56dc79c).
+   B = A's bytes + one custom section "c-ab-builder-b" appended (sha16 21d09d8dbb43ac29; wasm-validate OK), its
+       core/names/manifest copied beside it, passed as VALUESCRIPT_PATH. Program toolchain/engine-prebuilt/gate/hello.vs
+       (`bin/vs run`, which is the mesh run: <cache>/vs/run-mesh). Scripts: /home/user/c-ab/ab.sh, ab2.sh (texts below).
+   Round 1 (B carrying A's sealed symtab):
+      20:53:25 up 13 min,  0 user,  load average: 7.39, 4.13, 1.94
+     Mon Dec  7 20:53:25 UTC 2026
+     A sha16 919a8118a56dc79c  B sha16 21d09d8dbb43ac29
+     A1 rc=0 ms=4560 out=3| err-tail=
+     A2 rc=0 ms=348 out=3| err-tail=
+     -- run-fast entries:
+     B1 rc=70 ms=247740 out= err-tail=L 2147276 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     B2 rc=70 ms=333 out= err-tail=L 2147276 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     -- run-fast entries:
+     A3 rc=0 ms=306 out=3| err-tail=
+     -- run-fast entries:
+     Mon Dec  7 20:57:38 UTC 2026
+      20:57:38 up 17 min,  0 user,  load average: 4.59, 4.64, 2.71
+     EXIT=0
+     (`-- run-fast entries:` is empty because `vs run` uses run-mesh; round 2 lists run-mesh)
+   Round 2 (B's symtab re-sealed to B's bytes: VSYMSEAL v1, B's size and sha256 over A's table image, which is B's since
+   B's code is A's; B's failed compile entry removed from this scratch cache first):
+      20:59:14 up 18 min,  0 user,  load average: 1.18, 3.48, 2.50
+     Mon Dec  7 20:59:14 UTC 2026
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     B3 rc=70 ms=1255 out= err-tail=L 2147276 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     B4 rc=70 ms=390 out= err-tail=L 2147276 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     A4 rc=0 ms=607 out=3| err-tail=
+     B5 rc=70 ms=362 out= err-tail=L 2147276 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     Mon Dec  7 20:59:17 UTC 2026
+      20:59:17 up 18 min,  0 user,  load average: 1.18, 3.48, 2.50
+     EXIT=0
+   B1's 247.7 s is B's own native build (clang.wasm; the 20 MB pair is a new module to vs-aot) plus its compile.
+
+   VERDICT
+   - VERIFIED, isolation: builder B was never served A's threads module. Every B run missed A's entry and compiled
+     under B; run-mesh holds exactly one entry, A's (…@@b919a8118a56dc79c, threads module sha16 664eb5f20b1f0400,
+     3,185,058 B), and A kept answering it (A2 348 ms, A3 306 ms, A4 607 ms) between and after B's runs. The recorded
+     defect (lanes/run-cache-key/ab-before.txt: "builder B ran A's 3,090,475-byte threads module in 0.14 s") does
+     not reproduce on the native front.
+   - NOT VERIFIED, B's own entry: B's mesh link wrote no threads module (rc 70 "a defect, not a mode"), the same way in
+     both rounds, so per the two-failures rule I stopped there. This is NOT reported as a product defect: B is a
+     synthetic builder (A plus an appended section), and the mesh link reads the template's sealed symtab rows; a
+     genuinely linked second pair (a probe pair, or K-1's) is the right B. Open: rerun round 2 with a real second pair
+     when one exists, expecting a second run-mesh entry …@@b<that pair's sha16> with its own module.
+   - Note for the producer (not a defect claim): the compile cache's entry for B was the same key in both rounds
+     (b211ce1b…) although B's symtab changed between them; the symtab is a sidecar sealed to the builder's bytes, so a
+     symtab that changes without the bytes is not a case a real landing produces.
+
+   ---- /home/user/c-ab/ab.sh
+   #!/usr/bin/env bash
+   # A/B: two builders (A = shipped pair, B = the pair + one custom section), one program, one cwd, one cache.
+   cd /home/user/valuescript
+   export XDG_CACHE_HOME=/home/user/c-cache
+   P=toolchain/engine-prebuilt/gate/hello.vs
+   B=/home/user/c-ab/B/valuescript.wasm
+   uptime; date -u
+   echo "A sha16 $(sha256sum src/vs/kernel/wasm/valuescript.wasm | cut -c1-16)  B sha16 $(sha256sum $B | cut -c1-16)"
+   run() { local tag=$1; shift; local s=$(date +%s%N); "$@" bin/vs run $P > /home/user/c-ab/$tag.out 2> /home/user/c-ab/$tag.err; local rc=$?; echo "$tag rc=$rc ms=$(( ($(date +%s%N)-s)/1000000 )) out=$(head -c 80 /home/user/c-ab/$tag.out | tr '\n' '|') err-tail=$(tail -2 /home/user/c-ab/$tag.err | tr '\n' '|' | cut -c1-200)"; }
+   ls_rf() { echo "-- run-fast entries:"; ls -1 $XDG_CACHE_HOME/vs/run-fast 2>/dev/null | sed 's/^/   /'; for d in $XDG_CACHE_HOME/vs/run-fast/*/; do [ -f $d/out.wasm ] && echo "   $(basename $d | sed 's/.*@@//') out.wasm $(sha256sum $d/out.wasm | cut -c1-16) $(stat -c %s $d/out.wasm) B"; done; }
+   run A1 env
+   run A2 env
+   ls_rf
+   run B1 timeout 1500 env VALUESCRIPT_PATH=$B
+   run B2 env VALUESCRIPT_PATH=$B
+   ls_rf
+   run A3 env
+   ls_rf
+   date -u; uptime
+   ---- /home/user/c-ab/ab2.sh
+   #!/usr/bin/env bash
+   # A/B round 2: B re-sealed (its own VSYMSEAL symtab). Same program, same cwd, same cache as round 1.
+   cd /home/user/valuescript
+   export XDG_CACHE_HOME=/home/user/c-cache
+   P=toolchain/engine-prebuilt/gate/hello.vs
+   B=/home/user/c-ab/B/valuescript.wasm
+   uptime; date -u
+   run() { local tag=$1; shift; local s=$(date +%s%N); "$@" bin/vs run $P > /home/user/c-ab/$tag.out 2> /home/user/c-ab/$tag.err; local rc=$?; echo "$tag rc=$rc ms=$(( ($(date +%s%N)-s)/1000000 )) out=$(head -c 80 /home/user/c-ab/$tag.out | tr '\n' '|') err-tail=$(tail -2 /home/user/c-ab/$tag.err | tr '\n' '|' | cut -c1-200)"; }
+   ls_rm() { echo "-- run-mesh entries (builder part, threads module sha16, bytes):"; for d in $XDG_CACHE_HOME/vs/run-mesh/*/; do echo "   $(basename $d | sed 's/.*@@//')  $(sha256sum $d/prog.threads.wasm 2>/dev/null | cut -c1-16) $(stat -c %s $d/prog.threads.wasm 2>/dev/null)"; done; }
+   ls_rm
+   run B3 env VALUESCRIPT_PATH=$B
+   run B4 env VALUESCRIPT_PATH=$B
+   ls_rm
+   run A4 env
+   run B5 env VALUESCRIPT_PATH=$B
+   ls_rm
+   date -u; uptime
+
+== 5. Round 3: B = a genuinely linked builder, the tree's own dev image (2026-12-07 5:19-5:31 PM ET)
+   Why: rounds 1-2 left open whether B's failure was my synthetic B's. The dev image src/vs/kernel/wasm/valuescript-dev.wasm
+   (sha16 7973e32c5feb29b4, 20,684,188 B) is linked from the same records as A, and its sidecar valuescript-dev.symtab is
+   sealed to it (VSYMSEAL v1, size and sha256 match: checked). Same program, cwd and cache. Script /home/user/c-ab/ab3.sh.
+      22:19:52 up 3 min,  0 user,  load average: 0.61, 0.36, 0.13
+     Mon Dec  7 22:19:52 UTC 2026
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  6efa36becc52f51c 3862882
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     D1 rc=70 ms=466917 out= err-tail=L 20003639 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     D2 rc=70 ms=565 out= err-tail=L 20003639 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  6efa36becc52f51c 3862882
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     A5 rc=0 ms=2526 out=3| err-tail=
+     D3 rc=70 ms=519 out= err-tail=L 20003639 11 5 2|vs: vs: cannot run toolchain/engine-prebuilt/gate/hello.vs multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode|
+     -- run-mesh entries (builder part, threads module sha16, bytes):
+        b919a8118a56dc79c  6efa36becc52f51c 3862882
+        b919a8118a56dc79c  664eb5f20b1f0400 3185058
+     Mon Dec  7 22:27:43 UTC 2026
+      22:27:43 up 11 min,  0 user,  load average: 3.88, 3.10, 1.60
+     EXIT=0
+   Result: the same as rounds 1-2. B's mesh link wrote no threads module (rc 70) three times; A answered (A5, output 3);
+   run-mesh still holds only A's entries (the second line is C4's prim_rows.clj, same builder).
+   VERIFIED (now with a real builder): a builder other than the shipped pair is never served A's threads module.
+   VERIFIED, a defect, not mine to fix here (build.vs is outside this lane): `vs run` under any builder other than the
+   shipped pair fails "the build's mesh link wrote no threads module". B1's stderr (/home/user/c-ab/D1.err) holds only the
+   link's statistic lines: the program link succeeded, and no "mesh link stopped" line was printed, so the mesh link
+   (`pairlink <builder> program mesh <stem>.rec`) exited 0 but wrote no `MESH` receipt. src/vs/main/build.vs mesh-link!
+   (:883-913) then drops the module without saying why: its only message is for rc != 0. The receipt's producer is the
+   builder's pairlink (src/vs/toolchain/bake.vs, the mesh rows :2382-2397). Why that receipt is missing under a
+   non-shipped builder is NOT VERIFIED; the next step is that link run by hand over a kept <stem>.rec.
+   Provenance: tree /home/user/valuescript eff88e94a9 (main 8062c6b678 + key-touch.sh), engine pack pin.unpacked
+   590e97e238427c16, wasmtime 45.0.1, cache /home/user/c-cache (A's entries from rounds 1-2), box restarted ~5:16 PM ET
+   before this round. Stopped there: three failures the same way.
