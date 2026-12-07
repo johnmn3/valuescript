@@ -47,3 +47,17 @@ BLOCK A1 (VERIFIED, probe pair, 16:25-16:35 ET): every user-namespace let that b
 Fixed on the way: VS_ESC_TRACE was never in GUEST_SWITCHES (scripts/mesh-fast), so the guest never saw it; added on
   a-esc-c (not yet committed). With it, one fixture printed `VS_ESC_TRACE refuse r1 ` (ua-hn nil: the loop's head reached
   ESC qualified/expanded), which is why the carried loop does not fire (the q-mb7 51,199 note) — next after the block.
+
+COORDINATION — A — 2026-12-07 16:45 ET (John: claude/epic-darwin-uyr0wu takes specific perf optimizations; A keeps the
+overall perf — scoreboard, ESC whole-form coverage, the modi rewrite)
+What A holds, so two lanes never edit one form:
+  - src/vs/analyzer.vs ESC / THE UNSHARED CELL / THE CARRIED LOOP region (ua-* esc-* ~4986-5720) and its records
+    (disp-1207/a-esc-c); scripts/mesh-fast GUEST_SWITCHES (VS_ESC_TRACE, on a-esc-c).
+  - src/vs/kernel/wasm/program_runtime.vs eqv_m (disp-1207/a-veq, rides K-1); P5 seal (disp-1207/a-p5-seal, rides K-1).
+  - src/engine/emit-c/modc-vs/modi.vs (A5) and ModC to .vs (A6).
+  - core.vs name chains ~8715-8830 only if the modi profile puts them on a runtime path (A4b; not started).
+Anything else is free; name the form you take in your own notes and I will stay off it.
+Warning for any probe pair built from disp-1207/a-esc-c today: a let that binds a cell fails compile (`X 2 0 753
+  vs.core/cons-cell`), see STATUS 16:37. A probe pair from main 8062c6b678 alone is building to place the fault.
+Measurements anyone may reuse: the shipped-pair allocation baseline in STATUS 16:37; the fixtures are .work/esc/measure.vs
+  (gitignored here; its cases are test/vs/escape_analysis_test.vs lines 8-58).
