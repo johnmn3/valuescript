@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rx_cnew
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:011a6a64fa90850aa3dce3a7b62f2bec5e01394dd468956adab182581f7efa5d 2814
-module kbody k1.body sha256:cfc427513a918d8009ab8073c2187a8d905442a4f283aa4534eea5e8943cb016 476 mode=k1
+module kbody k1.body sha256:0793b4e223a36f96f59440c915741c716b0a51bf97bd0214ba971263d03aad40 476 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "rx:cnew"
 layout kernel
-minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
