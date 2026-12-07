@@ -1231,13 +1231,25 @@
 ;; ── the evaluator's reads ───────────────────────────────────────────────────────────────────────────────────────────
 (defn- dbl-at [b o] (vs.core/rt-dbl-bits (u32 b (+ o 4)) (u32 b o)))
 (defn- i64-at [b o] (+ (* (bytes/read-i32le b (+ o 4)) 4294967296) (u32 b o)))
+;; :float64 is an UNMARKED FLOAT64 box (the :double band is the box marked UPA2dbl): the runtime's own number past i32
+;; — the clock's (program_runtime.vs f905 → pnum), a Long literal's (mk_lng → lng_box). ec_nkind (eve_core.vs:112-134)
+;; reads such a box as a Long when its value is integral within ±2^63 and not -0.0, else as a Double; rt-dbl-bits
+;; (mk_dbl) marks it a Double whatever it holds, so a record's millisecond :ts read back from an opening was no integer
+;; and eve.aegis.merkle field-of refused the record (claim/malformed, e2e B3's first post-message)
+(defn- f64-at [b o]
+  (let [d (dbl-at b o)]
+    (if (and (>= d -9223372036854775808.0) (< d 9223372036854775808.0)
+             (not (and (zero? (u32 b o)) (= 2147483648 (u32 b (+ o 4)))))
+             (== d (long d)))
+      (long d)
+      d)))
 
 (defn- tier2-value [band]
   (let [b (bytes/unhex band) k (nth (get TIER2 (subs band 0 32)) 1)]
     (case k
       :nil nil :false false :true true
       :int32 (bytes/read-i32le b 16)
-      :float64 (dbl-at b 16) :double (dbl-at b 16)
+      :float64 (f64-at b 16) :double (dbl-at b 16)
       :long (i64-at b 16) :plong (i64-at b 24))))
 
 (defn- value-image-value [img]
