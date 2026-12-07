@@ -27,6 +27,15 @@ case "${1:-}" in run|*.vs) if [ -n "${VS_RUN_CACHE_MISSED:-}" ]; then unset VS_R
 # gates"): the speed gate PASS (native 4.335 s, wasmtime 5.699 s), the fresh start cached at par (0.760 s, 0.766 s),
 # the suite's native half re-derived (2026-11-25: 84 of 84 DIFFs the same verdict alone and warm).
 n="$d/../src/engine/aot/out/vs"
+# THE -e TIER-UP IS OFF BY DEFAULT (c30bdb03dc, 2026-12-06 7:56 PM ET; John 2026-12-07 7:53 AM ET: "It needs to stop
+# putting entire system compiles on to end users like that. That's a regression"; 8:18 AM ET: land this default-off,
+# no pack rebuild). A form the interpreter answered in 200 ms or more started a background native compile of the whole
+# system linked with the form (~1,540 C files; John's M5: two at once, 8 min, then a killed build left fib interpreted
+# for good). VS_E_TIER is read by the engine (vs.c tier_kick); unset here it defaults to 0, and a user who sets it
+# (VS_E_TIER=1) keeps that. bin/vs is in the source key: pin.h's ENGINE_PREBUILT_SOURCE_KEY is relabeled to match, with
+# the current pack pair's contents unchanged.
+: "${VS_E_TIER:=0}"
+export VS_E_TIER
 # THE FIRST RUN BUILDS THE ENGINE (John 2026-12-01 9:06 AM ET: "We're not going to have our users run cc"): a clone with
 # no out/vs builds it here, once, with no host C compiler — clang.wasm + lld.wasm (R8, toolchain/cc-wasm/PIN.md) on
 # wasmtime, the module fetched by digest (toolchain/cc-wasm/pin.h: gh api / $GH_TOKEN / curl; zstd, else gzip). This
