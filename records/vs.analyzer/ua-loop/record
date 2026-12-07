@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-loop
 source src/vs/analyzer.vs
-span sha256:698d02851233d467c43c463713be591fe9cd03bad101ab7c7287247fafbcec80 5426
-module fn fn.wasm sha256:aa3daf4147ec2090c433db8cca299b4f787f10b906cbeced9ca1e524e5fec5e7 6909 kind=1
+span sha256:406b1ff017babcd8fd0511f4552baa5f25717f1268caf0d002bacb0f4eb38620 5454
+module fn fn.wasm sha256:d491b67d1628f9fe56cde4b86f16ca8b7e4cd1f60f83c7c398107edf3fe588e2 6948 kind=1
 module clo-a3253789a01a316d clo-a3253789a01a316d.wasm sha256:8271398930cdcd7deb3ec70d528c74535db6b492a15a7cf18de4c17e292ceb58 436 kind=1 cid=clo-a3253789a01a316d capc=0 argc=3
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -44,6 +44,7 @@ leaf fn 36 "first"
 leaf fn 37 "nth"
 leaf fn 38 "vs.analyzer/ua-block"
 leaf fn 39 "vs.analyzer/ua-rebind"
+leaf fn 40 "vs.analyzer/esc-zh-loop"
 leaf clo-a3253789a01a316d 0 "if"
 leaf clo-a3253789a01a316d 1 "vs.analyzer/reader-symbol"
 leaf clo-a3253789a01a316d 2 "vs.analyzer/accumulator-4"

@@ -8,6 +8,7 @@ form-vector?
 reset!
 vs.analyzer/accumulator-3
 vs.analyzer/esc-even?
+vs.analyzer/esc-zh-loop
 vs.analyzer/make-list
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push

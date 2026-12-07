@@ -14,6 +14,7 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-5
 vs.analyzer/esc-even?
+vs.analyzer/esc-syms-in
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new

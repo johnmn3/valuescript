@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ua-block
 source src/vs/analyzer.vs
-span sha256:6fa12c394a718c0fa4f723f8cd4c595c695ad4f6fa62db76bf3459c5d028f93e 4756
-module fn fn.wasm sha256:698ec9213ae2034b7b04f18c8cfe2855af0fe0b019c931a2c9b4d74659db3074 13117 kind=1
+span sha256:4657a3cd8f0aeb8a3b8327eea5c39d73908357384c846c709a5071f478a3c01f 5367
+module fn fn.wasm sha256:d22518dd19138bcc294505f87400a1c651d3fb4a6bcf6ba466a67f7565555b37 13878 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "js-length"
 leaf fn 2 "vs.analyzer/form-mentions?"
@@ -40,6 +40,7 @@ leaf fn 33 "vs.analyzer/reader-symbol"
 leaf fn 34 "vs.analyzer/ua-loop"
 leaf fn 35 "let"
 leaf fn 36 "vs.analyzer/ua-bad"
+leaf fn 37 "vs.analyzer/esc-syms-in"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/ua-do2
 inline vs.analyzer/ua-hn
