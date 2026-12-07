@@ -1,1 +1,5 @@
 GAP: the inspect programs are not packed (ENGINE_PREBUILT_INSPECT=1 packs them; not yet measured on any host)
+GAP: -e tier-up objects: /var/tmp/vs-pack2/tmp/engine-prebuilt-compile-4189924/vs/compile/e3371afab2f51d9c07f4f56e31b977087087fac42f2a0186b7d3c09fe42e5586/out.wasm
+GAP: -e tier-up objects: /var/tmp/vs-pack2/tmp/engine-prebuilt-compile-4189924/vs/compile/20cf2bea24db52b611dae91e59fae344ee530b6eb288b11155c9f05471264fd6/out.wasm
+GAP: -e tier-up objects: /var/tmp/vs-pack2/tmp/engine-prebuilt-compile-4189924/vs/compile/29f79bf3f67dc22ec99e603f153ed76d674ec5d6ae751eac149f9216cf41b01e/out.wasm
+GAP: -e tier-up objects: /var/tmp/vs-pack2/tmp/engine-prebuilt-compile-4189924/vs/compile/751b1a080af0b8f7816c0b5b5cd67ab90947311de1f5e8ef016d92db763deef9/out.wasm
