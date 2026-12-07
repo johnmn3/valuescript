@@ -62,22 +62,22 @@
 #define ENGINE_PREBUILT_GZ_SHA256 ""
 #define ENGINE_PREBUILT_SHA256 ""
 #elif defined(__linux__) && (defined(__x86_64__) || defined(_M_X64))
-/* linux-x86_64: the pack of claude/amazing-dijkstra-uj6ahi a9688b43da's sources (key 0c04ddf21880304f: the records
- * release model, ER-17's -e tier-up in src/engine/aot/vs.c, the ESC harvest e965bd74fe), built by build-and-pack.sh on
- * the lane box 2026-12-06 9:37-9:52 PM ET (872 s, cache carried from the 468b570d5c pack); one GAP (inspect not packed).
- * johnmn3/valuescript coord/engine-native-linux 8ce00779c3d, on top of 9005c387903 (key c5c062b58504468f). The .zst
+/* linux-x86_64: the pack of land-main 5afd0d71ca's sources (key c12b97c75903830e: origin/main merged into
+ * claude/amazing-dijkstra-uj6ahi 17a4014604, the phased refreeze a0f5a53f4b), built by build-and-pack.sh on the lane box
+ * 2026-12-07 2:11-3:11 AM ET (3590 s, cache carried from the 972a549652 attempt); one GAP (inspect not packed).
+ * johnmn3/valuescript coord/engine-native-linux 7f758b0a97e, on top of 8ce00779c3d (key 0c04ddf21880304f). The .zst
  * is two parts, the .gz three; both joined digests re-read from GitHub after the push. */
-#define ENGINE_PREBUILT_PIN_COMMIT "8ce00779c3dc11cababac810436d7c9c1eb9c430"
-#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/8ce00779c3dc11cababac810436d7c9c1eb9c430"
+#define ENGINE_PREBUILT_PIN_COMMIT "7f758b0a97eccd96aab2f7602e10e8ab4f31b223"
+#define ENGINE_PREBUILT_PIN_BASE "https://raw.githubusercontent.com/johnmn3/valuescript/7f758b0a97eccd96aab2f7602e10e8ab4f31b223"
 #define ENGINE_PREBUILT_HOST "linux-x86_64"
 #define ENGINE_PREBUILT_ZST "engine-linux-x86_64.tar.zst"
-#define ENGINE_PREBUILT_ZST_SHA256 "bbcc81a53b9472d399933490fc3d1bca55a47c8c60ed3c7c63f0c19b49b8bdd2"
+#define ENGINE_PREBUILT_ZST_SHA256 "5fe06cd7abcfa6508ef1ec8dd75024036640535e8fdeda2ba11d419102b88213"
 #define ENGINE_PREBUILT_ZST_PARTS "2"
 #define ENGINE_PREBUILT_GZ "engine-linux-x86_64.tar.gz"
-#define ENGINE_PREBUILT_GZ_SHA256 "46c44f69ab516e26614e0df7eef607038e730e86c33b9a6894e5fcbb9a9aab70"
+#define ENGINE_PREBUILT_GZ_SHA256 "8dabdf3820227845609587cb84bc3c77dd5693eb9c34624de9e9221fec47a599"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
-#define ENGINE_PREBUILT_SHA256 "196a7fca999e9a0d92bf416148abebed220873dde36a9e364e56580c88ff0bc1" /* raw tar 699,340,800 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "2b14cab1868dca18" /* 0c04ddf21880304f before release/ left the key (2026-12-07); the pack is unchanged */
+#define ENGINE_PREBUILT_SHA256 "87023e21873ea8fb612b6aeb9636c9d9545acd52aeaf6bbef9ed8ccfc0f957f4" /* raw tar 698,787,840 B; fetched as .zst/.gz */
+#define ENGINE_PREBUILT_SOURCE_KEY "c12b97c75903830e"
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
