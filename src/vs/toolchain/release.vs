@@ -422,10 +422,11 @@
 
 (defn same-image?
   "true when two entry maps hold the same non-META entries byte for byte and the same image manifest (refreeze =
-   base + chain)"
+   base + chain). Compared key by key: no stripped copy of either map is built (two 110,000-entry copies were part of
+   the refreeze that ran the slab out, 2026-12-06)"
   [a b]
-  (let [strip (fn [m] (into {} (remove (fn [[k _]] (= k meta-caps)) m)))]
-    (= (strip a) (strip b))))
+  (and (= (count (dissoc a meta-caps)) (count (dissoc b meta-caps)))
+       (every? (fn [k] (or (= k meta-caps) (and (contains? b k) (= (get a k) (get b k))))) (keys a))))
 
 ;; ── the manifest (release/RELEASE.edn) ───────────────────────────────────────────────────────────────────────────────
 

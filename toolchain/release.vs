@@ -16,7 +16,11 @@
      cut <tree> <store> <library>     the delta the tree implies: every records/** entry that differs from base + chain,
                                       each row's basis the delta that last touched its record (the swarm's verb)
      refreeze <tree> <store>          base + chain folded, re-proven, put; RELEASE.edn moves to a.b.(c+1) with an empty
-                                      chain and its :refrozen row
+                                      chain and its :refrozen row (the three phases below, in one process)
+     refreeze-put <tree> <store>      phase 1: the refrozen jar put; prints RELEASE refreeze-put <sha> <bytes> <checked>
+     refreeze-again <tree> <store> <sha>   phase 2: a second refreeze, byte-identical to <sha> or refused
+     refreeze-commit <tree> <store> <sha>  phase 3: <sha> is base + chain entry for entry; RELEASE.edn written
+                                      (bin/vs release refreeze runs the three phases as three processes: one image each)
      hydrate <tree> <store> <cache>   fetch the manifest's jars into <cache>/cas (sha-verified), re-verify the release
                                       (chain, caps, recomputed verdicts, silent caps moves against <cache>/installed.edn),
                                       lay out <cache>/layout/<base16>-<head16>, then move <cache>/current (tmp + rename)
@@ -265,27 +269,64 @@
                   " · caps checked " (get-in d [:im :cap-verdict :checked])))
     0))
 
-(defn- refreeze! [tree store]
+;; THE REFREEZE IN THREE PHASES, each holding one image (MEASURED 2026-12-06, the 0.9.4 + 0.9.4.1 refreeze of 19,096
+;; records: the one-process verb held base, base entries, the first refreeze's jar and verdict, a second refreeze, the
+;; jar's entries, a second fold and two stripped copies at once — rc 134 "no memory left in the slab, building a map" on
+;; wasmtime (847 s) and on vs-aot (556 s, RSS 2,057,608 kB, the 2 GiB ceiling); both runs had put the same first jar,
+;; 503c5facaf94d0e8, and died after it). Each phase reads its inputs itself and returns only shas and counts, so its
+;; image is the scope's to toss; bin/vs runs each phase as its own process (its own slab), `refreeze` runs the three in
+;; one for a small image.
+(defn- refreeze-inputs [tree store]
   (let [m (rel/check-manifest (read-manifest tree))
         bundle (rel/check-bundle! (read-bundle tree))
-        base (get-in m [:base :sha256])
-        base-ents (rel/entries (store-fetch store base))
-        ds (chain-of store m)
+        base (get-in m [:base :sha256])]
+    {:m m :bundle bundle :base base :base-ents (rel/entries (store-fetch store base)) :ds (chain-of store m)}))
+
+(defn- refreeze-put!
+  "phase 1: base + chain folded, re-proven whole, put; prints `RELEASE refreeze-put <sha> <bytes> <checked>`"
+  [tree store]
+  (let [{:keys [bundle base base-ents ds]} (refreeze-inputs tree store)
         r (rel/refreeze base-ents base ds bundle)
-        h (store-put! store (:bytes r))
+        h (store-put! store (:bytes r))]
+    (println (str "RELEASE refreeze-put " h " " (count (:bytes r)) " " (:checked (:verdict r))))
+    h))
+
+(defn- refreeze-again!
+  "phase 2: the same refreeze again, its sha against phase 1's (byte-reproducible)"
+  [tree store h]
+  (let [{:keys [bundle base base-ents ds]} (refreeze-inputs tree store)
         again (sha/hex (:bytes (rel/refreeze base-ents base ds bundle)))]
     (when-not (= h again) (throw (ex-info (str "REFUSED: two refreezes differ (" (rel/sha16 h) " / " (rel/sha16 again) ")") {})))
-    (when-not (rel/same-image? (rel/entries (:bytes r)) (rel/fold base-ents ds))
+    (println (str "RELEASE refreeze-again " (rel/sha16 h) " reproducible"))
+    0))
+
+(defn- refreeze-commit!
+  "phase 3: the put jar (sha-verified from the store) is base + chain entry for entry; RELEASE.edn moves to a.b.(c+1)
+   with its :cap-verdict read from the jar's own caps.edn"
+  [tree store h]
+  (let [{:keys [m bundle base-ents ds]} (refreeze-inputs tree store)
+        bs (store-fetch store h)
+        ents (rel/entries bs)]
+    (when-not (rel/same-image? ents (rel/fold base-ents ds))
       (throw (ex-info "REFUSED: the refrozen jar is not base + chain" {})))
-    (let [v (rel/next-refreeze-version (get-in m [:base :version]))
-          m2 (with-caps {:version v :base {:version v :sha256 h :bytes (count (:bytes r))
-                                           :cap-verdict {:ok true :checked (:checked (:verdict r))}
-                                           :refrozen {:from base :from-version (:version m) :deltas (mapv :sha ds)}}
+    (let [im (rel/jar-image ents)
+          checked (get-in im [:cap-verdict :checked])
+          v (rel/next-refreeze-version (get-in m [:base :version]))
+          m2 (with-caps {:version v :base {:version v :sha256 h :bytes (count bs)
+                                           :cap-verdict {:ok true :checked checked}
+                                           :refrozen {:from (get-in m [:base :sha256]) :from-version (:version m) :deltas (mapv :sha ds)}}
                          :chain [] :cap-changes (:cap-changes m)} bundle)]
+      (when-not (and (get-in im [:cap-verdict :ok]) (number? checked))
+        (throw (ex-info (str "REFUSED: jar " (rel/sha16 h) " carries no cap verdict") {})))
       (write-manifest! tree m2)
       (println (str "RELEASE refreeze " (:version m) " -> " v ": " (rel/sha16 h) " · byte-identical to base + " (count ds)
-                    " deltas · reproducible · caps checked " (:checked (:verdict r))))
+                    " deltas · reproducible · caps checked " checked))
       0)))
+
+(defn- refreeze! [tree store]
+  (let [h (refreeze-put! tree store)]
+    (refreeze-again! tree store h)
+    (refreeze-commit! tree store h)))
 
 (defn- hydrate! [tree store cache]
   (let [t0 (now)
@@ -336,6 +377,9 @@
       (and (= v "delta") (>= (count r) 6) (even? (count r))) (delta! (r 0) (r 1) (r 2) (r 3) (drop 4 r))
       (and (= v "cut") (= 3 (count r))) (delta! (r 0) (r 1) (r 2) nil [])
       (and (= v "refreeze") (= 2 (count r))) (apply refreeze! r)
+      (and (= v "refreeze-put") (= 2 (count r))) (do (apply refreeze-put! r) 0)
+      (and (= v "refreeze-again") (= 3 (count r))) (apply refreeze-again! r)
+      (and (= v "refreeze-commit") (= 3 (count r))) (apply refreeze-commit! r)
       (and (= v "hydrate") (= 3 (count r))) (apply hydrate! r)
       (and (= v "status") (= 2 (count r))) (apply status! r)
       :else (do (println "usage: release census|check|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))

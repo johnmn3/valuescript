@@ -66,6 +66,12 @@
         r2 (rel/refreeze base-ents base-sha [d1m d2m] bundle)]
     (testing "the refrozen jar holds exactly base + chain (every non-caps entry byte-identical to the fold)"
       (is (rel/same-image? (rel/entries (:bytes r1)) (rel/fold base-ents [d1m d2m]))))
+    (testing "same-image? compares entry for entry: a changed, a missing or an extra entry is not the same image"
+      (let [f (rel/fold base-ents [d1m d2m]) k (first (remove (fn [k] (= k rel/meta-caps)) (keys f)))]
+        (is (not (rel/same-image? (assoc f k "changed") f)))
+        (is (not (rel/same-image? (dissoc f k) f)))
+        (is (not (rel/same-image? (assoc f "records/x/y/record" "extra") f)))
+        (is (rel/same-image? (assoc f rel/meta-caps "other caps") f))))
     (testing "two refreezes are byte-identical"
       (is (= (sha/hex (:bytes r1)) (sha/hex (:bytes r2)))))
     (testing "the refrozen jar records its cap verdict over every record"

@@ -179,7 +179,12 @@ case "${1:-}" in
     case "${1:-}" in
       cut) shift; vs_release_tool cut "$r" "$st" "${1:?release cut <library>}"; exit $? ;;
       delta) shift; vs_release_tool delta "$r" "$st" "$@"; exit $? ;;
-      refreeze) vs_release_tool refreeze "$r" "$st"; exit $? ;;
+      refreeze) # three processes, one image each (toolchain/release.vs THE REFREEZE IN THREE PHASES: one process ran the
+        # 2 GiB slab out, 2026-12-06); a refusal in any phase moves nothing (RELEASE.edn is written by the last)
+        o=$(vs_release_tool refreeze-put "$r" "$st") || { printf '%s\n' "$o"; exit 1; }
+        printf '%s\n' "$o"; h=$(printf '%s\n' "$o" | awk '$1 == "RELEASE" && $2 == "refreeze-put" { print $3 }')
+        [ -n "$h" ] || { echo "vs: release refreeze: phase 1 printed no sha" >&2; exit 1; }
+        vs_release_tool refreeze-again "$r" "$st" "$h" && vs_release_tool refreeze-commit "$r" "$st" "$h"; exit $? ;;
       base) vs_release_tool base "$r" "${2:?release base <a.b.c>}" "$st"; exit $? ;;
       check) vs_release_tool check "$r"; exit $? ;;
       status) vs_release_tool status "$r" "${XDG_CACHE_HOME:-$HOME/.cache}/vs/release"; exit $? ;;
