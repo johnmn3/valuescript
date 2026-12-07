@@ -13,3 +13,19 @@ Moved (source only, no READY yet):
     "Can't have 2 overloads with same arity" with or without the change (pre-existing at eve 068d85e).
 Same 429 blocks the scoreboard's JVM side (clojure -M) here.
 Next: native modi baseline (60 records) + profile; scoreboard native/wasmtime rows.
+
+STATUS — A — 2026-12-07 16:12 ET
+Correction: the STATUS above is stamped 15:50 ET; it was written at about 15:35 ET.
+A0 DONE: esc-local = 1a5af736a6 ea2d6ef83b f410290ccb b47deae58c 6bdb59ff7d (+merge 4143dd778f) over e965bd74fe; overlap with
+  main: analyzer.vs, docs/wave8-perf/PLAN.md, docs/perf-research/GEOMEAN-LEVERS.md. p5-local = c9633ab63d b010429910 21e0b315d7;
+  overlap with main: program_runtime.vs.
+A1 in progress on disp-1207/a-esc-c 77abbc4536: merge of esc-local into main 8062c6b678 took no conflict (main's analyzer hunks
+  since e965bd74fe: string-method lowering ~4307/19044-19063 and macro arity ~20968; step c's: ESC ~4986-5690). Harvest:
+  stale set 8 (analyzer.vs) -> RECORDS-CHECK definitions 19090 · stale 0 · doubled 0, 16:04 ET, 23m11s (VERIFIED, cloud
+  container, native engine). Probe pair building now: bin/vs build --link /home/user/work/esc-pair (started 16:10 ET).
+A3: disp-1207/a-p5-seal = c9633ab63d + b010429910 + 21e0b315d7 picked onto main with NO conflict, plus 1424c0db6f moving
+  its bench/ files under docs/ (bench/ left the tree 2026-12-04). Shipped-pair baseline of the six WALLED tests: next.
+A4(c): docs/wave8-perf/eve-handle-eq.patch on disp-1207/a-veq (03ba758adc). SeniorCareMarket/eve disp-1207/a-eve-ident is
+  left as it is, no further pushes, until D9.
+READY disp-1207/a-veq 03ba758adc base=8062c6b678 key-touching=yes kernel=yes verified=TIER1 GREEN (cloud container) not-verified=no pair: eqv_m string front door + counts-before-seals ride K-1; lever rows test/perf/levers/a4.clj to read on the K-1 pair; eve patch is docs only (D9)
+READY disp-1207/a-p5-seal 1424c0db6f base=8062c6b678 key-touching=yes kernel=yes verified=TIER1 GREEN (cloud container), picks applied clean onto main not-verified=never built on this tip; six WALLED tests not yet re-read on the shipped pair; identity gate §4 not read
