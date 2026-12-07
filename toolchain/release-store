@@ -28,7 +28,13 @@ cache="$store/.git-cache/$(printf '%s' "$remote" | { sha256sum 2>/dev/null || sh
 mkdir -p "$store/sha256"
 [ -d "$cache" ] || { mkdir -p "$(dirname "$cache")" && git init -q --bare "$cache"; }
 have_branch=0
-if git --git-dir="$cache" fetch -q --depth=1 "$remote" "+refs/heads/$branch:refs/heads/$branch" 2>/dev/null; then have_branch=1; fi
+# A CI runner's token reaches the bare cache too: actions/checkout keeps its auth header in the checkout's own config,
+# which a --git-dir fetch of a private remote never reads ("has no r8-artifacts/records-image": engine-prebuilt run
+# 47827211020, linux-x86_64, on a private mirror). Only when a token is in the environment and the remote is GitHub https.
+auth=()
+tok=${GH_TOKEN:-${GITHUB_TOKEN:-}}
+case "$remote" in https://github.com/*) [ -n "$tok" ] && auth=(-c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$tok" | base64 | tr -d '\n')") ;; esac
+if git "${auth[@]}" --git-dir="$cache" fetch -q --depth=1 "$remote" "+refs/heads/$branch:refs/heads/$branch" 2>/dev/null; then have_branch=1; fi
 case "$cmd" in
   pull)
     [ "$have_branch" = 1 ] || { echo "release-store: $remote has no $branch" >&2; exit 1; }

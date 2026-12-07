@@ -174,7 +174,8 @@ if [ -f "$rpin" ]; then
   rh=$(awk '$1 == "wasm" { print $2 }' "$rpin")
   rst="${VS_RELEASE_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/vs/release/store}"
   [ -f "$rst/sha256/$rh" ] || bash "$tree/toolchain/release-store" pull "$tree" "$rst" || true
-  rgot=$([ -f "$rst/sha256/$rh" ] && { sha256sum "$rst/sha256/$rh" 2>/dev/null || shasum -a 256 "$rst/sha256/$rh"; } | cut -c1-64)
+  rgot=""   # under set -e an absent blob made the bare $( [ -f … ] && … ) assignment end the pack (run 47827211020)
+  if [ -f "$rst/sha256/$rh" ]; then rgot=$({ sha256sum "$rst/sha256/$rh" 2>/dev/null || shasum -a 256 "$rst/sha256/$rh"; } | cut -c1-64); fi
   if [ "$rgot" = "$rh" ]; then
     install_obj "$rst/sha256/$rh" release-tool || echo "build-and-pack: GAP the release tool ${rh:0:16} did not build" >&2
   else
