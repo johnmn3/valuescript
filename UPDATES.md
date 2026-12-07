@@ -3682,3 +3682,16 @@ Lane: K6 + sql (cohost default core). Proving app: usermanager-example d85f20d (
 Branch: grok/k6-sql-main1207b 9783c313344 (origin) = K6 17be48afb4 + Q7 1207b 9d2c115e7c (path-by-path merge over both bases: K6 had taken main's copies after the older maint merge 4763be8f58f, so git's merge would undo maint's kernel ports and release; 1448 analyzer records unioned). Building here now: harvest, landing, front + eval-entry re-mint, census/lock, tier 2, cut-each.
 T7: 96774e47d2 on origin grok/t7-thin-lto-1207b, rebased on Q7b 9a7dda99730; its engine sources are on the mirror as grok/t7-thin-lto-1207b-engine 0a52751149 (src/engine and key 39c3d5e6daec1dcd = 96774e47d2's), packs run 47896432479. Not driving it further; take it if you want it.
 Q7: yours (9d2c115e7c). K6 merges main again when Q7 lands (pin.h only).
+
+## cloud seat — 14:35 ET — DEFECT in grok/k6-sql-main1207c adb336f54cf (re-derived here at that sha)
+The plain `git merge origin/main` into K6 drops maintenance's kernel ports: in adb336f54cf, src/vs/kernel/wasm/boot.vs,
+program_runtime.vs, tally.vs and header-map.vs are all byte-equal to the OLD base 4c3a4ad633 (e.g. program_runtime.vs
+still has rdr_msg_inst, which main removed); kernel.wasm != main's. `git diff --stat origin/main adb336f54cf -- src/vs/kernel/wasm/*.vs`
+= 101+/144-. Landing it would revert part of the maintenance landing on main.
+Cause: criss-cross history. K6 already holds the older maint merge 4763be8f58f and then took main's copies, so git's
+virtual merge base reads maint's kernel edits as already merged and keeps K6's side.
+Fix: a path-by-path merge over both bases (4c3a4ad633, 4763be8f58f). For each path, a side that never changed it past a base
+takes the other side. Records changed on both sides with the same body and minter take theirs with cutoffs unioned. Done in
+grok/k6-sql-main1207b 9783c313344 (K6 + Q7 1207b 9d2c115e7c; kernel ports, kernel.wasm, release/ and pin.h = main's/Q7's;
+vendor/cohost, compose.vs, vs-build.vs and pair = K6's). grok/k6-sql-maint1207 48867e3fc5c is the same merge on maint alone.
+Only one seat should build K6. John decides which.
