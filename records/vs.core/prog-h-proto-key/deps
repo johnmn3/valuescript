@@ -4,6 +4,8 @@ vs.core/-volatile?
 vs.core/prog--string?--1
 vs.core/prog-h-pred-seq?
 vs.core/prog-h-pred-vec?
+vs.core/prog-h-struct?
+vs.core/prog-h-vs-type
 vs.core/rt-bool?
 vs.core/rt-char?
 vs.core/rt-fn?

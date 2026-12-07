@@ -1,0 +1,35 @@
+# The landing's named tests, on pair fedb195d8906a697 (320033857d2; dev image c372b977df6), 2026-12-04 ET.
+# bin/vs test -v --jobs 2 over the 23 files the landing's fixes name (vs build --land ... --tests), then
+# reader_apply_tag (its test fixed, a71eeb3605d) and dec_bigint run again on the same pair.
+
+## the landing's run (ended 4:05 PM ET)
+  PASS    cljs/js_string_test.cljs  (12 passed, 0 failed)
+  PASS    vs/binding_lang_ns_refusal_test.vs  (9 passed, 0 failed)
+  PASS    vs/binding_refusal_test.vs  (5 passed, 0 failed)
+  PASS    vs/cap_test.vs  (411 passed, 0 failed)
+  PASS    vs/core_template_calls_test.vs  (27 passed, 0 failed)
+  WALLED(compile rc 124: timeout 600s) vs/dec_bigint_test.vs
+  PASS    vs/fin_u8_sorted_by_test.vs  (27 passed, 0 failed)
+  PASS    vs/gap_coll_c1_comparator_rows_test.vs  (11 passed, 0 failed)
+  PASS    vs/gap_coll_c4_sorted_enumeration_test.vs  (15 passed, 0 failed)
+  PASS    vs/gap_coll_sorted_semantics_test.vs  (108 passed, 0 failed)
+  PASS    vs/intrinsic_callee_drift_test.vs  (6 passed, 0 failed)
+  FAIL    vs/jit_nested_redef_test.vs  (3 passed, 1 failed)
+  PASS    vs/ks_enable_flip_test.vs  (12 passed, 0 failed)
+  PASS    vs/ks_enable_fresh_box_test.vs  (11 passed, 0 failed)
+  PASS    vs/ks_migration_test.vs  (10 passed, 0 failed)
+  PASS    vs/macro_parity_test.vs  (20 passed, 0 failed)
+  PASS    vs/mm_g1_box_table_test.vs  (45 passed, 0 failed)
+  PASS    vs/mm_p2_value_words_test.vs  (98 passed, 0 failed)
+  PASS    vs/pkt_c1_format_test.vs  (57 passed, 0 failed)
+  FAIL    vs/reader_apply_tag_test.vs  (9 passed, 4 failed)
+  PASS    vs/up1_value_model_test.vs  (55 passed, 0 failed)
+  PASS    vs/var_optout_test.vs  (15 passed, 0 failed)
+  PASS    vs/vector_invoke_test.vs  (11 passed, 0 failed)
+VS-TEST: files=23 pass=20 fail=2 walled=1
+
+## the re-run (ended 4:11 PM ET)
+  PASS    vs/dec_bigint_test.vs  (41 passed, 0 failed)
+  PASS    vs/reader_apply_tag_test.vs  (13 passed, 0 failed)
+VS-TEST: files=2 pass=2 fail=0 walled=0
+rc 0

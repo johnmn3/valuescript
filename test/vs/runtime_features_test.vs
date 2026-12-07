@@ -100,14 +100,18 @@
       (swap! a update :x + 5 3)
       (is (= 18 (:x @a)) "swap! should apply + with extra args"))))
 
+;; compare-and-set! compares by identity, as Clojure's (D75): the expected value is the one the atom holds, not an equal
+;; one rebuilt — this case passed a second {:v 1} literal until 2026-12-04, which Clojure answers false too.
 (deftest atom-compare-and-set
   (testing "compare-and-set! works on slab atoms"
-    (let [a (atom {:v 1})]
-      (is (= true (compare-and-set! a {:v 1} {:v 2}))
-          "CAS should succeed when current value matches old")
+    (let [v1 {:v 1} a (atom v1)]
+      (is (= true (compare-and-set! a v1 {:v 2}))
+          "CAS should succeed when the current value is the expected one")
       (is (= {:v 2} @a))
       (is (= false (compare-and-set! a {:v 999} {:v 3}))
           "CAS should fail when current value doesn't match old")
+      (is (= false (compare-and-set! a {:v 2} {:v 3}))
+          "CAS should fail on an equal value that is not the current one")
       (is (= {:v 2} @a)))))
 
 

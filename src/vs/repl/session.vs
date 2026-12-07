@@ -518,7 +518,14 @@
   [forms]
   (loop [i 0 nm (ev/current-ns)]
     (when (< i (count forms))
-      (let [v (ev/form-val (nth forms i)) h (head-name v)]
+      ;; a form is converted whole, and form-val reads ::alias/k against the run-time namespace's aliases — which a
+      ;; file's ns form writes only when it runs, after this scan. A form that cannot be converted yet is not
+      ;; predeclared (Clojure has no forward reference at all); eval-form converts it after the ns form has run.
+      ;; MEASURED before (cohost boot, 2026-12-04): `(require 'cohost.shim)`, whose ns form has [cohost.io :as io] and
+      ;; whose body has `::io/file`, refused "Invalid token: ::io/file" before its first form ran
+      (let [r (vs.core/rt-try-any (fn [] (ev/form-val (nth forms i))))
+            v (if (or (vs.core/rt-thrown? r) (vs.core/rt-trip? r)) nil r)
+            h (head-name v)]
         (cond
           (and (= h "ns") (symbol? (second v))) (recur (inc i) (str (second v)))
           (and h (contains? -def-heads h) (symbol? (second v)))
@@ -664,9 +671,13 @@
     ;; answers 5, c2336)
     (swap! loaded conj nm)
     (doseq [clause (drop 2 v)]
+      ;; each spec as a top-level require takes it (require-one): loaded, and its :as / :refer written to the run-time
+      ;; namespace too, where the session's form-val reads ::alias/k as it converts each later form (core.vs
+      ;; prog-h-rd-kw). MEASURED before (cohost REPL, 2026-12-04): a file `(ns a5 (:require [a1 :as q])) (def x ::q/k)`
+      ;; refused "Invalid token: ::q/k", and `(ns-aliases 'a7)` after `(ns a7 (:require [clojure.string :as s]))` had no s
       (when (and (seq? clause) (= :require (first clause)))
         (doseq [spec (rest clause)]
-          (load-ns! (str (if (vector? spec) (first spec) spec)))))
+          (require-one spec)))
       ;; :use — each spec's namespace loaded and its run-time interns referred, :only / :exclude honored, as the
       ;; compiled ns form's (vs.core/prog-h-use!, analyzer.vs ns-use-op-form; c2327 c2328)
       (when (and (seq? clause) (= :use (first clause)))
@@ -691,9 +702,17 @@
   "one reader form -> a result map"
   [f]
   (ev/reset-frames!)
-  (let [v (ev/form-val f)
+  ;; the conversion reads ::alias/k (ev/form-val): an alias the namespace does not have is Clojure's reader error,
+  ;; this form's result. MEASURED before (cohost boot module, 2026-12-04): `::s/k` typed at the attached REPL with no s
+  ;; alias tripped the whole program, `RUN-TRIP form 2 throw #error {:cause "Invalid token: ::s/k" …}`
+  (let [cv (vs.core/rt-try-any (fn [] (ev/form-val f)))
+        bad (caught? cv)
+        v (if bad nil cv)
         h (head-name v)
         res (cond
+              bad
+              (let [e (vs.core/rt-thrown-value cv) m (if (vs.core/rt-trip? cv) nil (ex-message e))]
+                {:error (str "Syntax error reading source: " (if (string? m) m (str e))) :read-error true :exception e})
               ;; a top-level (do …): its forms one by one, as Clojure's Compiler.eval (eval1, below) — the first
               ;; failure is the result
               (= h "do")

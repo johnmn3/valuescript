@@ -1,0 +1,23 @@
+# retire_parity's a-reader-one-ring-behind: the cliff under a held pin. Shipped pair ce42d7d8ed8610d0's tree,
+# 2026-12-04 ET, interpreter (bin/vs run), box load ~14. Each line: ms since start, then the label and its ms.
+
+## the probe
+(ns rc)
+;; the 262,144 increments: unpinned, then pinned (past 65,535 every result is a fresh box the flush cannot free under the pin)
+(defn now [] (System/currentTimeMillis))
+(def t0 (now))
+(defn say [& xs] (apply println (- (now) t0) xs))
+(let [a (now)] (dotimes [_ 262144] (js/kr.retire_epoch_inc)) (say "unpinned-262144 ms" (- (now) a) "cur" (js/kr.retire_epoch_current)))
+(let [e (js/kr.retire_begin_read)
+      a (now) _ (dotimes [_ 10000] (js/kr.retire_epoch_inc))
+      b (now) _ (dotimes [_ 20000] (js/kr.retire_epoch_inc))
+      c (now) _ (dotimes [_ 40000] (js/kr.retire_epoch_inc))
+      d (now)]
+  (js/kr.retire_end_read e)
+  (say "pinned 10k ms" (- b a) "next 20k ms" (- c b) "next 40k ms" (- d c)))
+
+## its run
+/tmp/claude-0/s/718550344996/scratchpad/fork-run/p/rc.vs compile rc 0 36.1s load 13.69
+run rc 0 26s load 14.32
+1 289 unpinned-262144 ms 287 cur 263652
+26 25555 pinned 10k ms 9 next 20k ms 37 next 40k ms 25184

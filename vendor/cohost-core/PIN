@@ -1,0 +1,14 @@
+# vendor/cohost-core/PIN — written by `scripts/cohost-boot <vs> emit` (toolchain/cohost-boot.vs emit!): cohost.core
+# is GENERATED, never edited — stock clojure/core.clj booted by cohost (vendor/cohost, the commit below) on the VS
+# kernel with the boot recorder on, then cohost-boot/emit.repl over the events. The sha256 of every input (paths
+# under the tree; the builder is the shipped pair that ran the boot) and of the output. Re-emit when one moves.
+cohost f1e6ade60a1a968c472119c7fb73dcd9949fb3a2
+bce3e81261ac1dbfdcdeb75a42e847dcc14a6ea3bd817c17aeb6d031d10bdaf2 vendor/cohost/resources/cohost/clojure-1.12.0/clojure/core.clj
+d6a2485eda6c1e95b624804641f9c49e7f1eefba2d4ec97ef8b81a1db0e6dfef cohost-boot/emit.repl
+f16f78e836556b55cc43ceaedb615ecf2218152954e850fba5bbf957b20956ad cohost-boot/emitter.repl
+d765e88779d9260a1fa6e53de3198aa1ad90c42122054f3e811594d000a297db cohost-boot/emitter-tail.repl
+377292f2891598d1e53e03b34f0c860a91d9c01fbdbd596df841a167e35f26cf cohost-boot/lib.repl
+76ae1dc19be2328b05e82555de4c31f6fd402711cf9d39d67fd9a095c6a405b5 cohost-boot/vs_cohost_boot.vs
+e9da58d6dc1a6891e32a94800e3a617909297f5ce4119f2ef3f68f292c2657bb toolchain/cohost-boot.vs
+59bc8b7942692947e0e632b01fe5ef72fbdca7a48396e002d0f6f8a3c99b1710 src/vs/kernel/wasm/valuescript.wasm
+8ec18392c415be27d36660ae1503da4b687477514df6f16147a54a4788b4eea1 vendor/cohost-core/src/cohost/core.vs (output)

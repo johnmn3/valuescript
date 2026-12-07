@@ -177,7 +177,7 @@ case "${1:-}" in
   release) shift
     r="$(vs_release_tree)"; st="$(vs_release_store)"
     case "${1:-}" in
-      cut) shift; vs_release_tool cut "$r" "$st" "${1:?release cut <library>}"; exit $? ;;
+      cut) shift; if [ "${1:-}" = --each ]; then vs_release_tool cut-each "$r" "$st"; else vs_release_tool cut "$r" "$st" "${1:?release cut <library>|--each}"; fi; exit $? ;;
       delta) shift; vs_release_tool delta "$r" "$st" "$@"; exit $? ;;
       refreeze) # three processes, one image each (toolchain/release.vs THE REFREEZE IN THREE PHASES: one process ran the
         # 2 GiB slab out, 2026-12-06); a refusal in any phase moves nothing (RELEASE.edn is written by the last)

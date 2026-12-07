@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-fmt-print
 source src/vs/core.vs
-span sha256:e51945fe9cf3890dbf2b33abf74269199b926dec7edd49521ce737f797f4c304 1460
-module fn fn.wasm sha256:ddbfa8bccdc5958ba115c495563007f69041865e78c3c6d566c41a4643692e81 8023 kind=1
+span sha256:95636da6e833ddfda7f0499697e52efae36d4250f8e880da779d1944adc2591d 1850
+module fn fn.wasm sha256:2a57a258c12996d8acf35b0a17537d5d1cc964394138382123b6146cf65bd972 7882 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "values-equal"
@@ -48,17 +48,16 @@ leaf fn 41 "identity"
 leaf fn 42 "vs.core/prog-h-fmt-char"
 leaf fn 43 "vs.core/rt-nkind"
 leaf fn 44 "vs.core/prog-h-fmt-integral"
-leaf fn 45 "vs.core/prog-h-fmt-bigint"
-leaf fn 46 "vs.core/prog-h-class-name"
-leaf fn 47 " != "
-leaf fn 48 "IllegalFormatConversionException"
-leaf fn 49 "\x02:argumentClass"
-leaf fn 50 "vs.core/rt-map0"
-leaf fn 51 "\x02:vs-type"
-leaf fn 52 "java.lang.Class"
-leaf fn 53 "\x02:name"
-leaf fn 54 "vs.core/prog-h-fmt-float"
-leaf fn 55 "vs.core/num-double"
+leaf fn 45 "vs.core/prog-h-class-name"
+leaf fn 46 " != "
+leaf fn 47 "IllegalFormatConversionException"
+leaf fn 48 "\x02:argumentClass"
+leaf fn 49 "vs.core/rt-map0"
+leaf fn 50 "\x02:vs-type"
+leaf fn 51 "java.lang.Class"
+leaf fn 52 "\x02:name"
+leaf fn 53 "vs.core/prog-h-fmt-float"
+leaf fn 54 "vs.core/num-double"
 inline vs.core/num-float?
 inline vs.core/num-int?
 inline vs.core/prog--str--1
@@ -69,4 +68,4 @@ inline vs.core/prog-h-fmt-mismatch
 inline vs.core/prog-h-fmt-sp
 inline vs.core/prog-h-fmt-text
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=772121dabcafbc4d9e447df30a36b03a7548c1c13cbefbcbcd861e493f0ac057,f7a16406d0478f27f7740dc58af89b58665227478c30016310ecd5514be90a8b,fa6ad04c386093631b689586bd94a9e82f9c6258e0cf689c1ccc3fdb06db7e8b,ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691,351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
+minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf cutoff=fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4

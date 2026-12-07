@@ -1,10 +1,10 @@
 vs-record 1
 name vs.core/vs-hash-set
 source src/vs/core.vs
-span sha256:7efdef705ed1046cf37a77cee00815dbf2553d1dfa0bd0c8a901b0d94c13175b 339
-module fn fn.wasm sha256:3bc2b2b0d9be596e623b2130897844f42cc76615abf04f5e763ee3633f013c41 1005 kind=1
-leaf fn 0 "vs.core/eve-hash-set-raw"
+span sha256:d741dd1a892b9b3dc9059a9da06c693ede1fb9988b4e534bbde17996d7e60b01 324
+module fn fn.wasm sha256:f886b73b1c526d105d4cc99bf5be90c308db746817322965f0d845cb7bb4bd79 1005 kind=1
+leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "vs.core/conj-slab-arm"
 leaf fn 2 "vs.core/coll-hash-set-nonstorable"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b
+minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4

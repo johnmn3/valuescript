@@ -6,4 +6,4 @@ module kbody k1.body sha256:5e3656c81c6745da722507381c4e28e4dc67fda2c57acd7f9764
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-page-format-legacy"
 layout kernel
-minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
+minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55

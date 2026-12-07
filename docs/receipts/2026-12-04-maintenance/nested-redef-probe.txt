@@ -1,0 +1,88 @@
+# jit_nested_redef's second half: the def-index counts a nested unsplit fn def (77ef3b890cb, records a0ccf31d707).
+# Probe pair c912e9b881515bc4 (vs build --link over those records) against the landed pair fedb195d8906a697,
+# 2026-12-04 ET. Both: VS_ENGINE=wasmtime VS_LINK_CORE=0 VS_MESH_RUN_CACHE_SKIP=1 VS_EVE_STREAM=0, VALUESCRIPT_PATH = the pair.
+
+## the probe pair's build
+VS-BUILD stale set: 2 records in 1 files (04:16:07 PM ET)
+  kernel src/vs/kernel/wasm/program_runtime.vs 2
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (04:16:08 PM ET)
+kernel program_runtime: defns 3170 · written 3170 · refused 0 · failed 0 · KERNEL-ENCODE-PARITY: 3170/3170 equal · 0 refused · 0 differ (wabt code entries 3171)
+VS-BUILD RECORDS-CHECK: definitions 19006 · stale 0 · doubled 0 · layout value 13312 c (04:37:38 PM ET)
+VS-BUILD linked /tmp/claude-0/s/718550344996/scratchpad/probe-jnr/work/link/byform.wasm c912e9b881515bc4 (04:42:07 PM ET)
+rc 0
+
+## tests on the probe pair (with_redefs_caller's 2 failures are its Open row: a defn of 8+ params)
+probe tests start 04:42:33 PM ET probe c912e9b881515bc4 shipped fedb195d8906a697
+  PASS    vs/jit_nested_redef_test.vs  (4 passed, 0 failed)
+  PASS    vs/jit_redef_reads_test.vs  (9 passed, 0 failed)
+  PASS    vs/jit_variadic_reach_test.vs  (7 passed, 0 failed)
+  PASS    vs/l12_wide_frame_call_result_test.vs  (14 passed, 0 failed)
+  PASS    vs/letfn_hoisted_capture_test.vs  (5 passed, 0 failed)
+  PASS    vs/nested_anon_fn_test.vs  (9 passed, 0 failed)
+  PASS    vs/redef_reaches_callers_test.vs  (2 passed, 0 failed)
+  PASS    vs/t8_hoist_test.vs  (10 passed, 0 failed)
+  FAIL    vs/with_redefs_caller_test.vs  (4 passed, 2 failed)
+VS-TEST: files=9 pass=8 fail=1 walled=0
+
+## the probe program (its capturing case, p2, gaps on both pairs: G 2 NCAL probe-jnr/c1, rc 77; run without it)
+(ns probe-jnr)
+;; the skip's old trap: a twice-defined nested def called from a fn literal -> [[1 1] [2 2]]
+(println :p1 (let [] (defn t1 [x] [x]) (defn t1 [x] [x x]) (mapv (fn [y] (t1 y)) [1 2])))
+;; capturing -> 10
+(println :p2 (let [k 5] (defn c1 [x] (+ x k)) (defn c1 [x] (* x k)) (c1 2)))
+;; under a when -> :b
+(println :p3 (when true (defn w1 [] :a) (defn w1 [] :b) (w1)))
+;; a top-level def, then a nested one of the same name -> :top then :nested
+(defn u1 [] :top)
+(println :p4a (u1))
+(let [] (defn u1 [] :nested))
+(println :p4b (u1))
+;; a nested def defined once (control) -> 2
+(println :p5 (let [] (defn o1 [x] (inc x)) (o1 1)))
+;; the redefined name as a value -> ([1 1] [2 2])
+(println :p6 (let [] (defn v1 [x] [x]) (defn v1 [x] [x x]) (map v1 [1 2])))
+;; recursion through the redefined name -> :done
+(println :p7 (let [] (defn r1 [n] 0) (defn r1 [n] (if (zero? n) :done (r1 (dec n)))) (r1 3)))
+
+## without p2, on the probe pair
+:p1 [[1 1] [2 2]]
+:p3 :b
+:p4a :top
+:p4b :nested
+:p5 2
+:p6 ([1 1] [2 2])
+:p7 :done
+
+## without p2, on the shipped pair
+:p1 [[1] [2]]
+:p3 :b
+:p4a :top
+:p4b :top
+:p5 2
+:p6 ([1] [2])
+:p7 0
+
+## with p2, both pairs (the compile's rows)
+== p.vs on the probe pair
+11
+11
+2
+2502
+V 0 409 1617
+V 1 2093 1649
+V 2 0 1649 vs.jit-wasm/emit-gap
+G 2 NCAL probe-jnr/c1
+L 0 1 0 0
+p.vs probe rc 77
+== p.vs on the shipped pair
+11
+11
+2
+1790
+V 0 409 1617
+V 1 1381 1649
+V 2 0 1649 vs.jit-wasm/emit-gap
+G 2 NCAL probe-jnr/c1
+L 0 1 0 0
+p.vs shipped rc 77
+probe tests end 04:43:24 PM ET

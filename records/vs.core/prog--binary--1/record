@@ -17,4 +17,4 @@ leaf fn 10 "vs.core/rt-bytes"
 leaf fn 11 "vs.core/rt-bin-of"
 inline vs.core/prog-h-bin-piece
 layout value
-minter cdf9c759b6ed537e09662c5fe1fd17d51d1f4ba7c1b63963b5f720a34fcf8b25
+minter fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4

@@ -73,9 +73,17 @@
     (loop [i 0 out []]
       (if (< i (count v)) (recur (inc i) (conj out (nth v i))) out))))
 
+(declare current-ns)
+
 (defn form-val
   "a reader datum as a runtime value (keywords from their reader block, collections from FORM blocks)"
   [f]
+  ;; the runtime's *ns* (core.vs prog-h-ns-current: the " vs-load-ns" var a compiled ns form sets) is the session's
+  ;; namespace first: the conversion reads ::k and ::alias/k against it (core.vs prog-h-rd-kw), as Clojure's reader
+  ;; reads them against *ns*, and the form evaluated next runs there. MEASURED before (cohost boot module on the landed
+  ;; pair e81074905acf6c40, 2026-12-04): after `(ns zz (:require [clojure.string :as s]))`, `(read-string "::k")`
+  ;; answered :cohost.vs-boot/k and `::s/k` refused "Invalid token: ::s/k" — the program's own load namespace
+  (vs.core/rt-var-set! " vs-load-ns" (current-ns))
   (vs.core/prog-h-misc-form-val f))
 
 (defn- slot? [s] (and (number? s) (>= s 0)))
@@ -233,7 +241,13 @@
   [qn]
   (if (= :fn (get @program-vars qn))
     (vs.core/rt-var-get (vs.core/rt-var-of-fn qn))
-    (let [pv (program-var qn)] (if (nil? pv) (vs.core/rt-var-find qn) (vs.core/prog-h-var-get-forced pv)))))
+    ;; the namespace table's Var (program-var-any) only when it holds a value: a core fn's Var there can be empty while
+    ;; the registry holds the fn (lookup-key's last arm, below, has the measurement)
+    (let [pv (program-var qn)]
+      (if (some? pv)
+        (vs.core/prog-h-var-get-forced pv)
+        (let [pa (program-var-any qn) av (if (nil? pa) nil (vs.core/prog-h-var-get-forced pa))]
+          (if (some? av) av (vs.core/rt-var-find qn)))))))
 
 (defn- lookup-key
   "where a namespace-qualified name lives: [:g key] a REPL var, [:v value key] a runtime function, [:p key] a compiled
@@ -245,6 +259,15 @@
         ;; ONE REGISTRY (vs-cohost unit 1): a var the program interned at run time (clojure.core/intern, a host
         ;; adapter's intern!) lives in the var registry only; the session reads it there as a program var
         (not (vs.core/rt-nil? (vs.core/rt-var-find qn))) [:p qn]
+        ;; a compiled def the registry does not hold: the program namespace table's own Var, which find-var reads (the
+        ;; P1 record expansion's ->T / map->T defns). MEASURED before (cohost boot, 2026-12-04, pair e81074905acf6c40):
+        ;; `(cohost.adapter/->SB 1)` refused "Unable to resolve symbol: cohost.adapter/->SB" while `(find-var
+        ;; (quote cohost.adapter/->SB))` answered #'cohost.adapter/->SB
+        ;; only a Var that holds a value: clojure.core's Vars sit in the table empty, and claiming one here hid the
+        ;; core-name fallback (resolve-key). MEASURED (probe over session.vs, 2026-12-04, pair 40da2138f0218288):
+        ;; `clojure.core/hash-map` answered nil, so every `binding` (its expansion's hash-map) and every map destructure
+        ;; failed "nil cannot be called as a function" — session_test 4 assertions
+        (let [pa (program-var-any qn)] (and (some? pa) (some? (vs.core/prog-h-var-get-forced pa)))) [:p qn]
         :else nil))
 
 (defn resolve-key
@@ -476,6 +499,13 @@
       (let [c (c-var-row-mark a0) th (cnode (nth as 1))]
         (fn [env] (let [qn (var-mark-name (c env))]
                     (if (contains? @rooted qn) (get @globals qn) (invoke (th env) [])))))
+      ;; the analyzer's last-use drop (analyzer.vs L21 A1 / C2: `(vs.core/rt-drop-own x)` once a fresh value's reads are
+      ;; done) frees what x holds. The evaluator's values are not the compiled code's: a literal node answers the one
+      ;; value it captured (the "literal" arm of cnode), so a dropped "fresh" value may be one the session still holds.
+      ;; Here the drop evaluates x and frees nothing (the tally reclaims it); the answer is nil. MEASURED before (cohost
+      ;; boot, 2026-12-04): cohost.boot/boot! stopped with "Unable to resolve symbol: vs.core/rt-drop-own in this context"
+      (and (= "var" (.-op f)) (= (.-name f) "vs.core/rt-drop-own") a0)
+      (let [c (cnode a0)] (fn [env] (c env) nil))
       (not (and (= "var" (.-op f)) (string? nm))) nil
       (contains? -var-rows (.-name f)) (fn [_] (var-row-value nm))
       ;; a class token's value — `String`, `java.util.Date`, a deftype's `T` — is (vs.core/prog-h-type-object "<qname>")
@@ -908,24 +938,38 @@
    anything is bound."
   [m]
   (let [es (vec (seq m))
-        [kn vs] (loop [i 0 kn {} vs []]
+        [kn vs rt] (loop [i 0 kn {} vs [] rt {}]
                   (if (< i (count es))
                     (let [e (nth es i) k (nth e 0) v (nth e 1)
-                          nm (if (var-mark? k) (var-mark-name k) (str k))
+                          ;; a program Var (`(var x)` of a mirrored def answers the program's own Var: var-row-value) is named as its
+                          ;; mark is. MEASURED before (cohost REPL, 2026-12-04): `(def ^:dynamic *q* 0) (binding [*q* 1] *q*)` in a
+                          ;; loaded file refused "Unable to resolve var: #'c1/*q* in this context"
+                          nm (cond (var-mark? k) (var-mark-name k) (var? k) (subs (str k) 2) :else (str k))
                           base (nth (split-name nm) 1)]
                       (if (contains? knobs base)
-                        (recur (inc i) (assoc kn (get knobs base) (knob-value base v)) vs)
-                        (let [r (resolve-key nm)]
-                          (if (and r (= :g (nth r 0)))
-                            (recur (inc i) kn (conj vs [(nth r 1) v]))
-                            (throw (ex-info (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm}))))))
-                    [kn vs]))
+                        (recur (inc i) (assoc kn (get knobs base) (knob-value base v)) vs rt)
+                        (let [r (resolve-key nm)
+                              pv (if (and r (= :g (nth r 0))) nil (if (var? k) k (program-var-any nm)))]
+                          (cond
+                            (and r (= :g (nth r 0))) (recur (inc i) kn (conj vs [(nth r 1) v]) rt)
+                            ;; a var the program holds and the session does not define (a compiled library's, or
+                            ;; clojure.core's *ns*): a thread binding of the program's own Var, which its compiled
+                            ;; readers see, popped with the frame. MEASURED before (cohost.shim, 2026-12-04):
+                            ;; `(binding [host/*raw-macro-output* true] …)` refused "Unable to resolve var"
+                            pv (recur (inc i) kn vs (assoc rt pv v))
+                            :else (throw (ex-info (str "Unable to resolve var: " nm " in this context") {:vs.repl/unresolved nm}))))))
+                    [kn vs rt]))
         saved (mapv (fn [qv] (let [qn (nth qv 0) old [qn (get @globals qn) (get @fn-cells qn)]]
                                (swap! globals assoc qn (nth qv 1))
+                               ;; a mirrored def is read from the registry row and the program's Var (c-var), so the
+                               ;; binding is set there too, and put back at the pop. MEASURED before (cohost boot module,
+                               ;; 2026-12-04): `(def ^:dynamic *z* 0) (binding [*z* 1] *z*)` answered 0
+                               (when @mirror-defs? (mirror-def! qn (nth qv 1)))
                                (swap! fn-cells dissoc qn)
                                old))
                     vs)]
-    (swap! bind-frames conj {:knobs kn :vars saved})
+    (when (seq rt) (push-thread-bindings rt))
+    (swap! bind-frames conj {:knobs kn :vars saved :rt (boolean (seq rt))})
     nil))
 
 (defn pop-bindings!
@@ -933,11 +977,13 @@
   []
   (let [fs @bind-frames n (count fs)]
     (when (> n 0)
+      (when (get (nth fs (dec n)) :rt) (pop-thread-bindings))
       (let [vs (get (nth fs (dec n)) :vars)]
         (loop [i (dec (count vs))]
           (when (>= i 0)
             (let [o (nth vs i) qn (nth o 0) cell (nth o 2)]
               (swap! globals assoc qn (nth o 1))
+              (when @mirror-defs? (mirror-def! qn (nth o 1)))
               (if cell (swap! fn-cells assoc qn cell) (swap! fn-cells dissoc qn))
               (recur (dec i)))))
         (reset! bind-frames (subvec fs 0 (dec n))))))

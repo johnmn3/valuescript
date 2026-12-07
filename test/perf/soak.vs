@@ -6,6 +6,14 @@
 ;; bounded (≤ 512 entries) while every swap supersedes a root, its path and the value it replaced. THE TALLY
 ;; (docs/memory-model.md) must give all of it back: what a swap superseded at the flush, what a lost CAS built and no
 ;; holder took at once.
+;; THE KEY'S ARITHMETIC STAYS UNDER 4,096 (2026-12-04). An integer of 4,096..65,535 boxes ONCE into THE WIDE TABLE's
+;; permanent slot (program_runtime.vs $bc_wide, 2026-11-22), never freed by design, so a churn whose sums pass through
+;; that range leaves one live block per distinct sum for the run. MEASURED on the shipped pair (source c50888b67) with
+;; the key (rem (+ (* r 7919) (* w 104729) i) 512): worker 0's sums r·7919 + i of rounds 1–8 sit in the table, and the
+;; samples rose 1,525–1,538 a round over rounds 1–8 (+33 at round 9, whose sums pass 65,535) — 12,000 table boxes —
+;; and the end read 25,155 against base 12,333 (-> LEAKS) with the state empty, unchanged after three epoch advances,
+;; a sweep and four swaps of another atom (25,211). The small-int table (0..4,095) is built whole at its first use, before
+;; `base`, and the boxed long :n stays past 65,535, in the direct-mapped cache, whose entries hold no box.
 ;;
 ;; THE MEASUREMENT. Live blocks (vs.memstat, the sum over the classes) are read BETWEEN top-level forms, as the retention
 ;; tests read them (test/vs/pmap_release_test.vs): a form's own garbage is gone at its end, so what the next form sees
@@ -36,7 +44,7 @@
 (defn- churn! [r w]
   (loop [i 0]
     (when (< i per-worker)
-      (let [k (rem (+ (* r 7919) (* w 104729) i) keyspace)]
+      (let [k (rem (+ (* r 37) (* w 131) i) keyspace)]   ;; at most 23·37 + 3·131 + 1,499 = 2,743: the small-int table
         (if (zero? (rem i 5))
           (swap! state dissoc k)
           (swap! state assoc k {:r r :w w :v (vec (range (rem i 17))) :s (str "v" r "-" i) :n (+ 100000 i)})))

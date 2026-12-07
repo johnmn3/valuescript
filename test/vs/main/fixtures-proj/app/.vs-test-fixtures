@@ -1,0 +1,4 @@
+;; vs test's fixture list (scripts/vs-wasm-leg, TEST CONTRACT): the project fixtures-proj is an input of
+;; toolchain/check-project-paths.vs and test/vs/main_project_paths_test.vs (deps.edn :paths through `bin/vs run`), not a
+;; test; app/main.vs resolves proj.core only through the project's deps.edn, so it is run from fixtures-proj, never alone.
+main.vs

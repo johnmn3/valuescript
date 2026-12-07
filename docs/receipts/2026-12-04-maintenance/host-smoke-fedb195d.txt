@@ -1,0 +1,61 @@
+# scripts/host-smoke (every host) over the landed pair fedb195d8906a697 at 5151dd1887d, 2026-12-04, this box (4 cores, 16 GB; session memory limit 14,338,465,792 B).
+# VS_CLI_SESSION_IMAGE = the landed dev image. A cold run: the pair changed, so each program compiled first (the host-smoke price row is the warm run's).
+# RED on the same three drivers as host-smoke.txt, each an Open row of docs/maintenance.md: wasmtime timers_core's bridge half (wasmtime killed by the OOM killer,
+# dmesg: Killed process 13170 (wasmtime) anon-rss:13347936kB) and fetch_on_miss on wasmtime and Node (eve's codec: Blob fetch failed: d1d0d0d0d0d0d0d0... -> 404). 9 drivers pass.
+start 05:36:20 PM ET at 5151dd1887d pair fedb195d8906a697 load1 0.80
+FAIL  wasmtime/timers_core_test.py  exit=1 HOST-TEST: wasmtime checks=28 pass=14 fail=14  (770s)
+PASS  wasmtime/blob_io_test.py  wasmtime checks=11 pass=11 fail=0  (489s)
+PASS  wasmtime/fetch_test.py  wasmtime checks=4 pass=4 fail=0  (92s)
+FAIL  wasmtime/fetch_on_miss_test.py  exit=1 HOST-TEST: wasmtime checks=6 pass=5 fail=1  (329s)
+PASS  node/timers_core_test.py  node checks=14 pass=14 fail=0  (2s)
+PASS  node/blob_io_test.py  node checks=11 pass=11 fail=0  (1s)
+PASS  node/fetch_test.py  node checks=4 pass=4 fail=0  (1s)
+FAIL  node/fetch_on_miss_test.py  exit=1 HOST-TEST: node checks=5 pass=4 fail=1  (6s)
+PASS  node/serve_test.py  node checks=9 pass=9 fail=0  (488s)
+PASS  workerd/timers_core_test.py  workerd checks=15 pass=15 fail=0  (185s)
+PASS  workerd/worker_test.py  workerd checks=16 pass=16 fail=0  (189s)
+PASS  browser/timers_core_test.py  browser checks=16 pass=16 fail=0  (126s)
+--- wasmtime-timers_core_test.py ---
+  FAIL  a timer a callback sets fires in the same loop  -- ('nested', None, [], '')
+  FAIL  a microtask queued by a timer runs before the next timer  -- ('micro-from-timer', None, [], '')
+  FAIL  an interval fires until clearInterval stops it  -- ('interval', None, [], '')
+  FAIL  a 50 ms timeout's callback runs no earlier than 50 ms  -- ('waited', None, [], '')
+  FAIL  a throwing callback does not end the loop  -- ('after-throw', None, [], '')
+  FAIL  the program saw the host it ran under  -- (None, '')
+  FAIL  the loop waited through the host's `timer` op (vs.host/timer-wait)  -- (None, '')
+  FAIL  the HOST answered the waits: its `timer count` is at least 8  -- (None, '')
+  FAIL  the throwing callback is reported `Uncaught (timer): boom`  -- ('', '')
+  FAIL  the exit drains a timer the program never ran the loop for (`exit-hook:drained` after `done`)  -- ([], '')
+  PASS  two timeouts fire in due order, not set order
+  PASS  two timeouts at the same delay fire in the order they were set
+  PASS  a cleared timeout never fires
+  PASS  the arguments after the delay reach the callback
+  PASS  a timer a callback sets fires in the same loop
+  PASS  a microtask queued by a timer runs before the next timer
+  PASS  an interval fires until clearInterval stops it
+  PASS  a 50 ms timeout's callback runs no earlier than 50 ms
+  PASS  a throwing callback does not end the loop
+  PASS  the program saw the host it ran under
+  PASS  the loop waited through WASI poll_oneoff
+  PASS  no host counts a wait (none serves the `timer` op)
+  PASS  the throwing callback is reported `Uncaught (timer): boom`
+  PASS  the exit drains a timer the program never ran the loop for (`exit-hook:drained` after `done`)
+HOST-TEST: wasmtime checks=28 pass=14 fail=14
+--- wasmtime-fetch_on_miss_test.py ---
+  PASS  run 1 walks the map into blobs, PUTs them and prints its key
+  PASS  every blob is in the store under bkt/<its key>, hashes to that key, by presigned PUT (never /blob/)
+  FAIL  run 2, empty but for the key, reads the 300-entry map back equal  -- (['error:Blob fetch failed: d1d0d0d0d0d0d0d0... -> 404', 'done'], '')
+  PASS  each block run 2 touched was fetched once, by presigned GET
+  PASS  a level is batched: fewer presign calls than blocks fetched
+  PASS  a blob served with one flipped byte makes the read throw naming its key
+INFO blobs 78, run 2: 287 GETs, 6 presign calls
+HOST-TEST: wasmtime checks=6 pass=5 fail=1
+--- node-fetch_on_miss_test.py ---
+  PASS  run 1 encodes the map into blobs, PUTs them and prints its key
+  PASS  every blob is in the store under bkt/<its key>, hashes to that key, by presigned PUT (never /blob/)
+  FAIL  run 2, empty but for the key, reads the 300-entry map back equal  -- (['error:Blob fetch failed: d1d0d0d0d0d0d0d0... -> 404', 'done'], 'vs-serve-node: listening on http://127.0.0.1:38191\n')
+  PASS  each block run 2 touched was fetched once, by presigned GET
+  PASS  a blob served with one flipped byte makes the read throw naming its key
+HOST-TEST: node checks=5 pass=4 fail=1
+HOST-SMOKE: RED
+EXIT 1 wall 2678s end 06:20:58 PM ET

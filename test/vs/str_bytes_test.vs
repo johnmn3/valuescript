@@ -7,8 +7,8 @@
 ;; FIXES-d2a.md D2b: `str` and the print rows render a 0x01-led string as a symbol only when a NAME follows the
 ;; 0x01 lead (the rule pr-str already had); the lone byte 0x01 is a one-byte string and renders as itself. MEASURED
 ;; before: `(str (byte 233) (byte 1) "x")` was the two bytes (233 120), `(apply str (map byte bs))` dropped every 0x01
-;; of bs, `println` / `print-str` / `join` lost a lone 0x01 piece. Two or more bytes led by 0x01 ARE the symbol
-;; carrier (vs/docs/abi.md §Bytes) — no rule can tell such a string from the symbol it spells; `bytes` joins them.
+;; of bs, `println` / `print-str` / `join` lost a lone 0x01 piece. Two or more bytes led by 0x01 are text since B1
+;; (the-shared-carrier below; they were the symbol carrier until then).
 
 (defn- bs [s] (vec (map (fn [i] (.charCodeAt s i)) (range (.-length s)))))   ;; the bytes of s
 
@@ -67,7 +67,9 @@
   (is (= [1 120 1 121 1 122 1 0 119] (bs (str9-wxc nil))))
   (testing "every operand is still rendered as str renders it: a symbol its name, a keyword its text, nil nothing"
     (is (= "a:kfoob/c[1 2]x1" (str "a" :k 'foo (symbol "b" "c") [1 2] nil "x" 1 nil)))
-    (is (= [33 102 111 111 97 98 99 100 101 102 1] (bs (str "!" (bytes (vs.core/byte 1) "foo") "a" "b" "c" "d" "e" "f" (vs.core/byte 1)))))))
+    ;; a U+0001-led piece is text, kept as its bytes (B1, b1_text_u0001_test.vs — Clojure 1.12.0's answer); this row
+    ;; read it as a symbol's name, [33 102 111 111 …], until 2026-12-04
+    (is (= [33 1 102 111 111 97 98 99 100 101 102 1] (bs (str "!" (bytes (vs.core/byte 1) "foo") "a" "b" "c" "d" "e" "f" (vs.core/byte 1)))))))
 
 (deftest the-print-rows
   (is (= [1] (bs (print-str (vs.core/byte 1)))))
@@ -105,14 +107,17 @@
   (is (= ":k :a/b" (print-str :k :a/b))))
 
 (deftest the-shared-carrier
-  (testing "two or more bytes led by 0x01: the symbol carrier itself — str renders the symbol, bytes keeps the bytes"
+  ;; two or more bytes led by 0x01 are TEXT, as Clojure 1.12.0 reads U+0001 then "foo" (B1, b1_text_u0001_test.vs: str,
+  ;; join, apply str and print pass it unchanged). Until 2026-12-04 this case pinned the older carrier rule — such a
+  ;; string was the symbol `foo`, = to 'foo, and str rendered it as "foo" — which B1's rows replaced.
+  (testing "two or more bytes led by 0x01: text — no symbol, and str and bytes keep the bytes"
     (let [s (bytes (vs.core/byte 1) "foo")]
-      (is (symbol? s))
-      (is (= 'foo s))
-      (is (= "foo" (str s)))
+      (is (not (symbol? s)))
+      (is (not= 'foo s))
+      (is (= s (str s)))
       (is (= [1 102 111 111] (bs (bytes s))))
       (is (= [33 1 102 111 111] (bs (bytes "!" s))))
-      (is (= [33 102 111 111] (bs (str "!" s))))))
+      (is (= [33 1 102 111 111] (bs (str "!" s))))))
   (testing "the lone 0x01 still passes the carrier test; only the printers read it as a byte"
     (is (symbol? (vs.core/byte 1)))
     (is (= "" (name (vs.core/byte 1))))

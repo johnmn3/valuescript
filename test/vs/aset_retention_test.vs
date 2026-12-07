@@ -13,21 +13,25 @@
 
 (defn- live-blocks [] (reduce + (:live (:classes (m/snapshot)))))
 
+;; The stored values start past 65,535 (2026-12-04): since THE WIDE TABLE (2026-11-22, program_runtime.vs $bc_wide) every
+;; integer of -1024..-1 and 4096..65535 boxes once into a permanent slot, never freed, so a loop over 5000.. leaves the
+;; table's first fills live — MEASURED on the landed pair (source c50888b67): 100,000 stores of 5000 + i left 62,083 live
+;; blocks (60,536 of them the table's), of 70000 + i left 778, and of 5000 + i again (the table filled) 657.
 (defn- store-loop [n]
   (let [a (make-array 1)]
-    (loop [i 0] (if (< i n) (do (aset a 0 (+ 5000 i)) (recur (inc i))) (aget a 0)))))
+    (loop [i 0] (if (< i n) (do (aset a 0 (+ 70000 i)) (recur (inc i))) (aget a 0)))))
 
 (defn- local-loop [n]
-  (loop [i 0 v 5000] (if (< i n) (recur (inc i) (+ 5000 i)) v)))
+  (loop [i 0 v 70000] (if (< i n) (recur (inc i) (+ 70000 i)) v)))
 
 (deftest overwritten-slot-lets-go
   (testing "control: the same fresh boxes held in a loop local leave nothing behind (the instrument sees reclamation)"
     (let [b (live-blocks)]
-      (is (= 104999 (local-loop 100000)))
+      (is (= 169999 (local-loop 100000)))
       (is (< (- (live-blocks) b) 1000))))
   (testing "100,000 fresh boxes stored over one slot of a local array leave under 1,000 live blocks"
     (let [b (live-blocks)]
-      (is (= 104999 (store-loop 100000)))
+      (is (= 169999 (store-loop 100000)))
       (is (< (- (live-blocks) b) 1000)))))
 
 (deftest shared-box-survives-one-overwrite

@@ -3,7 +3,9 @@
 ;; A map root, its nodes and an atom hold their children in 64-byte slots (FORMAT.md §2.1, invariant D: the slot is the
 ;; child's core; the next slot begins at +64), and the retire walk reads them at that stride: a committed swap! frees
 ;; what it superseded AT THE WRITE (VSv1's walk over old and new, the old version's path copy back to
-;; the allocator) while the new version's blocks stay live. Blocks are read in place — the slab bytes by address
+;; the allocator) while the new version's blocks stay live. (2026-12-04: that walk is deleted; under THE TALLY the write drops
+;; the version it replaced and the flush frees it, and the path copy under it, once nothing else holds it — the last deftest.)
+;; Blocks are read in place — the slab bytes by address
 ;; (vs.core/rt-addr, wasm-memory-read-*) and the allocator's own bit through the page-inspection row the census names,
 ;; vs.core/rt-kstat-block-free (program_runtime.vs → alloc.vs alloc_kstat_block_free: 1 = the block's free-bitmap bit
 ;; is clear, or set with its descriptor pending; 0 = live). The superseded version is never dereferenced: its address is
@@ -94,25 +96,29 @@
           (recur todo (conj out n)))))))
 
 (deftest a-swap-frees-the-superseded-path-copy-at-the-write
-  ;; R-A3.5, a swap! replacing one key: the second swap! path-copies v1's root node, and the retire walk — reading v1's
-  ;; and v2's slots at the 64-byte stride — finds it superseded: it reads free once the epoch has moved past the write
-  ;; (advance!). v1's root block itself is handed out (the first swap!'s result, the second's fn argument) and the
-  ;; scope that took it keeps it (tally.vs), so only the node is asserted. v2's root and root node read live.
-  ;; MEASURED on the start commit's runtime with the v2 stride in place of EXTCID_CORE (2026-10-23): this deftest's
-  ;; frees read as stated; the whole-version case (reset! to an unrelated value) did not free v1's root or nodes in the
-  ;; same scope — the scope's holds, not the walk — so it is not a row here.
+  ;; R-A3.5, a swap! replacing one key: the second swap! path-copies v1's root node, and v1 — the atom's drop at the write
+  ;; its last hold — frees with the path copy under it once the epoch has moved past the write (advance!). UNDER THE TALLY
+  ;; (memory-model.md §THE TALLY, 2026-10-20): a value handed out is kept by the scope it is handed out in (the first
+  ;; swap!'s result, the second's fn argument), and a block's children are released only when the block itself frees, so
+  ;; each swap! runs in a scope of its own — a loop iteration's, which closes with nil — and v1 has no holder but the atom
+  ;; when the write lets go of it. MEASURED on the shipped pair (source c50888b67, 2026-12-04): with both swaps in this
+  ;; deftest's own scope, as this row was first written (VSv1's walk freed the path copy at the write, whoever held the
+  ;; root), v1's root and root node read live after the write and the advance; with each swap in an iteration's scope, both
+  ;; read freed. Only the node is asserted: v1's root block is of the class every new map root takes, and the reads
+  ;; between the free and an assertion of it (the `is` rows above it) take it back as-is (MEASURED: freed in the probe,
+  ;; live again by its row here). v2's root and every node of v2 read live.
   (let [a (atom (table 40))]
-    (swap! a assoc 1 -1)
+    (dotimes [_ 1] (swap! a assoc 1 -1) nil)
     (let [r1 (current-root a)
           n1 (inner (+ r1 ROOT_CHILD_OFF))]
       (is (= 0 (block-free n1)) "v1's root node is live while the atom holds it")
-      (swap! a assoc 2 -2)
+      (dotimes [_ 1] (swap! a assoc 2 -2) nil)
       (advance!)
       (let [r2 (current-root a)
             n2 (inner (+ r2 ROOT_CHILD_OFF))]
         (is (not= r1 r2))
         (is (not= n1 n2))
-        (is (= 1 (block-free n1)) "v1's root node: freed by the write")
+        (is (= 1 (block-free n1)) "v1's root node: freed with v1, the write's drop its last hold")
         (is (= 0 (block-free r2)) "v2's root: live")
         (is (= 0 (block-free n2)) "v2's root node: live")
         (is (every? (fn [b] (= 0 (block-free b))) (nodes-of r2)) "every node of v2, reached at the 64-byte stride: live")

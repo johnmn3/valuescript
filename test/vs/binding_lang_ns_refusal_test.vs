@@ -18,3 +18,13 @@
 (deftest dynamic-vars-still-bind
   (is (= 2 (binding [*dyn* 2] *dyn*)))
   (is (= 3 (binding [*print-length* 3] *print-length*))))
+
+;; the language binds clojure.core's dynamic vars by their bare names (core.vs with-out-str* / with-in-str* bind *out* /
+;; *in* through rt-var-named): those bind, and a bare non-dynamic name stays refused. MEASURED on the probe pair 4dfcf9af
+;; (2026-12-04), whose bcheck refused every bare name without the MAIN-BOUND flag: (with-out-str (print "x")) threw
+;; "Can't dynamically bind non-dynamic var: *out*"
+(deftest the-languages-own-bindings-of-core-dynamic-vars
+  (is (= "x" (with-out-str (print "x"))))
+  (is (= "ab" (with-in-str "ab" (read-line))))
+  (is (= :threw (try (binding [clojure.core/* +] (* 2 3)) (catch :default e :threw))) "* is no earmuffed name")
+  (is (= 6 (* 2 3))))

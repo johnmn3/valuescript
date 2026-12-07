@@ -1,0 +1,66 @@
+# UPSTREAM — jolt-conformance vendoring provenance
+
+Vendored for UP1 (up-to-par lane 1): the Jolt conformance assets.
+NEVER EDIT any file under vendor/jolt-conformance/ in place.
+Dialect-specific splits and expectation overrides live in
+vendor/jolt-conformance-overlay/ (see its README).
+
+## Upstream
+
+- Repo: https://github.com/jolt-lang/jolt ("A Clojure compiler implemented on top of Chez Scheme")
+- Pinned SHA: 569ba3b4062d9b4dd2993652bd98ccc8a17f2e90 (main)
+- Fetched: 2026-10-03 (shallow fetch of the pinned commit)
+
+## License verdict
+
+- Upstream LICENSE file (vendored here as LICENSE): Eclipse Public License v2.0.
+- NOTE: the July 2026 UP1 plan recorded EPL-1.0 from the jolt-lang.github.io site;
+  upstream has since moved to EPL-2.0. Verdict: CLEAN — EPL-2.0 is the same license
+  family as Clojure itself, and these are test/corpus assets (never linked into a
+  shipped artifact), so vendoring proceeds.
+
+## What was vendored (mirrors upstream layout)
+
+- corpus.edn                  <- upstream test/chez/corpus.edn
+- LICENSE                    <- upstream LICENSE (EPL-2.0)
+- test-conformance/           <- upstream test/conformance/
+  (README.md, SPEC.md, certify.clj, error-kinds.edn, known-divergences.edn,
+   profile.edn, regen-corpus.clj, libs/)
+- spec/                       <- upstream spec chapters (see SPEC-SOURCES.md)
+- clojure-test-suite/         <- upstream vendor/clojure-test-suite
+  (jank-lang/clojure-test-suite at the SHA jolt pins — see below)
+
+## clojure-test-suite pin
+
+- Repo: https://github.com/jank-lang/clojure-test-suite
+- Jolt-pinned SHA (from jolt's .gitmodules at the pinned commit):
+  489b6743e8421687ef96cec557830acf258d1886
+- Our copy: shallow fetch of exactly that SHA, 2026-10-03.
+
+## Inventory (at the pinned SHAs, 2026-10-03)
+
+- corpus.edn: 6,980 case rows ({:suite ...} maps).
+  Top suites: interop 887, conformance 433, numbers 356, host-interop 325,
+  seq 278, reader 265, java.util.zip 246, predicates 189, map 183, io 182.
+  (Upstream README says "~3570 rows" — the corpus has grown since; 6,980 is the
+  real count at this SHA.)
+- Spec chapters present: 00-front-matter, 02-reader, 03-special-forms,
+  09-core-library, coverage. Chapters 01, 04-08 are planned upstream, not published.
+  grammar.ebnf returned 404 at fetch time — recorded absent.
+- 09-core-library.md carries the per-var entry FORMAT plus exemplars only
+  (first, reduce, parse-uuid, ...); the full 694-var clojure.core surface is
+  enumerated in coverage.md (705 table rows including headers at fetch time).
+
+## Re-pinning
+
+Re-fetch upstream at a new SHA, replace this directory wholesale, update the SHAs
+and inventory above, and re-diff against the old pin. The overlay directory
+survives re-pins; review its entries against the new upstream diff.
+
+## This copy (valuescript, 2026-12-04)
+
+Moved from atom.broker (vendor/jolt-conformance at atom.broker 8364f4e61) with the UP1 harness
+(test/up1-conformance), which left that tree when the language did (2026-11-17) and could no longer run
+there. Only the files the harness reads are kept, unedited: corpus.edn (run's CORPUS),
+test-conformance/profile.edn (run's PROFILE), LICENSE and this file. The rest of the pinned commit
+(clojure-test-suite/, spec/, test-conformance's other files) is read at the pinned SHA above.

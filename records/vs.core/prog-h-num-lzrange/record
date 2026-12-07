@@ -1,0 +1,22 @@
+vs-record 1
+name vs.core/prog-h-num-lzrange
+source src/vs/core.vs
+span sha256:2d3d74e0b6ad077d3bb0caf3e83781900fa8f931e6ef553499809c5ac460ac1d 356
+module fn fn.wasm sha256:6703e16b97a0ab048f18bd4bb15522b4dd8aa483592017994e026f68bac63ff7 2202 kind=1
+module clo-340be2dc9b018475 clo-340be2dc9b018475.wasm sha256:153a7497cf330f379c428d67900ec017e42ce55829c11d4dbbf1e5a99ee3f0bb 363 kind=1 cid=clo-340be2dc9b018475 capc=4 argc=0
+leaf fn 0 "vs.core/rt-accnew"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/num-addp"
+leaf fn 6 "clo-340be2dc9b018475"
+leaf fn 7 "clojure.lang.Range"
+leaf fn 8 "vs.core/lazy-seq-named"
+leaf fn 9 "vs.core/rt-hof-at"
+leaf fn 10 "vs.core/frame-create"
+leaf fn 11 "vs.core/rt-nil"
+leaf clo-340be2dc9b018475 0 "vs.core/prog-h-num-lzrange"
+inline vs.core/prog-h-lzchunk
+layout value
+minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf

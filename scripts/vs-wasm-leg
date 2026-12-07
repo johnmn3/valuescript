@@ -387,7 +387,8 @@
 #   VS_SOURCEMAP=0            attach no source map (THE SOURCE MAP)
 #   VS_DETRANSPILE_WINDOW     `vs detranspile --dsl`'s window, in bytes of WAT (default 65536)
 #   VS_TEST_DIR               the suite's root (default <vsroot>/test)
-#   VS_TEST_TIMEOUT           seconds per compile and per run in `vs test` (default 60)
+#   VS_TEST_TIMEOUT           seconds per run in `vs test` (default 60)
+#   VS_TEST_COMPILE_TIMEOUT   seconds per compile in `vs test` (default 600); a file's marker raises both bounds
 #   VS_TEST_JOBS / VS_TEST_LEGS=0 / VS_TEST_RECEIPT / VS_TEST_UP1_CMD / VS_TEST_EVAL_PARITY_CMD / VS_TEST_UP1_RECEIPT
 #                             `vs test`'s jobs default, legs off, receipt path, and the two legs' commands (TEST CONTRACT)
 #   VS_UNI_FRAME              `bytes`: the compile frames its UNI-frame roots through the byte emitter
@@ -654,15 +655,22 @@ EOF
 # (h.V -> z3 vr-get), and boot-init installs a fixed set only, so a program that calls such a member would
 # trip on the def (`(wb/wbuf-slot "_arityType")` -> RUN-TRIP vs.jit.wasm-builder/wbuf-slot-names).
 # Compiled in front of the file, each def is stored by the linked driver's def leg (leg:def.set -> vr-set
-# under its qualified name) before the file's first form runs.
+# under its qualified name) before the file's first form runs. A LANGUAGE namespace (its ns form carries
+# `{:vs/lang true}` outside a string) is carried as `(ns <ns> {:vs/lang true})` with its `(declare …)` forms too: a
+# value def's init may call a name it only declares (analyzer.vs ksr-head-names: make-vector), and a language
+# namespace's declare names it for analysis and makes no var (compose.vs carried-data, the same rule).
 carried_data() {
-  local ns p
+  local ns p lang attr
   for ns in $(ns_requires "$1"); do
     p="$VSROOT/src/$(printf '%s' "$ns" | tr . / | tr - _).vs"
     [ -f "$p" ] || continue
     art_has_ns "$ns" || continue
-    printf '(ns %s)\n' "$ns"
-    awk 'BEGIN{d=0; ins=0; buf=""}
+    lang=""; attr=""
+    if ns_form_src "$p" | awk '{ s = s $0 "\n" } END { gsub(/"([^"\\]|\\.)*"/, "", s); exit !index(s, "{:vs/lang true}") }'; then
+      lang=1; attr=' {:vs/lang true}'
+    fi
+    printf '(ns %s%s)\n' "$ns" "$attr"
+    awk -v lang="$lang" 'BEGIN{d=0; ins=0; buf=""}
          { line=$0; n=split(line,c,""); o=""
            for(i=1;i<=n;i++){
              ch=c[i]
@@ -675,7 +683,7 @@ carried_data() {
              o=o ch
            }
            buf=buf o "\n"
-           if(d==0 && !ins) { if(buf ~ /^[ \t\n]*\(def[ \t\n^]/) printf "%s", buf; buf="" } }' "$p"
+           if(d==0 && !ins) { if(buf ~ /^[ \t\n]*\(def[ \t\n^]/ || (lang != "" && buf ~ /^[ \t\n]*\(declare[ \t\n]/)) printf "%s", buf; buf="" } }' "$p"
   done
 }
 # ns_requires <file> — the namespaces its `(ns …)` form's `:require` names, then those its top-level `(require …)` /
@@ -3910,6 +3918,9 @@ test_one() {
   # bounded the compile at 180 s and walled it on a loaded box; the contract line above says "raise").
   ftmo="$tmo"; marker="$(sed -n '1,20p' "$f" | grep -m1 -oE 'vs-test-timeout: [0-9]+' | grep -oE '[0-9]+$')"
   [ -n "$marker" ] && [ "$marker" -gt "$ftmo" ] && ftmo="$marker"
+  # the compile's own bound (VS_TEST_COMPILE_TIMEOUT, default 600 s; the marker raises it too): a compile's time
+  # follows the source it composes (src/vs/main/test.vs test-one, THE COMPILE'S BOUND)
+  local ctmo="${VS_TEST_COMPILE_TIMEOUT:-600}"; [ "$ftmo" -gt "$ctmo" ] && ctmo="$ftmo"
   cp "$f" "$t/$base"
   export VS_PROGRAM_COPY="$(cd "$t" && pwd)/$base" VS_PROGRAM_SOURCE="$(cd "$(dirname "$f")" && pwd)/$base"
   export VS_SOURCE_DIR="$(cd "$(dirname "$f")" && pwd)"   # foreign_dirs: the test file's own directory
@@ -3928,13 +3939,13 @@ test_one() {
     rc=75                                      # THE ABSENT NAMESPACE: the compile's refusal row, no module
   elif [ "$(compile_bytes "$t/$base" "${argv[@]}")" -gt "$WINDOW_BYTES" ]; then
     # THE WINDOWED COMPILE, the windows and the link together ONE step under the same bound
-    out="$(VALUESCRIPT_PATH="$ARTIFACT" timeout "$ftmo" bash "$0" --compile-windowed "$t/$base" 2>&1)"; rc=$?
+    out="$(VALUESCRIPT_PATH="$ARTIFACT" timeout "$ctmo" bash "$0" --compile-windowed "$t/$base" 2>&1)"; rc=$?
   elif [ "$core" = 1 ]; then
     # THE MINIMAL CORE: the compile and its link over the core (the builder on `U`), one step under the same bound
-    out="$(VALUESCRIPT_PATH="$ARTIFACT" timeout "$ftmo" bash "$0" --compile-core "$t/$base" 2>&1)"; rc=$?
+    out="$(VALUESCRIPT_PATH="$ARTIFACT" timeout "$ctmo" bash "$0" --compile-core "$t/$base" 2>&1)"; rc=$?
   else
     # in-process: the kernel's rows come straight from the compile; the policy applies here as on every compile path
-    out="$(timeout "$ftmo" "${argv[@]}" 2> "$t/inproc.err")"; rc=$?
+    out="$(timeout "$ctmo" "${argv[@]}" 2> "$t/inproc.err")"; rc=$?
     unres_policy "$t/inproc.err" "$rc" "$t/$stem.wasm" "$t/$stem.names" 2> "$t/inproc.pol"; rc=$?
     out="${out:+$out$'\n'}$(cat "$t/inproc.pol")"
   fi
@@ -3942,8 +3953,12 @@ test_one() {
   out="$(printf '%s\n' "$out" | symbolize "${ARTIFACT%.wasm}.names")"   # the compile's frames are the artifact's
   summary=""
   if [ "$rc" != 0 ] || [ ! -f "$t/$stem.wasm" ]; then
-    why="$(printf '%s\n' "$out" | grep -E '^(L 0 |X |V [0-9]+ 0 )' | head -1)"
-    [ "$rc" = 124 ] && why="timeout ${ftmo}s"
+    # a compile that took THE SESSION failed on its own rows (compile_session prints them first): its E row, else its
+    # missing p.rec — its V rows (`V <id> <form> …`) are no gap rows (src/vs/main/test.vs test-one, the same rule)
+    why="$(printf '%s\n' "$out" | grep -m1 -E '^vs: compile: session: E row fails the compile: ')"
+    [ -n "$why" ] || why="$(printf '%s\n' "$out" | grep -m1 -E '^vs: session compile of ')"
+    [ -n "$why" ] || why="$(printf '%s\n' "$out" | grep -E '^(L 0 |X |V [0-9]+ 0 )' | head -1)"
+    [ "$rc" = 124 ] && why="timeout ${ctmo}s"
     [ -n "$why" ] || why="$(printf '%s\n' "$out" | grep -m1 -E '^ +[0-9]+: 0x[0-9a-f]+ - ' | sed -E 's/.* - /trap in /')"
     verdict="WALLED(compile rc $rc${why:+: $why})"
   else
@@ -3956,7 +3971,7 @@ test_one() {
       [ -z "$summary" ] || m="$(printf '%s' "$summary" | sed -E 's/.*[^0-9]([0-9]+) failed.*/\1/')"
       if [ "${m:-0}" = 0 ]; then verdict=PASS; else verdict=FAIL; fi
     elif [ "$rc" = 124 ]; then
-      verdict="FAIL(timeout ${tmo}s)"
+      verdict="FAIL(timeout ${ftmo}s)"   # the bound the run had: the marker raises the suite's
     elif printf '%s' "$out" | grep -q 'WebAssembly translation error'; then
       # the linked module does not validate: stage 4 wrote an invalid module for a form and the link
       # carried it — the compiled path's wall, named by function
@@ -4054,7 +4069,13 @@ test_mode() {   # [-v] [--jobs N] [--rebank] [--list] [pattern…]
   # --jobs N runs N of those at a time, each in its own subshell and scratch directory, its verdict in a file of its
   # own under $rd; the lines print in discovery order as soon as every file before them is in, and the counts are read
   # from the files — a parallel run's verdicts are the serial run's.
-  local pass=0 fail=0 walled=0 unres_rows=0 unres_files=0 core=0 rd i next=0 kind nrow line rows=()
+  local pass=0 fail=0 walled=0 unres_rows=0 unres_files=0 core=0 rd i next=0 kind nrow line rows=() ncpu
+  # N files at once: each compile runs its windows on its share of the CPUs (VS_COMPILE_JOBS; unset, a compile takes
+  # every CPU, so N files ran N x CPUs window processes — src/vs/main/test.vs compile-jobs-share, the same rule)
+  if [ "$jobs" -gt 1 ] && [ -z "${VS_COMPILE_JOBS:-}" ]; then
+    ncpu="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)"
+    export VS_COMPILE_JOBS=$(( ncpu / jobs > 0 ? ncpu / jobs : 1 ))
+  fi
   core_usable && core=1
   rd="$(mktemp -d)"; TEST_TMP="$rd"
   trap 'rm -rf "$TEST_TMP"' EXIT
@@ -4086,11 +4107,11 @@ test_mode() {   # [-v] [--jobs N] [--rebank] [--list] [pattern…]
   done
   [ "$unres_rows" = 0 ] || echo "unresolved callees: $unres_rows in $unres_files file(s) (VS_UNRESOLVED=strict to refuse; \`vs compile <file>\` lists them)" >&2
   # THE LEGS of the standard invocation (no pattern): UP1's smoke set and the eval-parity bank, each a named verdict
-  local leg_up1="" leg_ep="" tail="" up1_cmd=() ep_cmd=() root="${VSROOT%/*}"
+  local leg_up1="" leg_ep="" tail="" up1_cmd=() ep_cmd=()
   if [ "$legs" = 1 ]; then
     if [ -n "${VS_TEST_UP1_CMD:-}" ]; then read -r -a up1_cmd <<< "$VS_TEST_UP1_CMD"
-    else up1_cmd=(bash "$root/test/up1-conformance/run" --smoke --check-receipt
-                  "${VS_TEST_UP1_RECEIPT:-$root/test/up1-conformance/receipts/finish-11a577fe.tsv}" --out "$rd/up1"); fi
+    else up1_cmd=(bash "$VSROOT/test/up1-conformance/run" --smoke --check-receipt
+                  "${VS_TEST_UP1_RECEIPT:-$VSROOT/test/up1-conformance/receipts/finish-11a577fe.tsv}" --out "$rd/up1"); fi
     if [ -n "${VS_TEST_EVAL_PARITY_CMD:-}" ]; then read -r -a ep_cmd <<< "$VS_TEST_EVAL_PARITY_CMD"
     else ep_cmd=(bash "$VSROOT/test/eval-parity/run"); fi
     leg_up1="$(test_leg up1-smoke "$rd/up1.log" "${up1_cmd[@]}")"

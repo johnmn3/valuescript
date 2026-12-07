@@ -1,0 +1,25 @@
+# PIN — written by cohost's tools/vendor.py: the upstream commit this vendored tree was last synced to,
+# file by file (git blob ids). A file whose bytes differ is a local edit (vendor.py status / contribute).
+lib cohost/cohost
+repo https://github.com/johnmn3/cohost.cljc
+commit f1e6ade60a1a968c472119c7fb73dcd9949fb3a2
+7eb2ee159a4f5b80d4b9f8df19b738a85607223f LICENSE
+b11fe6867bf081bcbb76da76f70a89fd274c2072 NOTICE.md
+be8e61c949241b6ff7a80951e1c463e6eba631be resources/cohost/clojure-1.12.0/clojure/core.clj
+17ec1e414a78221910c9f818fffe85212e268f7c src/cohost/adapter.cljc
+dabee65c9e12241ecaedfa96cd81b11a1f31f7e9 src/cohost/atom.cljc
+f247e1610b622c1d71908102809c44ecd2e60de4 src/cohost/bench.cljc
+e0e47d0ac69a408e35aa943ffcd0b5a1b32b1ebb src/cohost/boot.cljc
+d87eeadfb0f27d02ca7afa1f102c4a34c9a041fc src/cohost/hosts/auto.vs
+9b3b46c0929513dbdaff71dabd080c9176b9cefa src/cohost/hosts/vs.vs
+fd1e9f8d8b86b109965f228c1530d02081d7f791 src/cohost/hosts/vs_core_fns.vs
+ed28d7b78b4dc78054a4f0842a2ae5e2c8978371 src/cohost/http.cljc
+e60a4e4aacc64298288bccb72bd1d45b00380e29 src/cohost/io.cljc
+5efe0110bd2b1a7c8066490504c9b44af4be430a src/cohost/memory.cljc
+a961c0ff4cf0526070ae5c57bc25d828e409b7ef src/cohost/policy.cljc
+bfb5445b8294ed004f5559825838da7e0e5a004e src/cohost/rewrite.cljc
+73183791da0f232d6e042757ac667a206c7c2c0a src/cohost/scan.cljc
+d0974f6bab3e469810a60d50fd52f14b788dbf57 src/cohost/shim.cljc
+33fbd485988635d1119a51fd7df95cad3332826e src/cohost/shim_names.clj
+17e22eb8c9964fc0a6cbed9c0bae8949c52a0a7a src/cohost/thread.cljc
+de0550c597212bba02aeb5f325ae69ccbe708f6c src/cohost/unicode_ranges.cljc
