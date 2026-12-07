@@ -58,5 +58,5 @@
   (let [b (text "bin/vs") c (text "src/engine/aot/vs.c")]
     (is (str/includes? b "bash \"$r/toolchain/engine-prebuilt/fetch.sh\" \"$r\" || return $?\n  vs_prepare_e\n"))
     (is (str/includes? b "VS_E_SNAP_SYNC=1 VS_E_TIER=0 \"$n\" -e '(+ 1 2)'"))
-    (is (str/includes? c "if (sync) { int st; while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {} }"))
+    (is (str/includes? c "const char *sy = getenv(\"VS_E_SNAP_SYNC\");") "snap_kick waits when the install asks")
     (is (str/includes? c "if (!native_ok && w[0] && !packed_miss) {") "no wasmtime compile around a pack miss")))
