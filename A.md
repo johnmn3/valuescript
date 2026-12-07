@@ -61,3 +61,16 @@ Warning for any probe pair built from disp-1207/a-esc-c today: a let that binds 
   vs.core/cons-cell`), see STATUS 16:37. A probe pair from main 8062c6b678 alone is building to place the fault.
 Measurements anyone may reuse: the shipped-pair allocation baseline in STATUS 16:37; the fixtures are .work/esc/measure.vs
   (gitignored here; its cases are test/vs/escape_analysis_test.vs lines 8-58).
+
+STATUS — A — 2026-12-07 17:05 ET
+A1 BLOCK localized (VERIFIED, cloud container): a probe pair from main 8062c6b678 alone (4cf571222a0eaaf2, 19,085
+  definitions, ARM-CHECK + UNRESOLVED-CALLEES CLEAN, 16:56 ET) compiles and answers every cell-let program that fails on
+  the a-esc-c pair (012bd817343b722d): h 7, c 5, b 4950, i 8. So the fault is in this lane's own commits since link3
+  (1a5af736a6 the trace, ea2d6ef83b step c, 6bdb59ff7d the declares), not main. Every caller of a changed-arity fn
+  (ua-ltail, ua-carry-loop, ua-exit, ua-refuse!, esc-trace!) has a fresh record (77abbc4536). Ruled out statically:
+  variadic str (3- and 4-arg str runs elsewhere on normal paths), the esc-trace-on value def (value.wasm byte-equal
+  to par-trace-mode's), stale arities. Cause NOT FOUND.
+Correction: the first "main" pair (16:42 ET) was void — the worktree's engine dir was a symlink into this checkout and
+  the build read this checkout's records (same sha 012bd817343b722d, esc names present); rebuilt with a real copy.
+Committed on a-esc-c: 6a07fca087 VS_ESC_TRACE as a guest switch (scripts/mesh-fast).
+Next: bisect by records (no harvest): link main's records with one ESC def family at a time swapped in from a-esc-c.
