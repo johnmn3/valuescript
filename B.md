@@ -45,3 +45,17 @@ READY disp-1207/b-loader fddf32f183 base=8062c6b678 key-touching=yes kernel=yes 
 Next: compose disp-1207/k1 = main(post-W0) + b-loader + a-veq (+ a-p5 when it exists on origin) for the Tue 8:00 PM ET cut-off; B4a
   (binary builder rows) and B4b (linear `binary`) source for K-1 next, here.
 Decision for John: none blocking. Confirm (or overrule) the ses_wrec correction above.
+
+STATUS — B — 2026-12-07 15:53 ET
+CORRECTION (my own, two items) — disp-1207/b-loader 95e6cd1e47 (docs/comments only, no code change):
+  1. My 15:55 note and fddf32f183 named toolchain/records.py canonical() as the minter of portable (l.<bytes>) leaves. Wrong
+     citation: docs/procedure.md:27 — no Python or bash records tool is a step of the procedure; vs build's minter is
+     src/vs/toolchain/records.vs `canonical` (:1732, called by `records write` :1928). The ses_wrec argument stands on the
+     .vs port unchanged; ABI §4.5 and my loader comments now cite it.
+  2. I said records.py "arrived" in 42a917811 (2026-12-04): a shallow-clone artifact (that commit is this clone's boundary,
+     no parent). GitHub history (43 commits on the path): it came in with the valuescript seed 040cea4ba5 (2026-11-15, the vs/
+     tree from atom.broker), last touched 2026-11-24.
+  Python still live on main (found, not changed — not B's scope): toolchain/session-start.vs:135 hashes records.py's bytes
+  into the install bundle's cache key; scripts/vs-wasm-leg:925/1026 hashes records.py + served-stream (Python, which imports
+  records.py) for the served stream; toolchain/kernel-records is Python. 165 .py files on main.
+READY disp-1207/b-loader 95e6cd1e47 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=as 15:55 + TIER1 GREEN on 95e6cd1e47 not-verified=as 15:55
