@@ -1,0 +1,84 @@
+== host
+Linux vm 6.18.44-fc-v1300 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+
+tip 8062c6b67811dcf81920e685e1904691b114ba22 key dcc1e17d29594d57
+clone /home/user/c-fresh  XDG_CACHE_HOME /tmp/vs-seat-cache.6d47i3 (empty)
+src/engine/aot/out absent (fresh)
+Mon Dec  7 21:25:16 UTC 2026
+ 21:25:16 up 44 min,  0 user,  load average: 1.02, 1.19, 1.72
+/dev/vda        252G   19G   51G  27% /
+wasmtime: /home/user/c-nocc/bin/wasmtime wasmtime 45.0.1 (83166ba31 2026-06-05)
+cc on PATH: none
+== vs --version (first launch: fetches and unpacks the pinned engine pack)
+vs: this tree pins a newer records release than the installed one; `bin/vs upgrade` moves up (fetch + verify, no compile)
+vs: fetching the linux-x86_64 prebuilt engine (sha256 24edfe431aea…)
+vs: using the pinned linux-x86_64 prebuilt engine
+vs: the front is the committed seed /home/user/c-fresh/src/vs/main/front.wasm (its sources unchanged)
+vs 0.0.1
+wall 15380 ms rc 0
+== vs upgrade (engine pack, then records; its RELEASE line names fetch/verify/layout)
+vs: using the pinned linux-x86_64 prebuilt engine
+release-store pull: 7 blobs copied from r8-artifacts/records-image into /tmp/vs-seat-cache.6d47i3/vs/release/store
+wall 120012 ms rc 142
+== vs release check
+RELEASE-CHECK: OK 0.9.5.5 · base 503c5facaf94d0e8 · chain 5 · caps libraries 175
+wall 898 ms rc 0
+== -e (+ 1 2 3) #1
+6
+vs: -e: this form ran interpreted (254 ms); compiling it in the background (log: /tmp/vs-seat-cache.6d47i3/vs/run-e-tier/e487a8c2afdad92f60783c60a55aaeac3491b21c5544bd875e1baacde4770002/log) — its next run is native
+vs: -e: building this commit's fast evaluator in the background (log: /tmp/vs-seat-cache.6d47i3/vs/run-e-snap/7820be1e4b67137216b50ec9f79a42bd04badaa02dd3740909ef84b62f8ec0c1/log); new expressions get fast once it finishes
+wall 344 ms rc 0
+== -e (+ 1 2 3) #2 (gate: prints 6, <= 50 ms)
+6
+wall 425 ms rc 0
+== fib 25 -e #1
+75025
+wall 3097 ms rc 0
+== fib 25 -e #2
+75025
+wall 3626 ms rc 0
+== fib 25 -e #3
+75025
+wall 3289 ms rc 0
+== fib 30 -e
+832040
+wall 32966 ms rc 0
+== new expression tier-up: (do (defn- s1796678896 [n] (if (< n 2) n (+ (s1796678896 (- n 1)) (s1796678896 (- n 2))))) (println (s1796678896 25)))
+run 1 at +4 ms: wall 3523 ms -> 75025
+run 2 at +4046 ms: wall 3536 ms -> 75025
+run 3 at +8098 ms: wall 3548 ms -> 75025
+run 4 at +12156 ms: wall 3430 ms -> 75025
+run 5 at +16095 ms: wall 3400 ms -> 75025
+run 6 at +20018 ms: wall 3390 ms -> 75025
+run 7 at +23927 ms: wall 3275 ms -> 75025
+run 8 at +27722 ms: wall 3352 ms -> 75025
+run 9 at +31594 ms: wall 3413 ms -> 75025
+run 10 at +35526 ms: wall 3443 ms -> 75025
+run 11 at +39487 ms: wall 5056 ms -> 75025
+run 12 at +45060 ms: wall 3286 ms -> 75025
+run 13 at +48861 ms: wall 3697 ms -> 75025
+run 14 at +53071 ms: wall 3335 ms -> 75025
+run 15 at +56917 ms: wall 3029 ms -> 75025
+run 16 at +60458 ms: wall 4468 ms -> 75025
+run 17 at +65450 ms: wall 3969 ms -> 75025
+run 18 at +69934 ms: wall 4240 ms -> 75025
+run 19 at +74686 ms: wall 4512 ms -> 75025
+run 20 at +79706 ms: wall 3392 ms -> 75025
+run 21 at +83607 ms: wall 3264 ms -> 75025
+run 22 at +87380 ms: wall 3121 ms -> 75025
+run 23 at +91017 ms: wall 4247 ms -> 75025
+run 24 at +95774 ms: wall 5160 ms -> 75025
+run 25 at +101447 ms: wall 3218 ms -> 75025
+run 26 at +105173 ms: wall 4078 ms -> 75025
+run 27 at +109760 ms: wall 4327 ms -> 75025
+run 28 at +114596 ms: wall 4190 ms -> 75025
+run 29 at +119294 ms: wall 4040 ms -> 75025
+tier-up: not within 120 s ms after the first run started (29 runs)
+== process poll during a compiled -e (5 ms)
+75025
+poll: SEEN cc-wasm-boot wasmtime 
+== summary
+gate: -e (+ 1 2 3) second run 425 ms (bar <= 50 ms)
+wall 15380 ms rc 0;wall 120012 ms rc 142;wall 898 ms rc 0;wall 344 ms rc 0;wall 425 ms rc 0;wall 3097 ms rc 0;wall 3626 ms rc 0;wall 3289 ms rc 0;wall 32966 ms rc 0;tier-up: not within 120 s ms after the first run started (29 runs);poll: SEEN cc-wasm-boot wasmtime ;
+Mon Dec  7 21:30:23 UTC 2026
+ 21:30:23 up 50 min,  0 user,  load average: 5.14, 3.08, 2.32
