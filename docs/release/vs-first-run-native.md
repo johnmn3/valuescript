@@ -227,8 +227,10 @@ Questions for John:
   GitHub's `macos-15` Apple-silicon runner (macos-14 was retired on 2026-11-02), with that runner's own Apple SDK.
   Does a GitHub-hosted Mac satisfy the 3:11 AM ET ruling, or must the build run on John's Mac?
 
-Also checked: no zig or third-party-compiler remnant. `rg -il '\bzig\b' --glob '!docs/**' --glob '!records/**' .`
-matched nothing (VERIFIED).
+Also checked: no zig or third-party-compiler remnant (VERIFIED).
+`rg -il '\bzig\b' --glob '!docs/**' --glob '!records/**' .` matches two files, and neither is a remnant:
+- `test/vs/rules_vs_engine_static_test.vs`: its `no-zig-anywhere` deftest enforces the ruling;
+- `test/src-editing/coal-mine/problem_73.cljc:7352`: a local variable named `zig` in a puzzle fixture.
 
 The macOS receipt for this gate is John's. From a fresh clone, `SEAT_CAP=600 bash docs/release/mac-seat.sh` writes
 `docs/release/receipts/mac-<stamp>.txt`. The 600 s cap lets `vs upgrade` finish so that its time is recorded.
