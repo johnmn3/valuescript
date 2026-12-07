@@ -28,6 +28,19 @@
 (defn r-vfuture [n] (let [v (volatile! []) f (future (count @v))] (dotimes [i n] (vswap! v conj i)) @f (count @v)))
 (defn r-vcaptured [n] (let [v (volatile! []) g (fn [] (count @v))] (dotimes [i n] (vswap! v conj i)) (g)))
 (defn r-vescape [n] (let [v (volatile! []) h (atom nil)] (reset! h v) (dotimes [i n] (vswap! v conj i)) [(count @v) (count @@h)]))
+;; ── try, case, a loop statement (ESC, step c)
+(defn q-try [n] (let [v (volatile! 0)] (try (dotimes [i n] (vswap! v + i)) @v (catch Exception e -1))))
+(defn q-try-modi [n] (let [F {:code (volatile! []) :n (volatile! 0)}]
+                       (try (loop [k 0] (when (< k n) (emit! F k) (note! F) (recur (inc k)))) [(count @(:code F)) @(:n F)]
+                            (catch Exception e :refused))))
+(defn q-case [n] (let [v (volatile! 0)] (dotimes [i n] (case (mod i 3) 0 (vswap! v + i) 1 (vswap! v inc) nil)) @v))
+(defn q-case-tail [n] (let [v (volatile! 0)] (loop [i 0] (case (if (< i n) 1 0) 1 (do (vswap! v + i) (recur (inc i))) @v))))
+(defn q-loop-stmt [n] (let [v (volatile! [])] (loop [i 0] (when (< i n) (vswap! v conj i) (recur (inc i)))) (count @v)))
+(defn q-loop-stmt2 [n] (let [a (atom 0) b (volatile! [])] (loop [i 0] (if (< i n) (do (swap! a + i) (vswap! b conj i) (recur (inc i))) :done)) [@a (count @b)]))
+;; NEGATIVE: the catch reads the cell (its partial writes must be seen), a case arm hands the atom to a future
+(defn r-try-catch [n] (let [v (volatile! 0)] (try (dotimes [i n] (vswap! v + i)) (throw (ex-info "boom" {})) (catch Exception e @v))))
+(defn r-case-future [n] (let [a (atom 0)] (case n 5 @(future (swap! a inc)) nil) (swap! a inc) @a))
+(defn r-loop-future [n] (let [a (atom 0)] (loop [i 0] (when (< i n) @(future (swap! a inc)) (recur (inc i)))) @a))
 ;; ── refused: the cell is observable, so it stays a cell
 (defn r-future [n] (let [a (atom 0) f (future (dotimes [_ n] (swap! a inc)))] (dotimes [_ n] (swap! a inc)) @f @a))
 (defn r-stored [n] (let [a (atom 0) h (atom nil)] (reset! h a) (dotimes [i n] (swap! a + i)) [@a @@h]))
@@ -48,7 +61,10 @@
    ["q-vdot" #(q-vdot 100) 100] ["q-vseed" #(q-vseed 3) [[1 2] [1 2 0 1 2]]]
    ["q-vsnap" #(q-vsnap 3) [[[0] [0 1] [0 1 2]] [0 1 2]]] ["q-vmap" #(q-vmap 10) {0 7 1 8 2 9 3 3 4 4 5 5 6 6}]
    ["q-mb7" #(q-mb7 1000) 1000] ["r-vfuture" #(r-vfuture 100) 100] ["r-vcaptured" #(r-vcaptured 100) 100]
-   ["r-vescape" #(r-vescape 100) [100 100]]])
+   ["r-vescape" #(r-vescape 100) [100 100]]
+   ["q-try" #(q-try 100) 4950] ["q-try-modi" #(q-try-modi 100) [100 100]] ["q-case" #(q-case 10) 21]
+   ["q-case-tail" #(q-case-tail 10) 45] ["q-loop-stmt" #(q-loop-stmt 10) 10] ["q-loop-stmt2" #(q-loop-stmt2 10) [45 10]]
+   ["r-try-catch" #(r-try-catch 100) 4950] ["r-case-future" #(r-case-future 5) 2] ["r-loop-future" #(r-loop-future 10) 10]])
 
 (deftest every-shape-answers-clojures
   (doseq [[nm f want] cases]
@@ -72,7 +88,7 @@
 ;; a carried collection cell is a transient: 10,000 conj build far fewer blocks than the persistent path (~5 a conj on the
 ;; shipped builder, 51,194 for q-vloop 10,000); a captured one keeps its cell and its persistent conj
 (deftest a-collection-cell-is-a-transient
-  (let [[r n] (allocs #(q-vdot 10000))] (is (= 10000 r)) (is (< n 20000)))
+  (let [[r n] (allocs #(q-vdot 10000))] (is (= 10000 r)) (is (< n 20000) (str "q-vdot 10000 allocs " n)))
   ;; OPEN (probe pair link3, 2026-12-06 9:20 PM ET): THE CARRIED LOOP does not yet fire — q-mb7 / a loop-written cell
   ;; allocate as the shipped builder does (51,199 for q-mb7 10,000); its pin goes back in when it does
   (let [[r n] (allocs #(q-mb7 10000))] (is (= 10000 r))))
@@ -81,3 +97,10 @@
         [r2 n2] (allocs #(r-vcaptured 10000))]
     (is (= r1 r2 10000))
     (is (> n2 n1))))
+
+;; try / case / a loop statement keep the cell out of the heap: their writes build what a loop-local does
+(deftest try-case-and-loop-statements-are-local
+  (let [[r1 n1] (allocs #(q-try 10000))
+        [r2 n2] (allocs #(q-case 9999))]
+    (is (= 49995000 r1)) (is (< n1 100))
+    (is (= 16661667 r2)) (is (< n2 100))))
