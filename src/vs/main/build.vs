@@ -223,6 +223,22 @@
   [ctx dflt]
   (let [e (env ctx "VS_RUN_ENGINE")] (if (contains? #{"interp" "native"} e) e dflt)))
 
+(defn native-cheap?
+  "NATIVE FIRST WHEN THE BUILD IS CHEAP (Q7, John's ruling 2026-12-02; it reverses BUILD-CUTOVER §5b R3's default for
+   `vs run`): `<aot> --plan module` emits the module's C as its build would (kept: the build that follows does not emit
+   again) and counts the files the object cache lacks; true when the object is built already or at most
+   VS_NATIVE_FIRST_MISSES files (default 64) are left to compile. MEASURED before (docs/perf-research/INTERPRETER-TIER.md,
+   prim_rows: 2.4 MB of wasm, 563 C files): every object cached, the native build is 3.4 s against the interpreter's IR
+   3.8 s, and interpreted, rows 1-9 ran 18-152x slower than native until the whole-program build swapped in; a machine's
+   first native build (563 compiles, clang.wasm's one-time precompile) keeps the interpreter first. A plan that fails
+   (VS_AOT_NO_COMPILE, a build that failed earlier) is not cheap."
+  [ctx module]
+  (let [want (let [v (env ctx "VS_NATIVE_FIRST_MISSES")] (if (and v (re-matches #"[0-9]+" v)) (parse-long v) 64))
+        r (h/proc-run [(aot ctx) "--plan" module] {:out :capture :err :capture :in :null})
+        o (str/trim (or (:out r) ""))
+        m (re-matches #"([0-9]+) ([0-9]+)" o)]
+    (boolean (and (= 0 (:exit r)) (or (= o "built") (and m (<= (parse-long (second m)) want)))))))
+
 (defn program-argv
   "The argv that runs a linked program `module` with the loader options `opts` (`--dir` pairs, `--env`, `--names`) and
    the program's arguments: on the interpreter tier (BUILD-CUTOVER §5b R3) `<vs-interp> --promote N --wasm <module>

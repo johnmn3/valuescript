@@ -84,6 +84,8 @@
    ;; interpreter. MEASURED absent before (2026-11-24 11:00 AM ET): `VS_RUN_ENGINE=native vs run` ran vs-interp
    ;; (strace: the run's execve), the switch read by build.vs never reaching the front
    "VS_RUN_ENGINE" "VS_PROMOTE" "VS_INTERP"
+   ;; native first when the build is cheap (vs.main.build/native-cheap?, Q7): the most files left to compile
+   "VS_NATIVE_FIRST_MISSES"
    ;; group 5: the test runner
    "VS_FRONT" "VS_TEST_TIMEOUT" "VS_TEST_UP1_CMD" "VS_TEST_UP1_RECEIPT" "VS_TEST_EVAL_PARITY_CMD" "VS_REPL_ENGINE" "VS_BIN"
    ;; five the front read and this list did not carry, so they never reached it. MEASURED (2026-12-02 12:55 AM ET,

@@ -1197,8 +1197,42 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (exists(fin[i])) { objs[i] = xstrdup(fin[i]); hits++; }
     }
   }
-  note("vs-aot: %s: %d C files for " HOST ": %d from the object cache, %d to compile, %d at a time\n", CUR_MODULE, n, hits,
-          n - hits, jobs);
+  /* THE PACK'S OBJECTS (John 2026-12-07 7:53 AM ET: "It needs to stop putting entire system compiles on to end users like
+   * that. That's a regression."). A form's program is the whole system linked with the form (a -e entry's two modules:
+   * 528 and 1012 C files, MEASURED 2026-12-07 on the box at 4c3a4ad633; fib 25 and fib 27 share 527/528 and 1011/1012), so
+   * a user's first per-form build compiled every file of vs.core, the analyzer and the rest. The pack ships those files'
+   * objects under prebuilt/objects/<host>/, keyed by the text and the compile flags but not the compiler (its module.so
+   * files are host-cc builds already used by every recipe), and a miss here is looked up there. */
+  int packed = 0;
+  if (objcache) {
+    char pdir[4400], prhex[65], pline[300];
+    snprintf(pdir, sizeof pdir, "%s/prebuilt/objects/" HOST, aot_dir());
+    snprintf(pline, sizeof pline, "pack-objects-v1 %s %s", aot_opt(), GUARD);
+    sha_str(pline, prhex);
+    if (exists(pdir))
+      for (int i = 0; i < n; i++) {
+        char src[4600], key[65], po[4600];
+        if (objs[i]) continue;
+        snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+        if (!obj_key(src, hhex, prhex, key)) continue;
+        snprintf(po, sizeof po, "%s/%s.o", pdir, key);
+        if (exists(po)) { objs[i] = xstrdup(po); hits++; packed++; }
+      }
+  }
+  note("vs-aot: %s: %d C files for " HOST ": %d from the object cache (%d from the pack), %d to compile, %d at a time\n",
+       CUR_MODULE, n, hits, packed, n - hits, jobs);
+  /* VS_AOT_MAX_COMPILE: a cap on the files one build may compile (the -e tier-up sets it): a form's own files compile;
+   * a build that would compile more is a system compile, refused before any compiler starts (exit 69) */
+  {
+    const char *mc = getenv("VS_AOT_MAX_COMPILE");
+    long cap = mc && *mc ? strtol(mc, 0, 10) : 0;
+    if (cap > 0 && n - hits > cap) {
+      fprintf(stderr, "vs-aot: VS_AOT_MAX_COMPILE: %s needs %d C files compiled (cap %ld): a system compile; refusing\n",
+              CUR_MODULE, n - hits, cap);
+      rm_rf(tmpdir);
+      exit(69);
+    }
+  }
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
   for (;;) {
@@ -1414,6 +1448,37 @@ static int fetch_from_store_rel(const char *rel, const char *hostdir, const char
   if (exists(prebuilt) && fetch_one_store(prebuilt, rel, hostdir, obj)) return 1;
   return 0;
 }
+/* THE PLAN (Q7, native first when the build is cheap): what a --build of the module would compile, nothing compiled —
+ * "<to compile> <files>" on stdout, the files the object cache lacks and all of them, keyed as compile_native keys them
+ * (an unnamed build's module.h joins the key). The front (src/vs/main/build.vs native-cheap?) runs the program native
+ * first when few files are left to compile, else on the interpreter tier. */
+static void plan_print(const char *cdir, const char *objcache, int shared) {
+  char h[4500], hhex[65], rhex[65];
+  char **srcs;
+  int n, miss = 0;
+  snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+  if (!sha_file(h, hhex)) die(73, "plan: the ABI header", h);
+  if (shared) {
+    char mh[4500], mhex[65], both[200];
+    snprintf(mh, sizeof mh, "%s/module.h", cdir);
+    if (!sha_file(mh, mhex)) die(73, "plan: the module header", mh);
+    snprintf(both, sizeof both, "vsmod.h:%s\nmodule.h:%s\n", hhex, mhex);
+    sha_str(both, hhex);
+  }
+  recipe_hash(rhex);
+  srcs = list_c(cdir, &n);
+  for (int i = 0; i < n; i++) {
+    char src[4800], key[65], o[4400];
+    snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+    if (!obj_key(src, hhex, rhex, key)) die(73, "plan: read", src);
+    snprintf(o, sizeof o, "%s/%s.o", objcache, key);
+    if (!exists(o)) miss++;
+  }
+  printf("%d %d\n", miss, n);
+}
+/* build: 0 the object only when it is there, 1 built (or fetched) when it is not, 2 the plan (plan_print: the module's
+ * C emitted as --build emits it, then counted against the object cache; nothing compiled) — 2 returns 2 once it has
+ * printed the plan, 1 when the object is there already */
 static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512],
        names[4200], nhex[65], objcache[4300];
@@ -1473,13 +1538,15 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
       fprintf(stderr, "vs-aot: this module's build failed earlier (log %s); VS_AOT_RETRY=1 builds it again\n", failed);
       exit(72);
     }
-    note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
+    if (build == 2) note("vs-aot: emitting module %s %.12s (key %.12s) for its plan\n", CUR_MODULE, mhex, key);
+    else note("vs-aot: building module %s %.12s (key %.12s) ahead of time\n", CUR_MODULE, mhex, key);
     emit_c(wasm, named ? names : 0, cache, keydir, tid);
   }
   {
     char cdir[4300];
     snprintf(cdir, sizeof cdir, "%s/c", keydir);
     snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    if (build == 2) { plan_print(cdir, objcache, !named); return 2; }
     compile_native(cdir, hostdir, obj, objcache, !named);
   }
   return 1;
@@ -1528,7 +1595,7 @@ int main(int argc, char **argv) {
     }
   }
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --objects <module.wasm> | --built <module.wasm> | --plan <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
   }
@@ -1575,6 +1642,41 @@ int main(int argc, char **argv) {
     printf("%s\n", obj);
     return 0;
   }
+  if (!strcmp(argv[1], "--pack-objects")) { /* vs-aot --pack-objects <module.wasm> <dir>: the built module's objects copied
+                                              to <dir>/<pack key>.o (compile_native's pack lookup; build-and-pack's harvest
+                                              into prebuilt/objects/<host>). Nothing is compiled: a missing object fails. */
+    char keydir[4600], cdir[4700], cache[4096], objcache[4300], hhex[65], rhex[65], prhex[65], pline[300], h[4800], *sl;
+    char **srcs;
+    int n, copied = 0;
+    if (argc != 4) die(64, "usage", "vs-aot --pack-objects <module.wasm> <dir>");
+    if (!native_object(argv[2], obj, sizeof obj, 0)) die(73, "pack-objects: the module is not built", argv[2]);
+    snprintf(keydir, sizeof keydir, "%s", obj);
+    if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;
+    if ((sl = strrchr(keydir, '/')) != 0) *sl = 0;
+    snprintf(cdir, sizeof cdir, "%s/c", keydir);
+    snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+    if (!sha_file(h, hhex)) die(73, "pack-objects: the module's C is absent (a prebuilt or store module keeps none)", cdir);
+    recipe_hash(rhex);
+    snprintf(pline, sizeof pline, "pack-objects-v1 %s %s", aot_opt(), GUARD);
+    sha_str(pline, prhex);
+    cache_dir(cache, sizeof cache);
+    snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    mkdirs(argv[3]);
+    srcs = list_c(cdir, &n);
+    for (int i = 0; i < n; i++) {
+      char src[4800], key[65], pk[65], o[4400], d[4400];
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+      if (!obj_key(src, hhex, rhex, key) || !obj_key(src, hhex, prhex, pk)) die(73, "pack-objects: read", src);
+      snprintf(o, sizeof o, "%s/%s.o", objcache, key);
+      snprintf(d, sizeof d, "%s/%s.o", argv[3], pk);
+      if (exists(d)) continue;
+      if (!exists(o)) die(73, "pack-objects: not in the object cache", o);
+      if (!copy_file(o, d)) die(73, "pack-objects: copy", d);
+      copied++;
+    }
+    printf("%d of %d objects copied\n", copied, n);
+    return 0;
+  }
   if (!strcmp(argv[1], "--objects")) { /* the module's native objects, one path a line in link order (named builds:
                                          the object cache keeps each file's object) — what a linked program links,
                                          vs-load.c -DVS_LOAD_LINKED (docs/release/DISTRIBUTION.md) */
@@ -1601,6 +1703,11 @@ int main(int argc, char **argv) {
       if (!exists(o)) die(73, "objects: not in the object cache (an unnamed build keeps none)", o);
       printf("%s\n", o);
     }
+    return 0;
+  }
+  if (!strcmp(argv[1], "--plan")) { /* Q7: "built" when the object is there, else "<to compile> <files>" (plan_print) */
+    if (argc != 3) die(64, "usage", "vs-aot --plan <module.wasm>");
+    if (native_object(argv[2], obj, sizeof obj, 2) == 1) printf("built\n");
     return 0;
   }
   if (!strcmp(argv[1], "--built")) { /* the native object when it is built already (exit 0, its path printed), else

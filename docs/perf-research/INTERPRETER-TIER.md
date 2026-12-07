@@ -95,3 +95,34 @@ machine whose cache has never built this toolchain's objects, and for seconds.
 
 None of this moves the scoreboard: its rows are measured warm (one untimed prime per engine). It is first-run
 latency, which the scoreboard does not see — and which is what a user meets first.
+
+## 6. Q7 built: native first when the build is cheap (design A)
+
+1brc lane, 2026-12-06, the box (8-core Xeon, load 15-30 from parallel landings, so walls are long; the per-row ns are
+the guest's own). Receipts: `bazel-grok/1brc` UPDATES.md, Q7 entry.
+
+**What `vs run` does now.**
+
+- **More than one worker (the default, a worker a core):** `mesh-run`. vs-embed-native builds the threads module's
+  native object before the program's first instruction, so a cold run is native from row 1. This was already true on
+  main c2b4803b580; E1 above predates it (or ran one worker).
+- **One worker (`VS_MAX_THREADS=1`, a one-CPU machine):** `run-module-exec` asks `vs-aot --plan <module>`. The plan
+  emits the module's C the way `--build` does, keeps it so the build does not emit it again, and prints
+  `<to compile> <files>` against the object cache (`built` when the object is already there). At most
+  `VS_NATIVE_FIRST_MISSES` files left (default 64): build, then run native. Otherwise the interpreter tier with
+  promotion runs as before. `VS_RUN_ENGINE` still forces either tier.
+
+**Measured, `bin/vs run test/perf/scoreboard/prim_rows.clj 100000` (ns per operation, median):**
+
+| run | long-add | double-add | defn-call-long | hof-call | wall |
+|---|---|---|---|---|---|
+| fresh clone of main, fresh cache, default workers (mesh), process 1 | 0.566 | 0.565 | 0.550 | 0.536 | 541.6 s |
+| same, process 2 | 0.509 | 0.552 | 0.606 | 0.509 | 90.0 s |
+| fresh clone of main, one worker, interpreter first (old default), process 1 | 59.7 | 51.5 | 26.7 | 25.6 | 554.4 s |
+| fresh clone of main, one worker, `VS_RUN_ENGINE=native`, process 1 | 0.342 | 0.508 | 0.508 | 0.509 | 513.4 s |
+| Q7 tree, one worker, a NEW program on a warm object cache (plan: 1 of 563 to compile), process 1 | 0.343 | 0.509 | 0.508 | 0.508 | build 11 s (emit 7.6 + compile 1.4 + link 0.7) |
+
+Most of a fresh clone's wall is the front's compile of the program (21 s to 374 s in the one-worker native run, under
+load). Next is the first native build in a fresh cache: clang.wasm's one-time precompile plus 563 compiles, 73-100 s.
+Neither cost is the interpreter's. The interpreter-first run spent 554 s for rows 1-8 at 26-60 ns, where native runs
+them at 0.34-1.8 ns.
