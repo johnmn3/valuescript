@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/esc-zh-shadowed?
+source src/vs/analyzer.vs
+span sha256:a021e4f9320960521515fc3828714c7b2e123de2e79b9870299734e9d134513e 709
+module fn fn.wasm sha256:69063fd0341076bdb912f0aad940811d6dd1832ca8e3b1ec93ea4ae3bf3da93c 8885 kind=1
+leaf fn 0 "conj"
+leaf fn 1 "vs.analyzer-scope/sc-lookup"
+leaf fn 2 "assoc"
+leaf fn 3 "dissoc"
+leaf fn 4 "disj"
+leaf fn 5 "update"
+leaf fn 6 "assoc-in"
+leaf fn 7 "update-in"
+leaf fn 8 "get"
+leaf fn 9 "count"
+leaf fn 10 "nth"
+leaf fn 11 "reduce"
+leaf fn 12 "reduce-kv"
+leaf fn 13 "cond"
+leaf fn 14 "if-let"
+leaf fn 15 "if-some"
+leaf fn 16 "transient"
+leaf fn 17 "persistent!"
+leaf fn 18 "vector?"
+leaf fn 19 "conj!"
+leaf fn 20 "assoc!"
+leaf fn 21 "dissoc!"
+leaf fn 22 "disj!"
+inline vs.analyzer/local-head?
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

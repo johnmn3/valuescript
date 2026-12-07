@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ua-names-has?
+source src/vs/analyzer.vs
+span sha256:9098bb708683c7268e74d73731efc292e4a57b53b414f6302b2b5bdcad0c8ed8 143
+module fn fn.wasm sha256:d6e42e74c31fa900ae75bd4ab0e9379d05f1ecdc1c2fc9bfe1e8632687647bf4 697 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ua-tuple
+source src/vs/analyzer.vs
+span sha256:bb096364b749a966c12dc6444f4cee8d73d76ce6bbc5239b468f3e364c617d5d 245
+module fn fn.wasm sha256:d1d6617858a853e5fe70155fbb6241cff46b187b28c7da9d09aaeee1a7604521 1018 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+inline vs.analyzer/ua-sym
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

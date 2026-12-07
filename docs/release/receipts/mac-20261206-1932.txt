@@ -1,0 +1,31 @@
+== host
+Darwin Mac 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:39:29 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T8142 arm64
+ec73c4cc1749e095a8501673639eb159e8c81c87
+Sun Dec  6 19:32:28 EST 2026
+== upgrade (engine pack, then records)
+vs: using the pinned darwin-aarch64 prebuilt engine
+release-store pull: 1 blobs copied from r8-artifacts/records-image into /Users/john/.cache/vs/release/store
+RELEASE hydrate: none -> 0.9.4 · layout 82f1a6e0e53a5e02-82f1a6e0e53a5e02 · caps re-verified 0 records · fetch 722 ms · verify 3827 ms · layout 20374 ms
+vs 0.0.1
+
+real	0m39.231s
+user	0m15.700s
+sys	0m13.619s
+== hydrate
+release-store pull: 0 blobs copied from r8-artifacts/records-image into /Users/john/.cache/vs/release/store
+RELEASE hydrate: 0.9.4 -> 0.9.4 · layout 82f1a6e0e53a5e02-82f1a6e0e53a5e02 · caps re-verified 0 records · fetch 435 ms · verify 3865 ms · layout 19 ms
+
+real	0m9.972s
+user	0m9.253s
+sys	0m0.187s
+== status
+RELEASE status: 0.9.4 installed (current)
+== check
+RELEASE-CHECK: OK 0.9.4 · base 82f1a6e0e53a5e02 · chain 0 · caps libraries 175
+== run
+3
+vs: -e: building this commit's fast evaluator in the background (log: /Users/john/.cache/vs/run-e-snap/21351cddf029384be9933bdde0786a0d1d0ce0164655e5b0d8e24e62ae2aca75/log); new expressions get fast once it finishes
+
+real	0m0.716s
+user	0m0.173s
+sys	0m0.027s

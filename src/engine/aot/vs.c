@@ -1459,6 +1459,7 @@ static int eval_any_run(int argc, char **argv, const char *self_aot) {
   long workers;
   const char *x;
   if (!self_aot || !*self_aot || eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return -1;
+  if ((x = getenv("VS_E_ANY")) && !strcmp(x, "0")) return -1;   /* THE -e TIER-UP's compile (tier_kick) */
   if (((x = getenv("VS_REPL")) && !strcmp(x, "1")) || strstr(argv[2], ":vs/repl") || strstr(argv[2], "exit")) return -1;
   snprintf(wasm, sizeof wasm, "%s/prebuilt/eval-any/eval-any.wasm", self_aot);
   if (!exists(wasm)) return -1;
@@ -1715,6 +1716,89 @@ static void snap_kick(int argc, char **argv, const char *head, const char *self_
   unlink(lp);
   rmdir(lock);
   _exit(ok ? 0 : 1);
+}
+
+/* THE -e TIER-UP (John 7:40 PM ET 2026-12-06, his M5: a `defn-` fib over `bin/vs -e`, 2.05 s at fib 25 and 5.30 s at
+ * fib 27 every run, 8.3 us a call, against bb's 38 ns; 7:51 PM ET: "probably interpreted, erroneously"). The snapshot
+ * (snap_run, 6843e7dea4) and the packed eval-any (eval_any_run, e4876adf22) are the REPL's closure interpreter
+ * (vs.repl.eval): they answer an unseen form in milliseconds, and once either stands the compiled route — the front's
+ * per-form compile that keeps THE -e ENTRY (prog.threads.wasm, native) — is never reached for a form they answer, so
+ * no entry is ever kept and a heavy form stays interpreted on every run. MEASURED (box, linux-x86_64, 9ccf823ab5,
+ * load ~10): the interpreter 0.38 / 0.94 / 2.37 s at fib 20 / 22 / 24, ~15 us a call; the compiled entry 0.04-0.11 s
+ * at fib 25 and 27, ~45 ns a call. A form the interpreter answered (exit 0) in VS_E_TIER_MS or more (default 200;
+ * VS_E_TIER=0 off) has its entry built here in the background, once per commit: this launcher again, with the
+ * interpreters off (VS_E_SNAP=0, VS_E_ANY=0), takes the compiled route, and the embedder's VS_MESH_PRECOMPILE_ONLY
+ * builds the module's native object and exits without running the form (its effects happen once, in the answer
+ * already given). The next run of the form is the entry's (eval_fast / eval_commit, before any interpreter).
+ *   <cache home>/vs/run-e-tier/<the -e slot's key>/  log, commit (`<sha>` written when the build ends; not retried) */
+static double tier_now_ms(void) {
+  struct timespec t;
+  clock_gettime(CLOCK_MONOTONIC, &t);
+  return (double) t.tv_sec * 1e3 + (double) t.tv_nsec / 1e6;
+}
+static void tier_kick(int argc, char **argv, const char *head, const char *self_aot, double ms) {
+  char slot[PATH_MAX + 128], dir[PATH_MAX + 192], f[PATH_MAX + 224], c[96], lock[PATH_MAX + 224], self[PATH_MAX + 32];
+  int dd;
+  long workers;
+  const char *x = getenv("VS_E_TIER"), *t = getenv("VS_E_TIER_MS");
+  double lim = t && *t ? atof(t) : 200.0;
+  if ((x && !strcmp(x, "0")) || !*head || !self_aot || !*self_aot || ms < lim) return;
+  if (eval_slot(argc, argv, slot, sizeof slot, &dd, &workers) < 0 || dd != argc) return;
+  const char *k = strrchr(slot, '/');
+  if (!k) return;
+  snprintf(dir, sizeof dir, "%.*s/run-e-tier%s", (int) (k - slot - 6), slot, k);   /* <home>/vs/run-e/<k> -> <home>/vs/run-e-tier/<k> */
+  snprintf(f, sizeof f, "%s/commit", dir);
+  if (read_line(f, c, sizeof c) && !strncmp(c, head, 40)) return;   /* built, or tried, at this commit */
+  if (!tree_clean_now()) return;   /* the compiled route keeps a certified entry only for a clean tree */
+  snprintf(self, sizeof self, "%s/out/vs", self_aot);
+  if (!exists(self)) return;
+  mkdirs(dir);
+  snprintf(lock, sizeof lock, "%s/building", dir);
+  if (mkdir(lock, 0755) != 0) {
+    struct stat lst;
+    if (stat(lock, &lst) == 0 && time(0) - lst.st_mtime < 1800) return;   /* one build at a time; a stale lock is taken */
+    rmdir(lock);
+    if (mkdir(lock, 0755) != 0) return;
+  }
+  fflush(stdout);
+  fflush(stderr);
+  pid_t pid = fork();
+  if (pid < 0) { rmdir(lock); return; }
+  if (pid > 0) {
+    int st;
+    while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+    fprintf(stderr, "vs: -e: this form ran interpreted (%.0f ms); compiling it in the background (log: %s/log) — its next run is native\n", ms, dir);
+    return;
+  }
+  setsid();
+  pid_t g = fork();
+  if (g != 0) _exit(g < 0 ? 1 : 0);
+  if (nice(10) < 0) {}
+  snprintf(f, sizeof f, "%s/log", dir);
+  int log = open(f, O_WRONLY | O_CREAT | O_TRUNC, 0644), nul = open("/dev/null", O_RDWR);
+  if (log < 0 || nul < 0) _exit(1);
+  dup2(nul, 0);
+  dup2(log, 1);
+  dup2(log, 2);
+  for (int i = 3; i < 1024; i++) if (i != log) close(i);
+  dprintf(log, "vs -e tier-up for %s, tree %s, cwd %s, interpreted %.0f ms\n", head, ROOT, CWD, ms);
+  setenv("VS_E_SNAP", "0", 1);
+  setenv("VS_E_ANY", "0", 1);
+  setenv("VS_E_TIER", "0", 1);
+  setenv("VS_MESH_PRECOMPILE_ONLY", "1", 1);
+  unsetenv("VS_E_FORM");
+  unsetenv("VS_FRONT");
+  pid_t b;
+  int st = -1;
+  double t0 = tier_now_ms();
+  if (posix_spawn(&b, self, 0, 0, argv, environ) == 0) { while (waitpid(b, &st, 0) < 0 && errno == EINTR) {} }
+  int rc = st >= 0 && WIFEXITED(st) ? WEXITSTATUS(st) : -1;
+  dprintf(log, "compiled route exit %d in %.0f ms\n", rc, tier_now_ms() - t0);
+  snprintf(f, sizeof f, "%s/commit", dir);
+  snprintf(c, sizeof c, "%s%s\n", head, rc == 0 ? "" : " failed");
+  put_file(f, c);
+  rmdir(lock);
+  _exit(rc == 0 ? 0 : 1);
 }
 
 /* THE REPL SNAPSHOT (John 2026-12-02: "Starting the repl is still super slow"; sub-1 ms start from the raw C launcher,
@@ -1995,8 +2079,31 @@ int main(int argc, char **argv) {
       if (*head) snap_kick(argc, argv, head, self_aot);
       return erc;
     }
-    if ((erc = snap_run(argc, argv, head, self_aot)) >= 0) return erc;
+    /* THE -e TIER-UP's entry (and any entry the cached front kept): its env names the tree's cached front
+     * (<cache>/front/<tree>/front.wasm), not the seed, so the seed's test above misses it — and the interpreters below
+     * answered first, so a form compiled for this commit still ran interpreted (MEASURED 2026-12-06, the box: the
+     * tier-up's certified entry stood and fib 24 ran 2.4 s interpreted, every run). This commit's entry, certified,
+     * is run here, before any interpreter — eval_fast's law: this commit's entry by a stat a file; an earlier commit's
+     * adopted only when its sources hash the same and the tree is clean (so a pull keeps a compiled form compiled). */
+    if (!front || !*front) {
+      char cf[PATH_MAX * 2 + 64], rr[PATH_MAX];
+      cache_root(cache, sizeof cache);
+      if (*head && realpath(ROOT, rr)) {
+        for (char *c = rr; *c; c++) if (*c == '/') *c = '%';
+        snprintf(cf, sizeof cf, "%s/front/%s/front.wasm", cache, rr);
+        if (exists(cf) && (erc = eval_fast(cf, argc, argv, head, 1)) >= 0) {
+          snap_kick(argc, argv, head, self_aot);
+          return erc;
+        }
+      }
+    }
+    double te = tier_now_ms();
+    if ((erc = snap_run(argc, argv, head, self_aot)) >= 0) {
+      if (erc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
+      return erc;
+    }
     if ((erc = eval_any_run(argc, argv, self_aot)) >= 0) {
+      if (erc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te);
       if (*head) snap_kick(argc, argv, head, self_aot);
       return erc;
     }
@@ -2036,7 +2143,8 @@ int main(int argc, char **argv) {
       if (rc >= 0) return rc;
 #endif
 #ifndef _WIN32
-      if ((rc = snap_run(argc, argv, head, self_aot)) >= 0) return rc;   /* THE -e SNAPSHOT: an unseen form, this commit's image */
+      { double te = tier_now_ms();   /* THE -e SNAPSHOT: an unseen form, this commit's image; a heavy one tiers up */
+        if ((rc = snap_run(argc, argv, head, self_aot)) >= 0) { if (rc == 0) tier_kick(argc, argv, head, self_aot, tier_now_ms() - te); return rc; } }
 #endif
       clean = 1;
     }

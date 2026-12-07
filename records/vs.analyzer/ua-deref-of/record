@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ua-deref-of
+source src/vs/analyzer.vs
+span sha256:b601e98d9cc6b67af24e69a82baa9f8e561caa4e7e189d859dd571ea9cd7bd60 390
+module fn fn.wasm sha256:ae1cf5e64025fe486b5e82b92cb8b748b411d7a67da8c60b77fd21c7a2bc36c9 2120 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "deref"
+leaf fn 4 "clojure.core"
+leaf fn 5 "js-length"
+inline vs.analyzer/ua-tracked
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

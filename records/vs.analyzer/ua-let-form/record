@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/ua-let-form
+source src/vs/analyzer.vs
+span sha256:7b3a973acac9db55e42a6cbcb645e8b77e989684e7711d302c6d0365618fa820 212
+module fn fn.wasm sha256:731c38c6a8d981c644f3a7e5e188a049498402e65921432c0964c64ded22efc8 565 kind=1
+leaf fn 0 "vs.analyzer/esc-sra-let"
+leaf fn 1 "vs.analyzer/ua-let-form1"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

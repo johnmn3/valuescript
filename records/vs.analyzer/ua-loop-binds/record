@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ua-loop-binds
+source src/vs/analyzer.vs
+span sha256:365815e05063c71b3d80c30e7f1cb647bae2502afd8b42a5e9f24db9660099c3 259
+module fn fn.wasm sha256:bacf1efcf7358059d13f094320c97a6544c30c601f9e2d4ce630c69150d1009d 837 kind=1
+leaf fn 0 "js-length"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+inline vs.analyzer/ua-sym
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

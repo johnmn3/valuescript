@@ -25,9 +25,13 @@ Non-form edits (comments, docstrings, single tokens) may be plain
 text edits; if they change a file's layout, the format pass still
 runs.
 
+## Where work lands: main
+
+**Landed means on `main`** (John, 2026-12-07 1:30 AM ET: "Get things on main so I'm no longer fucking with branches. That's what we mean by landed"). Work starts from `main`; a finished change is pushed to `main` as a normal fast-forward (fetch and merge `origin/main` first; TIER1 GREEN; never force, never `--no-verify`, no PRs), and engine packs and pins travel with any change to the source key in that same push.
+
 ## Shipping a records change: the release (deltas)
 
-A records change ships as a **delta** over the pinned records release. The flow is: merge → `bin/vs hydrate` → edit
+A records change ships as a **delta** over the pinned records release (base **0.9.5**; deltas 0.9.5.1, 0.9.5.2, …). The flow is: merge → `bin/vs hydrate` → edit
 and harvest → `bin/vs release cut <library>` → `bin/vs release push` → TIER1 → commit `release/RELEASE.edn` with the
 records → push. Upgrades are explicit (`bin/vs upgrade`). A cut refused for caps, or because the tree is behind
 another delta, is fixed at its cause (merge and rebuild, or a reviewed caps edit), never worked around. Refreezes are

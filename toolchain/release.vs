@@ -16,7 +16,11 @@
      cut <tree> <store> <library>     the delta the tree implies: every records/** entry that differs from base + chain,
                                       each row's basis the delta that last touched its record (the swarm's verb)
      refreeze <tree> <store>          base + chain folded, re-proven, put; RELEASE.edn moves to a.b.(c+1) with an empty
-                                      chain and its :refrozen row
+                                      chain and its :refrozen row (the three phases below, in one process)
+     refreeze-put <tree> <store>      phase 1: the refrozen jar put; prints RELEASE refreeze-put <sha> <bytes> <checked>
+     refreeze-again <tree> <store> <sha>   phase 2: a second refreeze, byte-identical to <sha> or refused
+     refreeze-commit <tree> <store> <sha>  phase 3: <sha> is base + chain entry for entry; RELEASE.edn written
+                                      (bin/vs release refreeze runs the three phases as three processes: one image each)
      hydrate <tree> <store> <cache>   fetch the manifest's jars into <cache>/cas (sha-verified), re-verify the release
                                       (chain, caps, recomputed verdicts, silent caps moves against <cache>/installed.edn),
                                       lay out <cache>/layout/<base16>-<head16>, then move <cache>/current (tmp + rename)
@@ -199,15 +203,24 @@
 
 (defn- chain-of [store m] (mapv (fn [r] (rel/load-delta (store-fetch store (:sha256 r)))) (:chain m)))
 
+(defn- def-dir
+  "the definition directory an entry belongs to: records/<ns>/<def> (a built/ stamp, records/<ns>/<def>/built/<stamp>,
+   belongs to its definition, not to a directory of its own)"
+  [k]
+  (let [ps (str/split k #"/")]
+    (if (>= (count ps) 4) (str/join "/" (take 3 ps)) (subs k 0 (str/last-index-of k "/")))))
+
 (defn- delta-from-tree
   "the delta an agent's tree implies: every records/** entry whose bytes differ from (or are absent in) base + chain,
-   one row per entry `<entry> <kind> <record-name> <basis>`, the basis being the sha16 of the delta that last touched
-   the record (\"base\" when none) — so a parallel cut that raced this one is refused at the chain check, not merged"
+   and every entry of base + chain the tree no longer has (a `del` row: a harvest renames built/ stamps), one row per
+   entry `<entry> <kind> <record-name> <basis>`, the basis being the sha16 of the delta that last touched the record
+   (\"base\" when none) — so a parallel cut that raced this one is refused at the chain check, not merged"
   [tree base base-ents prior]
   (let [cur (rel/fold base-ents prior)
         last-touch (rel/check-chain base prior)
         mine (tree-entries tree "records")
         changed (into {} (filter (fn [[k bs]] (not= bs (get cur k))) mine))
+        gone (sort (filter (fn [k] (and (str/starts-with? k "records/") (not (contains? mine k)))) (keys cur)))
         ;; a tree behind the chain (another agent's delta landed after this tree's records were built) would revert it:
         ;; an entry whose bytes are an older version in base + chain is refused, naming the delta that superseded it
         _ (doseq [[k bs] changed]
@@ -218,16 +231,20 @@
                     (throw (ex-info (str "REFUSED: " k " in this tree is the version before delta " (rel/sha16 (:sha d))
                                          " — the tree is behind the release; merge and rebuild, then cut") {})))
                   (recur (rest vs) (or older (and (some? b) (= b bs))))))))
-        ;; an entry's record directory is records/<ns>/<name> — a built/ stamp sits one level below it
-        rec-dir (fn [k] (str/join "/" (take 3 (str/split k #"/"))))
-        dirs (distinct (map rec-dir (keys changed)))
+        ;; … and a deletion of an entry a delta wrote is refused when the tree shows none of that delta's writes (it never
+        ;; had the entry: it is behind, not deleting)
+        saw? (fn [d] (some (fn [[e bs]] (and (not (str/starts-with? e "META-INF/")) (= (get mine e) bs))) (:ents d)))
+        _ (doseq [k gone]
+            (let [w (last (filter (fn [d] (contains? (:ents d) k)) prior))]
+              (when (and w (not (saw? w)))
+                (throw (ex-info (str "REFUSED: " k " was written by delta " (rel/sha16 (:sha w)) " and this tree has none of"
+                                     " that delta's records — the tree is behind the release; merge and rebuild, then cut") {})))))
         name-of (fn [d] (or (rel/record-name (or (get mine (str d "/record")) (get cur (str d "/record")) ""))
                             (throw (ex-info (str "REFUSED: " d " has no record file naming it") {}))))
-        rows (vec (for [k (sort (keys changed))]
-                    (let [d (rec-dir k) nm (name-of d)]
-                      [k "fn" nm (get last-touch nm "base")])))]
-    (when (empty? changed) (throw (ex-info "REFUSED: no records differ from the pinned release (nothing to cut)" {})))
-    {:rows rows :ents changed :dirs dirs}))
+        row (fn [k kind] (let [nm (name-of (def-dir k))] [k kind nm (get last-touch nm "base")]))
+        rows (vec (concat (for [k (sort (keys changed))] (row k "fn")) (for [k gone] (row k "del"))))]
+    (when (empty? rows) (throw (ex-info "REFUSED: no records differ from the pinned release (nothing to cut)" {})))
+    {:rows rows :ents changed}))
 
 (defn- delta! [tree store library rows-file pairs]
   (let [m (rel/check-manifest (or (read-manifest tree) (throw (ex-info "REFUSED: no RELEASE.edn (cut a base first)" {}))))
@@ -271,7 +288,7 @@
             prior (chain-of store m)
             parent (if (seq prior) (:sha (last prior)) base)
             rows (vec (get groups lib))
-            ents (into {} (map (fn [[e _ _ _]] [e (get (:ents ft) e)]) rows))
+            ents (into {} (keep (fn [[e _ _ _]] (when-let [b (get (:ents ft) e)] [e b])) rows))   ; a "del" row carries no bytes
             bs (rel/cut-delta {:base base :parent parent :library lib :owner-grants #{} :base-ents base-ents :prior prior
                                :bundle bundle :ents ents :rows rows})
             d (rel/load-delta bs)
@@ -285,27 +302,64 @@
                       (count (:touches (:im d))) " · caps checked " (get-in d [:im :cap-verdict :checked])))))
     0))
 
-(defn- refreeze! [tree store]
+;; THE REFREEZE IN THREE PHASES, each holding one image (MEASURED 2026-12-06, the 0.9.4 + 0.9.4.1 refreeze of 19,096
+;; records: the one-process verb held base, base entries, the first refreeze's jar and verdict, a second refreeze, the
+;; jar's entries, a second fold and two stripped copies at once — rc 134 "no memory left in the slab, building a map" on
+;; wasmtime (847 s) and on vs-aot (556 s, RSS 2,057,608 kB, the 2 GiB ceiling); both runs had put the same first jar,
+;; 503c5facaf94d0e8, and died after it). Each phase reads its inputs itself and returns only shas and counts, so its
+;; image is the scope's to toss; bin/vs runs each phase as its own process (its own slab), `refreeze` runs the three in
+;; one for a small image.
+(defn- refreeze-inputs [tree store]
   (let [m (rel/check-manifest (read-manifest tree))
         bundle (rel/check-bundle! (read-bundle tree))
-        base (get-in m [:base :sha256])
-        base-ents (rel/entries (store-fetch store base))
-        ds (chain-of store m)
+        base (get-in m [:base :sha256])]
+    {:m m :bundle bundle :base base :base-ents (rel/entries (store-fetch store base)) :ds (chain-of store m)}))
+
+(defn- refreeze-put!
+  "phase 1: base + chain folded, re-proven whole, put; prints `RELEASE refreeze-put <sha> <bytes> <checked>`"
+  [tree store]
+  (let [{:keys [bundle base base-ents ds]} (refreeze-inputs tree store)
         r (rel/refreeze base-ents base ds bundle)
-        h (store-put! store (:bytes r))
+        h (store-put! store (:bytes r))]
+    (println (str "RELEASE refreeze-put " h " " (count (:bytes r)) " " (:checked (:verdict r))))
+    h))
+
+(defn- refreeze-again!
+  "phase 2: the same refreeze again, its sha against phase 1's (byte-reproducible)"
+  [tree store h]
+  (let [{:keys [bundle base base-ents ds]} (refreeze-inputs tree store)
         again (sha/hex (:bytes (rel/refreeze base-ents base ds bundle)))]
     (when-not (= h again) (throw (ex-info (str "REFUSED: two refreezes differ (" (rel/sha16 h) " / " (rel/sha16 again) ")") {})))
-    (when-not (rel/same-image? (rel/entries (:bytes r)) (rel/fold base-ents ds))
+    (println (str "RELEASE refreeze-again " (rel/sha16 h) " reproducible"))
+    0))
+
+(defn- refreeze-commit!
+  "phase 3: the put jar (sha-verified from the store) is base + chain entry for entry; RELEASE.edn moves to a.b.(c+1)
+   with its :cap-verdict read from the jar's own caps.edn"
+  [tree store h]
+  (let [{:keys [m bundle base-ents ds]} (refreeze-inputs tree store)
+        bs (store-fetch store h)
+        ents (rel/entries bs)]
+    (when-not (rel/same-image? ents (rel/fold base-ents ds))
       (throw (ex-info "REFUSED: the refrozen jar is not base + chain" {})))
-    (let [v (rel/next-refreeze-version (get-in m [:base :version]))
-          m2 (with-caps {:version v :base {:version v :sha256 h :bytes (count (:bytes r))
-                                           :cap-verdict {:ok true :checked (:checked (:verdict r))}
-                                           :refrozen {:from base :from-version (:version m) :deltas (mapv :sha ds)}}
+    (let [im (rel/jar-image ents)
+          checked (get-in im [:cap-verdict :checked])
+          v (rel/next-refreeze-version (get-in m [:base :version]))
+          m2 (with-caps {:version v :base {:version v :sha256 h :bytes (count bs)
+                                           :cap-verdict {:ok true :checked checked}
+                                           :refrozen {:from (get-in m [:base :sha256]) :from-version (:version m) :deltas (mapv :sha ds)}}
                          :chain [] :cap-changes (:cap-changes m)} bundle)]
+      (when-not (and (get-in im [:cap-verdict :ok]) (number? checked))
+        (throw (ex-info (str "REFUSED: jar " (rel/sha16 h) " carries no cap verdict") {})))
       (write-manifest! tree m2)
       (println (str "RELEASE refreeze " (:version m) " -> " v ": " (rel/sha16 h) " · byte-identical to base + " (count ds)
-                    " deltas · reproducible · caps checked " (:checked (:verdict r))))
+                    " deltas · reproducible · caps checked " checked))
       0)))
+
+(defn- refreeze! [tree store]
+  (let [h (refreeze-put! tree store)]
+    (refreeze-again! tree store h)
+    (refreeze-commit! tree store h)))
 
 (defn- hydrate! [tree store cache]
   (let [t0 (now)
@@ -357,6 +411,9 @@
       (and (= v "cut") (= 3 (count r))) (delta! (r 0) (r 1) (r 2) nil [])
       (and (= v "cut-each") (= 2 (count r))) (apply cut-each! r)
       (and (= v "refreeze") (= 2 (count r))) (apply refreeze! r)
+      (and (= v "refreeze-put") (= 2 (count r))) (do (apply refreeze-put! r) 0)
+      (and (= v "refreeze-again") (= 3 (count r))) (apply refreeze-again! r)
+      (and (= v "refreeze-commit") (= 3 (count r))) (apply refreeze-commit! r)
       (and (= v "hydrate") (= 3 (count r))) (apply hydrate! r)
       (and (= v "status") (= 2 (count r))) (apply status! r)
       :else (do (println "usage: release census|check|put|base|delta|refreeze|hydrate|status … (see the ns doc)") 2))))

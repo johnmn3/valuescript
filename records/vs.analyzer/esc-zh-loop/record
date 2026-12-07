@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/esc-zh-loop
+source src/vs/analyzer.vs
+span sha256:31f713d44dab2544e989bf44a77643906dd5cc0fd65feb2c7c51a10a3f742d5e 722
+module fn fn.wasm sha256:3fef2c37f556067d563bb0b4b8aaa087ec113f2332cf34481cb4dce4cd6c8689 2195 kind=1
+leaf fn 0 "vs.analyzer/zh-on?"
+leaf fn 1 "js-length"
+leaf fn 2 "vs.analyzer/esc-zh-shadowed?"
+leaf fn 3 "vs.analyzer/zh-helpers"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.analyzer/zh-caps-emitted"
+leaf fn 7 "vs.analyzer/zh-n"
+leaf fn 8 "vs.analyzer/zh-site-vars"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/zh-loop-site"
+leaf fn 14 "form-count"
+leaf fn 15 "values-equal"
+leaf fn 16 "reset!"
+layout value
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
