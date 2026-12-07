@@ -1,0 +1,522 @@
+KEY-AUDIT receipt — Agent C, 2026-12-07 (ET). Host: Agent C's cloud container, 4 cores; base origin/main 8062c6b678 key dcc1e17d29594d57.
+Doc: docs/KEY-AUDIT.md. Clone deepened with git fetch --shallow-since=2026-12-01 origin main.
+
+== 1. print-sources sweep (bin/vs compile --print-sources <prog>, native front, XDG_CACHE_HOME fresh; ~3:55 PM ET)
+--- attach-sourcemap: 7 sources; in eve-closure: 
+    src/vs/toolchain/wasm.vs
+    src/vs/toolchain/bytes.vs
+    src/vs/toolchain/sourcemap.vs
+    src/vs/toolchain/sha256.vs
+    src/vs/toolchain/records.vs
+    src/vs/file.vs
+    toolchain/attach-sourcemap.vs
+--- eval-any: 9 sources; in eve-closure: src/vs/interop.vs 
+    src/vs/main/fs.vs
+    src/vs/main/read.vs
+    src/vs/interop.vs
+    src/vs/repl/vocab.vs
+    src/vs/repl/eval.vs
+    src/vs/repl/print.vs
+    src/vs/repl/read.vs
+    src/vs/repl/session.vs
+    toolchain/eval-any.vs
+--- eval-snap: 3 sources; in eve-closure: 
+    src/vs/toolchain/bytes.vs
+    src/vs/toolchain/wasm.vs
+    toolchain/eval-snap.vs
+--- attach-names: 5 sources; in eve-closure: 
+    src/vs/toolchain/wasm.vs
+    src/vs/toolchain/symtab.vs
+    src/vs/toolchain/bytes.vs
+    src/vs/file.vs
+    toolchain/attach-names.vs
+--- detranspile: 6 sources; in eve-closure: 
+    src/vs/toolchain/wasm.vs
+    src/vs/toolchain/bytes.vs
+    src/vs/toolchain/symtab.vs
+    src/vs/toolchain/sourcemap.vs
+    src/vs/file.vs
+    toolchain/detranspile.vs
+--- detranspile-wasm: 5 sources; in eve-closure: 
+    src/vs/wasm/types.vs
+    src/vs/wasm/parse.vs
+    src/vs/toolchain/bytes.vs
+    src/vs/file.vs
+    toolchain/detranspile-wasm.vs
+--- dwarf: 5 sources; in eve-closure: 
+    src/vs/toolchain/wasm.vs
+    src/vs/toolchain/bytes.vs
+    src/vs/toolchain/sourcemap.vs
+    src/vs/file.vs
+    toolchain/dwarf.vs
+--- dist: 15 sources; in eve-closure: 
+    src/vs/cljs/json.vs
+    src/vs/cap.vs
+    src/vs/host/err.vs
+    src/vs/host/lower.vs
+    src/vs/host/frame.vs
+    src/vs/host/wasi.vs
+    src/vs/host/roots.vs
+    src/vs/host.vs
+    src/vs/toolchain/bytes.vs
+    src/vs/toolchain/sha256.vs
+    src/vs/toolchain/wasm.vs
+    src/vs/toolchain/build_proof.vs
+    src/vs/toolchain/build_model.vs
+    src/vs/toolchain/build_jar.vs
+    toolchain/dist.vs
+--- vs-build: 17 sources; in eve-closure: 
+    src/vs/toolchain/bytes.vs
+    src/vs/toolchain/text.vs
+    src/vs/file.vs
+    src/vs/toolchain/mintplan.vs
+    src/vs/toolchain/sha256.vs
+    src/vs/toolchain/wasm.vs
+    src/vs/toolchain/records.vs
+    src/vs/cljs/json.vs
+    src/vs/cap.vs
+    src/vs/host/err.vs
+    src/vs/host/lower.vs
+    src/vs/host/frame.vs
+    src/vs/host/wasi.vs
+    src/vs/host/roots.vs
+    src/vs/host.vs
+    src/vs/main/help.vs
+    toolchain/vs-build.vs
+--- repl: 9 sources; in eve-closure: src/vs/interop.vs 
+    src/vs/term/io.vs
+    src/vs/term/lineedit.vs
+    src/vs/interop.vs
+    src/vs/repl/vocab.vs
+    src/vs/repl/eval.vs
+    src/vs/repl/print.vs
+    src/vs/repl/read.vs
+    src/vs/repl/session.vs
+    src/repl/repl.vs
+--- host: 10 sources; in eve-closure: src/vs/base/net/bytes.vs 
+    src/vs/cljs/json.vs
+    src/vs/cap.vs
+    src/vs/host/err.vs
+    src/vs/host/lower.vs
+    src/vs/host/frame.vs
+    src/vs/host/wasi.vs
+    src/vs/host/roots.vs
+    src/vs/host.vs
+    src/vs/base/net/bytes.vs
+    src/repl/host.vs
+--- nrepl: 19 sources; in eve-closure: src/vs/interop.vs src/java/io/IOException.vs 
+    src/vs/term/io.vs
+    src/vs/nrepl/bencode.vs
+    src/vs/interop.vs
+    src/vs/repl/vocab.vs
+    src/vs/repl/eval.vs
+    src/vs/repl/print.vs
+    src/vs/repl/read.vs
+    src/vs/repl/session.vs
+    src/vs/nrepl/server.vs
+    src/vs/cst.vs
+    src/vs/vsfmt.vs
+    vendor/eve-text/src/eve/text/store.vs
+    vendor/eve-text/src/eve/text.cljc
+    src/java/io/IOException.vs
+    src/java/io/File.vs
+    src/vs/src_api.vs
+    src/vs/src_eval.vs
+    src/vs/watcher.vs
+    src/repl/nrepl.vs
+--- edit: 17 sources; in eve-closure: 
+    src/veil/text.vs
+    src/veil/changeset.vs
+    src/veil/selection.vs
+    src/veil/state.vs
+    src/veil/facet.vs
+    src/veil/rangeset.vs
+    src/veil/heightmap.vs
+    src/veil/view.vs
+    src/veil/commands.vs
+    src/veil/keymap.vs
+    src/veil/input.vs
+    src/veil/peer_editor.vs
+    src/vs/term/lineedit.vs
+    src/veil/text_render.vs
+    src/vs/term/io.vs
+    src/veil/term_editor.vs
+    src/edit/edit.vs
+--- serve: 16 sources; in eve-closure: src/vs/base/net/bytes.vs src/vs/interop.vs src/java/io/IOException.vs src/java/lang/System.vs 
+    src/vs/cljs/json.vs
+    src/vs/cap.vs
+    src/vs/host/err.vs
+    src/vs/host/lower.vs
+    src/vs/host/frame.vs
+    src/vs/host/wasi.vs
+    src/vs/host/roots.vs
+    src/vs/host.vs
+    src/vs/base/net/bytes.vs
+    src/vs/http/net.vs
+    src/vs/interop.vs
+    src/java/io/IOException.vs
+    src/java/io/File.vs
+    src/java/lang/System.vs
+    src/vs/browser/serve.vs
+    src/term/hosts/browser/serve.vs
+--- page: 30 sources; in eve-closure: src/vs/interop.vs src/java/util/TimeZone.vs src/java/util/Date.vs src/java/lang/Throwable.vs src/vs/base/thread.vs vendor/eve/adapters/core/vs/src/eve/host.vs vendor/eve/adapters/encoding/vs/src/eve/encoding.vs vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs 
+    src/vs/interop.vs
+    src/java/util/TimeZone.vs
+    src/java/util/Date.vs
+    src/java/lang/Throwable.vs
+    src/vs/cljs.vs
+    src/js/Object.vs
+    src/vs/cljs/json.vs
+    src/vs/cap.vs
+    src/vs/host/err.vs
+    src/vs/host/lower.vs
+    src/vs/host/frame.vs
+    src/vs/host/wasi.vs
+    src/vs/host/roots.vs
+    src/vs/host.vs
+    src/vs/base/thread.vs
+    vendor/eve/adapters/core/vs/src/eve/host.vs
+    vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+    vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+    vendor/eve/src/eve/dom/codec.cljc
+    vendor/eve/src/eve/dom/core.cljc
+    vendor/eve/src/eve/dom/headless.cljc
+    vendor/eve/adapters/dom/vs/src/eve/dom/vs_host.vs
+    src/vs/dom.vs
+    src/vs/replicant.vs
+    src/vs/nexus.vs
+    src/vs/memstat.vs
+    src/vs/base/http.vs
+    vendor/eve/adapters/http/vs/src/eve/http.vs
+    src/vs/http.vs
+    src/edit/src/veil/app/page.vs
+--- hello: 1 sources; in eve-closure: 
+    toolchain/engine-prebuilt/gate/hello.vs
+
+== 2. per-commit key-input classes, first-parent origin/main since 2026-12-04 00:00 ET (keyclass.py)
+1b87bb71d3 12-04 05:07 key records:kernel-ports records:other
+98f75a48d4 12-04 05:33 key src/vs
+51d00fff21 12-04 05:34 -   
+c50888b675 12-04 05:39 key records:other
+d4bc65fed6 12-04 06:04 key pair-artifacts
+b0bf254f76 12-04 06:05 key test-xfail test/other
+642c9e2a98 12-04 06:33 key toolchain
+1d311bb435 12-04 06:46 key bazel.lock.edn build
+dc740b5543 12-04 06:50 key scripts
+b6075f5389 12-04 07:38 key test-hosts
+3042fe2d30 12-04 07:55 key hosts term test-hosts
+7ed6152597 12-04 08:05 key test-hosts
+20510e8d88 12-04 08:18 key test-hosts
+92790327fc 12-04 08:18 key test-hosts
+135c3aba66 12-04 09:39 -   
+eb4e142c62 12-04 09:41 -   
+83e039a3a0 12-04 09:44 -   
+e457b8fca3 12-04 09:55 key scripts
+e28f4f4a3d 12-04 10:12 key scripts
+585e5421fe 12-04 10:13 key toolchain
+69bb4ca5b1 12-04 10:15 -   
+03a2f1ca29 12-04 10:19 key toolchain
+4d153a9c00 12-04 10:20 key toolchain
+85c2ecaca0 12-04 10:22 key toolchain
+89cc1e6469 12-04 10:49 key scripts
+35c8fc3e0f 12-04 10:50 key toolchain
+38942602c0 12-03 19:19 -   
+251449077a 12-03 17:23 key dev-only
+e27715a7e0 12-04 09:57 key bin
+2630df2564 12-04 10:03 -   
+3dd15c27ed 12-04 10:14 -   
+482a9350e4 12-04 10:17 -   
+f1433a605c 12-04 11:43 -   
+4d23df1c07 12-04 11:24 key dev-only
+ebbdac9e71 12-04 18:30 -   
+6ab54c779e 12-04 22:02 key .vscode bazel bazel.vs.edn bin build cohost-boot dev-only ex front hosts inspect lanes repl scripts src/cohost src/edit src/hosts src/inspect src/repl src/term src/veil src/vs term test-browser test-cljs-thread test-fixtures test-hosts test-kernels test-xfail test/other test/perf toolchain tools veil wasm-threads
+ecd1c2b523 12-04 22:11 key toolchain
+4988a2f613 12-04 22:17 key toolchain
+f90b251412 12-04 22:20 key bazel.lock.edn build test/other
+eba96250a5 12-04 22:25 key front
+ed9cc4e4ca 12-04 23:39 -   
+ab4c19f6f2 12-04 23:46 key bazel dev-only src/inspect src/vs test/other toolchain
+ce35c3d64e 12-04 23:55 key src/vs test/other
+31d4cffe89 12-05 00:03 key front toolchain
+34201ec603 12-05 00:04 key bazel
+5105149843 12-05 00:05 key bazel.lock.edn build
+873275a903 12-05 00:24 -   
+14075c0938 12-05 00:28 -   
+26794c09ee 12-05 02:26 -   
+adade5a069 12-04 16:45 key test/other toolchain
+f584050394 12-04 16:46 key dev-only test/other vendor
+b406006839 12-04 16:50 key scripts toolchain
+516bfb584d 12-04 16:53 key scripts src/vs
+8d43902429 12-04 17:24 key test/other
+4117f54f6e 12-04 17:32 key test/other
+f6d73618c5 12-04 17:50 key src/vs test/other
+abf5d94310 12-04 18:06 key src/vs test/other vendor
+63481fd44b 12-04 18:11 key records:kernel-ports records:other records:served-closure
+a90bd9293d 12-04 18:30 key src/vs test/other
+df3532265f 12-04 19:41 key scripts src/vs test/other test/perf toolchain
+c13b7fbe96 12-04 19:41 key src/vs
+9c8068cbcb 12-04 19:45 key test/other
+1a087f20d4 12-04 20:15 key src/vs
+42a9178115 12-04 20:17 key records:kernel-ports
+320033857d 12-04 20:38 key pair-artifacts records:other
+c372b977df 12-04 20:54 key pair-artifacts
+a71eeb3605 12-04 21:12 key test/other
+77ef3b890c 12-04 21:20 key src/vs
+a0ccf31d70 12-04 21:36 key records:kernel-ports
+e09768296e 12-04 21:44 -   
+7a01a736b6 12-04 22:15 key scripts
+bf7472568f 12-04 22:16 -   
+5151dd1887 12-04 22:35 key toolchain
+6614fa35bc 12-04 23:21 -   
+2134801ada 12-05 01:37 key toolchain
+12ff9bb3fe 12-05 03:23 -   
+23d5a3f5ee 12-05 13:21 -   
+dc1c81c306 12-05 16:55 -   
+85cf0aec42 12-05 12:32 key bazel.lock.edn bazel.vs.edn build deps.edn dev-only front pair-artifacts records:kernel-ports records:other scripts src/cljs_thread src/clojure src/cohost src/edit src/goog src/hosts src/java src/js src/repl src/veil src/vs test/other toolchain vendor
+7b2babc860 12-05 12:34 key .unresolved-callees bazel build deps.edn records:kernel-ports records:other records:served-closure scripts src/hosts src/term src/vs test/other toolchain vendor
+d1c4454180 12-05 12:35 key .unresolved-callees src/vs
+8e446a85a9 12-05 15:15 key pair-artifacts records:kernel-ports records:other
+a447ce38df 12-05 15:15 key src/vs
+6f2dda7f29 12-05 22:30 key test/perf
+07893af076 12-05 22:30 key test/other toolchain vendor
+97a102e0db 12-06 00:12 key front
+761def0a10 12-06 09:06 key bazel.lock.edn bazel.vs.edn build deps.edn records:kernel-ports records:other scripts src/cljs_thread src/clojure src/cohost src/edit src/goog src/hosts src/java src/js src/repl src/veil src/vs test/other toolchain vendor
+30f3594687 12-06 09:57 key records:kernel-ports records:other records:served-closure
+6d8621d37a 12-06 10:38 key pair-artifacts
+90e5693efd 12-06 11:11 key bazel.lock.edn build front
+ac31fa5a47 12-06 11:11 -   
+d120680c4f 12-06 12:08 key src/vs
+1a4a6fcf91 12-06 13:00 key pair-artifacts records:kernel-ports
+cd35fa567f 12-06 13:02 -   
+a163a5e9ff 12-06 14:43 key pair-artifacts
+9e15e664ac 12-06 16:47 key toolchain
+c67685e823 12-06 18:06 key bin pair-artifacts records:kernel-ports records:other scripts src/vs test/other toolchain vendor
+e04160c293 12-06 18:13 key bin
+c5b555e4be 12-06 18:44 key records:kernel-ports records:other
+8adb3256c0 12-06 19:45 key bin toolchain
+743fe6ab8e 12-06 21:26 key pair-artifacts
+95c6f92c98 12-06 21:42 key bazel.lock.edn build front
+b0fd08b7ef 12-06 22:17 key toolchain
+3a89b5d64b 12-06 22:27 key records:served-closure
+4763be8f58 12-06 23:53 key front
+a49dd5533a 12-07 02:29 key dev-only
+3197bc1aec 12-07 04:10 key bin records:other scripts src/vs test/other toolchain
+314a6e6087 12-07 04:45 key records:other
+4e3db001e0 12-07 05:31 key toolchain
+76f344160f 12-07 09:03 key toolchain
+8d189ec55c 12-07 10:19 key bin
+bbcb40f327 12-07 12:02 key bin
+8062c6b678 12-07 14:08 -   
+
+today                                         key-moving first-parent commits: 89 of 113
+(i) -test/perf                                key-moving first-parent commits: 88 of 113
+(ii) -test/                                   key-moving first-parent commits: 84 of 113
+(ii') -test/ -dev-only files                  key-moving first-parent commits: 81 of 113
+(iii) (ii') and records/ out entirely         key-moving first-parent commits: 72 of 113
+
+== 3. candidate keys over first-parent origin/main since 2026-12-03 00:00 ET, pinned transitions (keysim.py)
+self-check: today's key at 8062c6b678 = dcc1e17d29594d57, check-pin.sh --key = dcc1e17d29594d57 -> OK
+
+pinned source keys, in order of first appearance on main (and the first-parent commits whose tree has that key):
+  1c5b8e289bb1ec4b first pinned at 8e88a724a8; source commits: (none on first-parent main since 2026-12-03T00:00:00-05:00)
+  db5a2af2527fedad first pinned at f1433a605c; source commits: e27715a7e0 2630df2564 3dd15c27ed 482a9350e4 f1433a605c
+  f6cceee182981518 first pinned at ebbdac9e71; source commits: 4d23df1c07 ebbdac9e71
+  c5c062b58504468f first pinned at 14075c0938; source commits: 5105149843 873275a903 14075c0938 26794c09ee
+  c12b97c75903830e first pinned at 3197bc1aec; source commits: (none on first-parent main since 2026-12-03T00:00:00-05:00)
+  1d4668ee6772f591 first pinned at 8d189ec55c; source commits: (none on first-parent main since 2026-12-03T00:00:00-05:00)
+  dcc1e17d29594d57 first pinned at 8062c6b678; source commits: 76f344160f bbcb40f327 8062c6b678
+
+consecutive pinned sources: would the candidate key have moved (a rebuild)?
+  today | (i) -test/perf | (ii) -test/ | (ii') -test/ -dev-only | (iii) (ii') -records/
+  f1433a605c->ebbdac9e71: moved | moved | moved | SAME  | SAME 
+  ebbdac9e71->26794c09ee: moved | moved | moved | moved | moved
+  26794c09ee->8062c6b678: moved | moved | moved | moved | moved
+  totals: today 3, (i) -test/perf 3, (ii) -test/ 3, (ii') -test/ -dev-only 2, (iii) (ii') -records/ 2 (of 3 transitions)
+
+distinct keys across all first-parent commits since 2026-12-03T00:00:00-05:00 (upper bound on packs if every commit were pushed alone):
+  today                        140 of 169 commits
+  (i) -test/perf               139 of 169 commits
+  (ii) -test/                  133 of 169 commits
+  (ii') -test/ -dev-only       130 of 169 commits
+  (iii) (ii') -records/        112 of 169 commits
+EXIT=0
+
+== 4. landed dev image vs records tree
+valuescript-dev.key: 919a8118a56dc79c-6903b446b53ee72c  pair sha16: 919a8118a56dc79c  origin/main:records id16: e9cacbe1de99a6c7
+  314a6e6087 records id16 e9cacbe1de99a6c7
+  3197bc1aec records id16 9c0df3419140e9cc
+  3a89b5d64b records id16 a9c17338aaaf1217
+  9f213669db records id16 39cb36ed2a64adc2
+  c5b555e4be records id16 6903b446b53ee72c
+  0febbbe173 records id16 04d440112cd780f5
+
+== 5. CI pack caching: rg -n -i cache .github/workflows/engine-prebuilt.yml
+128:          c="${XDG_CACHE_HOME:-$HOME/.cache}/vs/cc-wasm"
+264:          if git diff --cached --quiet; then
+
+== scripts
+---- keyclass.py
+#!/usr/bin/env python3
+"""For each first-parent commit of <rev> since <date>: which key-input classes it changed against its first parent,
+and whether each candidate narrower key would have moved. Tree diffs only (no blobs)."""
+import re, subprocess, sys
+
+rev, since = sys.argv[1], sys.argv[2]
+closure = set(open(sys.argv[3]).read().split())  # toolchain/eve-closure.txt paths
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
+
+TODAY = re.compile(r"^(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release)/|^[^/]*\.md$")
+
+DEVONLY = {".github", ".githooks", ".claude", ".clj-kondo", ".cljfmt.edn", ".splint.edn", ".carve", "dprint.json",
+           "package.json", "package-lock.json", "bb.edn", ".vs-test-receipt.json", ".gitignore"}
+
+def in_key(p):
+    return not TODAY.search(p)
+
+# records/<ns-dir>/... : the namespace dir names a source file's namespace; the closure lists source paths.
+def ns_of_path(p):  # src/java/util/Iterator.vs -> java.util.Iterator ; vendor/eve/src/eve/core.cljc -> eve.core
+    q = re.sub(r"\.(vs|clj|cljc|cljs)$", "", p)
+    for pre in ("vendor/eve/src/", "src/"):
+        if q.startswith(pre):
+            q = q[len(pre):]
+            break
+    return q.replace("/", ".").replace("_", "-")
+
+closure_ns = {ns_of_path(p) for p in closure}
+
+def rec_ns(p):  # records/<dir>/... -> dir decoded (%XX) and stripped of a %01va-like prefix
+    d = p.split("/")[1]
+    d = re.sub(r"%([0-9a-fA-F]{2})", lambda m: chr(int(m.group(1), 16)), d)
+    d = re.sub(r"^\x01va", "", d)
+    return d
+
+def classes(paths):
+    c = set()
+    for p in paths:
+        if not in_key(p):
+            continue
+        if p.startswith("records/"):
+            n = rec_ns(p)
+            if n.startswith("vs.kernel.wasm."):
+                c.add("records:kernel-ports")
+            elif n in closure_ns or any(n.startswith(x + ".") for x in ("eve", "java", "clojure")):
+                c.add("records:served-closure")
+            else:
+                c.add("records:other")
+        elif p.split("/")[0] in DEVONLY:
+            c.add("dev-only")
+        elif p.startswith("test/perf/"):
+            c.add("test/perf")
+        elif p.startswith("test/"):
+            c.add("test/other")
+        elif p.startswith("src/vs/kernel/wasm/") and re.search(r"\.(wasm|names|modules|symtab|key|json)$", p):
+            c.add("pair-artifacts")
+        elif p == "src/vs/main/front.wasm" or p.startswith("src/vs/main/front."):
+            c.add("front")
+        elif p.startswith("src/"):
+            c.add("src/" + p.split("/")[1])
+        else:
+            c.add(p.split("/")[0])
+    return c
+
+log = git("log", "--first-parent", f"--since={since}", "--format=%H %ad", "--date=format:%m-%d %H:%M", rev).splitlines()
+rows = []
+for line in reversed(log):
+    h, when = line.split(" ", 1)
+    par = git("rev-parse", f"{h}^1").strip()
+    paths = [p for p in git("diff", "--name-only", "--no-renames", par, h).splitlines() if p]
+    rows.append((h[:10], when, classes(paths)))
+
+props = {
+    "today": lambda c: bool(c),
+    "(i) -test/perf": lambda c: bool(c - {"test/perf"}),
+    "(ii) -test/": lambda c: bool(c - {"test/perf", "test/other"}),
+    "(ii') -test/ -dev-only files": lambda c: bool(c - {"test/perf", "test/other", "dev-only"}),
+    "(iii) (ii') and records/ out entirely": lambda c: bool(c - {"test/perf", "test/other", "dev-only", "records:other", "records:kernel-ports", "records:served-closure"}),
+}
+for h, when, c in rows:
+    print(h, when, "key" if c else "-  ", " ".join(sorted(c)))
+print()
+for name, f in props.items():
+    print(f"{name:45s} key-moving first-parent commits: {sum(1 for _, _, c in rows if f(c))} of {len(rows)}")
+---- keysim.py
+#!/usr/bin/env python3
+"""Candidate source keys over main's first-parent history: for each commit, today's key (must equal check-pin.sh --key)
+and each narrower candidate; then the pinned keys (pin.h history) mapped to their source commits, and for each
+consecutive pair of pinned sources whether each candidate would have moved (= a pack rebuild)."""
+import hashlib, re, subprocess, sys
+
+rev, since = sys.argv[1], sys.argv[2]
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
+
+TODAY = re.compile(r"\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt|release)/|\t[^/]*\.md$")
+DEVONLY = r"\.github|\.githooks|\.claude|\.clj-kondo|\.cljfmt\.edn|\.splint\.edn|\.carve|dprint\.json|package\.json|package-lock\.json|bb\.edn|\.vs-test-receipt\.json|\.gitignore"
+CANDS = {
+    "today": TODAY,
+    "(i) -test/perf": re.compile(TODAY.pattern + r"|\ttest/perf/"),
+    "(ii) -test/": re.compile(TODAY.pattern + r"|\ttest/"),
+    "(ii') -test/ -dev-only": re.compile(TODAY.pattern + r"|\ttest/|\t(" + DEVONLY + r")(/|$)"),
+    "(iii) (ii') -records/": re.compile(TODAY.pattern + r"|\ttest/|\t(" + DEVONLY + r")(/|$)|\trecords/"),
+}
+
+def keys(c):
+    lines = git("ls-tree", "-r", c).splitlines(keepends=True)
+    out = {}
+    for n, pat in CANDS.items():
+        kept = "".join(l for l in lines if not pat.search(l))
+        out[n] = hashlib.sha256(kept.encode()).hexdigest()[:16]
+    return out
+
+commits = [l.split() for l in git("log", "--first-parent", f"--since={since}", "--format=%h %cI", rev).splitlines()]
+commits.reverse()
+table = {}
+for h, when in commits:
+    table[h] = keys(h)
+
+# check today's matches check-pin.sh on the tip
+tip = commits[-1][0]
+cp = subprocess.run(["bash", "toolchain/engine-prebuilt/check-pin.sh", "--key", tip], capture_output=True, text=True).stdout.strip()
+print(f"self-check: today's key at {tip} = {table[tip]['today']}, check-pin.sh --key = {cp} -> {'OK' if cp == table[tip]['today'] else 'MISMATCH'}")
+
+# pinned keys over pin.h history (first-parent), in order
+pinned = []
+for h, when in commits:
+    try:
+        ph = git("show", f"{h}:toolchain/engine-prebuilt/pin.h")
+    except subprocess.CalledProcessError:
+        continue
+    ks = tuple(sorted(set(re.findall(r'ENGINE_PREBUILT_SOURCE_KEY "([0-9a-f]{16})"', ph))))
+    for k in ks:
+        if k not in [p[0] for p in pinned]:
+            pinned.append((k, h))
+print("\npinned source keys, in order of first appearance on main (and the first-parent commits whose tree has that key):")
+by_key = {}
+for h, _ in commits:
+    by_key.setdefault(table[h]["today"], []).append(h)
+srcs = []
+for k, h in pinned:
+    s = by_key.get(k, [])
+    print(f"  {k} first pinned at {h}; source commits: {' '.join(s) if s else '(none on first-parent main since ' + since + ')'}")
+    if s:
+        srcs.append((k, s[-1]))
+
+print("\nconsecutive pinned sources: would the candidate key have moved (a rebuild)?")
+names = list(CANDS)
+print("  " + " | ".join(names))
+tot = {n: 0 for n in names}
+for (k1, s1), (k2, s2) in zip(srcs, srcs[1:]):
+    row = []
+    for n in names:
+        moved = table[s1][n] != table[s2][n]
+        tot[n] += moved
+        row.append("moved" if moved else "SAME ")
+    print(f"  {s1}->{s2}: " + " | ".join(row))
+print("  totals: " + ", ".join(f"{n} {tot[n]}" for n in names) + f" (of {len(srcs) - 1} transitions)")
+
+print("\ndistinct keys across all first-parent commits since " + since + " (upper bound on packs if every commit were pushed alone):")
+for n in names:
+    print(f"  {n:28s} {len(set(table[h][n] for h, _ in commits))} of {len(commits)} commits")
