@@ -3245,7 +3245,7 @@
           (apply str (if (neg? x) (cons "-" acc) acc))
           (recur (quot v radix) (cons (nth radix-digits (rem v radix)) acc)))))))
 (defn- unsigned [x bits]
-  (if (neg? x) (Numbers-addP x (if (= bits 32) 4294967296 18446744073709551616)) x))
+  (if (neg? x) (Numbers-addP x (if (= bits 32) 4294967296 18446744073709551616N)) x))
 (def Long-toString (fn ([x] (str x)) ([x radix] (radix-str x radix))))
 (def Integer-toString Long-toString)
 (def Integer-toHexString (fn [x] (radix-str (unsigned x 32) 16)))
