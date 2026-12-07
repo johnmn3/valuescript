@@ -6,6 +6,8 @@ a branch that has not merged main's latest change to any of them reads STALE and
 it. Where any other text — an older branch, a nested doc, a brief, a landing commit's message — disagrees with this
 file, this file governs.
 
+**Landed means on `main`** (John, 2026-12-07 1:30 AM ET: "Get things on main so I'm no longer fucking with branches. That's what we mean by landed"). Work starts from `main`; a finished change is pushed to `main` as a normal fast-forward (fetch and merge `origin/main` first; TIER1 GREEN; never force, never `--no-verify`, no PRs), and engine packs and pins travel with any change to the source key in that same push.
+
 A price in this file is a row of `toolchain/prices.tsv`, written `[price:<leg>]`, and nothing else:
 `scripts/check-prices` fails a duration here that is not one. Every row carries its date and the receipt it was read
 from. The by-form drivers stop a run at twice their row (`toolchain/price-guard`, THE TWO-TIMES STOP): past that a

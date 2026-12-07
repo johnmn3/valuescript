@@ -38,7 +38,7 @@ Store: `$VS_RELEASE_STORE`, default `~/.cache/vs/release/store`. Set `VS_RELEASE
 The base is 0.9.5; your first cut over it is 0.9.5.1 (the next, 0.9.5.2, and so on).
 
 ```sh
-git fetch origin && git merge origin/<branch>        # 1. start in sync: records/** and RELEASE.edn at the head
+git fetch origin && git merge origin/main            # 1. start in sync on main: records/** and RELEASE.edn at the head
 bin/vs hydrate                                       #    (fetches the pinned jars into your store)
 $EDITOR src/vs/…                                     # 2. edit
 bin/vs build …                                       # 3. rebuild your records (records/** in the tree changes)
@@ -46,7 +46,7 @@ bin/vs release cut <library>                         # 4. delta d+1: cap gate + 
 bin/vs release push                                  # 5. publish the jar (fast-forward to r8-artifacts/records-image)
 scripts/check-tier1                                  # 6. TIER1: GREEN
 git add release/RELEASE.edn <the records/** you changed> <your sources>
-git commit && git push                               # 7. a normal fast-forward push; verify with ls-remote
+git commit && git push origin HEAD:main              # 7. landed = on main: a normal fast-forward push; verify with ls-remote
 ```
 
 - **Collision.** Suppose two agents cut over the same head. Whoever pushes second gets a git conflict on
