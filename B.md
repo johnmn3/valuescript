@@ -103,3 +103,10 @@ CORRECTION 2026-12-07 (ET) — my previous STATUS called a bash port of check-re
   `keys` must print source c3c121d2… / direct 290528d4… on 8062c6b678's release.vs files, then gate 21.
 READY disp-1207/b-loader 74738be0d base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN not-verified=release-pin.vs, release_test boot-manifest, K-1 pair
 READY disp-1207/k1 bd83b5c78c base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN, clean merges not-verified=no pair built; release tool re-pin is a landing step (gate 21)
+STATUS 2026-12-07 6:20 PM ET — VERIFIED on this box with main's pinned linux-x86_64 engine (bin/vs fetched it; vs-aot rebuilds on
+  the host cc, VS_HOST_CC=1, since wasmtime is absent here): toolchain/release-pin.vs `keys` prints the committed pin's keys on
+  8062c6b678's sources (c3c121d2… / 290528d4…); check/--strict OK on main, NOTE/FAILED exit 1 on b-loader; release_test with
+  b-loader's release sources passes (44 assertions; a broken boot-manifest expectation fails it). Receipt:
+  docs/receipts/2026-12-07-b-loader/release-pin-and-boot-manifest.txt. Not yet run: the K-1 pair, the loaders (vs-boot, vs-embed).
+READY disp-1207/b-loader d686cf4311 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=release-pin.vs, release_test (receipt) not-verified=K-1 pair; loader C on a pair
+READY disp-1207/k1 2ecb757f35 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN, clean merges, release-pin.vs + release_test not-verified=no pair built; release tool re-pin is a landing step (gate 21)
