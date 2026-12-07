@@ -111,9 +111,8 @@ mkdir -p "$VS_AOT_CACHE" "$pstore"
 sha16() { if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi | cut -c1-16; }
 pack_src_key() {
   [ -z "$(git -C "$tree" status --porcelain 2>/dev/null)" ] && git -C "$tree" rev-parse -q --verify HEAD >/dev/null 2>&1 || return 0
-  git -C "$tree" ls-tree -r HEAD \
-    | grep -Ev $'\t(docs|bench|specs|spike|src/engine|toolchain/engine-prebuilt)/|\t[^/]*\\.md$' \
-    | sha16
+  # the key is check-pin.sh's (one definition: release/ and the other data stay out of it there)
+  (cd "$tree" && bash toolchain/engine-prebuilt/check-pin.sh --key HEAD)
 }
 srckey=$(pack_src_key)
 echo "build-and-pack: stores $VS_AOT_CACHE ($(find "$VS_AOT_CACHE/.objects" -name '*.o' 2>/dev/null | wc -l | tr -d ' ') objects), $pstore; source key ${srckey:-none (the tree has changes)}"

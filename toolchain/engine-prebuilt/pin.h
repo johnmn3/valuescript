@@ -27,7 +27,7 @@
 #define ENGINE_PREBUILT_GZ_SHA256 "fb38bdd176ed21fd4ae9b7ac79d837d03d6cf13e83681e968a4585cf5e4b7b8b"
 #define ENGINE_PREBUILT_GZ_PARTS "2"
 #define ENGINE_PREBUILT_SHA256 "84c8494bb42546f1e8eb8ad72dfdcf573ddb4c09bc137a3522a4c09a56ebfcbf" /* raw tar 647,662,080 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "0c04ddf21880304f"
+#define ENGINE_PREBUILT_SOURCE_KEY "2b14cab1868dca18" /* 0c04ddf21880304f before release/ left the key (2026-12-07); the pack is unchanged */
 #elif defined(__APPLE__) && (defined(__x86_64__) || defined(_M_X64))
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
@@ -77,7 +77,7 @@
 #define ENGINE_PREBUILT_GZ_SHA256 "46c44f69ab516e26614e0df7eef607038e730e86c33b9a6894e5fcbb9a9aab70"
 #define ENGINE_PREBUILT_GZ_PARTS "3"
 #define ENGINE_PREBUILT_SHA256 "196a7fca999e9a0d92bf416148abebed220873dde36a9e364e56580c88ff0bc1" /* raw tar 699,340,800 B; fetched as .zst/.gz */
-#define ENGINE_PREBUILT_SOURCE_KEY "0c04ddf21880304f"
+#define ENGINE_PREBUILT_SOURCE_KEY "2b14cab1868dca18" /* 0c04ddf21880304f before release/ left the key (2026-12-07); the pack is unchanged */
 #else
 #define ENGINE_PREBUILT_PIN_COMMIT ""
 #define ENGINE_PREBUILT_PIN_BASE ""
