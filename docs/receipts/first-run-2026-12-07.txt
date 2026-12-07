@@ -44,8 +44,11 @@ rewritten for the tree. The pack's vs-aot predates e4b1f5f06b (the cc --version 
      "vs-aot: VS_AOT_NO_COMPILE: no prebuilt for snap.wasm (key 2447dc8af90d5666); refusing to compile"
      "native snap failed; the engine pack's evaluator does not fit this machine (a pack defect: report it); not compiling around it"
      first -e on the old pack: 6, 177 ms (the packed interpreter; no background build was started)
+   With 30ee9aa2d0's early stop (the same run again, vs.c of that commit, cache /home/user/c-fr-cache5):
+     prepare on the old pack, early stop: rc 0, 1033 ms
+     "snap.wasm: the dump is 66222376 B, the pack's snap.wasm was baked for 65173800 B" — then the same two lines
    So: until packs of this commit are built and pinned, an install on a machine whose dump differs from the pack
-   builder's spends ~65 s preparing and ends on the packed interpreter (177 ms), compiling nothing. With the new packs
+   builder's spends ~1 s preparing and ends on the packed interpreter (177 ms), compiling nothing. With the new packs
    it is step 3.
 
 NEEDS: engine packs of this branch's source key (the integrator's build-and-pack.sh; key-touching: vs.c, eval-any.vs,
