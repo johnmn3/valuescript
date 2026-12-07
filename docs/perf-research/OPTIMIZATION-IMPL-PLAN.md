@@ -6,7 +6,7 @@ A lever's numbers live in GEOMEAN-LEVERS.md; this file does not restate them.
 
 ## 0. Where it stands
 
-Headline of record (fixed scoreboard, `bench/perfc/scoreboard.vs --engine both`, main 9f7d6d5672, 3 processes a side,
+Headline of record (fixed scoreboard, `test/perf/scoreboard/scoreboard.vs --engine both`, main 9f7d6d5672, 3 processes a side,
 31/31 answers): **native ×17.2, wasmtime ×22.0**. The stored table beside it: native ×400, wasmtime ×453. Target:
 **×0.81 native**, a factor of 21. GEOMEAN-LEVERS §0: every tax free gives about ×5.7; every tax and every family path
 free gives about ×0.55. So the target needs the paths replaced, not tuned.
