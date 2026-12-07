@@ -27,7 +27,7 @@ runs.
 
 ## Shipping a records change: the release (deltas)
 
-A records change ships as a **delta** over the pinned records release. The flow is: merge → `bin/vs hydrate` → edit
+A records change ships as a **delta** over the pinned records release (base **0.9.5**; deltas 0.9.5.1, 0.9.5.2, …). The flow is: merge → `bin/vs hydrate` → edit
 and harvest → `bin/vs release cut <library>` → `bin/vs release push` → TIER1 → commit `release/RELEASE.edn` with the
 records → push. Upgrades are explicit (`bin/vs upgrade`). A cut refused for caps, or because the tree is behind
 another delta, is fixed at its cause (merge and rebuild, or a reviewed caps edit), never worked around. Refreezes are
