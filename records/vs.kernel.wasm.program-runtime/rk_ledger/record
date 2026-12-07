@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ledger
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:08e1f6f7d09d9da9dffac9367a60fa479cd058e0097b2bce668f9c34021af74e 245
-module kbody k1.body sha256:b998f7976a022599d8fa129fd583de4e559dfffb8acb8bb1869895f372d9082f 32 mode=k1
+module kbody k1.body sha256:5ea5279c8bf4a974b99cea9493fa30cb1b74afddf8f575b420572ee3f34e19b8 32 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-ledger"
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

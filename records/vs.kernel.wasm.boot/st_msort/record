@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/st_msort
 source src/vs/kernel/wasm/boot.vs
 span sha256:2d997ac808cd5797ff94a9018e124dd928552f13373d9a4884b25332fd8a18b2 2061
-module kbody k1.body sha256:6726700ca197a5f73e31e1937bdf28f9c450318b607aed81901f7fe39ac23e5e 299 mode=k1
+module kbody k1.body sha256:56cd446712ed2e2b971dae13a3ab982ae318aa4a855eebd0d30e7673e34261c6 299 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323

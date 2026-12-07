@@ -1,9 +1,9 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/module-form
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:5a5244edf63639b4c8aaeb2a4577b531aa0972f79495bc6d13d13b32bfcef977 190106
-module kcontext context sha256:5a5244edf63639b4c8aaeb2a4577b531aa0972f79495bc6d13d13b32bfcef977 190106
-port sha256:9ac78720796d7ea8435039b8b335649247e021d4adac8dda31015f8314f8848c
+span sha256:f7734a50bae06fbd8e112c7b33c953fbb14f5c0d0c3d4b1d87a2e642a84dd078 190067
+module kcontext context sha256:f7734a50bae06fbd8e112c7b33c953fbb14f5c0d0c3d4b1d87a2e642a84dd078 190067
+port sha256:4566f1db9adc17a4f9f9a00941395ad0a110c73ad314492791e35f03ab61a68d
 link kernel-context   # the module items every defn body of this port is written against
 link ground u.f0 vs.analyzer/js-obj mobj0  # Act 1 closing batch class 2 (2026-09-12): the analyzer's opts record + host-nil ctors
 link ground u.f0 vs.analyzer/host-js-obj nil0
@@ -286,6 +286,7 @@ link ground u.f3 + add3  # bug pass unit 3: the three-operand `+`
 link ground u.f3 subs sub2  # bug pass unit 2 (2026-09-18): the three-operand `(subs s start end)` sites of the emitter (`(subs nm 0 2)` / `(subs nm 0 1)` in the interop-name arm, `(subs s 0 (-vcount p))` in its starts-with helper) = JS substring(start, end): $sub2, the same clamped twin.
 link ground u.f3 vs.reader/cursor-slice csl CUR
 link ground u.f3 vs.reader/attach-loc al
+link ground u.f3 vs.reader/vs-apply-tag vat  # vs-apply-tag ($vat): custom readers ≡ none by the opts invariant; uuid + default (tagged-literal) answer in-module; #inst and #js trap IN-ARM (NEEDS-NEW-BLOCK: no slab inst rep, no slab meta rep — the wat header carries the measurements). Cursor-CID + string-tag guarded in-arm.
 link ground u.f3 vs.ir/type-def-get tdget
 link ground u.f3 vs.ir/__vs-irFnCreate irfncreate
 link ground u.f3 vs.jit-wasm/mb-set-remap wbsrm
@@ -524,4 +525,4 @@ link leg u.d6 6 direct
 link leg u.d7 7 direct
 link leg u.d8 8 direct
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter d551488e3687b0ab4df35adf683df2228c868fdf677e3ae7949f729db2df9323
