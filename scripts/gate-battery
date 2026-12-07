@@ -2,12 +2,12 @@
 # gate-battery — tier 2 (docs/maintenance.md): the gates run at a landing, on a box with the pinned toolchain
 # (toolchain/pins.tsv), one exit code. Every gate is a plain pass/fail check over the committed tree (no shrink-only
 # baseline; gate 12's declared list fails when an entry goes stale). Tier 1 (scripts/check-tier1) ran at
-# every commit and is not repeated here, but for the gates below that it shares. Gates 2, 3, 6, 9, 14, 15, 18, 20 and 21
+# every commit and is not repeated here, but for the gates below that it shares. Gates 2, 3, 6, 9, 14, 15, 18 and 20
 # compile nothing and take seconds; gate 5 compiles the symtab tool (vs/toolchain/symtab.vs) to read the table's
 # flags; gate 8 compiles one driver and emits the kernel modules from their DSL ports, and gate 7 assembles what gate 8
 # emitted and has wasmtime compile each module, so gate 8 runs first; gate 10 compiles its check
 # (vs/toolchain/core-minimal.vs) and one one-form program with the shipped builder and links the program over the
-# shipped core; gates 12 and 19 compile one checker each with the shipped builder. The battery's price is the
+# shipped core; gates 12, 19 and 21 compile one checker each (21 through bin/vs run). The battery's price is the
 # `battery` row of toolchain/prices.tsv. It
 # prints one PASS / FAIL row per gate and the artifact's freshness line, then `RESULT: GREEN` (exit 0) or `RESULT: RED`
 # (exit 1). Gate numbers are names: 1 (check-wasm-ratchet) and 4 (check-js), the JS-elimination ratchets, and 11
@@ -62,9 +62,11 @@
 #                          refusal (docs/reserved-words.md; compiles one checker, ~20 s)
 #  20 check-header-map --strict  every region-0 header word is registered, and no RESERVED row is left without its
 #                          def (the landing's reading; tier 1 runs it without --strict)
-#  21 check-release-pin --strict  toolchain/release.pin is the build of the release tool's sources: a landing that
-#                          carries a release-tool edit compiles the tool, runs toolchain/release-pin and `bin/vs release
-#                          push` (tier 1 reads a stale pin as a NOTE, so the edit commits without a compile; bash)
+#  21 release-pin check --strict  toolchain/release.pin is the build of the release tool's sources, and bin/vs's
+#                          release runner runs it and compiles nothing (toolchain/release-pin.vs, run by bin/vs): a
+#                          landing that carries a release-tool edit compiles the tool, runs `release-pin.vs pin` and
+#                          `bin/vs release push`. A commit never compiles the tool: the source is ahead of its pinned
+#                          build until the landing, as an edited corpus form reads STALE until its pair
 #
 # The freshness line (check-artifact-freshness) is printed, not gated: it is the provenance of the committed
 # artifact, and a STALE reading is a landing to make, not a broken tree. Run it with --require-fresh to gate on it.
@@ -104,7 +106,7 @@ run_gate "17 check-crypto-smoke"   bash scripts/check-crypto-smoke
 run_gate "18 check-alloc-surface"  bash scripts/check-alloc-surface
 run_gate "19 scan-reserved-names"  bash scripts/scan-reserved-names
 run_gate "20 check-header-map --strict" bash scripts/check-header-map --strict
-run_gate "21 check-release-pin --strict" bash scripts/check-release-pin --strict
+run_gate "21 release-pin check --strict" bin/vs run toolchain/release-pin.vs check --strict
 
 printf "\n=== gate battery ===\n"
 printf '%s\n' "${RESULTS[@]}"
