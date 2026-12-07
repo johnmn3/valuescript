@@ -1,0 +1,201 @@
+scoreboard-2026-12-07 — ER-11: the perf scoreboard harness on today's main, and the same-day baseline (dispatch 1207, Agent C, C4)
+
+When: 2026-12-07 4:01–4:25 PM ET (21:01–21:25 UTC). Host: the session box (linux x86_64, 4 cores Intel Xeon @ 2.30 GHz,
+15 GB), the only heavy job on the box during the run (no flock exists for this harness; nothing else ran: C5 started after).
+Tree: /home/user/valuescript at eff88e94a9 = main 8062c6b678 + toolchain/engine-prebuilt/key-touch.sh (one file, outside
+the source key: key dcc1e17d29594d57 on both; `git diff --stat 8062c6b678 eff88e94a9` = that file only). Builder: the
+tree's shipped pair 919a8118a56dc79c. Native engine: the pinned linux-x86_64 pack, pin.unpacked 590e97e238427c16, out/vs
+545fced91ee93871. wasmtime 45.0.1. JVM arm: LIVE (clojure CLI, Clojure 1.12.0, openjdk 21.0.13.1), not --jvm-from.
+Script: /home/user/c-sb/c4.sh (text at the end). Raw log: /home/user/c-logs/c4.log (box-local; everything in it is
+below except 1014 link-statistic lines of step 1's compile, the V/S/E/Z/I/B/L rows and bare counts, which carry no result).
+
+RESULTS (VERIFIED, this run)
+  1. VS_ENGINE=wasmtime bin/vs compile test/perf/scoreboard/scoreboard.vs   rc 0, 332 s
+  2. vs-aot --self-test                                                     17/17 pass, rc 0, 64 s
+  3. bin/vs run test/perf/scoreboard/prim_rows.clj 1000 (native)           rc 0, 176 s, 31 ROW + 3 SROW lines, last line DONE
+  4. scoreboard --engine both --runs 3 (one untimed prime per engine, 3 processes a side, fresh cache)   rc 0, 853 s
+     GEOMEAN VS÷JVM ×9.0  native   · 31 rows · answers 31/31
+     GEOMEAN VS÷JVM ×12.9 wasmtime · 31 rows · answers 31/31
+     STORED GEOMEAN ×189.7 native · ×268.1 wasmtime · 3 rows · answers 3/3
+  The harness needed no fix: nothing in test/perf/scoreboard/ changed.
+
+---- the log (link-statistic lines removed)
+  == host
+  Linux 6.18.44-fc-v1300 x86_64
+                 total        used        free      shared  buff/cache   available
+  Mem:              15           0           8           0           6          14
+  openjdk version "21.0.13.1" 2026-11-17
+  wasmtime 45.0.1 (83166ba31 2026-06-05)
+  tip eff88e94a9 key dcc1e17d29594d57 engine pin.unpacked 590e97e238427c16
+  == 1. compile (VS_ENGINE=wasmtime bin/vs compile test/perf/scoreboard/scoreboard.vs) 21:01:20
+   21:01:20 up 21 min,  0 user,  load average: 0.23, 2.34, 2.20
+  WINDOWED 5 forms=1007 bytes=462449 peak=5953
+  N 1 5
+  LINK-TEMPLATE valuescript-core+rx+lib.wasm (the rx+lib module the core leaves out: rx:vs--regex lib:ex-info)
+  vs: compile: libraries kept for the next compile: /home/user/c-cache/vs-hosts/lib-stream/e5cfcf9a66c45466c9178db9 (LIB-STREAM: /home/user/c-cache/vs-hosts/lib-stream/e5cfcf9a66c45466c9178db9.mint.cDGCOv · records 3023 · forms 982 · )
+  rc=0 wall=332 s
+  -rw-r--r-- 1 root root 6105936 Dec  7 21:06 /home/user/c-sb/scoreboard.wasm
+  == 2. vs-aot --self-test 21:06:52
+  vs-aot: building module scoreboard.wasm a76ea64297c5 (key 7f0ce3d8f427) ahead of time
+  vs-aot: emitted the universal C in 4390 ms
+  vs-aot: scoreboard.wasm: 764 C files for linux-x86_64: 72 from the object cache (66 from the pack), 692 to compile, 4 at a time
+  vs-aot: scoreboard.wasm: compiled in 58767 ms, linked in 341 ms
+  scoreboard --self-test: 17/17 pass
+  rc=0 wall=64 s
+  == 3. bin/vs run test/perf/scoreboard/prim_rows.clj 1000 (native) 21:07:56
+  rc=0 wall=176 s rows=31 srows=3 last=DONE
+  == 4. scoreboard --engine both --runs 3 --cache <fresh> --out rows.tsv 21:10:52
+   21:10:52 up 30 min,  0 user,  load average: 1.95, 2.63, 2.55
+  scoreboard: VS native primed
+  scoreboard: VS wasmtime primed
+  scoreboard: VS native 1/3 · 31 rows + 3 stored
+  scoreboard: VS native 2/3 · 31 rows + 3 stored
+  scoreboard: VS native 3/3 · 31 rows + 3 stored
+  scoreboard: VS wasmtime 1/3 · 31 rows + 3 stored
+  scoreboard: VS wasmtime 2/3 · 31 rows + 3 stored
+  scoreboard: VS wasmtime 3/3 · 31 rows + 3 stored
+  scoreboard: JVM 1/3 · 31 rows + 3 stored
+  scoreboard: JVM 2/3 · 31 rows + 3 stored
+  scoreboard: JVM 3/3 · 31 rows + 3 stored
+  scoreboard: JVM answers 1/1 · 31 rows + 3 stored
+  scoreboard: perfc.prim-rows (test/perf/scoreboard/prim_rows.clj) · 2026-12-07 04:10 PM ET
+    machine: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 cores · 16473404 kB · load 1.95 2.63 2.55 → 1.21 1.23 1.74
+    tree: eff88e94a90b · builder 919a8118a56dc79c (the tree's shipped pair) · openjdk version "21.0.13.1" 2026-11-17
+    VS native:  native out/vs 545fced91ee93871 · pin.unpacked 590e97e23842 · -u VS_ENGINE VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 -u VS_WORKERS XDG_CACHE_HOME=/home/user/c-sb/vscache /home/user/valuescript/bin/vs run test/perf/scoreboard/prim_rows.clj 100000 × 3 · load 1.32 1.76 2.15 → 1.05 1.51 2.01 · primed by one untimed run at n 1000 under VS_RUN_ENGINE=native
+    VS wasmtime:  wasmtime 45.0.1 (83166ba31 2026-06-05) · VS_ENGINE=wasmtime VS_MAX_THREADS=1 VS_MESH_RUN_CACHE_SKIP=1 -u VS_WORKERS XDG_CACHE_HOME=/home/user/c-sb/vscache /home/user/valuescript/bin/vs run test/perf/scoreboard/prim_rows.clj 100000 × 3 · load 1.05 1.51 2.01 → 1.00 1.20 1.75 · primed by one untimed run at n 1000
+    JVM:  (cd /tmp/tmp.agaCoDNaDY, deps.edn {}) clojure -M -i /home/user/valuescript/test/perf/scoreboard/prim_rows.clj -e (perfc.prim-rows/-main "1000000") × 3 · load 1.00 1.20 1.75 → 1.21 1.23 1.74
+  row               VS native ns [lo–hi]              ÷JVM      VS wasmtime ns [lo–hi]            ÷JVM      JVM ns [lo–hi]              answers
+  alloc-map2        5338.8 [5250.2–5391.4]            ×408.1    7754.5 [7538.8–8332.7]            ×592.7    13.1 [11.1–15.9]            native:agree wasmtime:agree
+  multimethod-call  5006.9 [4598.0–5016.6]            ×362.8    6266.3 [6021.9–7129.1]            ×454.0    13.8 [13.7–15.9]            native:agree wasmtime:agree
+  char-scan         300.5 [290.9–306.0]               ×280.3    434.9 [418.5–444.3]               ×405.7    1.1 [1.1–1.1]               native:agree wasmtime:agree
+  record-new        1247.3 [1208.3–1248.7]            ×173.5    1774.1 [1719.6–1776.9]            ×246.8    7.2 [6.8–9.4]               native:agree wasmtime:agree
+  alloc-vec2        1450.9 [1422.7–1462.2]            ×133.7    2063.0 [2012.7–2083.0]            ×190.1    10.8 [9.7–13.8]             native:agree wasmtime:agree
+  list-walk         605.3 [577.1–606.1]               ×97.2     829.3 [813.4–846.3]               ×133.2    6.2 [6.1–6.4]               native:agree wasmtime:agree
+  protocol-mono     313.0 [298.4–320.0]               ×96.5     414.8 [412.6–416.0]               ×127.8    3.2 [2.7–3.3]               native:agree wasmtime:agree
+  atom-swap         1631.6 [1612.4–1653.4]            ×80.7     2331.1 [2293.1–2364.4]            ×115.3    20.2 [18.9–21.4]            native:agree wasmtime:agree
+  protocol-bi       321.8 [319.5–482.9]               ×46.8     431.8 [427.3–433.6]               ×62.8     6.9 [6.8–17.3]              native:agree wasmtime:agree
+  vec-seq-walk      524.1 [511.0–525.9]               ×42.0     714.3 [688.8–731.0]               ×57.2     12.5 [11.8–13.0]            native:agree wasmtime:agree
+  map-get-int       662.1 [654.2–665.2]               ×33.7     896.8 [879.8–902.9]               ×45.7     19.6 [18.9–20.0]            native:agree wasmtime:agree
+  record-field      110.2 [110.2–110.7]               ×23.9     135.9 [134.2–137.0]               ×29.4     4.6 [4.4–4.7]               native:agree wasmtime:agree
+  vec-conj          473.3 [471.0–478.0]               ×22.4     630.4 [626.8–697.7]               ×29.9     21.1 [20.7–23.1]            native:agree wasmtime:agree
+  kw-lookup         180.6 [180.0–180.6]               ×19.2     245.6 [233.4–247.7]               ×26.1     9.4 [9.3–13.7]              native:agree wasmtime:agree
+  map-assoc         1307.7 [1285.4–1311.0]            ×15.7     1738.3 [1703.2–1762.9]            ×20.9     83.3 [82.2–93.2]            native:agree wasmtime:agree
+  str-concat        610.3 [607.0–613.7]               ×14.4     857.4 [852.5–859.9]               ×20.2     42.5 [40.1–45.3]            native:agree wasmtime:agree
+  vec-assoc         746.4 [729.4–753.3]               ×13.2     994.8 [983.2–1259.7]              ×17.6     56.7 [47.8–65.2]            native:agree wasmtime:agree
+  vec-nth           99.7 [97.8–100.4]                 ×11.4     108.9 [106.0–110.8]               ×12.4     8.8 [8.8–9.0]               native:agree wasmtime:agree
+  aset-long         7.4 [6.8–7.4]                     ×9.3      10.7 [10.4–11.0]                  ×13.4     0.798 [0.779–0.802]         native:agree wasmtime:agree
+  kw-eq             6.9 [6.8–6.9]                     ×8.0      10.5 [10.3–10.8]                  ×12.2     0.864 [0.858–0.864]         native:agree wasmtime:agree
+  aget-long         7.6 [7.2–7.6]                     ×7.4      11.4 [10.8–11.4]                  ×11.0     1.0 [1.0–1.0]               native:agree wasmtime:agree
+  vec-reduce        17.9 [17.4–18.2]                  ×4.0      25.7 [24.9–26.7]                  ×5.8      4.5 [4.2–4.5]               native:agree wasmtime:agree
+  double-cmp        1.6 [1.5–1.7]                     ×0.991    1.6 [1.6–1.6]                     ×1.0      1.6 [1.5–1.6]               native:agree wasmtime:agree
+  double-mul-add    1.5 [1.5–1.7]                     ×0.988    1.6 [1.6–1.6]                     ×0.990    1.6 [1.6–1.6]               native:agree wasmtime:agree
+  double-add        0.519 [0.493–0.649]               ×0.978    0.524 [0.523–0.524]               ×0.988    0.530 [0.525–0.533]         native:agree wasmtime:agree
+  long-add          0.317 [0.307–0.598]               ×0.801    0.967 [0.916–0.971]               ×2.4      0.396 [0.391–0.550]         native:agree wasmtime:agree
+  defn-call-double  1.5 [1.5–1.7]                     ×0.342    1.6 [1.5–1.6]                     ×0.343    4.5 [3.8–6.3]               native:agree wasmtime:agree
+  hof-call          0.350 [0.332–0.422]               ×0.128    1.1 [1.1–1.1]                     ×0.411    2.7 [2.7–3.4]               native:agree wasmtime:agree
+  defn-call-long    0.425 [0.331–0.493]               ×0.119    1.0 [1.0–1.2]                     ×0.289    3.6 [3.5–4.0]               native:agree wasmtime:agree
+  lazy-map-reduce   1.2 [1.2–1.3]                     ×0.078    1.4 [1.4–1.5]                     ×0.090    15.7 [15.3–17.1]            native:agree wasmtime:agree
+  closure-call      0.538 [0.454–0.639]               ×0.037    1.1 [1.1–1.1]                     ×0.078    14.5 [12.6–14.7]            native:agree wasmtime:agree
+  stored values — a value built and stored through an atom every iteration; beside the rows above, not in the headline
+  row               VS native ns [lo–hi]              ÷JVM      VS wasmtime ns [lo–hi]            ÷JVM      JVM ns [lo–hi]              answers
+  stored-map2       5993.2 [5825.3–5993.8]            ×286.4    8807.1 [8615.7–8903.4]            ×420.8    20.9 [20.0–21.7]            native:agree wasmtime:agree
+  stored-vec2       4152.4 [4136.5–4216.7]            ×203.5    5735.7 [5685.2–5737.6]            ×281.2    20.4 [20.1–21.2]            native:agree wasmtime:agree
+  stored-record     2630.2 [2554.8–2637.1]            ×117.1    3661.1 [3645.7–3764.7]            ×163.0    22.5 [21.7–22.7]            native:agree wasmtime:agree
+  scoreboard: STORED GEOMEAN VS÷JVM ×189.7 · engine native · 3 rows · 3 processes a side · answers 3/3
+  scoreboard: STORED GEOMEAN VS÷JVM ×268.1 · engine wasmtime · 3 rows · 3 processes a side · answers 3/3
+  scoreboard: GEOMEAN VS÷JVM ×9.0 · engine native · 31 rows · 3 processes a side · answers 31/31
+  scoreboard: GEOMEAN VS÷JVM ×12.9 · engine wasmtime · 31 rows · 3 processes a side · answers 31/31
+  rc=0 wall=853 s
+  Mon Dec  7 21:25:05 UTC 2026
+   21:25:05 up 44 min,  0 user,  load average: 1.21, 1.23, 1.74
+  EXIT=0
+
+---- rows.tsv (/home/user/c-sb/rows.tsv)
+  row	engine	vs_med	vs_lo	vs_hi	jvm_med	jvm_lo	jvm_hi	ratio	answers	table
+  long-add	native	0.31736	0.30708	0.59785	0.396073	0.39066	0.550051	0.8012664332080196	agree	rows
+  double-add	native	0.51879	0.49335	0.64874	0.53019	0.525078	0.532898	0.9784982742035873	agree	rows
+  double-mul-add	native	1.54913	1.46906	1.70579	1.567792	1.56434	1.579513	0.9880966352679436	agree	rows
+  double-cmp	native	1.55432	1.48122	1.6882	1.567772	1.536079	1.569706	0.9914196707174258	agree	rows
+  defn-call-long	native	0.4248	0.33148	0.49321	3.584044	3.512229	4.017009	0.11852533060420017	agree	rows
+  defn-call-double	native	1.54694	1.46888	1.70488	4.527296	3.814112	6.302682	0.34169181780912933	agree	rows
+  closure-call	native	0.53801	0.45424	0.63942	14.4742	12.617387	14.659239	0.037170275386549864	agree	rows
+  hof-call	native	0.34983	0.3315	0.42162	2.73777	2.672309	3.38153	0.1277791779440932	agree	rows
+  protocol-mono	native	313.00992	298.35094	320.00616	3.244836	2.722363	3.285969	96.4640185205046	agree	rows
+  protocol-bi	native	321.75076	319.49958	482.85899	6.879491	6.793276	17.320429	46.769558968824875	agree	rows
+  multimethod-call	native	5006.91447	4597.95929	5016.59308	13.801512	13.651833	15.949076	362.78014104541586	agree	rows
+  kw-lookup	native	180.55394	180.04118	180.57397	9.404711	9.288685	13.700167	19.19824436923155	agree	rows
+  map-get-int	native	662.1459	654.18741	665.22514	19.633517	18.944216	19.969675	33.72528212851523	agree	rows
+  map-assoc	native	1307.72816	1285.39574	1311.0199	83.268398	82.192038	93.187341	15.704975613917778	agree	rows
+  vec-nth	native	99.70815	97.76179	100.41677	8.782851	8.780612	9.019403	11.352594960338049	agree	rows
+  vec-conj	native	473.31142	470.99248	478.041	21.090346	20.657472	23.114157	22.442088906459855	agree	rows
+  vec-assoc	native	746.38804	729.39885	753.28329	56.659718	47.754814	65.178111	13.173168987533614	agree	rows
+  record-field	native	110.20142	110.19322	110.65831	4.619743	4.385624	4.668631	23.8544481803425	agree	rows
+  record-new	native	1247.27528	1208.3157	1248.68503	7.188149	6.827417	9.431387	173.5182840533773	agree	rows
+  str-concat	native	610.32321	607.03942	613.71965	42.506305	40.061773	45.253689	14.358416004402171	agree	rows
+  char-scan	native	300.50274	290.85065	306.01593	1.071947	1.061485	1.088644	280.3335799251269	agree	rows
+  aget-long	native	7.6027	7.19166	7.638	1.032077	1.00573	1.032182	7.366407738957462	agree	rows
+  aset-long	native	7.38592	6.84301	7.41545	0.797571	0.778625	0.801541	9.260517245486607	agree	rows
+  list-walk	native	605.28491	577.06197	606.0783	6.226458	6.141354	6.363409	97.21175506202724	agree	rows
+  vec-seq-walk	native	524.14445	511.03806	525.93687	12.484462	11.78564	13.027561	41.98374347248604	agree	rows
+  vec-reduce	native	17.85739	17.4496	18.18947	4.450117	4.156919	4.466292	4.01279112436819	agree	rows
+  lazy-map-reduce	native	1.22344	1.20525	1.26925	15.712076	15.340785	17.107601	0.07786622213385425	agree	rows
+  atom-swap	native	1631.5689	1612.40645	1653.40405	20.217627	18.882113	21.35772	80.70031660985732	agree	rows
+  alloc-vec2	native	1450.88885	1422.65706	1462.16022	10.849704	9.687518	13.847285	133.72612285090912	agree	rows
+  alloc-map2	native	5338.81095	5250.16162	5391.44923	13.083312	11.110527	15.920312	408.0626488155293	agree	rows
+  kw-eq	native	6.91192	6.79284	6.94661	0.864349	0.858276	0.86442	7.9966772680942535	agree	rows
+  long-add	wasmtime	0.9666	0.91575	0.97081	0.396073	0.39066	0.550051	2.440459208277262	agree	rows
+  double-add	wasmtime	0.52392	0.52326	0.52444	0.53019	0.525078	0.532898	0.9881740508119731	agree	rows
+  double-mul-add	wasmtime	1.55251	1.55221	1.57626	1.567792	1.56434	1.579513	0.9902525334993417	agree	rows
+  double-cmp	wasmtime	1.59617	1.59329	1.59662	1.567772	1.536079	1.569706	1.0181136032535345	agree	rows
+  defn-call-long	wasmtime	1.03748	1.03631	1.15578	3.584044	3.512229	4.017009	0.2894718926441751	agree	rows
+  defn-call-double	wasmtime	1.55092	1.54905	1.55299	4.527296	3.814112	6.302682	0.3425709297558631	agree	rows
+  closure-call	wasmtime	1.13084	1.12684	1.13239	14.4742	12.617387	14.659239	0.07812797943927817	agree	rows
+  hof-call	wasmtime	1.1242	1.12245	1.12551	2.73777	2.672309	3.38153	0.4106261665516096	agree	rows
+  protocol-mono	wasmtime	414.82649	412.61042	416.01273	3.244836	2.722363	3.285969	127.84205118532955	agree	rows
+  protocol-bi	wasmtime	431.78609	427.25956	433.63414	6.879491	6.793276	17.320429	62.764249564393644	agree	rows
+  multimethod-call	wasmtime	6266.32233	6021.90862	7129.08352	13.801512	13.651833	15.949076	454.0315821918642	agree	rows
+  kw-lookup	wasmtime	245.62263	233.3579	247.74195	9.404711	9.288685	13.700167	26.11697796987063	agree	rows
+  map-get-int	wasmtime	896.77098	879.78461	902.85558	19.633517	18.944216	19.969675	45.67551396930055	agree	rows
+  map-assoc	wasmtime	1738.30941	1703.16221	1762.91932	83.268398	82.192038	93.187341	20.87597998462754	agree	rows
+  vec-nth	wasmtime	108.90199	106.02789	110.76998	8.782851	8.780612	9.019403	12.399389446547595	agree	rows
+  vec-conj	wasmtime	630.35196	626.75851	697.72132	21.090346	20.657472	23.114157	29.888175376544318	agree	rows
+  vec-assoc	wasmtime	994.82398	983.19932	1259.70135	56.659718	47.754814	65.178111	17.55787030214305	agree	rows
+  record-field	wasmtime	135.93076	134.22987	136.99276	4.619743	4.385624	4.668631	29.423879207133385	agree	rows
+  record-new	wasmtime	1774.10825	1719.61819	1776.91295	7.188149	6.827417	9.431387	246.81016628898482	agree	rows
+  str-concat	wasmtime	857.44314	852.45618	859.88445	42.506305	40.061773	45.253689	20.172140109567277	agree	rows
+  char-scan	wasmtime	434.86289	418.50526	444.328	1.071947	1.061485	1.088644	405.67573769971835	agree	rows
+  aget-long	wasmtime	11.37171	10.82283	11.43139	1.032077	1.00573	1.032182	11.01827673710392	agree	rows
+  aset-long	wasmtime	10.72327	10.41977	11.03124	0.797571	0.778625	0.801541	13.444909606793626	agree	rows
+  list-walk	wasmtime	829.28571	813.41877	846.3134	6.226458	6.141354	6.363409	133.18739321778128	agree	rows
+  vec-seq-walk	wasmtime	714.32884	688.82466	731.03858	12.484462	11.78564	13.027561	57.21743075512585	agree	rows
+  vec-reduce	wasmtime	25.68442	24.94549	26.72439	4.450117	4.156919	4.466292	5.77162802685862	agree	rows
+  lazy-map-reduce	wasmtime	1.41141	1.40776	1.47556	15.712076	15.340785	17.107601	0.08982963167948017	agree	rows
+  atom-swap	wasmtime	2331.10768	2293.14282	2364.43277	20.217627	18.882113	21.35772	115.3007561174217	agree	rows
+  alloc-vec2	wasmtime	2063.00687	2012.73173	2082.98595	10.849704	9.687518	13.847285	190.14406936815976	agree	rows
+  alloc-map2	wasmtime	7754.4998	7538.82479	8332.71813	13.083312	11.110527	15.920312	592.7015880994048	agree	rows
+  kw-eq	wasmtime	10.50625	10.34848	10.7511	0.864349	0.858276	0.86442	12.155101700817609	agree	rows
+  stored-record	native	2630.23724	2554.80211	2637.05472	22.465873	21.664817	22.670178	117.07701009437737	agree	stored
+  stored-map2	native	5993.23866	5825.3227	5993.82619	20.929111	19.983256	21.673303	286.3589695711395	agree	stored
+  stored-vec2	native	4152.4206	4136.5499	4216.7123	20.400275	20.118134	21.206242	203.5472855145335	agree	stored
+  stored-record	wasmtime	3661.05624	3645.66328	3764.67127	22.465873	21.664817	22.670178	162.96078233861644	agree	stored
+  stored-map2	wasmtime	8807.13401	8615.69196	8903.3718	20.929111	19.983256	21.673303	420.8078408108209	agree	stored
+  stored-vec2	wasmtime	5735.72001	5685.17096	5737.56286	20.400275	20.118134	21.206242	281.15895545525734	agree	stored
+
+---- /home/user/c-sb/c4.sh
+  #!/usr/bin/env bash
+  # C4: the scoreboard harness on today's main, then the same-day geomean (native + wasmtime vs JVM), one process a side x3.
+  cd /home/user/valuescript
+  export XDG_CACHE_HOME=/home/user/c-cache
+  W=/home/user/c-sb
+  echo "== host"; uname -srm; nproc; free -g | head -2; java -version 2>&1 | grep version; wasmtime --version
+  echo "tip $(git rev-parse --short=10 HEAD) key $(bash toolchain/engine-prebuilt/check-pin.sh --key HEAD) engine pin.unpacked $(cat src/engine/aot/out/pin.unpacked | cut -c1-16)"
+  echo "== 1. compile (VS_ENGINE=wasmtime bin/vs compile test/perf/scoreboard/scoreboard.vs) $(date -u +%T)"; uptime
+  s=$(date +%s); VS_ENGINE=wasmtime timeout 1200 bin/vs compile test/perf/scoreboard/scoreboard.vs -o $W/scoreboard.wasm; echo "rc=$? wall=$(( $(date +%s)-s )) s"; ls -l $W/scoreboard.wasm
+  echo "== 2. vs-aot --self-test $(date -u +%T)"
+  s=$(date +%s); timeout 1200 src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $W/scoreboard.wasm --self-test; echo "rc=$? wall=$(( $(date +%s)-s )) s"
+  echo "== 3. bin/vs run test/perf/scoreboard/prim_rows.clj 1000 (native) $(date -u +%T)"
+  s=$(date +%s); timeout 1200 bin/vs run test/perf/scoreboard/prim_rows.clj 1000 > $W/prim1000.out 2>&1; echo "rc=$? wall=$(( $(date +%s)-s )) s rows=$(grep -c '^ROW ' $W/prim1000.out) srows=$(grep -c '^SROW ' $W/prim1000.out) last=$(tail -1 $W/prim1000.out)"
+  echo "== 4. scoreboard --engine both --runs 3 --cache <fresh> --out rows.tsv $(date -u +%T)"; uptime
+  rm -rf $W/vscache; mkdir -p $W/vscache
+  s=$(date +%s); timeout 3600 src/engine/aot/out/vs-aot --host --inherit-env --dir /::/ $W/scoreboard.wasm --root /home/user/valuescript --engine both --runs 3 --cache $W/vscache --out $W/rows.tsv; echo "rc=$? wall=$(( $(date +%s)-s )) s"
+  date -u; uptime
