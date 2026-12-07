@@ -73,3 +73,9 @@ STATUS 2026-12-07 17:29 ET — on John's instruction ("Get those fixes merged to
   costs two extra copies (bin.vs:53-59); moving them now breaks the zero-copy rule. rt-bin-join/new is on neither main
   nor disp-1207/k1 (VERIFIED by grep). C6 starts when K-1 carries the row.
 - Mac seat: no Mac folder is attached to this session (list_computer_folders empty); the receipt waits for John's Mac.
+
+VERIFY 2026-12-07 17:49 ET — for B's READY disp-1207/b-loader 484f706b5c (B said "NOT VERIFIED: nothing here can run ValueScript code"):
+  `VS_ENGINE=wasmtime bin/vs test -v release_test` on a checkout of 484f706b5c, fresh cache, this box (wasmtime 45.0.1):
+  release_test.vs 44 passed 0 failed — 44 = every `is` in the file (main 8062c6b678 has 36), so the new boot-manifest
+  deftest's 8 ran and passed; also builder_first_push_release_test 30/0, pmap_release_test 28/0; VS-TEST files=3 pass=3
+  fail=0 walled=0 (5:44-5:49 PM ET). VERIFIED. Log: /home/user/c-logs/b-release-test.log (box-local).
