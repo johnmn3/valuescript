@@ -46,8 +46,10 @@
 (deftest the-evaluator-serves-every-directory
   (let [c (text "src/engine/aot/vs.c") a (text "toolchain/eval-any.vs")]
     (is (str/includes? c "sha_update(&s, \"vs-e-snap-v2\\n\", 13);"))
-    (is (not (re-find #"sha_update\(&s, CWD, strlen\(CWD\)\);\s*sha_update\(&s, \"\\n\", 1\);\s*sha_update\(&s, env" c))
-        "snap_dir hashes no working directory")
+    (testing "snap_dir hashes no working directory (the REPL's own keys, repl_snap_dir and the entry's, are not this)"
+      (let [i (str/index-of c "static int snap_dir(") j (when i (str/index-of c "sha_hex(&s, hex);" i))]
+        (is (and i j))
+        (is (not (str/includes? (subs c (or i 0) (or j 0)) "sha_update(&s, CWD")))))
     (testing "eval-any reads the project after the snap point, never before it"
       (let [i-snap (str/index-of a "(eval-any-snap-point)\n") i-cp (str/index-of a "(rs/project-classpath)")]
         (is (and i-snap i-cp (< i-snap i-cp)))))))
