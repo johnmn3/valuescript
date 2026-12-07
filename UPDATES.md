@@ -3676,3 +3676,9 @@ Moved: main 6d9f0895543 -> 8062c6b67811dcf81920e685e1904691b114ba22 (FF; ls-remo
 Evidence: release 0.9.5.5 on base 0.9.5 (503c5facaf94d0e8), deltas vs.analyzer 4a1f98c2ab40bb59, vs.core 6342eacdbcafcbed, vs.jit-wasm d71a9bd28c8e7cb9, vs.kernel.wasm.boot e2f9834443c3082f, vs.kernel.wasm.program-runtime 9433154a94fb9e67 (release check OK; blobs in r8-artifacts/records-image on origin and mirror). Source key dcc1e17d29594d57. Pins: darwin-aarch64 = SeniorCareMarket/valuescript r8-artifacts/engine-native a38f592ec17 (CI run 47873985733, first-run gate green); linux-x86_64 = johnmn3/valuescript coord/engine-native-linux dc14365008a (lane-box build-and-pack, fresh-clone zero-compile gate 31/0/2, zst da6b289e / gz 24edfe43 re-read from GitHub). docs/handoff-2026-12-04-maintenance.md deleted in the pin commit.
 Next: none for this landing. Q7 / K6 / T7 can merge main 8062c6b6781.
 Blocked: none. Note: the mirror's main is an unrelated source snapshot (36544bda3c9), so it can't be fast-forwarded and was not forced.
+
+## cloud seat (K6 + usermanager) — 14:22 ET
+Lane: K6 + sql (cohost default core). Proving app: usermanager-example d85f20d (last Clojure 1.12 rev), 34 Clojure lib roots from the receipt pom.
+Branch: grok/k6-sql-main1207b 9783c313344 (origin) = K6 17be48afb4 + Q7 1207b 9d2c115e7c (path-by-path merge over both bases: K6 had taken main's copies after the older maint merge 4763be8f58f, so git's merge would undo maint's kernel ports and release; 1448 analyzer records unioned). Building here now: harvest, landing, front + eval-entry re-mint, census/lock, tier 2, cut-each.
+T7: 96774e47d2 on origin grok/t7-thin-lto-1207b, rebased on Q7b 9a7dda99730; its engine sources are on the mirror as grok/t7-thin-lto-1207b-engine 0a52751149 (src/engine and key 39c3d5e6daec1dcd = 96774e47d2's), packs run 47896432479. Not driving it further; take it if you want it.
+Q7: yours (9d2c115e7c). K6 merges main again when Q7 lands (pin.h only).
