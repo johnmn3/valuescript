@@ -112,3 +112,20 @@ side's own choice (ExtCID v3, the in-header digest); P5 brings it to eve's model
 
 Should a collection value get its ExtCID digest only when its identity is first asked for (a parent's image, `=`,
 `hash`, an atom's commit, the wire), instead of at construction — yes or no?
+
+## 8. The port onto the tip (eve-release, 2026-12-06, John ruled 7:13 PM ET: land it)
+
+- c620bb48be applied 3-way onto origin e965bd74fe: two conflicts, both at the on-demand seal calls (eve.vs `_slot_image`,
+  hamt.vs `_cc_seal`), where the tip already had debc03671d's `list_seal_pending` beside `vec_seal_pending`. Resolved as
+  `coll_seal_pending` then `list_seal_pending` (a no-op once the block is sealed). Commit c9633ab63d.
+- Crossing #12 (`rk_slot`) fixed: it seals a pending child before copying its SHA (b010429910, not yet built).
+- P5 pair `/scratch-esc/linkp5` (built from c9633ab63d, 10:02 PM ET, ARM-CHECK and UNRESOLVED-CALLEES CLEAN). §4 tests on it,
+  22:03–22:39 ET: PASS attestation (82), attestation_branches (119), canonical_form (83), set_map_distinct (47),
+  scalar_blocks (52), linear_accumulator (45), meter_input (124), kcas_displaced_old (12), net_fixtures (301),
+  map_key_values (23), pscr_promote_pad (19). WALLED: merkle_eq (run: java.lang.Long/parseLong), merkle_diff (compile
+  timeout 600 s), merkle_sorted (run: eve.net.bytes/unhex), merkle_phase5_cas_probe (compile: rt-kstat-alloc-bytes
+  unresolved), struct_value_digest (run: vs.base.net.bytes/from-b64), net_walk (compile rc 1). Each WALLED reason is an
+  unresolved name or a compile wall, not an answer. Whether the shipped builder walls them the same way is NOT VERIFIED yet
+  (baseline job `/scratch-esc/job-p5-base.sh`, held behind ER-15 on heavy.lock).
+- Identity (§4): not yet read. The first run used `VS_WORKERS=1`, which `bin/vs` now refuses ("use --max-threads"), so both
+  runs exited with rc 2. The baseline job reruns it with VS_MAX_THREADS=1.
