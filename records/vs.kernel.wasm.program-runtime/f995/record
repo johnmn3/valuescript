@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f995
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fb38fb880ec33866cc1777638510ca36e7dd9d47454174e99749ff2c269fdcc2 146
-module kbody k1.body sha256:af09fe4ee75857eb1d658124796f127ed9c725c14e06ef555f922a89131aeff6 27 mode=k1
+module kbody k1.body sha256:ed26170c50377d5d4aafe4c28a002647c73bab0d96e3f7415a6fa560e3ca95ba 27 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:clojure.string/includes?"
 layout kernel
-minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tw_hash_row
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:600cfa505f4c5ad28c1f8b4c555016c1e88085d94cf32209832b0fa43d843fa4 183
-module kbody k1.body sha256:715d5c59d49efd4bc0823aac14c1cefd73cf082e54347c07ace4c8b88abed4e0 24 mode=k1
+module kbody k1.body sha256:8f5be0727b1c385bea014ae090c5265be6d0e2c9d115a335b51cd263264959f7 24 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-str-hash32"
 layout kernel
-minter 736a19eb532a0c5d5f4ba21885963fd315268b520e14bdebc82f20f90dfdcb55
+minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
