@@ -6,7 +6,7 @@
 #     vs/ was split from — atom.broker@<commit>:<path>, 9 to 40 hex digits (opened there with git show; not fetched)
 #     or a receipt of this repository's own history, valuescript@<commit>:<path> (its folder left the tree; the path
 #     must exist at that commit when the commit is in the clone — a shallow clone without it reads the pin as written)
-#   - the procedure corpus — vs/docs/procedure.md whole, and the build-procedure pointer sections of root CLAUDE.md and
+#   - the procedure corpus — vs/docs/procedure.md and vs/docs/maintenance.md whole, and the build-procedure pointer sections of root CLAUDE.md and
 #     root AGENTS.md: every duration written there ("~6 min", "45 s", "3.2 h", "8m13s") is a ledger reference
 #     `[price:<leg>]` instead, and every `[price:<leg>]` names a row
 # Prints one line per failure and `CHECK-PRICES: OK (<rows> rows, <refs> references)` or `CHECK-PRICES: FAILED`;
@@ -73,6 +73,8 @@ def ledger():
 
 def corpus():
     yield 'vs/docs/procedure.md', open(os.path.join(VS, 'docs', 'procedure.md'), encoding='utf-8').read().split('\n'), 1
+    # the maintenance tiers' prices (2026-12-04): the tiers are run by the same hands as the procedure
+    yield 'vs/docs/maintenance.md', open(os.path.join(VS, 'docs', 'maintenance.md'), encoding='utf-8').read().split('\n'), 1
     # the pointer sections live in the parent repository's root files; a standalone VS tree has no parent to point from
     for name, head in (SECTIONS if P else []):
         lines = open(os.path.join(REPO, name), encoding='utf-8').read().split('\n')

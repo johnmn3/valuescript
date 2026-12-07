@@ -45,20 +45,32 @@
 ;; The band's floor is 3,900, not 4,000: the differential carries ~20 blocks (0.5%) of inter-arm reuse slack,
 ;; and the earlier [4000 4400] floor encoded one builder's +1 reading of the for/vec form as if exact. The
 ;; pin still refuses a two-block instance (~7,960) by a wide margin.
+;; Each census reads a SETTLED tally (2026-12-04): since the W2b landing (2026-11-13) the toss's flush is batched — a zero waits
+;; for the unit's toss, the queue's pressure mark or T = 1,024 zeros this thread parked (tally.vs tl_toss_flush_due) — and a
+;; parked block is a used block to the census, so the differential read the batch's phase: MEASURED on the shipped pair
+;; (source c50888b67, one process, the interpreter) 2,357 then 4,002 for the same arms back to back, and 5,628 in the suite.
+;; A settle before each census (the epoch moved past every parked block, the zero queue flushed: kcas_displaced_old_test.vs's
+;; settle) reads 3,997 and 3,997: one block per instance, the contract.
+(defn- settle! []
+  (dotimes [_ 4] (vs.core/rt-epoch-inc))
+  (dotimes [_ 3] (vs.core/rt-sweep)))
 (defn- build-4000 [f]
   (loop [i 0 acc []]
     (if (< i 4000) (recur (inc i) (conj acc (f i))) acc)))
 
 (deftest instance-is-one-fixed-layout-block
   (let [_    (build-4000 (fn [i] i))
+        _    (settle!)
         b0   (used-blocks)
         base (build-4000 (fn [i] i))
+        _    (settle!)
         b1   (used-blocks)
         keep (build-4000 (fn [i] (P2. i i)))
+        _    (settle!)
         b2   (used-blocks)
         d    (- (- b2 b1) (- b1 b0))]
     (is (= [4000 4000] [(count base) (count keep)]))
-    (is (<= 3900 d 4400))))
+    (is (<= 3900 d 4400) (str "the differential " d))))
 
 (deftest class-of-an-instance-is-the-type
   (is (and (= (class (T. 1)) T)

@@ -3,6 +3,7 @@ form-count
 form-nth
 nil?
 not
+number?
 str
 vs.analyzer/mx-arity-ok?
 vs.analyzer/mx-call-loaded

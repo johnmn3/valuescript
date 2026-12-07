@@ -17,7 +17,7 @@
 (ns lazy-throw-restore-race-test
   (:require [clojure.test :refer [deftest is testing]]
             [vs.memstat :as m]
-            [vs.thread :refer [thread-future thread-join]]))
+            [vs.thread :refer [thread-future thread-join mesh-active?]]))
 
 (defn- live [] (reduce + (:live (m/classes))))
 
@@ -67,8 +67,13 @@
 ;; ── the race: W workers force the same K throw-once carriers in the same order ──────────────────────────────────────────
 (def ^:private k 3000)
 
+;; the start gate's spin. ON ONE THREAD NO OTHER THREAD CAN MOVE THE GATE: thread-future there is future-call, the body
+;; run now on the caller (vs.base.thread/thread-future), so the first future would spin to the cap — 100,000,000 rounds
+;; of one call the interpreter tier never promotes (no on-stack replacement; vs.main.build/program-argv) — before the
+;; second future is made. So the cap is the mesh's alone.
 (defn- spin [gate w]
-  (loop [s 0] (if (and (< @gate w) (< s 100000000)) (recur (inc s)) s)))
+  (let [cap (if (mesh-active?) 100000000 0)]
+    (loop [s 0] (if (and (< @gate w) (< s cap)) (recur (inc s)) s))))
 
 (defn- force-all [seqs gate w]
   (swap! gate inc)

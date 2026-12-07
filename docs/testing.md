@@ -15,7 +15,10 @@ bin/vs test --rebank                       # the whole suite, then the receipt r
 `vs test` discovers every `.vs` and `.cljs` file under `test/` (`VS_TEST_DIR` overrides), and for each one, in a scratch copy:
 **compiles** it exactly as `vs compile` does (linked over the core, behind the `clojure.test` prelude when the file
 names it, windowed past the size threshold) and **runs** the linked module under wasmtime, the working directory
-preopened as `/`. Each step is bounded by `VS_TEST_TIMEOUT` seconds (default 60).
+preopened as `/`. The compile is bounded by `VS_TEST_COMPILE_TIMEOUT` seconds (default 600) and the run by
+`VS_TEST_TIMEOUT` seconds (default 60); a file's `;; vs-test-timeout: N` in its first 20 lines raises both. The compile
+has its own bound because its time follows the source it composes, not the test: `binary_abi_test.vs` composes 36
+`java.*` shim sources and compiles in 101 s alone on four CPUs (2026-12-04), and under `--jobs 3` each compile gets one.
 
 | verdict  | when                                                                                                                                                                                                                                                |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

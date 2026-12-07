@@ -1,7 +1,7 @@
 ;; var_optout_test.vs — THE LINK's per-var opt-out (D9-15/D9-16; design model-migration-act9-var-optout-design.md):
 ;; a fn def whose var is ^:dynamic or ^:redef is called through its Var on EVERY link, so `binding` (a ^:dynamic var)
-;; and `with-redefs` reach a caller compiled before them, as in Clojure — while a plain var stays `:direct`'s (Clojure's
-;; direct linking: with-redefs does not reach a direct-linked caller; D4-84's ruling for the shipped link).
+;; and `with-redefs` reach a caller compiled before them, as in Clojure (a plain var is reached as well since — see
+;; a-plain-var-is-reached-and-restored; D4-84's `:direct` answer for it no longer holds on the shipped pair).
 ;; MEASURED before the change (2026-11-02, data/model-migration/act9-a-followon/optout.vs), on the shipped ee761ffa, main's
 ;; 3967497266143636 and the lazy-keep pair 8154893525939fc0: every opted row answered the OLD body ([:old 1]).
 ;; Arities: 1 and 3 (the u.W<n> route), 4 (the packed route), 9 and variadic (a spread site past seven args, through
@@ -59,7 +59,11 @@
     (is (= [:old 1] (call-r1 1)))
     (is (= [:old 1 2 3 4] (call-r4 1)))))
 
-(deftest a-plain-var-stays-direct
-  (testing ":direct's semantics for a var that does not opt out — Clojure's direct linking (D4-84)"
+;; a plain var is reached too: with-redefs swaps its root and an earlier-compiled caller reads it, as on the JVM, where
+;; a user namespace is not direct-linked (with_redefs_caller_test.vs pins the same at arities 1 3 4 and rest). This case
+;; pinned D4-84's `:direct` answer, [:old 1], until 2026-12-04; the shipped pair answers [:new 1], and [:old 1] after.
+(deftest a-plain-var-is-reached-and-restored
+  (testing "with-redefs reaches a plain var's earlier-compiled caller, and the old body answers after it"
     (with-redefs [plain1 (fn [a] [:new a])]
-      (is (= [:old 1] (call-plain1 1))))))
+      (is (= [:new 1] (call-plain1 1))))
+    (is (= [:old 1] (call-plain1 1)))))

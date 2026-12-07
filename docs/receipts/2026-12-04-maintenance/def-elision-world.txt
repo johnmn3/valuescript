@@ -1,0 +1,16 @@
+# def_elision_world with its namespace in REPL mode (^{:vs/repl true}), shipped pair ce42d7d8ed8610d0, 2026-12-04 ET.
+# Through the runner (bin/vs test), then compiled and run natively with its output kept.
+
+## the runner
+  FAIL    vs/def_elision_world_test.vs  (7 passed, 2 failed)
+VS-TEST: files=1 pass=0 fail=1 walled=0
+
+## native, output kept
+q7 start 02:35:23 PM
+compile rc 0 200s 16888437B
+cold rc 0 1s 7 passed, 2 failed
+warm rc 0 0s 7 passed, 2 failed
+FAIL: (<= (- (live-blocks) b) 1)
+FAIL: (<= (- (now-ms) t0) 1)
+7 passed, 2 failed
+q7 end 02:38:44 PM

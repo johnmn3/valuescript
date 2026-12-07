@@ -1070,8 +1070,10 @@ keep	vs.core/-c2-conj2
 keep	vs.core/-c2-get2
 keep	vs.core/-c2-get3
 keep	vs.core/-c2-hash-map4
+keep	vs.core/-c2-hash-set0
 keep	vs.core/-c2-nth2
 keep	vs.core/-c2-nth3
+keep	vs.core/-c2-vector0
 keep	vs.core/-c2-vector1
 keep	vs.core/-c2-vector2
 keep	vs.core/-c2-vector4
@@ -1205,6 +1207,7 @@ keep	vs.core/prog--clojure-string--index-of
 keep	vs.core/prog--clojure-string--split-lines
 keep	vs.core/prog--commute--3
 keep	vs.core/prog--compare-and-set!--3
+keep	vs.core/prog--complement--1
 keep	vs.core/prog--concat--0
 keep	vs.core/prog--concat--1
 keep	vs.core/prog--concat--2
@@ -1216,6 +1219,7 @@ keep	vs.core/prog--conj!--2
 keep	vs.core/prog--conj--3
 keep	vs.core/prog--conj--4
 keep	vs.core/prog--cons
+keep	vs.core/prog--constantly--1
 keep	vs.core/prog--contains?--2
 keep	vs.core/prog--count--1
 keep	vs.core/prog--defmethod-add--3
@@ -1234,11 +1238,13 @@ keep	vs.core/prog--filter
 keep	vs.core/prog--filterv
 keep	vs.core/prog--first
 keep	vs.core/prog--float?--1
+keep	vs.core/prog--frequencies--1
 keep	vs.core/prog--gensym--1
 keep	vs.core/prog--get--2
 keep	vs.core/prog--get--3
 keep	vs.core/prog--get-in--2
 keep	vs.core/prog--get-in--3
+keep	vs.core/prog--group-by--2
 keep	vs.core/prog--halt-when--2
 keep	vs.core/prog--hash-set--0
 keep	vs.core/prog--hash-set--1
@@ -1368,6 +1374,7 @@ keep	vs.core/prog--symbol--2
 keep	vs.core/prog--tagged-literal--2
 keep	vs.core/prog--take--2
 keep	vs.core/prog--take-nth--2
+keep	vs.core/prog--take-while--2
 keep	vs.core/prog--thread-future
 keep	vs.core/prog--trampoline--2
 keep	vs.core/prog--transient--1
@@ -1622,6 +1629,7 @@ keep	vs.core/prog-h-ns-update!
 keep	vs.core/prog-h-nth-method
 keep	vs.core/prog-h-nth-unsupported
 keep	vs.core/prog-h-nth-unsupported?
+keep	vs.core/prog-h-num-lzrange
 keep	vs.core/prog-h-pa-cap
 keep	vs.core/prog-h-pa-long
 keep	vs.core/prog-h-par-place

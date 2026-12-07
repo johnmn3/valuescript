@@ -4307,7 +4307,8 @@
           ;; method at one argument only, so the 3-arg call fell to vs.interop/invoke and RUN-TRIPped it.
           ;; String's own from-index contract (an index or -1, in chars) is vs.core's prog-h-jindex-of /
           ;; prog-h-jlast-index-of — routed here, ahead of the invoke arm.
-          (and (java-lowering? ns) (= (form-count form) 4)
+          ;; a LANGUAGE namespace ({:vs/lang true}) keeps the host leg's byte indexes (A1's rule, text-full-name)
+          (and (java-lowering? ns) (= (form-count form) 4) (not (vs.analyzer-scope/nsc-lang? ns))
                (or (= hn ".indexOf") (= hn ".lastIndexOf")))
             (make-call-node (make-var-node (__vs-internId (if (= hn ".indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
                                            (if (= hn ".indexOf") "vs.core/prog-h-jindex-of" "vs.core/prog-h-jlast-index-of"))
@@ -19041,14 +19042,14 @@
             (vs-analyze (make-list (accumulator-2 (reader-symbol "coll?") t)) scope ns opts)
             (vs-analyze (make-list (__vs-jsConcat (accumulator-2 (reader-symbol m) t) (form-slice form 2))) scope ns opts)
             (java-invoke-node m form scope ns opts))
-          (and (= m "charAt") (= (form-count form) 3))
+          (and (= m "charAt") (= (form-count form) 3) (not (vs.analyzer-scope/nsc-lang? ns)))
           ;; a String's charAt is a CHAR (UP1 A1 — Clojure's `(.charAt s i)` is a Character): the char at index i as
           ;; core `nth` reads a string (out of range throws, as Java's charAt does); the host leg answers a one-byte
           ;; string, which the language's own `vs.` namespaces keep (no lowering there)
           (make-call-node (make-var-node (__vs-internId "nth") "nth")
                           (form-vec (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                        (vs-analyze-child (form-nth form 2) scope ns opts 2))))
-          (and (= m "substring") (or (= (form-count form) 3) (= (form-count form) 4)))
+          (and (= m "substring") (or (= (form-count form) 3) (= (form-count form) 4)) (not (vs.analyzer-scope/nsc-lang? ns)))
           ;; a String's substring is the JDK's (UP1 host-surface, c6283): char indexes, and a bounds fault throws
           ;; StringIndexOutOfBoundsException — vs.core/char-subs's contract. The host leg's sub1/sub2 clamp (JS
           ;; semantics) and stay for the language's own namespaces, whose code is written against the builder's
@@ -19060,7 +19061,12 @@
                                       (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                                              (vs-analyze-child (form-nth form 2) scope ns opts 2))
                                                          (vs-analyze-child (form-nth form 3) scope ns opts 3)))))
-          (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3))
+          (and (or (= m "indexOf") (= m "lastIndexOf")) (= (form-count form) 3) (not (vs.analyzer-scope/nsc-lang? ns)))
+          ;; THESE STRING ARMS (charAt, substring, indexOf / lastIndexOf) ARE A USER NAMESPACE'S (A1's rule, by the marker:
+          ;; L10): a language namespace keeps the host leg's bytes, which its subs / count read. MEASURED before
+          ;; (2026-12-04, the suite at 35c8fc3e0f6): js.String — {:vs/lang true}, not named vs., so java-lowering? held —
+          ;; took the char indexOf beside its byte subs, and (.split "héllo=wörld" "=") answered ["héll" "" "wörld"]
+          ;; (test/cljs/js_string_test.cljs)
           ;; a String's 2-arg indexOf / lastIndexOf is the JDK's (D69): char indexes, -1 on a miss — the
           ;; 3-arg route's own helpers (vs.core/prog-h-jindex-of / prog-h-jlast-index-of, c6244) at from 0 /
           ;; at from past every char index. The host leg counts BYTES, so (.indexOf "é-b" "-") answered 2
@@ -20965,7 +20971,7 @@
       ;; Clojure's ArityException for a macro call, the two implicit arguments not counted (Compiler.macroexpand1,
       ;; 1.12.0 :7527-7534): `Wrong number of args (1) passed to: ns/name`. MEASURED before (sem/arity1.vs): the fn's
       ;; own error, `Wrong number of args (3) passed to a fn`
-      (and (not (nil? ar)) (not (mx-arity-ok? ar n)))
+      (and (not (nil? ar)) (not (number? ar)) (not (mx-arity-ok? ar n)))  ;; a host registers a stamp, not arities: no check
         (vs-compile-error! (str "Wrong number of args (" n ") passed to: " q))
       :else (mx-call-loaded lf f (mx-env-map scope)))))
 ;; mx-var-fn: the fn the var of qname holds, else nil (Clojure: `v.applyTo(…)`, the Var's CURRENT root). The lookup

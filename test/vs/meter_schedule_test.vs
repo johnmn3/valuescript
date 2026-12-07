@@ -12,7 +12,8 @@
 ;;    opcode (0 is \"no such instruction\"); a 0xfc-prefixed one is written 0xfc00 + its index (unary-opcode);
 ;;  - (b! st x), a byte at the instruction's head: the integers in x are opcodes, but a b! right after a b! is that
 ;;    instruction's immediate (a block type, a memory index, a computed sub-opcode), and after a prefix byte (0xfc,
-;;    0xfe) the next form's literal b! writes are its sub-opcode;
+;;    0xfe) the next form's b! writes are its sub-opcode — a literal, or the integers of a computed one
+;;    (`(b! st (if w? 0x49 0x48))`, read since 2026-12-04);
 ;;  - three builder calls: wb/i32-const writes 0x41 and wb/f64-const 0x44 (wasm_builder.vs:437-448), jw/wuni-code-end
 ;;    the body's end 0x0b (jit_wasm.vs:11391-11392).
 
@@ -32,13 +33,14 @@
 (defn- b-lit [f] (let [x (nth f 2)] (if (integer? x) x nil)))
 
 (defn- subops
-  "the literal sub-opcodes the b! writes that open a sequence inside form write"
+  "the sub-opcodes the b! writes that open a sequence inside form write: a literal, or each integer of a computed one
+   (`(b! st (if w? 0x49 0x48))`, an atomic's width choosing its sub-opcode)"
   [form]
-  (cond (b-call? form) (if (b-lit form) [(b-lit form)] [])
+  (cond (b-call? form) (ints-in (nth form 2))
         (seq? form) (let [xs (vec form)]
                       (vec (mapcat (fn [i] (let [e (nth xs i)]
                                              (cond (and (b-call? e) (or (= i 0) (not (b-call? (nth xs (dec i))))))
-                                                   (if (b-lit e) [(b-lit e)] [])
+                                                   (ints-in (nth e 2))
                                                    (seq? e) (subops e)
                                                    :else [])))
                                    (range (count xs)))))
@@ -82,11 +84,20 @@
                          (s/op-key 0xfe 0x10) (s/op-key 0xfe 0x11) (s/op-key 0xfe 0x17) (s/op-key 0xfe 0x18)
                          (s/op-key 0xfe 0x48) (s/op-key 0xfe 0x1e)                ; the atomics' sub-opcodes
                          0x41 0x44])))
+    ;; This case asserted 0x40 absent (as the empty block type) until 2026-12-04: the encoder writes memory.grow itself
+    ;; since its kernel arms (encode.vs wasm/memory-grow, "0x40 0x00"), at an instruction's head after its operand's enc!,
+    ;; so 0x40 is an opcode it emits and S0 has its row. The block-type guard is held on the reader directly.
+    (testing "memory.grow is the encoder's own write"
+      (is (contains? found 0x40)))
     (testing "no immediate read as an opcode: a block type, a memory index, a raw sub-opcode"
-      (is (not (contains? found 0x40)))
+      (is (= [0x02] (writes '((b! st 0x02) (b! st 0x40)))) "a block type: the b! right after an opcode's b! is its immediate")
       (is (not (contains? found 0xff)))
-      (is (not (contains? found 0x11)) "0xfe 0x11's sub-opcode is not call_indirect")
-      (is (not (contains? found 0x17)) "nor is 0xfe 0x17's an operator of its own"))
+      (is (not (contains? found 0x17)) "0xfe 0x17's sub-opcode is not an operator of its own"))
+    ;; This case asserted 0x11 absent ("0xfe 0x11's sub-opcode is not call_indirect") until 2026-12-04: the encoder
+    ;; writes call_indirect itself since wasm/call-indirect (encode.vs, "0x11 typeidx tableidx"), at an instruction's head.
+    (testing "call_indirect is the encoder's own write, and the computed atomic sub-opcodes are read"
+      (is (contains? found 0x11))
+      (is (every? found [(s/op-key 0xfe 0x49) (s/op-key 0xfe 0x1f) (s/op-key 0xfe 0x25) (s/op-key 0xfe 0x26)])))
     (testing "every one has an S0 row"
       (is (= [] (vec (sort (remove (fn [k] (contains? (:s0 s/sigma-v1) k)) found))))))))
 

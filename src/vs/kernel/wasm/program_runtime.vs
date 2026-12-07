@@ -5312,32 +5312,14 @@
      (wasm/defn aresc [r]
        (wasm/when (wasm/zero? (cursorp r)) (wasm/unreachable))
        0)
-     ;; ── #tag application (cluster C): vs-apply-tag, the u.f3 leg ────────────
-     ;; JS leg = reader.vs vs-apply-tag's dispatch + the runtime host leg
-     ;; c5_tagReader. `custom` ≡ nil by the opts invariant (readers ≡ {} on
-     ;; every mintable cursor — the reader host leg; c5_tagReader is
-     ;; idx(readers, tag) -> undefined), so the custom arm never fires and the
-     ;; dispatch is on the tag's CONTENT:
-     ;;   "inst" -> a READER EXCEPTION ($rdr_throw: "#inst is not supported (no instant type on this runtime)").
-     ;;      NEEDS-NEW-BLOCK, the ratio/bigdec verdict class: the
-     ;;      JS leg mints {_type:'inst', ms} (the runtime host leg c5_instLiteral)
-     ;;      and kernel_collections.vs carries no inst type-key (measured: 0 hits) — a slab
-     ;;      inst rep must be designed before this arm can answer.
-     ;;   "js"   -> a READER EXCEPTION ("#js is not supported (no JavaScript host on this runtime)"): #js builds a
-     ;;      JavaScript object (the JS leg's markJs mutated form._meta for its emitter), and this runtime has none —
-     ;;      JVM Clojure's reader answers the same tag with "No reader function for tag js". A compiled source that
-     ;;      spells #js stops at its read, named (boot.wat stage 1: `X 1 … #js is not supported …`, rc 75).
-     ;;   Both were in-arm `unreachable`s (rc 134, uncatchable, in a program's read-string and in the compiler's own
-     ;;   read) until sim-fixes-2 d2c.
-     ;;   "uuid" -> a string form wraps as the 2-slot list `(uuid form)`; a
-     ;;      non-string form passes through (reader.vs:924-930 — note the JS
-     ;;      leg's isString is `typeof === 'string'`, which is TRUE for a
-     ;;      marker-string SYMBOL too, and $str_is reproduces exactly that,
-     ;;      quirk included).
-     ;;   default -> the 3-slot list `(tagged-literal :tag form)`
-     ;;      (reader.vs:932-939: marker sym + keyword(tag) + form).
-     ;; The receiver checks (a cursor, a string tag) still trap IN-ARM: a reader that hands them anything else is a
-     ;; compiler defect, not malformed input.
+     ;; ── #tag application: no leg (2026-12-04) ─────────────────────────────────────────────────────────────────────
+     ;; vs.reader/vs-apply-tag is reader.vs's own defn, compiled with the corpus (records/vs.reader/vs-apply-tag). Its
+     ;; u.f3 leg here ($vat) answered uuid and the tagged-literal default in-module and refused #inst ("#inst is not
+     ;; supported (no instant type on this runtime)") from before the reader had an instant; the leg row outlived that,
+     ;; and since it binds ahead of the record a direct (vs-apply-tag rdr "inst" s) still threw while read-string and a
+     ;; source literal (reader.vs's dispatch to vs-read-inst) answered the java.util.Date map. MEASURED on the shipped
+     ;; pair (source c50888b67): reader_apply_tag_test 9 passed, 4 failed (the four #inst rows). The source's arms are
+     ;; the leg's for uuid, #js and the default; its #inst arm builds the instant (inst-literal).
      ;; $tag_is — tag content == an ASCII literal of n <= 8 bytes packed LE.
      (wasm/defn- tag_is [s :- :i32 n :- :i32 lit :- :i64]
        (wasm/let [i 0]
@@ -5510,22 +5492,6 @@
      ;;
      (wasm/defn vq [form]
        (list2 (mklit 1918989825 0 4) form))
-     (wasm/defn vat [rdr tag form]
-       (wasm/when (wasm/zero? (cursorp rdr)) (wasm/unreachable))
-       (wasm/when (wasm/zero? (kernel/string_is_string tag)) (wasm/unreachable))
-       ;; "inst" / "js" — reader exceptions, catchable (see the header)
-       (wasm/when (tag_is tag 4 1953721961)
-         (wasm/return (rdr_throw rdr (rdr_msg_inst))))
-       (wasm/when (tag_is tag 2 29546)
-         (wasm/return (rdr_throw rdr (rdr_msg_js))))
-       ;; "uuid"
-       (wasm/when (tag_is tag 4 1684632949)
-         (wasm/when (wasm/zero? (kernel/string_is_string form))
-           (wasm/return form))
-         (wasm/return (list2 (mklit 431266034945 0 5) form)))
-       ;; default: (tagged-literal :tag form)
-       (list3 (mklit (wasm/i64-const "0x2d64656767617401") (wasm/i64-const "0x6c61726574696c") 15)
-         (kw_of_str tag) form))
      ;; char(code) -> 1-codepoint string, UTF-8 encoded (JS String.fromCharCode
      ;; over the reader's \uXXXX / \oNNN escape domain).
      ;; charAt: the one-byte string of byte i — vs/docs/abi.md §Bytes, "one character per byte (0–255)", the string
@@ -14823,11 +14789,11 @@
      ;;     fn / fn* (their bodies are frames — a def there is a frame def,
      ;;     never the unit's, and takes the frame's own channel). One
      ;;     qualification: a defn / defmacro (or a def with a fn init) of
-     ;;     unsplit shape reached by the descent is not counted — its body
-     ;;     is installed under fn: evidence by the frame machinery, and
-     ;;     the rd: channel has no var to serve inside the frame
-     ;;     ($dfs_skip_def). Split shapes are counted: their dispatcher
-     ;;     materializes in the var, the channel rd: serves.
+     ;;     unsplit shape reached by the descent is counted (pass 1) but
+     ;;     takes no mark here (pass 2, $dfs_skip_def): its fn: evidence is
+     ;;     the frame machinery's, and a twice-defined one's rd: mark is
+     ;;     $lf_walk's, which lifts it through $hb_lift and keeps its
+     ;;     binding at its site.
      ;; A def's mark key is its qualified name, spelled as the analyzer's
      ;; vs-def-core spells it: the current ns name, "/", the def's name. That
      ;; spelling is the identity for every vs.* namespace (cljs-spelled's
@@ -14950,17 +14916,21 @@
              (wasm/br l)))
          0))
      ;; a def form the def-index descent (dfs_walk's vector and fallback
-     ;; walks) must not count: a defn / defn- / defmacro — or a def whose
-     ;; init is a fn form — of UNSPLIT shape, nested inside another form.
-     ;; Its body is installed under its fn: evidence by the frame
-     ;; machinery; counting it as a unit duplicate withholds that
-     ;; evidence for the rd: var channel, which has no var to serve
-     ;; inside the frame (MEASURED on the descent's first pair: the
-     ;; single-arity nested def's call read as an unresolved callee in
-     ;; a fn literal and trapped in a top-level let, while the
-     ;; multi-arity nested def flipped correctly). Split shapes are
-     ;; counted: their dispatcher materializes in the var, the channel
-     ;; rd: serves.
+     ;; walks) marks nothing for in pass 2: a defn / defn- / defmacro — or
+     ;; a def whose init is a fn form — of UNSPLIT shape, nested inside
+     ;; another form. Its body is installed under its fn: evidence by the
+     ;; frame machinery. Pass 1 counts it: a name the unit defines twice
+     ;; takes rp:, and $lf_walk then lifts each nested def's body through
+     ;; $hb_lift under a private name, keeps its binding at its site and
+     ;; rd:-marks its calls ($rd_mark), so the var is set where the def
+     ;; runs. History: until 2026-12-04 pass 1 skipped it too — the
+     ;; descent's first pair had hoisted a counted nested def under its
+     ;; public name, whose calls through a var nobody set read as an
+     ;; unresolved callee in a fn literal and trapped in a top-level let;
+     ;; skipping the count left `(let [] (defn s2 [x] [x]) (defn s2 [x]
+     ;; [x x x]) (s2 1))` answering [1] (jit_nested_redef_test). Split
+     ;; shapes are marked as well: their dispatcher materializes in the
+     ;; var, the channel rd: serves.
      (wasm/defn- dfs_skip_def [e]
        (wasm/let [hn 0 len 0 iidx 2 init 0]
          (wasm/when (wasm/zero? (is_form_blk e)) (wasm/return 0))
@@ -15075,7 +15045,7 @@
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/when (wasm/zero? (dfs_skip_def (fnthr form i)))
+               (wasm/when (wasm/bit-or (wasm/= pass 1) (wasm/zero? (dfs_skip_def (fnthr form i))))
                  (wasm/drop (dfs_walk (fnthr form i) nsname pass)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l)))
@@ -15153,7 +15123,7 @@
            (wasm/block d
              (wasm/loop l
                (wasm/br-if d (wasm/>= i n))
-               (wasm/when (wasm/zero? (dfs_skip_def (fnthr form i)))
+               (wasm/when (wasm/bit-or (wasm/= pass 1) (wasm/zero? (dfs_skip_def (fnthr form i))))
                  (wasm/drop (dfs_walk (fnthr form i) nsname pass)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br l))))
@@ -15286,6 +15256,33 @@
              (premark1 (wasm/i32-load (wasm/+ (wasm/+ l 24) (wasm/shl i 2))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br lp)))))
+     ;; THE MACROS POSTURE LOADS A DEF READ THROUGH ITS VAR (boot.vs, the form's load-now decision): does root $x — an
+     ;; IRDef, or one inside a top-level IRDo, as $premark1 walks it — define a name $premark1 rd:-marked (a name the unit
+     ;; defines as a fn twice)? No def of such a name links by name: every read of it is its Var's value ($rd_has), and
+     ;; only the def's own records, run, set that Var — the lazy install, which reaches a by-name fn definition from a
+     ;; macro's records, never runs them. MEASURED before (test/vs/macro_parity_test.vs through THE SESSION on the shipped
+     ;; records' macro image ce42d7d8ed8610d0, 2026-12-04): (defn mp-ver … "-v1") (defmacro mp-ver-call [s] (mp-ver s))
+     ;; (defn mp-ver … "-v2") then (mp-ver-call "x") stopped `E 1 36 2 147 1809 25175 macro-parity-test/mp-ver` — vars.vs
+     ;; vr-get's miss: neither def's records had run, so the Var had no root. Clojure has loaded both by then: "x-v2"
+     (wasm/defn rdroot [x]
+       (wasm/let [l 0 n 0 i 0 nm 0]
+         (wasm/when (wasm/zero? (pw_ok x)) (wasm/return 0))
+         (wasm/when (wasm/= (wasm/i32-load x) 1313097030)
+           (wasm/set! nm (wasm/i32-load (wasm/+ x 24)))
+           (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+           (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+           (wasm/return (wasm/not= (vars/vr-find-str (rd_key nm)) 0)))
+         (wasm/when (wasm/not= (wasm/i32-load x) 1313099552) (wasm/return 0))
+         (wasm/set! l (wasm/i32-load (wasm/+ x 24)))
+         (wasm/when (wasm/zero? (irlist_p l)) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load (wasm/+ l 16)))
+         (wasm/block d
+           (wasm/loop lp
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/when (rdroot (wasm/i32-load (wasm/+ (wasm/+ l 24) (wasm/shl i 2)))) (wasm/return 1))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br lp)))
+         0))
      (wasm/defn premark {:return :none} [forms]
        (wasm/let [n 0 i 0]
          (wasm/set! n (fcr forms))
@@ -19886,8 +19883,14 @@
              (wasm/when (wasm/= (wasm/i32-load (wasm/i32-load (wasm/+ x 28))) 1313230368)
                (wasm/set! dk 1)))
            (wasm/set! d 0)
-           ;; a fn def below a branch or a fn body stays in its frame; every other def is lifted when it can leave
-           (wasm/when (wasm/bit-or (wasm/zero? cd) (wasm/zero? dk))
+           ;; a fn def below a branch or a fn body stays in its frame; every other def is lifted when it can leave — but
+           ;; an rp: fn def (its name defined twice in the unit) never under its public name: two hoisted program defs of
+           ;; one name link to the first, so `(let [] (defn s2 [x] [x]) (defn s2 [x] [x x x]) (s2 1))` at top level (a
+           ;; deftest's body) answered [1]. MEASURED on the shipped pair (source c50888b67): jit_nested_redef_test 3
+           ;; passed, 1 failed, the single-arity row; its multi-arity row passed only because $def_hoist cannot take a
+           ;; multi-arity def whole. It takes $hb_lift's road below (body lifted, the binding kept at its site)
+           (wasm/when (wasm/bit-and (wasm/bit-or (wasm/zero? cd) (wasm/zero? dk))
+                        (wasm/zero? (wasm/bit-and dk (wasm/not= (rp_dup x) 0))))
              (wasm/set! d (def_hoist x)))
            (wasm/when (wasm/zero? d)   ;; a fn def that stays: calls of its name go through its var ($rd_mark)
              (wasm/when dk
@@ -23637,7 +23640,11 @@
            ;; items of the hook " vs-jview" (java.util.AbstractCollection's -items) when the hook is set and answers other
            ;; than the shim itself. MEASURED before (the landed pair 39fe89e4f): sort, sort-by, frequencies, set, apply,
            ;; zipmap, reverse, last, concat, mapv, transduce of an ArrayList walked the shim's own [:state …] [:vs-type …]
-           (wasm/when (wasm/zero? (typed_kind c))
+           ;; A SORTED map is asked nothing (core.vs prog-h-uuid?'s F13 rule): its lookup runs the program's comparator on
+           ;; :vs-type and its keys. MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): (seq (sorted-map-by > 1 2 3 4))
+           ;; threw "class clojure.lang.Keyword cannot be cast to class java.lang.Number" (fin_u8_sorted_by_test,
+           ;; gap_coll_c1_comparator_rows_test, gap_coll_c4_sorted_enumeration_test)
+           (wasm/when (wasm/bit-and (wasm/zero? (typed_kind c)) (wasm/zero? (sortedp c)))
              (wasm/set! sk (k7_hmget c (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
              (wasm/when (wasm/zero? (nilp sk))
                (wasm/set! sk (vars/vr-find-str (mklit (wasm/i64-const "0x6569766a2d737620") (wasm/i64-const "0x77") 9)))   ;; " vs-jview"
@@ -25408,6 +25415,8 @@
      (wasm/defn- throwablep [x]
        (wasm/let [t 0]
          (wasm/when (wasm/zero? (mapp x)) (wasm/return 0))
+         ;; a sorted map is no throwable, and its lookup would run the program's comparator on :vs-type (pitems' rule)
+         (wasm/when (sortedp x) (wasm/return 0))
          (wasm/set! t (vs1_get3 x (kw_of_text (mklit (wasm/i64-const "0x657079742d73763a") 0 8)) 0))   ;; ":vs-type"
          (wasm/bit-and (wasm/>u t 65535) (kernel/string_is_string t))))
      (wasm/defn f916 {:export "prog:ex-message/1"} [e]
@@ -26053,8 +26062,8 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))))
      ;; binding refuses a var no `^:dynamic` def made bindable — Clojure's IllegalStateException, thrown before anything
-     ;; is bound (UP1 A5): a var of a user namespace whose def's metadata had no :dynamic (flags bit 8, core.vs
-     ;; prog-h-def-meta!). clojure.core's vars (a bare name; MAIN-BOUND bit 4) bind as before; a name key (a string:
+     ;; is bound (UP1 A5): a var whose def's metadata had no :dynamic (flags bit 8, core.vs prog-h-def-meta!).
+     ;; clojure.core's dynamic vars (MAIN-BOUND bit 4) bind as before; a name key (a string:
      ;; Thread / ThreadPoolExecutor re-push) is no var. The language's own namespaces (vs. veil. java. clojure. js. goog.)
      ;; are refused like any other (integrator D4-79 (2), 2026-10-31: the exemption let a non-dynamic image fn bind
      ;; silently; MEASURED, U2.2 static count: 0 binding sites in the corpus or the tests name such a var)
@@ -26064,23 +26073,36 @@
      ;; (the :dynamic flag, bit 8, binds as before; MAIN-BOUND alone does not exempt it). The flags are the var block's
      ;; flags atom (G1 Y7, $var_flags), and the refusal is thrown as the IllegalStateException it is ($bthrow)
      (wasm/defn- bcheck {:return :none} [k]
-       (wasm/let [nm 0 n 0 i 0 slash 0]
+       (wasm/let [nm 0 n 0 i 0 c 0]
          (wasm/when (wasm/zero? (varp k)) (wasm/return))
          (wasm/when (wasm/bit-and (var_flags k) 8) (wasm/return))
          (wasm/set! nm (wasm/i32-load k :offset 24))
          (wasm/when (img_fnp nm) (bthrow nm))
+         ;; MAIN-BOUND: a core dynamic var (analyzer.vs vs-var: every (var *x*) of one is rt-var-of-root, which sets it)
          (wasm/when (wasm/bit-and (var_flags k) 4) (wasm/return))
+         ;; … and one the language binds by its bare name without that (core.vs with-out-str* / with-in-str* / pprint's
+         ;; writer bind *out* / *in* through rt-var-named, the agent action *agent*, write's options *print-…*): a bare
+         ;; clojure.core name with earmuffs, or *1 *2 *3 *e — every such var of clojure.core is ^:dynamic (analyzer.vs
+         ;; core-dyn-kind's list is earmuffed or *1 *2 *3 *e). MEASURED before (2026-12-04, the probe pair 4dfcf9af):
+         ;; (with-out-str (println "hi")) threw "Can't dynamically bind non-dynamic var: *out*" (mm_g1_box_table_test)
          (wasm/set! n (kernel/string_length nm))
-         (wasm/set! i 1)
-         (wasm/block d
-           (wasm/loop l
-             (wasm/br-if d (wasm/>= i (wasm/- n 1)))
-             (wasm/when (wasm/= (pg_string_byte_at nm i) 47)
-               (wasm/set! slash i)
-               (wasm/br d))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br l)))
-         (wasm/when (wasm/zero? slash) (wasm/return))
+         (wasm/when (wasm/bit-and (wasm/>= n 2) (wasm/= (pg_string_byte_at nm 0) 42))   ;; '*'
+           (wasm/when (wasm/= n 2)
+             (wasm/set! c (pg_string_byte_at nm 1))
+             (wasm/when (wasm/bit-or (wasm/bit-and (wasm/>= c 49) (wasm/<= c 51)) (wasm/= c 101)) (wasm/return)))   ;; 1 2 3 e
+           (wasm/when (wasm/bit-and (wasm/>= n 3) (wasm/= (pg_string_byte_at nm (wasm/- n 1)) 42))
+             (wasm/set! i 1)
+             (wasm/block d
+               (wasm/loop l
+                 (wasm/br-if d (wasm/>= i n))
+                 (wasm/br-if d (wasm/= (pg_string_byte_at nm i) 47))   ;; '/': a qualified name is no bare core var
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br l)))
+             (wasm/when (wasm/>= i n) (wasm/return))))
+         ;; anything else is refused — a bare name too: a clojure.core var no ^:dynamic def made bindable (D4-79 (2)).
+         ;; MEASURED before (2026-12-04, the suite at 35c8fc3e0f6, binding_lang_ns_refusal_test): a bare name bound as
+         ;; before, so (binding [clojure.core/inc dec] (inc 1)) answered 2 on the :direct pair, where fn-fi names no image
+         ;; member and $img_fnp reads 0
          (bthrow nm)))
      ;; "Can't dynamically bind non-dynamic var: <ns/name>" — Clojure's IllegalStateException, thrown as its class ($pthrow_cls;
      ;; G1 Y7 — MEASURED on pair c3b47e11: thrown as a bare string, `(catch IllegalStateException e …)` never caught it)
@@ -28620,6 +28642,11 @@
        (wasm/when (fobjp f) (wasm/return (fobj_call f 1 a 0 0)))
        ;; a deftype instance called as a fn: its IFn invoke (vs.interop " vs-jinvoke1", which refuses one with none)
        (wasm/when (jdt_p f) (wasm/return (jhook2 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x31656b6f") 12) f a)))   ;; " vs-jinvoke1"
+       ;; a vector called on one arg is its bounds-checked nth ($k7nthv, `nth`'s own leg), as Clojure's
+       ;; APersistentVector.invoke: an index past the end throws, where leg_W2's lookup answers its not-found. MEASURED
+       ;; before (2026-12-04, the shipped pair ce42d7d8): ([10 20 30] 9), (v 9) and (apply v [9]) answered nil
+       ;; (test/vs/vector_invoke_test.vs)
+       (wasm/when (kvecp f) (wasm/return (k7nthv f a)))
        (leg_W2 f a 0))
      (wasm/defn f1032 {:export "leg:utility.apply-value-3"} [f a b c]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke3 f a b c)))
@@ -90357,26 +90384,12 @@
        (rdr_throw rdr
          (scat (mklit (wasm/i64-const "0x7463657078656e55") (wasm/i64-const "0x6120464f45206465") 16)
            (mklit 38622265177190 0 6))))   ;; "Unexpected EOF after #"
-     ;; $mm's and $vat's texts: "Map literal must contain an even number of forms" (the JS reader's own) ·
-     ;; "#inst is not supported (no instant type on this runtime)" · "#js is not supported (no JavaScript host on this
-     ;; runtime)"
+     ;; $mm's text: "Map literal must contain an even number of forms" (the JS reader's own)
      (wasm/defn- rdr_msg_oddmap []
        (scat
          (scat (mklit (wasm/i64-const "0x6574696c2070614d") (wasm/i64-const "0x7473756d206c6172") 16)
            (mklit (wasm/i64-const "0x6e6961746e6f6320") (wasm/i64-const "0x6e657665206e6120") 16))
          (mklit (wasm/i64-const "0x207265626d756e20") (wasm/i64-const "0x736d726f6620666f") 16)))
-     (wasm/defn- rdr_msg_inst []
-       (scat
-         (scat (mklit (wasm/i64-const "0x73692074736e6923") (wasm/i64-const "0x70757320746f6e20") 16)
-           (mklit (wasm/i64-const "0x2820646574726f70") (wasm/i64-const "0x6174736e69206f6e") 16))
-         (scat (mklit (wasm/i64-const "0x206570797420746e") (wasm/i64-const "0x2073696874206e6f") 16)
-           (mklit (wasm/i64-const "0x29656d69746e7572") 0 8))))
-     (wasm/defn- rdr_msg_js []
-       (scat
-         (scat (mklit (wasm/i64-const "0x6e20736920736a23") (wasm/i64-const "0x6f7070757320746f") 16)
-           (mklit (wasm/i64-const "0x6f6e282064657472") (wasm/i64-const "0x7263536176614a20") 16))
-         (scat (mklit (wasm/i64-const "0x74736f6820747069") (wasm/i64-const "0x73696874206e6f20") 16)
-           (mklit (wasm/i64-const "0x656d69746e757220") 41 9))))
      ;; THE WHY OF A STAGE'S CATCH (boot.wat's `X <stage> …` rows; the reader's errors above reach stage 1's): a PROGRAM
      ;; exception (a 'vsx ' marker) reads as its value's message — an ex-info map's string :message, then " (line L, col
      ;; C)" when its :data carries both as integers — else as its value's `str`; any other payload (a trip's name, a def
@@ -93511,30 +93524,37 @@
      ;; and zero-filled on first use and CAS-published at +32776 of the box table ($bc_build zero-fills that word; a lost
      ;; publish frees its table). A slot is filled once: the box is made quiet (no open log notes it, so no toss frees it)
      ;; and CAS-published, the winner's made permanent exactly as $bc_each's are, a loser's freed (no one saw it). Two
-     ;; threads read one box per value; a box is never written after it is made
+     ;; threads read one box per value; a box is never written after it is made.
+     ;; THE KEYSTREAM: the publish word and the slots are atomic words inside class-(d) spans (the box table's block, the
+     ;; table's own block), so every atomic on them goes through ks_atomic_load32 / ks_atomic_cas32 (ks.vs: "a raw atomic
+     ;; there reads ciphertext after ks_migrate") — the zero-fill is the ks_fill shim's, which those read back as 0.
+     ;; MEASURED before (shipped pair at 35c8fc3e0f6, 2026-12-04): ks_enable_flip, ks_enable_fresh_box and ks_migration
+     ;; trapped on the first wide box after ks_enable — unaligned atomic in this fn (wasmtime), the raw load of +32776
+     ;; answering the migrated ciphertext as the table's address (frames: bc_wide <- leg:runtime.box-i32 <-
+     ;; prog-h-ident-key? <- -c2-get3 <- prog-h-def-var!); the 12-02 and 12-03 pairs alike
      (wasm/defn- bc_wide [v]
        (wasm/let [tb 0 t 0 w 0 i 0 b 0 o 0]
          (wasm/set! tb (bcache))
-         (wasm/set! t (wasm/atomic-load :i32 (wasm/+ tb 32776)))
+         (wasm/set! t (kernel/ks_atomic_load32 (wasm/+ tb 32776)))
          (wasm/when (wasm/zero? t)
            (wasm/drop (kernel/tally_quiet_begin))
            (wasm/set! t (alloc_sized 249856))
            (wasm/drop (kernel/tally_quiet_end))
            (wasm/when (wasm/<= t 0) (oom_blk))
            (wasm/memory-fill t 0 249856)
-           (wasm/set! w (wasm/atomic-rmw-cas :i32 (wasm/+ tb 32776) 0 t))
+           (wasm/set! w (kernel/ks_atomic_cas32 (wasm/+ tb 32776) 0 t))
            (wasm/when (wasm/not= w 0)
              (free_sized t 249856)
              (wasm/set! t w)))
          (wasm/set! i (wasm/if (wasm/< v 0) (wasm/+ v 1024) (wasm/- v 3072)))
          (wasm/set! o (wasm/+ t (wasm/shl i 2)))
-         (wasm/set! b (wasm/atomic-load :i32 o))
+         (wasm/set! b (kernel/ks_atomic_load32 o))
          (wasm/when (wasm/not= b 0) (wasm/return b))
          (wasm/drop (kernel/tally_quiet_begin))
          (wasm/set! b (runtime/runtime_box_i32 v))
          (wasm/drop (kernel/tally_quiet_end))
          (wasm/when (wasm/<= b 0) (oom_blk))
-         (wasm/set! w (wasm/atomic-rmw-cas :i32 o 0 b))
+         (wasm/set! w (kernel/ks_atomic_cas32 o 0 b))
          (wasm/if (wasm/zero? w)
            (wasm/do (wasm/drop (kernel/tally_permanent b)) b)
            (wasm/do (wasm/drop (kernel/free_block_off b)) w))))
@@ -94931,7 +94951,6 @@
     ["u.f3" "subs" "sub2" nil "bug pass unit 2 (2026-09-18): the three-operand `(subs s start end)` sites of the emitter (`(subs nm 0 2)` / `(subs nm 0 1)` in the interop-name arm, `(subs s 0 (-vcount p))` in its starts-with helper) = JS substring(start, end): $sub2, the same clamped twin."]
     ["u.f3" "vs.reader/cursor-slice" "csl" "CUR"]
     ["u.f3" "vs.reader/attach-loc" "al"]
-    ["u.f3" "vs.reader/vs-apply-tag" "vat" nil "vs-apply-tag ($vat): custom readers ≡ none by the opts invariant; uuid + default (tagged-literal) answer in-module; #inst and #js trap IN-ARM (NEEDS-NEW-BLOCK: no slab inst rep, no slab meta rep — the wat header carries the measurements). Cursor-CID + string-tag guarded in-arm."]
     ["u.f3" "vs.ir/type-def-get" "tdget"]
     ["u.f3" "vs.ir/__vs-irFnCreate" "irfncreate"]
     ["u.f3" "vs.jit-wasm/mb-set-remap" "wbsrm"]

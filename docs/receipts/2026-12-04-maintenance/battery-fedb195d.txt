@@ -1,0 +1,43 @@
+# scripts/gate-battery over the landed pair fedb195d8906a697 (320033857d2) at 7a01a736b60, 2026-12-04, this box (4 cores, 16 GB), wasmtime 45.0.1, wabt 1.0.39, bb 1.13.226.
+# VS_CLI_SESSION_IMAGE = the landed dev image (src/vs/kernel/wasm/valuescript-dev.wasm), so no session ran in an image of the newer records.
+# Gate 17 bounded by CRYPTO_SMOKE_BOUND (default 900, 7a01a736b60): the run before it held the battery past its harness's limit with no row printed.
+start 05:16:28 PM ET at 7a01a736b60 pair fedb195d8906a697 load1 1.12
+
+=== gate battery ===
+PASS  2 check-intern-table
+PASS  3 check-imports
+PASS  5 check-abi
+PASS  6 check-symbol-fence
+PASS  8 dsl-port-gate
+PASS  7 check-import-dag
+PASS  9 check-dsl-one-definition
+FAIL  10 check-core-minimal (exit=1)
+PASS  12 check-unresolved-callees
+PASS  13 check-kernel-modules
+PASS  14 check-mesh-hooks
+PASS  15 check-js-roster
+PASS  16 check-scaling
+FAIL  17 check-crypto-smoke (exit=124)
+PASS  18 check-alloc-surface
+PASS  19 scan-reserved-names
+PASS  20 check-header-map --strict
+ARTIFACT-FRESHNESS-RED: none
+ARTIFACT-FRESHNESS: gen=fedb195d8 source=1a087f20d 2026-12-04 03:50 PM ET corpus-drift files=0 defs=0 kept=0 kept-changed=0 orphans-changed=0 core=ok sidecars=ok -> FRESH
+RESULT: RED
+EXIT 1 wall 1143s end 05:35:31 PM ET
+
+## the failing gates' output (the battery prints it on stderr)
+--- 10 check-core-minimal output ---
+CORE-MINIMAL NAMES OK: 0 of the core's 5160 named functions are members of the compiler's namespaces
+CORE-MINIMAL LINK FAIL: (ns hello) (println "hi") linked over the core — 2,020,174 B (bound 797,000 B); 2,020,174 B is over the bound 797,000 B
+CORE-MINIMAL: /home/user/valuescript/src/vs/kernel/wasm core 3,603,517 B · 7,714 functions · hello 2,020,174 B -> FAILED (LINK)
+--- 17 check-crypto-smoke output ---
+
+Testing eve.aegis.clsag-test
+clsag verify ring 8: 516 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 16: 1054 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 32: 2045 ms (through eve.crypto's ed25519-mul-add rows)
+clsag verify ring 64: 4006 ms (through eve.crypto's ed25519-mul-add rows)
+
+Testing eve.aegis.rsabssa-test
+check-crypto-smoke FAILED: WALLED — the set did not finish within 900 s (CRYPTO_SMOKE_BOUND)

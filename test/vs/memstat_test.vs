@@ -16,9 +16,10 @@
     (is (= 5000 (count v)))
     (is (= 34 (count lap)))
     ;; 5,000 boxed-or-cached numbers in 32-way leaves: at least the 156 full leaves' bytes
-    (is (< (* 156 8192) allocated))
-    ;; the 32-slot leaves and interiors are class 14's (alloc.vs: 10,240 B)
-    (is (<= 156 (nth lap 14))))
+    (is (< (* 156 3200) allocated))
+    ;; a 32-slot leaf is class 12's (vec.vs: size_to_class(265 + 32 x EXTCID_CORE) = 2,313 B -> 3,200 B; it was class 14's
+    ;; at the wider slot). MEASURED 2026-12-04 on the landed pair (source c50888b67): 164 class-12 blocks, 671,104 B.
+    (is (<= 156 (nth lap 12))))
   (let [quiet (m/lap!)]
     (is (= 34 (count quiet)))))
 

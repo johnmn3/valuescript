@@ -823,15 +823,41 @@
 
 (defn- count-tag [t tag] (count (filter (fn [l] (mp/starts-with? l tag)) (text-lines t))))
 
+(defn mint-dialect
+  "a list source's read dialect (vs.main.compose/read-dialect): \"vs\" under cohost's vendored roots, else \"clj\""
+  [src]
+  (if (or (mp/starts-with? src "vendor/cohost/") (mp/starts-with? src "vendor/cohost-core/")) "vs" "clj"))
+
+(defn mint-dialect-req!
+  "when source src's dialect d is not d0 (the one in force), its directive written as <ses>/<pre>_dialect_<base> and
+   sent as one `load` request (id+1), never entered in the write's map -> the last id used"
+  [ses pre src d d0 id req]
+  (if (= d d0)
+    id
+    (let [dn (str pre "_dialect_" (basename src))]
+      (file/write-file (str ses "/" dn) (str "#vs/dialect \"" d "\"\n"))
+      (req "load" (inc id) dn)
+      (inc id))))
+
 (defn eve-requests!
   "eve-mint's request stream: ONE SOURCE FORM A REQUEST (records.py split_forms), each form written into ses as
    e<i>_f<j>_<base>, `load <id> <len>\\n<name>` per form in the list's order, then `emit` and `dump` -> [the stream, the
    write's <id>=<source>:<file> map, the number of sources, the dump's id]"
   [tree srcs ses]
   (let [out (mp/buf) req (fn [op id p] (mp/buf-add! out (str op " " id " " (count p) "\n" p)))
-        [i id m] (reduce (fn [[i id m] src]
+        ;; THE READ'S DIALECT (vs.main.compose/read-dialect): a source under a host root — cohost's vendored roots,
+        ;; portable sources written for many hosts — reads its :vs branches and :default, never :clj. The reader's
+        ;; dialect is the session's (rc-dialect, set by `#vs/dialect`, kept across requests), so a source whose dialect
+        ;; differs from the one in force is preceded by ONE request holding the directive alone — no form of the source,
+        ;; and no entry of the write's map, so no record is written for it and every form's request stays its exact
+        ;; text (the writer's span is the sha of the request's bytes). MEASURED before (2026-12-04 12:35 PM ET, the
+        ;; cohost family's mint): cohost.io read its :clj arms — E rows `clojure.lang.RT/baseLoader`, `Unable to resolve
+        ;; symbol: frame-bindings`, REFUSED
+        [i id m _] (reduce (fn [[i id m d0] src]
                            (let [i (inc i) t (file/read-file (str tree "/" src)) [ss es] (mp/split-forms t)
-                                 pre (str "e" (let [s (str i)] (str (apply str (repeat (- 3 (count s)) "0")) s)))]
+                                 pre (str "e" (let [s (str i)] (str (apply str (repeat (- 3 (count s)) "0")) s)))
+                                 d (mint-dialect src)
+                                 id (mint-dialect-req! ses pre src d d0 id req)]
                              (loop [j 0 id id m m]
                                (if (< j (mp/buf-n ss))
                                  (let [js (str j) nm (str pre "_f" (apply str (repeat (- 4 (count js)) "0")) js "_" (basename src))
@@ -839,15 +865,15 @@
                                    (file/write-file (str ses "/" nm) (subs t (mp/buf-get ss j) (mp/buf-get es j)))
                                    (req "load" id nm)
                                    (recur (inc j) id (conj m (str id "=" src ":" nm))))
-                                 [i id m]))))
-                         [0 0 []] srcs)]
+                                 [i id m d]))))
+                         [0 0 [] "clj"] srcs)]
     (req "emit" (inc id) "")
     (req "dump" (+ id 2) "")
     [(mp/buf-str out) m i (+ id 2)]))
 
 (defn eve-mint
   "toolchain/eve-mint <list> <out-root> [<work>]: eve's closure minted through THE SESSION on the macro image
-   (vs-embed --exec-load abi … session lazy macros library), one form a request, the family's records replaced in
+   (vs-embed-native --exec-load abi … session lazy macros library; VS_EMBED another embedder), one form a request, the family's records replaced in
    out-root, then write --forms, stamps, check (in process) -> exits with the check's code"
   [tree list out w]
   (let [srcs (vec (remove (fn [l] (= l "")) (text-lines (file/read-file list))))
@@ -859,11 +885,20 @@
               (when (seq (:err g)) (binding [*out* *err*] (print (:err g)) (flush)))   ;; git's complaint, where bash lets it through
               (subs o 0 (min 16 (count o))))
         home (or (System/getenv "HOME") "")
-        img (let [v (System/getenv "VS_CLI_SESSION_IMAGE")] (if (and v (not= v "")) v (str home "/.cache/vs-hosts/dev-image/" (subs minter0 0 16) "-" r16 "/byform.wasm")))
+        ;; THE IMAGE, as the native front's session-image picks it (vs.main.build/session-image): VS_CLI_SESSION_IMAGE,
+        ;; else the dev image landed beside the pair when its key names this pair and records tree, else this box's
+        key16 (str (subs minter0 0 16) "-" r16)
+        landed (str tree "/src/vs/kernel/wasm/valuescript-dev.wasm")
+        landed? (and (exists? landed) (exists? (str tree "/src/vs/kernel/wasm/valuescript-dev.key"))
+                     (= (first (text-lines (file/read-file (str tree "/src/vs/kernel/wasm/valuescript-dev.key")))) key16))
+        img (let [v (System/getenv "VS_CLI_SESSION_IMAGE")]
+              (cond (and v (not= v "")) v
+                    landed? landed
+                    :else (str home "/.cache/vs-hosts/dev-image/" key16 "/byform.wasm")))
         _ (when (not (exists? img))
             (eprint "eve-mint: no macro image at " img " (run any `vs run` of a macro-defining file once, or set VS_CLI_SESSION_IMAGE)")
             (System/exit 2))
-        id16 (let [d (subs img 0 (.lastIndexOf img "/")) b (basename d)] (subs b 0 (min 16 (count b))))
+        id16 (if (= img landed) (subs minter0 0 16) (let [d (subs img 0 (.lastIndexOf img "/")) b (basename d)] (subs b 0 (min 16 (count b)))))
         minter (if (= id16 (subs minter0 0 16))
                  minter0
                  (let [e (or (System/getenv "EVE_MINT_MINTER") "")]
@@ -871,8 +906,11 @@
                      (eprint "eve-mint: the image " img " is pair " id16 "'s, not the shipped pair's: set EVE_MINT_MINTER to its full sha256")
                      (System/exit 2))
                    e))
+        ;; THE EMBEDDER: VS_EMBED, else the native one beside the native launcher (vs.main.build/embedder) — the
+        ;; same argv as vs-embed's; only the C embedder (wasmtime) takes a --cwasm
+        embed (let [e (System/getenv "VS_EMBED")] (if (and e (not= e "")) e (str tree "/src/engine/aot/out/vs-embed-native")))
         cw (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm")
-        cwa (if (exists? cw) ["--cwasm" cw] [])
+        cwa (if (and (= embed (str tree "/src/term/hosts/c/vs-embed")) (exists? cw)) ["--cwasm" cw] [])
         ses (str w "/r0")
         _ (mkdirs! ses)
         [reqs m nsrc dump] (eve-requests! tree srcs ses)
@@ -892,7 +930,7 @@
         t0 (System/currentTimeMillis)
         r (if resume?
             {:exit 0}
-            (host/proc-run (-> [(str tree "/src/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
+            (host/proc-run (-> [embed "--exec-load" "abi"] (into cwa)
                                (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
                            {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
@@ -1094,17 +1132,19 @@
                       r (loop [j 0 rid 0] (if (< j (mp/buf-n ss)) (do (add "eval" (inc rid) (subs t (mp/buf-get ss j) (mp/buf-get es j))) (recur (inc j) (inc rid))) rid))]
                   (add "emit" (inc r) "") (inc r))
                 0)
-          rid (reduce (fn [rid j]
+          [rid _] (reduce (fn [[rid d0] j]
                         (let [src (nth lst j) t (file/read-file (str root "/" src)) [ss es] (mp/split-forms t)
-                              js (str (inc j)) pre (str "e" (apply str (repeat (- 3 (count js)) "0")) js)]
+                              js (str (inc j)) pre (str "e" (apply str (repeat (- 3 (count js)) "0")) js)
+                              d (mint-dialect src)
+                              rid (mint-dialect-req! ses pre src d d0 rid add)]   ;; THE READ'S DIALECT (eve-requests!)
                           (loop [fi 0 rid rid]
                             (if (< fi (mp/buf-n ss))
                               (let [fs (str fi) nm (str pre "_f" (apply str (repeat (- 4 (count fs)) "0")) fs "_" (basename src)) rid (inc rid)]
                                 (file/write-file (str ses "/" nm) (subs t (mp/buf-get ss fi) (mp/buf-get es fi)))
                                 (add "load" rid nm) (swap! mapping conj (str rid "=" src ":" nm))
                                 (recur (inc fi) rid))
-                              rid))))
-                      rid (second own-load))
+                              [rid d]))))
+                      [rid "clj"] (second own-load))
           rid (inc rid)
           _ (if (> slices 0) (add "emit" rid (str g " " slices)) (add "emit" rid "0 1"))
           rid (inc rid)]

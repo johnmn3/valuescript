@@ -1,9 +1,32 @@
 (defn boot-root [root]
-  (let [r (cohost.boot/boot! {:root root})]
+  (let [t0 (cohost.vs-boot/now-ns)
+        r (cohost.boot/boot! {:root root})]
+    (println "BOOT-TIME:" (/ (double (- (cohost.vs-boot/now-ns) t0)) 1.0e9) "s")
     (println "BOOT:" root (pr-str (select-keys r [:ok :replaced :host :native :skipped :error])))
     (doseq [e (:entries r)] (when (= :error (:status e)) (println "BOOT: error" (:name e) (subs (str (:error e)) 0 (min 160 (count (str (:error e))))))))
     (println "BOOT: rewrite-misses" (pr-str (:rewrite-misses r)))
     nil))
 (defn stock [form] (cohost.adapter/with-ns 'cohost.core (fn [] (eval form))))
 (defn check [label form] (println "CHECK:" label "=>" (try (pr-str (stock form)) (catch :default e (str "ERR " (ex-message e))))))
+;; THE NESTED EVAL IS NO FORM OF THE PROGRAM. An `eval` (clojure.lang.Compiler/eval -> cohost.shim/Compiler-eval ->
+;; cohost.shim/eval-hook, boot.cljc:1150) goes through eval-in*, which logs a :form event after it ran — at any depth. Run
+;; inside a macro expansion (stock definline: `(eval (list `fn args expr))`), its form was logged as a top-level form of
+;; cohost.core, emitted as a bare `(fn [xs] …)` before the definline's own form, and THE SESSION lifted its closure with no
+;; carrier: MEASURED (2026-12-04, the cohost family's mint on 4e1d888718e303f1): RECORDS-STALE cohost.core/__form618…632
+;; "names the lifted closure clo-…, which no record carries", the eight casts booleans … longs. Its form is never needed:
+;; inside an expansion the recorded expansion holds the eval's result, and a top-level `(eval …)` is itself a recorded form
+;; whose replay evals again. So while the hook runs, the log is paused. The load hook (eval-top-hook: load, load-file,
+;; load-string — core_print and the rest) is untouched: its forms ARE the program's. A watch wraps whatever hook boot! installs.
+(def quiet-eval-hook (atom nil))
+(add-watch cohost.shim/eval-hook :quiet-eval
+  (fn [_ a _ nv]
+    (when (and (some? nv) (not (identical? nv @quiet-eval-hook)))
+      (let [w (fn [form]
+                (let [log @cohost.boot/snapshot-log]
+                  (if (nil? log)
+                    (nv form)
+                    (do (reset! cohost.boot/snapshot-log nil)
+                        (try (nv form) (finally (reset! cohost.boot/snapshot-log log)))))))]
+        (reset! quiet-eval-hook w)
+        (reset! a w)))))
 (println "REPL: lib ready")

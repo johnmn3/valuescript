@@ -1,0 +1,39 @@
+;; The UP1 harness self-test: synthetic rows in the corpus schema, each with the verdict the harness MUST give
+;; (:up1/want). `run` executes these through the same extract -> compile -> run -> verdict path before any
+;; corpus run and refuses to report corpus numbers if one disagrees. They pin the comparison contract
+;; (value-equality, never printed form), the :throws path (caught throw and an uncaught top-level throw),
+;; the negative verdicts (so an `=` that answers true too often cannot read as green), and the scanner
+;; (top-level do hoisting only around definitions, multiple top-level forms, comments and #_ discards reaching VS's
+;; reader, strings holding delimiters).
+[{:suite "selftest / verdicts" :label "equal values pass" :expected "3" :actual "(+ 1 2)" :portability :common :up1/want "pass"}
+ {:suite "selftest / verdicts" :label "unequal values fail" :expected "4" :actual "(+ 1 2)" :portability :common :up1/want "fail-value"}
+ {:suite "selftest / verdicts" :label "nil is not false" :expected "false" :actual "nil" :portability :common :up1/want "fail-value"}
+ {:suite "selftest / verdicts" :label "a number is not its string" :expected "\"1\"" :actual "1" :portability :common :up1/want "fail-value"}
+ {:suite "selftest / verdicts" :label "a symbol is not a number" :expected "1" :actual "(quote a)" :portability :common :up1/want "fail-value"}
+ {:suite "selftest / verdicts" :label "vectors of different length differ" :expected "[1 2]" :actual "[1 2 3]" :portability :common :up1/want "fail-value"}
+ {:suite "selftest / verdicts" :label "a seq equals the vectorized expected" :expected "[2 3]" :actual "(map inc [1 2])" :portability :common :up1/want "pass"}
+ {:suite "selftest / verdicts" :label "map order never matters" :expected "{:b 2, :a 1}" :actual "{:a 1 :b 2}" :portability :common :up1/want "pass"}
+ {:suite "selftest / verdicts" :label "a differing map value is rendered after its verdict" :expected "{:a 2 :b [1 2]}" :actual "{:a 1 :b (list 1 2)}" :portability :common :up1/want "fail-value"}
+ {:suite "selftest / verdicts" :label "set order never matters" :expected "#{3 1 2}" :actual "(set [1 2 3])" :portability :common :up1/want "pass"}
+ {:suite "selftest / throws" :label "a caught throw satisfies :throws" :expected :throws :actual "(throw (ex-info \"boom\" {}))" :portability :common :up1/want "pass"}
+ {:suite "selftest / throws" :label "a value does not satisfy :throws" :expected :throws :actual "1" :portability :common :up1/want "fail-nothrow"}
+ {:suite "selftest / throws" :label "a throw where a value is expected fails" :expected "1" :actual "(throw (ex-info \"x\" {}))" :portability :common :up1/want "fail-threw"}
+ {:suite "selftest / throws" :label "an uncaught throw in a hoisted form satisfies :throws" :expected :throws :actual "(do (def up1st-t 1) (throw (ex-info \"top\" {})) 1)" :portability :common :up1/want "pass"}
+ {:suite "selftest / throws" :label "an uncaught throw in a hoisted form fails a value row" :expected "1" :actual "(do (def up1st-u 1) (throw (ex-info \"top\" {})) 1)" :portability :common :up1/want "fail-threw"}
+ {:suite "selftest / throws" :label "a raise while realizing the value satisfies :throws (the oracle forces deep)" :expected :throws :actual "(lazy-seq (throw (ex-info \"l\" {})))" :portability :common :up1/want "pass"}
+ {:suite "selftest / throws" :label "a raise while realizing fails a value row" :expected "[]" :actual "(lazy-seq (throw (ex-info \"r\" {})))" :portability :common :up1/want "fail-threw"}
+ {:suite "selftest / throws" :label "an :expected that throws is reported apart" :expected "(throw (ex-info \"e\" {}))" :actual "1" :portability :common :up1/want "expected-threw"}
+ {:suite "selftest / throws" :label "a compile-time refusal with Clojure's diagnostic satisfies :throws (recur across try)" :expected :throws :actual "(loop [i 0] (if (< i 3) (try (recur (inc i)) (catch Exception e :err)) i))" :portability :common :up1/want "pass"}
+ {:suite "selftest / throws" :label "a compile-time refusal satisfies :throws (duplicate case constant)" :expected :throws :actual "(case 1 1 :one 1 :dup :default)" :portability :common :up1/want "pass"}
+ {:suite "selftest / throws" :label "a compile-time refusal satisfies :throws (bad #inst literal)" :expected :throws :actual "#inst \"garbage\"" :portability :common :up1/want "pass"}
+ {:suite "selftest / throws" :label "a compile-time refusal satisfies :throws (invalid number literal)" :expected :throws :actual "1_000_000" :portability :common :up1/want "pass"}
+ {:suite "selftest / throws" :label "an unsupported form is not a raise" :expected :throws :actual "(loop* [[a b] [1 2]] a)" :portability :common :up1/want "compile-trip"}
+ {:suite "selftest / throws" :label "an unresolved symbol is not credited as a raise" :expected :throws :actual "(bogus-head 1)" :portability :common :up1/want "compile-trip"}
+ {:suite "selftest / scanner" :label "top-level do is hoisted" :expected "42" :actual "(do (def up1st-x 41) (inc up1st-x))" :portability :common :up1/want "pass"}
+ {:suite "selftest / scanner" :label "several top-level forms, the last is the value" :expected "2" :actual "(def up1st-y 1) (+ up1st-y 1)" :portability :common :up1/want "pass"}
+ {:suite "selftest / scanner" :label "comments and discards are skipped" :expected "5" :actual "(do #_(throw (ex-info \"no\" {})) ; a comment )\n 5)" :portability :common :up1/want "pass"}
+ {:suite "selftest / scanner" :label "delimiters inside strings and chars" :expected "\")]}\"" :actual "(do (def up1st-s \")]}\") (str (first [up1st-s]) \"\"))" :portability :common :up1/want "pass"}
+ {:suite "selftest / scanner" :label "do-prefixed names are not do" :expected "[1 2]" :actual "(doall [1 2])" :portability :common :up1/want "pass"}
+ {:suite "selftest / scanner" :label "a do with no definition in it reaches VS whole" :expected "3" :actual "(do 1 2 3)" :portability :common :up1/want "pass"}
+ {:suite "selftest / scanner" :label "an :actual of only a comment is nil" :expected "nil" :actual ";; nothing to evaluate" :portability :common :up1/want "pass"}
+ {:suite "selftest / skip" :label "a :jvm row is skipped, never run" :expected "1" :actual "(.toString 1)" :portability :jvm :up1/want "skip"}]

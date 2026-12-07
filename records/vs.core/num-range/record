@@ -1,21 +1,18 @@
 vs-record 1
 name vs.core/num-range
 source src/vs/core.vs
-span sha256:bd31ed66ecc322dcb16dd6605dc8edf3870ab49fff45ad0c9e74d7b93e9c6d6b 936
-module fn fn.wasm sha256:627dd097683fadf2acb29c8fd7b05f6ba51448af95bdb429b7990e39766a9f08 1114 kind=1
-module clo-da4839bbbcc20485 clo-da4839bbbcc20485.wasm sha256:4dcbaee7ad467770013e735527ad52f0e19d3dea1a1eeb4982806c0b906f4e4a 350 kind=1 cid=clo-da4839bbbcc20485 capc=1 argc=0
+span sha256:317e8f260bd26b481a9f1fd15676069ec55c9dffadc33d073992ddf724416ab2 206
+module fn fn.wasm sha256:73c83b1cc88f94965917acf35bd490ce79a158e9a5ce6cbc6efb6a8fdcdbbf8b 805 kind=1
+module clo-4b03c83aa6e78fe8 clo-4b03c83aa6e78fe8.wasm sha256:153a7497cf330f379c428d67900ec017e42ce55829c11d4dbbf1e5a99ee3f0bb 363 kind=1 cid=clo-4b03c83aa6e78fe8 capc=4 argc=0
 leaf fn 0 "vs.core/num-pos?"
-leaf fn 1 "vs.core/rt-accnew"
-leaf fn 2 "identity"
-leaf fn 3 "vs.core/num-lt"
-leaf fn 4 "vs.core/num-gt"
-leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/num-addp"
-leaf fn 7 "values-equal"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "clo-4b03c83aa6e78fe8"
+leaf fn 5 "clojure.lang.Range"
+leaf fn 6 "vs.core/lazy-seq-named"
+leaf fn 7 "vs.core/rt-accnew"
 leaf fn 8 "vs.core/rt-acclist"
-leaf fn 9 "clo-da4839bbbcc20485"
-leaf fn 10 "clojure.lang.Range"
-leaf fn 11 "vs.core/lazy-seq-named"
-leaf clo-da4839bbbcc20485 0 "vs.core/rt-seq-mark"
+leaf clo-4b03c83aa6e78fe8 0 "vs.core/prog-h-num-lzrange"
 layout value
-minter 4e1d888718e303f1377afd7104eed152db447696e0d6c5b77bc8089eb4b4a82b cutoff=ff7d2555465f66ff6eed2d6e0b06804ea573dc869295c13651a3e8062b44b3dd,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe
+minter ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf

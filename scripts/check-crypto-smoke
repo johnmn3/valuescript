@@ -10,6 +10,10 @@
 # (docs/maintenance.md, open defects).
 #
 #   scripts/check-crypto-smoke    run eve's bb smoke from this tree (needs bb on PATH)
+#
+# The run is bounded (CRYPTO_SMOKE_BOUND seconds, default 900: about three times the ten namespaces' 277): a set that
+# does not finish fails as WALLED, so tier 2's battery reaches its RESULT line. Unbounded, the battery waited on the
+# rsabssa rows past its harness's limit (2026-12-04, pair fedb195d8906a697: no gate row printed).
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT/eve"
@@ -17,4 +21,9 @@ if ! command -v bb >/dev/null 2>&1; then
   echo "check-crypto-smoke FAILED: bb (babashka) is not on PATH" >&2
   exit 1
 fi
-bb test:bb-smoke
+timeout "${CRYPTO_SMOKE_BOUND:-900}" bb test:bb-smoke
+rc=$?
+if [ "$rc" -eq 124 ]; then
+  echo "check-crypto-smoke FAILED: WALLED — the set did not finish within ${CRYPTO_SMOKE_BOUND:-900} s (CRYPTO_SMOKE_BOUND)" >&2
+fi
+exit "$rc"

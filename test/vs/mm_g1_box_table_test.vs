@@ -100,11 +100,28 @@
     (is (= 2.5 (+ 1.25 1.25)))
     (is (= 123456789012 (* 123456789012 1)))))
 
+;; +32776, $bdm's word before V12, is THE WIDE TABLE's publish word since 2026-11-22 (program_runtime.vs $bc_wide: one
+;; permanent INT32 box per value of -1024..-1 and 4096..65535, 62,464 slots, each CAS-filled once and never written
+;; after) — an init-once table like the box table itself, not a memo written in place. So the word is 0 or that table:
+;; every filled slot holds the box of its own value (an INT32 box's payload at +16), which $bdm's [value][box] entries
+;; would not.
+(defn- wide-slot-value [i] (if (< i 1024) (- i 1024) (+ i 3072)))
+
+(defn- wide-slots-misplaced [w]
+  (loop [i 0 bad 0]
+    (if (< i 62464)
+      (let [b (mmap/i32 (+ w (* 4 i)))]
+        (recur (inc i) (if (and (not= 0 b) (not= (wide-slot-value i) (mmap/i32 (+ b 16)))) (inc bad) bad)))
+      bad)))
+
 (deftest memo-tables-left-the-box-table
-  (testing "after big ints are boxed and a core fn is read as a value, the box table's $bdm (+32776) and $fnval (+32784)
-            words stay 0 — red on a pair whose memos hang off the box table (V12)"
+  (testing "after big ints are boxed and a core fn is read as a value, the box table's $fnval word (+32784) stays 0 and
+            its +32776 word is 0 or the wide table, never $bdm's — red on a pair whose memos hang off the box table (V12)"
     (is (= 80000 (+ 79999 1)))
+    (is (= 5000 (+ 4999 1)))
     (is (fn? conj))
-    (let [t (mmap/i32 65532)]
-      (is (= 0 (mmap/i32 (+ t 32776))) "$bdm's table is not in the box table")
+    (let [t (mmap/i32 65532)
+          w (mmap/i32 (+ t 32776))]
+      (when (not= 0 w)
+        (is (= 0 (wide-slots-misplaced w)) "+32776 names the wide table, every slot its own value's box — not $bdm's"))
       (is (= 0 (mmap/i32 (+ t 32784))) "$fnval's table is not in the box table"))))

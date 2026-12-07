@@ -205,7 +205,7 @@
 (declare coll-rest-empty coll-tag coll-vals-heap coll-vector-nonstorable)
 (declare conj-fallback conj-slab-arm cons-cell cons-rest count-nonslab)
 (declare def-type-array def-type-nth deftype-array-count disj-fallback dissoc-fallback drop-async)
-(declare drop-while-async eve-hash-set-raw eve-vector-raw prog-h-coll-merge-with)
+(declare drop-while-async prog-h-coll-merge-with)
 (declare filter-async hm-dissoc-arm host-chunk host-chunk-cons host-chunk-first)
 (declare host-chunk-rest host-chunked-seq? host-def-type host-defprotocol host-deftype-get-field host-doall)
 (declare host-extend-type host-instance host-lazy-realize host-seq? host-slab-struct?)
@@ -269,7 +269,7 @@
 (declare rt-array-map? rt-array-zipmap rt-atom-mark! rt-atom-meta rt-atom-meta-get rt-atom-meta-set! rt-atom-cas-meta! rt-atom-cas-id!)
 (declare rt-atom-new rt-atom-peek rt-atom-retire! rt-atom-write! rt-bfn-new rt-bigdec?)
 (declare rt-hm-get3)
-(declare rt-bigint? rt-bind-fid rt-bind-pop rt-bind-push rt-bind-stack rt-blob-off rt-bool?)
+(declare rt-bigf-bign rt-bigint? rt-bind-fid rt-bind-pop rt-bind-push rt-bind-stack rt-blob-off rt-bool?)
 (declare rt-byte rt-bytes rt-bytes-all rt-call0 rt-call1 rt-call2)
 (declare rt-bin? rt-bin-of rt-bin-str rt-bin-len rt-bin-ubyte prog-h-bin-nth prog-h-bin-in?)   ;; B1: the binary value
 (declare rt-call3 rt-calln rt-cell-first rt-cell-rest rt-cell? rt-ch-code)
@@ -289,7 +289,7 @@
 (declare rt-kstat-my-pages rt-kstat-owners rt-kstat-page rt-kstat-reader-units rt-kstat-retire rt-kstat-retire-count rt-kstat-retire-free)
 (declare rt-kstat-slot rt-kstat-tally rt-kstat-unit-reclaimed rt-kstat-unit-scan-visits rt-ktag rt-kvec? rt-kw-find)
 (declare rt-kw-of rt-kw-str rt-kw-text rt-kw? rt-kwblk? rt-lazy?)
-(declare rt-lconj rt-lconj-carry rt-list0 rt-lix rt-lzv rt-map-assoc)
+(declare rt-lconj rt-lconj-carry rt-list0 rt-litkind rt-lix rt-lzv rt-map-assoc)
 (declare rt-map-dissoc rt-map-entry rt-map-entry? rt-map-find rt-map-has? rt-map-keys)
 (declare rt-map-vals rt-map0 rt-map? rt-memory-pages rt-meta-carry rt-meta-idkey)
 (declare rt-mfn-methods rt-mfn-new rt-mfn? rt-mix-coll-hash rt-mksym2)
@@ -583,9 +583,12 @@
 
 (defn vs-vector [& items]
   ;; `conj-slab-arm` conjes the whole items array onto an empty eve
-  ;; vec seed. It answers nil iff some element is not eve-storable;
+  ;; vec seed: the literal `[]`, which lowers to the vec_create the
+  ;; arm expects (the retired HOST row `eve-vector-raw` threw by name
+  ;; in a program; the CF lane's `{}` seed for `eve-hamt-empty` is the
+  ;; same move). It answers nil iff some element is not eve-storable;
   ;; only then does `coll-vector-nonstorable` build the vector.
-  (let [res (conj-slab-arm (eve-vector-raw) items)]
+  (let [res (conj-slab-arm [] items)]
     (if (nil? res)
       (coll-vector-nonstorable items)
       res)))
@@ -594,7 +597,7 @@
   ;; Same shape as `vs-vector`: `conj-slab-arm` folds the dedup'ing
   ;; set-conj over an empty eve set seed; a non-storable element sends
   ;; the items to `coll-hash-set-nonstorable`.
-  (let [res (conj-slab-arm (eve-hash-set-raw) items)]
+  (let [res (conj-slab-arm #{} items)]
     (if (nil? res)
       (coll-hash-set-nonstorable items)
       res)))
@@ -610,7 +613,7 @@
 ;; dropping every member `vs-equal` to it. A set has UNIQUE members, so
 ;; "drop first deep-equal" ≡ "drop all deep-equal": `.filter` out every
 ;; `vs-equal` member, then rebuild via `conj-slab-arm` onto a fresh
-;; `eve-hash-set-raw` seed (the same builder `vs-hash-set` uses). The
+;; `#{}`, the empty-set literal (the same seed `vs-hash-set` uses). The
 ;; members walk `__vs-setSeqArm` in order, so insertion order is kept.
 ;; Pure, no module state, `vs-equal` is the only comparison. The filter is a loop over a fresh accumulator (it was a
 ;; `.filter`, a host method call no ground row serves — A-RECORDS, the 75's records)
@@ -623,7 +626,7 @@
         (let [m (aget members i)]
           (when (not (vs-equal m v)) (rt-accpush kept m))
           (recur (+ i 1)))))
-    (conj-slab-arm (eve-hash-set-raw) kept)))
+    (conj-slab-arm #{} kept)))
 
 (defn set-disj-deep [st ks i]
   (if (>= i (alength ks))
@@ -3456,12 +3459,12 @@
 ;; items array built explicitly.
 (defn -c2-vector0 []
   (let [items (js/Array.)
-        res (conj-slab-arm (eve-vector-raw) items)]
+        res (conj-slab-arm [] items)]
     (if (nil? res) (coll-vector-nonstorable items) res)))
 
 (defn -c2-vector2 [a b]
   (let [items (js/Array.of a b)
-        res (conj-slab-arm (eve-vector-raw) items)]
+        res (conj-slab-arm [] items)]
     (if (nil? res) (coll-vector-nonstorable items) res)))
 
 ;; the empty map is the LITERAL `{}`, which lowers to hm_create in a frame that carries the coll ABI. Building it
@@ -3471,7 +3474,7 @@
 
 (defn -c2-hash-set0 []
   (let [items (js/Array.)
-        res (conj-slab-arm (eve-hash-set-raw) items)]
+        res (conj-slab-arm #{} items)]
     (if (nil? res) (coll-hash-set-nonstorable items) res)))
 ;; ── atom / volatile helpers ─────────────────────────────────────────────
 ;; The helpers of the ATOM family (atom / deref / reset! / swap! / the
@@ -4048,13 +4051,13 @@
 ;; the one-item vector ctor: `-c2-vector0`/`-c2-vector2`'s body at arity 1.
 (defn -c2-vector1 [a]
   (let [items (js/Array.of a)
-        res (conj-slab-arm (eve-vector-raw) items)]
+        res (conj-slab-arm [] items)]
     (if (nil? res) (coll-vector-nonstorable items) res)))
 
 ;; the four-item vector ctor: same body at arity 4 (the watch-notify tuple).
 (defn -c2-vector4 [a b c d]
   (let [items (js/Array.of a b c d)
-        res (conj-slab-arm (eve-vector-raw) items)]
+        res (conj-slab-arm [] items)]
     (if (nil? res) (coll-vector-nonstorable items) res)))
 
 ;; the two-pair hash-map ctor: `vs-hash-map`'s even-kvs eve arm at arity 4.
@@ -9650,19 +9653,27 @@
 ;; step keeps the generator's rule. MEASURED before (the board at main 3c0c9d39): (range 1/2 3) and (range "a")
 ;; trapped in rt-num; (range 0 1 0.25)'s 0.25-steps read through JS numbers.
 (defn num-long3? [a b s] (if (= 0 (rt-nkind a)) (if (= 0 (rt-nkind b)) (= 0 (rt-nkind s)) false) false))
+;; LAZY, 32 numbers a chunk (2026-12-04), as clojure.lang.Range reads: the chunk from x as chunk cells (prog-h-lzchunk) in
+;; front of a Range-named carrier of the rest. A range that is not empty rides that carrier (UP1 seq-class unit): the
+;; class reads the stamp, and chunked-seq? answers from it (board row c4151: (chunked-seq? (range 0 1.0 0.1)), green on
+;; main). An empty range is the empty list, as Clojure's Range.create answers (), an EmptyList (board row c4155:
+;; (class (range 0.0 0.0))). MEASURED before (the shipped pair, source c50888b67): the range was built WHOLE before its
+;; first read, so `(take 3 (range 0 (bigint "99999999999999999999999")))` — a bound past a long, which
+;; prog-h-range-long passes through to here — counted toward 10^23 until the slab ran out: a trap in num-lt under
+;; wasmtime, no answer in 120 s on the interpreter (up1_value_model_test range-bigint-class, Clojure: 3)
+(defn prog-h-num-lzrange [x b s up]
+  (let [o (rt-accnew)]
+    (loop [y x n 0]
+      (if (if up (num-lt y b) (num-gt y b))
+        (if (< n 32)
+          (do (rt-accpush o y) (recur (num-addp y s) (+ n 1)))
+          (prog-h-lzchunk o n (lazy-seq-named (fn [] (prog-h-num-lzrange y b s up)) "clojure.lang.Range")))
+        (prog-h-lzchunk o n (rt-nil))))))
 (defn num-range [a b s]
-  (let [up (num-pos? s)
-        o (rt-accnew)]
-    (loop [x a n 0]
-      (if (if up (num-lt x b) (num-gt x b))
-        (do (rt-accpush o x) (recur (num-addp x s) (+ n 1)))
-        ;; the builder marked a SEQ in place, as prog-h-coll-range's Long generator answers (A4: a range is a chunked
-        ;; seq, Clojure's Range) — the A5+A2+source-map collation; MEASURED before: (chunked-seq? (range 0 1.0 0.1))
-        ;; false over a list (board row c4151, green on main). An empty range is the empty list, as Clojure's
-        ;; Range.create answers (), an EmptyList (board row c4155: (class (range 0.0 0.0))). The marked builder
-        ;; rides a Range-named carrier (UP1 seq-class unit): the class reads the stamp, and chunked-seq?
-        ;; answers from it, so c4151's truth is kept by the new mechanism.
-        (if (= n 0) (rt-acclist o) (lazy-seq-named (fn [] (rt-seq-mark o)) "clojure.lang.Range"))))))
+  (let [up (num-pos? s)]
+    (if (if up (num-lt a b) (num-gt a b))
+      (lazy-seq-named (fn [] (prog-h-num-lzrange a b s up)) "clojure.lang.Range")
+      (rt-acclist (rt-accnew)))))
 ;; a BigInt that fits in a long ranges as the long does (UP1 wave-2 value-model, c4156): (range 0 (bigint 5))
 ;; is Clojure's LongRange, where the generic path's class is LazySeq; the seq's values are the same either
 ;; path — only the dispatch differs. The fit test reads the digit text against the long bounds, as
@@ -13762,7 +13773,11 @@
         (if (rt-form-tag? f 109)
           (prog-h-misc-form-map f)
           (if (rt-form-tag? f 115) (prog-h-misc-form-set f) (prog-h-misc-form-seq f)))
-        f))))
+        ;; an integer token past a long is the compiler's BIGF (program_runtime.vs int_tok: its nearest double, the BigInt
+        ;; at +24); the value Clojure's reader gives is that BigInt. MEASURED before (2026-12-04, the shipped pair, source
+        ;; c50888b67): a macro handed 9223372036854775808 (analyzer.vs mx-call-loaded, which prints the macro's answer and
+        ;; reads it back) gave 9223372036854776000N — dec_bigint_test's macro-passed row; its 40 other rows answer
+        (if (= 3 (rt-litkind f)) (rt-bigf-bign f) f)))))
 ;; a read form's metadata rides on its value (UP1 A5 slice 5, as Clojure's reader gives it): the meta FORM the reader
 ;; attached (rt-reader-meta-form: a symbol's, a collection's), read as a value — `(meta (read-string "^:foo x"))` is
 ;; {:foo true}
@@ -13897,6 +13912,11 @@
     (rt-klist? x) "list"
     (prog-h-pred-seq? x) "seq"
     (rt-regex? x) "regexp"
+    ;; a record is a fixed-layout struct (P1, rt-rec-struct?), no map: its key is its type's, as prog-h-vs-type reads it.
+    ;; MEASURED before (2026-12-04, the shipped pair ce42d7d8): a user record implementing vs.cap/IWallClock keyed
+    ;; "object", so (satisfies? cap/IWallClock c) of another namespace's protocol answered false while (cap/now c)
+    ;; dispatched (test/vs/cap_test.vs)
+    (prog-h-struct? x) (let [t (prog-h-vs-type x)] (if (prog--string?--1 t) t "object"))
     (-atom? x) "object"
     (-volatile? x) "object"
     (rt-set? x) "set"
@@ -15819,40 +15839,6 @@
               hq (rt-floor-div h b)
               hr (- h (* hq b))]
           (recur hq (+ lq (* hr (if (= k 4) 268435456.0 536870912.0))) (rt-scat (rt-ssub "0123456789abcdef" d (+ d 1)) out)))))))
-;; a BigInt's magnitude digits in radix b (8 or 16), the JDK's signed-magnitude spelling (UP1 wave-2
-;; value-model, c6010): the decimal digit text divided down one pass at a time — each pass exact small
-;; arithmetic over the digit string — the remainders collected last-first
-(defn prog-h-fmt-big-radix [mag b up]
-  (if (= mag "0")
-    "0"
-    (let [alpha (if up "0123456789ABCDEF" "0123456789abcdef")]
-      (loop [ds mag out ""]
-        (if (= ds "")
-          out
-          (let [qr (loop [i 0 q "" r 0]
-                     (if (< i (rt-strlen ds))
-                       (let [cur (+ (* r 10) (- (rt-char-code (rt-ssub ds i (+ i 1))) 48))
-                             dq (rt-floor-div cur b)]
-                         (recur (+ i 1)
-                                (if (if (= q "") (= dq 0) false) q (rt-scat q (rt-ssub "0123456789" dq (+ dq 1))))
-                                (- cur (* dq b))))
-                       (let [o (rt-accnew)] (rt-accpush o q) (rt-accpush o r) o)))]
-            (recur (rt-seqat qr 3 0) (rt-scat (rt-ssub alpha (rt-seqat qr 3 1) (+ (rt-seqat qr 3 1) 1)) out))))))))
-;; %d %o %x of a BigInt: the magnitude's digits in the conversion's radix under the conversion's flags —
-;; prog-h-fmt-integral's shape over the digit text, never a Long's two's-complement pattern. The sign byte is dropped
-;; with rt-ssub-r (the bytes from 1 to the end): rt-ssub's half-open [1,0) built a leaf of length -1 in the kernel — the
-;; trap of (format "%x" (bigint -255)) and of every negative BigInt conversion (UP1 C3 row 2)
-(defn prog-h-fmt-bigint [c x f w]
-  (let [s (rt-str1 x)
-        neg (rt-str-byte? s 0 45)
-        mag (if neg (rt-ssub-r s 1 0) s)
-        ds (if (= c 100) mag (prog-h-fmt-big-radix mag (if (= c 111) 8 16) (prog-h-fmt-has? f 256)))
-        alt (if (prog-h-fmt-has? f 4)
-              (if (= c 111) (if (= ds "0") "" "0") (if (= c 120) (if (prog-h-fmt-has? f 256) "0X" "0x") ""))
-              "")]
-    (prog-h-fmt-justify (rt-scat (prog-h-fmt-magnitude (rt-scat (prog-h-fmt-lead f neg) alt) ds f (prog-h-fmt-adjw w f neg))
-                                 (prog-h-fmt-trail f neg))
-                        f w)))
 ;; leadingSign / trailingSign
 (defn prog-h-fmt-lead [f neg]
   (if neg (if (prog-h-fmt-has? f 64) "(" "-") (if (prog-h-fmt-has? f 4) "+" (if (prog-h-fmt-has? f 8) " " ""))))
@@ -16142,12 +16128,14 @@
       (= c 104) (prog-h-fmt-text (if (rt-nil? x) "null" (prog-h-fmt-hex32 (prog-h-fmt-hashcode x))) f w p)
       (rt-nil? x) (prog-h-fmt-text "null" f w -1)
       (= c 99) (prog-h-fmt-char x f w)
+      ;; a BigInt is refused, as the JDK refuses it: clojure.lang.BigInt is no BigInteger, so (format "%x" 5N) throws
+      ;; IllegalFormatConversionException "x != clojure.lang.BigInt" on the JVM (Clojure 1.12.0). Until 2026-12-04 this
+      ;; arm spelled a BigInt's magnitude for the jolt corpus's c6010, a row its own comment calls jolt-only ("Reference
+      ;; Clojure's format rejects a BigInt for %x outright"); the overlay re-expects it to the JVM's throw
       (if (= c 100) true (if (= c 111) true (= c 120)))
         (if (num-int? x)
           (prog-h-fmt-integral c x f w)
-          (if (= (rt-nkind x) 2)
-            (prog-h-fmt-bigint c x f w)
-            (prog-h-fmt-conversion (if up (- c 32) c) x)))
+          (prog-h-fmt-conversion (if up (- c 32) c) x))
       :else
         (if (num-float? x)
           (prog-h-fmt-float c x f w p)

@@ -49,8 +49,12 @@ SPREAD=1.085
 # 1,000,000 bytes in 0.6 s, where one pair's own runs spread 1.17 and CP33's land stopped on noise (1.05; interleaved 5x
 # the two pairs read medians 0.600 / 0.605 s). The same line, repeated to BYTES: on CP32's pair 7f54f5677572151f
 # 0.63 s a MB (1 MB 0.74 s, 10 MB 6.44 s, 48 MB 26.6 s). The calibration receipt at this size is in the commit that set it.
-BYTES=54000000
-KNOWN=be4fef2c1f9ed26c2ae0386e3ec0f778e9c9e383fc483ec038866606ddd32f67
+# RESCALED (2026-12-04, the cohost lane's merge landing): by pair 40da2138f0218288 the probe ran the 54 MB in ~10 s on this
+# 4-core box (alone, 5 alternating runs: 9.82-10.62 s), a third of the ruled ~30 s; there two land runs STOPPED on noise (1.06,
+# 1.08 — single runs 9.36-12.11 s), the new pair the faster alone (median 10.03 s vs 10.20). Back to the ruled ~30 s: 3x the
+# bytes. Receipt: specs/cohost-in-vs/receipts/speed-gate-merge-landing.txt.
+BYTES=162000000
+KNOWN=d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
 BOOT_COMMIT=3319e0a86; BOOT_SHA=3967497266143636
 say() { echo "$*"; }
 unmeasured() { say "SPEED-GATE: UNMEASURED — $*"; exit 3; }

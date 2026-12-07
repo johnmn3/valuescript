@@ -1,0 +1,282 @@
+# The 251 files that did not pass at 35c8fc3e0f6, re-run on the landed pair fedb195d8906a697 (2026-12-04 ET), bin/vs test -v --jobs 3,
+# the landed dev image pinned (VS_CLI_SESSION_IMAGE), checkout c96b8ead0f7 (pre-rebase ids). Four runs, verbatim:
+# run.log 106 files (stopped at its bound); slice-a 73; slice-b 71 — INVALID past its 20 PASS rows (the disk filled, 0 B free at
+# 10:06 PM ET); slice-b2 the re-run of slice-b's 52 others, STOPPED after 7 rows. 179 of 251 files have a valid verdict.
+
+## run.log
+rerun251 start 06:21:15 PM ET at ec30272ad34 pair fedb195d8906a697 files 251 load1 1.47
+  PASS    cljs/bidi_test.cljs  (24 passed, 0 failed)
+  PASS    cljs/core_async_test.cljs  (21 passed, 0 failed)
+  WALLED(compile rc 75: X 2 0 3857 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n) cljs/dom_test.cljs
+  PASS    cljs/js_string_test.cljs  (12 passed, 0 failed)
+  WALLED(compile rc 75: X 2 0 3889 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n) cljs/js_weakmap_test.cljs
+  WALLED(compile rc 75: X 2 0 4369 macroexpand: the macro eve.host/defcore is not loaded — a user macro expands only through its own fn, loaded into the running compiler (THE SESSION; the CLI's session compile); this compile loaded n) cljs/reitit_frontend_test.cljs
+  PASS    cljs/reitit_test.cljs  (10 passed, 0 failed)
+  WALLED(run: form 1309 throw #error {  :cause "document is not defined"  :via  [{:type js.ReferenceError    :message "document is not defined"}]  :trace  []}) cljs/replicant_test.cljs
+  WALLED(compile rc 1: vs: compile: session: E row fails the compile: E 5 1320 4 1521 6769 370089 vs.jit-wasm/emit-gap) cljs/test_check_test.cljs
+  PASS    core-census/cc_misc_03_test.vs  (5 passed, 0 failed)
+  PASS    core-census/cc_pool_02_test.vs  (3 passed, 0 failed)
+  PASS    perf/soak.vs
+  FAIL(timeout 60s) veil/term_editor_test.vs
+  PASS    veil/text_render_test.vs  (125 passed, 0 failed)
+  FAIL(rc 2) vs-e-new/new-expr.vs
+  FAIL(timeout 60s) vs/agg_stage_splice_test.vs
+  PASS    vs/aset_retention_test.vs  (5 passed, 0 failed)
+  PASS    vs/auto-parallel/l06_c14_pool_shutdown_core_test.vs  (11 passed, 0 failed)
+  PASS    vs/auto-parallel/l06_c6_auto_explain_test.vs  (9 passed, 0 failed)
+  PASS    vs/auto-parallel/l06_c8_thread_first_arm_test.vs  (7 passed, 0 failed)
+  PASS    vs/auto_par_fuse_test.vs  (3 passed, 0 failed)
+  FAIL    vs/binary_abi_test.vs  (97 passed, 2 failed)
+  PASS    vs/binding_lang_ns_refusal_test.vs  (9 passed, 0 failed)
+  PASS    vs/binding_refusal_test.vs  (5 passed, 0 failed)
+  PASS    vs/blob_enc_test.vs  (27 passed, 0 failed)
+  PASS    vs/build/wave2_gate_test.vs  (19 passed, 0 failed)
+  PASS    vs/build_cas_test.vs  (162 passed, 0 failed)
+  PASS    vs/build_drift_test.vs  (98 passed, 0 failed)
+  PASS    vs/build_engine_test.vs  (143 passed, 0 failed)
+  PASS    vs/build_install_test.vs  (59 passed, 0 failed)
+  PASS    vs/build_jank_test.vs  (23 passed, 0 failed)
+  PASS    vs/build_model_test.vs  (51 passed, 0 failed)
+  PASS    vs/build_proof_test.vs  (27 passed, 0 failed)
+  PASS    vs/build_starlark_fresh_test.vs  (23 passed, 0 failed)
+  PASS    vs/build_starlark_test.vs  (61 passed, 0 failed)
+  PASS    vs/build_tags_go_test.vs  (43 passed, 0 failed)
+  PASS    vs/build_tags_java_test.vs  (37 passed, 0 failed)
+  PASS    vs/burndown_bucket_n_test.vs  (20 passed, 0 failed)
+  PASS    vs/c9_fused_slice_test.vs  (26 passed, 0 failed)
+  PASS    vs/c9_slice_codes_test.vs  (19 passed, 0 failed)
+  PASS    vs/canonical_form_test.vs  (83 passed, 0 failed)
+  PASS    vs/cap-test/conformance_test.vs  (129 passed, 0 failed)
+  PASS    vs/cap_test.vs  (411 passed, 0 failed)
+  PASS    vs/carried_ns_value_defs_test.vs  (2 passed, 0 failed)
+  PASS    vs/cf_kv_page_test.vs  (16 passed, 0 failed)
+  PASS    vs/collate_a4a3dsl_test.vs  (52 passed, 0 failed)
+  PASS    vs/collate_compiler_wat_test.vs  (38 passed, 0 failed)
+  PASS    vs/core-census/auto_macros_test.vs  (6 passed, 0 failed)
+  PASS    vs/core_census_renames_test.vs  (70 passed, 0 failed)
+  PASS    vs/core_template_calls_test.vs  (27 passed, 0 failed)
+  FAIL(timeout 60s) vs/d59-pend-probe.vs
+  PASS    vs/dec_bigint_test.vs  (41 passed, 0 failed)
+  FAIL    vs/def_elision_world_test.vs  (7 passed, 2 failed)
+  WALLED(compile rc 124: timeout 600s) vs/eve_disk_test.vs
+  PASS    vs/fin_u10_packets_test.vs  (56 passed, 0 failed)
+  PASS    vs/fin_u4_reader_test.vs  (74 passed, 0 failed)
+  FAIL    vs/fin_u5_records_test.vs  (67 passed, 2 failed)
+  PASS    vs/fin_u8_sorted_by_test.vs  (27 passed, 0 failed)
+  PASS    vs/fixed_layout_deftype_test.vs  (6 passed, 0 failed)
+  PASS    vs/float_read_test.vs  (40 passed, 0 failed)
+  PASS    vs/fn_self_slot_test.vs  (6 passed, 0 failed)
+  FAIL    vs/fold_fusion_test.vs  (157 passed, 6 failed)
+  PASS    vs/fold_par_test.vs  (78 passed, 0 failed)
+  PASS    vs/fuse_profiles_test.vs  (63 passed, 0 failed)
+  PASS    vs/gap_coll_c1_comparator_rows_test.vs  (11 passed, 0 failed)
+  PASS    vs/gap_coll_c4_sorted_enumeration_test.vs  (15 passed, 0 failed)
+  PASS    vs/gap_coll_sorted_semantics_test.vs  (108 passed, 0 failed)
+  PASS    vs/glj_grant_test.vs  (31 passed, 0 failed)
+  PASS    vs/hi_bytes_model_test.vs  (6 passed, 0 failed)
+  PASS    vs/hi_date_model_test.vs  (6 passed, 0 failed)
+  PASS    vs/hi_java_io_file_test.vs  (12 passed, 0 failed)
+  PASS    vs/hi_net_refused_test.vs  (3 passed, 0 failed)
+  PASS    vs/hi_sandbox_test.vs  (6 passed, 0 failed)
+  PASS    vs/hi_slurp_spit_options_test.vs  (4 passed, 0 failed)
+  PASS    vs/host_bridge_test.vs  (11 passed, 0 failed)
+  PASS    vs/host_carrier_error_shape_test.vs  (6 passed, 0 failed)
+  PASS    vs/host_carriers_test.vs  (241 passed, 0 failed)
+  PASS    vs/host_check_world_test.vs  (22 passed, 0 failed)
+  PASS    vs/host_error_shape_test.vs  (20 passed, 0 failed)
+  PASS    vs/host_feed_test.vs  (11 passed, 0 failed)
+  PASS    vs/host_interop_g13_test.vs  (17 passed, 0 failed)
+  PASS    vs/host_interop_g18_test.vs  (8 passed, 0 failed)
+  PASS    vs/host_lower_carriers_test.vs  (16 passed, 0 failed)
+  PASS    vs/host_lower_test.vs  (31 passed, 0 failed)
+  PASS    vs/host_roots_test.vs  (48 passed, 0 failed)
+  PASS    vs/intrinsic_callee_drift_test.vs  (6 passed, 0 failed)
+  PASS    vs/java_static_load_test.vs  (7 passed, 0 failed)
+  FAIL    vs/jit_nested_redef_test.vs  (3 passed, 1 failed)
+  PASS    vs/jit_opt_test.vs  (62 passed, 0 failed)
+  FAIL    vs/jit_varcall_test.vs  (4 passed, 3 failed)
+  PASS    vs/kcas_displaced_old_test.vs  (12 passed, 0 failed)
+  PASS    vs/ks_enable_flip_test.vs  (12 passed, 0 failed)
+  PASS    vs/ks_enable_fresh_box_test.vs  (11 passed, 0 failed)
+  PASS    vs/ks_migration_test.vs  (10 passed, 0 failed)
+  PASS    vs/l04_c19_key_ring_test.vs  (6 passed, 0 failed)
+  PASS    vs/l07_c7_compare_and_set_test.vs  (4 passed, 0 failed)
+  PASS    vs/lazy_atom_test.vs  (37 passed, 0 failed)
+  WALLED(run: form 10 throw #error {  :cause "No implementation of method: :-entry of protocol: #'eve.thread.future/IFuture found for class: clojure.lang.LazySeq"  :via  [{:type java) vs/lazy_throw_restore_race_test.vs
+  FAIL(timeout 60s) vs/line_view_test.vs
+  PASS    vs/long_loop_test.vs  (16 passed, 0 failed)
+  PASS    vs/lu_noret_test.vs  (16 passed, 0 failed)
+  PASS    vs/macro_parity_test.vs  (20 passed, 0 failed)
+  PASS    vs/main_fs_u64_test.vs  (9 passed, 0 failed)
+  WALLED(compile rc 124: timeout 600s) vs/main_hosts_test.vs
+  PASS    vs/main_project_paths_test.vs  (5 passed, 0 failed)
+  PASS    vs/main_requires_kept_test.vs  (13 passed, 0 failed)
+rc 124
+
+## slice-a.log
+rerun251 slice slice-a.txt start 08:18:25 PM ET at c96b8ead0f7 pair fedb195d8906a697 files 73 load1 12.47
+  WALLED(compile rc 124: timeout 600s) vs/main_test.vs
+  PASS    vs/memstat_test.vs  (23 passed, 0 failed)
+  FAIL(timeout 300s) vs/merkle_diff_test.vs
+  WALLED(run: form 24 vs.net.blobs/walk-all) vs/merkle_sorted_test.vs
+  FAIL(timeout 60s) vs/meter_schedule_test.vs
+  PASS    vs/mm_g1_box_table_test.vs  (45 passed, 0 failed)
+  PASS    vs/nary_arith_rows_test.vs  (43 passed, 0 failed)
+  PASS    vs/native_reduce_test.vs  (104 passed, 0 failed)
+  PASS    vs/net/s3_sign_test.vs  (48 passed, 0 failed)
+  PASS    vs/net_graft_test.vs  (39 passed, 0 failed)
+  FAIL(timeout 60s) vs/net_load_test.vs
+  PASS    vs/net_run_test.vs  (75 passed, 0 failed)
+  WALLED(run: form 4 throw #error {  :cause "walk: the image of block 67998656 hashes to b894f1a5cb13c6728077ac1f8e4215cd00bc9bb65adc337c7e1c9f1c5f882f7f, its SHA is 000000000000000) vs/net_walk_test.vs
+  PASS    vs/net_wire_dialect_test.vs  (53 passed, 0 failed)
+  PASS    vs/nth_errors_test.vs  (93 passed, 0 failed)
+  PASS    vs/num_intern_registry_test.vs  (8 passed, 0 failed)
+  PASS    vs/page_tier_atom_test.vs  (7 passed, 0 failed)
+  PASS    vs/par_ordered_steps_test.vs  (27 passed, 0 failed)
+  PASS    vs/par_seed_in_place_test.vs  (20 passed, 0 failed)
+  FAIL(timeout 60s) vs/pins_cb91_scratch_test.vs
+  FAIL    vs/pkt_a2_numbers_test.vs  (244 passed, 1 failed)
+  PASS    vs/pkt_a3_exceptions_test.vs  (110 passed, 0 failed)
+  PASS    vs/pkt_a6_import_file_test.vs  (18 passed, 0 failed)
+  PASS    vs/pkt_a6_interop_test.vs  (48 passed, 0 failed)
+  PASS    vs/pkt_a6_runtime_fixes_test.vs  (17 passed, 0 failed)
+  PASS    vs/pkt_a6a_lang_test.vs  (54 passed, 0 failed)
+  PASS    vs/pkt_a6a_numbers_test.vs  (70 passed, 0 failed)
+  PASS    vs/pkt_a6a_string_test.vs  (41 passed, 0 failed)
+  FAIL    vs/pkt_a6b_charset_url_test.vs  (47 passed, 1 failed)
+  PASS    vs/pkt_a6b_file_uri_test.vs  (51 passed, 0 failed)
+  PASS    vs/pkt_a6b_files_test.vs  (68 passed, 0 failed)
+  FAIL    vs/pkt_a6b_fs_arms_test.vs  (20 passed, 1 failed)
+  PASS    vs/pkt_a6b_java_io_test.vs  (34 passed, 0 failed)
+  PASS    vs/pkt_a6b_streams_test.vs  (43 passed, 0 failed)
+  FAIL    vs/pkt_a6c_collections_static_test.vs  (54 passed, 1 failed)
+  PASS    vs/pkt_a6c_collections_test.vs  (17 passed, 0 failed)
+  PASS    vs/pkt_a6c_format_exceptions_test.vs  (21 passed, 0 failed)
+  PASS    vs/pkt_a6c_time_test.vs  (48 passed, 0 failed)
+  PASS    vs/pkt_a6c_util_test.vs  (16 passed, 0 failed)
+  PASS    vs/pkt_a6d_class_model_test.vs  (52 passed, 0 failed)
+  PASS    vs/pkt_a6d_types_test.vs  (58 passed, 0 failed)
+  PASS    vs/pkt_b3_bodies_test.vs  (238 passed, 0 failed)
+  PASS    vs/pkt_c1_format_test.vs  (57 passed, 0 failed)
+  PASS    vs/pkt_c2_eval_repl_test.vs  (29 passed, 0 failed)
+  PASS    vs/pkt_c4_regex_test.vs  (350 passed, 0 failed)
+  PASS    vs/pkt_d5_literals_inst_test.vs  (112 passed, 0 failed)
+  PASS    vs/pkt_d5_printer_test.vs  (54 passed, 0 failed)
+  FAIL    vs/promise_atom_test.vs  (28 passed, 1 failed)
+  PASS    vs/reader_apply_tag_test.vs  (13 passed, 0 failed)
+  PASS    vs/retire_oracle_pins_test.vs  (31 passed, 0 failed)
+  FAIL(timeout 60s) vs/retire_parity_test.vs
+  PASS    vs/retire_stride_test.vs  (35 passed, 0 failed)
+  PASS    vs/rules_vs_engine_static_test.vs  (147 passed, 0 failed)
+  FAIL    vs/rung_param_arm_test.vs  (8 passed, 3 failed)
+  PASS    vs/runtime_features_test.vs  (47 passed, 0 failed)
+  PASS    vs/scope_per_form_test.vs  (34 passed, 0 failed)
+  PASS    vs/scope_threads_test.vs  (14 passed, 0 failed)
+  FAIL    vs/splice_real_site_test.vs  (2 passed, 1 failed)
+  PASS    vs/sra_tuple_test.vs  (27 passed, 0 failed)
+  WALLED(compile rc 124: timeout 600s) vs/src_eval_test.vs
+  PASS    vs/str_bytes_test.vs  (59 passed, 0 failed)
+  PASS    vs/string_units_pairing_test.vs  (4 passed, 0 failed)
+  PASS    vs/threading_qualified_heads_test.vs  (4 passed, 0 failed)
+  PASS    vs/tl_04a_transducible_classification_test.vs  (28 passed, 0 failed)
+  WALLED(run: form 969 vs.core/eve-vector-raw) vs/up1_ns_reflection_test.vs
+  FAIL    vs/var_call_arity_test.vs  (9 passed, 2 failed)
+  PASS    vs/var_optout_test.vs  (15 passed, 0 failed)
+  PASS    vs/vector_invoke_test.vs  (11 passed, 0 failed)
+  FAIL    vs/view_door_test.vs  (47 passed, 7 failed)
+  PASS    vs/w6_convergence_test.vs  (39 passed, 0 failed)
+  PASS    vs/w6_lpy_rehearsal_test.vs  (39 passed, 0 failed)
+  PASS    vs/wasm_recognized_calls_test.vs  (28 passed, 0 failed)
+  FAIL    vs/with_redefs_caller_test.vs  (4 passed, 2 failed)
+unresolved callees: 23 in 1 file(s) (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)
+VS-TEST: files=73 pass=53 fail=15 walled=5
+rerun251 EXIT 1 wall 4013s end 09:25:18 PM ET
+rc 0
+
+## slice-b.log
+rerun251 slice slice-b.txt start 09:25:25 PM ET at c96b8ead0f7 pair fedb195d8906a697 files 72 load1 4.46
+  PASS    vs/merkle_phase5_cas_probe_test.vs  (9 passed, 0 failed)
+  PASS    vs/mm_p2_value_words_test.vs  (98 passed, 0 failed)
+  PASS    vs/pkt_a1_d63_test.vs  (3 passed, 0 failed)
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796437538823-1-0/protocol_extend_concurrent_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/protocol_extend_concurrent_test.vs
+  PASS    vs/pscr_agg_test.vs  (167 passed, 0 failed)
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796437552653-1-0/ptab_concurrent_extend_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/ptab_concurrent_extend_test.vs
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796437626220-1-0/r19_anode_aux_table_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/r19_anode_aux_table_test.vs
+  PASS    vs/reagami_test.vs  (29 passed, 0 failed)
+  PASS    vs/reitit_trie_shim_test.vs  (31 passed, 0 failed)
+  PASS    vs/repl_build_test.vs  (24 passed, 0 failed)
+  FAIL(timeout 60s) vs/reserved_words_test.vs
+  PASS    vs/retire_oracle_seeds_test.vs  (13 passed, 0 failed)
+  PASS    vs/rules_vs_w4c_static_test.vs  (92 passed, 0 failed)
+  PASS    vs/rung_checked_multiply_test.vs  (137 passed, 0 failed)
+  PASS    vs/rung_range_test.vs  (44 passed, 0 failed)
+  PASS    vs/sbv_static_binding_vecs_test.vs  (69 passed, 0 failed)
+  PASS    vs/session_hook_test.vs  (38 passed, 0 failed)
+  WALLED(run: form 12 throw #error {  :cause "{:vs-type \"eve.net.atom/NetAtom\", :cfg {:endpoint \"https://broker.example\", :domain-id \"d1\", :atom-id \"v4\", :api-key \"k\"}, :pl) vs/shape_int64_test.vs
+  FAIL    vs/shape_list_test.vs  (3 passed, 1 failed)
+  FAIL    vs/shape_map_test.vs  (3 passed, 1 failed)
+  FAIL    vs/shape_vector_test.vs  (3 passed, 1 failed)
+  PASS    vs/source_loc_test.vs  (13 passed, 0 failed)
+  FAIL(timeout 60s) vs/src_cmd_test.vs
+  FAIL(timeout 60s) vs/src_registry_test.vs
+  PASS    vs/step_protocol_test.vs  (150 passed, 0 failed)
+  FAIL    vs/tatwd_d3_bars_test.vs  (75 passed, 1 failed)
+  PASS    vs/threading/plain-threading-test.vs  (75 passed, 0 failed)
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796439254056-1-0/pool_api_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/threading/pool_api_test.vs
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796439273577-1-0/pool_shutdown_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/threading/pool_shutdown_test.vs
+  WALLED(compile rc 89) vs/threading/thread_join_test.vs
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796439319234-1-0/tier_policy_atom_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/tier_policy_atom_test.vs
+  WALLED(compile rc 1) vs/tier_prefix_prog.vs
+  PASS    vs/tier_write_prog.vs
+  FAIL(rc 72) vs/tl_01b_blob_roundtrip_test.vs
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796439368405-1-0/tl_01c_blob_sha_index_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/tl_01c_blob_sha_index_test.vs
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796439514238-1-0/tl_01d_blob_missing_error_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/tl_01d_blob_missing_error_test.vs
+  PASS    vs/tl_02b_coordinator_lifecycle_test.vs  (41 passed, 0 failed)
+  WALLED(compile rc 1) vs/tl_02c_coordinator_cas_test.vs
+  WALLED(compile rc 1) vs/tl_02d_coordinator_lease_test.vs
+  WALLED(compile rc 1) vs/toolchain_bake_test.vs
+  PASS    vs/toolchain_linktools_test.vs  (57 passed, 0 failed)
+  WALLED(compile rc 1) vs/u1_facades_test.vs
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796439699681-1-0/u1b_blobs_bytes_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/u1b_blobs_bytes_test.vs
+  PASS    vs/up1_callpath_apply_multi_arity_test.vs  (10 passed, 0 failed)
+  WALLED(compile rc 74) vs/up1_host_surface_test.vs
+  WALLED(compile rc 1) vs/up1_value_model_test.vs
+  WALLED(compile rc 1) vs/volatile_atom_test.vs
+  WALLED(compile rc 1) vs/vsfmt_compiled_test.vs
+  WALLED(compile rc 74) vs/wasm/backend_uni_module_test.vs
+  WALLED(compile rc 1) vs/wasm/detranspile_foreign_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_dead_type_elim_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_l3b_block_loop_until_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_l3b_collapse_scope_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_l3b_if_to_when_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_l3b_recur_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_l3b_tee_elim_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_l3b_tee_hoist_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_l3c_rename_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_stack_take_statement_test.vs
+  WALLED(compile rc 1) vs/wasm/parse_tag_translate_test.vs
+  WALLED(compile rc 1) vs/wasm/phase_w1_core_test.vs
+  WALLED(compile rc 1) vs/wasm/phase_w2_control_flow_test.vs
+  WALLED(compile rc 1) vs/wasm/phase_w3_gc_test.vs
+  WALLED(compile rc 1) vs/wasm/phase_w3_memory_test.vs
+  WALLED(compile rc 1) vs/wasm/phase_w3_simd_test.vs
+  WALLED(compile rc 1) vs/wasm/phase_w4_roundtrip_test.vs
+  WALLED(compile rc 1) vs/wasm_cabi_test.vs
+  WALLED(compile rc 1) vs/wasm_interop_test.vs
+  WALLED(compile rc 1) vs/wasm_polyglot_test.vs
+  FAIL(no verdict) vs/wasm_polyglot_wide_test.vs
+  FAIL(no verdict) vs/xf_chunk_test.vs
+VS-TEST: files=71 pass=20 fail=10 walled=41
+rerun251 EXIT 1 wall 2386s end 10:05:12 PM ET
+rc 0
+
+## slice-b2.log
+rerun251 slice slice-b2.txt start 10:06:55 PM ET at c96b8ead0f7 pair fedb195d8906a697 files 52 load1 0.91
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796440018117-1-0/protocol_extend_concurrent_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/protocol_extend_concurrent_test.vs
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796440018166-1-0/ptab_concurrent_extend_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/ptab_concurrent_extend_test.vs
+  WALLED(compile rc 1: vs: session compile of /tmp/tmp.1796440018130-1-0/r19_anode_aux_table_test.vs produced no p.rec — the session did not reach its dump (a d*.rec unit delta is not the compiled program)) vs/r19_anode_aux_table_test.vs
+  FAIL(timeout 60s) vs/reserved_words_test.vs
+  WALLED(run: form 12 throw #error {  :cause "{:vs-type \"eve.net.atom/NetAtom\", :cfg {:endpoint \"https://broker.example\", :domain-id \"d1\", :atom-id \"v4\", :api-key \"k\"}, :pl) vs/shape_int64_test.vs
+  FAIL    vs/shape_list_test.vs  (3 passed, 1 failed)
+  FAIL    vs/shape_map_test.vs  (3 passed, 1 failed)
+rc 143

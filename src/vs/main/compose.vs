@@ -186,16 +186,20 @@
                                (under-root? ctx f "VS_CLJS_ROOTS") "cljs"
                                :else "clj"))))))
 
+(declare cohost-vs-roots)
 (defn read-dialect
   "read_dialect: THE READ's dialect — \"vs\" for a file under a VS_HOST_ROOTS directory (a portable source written for
    many hosts: its :vs branches and :default), else file_dialect's answer."
   [ctx file]
-  (if (and (env ctx "VS_HOST_ROOTS")
-           (let [f (fs/abs-file (:pwd ctx) file)]
-             (some (fn [r] (when (directory? ctx r) (fs/under? f (fs/cd-pwd (:pwd ctx) r))))
-                   (fs/colon-fields (env ctx "VS_HOST_ROOTS")))))
-    "vs"
-    (file-dialect ctx file)))
+  (let [f (fs/abs-file (:pwd ctx) file)]
+    (if (or (and (env ctx "VS_HOST_ROOTS")
+                 (some (fn [r] (when (directory? ctx r) (fs/under? f (fs/cd-pwd (:pwd ctx) r))))
+                       (fs/colon-fields (env ctx "VS_HOST_ROOTS"))))
+            ;; cohost's vendored roots are host roots always (toolchain/vs-build.vs mint-dialect, the family's mint):
+            ;; MEASURED before (2026-12-04, the cohost family's mint), cohost.io read as clj took its :clj arms
+            (some (fn [r] (fs/under? f r)) (cohost-vs-roots ctx)))
+      "vs"
+      (file-dialect ctx file))))
 
 ;; THE REQUIRES KEPT: a file's ns_requires answer outlives the process in <cache>/vs/req/<the path, escaped>, reused
 ;; while the file's stat signature (dev:ino:size:mtime-ns, fs/stat-sig), its read dialect and the front that read it
@@ -319,6 +323,18 @@
                   :when (and (not= r "") (directory? ctx (str eve "/" r)))]
               (fs/cd-pwd (:pwd ctx) (str eve "/" r)))))))
 
+(defn cohost-vs-roots
+  "cohost's roots, absolute, in order: the emitted core's src (<vsroot>/vendor/cohost-core/src: cohost.core as cohost's
+   codemod rewrote stock core.clj on VS, cohost-boot's emit) and the vendored cohost's (<vsroot>/vendor/cohost/src, the
+   VS host's closure) — cohost is VS's own source, as eve is (deps.edn :cohost/vendor; specs/cohost-in-vs/PLAN.md K2);
+   [] without them."
+  [ctx]
+  ;; kept in the memo: read-dialect asks it of every library a compile reads (the key a vector, lib-roots* below)
+  (memo ctx [:cohost-vs-roots (:vsroot ctx) (:pwd ctx)]
+        (fn [] (vec (for [d [(str (:vsroot ctx) "/vendor/cohost-core/src") (str (:vsroot ctx) "/vendor/cohost/src")]
+                          :when (directory? ctx d)]
+                      (fs/cd-pwd (:pwd ctx) d))))))
+
 (defn- root-dirs
   "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."
   [ctx k]
@@ -358,7 +374,8 @@
 (defn lib-roots
   "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
    the project's deps.edn :paths (project-paths), VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
-   vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots)."
+   vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots), then cohost's
+   (cohost-vs-roots)."
   [ctx]
   ;; the key's variables are a VECTOR. MEASURED before (2026-12-02 12:20 AM ET, 0e7d1e1c37, linux-x86_64): written
   ;; `(map …)`, a lazy seq, the key was never found again — `(get {[:k "a" (map inc [1 2])] 1} [:k "a" (map inc [1 2])]
@@ -381,7 +398,8 @@
                  (fs/glob-dirs (:pwd ctx) (str (:vsroot ctx) "/vendor/cljs") "")
                  (root-dirs ctx "VS_CLJS_ROOTS")
                  (root-dirs ctx "VS_LIB_ROOTS")
-                 (eve-vs-roots ctx)))))
+                 (eve-vs-roots ctx)
+                 (cohost-vs-roots ctx)))))
 
 (defn with-roots
   "The context with lib_roots computed once (lib-path reads it)."
@@ -491,10 +509,12 @@
   (rd/git-deps (or (read-source ctx file) "") (read-dialect ctx file)))
 
 (defn top-level-defs
-  "The top-level `(def …)` forms of `src` — never defn / defmacro — each as its lines' text up to a `;` outside a
-   string (the awk appends every byte before that one, an escape's two included), every line with its newline (carried_data's awk: a form is the lines from one where the bracket depth is
-   0 to the next line ending at depth 0 outside a string, kept when it starts `(def` then a blank, a newline or `^`)."
-  [src]
+  "The top-level `(def …)` forms of `src` — never defn / defmacro — and, when `decl?`, its `(declare …)` forms, each as
+   its lines' text up to a `;` outside a string (the awk appends every byte before that one, an escape's two included),
+   every line with its newline (carried_data's awk: a form is the lines from one where the bracket depth is 0 to the
+   next line ending at depth 0 outside a string, kept when it starts `(def` then a blank, a newline or `^`, or
+   `(declare` then a blank or a newline)."
+  [src decl?]
   (loop [ls (rd/source-lines src) d 0 ins false buf [] out []]
     (if (empty? ls)
       (str/join out)
@@ -518,19 +538,35 @@
             buf (conj buf o "\n")]
         (if (and (= d 0) (not ins))
           (let [b (str/join buf)]
-            (recur (rest ls) d ins [] (if (re-find #"^[ \t\n]*\(def[ \t\n^]" b) (conj out b) out)))
+            (recur (rest ls) d ins [] (if (or (re-find #"^[ \t\n]*\(def[ \t\n^]" b)
+                                              (and decl? (re-find #"^[ \t\n]*\(declare[ \t\n]" b)))
+                                        (conj out b) out)))
           (recur (rest ls) d ins buf out))))))
+
+(defn lang-ns-src?
+  "Does the `(ns …)` form of `src` carry `{:vs/lang true}` outside its strings — a LANGUAGE namespace (analyzer_scope.vs
+   nsc-lang?), whose declares register names for analysis only (analyzer.vs vs-declare-lang)."
+  [src]
+  (let [nsf (rd/ns-form-src src)]
+    (boolean (and (seq nsf) (str/includes? (str/replace (str/join "\n" nsf) #"\"([^\"\\]|\\.)*\"" "") "{:vs/lang true}")))))
 
 (defn carried-data
   "carried_data: for each namespace the file requires that the artifact already carries and that has a source at
    <vsroot>/src/<ns>.vs, `(ns <ns>)` and that source's top-level value defs — compiled in front of the file so a
-   carried member reads its namespace's defs. The text."
+   carried member reads its namespace's defs. A LANGUAGE namespace's carry is `(ns <ns> {:vs/lang true})` and its
+   declares too: a value def's init may call a name the namespace only declares (analyzer.vs ksr-head-names calls
+   make-vector, which the link serves), and in a language namespace a declare names it for analysis and makes no var.
+   MEASURED before (2026-12-04, the suite at 35c8fc3e0f6): every file requiring vs.analyzer refused at
+   `Unable to resolve symbol: make-vector` (lu_noret_test, fn_self_slot_test, source_loc_test, …). The text."
   [ctx file]
   (str/join
    (keep (fn [ns]
            (let [p (str (:vsroot ctx) "/src/" (ns-rel ns) ".vs")]
              (when (and (file? ctx p) (art-has-ns? ctx ns))
-               (str "(ns " ns ")\n" (memo ctx [:top-level-defs p] (fn [] (top-level-defs (or (read-source ctx p) ""))))))))
+               (let [src (or (read-source ctx p) "")
+                     lang? (memo ctx [:lang-ns p] (fn [] (lang-ns-src? src)))]
+                 (str "(ns " ns (if lang? " {:vs/lang true}" "") ")\n"
+                      (memo ctx [:top-level-defs p] (fn [] (top-level-defs src lang?))))))))
          (requires-of ctx file))))
 
 (defn- clj-files

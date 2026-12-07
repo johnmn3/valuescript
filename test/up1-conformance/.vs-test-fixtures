@@ -1,0 +1,4 @@
+;; vs test's fixture list (scripts/vs-wasm-leg, TEST CONTRACT): the UP1 harness's programs, run by test/up1-conformance/run
+;; (the suite's up1-smoke leg), not tests: extract.vs writes one program per corpus case, case-helpers.vs is put in front of each.
+extract.vs
+case-helpers.vs

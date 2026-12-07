@@ -167,6 +167,9 @@ these steps in order, stops at the first red with its log named, and nothing els
 A landing whose change is records only costs [price:landing-records]; one that changes a kernel input costs
 [price:landing-kernel].
 
+Tier 2 (`docs/maintenance.md`) then reads the installed pair before it is pushed: `scripts/gate-battery`
+[price:battery], then `scripts/host-smoke` [price:host-smoke]. A red gate stops the push and is fixed at its producer.
+
 **A delta is not a landing.** A records change that the dev image serves ships as a delta (§1a): [price:release-cut] to cut and
 [price:release-hydrate] for every consumer to hydrate, against [price:landing-records] for a records landing. A
 refreeze folds the chain into the next base `a.b.(c+1)`. Its price is a full re-proof of the image, the same work as

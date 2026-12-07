@@ -19053,6 +19053,11 @@
     (or (= nm "align-up") (= nm "ns-context-name") (= nm "scope-next-slot") (= nm "type-byte")
         (= nm "wit-primitive?") (= nm "ref-instance?") (= nm "strict-equal?") (= nm "cons-instance?")
         (= nm "eof-sentinel?") (= nm "lazy-seq-instance?") (= nm "skip-sentinel?") (= nm "splice-marker?")) true
+    ;; w5-eqk-neg / w5-ident-name? (P10, 2026-12-03: an `=` / `not=` / `identical?` test of a literal or two pure
+    ;; operands compares the words inline) and w5-ah-noreturn-callee? (the pre-pass's throw-error never returns): the
+    ;; three are core names, the fourth a reserved runtime name, so no namespace may define them and no refusal changes.
+    ;; MEASURED before (2026-12-04): intrinsic_callee_drift_test read the four arms off the list
+    (or (= nm "=") (= nm "not=") (= nm "identical?") (= nm "throw-error")) true
     ;; w5-emit-call-meta (and w5-call-mt-uni's rows): the deftype registry and source-map reads
     (or (= nm "deftype-field-count") (= nm "deftype-field-name") (= nm "deftype-name")
         (= nm "deftype-registry-lookup") (= nm "deftype-type-id") (= nm "source-map-count")

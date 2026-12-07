@@ -10,9 +10,13 @@
 (def ^:dynamic dd 1)
 (defn rd [] dd)
 
+;; `(str e)` is Throwable.toString — the class, ": ", the message — as on the JVM; the message alone is ex-message.
+;; This case compared `(str e)` with the message alone until 2026-12-04.
 (deftest binding-non-dynamic-refuses
-  (is (= "Can't dynamically bind non-dynamic var: binding-refusal-test/nd"
+  (is (= "java.lang.IllegalStateException: Can't dynamically bind non-dynamic var: binding-refusal-test/nd"
          (try (binding [nd (fn [] 2)] (nd)) (catch :default e (str e)))))
+  (is (= "Can't dynamically bind non-dynamic var: binding-refusal-test/nd"
+         (try (binding [nd (fn [] 2)] (nd)) (catch :default e (ex-message e)))))
   (is (= 1 (nd))))
 
 (deftest binding-dynamic-rebinds

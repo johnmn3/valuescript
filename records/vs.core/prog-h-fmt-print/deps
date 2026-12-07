@@ -5,7 +5,6 @@ vs.core/num-double
 vs.core/num-float?
 vs.core/num-int?
 vs.core/prog--str--1
-vs.core/prog-h-fmt-bigint
 vs.core/prog-h-fmt-char
 vs.core/prog-h-fmt-conversion
 vs.core/prog-h-fmt-datetime

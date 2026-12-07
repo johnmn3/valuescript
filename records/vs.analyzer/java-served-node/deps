@@ -1,9 +1,11 @@
 =
 form-count
 form-nth
+not
 reader-keyword
 reader-symbol?
 vs.analyzer-scope/host-coll-method?
+vs.analyzer-scope/nsc-lang?
 vs.analyzer/__vs-internId
 vs.analyzer/__vs-jsConcat
 vs.analyzer/accumulator-2
