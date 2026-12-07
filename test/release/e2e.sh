@@ -100,4 +100,8 @@ python3 -c 'import sys,zipfile; print(zipfile.ZipFile(sys.argv[1]).read("META-IN
 rel hydrate "$tree" "$store" "$cache" | tee "$T/o" | grep -q '0.9.5.1 -> 0.9.5.2' || { cat "$T/o"; fail hydrate-stamp; }
 L="$cache/layout/$(head -1 "$cache/current")/records/fixture.pure/f/built"
 [ -f "$L/fixture.pure%2fg@222222222222" ] && [ ! -e "$L/fixture.pure%2fg@111111111111" ] || { ls "$L"; fail layout-stamp; }
+# THE FRESH CLONE (opt-in: network, ~150 MB): RELEASE_E2E_FRESH=1 runs test/release/fresh-clone.sh against the pushed
+# branch — the release verbs on a clone with no engine built, by a relative bin/vs (exit 3: the engine pack is stale)
+if [ "${RELEASE_E2E_FRESH:-0}" = 1 ]; then bash "$VS/test/release/fresh-clone.sh" "${RELEASE_E2E_BRANCH:-claude/amazing-dijkstra-uj6ahi}" "$T/fresh"; rc=$?
+  [ $rc = 0 ] || [ $rc = 3 ] || fail fresh-clone; fi
 echo "E2E: PASS (base, 2 deltas, cut refusal, upgrade, refreeze 0.9.5, hydrate refusal of a forged delta, swarm cut from the tree: behind refused, cap refused, cut + hydrate; a renamed built/ stamp cut as add + del)"

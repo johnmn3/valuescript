@@ -1,0 +1,21 @@
+# fresh clone of claude/amazing-dijkstra-uj6ahi @ ced650c552 into /var/tmp/vs-fresh-1 (on /), no src/engine/aot/out; box linux-x86_64, 2026-12-06 ET
+# test/release/fresh-clone.sh (its first version, which failed the whole run on the engine half's front build)
+STEP clone 16s ced650c552
+STEP hydrate rc=0 25s: RELEASE hydrate: none -> 0.9.4 · layout 82f1a6e0e53a5e02-82f1a6e0e53a5e02 · caps re-verified 0 records · fetch 1280 ms · verify 7541 ms · layout 8991 ms
+STEP status rc=0 0s: RELEASE status: 0.9.4 installed (current)
+STEP check rc=0 1s: RELEASE-CHECK: OK 0.9.4 · base 82f1a6e0e53a5e02 · chain 0 · caps libraries 175
+STEP upgrade rc=0 134s: vs 0.0.1
+vs-aot: building module front.wasm a2c10aec5844 (key b749aac8e6d4) ahead of time
+vs-aot: front.wasm: 1336 C files for linux-x86_64: 0 from the object cache, 1336 to compile, 8 at a time
+FRESH-CLONE: FAIL at upgrade-compiled-or-debug
+# upgrade.out:
+vs: fetching the linux-x86_64 prebuilt engine (sha256 0f7c65094cbb…)
+vs: using the pinned linux-x86_64 prebuilt engine
+release-store pull: 0 blobs copied from r8-artifacts/records-image into /var/tmp/vs-fresh-1/cache/vs/release/store
+RELEASE hydrate: 0.9.4 -> 0.9.4 · layout 82f1a6e0e53a5e02-82f1a6e0e53a5e02 · caps re-verified 0 records · fetch 837 ms · verify 6927 ms · layout 31 ms
+vs: the front is the committed seed /var/tmp/vs-fresh-1/vs/src/vs/main/front.wasm (its sources unchanged)
+vs-aot: building module front.wasm a2c10aec5844 (key b749aac8e6d4) ahead of time
+vs-aot: emitted the universal C in 6593 ms
+vs-aot: front.wasm: 1336 C files for linux-x86_64: 0 from the object cache, 1336 to compile, 8 at a time
+vs-aot: front.wasm: compiled in 57574 ms, linked in 458 ms
+vs 0.0.1
