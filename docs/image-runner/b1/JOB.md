@@ -1,46 +1,16 @@
-# JOB (box): the release's boot manifest — apply, compile the release tool, re-pin, test, commit as one
+# SUPERSEDED — applied in the commit that adds this note
 
-Agent B, 2026-12-07 (ET). Branch `disp-1207/b-loader`. Not committable in a session without the engine: an edit of
-`toolchain/release.vs` or `src/vs/toolchain/release.vs` stales `toolchain/release.pin`, and tier 1
-(`check-release-pin`) refuses the commit until the tool is recompiled and re-pinned.
+This JOB banked `release-boot-manifest.patch` because tier 1's `check-release-pin` refused any commit that edited the
+release tool's source without recompiling it. John, 2026-12-07: that limitation was a bug, an artifact of the pin's
+first version. Fixed at its producer the same day (`scripts/check-release-pin`, now bash): a stale pin is a NOTE on
+every commit and RED only at the landing (`scripts/gate-battery` gate 21, `--strict`), where the tool is compiled,
+`toolchain/release-pin` run and `bin/vs release push` published. The patch is applied in the same commit: the
+boot-manifest fix lives in `src/vs/toolchain/release.vs` (boot-rows, base-manifest, fold) and `toolchain/release.vs`
+(base!), with `test/vs/release_test.vs` `boot-manifest`. The patch file is kept as the record of what was banked.
 
-## What the patch fixes (the producer of the boot manifest a hydrated release walks)
+Still owed at the landing: `bin/vs test test/vs/release_test.vs` (NOT VERIFIED: no VS runner where it was written),
+then the re-pin.
 
-`release-boot-manifest.patch` (applies clean on `disp-1207/b-loader` at the commit that adds this file):
-
-- `rel/fold` appended `<entry> fn <name>` for EVERY entry a delta wrote — its record, deps and built/ stamps included,
-  all as `fn`, none with an arm — and `release base` wrote no boot manifest. So a hydrated base + delta gave the loaders
-  no row they could name, and a fresh boot answered the old bodies (or failed compiling a `record` file as wasm).
-- Now: `rel/record-boot-rows` (one row per `.wasm` module line, `<entry> <fn|form> <name> [<arm> [<fname>]]`, the arm
-  and fname from the record's own `arity=`/`rest=1`/`fname=`), `rel/base-manifest` (core.vs's records, write_manifest's
-  order), and `rel/fold` (per delta: drop superseded rows, append the delta's records' rows; non-module rows dropped).
-  `delta.manifest` is unchanged. Tests: `test/vs/release_test.vs` `boot-manifest`. Doc: `docs/release-model-PLAN.md` §3.5.
-
-## Steps (heavy.lock; one build)
-
-```bash
-git apply docs/image-runner/b1/release-boot-manifest.patch
-```
-```bash
-bin/vs test test/vs/release_test.vs
-```
-```bash
-bin/vs compile toolchain/release.vs -o /tmp/release.wasm
-```
-```bash
-toolchain/release-pin /tmp/release.wasm
-```
-```bash
-git add src/vs/toolchain/release.vs toolchain/release.vs test/vs/release_test.vs docs/release-model-PLAN.md toolchain/release.pin
-```
-Then commit (tier 1 must pass), and `bin/vs release push` publishes the tool blob (fast-forward only; integrator's step).
-Done bar: `release_test` all pass including `boot-manifest`; `check-release-pin` PASS; after `bin/vs hydrate`, the
-layout's `META-INF/vs/image.manifest` holds only `.wasm` rows, and the delta's fn rows carry their arms.
-
-## Known gap (named, not fixed here)
-
-vs.core's records carry no `arity=` (0 of 2,826 on main; harvested namespaces do, e.g. `eve.type-readers`), so a
-vs.core definition changed by a delta boots loaded but UNNAMED — the loaders name only rows with an arm (naming
-without the arity reads a 2-arity publication as multi-arity: REPORT §2m fix 2). The arity comes from the session's
-`A` rows into `records write` (`src/vs/toolchain/records.vs` ~1956); for core forms none is written. That producer is
-the session's.
+Named gap (not fixed here): vs.core's records carry no `arity=` (0 of 2,826), so a vs.core definition changed by a
+delta boots loaded but UNNAMED; the arity comes from the session's `A` rows into `records write`
+(`src/vs/toolchain/records.vs` ~1956) — the session's producer.

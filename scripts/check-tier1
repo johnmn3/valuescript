@@ -28,8 +28,8 @@
 #   check-mesh-hooks         the mesh hooks stay rewirable: defined after their callers; no prog-h-* fn row as a value
 #   check-packed-literals    every name the kernel ports build from integers names something that exists
 #   check-dsl-backend-reuse  the IR -> wasm-DSL backend reuses the emitter's analysis by qualified name and copies none
-#   check-release-pin        toolchain/release.pin names the precompiled release tool built from these sources (bin/vs
-#                            runs it and never compiles it on a user's machine)
+#   check-release-pin        bin/vs runs the pinned precompiled release tool and never compiles it on a user's machine;
+#                            a pin older than the tool's sources is a NOTE (the landing re-pins: gate-battery gate 21)
 set -uo pipefail
 VS="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$VS" || exit 2
