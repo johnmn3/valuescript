@@ -183,6 +183,9 @@ runtime reads headers or strings; generic equality is 15–48 % of the rows that
   protocol-mono goes 1,937 → 654 ns (`origin/perfc/p4-scopes`, docs/wave8-perf/P4-scopes.md); gate `nth-acc-small`
   (§6).
 - Rule check: none broken; "zero boxing for any numbers" is John's.
+- Ruling (John, 2026-12-06 7:13 PM ET): the per-thread arena of P4-scopes.md §3 half (b) is ALLOWED for temporaries the
+  ESC escape analysis proves local, freed at scope close; anything that escapes keeps today's counted path (PLAN.md §0,
+  the note under "Refused").
 
 **T2 — a scope that holds nothing costs nothing.** *emitter + kernel-tally*
 - Today: a loop iteration opens and closes a scope unless `w5-sc-pure?` proves it pure (`jit_wasm.vs` 11621–11641),
