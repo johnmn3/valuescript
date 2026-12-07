@@ -1868,7 +1868,7 @@ static void tier_kick(int argc, char **argv, const char *head, const char *self_
   int refused = 0, killed = rc >= 128;
   { char *txt = slurp(f, 0);
     if (txt) {
-      refused = strstr(txt, "VS_AOT_MAX_COMPILE:") != 0;
+      refused = strstr(txt, "VS_AOT_MAX_COMPILE:") != 0 || strstr(txt, "build exited 69") != 0;   /* the front reports the cap as its exit only */
       if (strstr(txt, "build exited 143") || strstr(txt, "build exited 137") || strstr(txt, "stopped by signal")) killed = 1;
       free(txt);
     } }
