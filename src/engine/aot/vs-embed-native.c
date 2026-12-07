@@ -846,6 +846,44 @@ static int pcall(thr_t *th, const vs_ref *r, const int64_t *a, uint64_t *out, ch
   memcpy(h->t.exit_frame, esave, sizeof esave);
   return ok;
 }
+/* ── THE IMAGE LOADER'S ROWS (program_runtime.vs, appended for image-runner unit 1 and blocker 4; ABI §3 "a leaf global"
+ * and §4.5). The host moves bytes and calls; every decision is the image's. Each answers 1 done, 0 the image carries no
+ * such rows (an image linked before them: the caller goes on as it did without), -1 a call failed (*why). ── */
+/* text interned by the image: ThreadUnsafeLoadScratch(n) -> a block of this thread's, the text written whole, then
+ * vs.load.intern(block, n) -> the leaf (the block freed by the image) */
+static int load_leaf(thr_t *th, const char *text, size_t len, int32_t *leaf, char **why) {
+  const vs_ref *scr = img_func("ThreadUnsafeLoadScratch"), *intern = img_func("vs.load.intern");
+  if (!scr || !intern) return 0;
+  int64_t a[MAXARG] = {(int64_t) len};
+  uint64_t v = 0;
+  if (!pcall(th, scr, a, &v, why)) return -1;
+  uint32_t at = (uint32_t) v;
+  if (at < 65536 || (uint64_t) at + len > img_mem->size) {
+    if (asprintf(why, "ThreadUnsafeLoadScratch(%zu) answered %u: out of bounds", len, at) < 0) *why = strdup("scratch out of bounds");
+    return -1;
+  }
+  memcpy(img_mem->base + at, text, len);
+  int64_t b[MAXARG] = {(int64_t) at, (int64_t) len};
+  if (!pcall(th, intern, b, &v, why)) return -1;
+  *leaf = (int32_t) v;
+  return 1;
+}
+/* THE NAMING and THE ARMS of a loaded fn record, before its load (blocker 4, fixes 1 and 2): record k (raw, the k its
+ * vr-row-record will carry) is the fn definition `name` (its text interned as a leaf), with the arm count `arm` the
+ * record names (arity + 64, | 65536 a rest def) — what THE SESSION's $rec_add and $rowarity do when they compile it, so
+ * the load's vr-row-record(k, R) publishes the new body through the name's Var */
+static int load_name(thr_t *th, int k, const char *name, int32_t arm, char **why) {
+  const vs_ref *rn = img_func("vs.load.rowname"), *ra = img_func("vs.load.rowarity");
+  if (!rn || !ra) return 0;
+  int32_t leaf = 0;
+  int got = load_leaf(th, name, strlen(name), &leaf, why);
+  if (got <= 0) return got;
+  int64_t a[MAXARG] = {k, leaf};
+  if (!pcall(th, rn, a, NULL, why)) return -1;
+  int64_t b[MAXARG] = {k, arm};
+  if (!pcall(th, ra, b, NULL, why)) return -1;
+  return 1;
+}
 /* a guest fault: inside a memory's window it is Wasm's out-of-bounds trap, else the guest stack overflowing onto its
  * guard (or a native fault) — on a thread with a live exit frame, a trap of that thread; elsewhere the end, named */
 static void on_fault(int sig, siginfo_t *si, void *uc) {
@@ -1204,20 +1242,16 @@ static int rec_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *
     char fn[24];
     snprintf(fn, sizeof fn, "f%d", fi);
     if (fi >= 0 && (x = export_find(img_mod, fn))) return bind_from_image(I, im, kidx, x, why);
-    /* a leaf global (THE LEAF RELOCATION): its text, the import's field name, interned by the image itself */
+    /* a leaf global (THE LEAF RELOCATION, ABI §3): its text, the import's field name, interned by the image itself —
+     * the image's ThreadUnsafeLoadScratch(n) hands this thread a block of n bytes, the text is written into it whole,
+     * and vs.load.intern(block, n) answers the leaf and frees the block (program_runtime.vs, THE IMAGE LOADER'S ROWS) */
     if (im->kind == VSMOD_GLOBAL && !strcmp(im->module, "l")) {
-      const vsmod_export *sx = img_find("ThreadUnsafeLoadScratch");
-      const vs_ref *intern = img_func("vs.load.intern");
-      if (sx && sx->kind == VSMOD_GLOBAL && intern) {
-        uint32_t at = (uint32_t) slot_i32(global_slot(img_mod, img_I, sx->index)), len = (uint32_t) strlen(im->name);
-        if ((uint64_t) at + len > img_mem->size) { *why = strdup("ThreadUnsafeLoadScratch out of bounds"); return 0; }
-        memcpy(img_mem->base + at, im->name, len);
-        int64_t a[MAXARG] = {len};
-        uint64_t v = 0;
-        char *w = NULL;
-        if (!pcall(c->th, intern, a, &v, &w)) { *why = w; return 0; }
+      int32_t leaf;
+      int got = load_leaf(c->th, im->name, strlen(im->name), &leaf, why);
+      if (got < 0) return 0;
+      if (got) {
         uint64_t *slot = zalloc(1, sizeof *slot);
-        slot_set_i32(slot, (int32_t) v);
+        slot_set_i32(slot, leaf);
         I->gimp[kidx] = slot;
         return 1;
       }

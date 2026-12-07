@@ -10,6 +10,9 @@
  *                    vs/scripts/vs-wasm-leg VS_CLI_HOST=embed): every --dir preopened in order (the first is also the
  *                    loader's), the guest's environment exactly the --env pairs, -W accepted (make_engine sets threads,
  *                    shared memory, exceptions and the 64 MB wasm stack, the flags the leg passes)
+ *   vs-embed [--symtab <file>] --manifest <file> [--root <dir>] --exec-load abi --dir <h>::/ <image.wasm> <argv…>
+ *                    THE BOOT FROM RECORDS: every module of a vs-boot manifest loaded at the image's first read point,
+ *                    each fn line with an arm column named first (manifest_boot below; image-runner REPORT §2m)
  *
  * C over the PREBUILT libwasmtime of wasmtime 45.0.1 (the c-api release tarball; no Rust build). Host glue only: it
  * supplies imports, instantiates, spawns threads, fills tables and moves bytes. It decides nothing a program means:
@@ -45,6 +48,7 @@
  * done) — boot.vs's row shape `<tag> <id> <f> <a> <b> <c> <d> <text>`.
  */
 #define _GNU_SOURCE
+#include <ctype.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <pthread.h>
@@ -206,12 +210,17 @@ static int entry_params(wasmtime_module_t *m) {
   return np;
 }
 /* compile record k from the bytes the image wrote (moved, never read for meaning); -> its slot or -1 */
+static int rec_compile_path(const char *path, int k, char **why);
 static int rec_compile(int k, char **why) {
+  char path[4200];
+  snprintf(path, sizeof path, "%s/m%d.wasm", host_dir, k);
+  return rec_compile_path(path, k, why);
+}
+/* … record k from the module at path (a manifest line's, --manifest) */
+static int rec_compile_path(const char *path, int k, char **why) {
   pthread_mutex_lock(&rec_mu);
   for (int i = 0; i < nrecs; i++) if (recs[i].k == k) { pthread_mutex_unlock(&rec_mu); return i; }
   pthread_mutex_unlock(&rec_mu);
-  char path[4200];
-  snprintf(path, sizeof path, "%s/m%d.wasm", host_dir, k);
   size_t n = 0;
   uint8_t *b = read_file(path, &n);
   if (!b) { *why = strdup("no-module-file"); return -1; }
@@ -222,6 +231,7 @@ static int rec_compile(int k, char **why) {
   free(b);
   if (err) { *why = msg_of(err, NULL); wasmtime_error_delete(err); return -1; }
   pthread_mutex_lock(&rec_mu);
+  if (nrecs == MAXREC) { pthread_mutex_unlock(&rec_mu); wasmtime_module_delete(m); *why = strdup("too-many-records"); return -1; }
   int i = nrecs++;
   recs[i] = (rec_t){k, m, entry_params(m), t1 - t0, -1, 0, 0, -1};
   pthread_mutex_unlock(&rec_mu);
@@ -378,6 +388,63 @@ static int img_export(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *call
     }
   return 0;
 }
+/* ── THE IMAGE LOADER'S ROWS (program_runtime.vs, appended for image-runner unit 1 and blocker 4; ABI §3 "a leaf global"
+ * and §4.5) — vs-embed-native.c's load_leaf / load_name over the C API. The host moves bytes and calls; every decision
+ * is the image's. Each answers 1 done, 0 the image carries no such rows (an image linked before them), -1 a call
+ * failed (*why). ── */
+/* the image's function `name` called with na i32 words -> 1 (its i32 answer in *out), 0 no such function, -1 failed */
+static int img_call_i32(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *caller, const char *name,
+                        const int32_t *a, size_t na, int32_t *out, char **why) {
+  wasmtime_extern_t f;
+  if (!img_export(th, cx, caller, name, &f) || f.kind != WASMTIME_EXTERN_FUNC) return 0;
+  wasmtime_val_t av[4], rv[1];
+  for (size_t i = 0; i < na && i < 4; i++) { av[i].kind = WASMTIME_I32; av[i].of.i32 = a[i]; }
+  wasm_trap_t *trap = NULL;
+  wasmtime_error_t *err = wasmtime_func_call(cx, &f.of.func, av, na, rv, 1, &trap);
+  if (err || trap) {
+    *why = msg_of(err, trap);
+    if (err) wasmtime_error_delete(err);
+    if (trap) wasm_trap_delete(trap);
+    return -1;
+  }
+  if (out) *out = rv[0].of.i32;
+  return 1;
+}
+/* text interned by the image: ThreadUnsafeLoadScratch(n) -> a block of this thread's, the text written whole, then
+ * vs.load.intern(block, n) -> the leaf (the block freed by the image) */
+static int load_leaf(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *caller, const char *text, size_t len,
+                     int32_t *leaf, char **why) {
+  wasmtime_extern_t probe;
+  if (!img_export(th, cx, caller, "vs.load.intern", &probe)) return 0;
+  int32_t n = (int32_t)len, at = 0;
+  int got = img_call_i32(th, cx, caller, "ThreadUnsafeLoadScratch", &n, 1, &at, why);
+  if (got <= 0) return got;
+  if ((uint32_t)at < 65536 || (uint64_t)(uint32_t)at + len > wasmtime_sharedmemory_data_size(shm)) {
+    char m[120];
+    snprintf(m, sizeof m, "ThreadUnsafeLoadScratch(%zu) answered %u: out of bounds", len, (uint32_t)at);
+    *why = strdup(m);
+    return -1;
+  }
+  memcpy(wasmtime_sharedmemory_data(shm) + (uint32_t)at, text, len);
+  int32_t b[2] = {at, (int32_t)len};
+  return img_call_i32(th, cx, caller, "vs.load.intern", b, 2, leaf, why);
+}
+/* THE NAMING and THE ARMS of a loaded fn record, before its load (blocker 4, fixes 1 and 2): record k (raw, the k its
+ * vr-row-record will carry) is the fn definition `name`, with the arm count `arm` the record names (arity + 64,
+ * | 65536 a rest def) — what THE SESSION's $rec_add and $rowarity do when they compile it */
+static int load_name(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *caller, int k, const char *name, int32_t arm,
+                     char **why) {
+  wasmtime_extern_t probe;
+  if (!img_export(th, cx, caller, "vs.load.rowname", &probe) || !img_export(th, cx, caller, "vs.load.rowarity", &probe))
+    return 0;
+  int32_t leaf = 0;
+  int got = load_leaf(th, cx, caller, name, strlen(name), &leaf, why);
+  if (got <= 0) return got;
+  int32_t a[2] = {k, leaf}, b[2] = {k, arm};
+  got = img_call_i32(th, cx, caller, "vs.load.rowname", a, 2, NULL, why);
+  if (got <= 0) return got;
+  return img_call_i32(th, cx, caller, "vs.load.rowarity", b, 2, NULL, why);
+}
 /* instantiate record slot ri in a store: each import by its exact name (ABI §3) — env.memory the session's memory;
  * `c.<name>` the image's export `<name>` (U2.1's by-index members f<i> g<i> t<i> and tbl); any other `<mod>.<name>`
  * the image's export of that whole name; a function nothing exports a trap stub named LEG!<mod>.<name>; anything else
@@ -432,6 +499,22 @@ static int rec_instantiate(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t 
     if (fi >= 0 && img_export(th, cx, caller, fn, &got)) {
       ex[i] = got;
       continue;
+    }
+    /* a leaf global `l.<leaf>` (THE LEAF RELOCATION, ABI §3): its text, the import's field name, interned by the image;
+     * the import an immutable i32 global holding the leaf. An image without the rows refuses it, as before */
+    if (kind == WASM_EXTERN_GLOBAL && mn->size == 1 && mn->data[0] == 'l') {
+      int32_t leaf = 0;
+      int lg = load_leaf(th, cx, caller, nn->data, nn->size, &leaf, why);
+      if (lg < 0) { ok = 0; continue; }
+      if (lg) {
+        wasmtime_val_t v = {.kind = WASMTIME_I32, .of.i32 = leaf};
+        wasm_globaltype_t *gt = wasm_globaltype_new(wasm_valtype_new_i32(), WASM_CONST);
+        wasmtime_error_t *ge = wasmtime_global_new(cx, gt, &v, &ex[i].of.global);
+        wasm_globaltype_delete(gt);
+        if (ge) { *why = msg_of(ge, NULL); wasmtime_error_delete(ge); ok = 0; continue; }
+        ex[i].kind = WASMTIME_EXTERN_GLOBAL;
+        continue;
+      }
     }
     if (kind == WASM_EXTERN_FUNC) {
       wasmtime_func_new(cx, wasm_externtype_as_functype_const(t), stub_cb, strdup(full), free, &ex[i].of.func);
@@ -1240,6 +1323,66 @@ static void make_stdio_shim(wasmtime_context_t *cx) {
   have_shim = 1;
   wasmtime_module_delete(m);
 }
+/* ── --manifest <file> [--root <dir>]: THE BOOT FROM RECORDS (vs-boot's manifest, docs/image-runner-REPORT.md §2m) ──
+ * At the image's first read of fd 0 (where THE SESSION waits for its first request) every manifest line
+ * `<module.wasm path> <fn|form> <name> [<arm> [<fname>]]` (vs-boot.c's header; a relative path under --root) is loaded as
+ * record k = MKBASE + its line, in order, on the session thread: a fn line with an <arm> NAMED first (load_name: the
+ * name is <fname>, records.py's %xx escape, else <name>), a fn record held, a form record run once. Rows as vs-boot
+ * writes them: X for a record not built, not named or not loaded, then `B 0 <lines> <loaded> <µs> 0 0 manifest-loaded`
+ * and `M named <n> · not named <n>`. */
+#define MKBASE 1000000                     /* a manifest record's k: never a session module's m<k> */
+static const char *boot_manifest, *boot_root;
+static int boot_done;
+static char *unesc(const char *s) {        /* records.py's unesc: every %xx its byte */
+  size_t n = strlen(s), o = 0;
+  char *r = malloc(n + 1);
+  for (size_t i = 0; i < n; i++) {
+    unsigned v;
+    if (s[i] == '%' && i + 2 < n && isxdigit((unsigned char)s[i + 1]) && isxdigit((unsigned char)s[i + 2]) &&
+        sscanf(s + i + 1, "%2x", &v) == 1) { r[o++] = (char)v; i += 2; }
+    else r[o++] = s[i];
+  }
+  r[o] = 0;
+  return r;
+}
+static void manifest_boot(wasmtime_context_t *cx, wasmtime_caller_t *caller) {
+  long long t0 = now_ns();
+  size_t n = 0;
+  char *txt = (char *)read_file(boot_manifest, &n);
+  if (!txt) { row("X 0 0 0 0 0 0 manifest unreadable %s", boot_manifest); return; }
+  txt = realloc(txt, n + 1);
+  txt[n] = 0;
+  int line = 0, nman = 0, loaded = 0, named = 0, unnamed = 0;
+  for (char *l = txt, *e; l && *l; l = e ? e + 1 : NULL, line++) {
+    e = strchr(l, '\n');
+    if (e) *e = 0;
+    char pth[4200], kd[16], nm[3000] = "", fn[3000] = "";
+    int arm = 0;
+    if (sscanf(l, "%4199s %15s %2999s %d %2999s", pth, kd, nm, &arm, fn) < 2) continue;
+    nman++;
+    int k = MKBASE + line, form = !strcmp(kd, "form");
+    char full[8400];
+    if (pth[0] == '/' || !boot_root) snprintf(full, sizeof full, "%s", pth);
+    else snprintf(full, sizeof full, "%s/%s", boot_root, pth);
+    char *why = NULL;
+    int ri = rec_compile_path(full, k, &why);
+    if (ri < 0) { row("X 0 0 %d 0 0 0 load not-built %s %s", k, why ? why : "-", nm); free(why); continue; }
+    recs[ri].kind = form ? -1 : 1;           /* a fn line is held whatever its $entry's parameter count (ABI §2, §10) */
+    if (!form && arm > 0) {
+      char *pub = fn[0] ? unesc(fn) : strdup(nm), *w = NULL;
+      int got = load_name(&session_thr, cx, caller, k, pub, arm, &w);
+      if (got > 0) named++;
+      else { unnamed++; row("X 0 0 %d 0 0 0 name %s %s", k, got ? (w ? w : "failed") : "no-image-rows", nm); }
+      free(w);
+      free(pub);
+    }
+    load_on(&session_thr, cx, caller, 0, ri);
+    loaded += session_thr.have[ri];
+  }
+  free(txt);
+  row("B 0 %d %d %lld 0 0 manifest-loaded", nman, loaded, (now_ns() - t0) / 1000);
+  row("M named %d · not named %d", named, unnamed);
+}
 static wasm_trap_t *fd_read_cb(void *env, wasmtime_caller_t *caller, const wasmtime_val_t *a, size_t na,
                                wasmtime_val_t *r, size_t nr) {
   (void)env; (void)na; (void)nr;
@@ -1266,6 +1409,7 @@ static wasm_trap_t *fd_read_cb(void *env, wasmtime_caller_t *caller, const wasmt
     }
     return trap;
   }
+  if (boot_manifest && !boot_done) { boot_done = 1; manifest_boot(cx, caller); }
   uint8_t *mem = wasmtime_sharedmemory_data(shm);
   size_t msz = wasmtime_sharedmemory_data_size(shm);
   uint32_t iovs = (uint32_t)a[1].of.i32, niov = (uint32_t)a[2].of.i32, pn = (uint32_t)a[3].of.i32;
@@ -1882,6 +2026,8 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[i], "-W") && i + 1 < argc) ++i;   /* the stock CLI's engine flags: make_engine sets them */
     else if (!strcmp(argv[i], "--cli")) cli_env = 1;
     else if (!strcmp(argv[i], "--repl")) repl_mode = 1;
+    else if (!strcmp(argv[i], "--manifest") && i + 1 < argc) boot_manifest = argv[++i];
+    else if (!strcmp(argv[i], "--root") && i + 1 < argc) boot_root = argv[++i];
     else break;
   }
   make_engine(winch, !(bench && winch));

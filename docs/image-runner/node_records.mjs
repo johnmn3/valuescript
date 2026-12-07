@@ -39,7 +39,7 @@ const legs = new Map(), fns = new Map();
     if (k === 5) legs.set(key, fi); else if (k === 3) fns.set(key, fi); } }
 const t1 = t();
 const lines = man.split('\n').filter(Boolean).map((l) => l.split(' '));
-const mods = lines.map(([p, k, nm]) => [p, k, nm, get(p)]);
+const mods = lines.map(([p, k, nm, arm, fname]) => [p, k, nm, get(p), Number(arm) || 0, fname]);   // vs-boot.c's manifest: <path> <fn|form> <name> [<arm> [<fname>]]
 const tWalk = t() - t1;
 const { WASI } = await import('node:wasi');
 const t2 = t();
@@ -85,10 +85,33 @@ function plan(m, key) {
   if (planOut) planOut[key] = P;
   return P;
 }
+// THE IMAGE LOADER'S ROWS (program_runtime.vs, ABI §3 "a leaf global", §4.5): the image's function rows (kind 3, f<i>)
+// ThreadUnsafeLoadScratch(n) -> a block, vs.load.intern(block, n) -> the leaf (the block freed by the image); the u1 scratch
+// images of REPORT §2a exported a global scratch and vs.load.intern(len) instead — read as before when present
+let running = false;   // the image has reached its read point: only then may a load call into it (the census mode binds unstarted)
+const haveLeaf = () => running && (!!(fnX('ThreadUnsafeLoadScratch') && fnX('vs.load.intern')) || !!(X.ThreadUnsafeLoadScratch?.value && X['vs.load.intern']));
+function leafOf(text) {
+  const tx = enc.encode(text);
+  if (fnX('ThreadUnsafeLoadScratch') && fnX('vs.load.intern')) {
+    const at = fnX('ThreadUnsafeLoadScratch')(tx.length) >>> 0;
+    new Uint8Array(mem.buffer, at, tx.length).set(tx);
+    return fnX('vs.load.intern')(at, tx.length);
+  }
+  new Uint8Array(mem.buffer, X.ThreadUnsafeLoadScratch.value, tx.length).set(tx);
+  return X['vs.load.intern'](tx.length);
+}
+// THE NAMING and THE ARMS before a fn record's load (blocker 4, fixes 1 and 2): what THE SESSION does when it compiles it
+let nNamed = 0, nUnnamed = 0;
+function nameOne(k, name, arm) {
+  const rn = fnX('vs.load.rowname'), ra = fnX('vs.load.rowarity');
+  if (!rn || !ra || !haveLeaf()) { nUnnamed++; return; }
+  try { rn(k, leafOf(name)); ra(k, arm); nNamed++; } catch (e) { nUnnamed++; firstFail ||= `name ${name}: ` + String(e.message).split('\n')[0]; }
+}
+const unesc = (s) => Buffer.from(s.replace(/%([0-9a-f]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))), 'latin1').toString('utf8');
 function loadOne(key, b, kind) {
   let t0 = t(); const m = new WebAssembly.Module(b); tCompile += t() - t0;
   t0 = t(); const P = plan(m, key), imp = {}; tPlan += t() - t0;
-  const L = X['vs.load.intern'], S = X.ThreadUnsafeLoadScratch; let refusedHere = false;
+  let refusedHere = false;
   t0 = t();
   for (const [mo, nm, c, x] of P) {
     (imp[mo] ||= {});
@@ -96,9 +119,7 @@ function loadOne(key, b, kind) {
     else if (c === 'x') { imp[mo][nm] = X[x]; tally.export++; }
     else if (c === 'g') { imp[mo][nm] = X[x]; tally['leg-row']++; }
     else if (c === 's') { imp[mo][nm] = () => { throw new Error('LEG!' + x); }; tally.stub++; }
-    else if (c === 'l' && L && S && S.value) {
-      const tx = enc.encode(nm); new Uint8Array(mem.buffer, S.value, tx.length).set(tx);
-      imp[mo][nm] = new WebAssembly.Global({ value: 'i32', mutable: false }, L(tx.length)); tally.leaf++; }
+    else if (c === 'l' && haveLeaf()) { imp[mo][nm] = new WebAssembly.Global({ value: 'i32', mutable: false }, leafOf(nm)); tally.leaf++; }
     else { tally.refused++; refusedHere = true; firstRef ||= mo + '.' + nm; imp[mo][nm] = new WebAssembly.Global({ value: 'i32', mutable: false }, 0); }
   }
   if (refusedHere) refusing++;
@@ -121,7 +142,10 @@ function loadOne(key, b, kind) {
 }
 function loadAll() {
   const t3 = t();
-  mods.forEach(([p, k, nm, b], ln) => loadOne(p, b, { kind: k === 'form' ? -1 : 1, k: 1000000 + ln }));   // vs-boot.c KBASE + line; only form records run
+  mods.forEach(([p, k, nm, b, arm, fname], ln) => {
+    if (opt.serve && k === 'fn' && arm > 0) nameOne(1000000 + ln, fname ? unesc(fname) : nm, arm);   // named before its load
+    loadOne(p, b, { kind: k === 'form' ? -1 : 1, k: 1000000 + ln });   // vs-boot.c KBASE + line; only form records run
+  });
   if (planOut && opt['bind-cache']) fs.writeFileSync(opt['bind-cache'], JSON.stringify(planOut));
   return t() - t3;
 }
@@ -146,7 +170,7 @@ function serveFrame(json) {
 function report(tBind, extra) {
   console.log(`NODE-RECORDS ${opt.jar ? 'jar' : 'tree'} read ${tJar.toFixed(0)} ms · manifest walk ${mods.length} modules ${tWalk.toFixed(0)} ms · image compile+instantiate ${tImg.toFixed(0)} ms${extra || ''} · records compile+bind+instantiate ${tBind.toFixed(0)} ms · total ${(t() - T0).toFixed(0)} ms`);
   console.log(`NODE-BIND ${JSON.stringify(tally)} · modules with a refused import ${refusing} · instantiate failed ${failed}${firstFail ? ' (first ' + firstFail + ')' : ''} · first refusal ${firstRef}`);
-  console.log(`NODE-RSS maxRSS ${(process.resourceUsage().maxRSS / 1024).toFixed(0)} MB · delta ${!!opt.delta} · caps ${caps.length} B · leaf-relocation ${!!(X['vs.load.intern'] && X.ThreadUnsafeLoadScratch)}`);
+  console.log(`NODE-RSS maxRSS ${(process.resourceUsage().maxRSS / 1024).toFixed(0)} MB · delta ${!!opt.delta} · caps ${caps.length} B · leaf-relocation ${haveLeaf()} · named ${nNamed} · not named ${nUnnamed}`);
 }
 if (opt['read-point'] || opt.serve) {
   const t4 = t(); let once = false, tInit = 0, tb = 0, inbuf = opt.serve ? fs.readFileSync(0) : Buffer.alloc(0), pending = null, frame = null, line = '';
@@ -166,7 +190,7 @@ if (opt['read-point'] || opt.serve) {
   };
   fdTramp.f = (fd, iovs, niov, pn) => {
     if (fd !== 0) return wasiRead(fd, iovs, niov, pn);
-    if (!once) { once = true; tInit = t() - t4; tb = loadAll(); if (!opt.serve) { report(tb, ` · _start to read point ${tInit.toFixed(0)} ms`); process.exit(0); } }
+    if (!once) { once = true; tInit = t() - t4; running = true; tb = loadAll(); if (!opt.serve) { report(tb, ` · _start to read point ${tInit.toFixed(0)} ms`); process.exit(0); } }
     if (pending) { const ans = Buffer.from(serveFrame(pending)); pending = null; inbuf = Buffer.concat([ans, inbuf]); }
     let n = 0; const d = dv(), m8 = u8();
     for (let j = 0; j < niov && inbuf.length; j++) { const p = d.getUint32(iovs + 8 * j, true), l = d.getUint32(iovs + 8 * j + 4, true), c = Math.min(l, inbuf.length);

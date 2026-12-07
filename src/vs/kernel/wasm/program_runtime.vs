@@ -94650,6 +94650,47 @@
          (wasm/set! r (bin_new (wasm/- n 1)))
          (wasm/memory-copy (wasm/+ r 24) (wasm/+ p 1) (wasm/- n 1))
          r))
+     ;; ── THE IMAGE LOADER'S ROWS (image-runner unit 1 and blocker 4; docs/image-runner-REPORT.md §2a, §2m, §11 unit 1;
+     ;; dynamic-link-abi.md §3 "a leaf global", §4.5). Appended LAST, after every function above, so no function index moves.
+     ;; A loader (vs-boot / vs-embed-native, vs-embed, the Node host) that loads a RECORD the image never linked does with
+     ;; these four what THE LINK's `_start` and THE SESSION's $rec_add do for the records they own; the host moves bytes and
+     ;; calls, every decision is the image's. Each is a host-called `prog:` export: an override row of the symtab (bake.vs
+     ;; symtab-rows), so THE LINK's walk keeps it and the loader finds its `f<i>` by name, in a `:direct` and a `:redef` pair
+     ;; alike — no global is exported (a port global has no symtab row outside a `:redef` link, and a scratch address read
+     ;; before the image has run would be 0).
+     ;;
+     ;; THE LEAF RELOCATION at load: a record's `l.<bytes>` import (its leaf, by its text) -> the leaf THIS image interns for
+     ;; that text. The host asks for a block of n bytes, writes the import's field name into it, and interns it; the
+     ;; answer is the immutable i32 global it binds. The block is a call temporary of the calling thread — rule 12's four
+     ;; clauses: (a) it is this call's, handed to the one host thread that asked and to no other, never published; (b) it
+     ;; holds text, no value — no reader, slot or count names it, the intern copies the bytes it keeps (an intern entry owns
+     ;; its text at +24, as `__vs-lit-intern` above relies on); (c) the host writes all n bytes before `vs.load.intern`
+     ;; reads exactly n; (d) `vs.load.intern` frees it before it answers, so the allocator's own rules are the only ones
+     ;; it meets. MEASURED before (vs-boot --measure, dev image at 4349d6220f0, REPORT §2): 3,128 of core's 3,212 records
+     ;; refused a leaf global (24,867 refusals, `UNRESOLVED!l.<name>`) — no image exported either name.
+     (wasm/defn load_scratch {:export "prog:ThreadUnsafeLoadScratch"} [n]
+       (leg!buf n))
+     ;; … the text at p (n bytes, the block ThreadUnsafeLoadScratch(n) answered) interned as THE LINK's `_start` interns a
+     ;; record's leaf (leg!intern: the 0x02 / 0x03 / 0x04 marks read as a keyword, a string, a char literal) -> the leaf;
+     ;; the block freed
+     (wasm/defn load_intern {:export "prog:vs.load.intern"} [p n]
+       (wasm/let [r 0]
+         (wasm/set! r (leg!intern p n))
+         (free_sized p (wasm/+ n 8))
+         r))
+     ;; THE NAMING at load (blocker 4, fix 1): the loader's record k (a RAW i32, the k it will hand vr-row-record — vs-boot's
+     ;; KBASE + line is past 64 KiB, which `__vs-kernel-rowname`'s uzp would read as a block) is the fn definition named by
+     ;; the leaf `name` — what THE SESSION's $rec_add does when it compiles a fn record (boot.vs: program/rowname, raw k),
+     ;; so the load's vr-row-record(k, R) publishes vr-set(name, clo0(R)) and arms the name's cell. MEASURED before (REPORT
+     ;; §2m, the 1-def control): a delta's new body loaded from a manifest, never named, answered the OLD body (`4`)
+     (wasm/defn load_rowname {:export "prog:vs.load.rowname"} [k name]
+       (rowname k name))
+     ;; THE ARMS at load (blocker 4, fix 2): record k's arm count as the record names it (its `arity=`: the arity + 64, |
+     ;; 65536 for a rest def's `rest=1`) — what `inst` does for a bundle's record (boot.vs ses_install: rowarity_put, the
+     ;; bundle's tag 10), so a 2-arity publication is not read as a multi-arity value. MEASURED before (REPORT §2m, the 4-def
+     ;; run before arity): `ClassCastException vs.core/prog--pcalls--&`
+     (wasm/defn load_rowarity {:export "prog:vs.load.rowarity"} [k a]
+       (rowarity_put k a))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
