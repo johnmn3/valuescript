@@ -12,7 +12,7 @@
  * a fn record (its $entry held, ABI §2), `form` a form record (its zero-parameter $entry run once at load). <arm> is the
  * record's arm count as its module line names it (`arity=`: the arity + 64, | 65536 with `rest=1`), written for a fn
  * module that has one (THE SESSION's harvest writes it; a record without it — vs.core's own — is loaded unnamed, as
- * before); <fname> the name the module publishes under when it is not the record's (`fname=`, records.py's %xx escape).
+ * before); <fname> the name the module publishes under when it is not the record's (`fname=`, the records tool's %xx escape, src/vs/toolchain/records.vs).
  * A fn line with an <arm> is NAMED before its load (ABI §4.5: the image's vs.load.rowname and vs.load.rowarity, k =
  * KBASE + line), so its vr-row-record publishes it through the name's Var — a delta's new body answers after a fresh
  * boot (docs/image-runner-REPORT.md §2m). --write-manifest reads the
@@ -53,7 +53,7 @@
 #include <limits.h>
 
 /* ── the manifest ───────────────────────────────────────────────────────────────────────────────────────────── */
-/* records.py's unesc: every %xx (two hex digits) its byte */
+/* the records tool's unesc (src/vs/toolchain/records.vs): every %xx (two hex digits) its byte */
 static char *unesc(const char *s) {
   size_t n = strlen(s), o = 0;
   char *r = malloc(n + 1);

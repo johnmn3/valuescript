@@ -1327,13 +1327,13 @@ static void make_stdio_shim(wasmtime_context_t *cx) {
  * At the image's first read of fd 0 (where THE SESSION waits for its first request) every manifest line
  * `<module.wasm path> <fn|form> <name> [<arm> [<fname>]]` (vs-boot.c's header; a relative path under --root) is loaded as
  * record k = MKBASE + its line, in order, on the session thread: a fn line with an <arm> NAMED first (load_name: the
- * name is <fname>, records.py's %xx escape, else <name>), a fn record held, a form record run once. Rows as vs-boot
+ * name is <fname>, the records tool's %xx escape, else <name>), a fn record held, a form record run once. Rows as vs-boot
  * writes them: X for a record not built, not named or not loaded, then `B 0 <lines> <loaded> <µs> 0 0 manifest-loaded`
  * and `M named <n> · not named <n>`. */
 #define MKBASE 1000000                     /* a manifest record's k: never a session module's m<k> */
 static const char *boot_manifest, *boot_root;
 static int boot_done;
-static char *unesc(const char *s) {        /* records.py's unesc: every %xx its byte */
+static char *unesc(const char *s) {        /* the records tool's unesc: every %xx its byte */
   size_t n = strlen(s), o = 0;
   char *r = malloc(n + 1);
   for (size_t i = 0; i < n; i++) {

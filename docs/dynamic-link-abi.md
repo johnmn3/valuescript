@@ -126,7 +126,7 @@ never an embedder adapter: the embedder moves the row's index, nothing more. The
    | 65536 for `rest=1`, written by `vs-boot --write-manifest`; a record without one (vs.core's, bake-minted) is loaded
    unnamed. MEASURED before (REPORT §2m, scratch): unnamed, a delta's new body answered the old one (`4`); named without
    its arms, a 2-arity publication threw `ClassCastException vs.core/prog--pcalls--&`. A record's leaves must be `l.<bytes>`
-   imports (records.py `canonical`, the minter every `records/` entry passes through): a session module `m<k>.wasm`
+   imports (`canonical` in `src/vs/toolchain/records.vs`, the minter `vs build`'s `records write` runs for every `records/` entry): a session module `m<k>.wasm`
    carries its leaves as addresses in the producing session's memory (§2) and is valid only there.
 
 ## 5. Threads
