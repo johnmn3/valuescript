@@ -179,3 +179,56 @@ run" above.
 Fresh clone, no `aot/out`, no user cc: `vs -e "(+ 1 2 3)"` twice → 6, the second ≤ 50 ms. Linux receipts by venue job
 (ER-NE-1 covers the Bazel targets and the staleness check on the aot/build.c path); macOS by John; Windows after
 teavm-driver's port.
+
+### Gate, measured on Linux, 2026-12-07 (Agent C, dispatch 1207): NOT MET
+
+The setup:
+- Main is `8062c6b678`, as a fresh partial clone with no `src/engine/aot/out`.
+- PATH has no `cc`, `gcc` or `clang`; wasmtime 45.0.1 is the only engine tool on it.
+- The cache is an empty `XDG_CACHE_HOME`.
+- The box is the 4-core session box.
+- The script is `docs/release/mac-seat.sh`.
+
+Receipts: `docs/release/receipts/box-20261207-2125-er10-gate.txt` (the first run, with 120 s step caps) and
+`box-20261207-2133-er10-gate.txt` (the rerun with `SEAT_CAP=600` and the script's settle step). All times are walls
+from those receipts, so they are VERIFIED.
+
+| step | run 1 | run 2 |
+| --- | ---: | ---: |
+| `vs --version` (fetches and unpacks the pinned pack, no compile) | 15.4 s | 15.5 s |
+| `vs upgrade` | killed at 120 s | 332.9 s |
+| `vs release check` | 0.9 s, OK 0.9.5.5 | 0.75 s, OK |
+| `-e '(+ 1 2 3)'` #1 (interpreted; starts its native compile and the fast evaluator's build in the background) | 344 ms | 327 ms |
+| **`-e '(+ 1 2 3)'` #2, the gate (bar ≤ 50 ms)** | **425 ms, FAIL** | **188 ms, FAIL** |
+| the background work #1 started, until it ended | — | 267.7 s |
+| `-e '(+ 1 2 3)'` after that, compiled | — | 149 ms |
+| fib 25 `-e` ×3 | 3.1–3.6 s | 3.6–4.0 s |
+| fib 30 `-e` | 33.0 s | 41.0 s |
+| a new expression's tier-up | not within 120 s | not within 120 s; run 8 blocked 105 s |
+
+What the receipts show:
+- **The engine came up without a host compiler** on every run. The pack was fetched, the bundled clang.wasm compiled
+  the native code, and the compiled route ended with exit 0.
+- **The gate as written cannot pass on a cold cache.** The second run starts before the first run's background
+  compile has finished, and here that compile took 267.7 s. Most of that time is the first-ever precompile of
+  clang.wasm: `llvm-x86_64-o2.wasm`, 106 MB, becomes a 364 MB `.cwasm`.
+- **Compiled `(+ 1 2 3)` took 149 ms**, three times the bar. That is one sample.
+- **`vs upgrade` is slow: 332.9 s, of which "verify" is 316.3 s**, re-checking the caps of 16,810 records (chain 5 to
+  0.9.5.5). The Dec 6 receipts both installed 0.9.4 with "caps re-verified 0 records": verify took 7.5 s on Linux and
+  3.8 s on the Mac.
+- **Who fixes these:** `-e` tier-up, cc-wasm-boot and the release verifier are not Agent C's to touch (dispatch
+  1207). They are reported to the integrator with these receipts.
+
+Questions for John:
+- **(D5) ER-NE-3, the committed prebuilt set.** In practice it is superseded by the fetched engine packs that `pin.h`
+  pins (`vs: fetching the linux-x86_64 prebuilt engine (sha256 24edfe431aea…)`, run 1). Should ER-NE-3 be retired,
+  and is a Bazel `:vs-up` gate still wanted?
+- **(D11) "Built only on a Mac."** The darwin-aarch64 pack is built by `.github/workflows/engine-prebuilt.yml` on
+  GitHub's `macos-15` Apple-silicon runner (macos-14 was retired on 2026-11-02), with that runner's own Apple SDK.
+  Does a GitHub-hosted Mac satisfy the 3:11 AM ET ruling, or must the build run on John's Mac?
+
+Also checked: no zig or third-party-compiler remnant. `rg -il '\bzig\b' --glob '!docs/**' --glob '!records/**' .`
+matched nothing (VERIFIED).
+
+The macOS receipt for this gate is John's. From a fresh clone, `SEAT_CAP=600 bash docs/release/mac-seat.sh` writes
+`docs/release/receipts/mac-<stamp>.txt`. The 600 s cap lets `vs upgrade` finish so that its time is recorded.
