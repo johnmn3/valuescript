@@ -59,3 +59,29 @@ CORRECTION (my own, two items) — disp-1207/b-loader 95e6cd1e47 (docs/comments 
   into the install bundle's cache key; scripts/vs-wasm-leg:925/1026 hashes records.py + served-stream (Python, which imports
   records.py) for the served stream; toolchain/kernel-records is Python. 165 .py files on main.
 READY disp-1207/b-loader 95e6cd1e47 base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=as 15:55 + TIER1 GREEN on 95e6cd1e47 not-verified=as 15:55
+STATUS 2026-12-07 (ET, after 16:37) — disp-1207/b-loader 72e7216da (on 95e6cd1e47). John's direction: finish "fix the record loader
+  and the kernel at their producers"; ses_wrec is the other agent's (not touched by B). New: the PRODUCER of the boot manifest a
+  hydrated release walks. Found (static, src/vs/toolchain/release.vs at 8062c6b678): `fold` appended `<entry> fn <name>` for EVERY
+  entry a delta wrote (record, deps, built/ stamps; all `fn`, no arm) and `release base` wrote no boot manifest — so the real
+  path (`vs release` cut + hydrate) never gives the loaders a row they can name. Fix written (boot-rows / base-manifest / fold, +
+  release_test `boot-manifest`), banked as docs/image-runner/b1/release-boot-manifest.patch + JOB.md: it edits both release.vs
+  files, which stales toolchain/release.pin, and tier 1 refuses the commit until the tool is recompiled + re-pinned (box: apply,
+  `bin/vs test test/vs/release_test.vs`, `bin/vs compile toolchain/release.vs`, toolchain/release-pin, commit; `release push` is
+  the integrator's). NOT VERIFIED (no VS runner here; `git apply --check` clean).
+  Named gap (not fixed): vs.core records carry no `arity=` (0/2,826), so a changed vs.core def boots loaded but unnamed; the arity
+  comes from the session's `A` rows into `records write` (records.vs ~1956) — the session's producer.
+READY disp-1207/b-loader 72e7216da base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN on 72e7216da not-verified=release patch untested (JOB), K-1 pair not built
+STATUS 2026-12-07 (ET) — K-1 SOURCE COMPOSED: disp-1207/k1 dc6bfc121a = main 8062c6b678 + b-loader 72e7216da (fast-forward)
+  + a-veq 03ba758adc + a-p5-seal 1424c0db6f; all merges clean (program_runtime.vs auto-merged), TIER1 GREEN on dc6bfc121a.
+  Flag for the pair build (A's design, not changed by B): a-p5-seal adds a FUNCTION IMPORT to program_runtime.vs
+  (`kernel/coll_seal_pending`, line ~150), which shifts the index of every function the module defines by one; B's rows are
+  appended last. ARM-CHECK / UNRESOLVED-CALLEES judge it.
+  Not in k1 yet: ER-14 B4a–c (not written; cut-off per INTEGRATOR.md, which does not exist yet — proposed Tue Dec 8 8:00 PM ET);
+  the release boot-manifest patch (box JOB, docs/image-runner/b1/, not kernel). k1 is re-composed (normal merge, no force) if
+  B4 rows land before the cut-off.
+JOB (box, heavy.lock, one pair): build the K-1 pair from disp-1207/k1 (docs/procedure.md; [price:landing-kernel] ~2,472 s last
+  recorded, TWO-TIMES STOP); prove ARM-CHECK + UNRESOLVED-CALLEES CLEAN; vs test of the touched kernel rows; run_cache_key_test,
+  escape_analysis_test, A's P5 §4 list, vs_bin_test 35/35, u1b_crypto_binary_test, binary_*; `vs build` records check stale 0 ·
+  doubled 0; then unit 1's bar: `vs-boot --measure --manifest core.manifest` prints `M bind refused 0`, 0 `X … UNRESOLVED` rows.
+  The front seed is untouched (no front.sources file edited on k1).
+READY disp-1207/k1 dc6bfc121a base=8062c6b678 key-touching=yes kernel=yes engine=yes verified=TIER1 GREEN, clean merges not-verified=no pair built; every runtime claim of b-loader, a-veq, a-p5-seal
