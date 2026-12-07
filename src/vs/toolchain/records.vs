@@ -1115,6 +1115,13 @@
    "src/vs/jit/wasm_numtype.vs" "src/vs/jit/wasm_builder.vs" "src/vs/jit_wasm.vs" "src/vs/jit/runtime_abi.vs"
    "src/vs/compiler_utils.vs" "src/vs/wasm/backend.vs" "src/vs/wasm/encode.vs"])
 
+(defn cohost-order
+  "toolchain/cohost-closure.txt: the cohost family, corpus after src/vs's files (K6: the default core's own records)"
+  []
+  (let [b (read-bytes (join-path @vs-dir "toolchain/cohost-closure.txt"))] (if b (name-lines b) [])))
+
+(defn- linked-corpus [] (into corpus-order (cohost-order)))
+
 (defn eve-order []
   (name-lines (or (read-bytes (join-path @vs-dir "toolchain/eve-closure.txt")) (die 1 "records: no toolchain/eve-closure.txt"))))
 
@@ -1137,7 +1144,7 @@
       (println (cat* "RECORDS-LINKSTREAM: " (str (reduce + (vals kern))) " kernel-port records left to the bake ("
                      (b/join-bytes (interpose ", " (sort-strs (vec (keys kern))))) ")")))
     (let [by-src (reduce dissoc by-src (eve-order))
-          corpus (set corpus-order)
+          corpus (set (linked-corpus))
           unknown (sort-strs (filterv (fn [s] (not (contains? corpus s))) (vec (keys by-src))))]
       (when (seq unknown)
         (die 1 (cat* "linkstream: records from sources outside the corpus: ["
@@ -1180,7 +1187,7 @@
                                                       (mapcat (fn [[cid a c]] [(b/uleb (.-length cid)) cid (b/uleb a) (b/uleb c)]) clos)
                                                       [(b/uleb 0)]))]
                        [(conj (into parts rec) tail) k (+ ndefs (count defs)) unmatched]))))
-             [[] 0 0 []] corpus-order)
+             [[] 0 0 []] (linked-corpus))
             allrec (b/join-bytes parts)]
         (write-bytes! (cat* outd "/all.rec") allrec)
         (println (cat* "RECORDS-LINKSTREAM: " outd-label " · runs " (str (count by-src)) " · " (str ndefs) " definitions · " (str k)
