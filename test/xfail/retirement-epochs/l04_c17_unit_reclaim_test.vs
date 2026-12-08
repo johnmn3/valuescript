@@ -1,3 +1,4 @@
+;; gaps: RE-14 · constraints: L04/C17
 ;; vs-test-timeout: 300
 (ns l04-c17-unit-reclaim-test
   "L04 C17 (RE-14) -- FAILS TODAY: nothing but an atom's replaced nodes is

@@ -1,3 +1,4 @@
+;; gaps: JIT-03 · constraints: L12/C1
 (ns vs.jit-backend-nested-defn-pick-test {:vs/lang true}
   (:require [clojure.test :refer [deftest is testing]]))
 

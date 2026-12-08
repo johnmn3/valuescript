@@ -1,3 +1,4 @@
+;; gaps: EVM-8 · constraints: EM1/C2
 ;; EM1 C2 (EVM-8) — a small leaf defn of ANOTHER namespace inlines: its body is copied to the call with its names
 ;; resolved in its own namespace, and a parameter it uses in result position is read unboxed. The leaf namespace below is
 ;; eve.int32's adapter as written (eve's adapters/int32/vs/src/eve/int32.vs: i32 · imul · rotl · ushr), and the caller's

@@ -1,3 +1,4 @@
+;; gaps: ALLOC-09 · constraints: L03/C33 L03/C34 L03/C35
 ;; vs-test-timeout: 300
 (ns alloc-page-sizes-test
   "ALLOC-09 — C33, C34, C35. Constraints: L03.

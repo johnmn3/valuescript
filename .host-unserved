@@ -1,0 +1,112 @@
+;; .host-unserved — the vs.host ops a program can name and a host does not serve (atom.broker docs/vsv2-cutover/GAPS.md G0;
+;; docs/maintenance.md). Before this list no gap list named a host capability, so the missing `ws` family went unnoticed
+;; (GAPS §0). scripts/check-host-unserved (tier 1) holds it exact: a row the tree implies and the list lacks is UNLISTED,
+;; a listed row a wrapper now serves is STALE (delete the line), a row without its reason is KEPT. Its header names the
+;; hosts it reads and how; `scripts/known-gaps` prints the list as its fourth section.
+;;
+;; THE ROWS (first on the line; then `#`, the class and the reason)
+;;   family/*@host     FAMILY   the host does not announce the family (request! refuses `no host serves op family :f`)
+;;   family/verb@host  VERB     the host announces the family and has no arm for the verb (its answer: `no op f/v`)
+;;   family/op@*       CARRIER  a vs.host.dispatch carrier method no host op serves (it refuses not-served)
+;;
+;; Re-derived 2026-12-08 against the wrappers at 20e04b80ae9, after G3 (W1–W6, H4: 8985f5cb4a8, 1797efc0503, 3ab1a259cd8)
+;; and G1's ws on Node and the Durable Object: GAPS §2.H's H1 (Node, DO), H2 (the Worker's http forward), H4 (random on
+;; CF, Node, vs-term) and W4/W6 (dispatch's arms) are served and have no row; what remains is below.
+analytics/*@browser-page               # FAMILY  an Analytics Engine binding's writeDataPoint: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+analytics/*@native                     # FAMILY  an Analytics Engine binding's writeDataPoint: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+analytics/*@node                       # FAMILY  an Analytics Engine binding's writeDataPoint: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+analytics/*@wasmtime                   # FAMILY  an Analytics Engine binding's writeDataPoint: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+binding/*@browser-page                 # FAMILY  a service or assets binding's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+binding/*@native                       # FAMILY  a service or assets binding's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+binding/*@node                         # FAMILY  a service or assets binding's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+binding/*@wasmtime                     # FAMILY  a service or assets binding's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+do/*@browser-page                      # FAMILY  a Durable Object stub's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+do/*@native                            # FAMILY  a Durable Object stub's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+do/*@node                              # FAMILY  a Durable Object stub's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+do/*@wasmtime                          # FAMILY  a Durable Object stub's fetch: a Cloudflare binding (wasi.mjs bindingOps); no other host has the platform object it calls
+endive/*@browser-page                  # FAMILY  endive's JIT on the JVM (vs.toolchain.invs-endive): served only by the JVM sister host (src/hosts/jvm --serve endive)
+endive/*@cloudflare-do                 # FAMILY  endive's JIT on the JVM (vs.toolchain.invs-endive): served only by the JVM sister host (src/hosts/jvm --serve endive)
+endive/*@cloudflare-worker             # FAMILY  endive's JIT on the JVM (vs.toolchain.invs-endive): served only by the JVM sister host (src/hosts/jvm --serve endive)
+endive/*@native                        # FAMILY  endive's JIT on the JVM (vs.toolchain.invs-endive): served only by the JVM sister host (src/hosts/jvm --serve endive)
+endive/*@node                          # FAMILY  endive's JIT on the JVM (vs.toolchain.invs-endive): served only by the JVM sister host (src/hosts/jvm --serve endive)
+endive/*@wasmtime                      # FAMILY  endive's JIT on the JVM (vs.toolchain.invs-endive): served only by the JVM sister host (src/hosts/jvm --serve endive)
+http/*@browser-page                    # FAMILY  a page receives no HTTP requests; it is the client
+http/*@native                          # FAMILY  H6: vs-aot --host serves no incoming request (vs-bridge.h bridge_frame: proc net fetch timer sql); a server program listens with net
+http/*@wasmtime                        # FAMILY  H6: vs-term --bridge serves no incoming request (no http server, no http event); the relay runs a program per request because of it
+http/forward@node                      # VERB    H2: the request handed to a Durable Object unchanged (wasi.mjs Live http.forward); Node has no object to forward to
+http/handle@*                          # CARRIER W4: a host hands the program its requests (vs.http-server/serve); no op handles one for it
+idb/*@cloudflare-worker                # FAMILY  idb is served over an object's own storage (wasi.mjs bindingOps, storage.kv); a Worker has no storage of its own
+idb/*@native                           # FAMILY  the browser's IndexedDB (dom.js) and a Durable Object's storage serve it; no wrapper here keeps a store
+idb/*@node                             # FAMILY  the browser's IndexedDB (dom.js) and a Durable Object's storage serve it; no wrapper here keeps a store
+idb/*@wasmtime                         # FAMILY  the browser's IndexedDB (dom.js) and a Durable Object's storage serve it; no wrapper here keeps a store
+idb/create-dir-at@*                    # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+idb/readlink-at@*                      # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+idb/rename-at@*                        # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+idb/set-size-at@*                      # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+idb/set-times-at@*                     # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+idb/stat-at@*                          # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+idb/sync@*                             # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+kv/*@browser-page                      # FAMILY  Workers KV and an object's storage.kv (wasi.mjs bindingOps); no other wrapper keeps a key-value store (a page has idb)
+kv/*@native                            # FAMILY  Workers KV and an object's storage.kv (wasi.mjs bindingOps); no other wrapper keeps a key-value store (a page has idb)
+kv/*@node                              # FAMILY  Workers KV and an object's storage.kv (wasi.mjs bindingOps); no other wrapper keeps a key-value store (a page has idb)
+kv/*@wasmtime                          # FAMILY  Workers KV and an object's storage.kv (wasi.mjs bindingOps); no other wrapper keeps a key-value store (a page has idb)
+net/*@browser-page                     # FAMILY  a page opens no raw socket (the platform has none)
+net/*@cloudflare-do                    # FAMILY  H9: Workers' outbound TCP (connect()) has no op and no app needs it (GAPS §3 Not planned)
+net/*@cloudflare-worker                # FAMILY  H9: Workers' outbound TCP (connect()) has no op and no app needs it (GAPS §3 Not planned)
+net/*@node                             # FAMILY  H6: vs-serve-node serves http, fetch, timer, random, ws and no raw sockets; not written
+net/resolve@*                          # CARRIER W4: no net op makes an unconnected socket or resolves a name (listen and connect do both); refused not-served
+net/tcp-create@*                       # CARRIER W4: no net op makes an unconnected socket or resolves a name (listen and connect do both); refused not-served
+net/udp-create@*                       # CARRIER W4: no net op makes an unconnected socket or resolves a name (listen and connect do both); refused not-served
+opfs/*@cloudflare-do                   # FAMILY  the origin-private file system is the page's (dom.js); elsewhere a program's files are WASI's (preopens), so no op is written (H5)
+opfs/*@cloudflare-worker               # FAMILY  the origin-private file system is the page's (dom.js); elsewhere a program's files are WASI's (preopens), so no op is written (H5)
+opfs/*@native                          # FAMILY  the origin-private file system is the page's (dom.js); elsewhere a program's files are WASI's (preopens), so no op is written (H5)
+opfs/*@node                            # FAMILY  the origin-private file system is the page's (dom.js); elsewhere a program's files are WASI's (preopens), so no op is written (H5)
+opfs/*@wasmtime                        # FAMILY  the origin-private file system is the page's (dom.js); elsewhere a program's files are WASI's (preopens), so no op is written (H5)
+opfs/create-dir-at@*                   # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+opfs/readlink-at@*                     # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+opfs/rename-at@*                       # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+opfs/set-size-at@*                     # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+opfs/set-times-at@*                    # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+opfs/stat-at@*                         # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+opfs/sync@*                            # CARRIER W6: a WASI descriptor method no op of the family does; it refuses not-served (vs.host.dispatch), never a success that did nothing
+proc/*@browser-page                    # FAMILY  the platform runs no other program
+proc/*@cloudflare-do                   # FAMILY  the platform runs no other program
+proc/*@cloudflare-worker               # FAMILY  the platform runs no other program
+proc/*@node                            # FAMILY  running another program is the native host's (vs-bridge.h serve_proc); not written for this wrapper
+proc/*@wasmtime                        # FAMILY  running another program is the native host's (vs-bridge.h serve_proc); not written for this wrapper
+prove/*@browser-page                   # FAMILY  the page's Noir prover: served only where the page names a prove module (dom.js window.vsHostModules), so dom.js announces no prove of its own
+prove/*@cloudflare-do                  # FAMILY  the page's Noir prover (noir_js + bb.js); clear evaluation (2026-10-23) left no consumer off the page
+prove/*@cloudflare-worker              # FAMILY  the page's Noir prover (noir_js + bb.js); clear evaluation (2026-10-23) left no consumer off the page
+prove/*@native                         # FAMILY  the page's Noir prover (noir_js + bb.js); clear evaluation (2026-10-23) left no consumer off the page
+prove/*@node                           # FAMILY  the page's Noir prover (noir_js + bb.js); clear evaluation (2026-10-23) left no consumer off the page
+prove/*@wasmtime                       # FAMILY  the page's Noir prover (noir_js + bb.js); clear evaluation (2026-10-23) left no consumer off the page
+random/*@native                        # FAMILY  H4: vs-aot --host has no random op (vs-bridge.h bridge_frame); vs.host/random-hex refuses there. The module's WASI random_get is the boot salt's only
+sql/*@browser-page                     # FAMILY  SQLite is a Durable Object's storage.sql or the native host's (vs-bridge-sql.h); no store here
+sql/*@cloudflare-worker                # FAMILY  SQLite is a Durable Object's storage.sql or the native host's (vs-bridge-sql.h); no store here
+sql/*@node                             # FAMILY  SQLite is a Durable Object's storage.sql or the native host's (vs-bridge-sql.h); no store here
+sql/*@wasmtime                         # FAMILY  SQLite is a Durable Object's storage.sql or the native host's (vs-bridge-sql.h); no store here
+timer/alarm-delete@browser-page        # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm-delete@cloudflare-worker   # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm-delete@native              # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake; vs-aot --host sends it upstream only under VS_HOST_UPSTREAM=1 (the simulator)
+timer/alarm-delete@node                # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm-delete@wasmtime            # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm-get@browser-page           # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm-get@cloudflare-worker      # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm-get@native                 # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake; vs-aot --host sends it upstream only under VS_HOST_UPSTREAM=1 (the simulator)
+timer/alarm-get@node                   # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm-get@wasmtime               # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm@browser-page               # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm@cloudflare-worker          # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm@native                     # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake; vs-aot --host sends it upstream only under VS_HOST_UPSTREAM=1 (the simulator)
+timer/alarm@node                       # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+timer/alarm@wasmtime                   # VERB    a Durable Object's own alarm (do.mjs timer.alarm, vs.cf.worker/set-alarm!); no other host has an object to wake
+worker/*@cloudflare-do                 # FAMILY  a page's Web Workers (dom.js spawnChild); the platform cannot block a worker on Atomics.wait (H8), threads are not offered
+worker/*@cloudflare-worker             # FAMILY  a page's Web Workers (dom.js spawnChild); the platform cannot block a worker on Atomics.wait (H8), threads are not offered
+worker/*@native                        # FAMILY  a page's Web Workers (dom.js spawnChild); off the page a program's threads are the mesh's (future, spawn), not a worker family
+worker/*@node                          # FAMILY  a page's Web Workers (dom.js spawnChild); off the page a program's threads are the mesh's (future, spawn), not a worker family
+worker/*@wasmtime                      # FAMILY  a page's Web Workers (dom.js spawnChild); off the page a program's threads are the mesh's (future, spawn), not a worker family
+worker/post@browser-page               # VERB    a child's post to its page: dom.js serves it in the child's cutter (spawnChild); a page program has no parent
+ws/*@browser-page                      # FAMILY  a page accepts no incoming WebSocket; it is the client
+ws/*@cloudflare-worker                 # FAMILY  by design (worker.mjs): a Worker accepts no socket; it forwards the upgrade to the object (http forward), whose sockets outlive a request
+ws/*@native                            # FAMILY  H1: served by Node and the Durable Object; vs-term --bridge and vs-aot --host serve no http event to upgrade (H6)
+ws/*@wasmtime                          # FAMILY  H1: served by Node and the Durable Object; vs-term --bridge and vs-aot --host serve no http event to upgrade (H6)

@@ -1,3 +1,4 @@
+;; gaps: RAM-01 · constraints: C2
 (ns ^:vs/repl auto-macros-reachable-test
   "RAM-01, C2 — the six `auto-*` macros expand and run from a user
    namespace: `(auto>> [1 2 3] (map inc) (reduce +))` answers 9, and `macroexpand-1` of each of the six changes the form.

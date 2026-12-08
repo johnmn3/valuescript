@@ -1,3 +1,4 @@
+;; gaps: RE-14 · constraints: L04/C16
 ;; vs-test-timeout: 300
 (ns l04-c16-units-test
   "L04 C16 (RE-14) -- FAILS TODAY: no reader units exist inside a linked

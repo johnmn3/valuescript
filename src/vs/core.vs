@@ -1282,8 +1282,8 @@
 ;; is the host's transport). The V.init-era tier names — `init`, `flush-to-mmap`, `set-drain-pending-page-sync` — are
 ;; GONE (L14 C13, G13): each answered nil or walled for work that is not in the language. A program whose slab reads
 ;; pages it does not hold installs a page tier with vs.tier (src/vs/tier.vs: a tier over a map the program holds, or over
-;; an object store by presigned URL through vs.host fetch — L14 C18; per-page files under eve-mmap, the Durable Object's
-;; SQLite and OPFS / IndexedDB are not built, L14 C11 / C16 / C17), not by calling an inert name; a flush is not a verb
+;; an object store by presigned URL through vs.host fetch — L14 C18; the Durable Object's SQLite and the page's OPFS /
+;; IndexedDB are vs.base.net.pages's sql-store and browser-store, L14 C16 / C17), not by calling an inert name; a flush is not a verb
 ;; here — under eve-mmap a store to a mapped page IS the write the other processes see. `get-slab-census` answers the allocator's census (the kernel's, rt-kstat-classes).
 
 (defn set-broadcast-watch-fn

@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""check-block-reads — every app reads its atom through the atom library, never block by block (atom.broker
+docs/vsv2-cutover/GAPS.md, "The reader's half", operator 2026-12-05: "Alllllll appps work this way. Make it true
+everywhere"). An app holds an atom and calls get / nth; the library fetches what those reads reach (the lazy network
+tier, sibling batches, lookahead, the skeleton). So outside the atom library no tracked source file may:
+
+  READ     call a block-level fetch, page read, prefetch or snapshot decode: fetch-tree, fetch-blob(-batch), fetch-raw,
+           fetch-images, fetch-blocks, read-pages, read-block-bytes, load-blob-into-slab, decode-rec, prefetch… (and
+           their camelCase spellings);
+  REQUIRE  require a block-level namespace: eve.net.{codec,blobs,pages,snapshot,store}, vs.net.{blobs,pages,snapshot},
+           vs.base.net.{blobs,pages,snapshot,tree,walk};
+  PRESIGN  hand-roll a presigned block read: a code string literal naming a /presign path in a file that also spells a
+           read mode ("mode" "read" / :mode "read").
+
+Only code is read: `;` comments (and `//` comments in .js / .mjs) are dropped, and docstrings and other string literals
+are never matched by READ or REQUIRE. Tests are not product code and are not read (a path segment test, tests or
+test-browser; the library's own tests count blocks on purpose), nor are docs.
+
+A file that must keep such a read is a line of the declared list (LIST below, at the repository's root):
+`<path>  # <why it is kept>`. A hit in an unlisted file fails (REFUSED); a listed file with no hit left, or no longer
+in the tree, fails (STALE); a line without its reason fails (KEPT). Plain pass/fail, no baseline.
+
+    python3 -I scripts/check-block-reads          # exit 0 OK · 1 FAILED · 2 usage
+
+The atom library (LIBRARY below) is where block reads live; it differs per repository and is the only per-repository
+part of this file (valuescript and atom.broker each carry a copy).
+"""
+import os
+import re
+import subprocess
+import sys
+
+TOP = os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)), ".."))
+LIST = ".block-read-callers"
+
+# ── per repository: the atom library (path prefixes) ─────────────────────────────────────────────────────────────────
+LIBRARY = (
+    "src/vs/atom.vs",           # vs.atom: at, the network atom's rung
+    "src/vs/base/net/",         # the network tier: tree, walk, blobs, pages, snapshot, wire
+    "src/vs/net/",              # the network-atom wire and store clients
+    "src/vs/kernel/",           # the kernel's block tier (pm_serve's by-content fault)
+    "vendor/eve/",              # eve.net: the network atom, its codec, blobs, pages
+)
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+EXTS = (".vs", ".cljc", ".clj", ".cljs", ".js", ".mjs")
+SKIP_SEGMENTS = {"test", "tests", "test-browser", "docs"}
+
+READS = re.compile(r"(?<![\w\-.?!*/])(?:[\w.\-]+/)?("
+                   r"fetch-tree|fetch-blob-batch|fetch-blob|fetch-raw|fetch-images|fetch-blocks|read-pages|"
+                   r"read-block-bytes|load-blob-into-slab|decode-rec|prefetch[\w\-]*|"
+                   r"fetchTree|fetchBlobBatch|fetchBlobSync|fetchBlob|fetchBlocks|readPages|readBlockBytes|"
+                   r"loadBlobIntoSlab|decodeRec|prefetch[A-Z]\w*|fetchViewportShas"
+                   r")(?![\w\-?!*])")
+REQUIRES = re.compile(r"(?<![\w\-.])(eve\.net\.(?:codec|blobs|pages|snapshot|store)|"
+                      r"vs\.net\.(?:blobs|pages|snapshot)|vs\.base\.net\.(?:blobs|pages|snapshot|tree|walk))(?![\w\-.])")
+READ_MODE = re.compile(r"(?:\"mode\"|:mode)\s+\"read\"|mode\s*:\s*['\"]read['\"]")
+
+
+def split_code(text, js):
+    """(code with every string literal blanked to \"\", the string literals) of text, comments dropped"""
+    code, strs, i, n = [], [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == '"' or (js and c in "'`"):
+            q, j, buf = c, i + 1, []
+            while j < n and text[j] != q:
+                if text[j] == "\\" and j + 1 < n:
+                    buf.append(text[j:j + 2]); j += 2; continue
+                buf.append(text[j]); j += 1
+            strs.append("".join(buf))
+            code.append(q + q)
+            i = j + 1
+        elif (not js and c == ";") or (js and text.startswith("//", i)):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+        elif js and text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+        elif not js and c == "\\" and i + 1 < n:   # a character literal: \" \; are not a string or a comment
+            code.append(text[i:i + 2]); i += 2
+        else:
+            code.append(c); i += 1
+    return "".join(code), strs
+
+
+def hits(path):
+    try:
+        text = open(os.path.join(TOP, path), encoding="utf-8", errors="replace").read()
+    except OSError:
+        return []
+    js = path.endswith((".js", ".mjs"))
+    code, strs = split_code(text, js)
+    out = []
+    for m in READS.finditer(code):
+        out.append("READ " + m.group(1))
+    for m in REQUIRES.finditer(code):
+        out.append("REQUIRE " + m.group(1))
+    if any(re.search(r"/presign(?:$|[?\"'])", s) and not re.search(r"\s", s) for s in strs) and READ_MODE.search(text):
+        out.append("PRESIGN /presign with a read mode")
+    return sorted(set(out))
+
+
+def tracked():
+    def git(*a):
+        r = subprocess.run(["git", "-C", TOP] + list(a), capture_output=True, text=True)
+        return r.stdout.splitlines() if r.returncode == 0 else []
+    fs = set(git("ls-files")) | set(git("diff", "--cached", "--name-only", "--diff-filter=AR"))
+    return sorted(f for f in fs if f.endswith(EXTS) and os.path.isfile(os.path.join(TOP, f)))
+
+
+def in_scope(path):
+    if path.startswith(LIBRARY) or path.endswith(".md"):
+        return False
+    return not (set(path.split("/")[:-1]) & SKIP_SEGMENTS)
+
+
+def main():
+    if len(sys.argv) > 1:
+        sys.stderr.write(__doc__)
+        return 2
+    lp = os.path.join(TOP, LIST)
+    if not os.path.isfile(lp):
+        print("check-block-reads FAILED: %s is missing" % LIST)
+        return 1
+    fail, listed = False, {}
+    for ln in open(lp, encoding="utf-8"):
+        s = ln.strip()
+        if not s or s.startswith("#"):
+            continue
+        p, sep, why = s.partition(" # ")
+        p = p.strip()
+        if not sep or not why.strip():
+            print("check-block-reads KEPT (no reason): " + s); fail = True
+        listed[p] = why.strip()
+    found = {}
+    for f in tracked():
+        if in_scope(f):
+            h = hits(f)
+            if h:
+                found[f] = h
+    for f, h in sorted(found.items()):
+        if f not in listed:
+            print("check-block-reads REFUSED: %s — %s (read through the atom library: get / nth on the atom's value)"
+                  % (f, "; ".join(h)))
+            fail = True
+    for p in sorted(listed):
+        if not os.path.isfile(os.path.join(TOP, p)):
+            print("check-block-reads STALE (no such file): %s — drop its line" % p); fail = True
+        elif p not in found:
+            print("check-block-reads STALE (no block read left): %s — drop its line" % p); fail = True
+    if fail:
+        return 1
+    print("check-block-reads OK: %d kept caller(s), none unlisted" % len(listed))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

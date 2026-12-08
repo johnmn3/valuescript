@@ -1,3 +1,4 @@
+;; gaps: EVM-7 · constraints: EM1/C1
 (ns eve-migration.calls.protocol-call-test
   "EM1 C1 (EVM-7) — a protocol call costs what a call costs: inside a defn's loop, a protocol call on a struct deftype is
    at most 2x the direct-call row of the same loop (the brief's bar: p3's P3F direct-call row), and keeps 0 B of slab.

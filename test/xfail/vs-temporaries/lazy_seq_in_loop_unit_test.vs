@@ -1,3 +1,4 @@
+;; gaps: TMP-M16 · constraints: L21 §9 M16
 (ns lazy-seq-in-loop-unit-test
   "A lazy seq over a vector, made inside a unit, is reclaimed at the unit's end — red-first
    (§9 M16).

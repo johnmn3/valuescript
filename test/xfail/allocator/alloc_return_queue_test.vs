@@ -1,3 +1,4 @@
+;; gaps: ALLOC-04 · constraints: L03/C12 L03/C13
 (ns alloc-return-queue-test
   "ALLOC-04 — C12, C13. Constraints: L03.
 

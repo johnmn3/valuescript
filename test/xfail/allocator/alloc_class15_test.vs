@@ -1,3 +1,4 @@
+;; gaps: ALLOC-06 ALLOC-07 · constraints: L03/C20 L03/C21 L03/C22 L03/C23
 ;; vs-test-timeout: 600
 (ns alloc-class15-test
   "ALLOC-06/ALLOC-07 — C20, C21, C22, C23. Constraints: L03.

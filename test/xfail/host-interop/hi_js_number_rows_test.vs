@@ -1,3 +1,4 @@
+;; gaps: L15-C19 L15-C20 · constraints: L15/C19 L15/C20
 ;; work: L15 host-interop · constraints: C19, C20
 ;; JS citation: Number.isNaN / Number.isFinite are total and answer booleans; Number(x) is ToNumber (a string is trimmed,
 ;; "" is 0, a full numeric literal parses, anything else NaN; null 0; true 1, false 0). The kernel's own contract:

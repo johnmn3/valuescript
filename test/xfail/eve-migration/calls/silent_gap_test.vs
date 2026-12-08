@@ -1,3 +1,4 @@
+;; gaps: EVM-9 · constraints: EM1/C3
 (ns eve-migration.calls.silent-gap-test
   "EM1 C3 (EVM-9) — a declared unresolved callee's stub raises its own trip, never the frame's gap.
 

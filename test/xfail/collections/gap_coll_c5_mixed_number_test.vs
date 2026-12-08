@@ -1,3 +1,4 @@
+;; gaps: GAP-COLL-3 · constraints: L08/C5
 ;; vs-test-timeout: 900
 ;; gap_coll_c5_mixed_number_test.vs — L08 C5 (GAP-COLL-3).
 ;;

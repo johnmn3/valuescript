@@ -1,3 +1,4 @@
+;; gaps: RAM-05 · constraints: C18
 (ns ^:vs/repl repl-load-file-test
   "RAM-05, C18 — in a `^:vs/repl` program, `(load-file \"rel/path.clj\")`
    resolves the path against the program's source directory, and the loaded namespace's functions are callable through

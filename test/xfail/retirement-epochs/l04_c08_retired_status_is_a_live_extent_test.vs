@@ -1,3 +1,4 @@
+;; gaps: RE-11 · constraints: L04/C8
 ;; vs-test-timeout: 180
 (ns l04-c08-retired-status-is-a-live-extent-test
   "L04 C8 -- FAILS TODAY (R14: alloc_c15_audit answers 12 fields, walk accepts

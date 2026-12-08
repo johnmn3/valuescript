@@ -1,6 +1,7 @@
 (ns vs.net
   "vs.net — sockets (L15 C25, gap G7; VSv1's vs.net.*) over the host bridge's net family (vs.host, L18 C1). Each call is
-   one `net` op the host makes as one platform call (Node's net, the Python host's socket); a handle is the host's.
+   one `net` op the host makes as one platform call (the wasmtime bridge's socket, the native host's vs-bridge-net.h; Node
+   serves no `net`, `.host-unserved`); a handle is the host's.
 
    (listen port) (listen host port)   {:handle h :port p} — port 0 takes any
    (accept h)                         the handle of the next connection listener h takes (blocks)

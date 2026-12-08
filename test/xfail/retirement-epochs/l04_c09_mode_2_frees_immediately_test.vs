@@ -1,3 +1,4 @@
+;; gaps: RE-1 · constraints: L04/C9
 ;; vs-test-timeout: 180
 (ns l04-c09-mode-2-frees-immediately-test
   "L04 C9 -- FAILS TODAY (R4-shaped: js/kr.retire_free_stats does not exist;
