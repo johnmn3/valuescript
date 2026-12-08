@@ -17,7 +17,8 @@
      rewrite <jar> <out.jar> <entry> <file> [<entry> <file>]…      replace entries, the whole zip re-packed
      append  <jar> <entry> <file> [<entry> <file>]…                replace entries by appending them + a new central
                                                                    directory (the old bytes stay as dead space)
-     pack-tree <root> <list> <out.jar>   every file the list names (paths under <root>) + caps.edn, ZIP64 end records
+     pack-tree <root> <list> <out.jar> [<crc-cache>]   every file the list names (paths under <root>) + caps.edn, ZIP64
+                                        end records; CRCs reused from <crc-cache> by sha, which is rewritten (unit 11)
      extract-tree <jar> <dir>           every entry of a classic or ZIP64 STORE jar written under <dir>
      delta   <base-sha256> <out.jar> <entry> <file> [<entry> <file>]…   a small jar of only the changed records, its
                                         caps.edn :image {:delta true :base <sha>} naming the frozen base it overlays
@@ -220,47 +221,40 @@
                     " ms · total " (- t3 t0) " ms")))))
 
 
-;; ── the whole records tree as one jar: ZIP64 (110,904 files is past a classic zip's 65,535 entries; build_jar.vs
-;; writes classic counts only, so the tree's frozen image needs the ZIP64 end records — APPNOTE 4.3.14/4.3.15) ──────
+;; ── the whole records tree as one jar: ZIP64 (110,904 files is past a classic zip's 65,535 entries) — build_jar.vs's
+;; zip64-store (APPNOTE 4.3.14/4.3.15). THE CRC CACHE (REPORT §11 unit 11): a list line may carry the file's sha —
+;; `<path> <sha>`, or `git ls-files -s`'s `<mode> <sha> <stage>\t<path>` as it prints — and pack-tree's optional
+;; <crc-cache> holds the record lines `<path> <sha> crc32:<hex>` of the last pack: a file whose sha is unchanged takes
+;; its CRC from there, the rest are computed, and the cache is rewritten for the next pack. The jar's bytes are the
+;; uncached pack's either way. ──────
 
-(defn- zip64-store
-  "a STORE zip of entries ({:name :bytes}), sorted by name, DOS time 0, with ZIP64 end records (sizes and offsets
-   stay 32-bit: under 4 GiB)"
-  [entries]
-  (let [sorted (vec (sort-by :name entries))]
-    (loop [i 0 locals [] centrals [] off 0]
-      (if (= i (count sorted))
-        (let [cd (b/join-bytes centrals) n (count locals) cd-off off z64-off (+ off (count cd))]
-          (b/join-bytes (concat locals
-                                [cd
-                                 (u32 101075792) (u64 44) (u16 45) (u16 45) (u32 0) (u32 0) (u64 n) (u64 n)
-                                 (u64 (count cd)) (u64 cd-off)
-                                 (u32 117853008) (u32 0) (u64 z64-off) (u32 1)
-                                 (u32 101010256) (u16 0) (u16 0) (u16 65535) (u16 65535) (u32 (count cd))
-                                 (u32 cd-off) (u16 0)])))
-        (let [e (nth sorted i) nm (:name e) d (or (:bytes e) "") crc (jar/crc32 d) sz (count d)
-              rec (b/join-bytes [(u32 67324752) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0) (u32 crc) (u32 sz) (u32 sz)
-                                 (u16 (count nm)) (u16 0) nm d])]
-          (recur (inc i) (conj locals rec)
-                 (conj centrals (b/join-bytes [(u32 33639248) (u16 45) (u16 20) (u16 0) (u16 0) (u16 0) (u16 0)
-                                               (u32 crc) (u32 sz) (u32 sz) (u16 (count nm)) (u16 0) (u16 0) (u16 0)
-                                               (u16 0) (u32 0) (u32 off) nm]))
-                 (+ off (count rec))))))))
+(defn- list-row
+  "a list line as {:name :sha}: `<path>`, `<path> <sha>`, or `<mode> <sha> <stage>\t<path>` (git ls-files -s)"
+  [l]
+  (let [t (str/index-of l "\t")]
+    (if (and t (>= t 0))
+      {:name (subs l (inc t)) :sha (nth (str/split (subs l 0 t) #" ") 1)}
+      (let [w (str/split l #" ")] {:name (nth w 0) :sha (when (> (count w) 1) (nth w 1))}))))
 
-(defn- pack-tree! [root lst out]
+(defn- pack-tree! [root lst out & [cache-file]]
   (let [t0 (now)
-        paths (vec (remove #(= % "") (str/split-lines (read-bytes lst))))
-        ents (mapv (fn [p] {:name p :bytes (read-bytes (str root "/" p))}) paths)
+        rows (mapv list-row (remove #(= % "") (str/split-lines (read-bytes lst))))
+        cache (if cache-file (let [r (wasi/path-read cache-file)] (jar/read-crc-lines (if (number? r) "" r))) {})
+        ents (jar/with-cached-crcs (mapv (fn [r] (assoc r :bytes (read-bytes (str root "/" (:name r))))) rows) cache)
+        hits (count (filter :crc ents))
         caps (jar/caps-bytes (assoc (jar/caps-manifest "image:records" "vs.image" {:vs #{}})
-                                    :image {:tree "records" :files (count paths)}))
+                                    :image {:tree "records" :files (count rows)}))
         t1 (now)
-        zip (zip64-store (cons {:name "META-INF/vs/caps.edn" :bytes caps} ents))
-        t2 (now)]
+        ents (mapv (fn [e] (assoc e :crc (jar/entry-crc e))) ents)
+        t2 (now)
+        zip (jar/zip64-store (cons {:name "META-INF/vs/caps.edn" :bytes caps} ents))
+        t3 (now)]
     (write-bytes! out zip 0)
-    (let [t3 (now)]
+    (when cache-file (write-bytes! cache-file (jar/crc-lines ents) 0))
+    (let [t4 (now)]
       (println (str "IMAGE-JAR pack-tree: " out " · entries " (inc (count ents)) " · bytes " (count zip) " · read "
-                    (- t1 t0) " ms · pack " (- t2 t1) " ms · write " (- t3 t2) " ms · total " (- t3 t0) " ms")))))
-
+                    (- t1 t0) " ms · crc " (- t2 t1) " ms (" hits " cached) · pack " (- t3 t2) " ms · write "
+                    (- t4 t3) " ms · total " (- t4 t0) " ms")))))
 
 (defn- extract-tree! [p dir]
   (let [t0 (now)
@@ -413,7 +407,7 @@
       (and (= v "extract") (= 2 (count r))) (do (apply extract! r) 0)
       (and (= v "rewrite") (>= (count r) 4) (even? (count r))) (do (rewrite! (r 0) (r 1) (drop 2 r)) 0)
       (and (= v "append") (>= (count r) 3) (odd? (count r))) (do (append! (r 0) (rest r)) 0)
-      (and (= v "pack-tree") (= 3 (count r))) (do (apply pack-tree! r) 0)
+      (and (= v "pack-tree") (<= 3 (count r) 4)) (do (apply pack-tree! r) 0)
       (and (= v "extract-tree") (= 2 (count r))) (do (apply extract-tree! r) 0)
       (and (= v "delta") (>= (count r) 4) (even? (count r))) (do (delta! (r 0) (r 1) (drop 2 r)) 0)
       (and (= v "overlay") (= 3 (count r))) (do (apply overlay! r) 0)

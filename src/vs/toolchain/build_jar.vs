@@ -6,7 +6,8 @@
    error. The zip is STORE-only, entries sorted by name, DOS time/date 0, no
    extra fields or comment — two packs of the same inputs are byte-identical."
   {:vs/lang true}
-  (:require [vs.toolchain.bytes :as b]
+  (:require [clojure.string :as str]
+            [vs.toolchain.bytes :as b]
             [vs.toolchain.build-model :as model]
             [vs.toolchain.sha256 :as sha]))
 
@@ -125,6 +126,71 @@
   [leg ns-name]
   (str (name leg) "/" ns-name "." (name leg) ".leg"))
 
+;; ── THE CRC CACHE (image-runner-REPORT §11 unit 11) ──────────────────────────
+;; A pack's CRC-32 of every entry is most of a large pack's time (the records tree's freeze: 72.7 s of 77.3 s,
+;; REPORT §7). An entry may bring its CRC: {:name :bytes :sha :crc}. Its record line — `<name> <sha> crc32:<8 hex>`,
+;; one per entry, written beside a pack (crc-lines) — carries the CRC beside the sha of the bytes it was computed
+;; from, so the next pack reuses it for an entry whose sha is unchanged (with-cached-crcs) and computes only the rest.
+;; The sha is the caller's claim about the bytes (a clean checkout's `git ls-files -s` blob id); the packer does not
+;; recompute it — that would cost more than the CRC it saves. A cached CRC equals the computed one, so the jar's bytes
+;; are the uncached pack's.
+
+(defn entry-crc
+  "the CRC-32 an entry's headers carry: its :crc when it brings one (cached), else computed from its :bytes"
+  [e]
+  (let [c (:crc e)]
+    (if (nil? c) (crc32 (or (:bytes e) "")) c)))
+
+(defn- hex8 [v]
+  (loop [k 0 v (as-u32 v) out ""]
+    (if (= k 8)
+      out
+      (let [d (mod v 16)]
+        (recur (inc k) (quot v 16) (str (subs "0123456789abcdef" d (inc d)) out))))))
+
+(defn- hex-value
+  "the unsigned value of a hex text, nil when any character is not a hex digit"
+  [s]
+  (loop [i 0 v 0]
+    (if (= i (count s))
+      v
+      (let [c (.charCodeAt s i)
+            d (cond (and (>= c 48) (<= c 57)) (- c 48)
+                    (and (>= c 97) (<= c 102)) (- c 87)
+                    (and (>= c 65) (<= c 70)) (- c 55)
+                    :else -1)]
+        (when (>= d 0) (recur (inc i) (+ (* v 16) d)))))))
+
+(defn crc-line
+  "an entry's record line: `<name> <sha> crc32:<8 lowercase hex>`"
+  [name sha crc]
+  (str name " " sha " crc32:" (hex8 crc)))
+
+(defn crc-lines
+  "the record lines of the entries that carry a :sha, sorted by name, newline-terminated (\"\" for none)"
+  [entries]
+  (apply str (map (fn [e] (str (crc-line (:name e) (:sha e) (entry-crc e)) "\n"))
+                  (sort-by :name (filter :sha entries)))))
+
+(defn read-crc-lines
+  "name -> {:sha s :crc n} from record lines; a line that is not `<name> <sha> crc32:<8 hex>` is skipped"
+  [text]
+  (reduce (fn [m l]
+            (let [w (vec (remove #(= % "") (str/split l #" ")))
+                  c (when (= 3 (count w)) (nth w 2))
+                  v (when (and c (= 14 (count c)) (str/starts-with? c "crc32:")) (hex-value (subs c 6)))]
+              (if (nil? v) m (assoc m (nth w 0) {:sha (nth w 1) :crc v}))))
+          {} (str/split-lines (or text ""))))
+
+(defn with-cached-crcs
+  "entries, each given the :crc its cached record line names when the line's sha is the entry's :sha; an entry with
+   no :sha, no line, or another sha is left to be computed at pack"
+  [entries cache]
+  (mapv (fn [e]
+          (let [hit (get cache (:name e))]
+            (if (and hit (:sha e) (nil? (:crc e)) (= (:sha hit) (:sha e))) (assoc e :crc (:crc hit)) e)))
+        entries))
+
 ;; ── STORE zip (deterministic) ─────────────────────────────────────────────────
 
 (defn- local-header [name crc size]
@@ -156,12 +222,45 @@
         (let [e (nth sorted i)
               nam (:name e)
               bs (or (:bytes e) "")
-              crc (crc32 bs)
+              crc (entry-crc e)
               size (count bs)
               rec (b/join-bytes [(local-header nam crc size) bs])]
           (recur (inc i)
                  (conj locals rec)
                  (conj centrals (central-header nam crc size off))
+                 (+ off (count rec))))))))
+
+(defn- u64-bytes [v] (b/join-bytes [(u32-bytes v) (u32-bytes 0)]))
+
+(defn zip64-store
+  "zip-store's STORE zip with ZIP64 end records (APPNOTE 4.3.14/4.3.15), for more than a classic zip's 65,535
+   entries (the records tree's frozen image: 110,905); central rows say version 45, sizes and offsets stay 32-bit
+   (under 4 GiB). Byte for byte the image-runner spike's pack-tree jar (docs/image-runner/image_jar.vs)."
+  [entries]
+  (let [sorted (vec (sort-by :name entries))]
+    (loop [i 0 locals [] centrals [] off 0]
+      (if (= i (count sorted))
+        (let [cd (b/join-bytes centrals) n (count locals) z64-off (+ off (count cd))]
+          (b/join-bytes (concat locals
+                                [cd
+                                 (u32-bytes 101075792) (u64-bytes 44) (u16-bytes 45) (u16-bytes 45) (u32-bytes 0)
+                                 (u32-bytes 0) (u64-bytes n) (u64-bytes n) (u64-bytes (count cd)) (u64-bytes off)
+                                 (u32-bytes 117853008) (u32-bytes 0) (u64-bytes z64-off) (u32-bytes 1)
+                                 (u32-bytes 101010256) (u16-bytes 0) (u16-bytes 0) (u16-bytes 65535) (u16-bytes 65535)
+                                 (u32-bytes (count cd)) (u32-bytes off) (u16-bytes 0)])))
+        (let [e (nth sorted i)
+              nam (:name e)
+              bs (or (:bytes e) "")
+              crc (entry-crc e)
+              size (count bs)
+              rec (b/join-bytes [(local-header nam crc size) bs])]
+          (recur (inc i)
+                 (conj locals rec)
+                 (conj centrals (b/join-bytes [(u32-bytes 33639248) (u16-bytes 45) (u16-bytes 20) (u16-bytes 0)
+                                               (u16-bytes 0) (u16-bytes 0) (u16-bytes 0) (u32-bytes crc)
+                                               (u32-bytes size) (u32-bytes size) (u16-bytes (count nam))
+                                               (u16-bytes 0) (u16-bytes 0) (u16-bytes 0) (u16-bytes 0)
+                                               (u32-bytes 0) (u32-bytes off) nam]))
                  (+ off (count rec))))))))
 
 (defn pack-jar
