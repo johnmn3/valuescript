@@ -1,24 +1,23 @@
 vs-record 1
 name vs.core/prog--reset!--2
 source src/vs/core.vs
-span sha256:282dbf8cea80a68d373e1a465e3567112e3f6ac78661ff00cd7feec64776ff30 432
-module fn fn.wasm sha256:295b0b23f924fb1867792b9b473fe4dd1996c3d888c1932098cdb6ee66d3428b 1285 kind=1
+span sha256:db005963e87d06ebc6faa7e2a052d324e834ffe0304716290bd3faa472128fd0 351
+module fn fn.wasm sha256:eee462be8f3c1f43aa7d42f786345cbeab56139a86421c2ea362833dc398c5c0 1238 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-atom-meta"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-epoch-pin"
-leaf fn 5 "vs.core/rt-atom-peek"
-leaf fn 6 "vs.core/rt-atom-write!"
-leaf fn 7 "vs.core/rt-atom-retire!"
-leaf fn 8 "vs.core/rt-atom-mark!"
-leaf fn 9 "vs.core/rt-epoch-unpin"
-leaf fn 10 "js/kr.runtime_deref"
-leaf fn 11 "vs.core/prog-h-state-aset-fn"
-leaf fn 12 "vs.core/rt-try2"
-leaf fn 13 "vs.core/rt-thrown?"
-leaf fn 14 "vs.core/rt-rethrow"
+leaf fn 5 "vs.core/rt-atom-write!"
+leaf fn 6 "vs.core/rt-atom-retire!"
+leaf fn 7 "vs.core/rt-atom-mark!"
+leaf fn 8 "vs.core/rt-epoch-unpin"
+leaf fn 9 "vs.core/prog-h-state-aset-fn"
+leaf fn 10 "vs.core/rt-try2"
+leaf fn 11 "vs.core/rt-thrown?"
+leaf fn 12 "vs.core/rt-rethrow"
+leaf fn 13 "js/kr.runtime_deref"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-aset
 layout value
-minter 0332e11c97bb89929ad89ef07fb140518336c36bd0629452f8bc176010e20691 cutoff=351efa220034516f3078490789538213bf352593e85af78d90101c621488ced1,108b46f9caca0f1a541f60e7966e2b9baf3287d50ee0a40e1ca680a207068734,3b8ce33cd5bf3e03606417b1c73760ef8bb97220a9238c3fff36fa5b65c0b1fe,ce42d7d8ed8610d064edeb6fe276ab545f9e4586b9f265d7595da13a0cc8bfdf,fedb195d8906a6975e46cd1ca9b99c3f2fb777bee0c244cb30b62a6796b8e4a4,919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter 9d31dbf48e74220f37ae7c19919420768780e7e9891c59b86e6e43422f7aa0cb

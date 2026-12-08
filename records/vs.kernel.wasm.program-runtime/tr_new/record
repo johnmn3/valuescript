@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/tr_new
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3007370ea2ff132beede521c8ace099c4e9113f135225fdb0a5a3914f00e57c9 777
-module kbody k1.body sha256:037d3836acded6c5a6b6c8b4fa42479613de6994d8294493d746b45cfbcd1b19 103 mode=k1
+module kbody k1.body sha256:5426de6f39e38440263f5513315f16b8c378e1c475cb7670e1aaa3f047e1311b 125 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-transient"
 layout kernel
-minter 919a8118a56dc79c7bba89510f7812a6334100d3ef27f09261d4e605d181a83e
+minter f04a6068f4169ec9e829ec9a1c208c3b2054ff75137ba6e7b2764db9d973ae19
