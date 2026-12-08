@@ -839,19 +839,24 @@
   "The public functions and vars of the emitted cohost.core source `src`, in order, once each: every top-level
    (def name v) — bare or as (do (def name v) …) — that is not private, not qualified, not the emitter's own helper (a `$`
    in the name: `is$clojure_lang_ISeq`, `dot$meta`; clojure.core has none) and whose value is not a macro's function
-   (macro-fn?: VS keeps its own macros, which are the compiler's)."
+   (macro-fn?: VS keeps its own macros, which are the compiler's). A name's LAST def or defonce decides, as the var's
+   last def leaves its meta: core.clj declares `(def ^:dynamic *loaded-libs* nil)` early and makes it
+   `(defonce ^{:private true …} *loaded-libs* …)` later. MEASURED before (K6, usermanager on the cohost-in dev image,
+   2026-12-08): the program's default-core refer named *loaded-libs*, private in cohost.core, and the analyzer's refer
+   check threw `*loaded-libs* does not exist` at its ns form."
   [src]
-  (distinct-strings
-   (keep (fn [f]
-           (let [items (when (coll-form? f "(") (nth f 2))
-                 d (cond (= "def" (first items)) items
-                         (and (= "do" (first items)) (coll-form? (second items) "(") (= "def" (first (nth (second items) 2))))
-                         (nth (second items) 2))
-                 nm (when d (unmeta (second d)))]
-             (when (and (token? nm) (name-token? nm) (not (str/includes? nm "/")) (not (str/includes? nm "$"))
-                        (not (private-meta? (second d))) (not (macro-fn? (nth d 2 nil))))
-               nm)))
-         (read-forms (strip-noise src) true))))
+  (let [rows (keep (fn [f]
+                     (let [items (when (coll-form? f "(") (nth f 2))
+                           h (first items)
+                           d (cond (contains? #{"def" "defonce" "clojure.core/defonce"} h) items
+                                   (and (= "do" h) (coll-form? (second items) "(") (= "def" (first (nth (second items) 2))))
+                                   (nth (second items) 2))
+                           nm (when d (unmeta (second d)))]
+                       (when (and (token? nm) (name-token? nm) (not (str/includes? nm "/")) (not (str/includes? nm "$")))
+                         [nm (= "def" (first d)) (or (private-meta? (second d)) (macro-fn? (nth d 2 nil)))])))
+                   (read-forms (strip-noise src) true))
+        hidden (reduce (fn [m [nm _ h?]] (assoc m nm h?)) {} rows)]
+    (distinct-strings (keep (fn [[nm def? _]] (when (and def? (not (get hidden nm))) nm)) rows))))
 
 (def ^:private def-heads
   #{"def" "defn" "defn-" "defmacro" "defmulti" "defonce" "deftype" "defrecord" "defprotocol" "definline" "defstruct"})
