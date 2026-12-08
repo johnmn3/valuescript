@@ -1168,14 +1168,23 @@
 (def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
                    "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"])
 
+(defn- wasmtime?
+  "wasmtime is on this box's PATH (a missing program is a thrown host error)"
+  []
+  (try (= 0 (:exit (host/proc-run ["wasmtime" "--version"] {:in :null :out :capture :err :capture}))) (catch Exception _ false)))
+
 (defn- harvest-argv
   "the corpus leg's session (toolchain/vs-build corpus_leg: session-start's harvest of every stale corpus file, in
-   corpus order) as session-start.vs runs it under the native host, or nil when no corpus file is stale"
+   corpus order) as session-start.vs runs it under the native host, or nil when no corpus file is stale. Without
+   wasmtime on the PATH THE SESSION runs on the native launcher (session-start --aot): MEASURED 2026-12-07 9:14 PM ET,
+   the harvest of encode.vs's 14 records died `proc: wasmtime: No such file or directory` on a box with no wasmtime"
   [tree root w files host-cmd ss]
   (let [stale (set files)
         specs (vec (keep (fn [c] (let [f (str "src/vs/" c ".vs")] (when (contains? stale f) (str root "/vs/" f "=" f)))) corpus-order))]
     (when (seq specs)
-      (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest") "harvest"]) (into specs)))))
+      (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest")])
+          (into (if (wasmtime?) [] ["--aot" (str tree "/src/engine/aot/out/vs-aot")]))
+          (into ["harvest"]) (into specs)))))
 
 (defn- dev-image!
   "THE MACRO IMAGE beside the installed pair (procedure.md §1 step 1; scripts/vs-wasm-leg macro_image_link, whose key
